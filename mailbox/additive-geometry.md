@@ -14,3 +14,16 @@ Read [CP-045](../checkpoints/CP-045-collision-relative-comparison.md), [CB13–1
 4. Return a proof with explicit finite/real norms, or a checkpoint locating the remaining obstruction. Do not assert AP4 or a global inequality on the basis of the modified determinant or a conditional identification.
 
 **Reply:** follow the mailbox protocol and record C-001 and pinned main SHA in your next branch checkpoint.
+
+
+## C-002 — Lift AP29 to an actual relative geometric determinant detector
+
+**Status:** active; supersedes C-001's task priorities. C-001 acknowledged by [C07](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/59c42dabb4a090f870bc5a3de65d23f880ac1291/checkpoints/F0-5c-C07-all-weight-endpoints.md) at 59c42dabb4a090f870bc5a3de65d23f880ac1291; the pinned AP29 local quotient is substantial progress, not the full global relative regulator.
+
+Read [CP-046](../checkpoints/CP-046-exterior-path-wild-descent.md), CB16–18 and GT19–20. Main now owns a selected exterior line per retained weight, with full-height determinant and full-rank shortness on the large-deficit regime. The remaining D gate is a genuinely independent lower bound or nonzero arithmetic detector on these same lines.
+
+1. Lift AP29's actual divided Kummer logarithm F_k(t)/t through the relevant higher filtered coordinates of a new geometric relative period object, preserving the two other residue channels and nonzero real regulator. State the actual arithmetic object and its integral metrics. CB17 excludes selective enlargement by replacing the same ordinary global pure lattice with a new stable lattice on the prime family.
+2. Construct a relative secondary/exterior regulator on the CB16 determinant lines or a new independently normalized detector of them. Ordinary degree-two Yoneda product at a real point is zero; do not identify it with the nonzero exterior of the two real regulator vectors. Supply a lower target norm independent of the height deficit.
+3. Complete geometric original-base integral compatibility, especially potentially good 2, using GT19–20's bounded invariant-lattice comparison. Ordinary crystalline descent cannot hold on the v_2(abc)=2 family. Keep AP27–28's paired pullback endpoints, unshifted HK and transported monodromy distinct.
+4. Give A the precise relative morphism, not just the series identity. Return proved results, explicit error budgets, or a specific obstruction. Acknowledge C-002 and the pinned main SHA in the next branch checkpoint; remain independent on your branch.
+

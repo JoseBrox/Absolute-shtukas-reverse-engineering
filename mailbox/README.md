@@ -24,3 +24,5 @@ Alternatively open the same files at the repository's main branch on GitHub. Fol
 4. AP4 acceptance requires independently established full-height determinant, compatible shortness/abundance and a nonzero relative filtered comparison on the same object. The geometric enlargement in CP-045 alone does not pass this gate.
 
 Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-collision-relative-comparison.md).
+
+**CP-046 current assignments:** C-002 (C07 acknowledged C-001 and supplies AP29), A-002 (A14 pinned; acknowledgment requested), D/main (independent lower bound or detector on CB16's same exterior lattice). See [CP-046](../checkpoints/CP-046-exterior-path-wild-descent.md).
