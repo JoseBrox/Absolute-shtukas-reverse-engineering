@@ -38,6 +38,7 @@ Vocabulary:
 | GP1 | Stable cotangent inequality implies fixed-curve bounded-degree Vojta | Conditional on GP | Ch. 16; comparison constants not made effective |
 | GP2 | Function-field logarithmic differential degree inequality | Known argument reproduced | Ch. 16 |
 | GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |
+| AD1–4 | Arithmetic logarithmic quotient, exact slope identity and congruence index | Proved here (Pasten-style input; no abc bound) | Ch. 18; lower slope bound open |
 | GP4 | Exact divided additive Frobenius valuation and elementary cyclotomic logarithmic derivative | Proved here (elementary) | Ch. 16; not global bounds |
 | S1–S2 | Recover pointed proper curves and smooth marked reduction from formal Laurent algebra conditions | Proved here (classical interpretation); independent review pending | Ch. 13 |
 | S3 | Exact finite-place embedded and positive-genus pole-band radius from the stable cotangent model | Proved here using minimal skeleta | Ch. 13 |

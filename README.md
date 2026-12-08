@@ -186,3 +186,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 **Central open problem:** [Chapter 16](manuscript/16-global-cornerstone.md) identifies the sharp arithmetic stable cotangent degree inequality (GP) and proves a limitation of fixed algebraic comparisons. Its implication to curve Vojta is conditional. Exact local Frobenius tests and the metric comparison do not prove GP.
 
 **Analytic foundation:** [Chapter 17](manuscript/17-ramified-spectral.md) extends the finite Galois test through ramification, derives the classical signed explicit formula and proves a support-dependent positivity bound. This uses known Brauer–Hecke meromorphy and does not prove Artin holomorphy or ERH. The proposed absolute cohomological realization and unrestricted positivity remain open.
+
+**Arithmetic base differential test:** [Chapter 18](manuscript/18-arithmetic-differential-lattice.md) constructs a Pasten-style logarithmic differential quotient with a precise Arakelov degree identity, and computes the exact cost of relaxing additivity to a congruence. This identifies the missing lower slope bound; it does not prove it.
