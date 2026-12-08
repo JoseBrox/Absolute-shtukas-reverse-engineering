@@ -1,4 +1,14 @@
-# Live handoff (CP-C19)
+# Live handoff (CP-C20)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-011 continued at main 980bf6fd0d75ee17c27b23b957f8a741417f9f1d. See [CP-C20](../../checkpoints/F0-5c-C20-finite-tower-semiabelian-effective-dual.md). D/main owns independent lower bound and abundance.
+
+Read [AP84–85](49-finite-supported-tower-and-semiabelian-isogeny.md) and [AP86–87](50-effective-cyclotomic-orders-and-global-dual.md). AP84 eliminates AP80's ordinary supported inverse-limit obstruction by actual finite stage cohomology; the log trace/logification square remains open, after which the same compactness applies. AP85 improves the A135 fixed-mark full scalar transfer to 2^k (normalized) or 16*2^k (original positive-bottom stages) and proves actual full gauge isogeny with composites 2. Credit A134/RA54 for full input evaluation. Integral relative filtered pushforward and dyadic log/gauge traces not solved. AP86 is an exact finite order test and effective density-one selection within CB45 on AP82's non-torsion input; uniform larger-prime mass and full-cutoff abundance open. AP87 gives the exact integral global cup detection over Q, not a global dual class with independent norm. Retain augmentation, marked relation, AP36/A90, CB50 and A-011/E-009/D assignments. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
+# Historical handoff (CP-C19)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-011 acknowledged at main 980bf6fd0d75ee17c27b23b957f8a741417f9f1d. See [CP-C19](../../checkpoints/F0-5c-C19-trace-poincare-iwasawa-dual.md). D/main owns independent lower bound and abundance.
 
