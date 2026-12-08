@@ -8,7 +8,7 @@ The concurrent [Chapter 34, TN1–2](https://github.com/JoseBrox/Absolute-shtuka
 
 Keep A1/A3/A4's primitive rational triple a+b=c>2, u=a/c, v=b/c, F=Q(mu_ell) for a fixed prime ell≥5, A=F[x,y]/(x^ell-u,y^ell-v), G=mu_ell², N=ell². Let B be its integral closure, M=B^vee its trace codifferent, and
 $$T_A=cR_A^{-1}M$$
-the corrected transverse cohomology in its W-coordinate. Here R_A is the reduced radical of abc over the product algebra B. The base line is $T_F=(c/R)O_F$, R=rad(abc). At infinity use the fixed mean-square orbit norms, with the transverse norm of W equal to its RMS norm divided by
+the corrected transverse cohomology in its W-coordinate. Here R_A is the reduced radical of abc over the product algebra B. The base line is $T_F=cR_F^{-1}$, with $R_F$ the actual reduced radical in $F$, and $R=\operatorname{rad}(abc)$ the rational radical. These differ from scalar extension at ramified primes over ell; see the normalization correction A29 in [A6](F0-5c-A6-dense-mixing.md). The partial trace maps below involve only primes different from ell, so the displayed estimates remain unchanged. At infinity use the fixed mean-square orbit norms, with the transverse norm of W equal to its RMS norm divided by
 $$\kappa=\sqrt3 c/(a^2+b^2+c^2)^{1/2}.$$
 For a map Phi use the total signed log operator norm L(Phi) of A21, counting all places and dividing by [F:Q]. No denominator is discarded.
 

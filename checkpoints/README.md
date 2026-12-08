@@ -32,6 +32,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-026](CP-026-cartier-and-shift-energy.md) | F0.5c-B/F0.8: primitive obstruction and spectral energy | Cartier detector; structural window bounds; global estimates open |
 | [CP-027](CP-027-low-degree-and-ramified-graph.md) | F0.5d/F0.7: small atlas and ramified graph | Cubic parameter space and three exact fibers; derived first-stage correction |
 | [CP-028](CP-028-stencils-and-spectral-instability.md) | F0.5c-B/F0.8: mirror stencils and asymptotic spectral sign | All-order inner obstruction; equivalent asymptotic criterion; estimates open |
+| [CP-029](CP-029-outer-residues-and-A6.md) | F0.5c: outer divided residues and dense-mixing coordination | Outer obstruction on new range; A6 preserved; GP open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

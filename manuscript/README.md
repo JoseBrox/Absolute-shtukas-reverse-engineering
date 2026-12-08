@@ -49,5 +49,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [42](42-mirror-finite-differences.md) | Common integral mirror stencils and all-order inner residue obstruction |
 | [43](43-asymptotic-spectral-sign.md) | Asymptotic window instability and equivalent sublinear spectral criterion |
 | [44](44-multimarked-conditional-transfer.md) | Conditional multi-marked transfer and sharp integral-anchor locus |
+| [45](45-outer-mirror-divided-residues.md) | Outer mirror stencil divided-residue obstruction through order p²-p |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

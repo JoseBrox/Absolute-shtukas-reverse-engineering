@@ -151,3 +151,7 @@ Run `python3 computations/check_mirror_stencils.py`. Exact executed output:
 ```
 
 The first loop verifies the block-count identity and denominator bound through n=100 at four primes. The second computes actual mirror coefficients and products modulo the required prime powers through degree 11, then compares the normalized quotient with its Hasse derivative. This does not certify analytic continuation or an adelic capacity gain. The general proof is in Chapter 42.
+
+## Divided outer mirror stencils
+
+`python3 computations/check_outer_stencils.py` was executed: `8970 exact divided-shift checks, including orders divisible by p.` This verifies the divided-shift formula on polynomial test functions; the residue-character and continuation proofs are in Chapter 45. It does not check the global inequality. The new imported `check_dense_mixing.py` accompanies A6; its original execution is recorded there and has not been independently rerun.

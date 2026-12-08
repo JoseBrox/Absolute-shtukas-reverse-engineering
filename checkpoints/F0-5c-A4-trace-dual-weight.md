@@ -4,6 +4,8 @@
 
 We use the minimum quotient slope and saturated character degree theorems KS1–3 of [Chapter 30](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c95017c57c1aa3aabd4a2844e2d9ac1e47eb8cd3/manuscript/30-kummer-codifferent-slopes.md), and the actual transverse cohomology and trace of A16–18. We distinguish scalar extension to F, the actual reduced-denominator complex over the etale algebra, and the uncorrected trace codifferent.
 
+**Normalization correction (A6).** In A21–24 below use the actual reduced base radical in the cyclotomic field, rather than ordinary scalar extension of the rational radical at a ramified bad prime. This affects exact finite integrality and trace surjectivity, but only a fixed-field bounded degree term. TN2 gives the same optimization theorem for any target line.
+
 ## A20. A small integral section of the codifferent trace (weight zero)
 
 Fix a number field F containing the ell-th roots of unity, with ell a fixed prime at least 5, D=[F:Q], and the finite etale algebra
@@ -28,11 +30,11 @@ The theorem uses only class group finiteness, Dirichlet's unit theorem, and the 
 
 ## A21. Exact optimum for every F-linear comparison into the transverse line
 
-Return to positive rational primitive triples a+b=c, c>2, u=a/c, v=b/c, R=rad(abc). Keep F fixed as above, and let T_F be the relaxed transverse line of A16 (the scalar extension of the corresponding rational line). It is principal in its W-coordinate:
-$$T_F=W_0 O_F,\quad W_0=c/R,\quad
-\|W\|_\sigma=|W|/\kappa,\quad
+Return to positive rational primitive triples a+b=c, c>2, u=a/c, v=b/c, R=rad(abc). In A21–24 take F=Q(mu_ell) and let T_F be the actual reduced-denominator transverse line of A16. It is principal in its W-coordinate. With R_F the reduced radical ideal of abc in O_F and R_tame the product of rational bad primes other than ell, put
+$$T_F=W_F O_F=cR_F^{-1},\quad W_F=c/(R_{\rm tame}(1-\zeta_\ell)^{1_{\ell|abc}}),\quad
+\|W\|_\sigma=|\sigma W|/\kappa,\quad
 \kappa=\frac{\sqrt3\,c}{(a^2+b^2+c^2)^{1/2}}.$$
-Thus its normalized degree is -log(W_0/kappa). This is the relaxed quotient, not the potentially smaller prime-Leibniz lattice of Chapter 18. The latter has a known effective subpower saturation factor. The sharp lower slope for the relaxed quotient already contains abc.
+Thus its normalized degree is minus the mean of log(|sigma W_F|/kappa); it differs from log R−log c+log kappa by at most log ell. This is the relaxed quotient, not the potentially smaller prime-Leibniz lattice of Chapter 18. The latter has a known effective subpower saturation factor. The sharp lower slope for the relaxed quotient already contains abc. For an arbitrary fixed F and an arbitrary nonprincipal target, use the general frame-and-ideal proof TN2 in Chapter 34.
 
 For any nonzero F-linear map f of the specified metrized lattices, write
 $$\mathcal L(f)=\frac1D\left(\sum_{\sigma:F\hookrightarrow\mathbb C}\log\|f\|_\sigma+
@@ -45,25 +47,25 @@ Write A=prod_i E_i, with E_i/F of degrees d_i, and put d_min=min_i d_i. In the a
 $$\boxed{\inf_{f\ne0}\mathcal L(f)= -\widehat{\deg}T_F+\tfrac12\log(Nd_{\min}).}$$
 An integral map attains this minimum, even when A is split or F has nontrivial class group. In particular for an actual Kummer field of degree N the constant is log N, whereas for a split algebra it is (log N)/2.
 
-**Proof (consolidated).** This is the specialization of [TN2, Chapter 34](../manuscript/34-trace-norm-obstruction.md), with the principal transverse frame $W_0$. TN2 gives the formula for an arbitrary finite étale algebra and an arbitrary metrized target line. The parallel original proof is preserved at the [pinned branch snapshot](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9f1b4d152d091a483b05c3e726c185f45001854d/checkpoints/F0-5c-A4-trace-dual-weight.md). We retain the local notation and theorem number for later references, but do not count A21 as a second result.
+**Proof (consolidated).** This is the specialization of [TN2, Chapter 34](../manuscript/34-trace-norm-obstruction.md), using the actual reduced base radical in the corrected transverse line, as distinguished in A6. TN2 allows an arbitrary metrized target line. The independently developed proof is preserved in the [pinned branch snapshot](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0e01328cf3f0f08742fcdde703128b5bceb15966/checkpoints/F0-5c-A4-trace-dual-weight.md).
 
 If the map is equivariant for the Kummer group, with trivial action on T_F, then trace duality forces z∈A^G=F. For any nonzero scalar z the product formula cancels its norm and content exactly. In that case the minimum, indeed the value of every nonzero equivariant map, is -deg T_F+log N. The theorem covers arbitrary F-linear maps, not just character projectors, and explicitly accounts for zeros among split factors. It strengthens the general KS2 lower bound for this specific source and target by an exact constant.
 
 ## A22. Actual trace-nonzero weight-changing maps and their sharp scale
 
 The corrected transverse cohomology of A16–18 is
-$$T_A=W_0 J_A,\qquad J_A=R B R_A^{-1}M,\qquad B\subset J_A\subset M.$$
+$$T_A=W_F J_A,\qquad J_A=R_F B R_A^{-1}M,\qquad B\subset J_A\subset M.$$
 Its mean-square quotient norm is ||W||_sigma/kappa. The ordinary trace T_A→T_F is integral and onto, has operator norm exactly N at infinity and exactly one at all finite places. It commutes with the power transports in A17.
 
 Consider **all** F-linear maps Phi:M_F→(T_A)_F with Tr∘Phi nonzero. From A21 and submultiplicativity,
 $$\mathcal L(\Phi)\ge-\deg T_F+\tfrac12\log(d_{\min}/N).$$
 There is an actual construction with the opposite bound up to the fixed rank constant. Choose e the idempotent of a factor of minimum degree d_min and let
-$$\boxed{\Phi(w)=\frac{W_0}{N}\operatorname{Tr}(e w)\cdot 1_A.}$$
+$$\boxed{\Phi(w)=\frac{W_F}{N}\operatorname{Tr}(e w)\cdot 1_A.}$$
 This has nonzero trace and satisfies Tr∘Phi=f_e, the optimal map in A21. It is obtained by composing the optimal f_e with the section j:T_F→T_A, w↦w/N. That section has infinite norm 1/N and finite norm at most |1/N|_v, since 1∈J_A. Consequently L(j)≤0 by the product formula, and
 $$\mathcal L(\Phi)\le-\deg T_F+\tfrac12\log(Nd_{\min}).$$
 If finite integrality is required rather than bounded poles at primes dividing N, use instead
-$$\Phi_{\rm int}(w)=W_0\operatorname{Tr}(e w)e.$$
-This is integral (both idempotents belong to B), its trace is d_min f_e, and its infinite norm is (W_0/kappa)d_min. Thus L(Phi_int)≤-deg T_F+log d_min. The scalar invariant version e=1 is also integral and equivariant, with bound -deg T_F+log N. These maps transport coherently along the prime-to-ell coefficient isomorphisms; the trace, idempotents (transported once), actual lattices and RMS norms are preserved. In particular the bounded section A20 makes it possible to give an explicit source element of uniformly bounded norm that produces a nonzero transverse trace for the invariant version.
+$$\Phi_{\rm int}(w)=W_F\operatorname{Tr}(e w)e.$$
+This is integral (both idempotents belong to B), its trace is d_min f_e, and its infinite norm is (|sigma W_F|/kappa)d_min. Thus L(Phi_int)≤-deg T_F+log d_min. The scalar invariant version e=1 is also integral and equivariant, with bound -deg T_F+log N. These maps transport coherently along the prime-to-ell coefficient isomorphisms; the trace, idempotents (transported once), actual lattices and RMS norms are preserved. In particular the bounded section A20 makes it possible to give an explicit source element of uniformly bounded norm that produces a nonzero transverse trace for the invariant version.
 
 For fixed F and ell, these are genuine weight-changing maps with the exact scale
 $$\log(c/R)+O_\ell(1)$$

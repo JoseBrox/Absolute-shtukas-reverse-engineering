@@ -23,3 +23,7 @@ The catalogue's priorities are heuristic and may be stale; do not treat them as 
 The original test scripts are preserved under computations/ unchanged. Re-run them only in an isolated environment; the branch authors' reported finite checks are not independent review or formal verification. The consolidation preserves the branch content in main without approving or closing the PRs. Any subsequent changes should be coordinated on the current main base, so the historical import does not overwrite new work.
 
 See the [integration map](F0-5c-integration-map.md) and [master plan](../MASTER_PLAN.md).
+
+## Subsequent A6 integration
+
+The [A6 dense mixing checkpoint](F0-5c-A6-dense-mixing.md) and its companion script are now preserved from [0e01328](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/0e01328cf3f0f08742fcdde703128b5bceb15966). Its actual reduced-base-radical correction has been incorporated into A4 and clarified in A5, with the common A21 proof still consolidated into TN2. Its rank-dependent theorem is not a uniform smallness estimate. The imported A6 computations have not been independently rerun; PR approval remains separate.
