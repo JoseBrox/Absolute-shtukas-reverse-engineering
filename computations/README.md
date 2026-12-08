@@ -94,3 +94,17 @@ Nonconstant overlap verified: alpha -> 2*alpha^2 modulo 5.
 ```
 
 This checks TH2 in five actual stage/prime cases and the nonconstant overlap of TH5. The general proof is independent of the computation. No absolute trace or conjectural inequality is asserted.
+
+## Hilbert-atlas parameters and worked genus-two constants
+
+`python3 computations/moduli_hilbert_parameters.py` prints the exact log-tricanonical Hilbert parameters. The executed output (g,n,D,N,r,b_r,p(r)) is:
+
+```text
+0 3 6 6 16 74613 97
+1 0 3 2 3 10 9
+2 0 9 7 35 26978328 314
+2 1 12 10 65 828931106355 779
+3 0 15 12 103 6166523522157180 1543
+```
+
+Use `--genus` and `--omitted` for another stable marking type. The rank-equation specification is in UA1; this generator does not materialize the full Hilbert Grassmannian or the stable locus. The exact coarse arithmetic inequalities of UA2 were separately executed (`python3 computations/check_genus_two_constants.py`). The family estimate rests on the analytic proof, not sampling complex parameters.

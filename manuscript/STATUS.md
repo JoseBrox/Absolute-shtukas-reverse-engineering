@@ -55,6 +55,7 @@ Vocabulary:
 | BT1–3 | Half branch-line height comparison, tame conductor inclusion for invariant marks and conditional hyperelliptic GP transfer | Geometric comparison proved; transfer conditional on multi-marked genus-zero GP | Ch. 36 |
 | HM1–3 | Uniform explicit metric comparison on the hyperelliptic Weierstrass locus | Proved here using cusp covering, involution and Koebe | Ch. 25; general pointed higher-genus locus open |
 | ELL | Explicit uniform genus-one marked disc–cotangent comparison | Proved here using classical elliptic functions; independent review pending | Ch. 19; upper error $2\pi+\log512$ |
+| UA1–2 | Universal Hilbert rank-equation specification and explicit degenerating genus-two non-Weierstrass comparison | Parameter generation and family estimate proved; universal stable chart execution not done | Ch. 37 |
 | PM1–4 | Logarithmic cubic mass bound and effective two-sided comparison from algebraic atlas data | Proved here; universal chart execution pending | Ch. 31; no GP estimate |
 | EFF1–2 | Effective algebraic lift and uniform scale algorithm with explicit atlas/metric presentations | Proved algorithmically on specified input; implementation and moduli-wide input production pending | Ch. 15 |
 | W1 | Explicit weak radius-height bound for rational marked lines | Unconditional deduction from established S-unit estimate | Ch. 11; not sharp |
