@@ -38,6 +38,10 @@ Vocabulary:
 | S1–S2 | Recover pointed proper curves and smooth marked reduction from formal Laurent algebra conditions | Proved here (classical interpretation); independent review pending | Ch. 13 |
 | S3 | Exact finite-place embedded and positive-genus pole-band radius from the stable cotangent model | Proved here using minimal skeleta | Ch. 13 |
 | S4–S5 | Two-sided qualitative disc–cotangent comparison over stable moduli; invariant stable degree under extension | Proved here, using cusp geometry and U2; uniform effective pole-band constant open | Ch. 13 |
+| DSR1 | Explicit bounded-degree stable reduction with additive logarithmic conductor/discriminant loss | Proved here using standard semistability criteria and local different bound | Ch. 14 |
+| DSR2 | Reduction of sharp cotangent inequality to split everywhere-stable models | Conditional on that inequality in the stable case | Ch. 14 |
+| DSR3 | Comparison of actual source genus-zero difference height and stable cotangent degree | Proved here | Ch. 14 |
+| EFF1–2 | Effective algebraic lift and uniform scale algorithm with explicit atlas/metric presentations | Proved algorithmically on specified input; implementation and moduli-wide input production pending | Ch. 15 |
 | W1 | Explicit weak radius-height bound for rational marked lines | Unconditional deduction from established S-unit estimate | Ch. 11; not sharp |
 | AFG1 | Finite Galois descent compatible with cyclotomic coefficient maps | Proved here (standard descent applied to test category) | Ch. 12 |
 | AFG2 | Artin local trace and regularized Euler determinant | Proved here (standard local factors and convergent product) | Ch. 12 |

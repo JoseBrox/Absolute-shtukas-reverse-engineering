@@ -64,3 +64,5 @@ See the [master plan](MASTER_PLAN.md) for proof priorities and acceptance tests.
 We welcome rigorous corrections, counterexamples and independently checked proofs. Read [WORKFLOW.md](WORKFLOW.md) before opening a pull request. Original repository material is licensed under [Creative Commons Attribution 4.0 International](LICENSE). Third-party works and linked statement files retain their own licenses; they are not redistributed here.
 
 **Latest foundation:** [Chapter 13](manuscript/13-intrinsic-disc-metric.md) proves the qualitative two-sided comparison with the stable cotangent metric, including potential stable descent. The sharp global cotangent-degree estimate and the independent analytic trace theorem remain open.
+
+[Controlled stable reduction](manuscript/14-controlled-descent.md) now gives a bounded-degree extension and an explicit additive bound for its conductor/discriminant cost. [Effective charts](manuscript/15-effective-charts.md) gives a terminating scale-bound algorithm given finite algebraic presentations. Neither supplies the missing global positivity theorem.
