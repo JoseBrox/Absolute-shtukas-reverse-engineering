@@ -56,6 +56,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-050](CP-050-finite-moment-filtration-and-carrying.md) | F0.5c-C/D/A/E: finite moment filtration and carrying obstruction | Exact local first grade and higher-level sufficient bound; linear ordinary full-class cost across growing rank; global comparison open |
 | [CP-051](CP-051-minimal-pure-carrying-syntomic-projector.md) | F0.5c-C/D/A/E: least pure carrying and fixed-fiber syntomic projection | Exact marked local cone, improved lift bounds, bounded higher scalar comparison; global comparison open |
 | [CP-052](CP-052-dyadic-torsion-channel-switching.md) | F0.5c-C/D/A/E: dyadic torsion and all-channel exterior switching | Exact depth-two rational order, nonprimitive carrying, bounded geometric channel switches; arithmetic globalization open |
+| [CP-053](CP-053-marked-arithmetic-quotient-real-rank.md) | F0.5c-C/D/A/E: marked arithmetic quotient and full weight-four real rank | Uniform active-place forward bound, joint primitive detector, certified full real rank and common indexed finite-real quotient; independent lower bound open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
