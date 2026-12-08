@@ -1,0 +1,9 @@
+# CP-041 — CP-C05 priority reassessment and a sharper finite lattice comparison
+
+**Tracks:** F0.5c-C/D. **Status:** focused independent audit and proved arithmetic refinements on the AP19 class span; Hodge comparison and both global cornerstone theorems open. No branch merge.
+
+[Audit and proof notes](../research/grh-comparison/03-C05-audit-and-lattice-bridge.md) review the CP-C05 branch snapshot 8c3f1cf5336cc7148de23c90508220b1b1c821a7. The actual higher Eisenstein class lattice is a substantive positive globalization milestone in coefficient metrics. The source normalization and key finite identities were independently checked. CB2 replaces the lcm of all depths by the gcd within each channel and uses the weightwise denominators, obtaining an O(log(2+h)) reverse operator cost and a minimum quotient-slope bound -max log D_k. The actual residue map becomes integral after multiplying by 2, with O(log(2+h)) total positive norm cost. These conclusions use AP19's arithmetic residue theorem; they do not prove the missing Hodge comparison. The usual real regulator target has dimension two in weight two, so the three active directions cannot give a nondegenerate regulator metric on that full block.
+
+**Decision:** elevate C to the leading constructive F0.5c candidate, with D independently developing the matched covolume/shortness machinery; retain branch separation and the other research tracks. The finite arithmetic lattice and local monodromy directions are not yet simultaneous short columns measured in Hodge metrics, and the matching negative determinant-ratio main term remains missing. Do not infer this term from coefficient covolume or divide the loss by an unrelated ambient rank.
+
+Executed exact checks: {'matrix': 20, 'moment': 120, 'zero_exponent': 60, 'depth': 3131, 'gcd_budget': 2072, 'monodromy': 126}. No full rerun of AP23 or independent expert/kernel review. Neither the global abc-equivalent bound nor spectral positivity is obtained.

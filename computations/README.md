@@ -221,3 +221,5 @@ The actual glued log-tricanonical basis is described in BG2. This tests the redu
 `python3 computations/check_cycle_transfer.py` was executed: 800 exact finite-field alternating-pairing checks, 30 sharp local valuation checks, 4500 exact rank-fraction bounds and 122 exact cyclic-translation covering checks. See [GT1–4](../research/grh-comparison/02-transferable-mechanisms.md). These do not test the original Lean proof, global arithmetic comparison or the full Hecke theorem.
 
 `python3 computations/check_iteration_neutral.py` was executed: 36 exact iterated polynomial degree and leading coefficient checks. This corroborates the algebraic formula in NC1, not a numerical calculation of complex or nonarchimedean capacity.
+
+`python3 computations/check_c05_audit.py` (SymPy 1.14) executed independently: matrix 20, moment 120, zero_exponent 60, depth 3131, gcd_budget 2072, monodromy 126. These are finite identities, not computations of regulators or a proof of a Hodge metric estimate. Full branch suite and AP23 determinants were not independently rerun.

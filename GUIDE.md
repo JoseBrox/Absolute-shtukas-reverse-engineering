@@ -81,3 +81,5 @@ The simultaneous marked-motion lattice of [Chapter 51](manuscript/51-configurati
 The new [GRH comparison track](research/grh-comparison/README.md) explains why one independently measured index-corrected covolume, rather than a blanket positivity assumption, is central to the earlier Dirichlet GRH proof architecture. It records exact transferable local/rank tests and the remaining non-CM comparison problem.
 
 The GRH route also gives a [precise conditional split-prime criterion](manuscript/61-prime-sum-landau-transfer.md) for a fixed Galois field, but the bound itself and Artin holomorphy are still needed. The iteration route's [exact capacity ceiling](manuscript/62-iteration-neutral-capacity.md) rules out positive degree for that germ.
+
+The [CP-C05 audit](research/grh-comparison/03-C05-audit-and-lattice-bridge.md) explains the new global arithmetic class lattice, sharper finite budgets and the real regulator rank constraint. It motivates prioritizing the additive-period construction without treating the coefficient norm as the required Hodge metric.
