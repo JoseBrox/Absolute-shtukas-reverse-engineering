@@ -6,7 +6,9 @@
 
 Koebe and the Wolpert cusp neighborhood then give
 
-$$e^{-2\pi}\|dt\|_{\rm W}/512\le R_{\rm band}(t)\le8\|dt\|_{\rm W}.$$
+```math
+e^{-2\pi}\|dt\|_{\mathrm{W}}/512\le R_{\mathrm{band}}(t)\le8\|dt\|_{\mathrm{W}}.
+```
 
 The constant $2\pi+\log512$ in the global upper comparison is explicit and independent of the number of marks. Genus zero was handled by DSR3. Genus at least two still needs explicit universal charts or a different quantitative analytic construction.
 

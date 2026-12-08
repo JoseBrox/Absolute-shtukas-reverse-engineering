@@ -6,41 +6,51 @@
 
 Input an explicitly represented number field $K$, an affine recurrence
 
-$$x_{n+1}=A x_n+b,\qquad A\in M_d(K),\quad b,x_0\in K^d,$$
+```math
+x_{n+1}=A x_n+b,\qquad A\in M_d(K),\quad b,x_0\in K^d,
+```
 
-and finitely many polynomial equalities in $x_n$ with coefficients in $K$. Predicates may be finite Boolean combinations of the equalities. Consider the infinite word of their truth values along the specified orbit. Assuming SkolemProblem.Arithmetic.Roth.Subspace.SkolemZeroSet, there is an algorithm which computes a prefix and a period representing this word exactly. In particular it decides every given monadic-second-order sentence over $(\mathbb N,<)$ with unary predicates for these observations, and every given omega-regular specification (including linear temporal logic).
+and finitely many polynomial equalities in $`x_n`$ with coefficients in $K$. Predicates may be finite Boolean combinations of the equalities. Consider the infinite word of their truth values along the specified orbit. Assuming SkolemProblem.Arithmetic.Roth.Subspace.SkolemZeroSet, there is an algorithm which computes a prefix and a period representing this word exactly. In particular it decides every given monadic-second-order sentence over $`(\mathbb N,<)`$ with unary predicates for these observations, and every given omega-regular specification (including linear temporal logic).
 
 This is more than point reachability: the orbit may be queried about all times and arbitrary regular patterns of its visits to algebraic sets.
 
 ## Step 1. Restrict scalars
 
-Choose a rational basis of $K$ and write all structure constants, coefficients and initial coordinates in it. The field operations are rational polynomial operations in these coordinates. Multiplication by a fixed element of $K$ is a rational linear map. Hence the affine recurrence becomes a rational affine recurrence $y_{n+1}=A' y_n+b'$ in dimension $d[K:\mathbb Q]$. A polynomial equality in the original coordinates is equivalent to simultaneous equality to zero of the $[K:\mathbb Q]$ rational coordinate polynomials of its value. It is therefore enough to compute each rational polynomial zero set.
+Choose a rational basis of $K$ and write all structure constants, coefficients and initial coordinates in it. The field operations are rational polynomial operations in these coordinates. Multiplication by a fixed element of $K$ is a rational linear map. Hence the affine recurrence becomes a rational affine recurrence $`y_{n+1}=A' y_n+b'`$ in dimension $`d[K:\mathbb Q]`$. A polynomial equality in the original coordinates is equivalent to simultaneous equality to zero of the $`[K:\mathbb Q]`$ rational coordinate polynomials of its value. It is therefore enough to compute each rational polynomial zero set.
 
 ## Step 2. Integer linear representation of polynomial observations
 
-Use augmented coordinates $z_n=(y_n,1)$ and the rational matrix
+Use augmented coordinates $`z_n=(y_n,1)`$ and the rational matrix
 
-$$M=\begin{pmatrix} A'&b'\\0&1\end{pmatrix},\qquad z_n=M^n z_0.$$
+```math
+M=\begin{pmatrix} A'&b'\\0&1\end{pmatrix},\qquad z_n=M^n z_0.
+```
 
-Choose positive integers $C,q$ clearing the denominators of $M,z_0$ respectively, and write $B=CM$, $w=qz_0$. Then $B$ and $w$ are integral and
+Choose positive integers $C,q$ clearing the denominators of $`M,z_0`$ respectively, and write $B=CM$, $`w=qz_0`$. Then $B$ and $w$ are integral and
 
-$$B^n w=q C^n z_n.$$
+```math
+B^n w=q C^n z_n.
+```
 
-For a rational polynomial observation $f$ of degree $D>0$, choose a positive integer $L$ clearing its coefficients and let $F$ be the homogeneous degree-$D$ polynomial with integer coefficients obtained by homogenizing $Lf$ using the final coordinate. The sequence
+For a rational polynomial observation $f$ of degree $`D>0`$, choose a positive integer $L$ clearing its coefficients and let $F$ be the homogeneous degree-$D$ polynomial with integer coefficients obtained by homogenizing $Lf$ using the final coordinate. The sequence
 
-$$u_n=F(B^n w)=(q C^n)^D L f(y_n)$$
+```math
+u_n=F(B^n w)=(q C^n)^D L f(y_n)
+```
 
 is an integer sequence with the desired zero set. Constant polynomials are handled directly.
 
 Let $s$ be the dimension of $B$. Each degree-$D$ monomial is a coordinate of the $D$-fold tensor power, so one can construct an integer row functional $\lambda$ on $(\mathbb Z^s)^{\otimes D}$ with $F(v)=\lambda v^{\otimes D}$. For example, assign its monomial coefficient to the ordered tensor coordinate with indices in increasing order and zero to the other permutations. Consequently
 
-$$u_n=\lambda(B^{\otimes D})^n w^{\otimes D}.$$
+```math
+u_n=\lambda(B^{\otimes D})^n w^{\otimes D}.
+```
 
-By Cayley–Hamilton the monic integer characteristic polynomial of $B^{\otimes D}$ yields a constant-coefficient integer linear recurrence for $u_n$. Its coefficients and enough initial terms are computable by finite integer arithmetic. This remains true for singular matrices and repeated eigenvalues. In the released recurrence convention recStep reverses the order of the coefficient indices, so reverse the usual coefficients when encoding the recurrence.
+By Cayley–Hamilton the monic integer characteristic polynomial of $B^{\otimes D}$ yields a constant-coefficient integer linear recurrence for $`u_n`$. Its coefficients and enough initial terms are computable by finite integer arithmetic. This remains true for singular matrices and repeated eigenvalues. In the released recurrence convention recStep reverses the order of the coefficient indices, so reverse the usual coefficients when encoding the recurrence.
 
 ## Step 3. Exact ultimately periodic word
 
-SkolemZeroSet in the archive returns a finite list of indices and a finite list of pairs $(a,p)$ representing the progression $n\ge a$ and $n\bmod p=a\bmod p$. For $p=0$, Lean's natural-number remainder convention gives $n\bmod0=n$, so that pair denotes just $\{a\}$. Remove these from the progression list and add them to the singleton list.
+SkolemZeroSet in the archive returns a finite list of indices and a finite list of pairs $(a,p)$ representing the progression $n\ge a$ and $n\bmod p=a\bmod p$. For $p=0$, Lean's natural-number remainder convention gives $n\bmod0=n$, so that pair denotes just $`\{a\}`$. Remove these from the progression list and add them to the singleton list.
 
 For each observation, take a cutoff $T$ strictly above every singleton index and every progression start (or $0$ if both lists are empty), and take the least common multiple of the positive progression periods (or $1$ if none). Beyond $T$ the membership test depends only on the residue class modulo that positive period. Alternatively the explicit skolemZerosPeriodic_explicit in the bundle gives a directly computable period and cutoff and the same construction by finite evaluations.
 

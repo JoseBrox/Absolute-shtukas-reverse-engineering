@@ -4,73 +4,83 @@
 
 ## U1. A family theorem
 
-Let $S$ be an integral scheme of finite type over a field of characteristic zero. Let $\pi:\mathcal C\to S$ be a proper flat family of curves of arithmetic genus $g\ge1$, with geometrically connected reduced fibers, smooth generic fiber, and sections $P,Q_1,\ldots,Q_n$ in the relative smooth locus, pairwise disjoint. A generically smooth stable marked family is a particular case. We will work locally on $S$; no global triviality of a bundle on $S$ is required.
+Let $S$ be an integral scheme of finite type over a field of characteristic zero. Let $\pi:\mathcal C\to S$ be a proper flat family of curves of arithmetic genus $g\ge1$, with geometrically connected reduced fibers, smooth generic fiber, and sections $`P,Q_1,\ldots,Q_n`$ in the relative smooth locus, pairwise disjoint. A generically smooth stable marked family is a particular case. We will work locally on $S$; no global triviality of a bundle on $S$ is required.
 
-The section $P$ is a relative effective Cartier divisor. Zariski-locally on the base, we may choose a regular relative parameter $u$ on a neighborhood of the image of $P$, generating its ideal there. Indeed, choose a local generator near a point of the section, then shrink the base so the section remains in that neighborhood. The map given by $u$ is étale along the section. The finite principal-part bundles $J_{1,k}=\pi_*(\mathcal O(kP)/\mathcal O)$ have the resulting local bases $u^{-1},\ldots,u^{-k}$ modulo regular functions. Write $H=R^1\pi_*\mathcal O_{\mathcal C}$.
+The section $P$ is a relative effective Cartier divisor. Zariski-locally on the base, we may choose a regular relative parameter $u$ on a neighborhood of the image of $P$, generating its ideal there. Indeed, choose a local generator near a point of the section, then shrink the base so the section remains in that neighborhood. The map given by $u$ is étale along the section. The finite principal-part bundles $`J_{1,k}=\pi_*(\mathcal O(kP)/\mathcal O)`$ have the resulting local bases $u^{-1},\ldots,u^{-k}$ modulo regular functions. Write $`H=R^1\pi_*\mathcal O_{\mathcal C}`$.
 
 The cohomology and base-change theorem makes $H$ a vector bundle of rank $g$, with formation commuting with base change: on every geometric fiber the proper geometrically connected reduced curve has $h^0(\mathcal O)=1$, and its arithmetic genus is the constant $g$. Equivalently the derived cohomology complex of the proper flat family has constant cohomology ranks in degrees zero and one. The boundary maps from principal parts to $H$ commute with base change.
 
-**Theorem U1.** On each affine base open on which the parameter and $H$ are trivialized, there is a proper birational modification $S'\to S$ that is an isomorphism over the smooth-fiber locus and a Zariski open cover of $S'$ on which normalized pole functions of every fixed finite list of orders $k\ge2g$ exist as sections of $\mathcal O_{\mathcal C_{S'}}(kP)$. They have coefficient one at $u^{-k}$, no higher pole, and are regular away from $P$, including at all marked sections.
+**Theorem U1.** On each affine base open on which the parameter and $H$ are trivialized, there is a proper birational modification $S'\to S$ that is an isomorphism over the smooth-fiber locus and a Zariski open cover of $S'$ on which normalized pole functions of every fixed finite list of orders $k\ge2g$ exist as sections of $`\mathcal O_{\mathcal C_{S'}}(kP)`$. They have coefficient one at $u^{-k}$, no higher pole, and are regular away from $P$, including at all marked sections.
 
 If the base is not normal, the modification may also normalize its smooth-fiber locus; in that case the asserted isomorphism over that locus is restricted to its normal part. In the applications below we can and do take the base normal.
 
-**Proof.** Work on one of the indicated affine opens, with $S$ integral. Let $A$ denote the $g\times(2g-1)$ matrix whose columns are the images in $H$ of $u^{-1},\ldots,u^{-(2g-1)}$. Let $b_k$ be the column that is the image of $u^{-k}$. At a smooth fiber, the generic Riemann–Roch computation gives full rank $g$ for $A$, since $H^1(\mathcal O((2g-1)P))=0$. Thus the ideal $I$ of its $g\times g$ minors is nonzero and is the unit ideal over the smooth-fiber locus.
+**Proof.** Work on one of the indicated affine opens, with $S$ integral. Let $A$ denote the $g\times(2g-1)$ matrix whose columns are the images in $H$ of $u^{-1},\ldots,u^{-(2g-1)}$. Let $`b_k`$ be the column that is the image of $u^{-k}$. At a smooth fiber, the generic Riemann–Roch computation gives full rank $g$ for $A$, since $H^1(\mathcal O((2g-1)P))=0$. Thus the ideal $I$ of its $g\times g$ minors is nonzero and is the unit ideal over the smooth-fiber locus.
 
 Take the blowup of $I$ and normalize it. The blowup is projective, and normalization is finite for schemes of finite type over a field, so the resulting $S'$ is proper over this affine base. The normalized blowup is integral and normal, and is birational over the base; over its normal smooth-fiber locus it is unchanged. Pull back the family and the trivializations.
 
-On a standard affine chart of this normalized blowup, the pullback of $I$ is generated by a chosen nonzero minor $d=\det A_J$, where $A_J$ is the square submatrix of $A$ with a specified list $J$ of $g$ columns. Such charts cover, by the construction of the blowup and finite normalization. The matrix is invertible over the common function field.
+On a standard affine chart of this normalized blowup, the pullback of $I$ is generated by a chosen nonzero minor $`d=\det A_J`$, where $`A_J`$ is the square submatrix of $A$ with a specified list $J$ of $g$ columns. Such charts cover, by the construction of the blowup and finite normalization. The matrix is invertible over the common function field.
 
 Consider the rational vector
 
-$$x=A_J^{-1}b_k.$$
+```math
+x=A_J^{-1}b_k.
+```
 
-We prove that all its entries are regular on the chart. Let $V$ be the local DVR at any height-one point of the chart. Pulling back the family to $V$ preserves properness, flatness, the geometrically connected reduced special fiber, and the smooth section. Its generic fiber is smooth of genus $g$. Chapter 9 applies also to equal-characteristic-zero DVRs: its bounded-coefficient proof uses only a discretely valued field of characteristic zero, the formal smooth chart and Weierstrass preparation over its completion. Hence $b_k$ lies in the $V$-module generated by the columns of $A$, by I2 and base change for $H$.
+We prove that all its entries are regular on the chart. Let $V$ be the local DVR at any height-one point of the chart. Pulling back the family to $V$ preserves properness, flatness, the geometrically connected reduced special fiber, and the smooth section. Its generic fiber is smooth of genus $g$. Chapter 9 applies also to equal-characteristic-zero DVRs: its bounded-coefficient proof uses only a discretely valued field of characteristic zero, the formal smooth chart and Weierstrass preparation over its completion. Hence $`b_k`$ lies in the $V$-module generated by the columns of $A$, by I2 and base change for $H$.
 
-Each numerator in Cramer's rule for $x$ is a determinant in which one column of $A_J$ is replaced by $b_k$. By the preceding membership, multilinearity expresses that determinant as a $V$-linear combination of minors of $A$. All those minors belong to $dV$ since $I$ is generated by $d$ on the chart. The quotient numerator/$d$ is therefore in $V$. This holds at every height-one point. A noetherian normal domain is the intersection of its height-one DVRs inside its fraction field, so every coordinate of $x$ is regular on the affine chart.
+Each numerator in Cramer's rule for $x$ is a determinant in which one column of $`A_J`$ is replaced by $`b_k`$. By the preceding membership, multilinearity expresses that determinant as a $V$-linear combination of minors of $A$. All those minors belong to $dV$ since $I$ is generated by $d$ on the chart. The quotient numerator/$d$ is therefore in $V$. This holds at every height-one point. A noetherian normal domain is the intersection of its height-one DVRs inside its fraction field, so every coordinate of $x$ is regular on the affine chart.
 
 The relative principal part
 
-$$u^{-k}-\sum_{j\in J}x_j u^{-j}$$
+```math
+u^{-k}-\sum_{j\in J}x_j u^{-j}
+```
 
-now has zero boundary in $H$: this is precisely the defining matrix identity $A_Jx=b_k$, and it holds on the chart, not only generically. By the long exact sequence of relative cohomology it lifts locally to a section of $\pi_*\mathcal O(kP)$. On an affine chart one can also take a global lift there: the Leray spectral sequence over the affine base identifies the obstruction group with the global sections of $H$, so the zero boundary is the full obstruction. This produces a pole function $F_k$ with the required leading coefficient; all other polar terms are of order at most $2g-1$. It is a section of $\mathcal O(kP)$, so regular on the complement of the section. Repeat for the finite list of $k$. ∎
+now has zero boundary in $H$: this is precisely the defining matrix identity $`A_Jx=b_k`$, and it holds on the chart, not only generically. By the long exact sequence of relative cohomology it lifts locally to a section of $`\pi_*\mathcal O(kP)`$. On an affine chart one can also take a global lift there: the Leray spectral sequence over the affine base identifies the obstruction group with the global sections of $H$, so the zero boundary is the full obstruction. This produces a pole function $`F_k`$ with the required leading coefficient; all other polar terms are of order at most $2g-1$. It is a section of $\mathcal O(kP)$, so regular on the complement of the section. Repeat for the finite list of $k$. ∎
 
-**Why the modification is useful.** The high-pole maps are already integral on every test DVR, by I2. The normalized blowup converts these one-dimensional statements into regular coefficients in a multi-parameter family. Without this step, solving the residue equations by dividing by an arbitrary minor could lead to apparent poles along the degenerating locus. We do not assert that the original direct images $\pi_*\mathcal O(kP)$ are vector bundles with arbitrary base change at the boundary.
+**Why the modification is useful.** The high-pole maps are already integral on every test DVR, by I2. The normalized blowup converts these one-dimensional statements into regular coefficients in a multi-parameter family. Without this step, solving the residue equations by dividing by an arbitrary minor could lead to apparent poles along the degenerating locus. We do not assert that the original direct images $`\pi_*\mathcal O(kP)`$ are vector bundles with arbitrary base change at the boundary.
 
 ## U2. A uniform complex metric comparison
 
-Assume now that the base and family are defined over a subfield of $\mathbb C$, and work on their complex analytic spaces. Let $B$ be a compact subset of $S(\mathbb C)$. Fix any continuous positive Hermitian metric on the cotangent line $\mathcal L=P^*\Omega^1_{\mathcal C/S}$ (a line bundle because the section is smooth). The metric is specified independently of the choice of pole functions or disc.
+Assume now that the base and family are defined over a subfield of $\mathbb C$, and work on their complex analytic spaces. Let $B$ be a compact subset of $S(\mathbb C)$. Fix any continuous positive Hermitian metric on the cotangent line $`\mathcal L=P^*\Omega^1_{\mathcal C/S}`$ (a line bundle because the section is smooth). The metric is specified independently of the choice of pole functions or disc.
 
-**Theorem U2.** There is a constant $C_B$ such that at every smooth fiber over $B$, and for every reference formal parameter $t$ at $P$ on that fiber, a normalized marked disc of Chapter 6 can be chosen with scale $\mu$ satisfying
+**Theorem U2.** There is a constant $`C_B`$ such that at every smooth fiber over $B$, and for every reference formal parameter $t$ at $P$ on that fiber, a normalized marked disc of Chapter 6 can be chosen with scale $\mu$ satisfying
 
-$$-\log|\mu|\le -\log\|dt\|_{\mathcal L}+C_B.$$
+```math
+-\log|\mu|\le -\log\|dt\|_{\mathcal L}+C_B.
+```
 
-The constant depends on the family, the compact subset and the prescribed metric, not on the fiber, the reference parameter or the selected pole order in $[2g,4g]$.
+The constant depends on the family, the compact subset and the prescribed metric, not on the fiber, the reference parameter or the selected pole order in $`[2g,4g]`$.
 
 **Proof.** Cover $B$ by finitely many base neighborhoods with compact subsets contained in the affine opens used in U1. This is possible by local compactness of the complex spaces and the openness of the affine cover. On each such affine open pull back the corresponding compact subset to the proper normalized blowup; its inverse image is compact because the map on complex points is proper.
 
-Use the finitely many pole orders $2g,\ldots,4g$ in U1. At a point of the inverse image of the compact subset, the chart parameter $u$ defines an étale map to the product of the base and the affine line near the section. In complex analytic spaces an étale morphism is a local isomorphism. It therefore supplies a neighborhood in which the fibers contain a common coordinate disc $|u|<r_0$ about the section, for a positive $r_0$, after shrinking the base neighborhood. This argument also applies at a singular fiber because the section lies in the smooth locus.
+Use the finitely many pole orders $2g,\ldots,4g$ in U1. At a point of the inverse image of the compact subset, the chart parameter $u$ defines an étale map to the product of the base and the affine line near the section. In complex analytic spaces an étale morphism is a local isomorphism. It therefore supplies a neighborhood in which the fibers contain a common coordinate disc $`|u|<r_0`$ about the section, for a positive $`r_0`$, after shrinking the base neighborhood. This argument also applies at a singular fiber because the section lies in the smooth locus.
 
-For each of the finitely many functions $F_k$, the expression $u^k F_k$ is regular near the section and equals one on it. By continuity, after shrinking the chart and the radius, arrange that its modulus is at most $3/2$ on the coordinate disc $|u|\le r$ uniformly in that base neighborhood. The marked values $F_k(Q_i)$ are regular functions on the base because the marks are disjoint from $P$; on a possibly smaller relatively compact neighborhood they have a common finite upper bound in modulus.
+For each of the finitely many functions $`F_k`$, the expression $`u^k F_k`$ is regular near the section and equals one on it. By continuity, after shrinking the chart and the radius, arrange that its modulus is at most $3/2$ on the coordinate disc $|u|\le r$ uniformly in that base neighborhood. The marked values $`F_k(Q_i)`$ are regular functions on the base because the marks are disjoint from $P$; on a possibly smaller relatively compact neighborhood they have a common finite upper bound in modulus.
 
-Choose a nonzero constant $\nu$ of sufficiently small absolute value, with $|\nu|\le r/2$, and additionally $|\nu|^k |F_k(Q_i)|\le1$ for every $k,i$. Cauchy's estimate applied to the analytic function $u^kF_k$ proves that the coefficient of degree $j\ge1$ after substitution $u=\nu X$ is bounded by $(3/2)2^{-j}<1$. The constant coefficient is one. Hence the functions $\nu^kF_k$ satisfy all normalized pole-band and marked conditions in the new variable $X$.
+Choose a nonzero constant $\nu$ of sufficiently small absolute value, with $|\nu|\le r/2$, and additionally $`|\nu|^k |F_k(Q_i)|\le1`$ for every $k,i$. Cauchy's estimate applied to the analytic function $`u^kF_k`$ proves that the coefficient of degree $j\ge1$ after substitution $u=\nu X$ is bounded by $`(3/2)2^{-j}<1`$. The constant coefficient is one. Hence the functions $`\nu^kF_k`$ satisfy all normalized pole-band and marked conditions in the new variable $X$.
 
-The inverse image of the compact subset has a finite subcover by these neighborhoods, so only finitely many positive scales are needed. The continuous positive norm $\|du\|_{\mathcal L}$ is bounded above in the same neighborhoods after restricting to compact closures. In reference parameter $t$, write $u=\lambda t+\cdots$. The disc scale is $\mu=\nu/\lambda$, whereas $\|dt\|_{\mathcal L}=|\lambda|^{-1}\|du\|_{\mathcal L}$. Consequently
+The inverse image of the compact subset has a finite subcover by these neighborhoods, so only finitely many positive scales are needed. The continuous positive norm $`\|du\|_{\mathcal L}`$ is bounded above in the same neighborhoods after restricting to compact closures. In reference parameter $t$, write $u=\lambda t+\cdots$. The disc scale is $\mu=\nu/\lambda$, whereas $`\|dt\|_{\mathcal L}=|\lambda|^{-1}\|du\|_{\mathcal L}`$. Consequently
 
-$$-\log|\mu|=-\log\|dt\|_{\mathcal L}+\log\|du\|_{\mathcal L}-\log|\nu|.$$
+```math
+-\log|\mu|=-\log\|dt\|_{\mathcal L}+\log\|du\|_{\mathcal L}-\log|\nu|.
+```
 
 The finitely many local choices give a uniform upper bound for the final two terms. Taking the maximum over the initial finite cover proves the theorem. ∎
 
-If the family, fiber and charts are defined algebraically over a number field and the fiber belongs to the smooth locus of a normal base, the modification is an isomorphism there. One can choose the specialized $F_k$ over the fiber's field and take a sufficiently small positive rational $\nu$ in the above construction. For an algebraic embedding into $\mathbb C$, the resulting Laurent coefficients then belong to that field. Thus the analytic construction can be used in the number-field formulation, not only with arbitrary complex coefficients. The local parameter and Hodge trivializations may be chosen algebraically on the indicated affine neighborhoods.
+If the family, fiber and charts are defined algebraically over a number field and the fiber belongs to the smooth locus of a normal base, the modification is an isomorphism there. One can choose the specialized $`F_k`$ over the fiber's field and take a sufficiently small positive rational $\nu$ in the above construction. For an algebraic embedding into $\mathbb C$, the resulting Laurent coefficients then belong to that field. Thus the analytic construction can be used in the number-field formulation, not only with arbitrary complex coefficients. The local parameter and Hodge trivializations may be chosen algebraically on the indicated affine neighborhoods.
 
 ## Arithmetic interpretation for a fixed family
 
-Suppose a family of the preceding type is given over a proper arithmetic base, or over an appropriate proper base after the extensions needed for stable reduction, and the algebraic point in question extends at finite places to such a marked model. Give the cotangent line its integral model norms at finite places and a specified continuous metric at infinity. At finite places I3 gives an admissible disc whose scale cost equals the degree contribution of the reference cotangent frame: an integral parameter $u$ has $\|du\|_v=1$, and the scale relative to $t$ is $\lambda^{-1}$. Thus $-\log|\mu_v|=-\log\|dt\|_v$ for these choices.
+Suppose a family of the preceding type is given over a proper arithmetic base, or over an appropriate proper base after the extensions needed for stable reduction, and the algebraic point in question extends at finite places to such a marked model. Give the cotangent line its integral model norms at finite places and a specified continuous metric at infinity. At finite places I3 gives an admissible disc whose scale cost equals the degree contribution of the reference cotangent frame: an integral parameter $u$ has $`\|du\|_v=1`$, and the scale relative to $t$ is $\lambda^{-1}$. Thus $`-\log|\mu_v|=-\log\|dt\|_v`$ for these choices.
 
 At infinity U2 gives the inequality in the same direction, uniformly on any compact complex base subset. If the complex base is proper, take it all. Summing and dividing by field degree gives, for such a family and the indicated metric,
 
-$$h_{\rm disc}\le h_{\mathcal L}+C,$$
+```math
+h_{\mathrm{disc}}\le h_{\mathcal L}+C,
+```
 
-where $h_{\rm disc}$ here denotes the infimum of normalized costs of the constructed admissible discs, and $h_{\mathcal L}$ is the normalized arithmetic degree of the pulled-back cotangent line with those model and Hermitian metrics. If one takes the infimum over a larger class of discs, the upper inequality remains valid. No lower bound is asserted, and the existence of the infimum as a finite real number for all allowed extensions is not concluded.
+where $`h_{\mathrm{disc}}`$ here denotes the infimum of normalized costs of the constructed admissible discs, and $`h_{\mathcal L}`$ is the normalized arithmetic degree of the pulled-back cotangent line with those model and Hermitian metrics. If one takes the infimum over a larger class of discs, the upper inequality remains valid. No lower bound is asserted, and the existence of the infimum as a finite real number for all allowed extensions is not concluded.
 
 The arithmetic statement presupposes compatible finite-place model norms and existence of the specified stable models; U1–U2 by themselves are results on a given family. A complete treatment of moduli-wide descent and effectivity is a separate task.
 
@@ -78,8 +88,10 @@ The arithmetic statement presupposes compatible finite-place model norms and exi
 
 This proves one direction of a geometrically meaningful disc-to-cotangent comparison with uniformity across complex degenerations of a given stable family. It does not show
 
-$$h_{\mathcal L}\le (1+\epsilon)(r+d)+C_\epsilon$$
+```math
+h_{\mathcal L}\le (1+\epsilon)(r+d)+C_\epsilon
+```
 
 with the reduced conductor $r$ and normalized discriminant $d$. Such a global inequality would give the desired sharp upper disc-height estimate, and then the pluriform bounds follow from J4. Chapter 8 shows that the corresponding genus-zero radius bound is already equivalent to abc.
 
-The reverse metric comparison, the treatment of all moduli and all number fields, and effective control of $C_B$ are also open. In particular compactness provides qualitative uniformity here but not the huge explicit constants in the supplied Lean targets. The next genuinely arithmetic step must constrain the cotangent degree itself.
+The reverse metric comparison, the treatment of all moduli and all number fields, and effective control of $`C_B`$ are also open. In particular compactness provides qualitative uniformity here but not the huge explicit constants in the supplied Lean targets. The next genuinely arithmetic step must constrain the cotangent degree itself.

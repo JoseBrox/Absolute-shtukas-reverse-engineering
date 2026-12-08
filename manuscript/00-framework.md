@@ -26,18 +26,22 @@ The BMY and height statements employ determinants and local/Archimedean differen
 
 ## Conventions
 
-For a number field $K$, write $d=[K:\mathbb Q]$. At a finite prime $v$, use $|x|_v=(Nv)^{-\operatorname{ord}_v(x)}$. At a complex place use the ordinary complex absolute value with weight two, and weight one at real places. Thus the product formula holds. Arithmetic degrees and absolute logarithmic heights divide the sum by $d$.
+For a number field $K$, write $`d=[K:\mathbb Q]`$. At a finite prime $v$, use $`|x|_v=(Nv)^{-\mathop{\mathrm{ord}}_v(x)}`$. At a complex place use the ordinary complex absolute value with weight two, and weight one at real places. Thus the product formula holds. Arithmetic degrees and absolute logarithmic heights divide the sum by $d$.
 
 For a finite set $B$ of finite primes,
 
-$$r_K(B)=d^{-1}\sum_{v\in B}\log Nv,\qquad d_K=d^{-1}\log|\operatorname{Disc}K|.$$
+```math
+r_K(B)=d^{-1}\sum_{v\in B}\log Nv,\qquad d_K=d^{-1}\log|\mathop{\mathrm{Disc}}K|.
+```
 
-We use $s_N=N(N-1)/2$ for the triangular jet weight.
+We use $`s_N=N(N-1)/2`$ for the triangular jet weight.
 
 ## First benchmark
 
 For a fixed smooth projective curve $X$ and reduced divisor $D$, the comparison should ultimately yield, with suitable degree bounds and exceptions,
 
-$$h_{K_X+D}(P)\le N_D^{(1)}(P)+d(P)+\varepsilon h_A(P)+O(1).$$
+```math
+h_{K_X+D}(P)\le N_D^{(1)}(P)+d(P)+\varepsilon h_A(P)+O(1).
+```
 
 This is a Vojta target, not a new axiom. Proving it by simply postulating an equivalent global determinant estimate does not advance the foundational problem. Chapter 3 makes that warning precise even for abc.

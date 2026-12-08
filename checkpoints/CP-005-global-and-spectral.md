@@ -4,11 +4,13 @@
 
 The new effective benchmark (Chapter 11) uses the established von Känel S-unit bound, independently of all announced targets. For a rational marked line with $n$ omitted marks and reduced bad support $S$, the optimal embedded-disc cost is bounded by
 
-$$(n-2)\left(192N_S(\log(128N_S))^2+65\right),\quad N_S=\prod_{p\in S}p.$$
+```math
+(n-2)\left(192N_S(\log(128N_S))^2+65\right),\quad N_S=\prod_{p\in S}p.
+```
 
 This is weak (exponential in logarithmic conductor), not the sharp bound and not a novel Diophantine estimate.
 
-The finite Galois construction in Chapter 12 keeps the local system separate from the coefficient-Frobenius maps. It obtains the genuine Artin factors at unramified primes, including explicit noncommuting $S_3$ Frobenius classes. A regularized determinant made of the higher-power prime terms is holomorphic and nonzero for $\Re(s)>1/2$; the remaining prime-linear term is precisely where new global analytic information is required. The construction does not supply an intrinsic absolute realization, the Archimedean factors, or a trace/positivity theorem for zeros.
+The finite Galois construction in Chapter 12 keeps the local system separate from the coefficient-Frobenius maps. It obtains the genuine Artin factors at unramified primes, including explicit noncommuting $`S_3`$ Frobenius classes. A regularized determinant made of the higher-power prime terms is holomorphic and nonzero for $`\Re(s)>1/2`$; the remaining prime-linear term is precisely where new global analytic information is required. The construction does not supply an intrinsic absolute realization, the Archimedean factors, or a trace/positivity theorem for zeros.
 
 ## Next steps (master-plan order)
 

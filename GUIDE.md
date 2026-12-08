@@ -6,7 +6,9 @@
 
 The integer $12=2^2\cdot3$ has deformation
 
-$$[12]_q=\Phi_2\Phi_3\Phi_4\Phi_6\Phi_{12},\qquad [12]_1=12.$$
+```math
+[12]_q=\Phi_2\Phi_3\Phi_4\Phi_6\Phi_{12},\qquad [12]_1=12.
+```
 
 At $q=1$, the prime-power factors contribute $2,3,2$ and the remaining factors contribute one. Successive cyclotomic layers therefore encode prime exponents. The Habiro completion packages compatible expansions at roots of unity, but the layers cannot be chosen independently: their integral overlaps have nontrivial indices.
 
@@ -16,13 +18,15 @@ At $q=1$, the prime-power factors contribute $2,3,2$ and the remaining factors c
 
 ## 2. Why count a prime only once?
 
-For a positive coprime triple $a+b=c$, let $R=\operatorname{rad}(abc)$. The sharp abc conjecture asserts that for every $\varepsilon>0$,
+For a positive coprime triple $a+b=c$, let $R=\mathop{\mathrm{rad}}(abc)$. The sharp abc conjecture asserts that for every $`\varepsilon>0`$,
 
-$$\log c\le(1+\varepsilon)\log R+C_\varepsilon.$$
+```math
+\log c\le(1+\varepsilon)\log R+C_\varepsilon.
+```
 
 For example $1+8=9$ has radical $6$: the reduced conductor charges only $\log2+\log3$, although the full contact orders are three and two. The marked projective line $(0,1,\infty,a/c)$ degenerates at those primes. The challenge is to relate its global height to reduced support rather than to full contact depth.
 
-Locally, the Frobenius defect $(t-t^p)/p$ generates a lattice enlargement by index $p$ when $t\in p\mathbb Z_p$ is nonzero, regardless of the depth of $t$. [Chapter 2](manuscript/02-logarithmic.md) relates this one-layer modification to the conductor and different. Local truncation is necessary but does not prove a global estimate.
+Locally, the Frobenius defect $(t-t^p)/p$ generates a lattice enlargement by index $p$ when $`t\in p\mathbb Z_p`$ is nonzero, regardless of the depth of $t$. [Chapter 2](manuscript/02-logarithmic.md) relates this one-layer modification to the conductor and different. Local truncation is necessary but does not prove a global estimate.
 
 ## 3. The geometry is now intrinsic
 
@@ -34,9 +38,11 @@ Read [Chapter 13](manuscript/13-intrinsic-disc-metric.md) for the qualitative co
 
 [Chapter 16](manuscript/16-global-cornerstone.md) formulates the desired bound for the actual stable cotangent degree:
 
-$$h_\psi^{\rm st}\le(1+\varepsilon)(r_K+d_K)+C.$$
+```math
+h_\psi^{\mathrm{st}}\le(1+\varepsilon)(r_K+d_K)+C.
+```
 
-Here $r_K$ is reduced bad support and $d_K$ is normalized discriminant. This is equivalent to abc in the rational four-pointed benchmark; more generally it would imply curve Vojta. The local metric comparison does not imply it.
+Here $`r_K`$ is reduced bad support and $`d_K`$ is normalized discriminant. This is equivalent to abc in the rational four-pointed benchmark; more generally it would imply curve Vojta. The local metric comparison does not imply it.
 
 Ordinary Kähler differentials of number fields vanish generically. [Chapter 18](manuscript/18-arithmetic-differential-lattice.md) instead constructs a logarithmic Leibniz module additive on the chosen equation, following Pasten. Its metrized quotient has degree essentially $\log R-\log c$.
 

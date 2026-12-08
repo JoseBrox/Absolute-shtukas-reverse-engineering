@@ -4,9 +4,9 @@
 
 ## Why coefficient Frobenius is not geometric Frobenius
 
-For C1, specialization at $q=1$ gives rational linear operators $\Phi_n(1)$ on a fixed rational vector space. This is well-defined since $[n]_1=n$ is invertible over $\mathbb Q$. The cocycle, because every $\psi_n$ becomes the identity, forces all these operators to commute.
+For C1, specialization at $q=1$ gives rational linear operators $`\Phi_n(1)`$ on a fixed rational vector space. This is well-defined since $`[n]_1=n`$ is invertible over $\mathbb Q$. The cocycle, because every $`\psi_n`$ becomes the identity, forces all these operators to commute.
 
-A faithful representation of a finite Galois group such as $S_3$ cannot in general be realized by identifying these operators directly with its Frobenius elements. Chebotarev gives primes with transposition and three-cycle Frobenius classes; no transposition commutes with a three-cycle. This only rules out that direct identification. It does not exclude richer realizations or descent of cyclotomic objects.
+A faithful representation of a finite Galois group such as $`S_3`$ cannot in general be realized by identifying these operators directly with its Frobenius elements. Chebotarev gives primes with transposition and three-cycle Frobenius classes; no transposition commutes with a three-cycle. This only rules out that direct identification. It does not exclude richer realizations or descent of cyclotomic objects.
 
 A successful category must distinguish base Frobenius from nonabelian geometric/Galois realization. Kottwitz's gerbe-based generic-shtuka analogue, discussed by Scholze, and prismatic/Habiro descent are relevant established structures. A comparison with them is a separate open task, not a claim that either already supplies the announced theory.
 

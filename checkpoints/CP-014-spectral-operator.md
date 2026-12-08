@@ -6,9 +6,9 @@
 
 For length $L$, explicit constants $B,Y$ determined by the conductor, gamma factors and finitely many prime traces give
 
-$$
+```math
 Q_\rho(f)\ge\|f\|^2-(B+1)\frac1{2\pi}\int_{-Y}^Y|\widehat f(y)|^2dy.
-$$
+```
 
 Every strictly negative subspace has dimension less than $(B+1)LY/\pi$. Moreover, on the subspace with sufficiently many initial polynomial moments zero, the form is uniformly strictly positive. This holds for every fixed support length. It does not prove positivity on the remaining directions or control the cross terms.
 

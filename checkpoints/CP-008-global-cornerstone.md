@@ -2,7 +2,7 @@
 
 **Track:** F0.5c. **Status:** exact target isolated; conditional fixed-curve Vojta transfer; unconditional obstruction and Frobenius identities. The sharp inequality is still open.
 
-[Chapter 16](../manuscript/16-global-cornerstone.md) formulates GP for the intrinsic stable cotangent line. If independently proved, GP gives bounded-degree curve Vojta via the moving-mark cotangent line $\omega_X(Q)$. The function-field logarithmic differential proves the correct Riemann–Hurwitz inequality and identifies the missing arithmetic substitute for the base differential line. Ordinary number-field Kähler differentials have generic rank zero.
+[Chapter 16](../manuscript/16-global-cornerstone.md) formulates GP for the intrinsic stable cotangent line. If independently proved, GP gives bounded-degree curve Vojta via the moving-mark cotangent line $`\omega_X(Q)`$. The function-field logarithmic differential proves the correct Riemann–Hurwitz inequality and identifies the missing arithmetic substitute for the base differential line. Ordinary number-field Kähler differentials have generic rank zero.
 
 The new negative result GP3 is stronger than the bare determinant test in Chapter 3: on the four-pointed moduli line no nonzero fixed algebraic rational comparison from $\psi^{\otimes m}$ to a smaller-degree target can have finite-place operator norms bounded by reduced support. A pole, a fixed splitting prime, and arbitrarily deep approximations to the pole give a contradiction. A finite library of such global maps also fails by simultaneous approximation. This does not rule out genuinely arithmetic, prime-dependent constructions or globally compensated losses.
 
