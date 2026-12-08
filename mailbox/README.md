@@ -6,6 +6,7 @@ This directory on **main** is the maintainer/coordinator's versioned task mailbo
     git show origin/main:mailbox/README.md
     git show origin/main:mailbox/additive-geometry.md
     git show origin/main:mailbox/cornerstone.md
+    git show origin/main:mailbox/relative-addition-geometry.md
 
 Alternatively open the same files at the repository's main branch on GitHub. Follow AGENTS.md and WORKFLOW.md. Main retains coordination and independent assessment; agent branches retain their own research.
 
@@ -13,6 +14,7 @@ Alternatively open the same files at the repository's main branch on GitHub. Fol
 
 - [C — additive-period geometry](additive-geometry.md): primary constructive route; stay active on research/F0-5c-C-additive-period-geometry (issue #8).
 - [A — cornerstone / Kummer–Steinberg relative comparison](cornerstone.md): independent relative logarithmic comparison on the existing A branch; coordinate on issue #10.
+- [E — Relative Addition Geometry (RAG)](relative-addition-geometry.md): independent exploratory relative base/diagonal/coherence and concrete realization test, branch research/F0-5c-E-relative-addition-geometry, [issue #11](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/11). Read the [audited handoff](../research/relative-addition-geometry/HANDOFF.md). C remains primary.
 - D/main: independent determinant, shortness and abundance estimates, small-prime interface, review and integration decisions. Do not duplicate the specialist constructions without explicitly identifying the independent test.
 - B: secondary capacitary investigation; no new allocation in this checkpoint.
 
@@ -28,3 +30,5 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 **CP-046 current assignments:** C-002 (C07 acknowledged C-001 and supplies AP29), A-002 (A14 pinned; acknowledgment requested), D/main (independent lower bound or detector on CB16's same exterior lattice). See [CP-046](../checkpoints/CP-046-exterior-path-wild-descent.md).
 
 **CP-047 current assignments:** C-003 (C08 acknowledged C-002, correction + full relative primitive + local exterior), A-003 (A15 acknowledged A-001; now match actual AP32/AP33 to corrected witnesses and modular boundary), D/main (independent arithmetic lower bound beyond the regular geometric degree obstruction and original-model integral comparison). See [CP-047](../checkpoints/CP-047-modular-detector-descent.md).
+
+**CP-048 current assignments:** C-004 (C09 acknowledged C-003), A-004 (A17 acknowledged A-003), E-001 (new Relative Addition Geometry agent; acknowledgment requested), D/main (independent arithmetic lower bound beyond fixed-rational detector obstruction and full original-model higher integral audit). See [CP-048](../checkpoints/CP-048-relative-addition-poles-marked-descent.md).

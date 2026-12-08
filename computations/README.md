@@ -252,3 +252,7 @@ Executed `python3 research/grh-comparison/check_collision_log_bk.py` with Python
 ## CP-047 modular jet and filtered descent checks
 
 Executed python3 research/grh-comparison/check_modular_jet.py (Python 3.13.5, SymPy 1.14.0): 12 even weights 2..24, 708 expansion coefficients, 1,184 jet identities, 3,086 local cases, 384 normalized moment identities, 1,440 Bezout cases, 2,285 wild descent cases; 9,087 counted identities/cases excluding weight counter. SHA-256 a9279109761992abd8799b52cb0302e5b71852dcab6962751a802f9a8ee06849, Git blob a3f7b3a3b434cb7eb3c4a480345e39032896db4c. Exact finite polynomial and model computations only, not period-ring or regulator computations. See [CP-047](../checkpoints/CP-047-modular-detector-descent.md).
+
+## CP-048 exact local addition and rational pole checks
+
+Executed python3 research/relative-addition-geometry/check_relative_addition.py (Python 3.13.5, standard library). Odd defect cases 6464, deep dyadic 3048, shallow dyadic 3136, identically zero 4, explicit shallow family 87, cusp/interior pole models 357; total 13,096 exact cases. SHA-256 fa85b01755af121c17fa803a7b04bc82018e7577a508ec702dbc16b4f49ab130, Git blob fb050e8bb7cda859d0570eb80fe2543ad61bc667. These are ordinary finite integer/rational calculations, not a computation of Gestalten, arithmetic cohomology or period rings. See [CP-048](../checkpoints/CP-048-relative-addition-poles-marked-descent.md).

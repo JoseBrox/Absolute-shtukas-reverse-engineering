@@ -51,6 +51,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-045](CP-045-collision-relative-comparison.md) | F0.5c-C/D/A: geometric collision divisor and local relative comparison | Full-height relative determinant; new shortness obstruction; local logarithmic repair and BK endpoint comparison on stated inputs; global map open |
 | [CP-046](CP-046-exterior-path-wild-descent.md) | F0.5c-C/D/A: exterior selection, relative path, wild descent | Full-height exterior lattice and large-deficit full-rank shortness; bounded invariant descent; independent lower bound/global map open |
 | [CP-047](CP-047-modular-detector-descent.md) | F0.5c-C/D/A: modular exterior detector, normalization and filtered descent | Nonzero algebraic relative detector with controlled norms and positive-degree obstruction; improved wild bounds; independent arithmetic lower bound/global comparison open |
+| [CP-048](CP-048-relative-addition-poles-marked-descent.md) | F0.5c-C/D/A/E: relative addition, rational detector poles and marked descent | New exploratory E track; exact local defect laws and fixed-map obstruction; bounded geometric log-pluriform descent; global detector open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
