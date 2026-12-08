@@ -39,5 +39,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [32](32-localized-habiro-descent.md) | Automatic localized finite étale extension and twisted-relative obstruction |
 | [33](33-spectral-implementation-and-strictness.md) | Rational spectral matrix implementation and conditional strict window positivity |
 | [34](34-trace-norm-obstruction.md) | General trace-dual quotient positivity and exact linear comparison norm |
+| [35](35-twisted-finite-stages.md) | Concrete twisted relative Habiro stages, exact CRT index and full faithfulness |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

@@ -79,3 +79,18 @@ All three printed CERTIFIED lower bound > 1/100. The first, using the default tr
 A JSON file supplies positive rational support length L (use rational strings), positive integer conductor, nonnegative integers d_plus, d_minus, trivial, and a traces array. Each trace entry is [p,j,re_lower,re_upper,im_lower,im_upper] for the actual trace on inertia invariants at prime p and power j, with rational endpoints (integer or rational string). Supply every p^j with j log p < L, including zero traces at ramified primes. These are **assumed certified input data**: the script checks cutoff coverage, but does not calculate the Galois groups or independently verify the conductor and traces. The chi5i and zeta_short files are elementary known examples. Optional trial is a list of [real,imag] rational coefficients of a polynomial in x=2t/L, starting at constant degree, whose value at both endpoints is zero and which is not identically zero.
 
 The lower routine takes a plateau beta, a frequency cutoff Y, numbers of cells and polynomial degree parameter m, working interval precision bits, digamma terms and gamma-n (Euler constant enclosure length). A successful certificate proves the strict target bound over the full form domain. "No lower certificate" does not imply a negative direction. Increasing the cutoff, polynomial order and precision may be needed. The upper routine similarly accepts --upper-Y, --upper-cells and --order. These are finite-parameter implementations: Chapter 33 proves existence of suitable refinements for strict bounds, but no automatic optimized global dovetailing is supplied. Very long windows can be impractical because the elementary prime enumeration and exact rational matrices grow rapidly. This is not a proof of positivity for all windows.
+
+## Twisted relative Habiro stages
+
+Run `python3 computations/check_twisted_stages.py` with Python 3 (standard library). The executed local calculation used ordinary integer cyclotomic residue matrices, fraction-free determinants, Hensel lifting in the cubic ring and DVR elimination modulo powers of 5 or 7. Output:
+
+```text
+m,p,base index exponent,twisted cubic exponent: 5 5 1 3
+m,p,base index exponent,twisted cubic exponent: 7 7 1 3
+m,p,base index exponent,twisted cubic exponent: 25 5 6 18
+m,p,base index exponent,twisted cubic exponent: 35 5 7 21
+m,p,base index exponent,twisted cubic exponent: 35 7 5 15
+Nonconstant overlap verified: alpha -> 2*alpha^2 modulo 5.
+```
+
+This checks TH2 in five actual stage/prime cases and the nonconstant overlap of TH5. The general proof is independent of the computation. No absolute trace or conjectural inequality is asserted.
