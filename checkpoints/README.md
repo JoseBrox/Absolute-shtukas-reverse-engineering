@@ -17,5 +17,6 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-011](CP-011-explicit-elliptic-metric.md) | F0.5d: explicit elliptic metric | Uniform genus-one constant proved; higher-genus constants open |
 | [CP-012](CP-012-prime-dependent-jets.md) | F0.5c: prime-dependent Taylor jets | Exact denominator truncation and optimal cancellation; global size bound open |
 | [CP-013](CP-013-integral-inertia.md) | F0.7: integral wild inertia | Exact reduction and refinement obstruction; absolute realization open |
+| [CP-014](CP-014-spectral-operator.md) | F0.8: bounded-support spectral operator | Finite negative-index and moment positivity bounds; global positivity open |
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.

@@ -58,7 +58,8 @@ Vocabulary:
 | RS5 | Unconditional support-dependent positivity bound and nonabelian example | Proved here | Ch. 17; not unrestricted positivity |
 | WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
 | F0.7 | Intrinsic nonabelian absolute descent | Open; integral local correction and refinement test established | Chs. 4, 12, 17, 21 |
-| F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open | Chs. 4, 12, 17 |
+| SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
+| F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open | Chs. 4, 12, 17, 22 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |
 | D5 | ERH + Artin implications | Conditional on inputs | Consequences/analytic |

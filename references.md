@@ -69,3 +69,7 @@ References to background results are not exhaustive at this initial stage. Befor
 ## Explicit elliptic uniformization
 
 - NIST Digital Library of Mathematical Functions, [§23.8(ii), equations 23.8.3 and 23.8.5](https://dlmf.nist.gov/23.8#ii), for the cosecant representation of Weierstrass functions. Chapter 19 gives the equivalent grouping directly from their defining series, with elementary quantitative estimates. Other standard inputs are complex elliptic uniformization, reduced lattice bases, Cauchy's estimate and Koebe's one-quarter theorem.
+
+## Bounded-support spectral forms
+
+- NIST DLMF, [§5.7(ii)](https://dlmf.nist.gov/5.7#ii), for the classical digamma series; the quantitative estimates in SP1 follow directly from the series. Standard analytic inputs in Chapter 22 are Plancherel, Bessel's inequality, Hilbert–Schmidt compactness and the representation theorem for densely defined closed lower-bounded Hermitian forms (e.g. T. Kato, *Perturbation Theory for Linear Operators*, Ch. VI, §2). No theorem of positivity of the Artin Weil form is used.
