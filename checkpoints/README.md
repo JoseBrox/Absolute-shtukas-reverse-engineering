@@ -54,3 +54,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 | [CP-040](CP-040-landau-and-iteration.md) | F0.8/F0.5c-B: Landau and neutral iteration | Conditional split-prime transfer; sharp capacity obstruction |
 
 | [CP-041](CP-041-C05-priority-audit.md) | F0.5c-C/D: CP-C05 reassessment | Actual arithmetic lattice; sharper finite budgets; Hodge bridge open |
+
+| [CP-042](CP-042-projection-inertia-smoothing.md) | F0.5c-D/F0.7/F0.5d/F0.6: recovered continuation | Projection, inertia torsion, explicit smoothing; global targets open |

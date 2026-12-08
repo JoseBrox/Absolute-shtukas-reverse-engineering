@@ -48,3 +48,33 @@ In rank one e_p=b_p, so the lower determinant estimate is exact and mere scalar 
 A10 supplies a genuine nonabelian Steinberg tower, but its direct quantum projection has a linear-height loss. C AP11–AP16 supplies the published elliptic regulator, explicit nontrivial filtered arrows and good-prime integrality; AP17–AP18 supplies full-rank symmetric columns but proves a linear local colength loss (at least h/3 in a denominator prime-power family), and the split Hodge determinant cancels its own Hodge height. GT1 suggests trying **paired** rather than one-direction lowering operations, with actual Frobenius compatibility and a flag count; GT2 supplies an exact abundance model, not an assertion that it occurs in the required regulator module. GT4 shows why an independently evaluated negative volume ratio is still necessary. The first open test is a relative cyclic-dilogarithm/elliptic-polylogarithm comparison with actual global short sections and an independent projection-denominator/Gram estimate on a prime-selectable family. The extra cost must be subpower after normalization by the genuine surviving rank, not just small relative to a large ambient symmetric power. Do not revive the false all-quotient positivity theorem or prescribe an off-leg exact-image condition.
 
 The companion script checks 800 finite-field alternating-pairing identities, 30 sharp integer valuation identities, 4500 exact rank-fraction bounds, and 122 cyclic-translation covering identities. The proofs above are not inferred from sampling.
+
+
+## GT6. Exact projection-denominator cost on an actual finite Galois packet
+
+This supplies a bounded projection ingredient of the GRH machinery independently of any proposed Hodge comparison. Let L/E/F be finite number fields with L/E Galois of degree n>1. In the nonabelian Steinberg level of A10 the group in this step is the center, E is its fixed field, [E:F]=n^2 and [L:F]=n^3. Write G=Gal(L/E). Give the actual trace-dual codifferent lattices M_L and M_E over O_F the normalized mean-square orbit metrics of Chapter 34. Write J=Tr_(L/E)(O_L), an O_E-ideal containing n O_E.
+
+The operators P_0=Tr_(L/E)/n and P=1-P_0 on L are orthogonal projections at every infinite embedding: the field automorphisms in G act isometrically, and averaging is orthogonal projection onto their invariant subspace. The second projection has rank [L:F]-[E:F]. Its image P M_L is an actual quotient lattice of M_L with its quotient metric; distinguish it from M_L intersect ker P_0.
+
+**Theorem GT6.** There is a canonical finite-module isomorphism
+$$
+\boxed{P M_L/(M_L\cap\ker P_0)\simeq M_E/(nJ^{-1}M_E).}
+$$
+In particular its normalized logarithmic index per original source rank is
+$$
+\frac{\log|P M_L/(M_L\cap\ker P_0)|}{[F:\mathbb Q][L:F]}
+=\frac{\log n-[E:\mathbb Q]^{-1}\log N_{E/\mathbb Q}J}{n}
+\le\frac{\log n}{n}.
+$$
+
+**Proof.** For any lattice M stable under the two complementary rational subspaces, their two projection quotients are canonically the quotient of M by the sum of its saturated intersections with the subspaces. No integral splitting is needed. By the saturated inclusion O_E in O_L, every integral O_F-linear functional on O_E extends to O_L (locally over a DVR, and hence by trace duality globally). Thus the relative trace maps M_L onto M_E and P_0 M_L=(1/n)M_E. The intersection M_L with E is J^{-1}M_E: transitivity of trace identifies membership with the condition that multiplication by the element send J into M_E. Multiplying the projection quotient by n gives the asserted isomorphism. The ideal norm formula gives its size. Since n O_E is contained in J, the displayed index is nonnegative and bounded as claimed. QED.
+
+The local exponent of the trace ideal of a local field extension is floor(delta/e), where delta is its different exponent and e its ramification index. Indeed Tr(O_L) contained in pi_E^a O_E is equivalent by trace duality to pi_E^(-a)O_L contained in the inverse different, i.e. e a<=delta. For a Galois number-field extension the exponents agree at all primes over each base place; the trace of the product of the local rings is the sum of the corresponding ideals. Thus the index can be evaluated from the actual local trace ideals. At primes not dividing n the projector is integral.
+
+More generally if a rational idempotent and its complement take a lattice into its n^(-1) enlargement, the two projection defects are killed by n; over a DVR their lengths are at most min(rank P,rank(1-P)) v_p(n) for a Z_p lattice (replace v_p by the integer valuation over another DVR). This follows because each is a quotient of the projected free lattice modulo n times that lattice. This is a genuine small-codimension mechanism, not a worst-case denominator assigned to every column.
+
+On the Steinberg central packet, all but 1/n of the original rank survives, with norm-one projection and the stated exact index cost. The primitive-character Schrödinger block has the abundance of GT2. The theorem does not show that one block fills the whole packet including its multiplicities, or construct a map changing its weight to the elliptic Hodge line. Tensoring the packet with an independent equal-rank filtered lowering map replicates its determinant and index cost by the packet rank: the normalized loss in AP18 is unchanged. Unitary translates themselves preserve Gram determinants. Hence these projection facts do not supply the negative Hodge-height determinant-ratio term.
+
+For a concrete cyclic test take L=Q_p(zeta_(p^2)), E=Q_p(zeta_p), n=p. On the cyclotomic power basis the trace is p times the identity on the E powers and zero on the other powers. Here J=p O_E and the projection defect is zero. The exact script computations/check_cofiber_inertia.py verifies 178 relative trace columns over four primes. It does not compute the global Steinberg different. See also [Chapter 63](../../manuscript/63-cofiber-continuous-inertia.md) for the corresponding continuous-inertia torsion test.
+
+**Coordination after CP-C05.** The new [C05 audit](03-C05-audit-and-lattice-bridge.md) identifies an actual global Eisenstein class lattice with small coefficient-metric comparison and local monodromy multiplicity. GT6 is an independent projection mechanism to be used where a genuine correspondence preserves the specified arithmetic lattices; it is not asserted that the Eisenstein class module is this finite central packet or that its Hodge regulator has the same metric. Establish the missing nonzero filtered correspondence and common comparison before using the GRH covolume cancellation.

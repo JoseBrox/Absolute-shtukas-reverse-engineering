@@ -223,3 +223,20 @@ The actual glued log-tricanonical basis is described in BG2. This tests the redu
 `python3 computations/check_iteration_neutral.py` was executed: 36 exact iterated polynomial degree and leading coefficient checks. This corroborates the algebraic formula in NC1, not a numerical calculation of complex or nonarchimedean capacity.
 
 `python3 computations/check_c05_audit.py` (SymPy 1.14) executed independently: matrix 20, moment 120, zero_exponent 60, depth 3131, gcd_budget 2072, monodromy 126. These are finite identities, not computations of regulators or a proof of a Hodge metric estimate. Full branch suite and AP23 determinants were not independently rerun.
+
+
+## Recovered projection, inertia and smoothing checks
+
+Executed:
+
+~~~text
+python3 computations/check_cofiber_inertia.py
+178 exact relative trace-projection column checks; 4 full cyclic inertia H^1 determinants verified
+python3 computations/check_separating_smoothing.py
+t=0: ranks [8, 17, 26]; quadratic relations 19; cubic relations 94; cubic products of quadrics 93
+t=1/2: ranks [8, 17, 26]; quadratic relations 19; cubic relations 94; cubic products of quadrics 94
+t=1: ranks [8, 17, 26]; quadratic relations 19; cubic relations 94; cubic products of quadrics 94
+t=2: ranks [8, 17, 26]; quadratic relations 19; cubic relations 94; cubic products of quadrics 94
+~~~
+
+Both use exact integer or rational arithmetic. The first is a cyclic field test of GT6/CI2, not a global Steinberg different computation or independent continuous cohomology computation. The second checks actual multiplication relations in the specified separating family, not the universal stable atlas. Proofs of the general statements are separate.

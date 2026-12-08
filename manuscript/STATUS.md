@@ -68,6 +68,7 @@ Vocabulary:
 | BT1–3 | Half branch-line height comparison, tame conductor inclusion for invariant marks and conditional hyperelliptic GP transfer | Geometric comparison proved; transfer conditional on multi-marked genus-zero GP | Ch. 36 |
 | HM1–3 | Uniform explicit metric comparison on the hyperelliptic Weierstrass locus | Proved here using cusp covering, involution and Koebe | Ch. 25; general pointed higher-genus locus open |
 | ELL | Explicit uniform genus-one marked disc–cotangent comparison | Proved here using classical elliptic functions; independent review pending | Ch. 19; upper error $2\pi+\log512$ |
+| CS1–4 | Actual separating smoothing; relative Hodge and marked log-tricanonical frames; higher-plane budget | Proved for specified family; four exact fiber computations; selective transfer | Ch. 64; full atlas/mass searches open |
 | BG1–2 | Stable fixed-graph section-ring gluing and exact compact-type genus-two example | Proved on supplied component data; actual relation check executed | Ch. 59; universal smoothing/mass charts open |
 | RC1–3 | Explicit relative cohomology and log-tricanonical section-ring multiplication on non-Weierstrass hyperelliptic chart | Proved and symbolically executed in genus two; full stable atlas open | Ch. 48 |
 | LA1–3 | Log-tricanonical ideal generated in degrees at most three; actual family relations | Proved using Franciosi–Tenni normal generation; three exact fiber tests | Ch. 40; universal atlas execution pending |
@@ -84,6 +85,7 @@ Vocabulary:
 | WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
 | FE1–3 | Power-compatible finite étale Laurent coefficient covers recover the ordinary Galois category | Proved here; test category only | Ch. 26; Habiro/full absolute base open |
 | HE1–2 | Full-power normalized finite étale classification over the inverse-limit formal Habiro ring | Proved here; stricter than localized modifications | Ch. 27; general absolute descent open |
+| CI1–3 | Continuous inertia degree-one torsion and exact cyclic cofiber cohomology | Proved here; 178 projection columns and 4 determinants | Ch. 63; full geometric trace open |
 | CF1–4 | Frobenius cofiber limit retaining ramified coefficients, Galois traces and refinements | Proved here; 178 exact trace checks | Ch. 56; full absolute geometric trace open |
 | QL1–5 | Iterated q-Witt image bounds, nonadjacent Tor and pro-zero transitions; unramified Frobenius limit | Proved here using actual ghost and perfect-Lambda comparisons; 35 exact enumerations | Ch. 54; full ramified geometry/trace open |
 | HQ1–3 | Actual higher prime-power q-Witt graph, index, nonflatness and periodic Tor | Proved using Wagner's established ghost operations; 75 exact second-stage tests | Ch. 47; full ramified realization open |

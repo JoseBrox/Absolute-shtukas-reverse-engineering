@@ -67,5 +67,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [60](60-fixed-representation-modulation-average.md) | Fixed-representation modulation average and its limitations |
 | [61](61-prime-sum-landau-transfer.md) | Fixed-field one-sided split-prime criterion and Artin transfer |
 | [62](62-iteration-neutral-capacity.md) | Exact neutral limiting capacities of the rational-iteration germ |
+| [63](63-cofiber-continuous-inertia.md) | Continuous inertia torsion of ramified Frobenius cofibers |
+| [64](64-compact-type-smoothing.md) | Separating genus-two smoothing, relative frames and higher-plane comparison |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
