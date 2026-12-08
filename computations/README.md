@@ -260,3 +260,7 @@ Executed python3 research/relative-addition-geometry/check_relative_addition.py 
 ## CP-049 scalar and lattice checks
 
 Executed python3 research/grh-comparison/check_boundary_lattices.py (Python 3.13.5, SymPy 1.14.0): normalization 20, finite labels 5080, torsion character 1280, high-power PD inequalities 5950, triangular models 99049, anisotropic models 360, Bernoulli congruences 1012, marked exponent bookkeeping 91880; total 204631 counted finite algebraic/model checks, not distinct cohomological verifications. SHA-256 ed3c8fdf04b4946301f0d641aceb69aaa93e0b7814ca2b11749f438498416264, Git blob 52543aff9de97171d642672ef4b2da1ecc3ba957; reran exact published ordering of the valuation loop. No actual period-ring/Galois computations. See [CP-049](../checkpoints/CP-049-cyclotomic-boundary-anisotropic-tate.md).
+
+## CP-050 finite local Kummer algebra and translation checks
+
+Executed python3 research/grh-comparison/check_mod_p_moments.py (Python 3.13.5, standard library). 136 shallow leading-unit cases, 248 deep-unit cases, 28 unit-scaling cases, 384 scalar threshold checks on those cases, 152 character-coefficient cases, 5328 finite translation-matrix norm entries; total 6276 counted exact checks. The truncated ring and valuation basis are documented in the script. SHA-256 bf3cc2abd21ccd5b399af91e7616b71f6be6de8920b0ad617b3c3ea004810b22; Git blob 30b6582cc7faae210872d6085b2f9ca41574a94c. Not computations of actual cohomology, period rings or log-prismatic transfers. See [CP-050](../checkpoints/CP-050-finite-moment-filtration-and-carrying.md).
