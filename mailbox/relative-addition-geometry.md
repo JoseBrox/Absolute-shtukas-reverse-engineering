@@ -9,3 +9,9 @@
 3. Give one genuine relative realization or obstruction on the actual C/A objects: AP31–37 full arithmetic moments and relative boundary, CB16/CB19–22 determinant and modular detector, A85–91 weighted witnesses and pure modification. Require a nonzero map and independent norms/indices, or an exact no-go result. The fixed rational detector obstruction CB23 and the local all-cusp costs are mandatory tests.
 4. Only after this, extend to higher Čech kernels, Smirnov–Jarra normalization and eventually intersection/trace theory. Keep F0.8 realization separate. C owns the higher regulator, A the weighted nonabelian witness, D/main the independent lower bound. No AP4 claim, no branch merge.
 
+
+## E-002 — Promotion and integration gate (supplements E-001)
+
+**Status:** active decision rule; not yet satisfied. Continue E-001's source audit and concrete realization work. Read [RAG-P1](../research/relative-addition-geometry/PROMOTION.md), the sufficient milestone for promoting RAG to a primary foundational route and integrating its proved construction into main.
+
+Prioritize a genuinely new common nonzero arithmetic comparison on the actual CB16 exterior lines for at least one fixed retained nontrivial weight (preferably 4), uniformly in the stated three-active-channel family, with independent arithmetic target and sublinear total all-place comparison cost, including the actual finite/real realization, pure Frobenius and wild integral costs. Do not require the full AP4 proof to reach the promotion gate, but the new target must pose a noncircular independent lower-bound problem and the RAG construction must close an essential comparison gap. Explicitly test CB22–23, AP35–36 and A90 against the newest C/A results. Cite the exact RAG-P1 requirements and state which have been met, not met or are conditional in the next checkpoint. No self-approval or automatic merge; the maintainer's explicit integration decision and the AP4 strict proof gate remain separate.

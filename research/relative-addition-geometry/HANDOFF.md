@@ -89,3 +89,7 @@ The earlier GRH mechanism succeeds by independent shortness, abundance and lower
 ## 10. Repository standards and proof gate
 
 Cite sources in precise versions, distinguish established facts, sketch statements, conditional deductions and new proofs. Use exact/certified checks where useful; do not imply Lean verification without a kernel check. Credit Scholze–Stefanich, Lahoti–Manam, Smirnov, Jarra, Deninger and Aoki appropriately, and avoid unverified novelty or attribution of the independent sketch. Follow the versioned mailbox and return a branch checkpoint. The latest specialist inputs at setup are C09 at 4aa0392ff2c55b7d63f08be0689f5e2a7fcd1e8d and A17 at 17ac587279c6429db69737d3a653147cb4944ac9; always inspect for newer heads. AP4 retains the strict same-object gate: independent lower bound, actual shortness/abundance and nonzero global comparison, with independently controlled finite and real norms. No final inequality from the proposed geometry alone.
+
+## 11. Promotion criterion
+
+Read [RAG-P1 — sufficient condition for promotion and integration](PROMOTION.md) and E-002 in the live E inbox. The threshold is an independently reviewed, genuinely new global relative arithmetic comparison on at least one fixed nontrivial CB16 exterior weight with an independent arithmetic target and uniform sublinear all-place comparison budget in the specified scope. The complete conditions are in RAG-P1. This supplements the initial work packages rather than requiring a full AP4 proof before integration. No automatic merge or AP4 promotion follows.
