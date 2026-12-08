@@ -46,13 +46,13 @@ The dashed arrows are research goals, not established implications of our constr
 | Curious mathematician | [Short guide](GUIDE.md) |
 | Researcher | [Manuscript index](manuscript/README.md), then [the P0 comparison problem](manuscript/03-global-comparison.md) |
 | Looking for applications | [Consequences and target catalogue](consequences/README.md) |
-| Contributor | [Master plan](MASTER_PLAN.md), [workflow](WORKFLOW.md), [agent instructions](AGENTS.md) |
+| Contributor | [Master plan](MASTER_PLAN.md), [workflow](WORKFLOW.md), [agent instructions](AGENTS.md), [checkpoints](checkpoints/README.md) |
 | Reproducing computations | [Exact checks](computations/README.md) |
 | Checking a claim or citation | [Status ledger](manuscript/STATUS.md), [references](references.md) |
 
 ## Current mathematical status
 
-- **Proved in the notes:** a cyclotomic modification category and Tate examples; exact divided-jet identities; an integral gluing theorem for thickened prime-power cyclotomic layers; the logarithmic different identity in towers; explicit normalized local discs on pointed elliptic curves; exact determinant minimization for rational adelic lattices.
+- **Proved in the notes:** a cyclotomic modification category and Tate examples; exact divided-jet identities; an integral gluing theorem for thickened prime-power cyclotomic layers; the logarithmic different identity in towers; explicit normalized local discs on smooth pointed and marked curves of arbitrary positive genus; exact determinant minimization for rational adelic lattices.
 - **A limitation proved, not merely suspected:** the initial bare adelic interpolation criterion for abc is equivalent to abc. A genuine proof needs geometric constraints on the comparison, not just determinant identities or arbitrary metrics.
 - **Conditional:** consequences of the announced intended inequalities, including effective height bounds, an application to greedy prime assignments, and a fixed-sextic height argument relevant to explicit Diophantine definitions.
 - **Open:** the intrinsic global comparison/positivity theorem, an absolute descent category realizing nonabelian Galois representations, and a cohomological trace formula. No major announced conjecture has been independently proved here.

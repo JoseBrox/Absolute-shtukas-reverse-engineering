@@ -5,11 +5,11 @@ This is a public mathematical research repository. Correctness, reproducibility 
 ## Claim lifecycle
 
 1. Choose a master-plan ID and state a precise question. Search existing notes, issues and open PRs for overlap.
-2. Work in a separate branch after the initial bootstrap. Keep speculative attempts in a clearly marked section or a dedicated negative-results note. Do not commit raw conversations, credentials, personal information, unpublished third-party material, or unnecessary logs.
+2. Work in a separate branch for concurrent or contributor work. Maintainer-authorized serial research sessions may commit polished results and labeled checkpoints directly to main, after inspecting the current head and using a non-force expected-head update. Keep speculative attempts in a clearly marked section or a dedicated negative-results note. Do not commit raw conversations, credentials, personal information, unpublished third-party material, or unnecessary logs.
 3. A proposed result must state all hypotheses, definitions, constants, exceptional cases and dependencies. Separate proofs from conjectures and conditional consequences. Check examples and adversarial edge cases. Verify any essential reference against its actual content.
 4. For computation, commit minimal reproducible source, exact input ranges, dependency versions, output and limitations. Distinguish testing from proof. For Lean, pin the toolchain and Mathlib revision; kernel-check the proof and inspect axioms. A statement containing a placeholder is not verified.
 5. Open a focused PR. Include master-plan IDs, claim status, proof dependencies, tests, and remaining gaps. Update the status ledger and guide if reader-visible status changes.
-6. Obtain independent mathematical review and the maintainer's explicit decision before merging. Do not merge one's own PR solely because tests pass; no auto-merge for foundational claims. Use small commits with descriptive messages and no force pushes to shared branches.
+6. Obtain independent mathematical review and the maintainer's explicit decision before merging a PR. Direct serial research commits remain subject to later independent review and are not represented as independently accepted. Do not merge one's own PR solely because tests pass; no auto-merge for foundational claims. Use small commits with descriptive messages and no force pushes to shared branches.
 7. After merge, check links, rendered math and diagrams; update task status and guide. Revert or correct erroneous results promptly, preserving the audit trail.
 
 ## Collaboration and chat-based review

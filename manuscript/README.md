@@ -10,5 +10,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [03](03-global-comparison.md) | Determinant minimization, obstruction and fundamental open comparison |
 | [04](04-realizations.md) | Descent, cohomology and spectral targets |
 | [05](05-pointed-elliptic-discs.md) | Explicit elliptic formal discs, good reduction and pluriform calibration |
+| [06](06-marked-discs.md) | Arbitrary-genus marked discs, effective existence and analytic embedding |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

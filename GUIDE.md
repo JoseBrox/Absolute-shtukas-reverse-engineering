@@ -30,7 +30,7 @@ The cyclotomic layers have nontrivial overlaps. We compute their exact integral 
 
 We also compute the best possible determinant bound for a freely chosen integral map of rational adelic lattices. It depends only on their covolumes. Applied to the naive abc interpolation proposal, it is exactly equivalent to abc; it provides no independent way to prove abc.
 
-We also construct normalized Laurent-series discs at the identity of an elliptic curve, at finite and infinite places. The bound is explicit in the coefficients of a Weierstrass equation, not yet in its conductor. This calibrates a genuine geometric ingredient of the sharp Mordell target.
+We now construct normalized Laurent-series discs on smooth pointed curves of every positive genus, including marked points. At a place of smooth, separated reduction, Riemann–Roch supplies the required pole orders integrally; elsewhere explicit implicit-function estimates give a sufficiently small disc. The converse is also useful: two consecutive normalized pole orders force an embedded complex disc of radius at least one eighth in the given coordinate. These results calibrate a genuine geometric ingredient of the sharp Mordell target. They do not yet bound the global disc height by its conductor.
 
 These are useful constraints on the definition we seek.
 
@@ -38,4 +38,4 @@ These are useful constraints on the definition we seek.
 
 A geometric comparison between local divided-jet models and an Archimedean realization, with independently specified metrics, compatible integral descent, and a nonvanishing/positivity argument. The expected bound must be proved without assuming abc or Vojta in that proof. Separately, a genuine cohomological realization must handle noncommuting Galois Frobenius and identify a trace formula with actual arithmetic L-functions.
 
-**Reading order:** [cyclotomic foundations](manuscript/01-cyclotomic.md) → [logarithmic geometry](manuscript/02-logarithmic.md) → [global comparison](manuscript/03-global-comparison.md). For the first geometric example, see [pointed elliptic discs](manuscript/05-pointed-elliptic-discs.md). For applications, see [consequences](consequences/README.md). For the exact open tasks, see [MASTER_PLAN.md](MASTER_PLAN.md).
+**Reading order:** [cyclotomic foundations](manuscript/01-cyclotomic.md) → [logarithmic geometry](manuscript/02-logarithmic.md) → [global comparison](manuscript/03-global-comparison.md). For geometric examples, see [pointed elliptic discs](manuscript/05-pointed-elliptic-discs.md) and [general marked discs](manuscript/06-marked-discs.md). For applications, see [consequences](consequences/README.md). For the exact open tasks, see [MASTER_PLAN.md](MASTER_PLAN.md).

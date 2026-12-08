@@ -21,7 +21,10 @@ Vocabulary:
 | G2 | Bare interpolation criterion equivalent to abc | Proved here (equivalence, not abc) | Ch. 3 |
 | E1 | Explicit normalized genus-one discs and finite good-reduction calibration | Proved here (coefficient bound, not conductor bound) | Ch. 5 |
 | E2 | Archimedean pluriform estimate on an embedded disc | Proved here (elementary) | Ch. 5 |
-| F0.5 | Intrinsic comparison and positivity | Open | Ch. 3; partial calibration in Ch. 5 |
+| M1 | Arbitrary-positive-genus normalized marked discs at smooth separated reduction | Proved here (standard relative Riemann–Roch construction) | Ch. 6 |
+| M2 | Effective small marked discs from explicit implicit presentations | Proved here | Ch. 6; model-dependent constants |
+| M3 | Bounded consecutive Laurent pole orders imply embedded complex subdisc and mark avoidance | Proved here | Ch. 6; uniform radius 1/8 |
+| F0.5 | Intrinsic comparison and positivity | Open | Ch. 3; partial calibration in Chs. 5–6 |
 | F0.7 | Nonabelian descent | Open; obstruction to naive model | Ch. 4 |
 | F0.8 | Actual L-function trace formula | Open | Ch. 4 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |

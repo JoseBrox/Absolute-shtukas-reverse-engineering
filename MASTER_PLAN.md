@@ -11,7 +11,7 @@
 | F0.3 | Prove integral descent compatibility across prime-power cyclotomic layers | Finite gluing theorem proved | Exact overlap and index at arbitrary finite thickness; reproducible tests |
 | F0.4 | Formulate reduced logarithmic modifications, conductor and different | Divisor identity and jet-index calculation proved | Coordinate independence at the lattice level; tame and wild tower behavior |
 | F0.5 | Construct an intrinsic comparison of actual arithmetic curve/jet objects | **OPEN — active** | Actual source/target and natural map defined; metrics not chosen to force conclusion |
-| F0.5a | Calibrate comparison on marked projective lines and pointed curves | Partial: marked-line calibration, no-go theorem and explicit pointed elliptic discs | Extend the explicit genus-one disc construction to stable marked curves; compare intrinsic heights without target inequalities |
+| F0.5a | Calibrate comparison on marked projective lines and pointed curves | General smooth marked-disc existence, good-reduction calibration, complex analytic converse proved; stable degeneration comparison open | Compare intrinsic heights across stable degeneration without target inequalities |
 | F0.5b | Prove integral descent and nonvanishing of the global comparison | Open | Bound overlap/denominator losses; determinant genuinely nonzero |
 | F0.5c | Prove Archimedean estimate / positivity with sharp asymptotic coefficient | **Open, critical bottleneck** | Uniform inequality with error $o(h)$ or $\varepsilon h+C_\varepsilon$ from independent geometric input |
 | F0.5d | Prove effectivity of constants and exceptional sets | Open | Computable parameters with explicit dependence; no circular use of assumed targets |
@@ -22,7 +22,7 @@
 ### Immediate proof programme for F0.5
 
 1. **Do not pursue the bare determinant criterion as an independent theorem.** Chapter 3 proves it is equivalent to abc over $\mathbb Q$. This is a gate, not a proof of abc.
-2. Build on the explicit local genus-one disc construction in Chapter 5. Use the local Laurent-series disc and normalized leading-coefficient fingerprints in the sharp Mordell statement to design a geometrically fixed comparison. Compare with Habiro/prismatic geometry and Kottwitz-style descent; none is assumed to be the hidden definition.
+2. Build on the general smooth marked-disc construction in Chapter 6 and the explicit genus-one example in Chapter 5. Use the local Laurent-series disc and normalized leading-coefficient fingerprints in the sharp Mordell statement to design a geometrically fixed comparison. Compare with Habiro/prismatic geometry and Kottwitz-style descent; none is assumed to be the hidden definition.
 3. On $(\mathbb P^1,\{0,1,\infty\})$, construct canonical interpolation data with the reduced conductor, and bound the cost of all genuine layer overlaps using F0.3. Test ordinary and divided jets, ramified extensions, and highly non-squarefree values.
 4. Identify a genuinely independent Archimedean input (capacity, analytic positivity, an intersection inequality or another geometric mechanism). Require a quantitative estimate, not a reformulation of the height bound.
 5. Establish nonvanishing and effectivity together. A proof must identify its precise geometric hypothesis, show the relevant objects satisfy it, and track the exceptional locus. If a candidate fails, publish the obstruction and revise it.
@@ -56,3 +56,5 @@ Maintain the short guide and dependency diagrams; add examples, checked referenc
 ## Change log
 
 - Initial plan: prioritized a global logarithmic jet comparison. Finite gluing and determinant minimization show that the naive comparison principle cannot be an independent proof of abc; P0 is refined accordingly. No major conjecture is marked proved.
+
+- Checkpoint CP-001: proved arbitrary-positive-genus normalized marked discs at smooth good reduction and effective small-disc existence from explicit presentations; proved a uniform embedded complex subdisc. Continue with the intrinsic principal-part comparison, finite Gauss norms and stable degeneration. The reduced-conductor bound is still open.
