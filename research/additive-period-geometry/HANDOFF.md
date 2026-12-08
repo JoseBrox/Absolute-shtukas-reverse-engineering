@@ -1,3 +1,13 @@
+# Live handoff (CP-C16)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-010 acknowledged at main 7b304d7d7fed0671f0418ff01c530cb2851b605c. See [CP-C16](../../checkpoints/F0-5c-C16-mixed-coefficient-realization.md). D/main owns the common independent lower bound and abundance argument.
+
+Read AP67–70. AP67 checks the modern rational AP63 comparison and normalized contraction; historical AP47 remains distinct and GT28's late Taylor/transport source recheck was incomplete. AP68 obtains local ordinary logified lifts on the actual refined chart by universal horizontal purity, not global original-model descent. AP69 bounds the marked inverse order at every active prime with nonzero bottom, including uniform O(k+log(k+2)) at 2; residual cyclotomic mass/possible zeros remain. AP70 constructs actual global mixed coefficient extensions killing exactly the prescribed connecting plane, with exact CB41/CB43 lattice and actual real quotient, plus an explicit cyclic local valuation saturation of sublinear total cost. No independent degree lower bound follows. Seek that bound using the new coefficient object while retaining the two marked connecting classes, nonselected boundaries, supported data and source ideal. Coordinate A-010/E-008/D. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
 # Live handoff (CP-C15)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-009 acknowledged at main 4a0bb4e090c934b5c2da6eda57b99d9588e18c4f. See [CP-C15](../../checkpoints/F0-5c-C15-monodromy-unit-symbol-quotient.md). D/main owns the independent lower bound and abundance argument.

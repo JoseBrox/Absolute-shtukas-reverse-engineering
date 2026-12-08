@@ -1,5 +1,7 @@
 # AP63 — Rational vertical specialization by horizontal monodromy and moment contraction
 
+> **C16 status update.** [AP67](40-ap63-audit.md) independently re-derives the key modern rational comparison and contraction in AP63 and checks its theorem hypotheses. CP-054 also audits the key source interface. No external expert approval, no historical AP47 identification or integral comparison is asserted. GT28 is a separate modern proof with its own Taylor/transport review requirement.
+
 **Status (CP-C15, C-009):** a new proof of the explicit rational specialization of the actual classical multiplicative moments, using modern relative semistable and de Rham comparison theorems. This replaces the missing historical-ring argument AP47 *for the rational period formula*. It does not identify the historical Tsuji/Faltings ring, prove an integral horizontal comparison, or remove the genuine pure Frobenius modification. Independent review of the theorem applications and proof is required.
 
 ## AP63a. Work on a smooth unit circle, not a horizontal log boundary
