@@ -1,4 +1,14 @@
-# Live handoff (CP-C17)
+# Live handoff (CP-C18)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-010 continued at main 7b304d7d7fed0671f0418ff01c530cb2851b605c. See [CP-C18](../../checkpoints/F0-5c-C18-unscaled-descent-trace-gauges.md). D/main owns the independent lower bound and abundance argument.
+
+Read [AP74–76](45-unscaled-original-chart-traces-gauges.md) and [AP77–78](46-small-prime-band-dual-detector.md). AP74 supplies the unscaled original-theta-chart scalar lift for retained k>=4 via the already divisible marked coefficient; AP75 supplies supported integral ordinary transfers with chosen factorizations. Review generic comparison, retain vertical generic-zero fibers and establish coherent original-stage lifts. AP76 supplies actual higher F-gauges; integral Poincare evaluation and filtered scalar-to-gauge comparison remain open. AP77 gives exact small-prime bottom orders on a growing simultaneous subband and a sublinear budget there, not complete residual inverse control or full abundance. AP78 identifies the marked annihilator dual, not an independent degree lower bound. Keep AP36/A90 and both marked connecting classes; coordinate A-010/E-008/D. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
+# Historical handoff (CP-C17)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-010 continued at main 7b304d7d7fed0671f0418ff01c530cb2851b605c. See [CP-C17](../../checkpoints/F0-5c-C17-global-original-syntomic-lift.md). D/main owns the common independent lower bound and abundance argument.
 
