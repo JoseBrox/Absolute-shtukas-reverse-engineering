@@ -61,3 +61,5 @@ The classical signed explicit formula includes finite prime traces and gamma fac
 **Continue:** [master plan](MASTER_PLAN.md) · [checkpoints](checkpoints/README.md) · [announced targets](consequences/README.md) · [additional conditional consequences](new-consequences/README.md).
 
 **Further transfer and integral realization:** Chapters [46](manuscript/46-cluster-triangle-transfer.md) and [47](manuscript/47-higher-ramified-qwitt.md) give the symmetric collision-budget height comparison and the higher q-Witt graph corrections. The former's sharp arithmetic estimates remain conditional; the latter does not construct an absolute trace.
+
+[Chapter 48](manuscript/48-relative-hyperelliptic-charts.md) gives an explicit small relative cohomology chart and symbolic polynomial equations, beyond sampling fibers. [Chapter 49](manuscript/49-twist-averaged-spectral-cancellation.md) shows genuine joint prime cancellation under character averaging, but the fixed-representation lower bound still needs an independent proof.

@@ -1,0 +1,9 @@
+# CP-031 — Relative hyperelliptic computations and averaged joint spectral cancellation
+
+**Tracks:** F0.5d/F0.8. **Status:** explicit symbolic family cohomology and growing-window twist-average positivity proved; universal stable charts and fixed-representation global positivity remain open.
+
+[Chapter 48](../manuscript/48-relative-hyperelliptic-charts.md) gives the normalized family $y^2=1+\sum u_i x^i$ at $P=(0,1)$. The relative dualizing basis gives a triangular unit minor of the principal-part boundary, and Taylor subtraction gives the pole functions. The log-tricanonical section ring has explicit product bases with unit pivots in every degree. Over $\mathbb Q[u_1,\ldots,u_5]$ the symbolic genus-two run verifies all 19 quadratic and 94 cubic kernel relations. This covers the smooth non-Weierstrass pointed hyperelliptic locus and the indicated irreducible nodal double-cover family, not the entire stable moduli stack.
+
+[Chapter 49](../manuscript/49-twist-averaged-spectral-cancellation.md) averages the actual signed Artin forms over all Dirichlet characters modulo an auxiliary good prime $\ell$. Character orthogonality kills prime powers not congruent to one mod $\ell$, giving a uniform positive lower bound for the average on length up to $2\log(\ell/32)$ for sufficiently large $\ell$. The executed rational example $\ell=65537$ and length 15 gives average form $>5\|f\|^2$. The representation changes with the window, so this does not prove a sublinear lower bound on the infima for a fixed representation. The independent geometric trace remains missing.
+
+Neither the sharp arithmetic lower slope nor spectral positivity has been established. Next: use the explicit symbolic family as input for the remaining stable boundary and universal compact mass searches, and seek genuine fixed-representation correlation control.

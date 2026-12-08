@@ -159,3 +159,14 @@ The first loop verifies the block-count identity and denominator bound through n
 ## Cluster and higher q-Witt tests
 
 `python3 computations/check_cluster_transfer.py` was executed: `215266 exact proper-cluster partition inequalities.` `python3 computations/check_higher_qwitt_graph.py` was executed for five primes and fifteen Eisenstein degrees, with 75 exact second-graph matrix rank checks and the five identities recovering a nonzero nilpotent class at e=p. Both use exact arithmetic. Neither tests a global positivity conjecture.
+
+## Symbolic hyperelliptic chart and twist average
+
+`python3 computations/check_symbolic_atlas.py` (requires SymPy) was actually executed in the rational polynomial ring in five variables. Output:
+
+```text
+degree 2: 36 monomials, 17 unit-pivot sections, 19 symbolic kernel relations verified
+degree 3: 120 monomials, 26 unit-pivot sections, 94 symbolic kernel relations verified
+```
+
+This verifies relative multiplication identities rather than sampled ranks. `python3 computations/check_twist_average.py` uses standard-library rational arithmetic and printed `Exact averaged window lower bound > 5: 3569075616017/687205253120`. It certifies the average form at length 15 for characters modulo 65537, not any individual form. The analytic proofs are in Chapters 48–49.

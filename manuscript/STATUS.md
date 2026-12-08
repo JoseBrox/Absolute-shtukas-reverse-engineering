@@ -60,6 +60,7 @@ Vocabulary:
 | BT1–3 | Half branch-line height comparison, tame conductor inclusion for invariant marks and conditional hyperelliptic GP transfer | Geometric comparison proved; transfer conditional on multi-marked genus-zero GP | Ch. 36 |
 | HM1–3 | Uniform explicit metric comparison on the hyperelliptic Weierstrass locus | Proved here using cusp covering, involution and Koebe | Ch. 25; general pointed higher-genus locus open |
 | ELL | Explicit uniform genus-one marked disc–cotangent comparison | Proved here using classical elliptic functions; independent review pending | Ch. 19; upper error $2\pi+\log512$ |
+| RC1–3 | Explicit relative cohomology and log-tricanonical section-ring multiplication on non-Weierstrass hyperelliptic chart | Proved and symbolically executed in genus two; full stable atlas open | Ch. 48 |
 | LA1–3 | Log-tricanonical ideal generated in degrees at most three; actual family relations | Proved using Franciosi–Tenni normal generation; three exact fiber tests | Ch. 40; universal atlas execution pending |
 | UA1–2 | Universal Hilbert rank-equation specification and explicit degenerating genus-two non-Weierstrass comparison | Parameter generation and family estimate proved; universal stable chart execution not done | Ch. 37 |
 | PM1–4 | Logarithmic cubic mass bound and effective two-sided comparison from algebraic atlas data | Proved here; universal chart execution pending | Ch. 31; no GP estimate |
@@ -81,6 +82,7 @@ Vocabulary:
 | F0.7 | Intrinsic nonabelian absolute descent | Literal Habiro localized finite étale subcategory classified; twisted finite-stage realization on arithmetic opens; ramified/full realization open | Chs. 4, 12, 17, 21, 26–27, 32, 35 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
 | WC1–4 | Convergent finite-matrix lower/upper spectral certificates and exact odd-character example | Proved here; example executed; see implemented extension in Ch. 33 | Ch. 28; routines now implemented in Ch. 33; unrestricted sign open |
+| TA1–3 | Exact joint prime cancellation and positive growing-window bounds for twist-averaged forms | Proved here; rational example executed; fixed-representation sign open | Ch. 49 |
 | AS1–4 | Linear/exponential window instability on failure; equivalent sublinear lower-bound criterion | Proved here using signed divisor and compact cutoff | Ch. 43; required bound open |
 | SE1–4 | Exact gamma increment energy and sharp individual compressed shift norm; window lower certificate | Proved here; exact character-43 test executed | Ch. 39; unrestricted sign open |
 | SC1–4 | Rational lower/upper window certificates and conditional strictness on each window | Implemented and tested; strictness conditional on global positivity | Ch. 33; no unrestricted sign proof |

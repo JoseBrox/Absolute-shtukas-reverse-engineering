@@ -52,5 +52,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [45](45-outer-mirror-divided-residues.md) | Outer mirror stencil divided-residue obstruction through order p²-p |
 | [46](46-cluster-triangle-transfer.md) | Symmetric cluster height comparison and collision-weighted conditional transfer |
 | [47](47-higher-ramified-qwitt.md) | Actual higher ramified q-Witt graph orders and periodic Tor |
+| [48](48-relative-hyperelliptic-charts.md) | Symbolic relative hyperelliptic cohomology and unit-pivot cubic equations |
+| [49](49-twist-averaged-spectral-cancellation.md) | Exact twist-averaged prime cancellation and growing-window positivity |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
