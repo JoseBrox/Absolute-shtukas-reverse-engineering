@@ -39,7 +39,7 @@ $$\operatorname{coker}\alpha_{a,b,R}
 
 Both cohomology modules on the right are finite torsion $R$-modules: their generic fibers vanish. Thus the index exponent is exactly the length of this kernel. This is the finite defect of the particular integral model, and can be determined from presentations of the integral modules or the Smith invariants of the principal-part matrix.
 
-For smooth proper geometrically connected reduction, Chapter 6 proves $H^1(\mathcal C,\mathcal O((a-1)P))=0$, so the comparison is an isomorphism over $R$. At singular reduction no such vanishing is asserted. The defect is bounded by the length of the first cohomology module, which need not have an evident reduced-support bound. This is a concrete integral problem, not an appeal to freely chosen adelic maps.
+For smooth proper geometrically connected reduction, Chapter 6 proves $H^1(\mathcal C,\mathcal O((a-1)P))=0$, so the comparison is an isomorphism over $R$. At singular reduction no such vanishing is asserted. The defect is bounded by the length of the first cohomology module. **Stronger result:** Chapter 9 proves that the difference of these lengths is actually zero when the special fiber is geometrically connected and reduced and the section is smooth, even if the individual modules are nonzero. The general formula remains useful outside those hypotheses. This is a concrete integral problem, not an appeal to freely chosen adelic maps.
 
 ## J2. Non-Archimedean analytic embedding and logarithmic differential bound
 

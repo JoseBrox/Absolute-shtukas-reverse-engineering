@@ -5,6 +5,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | Checkpoint | Scope | Status |
 | --- | --- | --- |
 | [CP-001](CP-001-disc-comparison.md) | F0.5a–d: from normalized marked discs to global comparison | Local existence and complex embedding proved; items 1–3 developed in Chapter 7 |
-| [CP-002](CP-002-principal-parts.md) | F0.5b–d: exact comparison and remaining global estimate | Local comparison proved; global gap isolated |
+| [CP-002](CP-002-principal-parts.md) | F0.5b–d: exact comparison and remaining global estimate | Local comparison proved; singular-model defect resolved under reduced connected hypotheses by CP-003 |
+| [CP-003](CP-003-stabilization.md) | F0.5a–c: integral stabilization and next global step | High-pole integral comparison proved at reduced models; global metric problem open |
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.

@@ -29,6 +29,9 @@ Vocabulary:
 | J3 | Uniform local determinant bounds for disc-induced norms | Proved here | Ch. 7; not independent global norms |
 | J4 | Local disc-to-pluriform transfer, including finite extension normalization | Proved here; global conductor conclusion conditional on disc bound | Ch. 7 |
 | R1 | Four-pointed line embedded-disc height equals cross-ratio height up to log 4 | Proved here; global conductor bound equivalent to abc | Ch. 8 |
+| I1 | First $2g-1$ Taylor coefficients determine the integral differential norm on a smooth residue disc | Proved here; independent review pending | Ch. 9 |
+| I2 | Integral high-pole principal-part stabilization on models with reduced connected special fiber | Proved here; includes stable nodal models | Ch. 9 |
+| I3 | Normalized marked discs at smooth sections of reduced nodal models | Proved here; no smooth reduction of the entire curve asserted | Ch. 9 |
 | F0.5 | Intrinsic global positivity | Open | Chs. 3, 7–8; independent global estimate missing |
 | F0.7 | Nonabelian descent | Open; obstruction to naive model | Ch. 4 |
 | F0.8 | Actual L-function trace formula | Open | Ch. 4 |
