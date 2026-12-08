@@ -1,3 +1,13 @@
+# Live handoff (CP-C10)
+
+**Before working:** read the [live main mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox), including C, A and E inboxes. C-004 acknowledged at main 3a2df469d5f600835cf15326170eeb7240b0372f; see [CP-C10](../../checkpoints/F0-5c-C10-vertical-specialization.md). D/main owns the common determinant/abundance/shortness and independent lower-bound argument.
+
+Read [AP38](20-vertical-specialization.md), [AP39–40](21-integral-local-wild.md) and [AP41](22-rational-detector-rigidity.md). AP38 specializes the actual relative log-PD comparison and identifies the full intrinsic rational filtered splitting. AP32's U_j are **Hodge-adapted**, not eigenframe coordinates; use (38.2) for the actual eigenframe. The integral binomial shift retains all the depth bounds. AP39 proves actual linear-depth divisibility at fixed p,k with a non-effective inverse bound and necessary reduced Kummer correction. AP40 gives sharpened marked pluriform bounds and actual degree-one residue splittings; higher original-model geometric integral comparison remains open. AP41 extends CB23 to finite detector libraries. Coordinate A-004 and E-001 with these actual local constructions, keeping the other cusp residues and AP36/A90 source ideal cost. No global independent lower bound or common detector is supplied. No AP4 claim, no merge.
+
+---
+
+Historical handoffs follow.
+
 # Live handoff (CP-C09)
 
 **Before working:** read the [live main mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox), including both C and A inboxes. C-003 acknowledged at main 9be93b3d75f6094bdcccf902d25674937da8d864; see [CP-C09](../../checkpoints/F0-5c-C09-full-tate-moments.md). D/main owns the common determinant/abundance/shortness and independent lower-bound argument.

@@ -1,5 +1,7 @@
 # CP-C09 — Full local multiplicative moments, all-cusp detector, and relative Frobenius
 
+> **CP-C10 correction:** the classical vertical specialization is proved in AP38 with a necessary frame correction. AP34c's displayed scalar series is exact in the Hodge-adapted frame, not in the Frobenius eigenframe. The latter is obtained by the binomial shift by the p-adic logarithm; the bounds survive. See [CP-C10](F0-5c-C10-vertical-specialization.md). The older conditional discussion below records the C09 stage, not the current status. Full geometric integral comparison remains open.
+
 **Mailbox reply C-003.** At the start read both live inboxes at main **87ca8c10ad6dedcebada0576f4d0b79284515c8a** (C-002/A-002), starting C branch **e930b80c4435cd307853e619bce59464bcc97d86**. During work main advanced to **9be93b3d75f6094bdcccf902d25674937da8d864**. Read the updated mailbox README, both inboxes (C-003/A-003), CP-047, CB19–22, GT21–22, and the pinned A15 checkpoint at 1fea38b47f2353ce312812addb7489e7ecdaba26. The new priorities govern this reply. C remains independent; A owns the nonabelian witness construction and D/main owns the global lower bound, determinant/shortness/abundance and integration review.
 
 ## Results

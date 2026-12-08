@@ -1,5 +1,7 @@
 # AP34 — Full arithmetic Tate moment decomposition
 
+> **CP-C10 correction:** the classical vertical specialization is proved in AP38 with a necessary frame correction. AP34c's displayed scalar series is exact in the Hodge-adapted frame, not in the Frobenius eigenframe. The latter is obtained by the binomial shift by the p-adic logarithm; the bounds survive. See [CP-C10](../../checkpoints/F0-5c-C10-vertical-specialization.md). The older conditional discussion below records the C09 stage, not the current status. Full geometric integral comparison remains open.
+
 **Track C, mailbox C-003.** Work at the pinned C08 and CP-047 conventions. This is an equality of actual local rational étale extension classes, before the Tate quotient. The identification of the intrinsic higher filtered coordinates with the positive-power primitive is reduced to an explicit classical specialization lemma below. It is not asserted from a formal differential identity.
 
 ## AP34a. Multiplicative moments as a full coefficient object
