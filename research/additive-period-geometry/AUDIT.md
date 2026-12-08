@@ -1,0 +1,29 @@
+# Audit of AP1–AP5 and the exploratory research handoff
+
+**Reviewed snapshot:** efc78a03c2aa462d65fbc2d22d8c37723a8d3594. **Disposition:** retain the corrected track as a separate exploratory branch; do not merge or promote it to the primary proof programme at present. This is a mathematical audit of the stated notes and research specification, not execution of their research programme. No new period object, arithmetic Milnor–Wood theorem, or positivity proof is claimed.
+
+## Proof findings
+
+- **AP1:** the polynomial cocycle calculation and the leading-degree cross-ratio obstruction are correct for the specified ordinary ambient quotient. The restriction to polynomial, fixed deformations is essential.
+- **AP2:** the logarithmic cotangent frame, model metric, p-adic Iwasawa logarithm and dyadic exception, and complex estimates give the stated local budgets. In the common frame the third channel is a weighted linear combination of the first two, with the extra $-i\pi$ at infinity for the chosen negative-real branch. Exact local values need not be real or nonzero. The local normalizations do not define a rational adelic morphism or independently controlled source slope. AP2 has no globalization proof.
+- **AP3:** the product-formula identities are correct. Every individual channel is impossible to globalize with its stated uniform budget (including the third, on $c=2^k$). The original note identified the implication $h-\log R=O(\log(2+h))$ of a joint globalization, but did not recognize that it is already refuted. Bright's published theorem gives infinitely many $h-\log R>6.563\sqrt h/\log h$. The corrected AP3c excludes the exact joint target, not the epsilon-dependent version.
+- **AP4:** the Legendre rational j-height bounds, classical stable Faltings comparison, normalized inverse-different/boundary degree and quotient-metric identity are correct. The semistable norm restriction uses the reciprocal *local degree*, as stated. The numerical existence criterion without independent norm estimates is equivalent to abc in the rational benchmark, even with a trivial source and $m=1$. The known exceptional sequence imposes a necessary lower bound on $(A_m+B_m)/m$, regardless of rank and multiplicity. There is no contradiction to the weaker epsilon-dependent target.
+- **AP5:** the de Rham logarithm/dilogarithm connection is correct and classical. The Steinberg relation alone supplies no bounded splitting. A mixed-Tate connection is not the elliptic weight-one Hodge structure; direct mixed Hodge morphisms across that weight parity vanish. Any candidate comparison must distinguish ordinary morphisms from filtered or higher operations. There is no exhibited rational comparison, arithmetic Higgs map, or norm-controlled motivic construction.
+
+## Verification and provenance
+
+The original AP2/AP4 rational checks were independently reproduced using integer numerator/denominator arithmetic and p-adic valuation of differences of unit powers: 1,547 primitive triples with $1\le a,b\le50$, 38,675 prime/triple cases, 785 dyadic depth-one cases, 762 deeper dyadic cases, and the exact j-height bounds in all triples. All passed; 117 of the individual channels had zero p-adic logarithm in the tested range. This is finite corroboration of the local proof, not a global estimate or a new research computation.
+
+The supplied statement-only archive's hash, count of 41 Lean files, the cited namespace Arithmetic.MilnorWood, definitions and terminal placeholder were checked read-only; nothing from the archive has been republished. The namespace is a genuine clue to the intended formulation, not evidence that the branch's proposed period category is the hidden definition.
+
+Checked the decisive published Bright result (abstract and §1), Löbrich Proposition 3.1, the cited Gestalten Conjecture 13.7 and surrounding discussion, the Deligne–Illusie compatibility theorem, and the first page of the RH note. Checked the current abstract/version of Lahoti–Manam and the cited Viehweg–Zuo and Hain abstracts. No claim of a complete literature or priority audit, independent verification of the full announcement, or Lean kernel check is made.
+
+## Strategic assessment
+
+The strongest merit is conceptual: the branch explicitly targets the coupling of additive relations and the missing arithmetic comparison instead of identifying commuting coefficient Frobenius with all arithmetic geometry. It has a clean rational calibration and useful constraints. This is worth a serious *parallel* exploratory track.
+
+However AP1–AP3 are elementary tests and obstructions, AP4 is a conditional reformulation using classical height theory, and AP5 is an established connection. At present C lacks an actual arithmetic coupling. The main motion-lattice work and other branches already give concrete geometric and integral test objects; C has not supplied a comparison improving them. The exact local-to-global budget is false, and the architecture is not yet a replacement for the existing foundations. The conjectural compatible-addition result in Gestalten is genuinely relevant, but does not itself produce the global norm or a weight-changing operation.
+
+**Promotion gate:** exhibit a specified, nontrivially coupled object and a nonzero compatible comparison with independently proved arithmetic degree and norm estimates, or a substantial independently proved intermediate lemma directly controlling the necessary correction losses. Any claim of full uniform AP4 estimates would itself be a major arithmetic theorem. An outline, a new categorical name, a bounded local computation, or a rephrasing of the slope identity is insufficient. No merge or change of main priorities is recommended until substantive progress at that gate is independently reviewed.
+
+The [corrected handoff](HANDOFF.md) incorporates this audit. Its instructions are for a subsequent authorized research agent, not work performed here.

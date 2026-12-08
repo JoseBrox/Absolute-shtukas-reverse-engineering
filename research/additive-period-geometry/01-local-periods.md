@@ -1,6 +1,6 @@
 # AP1–AP3 — Polynomial rigidity and local logarithmic period estimates
 
-**Status.** Elementary mathematical arguments; independent review and literature priority audit pending. No announced inequality is assumed. The local period maps are genuinely defined at each place, but not a compatible global object. This distinction is essential.
+**Status.** Elementary mathematical arguments; proof audit recorded in [AUDIT.md](AUDIT.md); literature priority audit and Lean verification pending. No announced inequality is assumed. The local period maps are genuinely defined at each place, but not a compatible global object. This distinction is essential.
 
 ## AP1. Fixed polynomial deformations of addition cannot supply small ambient cross-ratio derivatives
 
@@ -143,7 +143,16 @@ Consequently the positive part of the log of the maximum norm is $O(\log(2+h))$ 
 
 **Proof.** For $t=x$ or $1-x$ the norm is $-\log(1-t)/t$. If $t\le1/2$, integrate $1/(1-u)$ from 0 to $t$ to bound the ratio by 2. If $t\ge1/2$, then $1-t\ge1/c$ and the ratio is at most $2\log c$. For $t=1/x>1$, the $t^{-1}$ in the functional cancels the cotangent norm $1/t$; the norm is $|\operatorname{Log}(-b/a)|\le|\log(b/a)|+\pi\le\log c+\pi$. This proves the claimed bound. QED.
 
-The two cost estimates are local arithmetic facts. The triple of local maps at each place is *not* shown to come from a global rational or motivic map with those norm bounds. In particular nonvanishing at all places is not asserted: a p-adic logarithm may vanish. This is compatible with the earlier [Cartier primitive obstruction](../../manuscript/38-cartier-primitive-obstruction.md); we have not produced a single globally A-analytic formal logarithm.
+The two cost estimates are local arithmetic facts. The triple of local maps at each place is *not* shown to come from a global rational or motivic map with those norm bounds. In particular nonvanishing at all places is not asserted: a p-adic logarithm may vanish. These local maps are not asserted to form an adelic morphism with standard integral lattices outside finitely many places: vanishing or divisibility at good primes can give additional negative log norms, and the normalization is chosen separately at each prime. This is compatible with the earlier [Cartier primitive obstruction](../../manuscript/38-cartier-primitive-obstruction.md); we have not produced a single globally A-analytic formal logarithm.
+
+### Audit clarification: actual channel compatibility
+
+In the common frame $\omega_x$, let $A_v,B_v,C_v$ be the values of the three channels in the order $x,1-x,1/x$. At a finite prime their definitions give
+$A_p=-\frac{\log_p(1-x)}{px},\qquad B_p=\frac{\log_p x}{p(1-x)},\qquad
+C_p=x A_p+(1-x)B_p.$
+The last identity uses $\log_p(-1)=0$. At infinity with the specified complex logarithm on the negative real argument,
+$C_\infty=x A_\infty+(1-x)B_\infty-i\pi.$
+Thus these channels are not three independent period coordinates, nor three coordinate expressions of one tangent vector. The complex channel also cannot literally be the scalar extension of a real rational functional with ordinary real realization; incorporating its branch and conjugation data is a separate issue. The inequalities in AP2 are unaffected. For $(a,b,c)=(1,1,2)$ all three channels vanish at $p=2$, so an exact nonzero rational comparison cannot even match the entire local family in that example. The comparison problem is about norm control in a new geometry, not identifying these raw values by ordinary rational descent.
 
 ## AP3. Scalar and split globalization obstructions
 
@@ -159,7 +168,7 @@ In fact if $\varphi(\omega_x)=\alpha\in\mathbb Q^\times$ then $\|\varphi\|_v=|\a
 
 **Proof.** The degree identity would imply $\log c\le\log\mathrm{rad}(a)+O(\log(2+\log c))$. Take $a=1$, $b=c-1$ and let $c\to\infty$; this is impossible. Interchanging $a,b$ proves the second assertion. QED.
 
-In particular no family of independently globalized channel functionals with all the indicated local estimates exists. A zero rational projection cannot recover a nonzero local Archimedean channel. We do not claim that the $1/x$ channel alone violates its bound on the same family; its budget is different.
+The analogous assertion for the $1/x$ channel follows by taking $a=1$, $c=2^k$, $b=2^k-1$ and using its individual finite budget at most $\log\operatorname{rad}(c)=\log2$. Thus none of the three individual uniform globalization requirements can hold. A zero rational projection cannot recover a nonzero local Archimedean channel.
 
 **Proposition AP3b (split ambient maps do not help).** Give $\mathbb Q^n$ its standard maximum norms, with $n\ge1$. Then
 
@@ -177,7 +186,9 @@ Thus even a global map with the **joint maximum** local bounds in AP2, without i
 h\le\log R+O(\log(2+h)).
 ```
 
-This is a strong abc-type assertion; proving existence of such a map with those independently controlled norms is not a harmless descent lemma. If one merely prescribes such a map, one has hidden the main conjecture. AP3b applies to split trivial targets with these metrics, not all derived objects or coupled period complexes. A candidate non-split geometry must exhibit a surviving class with an independently controlled degree and norm. See the more general existing trace-linear obstruction [TN2](../../manuscript/34-trace-norm-obstruction.md).
+**Audit correction (AP3c: the exact joint budget is impossible).** This asserted consequence is not merely stronger than ordinary abc: it is false. Curtis Bright's published lower-bound theorem, *A new lower bound in the abc conjecture*, Canad. Math. Bull. 67 (2024), 369–378, [DOI](https://doi.org/10.4153/S0008439523000784), proves that infinitely many primitive positive triples satisfy
+$h-\log R>6.563\,\frac{\sqrt h}{\log h}.$
+The ratio of this lower bound to $\log(2+h)$ tends to infinity. Therefore no family of nonzero rational comparisons into the fixed split targets of AP3b can satisfy the joint AP2 budgets uniformly. More generally, any proposed degree identity that would give $h\le\log R+O(\log(2+h))$ is incompatible with these examples, regardless of its categorical formulation. The local estimates remain true. A viable coupled comparison must introduce additional arithmetic-dependent losses, without building the unknown deficit into its metric, and aim for $\epsilon h+C_\epsilon$ overhead for each $\epsilon>0$. This is consistent with the known lower bounds and is the target of AP4b. AP3c does not disprove such an epsilon-dependent comparison or all nonsplit geometries. See [TN2](../../manuscript/34-trace-norm-obstruction.md) for the trace-linear obstruction and [AUDIT.md](AUDIT.md) for the audit scope.
 
 ## Finite exact verification
 
