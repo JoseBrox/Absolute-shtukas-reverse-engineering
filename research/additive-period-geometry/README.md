@@ -1,6 +1,6 @@
 # F0.5c-C — Exploratory absolute period geometry of additive relations
 
-**Independent research track; not a new established foundation.** This branch is an exploratory alternative to the existing cyclotomic/Frobenius, Kummer saturation and capacitary investigations. It neither replaces them nor assumes their outstanding conclusions. No absolute category, arithmetic Milnor–Wood theorem, abc/Vojta proof or analytic continuation theorem is claimed. The initial arguments have been audited at their stated scope; see [AUDIT.md](AUDIT.md). Independent expert/kernel review and literature priority checks remain pending. The [corrected handoff](HANDOFF.md) records the viable research target; it is not an executed research programme.
+**Independent research track; not a new established foundation.** This branch is an exploratory alternative to the existing cyclotomic/Frobenius, Kummer saturation and capacitary investigations. It neither replaces them nor assumes their outstanding conclusions. No absolute category, arithmetic Milnor–Wood theorem, abc/Vojta proof or analytic continuation theorem is claimed. The initial arguments have been audited at their stated scope; see [AUDIT.md](AUDIT.md). Independent expert/kernel review and literature priority checks remain pending. The [handoff](HANDOFF.md) and [CP-C02](../../checkpoints/F0-5c-C02-period-transport.md) record the current research target and the first completed research round.
 
 - Coordination: [issue #8](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/8).
 - Starting main snapshot: `544c95c6a2b47caa61b8602619fb9f3bddf3c7e3`.
@@ -24,7 +24,7 @@ This is a hypothesis, not a reconstruction of another author's unpublished defin
 
 The two positive local estimates do not identify a common rational comparison, and the obstruction to doing so is a central result of this initial note. Existing results on trace minima (TN2), coherent scalar defects (CD2) and primitive graph sizes (CA1–2) are mandatory benchmarks, not things to bypass by terminology.
 
-## Initial results, with status
+## Results, with status
 
 | ID | Result | Status |
 | --- | --- | --- |
@@ -34,8 +34,12 @@ The two positive local estimates do not identify a common rational comparison, a
 | AP3b–c | A global rational map into a trivial split vector space has optimal total log norm equal to the original height; the exact joint AP2 budget is impossible by known exceptional abc triples | Proved here (elementary obstruction and application of Bright's published lower bound); not a proof of abc |
 | AP4 | Stable Legendre Hodge height equals half the cross-ratio height up to logarithmic error; a specified family of small nonzero weight-changing maps would imply abc | Classical height comparison and proved conditional reduction; existence/estimates of the maps OPEN |
 | AP5 | Rank-three classical logarithm/dilogarithm connection as a concrete test object for coupling periods | Known elementary connection; arithmetic coupling/metric comparison OPEN |
+| AP6 | Explicit analytic Frobenius transport on all three charts; integral graded gauges, norm-one chart corrections, logarithmic complex period-matrix cost | Proved here at the stated local scope, classical depleted polylogs; global Tate normalization OPEN |
+| AP7 | Geometric generic Legendre section rank equals interior ramification minus Picard defect; rank-one quadratic marked-point family | Shioda cusp-only vanishing known; rank identity and explicit example proved here |
+| AP8 | Exact net base-change cost; sharp half-height loss for a fixed quadratic point cover, simultaneous obstruction for a fixed finite library | Proved here; direct globalization obstruction, not an upper bound at the viable epsilon scale |
+| AP9 | Direct quadratic twist yields a genuine arithmetic 1-motive; ordinary symmetric cup-square kills the single extension class | Classical descent and proved restricted obstruction; surviving higher operation OPEN |
 
-The mathematics is written out in [01 — Local estimates and obstructions](01-local-periods.md) and [02 — Architecture and the Hodge-slope test](02-architecture-and-higgs.md). See [sources and intellectual provenance](../../references.md#additive-period-geometry-exploratory-route-c) and [the first checkpoint](../../checkpoints/F0-5c-C01-additive-periods.md).
+The mathematics is written out in [01 — Local estimates and obstructions](01-local-periods.md), [02 — Architecture and the Hodge-slope test](02-architecture-and-higgs.md), [03 — Coupled Frobenius transport](03-coupled-frobenius.md) and [04 — Elliptic extension ramification](04-elliptic-extension-ramification.md). See [sources and intellectual provenance](../../references.md#additive-period-geometry-exploratory-route-c), [CP-C01](../../checkpoints/F0-5c-C01-additive-periods.md) and [CP-C02](../../checkpoints/F0-5c-C02-period-transport.md).
 
 ## The decisive target
 
@@ -45,13 +49,18 @@ The missing step is a *single independently constructed global comparison* or an
 
 The Milnor–Wood/Arakelov interpretation suggests using a weight-one Hodge line in the Legendre family. The conditional AP4 calculation specifies exactly the nonzero map, source quotient slope and target degree needed. Repeated tensor powers alone give no gain. Any growing construction needs genuinely new directions and an independent multiplicity/rank-versus-cost estimate.
 
+## Current research decision after CP-C02
+
+AP6 establishes actual bounded *local* graded Frobenius transport on a coupled connection, with an explicit complex period matrix. AP7 constructs a distinct nontrivial elliptic extension, but AP8 proves that direct globalization by a fixed quadratic cover brings a linear extra discriminant loss on an infinite sequence; even choosing among a fixed library of such covers cannot achieve arbitrary epsilon. AP9 removes the character by a twist and even tensor power but shows that the ordinary single-class symmetric cup-square vanishes. No comparison from AP6 to AP7 or AP4 has been constructed.
+
+**Priority gate NOT MET.** The new independent cost estimate is a sharp restricted obstruction, not an upper bound satisfying the global arithmetic target. The positive local comparisons and the nonzero 1-motive are not a new all-place controlled arithmetic object. Retain the independent track and do not merge. A substantial independently proved upper bound for the actual descended correction or a genuinely new arithmetic comparison with independently controlled norms would trigger immediate priority review.
+
 ## Next mathematical work, in order
 
-1. Use the completed initial [audit](AUDIT.md) and its corrections as mandatory constraints. Retain the local analytic flow, dyadic and Legendre checks; do not attempt to globalize the refuted exact joint budget.
-2. Start with the actual logarithm/dilogarithm connection AP5. Investigate Kummer extensions, Steinberg relations and higher extension classes; construct compatible transition maps, identify the surviving nonzero global comparison class, and calculate its norms. Do not equate the vanishing Steinberg symbol with a bounded splitting of an extension.
-3. Examine the relevant actual morphisms in Scholze–Stefanich's Gestalten, the work of Aoki and Lahoti–Manam, relative Habiro realizations, logarithmic/prismatic geometry and existing arithmetic Kodaira–Spencer constructions. A conjectural comparison is not an available theorem.
-4. Either produce a new weight-changing operation with genuinely sublinear normalized cost (AP4), or derive a precise obstruction/counterexample. In particular check tuples $1+(c-1)=c$, high prime powers, and highly ramified extensions.
-5. Only after a noncircular rational benchmark succeeds, investigate number-field functoriality, marked-curve and higher-rank versions, and a separate Stepanov-type analytic comparison. No transfer to ERH is presumed.
+1. Complete AP6's comparison architecture: examine actual Frobenius and Tate descent operations in Gestalten, Aoki/Lahoti–Manam and relative Habiro realizations; prove how the primewise weight factors and change-of-lift correction can be incorporated on the original rational base. Do not ignore the divergent raw inverse costs, equate local integral gauges with rational descent, or assert A-analyticity of the prime-dependent formal series.
+2. Seek a nonzero weight-changing operation involving a mixed elliptic–Tate regulator, a derived/filtered operation beyond the ordinary symmetric cup-square, or at least two genuinely independent extension directions. The geometric rank-versus-interior-ramification budget AP7 and specialization-cost obstruction AP8 are mandatory for marked-point approaches. Distinguish genuine classes from the local norm budget and establish the source slope independently.
+3. Prove a noncircular estimate for the actual descended comparison costs at the AP4 epsilon-height scale; check a=1, high prime powers, and Bright's infinite exceptional families. Neither a fixed quadratic cover nor a fixed library charged by direct base change suffices. Investigate arithmetic Higgs/Kodaira–Spencer and Stepanov-type operations only with their precise hypotheses.
+4. Proceed to F0.6 number-field, marked-curve and higher-rank versions only after the rational benchmark. F0.8 is a distinct prospective direction; no transfer is presumed.
 
 ## Reproducibility and boundaries
 
@@ -62,5 +71,7 @@ python3 research/additive-period-geometry/check_local_periods.py
 ```
 
 Exact finite checks executed with Python 3.13.5: 1,547 primitive triples ($1\le a,b\le50$), 25 primes up to 100 for each, 38,675 prime/triple cases; 785 cases with dyadic contact depth one and 762 with depth at least two. Also checked the explicit rational Legendre height bounds in every triple. These are consistency checks, not independent proof review or Lean verification.
+
+CP-C02 adds the exact checks in `python3 research/additive-period-geometry/check_c02.py`: 204 refinement, 144 inversion, 615 Frobenius Laurent-coefficient cases; 1,547 primitive triples for the new discriminant part, 51 `a=1` and 11 high-2-power specialized doubling checks, and 165 simple-root specialization cases. All passed in Python 3.13.5. The precise ranges, SHA256 and limitations are in CP-C02. Neither independent review nor kernel verification has been performed.
 
 All proofs, counterexamples and exact remaining lemmas belong in the repository. Follow the established workflow for subsequent commits and review. Keep this track separate until its mathematical usefulness and correctness have been independently assessed.

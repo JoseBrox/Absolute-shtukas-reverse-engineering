@@ -1,6 +1,6 @@
-# Corrected handoff — F0.5c-C exploratory additive period geometry
+# Current handoff — F0.5c-C exploratory additive period geometry
 
-Work exclusively on branch research/F0-5c-C-additive-period-geometry in JoseBrox/Absolute-shtukas-reverse-engineering. Read the [README](README.md), [AP1–AP3](01-local-periods.md), [AP4–AP5](02-architecture-and-higgs.md), [audit](AUDIT.md), [CP-C01](../../checkpoints/F0-5c-C01-additive-periods.md), references, master plan and agent/workflow instructions. Coordinate with main and the A/B tracks to avoid duplicating results.
+Work exclusively on branch research/F0-5c-C-additive-period-geometry in JoseBrox/Absolute-shtukas-reverse-engineering. Read the [README](README.md), [AP1–AP3](01-local-periods.md), [AP4–AP5](02-architecture-and-higgs.md), [audit](AUDIT.md), [CP-C01](../../checkpoints/F0-5c-C01-additive-periods.md), [AP6](03-coupled-frobenius.md), [AP7–AP9](04-elliptic-extension-ramification.md), [CP-C02](../../checkpoints/F0-5c-C02-period-transport.md), references, master plan and agent/workflow instructions. Coordinate with main and the A/B tracks to avoid duplicating results.
 
 Investigate the conjectural period geometry of additive relations, compatible local realizations, an arithmetic logarithmic connection and a quantitative Milnor–Wood/Arakelov principle. Habiro cohomology may be one realization; this is a research hypothesis, not a verified reconstruction. The classical polylogarithm connection is a test object, not yet the sought arithmetic coupling.
 
@@ -13,3 +13,10 @@ Investigate arithmetic Higgs structures, the relevant precise claims in Scholze�
 First seek a falsifiable intermediate result: a specified nonzero coupled comparison or a genuinely independent quantitative estimate for its correction losses, including explicit tests on $(1,c-1,c)$, high prime powers and known infinite exceptional abc families. Verify the source slope and map norm independently of the desired inequality. Treat number-field descent, discriminant cost and higher rank separately after the rational benchmark. If a direction fails, record the precise obstruction rather than broaden terminology.
 
 Proceed through polished checkpoints and commits using the established quality and workflow conditions. Do not merge this exploratory branch, promote it to primary, or present the architecture as established without a separate maintainer decision and mathematical review.
+
+
+## CP-C02 continuation (supersedes the initial research order)
+
+The first continuation has been executed. AP6 provides chartwise horizontal Frobenius maps with integral normalized matrices, actual affinoid continuation and norm-one changes of lift, plus a logarithmic complex period matrix bound. AP7 gives a rank-versus-interior-ramification identity and a genuine rank-one elliptic point family. AP8 gives an exact net conductor/discriminant cost formula, proving linear overhead on infinite families for every fixed quadratic section cover with interior branching, even simultaneous lower bounds for a fixed library. AP9 shows that the ordinary symmetric cup-square cannot turn one descended quadratic-twist extension into the required nonzero symmetric weight-two class. See CP-C02 for complete proof dependencies, exact finite verification and unresolved gaps.
+
+The promotion gate has NOT been met; no new all-place weight-changing comparison is constructed and no sublinear globalization upper bound is proved. Continue with the ordered tasks in the [live README](README.md): actual Tate/Frobenius descent, an independent nonzero mixed elliptic–Tate or higher/filtered class, and independent norm and slope estimates on the original base. The direct quadratic-cover and ordinary cup-square obstructions are mandatory constraints. Keep C independent; no merge or promotion without separate maintainer decision and review.
