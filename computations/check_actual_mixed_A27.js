@@ -70,7 +70,17 @@ function edge(p){
  const dominant=w+(p+7n)*d+6n;
  const bounds=[w+(3n*p+5n)*d+5n,w+(3n+3n*p)*d+3n,(7n+3n*p)*d+8n,(7n+3n*p)*d+6n];
  if(bounds.some(x=>x<=dominant))throw Error("not strict");
- return {p:String(p),d:String(d),leadingMinorUnit:String(lead),detOrder:String(dominant),strictOtherTerms:bounds.map(String)};
+ const c0lead=mod(det3(M)*(u*gamma(3)*lambda(4)-u*gamma(4)*lambda(3)),p);
+ if(!c0lead)throw Error("constant-free leading coefficient cancellation");
+ let chamberChecks=0;
+ for(let a=1n;a<=3n;a++)for(let d0=1n;d0<=4n;d0++){
+  const m=p**a;
+  if(4n*(m-1n)*d0<=5n*a || (2n*m-4n)*d0<=3n*a)throw Error("chamber inequalities");
+  const e0=(7n+3n*m)*d0+6n*a,e1=(7n+m)*d0+6n*a;
+  if(e0-e1!==2n*m*d0)throw Error("critical depth");
+  chamberChecks++;
+ }
+ return {p:String(p),d:String(d),leadingMinorUnit:String(lead),constantFreeLeadingMinorUnit:String(c0lead),detOrder:String(dominant),strictOtherTerms:bounds.map(String),chamberChecks};
 }
 function run(){
  let n=0,yes=0,no=0;
