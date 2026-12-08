@@ -1,0 +1,25 @@
+# Parallel F0.5c research — consolidated checkpoint archive
+
+**Integration status:** selected mathematical checkpoint files and their companion scripts from PRs #3, #6 and #7 are preserved on main. This is a research-record consolidation, not approval of every theorem, a merge of the old PR trees, or a claim that the global estimate is proved. Shared older README/plan/application changes have deliberately not been imported. The imported proofs retain their branch status and original execution reports; the complete suite and external citations have not been independently re-audited.
+
+## Provenance and reading order
+
+| Source | Pinned snapshot | Contents |
+| --- | --- | --- |
+| [PR #3](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/3) | [88400d0](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/88400d0e95c3800d97d83afad546e4b0289fa3ad) | [500-route catalogue](CP-010-ranking.md), [Kummer saturation](CP-010-kummer-character-positivity.md) |
+| [PR #6](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/6) | [9f1b4d1](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/9f1b4d152d091a483b05c3e726c185f45001854d) | [A1](F0-5c-A-kummer-frobenius.md), [A2](F0-5c-A2-coherent-defects.md), [A3](F0-5c-A3-ramified-transverse.md), [A4](F0-5c-A4-trace-dual-weight.md), [A5](F0-5c-A5-sparse-crossed-products.md) |
+| [PR #7](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/7) | [3d93f5c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/3d93f5c28529351e1777bcc432b577bec9058fa0) | [B1](F0-5c-B-capacitary-leaf.md), [B2](F0-5c-B2-multicoordinate-leaves.md), [B3](F0-5c-B3-open-continuation-tubes.md), [B4](F0-5c-B4-full-connection-transport.md), [B5](F0-5c-B5-mirror-normalized-frobenius.md) |
+
+The catalogue's priorities are heuristic and may be stale; do not treat them as 500 proved or independently audited routes. The main manuscript and STATUS.md remain the canonical statement ledger. CP-010 in the main chronological sequence is still the separate arithmetic-differential checkpoint; these catalogue filenames identify historical parallel work, not new sequential checkpoint numbers.
+
+## Consolidated mathematical crosswalk
+
+- GP3 (Chapter 16) is the general fixed-map obstruction; the K7 alternative argument in the original Kummer note is explicitly a special case, not an additional breakthrough.
+- KS1 (Chapter 30) contains the general character degree calculation; TN1 (Chapter 34) is the stronger source-slope theorem without Kummer hypotheses. The original Kummer note retains its additional specialization, index and Fermat-cover calculations.
+- TN2 (Chapter 34) is the canonical trace-norm minimum. A21 in the imported A4 note now cites its proof rather than repeating the common argument. The pinned original A4 file retains the independently developed proof. A4's bounded integral trace-one section, corrected-cohomology maps and multiplier obstruction are distinct.
+- A2's coherent chain maps, A3's noncontractible specialization cone, and A5's inertia-selective partial traces and sparse crossed-product bounds are retained as separate research results. A3's tame correction removes the tame different; A5 gives smallness only in explicitly restricted cases, not a uniform abc estimate.
+- B1–B5 form a distinct capacitary development. The improved open tubes and relative connection transport are not positive *total* adelic degree bounds. B4's rational scalar extraction fails A-analyticity; the main Cartier test in Chapter 38 is complementary. B5 obtains the actual normalized geometric Frobenius by specializing a theorem of Asakura–Hagihara, and tests the integral mirror quotient at its boundary points; this does not prove a global capacity gain.
+
+The original test scripts are preserved under computations/ unchanged. Re-run them only in an isolated environment; the branch authors' reported finite checks are not independent review or formal verification. The consolidation preserves the branch content in main without approving or closing the PRs. Any subsequent changes should be coordinated on the current main base, so the historical import does not overwrite new work.
+
+See the [integration map](F0-5c-integration-map.md) and [master plan](../MASTER_PLAN.md).

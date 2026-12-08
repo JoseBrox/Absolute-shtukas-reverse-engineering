@@ -31,6 +31,8 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-025](CP-025-moduli-worked-family.md) | F0.5d: Hilbert parameters and worked genus-two family | Parameter generator and explicit family comparison; full atlas open |
 | [CP-026](CP-026-cartier-and-shift-energy.md) | F0.5c-B/F0.8: primitive obstruction and spectral energy | Cartier detector; structural window bounds; global estimates open |
 
+The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
+
 See the [concurrent F0.5c integration map](F0-5c-integration-map.md) for pinned branch checkpoints, overlap and the proposed review sequence.
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
