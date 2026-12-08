@@ -74,3 +74,8 @@ References to background results are not exhaustive at this initial stage. Befor
 
 - H. Du, Y. S. Moon and K. Shimizu, *A log prismatic-crystalline comparison theorem*, [arXiv:2603.02718](https://arxiv.org/pdf/2603.02718), Theorem 7.8 (actual filtered de Rham connection), §7.2 (properness for the cohomology comparison). A126 uses the former, not the latter on a nonproper annulus.
 - L. A. Betts, *Local constancy of pro-unipotent Kummer maps*, [arXiv:2203.03701](https://arxiv.org/pdf/2203.03701), Theorem 6.1 and Remarks 6.2–3. Used on small closed discs with a full horizontal basis and the specified B_st embedding; does not provide interpolation on the entire logarithmic circle.
+
+## CP-A25 — modern relative semistable comparison
+
+- H. Guo and Z. Yang, *Pointwise criteria of p-adic local systems*, [arXiv:2409.19742v1](https://arxiv.org/abs/2409.19742). A130 uses the pointwise criterion and full-rank relative semistable comparison, horizontal Frobenius, and Frobenius-compatible point specialization (Thms 1.1, 4.12, 4.17, 4.21, 5.5). Preprint dependency; no historical ring identification is inferred.
+- R. Liu and X. Zhu, *Rigidity and a Riemann–Hilbert correspondence for p-adic local systems*, [arXiv:1602.06282](https://arxiv.org/abs/1602.06282), Thm 3.9(ii–v). A130 uses de Rham filtration, connection and point comparison.
