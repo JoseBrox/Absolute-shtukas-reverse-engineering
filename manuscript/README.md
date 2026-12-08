@@ -42,5 +42,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [35](35-twisted-finite-stages.md) | Concrete twisted relative Habiro stages, exact CRT index and full faithfulness |
 | [36](36-hyperelliptic-branch-transfer.md) | All-place half-height comparison and conditional moving hyperelliptic transfer |
 | [37](37-moduli-atlas-and-genus-two.md) | Concrete universal Hilbert parameters and worked nodal genus-two mass chart |
+| [38](38-cartier-primitive-obstruction.md) | Cartier obstruction to A-analyticity of formal primitives |
+| [39](39-spectral-shift-energy.md) | Exact gamma increment energy, compressed shift bound and rational certificate |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

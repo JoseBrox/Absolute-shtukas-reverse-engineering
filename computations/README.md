@@ -108,3 +108,13 @@ This checks TH2 in five actual stage/prime cases and the nonconstant overlap of 
 ```
 
 Use `--genus` and `--omitted` for another stable marking type. The rank-equation specification is in UA1; this generator does not materialize the full Hilbert Grassmannian or the stable locus. The exact coarse arithmetic inequalities of UA2 were separately executed (`python3 computations/check_genus_two_constants.py`). The family estimate rests on the analytic proof, not sampling complex parameters.
+
+## Physical-space spectral bound example
+
+Run `python3 computations/check_shift_bound.py`. Exact executed output:
+
+```text
+Exact lower bound: 57361/433000 > 1/8 for chi_43 at L=3/2.
+```
+
+This certifies the elementary constant, log, exponential and square-root inequalities in SE4 with rational arithmetic, after an initial stricter coarse bound for log(22/7) failed and was corrected to 573/500. The analytic estimate is proved in SE1–4. No inference to unrestricted positivity is made.

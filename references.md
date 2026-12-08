@@ -146,3 +146,8 @@ References are not a priority certification. A citation may identify a **direct 
 ## Explicit Hilbert parameters and worked family
 
 - D. Abramovich, *Logarithmic geometry and moduli*, [§6.3](https://www.math.brown.edu/~abrmovic/LOGGEOM/lectures.pdf): log-tricanonical embedding and the stable pointed Hilbert presentation. Standard Gotzmann regularity and persistence give the rank characterization in UA1; see J. Brachat, P. Lella, B. Mourrain and M. Roggero, *Extensors and the Hilbert scheme*, Ann. Sc. Norm. Super. Pisa (5) 16 (2016), 65–96, [author's page](https://www.paololella.it/publications/blmr/). The code computes exact parameters, not the complete Hilbert scheme ideal. The mass calculation for the particular family in UA2 is direct.
+
+## Cartier detector and spectral increment bounds
+
+- J.-B. Bost and A. Chambert-Loir, *Analytic curves in algebraic varieties over number fields*, [arXiv:math/0702593v3](https://arxiv.org/abs/math/0702593), Proposition 3.5(2), p. 11, Definition 3.7, p. 13, and the scalar-extension observation after Corollary 3.9, p. 14; checked in the original PDF. Chapter 38 combines these with the standard Cartier local Laurent coefficient formula and Riemann–Roch. It does not assert an algebraicity result for all higher-genus abelian integrals.
+- Standard spectral inputs for Chapter 39 are the digamma series (NIST DLMF §5.7(ii)), Plancherel and the finite tridiagonal sine-vector eigenvalue calculation, reproduced in the chapter. The gamma and signed prime terms are those of RS3, from classical Artin meromorphy and the functional equation; no analytic conjecture is an input.
