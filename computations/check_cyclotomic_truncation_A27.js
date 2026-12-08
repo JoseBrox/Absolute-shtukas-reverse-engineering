@@ -9,10 +9,12 @@ function bin(n,j){if(j<0||j>n)return 0n;let c=1n;for(let i=1;i<=j;i++)c=c*BigInt
 function alternatingMoments(N,r,M){
  // Prefix 0,1,...,n-1 with signed powers through degree r-1.
  let n=0n,U=Array(r).fill(0n);
+ const B=Array.from({length:r},(_,j)=>Array(j+1).fill(1n));
+ for(let j=2;j<r;j++)for(let h=1;h<j;h++)B[j][h]=mod(B[j-1][h-1]+B[j-1][h],M);
  for(const bit of N.toString(2)){
   let powers=Array(r).fill(1n);for(let j=1;j<r;j++)powers[j]=powers[j-1]*n%M;
   let sign=(n&1n)?-1n:1n;
-  let V=U.map((v,j)=>mod(v+sign*U.slice(0,j+1).reduce((s,w,h)=>s+bin(j,h)*powers[j-h]*w,0n),M));
+  let V=U.map((v,j)=>mod(v+sign*U.slice(0,j+1).reduce((s,w,h)=>s+B[j][h]*powers[j-h]*w,0n),M));
   n*=2n;
   if(bit==="1"){let z=1n;for(let j=0;j<r;j++){V[j]=mod(V[j]+z,M);z=z*n%M}n++}
   U=V;
