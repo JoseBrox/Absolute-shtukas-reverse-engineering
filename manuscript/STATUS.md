@@ -53,6 +53,7 @@ Vocabulary:
 | DSR3 | Comparison of actual source genus-zero difference height and stable cotangent degree | Proved here | Ch. 14 |
 | HM1–3 | Uniform explicit metric comparison on the hyperelliptic Weierstrass locus | Proved here using cusp covering, involution and Koebe | Ch. 25; general pointed higher-genus locus open |
 | ELL | Explicit uniform genus-one marked disc–cotangent comparison | Proved here using classical elliptic functions; independent review pending | Ch. 19; upper error $2\pi+\log512$ |
+| PM1–4 | Logarithmic cubic mass bound and effective two-sided comparison from algebraic atlas data | Proved here; universal chart execution pending | Ch. 31; no GP estimate |
 | EFF1–2 | Effective algebraic lift and uniform scale algorithm with explicit atlas/metric presentations | Proved algorithmically on specified input; implementation and moduli-wide input production pending | Ch. 15 |
 | W1 | Explicit weak radius-height bound for rational marked lines | Unconditional deduction from established S-unit estimate | Ch. 11; not sharp |
 | AFG1 | Finite Galois descent compatible with cyclotomic coefficient maps | Proved here (standard descent applied to test category) | Ch. 12 |
@@ -64,6 +65,7 @@ Vocabulary:
 | WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
 | FE1–3 | Power-compatible finite étale Laurent coefficient covers recover the ordinary Galois category | Proved here; test category only | Ch. 26; Habiro/full absolute base open |
 | HE1–2 | Full-power normalized finite étale classification over the inverse-limit formal Habiro ring | Proved here; stricter than localized modifications | Ch. 27; general absolute descent open |
+| LH1–4 | Localized finite étale isomorphisms extend over literal Habiro ring; relative twist distinction | Proved here, with established Wagner obstruction; full twisted category open | Ch. 32 |
 | F0.7 | Intrinsic nonabelian absolute descent | Full-power finite étale subcategory classified; general localized/full realization open | Chs. 4, 12, 17, 21, 26–27 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
 | WC1–4 | Convergent finite-matrix lower/upper spectral certificates and exact odd-character example | Proved here; example executed, general matrix scheme not implemented | Ch. 28; unrestricted sign open |
