@@ -6,6 +6,8 @@ An independent research programme in arithmetic geometry. We work backwards from
 
 ![Research architecture: cyclotomic deformations and local logarithmic geometry feed a proposed global comparison; applications depend on its proof.](assets/architecture.svg)
 
+> **Exploratory topic branch F0.5c-C.** This branch investigates [absolute period geometry of additive relations](research/additive-period-geometry/README.md), a distinct, conjectural alternative to the existing cyclotomic/Frobenius and capacitary routes. It contains precise initial local estimates and obstructions, not a completed theory. The main research record and its proof status remain unchanged; see the track README for scope and acceptance tests.
+
 ## Why this problem?
 
 Over a finite field, a shtuka is, roughly, a vector bundle together with a Frobenius identification away from specified modifications. Such objects encode powerful links between local arithmetic, geometry and global arithmetic. What could play a comparable role over the integers, incorporating all primes and the Archimedean place?

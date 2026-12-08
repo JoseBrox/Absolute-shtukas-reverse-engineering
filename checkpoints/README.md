@@ -42,3 +42,5 @@ The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) n
 See the [concurrent F0.5c integration map](F0-5c-integration-map.md) for pinned branch checkpoints, overlap and the proposed review sequence.
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
+
+**Exploratory topic branch C:** [CP-C01 — Additive period geometry](F0-5c-C01-additive-periods.md): local period budgets, polynomial and globalization obstructions, conditional Legendre transfer; global coupling remains open. See [track README](../research/additive-period-geometry/README.md).

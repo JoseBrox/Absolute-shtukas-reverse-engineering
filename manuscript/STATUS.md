@@ -94,3 +94,17 @@ Vocabulary:
 | A4 | Explicit fixed-sextic height bound | Conditional | Consequences/diophantine-integers |
 
 No major conjecture is independently established in this initial record. No Lean kernel verification has been performed. The elementary proofs are not asserted to be novel. The current guide and master plan reflect this status.
+
+## Branch-local status: F0.5c-C (exploratory)
+
+The separate [additive period geometry track](../research/additive-period-geometry/README.md) has its own AP identifiers; it changes no preceding claim status.
+
+| Claim ID | Claim | Status | Evidence / review |
+| --- | --- | --- | --- |
+| AP1 | Polynomial addition deformation is first-order trivializable and ambient cross-ratio derivative retains full height | Proved here (restricted elementary obstruction) | [Local note](../research/additive-period-geometry/01-local-periods.md); independent review pending |
+| AP2 | Exact reduced-support local logarithmic cost, dyadic correction and Archimedean subpower bound | Proved here (local only) | Exact 38,675 prime/triple checks; no global descent |
+| AP3a–b | Individual channel globalization and split ambient map obstructions | Proved here | Product formula; independent review pending |
+| AP4a–b | Legendre height benchmark and conditional Hodge-slope transfer | Classical height comparison; conditional transfer proved | [Architecture note](../research/additive-period-geometry/02-architecture-and-higgs.md); maps and independent estimates OPEN |
+| AP5 | Classical unipotent log/dilog connection | Known algebraic test object | Arithmetic period coupling, nonvanishing comparison and slopes OPEN |
+
+See [checkpoint CP-C01](../checkpoints/F0-5c-C01-additive-periods.md). No absolute geometry, new sharp arithmetic inequality, analytic theorem or priority claim is established by this track.
