@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+<title id="title">Integral cyclotomic gluing</title><desc id="desc">The prime-power layers of orders p to the r and p to the s have an overlap modulo p, at a thickened root of unity.</desc>
+<rect width="960" height="280" rx="16" fill="#f3f6fa"/>
+<g text-anchor="middle" font-family="system-ui, sans-serif">
+<rect x="70" y="43" width="345" height="95" rx="11" fill="#e1edfc" stroke="#4876ab" stroke-width="2"/>
+<text x="242" y="78" font-size="22" font-weight="700" fill="#163959">Layer pʳ</text><text x="242" y="107" font-size="18" fill="#36536d">Z[q] / Φₚʳ(q)</text>
+<rect x="545" y="43" width="345" height="95" rx="11" fill="#dff1ed" stroke="#398b7b" stroke-width="2"/>
+<text x="718" y="78" font-size="22" font-weight="700" fill="#164c44">Layer pˢ (s &gt; r)</text><text x="718" y="107" font-size="18" fill="#365f57">Z[q] / Φₚˢ(q)</text>
+<path d="M242 138V163H480M718 138V163H480V185" stroke="#64788d" stroke-width="2.5" fill="none"/><path d="M472 177L480 187L488 177" fill="none" stroke="#64788d" stroke-width="2.5"/>
+<rect x="245" y="187" width="470" height="69" rx="10" fill="#fff1d9" stroke="#b57a23" stroke-width="2"/>
+<text x="480" y="213" font-size="19" font-weight="700" fill="#805317">Common quotient (r ≥ 1)</text><text x="480" y="239" font-size="17" fill="#805317">Fₚ[q] / (q − 1)ᵠ⁽ᵖʳ⁾</text>
+</g></svg>

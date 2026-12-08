@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Research architecture</title><desc id="desc">Local cyclotomic and logarithmic structures converge toward an open global comparison. Arithmetic and spectral applications are separate goals.</desc>
+<rect width="1000" height="420" rx="18" fill="#f3f6fa"/>
+<g font-family="system-ui, sans-serif" text-anchor="middle">
+<text x="500" y="35" font-size="15" font-weight="700" fill="#344960" letter-spacing="2">LOCAL STRUCTURES</text>
+<rect x="70" y="58" width="400" height="88" rx="12" fill="#e1edfc" stroke="#4876ab" stroke-width="2"/>
+<text x="270" y="91" font-size="23" font-weight="700" fill="#163959">Cyclotomic geometry</text><text x="270" y="120" font-size="17" fill="#36536d">Frobenius lifts · divided jets · gluing</text>
+<rect x="530" y="58" width="400" height="88" rx="12" fill="#dff1ed" stroke="#398b7b" stroke-width="2"/>
+<text x="730" y="91" font-size="23" font-weight="700" fill="#164c44">Logarithmic geometry</text><text x="730" y="120" font-size="17" fill="#365f57">Conductor · different · adelic norms</text>
+<path d="M270 146V170H500M730 146V170H500V188" fill="none" stroke="#64788d" stroke-width="2.5"/><path d="M492 180L500 190L508 180" fill="none" stroke="#64788d" stroke-width="2.5"/>
+<rect x="235" y="190" width="530" height="85" rx="12" fill="#fff1d9" stroke="#b57a23" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="500" y="220" font-size="23" font-weight="700" fill="#805317">Global geometric comparison</text><text x="500" y="250" font-size="17" fill="#805317">OPEN · nonvanishing and quantitative positivity</text>
+<path d="M500 275V304H270V325M500 304H730V325" stroke="#64788d" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>
+<rect x="70" y="325" width="400" height="66" rx="11" fill="#ffffff" stroke="#8c9aaa"/><text x="270" y="350" font-size="19" font-weight="700" fill="#344960">Arithmetic inequalities</text><text x="270" y="374" font-size="15" fill="#536679">abc · Vojta · effective heights</text>
+<rect x="530" y="325" width="400" height="66" rx="11" fill="#ffffff" stroke="#8c9aaa"/><text x="730" y="350" font-size="19" font-weight="700" fill="#344960">Spectral programme</text><text x="730" y="374" font-size="15" fill="#536679">Requires additional descent and cohomology</text>
+</g></svg>

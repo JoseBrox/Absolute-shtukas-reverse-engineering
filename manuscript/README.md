@@ -1,0 +1,14 @@
+# Manuscript — working research edition
+
+This modular manuscript is the main technical record. It is not a completed theory. Each chapter states what is known, proved here, or conjectural. The [status ledger](STATUS.md) is authoritative for the local proof status; [references](../references.md) gives public sources.
+
+| Chapter | Subject |
+| --- | --- |
+| [00](00-framework.md) | Top-down axioms, definitions and calibration targets |
+| [01](01-cyclotomic.md) | Cyclotomic modification category, divided jets and integral gluing |
+| [02](02-logarithmic.md) | Reduced conductor, local modifications, different in towers |
+| [03](03-global-comparison.md) | Determinant minimization, obstruction and fundamental open comparison |
+| [04](04-realizations.md) | Descent, cohomology and spectral targets |
+| [05](05-pointed-elliptic-discs.md) | Explicit elliptic formal discs, good reduction and pluriform calibration |
+
+For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

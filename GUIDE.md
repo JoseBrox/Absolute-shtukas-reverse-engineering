@@ -1,0 +1,41 @@
+# A short guide
+
+**Purpose.** Develop and test a candidate arithmetic geometry inspired by absolute shtukas. This guide is an accessible map of the current programme; precise definitions and proofs live in the [manuscript](manuscript/README.md).
+
+## 1. From an integer to a geometric object
+
+Write $12=2^2\cdot3$. Its deformation is
+
+$$[12]_q=\Phi_2\Phi_3\Phi_4\Phi_6\Phi_{12}.$$
+
+At $q=1$, the factors $\Phi_2,\Phi_4,\Phi_3$ contribute $2,2,3$ respectively, while $\Phi_6,\Phi_{12}$ contribute $1$. Thus successive prime-power layers remember the exponents in an ordinary factorization. The Habiro completion packages compatible expansions at roots of unity; it does not make these expansions independent.
+
+## 2. Why count a prime only once?
+
+For $a+b=c$ with coprime positive integers, let $R=\operatorname{rad}(abc)$. The abc conjecture says that $\log c$ cannot be much larger than $\log R$, up to a constant and an arbitrarily small proportional error.
+
+For example, $1+8=9$ has radical $6$. Multiplicity sees $2^3\cdot3^2$; the logarithmic conductor sees just $\log 2+\log 3$. For the marked line with $x=1/9$, degeneration occurs at these same two primes. The challenge is to relate its global height to that reduced degeneration, not to recover the factorization itself.
+
+## 3. What is a local modification?
+
+A lattice over $\mathbb Z_p$ is an integral model of a rational vector space. Enlarging $t\mathbb Z_p$ to $(t/p)\mathbb Z_p$ for nonzero $t\in p\mathbb Z_p$ has index $p$, irrespective of the valuation of $t$. This models one unit of logarithmic degeneration.
+
+A Frobenius defect, $(t-t^p)/p$, generates precisely the enlarged lattice. On jets of weights $0,1,\ldots,N-1$ the index becomes $p^{N(N-1)/2}$. The determinant of the graded jet bundle has the same triangular coefficient. This numerical match is promising, but it does not produce a global inequality on its own.
+
+## 4. What has actually been proved here?
+
+![Two cyclotomic layers meet over a thickened characteristic-p point; a global integral section must agree on their overlap.](assets/gluing.svg)
+
+The cyclotomic layers have nontrivial overlaps. We compute their exact integral gluing indices, even for thickened layers. For instance, the two rings corresponding to $q=1$ and to primitive $p$-th roots can be joined only when their values agree modulo $p$. At deeper layers the overlap is a thicker finite scheme.
+
+We also compute the best possible determinant bound for a freely chosen integral map of rational adelic lattices. It depends only on their covolumes. Applied to the naive abc interpolation proposal, it is exactly equivalent to abc; it provides no independent way to prove abc.
+
+We also construct normalized Laurent-series discs at the identity of an elliptic curve, at finite and infinite places. The bound is explicit in the coefficients of a Weierstrass equation, not yet in its conductor. This calibrates a genuine geometric ingredient of the sharp Mordell target.
+
+These are useful constraints on the definition we seek.
+
+## 5. What must be constructed next?
+
+A geometric comparison between local divided-jet models and an Archimedean realization, with independently specified metrics, compatible integral descent, and a nonvanishing/positivity argument. The expected bound must be proved without assuming abc or Vojta in that proof. Separately, a genuine cohomological realization must handle noncommuting Galois Frobenius and identify a trace formula with actual arithmetic L-functions.
+
+**Reading order:** [cyclotomic foundations](manuscript/01-cyclotomic.md) → [logarithmic geometry](manuscript/02-logarithmic.md) → [global comparison](manuscript/03-global-comparison.md). For the first geometric example, see [pointed elliptic discs](manuscript/05-pointed-elliptic-discs.md). For applications, see [consequences](consequences/README.md). For the exact open tasks, see [MASTER_PLAN.md](MASTER_PLAN.md).

@@ -1,0 +1,43 @@
+# 00 — A top-down reconstruction
+
+## Scope and constraints
+
+We seek a geometric structure that can compare arithmetic quantities across finite primes and infinity. The working candidate is not the unpublished absolute-shtuka definition of any other author. The Habiro ring, Frobenius lifts and adelic geometry are established inputs; combining them into the required global comparison is an open research problem.
+
+The intended targets include sharp logarithmic height inequalities, effective Subspace-type approximation, uniform arithmetic boundedness and a separate analytic theory. The fact that all were announced together does not prove a common route. The published statements may be used as assumptions only in the consequences directory.
+
+## Desired architecture (not axioms of a completed theory)
+
+A candidate should specify:
+
+1. A coefficient geometry with all cyclotomic layers and compatible Frobenius pullbacks.
+2. Objects with actual integral local lattices, comparison maps and logarithmic modification data; functorial descent across fields.
+3. Divided-jet constructions and positivity on prescribed metrics. Metrics must come from geometry, not from tuning the target estimate.
+4. A nonabelian Galois realization separate from scalar coefficient Frobenius.
+5. A trace formalism identifying its arithmetic local contributions and infinite terms with existing L-functions.
+
+Items 1–2 admit elementary test models in Chapters 1–2. The noncircular content of item 3 is the P0 critical problem. Items 4–5 require further constructions; an arithmetic height comparison alone does not imply a trace formula.
+
+## Calibration from the statement release
+
+The most concrete local fingerprints are in SharpMordellConjecture: a pointed curve is encoded by a subalgebra of a Laurent-series field with prescribed pole orders; local discs have embeddings preserving orders and scaling leading coefficients by powers of a local parameter. Normalized functions at pole orders between $2g$ and $4g$ are required to have bounded coefficients. Marked discs also control evaluation at marked points. Global heights add logarithms of the leading-coefficient scales with local weights. This suggests an intrinsic norm on cotangent data, not merely a free scalar metric.
+
+The BMY and height statements employ determinants and local/Archimedean differential-form data. Effective Subspace uses local frames of linear forms and bounded-height exceptional relations. These are concrete specifications for a comparison theory; they do not supply a proof of it. The public announcement also mentions a Stepanov-style approach to ERH, motivating divided-jet algebra, but does not identify it with the absolute-shtuka candidate.
+
+## Conventions
+
+For a number field $K$, write $d=[K:\mathbb Q]$. At a finite prime $v$, use $|x|_v=(Nv)^{-\operatorname{ord}_v(x)}$. At a complex place use the ordinary complex absolute value with weight two, and weight one at real places. Thus the product formula holds. Arithmetic degrees and absolute logarithmic heights divide the sum by $d$.
+
+For a finite set $B$ of finite primes,
+
+$$r_K(B)=d^{-1}\sum_{v\in B}\log Nv,\qquad d_K=d^{-1}\log|\operatorname{Disc}K|.$$
+
+We use $s_N=N(N-1)/2$ for the triangular jet weight.
+
+## First benchmark
+
+For a fixed smooth projective curve $X$ and reduced divisor $D$, the comparison should ultimately yield, with suitable degree bounds and exceptions,
+
+$$h_{K_X+D}(P)\le N_D^{(1)}(P)+d(P)+\varepsilon h_A(P)+O(1).$$
+
+This is a Vojta target, not a new axiom. Proving it by simply postulating an equivalent global determinant estimate does not advance the foundational problem. Chapter 3 makes that warning precise even for abc.

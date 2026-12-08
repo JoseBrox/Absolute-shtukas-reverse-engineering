@@ -1,0 +1,58 @@
+# Master plan
+
+**Research objective:** construct, prove and expose an intrinsic arithmetic comparison theory capable of explaining the announced targets. Work top-down from necessary theorems, but never use a target as a premise in its own foundational proof. Priorities describe research order, not claims of logical implication.
+
+## P0 — Foundational proofs (highest priority)
+
+| ID | Goal / subgoal | Status | Acceptance criterion |
+| --- | --- | --- | --- |
+| F0.1 | Audit the announcement and exact mathematical targets; fix normalization, quantifiers and effectivity | Initial catalogue; audit ongoing | Versioned target ledger; ambiguities, exceptions and input dependencies explicit |
+| F0.2 | Construct a test category with compatible Frobenius lifts, Tate objects and integral divided jets | Elementary model proved | Definitions, morphisms, tensor laws and specialization checked |
+| F0.3 | Prove integral descent compatibility across prime-power cyclotomic layers | Finite gluing theorem proved | Exact overlap and index at arbitrary finite thickness; reproducible tests |
+| F0.4 | Formulate reduced logarithmic modifications, conductor and different | Divisor identity and jet-index calculation proved | Coordinate independence at the lattice level; tame and wild tower behavior |
+| F0.5 | Construct an intrinsic comparison of actual arithmetic curve/jet objects | **OPEN — active** | Actual source/target and natural map defined; metrics not chosen to force conclusion |
+| F0.5a | Calibrate comparison on marked projective lines and pointed curves | Partial: marked-line calibration, no-go theorem and explicit pointed elliptic discs | Extend the explicit genus-one disc construction to stable marked curves; compare intrinsic heights without target inequalities |
+| F0.5b | Prove integral descent and nonvanishing of the global comparison | Open | Bound overlap/denominator losses; determinant genuinely nonzero |
+| F0.5c | Prove Archimedean estimate / positivity with sharp asymptotic coefficient | **Open, critical bottleneck** | Uniform inequality with error $o(h)$ or $\varepsilon h+C_\varepsilon$ from independent geometric input |
+| F0.5d | Prove effectivity of constants and exceptional sets | Open | Computable parameters with explicit dependence; no circular use of assumed targets |
+| F0.6 | Generalize to number fields, logarithmic curves, higher rank and pluriforms | Open | Normalization and ramification compatible; recover sharp Mordell, Vojta and Subspace target forms |
+| F0.7 | Construct descent separating coefficient Frobenius from Galois realization | Open; elementary obstruction recorded | Nonabelian finite Galois test cases and correct local/Archimedean realizations |
+| F0.8 | Prove trace formula and positivity for actual L-functions | Open | Identify Weil form, exact local factors, and positive pairing or equivalent estimate |
+
+### Immediate proof programme for F0.5
+
+1. **Do not pursue the bare determinant criterion as an independent theorem.** Chapter 3 proves it is equivalent to abc over $\mathbb Q$. This is a gate, not a proof of abc.
+2. Build on the explicit local genus-one disc construction in Chapter 5. Use the local Laurent-series disc and normalized leading-coefficient fingerprints in the sharp Mordell statement to design a geometrically fixed comparison. Compare with Habiro/prismatic geometry and Kottwitz-style descent; none is assumed to be the hidden definition.
+3. On $(\mathbb P^1,\{0,1,\infty\})$, construct canonical interpolation data with the reduced conductor, and bound the cost of all genuine layer overlaps using F0.3. Test ordinary and divided jets, ramified extensions, and highly non-squarefree values.
+4. Identify a genuinely independent Archimedean input (capacity, analytic positivity, an intersection inequality or another geometric mechanism). Require a quantitative estimate, not a reformulation of the height bound.
+5. Establish nonvanishing and effectivity together. A proof must identify its precise geometric hypothesis, show the relevant objects satisfy it, and track the exceptional locus. If a candidate fails, publish the obstruction and revise it.
+
+**Exit gate for P0:** an unconditional, noncircular comparison theorem with a proof, independent review, and a derivation of at least a nontrivial new arithmetic inequality. The full sharp and effective abc/Vojta targets are the next gates. The elementary F0 results are scaffolding, not fulfillment of this exit gate.
+
+## P1 — Principal deductions and consistency checks
+
+| ID | Goal | Dependencies / completion |
+| --- | --- | --- |
+| D1 | Rational, relative and all-degree abc; Szpiro | F0.5–6; derive every exponent, degree term and constant |
+| D2 | Effective Roth, Ridout, Subspace and S-unit equations | F0.6; control exceptional relations and heights |
+| D3 | Sharp Mordell, arithmetic BMY, height and Lang–Silverman | F0.5–6; identify disc, pluriform and determinant metrics |
+| D4 | Vojta, effective Mordell/Faltings, Bombieri–Lang, Shafarevich | D1–3 as applicable; exceptions and quantitative moduli |
+| D5 | ERH, Artin holomorphy, Dedekind quotient | F0.7–8; analytic continuation and all local factors |
+| D6 | Effective Zilber–Pink, class groups, field counting, torsion, Galois images | Establish separate geometric/analytic inputs; avoid assuming a single arrow suffices |
+
+P1 may proceed conditionally in parallel, explicitly isolated from P0. For every claim record a dependency path and whether the intended announced statement or an independently proved theorem is used.
+
+## P2 — Consequences and exploratory applications
+
+- A1: Skolem decidability and positivity; exact recurrence zero descriptions.
+- A2: polynomial injections, packing and sparse polynomial values; four-term equations and sum-product. No known common derivation is assumed.
+- A3: Grimm and GAPr. Ordered blocking DAGs, moving-shift inequalities, exact finite verification.
+- A4: explicit Diophantine definition of the integers over the rationals. Replace the height argument, certify elliptic-curve constants, compile the polynomial and produce witnesses.
+
+## P3 — Exposition and verification (ongoing)
+
+Maintain the short guide and dependency diagrams; add examples, checked references and glossary; formalize decisive lemmas with pinned Lean/Mathlib versions when useful. Require independent proof review before promotion to accepted results. Record negative results and failed approaches if they sharpen the programme.
+
+## Change log
+
+- Initial plan: prioritized a global logarithmic jet comparison. Finite gluing and determinant minimization show that the naive comparison principle cannot be an independent proof of abc; P0 is refined accordingly. No major conjecture is marked proved.
