@@ -75,3 +75,5 @@ The simultaneous marked-motion lattice of [Chapter 51](manuscript/51-configurati
 **Correction to the motion-slope strategy:** [Chapter 55](manuscript/55-parallel-motion-counterexample.md) gives a genuine negative quotient, not just a negative flag kernel, in a family of two parallel unit intervals. Even the determinant lower bound fails. The original sharp cotangent inequality remains open; it does not require positivity of all normal motions of this higher-rank bundle.
 
 [Chapter 56](manuscript/56-frobenius-cofiber-realization.md) retains the ramified quotient by using a cofiber rather than the static inverse limit. [Chapter 57](manuscript/57-rational-iteration-capacity.md) uses a nonlinear rational iteration identity to cross local Gauss boundaries, independently of mirror coordinates; its certified adelic degree remains negative.
+
+[Chapters 58–60](manuscript/58-moving-plane-transfer.md) add a selective conditional transfer using low-height enclosing planes, a fixed-graph boundary gluing calculation, and an averaged spectral estimate with fixed representation. None supplies the unproved global estimates.

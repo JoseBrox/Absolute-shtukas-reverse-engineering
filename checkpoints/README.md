@@ -41,6 +41,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-035](CP-035-qwitt-refinement-limit.md) | F0.7: q-Witt refinement and limit | Exact nonadjacent corrections; naive limit loses ramification |
 | [CP-036](CP-036-false-motion-slope-target.md) | F0.5c/F0.6: false motion positivity target | Actual negative quotient and determinant; GP remains open |
 | [CP-037](CP-037-cofiber-and-iteration.md) | F0.7/F0.5c-B: cofibers and rational iteration | Ramified quotient preserved; new open tubes; global targets open |
+| [CP-038](CP-038-moving-planes-boundary-and-spectrum.md) | F0.6/F0.5d/F0.8: selective transfer, boundary and spectrum | Conditional plane budget; compact-type computation; averaged estimate |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

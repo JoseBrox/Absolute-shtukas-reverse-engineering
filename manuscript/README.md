@@ -62,5 +62,8 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [55](55-parallel-motion-counterexample.md) | Counterexample to all-quotient and determinant positivity of higher-rank motions |
 | [56](56-frobenius-cofiber-realization.md) | Ramification-preserving Frobenius cofibers and their traces |
 | [57](57-rational-iteration-capacity.md) | Common integral rational-iteration germs and actual capacitary continuation |
+| [58](58-moving-plane-transfer.md) | Conditional marked transfer with moving Plücker plane budget |
+| [59](59-stable-boundary-gluing.md) | Relative stable boundary gluing and exact compact-type genus-two relations |
+| [60](60-fixed-representation-modulation-average.md) | Fixed-representation modulation average and its limitations |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

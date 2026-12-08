@@ -1,0 +1,9 @@
+# CP-038 — Selective marked transfer, reducible boundary computation and fixed-representation averaging
+
+**Tracks:** F0.6/F0.5d/F0.8. **Status:** elementary selective height comparison; relative boundary presentation and exact example; averaged spectral estimate. The arithmetic transfer is conditional and the unaveraged spectral bound and universal smoothing charts remain open.
+
+[Chapter 58](../manuscript/58-moving-plane-transfer.md) compares the full difference height with a triangle height plus the actual Plücker height of a two-dimensional enclosing configuration plane. The plane may vary. Ordinary bounded-degree number-field abc then gives the sharp marked estimate when the overhead is independently subpower; no such overhead is asserted for all configurations. This replaces a selective comparison problem without requiring the false blanket positivity in CP-036.
+
+[Chapter 59](../manuscript/59-stable-boundary-gluing.md) reduces section-ring and cohomology calculations on a fixed stable graph stratum to component bases and unit-pivot branch evaluation. On an actual compact-type genus-two curve consisting of two elliptic curves, the exact multiplication ranks are 8,17,26, with 19 quadrics, 94 cubic relations and one extra cubic generator. This is a new reducible boundary computation, not a universal smoothing or mass-bound calculation.
+
+[Chapter 60](../manuscript/60-fixed-representation-modulation-average.md) averages the actual signed form over test-frequency modulations, keeping the representation and conductor fixed. On a growing window the explicitly chosen modulation range yields a lower bound of order $dL/4$ for the averaged form. This uses true cancellation of the prime phases, but controls neither the unaveraged infimum nor the necessary sublinear lower bound. No geometric global trace or global positivity proof is claimed.

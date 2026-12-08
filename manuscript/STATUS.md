@@ -61,11 +61,13 @@ Vocabulary:
 | LT1–4 | Motion lattice as actual stable log tangent modification; metric and forgetful flag identities | Proved here using classical stable moduli; 288 exact local tests | Ch. 53; blanket quotient-slope target now refuted by Ch. 55 |
 | GM1–4 | Marked configuration logarithmic motion lattice, exact tree degree and interpolation saturation | Proved here; 345 exact finite checks | Ch. 51; blanket higher-rank slope target refuted in Ch. 55 |
 | FC1–2 | Sharp transfer on fixed moduli curves with degree budget | Conditional on bounded-degree abc and the stated degree comparison | Ch. 52 |
+| MP1–2 | Moving-plane Plücker comparison to triangle height | Elementary inequality proved; sharp transfer conditional on abc and subpower plane height | Ch. 58 |
 | CT1–2 | Symmetric triangle-height cluster comparison and collision-weighted conductor | Comparison proved; sharp estimates conditional and restricted | Ch. 46 |
 | MT1–3 | Norm-dominating anchor height bound and conditional number-field abc to marked-line/hyperelliptic transfer | Elementary comparison proved; arithmetic estimates conditional, sharp only on specified loci | Ch. 44 |
 | BT1–3 | Half branch-line height comparison, tame conductor inclusion for invariant marks and conditional hyperelliptic GP transfer | Geometric comparison proved; transfer conditional on multi-marked genus-zero GP | Ch. 36 |
 | HM1–3 | Uniform explicit metric comparison on the hyperelliptic Weierstrass locus | Proved here using cusp covering, involution and Koebe | Ch. 25; general pointed higher-genus locus open |
 | ELL | Explicit uniform genus-one marked disc–cotangent comparison | Proved here using classical elliptic functions; independent review pending | Ch. 19; upper error $2\pi+\log512$ |
+| BG1–2 | Stable fixed-graph section-ring gluing and exact compact-type genus-two example | Proved on supplied component data; actual relation check executed | Ch. 59; universal smoothing/mass charts open |
 | RC1–3 | Explicit relative cohomology and log-tricanonical section-ring multiplication on non-Weierstrass hyperelliptic chart | Proved and symbolically executed in genus two; full stable atlas open | Ch. 48 |
 | LA1–3 | Log-tricanonical ideal generated in degrees at most three; actual family relations | Proved using Franciosi–Tenni normal generation; three exact fiber tests | Ch. 40; universal atlas execution pending |
 | UA1–2 | Universal Hilbert rank-equation specification and explicit degenerating genus-two non-Weierstrass comparison | Parameter generation and family estimate proved; universal stable chart execution not done | Ch. 37 |
@@ -90,6 +92,7 @@ Vocabulary:
 | F0.7 | Intrinsic nonabelian absolute descent | Literal Habiro localized finite étale subcategory classified; twisted finite-stage realization on arithmetic opens; ramified/full realization open | Chs. 4, 12, 17, 21, 26–27, 32, 35 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
 | WC1–4 | Convergent finite-matrix lower/upper spectral certificates and exact odd-character example | Proved here; example executed; see implemented extension in Ch. 33 | Ch. 28; routines now implemented in Ch. 33; unrestricted sign open |
+| MA1 | Fixed-representation frequency-modulation averaged form lower bound | Proved here; not the unaveraged infimum | Ch. 60; required AS1 bound open |
 | TA1–3 | Exact joint prime cancellation and positive growing-window bounds for twist-averaged forms | Proved here; rational example executed; fixed-representation sign open | Ch. 49 |
 | AS1–4 | Linear/exponential window instability on failure; equivalent sublinear lower-bound criterion | Proved here using signed divisor and compact cutoff | Ch. 43; required bound open |
 | SE1–4 | Exact gamma increment energy and sharp individual compressed shift norm; window lower certificate | Proved here; exact character-43 test executed | Ch. 39; unrestricted sign open |

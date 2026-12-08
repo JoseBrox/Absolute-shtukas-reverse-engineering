@@ -202,3 +202,16 @@ Run `python3 computations/check_parallel_motion.py`. Executed: `212 configuratio
 ## Ramified cofiber character and rational-iteration germs
 
 `python3 computations/check_ramified_cofiber.py`: executed `178 exact cyclotomic quotient trace checks; four nontrivial wild actions modulo p.` The integral cyclotomic power-basis substitutions check the recovered quotient character; the cofiber-limit proof is separate. `python3 computations/check_iterative_capacity.py`: executed `20 exact integral iteration and functional-equation checks through degree 32.` Two independent truncation methods agree. This checks coefficients, not the global capacitary inequality.
+
+## Compact-type boundary relation matrices
+
+`python3 computations/check_compact_type_boundary.py` uses exact rational elimination. Executed:
+
+```text
+degree 1: rank 8, kernel 0
+degree 2: rank 17, kernel 19
+degree 3: rank 26, kernel 94
+cubic multiples of quadrics: rank 93; extra cubic generators: 1
+```
+
+The actual glued log-tricanonical basis is described in BG2. This tests the reducible stable boundary curve, not a universal smoothing atlas or mass bound.
