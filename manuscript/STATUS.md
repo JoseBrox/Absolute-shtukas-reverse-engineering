@@ -71,12 +71,12 @@ Vocabulary:
 | HE1–2 | Full-power normalized finite étale classification over the inverse-limit formal Habiro ring | Proved here; stricter than localized modifications | Ch. 27; general absolute descent open |
 | TH1–5 | Twisted finite-stage relative Habiro realization, exact index and full faithfulness on good levels | Proved here using established relative gluing and finite étale lifting; five exact stage checks | Ch. 35; ramified coefficient/full trace open |
 | LH1–4 | Localized finite étale isomorphisms extend over literal Habiro ring; relative twist distinction | Proved here, with established Wagner obstruction; full twisted category open | Ch. 32 |
-| F0.7 | Intrinsic nonabelian absolute descent | Literal Habiro finite étale localized power subcategory classified; twisted/full realization open | Chs. 4, 12, 17, 21, 26–27, 32 |
+| F0.7 | Intrinsic nonabelian absolute descent | Literal Habiro localized finite étale subcategory classified; twisted finite-stage realization on arithmetic opens; ramified/full realization open | Chs. 4, 12, 17, 21, 26–27, 32, 35 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
 | WC1–4 | Convergent finite-matrix lower/upper spectral certificates and exact odd-character example | Proved here; example executed; see implemented extension in Ch. 33 | Ch. 28; routines now implemented in Ch. 33; unrestricted sign open |
 | SE1–4 | Exact gamma increment energy and sharp individual compressed shift norm; window lower certificate | Proved here; exact character-43 test executed | Ch. 39; unrestricted sign open |
 | SC1–4 | Rational lower/upper window certificates and conditional strictness on each window | Implemented and tested; strictness conditional on global positivity | Ch. 33; no unrestricted sign proof |
-| F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open; bounded-window certificates implemented and conditional strictness proved | Chs. 4, 12, 17, 22, 28, 33 |
+| F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open; bounded-window certificates implemented, conditional strictness and exact shift-energy bounds proved | Chs. 4, 12, 17, 22, 28, 33, 39 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |
 | D5 | ERH + Artin implications | Conditional on inputs | Consequences/analytic |
