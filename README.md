@@ -150,6 +150,18 @@ See the dedicated [new-consequences directory](new-consequences/README.md) for e
 | Effective weak Hall and Pillai | 8/10 | Rational abc applied to normalized differences of powers |
 | Polynomial injections over every number field | 8/10 | Four-term estimate, bounded-degree height gap, and a coefficient-5 root-of-unity argument |
 
+| Non-Wieferich primes: effective logarithmic lower bound for every base | 8/10 | Rational abc and cyclotomic factors |
+| Artin primitive roots, uniform counts, polylogarithmic least prime and bounded gaps | 10/10 | ERH via Hooley, Fan–Pollack and Pollack |
+| Polynomial Morton–Silverman uniform boundedness and dynamical Lang | 9/10 | Vojta implies generalized abc; Looper's theorem for fixed fields |
+| Squarefree values and almost one distinct quadratic field per input | 9/10 | Rational abc via Granville and Poonen |
+| Algebraic model checking of linear and affine dynamics | 8/10 | Integer tensor-power recurrences, effective Skolem zero sets and Büchi automata |
+| Critical-strip RH for finite-image Artin L-functions | 9/10 | ERH + Artin holomorphy and regular-representation factorization |
+| Eventual primitive prime divisors in polynomial orbits | 8/10 | Number-field abc via Gratton–Nguyen–Tucker |
+
+**Separate provisional consequence (10/10):** [Hilbert's tenth problem over every quadratic number field](new-consequences/hilbert-tenth-quadratic.md), via number-field abc and the November 2026 Pasten–Vidaux preprint, including its recent Diophantine-definability inputs. This chain has not been independently audited and is not included in the established literature deductions.
+
+The proof directory distinguishes direct mathematical deductions, applications of published theorems, and this provisional preprint-dependent result. "New" means not explicitly asserted in the 41-file bundle, not new to the literature.
+
 The scores indicate importance, not confidence. The new-consequences notes are kept outside the 41-target catalogue; the [status ledger](manuscript/STATUS.md) governs the current foundational work.
 
 ## Collaboration and license
