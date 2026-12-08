@@ -39,6 +39,7 @@ Vocabulary:
 | GP2 | Function-field logarithmic differential degree inequality | Known argument reproduced | Ch. 16 |
 | GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |
 | AD1–4 | Arithmetic logarithmic quotient, exact slope identity and congruence index | Proved here (Pasten-style input; no abc bound) | Ch. 18; lower slope bound open |
+| DM1–4 | All-order outer residue obstruction for arbitrary finite integer mirror stencils | Proved here; 2,693 exact checks | Ch. 50; different scalar family/net capacity gain open |
 | OR1–4 | Divided outer-stencil obstruction for all orders through p²-p | Proved here; 8,970 exact operator checks | Ch. 45; higher orders and global gain open |
 | MS1–4 | Nonalgebraic A-analytic mirror stencils and all-order inner-boundary obstruction | Proved here; 20,200 denominator and 23 modular checks | Ch. 42; outer continuation/net gain open |
 | CA1–2 | Uniform Cartier detector and nonzero-residue primitive A-analyticity obstruction | Proved here using established graph-size formula | Ch. 38; positive capacity estimate open |

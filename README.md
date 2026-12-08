@@ -222,3 +222,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 [Chapter 48](manuscript/48-relative-hyperelliptic-charts.md) executes symbolic relative cohomology and cubic ideal equations on the normalized non-Weierstrass genus-two family. [Chapter 49](manuscript/49-twist-averaged-spectral-cancellation.md) proves growing-window positivity after averaging twists, without implying fixed-representation spectral positivity.
 
 The [parallel research archive](checkpoints/F0-5c-parallel-research.md) now includes the final A6 and B6 snapshots. The original pending research PRs are superseded by selective integration; closing their bounded delivery issues does not resolve F0.5c.
+
+[Chapter 50](manuscript/50-all-order-outer-residues.md) removes the stencil-order restriction at the outer Gauss boundary, so all unpowered finite mirror stencils retain the same maximal local capacity at the indicated primes. A different geometric comparison or analytic family is necessary.

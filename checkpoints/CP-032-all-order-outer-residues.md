@@ -1,0 +1,7 @@
+# CP-032 — All-order outer residue obstruction
+
+**Track:** F0.5c-B. **Status:** all finite unpowered mirror stencils excluded at the outer boundary for primes $p\ge5$ dividing $c$; global capacity gain and GP remain open.
+
+[Chapter 50](../manuscript/50-all-order-outer-residues.md) groups the integer stencil weights by their residue labels modulo $p$. The first nonzero normalized moments yield a finite combination of Hasse derivatives. All residue characters are distinct, and the derivative of order $\nu\ge1$ within one character has leading term $-2^{-\nu}s^\nu$ at the residue cusp. Hence even at arbitrarily large orders the first divided residue is nonrational. The monic elimination argument excludes actual meromorphic continuation across the Gauss point, without requiring the separate periods to extend. With Chapter 42 the original exact radius $p^{k/3}$ is maximal for every order. Tests: 1,595 character-pair comparisons and 1,098 divided-moment polynomial identities, including orders above $p^2$.
+
+This eliminates enlarging the unpowered multiplicative stencil order as a means of obtaining the needed local gain. It does not exclude other multiargument families, arbitrary nonlinear functions, or full geometric connection invariants. The imported B6 checkpoint gives further separate obstructions and a full-matrix collar; the missing scalar gain and arithmetic comparison remain open.

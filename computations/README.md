@@ -172,3 +172,7 @@ degree 3: 120 monomials, 26 unit-pivot sections, 94 symbolic kernel relations ve
 This verifies relative multiplication identities rather than sampled ranks. `python3 computations/check_twist_average.py` uses standard-library rational arithmetic and printed `Exact averaged window lower bound > 5: 3569075616017/687205253120`. It certifies the average form at length 15 for characters modulo 65537, not any individual form. The analytic proofs are in Chapters 48–49.
 
 The final imported B6 script `check_nonlinear_cubic.py` requires SymPy; its original execution is reported in the [B6 checkpoint](../checkpoints/F0-5c-B6-nonlinear-cubic-transport.md). The source was inspected for imports and external side effects before import. Its full original test suite has not been independently rerun in this integration.
+
+## All-order divided-moment checks
+
+`python3 computations/check_moment_stencils.py` (SymPy 1.14.0) was executed, giving `1595 pairwise distinct Hasse character classes` and `1098 exact divided-moment polynomial identities`. The first calculation uses modular factorization, the second integer moments and binomial expansion, including orders greater than p^2. The analytic proof is separate in Chapter 50. The initial rational-to-finite-field constructor failed and was corrected to modular coefficient arithmetic; a factor sorting deprecation warning is nonfatal.

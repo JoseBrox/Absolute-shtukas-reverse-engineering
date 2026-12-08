@@ -54,5 +54,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [47](47-higher-ramified-qwitt.md) | Actual higher ramified q-Witt graph orders and periodic Tor |
 | [48](48-relative-hyperelliptic-charts.md) | Symbolic relative hyperelliptic cohomology and unit-pivot cubic equations |
 | [49](49-twist-averaged-spectral-cancellation.md) | Exact twist-averaged prime cancellation and growing-window positivity |
+| [50](50-all-order-outer-residues.md) | All-order outer mirror residue obstruction by divided moments |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
