@@ -17,5 +17,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [10](10-family-comparison.md) | Proper modification and uniform one-sided metric comparison in stable families |
 | [11](11-effective-benchmark.md) | Effective weak conductor bound for rational marked lines (known theorem as input) |
 | [12](12-finite-realization.md) | Finite nonabelian descent, Euler factors and regularized determinant |
+| [13](13-intrinsic-disc-metric.md) | Reconstruction from Laurent algebras, stable model and cusp metric, two-sided comparison |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

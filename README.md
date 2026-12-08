@@ -62,3 +62,5 @@ See the [master plan](MASTER_PLAN.md) for proof priorities and acceptance tests.
 ## Collaboration and license
 
 We welcome rigorous corrections, counterexamples and independently checked proofs. Read [WORKFLOW.md](WORKFLOW.md) before opening a pull request. Original repository material is licensed under [Creative Commons Attribution 4.0 International](LICENSE). Third-party works and linked statement files retain their own licenses; they are not redistributed here.
+
+**Latest foundation:** [Chapter 13](manuscript/13-intrinsic-disc-metric.md) proves the qualitative two-sided comparison with the stable cotangent metric, including potential stable descent. The sharp global cotangent-degree estimate and the independent analytic trace theorem remain open.
