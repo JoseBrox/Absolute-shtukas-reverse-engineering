@@ -24,7 +24,12 @@ Vocabulary:
 | M1 | Arbitrary-positive-genus normalized marked discs at smooth separated reduction | Proved here (standard relative Riemann–Roch construction) | Ch. 6 |
 | M2 | Effective small marked discs from explicit implicit presentations | Proved here | Ch. 6; model-dependent constants |
 | M3 | Bounded consecutive Laurent pole orders imply embedded complex subdisc and mark avoidance | Proved here | Ch. 6; uniform radius 1/8 |
-| F0.5 | Intrinsic comparison and positivity | Open | Ch. 3; partial calibration in Chs. 5–6 |
+| J1 | Intrinsic high-pole principal-part comparison, determinant and integral defect | Proved here (standard cohomological construction); no exceptional points | Ch. 7 |
+| J2 | Uniform finite-place embedded disc and logarithmic pluriform coefficient bound | Proved here, using one-variable Tate algebra and valuation theory | Ch. 7 |
+| J3 | Uniform local determinant bounds for disc-induced norms | Proved here | Ch. 7; not independent global norms |
+| J4 | Local disc-to-pluriform transfer, including finite extension normalization | Proved here; global conductor conclusion conditional on disc bound | Ch. 7 |
+| R1 | Four-pointed line embedded-disc height equals cross-ratio height up to log 4 | Proved here; global conductor bound equivalent to abc | Ch. 8 |
+| F0.5 | Intrinsic global positivity | Open | Chs. 3, 7–8; independent global estimate missing |
 | F0.7 | Nonabelian descent | Open; obstruction to naive model | Ch. 4 |
 | F0.8 | Actual L-function trace formula | Open | Ch. 4 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |

@@ -32,10 +32,14 @@ We also compute the best possible determinant bound for a freely chosen integral
 
 We now construct normalized Laurent-series discs on smooth pointed curves of every positive genus, including marked points. At a place of smooth, separated reduction, Riemann–Roch supplies the required pole orders integrally; elsewhere explicit implicit-function estimates give a sufficiently small disc. The converse is also useful: two consecutive normalized pole orders force an embedded complex disc of radius at least one eighth in the given coordinate. These results calibrate a genuine geometric ingredient of the sharp Mordell target. They do not yet bound the global disc height by its conductor.
 
+A canonical map from functions with bounded poles to their high-order principal parts is now proved invertible at every smooth pointed curve, even at Weierstrass points. At good finite reduction it is integral, and at other places its integral defect is an exact cohomology group. The bounded-disc condition gives local differential estimates at finite places as well as infinity. These results identify a meaningful geometric comparison rather than merely choosing a determinant map.
+
+For a projective line with four marked points, an independent calculation shows that the optimal local embedded-disc radii already encode the ordinary height of the cross-ratio, up to a universal constant. Bounding their global cost by the reduced conductor is equivalent to abc. The remaining global step therefore cannot be supplied by local radius estimates alone.
+
 These are useful constraints on the definition we seek.
 
 ## 5. What must be constructed next?
 
 A geometric comparison between local divided-jet models and an Archimedean realization, with independently specified metrics, compatible integral descent, and a nonvanishing/positivity argument. The expected bound must be proved without assuming abc or Vojta in that proof. Separately, a genuine cohomological realization must handle noncommuting Galois Frobenius and identify a trace formula with actual arithmetic L-functions.
 
-**Reading order:** [cyclotomic foundations](manuscript/01-cyclotomic.md) → [logarithmic geometry](manuscript/02-logarithmic.md) → [global comparison](manuscript/03-global-comparison.md). For geometric examples, see [pointed elliptic discs](manuscript/05-pointed-elliptic-discs.md) and [general marked discs](manuscript/06-marked-discs.md). For applications, see [consequences](consequences/README.md). For the exact open tasks, see [MASTER_PLAN.md](MASTER_PLAN.md).
+**Reading order:** [cyclotomic foundations](manuscript/01-cyclotomic.md) → [logarithmic geometry](manuscript/02-logarithmic.md) → [global comparison](manuscript/03-global-comparison.md). For geometric examples, see [pointed elliptic discs](manuscript/05-pointed-elliptic-discs.md) and [general marked discs](manuscript/06-marked-discs.md), [principal parts and Gauss comparison](manuscript/07-principal-parts.md), and [four-pointed radius benchmark](manuscript/08-radius-benchmark.md). For applications, see [consequences](consequences/README.md). For the exact open tasks, see [MASTER_PLAN.md](MASTER_PLAN.md).

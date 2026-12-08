@@ -22,3 +22,9 @@ The repository is an independent reconstruction. References motivate or support 
 - J. Brox and G. Paseman, *Algorithms for Grimm's conjecture*, Fourth EACA International School, 2018, [contributed talks](https://www.usc.es/regaca/eacaschool18/files/Contributed_talks_EACA2018.pdf). Greedy algorithm terminology.
 
 References to background results are not exhaustive at this initial stage. Before a foundational proof relies on a non-elementary result, add a precise theorem/section and check all hypotheses.
+
+## Disc and comparison geometry
+
+- J.-B. Bost and A. Chambert-Loir, *Analytic curves in algebraic varieties over number fields*, [arXiv:math/0702593](https://arxiv.org/abs/math/0702593), especially §§4–6 on evaluation maps, canonical seminorms, capacities and algebraicity. This is a relevant comparison framework, not a theorem bounding the product of the radii of the marked discs used here by a reduced conductor.
+- Standard input to Chapter 7: one-variable Tate algebras over a complete non-Archimedean field are principal ideal domains, by Weierstrass division; the Gauss norm is multiplicative and the unit criterion is strict dominance of the constant coefficient. See S. Bosch, *Lectures on Formal and Rigid Geometry*, and G. Chenevier, [Affinoid algebras and Tate's p-adic analytic spaces](https://gaetan.chenevier.perso.math.cnrs.fr/coursIHP/chenevier_lecture5.pdf), §1.2, Proposition 1.3. We use these facts only on closed discs of radius in the value group, after a finite extension if necessary.
+- Standard input to Chapter 8: the Koebe one-quarter theorem for injective holomorphic maps of the complex unit disc, in its derivative-normalized form. See any standard text on univalent functions (e.g. P. L. Duren, *Univalent Functions*, Ch. 2).

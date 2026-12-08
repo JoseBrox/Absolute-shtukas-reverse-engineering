@@ -52,8 +52,8 @@ The dashed arrows are research goals, not established implications of our constr
 
 ## Current mathematical status
 
-- **Proved in the notes:** a cyclotomic modification category and Tate examples; exact divided-jet identities; an integral gluing theorem for thickened prime-power cyclotomic layers; the logarithmic different identity in towers; explicit normalized local discs on smooth pointed and marked curves of arbitrary positive genus; exact determinant minimization for rational adelic lattices.
-- **A limitation proved, not merely suspected:** the initial bare adelic interpolation criterion for abc is equivalent to abc. A genuine proof needs geometric constraints on the comparison, not just determinant identities or arbitrary metrics.
+- **Proved in the notes:** a cyclotomic modification category and Tate examples; exact divided-jet identities; an integral gluing theorem for thickened prime-power cyclotomic layers; the logarithmic different identity in towers; explicit normalized local discs on smooth pointed and marked curves of arbitrary positive genus; an intrinsic principal-part comparison, with no exceptional points in the high pole band; complex and non-Archimedean local pluriform estimates; exact determinant minimization for rational adelic lattices.
+- **A limitation proved, not merely suspected:** the initial bare adelic interpolation criterion for abc is equivalent to abc, as is a reduced-conductor bound for the optimal embedded-disc height of four-pointed projective lines. A genuine proof needs geometric constraints on the comparison, not just determinant identities or arbitrary metrics.
 - **Conditional:** consequences of the announced intended inequalities, including effective height bounds, an application to greedy prime assignments, and a fixed-sextic height argument relevant to explicit Diophantine definitions.
 - **Open:** the intrinsic global comparison/positivity theorem, an absolute descent category realizing nonabelian Galois representations, and a cohomological trace formula. No major announced conjecture has been independently proved here.
 

@@ -11,5 +11,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [04](04-realizations.md) | Descent, cohomology and spectral targets |
 | [05](05-pointed-elliptic-discs.md) | Explicit elliptic formal discs, good reduction and pluriform calibration |
 | [06](06-marked-discs.md) | Arbitrary-genus marked discs, effective existence and analytic embedding |
+| [07](07-principal-parts.md) | Canonical principal parts, finite Gauss valuations and local determinant comparison |
+| [08](08-radius-benchmark.md) | Exact four-pointed radius benchmark and conductor obstruction |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
