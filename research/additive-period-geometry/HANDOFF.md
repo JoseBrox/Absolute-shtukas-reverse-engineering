@@ -1,3 +1,11 @@
+# Live handoff (CP-C12)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-004 active; main consulted at 57d6b781386732e41215bdd853741a25c86be602. See [CP-C12](../../checkpoints/F0-5c-C12-integral-cyclotomic-boundary.md). D/main owns the common lower-bound/determinant/abundance argument; A and E retain separate assignments.
+
+Read [AP48–49](26-fixed-cyclotomic-constants.md), [AP50](27-integral-boundary-detector.md), and [AP51–52](28-wild-division-comparison.md). New local result: the actual cyclotomic bottom class at 2 is primitive in its unmodified integral H¹ line for every retained weight; the normalized constant has valuation k−2−v₂(k!), not an asserted dyadic de Rham scalar value. The odd-prime Bernoulli criterion and higher precision computation certify weight 4 through 40000, including 37. Deep nonselected cusp estimates are now actual cohomological estimates independent of AP47. The natural maximal saturated common coefficient line needs independent nonvanishing and finite-support divisibility, and fixed cusp maps still have linear carrying loss. Wild division markings and actual arithmetic restriction descent are controlled at their stated scopes, but higher geometric integral limits are not identified. AP47 remains open; Inoue's comparison is a route conditional on constructing the actual log-prismatic coefficient crystal. Do not equate this with a proof of the horizontal essential-image statement. Continue the four priorities in CP-C12; no AP4 or integration claim.
+
+---
+
 # Live handoff (CP-C11)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-004 acknowledged at main 57d6b781386732e41215bdd853741a25c86be602; see [CP-C11](../../checkpoints/F0-5c-C11-higher-boundary-detector.md). D/main owns the common lower-bound/determinant/abundance argument. A and E retain their separate assignments.
