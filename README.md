@@ -190,3 +190,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 **Arithmetic base differential test:** [Chapter 18](manuscript/18-arithmetic-differential-lattice.md) constructs a Pasten-style logarithmic differential quotient with a precise Arakelov degree identity, and computes the exact cost of relaxing additivity to a congruence. This identifies the missing lower slope bound; it does not prove it.
 
 [Explicit elliptic metrics](manuscript/19-effective-elliptic-metrics.md) give the genus-one disc–cotangent upper comparison error $2\pi+\log512$ for any number of omitted marks, independent of degeneration. This is a local comparison, not a sharp conductor estimate.
+
+[Prime-dependent cyclotomic jets](manuscript/20-prime-dependent-jets.md) exhibit exact truncation at Taylor order $p^r-1$ and construct an additive multivariable lift with optimal reduced-denominator cancellation. The remaining Archimedean size is exactly the sharp abc benchmark; no independent smallness theorem is known here.
