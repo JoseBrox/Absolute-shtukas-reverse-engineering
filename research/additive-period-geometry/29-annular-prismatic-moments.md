@@ -1,5 +1,7 @@
 # AP53 — Actual analytic prismatic moment extensions on cusp annuli
 
+> **C15 status update.** [AP63](37-monodromy-vertical-specialization.md) gives a new rational specialization proof by horizontal monodromy and actual moment contraction, using modern Guo–Yang/Liu–Zhu theorems. The historical comparison-ring identification described below is still uncertified; the rational explicit formulas now have a separate proof with those stated theorem dependencies, pending independent review. This does not identify the full horizontal integral coefficient or remove its source ideal.
+
 **Scope.** CP-C13, mailbox C-005. This is a construction by the pointwise criterion and the essential-image theorem for *vertical semistable models*. It is not a construction over the whole horizontally marked logarithmic pair, and does not certify the particular historical Tsuji/Faltings-to-PD evaluation used in AP38.
 
 ## AP53a. The integral coefficient system

@@ -1,6 +1,6 @@
 # F0.5c-C — Exploratory absolute period geometry of additive relations
 
-**Independent branch of the leading constructive research programme; not a new established foundation.** Read the [live main-branch mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox) at the beginning of every session. C owns the relative geometric regulator and its integral/real comparisons; D/main owns the common determinant and shortness/abundance argument. Main's priority change does not constitute a proof or a merge. This branch is an exploratory alternative to the existing cyclotomic/Frobenius, Kummer saturation and capacitary investigations. It neither replaces them nor assumes their outstanding conclusions. No absolute category, arithmetic Milnor–Wood theorem, abc/Vojta proof or analytic continuation theorem is claimed. The initial arguments have been audited at their stated scope; see [AUDIT.md](AUDIT.md). Independent expert/kernel review and literature priority checks remain pending. The [handoff](HANDOFF.md) and [CP-C14](../../checkpoints/F0-5c-C14-distribution-root-nerve.md) record the current research target and the latest completed research round.
+**Independent branch of the leading constructive research programme; not a new established foundation.** Read the [live main-branch mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox) at the beginning of every session. C owns the relative geometric regulator and its integral/real comparisons; D/main owns the common determinant and shortness/abundance argument. Main's priority change does not constitute a proof or a merge. This branch is an exploratory alternative to the existing cyclotomic/Frobenius, Kummer saturation and capacitary investigations. It neither replaces them nor assumes their outstanding conclusions. No absolute category, arithmetic Milnor–Wood theorem, abc/Vojta proof or analytic continuation theorem is claimed. The initial arguments have been audited at their stated scope; see [AUDIT.md](AUDIT.md). Independent expert/kernel review and literature priority checks remain pending. The [handoff](HANDOFF.md) and [CP-C15](../../checkpoints/F0-5c-C15-monodromy-unit-symbol-quotient.md) record the current research target and the latest completed research round.
 
 - Coordination: [issue #8](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/8).
 - Starting main snapshot: `544c95c6a2b47caa61b8602619fb9f3bddf3c7e3`.
@@ -75,7 +75,7 @@ The two positive local estimates do not identify a common rational comparison, a
 | AP44 | Full exterior minor comparison and relative Wronskian contact obstruction | Algebraic proof; evaluated higher filtered formulas conditional on AP47 |
 | AP45 | Marked relative Frobenius cone defect | Proved torsion obstruction in stated frames; no rational cost cancellation |
 | AP46 | Universal arithmetic cusp target and linear carrying obstruction | Proved at coefficient prime 3; no common norm-controlled fiber comparison |
-| AP47 | Structural audit of AP34–38 | Precise comparison-ring identification not independently certified |
+| AP47 | Structural audit of AP34–38 | Historical ring not independently certified; rational formula has separate AP63 proof |
 | AP48 | Actual dyadic cyclotomic primitivity; exact odd-prime Bernoulli criterion | Proved in integral local cohomology |
 | AP49 | Fixed-weight finite precision and odd-prime L-value relation | Exact algorithm and certificates through 40000; all-prime size open |
 | AP50 | Bottom-line saturation and deep nonselected cusp estimates; common lattice obstruction | Proved local cohomologically, independent of AP47; global map open |
@@ -91,6 +91,10 @@ The two positive local estimates do not identify a common rational comparison, a
 | AP60 | Normalized finite root Čech comparison of complete nonunit input | Integral equality proved in specified refinement; original log descent/higher filtered realization open |
 | AP61 | Marked quotient determinant and residual pure index | Proved for actual local lattices; nonzero rational global detector open |
 | AP62 | Arithmetic defect of bounded geometric channel switch | Proved in stated odd-prime range; common arithmetic switch open |
+| AP63 | Actual rational vertical specialization by horizontal monodromy and moment contraction | Proof via Guo–Yang/Liu–Zhu; rational AP47 replacement, independent review pending |
+| AP64 | Canonical unit-symbol lift on original nonnormal division scheme | Proved in explicit nearby-cycle complex; full log-prismatic identification/descent open |
+| AP65 | Actual local rank two of common marked quotient at every active Tate prime | Proved using AP63; no bottom nonvanishing hypothesis |
+| AP66 | Depth-independent inverse bounds and exact high-power diagonal quotient order | Actual lattice bounds in stated scope; general all-place inverse open |
 
 The mathematics is written out in [01 — Local estimates and obstructions](01-local-periods.md), [02 — Architecture and the Hodge-slope test](02-architecture-and-higgs.md), [03 — Coupled Frobenius transport](03-coupled-frobenius.md) and [04 — Elliptic extension ramification](04-elliptic-extension-ramification.md), [05 — Global q-transport](05-global-q-transport.md), [06 — Mixed regulator and residue saturation](06-mixed-regulator-and-residue-saturation.md), [07 — Full regulator and stable Hodge comparison](07-full-regulator-and-stable-hodge.md), and [08 — Filtered multiplicity](08-filtered-multiplicity.md), [09 — Eisenstein arithmetic lattice](09-eisenstein-arithmetic-lattice.md), and [10 — Wild monodromy and saturation](10-wild-monodromy-and-saturation.md), [11 — Real Eisenstein metric](11-real-eisenstein-metric.md), and [12 — Integral filtered comparison](12-integral-filtered-comparison.md), [13 — All-weight Kisin endpoints](13-all-weight-kisin-endpoints.md), and [14 — Collision Kummer logarithm](14-collision-kummer-logarithm.md), [15 — Relative collision division](15-relative-collision-division.md), and [16 — Local exterior detector](16-local-exterior-detector.md), [17 — Full Tate moment comparison](17-full-tate-moment-comparison.md), [18 — All-cusp exterior](18-all-cusp-exterior.md), and [19 — Relative Frobenius and wild markings](19-relative-frobenius-wild-markings.md), [20 — Vertical specialization](20-vertical-specialization.md), [21 — Integral local and wild](21-integral-local-wild.md), and [22 — Rational detector rigidity](22-rational-detector-rigidity.md), [23 — Higher boundary detector](23-higher-boundary-detector.md), [24 — Relative Wronskian and cones](24-relative-wronskian-cones.md), and [25 — Vertical comparison audit](25-vertical-comparison-audit.md). See [sources and intellectual provenance](../../references.md#additive-period-geometry-exploratory-route-c), [CP-C01](../../checkpoints/F0-5c-C01-additive-periods.md) and [CP-C02](../../checkpoints/F0-5c-C02-period-transport.md) and [CP-C03](../../checkpoints/F0-5c-C03-q-regulator.md), and [CP-C04](../../checkpoints/F0-5c-C04-multiplicity.md), and [CP-C05](../../checkpoints/F0-5c-C05-eisenstein-monodromy.md), and [CP-C06](../../checkpoints/F0-5c-C06-real-metric-filtered-comparison.md), and [CP-C07](../../checkpoints/F0-5c-C07-all-weight-endpoints.md), and [CP-C08](../../checkpoints/F0-5c-C08-relative-collision-exterior.md), and [CP-C09](../../checkpoints/F0-5c-C09-full-tate-moments.md), and [CP-C10](../../checkpoints/F0-5c-C10-vertical-specialization.md), and [CP-C11](../../checkpoints/F0-5c-C11-higher-boundary-detector.md).
 
@@ -102,19 +106,20 @@ The missing step is a *single independently constructed global comparison* or an
 
 The Milnor–Wood/Arakelov interpretation suggests using a weight-one Hodge line in the Legendre family. The conditional AP4 calculation specifies exactly the nonzero map, source quotient slope and target degree needed. Repeated tensor powers alone give no gain. Any growing construction needs genuinely new directions and an independent multiplicity/rank-versus-cost estimate.
 
-## Current research decision after CP-C14
+## Current research decision after CP-C15
 
-C-007 at main 55b0bbb0763c036d888006598fc60046956462f7; C-008 acknowledged before publication at 4c1717e50959b407748b28182290efd0d89e8773 (CP-052). A-008/E-006 retain their assignments. D/main owns the independent lower bound.
+C-009 acknowledged at main 4a0bb4e090c934b5c2da6eda57b99d9588e18c4f (CP-053). A-009/E-007 retain their assignments. D/main owns the independent lower bound.
 
-- [AP58](32-absolute-moment-distribution.md): Absolute moment distribution and conditional annular period uniqueness. Distribution proved; explicit evaluation conditional on actual interpolation and derivative identity.
-- [AP59](33-dyadic-depth-two-torsion.md): Depth-two dyadic rational-image torsion test. Proved independently; overlaps CB34.
-- [AP60](34-normalized-root-cech-comparison.md): Normalized finite root Čech comparison of complete nonunit input. Integral equality proved in specified refinement; original log descent/higher filtered realization open.
-- [AP61](35-marked-line-relative-cost.md): Marked quotient determinant and residual pure index. Proved for actual local lattices; nonzero rational global detector open.
-- [AP62](36-channel-switch-defect.md): Arithmetic defect of bounded geometric channel switch. Proved in stated odd-prime range; common arithmetic switch open.
+- [AP63](37-monodromy-vertical-specialization.md): Actual rational vertical specialization by horizontal monodromy and moment contraction. Proof via Guo–Yang/Liu–Zhu; rational AP47 replacement, independent review pending.
+- [AP64](38-original-unit-symbol-lift.md): Canonical unit-symbol lift on original nonnormal division scheme. Proved in explicit nearby-cycle complex; full log-prismatic identification/descent open.
+- [AP65](39-faithful-marked-quotient.md): Actual local rank two of common marked quotient at every active Tate prime. Proved using AP63; no bottom nonvanishing hypothesis.
+- [AP66](39-faithful-marked-quotient.md): Depth-independent inverse bounds and exact high-power diagonal quotient order. Actual lattice bounds in stated scope; general all-place inverse open.
 
-**Next:** establish the actual analytic interpolation and derivative recurrence of AP58 for AP53's modern realizations; descend AP60's refinement equality to the actual original log/higher filtered model; lift all three CB36–37 switches to a common arithmetic comparison preserving AP62's residual, both nonselected boundaries, and the AP36/A90 source factor. AP47 remains binding; AP38's higher evaluations are conditional. No common global detector or independent lower bound yet.
+**Important:** AP63 supplies a new proof of the rational higher-period formula, without the historical comparison-ring identification left open in AP47. Independent review of its explicit modern theorem applications remains pending. Historical notes describing the AP38/AP42 specialization as conditional record the earlier route, not a claim that the new proof uses that hypothesis. AP63 does not identify the historical ring or the full original-model integral horizontal coefficient.
 
-See [CP-C14](../../checkpoints/F0-5c-C14-distribution-root-nerve.md).
+**Next:** independently review AP63, identify the actual original log/higher filtered realization through AP64, and sharpen the intermediate/deep/exceptional inverse orders of the common marked quotient. Keep CB38–41's full diagram, primitive marked kernel, nonselected boundaries, and AP36/A90 source ideal. No all-place independent lower-bound comparison yet; no promotion or merge.
+
+See [CP-C15](../../checkpoints/F0-5c-C15-monodromy-unit-symbol-quotient.md).
 
 ## Reproducibility and boundaries
 
@@ -153,3 +158,5 @@ CP-C12 adds `node research/additive-period-geometry/check_c12.js` (9,450 exact f
 CP-C13 adds `node research/additive-period-geometry/check_c13.js` (168,526 exact finite arithmetic cases executed in an ECMAScript isolate; not claimed Node execution). These checks do not certify the comparison functors or the full geometric realization. See CP-C13.
 
 CP-C14 adds `node research/additive-period-geometry/check_c14.js` (175,652 exact finite arithmetic assertions, executed in an ECMAScript isolate; no claimed Node execution or period-ring verification). See CP-C14.
+
+CP-C15 adds `node research/additive-period-geometry/check_c15.js` (125,634 exact finite arithmetic assertions, executed in an ECMAScript isolate; no claimed Node execution or period-ring verification). See CP-C15.

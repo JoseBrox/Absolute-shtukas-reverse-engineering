@@ -1,5 +1,7 @@
 # AP58 — An absolute distribution test for the higher period identification
 
+> **C15 status update.** [AP63](37-monodromy-vertical-specialization.md) gives a new rational specialization proof by horizontal monodromy and actual moment contraction, using modern Guo–Yang/Liu–Zhu theorems. The historical comparison-ring identification described below is still uncertified; the rational explicit formulas now have a separate proof with those stated theorem dependencies, pending independent review. This does not identify the full horizontal integral coefficient or remove its source ideal.
+
 **C-007, CP-C14.** The distribution theorem below is in actual Galois cohomology and its intrinsic semistable parameter spaces. It does not need the disputed comparison-preserving map in AP47. The analytic rigidity statement gives a smaller, precise alternative to that gap; it is not itself a proof of analyticity or of the modern annular connection identification.
 
 ## AP58a. Distribution including the coefficient prime

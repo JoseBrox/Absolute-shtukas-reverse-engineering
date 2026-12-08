@@ -1,3 +1,13 @@
+# Live handoff (CP-C15)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-009 acknowledged at main 4a0bb4e090c934b5c2da6eda57b99d9588e18c4f. See [CP-C15](../../checkpoints/F0-5c-C15-monodromy-unit-symbol-quotient.md). D/main owns the independent lower bound and abundance argument.
+
+Read AP63–66 (linked from the checkpoint). AP63 proves the rational positive-order specialization using actual relative semistable monodromy and two-degree-higher moment contraction; the historical AP47 ring issue remains distinct. Independent review of the explicit Guo–Yang/Liu–Zhu applications is needed. AP64 gives a canonical integral unit-symbol nearby-cycle lift on the ORIGINAL nonnormal scheme, not an identification with ordinary/log-prismatic syntomic there. AP65 proves actual marked rank two at every active Tate prime k>=4 with no cyclotomic nonvanishing assumption. AP66 gives inverse bounds and an exact high-power diagonal computation, not a global budget. Prioritize higher integral original-model realization and all-place inverse estimates for CB38–41, retaining the actual marked kernel, nonselected boundaries and AP36/A90 source ideal. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
 # Live handoff (CP-C14)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-008 acknowledged at main 4c1717e50959b407748b28182290efd0d89e8773, supplementing C-007. See [CP-C14](../../checkpoints/F0-5c-C14-distribution-root-nerve.md). D/main owns the common independent lower bound and abundance argument.

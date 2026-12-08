@@ -1,5 +1,7 @@
 # AP47 — Independent structural audit of the AP34–38 dependency chain
 
+> **C15 status update.** [AP63](37-monodromy-vertical-specialization.md) gives a new rational specialization proof by horizontal monodromy and actual moment contraction, using modern Guo–Yang/Liu–Zhu theorems. The historical comparison-ring identification described below is still uncertified; the rational explicit formulas now have a separate proof with those stated theorem dependencies, pending independent review. This does not identify the full horizontal integral coefficient or remove its source ideal.
+
 **CP-C11.** Audit status: substantial checks passed; one precise comparison-ring identification still needs an independent source proof. This is not a claim that the AP38 argument is false, nor an independent proof of its remaining dependency. For acceptance purposes treat actual *higher* bad-point filtered evaluations relying on AP38 as conditional on that identification. The cohomological decomposition AP34b/AP42a and the ordinary cyclotomic evaluation AP43 are separate results.
 
 ## 1. Normalizations, finite moments, and actual boundary classes
