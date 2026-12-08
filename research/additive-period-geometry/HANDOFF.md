@@ -1,3 +1,13 @@
+# Live handoff (CP-C07)
+
+**Before working:** read the [live main mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox), including both C and A inboxes, even if this branch is older. Main has selected C as its leading constructive direction; this does not merge the branch or prove the target. C-001 acknowledged at main 4a392923fab4da4c79cd261a749a4e6854121e3f; see [CP-C07](../../checkpoints/F0-5c-C07-all-weight-endpoints.md). D/main owns the common determinant/abundance/shortness argument.
+
+Read [AP27–28](13-all-weight-kisin-endpoints.md) and [AP29](14-collision-kummer-logarithm.md). We independently refined GT15 on effective Kisin pullback endpoints with exact unit determinant and bounded full filtered splitting including small primes. Do not confuse the transported zero lattice with the unshifted HK lattice: preserve the Frobenius and Tate factors. The canonical original-model geometric descent at potentially good 2 remains open. AP29 proves a nonzero local Tate quotient of the actual colliding half-period Eisenstein difference with Kummer logarithm $u_k F_k(\sqrt q)$, exact collision valuation and depth-free divided coordinate, even at active 2. The differential/depletion equations and other channel residues in CP-C07 specify the exact interface to A-001. This is a quotient, not full-class divisibility. Prioritize a genuine relative geometric regulator lifting this division through the full filtration, compare its actual finite and real metrics, and test the balanced family. Leave the common determinant and shortness proof to D/main. No AP4 claim, no merge.
+
+---
+
+Historical handoffs follow.
+
 # Current handoff — F0.5c-C exploratory additive period geometry
 
 Work exclusively on branch research/F0-5c-C-additive-period-geometry in JoseBrox/Absolute-shtukas-reverse-engineering. Read the [README](README.md), [AP1–AP3](01-local-periods.md), [AP4–AP5](02-architecture-and-higgs.md), [audit](AUDIT.md), [CP-C01](../../checkpoints/F0-5c-C01-additive-periods.md), [AP6](03-coupled-frobenius.md), [AP7–AP9](04-elliptic-extension-ramification.md), [CP-C02](../../checkpoints/F0-5c-C02-period-transport.md), references, master plan and agent/workflow instructions. Coordinate with main and the A/B tracks to avoid duplicating results.
