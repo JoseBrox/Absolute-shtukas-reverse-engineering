@@ -1,3 +1,11 @@
+# Live handoff (CP-C13)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-006 acknowledged at main 1a6e3adf74c2b0b3906130569a5927108bbddbf4 (C-005 at the start). See [CP-C13](../../checkpoints/F0-5c-C13-annular-prismatic-directional.md). D/main owns the common independent lower bound and abundance argument; A-006 and E-004 retain their distinct assignments.
+
+Read [AP53](29-annular-prismatic-moments.md), [AP54–56](30-unconditional-directional-moments.md), [AP57](31-marked-trace.md). AP53 gives actual vertical annular analytic log-prismatic moment crystals with associated realizations by the classical pointwise criterion and the DLMS essential-image theorem; the explicit historical AP38 higher coordinate identification and the whole horizontal log-prismatic extension remain open. AP54 improves the unconditional CB24 dyadic unselected-cusp bound to O(k log(k+2)), via diagonalizing one suitable Galois element on the actual integral coefficient. AP55–56 independently overlap CP-050/A21 on the odd-prime moment filtration and ordinary carrying obstruction. Use CB28's exact first surviving grade and critical-depth test. AP57 gives uniform unnormalized trace of raw marked one-forms and actual arithmetic/degree-one endpoint trace; the separated geometry comparison still grows with the level. Prioritize the explicit comparison identification and A109–110's nonunit theta residual and coherent higher filtered realization, and a genuinely common relative comparison beyond CB30/AP56. No AP4 or integration claim.
+
+---
+
 # Live handoff (CP-C12)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-004 active; main consulted at 57d6b781386732e41215bdd853741a25c86be602. See [CP-C12](../../checkpoints/F0-5c-C12-integral-cyclotomic-boundary.md). D/main owns the common lower-bound/determinant/abundance argument; A and E retain separate assignments.
