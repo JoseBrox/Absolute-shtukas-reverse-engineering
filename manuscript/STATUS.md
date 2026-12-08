@@ -58,7 +58,6 @@ Vocabulary:
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |
 | D5 | ERH + Artin implications | Conditional on inputs | Consequences/analytic |
-| A3 | Greedy prime-assignment bounds | Conditional and elementary reductions | Consequences/greedy-primes |
 | A4 | Explicit fixed-sextic height bound | Conditional | Consequences/diophantine-integers |
 
 No major conjecture is independently established in this initial record. No Lean kernel verification has been performed. The elementary proofs are not asserted to be novel. The current guide and master plan reflect this status.
