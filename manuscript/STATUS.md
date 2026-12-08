@@ -39,6 +39,7 @@ Vocabulary:
 | GP2 | Function-field logarithmic differential degree inequality | Known argument reproduced | Ch. 16 |
 | GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |
 | AD1–4 | Arithmetic logarithmic quotient, exact slope identity and congruence index | Proved here (Pasten-style input; no abc bound) | Ch. 18; lower slope bound open |
+| HL1–2, WD1–2, CD1–2 | Arbitrary jet truncation indices; Witt-carry valuations and balanced sizes; scalar defect rigidity | Proved here; independent review pending | Ch. 29; global slope open |
 | MJ1–4 | Full first-layer mixed jet variation lattice and exact coefficient-norm minima | Proved here; 30 exact finite checks | Ch. 23; no independent smallness estimate |
 | NF1–4 | Number-field relaxed quotient, normalized extension defect and higher-rank Plücker degree | Proved here | Ch. 24; lower slope and moving-moduli GP open |
 | CJ1–4 | Exact cyclotomic Taylor denominators, one-variable obstruction, prime-separated jet interpolation and optimal cancellation | Proved here (elementary); independent review pending | Ch. 20; global size estimate open |

@@ -48,3 +48,7 @@ Exact certificate: mass < 23/20; chi_4 form > (2/25)||f||^2 for nonzero tests of
 ```
 
 This checks the explicit rational lower digamma symbol, constant bounds and Riemann-sum mass estimate in WC4. The classical formula and analytic norm argument are proved in Chapter 28. No floating-point estimates or zeros of L-functions are used. The general finite-matrix certification algorithm of WC3 has not yet been implemented.
+
+## Higher-layer and coherent Witt defect checks
+
+Run `python3 computations/check_higher_witt.py`. The exact computation checked 77 higher-layer index instances, 5,376 odd-prime carry valuations and congruences, and 3,303 balanced Archimedean inequalities. The ranges are given in the script. These use modular elimination and integer arithmetic; no inference to sharp abc is made.

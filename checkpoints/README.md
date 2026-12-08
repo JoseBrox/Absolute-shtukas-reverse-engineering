@@ -21,5 +21,6 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-015](CP-015-mixed-jets-and-number-fields.md) | F0.5c/F0.6: mixed jets and number-field budgets | Exact lattice and degree identities; independent lower slope open |
 | [CP-016](CP-016-hyperelliptic-and-etale.md) | F0.5d/F0.7: hyperelliptic metrics and coefficient covers | Explicit Weierstrass-locus constant; finite étale classification; full theory open |
 | [CP-017](CP-017-formal-habiro-window.md) | F0.7–8: formal coefficient descent and window spectra | Full-power category and convergent window certificates; global trace/sign open |
+| [CP-018](CP-018-higher-layers-and-defects.md) | F0.5c: higher layers and coherent defects | Exact indices and rigidity; independent slope open |
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
