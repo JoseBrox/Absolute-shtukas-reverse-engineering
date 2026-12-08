@@ -1,6 +1,6 @@
-# CP-006 catalogue A — Strategies 001–100
+# CP-010 catalogue A — Strategies 001–100
 
-Scores are heuristic research priorities (0–100), not probabilities or mathematical claims. Every row specifies a mechanism and its first serious obstacle. All proposals are open as complete proofs unless stated otherwise. See the [global ranking and methodology](CP-006-ranking.md).
+Scores are heuristic research priorities (0–100), not probabilities or mathematical claims. Every row specifies a mechanism and its first serious obstacle. All proposals are open as complete proofs unless stated otherwise. See the [global ranking and methodology](CP-010-ranking.md).
 
 ## Kummer covers and character slopes
 

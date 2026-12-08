@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite checks for CP-006, K4 and K6. Python 3 standard library.
+"""Exact finite checks for CP-010, K4 and K6. Python 3 standard library.
 
 Run: python3 computations/check_kummer_character.py
 These test integer identities only, not the global positivity conjecture.

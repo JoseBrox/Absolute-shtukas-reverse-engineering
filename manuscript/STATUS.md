@@ -34,15 +34,27 @@ Vocabulary:
 | I3 | Normalized marked discs at smooth sections of reduced nodal models | Proved here; no smooth reduction of the entire curve asserted | Ch. 9 |
 | U1 | Regular normalized high-pole lifts after normalized blowup in stable families | Proved here, using I2 in equal characteristic zero; independent review pending | Ch. 10 |
 | U2 | Uniform one-sided Archimedean comparison to a cotangent metric on compact base subsets | Proved here for specified algebraic stable families; no reverse or conductor estimate | Ch. 10 |
-| F0.5 | Intrinsic global positivity | Open | Chs. 3, 7–8; independent global estimate missing |
+| F0.5 / GP | Intrinsic global positivity for the stable cotangent line | Open | Ch. 16; independent global estimate missing |
+| GP1 | Stable cotangent inequality implies fixed-curve bounded-degree Vojta | Conditional on GP | Ch. 16; comparison constants not made effective |
+| GP2 | Function-field logarithmic differential degree inequality | Known argument reproduced | Ch. 16 |
+| GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |
+| GP4 | Exact divided additive Frobenius valuation and elementary cyclotomic logarithmic derivative | Proved here (elementary) | Ch. 16; not global bounds |
 | S1–S2 | Recover pointed proper curves and smooth marked reduction from formal Laurent algebra conditions | Proved here (classical interpretation); independent review pending | Ch. 13 |
 | S3 | Exact finite-place embedded and positive-genus pole-band radius from the stable cotangent model | Proved here using minimal skeleta | Ch. 13 |
 | S4–S5 | Two-sided qualitative disc–cotangent comparison over stable moduli; invariant stable degree under extension | Proved here, using cusp geometry and U2; uniform effective pole-band constant open | Ch. 13 |
+| DSR1 | Explicit bounded-degree stable reduction with additive logarithmic conductor/discriminant loss | Proved here using standard semistability criteria and local different bound | Ch. 14 |
+| DSR2 | Reduction of sharp cotangent inequality to split everywhere-stable models | Conditional on that inequality in the stable case | Ch. 14 |
+| DSR3 | Comparison of actual source genus-zero difference height and stable cotangent degree | Proved here | Ch. 14 |
+| EFF1–2 | Effective algebraic lift and uniform scale algorithm with explicit atlas/metric presentations | Proved algorithmically on specified input; implementation and moduli-wide input production pending | Ch. 15 |
 | W1 | Explicit weak radius-height bound for rational marked lines | Unconditional deduction from established S-unit estimate | Ch. 11; not sharp |
 | AFG1 | Finite Galois descent compatible with cyclotomic coefficient maps | Proved here (standard descent applied to test category) | Ch. 12 |
 | AFG2 | Artin local trace and regularized Euler determinant | Proved here (standard local factors and convergent product) | Ch. 12 |
-| F0.7 | Intrinsic nonabelian absolute descent | Open; finite test model proved | Chs. 4, 12 |
-| F0.8 | Global L-function trace formula and positivity | Open | Chs. 4, 12 |
+| RS1–2 | Ramified constructible Galois descent, inertia traces and nonabelian test | Proved here using classical finite local systems | Ch. 17; intrinsic absolute category and wild integral descent open |
+| RS3 | Signed global Artin explicit formula including gamma factors | Classical identity derived here from known Brauer–Hecke meromorphy | Ch. 17; no absolute geometric trace |
+| RS4 | Signed global positivity criterion | Proved here (Weil-type criterion, not positivity) | Ch. 17 |
+| RS5 | Unconditional support-dependent positivity bound and nonabelian example | Proved here | Ch. 17; not unrestricted positivity |
+| F0.7 | Intrinsic nonabelian absolute descent | Open; finite ramified test model proved | Chs. 4, 12, 17 |
+| F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open | Chs. 4, 12, 17 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |
 | D5 | ERH + Artin implications | Conditional on inputs | Consequences/analytic |

@@ -11,7 +11,7 @@ The permutation representation $\operatorname{Ind}_H^G 1$ contains the trivial r
 $$\frac{\zeta_L(s)}{\zeta_K(s)}
 =\prod_{\rho\ne1}L(s,\rho)^{m_\rho},\qquad m_\rho\in\mathbb Z_{\ge0}.$$
 
-Under the hypothesis this is entire. The identity first holds in the common domain of absolute convergence and then by continuation. This proves the basic Dedekind quotient target conditionally; the stronger compositum version in the release needs a separate representation-theoretic audit.
+Under the hypothesis this is entire. The identity first holds in the common domain of absolute convergence and then by continuation. This proves the basic Dedekind quotient target conditionally; the stronger compositum version is proved conditionally, including all ramified local factors, in [AI1](announced-implications.md#ai1-artin-holomorphy-implies-both-dedekind-quotient-assertions). Both quotient assertions are already announced.
 
 ## Artin holomorphy plus ERH
 

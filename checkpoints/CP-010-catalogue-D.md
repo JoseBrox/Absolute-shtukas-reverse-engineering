@@ -1,6 +1,6 @@
-# CP-006 catalogue D — Strategies 301–400
+# CP-010 catalogue D — Strategies 301–400
 
-Scores are heuristic research priorities (0–100), not probabilities or mathematical claims. Every row specifies a mechanism and its first serious obstacle. See [global ranking and methodology](CP-006-ranking.md).
+Scores are heuristic research priorities (0–100), not probabilities or mathematical claims. Every row specifies a mechanism and its first serious obstacle. See [global ranking and methodology](CP-010-ranking.md).
 
 ## Moduli geometry and psi classes
 

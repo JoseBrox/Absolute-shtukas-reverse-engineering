@@ -1,6 +1,6 @@
-# CP-006 catalogue E — Strategies 401–500
+# CP-010 catalogue E — Strategies 401–500
 
-Scores are heuristic research priorities (0–100), not probabilities or mathematical claims. Every row specifies a mechanism and its first serious obstacle. Some are bridge theorems or falsification probes, not complete proof routes. See [global ranking and methodology](CP-006-ranking.md).
+Scores are heuristic research priorities (0–100), not probabilities or mathematical claims. Every row specifies a mechanism and its first serious obstacle. Some are bridge theorems or falsification probes, not complete proof routes. See [global ranking and methodology](CP-010-ranking.md).
 
 ## Cohomological and absolute shtuka positivity
 
