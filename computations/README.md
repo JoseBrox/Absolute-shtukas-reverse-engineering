@@ -28,3 +28,13 @@ CJ3–4: 3043 primitive triples and 13511 prime axes; exact cancellation in ever
 ```
 
 The first loop forms prime-power products using ordinary binomial coefficients, including three distinct integral multipliers, and checks all jets through at least order 64 for $1\le n\le160$, including every critical order. The second evaluates the actual additive lifts on each prime axis for all ordered positive primitive triples with $2\le c\le100$, checks the prescribed transverse residues, adjusts each lift, and constructs the CRT combination in exact rational arithmetic. These checks complement the general proofs in Chapter 20; they do not prove an asymptotic height estimate.
+
+## Full mixed first-layer jet lattice
+
+Run `python3 computations/check_mixed_jets.py` (Python 3.8+). Executed locally, with output:
+
+```text
+30 triples; 1090 nonconstant monomials; exact modular lattice and base-coset checks passed.
+```
+
+The range is $2\le c\le40$, $1\le a\le b$, $\gcd(a,b)=1$, and $R\le70$. The script constructs the actual pair-product generators and certifies integer lattice equality by inclusion and modular rank at every possible index prime. It also checks the explicit base affine coset. An initial direct HNF calculation timed out; the completed modular test replaces that method, not the general proof. No asymptotic conjecture is tested by this calculation.
