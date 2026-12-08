@@ -25,5 +25,8 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-019](CP-019-kummer-source-slopes.md) | F0.5c/F0.6: Kummer codifferent slopes | All source quotient slopes nonnegative; trace refinement; comparison to T open |
 | [CP-020](CP-020-effective-mass-localized-descent.md) | F0.5d/F0.7: mass and localized descent | Effective algebraic-chart comparison; localized finite étale classification; full theory open |
 | [CP-021](CP-021-spectral-implementation.md) | F0.8: general rational matrix certificates | Executed finite certificates; conditional strictness; global sign open |
+| [CP-022](CP-022-trace-dual-obstruction.md) | F0.5c/F0.6: general trace-dual source and comparison | Stronger source slope; exact map norm; target still open |
+
+See the [concurrent F0.5c integration map](F0-5c-integration-map.md) for pinned branch checkpoints, overlap and the proposed review sequence.
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
