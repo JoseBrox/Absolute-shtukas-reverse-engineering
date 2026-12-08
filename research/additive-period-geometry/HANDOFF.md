@@ -1,3 +1,13 @@
+# Live handoff (CP-C09)
+
+**Before working:** read the [live main mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox), including both C and A inboxes. C-003 acknowledged at main 9be93b3d75f6094bdcccf902d25674937da8d864; see [CP-C09](../../checkpoints/F0-5c-C09-full-tate-moments.md). D/main owns the common determinant/abundance/shortness and independent lower-bound argument.
+
+Read [AP34](17-full-tate-moment-comparison.md), [AP35](18-all-cusp-exterior.md), and [AP36–37](19-relative-frobenius-wild-markings.md). AP34 proves the full actual local moving-pair arithmetic class identity as classical multiplicative moments, not just its Tate projection. It also gives actual logarithmic-depth integral divisibility. The exact unresolved lemma is the classical vertical log-point specialization to the intrinsic semistable Kummer frame (AP34c), sufficient for every corrected AP32 coordinate. Do not equate the relative isocrystal formula with actual specialization. AP35 proves nonzero alternating values at all active cusps and matches the finite modular exterior norm, but the inverse comparison to trivial local targets on CB16 pays log(c max(a,b)) up to weight errors. It is not a global lower bound. AP36 transfers the Frobenius correction from pure coordinates to one top source line in an actual formal horizontal correspondence, retaining its exact cost; the general determinant obstruction remains. AP37 provides bounded equivariant marked geometry at potentially good 2 after local good reduction, complementary to GT21–22, not the full original-model geometric descent. Coordinate A-003 on the full moment maps and both actual arithmetic detector rows. Prioritize the specialization and integral geometric comparison lemmas. No AP4 claim, no merge.
+
+---
+
+Historical handoffs follow.
+
 # Live handoff (CP-C08)
 
 **Before working:** read the [live main mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox), including both C and A inboxes. C-002 acknowledged at main 87ca8c10ad6dedcebada0576f4d0b79284515c8a; see [CP-C08](../../checkpoints/F0-5c-C08-relative-collision-exterior.md). D/main owns the common determinant/abundance/shortness argument.
