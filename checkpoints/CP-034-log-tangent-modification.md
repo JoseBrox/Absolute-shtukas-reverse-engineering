@@ -1,0 +1,9 @@
+# CP-034 — Intrinsic log tangent motion lattice
+
+**Tracks:** F0.5c/F0.6. **Status:** exact geometric realization and flag degree allocation proved; independent slope open.
+
+[Chapter 53](../manuscript/53-log-tangent-modification.md) identifies the full simultaneous motion quotient of Chapter 51 with the pullback of the stable moduli logarithmic tangent bundle. Logarithmic cross-ratio differentials generate its dual, including on every stable boundary stratum. Reduced motions are the one-step inverse-uniformizer enlargement along the kernel of the root-component forgetful tangent map. Its length is the reduced collision rank. The fixed Euclidean quotient metric extends smoothly as a positive metric on the entire logarithmic bundle, and the exact degree is reduced collision rank minus the actual log-canonical moduli height.
+
+Ramified scalar extension has the explicit excess $(e-1)(m-k_v)$. All forgetful prefix images are determined exactly by the original root classes, with the finite budget distributed in zero-or-one increments to the graded cotangent lines. Their individual positivity is not a valid general strategy: the rational four-coordinate family $(0,1,2+2^k,2)$ has a final graded line of degree $-k\log2+O(1)$, with reduced budget only $\log2$. That negative subline need not be a negative quotient of the coupled object.
+
+Executed 288 exact arithmetic cluster-coordinate and projection-rank tests. The standard stable moduli theory is cited in the chapter; the tests are not a proof of the global inequality. This is an intrinsic structured comparison beyond trace optimization, but it does not supply the independent arithmetic minimum quotient-slope theorem. Next: seek a genuinely extension-sensitive bound on the actual reduced log tangent bundle; do not infer it from the determinant, the separate flag lines, or the branch C local estimates.

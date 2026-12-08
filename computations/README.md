@@ -180,3 +180,13 @@ The final imported B6 script `check_nonlinear_cubic.py` requires SymPy; its orig
 ## Geometric motion lattice and fixed-family test
 
 `python3 computations/check_log_motion.py` (SymPy 1.14.0) was executed, giving `300 exact local tree-index and cluster checks; 45 exact metric determinant checks`. This tests tree sums against cluster counts, enumerates maximum trees in small cases, and checks exact weighted Gram determinants. Chapter 51 contains the mathematical proof. The explicit family in Chapter 52 has a separate exact factorization check; no global arithmetic assumption is tested.
+
+## Stable log tangent and forgetful flags
+
+Run `python3 computations/check_log_tangent_flags.py` with Python 3 (standard library). Executed locally:
+
+```text
+288 exact cluster-coordinate lattice and all-prefix reduction-rank checks passed.
+```
+
+The deterministic cases include four primes, six configuration sizes, ten random integer configurations per size/prime, and two nested collision cases per size/prime. Exact fractions and modular ranks compare the cluster-coordinate lattice with independently generated maximum-tree bases and the prefix projection ranks. This is not a test of the global slope inequality or a formal verification of moduli geometry.
