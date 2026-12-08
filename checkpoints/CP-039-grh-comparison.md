@@ -1,0 +1,9 @@
+# CP-039 — GRH machinery transfer opened
+
+**Tracks:** high-priority F0.5c-D and F0.8, [issue #10](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/10). **Status:** exact pinned-source initial mechanism audit; four independent abstract/local transfer lemmas; simultaneous arithmetic realization open.
+
+[Source notes](../research/grh-comparison/01-source-mechanism.md) distinguish Alpöge's original proof from the Sernau rewrite and trace the common covolume in star_inequality: A gives squared norm and common carrying-index bounds, B fills almost all target dimensions, C independently bounds twist-volume ratios and completion cost. The mainAmount cancels using its sign. The alternating Frobenius-cycle root/defect/edge-Hecke mechanism is local algebra, whereas the CM theta jets, seesaw, actual Bessel second moment and Rallis/Selmer-based lower comparison require genuine geometric replacements. Full transitive source/kernel audit pending.
+
+[Transfer notes](../research/grh-comparison/02-transferable-mechanisms.md) prove simultaneous local multiplicity factors with exact rank fractions and a separate coefficient-norm bound, finite irreducible-group abundance (including the Heisenberg model), carrying-index from common sublattices, and an exact rational twist-volume/intersection budget. Rank alone is insufficient and the global scalar target still has its exact degree deficit. The executed exact checks (800+30+4500+122) are reproducible in computations/check_cycle_transfer.py. They do not verify the Lean proof or an arithmetic comparison.
+
+Coordination: A10's nonabelian tower and C AP17–18's actual filtered multiplicity and linear colength obstruction are mandatory inputs to the next design. The primary goal remains the rank-one cotangent comparison, not the disproved blanket tangent positivity. No independent global smallness, GRH transfer to general Artin, or unconditional arithmetic cornerstone is claimed.

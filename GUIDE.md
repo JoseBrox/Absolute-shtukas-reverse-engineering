@@ -77,3 +77,5 @@ The simultaneous marked-motion lattice of [Chapter 51](manuscript/51-configurati
 [Chapter 56](manuscript/56-frobenius-cofiber-realization.md) retains the ramified quotient by using a cofiber rather than the static inverse limit. [Chapter 57](manuscript/57-rational-iteration-capacity.md) uses a nonlinear rational iteration identity to cross local Gauss boundaries, independently of mirror coordinates; its certified adelic degree remains negative.
 
 [Chapters 58–60](manuscript/58-moving-plane-transfer.md) add a selective conditional transfer using low-height enclosing planes, a fixed-graph boundary gluing calculation, and an averaged spectral estimate with fixed representation. None supplies the unproved global estimates.
+
+The new [GRH comparison track](research/grh-comparison/README.md) explains why one independently measured index-corrected covolume, rather than a blanket positivity assumption, is central to the earlier Dirichlet GRH proof architecture. It records exact transferable local/rank tests and the remaining non-CM comparison problem.
