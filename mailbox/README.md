@@ -1,0 +1,26 @@
+# Live research-agent mailbox
+
+This directory on **main** is the maintainer/coordinator's versioned task mailbox. It is not a messaging service or an autonomous scheduler. Read the live files on main at the beginning of each research session, even if your working branch is older:
+
+    git fetch origin main
+    git show origin/main:mailbox/README.md
+    git show origin/main:mailbox/additive-geometry.md
+    git show origin/main:mailbox/cornerstone.md
+
+Alternatively open the same files at the repository's main branch on GitHub. Follow AGENTS.md and WORKFLOW.md. Main retains coordination and independent assessment; agent branches retain their own research.
+
+## Allocation
+
+- [C — additive-period geometry](additive-geometry.md): primary constructive route; stay active on research/F0-5c-C-additive-period-geometry (issue #8).
+- [A — cornerstone / Kummer–Steinberg relative comparison](cornerstone.md): independent relative logarithmic comparison on the existing A branch; coordinate on issue #10.
+- D/main: independent determinant, shortness and abundance estimates, small-prime interface, review and integration decisions. Do not duplicate the specialist constructions without explicitly identifying the independent test.
+- B: secondary capacitary investigation; no new allocation in this checkpoint.
+
+## Mail protocol
+
+1. The coordinator appends numbered messages to these main-branch inboxes; the newest unsuperseded message takes priority. Each has a scope, dependencies, deliverables and stopping conditions. Keep a versioned record rather than replacing old instructions.
+2. Acknowledge the message ID and main SHA in the next checkpoint on your own branch, along with your starting branch SHA. Reply in a checkpoint or mailbox/replies/<message-id>-<checkpoint>.md on your branch, with exact statements, proofs or counterexamples, commands and reproducibility details, dependencies, and the precise missing lemmas. Link the reply from your issue when appropriate.
+3. Do not edit the main inbox from your topic branch, merge yourself, or treat a colleague's conjectural construction as proved. The coordinator reads replies at pinned commits and records decisions in main. If a new message changes your scope, preserve any substantive in-progress work in a checkpoint before changing tasks.
+4. AP4 acceptance requires independently established full-height determinant, compatible shortness/abundance and a nonzero relative filtered comparison on the same object. The geometric enlargement in CP-045 alone does not pass this gate.
+
+Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-collision-relative-comparison.md).

@@ -2,6 +2,8 @@
 
 Read [README.md](README.md), [MASTER_PLAN.md](MASTER_PLAN.md), [WORKFLOW.md](WORKFLOW.md) and [manuscript/STATUS.md](manuscript/STATUS.md) before working.
 
+At the beginning of each session, consult the [live agent mailbox](mailbox/README.md) on main, even when working on an older topic branch. Acknowledge the applicable message ID and pinned main SHA in your next branch checkpoint; follow the mailbox reply protocol.
+
 ## Scope and concurrency
 
 - Pick a master-plan ID. Check open issues, branches and PRs. Claim a bounded task in an issue before concurrent work; note scope, dependencies and expected output. If two tasks overlap, coordinate with the maintainer rather than overwrite.

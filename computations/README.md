@@ -244,3 +244,7 @@ Both use exact integer or rational arithmetic. The first is a cyclic field test 
 ## CP-044 common comparison checks
 
 Executed `python3 research/grh-comparison/check_common_comparison.py` with Python 3.13.5, SymPy 1.14.0, mpmath 1.3.0: 1,681 character, 3,288 CRT, 126 tame lattice, 84 cross-weight, 136 central homotopy and 353,660 divided-power range cases (358,975 exact cases); 56 high-precision numerical Fourier consistency checks. Script SHA-256 `e2528220ba093cb3b74e80589af286d39dfa17820abca9f4cc2be223747ab85f`. These are exact finite algebraic identities and noncertified numerical consistency tests, not computations of actual period rings or a proof of the global comparison. The analytic/local proofs and their dependencies are separately recorded in [CP-044](../checkpoints/CP-044-full-support-comparison.md).
+
+## CP-045 collision and local comparison checks
+
+Executed `python3 research/grh-comparison/check_collision_log_bk.py` with Python 3.13.5 and SymPy 1.14.0: 6,621 collision-divisor, 1,224 CRT, 124 ghost, 4 symbolic matrix, 72 BK matrix and 2,240 BK bound cases, total 10,285 exact cases. Script SHA-256 `a07bb7e3833a8098ba94f7cb2238ccb27bd29b2da5a573cde7df36dcc5477a80`. These are exact checks of rational models, finite-field analogues of ghosts, symbolic identities and synthetic Frobenius matrices, not computations of actual cohomology or period rings. See [CP-045](../checkpoints/CP-045-collision-relative-comparison.md) for proof dependencies and limitations.
