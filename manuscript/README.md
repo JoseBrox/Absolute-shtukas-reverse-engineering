@@ -25,5 +25,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [18](18-arithmetic-differential-lattice.md) | Arithmetic differential lattice, exact quotient slope and congruence benchmark |
 | [19](19-effective-elliptic-metrics.md) | Explicit uniform genus-one disc–cotangent comparison |
 | [20](20-prime-dependent-jets.md) | Prime-dependent Taylor jets, exact truncation and reduced-denominator cancellation |
+| [21](21-integral-inertia.md) | Integral wild inertia, derived reduction and refinement obstruction |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

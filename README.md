@@ -192,3 +192,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 [Explicit elliptic metrics](manuscript/19-effective-elliptic-metrics.md) give the genus-one disc–cotangent upper comparison error $2\pi+\log512$ for any number of omitted marks, independent of degeneration. This is a local comparison, not a sharp conductor estimate.
 
 [Prime-dependent cyclotomic jets](manuscript/20-prime-dependent-jets.md) exhibit exact truncation at Taylor order $p^r-1$ and construct an additive multivariable lift with optimal reduced-denominator cancellation. The remaining Archimedean size is exactly the sharp abc benchmark; no independent smallness theorem is known here.
+
+[Integral wild inertia](manuscript/21-integral-inertia.md) gives exact reduction sequences and a cochain-level Frobenius action. It proves that finite derived invariants are not invariant under refining a splitting field; continuous inertia cochains solve that local dependence but require a separate rational trace comparison.

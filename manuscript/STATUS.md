@@ -56,7 +56,8 @@ Vocabulary:
 | RS3 | Signed global Artin explicit formula including gamma factors | Classical identity derived here from known Brauer–Hecke meromorphy | Ch. 17; no absolute geometric trace |
 | RS4 | Signed global positivity criterion | Proved here (Weil-type criterion, not positivity) | Ch. 17 |
 | RS5 | Unconditional support-dependent positivity bound and nonabelian example | Proved here | Ch. 17; not unrestricted positivity |
-| F0.7 | Intrinsic nonabelian absolute descent | Open; finite ramified test model proved | Chs. 4, 12, 17 |
+| WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
+| F0.7 | Intrinsic nonabelian absolute descent | Open; integral local correction and refinement test established | Chs. 4, 12, 17, 21 |
 | F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open | Chs. 4, 12, 17 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |

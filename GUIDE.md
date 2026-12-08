@@ -59,3 +59,5 @@ A geometric comparison between local divided-jet models and an Archimedean reali
 **Explicit metric update:** [Chapter 19](manuscript/19-effective-elliptic-metrics.md) removes the qualitative compactness constant in genus one, using explicit bounds for the Weierstrass elliptic functions. The result is uniform even as the lattice degenerates or marked points approach one another.
 
 **Prime-dependent jets:** [Chapter 20](manuscript/20-prime-dependent-jets.md) shows that the first cyclotomic Taylor coefficient detecting $p$ has order $p-1$ and denominator $p$. Combining these directions cancels full contact depth down to the reduced conductor, but the minimal nonzero global comparison is still $c/\operatorname{rad}(abc)$. This is precisely where new arithmetic positivity is needed.
+
+**Integral ramification update:** [Chapter 21](manuscript/21-integral-inertia.md) explains the failure of averaging at wild inertia and computes the exact correction by group cohomology. It distinguishes finite quotient cochains from intrinsic continuous inertia cochains; neither distinction may be skipped in a genuine absolute realization.

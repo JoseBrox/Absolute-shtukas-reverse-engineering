@@ -17,3 +17,14 @@ The script constructs the actual residue matrix in integral monomial bases, comp
 ## Arithmetic differential checks
 
 Run `python3 computations/check_arithmetic_differentials.py`. An equivalent local Python calculation was executed on the full specified range: 6,856 ordered primitive triples with $3\le c\le150$, including 6,792 explicit two-coordinate congruence-kernel enumerations for modulus at most 32. The saturation factor was at most 7 in that range (attained at $(1,127,128)$). This is finite evidence for the elementary identities, not evidence that the desired asymptotic slope bound holds. Exact rational arithmetic also checked the two numerical Laurent-series bounds in ELL1, $99/3136$ and $1521/43904$, against $1/16$.
+
+## Prime-dependent cyclotomic jets
+
+Run `python3 computations/check_prime_jets.py` (Python 3.8 or later). Executed locally, with the following exact output:
+
+```text
+CJ1: 34419 coefficients and 1203 critical-order congruences.
+CJ3–4: 3043 primitive triples and 13511 prime axes; exact cancellation in every case.
+```
+
+The first loop forms prime-power products using ordinary binomial coefficients, including three distinct integral multipliers, and checks all jets through at least order 64 for $1\le n\le160$, including every critical order. The second evaluates the actual additive lifts on each prime axis for all ordered positive primitive triples with $2\le c\le100$, checks the prescribed transverse residues, adjusts each lift, and constructs the CRT combination in exact rational arithmetic. These checks complement the general proofs in Chapter 20; they do not prove an asymptotic height estimate.
