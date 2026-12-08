@@ -118,3 +118,25 @@ Exact lower bound: 57361/433000 > 1/8 for chi_43 at L=3/2.
 ```
 
 This certifies the elementary constant, log, exponential and square-root inequalities in SE4 with rational arithmetic, after an initial stricter coarse bound for log(22/7) failed and was corrected to 573/500. The analytic estimate is proved in SE1–4. No inference to unrestricted positivity is made.
+
+## Low-degree atlas and first-stage ramified graph
+
+Run `python3 computations/check_low_degree_atlas.py`. Executed output:
+
+```text
+s=0: multiplication ranks 8, 17, 26; I2 dim=19, I3 dim=94, dim(V1 I2)=94; extra cubic generators=0
+s=1/16: multiplication ranks 8, 17, 26; I2 dim=19, I3 dim=94, dim(V1 I2)=94; extra cubic generators=0
+s=-1/24: multiplication ranks 8, 17, 26; I2 dim=19, I3 dim=94, dim(V1 I2)=94; extra cubic generators=0
+```
+
+This constructs actual rational coefficient matrices and verifies kernel relations by substitution. It is not a computation of the universal stable locus. Run `python3 computations/check_ramified_gluing.py`. Executed output:
+
+```text
+150 exact Frobenius rank checks.
+p=3, e=6: Tor dimension 4; nontrivial wild action on both parities verified.
+p=5, e=20: Tor dimension 16; nontrivial wild action on both parities verified.
+p=7, e=42: Tor dimension 36; nontrivial wild action on both parities verified.
+p=11, e=110: Tor dimension 100; nontrivial wild action on both parities verified.
+```
+
+The latter checks the explicit finite residue matrix and cyclotomic wild action; the general Tor formula is proved in Chapter 41. Both scripts use only Python standard-library exact arithmetic. The imported parallel-branch scripts and original execution reports are indexed in the [parallel archive](../checkpoints/F0-5c-parallel-research.md); the complete imported suite has not been independently rerun.

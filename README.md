@@ -208,3 +208,5 @@ These ten consequences are not claimed as our discoveries. Some are given fresh 
 ## Collaboration and license
 
 We welcome rigorous corrections, counterexamples and independently checked proofs. Read [WORKFLOW.md](WORKFLOW.md) before opening a pull request. Original repository material is licensed under [Creative Commons Attribution 4.0 International](LICENSE). Third-party works and linked statement files retain their own licenses; they are not redistributed here.
+
+**Further geometric and integral foundations:** [Chapter 40](manuscript/40-low-degree-stable-atlas.md) reduces the starting stable Hilbert parameter space to degree three and computes actual nodal-family relations; [Chapter 41](manuscript/41-ramified-frobenius-graph.md) constructs a ramified first-stage graph order with explicit derived correction and nontrivial wild inertia. The [parallel research archive](checkpoints/F0-5c-parallel-research.md) preserves the selected branch checkpoints, without implying PR approval. Neither foundational global estimate is proved.

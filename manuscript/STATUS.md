@@ -56,6 +56,7 @@ Vocabulary:
 | BT1–3 | Half branch-line height comparison, tame conductor inclusion for invariant marks and conditional hyperelliptic GP transfer | Geometric comparison proved; transfer conditional on multi-marked genus-zero GP | Ch. 36 |
 | HM1–3 | Uniform explicit metric comparison on the hyperelliptic Weierstrass locus | Proved here using cusp covering, involution and Koebe | Ch. 25; general pointed higher-genus locus open |
 | ELL | Explicit uniform genus-one marked disc–cotangent comparison | Proved here using classical elliptic functions; independent review pending | Ch. 19; upper error $2\pi+\log512$ |
+| LA1–3 | Log-tricanonical ideal generated in degrees at most three; actual family relations | Proved using Franciosi–Tenni normal generation; three exact fiber tests | Ch. 40; universal atlas execution pending |
 | UA1–2 | Universal Hilbert rank-equation specification and explicit degenerating genus-two non-Weierstrass comparison | Parameter generation and family estimate proved; universal stable chart execution not done | Ch. 37 |
 | PM1–4 | Logarithmic cubic mass bound and effective two-sided comparison from algebraic atlas data | Proved here; universal chart execution pending | Ch. 31; no GP estimate |
 | EFF1–2 | Effective algebraic lift and uniform scale algorithm with explicit atlas/metric presentations | Proved algorithmically on specified input; implementation and moduli-wide input production pending | Ch. 15 |
@@ -69,6 +70,7 @@ Vocabulary:
 | WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
 | FE1–3 | Power-compatible finite étale Laurent coefficient covers recover the ordinary Galois category | Proved here; test category only | Ch. 26; Habiro/full absolute base open |
 | HE1–2 | Full-power normalized finite étale classification over the inverse-limit formal Habiro ring | Proved here; stricter than localized modifications | Ch. 27; general absolute descent open |
+| RG1–4 | Ramified first overlap graph, periodic Tor and nontrivial wild action | Proved for specified test ring; 150 ranks and four wild tests | Ch. 41; higher stages/full realization open |
 | TH1–5 | Twisted finite-stage relative Habiro realization, exact index and full faithfulness on good levels | Proved here using established relative gluing and finite étale lifting; five exact stage checks | Ch. 35; ramified coefficient/full trace open |
 | LH1–4 | Localized finite étale isomorphisms extend over literal Habiro ring; relative twist distinction | Proved here, with established Wagner obstruction; full twisted category open | Ch. 32 |
 | F0.7 | Intrinsic nonabelian absolute descent | Literal Habiro localized finite étale subcategory classified; twisted finite-stage realization on arithmetic opens; ramified/full realization open | Chs. 4, 12, 17, 21, 26–27, 32, 35 |

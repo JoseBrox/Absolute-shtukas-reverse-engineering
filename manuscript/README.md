@@ -44,5 +44,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [37](37-moduli-atlas-and-genus-two.md) | Concrete universal Hilbert parameters and worked nodal genus-two mass chart |
 | [38](38-cartier-primitive-obstruction.md) | Cartier obstruction to A-analyticity of formal primitives |
 | [39](39-spectral-shift-energy.md) | Exact gamma increment energy, compressed shift bound and rational certificate |
+| [40](40-low-degree-stable-atlas.md) | Low-degree stable Hilbert atlas and exact nodal-family relations |
+| [41](41-ramified-frobenius-graph.md) | Ramified first-stage Frobenius graph, periodic Tor and wild action |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
