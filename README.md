@@ -44,7 +44,7 @@ The dashed arrows are research goals, not established implications of our constr
 | Reader | Route |
 | --- | --- |
 | Curious mathematician | [Short guide](GUIDE.md) |
-| Researcher | [Manuscript index](manuscript/README.md), then [the P0 comparison problem](manuscript/03-global-comparison.md) |
+| Researcher | [Manuscript index](manuscript/README.md), then [the global cornerstone](manuscript/16-global-cornerstone.md) |
 | Looking for applications | [Announced target catalogue](consequences/README.md), [additional consequences with proofs](new-consequences/README.md) |
 | Contributor | [Master plan](MASTER_PLAN.md), [workflow](WORKFLOW.md), [agent instructions](AGENTS.md), [checkpoints](checkpoints/README.md) |
 | Reproducing computations | [Exact checks](computations/README.md) |
@@ -52,12 +52,18 @@ The dashed arrows are research goals, not established implications of our constr
 
 ## Current mathematical status
 
-- **Proved in the notes:** a cyclotomic modification category and Tate examples; exact divided-jet identities; an integral gluing theorem for thickened prime-power cyclotomic layers; the logarithmic different identity in towers; explicit normalized local discs on smooth pointed and marked curves of arbitrary positive genus; an intrinsic principal-part comparison, with no exceptional points in the high pole band and exact integral descent even on reduced nodal models; complex and non-Archimedean local pluriform estimates; a qualitative two-sided stable disc-to-cotangent comparison and controlled ramified descent; exact determinant minimization for rational adelic lattices.
-- **A limitation proved, not merely suspected:** the initial bare adelic interpolation criterion for abc is equivalent to abc, as is a reduced-conductor bound for the optimal embedded-disc height of four-pointed projective lines. A genuine proof needs geometric constraints on the comparison, not just determinant identities or arbitrary metrics.
-- **Conditional:** consequences of the announced intended inequalities, including effective height bounds, an application to greedy prime assignments, and a fixed-sextic height argument relevant to explicit Diophantine definitions.
-- **Open:** the intrinsic global comparison/positivity theorem, an absolute descent category realizing nonabelian Galois representations, and a cohomological trace formula. A finite Galois descent test now realizes noncommuting Artin Frobenius separately from coefficient Frobenius, and gives the local Euler factors and a regularized determinant on the half-plane of absolute convergence of the higher-power terms. The ramified finite local system, classical signed global explicit formula, and a restricted-support positivity estimate are available in Chapter 17; an absolute geometric trace and unrestricted positivity are still absent. No major announced conjecture has been independently proved here.
+**The arithmetic cornerstone (F0.5c) is open.** For the distinguished cotangent line of a stable marked curve, equipped with the finite model metric and the Archimedean cusp metric, the target is
 
-See the [master plan](MASTER_PLAN.md) for proof priorities and acceptance tests. The notes are written to be audited; elementary results may be classical or consequences of known techniques, and no priority claim is made.
+$$h_\psi^{\rm st}\le(1+\varepsilon)(r_K+d_K)+C_{g,n,D,\varepsilon}.$$
+
+Here $r_K$ counts each prime of bad marked reduction once, $d_K$ is the normalized logarithmic discriminant, and the degree of the ground field is bounded by $D$. This statement contains sharp abc in the four-pointed rational case and would imply the curve case of Vojta. See [the precise target](manuscript/16-global-cornerstone.md). Its proof does not follow from the local comparisons.
+
+- **Arithmetic differential and prime-dependent interpolation:** [Chapter 18](manuscript/18-arithmetic-differential-lattice.md) constructs a Pasten-style logarithmic quotient with exact degree $\log R-\log c-\log\eta+O(1)$, where $R=\operatorname{rad}(abc)$ and $\eta$ is effectively subpower. [Chapter 20](manuscript/20-prime-dependent-jets.md) proves exact cyclotomic denominator truncation at Taylor order $p^r-1$, constructs actual additive prime-separated lifts, and obtains exact cancellation to the reduced denominator $1/R$. The remaining Archimedean size is $c/R$. An independent smallness or positivity theorem is still needed. Fixed rational maps, unconstrained determinant optimization and independent congruence repetitions have proved obstructions.
+- **Geometric comparison and descent:** [Chapters 6–10](manuscript/06-marked-discs.md) construct normalized marked discs, intrinsic high-pole comparisons and integral stabilization on reduced nodal models. [Chapters 13–14](manuscript/13-intrinsic-disc-metric.md) establish the qualitative stable cotangent comparison and controlled ramified descent. [Chapter 19](manuscript/19-effective-elliptic-metrics.md) makes the upper comparison error explicit in genus one: $2\pi+\log512$, uniformly in the marks. Genus-zero comparison is explicit; higher-genus effective moduli presentations and constants are open.
+- **Galois and spectral realization:** [Chapter 17](manuscript/17-ramified-spectral.md) recovers the classical ramified Artin factors and signed explicit formula. [Chapter 21](manuscript/21-integral-inertia.md) gives exact integral inertia correction and a splitting-field refinement obstruction. [Chapter 22](manuscript/22-effective-spectral-reduction.md) gives bounded-support self-adjoint operators with compact resolvent, an explicit negative-index bound and a failure semidecision procedure. The ordinary Galois representation remains an input; absolute realization, geometric trace and unrestricted positivity are open.
+- **Conditional consequences:** see the separately labeled inventories and proof notes below. No major announced conjecture has been independently proved here, and no implication from the cotangent estimate alone to the analytic targets is asserted.
+
+See the [master plan](MASTER_PLAN.md), [proof status ledger](manuscript/STATUS.md), [research checkpoints](checkpoints/README.md) and [exact computational checks](computations/README.md). Independent review and Lean kernel verification remain pending. Elementary results may be classical or consequences of known techniques; no priority claim is made.
 
 ## Part I — The 41 announced Lean targets (Alpöge)
 
@@ -178,21 +184,3 @@ These ten consequences are not claimed as our discoveries. Some are given fresh 
 ## Collaboration and license
 
 We welcome rigorous corrections, counterexamples and independently checked proofs. Read [WORKFLOW.md](WORKFLOW.md) before opening a pull request. Original repository material is licensed under [Creative Commons Attribution 4.0 International](LICENSE). Third-party works and linked statement files retain their own licenses; they are not redistributed here.
-
-**Latest foundation:** [Chapter 13](manuscript/13-intrinsic-disc-metric.md) proves the qualitative two-sided comparison with the stable cotangent metric, including potential stable descent. The sharp global cotangent-degree estimate and the independent analytic trace theorem remain open.
-
-[Controlled stable reduction](manuscript/14-controlled-descent.md) now gives a bounded-degree extension and an explicit additive bound for its conductor/discriminant cost. [Effective charts](manuscript/15-effective-charts.md) gives a terminating scale-bound algorithm given finite algebraic presentations. Neither supplies the missing global positivity theorem.
-
-**Central open problem:** [Chapter 16](manuscript/16-global-cornerstone.md) identifies the sharp arithmetic stable cotangent degree inequality (GP) and proves a limitation of fixed algebraic comparisons. Its implication to curve Vojta is conditional. Exact local Frobenius tests and the metric comparison do not prove GP.
-
-**Analytic foundation:** [Chapter 17](manuscript/17-ramified-spectral.md) extends the finite Galois test through ramification, derives the classical signed explicit formula and proves a support-dependent positivity bound. This uses known Brauer–Hecke meromorphy and does not prove Artin holomorphy or ERH. The proposed absolute cohomological realization and unrestricted positivity remain open.
-
-**Arithmetic base differential test:** [Chapter 18](manuscript/18-arithmetic-differential-lattice.md) constructs a Pasten-style logarithmic differential quotient with a precise Arakelov degree identity, and computes the exact cost of relaxing additivity to a congruence. This identifies the missing lower slope bound; it does not prove it.
-
-[Explicit elliptic metrics](manuscript/19-effective-elliptic-metrics.md) give the genus-one disc–cotangent upper comparison error $2\pi+\log512$ for any number of omitted marks, independent of degeneration. This is a local comparison, not a sharp conductor estimate.
-
-[Prime-dependent cyclotomic jets](manuscript/20-prime-dependent-jets.md) exhibit exact truncation at Taylor order $p^r-1$ and construct an additive multivariable lift with optimal reduced-denominator cancellation. The remaining Archimedean size is exactly the sharp abc benchmark; no independent smallness theorem is known here.
-
-[Integral wild inertia](manuscript/21-integral-inertia.md) gives exact reduction sequences and a cochain-level Frobenius action. It proves that finite derived invariants are not invariant under refining a splitting field; continuous inertia cochains solve that local dependence but require a separate rational trace comparison.
-
-[Bounded-support spectral reduction](manuscript/22-effective-spectral-reduction.md) gives a self-adjoint operator with compact resolvent for the classical signed explicit form, an effective bound on its possible negative subspaces, and a certified-failure semidecision algorithm. Unrestricted positivity and a geometric trace remain open.
