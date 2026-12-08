@@ -46,6 +46,7 @@ Vocabulary:
 | DSR1 | Explicit bounded-degree stable reduction with additive logarithmic conductor/discriminant loss | Proved here using standard semistability criteria and local different bound | Ch. 14 |
 | DSR2 | Reduction of sharp cotangent inequality to split everywhere-stable models | Conditional on that inequality in the stable case | Ch. 14 |
 | DSR3 | Comparison of actual source genus-zero difference height and stable cotangent degree | Proved here | Ch. 14 |
+| ELL | Explicit uniform genus-one marked disc–cotangent comparison | Proved here using classical elliptic functions; independent review pending | Ch. 19; upper error $2\pi+\log512$ |
 | EFF1–2 | Effective algebraic lift and uniform scale algorithm with explicit atlas/metric presentations | Proved algorithmically on specified input; implementation and moduli-wide input production pending | Ch. 15 |
 | W1 | Explicit weak radius-height bound for rational marked lines | Unconditional deduction from established S-unit estimate | Ch. 11; not sharp |
 | AFG1 | Finite Galois descent compatible with cyclotomic coefficient maps | Proved here (standard descent applied to test category) | Ch. 12 |

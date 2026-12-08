@@ -188,3 +188,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 **Analytic foundation:** [Chapter 17](manuscript/17-ramified-spectral.md) extends the finite Galois test through ramification, derives the classical signed explicit formula and proves a support-dependent positivity bound. This uses known Brauer–Hecke meromorphy and does not prove Artin holomorphy or ERH. The proposed absolute cohomological realization and unrestricted positivity remain open.
 
 **Arithmetic base differential test:** [Chapter 18](manuscript/18-arithmetic-differential-lattice.md) constructs a Pasten-style logarithmic differential quotient with a precise Arakelov degree identity, and computes the exact cost of relaxing additivity to a congruence. This identifies the missing lower slope bound; it does not prove it.
+
+[Explicit elliptic metrics](manuscript/19-effective-elliptic-metrics.md) give the genus-one disc–cotangent upper comparison error $2\pi+\log512$ for any number of omitted marks, independent of degeneration. This is a local comparison, not a sharp conductor estimate.

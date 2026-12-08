@@ -65,3 +65,7 @@ References to background results are not exhaustive at this initial stage. Befor
 - H. Pasten, *Arithmetic derivatives through geometry of numbers*, Canad. Math. Bull. 65 (2022), 906–923, [DOI](https://doi.org/10.4153/S0008439521000990), Theorem 3.3, Conjecture 3.9, Corollary 4.6 and §5. The arithmetic Wronskian and relation-specific Leibniz maps are established background.
 - R. Laniewski and K. Müller, *Pasten's arithmetic derivatives and the decomposition into gains*, [arXiv:2610.26490](https://arxiv.org/abs/2610.26490), October 2026. Its abstract reports exact Wronskian values and sharp weighted estimates. Chapter 18 contains self-contained proofs of the lattice identities it uses; no priority or full audit of this recent preprint is claimed.
 - A. Buium, *Arithmetic Differential Equations*, Math. Surveys Monogr. 118, AMS (2005), [DOI](https://doi.org/10.1090/surv/118); a different arithmetic differential calculus using Fermat quotients.
+
+## Explicit elliptic uniformization
+
+- NIST Digital Library of Mathematical Functions, [§23.8(ii), equations 23.8.3 and 23.8.5](https://dlmf.nist.gov/23.8#ii), for the cosecant representation of Weierstrass functions. Chapter 19 gives the equivalent grouping directly from their defining series, with elementary quantitative estimates. Other standard inputs are complex elliptic uniformization, reduced lattice bases, Cauchy's estimate and Koebe's one-quarter theorem.
