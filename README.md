@@ -220,3 +220,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 [Chapter 46](manuscript/46-cluster-triangle-transfer.md) gives conditional multi-marked transfer beyond dominating anchors using collision-weighted triangle conductors. [Chapter 47](manuscript/47-higher-ramified-qwitt.md) identifies higher prime-power graph orders and their derived corrections with actual truncated q-Witt ghost operations. No global comparison theorem follows.
 
 [Chapter 48](manuscript/48-relative-hyperelliptic-charts.md) executes symbolic relative cohomology and cubic ideal equations on the normalized non-Weierstrass genus-two family. [Chapter 49](manuscript/49-twist-averaged-spectral-cancellation.md) proves growing-window positivity after averaging twists, without implying fixed-representation spectral positivity.
+
+The [parallel research archive](checkpoints/F0-5c-parallel-research.md) now includes the final A6 and B6 snapshots. The original pending research PRs are superseded by selective integration; closing their bounded delivery issues does not resolve F0.5c.

@@ -31,3 +31,7 @@ No PR was approved or merged in preparing this map. The maintainer's workflow st
 ## Consolidation performed
 
 The selected branch checkpoint files and scripts have now been copied into main, with the duplicate A21 proof replaced by the canonical TN2 reference. The [parallel archive](F0-5c-parallel-research.md) records the imported pinned snapshots (including A5 and B5), scope and crosswalk. Old shared documentation and application changes were excluded; outstanding PRs have not been approved, merged or closed. The full imported proof suite and tests still require independent review. This main-branch integration was authorized as a research-record consolidation, not acceptance of every branch claim.
+
+## Final administrative disposition
+
+See the [parallel archive](F0-5c-parallel-research.md) for the final snapshots through A6 and B6. The original PRs #3, #6, #7 are superseded by direct selective integration, with no mathematical approval implied. Issues #2, #4, #5 concern delivery of bounded exploratory checkpoints, not solution of their open parent theorem. Future research should start from current main and the master plan rather than reopening stale conflicting diffs.

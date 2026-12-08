@@ -170,3 +170,5 @@ degree 3: 120 monomials, 26 unit-pivot sections, 94 symbolic kernel relations ve
 ```
 
 This verifies relative multiplication identities rather than sampled ranks. `python3 computations/check_twist_average.py` uses standard-library rational arithmetic and printed `Exact averaged window lower bound > 5: 3569075616017/687205253120`. It certifies the average form at length 15 for characters modulo 65537, not any individual form. The analytic proofs are in Chapters 48–49.
+
+The final imported B6 script `check_nonlinear_cubic.py` requires SymPy; its original execution is reported in the [B6 checkpoint](../checkpoints/F0-5c-B6-nonlinear-cubic-transport.md). The source was inspected for imports and external side effects before import. Its full original test suite has not been independently rerun in this integration.
