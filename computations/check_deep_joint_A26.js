@@ -13,14 +13,14 @@ function run(classTest,verify){
   const bot=gens.map(([chi])=>Array.from({length:k+1},(_,i)=>i===k?mod((chi*chi-1n)/8n,2n):0n));
   function test(N,cocycles,want){const o=classTest(2,N,C,actions,cocycles);if(!verify(o.matrix,o.rhs,2,N+C,o)||o.ok!==want)throw Error(`k=${k},N=${N},want=${want},got=${o.ok}`);checks++;}
   test(1,bot,false);
-  for(let d=3;d<=val(k)+2;d+=2)for(let sign=0;sign<2;sign++){
+  for(let d=2;d<=val(k)+2;d++)for(let sign=0;sign<2;sign++){
    const h=2n**BigInt(d-2), N=d-1;
-   const raw=gens.map(([chi,c])=>Array.from({length:k+1},(_,i)=>i===0?0n:h*mod(c+(chi*chi-1n)/8n+BigInt(sign)*(chi-1n)/2n,2n)*mod(choose(k,i),2n)));
-   test(N,raw,false);
+   const raw=gens.map(([chi,c])=>Array.from({length:k+1},(_,i)=>i===0?0n:h*mod(c+BigInt(d%2)*(chi*chi-1n)/8n+BigInt(sign)*(chi-1n)/2n,2n)*mod(choose(k,i),2n)));
+   test(N,raw,d%2===0);
    const joint=raw.map((row,g)=>row.map((a,i)=>a+h*bot[g][i]));
    const pow2=(k&(k-1))===0;
-   test(N,joint,pow2);
-   if(sign===0&&(k===4||k===6||k===8||k===16))examples.push({k,d,nu:val(k+2),s:val(k+2)+d,b:val(k+2)+Number(pow2)});
+   test(N,joint,d%2===1&&pow2);
+   if(sign===0&&(k===4||k===6||k===8||k===16))examples.push({k,d,nu:val(k+2),s:val(k+2)+d+Number(d%2===0),b:val(k+2)+Number(d%2===1&&pow2)});
   }
  }
  function power(a,n,m){let x=1n;for(;n;n/=2n,a=a*a%m)if(n%2n)x=x*a%m;return x;}
