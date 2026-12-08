@@ -79,3 +79,5 @@ The simultaneous marked-motion lattice of [Chapter 51](manuscript/51-configurati
 [Chapters 58–60](manuscript/58-moving-plane-transfer.md) add a selective conditional transfer using low-height enclosing planes, a fixed-graph boundary gluing calculation, and an averaged spectral estimate with fixed representation. None supplies the unproved global estimates.
 
 The new [GRH comparison track](research/grh-comparison/README.md) explains why one independently measured index-corrected covolume, rather than a blanket positivity assumption, is central to the earlier Dirichlet GRH proof architecture. It records exact transferable local/rank tests and the remaining non-CM comparison problem.
+
+The GRH route also gives a [precise conditional split-prime criterion](manuscript/61-prime-sum-landau-transfer.md) for a fixed Galois field, but the bound itself and Artin holomorphy are still needed. The iteration route's [exact capacity ceiling](manuscript/62-iteration-neutral-capacity.md) rules out positive degree for that germ.

@@ -40,6 +40,7 @@ Vocabulary:
 | GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |
 | AD1–4 | Arithmetic logarithmic quotient, exact slope identity and congruence index | Proved here (Pasten-style input; no abc bound) | Ch. 18; lower slope bound open |
 | DM1–4 | All-order outer residue obstruction for arbitrary finite integer mirror stencils | Proved here; 2,693 exact checks | Ch. 50; different scalar family/net capacity gain open |
+| NC1–2 | Exact neutral capacity suprema for the same rational-iteration germ | Proved using actual iteration domains and BCL rationality; 36 exact checks | Ch. 62; no positive degree possible for this germ |
 | RI1–3 | Integral nonalgebraic rational-iteration germ, actual open domains and exact negative degree | Proved here; 20 exact series tests | Ch. 57; positive global gain open |
 | OR1–4 | Divided outer-stencil obstruction for all orders through p²-p | Proved here; 8,970 exact operator checks | Ch. 45; higher orders and global gain open |
 | MS1–4 | Nonalgebraic A-analytic mirror stencils and all-order inner-boundary obstruction | Proved here; 20,200 denominator and 23 modular checks | Ch. 42; outer continuation/net gain open |
@@ -92,6 +93,7 @@ Vocabulary:
 | F0.7 | Intrinsic nonabelian absolute descent | Literal Habiro localized finite étale subcategory classified; twisted finite-stage realization on arithmetic opens; ramified/full realization open | Chs. 4, 12, 17, 21, 26–27, 32, 35 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
 | WC1–4 | Convergent finite-matrix lower/upper spectral certificates and exact odd-character example | Proved here; example executed; see implemented extension in Ch. 33 | Ch. 28; routines now implemented in Ch. 33; unrestricted sign open |
+| PL1–3 | One-sided Dedekind/split-prime criterion; classical Heilbronn transfer | Conditional reduction proved; actual bound and critical-line poles unresolved | Ch. 61 |
 | MA1 | Fixed-representation frequency-modulation averaged form lower bound | Proved here; not the unaveraged infimum | Ch. 60; required AS1 bound open |
 | TA1–3 | Exact joint prime cancellation and positive growing-window bounds for twist-averaged forms | Proved here; rational example executed; fixed-representation sign open | Ch. 49 |
 | AS1–4 | Linear/exponential window instability on failure; equivalent sublinear lower-bound criterion | Proved here using signed divisor and compact cutoff | Ch. 43; required bound open |

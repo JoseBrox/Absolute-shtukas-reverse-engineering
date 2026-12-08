@@ -50,3 +50,5 @@ See the [concurrent F0.5c integration map](F0-5c-integration-map.md) for pinned 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
 
 | [CP-039](CP-039-grh-comparison.md) | F0.5c-D/F0.8: GRH mechanism transfer | Pinned-source audit and local/rank/covolume lemmas; global comparison open |
+
+| [CP-040](CP-040-landau-and-iteration.md) | F0.8/F0.5c-B: Landau and neutral iteration | Conditional split-prime transfer; sharp capacity obstruction |

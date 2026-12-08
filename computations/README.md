@@ -219,3 +219,5 @@ The actual glued log-tricanonical basis is described in BG2. This tests the redu
 ## GRH transfer mechanism checks
 
 `python3 computations/check_cycle_transfer.py` was executed: 800 exact finite-field alternating-pairing checks, 30 sharp local valuation checks, 4500 exact rank-fraction bounds and 122 exact cyclic-translation covering checks. See [GT1–4](../research/grh-comparison/02-transferable-mechanisms.md). These do not test the original Lean proof, global arithmetic comparison or the full Hecke theorem.
+
+`python3 computations/check_iteration_neutral.py` was executed: 36 exact iterated polynomial degree and leading coefficient checks. This corroborates the algebraic formula in NC1, not a numerical calculation of complex or nonarchimedean capacity.
