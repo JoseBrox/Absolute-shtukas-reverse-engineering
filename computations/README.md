@@ -256,3 +256,7 @@ Executed python3 research/grh-comparison/check_modular_jet.py (Python 3.13.5, Sy
 ## CP-048 exact local addition and rational pole checks
 
 Executed python3 research/relative-addition-geometry/check_relative_addition.py (Python 3.13.5, standard library). Odd defect cases 6464, deep dyadic 3048, shallow dyadic 3136, identically zero 4, explicit shallow family 87, cusp/interior pole models 357; total 13,096 exact cases. SHA-256 fa85b01755af121c17fa803a7b04bc82018e7577a508ec702dbc16b4f49ab130, Git blob fb050e8bb7cda859d0570eb80fe2543ad61bc667. These are ordinary finite integer/rational calculations, not a computation of Gestalten, arithmetic cohomology or period rings. See [CP-048](../checkpoints/CP-048-relative-addition-poles-marked-descent.md).
+
+## CP-049 scalar and lattice checks
+
+Executed python3 research/grh-comparison/check_boundary_lattices.py (Python 3.13.5, SymPy 1.14.0): normalization 20, finite labels 5080, torsion character 1280, high-power PD inequalities 5950, triangular models 99049, anisotropic models 360, Bernoulli congruences 1012, marked exponent bookkeeping 91880; total 204631 counted finite algebraic/model checks, not distinct cohomological verifications. SHA-256 ed3c8fdf04b4946301f0d641aceb69aaa93e0b7814ca2b11749f438498416264, Git blob 52543aff9de97171d642672ef4b2da1ecc3ba957; reran exact published ordering of the valuation loop. No actual period-ring/Galois computations. See [CP-049](../checkpoints/CP-049-cyclotomic-boundary-anisotropic-tate.md).
