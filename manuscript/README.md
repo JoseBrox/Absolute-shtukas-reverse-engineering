@@ -21,5 +21,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [14](14-controlled-descent.md) | Bounded-degree stable reduction, logarithmic ramification budget, actual genus-zero difference height |
 | [15](15-effective-charts.md) | Exact normalized blowup and effective uniform chart bounds from finite presentations |
 | [16](16-global-cornerstone.md) | Sharp stable cotangent target, conditional Vojta transfer, fixed algebraic comparison obstruction |
+| [17](17-ramified-spectral.md) | Ramified finite descent, signed explicit formula, positivity criterion and restricted estimate |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

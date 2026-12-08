@@ -184,3 +184,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 [Controlled stable reduction](manuscript/14-controlled-descent.md) now gives a bounded-degree extension and an explicit additive bound for its conductor/discriminant cost. [Effective charts](manuscript/15-effective-charts.md) gives a terminating scale-bound algorithm given finite algebraic presentations. Neither supplies the missing global positivity theorem.
 
 **Central open problem:** [Chapter 16](manuscript/16-global-cornerstone.md) identifies the sharp arithmetic stable cotangent degree inequality (GP) and proves a limitation of fixed algebraic comparisons. Its implication to curve Vojta is conditional. Exact local Frobenius tests and the metric comparison do not prove GP.
+
+**Analytic foundation:** [Chapter 17](manuscript/17-ramified-spectral.md) extends the finite Galois test through ramification, derives the classical signed explicit formula and proves a support-dependent positivity bound. This uses known Brauer–Hecke meromorphy and does not prove Artin holomorphy or ERH. The proposed absolute cohomological realization and unrestricted positivity remain open.

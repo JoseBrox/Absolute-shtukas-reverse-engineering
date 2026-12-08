@@ -14,4 +14,6 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 
 | [CP-008](CP-008-global-cornerstone.md) | F0.5c: global cornerstone and obstruction | GP open; conditional Vojta transfer; unconditional fixed-map obstruction and Frobenius tests |
 
+| [CP-009](CP-009-ramified-spectral.md) | F0.7–8: ramified realization and spectral criterion | Finite ramified test, signed formula and restricted positivity proved; intrinsic trace and unrestricted positivity open |
+
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
