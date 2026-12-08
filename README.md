@@ -45,30 +45,30 @@ The dashed arrows are research goals, not established implications of our constr
 | --- | --- |
 | Curious mathematician | [Short guide](GUIDE.md) |
 | Researcher | [Manuscript index](manuscript/README.md), then [the P0 comparison problem](manuscript/03-global-comparison.md) |
-| Looking for applications | [Consequences and target catalogue](consequences/README.md) |
+| Looking for applications | [Announced target catalogue](consequences/README.md), [additional consequences with proofs](new-consequences/README.md) |
 | Contributor | [Master plan](MASTER_PLAN.md), [workflow](WORKFLOW.md), [agent instructions](AGENTS.md), [checkpoints](checkpoints/README.md) |
 | Reproducing computations | [Exact checks](computations/README.md) |
 | Checking a claim or citation | [Status ledger](manuscript/STATUS.md), [references](references.md) |
 
 ## Current mathematical status
 
-- **Proved in the notes:** a cyclotomic modification category and Tate examples; exact divided-jet identities; an integral gluing theorem for thickened prime-power cyclotomic layers; the logarithmic different identity in towers; explicit normalized local discs on smooth pointed and marked curves of arbitrary positive genus; an intrinsic principal-part comparison, with no exceptional points in the high pole band; complex and non-Archimedean local pluriform estimates; exact determinant minimization for rational adelic lattices.
+- **Proved in the notes:** a cyclotomic modification category and Tate examples; exact divided-jet identities; an integral gluing theorem for thickened prime-power cyclotomic layers; the logarithmic different identity in towers; explicit normalized local discs on smooth pointed and marked curves of arbitrary positive genus; an intrinsic principal-part comparison, with no exceptional points in the high pole band and exact integral descent even on reduced nodal models; complex and non-Archimedean local pluriform estimates; a uniform one-sided disc-to-cotangent metric comparison over compact sets in stable families; exact determinant minimization for rational adelic lattices.
 - **A limitation proved, not merely suspected:** the initial bare adelic interpolation criterion for abc is equivalent to abc, as is a reduced-conductor bound for the optimal embedded-disc height of four-pointed projective lines. A genuine proof needs geometric constraints on the comparison, not just determinant identities or arbitrary metrics.
 - **Conditional:** consequences of the announced intended inequalities, including effective height bounds, an application to greedy prime assignments, and a fixed-sextic height argument relevant to explicit Diophantine definitions.
-- **Open:** the intrinsic global comparison/positivity theorem, an absolute descent category realizing nonabelian Galois representations, and a cohomological trace formula. No major announced conjecture has been independently proved here.
+- **Open:** the intrinsic global comparison/positivity theorem, an absolute descent category realizing nonabelian Galois representations, and a cohomological trace formula. A finite Galois descent test now realizes noncommuting Artin Frobenius separately from coefficient Frobenius, and gives the local Euler factors and a regularized determinant on the half-plane of absolute convergence of the higher-power terms. A global trace/positivity theorem is still absent. No major announced conjecture has been independently proved here.
 
 See the [master plan](MASTER_PLAN.md) for proof priorities and acceptance tests. The notes are written to be audited; elementary results may be classical or consequences of known techniques, and no priority claim is made.
 
-## Which announced results could the theory explain?
+## Part I — The 41 announced Lean targets (Alpöge)
 
-This **conditional roadmap** accounts for all 41 Lean statement files. It distinguishes direct geometric targets from consequences requiring stronger uniformity, further realizations, or independent arguments. It is not a list of proved theorems.
+This is the original statement-release inventory, **not our list of additional consequences**. This conditional roadmap accounts for all 41 Lean statement files. It distinguishes direct geometric targets from consequences requiring stronger uniformity, further realizations, or independent arguments. It is not a list of proved theorems.
 
 The strongest evidence for this direction is the match between specific invariants in the statements and our partial constructions:
 
 - [Cyclotomic gluing and divided jets](manuscript/01-cyclotomic.md) (C1–C3) give actual integral test objects and exact overlap indices.
 - [Logarithmic geometry](manuscript/02-logarithmic.md) (L1–L3) recovers the reduced conductor, triangular jet weight $s_N=N(N-1)/2$, and the discriminant/different term with its exact base-change defect.
 - [Normalized marked discs](manuscript/06-marked-discs.md) (M1–M3) reproduce the local Laurent-series and leading-coefficient fingerprints of the sharp Mordell statement.
-- [Principal parts](manuscript/07-principal-parts.md) (J1–J4) give a canonical high-pole comparison, with no generic exceptional points, and determinant line $(T_PC)^{\otimes\sum_{k=a}^b k}$. Its integral defect is a torsion-cohomology length. The all-place estimates now transfer a global disc-scale bound to logarithmic pluriform coefficient bounds with a fixed Archimedean error.
+- [Principal parts](manuscript/07-principal-parts.md) (J1–J4) give a canonical high-pole comparison, with no generic exceptional points, and determinant line $(T_PC)^{\otimes\sum_{k=a}^b k}$. Its integral defect is a torsion-cohomology length, and vanishes on the reduced connected models of I2; see the [manuscript status ledger](manuscript/STATUS.md) for subsequent refinements. The all-place estimates now transfer a global disc-scale bound to logarithmic pluriform coefficient bounds with a fixed Archimedean error.
 - [The radius benchmark](manuscript/08-radius-benchmark.md) (R1) identifies optimal embedded-disc height on a four-pointed line with cross-ratio height up to $\log4$. Its reduced-conductor bound is equivalent to abc. At a single bad prime the local radius loss can grow with arbitrary contact depth.
 
 The critical missing step, **F0.5c**, is a genuinely independent global estimate: a lower bound for the product of intrinsic disc radii, or an equivalent geometric determinant comparison with controlled finite defects and Archimedean loss. The local comparison of J3 uses norms induced by the same disc on both sides; it does not supply this estimate. In the graded cotangent jet model $J_N=\bigoplus_{j=0}^{N-1} L^{\otimes j}$, the determinant degree is $s_N\widehat{\deg} L$. Bounding it by $s_N(N_D^{(1)}+d+\varepsilon h_A+C)$ would yield the desired height inequality after division by $s_N$. Both G2 and R1 warn against assuming the global inequality in disguise.
@@ -110,7 +110,7 @@ The scalar coefficient Frobenius of C1 cannot itself realize noncommuting Galois
 | --- | --- |
 | ExtendedRiemannHypothesis | Identify a cohomological trace or divided-jet/Stepanov construction with the actual Dedekind zeta function, including finite primes, infinity and the pole at $1$. Weil-type positivity or an equivalent zero-location argument would give the entire pole-removed function and critical-line condition. Arithmetic height positivity alone does not imply ERH. |
 | ArtinHolomorphy | Construct nonabelian Galois realizations and a trace/determinant theory identifying the actual inertia-invariant Euler factors. Prove cancellation of possible poles (or absence of pole-producing cohomology) for every nontrivial irreducible representation. |
-| DedekindConjecture | Both assertions follow conditionally from Artin holomorphy. For $L/K$, the permutation module contains the constants once; its complement gives the entire quotient. For the compositum, work over $K\cap M$ in a common Galois closure with group $G$ and subgroups $H,J$ fixing $K,M$. In $\mathbb C[G/(H\cap J)]$, the pullbacks of $\mathbb C[G/H]$ and $\mathbb C[G/J]$ intersect exactly in the constants since $\langle H,J\rangle=G$. Their sum has an invariant complement with no trivial summand; by Artin formalism its L-function is $\zeta_{KM}\zeta_{K\cap M}/(\zeta_K\zeta_M)$. |
+| DedekindConjecture | Both assertions are announced and follow conditionally from Artin holomorphy; see [the detailed proof](consequences/announced-implications.md). For $L/K$, the permutation module contains the constants once; its complement gives the entire quotient. For the compositum, work over $K\cap M$ in a common Galois closure with group $G$ and subgroups $H,J$ fixing $K,M$. In $\mathbb C[G/(H\cap J)]$, the pullbacks of $\mathbb C[G/H]$ and $\mathbb C[G/J]$ intersect exactly in the constants since $\langle H,J\rangle=G$. Their sum has an invariant complement with no trivial summand; by Artin formalism its L-function is $\zeta_{KM}\zeta_{K\cap M}/(\zeta_K\zeta_M)$. |
 
 ### D. Further geometric and Galois modules required (5 files)
 
@@ -126,13 +126,31 @@ The scalar coefficient Frobenius of C1 cannot itself realize noncommuting Galois
 | Lean file(s) | Conditional route and missing bridge |
 | --- | --- |
 | FourTermEquation | Apply explicit height comparison on diagonal power hypersurfaces away from pairwise cancellation loci. The special range $N\ge7$, $N\ne8$ and a bound uniform in $N$ require geometric control of the exceptional locus, not merely general-type non-density. |
-| FueterPolyaConjecture; FueterPolyaExplicit | A concrete consequence of FourTermEquation would be eventual odd-power injectivity over $\mathbb Q$: a collision $x^n+3y^n=u^n+3v^n$ gives four terms with fixed coefficients. In the noncancelling case the asserted bound gives $n h(x:y:u:v)\le C$ for an absolute $C$; for $n>C/\log2$, any nonzero rational projective tuple has height zero, so primitive entries are $0,\pm1$, where injectivity is immediate. A nonzero pairwise cancellation either gives equality of matching coordinates or would require $3$ to be an $n$-th power in $\mathbb Q$; cancellation of two zero terms reduces to the remaining pair. This yields eventual injectivity, **not** the specified explicit cutoffs. Integer pairing claims have partial reductions via polynomial-value sparsity and degree-two sector rigidity; quadratic classification and exclusion of integer/rational bijections need separate arguments. |
+| FueterPolyaConjecture; FueterPolyaExplicit | An alternative derivation of the already announced eventual odd-power injectivity from FourTermEquation is as follows. Over $\mathbb Q$: a collision $x^n+3y^n=u^n+3v^n$ gives four terms with fixed coefficients. In the noncancelling case the asserted bound gives $n h(x:y:u:v)\le C$ for an absolute $C$; for $n>C/\log2$, any nonzero rational projective tuple has height zero, so primitive entries are $0,\pm1$, where injectivity is immediate. A nonzero pairwise cancellation either gives equality of matching coordinates or would require $3$ to be an $n$-th power in $\mathbb Q$; cancellation of two zero terms reduces to the remaining pair. This yields eventual injectivity, **not** the specified explicit cutoffs. The result is already part of the announcement; see the full [internal dependency proofs](consequences/announced-implications.md). Integer pairing claims have partial reductions via polynomial-value sparsity and degree-two sector rigidity; quadratic classification and exclusion of integer/rational bijections need separate arguments. |
 | SkolemProblem | Express recurrence terms as exponential polynomials over a splitting field. An effective Subspace/zero estimate with controlled moving polynomial coefficients, after splitting into residue classes modulo the root-of-unity period, could bound nonidentically-zero class zeros; identically-zero classes and finite search give the algorithm and periodic zero description. General repeated roots and the explicit cutoff are not covered by the present S-unit deduction. |
 | SkolemPositivity | Combine effective lower bounds for dominant exponential-polynomial terms with algebraic descriptions of phase tori and exact sign analysis. Critical near-zero phases, subdominant errors and repeated roots require control for the specified recurrence classes. Zero decidability alone does not imply positivity or ultimate positivity. |
 | ErdosSzemeredi | Effective bounds on nondegenerate additive/multiplicative relations from a sufficiently strong Subspace theory might bound collisions, followed by a combinatorial incidence/energy argument. Near-quadratic and higher-fold exponents with uniform field-degree constants have not been derived. |
 | PolynomialValues | Uniform arithmetic/geometric control of lattice points and repeated values of bounded-below binary polynomials is needed for the $O(N/\sqrt{\log N})$ distinct-value bound. An additional degree/sector counting argument is needed for packing polynomials. Sparsity itself would rule out a rational polynomial mapping $\mathbb Z^2$ onto $\mathbb N$, since that would produce $\lfloor N\rfloor+1$ distinct values up to $N$. No derivation of the sparsity theorem from F0.5 is established. |
 
 **Reading the roadmap.** A + B are the main height-theoretic targets; C requires a distinct analytic extension; D + E are research directions with varying degrees of supporting evidence, not promised corollaries. All 41 files are accounted for. The displayed mechanisms concern the intended mathematical assertions: proving the full Lean conjunctions would also require their auxiliary claims, exact quantifiers and numerical constants, and a Lean kernel check. The [target catalogue](consequences/README.md) records the inventory; the [status ledger](manuscript/STATUS.md) remains authoritative for what has actually been proved. None of the 41 major target files is claimed independently established by the current candidate.
+
+## Part II — Alternative derivations within Alpöge's announced list
+
+The Dedekind quotient and compositum quotient, and eventual odd-power injectivity of $x^N+3y^N$ over $\mathbb Q$, were **already explicitly announced**. The deductions in Part I show dependencies rather than new conclusions. The complete mathematical arguments, including ramified Euler factors, non-Galois composita and all zero/cancellation cases, are in [announced implications](consequences/announced-implications.md).
+
+## Part III — Additional consequences beyond the 41-file announcement
+
+See the dedicated [new-consequences directory](new-consequences/README.md) for exact assumptions, proofs and references. All results remain conditional on the corresponding announced inputs; no priority claim is implied by inclusion here.
+
+| Additional result | Importance | Conditional route |
+| --- | ---: | --- |
+| Effective arbitrary-length S-unit equations | 9/10 | Effective Subspace's bounded-height relation, effective Northcott enumeration and strictly descending recursion |
+| Effective toric Mordell–Lang; fixed-base exponential Diophantine equations | 9/10 | S-unit ratios on minimal zero-sum blocks; explicit monomial lattices via Smith normal form |
+| Effective Fermat–Catalan | 9/10 | Rational abc and the uniform reciprocal-sum gap $1-41/42$ |
+| Effective weak Hall and Pillai | 8/10 | Rational abc applied to normalized differences of powers |
+| Polynomial injections over every number field | 8/10 | Four-term estimate, bounded-degree height gap, and a coefficient-5 root-of-unity argument |
+
+The scores indicate importance, not confidence. The new-consequences notes are kept outside the 41-target catalogue; the [status ledger](manuscript/STATUS.md) governs the current foundational work.
 
 ## Collaboration and license
 
