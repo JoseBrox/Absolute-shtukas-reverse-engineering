@@ -48,5 +48,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [41](41-ramified-frobenius-graph.md) | Ramified first-stage Frobenius graph, periodic Tor and wild action |
 | [42](42-mirror-finite-differences.md) | Common integral mirror stencils and all-order inner residue obstruction |
 | [43](43-asymptotic-spectral-sign.md) | Asymptotic window instability and equivalent sublinear spectral criterion |
+| [44](44-multimarked-conditional-transfer.md) | Conditional multi-marked transfer and sharp integral-anchor locus |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

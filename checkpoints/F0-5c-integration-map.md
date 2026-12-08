@@ -27,3 +27,7 @@ All three PRs were reported open and nonmergeable at the initial inspection. The
 3. Divide ongoing work: Kummer branch handles genuinely new weight-changing maps and derived defects (must satisfy TN2 and the A3 tame cancellation test); capacity branch handles new common analytic continuation beyond individual pullbacks; main maintains shared slope theory, number-field transfers, effective moduli, twisted Habiro and spectral foundations. Cross-link new results before pursuing a duplicate route.
 
 No PR was approved or merged in preparing this map. The maintainer's workflow still requires explicit approval for merging. Independent review and Lean verification remain pending.
+
+## Consolidation performed
+
+The selected branch checkpoint files and scripts have now been copied into main, with the duplicate A21 proof replaced by the canonical TN2 reference. The [parallel archive](F0-5c-parallel-research.md) records the imported pinned snapshots (including A5 and B5), scope and crosswalk. Old shared documentation and application changes were excluded; outstanding PRs have not been approved, merged or closed. The full imported proof suite and tests still require independent review. This main-branch integration was authorized as a research-record consolidation, not acceptance of every branch claim.
