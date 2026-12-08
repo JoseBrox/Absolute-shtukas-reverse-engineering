@@ -2,6 +2,8 @@
 
 **Status:** exact cochain-level integral comparison and two obstructions to naive descent. This extends the finite Galois realization in Chapter 17 without assuming Artin holomorphy or any arithmetic height inequality. The full intrinsic absolute-shtuka realization is still open. Track F0.7.
 
+**Sources.** The norm map, failure of exactness of integral invariants, ordinary group cochains, reduction long exact sequences and contracting homotopies are classical group cohomology. See K. S. Brown, *Cohomology of Groups*, Chs. III and VI ([references](../references.md#standard-algebraic-and-analytic-tools)). The local arithmetic setting is the ramification/descent theory of Serre and Grothendieck, and Artin's use of inertia invariants ([background](../references.md#background), [ramified spectral references](../references.md#ramified-descent-and-global-spectral-benchmark)). The exact finite-level correction and refinement obstruction are our applications of these tools to the test realization.
+
 ## WI1. Finite inertia: integral invariants cannot be exact at all primes
 
 Fix a rational prime $\ell$, let $`\mathcal O=\mathbb Z_\ell`$, and let $M$ be a finite free $\mathcal O$-module with an action of a finite group $I$. In the local Galois application, $I$ is the inertia subgroup in a finite Galois quotient, and $\ell$ is the coefficient prime, not necessarily the residue characteristic.

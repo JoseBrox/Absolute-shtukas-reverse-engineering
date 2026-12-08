@@ -12,9 +12,27 @@ Over a finite field, a shtuka is, roughly, a vector bundle together with a Frobe
 
 A December 2026 [announcement and statement-only release](references.md#motivation-and-statement-release) reports a candidate notion of absolute shtukas together with major arithmetic results. The release gives Lean formulations, not complete proofs. It is an important source of targets, not evidence that the present construction is the announced one. We assume intended statements only in explicitly conditional investigations. We neither assert that the announcement has been verified nor claim to reconstruct its unpublished definition.
 
+## Intellectual origins and attribution
+
+This programme is a synthesis of existing mathematics, not an invention of its constituent theories. We are particularly indebted to **Peter Scholze and his collaborators** for the cyclotomic/Frobenius architecture, and to **Levent Alpöge** for the announced targets that motivate our reverse engineering. The principal intellectual antecedents and actual mathematical inputs are:
+
+| Foundation | Credit and role in this programme |
+| --- | --- |
+| [Shtukas and arithmetic Frobenius](references.md#shtukas-and-arithmetic-frobenius) | Vladimir Drinfeld introduced shtukas in the function-field setting; Laurent and Vincent Lafforgue developed their role in Langlands. Robert Kottwitz constructed a number-field analogue of generic shtukas, discussed by Scholze. Laurent Fargues, Jean-Marc Fontaine and Scholze developed the mixed-characteristic geometric and local-shtuka precedents. |
+| [Cyclotomic and Habiro geometry](references.md#background) | Kazuo Habiro introduced the cyclotomic completion. Scholze's 2017 work on canonical q-deformations and his 2025 Habiro Cohomology course articulate the all-roots-of-unity, prime-independent cohomological direction. Stavros Garoufalidis, Scholze, Campbell Wheeler and Don Zagier construct the Frobenius-twisted Habiro ring of a number field; Ferdinand Wagner develops relative Habiro and q-Hodge/Witt constructions. These are especially close antecedents, not results originating in this repository. |
+| [Prismatic and absolute geometry](references.md#shtukas-and-arithmetic-frobenius) | Bhargav Bhatt, Matthew Morrow and Scholze supply the integral p-adic comparison and q-de Rham background, and Bhatt–Scholze the prismatic theory. James Borger's Lambda-ring geometry is an important related approach using compatible Frobenius lifts. We do not identify our test category with any of these theories. |
+| [Arithmetic degrees, slopes and logarithmic geometry](references.md#arakelov-slopes-and-diophantine-geometry) | Suren Arakelov, Gerd Faltings, Henri Gillet and Christophe Soulé established arithmetic intersection theory; Jean-Benoît Bost and collaborators developed the arithmetic slope and capacitary methods. Logarithmic geometry originates with Fontaine–Illusie and Kazuya Kato. Paul Vojta's analogy with Nevanlinna theory and the abc conjecture of David Masser and Joseph Oesterlé motivate our global degree target. |
+| [Arithmetic derivatives](references.md#arithmetic-logarithmic-derivatives) | Hector Pasten's relation-specific Leibniz derivatives and their connection with abc directly underlie our arithmetic differential-lattice approach. Alexandru Buium's arithmetic differential calculus is a distinct precedent; the work of R. Laniewski and K. Müller must also be considered when assessing the exact Wronskian calculations. |
+| [Stable curves, analytic discs and metrics](references.md#intrinsic-stable-disc-metrics) | Pierre Deligne, David Mumford and Finn Knudsen supply stable reduction and moduli; John Tate, Vladimir Berkovich, Matthew Baker, Sam Payne and Joseph Rabinoff supply non-Archimedean analytic foundations; Scott Wolpert, Gerard Freixas i Montplet and Siarhei Finski supply the cusp and degeneration background. Bost and Antoine Chambert-Loir provide the adelic analytic/capacity comparison framework. |
+| [Trace and spectral geometry](references.md#cohomological-and-spectral-programmes) | Emil Artin, Richard Brauer and Erich Hecke underlie the classical Galois L-functions; André Weil, Alexander Grothendieck and Deligne the function-field cohomological model. Christopher Deninger, Alain Connes and Caterina Consani are major precedents for arithmetic cohomology and spectral trace programmes. Sergei Stepanov's auxiliary-polynomial method motivates a separate line of investigation. |
+
+Our test objects, exact lattice calculations, metric comparisons, obstruction theorems and spectral certificates are worked out in the [manuscript](manuscript/README.md). Many are elementary consequences, adaptations or independently derived proofs of known mathematical mechanisms. **The proposed synthesis and its missing global comparison/trace theorems are the research objective.** Neither a completed absolute-shtuka theory, a recovery of Alpöge's unpublished proofs, nor priority over the cited literature is claimed.
+
+See the [bibliography](references.md) and the attribution notes at the relevant constructions in the manuscript for the precise distinction between a theorem used as an input, an adaptation, a conceptual precedent, and an open conjectural connection. The [additional consequences](new-consequences/README.md) separately credit earlier conditional implications and distinguish project-developed deductions whose priority remains unverified.
+
 ## A small example
 
-The integer $n$ has a cyclotomic deformation
+The classical Gaussian q-integer (see [Scholze, §1, and the q-calculus references](references.md#cyclotomic-and-q-calculus-precedents)) deforms the integer $n$ as follows:
 
 ```math
 [n]_q=1+q+\cdots+q^{n-1},\qquad [n]_1=n.

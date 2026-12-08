@@ -4,6 +4,8 @@
 
 In Chapter 12 the ordinary Galois representation was a separate input attached to a cyclotomic modification module. Here it is possible to recover the finite Galois category from a natural class of covers of the coefficient geometry itself. This requires keeping finite étale algebra or local-system structure, not merely an underlying projective module.
 
+**Sources and scope.** The finite étale and normalization arguments use classical covering-space theory and Grothendieck's Galois-category/descent formalism. In particular the computation of the geometric covers of the punctured line is the usual Riemann existence calculation. See [finite étale classification](../references.md#hyperelliptic-radius-and-finite-étale-classification). Habiro, Scholze, and Kottwitz motivate the arithmetic coefficient setting; FE1–FE3 classify the specified power-compatible finite étale test category, rather than identify it with their constructions.
+
 ## FE1. Power-compatible covers
 
 Let $K$ be a number field, $B$ a nonempty open subscheme of $\operatorname{Spec}\mathcal O_K$, and

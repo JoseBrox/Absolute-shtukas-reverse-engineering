@@ -2,6 +2,8 @@
 
 **Status:** exact construction and fully faithful finite étale realization on the unramified arithmetic opens, with actual CRT-index accounting and a nonconstant example. This is a concrete specialization of Wagner's existing relative Habiro gluing, not a new construction of relative Habiro cohomology in its full generality. General ramified coefficient objects, the absolute category and its global trace remain open. Track F0.7. Independent review pending.
 
+**Attribution.** This chapter specializes Wagner's established relative Habiro/q-Hodge gluing to the stated finite étale coefficient algebras. See *q-Hodge complexes over the Habiro ring*, §2.4–2.9 and Lemma 2.12, and the precise version and page information in [pluriform mass and localized descent](../references.md#pluriform-mass-and-localized-descent). The underlying arithmetic Habiro programme is due to Habiro, Scholze and the work of Garoufalidis–Scholze–Wheeler–Zagier. The CRT lattice computation uses classical cyclotomic resultants ([references](../references.md#cyclotomic-and-q-calculus-precedents)); the explicit finite-stage formulas and full-faithfulness argument here are a specialization, not a claim to originate the general relative construction.
+
 ## TH1. The finite-stage order
 
 Let $B=\mathbb Z[1/S]$, with $S$ a finite set of rational primes, and let $C$ be a finite étale $B$-algebra of positive constant rank $r$. Write

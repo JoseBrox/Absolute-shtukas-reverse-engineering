@@ -2,6 +2,8 @@
 
 **Status:** independent, unconditional lower bounds for *all quotient slopes* of a specified Kummer source object, including wild ramification; a trace-compatible refinement map. The link to the arithmetic differential quotient T and to GP is open. Track F0.5c/F0.6. No announced inequality is used. This is a separate development of the saturation/character idea in the F0.5c-A topic branch; the branch's proposed cotangent contraction and remaining Archimedean estimate are not assumed as theorems here.
 
+**Sources and scope.** Trace duality and the codifferent are classical algebraic number theory (Serre, *Local Fields*, Ch. III §6; [background](../references.md#background)). The Kummer character decomposition is ordinary finite abelian Galois theory; the metrized quotient and slope language is established Arakelov geometry, including the work of Bost and Chen ([references](../references.md#arakelov-slopes-and-diophantine-geometry)). KS1–KS4 concern the particular Kummer source and orbit metric defined below; they do not prove a general semistability statement about arbitrary arithmetic bundles.
+
 ## KS1. Metrized source and exact saturated character degrees
 
 Let $F$ be any number field containing the $m$-th roots of unity, $m\ge2$, and $u_1,\ldots,u_t\in F^\times$. Form the finite étale Kummer algebra

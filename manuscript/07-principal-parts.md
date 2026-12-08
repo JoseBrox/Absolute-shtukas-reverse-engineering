@@ -2,6 +2,8 @@
 
 **Status:** exact algebraic comparison and local estimates, independent of the announced conjectures. Tracks F0.5b–d. We use the definitions of Chapter 6, the normalization of Chapter 0, and standard one-variable Tate algebra facts from the [references](../references.md#disc-and-comparison-geometry).
 
+**Sources.** The principal-parts exact sequence, Serre duality and the determinant of a filtered line-bundle construction are standard algebraic geometry (Hartshorne, Chs. III–IV; [references](../references.md#standard-algebraic-and-analytic-tools)). For J2, the PID/unit and Gauss-norm facts are Tate algebra theory, as exposited by Bosch and Chenevier ([references](../references.md#disc-and-comparison-geometry)). The use of these facts to transfer the specific marked-disc scale to the logarithmic pluriform coefficient is our calibration of the released definitions.
+
 ## J1. The high-pole comparison is canonical and never singular on the generic curve
 
 Let $C/K$ be a smooth projective geometrically connected curve of genus $g\ge1$, and $P$ a rational point. For integers $2g\le a\le b$, write

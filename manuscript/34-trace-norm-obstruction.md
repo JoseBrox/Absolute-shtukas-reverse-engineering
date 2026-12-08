@@ -2,6 +2,8 @@
 
 **Status:** unconditional lower quotient-slope theorem for arbitrary finite étale arithmetic algebras, and an exact optimization theorem for all nonzero maps from their codifferents to metrized lines. The latter is a limitation of direct linear comparison, not a proof of GP. Tracks F0.5c/F0.6. Independent review pending. This uses the fixed mean-square metric of Chapter 30 and the actual relative trace; no conjectural height inequality is used.
 
+**Sources and scope.** The codifferent and trace pairing are classical (Serre, *Local Fields*, Ch. III §6; [background](../references.md#background)); the metrized-line and slope comparisons are in the Arakelov tradition of Arakelov, Faltings, Gillet–Soulé, Bost and Chen ([references](../references.md#arakelov-slopes-and-diophantine-geometry)). The bounds below are for the specific trace-dual source, mean-square normalization and linear comparison considered in this chapter. The obstruction is not an assertion about all possible arithmetic comparisons.
+
 ## TN1. Every finite étale arithmetic algebra gives a positive source
 
 Let $F$ be any number field, $D=[F:\mathbb Q]$, and $A=\prod_i E_i$ a finite étale $F$-algebra of positive total rank $N=\sum_i[E_i:F]$. Put $B=\prod_i\mathcal O_{E_i}$ and $M=\operatorname{Hom}_{\mathcal O_F}(B,\mathcal O_F)$ identified with the relative codifferent inside $A$ by the nondegenerate unnormalized trace pairing. At every embedding $\sigma:F\hookrightarrow\mathbb C$ use on both $B$ and $M$ the mean-square norm

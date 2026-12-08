@@ -4,6 +4,8 @@
 
 The analytic inputs are classical cusp uniformization and the unit-area embedded cusp neighborhood (Wolpert, *Cusps and the family hyperbolic metric*, §1), and Koebe's one-quarter theorem. We use the definitions and the comparison direction M3/S4 from Chapters 6 and 13.
 
+**Sources.** For the canonical cusp coordinate, see Wolpert, *Cusps and the family hyperbolic metric*, §1, and for Koebe's theorem see Duren, *Univalent Functions*, Ch. 2 ([references](../references.md#hyperelliptic-radius-and-finite-étale-classification), [disc geometry](../references.md#disc-and-comparison-geometry)). The explicit pole functions use classical hyperelliptic geometry and the normalization of M1–M3. HM1–HM3 derive the particular uniform bound on the Weierstrass locus rather than introduce new cusp geometry.
+
 ## HM1. Explicit normalized functions
 
 Let $C/\mathbb C$ be a smooth hyperelliptic curve of genus $g\ge1$ with distinguished Weierstrass point $P$. For genus one here choose a double cover ramified at $P$ (for example the quotient by negation with origin $P$). Let $Q_1,\ldots,Q_n$ be any distinct marks other than $P$. Put $m=2g+1$. Choose the degree-two projection sending $P$ to infinity, translate one other branch value to zero, and scale the ordinate to obtain the monic model

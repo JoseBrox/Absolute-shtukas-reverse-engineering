@@ -2,6 +2,8 @@
 
 **Status:** two rigorous elementary results isolate a circularity in the first proposal. The intrinsic geometric comparison is OPEN.
 
+**Attribution.** The degree of a metrized lattice, determinant identities, and induced subspace/quotient metrics are standard Arakelov theory; see Arakelov, Faltings, Gillet–Soulé and Bost's slope method, including Bost–Chen ([references](../references.md#arakelov-slopes-and-diophantine-geometry)). G1 is elementary covolume minimization and G2 uses it as a sharp abc calibration/obstruction. Neither a new general Arakelov positivity principle nor a new formulation of the abc conjecture is claimed.
+
 ## G1. Exact minimization for rational adelic lattices
 
 Let $E,F$ be $N$-dimensional rational vector spaces. At each prime choose full $`\mathbb Z_p`$-lattices $`E_p,F_p`$, standard outside finitely many primes relative to fixed rational bases. At infinity choose Euclidean metrics. Put
@@ -52,6 +54,8 @@ Varying $\epsilon$ gives the usual abc conjecture (put $\epsilon=\eta/(1+\eta)$ 
 **Interpretation.** The naive proposal to find an arbitrary adelic jet comparison having bounded finite-place distortion and small Archimedean determinant is already the target conjecture in disguise. Neither the local one-layer modification nor a choice of rank or metrics proves it. This is a structural obstruction, not a refutation of more geometric versions of the theory.
 
 ## The actual open problem F0.5
+
+Bost's arithmetic algebraicity criteria and the capacity/evaluation-map methods of Bost–Chambert-Loir are important precedents for comparing actual local geometric norms ([disc and comparison references](../references.md#disc-and-comparison-geometry)). The direction of the global estimate here is a new proof obligation, not an application of an already proved capacity theorem.
 
 For a smooth pointed logarithmic curve, take an intrinsically metrized line $`L_P=P^*\omega_X(D)`$ and its graded jet object
 

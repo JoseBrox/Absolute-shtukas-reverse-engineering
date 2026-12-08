@@ -2,6 +2,8 @@
 
 **Status:** proved here by a zero-counting and residue-pairing argument; independent mathematical review pending. This strengthens the finite comparison of Chapter 7 substantially, including on stable nodal models. Tracks F0.5a–b and the finite nonvanishing part of F0.5d. No announced inequality is assumed.
 
+**Sources.** The residue pairing is Serre duality, the generic pole-band calculation is Riemann–Roch, and the zero-counting argument uses classical Weierstrass preparation/Newton polygons over a complete valued field. See Hartshorne and the Tate-algebra references in [standard tools](../references.md#standard-algebraic-and-analytic-tools) and [disc geometry](../references.md#disc-and-comparison-geometry). The integral stabilization threshold for our comparison is the specific deduction established below.
+
 ## Setting
 
 Let $R$ be a DVR with fraction field $K$ of characteristic zero (mixed or equal characteristic), uniformizer $\pi$, and residue field $k$. We use the completion of $R$ for local analytic arguments. Let $\mathcal C/R$ be a proper flat curve, whose generic fiber $C$ is smooth, proper and geometrically connected of genus $g\ge1$. Suppose the special fiber is geometrically connected and reduced, and a section $P$ lies in the relative smooth locus.

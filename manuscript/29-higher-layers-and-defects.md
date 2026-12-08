@@ -2,6 +2,8 @@
 
 **Status:** exact higher-layer index formula, Witt-carry valuation and size estimates, and rigidity of a globally bounded coherent additive defect. None establishes the missing quotient-slope inequality. Track F0.5c. Independent review pending. These results concern the unrestricted prime-separated model of Chapters 20 and 23; they do not merge or claim to resolve the parallel Kummer and capacitary investigations.
 
+**Attribution.** The finite cyclotomic index calculations use the classical resultant formulas of Lehmer, Diederichsen and Apostol and the Habiro gluing setting; see Garoufalidis–Scholze–Wheeler–Zagier, §5.1–5.2, and [cyclotomic precedents](../references.md#cyclotomic-and-q-calculus-precedents). The higher-layer and mixed-lattice indices below are computations in the particular test quotients of this programme, not claims to originate cyclotomic resultants or the integral gluing problem.
+
 ## HL1. Exact higher-layer lattice indices
 
 Keep the notation $a+b=c$, $S$, $P_n$ and $U_n=P_n/n$ of Chapter 23. Instead of the first-layer truncation, choose arbitrary integers $N_p\ge1$ and put
@@ -63,6 +65,8 @@ Indeed if $N_p-1\ge ed$, the index exponent is $e(M_p(N_p-d)-1)$, and division b
 This is a determinant statement. It supplies neither a least quotient slope bound nor an obstruction to a genuinely different, restricted higher-layer category. It tells such a category precisely which uncontrolled indices must be removed or compensated.
 
 ## WD1. A coherent additive defect at all Witt levels
+
+The ghost components, Frobenius and multiplicative representatives used here are ordinary Witt-vector machinery, due to Ernst Witt; see Hazewinkel, *Witt vectors. Part 1* ([standard tools](../references.md#standard-algebraic-and-analytic-tools)). The carry valuations and size calculations below concern this particular defect and normalization.
 
 A natural way to keep exact multiplication and allow coherent addition defects is the ordinary $p$-typical Witt ring $W_p(\mathbb Z)$. Use its standard ghost map and multiplicative Teichmüller lift $[n]=(n,0,\ldots)$. This is an established construction, distinct from the $q$-Witt and relative Habiro theories. Define
 

@@ -2,6 +2,8 @@
 
 **Status:** GP is open. The function-field model, algebraic obstruction and local Frobenius calculations are proved independently of it. The Vojta deduction is conditional. Track F0.5c.
 
+**Attribution.** The stable cotangent/height setting belongs to Arakelov geometry and the moduli theory of Deligne–Mumford and Knudsen; see Knudsen and Kock on the universal curve and psi classes ([global comparison references](../references.md#global-comparison-target)). The reduced counting, discriminant and height terms are those of Vojta's Diophantine–Nevanlinna framework and Masser–Oesterlé abc. Bost's slope method and the capacity approach of Bost–Chambert-Loir are major precedents for the proposed comparison; no existing result cited here establishes GP.
+
 ## GP. The precise target
 
 Let $(C,P,Q)$ be a smooth projective geometrically connected curve of genus $g$ over a number field $K$, with distinguished rational point $P$ and disjoint reduced divisor $Q$ of degree $n$; assume $`2g+n>2`$. Let $B$ be the primes without smooth proper reduction in which the full marking has finite étale closure, and put
@@ -53,6 +55,8 @@ Write $`R=d_K+N_Q^{(1)}(P)\ge0`$. GP gives $`h_{K_X+Q}(P)\le(1+\epsilon)R+O(1)`$
 For a fixed curve of genus at least two and empty $Q$, computable GP and computable height comparison constants would give effective bounded-degree point-height estimates when the root discriminant is bounded. None of those global constants is supplied by the preceding local work.
 
 ## GP2. The function-field analogue explains the missing degree estimate
+
+This is the classical logarithmic Riemann–Hurwitz argument behind function-field abc and the Mason–Stothers inequality; compare Mason, *Diophantine equations over function fields*, Ch. I, and Silverman, *The S-unit equation over function fields* (1984), who gives a geometric proof using Riemann–Hurwitz. See [references](../references.md#arakelov-slopes-and-diophantine-geometry). The suggested arithmetic target line, in contrast, is an open construction.
 
 Let $Y$ be a smooth projective connected curve over an algebraically closed characteristic-zero field, and let $\lambda:Y\to\mathbb P^1$ be nonconstant. Set $`D_0=\{0,1,\infty\}`$ and $`T=(\lambda^{-1}D_0)_{\mathrm{red}}`$. There is a nonzero map
 

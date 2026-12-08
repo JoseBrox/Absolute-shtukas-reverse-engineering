@@ -2,6 +2,8 @@
 
 **Status:** proved here from established algebraic and analytic geometry and Chapters 6–10. This completes the qualitative two-sided metric comparison for the positive-genus pole-band definition, and the geometric embedded-disc version in genus zero, on the stable marked moduli stack. It does not give the sharp conductor bound or a uniform computable comparison constant. Tracks F0.5a–b, input to F0.5c–d.
 
+**Sources.** The algebraic stable pointed-curve setting is Deligne–Mumford–Knudsen; the analytic skeleton and residue-ball description uses Berkovich and Baker–Payne–Rabinoff. Wolpert's canonical cusp norm, Freixas i Montplet's arithmetic geometry of pointed stable curves, and Finski's hyperbolic metric continuity supply the established Archimedean setting. The exact local radius comparisons and their normalization are the arguments below; see [intrinsic stable disc metrics](../references.md#intrinsic-stable-disc-metrics) for the precise propositions and references. No cited metric theorem supplies GP.
+
 ## S1. From pointed Laurent subalgebras to smooth proper curves
 
 We use the classical interpretation of the statement release's IsPointedCurve. Let $K$ be a characteristic-zero field and $A\subset K((t))$ a smooth finitely generated $K$-subalgebra, with every nonzero element of order at most zero and exactly $g$ missing nonnegative pole orders. Let $`V_n=\{f\in A:\mathop{\mathrm{ord}}(f)\ge-n\}`$, including zero.

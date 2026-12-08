@@ -2,6 +2,8 @@
 
 **Status:** unconditional classification of the entire mixed first-layer Taylor array of integral additive lifts. This is stronger than the separate axis analysis in Chapter 20. The sharp global slope estimate remains open. Track F0.5c.
 
+**Attribution.** The starting arithmetic Leibniz/Wronskian mechanism is Pasten's, and the integral cyclotomic coefficient-gluing problem has the precedents of Habiro and Garoufalidis–Scholze–Wheeler–Zagier (§5.1–5.2, Propositions 5.1–5.4). See [arithmetic derivatives](../references.md#arithmetic-logarithmic-derivatives) and [cyclotomic gluing](../references.md#cyclotomic-and-q-calculus-precedents). MJ1–MJ4 classify the full mixed lattice of the particular prime-separated additive lifts of Chapter 20. The general relationship to the existing Taylor-coordinate congruence matrices, and priority of this particular classification, remain to be audited.
+
 ## MJ1. Truncation and the actual additive lifts
 
 Let $a+b=c$ be a positive primitive triple, including $(1,1,2)$. Put $`S=\{p:p\mid abc\}`$, $`R=\prod_{p\in S}p`$. Use precisely the prime-separated integral polynomials $`P_n`$ of CJ3, with $`P_n(0)=n`$, and write

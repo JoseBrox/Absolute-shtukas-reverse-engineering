@@ -2,6 +2,8 @@
 
 **Status:** standard deductions given the intended hypotheses; not a new proof of any L-function conjecture. Track D5.
 
+**Source.** These deductions use classical Artin formalism (induction of characters and multiplicativity of local L-factors), including at ramified primes, as cited in [ramified descent and global spectral benchmark](../references.md#ramified-descent-and-global-spectral-benchmark). The assumed assertions are identified separately in the [statement release](../references.md#motivation-and-statement-release).
+
 ## Artin holomorphy and Dedekind quotients
 
 Assume Artin holomorphy for every nontrivial irreducible finite-image representation over a number field $K$. For any finite extension $L/K$, choose a finite Galois closure $M/K$ with group $G$ and subgroup $H$ fixing $L$.

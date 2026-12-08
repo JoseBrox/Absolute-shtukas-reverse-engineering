@@ -2,6 +2,8 @@
 
 **Status:** extension of localized comparisons and classification for finite étale algebras over the literal formal Habiro ring with regular excellent arithmetic base. A precise comparison to the twisted relative theory shows why this cannot be identified with the entire absolute category. Track F0.7. No arithmetic height or analytic conjecture is used.
 
+**Attribution.** Habiro's completion and the Frobenius-twisted relative constructions of Garoufalidis–Scholze–Wheeler–Zagier and Wagner are the established coefficient background ([references](../references.md#background)). LH1–LH3 use standard regularity, normality and finite étale extension results on the specified literal completed rings; the precise Stacks Project citations are in [pluriform mass and localized descent](../references.md#pluriform-mass-and-localized-descent). The comparison in LH4 is an application of Wagner's existing relative theory, not a new general Habiro-descent theorem.
+
 ## LH1. The finite stages are regular
 
 Let $B$ be the ring of integers of a number field localized at finitely many primes (a localization of $\mathbb Z$ is allowed), and set $R=B[q,q^{-1}]$. It is a regular excellent noetherian ring. For $m\ge1$ write
@@ -36,6 +38,8 @@ By Chapter 27, the normalized category of these *localized* finite étale object
 The extension theorem is about **isomorphisms of finite étale schemes/algebras**. It is false for arbitrary vector-bundle modifications: the Tate object of C1 with multiplication by $[p]_q$ has an actual noninvertible factor at a primitive $p$-th root, so its modification cannot extend to a global vector-bundle isomorphism. The finite étale subcategory is not the whole absolute-shtuka category.
 
 ## LH4. Comparison with Frobenius-twisted relative Habiro constructions
+
+The exact relative gluing and specialization results used in this comparison are Wagner's; see the theorem and corollary citations in [pluriform mass and localized descent](../references.md#pluriform-mass-and-localized-descent).
 
 There is a decisive difference between this category and the relative Habiro rings of number fields in the literature. We checked F. Wagner, *q-Hodge complexes over the Habiro ring*, §2.2, Remark 2.8, Theorem 2.9 and Corollary 2.13 (the October 2025 PDF, pp.16,19). The relative object is formed by gluing cyclotomic completions using the completed Frobenius on the coefficient algebra. Remark 2.8 explicitly distinguishes this gluing from the identity gluing of the naive scalar extension. At a finite stage $m$, Theorem 2.9 identifies its reduction modulo $q^m-1$ with the relative $q$-Witt algebra, and Corollary 2.13 identifies the number-field construction with Garoufalidis–Scholze–Wheeler–Zagier.
 

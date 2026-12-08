@@ -6,6 +6,8 @@ We seek a geometric structure that can compare arithmetic quantities across fini
 
 The intended targets include sharp logarithmic height inequalities, effective Subspace-type approximation, uniform arithmetic boundedness and a separate analytic theory. The fact that all were announced together does not prove a common route. The published statements may be used as assumptions only in the consequences directory.
 
+**Intellectual provenance.** The coefficient programme builds on Drinfeld's shtukas, Habiro's completion, Kottwitz's number-field generic-shtuka analogue, Scholze's canonical q-deformations and 2025 Habiro Cohomology course, the Garoufalidis–Scholze–Wheeler–Zagier twisted arithmetic Habiro ring, Wagner's relative q-Hodge theory, and Bhatt–Morrow–Scholze / Bhatt–Scholze integral and prismatic comparisons. Borger's Lambda-ring geometry is a related precedent. See [shtukas and arithmetic Frobenius](../references.md#shtukas-and-arithmetic-frobenius) and [Background](../references.md#background). The metrized degree formalism is Arakelov–Faltings–Gillet–Soulé theory; the proposed degree inequality belongs to the Vojta/abc tradition ([references](../references.md#arakelov-slopes-and-diophantine-geometry)). Our analytic goals continue the distinct Weil–Grothendieck–Deligne, Deninger and Connes/Consani programmes ([references](../references.md#cohomological-and-spectral-programmes)). These are intellectual antecedents and standard tools, not identifications of the still-unconstructed absolute theory.
+
 ## Desired architecture (not axioms of a completed theory)
 
 A candidate should specify:
@@ -22,7 +24,7 @@ Items 1–2 admit elementary test models in Chapters 1–2. The noncircular cont
 
 The most concrete local fingerprints are in SharpMordellConjecture: a pointed curve is encoded by a subalgebra of a Laurent-series field with prescribed pole orders; local discs have embeddings preserving orders and scaling leading coefficients by powers of a local parameter. Normalized functions at pole orders between $2g$ and $4g$ are required to have bounded coefficients. Marked discs also control evaluation at marked points. Global heights add logarithms of the leading-coefficient scales with local weights. This suggests an intrinsic norm on cotangent data, not merely a free scalar metric.
 
-The BMY and height statements employ determinants and local/Archimedean differential-form data. Effective Subspace uses local frames of linear forms and bounded-height exceptional relations. These are concrete specifications for a comparison theory; they do not supply a proof of it. The public announcement also mentions a Stepanov-style approach to ERH, motivating divided-jet algebra, but does not identify it with the absolute-shtuka candidate.
+The BMY and height statements employ determinants and local/Archimedean differential-form data. Effective Subspace uses local frames of linear forms and bounded-height exceptional relations. These are concrete specifications for a comparison theory; they do not supply a proof of it. The [public announcement](../references.md#motivation-and-statement-release) also mentions a [Stepanov-style](../references.md#cohomological-and-spectral-programmes) approach to ERH, motivating divided-jet algebra, but does not identify it with the absolute-shtuka candidate.
 
 ## Conventions
 

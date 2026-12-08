@@ -4,6 +4,8 @@
 
 Let $\rho$ be a nonzero finite-image representation of the absolute Galois group of $\mathbb Q$, of dimension $`d=d_++d_->0`$. Use the completed Artin function, the corrected signed divisor, and the quadratic form $`Q_\rho`$ defined in RS3–4. In particular $`b=b_\rho=\dim V^G`$ accounts for the two expected completion poles per trivial summand. All analytic inputs are the classical meromorphic Artin functional equation and signed explicit formula established there from Brauer–Hecke theory, not Artin holomorphy or GRH.
 
+**Sources and scope.** The form comes from Weil's explicit-formula criterion and the classical Artin theory in RS3–4. The Fourier/digamma estimates and closed-form operator construction use standard analytic machinery (Plancherel, Hilbert–Schmidt compactness, Kato's representation theorem; DLMF §5.7(ii)); see [bounded-support spectral forms](../references.md#bounded-support-spectral-forms). Connes–Consani's spectral approaches are important precedents; see [cohomological and spectral programmes](../references.md#cohomological-and-spectral-programmes). The specific signed multiplier and finite negative-index bound are the deductions below, not an assertion of a new spectral positivity principle.
+
 ## SP1. A quantitative Fourier multiplier bound
 
 Write

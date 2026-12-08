@@ -2,6 +2,8 @@
 
 **Status:** an explicit terminating algorithm on supplied finite algebraic atlas and metric data. The construction of all such data from genus and marking count and a certified comparison to the Wolpert norm have not yet been implemented or fully audited. No bound of the size in the Lean release is asserted. Track F0.5d.
 
+**Sources.** The effective chart approach uses standard algorithms for polynomial ideals, finite module presentations, normalizations and quantifier elimination over real closed fields (Tarski–Seidenberg), in addition to the classical stable moduli construction; see [effective charts](../references.md#controlled-reduction-and-effective-charts). The algorithm assumes the finite algebraic data specified below; it does not construct an effective global inequality or a new general decision procedure.
+
 ## EFF1. The normalized blowup construction is algebraic
 
 For a specified affine chart of a generically smooth stable marked family as in U1, the necessary algebraic data are:

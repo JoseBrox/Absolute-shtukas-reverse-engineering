@@ -2,6 +2,8 @@
 
 **Status:** the general finite-window lower and trial-upper certification routines of Chapter 28 are implemented in standard-library Python and executed on three test representations. A structural conditional theorem establishes strict positivity of every bounded window if unrestricted signed positivity holds. Neither unrestricted positivity nor a geometric trace has been proved. Track F0.8.
 
+**Sources and scope.** The signed form and the bounded-support operator build on RS3–4 and Chapter 22, and the certified finite-window approximation on Chapter 28. Compact-window Weil-form studies have precedents in Connes–Consani and Chuk; see [window certificates](../references.md#formal-coefficient-covers-and-window-certificates) and [bounded-support spectral forms](../references.md#bounded-support-spectral-forms). The routines implement the particular Artin certificates specified here. The strictness assertion is conditional on unrestricted positivity and is not a proof of it.
+
 ## SC1. The implemented lower certificate
 
 Use the full signed Artin symbol $S$ and expected-pole rank-two form $P$ of WC1. The user supplies the conductor, the dimensions $d_+,d_-,b$, and certified rational enclosures for the real and imaginary parts of the local traces $\operatorname{tr}(F_p^j)$, including ramified inertia invariants. All primes with $p^j<e^L$ must be provided; the script enumerates a rigorous upper cutoff and refuses to certify if a required trace is missing or a cutoff unresolved. It does not independently compute the Galois representation.

@@ -2,6 +2,8 @@
 
 **Status:** one-sided metric comparison, proved here using integral stabilization and a proper modification of the base. This does not bound the intrinsic cotangent height by a conductor or prove the reverse metric comparison. Track F0.5a–d.
 
+**Sources.** The family argument uses ordinary cohomology and base change, determinantal ideals, normalized blowups and the height-one criterion for regularity on a normal scheme (Hartshorne, Ch. III §12, and the Stacks Project; [references](../references.md#disc-and-comparison-geometry)). The stable-family setting is that of Deligne–Mumford and Knudsen ([references](../references.md#controlled-reduction-and-effective-charts)). U1–U2 apply this machinery to the normalized pole-band comparison, not to an already known conductor inequality.
+
 ## U1. A family theorem
 
 Let $S$ be an integral scheme of finite type over a field of characteristic zero. Let $\pi:\mathcal C\to S$ be a proper flat family of curves of arithmetic genus $g\ge1$, with geometrically connected reduced fibers, smooth generic fiber, and sections $`P,Q_1,\ldots,Q_n`$ in the relative smooth locus, pairwise disjoint. A generically smooth stable marked family is a particular case. We will work locally on $S$; no global triviality of a bundle on $S$ is required.

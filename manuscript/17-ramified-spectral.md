@@ -2,6 +2,8 @@
 
 **Status:** classical finite Galois local systems through ramification, signed explicit formula and a restricted-support positivity estimate are established below. The analytic input is the classical Brauer–Hecke meromorphy and functional equation, not Artin holomorphy or GRH. The signed positivity criterion is proved directly. This is not an absolute cohomological realization and does not prove unrestricted positivity. Tracks F0.7–8.
 
+**Attribution and inputs.** The local Euler factors, completed functional equations and meromorphic continuation used below are the classical Artin–Brauer–Hecke theory (see Neukirch, Brauer and the references to induction and completion in [ramified spectral background](../references.md#ramified-descent-and-global-spectral-benchmark)). The signed explicit formula and positivity criterion belong to Weil's tradition; Connes–Consani's treatment is a relevant comparison. The particular signed Artin form, local-system test and explicit support-dependent estimates below are derived in the stated conventions. See [cohomological and spectral programmes](../references.md#cohomological-and-spectral-programmes) for Deninger and Connes's broader precedents; no new absolute trace is asserted.
+
 ## RS1. Ramified descent of the separate Galois local system
 
 Let $L/K$ be a finite Galois extension of number fields, $G=\mathop{\mathrm{Gal}}(L/K)$, and $\rho:G\to\mathop{\mathrm{GL}}(V)$ a finite-dimensional complex representation. Let $`j:\mathop{\mathrm{Spec}}K\to\mathop{\mathrm{Spec}}\mathcal O_K`$ and let $\mathcal V$ be the finite-monodromy local system on the generic point associated to $\rho$.
@@ -60,7 +62,7 @@ We work over $\mathbb Q$; induction handles the classical functions over general
 G_\rho(s)=\frac{\gamma'_\rho(s)}{\gamma_\rho(s)}.
 ```
 
-We use the classical theorem of Brauer, by induction of one-dimensional characters and the completed Hecke functional equation: $`\Lambda_\rho`$ is meromorphic, is a quotient of entire functions of order at most one (remove possible poles of the completed Hecke factors first), and satisfies
+We use the classical theorem of Brauer, by induction of one-dimensional characters and the completed Hecke functional equation ([Brauer 1947 and the analytic references](../references.md#ramified-descent-and-global-spectral-benchmark)): $`\Lambda_\rho`$ is meromorphic, is a quotient of entire functions of order at most one (remove possible poles of the completed Hecke factors first), and satisfies
 
 ```math
 \Lambda_\rho(s)=W_\rho\Lambda_{\rho^\vee}(1-s),\qquad |W_\rho|=1.

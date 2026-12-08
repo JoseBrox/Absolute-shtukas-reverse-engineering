@@ -2,6 +2,8 @@
 
 **Status:** explicit local constructions and a global coefficient-dependent bound, proved without an announced inequality. These calibrate the Laurent-series disc requirements in the sharp Mordell target. They do not prove a conductor-dependent height bound. Track F0.5a.
 
+**Sources.** The formal Weierstrass coordinates and Laurent expansions at the identity are classical; see J. H. Silverman, *The Arithmetic of Elliptic Curves*, Ch. IV §1 and Ch. VII ([reference](../references.md#standard-algebraic-and-analytic-tools)). The pole-band normalization comes from Alpöge's [SharpMordell statement](../references.md#motivation-and-statement-release). The explicit disc radii and pluriform calibration here are elementary estimates in that normalization, not new elliptic uniformization theory.
+
 ## E1. Normalized formal discs on a Weierstrass curve
 
 Let $K$ be a number field and let $E/K$ be a nonsingular Weierstrass curve

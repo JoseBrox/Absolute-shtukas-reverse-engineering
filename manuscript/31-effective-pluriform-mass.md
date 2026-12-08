@@ -2,6 +2,8 @@
 
 **Status:** general local-to-family theorem, with a computable comparison constant on supplied finite algebraic atlas/chart data. No effective evaluation of the Wolpert metric is needed. The universal presentations have not been produced or executed, so no numerical genus-uniform constant for all pointed curves is claimed. Track F0.5d. Uses Chapters 6, 10, 13 and 15 and standard relative Riemann–Roch.
 
+**Sources.** The stable-curve setting and arithmetic metric background are Deligne–Mumford–Knudsen, Wolpert and Freixas i Montplet ([stable disc metrics](../references.md#intrinsic-stable-disc-metrics)). The nodal chart, dualizing generator, Fitting ideal and base-change arguments use standard algebraic geometry; see Stacks Project Tag 0CBY and the references in [pluriform mass and localized descent](../references.md#pluriform-mass-and-localized-descent). The effective mass estimates below are particular local and family calculations, not a new arithmetic Riemann–Roch theorem.
+
 ## PM1. An integrable logarithmic cubic with prescribed first jet at the mark
 
 Let $\pi:\mathcal C\to S$ be a characteristic-zero algebraic family of stable curves, with distinguished mark $P$ and omitted marks $Q_1,\ldots,Q_n$. All sections are smooth and disjoint. Let

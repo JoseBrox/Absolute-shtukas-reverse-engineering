@@ -12,7 +12,7 @@ Read [README.md](README.md), [MASTER_PLAN.md](MASTER_PLAN.md), [WORKFLOW.md](WOR
 
 ## Mathematical standard
 
-Use the status vocabulary in manuscript/STATUS.md. Do not prove a conjecture by inserting it as an axiom under a new name. In particular P0 must not assume any announced target inequality. A conditional consequence must name its assumption at the point of use. Audit normalizations, base change, exceptional sets and effectivity. Distinguish a known lemma from a priority claim. If using computation, prefer exact/certified checks and independently reproducible code.
+Use the status vocabulary in manuscript/STATUS.md. Do not prove a conjecture by inserting it as an axiom under a new name. In particular P0 must not assume any announced target inequality. A conditional consequence must name its assumption at the point of use. Audit normalizations, base change, exceptional sets and effectivity. Distinguish a known lemma from a priority claim. Cite the original sources or precise standard references at the point of use; distinguish direct inputs, adaptations, independent rederivations and conceptual precedents. Update [references.md](references.md) when adding a substantial new mathematical ingredient. The [README attribution](README.md#intellectual-origins-and-attribution) records the project's main intellectual debts. If using computation, prefer exact/certified checks and independently reproducible code.
 
 ## Publication and review
 

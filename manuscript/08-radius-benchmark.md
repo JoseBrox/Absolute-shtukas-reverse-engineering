@@ -4,6 +4,8 @@
 
 This chapter uses actual embedded analytic discs, not the genus-zero specialization of the pole-band condition IsDisc (whose interval would consist only of zero). The statement release treats the genus-zero case separately. The benchmark supplies a necessary test for any proposed geometric comparison.
 
+**Sources.** The exact finite radius uses the Tate-algebra unit criterion; the Archimedean comparison uses Koebe's classical one-quarter theorem (see Duren and the [disc geometry references](../references.md#disc-and-comparison-geometry)). The resulting height-versus-truncated-support test is a geometric reformulation of the Masser–Oesterlé abc benchmark, not an independent proof of it; see [Vojta and the height background](../references.md#arakelov-slopes-and-diophantine-geometry).
+
 ## R1. Four marked points and an optimal radius
 
 Fix $`\lambda\in\mathbb Q\setminus\{0,1\}`$. On $\mathbb P^1$ distinguish $P=0$ and omit the three marks $1,\lambda,\infty$. At each place $v$, consider analytic embeddings of the open unit disc, centered at $0$, into $\mathbb P^1$ minus those three marks. Use the affine coordinate $t$ on the complement of infinity and let $`R_v`$ be the supremum of the absolute derivative at zero, measured in that coordinate. At finite places one can take embeddings over finite valued extensions, or over the completed algebraic closure, with the absolute value extending the standard one of $`\mathbb Q_v`$.

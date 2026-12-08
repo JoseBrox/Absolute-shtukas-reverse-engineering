@@ -19,6 +19,8 @@ with the convention $d=s$ when there are no omitted marks.
 
 The lower bound can be realized by a disc with coefficients in the number field of the pointed curve and its invariant differential, at each complex embedding of an algebraic marked curve (or over a field splitting the marks). The comparison constant $2\pi+\log512$ is independent of the complex structure, all marks, and their number. It is not claimed optimal.
 
+**Sources.** The cusp norm and embedded-disc comparison are based on Wolpert's canonical cusp coordinate and Koebe's theorem ([stable disc metrics](../references.md#intrinsic-stable-disc-metrics)). The classical Weierstrass uniformization and cosecant-series identities are recorded in [the elliptic uniformization references](../references.md#explicit-elliptic-uniformization), including DLMF §23.8(ii). The uniform estimates below specialize this standard analytic machinery to the marked pole-band norm.
+
 ## ELL1. Local Laurent estimates with no degeneration constants
 
 By the scaling law for elliptic functions, first normalize the shortest period to length one. For any lattice with this normalization the open discs of radius $1/2$ around its points are disjoint. The points with $`j\le|\omega|<j+1`$ for integral $j\ge1$ have their discs contained in the annulus with radii $j-1/2,j+3/2$. Comparing areas bounds their number by $16j+8\le24j$. Therefore, for every integer $m\ge4$,

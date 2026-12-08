@@ -2,6 +2,8 @@
 
 **Status:** unconditional deduction from an established theorem. It supplies a weak quantitative benchmark for F0.5c–d, not a new S-unit estimate, not the desired sharp conductor inequality, and not a consequence of the proposed absolute-shtuka geometry.
 
+**Attribution.** The effective height input is R. von Känel, *Integral points on moduli schemes of elliptic curves*, Corollary 7.2; his §7.2.3 also cites the stronger asymptotic Stewart–Yu bound. See [effective benchmarks](../references.md#effective-and-spectral-benchmarks). This chapter adapts that existing S-unit estimate to the radius benchmark; it is not an improved S-unit theorem.
+
 ## W1. Several marks
 
 On $`\mathbb P^1_{\mathbb Q}`$ distinguish a rational point $P$ and $n\ge3$ distinct rational marks away from it. Normalize coordinates so $P=0$, one mark is infinity, a second is one, and the remaining marks are $`\lambda_1,\ldots,\lambda_{n-2}\in\mathbb Q\setminus\{0,1\}`$. Define $`R_v`$ as in R1, using actual embedded analytic discs avoiding all marks. Write

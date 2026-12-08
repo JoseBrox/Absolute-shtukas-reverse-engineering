@@ -2,6 +2,8 @@
 
 **Status:** exact unconditional adelic lattice identities for relaxed logarithmic evaluations, including nonprincipal common factors, all number fields and higher-rank relations. The lower slope theorem is still open. Track F0.5c and F0.6. These objects relax the Leibniz restrictions of Chapter 18; they are not a construction of a universal arithmetic derivation on a number field.
 
+**Attribution.** This is an ideal-theoretic extension of the test lattice in Chapter 18, whose relation-specific derivative background is due to Pasten. The determinant/degree/Plücker and quotient-metric formalism belongs to standard Arakelov theory; see [Arakelov slopes](../references.md#arakelov-slopes-and-diophantine-geometry). The different formulas are classical (Serre, *Local Fields*, Ch. III §6). For the established conditional fixed-curve abc-to-Vojta route, see Belyi and Van Frankenhuysen ([references](../references.md#formal-coefficient-covers-and-window-certificates)); the relaxed lattice constructed here is not a new unconditional proof of either conjecture.
+
 ## NF1. An intrinsic ideal-theoretic quotient
 
 Let $K$ be a number field of degree $d$ and $a,b,c\in K^\times$ with $a+b=c$. No integrality or principality assumption is imposed on the common fractional ideal

@@ -4,6 +4,8 @@
 
 We extend the bounded-support operator of Chapter 22. Finite reductions of Weil positivity on compact windows have also been studied in the literature (Connes–Consani; the August 2026 preprint of Chuk). We give a self-contained clipped-symbol construction for the general signed finite-image Artin form, including complex traces and the indefinite expected-pole correction. No novelty claim for finite-window reductions as such is made.
 
+**Sources and attribution.** The finite-window approach to Weil positivity has substantial precedents in Connes–Consani and the 2026 preprint of Chuk, cited in [formal coefficient covers and window certificates](../references.md#formal-coefficient-covers-and-window-certificates). The form and spectral operator used here build on RS3–4 and SP1–SP4, with classical Fourier/digamma estimates and Kato's representation theorem ([spectral references](../references.md#bounded-support-spectral-forms)). WC1–WC4 give certificates for the specified signed finite-image Artin form. No claim is made to originate compact-window spectral reductions or prove unrestricted Weil positivity.
+
 ## WC1. The exact window symbol
 
 Fix a nonzero finite-image representation $\rho$ of $G_\mathbb Q$ of degree $d$ and conductor $N_\rho$, with $b=\dim V^G$. Let $J=(-L/2,L/2)$ and extend functions by zero to the real line. Use the Fourier convention $\widehat f(y)=\int f(t)e^{iyt}dt$, so that

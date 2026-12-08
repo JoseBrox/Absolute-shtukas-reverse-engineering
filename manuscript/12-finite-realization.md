@@ -2,6 +2,8 @@
 
 **Status:** finite descent and local Euler-factor identities. This is a test extension of C1, not a reconstruction of global absolute cohomology. Tracks F0.7–8.
 
+**Sources.** The torsor and descent mechanisms belong to classical finite étale Galois descent (Grothendieck's SGA 1; [references](../references.md#hyperelliptic-radius-and-finite-étale-classification)). The Euler factors are Artin's, with the inertia-invariant and Frobenius conventions in Neukirch ([references](../references.md#ramified-descent-and-global-spectral-benchmark)). Kottwitz and Fargues–Scholze are related geometric realization precedents, not a theorem identifying this elementary separate coefficient/local-system test with absolute shtukas.
+
 ## AFG1. Separate coefficient geometry and Galois local systems
 
 Let $L/\mathbb Q$ be a finite Galois extension with group $G$. Choose a positive integer $D$ divisible by all ramified primes, and set $`A=\mathbb Z[1/D]`$, $`B=\mathcal O_L[1/D]`$. Then $\mathop{\mathrm{Spec}}B\to\mathop{\mathrm{Spec}}A$ is a finite étale $G$-torsor. The standard torsor identity is $`B\otimes_A B\simeq\prod_{g\in G}B`$.

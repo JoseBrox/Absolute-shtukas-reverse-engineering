@@ -10,6 +10,8 @@ where transition maps go from $(n,l)$ to $(m,k)$ if $m\mid n$ and $l\ge k$. For 
 
 The cofinality with the product-ideal definition follows directly. Each finite product $\prod_{j=1}^N(1-q^j)$ divides $(1-q^m)^N$ if $m$ is a common multiple of $1,\ldots,N$. Conversely $(1-q^m)^k$ divides $\prod_{j=1}^{km}(1-q^j)$ by selecting the factors with indices $m,2m,\ldots,km$. There is an augmentation $i^*:H_B\to B$ at $q=1$, and the constant inclusion $B\to H_B$ splits it. The substitution $q\mapsto q^n$ defines a continuous endomorphism $\psi_n$ of $H_B$: the substituted polynomial $q^{mn}-1$ is divisible by $q^m-1$.
 
+**Attribution.** The formal coefficient ring is an instance of Habiro's cyclotomic completion. The broader arithmetic Habiro programme is due to Habiro, Scholze and his collaborators Garoufalidis, Wheeler and Zagier; Wagner develops the relative Frobenius-twisted theory. See [background](../references.md#background) and [formal coefficient covers](../references.md#formal-coefficient-covers-and-window-certificates). The full-power, identity-normalized category below is a particular test category. Its finite étale lifting uses the classical invariance under nilpotent thickening (Stacks Project, Tag 04DY); the classification here does not identify it with the general relative Habiro category.
+
 ## HE1. Full power comparison
 
 An object is a finite étale scheme $Y$ over $\operatorname{Spec}H_B$ together with **global** isomorphisms

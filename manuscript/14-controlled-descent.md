@@ -2,6 +2,8 @@
 
 **Status:** explicit descent bounds and a conditional reduction of the global problem to semistable marked curves. The descent and genus-zero metric comparisons are unconditional; the final sharp height inequality is not. Tracks F0.5a–d. Uses Chapters 2 and 13.
 
+**Sources.** Controlled stable reduction uses the Deligne–Mumford Jacobian criterion (Theorem 2.4), Grothendieck's potential semistability and inertial criterion (SGA 7 I, Exposé IX, Proposition 3.5 and Théorème 3.6), and Serre's different bound (*Local Fields*, Ch. III §6). See [controlled reduction](../references.md#controlled-reduction-and-effective-charts). The field-degree and additive conductor-budget calculation below specializes these classical inputs to the marked-disc comparison.
+
 ## DSR1. A bounded-degree splitting and stable-reduction field
 
 Let $C/K$ be a smooth projective geometrically connected curve of genus $g$, with a rational distinguished point $P$ and a reduced divisor of degree $n$ away from $P$. Assume $`2g-2+n+1>0`$. Let $B$ be the set of finite primes at which the pointed curve with its entire divisor does not admit smooth proper separated finite étale marked reduction. In particular the distinguished section is disjoint from the other marks in the good model.

@@ -2,6 +2,8 @@
 
 **Status:** proved elementary calibration and divisor identities. No global positivity theorem is asserted.
 
+The reduced boundary/differential viewpoint is that of Fontaine–Illusie–Kato logarithmic geometry and the truncated counting functions of Vojta. The calibration and scalar lattice enlargement below are elementary test constructions, not new definitions of logarithmic geometry. See [logarithmic and height background](../references.md#arakelov-slopes-and-diophantine-geometry).
+
 ## L1. Marked projective line
 
 For coprime positive $a,b$ with $a+b=c$, put $x=a/c$. At a finite prime define
@@ -23,6 +25,8 @@ The first height is $h(x)=\log c$ in this positive range. The reduced count reco
 
 ## L2. A one-layer modification
 
+The use of Frobenius defects is related to Buium's Fermat-quotient calculus and the delta-ring formalism of prismatic cohomology (see [arithmetic derivatives](../references.md#arithmetic-logarithmic-derivatives) and [Bhatt–Scholze, §2](../references.md#shtukas-and-arithmetic-frobenius)). The sign, local denominator and hypotheses in L2 specify only this lattice calculation; no canonical delta-structure on an arbitrary ramified ring is inferred.
+
 Let $V$ be a DVR of mixed characteristic with uniformizer $\pi$, fraction field of characteristic zero, and residue field of cardinality $Q$. For $0\ne t\in\pi V$ define
 
 ```math
@@ -36,6 +40,8 @@ Let $V$ be a DVR of mixed characteristic with uniformizer $\pi$, fraction field 
 This is coordinate independence **at the lattice level** only. The chosen expression is a Frobenius defect on elements, not a claimed canonical semilinear comparison map on arbitrary geometric jets. A change of local coordinates need not preserve such a map. Nor is $\pi^{-1}$ compatible with unrestricted ramified pullback by itself.
 
 ## L3. Logarithmic different in towers
+
+The different tower formula and the tame equality are classical local-field results; see Serre, *Local Fields*, Ch. III §6 ([references](../references.md#background)). L3 packages them with the reduced inverse-image divisor.
 
 Let $L/K$ be an extension of number fields, and let $B$ be a reduced effective divisor supported on finite primes of $K$. Write $`B_L`$ for its reduced inverse image. Let $`\mathfrak D_{L/K}`$ denote the divisor of the different, with coefficient $`\delta_{w/v}`$ at a prime $w$ above $v$. Define
 

@@ -2,6 +2,8 @@
 
 **Status:** unconditional all-place comparison of the stable cotangent height at a Weierstrass point with half the branch-line difference height, and a conditional moving-moduli GP transfer. This is not a deduction from rational abc alone. Tracks F0.5c/F0.6 and geometric calibration. Independent review pending. Continues Chapter 25.
 
+**Sources.** The hyperelliptic quotient and tame local involution calculations use classical algebraic geometry; the stable-model and radius input comes from Deligne–Mumford–Knudsen, the Berkovich/analytic disc setting, and the Wolpert cusp metric as in Chapters 13–14 and 25. See [intrinsic stable disc metrics](../references.md#intrinsic-stable-disc-metrics), [controlled reduction](../references.md#controlled-reduction-and-effective-charts) and [standard algebraic and analytic tools](../references.md#standard-algebraic-and-analytic-tools). The height comparison and the conditional moving-moduli transfer are for the specific marked hyperelliptic setting described below; no general GP theorem is imported.
+
 ## BT1. Setup and the finite radius comparison
 
 Let $C$ be a smooth hyperelliptic curve of genus $g\ge2$ over a number field $K$, with rational distinguished Weierstrass point $P$ and reduced marking divisor $Q$ away from $P$. The double cover is defined over $K$: the hyperelliptic involution is unique, and its genus-zero quotient has the rational point given by $P$, so is a projective line. Split the marks and branch values in a finite extension for the height computations. Use the model and local parameter of HM1,

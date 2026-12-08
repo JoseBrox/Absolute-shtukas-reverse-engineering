@@ -2,6 +2,8 @@
 
 **Status:** mathematical implications of explicitly assumed intended statements, not independent proofs of those statements. Tracks D1 and D2. Source filenames refer to the public statement release in [references](../references.md).
 
+The height, discriminant and counting-function framework belongs to Vojta's Diophantine–Nevanlinna theory; see [Arakelov slopes and Diophantine geometry](../references.md#arakelov-slopes-and-diophantine-geometry). D1 and D2 are deductions from the indicated assumed statements, not new proofs of abc or of the effective Subspace Theorem.
+
 ## D1. From bounded-degree Vojta to rational abc
 
 Assume the usual bounded-degree Vojta inequality for smooth projective curves, with coefficient one on the normalized logarithmic discriminant, arbitrary positive height error, and a proper closed exceptional set. This is the intended fixed-degree part of VojtaConjecture.

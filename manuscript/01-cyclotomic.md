@@ -2,6 +2,8 @@
 
 **Status:** elementary constructions and proofs. They are test models, not a definition of the full sought-for theory. See [references](../references.md#background).
 
+**Attribution and scope.** The shtuka modification idea originates with Drinfeld; Kottwitz, Fargues–Fontaine and Scholze give important arithmetic and mixed-characteristic precedents. The coefficient direction is the classical Habiro completion, Scholze's canonical q-deformations and Habiro cohomology programme, the Frobenius-twisted ring of Garoufalidis–Scholze–Wheeler–Zagier and Wagner's relative constructions ([shtukas and Frobenius](../references.md#shtukas-and-arithmetic-frobenius), [Habiro references](../references.md#background)). The following C1 is a particular elementary test category; it is not asserted equivalent to any of those theories. Borger's commuting Frobenius lifts are relevant precedent for the base power maps, not a descent result used in the proof.
+
 ## C1. A modification category
 
 Let $`R=\mathbb Z[q,q^{-1}]`$, $`[n]_q=(q^n-1)/(q-1)`$ for $n\ge1$, and $`\psi_n(q)=q^n`$. Define a cyclotomic modification object to be a finite projective $R$-module $M$ with isomorphisms
@@ -19,6 +21,8 @@ for all $n\ge1$, such that $`\Phi_1`$ is the identity and $`\Phi_{mn}=\Phi_m\cir
 The usual Habiro ring is the inverse limit of $`\mathbb Z[q]/(\prod_{i=1}^{N}(1-q^i))`$; $q$ is a unit in the completion since $q$ is already invertible modulo each such product. No Archimedean metric is specified by C1.
 
 ## C2. Divided jets and vanishing at an orbit
+
+The q-integers, Gaussian coefficients and q-difference operator are classical (Gauss/Jackson; Kac–Cheung, *Quantum Calculus*; Scholze, *Canonical q-deformations*, §1). C2 uses the q-Newton/q-Taylor expansion in divided form so that specialization to a root of unity is meaningful. See [q-calculus references](../references.md#cyclotomic-and-q-calculus-precedents). The application to Stepanov-type constraints is motivated by [Stepanov's method](../references.md#cohomological-and-spectral-programmes), not a new proof of his point-counting theorem.
 
 For a polynomial in $T$, define the integral divided operator
 
@@ -51,6 +55,8 @@ By linearity, the coefficient of $`B_j`$ for $f$ is $`\partial_q^{(j)}f(a)`$. Sp
 This supplies exact Stepanov-type vanishing constraints in characteristic zero. It does not bound the ordinary height or Archimedean norm of an auxiliary function satisfying them.
 
 ## C3. Integral gluing of cyclotomic layers (finite descent theorem)
+
+The pairwise resultant formula is classical (Lehmer, Diederichsen, Apostol; see Louboutin). Garoufalidis–Scholze–Wheeler–Zagier already analyze determinant/congruence obstructions for Habiro Taylor gluing in §5.1–5.2, Propositions 5.1–5.4 of their paper. We give the specific thickened-factor CRT index directly; no claim that such gluing obstructions or the resultant calculation are original is made. See [cyclotomic precedents](../references.md#cyclotomic-and-q-calculus-precedents).
 
 Let $p$ be prime, set $`f_0(q)=q-1`$, and $`f_r(q)=\Phi_{p^r}(q)`$ for $r\ge1$. Write $`d_0=1`$ and $`d_r=(p-1)p^{r-1}`$. Work in $`A=\mathbb Z[q]`$.
 

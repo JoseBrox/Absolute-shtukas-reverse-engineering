@@ -2,6 +2,8 @@
 
 **Status:** exact unconditional Taylor-denominator, nonvanishing and interpolation theorems. They isolate a genuine prime-dependent comparison and its remaining Archimedean cost. They do not prove abc. Track F0.5c. Continues GP4 in Chapter 16 and the logarithmic quotient in Chapter 18.
 
+**Attribution.** The cyclotomic completion and the general problem of integral Taylor gluing are due to Habiro and the subsequent work of Garoufalidis–Scholze–Wheeler–Zagier, notably §5.1–5.2 of their paper. The resultants used in finite overlap tests are classical (Lehmer, Diederichsen, Apostol). See [cyclotomic and q-calculus precedents](../references.md#cyclotomic-and-q-calculus-precedents). The arithmetic logarithmic evaluation is in the tradition of Pasten ([references](../references.md#arithmetic-logarithmic-derivatives)). CJ1–CJ4 compute the prime-dependent truncation and transverse cancellation in the specifically defined interpolation model; they do not supply a priority claim for cyclotomic gluing or arithmetic derivatives.
+
 ## CJ1. Contact-depth truncation in actual cyclotomic Taylor jets
 
 For a positive integer $n$ define

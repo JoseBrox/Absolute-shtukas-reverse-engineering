@@ -8,6 +8,8 @@
 
 **Outputs already announced:** DedekindConjecture.Quotient and DedekindConjecture.Compositum (DedekindConjecture.lean).
 
+The induction and Euler-factor identities are classical Artin formalism; see the number-theory and L-function references in [ramified descent and global spectral benchmark](../references.md#ramified-descent-and-global-spectral-benchmark). The explicit local-factor argument below checks the convention in the released statement.
+
 ### Artin formalism, including ramified factors
 
 Let $T/F$ be a finite Galois extension with group $G$. For a prime $\mathfrak p$ of $F$, choose a prime $\mathfrak P$ of $T$ above it, decomposition group $D$, inertia group $I\triangleleft D$ and a lift $\sigma\in D$ of arithmetic Frobenius in $D/I$. For a representation $V$, write

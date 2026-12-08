@@ -2,6 +2,8 @@
 
 **Status:** three local theorems proved independently of all announced conjectures. Constants depend on the input curve and presentation except for the uniform embedded-complex-disc estimate. Track F0.5a, with input for F0.5b–d.
 
+**Sources.** The marked pole-band conditions come from Alpöge's SharpMordell release. Riemann–Roch and Serre duality (Hartshorne, Ch. IV §1 and Ch. III §7), the local Tate algebra and complex analytic implicit-function estimates are established ingredients; see [standard tools](../references.md#standard-algebraic-and-analytic-tools) and [disc geometry](../references.md#disc-and-comparison-geometry). The normalized disc construction and converse bounds below are worked out for the particular released conditions; their literature priority is not asserted.
+
 ## Definitions and source calibration
 
 Let $C/K$ be a smooth projective geometrically connected curve of genus $g\ge1$ over a number field, $P\in C(K)$, and $`Q_1,\ldots,Q_n`$ distinct rational points away from $P$. Put $`A=H^0(C\setminus P,\mathcal O_C)`$ and choose a reference formal parameter $t$ at $P$ (with coefficients over $K$). A local expansion $\iota$ is a homomorphism of $K$-algebras into Laurent series over a valued extension field, preserving the orders at $P$, and rescaling every leading coefficient by $`\mu^{\mathop{\mathrm{ord}}_P}`$ for a fixed nonzero scale $\mu$.

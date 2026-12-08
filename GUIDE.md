@@ -2,6 +2,8 @@
 
 **Purpose.** Develop and test a candidate arithmetic geometry inspired by absolute shtukas. This guide is an accessible map of the programme. The [manuscript](manuscript/README.md) contains the precise definitions and proofs; the [status ledger](manuscript/STATUS.md) distinguishes established partial results, assumptions and open problems.
 
+**Intellectual origins.** The coefficient direction is particularly indebted to Habiro, Scholze and his collaborators Garoufalidis, Wheeler and Zagier, and to Wagner's relative Habiro work; it sits in the tradition of Drinfeld's shtukas, Kottwitz's arithmetic analogue, and Bhatt–Morrow–Scholze's integral comparison theory. The global degree problem uses Arakelov geometry and Pasten's arithmetic derivatives; the separate spectral problem follows the classical Weil formula and the broader Deninger/Connes/Consani programmes. Read the [README attribution](README.md#intellectual-origins-and-attribution) and [bibliography](references.md) for precise credit and the distinction between established results and conjectural connections.
+
 ## 1. From integers to cyclotomic geometry
 
 The integer $12=2^2\cdot3$ has deformation
@@ -10,7 +12,7 @@ The integer $12=2^2\cdot3$ has deformation
 [12]_q=\Phi_2\Phi_3\Phi_4\Phi_6\Phi_{12},\qquad [12]_1=12.
 ```
 
-At $q=1$, the prime-power factors contribute $2,3,2$ and the remaining factors contribute one. Successive cyclotomic layers therefore encode prime exponents. The Habiro completion packages compatible expansions at roots of unity, but the layers cannot be chosen independently: their integral overlaps have nontrivial indices.
+At $q=1$, the prime-power factors contribute $2,3,2$ and the remaining factors contribute one. Successive cyclotomic layers therefore encode prime exponents. Habiro's cyclotomic completion packages compatible expansions at roots of unity, but the layers cannot be chosen independently: their integral overlaps have nontrivial indices.
 
 ![Cyclotomic layer gluing](assets/gluing.svg)
 
