@@ -34,5 +34,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [27](27-formal-habiro-etale.md) | Full-power finite étale classification over the formal Habiro ring |
 | [28](28-window-spectral-certificates.md) | Certified finite-window spectral infima and an exact character example |
 | [29](29-higher-layers-and-defects.md) | Higher-layer index formula, Witt carries and scalar coherent-defect rigidity |
+| [30](30-kummer-codifferent-slopes.md) | Nonnegative minimum quotient slopes of Kummer codifferents and trace refinement |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
