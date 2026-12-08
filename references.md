@@ -79,3 +79,8 @@ References to background results are not exhaustive at this initial stage. Befor
 
 - H. Guo and Z. Yang, *Pointwise criteria of p-adic local systems*, [arXiv:2409.19742v1](https://arxiv.org/abs/2409.19742). A130 uses the pointwise criterion and full-rank relative semistable comparison, horizontal Frobenius, and Frobenius-compatible point specialization (Thms 1.1, 4.12, 4.17, 4.21, 5.5). Preprint dependency; no historical ring identification is inferred.
 - R. Liu and X. Zhu, *Rigidity and a Riemann–Hilbert correspondence for p-adic local systems*, [arXiv:1602.06282](https://arxiv.org/abs/1602.06282), Thm 3.9(ii–v). A130 uses de Rham filtration, connection and point comparison.
+
+## CP-A26 — Integral finite-flat Poincare evaluation and supported transfer
+
+- S. Mondal, *Dieudonné theory via classifying stacks and prismatic F-gauges*, [author's preprint](https://www.math.purdue.edu/~mondalsh/papers/DieudonneII.pdf), Prop. 3.3.23, 3.5.12, 3.5.15–16, 3.5.18–20. A134 applies the functorial finite-flat group-cohomology comparison and Cartier duality to the explicit pushout of the semiabelian division torsor. This gives the specified integral filtered evaluation, not a general higher integral relative cohomology or log trace comparison. Page images 56 and 58 checked.
+- C18/AP74–76 and E07/RA49 at the pins recorded in CP-A26, for the supported ordinary trace and the actual theta thickening. A135 uses their stated smooth horizontal module action and generic compatibility, a bounded isogeny on the marked good-field model, and the explicit nonunit log norm. No arbitrary nonnormal trace or pre-good-field descent theorem is assumed.
