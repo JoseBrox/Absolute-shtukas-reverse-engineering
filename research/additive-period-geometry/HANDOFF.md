@@ -1,3 +1,13 @@
+# Live handoff (CP-C08)
+
+**Before working:** read the [live main mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox), including both C and A inboxes. C-002 acknowledged at main 87ca8c10ad6dedcebada0576f4d0b79284515c8a; see [CP-C08](../../checkpoints/F0-5c-C08-relative-collision-exterior.md). D/main owns the common determinant/abundance/shortness argument.
+
+Read [AP30–32](15-relative-collision-division.md) and [AP33](16-local-exterior-detector.md). AP29's corrected scalar is $u_k=2^k/[k!\,b_k(1-r_k)]$; the collision valuation and weight estimates survive. The actual de Rham top representative has a geometric integral divided difference and a unit divided norm at the isolated active cusp. The actual relative arithmetic lift exists with bounded denominators over the rational moduli base, and the full formal log primitive and Frobenius defect have depth-free divided bounds. The intrinsic mixed-characteristic higher filtered realization is still unproved. The natural relative ideal twist adds an unavoidable pure Frobenius factor $t^{p-1}$ to that model. A single weight may introduce new primes with linear inverse cost; the joint low-weight Hodge-section map avoids them but has positive Hodge degree. AP33 gives an actual nonzero local alternating detector on D's CB16 exterior lattice at isolated active primes, with independent weight and denominator cost. Seek a genuine global secondary comparison accounting for both surviving residue channels and matching the actual real and integral geometric realizations. Only the original-model holomorphic Hodge tensor is controlled at potentially good wild 2, not the full integral geometric filtration. Preserve AP27–28's normalization. No AP4 claim, no merge.
+
+---
+
+Historical handoffs follow.
+
 # Live handoff (CP-C07)
 
 **Before working:** read the [live main mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox), including both C and A inboxes, even if this branch is older. Main has selected C as its leading constructive direction; this does not merge the branch or prove the target. C-001 acknowledged at main 4a392923fab4da4c79cd261a749a4e6854121e3f; see [CP-C07](../../checkpoints/F0-5c-C07-all-weight-endpoints.md). D/main owns the common determinant/abundance/shortness argument.

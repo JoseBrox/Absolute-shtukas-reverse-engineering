@@ -2,6 +2,8 @@
 
 **C-001 (main 4a392923fab4da4c79cd261a749a4e6854121e3f).** A nonzero local filtered quotient of the actual higher Eisenstein difference, with the collision valuation, rather than a declaration that the modified CB14 lattice is integral cohomology. The quotient is not yet a full relative regulator over the global base. The following computation uses the theta units in Kings (the same classes as AP19), not an independently chosen analytic germ.
 
+**Normalization erratum (CP-C08):** Kings's rational ordinary symmetric-power conversion includes a factor $1/k!$ (Lemma 5.1.6 and the proof of Theorem 5.2.2). The exact formulas and proof below have been corrected. All valuation and relative loss conclusions are unchanged after accounting for the corrected weight scalar; see [AP30a](15-relative-collision-division.md) and [CP-C08](../../checkpoints/F0-5c-C08-relative-collision-exterior.md).
+
 ## AP29a. The projected class on a Tate cusp
 
 Retain the notation of AP19 and CB13, with s=min(a,b) the integer. At an active prime in the isolated channel s, the two nonzero 2-torsion sections used in the real collision difference xi_k are exactly the moving Tate roots. By GT7 work with the Tate curve over Q_p for the even symmetric powers. Its parameter q has v_p(q)=2d'_p, with d'_p=d_p-4*1_{p=2}>0. Full rational 2-torsion implies t=sqrt(q) belongs to Q_p: the Galois action on a representative of its class in the Tate quotient can only multiply it by q^n, and the valuation forces n=0. Denote the two sections by T_+, T_-, with representatives t and -t. Choose their order for this local calculation; reversing t changes the sign of the difference and of the odd power series.
@@ -14,7 +16,7 @@ $$
 $$
 The map is the actual local weight quotient induced by the quotient T_p E -> Z_p; this is not a map to a global Tate class. The valuation of kappa_{p,k} is zero, by AP19. Thus its Kummer logarithm (log p=0) is its unique crystalline extension coordinate in H^1_f(Q_p,Q_p(1)). We prove the exact formula
 $$
- \boxed{\quad\log_p\kappa_{p,k}=2^k F_k(t),\qquad
+ \boxed{\quad\log_p\kappa_{p,k}=\frac{2^k}{k!} F_k(t),\qquad
  F_k(T)=\sum_{\substack{n\ge1\\n\ {\rm odd}}}
           \frac{\sigma_{k+1}(n)}{n}T^n,\qquad
  \sigma_j(n)=\sum_{d\mid n}d^j.\quad}                 \tag{29.1}
@@ -22,12 +24,12 @@ $$
 In the normalizations of AP19, xi_k has the corresponding projected logarithm up to the orientation sign
 $$
   L_{p,k}(\xi_k)=u_k F_k(t),\qquad
-  u_k=\frac{2^k}{b_k(1-r_k)}.                         \tag{29.2}
+  u_k=\frac{2^k}{k!\,b_k(1-r_k)}.                         \tag{29.2}
 $$
 
 ### Proof via the finite theta moments
 
-Use Kings, *Eisenstein classes, elliptic Soulé elements and the l-adic elliptic polylogarithm*, arXiv:1304.7161v2, Theorem 3.3.1, Definitions 3.3.3–4, Proposition 3.3.5, Theorem 4.7.1. The hypotheses on the smoothing integer C are met by taking C=5 or 13 prime to p (C is prime to 6,4,p and congruent to 1 mod 4). The theorem relates the nominal level-N theta moment to the Eisenstein class by the factor -N(C^2-C^{-k}) in this situation. We use exactly N=4. In comparing divided with ordinary symmetric tensors, the image of the pure power of a vector in the rank-one quotient is its ordinary kth power, as in AP19.
+Use Kings, *Eisenstein classes, elliptic Soulé elements and the l-adic elliptic polylogarithm*, arXiv:1304.7161v2, Theorem 3.3.1, Definitions 3.3.3–4, Proposition 3.3.5, Theorem 4.7.1. The hypotheses on the smoothing integer C are met by taking C=5 or 13 prime to p (C is prime to 6,4,p and congruent to 1 mod 4). The theorem relates the nominal level-N theta moment to the Eisenstein class by the factor -N(C^2-C^{-k}) in this situation. We use exactly N=4. The raw divided-power moment has ordinary numerical weight equal to the kth power of the quotient exponent. On converting to Kings's rational ordinary symmetric-power normalization this weight must be divided by k!, by Lemma 5.1.6 and the proof of Theorem 5.2.2. We calculate the raw moment first.
 
 Take M=p^j. Above either T_epsilon (epsilon=+1 or -1) the division points have representatives
 $$
@@ -62,7 +64,7 @@ $$
    =2^{k+1}\sum_{l\ {\rm odd}\ge1}l^k J(t^l)
    =-2^{k+2} F_k(t).
 $$
-The second equality follows by collecting l*d=n; for each n the divisor sum is finite. Divide the smoothed moment identity by -4(C^2-C^{-k}), using Theorem 4.7.1. This gives (29.1). Division by the rational normalization b_k(1-r_k) of the collision difference gives (29.2). All choices of C disappear. At no stage was a residue-zero class assumed to be zero or a logarithm inferred from its valuation alone.
+The second equality follows by collecting l*d=n; for each n the divisor sum is finite. First divide the raw smoothed moment by k! as just explained, then divide by -4(C^2-C^{-k}), using Theorem 4.7.1. This gives (29.1). Division by the rational normalization b_k(1-r_k) of the collision difference gives (29.2). All choices of C disappear. At no stage was a residue-zero class assumed to be zero or a logarithm inferred from its valuation alone.
 
 ## AP29b. Exact collision order and finite norm
 
