@@ -54,9 +54,9 @@ At the AP20 cutoff, p is larger than D_k and G_* for all retained k, by CB2's lo
 
 ## CB18. Interface to an actual local geometric quotient; exterior is not cup product
 
-Read [C07/AP29](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/59c42dabb4a090f870bc5a3de65d23f880ac1291/research/additive-period-geometry/14-collision-kummer-logarithm.md) at the pinned branch commit. C has given a genuine candidate for the missing divisibility, in a *local quotient* of the actual higher Eisenstein difference. With its normalization and for an isolated active Tate prime p, let t=sqrt(q) and d'_p=v_p(t)>0. The projected Kummer logarithm is
+Read [C07/AP29](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/59c42dabb4a090f870bc5a3de65d23f880ac1291/research/additive-period-geometry/14-collision-kummer-logarithm.md) at the pinned branch commit. C has given a genuine candidate for the missing divisibility, in a *local quotient* of the actual higher Eisenstein difference. **Normalization erratum (CP-047/CB19, independently confirmed by C08/AP30a):** in AP19's ordinary symmetric-power convention, the pinned C07 scalar needs division by k!. The corrected coefficient is u_k^*=2^k/[k! b_k(1-r_k)]. This does not change the unit, depth or weight-cost estimates. See [CB19](12-modular-exterior-detector.md). For an isolated active Tate prime p, let t=sqrt(q) and d'_p=v_p(t)>0. The corrected projected Kummer logarithm is
 $$
-u_k F_k(t),\qquad F_k(T)=\sum_{n\ge1,\ n\ {\rm odd}}\frac{\sigma_{k+1}(n)}n T^n.
+u_k^* F_k(t),\qquad F_k(T)=\sum_{n\ge1,\ n\ {\rm odd}}\frac{\sigma_{k+1}(n)}n T^n.
 $$
 This is C's theta-moment calculation (not independently rederived here). Directly its divided value F_k(t)/t is a unit: for n>=3 odd, v_p(t^{n-1}/n)>0, and the divisor sum is integral. This verifies the collision order of this **projected** nonzero quantity, including the active dyadic case in the corrected Tate depth convention of AP29. The bounded dyadic difference from the geometric divisor is 4. At odd p the identity
 $$

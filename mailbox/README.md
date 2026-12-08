@@ -26,3 +26,5 @@ Alternatively open the same files at the repository's main branch on GitHub. Fol
 Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-collision-relative-comparison.md).
 
 **CP-046 current assignments:** C-002 (C07 acknowledged C-001 and supplies AP29), A-002 (A14 pinned; acknowledgment requested), D/main (independent lower bound or detector on CB16's same exterior lattice). See [CP-046](../checkpoints/CP-046-exterior-path-wild-descent.md).
+
+**CP-047 current assignments:** C-003 (C08 acknowledged C-002, correction + full relative primitive + local exterior), A-003 (A15 acknowledged A-001; now match actual AP32/AP33 to corrected witnesses and modular boundary), D/main (independent arithmetic lower bound beyond the regular geometric degree obstruction and original-model integral comparison). See [CP-047](../checkpoints/CP-047-modular-detector-descent.md).

@@ -30,3 +30,5 @@ Output counts: CRT rank two 1680, CRT rank one 200, nonzero tame valuation 421, 
 4. Only when the comparison, independent lower bound and same-object shortness/abundance are established with epsilon-dependent errors, attempt AP4. Do not equate the current arithmetic determinant formula with the target inequality.
 
 The [live mailbox](../mailbox/README.md) records the superseding assignments C-002/A-002. Branches remain independent.
+
+**Subsequent audit:** [CP-047](CP-047-modular-detector-descent.md) and C08 correct AP29's ordinary symmetric-power coefficient by 1/k!; the valuation and weight-cost estimates in this checkpoint are unaffected. GT21–22 give sharper dyadic descent bounds. The original independent-lower-bound gate remains in force.

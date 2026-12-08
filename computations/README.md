@@ -248,3 +248,7 @@ Executed `python3 research/grh-comparison/check_common_comparison.py` with Pytho
 ## CP-045 collision and local comparison checks
 
 Executed `python3 research/grh-comparison/check_collision_log_bk.py` with Python 3.13.5 and SymPy 1.14.0: 6,621 collision-divisor, 1,224 CRT, 124 ghost, 4 symbolic matrix, 72 BK matrix and 2,240 BK bound cases, total 10,285 exact cases. Script SHA-256 `a07bb7e3833a8098ba94f7cb2238ccb27bd29b2da5a573cde7df36dcc5477a80`. These are exact checks of rational models, finite-field analogues of ghosts, symbolic identities and synthetic Frobenius matrices, not computations of actual cohomology or period rings. See [CP-045](../checkpoints/CP-045-collision-relative-comparison.md) for proof dependencies and limitations.
+
+## CP-047 modular jet and filtered descent checks
+
+Executed python3 research/grh-comparison/check_modular_jet.py (Python 3.13.5, SymPy 1.14.0): 12 even weights 2..24, 708 expansion coefficients, 1,184 jet identities, 3,086 local cases, 384 normalized moment identities, 1,440 Bezout cases, 2,285 wild descent cases; 9,087 counted identities/cases excluding weight counter. SHA-256 a9279109761992abd8799b52cb0302e5b71852dcab6962751a802f9a8ee06849, Git blob a3f7b3a3b434cb7eb3c4a480345e39032896db4c. Exact finite polynomial and model computations only, not period-ring or regulator computations. See [CP-047](../checkpoints/CP-047-modular-detector-descent.md).
