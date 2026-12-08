@@ -19,7 +19,6 @@ The repository is an independent reconstruction. References motivate or support 
 ## Applications
 
 - M. Bhargava and A. Burungale, *A Diophantine definition of the integers in the rationals*, [arXiv:2611.16130v2](https://arxiv.org/abs/2611.16130v2), 19 November 2026; [HTML](https://arxiv.org/html/2611.16130v2), especially Proposition 3.1 and Theorem A. This is the authors' reported proof; our conditional height argument is separate.
-- J. Brox and G. Paseman, *Algorithms for Grimm's conjecture*, Fourth EACA International School, 2018, [contributed talks](https://www.usc.es/regaca/eacaschool18/files/Contributed_talks_EACA2018.pdf). Greedy algorithm terminology.
 
 References to background results are not exhaustive at this initial stage. Before a foundational proof relies on a non-elementary result, add a precise theorem/section and check all hypotheses.
 

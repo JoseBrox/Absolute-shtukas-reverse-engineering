@@ -4,7 +4,7 @@ This directory separates conditional deductions from the unconditional foundatio
 
 ## Scope of this catalogue
 
-The 41-file inventory below is the original announced list. The [announced implications](announced-implications.md) note contains alternative proofs of already announced conclusions; genuinely additional conditional consequences have their own [directory and proof ledger](../new-consequences/README.md). Existing exploratory GAPr and Diophantine-integer notes retain their partial status.
+The 41-file inventory below is the original announced list. The [announced implications](announced-implications.md) note contains alternative proofs of already announced conclusions; genuinely additional conditional consequences have their own [directory and proof ledger](../new-consequences/README.md). The exploratory Diophantine-integer note retains its partial status.
 
 ## Developed notes
 
@@ -13,7 +13,6 @@ The 41-file inventory below is the original announced list. The [announced impli
 | [Height deductions](height-deductions.md) | Vojta-to-abc via a Fermat cover; explicit S-unit equation bound from effective Subspace |
 | [Analytic deductions](analytic.md) | Artin holomorphy + ERH and Dedekind quotients |
 | [Announced implications](announced-implications.md) | Complete Artin-to-both-Dedekind and FourTerm-to-rational-injection deductions; both outputs already announced |
-| [Greedy prime assignments](greedy-primes.md) | Conditional logarithmic GAPr range; ordered blocking graph and Hall obstruction |
 | [Diophantine integers](diophantine-integers.md) | Explicit split-sextic height constant and outer quartic template |
 | [Polynomial values](polynomial-values.md) | Precise distinct-value and packing targets |
 
