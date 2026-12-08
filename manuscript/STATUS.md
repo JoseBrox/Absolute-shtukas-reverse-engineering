@@ -35,6 +35,8 @@ Vocabulary:
 | U1 | Regular normalized high-pole lifts after normalized blowup in stable families | Proved here, using I2 in equal characteristic zero; independent review pending | Ch. 10 |
 | U2 | Uniform one-sided Archimedean comparison to a cotangent metric on compact base subsets | Proved here for specified algebraic stable families; no reverse or conductor estimate | Ch. 10 |
 | F0.5 / GP | Intrinsic global positivity for the stable cotangent line | Open | Ch. 16; independent global estimate missing |
+| CB2–3 | Higher Eisenstein class coefficient-lattice refinement and real regulator rank restriction | Proved here using AP19 at its stated audit scope | [CP-041](../checkpoints/CP-041-C05-priority-audit.md); Hodge metrics open |
+| CB5–8 | Exact reduced residue relative determinant, coordinate correction, rank-selective support and coefficient shortness obstruction | Proved here from AP19/CB2; exact finite tests, expert review pending | [CP-043](../checkpoints/CP-043-reduced-residue-carrying.md); no absolute Hodge covolume or AP4 map |
 | GP1 | Stable cotangent inequality implies fixed-curve bounded-degree Vojta | Conditional on GP | Ch. 16; comparison constants not made effective |
 | GP2 | Function-field logarithmic differential degree inequality | Known argument reproduced | Ch. 16 |
 | GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |

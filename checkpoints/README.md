@@ -46,6 +46,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-040](CP-040-landau-and-iteration.md) | F0.8/F0.5c-B: Landau and neutral iteration | Conditional split-prime transfer; sharp capacity obstruction |
 | [CP-041](CP-041-C05-priority-audit.md) | F0.5c-C/D: CP-C05 reassessment | Actual arithmetic lattice; sharper finite budgets; Hodge bridge open |
 | [CP-042](CP-042-projection-inertia-smoothing.md) | F0.5c-D/F0.7/F0.5d/F0.6: recovered continuation | Projection, inertia torsion, explicit smoothing; global targets open |
+| [CP-043](CP-043-reduced-residue-carrying.md) | F0.5c-C/D: reduced-support determinant | Exact relative determinant, correction and rank; coefficient shortness obstruction; Hodge bridge open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
