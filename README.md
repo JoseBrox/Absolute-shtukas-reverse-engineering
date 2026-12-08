@@ -224,3 +224,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 The [parallel research archive](checkpoints/F0-5c-parallel-research.md) now includes the final A6 and B6 snapshots. The original pending research PRs are superseded by selective integration; closing their bounded delivery issues does not resolve F0.5c.
 
 [Chapter 50](manuscript/50-all-order-outer-residues.md) removes the stencil-order restriction at the outer Gauss boundary, so all unpowered finite mirror stencils retain the same maximal local capacity at the indicated primes. A different geometric comparison or analytic family is necessary.
+
+[Chapter 51](manuscript/51-configuration-motion-lattice.md) constructs the simultaneous geometric logarithmic motion quotient and its exact tree-height degree and collision saturation defect. [Chapter 52](manuscript/52-fixed-moduli-curve-transfer.md) gives a conditional sharp transfer on fixed moduli curves with a degree budget, including nonisotrivial configurations without a dominating triangle. The independent lower slope and full GP remain open.

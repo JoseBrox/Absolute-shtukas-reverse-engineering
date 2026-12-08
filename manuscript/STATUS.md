@@ -56,6 +56,8 @@ Vocabulary:
 | DSR1 | Explicit bounded-degree stable reduction with additive logarithmic conductor/discriminant loss | Proved here using standard semistability criteria and local different bound | Ch. 14 |
 | DSR2 | Reduction of sharp cotangent inequality to split everywhere-stable models | Conditional on that inequality in the stable case | Ch. 14 |
 | DSR3 | Comparison of actual source genus-zero difference height and stable cotangent degree | Proved here | Ch. 14 |
+| GM1–4 | Marked configuration logarithmic motion lattice, exact tree degree and interpolation saturation | Proved here; 345 exact finite checks | Ch. 51; lower slope open |
+| FC1–2 | Sharp transfer on fixed moduli curves with degree budget | Conditional on bounded-degree abc and the stated degree comparison | Ch. 52 |
 | CT1–2 | Symmetric triangle-height cluster comparison and collision-weighted conductor | Comparison proved; sharp estimates conditional and restricted | Ch. 46 |
 | MT1–3 | Norm-dominating anchor height bound and conditional number-field abc to marked-line/hyperelliptic transfer | Elementary comparison proved; arithmetic estimates conditional, sharp only on specified loci | Ch. 44 |
 | BT1–3 | Half branch-line height comparison, tame conductor inclusion for invariant marks and conditional hyperelliptic GP transfer | Geometric comparison proved; transfer conditional on multi-marked genus-zero GP | Ch. 36 |

@@ -176,3 +176,7 @@ The final imported B6 script `check_nonlinear_cubic.py` requires SymPy; its orig
 ## All-order divided-moment checks
 
 `python3 computations/check_moment_stencils.py` (SymPy 1.14.0) was executed, giving `1595 pairwise distinct Hasse character classes` and `1098 exact divided-moment polynomial identities`. The first calculation uses modular factorization, the second integer moments and binomial expansion, including orders greater than p^2. The analytic proof is separate in Chapter 50. The initial rational-to-finite-field constructor failed and was corrected to modular coefficient arithmetic; a factor sorting deprecation warning is nonfatal.
+
+## Geometric motion lattice and fixed-family test
+
+`python3 computations/check_log_motion.py` (SymPy 1.14.0) was executed, giving `300 exact local tree-index and cluster checks; 45 exact metric determinant checks`. This tests tree sums against cluster counts, enumerates maximum trees in small cases, and checks exact weighted Gram determinants. Chapter 51 contains the mathematical proof. The explicit family in Chapter 52 has a separate exact factorization check; no global arithmetic assumption is tested.
