@@ -107,7 +107,7 @@ $$\mathcal D_{\rm pair}\le-\log(2c)+\tfrac14\log(ab)+\tfrac13\log c
 \le-\tfrac16\log c-\log2<0.$$
 Even this improvement is insufficient.
 
-The exact tubes also give a quantitative test in the dual-cotangent frame of B1: replace t by c² times a new coordinate, so that the Archimedean radius is c/2 in the new frame if one instead writes the new coordinate as c²t (equivalently t=new-coordinate/c²). At an odd prime dividing c to depth k the new radius is $|c^2|_p \rho_p^*=p^{-5k/3}$. Its inverse norm is still $p^{5k/3}$, not at most p. The finite scale redistributes the norm exactly by the product formula. Thus the original reduced-conductor target is not attained by these actual open tubes.
+The exact tubes also give a quantitative test in the dual-cotangent frame of B1: use the new coordinate t'=c²t (equivalently t=t'/c²). The Archimedean radius in this new coordinate is c/2. At an odd prime dividing c to depth k the new radius is $|c^2|_p \rho_p^*=p^{-5k/3}$. Its inverse norm is still $p^{5k/3}$, not at most p. The finite scale redistributes the norm exactly by the product formula. Thus the original reduced-conductor target is not attained by these actual open tubes.
 
 ## B19. Why simultaneous individual-argument domains cannot give the positive degree
 
