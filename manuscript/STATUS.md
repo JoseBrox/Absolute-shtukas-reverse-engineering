@@ -66,11 +66,11 @@ Vocabulary:
 | FE1–3 | Power-compatible finite étale Laurent coefficient covers recover the ordinary Galois category | Proved here; test category only | Ch. 26; Habiro/full absolute base open |
 | HE1–2 | Full-power normalized finite étale classification over the inverse-limit formal Habiro ring | Proved here; stricter than localized modifications | Ch. 27; general absolute descent open |
 | LH1–4 | Localized finite étale isomorphisms extend over literal Habiro ring; relative twist distinction | Proved here, with established Wagner obstruction; full twisted category open | Ch. 32 |
-| F0.7 | Intrinsic nonabelian absolute descent | Full-power finite étale subcategory classified; general localized/full realization open | Chs. 4, 12, 17, 21, 26–27 |
+| F0.7 | Intrinsic nonabelian absolute descent | Literal Habiro finite étale localized power subcategory classified; twisted/full realization open | Chs. 4, 12, 17, 21, 26–27, 32 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
 | WC1–4 | Convergent finite-matrix lower/upper spectral certificates and exact odd-character example | Proved here; example executed; see implemented extension in Ch. 33 | Ch. 28; routines now implemented in Ch. 33; unrestricted sign open |
 | SC1–4 | Rational lower/upper window certificates and conditional strictness on each window | Implemented and tested; strictness conditional on global positivity | Ch. 33; no unrestricted sign proof |
-| F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open; bounded-window infima computable | Chs. 4, 12, 17, 22, 28 |
+| F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open; bounded-window certificates implemented and conditional strictness proved | Chs. 4, 12, 17, 22, 28, 33 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |
 | D5 | ERH + Artin implications | Conditional on inputs | Consequences/analytic |

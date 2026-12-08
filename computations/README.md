@@ -47,7 +47,7 @@ Run `python3 computations/check_chi4_window.py` (standard library). Executed loc
 Exact certificate: mass < 23/20; chi_4 form > (2/25)||f||^2 for nonzero tests of support length <= 4/5.
 ```
 
-This checks the explicit rational lower digamma symbol, constant bounds and Riemann-sum mass estimate in WC4. The classical formula and analytic norm argument are proved in Chapter 28. No floating-point estimates or zeros of L-functions are used. The general finite-matrix certification algorithm of WC3 has not yet been implemented.
+This checks the explicit rational lower digamma symbol, constant bounds and Riemann-sum mass estimate in WC4. The classical formula and analytic norm argument are proved in Chapter 28. No floating-point estimates or zeros of L-functions are used. For the subsequent general finite-parameter matrix implementation and executed tests, see Chapter 33 and the general certified Artin window routines below.
 
 ## Higher-layer and coherent Witt defect checks
 

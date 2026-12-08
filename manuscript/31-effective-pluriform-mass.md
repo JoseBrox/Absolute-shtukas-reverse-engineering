@@ -6,7 +6,7 @@
 
 Let $\pi:\mathcal C\to S$ be a characteristic-zero algebraic family of stable curves, with distinguished mark $P$ and omitted marks $Q_1,\ldots,Q_n$. All sections are smooth and disjoint. Let
 $$\mathcal L=\omega_{\mathcal C/S}(P+Q_1+\cdots+Q_n).$$
-Work on an affine base chart with a relative parameter $u$ along $P$, as in U1. Let $Z$ be the disjoint union of the doubled section $2P$, the other reduced sections, and the relative singular subscheme of the nodal family. The singular subscheme is finite over $S$: it is closed in a proper family and has finite fibers. It is defined by the relative singular ideal, which on the étale-local node model $xy=t$ is $(x,y)$ (formation commutes with base change). See Stacks Project, Tags 0CBY and 31.10.1 (the relative singular scheme and its base change).
+Work on an affine base chart with a relative parameter $u$ along $P$, as in U1. Let $Z$ be the disjoint union of the doubled section $2P$, the other reduced sections, and the relative singular subscheme of the nodal family. The singular subscheme is finite over $S$: it is closed in a proper family and has finite fibers. It is defined by the relative singular ideal, which on the étale-local node model $xy=t$ is $(x,y)$ (formation commutes with base change). See Stacks Project, Tag 0CBY and Lemma 31.10.1 (the relative singular scheme and its base change).
 
 **Theorem PM1.** There is a relative section $\eta$ of $\mathcal L^3$ over this affine base chart such that:
 - in the frame $(du/u)^3$ its coefficient along $2P$ is $u\bmod u^2$;
@@ -64,7 +64,7 @@ In particular no estimate on the hyperbolic density of a degenerating surface, n
 
 ## PM4. A fully algebraic certificate for a uniform metric constant
 
-Use the normalized blowup charts of Chapter 10, with their pole-band functions and section parameter $u$, and choose the cubics from PM1 on these charts. On each chart the total family admits finite étale chart covers of the types in PM3 (after any needed étale base refinements), because nodal families have the local model in Stacks Tag 0CBY, and the ordinary smooth locus has relative étale coordinates. The expressions for the coefficients of the cubics on these charts are finite algebraic data.
+Use the normalized blowup charts of Chapter 10, with their pole-band functions and section parameter $u$, and choose the cubics from PM1 on these charts. On each chart the total family admits covers by finitely many étale charts of the types in PM3 (after any needed étale base refinements), because nodal families have the local model in Stacks Tag 0CBY, and the ordinary smooth locus has relative étale coordinates. The expressions for the coefficients of the cubics on these charts are finite algebraic data.
 
 Suppose these finite charts are given, with the input data of Chapter 15 for the small normalized pole-band functions. They may be given on a proper modification of an affine base open. For a specified compact semialgebraic subset of that base, the following algorithm terminates.
 
