@@ -27,6 +27,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-021](CP-021-spectral-implementation.md) | F0.8: general rational matrix certificates | Executed finite certificates; conditional strictness; global sign open |
 | [CP-022](CP-022-trace-dual-obstruction.md) | F0.5c/F0.6: general trace-dual source and comparison | Stronger source slope; exact map norm; target still open |
 | [CP-023](CP-023-twisted-finite-stages.md) | F0.7: relative twisted stages | Actual finite étale gluing and full faithfulness; ramification/full theory open |
+| [CP-024](CP-024-hyperelliptic-transfer.md) | F0.5c/F0.6: branch-line transfer | Half-height comparison; conditional multi-marked GP implication |
 
 See the [concurrent F0.5c integration map](F0-5c-integration-map.md) for pinned branch checkpoints, overlap and the proposed review sequence.
 
