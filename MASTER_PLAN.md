@@ -46,7 +46,6 @@ P1 may proceed conditionally in parallel, explicitly isolated from P0. For every
 
 - A1: Skolem decidability and positivity; exact recurrence zero descriptions.
 - A2: polynomial injections, packing and sparse polynomial values; four-term equations and sum-product. No known common derivation is assumed.
-- A3: Grimm and GAPr. Ordered blocking DAGs, moving-shift inequalities, exact finite verification.
 - A4: explicit Diophantine definition of the integers over the rationals. Replace the height argument, certify elliptic-curve constants, compile the polynomial and produce witnesses.
 
 ## P3 — Exposition and verification (ongoing)
