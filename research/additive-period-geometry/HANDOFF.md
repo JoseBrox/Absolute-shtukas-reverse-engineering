@@ -1,3 +1,13 @@
+# Live handoff (CP-C17)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-010 continued at main 7b304d7d7fed0671f0418ff01c530cb2851b605c. See [CP-C17](../../checkpoints/F0-5c-C17-global-original-syntomic-lift.md). D/main owns the common independent lower bound and abundance argument.
+
+Read [AP71–73](44-global-original-syntomic-lift.md). AP71 constructs a single global ordinary scalar-syntomic lift on the original nonnormal good-field division scheme with exact refined-chart logification. AP72 obtains the algebraic 2^23 rigidification bound on the actual theta thickening; its global original-chart lift at that multiple uses the specified coherent simplicial Gysin module action, pending audit. AP73 rechecks the DLMS/Betts rational GT28 interface; the source-access blocker is removed. Prioritize unscaled chart descent/obstruction, supported trace, genuine higher filtered coefficient and Frobenius pullback. Keep AP69–70 marked common realization and residual inverse problem; coordinate A-010/E-008/D. No lower-bound claim, AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
 # Live handoff (CP-C16)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-010 acknowledged at main 7b304d7d7fed0671f0418ff01c530cb2851b605c. See [CP-C16](../../checkpoints/F0-5c-C16-mixed-coefficient-realization.md). D/main owns the common independent lower bound and abundance argument.
