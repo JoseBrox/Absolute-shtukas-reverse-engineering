@@ -4,27 +4,64 @@
 
 An independent research programme in arithmetic geometry. We work backwards from strong announced arithmetic inequalities and ask what geometric structures could explain them together. The objective is a theory with independently provable foundations, not a relabelling of its desired consequences.
 
+**Main research direction:** [additive-period geometry and arithmetic Milnor–Wood](#main-research-direction--additive-period-geometry-f05c-c), with the GRH covolume machinery as its coordinated comparison workstream. Cyclotomic/Habiro geometry and the other research tracks provide supporting constructions and independent tests. The global cornerstone remains open.
+
 ## Contents
 
 - [Why this problem?](#why-this-problem)
+- [Main research direction — additive-period geometry (F0.5c-C)](#main-research-direction--additive-period-geometry-f05c-c)
 - [Intellectual origins and attribution](#intellectual-origins-and-attribution)
 - [Clues from the Lean statements](#clues-from-the-lean-statements)
 - [A small example](#a-small-example)
 - [Start here](#start-here)
-- [Exploratory subproject — additive-period geometry (F0.5c-C)](#exploratory-subproject--additive-period-geometry-f05c-c)
 - [Current mathematical status](#current-mathematical-status)
 - [Part I — The 41 announced Lean targets (Alpöge)](#part-i--the-41-announced-lean-targets-alpöge)
 - [Part II — Alternative derivations within Alpöge's announced list](#part-ii--alternative-derivations-within-alpöges-announced-list)
 - [Part III — Further conditional consequences outside the 41-file announcement](#part-iii--further-conditional-consequences-outside-the-41-file-announcement)
 - [Collaboration and license](#collaboration-and-license)
 
-![Research architecture: cyclotomic deformations and local logarithmic geometry feed a proposed global comparison; applications depend on its proof.](assets/architecture.svg)
+![Research architecture: additive-period geometry is the primary constructive route, coordinated with GRH covolume comparison and supported by cyclotomic and logarithmic geometry. The global arithmetic comparison and separate spectral realization remain open.](assets/architecture.svg)
 
 ## Why this problem?
 
 Over a finite field, a shtuka is, roughly, a vector bundle together with a Frobenius identification away from specified modifications. Such objects encode powerful links between local arithmetic, geometry and global arithmetic. What could play a comparable role over the integers, incorporating all primes and the Archimedean place?
 
 A December 2026 [announcement and statement-only release](references.md#motivation-and-statement-release) reports a candidate notion of absolute shtukas together with major arithmetic results. The release gives Lean formulations, not complete proofs. It is an important source of targets, not evidence that the present construction is the announced one. We assume intended statements only in explicitly conditional investigations. We neither assert that the announcement has been verified nor claim to reconstruct its unpublished definition.
+
+<a name="exploratory-subproject--additive-period-geometry-f05c-c"></a>
+
+## Main research direction — additive-period geometry (F0.5c-C)
+
+**Primary constructive research programme.** Additive-period geometry (F0.5c-C), coordinated with the independent [GRH covolume workstream (F0.5c-D)](research/grh-comparison/README.md), is now our main route to the missing global arithmetic comparison. This is a research-priority decision, not a promotion of conjectural results to proved theorems. The technical work remains on its [dedicated branch](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry), pending independent review and a separate decision on integration.
+
+### The idea
+
+Multiplication tells us how each integer factors; addition imposes relations between otherwise very different prime factorizations. A primitive equation $a+b=c$ determines a point $x=a/c$ on the three-punctured projective line and a Legendre elliptic curve $E_x:y^2=z(z-1)(z-x)$. Instead of relying only on scalar cyclotomic deformations of integers, we study arithmetic extension classes and periods attached to this common geometric object. The higher elliptic polylogarithm and Eisenstein classes provide genuine arithmetic directions whose local realizations can interact.
+
+The working hypothesis is that absolute shtukas may organize the compatible Frobenius modifications, logarithmic boundary data and comparison operations of such a geometry. Habiro cohomology may supply one realization of it. Neither identification is established. The [intellectual antecedents](#intellectual-origins-and-attribution), including Scholze's work and the classical arithmetic, Hodge and polylogarithm theories cited in the technical notes, remain essential.
+
+### Why this direction has priority
+
+- **From local expressions to actual arithmetic classes.** The original AP1–AP5 calculations establish polynomial-deformation and scalar-globalization obstructions, local logarithmic estimates, and a conditional Legendre Hodge-slope transfer. AP6–AP18 develop coupled transport, residue saturation and mixed elliptic–Tate comparisons, and expose the linear costs of naive symmetric-power multiplicity. AP19–AP20 construct independent higher Eisenstein classes on the original rational Legendre fiber and actual integral étale class lattices. The [CP-041 audit](checkpoints/CP-041-C05-priority-audit.md) sharpens their coefficient-metric comparison. These classes are more than a collection of unrelated local periods.
+- **Reduced-support carrying and compatible local boundary data.** [CP-043](checkpoints/CP-043-reduced-residue-carrying.md) proves the exact reduced-support relative determinant for the residue-image modification. [CP-C06 (AP25–AP26)](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2c35e4858de0db4fa2349d3f22441c8ae95fef54/checkpoints/F0-5c-C06-real-metric-filtered-comparison.md) and [GT7–GT10](research/grh-comparison/06-local-derived-comparison.md) establish depth-free normalized monodromy determinant costs, integral filtered comparisons in the stated large-prime range, and common rational local boundary matrices across coefficient primes. They also show that ordinary global Galois morphisms between the relevant different weights cannot realize the required nonzero boundary map. The actual integral small-prime/wild comparison and a common global filtered or derived object are still missing.
+- **Intrinsic real size and the correct arithmetic structure.** [AP24](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2c35e4858de0db4fa2349d3f22441c8ae95fef54/research/additive-period-geometry/11-real-eisenstein-metric.md) proves nonzero real regulators and a negative cusp-height leading term for the colliding half-period class differences. [CP-044 / CB9–CB12](checkpoints/CP-044-full-support-comparison.md) obtains a positive-definite polarized real regulator metric on a selected full-support rational class space, with two directions per even weight when all three channels are active, one when only two are active. It computes the absolute covolumes of both the original and the reduced modification in this same metric. With $w$ retained even weights, $h=\log c$, $h_\infty=\log(c/\min(a,b))$, and $R_*$ the active reduced radical ($\mathrm{rad}(abc)/R_*\in\{1,2\}$), write $\Lambda$ for the selected original class lattice and $N$ for its reduced residue-image modification. The growing cutoff of AP20 yields
+
+~~~math
+\frac1w\log\mathrm{covol}(\Lambda)=-h_\infty+o(h),\qquad
+\frac1w\log\mathrm{covol}(N)=\log R_*-h_\infty+o(h).
+~~~
+
+The relative determinant is exactly $w\log R_*$. This is an independently calculated radical-minus-height pattern on a genuine arithmetic class lattice, not a height inequality inserted into a metric. The normalization is per retained weight, not necessarily per rank. Explicit integral columns are constructed, but their shortness is not uniform on all triples.
+
+### The decisive remaining problem
+
+The negative term is only the real cusp height. On balanced triples it remains bounded while $h$ grows. Indeed CB11 proves a half-rank obstruction to uniformly subexponential short columns on a balanced prime family in the very same polarized metric. AP24 also detects the inverse real norm loss in comparison to residue coordinates. Thus the missing arithmetic contribution $h-h_\infty=\log\min(a,b)$ cannot be ignored or obtained by merely rescaling the metric.
+
+The next goal is an independently controlled finite-height comparison and a genuinely nonzero relative filtered/derived weight-changing operation, with full integral descent and norm estimates. The coordinated GRH route seeks **shortness, abundance and an independent lower covolume bound on the same arithmetic object**. A selective comparison must reach the actual rank-one cotangent/Hodge target, not the disproved blanket higher-rank slope assertion. Known exceptional abc triples already rule out globally retaining the exact initial AP2 local budgets: the admissible additional error is $\varepsilon h+C_\varepsilon$ for each $\varepsilon>0$. No AP4, GP, abc, Vojta or global spectral theorem is proved.
+
+Cyclotomic and ramified q-Witt geometry, the Kummer–Steinberg nonabelian tower (A), and stable logarithmic models remain supporting foundations and independent comparison routes. The capacitary route (B) remains a secondary investigation with precise obstruction benchmarks. F0.8 has its own analytic proof obligations; arithmetic positivity alone does not imply a trace formula or ERH.
+
+**Research record:** [branch README](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry/README.md), [mathematical audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry/AUDIT.md), [current handoff](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry/HANDOFF.md), [CP-041](checkpoints/CP-041-C05-priority-audit.md), [CP-043](checkpoints/CP-043-reduced-residue-carrying.md), [CP-044](checkpoints/CP-044-full-support-comparison.md), [CP-C06](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2c35e4858de0db4fa2349d3f22441c8ae95fef54/checkpoints/F0-5c-C06-real-metric-filtered-comparison.md), [issue #8](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/8) and [PR #9](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/9). Proofs, reference dependencies and exact checks are in these notes; independent expert review and kernel verification remain pending. The use of the recent integral exactness input in AP25/GT7 is explicit.
 
 ## Intellectual origins and attribution
 
@@ -59,7 +96,7 @@ The source is the [original statement archive](references.md#motivation-and-stat
 | **Reduced prime support versus full contact depth.** `AbcInequalityRelative.lean`, `logarithmicRadical`, `RelativeAt` and `Arithmetic.ConstantSlope.AllFieldsAt` (14–57), counts each prime at which $x$ or $1-x$ fails to be a unit once. The normalized discriminant is a distinct contribution. Its all-field slope-two bound and slope-one bound have different coefficients and explicit degree dependence. The `PointHeightAt` and `MarkedHeightAt` declarations likewise use bad-prime support and the field discriminant. | This led to [logarithmic one-layer modifications and the exact different-in-towers identity](manuscript/02-logarithmic.md), [cyclotomic denominator truncation](manuscript/20-prime-dependent-jets.md) and [number-field arithmetic quotients](manuscript/24-number-field-quotients.md). The fundamental requirement is to pay for reduced support while controlling full-depth losses globally. Merely summing cyclotomic indices or making a ramified base change is not a solution. The all-degree and explicit slope targets must be tracked separately from the bounded-degree benchmark GP. |
 | **Local freedom of logarithmic differential forms.** `SharpMordellConjecture.lean`, `IsIntegralForm`, `HasUnitMass`, `FormsLe`, `IsLogarithmic` and `CanonicalLe` (88–105, 407–449); `BombieriLangHeights.lean`, `logJacobian`, `Site.volume` and `Site.IsSection` (100–110, 176–205). The finite-place tests allow a logarithmic coordinate to be chosen after the valuation is specified; at infinity, pluriforms have integral mass with exponent $2/m$. In higher dimension the logarithmic Jacobian is a determinant. | These are fingerprints of prime-dependent local comparisons and global metric control, rather than a single fixed differential in every local frame. They motivate our [disc-to-pluriform bounds](manuscript/07-principal-parts.md), [pluriform mass estimates](manuscript/31-effective-pluriform-mass.md), [arithmetic differential-lattice construction](manuscript/18-arithmetic-differential-lattice.md) and the search for compatible nonzero, weight-changing maps. The derivations appearing in the Lean site are ordinary derivations on a characteristic-zero function field; they are not a supplied differentiation theory on the integers. |
 | **Determinants, integral indices and degeneration.** `BogomolovMiyaokaYau.lean`, `wedgeNorm`, `GlobalSections`, `IsFrame`, `wedgeIndex` and `detDegree` (162–209), combines an integral exterior-power index with an Archimedean norm optimized over determinant-one changes of basis. `IsNode`, `IsThick` and `BoundsWith` (211–234, 280–288) distinguish node thickness from truncated local contributions. | These specifications led to the [adelic determinant comparison and its circularity obstruction](manuscript/03-global-comparison.md), [higher-rank Plücker budget](manuscript/24-number-field-quotients.md) and [stable-boundary gluing](manuscript/59-stable-boundary-gluing.md). A genuine arithmetic positivity theorem must control the degree of the actual geometric object with its prescribed metrics, not just optimize freely chosen matrices. The BMY target still needs its own higher-rank comparison and intersection arguments. |
-| **Stable top-form and Hodge degrees.** `HeightConjecture.lean`, `TopFormModel`, `archSqNorm`, `DegreeBelow`, `StableNeronHeightWith` and `SlopeSharp` (17–35, 196–204, 217–230, 279–297), uses top differential forms, finite fractional-ideal multipliers, complex mass and stable base change; the dimension-dependent leading slope is $g/2$. `SzpiroConjectureSharp.lean` distinguishes minimal discriminant from the tame conductor (`minDiscOrd`, `condExp`, `logTameCond`, 56–71). | This points to Arakelov degrees of genuine geometric lines, ramification-compatible norms and logarithmic boundary corrections. Our [stable cotangent metric](manuscript/13-intrinsic-disc-metric.md) is a curve-level realization of that general design; the separate [additive-period research track](#exploratory-subproject--additive-period-geometry-f05c-c) tests a conditional Hodge-slope transfer on the Legendre family. Neither establishes the announced abelian-height or Szpiro bounds. |
+| **Stable top-form and Hodge degrees.** `HeightConjecture.lean`, `TopFormModel`, `archSqNorm`, `DegreeBelow`, `StableNeronHeightWith` and `SlopeSharp` (17–35, 196–204, 217–230, 279–297), uses top differential forms, finite fractional-ideal multipliers, complex mass and stable base change; the dimension-dependent leading slope is $g/2$. `SzpiroConjectureSharp.lean` distinguishes minimal discriminant from the tame conductor (`minDiscOrd`, `condExp`, `logTameCond`, 56–71). | This points to Arakelov degrees of genuine geometric lines, ramification-compatible norms and logarithmic boundary corrections. Our [stable cotangent metric](manuscript/13-intrinsic-disc-metric.md) is a curve-level realization of that general design; the primary [additive-period research track](#main-research-direction--additive-period-geometry-f05c-c) tests a conditional Hodge-slope transfer on the Legendre family. Neither establishes the announced abelian-height or Szpiro bounds. |
 | **Effective approximation and exceptional loci.** `EffectiveSubspace.lean`, `Frames`, `singleBound` and `exists_hyperplane_of_singleBound` (33–68), requires independent local frames selected from a common list and a bounded-height nonzero exceptional linear relation. `VojtaConjecture.lean`, `IsWeilFunction`, `truncatedCount`, `Data.IsModulus` and `VojtaBothDegrees` (170–186, 316–325, 347–359), specifies local height functions, truncation, effective moduli and distinct bounded/all-degree forms. | A foundational proof must eventually give quantitative interpolation, nonvanishing and control of the exceptional locus, not merely a qualitative height comparison. Our [effective chart algorithm](manuscript/15-effective-charts.md) and [explicit relative presentations](manuscript/48-relative-hyperelliptic-charts.md) address the geometric input. The [multi-term S-unit recursion](new-consequences/effective-toric-mordell-lang.md) illustrates the power of the exceptional-relation specification **conditionally**. The full effective Subspace and Vojta targets are still open here. |
 | **Actual nonabelian Euler factors and global analytic assertions.** `ArtinHolomorphy.lean`, `inertiaInvariants`, `IsFrobeniusAt` and `IsEulerFactor` (27–51), specifies determinants of Frobenius on inertia-invariant subspaces of finite Galois representations, including ramified primes. `ExtendedRiemannHypothesis.lean` (8–12) requires an entire pole-removed Dedekind zeta function with its positive-real-part zeros on the critical line. | Scalar coefficient Frobenius cannot simply stand in for all these noncommuting Galois actions. This led to our [separate finite/ramified Galois realization](manuscript/17-ramified-spectral.md), [integral inertia comparison](manuscript/21-integral-inertia.md) and [signed spectral-form tests](manuscript/22-effective-spectral-reduction.md). The actual global trace, unrestricted positivity or an alternative zero-location argument, and Artin holomorphy require independent work. |
 
@@ -74,6 +111,8 @@ A successful geometric theory must reproduce the source's actual local norms and
 For technical details see [Chapter 0: calibration from the statement release](manuscript/00-framework.md#calibration-from-the-statement-release), [the status ledger](manuscript/STATUS.md) and the [41-file conditional roadmap](#part-i--the-41-announced-lean-targets-alpöge).
 
 ## A small example
+
+The following illustrates the supporting cyclotomic coefficient geometry; it is not the additive-period comparison itself.
 
 The classical Gaussian q-integer (see [Scholze, §1, and the q-calculus references](references.md#cyclotomic-and-q-calculus-precedents)) deforms the integer $n$ as follows:
 
@@ -91,39 +130,32 @@ encode divisibility by means of divisors in a characteristic-zero polynomial rin
 
 ~~~mermaid
 flowchart TD
-    A["Integers and number fields"] --> B["Cyclotomic / Frobenius deformations"]
-    A --> C["Adelic logarithmic geometry"]
-    B --> D["Integral layer gluing and divided jets"]
-    C --> E["Conductor, discriminant, metrics"]
-    D --> F["Global comparison: OPEN"]
-    E --> F
-    F -. "arithmetic route" .-> G["abc, Vojta, effective heights"]
-    F -. "additional cohomology needed" .-> H["Trace formulas and L-functions"]
+    A["Integers and number fields: a + b = c"] --> C["C · PRIMARY: Additive-period geometry<br/>Higher Eisenstein classes, local monodromy,<br/>intrinsic real regulator"]
+    A --> B["Cyclotomic / Habiro and Kummer–Steinberg (A)<br/>Frobenius, ramified gluing, extension classes"]
+    A --> L["Stable logarithmic geometry and capacity (B)<br/>Conductor, different, metrics, obstruction tests"]
+    C -. "actual classes; missing full-height comparison" .-> D["D · Coordinated GRH covolume mechanism<br/>Shortness + abundance + lower covolume"]
+    B -. "supporting comparisons" .-> D
+    L -. "arithmetic budgets and targets" .-> D
+    D -. "nonzero weight-changing map needed" .-> F["Global arithmetic comparison: OPEN"]
+    F -. "conditional applications" .-> G["abc, Vojta, effective heights"]
     G -. "separate derivations needed" .-> I["Effective arithmetic and applications"]
+    B -. "separate Galois / trace theory" .-> H["Spectral programme: OPEN<br/>Actual L-functions and unrestricted positivity"]
+    classDef primary stroke:#347e69,stroke-width:3px
+    class C primary
 ~~~
 
-The dashed arrows are research goals, not established implications of our construction.
+Solid arrows organize the research directions. Dashed arrows denote missing comparisons, supporting research connections or conditional applications, not established implications. In particular no implication from the arithmetic cornerstone alone to ERH is asserted.
 
 ## Start here
 
 | Reader | Route |
 | --- | --- |
 | Curious mathematician | [Short guide](GUIDE.md) |
-| Researcher | [Manuscript index](manuscript/README.md), then [the global cornerstone](manuscript/16-global-cornerstone.md) |
+| Researcher | [Primary additive-period research](#main-research-direction--additive-period-geometry-f05c-c), [GRH comparison](research/grh-comparison/README.md), [manuscript index](manuscript/README.md) and [the global cornerstone](manuscript/16-global-cornerstone.md) |
 | Looking for applications | [Announced target catalogue](consequences/README.md), [additional consequences with proofs](new-consequences/README.md) |
 | Contributor | [Master plan](MASTER_PLAN.md), [workflow](WORKFLOW.md), [agent instructions](AGENTS.md), [checkpoints](checkpoints/README.md) |
 | Reproducing computations | [Exact checks](computations/README.md) |
 | Checking a claim or citation | [Status ledger](manuscript/STATUS.md), [references](references.md) |
-
-## Exploratory subproject — additive-period geometry (F0.5c-C)
-
-[**Additive-period geometry and arithmetic Milnor–Wood**](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry) is a dedicated research subproject, currently maintained on a separate branch. It investigates whether additive relations carry coupled Kummer–Steinberg and polylogarithmic period objects with compatible local realizations, an arithmetic logarithmic connection, and an independently norm-controlled weight-changing comparison. Habiro cohomology may be one realization of this proposed geometry; that is a hypothesis, not an identification with the announced absolute shtukas.
-
-The initial work establishes local logarithmic flow estimates and obstructions to their globalization, together with a conditional Legendre Hodge-slope reduction. In particular, known exceptional abc triples rule out globalizing the exact local budgets without additional arithmetic loss; the viable target is an independently proved error of order $\varepsilon h+C_\varepsilon$ for each $\varepsilon>0$. No global arithmetic Hodge comparison or new positivity theorem has been obtained.
-
-**Current research priority.** [CP-041](checkpoints/CP-041-C05-priority-audit.md) identifies higher Eisenstein classes and their monodromy as the leading constructive comparison candidate, coordinated with the independent [GRH covolume investigation](research/grh-comparison/README.md). The coefficient-metric lattice estimates have been audited and sharpened. [CP-043](checkpoints/CP-043-reduced-residue-carrying.md) constructs the exact reduced-support relative determinant on these classes, while showing the obstruction to using the coefficient metric for short columns. [CP-044](checkpoints/CP-044-full-support-comparison.md) establishes the nondegenerate selected real regulator metric and matches its absolute covolume to the full reduced radical. The height term is only the real cusp height; a balanced prime family obstructs uniformly short full-rank columns even in that metric. The missing finite-height comparison and a nonzero relative filtered/derived correspondence remain open. The exploratory branch is not merged.
-
-The subproject complements, rather than replaces, the Kummer–Frobenius and capacitary routes. See its [mathematical audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry/AUDIT.md), [corrected research specification](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry/HANDOFF.md), [issue #8](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/8) and [PR #9](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/9). Keep conjectural developments on the topic branch until reviewed; integration of the subfolder into main requires a separate decision.
 
 ## Current mathematical status
 
@@ -133,7 +165,7 @@ The subproject complements, rather than replaces, the Kummer–Frobenius and cap
 h_\psi^{\mathrm{st}}\le(1+\varepsilon)(r_K+d_K)+C_{g,n,D,\varepsilon}.
 ```
 
-Here $`r_K`$ counts each prime of bad marked reduction once, $`d_K`$ is the normalized logarithmic discriminant, and the degree of the ground field is bounded by $D$. This statement contains sharp abc in the four-pointed rational case and would imply the curve case of Vojta. See [the precise target](manuscript/16-global-cornerstone.md). Its proof does not follow from the local comparisons.
+Here $`r_K`$ counts each prime of bad marked reduction once, $`d_K`$ is the normalized logarithmic discriminant, and the degree of the ground field is bounded by $D$. This statement contains sharp abc in the four-pointed rational case and would imply the curve case of Vojta. See [the precise target](manuscript/16-global-cornerstone.md). Its proof does not follow from the local comparisons. The [primary C/D programme](#main-research-direction--additive-period-geometry-f05c-c) now supplies the leading constructive candidate for the required comparison; the other results below support or constrain that search.
 
 ### Arithmetic differential and global comparison
 
@@ -167,7 +199,9 @@ For ramified coefficients, [Chapter 41](manuscript/41-ramified-frobenius-graph.m
 
 [Chapter 22](manuscript/22-effective-spectral-reduction.md) gives bounded-support self-adjoint operators with compact resolvent, an explicit negative-index bound and failure semidecision. [Chapter 28](manuscript/28-window-spectral-certificates.md) proves computable convergent lower and upper window-eigenvalue bounds, with an exact Dirichlet-character certificate; [Chapter 33](manuscript/33-spectral-implementation-and-strictness.md) implements general finite-parameter certification and proves strict positivity of each bounded window conditional on global positivity. [Chapter 39](manuscript/39-spectral-shift-energy.md) expresses the Archimedean term as positive increment energy, with sharp compressed-shift bounds and an exact conductor-43 window certificate. [Chapter 43](manuscript/43-asymptotic-spectral-sign.md) shows that failure of signed positivity forces linear or exponential window instability; a sublinear global lower bound is an equivalent open target. [Chapter 49](manuscript/49-twist-averaged-spectral-cancellation.md) proves growing-window positivity after averaging twists, and [Chapter 60](manuscript/60-fixed-representation-modulation-average.md) gives a fixed-representation modulation-average bound. Neither proves positivity of the original unaveraged form.
 
-The high-priority [GRH mechanism investigation](research/grh-comparison/README.md) studies Alpöge's earlier method through Sernau and collaborators' pinned rewrite. Its source audit, dependency diagram and local cycle/rank/covolume transfer lemmas are available; constructing shortness, abundance and the lower covolume estimate for the same new arithmetic object remains open. [Chapter 61](manuscript/61-prime-sum-landau-transfer.md) gives a conditional fixed-field prime-sum route to off-line Artin nonvanishing, distinct from signed spectral positivity. The required prime-sum bound, critical-line pole exclusion and global geometric trace are not proved.
+The coordinated high-priority [GRH mechanism investigation](research/grh-comparison/README.md) studies Alpöge's earlier method through Sernau and collaborators' pinned rewrite. Its source audit, dependency diagram and local cycle/rank/covolume transfer lemmas are available; constructing shortness, abundance and the lower covolume estimate for the same new arithmetic object remains open. [Chapter 61](manuscript/61-prime-sum-landau-transfer.md) gives a conditional fixed-field prime-sum route to off-line Artin nonvanishing, distinct from signed spectral positivity. The required prime-sum bound, critical-line pole exclusion and global geometric trace are not proved.
+
+[CP-042](checkpoints/CP-042-projection-inertia-smoothing.md) also records the exact finite-packet projection cost, continuous inertia torsion comparison and actual compact-type smoothing frames, with explicit limitations. These do not solve the prioritized arithmetic Hodge comparison or unrestricted spectral estimate.
 
 ### Conditional consequences and verification
 
@@ -288,5 +322,3 @@ These ten consequences are not claimed as our discoveries. Some are given fresh 
 We welcome rigorous corrections, counterexamples and independently checked proofs. Read [WORKFLOW.md](WORKFLOW.md) before opening a pull request. Original repository material is licensed under [Creative Commons Attribution 4.0 International](LICENSE). Third-party works and linked statement files retain their own licenses; they are not redistributed here.
 
 Choose a bounded task in the [master plan](MASTER_PLAN.md) and follow the [agent instructions](AGENTS.md). Use focused pull requests and distinguish verified proofs, conditional deductions and exploratory ideas. Keep the thematic mathematical status above current, and record historical developments in the [master-plan change log](MASTER_PLAN.md#change-log) and [research checkpoints](checkpoints/README.md), rather than appending them to this collaboration section.
-
-[CP-042](checkpoints/CP-042-projection-inertia-smoothing.md) records the exact finite-packet projection cost, continuous inertia torsion comparison and actual compact-type smoothing frames, with explicit limitations. These do not solve the prioritized arithmetic Hodge comparison or unrestricted spectral estimate.

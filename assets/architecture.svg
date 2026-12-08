@@ -1,16 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
-<title id="title">Research architecture</title><desc id="desc">Local cyclotomic and logarithmic structures converge toward an open global comparison. Arithmetic and spectral applications are separate goals.</desc>
-<rect width="1000" height="420" rx="18" fill="#f3f6fa"/>
-<g font-family="system-ui, sans-serif" text-anchor="middle">
-<text x="500" y="35" font-size="15" font-weight="700" fill="#344960" letter-spacing="2">LOCAL STRUCTURES</text>
-<rect x="70" y="58" width="400" height="88" rx="12" fill="#e1edfc" stroke="#4876ab" stroke-width="2"/>
-<text x="270" y="91" font-size="23" font-weight="700" fill="#163959">Cyclotomic geometry</text><text x="270" y="120" font-size="17" fill="#36536d">Frobenius lifts · divided jets · gluing</text>
-<rect x="530" y="58" width="400" height="88" rx="12" fill="#dff1ed" stroke="#398b7b" stroke-width="2"/>
-<text x="730" y="91" font-size="23" font-weight="700" fill="#164c44">Logarithmic geometry</text><text x="730" y="120" font-size="17" fill="#365f57">Conductor · different · adelic norms</text>
-<path d="M270 146V170H500M730 146V170H500V188" fill="none" stroke="#64788d" stroke-width="2.5"/><path d="M492 180L500 190L508 180" fill="none" stroke="#64788d" stroke-width="2.5"/>
-<rect x="235" y="190" width="530" height="85" rx="12" fill="#fff1d9" stroke="#b57a23" stroke-width="2" stroke-dasharray="7 4"/>
-<text x="500" y="220" font-size="23" font-weight="700" fill="#805317">Global geometric comparison</text><text x="500" y="250" font-size="17" fill="#805317">OPEN · nonvanishing and quantitative positivity</text>
-<path d="M500 275V304H270V325M500 304H730V325" stroke="#64788d" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>
-<rect x="70" y="325" width="400" height="66" rx="11" fill="#ffffff" stroke="#8c9aaa"/><text x="270" y="350" font-size="19" font-weight="700" fill="#344960">Arithmetic inequalities</text><text x="270" y="374" font-size="15" fill="#536679">abc · Vojta · effective heights</text>
-<rect x="530" y="325" width="400" height="66" rx="11" fill="#ffffff" stroke="#8c9aaa"/><text x="730" y="350" font-size="19" font-weight="700" fill="#344960">Spectral programme</text><text x="730" y="374" font-size="15" fill="#536679">Requires additional descent and cohomology</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="650" viewBox="0 0 1160 650" role="img" aria-labelledby="title desc">
+<title id="title">Primary additive-period research architecture</title>
+<desc id="desc">Additive-period geometry is the primary constructive route. Cyclotomic and Kummer–Steinberg geometry and stable logarithmic geometry support a coordinated GRH comparison. Full-height and weight-changing comparisons are open. Arithmetic applications are conditional; the spectral programme requires separate Galois and trace theory.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#62758a"/></marker></defs>
+<rect width="1160" height="650" rx="18" fill="#f3f6fa"/>
+<g fill="none" stroke="#62758a" stroke-width="2" marker-end="url(#arrow)">
+<path d="M580 77V109"/>
+<path d="M485 77V92H160V109"/>
+<path d="M675 77V92H1000V109"/>
+</g>
+<g fill="none" stroke="#62758a" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)">
+<path d="M580 237V276"/>
+<path d="M160 237V318H325"/>
+<path d="M1000 237V318H835"/>
+<path d="M580 366V406"/>
+<path d="M580 490V529"/>
+<path d="M70 237V404"/>
+</g>
+<g font-family="system-ui, sans-serif" text-anchor="middle" fill="#25394e">
+<rect x="325" y="20" width="510" height="57" rx="12" fill="#ffffff" stroke="#899bad"/>
+<text x="580" y="54" font-size="21" font-weight="650">Integers and number fields · a + b = c</text>
+<rect x="25" y="110" width="270" height="127" rx="12" fill="#e1edfc" stroke="#4876ab" stroke-width="1.7"/>
+<text x="160" y="135" font-size="13" font-weight="700" letter-spacing="1" fill="#36536d">SUPPORTING FOUNDATIONS (A)</text>
+<text x="160" y="163" font-size="19" font-weight="700">Cyclotomic / Habiro</text>
+<text x="160" y="185" font-size="17">Kummer–Steinberg</text>
+<text x="160" y="211" font-size="14">Frobenius · gluing · extensions</text>
+<rect x="325" y="110" width="510" height="127" rx="12" fill="#dff1ed" stroke="#347e69" stroke-width="3"/>
+<text x="580" y="134" font-size="13" font-weight="700" letter-spacing="1.5" fill="#245b4e">PRIMARY CONSTRUCTIVE ROUTE (C)</text>
+<text x="580" y="165" font-size="25" font-weight="700" fill="#164c44">Additive-period geometry</text>
+<text x="580" y="192" font-size="16" fill="#305b53">Higher Eisenstein classes · local monodromy</text>
+<text x="580" y="215" font-size="16" fill="#305b53">Intrinsic real regulator · reduced support</text>
+<rect x="865" y="110" width="270" height="127" rx="12" fill="#e7edf3" stroke="#8293a5" stroke-width="1.7"/>
+<text x="1000" y="135" font-size="13" font-weight="700" letter-spacing="1">SUPPORTING GEOMETRY</text>
+<text x="1000" y="163" font-size="19" font-weight="700">Stable logarithmic models</text>
+<text x="1000" y="185" font-size="17">Capacity (secondary route B)</text>
+<text x="1000" y="211" font-size="14">Conductor · different · norms</text>
+<rect x="325" y="276" width="510" height="90" rx="12" fill="#eaf3f3" stroke="#347e69" stroke-width="1.7"/>
+<text x="580" y="305" font-size="21" font-weight="700">Coordinated GRH comparison (D)</text>
+<text x="580" y="331" font-size="16">Shortness · abundance · lower covolume</text>
+<text x="580" y="351" font-size="14">Simultaneous control on the same object: OPEN</text>
+<rect x="325" y="406" width="510" height="84" rx="12" fill="#fff1d9" stroke="#b57a23" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="580" y="436" font-size="22" font-weight="700" fill="#805317">Global arithmetic comparison: OPEN</text>
+<text x="580" y="462" font-size="15" fill="#805317">Full height · integral descent · nonzero weight-changing map</text>
+<rect x="325" y="529" width="510" height="66" rx="12" fill="#ffffff" stroke="#899bad"/>
+<text x="580" y="553" font-size="19" font-weight="700">Conditional arithmetic applications</text>
+<text x="580" y="579" font-size="16">abc · Vojta · effective heights and further deductions</text>
+<rect x="25" y="405" width="270" height="112" rx="12" fill="#ffffff" stroke="#899bad" stroke-dasharray="7 4"/>
+<text x="160" y="428" font-size="12" font-weight="700" letter-spacing="1">SEPARATE PROOF OBLIGATION</text>
+<text x="160" y="454" font-size="19" font-weight="700">Spectral programme: OPEN</text>
+<text x="160" y="479" font-size="14">Galois realization · trace</text>
+<text x="160" y="499" font-size="14">Unrestricted positivity / zero location</text>
+<text x="580" y="628" font-size="14" fill="#536679">Solid: research organization. Dashed: supporting or unproved comparisons and conditional applications.</text>
 </g></svg>
