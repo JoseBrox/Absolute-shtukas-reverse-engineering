@@ -46,5 +46,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [39](39-spectral-shift-energy.md) | Exact gamma increment energy, compressed shift bound and rational certificate |
 | [40](40-low-degree-stable-atlas.md) | Low-degree stable Hilbert atlas and exact nodal-family relations |
 | [41](41-ramified-frobenius-graph.md) | Ramified first-stage Frobenius graph, periodic Tor and wild action |
+| [42](42-mirror-finite-differences.md) | Common integral mirror stencils and all-order inner residue obstruction |
+| [43](43-asymptotic-spectral-sign.md) | Asymptotic window instability and equivalent sublinear spectral criterion |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

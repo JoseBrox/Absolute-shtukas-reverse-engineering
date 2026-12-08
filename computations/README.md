@@ -140,3 +140,14 @@ p=11, e=110: Tor dimension 100; nontrivial wild action on both parities verified
 ```
 
 The latter checks the explicit finite residue matrix and cyclotomic wild action; the general Tor formula is proved in Chapter 41. Both scripts use only Python standard-library exact arithmetic. The imported parallel-branch scripts and original execution reports are indexed in the [parallel archive](../checkpoints/F0-5c-parallel-research.md); the complete imported suite has not been independently rerun.
+
+## All-order mirror stencils
+
+Run `python3 computations/check_mirror_stencils.py`. Exact executed output:
+
+```text
+20200 exact Stirling denominator checks.
+23 exact normalized mirror-stencil congruences, including orders above p.
+```
+
+The first loop verifies the block-count identity and denominator bound through n=100 at four primes. The second computes actual mirror coefficients and products modulo the required prime powers through degree 11, then compares the normalized quotient with its Hasse derivative. This does not certify analytic continuation or an adelic capacity gain. The general proof is in Chapter 42.

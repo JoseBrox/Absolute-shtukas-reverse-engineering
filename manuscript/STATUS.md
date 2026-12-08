@@ -39,6 +39,7 @@ Vocabulary:
 | GP2 | Function-field logarithmic differential degree inequality | Known argument reproduced | Ch. 16 |
 | GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |
 | AD1–4 | Arithmetic logarithmic quotient, exact slope identity and congruence index | Proved here (Pasten-style input; no abc bound) | Ch. 18; lower slope bound open |
+| MS1–4 | Nonalgebraic A-analytic mirror stencils and all-order inner-boundary obstruction | Proved here; 20,200 denominator and 23 modular checks | Ch. 42; outer continuation/net gain open |
 | CA1–2 | Uniform Cartier detector and nonzero-residue primitive A-analyticity obstruction | Proved here using established graph-size formula | Ch. 38; positive capacity estimate open |
 | TN1–3 | Arbitrary finite étale codifferent minimum quotient slope and exact least trace-comparison norm to any line | Proved here; independent review pending | Ch. 34; sharp target slope open |
 | KS1–4 | Kummer codifferent has nonnegative minimum quotient slope; trace refinement; conditional transfer to T | Source slope and trace proved; target comparison open | Ch. 30; no GP proof |
@@ -76,6 +77,7 @@ Vocabulary:
 | F0.7 | Intrinsic nonabelian absolute descent | Literal Habiro localized finite étale subcategory classified; twisted finite-stage realization on arithmetic opens; ramified/full realization open | Chs. 4, 12, 17, 21, 26–27, 32, 35 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
 | WC1–4 | Convergent finite-matrix lower/upper spectral certificates and exact odd-character example | Proved here; example executed; see implemented extension in Ch. 33 | Ch. 28; routines now implemented in Ch. 33; unrestricted sign open |
+| AS1–4 | Linear/exponential window instability on failure; equivalent sublinear lower-bound criterion | Proved here using signed divisor and compact cutoff | Ch. 43; required bound open |
 | SE1–4 | Exact gamma increment energy and sharp individual compressed shift norm; window lower certificate | Proved here; exact character-43 test executed | Ch. 39; unrestricted sign open |
 | SC1–4 | Rational lower/upper window certificates and conditional strictness on each window | Implemented and tested; strictness conditional on global positivity | Ch. 33; no unrestricted sign proof |
 | F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open; bounded-window certificates implemented, conditional strictness and exact shift-energy bounds proved | Chs. 4, 12, 17, 22, 28, 33, 39 |
