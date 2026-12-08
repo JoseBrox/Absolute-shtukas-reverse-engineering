@@ -47,6 +47,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-041](CP-041-C05-priority-audit.md) | F0.5c-C/D: CP-C05 reassessment | Actual arithmetic lattice; sharper finite budgets; Hodge bridge open |
 | [CP-042](CP-042-projection-inertia-smoothing.md) | F0.5c-D/F0.7/F0.5d/F0.6: recovered continuation | Projection, inertia torsion, explicit smoothing; global targets open |
 | [CP-043](CP-043-reduced-residue-carrying.md) | F0.5c-C/D: reduced-support determinant | Exact relative determinant, correction and rank; coefficient shortness obstruction; Hodge bridge open |
+| [CP-044](CP-044-full-support-comparison.md) | F0.5c-C/D/A: full-support real metric and local comparison | Selected nondegenerate regulator, matched radical and absolute covolumes, local boundary comparison; finite-height and relative operation open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

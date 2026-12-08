@@ -240,3 +240,7 @@ t=2: ranks [8, 17, 26]; quadratic relations 19; cubic relations 94; cubic produc
 ~~~
 
 Both use exact integer or rational arithmetic. The first is a cyclic field test of GT6/CI2, not a global Steinberg different computation or independent continuous cohomology computation. The second checks actual multiplication relations in the specified separating family, not the universal stable atlas. Proofs of the general statements are separate.
+
+## CP-044 common comparison checks
+
+Executed `python3 research/grh-comparison/check_common_comparison.py` with Python 3.13.5, SymPy 1.14.0, mpmath 1.3.0: 1,681 character, 3,288 CRT, 126 tame lattice, 84 cross-weight, 136 central homotopy and 353,660 divided-power range cases (358,975 exact cases); 56 high-precision numerical Fourier consistency checks. Script SHA-256 `e2528220ba093cb3b74e80589af286d39dfa17820abca9f4cc2be223747ab85f`. These are exact finite algebraic identities and noncertified numerical consistency tests, not computations of actual period rings or a proof of the global comparison. The analytic/local proofs and their dependencies are separately recorded in [CP-044](../checkpoints/CP-044-full-support-comparison.md).
