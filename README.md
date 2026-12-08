@@ -182,3 +182,5 @@ We welcome rigorous corrections, counterexamples and independently checked proof
 **Latest foundation:** [Chapter 13](manuscript/13-intrinsic-disc-metric.md) proves the qualitative two-sided comparison with the stable cotangent metric, including potential stable descent. The sharp global cotangent-degree estimate and the independent analytic trace theorem remain open.
 
 [Controlled stable reduction](manuscript/14-controlled-descent.md) now gives a bounded-degree extension and an explicit additive bound for its conductor/discriminant cost. [Effective charts](manuscript/15-effective-charts.md) gives a terminating scale-bound algorithm given finite algebraic presentations. Neither supplies the missing global positivity theorem.
+
+**Central open problem:** [Chapter 16](manuscript/16-global-cornerstone.md) identifies the sharp arithmetic stable cotangent degree inequality (GP) and proves a limitation of fixed algebraic comparisons. Its implication to curve Vojta is conditional. Exact local Frobenius tests and the metric comparison do not prove GP.

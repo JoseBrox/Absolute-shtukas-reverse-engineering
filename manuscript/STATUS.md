@@ -34,7 +34,11 @@ Vocabulary:
 | I3 | Normalized marked discs at smooth sections of reduced nodal models | Proved here; no smooth reduction of the entire curve asserted | Ch. 9 |
 | U1 | Regular normalized high-pole lifts after normalized blowup in stable families | Proved here, using I2 in equal characteristic zero; independent review pending | Ch. 10 |
 | U2 | Uniform one-sided Archimedean comparison to a cotangent metric on compact base subsets | Proved here for specified algebraic stable families; no reverse or conductor estimate | Ch. 10 |
-| F0.5 | Intrinsic global positivity | Open | Chs. 3, 7–8; independent global estimate missing |
+| F0.5 / GP | Intrinsic global positivity for the stable cotangent line | Open | Ch. 16; independent global estimate missing |
+| GP1 | Stable cotangent inequality implies fixed-curve bounded-degree Vojta | Conditional on GP | Ch. 16; comparison constants not made effective |
+| GP2 | Function-field logarithmic differential degree inequality | Known argument reproduced | Ch. 16 |
+| GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |
+| GP4 | Exact divided additive Frobenius valuation and elementary cyclotomic logarithmic derivative | Proved here (elementary) | Ch. 16; not global bounds |
 | S1–S2 | Recover pointed proper curves and smooth marked reduction from formal Laurent algebra conditions | Proved here (classical interpretation); independent review pending | Ch. 13 |
 | S3 | Exact finite-place embedded and positive-genus pole-band radius from the stable cotangent model | Proved here using minimal skeleta | Ch. 13 |
 | S4–S5 | Two-sided qualitative disc–cotangent comparison over stable moduli; invariant stable degree under extension | Proved here, using cusp geometry and U2; uniform effective pole-band constant open | Ch. 13 |

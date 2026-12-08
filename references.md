@@ -50,3 +50,7 @@ References to background results are not exhaustive at this initial stage. Befor
 - J.-P. Serre, *Local Fields*, Ch. III, §6, Proposition 13 and the following upper-bound remark on the different exponent. Chapter 14 includes the calculation needed for the normalized conductor budget.
 - Standard moduli input: Deligne–Mumford–Knudsen stable moduli and their Hilbert-scheme construction using third powers of the logarithmic dualizing line. See D. Abramovich, [Logarithmic geometry and moduli](https://www.math.brown.edu/~abrmovic/LOGGEOM/lectures.pdf), §6.3, for an overview.
 - EFF1–2 use standard finite algebraic algorithms (Gröbner elimination, normalization of finitely generated algebras over number fields, finite module presentations) and the Tarski–Seidenberg decision procedure for real closed fields. They explicitly take certified family/cohomology presentations as input; they do not assert that a universal atlas has already been computed.
+
+## Global comparison target
+
+- Stable universal curve: F. Knudsen, *The projectivity of the moduli space of stable curves, II: The stacks M(g,n)*, Math. Scand. 52 (1983), 161–199. See also J. Kock, [Notes on Psi Classes](https://mat.uab.cat/~kock/GW/notes/psi-notes.pdf), §1.2. The moving-mark logarithmic cotangent twist is computed explicitly by a blowup in GP1. Other inputs in Chapter 16 are the height machine for proper models, logarithmic Riemann–Hurwitz, weak approximation and the splitting-prime case of Chebotarev. The fixed-map obstruction and polynomial identities have direct proofs there.
