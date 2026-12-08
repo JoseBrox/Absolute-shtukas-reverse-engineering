@@ -4,7 +4,7 @@
 
 ## Setting
 
-Let $R$ be a DVR of mixed characteristic with fraction field $K$, uniformizer $\pi$, and residue field $k$. We use the completion of $R$ for local analytic arguments. Let $\mathcal C/R$ be a proper flat curve, whose generic fiber $C$ is smooth, proper and geometrically connected of genus $g\ge1$. Suppose the special fiber is geometrically connected and reduced, and a section $P$ lies in the relative smooth locus.
+Let $R$ be a DVR with fraction field $K$ of characteristic zero (mixed or equal characteristic), uniformizer $\pi$, and residue field $k$. We use the completion of $R$ for local analytic arguments. Let $\mathcal C/R$ be a proper flat curve, whose generic fiber $C$ is smooth, proper and geometrically connected of genus $g\ge1$. Suppose the special fiber is geometrically connected and reduced, and a section $P$ lies in the relative smooth locus.
 
 These hypotheses hold for a stable nodal marked curve over a DVR. We do not assume the special fiber is irreducible or smooth. Let $u$ be an integral local parameter along the section. After completing at the closed point on the section, the local ring is $\widehat R[[u]]$, with section given by $u=0$. One may choose $u$ algebraically in a neighborhood of the section, so that the morphism to the affine line with coordinate $u$ is étale near its closed point.
 

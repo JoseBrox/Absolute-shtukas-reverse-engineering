@@ -14,5 +14,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [07](07-principal-parts.md) | Canonical principal parts, finite Gauss valuations and local determinant comparison |
 | [08](08-radius-benchmark.md) | Exact four-pointed radius benchmark and conductor obstruction |
 | [09](09-integral-stabilization.md) | Integral stabilization on reduced nodal models by counting differential zeros |
+| [10](10-family-comparison.md) | Proper modification and uniform one-sided metric comparison in stable families |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

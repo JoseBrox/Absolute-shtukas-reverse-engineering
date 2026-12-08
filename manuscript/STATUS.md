@@ -32,6 +32,8 @@ Vocabulary:
 | I1 | First $2g-1$ Taylor coefficients determine the integral differential norm on a smooth residue disc | Proved here; independent review pending | Ch. 9 |
 | I2 | Integral high-pole principal-part stabilization on models with reduced connected special fiber | Proved here; includes stable nodal models | Ch. 9 |
 | I3 | Normalized marked discs at smooth sections of reduced nodal models | Proved here; no smooth reduction of the entire curve asserted | Ch. 9 |
+| U1 | Regular normalized high-pole lifts after normalized blowup in stable families | Proved here, using I2 in equal characteristic zero; independent review pending | Ch. 10 |
+| U2 | Uniform one-sided Archimedean comparison to a cotangent metric on compact base subsets | Proved here for specified algebraic stable families; no reverse or conductor estimate | Ch. 10 |
 | F0.5 | Intrinsic global positivity | Open | Chs. 3, 7–8; independent global estimate missing |
 | F0.7 | Nonabelian descent | Open; obstruction to naive model | Ch. 4 |
 | F0.8 | Actual L-function trace formula | Open | Ch. 4 |
