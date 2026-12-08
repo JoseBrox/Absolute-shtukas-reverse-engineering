@@ -79,6 +79,7 @@ Vocabulary:
 | WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
 | FE1–3 | Power-compatible finite étale Laurent coefficient covers recover the ordinary Galois category | Proved here; test category only | Ch. 26; Habiro/full absolute base open |
 | HE1–2 | Full-power normalized finite étale classification over the inverse-limit formal Habiro ring | Proved here; stricter than localized modifications | Ch. 27; general absolute descent open |
+| QL1–5 | Iterated q-Witt image bounds, nonadjacent Tor and pro-zero transitions; unramified Frobenius limit | Proved here using actual ghost and perfect-Lambda comparisons; 35 exact enumerations | Ch. 54; full ramified geometry/trace open |
 | HQ1–3 | Actual higher prime-power q-Witt graph, index, nonflatness and periodic Tor | Proved using Wagner's established ghost operations; 75 exact second-stage tests | Ch. 47; full ramified realization open |
 | RG1–4 | Ramified first overlap graph, periodic Tor and nontrivial wild action | Proved for specified test ring; 150 ranks and four wild tests | Ch. 41; higher stages/full realization open |
 | TH1–5 | Twisted finite-stage relative Habiro realization, exact index and full faithfulness on good levels | Proved here using established relative gluing and finite étale lifting; five exact stage checks | Ch. 35; ramified coefficient/full trace open |

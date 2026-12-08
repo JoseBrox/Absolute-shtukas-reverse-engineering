@@ -58,5 +58,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [51](51-configuration-motion-lattice.md) | Simultaneous logarithmic motions, tree determinant and saturation defect |
 | [52](52-fixed-moduli-curve-transfer.md) | Conditional fixed-moduli-curve transfer without anchor restrictions |
 | [53](53-log-tangent-modification.md) | Intrinsic stable log tangent, elementary enlargement and exact forgetful flags |
+| [54](54-qwitt-refinement-and-limit.md) | Nonadjacent q-Witt Tor, actual transitions and unramified Frobenius limit |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

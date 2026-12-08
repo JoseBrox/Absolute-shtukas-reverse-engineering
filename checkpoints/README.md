@@ -38,6 +38,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-032](CP-032-all-order-outer-residues.md) | F0.5c-B: all-order outer stencils | Divided-moment obstruction at every order; different family needed |
 | [CP-033](CP-033-motion-and-fixed-family.md) | F0.5c/F0.6: motion lattice and family transfer | Exact geometric comparison; conditional fixed-family estimates; GP open |
 | [CP-034](CP-034-log-tangent-modification.md) | F0.5c/F0.6: intrinsic log tangent geometry | Actual elementary modification and flag allocation; slope open |
+| [CP-035](CP-035-qwitt-refinement-limit.md) | F0.7: q-Witt refinement and limit | Exact nonadjacent corrections; naive limit loses ramification |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

@@ -190,3 +190,7 @@ Run `python3 computations/check_log_tangent_flags.py` with Python 3 (standard li
 ```
 
 The deterministic cases include four primes, six configuration sizes, ten random integer configurations per size/prime, and two nested collision cases per size/prime. Exact fractions and modular ranks compare the cluster-coordinate lattice with independently generated maximum-tree bases and the prefix projection ranks. This is not a test of the global slope inequality or a formal verification of moduli geometry.
+
+## Nonadjacent q-Witt image budgets
+
+`python3 computations/check_qwitt_refinement.py` (standard-library integer arithmetic) enumerates all residues of the bottom ghost summands in the small Eisenstein rings of QL2 and computes exact modular image lengths. Executed 35 complete residue-enumeration cases with p=2,3,5,7 and the explicitly bounded e,k ranges in the script. It checks the uniform bounds, monotone image index, and exact e<=p case; it does not compute the infinite tower or independently check the derived Tor transitions. Those are proved in Chapter 54.
