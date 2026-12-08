@@ -1,6 +1,6 @@
 # NC4. Polynomial injections over every number field
 
-**Importance:** 8/10. **Status:** full conditional argument below, independent review pending. The rational injection with coefficient 3 is already announced; the extension here is to every number field, uniformly for bounded degree and discriminant, with one rational coefficient 5. We do not claim priority for this deduction. Input: the precise FourTermEquation bound, as transcribed in [AI2](../consequences/announced-implications.md).
+**Importance:** 8/10. **Status:** full conditional argument below, independent review pending. **Provenance: project-developed strengthening, priority unverified.** The existence of polynomial injections over all number fields conditional on Bombieri–Lang is already due to B. Poonen, [*Multivariable polynomial injections on rational numbers*](https://doi.org/10.4064/aa145-2-2), Acta Arith. 145 (2010), 123–127. His Remark 1.7 credits Cornelissen (1999) for the rational binomial implication from four-variable abc; that rational conclusion also appears in the announcement. Our candidate contribution is the specific effective uniform family with coefficient 5, rather than the existence assertion. We have not established priority for that strengthening. Input: the precise FourTermEquation bound, as transcribed in [AI2](../consequences/announced-implications.md).
 
 ## Theorem NC4
 

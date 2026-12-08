@@ -1,8 +1,8 @@
 # NC1–NC2. Effective multi-term S-unit equations and toric Mordell–Lang
 
-**Importance:** 9/10. **Status:** complete conditional mathematical deductions; independent review and Lean formalization pending. These conclusions are not explicitly stated in the release. The qualitative finiteness and coset structure are classical (Evertse–van der Poorten–Schlickewei, Laurent); effectivity in arbitrary length is the point here. We claim no literature priority for the reduction.
+**Importance:** 9/10. **Status:** complete conditional mathematical deductions; independent review and Lean formalization pending. These conclusions are not explicitly stated in the release. The qualitative finiteness and coset structure are classical (Evertse–van der Poorten–Schlickewei, Laurent); effectivity in arbitrary length is the point here. **Provenance: project-developed, priority unverified.** The particular finite recursion using the announced exceptional-relation bound (NC1), and the algorithm for the resulting coset and exponent-lattice description (NC2), were developed in this project. The classical qualitative induction and toric coset structure are not new.
 
-**Only new conjectural input:** EffectiveSubspace.ExplicitBounds.SubspaceTheorem.exists_hyperplane_of_singleBound, with the exact small-height exceptional relation appearing in EffectiveSubspace.lean. Ordinary qualitative Subspace does not provide this finite, computable set of relations.
+**Only conjectural input:** EffectiveSubspace.ExplicitBounds.SubspaceTheorem.exists_hyperplane_of_singleBound, with the exact small-height exceptional relation appearing in EffectiveSubspace.lean. Ordinary qualitative Subspace does not provide this finite, computable set of relations.
 
 ## NC1. Effective solution of every S-unit equation
 
@@ -81,3 +81,5 @@ For an exponential polynomial in integer variables $z_1,\ldots,z_t$ with fixed n
 ### Literature and scope
 
 Classical multiplicative-group finiteness and toric Mordell–Lang give the qualitative structure. The new input needed for the algorithm is exactly the bounded-height relation supplied by the announced EffectiveSubspace, which turns the exceptional-subspace induction into a finite computation. Compare Evertse, Schlickewei and Schmidt, *Linear equations in variables which lie in a multiplicative group*, Annals of Mathematics 155 (2002), 807–836, and Laurent, *Équations diophantiennes exponentielles*, Invent. Math. 78 (1984), 299–327. The effective algorithm above is conditional, not a claim that those papers already supply the required computable height bound in characteristic zero.
+
+For a comparison with known effective results in restricted multi-term cases, see P. Bajpai and M. A. Bennett, [*Effective S-unit equations beyond three terms: Newman's conjecture*](https://doi.org/10.4064/aa230725-14-9), Acta Arith. 214 (2024), 421–458. The literature audit did not establish priority for the exact conditional algorithm in NC1–NC2.

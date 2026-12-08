@@ -54,6 +54,8 @@ This handles even non-linearly-disjoint fields and coincident or nested fields, 
 
 ## AI2. Four-term height bound implies eventual rational polynomial injectivity
 
+**Provenance:** the conditional rational binomial implication was already observed by Cornelissen (1999), as credited in Poonen's [2010 paper](https://doi.org/10.4064/aa145-2-2), Remark 1.7. This note specializes the argument to the exact announced FourTermEquation bound, not a new implication.
+
 **Input:** FourTermEquation.Arithmetic.PlaneOctic.OffLines and HeightLe (FourTermEquation.lean). For $N\ge7$, $N\ne8$, coefficient vector $c\in(F^\times)^4$, and nonzero tuple $x$ with $\sum_i c_ix_i^N=0$ and all distinct-index two-term subsums nonzero, the specified bound is
 
 $$N H_F(x)\le H_F(c^{-1})+\operatorname{ack}(13,28)\sum_{\mathfrak p:\,\exists i\,v_{\mathfrak p}(c_i)\ne0}\log N\mathfrak p+\operatorname{ack}(13,[F:\mathbb Q]+29)(1+\log|\operatorname{Disc}F|).$$
@@ -70,4 +72,4 @@ Then $N h(x:y:u:v)\le C_3$. If $N>C_3/\log2$, choose a primitive integer represe
 
 If a pair cancels, the complementary pair also cancels since the total is zero. Matching coefficients (the pair with coefficients 1 and -1, or 3 and -3) give equality of matching variables, and the other matching pair gives the other equality, since odd powers are injective in $\mathbb Q$. For a cross pair, if both terms are nonzero, cancellation would imply that $3$ or $-3$ is an $N$-th power in $\mathbb Q$, impossible by the valuation at 3 for $N>1$. If a cross pair cancels with a zero term, both its variables vanish; its complement is again a cross pair and must also have both variables zero. These exhaust all pairs. Hence every odd integer $N\ge7$ satisfying the displayed strict height threshold works.
 
-This is an alternative, elementary conditional derivation, not an additional result of the release. A genuinely broader result over all number fields, with coefficient 5, is proved in [NC4](../new-consequences/polynomial-injections.md).
+This is an alternative, elementary conditional derivation, not an additional result of the release. An effective uniform binomial strengthening over number fields, with coefficient 5 (priority unverified), is proved in [NC4](../new-consequences/polynomial-injections.md).

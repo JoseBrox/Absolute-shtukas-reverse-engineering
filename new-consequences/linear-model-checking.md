@@ -1,6 +1,6 @@
 # NC9. Full algebraic model checking for linear dynamics
 
-**Importance:** 8/10. **Status:** direct complete conditional reduction, using the announced computability of the full Skolem zero set and the standard automata theorem for monadic second-order logic on words.
+**Importance:** 8/10. **Provenance: already known in the literature.** Luca–Ouaknine–Worrell (2022), Corollary 6 and Theorem 7, establish this conditional reduction from a Skolem oracle; they also explain the extension to complex-algebraic systems. **Status:** direct conditional deduction specialized to the announced full integer Skolem zero-set algorithm, with the encoding spelled out below.
 
 ## Problem and theorem
 
@@ -56,4 +56,4 @@ This proves decidability for all the stated specifications, not merely existenti
 
 The observation language is algebraic equalities and their Boolean combinations (so disequalities are included), not arbitrary polynomial sign inequalities. The initial state and update are fixed, not existentially quantified over all possible algebraic inputs; the update is affine linear, not an arbitrary polynomial map. The zero-set algorithm, not just a black-box answer to the ordinary Skolem decision question, suffices here.
 
-For related known reductions see *Algebraic Model Checking for Discrete Linear Dynamical Systems*, [DOI:10.1007/978-3-031-15839-1_1](https://doi.org/10.1007/978-3-031-15839-1_1). The argument above spells out the tensor-power and restriction-of-scalars reductions directly, so it only uses that literature for context, not as an unverified missing step.
+F. Luca, J. Ouaknine and J. Worrell, *Algebraic Model Checking for Discrete Linear Dynamical Systems*, FORMATS 2022, [DOI:10.1007/978-3-031-15839-1_1](https://doi.org/10.1007/978-3-031-15839-1_1), Corollary 6 and Theorem 7, explicitly establish the implication from Skolem oracles. Our proof is a self-contained rederivation with concrete integer tensor and restriction-of-scalars encodings, not a claim to have discovered the conditional implication.

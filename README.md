@@ -138,31 +138,42 @@ The scalar coefficient Frobenius of C1 cannot itself realize noncommuting Galois
 
 The Dedekind quotient and compositum quotient, and eventual odd-power injectivity of $x^N+3y^N$ over $\mathbb Q$, were **already explicitly announced**. The deductions in Part I show dependencies rather than new conclusions. The complete mathematical arguments, including ramified Euler factors, non-Galois composita and all zero/cancellation cases, are in [announced implications](consequences/announced-implications.md).
 
-## Part III — Additional consequences beyond the 41-file announcement
+## Part III — Further conditional consequences outside the 41-file announcement
 
-See the dedicated [new-consequences directory](new-consequences/README.md) for exact assumptions, proofs and references. All results remain conditional on the corresponding announced inputs; no priority claim is implied by inclusion here.
+The [proof directory](new-consequences/README.md) separates **research provenance** from proof status. A result absent from Alpöge's statement bundle is not necessarily new to mathematics. The following classification reflects a targeted literature audit, not a proof of priority.
 
-| Additional result | Importance | Conditional route |
-| --- | ---: | --- |
-| Effective arbitrary-length S-unit equations | 9/10 | Effective Subspace's bounded-height relation, effective Northcott enumeration and strictly descending recursion |
-| Effective toric Mordell–Lang; fixed-base exponential Diophantine equations | 9/10 | S-unit ratios on minimal zero-sum blocks; explicit monomial lattices via Smith normal form |
-| Effective Fermat–Catalan | 9/10 | Rational abc and the uniform reciprocal-sum gap $1-41/42$ |
-| Effective weak Hall and Pillai | 8/10 | Rational abc applied to normalized differences of powers |
-| Polynomial injections over every number field | 8/10 | Four-term estimate, bounded-degree height gap, and a coefficient-5 root-of-unity argument |
+### III.A. Consequences developed in this project — candidates for original contributions
 
-| Non-Wieferich primes: effective logarithmic lower bound for every base | 8/10 | Rational abc and cyclotomic factors |
-| Artin primitive roots, uniform counts, polylogarithmic least prime and bounded gaps | 10/10 | ERH via Hooley, Fan–Pollack and Pollack |
-| Polynomial Morton–Silverman uniform boundedness and dynamical Lang | 9/10 | Vojta implies generalized abc; Looper's theorem for fixed fields |
-| Squarefree values and almost one distinct quadratic field per input | 9/10 | Rational abc via Granville and Poonen |
-| Algebraic model checking of linear and affine dynamics | 8/10 | Integer tensor-power recurrences, effective Skolem zero sets and Büchi automata |
-| Critical-strip RH for finite-image Artin L-functions | 9/10 | ERH + Artin holomorphy and regular-representation factorization |
-| Eventual primitive prime divisors in polynomial orbits | 8/10 | Number-field abc via Gratton–Nguyen–Tucker |
+We derived the following three results from the specific quantitative forms in the release, rather than obtaining their exact formulations by invoking a published implication. Classical ingredients and overlapping prior results are credited below. We have not established that these precise conditional deductions are unprecedented in the literature; they are candidates for novelty, not certified priority claims.
 
-**Separate provisional consequence (10/10):** [Hilbert's tenth problem over every quadratic number field](new-consequences/hilbert-tenth-quadratic.md), via number-field abc and the November 2026 Pasten–Vidaux preprint, including its recent Diophantine-definability inputs. This chain has not been independently audited and is not included in the established literature deductions.
+| ID | Project-developed result | Importance | What the project adds |
+| --- | --- | ---: | --- |
+| NC1 | [Effective arbitrary-length S-unit equations](new-consequences/effective-toric-mordell-lang.md) | 9/10 | A finite recursive algorithm from the released bounded-height exceptional relation, for any number field, finite prime set and number of terms. Qualitative finiteness and the exceptional-subspace induction are classical. |
+| NC2 | [Effective toric Mordell–Lang and fixed-base exponential Diophantine equations](new-consequences/effective-toric-mordell-lang.md) | 9/10 | From NC1, compute the actual finite union of subgroup cosets, including exponent lattices via Smith normal form, rather than only proving its existence. The qualitative toric theorem is classical. |
+| NC4 | [Explicit binomial polynomial injections over number fields](new-consequences/polynomial-injections.md) | 8/10 | For bounded field degree and discriminant, compute a common prime threshold such that every prime exponent above it gives the injection $X^N+5Y^N$. The conditional **existence** of polynomial injections over all number fields was already proved by Poonen (2010), and the rational binomial case was noted by Cornelissen (1999). Our candidate contribution is the particular effective, uniform binomial strengthening. |
 
-The proof directory distinguishes direct mathematical deductions, applications of published theorems, and this provisional preprint-dependent result. "New" means not explicitly asserted in the 41-file bundle, not new to the literature.
+### III.B. Consequences already known in the literature
 
-The scores indicate importance, not confidence. The new-consequences notes are kept outside the 41-target catalogue; the [status ledger](manuscript/STATUS.md) governs the current foundational work.
+These ten consequences are not claimed as our discoveries. Some are given fresh elementary proofs with the release's explicit constants; others use the cited published theorems.
+
+| ID | Known consequence | Importance | Prior work / conditional route |
+| --- | --- | ---: | --- |
+| NC3a | Effective Fermat–Catalan finiteness | 9/10 | Classical consequence of abc; we substitute the announced constant to give an explicit symbolic search bound. |
+| NC3b | Effective weak Hall | 8/10 | Classical abc implication; explicit constant calculated here. |
+| NC3c | Effective Pillai | 8/10 | Classical abc implication; see Waldschmidt; explicit bound calculated here. |
+| NC5 | Logarithmically many non-Wieferich primes | 8/10 | Silverman (1988), via abc; a direct proof is included. |
+| NC6 | Artin primitive roots, uniform counts, least prime and bounded gaps | 10/10 | ERH via Hooley, Fan–Pollack and Pollack. |
+| NC7 | Polynomial Morton–Silverman uniform boundedness and dynamical Lang | 9/10 | Vojta gives generalized abc; Looper's theorem for fixed fields. |
+| NC8 | Squarefree values and almost one distinct quadratic field per input | 9/10 | abc via Granville and Poonen. |
+| NC9 | Algebraic model checking of linear and affine dynamics | 8/10 | Luca–Ouaknine–Worrell (2022), Theorem 7; we spell out the encoding into the released integer Skolem zero-set algorithm. |
+| NC11 | Critical-strip RH for finite-image Artin L-functions | 9/10 | Standard Artin formalism from ERH and Artin holomorphy. |
+| NC12 | Eventual primitive prime divisors in polynomial orbits | 8/10 | Number-field abc via Gratton–Nguyen–Tucker. |
+
+### III.C. Known implication in recent literature, pending audit
+
+**Hilbert's tenth problem over every quadratic number field (NC10, 10/10):** [precise reduction and caveat](new-consequences/hilbert-tenth-quadratic.md). This is an implication stated in the November 2026 Pasten–Vidaux preprint, not our discovery. Its recent Diophantine-definability inputs have not been independently audited by this project.
+
+**Summary:** three project-developed conditional deductions (NC1, NC2 and the specific strengthening NC4), ten known literature implications, and one provisional literature implication. The distinction concerns provenance, not proof strength: all depend on the indicated announced hypotheses, and the proof notes have not received independent review or Lean kernel verification. The scores measure mathematical importance. The [status ledger](manuscript/STATUS.md) governs the current foundational work.
 
 ## Collaboration and license
 
