@@ -1,5 +1,7 @@
 # AP38 — Actual vertical specialization of the multiplicative moments
 
+> **CP-C11 structural audit:** AP47 checks the algebra, normalization and Hodge-frame correction but does not independently certify the precise Tsuji/Faltings comparison-ring identification used in AP38's vertical log-PD stalk map. For acceptance purposes the higher actual bad-point filtered formulas (and AP39's application of them) retain that explicit dependency. See [CP-C11](../../checkpoints/F0-5c-C11-higher-boundary-detector.md). The older statements below record the C10 proof argument; this is a source-verification qualification, not a counterexample.
+
 **C-003, CP-C10.** This proves the rational specialization needed in AP34c, with an important correction of frame. We use the actual classical étale polylogarithm comparison of Tsuji, not merely its formal connection, and construct a log-period-ring evaluation at the actual bad point. Independent expert review of the period-ring argument remains pending. The resulting comparison is rational; it is not an integral comparison theorem for an elliptic model.
 
 ## AP38a. The log-point evaluation

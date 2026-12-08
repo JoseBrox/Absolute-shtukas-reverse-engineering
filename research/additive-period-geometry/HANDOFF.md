@@ -1,3 +1,13 @@
+# Live handoff (CP-C11)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-004 acknowledged at main 57d6b781386732e41215bdd853741a25c86be602; see [CP-C11](../../checkpoints/F0-5c-C11-higher-boundary-detector.md). D/main owns the common lower-bound/determinant/abundance argument. A and E retain their separate assignments.
+
+Read [AP42–43](23-higher-boundary-detector.md), [AP44–46](24-relative-wronskian-cones.md), [AP47](25-vertical-comparison-audit.md). The full arithmetic Tate class now has an isolated-point cyclotomic bottom constant; it survives at the two unselected cusps in the alternating detector. At every odd prime an adaptive weight k divisible by four, at most 2(p−1), gives a finite-character nonvanishing certificate. This is placewise selection, not a simultaneous global map. The actual higher filtered bad-point evaluation uses AP38, whose precise comparison-ring identification AP47 leaves conditional for acceptance. The ordinary odd-prime root-of-unity calculation is separate. The full Wronskian still has linear contact; the marked Frobenius cone gives a torsion invariant carrying the ideal cost. Universal cusp specialization gives a common arithmetic boundary target but its fixed norm incurs linear forward loss on the balanced 3-power family. Close the AP47 dependency and C-004 higher integral wild task, then seek a genuinely global realization of the boundary data with A/E. No independent lower bound or AP4/RAG-P1 claim, no merge.
+
+---
+
+Historical handoffs follow.
+
 # Live handoff (CP-C10)
 
 **Before working:** read the [live main mailbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox), including C, A and E inboxes. C-004 acknowledged at main 3a2df469d5f600835cf15326170eeb7240b0372f; see [CP-C10](../../checkpoints/F0-5c-C10-vertical-specialization.md). D/main owns the common determinant/abundance/shortness and independent lower-bound argument.

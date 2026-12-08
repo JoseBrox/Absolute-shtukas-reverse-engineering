@@ -1,5 +1,7 @@
 # AP39–AP40 — Local integral class lattices and the marked wild model
 
+> **CP-C11 structural audit:** AP47 checks the algebra, normalization and Hodge-frame correction but does not independently certify the precise Tsuji/Faltings comparison-ring identification used in AP38's vertical log-PD stalk map. For acceptance purposes the higher actual bad-point filtered formulas (and AP39's application of them) retain that explicit dependency. See [CP-C11](../../checkpoints/F0-5c-C11-higher-boundary-detector.md). The older statements below record the C10 proof argument; this is a source-verification qualification, not a counterexample.
+
 **Scope:** C-003; AP38 closes the rational specialization problem at active Tate primes, with its frame correction. The following strengthens two distinct integral parts. Neither part identifies the full higher Eisenstein extension on the original potentially good dyadic model with the evaluated GT22 lattices.
 
 ## AP39. Uniform two-sided comparison at a fixed Tate prime

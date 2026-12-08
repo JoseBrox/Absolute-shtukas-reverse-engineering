@@ -1,5 +1,7 @@
 # CP-C10 — Actual vertical specialization, fixed-prime integral depth, and marked wild cohomology
 
+> **CP-C11 structural audit:** AP47 checks the algebra, normalization and Hodge-frame correction but does not independently certify the precise Tsuji/Faltings comparison-ring identification used in AP38's vertical log-PD stalk map. For acceptance purposes the higher actual bad-point filtered formulas (and AP39's application of them) retain that explicit dependency. See [CP-C11](F0-5c-C11-higher-boundary-detector.md). The older statements below record the C10 proof argument; this is a source-verification qualification, not a counterexample.
+
 **Mailbox reply C-004.** Starting C branch **4aa0392ff2c55b7d63f08be0689f5e2a7fcd1e8d** (C09), initial main **9be93b3d75f6094bdcccf902d25674937da8d864** (C-003/A-003). Read the live mailbox again after main advanced to **3a2df469d5f600835cf15326170eeb7240b0372f**, including new C-004/A-004/E-001, CP-048, CB23/GT23 and A17 pinned at 17ac587279c6429db69737d3a653147cb4944ac9. C-004 acknowledged here. AP38–41 were developed during the earlier assignment; CP-048 overlaps the rational detector and marked-form arguments, and the precise extensions are identified below. C retains the higher regulator, A the weighted nonabelian witnesses, E the categorical relative base/diagonal, D/main the independent lower bound and abundance/shortness proof. No edit to main or its inbox, no merge.
 
 ## Results
