@@ -17,7 +17,7 @@
 | F0.5d | Prove effectivity of constants and exceptional sets | Bounded-degree stable reduction and effective uniform scale algorithm for supplied atlas/metric presentations (Chs. 14–15); high-pole exceptional locus empty; global sharp effectivity open | Computable parameters with explicit dependence; no circular use of assumed targets |
 | F0.6 | Generalize to number fields, logarithmic curves, higher rank and pluriforms | Open | Normalization and ramification compatible; recover sharp Mordell, Vojta and Subspace target forms |
 | F0.7 | Construct descent separating coefficient Frobenius from Galois realization | Finite ramified constructible Galois descent and inertia trace test proved (Ch. 17); intrinsic absolute realization and wild integral descent open | Nonabelian finite Galois test cases and correct local/Archimedean realizations |
-| F0.8 | Prove trace formula and positivity for actual L-functions | Local Artin factors, signed classical global formula and restricted-support positivity bound proved (Ch. 17); geometric trace and unrestricted positivity open | Identify Weil form, exact local factors, and positive pairing or equivalent estimate |
+| F0.8 | Prove trace formula and positivity for actual L-functions | Local Artin factors, signed classical global formula and restricted-support positivity bound proved (Ch. 17); geometric trace and unrestricted positivity open | Identify the absolute geometric trace and prove the signed Weil form nonnegative for arbitrary support (not merely the restricted RS5 range) |
 
 ### Immediate proof programme for F0.5
 

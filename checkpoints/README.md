@@ -11,9 +11,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-005](CP-005-global-and-spectral.md) | F0.5c–d, F0.7–8: global benchmarks and finite realizations | Weak known bound and local spectral test completed; global proof obligations retained |
 | [CP-006](CP-006-intrinsic-metric.md) | F0.5a–b: intrinsic stable cotangent comparison | Two-sided qualitative comparison proved; sharp bound and effective constants open |
 | [CP-007](CP-007-controlled-descent.md) | F0.5a–d: controlled ramified descent and effective charts | Explicit descent and genus-zero comparison; effective chart algorithm with supplied data |
-
 | [CP-008](CP-008-global-cornerstone.md) | F0.5c: global cornerstone and obstruction | GP open; conditional Vojta transfer; unconditional fixed-map obstruction and Frobenius tests |
-
 | [CP-009](CP-009-ramified-spectral.md) | F0.7–8: ramified realization and spectral criterion | Finite ramified test, signed formula and restricted positivity proved; intrinsic trace and unrestricted positivity open |
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
