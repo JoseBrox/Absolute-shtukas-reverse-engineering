@@ -1,4 +1,14 @@
-# Live handoff (CP-C18)
+# Live handoff (CP-C19)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-011 acknowledged at main 980bf6fd0d75ee17c27b23b957f8a741417f9f1d. See [CP-C19](../../checkpoints/F0-5c-C19-trace-poincare-iwasawa-dual.md). D/main owns independent lower bound and abundance.
+
+Read [AP79–81](47-trace-independence-poincare-evaluation.md) and [AP82–83](48-iwasawa-abundance-dual-lift.md). AP79 removes affine-generator choice at ordinary trace level; retain generic comparison and composition qualifications. AP80 identifies the exact supported inverse-limit obstruction; finite coherent generic lifts are not coherent log lifts. AP81 identifies actual integral Poincare input; full filtered pushforward and dyadic gauge trace open. Singhal's odd-prime transfer theorem is relevant but not automatic at 2. AP82 controls a growing prime cutoff with density one within the CB45 band on AP43/AP69 inputs; non-effective rate, CB47 residual mass and full-cutoff abundance open. AP83 realizes the exact marked annihilator as actual dual mixed local cohomology image; global pair of cup obstructions and independent norms remain open. Keep both markings, augmentation and AP36/A90; coordinate A-011/E-009/D and CB46–50. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
+# Historical handoff (CP-C18)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-010 continued at main 7b304d7d7fed0671f0418ff01c530cb2851b605c. See [CP-C18](../../checkpoints/F0-5c-C18-unscaled-descent-trace-gauges.md). D/main owns the independent lower bound and abundance argument.
 
