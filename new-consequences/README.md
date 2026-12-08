@@ -49,4 +49,4 @@ NC10 is explicitly stated in the cited Pasten–Vidaux preprint. It is not a pro
 
 The direct arguments (NC1–NC5, NC9 and NC11) are written as conditional mathematical deductions; NC6–NC8 and NC12 apply established published theorems with their hypotheses spelled out. None of these 13 conclusions requires an additional unproved conjecture beyond the named announced input, subject to the usual interpretation of the Lean statements. NC10 is separately provisional. None has been independently reviewed or Lean-verified here. The proof status and provenance are separate: a direct proof can rederive a known implication, and a candidate-original conditional implication does not prove its input conjecture.
 
-For other pre-existing exploratory applications see [GAPr](../consequences/greedy-primes.md) and the [explicit Diophantine integers programme](../consequences/diophantine-integers.md); these remain separate partial projects.
+The [explicit Diophantine integers programme](../consequences/diophantine-integers.md) remains a separate partial project.
