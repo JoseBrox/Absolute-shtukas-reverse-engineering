@@ -33,6 +33,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-027](CP-027-low-degree-and-ramified-graph.md) | F0.5d/F0.7: small atlas and ramified graph | Cubic parameter space and three exact fibers; derived first-stage correction |
 | [CP-028](CP-028-stencils-and-spectral-instability.md) | F0.5c-B/F0.8: mirror stencils and asymptotic spectral sign | All-order inner obstruction; equivalent asymptotic criterion; estimates open |
 | [CP-029](CP-029-outer-residues-and-A6.md) | F0.5c: outer divided residues and dense-mixing coordination | Outer obstruction on new range; A6 preserved; GP open |
+| [CP-030](CP-030-clusters-and-higher-qwitt.md) | F0.6/F0.7: clusters and higher q-Witt graphs | Conditional sharp loci; actual integral higher-stage Tor |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

@@ -1,0 +1,9 @@
+# CP-030 — Symmetric triangle transfer and actual higher ramified q-Witt graphs
+
+**Tracks:** F0.6/F0.7. **Status:** elementary cluster comparison and higher-stage derived formulas proved; arithmetic estimates conditional; full absolute realization open.
+
+[Chapter 46](../manuscript/46-cluster-triangle-transfer.md) compares the projective height of all marked differences to the mean of triangle heights by exact ultrametric cluster layer-cake formulas. The coefficient is $(m-2)/(m-s)$ for proper clusters of maximum size $s$ at all places, using a bounded-error surrogate ultrametric at infinity. The mean triangle conductor is exactly the collision-weighted sum over bad primes. Assuming number-field abc, this gives sharp transfer on several loci beyond norm-dominating anchors (simple-pair collisions over fixed fields, or proper clusters of size at most two at all places in bounded degree). It does not imply full moving-moduli GP. 215,266 proper-partition inequalities were checked exactly.
+
+[Chapter 47](../manuscript/47-higher-ramified-qwitt.md) identifies higher prime-power stages with actual q-Witt ghost orders using Wagner's exact sequence and Frobenius/Verschiebung. At each step the new graph has canonical map $\gamma_k$ into the reduction of the lower order, not an iterated ordinary Frobenius on the coefficient residue ring. Exact total index, fibers, periodic Tor and nonflatness are proved. In $C=\mathbb Z_p[t]/(t^p-p)$ the second graph sends $t$ to a nonzero base class even though its coefficient residue Frobenius vanishes. 75 exact second-stage rank tests passed. No identification with a full ramified relative Habiro theory or global trace is claimed.
+
+Next: prove an independent arithmetic inequality, extend the higher-stage corrections to the needed geometric realization and refinement, and continue the independent spectral problem.

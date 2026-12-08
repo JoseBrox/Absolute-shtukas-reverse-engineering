@@ -50,5 +50,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [43](43-asymptotic-spectral-sign.md) | Asymptotic window instability and equivalent sublinear spectral criterion |
 | [44](44-multimarked-conditional-transfer.md) | Conditional multi-marked transfer and sharp integral-anchor locus |
 | [45](45-outer-mirror-divided-residues.md) | Outer mirror stencil divided-residue obstruction through order p²-p |
+| [46](46-cluster-triangle-transfer.md) | Symmetric cluster height comparison and collision-weighted conditional transfer |
+| [47](47-higher-ramified-qwitt.md) | Actual higher ramified q-Witt graph orders and periodic Tor |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

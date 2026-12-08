@@ -155,3 +155,7 @@ The first loop verifies the block-count identity and denominator bound through n
 ## Divided outer mirror stencils
 
 `python3 computations/check_outer_stencils.py` was executed: `8970 exact divided-shift checks, including orders divisible by p.` This verifies the divided-shift formula on polynomial test functions; the residue-character and continuation proofs are in Chapter 45. It does not check the global inequality. The new imported `check_dense_mixing.py` accompanies A6; its original execution is recorded there and has not been independently rerun.
+
+## Cluster and higher q-Witt tests
+
+`python3 computations/check_cluster_transfer.py` was executed: `215266 exact proper-cluster partition inequalities.` `python3 computations/check_higher_qwitt_graph.py` was executed for five primes and fifteen Eisenstein degrees, with 75 exact second-graph matrix rank checks and the five identities recovering a nonzero nilpotent class at e=p. Both use exact arithmetic. Neither tests a global positivity conjecture.
