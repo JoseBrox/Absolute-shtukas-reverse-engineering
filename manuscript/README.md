@@ -37,5 +37,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [30](30-kummer-codifferent-slopes.md) | Nonnegative minimum quotient slopes of Kummer codifferents and trace refinement |
 | [31](31-effective-pluriform-mass.md) | General effective metric comparison via integrable logarithmic cubics |
 | [32](32-localized-habiro-descent.md) | Automatic localized finite étale extension and twisted-relative obstruction |
+| [33](33-spectral-implementation-and-strictness.md) | Rational spectral matrix implementation and conditional strict window positivity |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

@@ -144,3 +144,5 @@ This simple certificate only uses the mass bound (no matrix diagonalization). It
 ## Remaining spectral problem
 
 The finite-window infimum is now a well-defined computable spectral quantity; a negative witness or strictly positive fixed-window lower certificate can be verified without using the zeros. This does not imply that every window is positive, does not address all field extensions uniformly, and does not construct an absolute geometric trace. An independent positive pairing or a genuinely global analytic estimate remains necessary.
+
+**Subsequent implementation:** [Chapter 33](33-spectral-implementation-and-strictness.md) implements the finite lower and trial-upper certificate routines, with a rational step-weight construction and three executed tests. It also proves conditional strictness of each bounded window under global signed positivity. The general automatic search driver and unrestricted positivity are still open.

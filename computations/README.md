@@ -52,3 +52,30 @@ This checks the explicit rational lower digamma symbol, constant bounds and Riem
 ## Higher-layer and coherent Witt defect checks
 
 Run `python3 computations/check_higher_witt.py`. The exact computation checked 77 higher-layer index instances, 5,376 odd-prime carry valuations and congruences, and 3,303 balanced Archimedean inequalities. The ranges are given in the script. These use modular elimination and integer arithmetic; no inference to sharp abc is made.
+
+
+## General certified Artin window routines
+
+[certify_window.py](certify_window.py) implements the finite-matrix lower and polynomial-trial upper bounds of Chapters 28 and 33. Python 3 standard library only; run normally (not with assertions disabled). All arithmetic used for the certificate is rational. No zeros of L-functions are inputs.
+
+The default example is the odd Dirichlet character modulo four at length 1. Executed commands from the repository root:
+
+~~~sh
+python3 computations/certify_window.py --upper
+python3 computations/certify_window.py --data computations/chi5i.json --bits 120 --m 18 --cells 180 --Y 12 --target 1/100
+python3 computations/certify_window.py --data computations/zeta_short.json --bits 100 --m 12 --cells 100 --Y 32 --target 1/100
+~~~
+
+All three printed CERTIFIED lower bound > 1/100. The first, using the default trial polynomial 1-x^2 in the scaled interval, printed the outward hundredth enclosure -11/10, 41/20 for its trial Rayleigh quotient. This gives a valid upper bound on the lowest eigenvalue, not a lower bound on it. The exact operator-error bounds printed by the three lower routines were respectively
+
+~~~text
+3049666411933873081690337/316912650057057350374175801344
+23053802246685074418260299744503/41538374868278621028243970633760768
+949177471389369754258839/1267650600228229401496703205376
+~~~
+
+### Input schema and limits
+
+A JSON file supplies positive rational support length L (use rational strings), positive integer conductor, nonnegative integers d_plus, d_minus, trivial, and a traces array. Each trace entry is [p,j,re_lower,re_upper,im_lower,im_upper] for the actual trace on inertia invariants at prime p and power j, with rational endpoints (integer or rational string). Supply every p^j with j log p < L, including zero traces at ramified primes. These are **assumed certified input data**: the script checks cutoff coverage, but does not calculate the Galois groups or independently verify the conductor and traces. The chi5i and zeta_short files are elementary known examples. Optional trial is a list of [real,imag] rational coefficients of a polynomial in x=2t/L, starting at constant degree, whose value at both endpoints is zero and which is not identically zero.
+
+The lower routine takes a plateau beta, a frequency cutoff Y, numbers of cells and polynomial degree parameter m, working interval precision bits, digamma terms and gamma-n (Euler constant enclosure length). A successful certificate proves the strict target bound over the full form domain. "No lower certificate" does not imply a negative direction. Increasing the cutoff, polynomial order and precision may be needed. The upper routine similarly accepts --upper-Y, --upper-cells and --order. These are finite-parameter implementations: Chapter 33 proves existence of suitable refinements for strict bounds, but no automatic optimized global dovetailing is supplied. Very long windows can be impractical because the elementary prime enumeration and exact rational matrices grow rapidly. This is not a proof of positivity for all windows.
