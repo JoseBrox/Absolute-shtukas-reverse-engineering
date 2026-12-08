@@ -35,8 +35,11 @@ Vocabulary:
 | U1 | Regular normalized high-pole lifts after normalized blowup in stable families | Proved here, using I2 in equal characteristic zero; independent review pending | Ch. 10 |
 | U2 | Uniform one-sided Archimedean comparison to a cotangent metric on compact base subsets | Proved here for specified algebraic stable families; no reverse or conductor estimate | Ch. 10 |
 | F0.5 | Intrinsic global positivity | Open | Chs. 3, 7–8; independent global estimate missing |
-| F0.7 | Nonabelian descent | Open; obstruction to naive model | Ch. 4 |
-| F0.8 | Actual L-function trace formula | Open | Ch. 4 |
+| W1 | Explicit weak radius-height bound for rational marked lines | Unconditional deduction from established S-unit estimate | Ch. 11; not sharp |
+| AFG1 | Finite Galois descent compatible with cyclotomic coefficient maps | Proved here (standard descent applied to test category) | Ch. 12 |
+| AFG2 | Artin local trace and regularized Euler determinant | Proved here (standard local factors and convergent product) | Ch. 12 |
+| F0.7 | Intrinsic nonabelian absolute descent | Open; finite test model proved | Chs. 4, 12 |
+| F0.8 | Global L-function trace formula and positivity | Open | Chs. 4, 12 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |
 | D5 | ERH + Artin implications | Conditional on inputs | Consequences/analytic |

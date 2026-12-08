@@ -8,5 +8,6 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-002](CP-002-principal-parts.md) | F0.5b–d: exact comparison and remaining global estimate | Local comparison proved; singular-model defect resolved under reduced connected hypotheses by CP-003 |
 | [CP-003](CP-003-stabilization.md) | F0.5a–c: integral stabilization and next global step | High-pole integral comparison proved at reduced models |
 | [CP-004](CP-004-family-comparison.md) | F0.5a–d: uniform family lifts and metric comparison | One-sided uniform comparison proved; reverse comparison and conductor bound open |
+| [CP-005](CP-005-global-and-spectral.md) | F0.5c–d, F0.7–8: global benchmarks and finite realizations | Weak known bound and local spectral test completed; global proof obligations retained |
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.

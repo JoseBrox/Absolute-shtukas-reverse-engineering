@@ -17,3 +17,5 @@ For ERH, a possible route is to construct a geometric correspondence associated 
 The announcement mentions Stepanov's method for the new analytic proof, and not a completed Weil-style approach. Thus spectral positivity is one possible research route, not a recovered feature of the unpublished proof. Pursue the divided-jet route in parallel and require an independently verified bridge from interpolation to analytic L-functions.
 
 See [analytic consequences](../consequences/analytic.md) for the conditional Artin factorization implications. The main P0 priority is still the intrinsic arithmetic comparison in Chapter 3.
+
+**Further development:** [Chapter 12](12-finite-realization.md) gives a finite Galois descent construction over an unramified open of Spec Z. It handles the noncommuting test without confusing scalar Frobenius with monodromy and obtains the precise local Artin factors. It also shows why the obvious prime-diagonal determinant does not provide continuation or positivity in the critical strip.
