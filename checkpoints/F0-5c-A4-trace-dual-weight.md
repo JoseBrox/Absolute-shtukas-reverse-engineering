@@ -4,6 +4,8 @@
 
 We use the minimum quotient slope and saturated character degree theorems KS1–3 of [Chapter 30](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c95017c57c1aa3aabd4a2844e2d9ac1e47eb8cd3/manuscript/30-kummer-codifferent-slopes.md), and the actual transverse cohomology and trace of A16–18. We distinguish scalar extension to F, the actual reduced-denominator complex over the etale algebra, and the uncorrected trace codifferent.
 
+**Normalization correction (A6).** In A21–24 below use the actual reduced base radical in the cyclotomic field, rather than ordinary scalar extension of the rational radical at a ramified bad prime. This affects exact finite integrality and trace surjectivity, but only a fixed-field bounded degree term. TN2 gives the same optimization theorem for any target line.
+
 ## A20. A small integral section of the codifferent trace (weight zero)
 
 Fix a number field F containing the ell-th roots of unity, with ell a fixed prime at least 5, D=[F:Q], and the finite etale algebra
@@ -28,11 +30,11 @@ The theorem uses only class group finiteness, Dirichlet's unit theorem, and the 
 
 ## A21. Exact optimum for every F-linear comparison into the transverse line
 
-Return to positive rational primitive triples a+b=c, c>2, u=a/c, v=b/c, R=rad(abc). Keep F fixed as above, and let T_F be the relaxed transverse line of A16 (the scalar extension of the corresponding rational line). It is principal in its W-coordinate:
-$$T_F=W_0 O_F,\quad W_0=c/R,\quad
-\|W\|_\sigma=|W|/\kappa,\quad
+Return to positive rational primitive triples a+b=c, c>2, u=a/c, v=b/c, R=rad(abc). In A21–24 take F=Q(mu_ell) and let T_F be the actual reduced-denominator transverse line of A16. It is principal in its W-coordinate. With R_F the reduced radical ideal of abc in O_F and R_tame the product of rational bad primes other than ell, put
+$$T_F=W_F O_F=cR_F^{-1},\quad W_F=c/(R_{\rm tame}(1-\zeta_\ell)^{1_{\ell|abc}}),\quad
+\|W\|_\sigma=|\sigma W|/\kappa,\quad
 \kappa=\frac{\sqrt3\,c}{(a^2+b^2+c^2)^{1/2}}.$$
-Thus its normalized degree is -log(W_0/kappa). This is the relaxed quotient, not the potentially smaller prime-Leibniz lattice of Chapter 18. The latter has a known effective subpower saturation factor. The sharp lower slope for the relaxed quotient already contains abc.
+Thus its normalized degree is minus the mean of log(|sigma W_F|/kappa); it differs from log R−log c+log kappa by at most log ell. This is the relaxed quotient, not the potentially smaller prime-Leibniz lattice of Chapter 18. The latter has a known effective subpower saturation factor. The sharp lower slope for the relaxed quotient already contains abc. For an arbitrary fixed F and an arbitrary nonprincipal target, use the general frame-and-ideal proof TN2 in Chapter 34.
 
 For any nonzero F-linear map f of the specified metrized lattices, write
 $$\mathcal L(f)=\frac1D\left(\sum_{\sigma:F\hookrightarrow\mathbb C}\log\|f\|_\sigma+
@@ -46,9 +48,9 @@ $$\boxed{\inf_{f\ne0}\mathcal L(f)= -\widehat{\deg}T_F+\tfrac12\log(Nd_{\min}).}
 An integral map attains this minimum, even when A is split or F has nontrivial class group. In particular for an actual Kummer field of degree N the constant is log N, whereas for a split algebra it is (log N)/2.
 
 **Proof.** By nondegeneracy of the trace pairing, every such map uniquely has the form
-$$f_z(w)=W_0\operatorname{Tr}_{A/F}(zw),\qquad 0\ne z\in A.$$
+$$f_z(w)=W_F\operatorname{Tr}_{A/F}(zw),\qquad 0\ne z\in A.$$
 At a finite prime v let m_v(z) be the largest integer with z in pi_v^m_v B_v. Equivalently it is the minimum over nonzero components and primes w above v of floor(v_w(z)/e_w), with zero components ignored. Since B and M are exact trace-dual lattices, the trace functional Tr(z·) on M has image ideal pi_v^{m_v}O_{F,v}. Thus the finite log norm of f_z is -m_v log Nv. At an infinite embedding,
-$$\|f_z\|_\sigma=(W_0/\kappa)N\|z\|_\sigma.$$
+$$\|f_z\|_\sigma=(|\sigma W_F|/\kappa)N\|z\|_\sigma.$$
 This is equality by Cauchy–Schwarz in the mean-square metric, choosing the input proportional to the complex conjugate of the orbit values of z (all embeddings here are complexified). The same formula holds in the real case with conjugate-compatible inputs.
 
 Choose a nonzero component z_i in E_i. At each sigma its d_i absolute values satisfy the arithmetic/geometric mean inequality for squared norms. The full RMS norm is at least sqrt(d_i/N) times their geometric mean. By the product formula in E_i and v_w(z_i)≥e_w m_v at all w, summing over sigma gives
@@ -61,18 +63,18 @@ If the map is equivariant for the Kummer group, with trivial action on T_F, then
 ## A22. Actual trace-nonzero weight-changing maps and their sharp scale
 
 The corrected transverse cohomology of A16–18 is
-$$T_A=W_0 J_A,\qquad J_A=R B R_A^{-1}M,\qquad B\subset J_A\subset M.$$
+$$T_A=W_F J_A,\qquad J_A=R_F B R_A^{-1}M,\qquad B\subset J_A\subset M.$$
 Its mean-square quotient norm is ||W||_sigma/kappa. The ordinary trace T_A→T_F is integral and onto, has operator norm exactly N at infinity and exactly one at all finite places. It commutes with the power transports in A17.
 
 Consider **all** F-linear maps Phi:M_F→(T_A)_F with Tr∘Phi nonzero. From A21 and submultiplicativity,
 $$\mathcal L(\Phi)\ge-\deg T_F+\tfrac12\log(d_{\min}/N).$$
 There is an actual construction with the opposite bound up to the fixed rank constant. Choose e the idempotent of a factor of minimum degree d_min and let
-$$\boxed{\Phi(w)=\frac{W_0}{N}\operatorname{Tr}(e w)\cdot 1_A.}$$
+$$\boxed{\Phi(w)=\frac{W_F}{N}\operatorname{Tr}(e w)\cdot 1_A.}$$
 This has nonzero trace and satisfies Tr∘Phi=f_e, the optimal map in A21. It is obtained by composing the optimal f_e with the section j:T_F→T_A, w↦w/N. That section has infinite norm 1/N and finite norm at most |1/N|_v, since 1∈J_A. Consequently L(j)≤0 by the product formula, and
 $$\mathcal L(\Phi)\le-\deg T_F+\tfrac12\log(Nd_{\min}).$$
 If finite integrality is required rather than bounded poles at primes dividing N, use instead
-$$\Phi_{\rm int}(w)=W_0\operatorname{Tr}(e w)e.$$
-This is integral (both idempotents belong to B), its trace is d_min f_e, and its infinite norm is (W_0/kappa)d_min. Thus L(Phi_int)≤-deg T_F+log d_min. The scalar invariant version e=1 is also integral and equivariant, with bound -deg T_F+log N. These maps transport coherently along the prime-to-ell coefficient isomorphisms; the trace, idempotents (transported once), actual lattices and RMS norms are preserved. In particular the bounded section A20 makes it possible to give an explicit source element of uniformly bounded norm that produces a nonzero transverse trace for the invariant version.
+$$\Phi_{\rm int}(w)=W_F\operatorname{Tr}(e w)e.$$
+This is integral (both idempotents belong to B), its trace is d_min f_e, and its infinite norm is (|sigma W_F|/kappa)d_min. Thus L(Phi_int)≤-deg T_F+log d_min. The scalar invariant version e=1 is also integral and equivariant, with bound -deg T_F+log N. These maps transport coherently along the prime-to-ell coefficient isomorphisms; the trace, idempotents (transported once), actual lattices and RMS norms are preserved. In particular the bounded section A20 makes it possible to give an explicit source element of uniformly bounded norm that produces a nonzero transverse trace for the invariant version.
 
 For fixed F and ell, these are genuine weight-changing maps with the exact scale
 $$\log(c/R)+O_\ell(1)$$
