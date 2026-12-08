@@ -49,6 +49,7 @@ Vocabulary:
 | DSR1 | Explicit bounded-degree stable reduction with additive logarithmic conductor/discriminant loss | Proved here using standard semistability criteria and local different bound | Ch. 14 |
 | DSR2 | Reduction of sharp cotangent inequality to split everywhere-stable models | Conditional on that inequality in the stable case | Ch. 14 |
 | DSR3 | Comparison of actual source genus-zero difference height and stable cotangent degree | Proved here | Ch. 14 |
+| HM1–3 | Uniform explicit metric comparison on the hyperelliptic Weierstrass locus | Proved here using cusp covering, involution and Koebe | Ch. 25; general pointed higher-genus locus open |
 | ELL | Explicit uniform genus-one marked disc–cotangent comparison | Proved here using classical elliptic functions; independent review pending | Ch. 19; upper error $2\pi+\log512$ |
 | EFF1–2 | Effective algebraic lift and uniform scale algorithm with explicit atlas/metric presentations | Proved algorithmically on specified input; implementation and moduli-wide input production pending | Ch. 15 |
 | W1 | Explicit weak radius-height bound for rational marked lines | Unconditional deduction from established S-unit estimate | Ch. 11; not sharp |
@@ -59,6 +60,7 @@ Vocabulary:
 | RS4 | Signed global positivity criterion | Proved here (Weil-type criterion, not positivity) | Ch. 17 |
 | RS5 | Unconditional support-dependent positivity bound and nonabelian example | Proved here | Ch. 17; not unrestricted positivity |
 | WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
+| FE1–3 | Power-compatible finite étale Laurent coefficient covers recover the ordinary Galois category | Proved here; test category only | Ch. 26; Habiro/full absolute base open |
 | F0.7 | Intrinsic nonabelian absolute descent | Open; integral local correction and refinement test established | Chs. 4, 12, 17, 21 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
 | F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open | Chs. 4, 12, 17, 22 |

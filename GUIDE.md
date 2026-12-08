@@ -32,7 +32,7 @@ Locally, the Frobenius defect $(t-t^p)/p$ generates a lattice enlargement by ind
 
 Normalized discs on a marked curve have a high-order band of Laurent expansions with bounded coefficients. We constructed such discs and a canonical comparison with high principal parts, even across reduced nodal degeneration. At finite places of stable reduction the optimal radius equals the cotangent model norm; at infinity it is comparable to the hyperbolic cusp norm. Passing to bounded-degree extensions for stable reduction costs only an explicitly bounded additive amount in the conductor-plus-discriminant budget.
 
-Read [Chapter 13](manuscript/13-intrinsic-disc-metric.md) for the qualitative comparison and [Chapter 14](manuscript/14-controlled-descent.md) for controlled descent. [Chapter 19](manuscript/19-effective-elliptic-metrics.md) proves an explicit Archimedean comparison in genus one, with error at most $2\pi+\log512$ independent of degeneration and number of marks. Explicit higher-genus constants still require work.
+Read [Chapter 13](manuscript/13-intrinsic-disc-metric.md) for the qualitative comparison and [Chapter 14](manuscript/14-controlled-descent.md) for controlled descent. [Chapter 19](manuscript/19-effective-elliptic-metrics.md) proves an explicit Archimedean comparison in genus one, with error at most $2\pi+\log512$ independent of degeneration and number of marks. [Chapter 25](manuscript/25-hyperelliptic-metrics.md) also supplies an explicit constant for hyperelliptic curves with a distinguished Weierstrass point. The remaining general higher-genus loci still require work.
 
 ## 4. The central open problem
 
@@ -52,7 +52,7 @@ A fixed algebraic map to a lower-degree line cannot control its poles by reduced
 
 ## 5. The separate analytic branch
 
-Coefficient Frobenius and Galois Frobenius must not be conflated. The finite ramified model recovers the ordinary Artin factors but takes the Galois representation as input. Integral wild inertia requires derived correction data, and finite derived cohomology changes upon refinement of a splitting field. See [Chapter 21](manuscript/21-integral-inertia.md).
+Coefficient Frobenius and Galois Frobenius must not be conflated. The finite ramified model recovers the ordinary Artin factors. [Chapter 26](manuscript/26-intrinsic-finite-etale.md) shows that requiring a finite étale coefficient cover to be invariant under all power maps kills its geometric monodromy and recovers the arithmetic Galois category from the Laurent-polynomial model itself; this does not yet establish the analogous result for full absolute objects. Integral wild inertia requires derived correction data, and finite derived cohomology changes upon refinement of a splitting field. See [Chapter 21](manuscript/21-integral-inertia.md).
 
 The classical signed explicit formula includes finite prime traces and gamma factors. [Chapter 22](manuscript/22-effective-spectral-reduction.md) constructs a self-adjoint operator on each bounded support interval and bounds the dimension of possible negative subspaces. Neither unrestricted positivity nor a geometric trace formula has been proved. These are separate requirements from the arithmetic cotangent bound.
 

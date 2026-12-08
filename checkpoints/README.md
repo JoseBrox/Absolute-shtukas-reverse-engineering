@@ -19,5 +19,6 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-013](CP-013-integral-inertia.md) | F0.7: integral wild inertia | Exact reduction and refinement obstruction; absolute realization open |
 | [CP-014](CP-014-spectral-operator.md) | F0.8: bounded-support spectral operator | Finite negative-index and moment positivity bounds; global positivity open |
 | [CP-015](CP-015-mixed-jets-and-number-fields.md) | F0.5c/F0.6: mixed jets and number-field budgets | Exact lattice and degree identities; independent lower slope open |
+| [CP-016](CP-016-hyperelliptic-and-etale.md) | F0.5d/F0.7: hyperelliptic metrics and coefficient covers | Explicit Weierstrass-locus constant; finite étale classification; full theory open |
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.

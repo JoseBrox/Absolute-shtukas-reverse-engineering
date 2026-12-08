@@ -73,3 +73,8 @@ References to background results are not exhaustive at this initial stage. Befor
 ## Bounded-support spectral forms
 
 - NIST DLMF, [§5.7(ii)](https://dlmf.nist.gov/5.7#ii), for the classical digamma series; the quantitative estimates in SP1 follow directly from the series. Standard analytic inputs in Chapter 22 are Plancherel, Bessel's inequality, Hilbert–Schmidt compactness and the representation theorem for densely defined closed lower-bounded Hermitian forms (e.g. T. Kato, *Perturbation Theory for Linear Operators*, Ch. VI, §2). No theorem of positivity of the Artin Weil form is used.
+
+## Hyperelliptic radius and finite étale classification
+
+- S. A. Wolpert, *Cusps and the family hyperbolic metric*, §1, [arXiv:math/0508470](https://arxiv.org/abs/math/0508470): the canonical cusp coordinate and embedded unit-area neighborhood. Chapter 25 uses the unmarked cusp covering, the hyperelliptic involution and Koebe's theorem; the explicit constant is derived in the chapter.
+- Standard finite étale background for Chapter 26: the Riemann existence theorem for finite covers of a complex algebraic curve, $pi_1(\mathbb C^\times)=\mathbb Z$, finite étale descent and normalizations in finite separable generic extensions. See SGA 1, Exposés V, IX and XII, and the [Stacks Project, Fundamental Groups of Schemes](https://stacks.math.columbia.edu/tag/0BMQ). The power-invariance argument is proved directly and is specific to the indicated coefficient test category.

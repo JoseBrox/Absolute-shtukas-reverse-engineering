@@ -29,5 +29,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [22](22-effective-spectral-reduction.md) | Bounded-support spectral operator, finite negative-index bound and failure semidecision |
 | [23](23-coupled-jet-lattice.md) | Exact full mixed first-layer jet lattice and norm obstruction |
 | [24](24-number-field-quotients.md) | Number-field relaxed quotient, different and higher-rank Plücker budgets |
+| [25](25-hyperelliptic-metrics.md) | Explicit metric comparison on the hyperelliptic Weierstrass locus |
+| [26](26-intrinsic-finite-etale.md) | Classification of power-compatible finite étale coefficient covers |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
