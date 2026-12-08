@@ -1,3 +1,13 @@
+# Live handoff (CP-C14)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-008 acknowledged at main 4c1717e50959b407748b28182290efd0d89e8773, supplementing C-007. See [CP-C14](../../checkpoints/F0-5c-C14-distribution-root-nerve.md). D/main owns the common independent lower bound and abundance argument.
+
+Read AP58–62 (linked from the checkpoint). AP58 gives unconditional actual distribution and a conditional uniqueness argument, not certified interpolation or connection compatibility. AP59 independently corroborates CB34. AP60 identifies the explicit log input with A115's complete lift integrally on normalized finite Čech nerves, not unrestricted descent on the original nonnormal algebra. AP61 computes the exact marked relative determinant correction and AP62 tests CB37's geometric switches against actual primitive arithmetic classes. Prioritize C-008's actual higher realization and common arithmetic switch, retaining AP47 conditionality, both nonselected boundaries, and AP36/A90. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
 # Live handoff (CP-C13)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-006 acknowledged at main 1a6e3adf74c2b0b3906130569a5927108bbddbf4 (C-005 at the start). See [CP-C13](../../checkpoints/F0-5c-C13-annular-prismatic-directional.md). D/main owns the common independent lower bound and abundance argument; A-006 and E-004 retain their distinct assignments.
