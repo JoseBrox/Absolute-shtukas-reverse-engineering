@@ -72,6 +72,14 @@ The dashed arrows are research goals, not established implications of our constr
 | Reproducing computations | [Exact checks](computations/README.md) |
 | Checking a claim or citation | [Status ledger](manuscript/STATUS.md), [references](references.md) |
 
+## Exploratory subproject — additive-period geometry (F0.5c-C)
+
+[**Additive-period geometry and arithmetic Milnor–Wood**](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry) is a dedicated research subproject, currently maintained on a separate branch. It investigates whether additive relations carry coupled Kummer–Steinberg and polylogarithmic period objects with compatible local realizations, an arithmetic logarithmic connection, and an independently norm-controlled weight-changing comparison. Habiro cohomology may be one realization of this proposed geometry; that is a hypothesis, not an identification with the announced absolute shtukas.
+
+The initial work establishes local logarithmic flow estimates and obstructions to their globalization, together with a conditional Legendre Hodge-slope reduction. In particular, known exceptional abc triples rule out globalizing the exact local budgets without additional arithmetic loss; the viable target is an independently proved error of order $\varepsilon h+C_\varepsilon$ for each $\varepsilon>0$. No global arithmetic comparison or new positivity theorem has been obtained.
+
+The subproject complements, rather than replaces, the Kummer–Frobenius and capacitary routes. See its [mathematical audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry/AUDIT.md), [corrected research specification](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry/HANDOFF.md), [issue #8](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/8) and [PR #9](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/9). Keep conjectural developments on the topic branch until reviewed; integration of the subfolder into main requires a separate decision.
+
 ## Current mathematical status
 
 **The arithmetic cornerstone (F0.5c) is open.** For the distinguished cotangent line of a stable marked curve, equipped with the finite model metric and the Archimedean cusp metric, the target is
