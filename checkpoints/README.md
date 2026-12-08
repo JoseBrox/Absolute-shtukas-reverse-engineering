@@ -42,17 +42,13 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-036](CP-036-false-motion-slope-target.md) | F0.5c/F0.6: false motion positivity target | Actual negative quotient and determinant; GP remains open |
 | [CP-037](CP-037-cofiber-and-iteration.md) | F0.7/F0.5c-B: cofibers and rational iteration | Ramified quotient preserved; new open tubes; global targets open |
 | [CP-038](CP-038-moving-planes-boundary-and-spectrum.md) | F0.6/F0.5d/F0.8: selective transfer, boundary and spectrum | Conditional plane budget; compact-type computation; averaged estimate |
+| [CP-039](CP-039-grh-comparison.md) | F0.5c-D/F0.8: GRH mechanism transfer | Pinned-source audit and local/rank/covolume lemmas; global comparison open |
+| [CP-040](CP-040-landau-and-iteration.md) | F0.8/F0.5c-B: Landau and neutral iteration | Conditional split-prime transfer; sharp capacity obstruction |
+| [CP-041](CP-041-C05-priority-audit.md) | F0.5c-C/D: CP-C05 reassessment | Actual arithmetic lattice; sharper finite budgets; Hodge bridge open |
+| [CP-042](CP-042-projection-inertia-smoothing.md) | F0.5c-D/F0.7/F0.5d/F0.6: recovered continuation | Projection, inertia torsion, explicit smoothing; global targets open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
 See the [concurrent F0.5c integration map](F0-5c-integration-map.md) for pinned branch checkpoints, overlap and the proposed review sequence.
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
-
-| [CP-039](CP-039-grh-comparison.md) | F0.5c-D/F0.8: GRH mechanism transfer | Pinned-source audit and local/rank/covolume lemmas; global comparison open |
-
-| [CP-040](CP-040-landau-and-iteration.md) | F0.8/F0.5c-B: Landau and neutral iteration | Conditional split-prime transfer; sharp capacity obstruction |
-
-| [CP-041](CP-041-C05-priority-audit.md) | F0.5c-C/D: CP-C05 reassessment | Actual arithmetic lattice; sharper finite budgets; Hodge bridge open |
-
-| [CP-042](CP-042-projection-inertia-smoothing.md) | F0.5c-D/F0.7/F0.5d/F0.6: recovered continuation | Projection, inertia torsion, explicit smoothing; global targets open |
