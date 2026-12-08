@@ -38,3 +38,13 @@ Run `python3 computations/check_mixed_jets.py` (Python 3.8+). Executed locally, 
 ```
 
 The range is $2\le c\le40$, $1\le a\le b$, $\gcd(a,b)=1$, and $R\le70$. The script constructs the actual pair-product generators and certifies integer lattice equality by inclusion and modular rank at every possible index prime. It also checks the explicit base affine coset. An initial direct HNF calculation timed out; the completed modular test replaces that method, not the general proof. No asymptotic conjecture is tested by this calculation.
+
+## Exact odd Dirichlet character window certificate
+
+Run `python3 computations/check_chi4_window.py` (standard library). Executed locally, with output:
+
+```text
+Exact certificate: mass < 23/20; chi_4 form > (2/25)||f||^2 for nonzero tests of support length <= 4/5.
+```
+
+This checks the explicit rational lower digamma symbol, constant bounds and Riemann-sum mass estimate in WC4. The classical formula and analytic norm argument are proved in Chapter 28. No floating-point estimates or zeros of L-functions are used. The general finite-matrix certification algorithm of WC3 has not yet been implemented.

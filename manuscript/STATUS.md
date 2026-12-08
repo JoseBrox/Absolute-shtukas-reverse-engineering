@@ -61,8 +61,10 @@ Vocabulary:
 | RS5 | Unconditional support-dependent positivity bound and nonabelian example | Proved here | Ch. 17; not unrestricted positivity |
 | WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
 | FE1–3 | Power-compatible finite étale Laurent coefficient covers recover the ordinary Galois category | Proved here; test category only | Ch. 26; Habiro/full absolute base open |
+| HE1–2 | Full-power normalized finite étale classification over the inverse-limit formal Habiro ring | Proved here; stricter than localized modifications | Ch. 27; general absolute descent open |
 | F0.7 | Intrinsic nonabelian absolute descent | Open; integral local correction and refinement test established | Chs. 4, 12, 17, 21 |
 | SP1–4 | Gamma multiplier bounds, bounded-support self-adjoint realization, negative-index bound and failure semidecision | Proved here using classical signed explicit formula; algorithm not executed | Ch. 22 |
+| WC1–4 | Convergent finite-matrix lower/upper spectral certificates and exact odd-character example | Proved here; example executed, general matrix scheme not implemented | Ch. 28; unrestricted sign open |
 | F0.8 | Global geometric L-function trace formula and unrestricted positivity | Open | Chs. 4, 12, 17, 22 |
 | D1 | Vojta-to-abc deduction | Conditional | Consequences/height-deductions |
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |

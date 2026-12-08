@@ -31,5 +31,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [24](24-number-field-quotients.md) | Number-field relaxed quotient, different and higher-rank Plücker budgets |
 | [25](25-hyperelliptic-metrics.md) | Explicit metric comparison on the hyperelliptic Weierstrass locus |
 | [26](26-intrinsic-finite-etale.md) | Classification of power-compatible finite étale coefficient covers |
+| [27](27-formal-habiro-etale.md) | Full-power finite étale classification over the formal Habiro ring |
+| [28](28-window-spectral-certificates.md) | Certified finite-window spectral infima and an exact character example |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
