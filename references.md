@@ -84,3 +84,8 @@ References to background results are not exhaustive at this initial stage. Befor
 
 - S. Mondal, *Dieudonné theory via classifying stacks and prismatic F-gauges*, [author's preprint](https://www.math.purdue.edu/~mondalsh/papers/DieudonneII.pdf), Prop. 3.3.23, 3.5.12, 3.5.15–16, 3.5.18–20. A134 applies the functorial finite-flat group-cohomology comparison and Cartier duality to the explicit pushout of the semiabelian division torsor. This gives the specified integral filtered evaluation, not a general higher integral relative cohomology or log trace comparison. Page images 56 and 58 checked.
 - C18/AP74–76 and E07/RA49 at the pins recorded in CP-A26, for the supported ordinary trace and the actual theta thickening. A135 uses their stated smooth horizontal module action and generic compatibility, a bounded isogeny on the marked good-field model, and the explicit nonunit log norm. No arbitrary nonnormal trace or pre-good-field descent theorem is assumed.
+
+## CP-A27 — Integral prism projection and six-functor trace
+
+- N. Kipp, *A six-functor formalism for syntomic cohomology*, [arXiv:2608.15744v1](https://arxiv.org/abs/2608.15744), Definition 1.1.6, Theorems 1.6.5, 4.1.3, 4.3.6. A139.1 uses smooth oriented duality and extraordinary base change; weak properness is not a canonical ordinary trace comparison. Preprint input.
+- L. Tang, *The P^1-motivic Gysin map*, [arXiv:2604.24888v3](https://arxiv.org/abs/2604.24888), Theorems 3.9, 3.10, 3.17 and Remark 1.4. The composition result is for pairs, not all higher coherences. A139.2 uses Tang's published 2024 prismatic Poincare duality Theorem 6.4 and Remark 6.5 for the actual integral relative-prism middle projector.
