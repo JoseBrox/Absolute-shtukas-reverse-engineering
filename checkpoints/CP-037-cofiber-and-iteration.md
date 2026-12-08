@@ -1,0 +1,9 @@
+# CP-037 — Ramified Frobenius cofibers and a different capacitary germ
+
+**Tracks:** F0.7/F0.5c-B. **Status:** exact local cofiber realization and a genuine new analytic continuation construction; global trace and net positive degree open.
+
+[Chapter 56](../manuscript/56-frobenius-cofiber-realization.md) takes the actual cofiber of iterated Frobenius to a fixed q-Witt stage. Its degree-zero quotients have their ordinary surjective transition maps (not the pro-zero periodic Tor transitions), and their limit is $W_j(C)/W_j(U)$. The image filtration is cofinal with the p-adic filtration. The full derived limit, Galois action, and additive traces compatible with Galois refinements are calculated. The recovered rational character is $p^j(\mathrm{reg}_D-\mathrm{reg}_{D/I})$; the four cyclotomic examples give 178 exact traces and nontrivial wild actions modulo p. This retains ramification locally but does not identify a full absolute cohomology or continuous inertia complex.
+
+[Chapter 57](../manuscript/57-rational-iteration-capacity.md) constructs an integral nonalgebraic common germ $G(t)=\sum P^{\circ n}(t)$ for $P(t)=At^d/(1-t^d)$. Its actual functional identity gives meromorphic continuation to the connected open $|1/P(t)|_p>1$, crossing the unit Gauss boundary at every $p\mid A$. The exact finite radii are $|A|_p^{-1/d}$; the constructed complex disk ends at the positive fixed point $\tau$. Their total degree is strictly negative, with deficit at most $\log A/[d(d-1)]+\log(1+1/A)/(d-1)$. Twenty exact series tests passed. This is a different dynamical route, not a positive capacity gain or an assertion of maximal continuation.
+
+The rank-one arithmetic comparison and the fixed-representation spectral lower bound remain open. The counterexample of CP-036 remains mandatory for choosing any higher-rank source.

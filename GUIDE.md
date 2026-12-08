@@ -73,3 +73,5 @@ The simultaneous marked-motion lattice of [Chapter 51](manuscript/51-configurati
 [Chapter 54](manuscript/54-qwitt-refinement-and-limit.md) shows that the ordinary q-Witt Frobenius inverse limit forgets ramified coefficients even though finite stages have nontrivial derived corrections. The actual transition maps matter; the needed ramified realization remains open.
 
 **Correction to the motion-slope strategy:** [Chapter 55](manuscript/55-parallel-motion-counterexample.md) gives a genuine negative quotient, not just a negative flag kernel, in a family of two parallel unit intervals. Even the determinant lower bound fails. The original sharp cotangent inequality remains open; it does not require positivity of all normal motions of this higher-rank bundle.
+
+[Chapter 56](manuscript/56-frobenius-cofiber-realization.md) retains the ramified quotient by using a cofiber rather than the static inverse limit. [Chapter 57](manuscript/57-rational-iteration-capacity.md) uses a nonlinear rational iteration identity to cross local Gauss boundaries, independently of mirror coordinates; its certified adelic degree remains negative.

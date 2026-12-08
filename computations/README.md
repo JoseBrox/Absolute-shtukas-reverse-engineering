@@ -198,3 +198,7 @@ The deterministic cases include four primes, six configuration sizes, ten random
 ## Parallel-pair motion counterexample
 
 Run `python3 computations/check_parallel_motion.py`. Executed: `212 configurations; 1084 local image, determinant and collision-rank checks; exact Gram/dual norm identities verified.` Integer and exact rational tests compare local maximum-tree basis images and Gram/dual norms. The dyadic rank for odd N was corrected in the test; the proved determinant/conductor formula is for even N. The unbounded counterexample is proved in Chapter 55, not inferred from sampling.
+
+## Ramified cofiber character and rational-iteration germs
+
+`python3 computations/check_ramified_cofiber.py`: executed `178 exact cyclotomic quotient trace checks; four nontrivial wild actions modulo p.` The integral cyclotomic power-basis substitutions check the recovered quotient character; the cofiber-limit proof is separate. `python3 computations/check_iterative_capacity.py`: executed `20 exact integral iteration and functional-equation checks through degree 32.` Two independent truncation methods agree. This checks coefficients, not the global capacitary inequality.

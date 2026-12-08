@@ -40,6 +40,7 @@ Vocabulary:
 | GP3 | Fixed algebraic comparisons to lower-degree targets cannot have reduced local pole distortion | Proved here (divisor and approximation obstruction) | Ch. 16; includes finite libraries and determinant maps |
 | AD1–4 | Arithmetic logarithmic quotient, exact slope identity and congruence index | Proved here (Pasten-style input; no abc bound) | Ch. 18; lower slope bound open |
 | DM1–4 | All-order outer residue obstruction for arbitrary finite integer mirror stencils | Proved here; 2,693 exact checks | Ch. 50; different scalar family/net capacity gain open |
+| RI1–3 | Integral nonalgebraic rational-iteration germ, actual open domains and exact negative degree | Proved here; 20 exact series tests | Ch. 57; positive global gain open |
 | OR1–4 | Divided outer-stencil obstruction for all orders through p²-p | Proved here; 8,970 exact operator checks | Ch. 45; higher orders and global gain open |
 | MS1–4 | Nonalgebraic A-analytic mirror stencils and all-order inner-boundary obstruction | Proved here; 20,200 denominator and 23 modular checks | Ch. 42; outer continuation/net gain open |
 | CA1–2 | Uniform Cartier detector and nonzero-residue primitive A-analyticity obstruction | Proved here using established graph-size formula | Ch. 38; positive capacity estimate open |
@@ -80,6 +81,7 @@ Vocabulary:
 | WI1–5 | Integral inertia reduction, Frobenius homotopy, refinement obstruction and intrinsic continuous local cochains | Proved here using elementary group cohomology; absolute realization still open | Ch. 21 |
 | FE1–3 | Power-compatible finite étale Laurent coefficient covers recover the ordinary Galois category | Proved here; test category only | Ch. 26; Habiro/full absolute base open |
 | HE1–2 | Full-power normalized finite étale classification over the inverse-limit formal Habiro ring | Proved here; stricter than localized modifications | Ch. 27; general absolute descent open |
+| CF1–4 | Frobenius cofiber limit retaining ramified coefficients, Galois traces and refinements | Proved here; 178 exact trace checks | Ch. 56; full absolute geometric trace open |
 | QL1–5 | Iterated q-Witt image bounds, nonadjacent Tor and pro-zero transitions; unramified Frobenius limit | Proved here using actual ghost and perfect-Lambda comparisons; 35 exact enumerations | Ch. 54; full ramified geometry/trace open |
 | HQ1–3 | Actual higher prime-power q-Witt graph, index, nonflatness and periodic Tor | Proved using Wagner's established ghost operations; 75 exact second-stage tests | Ch. 47; full ramified realization open |
 | RG1–4 | Ramified first overlap graph, periodic Tor and nontrivial wild action | Proved for specified test ring; 150 ranks and four wild tests | Ch. 41; higher stages/full realization open |

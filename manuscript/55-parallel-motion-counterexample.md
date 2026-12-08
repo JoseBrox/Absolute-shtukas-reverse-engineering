@@ -61,7 +61,7 @@ $$
 $$
 In particular the total degree at $N=2^k$ tends to minus infinity linearly in the height. The defect is not solely a choice of a bad filtration or an unbalanced positive-versus-negative slope decomposition. It persists under averaging slopes, since the rank is two. It persists if the fixed Hermitian metric is replaced by any other smooth positive metric on the same compact stable logarithmic bundle: the determinant change is bounded on compact complex moduli.
 
-This rules out a blanket almost-nonnegative determinant estimate for this higher-rank target as well. The original genus-three-omitted-point case (rank one) is unchanged and remains the abc-equivalent problem. The original distinguished cotangent inequality does not ask for this stronger log-canonical determinant or every motion quotient; there is no contradiction to it.
+This rules out a blanket almost-nonnegative determinant estimate for this higher-rank target as well. The genus-zero case with three omitted points (rank one) is unchanged and remains the abc-equivalent problem. The original distinguished cotangent inequality does not ask for this stronger log-canonical determinant or every motion quotient; there is no contradiction to it.
 
 ## PQ3. Parallel families and the role of the extra relation
 

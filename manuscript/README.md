@@ -60,5 +60,7 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [53](53-log-tangent-modification.md) | Intrinsic stable log tangent, elementary enlargement and exact forgetful flags |
 | [54](54-qwitt-refinement-and-limit.md) | Nonadjacent q-Witt Tor, actual transitions and unramified Frobenius limit |
 | [55](55-parallel-motion-counterexample.md) | Counterexample to all-quotient and determinant positivity of higher-rank motions |
+| [56](56-frobenius-cofiber-realization.md) | Ramification-preserving Frobenius cofibers and their traces |
+| [57](57-rational-iteration-capacity.md) | Common integral rational-iteration germs and actual capacitary continuation |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.
