@@ -74,3 +74,5 @@ The motion lattice provides a concrete geometric target beyond optimizing trace 
 ## Verification
 
 [check_log_motion.py](../computations/check_log_motion.py) was executed using exact arithmetic (Python with SymPy 1.14.0). It verified 300 local tree/cluster index instances, including independent enumeration of maximum trees in small rank, and 45 exact Gram determinant identities. These are finite checks of the combinatorial and linear-algebraic formulas, not of a global degree inequality.
+
+**Subsequent correction:** the hypothesized blanket nonnegative or almost-nonnegative degree/minimum quotient slope for this entire higher-rank motion lattice is false, by the parallel-pair example in [Chapter 55](55-parallel-motion-counterexample.md). GM1–4 remain valid; no such uniform theorem can be used as the missing input. The rank-one arithmetic comparison and original GP remain open.

@@ -194,3 +194,7 @@ The deterministic cases include four primes, six configuration sizes, ten random
 ## Nonadjacent q-Witt image budgets
 
 `python3 computations/check_qwitt_refinement.py` (standard-library integer arithmetic) enumerates all residues of the bottom ghost summands in the small Eisenstein rings of QL2 and computes exact modular image lengths. Executed 35 complete residue-enumeration cases with p=2,3,5,7 and the explicitly bounded e,k ranges in the script. It checks the uniform bounds, monotone image index, and exact e<=p case; it does not compute the infinite tower or independently check the derived Tor transitions. Those are proved in Chapter 54.
+
+## Parallel-pair motion counterexample
+
+Run `python3 computations/check_parallel_motion.py`. Executed: `212 configurations; 1084 local image, determinant and collision-rank checks; exact Gram/dual norm identities verified.` Integer and exact rational tests compare local maximum-tree basis images and Gram/dual norms. The dyadic rank for odd N was corrected in the test; the proved determinant/conductor formula is for even N. The unbounded counterexample is proved in Chapter 55, not inferred from sampling.
