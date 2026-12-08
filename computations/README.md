@@ -264,3 +264,7 @@ Executed python3 research/grh-comparison/check_boundary_lattices.py (Python 3.13
 ## CP-050 finite local Kummer algebra and translation checks
 
 Executed python3 research/grh-comparison/check_mod_p_moments.py (Python 3.13.5, standard library). 136 shallow leading-unit cases, 248 deep-unit cases, 28 unit-scaling cases, 384 scalar threshold checks on those cases, 152 character-coefficient cases, 5328 finite translation-matrix norm entries; total 6276 counted exact checks. The truncated ring and valuation basis are documented in the script. SHA-256 bf3cc2abd21ccd5b399af91e7616b71f6be6de8920b0ad617b3c3ea004810b22; Git blob 30b6582cc7faae210872d6085b2f9ca41574a94c. Not computations of actual cohomology, period rings or log-prismatic transfers. See [CP-050](../checkpoints/CP-050-finite-moment-filtration-and-carrying.md).
+
+## CP-051 pure-profile, projector and diagonal exponent checks
+
+Executed the exact JavaScript run function in the ECMAScript tool isolate, using BigInt integer arithmetic; the stored script research/grh-comparison/check_pure_profile_projectors.js adds console output (no Node run claimed). Counts: stability 213120; spectral 375; profile 1458868; markedOrder 21546; projectors 9840; dyadicSaturation 128. Total 1703877 finite model checks. Git blob 14b1a5607e8855e8dde12fb2ed22039311b1e6a5. Reproduce using node on the script. These do not compute actual Galois or syntomic cohomology or verify the comparison theorems. See [CP-051](../checkpoints/CP-051-minimal-pure-carrying-syntomic-projector.md).

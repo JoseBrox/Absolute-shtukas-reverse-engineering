@@ -54,6 +54,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-048](CP-048-relative-addition-poles-marked-descent.md) | F0.5c-C/D/A/E: relative addition, rational detector poles and marked descent | New exploratory E track; exact local defect laws and fixed-map obstruction; bounded geometric log-pluriform descent; global detector open |
 | [CP-049](CP-049-cyclotomic-boundary-anisotropic-tate.md) | F0.5c-C/D/A/E: cyclotomic boundary, anisotropic Tate lattices and marked endpoints | Primitive dyadic constant, exact high-power integral lattice, marked degree-one comparison; higher vertical dependency and global lower bound open |
 | [CP-050](CP-050-finite-moment-filtration-and-carrying.md) | F0.5c-C/D/A/E: finite moment filtration and carrying obstruction | Exact local first grade and higher-level sufficient bound; linear ordinary full-class cost across growing rank; global comparison open |
+| [CP-051](CP-051-minimal-pure-carrying-syntomic-projector.md) | F0.5c-C/D/A/E: least pure carrying and fixed-fiber syntomic projection | Exact marked local cone, improved lift bounds, bounded higher scalar comparison; global comparison open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
