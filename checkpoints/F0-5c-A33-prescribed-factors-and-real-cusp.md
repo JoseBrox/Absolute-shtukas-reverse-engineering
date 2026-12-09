@@ -27,6 +27,8 @@ uniformly even for N/k<1. The k=1 case proves the primitive count. For a further
 ]
 Primes dividing 10m have already been handled. None of these estimates assumes that the other prime factors are independent.
 
+The same proof allows any D→∞ with H/D≫log²(H+2) in the sense that their ratio tends to infinity. Indeed the only exponential error after division by the main count is exp(−H/D+O(log² H)). For instance D=floor(H/log³ H) gives loss O(log³ H+log rad(m)) in the radical deficit. For the prescribed weight windows one must separately impose D at most their least deep threshold. For a fixed finite set of prime divisors of m the exact inclusion–exclusion error E is bounded independently of H and V is bounded away from zero, so H/D→∞ suffices.
+
 Write h=log c. We have h=H+O(1), real cusp height log(c/min(a,b))=h/2+O(1), and corrected dyadic depth u−4. The depths at 2 and 5 each carry (1/2+o(1))h in their logarithmic weights. Moreover
 [
  h-\log\operatorname{rad}(abc)\ \ge\ -2H/D-\log\operatorname{rad}(m)-O(1),
