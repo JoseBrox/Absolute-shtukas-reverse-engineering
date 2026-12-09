@@ -16,7 +16,7 @@ $$
 $$
 This is a global $T/16$ class. The norm and the rational radicands have support in $S$, the quadratic fields are unramified outside $S$, and the displayed coefficient maps are equivariant at their indicated precisions.
 
-**Theorem.** $2\beta\in S_5$ has order sixteen. In particular $\dim I_5=9$ and $I_5=I_4$ for the dual coefficient $L$. Its full mod-two residual at precision 32 is therefore given by the nine-dimensional A175 space at sixteen. Together with the strict obstruction for the three nondivisible order-two options at $S_4$, this gives $S_5\simeq\mathbb Z/16\oplus(\mathbb Z/2)^3$. On the discrete primal fine group the results of the two accompanying notes now give
+**Theorem.** $2\beta\in S_5$ has order sixteen. In particular $\dim I_5=9$ and $I_5=I_4$ for the dual coefficient $L$. The full dual residual image \(I_5\) at precision 32 is therefore the nine-dimensional A175 space at sixteen. The strict primal class \(2\beta\) itself has zero reduction modulo two. Together with the strict obstruction for the three nondivisible order-two options at $S_4$, this gives $S_5\simeq\mathbb Z/16\oplus(\mathbb Z/2)^3$. On the discrete primal fine group the results of the two accompanying notes now give
 $$
  K_1[16]\simeq\mathbb Z/16\oplus\mathbb Z/8\oplus(\mathbb Z/2)^2,\qquad
        8K_1[16]=\langle m_2\chi_{714}\rangle.
