@@ -95,3 +95,12 @@ References to background results are not exhaustive at this initial stage. Befor
 - N. Kipp, *A six-functor formalism for syntomic cohomology*, [arXiv:2608.15744v1](https://arxiv.org/abs/2608.15744), §§1.5.6–10, 1.6.5–6 and Thm4.1.3, 4.3.6. A144 constructs the strict pullback trace-pairing candidate; the normalization of the proper-duality/counit and non-strict log transfer are not inferred from weak properness.
 - H. Guo and S. Li, *Frobenius height of prismatic cohomology with coefficients*, [arXiv:2309.06663v2](https://arxiv.org/abs/2309.06663), Cor.3.50, Prop.3.52, Cor.3.53, Thm5.8 and Cor.5.9. A145 uses the smooth proper crystal pushforward and saturation/full faithfulness for vector-bundle F-gauges, not an asserted geometric supported logarithmic pushforward theorem.
 - B. Bhatt and P. Scholze, *Prismatic F-crystals and crystalline Galois representations*, [arXiv:2106.14735v2](https://arxiv.org/abs/2106.14735), Thm1.2 (=5.6). Applied to the integral degree-one middle crystal over the smooth good-field DVR.
+
+
+## CP-A29 — Cartier comparison, filtered transgression and mixed order
+
+- D. Park, *Logarithmic Gysin sequences for regular immersions*, [arXiv:2404.04082](https://arxiv.org/abs/2404.04082), Def. 1.1, Lemma 5.4, Cor. 5.6. A149 uses the actual logarithmic deformation diagrams for the Cartier power map; the Thom **fiber** is as in the displayed sequence. Source text and pp. 2, 14 images checked.
+- B. Bhatt and J. Lurie, *Absolute prismatic cohomology*, [arXiv:2201.06120](https://arxiv.org/abs/2201.06120), Lemma 9.4.6 and §9.1. A149 uses formal Nygaard blowup excision and the ordinary projective bundle decomposition; this is not a log absolute-purity claim.
+- L. Tang, ordinary supported Gysin (2024), Def. 5.32; *The P^1-motivic Gysin map*, [arXiv:2604.24888](https://arxiv.org/abs/2604.24888), Thm. 3.17 and 4.9. A149 uses the ordinary orientation/transverse base-change compatibility and retains AP89's formal comparison qualification for nested composition.
+- S. Mondal, *Dieudonné theory via classifying stacks and prismatic F-gauges*, [arXiv:2405.12967v3](https://arxiv.org/abs/2405.12967), Prop. 3.4.2, Constr. 3.4.3, Rem. 3.4.5, Constr. 3.4.7 and Rem. 3.4.8, printed pp. 48–50. A150 constructs the filtered forget-group-law transgression from the actual Ext description; geometric projected-gauge realization and supported trace compatibility are not assumed as proved.
+- Pinned companion inputs C21/AP88–92, E10/RA63–69, CB55–59, and the earlier named A114/AP66/CB53/RA51 inputs at the scopes recorded in CP-A29.
