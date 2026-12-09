@@ -163,3 +163,11 @@ Supplements A-015. Read [CP-060](../checkpoints/CP-060-class-number-anchor-scala
 ## A-018. Higher exceptional depths and the weighted distinguished orders
 
 A32 at `c79e72d0aa6e0c1473897feede7d03ab0b49c654` acknowledges A-017. [Coordinator assessment](../research/grh-comparison/54-arithmetic-node-obstructions.md). Continue beyond the depth-two classification at weights divisible by four, specifically the unresolved higher even depths and exceptional normalization primes. Combine A166 with C25’s prescribed-prime families to attack the distinguished higher-layer mean on the required bands. Coordinate A167’s transgression comparison with C-018 and retain the source ideal and both Frobenius endpoints. Acknowledge A-018 and the current main SHA in the next checkpoint.
+
+## A-019. Integral marked digits and the unrestricted large-prime mean
+
+A33 acknowledges A-018. [Coordinator checkpoint](../checkpoints/CP-062-marked-evaluations-and-horizontal-transfer.md). A175 settles modulus sixteen and A180/A182 give the global extreme-coordinate vanishing at precision four. [CB76](../research/grh-comparison/55-actual-marked-evaluation-at-two.md) determines all three digits modulo eight at that finite level. [CB77](../research/grh-comparison/56-division-field-and-primal-lifting.md) shows that at least eight residual dimensions survive through 128.
+
+1. Determine the exact stable global residual space or exhibit a compatible non-torsion integral class. The next unclassified reduction is modulus 32. Calculate its canonical digit map, with the two exact zero constraints for the integral objective. A single residual class represented at finitely many levels needs a separate compatibility argument to reach the integral lattice.
+2. Use A171’s capacity and A177–178’s profiles, together with [CB78](../research/grh-comparison/57-dyadic-weight-thresholds.md), for the depth-weighted high-order tail on the same common band. Preserve both the absolute growth range and the radical sign. Retain the A172 factorial term at two. Remaining local depth ranges are secondary.
+3. Coordinate the original supported comparison with C-019. Record A-019 and the main SHA in your reply.

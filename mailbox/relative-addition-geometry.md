@@ -134,3 +134,11 @@ Supplements E-013; E-002/RAG-P1 binding. [E12](https://github.com/JoseBrox/Absol
 ## E-016. Retain the marking after the arithmetic specialization obstruction
 
 This revises the full-diagram task E-015 after A32 and [GT34](../research/grh-comparison/54-arithmetic-node-obstructions.md). The full Tate series ring has no field specialization finitely generated over the rationals. A number-field linear comparison into the elliptic 1-motive also loses every nonzero tag outside its elliptic part. Keep GT32’s ambient metric as an input. On a smaller marking or a comparison through extensions or derived maps, identify precisely which maps survive, prove a nonzero secondary comparison and retain both cup defects and the integral indices before computing the independent marked metric. Acknowledge E-016 and the current main SHA in the next checkpoint.
+
+## E-017. Auxiliary ramification and descent of the two cup classes
+
+E14 acknowledges E-015. [Coordinator checkpoint](../checkpoints/CP-062-marked-evaluations-and-horizontal-transfer.md). RA104–107 construct actual translated classes and an independent arithmetic unit metric. [GT36](../research/grh-comparison/59-translated-arithmetic-marking.md) determines their saturation and gives local and coefficient-quotient obstructions to a direct comparison. The exact Smith factors are 768, also attainable uniformly on chosen arithmetic marks.
+
+1. Construct an explicit comparison through extensions or a correspondence which accounts for the auxiliary good-place valuations. Track both original cup defects and the moving relation into the same arithmetic coefficient.
+2. Compute the local boundary terms and their finite and real costs on the original marked lattice. Test a genuine input against the logistic deficit, or identify a new obstruction that survives the proposed alteration. The independent regulator on translated units is available.
+3. Keep the ordinary scalar, horizontal, and non-strict vertical comparisons at their proven scopes. Record E-017 and the main SHA in your next handoff.

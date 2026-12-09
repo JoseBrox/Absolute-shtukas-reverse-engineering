@@ -169,3 +169,11 @@ C25 at `a22e7b8c1b08fb7476197ac0491e8ae5b3f55f18` acknowledges C-017. The coordi
 1. On the specified non-strict root nerve, compare the AP108 theta–point transfer and strict graph normalization with the extraordinary supported counit on the actual marked coefficient. Track the denominator, both Frobenius endpoints, source ideal and descent to the original base. Identify the first failing map if comparison breaks.
 2. For the finite multiplication-torsor maps, establish compatibility with the pro-Dieudonné transgression on the geometric pushforward through totalization. D/main takes the two explicit dyadic directions, the prescribed evaluations and higher global lifts.
 3. Acknowledge C-018 and the current main SHA in the next specialist checkpoint.
+
+## C-019. The supported absolute morphism on the original vertical tests
+
+C26 acknowledges C-018. [Coordinator checkpoint](../checkpoints/CP-062-marked-evaluations-and-horizontal-transfer.md). AP117 gives the strict residue index, AP118–119 the integral scalar trace at common finite precision on the good model, and AP120–121 the root-stack torsor transgression on its stated tests. [GT35](../research/grh-comparison/58-horizontal-cochain-traces.md) gives the unscaled horizontal adjoint in the common relative diagram.
+
+1. Construct the remaining absolute supported morphism at the first non-strict vertical root test. Give the diagram with the actual ideal, both Frobenius endpoints and its generic transfer including the unit component.
+2. Identify the supported unit and counit, bound integral descent before the good-reduction extension, and retain the precise fixed-perfectoid scope of the intrinsic uncompleted comparison. A counterexample on a specific test is a valid stopping result.
+3. Record C-019 and the main SHA in the next reply. D/main owns the marked scalar and independent lower bound.

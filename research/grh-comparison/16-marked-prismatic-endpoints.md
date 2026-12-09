@@ -4,21 +4,16 @@ Scope: D/main; refinements of A96, GT21–23, and the actual marked model of C10
 
 ## GT24. A sharper absolute lifting estimate
 
-The absolute period-ring input in A96 can be read directly in Colmez–Nizioł, *Syntomic complexes and p-adic nearby cycles*, 29 May 2016 manuscript, §2.4.3, printed p.22, https://webusers.imj-prg.fr/~pierre.colmez/logvanishing3.pdf. For r>=1 the kernel of p^r-\varphi on Fil^r A_cris is Z_p\tau^{\{r\}}, and the map is p^r-surjective onto A_cris. Here \tau=\log[\epsilon] and \tau^{\{r\}}=\tau^r/p^{a(r)}, with a(r)<=floor(r/(p-1)). In particular, if a rational scalar c has c\tau^r in A_cris, it is in Fil^r and is an eigenvector of \varphi with eigenvalue p^r. The kernel formula implies
-\[
-  \mathbb Q_p\cap \tau^{-r}A_{\rm cris}
-  \subseteq p^{-\lfloor r/(p-1)\rfloor}\mathbb Z_p.
-\]
-At r<p-1 this is equality with Z_p. There is no need to add the extra factorial-denominator estimate of A96 to this particular rational intersection.
+**Normalization corrected in CP-062 (A172).** For $s\ge1$ put $b_s=\lfloor s/(p-1)\rfloor$ and $K_p(s)=b_s+v_p(b_s!)$. With $\tau=\log[\epsilon]$, the normalized integral kernel generator is $\tau^{\{s\}}=\tau^s/(p^{b_s}b_s!)$. Thus $\mathbb Q_p\cap\tau^{-s}A_{\rm cris}=p^{-K_p(s)}\mathbb Z_p$. A rational multiple of $\tau^s$ in $A_{\rm cris}$ lies in its $s$th filtration by saturation, and Frobenius acts on it by $p^s$. The exact absolute kernel gives the equality. The earlier floor-only kernel estimate fails for $s\ge p(p-1)$. [A172 proof and source locations](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/934a173aaa329cc77f01643fbdf5803fa9032158/checkpoints/F0-5c-A33-absolute-period-kernel.md) · [Colmez–Nizioł, §2.4.3](https://webusers.imj-prg.fr/~pierre.colmez/logvanishing3.pdf).
 
 Retain the actual Kummer representation T_q=Sym^k H_q(1) and the zero-projected-valuation rational H^1 parametrization by its k+1 Hodge-adapted coordinates. These are the absolute Kummer-representation exponential coordinates, not a formula for the relative Eisenstein primitive. In the proof of A96, the integral vectors in a uniform cube of these coordinates are lifted via the logarithms of [p^\flat]/p and [v^\flat]/v. Truncating their products modulo Fil^{i+1} and expressing them in divided powers clears at most p^i in monomial i. Correct a p^{i+1}-multiple of that representative by an element of Fil^{i+1} using the absolute p^{i+1}-surjectivity. This gives a Frobenius eigenlift after a factor p^{2i+1}, just as in A96. Using a common multiplier p^{2k+1}, the resulting cochain is in T_q\otimes\tau^{-(k+1)}A_cris, and its cocycle is rational. The preceding kernel calculation therefore proves
-\[
+$$
  p^{C^-_{p,k}}\mathbb Z_p^{k+1}\ \subseteq\ \Lambda_{q,0},
- \qquad C^-_{p,k}=2k+1+\lfloor (k+1)/(p-1)\rfloor
-\]
+ \qquad C^-_{p,k}=2k+1+K_p(k+1)
+$$
 in the same absolute Hodge-adapted coordinates. Here and below a lattice is written in its indicated rational parameter space. Equivalently, clear the stated power to lift a vector to actual integral local cohomology. The binomial change to the eigenframe is integral with integral inverse and gives the cube assertion in that frame too.
 
-This is an effective uniform-in-depth inverse bound, sharpened using the actual fundamental sequence. It is not a zero-cost estimate at large p; at p>k+2 the displayed bound is 2k+1. CB25 proves an exact anisotropic lattice on sufficiently high Kummer powers, using the same source. The cochain, comparison, and cohomology in these arguments are absolute; no identification of Tsuji's relative period ring with a logarithmic PD stalk is assumed.
+A172’s sharper all-prime cube exponent is $k+1+\lfloor k/p\rfloor+K_p(k+1)$ under its named absolute comparison inputs. It recovers the *original numerical cube* $2k+1+\lfloor(k+1)/(p-1)\rfloor$ at every odd prime, since $\lfloor k/p\rfloor+v_p(b_{k+1}!)\le k$. Indeed $p\ge3$ bounds the two terms by $k/3$ and $(k+1)/4$. At two use the corrected A172 exponent. At $p>k+2$ CB69 gives the sharper optimal uniform exponent $k+1$. The factorial correction is $O(k)$ per dyadic kernel exponent. Local moment specialization remains a separate input.
 
 ## GT25. Match actual marked degree-one and tensor-generated lattices over the good-reduction field
 

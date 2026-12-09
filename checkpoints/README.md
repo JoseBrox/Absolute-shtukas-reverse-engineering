@@ -65,6 +65,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-059](CP-059-selmer-lifting-nonmatching-logification.md) | F0.5c-C/D/A/E: Selmer lifting defect, nonmatching orders and actual logification image | CB63–66/GT29, C22/A29–30/E11 pinned; independent lower bound open |
 | [CP-060](CP-060-class-number-anchor-scalar-lifting.md) | F0.5c-C/D/A/E: class-number anchors, optimized scalar lifting, prescribed scalar system | CB67–68/GT30; C23/A30/E12 pinned; independent lower bound open |
 | [CP-061](CP-061-relative-duality-and-global-lifting.md) | F0.5c-C/D/A/E and independent F01 audit | CB69–75 and GT31–34, exact global lifting through eight, explicit dyadic directions, arithmetic specialization obstructions and C25/A32 audits |
+| [CP-062](CP-062-marked-evaluations-and-horizontal-transfer.md) | F0.5c-C/D/A/E and F01 audit | Full marked mod-eight image from global modulus sixteen, nonvanishing through 128, division-field obstructions, integral horizontal transfer and translated arithmetic marking |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
