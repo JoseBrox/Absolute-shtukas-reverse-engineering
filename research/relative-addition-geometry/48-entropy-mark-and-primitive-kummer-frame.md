@@ -1,5 +1,7 @@
 # RA141–144. The entropy mark, a sublinear-conductor Kummer frame, and the actual reduced exterior
 
+**CP-E18 correction to RA143.** The additional tame-conductor estimate is not valid for literal raw torsion-section labels: their scalar inertia row is not proportional to the root row. Use AP19's Bernoulli-normalized indexed basis instead. The fixed basis change, proof of the corrected estimate and stronger two-tag primitive frame, and the limitations of the resulting coupling are given in [RA149–150](50-residue-aligned-frame-and-compensation.md). This correction also applies to the conductor scope in the conclusions of this note.
+
 **Scope.** F0.5c-E, CP-E17 / E-019. These results respond to the characteristic-one Witt lead. Work on the actual primitive triple $a+b=c>32$, $a\le b$, three active CB16 channels, at weight four. The arithmetic realization inputs are AP19/AP97 and CB36–41 at their pinned scopes (also RA114/132–135). In particular we use their actual root Eisenstein classes, common moving relation, finite sandwich and polarized real metric, not a new proof of their geometric realization. The added coefficient is an ordinary arithmetic Kummer construction on the same rational fiber; it does not reconstruct the discarded relative affine kernels. RAG-P1 remains open.
 
 ## RA141. The universal entropy is the moving marked column, not the surviving quotient

@@ -1,5 +1,7 @@
 # CP-E17. Characteristic-one arithmetic interface and primitive scalar frame
 
+**Subsequent correction (CP-E18).** The RA143 conductor conclusion requires attaching the scalar tags to AP19's Bernoulli-normalized indexed basis, not literal raw torsion-section labels. Otherwise one extra tame exponent occurs at each original active prime outside the auxiliary support away from the coefficient prime. See [RA149–150](../research/relative-addition-geometry/50-residue-aligned-frame-and-compensation.md) for the corrected statement and improved support bound; the [new checkpoint](CP-E18-residue-aligned-coupling-and-two-endpoints.md) records the current scope.
+
 Date: 2026-12-09. Independent F0.5c-E/RAG checkpoint. Acknowledges E-019 at main CP-064, pinned to a47d824ef1a4e8d2af190a06e53072976087d682; starting specialist head CP-E16, 7a644b30513064ddd9fd268fa76fcd52e7a0b0f8. C27 d340a8eb83fe68ee64e425bede4d2173e919942d; A34 8c54eacc765d165a630ab9e9120aa53bb85bcec2. Scope claim: issue #11 comment 7549362252. No changes to main, its mailbox, primary direction, or promotion criteria.
 
 ## Assessment
