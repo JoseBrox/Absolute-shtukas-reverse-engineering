@@ -83,3 +83,39 @@ If a survivor at 64 or 128 has \(c_2=1\), its toric digit is one; if \(\epsilon_
 Finally the A184 digit map restricts on the hyperplane to \(u=c_4,v=c_1\). Its kernel there modulo torsion is one-dimensional (the third norm direction). The stable free residual space has dimension \(r\in\{2,3\}\); compactness/coefficient exactness identifies it with the reduction of actual integral classes, not merely a collection of finite lifts. Thus its digit image has rank at least \(r-1\ge1\). If \(r=3\) the stable free residual fills this hyperplane and both digits occur independently. Nakayama gives the asserted surjectivity of the two indicated integral evaluations. None of these statements supplies a full-rank three-row integral determinant, an integral two-zero class with nonzero third evaluation, or the independent arithmetic lower bound.
 
 **Verification.** Run `node computations/A35/check_119_hyperplane.js` from the branch root. Executed the exact same source in the ECMAScript tool isolate with the previously committed A132 solver. It checked the six literal modular solutions, 8,192 cocycle generator edges at two on the full compatible finite affine group, five odd tame relations modulo sixteen, and the nine global residual evaluations. Hensel precision and the actual dyadic half-nome congruence are checked in the source. This is a finite arithmetic certificate on A146/A189/A197's actual Galois and norm identifications and A175's actual basis. No general splitting-field backend or independent kernel/expert review is claimed.
+
+
+## A206. The toric bit at seventeen on every modulus-32 residual
+
+**Theorem.** With the same basis as A205 the functional of A200 is exactly
+\[
+                        \boxed{\epsilon_{17}(c)=c_2,\qquad c\in I_5.}
+\]
+In particular the four norm directions have toric bits \(0,1,0,0\); the bit is nonzero and \(J_4=\ker\epsilon_{17}\) on \(I_5\), not merely after a lift to 64 or 128.
+
+**Proof.** Retain the single globally specified class \(\beta\in H^1(G,T/16)\) of (205.1), and take any global \(y\in F_5\) of residual \(c\); write \(y_{16}\) for its reduction. At each finite place the table of A205 gives the exact local decomposition in \(H^1(T/16)\)
+\[
+ \beta_v = u_v+8q_v,\qquad
+ u_v(g)=(T(g)-1)(x_v/16).
+ \tag{206.1}
+\]
+The right-hand \(u_v\) is the reduction of an **integral torsion cocycle**: the literal equations modulo 128 imply \((T(g)-1)x_v\in16T\) on the generators, hence \(x_v/16\) is invariant modulo \(T\). The definition (205.2) gives (206.1) exactly, including the term \(8q_v\). No lift of \(\beta\) to \(T/32\) is used.
+
+Every \(u_v\) in the table has order at most two, except possibly at seventeen. At infinity one may choose a local decomposition of the same form using the globally specified strict class and its primitive, as in A205; \(u_\infty\) is also killed by two, since positive-degree integral cohomology of a group of order two is killed by two. An integral torsion class of order at most two pairs trivially modulo sixteen with \(y_{16}\): pair its reduction at modulus 32 with \(y\); the result is in \(16(\mathbf Z/32)\), which reduces to zero. This argument uses the actual global lift \(y\), not local integral liftability of \(y_{16}\).
+
+At seventeen the primitive is \(x_{17}=(3,8,0,0,0)\) in the toric-first basis. Its second summand contributes an integral torsion class of order two and is again invisible. The first is the unramified integral cocycle
+\[
+ u_{\rm tor}(F)=3(17^5-1)m_0/16,\qquad u_{\rm tor}(\tau)=0 ,
+\]
+where the displayed integer is odd. The standard unramified–tame cup formula at an odd place, with the toric monomial and its dual quotient, says that its cup with \(y_{16}\) has invariant an odd multiple (up to sign) of \(X_0=y_{16}(\tau)(m_0)\) modulo sixteen. By A200, \(X_0=8\epsilon_{17}(c)\bmod16\). Hence the invariant is exactly \(8\epsilon_{17}(c)\).
+
+Now use the **ordinary global reciprocity** of the cup of the two actual global modulus-sixteen classes \(y_{16}\) and \(\beta\). Sum their local invariants. Formula (206.1) and reduction give
+\[
+ 0=8\epsilon_{17}(c)+8\sum_v\operatorname{inv}_v(c_v\cup q_v)
+   =8(\epsilon_{17}(c)+c_2)\pmod {16},
+\]
+where the last equality is A205 (the two odd real bits were determined by the global torsion boundary). Good primes outside \(S\) contribute zero by unramifiedness. This proves the theorem. The argument does not require the \(\epsilon_{17}\) digit to arise from an integral dual; the relevant cups are all at finite level with compatible coefficient reductions.
+
+**Consequences.** A residual with \(c_2=1\) cannot lift to modulus 256: the toric row of the tame relation at seventeen has exact valuation four and would then force \(X_0=0\bmod16\). At modulus 64 and 128 the exact synchronized test of A200 is now the same explicit coordinate \(c_2=0\). There may be an earlier global obstruction from the higher 714 strict groups: the existence of an order-32 strict root at modulus 64 is still open, as is the corresponding test at 128. In particular we do not infer that \(I_6\) or \(I_7\) is all of \(I_5\) from the toric necessary condition. This settles A-020's requested toric functional and the marked digits of the excluded hyperplane direction (the representative \((-34,1)\) has normalized digit \((1,1,1)\)); the set of possible earlier losses remains to be determined. On \(I_\infty\) the unconditional integral detection statement of A205 holds.
+
+The calculation uses the same executed local table, together with \(v_2(17^5-1)=4\) and its literal primitive. It has not been independently reviewed.
