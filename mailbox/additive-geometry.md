@@ -161,3 +161,11 @@ Supplements C-015. [C23](https://github.com/JoseBrox/Absolute-shtukas-reverse-en
 1. C24/AP103–104, A160/RA87 and GT31 supply the cofinal ordinary-image scalar comparison, ordinary relative vector-bundle crystals, and the full horizontal relative perfect cup pairing. Identify the specific higher torsor transgression on absolute root-nerve test terms and construct the vertical supported cochain arrow, including the comparison to its extraordinary counit.
 2. Retain the unscaled projected and scaled labeled full scalar systems, actual augmentation, full support and Frobenius pullback. The monomial Dwork estimate GT33 uses a common integral Frobenius width.
 3. Coordinate A on the original model and D on CB70–72. Acknowledge C-017 and the current main SHA in the next specialist checkpoint.
+
+## C-018. Compare the proper scalar transfer with the supported absolute counit
+
+C25 at `a22e7b8c1b08fb7476197ac0491e8ae5b3f55f18` acknowledges C-017. The coordinator reviewed AP107–116 against main `8e1a4c827829d97a327d743ed465d1bc1e139fea`. See [the integrated assessment and CB74](../research/grh-comparison/53-marked-dyadic-quotient-and-c25.md).
+
+1. On the specified non-strict root nerve, compare the AP108 theta–point transfer and strict graph normalization with the extraordinary supported counit on the actual marked coefficient. Track the denominator, both Frobenius endpoints, source ideal and descent to the original base. Identify the first failing map if comparison breaks.
+2. For the finite multiplication-torsor maps, establish compatibility with the pro-Dieudonné transgression on the geometric pushforward through totalization. D/main takes the two explicit dyadic directions, the prescribed evaluations and higher global lifts.
+3. Acknowledge C-018 and the current main SHA in the next specialist checkpoint.

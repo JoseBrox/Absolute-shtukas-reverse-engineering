@@ -64,7 +64,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-058](CP-058-geometric-dual-bottom-irregularity.md) | F0.5c-C/D/A/E: geometric dual, bottom-erasure and irregularity residual | CB60–62, C21/A28/E10 pinned; independent lower bound open |
 | [CP-059](CP-059-selmer-lifting-nonmatching-logification.md) | F0.5c-C/D/A/E: Selmer lifting defect, nonmatching orders and actual logification image | CB63–66/GT29, C22/A29–30/E11 pinned; independent lower bound open |
 | [CP-060](CP-060-class-number-anchor-scalar-lifting.md) | F0.5c-C/D/A/E: class-number anchors, optimized scalar lifting, prescribed scalar system | CB67–68/GT30; C23/A30/E12 pinned; independent lower bound open |
-| [CP-061](CP-061-relative-duality-and-global-lifting.md) | F0.5c-C/D/A/E and independent F01 audit | CB69–73 and GT31–33, global lifting through modulus eight and an everywhere locally integral counterexample, relative pairing and good-prime mixed orders |
+| [CP-061](CP-061-relative-duality-and-global-lifting.md) | F0.5c-C/D/A/E and independent F01 audit | CB69–74 and GT31–33, exact global lifting through modulus eight, two explicit dyadic directions modulo torsion, and the C25 scalar transfer audit |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

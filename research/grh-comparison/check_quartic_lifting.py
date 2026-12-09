@@ -126,3 +126,30 @@ if __name__ == "__main__":
     print("Joint global/dyadic rank 29, exact localized residual dimension 6")
     print("e1 chi_2 + e3 chi_3 corrected by e2 chi_30; fails at 17 modulo 16")
     print("e3 chi_34 satisfies the local integral rows and fails the global mod-eight test")
+
+    # CB74: impose the necessary integral condition at 17 on the exact global
+    # mod-eight residual image. This intersection need not lift globally mod 16.
+    frobenius17 = {}
+    for u in UNITS:
+        unit = 4 if u == 17 else u  # t_17 / 17 is a square modulo 17.
+        frobenius17[u] = int(pow(unit % 17, 8, 17) != 1)
+    assert {u for u in UNITS if frobenius17[u]} == {3, 5, 7}
+    necessary = clean + [mask({(3, u) for u in UNITS if frobenius17[u]})]
+    assert len(basis(necessary)) == 4
+    intersection = {v for v in range(1 << 14)
+                    if all(parity(v & row) == 0 for row in necessary)}
+    assert len(intersection) == 2**10
+    assert len(basis(necessary + dyadic_rows)) - len(basis(necessary)) == 6
+
+    witnesses = [mask({(1, 2), (1, 17)}), mask({(1, 17), (3, 2)})]
+    assert all(v in intersection for v in witnesses)
+    images = [sum(parity(v & row) << i for i, row in enumerate(dyadic_rows))
+              for v in witnesses]
+    dyadic_two = local_squareclass_at_two(2)
+    assert local_squareclass_at_two(17) == 0
+    assert local_squareclass_at_two(34) == dyadic_two
+    assert images == [dyadic_two, dyadic_two << 3]
+    torsion = [local_squareclass_at_two(u) << shift for shift in (0, 3) for u in (-1, 10)]
+    assert len(basis(torsion)) == 4 and len(basis(torsion + images)) == 6
+    print("CB74: 1024 residuals pass all four necessary rows; dyadic image rank 6")
+    print("e1 chi_34 and e1 chi_17 + e3 chi_2 give independent dyadic classes modulo torsion")
