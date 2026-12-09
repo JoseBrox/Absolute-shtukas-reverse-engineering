@@ -124,3 +124,14 @@ References to background results are not exhaustive at this initial stage. Befor
 ## CP-A32 additions
 
 The [A32 checkpoint](checkpoints/F0-5c-A32-local-lattices-and-Tate-specialization.md) locates the detailed source attributions. Its lattice calculations use Colmez–Nizioł on the absolute Fontaine–Messing sequence. The intrinsic-order comparison uses Kellner’s higher irregular pairs and Buhler’s published records. The specialization and equivariant-map obstructions use finite étale specialization, the rational torsion and cyclic isogeny classifications, and the elliptic open image and CM results identified in the [arithmetic note](research/kummer-frobenius/A32/global.md). The [filtered comparison](research/kummer-frobenius/A32/trace.md) specifies its inputs from Mondal and their scope.
+
+
+## CP-A33 source interfaces
+
+The [A-018 reply](mailbox/replies/A-018-CP-A33.md) indexes the proofs, numerical scopes and remaining comparisons. The following references supply the specific inputs used here.
+
+- Finite arithmetic duality and functoriality of the strict obstruction groups use Milne, *Arithmetic Duality Theorems*, second edition, I.2 and I.4.10. The integral Tate matrices follow directly from the Tate uniformization in Mieda §2.1.1. The quadratic Kummer transfers use the marked elliptic 2-descent functions of Silverman VIII.2 and the Steinberg relation. [Milne](https://www.jmilne.org/math/Books/ADTnot.pdf) · [Mieda](https://www.ms.u-tokyo.ac.jp/~mieda/pdf/p-adic-uniformization.pdf) · [exact norm calculation](checkpoints/F0-5c-A33-exact-global-modulus-sixteen.md)
+- The marked cusp parameter uses the classical product in DLMF 23.17.7. [Product](https://dlmf.nist.gov/23.17.E7) · [application to all three actual rows](checkpoints/F0-5c-A33-actual-marked-parities.md)
+- The period-kernel correction uses Fontaine–Ouyang (6.2.3) and Propositions 6.23–24, together with Colmez–Nizioł §2.4.3. [Source details and corrected exponents](checkpoints/F0-5c-A33-absolute-period-kernel.md)
+- The completed bar argument uses Binda–Lundemo–Merici–Park, *Logarithmic prismatic cohomology, motivic sheaves, and comparison theorems*, especially Lemma 4.4 and Theorem 4.12, together with Mondal's filtered Dieudonné construction §3.4. [Precise comparison and its boundary](checkpoints/F0-5c-A33-proper-bar.md)
+- Hart–Harvey–Ong, *Irregular primes to two billion*, supply the published finite class-group data. The all-prime capacity and sieve reductions are proved in A171/A177. [Paper](https://doi.org/10.1090/mcom/3211) · [finite range and all-prime criterion](checkpoints/F0-5c-A33-cyclotomic-capacity.md)
