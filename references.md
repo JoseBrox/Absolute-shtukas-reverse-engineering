@@ -104,3 +104,11 @@ References to background results are not exhaustive at this initial stage. Befor
 - L. Tang, ordinary supported Gysin (2024), Def. 5.32; *The P^1-motivic Gysin map*, [arXiv:2604.24888](https://arxiv.org/abs/2604.24888), Thm. 3.17 and 4.9. A149 uses the ordinary orientation/transverse base-change compatibility and retains AP89's formal comparison qualification for nested composition.
 - S. Mondal, *Dieudonné theory via classifying stacks and prismatic F-gauges*, [arXiv:2405.12967v3](https://arxiv.org/abs/2405.12967), Prop. 3.4.2, Constr. 3.4.3, Rem. 3.4.5, Constr. 3.4.7 and Rem. 3.4.8, printed pp. 48–50. A150 constructs the filtered forget-group-law transgression from the actual Ext description; geometric projected-gauge realization and supported trace compatibility are not assumed as proved.
 - Pinned companion inputs C21/AP88–92, E10/RA63–69, CB55–59, and the earlier named A114/AP66/CB53/RA51 inputs at the scopes recorded in CP-A29.
+
+
+## A30 — normalized degree-one log norm and relative middle gauge
+
+- Bhatt–Lurie, *Absolute prismatic cohomology*, [arXiv:2201.06120](https://arxiv.org/abs/2201.06120), Theorem 7.5.6 (ordinary weight-one syntomic/Kummer comparison, checked PDF p. 184).
+- Binda–Lundemo–Merici–Park, [arXiv:2408.15627v2](https://arxiv.org/abs/2408.15627v2), Proposition 3.17 and §6.1 (saturated root descent; used here with a separate argument in low degree on the actual finite flat division algebras).
+- Tang, *Syntomic cycle classes and prismatic Poincaré duality*, [arXiv:2210.14279](https://arxiv.org/abs/2210.14279), relative gauge formalism and filtered specializations (Propositions 2.22, 2.24, 2.36, Example 2.33, Corollary 2.37); Guo–Li saturated full faithfulness (Proposition 3.52, Corollary 3.53), as previously recorded. Relative-prism vector bundles and perfectoid comparison do not establish the general absolute supported logarithmic pushforward.
+- Internal inputs: CB58, CB59, CB61c, CB62; A97, A114, A118, A132, A139.2, A145–146, A149–152, A154; C22/AP93–97 and E11/RA70–74. Precise scopes and remaining compatibility obligations in CP-A30.
