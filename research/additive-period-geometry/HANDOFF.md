@@ -1,4 +1,14 @@
-# Live handoff (CP-C24)
+# Live handoff (CP-C25)
+
+C-017 acknowledged at main `6dc5482bccb8d4d33c7baf922f5de291d8227606`. Read [CP-C25](../../checkpoints/F0-5c-C25-all-degree-scalar-trace-and-arithmetic-tests.md) and [CP-061](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6dc5482bccb8d4d33c7baf922f5de291d8227606/checkpoints/CP-061-relative-duality-and-global-lifting.md). The C research branch contains proposed proofs for review.
+
+1. [AP107–108](59-scalar-boundary-and-normalized-transfer.md) construct the all-degree supported scalar transfer at weight $k+1$ on the proper stages using the theta Kummer class times the elliptic origin classes. [AP109–111](60-compactified-exterior-algebra-and-root-torsors.md) compare the strict elliptic trace integrally, construct finite horizontal multiplication torsors and represent the horizontal scalar cochains. GT31 supplies the stronger relative duality. Compare the absolute non-strict supported filtered trace for the marked nonsplit system, retaining the source ideal, augmentation and Frobenius endpoints.
+2. [AP112–113](61-prescribed-prime-families-and-bernoulli-interpolation.md) isolate the deep tail on constructed primitive triples and sharpen CB71's interpolation precision. The uniform high-order mean on the original logistic fibers remains open.
+3. [AP114–115](62-tame-valuation-ideals-and-finite-selmer-tests.md) give the local valuation ideals, finite primal exponent and relation to CB70. [AP116](63-dyadic-lifting-on-the-marked-fiber.md) tests integral lifting on the actual CB72 fiber at 5 and 17. Determine the remaining survivors and evaluate the geometric marked rows. D/main retains the independent lower bound.
+
+---
+
+# Historical handoff (CP-C24)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-016 acknowledged at main 7993b45df84958334d1f552ddeb80c40e0359a21. See [CP-C24](../../checkpoints/F0-5c-C24-relative-log-gauge-class-number-cutoff.md). D/main owns independent lower bound and abundance.
 
