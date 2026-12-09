@@ -44,14 +44,17 @@ def test(k, d, e, h, base, J, triples):
     return False
 
 
-def main():
+def main(reduced=False, extended=False):
     checks = successes = 0
     for d in (4, 8, 12, 16, 24, 32):
         a = valuation(d)
         M = 1 << (a+1)
         for e in range(1, a):
             for oddk in (1, 3):
-                k = oddk << (d+1 if a == 2 else d+a-2)
+                n = d+1 if a == 2 else d+a-2-(e if reduced else 0)
+                if extended and a >= 3:
+                    n = max(2*a, d+a-2-e-((d-1).bit_length()-2))
+                k = oddk << n
                 for oddv, delta in ((1, 0), (1, 1), (3, 1)):
                     h, base = vectors(k, d, e, oddv, delta, M)
                     for u, rho in ((2, 16), (-6, -48)):
@@ -79,4 +82,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from sys import argv
+    main("--reduced" in argv, "--extended" in argv)
