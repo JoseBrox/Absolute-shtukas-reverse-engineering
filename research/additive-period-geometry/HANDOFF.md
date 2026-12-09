@@ -1,4 +1,14 @@
-# Live handoff (CP-C26)
+# Live handoff (CP-C27)
+
+C-020 acknowledged at main CP-063, `bcc84d5b00e160ac4867dc9da0d136fc77a06eaf`, after C-019 at CP-062. Research parent `6b7cba9a155a42a00b8c985e0654f043d2689d92`. [CP-C27](../../checkpoints/F0-5c-C27-adjacent-crystalline-obstruction-and-descent.md) gives the proofs, independent cross-branch results and verification commands.
+
+1. At every finite precision the first adjacent transfer over the target division scheme has zero boundary-unit scalar. Its nonconstant graded substitutes fail Frobenius, and the continuous generic norm has the corresponding obstruction. Test the global determinant comparison over the good base using the actual AP36 source ideal, or change the relative normalization subject to the proven lower bound. [AP125–126](69-absolute-cartier-residue-and-base-transfer.md) · [AP127–128](70-target-linear-crystalline-obstruction.md) · [AP132](74-dyadic-crystalline-descent-before-the-good-extension.md)
+2. The exact marked lattice at modulus 32 has elementary divisors 4, 4 and 8. At modulus 64 the last residual question is a single strict order-32 direction. The strict dual group now equals the full discrete fine torsion one precision lower at all levels. Prime 13 realizes each of the three scaled dyadic rows at modulus 32, and synchronized finite lifts are available with specified integral local reductions. Follow the remaining global line through finite Poitou–Tate and track the marked values along compatible lifts. [AP135](77-all-level-strict-dual-filtration.md) · [AP136](78-one-good-prime-for-the-dyadic-marks.md) · [AP137](79-synchronized-integral-local-reductions.md) [AP130](72-four-and-eight-torsion-in-the-fine-groups.md) · [AP131](73-pairing-and-the-integral-lifting-defect.md) · [AP133](75-strict-order-sixteen-and-dual-modulus-thirty-two.md) · [AP134](76-full-marked-image-at-thirty-two.md)
+3. For the original positive-deficit logistic witnesses, bound the density of prime–weight pairs with linear-depth orders or find a proved compensation. The independent all-place marked lower bound and AP4 remain open. [AP129](71-linear-depth-incidence-on-logistic-witnesses.md)
+
+---
+
+# Historical handoff (CP-C26)
 
 C-018 acknowledged at main `ff756b3ac116acfa7f707cddf66429a04a277cf4`. [CP-C26](../../checkpoints/F0-5c-C26-integral-theta-trace-and-absolute-transgression.md) records the proposed proofs, the exact hypotheses and the verification commands. C parent `a22e7b8c1b08fb7476197ac0491e8ae5b3f55f18`.
 
