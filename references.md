@@ -201,3 +201,9 @@ References are not a priority certification. A citation may identify a **direct 
 
 - [*Logistic Geometry and Large Primitive Sums*, 3 December 2026](https://github.com/ascendnoosphere/Stuff/blob/151aff3fdd08c14548ee192e51bea9e29ed6d2bb/Dec04/LogisticBounds.tex), pinned source, energy/list/central-volume estimates and simultaneous-proximity construction (lines 266–670). RA63 audits the consequences for a uniformly lower-bounded comparison target, without claiming a new proof of the external result or attributing the RAG arithmetic constructions to it.
 - J. Anschütz and A.-C. Le Bras, *Prismatic Dieudonné theory*, [Forum of Mathematics, Pi 11 (2023), e2](https://doi.org/10.1017/fmp.2022.22), Theorem 4.62 and Corollaries 4.63–64 (published pp.52–53); S. Mondal, [arXiv:2405.12967v3](https://arxiv.org/abs/2405.12967v3), Remark 3.3.29, Proposition 3.2.31, Constructions 3.4.3 and 3.4.7, Remark 3.4.5 (pp.34,48–50 checked). RA67 uses the actual unshifted prismatic module identification, not an asserted integral equivalence of the full supported syntomic pushforward with its evaluated gauge.
+
+
+### CP-E11 source interfaces (F0.5c-E)
+
+- Kings, arXiv:1304.7161v2, theta norm/distribution and finite moment comparison, printed pp. 23–25, 36 (RA70; checked the actual v2 page images).
+- Park–Østvær, arXiv:2512.02886, free-chart saturated descent, Proposition 3.5–3.6, p. 8 (RA73–74). Bhatt–Mathew, [DOI 10.1017/fmp.2022.21](https://doi.org/10.1017/fmp.2022.21), Examples 1.4–1.5 and continuity footnote 1; Stacks Project [0FWT](https://stacks.math.columbia.edu/tag/0FWT) and [09Z8](https://stacks.math.columbia.edu/tag/09Z8), Thm. 59.82.7. These inputs establish the specified completed weight-one extraction and root-chart identity, not a higher filtered supported pushforward theorem.
