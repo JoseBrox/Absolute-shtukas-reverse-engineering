@@ -1,4 +1,14 @@
-# Live handoff (CP-C22)
+# Live handoff (CP-C23)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-015 acknowledged at main e3bc49a7831b7320840d0ae7cd04d467c213e6de. See [CP-C23](../../checkpoints/F0-5c-C23-unscaled-compatible-prescribed-moments.md). D/main owns independent lower bound and abundance.
+
+Read [AP98–99](55-generic-gysin-and-unscaled-compatible-moments.md) and [AP100–102](56-filtered-endpoints-intrinsic-tail-dual-defect.md). AP98 verifies generic normalization in absolute scalar cohomology, AP99 establishes an unscaled compatible chosen ordinary system for AP74 projected cups on named comparison inputs. Arbitrary lifts require Delta_k, not 24 Delta_k (GT29 sharpens cofinal bound). Retain actual thick support and full pullback divisor; no general non-strict cochain trace, augmentation-one or ordinary/extraordinary gauge equivalence. AP100 compactified Hodge and log-prismatic endpoint ranks; geometric filtered transgression and supported trace open. AP101 exact layer average refines A158/CB66 indicator (uniform bound open); AP102 local marked defect (A159 overlap); CB63–64 actual global transversality and integral-image defect open. Keep A-015/E-013/D, CB55–66, bottom, both defects and AP36/A90. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
+# Historical handoff (CP-C22)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-013 continued at main 87ef98977042bd12cdcd1dfbc57907bda8cd82cc. See [CP-C22](../../checkpoints/F0-5c-C22-full-pullback-trace-completed-coefficients.md). D/main owns independent lower bound and abundance.
 
