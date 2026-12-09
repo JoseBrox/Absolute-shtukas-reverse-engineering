@@ -150,3 +150,10 @@ The [A-018 reply](mailbox/replies/A-018-CP-A33.md) indexes the proofs, numerical
 - T. Xylouris, *On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet L-functions*, Acta Arithmetica 150 (2011), 65–91, Theorem 1.1, [DOI](https://doi.org/10.4064/aa150-1-4). A208 uses its Linnik bound only for the fixed four CRT progressions.
 - K. S. Kedlaya, *Notes on analytic number theory*, [Theorem 11.5 (Siegel–Walfisz)](https://kskedlaya.org/ant/chapter-11.html). A209 uses the uniform polylogarithmic-modulus asymptotic; no effective Siegel constant is assumed.
 - J. S. Milne, *Arithmetic Duality Theorems*, I.2 and I.4.10 (existing reference). A205–206 use the finite compact-support connecting-map pairing and global reciprocity on the named fixed-fiber norm class; A208 uses finite Poitou–Tate with the auxiliary unramified subgroups.
+
+
+## CP-A36
+
+- K. S. Kedlaya, *Notes on analytic number theory*, [Theorem 13.1 (Selberg upper-bound sieve)](https://kskedlaya.org/ant/chap-selberg.html). A213 supplies the uniform denominator and error calculation on the prescribed short dyadic progression; uses A209's Siegel–Walfisz input. No prime-pair lower bound.
+- A210 uses the actual CB77 elliptic image, the Tate/Kummer frames of A146/A197, the finite Poitou–Tate coefficient boundary pairing of A205/AP131/AP137, and CP-067/CB88's audited hyperplane. Its new quartic marked-root argument and exhaustive overgroup certificate are in CP-A36-strict-714-stable-rank.md. C28/AP140 independently supplies the quartic-correlated unrestricted lift mechanism; this is not an independent review of A210's new strict pairing.
+- A212 uses FL12–14 and RA153–154/RA159–161 at their precise scopes; the common scalar support test does not identify the original thick theta support or descend the higher gauge.
