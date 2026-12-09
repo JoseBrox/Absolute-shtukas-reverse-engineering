@@ -1,7 +1,7 @@
 "use strict";
 // A28 actual mixed congruences for t=+-2^d 5^v; v positive odd, d even.
 // Generators of the certified joint radical image (chi,c_2,c_5).
-const {solveMod,verify}=require("./check_joint_finite_cohomology.js");
+const {solveMod,verify,jointTest}=require("./check_joint_finite_cohomology.js");
 const {mixedTest}=require("./check_mixed_membership_A26.js");
 const mod=(a,m)=>(a%m+m)%m;
 const bin=(k,j)=>{if(j>k||j<0)return 0n;let x=1n;for(let i=1;i<=j;i++)x=x*BigInt(k-i+1)/BigInt(i);return x;};
@@ -27,7 +27,11 @@ function test(k,d,v,sgn,B){
  }
  const o=mixedTest(solveMod,2n,B,a,s,C,actions,eta,H,Z);
  if(!verify(o.matrix,o.rhs,2n,o.exponent,o))throw Error("certificate");
- return {k,d,v,sgn,B,ok:o.ok,solution:o.ok?o.solution.slice(-2).map(String):undefined};
+ // A132 joint test with eta itself as the target computes plane order.
+ // It needs the same eta mod 2^B and H mod 2^(s+B), both supplied.
+ const plane=jointTest(2n,B,s,C,actions,H,eta);
+ if(!verify(plane.matrix,plane.rhs,2n,B+s+C,plane))throw Error("plane certificate");
+ return {k,d,v,sgn,B,ok:o.ok,plane:plane.ok,solution:o.ok?o.solution.slice(-2).map(String):undefined};
 }
 function run(){
  let results=[];
