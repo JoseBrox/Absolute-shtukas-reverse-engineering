@@ -135,3 +135,11 @@ The [A-018 reply](mailbox/replies/A-018-CP-A33.md) indexes the proofs, numerical
 - The period-kernel correction uses Fontaine–Ouyang (6.2.3) and Propositions 6.23–24, together with Colmez–Nizioł §2.4.3. [Source details and corrected exponents](checkpoints/F0-5c-A33-absolute-period-kernel.md)
 - The completed bar argument uses Binda–Lundemo–Merici–Park, *Logarithmic prismatic cohomology, motivic sheaves, and comparison theorems*, especially Lemma 4.4 and Theorem 4.12, together with Mondal's filtered Dieudonné construction §3.4. [Precise comparison and its boundary](checkpoints/F0-5c-A33-proper-bar.md)
 - Hart–Harvey–Ong, *Irregular primes to two billion*, supply the published finite class-group data. The all-prime capacity and sieve reductions are proved in A171/A177. [Paper](https://doi.org/10.1090/mcom/3211) · [finite range and all-prime criterion](checkpoints/F0-5c-A33-cyclotomic-capacity.md)
+
+
+## CP-A34. Global lifting, residue orientations and specialized prime ranges
+
+- J. Park, [Logarithmic Gysin sequences for regular immersions](https://arxiv.org/abs/2404.04082), Theorem 5.5, and Park–Østvær, [arXiv:2512.02886](https://arxiv.org/abs/2512.02886), Proposition 3.6. See A188 for the hypotheses used in the residue comparison.
+- Bhatt–Lurie, [Absolute prismatic cohomology](https://arxiv.org/abs/2201.06120), §§5.5.15–18, and Binda–Lundemo–Merici–Park, [logarithmic prismatic cohomology](https://doi.org/10.1515/crelle-2026-0048), Corollary 3.19. A203 distinguishes its explicit finite-algebra adjunction from the remaining extraordinary normalization.
+- J. S. Milne, [Arithmetic Duality Theorems](https://www.jmilne.org/math/Books/ADTnot.pdf), I.2 and Theorem I.4.10. NIST DLMF, [theta functions](https://dlmf.nist.gov/20.2) and [modular lambda](https://dlmf.nist.gov/23.15#E6). See the strict-lifting calculations and their exact local certificates.
+- MIT 18.785, [Dirichlet's theorem](https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf) and [the Chebotarev density theorem](https://math.mit.edu/classes/18.785/2015fa/LectureNotes25.pdf). See the Frobenius and prime-order arguments in A187 and A190.
