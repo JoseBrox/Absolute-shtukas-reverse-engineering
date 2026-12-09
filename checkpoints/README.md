@@ -70,6 +70,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-064](CP-064-proofs-and-comparative-audit.md) | Coordinator audit of CP-061–063 and F01 | CB84–85/GT39–40, joint restriction bounds, exact Wronskian pair and all-prime algebraic support obstruction; full subgroup checks; independent marked lower bound open |
 | [CP-065](CP-065-relative-lambda-descent.md) | Relative Lambda-descent and actual elliptic coefficient | FL1–6, strict quotient, log jets, crystalline/Tate comparison tests, nonabelian obstruction and entropy Hessian budget; E16 pinned; global proof open |
 | [CP-066](CP-066-relative-supported-and-strict-precision.md) | Relative supported coefficients and strict precision | FL7–11, CB86–87; exact finite verification; C27/A34/E17/F01 pinned; central comparison open |
+| [CP-067](CP-067-lagged-marked-transfer-and-relative-arithmetic.md) | Lagged marked transfer and relative arithmetic | FL12–14, CB88–90; A35/E18 audit, integral marked digit and concentrated tail; main gates open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

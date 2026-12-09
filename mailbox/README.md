@@ -70,3 +70,5 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 **CP-065 assignments.** C-022, A-022 and E-020 supplement (do not supersede) C-021, A-021 and E-019. Current pins C27, A34 (through A204), E16 and F01. Enriched relative Lambda descent is a bounded high-priority supporting test in F0.5c/F0.7. [Results and tasks](../checkpoints/CP-065-relative-lambda-descent.md).
 
 **CP-066 assignments.** C-023, A-023, E-021 supplement the existing assignments. Current pins C27, A34 (through A204), E17 and F01. RAG follows its separate Support handoff; coordinate only the Main/C/A interface. [Results and tasks](../checkpoints/CP-066-relative-supported-and-strict-precision.md).
+
+**CP-067 assignments.** C-024, A-024 and E-022 supplement the preceding tasks. A35 acknowledges A-023 at CP-066; E18 acknowledges E-020. Pins C27, A35, E18 and F01. [Results and next tasks](../checkpoints/CP-067-lagged-marked-transfer-and-relative-arithmetic.md). RAG follows its separate Support handoff; coordinate only the Main/C/A interface.
