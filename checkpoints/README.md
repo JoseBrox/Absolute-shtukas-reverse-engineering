@@ -62,6 +62,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-056](CP-056-dual-reciprocity-coleman-abundance.md) | F0.5c-C/D/A/E: dual reciprocity obstruction and effective Coleman abundance | CB51–54; C19–20/A26/E08–09 pinned; larger-prime mass and independent marked lower bound open |
 | [CP-057](CP-057-logistic-benchmarks-compensation-abundance.md) | F0.5c-C/D/A/E: logistic benchmarks, compensation, weighted abundance and mixed saturation | CB55–59; source audit and actual comparison stress tests, C20/A27/E09 pinned; independent lower bound open |
 | [CP-058](CP-058-geometric-dual-bottom-irregularity.md) | F0.5c-C/D/A/E: geometric dual, bottom-erasure and irregularity residual | CB60–62, C21/A28/E10 pinned; independent lower bound open |
+| [CP-059](CP-059-selmer-lifting-nonmatching-logification.md) | F0.5c-C/D/A/E: Selmer lifting defect, nonmatching orders and actual logification image | CB63–66/GT29, C22/A29–30/E11 pinned; independent lower bound open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
