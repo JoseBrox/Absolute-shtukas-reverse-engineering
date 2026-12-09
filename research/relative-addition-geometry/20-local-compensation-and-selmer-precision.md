@@ -1,0 +1,66 @@
+# RA100–102. Integral valuation rows, global lifting precision, and contact density
+
+The same tame-ideal formula appears independently in [C25/AP114](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a22e7b8c1b08fb7476197ac0491e8ae5b3f55f18/research/additive-period-geometry/62-tame-valuation-ideals-and-finite-selmer-tests.md).
+
+## RA100. Closed formula for the integral off-coefficient valuation ideal at every ℓ>k
+
+Use CB57c's original-base off-coefficient calculation at an active finite place p≠ℓ, with k≥4 even, ℓ>k prime. Let n=v_p(q)=2d'_p be the actual Tate valuation, u=c_q(F) the Kummer cocycle on an arithmetic Frobenius lift, d=v_ℓ(p−1), a=v_ℓ(n), b=v_ℓ(u). The ideal I_{p,ℓ} is the image in Z_ℓ of the **unnormalized valuation row** on H¹(Q_p,Sym^k H_q(1)) with its actual integral cohomology source. CB57c identifies it with the possible coefficients of the free top generator in the Frobenius-invariant tame inertia coinvariants. The even-weight identification of GT7 removes the quadratic splitting twist. Fix the integral normalization τ(e₀)=e₀+n e₁, F(e₀)=e₀+u e₁, F(e₁)=p e₁ on the untwisted Tate module. On the final Tate twist the extra factor p cancels the inverse p from Frobenius acting on the tame cocycle parameter.
+
+**Theorem.** With x₊=max(0,x), one has
+$$
+ I_{p,ℓ}=ℓ^{\min(k(d-b)_+,(a-b)_+)}\mathbb Z_ℓ .
+$$
+The exponent is zero at u=0. In particular this covers p not congruent to 1 modulo ℓ^a and a nontrivial unit Kummer valuation. Changing the Frobenius lift modifies u by an element of nZ_ℓ, and changing the upper Tate basis modifies it by an element of (p−1)Z_ℓ (up to choices of unit frames). The answer only uses b up to min(a,d), so it respects both changes.
+
+Write E_j=e₀^{k−j}e₁^j, 0≤j≤k, and let L_low be the integral span of E₁,…,E_k. Then (τ−1)Sym^k H_q=n L_low: after division by n, the translation differences of E₀,…,E_{k−1} have triangular lower-coordinate matrix with diagonal k,k−1,…,1, all ℓ-units. Thus the image of Σc_j E_j in the coinvariants is Frobenius-fixed exactly when its lower normalized Frobenius changes are zero modulo ℓ^a. The top is unchanged. For 1≤i≤k the change is
+$$
+ (p^i-1)c_i+\sum_{j=0}^{i-1}\binom{k-j}{i-j}p^j u^{i-j}c_j .
+$$
+The top polynomial ℓ^{(a−b)₊}E₀ already satisfies all congruences. The Frobenius-invariant rational eigenvector (e₀−u e₁/(p−1))^k gives an integral vector after multiplying by ℓ^{k(d−b)₊}. The better of the two exponents proves attainability.
+
+For necessity only b<min(d,a) matters. If t=v_ℓ(c₀)<min(k(d−b),a−b), the i-th congruence inductively forces v_ℓ(c_i)=t−i(d−b) until it becomes negative. In fact v_ℓ(p^i−1)=d since i<ℓ and d≥1. Given the earlier valuations, the j-th summand has valuation t+i b−j d, since every displayed binomial is an ℓ-unit. Its unique smallest value occurs at j=i−1 and equals t+b−(i−1)(d−b)<a. Cancellation modulo ℓ^a therefore requires the asserted valuation of c_i. A negative required valuation occurs by i=k under the displayed assumption, a contradiction. This proves the formula on the actual local-cohomology identification of CB57c.
+
+**Primitive fibers with an unavoidable logarithmic off-place cost.** Take k=4 and either row of this table. For each integer s≥1 define A=p^{ℓ^s}, B the fixed second summand, C=A+B, and λ=A/C. Pairwise coprimality is immediate. The coefficient prime ℓ is active on B, p is the only active prime of A, and the other two channels each have an active prime different from ℓ. For p=11, C≡2 modulo 8 and C/2>1 is odd. For p=29 one has 3|C. Every odd prime of these channels is active.
+
+|ℓ|p|B|normalized q residue U modulo p|U^{(p−1)/ℓ} modulo p|
+|---|---|---|---|---|
+|5|11|15|3|9|
+|7|29|91|25|24|
+
+Indeed the Legendre j formula and the integral inverse of j(q)=q^{-1}+744+⋯ imply q=λ²/256 times a unit congruent to 1 modulo p. Since C≡B mod p this gives U=q/p^{2ℓ^s}≡(256B²)^{-1} mod p. Reduction of the ℓ-th-root Kummer cocycle for the unit has Frobenius ratio U^{(p−1)/ℓ}≠1; principal units are ℓ-divisible and the contribution from p^{2ℓ^s} is zero mod ℓ. Hence b=0 in either permissible Frobenius normalization, d=1, a=s. The ideal on these actual arithmetic inputs equals ℓ^{min(s,4)}Z_ℓ, including the case ℓ=7>k+1. The conclusion depends on the explicit original-base representation and local Kummer class, not merely a formal shear example.
+
+The sole off-ℓ prime in the A-channel has compensation exponent v_ℓ(d'_p)−v_ℓ(I_{p,ℓ})=(s−4)₊. For CB57b's prescribed functional with coordinate 1 in f, its A-row f_A=(−A−2B)/3 is an ℓ-unit in both families. The required off-place denominator at p is therefore at least (s−4)₊, attained in this local single-row equation. As h=log C=ℓ^s log p+o(1), the corresponding cost is log h+O(1) as s→∞. Thus the logarithmic height allowance in CB57b for the specified off-place compensation mechanism cannot generally be improved to o(log h) at fixed k, ℓ and fixed scalar normalization, even along primitive fibers with all three off-ℓ channels populated. Other norms, alternative scalar normalizations, the existence of a global detecting lift, and RAG-P1 are separate.
+
+Independent finite check: check_tame_ideal.py uses integer Hermite normal form. It compares indices of the lower-coordinate congruence lattice before and after the top Frobenius column is adjoined. On 288 input tuples the order of this column agrees with the formula; 80 further assertions check the residue calculations and ideal on the two displayed families for s=1,…,20. These are exact checks of the finite integral presentations.
+
+## RA101. A finite precision criterion for the actual marked Selmer scalar
+
+Inputs are CB63–64 and CB68 at main 7993b45df84958334d1f552ddeb80c40e0359a21, with the original fixed ramification set and coefficient prime. C24/AP106 at bc9ac8605ebba27c851a911944584b6e4ae51ebf and A31/A163 at 93a85bf2e9cc55660a4c3547413d4fd0afeec2c3 treat other denominator allowances and simultaneous restrictions. We keep CB68's ordinary integral allowances. Write O=Z_ell, K=Q_ell, J=K/O. Use C=H^1(G,V/T), C_loc, rho, D, D_loc as in CB68. The embedded marked subspaces P ⊂ W satisfy dim(W/P)=1, with D_U their images in D_loc and K_U=rho^{-1}(D_U). All finite local groups, including the modified real group, are retained.
+
+**Single discrete test.** Localization embeds K_W/K_P in D_W/D_P, which is isomorphic to J after choosing a primitive generator of the projected marked line lattice. Put z in W outside P, let m_loc be the order of its image in the lattice (W∩Λ)/(P∩Λ), regarding this as a lattice in W/P. Then
+$$
+(K_W/K_P)^\vee \simeq g_z(\operatorname{Ann}(D_P))/g_z(\mathcal I_P).
+$$
+Here the annihilator is inside the *full free integral local dual lattice*. Indeed restriction to D_W/D_P carries the full annihilator of D_P onto the full compact dual of the quotient by injectivity of J. Two elements give the same scalar evaluation when they annihilate D_W. The image of K_W in this line has annihilator equal to the restriction of Ann(A_1^0+D_P): on the discrete side this follows from (A_1^0+D_P)∩D_W = (A_1^0∩D_W)+D_P. This restriction is exactly the image of the CB68 integral dual under evaluation on z. The full local scalar ideal is ell^{m_loc}O. Thus K_W/K_P equals the entire Prüfer group if rational transversality fails. If transversality holds it is cyclic of order ell^{m_z−m_loc+t_z} by CB68. The map K_W/K_P → ∂K_W/∂K_P is surjective, with kernel (D∩K_W)/(D∩K_P). This separates rational lattice saturation from integral global lifting. The full finite quotient and the additional boundary defect generally have different lengths.
+
+**Certified finite precision.** Let L be the integral-image global H^1 lattice in H^1(G,V) and Λ its local counterpart in the direct sum of local H^1. For U=P,W let s_U be the exponent valuation of the torsion in the cokernel of L→Λ/(Λ∩U), with exponent valuation zero for trivial torsion. Suppose ell^e annihilates the locally trivial torsion K_2⊂H²(G,T), or use any bound killing all global H² torsion. Then
+$$
+\partial K_U=\partial\big(K_U[\ell^{e+s_U}]\big).
+$$
+Indeed D=L⊗J and D_loc/D_U=(Λ/(Λ∩U))⊗J. The Smith form of the projected map gives D∩K_U ≅ J^{r_U} ⊕ ⨁ O/ell^{a_i}, with the finite exponents bounded by s_U and r_U the nullity of the rational projected map. For c∈K_U, ell^e c belongs to D∩K_U because its boundary is locally trivial. Therefore ell^{e+s_U}c is in the divisible part of D∩K_U. Subtract a member of this divisible part with the same ell^{e+s_U} multiple, preserving the boundary. The argument works when either exponent is zero.
+
+Equivalently K_U is cofinitely generated of corank r_U. Put h_U(n)=log_ell #K_U[ell^n], including h_U(0)=0. Its first difference equals r_U plus the number of cyclic summands of its reduced finite part of length at least n. If the measured difference equals an independently proved *lower bound* for r_U, equality forces the precise corank and exhaustion of the finite part by precision n−1. This gives another stopping certificate, useful when one lacks an a priori integral exponent bound. Merely seeing an unchanged difference over several successive levels cannot certify exhaustion. The corank jump r_W−r_P is 0 for transverse detection and 1 for failure, since K_W/K_P is a subgroup of J. When both reduced groups are exhausted and r_W=r_P, the index #K_W[ell^n]/#K_P[ell^n] equals #K_W/K_P at all sufficiently high n, in fact as soon as both finite parts are killed by ell^n: their maximal divisible groups coincide by inclusion of equal-rank divisible groups and the injective map between them. The extra boundary quotient is recovered separately via the displayed finite boundary test.
+
+At level n use T/ell^n ≅ (V/T)[ell^n]. The finite global and local groups map onto the ell^n-torsion in the discrete H¹ groups with kernels H⁰(V/T)/ell^n at the corresponding places. The full preimage of D_U[ell^n] in finite local H¹ is the reductions of integral local H¹ classes whose rational images lie in Λ∩U, plus the local H⁰(V/T)/ell^n connecting kernel. To see the normalization, an integral vector u in Λ∩U maps after reduction to u/ell^n in D_U; any vector of D_U[ell^n] has this form. At off-coefficient places the condition is zero *after* mapping to discrete H¹. Impose these tests at all places on finite global H¹, then pass to its discrete image. The finite Bockstein for 0→T→T→T/ell^n→0 computes ∂ there, by the inclusion T/ell^n→V/T sending t to t/ell^n. Comparing the two boundary images at one common N≥e+max(s_P,s_W) computes t_z once the indicated inputs are available. No actual fiber global cohomology or uniform exponents are supplied here.
+
+The additive e+s_U loss can occur already in the category of these groups. Take C=J⊕O/ell^e, D=J, local group J and map (x,y)↦ell^s x+y/ell^e. For U=0, every lift of a generator of ∂K_U=O/ell^e has J-coordinate of order exactly ell^{e+s}, assuming e≥1. This also distinguishes a genuine finite stopping criterion from a naive level-e truncation.
+
+## RA102. Larger-prime tail in the population with prescribed real and finite contacts
+
+This result concerns counting triples. AP105 and CB67 select weights on a fixed triple; their uniform larger-prime residual remains open. Fix a finite S and a positive Q supported on S; Q and 0<η≤1 may vary with X. Count positive primitive a+b=c≤X with Q|b and b/c≤η. Assume ηX/Q≥4. Uniformly as X→∞ their number is ≫_S X(ηX/Q). For B≥2 and integer D₀≥2 the fraction with an odd p>B outside S for which v_p(abc)≥D₀ is
+$$
+ \ll_S \sum_{p>B}p^{-D₀}\leq \frac{\lfloor B\rfloor^{1-D₀}}{D₀-1}.
+$$
+For the lower bound write b=Qm and restrict m≤ηX/(2Q), X/2<c≤X. The positive coprime c for a given m number (X/2)φ(Qm)/(Qm)+O(τ(Qm)), by elementary inclusion-exclusion. Here Qm≤X, τ(Qm)≤2√X, and φ(Qm)/(Qm)≥(φ(Q)/Q)(φ(m)/m) with φ(Q)/Q bounded below in terms of S. Moreover ∑_{m≤M}φ(m)/m≥M(1−∑_{n≥2}n^{-2}) for integer M, by the union bound on prime divisors. This proves the claimed lower bound also when the number of possible m is bounded. For p^D₀ dividing a or c fix its positive multiple (at most X/p^D₀ choices), then choose m≤ηX/Q. For p^D₀ dividing b one has p^D₀|m and at most X choices for c. Since the three terms are pairwise coprime, these cases exhaust v_p(abc)≥D₀. Summation gives the bound.
+
+At every odd active p the corrected depth is precisely v_p(abc). For a deterministic cutoff B and D₀, outside the displayed exceptional fraction the entire larger-prime term over p>B, p∉S and d'_p≥D₀ vanishes simultaneously at every weight, including any infinite cyclotomic order. The estimate also holds for a family of triple-dependent band choices if B,D₀ are common lower bounds for the chosen cutoffs. One may restrict to X/2<c≤X throughout to fix the height scale. E.g. take η=exp(−λ√log X), Q supported on a fixed S with v_p(Q)log p=((√e−λ)α_p+o(1))√log X. Both cusp and prescribed local contact then match those logistic constraints. For B≥max S and D₀=ceil(AL) there is no remaining large-prime/deep-order mass on this density-one population as B,D₀ grow. No radical deficit constraint has been imposed in the count; it gives no conclusion about density or residual on the manuscript's exceptional-deficit triples. It also supplies no lower bound for RAG-P1.
