@@ -59,6 +59,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-053](CP-053-marked-arithmetic-quotient-real-rank.md) | F0.5c-C/D/A/E: marked arithmetic quotient and full weight-four real rank | Uniform active-place forward bound, joint primitive detector, certified full real rank and common indexed finite-real quotient; independent lower bound open |
 | [CP-054](CP-054-growing-real-rank-vertical-periods.md) | F0.5c-C/D/A/E: growing real rank, modern rational specialization and joint inverse orders | Uniform growing-weight real comparison, two modern rational proof routes, exact bottom-dominance and conditional band budget; independent lower bound open |
 | [CP-055](CP-055-all-weight-rank-cyclotomic-mixed-bounds.md) | F0.5c-C/D/A/E: all-weight rank, residual cyclotomic inverse mass and mixed lower-bound test | CB46–50, C16–18/A25/E07, modern rational formula on audited inputs; independent lower bound open |
+| [CP-056](CP-056-dual-reciprocity-coleman-abundance.md) | F0.5c-C/D/A/E: dual reciprocity obstruction and effective Coleman abundance | CB51–54; C19–20/A26/E08–09 pinned; larger-prime mass and independent marked lower bound open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
