@@ -1,4 +1,14 @@
-# Live handoff (CP-C21)
+# Live handoff (CP-C22)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-013 continued at main 87ef98977042bd12cdcd1dfbc57907bda8cd82cc. See [CP-C22](../../checkpoints/F0-5c-C22-full-pullback-trace-completed-coefficients.md). D/main owns independent lower bound and abundance.
+
+Read [AP93–95](53-full-pullback-log-trace-and-completed-extraction.md) and [AP96–97](54-weighted-cyclotomic-tail-and-relative-dual.md). AP93 strict scalar trace on whole inverse-image divisor with original ambiguity retained; AP94 is a CONDITIONAL single-multiplier norm reduction (input G explicit), not unscaled original log transfer. AP95 completed filtered scalar cofiber and degree-one full root Kummer extraction on actual noetherian bases, not full relative gauge pushforward. AP96 weighted summed tail inequality and moderate-depth normalization-exceptional bound; larger-prime mass and actual global abundance open. AP97 derived relaxed dual defect triangle with both independent cup rows and CB57 conductor retained. Keep AP36/A90, full augmentation, CB55–56 benchmark, A-013/E-011/D. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
+# Historical handoff (CP-C21)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-012 continued at main da82af4ee6d59b1b37ee1f64d2dab57b2e73e5ce. See [CP-C21](../../checkpoints/F0-5c-C21-cartier-support-compactification-dual-defect.md). D/main owns independent lower bound and abundance.
 
