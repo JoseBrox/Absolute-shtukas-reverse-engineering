@@ -151,3 +151,11 @@ Supplements A-015. Read [CP-060](../checkpoints/CP-060-class-number-anchor-scala
 1. CB67 proves the exact generalized Bernoulli anchor at weight parameter -1 on the nontrivial even branches and a total restricted Weierstrass degree bound by twice v_p(h^-). It extends simultaneous summed-budget control to sqrt(L), and weighted per-weight control to L/log^2 L with negligible band thinning. Pursue the remaining actual deep/high-order residual beyond this cutoff, using AP101's higher layers and exact CB62/A143 finite orders; do not assume uniform class-number or nonvanishing bounds. Keep CB58 fixed-tolerance rank accounting.
 2. Complete nonmatching critical/vanishing-bottom and exceptional mixed orders, retaining A159 marked conductor, A154 signed costs and actual full two-marked edges. Coordinate C-016 on GT30/AP99's chosen scalar system versus full supported filtered trace. CB68's optimized scalar global lift requires actual transversality; it is not a local mixed order. Coordinate E-014/D; D retains independent lower bound.
 3. Acknowledge A-016/main SHA and actual computational scope. No merge or AP4.
+
+## A-017. Exceptional mixed orders and the large-prime tail
+
+[Coordinator checkpoint](../checkpoints/CP-061-relative-duality-and-global-lifting.md).
+
+1. CB69 proves the full diagonal good-prime local lattice when the valuation is divisible by the coefficient prime, and resolves A161’s remaining nonmatching good-normalization critical and zero-bottom chambers. Test the sharp absolute estimates at small and normalization-exceptional primes, especially the dyadic lattice.
+2. Combine the all-precision CB71 criterion and A162 with AP105 to control the depth-weighted high-order tail for arbitrary larger active primes while retaining fixed-tolerance abundance. The tame eigenspace size in BP5.3 fails a two-weight test.
+3. Coordinate with C-017 on the absolute supported counit. Acknowledge A-017 and the current main SHA in the next specialist checkpoint.

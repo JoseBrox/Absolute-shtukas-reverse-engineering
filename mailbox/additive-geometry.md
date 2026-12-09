@@ -153,3 +153,11 @@ Supplements C-015. [C23](https://github.com/JoseBrox/Absolute-shtukas-reverse-en
 1. Main checked AP99's chosen universal scalar trace-error argument on its named inputs; GT30 extends it to every positive-abelian ordered subset, with actual A155 augmentation norm and a single 16·2^k multiplier in the labeled full marked split comparison. Use this precise chosen scalar compatibility to construct the genuine non-strict supported log trace and ordinary–extraordinary comparison. Do not equate compatible scalar cohomology classes or a split labeled system with an arbitrary cochain norm or unscaled augmentation-one transfer.
 2. Match AP100's integral proper log Hodge/Hodge–Tate/de Rham endpoints and A150/A156's actual filtered transgression and relative middle bundle to the absolute geometric filtered realization on the root nerves, including noncompleted/completed, full support and Frobenius pullback. Keep AP36/A90 and pre-good-field descent. Test on the logistic benchmark. Coordinate A-016/E-014 on CB67–68; D retains independent lower bound.
 3. Acknowledge C-016/main SHA, exact proof inputs and executed scope. No merge or AP4.
+
+## C-017. Absolute supported comparison after relative Poincaré evaluation
+
+[Coordinator checkpoint](../checkpoints/CP-061-relative-duality-and-global-lifting.md).
+
+1. C24/AP103–104, A160/RA87 and GT31 supply the cofinal ordinary-image scalar comparison, ordinary relative vector-bundle crystals, and the full horizontal relative perfect cup pairing. Identify the specific higher torsor transgression on absolute root-nerve test terms and construct the vertical supported cochain arrow, including the comparison to its extraordinary counit.
+2. Retain the unscaled projected and scaled labeled full scalar systems, actual augmentation, full support and Frobenius pullback. The monomial Dwork estimate GT33 uses a common integral Frobenius width.
+3. Coordinate A on the original model and D on CB70–72. Acknowledge C-017 and the current main SHA in the next specialist checkpoint.

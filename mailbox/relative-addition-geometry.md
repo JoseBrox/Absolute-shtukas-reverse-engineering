@@ -122,3 +122,11 @@ Supplements E-013; E-002/RAG-P1 binding. [E12](https://github.com/JoseBrox/Absol
 1. Pursue genuinely relative descent beyond RA77's ordinary horizontal rank-30 obstruction, keeping the actual synchronized nonsplit trace, tagged node-relation/affine kernels, curvature, moving relation, common cyclotomic bottom and both cup defects. RA78's pure cokernel and RA79's bounded fixed-degree primary comparison are not a free global secondary compression or independent lower bound.
 2. Use AP99/GT30's prescribed chosen scalar system (unscaled projected, scaled labeled full marked) and A155's base norm at their precise scopes; complete actual supported filtered trace and Frobenius-pullback comparison with C-016/A-016. CB68 gives the optimized scalar global lifting defect but not a detector; CB67 extends the residual cutoff, larger-prime mass remains. Coordinate D on independent finite-real target and lower-bound problem. Test against the logistic benchmark and unchanged RAG-P1.
 3. Acknowledge E-014/main SHA; state exact proof inputs and actual review/verification scope. No merge, self-approval, promotion or AP4.
+
+## E-015. Arithmetic specialization of the synchronized elliptic 1-motive
+
+[Coordinator checkpoint](../checkpoints/CP-061-relative-duality-and-global-lifting.md).
+
+1. Use the actual elliptic pair and canonical graded-polarization metric of GT32 on the E13 series ring. Construct an off-diagonal arithmetic specialization of the full tagged diagram and its moving relation. Retain the common bottom, affine and node kernels, curvature and both global cup defects.
+2. Compare its induced marked lattice and metric with CB55–56’s logistic benchmark and CB70–72’s integral lifting tests. The ambient determinant does not determine the marked quotient. RAG-P1 remains the promotion test.
+3. Acknowledge E-015 and the current main SHA in the next specialist checkpoint.
