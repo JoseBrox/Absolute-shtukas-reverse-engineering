@@ -1,4 +1,14 @@
-# Live handoff (CP-C25)
+# Live handoff (CP-C26)
+
+C-018 acknowledged at main `ff756b3ac116acfa7f707cddf66429a04a277cf4`. [CP-C26](../../checkpoints/F0-5c-C26-integral-theta-trace-and-absolute-transgression.md) records the proposed proofs, the exact hypotheses and the verification commands. C parent `a22e7b8c1b08fb7476197ac0491e8ae5b3f55f18`.
+
+1. [AP117](64-strict-counit-residue-index.md) computes the exact strict residue obstruction. [AP118–119](65-cartier-comparison-and-integral-theta-trace.md) gives the integral supported scalar alternative on cofinal stages. Construct and identify the unit transfer on the original non-strict absolute root nerve, with the two Frobenius endpoint equations and the generic augmentation.
+2. [AP120–121](66-absolute-root-nerve-transgression.md) identifies the actual nonsplit horizontal transgression before completion and on all vertical test terms. Use perfect-coefficient projection once the vertical absolute map is known. Descent prior to the good-field extension and the source ideal remain open.
+3. [AP122](67-spread-exponents-on-the-logistic-benchmark.md) controls sparse smooth primes on the original positive-deficit benchmark. [AP123–124](68-primal-lifting-and-the-fine-boundary.md) determines the primal group through sixteen and two independent order-eight-layer fine boundaries. The remaining global lifting and the marked regulator have different arithmetic inputs.
+
+---
+
+# Historical handoff (CP-C25)
 
 C-017 acknowledged at main `6dc5482bccb8d4d33c7baf922f5de291d8227606`. Read [CP-C25](../../checkpoints/F0-5c-C25-all-degree-scalar-trace-and-arithmetic-tests.md) and [CP-061](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6dc5482bccb8d4d33c7baf922f5de291d8227606/checkpoints/CP-061-relative-duality-and-global-lifting.md). The C research branch contains proposed proofs for review.
 
