@@ -95,6 +95,9 @@ def check():
     assert sizes==[2,2,4]
     for systems in product(dyadic,*odd):
         rows=[list(r) for local in systems for r in local]
+        certificate=((0,1),(1,1),(11,1),(12,1),(17,1),(19,2))
+        combined=[sum(w*rows[i][j] for i,w in certificate)%256 for j in range(len(rows[0]))]
+        assert combined==[0]*len(COLUMNS)+[128]
         assert not solvable([r[:-1] for r in rows],[-r[-1] for r in rows],256)
     print('Local variants after elimination:',sizes,'; all 16 joint systems inconsistent.')
 
