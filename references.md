@@ -207,3 +207,9 @@ References are not a priority certification. A citation may identify a **direct 
 
 - Kings, arXiv:1304.7161v2, theta norm/distribution and finite moment comparison, printed pp. 23–25, 36 (RA70; checked the actual v2 page images).
 - Park–Østvær, arXiv:2512.02886, free-chart saturated descent, Proposition 3.5–3.6, p. 8 (RA73–74). Bhatt–Mathew, [DOI 10.1017/fmp.2022.21](https://doi.org/10.1017/fmp.2022.21), Examples 1.4–1.5 and continuity footnote 1; Stacks Project [0FWT](https://stacks.math.columbia.edu/tag/0FWT) and [09Z8](https://stacks.math.columbia.edu/tag/09Z8), Thm. 59.82.7. These inputs establish the specified completed weight-one extraction and root-chart identity, not a higher filtered supported pushforward theorem.
+
+
+### CP-E12 source interfaces (F0.5c-E)
+
+- Pila–Tsimerman, [Ax-Schanuel for the j-function](https://arxiv.org/abs/1412.8255v2), Thm. 1.1 and §2.3 (RA77). The complex theorem is applied to an affine two-plane, then rational Laurent coefficients give the p-adic algebraic independence deduction; no p-adic Ax-Schanuel input.
+- Tang, [Syntomic cycle classes and prismatic Poincaré duality](https://www.cambridge.org/core/journals/compositio-mathematica/article/syntomic-cycle-classes-and-prismatic-poincare-duality/DBC3345FBD68DF30EE65E8859B059F5D), Examples 3.9/3.15, Def. 5.32, Thm. 5.20 and Cor. 5.17/5.19, Remarks 4.9/5.28; BM Examples 1.2/1.4 and Thm. 1.8; Stacks [09Z8](https://stacks.math.columbia.edu/tag/09Z8), [095T](https://stacks.math.columbia.edu/tag/095T). Hansen, [Vanishing and comparison theorems in rigid analytic geometry](https://doi.org/10.1112/S0010437X19007371), Theorems 1.8–1.10, characteristic-zero affinoid and finite torsion relative comparison. RA80–81 use these on the actual AP94 universal diagrams with AP93 ordinary trace and A149 forget-support inputs, not an extraordinary supported gauge equivalence.
