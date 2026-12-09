@@ -1,3 +1,13 @@
+# Live handoff (CP-C28)
+
+C-021–023 acknowledged at main CP-066 `e820404a10d9e1662a34999868559e3fcbc56354`. [Checkpoint](../../checkpoints/F0-5c-C28-lagged-relative-transfer-and-strict-test.md) and [audit](83-pro-mode-audit.md).
+
+1. AP138–139: use earlier-stage relative linearity to preserve the genuine moving mark at fixed precision with lag. Finish pre-good-field descent and same-object determinant budget; never identify this with normalized target-stage linear trace.
+2. AP140–141: restricted overgroup obstruction only; strict 64 still open. Use A205–206's explicit hyperplane and CB86's short-factor precision. Keep the two exact marked zero conditions.
+3. AP142: improve calibrated range using prime exponent; original logistic incidence remains open. D/main retains independent degree lower bound and abundance.
+
+---
+
 # Live handoff (CP-C27)
 
 C-020 acknowledged at main CP-063, `bcc84d5b00e160ac4867dc9da0d136fc77a06eaf`, after C-019 at CP-062. Research parent `6b7cba9a155a42a00b8c985e0654f043d2689d92`. [CP-C27](../../checkpoints/F0-5c-C27-adjacent-crystalline-obstruction-and-descent.md) gives the proofs, independent cross-branch results and verification commands.
