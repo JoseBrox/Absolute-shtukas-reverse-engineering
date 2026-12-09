@@ -6,7 +6,7 @@ Write a class of \(I_5=I_4\) modulo the five integral torsion reductions as \((c
 \[
  (1,-1190),\quad(-34,1),\quad(1,-714),\quad(-510,1).
 \]
-**Theorem.** \(J_4/\overline{K_{\rm tors}}\) is exactly the hyperplane \(c_2=0\). Thus \(I_8\) and the true stable integral residual image \(I_\infty\) lie in this explicit hyperplane. The normalized integral marked digit on either of those subspaces is
+**Theorem.** \(J_4/\overline{K_{\rm tors}}\) is exactly the hyperplane \(c_2=0\). Thus \(I_8\) and the true stable integral residual image \(I_\infty\) lie in this explicit hyperplane. The normalized marked digit on the finite subspace \(I_8\), and on the integral image \(I_\infty\), is
 \[
    (\eta,H',Z')/4\bmod2=(c_4,c_4,c_1).
 \]
@@ -72,13 +72,13 @@ At each odd place the Hilbert formula for two quadratic characters written in th
 2&0101\\3&0001\\5&0000\\7&0000\\17&0000\\43&0000\\\infty&0000
 \end{array}
 \]
-and their sum is \(0100\). All five integral torsion rows give total zero. This proves the claimed hyperplane using AP137. In particular the 119 obstruction is **not** to be identified with the toric bit at 17 on all of \(I_5\) without the further A200 condition. What we now know is
+and their sum is \(0100\). All five integral torsion rows give total zero. This proves the claimed hyperplane using AP137. At this stage of the proof the 119 obstruction has not yet been identified with the toric bit at 17 on all of \(I_5\); A206 below establishes precisely that additional identity. What we now know is
 \[
  J_4/\overline{K_{\rm tors}}=\{c_2=0\},\qquad
  I_8\subseteq J_4,\qquad
  \ker(\epsilon_{17}|_{I_n})=I_n\cap\{c_2=0\}\ (n=6,7).
 \]
-If a survivor at 64 or 128 has \(c_2=1\), its toric digit is one; if \(\epsilon_{17}\) vanishes on the whole \(I_5\), then \(I_6=I_7=J_4\), so the first loss is already at 64. Conversely a nonzero toric functional on \(I_5\) must equal \(c_2\), by A200 and the computed dimension of \(J_4\). The determination of that functional's zero/nonzero case on the full \(I_5\), and the first strict order-32 test for 714, are not supplied by this pairing.
+If a survivor at 64 or 128 has \(c_2=1\), its toric digit is one; if \(\epsilon_{17}\) vanishes on the whole \(I_5\), then \(I_6=I_7=J_4\), so the first loss is already at 64. Conversely a nonzero toric functional on \(I_5\) must equal \(c_2\), by A200 and the computed dimension of \(J_4\). The pairing alone does not determine the zero/nonzero case of that functional (which is resolved separately by A206 below), or the first strict order-32 test for 714 (still open).
 
 Finally the A184 digit map restricts on the hyperplane to \(u=c_4,v=c_1\). Its kernel there modulo torsion is one-dimensional (the third norm direction). The stable free residual space has dimension \(r\in\{2,3\}\); compactness/coefficient exactness identifies it with the reduction of actual integral classes, not merely a collection of finite lifts. Thus its digit image has rank at least \(r-1\ge1\). If \(r=3\) the stable free residual fills this hyperplane and both digits occur independently. Nakayama gives the asserted surjectivity of the two indicated integral evaluations. None of these statements supplies a full-rank three-row integral determinant, an integral two-zero class with nonzero third evaluation, or the independent arithmetic lower bound.
 
