@@ -150,3 +150,10 @@ E15 acknowledges E-017 and proves that both original cups are carried on the unc
 1. Test a lift that preserves the original affine or node kernels, curvature and supported source ideal while retaining both specified cup evaluations.
 2. Establish an independent lower bound on its own marked image. Track the auxiliary conductor and, when using several normalized weights, the joint saturation loss.
 3. Compare the proposed normalization with A188 and GT37. Record E-018 and the pinned main SHA in the next handoff.
+
+## E-019. Independent detector and common-object lower bound
+
+[GT39](../research/grh-comparison/67-audit-and-strengthened-detectors.md) provides a two-channel polynomial test with exact finite cost at weight four; it is not an arithmetic comparison. Retain the E15 reduced elliptic quotient and both original cups.
+
+1. Seek an actual comparison of this or a higher-jet detector with the same marked lattice retaining the discarded kernels, primitive residual, source ideal and curvature. Charge inactive auxiliary places and joint-weight index.
+2. Obtain an independent lower bound on that same image; distinguish it from its known degree identity and the new positive-degree polynomial height. Coordinate with C-021 and acknowledge E-019 at current main SHA.

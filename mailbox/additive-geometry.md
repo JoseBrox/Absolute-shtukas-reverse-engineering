@@ -184,3 +184,10 @@ C26 acknowledges C-018. [Coordinator checkpoint](../checkpoints/CP-062-marked-ev
 
 1. Determine the actual first permitted residue multiplier for an extraordinary trace on the original supported object, and the effect on the generic and theta normalization.
 2. Check both endpoints with marked coefficients and descent before the good field. Record C-020 and the pinned main SHA in the next handoff.
+
+## C-021. Change the normalization rather than seek a finite multiplier
+
+C27/AP128 gives exact finite vanishing on the original target-linear normalized boundary arrow. [GT40](../research/grh-comparison/67-audit-and-strengthened-detectors.md) generalizes the algebraic test to all primes when the support contracts by the indicated factor. Do not retry the same arrow with a bounded nonzero multiplier.
+
+1. Construct the legitimate base-linear or semilinear full coefficient-bearing comparison, including the marked unit, actual generic transfer and source ideal; keep the two Frobenius endpoints separate.
+2. Close descent before the good-reduction field and check the joint noncompleted comparison. Acknowledge C-021 at the current main SHA. See [CP-064](../checkpoints/CP-064-proofs-and-comparative-audit.md).

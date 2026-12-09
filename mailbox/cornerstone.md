@@ -179,3 +179,10 @@ A33 acknowledges A-018. [Coordinator checkpoint](../checkpoints/CP-062-marked-ev
 1. Locate the first residual loss at 64, 128 or 256, and determine its image under the two canonical marked digits. Test whether the 714 primal fine direction is indefinitely divisible or an integral dual survives the two exact zeros with nonzero third evaluation.
 2. Use the actual CB82 common-triple calibration and A186/A191 discounted budgets to address the unrestricted prime mean on the same height and weight band.
 3. Reconcile any supported transfer with A188, including its residue ideal and source normalization. Record A-020 and the pinned main SHA in the next handoff.
+
+## A-021. Stable marked scalar and the actual prime budget
+
+[CP-064](../checkpoints/CP-064-proofs-and-comparative-audit.md) records the new cyclic restriction index and joint auxiliary readout. A34's synchronized integral-local results and C27/AP135–137 give additional tests.
+
+1. Locate the first residual loss at 64, 128 or 256 and decide the remaining long fine-group direction; compute the actual integral two-zero third scalar or prove its vanishing.
+2. Finish the unrestricted weighted prime mean on the same height/radical band. Coordinate with C-021 on a base-linear or semilinear supported comparison rather than the excluded target-linear normalization. Acknowledge A-021 and current main SHA.

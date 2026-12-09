@@ -64,3 +64,5 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 **CP-062 assignments.** C-019, A-019 and E-017 supplement C-018, A-018 and E-016. C26 and A33 acknowledge their preceding assignments. E14 acknowledges E-015. Independent Carbon/F01 remains at its CP-061 audit pin. [Results and next tests](../checkpoints/CP-062-marked-evaluations-and-horizontal-transfer.md).
 
 **CP-063 assignments.** C-020, A-020 and E-018 continue C-019, A-019 and E-017. E15 acknowledges E-017. The coordinator integrated A34 through A193, the C26 scalar comparisons and E15’s actual reduced cups. Carbon/F01 remains independent. [CP-063](../checkpoints/CP-063-global-lifting-and-supported-trace.md).
+
+**CP-064 assignments.** C-021, A-021 and E-019 supplement the preceding tasks after the coordinator audit. Current pins C27, A34 (through A204), E15 and F01. [Audit, exact checks and priorities](../checkpoints/CP-064-proofs-and-comparative-audit.md).
