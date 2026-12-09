@@ -15,6 +15,7 @@ The 41-file inventory below is the original announced list. The [announced impli
 | [Announced implications](announced-implications.md) | Complete Artin-to-both-Dedekind and FourTerm-to-rational-injection deductions; both outputs already announced |
 | [Diophantine integers](diophantine-integers.md) | Explicit split-sextic height constant and outer quartic template |
 | [Polynomial values](polynomial-values.md) | Precise distinct-value and packing targets |
+| [Sum-product](sum-product.md) | ES1–ES3: the many-fold conjunct of ErdosSzemeredi follows from the three-set conjunct with the announced constant (Lean-checked); necessary growth of any threshold in the degree, for large parameters. Independent review pending |
 
 ## Target ledger (41 files)
 

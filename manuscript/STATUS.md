@@ -179,5 +179,7 @@ Vocabulary:
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |
 | D5 | ERH + Artin implications | Conditional on inputs | Consequences/analytic |
 | A4 | Explicit fixed-sextic height bound | Conditional | Consequences/diophantine-integers |
+| ES1–2 | Many-fold sum-product conjunct follows from the three-set conjunct with the announced constant; dichotomy and intersection forms | Proved here (implications between announced statements, not the statements) | Consequences/sum-product; Lean-checked (forward directions); independent review pending |
+| ES3 | Necessary growth in the degree of any sum-product threshold or many-fold constant, for large parameters | Proved here from Bloom–Sawin–Schildkraut–Zhelezov | Consequences/sum-product; independent review pending |
 
-No major conjecture is independently established in this initial record. No Lean kernel verification has been performed. The elementary proofs are not asserted to be novel. The current guide and master plan reflect this status.
+No major conjecture is independently established in this initial record. Apart from ES1–2, which are implications between announced statements, no Lean kernel verification has been performed. The elementary proofs are not asserted to be novel. The current guide and master plan reflect this status.
