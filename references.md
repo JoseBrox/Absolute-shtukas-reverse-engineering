@@ -300,3 +300,22 @@ References are not a priority certification. A citation may identify a **direct 
 
 - Colmez–Nizioł, *Syntomic complexes and p-adic nearby cycles*, [§2.4.3](https://webusers.imj-prg.fr/~pierre.colmez/logvanishing3.pdf#page=22), printed p.22, for the explicit surjectivity in CB69/85. The comparison hypotheses remain binding.
 - T. Dokchitser, GroupNames character tables: [SL(2,3)](https://people.maths.bris.ac.uk/~matyd/GroupNames/1/SL%282%2C3%29.html), [A5](https://people.maths.bris.ac.uk/~matyd/GroupNames/1/A5.html). The CP-064 verifier constructs the finite groups, enumerates all subgroup linear characters and independently computes restriction multiplicities in exact cyclotomic rings.
+
+## Bounded Euler classes, Milnor–Wood and Arakelov inequalities
+
+Used in [the Milnor–Wood note](checkpoints/F0-5c-C-milnor-wood-template.md) as known function-field statements, checked against the cited passages on 8 December 2026. None is an arithmetic result.
+
+- M. Bestvina, T. Church and J. Souto, *Some groups of mapping classes not realized by diffeomorphisms*, Comment. Math. Helv. 88 (2013), [arXiv:0905.2360](https://arxiv.org/abs/0905.2360), §2 (Milnor's inequality and the Milnor–Wood inequality) and §3 (vertical Euler class of a surface bundle with section).
+- R. İ. Baykur, M. Korkmaz and N. Monden, *Sections of surface bundles and Lefschetz fibrations*, Trans. Amer. Math. Soc. 365 (2013), 5999–6016, [arXiv:1110.1224](https://arxiv.org/abs/1110.1224), Proposition 4 and Theorem 1 (self-intersection of sections).
+- J. Amorós, F. Bogomolov, L. Katzarkov and T. Pantev, with an appendix by I. Smith, *Symplectic Lefschetz fibrations with arbitrary fundamental groups*, [arXiv:math/9810042](https://arxiv.org/abs/math/9810042), Corollary 5.5 and Remark 5.6 (group-theoretic Szpiro inequality).
+- F. Bogomolov, L. Katzarkov and T. Pantev, *Hyperelliptic Szpiro inequality*, [arXiv:math/0106212](https://arxiv.org/abs/math/0106212), Theorem A.
+- E. Viehweg and K. Zuo, *A characterization of certain Shimura curves in the moduli stack of abelian varieties*, [arXiv:math/0207228](https://arxiv.org/abs/math/0207228), (0.0.2) and Theorem 0.2 (Arakelov inequality and its equality case).
+- E. Viehweg, *Arakelov (in)equalities*, Surv. Differ. Geom. 13 (2009), 245–275, [arXiv:0812.3350](https://arxiv.org/abs/0812.3350).
+- O. Biquard, B. Collier, O. García-Prada and D. Toledo, *Arakelov–Milnor inequalities and maximal variations of Hodge structure*, Compos. Math. 159 (2023), [arXiv:2101.02759](https://arxiv.org/abs/2101.02759), Theorem A.
+- R. Frigerio, *Bounded cohomology of discrete groups*, [arXiv:1610.08339](https://arxiv.org/abs/1610.08339), Chapter 12 (bounded Euler class, Milnor–Wood inequalities, surfaces with boundary).
+- T. Kuessner, *Lefschetz fibrations with unbounded Euler class*, [arXiv:math/0109011](https://arxiv.org/abs/math/0109011).
+- T. Ito and K. Kawamuro, *Essential open book foliations and fractional Dehn twist coefficient*, [arXiv:1208.1559](https://arxiv.org/abs/1208.1559), §4.3, Theorem 4.16 and Corollary 4.17 (the Nielsen–Thurston homomorphism; the fractional Dehn twist coefficient is a homogeneous quasimorphism of defect 1). Direct input to K7; checked on 9 December 2026.
+- H. Short and B. Wiest, *Orderings of mapping class groups after Thurston*, [arXiv:math/9907104](https://arxiv.org/abs/math/9907104), Propositions 2.2 and 2.4. Direct input to K7.
+- I. Smith, *Geometric monodromy and the hyperbolic disc*, Q. J. Math. 52 (2001), 217–228, Lemma 2.3 (sections and the boundary twist), cited through Baykur–Korkmaz–Monden §2.1 and S. E. B. Lee and C. A. Serván, *Lefschetz fibrations with infinitely many sections*, [arXiv:2409.15265](https://arxiv.org/abs/2409.15265), Remark 3.4; not consulted directly.
+- X. Chen, *On Vojta's 1+ε conjecture*, [arXiv:0705.1727](https://arxiv.org/abs/0705.1727); C. Gasbarri, *The strong abc conjecture over function fields (after McQuillan and Yamanoi)*, [arXiv:0811.3153](https://arxiv.org/abs/0811.3153); S.-L. Tan, *Height inequality of algebraic points on curves over functional fields*, [arXiv:alg-geom/9502011](https://arxiv.org/abs/alg-geom/9502011), Theorem A. Context for Remark 3 on K7 (the 1+ε inequality and its known forms); conceptual precedents, not inputs.
+- X.-L. Liu and S.-L. Tan, *On the sharp lower bounds of modular invariants and fractional Dehn twist coefficients*, [arXiv:2003.13468](https://arxiv.org/abs/2003.13468). Relates fractional Dehn twist coefficients to modular invariants of families of curves; cited as related work.

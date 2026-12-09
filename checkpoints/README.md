@@ -74,3 +74,5 @@ The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) n
 See the [concurrent F0.5c integration map](F0-5c-integration-map.md) for pinned branch checkpoints, overlap and the proposed review sequence.
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
+
+[F0.5c-C: the `Arithmetic.MilnorWood` namespace](F0-5c-C-milnor-wood-template.md) is a contributed, unreviewed note. It records machine-checked facts about the statement archive and a second function-field template for GP (Milnor–Wood and Arakelov inequalities), with a three-slope test for candidate mechanisms. Its K7 bounds sections of Lefschetz fibrations with singular fibres, $`|\sigma\cdot\sigma|\le2q-2+s`$, from cited results (Smith, Ito–Kawamuro, relative Milnor–Wood); review pending. It proves nothing arithmetic.
