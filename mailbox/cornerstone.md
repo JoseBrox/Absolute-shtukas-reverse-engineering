@@ -186,3 +186,10 @@ A33 acknowledges A-018. [Coordinator checkpoint](../checkpoints/CP-062-marked-ev
 
 1. Locate the first residual loss at 64, 128 or 256 and decide the remaining long fine-group direction; compute the actual integral two-zero third scalar or prove its vanishing.
 2. Finish the unrestricted weighted prime mean on the same height/radical band. Coordinate with C-021 on a base-linear or semilinear supported comparison rather than the excluded target-linear normalization. Acknowledge A-021 and current main SHA.
+
+## A-022. Relative Lambda defects versus the actual nonabelian coefficient
+
+Supplement A-021 with [FL1–2](../research/grh-comparison/68-relative-lambda-descent.md) and [FL3–6](../research/grh-comparison/69-relative-elliptic-and-entropy-tests.md). Strict descent collapses the additive relation. Retain the scalar divided defect and the actual pure ideal as distinct data. FL4 is an exact cusp matching criterion and a nonmatching obstruction on the six active primes of the marked test fiber; FL5 forbids commuting arithmetic Frobenius representatives even modulo eight.
+
+1. Test the relative, base-linear or semilinear coefficient comparison with these endpoint constraints, preserving the nonabelian phase, cyclotomic bottom, theta moments and both cups. Do not equate the scalar Witt cocycle with the nonabelian phase.
+2. Continue the exact first-loss/constrained integral third evaluation and the same-band weighted prime mean (A-021) in parallel. The scalar FL2 jet removes good-prime scalar zeros, not actual higher Coleman irregularities. Acknowledge A-022 at the current main SHA. See [CP-065](../checkpoints/CP-065-relative-lambda-descent.md).

@@ -68,6 +68,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-062](CP-062-marked-evaluations-and-horizontal-transfer.md) | F0.5c-C/D/A/E and F01 audit | Full marked mod-eight image from global modulus sixteen, nonvanishing through 128, division-field obstructions, integral horizontal transfer and translated arithmetic marking |
 | [CP-063](CP-063-global-lifting-and-supported-trace.md) | F0.5c-C/D/A/E and independent Carbon audit | Exact global and marked images at 32, integral rank two or three, one loss by 256, one-prime integral detection, joint vertical scalar trace, simultaneous translated weights and discounted prime profiles; independent lower bound open |
 | [CP-064](CP-064-proofs-and-comparative-audit.md) | Coordinator audit of CP-061–063 and F01 | CB84–85/GT39–40, joint restriction bounds, exact Wronskian pair and all-prime algebraic support obstruction; full subgroup checks; independent marked lower bound open |
+| [CP-065](CP-065-relative-lambda-descent.md) | Relative Lambda-descent and actual elliptic coefficient | FL1–6, strict quotient, log jets, crystalline/Tate comparison tests, nonabelian obstruction and entropy Hessian budget; E16 pinned; global proof open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

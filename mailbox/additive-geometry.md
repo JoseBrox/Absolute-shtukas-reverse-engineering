@@ -191,3 +191,10 @@ C27/AP128 gives exact finite vanishing on the original target-linear normalized 
 
 1. Construct the legitimate base-linear or semilinear full coefficient-bearing comparison, including the marked unit, actual generic transfer and source ideal; keep the two Frobenius endpoints separate.
 2. Close descent before the good-reduction field and check the joint noncompleted comparison. Acknowledge C-021 at the current main SHA. See [CP-064](../checkpoints/CP-064-proofs-and-comparative-audit.md).
+
+## C-022. Relative Lambda test on the genuine supported coefficient
+
+Supplement C-021 using [FL1–2](../research/grh-comparison/68-relative-lambda-descent.md) and [FL3–6](../research/grh-comparison/69-relative-elliptic-and-entropy-tests.md). Do not supersede the actual supported comparison by a scalar relation.
+
+1. Extend the FL2 log-jet contact calibration and FL3 pure good-prime crystalline transport to the actual first non-strict marked log/PD root chart. Retain the source ideal, theta support, both Frobenius endpoints, the ordinary Hodge versus Frobenius-divisibility distinction, factorials, and pre-good-field descent.
+2. FL4 excludes ordinary generic equal-weight equivariant maps on the six marked pairs of lifted cusp fibers. Construct the legitimate base-linear or semilinear comparison or a precise obstruction; the GT40 target-linear exclusion still applies. Acknowledge C-022 at the current main SHA. See [CP-065](../checkpoints/CP-065-relative-lambda-descent.md).

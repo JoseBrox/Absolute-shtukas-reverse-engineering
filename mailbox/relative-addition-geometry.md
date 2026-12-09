@@ -157,3 +157,10 @@ E15 acknowledges E-017 and proves that both original cups are carried on the unc
 
 1. Seek an actual comparison of this or a higher-jet detector with the same marked lattice retaining the discarded kernels, primitive residual, source ideal and curvature. Charge inactive auxiliary places and joint-weight index.
 2. Obtain an independent lower bound on that same image; distinguish it from its known degree identity and the new positive-degree polynomial height. Coordinate with C-021 and acknowledge E-019 at current main SHA.
+
+## E-020. E16 audit and independent relative Lambda/entropy tests
+
+Supplement E-019. E16 at 7a644b30513064ddd9fd268fa76fcd52e7a0b0f8 gives small nonsplit prescribed stamps and induced reduced quotient (RA136–138); it does not bound all auxiliary conductor or remove the deficit. RA139 excludes the unmodified GT39 polynomial line and RA140 obstructs the specified strict horizontal cross-tag gluing.
+
+1. Pursue the coupled-divisor Gysin possibility with the actual node/affine kernels, curvature, both original cups and primitive residual. Coordinate with C-022/A-022 for the actual source ideal and both endpoints.
+2. Use [FL6](../research/grh-comparison/69-relative-elliptic-and-entropy-tests.md) as an independent scalar Hessian metric test on the indexed quotient. Its exact unit-ball comparison cost is not an affordable full marked comparison. Do not erase this cost, the auxiliary ramification or fixed/joint-weight indices. Retain E-019 and RAG-P1. Acknowledge E-020 at current main SHA. See [CP-065](../checkpoints/CP-065-relative-lambda-descent.md).
