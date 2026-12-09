@@ -1,4 +1,14 @@
-# Live handoff (CP-C20)
+# Live handoff (CP-C21)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-012 continued at main da82af4ee6d59b1b37ee1f64d2dab57b2e73e5ce. See [CP-C21](../../checkpoints/F0-5c-C21-cartier-support-compactification-dual-defect.md). D/main owns independent lower bound and abundance.
+
+Read [AP88–90](51-cartier-support-trace-and-compactified-evaluation.md) and [AP91–92](52-larger-cutoff-and-two-row-dual-defect.md). Actual original theta support stabilizes for h>=5; its adjacent maps are not finite-perfect. Park's Cartier Gysin sequence gives uniform bounded ambiguity of ordinary lifts, hence bounded-multiple transfer on the logification image, not the full original log norm. AP89 ordinary composition on derived reductions; formal supported compatibility remains. Thin trace reduced to explicit Park–Tang comparison. AP90 ordinary proper middle prismatic crystal and finite proper root-stack full Kummer extraction; completed filtered pushforward/transgression/trace not solved. AP91 effective cutoff L^(1/3), density one within same CB45 band; larger-prime mass and full-cutoff abundance open. AP92 CB51 rules out global lifted dual; relaxed nonzero detectors have two independent global cup defects. Retain CB52.3, independent norms, both marks, augmentation and AP36/A90, A-012/E-010/D. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
+# Historical handoff (CP-C20)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-011 continued at main 980bf6fd0d75ee17c27b23b957f8a741417f9f1d. See [CP-C20](../../checkpoints/F0-5c-C20-finite-tower-semiabelian-effective-dual.md). D/main owns independent lower bound and abundance.
 
