@@ -1,4 +1,14 @@
-# Live handoff (CP-C23)
+# Live handoff (CP-C24)
+
+**Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-016 acknowledged at main 7993b45df84958334d1f552ddeb80c40e0359a21. See [CP-C24](../../checkpoints/F0-5c-C24-relative-log-gauge-class-number-cutoff.md). D/main owns independent lower bound and abundance.
+
+Read [AP103–104](57-prescribed-norm-and-relative-log-gauge.md), [AP105–106](58-class-number-averaging-and-marked-lifting.md). AP103 unscaled cofinal prescribed projected image on AP99+GT29 named inputs; positive abelian tags have compatible prescribed ordinary lifts at factor 16, actual augmentation uses A155, full marked tagged factor 16*2^k (GT30 independent overlap). No full non-strict cochain trace. AP104 actual compactified relative vector-bundle crystal and fixed-perfect-prism filtered cofiber; absolute geometric filtered root-nerve descent and supported ordinary/extraordinary trace open. AP105 independently overlaps CB67 aggregate class-number anchor, sharper weighted and summed root-removal estimates; unrestricted tail open. AP106 exact marked functional quotient on specified budgets, retain CB68 stronger discrete description; no actual transversality or independent finite-real metric. Keep C/A/E assignments, CB55–68, GT29–30, AP36/A90, bottom, augmentation, both cup rows. No AP4 or merge.
+
+---
+
+Historical handoffs follow.
+
+# Historical handoff (CP-C23)
 
 **Before working:** read all [live main inboxes](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/main/mailbox). C-015 acknowledged at main e3bc49a7831b7320840d0ae7cd04d467c213e6de. See [CP-C23](../../checkpoints/F0-5c-C23-unscaled-compatible-prescribed-moments.md). D/main owns independent lower bound and abundance.
 
