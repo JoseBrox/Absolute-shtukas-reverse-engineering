@@ -89,3 +89,9 @@ References to background results are not exhaustive at this initial stage. Befor
 
 - N. Kipp, *A six-functor formalism for syntomic cohomology*, [arXiv:2608.15744v1](https://arxiv.org/abs/2608.15744), Definition 1.1.6, Theorems 1.6.5, 4.1.3, 4.3.6. A139.1 uses smooth oriented duality and extraordinary base change; weak properness is not a canonical ordinary trace comparison. Preprint input.
 - L. Tang, *The P^1-motivic Gysin map*, [arXiv:2604.24888v3](https://arxiv.org/abs/2604.24888), Theorems 3.9, 3.10, 3.17 and Remark 1.4. The composition result is for pairs, not all higher coherences. A139.2 uses Tang's published 2024 prismatic Poincare duality Theorem 6.4 and Remark 6.5 for the actual integral relative-prism middle projector.
+
+## CP-A28 — Ordinary trace pairing and integral degree-one crystal
+
+- N. Kipp, *A six-functor formalism for syntomic cohomology*, [arXiv:2608.15744v1](https://arxiv.org/abs/2608.15744), §§1.5.6–10, 1.6.5–6 and Thm4.1.3, 4.3.6. A144 constructs the strict pullback trace-pairing candidate; the normalization of the proper-duality/counit and non-strict log transfer are not inferred from weak properness.
+- H. Guo and S. Li, *Frobenius height of prismatic cohomology with coefficients*, [arXiv:2309.06663v2](https://arxiv.org/abs/2309.06663), Cor.3.50, Prop.3.52, Cor.3.53, Thm5.8 and Cor.5.9. A145 uses the smooth proper crystal pushforward and saturation/full faithfulness for vector-bundle F-gauges, not an asserted geometric supported logarithmic pushforward theorem.
+- B. Bhatt and P. Scholze, *Prismatic F-crystals and crystalline Galois representations*, [arXiv:2106.14735v2](https://arxiv.org/abs/2106.14735), Thm1.2 (=5.6). Applied to the integral degree-one middle crystal over the smooth good-field DVR.
