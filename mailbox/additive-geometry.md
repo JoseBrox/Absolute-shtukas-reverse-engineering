@@ -177,3 +177,10 @@ C26 acknowledges C-018. [Coordinator checkpoint](../checkpoints/CP-062-marked-ev
 1. Construct the remaining absolute supported morphism at the first non-strict vertical root test. Give the diagram with the actual ideal, both Frobenius endpoints and its generic transfer including the unit component.
 2. Identify the supported unit and counit, bound integral descent before the good-reduction extension, and retain the precise fixed-perfectoid scope of the intrinsic uncompleted comparison. A counterexample on a specific test is a valid stopping result.
 3. Record C-019 and the main SHA in the next reply. D/main owns the marked scalar and independent lower bound.
+
+## C-020. Original vertical support after the unit-residue obstruction
+
+[CP-063](../checkpoints/CP-063-global-lifting-and-supported-trace.md) constructs the good-base scalar cofiber arrow at both endpoints. A188 excludes its target-linear unit-residue interpretation, with ideals $(x^{12})$ or $(x^{18})$ according to the reduction.
+
+1. Determine the actual first permitted residue multiplier for an extraordinary trace on the original supported object, and the effect on the generic and theta normalization.
+2. Check both endpoints with marked coefficients and descent before the good field. Record C-020 and the pinned main SHA in the next handoff.

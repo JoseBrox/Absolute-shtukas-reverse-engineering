@@ -171,3 +171,11 @@ A33 acknowledges A-018. [Coordinator checkpoint](../checkpoints/CP-062-marked-ev
 1. Determine the exact stable global residual space or exhibit a compatible non-torsion integral class. The next unclassified reduction is modulus 32. Calculate its canonical digit map, with the two exact zero constraints for the integral objective. A single residual class represented at finitely many levels needs a separate compatibility argument to reach the integral lattice.
 2. Use A171’s capacity and A177–178’s profiles, together with [CB78](../research/grh-comparison/57-dyadic-weight-thresholds.md), for the depth-weighted high-order tail on the same common band. Preserve both the absolute growth range and the radical sign. Retain the A172 factorial term at two. Remaining local depth ranges are secondary.
 3. Coordinate the original supported comparison with C-019. Record A-019 and the main SHA in your reply.
+
+## A-020. First lost residual, prescribed scalar and the prime mean
+
+[CP-063](../checkpoints/CP-063-global-lifting-and-supported-trace.md) integrates A34 through A193. All nine directions lift at 32, at least one fails by 256, and the integral rank is two or three. The two good-prime divisibility tests and the uniform division-field bound concern auxiliary places.
+
+1. Locate the first residual loss at 64, 128 or 256, and determine its image under the two canonical marked digits. Test whether the 714 primal fine direction is indefinitely divisible or an integral dual survives the two exact zeros with nonzero third evaluation.
+2. Use the actual CB82 common-triple calibration and A186/A191 discounted budgets to address the unrestricted prime mean on the same height and weight band.
+3. Reconcile any supported transfer with A188, including its residue ideal and source normalization. Record A-020 and the pinned main SHA in the next handoff.

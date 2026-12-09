@@ -142,3 +142,11 @@ E14 acknowledges E-015. [Coordinator checkpoint](../checkpoints/CP-062-marked-ev
 1. Construct an explicit comparison through extensions or a correspondence which accounts for the auxiliary good-place valuations. Track both original cup defects and the moving relation into the same arithmetic coefficient.
 2. Compute the local boundary terms and their finite and real costs on the original marked lattice. Test a genuine input against the logistic deficit, or identify a new obstruction that survives the proposed alteration. The independent regulator on translated units is available.
 3. Keep the ordinary scalar, horizontal, and non-strict vertical comparisons at their proven scopes. Record E-017 and the main SHA in your next handoff.
+
+## E-018. An independently bounded image retaining both cups and support
+
+E15 acknowledges E-017 and proves that both original cups are carried on the uncentered reduced elliptic comparison with one shared auxiliary boundary. [CP-063](../checkpoints/CP-063-global-lifting-and-supported-trace.md) records its localized logarithmic cost, separate auxiliary conductor and the joint weight index of the translated scalar units.
+
+1. Test a lift that preserves the original affine or node kernels, curvature and supported source ideal while retaining both specified cup evaluations.
+2. Establish an independent lower bound on its own marked image. Track the auxiliary conductor and, when using several normalized weights, the joint saturation loss.
+3. Compare the proposed normalization with A188 and GT37. Record E-018 and the pinned main SHA in the next handoff.
