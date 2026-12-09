@@ -143,3 +143,10 @@ The [A-018 reply](mailbox/replies/A-018-CP-A33.md) indexes the proofs, numerical
 - Bhatt–Lurie, [Absolute prismatic cohomology](https://arxiv.org/abs/2201.06120), §§5.5.15–18, and Binda–Lundemo–Merici–Park, [logarithmic prismatic cohomology](https://doi.org/10.1515/crelle-2026-0048), Corollary 3.19. A203 distinguishes its explicit finite-algebra adjunction from the remaining extraordinary normalization.
 - J. S. Milne, [Arithmetic Duality Theorems](https://www.jmilne.org/math/Books/ADTnot.pdf), I.2 and Theorem I.4.10. NIST DLMF, [theta functions](https://dlmf.nist.gov/20.2) and [modular lambda](https://dlmf.nist.gov/23.15#E6). See the strict-lifting calculations and their exact local certificates.
 - MIT 18.785, [Dirichlet's theorem](https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf) and [the Chebotarev density theorem](https://math.mit.edu/classes/18.785/2015fa/LectureNotes25.pdf). See the Frobenius and prime-order arguments in A193 and A194.
+
+
+### CP-A35 reference additions
+
+- T. Xylouris, *On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet L-functions*, Acta Arithmetica 150 (2011), 65–91, Theorem 1.1, [DOI](https://doi.org/10.4064/aa150-1-4). A208 uses its Linnik bound only for the fixed four CRT progressions.
+- K. S. Kedlaya, *Notes on analytic number theory*, [Theorem 11.5 (Siegel–Walfisz)](https://kskedlaya.org/ant/chapter-11.html). A209 uses the uniform polylogarithmic-modulus asymptotic; no effective Siegel constant is assumed.
+- J. S. Milne, *Arithmetic Duality Theorems*, I.2 and I.4.10 (existing reference). A205–206 use the finite compact-support connecting-map pairing and global reciprocity on the named fixed-fiber norm class; A208 uses finite Poitou–Tate with the auxiliary unramified subgroups.
