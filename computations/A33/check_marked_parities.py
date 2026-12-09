@@ -24,11 +24,12 @@ def compute():
         z4=(z>>28)&127
         if ((z4>>3)&1)^hilbert(5,ONE_MINUS,b):
             z4 ^= (1<<1)|(1<<3)  # sole ambiguity chi10 e4
+        assert z0==z4==0
         assert character(2,units[z0])==(0,0,0)
         assert character(2,units[z4])==(0,0,0)
         count+=1
     assert count==512
-    print("Both endpoint characters vanish at two on all 512 global residuals.")
+    print("Both endpoint characters vanish globally on all 512 global residuals.")
 
 
 if __name__=="__main__":
