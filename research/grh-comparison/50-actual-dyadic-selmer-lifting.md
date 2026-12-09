@@ -4,6 +4,8 @@ Use the primitive triple $(a,b,c)=(96,119,215)=(2^5\cdot3,7\cdot17,5\cdot43)$, t
 
 **Result.** In this fiber $\log_2|F_1|=35$, $\log_2|\operatorname{im}(F_2\to F_1)|=15$, and $\log_2|F_2|=45$. The localization of that reduction image at 2 has dimension seven in the 15-dimensional mod-two local group. The global group $K_{\mathrm{tors}}$ is $(\mathbb Z/2)^5$, and $B_{\mathrm{tors}}$ has exactly twenty cyclic elementary divisors of exact order two. At least one cyclic elementary divisor of $B_{\mathrm{tors}}$ has exact order four, and $2\le\operatorname{rk}K\le9$. These values do not settle the actual marked scalar or its optimized lifting defect.
 
+[CB73](52-exact-global-modulus-eight.md) determines the next group and improves the bounds below by computing the secondary global lifting obstruction.
+
 **Galois matrices.** The mod-two coefficient is trivial of rank five. With $U=\langle -1,2,3,5,7,17,43\rangle\subset\mathbb Q^\times/\mathbb Q^{\times2}$ we have $F_1=U^5$. In the elliptic basis of halves of $(0,0),(1,0)$, the mod-four action is $I+2A(g)$ with
 $$
  A=\begin{pmatrix}\chi_{-1}&\chi_{1-\lambda}\\\chi_{\lambda}&0\end{pmatrix}.
