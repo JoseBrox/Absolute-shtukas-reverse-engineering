@@ -71,6 +71,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-065](CP-065-relative-lambda-descent.md) | Relative Lambda-descent and actual elliptic coefficient | FL1–6, strict quotient, log jets, crystalline/Tate comparison tests, nonabelian obstruction and entropy Hessian budget; E16 pinned; global proof open |
 | [CP-066](CP-066-relative-supported-and-strict-precision.md) | Relative supported coefficients and strict precision | FL7–11, CB86–87; exact finite verification; C27/A34/E17/F01 pinned; central comparison open |
 | [CP-067](CP-067-lagged-marked-transfer-and-relative-arithmetic.md) | Lagged marked transfer and relative arithmetic | FL12–14, CB88–90; A35/E18 audit, integral marked digit and concentrated tail; main gates open |
+| [CP-068](CP-068-log-lift-coherent-limit-and-coupled-boundary.md) | Log-lift obstruction, coherent marked limit and coupled boundary | FL15–19, CB91–92; Support SF1–7 and C28/E19 audit; exact finite checks; coarse wild descent and independent degree open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

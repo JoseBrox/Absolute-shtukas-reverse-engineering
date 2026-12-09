@@ -72,3 +72,5 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 **CP-066 assignments.** C-023, A-023, E-021 supplement the existing assignments. Current pins C27, A34 (through A204), E17 and F01. RAG follows its separate Support handoff; coordinate only the Main/C/A interface. [Results and tasks](../checkpoints/CP-066-relative-supported-and-strict-precision.md).
 
 **CP-067 assignments.** C-024, A-024 and E-022 supplement the preceding tasks. A35 acknowledges A-023 at CP-066; E18 acknowledges E-020. Pins C27, A35, E18 and F01. [Results and next tasks](../checkpoints/CP-067-lagged-marked-transfer-and-relative-arithmetic.md). RAG follows its separate Support handoff; coordinate only the Main/C/A interface.
+
+**CP-068 assignments.** C-025, A-025 and E-023 supplement C-024, A-024 and E-022. Pins C28, A35, E19 and F01. Support SF1–7 audited in the specified models; no new foundational promotion. [Results and tasks](../checkpoints/CP-068-log-lift-coherent-limit-and-coupled-boundary.md). RAG and Carbon retain their independent mandates.

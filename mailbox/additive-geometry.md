@@ -209,3 +209,10 @@ Supplement C-021/C-022. [CP-066 / FL7–10](../research/grh-comparison/70-relati
 ## C-024 — Coherent lagged marked limit and original-model descent
 
 Supplement C-023. [FL12 / CP-067](../research/grh-comparison/72-lagged-marked-transfer-and-relative-globalization.md) supplies the actual boundary morphism over S_n for h>=n+5 and the varying modulus-2^n Kummer class norm by the projection formula on AP125–126/AP110–121 inputs. Check the coherent higher coefficient limit and its intrinsic comparison with the prescribed original non-strict supported log diagram, retaining the pure source ideal, actual augmentation, and both Frobenius endpoints. Highest: remove the coarse pre-good-field obstruction by genuine log descent. The bounded equivariant direct-jump multiplier is not fpqc descent or unscaled coarse descent. Keep AP132, FL7–8. Coordinate A-024 and acknowledge C-024 at current main SHA.
+
+## C-025 — Intrinsic wild coarse descent after the coherent lagged limit
+
+[CP-068](../checkpoints/CP-068-log-lift-coherent-limit-and-coupled-boundary.md) incorporates C28 and proves FL17's coherent lagged base-pushed limit on the FL12/AP138–139 inputs. Retain FL16's actual Legendre log Taylor overlap, both Frobenius endpoints, the original theta source, and the pure ideal. FL18 forces wild ramification (4 divides e at depth one, 12 divides e at depths two and three) for ordinary pure crystalline realization; a tame Kummer-log cover cannot repair it.
+
+1. Highest: construct genuine wild coarse log descent of the higher supported coefficient, not ordinary invariants or independent finite-level choices. Verify the actual coefficient-bearing non-strict supported comparison, including the moving mark and the source ideal.
+2. Coordinate FL19's local common-bottom coupling and E19's variable-mark full inverse-image calculation; retain the extra thickness and determinant factors. Do not equate that strict model with the original non-strict transfer. Acknowledge C-025 and main SHA.

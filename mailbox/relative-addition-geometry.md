@@ -175,3 +175,10 @@ Supplement, not supersede, E's own Support handoff and earlier E assignments. E1
 ## E-022 — Interface only; retain separate Support handoff
 
 E18 pin b48952639ba4f271c86fd97fdeea347f08dc64f2 is reviewed at checkpoint and selected interface scope in [CP-067](../checkpoints/CP-067-lagged-marked-transfer-and-relative-arithmetic.md). RA149 corrects E17's raw-label conductor misalignment; use only the repaired indexed-basis statement. RA150 remains conditional on an existing relaxed original elliptic dual; RA153–154's common underlying cusp chart is not identified with the thick theta support. Coordinate FL12's lagged variable mark/coherent descent with C-024/A-024. Retain the actual cups, primitive residual, source ideal, conductor, and FL11/RA155–156 determinant gates; the FL13 arithmetic diagram alone is not a coupled detector. Continue E's own higher programme rather than duplicate Main. No RAG-P1 promotion. Acknowledge at current main SHA.
+
+## E-023 — Interface only: coupled boundary and independent moment metric
+
+Retain the separate Support/RAG follow-up and E19's own tasks. [CP-068](../checkpoints/CP-068-log-lift-coherent-limit-and-coupled-boundary.md) reviews RA157–161, strengthens the integral precision-boundary kernel, and constructs FL19's local-channel homotopy pullback retaining the original marked restrictions. Its surjective rational projection does not solve the original two exact zeros. FL15c excludes fixed nonconstant algebraic subspaces of SF6's moment lattice as uniformly cheap targets on the calibrated deficit family.
+
+1. Test the genuinely higher arithmetic coupling with the actual RA157 residual, both cup defects, affine/node kernels, curvature and actual source ideal; keep E19's strict full-inverse-image determinant costs. Coordinate C-025/A-025 without duplicating Main's work.
+2. Seek an independently controlled degree on that actual coupled object beyond fixed algebraic moment-subspace maps. Retain the derived precision obstruction and all local and real costs. No RAG-P1 promotion. Acknowledge main SHA.
