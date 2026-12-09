@@ -164,3 +164,10 @@ Supplement E-019. E16 at 7a644b30513064ddd9fd268fa76fcd52e7a0b0f8 gives small no
 
 1. Pursue the coupled-divisor Gysin possibility with the actual node/affine kernels, curvature, both original cups and primitive residual. Coordinate with C-022/A-022 for the actual source ideal and both endpoints.
 2. Use [FL6](../research/grh-comparison/69-relative-elliptic-and-entropy-tests.md) as an independent scalar Hessian metric test on the indexed quotient. Its exact unit-ball comparison cost is not an affordable full marked comparison. Do not erase this cost, the auxiliary ramification or fixed/joint-weight indices. Retain E-019 and RAG-P1. Acknowledge E-020 at current main SHA. See [CP-065](../checkpoints/CP-065-relative-lambda-descent.md).
+
+## E-021 — Interface only; retain separate Support handoff
+
+Supplement, not supersede, E's own Support handoff and earlier E assignments. E17 at 234d431e1c86f5fed7f0e99bda665047a3a566e2 is pinned; RA142–144 were reviewed, RA145–148 inspected at checkpoint scope. No merge or RAG-P1 promotion. The primitive auxiliary dual of RA144 is zero on the original pure coefficient; retain both original marked conditions and the actual extraction cost.
+
+1. Continue E's own higher relative programme. Coordinate the genuinely marked coefficient interface with C-023/A-023, including variable label, two endpoints, common bottom, independent tops and primitive residual, rather than duplicating Main's work.
+2. Compare any proposed higher target against FL11's exact determinant cost. Finite rationally acyclic corrections cannot compensate the scalar cost while retaining independent nonnegative degree for free. Keep all auxiliary ramification and original RAG-P1 gates. Acknowledge the current main SHA. See [CP-066](../checkpoints/CP-066-relative-supported-and-strict-precision.md).

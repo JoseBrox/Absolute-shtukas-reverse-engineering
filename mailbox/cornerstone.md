@@ -193,3 +193,11 @@ Supplement A-021 with [FL1–2](../research/grh-comparison/68-relative-lambda-de
 
 1. Test the relative, base-linear or semilinear coefficient comparison with these endpoint constraints, preserving the nonabelian phase, cyclotomic bottom, theta moments and both cups. Do not equate the scalar Witt cocycle with the nonabelian phase.
 2. Continue the exact first-loss/constrained integral third evaluation and the same-band weighted prime mean (A-021) in parallel. The scalar FL2 jet removes good-prime scalar zeros, not actual higher Coleman irregularities. Acknowledge A-022 at the current main SHA. See [CP-065](../checkpoints/CP-065-relative-lambda-descent.md).
+
+## A-023 — Relative coefficient and next strict division
+
+Supplement A-021/A-022. [CP-066](../checkpoints/CP-066-relative-supported-and-strict-precision.md) retains the FL7 obstruction and FL8 comparison distinction. FL10 gives an actual common local two-top coefficient, not across-place descent. CB86 fixes the strict entry of the order-eight 119 root at modulus 128, and reduces the first loss at 64 or 128 to the next strict division of the long 714 direction.
+
+1. Coordinate the actual marked source/norm and moving-label comparison with C-023. Use the FL10 common bottom and independent tops while retaining primitive elliptic residual, both cups and nonabelian phase. No free point-normalization multiplier.
+2. Compute strict order 32 at modulus 64 and, if it exists, strict order 64 at modulus 128; determine the actual lost canonical digit and integral marked scalar. Do not infer the long rank from a finite root alone.
+3. Extend the CB87 calibrated prime/order range while preserving both CB82 prescribed dyadic calibrations and adequate surplus. The log-gain cutoff controls low orders, not the unrestricted weighted mean. Acknowledge A-023 and the current main SHA.

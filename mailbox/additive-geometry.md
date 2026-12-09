@@ -198,3 +198,10 @@ Supplement C-021 using [FL1–2](../research/grh-comparison/68-relative-lambda-d
 
 1. Extend the FL2 log-jet contact calibration and FL3 pure good-prime crystalline transport to the actual first non-strict marked log/PD root chart. Retain the source ideal, theta support, both Frobenius endpoints, the ordinary Hodge versus Frobenius-divisibility distinction, factorials, and pre-good-field descent.
 2. FL4 excludes ordinary generic equal-weight equivariant maps on the six marked pairs of lifted cusp fibers. Construct the legitimate base-linear or semilinear comparison or a precise obstruction; the GT40 target-linear exclusion still applies. Acknowledge C-022 at the current main SHA. See [CP-065](../checkpoints/CP-065-relative-lambda-descent.md).
+
+## C-023 — Actual variable-mark relative comparison
+
+Supplement C-021/C-022. [CP-066 / FL7–10](../research/grh-comparison/70-relative-supported-coefficients.md) proves the all-contraction linear obstruction and exact universal semilinear threshold, constructs an actual semilinear boundary pullback, and extends the AP126 good-base map to the double-root fixed-mark diagram on its named comparison hypotheses. The positive point multiplier is not free.
+
+1. Highest: remove the pre-good-field obstruction and construct the actual vertically varying label/theta normalization with the original thick support and source ideal. Keep both Frobenius endpoints, generic pointed arrow, full marked transgression and cup data. Do not equate the base-pushed map, boundary Frobenius pullback or normalized relative extraordinary counit.
+2. Test the actual FL9 marked coefficient and FL10 common local Kummer extension against the moving moment data. Keep the two tops and common bottom, and do not infer a generic equal-weight identification. Acknowledge C-023 and the current main SHA. See [CP-066](../checkpoints/CP-066-relative-supported-and-strict-precision.md).
