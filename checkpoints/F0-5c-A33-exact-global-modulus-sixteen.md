@@ -3,11 +3,11 @@
 On the CB72 Legendre curve at 96/215, for L = (Sym⁴ T₂E)* and the same ramification set S, the global mod-sixteen residual image I₄ has **dimension nine**. A173 gives a necessary linear condition on the ten CB74 candidates. Here we construct lifts spanning its entire kernel. In the CB74 dyadic quotient by local torsion, the first direction e₁χ₂ is attained by global mod-sixteen classes and the second direction is excluded. We do not infer integral global liftability of the first direction.
 
 In particular H²(G_Q,S,L)_tors has exactly 20, 4 and 2 cyclic factors of respective exact orders 2, 4 and 8. The global group K=H¹(G_Q,S,L) has **2 ≤ rank K ≤ 4**. The upper bound follows from dimension nine and CB72's five independent integral torsion reductions. This also corrects the unnecessarily weak rank bound printed in A173. The complete finite group is
-[
+$$
  H^1(G_{\mathbb Q,S},L/16)\simeq
  (\mathbb Z/2)^{25}\oplus(\mathbb Z/4)^4\oplus
  (\mathbb Z/8)^2\oplus(\mathbb Z/16)^4 .
-]
+$$
 This is an abstract group isomorphism. The residual subspace in marked coordinates consists exactly of the CB74 four congruences and A173's equation (1).
 
 ## Constructing a global lift over a quadratic field
@@ -15,23 +15,23 @@ This is an abstract group isomorphism. The residual subspace in marked coordinat
 For the ordinary Legendre model with parameter λ set μ=1−λ, K'=Q(s) with s²=μ. Fix a compatible elliptic basis above the marked two-torsion such that its second vector reduces modulo four to the point Q=(1+s,s(1+s)) satisfying 2Q=(1,0). The identity follows from the tangent formula, and Q is defined over K'. For g∈G_K' write the elliptic matrix as (a,b;c,d) by rows. Then b≡0 and d≡1 modulo four. Its reduction modulo two is the identity. Let D(g)=Sym⁴(g⁻¹)ᵗ and χ=det(g).
 
 Compute D(g)e₁ by reading the coefficient of the second variable in the five inverse monomials. The common factor det(g)⁻⁴ equals one modulo 16. The difference D(g)e₁−χe₁ is zero mod eight and, after division by eight and reduction modulo two, is the vector
-[
+$$
   (c/2,\ (d-1)/4,\ b/4,\ 0,\ 0) =
   (\chi_\lambda,\chi_{1+s},\chi_s,0,0).
-]
+$$
 The first character is CB72's first elliptic derivative. For the other two, halve Q once more. The translation cocycle for this halving in E[2] has marked coordinates b/4 and (d−1)/4. The Kummer functions x−1 and x give s and 1+s, respectively, using the interchange of coordinates under the Weil pairing. Every entry here is taken only modulo two. A different choice of basis lifts changes the particular lifted classes but the constructed residuals are in the fixed marked basis.
 
 Consequently any S-unit t of K' yields an actual global class modulo eight by corestriction of the class e₁κ₈(t). Its residual is e₁χ_N(t). Its obstruction for the next step is
-[
+$$
  o_{16}=e_0(\lambda,Nt)+e_1\operatorname{cor}(1+s,t)
                      +e_2\operatorname{cor}(s,t).
-]
+$$
 Indeed use the actual sixteenth-root Kummer cocycle in the cochain lift; only the displayed defect in its coefficient action remains. Boundary and cup are compatible with corestriction. The quadratic extension and the Kummer class are unramified outside S. Swapping the two marked roots replaces λ by μ and reverses the five coordinates. The change x′=1−x entails a quadratic twist by −1, which acts trivially on the fourth symmetric coefficient. This constructs the e₃ norm lifts on the original fiber with exactly the same computation.
 
 All symbols can be evaluated over the rationals. If t=A+Bz and A,B are nonzero rationals with z in the quadratic field, Steinberg and the projection formula give
-[
+$$
  \operatorname{cor}(z,t)=(N z,A)+(-AB,Nt).
-]
+$$
 Apply (−Bz/A,1+Bz/A)=0 and use N(1+Bz/A)=Nt/A². The final obstruction is unramified outside S. Auxiliary ramification of individual rational symbols in this formula cancels in their sum. The local Hilbert-symbol vector on S determines the global mod-two H² class by CB72.
 
 ## Four positive certificates

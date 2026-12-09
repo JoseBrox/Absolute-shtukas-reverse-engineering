@@ -7,19 +7,19 @@ We use the CB72–74 fiber, the Legendre curve at 96/215, weight four, S = {2,3,
 ## The extreme row at five
 
 Use e_j for the marked dual monomials. Put U = ⟨−1,2,3,5,7,17,43⟩ in rational squareclasses. On I₃ each residual class has the form e₁χ_a+e₃χ_b with a,b in U. Write λ for 96/215 and μ=1−λ. For global mod-four cochains take the specified Kummer lifts e₁κ₄(a)+e₃κ₄(b). By CB73 their mod-eight obstruction in H²(L/2) is
-[
+$$
   o=(e_2+e_3)(\mu,a)+(e_1+e_2)(\lambda,b).
-]
+$$
 Here ( , ) denotes the cup product computed by Hilbert symbols. The ordinary first connecting map δ of CB72 sends coordinates z_j to (−1,z_j) in even rows and (μ,z_{j−1})+(λ,z_{j+1}) in odd rows. For an actual lift y modulo eight, its mod-four reduction therefore agrees, up to a coboundary, with the specified lift plus 2z, where δz=o. Conversely the equation characterizes availability of such a lift. All choices of z have the same extreme coordinate z₀ since ker δ has zero coordinate zero. Subtract a lifted coboundary so the cochain reduction agrees with this description.
 
 For a Galois element g write (α,γ) for the first column of its inverse elliptic matrix. Then α is odd and γ/2 modulo two is χ_λ(g), by CB72. The extreme dual row is the coefficient vector of (αP+γQ)⁴. Modulo 16 it is
-[
+$$
  (1,8\chi_\lambda,8\chi_\lambda,0,0).
-]
+$$
 In particular y₀ is a global additive character with values in 2Z/8. The character y₀/2 with values in Z/4 reduces to χ_{z₀}. In the obstruction to lifting y modulo sixteen, the extreme component consists of the ordinary scalar boundary for lifting y₀/2 to Z/8 and the cup (λ,a). Indeed the middle coordinate y₂ is even and contributes zero, and choosing an even lift of y₀ identifies its scalar boundary with the stated one. At five the scalar boundary has invariant v₅(z₀) modulo two. For trivial coefficients the unramified character always lifts and on tame inertia a value t is subject to (5−1)t=0. Lifting a Z/4 inertia value to Z/8 is possible exactly when t is even. The local H² with coefficients F₂ has dimension one. Consequently
-[
+$$
                    v_5(z_0)+(\lambda,a)_5=0                         \tag{1}
-]
+$$
 is necessary for any global mod-sixteen lift of the *residual* class. It is independent of every lift. This uses the global equation fixing z₀. Separate local lifting allows a different correction at each place.
 
 Apply (1) to the ten CB74 candidates. For the dyadic squareclass of b write b=(−1)^s2^v5^f modulo squares. On this space the left side of (1) is precisely v+f modulo two. The finite certificate solves δz=o by binary elimination and checks the equality on all 1,024 members. It also checks the endpoint row for all possible odd α and even γ modulo sixteen. Of these 1,024 classes, 512 satisfy (1). For (a,b)=(17,2) and (2,2), the two summands in (1) are 0 and 1; for (34,1) both are zero. CB74 identifies the four localized torsion directions with −1 and 10 in each odd coordinate. Modulo these, v+f is exactly the coordinate of the second dyadic free direction. All nine remaining dimensions have local free image on the first line. This proves the integral determinant divisibilities by Smith reduction over Z₂, including for the three prescribed rows when those rows are integrally scaled. It gives no exact value of their determinant or optimized defect.
@@ -27,9 +27,9 @@ Apply (1) to the ten CB74 candidates. For the dyadic squareclass of b write b=(�
 ## Strict dual groups give the lower bound
 
 Let S_n be the kernel of H¹(G_Q,S,T/2ⁿ) → ⊕_{v∈S}H¹(Q_v,T/2ⁿ). Let S₀=0. Finite Poitou–Tate duality and the coefficient exact sequences give
-[
+$$
  (W_n/I_n)^\vee \simeq S_{n-1}/\operatorname{red} S_n.               \tag{2}
-]
+$$
 Indeed the boundary from H¹(L/2) for 0→L/2ⁿ⁻¹→L/2ⁿ→L/2→0 identifies the quotient on the left before dualizing with the kernel of the map of strict degree-two groups at exponents n−1 to n. Dualize by functoriality. The real local positive-degree groups agree with modified Tate groups. [Milne, Arithmetic Duality Theorems, I.4.10](https://www.jmilne.org/math/Books/ADTnot.pdf)
 
 The inclusions S_n→S_{n+1} induced by doubling coefficients are injective. Any kernel element would be the boundary of a global invariant mod two. Local triviality at two implies that this invariant lifts locally to an invariant mod 2ⁿ⁺¹. CB72 showed that no nonzero primal invariant mod two lifts even to mod four at this place. Consequently S_n[2] equals the kernel of reduction S_n→S_{n−1}. In particular S₁=0 by the signs and S-valuations of squareclasses.
