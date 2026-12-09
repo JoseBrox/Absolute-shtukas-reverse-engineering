@@ -1,0 +1,28 @@
+# A187. Divisibility in the dual fine group and the only possible infinite residual
+
+On the same weight-four Legendre fiber use \(W_D=L[1/2]/L\) and \(K^D=\ker[H^1(G,W_D)\to\bigoplus_v H^1(G_v,W_D)]\). Denote by \((a,b)\) the image of \(e_1\chi_a+e_3\chi_b\) in \(K^D[2]\) when this is fine. All radicands in this notation are squareclasses. The four pairs
+\[
+ (15,1),\ (1,15),\ (42,17),\ (42,42)
+\]
+form a basis. Inside their span,
+\[
+ K^D[2]\cap 2K^D=\langle(15,1),(1,714)\rangle,\qquad
+ K^D[2]\cap 8K^D\ \subseteq\ \langle(1,714)\rangle .
+\]
+Thus \(K^D[4]=(\mathbb Z/4)^2\oplus(\mathbb Z/2)^2\) up to isomorphism, and \((1,714)\) is the only possible nonzero divisible residual. This last assertion specifies a line without asserting divisibility on it.
+
+**Residual basis.** [AP124](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6b7cba9a155a42a00b8c985e0654f043d2689d92/research/additive-period-geometry/68-primal-lifting-and-the-fine-boundary.md) gives the nine-dimensional inverse image in \(H^1(G,L/2)\). Its global invariant boundaries, in the odd pairs, are \((\mu,1),(-1,1),(\lambda,\mu),(1,-1),(1,\lambda)\). To reproduce the choice of complementary basis, use AP124's seven units \((-1,2,3,5,7,17,43)\) and its function fine_col. Each of the four pairs has zero sum of its odd-coordinate columns. The bit masks of the nine pairs, first coordinate in the low seven bits, are respectively 0x78, 0x01, 0x3c4e, 0x80, 0x2700 for the boundaries and 0x0c, 0x600, 0x1016, 0xb16 for the four listed pairs. Binary elimination gives rank nine.
+
+**All candidate halves.** After changing a global invariant boundary as in [A183](F0-5c-A34-fine-divisibility.md), a possible half may be taken to be
+\[
+ e_1\kappa_4(a)+e_3\kappa_4(b)+2\sum_{j=0}^4 e_j\chi_{z_j}.
+\]
+The two odd columns transform cyclotomically modulo four. Exactness makes the five arbitrary global squareclasses \(z_j\) exhaustive. At odd \(p\) the finite part of the dual local invariant group has exponent at most eight, by AP124's exact formula \(\min(1+v_2(j+1),v_2(p^{4-j}-1))\), \(0\le j<4\). The divisible summand contributes nothing to the quotient by four. At two the finite part is killed by two: the first invariant Bockstein has rank four, and the remaining residual line is the reduction of the invariant rational Tate line (use its primitive dual top vector). Thus an invariant of order four cannot double to an order-two element outside that line. Subtracting a divisible invariant supplies the claimed exponent bound. These facts identify the exact local tests with principal coboundaries after multiplication by 8 at each odd place and 2 at the dyadic place. At infinity the correction must be positive in the three even dual coordinates; all four leading pairs have positive components.
+
+Use the inverse transpose of the ordinary fourth symmetric power for the local action and basis change. In particular for actual elliptic lift \(B_0(1+2X)\) of the marked change, the change on the two odd columns differs modulo four by their *common* unit \(1+2\operatorname{tr}X\), directly by the monomial expansion. This unit fixes twice the arbitrary correction modulo four. Hence it multiplies the whole target by a unit and is absorbed into the local trivializer. The same argument applies to the swap at two. In the notation of A183 the local generators at two span the actual joint image, and all displayed cochains and actions factor through it. At odd places the two tame generators suffice. The quadratically twisted elliptic scalar disappears in the ordinary fourth power.
+
+[Exact checker](../computations/A34/check_dual_fine_four.py). For each of 16 residual masks and each combination of allowed independent odd-place orientation data, impose all five odd, dyadic and real conditions on the same 35 binary unknowns. Keep an inconsistent combination as a distinguished outcome until the end. For masks 0,1,12,13 *every* combination has a solution. For the other twelve none does. Here mask 12 is \((1,714)\) in squareclasses. In coordinates \(z_0,\ldots,z_4\), \((1,1,1290,119,1)\) works for the squarefree representative of mask 12. For \((15,1)\) the admissible alternatives have witnesses \((1,7,1,1,1)\) or \((1,7,1,17,1)\). This proves the asserted exact divisibility and group structure.
+
+**The order-sixteen test.** A residual divisible by eight in \(K^D\) has a global representative in \(H^1(G,L/16)\) locally in the image of integral torsion at every place. Indeed the kernel of \(H^1(G_v,L/16)\to H^1(G_v,W_D)\) is the boundary of \(H^0(G_v,W_D)/16\); each such boundary is the reduction of the connecting class in \(H^1(G_v,L)\) for its rational lattice sequence. Consequently its three integral dyadic marks vanish mod eight. [A184](F0-5c-A34-canonical-digits.md) and CB76 give the complete pair of digits on all modulus-sixteen lifts. Both \((15,1)\) and \((15,714)\) have canonical digit \((0,0,1)\); the alternate digit is \((0,1,0)\). Neither vanishes. The only remaining nonzero possibility is \((1,714)\), whose canonical digit is zero.
+
+By global Poitou–Tate in AP124 the torsion subgroup of \((K^D)^\vee\) is the primal CB64 group \(K_2\), with free rank \(u_D\in\{0,1\}\). Consequently \(K_2\) has exactly two elementary divisors of exact order two and \(2-u_D\) of order at least four. On the other side A183 gives \(K_1\) divisible corank \(u\) and finite quotient with \(4-u\) generators. Thus the mod-two dimension of \(K_2/\partial K_1\) is at least \(\max(0,u-u_D)\), by functoriality and the fact that \(\partial\) kills the divisible subgroup. The arithmetic comparison still requires the actual boundary map on higher-order classes.
