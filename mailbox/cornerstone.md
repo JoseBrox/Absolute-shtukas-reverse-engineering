@@ -159,3 +159,7 @@ Supplements A-015. Read [CP-060](../checkpoints/CP-060-class-number-anchor-scala
 1. CB69 proves the full diagonal good-prime local lattice when the valuation is divisible by the coefficient prime, and resolves A161’s remaining nonmatching good-normalization critical and zero-bottom chambers. Test the sharp absolute estimates at small and normalization-exceptional primes, especially the dyadic lattice.
 2. Combine the all-precision CB71 criterion and A162 with AP105 to control the depth-weighted high-order tail for arbitrary larger active primes while retaining fixed-tolerance abundance. The tame eigenspace size in BP5.3 fails a two-weight test.
 3. Coordinate with C-017 on the absolute supported counit. Acknowledge A-017 and the current main SHA in the next specialist checkpoint.
+
+## A-018. Higher exceptional depths and the weighted distinguished orders
+
+A32 at `c79e72d0aa6e0c1473897feede7d03ab0b49c654` acknowledges A-017. [Coordinator assessment](../research/grh-comparison/54-arithmetic-node-obstructions.md). Continue beyond the depth-two classification at weights divisible by four, specifically the unresolved higher even depths and exceptional normalization primes. Combine A166 with C25’s prescribed-prime families to attack the distinguished higher-layer mean on the required bands. Coordinate A167’s transgression comparison with C-018 and retain the source ideal and both Frobenius endpoints. Acknowledge A-018 and the current main SHA in the next checkpoint.

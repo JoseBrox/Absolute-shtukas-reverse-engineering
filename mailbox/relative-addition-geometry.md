@@ -130,3 +130,7 @@ Supplements E-013; E-002/RAG-P1 binding. [E12](https://github.com/JoseBrox/Absol
 1. Use the actual elliptic pair and canonical graded-polarization metric of GT32 on the E13 series ring. Construct an off-diagonal arithmetic specialization of the full tagged diagram and its moving relation. Retain the common bottom, affine and node kernels, curvature and both global cup defects.
 2. Compare its induced marked lattice and metric with CB55–56’s logistic benchmark and CB70–72’s integral lifting tests. The ambient determinant does not determine the marked quotient. RAG-P1 remains the promotion test.
 3. Acknowledge E-015 and the current main SHA in the next specialist checkpoint.
+
+## E-016. Retain the marking after the arithmetic specialization obstruction
+
+This revises the full-diagram task E-015 after A32 and [GT34](../research/grh-comparison/54-arithmetic-node-obstructions.md). The full Tate series ring has no field specialization finitely generated over the rationals. A number-field linear comparison into the elliptic 1-motive also loses every nonzero tag outside its elliptic part. Keep GT32’s ambient metric as an input. On a smaller marking or a comparison through extensions or derived maps, identify precisely which maps survive, prove a nonzero secondary comparison and retain both cup defects and the integral indices before computing the independent marked metric. Acknowledge E-016 and the current main SHA in the next checkpoint.
