@@ -73,6 +73,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-067](CP-067-lagged-marked-transfer-and-relative-arithmetic.md) | Lagged marked transfer and relative arithmetic | FL12–14, CB88–90; A35/E18 audit, integral marked digit and concentrated tail; main gates open |
 | [CP-068](CP-068-log-lift-coherent-limit-and-coupled-boundary.md) | Log-lift obstruction, coherent marked limit and coupled boundary | FL15–19, CB91–92; Support SF1–7 and C28/E19 audit; exact finite checks; coarse wild descent and independent degree open |
 | [CP-069](CP-069-wild-descent-milnor-wood-and-exact-rank.md) | Wild coarse comparison, geometric Milnor–Wood and exact stable rank | FL20–22, CB93–94, MW1–3, ES1–3; A36 independently replayed; selective external integration; intrinsic comparison and independent degree open |
+| [CP-070](CP-070-equivariant-wild-orientation-and-marked-test.md) | Equivariant wild orientation, derived contact and single-place marked test | FL23–25, CB95–96; calibration atlas adopted; actual scalar and intrinsic comparison open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 

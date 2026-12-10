@@ -26,6 +26,10 @@ Return a concise review in chat, anchored to the exact head SHA:
 
 Do not post the review, approve or merge a contributor PR until the maintainer explicitly authorizes that action in chat. For an approval, confirm the head has not changed; if it has, review the new diff first. Publish only a sanitized mathematical review, not private conversation excerpts. Approval and merge are separate decisions. Require a second qualified review or kernel proof for especially consequential foundational claims where feasible.
 
+## Applicable comparison tests
+
+For a proposed common arithmetic comparison or obstruction, use the [standing calibration atlas](research/benchmarks/marked-comparison-atlas.md) to record the applicable controls and the actual typed source/target, marks, Frobenius endpoints, finite and real budgets. Do not require unrelated tests, or treat passing a finite test as proof of the global inequality. Keep existing proof gates and independent research tracks; this is a supporting validation protocol.
+
 ## Public-repository safeguards
 
 - Only original or properly licensed content; cite public sources rather than mirror unlicensed statement archives.

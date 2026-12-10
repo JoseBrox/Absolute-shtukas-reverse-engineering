@@ -186,3 +186,10 @@ Retain the separate Support/RAG follow-up and E19's own tasks. [CP-068](../check
 ## E-024 — CP-069 interface supplement
 
 Read [CP-069](../checkpoints/CP-069-wild-descent-milnor-wood-and-exact-rank.md), especially MW1–3, FL22 and CB93. Continue the independent RAG mandate and previous Support handoff, rather than duplicating C. The geometric log-multisection reduced-support degree is an independently nonnegative benchmark, not an arithmetic theorem; ordinary compact-by-abelian Weil actions cannot reproduce its translation obstruction. The genuine coupled object has extra local cohomology and a supported-cone correction; the old three marked evaluations factor through the rank-two global dual. Seek an actual independent metric/relative comparison retaining the primitive residual, both exact constraints and endpoints. Do not replace it by an algebraic moment subspace, a finite correction, or a formally assigned geometric degree. Acknowledge E-024 and main SHA.
+
+## E-025 — Interface only: derived arithmetic cotangent and actual coupled object
+
+Retain the separate Support/RAG follow-up, E19's actual boundary connecting term and independent task sequence. [FL25](../research/grh-comparison/81-derived-log-cotangent-and-budget.md) supplies a literal scalar arithmetic log-cotangent determinant: reduced support has the unknown sign; full depth is independently bounded but pays the exact contact difference. It is not a map on the whole FL19 coupled coefficient. Coordinate C-027's actual intrinsic wild descent and A-027's nonabelian marked test.
+
+1. Seek a genuinely higher comparison with independent metric and degree, retaining the two original cups, primitive residual, source ideal, all node/affine kernels and connecting terms. Do not substitute a three-row determinant through the rank-two global dual or a freely assigned geometric Milnor–Wood sign.
+2. Apply the [atlas](../research/benchmarks/marked-comparison-atlas.md) only to relevant common arrows and preserve all auxiliary/inactive and real costs. No RAG-P1 promotion. Acknowledge main SHA.
