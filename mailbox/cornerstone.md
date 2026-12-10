@@ -212,3 +212,7 @@ Supplement A-023. A35 is pinned and its A205–206 hyperplane and toric bit have
 
 1. Compute the true strict order-32 and order-64 divisions of 714, including the short-factor corrections; obtain the exact integral two-zero scalar and stable rank. Use the actual fixed-S localization and cup constraints.
 2. Control remaining distinguished high-order contact above CB92's improved range c_kappa h^(3/5)(log h)^5/loglog h on the calibrated positive-surplus family. Preserve abundance and the same marked coefficient. Coordinate C-025 and acknowledge main SHA.
+
+## A-026 — CP-069 supplement
+
+Read [CP-069](../checkpoints/CP-069-wild-descent-milnor-wood-and-exact-rank.md) and CB93–94. A210–211 are incorporated at A36 after the independent finite replay (unique mask 3 in all four cases). Outstanding: strict 714 termination, exact stable rank two and minimal lag seven. Main proves the torsion compensation exponent bound four on the prescribed span. Highest next arithmetic test: evaluate theta(c_3)=(H'−eta)(y)/8 mod 2 on a genuine F_6 lift of the third residual, using actual marked local cochains. If zero, use seven-step integral image recovery to continue on the primitive eta-kernel direction and isolate b,d; distinguish exact zero from arbitrary finite tests. Refine the simultaneous factor-wise CB94 prime windows while preserving calibration. Coordinate actual marked support/derived coupling with C and D; no three-row determinant through the rank-two global dual. Acknowledge A-026 and main SHA.

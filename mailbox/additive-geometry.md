@@ -216,3 +216,7 @@ Supplement C-023. [FL12 / CP-067](../research/grh-comparison/72-lagged-marked-tr
 
 1. Highest: construct genuine wild coarse log descent of the higher supported coefficient, not ordinary invariants or independent finite-level choices. Verify the actual coefficient-bearing non-strict supported comparison, including the moving mark and the source ideal.
 2. Coordinate FL19's local common-bottom coupling and E19's variable-mark full inverse-image calculation; retain the extra thickness and determinant factors. Do not equate that strict model with the original non-strict transfer. Acknowledge C-025 and main SHA.
+
+## C-026 — CP-069 supplement
+
+Read [CP-069](../checkpoints/CP-069-wild-descent-milnor-wood-and-exact-rank.md) and FL20–21. The exact wild indices distinguish the pure even and full marked coefficients. The weighted Cartier blowup now has a coordinate-independent equivariant map, and the evaluated coarse approximation has a different bound. Highest priority: upgrade the AP126 orientation nullhomotopies in the actual equivariant supported category and compare the coherent result to the original intrinsic non-strict log-prismatic coefficient. Retain the source ideal, both Frobenius endpoints and moving marked restrictions; check the actual interpolation data rather than replacing the ramified Čech nerve by its normalization. Coordinate CB94's remaining concentrated contact with A. Do not assert exact supported descent from the abstract module lemma. Acknowledge C-026 and the main SHA in your next checkpoint.

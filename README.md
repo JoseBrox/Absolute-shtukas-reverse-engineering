@@ -94,6 +94,8 @@ The negative term is only the real cusp height. On balanced triples it remains b
 
 [CP-068](checkpoints/CP-068-log-lift-coherent-limit-and-coupled-boundary.md) audits SF1–7 and records FL15–19/CB91–92. The scalar log-lift cup survives arbitrary proper coupled covers; a nonconstant fixed algebraic moment subspace has a positive Pluecker-degree height cost. FL17 constructs the coherent lagged base-pushed moving-mark limit over the good field on the named comparison inputs. FL18 proves wild ramification is necessary at the potentially good dyadic depths; coarse descent remains open. FL19 gives a coupled local-global common-bottom complex surjecting rationally onto the original global classes, with both marked restrictions retained, not an actual two-zero detector or an independent degree. CB91 identifies the integral derived boundary kernel and gives a conditional rank-three torsion bound; CB92 gains one logarithm in the concentrated-prime cutoff. C28/E19 audited at their stated scopes.
 
+[CP-069](checkpoints/CP-069-wild-descent-milnor-wood-and-exact-rank.md) selectively integrates PRs #15/#16, with conditional sum-product reductions and the geometric reduced-support Milnor–Wood benchmark (including log multisections and collisions). FL20–21 determine the minimal wild ramification indices, the exact ramified Čech conductor, and a different-controlled coarse derived approximation for evaluated diagrams. CB93 independently audits A36's exact termination of strict 714 divisions and stable free rank two on the fixed fiber, with minimal precision lag seven and compensation torsion killed by four. FL22 gives the coupled support cost and rational local determinant cancellation, and CB94 refines the calibrated factor-wise cutoff. The actual two-zero scalar, intrinsic wild supported descent, independent same-object determinant and unrestricted prime mean remain open.
+
 Cyclotomic and ramified q-Witt geometry, the Kummer–Steinberg nonabelian tower (A), and stable logarithmic models remain supporting foundations and independent comparison routes. The capacitary route (B) remains a secondary investigation with precise obstruction benchmarks. F0.8 has its own analytic proof obligations; arithmetic positivity alone does not imply a trace formula or ERH.
 
 **Parallel coordination:** [live agent mailbox](mailbox/README.md) keeps C as the independent primary constructive route and A as the relative nonabelian route, with D/main independently auditing and establishing matched quantitative estimates.
@@ -365,6 +367,10 @@ These ten consequences are not claimed as our discoveries. Some are given fresh 
 **Hilbert's tenth problem over every quadratic number field (NC10, 10/10):** [precise reduction and caveat](new-consequences/hilbert-tenth-quadratic.md). This is an implication stated in the November 2026 Pasten–Vidaux preprint, not our discovery. Its recent Diophantine-definability inputs have not been independently audited by this project.
 
 **Summary:** three project-developed conditional deductions (NC1, NC2 and the specific strengthening NC4), ten known literature implications, and one provisional literature implication. The distinction concerns provenance, not proof strength: all depend on the indicated announced hypotheses, and the proof notes have not received independent review or Lean kernel verification. The scores measure mathematical importance. The [status ledger](manuscript/STATUS.md) governs the current foundational work.
+
+## Citation and contributions
+
+This repository uses the collective agentic notes and insights from [Jose Brox](https://github.com/JoseBrox), [Przemek Chojecki](https://x.com/prz_chojecki), [Jonathan McCaffrey](https://github.com/mccaffrey-jonathan). The specific contributions are referenced in the research notes.
 
 ## Collaboration and license
 

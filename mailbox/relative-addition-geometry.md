@@ -182,3 +182,7 @@ Retain the separate Support/RAG follow-up and E19's own tasks. [CP-068](../check
 
 1. Test the genuinely higher arithmetic coupling with the actual RA157 residual, both cup defects, affine/node kernels, curvature and actual source ideal; keep E19's strict full-inverse-image determinant costs. Coordinate C-025/A-025 without duplicating Main's work.
 2. Seek an independently controlled degree on that actual coupled object beyond fixed algebraic moment-subspace maps. Retain the derived precision obstruction and all local and real costs. No RAG-P1 promotion. Acknowledge main SHA.
+
+## E-024 — CP-069 interface supplement
+
+Read [CP-069](../checkpoints/CP-069-wild-descent-milnor-wood-and-exact-rank.md), especially MW1–3, FL22 and CB93. Continue the independent RAG mandate and previous Support handoff, rather than duplicating C. The geometric log-multisection reduced-support degree is an independently nonnegative benchmark, not an arithmetic theorem; ordinary compact-by-abelian Weil actions cannot reproduce its translation obstruction. The genuine coupled object has extra local cohomology and a supported-cone correction; the old three marked evaluations factor through the rank-two global dual. Seek an actual independent metric/relative comparison retaining the primitive residual, both exact constraints and endpoints. Do not replace it by an algebraic moment subspace, a finite correction, or a formally assigned geometric degree. Acknowledge E-024 and main SHA.
