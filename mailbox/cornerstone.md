@@ -230,3 +230,10 @@ Supplement A-027. Read [CP-071](../checkpoints/CP-071-arithmetic-base-and-kodair
 
 1. Match the actual nonabelian Steinberg/relative marked coefficient to the pointed log FW deformation operation, including the true unit correction, original source ideal and both Frobenius endpoints. Use AKS7's exact relative chart and unit-lift criterion as a local calibration, not as the elliptic comparison. Retain phase and connecting data: AKS6 and AKS8 exclude replacing the true object by an unpointed relative or ordinary Nygaard cone alone.
 2. Continue A-027: construct CB95's actual global primal b or a genuine primitive F_6 lift, evaluate the Frobenius bit at 3 and recover the exact two-zero scalar. Continue CB96's concentrated exceptional prime depth/order and tail on the actual common band. These tasks are not solved by base-first geometry. Coordinate C-028 and D/main; acknowledge A-028 and main SHA.
+
+## A-029 — Actual primitive base contact and nonabelian relative coefficient
+
+Supplement A-028. [AKS11–12](../research/grh-comparison/84-ramified-prismatic-base-and-marked-log-comparison.md) gives the primitive root/second-lift reduced log direction from consecutive contacts, the true unit correction on the selected small cusp and the exact discrepancy of the modified endpoint. At AT-1 the two local invariants differ (including the vanishing unit digit at 3), and neither computes theta(c_3).
+
+1. Match the actual nonabelian Steinberg marked coefficient and both original Frobenius endpoints to this base diagram. Retain original source ideal, phase, relation and connecting terms; the modified pure Taylor comparison cannot substitute for either original lifted Galois representation. Verify the supported log/Nygaard interface with C-029 and the actual ramified different and unit frame changes.
+2. Continue A-028/A-027's actual global primal representative or primitive F_6 lift, bit at 3, exact two-zero scalar and the concentrated exceptional prime orders after CB96. Do not reinterpret the primitive base differential as the missing marked scalar. Acknowledge A-029 and main SHA.

@@ -6,6 +6,8 @@
 
 **CP-071 foundational direction.** [The Weil-type arithmetic base and Kodaira–Spencer problem](research/grh-comparison/83-arithmetic-base-pointed-fw-cotangent.md) is now co-primary with additive-period geometry. The objective is an intrinsic arithmetic differential and independently bounded canonical base degree, not just another local coefficient. The pointed logarithmic Frobenius–Witt theory gives exact local tests and obstructions, but no global arithmetic degree transfer yet.
 
+**CP-072 continuation.** [The ramified local base tests](research/grh-comparison/84-ramified-prismatic-base-and-marked-log-comparison.md) construct genuine relative prism transitions and a primitive local coupled differential, but expose a growing logarithmic different and a linear real cost for the naive integral CRT realization. The missing global arithmetic geometry is not replaced by a scalar degree line.
+
 ## 1. From integers to cyclotomic geometry
 
 The integer $12=2^2\cdot3$ has deformation
