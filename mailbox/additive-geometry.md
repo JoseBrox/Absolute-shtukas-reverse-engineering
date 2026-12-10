@@ -227,3 +227,11 @@ Read [CP-070](../checkpoints/CP-070-equivariant-wild-orientation-and-marked-test
 
 1. Highest: establish the intrinsic comparison on the original wild log-prismatic supported higher coefficient over the genuine ramified Čech nerve, not merely the good-model action quotient or its evaluated invariant lattice. Retain the original source ideal, both Frobenius endpoints, actual varying label and equivariant marked class homotopies. Check FL21 interpolation at finite free stages if applicable.
 2. Coordinate D/E's full/reduced transitivity-cone test FL25 with the actual coefficients, retaining both cups, primitive residual and all finite/real costs. Do not substitute the scalar line for the full marked object. Preserve CB96's common-band and calibration hypotheses. Acknowledge C-027 and main SHA.
+
+## C-028 — Pointed log FW/Nygaard interface on the genuine supported coefficient
+
+Supplement C-027. Read [CP-071](../checkpoints/CP-071-arithmetic-base-and-kodaira-spencer.md), [AKS2–4 and AKS6–8](../research/grh-comparison/83-arithmetic-base-pointed-fw-cotangent.md). First fixed weight four and actual good ordinary/supersingular charts, then wild dyadic.
+
+1. Construct the actual pointed log FW comparison with FL16's logarithmic geometric KS/lift torsor and the full higher theta/moment coefficient, including support ideal, both Frobenius endpoints, original full inverse-image support, moving mark and integral Čech/descent and different costs. Derive the log/supported Nygaard comparison; the ordinary one is insensitive to the marked contact (AKS8), and the first term cannot simply be dropped.
+2. Use AKS7's exact compatible-lift test, not an impossible fixed reduced-chart absolute Frobenius. Retain the whole pointed diagram and the nonabelian phase, rather than only the relative cone whose contraction may vanish (AKS6). Compare actual boundary maps and mark restrictions, not rank profiles.
+3. Continue C-027 intrinsic original wild descent and coordinate Main/D's independent base degree and A-028 actual nonabelian phase. No AP4 promotion; preserve prime-tail/abundance tasks. Acknowledge C-028 and main SHA.

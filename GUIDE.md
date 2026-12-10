@@ -4,6 +4,8 @@
 
 **Intellectual origins.** The coefficient direction is particularly indebted to Habiro, Scholze and his collaborators Garoufalidis, Wheeler and Zagier, and to Wagner's relative Habiro work; it sits in the tradition of Drinfeld's shtukas, Kottwitz's arithmetic analogue, and Bhatt–Morrow–Scholze's integral comparison theory. The global degree problem uses Arakelov geometry and Pasten's arithmetic derivatives; the separate spectral problem follows the classical Weil formula and the broader Deninger/Connes/Consani programmes. Read the [README attribution](README.md#intellectual-origins-and-attribution) and [bibliography](references.md) for precise credit and the distinction between established results and conjectural connections.
 
+**CP-071 foundational direction.** [The Weil-type arithmetic base and Kodaira–Spencer problem](research/grh-comparison/83-arithmetic-base-pointed-fw-cotangent.md) is now co-primary with additive-period geometry. The objective is an intrinsic arithmetic differential and independently bounded canonical base degree, not just another local coefficient. The pointed logarithmic Frobenius–Witt theory gives exact local tests and obstructions, but no global arithmetic degree transfer yet.
+
 ## 1. From integers to cyclotomic geometry
 
 The integer $12=2^2\cdot3$ has deformation

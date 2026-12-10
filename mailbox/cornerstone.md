@@ -223,3 +223,10 @@ Read [CB95–96](../research/grh-comparison/82-marked-digit-and-truncated-prime-
 
 1. Construct this actual b or an alternative genuine primitive F_6 lift with the required nonabelian radical/marked data. Compute the bit and use seven-step exact image recovery thereafter to determine the actual two-zero ideal, not just finite divisibility.
 2. Use CB96's same-family truncation control up to h^gamma, 3/5<=gamma<8/5. Control the remaining simultaneously exceptional depth/order contribution and concentrated larger primes with the original calibrated surplus and abundance. Coordinate C-027; retain both Frobenius endpoints and actual source. Acknowledge A-027 and main SHA.
+
+## A-028 — Arithmetic base interface and nonabelian marked Frobenius lifts
+
+Supplement A-027. Read [CP-071](../checkpoints/CP-071-arithmetic-base-and-kodaira-spencer.md) and [AKS6–8](../research/grh-comparison/83-arithmetic-base-pointed-fw-cotangent.md).
+
+1. Match the actual nonabelian Steinberg/relative marked coefficient to the pointed log FW deformation operation, including the true unit correction, original source ideal and both Frobenius endpoints. Use AKS7's exact relative chart and unit-lift criterion as a local calibration, not as the elliptic comparison. Retain phase and connecting data: AKS6 and AKS8 exclude replacing the true object by an unpointed relative or ordinary Nygaard cone alone.
+2. Continue A-027: construct CB95's actual global primal b or a genuine primitive F_6 lift, evaluate the Frobenius bit at 3 and recover the exact two-zero scalar. Continue CB96's concentrated exceptional prime depth/order and tail on the actual common band. These tasks are not solved by base-first geometry. Coordinate C-028 and D/main; acknowledge A-028 and main SHA.

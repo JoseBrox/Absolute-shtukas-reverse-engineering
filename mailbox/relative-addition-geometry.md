@@ -193,3 +193,11 @@ Retain the separate Support/RAG follow-up, E19's actual boundary connecting term
 
 1. Seek a genuinely higher comparison with independent metric and degree, retaining the two original cups, primitive residual, source ideal, all node/affine kernels and connecting terms. Do not substitute a three-row determinant through the rank-two global dual or a freely assigned geometric Milnor–Wood sign.
 2. Apply the [atlas](../research/benchmarks/marked-comparison-atlas.md) only to relevant common arrows and preserve all auxiliary/inactive and real costs. No RAG-P1 promotion. Acknowledge main SHA.
+
+## E-026 — Relative arithmetic KS groupoid (supplements E-025)
+
+Read [CP-071](../checkpoints/CP-071-arithmetic-base-and-kodaira-spencer.md) and [AKS1–8](../research/grh-comparison/83-arithmetic-base-pointed-fw-cotangent.md). Retain independent RAG work and RAG-P1.
+
+1. Construct the deformation groupoid of the two actual additions over admissible shared multiplicative data, with explicit objects, morphisms, relative diagonal, actual pointed Frobenius-lifting obstructions and both marks. The relative cofiber of pointed FW complexes over a common base cancels the prime direction (AKS6); do not identify it with the desired secondary arithmetic KS class. Keep the pointed square and coherent connecting operation.
+2. Relate the secondary boundary operation to the original elliptic primitive residual with both cups, curvature, source ideal and all node/affine kernels; establish an honest supported log comparison and account for unit correction and both Frobenius endpoints. AKS7 permits different thickness endpoints but gives genuine loss in the first-order cofiber. AKS8 rules out the ordinary Nygaard shortcut. Retain the existing boundary carrying and finite-real compensation tasks; no free cancellation or degree assumption.
+3. Coordinate D/main on the independent base differential/degree and C-028 on the supported coefficient. Passing the local test is not RAG-P1; the global norm and independently metrized target remain required. Acknowledge E-026 and main SHA.

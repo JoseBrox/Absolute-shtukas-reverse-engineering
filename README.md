@@ -4,7 +4,7 @@
 
 An independent research programme in arithmetic geometry. We work backwards from strong announced arithmetic inequalities and ask what geometric structures could explain them together. The objective is a theory with independently provable foundations, not a relabelling of its desired consequences.
 
-**Main research direction:** [additive-period geometry and arithmetic Milnor–Wood](#main-research-direction--additive-period-geometry-f05c-c), with the GRH covolume machinery as its coordinated comparison workstream. Cyclotomic/Habiro geometry and the other research tracks provide supporting constructions and independent tests. The global cornerstone remains open.
+**Main research direction:** [Weil-type arithmetic base and intrinsic differentials (F0.7a)](research/grh-comparison/83-arithmetic-base-pointed-fw-cotangent.md) is now a co-primary foundational investigation, coordinated with [additive-period geometry and arithmetic Milnor–Wood](#main-research-direction--additive-period-geometry-f05c-c) and GRH covolume comparison. The actual marked elliptic and nonabelian coefficients remain the implementation and calibration tests. No global cornerstone or absolute-base identification is established.
 
 ## Contents
 
@@ -33,7 +33,7 @@ A December 2026 [announcement and statement-only release](references.md#motivati
 
 ## Main research direction — additive-period geometry (F0.5c-C)
 
-**Primary constructive research programme.** Additive-period geometry (F0.5c-C), coordinated with the independent [GRH covolume workstream (F0.5c-D)](research/grh-comparison/README.md), is now our main route to the missing global arithmetic comparison. This is a research-priority decision, not a promotion of conjectural results to proved theorems. The technical work remains on its [dedicated branch](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry), pending independent review and a separate decision on integration.
+**Primary coefficient-level constructive research programme.** The co-primary base-first investigation [F0.7a / CP-071](checkpoints/CP-071-arithmetic-base-and-kodaira-spencer.md) seeks the independently metrized arithmetic cotangent and nonzero marked KS operation that this geometry lacks. It is a priority change, not a claim that the new base exists.  Additive-period geometry (F0.5c-C), coordinated with the independent [GRH covolume workstream (F0.5c-D)](research/grh-comparison/README.md), is now our main route to the missing global arithmetic comparison. This is a research-priority decision, not a promotion of conjectural results to proved theorems. The technical work remains on its [dedicated branch](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry), pending independent review and a separate decision on integration.
 
 ### The idea
 

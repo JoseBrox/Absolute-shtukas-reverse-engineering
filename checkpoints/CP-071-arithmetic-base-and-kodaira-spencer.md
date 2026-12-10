@@ -1,0 +1,35 @@
+# CP-071 — Arithmetic base and arithmetic Kodaira–Spencer interface
+
+Base: CP-070, dadffaafa8543a4715dec9fd496d13d68b6ee19d. Main/D serial coordination, F0.7a/F0.5c. Scope comment on issue #10 (7603279789). No specialist merge, PR approval or foundational theorem promotion.
+
+## Decision and audit
+
+Open **F0.7a — Weil-type arithmetic base and intrinsic differentials**, co-primary foundational investigation with F0.5c. The public Scholze clue concerns the base, not only the coefficient; this directly targets the missing independent canonical degree. It does not disclose the announced construction. The correct change is architectural priority, not abandoning the mature actual marked elliptic/nonabelian/descent programme or weakening any proof gate. Main/D leads the base work while Carbon is inactive; no active task, branch modification or required response for Carbon. Keep C/A/E branches and the calibration atlas.
+
+[AKS1–8 proof and audit](../research/grh-comparison/83-arithmetic-base-pointed-fw-cotangent.md). AKS1–5 are audited handoff results, not claimed novel; the original upload is not republished. AKS1 is routine, correct at the Cartesian scope. AKS2–3 substantial local deductions on the verified Mao preprint statement; degree-zero computations independently elementary. AKS4 useful exact obstruction, with fixed-chart terminology clarified. AKS5 substantial architectural criterion but conditional and circular if the comparison is just an arbitrary optimized line map. Faltings' precise original proof and Shimada's complete August PDF remain unverified; the latter's abstract/statement-level claims are not a load-bearing log input. The public Scholze comments, Mao's §4 Theorems 4.8–4.9 and Ishizuka–Shimada 3.1/3.7 and factorization were checked directly as specified in the note.
+
+New results:
+- AKS6 (substantial structural progress on Mao's input): canonical cancellation of the common prime point in the relative FW cone. It is the Frobenius-twisted ordinary relative log cotangent. The actual marked thickness maps have H^{-1} rank 1_{p|e/r}, H^0 rank 1_{p|e/r}1_{p∤r/s}; a fully p-saturated chart maps to zero in the reduced relative cone. This strengthens dimension-only AKS3 and restricts naive relative diagonal constructions; the pointed extension and unit term must be retained.
+- AKS7 (substantial local progress; elementary): genuine cross-thickness relative Frobenius-scaling maps preserve the fixed marked section at every precision, but can erase the first-order residual. At fixed allowed precision, compatible marked log Frobenius lifts are exactly a unit power equation, with complete odd/dyadic image and kernel formulas. At mod p² its normalized obstruction is exactly the AKS3 marked FW coefficient. No identification with the elliptic supported obstruction is claimed.
+- AKS8 (substantial interface/negative control on Ishizuka–Shimada input): on a smooth chart of dimension <p the first term is F^*L[-2] and the ordinary Nygaard cofiber is A[-1]. For the actual one-variable marked section its relative ordinary Nygaard cofiber is zero. Ordinary forgetful comparison cannot see the log contact. The required log/supported extension is new work.
+
+## Reproducibility
+
+Executed the exact ECMAScript checker [check_pointed_fw.js](../computations/CP071/check_pointed_fw.js) (standard JavaScript, no packages) in the tool isolate. Replay: node computations/CP071/check_pointed_fw.js.
+
+    {"fw":3750,"relativeTransitions":1536,"relativeUnitPowers":960,"chartLifts":864,"markedAtlas":6}
+
+The checker uses BigInt for FW integer identities and relation coefficient, enumerates finite kernel images and unit power sets, and checks truncated chart compatibility on the stated ranges. These 7116 finite tests are not derived-category, global, or elliptic proof certificates. The universal claims are the written mathematical deductions, on named external inputs where appropriate. The handoff's companion checker was not attached and its reported count is not represented as a new independent execution. No Lean kernel verification.
+
+## Next priorities (ordered)
+
+1. **Main/D, F0.7a and F0.5c:** specify a genuine Weil-type base/relative realization category and its diagonal, pointed deformation operation, local realization maps and independent finite-real canonical differential/degree mechanism. Use AKS6 to avoid canceling all arithmetic information; use AKS5 to test noncircularity. Start with actual Legendre moving mark and the full FL19/24 object. Simultaneously retain the intrinsic wild descent and independent same-object lower bound. Stop a candidate if it only yields torsion, reproduces FL25's deficit, or discards marked/cup/phase data.
+2. **C-028:** actual pointed logarithmic FW and Nygaard specialization on the weight-four higher elliptic supported coefficient, on ordinary/supersingular good charts then the wild dyadic chart. Derive and verify FL16 log torsor comparison, retain both endpoints, pure ideal, full original support, moving labels, integral Čech and different charges; AKS7 is a chart test, not that comparison. C-027 continues.
+3. **E-026 / RAG:** construct a relative deformation groupoid of two actual additions over admissible common multiplicative data. Define a relative arithmetic KS obstruction including the pointed square, not merely its relative FW cofiber. Link a secondary boundary operation to the actual primitive residual with both marks, cups, curvature, node/affine kernels and connecting terms. Retain E-025 and independent RAG-P1.
+4. **A-028:** construct the FW comparison on the actual nonabelian Steinberg/relative coefficient with both endpoint and source-ideal data, including the unit phase and exact lift obstruction. Continue A-027's global primal b and marked Frobenius bit at 3 / exact two-zero scalar and the exceptional prime-order tail; the base initiative does not solve those.
+5. **Carbon (deferred, inactive):** when independently reactivated, test an independent Weil-style global base with nontrivial marked variation, pointed local FW specialization, nonabelian realization and independent finite-real degree. Explore Connes–Consani and restricted Gestalt candidates without assuming equivalences. No active dispatch now; ULS-P1 and BP1/PQ/FL25 remain binding.
+6. Maintain all prior atlas controls, prime abundance, and AP4/GP/RAG-P1/ULS-P1. The local and global promotion milestones are different: no global proof gate passed in CP-071.
+
+## Live pins and coordination
+
+Re-read AGENTS.md, WORKFLOW.md, MASTER_PLAN, status and mailbox. Live main was the audited CP-070 SHA. C28 3febbcb4c13df043546cdeba0f4eaf7d8f2d54cb, A36 2a815ce5fe19f444e02ca284b6c149ba084ec9bb, E19 fd7d8cefbca7825ceab3e0b80606da910b8ed2ad and Carbon/F01 20a5fcbc9129d543831461940afce7990f11a1ed are unchanged. Open PRs #9/#13 unchanged; no new acknowledgment, approval or merge. Mailbox C-028/A-028/E-026 supplement the previous instructions. Main's foundational work package and deferred Carbon brief are recorded here and in the live plan.
