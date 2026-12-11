@@ -9,3 +9,13 @@ Following the CP-010 rescreen, [CP-079](../checkpoints/CP-079-hodge-extension-la
 3. Seek an economical *complete* one-step obstruction route for A's prescribed global class, checking the H^2 localization injection and full affine space of actual lower lifts, not another necessary overgroup test. Supply precise references, hypotheses, proofs or counterexamples and a bounded handoff. No new independent grand research branch or gate promotion requested.
 
 Send a sanitized, source-linked handoff to Main/D and acknowledge S-001 and current main SHA. Support need not edit specialist branches or claim a theorem without verification.
+
+## S-002 — Independent checks on the now-small actual obstructions
+
+[CP-080](../checkpoints/CP-080-breakthrough-interface-audit.md) supersedes the broad scan. Work on precise missing steps.
+
+1. Independently verify A234's prescribed Massey defining system and CB106's explicit S-unit norm-pair signs. Develop an actual odd-place radical evaluation with the true elliptic frame and A235's four-place formula, or a complete proof that all allowed actual data give the same parity. Coordinate A/C; avoid duplicating a large class-field computation now that xi is explicit.
+2. Audit AKS36's derived ordinary conductor-square criterion and find the precise supported syntomic/gauge excision or counterexample on AP171's actual row. In particular check actual mapping-complex and complement base-change hypotheses; a formal derived tensor identity does not prove gauge descent. Send the exact missing lemma to C/E/D.
+3. Seek an arithmetic residue/degree theorem on H's actual AHE8 torsor, taking AHE7's low-dyadic equivalence barrier and AHE3/9/11 negative controls seriously. Independently attack the actual D² small cup map, not the abstract optimum. Optional bounded F0.8 test: match BT-S1's actual fixed sector and independently justify an operator remainder; no repeat of generic spectral positivity proposals. Preserve existing gates and no Carbon activation.
+
+Provide a bounded sanitized source-linked handoff with proofs, limitations and a decisive next subgoal. Acknowledge S-002/current main SHA.

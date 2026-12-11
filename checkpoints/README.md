@@ -78,6 +78,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-077](CP-077-original-moment-ks-root-fixed-duality.md) | Original moment KS, sharp root-fixed duality and real metric | AKS31–32, CB100–101; C31/C32/A39/E22 scoped audit, exact finite checks, full supported and degree gates open |
 | [CP-078](CP-078-weighted-row-graded-determinant-and-route-audit.md) | Weighted-row relative correction, graded Tate determinants, exact smaller joint obstruction and route audit | AKS33–35, CB102–103; exact finite checks; integral supported transfer, independent marked degree, scalar and prime tail open |
 | [CP-079](CP-079-hodge-extension-launch-and-support-audit.md) | Support rescreen audit, Hodge-extension launch and agent coordination | AHE0 classical deduction, H-001 and revised mailboxes; actual certified example and lower size/degree still open |
+| [CP-080](CP-080-breakthrough-interface-audit.md) | Breakthrough interface audit; ordinary conductor descent, explicit scalar primitives, Hodge KS and dense tail | AKS36–37, CB104–106; independent H01 replay, live specialist audits and revised tasks; central gates open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
