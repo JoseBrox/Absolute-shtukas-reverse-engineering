@@ -10,6 +10,8 @@ An independent research programme in arithmetic geometry. We work backwards from
 
 **CP-073 continuation:** [AKS14–17](checkpoints/CP-073-uniformizer-free-base-and-galois-ks.md) establishes exact scalar derived-log/FW ramified descent, the intrinsic local relation line, and an actual order-p marked Galois KS-type class. It also excludes arbitrary auxiliary-denominator repair of the specific AKS13 residue line. The global Weil-type base and same-object arithmetic degree comparison remain open.
 
+**CP-074 continuation:** [Global pre-dlog Kummer base and actual local coefficient](checkpoints/CP-074-global-root-stack-and-pre-dlog-kummer.md) constructs the classical global reduced-prime root stacks carrying compatible Kummer 1-motive realizations, with independently bounded canonical cotangent determinants and an exact bounded graded wild comparison. The actual local three-channel Tate coefficient admits a rank-one relation compression with exact saturation and a retained cohomological kernel. Globalization of the unmodified endpoints and unit phases has new explicit obstructions. The global nonzero same-object arithmetic KS/degree comparison remains open.
+
 ## Contents
 
 - [Why this problem?](#why-this-problem)

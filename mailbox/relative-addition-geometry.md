@@ -216,3 +216,11 @@ Supplement E-027. [AKS14–17](../research/grh-comparison/85-uniformizer-free-ba
 
 1. Construct the actual relative addition deformation groupoid before taking the dlog quotient: preserve the marked root-choice torsors, unit phases, two cups and their original supported endpoints. The local Bockstein is nontrivial but torsion and depends only on the valuation; identifying it with the rational elliptic residual is impossible by additive linear comparison alone.
 2. Couple the genuine derived connecting data to the actual elliptic residual, preserving node/affine kernels and the original ideals. Test the literal ramified tensor nerve against AKS14, without substituting a normalization or action groupoid. Seek a new independent finite-real target beyond AKS17. Coordinate D, C-030 and A-030; RAG-P1 unmet. Acknowledge E-028 and main SHA.
+
+## E-029 — Actual relative Kummer torsor and secondary coupling to the surviving relation
+
+Supplement E-028. Read [CP-074](../checkpoints/CP-074-global-root-stack-and-pre-dlog-kummer.md), [AKS18–21](../research/grh-comparison/86-global-kummer-root-stack-and-degree.md), [AKS22–23](../research/grh-comparison/87-three-channel-kummer-compression.md).
+
+1. Build the actual relative addition deformation groupoid with the compatible root-choice torsors. The pre-dlog addition relation has a nonzero global Kummer connecting class (AKS20), so an ordinary quotient of the top retaining the bottom cannot be the relative diagonal. Retain the actual nullhomotopy/secondary operation and both cup defects, all original phases and endpoints. AKS21/22 rule out specific ordinary global endpoint and period shortcuts.
+2. Couple the actual elliptic primitive residual and both cups to the local AKS23 rank-one relation and mixed monomial coefficient (p=ell), retaining exact saturation, the lost H^1 line and the original root dual. Determine whether the codimension-one dual restriction preserves the prescribed marked pairings. Retain node/affine kernels, curvature, full source ideals and genuine boundary carrying.
+3. Coordinate D/C/A on a genuinely nonzero finite-real comparison with the independently defined base degree, not the rationally acyclic root cotangent or the expensive relation quotient. Preserve all prior RAG work, AT-11 and RAG-P1. Acknowledge E-029 and main SHA.

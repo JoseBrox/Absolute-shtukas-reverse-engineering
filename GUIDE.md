@@ -10,6 +10,8 @@
 
 **CP-073 continuation.** [Uniformizer-free local base and Galois marked relation](research/grh-comparison/85-uniformizer-free-base-and-marked-galois-cotangent.md) gives exact scalar derived-log/FW ramified descent, the canonical local relation and a nonzero order-p cohomological mark. This mark is torsion and forgets unit phases. Even arbitrary auxiliary denominators cannot make the earlier residue-only degree line comparison uniformly affordable. The actual higher supported comparison and global arithmetic base remain open.
 
+**CP-074 continuation.** [The pre-dlog global Kummer base](checkpoints/CP-074-global-root-stack-and-pre-dlog-kummer.md) uses actual root stacks and compatible Kummer extensions; its canonical determinant has a reduced-prime degree budget, but the ordinary/log cotangent is rationally acyclic. The local actual Tate compression retains Kummer phases with exact finite charges and a one-dimensional cohomological kernel. The independent nonzero global comparison and original higher supported descent remain open.
+
 ## 1. From integers to cyclotomic geometry
 
 The integer $12=2^2\cdot3$ has deformation

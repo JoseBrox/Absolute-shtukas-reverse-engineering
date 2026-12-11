@@ -244,3 +244,10 @@ Supplement A-029. [AKS16](../research/grh-comparison/85-uniformizer-free-base-an
 
 1. Match the actual nonabelian marked coefficient to the pre-dlog relative deformation diagram, retaining unit/phase and both original Frobenius endpoints, ideal, cups and primitive residual. Use AKS14's actual tensor nerve and AKS15's unit relation transitions as local calibration, not a supported comparison theorem. Coordinate C-030.
 2. Continue A-029's actual global primal representative or primitive F_6 lift, bit at 3, exact two-zero scalar and the concentrated exceptional prime orders after CB96. No change of arithmetic target, no asserted scalar evaluation, no gate promotion. Acknowledge A-030 and main SHA.
+
+## A-031 — Pre-dlog nonabelian comparison, exact endpoint support and phase
+
+Supplement A-030. Read [CP-074](../checkpoints/CP-074-global-root-stack-and-pre-dlog-kummer.md), [AKS18–21](../research/grh-comparison/86-global-kummer-root-stack-and-degree.md) and [AKS22–23](../research/grh-comparison/87-three-channel-kummer-compression.md). The root-stack Kummer coefficient is actual but abelian in its radical directions; the global addition relation torsor is nontrivial before dlog, and all 18 ordinary global period phase matching tests fail on AT-1.
+
+1. Construct the actual nonabelian Steinberg/relative KS operation on the pre-dlog base, keeping both original endpoints, actual unit/phase, source ideal, two cups and primitive residual. Do not globalize all second rational endpoints without AKS21's auxiliary support, or substitute one global S-unit period contrary to AKS22. The actual p=ell three-channel relation of AKS23 is a typed local test, with a retained cohomological kernel and exact saturation, not the missing bit at 3.
+2. Continue A-030/A-029's actual CB95 global primal b or primitive F_6 lift, bit at 3 and exact two-zero scalar. Continue CB96's concentrated exceptional prime orders and tail with C; preserve the actual common band and abundance. No new evaluation or gate promotion. Acknowledge A-031 and main SHA.
