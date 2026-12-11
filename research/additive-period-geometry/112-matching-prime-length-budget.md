@@ -26,7 +26,7 @@ Put m=rank U=1+3k and M=U/p^a U. The finite-module local Euler characteristic fo
 
     log_p |H^1(Q_p,M)| = a m + log_p |H^0(Q_p,M)| + log_p |H^2(Q_p,M)|.
 
-Local Tate duality identifies H^2 with the dual of the H^0 of the finite Cartier dual M^D, of the same order as M. Each end term is therefore at most am. These are the standard finite p-primary local Galois cohomology formulas, including p=2 (Serre, *Local Fields*, Ch. II cohomology/local duality framework; see also Milne, *Arithmetic Duality Theorems*, I.2, local Euler characteristic formula). No crystalline assumption on M is required. We get the depth- and t-independent-in-rank bound
+Local Tate duality identifies H^2 with the dual of the H^0 of the finite Cartier dual M^D, of the same order as M. Each end term is therefore at most am. These are the standard finite p-primary local Galois cohomology formulas, including p=2 (Milne, [*Arithmetic Duality Theorems*](https://math.stanford.edu/~conrad/BSDseminar/refs/MilneADT.pdf), I, Cor. 2.3 and Thm. 2.8, printed p.31, local Euler characteristic formula). No crystalline assumption on M is required. We get the depth- and t-independent-in-rank bound
 
     length_p E_p(k,t) <= 3(1+3k) a_p(k,t).
 

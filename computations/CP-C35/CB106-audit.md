@@ -1,0 +1,11 @@
+# CP-C35 — bounded independent audit of Main CP080's CB106 arithmetic primitive
+
+Main pin adb70887a6a3c0533b3d169d1b91439bb3ed592a, A42 adc4c6d2b8c97064f58e08ff07bff316e123d017. Acknowledge C-037. Do not select an arbitrary candidate as the actual A234 character pair.
+
+The sign-cochain formula in CB106 section 1 is correct: g acts on r by (-1)^chi_x(g), and on w by the stated h_x(g), with exponent (-1)^chi_y(g). Composing g and h gives r exponent chi_y(h)+(-1)^chi_y(h) chi_y(g), exactly the binary sum, and sign defect chi_x(g) chi_y(h). The product identity (1+t)(1-t)=x ensures both conjugate factors are units at every odd place outside S and the successive quadratic radical extensions are unramified there. The primitive is an actual arithmetic cochain, not just a local vanishing test. The square-root choice must be global. 
+
+I independently checked all sixteen ordered-tensor sparse decompositions of CB106 using Python standard-library exact Fraction arithmetic, not the CB106 JavaScript checker. The script below is a separate implementation and records the explicit table used. For each row the rational pair and complement are S-units, and subtracting the specified Steinberg tensors leaves exactly a symmetric binary matrix with zero diagonal, i.e. a sum of swap relations. All 16 pass. This audit covers the specified binary correction problem, not the actual A234 choice of alpha,beta, the original elliptic-frame signs or the w_ij local signs.
+
+Using A235's pinned actual (v,L) data, its four surviving arithmetic Artin coefficients also reduce as stated: the inertia coefficients v(p-1)/2-L at 5,7,17,43 are -4,1,0,-60 respectively. They are read on inertia of order dividing gcd(8,p-1). The terms at 2,3,infinity vanish: mu-1=-96/215 is in 32 Z2 and 1+32 Z2 is the eighth-power image of 1+4 Z2; at 3 the residue is 1 and the principal-unit group has invertible multiplication by 8; at infinity mu>0. This verifies that reduction given the pinned normalization; it is not a new local elliptic sign computation.
+
+No value of d follows without selecting the actual candidate and computing compatible local signs of the norm-pair and elliptic roots. No later b digit or F9 lift is claimed. Use the actual CB106/A234 primitive as first priority; retain AP178 ray data and AP173 embedding as fallback/checks.
