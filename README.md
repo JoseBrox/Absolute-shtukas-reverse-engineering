@@ -12,6 +12,8 @@ An independent research programme in arithmetic geometry. We work backwards from
 
 **CP-074 continuation:** [Global pre-dlog Kummer base and actual local coefficient](checkpoints/CP-074-global-root-stack-and-pre-dlog-kummer.md) constructs the classical global reduced-prime root stacks carrying compatible Kummer 1-motive realizations, with independently bounded canonical cotangent determinants and an exact bounded graded wild comparison. The actual local three-channel Tate coefficient admits a rank-one relation compression with exact saturation and a retained cohomological kernel. Globalization of the unmodified endpoints and unit phases has new explicit obstructions. The global nonzero same-object arithmetic KS/degree comparison remains open.
 
+**CP-075 continuation:** [Nonabelian base and retained relation jets](checkpoints/CP-075-nonabelian-base-relation-jets-and-marked-digit.md) constructs the actual division-field/root-stack refinement with a uniformly bounded independent canonical degree and retains the entire original local arithmetic coefficient via Kummer relation jets. The resulting global relative cochain comparison preserves all original FL19 rational evaluations. C30/AP148's first canonical marked digit is now independently replayed and accepted as zero on its pinned arithmetic inputs; the exact scalar and second parity remain unresolved. The genuinely nonzero same-object arithmetic KS and independent degree transfer remain open.
+
 ## Contents
 
 - [Why this problem?](#why-this-problem)

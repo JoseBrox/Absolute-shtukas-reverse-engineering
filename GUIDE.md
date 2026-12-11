@@ -12,6 +12,8 @@
 
 **CP-074 continuation.** [The pre-dlog global Kummer base](checkpoints/CP-074-global-root-stack-and-pre-dlog-kummer.md) uses actual root stacks and compatible Kummer extensions; its canonical determinant has a reduced-prime degree budget, but the ordinary/log cotangent is rationally acyclic. The local actual Tate compression retains Kummer phases with exact finite charges and a one-dimensional cohomological kernel. The independent nonzero global comparison and original higher supported descent remain open.
 
+**CP-075 continuation.** [The nonabelian global base and retained relation jets](checkpoints/CP-075-nonabelian-base-relation-jets-and-marked-digit.md) keep actual wild inertia and pre-dlog Kummer choices, with a controlled independent base degree and a full original local cohomology comparison. These two constructions have not been identified by the sought nonzero arithmetic KS map. On the fixed arithmetic fiber the first canonical marked digit is zero; the exact scalar remains open.
+
 ## 1. From integers to cyclotomic geometry
 
 The integer $12=2^2\cdot3$ has deformation
