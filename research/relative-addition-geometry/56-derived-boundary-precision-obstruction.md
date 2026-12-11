@@ -1,5 +1,7 @@
 # RA161 — Non-torsion derived obstruction to compatible finite boundary compensation
 
+**Subsequent CP-E20 update.** Main CB91 strengthens the integral kernel description; CB93 now determines the original stable free rank to be exactly two, superseding the rank-three alternative in this historical note. The residual quotient remains unresolved on the single eta-kernel direction (CB93/95). CB89 strengthens the necessary support lower bound. See [RA167](59-marked-cohomological-cost-and-positive-moments.md). The exact finite calculations of CB93 were not newly rerun here.
+
 **Track:** F0.5c-E, E-021. This is a fixed-fiber result and a stress test of a proposed boundary-derived globalization. Use the actual CP-066/CB76/80 and A35 A205/A208 inputs, not an extrapolation from finite digits to the integral two-zero detector. Pins: main e820404a10d9e1662a34999868559e3fcbc56354; A35 1e4201a24bb6cb6e924acbf01b8ce6b48ce9aabb. See A205 in checkpoints/F0-5c-A35-explicit-119-hyperplane.md and A208 in checkpoints/F0-5c-A35-finite-compensation-conductor.md. The new assertion is an exact derived inverse-limit obstruction and its pairing with the original dual, including the quotient by both marked conditions.
 
 Let E be the actual Legendre curve E_{96/215}, T=Sym^4 T_2 E(1), L=T^*(1), S={2,3,5,7,17,43,∞}, and G_S=G_{Q,S}. At each precision use the **ordinary unrestricted** global degree-one group
