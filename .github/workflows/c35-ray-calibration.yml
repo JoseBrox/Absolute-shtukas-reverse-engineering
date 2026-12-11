@@ -1,0 +1,19 @@
+name: C35 bounded ray-class calibration
+on:
+  push:
+    branches:
+      - research/F0-5c-C-additive-period-geometry
+    paths:
+      - 'computations/CP-C35/ray_driver.gp'
+      - '.github/workflows/c35-ray-calibration.yml'
+permissions:
+  contents: read
+jobs:
+  ray:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pari-gp
+      - name: Certified degree-16 field and exponent-8 ray quotient
+        run: timeout 360 gp -fq -s 512M computations/CP-C35/ray_driver.gp
