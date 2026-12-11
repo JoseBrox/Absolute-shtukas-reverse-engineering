@@ -1,0 +1,14 @@
+depth-divisible control -3125 16 -3109 minimal (1, 785, 0, 3125, 0) p,depth 5 10 c4,c6 9715881 -30282007221
+m,Z mod p,thick residue,reduced residue [(0, 0, 0, 0), (1, 3, 4, 0), (2, 1, 3, 0), (3, 4, 2, 0), (4, 2, 1, 0)]
+admissible lifts m=5j: delta_p(Z) mod5 [0, 3, 1, 4, 2]
+Legendre GM, pole substitution and actual Levi identities verified; SymPy 1.14.0
+Tate invariants and Ramanujan connection identities exact mod q^64
+exact primitive pole gcd/intersection checks 826129
+pole 1 512 513 u 57 g 456 r -1/63 intersection 576 pole height numerator 64
+pole 243 1805 2048 u 528 g 4560 r -81/128 intersection 196992 pole height numerator 209
+pole 625 2048 2673 u 825 g 6600 r -175/81 intersection 518400 pole height numerator 256
+pole 1 3887 3888 u 300 g 3588 r -1/324 intersection 4212 pole height numerator 325
+pole 23 2025 2048 u 368 g 5520 r -7/128 intersection 17280 pole height numerator 135
+pole 11 3125 3136 u 616 g 3080 r -9/616 intersection 35000 pole height numerator 625
+pole 1 80 81 u 21 g 60 r -1/27 intersection 108 pole height numerator 28
+pole 1024 1377 2401 u 616 g 2856 r 640/343 intersection 1185408 pole height numerator 640

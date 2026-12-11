@@ -9,3 +9,7 @@ New active foundational investigation, F0.7a-H / F0.5c-H, launched at CP-079. Br
 ## CP-H02
 
 [AHE6–7](03-stable-frey-cosets-and-galois-dispersion.md) gives explicit stable Frey lattices and the low-dyadic full-size obstruction; [AHE8–9](04-reduced-residue-moduli-atiyah-and-family-obstruction.md) gives the reduced-residue moduli Atiyah torsor, metric and algebraic-family no-go; [AHE10–11](05-invariant-branch-exclusions-and-near-splittings.md) gives invariant equality-branch exclusions, restricted positivity and certified near-splittings. See [CP-H02](../../checkpoints/CP-H02-stable-cosets-and-residue-atiyah.md). Milestone 2 remains highest and open; no independent uniform lower bound on the critical family.
+
+## CP-H03
+
+[AHE12–13](06-arithmetic-atiyah-blowups-and-pole-intersections.md) constructs the actual arithmetic Atiyah model via explicit cusp blowups, exact residue/normal-degree identity and primitive pole intersections. [AHE14–15](07-frey-shadow-grid-and-certified-density.md) proves full-size grid separation, density-one positivity and exhaustive certified signs through H=4096. [AHE16–18](08-actual-fw-residue-and-tate-curvature-tests.md) gives the actual pointed FW depth obstruction, extends AKS37's pure Tate bridge with explicit carrying and real control, and proves the Levi obstruction to direct Green-function positivity. See [CP-H03](../../checkpoints/CP-H03-arithmetic-atiyah-model-and-frey-grid.md). Milestone 2 remains highest and open: rare critical interior grid and independent arithmetic normal-degree estimate unresolved.
