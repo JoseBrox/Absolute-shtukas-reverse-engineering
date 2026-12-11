@@ -16,6 +16,8 @@ An independent research programme in arithmetic geometry. We work backwards from
 
 **CP-076 continuation:** [Actual relative Kummer KS and finite compact-support comparison](checkpoints/CP-076-relative-kummer-ks-compact-support.md) gives a nonzero variation of the genuine three-channel Kummer relation (unit at the five odd active matching places, squared-period order five at 2). A finite algebraic boundary witness extends the signed determinant correction to moving units, whereas the full fraction-field correction is not perfect. The retained-jet determinant and compact-support evaluation lattice are computed; independent infinity/same-object degree comparison remains open. Full integral odd/real necessary character constraints still do not determine the second parity. The first canonical marked digit is zero.
 
+**CP-077 continuation:** [CP-077](checkpoints/CP-077-original-moment-ks-root-fixed-duality.md) gives the relative derivative of the original higher theta-moment extensions on their actual Tate families and an exact ordinary two-root lifting obstruction. The primitive full joint comparison has sharp exponent eight on the fixed relative H^1 complex, with only two binary global localization quotients still to determine. The real dual Deligne point-complex norm is defined from the actual polarized coefficient and has an exact comparison with CB98, but the independent degree lower bound and full supported comparison remain open. The prescribed mod-four class lifts to modulus 64; its liftability to 128 is equivalent to the second parity being even on A39's inputs. First digit zero; subsequent digits and exact scalar open.
+
 ## Contents
 
 - [Why this problem?](#why-this-problem)

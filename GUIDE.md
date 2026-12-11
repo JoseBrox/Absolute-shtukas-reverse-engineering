@@ -16,6 +16,8 @@
 
 **CP-076 continuation.** [Actual relative Kummer variation, finite moving boundary and compact-support detector](checkpoints/CP-076-relative-kummer-ks-compact-support.md) supplies a genuine nonzero relative differential on the actual Kummer family. A finite algebraic boundary witness, rather than the unrestricted fraction field, has a cancelling signed cyclic correction determinant. Compact-support evaluation is an exact dual-lattice readout with a controlled comparison identity, not an independent real degree estimate. The higher supported KS and exact scalar remain open.
 
+**CP-077 continuation.** [CP-077](checkpoints/CP-077-original-moment-ks-root-fixed-duality.md) gives the relative derivative of the original higher theta-moment extensions on their actual Tate families and an exact ordinary two-root lifting obstruction. The primitive full joint comparison has sharp exponent eight on the fixed relative H^1 complex, with only two binary global localization quotients still to determine. The real dual Deligne point-complex norm is defined from the actual polarized coefficient and has an exact comparison with CB98, but the independent degree lower bound and full supported comparison remain open. The prescribed mod-four class lifts to modulus 64; its liftability to 128 is equivalent to the second parity being even on A39's inputs. First digit zero; subsequent digits and exact scalar open.
+
 ## 1. From integers to cyclotomic geometry
 
 The integer $12=2^2\cdot3$ has deformation
