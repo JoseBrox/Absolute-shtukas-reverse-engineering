@@ -9,3 +9,7 @@ The following new sources are recorded here for H's independent branch scope; ma
 - AHE20 uses the standard arithmetic Cartier divisor pairing and blowup projection formula; explicit exceptional self-intersections, constant-metric terms and true metric comparison are proved in the note. AHE22 gives the rational isogeny formulas by direct group-law/cohomology calculations and exact symbolic verification, rather than assuming transport of the minimizing coefficient.
 
 Earlier dependencies and references remain in AHE0–18. Main CP-081 restricted review and AKS38 are acknowledged in CP-H04 and the new notes.
+
+## CP-H05
+
+- Baker–Stewart, §2 printed p.154 in the original PDF above, rechecked page image for AHE24's inhomogeneous bound with growing coefficient heights. AHE25 and AHE27 derive the actual Landen/degree-two maps directly. AHE28's second-column Gauss–Manin formula, secondary conductor and Chern comparison are directly derived; AHE29 ordinary relative derivative uses AKS28/31/38–40 at their actual pinned scopes. No new conjectural transcendence or general prismatic result imported.

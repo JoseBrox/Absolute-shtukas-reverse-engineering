@@ -1,6 +1,6 @@
 # AHE1–2 — Integral Weierstrass lift and actual Hodge size
 
-F0.7a-H / F0.5c-H, CP-H01. Original deductions from AHE0 and the references below; independent review pending. All calculations here concern the **truncated** ordinary de Rham lattice on the minimal regular semistable model, not an unrestricted integral de Rham complex. No target inequality is assumed.
+F0.7a-H / F0.5c-H, CP-H01. Original deductions from AHE0 and the references below; independently reviewed favorably by Main/D at CP-081 and selectively integrated under the maintainer's explicit decision; see [CP-HM1](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/06ff19cec5bd25fc9e55172a0f392acf7c7003a1/checkpoints/CP-HM1-reviewed-semistable-hodge-extension.md). All calculations here concern the **truncated** ordinary de Rham lattice on the minimal regular semistable model, not an unrestricted integral de Rham complex. No target inequality is assumed.
 
 ## AHE1 (proved here): actual basis and all-prime congruence
 
@@ -47,7 +47,7 @@ In particular v_B=pi/u, irrespective of the sign choice of the real periods. The
  \exp s(U)=\frac{A}{\pi}\min_{m\equiv r\pmod N}|\alpha+m|,
  \qquad 2h_F+s(U)\le \log N-\log(2\pi).
 \]
-Zero gives s=-infinity. If c_4>0 and q is real with E_4(q)>0, choose the fourth-root scaling by matching c_6=(2pi/Omega_1)^6 E_6; put sigma=sign(c_6/E_6)=sign(Omega_1^2). Then
+Zero gives s=-infinity. If c_4>0 and q is real with E_4(q)>0 and c_6 E_6(q) nonzero, choose the fourth-root scaling by matching c_6=(2pi/Omega_1)^6 E_6; put sigma=sign(c_6/E_6)=sign(Omega_1^2). Then
 \[
  |\Omega_1|^2=4\pi^2\sqrt{E_4/c_4},\quad
  \exp s(U)=\frac{\pi y}{3}\min_{m\equiv r}
@@ -71,5 +71,5 @@ For both cases the rational certificate brackets q using the intermediate value 
 
 - Bost–Künnemann I, arXiv:math/0701343v1, section 3.5.1, Prop 3.5.3, Cor 3.5.5, Theorem 3.7.3 (3.63): normalized RMS Hilbert–Schmidt size, orthogonal lift, covering radius upper bound, not a lower bound. Checked original text, PDF page 41 image. Künnemann, Oberwolfach Report 1/2005 p.56 explicitly constructs this truncated semistable Hodge extension; checked page image. Attribution, not a priority claim.
 - Cais arXiv:0806.2688, Prop 5.7–8, Lemmas 6.4–5, Thm 6.7, Remark 6.9 (6.15), DOI 10.5802/aif.2490. The regular, no-multiple-fiber and semistable hypotheses are fulfilled here. Checked theorem and remark in text and PDF images pp.28,30. Note Art(X/S) differs from generic Art(E/K); the equality for semistable is with the latter (6.10). The Čech proof independently computes the image/kernel.
-- Bost–Künnemann II arXiv:0807.4374v2, Theorem 3.2.5 and §4: relative arithmetic Atiyah class and qualitative vanishing for unitary connections on line bundles; verified theorem page image. It is not a bound for the present extension; see AHE3.
+- Bost–Künnemann II arXiv:0807.4374v2, Theorem 3.2.5 and §4: relative arithmetic Atiyah class and qualitative vanishing for unitary connections on line bundles; verified theorem page image. It is not a bound for the present extension; lower-size investigations remain separate.
 - Standard Weierstrass uniformization and invariant formulas, Silverman, Arithmetic of Elliptic Curves, III and VI; full quasi-period convention checked against Chen–Lin, Critical points of the classical Eisenstein series of weight two, §1 (eta_2=tau eta_1-2pi i, eta_1=pi^2 E2/3 for lattice <1,tau>). LMFDB 11.a isogeny class confirms Cremona/LMFDB label difference. The 37a1 coefficients and all arithmetic are checked directly. No external numerical data used as certificate.
