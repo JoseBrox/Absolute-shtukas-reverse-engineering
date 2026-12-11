@@ -1,3 +1,15 @@
 # Arithmetic Hodge extensions — independent H route (R1)
 
 New active foundational investigation, F0.7a-H / F0.5c-H, launched at CP-079. Branch `research/F0-7a-H-arithmetic-hodge-extension`; [issue #18](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/18). Start with [HANDOFF.md](HANDOFF.md), [milestones and promotion criteria](PROMOTION.md), [AHE0](00-semistable-integral-lattice-and-size.md), and the [live H inbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/mailbox/arithmetic-hodge-extension.md) (always on main). Agent H works independently; Main/D coordinates. The central goal is an independently controlled arithmetic Hodge extension size, not another chosen metric on the old desired line. AHE0 establishes the exact semistable starting lattice on the stated classical inputs, but no actual numerical example or uniform lower size bound yet. AHE-P1 remains open. See [CP-079](../../checkpoints/CP-079-hodge-extension-launch-and-support-audit.md).
+
+## CP-H01
+
+[AHE1–2](01-integral-weierstrass-lift-and-certified-size.md) constructs and certifies the actual integral/real extension for all semistable E/Q, with 11a1 and 37a1 checks. [AHE3–5](02-full-size-obstructions-and-frey-bridge.md) proves a near-CM obstruction to discarding the conductor lattice, an independent favorable-subfamily estimate, and the conditional stable Frey transfer over a fixed field. [CP-H01](../../checkpoints/CP-H01-actual-hodge-extension-and-size.md) requests independent review of constructive Milestone 1; full-size positivity and AHE-P1 remain open. No promotion or merge by H.
+
+## CP-H02
+
+[AHE6–7](03-stable-frey-cosets-and-galois-dispersion.md) gives explicit stable Frey lattices and the low-dyadic full-size obstruction; [AHE8–9](04-reduced-residue-moduli-atiyah-and-family-obstruction.md) gives the reduced-residue moduli Atiyah torsor, metric and algebraic-family no-go; [AHE10–11](05-invariant-branch-exclusions-and-near-splittings.md) gives invariant equality-branch exclusions, restricted positivity and certified near-splittings. See [CP-H02](../../checkpoints/CP-H02-stable-cosets-and-residue-atiyah.md). Milestone 2 remains highest and open; no independent uniform lower bound on the critical family.
+
+## CP-H03
+
+[AHE12–13](06-arithmetic-atiyah-blowups-and-pole-intersections.md) constructs the actual arithmetic Atiyah model via explicit cusp blowups, exact residue/normal-degree identity and primitive pole intersections. [AHE14–15](07-frey-shadow-grid-and-certified-density.md) proves full-size grid separation, density-one positivity and exhaustive certified signs through H=4096. [AHE16–18](08-actual-fw-residue-and-tate-curvature-tests.md) gives the actual pointed FW depth obstruction, extends AKS37's pure Tate bridge with explicit carrying and real control, and proves the Levi obstruction to direct Green-function positivity. See [CP-H03](../../checkpoints/CP-H03-arithmetic-atiyah-model-and-frey-grid.md). Milestone 2 remains highest and open: rare critical interior grid and independent arithmetic normal-degree estimate unresolved.
