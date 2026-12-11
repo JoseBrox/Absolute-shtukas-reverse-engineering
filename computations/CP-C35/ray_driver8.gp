@@ -1,0 +1,23 @@
+\\ C35/AP178: degree-eight actual A230 restriction field. No assumed GRH certification.
+default(parisizemax, 2000000000);
+P8=polresultant(y^2-1290,(x-y)^4-119*215^3,y);
+if(poldegree(P8)!=8 || !polisirreducible(P8),error("field polynomial"));
+print("VERSION=",version());
+P=polredabs(P8);
+print("P8=",P);
+print("DISCR8=",nfdisc(P));
+print("DISC_FACT=",factor(abs(nfdisc(P))));
+bnf=bnfinit(P,1);
+print("CLASS8=",bnf.cyc);
+print("SIGNATURE=",bnf.sign);
+if(!bnfcertify(bnf),error("certification failed"));
+print("CERTIFIED=1");
+modulus=[32*3*5*7*17*43,vector(bnf.r1,i,1)];
+bnr=bnrinit(bnf,modulus,1,8);
+print("RAY8=",bnr.cyc);
+print("RAY8_ORDER=",bnr.no);
+for(i=1,6,p=[2,3,5,7,17,43][i];pp=idealprimedec(bnf,p);print("PRIME ",p," EF ",vector(#pp,j,[pp[j].e,pp[j].f])));
+writebin("c35_bnf8",bnf);
+writebin("c35_bnr8",bnr);
+write("c35_result.txt","P8=",P,"\nDISCR8=",bnf.disc,"\nCLASS8=",bnf.cyc,"\nCERTIFIED=1\nRAY8=",bnr.cyc,"\nRAY8_ORDER=",bnr.no);
+quit;
