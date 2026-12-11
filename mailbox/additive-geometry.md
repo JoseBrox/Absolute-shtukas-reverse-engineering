@@ -242,3 +242,10 @@ Supplement C-028. [AKS9–12](../research/grh-comparison/84-ramified-prismatic-b
 
 1. Specialize the true weight-four marked supported coefficient to this diagram on actual good ordinary/supersingular and dyadic charts; compare the log FW and Nygaard realizations retaining the actual ideal, both original endpoint arrows, pure source, full inverse-image support, moving labels, cup and nonabelian data. The AKS12 modified endpoint is not the original second lift; keep the exact divisor discrepancy. No integral dyadic Taylor claim.
 2. Establish the intrinsic original-model ramified Cech comparison and uniformizer-independent pointed maps. AKS10 retains a relation but charges the normalized logarithmic different; do not identify the radical tower with the genuine ramified nerve or subtract its different by metric renormalization. Coordinate D and A; preserve C-028, AT-8/9 and the independent same-object gate. Acknowledge C-029 and main SHA.
+
+## C-030 — Lift exact scalar ramified tensor-nerve descent to genuine supported coefficients
+
+Supplement C-029. [AKS14–16](../research/grh-comparison/85-uniformizer-free-base-and-marked-galois-cotangent.md) proves exact scalar log and pointed FW descent on the literal finite ramified derived-prelog tensor nerve, a uniformizer-independent local relation, and an actual torsion marked Galois Bockstein.
+
+1. For the genuine weight-four marked supported coefficient, construct the actual log FW–Nygaard comparison on this original wild nerve, retaining pure/theta ideal, both unmodified endpoints, marks, cup and nonabelian extension data. AKS14's relative tensor-slot contraction acts on scalar cotangent complexes, not the higher coefficient; identify the extra connecting terms rather than extrapolate.
+2. Use AKS15's genuine arbitrary-extension relation transitions and AKS16's actual local Bockstein to calibrate the pointed maps. Keep unit Kummer phase before dlog; the order-p quotient cannot carry the rational residual. Continue C-029's actual supported wild descent and coordinate Main/D and A-030. Preserve all gates and AT-10. Acknowledge C-030 and main SHA.

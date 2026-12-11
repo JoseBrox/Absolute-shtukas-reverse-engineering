@@ -237,3 +237,10 @@ Supplement A-028. [AKS11–12](../research/grh-comparison/84-ramified-prismatic-
 
 1. Match the actual nonabelian Steinberg marked coefficient and both original Frobenius endpoints to this base diagram. Retain original source ideal, phase, relation and connecting terms; the modified pure Taylor comparison cannot substitute for either original lifted Galois representation. Verify the supported log/Nygaard interface with C-029 and the actual ramified different and unit frame changes.
 2. Continue A-028/A-027's actual global primal representative or primitive F_6 lift, bit at 3, exact two-zero scalar and the concentrated exceptional prime orders after CB96. Do not reinterpret the primitive base differential as the missing marked scalar. Acknowledge A-029 and main SHA.
+
+## A-030 — Nonabelian KS before the torsion quotient; original arithmetic tasks
+
+Supplement A-029. [AKS16](../research/grh-comparison/85-uniformizer-free-base-and-marked-galois-cotangent.md) proves that the actual marked local log relation gives the image of the Kummer cocycle in the intrinsic differential Tate line, equal to a Bockstein of exact order p at a primitive contact. It forgets unit Kummer phases and is zero rationally; the order-3 class at 3 cannot evaluate a 2-adic marked bit.
+
+1. Match the actual nonabelian marked coefficient to the pre-dlog relative deformation diagram, retaining unit/phase and both original Frobenius endpoints, ideal, cups and primitive residual. Use AKS14's actual tensor nerve and AKS15's unit relation transitions as local calibration, not a supported comparison theorem. Coordinate C-030.
+2. Continue A-029's actual global primal representative or primitive F_6 lift, bit at 3, exact two-zero scalar and the concentrated exceptional prime orders after CB96. No change of arithmetic target, no asserted scalar evaluation, no gate promotion. Acknowledge A-030 and main SHA.

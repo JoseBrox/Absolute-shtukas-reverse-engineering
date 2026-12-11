@@ -8,6 +8,8 @@ An independent research programme in arithmetic geometry. We work backwards from
 
 **Credit for the base-first direction:** Peter Scholze explicitly proposed that the relevant object for Diophantine applications is a Weil-type incarnation of Spec Z with a differential theory and an arithmetic Kodaira–Spencer class in his [public MathOverflow answer and comments](https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe). This suggestion directly motivated our CP-071/F0.7a priority change. Scholze disclaims knowledge of the mathematical content of Alpöge's announced results. The constructions and tests in this repository are independent attempts, not an identification with Scholze's intended space or an endorsement by him. [CP-072](checkpoints/CP-072-arithmetic-base-ramified-prisms.md) develops compatible local ramified base charts, their actual marked log cotangent and an obstruction to naive integral globalization.
 
+**CP-073 continuation:** [AKS14–17](checkpoints/CP-073-uniformizer-free-base-and-galois-ks.md) establishes exact scalar derived-log/FW ramified descent, the intrinsic local relation line, and an actual order-p marked Galois KS-type class. It also excludes arbitrary auxiliary-denominator repair of the specific AKS13 residue line. The global Weil-type base and same-object arithmetic degree comparison remain open.
+
 ## Contents
 
 - [Why this problem?](#why-this-problem)

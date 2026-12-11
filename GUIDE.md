@@ -8,6 +8,8 @@
 
 **CP-072 continuation.** [The ramified local base tests](research/grh-comparison/84-ramified-prismatic-base-and-marked-log-comparison.md) construct genuine relative prism transitions and a primitive local coupled differential, but expose a growing logarithmic different and a linear real cost for the naive integral CRT realization. The missing global arithmetic geometry is not replaced by a scalar degree line.
 
+**CP-073 continuation.** [Uniformizer-free local base and Galois marked relation](research/grh-comparison/85-uniformizer-free-base-and-marked-galois-cotangent.md) gives exact scalar derived-log/FW ramified descent, the canonical local relation and a nonzero order-p cohomological mark. This mark is torsion and forgets unit phases. Even arbitrary auxiliary denominators cannot make the earlier residue-only degree line comparison uniformly affordable. The actual higher supported comparison and global arithmetic base remain open.
+
 ## 1. From integers to cyclotomic geometry
 
 The integer $12=2^2\cdot3$ has deformation

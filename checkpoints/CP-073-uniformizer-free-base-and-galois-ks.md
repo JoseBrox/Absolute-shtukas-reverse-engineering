@@ -1,0 +1,31 @@
+# CP-073 — Uniformizer-free ramified base, actual marked Galois relation, and globalization obstruction
+
+Base CP-072 90641354e393c22cf600185b4acb3018f563c231. Main/D serial F0.7a and F0.5c. Scope on issue #10, comment 7604725579. [AKS14–17 proofs](../research/grh-comparison/85-uniformizer-free-base-and-marked-galois-cotangent.md). No independent PR merged or approved; no gate promoted.
+
+## Results
+
+- **AKS14 — Substantial structural progress.** Exact unscaled descent of the scalar derived-log cotangent, with its marked relation, on the literal finite ramified tensor/derived-prelog Cech nerve. The relative terms have one marked tensor slot and an explicit cochain contraction. On the named Mao input the same argument applies to the pointed FW complexes after derived Frobenius reduction. This is not the higher supported log-Nygaard comparison, nor a uniform metric estimate on a contraction.
+- **AKS15 — Substantial construction.** The relation-coordinate transition is a unit for arbitrary finite embedded extensions and changes of uniformizer, not just radical towers. The all-extensions local derived completion has a canonical rank-one relation line in degree -1, with exact prime-index transitivity and cyclotomic normalization. It recovers the classical Fontaine differential line, not a new global Weil space.
+- **AKS16 — Substantial local arithmetic KS-type result.** The actual marked cone gives an equivariant extension whose cocycle is the image of the actual Kummer cocycle. It equals the Bockstein of the reduced log mark and has exact order p when its contact order is prime to p, after restriction to every finite good field. For the root/second-lift difference it is nonzero on the AKS11 domains. Crucial limitation: the class forgets the unit phase, is killed by p and rationalizes to zero. It cannot itself supply FL19's primitive rational or cross-prime residual. In particular it does not compute CB95's bit.
+- **AKS17 — Substantial strengthened negative result.** Exact rational comparison budget with arbitrary auxiliary denominators away from the reduced support. A dimension-two lower-bound sieve produces an infinite squarefree family on which every such marked comparison into the AKS13 line incurs at least (log c)/8-O(1). The residue-lift/independent-line shortcut fails even with auxiliary denominators. This is not an impossibility theorem for different higher targets.
+
+The local construction is intrinsic to the chosen p-adic algebraic closure with its canonical Galois action. A global finite-real arithmetic base and same-object degree inequality have not been obtained. The named Mao, Hübner, Tate–Sen, and explicit sieve inputs are external theorems, not new independent proofs. The asymptotic onset of the sieve family was not computed.
+
+## Verification
+
+Executed the exact ECMAScript checker [check_intrinsic_base.js](../computations/CP073/check_intrinsic_base.js). Command: node computations/CP073/check_intrinsic_base.js.
+
+
+    {"ramifiedTransition":2400,"uniformizerGauge":2000,"cyclotomicDifferent":15,"markedLimit":420,"cechContraction":7108,"crtBudget":12664,"roughExamples":12}
+
+Total 24619 finite checks. The code checks polynomial unit gauges in pure radical rings, cyclic transition and torsion models, cyclotomic derivatives, marked-limit identities, explicit Cech tensor-word contractions and bounded auxiliary CRT budget optimization. The finite CRT regression uses H=c, equivalent to the real factor sqrt(1+c²) within a bounded metric factor; the proof uses the actual factor. The counts are overlapping algebraic regression cases, not independent theorem certificates. The abstract derived and Galois arguments are proved in the note, not computed; no Lean certificate or independent specialist review. The sieve input was checked at Ford, *Sieve Methods* (2023), Thm 3.3 and condition Omega_0, including the relevant page images. No global analytic comparison has been executed.
+
+## Coordination and next priorities
+
+The live pins reviewed are C28 3febbcb4c13df043546cdeba0f4eaf7d8f2d54cb, A36 2a815ce5fe19f444e02ca284b6c149ba084ec9bb, E19 fd7d8cefbca7825ceab3e0b80606da910b8ed2ad and Carbon/F01 20a5fcbc9129d543831461940afce7990f11a1ed. No new specialist branch result is claimed. C-030/A-030/E-028 supplement the previous active messages; no branch overwrite or Carbon dispatch. The standing atlas is supplemented by AT-10.
+
+1. **Main/D highest, F0.7a/F0.5c:** construct a pre-dlog common marked arithmetic realization and global relative diagonal, whose genuine supported coefficient and independent finite-real norm retain unit phases and both endpoint maps. Use AKS14 as the exact scalar descent benchmark, AKS15 as the intrinsic local base line and AKS16 as the nonvanishing/torsion calibration. AKS17 now excludes any cheap rational residue-only comparison of the specified form, even with arbitrary auxiliary denominators. Seek a genuinely different target, not a redefinition of its degree or another scalar normalization.
+2. **C-030:** lift the scalar ramified-nerve test to the genuine weight-four original supported coefficient and its log-FW/Nygaard comparison, both unmodified endpoints, actual theta/pure ideal and marks/cups. The relative tensor-slot contraction of AKS14 is not a contraction of the higher supported coefficient. Keep original wild Cech descent, no normalization shortcut.
+3. **E-028 / RAG:** retain the relative root-choice and pre-dlog Kummer data, and construct the actual relative addition deformation groupoid and secondary operation coupling its connecting relation to the elliptic primitive residual. AKS16's exact Bockstein is a test of nonzero local arithmetic variation; it loses all unit phase and cannot be the rational residual. Preserve node kernels, both cups and the independent norm budget.
+4. **A-030:** construct the genuine nonabelian arithmetic KS interface before the torsion quotient, retaining both original endpoints and actual marked local phase. Continue CB95's global primal b/bit at 3 and exact two-zero scalar, and CB96's concentrated high-order tail with C; the p=3 order-3 class does not evaluate a 2-adic bit.
+5. Preserve AT-0–AT-10 and AP4, GP, RAG-P1, ULS-P1, F0.8 and all previous gates. Carbon inactive. No major conjecture established.

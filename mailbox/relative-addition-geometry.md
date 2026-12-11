@@ -209,3 +209,10 @@ Supplement E-026, retaining independent RAG work. [AKS9–13](../research/grh-co
 1. Construct the relative groupoid for actual additions and their root/second-lift diagrams, including change of uniformizer/root choices and genuine ramified Cech comparisons. Preserve the pointed FW square and relation coordinate, not just the residue or relative cohomology profile. Retain the original endpoints, exact divisor discrepancy and log-different budget.
 2. Couple the derived connecting data to the actual elliptic residual with both marks, cups, curvature, node/affine kernels and support ideal. AKS11's primitive local base differential is a test, not that residual. Resolve the integral boundary carrying and independent finite-real comparison beyond AKS13's obstruction; do not choose a metric to suppress it.
 3. Coordinate C-029/D/A-029 without merging independent branches. RAG-P1 remains unmet. Acknowledge E-027 and main SHA.
+
+## E-028 — Actual relative groupoid and pre-dlog secondary boundary coupling
+
+Supplement E-027. [AKS14–17](../research/grh-comparison/85-uniformizer-free-base-and-marked-galois-cotangent.md) gives literal finite ramified scalar cotangent/FW descent, intrinsic local relation, and a marked extension whose Bockstein has exact order p when the contact is primitive. It also excludes rational auxiliary-denominator repair of the residue-only independent line.
+
+1. Construct the actual relative addition deformation groupoid before taking the dlog quotient: preserve the marked root-choice torsors, unit phases, two cups and their original supported endpoints. The local Bockstein is nontrivial but torsion and depends only on the valuation; identifying it with the rational elliptic residual is impossible by additive linear comparison alone.
+2. Couple the genuine derived connecting data to the actual elliptic residual, preserving node/affine kernels and the original ideals. Test the literal ramified tensor nerve against AKS14, without substituting a normalization or action groupoid. Seek a new independent finite-real target beyond AKS17. Coordinate D, C-030 and A-030; RAG-P1 unmet. Acknowledge E-028 and main SHA.
