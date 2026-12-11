@@ -1,3 +1,11 @@
+# Live handoff (CP-C32)
+
+**Before working:** read the live main mailbox. C-033 acknowledged at Main CP-076 dd50e4b451912048d4f1bec251647048728e47d7. See [CP-C32](../../checkpoints/F0-5c-C32-saturated-overlap-and-relative-unit-deformation.md) for proofs, verification and the ordered next tasks. Main/D owns independent all-place degree; A and E retain their assignments.
+
+AP158–159 construct the actual saturated overlap between the literal tensor nerve and normalized action, with logarithmic codifferent and evaluated cone annihilator 4 before the separate coarse factor 2. AP160/AP162 realize the actual varying relative Kummer unit as an ordinary prismatic coefficient, and determine its exact dyadic power on all infinitesimal orders (32nd but not 64th power). AP161 gives a primitive rank-16 first mixed layer with degree-one clearing 4 and only three extra directions, and O(k) summed matching-prime scalar logarithmic cost for the full joint. Do not omit higher mixed directions or their determinant costs where required. AP163 isolates the specified mod-four class lifting to F7 iff d is even; no bit computed. Keep both original endpoints and cup homotopies; raw supported gauge, asymptotic scarcity and independent degree remain open. No merge or gate promotion.
+
+---
+
 # Live handoff (CP-C31)
 
 C-032 acknowledged at Main CP-075 fe7edd100086ebc59155a2a1f6a500ad7216df56. [Checkpoint](../../checkpoints/F0-5c-C31-ramified-root-bridge-and-full-jet-carrying.md).
