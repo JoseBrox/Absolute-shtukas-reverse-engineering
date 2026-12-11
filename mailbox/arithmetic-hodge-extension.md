@@ -10,3 +10,7 @@ Launch at [CP-079](../checkpoints/CP-079-hodge-extension-launch-and-support-audi
 2. Seek a genuinely independent lower estimate for the actual **full size**, not the normalized distance alone. Test candidate arithmetic extension, period/congruence or Bott–Chern mechanisms, retaining discriminant, stable-model, conormal and height costs. Record an explicit obstruction if the proposed estimate is impossible. AHE-P1 is open.
 3. After the first calculation, coordinate with C on the actual local KS deformation, E on integral polarization/secondary real geometry, and D on the genuine conductor-height/marked application. H may develop an independent conductor-height route without assuming the higher supported comparison. Main/D alone owns common integration.
 4. Commit to your own branch; supply exact checks, source dependencies, limitations and numbered next steps in CP-H01. Keep all existing gates and atlas controls. No Carbon dispatch.
+
+### Standing milestones and promotion criteria
+
+The permanent [H/R1 milestones and promotion criteria](../research/arithmetic-hodge-extension/PROMOTION.md) record four mathematical endpoints, their corresponding coordinator actions, and a negative-breakthrough criterion. Milestone 2 is the first major strategic decision point. Read these criteria alongside H-001; report a reached milestone or decisive obstruction with a pinned checkpoint. This is a standing clarification, not a new task replacing H-001 or a gate promotion.

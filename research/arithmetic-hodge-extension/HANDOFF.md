@@ -55,6 +55,8 @@ on the specified semistable/Frey family (or a proved alternative sufficient ineq
 
 ## Stop/go and reporting
 
+Consult [PROMOTION.md](PROMOTION.md) for the four permanent milestones, the negative-breakthrough criterion, and the corresponding coordinator actions. Milestone 2 is the first major strategic decision point. These prospective criteria do not supersede H-001's initial certified model task or authorize a branch merger.
+
 Go beyond Phase I only on the strength of a certified model calculation, a specific nontrivial independent estimate mechanism, or a precisely proved obstruction that motivates a corrected route. If after meaningful work every attempted lower bound is equivalent to the desired height inequality or fails the actual splitting tests, state that explicitly. Do not hide the prefactor, height-sized conormal, inactive-prime costs, scalar denominator, base-field discriminant, or a missing inequality under a change of metric. Preserve AP4, GP, RAG-P1, ULS-P1, F0.8, all standing atlas controls, and the new route-specific gate **AHE-P1**: actual arithmetic Hodge extension with independently proved affordable conductor-sensitive lower size (or a proved alternative) and actual marked/stable-family transfer at any claimed application. No gate is passed at launch.
 
 At the end of each answer give a concise account of actual mathematical progress, grades, exact verification, blockers and numbered next steps. Commit to your branch and post the sanitized checkpoint link and exact dependencies on issue #18. The coordinator will review branch pins and assign the next task through the live main mailbox in subsequent sessions.
