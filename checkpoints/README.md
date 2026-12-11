@@ -76,6 +76,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-070](CP-070-equivariant-wild-orientation-and-marked-test.md) | Equivariant wild orientation, derived contact and single-place marked test | FL23–25, CB95–96; calibration atlas adopted; actual scalar and intrinsic comparison open |
 | [CP-076](CP-076-relative-kummer-ks-compact-support.md) | Relative Kummer KS, finite boundary and compact-support evaluation | AKS28–30, CB98–99; exact relative derivatives, finite moving-unit correction and integral necessary constraints; independent degree and scalar open |
 | [CP-077](CP-077-original-moment-ks-root-fixed-duality.md) | Original moment KS, sharp root-fixed duality and real metric | AKS31–32, CB100–101; C31/C32/A39/E22 scoped audit, exact finite checks, full supported and degree gates open |
+| [CP-078](CP-078-weighted-row-graded-determinant-and-route-audit.md) | Weighted-row relative correction, graded Tate determinants, exact smaller joint obstruction and route audit | AKS33–35, CB102–103; exact finite checks; integral supported transfer, independent marked degree, scalar and prime tail open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
