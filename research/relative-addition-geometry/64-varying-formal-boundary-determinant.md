@@ -1,0 +1,75 @@
+# RA175 — A finite perfect varying-unit boundary, and its exact marked-line charge
+
+**Scope:** F0.5c-E, E-030. Pins in CP-E22. This advances RA170 on the actual arithmetic series family of RA84, using the full AP42a finite theta-product decomposition and RA157–158. It does not assert perfection of all analytic or arithmetic-series cohomology, or a new specialization of the entire series ring to a number field.
+
+## 1. The full analytic function-field correction is not perfect
+
+In RA165/170 with a varying relative unit u=1+p^E Z, one boundary field was F=Frac(Q_p⟨Z⟩)((t)). Even the constant finite coefficient C=Z/p^m, m>0, has infinitely generated H^1(F,C). Thus a direct application of the finite-field Euler length argument of RA170 to this F is invalid.
+
+Here is a proof, also explaining the role of the analytic parameter. At odd p extend the constant field to K'=Q_p(ζ_p), put π=ζ_p−1 and A'=K'⟨Z⟩. The units 1+π Z^j, j≥1, give infinitely many independent classes in A'^×/(A'^×)^p detected by the first nonconstant coefficient layer modulo π². Indeed normalize a unit by its value at zero. The Gauss norm and the fact that the units of the residue polynomial ring are constants imply that the normalized unit is 1+π f, with f integral and f(0)=0. Its pth power is 1 modulo π² (p has π-order p−1). The coefficient-layer map is an additive F_p[Z]-valued homomorphism, and the indicated units have images Z^j. The Tate algebra is normal; a pth root of one of these units in its fraction field, and its inverse, would be integral and hence in A'. This gives the same independence in field Kummer cohomology. The Galois group Γ=Gal(K'/Q_p), of order p−1, acts on the coefficient layer by the cyclotomic character: gπ≡χ(g)π mod π². Apply the χ-isotypic idempotent over F_p to the indicated Kummer classes. Their independent first-layer images remain unchanged. After removing the cyclotomic twist, these are independent invariant classes for the constant Z/p coefficient. Finite-degree prime-to-p descent gives infinitely many classes already over Frac(Q_p⟨Z⟩). At 2 use directly 1+2Z^j modulo 4 and μ_2=Z/2. Restriction to the Laurent field is injective on the constant-field cohomology by the split Laurent valuation. Finally the inclusion Z/p→Z/p^m is injective on H^1 for constant coefficients, since the maps on H^0 in its coefficient sequence are surjective.
+
+The same argument before passing to the fraction field proves infinite H^1 of the analytic coefficient ring with this constant finite coefficient. This is a genuine obstruction to an **absolute** finite perfect correction on that entire varying analytic field. It does not exclude relative perfectness or a smaller, algebraically defined boundary.
+
+## 2. Use the actual arithmetic series antecedent
+
+Use the original RA84 ring R_form=Z[u,u^(-1)][[t]][1/t] tensor Q. All actual finite theta moments, common-bottom Kummer coefficients, node labels and original two marks on this ring are the ones constructed in RA84 by base change of the algebraic modular division schemes. In particular we do not define finite moments by asserting a p-adic power series in this ring has bounded denominators. The maps to the depth-restricted analytic families are the genuine convergent substitutions from RA84/165.
+
+At a coefficient prime p put K=Q_p, A=K[u,u^(-1)], and define the algebraic formal boundary
+\[
+ {\cal B}=A[[t]][1/t].
+\]
+There is the actual coefficientwise map R_form→Bcal. It is crucial to use the **ring** Bcal rather than its fraction field. The latter would introduce ramification at arbitrary new unit divisors. More relative unit variables can be kept by replacing A with a Laurent polynomial ring in those variables.
+
+**Full moment restriction.** The formula (157.1) holds over Bcal, with its monomial reference class and actual constant bottom, not just after evaluation in K(u)((t)). To see this, work first at the actual finite division level M. The AP42a root rows have monic equations w^M=±t^a u^{ma}, with nonnegative a, at node m. For the positive-order product terms the argument W has W^M=±t^l u^{ml} with l>0. In the corresponding finite free root algebra before inverting t it is topologically nilpotent. Since M is a unit of K, the factor 1−W has the unique Mth root congruent to one in the topologically nilpotent ideal, by Hensel or the binomial series. The series is in the root algebra itself (regroup powers using its monic equation). This is not a vanishing checked only on a splitting field. The other half of the Tate product is treated by AP42a's substitution t^(2n)/w; its positive order ensures the same assertion, and it lies in the same finite Laurent-root algebra. Infinite products of these factors are t-adically convergent with their specified roots. Thus every such positive-order Kummer unit term has trivial torsor on its actual finite row; applying the original coefficient maps and corestriction makes its class zero. The monomial terms and the zero-order cyclotomic term are exactly the AP42a terms from the algebraic Kummer parameter curve and constants, pulled back by T↦tu^m. This uses AP42a's actual monomial identification, not an injection of arbitrary cohomology from the tube into its fraction field.
+
+After fixed integral clearing and rationalization the boundary formula is consequently
+\[
+ \operatorname{bdy}(x^{(m)})=
+  (s/3)(R_m+\beta C_0)+(x_i-s/3)(R_m+\alpha C_0).
+\]
+Here C_0 denotes the unscaled AP42 constant, s=sum_j x_j, and R_m is the actual polynomial connecting class of RA158. The notation distinguishes this constant from the cyclic coefficient C used below. On the common-bottom synchronized coefficient the uncentered stencil still has boundary x_i(k!/2)δ_std(e_r^(k+1)); its top Kummer factor is x_i(k+1)!κ(u²)/2. This is nonzero for x_i≠0, by restriction to K(u)((t)) and the u-valuation. The full connecting term is retained.
+
+At the good-normalization odd primes p>k+2 used in RA170, the integral versions of these identities follow from the rational identities: H^0(Bcal,T/p)=0 by the positive Tate filtration and the cyclotomic action of the constant field (restrict to K(u)((t)), whose constants give the full cyclotomic image). Thus H^1(Bcal,T) is torsion-free. The same holds for the tagged common-bottom positive coefficients. At exceptional primes use only the rational identity with the fixed-weight torsion-clearing factors described in RA165/170. This proof is about ordinary characteristic-zero étale cochains on the actual moment family, not a supported prismatic purity theorem at p.
+
+## 3. Exact cochain splitting and perfect correction
+
+For a finite constant C=Z/p^m, with its usual Tate twists on K, there is a natural quasi-isomorphism (choose the displayed coordinate t)
+\[
+ R\Gamma({\cal B},C)\simeq
+ R\Gamma(A,C)\oplus R\Gamma(A,C(-1))[-1].
+ \tag{175.1}
+\]
+Here and below rings in the arguments of RΓ mean their ordinary étale spectra. The map in the first direction is the sum of pullback and cup with the actual Kummer class of t on the punctured tube. Proof: A[[t]] is a regular noetherian ring, and its quotient by (t) is the regular ring A. The pair is henselian, so Gabber's rigidity theorem gives RΓ(A[[t]],C)≃RΓ(A,C) with the actual inclusion of constants as inverse (Stacks Project Theorem 59.82.7, tag 09ZI). Absolute purity for the regular codimension-one immersion, with p invertible, gives the localization triangle with boundary RΓ(A,C(-1))[-1]. The residue of κ(t) is one; the residue projection formula shows that cup with it splits this triangle. Thus (175.1) is an actual cochain equivalence, not just an alternating sum of dimensions. These uses are precisely ordinary étale cohomology, the regular formal power series ring in characteristic zero and invertible finite coefficients. They do not invoke log-prismatic purity for the original singular vertical theta center.
+
+In turn use the same localization and homotopy invariance on the algebraic unit torus A. The result is
+\[
+ R\Gamma({\cal B},C)\simeq
+ R\Gamma(K,C)\ \oplus\
+ R\Gamma(K,C(-1))[-1]^{\oplus2}\ \oplus\
+ R\Gamma(K,C(-2))[-2].                              \tag{175.2}
+\]
+The two degree-one directions are the actual classes of t and u, and the degree-two direction their ordered cup (with the sign determined by cup order). The maps are specified by pullback and these cup operations; we do not assert a strict exterior algebra description of all products at two. With r algebraic relative units the multiplicities are the binomial coefficients for r+1 torus directions. This computation agrees with the actual comparison from the algebraic torus K[t^±1,u^±1] to Bcal: its Kummer classes and the constant cochains give exactly these summands.
+
+Every RΓ(K,C(-j)) has bounded finite cohomology and Euler length −[K:Q_p]m by local Euler characteristic. A bounded complex with finite Z_p-cohomology is perfect over the DVR Z_p. The alternating binomial sum in (175.2) is zero, giving
+\[
+ \chi_{\rm len}R\Gamma({\cal B},C)=0.
+\]
+Thus the full cyclic correction of RA170, with its shift [-1], is a **finite perfect complex of signed length zero on a genuinely varying unit family**. For K=Q_p and p>3 the lengths for the two-variable tube in degrees 0,1,2,3,4 are (m,2m,2m,m,0); the required local Tate invariants for the twists -1,-2 and their duals vanish. (Equivalently apply (175.2) and the local Euler characteristic.) The calculation at exceptional p uses the same signed Euler identity, not this special list.
+
+This signed statement survives specialization u=u_0∈K^×: the maps on the displayed summands send κ(u) to κ(u_0), and preserve κ(t) and actual products. In particular they recover RA170's frozen-unit Laurent-field correction. The actual analytic varying field receives a further map by substituting u=1+p^E Z; its correction contains the image of the finite model but need not itself be perfect, by part 1. We do not silently identify the two derived global section complexes. The finite comparison is built on R_form's map to the algebraic tube; its diagram pulls back to the local family by the genuine ring maps. There is no map from the formal t-Laurent field to the original classical Tate point by substituting t=t_0.
+
+## 4. Exact marked-line comparison, not free degree cancellation
+
+Freeze the original labels eta,v,xi_i and the signed values n_i as in RA170, and use the actual two-top mixed extension M over R_form. Take an active odd p of good normalization, p>k+2, and put n=v_p(n_i), m=n−1. Assume the actual cyclotomic boundary is nonzero. On Bcal form M_old and M_new with their actual tops and connecting maps as in RA170, the new v-top being (p/n_i)e_v; the pure coefficient is unchanged. The two boundary rows are rationally independent by restriction to K(u)((t)). Their integral class identities in part 2 give an actual extension map with finite constant quotient C of length m. Define the two restriction fibers on R_form with these respective boundaries. Their triangle is exactly (170.2), now with RΓ(Bcal,C)[-1]. This is the actual finite perfect comparison above. On the synchronized tagged diagram use the simultaneous boundary columns; the relative-unit connecting term is kept with its original coefficient as in RA158/170.
+
+There is an exact statement on the distinguished **rank-one** image. Use f-coordinate on Q=U/P from CB38, and write q for the class of xi_j/n_j with j!=i, n_j a unit. The rational marked line in H^1(R_form,M[1/p]) is nonzero, and has integral-image lattice Z_p q. For the upper inclusion, specialize t=p,u=1 on R_form to a classical Tate curve. The moment classes X,Z are primitive independent at depth one by CB39; eta has projected valuation one. The frozen marked relation has its X coefficient a unit and its Z coefficient divisible by p, because n_i is divisible by p and n_j is a unit. Therefore eta,v and the chosen surviving generator form a primitive rank-three sublattice there, using the zero-valuation quotient and the valuation row. AP70's exact sequence shows that q is primitive in the full mixed lattice at that shallow test. Thus an integral class in the family with rational image c q must have c in Z_p. The converse follows from the actual integral representative of q. Also H^1(R_form,M) has no torsion that can change this argument: the trivial top H^1 is torsion-free, every torsion class comes from H^1(T), and the saturation of the eta,v plane follows by this same shallow evaluation. H^1(T) is torsion-free by H^0(T/p)=0. We use only the chosen good-normalization range, not a blanket claim at exceptional primes.
+
+The rational H^0 of both boundary mixed extensions is zero, since the two connecting rows are independent. Hence the rational line lifts uniquely into each restriction fiber. Its **actual rational integral-image lattices in those fibers**, in the same f-coordinate, are
+\[
+ L_{\rm old}=p^n Z_p q,\qquad L_{\rm new}=pZ_p q.       \tag{175.3}
+\]
+Indeed the boundary of q is the image of a unit times the second row r_2 of (170.1). In the old extension its multiples vanish precisely when the coefficient is in n_i Z_p, by independence and the actual connecting-image lattice. In the new extension this condition is p Z_p. No torsion representative can cancel a boundary value, by the preceding torsion-free argument; exactness gives the converse lifts. On the synchronized diagram the same line computation applies to its common marked input (or to its root projection with the tagged boundary maps retained), not to arbitrary separate jet directions. If the constant is zero, the single-node eta row kills the boundary and this extra condition is absent.
+
+Equation (175.3) gives index p^(n−1) on the distinguished line, despite signed Euler length zero for the **whole finite correction**. The different degrees of the latter cannot be discarded in applying its determinant cancellation. In particular on an explicit deep family at a fixed good prime with nonzero cyclotomic boundary (e.g. p=11,k=4, using AP43's finite nonvanishing test), the degree-one index can have logarithm h−O(1). The finite perfect correction may be used in a whole determinant comparison when its containing complexes and their metrics are legitimately specified; we have not proved those are perfect on R_form, nor given an independent real norm. This is the precise limitation for the requested same-object lower bound. No equality with the independent base cotangent determinant follows.
+
+**References checked:** Gabber's rigidity theorem, Stacks tag [09ZI](https://stacks.math.columbia.edu/tag/09ZI); absolute purity for regular noetherian schemes with invertible finite coefficients, Fujiwara, *A proof of the absolute purity conjecture (after Gabber)*, ASPM 36 (2002), 153–183, theorem scope as in Riou's exposition of Gabber's purity theorem. The localization and Kummer residue used here are standard étale purity and the residue of a principal regular parameter. Use AP42a/RA84's actual moment identities, not an external theorem identifying the bad supported coefficient with the tube.
