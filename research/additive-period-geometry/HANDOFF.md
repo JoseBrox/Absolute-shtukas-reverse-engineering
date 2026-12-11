@@ -1,3 +1,9 @@
+# Live handoff (CP-C34)
+
+**Before working:** read the live main mailbox. C-036 acknowledged at Main 034aad07367f2936482a58effb79f72dffaf60cb. See [CP-C34](../../checkpoints/F0-5c-C34-five-gauge-scalar-embedding-and-growing-length.md) for the proofs, verification and ordered next steps. AP171–172 supply explicit actual p=5, M=5,25 finite gauge and all relative derived exterior defects; the raw supported product/transfer still needs the actual comparison through E25/RA187 and A232. AP173 gives a binary scalar embedding reduction with actual extension degree at most 4096; A231 independently reduces the base ray computation to degree16. Evaluate actual Artin/local invariant data, not another overgroup system. AP174 tests 265723 growing-envelope pairs, no second-layer positives, no asymptotic claim. AP175 proves o(kh) summed off-prime finite carrying lengths on polynomial weight bands, with exact transported Frobenius and original unit phases. Retain full quotient determinants, matching regulators and actual metric/source costs; H02's reduced-residue moduli jet is an independent interface, not a degree theorem. No central gate promotion.
+
+---
+
 # Live handoff (CP-C33)
 
 **Before working:** read the live main mailbox. C-034/C-035 acknowledged at CP-078 050aa5d9dfa7a2e21d02e59fc25c146299f22b7a; C-036 acknowledged at Main 034aad07367f2936482a58effb79f72dffaf60cb. See [CP-C33](../../checkpoints/F0-5c-C33-weighted-row-transfer-and-sublinear-inertia-carrying.md) for all proofs, checks and ordered next tasks. Main/D owns independent degree; H owns the independent Hodge-extension route. No shared assumption or merge.
