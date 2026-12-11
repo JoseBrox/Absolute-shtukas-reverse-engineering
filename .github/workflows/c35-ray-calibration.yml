@@ -1,28 +1,27 @@
-name: C35 bounded ray-class calibration
+name: C35 preliminary ray data
 on:
   push:
     branches:
       - research/F0-5c-C-additive-period-geometry
     paths:
-      - 'computations/CP-C35/ray_driver8.gp'
+      - 'computations/CP-C35/ray_driver8_provisional.gp'
       - '.github/workflows/c35-ray-calibration.yml'
 permissions:
   contents: read
 jobs:
   ray:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pari-gp
-      - name: Certified degree-eight field and exponent-8 ray quotient
-        run: timeout 360 gp -fq -s 512M computations/CP-C35/ray_driver8.gp
-      - name: Save reusable certified arithmetic data
-        uses: actions/upload-artifact@v4
+      - name: Provisional degree-eight ray quotient (not certified)
+        run: timeout 60 gp -fq -s 256M computations/CP-C35/ray_driver8_provisional.gp
+      - uses: actions/upload-artifact@v4
         with:
-          name: c35-degree8-certified-ray
+          name: c35-degree8-provisional-ray
           path: |
             c35_bnf8
             c35_bnr8
