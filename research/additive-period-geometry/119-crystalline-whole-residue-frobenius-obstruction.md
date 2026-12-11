@@ -1,0 +1,49 @@
+# AP185 — A closed crystalline Frobenius obstruction to a normalized whole-residue section
+
+C37 / C-038; Main CP081 4143d1b471c0f00defeb73490ae6334aae79337b, C36 b3095e3ae84294149809f33b8adf2184a955aa66. Credit AP181, AKS38, RA191/192 and A240. This is an exact obstruction on the actual ordinary closed crystalline residue test, even to a nonmultiplicative normalized reverse map respecting Frobenius. It does NOT identify the desired ambient supported weighted transfer with a section on the whole residue.
+
+## Actual derived test
+
+Use AP181's first blowup chart with the actual base B, r^M=p, M=p^n, b=r^v, v=dl>0, unit a, and the two-root ambient algebra A=B[V^{±1},W^{±1}]/(W^M-(1-bV)), p-completed. Put f=V^M-a, T=A/(b^M f), S=A/(f). AKS38 gives a B-linear monomial section of T->S but not a multiplicative split. Specialize at the actual closed point r=z=0, p=5, l=1 and positive sign, with the original residue roots on the splitting chart if used. AP171 gives abar=3 at all three endpoints. Write k=Fp (p=5 here). Form the *derived* specializations T_d=T tensor_B^L k and S_d=S tensor_B^L k=S_0; S is B-free by the two monic equations. The truncation of T_d is
+    T_0=k[V^{±1},W^{±1}]/(W^M-1),
+    S_0=k[V^{±1},W^{±1}]/(V^M-abar,W^M-1).
+The actual map T_d->S_0 factors through T_0 because S_0 is discrete. The ordinary quotient square is
+    T_0 -> S_0
+     |       |
+     v       v
+    P=k[V^{±1}] -> R=P/(V^M-abar),
+with both vertical maps W->1. No positive comparison has been simplified by throwing away the higher Tor of T_d; the canonical truncation is used only to test a proposed reverse.
+
+## Proposition
+
+For an animated k-algebra Q let C_N(Q) be the derived relative prismatic cohomology at the crystalline prism (Z_p,(p)), derived reduced modulo p^N, before Nygaard completion. Write Phi for its ordinary native Frobenius. For 1<=N<=n there is **no** Z/p^N-linear map of complexes with Phi
+    s:C_N(S_0)->C_N(T_d)
+whose composite with the actual restriction is multiplication by a nonzero scalar in Z/p^N. The same holds for T_0 in place of T_d. Homotopy commutativity suffices for the contradiction. In particular at the original precision N=n not even a nonzero scalar multiple of a normalized whole-residue section exists on this test.
+
+At this crystalline prism the base Frobenius is the identity. The prismatic Phi is the functorial map from the absolute Frobenius of Q: this holds for smooth objects by the Frobenius-equivariant crystalline comparison and extends by Construction 7.6, the left Kan extension of that functor in the Frobenius category. For S_0 the n-fold absolute Frobenius factors through k, sending V to abar and W to 1. Thus Phi^n on C_N(S_0) factors through C_N(k)=Z/p^N.
+
+For the smooth P the same comparison identifies C_N(P) with the de Rham complex of (Z/p^N)[V^{±1}], and Phi with the substitution V->V^p (on the lifted differential complex). Its H^0 is the kernel of the ordinary derivative, with no boundaries into degree zero. On it Phi^n preserves the distinct Laurent monomial exponents by multiplying them by p^n; the preimage of the constants under Phi^n is therefore precisely the constants, even over Z/p^N.
+
+Suppose first s takes values in C_N(T_0). Compose with the actual restriction to C_N(P) and take H^0, obtaining g. Since g commutes with Phi, g(1) is Phi-fixed and hence constant. For every x in H^0(C_N(S_0)), Phi^n g(x)=g(Phi^n x) is constant by linearity and the factorization above. Hence g(x) itself is constant. By the commutative square, the further restriction to C_N(R) of the composite of s with T_0->S_0 takes the entire H^0 to constants.
+
+There is a specific class violating any nonzero scalar normalization. The smooth monomial V^M is closed modulo p^N, since N<=n, and gives a class in H^0(C_N(P)). Pull it back along P->S_0 (V->V), then S_0->R. Its last image has exact additive order p^N modulo constants, as follows.
+
+Choose an integral lift A0 of abar (3 in the application) and put t=V^M-A0 in Z_p[V^{±1}]. The p-completed classical PD envelope D of (p,t), with the canonical divided powers on p, is
+    D=(Z_p<t>_PD[V]/(V^M-A0-t))^wedge_p.
+Here Z_p<t>_PD denotes the free divided-power polynomial algebra. The description follows by its universal property and monic finite free base change. V is automatically invertible in the completion: t is nilpotent modulo every p^N since t^j=j! gamma_j(t) and A0 is a unit. Thus D/p^N is free over Z/p^N on gamma_j(t) V^i, j>=0, 0<=i<M, with finite sums modulo p^N. The PD de Rham complex D -> D dV has d gamma_j(t)=gamma_(j-1)(t) M V^(M-1) dV. The two modules are p-torsionfree. The ordinary affine crystalline/de Rham comparison for the smooth ambient presentation computes classical crystalline cohomology by this complex, with ordinary reduction computing its finite derived reduction. In particular the pullback of V^M in the finite classical crystalline complex is the closed element A0+t in degree zero. Its multiple by any nonzero c mod p^N is not constant because its independent gamma_1 coefficient is c, and there are no boundaries into degree zero.
+
+For this implication about C_N(R), the natural comparison from derived prismatic to classical crystalline cohomology suffices. Extend the smooth Frobenius-equivariant comparison by left Kan extension, taking the target for animated rings to be classical cohomology of pi_0, p-completed. This gives a natural map, not an asserted general equivalence on singular rings. The smooth monomial pullback maps to the just-computed classical pullback by naturality. (For this lci R one can also prove equivalence by reducing modulo p, using derived de Rham and Bhatt's Theorem 3.27, then p-completeness and the explicitly flat PD presentation.) Thus the exact nonconstant order in the classical test implies the claimed order in C_N(R). The required composite of s on the specified class, if normalized by c, would have image c(A0+t) in this comparison. This contradicts the constant-image property.
+
+For T_d compose s with the functorial truncation map C_N(T_d)->C_N(T_0). The actual restriction to S_0 factors through it and all these maps commute with Phi. The same contradiction applies without identifying the higher Tor or assuming it vanishes. QED.
+
+In particular this rules out every nonzero scalar normalization on the actual M=5,N=1 and M=25,N=2 ordinary crystalline closed tests. The nonconstant witness at M=25 survives multiplication by 5. There is also a rank form modulo p: for the lci R, the zeroth conjugate grade R injects into H^0(C_1(R)) by the derived Cartier filtration (all higher exterior grades shifted by their degree are in cohomological nonnegative degrees). The M independent monomials 1,V,...,V^(M-1) therein are the images of smooth V^(pj) by inverse Cartier/naturality. Any Phi-compatible reverse as above has composite image in the constants on this factor, so the normalized identity fails on at least M-1 directions. This is not a rank count on the entire prismatic complex.
+
+## Precise scope and constructive consequence
+
+At weight and Nygaard level zero of the ordinary scalar residue, the canonical endpoint map from the Frobenius pullback is the ordinary comparison (identity in the crystalline linearization), and the divided-Frobenius map at weight zero is Phi. Thus any proposed lifting of the *whole* AKS38 residue section which has these actual endpoint identifications on the derived closed test and the stipulated normalized composite must pass the above test, and cannot. We have not proved that a map defined only on a particular supported weighted pushforward must provide such a whole-residue section. In particular the ordinary residue calculation is not an identification of all original absolute logarithmic supported complexes with these rings, nor an excision theorem after arbitrary nonflat proper base change.
+
+A map carrying just constants is possible: take the reduced-point evaluation S_0->k followed by the unit on T_d. It commutes with Phi and preserves the unit, but is not a section on nonconstant directions. Thus the obstruction does not refute AP177's ambient ordinary transfer or exclude a supported comparison normalized only on its actual marked classes/trace. It specifically precludes upgrading a coherent base-linear normalized reverse of the entire residue merely by choosing multiplication homotopies. Keep the actual source ideals, two native endpoints, AP176 mixed syntomic cup, AP181 thick exceptional log defect, AKS38 product correction, A240 thick unit and RA191 higher Tor. The remaining positive task is to construct the actual marked-class/trace-specific lift in the simultaneous mapping fiber, rather than a normalized section of the whole strict residue. RA192's entire saturated row system remains an input, not a result to redo.
+
+## References and verification
+
+Bhatt–Scholze, *Prisms and prismatic cohomology*, https://www.math.uni-bonn.de/people/scholze/prisms.pdf, Theorem 5.2 (p.45), Construction 7.6 (pp.56–57): smooth Frobenius-compatible crystalline comparison and its derived left Kan extension. Relevant text and page images inspected. Bhatt–de Jong, *Crystalline cohomology and de Rham cohomology*, https://www.math.columbia.edu/~dejong/papers/crystalline-comparison.pdf, Theorem 2.12 and Remarks 2.18–19, Corollary 3.10 (pp.4,9), the PD de Rham model and its flat finite reduction; relevant text and page images inspected. Bhatt, *p-adic derived de Rham cohomology*, https://math.uchicago.edu/~drinfeld/p-adic_periods/Bhatt-p-adic_derived_de_Rham.pdf, Proposition 3.5 (p.7, page image inspected), Theorem 3.27 (p.12, text inspected). The elementary monic PD presentation, exact finite nonconstant order and Frobenius argument above are the proof. No numerical prismatic-stack computation, higher support excision, formal verification or gate promotion claimed.
