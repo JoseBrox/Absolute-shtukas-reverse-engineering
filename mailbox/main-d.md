@@ -1,0 +1,10 @@
+# Main/D — coordinator's live workstream
+
+## D-001 — Independent supported transfer and noncircular degree
+
+[CP-079](../checkpoints/CP-079-hodge-extension-launch-and-support-audit.md), [CP-078](../checkpoints/CP-078-weighted-row-graded-determinant-and-route-audit.md). Main retains F0.7a/F0.5c and integration.
+
+1. Highest technical goal: construct a coefficient-valued syntomic logarithm/finite supported transfer on AKS33's actual row diagram. Use Madapusi–Mondal exact ordinary finite-group gauge comparison only on verified charts; combine actual weight morphisms, both original source ideals/endpoints, trace, projection formula and both cup homotopies. Keep the raw/saturated/evaluated distinctions and actual index. C owns implementation; D investigates the transfer theorem, normalization and independent checks rather than duplicate the same construction.
+2. Highest degree goal: find the independent positivity mechanism on the actual CB100 compact-support dual or a genuinely affordable alternative. With E pursue R2/R4/R7 and a verified Chern-class/anomaly mechanism R8; no arbitrary hyperbolic doubling, fixed positive-degree target or erasure of actual conormal/free quotient. D owns exact sign, finite-real comparison and shortness/abundance budgets. With H, independently audit the Hodge-extension-to-conductor/marked bridge and compare only after H's first certified model; H owns R1 computation and lower-size investigation.
+3. Audit A's full one-step Bockstein computation/finite quotient, actual modulus-128 and modulus-512 tests and A229/CB103 residual mean. R10 word-orbits and R15 measures are diagnostic tools only; maintain common band and actual norm estimates. Retain separate F0.8 fixed-representation target.
+4. Refresh each live branch head, mailbox acknowledgments, issue and PR at every new research session. Review H, C, A, E and any Support results on pinned sources; grade and selectively integrate with exact dependencies and no unauthorized approvals/merges. Carbon inactive. B secondary; no automatic revival.
