@@ -1,0 +1,1 @@
+Hmax 1048576 eligible 20888283851 necessary 55902 interior triples 891 interior lifts 1186 visited radical candidates 38170963

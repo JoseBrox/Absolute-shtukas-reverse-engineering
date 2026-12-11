@@ -1,0 +1,4 @@
+descent but positive pole 8019 147968 155987 33/169 dL*dR 4488 pole 243 845 1088 high-dyadic exterior only
+descent but positive pole 243 1805 2048 33/128 dL*dR 285 pole 81 128 209 high-dyadic exterior only
+descent but positive pole 64000 68921 132921 40/81 dL*dR 1640 pole 81 1600 1681 high-dyadic exterior only
+Q<=dL*dR descent stratum 177 positive poles 114 low-dyadic poles 61 negative poles 2
