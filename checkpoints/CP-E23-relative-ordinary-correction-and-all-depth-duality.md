@@ -1,0 +1,39 @@
+# CP-E23 — Relative ordinary correction, finite boundary cups and all-depth duality
+
+Specialist checkpoint F0.5c-E / RAG. Base E22 `5e4669d5b3ba542d68cff4d47dda715f05c57f39`. Main CP-076 `dd50e4b451912048d4f1bec251647048728e47d7`, C31 `ea61d4f0d5cf293e73318995c2cbab332a771931`, A39 `38837cbedbed69f510e20a604a88840901dfed0c`. E-031, C-033/A-033 and AT-13 acknowledged. Scope recorded on issue #11 comment 7608199827. No Main modification, merge or promotion.
+
+## Results
+
+1. **RA178 — actual relative ordinary prismatic correction and adjacent jets.** On the genuine three-endpoint Tate variation the unit ratios give classical p-divisible-group extensions on the infinitesimal quasisyntomic charts. Their Baer differences are the actual changes of the log Kummer extensions. The frozen AT-1 relation has a genuine integral infinitesimal root class with exact order at each finite level, and the ordinary filtered prismatic realization of that correction exists. On its de Rham connection model the form-shifted relation-ideal filtration is multiplicative and retains AKS28's nonzero adjacent differential. A fixed connection-stable rational truncated relation quotient would kill the common bottom. The derived radical-overlap support test gives equal signed-opposite lengths but nonzero positive terms at a genuine pulled-back Cartier equation. Neither the full original raw FW–Nygaard identification nor its integral higher cup homotopies have been established. In particular the ordinary relative correction is not a new equivalence between the original and good-model theta gauges. Both distinct actual endpoint diagrams and the nonabelian potentially good dyadic obstruction remain.
+
+2. **RA179 — full finite lisse boundary factorization.** For the RA175 varying formal tube, the actual map from the formal tube to the finite-type algebraic torus is an equivalence on finite étale covers and gives cochain equivalences for every finite p-primary local system. It therefore factors the finite lisse restrictions of the specified secondary, marked, node and cup diagrams, including their given derived homotopies, not just individual cohomology classes. The complete finite correction is perfect with zero signed Euler length even with nonconstant finite lisse coefficients. The exact positive marked-line charge p^(n-1) of RA175 remains. The proof is characteristic zero and uses the tube ring, not its fraction field; it neither proves perfection of that fraction field nor factors arbitrary singular integral theta support. Any missing integral higher cup homotopy is still missing.
+
+3. **RA180 — all-depth matching-prime exact integral duality.** For the actual full rank-35 joint symmetric coefficient at weight four, the degree-one dual restriction onto the primitive rank-13 common-bottom coefficient is surjective at every matching p>=5, has exact cokernel Z/3 or (Z/3)^2 at matching p=3 according to the given residue rule, and has the explicit dyadic elementary-divisor table depending only on the half-depth modulo four and principal-unit exponent modulo four. Its matching dyadic cokernel is always killed by 4, on the actual Tate domain. The precision and residue reduction arguments prove completeness across depths, not a sampled assertion. The independent fixed-fiber work of C31/AP155 and A39/A224 is credited. A genuine off-coefficient counterexample has an invariant-cokernel class of exact order 2^(v_2(p-1)-1), unbounded across primitive triples. Thus AT-1's factor 8 is not universal; this is not a counterexample to an epsilon-height bound. We deliberately retain the full joint coefficient and its rank-22 extra directions instead of computing the smaller exceptional RA171 compression ideals.
+
+4. **RA181 — exact signed free-quotient determinant off the coefficient prime.** Compute the complete integral cochain determinant, not just the finite saturation or a torsion-free approximation. In the rational unramified trivialization specified there the full-joint comparison cone has determinant lattice ell^{D_(p,ell)} Z_ell, where at weight four
+   D_(p,ell)=3 v_ell(p^3-1)+4 v_ell(p^2-1)+5 v_ell(p-1).
+   Actual inertia torsion and the integral unramified-image index enter the proof. Summed over off-coefficient primes on the active Tate charts this gives 22 log R_* + O(log(2+h)). This supplies exact accounting for a previously uncomputed part of the free quotient; the matching coefficient regulator and independent infinity metric are not obtained. It is not a lower bound on the distinguished line.
+
+5. **Global degree-one status.** CB97's first bit is zero. C31/AP156's next-bit test needs actual F9 lifts, and its necessary-character system leaves d free. A39/A223 specifies the new actual boundary pairing for d. The attempted evaluation through the further lift of the strict order-sixteen 714 primal cochain is blocked by its obstruction even to the unrestricted T/128 lift. No value for d, next b digit, or actual global cocycle with both exact zeros is newly certified. Do not equate any finite local duality result with the global two-zero condition.
+
+## Proof files and executable verification
+
+- [RA178](../research/relative-addition-geometry/67-relative-unit-prismatic-correction-and-adjacent-jets.md)
+- [RA179](../research/relative-addition-geometry/68-full-finite-boundary-cup-descent.md)
+- [RA180](../research/relative-addition-geometry/69-all-depth-matching-duality-and-tame-obstruction.md)
+- [RA181](../research/relative-addition-geometry/70-off-coefficient-free-quotient-determinant.md)
+
+Run from repository root:
+
+    node research/relative-addition-geometry/check_e23_matching_duality.js
+
+The actual exact function was executed in the connector's isolated ECMAScript runtime, and its source with runner is stored as blob c9b7c6a1ed3d79ec57894da01889c75f2c631eb7. It verifies 576 dyadic inputs (272 distinct full matrix cases), 27 ternary translation spaces and 24 actual ternary inputs, totaling 65,778 generator rows. Kernel substitution, generated orders and quotient elementary exponents are checked. Precision sufficiency and all-depth residue completeness are proved in RA180. The other results are mathematical proofs with the explicitly named theorem inputs, not certified raw FW–Nygaard calculations, a reconstruction of global Galois cohomology or Lean certificates. Ordinary filtered prismatic Dieudonné references and the tame/henselian/proper-homotopy references were checked; RA174's saturated log-Dieudonné source scope is used as pinned, not independently reverified here. Independent specialist mathematical review remains pending.
+
+## Next priorities
+
+1. Highest: carry RA178's genuine ordinary relative correction through the actual original supported theta and source-ideal diagrams, preserving both unmodified Frobenius endpoints, the adjacent-jet differential and the nonabelian wild inertia correction. Identify the integral higher cups before taking the characteristic-zero boundary.
+2. Use RA179's full finite lisse boundary equivalence to compare the actual constructed integral cup homotopies, retaining RA175's positive marked-line charge and RA181's full free-quotient determinant. Do not infer the original integral supported comparison from generic restriction alone.
+3. For off-coefficient primes obtain economical quantitative carrying, or a smaller marked restriction avoiding the obstruction of RA180. For the global arithmetic test evaluate the actual A223 boundary pairing directly, or produce genuine F9 lifts/new global constraints. The exceptional compressed adjustment ideals, exact b and d remain open.
+4. Construct the independent compact-support infinity metric and the affordable same-object lower-bound comparison including the matching-place regulator and all positive compensation costs.
+
+**RAG-P1 remains unmet.** No Main edits or specialist merge. No claim of AP4 or a central gate.
