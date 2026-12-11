@@ -1,0 +1,303 @@
+{
+  "matrixChecks": 2048,
+  "localChecks": 32,
+  "out": [
+    {
+      "p": 5,
+      "v": -1,
+      "k": -4,
+      "values": [
+        {
+          "frame": 0,
+          "ori": 1,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 0,
+          "ori": 3,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 0,
+          "ori": 5,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 0,
+          "ori": 7,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 1,
+          "ori": 1,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 1,
+          "ori": 3,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 1,
+          "ori": 5,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 1,
+          "ori": 7,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        }
+      ],
+      "set": [
+        0
+      ]
+    },
+    {
+      "p": 7,
+      "v": 1,
+      "k": 1,
+      "values": [
+        {
+          "frame": 0,
+          "ori": 1,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 0,
+          "ori": 3,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 0,
+          "ori": 5,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 0,
+          "ori": 7,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 1,
+          "ori": 1,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 1,
+          "ori": 3,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 1,
+          "ori": 5,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 1,
+          "ori": 7,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        }
+      ],
+      "set": [
+        64
+      ]
+    },
+    {
+      "p": 17,
+      "v": 1,
+      "k": 0,
+      "values": [
+        {
+          "frame": 0,
+          "ori": 1,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 0,
+          "ori": 3,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 0,
+          "ori": 5,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 0,
+          "ori": 7,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 1,
+          "ori": 1,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 1,
+          "ori": 3,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 1,
+          "ori": 5,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        },
+        {
+          "frame": 1,
+          "ori": 7,
+          "off": 0,
+          "h": 1,
+          "contraction": 0,
+          "q": 64
+        }
+      ],
+      "set": [
+        64
+      ]
+    },
+    {
+      "p": 43,
+      "v": -1,
+      "k": -60,
+      "values": [
+        {
+          "frame": 0,
+          "ori": 1,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 0,
+          "ori": 3,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 0,
+          "ori": 5,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 0,
+          "ori": 7,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 1,
+          "ori": 1,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 1,
+          "ori": 3,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 1,
+          "ori": 5,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        },
+        {
+          "frame": 1,
+          "ori": 7,
+          "off": 1,
+          "h": 1,
+          "contraction": 64,
+          "q": 0
+        }
+      ],
+      "set": [
+        0
+      ]
+    }
+  ],
+  "sum": 0
+}

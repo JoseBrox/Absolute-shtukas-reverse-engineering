@@ -79,6 +79,7 @@ These are sanitized, substantive intermediate results or exact open proof obliga
 | [CP-078](CP-078-weighted-row-graded-determinant-and-route-audit.md) | Weighted-row relative correction, graded Tate determinants, exact smaller joint obstruction and route audit | AKS33–35, CB102–103; exact finite checks; integral supported transfer, independent marked degree, scalar and prime tail open |
 | [CP-079](CP-079-hodge-extension-launch-and-support-audit.md) | Support rescreen audit, Hodge-extension launch and agent coordination | AHE0 classical deduction, H-001 and revised mailboxes; actual certified example and lower size/degree still open |
 | [CP-080](CP-080-breakthrough-interface-audit.md) | Breakthrough interface audit; ordinary conductor descent, explicit scalar primitives, Hodge KS and dense tail | AKS36–37, CB104–106; independent H01 replay, live specialist audits and revised tasks; central gates open |
+| [CP-081](CP-081-prescribed-boundary-zero-and-total-cartier-correction.md) | Prescribed boundary zero, total-Cartier multiplication correction and Hodge review | CB107/A43 scoped independent arithmetic replay, AKS38, H Milestone 1 review; exact scalar, integral supported comparison and uniform degree open |
 
 The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) now preserves the selected branch checkpoints and scripts on main, without promoting their review status.
 
