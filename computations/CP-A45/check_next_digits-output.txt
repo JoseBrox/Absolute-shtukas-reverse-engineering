@@ -1,0 +1,19 @@
+vertices 32768 ranks [1, 1, 1, 1, 1] contradictions [0, 0, 0, 0, 0]
+generator high-bit masks [0, 0, 8, 8, 8]
+p 3 patterns 32 affine 32
+p 5 patterns 32 affine 32
+p 7 patterns 32 affine 32
+p 17 patterns 64 affine 64
+p 43 patterns 32 affine 32
+p 0 patterns 4 affine 4
+global rank 26 free 9
+actual necessary shadow count 512
+b/2 character functional 0x9d5c01b forced global bit 0
+dyadic frame 1 reference classes [1, 1, 2, 2, 2] reference b bit 0
+dyadic frame 3 reference classes [1, 1, 2, 2, 2] reference b bit 0
+next digits necessary possibilities Counter({(0, 0): 512, (0, 1): 512}) examples {(0, 0): [1290, 25585, -357, -30, 1290], (0, 1): [1290, 10, -238, -30, 1190]}
+full reference F3 cochain edges 163840
+odd pair count 512 ambiguities 0
+affine I5 coset base 1538 squareclasses (2, 15)
+d next bit functional mask 3, constant 0 on base (2,15)
+reference F3 generator values [((1, 0, 2, 1), [0, 0, 0, 0, 0]), ((31, 0, 0, 1), [0, 0, 0, 0, 0]), ((5, 0, 0, 1), [0, 0, 4, 0, 0]), ((1, 0, 0, 5), [0, 4, 0, 4, 0]), ((1, 2, 0, 1), [0, 0, 0, 1, 4])]
