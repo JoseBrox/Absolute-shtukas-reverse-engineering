@@ -26,6 +26,9 @@
 
 **CP-081 continuation.** [CP-081](checkpoints/CP-081-prescribed-boundary-zero-and-total-cartier-correction.md) incorporates A43's exact prescribed boundary vanishing, independently reproducing both long fine-pairing sums on the pinned arithmetic inputs: the prescribed mod-four class has an integral lift and d is even. The first b bit is zero; actual F9 stable-basis evaluations and the exact two-zero scalar remain open. AKS38 constructs an ordinary base-linear total-Cartier residue lift and computes its exact first square-zero multiplication obstruction, not the higher supported transfer. C35/AP176–177, C36/AP181 and E26/RA191–194 locate the remaining actual total-log support/cup comparison. AHE1–2 receive a favorable restricted Milestone 1 theorem review, with selective integration recommended subject to maintainer decision; no full PR approval/merge. H03's actual arithmetic Atiyah model and density-one bounds leave the critical uniform exceptional grid unresolved. A241 supplies a fixed-tolerance common envelope, not the weighted prime-tail theorem. Independent arithmetic positivity remains open.
 
+**H Milestone 1 — integrated.** [CP-HM1](checkpoints/CP-HM1-reviewed-semistable-hodge-extension.md) selectively integrates the independently reviewed [AHE1–2](research/arithmetic-hodge-extension/01-integral-weierstrass-lift-and-certified-size.md) and its two exact certificates, after the maintainer's explicit decision. H is a permanent constructive research direction. The theorem concerns the actual truncated ordinary Hodge extension on semistable elliptic curves over Q, with node congruence and independent metric. Milestone 2 (uniform independent full-size lower estimate) and AHE-P1 remain open; the evolving PR #19 is not approved or merged. No other specialist result or central gate is promoted.
+
+
 ## 1. From integers to cyclotomic geometry
 
 The integer $12=2^2\cdot3$ has deformation

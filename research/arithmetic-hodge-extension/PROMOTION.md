@@ -1,6 +1,6 @@
 # H / R1 — End goals and promotion criteria (AHE-P1)
 
-**Status:** prospective milestones and coordinator decision criteria, not achieved theorems. Established at the launch of the independent arithmetic Hodge-extension route, F0.7a-H / F0.5c-H, following CP-079. See [AHE0](00-semistable-integral-lattice-and-size.md), [HANDOFF](HANDOFF.md), the [live H inbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/mailbox/arithmetic-hodge-extension.md) and [issue #18](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/18).
+**Status:** Milestone 1 achieved on the semistable Q domain and selectively integrated in [CP-HM1](../../checkpoints/CP-HM1-reviewed-semistable-hodge-extension.md); Milestones 2–4 and AHE-P1 remain open. The criteria below remain binding. Established at the launch of the independent arithmetic Hodge-extension route, F0.7a-H / F0.5c-H, following CP-079. See [AHE0](00-semistable-integral-lattice-and-size.md), [HANDOFF](HANDOFF.md), the [live H inbox](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/mailbox/arithmetic-hodge-extension.md) and [issue #18](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/18).
 
 The ultimate objective of H is to establish a genuinely independent arithmetic positivity mechanism through arithmetic Hodge extensions. The route must not depend on the unresolved cornerstone inequality or on the success of the other research lines.
 
@@ -78,3 +78,5 @@ Notify Main through the live mailbox protocol and issue #18 when a milestone is 
 Continue independently until a genuinely substantive mathematical endpoint is reached. Preserve all earlier acceptance criteria and calibration controls. AHE-P1 remains open: the route-specific goal is the actual arithmetic Hodge extension with independently proved affordable conductor-sensitive lower size (or a proved sufficient alternative) and the genuine stable-family/marked transfer required for each claimed application.
 
 Milestones 1–4 are open at the time of this document's adoption; AHE0 is the recorded preliminary input. No proof gate or review status has been promoted by adding these criteria.
+
+**Integration record:** Main/D independently reviewed AHE1–2 at CP-081; the maintainer authorized selective integration. See [AHE1–2](01-integral-weierstrass-lift-and-certified-size.md) and [CP-HM1](../../checkpoints/CP-HM1-reviewed-semistable-hodge-extension.md). The original adoption status above is historical. No full PR approval or merge, no positivity gate promotion.
