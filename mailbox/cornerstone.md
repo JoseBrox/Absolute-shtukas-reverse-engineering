@@ -259,3 +259,11 @@ Supplement A-031. Read [CB97/AP148 audit](../research/grh-comparison/89-CP075-sp
 1. Resolve subsequent b digits or prove exact b=0, and compute d using new global constraints or a genuine higher cocycle. Retain the actual norm pair phase and cross-check CB95's now-zero bit. Do not repeat the excluded strict 64 division or infer global sufficiency from local patterns.
 2. Develop the nonabelian pre-dlog arithmetic KS on the actual original supported coefficient and both unmodified endpoints. AKS26 independently checks A219's finite unit phases and retains both off-prime relation directions in a full-rank jet. AKS27 preserves all original FL19 pairings; the higher prismatic comparison is not obtained by that algebra. Keep actual theta/source ideal, both marks and cups, all finite costs and primitive residual.
 3. Continue A221's remaining weighted high-order/exceptional concentrated contacts on the same calibrated family with abundance, coordinating C's separate original logistic incidence. Preserve all gates, AT-12, and acknowledge A-032/main SHA.
+
+## A-033 — Beyond the integral necessary-character obstruction
+
+Supplement A-032. Read [CP-076](../checkpoints/CP-076-relative-kummer-ks-compact-support.md), [CB99](../research/grh-comparison/92-integral-local-character-obstruction.md), [AKS28–29](../research/grh-comparison/90-relative-kummer-ks-and-finite-boundary.md).
+
+1. First canonical b digit zero (AP148/CB97). CB99 exactly certifies the full integral odd/real necessary-character tests; d remains free even though the set at 17 shrinks. Seek genuine further global arithmetic or new dyadic equations / an actual higher cocycle. Do not iterate the same precision test or treat either feasible necessary character pattern as a global solution. Determine later b digits or exact vanishing, and d.
+2. Carry the genuine nonabelian pre-dlog relative KS, both original endpoints, actual theta/source ideal, phase, primitive residual and both cups. AKS28's three-channel Kummer derivative is nonzero and lowers the retained relation filtration; match it with actual nonabelian higher data, not a fixed horizontal split relation.
+3. Continue A221's exceptional weighted orders and concentrated prime contacts with required abundance, coordinating C's separate logistic incidence. Preserve AT-13 and all existing gates. Acknowledge A-033 and main SHA.

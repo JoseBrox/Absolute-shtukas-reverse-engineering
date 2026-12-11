@@ -14,6 +14,8 @@ An independent research programme in arithmetic geometry. We work backwards from
 
 **CP-075 continuation:** [Nonabelian base and retained relation jets](checkpoints/CP-075-nonabelian-base-relation-jets-and-marked-digit.md) constructs the actual division-field/root-stack refinement with a uniformly bounded independent canonical degree and retains the entire original local arithmetic coefficient via Kummer relation jets. The resulting global relative cochain comparison preserves all original FL19 rational evaluations. C30/AP148's first canonical marked digit is now independently replayed and accepted as zero on its pinned arithmetic inputs; the exact scalar and second parity remain unresolved. The genuinely nonzero same-object arithmetic KS and independent degree transfer remain open.
 
+**CP-076 continuation:** [Actual relative Kummer KS and finite compact-support comparison](checkpoints/CP-076-relative-kummer-ks-compact-support.md) gives a nonzero variation of the genuine three-channel Kummer relation (unit at the five odd active matching places, squared-period order five at 2). A finite algebraic boundary witness extends the signed determinant correction to moving units, whereas the full fraction-field correction is not perfect. The retained-jet determinant and compact-support evaluation lattice are computed; independent infinity/same-object degree comparison remains open. Full integral odd/real necessary character constraints still do not determine the second parity. The first canonical marked digit is zero.
+
 ## Contents
 
 - [Why this problem?](#why-this-problem)
