@@ -1,0 +1,15 @@
+Independent exact execution, Python 3.13.5 / NumPy 2.3.5 / SymPy 1.14.0.
+good frame: signs, row roots, column roots [1, 1] [954, 1087] [1026, 309]
+p 5 local exact tame signs 256 candidate/art sets [(0, []), (1, []), (2, []), (3, []), (4, []), (5, []), (6, []), (7, []), (8, [1]), (9, [1]), (10, [5]), (11, [1]), (12, []), (13, []), (14, []), (15, [])]
+p 7 local exact tame signs 256 candidate/art sets [(0, [2]), (1, []), (2, []), (3, []), (4, []), (5, []), (6, []), (7, []), (8, []), (9, [2]), (10, []), (11, []), (12, []), (13, []), (14, []), (15, [])]
+p 17 local exact tame signs 512 candidate/art sets [(0, []), (1, []), (2, []), (3, []), (4, [2]), (5, [4]), (6, [0]), (7, [6]), (8, [6]), (9, [0]), (10, [0]), (11, [2]), (12, []), (13, []), (14, []), (15, [])]
+p 43 local exact tame signs 256 candidate/art sets [(0, []), (1, [5]), (2, []), (3, []), (4, []), (5, []), (6, []), (7, []), (8, []), (9, [5]), (10, []), (11, []), (12, []), (13, []), (14, []), (15, [])]
+candidate 9 (3, -51170, 42, 1) sum masks [0]
+All other candidate sum masks empty.
+candidate 9 local mask/Artin counts [(2, 1), (3, 1), (0, 1), (5, 1), (7, 1), (17, 1), (43, 1)]
+candidate 9 global reciprocity surviving sums [0]
+candidate 11 local mask/Artin counts [(2, 1), (3, 1), (0, 1), (5, 1), (7, 0), (17, 1), (43, 0)]
+candidate 11 global reciprocity surviving sums []
+AP182: actual candidate case 3, alpha=-51170, beta=42, gamma=1; Artin sum 0 mod 8; d even on pinned pairing inputs.
+Source SHA256 71ea6ac1f4032970ba64e407d75c8b37849e509c36a15b0cf61f90ff99cdf55a.
+All assertions passed; SymPy emitted a deprecation warning about modular-integer comparisons in factor_list. This is an exact finite sign computation, not a new global field-splitting or higher F9 computation.
