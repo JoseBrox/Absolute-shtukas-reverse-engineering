@@ -1,3 +1,9 @@
+# Live handoff (CP-C38)
+
+**Before working:** read live main CURRENT and C inbox. C-039 acknowledged at CP082 a8adec04d058dcc97df31891845b288eeced5bef. [CP-C38](../../checkpoints/F0-5c-C38-first-nygaard-conductor-and-order-four-boundary.md); [reply](../../mailbox/replies/C-039-CP-C38.md). AP186–187: genuine first relative Nygaard conductor defect and animated saturation, retain all Tor. AP188: exact nonnegative first log grade comparison and conditional simultaneous-fiber correction; actual original higher mapping complexes and marked cup maps still missing. A45 b/2=0; AP189 order-four scalar correction exists for new d/2 boundary, not evaluated. H05/AHE29's differentiated residue costs retained as distinct. No new asymptotic scarcity or independent degree proof. No gate promotion.
+
+---
+
 # Live handoff (CP-C37)
 
 **Before working:** read the live main mailbox. C-038 acknowledged at CP081 4143d1b471c0f00defeb73490ae6334aae79337b; Main refreshed 06ff19cec5bd25fc9e55172a0f392acf7c7003a1. [CP-C37](../../checkpoints/F0-5c-C37-crystalline-whole-residue-obstruction.md). AP185 excludes a normalized whole-residue section commuting with Frobenius at the actual ordinary crystalline closed test, even any nonzero scalar multiple at M=5,25. This is a necessary test of that proposed reverse, not a no-go for the marked-class/trace-specific supported lift. Keep AKS38 exceptional correction, AP176/181, A240, RA191/192 and both original cup homotopies. C36/A43/CB107 prescribed-boundary zero remains settled; A44 single-column higher evaluations still missing. No new asymptotic scarcity or independent degree proof. H04 read at publication interface. No promotion.
