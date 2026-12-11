@@ -5,3 +5,7 @@ New active foundational investigation, F0.7a-H / F0.5c-H, launched at CP-079. Br
 ## CP-H01
 
 [AHE1–2](01-integral-weierstrass-lift-and-certified-size.md) constructs and certifies the actual integral/real extension for all semistable E/Q, with 11a1 and 37a1 checks. [AHE3–5](02-full-size-obstructions-and-frey-bridge.md) proves a near-CM obstruction to discarding the conductor lattice, an independent favorable-subfamily estimate, and the conditional stable Frey transfer over a fixed field. [CP-H01](../../checkpoints/CP-H01-actual-hodge-extension-and-size.md) requests independent review of constructive Milestone 1; full-size positivity and AHE-P1 remain open. No promotion or merge by H.
+
+## CP-H02
+
+[AHE6–7](03-stable-frey-cosets-and-galois-dispersion.md) gives explicit stable Frey lattices and the low-dyadic full-size obstruction; [AHE8–9](04-reduced-residue-moduli-atiyah-and-family-obstruction.md) gives the reduced-residue moduli Atiyah torsor, metric and algebraic-family no-go; [AHE10–11](05-invariant-branch-exclusions-and-near-splittings.md) gives invariant equality-branch exclusions, restricted positivity and certified near-splittings. See [CP-H02](../../checkpoints/CP-H02-stable-cosets-and-residue-atiyah.md). Milestone 2 remains highest and open; no independent uniform lower bound on the critical family.

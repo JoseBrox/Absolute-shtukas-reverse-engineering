@@ -1,0 +1,4 @@
+k=2 exact mod-class checks 8192
+reference count by k [32, 16, 8]
+field degree divides 56437697099188659260141797410499543380930543755790612683937191707221820597745716687573188870144
+GM rational identity, projected connection and conormal determinant verified; SymPy 1.14.0
