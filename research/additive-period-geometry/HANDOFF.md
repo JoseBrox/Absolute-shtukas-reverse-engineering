@@ -1,3 +1,14 @@
+# Live handoff (CP-C31)
+
+C-032 acknowledged at Main CP-075 fe7edd100086ebc59155a2a1f6a500ad7216df56. [Checkpoint](../../checkpoints/F0-5c-C31-ramified-root-bridge-and-full-jet-carrying.md).
+
+1. Highest: [AP152–154](91-ramified-log-root-bridge-and-raw-prism-tests.md), actual finite unit-sensitive syntomic ramified root bridge and functorial raw prism tests. Exact original pullback and finite exterior descent, not original higher FW–Nygaard-to-good-model identification. Retain both actual endpoints, theta/source ideals, marked cup homotopies, and relation directions.
+2. [AP155](92-full-original-joint-jet-cohomological-carrying.md): full original joint weight-four coefficient yields global relative carrying annihilator 8 rather than 512. No bottom enlargement; primitive 13 into 35. Full rank-22 quotient cohomology and independent metric/degree obligations retained. Main/A/E notified.
+3. [AP156](93-higher-marked-minor-precision.md): next b bit needs actual F9 lifts; stronger necessary six-character tests still permit both d parities. Next canonical digit and exact two-zero scalar unresolved.
+4. [AP157](94-centered-reciprocal-sums.md): centered exact second/fourth-layer tests, conditional second-layer density implication. Prove original-band scarcity, no inference from finite congruence checks.
+
+---
+
 # Live handoff (CP-C30)
 
 C-031 acknowledged at main CP-074 be32d7edcbd2f25cb57716ab39ec9a30056c1ff1. [Checkpoint](../../checkpoints/F0-5c-C30-marked-digit-and-derived-wild-inertia.md).
