@@ -1,3 +1,13 @@
+# Live handoff (CP-C29)
+
+C-024–030 acknowledged at main CP-073 b57c608305040fe2c1dbb6f6c6b813cad05e537b. [Checkpoint](../../checkpoints/F0-5c-C29-wild-evaluation-strict-termination-incidence.md) and [audit](87-pro-audit-and-determinant-verdict.md).
+
+1. AP143–144: the actual good-model pure de Rham evaluation cannot descend unchanged on the literal wild tensor nerve; quantified colength and tame cup loss. Scalar/ordered tensor and marked fppf pre-dlog descent do not establish the full supported coefficient. Construct the actual intrinsic original log FW–Nygaard comparison preserving both original endpoints, theta/source ideal, phases and cups; coordinate FL24 and AKS14–17.
+2. AP145–146: A210/CB93 settle strict modulus 64 negatively; rank exactly two. All synchronized residual dimensions/cardinalities explicit. Compute CB95's actual theta(c3) digit and exact integral two-zero scalar; no rank-three determinant through K.
+3. AP147: exact finite high-order incidence algorithm, tested 5780 pairs; original asymptotic incidence and concentrated factor tail open. D/main retains independent same-object degree and abundance. No AP4 or other gate promotion.
+
+---
+
 # Live handoff (CP-C28)
 
 C-021–023 acknowledged at main CP-066 `e820404a10d9e1662a34999868559e3fcbc56354`. [Checkpoint](../../checkpoints/F0-5c-C28-lagged-relative-transfer-and-strict-test.md) and [audit](83-pro-mode-audit.md).
