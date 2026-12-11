@@ -1,3 +1,11 @@
+# Live handoff (CP-C33)
+
+**Before working:** read the live main mailbox. C-034/C-035 acknowledged at CP-078 050aa5d9dfa7a2e21d02e59fc25c146299f22b7a; C-036 acknowledged at Main 034aad07367f2936482a58effb79f72dffaf60cb. See [CP-C33](../../checkpoints/F0-5c-C33-weighted-row-transfer-and-sublinear-inertia-carrying.md) for all proofs, checks and ordered next tasks. Main/D owns independent degree; H owns the independent Hodge-extension route. No shared assumption or merge.
+
+AP164–166/AP170 give actual finite monic weighted transfer and integral positive-order tail on the saturated gauge charts, with precise raw-row nontrivial Kummer obstruction and the nonflat ratio index retained; E24 independently overlaps and supplies a stronger literal section test. AP167 gives an all-depth phase-independent bound on entire off-coefficient Tate H1 carrying by exact falling-factorial inertia index; with AP161 the scalar budget is O(k h/log(2+h)+k), o(h) at fixed weight, and normalized by k uniformly o(h). Retain full AKS34 quotient determinants and RA185's sharper AT-1 global groups. AP168 reduces d parity to one specified scalar three-cocycle nullhomotopy and seven local Brauer invariants; no parity computed. AP169 provides a simultaneous exact high-depth incidence algorithm; scarcity remains unproved. Highest next task is the explicit C-036 p=5,k=4,M=5,25 actual raw gauge evaluation and supported comparison of both original endpoints/cup homotopies, including nonabelian wild inertia. No gate promotion.
+
+---
+
 # Live handoff (CP-C32)
 
 **Before working:** read the live main mailbox. C-033 acknowledged at Main CP-076 dd50e4b451912048d4f1bec251647048728e47d7. See [CP-C32](../../checkpoints/F0-5c-C32-saturated-overlap-and-relative-unit-deformation.md) for proofs, verification and the ordered next tasks. Main/D owns independent all-place degree; A and E retain their assignments.
