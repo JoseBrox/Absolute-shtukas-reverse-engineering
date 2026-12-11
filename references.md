@@ -414,3 +414,8 @@ References are not a priority certification. A citation may identify a **direct 
 ## CP-HM1 — reviewed Hodge-extension integration
 
 - [AHE1–2](research/arithmetic-hodge-extension/01-integral-weierstrass-lift-and-certified-size.md): precise theorem references and audit of Cais, Bost–Künnemann, the classical uniformization/quasi-period formulas and rigorous rational certificates, accepted on the semistable Q domain after the focused CP-081 independent review. [CP-HM1](checkpoints/CP-HM1-reviewed-semistable-hodge-extension.md) is the selective integration record. No external lower-size theorem imported.
+
+## CP-082 — scoped ordinary conductor excision and arithmetic readout
+
+- Stacks Project [03QO](https://stacks.math.columbia.edu/tag/03QO), [03QP](https://stacks.math.columbia.edu/tag/03QP): strictly henselian finite local decomposition and finite direct image on the small etale site. Together with the classical smooth-group fppf/etale comparison and finite-flat subgroup quotient/smooth resolution, these give the precise ordinary excision proof in [AKS39](research/grh-comparison/109-ordinary-conductor-and-thick-exceptional-kummer.md), credited to Support. No higher syntomic excision theorem inferred. The same note gives elementary exact-order tests.
+- [CB108](research/grh-comparison/108-prescribed-digit-compact-support.md) uses the already cited finite Poitou–Tate duality and actual A44/A43 arithmetic. H04's logarithmic-form estimates are scoped specialist results, not independently reverified constants. [CP-082](checkpoints/CP-082-dual-digit-excision-and-exceptional-grid.md) records limitations.

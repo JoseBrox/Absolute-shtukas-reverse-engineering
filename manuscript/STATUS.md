@@ -256,5 +256,8 @@ Vocabulary:
 | D2 | Explicit S-unit estimate | Conditional | Consequences/height-deductions |
 | D5 | ERH + Artin implications | Conditional on inputs | Consequences/analytic |
 | A4 | Explicit fixed-sextic height bound | Conditional | Consequences/diophantine-integers |
+| CB108 | Order-four compact-support next-bit test with actual primal globalizations at mod32/mod64 | Proved here on A44/A43 and pinned prior arithmetic/duality inputs; actual bits open | [CB108](../research/grh-comparison/108-prescribed-digit-compact-support.md); A44 not independently fully replayed |
+| AKS39–40 | Ordinary finite-flat conductor excision, exact raw/ratio negative control and full-order unsplit thick exceptional Kummer class on p=5 calibration | Proved here at stated ordinary scope; higher supported comparison open | [AKS39–40](../research/grh-comparison/109-ordinary-conductor-and-thick-exceptional-kummer.md); Support S-002 theorem audit, no checker replay |
+| CP082-H | Power-part moment and exceptional size count O_epsilon,K(X^(1+epsilon)) | Proved here on AHE14/AHE7 specified grid domains; not uniform Milestone 2 | [H review](../research/grh-comparison/110-hodge-power-part-density-and-review.md); H04 scoped review, large scan not replayed |
 
 No major conjecture is independently established in this initial record. No Lean kernel verification has been performed. The elementary proofs are not asserted to be novel. The current guide and master plan reflect this status.

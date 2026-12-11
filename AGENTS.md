@@ -2,7 +2,7 @@
 
 Read [README.md](README.md), [MASTER_PLAN.md](MASTER_PLAN.md), [WORKFLOW.md](WORKFLOW.md) and [manuscript/STATUS.md](manuscript/STATUS.md) before working.
 
-At the beginning of each session, consult the [live agent mailbox](mailbox/README.md) on main, even when working on an older topic branch. Acknowledge the applicable message ID and pinned main SHA in your next branch checkpoint; follow the mailbox reply protocol.
+At the beginning of each session, consult the [current operative assignments](mailbox/CURRENT.md) and [live agent mailbox](mailbox/README.md) on main, even when working on an older topic branch. Refresh actual dependency heads before work and before publication. Agent proposals are advisory until adopted by Main or explicitly directed by the maintainer; the live message replaces stale copied task lists. Acknowledge the applicable message ID and pinned main SHA in your next branch checkpoint; follow the mailbox reply protocol.
 
 ## Scope and concurrency
 

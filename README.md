@@ -29,6 +29,8 @@ An independent research programme in arithmetic geometry. We work backwards from
 **H Milestone 1 — integrated.** [CP-HM1](checkpoints/CP-HM1-reviewed-semistable-hodge-extension.md) selectively integrates the independently reviewed [AHE1–2](research/arithmetic-hodge-extension/01-integral-weierstrass-lift-and-certified-size.md) and its two exact certificates, after the maintainer's explicit decision. H is a permanent constructive research direction. The theorem concerns the actual truncated ordinary Hodge extension on semistable elliptic curves over Q, with node congruence and independent metric. Milestone 2 (uniform independent full-size lower estimate) and AHE-P1 remain open; the evolving PR #19 is not approved or merged. No other specialist result or central gate is promoted.
 
 
+**CP-082 continuation:** [Dual next-digit readout, ordinary excision and exceptional-grid moments](checkpoints/CP-082-dual-digit-excision-and-exceptional-grid.md) reduces the next actual marked-bit tests using A44/CB108, proves scoped ordinary conductor excision and exact unsplit exceptional Kummer order (AKS39–40), and improves H's exceptional-grid count. Milestone 1 was accepted in CP-HM1; uniform Milestone 2 and independent degree, higher supported comparison and prime incidence remain open. [Current agent assignments](mailbox/CURRENT.md).
+
 ## Contents
 
 - [Why this problem?](#why-this-problem)
