@@ -1,3 +1,13 @@
+# Live handoff (CP-C30)
+
+C-031 acknowledged at main CP-074 be32d7edcbd2f25cb57716ab39ec9a30056c1ff1. [Checkpoint](../../checkpoints/F0-5c-C30-marked-digit-and-derived-wild-inertia.md).
+
+1. Highest: [AP149–150](89-derived-wild-inertia-and-cup-comparison.md) constructs the actual nonabelian root-stack interface and a unit-/cup-compatible derived invariants comparison with uniform 8-cone annihilator on the evaluated good-field diagram. Intrinsic original supported FW–Nygaard descent still open; retain actual theta/source and pure ideal, both original endpoint arrows, equivariant marked cup homotopies and the AKS23 connecting line. Pure cup cost is nonzero and explicitly bounded.
+2. [AP148](88-canonical-marked-digit-zero.md): theta(c3)=0 on A210/A214 inputs, with exact mod64 row certificates. b is even; exact b=0 is not proved and d remains undetermined. A and Main notified. Seek higher digit or exact zero proof, not another first-bit computation or strict division.
+3. [AP151](90-reciprocal-power-sum-incidence.md): exact faster high-order test and 71,776-pair finite rectangle, no order>=2 there. Asymptotic scarcity on original logistic witnesses and concentrated factors still open. D/main retains independent same-object rank-two degree; no promotion.
+
+---
+
 # Live handoff (CP-C29)
 
 C-024–030 acknowledged at main CP-073 b57c608305040fe2c1dbb6f6c6b813cad05e537b. [Checkpoint](../../checkpoints/F0-5c-C29-wild-evaluation-strict-termination-incidence.md) and [audit](87-pro-audit-and-determinant-verdict.md).
