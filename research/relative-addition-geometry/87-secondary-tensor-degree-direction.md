@@ -1,0 +1,29 @@
+# RA200 — H05's actual secondary tensor has the opposite detector-degree direction
+
+**E-037 / D-004 / H-004.** Main CP082 a8adec04d058dcc97df31891845b288eeced5bef; H05/AHE28–29 at 3185b14c88e6aaf33e7a283df496f46a78d64ef6. Use AHE12/20/28 on their actual high-dyadic semistable Q Frey family, CB41/98/100 and AKS37's genuine marked pencil criterion. This is a quantitative negative test of one specific direct comparison, not a proof of impossibility of every relation-sensitive marked cup.
+
+Let H=L+R be the height of the positive ordered gaps in AHE12, so h=log H, t=L/H. Work on the common domain on which the original weight-four indexed determinant of CB41/100 is defined (all three active channels, fixed orientation) and AHE12's high-dyadic semistable model applies. Write N for its conductor, and C_N=4N for the actual raw splitting modulus. Odd active primes are exactly the odd prime divisors of LRH; the convention at two changes the radical factor by at most two. Hence log N=log R_*+O(1) on this domain. The ordinary evaluated relative cotangent line B_ord of AHE12 has its actual Hodge/hyperbolic metric, with arithmetic degree
+    deg_hat B_ord = 2h_F-log N+log pi.
+Indeed its integral generator has length C_N A_raw/pi. The actual raw squared differential length is A_raw=4K(t)K(1-t)/H, and 2h_F=-log(4 A_raw) in AHE12's convention. Since the gaps are positive integers and H is their sum, the standard elliptic integral estimates give positive constant lower and O(1+log H) upper bounds on K(t)K(1-t), as in AHE5. Therefore
+    deg_hat B_ord = h-log R_*+O(log(2+h)).
+The actual Hom line Hom(B,U_Hodge) in AHE28 has generator C_N w_raw² in its indicated fixed metric normalization, while the log relative cotangent has generator of length A_raw/pi. With both ordinary reduced factors and the fixed Tate/Hodge scaling constants retained, their product line L_2 has
+    deg_hat L_2 = 2(h-log R_*)+O(log(2+h)).
+Equivalently this follows from AHE28's explicit norm convention in (28.1) and the two separate indices C_N. With only one reduced factor as in AHE28's integral secondary tensor, the actual degree is larger by log C_N. We do not identify the two factor lines as geometric coefficient objects, nor the Hom/tangent product with the square of a different line merely because their metric degrees match.
+
+By contrast use D for CB100's actual Deligne-metrized compact-support indexed evaluation line, with the original finite boundary index I and eta norm:
+    deg_hat D = log R_*-h-log I+O(log(2+h)).
+Here I>=1 is the actual finite comparison index, not a variable normalization chosen from H. The necessary target of AKS37's balanced pencil is D^{tensor 2}, not its dual. AHE28's nonzero relation-sensitive tensor gamma_rho has the opposite direction: its actual double-reduced source line is of the degree scale of (D^vee)^2 (with the stated I and logarithmic terms), not D².
+
+Precisely, suppose one proposes any nonzero rational map f:L_2 -> D² and charges its local operator norms in the actual independently specified metrics. By the product formula for rational lines,
+    sum_w log ||f||_w = deg_hat L_2 - deg_hat D²
+                      = 4(h-log R_*)+2 log I+O(log(2+h)).
+Consequently its sum of positive log costs is at least
+    max(0, 4(h-log R_*)+2 log I-O(log(2+h))).                     (200.1)
+If the source is the one-conductor tensor line that already carries gamma integrally, there is the additional +log C_N on the right before taking the positive part. This is independent of the rational scalar chosen for f. It does NOT furnish such a rational map from the actual higher geometric coefficients. Rather, even if a map between their rational indexed lines were proposed, the direct comparison would have this necessary budget. Proving its o(h) forward cost on the critical family would already prove the required deficit inequality (on this domain); thus a degree argument based only on selecting such a map cannot establish that inequality independently. The opposite sign for the square of D's dual is material. No unconditional upper bound for the forward cost follows, nor any claim that a different actual geometrically forced cup into D² is impossible.
+
+There is also an exact separate finite charge in making gamma an integral section of L_2. Write j=J_2^I/2 in AHE28. In the actual two ordinary factors the coefficient of gamma is -j/C_N². For j!=0 the least positive rational-integer clearing is
+    C_N²/gcd(C_N²,abs(j))
+      = C_N/gcd(C_N,abs(j)/C_N),
+because C_N divides j. For j=0 the section is zero and cannot be used for a nonzero marked cup. The latter clearing is exactly one full additional conductor for AHE28's actual test (1,512,513), u=57, j=-53 C_N, C_N=456; gcd(53,456)=1. This example tests the H-lattice's integrality, not CB100's three-active-channel domain. The resulting section length is the actual AHE28 norm times the clearing. It is not justified to count just its divisor gcd as the whole finite-real cost of a new map. AHE28's strict real transversality shows the secondary norm need not track the first small Chern deviation; its one-conductor integrality is not a double-conductor positivity mechanism.
+
+This analysis stops the specified direct identification/transfer of the secondary Hodge tensor as a small section of D², in agreement with the operative E-037/D-004 restriction to actual typed maps. It adds a precise direction-and-cost test to RA186/190/194, while crediting AHE28 for the genuine secondary tensor and exact single-conductor obstruction. Keep AHE20's separate cusp metric anomaly, AHE29's actual coherent derivative cost and the positive marked-line/free-quotient charges in any different comparison. We have not constructed a geometrically forced m=1 or m=2 cup into D² or an independent arithmetic lower bound. H Milestone 1 is already accepted by Main CP-HM1; its independent uniform Milestone 2 and RAG-P1 remain open.
