@@ -477,3 +477,7 @@ References are not a priority certification. A citation may identify a **direct 
 
 - Héctor Pasten, [*Shimura curves and the abc conjecture*, J. Number Theory 254 (2024), 214–335](https://doi.org/10.1016/j.jnt.2023.07.002). We use [Theorems 1.10 and 16.7 in arXiv:1705.09251v4](https://arxiv.org/html/1705.09251v4), which bound the product of the valuations of a primitive abc triple by $K_\varepsilon\operatorname{rad}(abc)^{8/3+\varepsilon}$. Both statements and the triple specialization were checked.
 - The common-residue construction in [IR43](research/independent/45-general-height.md) credits Pasten's [arXiv:2612.02284v1](https://arxiv.org/html/2612.02284v1), §§3–5. The proof of the general bound in IR43 uses IR42 for the height cost. It does not import the preprint's height estimate.
+
+## Number-field height estimate (IR44)
+
+- [IR44](research/independent/46-number-fields.md) uses the references for IR42 and the common-residue method credited in IR43. It uses the classical covolume formula for fractional ideals in the real and complex embeddings and Blichfeldt's lattice-point argument. The volume calculation and the counting proof are given explicitly. The quantitative estimate in §6 over the rationals also uses the above product theorem of Pasten. The general number-field theorem (1) is independent of that input.
