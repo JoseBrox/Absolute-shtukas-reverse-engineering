@@ -1,0 +1,14 @@
+small-root construction {11: 6} R 2 gap 6 degree 11 nonleading nonzero terms 1
+nonleading terms [(0, -6)]
+small-root construction {37: 32} R 2 gap 8 degree 37 nonleading nonzero terms 1
+nonleading terms [(0, 42)]
+small-root construction {5: 2, 7: 3} R 3/2 gap 14 degree 1225 nonleading nonzero terms 67
+CM -16 j, Delta, shifted 3-division valuations 287496 512 [(0, 4), (1, 4), (2, 4), (3, 2), (4, 0)] minimal lift denominator v2 -1/2
+CM -27 j, Delta, shifted 2-division valuations -12288000 -15552 [(0, 2), (1, 2), (2, 1), (3, 0)] minimal lift denominator v3 -1/6
+CM exact affine targets D=-12,-16,-28 verified by symbolic identities
+actual interior grid checks H<= 4096 lifts 24
+primitive equality-branch parameters tested 17120 admissible 0
+Pell unit return period modulo 64 32
+Pell index 32 H digits 19 K 1
+Pell index 64 H digits 37 K 1
+Pell index 96 H digits 55 K 1

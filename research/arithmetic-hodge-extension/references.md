@@ -13,3 +13,9 @@ Earlier dependencies and references remain in AHE0–18. Main CP-081 restricted 
 ## CP-H05
 
 - Baker–Stewart, §2 printed p.154 in the original PDF above, rechecked page image for AHE24's inhomogeneous bound with growing coefficient heights. AHE25 and AHE27 derive the actual Landen/degree-two maps directly. AHE28's second-column Gauss–Manin formula, secondary conductor and Chern comparison are directly derived; AHE29 ordinary relative derivative uses AKS28/31/38–40 at their actual pinned scopes. No new conjectural transcendence or general prismatic result imported.
+
+## CP-H06
+
+- Standard relative discriminant formula, local different lower bound (e-1), monic polynomial discriminant, Eisenstein, Rouché, and Dirichlet's theorem (class 1 modulo 4). AHE30–31 gives the explicit derivation and construction, using the actual AHE1–3 and AHE6–7 lattices; it needs no capacity/transcendence theorem or numerical field computation.
+- Stacks Project, [Tag 0FM6](https://stacks.math.columbia.edu/tag/0FM6), low-degree conjugate filtration for smooth schemes in positive characteristic. Degree-zero Cartier (kernel of (d) identified with the relative Frobenius image), and rank-one Frobenius pullback in the elliptic case are used in AHE32. Standard good-model endomorphism extension, degree preservation and prime-to-residue-characteristic torsion finite étale; Silverman, Arithmetic of Elliptic Curves, III and VII, and Advanced Topics, IV (Néron models). The actual exceptional CM isogeny and valuation calculations are proved directly.
+- Y. Bilu, F. Luca, A. Pizarro-Madariaga, *Rational products of singular moduli*, [arXiv:1410.1806v2](https://arxiv.org/abs/1410.1806v2), Table 1, p.3, rational CM list; original table text and page image checked. AHE32 uses only the list of the 13 rational singular moduli and order discriminants. AHE33's affine values are derived independently from explicit isogeny maps, not imported from a period table.
