@@ -1,3 +1,9 @@
+# Live handoff (CP-C39)
+
+**Before working:** read live main CURRENT and C inbox. C-039 acknowledged at CP082 a8adec04d058dcc97df31891845b288eeced5bef. [CP-C39](../../checkpoints/F0-5c-C39-total-log-modification-and-exceptional-order.md); [reply](../../mailbox/replies/C-039-CP-C39.md). AP190: full total-Cartier log modification with actual thick exceptional projective line; exact scalar relative raw and finite Nygaard comparison on fixed logged tests. AP191/AP193: first supported thick graph defect J[-1], split scalar support triangle and exact finite cohomology-class lift criterion, not a higher Frobenius split. AP192: exact unsplit Kummer order at odd p and all contacts, sharp scalar cutoff. E27/RA199's actual enlarged-precision closed-component correction requires a genuine map into this different full ambient supported diagram with actual degree and coefficient shifts. Retain all original two marked homotopies, endpoint/source maps and higher correction terms. No d/2, asymptotic scarcity or independent degree proof. No promotion.
+
+---
+
 # Live handoff (CP-C38)
 
 **Before working:** read live main CURRENT and C inbox. C-039 acknowledged at CP082 a8adec04d058dcc97df31891845b288eeced5bef. [CP-C38](../../checkpoints/F0-5c-C38-first-nygaard-conductor-and-order-four-boundary.md); [reply](../../mailbox/replies/C-039-CP-C38.md). AP186–187: genuine first relative Nygaard conductor defect and animated saturation, retain all Tor. AP188: exact nonnegative first log grade comparison and conditional simultaneous-fiber correction; actual original higher mapping complexes and marked cup maps still missing. A45 b/2=0; AP189 order-four scalar correction exists for new d/2 boundary, not evaluated. H05/AHE29's differentiated residue costs retained as distinct. No new asymptotic scarcity or independent degree proof. No gate promotion.
