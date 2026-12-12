@@ -1,0 +1,2 @@
+degree 16 irreducible, max coefficient bits 363
+degree 32 irreducible, max coefficient bits 726
