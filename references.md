@@ -494,3 +494,8 @@ References are not a priority certification. A citation may identify a **direct 
 ## One more coordinate (IR48)
 
 - [IR48](research/independent/50-one-coordinate.md) uses Minkowski’s convex body and second theorems, the Dirichlet unit theorem for a finite set of places, elementary square classes and the local different bound of Serre, *Local Fields*, III §6. The estimates for the prime library and the interval sieve are proved directly. Principalization is used over characteristic zero only, by the classical resolution theorem of Hironaka applied to the blowup. The local log-Jacobian argument and comparison of the actual contact ideals are given in §3.
+
+## Jacobian minors and logarithmic comparison (IR49)
+
+- Dan Abramovich, Jan Denef and Kalle Karu, [*Weak toroidalization over non-closed fields*, arXiv:1010.6171v3](https://arxiv.org/html/1010.6171v3), Theorem 1.1, the description immediately following it and §2. [IR49](research/independent/51-jacobian-minors.md) uses their result over the rationals, with the inverse image of the marked boundary in the prescribed closed set.
+- The other geometric inputs are the principal-parts exact sequence, the projective Plücker embedding, Chow's lemma, resolution and the Weil height machine. The projection argument in §2 derives the height cost directly from the homogeneous resultant and interpolation. It uses no height inequality for rational points as a premise.
