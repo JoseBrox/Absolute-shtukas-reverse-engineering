@@ -111,6 +111,7 @@ References are not a priority certification. A citation may identify a **direct 
 ## Arithmetic logarithmic derivatives
 
 - H. Pasten, *Arithmetic derivatives through geometry of numbers*, Canad. Math. Bull. 65 (2022), 906–923, [DOI](https://doi.org/10.4153/S0008439521000990), Theorem 3.3, Conjecture 3.9, Corollary 4.6 and §5. The arithmetic Wronskian and relation-specific Leibniz maps are established background.
+- H. Pasten, *A bound related to the abc conjecture*, 1 December 2026, [arXiv:2612.02284v1](https://arxiv.org/html/2612.02284v1), Theorem 1.1, Lemmas 2.1, 3.1 and 4.1, and §§5.1–5.4. The statements and proofs in these sections were checked directly. IR10 credits the weighted evaluation and determinant argument, the arc second moment and the common-residue construction, and gives their selected-support adaptation with short-block prime selection. [IR10](research/independent/11-localized-height-bound.md)
 - R. Laniewski and K. Müller, *Pasten's arithmetic derivatives and the decomposition into gains*, [arXiv:2610.26490](https://arxiv.org/abs/2610.26490), October 2026. Its abstract reports exact Wronskian values and sharp weighted estimates. Chapter 18 contains self-contained proofs of the lattice identities it uses; no priority or full audit of this recent preprint is claimed.
 - A. Buium, *Arithmetic Differential Equations*, Math. Surveys Monogr. 118, AMS (2005), [DOI](https://doi.org/10.1090/surv/118); a different arithmetic differential calculus using Fermat quotients.
 
