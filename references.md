@@ -436,3 +436,7 @@ References are not a priority certification. A citation may identify a **direct 
 
 - Toshiki Matsusaka, [*One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero*, arXiv:2611.36287v1](https://arxiv.org/abs/2611.36287v1), for the determinant strategy and finite multiple zeta value formulation.
 - Henrik Bachmann, [*There are infinitely many non-Wolstenholme and non-Wieferich primes*, arXiv:2612.09531v1](https://arxiv.org/abs/2612.09531v1), §§2–4, for the parity bases, endpoint sums, evaluation determinant and prime-number-theorem comparison. [IR28](research/independent/30-fixed-window.md) adapts this method to the unsmoothed weights starting at four, with different endpoints, pole multiplicities and local determinant bounds.
+
+## Squarefree conditions for exact Hodge minima (IR31)
+
+- S. W. Graham and G. Kolesnik, *Van der Corput's Method of Exponential Sums*, London Mathematical Society Lecture Note Series 126 (1991), for the classical derivative estimates and differencing method. [IR31](research/independent/33-exact-hodge-minima.md) includes the estimates and their proofs for the interval widths used there.
