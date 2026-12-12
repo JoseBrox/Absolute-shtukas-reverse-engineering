@@ -1,0 +1,10 @@
+# CP-IR27 — The sign of a pencil comparison and the corrected degree
+
+Independent experiment, [issue #20](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/20), branch `research/independent-all-bottlenecks`, [main pin a26553bc](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/a26553bc902baaeecc984869e18ca43cecc0be38). The current main instructions A-039, C-039, E-037, H-004, D-004 and S-004 are scope context only. This experiment has no operative mailbox assignment. [Proof](../research/independent/29-resultant-obstruction.md) · [Source and author's correction notice](https://arxiv.org/abs/2611.05217v2)
+
+**BN-01 / BN-07, proved here in the stated geometric setting, pending review.** For a rank-two generically base-point-free pencil $E$ in a line bundle $L$ of fiber degree $d$ on a smooth family of integral curves, $L^2-d\deg E\ge0$. For a saturated pencil this equals the length of the base scheme. The same resultant construction gives a minimal-slope bound for two arbitrary spaces of sections with a generically disjoint pair. This rules out the strict reverse sign needed to obtain a height bound by the two-section comparison of Soulé, (28)–(36).
+
+On every connected choice of the étale cover and square root in the genus-six example of §§5–6, exactly $k/2$ of the $4k$ exceptional fibers have effective root. Two first-order calculations show that all torsion elementary divisors have exponent one. The direct image splits into lines of degrees $-4k$ and $-5k/2$, giving $-13k/2$ in place of the proposed lower bound $-3k$. The common-zero length is $19k$, split into $2k$ and $17k$ in §5 of the proof. Only the construction is borrowed. The author's notice already explains the failure of the original effectivity assertion.
+
+1. For a replacement comparison, identify the extra arithmetic term that is absent from the algebraic resultant and prove its sign with the actual metrics.
+2. Establish the separate independent lower-size estimate of [AHE Milestone 2](../research/arithmetic-hodge-extension/PROMOTION.md). No weak abc or F0.5c degree bound is inferred here.
