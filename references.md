@@ -451,3 +451,8 @@ References are not a priority certification. A citation may identify a **direct 
 
 - The finite étale algebra and trace pairing, the different and discriminant identities of Serre, *Local Fields*, III §6, and the classical Minkowski convex body theorem are the background for [SC1](research/independent/second-construction/finite.md) and [SC3](research/independent/second-construction/central.md). The modifications use the integral closures in each arithmetic fiber.
 - J. H. Silverman, *The Arithmetic of Elliptic Curves*, second edition (2009), [DOI](https://doi.org/10.1007/978-0-387-09494-6), III §§3–4, 6, 8, for the divisor criterion on an elliptic curve, multiplication and the Weil pairing. The translation commutator argument in SC3 proves perfection directly. The finite permutation definition and the comparison estimates belong to this independent experiment.
+
+## Congruence rigidity (SC4–SC5)
+
+- [SC4](research/independent/second-construction/rigidity.md) is in the tradition of polynomiality tests for integer sequences by congruences. It uses the elementary circular mean formula for a polynomial (Jensen's formula), the Sylvester determinant of the resultant and the prime number theorem. The multiplicity estimate and finite-interval argument are included. No polynomiality theorem for pseudopolynomials is assumed.
+- [SC5](research/independent/second-construction/permutations.md) uses the elementary convex-arc method of counting integral points by their successive differences, in the tradition of V. Jarník, *Über die Gitterpunkte auf konvexen Kurven*, Math. Z. 24 (1926), 500–518. The simultaneous-embedding argument is given directly and uses only the norm of an algebraic integer and Bézout's theorem.
