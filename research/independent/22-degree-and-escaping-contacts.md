@@ -74,7 +74,7 @@ $$
 \tag{IR20.5}
 $$
 
-The same full set of weights is used at each prime, including the ones charged their full depth.
+The same full set of weights is used at each prime, including the ones charged their full depth. AP77 supplies a separate explicit congruence subband with prescribed small-prime raw orders. The full-interval estimate here uses the integral Coleman specialization and the AP105 capped-depth average, so it requires no ordinary-point identification of the growing-weight raw order. [AP77 at C39](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3a87dff68e9fc4bae46e994df17c5521a24142a9/research/additive-period-geometry/46-small-prime-band-dual-detector.md)
 
 ## 2. Transfer to the actual finite index and real norm
 
