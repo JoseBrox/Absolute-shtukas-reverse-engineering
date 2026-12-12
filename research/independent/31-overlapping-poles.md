@@ -26,7 +26,7 @@ Write $d_i=1/x_i$, $S_p=\{1\le t<p:v(t/p)\ne0\}$, $w=3/20$. Then $|S_p|=wp+O(1)$
 
 Set
 
-$
+$$
  (c_1,\ldots,c_5)=(1,1,9/10,3/4,2/3),\qquad
  \sigma(y)=\sum_{i=1}^5\mathbf1_{y\le c_i}\quad(0<y\le1),\qquad
  N=\int_0^1\sigma(y)\,dy=259/60 .
