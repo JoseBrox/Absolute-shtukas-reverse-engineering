@@ -490,3 +490,7 @@ References are not a priority certification. A citation may identify a **direct 
 ## Logarithmic determinants and the Vojta targets (IR47)
 
 - [IR47](research/independent/49-logarithmic-lines.md) starts from [Alpöge’s statement archive](https://alpo.ge/statements_only.tar.gz), SHA-256 `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`. The local model uses standard Witt vector Frobenius, the conormal presentation of differentials and the monogenic different formula of Serre, *Local Fields*, III §6. The logarithmic generator is the marked trait case of logarithmic differentials. The finite permutation construction uses [SC1](research/independent/second-construction/finite.md), finiteness of the ideal class group and, for the optional archimedean balancing, Dirichlet’s unit theorem. No class number or regulator bound is used.
+
+## One more coordinate (IR48)
+
+- [IR48](research/independent/50-one-coordinate.md) uses Minkowski’s convex body and second theorems, the Dirichlet unit theorem for a finite set of places, elementary square classes and the local different bound of Serre, *Local Fields*, III §6. The estimates for the prime library and the interval sieve are proved directly. Principalization is used over characteristic zero only, by the classical resolution theorem of Hironaka applied to the blowup. The local log-Jacobian argument and comparison of the actual contact ideals are given in §3.
