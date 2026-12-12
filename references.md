@@ -440,3 +440,9 @@ References are not a priority certification. A citation may identify a **direct 
 ## Squarefree conditions for exact Hodge minima (IR31)
 
 - S. W. Graham and G. Kolesnik, *Van der Corput's Method of Exponential Sums*, London Mathematical Society Lecture Note Series 126 (1991), for the classical derivative estimates and differencing method. [IR31](research/independent/33-exact-hodge-minima.md) includes the estimates and their proofs for the interval widths used there.
+
+## Integral lifts on algebraic relations (IR32)
+
+- C. L. Siegel's theorem on integral points, in the form of Aaron Levin, [*Siegel's theorem and the Shafarevich conjecture*, arXiv:1109.6070v2](https://arxiv.org/abs/1109.6070v2), Theorem 1. Applied to functions whose poles are exactly the exceptional branches on the smooth normalization.
+- The qualitative Subspace Theorem of W. M. Schmidt and H. P. Schlickewei, in the normalization of Jan-Hendrik Evertse and Roberto G. Ferretti, [*A further improvement of the quantitative subspace theorem*, arXiv:1008.2340v1](https://arxiv.org/abs/1008.2340v1), §1.1, (1.1). Only the two-dimensional qualitative specializations in IR32 §3 are used.
+- Annette Huber and Gisbert Wüstholz, [*Transcendence and linear relations of 1-periods*, arXiv:1805.10104v8](https://arxiv.org/abs/1805.10104v8), Theorem 9.7 and §12.3, for the period independence on a fixed cycle of an elliptic curve over the algebraic numbers. [IR32](research/independent/34-sharp-algebraic-approach.md) gives the differentials and explains the application to the derivative of the archimedean splitting function.
