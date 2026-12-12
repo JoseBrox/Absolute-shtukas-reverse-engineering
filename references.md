@@ -481,3 +481,8 @@ References are not a priority certification. A citation may identify a **direct 
 ## Number-field height estimate (IR44)
 
 - [IR44](research/independent/46-number-fields.md) uses the references for IR42 and the common-residue method credited in IR43. It uses the classical covolume formula for fractional ideals in the real and complex embeddings and Blichfeldt's lattice-point argument. The volume calculation and the counting proof are given explicitly. The quantitative estimate in §6 over the rationals also uses the above product theorem of Pasten. The general number-field theorem (1) is independent of that input.
+
+## The discriminant method at the first digit (IR45–46)
+
+- [IR46](research/independent/48-first-digit.md) uses the interval of Henrik Bachmann, [arXiv:2612.09531v1](https://arxiv.org/abs/2612.09531v1), and the determinant and finite-zeta framework of Toshiki Matsusaka, [arXiv:2611.36287v1](https://arxiv.org/abs/2611.36287v1), in particular the convention (1.2) for $Z_{\mathcal A}(5)$. The fifth-moment and generic projection arguments are in [IR37](research/independent/39-weight-four.md). The Bernoulli conclusion uses only the elementary moment specialization. The interpretation as the intrinsic cyclotomic order additionally uses CB62b.
+- [IR45](research/independent/47-archimedean-discriminant.md) gives the analytic estimates for the discriminant. It uses Jensen's formula, the Schwarz lemma, the Cauchy determinant identity, elementary Chebyshev bounds, the beta integral and Stirling's formula. The specific orthogonality identity and normalization are derived in §7. IR46 specifies the exact integer verification of the lower bounds, including the fraction-free determinant recurrence and the polynomial grouping by squarefree layers.
