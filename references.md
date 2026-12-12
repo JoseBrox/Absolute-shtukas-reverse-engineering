@@ -431,3 +431,8 @@ References are not a priority certification. A citation may identify a **direct 
 
 - Christophe Soulé, [*On the abc conjecture*, arXiv:2611.05217v2](https://arxiv.org/abs/2611.05217v2), §§3, 5, 6, especially Propositions 8–9 and (28)–(36). The author identifies the false assertion about exceptional fibers on the version page. [IR27](research/independent/29-resultant-obstruction.md) uses the geometric construction and computes the corrected degree. No claimed abc inequality is used.
 - Pierre Deligne, *Le déterminant de la cohomologie*, in *Current Trends in Arithmetical Algebraic Geometry*, Contemporary Mathematics 67 (1987), 93–177, for the divisor and norm rules of the pairing. William Fulton, *Intersection Theory*, second edition (1998), §§3.3, 14.1, 15.2, for projective bundles, regular sections and Grothendieck–Riemann–Roch.
+
+## Rational determinants for near-top Bernoulli indices (IR28)
+
+- Toshiki Matsusaka, [*One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero*, arXiv:2611.36287v1](https://arxiv.org/abs/2611.36287v1), for the determinant strategy and finite multiple zeta value formulation.
+- Henrik Bachmann, [*There are infinitely many non-Wolstenholme and non-Wieferich primes*, arXiv:2612.09531v1](https://arxiv.org/abs/2612.09531v1), §§2–4, for the parity bases, endpoint sums, evaluation determinant and prime-number-theorem comparison. [IR28](research/independent/30-fixed-window.md) adapts this method to the unsmoothed weights starting at four, with different endpoints, pole multiplicities and local determinant bounds.
