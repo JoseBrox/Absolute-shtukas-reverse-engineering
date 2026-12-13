@@ -1,0 +1,7 @@
+deformation blocks 5916 graded relation checks 38454 transition checks 39672
+actual monomial row / divided-output / Smith checks 6336
+root-valuation/discrete-threshold checks 106080
+actual strict-deficit model (1, 12058654, 0, 364773376, 0) N 53130 lift 766084
+theta 1/5 coarse exponents [0, 1, 1, 1, 1] torsion length 4 coarse index 106260 root index factor 2*N^ 4/5 base clearing 106260 coarse-local cost interval 13604565934951299/25000000000 27209131869907911/50000000000
+theta 1/2 coarse exponents [0, 1, 1, 2, 2] torsion length 6 coarse index 106260 root index factor 2*N^ 1/2 base clearing 106260 coarse-local cost interval 13604565934951299/25000000000 27209131869907911/50000000000
+theta 4/5 coarse exponents [0, 1, 2, 3, 4] torsion length 10 coarse index 2 root index factor 2*N^ 1/5 base clearing 106260 coarse-local cost interval 2560618470723/250000000000 5121236941447/500000000000

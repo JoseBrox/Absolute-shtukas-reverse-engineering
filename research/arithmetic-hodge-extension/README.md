@@ -37,3 +37,7 @@ Milestone 1 is integrated on main at [CP-HM1](https://github.com/JoseBrox/Absolu
 ## CP-H09
 
 [AHE41–42](26-native-hodge-root-chain-and-contractions.md) realizes the actual pure Hodge lattices in CP086-G's native root category, with exact weight-four tensor/dual/cup costs and simultaneous integral contraction comparison. [AHE43–44](27-selected-hodge-flags-and-joint-cost.md) computes actual selected row interval flags and metrics, native grade mismatch and sharp height-sized joint-inverse cost; the actual common-kernel nonzero minimum is conductor scale. [CP-H09](../../checkpoints/CP-H09-native-hodge-and-joint-retraction-cost.md). H-007 acknowledged; no full higher supported realization or uniform independent positivity claimed.
+
+## CP-H10
+
+[AHE45](28-conductor-pair-deformation-and-weight-torsion.md) constructs the actual pair's canonical coherent deformation, exact weight-dependent free image and compensating torsion, geometric reduced-contact and complementary differential tests. [AHE46](29-output-specific-weighted-hodge-comparison.md) gives the inexpensive differently typed divided-output comparison and exact distinct coarse/root/base-clearing joint costs. [AHE47](30-single-degree-root-extraction.md) proves actual single-degree root extraction with charged field discriminant and a weight-independent lower-bound dichotomy. [CP-H10](../../checkpoints/CP-H10-weight-independent-conductor-deformation.md). H-008 acknowledged. No canonical interior weight, general strict-exponent positivity, higher marked comparison or gate promotion.
