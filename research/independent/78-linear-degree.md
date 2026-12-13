@@ -22,9 +22,9 @@ $$
 
 If $x,y$ are multiplicatively dependent modulo roots of unity and are not both torsion, the sharp unconditional bound is
 
-$
+$$
                    \min(m,n)\le [\mathbf Q(x,y):\mathbf Q].
-$
+$$
 
 The excluded case is exactly where $x^m,y^n$ are the two primitive sixth roots in either order. When $m=n$, the choice $x=y=2^{-1/n}$ gives degree exactly $n$ by Eisenstein after inversion. Thus the least degree of a nontorsion point with nonzero coordinates on the Fermat curve of exponent $n$ is of order $n$.
 
@@ -191,16 +191,16 @@ If the component has a positive-dimensional connected stabilizer $H$, take the q
 
 For Theorem A the independent case is already proved by (9). Here we prove (1) with $C=1$ in rank one. Write $x=\zeta t^a$, $y=\xi t^b$ over $F=\mathbf Q(x,y)$ as in §4, with $K=\mathbf Q(\zeta,\xi)$. Put $A=ma$ and $B=nb$. If two of $0,A,B$ coincide, the equation gives $t^j=u\in K^\times$ with $|j|\ge\min(m,n)$ and $h(u)\le\log2$. Indeed after collecting terms the two coefficients are a root of unity and a sum or difference of two roots of unity up to sign. Take $v=N_{F/K}(t)$. This is nontorsion since $v^j=u^{[F:K]}$. We have
 
-$
+$$
             \log2\le [K:\mathbf Q]h(v)
                    \le [F:\mathbf Q]\log2/|j|.                    \tag{10}
-$
+$$
 
 To see the first inequality note that in a cyclotomic field it is immediate for a nonunit by a finite place and the product formula. If $v$ is a unit the field has degree at least four, since the units in $\mathbf Q$ and imaginary quadratic fields are torsion. Then $w=v\bar v$ is totally positive and a unit, and is different from one by Kronecker. At each real value $a>0$ of $w$ use
 
-$
+$$
               a(a-1)^2\le (4/27)\max(1,a)^4 .
-$
+$$
 
 This follows by maximizing $a(1-a)^2$ on the unit interval and using inversion. Multiply over all embeddings, using that $w-1$ is a nonzero algebraic integer. We get $8h(v)\ge4h(w)\ge\log(27/4)>2\log2$, proving (10).
 
