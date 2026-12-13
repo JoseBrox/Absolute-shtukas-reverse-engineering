@@ -1,0 +1,12 @@
+Command: python3 computations/CP-S-Alex/check.py
+Executed locally with Python 3, exact integers/fractions.
+SHA256(check.py): 18159aa3bf80bf5492410c389d56a8a7dfa3a4597e4e7830c0abc4a08ff9e6e2
+
+mask rows: 1101100 0000000 1110101 0111001 0000000 ; six contractions zero
+monomial reconstruction / conductor / determinant cases: 8610
+exact truncated-length cases: 6174
+Bockstein finite-group height layers: 28
+exact fractional allocation cases: 200
+moving-line local thickening cases: 24
+
+These are diagnostics only: not actual Galois lifts, local phases, supported mapping spectra, arithmetic surfaces, prime-tail asymptotics, or a kernel proof.
