@@ -111,6 +111,7 @@ References are not a priority certification. A citation may identify a **direct 
 ## Arithmetic logarithmic derivatives
 
 - H. Pasten, *Arithmetic derivatives through geometry of numbers*, Canad. Math. Bull. 65 (2022), 906–923, [DOI](https://doi.org/10.4153/S0008439521000990), Theorem 3.3, Conjecture 3.9, Corollary 4.6 and §5. The arithmetic Wronskian and relation-specific Leibniz maps are established background.
+- H. Pasten, *A bound related to the abc conjecture*, 1 December 2026, [arXiv:2612.02284v1](https://arxiv.org/html/2612.02284v1), Theorem 1.1, Lemmas 2.1, 3.1 and 4.1, and §§5.1–5.4. The statements and proofs in these sections were checked directly. IR10 credits the weighted evaluation and determinant argument, the arc second moment and the common-residue construction, and gives their selected-support adaptation with short-block prime selection. [IR10](research/independent/11-localized-height-bound.md)
 - R. Laniewski and K. Müller, *Pasten's arithmetic derivatives and the decomposition into gains*, [arXiv:2610.26490](https://arxiv.org/abs/2610.26490), October 2026. Its abstract reports exact Wronskian values and sharp weighted estimates. Chapter 18 contains self-contained proofs of the lattice identities it uses; no priority or full audit of this recent preprint is claimed.
 - A. Buium, *Arithmetic Differential Equations*, Math. Surveys Monogr. 118, AMS (2005), [DOI](https://doi.org/10.1090/surv/118); a different arithmetic differential calculus using Fermat quotients.
 
@@ -289,6 +290,7 @@ References are not a priority certification. A citation may identify a **direct 
 
 - The exact absolute kernel in [corrected GT24](research/grh-comparison/16-marked-prismatic-endpoints.md) uses Fontaine–Ouyang, formula (6.2.3) and Propositions 6.23–24, and Colmez–Nizioł §2.4.3. The normalization is $\tau^s/(p^b b!)$, $b=\lfloor s/(p-1)\rfloor$. [Fontaine–Ouyang](https://www.math.u-psud.fr/~fontaine/galoisrep.pdf#page=132) · [Colmez–Nizioł](https://webusers.imj-prg.fr/~pierre.colmez/logvanishing3.pdf#page=22).
 - [CB76–77](research/grh-comparison/55-actual-marked-evaluation-at-two.md) use the local and global duality in Milne I.2 and I.4.10, the actual CB72 Kummer matrices, the tame Tate representation, and the A175 global norm certificates. The modular lambda product independently identifies the local squareclass of $t$. [Milne](https://www.jmilne.org/math/Books/ADTnot.pdf) · [Kedlaya, Tate curve](https://kskedlaya.org/18.727/tate-curve.pdf) · [DLMF 23.17.7](https://dlmf.nist.gov/23.17.E7).
+- [IR3](research/independent/04-local-artin-evaluation.md) uses Brian Conrad, *Arithmetic moduli of generalized elliptic curves*, J. Inst. Math. Jussieu 6 (2007), 209–278. The canonical Tate torsion basis of §2.5, (2.5.2), and the pairing convention in the proof of Lemma 4.2.4 give the common Weil-pairing orientation under base change. [Author PDF](https://math.stanford.edu/~conrad/papers/kmpaper.pdf)
 - [GT35](research/grh-comparison/58-horizontal-cochain-traces.md) uses the relative GT31 cup comparison and its endpoint checks. For A170’s separate completed proper-bar comparison and C26’s root-stack transgression, see Binda–Lundemo–Merici–Park, Proposition 3.15, Lemma 4.4 and Theorem 4.12, and Mondal §3.4. [BLMP](https://arxiv.org/abs/2312.13129) · [Mondal](https://arxiv.org/abs/2405.12967).
 - [GT36](research/grh-comparison/59-translated-arithmetic-marking.md) uses Serre’s open-image theorem over number fields for the non-CM coefficient, the elliptic division polynomial and the actual RA104–107 family and regulator. The new valuations, saturation and separation of local conditions are computed on the translated classes. [Serre, *Propriétés galoisiennes des points d’ordre fini des courbes elliptiques*](https://doi.org/10.1007/BF01405086).
 
@@ -419,3 +421,209 @@ References are not a priority certification. A citation may identify a **direct 
 
 - Stacks Project [03QO](https://stacks.math.columbia.edu/tag/03QO), [03QP](https://stacks.math.columbia.edu/tag/03QP): strictly henselian finite local decomposition and finite direct image on the small etale site. Together with the classical smooth-group fppf/etale comparison and finite-flat subgroup quotient/smooth resolution, these give the precise ordinary excision proof in [AKS39](research/grh-comparison/109-ordinary-conductor-and-thick-exceptional-kummer.md), credited to Support. No higher syntomic excision theorem inferred. The same note gives elementary exact-order tests.
 - [CB108](research/grh-comparison/108-prescribed-digit-compact-support.md) uses the already cited finite Poitou–Tate duality and actual A44/A43 arithmetic. H04's logarithmic-form estimates are scoped specialist results, not independently reverified constants. [CP-082](checkpoints/CP-082-dual-digit-excision-and-exceptional-grid.md) records limitations.
+
+## Rational vector-extension leaves (IR12)
+
+- Barry Mazur and William Messing, [*Universal Extensions and One Dimensional Crystalline Cohomology*](https://doi.org/10.1007/BFb0061628), Lecture Notes in Math. 370 (1974), for the universal vector extension. IR12 gives the affine second-kind-differential frame and its explicit restricted Lie defect on elliptic curves.
+- Carlo Gasbarri, [*Analytic subvarieties with many rational points*](https://arxiv.org/abs/0811.3195), Math. Ann. 346 (2010), 199–243, Theorem 4.16 and Corollary 4.17; Mathilde Herblot, [*Algebraic points on meromorphic curves*](https://arxiv.org/abs/1204.6336), Definition 3.5, Proposition 3.6 and Theorem 6.1. Together with [Bost](https://www.numdam.org/item/PMIHES_2001__93__161_0/) and [Bost–Chambert-Loir](https://arxiv.org/abs/math/0702593v3), these are precedents for the prime size and finite-order algebraization interface. [IR12](research/independent/13-vector-extension-density.md) proves the stated weighted lower limit directly.
+
+## Pencils and arithmetic comparisons (IR27)
+
+- Christophe Soulé, [*On the abc conjecture*, arXiv:2611.05217v2](https://arxiv.org/abs/2611.05217v2), §§3, 5, 6, especially Propositions 8–9 and (28)–(36). The author identifies the false assertion about exceptional fibers on the version page. [IR27](research/independent/29-resultant-obstruction.md) uses the geometric construction and computes the corrected degree. No claimed abc inequality is used.
+- Pierre Deligne, *Le déterminant de la cohomologie*, in *Current Trends in Arithmetical Algebraic Geometry*, Contemporary Mathematics 67 (1987), 93–177, for the divisor and norm rules of the pairing. William Fulton, *Intersection Theory*, second edition (1998), §§3.3, 14.1, 15.2, for projective bundles, regular sections and Grothendieck–Riemann–Roch.
+
+## Rational determinants for near-top Bernoulli indices (IR28)
+
+- Toshiki Matsusaka, [*One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero*, arXiv:2611.36287v1](https://arxiv.org/abs/2611.36287v1), for the determinant strategy and finite multiple zeta value formulation.
+- Henrik Bachmann, [*There are infinitely many non-Wolstenholme and non-Wieferich primes*, arXiv:2612.09531v1](https://arxiv.org/abs/2612.09531v1), §§2–4, for the parity bases, endpoint sums, evaluation determinant and prime-number-theorem comparison. [IR28](research/independent/30-fixed-window.md) adapts this method to the unsmoothed weights starting at four, with different endpoints, pole multiplicities and local determinant bounds.
+
+## Squarefree conditions for exact Hodge minima (IR31)
+
+- S. W. Graham and G. Kolesnik, *Van der Corput's Method of Exponential Sums*, London Mathematical Society Lecture Note Series 126 (1991), for the classical derivative estimates and differencing method. [IR31](research/independent/33-exact-hodge-minima.md) includes the estimates and their proofs for the interval widths used there.
+
+## Integral lifts on algebraic relations (IR32)
+
+- C. L. Siegel's theorem on integral points, in the form of Aaron Levin, [*Siegel's theorem and the Shafarevich conjecture*, arXiv:1109.6070v2](https://arxiv.org/abs/1109.6070v2), Theorem 1. Applied to functions whose poles are exactly the exceptional branches on the smooth normalization.
+- The qualitative Subspace Theorem of W. M. Schmidt and H. P. Schlickewei, in the normalization of Jan-Hendrik Evertse and Roberto G. Ferretti, [*A further improvement of the quantitative subspace theorem*, arXiv:1008.2340v1](https://arxiv.org/abs/1008.2340v1), §1.1, (1.1). Only the two-dimensional qualitative specializations in IR32 §3 are used.
+- Annette Huber and Gisbert Wüstholz, [*Transcendence and linear relations of 1-periods*, arXiv:1805.10104v8](https://arxiv.org/abs/1805.10104v8), Theorem 9.7 and §12.3, for the period independence on a fixed cycle of an elliptic curve over the algebraic numbers. [IR32](research/independent/34-sharp-algebraic-approach.md) gives the differentials and explains the application to the derivative of the archimedean splitting function.
+
+## Finite permutation construction (SC1–SC3)
+
+- The finite étale algebra and trace pairing, the different and discriminant identities of Serre, *Local Fields*, III §6, and the classical Minkowski convex body theorem are the background for [SC1](research/independent/second-construction/finite.md) and [SC3](research/independent/second-construction/central.md). The modifications use the integral closures in each arithmetic fiber.
+- J. H. Silverman, *The Arithmetic of Elliptic Curves*, second edition (2009), [DOI](https://doi.org/10.1007/978-0-387-09494-6), III §§3–4, 6, 8, for the divisor criterion on an elliptic curve, multiplication and the Weil pairing. The translation commutator argument in SC3 proves perfection directly. The finite permutation definition and the comparison estimates belong to this independent experiment.
+
+## Congruence rigidity (SC4–SC5)
+
+- [SC4](research/independent/second-construction/rigidity.md) is in the tradition of polynomiality tests for integer sequences by congruences. It uses the elementary circular mean formula for a polynomial (Jensen's formula), the Sylvester determinant of the resultant and the prime number theorem. The multiplicity estimate and finite-interval argument are included. No polynomiality theorem for pseudopolynomials is assumed.
+- [SC5](research/independent/second-construction/permutations.md) uses the elementary convex-arc method of counting integral points by their successive differences, in the tradition of V. Jarník, *Über die Gitterpunkte auf konvexen Kurven*, Math. Z. 24 (1926), 500–518. The simultaneous-embedding argument is given directly and uses only the norm of an algebraic integer and Bézout's theorem.
+
+## Branch periods and supported morphisms (IR35–36)
+
+- B. Bhatt and J. Lurie, [*Absolute prismatic cohomology*, arXiv:2201.06120v1](https://arxiv.org/abs/2201.06120v1), Construction 5.5.3, Notation 5.5.4, Remarks 5.5.7 and 8.4.16, Theorems 7.5.6 and 7.6.2, and (46). Used for the multiplicative Hodge map, the Kummer class on units and the scheme/formal comparison.
+- B. Bhatt and A. Mathew, [*Syntomic complexes and $p$-adic étale Tate twists*, arXiv:2202.04818v2](https://arxiv.org/abs/2202.04818v2), Theorems 1.8, 4.15 and 5.1. The low-degree assertion is used on regular five-flat DVRs only. The localization statement applies more generally.
+- N. Kipp, [*A six-functor formalism for syntomic cohomology*, arXiv:2608.15744v1](https://arxiv.org/abs/2608.15744v1), §1.5 and Theorem 4.1.3. We use ordinary proper base change, twists, descent and mapping spectra of units. For the regular-equation scalar residue, [IR36](research/independent/38-supported-map.md) uses the precise [GT37](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a26553bc902baaeecc984869e18ca43cecc0be38/research/grh-comparison/62-vertical-cartier-endpoints.md) and [AP125–126](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3a87dff68e9fc4bae46e994df17c5521a24142a9/research/additive-period-geometry/69-absolute-cartier-residue-and-base-transfer.md) deformation arguments and their fixed-perfectoid comparisons. BLMP Theorem 3.22 is used on the smooth polynomial inputs only.
+
+## Ramified root trace (IR39)
+
+- Benjamin Antieau, Achim Krause and Thomas Nikolaus, [*Prismatic cohomology relative to δ-rings*, arXiv:2310.12770v2](https://arxiv.org/abs/2310.12770v2), Theorem 1.2(2), (3), (8), Corollary 6.11, Definition 7.8 and Remark 7.9. These provide the functorial relative syntomic fibers and the absolute comparison over the final perfect base of [IR39](research/independent/41-prismatic-trace.md).
+- Benjamin Antieau, Achim Krause and Thomas Nikolaus, [*On the K-theory of $\mathbb Z/p^n$*, arXiv:2405.04329v1](https://arxiv.org/abs/2405.04329v1), Construction 3.21, Lemmas 3.24, 3.26, Proposition 3.30, Lemma 4.14, Definition 4.23 and Proposition 4.24. IR39 uses their relative presentations, orientations and divided Frobenius formulas. The overlap and trace estimates are local deductions in the three displayed presentations.
+
+## Arithmetic discriminants and rational heights (IR42)
+
+- Atsushi Moriwaki, [*Inequality of Bogomolov–Gieseker's type on arithmetic surfaces*, arXiv:alg-geom/9305005v1](https://arxiv.org/pdf/alg-geom/9305005v1), Main Theorem, §§1.3, 1.6–1.9 and Lemma 7.1. The hypotheses, sign of the discriminant and induced-metric secondary form were checked in this version. [IR42](research/independent/44-two-modifications.md) constructs regular projective arithmetic surfaces and proves geometric generic semistability. The cited theorem is applied to smooth metrics before a limiting step. This is a separate application from the proposed rank-two Hodge comparison in CP-079.
+- Joseph Lipman, *Desingularization of two-dimensional schemes*, Ann. Math. 107 (1978), 151–207, and the [Stacks Project, Resolution of Surfaces, Theorem 14.5, Tag 0BGP](https://stacks.math.columbia.edu/tag/0BGP). We use the standard projective resolution theorem for excellent integral surfaces in the case of the finite normalization of a blown-up arithmetic surface. No assertion on higher-dimensional resolution is needed.
+
+## General height estimate (IR43)
+
+- Héctor Pasten, [*Shimura curves and the abc conjecture*, J. Number Theory 254 (2024), 214–335](https://doi.org/10.1016/j.jnt.2023.07.002). We use [Theorems 1.10 and 16.7 in arXiv:1705.09251v4](https://arxiv.org/html/1705.09251v4), which bound the product of the valuations of a primitive abc triple by $K_\varepsilon\operatorname{rad}(abc)^{8/3+\varepsilon}$. Both statements and the triple specialization were checked.
+- The common-residue construction in [IR43](research/independent/45-general-height.md) credits Pasten's [arXiv:2612.02284v1](https://arxiv.org/html/2612.02284v1), §§3–5. The proof of the general bound in IR43 uses IR42 for the height cost. It does not import the preprint's height estimate.
+
+## Number-field height estimate (IR44)
+
+- [IR44](research/independent/46-number-fields.md) uses the references for IR42 and the common-residue method credited in IR43. It uses the classical covolume formula for fractional ideals in the real and complex embeddings and Blichfeldt's lattice-point argument. The volume calculation and the counting proof are given explicitly. The quantitative estimate in §6 over the rationals also uses the above product theorem of Pasten. The general number-field theorem (1) is independent of that input.
+
+## The discriminant method at the first digit (IR45–46)
+
+- [IR46](research/independent/48-first-digit.md) uses the interval of Henrik Bachmann, [arXiv:2612.09531v1](https://arxiv.org/abs/2612.09531v1), and the determinant and finite-zeta framework of Toshiki Matsusaka, [arXiv:2611.36287v1](https://arxiv.org/abs/2611.36287v1), in particular the convention (1.2) for $Z_{\mathcal A}(5)$. The fifth-moment and generic projection arguments are in [IR37](research/independent/39-weight-four.md). The Bernoulli conclusion uses only the elementary moment specialization. The interpretation as the intrinsic cyclotomic order additionally uses CB62b.
+- [IR45](research/independent/47-archimedean-discriminant.md) gives the analytic estimates for the discriminant. It uses Jensen's formula, the Schwarz lemma, the Cauchy determinant identity, elementary Chebyshev bounds, the beta integral and Stirling's formula. The specific orthogonality identity and normalization are derived in §7. IR46 specifies the exact integer verification of the lower bounds, including the fraction-free determinant recurrence and the polynomial grouping by squarefree layers.
+
+## Logarithmic determinants and the Vojta targets (IR47)
+
+- [IR47](research/independent/49-logarithmic-lines.md) starts from [Alpöge’s statement archive](https://alpo.ge/statements_only.tar.gz), SHA-256 `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`. The local model uses standard Witt vector Frobenius, the conormal presentation of differentials and the monogenic different formula of Serre, *Local Fields*, III §6. The logarithmic generator is the marked trait case of logarithmic differentials. The finite permutation construction uses [SC1](research/independent/second-construction/finite.md), finiteness of the ideal class group and, for the optional archimedean balancing, Dirichlet’s unit theorem. No class number or regulator bound is used.
+
+## One more coordinate (IR48)
+
+- [IR48](research/independent/50-one-coordinate.md) uses Minkowski’s convex body and second theorems, the Dirichlet unit theorem for a finite set of places, elementary square classes and the local different bound of Serre, *Local Fields*, III §6. The estimates for the prime library and the interval sieve are proved directly. Principalization is used over characteristic zero only, by the classical resolution theorem of Hironaka applied to the blowup. The local log-Jacobian argument and comparison of the actual contact ideals are given in §3.
+
+## Jacobian minors and logarithmic comparison (IR49)
+
+- Dan Abramovich, Jan Denef and Kalle Karu, [*Weak toroidalization over non-closed fields*, arXiv:1010.6171v3](https://arxiv.org/html/1010.6171v3), Theorem 1.1, the description immediately following it and §2. [IR49](research/independent/51-jacobian-minors.md) uses their result over the rationals, with the inverse image of the marked boundary in the prescribed closed set.
+- The other geometric inputs are the principal-parts exact sequence, the projective Plücker embedding, Chow's lemma, resolution and the Weil height machine. The projection argument in §2 derives the height cost directly from the homogeneous resultant and interpolation. It uses no height inequality for rational points as a premise.
+
+## From rational points to bounded degree (IR50)
+
+- Frédéric Campana and Mihai Păun, [*Foliations with positive slopes and birational stability of orbifold cotangent bundles*, arXiv:1508.02456v4](https://arxiv.org/html/1508.02456v4), Theorem 1.4, Definition 5.1 and Lemma 5.2. [IR50](research/independent/52-degree-descent.md) uses their orbifold lattice and algebraic integrability criterion on an adapted cover, followed by the Abramovich–Denef–Karu input cited for IR49.
+- Stacks Project, [Abhyankar’s lemma for a regular divisor, Tag 0EYG](https://stacks.math.columbia.edu/tag/0EYG) and [purity of the branch locus, Tag 0BMB](https://stacks.math.columbia.edu/tag/0BMB). These are used on the locus of contact with a single component in characteristic zero, before spreading out the root chart.
+- OpenAI, [*Vojta’s conjecture and strong Bombieri–Lang*](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf), December 11, 2026, listed in the [December 12 release](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026). Related and stronger results in §§8–11 and a rational compact estimate in §13. Cited for comparison in IR50. Its results are not hypotheses of that reduction.
+
+## December proof audit (IR51)
+
+OpenAI’s [12 December 2026 release](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026), including the manuscripts on abc, Vojta, Zilber–Pink and ERH. See the [complete pinned source manifest](checkpoints/CP-IR51-december-audit.md) for all four manuscripts and their principal companions, with direct links and SHA-256 values. The [comparative audit](research/independent/53-december-audit.md) treats the new proofs as external inputs under examination. The tensor consequence uses Éric Gaudron and Gaël Rémond, *Minima, pentes et algèbre tensorielle*, Corollary 1.4(2). The descent uses Richard Pink, *Arithmetical compactification of mixed Shimura varieties*, §11.
+
+## Integral field interpolation (IR52)
+
+- [IR52](research/independent/54-field-interpolation.md) uses Minkowski's second theorem, the Brunn–Minkowski central section inequality and linear coarea, with their covolume factors displayed in §§2–3. The trace-dual convention is Serre, *Local Fields*, III §6. The determinant in (5) is a multivariate Bézoutian, here defined by telescoping differences. Its separation and the higher-jet interpolation formula are proved directly, without a resultant height bound.
+- The intended application uses the one-target obstruction and Witt jet conventions of the [Vojta preprint in the IR51 source manifest](checkpoints/CP-IR51-december-audit.md). No theorem of that release is used in the proof of IR52.1.
+
+## Varying-field Witt transfer (IR53)
+
+- [Pinned December sources](checkpoints/CP-IR51-december-audit.md). IR53 uses the polynomial witnesses and canonical twist of [V] Appendix B and §13, the jet separation of §12 and Appendix C, [V] §5 for the four-point comparison, and the inputs from [W] and [ACH] enumerated in [CP-IR53](checkpoints/CP-IR53-uniform-obstruction.md). All conclusions using those preprints are conditional.
+- The elementary geometry of numbers step is Minkowski's convex body theorem on products of intervals and disks, together with [IR52 §2](research/independent/54-field-interpolation.md). The simulation interval uses the prime number theorem. The splitting condition on good primes for the canonical twist uses Chebotarev for a finite extension at a time.
+
+## Polynomial masks and relative degree (IR54)
+
+- [IR54](research/independent/56-polynomial-masks.md) uses [IR53](research/independent/55-uniform-obstruction.md) and its cited inputs, the polarization and packet constructions of [W] §§5–7 and the congruent transport of [V] §4 at the [IR51 source pins](checkpoints/CP-IR51-december-audit.md). The rectangular degree, word and boundary estimates and the field presentation are proved in IR54 §§4–9.
+- The examples use the cyclotomic discriminant formula, Eisenstein's criterion over local fields, the different lower bound and its transitivity. For cyclotomic fields the bound also follows by differentiating $X^m-1$ at a primitive root and using that the different divides the derivative ideal in the maximal order.
+
+## Ramified q-Witt images and Euler evaluation (IR55)
+
+- [IR55](research/independent/57-qwitt-euler.md) and [IR55a](research/independent/57a-qwitt-smith.md) use Ferdinand Wagner, [*q-Witt vectors and q-Hodge complexes*](https://arxiv.org/abs/2410.23078), §§2.13–2.15, Lemmas 2.17 and 2.23, Corollaries 2.35 and 2.37, in the conventions of HQ1 and QL1. The tower hypotheses, comparison pins and finite checks are recorded in [CP-IR55](checkpoints/CP-IR55-qwitt-euler.md).
+- For the interpretation of the reduced derivative compare the local definition in [V] §10.1 at the [IR51 source pin](checkpoints/CP-IR51-december-audit.md). The estimate over all fields uses the local different inequality, the elementary Chebyshev bound and Stirling's formula.
+
+## The q-Witt trace dual (IR56)
+
+- [IR56](research/independent/58-qwitt-trace.md) uses the references for IR55 and the classical discriminant–different formula in Serre, *Local Fields*, III §6. The ordinary integral Witt addition polynomials are used on ghosts as in [WD1](manuscript/29-higher-layers-and-defects.md), and the cyclotomic product index is [C3c](manuscript/01-cyclotomic.md) with all thicknesses one. The two periodic defect groups are those of [QL3](manuscript/54-qwitt-refinement-and-limit.md).
+
+## Wild Frobenius recurrence (IR57)
+
+- [IR57](research/independent/59-wild-smith.md) uses the finite q-Witt inputs of IR55 and the classical ordinary $p$-typical Witt identities, including the integral addition polynomials used at [WD1](manuscript/29-higher-layers-and-defects.md). The auxiliary ordinary Witt calculation, reversal of ghosts, uniform finite precision and period argument are given in §§2–5. [CP-IR57](checkpoints/CP-IR57-wild-smith.md) records independent matrix checks.
+
+## Residue modifications and simultaneous tensor bounds (IR58)
+
+- [IR58](research/independent/60-residue-tensors.md) uses the references for IR49–50 on toroidalization and algebraic integrability, characteristic-zero log resolution and principalization, the Weil height machine and Minkowski's second theorem. The additional bound by filtrations in §5 uses the tensor reference at IR51. The primary argument there uses a simultaneous basis over the actual number field.
+- For the conditional applications see the [IR54 hypotheses](checkpoints/CP-IR54-polynomial-masks.md). The marked trait and trace dual use the local inputs of IR47 and IR55–56.
+
+## Effective consequences and statement comparison (IR59)
+
+- [The 41-statement map](checkpoints/CP-IR59/statement-map.md) uses the source list of [IR51](checkpoints/CP-IR51-december-audit.md), the December [Mumford–Tate manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf) and the standard conditional uniformity result of P. L. Pacelli, *Uniform boundedness for rational points*, Duke Math. J. 88 (1997), 77–102, on the fibered-power implication of Lang. The comparison only uses its qualitative conclusion.
+- [IR59](research/independent/61-recurrences.md) uses the algorithm of Theorem A at the Vojta pin of IR51, the classical height machine, resolution and principalization in characteristic zero, smooth projective refinements of rational fans, Kronecker approximation, Northcott finiteness and real closed field quantifier elimination. The determinant, stabilizer, effectivity and one-sided estimates used in the transfer are proved in the note.
+
+## Fourier interpolation and towers (IR60)
+
+- [IR60](research/independent/62-fourier-towers.md) uses the geometric, comparison and packet inputs at the exact source pins of [CP-IR53](checkpoints/CP-IR53-uniform-obstruction.md) and [CP-IR54](checkpoints/CP-IR54-polynomial-masks.md), together with the integer lattice bounds of [IR52](research/independent/54-field-interpolation.md). The formulas for multiplicative Hermite interpolation and the horizontal curve inside a unitriangular block are proved in §§3–4. The field enlargements use the classical different bound by the derivative of an integral generator, as in Serre, *Local Fields*, III.
+
+## Projective generators and relative normal closures (IR61)
+
+- [IR61](research/independent/63-small-generators.md) uses weighted Minkowski, the different and Artin conductor formulas in J.-P. Serre, *Local Fields*, Chapters III, IV and VI, and the elementary structure theorem for finite characteristically simple groups. Its quantitative group bounds, radical decomposition and height calculations are given in §§2–7. The conditional degree conclusions use the same inputs as [IR60](checkpoints/CP-IR60-fourier-towers.md).
+
+## Absolute slopes of the marked trace dual (IR62)
+
+- [IR62](research/independent/64-qwitt-slopes.md) and [IR62a](research/independent/64a-qwitt-simultaneous.md) use the local q-Witt and trace inputs of IR55–56, the cyclotomic discriminant formula, the product formula, Northcott finiteness, Mertens' estimates for primes and the prime number theorem. The Euclidean lattice bound is proved by Blichfeldt's packing argument in IR62 §4. The integral splitting criterion and both index filtrations are proved in these notes.
+
+## Exact q-Witt minima (IR63)
+
+- [IR63](research/independent/65-qwitt-minimum.md) uses the primitive incidence and discriminant inputs of IR62, Kronecker's theorem on algebraic integers with all conjugates on the unit circle, the supplementary law of quadratic reciprocity for two, Mertens' product theorem and the prime number theorem. The comparison with [TN2](manuscript/34-trace-norm-obstruction.md) keeps the change of trace normalization explicit.
+
+## Sharp q-Witt rank cost and exterior comparisons (IR64)
+
+- [IR64](research/independent/66-qwitt-rank.md) uses IR62–63, Mertens' estimates, the prime number theorem, Hölder's inequality and Cauchy–Binet. Its uniform sharpness statement is for the prescribed Parseval metric. The exterior minor identity and the two families of projections are proved in §§6–7.
+
+## Homogeneous q-Witt lifts of moving planes (IR65)
+
+- [The lift](research/independent/67-qwitt-planes.md) uses HQ1, QL1–5, IR55–56, the residue lattices of IR58, weighted Minkowski as in IR61 and IR62–64. [The divided-power calculation](research/independent/67a-qwitt-divided.md) uses the ordinary symmetric algebra over the integer lattice with its usual factorial denominators. Both notes specify their conductor, metric and normalization conventions.
+
+## Integral Gaussian divided powers (IR66)
+
+- [IR66](research/independent/68-qwitt-gaussian.md) builds on IR65 and IR65a. The Gaussian specializations, cyclic divisibilities, multinomial congruences and local-to-global image formula are proved there. Digit valuations use Legendre's formula.
+
+## Mean heights and exterior powers (IR67)
+
+- [IR67](research/independent/69-mean-height.md) uses weighted Minkowski and the propagation estimates of IR53, IR58, IR60 and IR61. Its new ingredients are the fractional-ideal packing and simultaneous clearing, and the optimization formula (12). The latter uses Dirichlet's unit theorem and finiteness of the ideal class group. The coefficient-norm and root estimates use Jensen's formula, Parseval and Rouché's theorem.
+
+## Logarithmic conormals and primitive contact (IR68)
+
+- [The conormal proof](research/independent/70-qwitt-conormal.md) uses HQ1, QL1 and IR47, IR55–56. Its local trace calculation uses the nondegenerate finite-field trace, the ordinary Witt carry and subtraction polynomials and elementary cyclotomic multiplicities. [Graph intersections](research/independent/70a-qwitt-graphs.md) use CF3, IR65 and the classical lower numbering of ramification groups, as in Serre, *Local Fields*, chapters IV and VI. [The primitive boundary](research/independent/70b-qwitt-boundary.md) works on the same good model traits as IR47 and IR58. All finite multiplicative graph and subdivision calculations are given there.
+
+## Tensor polygons of modified lattices (IR69)
+
+- [IR69](research/independent/71-tensor-polygon.md) uses Northcott's theorem and Galois descent for the arithmetic polygon. Its invariant-theoretic argument gives the details of the weight-hull criterion and determinant contractions used here. Standard inputs include Chevalley's constructibility theorem, singular value decomposition, Haar averaging on compact groups and the finite-dimensional double commutant theorem. For the classical methods see Mumford, Fogarty and Kirwan, *Geometric Invariant Theory*, and Weyl, *The Classical Groups*. For the general arithmetic tensor slope problem compare H. Chen, *Maximal slope of tensor product of Hermitian vector bundles*, and the work of Bost and Chen cited above. No optimal universal semistability assertion is used.
+
+## Fixed planes in q-Witt orders (IR70)
+
+- [The filtered recursion](research/independent/72-qwitt-filtered-planes.md) uses HQ1, QL1 and the Teichmüller divisibility test of IR55. The slope argument is given directly for the rational filtered space. [The global estimates](research/independent/72a-qwitt-prime-slopes.md) use the ordinary functional equation, finite-order continuation and class number formula for the Dedekind zeta function, Dirichlet's unit theorem, Mertens' estimates and the fixed-extension prime number theorem for Frobenius classes. For the last input see Lagarias and Odlyzko, *Effective versions of the Chebotarev density theorem*, in *Algebraic Number Fields*, 1977. The estimate uniform in the field is proved separately in §4.
+
+## Absolute q-Witt plane indices (IR71)
+
+- [The minimum and trace estimate](research/independent/73-absolute-planes.md) use HQ1, IR52 §2, IR70 and IR70a. Basic trace duality, the monogenic different and the different tower law are as in Serre, *Local Fields*, chapter III. [The sharp ramification calculation](research/independent/73a-qwitt-different.md) proves the necessary and sufficient coefficient criterion directly by imposing the individual cyclotomic conditions. The orbit-frame example uses the finite-field Moore determinant.
+
+## A fixed marked surface and sharp discriminant cost (IR72)
+
+- [The joint estimate](research/independent/74-marked-surface.md) uses the local splittings of AHE1–2 and the ordinary height and resolution conventions of IR47 and IR58. [The radical construction](research/independent/74a-hodge-all-sharp.md) and [the quadratic isogenies](research/independent/74b-hodge-quadratic.md) use the classical two-variable $S$-unit theorem for distinctness of the fields, density of irrational rotations, elementary Weierstrass changes, the period formula of AHE2 and the elliptic integrals of IR30. The sharpness direction is independent of the December preprints. The conditional converse uses [[V] Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L265).
+
+### CP-IR73 — Free q-Witt lattices
+
+[IR73](research/independent/75-free-envelope.md) uses the algebraic q-Witt inputs of [IR55](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f3bcdeb37160cb094d38f19b143c85f8e8c29f02/research/independent/57-qwitt-euler.md) §4.2, [IR56](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/894e4a131297e90bf900c44c476149ab7bbdfe2f/research/independent/58-qwitt-trace.md) §§2–5, [IR70](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2ab6dc6eb5b0e9c689363c0e5d5f3459f2826db5/research/independent/72-qwitt-filtered-planes.md) §§1–3 and [IR71](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6259b9576340eca1c48ffa724b8e9a06ccec6d1c/research/independent/73-absolute-planes.md) §5. No new external comparison theorem enters. [Checkpoint and exact tests](checkpoints/CP-IR73-free-envelope.md).
+
+## Oriented degree losses and signed positivity (IR74)
+
+[IR74](research/independent/76-oriented-degrees.md) uses Wagner's q-Witt operations through [HQ1](manuscript/47-higher-ramified-qwitt.md), [QL1](manuscript/54-qwitt-refinement-and-limit.md) and [IR68](research/independent/70-qwitt-conormal.md). The analytic input in [IR74a](research/independent/76a-spectral-samples.md) and [IR74b](research/independent/76b-algebraic-sign.md) is the classical signed explicit formula of [RS3–5](manuscript/17-ramified-spectral.md) with the sources listed there. The digamma difference integral follows by termwise integration of the partial fraction series, as in [NIST DLMF §5.9(ii)](https://dlmf.nist.gov/5.9#ii). The graph ideals at all conductors, the sampled one-sided rate and the finite algebraic matrix criterion are derived here. They leave the sign open.
+
+## The diagonal coefficient closure, its conductor and the weighted prime sum (IR75)
+
+[IR75a](research/independent/77a-half-discriminant.md) uses the classical completed Dedekind functional equation in the normalization of [IR70a §4](research/independent/72a-qwitt-prime-slopes.md). The proof retains the positive dual sum, applies the arithmetic and geometric mean inequality in the gamma convolution, and uses the ordinary Chebyshev and Mertens estimates. The application to $\zeta_K/\zeta$ in [IR75](research/independent/77-diagonal-closure.md) uses Artin formalism and the conductor-discriminant formula as in [Chapter 17](manuscript/17-ramified-spectral.md). [IR75b](research/independent/77b-maximal-plane.md) uses the actual adjacent Frobenius image of [IR55](research/independent/57-qwitt-euler.md).
+
+## Linear degree for division points (IR76)
+
+[IR76](research/independent/78-linear-degree.md) uses the geometric, packet and tensor inputs at the [IR51 pins](checkpoints/CP-IR51-december-audit.md) through [IR53](research/independent/55-uniform-obstruction.md), [IR60](research/independent/62-fourier-towers.md) and [IR67](research/independent/69-mean-height.md). The comparison with Theorem A of the Vojta manuscript in §7 is separate. The torus geometry uses the proof in [IR59 §2](research/independent/61-recurrences.md#2-a-determinant-bound-on-subvarieties-of-tori). For the height background see E. Dobrowolski, *On a question of Lehmer and the number of irreducible factors of a polynomial*, Acta Arith. 34 (1979), 391–401, and F. Amoroso and S. David, *Le problème de Lehmer en dimension supérieure*, J. reine angew. Math. 513 (1999), 145–179. [IR76a](research/independent/78a-weak-pair-height.md) proves the weaker bounds needed here. Its relative Vandermonde argument is in the spirit of Cantor and Straus, as in the one-prime argument in the [December monodromy manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L1413-L1439). The cyclotomic factor argument uses conjugate reciprocal polynomials and the product formula. No Lehmer conjecture, effective upper height estimate or uniform Kummer index theorem is assumed.
+
+## A growing number of generators in the all-degree estimate (IR77)
+
+[IR77](research/independent/79-growing-degree.md) uses the geometric and adelic inputs listed in [CP-IR53](checkpoints/CP-IR53-uniform-obstruction.md). In particular it uses the [sign array](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1959-L1989) and [residue convexity](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L4094-L4125) of the December abc manuscript and adapts the [test with a distinguished position](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L2279-L2786) of the Vojta manuscript. The enlargement of the polynomial degrees, passage to the whole ring and choice of endpoints for the two decoded errors are detailed in §§2, 3 and 5 of IR77. The field presentation is from IR52 and IR54.
+
+## A one-point correction on the embedded cone (IR78)
+
+[IR78](research/independent/80-single-point.md) uses [the identity in the derivative ideal](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L3383-L3549), [transference and the discrepancy correction](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L3566-L3914), [the product of the two kinds of jets](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L4124-L4261), [Witt substitution](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L6432-L6482) and [the undifferentiated multicone polynomials](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L8418-L8604) in the December Vojta manuscript pinned in CP-IR51. The field version of transference in §2 uses Minkowski's second theorem on a lattice and its Euclidean dual, as in the rational argument in that manuscript. The small combining rows use the short integers of IR52 and the balancing argument of IR53.
+
+## Effective search over all number fields (IR79)
+
+[IR79](research/independent/81-effective-degree.md) uses the [proof search](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L795-L942), [height comparisons](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L1105-L1209) and [descent by absolute differentials](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L4837-L4932) of the December Vojta manuscript. [IR79a](research/independent/81a-transfer-models.md) states the numerical exclusion and the precise geometric input using its [canonical twist](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L6569-L6752) and [Appendix B](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L8239-L8616). [IR79b](research/independent/81b-simulation-scales.md) uses the transport results of IR77 and the corrections of IR78. For the projective modifications and toroidal maps see the entries for IR48 and IR49. No final Diophantine inequality from the December papers is used.

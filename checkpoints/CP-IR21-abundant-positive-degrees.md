@@ -1,0 +1,17 @@
+# CP-IR21 — Abundant positive marked degrees and a sharper exceptional count
+
+Independent all-lines experiment, branch `research/independent-all-bottlenecks`, BN-01/06 and F0.5c, scope issue #20. Use the actual all-channel indexed lattice, period and mixed comparison inputs for even weights $4\le k\le K=\lfloor(1+\log c)^{1/5}\rfloor$, the CB98 finite boundary lattice, and the CB100 real Deligne norm with CB46 regulator rank. Main pin `a26553bc902baaeecc984869e18ca43cecc0be38`, C39 pin `3a87dff68e9fc4bae46e994df17c5521a24142a9`, and IR19 at `eaa630c4f8aa82020e7cc5625aa390e9c9a6b969`. [Issue #20](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/20) · [CP-IR19](CP-IR19-arithmetic-degree-tail.md) · [CB46](../research/grh-comparison/27-all-weight-real-rank.md) · [CB100](../research/grh-comparison/95-real-deligne-compact-support-and-second-digit.md)
+
+**Theorem on these inputs.** For every fixed $\epsilon>0$ there is $\delta(\epsilon)>0$ such that, uniformly for $\lambda\ge0$ and sufficiently large $X$, the number of primitive triples $1\le a\le b$, $a+b=c$, $X\le c<2X$, with fewer than $\delta K$ original weights of degree greater than $-\lambda$ is at most
+
+$$
+O_\epsilon\left(X^\epsilon\left(X^{4/3}e^{-\lambda/3}+X^{14/11}e^{-2\lambda/11}\right)\right).
+$$
+
+In particular at least $\delta K$ weights have positive degree simultaneously, within a single band chosen for that triple, outside $O_\epsilon(X^{4/3+\epsilon})$ exceptions. [Theorem and hypotheses](../research/independent/23-abundant-positive-degrees.md)
+
+**Common weights and costs.** The disjoint depth windows of CB58.2 give one band of length comparable to $K$ with tolerance-dependent constant. CB66.1 bounds the actual finite index, with the original source and mixed saturation allowances retained. AP105.5 at $p\le\lfloor\sqrt L\rfloor$ makes the mean small-prime cost sublinear on this same band. After the corresponding deletion, all remaining deep terms beyond the cutoff cost at most twice their excess $U$ up to $o(\log c)$. The real factor in CB100 is charged at each weight. The resulting bad-triple criterion is $V+3U\ge\log(ab)+\lambda$ up to the tolerance and sublinear error, where $V$ is the other excess. [CB58.2](../research/grh-comparison/34-weighted-abundance-mixed-saturation.md#abundance-at-a-prescribed-epsilon-height-tolerance) · [CB66.1](../research/grh-comparison/39-nonmatching-and-deep-residual.md#cb66-only-deep-active-primes-need-remain-in-the-cyclotomic-inverse-residual) · [AP105.5 at C39](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3a87dff68e9fc4bae46e994df17c5521a24142a9/research/additive-period-geometry/58-class-number-averaging-and-marked-lifting.md#ap105c-sharper-root-removal-mean-and-simultaneous-summed-budget)
+
+**Count.** Combine separation of primitive slopes at fixed powerful parts with the reciprocal-radical three-pair Hölder estimate of IR19. The deep support has log radical $o(\log X)$, which improves the slope error. Interpolating it with the Hölder bound in proportions $8/11,3/11$ gives the second term. The count is uniform over the allowed choices of band for each triple. [Counting proof](../research/independent/23-abundant-positive-degrees.md#2-counting-the-exceptional-triples)
+
+**Remaining scope.** The proof gives a per-triple abundance statement away from the counted exceptions on the pinned domain. A uniform lower estimate on those exceptional triples, a summed unnormalized cost bound, and the global supported comparison remain open. Independent review is pending.

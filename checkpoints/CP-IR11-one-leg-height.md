@@ -1,0 +1,14 @@
+# CP-IR11 — One-leg concentration and a restricted height bound
+
+Independent experiment, BN-01 and BN-07, branch `research/independent-all-bottlenecks`, scope issue #20. Main pin `a26553bc902baaeecc984869e18ca43cecc0be38`. Use the evaluation, height and arc lemmas audited in IR10 at `0339a0a02a1b21a85df4b5b7068d8426c701a0d1`, based on Pasten's arXiv:2612.02284v1, §§2–5. The product-of-valuations input is Pasten, J. Number Theory 254 (2024), 214–335, with exact statements at Theorems 1.10 and 16.7 of the checked arXiv:1705.09251v4. [Issue #20](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/20) · [CP-IR10](CP-IR10-localized-height.md) · [December 2026 source](https://arxiv.org/html/2612.02284v1) · [Published product bound](https://doi.org/10.1016/j.jnt.2023.07.002) · [Checked v4](https://arxiv.org/html/1705.09251v4)
+
+[IR11](../research/independent/12-one-leg-height-bound.md) gives a uniform bound for the modulus $Q_n(T)=\prod_{p\mid n}p^{\lfloor v_p(n)T/H\rfloor}$ of any one leg. Here $H=\log c$, $L=\log H$, and $W=\log\operatorname{rad}(abc)$. If $L\ge C(1+t_n)\log(2+W)$, with $t_n$ counting exponents above $\sqrt H$ in the other two legs, then $\min(L,\log Q_n(T))\le CT/\log T$ for every $10\le T\le H$. Above the threshold $C'\sqrt{W\log(2+W)}$ it applies simultaneously to every leg. In particular, when $T/\log T\le L/(2C)$, the power mass of exponents at least $H/T$ in any leg is at most $2CH/\log T$.
+
+If selected primes carry at least $\kappa H$ of a leg's power mass and $V$ is ten plus their log radical, the modulus estimate gives $L\ll_\kappa (1+t_n)\log(2+W)+V/\log V$ and $L\ll_\kappa\sqrt{W\log(2+W)}+V/\log V$. In particular $V=10+\min(\log\operatorname{rad}(b),\log\operatorname{rad}(c))$ is admissible with absolute constants. This sharpens the general December 2026 bound on families with $V=o(W)$. Pasten's 2024 least-largest-prime estimate uses a different support cost and provides a complementary comparison. [2024 largest-prime estimate, Theorem 1.4(2)](https://doi.org/10.1007/s00222-024-01244-6)
+
+Status is **proved here** on the cited unconditional inputs, with independent review pending. The proof uses coordinate-dependent rounding with a common box, gcd normalization of the correction factors, the direct dyadic prime selection and Pasten's sloped-strip height inequality. The published product bound controls the number of large coordinates. The theorem leaves the general linear radical-height inequality, the actual marked comparison, and the Hodge Milestone 2 estimate open.
+
+## Next steps
+
+1. Determine whether the one-leg concentration estimate bounds the remaining power mass on the calibrated critical families with the original height and surplus.
+2. Review the height transfer to the project’s actual marked and Hodge objects, retaining finite and real costs and every condition of the relevant promotion gate.

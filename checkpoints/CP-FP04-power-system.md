@@ -1,0 +1,24 @@
+# CP-FP04 — A power system with explicit horizontal splitting indices
+
+Independent experiment, branch `research/independent-all-bottlenecks`, scope issue #20. Experiment main pin `a26553bc902baaeecc984869e18ca43cecc0be38`. The first-principles predecessor CP-FP03 is at `da1f4f3df31e7138889420a9275254068ce4ea9e`. The calculation uses the cyclic order and power maps of FP1–3 and the integral exact sequence of FP13. [Issue #20](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/20) · [CP-FP01](CP-FP01-cyclic-lattices.md) · [CP-FP03](CP-FP03-incidence-and-splitting.md) · [Standalone handoff](../research/independent/first-principles/HANDOFF.md)
+
+**FP14–15 — The power-compatible category and exact sequence.** The proposed category keeps the full degree $nN$ of each Kummer equation and compares the graphs by explicit integral power maps with a corrected semilinear arrow. FP13 gives an exact sequence on the entire power system. Its two arrow norms are bounded by $2\sqrt2\max(u,|v|)^{1/N}$ at every graph with the specified length scales. The underlying lattices have a compatible integral section. The horizontal scalar splitting ideal on graph $n$ is $c_n B_n$, where $c_n=u^n-(-v)^n$. The compatible ideal through graph $M$ is $L_M B_1$ with $L_M=\operatorname{lcm}_{n\le M}|c_n|$, and it is zero on the full system. [Power system and splitting](../research/independent/first-principles/power.md#fp14-the-base-its-graphs-and-the-lattice-data)
+
+**FP16–18 — Height and contact growth.** Homogeneous cyclotomic factorization gives $L_M=\prod_{d\le M}|\Phi_d(u,-v)|$, and the normalized logarithmic index divided by $\Delta_M=\sum_{d\le M}\varphi(d)$ tends to $\log\max(u,|v|)$. Base contacts recover $\log\operatorname{rad}(|c_1|)$. At fixed $(u,v)$, the sum of residual contact lengths from steps $n\to mn$ with $mn\le M$ grows as an explicit constant times $M\log M$. These contacts see primes up to $M$, whose full multiplicities still account for an asymptotically vanishing fraction of the quadratic splitting index. If the destination is unrestricted, the prime-step contacts detect $\operatorname{rad}(L_M)$. The weighted excess of the Wieferich valuations then accounts for the difference from $\log L_M$, up to the stated lower-order error. [Splitting index and contacts](../research/independent/first-principles/power.md#fp16-the-growth-of-the-scalar-splitting-index)
+
+**FP19 — The inverse-sector quotient.** For $\ell=\operatorname{lcm}(1,\ldots,M)$ and $Q_M(Z)=\prod_{d\le M}\Phi_d(Z)$, the inverse-sector quotient by $Q_M$ is free of rank $\Delta_M$ over $\mathbf Z/c_1\mathbf Z$. Its full and base-reduced lengths are $\Delta_M\log|c_1|$ and $\Delta_M\log\operatorname{rad}(|c_1|)$. On the balanced ray $(u,v)=(c,-a)$ the difference between the forward splitting index and the full inverse length lies between $-2M$ and $\Delta_M\log2+2M$. The remaining vertical length is $\Delta_M\log(b/\operatorname{rad}(b))$. [Inverse sector](../research/independent/first-principles/power.md#fp19-an-inverse-sector-quotient-with-exact-reduced-size)
+
+**Literature comparisons.** The scalar cyclotomic factorization in FP16 uses the classical identity underlying lcm growth for divisibility sequences. Bateman, Kalb and Stenger's lcm limit and Akiyama and Luca's work on Lucas subsequences are comparison points for the scalar arithmetic. The calculation on this branch identifies that scalar lcm through horizontal splittings in the specified power system. The precise overlap of statements is a matter for review. [Bateman–Kalb–Stenger](https://doi.org/10.2307/2695513) · [Akiyama–Luca](https://doi.org/10.4064/aa161-4-2)
+
+**Status and checks.** Written proofs in the proposed category and the stated arithmetic scopes, with independent review pending. The uniform comparison with the three base radicals and the project's marked comparison gates remain open. From the repository root, `python3 -B research/independent/first-principles/check_power.py` checks 68 signed primitive pairs, 214,200 graded products, 36,720 power images, 952 CRT and index identities, 1,700 base contacts, 952 aggregate counts, 23,800 local valuations, 476 inverse remainders and 63 balanced bounds. [Exact finite checks](../research/independent/first-principles/check_power.py)
+
+| File | SHA-256 |
+| --- | --- |
+| `power.md` | `38b9fedb0d87eca7019e9d382b390ccbb5a51e19aca6b4ed7c024fc987ae55b8` |
+| `check_power.py` | `a5cca3b2c4fcf14ae14cc303688302e6adabe011f31d47fb7f9e14d7f9e17d20` |
+| `HANDOFF.md` | `f67f4f810ecdbaf9033cda92aef10f8b42e239e8ddaf7ba1c1c4c65a0d0331b0` |
+
+## Next steps
+
+1. Seek a uniform bound charging the balanced inverse vertical length while retaining the other two base legs and the prescribed exponent increment.
+2. Before transferring the candidate category to the project’s marked lattices, specify an integral comparison with the original endpoints, marks and finite and real costs.
