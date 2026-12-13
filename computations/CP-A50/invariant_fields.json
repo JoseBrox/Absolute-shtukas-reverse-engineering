@@ -1,0 +1,14 @@
+{
+  "markedMatrices": 2048,
+  "tests": 4096,
+  "stabilizerOrders": [
+    128,
+    128
+  ],
+  "fieldDegrees": [
+    16,
+    16
+  ],
+  "pure43ResidueDegreeEven": true,
+  "modified43ResidueDegreeOne": true
+}
