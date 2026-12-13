@@ -4,6 +4,8 @@
 
 **Research overview:** [main bottlenecks](BOTTLENECKS.md) · [independent all-lines research experiment](INDEPENDENT_RESEARCH.md) · [current ordinary assignments](mailbox/CURRENT.md).
 
+**Conditional all-degree Vojta-type estimates (IR77–79):** [the reviewed proof package](research/all-degree-vojta/README.md) develops a single exceptional locus and subpower field-degree loss, with a conditional proof-search effective variant. It uses precisely named intermediate tensor/Witt results from the December manuscripts; their full proofs have not been independently certified here. No unconditional cornerstone, sharp discriminant term or polylogarithmic field cost is claimed. [CP-S05](checkpoints/CP-S05-IR77-79-reviewed-transfer.md).
+
 An independent research programme in arithmetic geometry. We work backwards from strong announced arithmetic inequalities and ask what geometric structures could explain them together. The objective is a theory with independently provable foundations, not a relabelling of its desired consequences.
 
 **Main research direction:** [Weil-type arithmetic base and intrinsic differentials (F0.7a)](research/grh-comparison/83-arithmetic-base-pointed-fw-cotangent.md) is now a co-primary foundational investigation, coordinated with [additive-period geometry and arithmetic Milnor–Wood](#main-research-direction--additive-period-geometry-f05c-c) and GRH covolume comparison. The actual marked elliptic and nonabelian coefficients remain the implementation and calibration tests. No global cornerstone or absolute-base identification is established.

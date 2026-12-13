@@ -1,0 +1,1 @@
+{"witt_character_jets":56,"nonunit_denominator_identities":56,"omitted_scaling_negative_controls":45,"exact_dirichlet_moments":128,"prime_independent_mesh_checks":300,"rational_short_row_lattices":390,"quadratic_trace_dual_tests":800}

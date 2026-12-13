@@ -86,3 +86,8 @@ The [consolidated parallel F0.5c research archive](F0-5c-parallel-research.md) n
 See the [concurrent F0.5c integration map](F0-5c-integration-map.md) for pinned branch checkpoints, overlap and the proposed review sequence.
 
 When a checkpoint is resolved, retain it as an audit trail and link the subsequent proof or correction. Never store raw chats, private data, credentials or unlicensed files here. A checkpoint may contain a conjectural route only if it labels its assumptions and gaps.
+
+## Selective independent-experiment review
+
+- [CP-S04](CP-S04-IR77-uniform-transport.md): historical independent IR77 transport consolidation; conditional, revised proof integrated by CP-S05.
+- [CP-S05](CP-S05-IR77-79-reviewed-transfer.md): scoped audit, strengthened lemmas and selective integration of the conditional all-degree comparison. [Public dossier](../research/all-degree-vojta/README.md). No unconditional promotion.

@@ -15,6 +15,8 @@ The [master plan](MASTER_PLAN.md) and [proof-status ledger](manuscript/STATUS.md
 
 ## At a glance: what changed
 
+**CP-S05 update:** the [IR77–79 dossier](research/all-degree-vojta/README.md) is now integrated on main as a conditional, scoped-reviewed package. BN-11 records the qualitative and conditional proof-search effective variants; no unconditional central gate passes.
+
 1. **BN-05: original fixed-fiber ideal decision reportedly solved.** IR15–17 give a genuine integral reference lift, a nonzero next digit, and exact zero two-zero ideal at AT-1. Review the proof rather than repeat the same discovery calculation. One finite-precision torsion bit and further scalar data remain open.
 2. **BN-01 and BN-07: revised after negative breakthroughs.** IR25 obstructs uniform cheap positivity on the specified original detector; IR30/38 refute the unrestricted sharp Hodge-size strategy. IR42–44 supply a promising independent arithmetic-surface mechanism. The global conductor-height and same-object degree objectives are not abandoned.
 3. **BN-03/04: partial construction plus genuine obstructions.** The ordinary/scalar pieces are substantially developed; the original proper-source/positive-support realization faces IR36/41's reported obstructions. Construct a different admissible higher realization or prove its precise joint obstruction. Keep C's map and E's simultaneous cup operation distinct.
@@ -212,32 +214,37 @@ Keep H independent of C/E/D; seek genuine residue-degree positivity or another a
 
 ## BN-11 — Uniform field-degree control, effective comparison and announced targets (F0.5d/F0.6)
 
-**State: newly separated bottleneck, already present in the wider master plan; significant conditional advances, no unconditional all-field/effective theorem.**
+**State: conditional all-degree qualitative and proof-search effective estimates integrated after scoped review (CP-S05); the unconditional and polylogarithmic/sharp quantitative targets remain open.**
 
-**Problem:** obtain the logarithmic comparison with one proper exceptional locus across varying number fields and a sufficiently small, explicit degree/discriminant loss. Then establish the required generalizations, numerical/effectivity bounds and exact announced-target implications. Reproving a bounded-degree theorem separately at each degree ceiling is not a uniform exceptional locus or uniform bound. This is not the same problem as proving a fixed-fiber or fixed-field positivity estimate.
+**Problem:** obtain the logarithmic comparison with one proper exceptional locus across varying number fields and a sufficiently small, explicit degree/discriminant loss. Then establish the required generalizations, numerical/effectivity bounds and exact announced-target implications. Reproving a bounded-degree theorem separately at each degree ceiling is not a uniform exceptional locus or uniform bound.
 
-**Progress:**
+**Progress:** the [reviewed IR77–79 dossier](research/all-degree-vojta/README.md) contains the selectively integrated proof package and exact external hypotheses.
 
-- [IR49](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/research/independent/51-jacobian-minors.md) reduces a logarithmic comparison to a Jacobian-minor bound with actual projection losses. IR50, IR52–54, IR58–61 and IR67 develop degree descent, controlled field interpolation, simultaneous tensor-plane transfers and small-generator/tower costs. In several cases the sharper costs apply only to fields with suitably controlled generators or solvable normal closure.
-- [IR76](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/checkpoints/CP-IR76-linear-degree.md) gives reported linear degree bounds for Fermat curves and common-power torus division loci, conditional on the December tensor/Witt inputs except for its unconditional multiplicative-rank-one bound. The latter is a separate arithmetic deduction; the unrestricted comparison is conditional.
-- [IR77](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/checkpoints/CP-IR77-growing-degree.md) strengthens IR54 to a *single* conditional estimate with fixed geometry, one exceptional locus and constants valid for all fields:
+- [IR77](research/independent/79-growing-degree.md) gives one conditional qualitative field error of order
   $$
-    h_{K_Y+D_Y}(P)\le N_S^{(1)}(D_Y,P;F)+\varepsilon h_A(P)
-       +C'(R+\delta_F)\exp\left(
-       \frac{CR}{(1+\log(2+R))^{1/(2s-2)}}\right),
+  (R+\delta_F)\exp\left(\frac{CR}{(1+\log(2+R))^{1/(2s-2)}}\right)
   $$
-  where $d=[F:\mathbf Q]$, $\delta_F=d^{-1}\log|\operatorname{disc}F|$, $R=1+\log(2d)$ and $s\ge2$ is the fixed Witt-length bound. The error divided by $1+\delta_F$ is subpower in $d$. This is a proposed proof on the precise IR53/IR51 external comparison/packet/geometric-witness inputs. It does not achieve the desired polylogarithmic field cost, effective constants or a sharp discriminant term.
-- [IR51](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/research/independent/53-december-audit.md) compares the December external abc, bounded-degree Vojta/strong Bombieri–Lang, effective Zilber–Pink and Dedekind ERH manuscripts with the announced Lean statement quantifiers and numerical targets. The external proof inputs (especially adelic comparison for tensors and Hodge filtrations, Theorem A.1, and the Witt/packet constructions) have not been independently fully verified by the project's audit. Do not credit a published or formalization claim as a project theorem without checking its actual hypotheses, formalization scope and proof.
+  for all fields with one proper exceptional locus, where $R=1+\log(2d)$, $d=[F:\mathbf Q]$ and $\delta_F=d^{-1}\log|\operatorname{disc}F|$. The standalone [IR77-U](research/independent/79a-uniform-transport.md) supplies the simultaneous rank, congruence and joint-height comparison. R77-C excludes a polylogarithmic cost by parameter tuning alone within this sufficient-cost architecture.
+- [IR78](research/independent/80-single-point.md) constructs the conditional one-point Witt correction even in the vanishing case; the CP-S05 review gives sharper trace-dual short rows and finite avoidance at the fixed elimination degree.
+- [IR79](research/independent/81-effective-degree.md) gives a conditional computable exceptional cut and integers $b,C$ with error
+  $$
+  C(R+\delta_F)\exp(R/L_{2n-1}(R)^{1/b}),\qquad
+  L_0(R)=R,\quad L_{j+1}(R)=1+\log(2+L_j(R)),
+  $$
+  in dimension $n>0$. Both field errors divided by $1+\delta_F$ are subpower in $d$. The effective variant uses a weaker iterated-log rate and an unimplemented proof-search procedure, not explicit numerical bounds.
+- The [CP-S05 audit](research/independent/81c-review-and-refinements.md) supplies prime-independent geometric moment/mesh improvements, a precise finite-fragment proof-search convention, and scope-limited verification of the new deductions. The full external December intermediate proofs and inherited geometric transfer have not been independently fully certified. No final Diophantine inequality is used as a premise.
 
 **Needed breakthrough:**
 
-1. Audit those decisive external inputs and the conditional transfers of IR53–77 independently (kernel verification of any relevant Lean proof and axiom/statement inspection where available, separate from paper review). Avoid circular use of final target inequalities.
-2. Replace IR77's subpower factor by a fixed power of $\log(2d)$ times $1+\delta_F$, uniformly over arbitrary fields with one proper exceptional locus. The explicit current obstruction is the comparison loss growing exponentially in the packet parameter when the number of short generators approaches order $\log d$; see IR77's final two tasks. Retain actual discriminant/mark charges, both normalized comparison directions and all tensor planes where claimed.
-3. Establish effective control of exceptional equations, constants, field/model/height parameters and the prescribed numerical tower bounds; verify each downstream statement with its true quantifiers. IR51's source map distinguishes bounded degree from unrestricted fields and explicit variants. The separate analytic and absolute-base goals are not consequences merely of verifying some external Diophantine theorems.
+1. Independently establish or verify the external intermediate proof chain, the inherited geometric application and the exact recursive proof-search encoding. Kernel verification and axiom/statement inspection remain separate from this scoped paper audit.
+2. Replace the subpower factors by a fixed power of $\log(2d)$ times $1+\delta_F$, uniformly over arbitrary fields with one exceptional locus, and achieve the required discriminant coefficient. A new small-alphabet/transport or small-chart mechanism is needed; retain all actual finite, real and mark costs.
+3. Compute actual exceptional equations and constants, improve the effective loss to the stronger qualitative rate if possible, and verify the prescribed numerical tower bounds and downstream statements with their actual quantifiers. Neither conditional estimate identifies the absolute base or higher supported marked comparison.
 
-**Read:** [master plan](MASTER_PLAN.md), [CP-IR51 source audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/checkpoints/CP-IR51-december-audit.md), [IR53](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/research/independent/55-uniform-obstruction.md), [IR54](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/research/independent/56-polynomial-masks.md), [IR60](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/research/independent/62-fourier-towers.md), [IR67](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/research/independent/69-mean-height.md), [IR76](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/research/independent/78-linear-degree.md), [IR77](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/270534f7fbd422b7e55f006fb1e8a28285e9fc56/research/independent/79-growing-degree.md).
+**Read:** [public dossier](research/all-degree-vojta/README.md), [CP-S05](checkpoints/CP-S05-IR77-79-reviewed-transfer.md), [IR77](research/independent/79-growing-degree.md), [IR78](research/independent/80-single-point.md), [IR79](research/independent/81-effective-degree.md), [CP-IR51 source audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/328e472550620b4750ca10b53ce7845e4556503f/checkpoints/CP-IR51-december-audit.md), [master plan](MASTER_PLAN.md).
 
 ## Resolution and revision record
+
+- **Conditional selective integration (CP-S05):** [IR77–79](research/all-degree-vojta/README.md) with standalone transport, short-row and finite avoidance lemmas, geometric moment/mesh refinements and the proof-search clarification. No unconditional promotion; external proof verification, practical numerical bounds and polylogarithmic/sharp losses remain open.
 
 - **Integrated before this update:** H Milestone 1 (CP-HM1); prescribed mod-four boundary zero/F7 existence test on the original AT-1 inputs (A43/CB107). No new integration decision is made here.
 - **Reported fixed-fiber completion, audit pending (13 December):** IR17 answers BN-05's original ideal question with zero ideal. Keep the exact statement and review queue; leave its genuinely narrower finite-boundary problem open.

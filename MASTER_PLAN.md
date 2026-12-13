@@ -4,6 +4,8 @@
 
 **Agent coordination:** [current assignments](mailbox/CURRENT.md), [live mailbox](mailbox/README.md), [C-039](mailbox/additive-geometry.md) (actual supported geometry), [A-039](mailbox/cornerstone.md) (nonabelian arithmetic), [E-037 / RAG-P1](mailbox/relative-addition-geometry.md) (relative deformation geometry), [H-004 / AHE-P1](mailbox/arithmetic-hodge-extension.md) (independent arithmetic Hodge-extension route); [D-004](mailbox/main-d.md) leads F0.7a and independent matched estimates/integration, with [S-004](mailbox/support.md) independent bounded audit. [B-014](mailbox/capacitary-leaves.md) is conditional secondary work. Carbon remains paused; no active task until reactivation. Keep branches independent.
 
+**CP-S05, conditional transfer route (F0.5d/F0.6; BN-11):** [IR77–79 reviewed dossier](research/all-degree-vojta/README.md). Conditional single-locus subpower field error and proof-search effective variant, with the full external intermediate proof chain and effectivity encoding still requiring verification. The sharp discriminant, polylogarithmic loss and intrinsic P0 comparison remain open. No operative assignment is changed.
+
 ## P0 — Foundational proofs (highest priority)
 
 | ID | Goal / subgoal | Status | Acceptance criterion |
