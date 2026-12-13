@@ -1,0 +1,10 @@
+local selected-row/kernel/saturation cases 45
+native determinant carry tests weights 1..16; weight-four coarse exponents [0, 1, 1, 2, 2]
+weight-four integral cup scalars [12, 3, 2, 3, 12] determinant factor 2592
+deficit triple 121 48234375 48234496 N 53130 minimal model (1, 12058654, 0, 364773376, 0) m_min 766084 shadow 8327/131072
+x=N*A/pi [0.069034591018, 0.069034591019] signed minimizing y [-0.004606597447, -0.004606597446] e^(2h) [244975.801309, 244975.801310]
+joint row image index 106260 least real right-inverse norm [5.121236941446, 5.121236941447]
+finite-real local minimum multiplicative cost [544182.637398, 544182.637399] cost/e^(2h) [2.221373027415, 2.221373027416]
+adapted flag (1,) exp(2*total angle charge) [1.007954488166, 1.007954488167]
+adapted flag (-1,) exp(2*total angle charge) [1.015566778139, 1.015566778140]
+adapted flag (1, -1) exp(2*total angle charge) [1.000214583237, 1.000214583238]

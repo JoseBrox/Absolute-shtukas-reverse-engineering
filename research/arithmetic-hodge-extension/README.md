@@ -33,3 +33,7 @@ Milestone 1 is integrated on main at [CP-HM1](https://github.com/JoseBrox/Absolu
 ## CP-H08
 
 [AHE38](23-short-basis-and-trace-field-cost.md) sharpens CP084-T and the trace field charge on actual Hodge lattices. [AHE39](24-pell-primitive-order-radical-gain.md) proves divisor-index radical gains on strict-deficit Pell families, including arbitrarily high fixed polylogarithmic gains for low-dyadic full minima, not a fixed exponent saving. [AHE40](25-algebraic-curve-half-degree-contact.md) proves fixed-curve finiteness and half-degree analytic contact near algebraic zeros of one-boundary menus. [CP-H08](../../checkpoints/CP-H08-short-bases-radical-gain-and-algebraic-contact.md). H-006 acknowledged. Uniform critical-family positivity remains open.
+
+## CP-H09
+
+[AHE41–42](26-native-hodge-root-chain-and-contractions.md) realizes the actual pure Hodge lattices in CP086-G's native root category, with exact weight-four tensor/dual/cup costs and simultaneous integral contraction comparison. [AHE43–44](27-selected-hodge-flags-and-joint-cost.md) computes actual selected row interval flags and metrics, native grade mismatch and sharp height-sized joint-inverse cost; the actual common-kernel nonzero minimum is conductor scale. [CP-H09](../../checkpoints/CP-H09-native-hodge-and-joint-retraction-cost.md). H-007 acknowledged; no full higher supported realization or uniform independent positivity claimed.
