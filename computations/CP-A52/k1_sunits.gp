@@ -1,0 +1,23 @@
+\\ A-043: actual K1 S-unit norm map; positive witnesses exact even before certification.
+default(parisizemax, 3000000000);
+default(realprecision, 100);
+P=x^16-2304*x^14+2547936*x^12-2155382784*x^10+1923627159936*x^8-721934430289920*x^6+102109223550597120*x^4+12028459768941772800*x^2+1482955601072505753600;
+S=[2,3,5,7,17,43]; print("PARI version ",version());
+addprimes([2,3,5,7,11,17,43,191,349,1069,47513]);
+if(!polisirreducible(P),error("polynomial reducible"));
+print("field init"); B=bnfinit(P,1); print("field disc ",B.disc," class ",B.cyc," signature ",B.sign);
+print("maximal order certification ",nfcertify(B.nf));
+PS=concat(vector(#S,j,idealprimedec(B,S[j])));
+print("S prime (p,e,f) ",vector(#PS,j,[PS[j].p,PS[j].e,PS[j].f]));
+su=bnfsunit(B,PS); print("S class ",su[5][1..2]);
+mask(z)={my(m=if(z<0,1,0));for(i=1,#S,m+=2^i*(valuation(z,S[i])%2));m};
+isS(z)={my(n=abs(numerator(z)),d=denominator(z));for(i=1,#S,while(n%S[i]==0,n/=S[i]);while(d%S[i]==0,d/=S[i]));n==1&&d==1};
+A=concat(su[1],B.fu); A=concat(A,[B.tu[2]]);
+norms=vector(#A,j,nfeltnorm(B,A[j]));
+if(!sum(j=1,#A,!isS(norms[j])),print("all norm values S supported"),error("non-S norm"));
+mm=vector(#A,j,mask(norms[j])); print("norm masks ",mm); print("norms ",norms);
+rep=Map(); mapput(rep,0,[]); for(j=1,#A, ks=Vec(rep); for(i=1,#ks,k=bitxor(ks[i],mm[j]);if(!mapisdefined(rep,k),mapput(rep,k,concat(mapget(rep,ks[i]),[j])))));
+print("norm image ",vecsort(Vec(rep)));
+target=mask(119/215); if(mapisdefined(rep,target), ix=mapget(rep,target); print("target product indices ",ix); a=prod(j=1,#ix,Mod(A[ix[j]],P)); n=nfeltnorm(B,a); print("exact witness ",lift(a)); print("exact witness norm ",n," square ratio ",issquare(n/(119/215))); print("witness ideal S support ",isS(n)); if(!issquare(n/(119/215))||!isS(n),error("bad witness")),print("target not in provisional norm image"));
+print("certifying BNF"); print("bnfcertify ",bnfcertify(B));
+quit;

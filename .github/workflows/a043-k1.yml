@@ -1,0 +1,24 @@
+name: A-043 bounded K1 arithmetic
+on:
+  push:
+    branches: [research/F0-5c-kummer-frobenius]
+    paths: ['computations/CP-A52/k1_sunits.gp', '.github/workflows/a043-k1.yml']
+permissions:
+  contents: read
+jobs:
+  norm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pari-gp
+      - name: K1 norm group and exact witness, then certification
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 540 gp -q -f computations/CP-A52/k1_sunits.gp | tee computations/CP-A52/k1_sunits-output.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a043-k1-norm-output
+          path: computations/CP-A52/k1_sunits-output.txt
