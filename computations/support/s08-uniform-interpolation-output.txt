@@ -1,0 +1,2 @@
+PASS: 200 cardinal polynomials; 2700 exact Hermite jet identities; 1800 cleared shift tests; 1300 Taylor row identities.
+PASS: 8928 Fourier denominator checks; 34 finite-field residue extraction tests; 512 rational aperture allocations.
