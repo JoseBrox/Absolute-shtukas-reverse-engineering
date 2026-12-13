@@ -1,0 +1,9 @@
+# CP-A1 — Effective Skolem via two independent conditional reductions
+
+**Scope:** A1, D4/D2. Main/D acknowledges D-006 and the maintainer's explicit A1 directive; base main c62783876819e311faf8730f06d6e0cf69c45078. No specialist assignment or P0 gate is changed except the bounded Support S-007 handoff. No external proof is claimed independently certified.
+
+[AI3a–b and AI4](../consequences/skolem-from-vojta.md) close the qualitative full Skolem zero-set deduction from (separately) effective truncated Vojta with computable exceptional sets/constants and the exact announced EffectiveSubspace exceptional relation bound. AI3 uses Abramovich's finite-stabilizer log-bigness on the boundary inverse image, computable height presentations and dimension descent, not the arithmetic Jacobian theorem. AI4 preserves NC1's local frames with logarithmic moving prime-support cost and descends in term count. Repeated and zero roots, torsion grouping, uniform computable bounds and the full zero set are covered. No explicit announced tower estimate, actual Vojta computation, or Lean verification.
+
+[S-007](../mailbox/support.md#s-007--external-skolemjacobian-proof-and-a1-audit-bounded-immediate-assignment) is a separate external-source and integration assignment for Support, including full attribution, local growth, simple positivity, finite-event proof search and independent AI3–AI4 review. S-006 resumes thereafter. The public external proof's use of the arithmetic Jacobian theorem is not a reduction from the qualitative Vojta statement alone.
+
+Next: (1) independently audit the two conditional proofs, especially the effective height and singular-boundary steps; (2) review the external proof with its pinned upstream dependency and distinct attribution; (3) separately determine whether an explicit cutoff or positivity theorem follows from the actual effective inputs. No parent foundational target marked unconditional.

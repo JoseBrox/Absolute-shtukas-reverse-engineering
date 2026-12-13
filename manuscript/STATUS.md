@@ -273,3 +273,10 @@ Vocabulary:
 | S07/CP085-T | Controlled supplied-tower effective comparison with adaptive intermediate-field cost | Conditional on specified uniform local Fourier and proof-search/geometric inputs; complete external and encoder audit open | [CP085-T](../research/all-degree-vojta/CP085-local-adaptive-tower-cost.md); actual field costs retained |
 
 No major conjecture is independently established in this initial record. No Lean kernel verification has been performed. The elementary proofs are not asserted to be novel. The current guide and master plan reflect this status.
+
+### Conditional A1 consequences (separate from P0)
+
+| Claim ID | Claim | Status | Evidence / review |
+| --- | --- | --- | --- |
+| AI3a–b | General effective Skolem–Mahler–Lech from effective truncated Vojta on fixed-field points | Conditional mathematical deduction; independent review and formalization pending | [Proof](../consequences/skolem-from-vojta.md); Abramovich's log Kodaira-dimension theorem, computable proper exceptional cuts and constants; no numerical tower bound or actual Vojta run |
+| AI4 | General effective Skolem–Mahler–Lech from announced EffectiveSubspace with bounded-height exceptional relation | Separate conditional mathematical deduction; independent review and formalization pending | [Proof](../consequences/skolem-from-vojta.md#4-ai4--separate-shorter-deduction-from-the-announced-effectivesubspace); moving coefficient support cost, term-count descent; no positivity claim |

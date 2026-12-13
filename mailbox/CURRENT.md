@@ -9,7 +9,7 @@
 3. [E-039 — RAG](relative-addition-geometry.md#e-039--joint-obstruction-for-a-replacement-realization): original-precision joint two-mark fiber on the replacement or exact broader obstruction.
 4. [H-006 — Arithmetic Hodge](arithmetic-hodge-extension.md#h-006--independent-deficit-domain-estimate-after-the-fixed-field-construction): uniform independent critical-deficit estimate, inexpensive stable fields, Pell power-part and low-dyadic barrier. Milestones 2–4 open.
 5. [D-006 — Main/D, including former I-001](main-d.md#d-006--main-assumes-codex-transport-and-continues-independent-degree): independent arithmetic positivity; new unrestricted field transport/effectivity; source/claim audits and integration.
-6. [S-006 — Support](support.md#s-006--verify-the-effective-tower-chain-and-the-remaining-foundational-inputs): independent S07/CP085 transport and external-foundation audit, targeted remaining arithmetic/metric verification.
+6. [S-007 — Support](support.md#s-007--external-skolemjacobian-proof-and-a1-audit-bounded-immediate-assignment): bounded immediate external Skolem/Jacobian, simple positivity, proof-search and attribution audit; independent review of AI3–AI4. [S-006](support.md#s-006--verify-the-effective-tower-chain-and-the-remaining-foundational-inputs) resumes after this deliverable.
 
 [Independent experiment I-002](independent.md) inactive; preserved IR79 branch. B-015 remains conditional and [F-002](carbon.md) Carbon inactive. F0.8 separate under Main/D. No central unconditional gate passed.
 

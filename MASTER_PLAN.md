@@ -2,7 +2,7 @@
 
 **Research objective:** construct, prove and expose an intrinsic arithmetic comparison theory capable of explaining the announced targets. Work top-down from necessary theorems, but never use a target as a premise in its own foundational proof. Priorities describe research order, not claims of logical implication.
 
-**Agent coordination:** [current assignments](mailbox/CURRENT.md), [live mailbox](mailbox/README.md), [C-041](mailbox/additive-geometry.md) (actual supported geometry), [A-041](mailbox/cornerstone.md) (nonabelian arithmetic), [E-039 / RAG-P1](mailbox/relative-addition-geometry.md) (relative deformation geometry), [H-006 / AHE-P1](mailbox/arithmetic-hodge-extension.md) (independent arithmetic Hodge-extension route); [D-006](mailbox/main-d.md) leads F0.7a and independent matched estimates/integration, with [S-006](mailbox/support.md) independent bounded audit. [B-015](mailbox/capacitary-leaves.md) is conditional secondary work. Carbon remains paused; no active task until reactivation. Keep branches independent. [I-002](mailbox/independent.md) records the paused independent experiment; Main/D assumes its unrestricted transport/effectivity tasks under D-006; [F-002](mailbox/carbon.md) deferred.
+**Agent coordination:** [current assignments](mailbox/CURRENT.md), [live mailbox](mailbox/README.md), [C-041](mailbox/additive-geometry.md) (actual supported geometry), [A-041](mailbox/cornerstone.md) (nonabelian arithmetic), [E-039 / RAG-P1](mailbox/relative-addition-geometry.md) (relative deformation geometry), [H-006 / AHE-P1](mailbox/arithmetic-hodge-extension.md) (independent arithmetic Hodge-extension route); [D-006](mailbox/main-d.md) leads F0.7a and independent matched estimates/integration, with [S-007](mailbox/support.md) independent bounded audit (Skolem/Jacobian handoff; S-006 resumes thereafter). [B-015](mailbox/capacitary-leaves.md) is conditional secondary work. Carbon remains paused; no active task until reactivation. Keep branches independent. [I-002](mailbox/independent.md) records the paused independent experiment; Main/D assumes its unrestricted transport/effectivity tasks under D-006; [F-002](mailbox/carbon.md) deferred.
 
 **CP-S05, conditional transfer route (F0.5d/F0.6; BN-11):** [IR77–79 reviewed dossier](research/all-degree-vojta/README.md). Conditional single-locus subpower field error and proof-search effective variant, with the full external intermediate proof chain and effectivity encoding still requiring verification. The sharp discriminant, polylogarithmic loss and intrinsic P0 comparison remain open. No operative assignment is changed.
 
@@ -148,7 +148,7 @@ P1 may proceed conditionally in parallel, explicitly isolated from P0. For every
 
 ## P2 — Consequences and exploratory applications
 
-- A1: Skolem decidability and positivity; exact recurrence zero descriptions.
+- A1: [AI3–AI4](consequences/skolem-from-vojta.md) give conditional general Skolem decidability and exact recurrence zero descriptions from effective truncated Vojta or separately the announced EffectiveSubspace. Independent review, explicit tower cutoffs and positivity remain open in our own route; Support S-007 audits the external Jacobian/positivity proof and remaining applications.
 - A2: polynomial injections, packing and sparse polynomial values; four-term equations and sum-product. No known common derivation is assumed.
 - A4: explicit Diophantine definition of the integers over the rationals. Replace the height argument, certify elliptic-curve constants, compile the polynomial and produce witnesses.
 
