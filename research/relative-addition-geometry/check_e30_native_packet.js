@@ -91,3 +91,51 @@ function check(){
  return {grades,transitions,profiles,coarse,conormal,exactIdentity,uniform};
 }
 console.log(JSON.stringify(check()));
+
+function checkPhase(){
+ const assert=(x,msg)=>{if(!x)throw Error(msg)};
+ let phase=0, correlations=0, averaged=0, refinements=0;
+ for(const n of [1,2,3]){
+  let M=5**n;
+  for(let N=1;N<=n;N++){
+   let L=5**N,g=M/L;
+   for(const d of [1,2,5]){
+    const v=d*(2*M-1), a=v+n-2*d;
+    let S=0n,P=0n;
+    for(let i=1;i<L;i++){
+     S+=BigInt(v*g*i);
+     for(let j=0;j<i;j++)P+=BigInt(v*g*(i-j));
+     phase++;
+    }
+    assert(2n*S===BigInt(v)*BigInt(M)*BigInt(L-1),"phase multiplication");
+    assert(6n*P===BigInt(v)*BigInt(M)*BigInt(L*L-1),"phase End");
+    for(let j of [0,g-1])for(let q of [N,n,2*n,Math.ceil(v/2),v,v+n]){
+      let h=M*q, x=M*a+(j===g-1?d*g:0), y=M*v;
+      let ker=Math.min(h,x,y), im=h-ker, imx=Math.max(0,h-x),imy=Math.max(0,h-y);
+      assert(im===Math.max(imx,imy),"joint image");
+      assert(imx+imy-im===Math.min(imx,imy),"correlation");
+      for(let t of [0,Math.floor(h/2),h]){
+       const ht=h-t, k=Math.min(ht,x,y);
+       const I=ht-k, i1=Math.max(0,ht-x),i2=Math.max(0,ht-y);
+       assert(i1+i2-I===Math.min(i1,i2),"induced filtration");
+       correlations++;
+      }
+    }
+    for(let x of [v*g, -v*g, M*a+d*g, v*g*(L-1)]){
+      let s=0;for(let j=0;j<M;j++)s+=Math.floor((j+x)/M);
+      assert(s===x,"averaged invariant exponents"); averaged++;
+    }
+    // Same-output refinement M -> 5M with actual shift l -> l+2M j0.
+    for(let ell=1;ell<2*M;ell++)for(let j0=0;j0<5;j0++){
+      const Mp=5*M, ellp=ell+2*M*j0;
+      // r maps to r'^5 and V maps to (V')^5 u^(-2j0).
+      assert(((-d*ell*5)-(-d*ellp*5))%Mp===0,"refinement character V");
+      assert((-g*d*ell*5-(-(5*g)*d*ellp))%Mp===0,"refinement character Y");
+      refinements++;
+    }
+   }
+  }
+ }
+ return {phase,correlations,averaged,refinements};
+}
+console.log(JSON.stringify(checkPhase()));
