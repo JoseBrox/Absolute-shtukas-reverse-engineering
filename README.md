@@ -6,7 +6,7 @@
 
 **Conditional all-degree Vojta-type estimates (IR77–79):** [the reviewed proof package](research/all-degree-vojta/README.md) develops a single exceptional locus and subpower field-degree loss, with a conditional proof-search effective variant. It uses precisely named intermediate tensor/Witt results from the December manuscripts; their full proofs have not been independently certified here. No unconditional cornerstone, sharp discriminant term or unrestricted polylogarithmic field cost is claimed. [CP-S05](checkpoints/CP-S05-IR77-79-reviewed-transfer.md).
 
-**Latest coordinator checkpoint:** [CP-086](checkpoints/CP-086-intrinsic-graded-foundation-and-tensor-interface.md): intrinsic graded lattice-chain comparison, exact tensor/dual/Hom and balanced wild costs, Support S10 elementary integration, and revised foundational priorities. Main retains the paused Codex tasks.
+**Latest coordinator checkpoint:** [CP-087](checkpoints/CP-087-native-phase-and-multiplicative-overlap.md): scoped cross-line review, derived identity cotangent detection of actual native root phases and multiplicative monic overlap transitions with an essential Ext term. S11's ordinary native and fixed-cut comparison tools retained with provenance. Main retains paused Codex tasks.
 
 An independent research programme in arithmetic geometry. We work backwards from strong announced arithmetic inequalities and ask what geometric structures could explain them together. The objective is a theory with independently provable foundations, not a relabelling of its desired consequences.
 

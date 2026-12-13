@@ -1,0 +1,19 @@
+{
+  "phaseAndOverlap": {
+    "phaseMaps": 10500,
+    "phaseRefinements": 4500,
+    "deckCases": 4500,
+    "directionalDerivative": 21840,
+    "derivedDG": 1896,
+    "products": 5832,
+    "transitions": 24840,
+    "tailHomotopies": 6210,
+    "extensionWitnesses": 45,
+    "composition": 3450
+  },
+  "balanceHodge": {
+    "fourthMomentChecks": 36,
+    "exactQ1Checks": 36,
+    "hodgeWeightDegreeChecks": 5700
+  }
+}
