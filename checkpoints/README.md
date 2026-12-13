@@ -91,3 +91,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 
 - [CP-S04](CP-S04-IR77-uniform-transport.md): historical independent IR77 transport consolidation; conditional, revised proof integrated by CP-S05.
 - [CP-S05](CP-S05-IR77-79-reviewed-transfer.md): scoped audit, strengthened lemmas and selective integration of the conditional all-degree comparison. [Public dossier](../research/all-degree-vojta/README.md). No unconditional promotion.
+
+- [CP-S09](CP-S09-skolem-and-local-growth-audit.md): S-007 conditional recurrence audit, AI5–AI7 direct EV deductions, external arithmetic-Jacobian provenance and simultaneous exterior benchmark; independent kernel replay pending.
