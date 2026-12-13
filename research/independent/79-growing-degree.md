@@ -18,7 +18,7 @@ $$
 \end{aligned}                                                       \tag{Q1}
 $$
 
-Equivalently the [marked minus line of IR47](49-logarithmic-lines.md) satisfies
+Equivalently, with the height, metric and omitted-prime conventions of [IR47](49-logarithmic-lines.md) (up to an absorbed bounded term for other fixed height representatives), the marked minus line satisfies
 
 $$
  \widehat{\deg} C^-+\delta_F\le\epsilon h_{A_Y}(P)+C'\Lambda_F .
@@ -26,7 +26,7 @@ $$
 
 Here $s$ can be taken to be the largest Witt length used in the finitely many compact comparisons for this pair and tolerance. The locus precedes $S$ and the representatives of the heights. The constants can also depend on these latter choices. There is no algorithm asserted for $Z$ or the constants. The bound is $o(d^\eta(1+\delta_F))$ for every fixed $\eta>0$ as $d$ tends to infinity, uniformly in $\delta_F$. A power of $\log(2d)$ times $1+\delta_F$ would be stronger and remains open for arbitrary fields.
 
-**Inputs.** We use the hypotheses of [IR53 §§1, 7, 9](55-uniform-obstruction.md), including the external geometric witnesses, the adelic comparison and the packet results at the [IR51 pin](../../checkpoints/CP-IR51-december-audit.md). Write [W] for the [abc manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1863-L3110) and [V] for the [Vojta manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L1505-L2788). Particularly important are [joint convexity over the residue field](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L4094-L4125) and the [distinguished position argument](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L2279-L2786). We use no final Diophantine inequality from either source. Both the inputs and this deduction require independent review.
+**Inputs.** We use the hypotheses of [IR53 §§1, 7, 9](55-uniform-obstruction.md), including the external geometric witnesses, the adelic comparison and the packet results at the [IR51 pin](../../checkpoints/CP-IR51-december-audit.md). Write [W] for the [abc manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1863-L3110) and [V] for the [Vojta manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L1505-L2788). Particularly important are [joint convexity over the residue field](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L4094-L4125) and the [distinguished position argument](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L2279-L2786). We use no final Diophantine inequality from either source. The inputs and the full inherited deduction require independent review. The revised transport proof and its scoped independent audit are in [IR77-U](79a-uniform-transport.md) and [the review](79b-transport-review.md); they do not certify the external manuscripts.
 
 Three changes to IR54 give the quantitative bound. We start with polynomials of total degree at most $w-1$ on a step-$w$ entry, then enlarge their allowed degrees one simple root at a time. We pass to the full ring of integers before the long part of the transport, keeping the number of moves there independent of the number of variables. Finally, a convexity estimate for the actual decoded errors makes the loss from the symbol counts quadratic in the ordinate of the two upper points.
 
@@ -46,7 +46,7 @@ $$
  \quad \lambda=c_1/(C_1 V),\quad J_0=1000,\quad \kappa=10J_0/\beta. \tag{Q2}
 $$
 
-Here $r_0=1+1/(8s)$ and $L_+$ is the first point on the grid $L_-r_0^{\mathbf N}$ at least $C_2B$. The integer $C_1\ge1$ bounds the outside log counts divided by $V L_\pm$, as in §2. Choose $c_1>0$ sufficiently small for the first common leakage, then $C_2$ sufficiently large for the other leakages. The constants determining the geometry in §5 are chosen next. Finally take $D_0$ sufficiently large for §5 and $u_0$ large enough for the estimates below. Ceilings of the parameters governing lengths can always be used. The obstruction uses the numerical scales themselves and cardinality bounds, so $B$ can be taken integral by increasing $C_1,D_0$ to integers.
+Here $r_0=1+1/(8s)$ and $L_+$ is the first point on the grid $L_-r_0^{\mathbf N}$ at least $C_2B$. The integer $C_1\ge1$ bounds the outside log counts divided by $V L_\pm$. Fix the elementary interpolation and strip constants, then $c_2,c_1>0$ sufficiently small, and then $C_2$ sufficiently large for the other leakages. Fix the later aperture constants $C_7,C_8$ **before** choosing the large polynomial-scale constant $C_6$, as in [IR77-U §1](79a-uniform-transport.md#1-inputs-parameters-and-statement). The geometric constants in §5 and $D_0$ are then chosen; finally choose $C_3,C_4,C_5,u_0$ sufficiently large. All these choices precede the varying arithmetic instance. Ceilings of the parameters governing lengths can always be used. The obstruction uses the numerical scales themselves and cardinality bounds, so $B$ can be taken integral by increasing $C_1,D_0$ to integers.
 
 Choose
 
@@ -64,193 +64,53 @@ $$
 
 for a sufficiently large fixed $C_5$. In particular one may take $C_5>2000$ and increase it to absorb all fixed constants in the estimates. There is no upper restriction on $T$, and its lower bound may be prescribed for each individual set of data, as in IR53. In estimates of length and height below, $T$ can first be taken as large as needed after the presentation, $H$, and all other parameters are fixed.
 
-## 2. Small outside alphabets and degree expansion
+## 2. Uniform field presentation and transport lemma
 
-Write $h_\square$ for the log of the maximum of one and the house, and $|\cdot|_c$ for maximum absolute coefficient. Use the algebraic integers $\xi_i$, $1\le i\le u$, of IR54 §9, with $K=\mathbf Q$, no pre-existing generators, and separate monomial degrees $\le v$. Their log houses are $O(E)$, uniformly in $u$, by the integral grid $0,\ldots,dv$ there. Write $\phi$ for evaluation at this tuple. Put $M_0=32s$. The [IR52 determinant](54-field-interpolation.md#4-a-single-determinant-for-all-traces-and-jets) with the rectangle of [IR54 §9](56-polynomial-masks.md#9-a-field-presentation-with-separate-degree-bounds) gives a nonzero $\tau\in O_F$ and lifts
+We use [IR77-U, Lemma U](79a-uniform-transport.md#1-inputs-parameters-and-statement), the standalone proof of the transport construction, including the uniform geometric data in its §8. The proof replaces the earlier distributed §§2–4 at this point. It gives the actual matrices of the IR53 interface; we do **not** apply the fixed-generator or fixed-parameter theorem with growing parameters without new estimates.
 
+In the notation of §1, \(V_0\) of IR77-U is our \(V\). For the polynomial presentation, put \(m=\max(32s,u(2v+1))\). There is a tuple of short integers of log house \(O(E)\), a nonzero \(\tau\in O_F\) and an additive lift \(C\) of separate degree at most \(m\), with \(\phi(C(y))=\tau y\). By [IR77-U §2](79a-uniform-transport.md#2-field-presentation-and-the-improved-common-multiplier-r77-a), the strengthened interpolation bound is
 $$
- C(y)\in\mathbf Z[X_1,\ldots,X_u],\quad \phi(C(y))=\tau y,\qquad
- \deg_i C(y)\le m=\max(M_0,u(2v+1)).
-$$
-
-With $K_1=C_s((1+u)^4 v E+B)$ for a sufficiently large fixed $C_s$, we have
-
-$$
- h_\square(\tau)\le K_1,\qquad
- \log^+|C(y)|_c\le h_\square(y)+K_1,\qquad
- h_\square(\phi(P))\le\log^+|P|_c+K_1
+ K_1=C_K((1+u)^2vE+B),\quad
+ h_\square(\tau)\le K_1,\quad
+ \log^+|C(y)|_c\le h_\square(y)+K_1,\quad
+ h_\square(\phi(P))\le\log^+|P|_c+K_1\quad(\deg_i P\le sm).
                                                                     \tag{Q5}
 $$
+This improves the previous fourth-power generator overhead. Let \(l\) be the fixed upper count \(l_0\) of IR77-U, so \(l=O_s(1+u+\log(2m))\).
 
-when $\deg_i P\le s m$. Indeed $N=(2v+2)^u$, $\log N=O(u+R)$, every monomial in the relation rectangle has log house $O(u v E)$, and the relation norm bound is $\sqrt2 N\exp(O(u v E))$ by the central section estimate. The trace determinant uses $u!$ products of $u$ divided differences, each of coefficient norm at most $(2v+1)N$ times the relation bound, with evaluation of an additional rectangle at $\xi$ costing $O(u v E)$ per factor. The trace costs at most $\log d$. Finally $s u m\max h_\square(\xi_i)+u\log(1+sm)\ll_s(1+u)^3 v E$. This proves (Q5) with no hidden dependence on $u$.
+The two exterior alphabets are the formal masks at \(L_\pm\) with total degree at most \(w-1\) on step \(w\). Their cardinalities satisfy the bounds \(\log m_-\le B,\ \log m_+\le C_{\rm mask}B\). The single first transport \(P_0\) is the same indexed matrix for all labels and channels, not merely a transport of the same law. Its leakage is at most \(e^{-\lambda B}\). The subsequent paths first expand the polynomial degree profiles and then pass to the full ring. Both use a common finite list refinement.
 
-A mask is in $G=\mathrm{UT}_{s+1}$ with polynomial entries. Independently sample every allowed integer coefficient on step $w$ uniformly in $[-e^{wL},e^{wL}]\cap\mathbf Z$. First use the **outside lists** with total degree $\le w-1$. They contain $\binom{u+w-1}{w-1}$ coefficients per such entry, so the log size is $\le C_1 V L$ for $L\ge1$. These lists at $L_-,L_+$ are the two exterior alphabets, with log sizes $\le B,C_{\rm mask}B$.
+## 3. Simultaneous matrices, congruences and height
 
-### The first transition
+[IR77-U §§3–7](79a-uniform-transport.md) prove all of the following uniformly under (Q4).
 
-From an outside list at $L$ reach a full polynomial list at $r_0 L$, where $r_0=1+1/(8s)$, initially allowing total degree $\le w$ on step $w$. Use the independent destination mask, its commutator word and the offset and final matchings of IR54 §5. For this transition use ordinary integer offsets on every move. Split the target degree-$w$ monomials individually, distributing their at most $w$ variable factors among the $w$ simple roots. Use the same $w$-digit base expansion of the scalar coefficient as in IR54 §4. Thus there are at most $C_s(1+u)^s$ simple moves, of degrees at most one and log coefficient sizes $\le r_0 L+O_s(1)$. In a step-$k'$ entry of a conjugated offset at most $k'-1$ such degrees occur. Multiplication by the old mask thus preserves the outside bounds, because a product involving a positive old step $j$ has degree at most $(j-1)+(k'-j-1)$. The final left matching respects the full degree bounds. These matchings are the same partial permutations as in IR54.
-
-Precisely, summing over all the simple moves and the final matching gives leakage at most
-
-$$
- C_s(1+u)^{C_s}
-       \big(\sigma+(1+b)\exp(-c_s L)\big),                         \tag{Q6}
-$$
-
-where $b\le C_s/\sigma^2$ is the node count and $c_s>0$ is fixed. To see the coefficient costs uniformly, a prefix or its inverse on step $j$ expands into at most $(2C_s(1+u)^s)^j$ products, each with $j$ factors of the stated size. The offset comparison on step $k'$ has at most $k'-1$ first-step parameters in addition to the integer offset, and the final matching has at least one old positive step. Their relative coefficient displacements are at most a fixed power of $1+u$ times $b e^{-3L/4}$ and $e^{-(r_0-1)L}$, respectively, by the offsets and convolution calculation of IR54. Sum the boundary strips over a polynomial number of coefficients and moves. The interpolation height per transition is
-
-$$
-       C_s(1+u)^{C_s}q\sigma^{-1}
-                    (L+E+\log(2+1/\sigma)).                       \tag{Q7}
-$$
-
-Here the extra $E$ comes from evaluating monomials of degree one, using ordinary offsets. This cost occurs only in a common prelude.
-
-### The common first transport
-
-Join the two full lists between $r_0 L_-$ and $r_0 L_+$ by ordinary expansions at unchanged degrees $w$, then reverse the first transition at $L_+$. At unchanged degree (Q6)–(Q7) still hold. Choose $\sigma=e^{-c_2 L_-}$ for all these steps, with $0<c_2<c_s/4$. There are $O_s(1+\log(2V))$ steps, so total leakage is $\le e^{-c_1 L_-}=e^{-\lambda B}$ for fixed sufficiently small $c_1$, taking $u_0$ large. The total joint height is at most $q E\exp(O_s(B))$. This constructs $P_0$ with equal exterior fibres, since all the operations retain the product of the uniform indices. It is common to the labels and channels. The reverse transition at the upper end is needed here to return to the smaller set of monomials.
-
-### Increasing the degree
-
-Start again from the outside law at $L_+$ with the first transition. Increase the coefficients at the unchanged full degrees to a grid scale $L_*\asymp C_6 K_1$ sufficiently far above $L_+$, where $C_6$ is a large fixed constant. An increase of the constant in $K_1$ suffices to ensure that the desired upper end lies above $r_0 L_+$ for all $u$ under consideration in §6. Use
-
-$$
-  \sigma_L=e^{-c_2 L}+e^{-c_2 L_+}\sqrt{L/L_*}.
-$$
-
-At the first transition one may just use $e^{-c_2 L_+}$. The interpolation leakage and the boundary errors sum to at most $e^{-(\kappa+6)B}$ by (Q6), choosing $C_2$ large. Indeed the square roots sum geometrically, $b\ll_s e^{2c_2 L}$, and all powers of $1+u$ are absorbed by the margin in the exponent. If $E$ is large in the early part of the expansion, the $E$ term in (Q7) can be removed on the **unchanged full degree** steps by using monomial offsets $j X_i$ for monomial moves instead. For each degree-one parameter use its own monomial as the offset scale, which restores the degree bound $k'$ instead of $k'-1$ and leaves the coefficient displacement unchanged. Each such Hermite shift then uses only the integer digit. These estimates give total height $\le q K_1\exp(O_s(B))$ by summing the reciprocal square-root bound against $L$. The unscaled first transition still satisfies this estimate by (Q7).
-
-Next use degree profiles indexed by simple roots. Initially give every simple root a degree allowance $m_j=1$. At a matrix entry whose interval of simple roots is $I$, of length $w$, allow total degree $\le\sum_{j\in I} m_j$ and every individual degree $\le w M_0$. Increase the allowances one at a time in rounds from $1$ to $uM_0$, keeping them pairwise within one of each other. For each destination monomial in the entry on $I$, place the variable occurrences in a string grouped by variable. Assign the string cyclically to the $w$ simple roots of $I$, ordering the roots by decreasing new allowance. The counts at these roots are balanced and do not exceed their respective allowances. Every one variable occurs at most $M_0$ times at any root, by the cyclic assignment and its total multiplicity bound $w M_0$. This splits the monomial into $w$ suitable factors. Split each integer coefficient into $w$ digits as before, and use one nested commutator per digit and monomial. The total word length is at most $\exp(O_s(1+u))$, since the individual cap allows at most $(sM_0+1)^u$ monomials.
-
-In the offset conjugation on an interval $I$, the moving root is occupied by a scalar offset. Consequently the total degree is at most the sum of the **new** allowances on $I$ minus one. This is at most the sum of the **old** allowances, as only one root increased. The separate cap on every variable is immediate. The final left matching preserves the new limits. At the end every allowance is $u M_0$, so the total bounds are redundant and the result is the ordinary rectangular profile with first-step degrees $M_0$.
-
-Then use the IR54 rectangular expansions from $M_0$ to $m$ in all coordinates, with ratios at most $r_0$. The bounded word in IR54 §4 has length $\le C_s s^{u+1}$ here. On the round steps and rectangular steps always go from $L_*$ to $r_0 L_*$, then reverse one same-degree coefficient expansion at the destination to return to $L_*$. There are
-
-$$
-                  l\le C_s(1+u+\log(2m))
-$$
-
-degree changes and returns. In each, use ordinary offsets and
-
-$$
-     \sigma=\frac{\exp(-C_7 B)}{1+l},
-$$
-
-with $C_7$ sufficiently large. The sum of the interpolation leakages is $\le e^{-(\kappa+6)B}$, since there are at most $\exp(O_s(u))$ moves per step. The prefix expansions in an entry of step $w$ have at most $\exp(O_s(u))$ products, each with at most $s$ factors. Every convolution count is at most $(1+sm)^{O_s(u)}$. Thus the total boundary cost is at most
-
-$$
-            l(1+b)\exp(O_s(u\log(2m))-c_s L_*),
-$$
-
-also $\le e^{-(\kappa+6)B}$ by (Q5) and the large scale constant. The term $B$ in $K_1$ absorbs the node logarithm in this estimate. Evaluation of each first-step parameter costs at most its log coefficient bound plus $K_1$ by (Q5). The total height is
-
-$$
-             \le q K_1(1+l)^2\exp(O_s(B)).                         \tag{Q8}
-$$
-
-To retain a bound linear in $1+\delta_F$, note that $l$ depends on $d,u$ alone, whereas the potentially long coefficient expansion preceding the degree changes used the geometric sum.
-
-## 3. Returning to the whole ring and constructing the matrices
-
-Use the full order $O_F$ as the destination at $r_0L_*$, starting with the terminal formal law at $L_*$. The law in $O_F$ has an independent house ball of radius $e^{w r_0 L_*}$ on each step $w$. Use its ordinary bounded word of first-step shifts $t$ of log house at most $r_0L_*+O_s(E)$, by the digit and coset construction of IR53 §3. For each shift use offsets $\tau j$ and the cleared matrix
-
-$$
-                    \tau^{b\nu-1} R_{t/\tau},\qquad
-                    \nu=\lfloor\sigma q\rfloor .                  \tag{Q9}
-$$
-
-Here $b$ is the node count in the ordinary interpolation and we use the $\sigma$ of the last degree changes, counting this transition in $l$. For a prefix $P$, the conjugated offset is $I+\tau j P E_{i,i+1}P^{-1}$. Apply $C$ to the entries of $jPE_{i,i+1}P^{-1}$ above the diagonal. The resulting translating matrix in the formal ring has exactly the desired evaluation. Its step-$w$ entries have separate degrees $\le m$, and log coefficient norm bounded by
-
-$$
-       (w-1)r_0 L_*+O_s(E+K_1+\log(2+b)).
-$$
-
-Multiplication on the right respects the old formal degree limits. For fixed destination and node this is right multiplication by a fixed unitriangular polynomial matrix, hence injective. For a step-$w$ coefficient of the product the displacement divided by the width is at most
-
-$$
- \exp\big(-3L_*/4+O_s(E+K_1+\log(2+b)+u\log(2m))\big).
-$$
-
-Indeed each summand involving a step-$j$ entry of the translation uses at most $j-1$ destination parameters and a step-$(w-j)$ entry of the old mask. Convolution and the number of boundary strips are absorbed by the $u\log(2m)$ term. The same match applies at both ends of the move. For the final match the evaluated old mask has log house $\le w L_*+K_1$ on step $w$ by (Q5). Multiplication on the left changes each new coefficient by a fraction $\le\exp(O_s(K_1)-(r_0-1)L_*)$ of its own width. The boundary estimate for $O_F$, from [IR60 §2](62-fourier-towers.md), is $O(d(\delta+\exp(O(E)-L_*)))$ for a relative displacement $\delta$. This is the volume comparison using the covering bound of IR53 §3. Hence (Q8) and the preceding leakage bounds include this additional step, increasing constants if needed.
-
-The entries of $R_Z$ have degrees $\le b\nu-1$ in $Z$ with denominators dividing $(b!)^{2\nu}$, so (Q9) has no denominators at simulation primes above $b$. By [W] Lemma 7.3 its row height bound is $O_s(q(L_*+\log(2+b))/\sigma)$, since $h_\square(\tau)\le K_1$. For the reverse path take the same scalar times $R_{-t/\tau}$. Both are invertible at sufficiently large certificate primes, and multiplication by the nonzero scalar does not change the rank of the discrepancy. These steps occur in the common paths outside the label-dependent simulations. In the reverse direction the scalar is the same at every index, so the resulting discrepancy is a scalar multiple of that for the inverse. Neither a unit condition on $\tau$ at the simulation primes nor an exact inverse in (Q9) is needed.
-
-Now apply the construction of [IR60 §6](62-fourier-towers.md#the-large-scales-in-the-final-integer-ring) in $O_F$, with the original labels and no multiplier. We recall the route. Write $\mu_L$ for the uniform list at scale $L$ in the full ring, and let $\omega$ be the list of $h'g$ with independent $h',g$ of laws $\mu_{L_b},\mu_{L_{\rm sk}}$. For each label and channel, $c_i$ denotes the central matrix with entry equal to the corresponding signed sum of coordinates. Use
-
-$$
-  \mu_{L_A}\longrightarrow\mu_{L_b}\longrightarrow\omega
-  \longrightarrow c_i\omega\longrightarrow c_i\mu_{L_b}
-  \longrightarrow c_i\mu_{L_A}.
-$$
-
-In the middle arrow for the target, keep the left factor $h'$ fixed. Expand $g$ from $L_{\rm sk}$ to $L_{\rm end}$, match to the central translate, and reverse the expansion with the labels translated. We call this part the skeleton. At helpers, use the same buffer $h'$ to absorb the changes to the skeleton described below. The matrices outside the middle arrow are common with the central translations suppressed from the output indices. For each geometric chain above $L_A=r_0L_*$ use
-
-$$
-          \sigma_L=e^{-c_2 L}+e^{-C_8 B}\sqrt{L/L_{\rm end,path}}+\eta,
-$$
-
-where $C_8>\kappa+10$ is sufficiently large, and $\eta=e^{-X}$ on the skeleton only, zero otherwise. The expansion word length is bounded in terms of $s$ alone. For an elementary offset with $b\ll_s e^{2c_2 L}$ nodes the relative displacement at every entry is $\le b\exp(-3L/4+O_s(E))$, using at most $w-1$ parameters of log house $r_0 L+O_s(E)$. For final matching it is $\le C_s e^{-(r_0-1)L}$. The volume estimate just recalled and $L_A\ge C_6 K_1$ make all the strip errors summable. The two aperture terms sum geometrically, and the extra skeleton cost is $O_s(X e^{-X})$, since the ratio of terminal and skeleton scales is at most $e^{500X}$. With the previous constants sufficiently large the leakage for all these paths including the reverse common paths is $\le e^{-(\kappa+3)B}$.
-
-The same first grid points as in [V] above $e^{-388X}H,e^{-300X}H,10H/k$ give $L_{\rm sk},L_b,L_{\rm end}$, respectively. They exceed $L_A$ by (Q4) and $L_{\rm sk}\le L_b/2<L_{\rm end}$. The lower bound prescribed for $T$ can ensure all aperture conditions, including $q\sigma\gg_s1$. The node logarithms are $O_s(B+\log(2+l)+\log(2+H))$ in all chains, by the square-root terms in the apertures, and at most $O_s(1+X)$ in the skeleton and repairs. All node counts are below the simulation primes since $\log\ell\ge e^{-400X}H$ and (Q4) holds. These assertions are uniform even when $T$ is much larger than $H$.
-
-The representative and correction costs are exactly the following. Choose a representative modulo $\ell^s O_F$ of log house $\le s\log\ell+O(E)$ for every replacement start entry and shift. Choose the coefficient of order $a'$ in the Taylor correction as a representative of $(t_0-t)^{a'}$ modulo $\ell^{b_{\rm sim}} O_F$ of log house at most $b_{\rm sim}\log\ell+O(E)$, using coefficient one for order zero. Here $b_{\rm sim}=\lfloor e^{-10X}T\rfloor$. The correction lemma of [V] §4.3 gives an extra leakage $\le C_{\rm dim}b_{\rm sim}/\nu\le e^{-8X}$ and joint height
-
-$$
-       O_s(q(\log(2+b)+\max h_\square(t))/\sigma+ E+
-                                      b_{\rm sim}\log\ell_{\max}).
-$$
-
-The proof there applies entrywise because all denominators at the simulation primes are units, and the final $b_{\rm sim}$ rows per node argument uses only the equality of masks there. A matched permutation edge has displacement in $I+\ell^s\mathrm{Mat}_{s+1}(O_F)$. A step-$w$ entry is the product of $w-1$ copies of $\ell$ with its quotient by $\ell^{w-1}$, all divisible by $\ell$. These give the same bounded number of commutator moves. The log houses of the replaced masks and all repair parameters before buffering are at most $e^{-370X}H$. This follows from the scales, the bound $O_s(1+X)$ on skeleton node logs, the helper size in §4 and $E\ll e^{-500X} H$ from (Q4), with a fixed multiple allowed for products and inverses. The repair offset permutations use exact inverses and have boundary cost $O_s(d\exp(O_s(E)-L_b/2))$ per move by the same volume estimate. They keep the matrix congruence even on the unmatched portion. The central target matching and both buffer matchings have even smaller losses by the sizes in [V] §4.5, with a factor $d\exp(O_s(E))$ absorbed by (Q4).
-
-Summing the large-scale heights against the reciprocal square-root bound gives $O_s(e^{C_8 B} q L_{\rm end,path})$ per path. The corrected helper layers have $\sigma\ge e^{-X}$ and number $O_s(X)$, and $b_{\rm sim}\log\ell_{\max}\le T e^{-409X}H$. In total, using $nq\le T/\gamma_{\rm pkt}$ and (Q8), the channel sums of the target and joint helper heights are bounded respectively by
-
+* In the final common coordinates all transports have one length \(D\) and equal-fiber symbol maps; write \(R_{ij}=Q_{ij}P_0\). The first discrepancy factors through the common quotient associated with \(P_0\), and the post-\(P_0\) discrepancy has individual rank fraction at most \(e^{-\kappa B}\). Consequently the two simultaneous rank estimates of IR53 §9 hold. The first is a bound on the codimension of the common kernel over all labels.
+* All matrices are integral above every simulation prime and congruent to the target modulo the assigned \(\ell^{b_{\rm sim}}\) in the same coordinates. The ring-changing blocks and their reverse are cleared Hermite matrices; they can be scalar multiples of inverse transports, and no inverse of a nonunit interpolation multiplier is used at simulation primes. Only at sufficiently large certificate primes are the nonzero scalar factors units. The final central shift, and the decoder, use the actual unscaled label \(y_{ij}\).
+* The post-\(P_0\) polynomial and ring-changing paths have height \(\ll qK_1(1+l)^2\exp(O_s(B))\). For the large-scale buffer and skeleton, use \(L_b\) the first grid point at least \(e^{-300X}H\), and the remaining scales of IR77-U §6. The channel sums of target and joint helper row heights satisfy
 $$
  \begin{split}
- &T\exp(O_s(B))\big(K_1(1+l)^2+L_b\big)+O_s(T e^{C_8 B}H/k),\\
+ &T\exp(O_s(B))\big(K_1(1+l)^2+L_b\big)+O_s(T e^{C_8B}H/k),\\
  &T\exp(O_s(B))\big(K_1(1+l)^2+L_b\big)+O_s(T X e^{-369X}H).
  \end{split}                                                       \tag{Q10}
 $$
-
-Here and throughout the constants may depend on the earlier fixed geometric data. In particular the coefficient in the last target term is independent of $u$ and $B$. Choose $C_3>C_8+1$ large enough for that term. Since $X/B=n$ is large and $l\ll_s1+u+R$, (Q4) proves the respective allowances $\zeta TH/4$ and $e^{-200X}TH$. The two discrepancies of IR53 §9 satisfy the bounds there, the common one factoring through the first $P_0$ discrepancy. The logs of the finite list lengths are $O_{F,H,\mathrm{data}}(1+\log(2T))$, because multiplicities are the only interpolation lengths depending on $T$ and we may keep each node count independent of $T$ by using $b=\lceil 3L_0/\sigma^2\rceil$. The choice of $T$ can therefore guarantee
-
+The joint helper height takes its maximum inside each local contribution, not a sum over helpers. The constants here are independent of \(u,d,\delta_F,H,T\). With the fixed choice of \(C_3>C_8+1\) sufficiently large and (Q4), these are bounded by \(\zeta TH/4\) and \(e^{-200X}TH\).
+* All mask counts, stage and padded-word counts and interpolation node counts are fixed before \(T\); only the node multiplicities grow as \(O(T)\). Thus \(\log(rD)=O_{\rm instance}(1+\log(2T))\) for the probe row dimension \(r\). Choose \(T\) sufficiently large (and a suitable multiple of the fixed witness parameter) to ensure all aperture conditions and
 $$
-            \log(rD)\le e^{-500X}TH,                                \tag{Q11}
+ \log(rD)\le e^{-500X}TH .                                        \tag{Q11}
 $$
+This does not require any upper bound on \(T\). The certificate primes tend to infinity separately for each fixed arithmetic instance.
 
-where $r$ is the probe row dimension and $D$ the transport length in one channel. The extra dimensions of every formal law are thus accommodated before passing to certificate primes.
+The common projection and the simultaneous decoder in IR77-U §7 use the actual Witt-packet and polarization inputs of [W]. The low-discrepancy cancellation uses the full discrepancy before splitting it into common and individual parts. In the high-discrepancy stack the rank bound is precisely (U23) of that lemma, with all helper tags accounted for. These facts are what will be used in the activated-error convexity argument below.
 
 ## 4. The uniform geometric side
 
-The exclusion and the order of the certificate-prime limit in IR53 §§4 and 7 work verbatim. Their degrees, chart and witnesses are fixed before $u,d$. In particular the single Galois-stable span of exceptional points is taken before any field-dependent construction. Only the digit and probe estimates need to be made uniform in $k$.
+[IR77-U §8](79a-uniform-transport.md#8-uniform-geometric-and-probe-data-the-replacement-for-ir77-4) gives the complete uniform construction of the probes and centers on the inherited polynomial-witness/section hypotheses of IR53, with their actual proof inputs.
 
-Use IR53 §5 with $H=B_0h$, its fixed constants $B_0,c_Y,c_Z,l_{\rm geom},\rho$, and the digits from §3 there. The digit counts are $l_Y,l_Z\le k+1$, and $f=1+a l_Y+b l_Z\le C_4 k$ for a fixed $C_4$, where $a,b$ here count the coordinates of the two projective blocks. Thus the [sign matrix of [W]](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L1959-L1989) is available with (Q3). At the target each digit has log house $\le h/k+O(E)$, and (Q4) absorbs both this extra term and the $O(\log(2k))$ added on taking a signed sum. Hence every encoded target label has log house $\le3H/k$.
+The exceptional set is fixed by the bounded-degree witness polynomial argument before \(u,d,F\). The two balanced blocks have digit counts at most \(k+1\), so \(f\le C_4 k\le Q\); the encoded target labels have log house at most \(3H/k\). The coefficient estimates after dividing out the common power of the omitted-coordinate product give the prescribed normalized probe saving and full column ranks, with \(\log(r/D_{\rm col})\ll k\log(2k)\le n\). They use the actual field product formula, including common ideal content.
 
-In (4) of IR53, the polynomials $g_\kappa(w)$ have degrees $O(k)$ and coefficient sums $O(k)$. The products $q_\alpha$ have only a fixed number of factors. Their powers and monomials through $L_T\ll kT$ in the probe formula therefore have log coefficient sums $O(T\log(2k))$, and expanding at a point in additional variables costs at most $O(kT)$ from the binomial sums. Dividing by the common factor $q_\alpha(z_*)^{l_{\rm geom}T}$ in the target coefficients uses the binomial expansion in the positive increments of $q_\alpha$, as in IR53 §5. The same coefficient-sum estimate $O(kT)$ holds after this division, since one expands at most $O(T)$ such factors. Thus the error in the archimedean saving per $T$ is bounded by
+The simulation primes in the interval \(e^{-400X}H\le\log\ell\le e^{-399X}H\) and the actual helper graph points are chosen before \(T\). The prime count, their house bounds \(\le e^{-390X}H\) before sign sums and \(\le e^{-389X}H\) afterward, the simultaneous congruences of translated probes and the joint helper log-house bound \(e^{-150X}TH\) are established there. The Witt-energy reduction preserves the fixed degree constant \(C_*\) even as \(k\) grows, so the certificate and the decoder of Lemma U apply.
 
-$$
-    (2l_{\rm geom}+2\delta+\rho)h/k+O(k E+k\log(2k)).
-$$
-
-This is at most the allotted fraction of $h$ by (Q3)–(Q4) with $C_3$ large enough, and the product formula computation is unchanged. The log ratio of probe dimensions is at most
-
-$$
- \log(r/D_{\rm col})\le O(1)+
- f\log\left(\frac{L_T+f}{\lfloor\rho T/2\rfloor+1}\right)
-      \ll k\log(2k)\le n ,
-$$
-
-using $T\ge f$ large. The row log is $O_k(1+\log T)$, as required for (Q11).
-
-The parameter chart and scale coordinates in IR53 §6 have total height $O(h+E)$. At most $O(d e^{400X})$ primes in the interval of [V] are discarded by the product formula. The prime number theorem supplies at least $\exp(\tfrac12 e^{-399X}H)$ primes there for large parameters, because the logs of the interval endpoints tend to infinity and the ratio of the endpoints themselves tends to infinity. This leaves $\lceil e^{901X}\rceil$ primes by (Q4), and the alternatives give at most $e^{999X}$ helper tags. Lifts of the parameters by the covering estimate give the exact helper graph points of log house $O_s(\log\ell+E)$. In reconstructing their zero digits, the powers of the base give the explicit bound $O_s(k(\log\ell+E)+\log(2k))$. This and the sign sums are $\le e^{-389X}H$ for the encoded labels by $\log k=O(B)$, $\log\ell\le e^{-399X}H$ and (Q4). For the translated helper probes the log house bound is
-
-$$
- O_s\big(T k^2(\log\ell+E+\log(2k))\big)
-       +b_{\rm sim}\log\ell+ O(E)+O_k(1+\log T).
-$$
-
-Indeed the row polynomials have degrees $O(kT)$ and log coefficient sums $O(kT)$, and the integral translation matrix is reduced modulo $\ell^{b_{\rm sim}}$ exactly as in IR53. Taking $T$ sufficiently large gives the required $\le e^{-150X} TH$. This also gives the stronger center bound before the signed sums, after reducing $e^{-389X}$ to $e^{-390X}$ there.
-
-The Witt energy reduction of IR53 §7, including $f(P-1)\le TP$ for $T\ge f$, keeps the certificate degree constant $C_*$ and the target and helper jet constants independent of $k$. The equations in IR53 §7 and the sign polarization therefore apply with the same $\beta$ and $C_{\rm dim}$. All acquired dimensions are finite at each arithmetic instance. The prime-field comparison takes the limit separately for that instance and requires no uniform rate in $d,u,k,T$.
+Thus the hypotheses for the conditional tensor comparison at the following placements are available with explicit uniform margins, not an appeal to the fixed-parameter asymptotic statement of IR53.2. The external geometric witnesses, tensor comparison and Witt-packet results remain the named conditional inputs.
 
 ## 5. Convexity at the activated errors
 
@@ -330,10 +190,10 @@ In the second case the ideal term costs at most $\mathscr P(2)$, and the sum rul
 
 $$
   H_p(\mathcal E;1)
-       \le P_{\rm id}(t)-a_h\beta\lambda X/8+t^2 X+O_s(Vn)+o(1).
+       \le P_{\rm id}(t)-a_h\beta\lambda X/8+\tfrac12 t^2 X+O_s(Vn)+o(1).
 $$
 
-The quadratic term follows from $\sqrt{1+4t^2}\le1+2t^2$ and $n\log m_-\le X$. Choose $c_4=a_h\beta c_1/(32 C_1)$ and $0<c_3<c_4/100$. Then choose $D_0$ large enough to absorb the $O_s(Vn)$ into $c_4X/V$, as $X/V=C_1D_0 Vn$. Thus
+The strengthened quadratic term follows from the midpoint Jensen bound for $g(z)=\sqrt{1+z^2t^2}$: $g''(z)=t^2(1+z^2t^2)^{-3/2}\le t^2$, hence $(g(0)+g(2))/2-g(1)\le t^2/2$. Multiply by $n\log m_-\le X$. See [R77-B](79b-transport-review.md#3-r77-b--midpoint-curvature-and-the-decoded-error-comparison). Choose $c_4=a_h\beta c_1/(32 C_1)$ and $0<c_3<c_4/100$. Then choose $D_0$ large enough to absorb the $O_s(Vn)$ into $c_4X/V$, as $X/V=C_1D_0 Vn$. Thus
 
 $$
  H_p(\mathcal E;1)\le P_{\rm id}(t)-c_4X/V+o(1),
@@ -383,4 +243,6 @@ Indeed $K_1(1+l)^2\ll_s E v(1+R)^3$ for this choice of $u$ after increasing the 
 
 To conclude, take the canonical twists of IR53 §1 and apply the [IR48](50-one-coordinate.md) passage to the logarithmic pair and the [IR49](51-jacobian-minors.md) toroidal transfer, in the order of [IR54 §10](56-polynomial-masks.md#10-passage-to-the-logarithmic-determinant). All auxiliary geometric choices are fixed before $F$. Replacing $s$ by the largest of the finitely many lengths only enlarges the bound. The auxiliary extension in IR48 changes $d$ to $8d$ and increases $\delta_F$ by at most a fixed constant. Thus $R$ increases by $\log 8$, $L_d$ increases, and (Q1) changes by at most a fixed factor. The coefficient of the reduced count remains one, including at a simultaneous contact with several components. This proves Theorem IR77.1 under the stated inputs.
 
-[Checkpoint and exact finite checks](../../checkpoints/CP-IR77-growing-degree.md)
+**Limitation of this parameter architecture.** [R77-C](79b-transport-review.md#4-r77-c--optimal-order-within-the-current-sufficient-cost-template) proves the matching order of the logarithmic sufficient cost after optimizing over $u$. In particular the desired polylogarithmic field cost cannot be obtained by parameter tuning alone within (Q2)–(Q4). It requires a different transport or comparison estimate. This is not a lower bound for the true Vojta error.
+
+[Original checkpoint](../../checkpoints/CP-IR77-growing-degree.md) · [Standalone uniform transport lemma](79a-uniform-transport.md) · [Independent review and improvements](79b-transport-review.md) · [Revised proof checkpoint](../../checkpoints/CP-S04-IR77-uniform-transport.md)

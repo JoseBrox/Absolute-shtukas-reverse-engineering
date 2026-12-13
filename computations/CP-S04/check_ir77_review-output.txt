@@ -1,0 +1,5 @@
+Balanced profile factorizations and omitted-root bounds: (23471, 631278)
+Shared-quotient stacked rank cases: 468
+Hermite cases, cleared inverse cases, row identities, Taylor congruences: (9, 36, 90, 18)
+Certified geometric comparisons: 25
+All checks passed; no external comparison theorem or asymptotic height inequality tested.
