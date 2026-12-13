@@ -91,3 +91,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 
 - [CP-S04](CP-S04-IR77-uniform-transport.md): historical independent IR77 transport consolidation; conditional, revised proof integrated by CP-S05.
 - [CP-S05](CP-S05-IR77-79-reviewed-transfer.md): scoped audit, strengthened lemmas and selective integration of the conditional all-degree comparison. [Public dossier](../research/all-degree-vojta/README.md). No unconditional promotion.
+
+- [CP-S10](CP-S10-arithmetic-tensor-foundations.md): source-pinned audit of the arithmetic tensor foundations and consequence interfaces; [independent integral refinements](../research/grh-comparison/S10-integral-tensor-comparison.md), exact finite tests, and proposed integration. No full independent formal or global proof certification.
