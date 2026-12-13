@@ -1,0 +1,15 @@
+res 8 total 560
+all 16:128 32:160 64:144 128:128 
+pass 16:64 
+contained 16:64 
+remain 
+res 2 total 560
+all 16:128 32:160 64:144 128:128 
+pass 
+contained 
+remain 
+res 10 total 560
+all 16:128 32:160 64:144 128:128 
+pass 
+contained 
+remain 
