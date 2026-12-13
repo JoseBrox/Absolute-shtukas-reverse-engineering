@@ -13,8 +13,7 @@ OpenAI's Vojta theorem fixes a degree ceiling. Our estimates remove that ceiling
 | Result | Degree range | Exceptional locus | Error allowance | Effectivity |
 | --- | --- | --- | --- | --- |
 | [OpenAI, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L245-L295) | Bounded | May depend on the ceiling | Discriminant + constant | Proof search |
-| [IR77](../independent/79-growing-degree.md) | All degrees | One common locus | Subpower degree loss | Qualitative |
-| [IR79](../independent/81-effective-degree.md) | All degrees | One common locus | Subpower degree loss (weaker rate) | Proof search |
+| [This work](../independent/81-effective-degree.md) (conditional) | All degrees | One common locus | Subpower degree loss | Proof search |
 | [Alpöge's all-degree target](https://alpo.ge/statements_only.tar.gz) | All degrees | One common locus | Polylogarithmic degree loss | Stronger explicit bounds sought |
 
 Why is a common exceptional locus important? Separate exceptional subsets for each degree ceiling may have a Zariski-dense union. The bounded-degree theorem therefore does not automatically give the same geometric exclusion for all fields.
