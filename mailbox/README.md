@@ -119,3 +119,7 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 ## CP-085 dispatch
 
 [Current operative index](CURRENT.md): A-041/C-041/E-039/H-006/D-006/S-006. [CP-085](../checkpoints/CP-085-takeover-audit-and-transport.md) updates specialist tasks and places former I-001 under D-006; Codex paused. B-015 and F-002 deferred. The originating experiment and Support contributions retain their pins and credit. Manual triggers only.
+
+## CP-086 dispatch and foundational distinction
+
+[Current operative index](CURRENT.md): A-042/C-042/E-040/H-007/D-007/S-008. [CP-086](../checkpoints/CP-086-intrinsic-graded-foundation-and-tensor-interface.md) adopts the [F0.7b criterion](../research/intrinsic-comparison/README.md), integrates S10's scoped elementary tools and adds native root-chain comparison results. Genuine tensorial common subtheories are welcome if their realization and budgets are proved; external conditional applications stay separately identified. Main owns paused Codex transport as before, B/F deferred. Manual triggers only.

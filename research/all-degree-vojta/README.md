@@ -6,6 +6,8 @@ We extend the intermediate methods of OpenAI's December Vojta manuscript to numb
 
 > **Scope.** These results assume specified intermediate tensor-comparison, Witt-packet and geometric-witness theorems from the December manuscripts, not their final Diophantine inequalities. The new deductions have received scoped independent review; the complete external proofs have not been independently certified here.
 
+**Foundation boundary (CP-086):** This is an external conditional tensor-method transfer programme with independent new deductions, not an asserted proof of the intrinsic absolute-shtuka foundation. [F0.7b](../intrinsic-comparison/README.md) seeks a genuine native realization that could make the relevant tensor theorems apply to original arithmetic objects; until such a realization is proved, this dossier remains distinct. No external general comparison is adopted as a P0 axiom.
+
 ## How the results compare
 
 OpenAI's Vojta theorem fixes a degree ceiling. Our estimates remove that ceiling, approaching the stronger uniformity in Alpöge's announced statement.

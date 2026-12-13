@@ -20,6 +20,10 @@ A candidate should specify:
 
 Items 1–2 admit elementary test models in Chapters 1–2. The noncircular content of item 3 is the P0 critical problem. Items 4–5 require further constructions; an arithmetic height comparison alone does not imply a trace formula.
 
+## Intrinsic monoidal comparison and tensor realizations (F0.7b)
+
+[CP-086](../checkpoints/CP-086-intrinsic-graded-foundation-and-tensor-interface.md) and [the integration criterion](../research/intrinsic-comparison/README.md) distinguish intrinsic constructions, proved common realizations, and external applications. The finite native Kummer coefficient already has a natural tensor/dual structure described exactly by periodic lattice chains; the actual coarse carries and a one-prime bound for genuine invariant Hom are explicit. Its ordinary grade semiring alone yields only rank as a positive real character. Actual arithmetic comparisons have nontrivial Smith/singular-value profiles; the global degree identity does not yet yield independent positivity. This is a restricted construction from the original base, with classical root-stack/parabolic antecedents, not a declaration of the unpublished absolute-shtuka theory. A genuinely proved realization may make established tensor theorems applicable to the intrinsic objects. General ATG/ACH remains external; do not insert its conclusions as our foundational axioms. The original higher supported objects, both Frobenius maps and marked homotopies, and a useful global comparison are still required.
+
 ## Calibration from the statement release
 
 The most concrete local fingerprints are in SharpMordellConjecture: a pointed curve is encoded by a subalgebra of a Laurent-series field with prescribed pole orders; local discs have embeddings preserving orders and scaling leading coefficients by powers of a local parameter. Normalized functions at pole orders between $2g$ and $4g$ are required to have bounded coefficients. Marked discs also control evaluation at marked points. Global heights add logarithms of the leading-coefficient scales with local weights. This suggests an intrinsic norm on cotangent data, not merely a free scalar metric.
