@@ -1,0 +1,10 @@
+{
+  "newton": 345,
+  "mixed": 47487,
+  "phase": 82,
+  "smith": 16920,
+  "sharp": 1800,
+  "interval": 11900,
+  "angle": 700,
+  "pascal": 38081
+}

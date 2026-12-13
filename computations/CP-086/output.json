@@ -1,0 +1,21 @@
+{
+  "gradedAndBalanced": {
+    "tensorConvolution": 135170,
+    "dual": 8820,
+    "refinement": 182070,
+    "carries": 44100,
+    "traceDualCarries": 210,
+    "rootProfiles": 1434,
+    "variance": 36,
+    "balancedPower": 154,
+    "directPairChecks": 36
+  },
+  "nativeHom": {
+    "homPairs": 22140,
+    "homChainInequalities": 672400,
+    "homRefinements": 110700,
+    "tensorDegreeCarries": 22140,
+    "endProfiles": 15029,
+    "uniformRegularGrades": 40
+  }
+}
