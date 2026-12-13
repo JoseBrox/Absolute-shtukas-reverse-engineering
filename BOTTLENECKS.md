@@ -15,6 +15,8 @@ The [master plan](MASTER_PLAN.md) and [proof-status ledger](manuscript/STATUS.md
 
 ## At a glance: what changed
 
+**CP-083 update:** [current coordination and audit](checkpoints/CP-083-post-IR79-coordination-and-audit.md), [operative tasks](mailbox/CURRENT.md). IR17's homogeneous masks independently replayed; full phase/boundary audit remains. CB109 exhibits a necessary-system direction changing d/4. Conditional IR60 normal-filtration subfield specialization extends polylogarithmic costs to intermediate fields of fixed-prime bounded-rank division composita; unrestricted field loss open. Main/S audit ACH A.1 and W/V intermediate dependencies. C/E assigned AP193/RA199 actual obstruction; H critical deficit domain. No unconditional central gate passed.
+
 **CP-S05 update:** the [IR77–79 dossier](research/all-degree-vojta/README.md) is now integrated on main as a conditional, scoped-reviewed package. BN-11 records the qualitative and conditional proof-search effective variants; no unconditional central gate passes.
 
 1. **BN-05: original fixed-fiber ideal decision reportedly solved.** IR15–17 give a genuine integral reference lift, a nonzero next digit, and exact zero two-zero ideal at AT-1. Review the proof rather than repeat the same discovery calculation. One finite-precision torsion bit and further scalar data remain open.

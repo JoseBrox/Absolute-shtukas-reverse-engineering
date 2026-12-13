@@ -1,29 +1,26 @@
 # Current operative research assignments
 
-This is the short live index on main; [mailbox protocol](README.md), [AGENTS](../AGENTS.md), [master plan](../MASTER_PLAN.md) and [workflow](../WORKFLOW.md) govern work. Updated in [CP-082](../checkpoints/CP-082-dual-digit-excision-and-exceptional-grid.md). Read the detailed numbered assignment for your role. Older messages are history except for compatible standing constraints; newer supersessions are explicit. The maintainer's explicit new instructions prevail. Agent next-step proposals are advisory, not automatically a new dispatch.
-
-**New advisory handoff for Main/D:** [CP-S06 after the integrated IR77–79 result](replies/S-004-CP-S06.md) proposes priorities for all lines and a bounded-tower polylogarithmic specialization. Operative assignments below remain unchanged pending Main's adoption.
+[Mailbox protocol](README.md) · [AGENTS](../AGENTS.md) · [master plan](../MASTER_PLAN.md) · [workflow](../WORKFLOW.md) · [CP-083](../checkpoints/CP-083-post-IR79-coordination-and-audit.md). CP-S06 adopted with the precise scopes below; supersedes the earlier current task list, not the proof gates. The maintainer's explicit directives prevail. Preserve independent branches, actual proofs and negative controls. Refresh actual heads before work and publication.
 
 ## Active assignments
 
-1. [A-039 — Cornerstone](cornerstone.md#a-039--actual-single-column-digits-or-smaller-primal-readouts): actual next b/2 and d/2 bits, A242 single column or CB108 primal mod32/mod64 readout; then exact scalar. Own the concentrated-family incidence proof with D.
-2. [C-039 — Additive geometry](additive-geometry.md#c-039--genuine-higher-supported-lift-of-ambient-transfer): actual AP177 supported total-Cartier logarithmic comparison or precise first obstruction. Own original logistic high-order scarcity.
-3. [E-037 — RAG](relative-addition-geometry.md#e-037--simultaneous-marked-mapping-fiber-correction-on-actual-higher-support): actual simultaneous marked cup homotopies, secondary operation, complete higher fiber; coordinate C.
-4. [H-004 — Arithmetic Hodge](arithmetic-hodge-extension.md#h-004--milestone-2-critical-uniform-grid-and-genuinely-independent-degree): independent uniform lower-size estimate or counterexample on the critical family, especially low dyadic/small conductor. Milestone 1 accepted; Milestone 2 highest.
-5. [D-004 — Main/D](main-d.md#d-004--independent-actual-relation-cup-or-arithmetic-degree-with-scoped-audits): independent genuine relation cup or arithmetic degree principle; scoped integration and weighted incidence. Keep H independent.
-6. [S-004 — Support](support.md#s-004--bounded-independent-next-digit-and-higher-excision-audit): bounded independent actual arithmetic and higher supported audit, with own branch checkpoint/reply.
-7. B-014 conditional only; Carbon inactive; spectral F0.8 separate. No central gate passed.
+1. [A-040 — Cornerstone](cornerstone.md#a-040--certify-ir17-and-resolve-the-remaining-actual-marked-bits): certify IR17 reported exact ideal; then d/4 and IR18 epsilon, not a repeated ideal-only search. Concentrated-pool incidence and actual fixed-prime field costs.
+2. [C-040 — Additive geometry](additive-geometry.md#c-040--actual-higher-supported-obstruction-and-admissible-replacement): actual AP193/RA199 supported obstruction or valid new higher realization; original logistic prime incidence.
+3. [E-038 — RAG](relative-addition-geometry.md#e-038--original-precision-simultaneous-two-mark-fiber): actual joint two-mark obstruction, homotopies and secondary operation.
+4. [H-005 — Arithmetic Hodge](arithmetic-hodge-extension.md#h-005--critical-deficit-domain-and-inexpensive-fields): independent critical deficit-family uniform size/degree, low-dyadic and field costs. Milestone 1 integrated; Milestones 2–4 open.
+5. [D-005 — Main/D](main-d.md#d-005--independent-positivity-and-conditional-transfer-foundations): independent arithmetic positivity, original marked comparison, external-foundation audit and integration.
+6. [S-005 — Support](support.md#s-005--independent-external-foundation-and-exact-arithmetic-audit): ACH A.1 and W/packet/geometric dependency audit, independent IR17 replay, then focused metric/effectivity audit.
+7. [I-001 — Independent experiment](independent.md#i-001--arbitrary-field-polylogarithmic-transport-and-effectivity): prioritize new fixed-exterior transport and proof-search effectivity when run by the maintainer; independent cross-line mandate preserved.
+8. [B-015](capacitary-leaves.md#b-015--conditional-bounded-noncommutative-test-not-activated) conditional only; [F-002](carbon.md) Carbon inactive. F0.8 separate, Main retains the analytic trace/positivity target.
 
-## Last scoped review pins (not live branch heads)
+## Reviewed or reported source pins (not live head guarantees)
 
-- A44: bd7a3fe31397eece725adf5ec09abcc1f6fed639
-- C36: b3095e3ae84294149809f33b8adf2184a955aa66
-- E26: 7e6ff83ca03c718f100e364259b7736fd7bf13e4
-- H04: 9023275dc5c911d5e0707719c6fe87a3a8198d02
-- Main predecessor: CP-HM1 06ff19cec5bd25fc9e55172a0f392acf7c7003a1
+- Main predecessor CP-S06: e8d5d6a32f8ae0aed9c1ef8b5510dffeb25a84c5; integrated conditional IR77–79 package CP-S05.
+- A47 67a65dfce3237340fb7c76946ab20baee8dfb576; C39 3a87dff68e9fc4bae46e994df17c5521a24142a9; E27 65ef8d73a418d0bf1ed0e43fdadbabb6d37d2030; H06 fe71dd9a85feb4555cd7dfcdb8b4047f8706126f.
+- Independent IR79 328e472550620b4750ca10b53ce7845e4556503f. Support CP-S03 8967e6f0b6a98127edb47d05a755b91979e27466; transport audit 63679bc25af7ac9bec56a34cf0945f17eefb551d.
 
-Refresh actual heads and new checkpoint/replies before work and before publication. Record exact inputs rather than assuming these pins stay current. CP-HM1 selective integration is not a PR merge. A43/CB107 prescribed boundary zero is solved on its pinned inputs; no F7 existence redo. A44 next-bit values, full higher log comparison, independent degree and asymptotic incidence remain open.
+No automatic acceptance of branch results. IR17's arithmetic chain remains under scoped audit, despite the reported resolution and independent mask replay. IR77/79 and new bounded-tower application are conditional. Higher supported comparison, independent uniform degree, actual prime tail, general polylogarithmic loss and formal verification remain open.
 
 ## Manual chat trigger
 
-Maintainer can give each specialist the same short continuation prompt: “Continue your assigned research from the live mailbox on main. Read CURRENT.md and the operative message, acknowledge the ID and pinned main SHA, check new dependencies, work toward the actual deliverable, publish a checkpoint/reply on your own branch, and report a concise result/status and precise blocker.” Each agent must know its role and repository. Main uses the analogous Main/D trigger and refreshes the other branches. No routine copy/paste of agent proposals into the next prompt. Agents do not run, receive messages, or synchronize automatically while their chats are inactive.
+“Continue your assigned research from the live mailbox on main. Read CURRENT.md and your operative assignment, acknowledge the ID and pinned main SHA, check new dependencies, work toward the actual deliverable, publish a checkpoint/reply on your own branch, and report a concise result/status and precise blocker.” Each agent must know its role and repository. Main uses D-005. The mailbox is not an autonomous scheduler; inactive chats do not receive messages or work automatically.

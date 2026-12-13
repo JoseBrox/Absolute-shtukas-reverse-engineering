@@ -1,6 +1,6 @@
 # Independent all-lines research experiment
 
-**Mandate:** one independent researcher attempts the mathematical problems across the entire Absolute shtukas project. This is a temporary experiment in unified mathematical research, not a transfer of the coordinator role, a replacement of specialists, or a new ordinary workstream with exclusive ownership. The usual distributed programme will resume under the maintainer's direction after the experiment.
+**Mandate:** one independent researcher attempts the mathematical problems across the entire Absolute shtukas project. This is a temporary experiment in unified mathematical research, not a transfer of the coordinator role, a replacement of specialists, or a new ordinary workstream with exclusive ownership. The usual distributed programme will resume under the maintainer's direction after the experiment. [Current independent priority I-001](mailbox/independent.md) is BN-11's genuinely new transport/effectivity challenge when the maintainer runs this researcher; the cross-line mathematical mandate is preserved.
 
 **Starting snapshot:** [CP-082](checkpoints/CP-082-dual-digit-excision-and-exceptional-grid.md), reviewed main commit [a8adec04d058dcc97df31891845b288eeced5bef](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/a8adec04d058dcc97df31891845b288eeced5bef), with newer specialist reports pinned in [BOTTLENECKS.md](BOTTLENECKS.md). Refresh main and specialist heads before working. No private chat history is required.
 
@@ -10,7 +10,7 @@ Independently try to solve **all** the important open mathematical problems, usi
 
 The project works backwards from the announced strong arithmetic inequalities toward a possible absolute-shtuka theory. It is an independent investigation, not an identification with an unpublished definition or a proof supplied by the announcement. The main obstacle is noncircular arithmetic comparison and positivity. The geometric realization and the separate L-function trace/positivity programme are also essential.
 
-The ten entries in [BOTTLENECKS.md](BOTTLENECKS.md) are the immediate research portfolio, not restrictions on the methods allowed. You may investigate inactive or secondary lines, pursue alternative ideas, and connect different tracks without assigning work to their ordinary owners. A complete new independent route is welcome if its proofs and dependencies meet the same mathematical standard.
+The eleven entries in [BOTTLENECKS.md](BOTTLENECKS.md) are the immediate research portfolio, not restrictions on the methods allowed. You may investigate inactive or secondary lines, pursue alternative ideas, and connect different tracks without assigning work to their ordinary owners. A complete new independent route is welcome if its proofs and dependencies meet the same mathematical standard.
 
 ## 2. First reading and source of truth
 

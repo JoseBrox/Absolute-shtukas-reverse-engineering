@@ -1,0 +1,45 @@
+{
+  "homogeneousPatternCounts": {
+    "0": 4,
+    "3": 32,
+    "5": 32,
+    "7": 32,
+    "17": 32,
+    "43": 32
+  },
+  "verifiedIR17Mask": true,
+  "combinedRank": 53,
+  "d4MaskExists": false,
+  "witnessSquareclasses": [
+    1,
+    10,
+    6,
+    15,
+    1
+  ],
+  "witnessLocalPatterns": {
+    "0": [
+      0
+    ],
+    "3": [
+      12,
+      12
+    ],
+    "5": [
+      0,
+      10
+    ],
+    "7": [
+      6,
+      0
+    ],
+    "17": [
+      6,
+      0
+    ],
+    "43": [
+      0,
+      0
+    ]
+  }
+}

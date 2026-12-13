@@ -111,3 +111,7 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 ## CP-082 dispatch
 
 [Current operative index](CURRENT.md): C-039/A-039/E-037/H-004/D-004/S-004. CP-HM1 has accepted and integrated Milestone 1; H04 scoped review and A44/C36/E26 refreshed. See [CP-082](../checkpoints/CP-082-dual-digit-excision-and-exceptional-grid.md) for proofs, limitations and the next deliverables.
+
+## CP-083 dispatch
+
+[Current operative index](CURRENT.md): A-040/C-040/E-038/H-005/D-005/S-005/I-001. [CP-083](../checkpoints/CP-083-post-IR79-coordination-and-audit.md) adopts the CP-S06 handoff with new scoped results and explicit conditional/unconditional boundaries. B-015 and F-002 remain deferred. Main coordinates; independent researcher retains its mandate. Manual chat triggers only.
