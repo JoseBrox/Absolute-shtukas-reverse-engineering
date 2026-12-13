@@ -61,3 +61,7 @@ Source blobs checked on publication: row checker 40d37a78719321db1f061b4b8d40f0b
 4. With D/H seek a different actual geometrically forced marked cup into D² or independent residue-degree mechanism. Do not repeat the direct H05 secondary-tensor transfer excluded by the necessary budget (200.1). Preserve all marked/vertical/conormal/free quotient and real metric costs and H's independent uniform milestone.
 
 **RAG-P1 remains unmet; no central gate passed.**
+
+## Subsequent correction (CP-E28)
+
+RA199's enlarged-precision class reduces to zero on its two components, but its specified matching path survives as the nonzero mixed-conormal Mayer–Vietoris boundary. RA202/C40 AP194 prove the full ordinary total Cartier quotient obstruction to that specified path, and RA205 excludes all changed matching paths with the same components in three inputs. See [CP-E28](CP-E28-original-precision-mixed-conormal-and-trace-obstructions.md). The original joint marked mapping spectra remain unidentified.
