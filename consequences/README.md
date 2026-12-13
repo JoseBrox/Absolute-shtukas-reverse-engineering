@@ -2,6 +2,8 @@
 
 This directory separates conditional deductions from the unconditional foundational work in the [manuscript](../manuscript/README.md). All announced results are **research hypotheses**, unless an independent proof is given. The 41 statement filenames below are an inventory of intended mathematical targets, not a proof audit or a claim that one implies another. Exact constants, quantifiers and formal semantics must be checked for each new deduction.
 
+See the [publication-readiness record](publication-readiness.md) for standalone candidates, the Support CP-S09 review and proposed AI5–AI7, contemporary literature overlap, and the distinction between conditional consequences and unresolved intrinsic ERH/GRH.
+
 ## Scope of this catalogue
 
 The 41-file inventory below is the original announced list. The [announced implications](announced-implications.md) note contains alternative proofs of already announced conclusions; genuinely additional conditional consequences have their own [directory and proof ledger](../new-consequences/README.md). The exploratory Diophantine-integer note retains its partial status.

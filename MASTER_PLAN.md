@@ -10,6 +10,8 @@
 
 **CP-087 native derived milestone:** [phase detection and multiplicative overlap transitions](checkpoints/CP-087-native-phase-and-multiplicative-overlap.md). S11 genuine residual ordinary root stacks, derived Hom and two fixed-cut estimates accepted on their scopes. CP087-P detects the actual lost root translation through the identity cotangent; CP087-O constructs the multiplicative monic overlap transitions and their bounded underlying strict-comparison model with an essential Ext term. Highest actual test: prove that the original two marked higher maps admit this realization with full support, both endpoints, Tor and honest finite-real costs, or find the precise higher-tail obstruction. H09 pure selected root weight is not forced by the U,L pair; no arbitrary weight tuning. Keep separate the independent degree theorem, native comparison, and BN-11 external selector/transport.
 
+**Publication screening (13 December 2026):** [consequence and publication-readiness record](consequences/publication-readiness.md). At each substantive checkpoint explicitly notify the maintainer of any standalone publication-worthy result, with theorem, inputs, independent review status, literature overlap and precise remaining gaps. This does not change the foundational priorities or authorize an external announcement.
+
 ## P0 — Foundational proofs (highest priority)
 
 | ID | Goal / subgoal | Status | Acceptance criterion |
