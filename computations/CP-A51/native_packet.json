@@ -1,0 +1,77 @@
+{
+  "stats": {
+    "packetRows": 2562,
+    "depths": 9,
+    "gradeChecks": 10248,
+    "costChecks": 2649150,
+    "truncatedChecks": 97740,
+    "dualChecks": 48825,
+    "cartierChecks": 48825,
+    "negativeActionChecks": 27
+  },
+  "calibrations": [
+    {
+      "M": 5,
+      "d": 1,
+      "zeroGrades": 9,
+      "coarseCartierIndex": 16,
+      "naivePositiveUnitOrder": 5
+    },
+    {
+      "M": 5,
+      "d": 5,
+      "zeroGrades": 25,
+      "coarseCartierIndex": 0,
+      "naivePositiveUnitOrder": 1
+    },
+    {
+      "M": 5,
+      "d": 2,
+      "zeroGrades": 9,
+      "coarseCartierIndex": 16,
+      "naivePositiveUnitOrder": 5
+    },
+    {
+      "M": 25,
+      "d": 1,
+      "zeroGrades": 65,
+      "coarseCartierIndex": 560,
+      "naivePositiveUnitOrder": 25
+    },
+    {
+      "M": 25,
+      "d": 5,
+      "zeroGrades": 225,
+      "coarseCartierIndex": 400,
+      "naivePositiveUnitOrder": 5
+    },
+    {
+      "M": 25,
+      "d": 2,
+      "zeroGrades": 65,
+      "coarseCartierIndex": 560,
+      "naivePositiveUnitOrder": 25
+    },
+    {
+      "M": 125,
+      "d": 1,
+      "zeroGrades": 425,
+      "coarseCartierIndex": 15200,
+      "naivePositiveUnitOrder": 125
+    },
+    {
+      "M": 125,
+      "d": 5,
+      "zeroGrades": 1625,
+      "coarseCartierIndex": 14000,
+      "naivePositiveUnitOrder": 25
+    },
+    {
+      "M": 125,
+      "d": 2,
+      "zeroGrades": 425,
+      "coarseCartierIndex": 15200,
+      "naivePositiveUnitOrder": 125
+    }
+  ]
+}

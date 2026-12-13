@@ -1,0 +1,39 @@
+{
+  "matrixCount": 2048,
+  "contractions": 10240,
+  "actionChecks": 10240,
+  "overgroupTests": 14336,
+  "generators": [
+    [
+      1,
+      0,
+      0,
+      5
+    ],
+    [
+      1,
+      0,
+      8,
+      1
+    ],
+    [
+      1,
+      4,
+      0,
+      1
+    ],
+    [
+      7,
+      2,
+      0,
+      1
+    ],
+    [
+      9,
+      0,
+      0,
+      1
+    ]
+  ],
+  "scalarCharacterEdges": 10240
+}

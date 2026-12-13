@@ -1,0 +1,8 @@
+SymPy exact irreducibility check:
+X**16 - 2304*X**14 + 2547936*X**12 - 2155382784*X**10 + 1923627159936*X**8 - 721934430289920*X**6 + 102109223550597120*X**4 + 12028459768941772800*X**2 + 1482955601072505753600
+monogenic discriminant factors {2: 392, 3: 188, 5: 22, 7: 8, 11: 2, 17: 20, 43: 22, 191: 4, 349: 2, 1069: 4, 47513: 8}
+round_two: ClosureFailure('Element in QQ-span but not ZZ-span of this basis.')
+C++ exact searches:
+search_norm 80: tested 1700146, smooth 0
+search_inv 40: tested 5158546, smooth 0
+No computed maximal order or S-unit group. The discriminant of the tower order is computed separately by the formula in field16.py.
