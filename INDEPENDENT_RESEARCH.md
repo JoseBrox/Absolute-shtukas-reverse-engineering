@@ -1,6 +1,8 @@
 # Independent all-lines research experiment
 
-**Mandate:** one independent researcher attempts the mathematical problems across the entire Absolute shtukas project. This is a temporary experiment in unified mathematical research, not a transfer of the coordinator role, a replacement of specialists, or a new ordinary workstream with exclusive ownership. The usual distributed programme will resume under the maintainer's direction after the experiment. [Current independent priority I-001](mailbox/independent.md) is BN-11's genuinely new transport/effectivity challenge when the maintainer runs this researcher; the cross-line mathematical mandate is preserved.
+**Status (CP-085): paused by the maintainer.** Main/D assumes the remaining mathematical tasks under [D-006](mailbox/main-d.md#d-006--main-assumes-codex-transport-and-continues-independent-degree). Preserve the IR79 branch and all originating results. The historical mandate below is not an active dispatch.
+
+**Mandate:** one independent researcher attempts the mathematical problems across the entire Absolute shtukas project. This is a temporary experiment in unified mathematical research, not a transfer of the coordinator role, a replacement of specialists, or a new ordinary workstream with exclusive ownership. The usual distributed programme will resume under the maintainer's direction after the experiment. [I-002](mailbox/independent.md) records the pause and handover; the historical I-001 priority is now owned by Main.
 
 **Starting snapshot:** [CP-082](checkpoints/CP-082-dual-digit-excision-and-exceptional-grid.md), reviewed main commit [a8adec04d058dcc97df31891845b288eeced5bef](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/a8adec04d058dcc97df31891845b288eeced5bef), with newer specialist reports pinned in [BOTTLENECKS.md](BOTTLENECKS.md). Refresh main and specialist heads before working. No private chat history is required.
 

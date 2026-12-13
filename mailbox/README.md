@@ -115,3 +115,7 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 ## CP-083 dispatch
 
 [Current operative index](CURRENT.md): A-040/C-040/E-038/H-005/D-005/S-005/I-001. [CP-083](../checkpoints/CP-083-post-IR79-coordination-and-audit.md) adopts the CP-S06 handoff with new scoped results and explicit conditional/unconditional boundaries. B-015 and F-002 remain deferred. Main coordinates; independent researcher retains its mandate. Manual chat triggers only.
+
+## CP-085 dispatch
+
+[Current operative index](CURRENT.md): A-041/C-041/E-039/H-006/D-006/S-006. [CP-085](../checkpoints/CP-085-takeover-audit-and-transport.md) updates specialist tasks and places former I-001 under D-006; Codex paused. B-015 and F-002 deferred. The originating experiment and Support contributions retain their pins and credit. Manual triggers only.

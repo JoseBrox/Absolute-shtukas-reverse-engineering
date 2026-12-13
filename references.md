@@ -435,3 +435,10 @@ References are not a priority certification. A citation may identify a **direct 
 
 - [CP084-S](research/grh-comparison/112-plucker-width-surface-semistability.md) uses the generic model of IR42/44 and S03.1, elementary Plücker coordinates, Galois descent and uniqueness of the maximal destabilizing Harder–Narasimhan subbundle. It makes no new external arithmetic-surface claim; retain the actual Moriwaki/metric hypotheses of IR42 and Support.
 - [CP084-T](research/all-degree-vojta/CP084-short-relative-generators.md): classical Minkowski second theorem for the Minkowski house body, norm argument and polynomial grid avoidance. IR60 remains conditional.
+
+## CP-085
+
+- [Scoped latest specialist audit](research/grh-comparison/114-a48-supported-and-hodge-review.md) pins A48/C40/E28/H07, Support S07/S-Alex, and independent IR79. Credit IR15–17 for the original fixed-fiber determination, A253 for the independent replay, Alex for the supplied partial results and Support for the independent rederivations. No private source mirrored.
+- [CP085-S](research/grh-comparison/113-interval-width-rank-one-semistability.md) proves the two-coordinate-flag interval decomposition and exact width minimum, applying CP084-S's degree formula to the actual rank-one generic model. No new external arithmetic-surface theorem.
+- [CP085-M](research/all-degree-vojta/CP085-multivariate-horizontal-transport.md) uses W normal forms/packet coordinates and IR60 §§3–4 on their stated intermediate inputs (December pin 0a7d702ba75db81ba09de7600adeefcd637588c1); algebraic dependence/resultant and finite-group obstructions are independent elementary arguments.
+- [CP085-T](research/all-degree-vojta/CP085-local-adaptive-tower-cost.md) refines Support S07-T/U (pin 4d39ac0a589535681dd117daefca7a4d997e4a9c). Retain uniform finite local Fourier and IR79a geometry/proof-search hypotheses; no full external proof certification.
