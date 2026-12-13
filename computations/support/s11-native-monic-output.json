@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "rows": 429,
+    "inclusion": 20985,
+    "sum": 1287,
+    "commonOrder": 20985,
+    "inverseFactor": 1290,
+    "invariantGradeBasis": 332925,
+    "scalarProduct": 197493,
+    "scalarIdeal": 429,
+    "phaseWrap": 429,
+    "factorGrade": 1716,
+    "torProfile": 54645,
+    "finiteReduction": 218580,
+    "periodic": 185,
+    "homSharpness": 5446,
+    "moments": 33
+  },
+  "total": 856857
+}
