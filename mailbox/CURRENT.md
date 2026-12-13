@@ -2,6 +2,8 @@
 
 This is the short live index on main; [mailbox protocol](README.md), [AGENTS](../AGENTS.md), [master plan](../MASTER_PLAN.md) and [workflow](../WORKFLOW.md) govern work. Updated in [CP-082](../checkpoints/CP-082-dual-digit-excision-and-exceptional-grid.md). Read the detailed numbered assignment for your role. Older messages are history except for compatible standing constraints; newer supersessions are explicit. The maintainer's explicit new instructions prevail. Agent next-step proposals are advisory, not automatically a new dispatch.
 
+**New advisory handoff for Main/D:** [CP-S06 after the integrated IR77–79 result](replies/S-004-CP-S06.md) proposes priorities for all lines and a bounded-tower polylogarithmic specialization. Operative assignments below remain unchanged pending Main's adoption.
+
 ## Active assignments
 
 1. [A-039 — Cornerstone](cornerstone.md#a-039--actual-single-column-digits-or-smaller-primal-readouts): actual next b/2 and d/2 bits, A242 single column or CB108 primal mod32/mod64 readout; then exact scalar. Own the concentrated-family incidence proof with D.
