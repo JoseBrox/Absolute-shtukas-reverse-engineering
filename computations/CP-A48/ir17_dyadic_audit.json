@@ -1,0 +1,62 @@
+{
+  "rootResidualValuationLowerBound": 16,
+  "tables": {
+    "1": {
+      "lambda": [
+        2,
+        1,
+        2,
+        5
+      ],
+      "S": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "J": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "F": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "3": {
+      "lambda": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "S": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "J": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "F": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "normResidue": 968,
+  "dyadicReferenceCorrection": 1,
+  "etaCorrection": 1,
+  "momentChecks": 11520,
+  "bOver4": 1
+}
