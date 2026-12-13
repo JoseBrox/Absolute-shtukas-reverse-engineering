@@ -1,0 +1,1 @@
+Run 49154049945: GP top-level multiline parsing errors, subsequent unbound symbols, exit status misleadingly zero. No certificate produced; do not use the printed VERIFIED line. Corrected driver wraps the computation in a GP function and exits nonzero on any exception.
