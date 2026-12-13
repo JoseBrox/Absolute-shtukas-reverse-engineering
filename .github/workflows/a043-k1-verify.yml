@@ -1,0 +1,17 @@
+name: A-043 independent norm certificate check
+on:
+  push:
+    branches: [research/F0-5c-kummer-frobenius]
+    paths: ['computations/CP-A52/verify_k1_certificate.gp']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pari-gp
+      - run: |
+          set -o pipefail
+          timeout 180 gp -q -f computations/CP-A52/verify_k1_certificate.gp 2>&1 | tee computations/CP-A52/verify_k1_certificate-output.txt
