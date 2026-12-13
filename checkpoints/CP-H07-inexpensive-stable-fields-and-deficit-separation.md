@@ -1,0 +1,34 @@
+# CP-H07 — Inexpensive dyadic good charts, strict-deficit Pell separation, and boundary obstruction for algebraic menus
+
+H-005 / F0.7a-H / F0.5c-H / BN-07. Independent H branch, scope comment 7665402686 on issue #18. Starting H head: fe71dd9a85feb4555cd7dfcdb8b4047f8706126f (CP-H06). Main read initially at 0de1eb34370c979fd11f9d58a76cc00c2c22576e (CP-083); refreshed at feabebe2a32923657e3bd864d8918e83ca1c8757 (CP-084). CURRENT and H-005 remain operative; CP-084 supplements D/I, not H. Acknowledge H-005 at the refreshed main pin. Milestone 1 remains integrated (CP-HM1); no new promotion or main edit.
+
+Reviewed the actual instructions, H06/AHE30–33, CP-S06, CP-S03.2, IR30/31/38 and the IR72 surface comparison. Independent source pin 328e472550620b4750ca10b53ce7845e4556503f; Support CP-S03 pin 8967e6f0b6a98127edb47d05a755b91979e27466. Actual C and E heads refreshed at deb4d175118b4370148386c712da7a895847ad40 and 65ef8d73a418d0bf1ed0e43fdadbabb6d37d2030. H does not assume their unproved higher transfer or the conditional IR77/79 height estimate. CP084-S generic-fiber criterion is not used as an arithmetic positivity theorem.
+
+## Results (proved in the linked notes, pending independent review)
+
+1. [AHE34–35](../research/arithmetic-hodge-extension/20-ten-stable-fields-and-dyadic-cost.md): replace AHE6's huge common full-division-field construction by ten fixed reference fields of degree at most 24 and root discriminant \(<2^{80}\). An explicit 3-torsion flex translation and one sixth-root scaling gives a good dyadic model for every member of its class modulo 8 or 16. The exact actual splitting coset and its dyadic obstruction are retained. The bound is certified using ten monic quartics and polynomial resultants, not a purported computation of actual maximal-order discriminants. AHE35 proves the full normalized size band with explicit root-discriminant charges on **any** stable field in the low-dyadic regime. In particular with inexpensive fields \(s=-2h_F+\log R_{\rm odd}+O(1+\log\mathrm{rd}(K))\). This removes a field-construction cost, not the low-dyadic support-growth barrier.
+2. [AHE36](../research/arithmetic-hodge-extension/21-pell-deficit-separation.md): on two explicit infinite Pell sequences, the actual rational high-dyadic conductor and the low-dyadic normalized stable conductor (before the fixed field charge) are strictly deficient. This uses the certified power-part lower bound \(Z\ge403n\), with no radical-distribution premise. On the high-dyadic sequence the actual full progression is \(u=H-4Nj\). Reduce its real error to a nonzero inhomogeneous form in **two fixed algebraic logarithms**, independent of the growing support and without bounding the shadow denominator. Obtain
+\[
+S\ge c n^{-C}Z^{-(C+1)}-C'n/H.
+\]
+It implies a \(\delta<2\) full-minimum estimate whenever \(Z\le H^\theta,\ (C+1)\theta<1\), and sublinear loss on subpower-\(Z\) sequences. This is a genuine restricted result on the deficit family, but the upper bound on \(Z\) has **not** been proved on the entire sequence or even on an infinite subsequence. The low-dyadic sequence instead has \(s=\log n-\log Z+O(1)\) in its one fixed reference field.
+3. [AHE37](../research/arithmetic-hodge-extension/22-algebraic-menu-boundary-obstruction.md): for fixed rational shape/lift maps \(T,P\), define incompatible boundary points using the actual reduced-conductor residues and integral numerator. At least one such point is compulsory by the residue-degree identity for \(T^*\mathcal O(1)\). Three or more imply only finitely many admissible rational parameters, including arbitrary thin sequences, by the classical S-unit theorem. For one or two incompatible points obtain local size separation near an algebraic zero, via Ridout or fixed-base linear forms respectively. The IR30 cubic family has exactly one incompatible point and simple CM zero, giving the correct order \(H^{-1/3}\) for its specified lift. This does not classify minimizing lifts, prove algebraicity of arbitrary inverse targets, or give uniform estimates for varying rational maps. No new arithmetic normal-degree sign or full second-jet comparison is obtained.
+
+## Exact checks and sources
+
+Run from the root:
+\[
+\texttt{python computations/CP-H07/check.py}
+\]
+with Python 3 and SymPy. The actual run verifies the flex polynomial identity, all ten finite-field irreducibility certificates, discriminant/resultant inequalities, perturbation valuation bounds, exact Pell seeds and six index tests, and the cubic-map rational identities. The output is stored alongside the script. The infinite results follow from the proofs, not from extrapolation of these tests. No maximal-order discriminants, full radical factorizations of the Pell sequences, global quasi-period minima, or numerical values of the effective logarithm exponents were computed. The first run exposed a SymPy structural-equality assertion in the cubic-map test; it was corrected to check the canceled difference, and the final full script passed.
+
+SHA256 of executed check.py: 05d08963d9279aea2d31a2923efc7eb13adbfc47af978dcb9c535d4175c7a665
+SHA256 of recorded output.txt: a5d5c1f0be1ce220fad041fc37f2ed9d5381c6d05ca3792a3211276459796624
+
+The relevant Baker–Stewart inhomogeneous theorem (p.154), Beukers–Schlickewei Theorem 1.1 and classical Ridout product form (Bugeaud, p.37) were checked in source pages. See the [updated references](../research/arithmetic-hodge-extension/references.md). No announced or conditional modern Diophantine inequality is used. Retain the S03.2 necessity of conductor-slack coefficient at least one for the stated repaired all-family bound, IR30/38 negative controls, AHE31 field-cost obstruction and AHE18/20 arithmetic metric anomalies.
+
+## Blocker and next tasks
+
+- Milestone 2 remains open on the required full critical deficit domain. The full-minimum Pell bound is limited by the actual power part. The rational algebraic-menu result does not cover transcendental targets or prove that actual minimizers lie on a fixed menu.
+- Highest: independently bound power-part growth in genuine deficient families, especially low dyadic; refine the fixed-logarithm construction or prove an unconditional separation covering large \(Z\). Retain AHE33's three gcd factors for compact targets. Do not equate finite tests or conditional Vojta with the missing degree estimate.
+- For C-040/E-038/D-005, the new coordinates give the exact low-dyadic stable lattice and its charge; AHE37 gives a reduced-residue compatibility obstruction in a specified rank-one shape model. Neither yields a typed map into the original simultaneous supported marked fiber or an independently small \(D^2\) section. Preserve both original endpoints, source ideals, thick exceptional/derived corrections, both nullhomotopies, all finite and Hermitian costs. No promotion or merge.
