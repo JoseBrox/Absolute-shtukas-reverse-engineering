@@ -309,6 +309,32 @@ $$
 
 Constants are uniform on compact parameter sets with t,u positive and both shifted sums separated from zero. The integral factorization uses the actual signed compound Pascal pairing: for an energy downset of m-subsets, the restricted compound of the unit lower triangular Pascal matrix is unit lower triangular, since any nonzero minor has column indices componentwise at most its row indices. Cauchy–Binet consequently loses no terms by restricting to the downset. The pairing C in the source is therefore unimodular, not just invertible over characteristic zero. In particular the finite-size normalization in this part of the proof does not hide a field-dependent denominator. This verifies the algebraic pairing and strengthens the occupation estimate, not the full Wick-to-crossing argument or the subsequent modular routing theorem. It does not imply a quantitative CAT(0) theorem with all geometric constants or a bound on the original proof-search running time.
 
+## S10.6 — Coherent common-row measurements: pay the joint kernel once
+
+Motivated by the actual common-row/mean-order argument in [Monodromy and algebraic relations among periods, introduction 139–260 and period orbit proof 3210–3290](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L213-L260). The following is elementary and holds for arbitrary finite abelian coefficient modules, not just free lattices or residue fields.
+
+Let B be a finite abelian p-group, with any filtration B=B_0⊇B_1⊇...⊇B_l=0, and a **single fixed tuple** of maps f=(f_1,...,f_h) into a product of finite abelian p-groups. All of these maps act on the same B_i; in particular this is not a family of pointwise witnesses with different sources. Write K_i=B_i intersect ker(f), Y_i=f(B_i), Y_{r,i}=f_r(B_i), and use base-p logarithms of orders. Set C_i=sum_r log_p|Y_{r,i}|-log_p|Y_i|>=0. We have the exact identity
+
+$
+ \log_p|B_i/B_{i+1}|=
+ \sum_r\log_p|Y_{r,i}/Y_{r,i+1}|+
+ \log_p|K_i/K_{i+1}|+C_{i+1}-C_i .
+\tag{14}
+$
+
+Indeed f induces a surjection on the quotients by the indicated image filtration and its kernel is K_i/K_{i+1}, by subtracting an actual preimage in B_{i+1}. Add and subtract the separate row-image sizes. Summing (14) over all bands gives
+
+$
+ \log_p|B|=\sum_r\log_p|f_r(B)|+\log_p|B\cap\ker f|-C_0.
+\tag{15}
+$
+
+The nonnegative joint-kernel charge is paid once; the additional correlation terms telescope with total -C_0. There is no assumption of independence of the row images. Positive weights on different bands cannot be inserted for free: in that case use summation by parts on the actual C_i and K_i.
+
+For B inside Lambda/p^N Lambda with Lambda a free Z_p-lattice of rank d, if the full integral row stack f on Lambda has rational rank d and Smith exponents a_1,...,a_d, the total kernel cost is at most sum_j min(a_j,N). This is an exact bound on the kernel of the induced full matrix modulo p^N, by Smith reduction. More generally, if rational rank is R<d, add (d-R)N. Nothing here assumes the individual rows are primitive. Multiplication by p^a on a single coordinate gives loss min(a,N), independent of how N is partitioned into bands.
+
+**Boundary of application.** The filtrations on the image groups in (14) are **induced image filtrations**, not the intersections with the ambient output's digit filtration. They can differ. For f=p on Z/p^N and unit-size consecutive bands, the map on every *ambient* associated graded is zero, although the full image has order p^{N-1}. This is a simple counterexample to identifying those two types of output filtration. The monodromy paper constructs separate states and separate comparisons on short bands after transporting at conjugate embeddings; these are not asserted to be the coherent induced filtration in (14). Its band-index error cannot be removed merely by quoting (15). A new comparison would have to exhibit exactly this coherent filtration on the original supported object, with the same marked maps, and retain the correlation differences if using individual bands or weighted measurements. In the project, this is a finite linear-arithmetic budget to request of C/E/A and D: retain the full joint kernel (including the wild and reduced radical components) and one common tuple of the actual maps, not independent choices of lifts for the rows. It is not a solution of simultaneous cup globalization.
+
 ## Verification
 
 Run the exact [Node.js checker](../../computations/support/s10-integral-tensor-check.js); its [recorded output](../../computations/support/s10-integral-tensor-check-output.txt) is from the actual execution in the tool environment. It uses integer arithmetic and modular Gaussian elimination; cyclotomic valuations are computed independently in the integral polynomial quotient by the Eisenstein polynomial Phi_{p^a}(1-X). It checks 345 Newton product/valuation cases (including an actual nonunit root scale), 47,487 mixed-order combinatorial valuation cases, 82 phase-code cut-rank cases (split reduction and wild collapse), 16,920 fractional Smith-minor cases and 1,800 local sharpness profile cases, 11,900 interval torsion checks, 700 exact squared-angle identities, and 38,081 energy-downset compound Pascal identities. These are counts of finite diagnostic cases, not independent proofs or a kernel replay. General claims are proved above. The mixed tame/wild checker uses the combinatorial root-difference valuation formula; it does not construct every mixed local cyclotomic field. No actual supported elliptic coefficient or marked cup class was computed by this script.
