@@ -1,0 +1,3 @@
+PASS: 75 determinant-height bounds; 74 invertible matrices; 5174 complementary-minor identities.
+PASS: 20000 totient bounds; 4096 exact dyadic cutoff majorants; 201 repeated-root/transient recurrence values.
+These are finite algebraic diagnostics, not executions of EV or the external proof search, and not a Lean replay.

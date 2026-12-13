@@ -14,6 +14,7 @@ The 41-file inventory below is the original announced list. The [announced impli
 | [Analytic deductions](analytic.md) | Artin holomorphy + ERH and Dedekind quotients |
 | [Announced implications](announced-implications.md) | Complete Artin-to-both-Dedekind and FourTerm-to-rational-injection deductions; both outputs already announced |
 | [Skolem from Vojta](skolem-from-vojta.md) | AI3–AI4: two independent conditional derivations of general Skolem decidability and the full zero-set algorithm from effective truncated Vojta or effective Subspace |
+| [Local growth and positivity from Vojta](skolem-local-growth-from-vojta.md) | AI5–AI7: effective all-order local growth, simple and restricted repeated-root positivity, toric coset and S-unit algorithms on EV alone; [external Jacobian audit](../checkpoints/CP-S09-skolem-and-local-growth-audit.md) |
 | [Diophantine integers](diophantine-integers.md) | Explicit split-sextic height constant and outer quartic template |
 | [Polynomial values](polynomial-values.md) | Precise distinct-value and packing targets |
 
@@ -80,7 +81,7 @@ The filenames omit the extension .lean. Priority and dependency IDs refer to the
 | FueterPolyaConjecture | Uniqueness of Cantor pairing; restrictions on integer/rational pairings; rational injections | A2 |
 | FueterPolyaExplicit | Explicit odd exponents for rational polynomial injection | A2 |
 | SkolemProblem | Decidability and computable zero descriptions for linear recurrences; [AI3–AI4](skolem-from-vojta.md) establish the qualitative algorithmic content conditionally, not the announced explicit cutoffs | A1 |
-| SkolemPositivity | Effective positivity and ultimate positivity on the specified recurrence classes | A1 |
+| SkolemPositivity | [AI5–AI6](skolem-local-growth-from-vojta.md) give conditional simple positivity and ultimate positivity and a restricted repeated-root extension; no full repeated-root or announced quantitative cutoff claim | A1 |
 
 For orientation, standard implications of appropriately formulated abc include Hall-type bounds and Fermat–Catalan finiteness; Vojta connects with Roth, Mordell, Siegel and Bombieri–Lang; effective height bounds lead to algorithms through Northcott enumeration. These are not claims of new independent proofs. Full Malle asymptotics, BSD, general motivic RH, and twin primes are not targets established by this ledger.
 
