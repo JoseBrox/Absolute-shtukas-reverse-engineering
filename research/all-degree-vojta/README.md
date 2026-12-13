@@ -23,13 +23,13 @@ Why is a common exceptional locus important? Separate exceptional subsets for ea
 Fix a smooth proper integral variety X of positive dimension n over a number field K, a reduced divisor D with geometric normal crossings, a big line bundle A, an omitted set of places S, and a positive tolerance ε. Fix the height and model presentations. For each finite extension F of K, define the absolute field degree and logarithmic root discriminant:
 
 ```math
-d=[F:\mathbb{Q}],\qquad \delta_F=\frac{\log|\operatorname{disc} F|}{d}.
+d=[F:\mathbb{Q}],\qquad \delta_F=\frac{\log|\mathrm{disc} F|}{d}.
 ```
 
 The inequality takes the form
 
 ```math
-h_{K_X+D}(x)\le N_S^{(1)}(D,x;F)+\varepsilon h_A(x)+\mathcal E(F).
+h_{K_X+D}(x)\le N_S^{(1)}(D,x;F)+\varepsilon h_A(x)+\mathcal{E}(F).
 ```
 
 Here the left-hand side is the logarithmic canonical height. The truncated counting function charges each finite prime of contact with D once. All heights and counts are absolutely normalized. The field error is the additional allowance, beyond the truncated count and the height tolerance.
@@ -47,7 +47,7 @@ R=1+\log(2d),\qquad E_F=R+\delta_F.
 There are fixed positive constants C and C′ and an integer s ≥ 2 for which the field error is
 
 ```math
-\mathcal E_{77}(F)=C'E_F\exp\left(\frac{CR}{(1+\log(2+R))^{1/(2s-2)}}\right).
+\mathcal{E}_{77}(F)=C'E_F\exp\left(\frac{CR}{(1+\log(2+R))^{1/(2s-2)}}\right).
 ```
 
 [Read the proof of IR77](../independent/79-growing-degree.md) · [Uniform transport lemma](../independent/79a-uniform-transport.md)
@@ -57,7 +57,7 @@ There are fixed positive constants C and C′ and an integer s ≥ 2 for which t
 For positive rational ε and the finite input conventions of the theorem, a proof-search algorithm computes the exceptional locus and positive integers b and C. Its field error is
 
 ```math
-\mathcal E_{79}(F)=CE_F\exp\left(\frac{R}{L_{2n-1}(R)^{1/b}}\right),
+\mathcal{E}_{79}(F)=CE_F\exp\left(\frac{R}{L_{2n-1}(R)^{1/b}}\right),
 ```
 
 where
@@ -73,7 +73,7 @@ L_0(R)=R,\qquad L_{j+1}(R)=1+\log(2+L_j(R)).
 In both cases the degree-dependent loss, after removing the factor one plus the logarithmic root discriminant, grows more slowly than every positive power of d:
 
 ```math
-\frac{\mathcal E(F)}{1+\delta_F}=o(d^\eta)\qquad(\eta>0,\ d\to\infty).
+\frac{\mathcal{E}(F)}{1+\delta_F}=o(d^\eta)\qquad(\eta>0,\ d\to\infty).
 ```
 
 This is uniform in the discriminant. For comparison, OpenAI's bounded-degree error and Alpöge's all-degree target are respectively
