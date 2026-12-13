@@ -1,0 +1,78 @@
+{
+  "adaptiveSchedules": 640,
+  "adaptiveSteps": 17680,
+  "cyclotomicSchedules": 4032,
+  "largeCyclotomicSteps": 5838,
+  "radicandRecurrenceCases": 600,
+  "groups": 9,
+  "subgroups": 275,
+  "faithfulCosetActions": 205,
+  "pointwiseMotionChecks": 29308,
+  "coprimeMotionChecks": 8286,
+  "conductorTermChecks": 14447,
+  "details": [
+    {
+      "name": "S3",
+      "order": 6,
+      "subgroups": 6,
+      "fittingIndex": 2,
+      "faithfulCosetActions": 4
+    },
+    {
+      "name": "A4",
+      "order": 12,
+      "subgroups": 10,
+      "fittingIndex": 3,
+      "faithfulCosetActions": 8
+    },
+    {
+      "name": "S4",
+      "order": 24,
+      "subgroups": 30,
+      "fittingIndex": 6,
+      "faithfulCosetActions": 24
+    },
+    {
+      "name": "D8",
+      "order": 8,
+      "subgroups": 10,
+      "fittingIndex": 1,
+      "faithfulCosetActions": 5
+    },
+    {
+      "name": "AGL1(5)",
+      "order": 20,
+      "subgroups": 14,
+      "fittingIndex": 4,
+      "faithfulCosetActions": 11
+    },
+    {
+      "name": "AGL1(7)",
+      "order": 42,
+      "subgroups": 26,
+      "fittingIndex": 6,
+      "faithfulCosetActions": 22
+    },
+    {
+      "name": "S3xC5",
+      "order": 30,
+      "subgroups": 12,
+      "fittingIndex": 2,
+      "faithfulCosetActions": 4
+    },
+    {
+      "name": "S3wrC2",
+      "order": 72,
+      "subgroups": 112,
+      "fittingIndex": 8,
+      "faithfulCosetActions": 102
+    },
+    {
+      "name": "GL2(3)",
+      "order": 48,
+      "subgroups": 55,
+      "fittingIndex": 6,
+      "faithfulCosetActions": 25
+    }
+  ]
+}
