@@ -1,0 +1,69 @@
+{
+  "cases": 877,
+  "finite": 877,
+  "strict": 90,
+  "pathCases": 90,
+  "imageCases": 360,
+  "termCases": 1170,
+  "phaseRows": [
+    {
+      "M": 125,
+      "g1": 5,
+      "g2": 25,
+      "L1": 25,
+      "L2": 5,
+      "d": 1,
+      "v": 1,
+      "character": 1,
+      "overlap": 0,
+      "delta": 25
+    },
+    {
+      "M": 125,
+      "g1": 5,
+      "g2": 25,
+      "L1": 25,
+      "L2": 5,
+      "d": 5,
+      "v": 5,
+      "character": 1,
+      "overlap": 0,
+      "delta": 125
+    },
+    {
+      "M": 125,
+      "g1": 5,
+      "g2": 25,
+      "L1": 25,
+      "L2": 5,
+      "d": 2,
+      "v": 2,
+      "character": 1,
+      "overlap": 0,
+      "delta": 50
+    }
+  ],
+  "pathRows": [
+    {
+      "M": 125,
+      "v": 1,
+      "pathOrd": 1,
+      "trueOrd": 0,
+      "dr": true
+    },
+    {
+      "M": 125,
+      "v": 5,
+      "pathOrd": 1,
+      "trueOrd": 0,
+      "dr": false
+    },
+    {
+      "M": 125,
+      "v": 2,
+      "pathOrd": 1,
+      "trueOrd": 0,
+      "dr": true
+    }
+  ]
+}

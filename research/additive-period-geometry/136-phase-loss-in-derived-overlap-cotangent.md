@@ -1,0 +1,63 @@
+# AP203 — Sharp loss of the actual derived phase in the identity cotangent of the monic overlap
+
+C43 / C-043. Start C42 5a48836b1c30a3d3b0001b1ffbb69abd35f29b59, Main CP087 e05592a7a6fb3b4920572abd3effc5baac9a22b9. Inputs CP087-P/O, AP171/197/199/200–202, S11-N and E31/RA211–213 (f39e8981406c5ec9b4904952f08c0f1fda5542a1, in progress at our dependency refresh). Credit Main for identity cotangent of the root group and low extension, and E for the independently overlapping relative cotangent and entire low Ext row. This note computes the exact order of the **natural phase map into the relative cotangent of the actual derived self-overlap**, integrally and at its phase coefficient precision. The isolated root-group identity cotangent is faithful on characters; its natural map into the overlap cotangent is not. At every original contact l=1 it loses the phase entirely on strict transitions with both outputs nontrivial and both overlaps nontrivial. The essential ordinary low Ext term survives separately. No equivalence to the full supported F-gauge follows from either detector.
+
+## 1. Actual derived algebra and its diagonal relative cotangent
+
+Retain the actual fixed geometric order M=5^n, r^M=5, positive contact v=d l, b=r^v, a=eps u_i^l, D=B[V]/(V^M-a), Z=bV, V a unit. At the marked-value root DVR take B=Z_5[r]/(r^M-5), a the actual rational 5-adic unit (or the flat actual unit splitting extension; every equation below base changes). For any divisor g=5^h of M put A_g^base=B[Y]/(Y^(M/g)-a), Y=V^g, C_g=A_g^base[Z]/(Z^g-b^g Y). The actual animated self-overlap is K_g^der=D tensor^L_Cg D. There is a natural map of D-algebras
+    D[T]/(T^g-1)=D tensor_A_g^base D -> K_g^der,   T=V'/V.
+The left tensor is discrete because both factors are finite free over A_g^base. All maps retain the specified root-frame grading, T and Z invariant. In the actual second-root diagram adjoin W^M=1-Z on C_g and D. This is common finite free base change; K_g^der base changes along D->D[W]. The relative identity cotangents below base change as well. We retain W throughout this interpretation; the letter D denotes either D or that common W-ring in the module calculations. The derived algebra is the actual pushout, not an assertion that CP087-O's exterior/divided-power DGA is a cofibrant E-infinity model.
+
+Along the diagonal augmentation K_g^der->D, the relative cotangent over its first D-factor is L_(D/C_g). By transitivity over A_g^base, the actual two monic equations give the complex E_g of free D-modules in homological degrees 2,1,0:
+    D --(Z^g,-g Z^(g-1))^t--> D^2 --(g,Z)--> D.       (203.1)
+Indeed the relative cotangent of C_g over A_g^base is [D e_C --g Z^(g-1)--> D dZ] after pullback. Normalize the V equation on D by the unit Y; its relative cotangent is [D u_g --g--> D dlog V]. The comparison on conormals is Z^g, on forms Z. The cone is (203.1), with the usual sign on the source shifted differential. This proof agrees with E31/RA213. The actual map from the cotangent at the identity of mu_g,
+    C_g^phase=[D u_g --g--> D v_g]
+in degrees 1,0, to (203.1) sends u_g to the first coordinate in degree 1 and v_g to the basis of degree 0. It is the transitivity map from the right D-factor over A_g^base. This is also the natural pullback of the relative cotangent along the displayed map D[T]/(T^g-1)->K_g^der. The identification does not depend on lifting the derived algebra to a strict commutative DGA. With W retained, the extra relative W cotangent cancels by the actual flat base change, not by erasing the original W equation.
+
+## 2. Sharp order of a character after entering this cone
+
+Use coefficient l_c=5^N (we write l_c here to distinguish it from row index l), with 1<=N<=n. Let q be any nonzero integer with g dividing q l_c, giving the genuine character from mu_g to mu_(l_c), x=T^q. This includes characters which factor through the actual group quotient of a stricter order transition, even if l_c is not a divisor of g. Put t=v_5(q) (ignore the unit factor). The isolated identity cotangent of the character in CP087-P is the map
+    C_(l_c) -> C_g^phase,    degree 1: q l_c/g,   degree 0: q.
+The proof for general q l_c divisible by g is exactly the conormal identity T^(q l_c)-1=(T^g-1)*(q l_c/g) modulo its square, and dlog(T^q)=q dlog T. Its order as a derived map over the p-flat D is 5^max(0,h-t): this follows from Hom_D(D/l_c,D/g) or the free resolution. The map into the actual derived overlap cotangent E_g is represented by
+    degree 1: (q l_c/g,0),    degree 0: q.
+
+**Proposition.** Put
+    Delta = min(M h, max(v, M(h-N)+g v)).
+Then the exact additive order of the latter map in Hom_Der(D)(C_(l_c),E_g) is
+    5^max(0,ceil(Delta/M)-t).                            (203.2)
+The order is **identical after actual derived reduction modulo l_c**, in the derived category over D/l_c. This is an exact scalar order of the specified morphism, not of its image under an unknown higher cup operation. The same holds for the full equivariant map, and with the common W-root. It includes the case of a trivial character, which has order one.
+
+Proof: All complexes are free before reduction. Nullhomotopy of the map is equivalent to existence of x,y,z in D satisfying
+    q = g x+Z y,
+    (q l_c/g,0) = l_c (x,y) + (Z^g,-g Z^(g-1)) z.      (203.3)
+Over D the first equation and l_c y=g Z^(g-1)z imply the remaining equation: multiply the first by l_c and cancel the regular g. Conversely (203.3) implies both. Since Z=r^v V and V a unit, the condition on y is exactly
+    y in r^max(0,M(h-N)+(g-1)v) D.
+Indeed multiplication by l_c=r^(MN) is regular, so its colon ideal in the actual r-power lattice gives this condition. The possible q then form the ideal generated by g and Z times this ideal, exactly r^Delta D. Every such q is obtained and supplies a z by the displayed divisibility. All scalar membership tests in this calculation are sharp because D is finite faithfully flat over the root DVR, and any extra monic W/splitting base is also finite free. Apply it to 5^j q to get (203.2).
+
+For finite reduction at l_c, the domain differential and the l_c terms of (203.3) are now zero. This uses the free complex, not the underived reduction of its homology. Write D'=D/l_c. The degree-zero equation requires q in (g,Z)D'. The degree-one condition requires some z with
+    Z^g z = q l_c/g,    g Z^(g-1) z=0   in D',
+where q l_c/g on the right is the reduction of the original integral scalar. Its possible first coordinate is exactly the ideal of r-exponent
+    Delta' = min(MN, max(gv, MN+v-Mh))
+in D'. This follows by requiring z in r^max(0,MN-Mh-(g-1)v)D'. Hence degree one requires M(N+t-h)>=Delta'. Rearrange to obtain Mt>=Delta. This also implies degree zero, since Delta>=min(Mh,v). The argument applies to every 5^j multiple, so the exact order does not decrease upon derived coefficient reduction. This is an actual chain-homotopy computation in the finite free models, not a homology-only inference.
+
+All coefficients of the maps are invariant, and the bases can be given their genuine invariant grades (u_g and dlog V relative to the logged root-frame base changes, dZ and the raw relation). Any homotopy obtained on ordinary modules may be projected to its degree-zero component by exactness of the genuine diagonalizable weight projection. The equations are homogeneous, so it remains a homotopy. The test is therefore sharp for this ordinary equivariant relative cotangent comparison as well. Nothing asserts that such a homotopy extends to a gauge or syntomic homotopy.
+
+## 3. Application to the actual high-precision weight phase on a strict transition
+
+Use CP087-O's strict fixed-M transition from overlap G=g_2=5^h to overlap g_1=5^j, G>g_1>=5. Require both actual output levels L_2=M/G and L_1=M/g_1 to be at least 5. Put k=G/g_1=5^s and N_i=v_5(L_i); s=N_1-N_2=h-j. In the actual AP171/AP197 first-bottom projection of the fourth symmetric section at L_1, the ratio of the two bottom root coordinates on the G-overlap is the genuine torsion point
+    T^(q),   q=g_1 * A_l,   A_l=128 l^3.
+This is the actual formula of RA211: the reduced ratio T^(4g_1) has exponent 4(2l)^3 in the first-bottom coefficient. The character's order on mu_G is 5^max(0,s-3v_5(l)); its conormal coefficient for the target mu_(L_1) is L_2 A_l, not A_l itself. The latter is the coefficient of the smaller quotient phase mu_k. This distinction is essential below.
+
+Apply (203.2) with g=G, N=N_1, t=j+3v_5(l). For l=1 the character has full order k, but its map into the relative identity cotangent of the G-overlap is null whenever
+    v<=M j  and  v<=L_2 N_2.                          (203.4)
+These are necessary and sufficient for nullity in this primitive case, since j<h: the minimum with Mh in Delta cannot otherwise reach Mj. In particular for every strict pair G>g_1>=5 with both outputs at least 5, **all three actual l=1 contacts v=1,5,2 satisfy (203.4)**. Thus the faithful character detector of CP087-P loses this whole nonzero phase after passage to the actual derived self-overlap's relative identity cotangent, even with its full conormal relation and after derived reduction at L_1. This is not a defect of replacing the overlap by its H^0; the computation uses its actual derived cotangent.
+
+The first such strict transition with both overlaps and both outputs nontrivial is M=125, G=25, g_1=5, L_1=25, L_2=5, k=5. Its Delta values at v=1,5,2 are 25,125,50 in r-exponents, respectively, and q has r-exponent 125 up to a unit. The phase order is 5 in the group detector and 1 in the overlap cotangent for each of the three. On the high row l=2M-1 at these precisions the raw v=d(2M-1) instead gives the full order 5 in (203.2); this remains true for all n>=3 if L_1=25,L_2=5 are held fixed and l=2M-1. But the actual nonzero inverse theta factor of AP199 has its own monic coordinate X=q_nome/Z and contact d. On that monic source the same relative cotangent computation with X in place of Z (and inverse phase sign) again loses the entire primitive phase by (203.4). The nonzero integrated output of that factor is the pinned IR40/RA204 test; no fresh arithmetic certification is inferred here.
+
+There is no contradiction to CP087-P: the map there into the identity cotangent of the ordinary root group is faithful. Nor does the loss cancel CP087-O8/RA211's extension. The natural character map becomes null at the target of the strict transition, and its map into the source overlap cotangent can already be null. The unit-coordinate annihilator map of RA211, 1-T^(q) with its actual prefix homotopy, has image A_l in D/(Z,k) on the low Ext row, independent of the chosen integral lift modulo k. At l=1 or on the low-contact inverse factor this image has exact additive order 5. RA212 additionally shows that arbitrary allowable ordinary reduced lifts at L_1 cannot kill that primitive row at these low contacts. The phase's identity-cotangent map and this supported unit-coordinate extension are distinct functorial tests. In particular simply substituting the relative identity cotangent of the derived overlap for the full phase-and-support mapping data cannot recover the comparison.
+
+This is a sharper typed limitation of the proposed F0.7b realization, complementary to AP202's ordinary coherent nonfaithfulness. It does not show that the full phase has no faithful enriched realization, or evaluate either original higher marked cup/homotopy. AP204 tests the actual original Kummer unit and second-root path against the surviving low extension. The extra absolute/base transitivity directions are not quotiented out of the original coefficient by this relative computation.
+
+## Verification
+
+Run node check_c43_phase_cone.js. The first independent test uses determinant-ideal membership in the actual 3-by-3 chain-homotopy system (203.3): over a root DVR the system has rank two; adjoining the target column leaves its rank-two minor ideal unchanged exactly when the target belongs to its column lattice. For reduction mod l_c add the three modulus columns and use maximal minors of the resulting rank-three lattice. The checker uses signed monomials in r and r^M=5 for these independent determinant expansions; one can set the unit V and scalar unit part of q to 1 for the valuation test, since the proof of (203.3) treats every unit and shows the same ideal. This is not a replacement of the actual arithmetic a by 1. It also verifies the strict phase contact criterion and the six displayed group/cone order readings (three rows, two detectors). The exact symbolic proof handles all n,N,v. No numerical prismatic-stack or higher gauge computation, no new external theorem or promotion.
