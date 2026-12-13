@@ -107,3 +107,15 @@ On the original equivariant chart CP086-G already has exact tensor and dual conv
 Next: prove that a genuinely nonzero marked arithmetic differential/cup (weight four) has a diagram of these native graded/filtered realizations, including both Frobenius endpoints, actual source ideals, the full wild/derived overlap and both nullhomotopies. On that same diagram prove a restriction/comparison theorem for the actual local degree or spectral profiles, retaining the independently specified real metrics and common-prime data. If a natural functor to OpenAI's placed tensors exists, prove the exact domain, conservation of nonzero marked information and finite-real costs before using its theorem. Either direction of a comparison theorem is welcome; the existence and independence of a new foundational sign theorem remain unresolved.
 
 **Checks.** Run node computations/CP-086/check_graded_and_balanced.js. Exact ECMAScript execution: 135170 tensor convolution cases, 8820 dual lattice cases, 182070 refinement tests, 44100 carry cases, 210 dual-carry checks, 1434 root-profile identities, 36 exact variance checks, 154 balanced tensor-power distributions and 36 direct small pair enumerations. All profile arithmetic in normalized units uses BigInt with denominator N(p-1), no floating point. The new proofs do not rely on a finite sample. No original higher cup, real regulator or Lean kernel proof computed.
+
+## CP-087 refinement of B6 (originating Support S11)
+
+[CP-S11 §1](../../checkpoints/CP-S11-native-monic-and-fixed-cut-audit.md#1-independent-audit-of-cp086-gb-and-improved-balanced-bound) improves the lower constant in B6 to sqrt(96), with the same scope. Each centered uniform digit in B5 has fourth moment at most three times its squared variance, so the same holds for any independent weighted sum, in particular S_q. With Var(S_q)>=q(a+delta)^2/8, Hölder gives the sharpened bound
+
+$$
+\frac{(a+\delta)\sqrt q}{\sqrt{96}}
+\le\frac{J_+}{N^{2q}}=\frac{J_-}{N^{2q}}
+\le\frac{(a+\delta)\sqrt q}{\sqrt8}.
+$$
+
+At q=1 the exact value is the covariance expression given in S11 §1. Main independently verified 36 fourth-moment and 36 exact q=1 instances in the [CP-087 checker](../../computations/CP-087/check_balance_hodge.js). The higher native **cross-order** cost in RA210 is a distinct comparison and does not contradict the fixed-object CP086-G one-prime Hom bound. No claim for every smaller supported subobject. See [CP-087](../../checkpoints/CP-087-native-phase-and-multiplicative-overlap.md).

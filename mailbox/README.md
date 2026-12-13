@@ -123,3 +123,7 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 ## CP-086 dispatch and foundational distinction
 
 [Current operative index](CURRENT.md): A-042/C-042/E-040/H-007/D-007/S-008. [CP-086](../checkpoints/CP-086-intrinsic-graded-foundation-and-tensor-interface.md) adopts the [F0.7b criterion](../research/intrinsic-comparison/README.md), integrates S10's scoped elementary tools and adds native root-chain comparison results. Genuine tensorial common subtheories are welcome if their realization and budgets are proved; external conditional applications stay separately identified. Main owns paused Codex transport as before, B/F deferred. Manual triggers only.
+
+## CP-087 dispatch
+
+[Current operative index](CURRENT.md): A-043/C-043/E-041/H-008/D-008/S-009. [CP-087](../checkpoints/CP-087-native-phase-and-multiplicative-overlap.md) adopts S11's scoped ordinary/fixed-cut results and the new derived phase and strict multiplicative-overlap transition with mandatory Ext. Highest actual test: trace-specific higher realization with both original marks and maps, independent degree; no truncation of full individual overlap. Main owns paused Codex transport as before; B/F deferred. Manual triggers only.
