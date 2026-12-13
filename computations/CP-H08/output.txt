@@ -1,0 +1,14 @@
+cubic 2 field discriminant -108 tested trace numerator 18
+cubic 3 field discriminant -243 tested trace numerator 27
+cubic 5 field discriminant -675 tested trace numerator 45
+cubic 7 field discriminant -1323 tested trace numerator 63
+cubic 10 field discriminant -300 tested trace numerator 90
+cubic 35 field discriminant -3675 tested trace numerator 315
+Pell index 105 distinct primitive witnesses 5 tau(2n) 16 searched indices 5 witnesses {35: 71, 42: 83, 70: 139, 105: 3361, 210: 5881}
+Pell index 210 distinct primitive witnesses 8 tau(2n) 24 searched indices 9 witnesses {35: 71, 42: 83, 70: 139, 84: 37633, 105: 3361, 140: 4481, 210: 5881, 420: 2304961}
+Pell index 315 distinct primitive witnesses 11 tau(2n) 24 searched indices 11 witnesses {35: 71, 42: 83, 45: 6481, 63: 127, 70: 139, 90: 2699, 105: 3361, 126: 1259, 210: 5881, 315: 631, 630: 3779}
+Pell index 945 distinct primitive witnesses 16 tau(2n) 32 searched indices 18 witnesses {35: 71, 42: 83, 45: 6481, 54: 107, 63: 127, 70: 139, 90: 2699, 105: 3361, 126: 1259, 135: 271, 189: 28349, 210: 5881, 270: 40499, 315: 631, 378: 15121, 630: 3779}
+low-dyadic seed extension 617505 new prime 5881 certified Z multiple 248854515
+low-dyadic seed extension 381312425025 new prime 5881 certified Z multiple 153668907285075
+IR30 one-boundary connection and first orders verified: d=3, e=r=1
+composed menu: d=6, e=r=2 (local ramification control only)

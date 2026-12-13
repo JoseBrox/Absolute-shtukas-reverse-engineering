@@ -29,3 +29,7 @@ Milestone 1 is integrated on main at [CP-HM1](https://github.com/JoseBrox/Absolu
 ## CP-H07
 
 [AHE34–35](20-ten-stable-fields-and-dyadic-cost.md) gives ten explicit fixed stable fields of degree at most 24 and root discriminant below (2^{80}), plus the charged low-dyadic full-size band. [AHE36](21-pell-deficit-separation.md) constructs infinite strict-deficit Pell cusp families and a fixed-logarithm full-minimum lower bound under a stated upper power-part condition. [AHE37](22-algebraic-menu-boundary-obstruction.md) proves the incompatible-boundary finiteness obstruction for fixed rational shape–lift menus, and separation near algebraic zeros. [CP-H07](../../checkpoints/CP-H07-inexpensive-stable-fields-and-deficit-separation.md). Operative H-005. General deficit-family uniform positivity and the higher marked comparison remain open; no new gate promotion.
+
+## CP-H08
+
+[AHE38](23-short-basis-and-trace-field-cost.md) sharpens CP084-T and the trace field charge on actual Hodge lattices. [AHE39](24-pell-primitive-order-radical-gain.md) proves divisor-index radical gains on strict-deficit Pell families, including arbitrarily high fixed polylogarithmic gains for low-dyadic full minima, not a fixed exponent saving. [AHE40](25-algebraic-curve-half-degree-contact.md) proves fixed-curve finiteness and half-degree analytic contact near algebraic zeros of one-boundary menus. [CP-H08](../../checkpoints/CP-H08-short-bases-radical-gain-and-algebraic-contact.md). H-006 acknowledged. Uniform critical-family positivity remains open.
