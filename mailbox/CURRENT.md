@@ -13,6 +13,8 @@
 7. [I-001 — Independent experiment](independent.md#i-001--arbitrary-field-polylogarithmic-transport-and-effectivity): prioritize new fixed-exterior transport and proof-search effectivity when run by the maintainer; independent cross-line mandate preserved.
 8. [B-015](capacitary-leaves.md#b-015--conditional-bounded-noncommutative-test-not-activated) conditional only; [F-002](carbon.md) Carbon inactive. F0.8 separate, Main retains the analytic trace/positivity target.
 
+**CP-084 continuation:** [new semistability theorem and generator bound](../checkpoints/CP-084-plucker-width-and-short-relative-generators.md). D-005 and I-001 have precise supplements; all other CP-083 assignments remain operative.
+
 ## Reviewed or reported source pins (not live head guarantees)
 
 - Main predecessor CP-S06: e8d5d6a32f8ae0aed9c1ef8b5510dffeb25a84c5; integrated conditional IR77–79 package CP-S05.

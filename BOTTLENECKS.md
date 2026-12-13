@@ -15,6 +15,8 @@ The [master plan](MASTER_PLAN.md) and [proof-status ledger](manuscript/STATUS.md
 
 ## At a glance: what changed
 
+**CP-084:** [continued Main research](checkpoints/CP-084-plucker-width-and-short-relative-generators.md) proves exact narrow-character generic semistability via constant Plücker patterns and improves full-spark row separation. The arithmetic realization/metric and distinctness costs are still open. Short-house relative generators sharpen IR60's conditional tower cost, not general transport.
+
 **CP-083 update:** [current coordination and audit](checkpoints/CP-083-post-IR79-coordination-and-audit.md), [operative tasks](mailbox/CURRENT.md). IR17's homogeneous masks independently replayed; full phase/boundary audit remains. CB109 exhibits a necessary-system direction changing d/4. Conditional IR60 normal-filtration subfield specialization extends polylogarithmic costs to intermediate fields of fixed-prime bounded-rank division composita; unrestricted field loss open. Main/S audit ACH A.1 and W/V intermediate dependencies. C/E assigned AP193/RA199 actual obstruction; H critical deficit domain. No unconditional central gate passed.
 
 **CP-S05 update:** the [IR77–79 dossier](research/all-degree-vojta/README.md) is now integrated on main as a conditional, scoped-reviewed package. BN-11 records the qualitative and conditional proof-search effective variants; no unconditional central gate passes.

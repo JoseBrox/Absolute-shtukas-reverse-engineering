@@ -430,3 +430,8 @@ References are not a priority certification. A citation may identify a **direct 
 
 - Source-pinned [external foundation inference audit](research/all-degree-vojta/CP083-external-foundation-audit.md): ACH A.1 and W §§9–10 at openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1. Conditional scope, full ACH proof audit pending.
 - [Normal-filtration subfield specialization](research/all-degree-vojta/CP083-normal-filtration-towers.md) uses IR60.1 on independent commit 328e472550620b4750ca10b53ce7845e4556503f, classical Galois correspondence, relative different identity, Minkowski minima and grid avoidance. No final Diophantine inequality used.
+
+## CP-084
+
+- [CP084-S](research/grh-comparison/112-plucker-width-surface-semistability.md) uses the generic model of IR42/44 and S03.1, elementary Plücker coordinates, Galois descent and uniqueness of the maximal destabilizing Harder–Narasimhan subbundle. It makes no new external arithmetic-surface claim; retain the actual Moriwaki/metric hypotheses of IR42 and Support.
+- [CP084-T](research/all-degree-vojta/CP084-short-relative-generators.md): classical Minkowski second theorem for the Minkowski house body, norm argument and polynomial grid avoidance. IR60 remains conditional.
