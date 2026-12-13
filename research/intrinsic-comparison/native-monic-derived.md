@@ -173,6 +173,32 @@ It is a chain map because alpha and beta are natural chain maps, and both compos
 
 For a chain map i:C -> D with natural reverse r satisfying ir=scalar id and ri=scalar id, the usual cone with differential (d_D y+i x,-d_C x) has the explicit scalar nullhomotopy (y,x)->(0,r y). Thus N8 and the tensor comparison have cones killed **up to chain homotopy**, not just on individual cohomology groups. The formulas commute with actual pre/postcomposition by native maps on a fixed R. Under a common base scalar 5 they apply to derived coefficient reduction; a homotopy annihilator is retained under derived base change. They do not imply that either native marked nullhomotopy is the one required in the original supported comparison, nor that arbitrary external maps preserve these Hom models.
 
+### N3a. Actual residual root stack of the compensated monic order
+
+The principal component theorem N6 has a geometric strengthening on these **same** rings. This uses the classical line-and-section definition of root stacks in AKS18 and the ordinary quotient by a diagonalizable group scheme. Put h=h_0, m=M/h. Even when h=1 choose a regular invariant element
+
+$
+ \varpi_R=r^hY^{k_*},\qquad h-gv k_*=0\pmod M .
+$
+
+For the order without Y take h=M, varpi_R=5. For h=1 this element defines a Cartier divisor but is NOT the optimal scalar annihilator lambda_R=1 of N3. The quotient stack of the actual compensated algebra is canonically (up to the indicated unit change of divisor presentation) the root stack
+
+$
+ [\operatorname{Spec}R/\mu_M]\ \simeq\
+ \sqrt[h]{(\operatorname{Spec}R_0,\operatorname{div}(\varpi_R))}.
+ \tag{N6a}
+$
+
+This is an equivalence of the ordinary arithmetic stacks, not just of their generic fibers or their isomorphism semirings.
+
+To prove it, let S=R^{mu_h}, the sum of components whose grades are multiples of h. The unit Y has order m in the grade group, so S is free over R0 with basis 1,Y,...,Y^{m-1}, and Y^m is an invariant unit. Thus S=R0[y]/(y^m-Y^m), and Spec S is a mu_m-torsor over Spec R0 with its actual quotient action (the character -gv/h is primitive modulo m). If m=1 this means the identity. Next R is free over S with basis 1,r,...,r^{h-1}: sort homogeneous monomials by their grade modulo h and factor the required power of r, which is regular. Hence
+
+    R=S[r]/(r^h-varpi_R Y^{-k_*}).
+
+The coordinate r on the mu_M atlas is the section of the character-one root line on the quotient. Its h-th power is trivialized using the homogeneous unit Y^{k_*}, giving exactly varpi_R. This defines the map from the quotient to the displayed root stack. After the faithfully flat base change Spec S -> Spec R0 the quotient becomes [Spec R/mu_h]; indeed the removed quotient group is acting on its own torsor. The map is then the usual root-stack quotient of the displayed monic equation, with its unit in the chosen power trivialization. It is an equivalence there, hence an equivalence before base change by descent. This proof includes nonreduced wild group schemes and nonregular p-flat R0, since only Cartier regularity of r and varpi_R and finite flat torsors are used.
+
+For the actual C_g -> D maps write h_C=g gcd(L,v) and h_D=gcd(M,v); h_D divides h_C. The invariant pullback of varpi_C is an invariant unit times varpi_D^{h_C/h_D}, since Y=V^g and the two r-powers agree. Thus the literal map of quotient stacks is the corresponding power map of root lines over the actual inclusion of their coarse algebras, with the explicit unit from the two chosen Y/V trivializations. The raw source has order M, and the W-extension has the same residual root order. In the actual unit-depth rows with gcd(v,5)=1, h_D=1: the strict normalized ordinary quotient is a scheme, whereas the intermediate packet has residual root order g and the raw source has order M. At other depths the stated gcds, not an asserted constant generic action, determine the residual stabilizer. This identifies a genuine local common subcategory with ordinary root-stack/parabolic geometry on the actual C41 algebra, together with its arithmetic scalar carry. It is not a comparison of the two independently defined supported syntomic maps; N2 and N4 show the large normalization and derived-overlap defects that remain between these different root stacks.
+
 ## N4. Exact native derived self-overlap on the monic packet, and a nonperfectness obstruction
 
 Retain C_g and D in N1, not just their generic splitting. The actual C41 periodic resolution of D over C_g has free terms C_g[V']/((V')^g-Y) of rank g. Its maps are multiplication by Z-bV' and by the complementary factor of Z^g-b^gY. In the polynomial algebra over A_L[V']/((V')^g-Y) both factors are monic, hence regular; their product is the defining equation, so this is an exact matrix-factorization resolution of the quotient by Z-bV'. Both maps have degree zero using deg V'=-v. This proves equivariance of the **entire** ordinary resolution, including its higher terms. After tensoring with D via the actual Z=bV, write T=V'/V, a degree-zero unit with T^g=1. The free D-module D[T]/(T^g-1) has invariant basis T^j, and the two maps are
@@ -221,7 +247,7 @@ $$
                      \text{ into the final }C_j\}.
 $$
 
-Then Q_i is the largest stable subdiagram contained in C_i, contains N_i, and pi Q_i⊂N_i. It is effectively found by starting at C and iterating intersections with the preimages under all outgoing edges. Each strict iteration reduces the sum of the dimensions of C_i^{(k)}/N_i over the residue field, since these quotients are killed by pi. Hence after at most the initial sum of dimensions strict steps the process stabilizes. Use pi times each edge to write the membership test as a finite matrix calculation on the lattice quotient; there is no unbounded denominator because the edge preserves N. For a general collection of unbounded-degree vertices the intersection over paths still has the asserted scalar inclusion, but the finite-termination claim needs a finite graph or an additional finite description.
+Then Q_i is the largest stable subdiagram contained in C_i, contains N_i, and pi Q_i⊂N_i. It is effectively found by starting at C and iterating intersections with the preimages under all outgoing edges. Each strict iteration reduces the sum of the dimensions of C_i^{(k)}/N_i over the residue field, since these quotients are killed by pi. Hence after at most the initial sum of dimensions strict steps the process stabilizes. Use pi times each edge to write the membership test as a finite matrix calculation: test pi f(x) in pi C_j^(k), which contains pi^2 C_j, so reduction modulo pi^2 in the target lattice suffices. The resulting condition on C_i^(k)/N_i is well-defined because f(N_i) lies in N_j. There is no unbounded denominator because the edge preserves N. For a general collection of unbounded-degree vertices the intersection over paths still has the asserted scalar inclusion, but the finite-termination claim needs a finite graph or an additional finite description.
 
 Inclusion N->Q is a morphism of actual diagrams; multiplication by pi gives its natural inverse up to pi on all components. Hence on every finite total complex, cone and **one simultaneous** marked mapping fiber formed by linear maps in the given diagram, the comparison has the same explicit pi-nullhomotopy of its cone as in N3. This follows by applying the two maps termwise to the totalization, with its actual signs; every indicated edge and homotopy is respected. The scalar is paid once, not once for each mark. The construction is conditional on the specified native lattices and maps, and computes a comparison to the maximal **admissible** coarse diagram, not to the full independent ordinary coarse Homs. When a genuine native diagram is over one of the rings of N3, one can use that theorem directly for the corresponding fixed-ring Hom comparison and derived tensor arrows, or use this finite diagram lemma after identifying the actual K-linear Hom lattice maps. No scalar normalization of the original cohomology class is inferred from a killed comparison cone.
 
