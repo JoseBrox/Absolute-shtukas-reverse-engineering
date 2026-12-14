@@ -1,0 +1,14 @@
+{
+  "method": "exact integers; polynomial sign certificates are sufficient, not exhaustive; no higher-gauge or analytic-zero test",
+  "counts": {
+    "certifiedPairs": 16160,
+    "cumulativeCounts": 1443522,
+    "nonSingleStep": 2510,
+    "exactMatches": 96960,
+    "gradedFactors": 138130,
+    "typeRounding": 4410,
+    "modeChecks": 5490,
+    "phaseRefinements": 616
+  },
+  "total": 1707798
+}
