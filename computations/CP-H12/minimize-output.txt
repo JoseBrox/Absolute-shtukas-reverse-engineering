@@ -1,0 +1,61 @@
+actual deficit 121 48234375 48234496 N 53130 m 766084 y [-0.004606597446391591993686163895959629198944905, -0.004606597446391591993686163895959629198944904] step [0.069034591018987204038563557410211936333914479, 0.069034591018987204038563557410211936333914480]
+k 3 theta 1/5 exponents [0, 1, 1, 1] unique grid (0, -710, -1678439) nodes 4 leaves 1
+  size [0.007978860827180302329544, 0.007978860827180302329545] shift polynomial X**3 - 37722300*X + 89175464070 factorization (1, [(X**3 - 37722300*X + 89175464070, 1)])
+  polynomial discriminant -17364341978052300
+  certified irreducible reduction prime 19
+  SymPy round_two field discriminant -354374326082700 order index 7
+  p 2 Newton slopes (length,slope) [(3, '-1/3')]
+  p 3 Newton slopes (length,slope) [(3, '-1/3')]
+  p 5 Newton slopes (length,slope) [(3, '-1/3')]
+  p 7 Newton slopes (length,slope) [(1, '-1'), (2, '-1/2')]
+  p 11 Newton slopes (length,slope) [(3, '-1/3')]
+  p 23 Newton slopes (length,slope) [(3, '-1/3')]
+k 3 theta 1/2 exponents [0, 1, 1, 2] unique grid (0, -710, -32) nodes 4 leaves 1
+  size [0.007978860827180703969213, 0.007978860827180703969214] shift polynomial X**3 - 37722300*X + 90329500800 factorization (1, [(X**3 - 37722300*X + 90329500800, 1)])
+  polynomial discriminant -5593211076630149280000
+  certified irreducible reduction prime 13
+  SymPy round_two field discriminant -123840185700 order index 212520
+  p 2 Newton slopes (length,slope) [(1, '-5'), (2, '-1')]
+  p 3 Newton slopes (length,slope) [(1, '-1'), (2, '-1/2')]
+  p 5 Newton slopes (length,slope) [(3, '-2/3')]
+  p 7 Newton slopes (length,slope) [(1, '-1'), (2, '-1/2')]
+  p 11 Newton slopes (length,slope) [(1, '-1'), (2, '-1/2')]
+  p 23 Newton slopes (length,slope) [(1, '-1'), (2, '-1/2')]
+k 3 theta 4/5 exponents [0, 1, 2, 3] unique grid (0, 0, 0) nodes 4 leaves 1
+  size [0.007978945485982680018450, 0.007978945485982680018451] shift polynomial X**3 factorization (1, [(X, 3)])
+  polynomial discriminant 0
+  p 2 Newton slopes (length,slope) []
+  p 3 Newton slopes (length,slope) []
+  p 5 Newton slopes (length,slope) []
+  p 7 Newton slopes (length,slope) []
+  p 11 Newton slopes (length,slope) []
+  p 23 Newton slopes (length,slope) []
+k 4 theta 1/5 exponents [0, 1, 1, 1, 1] unique grid (0, -1419, -6706665, -8915041392) nodes 5 leaves 1
+  size [0.009213194892797492029281, 0.009213194892797492029282] shift polynomial X**4 - 75391470*X**2 + 356325111450*X - 473656149156960 factorization (1, [(X**4 - 75391470*X**2 + 356325111450*X - 473656149156960, 1)])
+  polynomial discriminant -48961101505465709753886000
+  certified irreducible reduction prime 19
+  p 2 Newton slopes (length,slope) [(1, '-4'), (3, '-1/3')]
+  p 3 Newton slopes (length,slope) [(4, '-1/2')]
+  p 5 Newton slopes (length,slope) [(4, '-1/4')]
+  p 7 Newton slopes (length,slope) [(4, '-1/4')]
+  p 11 Newton slopes (length,slope) [(4, '-1/4')]
+  p 23 Newton slopes (length,slope) [(4, '-1/4')]
+k 4 theta 1/2 exponents [0, 1, 1, 2, 2] unique grid (0, -1419, -126, -166977) nodes 5 leaves 1
+  size [0.009213194892797519843873, 0.009213194892797519843874] shift polynomial X**4 - 75391470*X**2 + 355672409400*X - 471342157971300 factorization (1, [(X**4 - 75391470*X**2 + 355672409400*X - 471342157971300, 1)])
+  polynomial discriminant 3165401055542216465572604479064592000000
+  certified irreducible reduction prime 19
+  p 2 Newton slopes (length,slope) [(4, '-1/2')]
+  p 3 Newton slopes (length,slope) [(4, '-1')]
+  p 5 Newton slopes (length,slope) [(4, '-1/2')]
+  p 7 Newton slopes (length,slope) [(4, '-1/2')]
+  p 11 Newton slopes (length,slope) [(4, '-1/2')]
+  p 23 Newton slopes (length,slope) [(4, '-1/2')]
+k 4 theta 4/5 exponents [0, 1, 2, 3, 4] unique grid (0, 0, 0, 0) nodes 5 leaves 1
+  size [0.009213341526801019494317, 0.009213341526801019494318] shift polynomial X**4 factorization (1, [(X, 4)])
+  polynomial discriminant 0
+  p 2 Newton slopes (length,slope) []
+  p 3 Newton slopes (length,slope) []
+  p 5 Newton slopes (length,slope) []
+  p 7 Newton slopes (length,slope) []
+  p 11 Newton slopes (length,slope) []
+  p 23 Newton slopes (length,slope) []
