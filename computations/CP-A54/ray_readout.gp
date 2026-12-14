@@ -1,5 +1,24 @@
 \\ A-044: degree-eight restriction of actual Y4, not a transfer.
 default(parisizemax,2000000000);default(realprecision,100);
+\\ Check a compact principal generator without expanding huge unit powers.
+checkrelation(N,I,d,z,PS,M)={
+ my(F=idealfactor(N,I),primes=Vec(F[,1]),nf=matsize(z)[1],f,B,C,b,pr,v,y,j,t,sg=vector(N.sign[1],j,1),n);
+ for(k=1,nf,f=idealfactor(N,z[k,1]);primes=concat(primes,Vec(f[,1])));
+ primes=Set(primes);
+ for(j=1,#primes,pr=primes[j];
+   if(sum(k=1,nf,z[k,2]*nfeltval(N,z[k,1],pr))!=d*idealval(N,I,pr),error("ideal mismatch"))
+ );
+ for(j=1,#PS,pr=PS[j];n=pr.e*valuation(M,pr.p);
+   B=idealstar(N,idealpow(N,pr,n),2);C=B.cyc;b=vectorv(#C,j,0);v=0;
+   for(k=1,nf,t=nfeltval(N,z[k,1],pr,&y);v+=z[k,2]*t;
+     b+=z[k,2]*ideallog(N,y,B)
+   );
+   if(v || sum(k=1,#C,b[k]%C[k]!=0),error("bad compact ray congruence"))
+ );
+ for(k=1,nf,if(z[k,2]%2,sg=vector(#sg,j,sg[j]*nfeltsign(N,z[k,1],j))));
+ if(sg!=vector(#sg,j,1),error("bad compact real sign"));
+ return(1);
+};
 main()={
  my(S=[2,3,5,7,17,43],mu=119/215,lam=96/215,P,B,N,w,v,s,u,A,M,R,C,fac,pr,bits,sg,z,d,i,q,rows=List(),nr,ar,relation,PS,rho);
  P=y^8-119*215^3*y^4-119*576*215^5;
@@ -26,18 +45,16 @@ main()={
    );
    print("candidate restriction row ",[i,d,bits]);
    if(!sum(j=1,8,bits[j]),next);
-   relation=bnrisprincipal(R,idealpow(N,R.gen[i],d),1);
+   relation=bnrisprincipal(R,idealpow(N,R.gen[i],d),5);
    if(relation[1]!=vectorv(#C,j,0),error("not principal"));
    z=relation[2];
-   if(idealhnf(N,z)!=idealhnf(N,idealpow(N,R.gen[i],d)),error("ideal mismatch"));
-   for(j=1,nr,if(idealval(N,z-1,PS[j])<PS[j].e*valuation(M,PS[j].p),error("bad ray congruence")));
-   if(sum(j=1,N.sign[1],nfeltrealsign(N,z)[j]<0),error("bad real sign"));
-   print("CERTIFIED relation ",[i,d,bits]);
+   if(!checkrelation(N,R.gen[i],d,z,PS,M),error("failed compact certificate"));
+      print("CERTIFIED relation ",[i,d,bits]);
    print("ideal HNF ",idealhnf(N,R.gen[i]));
    print("generator z ",z);
    listput(rows,bits)
  );
  print("all exact exclusion rows ",Vec(rows));
- print("BNF certification ",bnfcertify(B));
+ print("completed exact necessary constraints; no class group completeness claimed");
 };
 iferr(main(),err,print("FAIL ",err);quit(1));quit(0);

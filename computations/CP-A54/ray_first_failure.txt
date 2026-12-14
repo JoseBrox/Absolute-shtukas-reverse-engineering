@@ -1,0 +1,1 @@
+Run 49192417774: field and provisional ray data computed; first candidate row [1,0,0,1,0,0,0,0] for d=4, but expanded principal generator overflowed lg(). No verified exclusion from this run. Corrected to compact factored principal generator and check ideal valuations, individual local unit logarithms and real signs.
