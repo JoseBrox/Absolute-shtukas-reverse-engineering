@@ -1,0 +1,104 @@
+{
+  "baseline": "d2e696405c83ae259eb182073c4ca39b227fd172",
+  "A55": {
+    "matrices": 32768,
+    "basisTests": 163840,
+    "p11": [
+      4,
+      0
+    ],
+    "rayCharacters": 524288,
+    "distinctDifferenceVectors": 64,
+    "degreeTwoPairSurvivors": 131072,
+    "allNinePairSurvivors": 32768,
+    "hilbert": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "H12": {
+    "scope": "independent rational interval search using H12's published certified intervals, not a fresh AGM computation",
+    "uniqueMinimizers": [
+      {
+        "degree": 3,
+        "jump": "1/5",
+        "grid": [
+          0,
+          -710,
+          -1678439
+        ]
+      },
+      {
+        "degree": 3,
+        "jump": "1/2",
+        "grid": [
+          0,
+          -710,
+          -32
+        ]
+      },
+      {
+        "degree": 3,
+        "jump": "4/5",
+        "grid": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "degree": 4,
+        "jump": "1/5",
+        "grid": [
+          0,
+          -1419,
+          -6706665,
+          -8915041392
+        ]
+      },
+      {
+        "degree": 4,
+        "jump": "1/2",
+        "grid": [
+          0,
+          -1419,
+          -126,
+          -166977
+        ]
+      },
+      {
+        "degree": 4,
+        "jump": "4/5",
+        "grid": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "transgression": {
+    "scope": "exact scalar valuation and unit checks; actual derived Hodge and syntomic classes justified symbolically",
+    "cases": 392,
+    "orders": {
+      "0": 21,
+      "1": 301,
+      "2": 30,
+      "3": 26,
+      "4": 9,
+      "5": 4,
+      "6": 1
+    },
+    "smallHodgeRows": 259,
+    "bockstein": 259,
+    "refinementLoss": 777,
+    "unitChecks": 128,
+    "cutoff": 56
+  }
+}
