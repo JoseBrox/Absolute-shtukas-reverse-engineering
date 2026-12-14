@@ -1,0 +1,26 @@
+{
+  "h0": 8192,
+  "h": 4096,
+  "rowsTested": 40960,
+  "phaseTests": 8192,
+  "oldDefectChecks": 30720,
+  "oldEdgeCount": 163840,
+  "affineMasks": [
+    6,
+    12,
+    116,
+    126
+  ],
+  "alpha4": [
+    6,
+    15,
+    15351,
+    153510
+  ],
+  "bits": [
+    1,
+    0,
+    0,
+    1
+  ]
+}
