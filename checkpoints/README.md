@@ -107,3 +107,6 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 
 - [CP-T01](CP-T01-native-hopf-conductor-and-pressure.md): originating T first scoped native multipartite Hopf conductor and mixed-characteristic pressure theorem; preserved with credit.
 - [CP-090](CP-090-native-multipartite-comparison-and-descent.md): scoped all-line audit, stronger conductor/evaluation pressure, rectangular native Galois/graded descent, fixed-field global finite-real lower bound, revised seven assignments. First restricted F0.7b-M milestone; original parent gates remain open.
+
+- [CP-T02](CP-T02-sharp-native-clearing-and-precision-correspondences.md): originating T proof of exact fixed native full-exponential clearing rate, typed nonsplit precision correspondences, derived defect and scoped finite-real bounds; included with attribution.
+- [CP-091](CP-091-true-transgression-and-sharp-native-comparison.md): all-line audit; actual smaller-coefficient syntomic transgression on animated inverse-factor overlap and higher-conormal Bockstein lift test, C45/E33 forward-phase exclusion, T02 exact native rate, independent finite replays, renewed seven assignments. No major gate promoted.

@@ -148,3 +148,7 @@ T-001 activated at maintainer request on 14 December 2026; [current index](CURRE
 ## Breakthrough notification threshold (14 December 2026)
 
 [Operative policy](../consequences/publication-readiness.md) supersedes previous publication-screen instructions. Report routine intermediate proofs and obstructions in normal checkpoints; reserve breakthrough alerts for substantial complete theories or important completed new theorems/implications, with exact scope and verification. Do not initiate partial-paper preparation on earlier candidate recommendations. No new assignment, no change to mathematical priorities, no autonomous scheduling.
+
+## CP-091 dispatch
+
+[Current operative index](CURRENT.md): A-046/C-046/E-044/H-011/D-011/S-012/T-003. [CP-091](../checkpoints/CP-091-true-transgression-and-sharp-native-comparison.md) closes CP090's proposed direct forward-phase window using C45/E33 and redirects the original higher comparison to the surviving inverse factor. CP091-M gives actual smaller-coefficient H^1 and a necessary higher-conormal Bockstein lift test. T02 exact fixed native rate accepted on its domain; broaden nonsplit/derived and actual adelic geometry. H12 true Hodge operations/size, A55 full coupled lift, Support focused audit. Main retains paused Codex tasks, B/Carbon deferred. Manual triggers only. Breakthrough threshold unchanged; no partial-paper assignment.
