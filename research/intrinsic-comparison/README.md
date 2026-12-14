@@ -2,7 +2,11 @@
 
 [CP-086](../../checkpoints/CP-086-intrinsic-graded-foundation-and-tensor-interface.md) · [Master plan](../../MASTER_PLAN.md) · [Graded lattice chains](graded-lattice-chains.md) · [Spectral moments and balanced wild comparison](balanced-comparisons.md).
 
-## Purpose and provenance
+## Post-release objective (15 December 2026)
+
+[CP-096](../../checkpoints/CP-096-released-lean-proof-foundations-audit.md) identifies the actual released rank/filtration, arithmetic degree and Witt/Frobenius comparison architecture. The maintainer has adopted its comparison with our native tensor theory as the leading research goal. Establish a coherent common model of generated subobject diagrams, normalized rank/entropy, independent products, local matrix defects and global degree, with honest integral and true metric costs. A faithful marked-derived refinement or stronger result is a goal, not an established identification. The former weight-four promotion test below is historical for the old independent approach, not the governing gate for the new bridge. [T-008](../../mailbox/tensor-geometry.md), [CURRENT](../../mailbox/CURRENT.md).
+
+## Historical purpose and provenance
 
 The objective is a unified arithmetic geometry, not an exercise in renaming arithmetic tensor geometry. In light of Alpöge's reported reference to Strassen, it is reasonable to investigate whether the actual intrinsic arithmetic objects support a spectral comparison theory. That remark is a clue, not the unpublished definition or a mathematical proof. Strassen's general theory of asymptotic spectra is classical mathematics and remains available whenever its hypotheses are established. OpenAI's December arithmetic tensor geometry and adelic comparison manuscripts provide specific, important external constructions and theorems, not our foundational axioms. See the [Support source audit](../../checkpoints/CP-S10-arithmetic-tensor-foundations.md).
 

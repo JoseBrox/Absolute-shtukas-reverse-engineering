@@ -11,3 +11,7 @@ Supplement B-013 only in an explicitly active B session. Support BT-B's nonverti
 ## B-015 — Conditional bounded noncommutative test (not activated)
 
 [CP-083](../checkpoints/CP-083-post-IR79-coordination-and-audit.md); CP-S06 §4. Remain secondary. If explicitly resumed, seek one genuine noncommutative/matrix-valued leaf with controlled connection, determinant, local radii and archimedean gain after all conductor/different costs. Test IR12/14 rational-direction obstruction, B66/67 variable-exponent neutral capacity and actual algebraization theorem. Stop if strict positive capacity is not demonstrated. No generic scalar renormalization restart or automatic promotion. Acknowledge B-015 only on activation.
+
+## B-016 — Post-release status (15 December 2026)
+
+Conditional capacitary-leaf track remains inactive as a resource priority; only resume on explicit maintainer direction or an agreed precise new released-theory comparison. [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md). This supersedes any older conditional activation suggestion.

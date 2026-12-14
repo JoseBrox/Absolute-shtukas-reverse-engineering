@@ -1,38 +1,33 @@
 # Current operative research assignments
 
-[Mailbox protocol](README.md) · [AGENTS](../AGENTS.md) · [master plan](../MASTER_PLAN.md) · [CP-095](../checkpoints/CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md) · [F0.7b](../research/intrinsic-comparison/README.md). **Top priority: native inner arithmetic tensor geometry F0.7b**, actual arithmetic realizations and independent degree/positivity in parallel. Codex independent experiment paused; Main/D owns its mathematical tasks. All active specialist branches independent. Refresh actual heads before work and publication; explicit maintainer directives prevail.
+[Mailbox protocol](README.md) · [AGENTS](../AGENTS.md) · [master plan](../MASTER_PLAN.md) · [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md) · [native refinement](../research/intrinsic-comparison/README.md).
+
+**Top priority: understand and refine the released Alpöge–Anonymous–Claude arithmetic rank/filtration and degree theory through a genuine native tensor comparison.** Maintainer approved the CP096 strategic redirection. The 41 released formal targets are benchmarks, not unresolved original research objectives. Preserve our actual results, with explicit provenance and separate hypotheses. No equivalence or new major result has yet been proved. Old marked elliptic cornerstone no longer an obligatory foundational gate. All active specialist branches remain independent.
 
 ## Active assignments
 
-1. [T-007 — Inner arithmetic tensor geometry](tensor-geometry.md#t-007--nonaligned-cancellation-and-global-true-metric-spectrum): Nonaligned cancellation and global true-metric spectrum.
-2. [A-050 — Cornerstone](cornerstone.md#a-050--execute-the-degree-128-ray-and-schreier-readout): Execute the degree-128 ray and Schreier readout.
-3. [C-050 — Additive geometry](additive-geometry.md#c-050--original-supported-comparison-beyond-high-root-deck-obstruction): Original supported comparison beyond high-root deck obstruction.
-4. [E-048 — RAG](relative-addition-geometry.md#e-048--explicit-arithmetic-paths-and-broad-precision-saturation): Explicit arithmetic paths and broad precision saturation.
-5. [H-015 — Arithmetic Hodge](arithmetic-hodge-extension.md#h-015--primitive-rank-concentration-and-unrestricted-true-metric-return): Primitive-rank concentration and unrestricted true-metric return.
-6. [D-015 — Main/D, including former I-001](main-d.md#d-015--native-adelic-comparison-beyond-diagonal-and-independent-degree): Native adelic comparison beyond diagonal and independent degree.
-7. [S-016 — Support](support.md#s-016--independent-simultaneous-adelic-comparison-audit): Independent simultaneous adelic comparison audit.
+- [T-008 — T: Construct the native rank-and-defect bridge](tensor-geometry.md#t-008--construct-the-native-rank-and-defect-bridge)
+- [S-017 — S: Independent audit of the released existence and degree machinery](support.md#s-017--independent-audit-of-the-released-existence-and-degree-machinery)
+- [C-051 — C: Decode the released additive vanishing calculus](additive-geometry.md#c-051--decode-the-released-additive-vanishing-calculus)
+- [E-049 — E: Native Witt and Frobenius comparison interface](relative-addition-geometry.md#e-049--native-witt-and-frobenius-comparison-interface)
+- [H-016 — H: Compare classical Hodge and Arakelov degrees with the released degree](arithmetic-hodge-extension.md#h-016--compare-classical-hodge-and-arakelov-degrees-with-the-released-degree)
+- [A-051 — A: Assess independent arithmetic payoff and actual Frobenius readout](cornerstone.md#a-051--assess-independent-arithmetic-payoff-and-actual-frobenius-readout)
+- [D-016 — D: Released foundation, coherent degree and finite realization](main-d.md#d-016--released-foundation-coherent-degree-and-finite-realization)
 
-## Adopted scoped subgoals
+## Deferred lines
 
-F0.7b-M actual Tate Hopf tensor and sharp fixed endpoints; F0.7b-T actual ordinary free fixed-support spectrum and restricted common modular ATG realization, exact compensated Hom/derived ideal descent, finite-precision native lifting (internal grade register on supported Tate domain), exact marked finite Smith law. CP095-D complete simultaneous fixed-number-field diagonal unit-metric rate region with distributed site ideal and real budgets. Explicit intermediate non-cut Tate rate, nonaligned and nonunit-metric global comparison, full marked/derived geometry and independent arithmetic positivity remain open. F0.7a-R actual local derived base/addition and original higher marks; G-Amp same-output gain/nondegeneracy; F0.8-A separate fixed-representation trace/one-kernel estimate; BN-11 separate conditional transfer. No new methodology or analytic agent. B-015 conditional, I-002/Codex and [F-002](carbon.md) inactive.
+[B-016](capacitary-leaves.md), [F-003](carbon.md), [I-003](independent.md) inactive; Main/D owns IR77–79 reassessment. No independent scheduler or separate new agent.
 
-## Standing breakthrough notification policy
+## Shared source and success criteria
 
-[Operative threshold](../consequences/publication-readiness.md). Only genuinely completed major mathematical achievements merit alerts, including a working inner arithmetic tensor geometry reproducing substantial external comparison mechanisms, an independent important RH-type or other major theorem, or comparably significant completed new mathematics. Ordinary intermediate scoped proofs are not partial-paper publication flags. No qualifying breakthrough at CP-095; no PR approval or merge.
+Released source: [official archives](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html); [pinned unofficial mirror](https://github.com/Deicyde/alpoge-dec14/tree/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic). CP096 inspected the actual mirror source with matching published checksum manifest; unpacked identity and new kernel replay not independently certified. Cite source paths/identifiers, do not redistribute unlicensed source. OpenAI comparison remains a separate attributed input.
 
-## Latest reviewed/reported pins
-
-- Main predecessor 5424fb5f2cf12c26c53321631d9df8d22c049423; IR79 frozen 328e472550620b4750ca10b53ce7845e4556503f.
-- A60 fdf912fd8d1e1e8cf9772b71701691798cad985d.
-- C50 9f27755f5d952b7c66e4b7881cf335d6250b277e.
-- E38 20c6382730916f85a5c6bd999737b6d1acd3440a.
-- H17 5a6782f1bb6a7ad990a58e5fae8afdfd4ecbb262.
-- T07 6ffe7d5a628191d2ae75df91a0e9053cf5af0ee2.
-- S15 e5ed1faf54d932101fbcbc7a6328318def7fe84e.
-- S13/14 retained; S12 developing verification unfinished; S-Struct/S-Dyn/S10 prior pins retained.
-
-A60 exact degree-128 ray reduction and compulsory higher division-base layer, remaining global Artin bit open. C50 original high-unit all-choice root-path obstruction and finite tensor high-root deck non-descent; T35 integral Bockstein. E38 enlarged sufficient all-sector absolute saturation and compatible joint target formula, explicit arithmetic cochains and small/broad schedules open. H17 stronger shorter-orbit genuine equivariance, Pell primitive-rank mass criterion, exact filtered CM metric example. T07 non-cut pressure, actual finite marked law, composite true-norm upper; S15 internal lifting and cancellation obstruction. CP095-D exact global diagonal finite-real region. Original independent higher marks and degree, unrestricted critical size/weighted tails, arbitrary-field polylogarithmic cost and major theorem open.
+Read CP096. Decode exact source definitions before comparison. Priority order: released foundations and degree; simultaneous native rank/defect realization and common ATG subtheory; actual polynomial/Witt/Frobenius operations; genuinely stronger arithmetic/derived consequences. Preserve old CP095 and specialist proof gates as **independent scoped results**, not necessary preconditions for the new route. A useful bridge must preserve joint subobject operations, independence, normalization, local defect and real charges, and specify what happens to original marks and torsion. Do not call a numerical analogy a realization. Record exact limitations, no external theorem as an unacknowledged axiom. No major breakthrough alert yet.
 
 ## Manual chat trigger
 
-“Continue your assigned research from the live mailbox on main. Read CURRENT.md and your operative assignment, acknowledge the ID and pinned main SHA, check new dependencies, work toward the actual deliverable, publish a checkpoint/reply on your own branch, and report a concise result/status and precise blocker.” Main uses D-015. The mailbox is not an autonomous scheduler.
+“Continue your assigned research from the live mailbox on main. Read CURRENT.md and your operative assignment, acknowledge the ID and pinned main SHA, check new dependencies, work toward the actual deliverable, publish a checkpoint/reply on your own branch, and report a concise result/status and precise blocker.” Main uses D-016. The mailbox is not an autonomous scheduler.
+
+## Historical pins
+
+CP095 reviewed A60/C50/E38/H17/T07/S15; CP096 source audit, dispatch baseline a17a8beb8f6aed7483471be579904cf2895d381f. Refresh actual branch heads before any new work and publication. Historical conclusions are retained in the checkpoints and role inboxes, not promoted by this dispatch.

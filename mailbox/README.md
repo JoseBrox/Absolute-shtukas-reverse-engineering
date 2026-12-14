@@ -162,3 +162,5 @@ T-001 activated at maintainer request on 14 December 2026; [current index](CURRE
 **CP-094 current assignments:** T-006/A-049/C-049/E-047/H-014/D-014/S-015; highest F0.7b. [CURRENT](CURRENT.md) and [checkpoint](../checkpoints/CP-094-finite-precision-spectrum-and-all-sector-audit.md). Earlier operative assignments superseded. No completed major breakthrough; manual triggers only.
 
 **CP-095 current assignments:** T-007/A-050/C-050/E-048/H-015/D-015/S-016; highest F0.7b. [CURRENT](CURRENT.md) and [checkpoint](../checkpoints/CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md). Earlier operative assignments superseded. No completed major breakthrough; manual triggers only.
+
+**Operative CP096 post-release pivot:** maintainer approved on 15 December. T-008/S-017/C-051/E-049/H-016/A-051/D-016. [CURRENT](CURRENT.md) supersedes previous task priorities. B/F/I paused. Existing branches and proofs retained. Manual triggers only.

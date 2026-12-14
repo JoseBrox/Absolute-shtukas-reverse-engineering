@@ -9,3 +9,7 @@
 ## I-002 — Paused; tasks transferred to Main
 
 [CP-085](../checkpoints/CP-085-takeover-audit-and-transport.md). Explicit maintainer directive: the independent Codex researcher is inactive. Preserve the branch at IR79 328e472550620b4750ca10b53ce7845e4556503f, existing proofs and negative controls. Main/D's D-006 assumes all open I-001 transport/effectivity research, including CP085-M/CP085-T. No new dispatch or autonomous execution for this experiment. If reactivated, read the current main index and coordinate scope before any branch work; the independent research history and originating credit remain intact.
+
+## I-003 — Post-release status (15 December 2026)
+
+Separate independent experiment remains paused; Main/D owns reassessment of IR77–79 against released field-degree/effectivity bounds. No separate Codex activation. [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md). This supersedes any older conditional activation suggestion.

@@ -1,12 +1,12 @@
 # Absolute shtukas: reverse engineering
 
-**An attempt to reverse-engineer the absolute shtukas theory**
+**Understanding, refining and extending the released arithmetic theory through intrinsic tensor geometry**
 
 **Research overview:** [main bottlenecks](BOTTLENECKS.md) · [independent experiment archive (paused)](INDEPENDENT_RESEARCH.md) · [current ordinary assignments](mailbox/CURRENT.md).
 
 **Conditional all-degree Vojta-type estimates (IR77–79):** [the reviewed proof package](research/all-degree-vojta/README.md) develops a single exceptional locus and subpower field-degree loss, with a conditional proof-search effective variant. It uses precisely named intermediate tensor/Witt results from the December manuscripts; their full proofs have not been independently certified here. No unconditional cornerstone, sharp discriminant term or unrestricted polylogarithmic field cost is claimed. [CP-S05](checkpoints/CP-S05-IR77-79-reviewed-transfer.md).
 
-**Latest coordinator checkpoint:** [CP-095](checkpoints/CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md): exact simultaneous diagonal adelic rate region over fixed number fields with distributed ideals and true individual norm budgets, new non-cut pressure and finite marked comparisons, enlarged saturation chamber and precise ray readout. Original marks and independent degree open. No qualifying breakthrough notification.
+**Latest coordinator checkpoint:** [CP-096](checkpoints/CP-096-released-lean-proof-foundations-audit.md) — released Lean foundations audit; [operative post-release assignments](mailbox/CURRENT.md). The research direction has changed: compare the released arithmetic rank/filtration/degree system with our explicit native integral-derived tensor geometry and pursue improvements. Earlier reverse-engineering results are preserved below with their original hypotheses and historical status.
 
 An independent research programme in arithmetic geometry. We work backwards from strong announced arithmetic inequalities and ask what geometric structures could explain them together. The objective is a theory with independently provable foundations, not a relabelling of its desired consequences.
 
