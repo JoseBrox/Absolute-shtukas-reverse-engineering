@@ -101,3 +101,6 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-087](CP-087-native-phase-and-multiplicative-overlap.md): scoped A51/C42/E30/H09/S11 audit, native derived phase and multiplicative strict transition with essential Ext, revised mailbox. No central gate promotion.
 
 - [CP-088](CP-088-joint-pressure-and-fixed-kernel.md): special dynamics/pressure synthesis decision; cross-line audit and A277 independent finite replay; aligned joint pressure, derived character refinement, broad precision factorization and fixed-kernel analytic reduction. No central gate promotion.
+
+- [CP-S-Struct](CP-S-Struct-three-bounded-investigations.md): originating Support structural tools, preserved with scope and priority reassessment.
+- [CP-089](CP-089-structural-tools-and-compatible-small-transition.md): scoped audit, compatible derived cyclic-module comparison through the actual small phase quotient, exact discarded blocks and preservation chamber. No assignment supersession or gate promotion.

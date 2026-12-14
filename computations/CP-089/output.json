@@ -1,0 +1,42 @@
+{
+  "lowerBasis": 308,
+  "relativeObservation": 308,
+  "lowerDifferential": 308,
+  "kernelRefinement": 616,
+  "depthEquality": 64000,
+  "broadExamples": [
+    {
+      "v": 1,
+      "C": 145,
+      "w": 250,
+      "b": 125,
+      "old": 1,
+      "nw": 1,
+      "lowRanks": 51,
+      "smallRanks": 13,
+      "lostLowerRank": 20
+    },
+    {
+      "v": 5,
+      "C": 225,
+      "w": 250,
+      "b": 125,
+      "old": 5,
+      "nw": 5,
+      "lowRanks": 51,
+      "smallRanks": 13,
+      "lostLowerRank": 20
+    },
+    {
+      "v": 2,
+      "C": 165,
+      "w": 250,
+      "b": 125,
+      "old": 2,
+      "nw": 2,
+      "lowRanks": 51,
+      "smallRanks": 13,
+      "lostLowerRank": 20
+    }
+  ]
+}

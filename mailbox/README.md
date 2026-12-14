@@ -136,3 +136,7 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 ## T onboarding — dedicated inner arithmetic tensor geometry
 
 T-001 activated at maintainer request on 14 December 2026; [current index](CURRENT.md), [standing handoff](../research/intrinsic-comparison/HANDOFF.md), issue #39. Existing A/C/E/H/D/S assignments unchanged. T has dedicated constructive responsibility for the general F0.7b theory and F0.7b-M; Main integrates, Support independently audits. Manual triggers only.
+
+## CP-089 — optional structural tools, no dispatch
+
+[Scoped review](../checkpoints/CP-089-structural-tools-and-compatible-small-transition.md) integrates Support's S-Struct proof and reassessment with a new compatible small derived-transition theorem, not a new structural workstream. C/E/H/T references below do not change the operative assignments in CURRENT.

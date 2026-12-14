@@ -1,0 +1,22 @@
+{
+  "method": "exact integers on actual low cyclic equations and exact Hodge coefficient identities; reduced cyclic DVR/depth diagnostics separately; no syntomic/Lean or real AGM replay",
+  "counts": {
+    "associativity": 110913,
+    "dSquared": 285,
+    "leibniz": 9831,
+    "targetProducts": 9831,
+    "targetChains": 285,
+    "sourceChains": 1743,
+    "exactFactor": 1743,
+    "carry": 95916,
+    "strictObstruction": 135,
+    "cyclicObservation": 864,
+    "blockSmith": 1620,
+    "reducedColon": 484,
+    "actualChambers": 315,
+    "gradedLengths": 12480,
+    "hodgePair": 80,
+    "linking": 90
+  },
+  "total": 246615
+}

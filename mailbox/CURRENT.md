@@ -17,6 +17,10 @@
 
 F0.7a-R (actual local derived base/addition), F0.7b-T (native joint comparison), G-Amp (same-output amplification/nondegeneracy inside existing tasks), F0.8-A (fixed-representation trace, fixed-kernel arithmetic estimate). F0.7b-M is the new active multipartite subgoal with T-001 constructive ownership, independent of completion of the original weight-four gate. G-Pos long-term; no new speculative dynamics/RMT agent. See CP-088 and MASTER_PLAN. Independent experiment I-002 inactive; IR79 branch preserved. B-015 conditional, [F-002](carbon.md) inactive. No central unconditional gate passed.
 
+## Scoped tool update (CP-089; no assignment supersession)
+
+[CP-089](../checkpoints/CP-089-structural-tools-and-compatible-small-transition.md) reviews Support's special structural handoff at 61b4c4a9e1a50ae7f3fc137f5b025bf09d9dcbf8 and adopts optional tools, not an additional research programme. ST1–3 give the full strict broad-precision transition through the derived small quotient as a cyclic-algebra module, exact lost lower blocks and residue test. The actual original higher maps, true Hodge inclusion coefficient and finite-real benefit are still missing. C/E may use this on one actual useful typed output; H/T may use the linking-cost formula on appropriate actual pairings. T-001's charter and all numbered tasks remain unchanged. Do not iterate auxiliary quotients or start quadratic-reconstruction research. See CP-089 and the priority reassessment for precise stop rules.
+
 ## Latest reviewed/reported pins
 
 - Main predecessor 46e96f931974e0c58b866f562da6e9ad4ae8eefe; independent IR79 328e472550620b4750ca10b53ce7845e4556503f (frozen).
