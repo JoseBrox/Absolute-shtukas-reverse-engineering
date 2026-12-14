@@ -99,3 +99,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-086](CP-086-intrinsic-graded-foundation-and-tensor-interface.md): new F0.7b integration criterion; actual native root-chain tensor/dual/Hom and balanced wild cost; revised operative mailbox. No central gate promotion.
 - [CP-S11](CP-S11-native-monic-and-fixed-cut-audit.md): actual ordinary monic root stacks and derived comparison; sharper balanced cost and partial fixed-cut arithmetic, with explicit limitations.
 - [CP-087](CP-087-native-phase-and-multiplicative-overlap.md): scoped A51/C42/E30/H09/S11 audit, native derived phase and multiplicative strict transition with essential Ext, revised mailbox. No central gate promotion.
+
+- [CP-088](CP-088-joint-pressure-and-fixed-kernel.md): special dynamics/pressure synthesis decision; cross-line audit and A277 independent finite replay; aligned joint pressure, derived character refinement, broad precision factorization and fixed-kernel analytic reduction. No central gate promotion.

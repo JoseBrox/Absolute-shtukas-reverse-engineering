@@ -127,3 +127,7 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 ## CP-087 dispatch
 
 [Current operative index](CURRENT.md): A-043/C-043/E-041/H-008/D-008/S-009. [CP-087](../checkpoints/CP-087-native-phase-and-multiplicative-overlap.md) adopts S11's scoped ordinary/fixed-cut results and the new derived phase and strict multiplicative-overlap transition with mandatory Ext. Highest actual test: trace-specific higher realization with both original marks and maps, independent degree; no truncation of full individual overlap. Main owns paused Codex transport as before; B/F deferred. Manual triggers only.
+
+## CP-088 dispatch
+
+[Current operative index](CURRENT.md): A-044/C-044/E-042/H-009/D-009/S-010. [CP-088](../checkpoints/CP-088-joint-pressure-and-fixed-kernel.md) adopts bounded F0.7a-R (local derived base/addition), F0.7b-T (native joint pressure), G-Amp (same-output independent nondegeneracy) and F0.8-A (separate fixed-representation analytic test), within current workstreams. Highest original marked comparison and independent degree remain open. Main owns paused Codex external transport; B/F deferred. G-Pos is long-term; no speculative dynamics/RMT agent. Manual triggers only.
