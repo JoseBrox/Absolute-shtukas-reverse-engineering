@@ -1,0 +1,86 @@
+{
+  "splitPrime": 21481,
+  "roots": [
+    10595,
+    7974,
+    2652,
+    288
+  ],
+  "sixthRoots": [
+    775,
+    4720,
+    6,
+    2446
+  ],
+  "profiles": 24498,
+  "strictProfiles": 24002,
+  "transitionChecks": 24498,
+  "splitProfile": [
+    {
+      "degree": 4,
+      "exponent": [
+        24,
+        12
+      ]
+    },
+    {
+      "degree": 8,
+      "exponent": [
+        140,
+        56
+      ]
+    },
+    {
+      "degree": 12,
+      "exponent": [
+        352,
+        132
+      ]
+    },
+    {
+      "degree": 16,
+      "exponent": [
+        660,
+        240
+      ]
+    },
+    {
+      "degree": 20,
+      "exponent": [
+        1064,
+        380
+      ]
+    },
+    {
+      "degree": 24,
+      "exponent": [
+        1564,
+        552
+      ]
+    }
+  ],
+  "cyclicBlocks": 9,
+  "cyclicWords": 2569,
+  "rowTests": 64,
+  "bounds": 1536,
+  "examples": [
+    {
+      "p": 2,
+      "e": 2,
+      "k": 3,
+      "invariant": 1,
+      "equivariant": 1,
+      "strict": 2
+    },
+    {
+      "p": 3,
+      "e": 2,
+      "k": 8,
+      "invariant": 1,
+      "equivariant": 2,
+      "strict": 2
+    }
+  ],
+  "carryChecks": 25152,
+  "flagChecks": 8400
+}
