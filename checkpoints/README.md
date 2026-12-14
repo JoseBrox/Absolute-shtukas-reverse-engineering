@@ -104,3 +104,6 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 
 - [CP-S-Struct](CP-S-Struct-three-bounded-investigations.md): originating Support structural tools, preserved with scope and priority reassessment.
 - [CP-089](CP-089-structural-tools-and-compatible-small-transition.md): scoped audit, compatible derived cyclic-module comparison through the actual small phase quotient, exact discarded blocks and preservation chamber. No assignment supersession or gate promotion.
+
+- [CP-T01](CP-T01-native-hopf-conductor-and-pressure.md): originating T first scoped native multipartite Hopf conductor and mixed-characteristic pressure theorem; preserved with credit.
+- [CP-090](CP-090-native-multipartite-comparison-and-descent.md): scoped all-line audit, stronger conductor/evaluation pressure, rectangular native Galois/graded descent, fixed-field global finite-real lower bound, revised seven assignments. First restricted F0.7b-M milestone; original parent gates remain open.

@@ -140,3 +140,7 @@ T-001 activated at maintainer request on 14 December 2026; [current index](CURRE
 ## CP-089 — optional structural tools, no dispatch
 
 [Scoped review](../checkpoints/CP-089-structural-tools-and-compatible-small-transition.md) integrates Support's S-Struct proof and reassessment with a new compatible small derived-transition theorem, not a new structural workstream. C/E/H/T references below do not change the operative assignments in CURRENT.
+
+## CP-090 dispatch
+
+[Current operative index](CURRENT.md): A-045/C-045/E-043/H-010/D-010/S-011/T-002. [CP-090](../checkpoints/CP-090-native-multipartite-comparison-and-descent.md) accepts T01's first restricted native multipartite milestone and strengthens it by exact evaluation weights, rectangular bounds, native Galois/graded descent and fixed-field finite-real lower rate. Highest original marked comparison/independent degree remain open. A54 isolated scalar ambiguity; C/E actual output test; H11 independent size; Support targeted audit. B/Carbon/Codex deferred, Main retains the paused Codex external tasks. Manual triggers only.
