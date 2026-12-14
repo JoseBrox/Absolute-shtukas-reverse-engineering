@@ -1,0 +1,35 @@
+{
+  "cyclicFactors": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "character": [
+    5,
+    3,
+    0,
+    7,
+    0,
+    7,
+    0,
+    4,
+    0,
+    4,
+    0,
+    0,
+    0
+  ],
+  "rank": 13,
+  "parityChecks": 36,
+  "certificate": "BNF certification 1 (PARI log); independent finite congruence checks passed"
+}

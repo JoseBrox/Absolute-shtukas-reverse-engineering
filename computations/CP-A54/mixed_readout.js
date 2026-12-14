@@ -38,13 +38,19 @@ function mixedReadout() {
     let W=div(prod(y,z,sub(plus(1,x),h),plus(1,times(i,x)),fl),prod(sqrt2,xi,sub(1,h),h,hp));
     assert(sq(L)===fp(x,-1)&&fp(L,8)===fp(lam,-1)&&sq(M)===y&&fp(M,8)===mu);
     assert(sq(W)===prod(hp,plus(1,x),plus(1,times(i,x))));
-    return {L,M,h,hp,W,x,y,xi,r,s}
+    return {L,M,h,hp,W,x,y,xi,r,s,w}
   }
   const base=roots(A16,B16,zeta),logs8=new Map(Array.from({length:8},(_,k)=>[fp(zeta,k),k])),logs4=new Map(Array.from({length:4},(_,k)=>[fp(ii,k),k])), phases=new Map;
-  let defectChecks=0;
+  let defectChecks=0,kernelPhaseTests=0;
   for(let g of group(16)){
     let [a,b,c,d]=g,chi=mod(det(g),8),R=roots(point(a,c),point(b,d),fp(zeta,chi)),l=logs8.get(div(R.L,base.L)),m=logs8.get(div(R.M,base.M)),j=mod((d-1)/4+ct(g),2),A=c/2%2,B=b/2%2,C=mod((det(g)-1)/2,2),a0=mod((a*a-1)/8,2),u=mod(-l,4);
     assert(Number.isInteger(l)&&Number.isInteger(m));
+    if(b%8===0){
+      assert(R.y===base.y,"quartic root not fixed");
+      assert(sq(base.w)===prod(2,base.y,plus(1,sq(base.y))),"degree-eight root");
+      assert(div(R.w,base.w)===(b%16===0?1:p0-1),"degree-eight sign");
+      kernelPhaseTests++;
+    }
     assert(div(A?R.hp:R.h,base.h)===(j?p0-1:1),"transfer sign");
     let divisor=prod(fp(base.W,chi),fp(base.y,-chi*u));
     for(let k=0;k<4;k++)divisor=times(divisor,fp(sub(1,prod(fp(ii,k),base.x)),-Math.floor(chi*(k-u)/4)));
@@ -103,6 +109,6 @@ function mixedReadout() {
   function hil2u(a){let n=a;while(n%2===0)n/=2;return mod((n*n-1)/8,2)}
   const bits=vals.map(hil2u);
   assert(eq(bits,[1,0,0,1]));
-  return {h0,h,rowsTested,phaseTests,oldDefectChecks:defectChecks,oldEdgeCount:edgeCount,affineMasks:masks,alpha4:vals,bits};
+  return {h0,h,rowsTested,phaseTests,kernelPhaseTests,oldDefectChecks:defectChecks,oldEdgeCount:edgeCount,affineMasks:masks,alpha4:vals,bits};
 }
 console.log(JSON.stringify(mixedReadout(),null,2));

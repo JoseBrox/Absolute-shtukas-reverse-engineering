@@ -1,0 +1,5 @@
+ray cyclic factors [9824640, 2456160, 245616, 336, 16, 16, 8, 8, 8, 4, 4, 4, 2, 2, 2, 2, 2, 2]
+class cyclic factors [8, 8, 4, 2]
+raygen 1 order 9824640 bits [1, 0, 0] tau [3511329, 1453088, 36452, 116, 2, 12, 6, 3, 5, 3, 0, 0, 1, 0, 0, 1, 0, 1]
+raygen 2 order 2456160 bits [0, 1, 1] tau [1128800, 1510041, 229976, 296, 2, 12, 6, 3, 5, 0, 2, 2, 1, 1, 0, 1, 1, 1]
+##[error]Process completed with exit code 124.

@@ -3,6 +3,7 @@
   "h": 4096,
   "rowsTested": 40960,
   "phaseTests": 8192,
+  "kernelPhaseTests": 512,
   "oldDefectChecks": 30720,
   "oldEdgeCount": 163840,
   "affineMasks": [

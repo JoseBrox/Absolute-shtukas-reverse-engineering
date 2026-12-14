@@ -1,0 +1,7 @@
+base P y^8 - 1182666625*y^4 - 31489208490600000 signature [2, 3] disc -4133523705095809516433488785000000 nf certificate []
+radicand A 11/1712819301000*y^6 + 151/861720*y^2 norm 28676025/1849
+ray cyclic factors [9824640, 2456160, 245616, 336, 16, 16, 8, 8, 8, 4, 4, 4, 2, 2, 2, 2, 2, 2]
+class cyclic factors [8, 8, 4, 2]
+candidate restriction row [10, 4, [1, 0, 0, 1, 0, 0, 0, 0]]
+candidate restriction row [11, 4, [0, 0, 0, 0, 0, 0, 0, 0]]
+##[error]Process completed with exit code 124.
