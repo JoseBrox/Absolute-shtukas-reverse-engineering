@@ -1,0 +1,25 @@
+CP-A60 exact executed output
+Run 49324353287, job 151775997318, source commit d682c5d28ba491d2f7bb05ee4efc61f2fd6280c5.
+Read-only Ubuntu hosted Python 3.14 / NumPy 2.5.5 / SymPy 1.14.0.
+All checks completed successfully. No ray class group computed.
+
+Successfully installed mpmath-1.3.0 numpy-2.5.5 sympy-1.14.0
+linked phases 2048
+COMM 2 row256 [0, 48, 72, 16, 0] modulus 128 value 64
+COMM 4 row256 [0, 192, 16, 32, 0] modulus 256 value 128
+WR [[8, 0, 0, 0, 24], [0, 0, 16, 0, 8], [8, 0, 16, 0, 0], [4, 0, 24, 0, 0], [8, 0, 16, 0, 8], [4, 0, 8, 0, 16]]
+H32 1024 J32 256 J16 16 field degree 128
+defect table {0: 458752, 1: 131072, 2: 327680, 3: 131072} J pair checks 65536 p3 lower values [0, 16]
+H32 index-two central orders {1: 1, 2: 1, 3: 1, 4: 2, 5: 1, 6: 1, 7: 1, 8: 2, 9: 1, 10: 1, 11: 1, 12: 2, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: 1, 29: 1, 30: 1, 31: 1}
+H64 index-two mask 4 size 8192 central order 2
+H64 index-two mask 8 size 8192 central order 2
+H64 index-two mask 12 size 8192 central order 2
+ARTIN 5 1 (9, 4, 8, 5) [(2, 64)]
+ARTIN 5 3 (9, 12, 8, 5) [(2, 64)]
+ARTIN 7 1 (7, 14, 0, 1) [(1, 16), (2, 56)]
+ARTIN 7 3 (7, 10, 0, 1) [(1, 16), (2, 56)]
+ARTIN 17 1 (1, 0, 0, 1) [(1, 128)]
+ARTIN 17 3 (1, 0, 0, 1) [(1, 128)]
+ARTIN 43 1 (7, 6, 8, 5) [(2, 64)]
+ARTIN 43 3 (7, 2, 8, 5) [(2, 64)]
+all CP-A60 exact finite tests passed
