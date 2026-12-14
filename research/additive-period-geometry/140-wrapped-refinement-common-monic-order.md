@@ -36,3 +36,7 @@ Indeed reduce the actual diagonal free resolution, retaining its kernel and coke
 This illustrates a different obstruction to using AP206's pure same-index compatible broad homotopy as a proof of all actual varying-index rows: the wrapped source carries real additional lattice and source costs. The independent original two marks and actual Frobenius endpoint arrows remain unconstructed. No central promotion or independent degree proof.
 
 Verification: the exact checker tests the two-generator cyclic minimum and its diagonal comparison lengths and actual nome-wrap exponents. The proofs use the actual unit periods and monic bases; no numerical higher syntomic or field-degree comparison is claimed.
+
+## Publication dependency refresh
+
+E32/RA216 (final head 8c119e439dd3316fc788bbf5f0b279b4babcc877) independently proves the m=5 case and constructs the fixed-contact relative weighted-difference transfer, its cross correction, and partial normalization retaining the broad low Ext with a separate final scaled-normalization overlap. Credit these overlapping and additional results. AP207 extends the minimal common order, actual norm and exact lengths to arbitrary pure-power geometric refinement at fixed output. Neither is an identification of the original two independent higher marked maps. See CP-C44.
