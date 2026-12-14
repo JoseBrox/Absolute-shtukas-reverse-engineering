@@ -152,3 +152,7 @@ T-001 activated at maintainer request on 14 December 2026; [current index](CURRE
 ## CP-091 dispatch
 
 [Current operative index](CURRENT.md): A-046/C-046/E-044/H-011/D-011/S-012/T-003. [CP-091](../checkpoints/CP-091-true-transgression-and-sharp-native-comparison.md) closes CP090's proposed direct forward-phase window using C45/E33 and redirects the original higher comparison to the surviving inverse factor. CP091-M gives actual smaller-coefficient H^1 and a necessary higher-conormal Bockstein lift test. T02 exact fixed native rate accepted on its domain; broaden nonsplit/derived and actual adelic geometry. H12 true Hodge operations/size, A55 full coupled lift, Support focused audit. Main retains paused Codex tasks, B/Carbon deferred. Manual triggers only. Breakthrough threshold unchanged; no partial-paper assignment.
+
+## CP-092 dispatch
+
+[Current operative index](CURRENT.md): A-047/C-047/E-045/H-012/D-012/S-013/T-004. [CP-092](../checkpoints/CP-092-joint-adelic-routing-and-absolute-obstruction.md) integrates the scoped T03 results and new simultaneous Hodge routing and joint absolute obstruction. Highest original vertical+primary supported trace and independent degree open. C46's generic-compatible ordinary extension closed; E34 relative lift but full absolute/W higher-weight correction open. A56 higher field, H13 corrected quartic/true metric, T broad derived/adelic charter, Support targeted audit. B/Carbon/Codex deferred, Main retains external and analytic tasks. Manual triggers only. Breakthrough threshold unchanged; no partial-paper assignment.

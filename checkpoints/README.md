@@ -110,3 +110,6 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 
 - [CP-T02](CP-T02-sharp-native-clearing-and-precision-correspondences.md): originating T proof of exact fixed native full-exponential clearing rate, typed nonsplit precision correspondences, derived defect and scoped finite-real bounds; included with attribution.
 - [CP-091](CP-091-true-transgression-and-sharp-native-comparison.md): all-line audit; actual smaller-coefficient syntomic transgression on animated inverse-factor overlap and higher-conormal Bockstein lift test, C45/E33 forward-phase exclusion, T02 exact native rate, independent finite replays, renewed seven assignments. No major gate promoted.
+
+- [CP-T03](CP-T03-joint-nonsplit-derived-and-hodge-adelic.md): originating T proof of actual nonsplit four-site precision relation, norm/cotangent, genuine multi-relative product and true Hodge global routing examples; included with attribution.
+- [CP-092](CP-092-joint-adelic-routing-and-absolute-obstruction.md): scoped all-line audit, correction of Hodge varying-jump threshold, actual E34 relative lift and joint absolute/W obstruction, general simultaneous fixed-field Hodge routing theorem and renewed seven assignments. No major gate promoted.
