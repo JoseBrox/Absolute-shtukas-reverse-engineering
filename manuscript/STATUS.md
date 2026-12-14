@@ -325,3 +325,11 @@ No major conjecture is independently established in this initial record. No Lean
 | --- | --- | --- | --- |
 | AI3a–b | General effective Skolem–Mahler–Lech from effective truncated Vojta on fixed-field points | Conditional mathematical deduction; independent review and formalization pending | [Proof](../consequences/skolem-from-vojta.md); Abramovich's log Kodaira-dimension theorem, computable proper exceptional cuts and constants; no numerical tower bound or actual Vojta run |
 | AI4 | General effective Skolem–Mahler–Lech from announced EffectiveSubspace with bounded-height exceptional relation | Separate conditional mathematical deduction; independent review and formalization pending | [Proof](../consequences/skolem-from-vojta.md#4-ai4--separate-shorter-deduction-from-the-announced-effectivesubspace); moving coefficient support cost, term-count descent; no positivity claim |
+
+### CP-094 scoped additions (F0.7b / F0.7a / F0.5c)
+
+- **T05/T06, S13/S14:** proved on specified ordinary free fixed-support/coefficient domains with stated external theorem inputs; scoped Main review, no full marked/derived spectral theorem. Actual Tate fixed-arity endpoints; intermediate cost curve and arbitrary-field true metric open.
+- **CP094-F1–F3:** proved here under stated primitive, ordinary free finite-root quotient and charged register hypotheses; exact diagonal scalar/copy criterion and linear-precision entropy rate. Independent Support review pending, elementary checks executed. Full nonaligned linear precision and marked derived order open.
+- **CP094-P:** proved deduction from E37's stated chamber and actual finite product formula; all four absolute larger sectors vanish there, not the relative/W paths. Full E37 animated proof not independently certified; broad precision/original marks open.
+- **CP094-H:** proved here using AHE66 conductor resolution and stated genuinely equivariant derived category, with cyclic prime-power lower bound and exact indicated ranges; independent review pending.
+- **A58–59/C48–49/E36–37/H15–16:** scoped audit, specialist computations not wholly rerun, no major gate promotion. [Proofs and audit](../checkpoints/CP-094-finite-precision-spectrum-and-all-sector-audit.md).

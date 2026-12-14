@@ -6,7 +6,7 @@
 
 **Conditional all-degree Vojta-type estimates (IR77–79):** [the reviewed proof package](research/all-degree-vojta/README.md) develops a single exceptional locus and subpower field-degree loss, with a conditional proof-search effective variant. It uses precisely named intermediate tensor/Witt results from the December manuscripts; their full proofs have not been independently certified here. No unconditional cornerstone, sharp discriminant term or unrestricted polylogarithmic field cost is claimed. [CP-S05](checkpoints/CP-S05-IR77-79-reviewed-transfer.md).
 
-**Latest coordinator checkpoint:** [CP-093](checkpoints/CP-093-native-derived-tensor-descent-and-integral-path-obstruction.md): sharp functorial native derived tensor descent and global ideal-valued clearing, exact unequal-jump Tor comparison, integral obstruction of the actual prescribed precision paths, A57 finite fine obstruction independently resolved. Original higher marks and independent degree remain open. No qualifying breakthrough notification.
+**Latest coordinator checkpoint:** [CP-094](checkpoints/CP-094-finite-precision-spectrum-and-all-sector-audit.md): restricted native cost-sensitive spectrum and common modular ATG comparison, exact finite-precision lifting and diagonal rate, all-sector absolute saturation in E37's chamber and stronger prime-power equivariance. A59 remaining global Artin bit and original independent marks/degree open. No qualifying breakthrough notification.
 
 An independent research programme in arithmetic geometry. We work backwards from strong announced arithmetic inequalities and ask what geometric structures could explain them together. The objective is a theory with independently provable foundations, not a relabelling of its desired consequences.
 

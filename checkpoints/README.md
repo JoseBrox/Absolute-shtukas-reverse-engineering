@@ -115,3 +115,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-092](CP-092-joint-adelic-routing-and-absolute-obstruction.md): scoped all-line audit, correction of Hodge varying-jump threshold, actual E34 relative lift and joint absolute/W obstruction, general simultaneous fixed-field Hodge routing theorem and renewed seven assignments. No major gate promoted.
 
 - [CP-093](CP-093-native-derived-tensor-descent-and-integral-path-obstruction.md): scoped all-line audit (A57 fine vanishing independently replayed, C47/E35/H14/T04), sharp coherent derived tensor/coarse descent and ideal-valued global comparison, mixed jumps, integral canonical precision-relative obstruction; updated tasks. No major gate promoted.
+
+- [CP-094](CP-094-finite-precision-spectrum-and-all-sector-audit.md): all-line audit (A58–59/C48–49/E36–37/H15–16/T05–06/S13–14), restricted actual cost-sensitive spectrum and finite precision, exact diagonal copy-rate, all four absolute larger sectors in E37 chamber, stronger prime-power equivariant return obstruction. Renewed assignments; no major gate promoted.
