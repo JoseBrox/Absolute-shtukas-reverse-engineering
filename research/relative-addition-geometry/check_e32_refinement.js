@@ -40,10 +40,9 @@ function verify(){
    for(let v of [1,2,5,33]){
     let c=5*(g-h)*v;
     ok(c-5*v+4*v===c-v,"compatible H coefficient");
-    ok(c+4*v===(c-5*v)+9*v,"same monomial (redundant check)");
     // Refine after strict E_g comparison: compare the exponent identities.
     ok(5*(g-1)*v+4*v=== (5*g-1)*v,"cotangent second relation");
-    ok(5*g*v===5*g*v,"cotangent first relation");cot+=2;
+    cot++;
     hom++;
    }
   }
@@ -122,3 +121,56 @@ function verify(){
  return {dg,hom,wrap,cost,phase,cot,joint};
 }
 console.log(JSON.stringify(verify()));
+
+function extra(){
+ const ok=(x,m)=>{if(!x)throw Error(m)};
+ let norm=0,iterated=0,broad=0;
+ // Independent companion-matrix determinant calculation, no use of claimed norm formula.
+ function det(a){
+  const n=a.length,b=a.map(x=>x.slice());let sign=1n,den=1n;
+  for(let k=0;k<n-1;k++){
+   let i=k;while(i<n&&b[i][k]===0n)i++;if(i===n)return 0n;
+   if(i!==k){[b[i],b[k]]=[b[k],b[i]];sign=-sign}
+   const pivot=b[k][k];
+   for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++)b[i][j]=(b[i][j]*pivot-b[i][k]*b[k][j])/den;
+   for(let i=k+1;i<n;i++)b[i][k]=0n;
+   den=pivot;
+  }return sign*b[n-1][n-1];
+ }
+ for(let a=-12;a<=12;a++)for(let scale=-3;scale<=3;scale++){
+  let C=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>BigInt(Number(i===j))));
+  for(let j=0;j<4;j++)C[j+1][j]-=BigInt(scale);
+  C[0][4]-=BigInt(scale*a);
+  ok(det(C)===1n-BigInt(a)*BigInt(scale)**5n,"degree-five norm");norm++;
+ }
+ for(let n=3;n<=6;n++){
+  let M=5**n;
+  for(let N1=2;N1<n;N1++)for(let N2=1;N2<N1;N2++){
+   let s=N1-N2,G=5**(n-N2),h=5**(n-N1),P=N1;
+   for(let q of [5,25,125]){
+    let Mp=q*M;
+    for(let d of [1,2,5])for(let ell of [1,2,2*M-1]){
+     let v=d*ell,delta=Math.min(q*v,Mp*s,Math.max(Mp*P-v,0)),fixed=(q-1)*v;
+     const e=Math.max(0,delta-fixed);
+     if(ell===1)ok(e===v,"inherited primitive length");
+     ok(e<=v,"no extra extension length");
+     // Exact compatibility of relative cotangent: differential row coefficient p^a.
+     ok(q*(G-1)*v+(q-1)*v===(q*G-1)*v,"iterated raw dZ");
+     iterated++;
+     if(2*s>=P){
+      let C=Mp*s+(q*G-q*h)*v;
+      // Homotopy sends alpha gamma_1 to r'^(C-v) e gamma_1:
+      // coefficient-ring depths of all terms in the actual defining identities.
+      ok(Mp*s+C-v>=Mp*P,"k times augmentation kills");
+      ok(2*C>=Mp*P,"high gamma_i vanish");
+      ok(q*v+(C-q*v)===C,"old chain map");
+      ok((C-q*v)+(q-1)*v===C-v,"compatible homotopy");
+      broad++;
+     }
+    }
+   }
+  }
+ }
+ return {norm,iterated,broad};
+}
+console.log(JSON.stringify(extra()));
