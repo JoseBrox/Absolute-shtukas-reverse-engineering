@@ -11,9 +11,11 @@
 5. [D-009 — Main/D, including former I-001](main-d.md#d-009--joint-native-comparison-local-base-interface-and-fixed-kernel-trace): intrinsic marked comparison/degree, bounded base and joint pressure subgoals, separate F0.8 fixed-kernel trace and BN-11.
 6. [S-010 — Support](support.md#s-010--independent-joint-pressure-derived-base-and-fixed-kernel-audit): audit new proofs and actual bridges, targeted analytic and external selector/foundation tests.
 
+7. [T-001 — Inner arithmetic tensor geometry](tensor-geometry.md#t-001--construct-native-multipartite-geometry-and-its-comparison-invariant): dedicated constructive F0.7b line; genuine multipartite native comparison, broader derived/spectral/adelic theory and independent amplification. [Standing handoff](../research/intrinsic-comparison/HANDOFF.md). Issue #39; branch `research/F0-7b-T-inner-arithmetic-tensor-geometry`.
+
 ## Adopted scoped subgoals
 
-F0.7a-R (actual local derived base/addition), F0.7b-T (native joint comparison), G-Amp (same-output amplification/nondegeneracy inside existing tasks), F0.8-A (fixed-representation trace, fixed-kernel arithmetic estimate). G-Pos long-term; no new speculative dynamics/RMT agent. See CP-088 and MASTER_PLAN. Independent experiment I-002 inactive; IR79 branch preserved. B-015 conditional, [F-002](carbon.md) inactive. No central unconditional gate passed.
+F0.7a-R (actual local derived base/addition), F0.7b-T (native joint comparison), G-Amp (same-output amplification/nondegeneracy inside existing tasks), F0.8-A (fixed-representation trace, fixed-kernel arithmetic estimate). F0.7b-M is the new active multipartite subgoal with T-001 constructive ownership, independent of completion of the original weight-four gate. G-Pos long-term; no new speculative dynamics/RMT agent. See CP-088 and MASTER_PLAN. Independent experiment I-002 inactive; IR79 branch preserved. B-015 conditional, [F-002](carbon.md) inactive. No central unconditional gate passed.
 
 ## Latest reviewed/reported pins
 

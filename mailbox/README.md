@@ -22,6 +22,7 @@ Read [CURRENT.md](CURRENT.md) first for the operative message IDs, scoped review
 - D/main: independent determinant, shortness and abundance estimates, small-prime interface, review and integration decisions. Do not duplicate the specialist constructions without explicitly identifying the independent test.
 - [H — arithmetic Hodge extensions (R1)](arithmetic-hodge-extension.md): independent active F0.7a-H / F0.5c-H, branch `research/F0-7a-H-arithmetic-hodge-extension`, issue [#18](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/18); [onboarding handoff](../research/arithmetic-hodge-extension/HANDOFF.md).
 - [D/main — own priority ledger](main-d.md): independent comparisons and common integration.
+- [T — inner arithmetic tensor geometry](tensor-geometry.md): dedicated co-primary constructive F0.7b line, branch `research/F0-7b-T-inner-arithmetic-tensor-geometry`, [issue #39](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/39); [standing handoff](../research/intrinsic-comparison/HANDOFF.md). Develop genuine multipartite geometry, derived comparisons, native asymptotic spectra and global arithmetic estimates in parallel with actual applications.
 - [Support](support.md): bounded independent audits; no branch overwrite.
 - [B](capacitary-leaves.md): secondary capacitary investigation, conditional bounded diagnostic only.
 
@@ -131,3 +132,7 @@ Initial messages: C-001 and A-001, issued with [CP-045](../checkpoints/CP-045-co
 ## CP-088 dispatch
 
 [Current operative index](CURRENT.md): A-044/C-044/E-042/H-009/D-009/S-010. [CP-088](../checkpoints/CP-088-joint-pressure-and-fixed-kernel.md) adopts bounded F0.7a-R (local derived base/addition), F0.7b-T (native joint pressure), G-Amp (same-output independent nondegeneracy) and F0.8-A (separate fixed-representation analytic test), within current workstreams. Highest original marked comparison and independent degree remain open. Main owns paused Codex external transport; B/F deferred. G-Pos is long-term; no speculative dynamics/RMT agent. Manual triggers only.
+
+## T onboarding — dedicated inner arithmetic tensor geometry
+
+T-001 activated at maintainer request on 14 December 2026; [current index](CURRENT.md), [standing handoff](../research/intrinsic-comparison/HANDOFF.md), issue #39. Existing A/C/E/H/D/S assignments unchanged. T has dedicated constructive responsibility for the general F0.7b theory and F0.7b-M; Main integrates, Support independently audits. Manual triggers only.
