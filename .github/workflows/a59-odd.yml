@@ -1,8 +1,8 @@
-name: A59 exact odd cups
+name: A59 exact local cups
 on:
   push:
     branches: [research/F0-5c-kummer-frobenius]
-    paths: ['computations/CP-A59/odd_cups.py','.github/workflows/a59-odd.yml']
+    paths: ['computations/CP-A59/dyadic_cups.py','.github/workflows/a59-odd.yml']
 permissions:
   contents: read
 jobs:
@@ -14,4 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install numpy
-      - run: python -u computations/CP-A59/odd_cups.py
+      - run: python -u computations/CP-A59/dyadic_cups.py
