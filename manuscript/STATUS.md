@@ -341,3 +341,9 @@ No major conjecture is independently established in this initial record. No Lean
 - **C50/T35/E38:** scoped proof review; original high-unit obstruction and specific amplified deck integral boundary; enlarged absolute saturation and joint correction formula with surviving canonical finite paths. Original independent marks and explicit arithmetic cochains open.
 - **A60:** exact restricted ray-character reduction on actual arithmetic inputs, subgroup/index independently replayed; actual ray/Schreier/Artin computation open, not numerical bit.
 - **H17:** scoped genuinely equivariant shorter-orbit/critical primitive-rank/filtered metric proofs; inherited CM/field arithmetic not independently recertified; attributed Pasten preprint application, independent uniform size open. [Proofs and audit](../checkpoints/CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md).
+
+### CP-097 post-release finite bridge
+
+- **CP097-L1–5:** proved here for specified ordinary rational finite-lattice systems. Classical explicit degree, exact simultaneous column entropy-cost inequality for integrally split elementary inputs, paid rational splitting correction. Independent review pending. Finite tests exact; no Lean verification.
+- **Released foundations:** external verified formal targets per Sutherland; CP096/097 selective source audit, not independently rechecked whole proof. Source rank-Frobenius law identified, precise announced absolute-shtuka definition not identified. No full common theory or major new result.
+- Old claim statuses preserved. Post-release assignments are governing priorities, not retroactive promotion of P0 or any old gate. [Checkpoint](../checkpoints/CP-097-finite-rank-defect-bridge-and-released-degree.md).

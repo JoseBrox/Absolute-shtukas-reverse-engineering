@@ -1,0 +1,57 @@
+{
+  "tall": {
+    "fullCases": 1758,
+    "coordinateLayers": 4401,
+    "stageIndexIdentities": 5776,
+    "weightedMarginalChecks": 16708,
+    "permanentBounds": 4401,
+    "exactEntropyCertificates": 4398,
+    "counterexamples": 240
+  },
+  "example": {
+    "total": "15",
+    "r": 3,
+    "d": 4,
+    "shapes": [
+      2,
+      2,
+      1,
+      4,
+      3,
+      0
+    ],
+    "weightsNumerators": [
+      [
+        "350",
+        "0",
+        "0",
+        "290",
+        "60",
+        "0"
+      ],
+      [
+        "0",
+        "350",
+        "0",
+        "95",
+        "255",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "175",
+        "315",
+        "210",
+        "0"
+      ]
+    ],
+    "weightsDenominator": "700",
+    "permanents": [
+      "1",
+      "5",
+      "5",
+      "7"
+    ]
+  }
+}

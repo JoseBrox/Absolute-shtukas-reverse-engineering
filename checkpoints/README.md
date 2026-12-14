@@ -121,3 +121,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-095](CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md): all-line audit A60/C50/E38/H17/T07/S15, complete simultaneous fixed-field diagonal adelic rate region (distributed ideals/individual real budgets), enlarged all-sector chamber, specific high-root marked obstructions and precise ray-class readout. New tasks; no major gate promoted.
 
 - [CP-096](CP-096-released-lean-proof-foundations-audit.md): selective first source-based audit of the released Lean proof architecture, rank/filtration arithmetic system, global degree, abc/Witt and ERH/Frobenius dependencies; proposed integration pivot, no operative assignment or proof-gate change.
+
+- [CP-097](CP-097-finite-rank-defect-bridge-and-released-degree.md): post-release assignments active; independent finite ordinary rank/defect/degree bridge and exact simultaneous column entropy-cost bound, charged splitting correction and primitive-line obstruction; deeper no-positive-gain and Frobenius source audit. Full entropy-filtration realization open.

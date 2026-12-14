@@ -24,6 +24,10 @@ Released source: [official archives](https://math.mit.edu/~drew/alpoge-anon-clau
 
 Read CP096. Decode exact source definitions before comparison. Priority order: released foundations and degree; simultaneous native rank/defect realization and common ATG subtheory; actual polynomial/Witt/Frobenius operations; genuinely stronger arithmetic/derived consequences. Preserve old CP095 and specialist proof gates as **independent scoped results**, not necessary preconditions for the new route. A useful bridge must preserve joint subobject operations, independence, normalization, local defect and real charges, and specify what happens to original marks and torsion. Do not call a numerical analogy a realization. Record exact limitations, no external theorem as an unacknowledged axiom. No major breakthrough alert yet.
 
+## Main/D first post-release checkpoint
+
+[CP-097](../checkpoints/CP-097-finite-rank-defect-bridge-and-released-degree.md) gives the exact finite lattice rank/degree and joint column-entropy comparison on integrally split elementary inputs, quantified splitting cost and explicit obstruction for arbitrary primitive lines. Also identifies the source Frobenius-rank law and no-positive-gain amplification. T-008/S-017/H-016: read CP097-L and use the exact finite interface; general entropy-filtration realization is still the target. Other assignments unchanged.
+
 ## Manual chat trigger
 
 “Continue your assigned research from the live mailbox on main. Read CURRENT.md and your operative assignment, acknowledge the ID and pinned main SHA, check new dependencies, work toward the actual deliverable, publish a checkpoint/reply on your own branch, and report a concise result/status and precise blocker.” Main uses D-016. The mailbox is not an autonomous scheduler.
