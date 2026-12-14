@@ -1,0 +1,29 @@
+CP-A58 executed output (local Python/NumPy and g++ C++17)
+Phase table: linked phases 2048
+Necessary relations:
+M 32 relations 794 rank 24 bad 328; formal sol0 0x163001000 (invalid), sol1 0x16181006
+M 64 relations 3194 rank 24 bad 0; sol0 0x142001000, sol1 0x16181006
+M 128 relations 12986 rank 24 bad 0; same solutions (necessary only)
+Full C++ modulus64:
+matrices 524288, quotient action checks 13107200, full section edges 2621440, translation commutations 15, translation/section checks 60; all passed
+Odd local obstruction (actual linked leading phases; all 128 per place):
+p3 cases128 distinct vectors48 obstruction {0:128}; labels7/15 both0
+p5 cases128 distinct vectors16 obstruction {0:64,2:64}; labels7:0,15:2
+p7 cases128 distinct vectors48 obstruction {1:64,0:64}; labels1:1,9:0
+p17 cases128 distinct vectors8 obstruction {0:128}; labels1/9 both0
+p43 cases128 distinct vectors48 obstruction {1:64,0:64}; labels7:1,15:0
+Exact finite Miller: finite pairing 1133 exponent 1 S (2,449)
+Real dyadic interval certificate:
+B branch 0 Weil pairing exponent 1 [0.707106781187,0.707106781187]+i[0.707106781187,0.707106781187]
+actual real marked basis branch 0 offsets 3 4 real obstruction 0 L [-0.782088510001,-0.782088510001]+i[0.782088510001,0.782088510001] M [-0.92872805025,-0.92872805025]+i[0,0]
+B branch 1 Weil pairing exponent 5 [-0.707106781187,-0.707106781187]+i[-0.707106781187,-0.707106781187]
+Real broad offset test: phases (2,0), 32 cases 1 and 32 cases 0; actual (0,3,4) ->0.
+Hilbert corrections:
+label 7 A,C 43 1 bits [1,0,0,0,0,1,0]
+label 15 A,C 7 2 bits [1,0,1,1,0,0,0]
+Artin words, p, F exponent, I exponent:
+5 -1 -4
+7 1 1
+17 1 0
+43 -1 -60
+No final order-four primitive or numerical compact pairing executed.
