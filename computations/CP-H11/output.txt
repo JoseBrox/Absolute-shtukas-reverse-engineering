@@ -1,0 +1,14 @@
+dyadic quartic disk / translated Newton polygon cases 250
+rational quartic coefficient CRT, k= 1 coefficients [1, 1292, 492, 320, 244] odd support [3]
+rational quartic coefficient CRT, k= 2 coefficients [1, 4996, 21256, 2496, 39376] odd support [5]
+rational quartic coefficient CRT, k= 3 coefficients [1, 4532, 8592, 5504, 1216] odd support [3]
+prescribed depth 1 n 8 vector [11, 8, 4, 0] H bit length 78 v3(R) 8
+prescribed depth 2 n 8 vector [-5, 0, -8, 32] H bit length 159 v3(R) 8
+prescribed depth 3 n 8 vector [-21, 16, 16, -32] H bit length 266 v3(R) 8
+prescribed depth 5 n 8 vector [75, 128, -64, 0] H bit length 855 v3(R) 10
+actual principal-unit kernel / dyadic class checks 28
+prime-degree Newton modification valuation / precision cases 6619
+cubic divided-output elimination identity and conductor tests 1176
+quartic divided-output elimination identity and conductor tests 1176
+actual aligned Hodge weight / exact common clearing comparisons 1155
+CP-H09 cubic control: ratio < 1.000013, field discriminant -76215516300 extracted polynomial discriminant -215140923143539470000 index 53130
