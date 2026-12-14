@@ -119,3 +119,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-094](CP-094-finite-precision-spectrum-and-all-sector-audit.md): all-line audit (A58–59/C48–49/E36–37/H15–16/T05–06/S13–14), restricted actual cost-sensitive spectrum and finite precision, exact diagonal copy-rate, all four absolute larger sectors in E37 chamber, stronger prime-power equivariant return obstruction. Renewed assignments; no major gate promoted.
 
 - [CP-095](CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md): all-line audit A60/C50/E38/H17/T07/S15, complete simultaneous fixed-field diagonal adelic rate region (distributed ideals/individual real budgets), enlarged all-sector chamber, specific high-root marked obstructions and precise ray-class readout. New tasks; no major gate promoted.
+
+- [CP-096](CP-096-released-lean-proof-foundations-audit.md): selective first source-based audit of the released Lean proof architecture, rank/filtration arithmetic system, global degree, abc/Witt and ERH/Frobenius dependencies; proposed integration pivot, no operative assignment or proof-gate change.
