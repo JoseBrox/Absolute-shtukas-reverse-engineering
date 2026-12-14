@@ -1,0 +1,57 @@
+{
+  "seedN": "43009932947869241773965",
+  "primeChecks": 11,
+  "ordChecks": 27,
+  "seedSquares": 3,
+  "extraSeed": "623224589",
+  "referenceDiscriminant": "-135413275557888",
+  "referenceResultant": "-71964166575759556608",
+  "tensorCounts": 24,
+  "gradeCounts": 864,
+  "orbitCases": 38592,
+  "strictCases": 1152,
+  "extraCases": 114,
+  "examples": [
+    {
+      "p": 2,
+      "k": 3,
+      "free": 0,
+      "ordinary": 1,
+      "derived": 1,
+      "strict": 1
+    },
+    {
+      "p": 2,
+      "k": 5,
+      "free": 1,
+      "ordinary": 2,
+      "derived": 2,
+      "strict": 2
+    },
+    {
+      "p": 2,
+      "k": 6,
+      "free": 2,
+      "ordinary": 2,
+      "derived": 3,
+      "strict": 3
+    },
+    {
+      "p": 2,
+      "k": 7,
+      "free": 0,
+      "ordinary": 1,
+      "derived": 1,
+      "strict": 2
+    },
+    {
+      "p": 2,
+      "k": 8,
+      "free": 3,
+      "ordinary": 4,
+      "derived": 4,
+      "strict": 5
+    }
+  ],
+  "contentCases": 10080
+}
