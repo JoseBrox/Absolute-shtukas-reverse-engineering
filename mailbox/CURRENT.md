@@ -16,6 +16,10 @@
 
 F0.7a-R actual local derived base/addition; F0.7b-M first restricted native multipartite milestone achieved on finite Tate Hopf coefficient; F0.7b-T broader native comparison; G-Amp actual same-output amplification/nondegeneracy; F0.8-A separate fixed-representation trace/one-kernel estimate. Original higher marked comparison and independent degree gates open. CP089 optional tools remain targeted, no new structural methodology. G-Pos long-term; no speculative dynamics/RMT agent. Independent I-002 inactive; B-015 conditional, [F-002](carbon.md) inactive.
 
+## Standing breakthrough notification policy (14 December 2026; no assignment supersession)
+
+[Operative threshold](../consequences/publication-readiness.md). The maintainer requests major completed breakthroughs, not publication flags for partial results. A fully working inner arithmetic tensor geometry genuinely arising from the intrinsic background and reproducing substantial OpenAI-type comparison mechanisms (or comparably powerful native theory), a complete independent RH/ERH/GRH or other important theorem, or a comparably significant completed new result merits an exceptional alert. Continue ordinary checkpoint proofs/audits, but do not describe restricted partial results as publication candidates or spend research time preparing standalone partial papers. All historical publication-flag clauses in the role-specific assignments and handoffs are superseded by this policy. Current A/C/E/H/D/S/T tasks remain active and unchanged. No qualifying breakthrough at CP-090. Alerts are made during research reviews, not by an autonomous monitor.
+
 ## Latest reviewed/reported pins
 
 - Main predecessor 073246d15940255343820180f8755412f06e6383; independent IR79 328e472550620b4750ca10b53ce7845e4556503f (frozen).

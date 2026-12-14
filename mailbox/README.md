@@ -144,3 +144,7 @@ T-001 activated at maintainer request on 14 December 2026; [current index](CURRE
 ## CP-090 dispatch
 
 [Current operative index](CURRENT.md): A-045/C-045/E-043/H-010/D-010/S-011/T-002. [CP-090](../checkpoints/CP-090-native-multipartite-comparison-and-descent.md) accepts T01's first restricted native multipartite milestone and strengthens it by exact evaluation weights, rectangular bounds, native Galois/graded descent and fixed-field finite-real lower rate. Highest original marked comparison/independent degree remain open. A54 isolated scalar ambiguity; C/E actual output test; H11 independent size; Support targeted audit. B/Carbon/Codex deferred, Main retains the paused Codex external tasks. Manual triggers only.
+
+## Breakthrough notification threshold (14 December 2026)
+
+[Operative policy](../consequences/publication-readiness.md) supersedes previous publication-screen instructions. Report routine intermediate proofs and obstructions in normal checkpoints; reserve breakthrough alerts for substantial complete theories or important completed new theorems/implications, with exact scope and verification. Do not initiate partial-paper preparation on earlier candidate recommendations. No new assignment, no change to mathematical priorities, no autonomous scheduling.
