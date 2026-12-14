@@ -1,0 +1,26 @@
+Fine test (Python 3.13.5, NumPy 2.3.5): full marked matrices 2048, W orders 256,128,16,2,1.
+V stages:
+global dimensions 0,1,2,1; global coboundary sizes 1,2,4,2.
+bases [], [(0x1,0x4e,0x79)], [(0x1,0x4e,0x0),(0x0,0x0,0x4f)], [(0x1)].
+V/V[2] stages:
+global dimensions 0,1,1; global coboundary sizes 1,2,2.
+bases [], [(0x1,0x4e)], [(0x1)].
+Both frame scales identical on each layer/place; full filtration checks passed.
+
+Correction output:
+linked phases 2048
+p 2 cases 16 rows ['0x0', '0x1b', '0x154000', '0x15401b'] rhs {0: 16}
+p 3 cases 16 rows ['0x0', '0x2b', '0x10000', '0x1002b'] rhs {0: 16}
+p 5 cases 8 rows ['0x0', '0x23f7e', '0x1dbf00', '0x1f807e'] rhs {10: 8}
+p 7 cases 8 rows ['0x0', '0x40000', '0xb4010', '0xf4010'] rhs {0: 8}
+p 17 cases 8 rows ['0x0', '0x70000', '0x3800000', '0x3870000'] rhs {12: 8}
+p 43 cases 8 rows ['0x0', '0x7c05f', '0x100000', '0x17c05f'] rhs {10: 8}
+p 0 cases 2 rows ['0x0', '0x1', '0x4000', '0x4001'] rhs {0: 2}
+all consistent 1 of 1
+solutions [((0, 0, 10, 0, 12, 10, 0), ['0x0', '0x40', '0x2', '0x10'], 12)]
+
+Lift output:
+linked phases 2048
+relations 163891 rank 24 inconsistent 57344 first [(72, (1, 0)), (77, (1, 0)), (82, (1, 0)), (87, (1, 0)), (112, (1, 0)), (117, (1, 0)), (122, (1, 0)), (127, (1, 0)), (152, (1, 0)), (157, (1, 0))] types Counter({(1, 0): 57344})
+solution 0 0x162001000 gens [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] cups [(0, 1), (2, 3), (3, 3), (3, 4), (3, 6)] -- only formal pivot solution, INVALID on inconsistent rows.
+solution 1 0x16181006 gens [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0] cups [(0, 1), (1, 2), (1, 3), (2, 3), (2, 4), (2, 6)] -- consistent full relation system.
