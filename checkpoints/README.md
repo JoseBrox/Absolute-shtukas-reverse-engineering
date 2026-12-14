@@ -113,3 +113,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 
 - [CP-T03](CP-T03-joint-nonsplit-derived-and-hodge-adelic.md): originating T proof of actual nonsplit four-site precision relation, norm/cotangent, genuine multi-relative product and true Hodge global routing examples; included with attribution.
 - [CP-092](CP-092-joint-adelic-routing-and-absolute-obstruction.md): scoped all-line audit, correction of Hodge varying-jump threshold, actual E34 relative lift and joint absolute/W obstruction, general simultaneous fixed-field Hodge routing theorem and renewed seven assignments. No major gate promoted.
+
+- [CP-093](CP-093-native-derived-tensor-descent-and-integral-path-obstruction.md): scoped all-line audit (A57 fine vanishing independently replayed, C47/E35/H14/T04), sharp coherent derived tensor/coarse descent and ideal-valued global comparison, mixed jumps, integral canonical precision-relative obstruction; updated tasks. No major gate promoted.

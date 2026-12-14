@@ -1,0 +1,143 @@
+{
+  "A57": {
+    "matrices": 2048,
+    "stability": 876544,
+    "V": [
+      {
+        "stage": 0,
+        "candidates": 1,
+        "globalCoboundaries": 1,
+        "localPatternSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "characterTuples": [
+          "0"
+        ]
+      },
+      {
+        "stage": 1,
+        "candidates": 2,
+        "globalCoboundaries": 2,
+        "localPatternSizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "characterTuples": [
+          "0:0:0",
+          "1:4e:79"
+        ]
+      },
+      {
+        "stage": 2,
+        "candidates": 4,
+        "globalCoboundaries": 4,
+        "localPatternSizes": [
+          4,
+          4,
+          4,
+          4,
+          1,
+          4,
+          4
+        ],
+        "characterTuples": [
+          "0:0:0",
+          "1:4e:0",
+          "0:0:4f",
+          "1:4e:4f"
+        ]
+      },
+      {
+        "stage": 3,
+        "candidates": 2,
+        "globalCoboundaries": 2,
+        "localPatternSizes": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "characterTuples": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "quotient": [
+      {
+        "stage": 0,
+        "candidates": 1,
+        "globalCoboundaries": 1,
+        "localPatternSizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "characterTuples": [
+          "0"
+        ]
+      },
+      {
+        "stage": 1,
+        "candidates": 2,
+        "globalCoboundaries": 2,
+        "localPatternSizes": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "characterTuples": [
+          "0:0",
+          "1:4e"
+        ]
+      },
+      {
+        "stage": 2,
+        "candidates": 2,
+        "globalCoboundaries": 2,
+        "localPatternSizes": [
+          2,
+          2,
+          1,
+          2,
+          1,
+          2,
+          2
+        ],
+        "characterTuples": [
+          "0",
+          "1"
+        ]
+      }
+    ]
+  },
+  "native": {
+    "tuples": 5635,
+    "balances": 5628,
+    "groups": 21364,
+    "sharp": 35,
+    "mixed": 150846
+  }
+}
