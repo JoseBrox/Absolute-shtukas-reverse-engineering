@@ -1,0 +1,34 @@
+{
+  "matrices": 2048,
+  "basisTests": 10240,
+  "dualCases": 32,
+  "scalarDifferenceMod128": 120,
+  "dualFirstCommutatorMod16": [
+    0,
+    0,
+    0,
+    8,
+    0
+  ],
+  "dualRationalKummerKernelMod128": [
+    0,
+    0,
+    0,
+    64,
+    0
+  ],
+  "primalRow": [
+    0,
+    0,
+    0,
+    0,
+    8
+  ],
+  "translationCases": 16384,
+  "primalStrictX4Mod32": 16,
+  "primalNextCommutatorPairingMod256": 128,
+  "latticeIndex": 4096,
+  "fullPrimalQuotientLog2": 33,
+  "halfPrimalQuotientLog2": 28,
+  "localDualModuleLog2": 8
+}
