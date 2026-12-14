@@ -1,0 +1,36 @@
+{
+  "conductorPressure": {
+    "profiles": 15,
+    "triangularValuations": 8202,
+    "dualSymmetry": 343,
+    "determinants": 15,
+    "selectedInterpolation": 24287,
+    "orbitCases": 18,
+    "orbitMembers": 57516,
+    "nontrivialInvariantSets": 12,
+    "parameterWindows": 34,
+    "firstWindow": {
+      "n": 6,
+      "N1": 5,
+      "N2": 1,
+      "M": 15625,
+      "g": 5,
+      "L": 3125,
+      "v": 15627,
+      "ell": 15627,
+      "projectedOrder": 5
+    }
+  },
+  "A54": {
+    "rank": 13,
+    "parityChecks": 36,
+    "factorChecks": 16,
+    "affineProjection": [
+      6,
+      12,
+      116,
+      126
+    ],
+    "actualArchivedCertificate": "1"
+  }
+}
