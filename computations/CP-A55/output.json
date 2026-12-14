@@ -1,0 +1,100 @@
+{
+  "matrices": 32768,
+  "columns": 163840,
+  "p11": [
+    {
+      "p": 11,
+      "j": 1,
+      "f": 2,
+      "parity": 0,
+      "value": 4
+    },
+    {
+      "p": 11,
+      "j": 2,
+      "f": 2,
+      "parity": 0,
+      "value": 0
+    }
+  ],
+  "locals": [
+    {
+      "p": 2,
+      "hilbert": 0,
+      "q4minus": 0
+    },
+    {
+      "p": 3,
+      "hilbert": 0,
+      "q4minus": 0
+    },
+    {
+      "p": 5,
+      "hilbert": 1,
+      "q4minus": 2
+    },
+    {
+      "p": 7,
+      "hilbert": 0,
+      "q4minus": 0
+    },
+    {
+      "p": 17,
+      "hilbert": 0,
+      "q4minus": 0
+    },
+    {
+      "p": 43,
+      "hilbert": 1,
+      "q4minus": 2
+    },
+    {
+      "p": 0,
+      "hilbert": 0,
+      "q4minus": 0
+    }
+  ],
+  "homogeneous": 512,
+  "oppositeDirections": 256,
+  "characterCount": 524288,
+  "pairs": [
+    {
+      "p": 11,
+      "f": 2
+    },
+    {
+      "p": 19,
+      "f": 1
+    },
+    {
+      "p": 23,
+      "f": 1
+    },
+    {
+      "p": 31,
+      "f": 1
+    },
+    {
+      "p": 47,
+      "f": 1
+    },
+    {
+      "p": 59,
+      "f": 2
+    },
+    {
+      "p": 67,
+      "f": 2
+    },
+    {
+      "p": 71,
+      "f": 1
+    },
+    {
+      "p": 79,
+      "f": 2
+    }
+  ],
+  "degreeTwoPairSurvivors": 131072,
+  "allNinePairSurvivors": 32768
+}
