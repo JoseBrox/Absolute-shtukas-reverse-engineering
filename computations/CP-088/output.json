@@ -1,0 +1,20 @@
+{
+  "A277": {
+    "modularLiftChecks": 344576,
+    "stabilizerChecks": 2097152,
+    "orbitWitnesses": 1024,
+    "groupOrder": 2048,
+    "fixedRowCounts": "both frames: j even 512 residual 0,512 e3; j odd 512 residual 0,512 e1"
+  },
+  "jointPressureSchedule": {
+    "exactMatching": 6561,
+    "binaryMatrixChecks": 104976,
+    "wordFactorizations": 806,
+    "thresholdChecks": 760,
+    "commonMinimum": 378,
+    "oddObstruction": 7,
+    "actualGraphMoments": 510,
+    "precisionSchedule": 750,
+    "shallowFailure": 262
+  }
+}
