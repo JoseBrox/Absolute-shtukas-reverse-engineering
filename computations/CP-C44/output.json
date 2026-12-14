@@ -1,0 +1,90 @@
+{
+  "squares": 147,
+  "hom": 71,
+  "prefix": 310,
+  "tail": 48,
+  "ext": 210,
+  "wrapped": 104220,
+  "cost": 324,
+  "carry": 84,
+  "phase": 62250,
+  "stop": 1275,
+  "refcases": [
+    {
+      "m": 5,
+      "v": 1,
+      "length": 1,
+      "normalizedNumerator": 1,
+      "normalizedDenominator": 625
+    },
+    {
+      "m": 5,
+      "v": 2,
+      "length": 2,
+      "normalizedNumerator": 2,
+      "normalizedDenominator": 625
+    },
+    {
+      "m": 5,
+      "v": 5,
+      "length": 5,
+      "normalizedNumerator": 5,
+      "normalizedDenominator": 625
+    },
+    {
+      "m": 25,
+      "v": 1,
+      "length": 1,
+      "normalizedNumerator": 1,
+      "normalizedDenominator": 3125
+    },
+    {
+      "m": 25,
+      "v": 2,
+      "length": 2,
+      "normalizedNumerator": 2,
+      "normalizedDenominator": 3125
+    },
+    {
+      "m": 25,
+      "v": 5,
+      "length": 5,
+      "normalizedNumerator": 5,
+      "normalizedDenominator": 3125
+    },
+    {
+      "m": 125,
+      "v": 1,
+      "length": 1,
+      "normalizedNumerator": 1,
+      "normalizedDenominator": 15625
+    },
+    {
+      "m": 125,
+      "v": 2,
+      "length": 2,
+      "normalizedNumerator": 2,
+      "normalizedDenominator": 15625
+    },
+    {
+      "m": 125,
+      "v": 5,
+      "length": 5,
+      "normalizedNumerator": 5,
+      "normalizedDenominator": 15625
+    }
+  ],
+  "phasecases": [
+    {
+      "M": 625,
+      "N1": 3,
+      "N2": 1,
+      "ell": 627,
+      "d": 1,
+      "v": 627,
+      "ord": 1,
+      "robust": true,
+      "outputCutoff": 406.25
+    }
+  ]
+}
