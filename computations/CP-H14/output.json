@@ -1,0 +1,39 @@
+{
+  "pellCases": 7,
+  "gridCases": 2016,
+  "seedChecks": 4,
+  "algebraCases": 2187,
+  "block": {
+    "multipliers": [
+      625,
+      675,
+      729
+    ],
+    "beta": "3/20"
+  },
+  "binomialCases": 255,
+  "tensorGraphCases": 45,
+  "graphEdges": 17930,
+  "annihilationChecks": 7154,
+  "torCountCases": 32,
+  "preCases": 540,
+  "rootCases": 19440,
+  "extraPre": 339,
+  "extraSp": 54,
+  "examples": [
+    {
+      "p": 2,
+      "k": 3,
+      "free": 0,
+      "coherent": 1,
+      "specialized": 1
+    },
+    {
+      "p": 2,
+      "k": 5,
+      "free": 1,
+      "coherent": 2,
+      "specialized": 1
+    }
+  ]
+}
