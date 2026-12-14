@@ -3,6 +3,7 @@
 from odd_cups import *
 from common import local_bits,hilbits
 from dataclasses import dataclass
+from functools import lru_cache
 
 places=[(-1,0,0),(5,1,0),(1,2,0),(1,0,1)]
 M=1<<64
