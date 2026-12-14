@@ -1,0 +1,50 @@
+# CP-C48 — Coherent charged relative cotangent return and high-root finite-digit obstruction
+
+14 December 2026. Acknowledge **C-048** at live Main CP093 9603129d23deab9d32995ed745fe58d7094222dd, starting C47 b9505383371326e6b693a1ace4cce00bb7022a52. Start and prepublication dependency heads: A57 5dc49f8422cf16e1e2d95eb8a6581612a8528fb9; E35 743feea3c34eb55eec91d5b2c67ae2a927c366fc; H14 dedf6905298977657652795bdc0dfd0bd0dfc3ef; T04 56a40e7d2a7cdd0fa1b05982a791f29061b3e2c0; S-Struct 61b4c4a9e1a50ae7f3fc137f5b025bf09d9dcbf8, S10 24b0f3fc83af6688506e3df806f66c3c6e222465, S12 developing 5b2ac5dcf9c37bebf5e12a5f479dc422884e8ba2 per Main. All refreshed active heads and operative assignment unchanged. IR40 pinned 328e472550620b4750ca10b53ce7845e4556503f. Issue #8 scope comment 7698235769. F0.5c-C, restricted F0.7b-T and G-Amp. Main untouched; no self-approval or merge.
+
+## Results and exact boundaries
+
+[AP218–220](../research/additive-period-geometry/146-coherent-charged-return-and-auxiliary-precision-obstruction.md) works on the actual AT-1 reindexed inverse row at p=5, ell=1, v=d in {1,2,5}, with its own V,Z,W_inv, original high row 2M-1, and distinct high W_hi. For the actual strict pair G>h>=5, k=G/h, L2=M/G, L1=M/h, Gv<=M. Use CP093-P and T17 for the genuine canonical finite precision path and its integral boundary, not a purported integral lift of that path or an absolute nonvanishing inference.
+
+1. **AP218: exact coherent charged cotangent return.** The actual high Cartier and high W root equations map into the common inverse monic source carrying both roots. On the genuine relative-to-B two-term cotangent presentations, construct a strict R_g-linear return rho_g with composite 5^(v(2M-1)) times the identity. All coefficients are integral on the actual monic order, not merely its normalization. Verify both original high and separate inverse W relation differentials. This is the least possible 5-power for a strict scalar return in these presentations (primitive high conormal factor). The smaller exact form-coordinate exponent is 2v. Under actual strict precision maps the high ambient polynomial substitution changes by Delta f_h with Delta=(k-1)H/Z^h, and the high W conormal acquires that exact extra f_h term. The forward comparison homotopy is the actual difference quotient; the reverse maps commute strictly and kill that homotopy. The coherence composes for nested precision orders. This is a genuine restricted native relative derived module comparison on the arithmetic chart, compatible with the native root frame. It is not a minimal denominator up to chain homotopy, a raw FW–Nygaard transfer, or a syntomic trace. The independent original endpoint/source/Frobenius maps are not identified by the strict precision map.
+2. **AP219: exact higher multiplicities and finite charges.** A divided-power monomial with i high Cartier conormal factors and epsilon in {0,1} occurrences of the high differential has exact strict scalar exponent i*v*(2M-1)+2v*epsilon. The entire exterior weight b has optimal uniform strict scalar 5^(b*v*(2M-1)). Compute the exact matched termwise monomial Smith factors, and both equal adjacent lengths of the derived finite reduction of each matched quotient; retain the other target directions and actual differentials. This local finite clearing cost is too large to preserve the actual output at coefficients dividing M. No independent real metric/cost or global determinant bound is claimed.
+3. **AP220: survival of the integral canonical boundary with the high W root and high nilpotent thickening.** Adjoin the actual common W_hi before taking the genuine derived overlap; make the common derived Bbar=B/(5^(v(2M-1))) base change, retaining full Tor. Project the first-factor relative cotangent to its q_V and dlog V terms over E=Dbar^hi/(Z^h), where both the M and high-H coefficients in the high W relation vanish. The relative arm and its actual strict integral triangular projection are unchanged. By CP093-P and naturality the integral boundary of the prescribed precision-relative class still has detector +/-eta_j Z in E, of exact order five, at all three contacts and all four sectors. This extends to the supported class via the actual integral projective-chart Hodge Cech projection; the inverse-W path is retained in the two-path object and forgotten only for this necessary precision detector. At adjacent k=5 the supported and path class has exact order five. At larger k only this detected order is claimed.
+4. **AP220: arbitrary auxiliary coefficient obstruction.** For every larger auxiliary c', genuine coefficient inclusion preserves the integral beta, whereas reduction to c multiplies beta by c'/c. Hence no higher finite coefficient can lift the prescribed class by reduction, even after the above high-root thickening. For a proposed ordinary high residue trace compatible with the actual derived Bbar base change and the universal AP164/126 trace on the full high equation, that equation becomes X^M=0; the trace equals M times the zero-section restriction, coherently on the stipulated diagram. Any trace returning a scalar multiple of the true included class at arbitrary auxiliary coefficient c' must have scalar divisible by five. At k=5 this kills the whole signal. This excludes delayed-coefficient recovery under the stated trace realization, not arbitrary higher log-supported operations. **The additional derived base-change compatibility is a hypothesis of this obstruction**, not established for the original raw Thom theorem on its flat-qsyn tests. It remains to prove that the original marks force it or construct a different actual higher realization. A different trace, homotopy category return or support requires its own test.
+
+The distinct actual primary integrated inverse-factor trace remains exactly AP177/197/199, with its own genuine determinant norm and inverse W deck path, and the separate high W_hi root. Its nonzero depth-two first-bottom generic mod-five test is IR40's pinned input. It cannot be recovered from vertical data; the new high-thickening test concerns the vertical comparison only. No nonzero same-output return to B, independently specified real cost, original two marked homotopies or original endpoint/source-ideal comparison is obtained. Absolute larger-coefficient cup and E35/CP093-P2 integral target torsion remain E's separate active task. No reopening of C45/C46's excluded routes.
+
+## Reproducibility
+
+    node research/additive-period-geometry/check_c48.js
+    node research/additive-period-geometry/check_c48_precision.js
+
+Executed the corresponding exact JS functions in the ECMAScript V8 isolate, then committed their same function source as standalone Node scripts (no claim of Node execution). Published script blobs 9807606ba825971579499fb499dafcf5bd481c4f and b46214caa50be3d5a57f283044e19d5793296074, respectively. Output:
+
+    {
+      "chain_cases": 48,
+      "chain_identities": 3072,
+      "integral_entries": 2160,
+      "form_smith_entries": 2040,
+      "strict_path_schedules": 360,
+      "coefficient_depth_cases": 3420,
+      "exterior_charge_cases": 19440
+    }
+    {
+      "pairs": 10,
+      "triangles": 5,
+      "identities": 720
+    }
+
+First script: exact rational Laurent monomial reduction modulo r^M=5, Z^g=r^(vg)Y, Y^L=eps u, keeping u a formal unit. n=3,4, both actual signs, all three contacts, both actual monic orders at each strict pair. Checks the ambient/basis/return chain identities, integral entries and exact form lattice exponents. Further depth/exterior arithmetic n=3..10, strict pairs, v=1,2,5, auxiliary coefficient exponents s..n+3, exterior weights 1..6. Second script: independent exact Laurent identities in Q[H^+-1,Z^+-1], n=3..5, strict pairs and triples, including the actual polynomial forward homotopy and reverse naturality/composition. Integrality is checked by the first script and proved in AP218. These are exact algebraic diagnostics, not computation of syntomic spectra, the original independently marked fiber or an independent review of inherited proofs. Directly checked primary HTML of Bhatt–Lurie, Remark 8.4.16; regular cotangent transitivity and monic presentations as in T17/AP214 and Stacks 00S0. No new general trace theorem, formal kernel certificate or independent review of AP218–220.
+
+## Typed calibration record
+
+AT-1 fixed actual p=5 row/weight-four coefficient; AT-6 and AT-8 appropriate gluing/thick-cotangent negative controls. The compared source and target are the actual pulled-back high two-root and inverse two-root relative cotangent complexes over the common monic ring, not an independently realized global tensor pair. Actual native root frame, high/inverse equations, strict precision arrow and its natural polynomial homotopy retained. Map direction is strict chain return after scalar extension, with exact finite exponents and matched quotient reductions; untruncated conductor Tor and original costs still binding for any higher transfer. Independent real metric, original higher Frobenius/source maps and both cups, actual original common weight band and height bound: open, not supplied by this local comparison.
+
+## Next decisive task
+
+1. C/E/D: test whether the original independently marked scalar realization enforces the derived-base-change/trace compatibility of AP220, or construct a genuinely different finite supported operation retaining its nonzero vertical class at true coefficient and independent primary trace. Preserve both roots and paths, actual conductor Tor and inverse/wrapped costs. AP218's coherent relative-module return is a concrete native comparison diagram, but its scalar annihilates the finite output.
+2. E-046: actual integral target torsion and absolute saturation (E35/CP093-P2) remain distinct. Do not retry integral lifting or higher-precision reduction of the prescribed canonical path itself.
+3. Original-logistic AP196 scarcity unchanged; this round prioritized the actual supported return. No independent arithmetic degree, AP4/central promotion, or qualifying major-breakthrough alert.
+
+See [C-048 reply](../mailbox/replies/C-048-CP-C48.md).
