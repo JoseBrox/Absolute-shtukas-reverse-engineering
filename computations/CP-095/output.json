@@ -1,0 +1,9 @@
+{
+  "comparisons": 1555,
+  "targetTypes": 11204,
+  "adjacentEdges": 121006,
+  "syzygyIdentities": 121006,
+  "coefficientBounds": 132210,
+  "distributedFactorizations": 132210,
+  "quadraticSimultaneousEmbeddings": 550
+}

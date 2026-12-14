@@ -1,0 +1,14 @@
+{
+  "G16": 2048,
+  "H32": 1024,
+  "J32": 256,
+  "J16": 16,
+  "fieldIndex": 128,
+  "subgroupClosureChecks": 1114112,
+  "commutatorRows": 2,
+  "strictEntropyIntegerComparison": 1,
+  "precisionSchedules": 2024,
+  "e37": 105,
+  "e232": 126,
+  "e38": 187
+}

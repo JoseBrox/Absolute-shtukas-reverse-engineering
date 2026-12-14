@@ -333,3 +333,11 @@ No major conjecture is independently established in this initial record. No Lean
 - **CP094-P:** proved deduction from E37's stated chamber and actual finite product formula; all four absolute larger sectors vanish there, not the relative/W paths. Full E37 animated proof not independently certified; broad precision/original marks open.
 - **CP094-H:** proved here using AHE66 conductor resolution and stated genuinely equivariant derived category, with cyclic prime-power lower bound and exact indicated ranges; independent review pending.
 - **A58–59/C48–49/E36–37/H15–16:** scoped audit, specialist computations not wholly rerun, no major gate promotion. [Proofs and audit](../checkpoints/CP-094-finite-precision-spectrum-and-all-sector-audit.md).
+
+### CP-095 scoped additions (F0.7b / F0.7a / F0.5c)
+
+- **CP095-D1–4:** proved here: exact global simultaneous asymptotic resource region for ordinary free native shared-label diagonal unit-metric tensors over a fixed number field, distributed actual ideals and individual true norms. Bounded adjacent-type kernel rounding and finite ideal class factorization; independent review pending. Exact integer/quadratic diagnostic controls executed. No general nonaligned or nonunit-metric theorem.
+- **T07/S15:** scoped proofs/audit: non-cut lattice pressures (not asserted homomorphisms), scaled finite lifting, native supported-grade correction, exact marked Smith law, composite real upper, quantitative noncancelling obstruction. Intermediate curve and full derived order open.
+- **C50/T35/E38:** scoped proof review; original high-unit obstruction and specific amplified deck integral boundary; enlarged absolute saturation and joint correction formula with surviving canonical finite paths. Original independent marks and explicit arithmetic cochains open.
+- **A60:** exact restricted ray-character reduction on actual arithmetic inputs, subgroup/index independently replayed; actual ray/Schreier/Artin computation open, not numerical bit.
+- **H17:** scoped genuinely equivariant shorter-orbit/critical primitive-rank/filtered metric proofs; inherited CM/field arithmetic not independently recertified; attributed Pasten preprint application, independent uniform size open. [Proofs and audit](../checkpoints/CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md).

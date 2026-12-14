@@ -160,3 +160,5 @@ T-001 activated at maintainer request on 14 December 2026; [current index](CURRE
 **CP-093 current assignments:** T-005/A-048/C-048/E-046/H-013/D-013/S-014; F0.7b top priority. [CURRENT](CURRENT.md) and [checkpoint](../checkpoints/CP-093-native-derived-tensor-descent-and-integral-path-obstruction.md). Earlier assignments superseded. No completed major breakthrough.
 
 **CP-094 current assignments:** T-006/A-049/C-049/E-047/H-014/D-014/S-015; highest F0.7b. [CURRENT](CURRENT.md) and [checkpoint](../checkpoints/CP-094-finite-precision-spectrum-and-all-sector-audit.md). Earlier operative assignments superseded. No completed major breakthrough; manual triggers only.
+
+**CP-095 current assignments:** T-007/A-050/C-050/E-048/H-015/D-015/S-016; highest F0.7b. [CURRENT](CURRENT.md) and [checkpoint](../checkpoints/CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md). Earlier operative assignments superseded. No completed major breakthrough; manual triggers only.
