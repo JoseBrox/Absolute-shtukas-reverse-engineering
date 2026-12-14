@@ -1,0 +1,151 @@
+{
+  "baseline": "abbd96f757aee1642c4050acd9508500ab3764ea",
+  "routing": {
+    "routeProfiles": 152,
+    "integralColumns": 997,
+    "integralTypeNodes": 104893,
+    "bezoutSteps": 106071,
+    "connectivityEdges": 106071,
+    "capacityColumns": 207,
+    "capacityDistributedTypes": 207,
+    "examples": [
+      {
+        "name": "T16 (2,3), A=7,B=11",
+        "routeCount": 12,
+        "integralRateSquared": "605/3",
+        "forcing": {
+          "i": 4,
+          "v": 0,
+          "route": [
+            2,
+            2
+          ],
+          "cost": "605/3"
+        },
+        "rationalBudgets": [
+          {
+            "m": 1,
+            "budget": "15",
+            "scalar": "1",
+            "columns": 6
+          },
+          {
+            "m": 2,
+            "budget": "123",
+            "scalar": "49",
+            "columns": 21
+          }
+        ]
+      },
+      {
+        "name": "H57 actual N=53130, P=210,Q=253",
+        "routeCount": 70,
+        "integralRateSquared": "3520495/4",
+        "forcing": {
+          "i": 9,
+          "v": 0,
+          "route": [
+            0,
+            3,
+            6
+          ],
+          "cost": "3520495/4"
+        },
+        "rationalBudgets": [
+          {
+            "m": 1,
+            "budget": "514",
+            "scalar": "210",
+            "columns": 12
+          },
+          {
+            "m": 2,
+            "budget": "226380",
+            "scalar": "44100",
+            "columns": 78
+          }
+        ]
+      },
+      {
+        "name": "H57 small coprime groups",
+        "routeCount": 70,
+        "integralRateSquared": "495/4",
+        "forcing": {
+          "i": 9,
+          "v": 0,
+          "route": [
+            0,
+            3,
+            6
+          ],
+          "cost": "495/4"
+        },
+        "rationalBudgets": [
+          {
+            "m": 1,
+            "budget": "7",
+            "scalar": "2",
+            "columns": 12
+          },
+          {
+            "m": 2,
+            "budget": "29",
+            "scalar": "4",
+            "columns": 78
+          }
+        ]
+      }
+    ]
+  },
+  "verticalArithmetic": {
+    "A56": {
+      "matrices": 2048,
+      "basisTests": 10240,
+      "dualCases": 32,
+      "primalCases": 16384,
+      "smithMinors": 251,
+      "smith": [
+        1,
+        4,
+        8,
+        8,
+        16
+      ],
+      "scalarDifference": 120,
+      "primalRow": [
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    },
+    "C46": {
+      "lambdaDepths": [
+        0,
+        3,
+        3,
+        3,
+        6,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "partialDepthTests": 7
+    },
+    "T12": {
+      "phaseSquares": 16649,
+      "gradeTests": 16649
+    },
+    "vertical": {
+      "relativeCone": 280,
+      "thinLayer": 1344,
+      "wTests": 1344,
+      "sectorTests": 1024
+    }
+  },
+  "scope": "exact Q routing arithmetic and pinned finite congruences/depth identities; not full cohomology, field computations, or real metric recalculations"
+}
