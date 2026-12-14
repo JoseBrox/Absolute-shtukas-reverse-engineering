@@ -1,0 +1,168 @@
+{
+  "cyc": [
+    {
+      "p": 2,
+      "a": 2,
+      "e": 1,
+      "i": 4,
+      "l": 3,
+      "wordCount": 65,
+      "modularNecessaryExponent": 2
+    },
+    {
+      "p": 2,
+      "a": 2,
+      "e": 2,
+      "i": 4,
+      "l": 3,
+      "wordCount": 65,
+      "modularNecessaryExponent": 3
+    },
+    {
+      "p": 2,
+      "a": 2,
+      "e": 3,
+      "i": 4,
+      "l": 3,
+      "wordCount": 65,
+      "modularNecessaryExponent": 3
+    },
+    {
+      "p": 2,
+      "a": 2,
+      "e": 4,
+      "i": 4,
+      "l": 3,
+      "wordCount": 65,
+      "modularNecessaryExponent": 3
+    },
+    {
+      "p": 2,
+      "a": 3,
+      "e": 1,
+      "i": 8,
+      "l": 2,
+      "wordCount": 129,
+      "modularNecessaryExponent": 2
+    },
+    {
+      "p": 2,
+      "a": 3,
+      "e": 1,
+      "i": 8,
+      "l": 3,
+      "wordCount": 577,
+      "modularNecessaryExponent": 3
+    },
+    {
+      "p": 2,
+      "a": 3,
+      "e": 2,
+      "i": 8,
+      "l": 3,
+      "wordCount": 577,
+      "modularNecessaryExponent": 3
+    },
+    {
+      "p": 2,
+      "a": 2,
+      "e": 1,
+      "i": 5,
+      "l": 3,
+      "wordCount": 131,
+      "modularNecessaryExponent": 1
+    },
+    {
+      "p": 2,
+      "a": 2,
+      "e": 2,
+      "i": 5,
+      "l": 3,
+      "wordCount": 131,
+      "modularNecessaryExponent": 2
+    },
+    {
+      "p": 3,
+      "a": 2,
+      "e": 1,
+      "i": 9,
+      "l": 2,
+      "wordCount": 163,
+      "modularNecessaryExponent": 2
+    },
+    {
+      "p": 3,
+      "a": 2,
+      "e": 1,
+      "i": 9,
+      "l": 4,
+      "wordCount": 2851,
+      "modularNecessaryExponent": 2
+    },
+    {
+      "p": 3,
+      "a": 2,
+      "e": 2,
+      "i": 9,
+      "l": 2,
+      "wordCount": 163,
+      "modularNecessaryExponent": 2
+    }
+  ],
+  "formulaCases": 4410,
+  "exact": [
+    {
+      "p": 2,
+      "a": 2,
+      "e": 1,
+      "i": 4,
+      "exponent": 2
+    },
+    {
+      "p": 2,
+      "a": 2,
+      "e": 2,
+      "i": 4,
+      "exponent": 3
+    },
+    {
+      "p": 2,
+      "a": 2,
+      "e": 3,
+      "i": 4,
+      "exponent": 3
+    },
+    {
+      "p": 2,
+      "a": 3,
+      "e": 1,
+      "i": 8,
+      "exponent": 3
+    },
+    {
+      "p": 3,
+      "a": 2,
+      "e": 1,
+      "i": 9,
+      "exponent": 2
+    },
+    {
+      "p": 3,
+      "a": 2,
+      "e": 2,
+      "i": 9,
+      "exponent": 4
+    },
+    {
+      "p": 3,
+      "a": 3,
+      "e": 1,
+      "i": 27,
+      "exponent": 3
+    }
+  ],
+  "rankCases": 52,
+  "cycloCases": 52,
+  "cmCases": 357,
+  "cmMetricCases": 5524
+}
