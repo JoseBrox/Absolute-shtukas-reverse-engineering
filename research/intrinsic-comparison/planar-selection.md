@@ -98,6 +98,27 @@ The same estimate holds in the limiting law at a unique supporting slope of the 
 
 For example, on $\operatorname{diag}(1,m)$ at maximal distance slope the two marginal constraints force $p$ uniform in the indicated basis. Subtracting half the divergence gives $\frac12\log(2m)$ in place of $\frac12\log(1+m^2)$ for positive integer $m$. The sharper two-site determinant cost is $\frac12\log m$. The gain in (3) requires only the positional response and measured coefficient table, so it also applies without a two-site decomposition.
 
-## 6. Scope
+## 6. A computable polynomial version
 
-This supplies the planar comparison on free coefficient laws with the integral, field and local realizations of CP110-B. Formal parameters and simultaneous rewards are available by the coefficient extension used in CP109-P. Equation (3) itself is stated for constant tensors. It does not transport a chosen arithmetic degree on a rank completion to these local laws. In particular existence of a law on all arrays and equality with a **particular** earlier valued optimization on every overlapping star are separate assertions. The latter is not used. Removing the external combinatorial and grid inputs would require new proofs.
+Use the formal Gauss extension and notation of [CP109-P §§1–2](adelic-bodies.md). For an integral polynomial tensor $T(X)$ and $g=(u,m)$ in its body, replace the Archimedean contribution in CP109-P (3), independently at each embedding, by the infimum of
+$
+ \log\max_{|X_j|=e^{\rho_j}}\|(\bigotimes_i D_i)\sigma T(X)\|_F
+          -\rho\cdot m-\sum_i b(\theta_i,|u_i|),
+ \qquad
+ b(\theta,t)=\min_{\operatorname{Ent}(p)\ge t}\theta\cdot p,       \tag{6}
+$
+where $D_i=\operatorname{diag}(e^{\theta_{ia}})$ in any chosen orthonormal basis of leg $i$. Use arbitrary real tilts and radii. The sum of expected local polar costs is at most the resulting average. Taking zero tilts recovers the earlier bound. For $t=\log d_i$ the correction is the arithmetic mean of the tilts, allowing arbitrary determinant-one diagonal rescaling at that embedding at zero extra cost. No prime must admit that rescaling integrally.
+
+**Proof.** Take a direction $(x,a)$ uniquely exposing $g$. Use a geometric maximizing coefficient $A_l=[X^{e_l}]T^{\otimes l}$ as in CP109-P. Then $e_l/l\to m$, and every supporting position slope $v_l$ of $H(A_l;x)$ has $v_l/l\to u$ when the $l$ copies of each leg are grouped at its site. Indeed the supporting inequality for $A_l$ at any new position and the same term of the Gauss maximum at any new reward show that every cluster point of $(v_l/l,e_l/l)$ supports at $(x,a)$. Boundedness follows by changing one coordinate at a time by $\pm1$ in the same inequalities. Use (3) on the constant array $A_l$ in product bases. For any feasible joint table $p$ there the marginal entropy of the length-$l$ word at leg $i$ is at least $|v_{l,i}|$. Subadditivity of entropy followed by concavity gives entropy at least $|v_{l,i}|/l$ for its average single-letter law. Hence the expected total tilt is at least $l\sum_i b(\theta_i,|v_{l,i}|/l)$. The elementary log-sum inequality applied to the tilted squared coordinates gives
+$
+ \log\|\sigma A_l\|_F-\tfrac12\mathcal D(q,v_l)
+ \le \log\|(\bigotimes_i D_i^{\otimes l})\sigma A_l\|_F
+       -l\sum_i b(\theta_i,|v_{l,i}|/l).
+$
+Vector coefficient extraction bounds the first term on the right by $l$ times the first term of (6) minus $\rho\cdot e_l$. The local gap for $A_l$ at any positive multiple of $x$ is bounded by the cost at $v_l$, since $v_l$ still supports there. Apply the finite-prime coefficient argument of CP109-P at fixed dilation, then let $l$ grow and finally send the dilation to infinity. The function $b$ is convex, increasing and lower semicontinuous in $t$ by mixing and compactness. This justifies the limit and makes (6) concave upper semicontinuous in the slope for fixed choices. The closed convex hull argument applies as before. This uses the same law, including when coefficients cancel on parts of the torus.
+
+For example with $T(X)=\operatorname{diag}(X,M)$ and $M>1$ use the maximal response and exponent mass $1/2$. This gives the balanced bound $\frac12\log(2M)$, also obtainable here by optimizing radii alone. With $T(X)=X\operatorname{diag}(1,M)$ the radius term cancels, and the same bound improves strictly on the untilted $\frac12\log(1+M^2)$.
+
+## 7. Scope
+
+This supplies the planar comparison on free coefficient laws with the integral, field and local realizations of CP110-B. Formal parameters and simultaneous rewards are available by the coefficient extension used in CP109-P. Equation (3) is the joint form for constant tensors and (6) is the tilted form for polynomials. It does not transport a chosen arithmetic degree on a rank completion to these local laws. In particular existence of a law on all arrays and equality with a **particular** earlier valued optimization on every overlapping star are separate assertions. The latter is not used. Removing the external combinatorial and grid inputs would require new proofs.
