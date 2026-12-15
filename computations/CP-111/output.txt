@@ -1,0 +1,5 @@
+72 graph and contextual cut tests; 38 strict graph bounds; 25 nonunit cut indices; 44 maps with kernel
+525 priority minor enumerations; 235 positive gaps; 0 strict lower and 105 strict upper bounds
+324 two-column priority tests; 43 strict lower and 150 strict upper bounds
+1022 lexicographic prefixes through width 9
+54 rational squared-weight refinements
