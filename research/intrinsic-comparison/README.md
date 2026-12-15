@@ -106,3 +106,7 @@ E34 realizes CP091-M8's relative higher conormal by an actual syntomic loop/Bock
 ## CP-100 — degree and the arithmetic rule
 
 [Mixed parity and additive degree](mixed-parity-and-capped-degree.md) proves a dimension-independent incidence obstruction on three bits, a weighted comparison with unbounded block count under a column condition and a degree beyond the metric obstruction. [Direct arithmetic rule and bounded vanishing](finite-arithmetic-rule-and-vanishing.md) gives depth-one proofs, mixed-depth common-center estimates, a forced grid size and arbitrary-depth vanishing on parametrized data. The principal missing link is a simultaneous comparison with distinct deep centers. [Checkpoint and tests](../../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md).
+
+## CP-101 — distinct centers and overlapping supports
+
+[Witt interpolation](witt-grid-multiplicity.md) gives a direct moment estimate and dimension-free grid side, with a second explicit bound using M85002. [Arithmetic ranks](arithmetic-ranks-on-witt-grids.md) prove a grid criterion and use the exact depth-two relation cutoff. [Seven Gaussian flags](seven-gaussian-flags.md) combine independent triple laws and degree in a restricted family, with a nonzero addition error. [Dependencies and next questions](../../checkpoints/CP-101-witt-grids-and-seven-flags.md).

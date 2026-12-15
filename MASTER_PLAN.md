@@ -6,15 +6,14 @@
 
 **Coordination.** [Current assignments](mailbox/CURRENT.md) supersede earlier staffing. Main/D owns all research and integration under [D-018](mailbox/main-d.md). [Support/S](mailbox/support.md) is reserved for independent checks on request under S-019. All other lines are paused, with their work retained.
 
-## Operative programme after CP-100
+## Operative programme after CP-101
 
-The priority is F0.7b and its F0.5c arithmetic test. A usable theory should control a common system of subspaces at all relevant primes and real places, then prove a nontrivial polynomial vanishing statement. The [six current questions](mailbox/CURRENT.md#research-priorities) replace the parallel queues.
+The priority is F0.7b and its F0.5c arithmetic test. A usable theory should control a common system of subspaces at all relevant primes and real places, then prove a nontrivial polynomial vanishing statement. [CP-100](checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) gives the six initial answers. [CP-101](checkpoints/CP-101-witt-grids-and-seven-flags.md) resolves the distinct-center comparison on explicit families and identifies the next constraint. Post-release work is source-informed. We identify direct proofs and external inputs result by result.
 
-[CP-100](checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) records the first six answers. The main open arithmetic question is now precise. A selected deep coordinate has several centers in the grid used to deduce vanishing. Our direct rank argument works with a common center per deep coordinate in each rule. It needs a new estimate across distinct centers.
-
-1. For the [arithmetic comparison](research/intrinsic-comparison/finite-arithmetic-rule-and-vanishing.md), start at centers 0 and 1 on one depth-two label and retain the same multiplier normalization, all joint ranks and one prime. M65210 forces the source grid to grow with its interpolation parameter. Test a method that can scale beyond two centers.
-2. On the [rank and degree side](research/intrinsic-comparison/mixed-parity-and-capped-degree.md), use the quantitative Fano bound to rule out copying the two-bit incidences onto overlapping supports. Compare a model with changed incidences against the actual independent rank and local laws. Keep the explicit additive degree as a test of the required inequalities. A metric change alone fails in the proved range.
-3. Preserve the [field estimates](research/all-degree-vojta/released-additive-field-errors.md), broad simulation question, analytic and higher marked results. No separate searches on these topics during the reduced allocation.
+1. **Arithmetic vanishing.** Extend the [depth-two carry proof](research/intrinsic-comparison/arithmetic-ranks-on-witt-grids.md) to the large M41697 powers. Retain the lower cutoff on relation monomials, both degree cuts, and the original bounded representations. Test depth three using the mixed powers of the relation ideal in Section 10. Seek a common-multiple bound on the actual recursive grids for general point data.
+2. **Interpolation.** [Grid side](research/intrinsic-comparison/witt-grid-multiplicity.md) is independent of parameter count. Tighten the interval $[M^2,M^2+M]$ at depth two. Seek a direct high-depth estimate with exponent $n$. The current high-depth exponent $n$ uses the released one-parameter theorem.
+3. **Common geometry.** [Seven Gaussian flags](research/intrinsic-comparison/seven-gaussian-flags.md) place rank, degree and both column estimates on a common coefficient in a restricted domain. Resolve the residual dependence of sums on a choice of binary basis. Keep the same-prime polynomial comparison in view.
+4. Preserve the [field estimates](research/all-degree-vojta/released-additive-field-errors.md), broad simulation question, analytic and higher marked results. No separate searches on these topics during the reduced allocation.
 
 A common theory requires a proof of compatibility on a common domain. Passing these finite tests alone cannot establish equivalence with either external theory.
 

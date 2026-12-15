@@ -22,7 +22,7 @@ The central goal is a single explicit arithmetic model in which ranks, degree, w
 
 ## Results and next decision
 
-[CP-100](../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) answers the six questions at the stated scopes. Main continues with distinct deep centers in the arithmetic rule and the incidence change forced on three bits. Support is reserved for the [independent review](support.md#s-019--independent-review-on-demand) of those proofs if requested.
+[CP-100](../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) gives the first six answers. [CP-101](../checkpoints/CP-101-witt-grids-and-seven-flags.md) advances the two priorities. Main continues with the depth-two carry argument at large powers, the actual higher-depth relation cutoff and compatibility of the seven Gaussian filtrations. Keep the [independent review](support.md#s-019--independent-review-on-demand) on demand. Start that review with CP101-C/T and CP101-G if activated.
 
 ## Dependencies and workflow
 

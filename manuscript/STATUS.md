@@ -378,3 +378,15 @@ No major conjecture is independently established in this initial record. No Lean
 | CP100-N | **Proved here.** Bounded vanishing at depth one for integers and number fields by integral representations, including the full Witt maps in the field case. |
 | CP100-P | **Proved here.** Arbitrary-depth vanishing for the stated controlled parametrizations, uniformly in depth for fixed data. |
 | Next comparison | **Open.** Distinct deep centers, transfer to the general bounded recursion and construction of one native rank system compatible with all the comparisons. |
+
+### CP-101 — Witt grids and overlapping supports
+
+[Checkpoint](../checkpoints/CP-101-witt-grids-and-seven-flags.md) · [Grid proof](../research/intrinsic-comparison/witt-grid-multiplicity.md) · [Arithmetic proofs](../research/intrinsic-comparison/arithmetic-ranks-on-witt-grids.md) · [Geometric proof](../research/intrinsic-comparison/seven-gaussian-flags.md). Written proofs pending independent review.
+
+| ID | Status and scope |
+| --- | --- |
+| CP101-G | **Proved here.** Uniform side independent of parameter count, lower bound $M^n$, direct upper bound $(M+1)^{2^{n-1}}$, depth-two upper bound $M^2+M$. The sharper high-depth growth estimate uses M85002 at one parameter. |
+| CP101-R | **Proved here.** Arithmetic inequality on the stated different-center graphs, with explicit degree and common-multiple conditions. Singular homogeneous families at every depth under (8). |
+| CP101-C/T | **Proved here.** Depth-two carry bounds for two and three groups with the stated exponent and weight restrictions. The reduced relation quotient can fail the product-weight bound. The recursion of relation ideals and the stated low-weight vanishing range hold at all depths. |
+| CP101-F | **Proved here.** Seven filtrations, independent triple laws, determinant degree and the stated column bounds. **Obstruction.** The same example has nonzero addition discrepancy. |
+| Comparison | **Open.** Large powers in the actual application, unrestricted joint arithmetic inequality and one common system. |
