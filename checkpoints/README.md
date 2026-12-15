@@ -137,3 +137,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-106](CP-106-arithmetic-of-noncommuting-flags.md) gives arithmetic on noncommuting flag diagrams, the exact cycle obstruction and extension formula, and a six-row finite counterexample with an integer certificate.
 - [CP-107](CP-107-six-cuts-and-uniform-powers.md) gives a Wronskian formula for uniform powers, simultaneous arithmetic for six cuts on one block, and a vanishing estimate on the equal-dimension harmonic samples.
 - [CP-108](CP-108-replication-and-witt-comparison.md) includes [the CP-S17 audit](CP-108-support-audit.md), both height laws, the obstruction to independent uniform powers, replicated arithmetic on signed flags and the Witt comparison for placed cuts.
+
+- [CP-109](CP-109-adelic-bodies.md) relates placed values and ordered heights, strengthens the comparison on integral flags, recovers it from pure Witt weights and tests a fourth direction on seven marks.

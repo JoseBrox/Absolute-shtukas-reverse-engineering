@@ -2,6 +2,8 @@
 
 15 December 2026 · F0.7a and F0.7b · [Checkpoint](../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md) · [C1](01-cyclotomic.md) · [Residue reconstruction](../research/intrinsic-comparison/residue-reconstruction.md) · [Simultaneous comparison](../research/intrinsic-comparison/tree-adelic-comparison.md)
 
+[Chapter 66](66-adelic-bodies.md) develops the placed comparison on these labels. [CP109-W](../research/intrinsic-comparison/augmentation-face.md) shows why the augmentation filtration matters at a prime dividing the weight.
+
 **Status.** A proposed replacement for the polynomial part of C1. The identities, rigidity and comparison statements below are mathematical claims with written proofs, pending independent review. There is no identification of the sought arithmetic base, no claim of uniqueness among all possible shtuka theories, and no global positivity axiom. We use classical big Witt vectors, symmetric functions and their Hall pairing. See [sources](../references.md#cp-103).
 
 ## CP103-W. One integral object and two modifications
