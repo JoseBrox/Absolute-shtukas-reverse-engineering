@@ -1,0 +1,15 @@
+relative prefixes versus integer Smith 192 strict 52
+successive (1, 1) increments (2, 0) index 2
+successive (2, 2) increments (2, 0) index 8
+successive (3, 6) increments (2, 0) index 36
+successive (0, 3) increments (1, 1) index 6
+strict binomial saving 2016
+ordered allocations 120 requiring redistribution 36
+scalar obstructions at 2 744
+unit pairs 6 unimodular-frame minors 38607
+ordered metric triples 24 Hermitian isometries 3
+height increase < 0.015; injection margin > 0.509
+Witt weight 1 shape (1, 2) nonzero minors 2 scored lists 18
+Witt weight 2 shape (2, 5) nonzero minors 13 scored lists 18
+Witt weight 3 shape (3, 10) nonzero minors 106 scored lists 18
+Witt weight 4 shape (5, 20) nonzero minors 6295 scored lists 18

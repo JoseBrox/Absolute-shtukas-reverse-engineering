@@ -1,0 +1,63 @@
+# 66. Arithmetic comparison on filtered Witt labels
+
+15 December 2026 · F0.7a / F0.7b · [Integral objects](65-witt-frobenius.md) · [CP-109](../checkpoints/CP-109-adelic-bodies.md) · [Source guide](../references.md#cp-109)
+
+## 1. What should the theory remember?
+
+A placed tensor has a value that varies with the positions of its legs. A filtration assigns scores to possible inputs. Record how much the value can change when **both** vary. A slope records a response to each position and each score. Its local cost is the largest shortfall of the local value below that linear prediction. A common slope lets us add losses over different primes even when the primes see different tests.
+
+For instance, take the three columns $(1,0)^t,(1,n)^t,(1,2n+1)^t$ of equal score. Every basis has absolute determinant at least $n$, yet their determinants together have gcd one. The local cost of spanning the plane is zero at every prime. Selecting one basis before taking local costs would introduce a divergent error here.
+
+The proposed arithmetic object consists of the integral label and its Witt operations, its marked primitive subobjects, their degrees and local lattices, and the following compatible data on arrays built from them. For positions and rewards $z$, retain a compact convex body $K$ of slopes and, at each local realization, a nonnegative closed convex cost $c$ on it. Evaluate by
+$$
+          H(z)=\max_{g\in K}g\cdot z,\qquad
+          P_\lambda(z)=\max_{g\in K}(g\cdot z-\lambda c(g)).
+$$
+The body records geometric possibilities. The costs decide how much of them survives integrally. A scalar has one slope and pays its actual valuation. Products add slopes, minimizing the sum of costs over the decompositions. Identifying sites projects the body and takes the cheapest lift. Direct sums mix slopes and add a positional contribution of mean width times entropy. A restriction valid for the whole parameter family can only discard slopes or increase their costs.
+
+[CP109-P](../research/intrinsic-comparison/adelic-bodies.md) proves these statements and gives a precise test for the global budget. Subject to the structural and order rules there, OpenAI's A3 comparison on constants is equivalent to the following requirement for every integral polynomial tensor and every fixed slope. The sum of expected local costs is at most the optimized Archimedean norm cost for its exponent component. The supremum over local tests lies **inside** the expectation. The proof goes through a unique supporting point, tensor powers, extraction of one coefficient and approximation of the rest of the body. The unrestricted existence direction uses the released theorem. The next construction is independent of it.
+
+## 2. A common subtheory with an explicit inverse
+
+Let $B$ have $r$ rows of full rank and attach filtered labels of rank $b$ with primitive adapted bases $c_{ia}$. Use the actual integral map with columns $B_i\otimes c_{ia}$. On one realization its scored pivot values $d_1,\ldots,d_N$, $N=rb$, have prefix sums given by the best corresponding minors, subtracting their local orders. For the geometric list use zero penalty. The whole calculation is the two-site function
+$$
+                 F(w)=w\log\sum_{j=1}^N e^{d_j/w}.
+$$
+At zero distance take the largest pivot value. The following readings have proofs on the same labels.
+
+| Reading | Data recovered | Proof |
+| --- | --- | --- |
+| Finite distance | The two-site tensor rules and a bound saving half a column entropy | [CP109-F §§2–3](../research/intrinsic-comparison/filtered-bodies.md) |
+| Maximal positional slope $\log N$ | The full-base allocation and its minimum local determinant cost | [CP109-F §4](../research/intrinsic-comparison/filtered-bodies.md) |
+| $r(F(w)-w\log N)$ as $w\to\infty$ | The geometric rank integral $J$ or the local scaled-lattice determinant $\Delta_p$, in units with $v_p(p)=1$ | [CP109-F §§1, 4](../research/intrinsic-comparison/filtered-bodies.md) |
+| Strict priority on column groups inside that face | Sum of the successive lengths in the saturated quotients, including the prescribed initial steps | [CP109-F §5](../research/intrinsic-comparison/filtered-bodies.md) |
+| Forget the choice of basis inside each ordered flag | Exactly the feasible tail allocations of Support's answer to Ulam, allowing movement of mass to lower scores | [CP109-U](../research/intrinsic-comparison/continuous-allocations.md) |
+| Take any positive Witt weight, then the augmentation filtration | The locally optimized comparison, with the partition normalization, and recovery of the original finite-distance function | [CP109-W](../research/intrinsic-comparison/augmentation-face.md) |
+
+Here the weighted and successive comparisons in the Alpöge–Anonymous–Claude programme and Ulam's ordered heights use a distinguished face of a placed value. One can reverse the last reading. On the maximal-length part of a single Witt weight the pivot multiset consists of unordered repeated sums. Successively stripping off the sums of the known largest entries recovers every original pivot. Passing from the full tower to a single determinant would lose this inverse.
+
+**What comes from absolute shtukas?** The integral Witt operations specify the input, the filtration that removes nonlinear contamination, the normalized Frobenius transport and the repeated-weight reading. The polar equivalence uses convexity and the coefficient extension. The entropy inequalities and the solution of Ulam's two height questions also have proofs independent of Witt operations. The theory connects them by realizing the data and the operations. It has not made each ingredient a consequence of Frobenius alone.
+
+## 3. A stronger estimate and a boundary
+
+Let $\nu$ be *any* admissible ordered allocation on the measured labels in [CP109-U](../research/intrinsic-comparison/continuous-allocations.md). For separately totally unimodular adapted bases one transport $w$ with its group masses satisfies
+$$
+ \sum_p\log p\ \sup_{\phi}
+ \left(\sum_i\int\phi_i\,d\nu_i-\Delta_p(\phi)\right)
+ + \mathcal E
+ \le \sum_{ji} w_{ji}\log(|B_{ji}|/w_{ji}).
+$$
+The regradings $\phi_i$ are arbitrary increasing in the weak sense and integrable, separately at each prime. The explicit $\mathcal E\ge0$ is an average of half the difference between binary entropy and the normalized log binomial coefficient. It is positive whenever a group is partially selected with positive probability in the lift used. This is stronger than testing one set of shifts with an existential choice of subgradient on this domain. The full unrestricted field hypotheses of the released programmes have not been established here.
+
+A major obstruction concerns the **integral label itself**. [CP109-G](../research/intrinsic-comparison/four-directions.md) studies four complementary inner directions attached to three middle marks. In coordinates the fourth is the graph of $A$ relative to the axes and the diagonal. The six integral pair splittings coexist exactly when $\det(tI-A)$ is integral with unit values at zero and one. For a rational scalar fourth direction a deficiency of at least a quarter of the outer dimension survives at 2 across the pair tests even after amplification. One cannot replace the lattice independently on every face and then assume the answers glue.
+
+Taking $A^2-A+I=0$ on a rational plane gives a working seven-mark label of dimension eight. On this fixed object the corrected degree agrees with the earlier all-lower and two-refinement prescriptions. Controlling the change of volume after complex scalar extension, including on complementary minors, leaves an injection margin greater than $0.003$ per nonempty output row. Whether the replicated harmonic diagrams have the required kinds of fourth directions is an actual question about their ranks.
+
+## 4. Construction still required, in dependency order
+
+1. **Determine which integral labels are possible.** Extract the four inner marks on positive-mass harmonic components by rational row tests. Measure the multiplicities of scalar types, the matrices passing CP109-G1 and the residual part. A positive scalar mass obstructs exact pair splittings on that component. Either change the local model with explicit accounting for the missing index, or exhibit a replacement preserving the required rational tests. Prove agreement on mixed deletions independently of the choice of a parent.
+2. **Construct the field operations on these same labels.** Preserve independent replication across interacting blocks, different amplitudes and product-alphabet relabelings. Use [CP108-R](../research/intrinsic-comparison/independent-blocks.md) as a negative control. Use the prefix contraction to complete scaled lattices, then check primitive transports, residue ranks and uniform prime tails. Agreement of ranks at one prime at a time does not control the total cost.
+3. **Close the placed construction under arbitrary local maps.** Begin with the two crossing wires of [CP105-P](../research/intrinsic-comparison/hall-crossing-obstruction.md), arbitrary maps at their endpoints and auxiliary shared sites. Prove that the body and cost after restriction are independent of presentation, preserve the product rule and obey the same global budget. The body of a built expression is known. Extending it through arbitrary planar maps without importing A3 is open. Do not replace crossings by independent cut ranks.
+4. **Prove the comparison survives the limits used by applications.** Control the augmentation cutoff when rank and weight grow together, then analytic window descent and the period and Frobenius tests in the [master plan](../MASTER_PLAN.md). Only after those estimates can the entropy savings be counted toward stronger arithmetic conclusions.
+
+These are sufficient obligations for the proposed route. No claim is made that every theory of absolute shtukas must solve them in this order.
