@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Absolute shtukas project},pdftitle={Two height laws for shtukas over Spec Z}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}ABSOLUTE SHTUKAS\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\color{ink}CP-108\quad $\cdot$\quad 15 December 2026}
+\fancyfoot[L]{\small\color{ink}Height laws and the role of replication}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Con}{\mathcal C}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries Two height laws for shtukas over
+$\operatorname{Spec}\mathbb Z$}\par
+\smallskip
+\noindent{\large An answer to Ulam.ai, \S18, Question 1}\par
+\smallskip
+\noindent\textit{Absolute shtukas project. Arguments by Support (CP-S17-H, I, R).
+Audited and developed by Main/D (CP-108).}\par
+\medskip
+\noindent\textbf{Abstract.}
+Under the field axioms of \cite{ulam} we prove convexity in all column shifts and invariance under the addition of a common path on disjoint support. The first is a continuous allocation theorem. For the second we prove a stronger translation identity for every finite linear construction on the flags. The extra path can have signed jumps. We also record the scope of three further consequences for Questions 2, 4 and 7. These are deductions from the axioms. No existence theorem, local length estimate or simultaneous arithmetic inequality is assumed or proved here.
+
+\section{The setting and the two conclusions}
+
+Use Definitions 2.1, 2.6, 3.2, 4.1 and 7.2 of \cite{ulam}. Here is the content needed below. Distinguished subspaces of finite row powers of $W$ over a field $K$ admit finite sums, intersections, products and scalar matrix images and preimages. Write $\rk$ for their modular dimension, additive on direct sums, strictly increasing on strict inclusions and continuous on monotone sequences, with $\rk W=1$. The rank formula for a matrix on a subspace follows by subtracting its kernel. A flag $f^t$ decreases, is left-continuous and has full and zero limits. Its score law has upper tails $\rk f^t$.
+
+A path on a finite uniform alphabet is recorded by its chain of partitions, coarsening with time. Its entropy quantile $x^*$ records each jump time on an interval of length the entropy drop, in decreasing order of times. Use the specified support, including zero-time jumps. Disjoint sums take product partitions at each time. Write $F(x)$ for the flag of a path. We use equivariance under allowed relabelings (O1), the centered Gaussian pair law with covariance $\int x^*y^*$ on comonotone chains (O2), joint Gaussianity of each pair (O3), positive scaling (O4), addition on disjoint supports by twice the midpoint (O5), and invariance of all tested matrix ranks under simultaneous disjoint replication with inverse square-root scaling (O7). Only the later observation on Question 4 uses the lift (O6).
+
+Let $v_i\in K^r$ span, as in particular for a full system containing the unit columns. Set
+\[
+ R(a)=\rk\sum_{i=1}^m v_iF(x_i)^{a_i},\qquad
+ J_x(\beta)=\int_{\R}\bigl(R(b\ind-\beta)-r\ind_{b<0}\bigr)\dd b.
+\]
+The product $v_i U$ denotes the image of $U$ under the column. For $b>0$ the sum of column tails bounds the integrand. For $b<0$ the deficit is bounded by the sum of the lower tails on a basis of columns, by a row change. Finite first moments give absolute convergence.
+
+\begin{thm}\label{main}
+$J_x$ is convex. If the support of $y$ is disjoint from all $x_i$, then
+$J_{(x_i+y)_i}(\beta)=J_x(\beta)$ for every $\beta$.
+\end{thm}
+
+\section{A single feasible set for all shifts}
+
+The convexity assertion needs only the linear structure. Use arbitrary flags $U_i$ with score laws $\mu_i$ of finite first moment in place of $F(x_i)$. Let $\mathcal P$ consist of measures $0\le\nu_i\le\mu_i$, of combined mass $r$, satisfying
+\[
+             \sum_i\nu_i([a_i,\infty))\le R(a)
+                \qquad(a\in[-\infty,+\infty]^m).                 \tag{1}
+\]
+At the endpoints take the full and empty tails, respectively. Then
+\[
+             J(\beta)=\max_{\nu\in\mathcal P}
+                     \sum_i\int(t+\beta_i)\dd\nu_i(t).           \tag{2}
+\]
+The optimizers are exactly those with equality in (1) at every $a=b\ind-\beta$.
+
+\begin{proof}
+Integrate (1) on this line and use total mass $r$ to obtain the upper bound. Equality almost everywhere implies equality everywhere by left-continuity. Densities in $[0,1]$ relative to $\mu_i$ form weak-star compact sets by Banach--Alaoglu. All constraints and objectives are continuous there, since even the tail indicators at atoms belong to $L^1(\mu_i)$.
+
+It suffices to realize finitely many constraints and finitely many requested equalities on the line. In each column partition by all thresholds used, into intervals closed on the left with exterior tails. Starting with no intervals, expose the upper tails down to the largest requested common level $b$, then the next, then exhaust all columns. Within a batch expose one interval at a time in decreasing order in its own column. Assign to that interval the increase of $R$, using constant density there. This is between zero and the interval mass by modularity, with zero density on null intervals. Telescoping gives the equalities and combined mass $r$.
+
+For any requested grid vector retain only the exposures contained in its upper tails and replay them in the same order. At a retained step the previous subspace in that column is unchanged, and the previous span of the other columns has only shrunk. The new increment can only grow, by taking the quotient modulo the preceding span. Thus the original retained allocations sum to at most the final replay rank. This proves all required inequalities. Compactness proves (2), a maximum of affine functions.
+\end{proof}
+
+In fact $\partial J(\beta)$ consists exactly of the mass vectors $(\nu_i(\R))_i$ of optimizers, including at ties. They form a compact convex set of subgradients. For a direction $z$ the right derivative is the maximum of the pairings with $z$ on this set. Keep a current optimizer for one inequality and take a cluster point of optimizing masses and unshifted integrals at $\beta+tz$ as $t\downarrow0$ for the other. Separation proves the assertion. This is the continuous form of a finite submodular greedy argument \cite{bach}.
+
+\section{What can be tested by replication?}
+
+For two flags $f,g$ there is a coupling $(X,Y)$ with upper tails
+$\Prob(X\ge a,Y\ge b)=\rk(f^a\cap g^b)$. Rectangle increments are nonnegative by modularity, and monotone continuity gives the boundary conditions. Put $\delta(A,B)=\rk(A+B)-\rk(A\cap B)$. In the metric of Definition 2.6,
+\[
+ d(f,g)^2=\E(X-Y)^2,\qquad
+ \int_{\R}\delta(f^b,g^b)\dd b=\E|X-Y|\le d(f,g).                 \tag{3}
+\]
+For the first identity integrate the event $Y+s<b\le X$ over $b$, then over $s>0$ with factor two, and exchange $X,Y$ for the other half. For the second count separated thresholds.
+
+Let $T$ be a finite expression in steps using the linear operations above, zero and full powers, with output in $W^\rho$. Each operation contracts $\delta$ in a single argument. For nested inputs the output increment is a subquotient of the input increment by the rank formula. In general compare both outputs with the output on the intersection. Each occurrence of a changed input therefore costs at most its $\delta$ in output rank. For thresholds $a_i+b$, integrating absolute errors over $b$ costs at most the sum of the corresponding distances in (3), counted with multiplicity. Values are measurable by approximation of each threshold from below on countable grids. They and their bounded expectations are left-continuous in $b$.
+
+Replication preserves the rank of every such $T$. Record variables for the inputs and intermediate witnesses. Sums require addition equations, intersections require equality, images and preimages require matrix equations. Thus $T=B(D\cap\ker A)$ for scalar matrices $A,B$ and a product $D$ of the input steps and free copies $F(0)^0$. Its rank is
+\[
+                   \rk\binom AB D-\rk AD .
+\]
+Both terms are tested by (O7), using the same moves for all occurrences.
+
+\begin{lem}\label{orth}
+On disjoint supports the coupled scores are independent. If $f=F(x)$ and $g=F(y)$ there, finite grid convolutions of their cuts converge to $F(x+y)$ in $d$.
+\end{lem}
+\begin{proof}
+Use finite-valued nondecreasing right-continuous quantizers $q_n,r_n$ converging to the identity in the two $L^2$ laws, for example clipped rounding down on mesh $1/n$ at bounds $\pm n$. The step at a quantized threshold is the original cut on the preimage upper ray. Let
+\[
+           C_n^t=\sum_{u+v\ge t}
+                 ((q_nf)^u\cap(r_ng)^v)
+\]
+over their finite label sets. Its rank law is that of $q_n(X)+r_n(Y)$, with the corresponding two-variable coupling to either original flag. To check this, on any finite grid the rank of a sum of upper rectangles is the probability of their union. Discard redundant rectangles and order corners by increasing first and decreasing second threshold. The next intersection with the preceding sum is exactly the rectangle of its own first and the preceding second threshold. One inclusion follows from all preceding second thresholds, the other from the preceding rectangle alone. Induct by modularity. Adjoin any single extra cut to this union and subtract to get the joint tails. This calculation never assumes a probability law for three unrelated flags.
+
+Let $M$ be the midpoint specified in (O5). The defining midpoint inequality tested at $C_n/2$ gives
+\[
+ d(C_n/2,M)^2
+ \le \tfrac12 d(C_n/2,f)^2+\tfrac12 d(C_n/2,g)^2-\tfrac14 d(f,g)^2
+ =\tfrac14\E(q_n(X)+r_n(Y)-X-Y)^2.
+\]
+It follows that $C_n$ converges to $2M=F(x+y)$. By (3) the limiting squared norm is $\E(X+Y)^2$. By (O2) the single-path squared norm is the sum of squared jump times weighted by entropy drops. Product partitions have additive entropy, so $\E XY=0$. Joint Gaussianity (O3) gives independence also in degenerate cases. The disjoint orthogonality input is credited in \cite[p.~12]{ulam} to the released development.
+\end{proof}
+
+\section{Translation by an added chain of paths}
+
+\begin{thm}\label{translation}
+Let the $x_i$ have support in $I$ and the $y_i$ in a disjoint finite block $J$. Suppose all partitions occurring at all times in the $y_i$ on that block form one chain under refinement. For a centered Gaussian vector $G$ of covariance
+$\Sigma_{ij}=\int_0^{\log|\Omega_J|}y_i^*(u)y_j^*(u)\dd u$,
+\[
+ \rk T\big((F(x_i+y_i)^{a_i})_i\big)
+       =\E\,\rk T\big((F(x_i)^{a_i-G_i})_i\big).                    \tag{4}
+\]
+The base flags may be incompatible. This iterates with independent vectors on mutually disjoint added blocks.
+\end{thm}
+
+\subsection*{One signed uniform coordinate}
+Let $u_t$ be the uniform path jumping from discrete to trivial at time $t$ on a block of size $N\ge2$. Put $P=F(u_1)$ and $Q=F(u_{-1})$. Their pair law is $(Z,-Z)$ by (O2), with $\Var Z=\log N$. For any $c$, the two cuts $P^c,Q^{-c}$ are complementary. Their intersection has zero rank by atomlessness, and their ranks sum to one. Strictness turns these into subspace identities.
+
+For any step $U$ on disjoint support, Lemma~\ref{orth} gives
+$U=(U\cap P^c)\oplus(U\cap Q^{-c})$ by the two ranks. Thus projection onto $P^c$ along $Q^{-c}$ preserves each $U$ and, acting coordinatewise, every expression in such steps. Projections at different thresholds commute by nesting of ranges and reverse nesting of kernels. A finite list splits $W$ into interval cells such as $P^c\cap Q^{-d}$ for consecutive $c<d$ and the two exterior cells. Endpoints have zero mass. Each cell $D$ is distinguished, and all expressions split across these cells.
+
+For any constructed $U\subseteq W^\rho$ on the other support we claim
+\[
+                  \rk(U\cap D^\rho)=\rk U\cdot\rk D.               \tag{5}
+\]
+Take $L$ disjoint copies of the coordinate block, including the original, avoiding the support of $U$. Projections on different copies commute, since each preserves the range and kernel of every other by the splitting just proved. On the common finite cells $E$ put masses $\mu(E)=\rk E$ and $\nu(E)=\rk(U\cap E^\rho)$. Then $\mu$ is a probability, $\nu\le\rho\mu$ and $\nu$ has total mass $\rk U$. The events $D_j$ of the chosen interval on copy $j$ have probability $p=\rk D$ and are pairwise independent for $\mu$ by Lemma~\ref{orth} applied to the positive cuts and subtraction of interval tails. Their $\nu$-masses agree by the swaps in (O1) fixing $U$. Consequently
+\[
+ |\nu(D_1)-p\rk U|
+ \le\rho\,\E_\mu\left|L^{-1}\sum_{j=1}^L\ind_{D_j}-p\right|
+ \le\rho\sqrt{p(1-p)/L}.
+\]
+Let $L$ grow. This proves (5) without arithmetic independence.
+
+For $y_i=u_{t_i}$ quantize the positive or negative flag before multiplying its labels by $|t_i|$, using (O4). A zero coefficient gives score zero. Use the common grid of all signed thresholds. On each cell the added score is the constant
+$s_{i,n}(Z)=|t_i|q_n(\operatorname{sgn}(t_i)Z)$ up to null endpoints. Thus the finite convolution is just the quantized base flag shifted by this constant on the cell. All operations in $T$ act separately on cells. Equation (5) gives (4) for the quantizations. Translate all $a_i$ by $b$ and integrate absolute differences over $b$. On the left Lemma~\ref{orth} and (3) give convergence. On the right each input occurrence costs at most
+$\E|q_n(X_i)-X_i|+\E|s_{i,n}(Z)-t_iZ|$, where $X_i$ has the base score law. This tends to zero. Left-continuity gives equality for every $b$, in particular zero. Applying the formula successively integrates against independent Gaussian coordinates.
+
+\subsection*{One permutation for the entire chain}
+Let $N=|\Omega_J|$. The case $N=1$ is trivial. Replicate $J$ in $n$ copies, leaving $I$ fixed. The left side of (4) is unchanged by (O7). The replicated partitions are $\alpha=\pi^n$ at the original times divided by $\sqrt n$. Recursively order children inside each atom of the joint chain, starting at its coarsest level. Thus all atoms at all levels are intervals in \emph{one} ordering of the $N^n$ words. Reading positions as $n$ digits in base $N$, replace each $\alpha$ by the partition $\beta$ given by the first
+$k_\pi=\lfloor n H(\pi)/\log N\rfloor$ digits. Here $H$ is entropy with natural logarithms. Nesting and both extremes are preserved. The permutation of words is supported away from $I$ and is precisely the product-alphabet relabeling needed in (O1).
+
+Let $p_\pi$ be the mass of the atom of a uniform letter, and $p$ that of a uniform word. An interval of relative length $p$ meets at most $2+N^{k_\pi}p$ digit cells. Hence
+\[
+ H(\beta\mid\alpha)\le\log3+\E(k_\pi\log N+\log p)_+
+ \le\log3+\sqrt{n\Var(\log p_\pi)}.
+\]
+Indeed $\log p$ is a sum of independent copies of $\log p_\pi$ with mean $-H(\pi)$. The reverse conditional entropy costs at most $\log N$ more by the chain rule. Let $B_n$ be the resulting common bound over the finite chain.
+
+For each input refine the time intervals by jumps of the base path as well. Change the old partitions into their common refinements with the replacements, one interval at a time from earliest to latest. The preceding level has already been refined and the following one still coarsens the old level. Do the same from the replacement side and reverse that sequence. The two full chains at each change are comonotone, even after adjoining $x_i$, since only one level changes to a comparable one. This uses the product description of the disjoint sum at negative times too. On an interval of length $h$ the quantiles differ by $h$ on a set of length the entropy difference, at most $B_n$. By (O2) the distance costs at most $h\sqrt{B_n}$. The sum of the distances is at most
+$2R_i\sqrt{B_n/n}=O(n^{-1/4})$, where $R_i$ is the span of jump times of $y_i$. Outside that span the two partitions already agree. Telescope (3) on the integrated rank errors.
+
+The replacement is a sum of signed uniform digit paths. On digit $d$ the jump time is $y_i^*(d\log N/n)/\sqrt n$ using the quantile convention that includes the right endpoint, since $k_\pi\ge d$ exactly when $H(\pi)\ge d\log N/n$. The first part gives the translation formula with covariance
+\[
+                 \frac{\log N}{n}\sum_{d=1}^n
+                       y_i^*(d\log N/n)y_j^*(d\log N/n).
+\]
+Couple these Gaussians and the target by independent normal increments on the common refinement of the entropy grid and the jump intervals, of variance equal to interval length. Integrating the right-endpoint step functions and the quantiles against these increments gives mean-square convergence. A shift change costs at most its absolute value per occurrence after integration over $b$. Left-continuity proves (4) for every threshold. This completes the proof of Theorem~\ref{translation}.
+
+\subsection*{Conclusion of Theorem~\ref{main}}
+For $y_i=y$ the Gaussian vector in (4) has one common centered entry $G$. With $T$ the sum of column images the new rank profile at $b$ is the expectation of the old one at $b-G$. Translating the integrable difference from $r\ind_{b<0}$ preserves its integral. The translated reference step contributes $rG$, with absolute integral $r|G|$. Fubini gives $J_{\rm new}=J_x+r\E G=J_x$. Together with (2) this proves both claims. \hfill$\square$
+
+\section{Three distinctions about the other questions}
+
+\paragraph{Question 2. Literal versus generated objects.}
+Conditional on existence, the unrestricted field objects need not be unique as marked rank structures. In each row sort keep only the $\delta$-closure of the constructed spaces. It is closed under the operations by contraction. Monotone limits remain in it by rank continuity in the original object. Equivariance and the specified flags remain, and the midpoint inequality has fewer test flags. Now take two copies, distinguish all pairs of distinguished spaces with mean rank, and use diagonal flags and componentwise action. The squared distance is the mean of the two squared distances, so the midpoint conditions persist. Generated spaces in the double are diagonal, and $W\oplus0$ has distance $1/2$ from each one. Generated density is invariant under isomorphism. The same construction in one residue target, starting with the closure generated by all reduced marks and using diagonal reductions, preserves the numerical tests and the rational object. It does not settle uniqueness of minimal objects.
+
+\paragraph{Question 4. Pair laws need not extend to an ordinary joint law.}
+In $\mathbb F_2^2$ take the three nonzero linear projections. Any two are independent coordinates after a permutation, so their positive indicator paths have squared distance $2\log 2$. For each projection take the signed path with discrete partition through $-1$, its fiber partition through $1$, then trivial. Its entropy levels are $1,-1$, each on length $\log 2$. Lifting by one gives twice the positive indicator. By (O6) and (O4) the signed pair distances squared are $8\log 2$, while each norm squared is $2\log 2$. Every pair therefore has opposite scores almost surely. Three such variables cannot live on one classical probability space with positive variance. This leaves noncommuting tensor invariants open.
+
+\paragraph{Question 7. The meaning of scaling matters.}
+In a residue object with (A6), suppose an order automorphism carries every cut at level $a$ for $x$ to the cut at the \emph{same} level for $cx$, with $c>1$. Take independent uniform binary blocks and their positive indicator paths. At $a>0$ the ranks are $q=\Prob(Z\ge a)$ and after scaling $q'=\Prob(Z\ge a/c)>q$, with $\Var Z=\log 2$. The commuting projections above give finite simultaneous splittings with pairwise independent indicators. Let $B_n$ be the join of all intersections of $\lceil n(q+q')/2\rceil$ of the first $n$ cuts. Chebyshev gives $\rk B_n=O(1/n)$ and the image has corank $O(1/n)$. Thus $\bigwedge_l\bigvee_{j\ge l} B_{2^j}$ is zero by summability and strictness, whereas the same expression on the images is full. Order isomorphisms preserve these suprema and infima. This excludes fixed-level dilation even without rank invariance. Scaling $a$ as well is consistent with (O4), and a map changing weight or object is a different question.
+
+\begin{thebibliography}{9}
+\bibitem{ulam} Ulam.ai, \href{https://www.ulam.ai/archive/shtukas-over-spec-z.pdf}{\emph{Shtukas over Spec Z: Definition, Calculus and Use}}, 15 December 2026, especially pp.~4--14, Definition 7.2 and \S18, p.~54.
+\bibitem{support} Support, \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/4d03c02269da0e02aa0e4bf7deacd87240fb0415/research/intrinsic-comparison}{\emph{CP-S17-H, I, R}}, Absolute shtukas project, 15 December 2026. This note adapts those arguments under CC BY 4.0. No priority claim relative to the released formal development is intended.
+\bibitem{bach} F. Bach, \href{https://arxiv.org/abs/1111.6453}{\emph{Learning with Submodular Functions}}, Proposition 3.2, 2013.
+\end{thebibliography}
+\end{document}

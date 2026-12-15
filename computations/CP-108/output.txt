@@ -1,0 +1,10 @@
+G2: six face charts and three overlap eigenbases verified
+G3: seven cyclic double determinants verified
+R: exact pencil, tail separation and 37 nonempty excluded jet systems verified
+D: six integral deletions, six cross projections, twelve metric tests and 207 adapted minors verified
+W: weight 1 rank 3 2-length 1
+W: weight 2 rank 9 2-length 5
+W: weight 3 rank 22 2-length 17
+W: weight 4 rank 51 2-length 49
+W: weight 5 rank 108 2-length 124
+W: 24 exact Laplace and collision bounds verified
