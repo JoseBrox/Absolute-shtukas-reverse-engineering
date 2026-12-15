@@ -1,6 +1,6 @@
 # Current research assignments
 
-15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-103](../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md)
+15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-104](../checkpoints/CP-104-artin-periods-and-arbitrary-stars.md)
 
 ## Two roles, one research queue
 
@@ -11,14 +11,14 @@ This supersedes every older launch list. T-009, H-017, C-052, E-050 and A-052 ar
 
 ## Research priorities
 
-Give absolute priority to constructing absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) is the new proposal. [CP-103](../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md) records the proved domain, dependencies and next steps.
+Construct absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) and [CP-104](../checkpoints/CP-104-artin-periods-and-arbitrary-stars.md) supply the working model and current tests.
 
-1. Prove or disprove the general block and product laws of the finite residue cost.
-2. Resolve the first crossing-cut case with the actual planar widths.
-3. Build the completed compatible entropy-filtration system.
-4. Control the limiting arithmetic degree and prime tails.
-5. Extend the Newton estimate and identify actual window and algebraic jet readings.
-6. Prove a complete arithmetic consequence internally. Keep the existing conditional estimates as benchmarks.
+1. **Verify the arbitrary-star proof.** Check the modular lifting argument, tied probabilities, finite-precision lower bound, then the nonzero witness count and simultaneous selection. Test whether the strict entropy saving of the tight case persists for any larger class.
+2. **Solve the remaining square problem.** Prove or disprove the regularized lower bound for two diagonal wires first. The tree certificate fails even with a fixed positive replacement constant. Then treat arbitrary four-site tensors and coherent placement extensions.
+3. **Construct the missing entropy action.** Retain the joint rank and power identities but allow a permutation mixing two bits and their parity. The commuting model fails by a three-vector inequality. Use a genuinely noncommuting realization with controlled change of integral lattices.
+4. **Control degree through that change.** Prove uniform integrability of the actual local index losses or a substitute on the required powered families. Rank convergence and bounded mean height alone fail.
+5. **Recover analytic jets internally.** Construct the small-slab probe and its cost before using the finite label bijection. Then treat short windows, multiple windows and cancellations across different specializations.
+6. **Finish the arithmetic application.** Close project-11 vanishing for the residual divisors in M41697, then test the field estimates. In parallel at the level of definitions, keep both the centered Artin correlation with its numerical threshold and the moving-sheet period comparison as acceptance tests. No additional standing agents.
 
 ## Dependencies and workflow
 

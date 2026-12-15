@@ -417,3 +417,17 @@ No major conjecture is independently established in this initial record. No Lean
 | CP103-C | **Proved here.** [Regularized finite cost](../research/intrinsic-comparison/intrinsic-cut-cost.md) agrees on this class, including a finite certificate, rate and exact single-edge formula. **Open** product equality and lower block rule outside it. |
 | CP103-N | **Proved here.** [Gauss and Newton inequalities](../research/intrinsic-comparison/tight-newton-cuts.md) on tight stars with tight states, entropy remainder and crossing case under noncancellation. |
 | F0.7a/b | **Open.** Full common foundation and applications. CP-103 has finite exact tests, no independent review or kernel verification. |
+
+## CP-104. Fixed stars and two application tests, 15 December 2026
+
+[Checkpoint](../checkpoints/CP-104-artin-periods-and-arbitrary-stars.md). Proved here denotes written proofs presented for review. No independent review, formal verification or newness claim.
+
+| Item | Status |
+| --- | --- |
+| CP104-A | **Known / source audit** for the released proof and different preprint targets. **Conditional** centered Artin criterion under top-field ERH and classical explicit formula. **Proved here** for the abstract $A_5$ obstruction and open-grid determinant. **Open** for independent Artin and period estimates. |
+| CP104-S/H | **Proved here, priority for review.** [Star comparison](../research/intrinsic-comparison/arbitrary-star-laws.md) for all tensors with integral basis optimization, product, lower and upper block laws, finite-cost realization, determinant formula, nonzero count and simultaneous uncorrected adelic estimate. Uses the lifting method of Barez and classical invariant theory. **Open** for a coherent full plane. |
+| CP104-P | **Proved here** for [integrated Smith comparison](../research/intrinsic-comparison/planar-and-completed-tests.md), block equality criterion and finite cost on diagonals. **Refuted** for the tree lower certificate on the square, **open** for the general regularization. |
+| CP104-R/D | **Proved here** for products of fixed finite alphabets with factorwise actions, Gaussian completions, powered ranks, weighted estimates and degree on integrable rational fibers. Uniform tails under uniform integrability. **Obstruction** to the commuting extension with arbitrary renamings. |
+| CP104-N/J | **Proved here** using CP104-S/H for [arbitrary nested states on a star](../research/intrinsic-comparison/newton-jets-and-vanishing.md). **Conditional** identification of the analytic full-period small-slab quotient under OpenAI's window theorem. |
+| CP104-V | **Proved here** for project-11 integer and norm recursions on rational charts satisfying (2) at each specified depth. **Open** without the chart and budget. |
+| F0.7a/b | **Open.** Common comparison for all placements and actions, intrinsic analytic windows, unrestricted arithmetic vanishing and the applications. |

@@ -4,6 +4,8 @@
 
 ## Absolute shtukas first
 
+[CP-104](../../checkpoints/CP-104-artin-periods-and-arbitrary-stars.md) gives the [arbitrary-star comparison](arbitrary-star-laws.md) for review. Also see the [Artin and period audit](artin-and-periods.md), [planar and completed models](planar-and-completed-tests.md), and [Newton, jets and rational-chart vanishing](newton-jets-and-vanishing.md). Check the proof of simultaneous selection in Section 10 of the star note independently of the local theorem.
+
 [CP-103](../../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md) joins F0.7a and F0.7b. Read [Chapter 65](../../manuscript/65-witt-frobenius.md), [residue reconstruction](residue-reconstruction.md), [the tree theorem](tree-adelic-comparison.md), [its intrinsic finite cost](intrinsic-cut-cost.md) and [the Newton estimate](tight-newton-cuts.md). The proposed tower gives exact coefficient laws and the proved domain includes a simultaneous adelic comparison with an entropy remainder. The general foundation is open. The integration criterion below remains in force.
 
 ## Earlier post-release objective (15 December 2026)

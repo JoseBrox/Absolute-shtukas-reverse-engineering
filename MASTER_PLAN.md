@@ -4,16 +4,16 @@
 
 **Coordination.** [Current assignments](mailbox/CURRENT.md) supersede earlier staffing. Main/D owns research and integration under [D-019](mailbox/main-d.md#d-019--absolute-shtukas-first). [Support/S](mailbox/support.md) is reserved for independent checks only on request. All other lines stay paused.
 
-## Operative programme after CP-103
+## Operative programme after CP-104
 
-Read [Chapter 65](manuscript/65-witt-frobenius.md), the [six results and ordered tasks](checkpoints/CP-103-witt-frobenius-and-tree-comparison.md) and the [pinned source audit](checkpoints/CP-096-released-lean-proof-foundations-audit.md). Treat the following as six parts of one proof programme.
+Read [Chapter 65](manuscript/65-witt-frobenius.md), [CP-103](checkpoints/CP-103-witt-frobenius-and-tree-comparison.md), [CP-104](checkpoints/CP-104-artin-periods-and-arbitrary-stars.md) and the [pinned source audit](checkpoints/CP-096-released-lean-proof-foundations-audit.md). The principal proof for review is [arbitrary tensors on a fixed star](research/intrinsic-comparison/arbitrary-star-laws.md). The [Artin and Schanuel tests](research/intrinsic-comparison/artin-and-periods.md) separate two application goals. The large-scale input needed in each is open internally.
 
-1. **General comparison.** [Finite residue cost](research/intrinsic-comparison/intrinsic-cut-cost.md) recovers a genuine simultaneous adelic comparison for [tree expressions](research/intrinsic-comparison/tree-adelic-comparison.md). Determine the product and lower block laws on all tensors, beginning with three sites.
-2. **Geometry.** Construct the first crossing-cut comparison, beginning with a square. Recover planar widths on all subsets and test coherence under changing placements.
-3. **Entropy filtrations.** Construct the completed joint rank and step system on those same objects. Test the actual powered, lifted and overlapping operations in M64137, M35644 and M32461.
-4. **Degree.** [Residue reconstruction](research/intrinsic-comparison/residue-reconstruction.md) ties the matrix defect to the scale derivative and a single column bound. Control depth tails and the admissible limit degree of M33392. Retain the earlier fixed-metric obstructions.
-5. **Formal parameters and jets.** Extend the [tight Newton comparison](research/intrinsic-comparison/tight-newton-cuts.md) to changing non-tight states. Compare actual window jets, algebraic Hasse orders and the original supported Frobenius endpoints with their costs.
-6. **Applications and stronger results.** First close the project-11 arithmetic vanishing test within this theory. Then test the field, spectral and higher marked arguments. Charge the real and finite costs on the same family. A numerical change such as [CP102-D](research/intrinsic-comparison/truncated-abc-count.md) remains conditional until its dependencies have been supplied.
+1. **Verify the arbitrary-star proof.** Check the modular lifting argument, tied probabilities, finite-precision lower bound, then the nonzero witness count and simultaneous selection. Test whether the strict entropy saving of the tight case persists for any larger class.
+2. **Solve the remaining square problem.** Prove or disprove the regularized lower bound for two diagonal wires first. The tree certificate fails even with a fixed positive replacement constant. Then treat arbitrary four-site tensors and coherent placement extensions.
+3. **Construct the missing entropy action.** Retain the joint rank and power identities but allow a permutation mixing two bits and their parity. The commuting model fails by a three-vector inequality. Use a genuinely noncommuting realization with controlled change of integral lattices.
+4. **Control degree through that change.** Prove uniform integrability of the actual local index losses or a substitute on the required powered families. Rank convergence and bounded mean height alone fail.
+5. **Recover analytic jets internally.** Construct the small-slab probe and its cost before using the finite label bijection. Then treat short windows, multiple windows and cancellations across different specializations.
+6. **Finish the arithmetic application.** Close project-11 vanishing for the residual divisors in M41697, then test the field estimates. In parallel at the level of definitions, keep both the centered Artin correlation with its numerical threshold and the moving-sheet period comparison as acceptance tests. No additional standing agents.
 
 The historical rankings below give the record of earlier decisions. The present programme governs the work. Passing a finite test or transferring an external theorem does not prove that the entire theory is a foundation. Keep separate accounts of internal proof, proved realization, conditional use and intellectual provenance.
 
