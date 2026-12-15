@@ -2,6 +2,8 @@
 
 [Checkpoint](../../checkpoints/CP-105-star-saving-and-crossing-obstruction.md) · [Earlier scalar completion](planar-and-completed-tests.md) · [Integral parity model and determinant estimates](parity-powers-and-entropy.md)
 
+**Subsequent obstruction.** [CP112-X](alphabet-obstruction.md) proves that the original unbalanced correlations below prevent extension to all permutations of two blocks and gives revised vectors for further tests. The within-block construction and the balanced arithmetic used in [CP112-G](gaussian-packets.md) remain valid.
+
 This note solves the three-partition obstruction with a noncommuting construction for **all fifteen partitions** of the uniform four-point set and all their chains, allowing the entire permutation group of that set. It extends [T08](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/13f0107c7867357e07616d4e23a65e3d368a3204/checkpoints/CP-T08-noncommuting-entropy-filtration-and-joint-defect.md), which already solved the balanced three-line diagram. The new tests are unbalanced partitions, common rank completion, control by the number of blocks using all three lines in a diagram, and an exact failure of unrestricted power invariance at finite coefficient size. **Sections 6–7 repair the power law on all lists using whole blocks** by a new limit and prove a degree obstruction for that limit. The unrestricted source system remains open. Use the same [pinned project-zeros definitions](https://github.com/Deicyde/alpoge-dec14/tree/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P), M64137, M17294, M35644, M73749, M32461 and M33392.
 
 ## 1. The coefficient and the readings

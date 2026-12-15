@@ -143,3 +143,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-110](CP-110-planar-and-replication.md) derives the planar law using finite external inputs, adds entropy estimates, identifies a replicated scalar obstruction after sign coarsening and extends arithmetic by active-column quotients.
 
 - [CP-111](CP-111-column-degree.md) reduces a replicated degree with exact cuts to a column estimate, reads it on two-site arrays and proves an unrestricted width case for lexicographic sign thresholds.
+
+- [CP-112](CP-112-gaussian-and-alphabet.md) proves a sixteen-letter obstruction, an all-prime Gaussian packet comparison, fixed-modulus stability on displaced arms and exact arithmetic of periodic integer relations.
