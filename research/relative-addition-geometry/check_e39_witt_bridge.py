@@ -220,6 +220,5 @@ def verify():
                 count['ramified_obstruction']+=1
     return {'checks':dict(count),'total':sum(count.values()),'fixed_complement':fixed,'sympy':sp.__version__}
 
-
 if __name__=='__main__':
     print(json.dumps(verify(),sort_keys=True,indent=2))
