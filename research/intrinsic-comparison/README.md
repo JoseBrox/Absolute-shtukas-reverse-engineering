@@ -4,7 +4,7 @@
 
 ## Post-release objective (15 December 2026)
 
-[CP-096](../../checkpoints/CP-096-released-lean-proof-foundations-audit.md) identifies the actual released rank/filtration, arithmetic degree and Witt/Frobenius comparison architecture. The maintainer has adopted its comparison with our native tensor theory as the leading research goal. Establish a coherent common model of generated subobject diagrams, normalized rank/entropy, independent products, local matrix defects and global degree, with honest integral and true metric costs. A faithful marked-derived refinement or stronger result is a goal, not an established identification. The former weight-four promotion test below is historical for the old independent approach, not the governing gate for the new bridge. [T-008](../../mailbox/tensor-geometry.md), [CURRENT](../../mailbox/CURRENT.md).
+[CP-096](../../checkpoints/CP-096-released-lean-proof-foundations-audit.md) identifies the actual released rank/filtration, arithmetic degree and Witt/Frobenius comparison architecture. The maintainer has adopted its comparison with our native tensor theory as the leading research goal. Establish a coherent common model of generated subobject diagrams, normalized rank/entropy, independent products, local matrix defects and global degree, with honest integral and true metric costs. A faithful marked-derived refinement or stronger result is a goal, not an established identification. The former weight-four promotion test below is historical for the old independent approach, not the governing gate for the new bridge. [T-009](../../mailbox/tensor-geometry.md), [CURRENT](../../mailbox/CURRENT.md).
 
 ## Historical purpose and provenance
 
@@ -94,3 +94,7 @@ E34 realizes CP091-M8's relative higher conormal by an actual syntomic loop/Bock
 ## CP-097 — first finite realization of the joint rank/defect interface
 
 [CP097-L](finite-rank-defect-bridge.md) realizes several released subobject laws on actual ordinary lattices, with explicit normalized degree and a joint all-prime successive-column entropy-cost theorem on integrally split elementary inputs, arbitrary nonaligned columns. It quantifies rational splitting repair and gives a primitive-line obstruction to unrestricted naive reduction. Full released entropy-filtration realization and marked-derived extension open. [Source audit and tasks](../../checkpoints/CP-097-finite-rank-defect-bridge-and-released-degree.md).
+
+## CP-098 — noncommuting domains
+
+[Review and next tests](../../checkpoints/CP-098-post-release-audit-and-next-tests.md). T08 realizes two independent parity blocks. S16 provides a nonsplit determinant formula with an explicit degree correction. CP098-M limits the uncharged tensor degree identity to true tensor metrics. CP098-H and CP098-W improve the field estimate and integral Witt comparison.

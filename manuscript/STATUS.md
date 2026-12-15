@@ -347,3 +347,9 @@ No major conjecture is independently established in this initial record. No Lean
 - **CP097-L1–5:** proved here for specified ordinary rational finite-lattice systems. Classical explicit degree, exact simultaneous column entropy-cost inequality for integrally split elementary inputs, paid rational splitting correction. Independent review pending. Finite tests exact; no Lean verification.
 - **Released foundations:** external verified formal targets per Sutherland; CP096/097 selective source audit, not independently rechecked whole proof. Source rank-Frobenius law identified, precise announced absolute-shtuka definition not identified. No full common theory or major new result.
 - Old claim statuses preserved. Post-release assignments are governing priorities, not retroactive promotion of P0 or any old gate. [Checkpoint](../checkpoints/CP-097-finite-rank-defect-bridge-and-released-degree.md).
+
+### CP-098 — first post-release audit
+
+- **T08/S16.** Scoped review of the parity and nonsplit lattice proofs. CP098-M disproves an uncharged singleton metric product extension. External tensor products remain valid. CP098-H improves the field estimate by averaging local optimal costs. Source simulation and limit proof only partially reviewed.
+- **C51/E39.** AP228–229 and RA237–240 reviewed at finite scope. CP098-W proves an integral homogeneous module splitting with charged real basis changes. The bounded recursion and simultaneous arithmetic rule remain open.
+- **Review status.** [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) gives proofs, restrictions, replay commands and unchanged H/B/F/I pins. A61 arrived during review. CP098-N gives norm compatibility on A309's specified quotients. A307–308 retain their ERH input. Coordinator deductions await independent review. No new kernel certification.

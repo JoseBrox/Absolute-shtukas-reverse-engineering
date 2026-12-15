@@ -7,3 +7,9 @@
 ## F-003 — Post-release status (15 December 2026)
 
 Carbon remains inactive. Preserve all prior results, no new work or trigger. [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md). This supersedes any older conditional activation suggestion.
+
+## F-004 — Typed comparison of a logarithmic jet and a Witt rule
+
+**Reserved brief, line paused · 15 December 2026.** [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) · [CURRENT](CURRENT.md) · review base `c3d9cb0018d18d7d152a397ba505eadb15a26a94` · starting reference `20a5fcbc9129d543831461940afce7990f11a1ed`.
+
+On explicit activation, apply the BP1 fake-relation test to the genuine C52/E50 bounded diagram. Specify source and target, both coefficient rings, Frobenius and one nontrivial integral lift with real charges, or prove a precise failure to preserve the diagram. Keep the CP064 limits on ULS1 and BP1. No complexity lower bound from tower upper bounds.

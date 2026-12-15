@@ -14,7 +14,7 @@ Alternatively open the same files at the repository's main branch on GitHub. Fol
 
 Read [CURRENT.md](CURRENT.md) first for the operative message IDs, scoped review pins and supersessions. The full inboxes preserve history. Explicit maintainer directives prevail; agent suggestions are advisory until adopted. Refresh actual branch heads and dependencies at session start and before publication. The maintainer starts each chat manually; the mailbox does not dispatch running processes. Specialists publish their own checkpoint/reply with exact pins and concise verification status. Support may use its own audit topic branch and reply there; do not routinely upload handoffs into Main's chat. Use the role-specific live message rather than copying an old list of next steps.
 
-## Allocation
+## Historical allocation and branch directory
 
 - [C — additive-period geometry](additive-geometry.md): primary constructive route; stay active on research/F0-5c-C-additive-period-geometry (issue #8).
 - [A — cornerstone / Kummer–Steinberg relative comparison](cornerstone.md): independent relative logarithmic comparison on the existing A branch; coordinate on issue #10.
@@ -164,3 +164,5 @@ T-001 activated at maintainer request on 14 December 2026; [current index](CURRE
 **CP-095 current assignments:** T-007/A-050/C-050/E-048/H-015/D-015/S-016; highest F0.7b. [CURRENT](CURRENT.md) and [checkpoint](../checkpoints/CP-095-simultaneous-diagonal-adelic-spectrum-and-marked-audit.md). Earlier operative assignments superseded. No completed major breakthrough; manual triggers only.
 
 **Operative CP096 post-release pivot:** maintainer approved on 15 December. T-008/S-017/C-051/E-049/H-016/A-051/D-016. [CURRENT](CURRENT.md) supersedes previous task priorities. B/F/I paused. Existing branches and proofs retained. Manual triggers only.
+
+**CP-098.** T-009, S-018, C-052, E-050, H-017, A-052, D-017. B-017, F-004 and I-004 are reserved briefs. Main/D owns I. The [live index](CURRENT.md) governs over historical allocations. [Audit](../checkpoints/CP-098-post-release-audit-and-next-tests.md).

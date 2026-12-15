@@ -6,7 +6,7 @@
 
 **Conditional all-degree Vojta-type estimates (IR77–79):** [the reviewed proof package](research/all-degree-vojta/README.md) develops a single exceptional locus and subpower field-degree loss, with a conditional proof-search effective variant. It uses precisely named intermediate tensor/Witt results from the December manuscripts; their full proofs have not been independently certified here. No unconditional cornerstone, sharp discriminant term or unrestricted polylogarithmic field cost is claimed. [CP-S05](checkpoints/CP-S05-IR77-79-reviewed-transfer.md).
 
-**Latest coordinator checkpoint:** [CP-097](checkpoints/CP-097-finite-rank-defect-bridge-and-released-degree.md) — first exact finite ordinary realization of the released rank/defect/degree comparison on integrally split elementary inputs, joint all-prime column-entropy bound and deeper source audit. The [CP096 strategic pivot](checkpoints/CP-096-released-lean-proof-foundations-audit.md) and [operative assignments](mailbox/CURRENT.md) are active. Earlier reverse-engineering results are preserved below with their original hypotheses and historical status.
+**Latest coordinator checkpoint.** [CP-098](checkpoints/CP-098-post-release-audit-and-next-tests.md) audits the first post-release results, corrects a metric product scope and proves integral freeness of the Witt depth extension. [Plan](MASTER_PLAN.md) · [Current assignments](mailbox/CURRENT.md). Earlier priority labels below are historical.
 
 An independent research programme in arithmetic geometry. We work backwards from strong announced arithmetic inequalities and ask what geometric structures could explain them together. The objective is a theory with independently provable foundations, not a relabelling of its desired consequences.
 
@@ -42,7 +42,7 @@ An independent research programme in arithmetic geometry. We work backwards from
 ## Contents
 
 - [Why this problem?](#why-this-problem)
-- [Main research direction — additive-period geometry (F0.5c-C)](#main-research-direction--additive-period-geometry-f05c-c)
+- [Historical research direction — additive-period geometry (F0.5c-C)](#historical-research-direction--additive-period-geometry-f05c-c)
 - [Relative Addition Geometry (RAG, F0.5c-E)](#relative-addition-geometry-rag-f05c-e)
 - [Intellectual origins and attribution](#intellectual-origins-and-attribution)
 - [Clues from the Lean statements](#clues-from-the-lean-statements)
@@ -54,17 +54,21 @@ An independent research programme in arithmetic geometry. We work backwards from
 - [Part III — Further conditional consequences outside the 41-file announcement](#part-iii--further-conditional-consequences-outside-the-41-file-announcement)
 - [Collaboration and license](#collaboration-and-license)
 
+**Historical architecture before the source release**
+
 ![Research architecture: additive-period geometry is the primary constructive route, coordinated with GRH covolume comparison and supported by cyclotomic and logarithmic geometry. The global arithmetic comparison and separate spectral realization remain open.](assets/architecture.svg)
 
 ## Why this problem?
 
 Over a finite field, a shtuka is, roughly, a vector bundle together with a Frobenius identification away from specified modifications. Such objects encode powerful links between local arithmetic, geometry and global arithmetic. What could play a comparable role over the integers, incorporating all primes and the Archimedean place?
 
-A December 2026 [announcement and statement-only release](references.md#motivation-and-statement-release) reports a candidate notion of absolute shtukas together with major arithmetic results. The release gives Lean formulations, not complete proofs. It is an important source of targets, not evidence that the present construction is the announced one. We assume intended statements only in explicitly conditional investigations. We neither assert that the announcement has been verified nor claim to reconstruct its unpublished definition.
+The [7 December statement archive](references.md#motivation-and-statement-release) supplied the initial targets. A later [source release](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html) and [verification report](https://math.mit.edu/~drew/alpoge-anon-claude/) changed the programme. [CP-096](checkpoints/CP-096-released-lean-proof-foundations-audit.md) records the source audit and its limits. We have yet to identify the precise object the authors call an absolute shtuka.
 
 <a name="exploratory-subproject--additive-period-geometry-f05c-c"></a>
 
-## Main research direction — additive-period geometry (F0.5c-C)
+<a id="main-research-direction--additive-period-geometry-f05c-c"></a>
+
+## Historical research direction — additive-period geometry (F0.5c-C)
 
 **Primary coefficient-level constructive research programme.** The co-primary base-first investigation [F0.7a / CP-071](checkpoints/CP-071-arithmetic-base-and-kodaira-spencer.md) seeks the independently metrized arithmetic cotangent and nonzero marked KS operation that this geometry lacks. It is a priority change, not a claim that the new base exists.  Additive-period geometry (F0.5c-C), coordinated with the independent [GRH covolume workstream (F0.5c-D)](research/grh-comparison/README.md), is now our main route to the missing global arithmetic comparison. This is a research-priority decision, not a promotion of conjectural results to proved theorems. The technical work remains on its [dedicated branch](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/research/F0-5c-C-additive-period-geometry/research/additive-period-geometry), pending independent review and a separate decision on integration.
 

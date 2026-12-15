@@ -1,5 +1,7 @@
 # A short guide
 
+**15 December 2026.** Start with the [post-release plan](MASTER_PLAN.md), [all-line review](checkpoints/CP-098-post-release-audit-and-next-tests.md) and [operative assignments](mailbox/CURRENT.md). The central question is whether one native arithmetic construction realizes the released rank, entropy, degree and Witt rules together. The older priorities and bottlenecks below document the independent approach. Their unresolved steps do not block use of the released proof on its own hypotheses.
+
 **Purpose.** Develop and test a candidate arithmetic geometry inspired by absolute shtukas. This guide is an accessible map of the programme. The [manuscript](manuscript/README.md) contains the precise definitions and proofs; the [status ledger](manuscript/STATUS.md) distinguishes established partial results, assumptions and open problems.
 
 **Conditional all-degree Vojta-type estimates (IR77–79):** [the reviewed proof package](research/all-degree-vojta/README.md) develops a single exceptional locus and subpower field-degree loss, with a conditional proof-search effective variant. It uses precisely named intermediate tensor/Witt results from the December manuscripts; their full proofs have not been independently certified here. No unconditional cornerstone, sharp discriminant term or polylogarithmic field cost is claimed. [CP-S05](checkpoints/CP-S05-IR77-79-reviewed-transfer.md).

@@ -13,3 +13,9 @@
 ## I-003 — Post-release status (15 December 2026)
 
 Separate independent experiment remains paused; Main/D owns reassessment of IR77–79 against released field-degree/effectivity bounds. No separate Codex activation. [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md). This supersedes any older conditional activation suggestion.
+
+## I-004 — One exceptional equation with an additive field error
+
+**Reserved brief, line paused · 15 December 2026.** [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) · [CURRENT](CURRENT.md) · review base `c3d9cb0018d18d7d152a397ba505eadb15a26a94` · starting reference `328e472550620b4750ca10b53ce7845e4556503f`.
+
+Main/D retains execution while the independent experiment is paused. Compare the IR79 input encoding with the released atlas and modulus. Seek an algorithm producing a verified modulus and a single explicit exceptional equation from a concrete projective input with the sharper additive field loss, or isolate the exact missing computability result. Keep IR78's correction and list all intermediate dependencies. A separate branch session requires explicit reactivation.

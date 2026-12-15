@@ -15,3 +15,9 @@ Supplement B-013 only in an explicitly active B session. Support BT-B's nonverti
 ## B-016 — Post-release status (15 December 2026)
 
 Conditional capacitary-leaf track remains inactive as a resource priority; only resume on explicit maintainer direction or an agreed precise new released-theory comparison. [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md). This supersedes any older conditional activation suggestion.
+
+## B-017 — Capacity test on a nonconstant precision profile
+
+**Reserved brief, line paused · 15 December 2026.** [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) · [CURRENT](CURRENT.md) · review base `c3d9cb0018d18d7d152a397ba505eadb15a26a94` · starting reference `3c21ca74de239ac28a04db8a4fe868e2d6fb7e3c`.
+
+On explicit activation, take one nonconstant admissible profile from E and M91256/M21443. Seek a common meromorphic germ on the arithmetic chart whose actual local radii give that profile and a strictly positive net degree. Apply B66/B67 and charge all places. Stop at a proof of incompatibility for the chosen family or a fully costed example. No general scalar search.

@@ -113,3 +113,11 @@ Highest coordinator priority. Decode the arithmetic structure/degree existence a
 Deliver actual mathematical proof/audit, exact dependencies, verification scope, missing lemma, checkpoint and reply. No publication alert for restricted intermediate work. All old results are retained.
 
 **D-016 checkpoint:** [CP-097](../checkpoints/CP-097-finite-rank-defect-bridge-and-released-degree.md), finite ordinary joint rank/defect model and deeper source audit. Continue with actual entropy filtration and noncommuting diagrams, compare source degree and derived/native defects, review released field-dependent results. D-016 remains operative.
+
+## D-017 — Joint determinant bounds, tensor powers and field costs
+
+**Operative, superseding the preceding assignment · 15 December 2026.** [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) · [CURRENT](CURRENT.md) · review base `c3d9cb0018d18d7d152a397ba505eadb15a26a94` · Main/D.
+
+Build on T08, S16-L and CP098. Remove the net-degree hypothesis wherever the elementary budget suffices, prove a joint weighted bound beyond two parity blocks and locate a genuine metric obstruction if powers fail. Audit M95354/M45611/M23771/M11458 and the actual project-06 and project-13 statement wrappers against IR77–79. Extract the strongest justified field error, common exceptional locus and effectivity conditions. Preserve separate provenance and supply exact reproducible checks. Own integration, paused I questions and independent verification of future replies.
+
+Read the live main files and the pinned review. Acknowledge this ID, actual main and starting head, and refresh dependencies before publication. Deliver a scoped proof or counterexample, exact source identifiers and reproducible checks, with the precise remaining lemma in your checkpoint and reply. Use the authorized serial main workflow. No PR approval or merge.
