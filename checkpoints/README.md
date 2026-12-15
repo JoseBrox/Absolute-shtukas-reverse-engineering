@@ -141,3 +141,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-109](CP-109-adelic-bodies.md) relates placed values and ordered heights, strengthens the comparison on integral flags, recovers it from pure Witt weights and tests a fourth direction on seven marks.
 
 - [CP-110](CP-110-planar-and-replication.md) derives the planar law using finite external inputs, adds entropy estimates, identifies a replicated scalar obstruction after sign coarsening and extends arithmetic by active-column quotients.
+
+- [CP-111](CP-111-column-degree.md) reduces a replicated degree with exact cuts to a column estimate, reads it on two-site arrays and proves an unrestricted width case for lexicographic sign thresholds.
