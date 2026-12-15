@@ -20,6 +20,10 @@ The central goal is a single explicit arithmetic model in which ranks, degree, w
 5. Does bounded polynomial vanishing follow directly over the integers and number fields at that depth?
 6. Which bounded products and relations survive an increase in Witt depth?
 
+## Results and next decision
+
+[CP-100](../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) answers the six questions at the stated scopes. Main continues with distinct deep centers in the arithmetic rule and the incidence change forced on three bits. Support is reserved for the [independent review](support.md#s-019--independent-review-on-demand) of those proofs if requested.
+
 ## Dependencies and workflow
 
 Use [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) for specialist pins and [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md) for provenance. Read the actual source and state all external inputs. Refresh heads before publication. No self-approval or merge. Earlier branch assignments are archived below for reference.

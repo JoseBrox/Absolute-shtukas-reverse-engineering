@@ -102,3 +102,7 @@ E34 realizes CP091-M8's relative higher conormal by an actual syntomic loop/Bock
 ## CP-099 — the range of the determinant comparison
 
 [Parity powers and entropy](parity-powers-and-entropy.md) proves a projected determinant inequality without S16-L’s net-degree hypothesis. Its weighted analogue holds through 145 disjoint parity blocks. The elementary Gaussian degree test is sharp through 916 signed or 1833 nonnegative blocks. Beyond the corresponding cutoff, determinant degree fails even with variable metrics and nonpositivity required only on a finite set of generated expressions. Abstract degree, mixed supports and the joint Witt comparison remain open. [Certificates and scope](../../checkpoints/CP-099-parity-powers-and-field-errors.md).
+
+## CP-100 — degree and the arithmetic rule
+
+[Mixed parity and additive degree](mixed-parity-and-capped-degree.md) proves a dimension-independent incidence obstruction on three bits, a weighted comparison with unbounded block count under a column condition and a degree beyond the metric obstruction. [Direct arithmetic rule and bounded vanishing](finite-arithmetic-rule-and-vanishing.md) gives depth-one proofs, mixed-depth common-center estimates, a forced grid size and arbitrary-depth vanishing on parametrized data. The principal missing link is a simultaneous comparison with distinct deep centers. [Checkpoint and tests](../../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md).

@@ -127,3 +127,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-098](CP-098-post-release-audit-and-next-tests.md) reviews the six specialist lines and archived dependencies, corrects the singleton metric claim, proves global integral Witt freeness, sharpens the embeddingwise determinant bound and updates the programme.
 
 - [CP-099](CP-099-parity-powers-and-field-errors.md) proves joint determinant estimates on disjoint parity powers, gives sharp Gaussian elementary cutoffs, and derives additive field and ramification errors from released intermediate theorems.
+
+- [CP-100](CP-100-rank-degree-and-arithmetic-vanishing.md) records six results on mixed supports, weighted estimates, an explicit additive degree, a simultaneous polynomial rank and bounded vanishing, with the reduced research allocation.

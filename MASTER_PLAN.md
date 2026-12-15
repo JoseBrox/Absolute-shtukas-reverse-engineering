@@ -6,14 +6,15 @@
 
 **Coordination.** [Current assignments](mailbox/CURRENT.md) supersede earlier staffing. Main/D owns all research and integration under [D-018](mailbox/main-d.md). [Support/S](mailbox/support.md) is reserved for independent checks on request under S-019. All other lines are paused, with their work retained.
 
-## Operative programme after CP-099
+## Operative programme after CP-100
 
 The priority is F0.7b and its F0.5c arithmetic test. A usable theory should control a common system of subspaces at all relevant primes and real places, then prove a nontrivial polynomial vanishing statement. The [six current questions](mailbox/CURRENT.md#research-priorities) replace the parallel queues.
 
-1. Test the compatibility of the two-bit model on overlapping supports. Seek a restriction that applies at arbitrary rank, including limits.
-2. Move beyond [CP099-D](research/intrinsic-comparison/parity-powers-and-entropy.md) on weighted estimates and degree. Separate what the arithmetic inequalities require from what Euclidean volumes can supply.
-3. Prove the arithmetic rule and vanishing first for all depth-one inputs. Keep exact finite cutoffs and common prime quantifiers. Identify the first additional input at higher Witt depth.
-4. Resume the broad simulation comparison when a definite transfer or obstruction is available. Preserve the [field estimates](research/all-degree-vojta/released-additive-field-errors.md), analytic and higher marked results. No separate searches on these topics during this round.
+[CP-100](checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) records the first six answers. The main open arithmetic question is now precise. A selected deep coordinate has several centers in the grid used to deduce vanishing. Our direct rank argument works with a common center per deep coordinate in each rule. It needs a new estimate across distinct centers.
+
+1. For the [arithmetic comparison](research/intrinsic-comparison/finite-arithmetic-rule-and-vanishing.md), start at centers 0 and 1 on one depth-two label and retain the same multiplier normalization, all joint ranks and one prime. M65210 forces the source grid to grow with its interpolation parameter. Test a method that can scale beyond two centers.
+2. On the [rank and degree side](research/intrinsic-comparison/mixed-parity-and-capped-degree.md), use the quantitative Fano bound to rule out copying the two-bit incidences onto overlapping supports. Compare a model with changed incidences against the actual independent rank and local laws. Keep the explicit additive degree as a test of the required inequalities. A metric change alone fails in the proved range.
+3. Preserve the [field estimates](research/all-degree-vojta/released-additive-field-errors.md), broad simulation question, analytic and higher marked results. No separate searches on these topics during the reduced allocation.
 
 A common theory requires a proof of compatibility on a common domain. Passing these finite tests alone cannot establish equivalence with either external theory.
 
@@ -240,7 +241,7 @@ Maintain the short guide and dependency diagrams; add examples, checked referenc
 
 - Checkpoint CP-022: trace duality strengthens the source slope bound to $(\log N)/2$ for all finite étale arithmetic algebras with the fixed mean-square metric. The exact least total norm of any nonzero comparison to a line T is $-\widehat{\deg}T+\tfrac12\log(Nd_{\min})$. Thus optimizing trace maps does not independently supply smallness. See the [concurrent research integration map](checkpoints/F0-5c-integration-map.md) for branch overlap and review sequence; no PR approval or merge is implied.
 
-- Checkpoint CP-023: explicit finite étale twisted cyclotomic orders on arithmetic opens, computed from the actual completed coefficient Frobenius. Exact index and full faithfulness on noninverted levels are proved; the completed stages realize the relative construction in Wagner `2.7–2.9. General ramified coefficient geometry and a global trace remain open.
+- Checkpoint CP-023: explicit finite étale twisted cyclotomic orders on arithmetic opens, computed from the actual completed coefficient Frobenius. Exact index and full faithfulness on noninverted levels are proved; the completed stages realize the relative construction in Wagner §2.7–2.9. General ramified coefficient geometry and a global trace remain open.
 
 - Checkpoint CP-024: all-place half-height comparison for hyperelliptic curves at Weierstrass points, with exact odd finite radii. For invariant markings the genus-zero branch divisor has no new bad support outside 2. Conditional multi-marked genus-zero GP therefore transfers to this moving locus with leading coefficient $(1+\epsilon)/2$. This is not a deduction from rational abc alone.
 
@@ -397,3 +398,5 @@ Maintain the short guide and dependency diagrams; add examples, checked referenc
 - [CP-097](checkpoints/CP-097-finite-rank-defect-bridge-and-released-degree.md) established the split finite comparison. [CP-098](checkpoints/CP-098-post-release-audit-and-next-tests.md) audits T08, S16, C51 and E39, refreshes the other lines, corrects the degree-product scope and proves global integral Witt freeness. New operative briefs in CURRENT.
 
 - [CP-099](checkpoints/CP-099-parity-powers-and-field-errors.md) proves the projected joint bound, extends the parity comparison and shows a sharp obstruction to a determinant realization of the elementary degree in that model. It extracts additive field costs, descent and explicit exceptional equations from the released intermediate bounds. CP-098 assignments remain operative.
+
+- [CP-100](checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) consolidates the work into Main research and independent review on demand. Six D-018 results include the direct depth-one rule, bounded vanishing, a quantitative obstruction on overlapping supports and an explicit degree beyond the determinant limit.

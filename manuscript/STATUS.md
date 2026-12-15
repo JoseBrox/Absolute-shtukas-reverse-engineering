@@ -364,3 +364,17 @@ No major conjecture is independently established in this initial record. No Lean
 | CP099-D4–5 | **Proved here / obstruction.** Gaussian elementary inequality through 916 signed or 1833 nonnegative blocks. Above these thresholds even changing the Euclidean metric on the same integral samples fails with nonpositive degree on the specified generated subspaces. No assertion against an abstract degree. |
 | CP099-V1–4 | **Conditional on external inputs.** Additive Vojta errors from project-06 M45611/M23771 via M95354 and M11458, projective examples, extension loss bounded by the extra log root discriminant, certified modulus construction for given presentations. Project-02 and project-13 abc consequences separately attributed. No new kernel replay. |
 | Further transfer | **Open.** Weighted comparison beyond 145, full native arithmetic rank theory, improved coefficient at the point field and arbitrary IR79 input conversion. |
+
+### CP-100 — six D-018 results
+
+[Checkpoint](../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) · [Rank and degree proofs](../research/intrinsic-comparison/mixed-parity-and-capped-degree.md) · [Arithmetic proofs](../research/intrinsic-comparison/finite-arithmetic-rule-and-vanishing.md) · [Checker](../computations/CP-100/check.py). Proofs written here, independent review pending. These specialize or test released interfaces and carry no claim of formal verification or priority.
+
+| ID | Status and scope |
+| --- | --- |
+| CP100-F | **Obstruction.** At least 1/88 collinear defect for the symmetric three-bit threshold with the stated independent ranks in characteristic different from two. |
+| CP100-Wt | **Proved here.** Arbitrary powers under a restriction of five unmarked high directions per column. |
+| CP100-D | **Proved here.** Additive degree satisfying the specified inequalities through 2,758 signed or 5,516 nonnegative blocks in the Gaussian model. |
+| CP100-W | **Proved here.** Finite rank satisfies the simultaneous arithmetic inequality and local tests with explicit prime bounds at depth one and for the stated common-center class. The source interpolation premise forces at least M grid values at parameter M. |
+| CP100-N | **Proved here.** Bounded vanishing at depth one for integers and number fields by integral representations, including the full Witt maps in the field case. |
+| CP100-P | **Proved here.** Arbitrary-depth vanishing for the stated controlled parametrizations, uniformly in depth for fixed data. |
+| Next comparison | **Open.** Distinct deep centers, transfer to the general bounded recursion and construction of one native rank system compatible with all the comparisons. |
