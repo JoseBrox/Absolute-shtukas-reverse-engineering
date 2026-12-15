@@ -1,0 +1,142 @@
+{
+  "trapezoids": {
+    "units": "1e-10",
+    "domain_trap": [
+      43358437300,
+      43358437301
+    ],
+    "small_trap": [
+      12512684682,
+      12512684683
+    ],
+    "pole_upper_trap": [
+      1938784105,
+      1938784106
+    ],
+    "certified_continuum_margin": [
+      2993878,
+      2993879
+    ]
+  },
+  "rectangles": {
+    "mesh_denominator": 40000,
+    "continuum_lower_1e10": 3170109,
+    "finite_lower_1e10": 3093815
+  },
+  "graph": {
+    "graph_weights": 16,
+    "seed_prime": 53,
+    "nonzero_A_over_B": 1
+  },
+  "lattice_cases": 1280,
+  "smith_profiles": [
+    {
+      "p": 7,
+      "D": 14,
+      "one_center_index_exponent": 203,
+      "six_center_index_exponent": 36,
+      "smith": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "p": 11,
+      "D": 19,
+      "one_center_index_exponent": 325,
+      "six_center_index_exponent": 56,
+      "smith": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "p": 13,
+      "D": 20,
+      "one_center_index_exponent": 342,
+      "six_center_index_exponent": 56,
+      "smith": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "row_counts": 86862,
+  "moment_boxes": 297
+}

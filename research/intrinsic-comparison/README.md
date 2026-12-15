@@ -110,3 +110,7 @@ E34 realizes CP091-M8's relative higher conormal by an actual syntomic loop/Bock
 ## CP-101 — distinct centers and overlapping supports
 
 [Witt interpolation](witt-grid-multiplicity.md) gives a direct moment estimate and dimension-free grid side, with a second explicit bound using M85002. [Arithmetic ranks](arithmetic-ranks-on-witt-grids.md) prove a grid criterion and use the exact depth-two relation cutoff. [Seven Gaussian flags](seven-gaussian-flags.md) combine independent triple laws and degree in a restricted family, with a nonzero addition error. [Dependencies and next questions](../../checkpoints/CP-101-witt-grids-and-seven-flags.md).
+
+## CP-102 — multiplicity, arithmetic and the role of the cyclotomic model
+
+[Checkpoint](../../checkpoints/CP-102-moments-relations-and-comparison.md) · [Quantitative abc count](truncated-abc-count.md) · [Moment proof](witt-moments-all-depths.md) · [Bounded counterexample and compatible factors](large-powers-and-split-rules.md) · [Cyclotomic and seven-flag tests](cyclotomic-jets-and-seven-flags.md). The abc estimate uses substantial released inputs. The marked integral comparison is an actual restricted realization, with no assertion of a unified geometry. The large-power counterexample requires a change from quotient injectivity to evaluation on the arithmetic side.

@@ -130,3 +130,4 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 
 - [CP-100](CP-100-rank-degree-and-arithmetic-vanishing.md) records six results on mixed supports, weighted estimates, an explicit additive degree, a simultaneous polynomial rank and bounded vanishing, with the reduced research allocation.
 - [CP-101](CP-101-witt-grids-and-seven-flags.md) gives bounds for distinct-center grids, depth-two vanishing with the actual relation cutoff and a seven-label geometric comparison.
+- [CP-102](CP-102-moments-relations-and-comparison.md) gives a conditional quantitative abc refinement, all-depth multiplicity bounds, a large-power obstruction, simultaneous rank and marked integral comparisons, and a finite addition obstruction.

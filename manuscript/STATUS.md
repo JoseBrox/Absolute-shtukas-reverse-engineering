@@ -390,3 +390,16 @@ No major conjecture is independently established in this initial record. No Lean
 | CP101-C/T | **Proved here.** Depth-two carry bounds for two and three groups with the stated exponent and weight restrictions. The reduced relation quotient can fail the product-weight bound. The recursion of relation ideals and the stated low-weight vanishing range hold at all depths. |
 | CP101-F | **Proved here.** Seven filtrations, independent triple laws, determinant degree and the stated column bounds. **Obstruction.** The same example has nonzero addition discrepancy. |
 | Comparison | **Open.** Large powers in the actual application, unrestricted joint arithmetic inequality and one common system. |
+
+### CP-102 — Quantitative arithmetic and marked maps
+
+[Checkpoint](../checkpoints/CP-102-moments-relations-and-comparison.md) · [Count](../research/intrinsic-comparison/truncated-abc-count.md) · [Multiplicities](../research/intrinsic-comparison/witt-moments-all-depths.md) · [Arithmetic](../research/intrinsic-comparison/large-powers-and-split-rules.md) · [Marked maps and flags](../research/intrinsic-comparison/cyclotomic-jets-and-seven-flags.md)
+
+| ID | Scope and status |
+| --- | --- |
+| CP102-D | **Conditional.** Asymptotic rational abc error coefficient 11.01 using the released support, divisibility, derivative, elimination, vanishing and arithmetic inputs. Two rational numerical enclosures. No independent review or kernel verification of the refinement. |
+| CP102-G | **Proved here.** Shifted $n$-th moment and direct exponent $n$ using a source-informed elimination strategy. Leading constant open. |
+| CP102-C/T | **Refuted / obstruction.** Full product test for unrestricted powers, through all depths and the specified bounded first-stage graph. The class dies on solutions. |
+| CP102-R | **Proved here.** Simultaneous zero-tolerance rank inequality under the two-group or weighted cover condition, arbitrary deep centers. |
+| CP102-S | **Proved here.** Marked C1 realization of Witt jet tests, exact change-of-center cost and joint Smith and exterior-volume bounds. **Open.** A global auxiliary family and a useful common degree estimate. |
+| CP102-F | **Refuted / obstruction.** Exact seven-flag addition for a common nonconstant finite distribution and split product triples in characteristic different from two. General asymptotic question open. |

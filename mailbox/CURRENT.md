@@ -22,7 +22,7 @@ The central goal is a single explicit arithmetic model in which ranks, degree, w
 
 ## Results and next decision
 
-[CP-100](../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) gives the first six answers. [CP-101](../checkpoints/CP-101-witt-grids-and-seven-flags.md) advances the two priorities. Main continues with the depth-two carry argument at large powers, the actual higher-depth relation cutoff and compatibility of the seven Gaussian filtrations. Keep the [independent review](support.md#s-019--independent-review-on-demand) on demand. Start that review with CP101-C/T and CP101-G if activated.
+[CP-100](../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) and [CP-101](../checkpoints/CP-101-witt-grids-and-seven-flags.md) give the earlier answers. [CP-102](../checkpoints/CP-102-moments-relations-and-comparison.md) supersedes the unrestricted product test and gives a conditional quantitative abc refinement. Main continues with its ordered next tests. Keep [independent review](support.md#s-019--independent-review-on-demand) on demand. If activated begin with CP102-D, especially M66244, M42692, M58921 and both integral enclosures, then CP102-G and the graph obstruction.
 
 ## Dependencies and workflow
 
