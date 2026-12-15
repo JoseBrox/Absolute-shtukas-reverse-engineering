@@ -166,3 +166,5 @@ T-001 activated at maintainer request on 14 December 2026; [current index](CURRE
 **Operative CP096 post-release pivot:** maintainer approved on 15 December. T-008/S-017/C-051/E-049/H-016/A-051/D-016. [CURRENT](CURRENT.md) supersedes previous task priorities. B/F/I paused. Existing branches and proofs retained. Manual triggers only.
 
 **CP-098.** T-009, S-018, C-052, E-050, H-017, A-052, D-017. B-017, F-004 and I-004 are reserved briefs. Main/D owns I. The [live index](CURRENT.md) governs over historical allocations. [Audit](../checkpoints/CP-098-post-release-audit-and-next-tests.md).
+
+**Reduced allocation, 15 December.** [CURRENT](CURRENT.md) supersedes the older launch lists. Main owns D-018. Support has one independent review brief S-019 on demand. All specialist branches remain preserved and paused.

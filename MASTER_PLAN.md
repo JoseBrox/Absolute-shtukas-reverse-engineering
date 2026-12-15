@@ -4,16 +4,16 @@
 
 **Top priority (15 December, CP-096 pivot): Released foundations and native refinement.** Establish the actual rank/filtration, entropy, local comparison, degree and Frobenius architecture from the released proofs. Build a coherent finite/native-to-asymptotic comparison, then pursue improved bounds, explicit realizations and refined marked/derived geometry. F0.7b remains the leading constructive programme, but the original weight-four marked comparison is no longer a necessary foundational gate. All old results preserved; no integration theorem assumed.
 
-**Coordination.** [CURRENT](mailbox/CURRENT.md) governs [T-009](mailbox/tensor-geometry.md), [S-018](mailbox/support.md), [C-052](mailbox/additive-geometry.md), [E-050](mailbox/relative-addition-geometry.md), [H-017](mailbox/arithmetic-hodge-extension.md), [A-052](mailbox/cornerstone.md), [D-017](mailbox/main-d.md). Reserved briefs [B-017](mailbox/capacitary-leaves.md), [F-004](mailbox/carbon.md), [I-004](mailbox/independent.md) preserve the existing pauses. Main/D owns I. Research branches remain separate and manually triggered.
+**Coordination.** [Current assignments](mailbox/CURRENT.md) supersede earlier staffing. Main/D owns all research and integration under [D-018](mailbox/main-d.md). [Support/S](mailbox/support.md) is reserved for independent checks on request under S-019. All other lines are paused, with their work retained.
 
-## Operative proof programme after CP-099
+## Operative programme after CP-099
 
-[All-line audit](checkpoints/CP-098-post-release-audit-and-next-tests.md) · [Tensor powers and field errors](checkpoints/CP-099-parity-powers-and-field-errors.md) · [Task briefs](mailbox/CURRENT.md). This ordering supersedes the earlier rankings retained below.
+The priority is F0.7b and its F0.5c arithmetic test. A usable theory should control a common system of subspaces at all relevant primes and real places, then prove a nontrivial polynomial vanishing statement. The [six current questions](mailbox/CURRENT.md#research-priorities) replace the parallel queues.
 
-1. **F0.7b and F0.1.** Prove the passage from the finite two-error network obstruction to the joint rank construction. Reproduce disjoint tensor powers and test genuinely mixing renamings. Preserve the same elementary steps, all-prime defects, independent products and true metric, with explicit costs for every change.
-2. **F0.7b and F0.7a-H.** [CP099-D](research/intrinsic-comparison/parity-powers-and-entropy.md) proves the weighted estimate through 145 disjoint parity blocks and the successive-column estimate through 916 signed or 1833 nonnegative blocks in the Gaussian limit. Audit the bounds, test actual weighted diagrams beyond 145 and compare an abstract degree with the determinant obstruction beginning at 917 or 1834. Any full-power construction on these lattices needs a new degree argument.
-3. **F0.5c-C/E.** Transfer the bounded Witt relation recursion and arithmetic rule with the actual coefficients, common auxiliary primes and one normalization. Test a genuine native derived refinement on precisely this diagram.
-4. **F0.8-A, F0.5d and F0.6.** Extract quantitative Frobenius consequences. [CP099-V](research/all-degree-vojta/released-additive-field-errors.md) obtains additive Vojta errors and descent to the field of definition from external intermediate formulas. Seek a smaller discriminant coefficient there and an explicit conversion of IR79 inputs into valid chart and metric presentations. Preserve the conditional IR route and the marked path, ray and Pell controls.
+1. Test the compatibility of the two-bit model on overlapping supports. Seek a restriction that applies at arbitrary rank, including limits.
+2. Move beyond [CP099-D](research/intrinsic-comparison/parity-powers-and-entropy.md) on weighted estimates and degree. Separate what the arithmetic inequalities require from what Euclidean volumes can supply.
+3. Prove the arithmetic rule and vanishing first for all depth-one inputs. Keep exact finite cutoffs and common prime quantifiers. Identify the first additional input at higher Witt depth.
+4. Resume the broad simulation comparison when a definite transfer or obstruction is available. Preserve the [field estimates](research/all-degree-vojta/released-additive-field-errors.md), analytic and higher marked results. No separate searches on these topics during this round.
 
 A common theory requires a proof of compatibility on a common domain. Passing these finite tests alone cannot establish equivalence with either external theory.
 
@@ -240,7 +240,7 @@ Maintain the short guide and dependency diagrams; add examples, checked referenc
 
 - Checkpoint CP-022: trace duality strengthens the source slope bound to $(\log N)/2$ for all finite étale arithmetic algebras with the fixed mean-square metric. The exact least total norm of any nonzero comparison to a line T is $-\widehat{\deg}T+\tfrac12\log(Nd_{\min})$. Thus optimizing trace maps does not independently supply smallness. See the [concurrent research integration map](checkpoints/F0-5c-integration-map.md) for branch overlap and review sequence; no PR approval or merge is implied.
 
-- Checkpoint CP-023: explicit finite étale twisted cyclotomic orders on arithmetic opens, computed from the actual completed coefficient Frobenius. Exact index and full faithfulness on noninverted levels are proved; the completed stages realize the relative construction in Wagner §2.7–2.9. General ramified coefficient geometry and a global trace remain open.
+- Checkpoint CP-023: explicit finite étale twisted cyclotomic orders on arithmetic opens, computed from the actual completed coefficient Frobenius. Exact index and full faithfulness on noninverted levels are proved; the completed stages realize the relative construction in Wagner `2.7–2.9. General ramified coefficient geometry and a global trace remain open.
 
 - Checkpoint CP-024: all-place half-height comparison for hyperelliptic curves at Weierstrass points, with exact odd finite radii. For invariant markings the genus-zero branch divisor has no new bad support outside 2. Conditional multi-marked genus-zero GP therefore transfers to this moving locus with leading coefficient $(1+\epsilon)/2$. This is not a deduction from rational abc alone.
 
