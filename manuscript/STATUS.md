@@ -403,3 +403,17 @@ No major conjecture is independently established in this initial record. No Lean
 | CP102-R | **Proved here.** Simultaneous zero-tolerance rank inequality under the two-group or weighted cover condition, arbitrary deep centers. |
 | CP102-S | **Proved here.** Marked C1 realization of Witt jet tests, exact change-of-center cost and joint Smith and exterior-volume bounds. **Open.** A global auxiliary family and a useful common degree estimate. |
 | CP102-F | **Refuted / obstruction.** Exact seven-flag addition for a common nonconstant finite distribution and split product triples in characteristic different from two. General asymptotic question open. |
+
+### CP-103 — Absolute shtukas first
+
+[Checkpoint](../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md) · [Chapter 65](65-witt-frobenius.md) · [Comparison](../research/intrinsic-comparison/tree-adelic-comparison.md) · [Tests](../computations/CP-103/check.py)
+
+| ID | Scope and status |
+| --- | --- |
+| CP103-W/M | **Proved here** using classical Witt and symmetric-function algebra. Two modifications, additional divisors, recovery of Frobenius from the forward specialization on marked curves, metric normalization and determinant in every positive weight. **Open** as a full absolute base. |
+| CP103-U | **Proved here.** Classification of the stipulated additive homogeneous polynomial laws with Adams compatibility. Residue coefficients through weight $D$ are unique modulo $p^h$ for $p^{h-1}\le D<p^h$. |
+| CP103-R | **Proved here.** [Residue subobjects](../research/intrinsic-comparison/residue-reconstruction.md), Smith profiles, finite degree derivative and simultaneous column identity using CP099-D1. **Open** on the full entropy system. |
+| CP103-T | **Proved here.** Tree cut bound with cancellation, monotonicity between allowed expressions, product, block and simultaneous adelic estimates. **Open** for general tensors and planar widths. |
+| CP103-C | **Proved here.** [Regularized finite cost](../research/intrinsic-comparison/intrinsic-cut-cost.md) agrees on this class, including a finite certificate, rate and exact single-edge formula. **Open** product equality and lower block rule outside it. |
+| CP103-N | **Proved here.** [Gauss and Newton inequalities](../research/intrinsic-comparison/tight-newton-cuts.md) on tight stars with tight states, entropy remainder and crossing case under noncancellation. |
+| F0.7a/b | **Open.** Full common foundation and applications. CP-103 has finite exact tests, no independent review or kernel verification. |

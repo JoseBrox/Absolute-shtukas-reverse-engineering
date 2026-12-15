@@ -1,0 +1,106 @@
+{
+  "cancellation": {
+    "residue_plane_pairs": 49
+  },
+  "frobenius": [
+    {
+      "D": 10,
+      "fixed": 16,
+      "p": 2,
+      "tested": 1024
+    },
+    {
+      "D": 7,
+      "fixed": 9,
+      "p": 3,
+      "tested": 2187
+    },
+    {
+      "D": 5,
+      "fixed": 25,
+      "p": 5,
+      "tested": 3125
+    },
+    {
+      "D": 4,
+      "fixed": 7,
+      "p": 7,
+      "tested": 2401
+    }
+  ],
+  "image": [
+    {
+      "D": 1,
+      "h": 1,
+      "membership_tests": 16,
+      "p": 2
+    },
+    {
+      "D": 2,
+      "h": 2,
+      "membership_tests": 144,
+      "p": 2
+    },
+    {
+      "D": 4,
+      "h": 3,
+      "membership_tests": 1024,
+      "p": 2
+    },
+    {
+      "D": 3,
+      "h": 2,
+      "membership_tests": 729,
+      "p": 3
+    }
+  ],
+  "newton_prefixes": {
+    "nonzero_totals": 5454,
+    "with_nontrivial_deletions": 4168
+  },
+  "one_edge_cost": {
+    "matrices": 256,
+    "strict_savings": 72
+  },
+  "tree": [
+    {
+      "min_internal_ranks": [
+        3,
+        3,
+        1
+      ],
+      "p": 2,
+      "subspace_tuples_by_codimension": [
+        1,
+        28,
+        322
+      ]
+    },
+    {
+      "min_internal_ranks": [
+        3,
+        3,
+        1
+      ],
+      "p": 3,
+      "subspace_tuples_by_codimension": [
+        1,
+        52,
+        1066
+      ]
+    },
+    {
+      "min_internal_ranks": [
+        3,
+        3,
+        1
+      ],
+      "p": 5,
+      "subspace_tuples_by_codimension": [
+        1,
+        124,
+        5890
+      ]
+    }
+  ]
+}

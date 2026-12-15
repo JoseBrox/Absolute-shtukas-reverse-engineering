@@ -126,3 +126,7 @@ Read the live main files and the pinned review. Acknowledge this ID, actual main
 ## S-019 — Independent review on demand
 
 15 December 2026. Supersedes S-018. Only on a manual review request, check D-018 against the actual pinned source. First test the simultaneous polynomial rule and vanishing, especially rational denominators, integral saturation, common prime selection and constants. Then check the arithmetic degree and the characteristic-dependent rank obstruction. Record exact scope or a counterexample on the Support branch, including source and main SHAs. No standing parallel proof search and no merges.
+
+## S-020 — Review on demand
+
+15 December 2026. Supersedes S-019. Remain paused unless a review is explicitly requested. If activated, pin the requested Main commit and audit [CP-103](../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md), first the cut lemma with denominators, the projection to marginal types, finite generator counts and the common Newton coefficient. Check CP103-U in positive characteristic and the CP103-R derivative normalizations. State the scope verified, counterexamples or precise missing steps and reproducible commands in a topic-branch checkpoint. No self-approval or merge. Earlier conditional arithmetic estimates remain available for separate review.

@@ -1,0 +1,143 @@
+# 65. Absolute shtukas with Witt operations
+
+15 December 2026 · F0.7a and F0.7b · [Checkpoint](../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md) · [C1](01-cyclotomic.md) · [Residue reconstruction](../research/intrinsic-comparison/residue-reconstruction.md) · [Simultaneous comparison](../research/intrinsic-comparison/tree-adelic-comparison.md)
+
+**Status.** A proposed replacement for the polynomial part of C1. The identities, rigidity and comparison statements below are mathematical claims with written proofs, pending independent review. There is no identification of the sought arithmetic base, no claim of uniqueness among all possible shtuka theories, and no global positivity axiom. We use classical big Witt vectors, symmetric functions and their Hall pairing. See [sources](../references.md#cp-103).
+
+## CP103-W. One integral object and two modifications
+
+Use the connected graded Hopf algebra
+$$
+ \Lambda=\mathbb Z[h_1,h_2,\ldots],\qquad
+ H(t)=1+\sum_{j\ge1}h_jt^j=\prod_{j\ge1}(1-X_jt^j)^{-1},
+ \qquad \Delta H(t)=H(t)\otimes H(t).
+$$
+Here the last product of series uses the same $t$. Weight is the subscript. The Euler coordinates $X_j$ are integral triangular generators. Write
+$$
+ P_i=[t^i]\,tH'/H=\sum_{j\mid i}jX_j^{i/j}.
+$$
+The $P_i$ are primitive and are polynomial generators over $\mathbb Q$. Identities of integral polynomial maps may therefore be checked in ghosts over $\mathbb Q$, then reduced. Ghost equality **in the residue field** would be insufficient.
+
+For a finite free lattice $L$ with basis $e_a$ form $\Gamma(L)=\bigotimes_a\Lambda_a$ and set $H_x=\prod_a H_a^{x_a}$ for $x=\sum_a x_ae_a$. A linear map $B:L\to M$ sends $H_x$ to $H_{Bx}$, defining a covariant functor, independent of basis by composition. This is the coordinate algebra convention. A map of the represented spaces of curves has the opposite direction. Direct sums give tensor products of algebras. Tensor products of **coefficient lattices** are a different operation, recovered by the multilinear theorem below.
+
+A curve in an alphabet $x$ is $\prod_i(1-x_it)^{-1}$. On alphabets define Witt multiplication $*$ by taking the alphabet of all products $x_i y_j$, and define $F_m$ by raising each letter to the $m$-th power. Each output coefficient is separately symmetric with integer coefficients, stable under adjoining zeros. The fundamental theorem of symmetric polynomials, with the triangular change from elementary to complete functions by series inversion, gives integral universal polynomials. Specialization to at least $D$ independent letters per alphabet is injective through weight $D$ over any field or $\mathbb Z$. The ghosts of the output are respectively $P_i(x)P_i(y)$ and $P_{mi}(x)$. Thus $*$ distributes over addition of curves (ordinary series product), with unit $(1-t)^{-1}$. Write $A_m=F_m^*$ for the operation on the coordinate algebra. It satisfies $A_p f\equiv f^p\bmod p$ for integral $f$, by the alphabet description. The pullback $V_m^*$ of Verschiebung sends $H(t)$ to $H(t^m)$, hence $V_m^* A_m$ sends $P_i$ to $mP_i$.
+
+On each finite weight cutoff $D\ge1$ over $R=\mathbb Z[q,q^{-1}]$, keep **both** marked maps from the $\psi_n$-pullback, with $\psi_n q=q^n$. In the constant trivialization their matrices are given by
+$$
+ D_n(q)H(t)=H([n]_q t),\qquad
+ B_n(q)H(t)=\prod_{a=0}^{n-1} H(q^a t),\qquad
+ B_n(q)P_i=[n]_{q^i} P_i .
+$$
+Here $[n]_s=1+\cdots+s^{n-1}$. Both satisfy $\Phi_m(q)\Phi_n(q^m)=\Phi_{mn}(q)$, by the bracket identity for the first and enumeration of the exponents for the second. They commute as untwisted matrices at fixed parameters. The first is C1 on weights. The second requires the enlarged localization
+$$
+                 R\left[1/\prod_{i=1}^{D}[n]_{q^i}\right].
+$$
+Indeed $B_n h_i=[n]_{q^i}h_i+$ terms in lower generators, so it has a triangular inverse there. The bracket identity at every $q^i$ gives consistent localizations for composition. Already $n=D=2$ needs a factor vanishing at a primitive fourth root where $[2]_q$ is a unit. At $q=1$, $D_n$ acts by $n^i$ in weight $i$, whereas $B_n(1)H=H^n$ and $B_n(1)=V_n^*A_n$.
+
+The second modification is forced among integral algebra maps by its action $[n]_q$ on $P_1$ and the endpoint relation
+$$
+                   B_n(q) A_m=A_m B_n(q^m).
+$$
+Apply the identity to $P_1$ for each $m$ and use torsion freeness. All identities involving weight-changing maps are on the tower, through the weights where defined. The $\Gamma(B)$ commute with these operations. The two modifications act in a single input of a multilinear law to give the output modification, by the ghost description of $*$ and homogeneity. Acting on several inputs multiplies the effects. One must retain the indicated $q$-endpoints when composing semilinear modifications.
+
+**Proposed category.** Start with these towers, with the integral Hopf structure, Adams operations, the two modifications, and the metric below. Take degree-preserving Hopf maps commuting with Adams, with constant integral coefficients on the original lattices, extending over $R$ with the modifications. Allow separately additive homogeneous laws for tensor operations as in CP103-U. Keep the lattice before localization and take reduction of its entire tower. Large weight is part of the object. Marks such as translations and weighted flags live on the object and need not be automorphisms in this category. This specifies a concrete generated category and its residue version. The unqualified term absolute shtuka in this proposal refers only to this model.
+
+## CP103-W, continued. Frobenius at the cyclotomic divisor
+
+There is a converse to the endpoint construction. Begin with the integral matrices $B_m(q)$ and the universal curves, without supplying any $A_m$. Keep the **forward** matrix even at its bad divisor. Over $\mathbb Z[\zeta_m]$ specialize $q$ to a primitive $m$-th root and use the constant source coordinates at $q^m=1$. Then
+$$
+       \big(B_m(\zeta_m)H\big)(t)
+        =\prod_{a=0}^{m-1}H(\zeta_m^a t)
+        =\big(A_m H\big)(t^m),\qquad
+       A_m h_j = B_m(\zeta_m)h_{mj}.
+$$
+Indeed on each letter the denominator product is $1-x^mt^m$. Thus all other degrees vanish, the surviving coefficients descend to $\mathbb Z$, and replacing $t^m$ by $t$ is unique. The identity gives the indicated map from weight $j$ to weight $mj$. It is independent of the primitive root. Reduction at a prime above $p$ when $m=p$ gives precisely $h_j^p$ since the product becomes $H(t)^p$. The calculation works integrally before reduction, including at a ramified divisor. The original $D_m$ kills every positive weight at this root for $m>1$.
+
+Consequently CP103-U may be stated by requiring compatibility with the reindexed output of the integral cyclotomic modification. Its Frobenius operations can be constructed internally. The reindexing uses the distinguished curves, or equivalently their Verschiebung structure. Commutation with the unreindexed forward operators alone is insufficient. More precisely for unary degree-preserving Hopf maps between such towers commuting with $B_m(q)$, compatibility with $A_m$ follows already from compatibility with $V_m^*$ for each $m$. In fact $B_m(\zeta_m)=A_m V_m^*$ on coordinates, and $V_m^*$ is surjective through the required range since it sends $h_{mj}$ to $h_j$. Commute the map through this factorization and cancel the surjection. Conversely the classification below shows that integral and residue scalar matrices commute with Verschiebung.
+
+This gives two routes to the same category, one by Adams operations and one by the integral modifications and the curve reindexing. It does not show that the curve marking follows from an abstract localized module, or that every proof requires $q$.
+
+## The local sectors and the earlier Hasse tests
+
+Over $\mathbb Z_{(p)}$ use $Y_{k,j}=A_k X_{p^j}$ for $p\nmid k$ and $j\ge0$. Since
+$$
+ P_{kp^j}=\sum_{i=0}^j p^iY_{k,i}^{p^{j-i}},
+$$
+$Y_{k,j}=kX_{kp^j}+$ a polynomial in smaller indices. This follows over the rationals by comparison and is integral by construction. The leading coefficient is a unit. Every weight occurs exactly once. This gives the classical splitting into $p$-typical factors, compatibly with addition and multiplication by the displayed ghosts. In particular at fixed $k$ one gets the actual Witt carries, with weights $kp^j$. The changes have unit determinant locally. For $k=1$ the original digits occur without a change of weight.
+
+Translate using Witt subtraction at an integral center. This retains a triangular filtered basis with the same associated graded. Transport $D_n$ in that basis. At $n=p$ modulo $p$ the order in $q-1$ of the resulting vector of a constant polynomial is $(p-1)$ times its minimum centered weight since $[p]_q=(q-1)^{p-1}$. This recovers [CP102-S](../research/intrinsic-comparison/cyclotomic-jets-and-seven-flags.md), including the use of partial weights by applying the dilation only in the selected variables. It also shows how to impose finitely many local center prescriptions of finite precision on a common integral object. Invert the triangular changes modulo the prescribed powers, then use CRT on the $X_i$ at each weight. This does not assert arbitrary infinite simultaneous lifting. The ordinary integer center $a$ is $(1-t)^{-a}$ with every ghost $a$.
+
+## CP103-U. Classification, also at a finite residue cutoff
+
+Take $r\ge1$ slots, each with a finite list of independent curves. An output through $D$ is a curve $G$ with constant term one, whose coefficient of $t^j$ is a polynomial homogeneous of weight $j$ **in each slot**. Require additivity in each slot for curve addition, as polynomial identities. Require for every prime $\ell$ that applying $F_\ell$ to all inputs gives $F_\ell G$ through $j\ell\le D$. Coefficients here are constant over $\mathbb Z$ or $\mathbb F_p$. Equality is polynomial equality, never just equality on the finite set of rational points.
+
+**Theorem.** For one output the laws are precisely
+$$
+        G=\prod_{i_1,\ldots,i_r}
+           (H_{1,i_1}*\cdots*H_{r,i_r})^{b_{i_1,\ldots,i_r}}.
+$$
+Over $\mathbb Z$ the coefficients $b$ are unique integers. Over $\mathbb F_p$ they are unique modulo $p^h$ where $p^{h-1}\le D<p^h$. Compatible residue laws at all weights therefore have coefficients in $\mathbb Z_p$. Each displayed law respects the two modifications in the single-input sense above.
+
+**Proof.** Split each list by addition into curves supported in one component. Separate additivity reduces the calculation to one curve in each slot. Split each alphabet further into letters. On single letters $x_i$ the output is $g(t\prod_i x_i)$ by separate homogeneity. Conversely this determines the law, by additivity and the injective alphabet test. Frobenius compatibility gives, for $\ell$ prime to the residue characteristic,
+$$
+                     \prod_{\zeta^\ell=1}g(\zeta u)
+                          =g(u^\ell)\pmod {u^{D+1}}.
+$$
+Indeed for any alphabet the left operation is $(F_\ell g)(u^\ell)$ by multiplying over roots, an integral polynomial identity, and only output weights up to $\lfloor D/\ell\rfloor$ enter. Work in a splitting extension if needed. Over $\mathbb Z$ use every prime.
+
+Divide out the power of $(1-u)^{-1}$ matching the first coefficient. In characteristic $p$, whenever the next nonzero coefficient has index $p^j$, divide out the matching power of $(1-u^{p^j})^{-1}=(1-u)^{-p^j}$. These factors themselves satisfy all the identities. If the remaining series first differs from one at degree $d$ with a prime divisor $\ell$ invertible in the field of calculation, the left coefficient is $\ell [u^d]g$ and the right coefficient is zero. This is impossible. In characteristic zero apply this argument over $\mathbb Q$ after the integral first step. We have exhausted all indices. Uniqueness follows from the first nonzero coefficient of $(1-u)^{-b}-1$ at $p^{v_p(b)}$ in characteristic $p$, and at one in characteristic zero. The laws constructed from $*$ satisfy even the omitted Frobenius at $p$ by integral specialization. This proves both directions. ∎
+
+Composition, including substitution on disjoint groups of slots, is ordinary matrix or multilinear composition on the coefficients, by distributivity and associativity of $*$. This gives the universal tensor product on labels over $\mathbb Z$ or $\mathbb Z/p^h$, and on compatible finite free systems over $\mathbb Z_p$. In particular an array is itself a law, and grouping at a site is represented by the tensor product of its label modules. Use dual labels for contravariant legs. There is no chosen lift of an array in the residue theorem. A $p$-adic exponent means its compatible truncations.
+
+**Removal test.** Drop Adams compatibility. The operation $A_b V_b^*$ on coordinates, $b>1$, gives a homogeneous additive law commuting with both fixed-parameter modifications. Its ghost multiplier is $b$ on indices divisible by $b$ and zero otherwise. On one letter the series is $(1-x^bt^b)^{-1}$. For prime $b\ne p$ through $D\ge b$ this fails the $F_b$ test and cannot be a scalar power. Thus the modification cocycles alone leave spurious maps. Over $\mathbb F_p$ the weight cutoff for distinguishing $0$ from multiplication by $p^{h-1}$ is sharp.
+
+## CP103-M. The real normalization and its determinant
+
+Use a real parameter $q>0$ at the metric stage. On a single orthonormal label put
+$$
+ \langle P_\lambda,P_\mu\rangle_q
+   =\delta_{\lambda\mu} z_\lambda\prod_{i\in\lambda}\frac{[i]_q}{i},
+ \qquad z_\lambda=\prod_{i\ge1}i^{m_i}m_i!,
+ \quad P_\lambda=\prod_{i\in\lambda}P_i ,
+$$
+where $m_i$ counts parts. Orthogonal labels give product forms. Equivalently give the copy of the real label space in mode $i$ its metric times $[i]_q$, take the symmetric algebra with monomial squared norms including the factorials, and tensor the modes. This construction is independent of orthonormal frame. Indeed the metric in symmetric degree $a$ is $a!$ times the tensor metric on symmetrized tensors. It gives $\Gamma(B)^*=\Gamma(B^*)$ on real spaces, using extension in the primitive coordinates.
+
+We have the exact identity
+$$
+                  \langle A_m f,A_m g\rangle_q
+                    =\langle B_m(q) f,g\rangle_q
+$$
+on the constant real fibers. For a partition, $z_{m\lambda}=m^{\ell(\lambda)}z_\lambda$ and $[mi]_q=[i]_q[m]_{q^i}$. Polarize and tensor. Among orthogonal-mode symmetric algebra metrics of this type, normalization of the first primitive to norm one forces all the others by taking $f=g=P_1$. This is an identity of forms, not an isometry between the metrics at $q$ and $q^m$. At $q=1$ the integral Schur basis is orthonormal. Indeed the Cauchy identity
+$$
+ \sum_\lambda s_\lambda(x)s_\lambda(y)
+ =\prod_{a,b}(1-x_a y_b)^{-1}
+ =\sum_\lambda P_\lambda(x)P_\lambda(y)/z_\lambda
+$$
+identifies the inverse Gram tensors. The first equality follows by expanding the Cauchy determinant by minors and dividing by the two Vandermondes, the second by exponentiating its logarithmic series. The Schur functions form an integral basis by unitriangular expansion in monomial symmetric functions. Only the fiber at one is used for the following arithmetic normalization.
+
+**Volume theorem.** On pure weight $d>0$, if $B$ has positive singular values $\sigma_1,\ldots,\sigma_r$, the positive singular values of $\Gamma_d(B)$ are the multiset
+$$
+              \prod_{i=1}^r\sigma_i^{\ell(\lambda_i)}
+          \qquad \left(\sum_i|\lambda_i|=d\right).
+$$
+Use the singular value decomposition and the orthogonal invariance just proved. A zero direction kills precisely monomials using that direction. In particular for an inclusion of rank $r\ge1$, the logarithmic volume ratio between source and image is multiplied by
+$$
+             c_{r,d}=\sum_{\sum_i|\lambda_i|=d}\ell(\lambda_1)>0
+$$
+where the ratio is image volume divided by source volume. Each label contributes the same exponent by symmetry. For an inclusion in a lattice, the index in the saturation is raised to this same power. To see the latter, use integral Smith bases, for which the ambient first $r$ labels give a direct summand in weight $d$. On their span compute the determinant in primitive monomials over $\mathbb Q$. This also works locally over $\mathbb Z_p$. A Euclidean lattice of covolume $V$ therefore has covolume $V^{c_{r,d}}$ in weight $d$, measured at $q=1$ relative to the integral polynomial lattice. Rank zero has zero log volume by convention. Applying the formula to a Hermitian metric uses unitary frames and the same absolute determinant convention per embedding.
+
+Consequently any positive homogeneous weight recovers the original determinant degree on dividing by $c_{r,d}$. On pure tensors of the label spaces the product norm at weight one is exactly the Frobenius norm used in the adelic comparison. This result identifies a metric and the degree it actually computes. It does not repair a failure of a fixed determinant metric to realize an additive entropy degree on an unrelated diagram. [The next note](../research/intrinsic-comparison/residue-reconstruction.md) recovers the finite-place subobjects and costs.
+
+## Scope of the proposal
+
+The Hopf tower with Adams is rigid enough to force the coefficient category. Its residue version recovers more than reduction of the weight-one lattice, and the extra modification and metric have a precise normalization. The integral category has an equivalent description by free lattices. In particular an ordinary lattice proof can still replace the tower after reconstruction. Neither the rigidity identities nor the choice to use these objects implies a global comparison for arbitrary tensors. The comparison in CP103-T requires a separate proof.
+
+## All finite placed arrays, and the difference between realization and proof
+
+Fix a number field $K$ with an integral basis of $\mathcal O_K$. Give its label the bilinear multiplication law and a unit, and use based free $\mathcal O_K$-modules, viewed as finite integral labels with that action. Use $\mathcal O_K$-multilinear laws, checked by commutation with multiplication in each input. Invert nonzero integers for rational maps. There is a concrete identification of the following **whole finite operation system**, without any tightness or placement restriction.
+
+1. An array on based $K$-spaces is an $\mathcal O_K$-multilinear law on their dual integral labels divided by a positive integer. Its value is in the coefficient label. Conversely evaluate a law on all dual basis tuples and divide by its denominator. By CP103-U each integral law is exactly a multilinear coefficient map, so both assignments are inverse and equality is checked after clearing denominators. An integral array is characterized by the existence of denominator one.
+2. Products, local grouping, arbitrary linear maps, coordinate block sums on prescribed sets, permutations, trivial legs and contractions agree. This follows by multilinear expansion on the bases, using the coefficient multiplication law and ordinary addition of curves. A based tensor over $\mathcal O_K$ can be constructed directly on pairs of basis labels. This also realizes the balanced tensor by its universal property. At a finite place integrality of a linear map is membership of every coefficient in the specified component lattice, as in CP103-R. Denominators must be included in that test.
+3. At each embedding take orthonormal coordinate bases for the individual $K$-legs. The norm on the resulting tensor is the square root of the sum of squared absolute values of its entries, by the weight-one form and the product metric. Keep the embeddings separately. Under extension $K\subseteq K'$ scalar extension takes each coefficient to its image. The ring inclusion is an integral unary law preserving multiplication and the unit. Changes of integral basis act by mutually inverse laws. Any finite array and finite collection of restrictions over $\overline{\mathbb Q}$ already occur at a finite level.
+
+Thus for **all** finite placed tensors the existence statement A3 of the [OpenAI source](../references.md#cp-103) can equally be formulated on this rationalized system, with the original placement sets, operations, norms, absolute values and local weights. The place spaces are unchanged and reindexing all evaluation coordinates preserves pointwise convergence, hence also the Borel statement. As a conditional transfer, assuming that external theorem gives a functional here. This observation alone supplies no independent proof and does not identify any particular external choice with the explicit functions constructed in CP103-T. The latter have internal proofs on their smaller domain. Placement, integral bases or lattices, and the number-field multiplication are genuine marks. A global derived realization of the released comparison systems would require additional work.

@@ -1,28 +1,24 @@
 # Current research assignments
 
-15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [Previous review](../checkpoints/CP-098-post-release-audit-and-next-tests.md) · [CP-099](../checkpoints/CP-099-parity-powers-and-field-errors.md)
+15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-103](../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md)
 
 ## Two roles, one research queue
 
-1. **Main/D** owns [D-018](main-d.md#d-018--six-questions-on-the-common-arithmetic-construction), including all six proofs, computations and integration. Run Main only for research.
-2. **Support/S** holds [S-019](support.md#s-019--independent-review-on-demand) for separate independent review on request. Check the most consequential proofs and constants on a pinned main commit and report a precise correction or the scope verified. No standing parallel search.
+1. **Main/D** owns [D-019](main-d.md#d-019--absolute-shtukas-first), including all research, computations and integration.
+2. **Support/S** holds [S-020](support.md#s-020--review-on-demand) for separate independent review on request. No standing parallel search.
 
 This supersedes every older launch list. T-009, H-017, C-052, E-050 and A-052 are paused. B, F and I stay paused. Their results, topic branches and briefs are preserved. No specialist chat is started by this file. Continue an old brief only after explicit reactivation. The manual mailbox has no scheduling function.
 
 ## Research priorities
 
-The central goal is a single explicit arithmetic model in which ranks, degree, weighted estimates and polynomial vanishing can be used together. The released results remain external benchmarks. The six questions test the parts needed to do this.
+Give absolute priority to constructing absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) is the new proposal. [CP-103](../checkpoints/CP-103-witt-frobenius-and-tree-comparison.md) records the proved domain, dependencies and next steps.
 
-1. Can an overlapping three-bit system preserve the two-bit parity diagrams in rational rank?
-2. Which weighted comparisons work at unbounded tensor powers?
-3. Can an additive degree survive the failure of every determinant metric on the fixed model?
-4. Can one ordinary polynomial rank prove the simultaneous arithmetic rule for all depth-one data?
-5. Does bounded polynomial vanishing follow directly over the integers and number fields at that depth?
-6. Which bounded products and relations survive an increase in Witt depth?
-
-## Results and next decision
-
-[CP-100](../checkpoints/CP-100-rank-degree-and-arithmetic-vanishing.md) and [CP-101](../checkpoints/CP-101-witt-grids-and-seven-flags.md) give the earlier answers. [CP-102](../checkpoints/CP-102-moments-relations-and-comparison.md) supersedes the unrestricted product test and gives a conditional quantitative abc refinement. Main continues with its ordered next tests. Keep [independent review](support.md#s-019--independent-review-on-demand) on demand. If activated begin with CP102-D, especially M66244, M42692, M58921 and both integral enclosures, then CP102-G and the graph obstruction.
+1. Prove or disprove the general block and product laws of the finite residue cost.
+2. Resolve the first crossing-cut case with the actual planar widths.
+3. Build the completed compatible entropy-filtration system.
+4. Control the limiting arithmetic degree and prime tails.
+5. Extend the Newton estimate and identify actual window and algebraic jet readings.
+6. Prove a complete arithmetic consequence internally. Keep the existing conditional estimates as benchmarks.
 
 ## Dependencies and workflow
 
