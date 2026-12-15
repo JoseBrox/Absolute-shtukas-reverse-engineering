@@ -1,6 +1,6 @@
 # Current research assignments
 
-15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-105](../checkpoints/CP-105-star-saving-and-crossing-obstruction.md)
+15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-106](../checkpoints/CP-106-arithmetic-of-noncommuting-flags.md)
 
 ## Two roles, one research queue
 
@@ -11,13 +11,13 @@ This supersedes every older launch list. T-009, H-017, C-052, E-050 and A-052 ar
 
 ## Research priorities
 
-Construct absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) and [CP-105](../checkpoints/CP-105-star-saving-and-crossing-obstruction.md) supply the working model and current tests.
+Construct absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) and [CP-106](../checkpoints/CP-106-arithmetic-of-noncommuting-flags.md) supply the working model and current tests.
 
-1. **Find a square invariant that survives the integral decomposition.** The product rule for CP103-C has been disproved. Test the relative positions of the two cut images or extra flattenings on the individual Hall coefficients. An exact monotone bound using only the six planar ranks is impossible.
-2. **Prove a local index bound in the replicated system.** Begin with the three balanced steps, a single row and varying thresholds. Separate arithmetic defects from the divergent product-metric degree. Test uniform integrability of the actual prime and depth sums.
-3. **Extend the action.** The four-letter construction has all matrix power identities for whole blocks. Next realize a permutation mixing different blocks while keeping the pair laws, the common rank and the copied diagrams. Check the kernel of the action on the balanced partition set.
-4. **Descend the analytic windows to finite labels.** Preserve the nonzero normalized capacity through contraction and floor joining, first for one period and then at several simultaneous gates. Constant-section equality alone is insufficient.
-5. **Treat a large primitive sum subject to three multiplicative constraints.** Use the exact first-stage deficit for M41697. Retain the lower relation cutoff and finite forbidden integer. Then pass through the proved integer-to-field reduction.
+1. **Control the averaged six-row expense.** For the replicated Gaussian law, estimate the expected prime and Smith losses on two cuts of each of the three balanced flags. CP106-B excludes a proof by a separate bound at every sample. Keep the order of prime sums, depth limits and the power limit explicit.
+2. **Construct compatible lattices across more cuts.** Use the type D and E6 models as fixed comparisons. For complementary low and high spaces use the cycle invariant and the common-kernel extension formula. For intersecting triples account for extensions between the rational summands. Establish quantitative comparisons on the larger object as well as consistency on its faces.
+3. **Connect this arithmetic to the original coefficient geometry.** Identify which Witt, Frobenius and analytic operations commute with the replacement lattices. Extend the permutation action across blocks and test independent products without separate incompatible changes of lattice.
+4. **Replace the square cost and descend the analytic windows.** Retain information on the actual cut images. The six planar ranks alone are insufficient. Preserve analytic capacity under finite-label descent, beginning with a full period.
+5. **Treat a large primitive sum subject to three multiplicative constraints.** Use the exact first-stage deficit for M41697. Retain the lower relation cutoff and finite forbidden integer. Then pass through the integer-to-field reduction.
 6. **Test both applications.** Bound the centered Frobenius matrices from a geometric comparison, first on the sparse sequence with ERH supplied. For period families bound the excess parameter valuation and mean transverse order on actual packets. Keep the strengthened star proof under independent scrutiny.
 
 ## Dependencies and workflow

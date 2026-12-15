@@ -1,0 +1,33 @@
+{
+  "certificate": {
+    "dimension_exponent": 4096,
+    "floor_millionth_bits": 8187539,
+    "floor_millionth_rank": 162465,
+    "multiplicity_terms": 65
+  },
+  "depths": [
+    1,
+    2,
+    3
+  ],
+  "maximal_minors": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    2,
+    2,
+    0
+  ],
+  "small_cycles": [
+    3,
+    27,
+    1,
+    59049,
+    470260319859
+  ]
+}
