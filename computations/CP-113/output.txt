@@ -1,0 +1,8 @@
+19600 ordered pairs of nontrivial single-factor marks, 55 tables
+3 frames, 643 partitions, 12750 weak refinements
+15 frames, 732 partitions, 5798 weak refinements
+product witness verified, rectangle dimensions [0, 0, 2, 2] [0, 1, 1, 2]
+weighted packet (8, 12) nonzero Smith entries [1, 1, 1, 1, 1, 1, 1, 2]
+two moving planes in rank eight, 12 exact price checks
+full index comparisons by case and multiplicity [(('high', 0), 30), (('high', 1), 51), (('high', 2), 1), (('low', 0), 20), (('low', 1), 61), (('low', 2), 1)]
+truncations in the stated cases (2, 4, 6, 8, 27, 35, 210, 307, 5040)
