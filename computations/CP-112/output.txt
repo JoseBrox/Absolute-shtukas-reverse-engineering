@@ -1,0 +1,4 @@
+7 explicit contingency transports; exact obstruction and repair constants
+65 integral graph splittings; 54 original periodic Smith lists; 216 composite-modulus tests; 144 nontrivial
+Three displaced cuts: last Smith order 2, checked before and after projection
+1180 primitive products by independent gcd removal
