@@ -1,0 +1,8 @@
+fusion, sorted domination and tails 155
+simple scalar multiplicities, doubled pencil vs trace 72
+three-packet primitive pair indices [1, 1, 1, 1, 2, 1]
+binary code cut ranks 198
+inactive lattice quotient volume checks 21
+Wronskians and rectangular contents 25
+S3 matrix coefficient class averages 6
+maximal slope entropy correction, rational cases 250
