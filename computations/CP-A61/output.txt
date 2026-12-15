@@ -1,0 +1,19 @@
+linked phases 2048
+Gamma16, J, J0 2048 16 4 generator edges 8192
+epsilon(U), epsilon(R) (0, 0, 4) (0, 2, 3) quartic checks 4096
+J-orbits 32 size 4, intersection degree histogram {16: 128}
+fixed pairs on K tensor R0 {0: 2044, 16384: 4}
+affine permutation checks 149760
+p,h,s,sign,halves 12280969 3 382837 -1 [0, 0]
+p,h,s,sign,halves 290710009 3 69211085 1 [4, 4]
+p,h,s,sign,halves 1043692561 4 171329469 1 [4, 4]
+p,h,s,sign,halves 2399240881 4 310789058 -1 [0, 0]
+levels 3..80, permanent density 1/2080768 kernel moment 384/35
+dyadic inertia distances (valuation, multiplicity) [(2, 8), (4, 4), (8, 2), (16, 1)]
+dyadic Newton exponents [0, 2, 6, 8, 16, 18, 22, 24, 40, 42, 46, 48, 56, 58, 62, 64]
+Smith multiplicities / M^6 for valuations 0..4 [24, 32, 16, 32, 24]
+odd Smith checks for all five primes at m=3..10
+central rank, m=3 then m>=4 13 14
+local quotient and residue-degree checks PASS
+all four rank witnesses independently checked by XOR subsets
+PASS
