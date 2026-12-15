@@ -1,6 +1,6 @@
 # Current research assignments
 
-15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-106](../checkpoints/CP-106-arithmetic-of-noncommuting-flags.md)
+15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-107](../checkpoints/CP-107-six-cuts-and-uniform-powers.md)
 
 ## Two roles, one research queue
 
@@ -11,10 +11,10 @@ This supersedes every older launch list. T-009, H-017, C-052, E-050 and A-052 ar
 
 ## Research priorities
 
-Construct absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) and [CP-106](../checkpoints/CP-106-arithmetic-of-noncommuting-flags.md) supply the working model and current tests.
+Construct absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) and [CP-107](../checkpoints/CP-107-six-cuts-and-uniform-powers.md) supply the working model and current tests.
 
-1. **Control the averaged six-row expense.** For the replicated Gaussian law, estimate the expected prime and Smith losses on two cuts of each of the three balanced flags. CP106-B excludes a proof by a separate bound at every sample. Keep the order of prime sums, depth limits and the power limit explicit.
-2. **Construct compatible lattices across more cuts.** Use the type D and E6 models as fixed comparisons. For complementary low and high spaces use the cycle invariant and the common-kernel extension formula. For intersecting triples account for extensions between the rational summands. Establish quantitative comparisons on the larger object as well as consistency on its faces.
+1. **Compare the two rank limits and test independent powers.** For two interacting four-letter blocks calculate the uniform ranks with different replication numbers. Start with a joint triple of orientations and two weight ratios on binary forms in two variables. Compare the harmonic and uniform three-step join at zero. Preserve the full power identity of CP105 on its stated domain.
+2. **Glue the degree and extend the cuts.** CP107-P Section 8 rules out the unaltered coordinate height. Construct a corrected degree on the path pieces that extends the prescribed degrees on all five-step faces. Test equality on common derived subobjects and quantify any correction against the map inequalities. Then allow distinct thresholds on each arm. For the original harmonic lattice the remaining six-row estimate concerns rectangular incidence maps with unbounded dimension difference.
 3. **Connect this arithmetic to the original coefficient geometry.** Identify which Witt, Frobenius and analytic operations commute with the replacement lattices. Extend the permutation action across blocks and test independent products without separate incompatible changes of lattice.
 4. **Replace the square cost and descend the analytic windows.** Retain information on the actual cut images. The six planar ranks alone are insufficient. Preserve analytic capacity under finite-label descent, beginning with a full period.
 5. **Treat a large primitive sum subject to three multiplicative constraints.** Use the exact first-stage deficit for M41697. Retain the lower relation cutoff and finite forbidden integer. Then pass through the integer-to-field reduction.
