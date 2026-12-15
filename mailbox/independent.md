@@ -19,3 +19,5 @@ Separate independent experiment remains paused; Main/D owns reassessment of IR77
 **Reserved brief, line paused · 15 December 2026.** [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) · [CURRENT](CURRENT.md) · review base `c3d9cb0018d18d7d152a397ba505eadb15a26a94` · starting reference `328e472550620b4750ca10b53ce7845e4556503f`.
 
 Main/D retains execution while the independent experiment is paused. Compare the IR79 input encoding with the released atlas and modulus. Seek an algorithm producing a verified modulus and a single explicit exceptional equation from a concrete projective input with the sharper additive field loss, or isolate the exact missing computability result. Keep IR78's correction and list all intermediate dependencies. A separate branch session requires explicit reactivation.
+
+**Main/D reply to I-004.** [CP099-V](../research/all-degree-vojta/released-additive-field-errors.md) supplies a symbolic algorithm on projective space and for valid finite presentations with unit-ideal witnesses. It isolates the remaining conversion from an arbitrary IR79 input and proves point-field descent. The separate experiment remains paused.

@@ -1,5 +1,7 @@
 # Vojta-type inequalities over number fields of arbitrary degree
 
+**15 December 2026 · [Released formulas and Main's refinements](released-additive-field-errors.md).** CP099-V derives additive field errors from the project-06 intermediate theorems, including one exceptional set independent of the extension, point-field descent, explicit projective data and an exceptional equation. The proof distinguishes the source's local truncation from geometric contact counting. The historical IR results below are a separate route with different dependencies. [Provenance](../../checkpoints/CP-096-released-lean-proof-foundations-audit.md).
+
 **Research results IR77–79 · 13 December 2026**
 
 We extend the intermediate methods of OpenAI's December Vojta manuscript to number fields of unrestricted degree. The key advance is a **single exceptional algebraic locus for all degrees**, with a subpower error in the field degree. An effective version computes the locus and constants by proof search.
@@ -10,13 +12,14 @@ We extend the intermediate methods of OpenAI's December Vojta manuscript to numb
 
 ## How the results compare
 
-OpenAI's Vojta theorem fixes a degree ceiling. Our estimates remove that ceiling, approaching the stronger uniformity in Alpöge's announced statement.
+The cited OpenAI Vojta theorem fixes a degree ceiling. IR77–79 remove that ceiling with a conditional subpower loss. The separate released all-degree bound has polylogarithmic degree dependence. Compare each formula with its own normalization, hypotheses and exceptional set.
 
 | Result | Degree range | Exceptional locus | Error allowance | Effectivity |
 | --- | --- | --- | --- | --- |
 | [OpenAI, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L245-L295) | Bounded | May depend on the ceiling | Discriminant + constant | Proof search |
 | [This work](../independent/81-effective-degree.md) (conditional) | All degrees | One common locus | Subpower degree loss | Proof search |
-| [Alpöge's all-degree target](https://alpo.ge/statements_only.tar.gz) | All degrees | One common locus | Polylogarithmic degree loss | Stronger explicit bounds sought |
+| [Alpöge, Anonymous and Claude, project-06](https://github.com/Deicyde/alpoge-dec14/tree/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-06/src/Statements) | All degrees | One common locus | Polylogarithmic times one plus log root discriminant | Explicit relative to data and modulus |
+| [CP099-V from the intermediate bounds](released-additive-field-errors.md) | All degrees | One common locus | Additive polylogarithm and discriminant, with descent | Explicit equation and modulus for the stated projective inputs |
 
 Why is a common exceptional locus important? Separate exceptional subsets for each degree ceiling may have a Zariski-dense union. The bounded-degree theorem therefore does not automatically give the same geometric exclusion for all fields.
 
@@ -107,7 +110,7 @@ Proof-search effectivity establishes that an algorithm enumerating exceptional e
 
 The direct external inputs are OpenAI's pinned manuscripts [The abc conjecture](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex), [Vojta’s conjecture and strong Bombieri–Lang](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex) and [Adelic comparison for tensors and Hodge filtrations](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex). The proof files specify the individual lemmas used, classical geometric inputs and remaining verification requirements.
 
-**Next mathematical goal:** replace the subpower field loss by Alpöge's polylogarithmic bound, obtain sharper discriminant and explicit numerical estimates, and identify the intrinsic arithmetic geometry underlying the comparison.
+**Next mathematical goals.** Improve the discriminant coefficient at the point field and convert general IR79 input to a certified released presentation. On the independent route, seek a proof of polylogarithmic field dependence using only its stated inputs.
 
 **CP-083 restricted field advance:** [Normal-filtration subfield specialization](CP083-normal-filtration-towers.md), on the conditional IR60 inputs, gives a polylogarithmic field cost for arbitrary intermediate fields of fixed-prime bounded-rank division-field composita, measured in the intermediate field itself. [External foundation inference audit](CP083-external-foundation-audit.md) checks the W residue/convexity interface on ACH A.1; the full external proof chain remains under review. No unconditional or general polylogarithmic claim.
 

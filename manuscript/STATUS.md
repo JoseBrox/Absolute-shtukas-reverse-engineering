@@ -353,3 +353,14 @@ No major conjecture is independently established in this initial record. No Lean
 - **T08/S16.** Scoped review of the parity and nonsplit lattice proofs. CP098-M disproves an uncharged singleton metric product extension. External tensor products remain valid. CP098-H improves the field estimate by averaging local optimal costs. Source simulation and limit proof only partially reviewed.
 - **C51/E39.** AP228–229 and RA237–240 reviewed at finite scope. CP098-W proves an integral homogeneous module splitting with charged real basis changes. The bounded recursion and simultaneous arithmetic rule remain open.
 - **Review status.** [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) gives proofs, restrictions, replay commands and unchanged H/B/F/I pins. A61 arrived during review. CP098-N gives norm compatibility on A309's specified quotients. A307–308 retain their ERH input. Coordinator deductions await independent review. No new kernel certification.
+
+### CP-099 — determinant bounds and field dependence
+
+[Checkpoint](../checkpoints/CP-099-parity-powers-and-field-errors.md) · [D proofs](../research/intrinsic-comparison/parity-powers-and-entropy.md) · [V proofs and source map](../research/all-degree-vojta/released-additive-field-errors.md) · [exact checks](../computations/CP-099/check.py). Independent review pending.
+
+| Claim | Status and scope |
+| --- | --- |
+| CP099-D1–3 | **Proved here.** Projected joint inequality under the two degree tests, weighted greedy determinant bound and stability of all normalized parity powers. Weighted comparison through 145 blocks and layerwise successive comparison through 583. |
+| CP099-D4–5 | **Proved here / obstruction.** Gaussian elementary inequality through 916 signed or 1833 nonnegative blocks. Above these thresholds even changing the Euclidean metric on the same integral samples fails with nonpositive degree on the specified generated subspaces. No assertion against an abstract degree. |
+| CP099-V1–4 | **Conditional on external inputs.** Additive Vojta errors from project-06 M45611/M23771 via M95354 and M11458, projective examples, extension loss bounded by the extra log root discriminant, certified modulus construction for given presentations. Project-02 and project-13 abc consequences separately attributed. No new kernel replay. |
+| Further transfer | **Open.** Weighted comparison beyond 145, full native arithmetic rank theory, improved coefficient at the point field and arbitrary IR79 input conversion. |

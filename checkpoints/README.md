@@ -125,3 +125,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-097](CP-097-finite-rank-defect-bridge-and-released-degree.md): post-release assignments active; independent finite ordinary rank/defect/degree bridge and exact simultaneous column entropy-cost bound, charged splitting correction and primitive-line obstruction; deeper no-positive-gain and Frobenius source audit. Full entropy-filtration realization open.
 
 - [CP-098](CP-098-post-release-audit-and-next-tests.md) reviews the six specialist lines and archived dependencies, corrects the singleton metric claim, proves global integral Witt freeness, sharpens the embeddingwise determinant bound and updates the programme.
+
+- [CP-099](CP-099-parity-powers-and-field-errors.md) proves joint determinant estimates on disjoint parity powers, gives sharp Gaussian elementary cutoffs, and derives additive field and ramification errors from released intermediate theorems.

@@ -30,6 +30,8 @@ Baseline main `c3d9cb0018d18d7d152a397ba505eadb15a26a94`. [Audit and corrections
 2. C and E use the same bounded relation diagram, primes and normalization. Keep the upper and lower length predicates separate from the arithmetic rule.
 3. A compares actual analytic operations. D handles field dependence, review and integration. No resumption of costly old searches without a new payoff.
 
+**CP-099 handoff.** [D-017 reply](../checkpoints/CP-099-parity-powers-and-field-errors.md) uses main `b2d701e06cb7b12a49dc076734e318691d6a7bbd`. Under the existing briefs S should check [D1–3](../research/intrinsic-comparison/parity-powers-and-entropy.md), especially forced zeros, ties and passage to the limit. H should test D4–5, including the generated subspaces and metrics coupling layers. T can use disjoint powers as a control for mixed supports. Main retains [the field work](../research/all-degree-vojta/released-additive-field-errors.md). Assignment IDs and activation status are unchanged.
+
 ## Manual chat trigger
 
 Continue your assigned research from the live mailbox on main. Read CURRENT.md and the operative message, acknowledge the ID and pinned main and branch SHAs, check dependencies, work toward the actual deliverable and publish the proof or counterexample, checks and reply on your own branch. Report the exact remaining gap. Refresh heads before publication. No self-approval or merge. This mailbox records assignments. Each chat starts manually.

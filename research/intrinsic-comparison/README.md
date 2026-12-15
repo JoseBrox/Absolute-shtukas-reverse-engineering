@@ -98,3 +98,7 @@ E34 realizes CP091-M8's relative higher conormal by an actual syntomic loop/Bock
 ## CP-098 — noncommuting domains
 
 [Review and next tests](../../checkpoints/CP-098-post-release-audit-and-next-tests.md). T08 realizes two independent parity blocks. S16 provides a nonsplit determinant formula with an explicit degree correction. CP098-M limits the uncharged tensor degree identity to true tensor metrics. CP098-H and CP098-W improve the field estimate and integral Witt comparison.
+
+## CP-099 — the range of the determinant comparison
+
+[Parity powers and entropy](parity-powers-and-entropy.md) proves a projected determinant inequality without S16-L’s net-degree hypothesis. Its weighted analogue holds through 145 disjoint parity blocks. The elementary Gaussian degree test is sharp through 916 signed or 1833 nonnegative blocks. Beyond the corresponding cutoff, determinant degree fails even with variable metrics and nonpositivity required only on a finite set of generated expressions. Abstract degree, mixed supports and the joint Witt comparison remain open. [Certificates and scope](../../checkpoints/CP-099-parity-powers-and-field-errors.md).
