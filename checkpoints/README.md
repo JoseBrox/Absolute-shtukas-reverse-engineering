@@ -147,3 +147,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-112](CP-112-gaussian-and-alphabet.md) proves a sixteen-letter obstruction, an all-prime Gaussian packet comparison, fixed-modulus stability on displaced arms and exact arithmetic of periodic integer relations.
 
 - [CP-113](CP-113-crossed-geometry.md) constructs crossing sixteen-letter charts, proves a mixed product obstruction and reduces the arithmetic of three arbitrary Gaussian cutoffs to one finite group.
+
+- [CP-114](CP-114-random-flags-flat-triples.md) transports the mixed product witness, proves zero extra torsion for flat triples and bounds the original harmonic groups by reflection and Pascal matrices.
