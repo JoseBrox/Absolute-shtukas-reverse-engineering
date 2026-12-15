@@ -1,6 +1,6 @@
 # Current research assignments
 
-15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-104](../checkpoints/CP-104-artin-periods-and-arbitrary-stars.md)
+15 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-105](../checkpoints/CP-105-star-saving-and-crossing-obstruction.md)
 
 ## Two roles, one research queue
 
@@ -11,14 +11,14 @@ This supersedes every older launch list. T-009, H-017, C-052, E-050 and A-052 ar
 
 ## Research priorities
 
-Construct absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) and [CP-104](../checkpoints/CP-104-artin-periods-and-arbitrary-stars.md) supply the working model and current tests.
+Construct absolute shtukas as a common foundation for the arithmetic theory of Alpöge, Anonymous and Claude and the tensor geometry of OpenAI, with stronger consequences wherever provable. [Chapter 65](../manuscript/65-witt-frobenius.md) and [CP-105](../checkpoints/CP-105-star-saving-and-crossing-obstruction.md) supply the working model and current tests.
 
-1. **Verify the arbitrary-star proof.** Check the modular lifting argument, tied probabilities, finite-precision lower bound, then the nonzero witness count and simultaneous selection. Test whether the strict entropy saving of the tight case persists for any larger class.
-2. **Solve the remaining square problem.** Prove or disprove the regularized lower bound for two diagonal wires first. The tree certificate fails even with a fixed positive replacement constant. Then treat arbitrary four-site tensors and coherent placement extensions.
-3. **Construct the missing entropy action.** Retain the joint rank and power identities but allow a permutation mixing two bits and their parity. The commuting model fails by a three-vector inequality. Use a genuinely noncommuting realization with controlled change of integral lattices.
-4. **Control degree through that change.** Prove uniform integrability of the actual local index losses or a substitute on the required powered families. Rank convergence and bounded mean height alone fail.
-5. **Recover analytic jets internally.** Construct the small-slab probe and its cost before using the finite label bijection. Then treat short windows, multiple windows and cancellations across different specializations.
-6. **Finish the arithmetic application.** Close project-11 vanishing for the residual divisors in M41697, then test the field estimates. In parallel at the level of definitions, keep both the centered Artin correlation with its numerical threshold and the moving-sheet period comparison as acceptance tests. No additional standing agents.
+1. **Find a square invariant that survives the integral decomposition.** The product rule for CP103-C has been disproved. Test the relative positions of the two cut images or extra flattenings on the individual Hall coefficients. An exact monotone bound using only the six planar ranks is impossible.
+2. **Prove a local index bound in the replicated system.** Begin with the three balanced steps, a single row and varying thresholds. Separate arithmetic defects from the divergent product-metric degree. Test uniform integrability of the actual prime and depth sums.
+3. **Extend the action.** The four-letter construction has all matrix power identities for whole blocks. Next realize a permutation mixing different blocks while keeping the pair laws, the common rank and the copied diagrams. Check the kernel of the action on the balanced partition set.
+4. **Descend the analytic windows to finite labels.** Preserve the nonzero normalized capacity through contraction and floor joining, first for one period and then at several simultaneous gates. Constant-section equality alone is insufficient.
+5. **Treat a large primitive sum subject to three multiplicative constraints.** Use the exact first-stage deficit for M41697. Retain the lower relation cutoff and finite forbidden integer. Then pass through the proved integer-to-field reduction.
+6. **Test both applications.** Bound the centered Frobenius matrices from a geometric comparison, first on the sparse sequence with ERH supplied. For period families bound the excess parameter valuation and mean transverse order on actual packets. Keep the strengthened star proof under independent scrutiny.
 
 ## Dependencies and workflow
 
