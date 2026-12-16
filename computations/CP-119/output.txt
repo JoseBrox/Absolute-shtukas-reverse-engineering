@@ -1,0 +1,5 @@
+Character inverse prefix sums at 6 primes through index 512 passed
+Box checks on forced factors, emptiness and reduced even orders 2142
+All-depth harmonic lower bounds at 2 and 3 passed
+Outward bounds in millionths for rational, binary, difference, share
+(62426, 62427) (98147, 98148) (35720, 35721) (636055, 636056)
