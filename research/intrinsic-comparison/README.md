@@ -4,6 +4,8 @@
 
 ## Absolute shtukas first
 
+**What CP-117 changes.** [CP-117](../../checkpoints/CP-117-harmonic-projection.md) proves the [four-cut inequality](harmonic-projection.md) for all thresholds through $\log M\le24$. At each fixed prime, [harmonic weights](prime-phases.md) disperse the large factor used to prove [flat divergence](flat-divergence.md). Collective torsion remains open. The [finite variance question](flag-balance.md) would now settle the four-cut test and give a degree for arbitrary repetitions and shifts on one harmonic packet. See the [conditional rank formula](harmonic-rank.md) and [scalar descent](scalar-descent.md) for the exact hypotheses and remaining charges.
+
 **What CP-116 changes.** [CP-116](../../checkpoints/CP-116-ordered-paths.md) proves a [joint ordered comparison](ordered-paths.md) with half the usual row entropy for three moving flat flags per factor, including interacting packets. A [second shift of just one flag](flat-divergence.md) forces infinite cost on the logarithmically averaged flat lattice, already at depth one. The harmonic four-cut test, the unequal-weight variance question and unrestricted alphabet moves remain open.
 
 **What CP-115 changes.** [CP-115](../../checkpoints/CP-115-strict-harmonic-gap.md) proves a [strict gap](strict-tail.md) below the proposed rational Gaussian tail throughout the strict low region. The flat and harmonic three-arm laws differ. On the original harmonic weights the [ordinary price test](gap-prices.md) now holds through modulus 294 million for three differently colored rows with arbitrary cutoffs. A [finite flag condition](flag-balance.md) would give zero limiting torsion cost. That condition, the full harmonic estimate and the unrestricted alphabet action remain open.

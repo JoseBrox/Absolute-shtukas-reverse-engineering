@@ -153,3 +153,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-115](CP-115-strict-harmonic-gap.md) disproves the proposed harmonic relation equality, strengthens finite-modulus prices and gives a sufficient finite flag problem for zero limiting cost.
 
 - [CP-116](CP-116-ordered-paths.md) proves an ordered all-prime bound for three moving flags per factor and divergent cost on four flat Gaussian cuts. It isolates the projected map to test on harmonic weights.
+
+- [CP-117](CP-117-harmonic-projection.md) bounds harmonic four-cut costs through log modulus 24, proves fixed-prime convergence and reduces the ordinary degree for arbitrary repetitions on one packet to finite flag balance.
