@@ -161,3 +161,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-119](CP-119-rational-and-primary-ranks.md) computes the rational and arithmetic parts on a two-scale family, proves convergence at every fixed primary depth and shows that finite harmonic price requires a positive rational deficit.
 
 - [CP-120](CP-120-all-primes-and-new-flags.md) proves persistent rank loss at every prime on the original letters and constructs integral flags with a full ordered comparison and finite primary support on one packet, with extensions to interacting products.
+
+- [CP-121](CP-121-interacting-packets-and-completion.md) proves the comparison for two unrestricted interacting packets and agreement of rational and infinite-depth ranks on finite products. Changes of alphabet between product descriptions and a scalar gluing are proved. The Ulam and Support CP-S19 audit gives a completion obstruction, a changed torsion axiom and finite-dimensional tests. Global amalgamation remains open.
