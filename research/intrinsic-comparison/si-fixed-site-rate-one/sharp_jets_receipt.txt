@@ -1,0 +1,7 @@
+prime=1000003 rows=mask,j columns=1..size
+n=8 m=5 r=8 k=11 g=17 e=80 q=192 block=159x32
+main=404902 gap=281911 duplicate_main=0 duplicate_gap=0
+H=193 D=37055 cutoff=111165
+n=9 m=6 r=8 k=10 g=49 e=192 q=368 block=271x64
+main=856042 gap=91046 duplicate_main=0 duplicate_gap=0
+H=369 D=135791 cutoff=407373
