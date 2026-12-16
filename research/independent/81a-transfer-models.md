@@ -136,7 +136,7 @@ $$
  b_Z=A(b(\ell_0+6\omega)-1+2s\omega q_Z).
 $$
 
-Require $4\omega A\ge2ms+2$ and $\min(b_Y,b_Z)\ge s(2ms+1)$. The two excesses $\omega(6a+2s q_Y),\omega(6b+2s q_Z)$ must be at most a prescribed positive rational $\delta$.
+Require $2\omega A\ge2ms+2$ and $\min(b_Y,b_Z)\ge s(2ms+1)$. (The jet cutoff factor is corrected following [CharlesHoskinson, PR #23, round 137](https://github.com/CharlesHoskinson/Absolute-shtukas-reverse-engineering/blob/c4580d6659912f647c77c4be673b0ba1ad89502a/research/comparison-notes/rounds/137/Cutoff.md); see [the Support audit](../../mailbox/replies/S-020-CP-S20.md).) The two excesses $\omega(6a+2s q_Y),\omega(6b+2s q_Z)$ must be at most a prescribed positive rational $\delta$.
 
 ### Conclusion of the geometric sentence
 
