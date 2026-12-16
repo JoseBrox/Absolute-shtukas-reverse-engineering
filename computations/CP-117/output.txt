@@ -1,0 +1,4 @@
+24 G <= C certified on 108 rational intervals in [0,2] and the outer tail
+144 Smith tests, each in two orders, 59 positive forward bounds, 52 nontrivial torsion, 72 rationally singular
+75979 smoothed character identities at 2,3,5,7
+100 exact scalar lattice changes with successive saturation
