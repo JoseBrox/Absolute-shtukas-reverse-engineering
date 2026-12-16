@@ -151,3 +151,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-114](CP-114-random-flags-flat-triples.md) transports the mixed product witness, proves zero extra torsion for flat triples and bounds the original harmonic groups by reflection and Pascal matrices.
 
 - [CP-115](CP-115-strict-harmonic-gap.md) disproves the proposed harmonic relation equality, strengthens finite-modulus prices and gives a sufficient finite flag problem for zero limiting cost.
+
+- [CP-116](CP-116-ordered-paths.md) proves an ordered all-prime bound for three moving flags per factor and divergent cost on four flat Gaussian cuts. It isolates the projected map to test on harmonic weights.
