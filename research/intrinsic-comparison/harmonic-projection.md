@@ -2,7 +2,7 @@
 
 Main/D · F0.7a / F0.7b · [Checkpoint](../../checkpoints/CP-117-harmonic-projection.md) · [Conditional rank theorem](harmonic-rank.md) · [Original test](../../checkpoints/CP-116-ordered-paths.md#3-exact-next-arithmetic-test-on-the-harmonic-packet)
 
-**Status.** The bound below is unconditional at every prime and every fixed precision. It proves the exact ordinary inequality through a large finite range of composite moduli. It does not show summability. The separate all-modulus conclusion in §5 assumes the finite variance condition, which remains open.
+**Status.** The bound below is unconditional at every prime and every fixed precision. It proves the exact ordinary inequality through a large finite range of composite moduli. It does not show summability. The separate all-modulus conclusion in §5 assumes the finite variance condition. [CP118-V](prime-balance.md) has since refuted its all-characteristics premise. The unrestricted price remains open.
 
 ## 1. The square map
 

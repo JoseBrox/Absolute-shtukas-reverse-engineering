@@ -2,7 +2,7 @@
 
 Main/D · F0.7a / F0.7b · [Checkpoint](../../checkpoints/CP-115-strict-harmonic-gap.md) · [Two-position construction](strict-tail.md)
 
-The flat tail cannot be used as a lower bound. Here is a different sufficient route using the same operation that disproves it. The reduction is proved. **The hypothesis on finite flags is open.** It would give minimal relation dimension in each fixed characteristic, a stronger conclusion than an upper bound on the arithmetic cost. No implication in the reverse direction is asserted.
+The flat tail cannot be used as a lower bound. Here is a different sufficient route using the same operation that disproves it. The reduction is proved. **CP-118 update.** [CP118-V](prime-balance.md) refutes the hypothesis at the symmetric point over every extension in characteristics two and three. The question remains open here in characteristic zero and for larger primes. It would give minimal relation dimension in each fixed characteristic, a stronger conclusion than an upper bound on the arithmetic cost. No implication in the reverse direction is asserted.
 
 ## 1. The finite question
 

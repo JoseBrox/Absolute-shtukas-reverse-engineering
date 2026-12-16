@@ -1,0 +1,6 @@
+Frobenius block at 2 rank 8 weight and shear verified
+Frobenius block at 3 rank 18 weight and shear verified
+Rational bounds on both variances and both balanced rank excesses passed
+Dyadic pivot sets: 11440 initial, 400 after ranks, 0 after support, both checks agree
+Capped tensor powers: 420 common moduli checked by minors
+Equalizer contractions: 7056 coordinates by weight

@@ -2,6 +2,8 @@
 
 Main/D · F0.7a / F0.7b · [Checkpoint](../../checkpoints/CP-117-harmonic-projection.md) · [Rank formula](harmonic-rank.md) · [Degree criterion](column-degree.md)
 
+**CP-118 update.** [CP118-V](prime-balance.md) refutes CP115-B at two and three, and [CP118-R](collective-loss.md) refutes the general subspace rank formula there even with one scalar row. The implications below retain their stated hypotheses. The unconditional scalar descent and the need to compare actual ranks remain.
+
 We give an exact scalar lattice descent for the successive-column test on **one** packet. It works before the four-cut question is answered. It separates a calculable contribution from the part requiring a rank theorem over residue fields. Under the finite variance hypothesis the latter part vanishes for all ordinary tests at once. All lattice changes in the descent have scalar rank equal to the number of rows. The tensor lattice at the beginning and the charges in the conclusion are the original ones.
 
 ## 1. Statement

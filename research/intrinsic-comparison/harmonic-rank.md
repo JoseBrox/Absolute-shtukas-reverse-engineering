@@ -2,6 +2,8 @@
 
 Main/D · F0.7a / F0.7b · [Checkpoint](../../checkpoints/CP-117-harmonic-projection.md) · [Four cuts](harmonic-projection.md) · [Finite question](flag-balance.md)
 
+**CP-118 update.** [CP118-V](prime-balance.md) refutes CP115-B at two and three, and [CP118-R](collective-loss.md) refutes the general subspace rank formula there even with one scalar row. The implications below retain their stated hypotheses. The unconditional scalar descent and the need to compare actual ranks remain.
+
 **Conditional result.** We reduce a whole class of comparisons on the original unequal-weight model to [CP115-B (1)](flag-balance.md). The condition concerns one complete auxiliary flag on a finite tensor power and three numbers. The conclusion allows a different shift in **each** occurrence of a color, arbitrary scalar matrices, arbitrarily many simultaneous levels, and any fixed field. It includes the projected four-cut problem. We do not assume that the equal-weight and harmonic rank laws agree. Indeed the [flat divergence](flat-divergence.md) prevents the proposed conclusion on all those integral labels.
 
 ## 1. The rank formula
