@@ -155,3 +155,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-116](CP-116-ordered-paths.md) proves an ordered all-prime bound for three moving flags per factor and divergent cost on four flat Gaussian cuts. It isolates the projected map to test on harmonic weights.
 
 - [CP-117](CP-117-harmonic-projection.md) bounds harmonic four-cut costs through log modulus 24, proves fixed-prime convergence and reduces the ordinary degree for arbitrary repetitions on one packet to finite flag balance.
+
+- [CP-118](CP-118-small-primes-and-crossings.md) disproves variance balance and the minimal three-cut rank formula at two and three, gives a single-modulus detector for the torsion price, and integrates the [Support CP-S18 audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/34ca5f277db074f30787729f53ee217f60adce68/checkpoints/CP-S18-serious-integers.md) of Serious Integers with a new obstruction modulo four.
