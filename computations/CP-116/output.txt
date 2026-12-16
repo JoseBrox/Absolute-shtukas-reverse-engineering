@@ -1,0 +1,14 @@
+p=101, n=1133: character check, kernel lower bound per 10^12 = 19593 (rounded down)
+p=103, n=1179: character check, kernel lower bound per 10^12 = 19348 (rounded down)
+p=107, n=1273: character check, kernel lower bound per 10^12 = 19835 (rounded down)
+p=127, n=1793: character check, kernel lower bound per 10^12 = 19573 (rounded down)
+fourth cut: 1785 moment identities, binary cube splitting and probability bounds
+strict cuts (length, rational rank, binary nullity) [(3, 1, 1), (5, 6, 4), (7, 29, 15)]
+100 primitive opposite pairs with determinant 5^k
+n=1  27 flat triples: unit sum pivots and rational intersections
+n=2  64 flat triples: unit sum pivots and rational intersections
+n=3  125 flat triples: unit sum pivots and rational intersections
+n=4  216 flat triples: unit sum pivots and rational intersections
+(2,)  24 orders, 240 matching Smith lists, 70 nontrivial, 13 changes of exiting color
+(3,)  10 orders, 130 matching Smith lists, 46 nontrivial, 10 changes of exiting color
+(2, 1)  16 orders, 256 matching Smith lists, 66 nontrivial, 12 changes of exiting color
