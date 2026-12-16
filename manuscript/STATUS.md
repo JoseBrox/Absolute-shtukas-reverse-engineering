@@ -1,5 +1,7 @@
 # Claim and proof status ledger
 
+**Current baseline: 16 December 2026, through CP-122.** The [CP-121](#cp-121-current-status) and [CP-122](#cp-122-current-status) entries give the present foundation and contribution status. See [Chapter 66 §17](66-adelic-bodies.md#17-evaluation-degree-and-the-cp-122-boundary) for the next shared-bit-flag target. The original harmonic rational kernel, full alphabet action, general intrinsic planar comparison and full arithmetic foundation remain open. The older entries preserve the scope of each checkpoint; later entries may resolve or correct earlier gaps.
+
 Vocabulary:
 - **Known:** established background with a suitable reference.
 - **Proved here:** a complete mathematical argument is written here; independent review and formal verification are separate fields.
@@ -556,6 +558,8 @@ No major conjecture is independently established in this initial record. No Lean
 - **Open.** Equality of the rational and all infinite-depth readings on the original harmonic packet, the comparison for two unrestricted interacting factors on the new letters, simultaneous mixed-alphabet actions, general planar placements and the full foundation.
 - **Verification.** [Exact checks](../computations/CP-120/output.txt) passed. See [CP-120](../checkpoints/CP-120-all-primes-and-new-flags.md) for scope, dependencies and next steps. No independent review or formal verification of the new proofs.
 
+<a id="cp-121-current-status"></a>
+
 ## CP-121 · 16 December 2026 · F0.7a / F0.7b
 
 - **Proved here, scoped.** [CP121-H](../research/intrinsic-comparison/uniform-shifts.md) makes the shift rank estimate uniform in the other dimensions. [CP121-U](../research/intrinsic-comparison/product-universality.md) proves simultaneous product limits, primitive recovery and agreement of rational and infinite-depth ranks for every finite number of packets. One color is used per active packet in a column and the cuts are down-sets.
@@ -565,6 +569,8 @@ No major conjecture is independently established in this initial record. No Lean
 - **Proved, scoped.** [CP121-A](../research/intrinsic-comparison/ulam-second-audit.md) confirms the measurable finite-fibre exclusion in the last question of Problem 12.1 and proves a finite test for each dimension bound. For the other Support results see the graded scope table. The analytic implication is conditional.
 - **Open.** Amalgamation over shared noncommuting flags and arbitrary simultaneous alphabet changes, the sharp mixed ordered constant, finite support on products, the original harmonic rational comparison, general planar placements and the full foundation.
 - **Verification.** [Exact checks](../computations/CP-121/output.txt) passed. The dimension-three length-seven example uses rational elimination. General proofs await independent review. No formal verification. [Checkpoint](../checkpoints/CP-121-interacting-packets-and-completion.md).
+
+<a id="cp-122-current-status"></a>
 
 ## CP-122 · 16 December 2026 · F0.5c / F0.7a / F0.7b
 

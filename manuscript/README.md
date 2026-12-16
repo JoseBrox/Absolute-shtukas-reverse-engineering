@@ -2,6 +2,8 @@
 
 This modular manuscript is the main technical record. It is not a completed theory. Each chapter states what is known, proved here, or conjectural. The [status ledger](STATUS.md) is authoritative for the local proof status; [references](../references.md) gives public sources. The [intellectual origins and attribution](../README.md#intellectual-origins-and-attribution) section identifies the major antecedents. Chapter-level notes and citations identify direct inputs versus related literature; an argument marked proved here is not a claim of priority.
 
+**Current reading path (16 December 2026, through CP-122).** Begin with [Chapter 65](65-witt-frobenius.md) (integral Witt and Frobenius objects) and [Chapter 66](66-adelic-bodies.md) (the filtered-label common comparison, noncommuting product geometry and its boundaries). The [CP-121](../checkpoints/CP-121-interacting-packets-and-completion.md) theorem dossier gives uniform rational and fixed-depth ranks and the all-prime degree on generated interacting rows. The [CP-122](../checkpoints/CP-122-support-triage-and-comparison-corrections.md) audit adds scoped contributor results and corrections, with no change to the central open problem: a common integral model of the full sixteen-letter frames over their shared bit flags. See the [operative programme](../MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) for the next gates. The older chapters remain proofs and calibration tests on their stated domains.
+
 **Contributions incorporated in CP-122.** We thank Charles Hoskinson ([`CharlesHoskinson`](https://github.com/CharlesHoskinson)) for the level-one theorem, IR79a cutoff correction, matching and evaluation arguments, and quadratic lower bound for ramification torsion. See [research contributions](../README.md#research-contributions) and the [proof and review record](../checkpoints/CP-122-support-triage-and-comparison-corrections.md) for attribution, the results independently extended here and the remaining conditions.
 
 | Chapter | Subject |
@@ -72,5 +74,6 @@ This modular manuscript is the main technical record. It is not a completed theo
 | [63](63-cofiber-continuous-inertia.md) | Continuous inertia torsion of ramified Frobenius cofibers |
 | [64](64-compact-type-smoothing.md) | Separating genus-two smoothing, relative frames and higher-plane comparison |
 | [65](65-witt-frobenius.md) | Absolute shtukas with Witt operations, Frobenius-compatible laws, sharp residue precision and determinant normalization |
+| [66](66-adelic-bodies.md) | Common filtered-label comparison, independent noncommuting packets, arithmetic degrees, alphabet descent, completion and evaluated matching; remaining foundational gates |
 
 For a shorter explanation read the [guide](../GUIDE.md). For deductions of assumed arithmetic targets read [consequences](../consequences/README.md). Stable identifiers (F0.3, L1, etc.) facilitate review and should not be recycled.

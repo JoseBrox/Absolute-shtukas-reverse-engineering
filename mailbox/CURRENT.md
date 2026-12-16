@@ -1,6 +1,6 @@
 # Current research assignments
 
-16 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-121](../checkpoints/CP-121-interacting-packets-and-completion.md)
+16 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-121](../checkpoints/CP-121-interacting-packets-and-completion.md) · [CP-122 audit](../checkpoints/CP-122-support-triage-and-comparison-corrections.md)
 
 ## Two roles, one research queue
 
@@ -20,6 +20,8 @@ Construct absolute shtukas as a common foundation for Alpöge, Anonymous and Cla
 5. **Keep the other arithmetic tests available.** For M41697 retain the first-stage deficit, lower relation cutoff and finite forbidden integer through the integer-to-field reduction. For Artin test the centered Frobenius estimate at the CP110-A tolerance, first on the sparse sequence under ERH, including the [signed grid readings](../research/intrinsic-comparison/serious-refinements.md). These targets do not replace the field construction.
 
 ## Dependencies and workflow
+
+The CP-122 disposition records the contributor and Support integrations and closures without merge; the mathematical queue is unchanged. The new [PR #57](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/57) (artuskg, `6deaeaf9a1655b923f0ba33370a0180f9d9059f5`) is a P2/A2 contribution pending independent review and maintainer disposition, with no adoption or claim promotion. The [operative plan](../MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) states the acceptance gate for the shared-bit-flag problem.
 
 Use [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) for specialist pins and [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md) for provenance. Read the actual source and state all external inputs. Refresh heads before publication. No self-approval or merge. Earlier branch assignments are archived below for reference.
 
