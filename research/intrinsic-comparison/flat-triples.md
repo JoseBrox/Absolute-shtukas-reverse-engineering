@@ -2,6 +2,8 @@
 
 Main/D · F0.7a / F0.7b · [Checkpoint](../../checkpoints/CP-114-random-flags-flat-triples.md) · [Mixed charts](random-flags.md) · [Harmonic comparison](pascal-boxes.md)
 
+**Subsequent result.** [CP115-D](strict-tail.md) proves strict separation of the harmonic and flat three-arm relation dimensions throughout the open low region. The proposed lower bound at the flat tail therefore fails for harmonic weights. See [CP115-A](gap-prices.md) for updated arithmetic ranges.
+
 Use the tensor of integral planes with high lines the two axes and the diagonal, as in [CP113-T](three-cut-cost.md). The **flat** law gives every position the same positive absolute score amplitude. It produces Gaussian readings in the limit. No alignment, sign condition or size bound is imposed on the three cutoffs. The harmonic law has unequal amplitudes. We do not replace that law inside a pre-existing diagram.
 
 **Theorem.** For every flat stage, the low triple quotient $T$ of CP113-T and its dual-high version vanish. All three cuts together split integrally into lines and marked planes at every threshold. Arbitrary repetitions of the three rows, disjoint packets, scalar conditioning independent of the word choices, and arbitrary successive integral columns satisfy the ordinary all-prime inequality with no starting entropy. The quadratic, ordered and degree conclusions of [CP113-G §3](moving-arms.md) hold on these templates with their stated assumptions. At Gaussian scale we compute the full distribution of those templates.

@@ -58,7 +58,7 @@ $$
 $$
 Here $-5.50<d<-5.49$, so the middle two terms together are nonnegative. On $[s_0,1.8]$ the function $D$ is concave, with $D(s_0)>-0.0044$ and both $D(1.32),D(1.8)>0$. For $0.5\le s\le s_0$ we have $q-1\ge\phi(x_0)(s_0-s)$ by the preceding averaging inequality. Therefore the first three terms in (3) are at least
 $$
-      D(s_0)+[C+(K+d)\phi(x_0)-K\phi(0.5)](s_0-s)
+      D(s_0)+[C+(K+d)\phi(x_0)-K\phi(0.5)]\,(s_0-s)
        \ >\ -0.0044+0.45(s_0-s).
 $$
 This suffices outside $1.26<s<1.32$, and the shortfall anywhere left is at most $0.0044$.

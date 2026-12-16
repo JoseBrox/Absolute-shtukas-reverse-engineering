@@ -4,6 +4,8 @@
 
 Starting main and D head e29110b2187b9e3e9e722527a023f3795ce4891b. Serial continuation under D-019. Support S-020 unchanged at 4d03c02269da0e02aa0e4bf7deacd87240fb0415 (issue 49, draft 50), T08 at 13f0107c7867357e07616d4e23a65e3d368a3204 and S16 at d0f4a72555563c800b69e19759c336e85bcc71d4. Main/D alone. No PR approval or merge. Proofs await independent review. No formal verification.
 
+**Subsequent result.** [CP-115](CP-115-strict-harmonic-gap.md) refutes the proposed rational lower bound in §3 on the entire strict low region. The flat theorem, harmonic upper bounds and direct Pascal matrix route here remain valid.
+
 **Decision.** Use random integral subspaces for mixed moves. Keep two Gaussian laws explicitly distinguished. The flat law gives an actual all-prime arithmetic model on triples, including the balanced arms of the new geometry. For the original harmonic weights the new estimates control all primes at bounded combined depth and isolate a rational rank question. The uniform cost estimate for that group remains open.
 
 ## 1. The mixed move

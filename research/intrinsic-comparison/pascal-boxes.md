@@ -2,6 +2,8 @@
 
 Main/D · F0.7a / F0.7b · [Checkpoint](../../checkpoints/CP-114-random-flags-flat-triples.md) · [One weight class](flat-triples.md) · [Reflection bound](reflected-cuts.md)
 
+**Subsequent result.** [CP115-D](strict-tail.md) proves strict separation of the harmonic and flat three-arm relation dimensions throughout the open low region. The proposed lower bound at the flat tail therefore fails for harmonic weights. See [CP115-A](gap-prices.md) for updated arithmetic ranges.
+
 The flat calculation can be used on unequal weights at the cost of retaining several layer indices. Here is a sufficient arithmetic problem for the **original** harmonic model. The number of indices needed for a fixed relative precision is logarithmic in the stage length. The resulting matrices can still be large. The proof gives inequalities in the correct direction at every modulus.
 
 ## 1. The finite reduction

@@ -149,3 +149,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-113](CP-113-crossed-geometry.md) constructs crossing sixteen-letter charts, proves a mixed product obstruction and reduces the arithmetic of three arbitrary Gaussian cutoffs to one finite group.
 
 - [CP-114](CP-114-random-flags-flat-triples.md) transports the mixed product witness, proves zero extra torsion for flat triples and bounds the original harmonic groups by reflection and Pascal matrices.
+
+- [CP-115](CP-115-strict-harmonic-gap.md) disproves the proposed harmonic relation equality, strengthens finite-modulus prices and gives a sufficient finite flag problem for zero limiting cost.

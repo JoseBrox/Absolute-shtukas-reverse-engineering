@@ -2,6 +2,8 @@
 
 Main/D · F0.7a / F0.7b · [Checkpoint](../../checkpoints/CP-114-random-flags-flat-triples.md) · [Definition of the group](three-cut-cost.md) · [Flat theorem](flat-triples.md)
 
+**Subsequent result.** [CP115-D](strict-tail.md) proves strict separation of the harmonic and flat three-arm relation dimensions throughout the open low region. The proposed lower bound at the flat tail therefore fails for harmonic weights. See [CP115-A](gap-prices.md) for updated arithmetic ranges.
+
 For the original harmonic Gaussian cuts we bound the number of generators of $T$ **uniformly over primes**, by a single tail at the **sum** of the standardized cutoffs, less the rational relation mass. This strengthens the finite-modulus estimate and covers repeated low triples with arbitrary coefficients. Generator counts alone do not control the sum of all primary lengths.
 
 ## 1. A unit minor from paths above a barrier
