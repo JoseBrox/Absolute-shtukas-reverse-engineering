@@ -1,0 +1,12 @@
+Quadratic descent: 176 coordinates including d = 0
+Line counts: 4096 triples, 3375 margin classes
+F_25: five orbit values, 1 + sqrt(3) nonsquare
+Overhead 0: first k above 3/4, jet 1, exact 44
+Overhead 2: first k above 3/4, jet 24, exact 69
+Overhead 4: first k above 3/4, jet 47, exact 94
+Overhead 6: first k above 3/4, jet 70, exact 119
+Overhead 8: first k above 3/4, jet 93, exact 143
+Formal jet mod 5, i=2: 133 class moments, known through at least 127
+Formal jet mod 5, i=3: 133 class moments, known through at least 127
+Formal jet mod 13, i=5: 133 class moments, known through at least 127
+Formal jet mod 13, i=8: 133 class moments, known through at least 127
