@@ -74,3 +74,14 @@ python3 -B computations/CP-122/check.py | diff -u computations/CP-122/output.txt
 1. Return to the common bit flags in [CP121-X §6](../research/intrinsic-comparison/alphabet-descent.md). Check any proposed matching criterion on actual intermediate lists and all row maps.
 2. Retain CP122-Q for a separate check of the regulator and the simultaneous family. Keep the two upper obligations on the square part and class part explicit.
 3. Carry the corrected bound into any later reactivation of the proof-search branch. No merge is needed for use on main.
+
+## 5. Maintainer disposition
+
+16 December 2026. At main head 1a7be335f4cea58c1afa644575978ace939815c7, the maintainer authorized closing PRs 22 and 23 after explicit appreciation and credit for Charles Hoskinson's contributions, and closing other fully adjudicated PRs. All sixteen open PRs were confirmed unchanged from the audited pins above. The administrative decisions are:
+
+- [PR #22](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/22), `a47b418da29840fdd2f058ee33a03018c8d219c2`: close without merge. CP122-L incorporates its level-one theorem with attribution and adds extensions.
+- [PR #23](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/23), `c4580d6659912f647c77c4be673b0ba1ad89502a`: close without merge after selective integration. The jet cutoff, CP122-M and CP122-Q have credited proof records. The 1,532-file corpus includes material outside the reviewed subset and remains preserved at the pinned head. Closure means the broad contribution has been dispositioned, with other proposals deferred to focused review, and does not certify every claim.
+- [PR #54](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/54), `adcf4c8465e3e6f7325abf3249ac11c0f37c1569`: close without merge. CP-121 adjudicates CP-S19 with original citations and the frozen PDF.
+- [PR #56](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/56), `980454c45171baa6cd91b5ca4a1af1ec5a24f7c6`: close without merge. CP-122 implements the erratum and adjudicates CP-S20, with the original handoff pinned.
+
+The twelve archival PRs in §3 remain open because their distinct material has not been fully adjudicated. Read their pinned checkpoints before reusing them. For the large C, H, T and independent branches, extract focused theorems while preserving the original working histories. For the other Support/independent records, decide each outstanding scoped claim and record adoption, a counterexample, or deferral. No branch deletion, approval or merge is authorized by this decision. The [current programme](../MASTER_PLAN.md) remains unchanged.
