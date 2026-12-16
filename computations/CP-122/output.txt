@@ -1,0 +1,5 @@
+Jet threshold, insufficient and repaired 10000
+Quadratic local tests, dyadic tests, prime powers, mixed inputs 1380 200 19 203
+Fourier support minima and metric separation 9
+Conic box rank modulo 101 20
+Two-root loss constants and valid F4 rectangles 3/43 96
