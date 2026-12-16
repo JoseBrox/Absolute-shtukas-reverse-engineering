@@ -159,3 +159,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-118](CP-118-small-primes-and-crossings.md) disproves variance balance and the minimal three-cut rank formula at two and three, gives a single-modulus detector for the torsion price, and integrates the [Support CP-S18 audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/34ca5f277db074f30787729f53ee217f60adce68/checkpoints/CP-S18-serious-integers.md) of Serious Integers with a new obstruction modulo four.
 
 - [CP-119](CP-119-rational-and-primary-ranks.md) computes the rational and arithmetic parts on a two-scale family, proves convergence at every fixed primary depth and shows that finite harmonic price requires a positive rational deficit.
+
+- [CP-120](CP-120-all-primes-and-new-flags.md) proves persistent rank loss at every prime on the original letters and constructs integral flags with a full ordered comparison and finite primary support on one packet, with extensions to interacting products.
