@@ -3,3 +3,4 @@ Pair errors over prime-power rings: 90
 Complete F2^3 flag triples and strict pairing inequalities: 9261 5124
 Split-prime checks on both components: 168
 Subgroups in the edit example, exact budget comparisons: 54 24
+Nested profile budgets over both edit classes: 408

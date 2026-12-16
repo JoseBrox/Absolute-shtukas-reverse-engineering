@@ -152,6 +152,36 @@ def budget():
     print("Subgroups in the edit example, exact budget comparisons:", len(subgroups), tests)
 
 
+def nested_profiles():
+    # Five equal intervals and a divisible chain. Replacing a slope by one
+    # minimizes every scalar reading on its interval. The whole plane has
+    # the same zero readings and costs one rank in place of two.
+    from math import prod, gcd
+    slopes = (360, 60, 12, 4, 2)
+    assert all(x % y == 0 for x, y in zip(slopes, slopes[1:]))
+    moduli = [m for m in range(1, 361) if 360 % m == 0]
+    masks = list(product((0, 1), repeat=len(slopes)))
+    tests = 0
+    for m in moduli:
+        residuals = [prod(gcd(a, m) for a, deleted in zip(slopes, mask)
+                          if not deleted) for mask in masks]
+        for cost in (1, 2):
+            for budget in range(cost*len(slopes)+1):
+                best = min(r for mask, r in zip(masks, residuals)
+                           if cost*sum(mask) <= budget)
+                clip = budget // cost
+                by_layers = prod(p**max(0, sum(a % q == 0 for a in slopes)-clip)
+                                 for p, q in [(2, 2), (2, 4), (2, 8),
+                                              (3, 3), (3, 9), (5, 5)] if m % q == 0)
+                assert best == by_layers == prod(gcd(x, m) for x in slopes[clip:])
+                tests += 1
+    # On two equally large cells with slopes 2 and 3, either single
+    # deletion leaves a nonunit, despite both marginal clips being zero.
+    assert min(prod(a for a, d in zip((2, 3), mask) if not d)
+               for mask in product((0, 1), repeat=2) if sum(mask) <= 1) == 2
+    print("Nested profile budgets over both edit classes:", tests)
+
+
 if __name__ == "__main__":
     assert __debug__
     grids()
@@ -159,3 +189,4 @@ if __name__ == "__main__":
     flags()
     split()
     budget()
+    nested_profiles()

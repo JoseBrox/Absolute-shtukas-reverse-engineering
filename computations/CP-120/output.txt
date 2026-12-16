@@ -1,0 +1,7 @@
+p, bins, certified lower millionths 2 3 18551
+p, bins, certified lower millionths 3 11 10981
+p, bins, certified lower millionths 5 25 7345
+p, bins, certified lower millionths 7 41 6046
+Shift basis dimension and pivot tables verified 500 36
+Scalar paths and fractional interval entries verified 80 89
+Two-row primary prices by independent lattice enumeration 144
