@@ -2,5 +2,6 @@ Exact residual squared lengths and dyadic prefix checks 378 1023
 Leading wedge tests 499
 Aggregate decreasing paths and nonmonotone individual columns 450 270
 Nonuniform ordered four-letter triples and recovered orbits 3250 248
+Prime binary diagrams, distinct two-factor size laws 241 29161
 Permutation walks, dimension, length and nodes checked 2 3 4
 Permutation walks, dimension, length and nodes checked 3 7 660

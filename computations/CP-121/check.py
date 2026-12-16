@@ -171,6 +171,30 @@ def alphabet():
     print("Nonuniform ordered four-letter triples and recovered orbits",total,len(seen))
 
 
+def binary_products():
+    # A and B label the smaller sides on each prime factor.
+    # Include coincident binary partitions and powered ratios such as 4:1.
+    from itertools import combinations_with_replacement
+    choices = []
+    for p in (3,5,7,11,13):
+        for a,b in product(range(1,1+p//2),repeat=2):
+            for both in range(min(a,b)+1):
+                cells = ((a,b,both),(a,p-b,a-both),
+                         (p-a,b,b-both),(p-a,p-b,p-a-b+both))
+                assert both*p!=a*b
+                choices.append(tuple(e for e in cells if e[2]))
+    seen = set()
+    for X,Y in combinations_with_replacement(choices,2):
+        counts = {}
+        for (u,v,m),(x,y,n) in product(X,Y):
+            k = (u*x,v*y)
+            counts[k] = counts.get(k,0)+m*n
+        key = tuple(sorted(counts.items()))
+        assert key not in seen
+        seen.add(key)
+    print("Prime binary diagrams, distinct two-factor size laws",len(choices),len(seen))
+
+
 def walk(d,depth):
     # Unknowns: beta, <v,p v> for p modulo inversion excluding id, constant last
     P=list(permutations(range(d)))
@@ -235,5 +259,6 @@ if __name__ == "__main__":
     wedges()
     paths()
     alphabet()
+    binary_products()
     walk(2,3)
     walk(3,7)
