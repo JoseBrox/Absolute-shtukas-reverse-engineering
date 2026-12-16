@@ -163,3 +163,5 @@ When a checkpoint is resolved, retain it as an audit trail and link the subseque
 - [CP-120](CP-120-all-primes-and-new-flags.md) proves persistent rank loss at every prime on the original letters and constructs integral flags with a full ordered comparison and finite primary support on one packet, with extensions to interacting products.
 
 - [CP-121](CP-121-interacting-packets-and-completion.md) proves the comparison for two unrestricted interacting packets and agreement of rational and infinite-depth ranks on finite products. Changes of alphabet between product descriptions and a scalar gluing are proved. The Ulam and Support CP-S19 audit gives a completion obstruction, a changed torsion axiom and finite-dimensional tests. Global amalgamation remains open.
+
+- [CP-122](CP-122-support-triage-and-comparison-corrections.md) adjudicates CP-S20, corrects the IR79a jet test, proves level and matching refinements, and extends the contributor's lower bound for quadratic ramification torsion to several primes on one family. The global upper bound and the common alphabet problem remain open.
