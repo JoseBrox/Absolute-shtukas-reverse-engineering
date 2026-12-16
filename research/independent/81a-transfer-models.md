@@ -136,7 +136,9 @@ $$
  b_Z=A(b(\ell_0+6\omega)-1+2s\omega q_Z).
 $$
 
-Require $4\omega A\ge2ms+2$ and $\min(b_Y,b_Z)\ge s(2ms+1)$. The two excesses $\omega(6a+2s q_Y),\omega(6b+2s q_Z)$ must be at most a prescribed positive rational $\delta$.
+Require $2\omega A\ge2ms+2$ and $\min(b_Y,b_Z)\ge s(2ms+1)$. The two excesses $\omega(6a+2s q_Y),\omega(6b+2s q_Z)$ must be at most a prescribed positive rational $\delta$.
+
+**Cutoff correction (CP-122).** [CharlesHoskinson, PR 23, round 137](https://github.com/CharlesHoskinson/Absolute-shtukas-reverse-engineering/blob/c4580d6659912f647c77c4be673b0ba1ad89502a/research/comparison-notes/rounds/137/Cutoff.md), confirmed by [Support/S, CP-S20](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/980454c45171baa6cd91b5ca4a1af1ec5a24f7c6/mailbox/replies/S-020-CP-S20.md) and Main/D. The previous condition $4\omega A\ge 2ms+2$ only controlled the retained factor. The [retraction truncation](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L8521-L8533) guarantees agreement through $2\omega D=2\omega A P$, which must cover $(2ms+2)P$. For $m=1,s=2,\omega A=2$ the old test passed but only $4P$ of the required $6P$ followed. Keep $\omega$ fixed and double an otherwise admissible old $A$. This preserves divisibilities, halves $h_*$, doubles both $b$'s and leaves the excesses unchanged. Apply (A2) to get (A3) again for the new sets. This repairs this numerical implication only. Use the corrected test in every invocation of this sentence.
 
 ### Conclusion of the geometric sentence
 
