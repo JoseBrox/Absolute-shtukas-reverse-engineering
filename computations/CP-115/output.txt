@@ -1,0 +1,6 @@
+three simultaneous quotient tables certified by unit minors and 231 variance checks
+central inequalities and tangent certified, old ratio in (19.45,19.5)
+42 outer rectangles, minimum ratio bounded below by 1975 / 100
+strict correction and price ranges certified, including log M = 1130 and 282
+direct graded bounds over Q and characteristics 2,3,5 260 strict 83 inputs with rank change at 2 1
+repeated low controls, by k [(0, 7), (1, 23)] moduli 9
