@@ -12,6 +12,12 @@ This is a new bounded request under [CURRENT](../mailbox/CURRENT.md), [S-020](..
 
 The [source record](../references.md#cp-s19) pins the 36-page *Arithmetic shtukas over Spec Z*. Its §12 leaves existence open. Its [I] is the different numerical paper already compared in [CP-108](CP-108-support-audit.md). The new article attempts to realize the separate rank diagrams in one abelian category with integral models. Its own Appendix A places the old numerical degree on constructible spaces. Nothing here refutes the old numerical existence assertions or the project's finite packet method.
 
+## Update at CP-120
+
+The review branch now includes [Main's CP-120](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/fc4b67839590df3ffb6b6145dc43ed9d69194a17). [CP-S19-L](../research/intrinsic-comparison/ulam-two-flag-completion.md) proves the two-color rank hypothesis directly for Main's shift flags. The rank completion of the expressions on those two flags consists of measurable rational subspaces on an interval, with the primary losses integrated pointwise. One graph projection realizes every decreasing primary array bounded by one with only finitely many layers above each positive tolerance. Even zero excess at infinite depth for every prime and vanishing large-prime excess allow infinite total cost. For the nested realization we compute the exact price after a rank edit, including the sharper restriction that the competitor remain a graph. This is compatible with CP120-U on fixed expressions.
+
+The original harmonic and new shift letters must be distinguished. The original rational share is still unknown. The stronger balanced bound below uses [CP120-R](../research/intrinsic-comparison/radial-loss.md). The shift pair calculation does not address three coupled colors or unrestricted interacting products.
+
 ## 1. Decisions for the common foundation
 
 1. **[CP-S19-N](../research/intrinsic-comparison/ulam-bounded-torsion.md), proposed negative answer to the existence part of Problem 12.2 as printed.** Z2 requires one integer killing the defect of a fixed projected saturated subobject. Two independent Gaussian cuts provide a staircase of rectangles each with a positive exclusive rank. Join their graphs of integer slopes in two rows. A different prime in each slope forces the single projection defect to have infinitely many bad primes. Fast powers of just one prime already force unbounded length. The argument only needs G2–G4 on two indicators, the rank and saturation calculus and monotone completeness. The finite approximations are consistent with finite but arbitrarily large individual prices. Check this first.
@@ -33,12 +39,13 @@ The disjoint-support construction in §8 works in a ranked fibre when the rank-p
 Run with Python 3.12.16 standard library and assertions enabled, from the repository root.
 
     python3 -B computations/CP-119/check.py | diff -u computations/CP-119/output.txt -
+    python3 -B computations/CP-120/check.py | diff -u computations/CP-120/output.txt -
     python3 -B computations/CP-S19/check.py | diff -u computations/CP-S19/output.txt -
 
-The CP-119 check reproduced its recorded output. [New code](../computations/CP-S19/check.py) and [expected output](../computations/CP-S19/output.txt) check 349,524 two-flag grid cells, 90 pair errors over prime-power rings, all 9,261 complete flag triples in binary dimension three (5,124 strict pairing inequalities), 168 split prime tests on Gaussian integers and all 54 subgroups of the specified mixed finite abelian example for 24 budget comparisons. No computation is used to infer a universal obstruction.
+The CP-119 and CP-120 checks reproduced their recorded outputs. [New code](../computations/CP-S19/check.py) and [expected output](../computations/CP-S19/output.txt) check 349,524 two-flag grid cells, 90 pair errors over prime-power rings, all 9,261 complete flag triples in binary dimension three (5,124 strict pairing inequalities), 168 split prime tests on Gaussian integers and all 54 subgroups of the specified mixed finite abelian example for 24 budget comparisons. The supplement checks 408 edit budgets for nested slopes and a failure of simultaneous removal on nonnested slopes. No computation is used to infer a universal obstruction.
 
 ## 4. Ordered continuation
 
 1. Independently audit N, especially the direction of the integral preimage and containment modulo every $p^h$. Then retain D's weaker local interface if accepted.
-2. On the actual three-cut labels compute or upper-bound $r_0$ and the two terms in M (3). Already $\rho\ge r_{2,\infty}-r_0>0.014-r_0$ at the balanced point. A zero distance would leave the full price series open. The analogous projected fourth cut needs its own reading.
+2. On the actual three-cut labels compute or upper-bound $r_0$ and the two terms in M (3). Already $\rho\ge r_{2,\infty}-r_0>0.0185-r_0$ at the balanced point. A zero distance would leave the full price series open. The analogous projected fourth cut needs its own reading.
 3. Test whether any permitted family of simultaneous modifications can retain the Smith improvements in M and still obey the compatibility and degree requirements. Keep E's field extension estimates separate from arithmetic existence. Audit G, R and A independently. No change of the ledger before review.

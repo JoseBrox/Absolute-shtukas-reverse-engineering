@@ -53,9 +53,9 @@ If $\epsilon<r_*-r_0$ the lower bound is infinite, since every $t_{p,h}\ge r_*$ 
 
 For the three harmonic inputs, $u$ is addition and the ordinary normalized fixed readings have precisely the form above. Apply the deterministic version to deterministic harmonic packets. For the random version the common comparison in CP119-H must hold in mean absolute error, as follows when the sorted score comparisons bound both differences by errors tending to zero in mean. Alternatively retain that condition explicitly. At the balanced threshold the distance to any finite-cost presentation obeys
 $$
-               \rho\ \ge\ r_{2,\infty}-r_0\ >\ 0.014-r_0
+               \rho\ \ge\ r_{2,\infty}-r_0\ >\ 0.0185-r_0
 $$
-by CP119-P. In particular if a future rational upper bound is strictly less than $0.014$, changes of vanishing rank cannot rescue the price. Even if the fixed-prime limits all agree with $r_0$, the large-prime limsup in (3) matters. If $\rho=0$, a finite-price approximation exists at every positive radius for this one presentation, even if its own series diverges.
+by [Main’s CP120-R](radial-loss.md), improving the CP119-P bound. In particular if a future rational upper bound is at most $0.0185$, changes of vanishing rank cannot rescue the price. Even if the fixed-prime limits all agree with $r_0$, the large-prime limsup in (3) matters. If $\rho=0$, a finite-price approximation exists at every positive radius for this one presentation, even if its own series diverges.
 
 For the projected cut of [CP117-P](harmonic-projection.md) one can apply the unrestricted calculation to the **graph** of the map and its second projection. A primitive graph of an integral map projects to its integral image. An enlarged graph need not be a graph any longer. This gives bounds for actual constrained competitors only after the metric of the allowed edits has been compared with graph distance.
 
