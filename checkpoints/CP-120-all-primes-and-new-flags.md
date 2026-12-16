@@ -23,6 +23,8 @@ The mechanism is conditioning on a common radius. Round to $k$ phases at $p$ and
 
 In particular the CP115-B condition quantified over all coefficient triples fails in **every positive characteristic**. If the rational harmonic kernel vanishes at balance, then every single prime has infinite cost in depth and the squarefree costs alone are also unbounded. If instead finite price holds, the equal-cut rational kernel must exceed $1.85\%$ of the ambient dimension, the infinite-depth readings must all equal it, and the remaining series in [CP119-P](../research/intrinsic-comparison/persistent-loss.md) must still fit the budget. The table gives lower bounds, not distinct values. The finite computations of CP-119 do not decide among these possibilities.
 
+**Extension to all thresholds.** [CP120-R2](../research/intrinsic-comparison/radial-merging.md) proves that at every prime the infinite-depth kernel exceeds the dimension count **exactly when all pair sums of thresholds are positive**. Otherwise an opposite pair fills and rational and primary readings agree with zero cost. In the strict region, finding just one triple at which the rational kernel reaches the dimension count would now settle the negative direction at every prime for that triple. The proof merges rational chains in stages on bounded-ratio representatives of the phase laws. The same strict criterion holds over the rationals for bounded-ratio arrays. More generally, a zero total rational kernel requires vanishing variance in every fixed-ratio window, a condition satisfied by harmonic weights.
+
 ## 2. A route that does not require resolving that dichotomy
 
 **Change the local flags and keep the arithmetic on the resulting integral lattices.** The original model and its replacement have the same normal one-color scores and opposite pair ranks. They differ already in three-color residue ranks. We can now prove the desired rational and infinite-depth equality on the replacement for every fixed scalar presentation on a common packet, including the projected fourth cut, all repetitions and arbitrary shifts. It also holds after the finite primitive operations below.
@@ -58,7 +60,7 @@ python3 computations/CP-120/check.py
 * Eighty deterministic scalar paths over the fields of two and three elements test the selection lemma against every subspace in dimension three. They include 89 fractional interval entries.
 * For 144 small two-row examples a second calculation enumerates candidate scalar lattices in triangular coordinates and uses determinant gcds. It matches the projective class formula including the displayed example.
 
-The exact checks test the estimates and some delicate finite steps. The tensor limits, variational identity, lattice recovery and product argument are mathematical proofs requiring independent scrutiny. In particular review the local lattice minimum in CP120-V §2, the jump at a tight subspace in §3, the two precisions in CP120-U §3 and the homomorphism lift in CP120-X §2.
+The chain merging in CP120-R2 is an analytic proof. Check the two containments through the successive rational splittings and the conditional displacement estimate (4) in particular. The exact checks test the estimates and some delicate finite steps. The tensor limits, variational identity, lattice recovery and product argument are mathematical proofs requiring independent scrutiny. In particular review the local lattice minimum in CP120-V §2, the jump at a tight subspace in §3, the two precisions in CP120-U §3 and the homomorphism lift in CP120-X §2.
 
 ## 5. Next steps
 
