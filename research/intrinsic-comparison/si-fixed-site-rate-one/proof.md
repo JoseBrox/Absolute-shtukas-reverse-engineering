@@ -16,6 +16,36 @@ after summation. Its reduction is the $AB$ by $AB$ identity. Its determinant
 is therefore a unit and $AB\le N^2$. The individual cuts also give
 $A,B\le N$ by the same minor argument. This proves $R_K\le1$.
 
+### Finite non-attainment
+
+For one positive unassisted block the [paper audit](https://github.com/artuskg/serious-integers-public/blob/471f692392e80a5dd5f0b1b2d4cbff85cd45a385/attacks/wave-24/crossed_wires/audit.md?plain=1#L100-L106)
+of the Sylvester bound gives a stronger conclusion. The Walsh matrix
+$H$ is invertible since $HH^{\mathsf T}=NI$. Over $K((s))$ the four maps
+give $I_A\otimes I_B+sE$ after summation, with entries of $E$ in $K[[s]]$.
+Thus [Theorem 1.16 and Corollary 1.17(i)](https://github.com/artuskg/serious-integers-public/blob/471f692392e80a5dd5f0b1b2d4cbff85cd45a385/attacks/wave-24/repro/wires/rate.md#every-finite-score-is-strictly-smaller)
+give $A+B\le N+1$. Now $4AB\le(A+B)^2$. Since $AB$ is integral and
+$N$ is even for $n\ge1$,
+
+$$
+ AB\le\left\lfloor\frac{(N+1)^2}{4}\right\rfloor
+ =\frac{N(N+2)}4=2^{2n-2}+2^{n-1}<N^2.
+$$
+
+Hence $\log_2(AB)/(2n)<1$ at every positive finite copy count. This
+strict inequality is a paper corollary. The Lean proof of $R_K=1$ uses
+only the weaker flattening bound for its upper estimate.
+
+For $A=B$ we get $A\le N/2=2^{n-1}$, so the overhead $n-\log_2 A$ is
+at least one copy. The optimal sides at $n=1,2,3$ are $1,2,4$.
+For the first two, take $m=n-1$ and $k=1$ in §2. For the third, project
+legs $a,c$ of the rational $5\times4$ degeneration of
+[Theorem 1.14(a) and Corollary 1.17(ii)](https://github.com/artuskg/serious-integers-public/blob/471f692392e80a5dd5f0b1b2d4cbff85cd45a385/attacks/wave-24/crossed_wires/audit.md?plain=1#L133)
+onto the same four coordinates. This gives $4\times4$ over $\mathbb Q$
+and hence over $K$.
+
+The maximum product $M_K(n)$ for general $n$ remains open. Neither
+$M_K(n)=\Theta(N^2)$ nor $M_K(n)=o(N^2)$ is known.
+
 ## 2. SI-J. Finite jets over the ground field
 
 **Claim.** Let $m,k\ge0$, $n=m+k>0$ and $m<2^k$. There is a block

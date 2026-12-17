@@ -179,5 +179,9 @@ suffices. The four maps have pole orders at most $D_0=qH-1$.
 The triples $(H,D_0,3D_0)$ are $(193,37055,111165)$ and
 $(369,135791,407373)$. These bounds follow from the displayed formulas
 on paper. The checker also verifies the exponent inequalities and the
-scalar interpolation sign at zero. The square-block Lean theorem makes
-no assertion about these bounds.
+scalar interpolation sign at zero. The public [finite certificates](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/wires/finite.md)
+and [`wires/check_minors.py`](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/wires/check_minors.py)
+give a second check of the four determinants. The Lean 4.34.1 proof in
+[`RateJets.lean`](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/wires/RateJets.lean#L711-L787)
+covers SI-J and the rate supremum. It makes no assertion
+about these rectangular bounds.

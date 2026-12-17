@@ -3,7 +3,7 @@
 **SI-R1 · Proved here.** For every characteristic-zero field $K$, including
 every number field and $\mathbb Q$, the supremum of the normalized
 single-block scores is $R_K=1$. The maps act on the original four sites.
-The statement concerns a supremum. It leaves finite attainment open.
+No positive finite copy count attains this supremum.
 
 This research note addresses [F0.7b](../README.md) and the crossing test in
 [the operative plan](../../../MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122).
@@ -40,6 +40,13 @@ Define $R_K=\sup\{\log_2(AB)/(2n)\}$ over these realizations.
   give $A=B=2^m$ at $n=m+k>0$ whenever $m<2^k$. Take $m=k^2$, $k\ge5$,
   to get scores $k/(k+1)$. The $ab\mid cd$ flattening gives the matching
   upper bound one.
+- **Finite non-attainment · Paper corollary.** For one unassisted block,
+  [Theorem 1.16 and Corollary 1.17(i)](proof.md#finite-non-attainment)
+  give $A+B\le N+1$ and $AB\le N(N+2)/4<N^2$ for $N=2^n$, $n\ge1$.
+  Symmetric wires satisfy $A=B\le 2^{n-1}$, so the overhead is at least
+  one copy. The optimal sides are $1,2,4$ at $n=1,2,3$ respectively.
+  Restricting the three-copy $5\times4$ degeneration gives $4\times4$.
+  The general fixed-copy optimum remains open.
 - **SI-C · Proved here.** The [Kummer curve](proof.md#3-si-c-rectangles-from-a-multiquadratic-curve)
   gives $A_0=N-e-2g$ by degree and $A_1=N-e-g$ at a general point,
   each when positive, with $B=b=2^m$, $e=mb/2$, $g=1+(m-3)b/4$ and
@@ -77,21 +84,20 @@ bounded comparison, with no claim about other forks or later work.
 
 ## Sources and verification
 
-Adapted from *Serious Integers* by **artuskg**,
-[artuskg/serious-integers-public@3ce799d0a0aa1bf1a9eb4e20ad1e066b6499c196](https://github.com/artuskg/serious-integers-public/tree/3ce799d0a0aa1bf1a9eb4e20ad1e066b6499c196).
-See [E959–E964](https://github.com/artuskg/serious-integers-public/blob/3ce799d0a0aa1bf1a9eb4e20ad1e066b6499c196/attacks/wave-20/ACTIVE_ERRATA.md#L959-L964)
-and the [full claim records](https://github.com/artuskg/serious-integers-public/blob/3ce799d0a0aa1bf1a9eb4e20ad1e066b6499c196/attacks/wave-20/FIVE_BIN_FRONTIER_FULL.md#L5762-L5808)
+Adapted from [*Serious Integers*](https://github.com/artuskg/serious-integers-public/tree/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/wires) by **artuskg**.
+See [E959–E964](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-20/ACTIVE_ERRATA.md?plain=1#L959-L964)
+and the [full claim records](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-20/FIVE_BIN_FRONTIER_FULL.md?plain=1#L5874-L5920)
 `CLM-W24-E5R9-001`, `CLM-W24-T53SHARP-001` and `CLM-W24-T53RATE-001`.
 This contribution is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 The proofs have been reorganized, the field and residue conventions made
 explicit and the finite checks independently implemented. No endorsement
 is implied.
 
-The source records a Lean 4.34.1 kernel check for `Frozen.rate` in
-`RateJets.lean` importing `Frozen.lean`. The general theorem quantifies
-over `K : Type` with `Field K` and `CharZero K`. The public record gives
-the following SHA-256 identifiers for the sources. The cited Git tree
-contains the record, without the two source blobs.
+E964 records the Lean 4.34.1 kernel verification of $R_K=1$ in
+[`RateJets.lean`](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/wires/RateJets.lean#L711-L787), which imports
+[`Frozen.lean`](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/wires/Frozen.lean).
+The general theorem quantifies over `K : Type` with `Field K` and
+`CharZero K`. The public sources have the following SHA-256 digests.
 
 ```text
 e17314a3f71ff12359985ac623f25b4d24f1f67b33ed6090b1115fc75ab011f8  Frozen.lean
@@ -110,9 +116,10 @@ rate_rat : Frozen.rate ℚ = 1
 ```
 
 **Verification boundary.** The finite computations were run independently
-with Python 3.15.3. The kernel result is reported from E964. No fresh Lean
-build was performed for this note. It covers SI-J and SI-R1, leaving the
-rectangles and price calculation to the written proofs.
+with Python 3.15.3. The kernel check covers SI-J and the supremum SI-R1.
+The stronger bound $A+B\le N+1$ and finite non-attainment are paper
+results, as are the rectangular constructions and price argument.
+No fresh Lean build was performed for this note.
 
 ### Reproduction
 
@@ -125,10 +132,14 @@ rectangles and price calculation to the written proofs.
    python3 -IBS check_sharp_jets.py | diff -u sharp_jets_receipt.txt -
    ```
 
-2. For a kernel replay, use a clean writable directory with the two
-   source files matching the hashes above. Use Lean 4.34.1 with Mathlib
-   `d13f23b723b8a846827a245b89c10fc7d3f11612` and set `MATHLIB_LIB`
-   to the prepared import path including its dependencies.
+2. The public [replay instructions](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/README.md#offline-verification)
+   use [`replay.py --run wires`](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/replay.py) for the Lean modules
+   and [`wires/check_minors.py`](https://github.com/artuskg/serious-integers-public/blob/511ee1c09827dca99addd73bcae0400e07c731c7/attacks/wave-24/repro/wires/check_minors.py) for the separate
+   rectangular tests. To replay just the rate proof, put the two sources
+   matching the hashes above in a clean writable directory. Use Lean
+   4.34.1 with Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`
+   and set `MATHLIB_LIB` to the prepared import path including its
+   dependencies.
 
    ```bash
    set -euo pipefail
