@@ -364,3 +364,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-229](../checkpoints/CP-229-primitive-flags-exterior-restrictions.md) gives exact exterior readouts for the signed physical graph fragment at every prime, including literal coordinate projections. It separates these compatible ideals from the new kernel vectors that a nonflat receiver deletion can create.
 
 [CP-230](../checkpoints/CP-230-four-slot-all-prime-cycle-phase.md) upgrades the marked comparison to four slots with fixed common coefficients: at most one square phase per prime and depth remains, and cycle consistency exactly governs whether those marks glue.
+
+[CP-231](../checkpoints/CP-231-directed-native-projections.md) computes the exact native commutators of all six directed balanced projectors, solves the corresponding refinement inequalities and gives a marked prime-escape example despite unit commutator factors.
