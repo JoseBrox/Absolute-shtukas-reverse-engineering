@@ -715,3 +715,7 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 
 - Robert Rumely, [*Arithmetic over the Ring of All Algebraic Integers*](https://math.uchicago.edu/~shmuel/lg-readings/Rumley.pdf), J. Reine Angew. Math. 368 (1986), 127–133, for the primitive polynomial unit-value theorem.
 - Laurent Moret-Bailly, [*Groupes de Picard et problèmes de Skolem. I*](https://www.numdam.org/item/10.24033/asens.1581.pdf), Ann. Sci. École Norm. Sup. (4) 22 (1989), 161–179, Théorème 1.7 and §1.9, for the integral-point version over rings of integers. [CP-128](research/intrinsic-comparison/finite-grid-joint-witness.md) uses these for independent-conjugate specialization.
+
+## CP-131 · Further theorem source
+
+- Andrew Sutherland, [*The further theorems*](https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html#manytermabc), check record for ManyTermAbc, independently checked readable edition of Alpöge–Anonymous–Claude. [The residue-Frobenius comparison](research/intrinsic-comparison/many-term-radical-frobenius.md) pins the standalone statement, bridge, original proof correspondence and the Mathlib finite-place normalization.
