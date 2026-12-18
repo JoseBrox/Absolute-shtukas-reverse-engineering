@@ -352,3 +352,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-223](../checkpoints/CP-223-nonadditive-carry-and-minimum-variance.md) gives a primitive integral adjacent carry with strictly nonadditive covariance and a separate one-bias quartet. At the sharp structural variance, shared graph branches still cannot meet the adjacent opposite-bias tables if each edge reduces the spectator.
 
 [CP-224](../checkpoints/CP-224-witt-ramified-triangle-phase.md) determines the precise triangle phase choice on actual symmetric marked charts; numerical pair jets and the phase bit recover the determinant depth, whereas separate pair isometry classes do not.
+
+[CP-225](../checkpoints/CP-225-central-and-held-out-gaussian-calibration.md) extends the named true-Gaussian limit to central cuts, a finite bridge and the former held-out tail cut without losing covariance or the prescribed countable tail vector. A new held-out guard only restricts the displayed family.
