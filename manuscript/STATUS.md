@@ -812,3 +812,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-344](../checkpoints/CP-344-beal-literal-carry-tower-minimal-freeness.md): Prove minimal ranks for the literal mixed-prime Beal carry tower.
 - [CP-345](../checkpoints/CP-345-local-walsh-alphabet-folds.md): Compute exact alphabet folds of the common local Walsh geometry.
 - [CP-346](../checkpoints/CP-346-local-walsh-fold-restriction-composition.md): Distinguish local fold, restriction, and composition defects.
+- [CP-347](../checkpoints/CP-347-comparable-orbit-mixed-cross-star-sections.md): Measure the genuine mixed graph section activated by a comparable orbit.
