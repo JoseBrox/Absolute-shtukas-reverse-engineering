@@ -711,3 +711,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-243](../checkpoints/CP-243-cartesian-root-square-normalization.md): exact Cartesian base change, with explicit integral cost and possible rank loss on selecting a normalized branch.
 - [CP-244](../checkpoints/CP-244-beal-kernel-conductor-depth.md): sharp marked reconstruction precision, coherent anchors and exact lower conormal limit in a fixed weighted family.
 - [CP-245](../checkpoints/CP-245-sparse-beal-conormal-limits.md): exact lower order-two conductor image for sparse tails, with distinct periodic and aperiodic readouts.
+- [CP-246](../checkpoints/CP-246-shared-rank-and-leading-tail-limits.md): obstruction with rank-blind reflections and a shared-rank mode matching the leading deconvolved tails without matching the full law.

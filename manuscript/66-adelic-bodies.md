@@ -394,3 +394,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-244](../checkpoints/CP-244-beal-kernel-conductor-depth.md) identifies the needed precision for actual weighted kernel diagrams and computes the exact lower-receiver image for consecutive tails in the verified fixed-prime family.
 
 [CP-245](../checkpoints/CP-245-sparse-beal-conormal-limits.md) extends the explicit consecutive lower conormal image to sparse receiver tails. Periodic tails have finite algebraic shifts; an aperiodic tail instead gives a finite test for each input.
+
+[CP-246](../checkpoints/CP-246-shared-rank-and-leading-tail-limits.md) separates genuinely rank-blind reflection obstructions from a shared-rank-dependent mode that matches both leading deconvolved tails. Leading tails alone no longer settle the ordinary joint-law comparison.
