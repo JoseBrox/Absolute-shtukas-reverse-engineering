@@ -717,3 +717,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-249](../checkpoints/CP-249-native-root-marks-and-saturation.md): sharp marked diagonal recovery and actual coherent restrictions whose root lines do not determine their primitive planes.
 - [CP-250](../checkpoints/CP-250-sparse-continuity-and-triadic-beal.md): sharp continuity for actual sparse conductor images and an actual weighted triadic source family.
 - [CP-251](../checkpoints/CP-251-subleading-mean-diagnostic.md): exact exponential scale of a remaining conditional mean gap in the leading-tail-balanced mode.
+- [CP-252](../checkpoints/CP-252-coherent-cartesian-parity-presentation.md): exact coherent parity presentations, with hidden ordinary and derived self-tensor charges.
