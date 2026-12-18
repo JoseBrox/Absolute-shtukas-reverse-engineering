@@ -108,8 +108,9 @@ equals 57361/433000 = 0.132473… > 1/8 (the identity is tested in exact rationa
 ## Second verification
 
 A second model family (Gemini 4 Carbon, Google Antigravity CLI) audited this directory at commit `9e3cd08` with a
-brief asking it to refute: verdict `accept_with_notes`. Its report, scripts and outputs are in
-[xaviercallens/Absolute-shtukas-reverse-engineering#1](https://github.com/xaviercallens/Absolute-shtukas-reverse-engineering/pull/1).
+brief asking it to refute: verdict `accept_with_notes`. Its report, scripts and raw outputs are in
+[`second-verification/`](second-verification/REPORT.md), unchanged since it wrote them (the report therefore describes
+the first version of this README and of the Lean file, not the present one).
 It reproduced every number, recomputed them with mpmath and exact fractions, and found two factual errors in this
 README, an inexact equality test and overstated docstrings; all are corrected in the present version. Both
 scripts now exit with code 1 when a check fails. Same machine as the first run; no human review yet.
