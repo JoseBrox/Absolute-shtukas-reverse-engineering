@@ -674,3 +674,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-206](../checkpoints/CP-206-dense-finite-gaussian-cut-steering.md): exact additive finite tail steering on arbitrarily close thresholds with sharp same-height radius loss.
 - [CP-207](../checkpoints/CP-207-power-free-boxes-and-height-boundary.md): literal product and symmetric determinant power-free box benchmarks, and quantitative equal-height shear obstruction.
 - [CP-208](../checkpoints/CP-208-native-pair-frame-inheritance.md): affine rigidity for inherited crossed frames and a genuine wrapped six-edge obstruction without inherited tensor identifications.
+- [CP-209](../checkpoints/CP-209-higher-cyclotomic-character-capacities.md): exponent-four class capacities and sharp examples of surplus shared rows in pure cyclotomic observers.

@@ -324,3 +324,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-207](../checkpoints/CP-207-power-free-boxes-and-height-boundary.md) compares exact local Smith root counts with labelled finite box density for the product and a nonlinear determinant. The box placement and coefficient scale cannot be discarded.
 
 [CP-208](../checkpoints/CP-208-native-pair-frame-inheritance.md) isolates the role of the inherited crossed tensor identifications in prime-depth tightness, with an explicit wrapped counterexample when just the objects inherit.
+
+[CP-209](../checkpoints/CP-209-higher-cyclotomic-character-capacities.md) strengthens common evaluation capacity beyond odd binary characters and identifies the limit of combining minimal pure cyclotomic bases.
