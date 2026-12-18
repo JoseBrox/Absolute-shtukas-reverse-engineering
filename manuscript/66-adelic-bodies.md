@@ -356,3 +356,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-225](../checkpoints/CP-225-central-and-held-out-gaussian-calibration.md) extends the named true-Gaussian limit to central cuts, a finite bridge and the former held-out tail cut without losing covariance or the prescribed countable tail vector. A new held-out guard only restricts the displayed family.
 
 [CP-226](../checkpoints/CP-226-native-operation-support-checklist.md) gives a finite rational feasibility test based on actual marked operations, including maps with positive old exponent. Exact graded Witt ring laws impose stronger conditions than the normalized primitive label maps.
+
+[CP-227](../checkpoints/CP-227-beal-cross-prime-algebraic-patching.md) patches actual local Beal cores into one finite free characteristic-zero order. Exact marked pivots require the propagated kernel equations; matching every congruence alone does not ensure a common algebraic zero.
