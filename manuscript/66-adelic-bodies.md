@@ -490,3 +490,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-292](../checkpoints/CP-292-folded-triangular-detector.md) compares the folded section and projected triangular detectors, gives a precise passive-observation failure, and bounds the true absolute and composite carry prices sharply.
 
 [CP-293](../checkpoints/CP-293-path-parity-payload-threshold.md) quantifies an ordinary-row payload threshold for the path parity obstruction, allowing arbitrary amplitudes on a small exceptional support without claiming sharpness.
+
+[CP-294](../checkpoints/CP-294-glazer-positive-logarithmic-witnesses.md) records an exact positive logarithmic witness and winding-lattice comparison with Glazer, including explicit sharp conditioning and a genuine barrier to generalizing the semialgebraic reduction.

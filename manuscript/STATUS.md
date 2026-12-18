@@ -759,3 +759,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-291](../checkpoints/CP-291-folded-read-atlas-beal.md): Close external graph reads under the original folded group.
 - [CP-292](../checkpoints/CP-292-folded-triangular-detector.md): Separate the genuine folded detector from projected reads.
 - [CP-293](../checkpoints/CP-293-path-parity-payload-threshold.md): Bound the ordinary payload needed to escape the path obstruction.
+- [CP-294](../checkpoints/CP-294-glazer-positive-logarithmic-witnesses.md): Recover a primitive-recursive logarithmic witness fragment.
