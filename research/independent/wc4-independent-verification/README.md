@@ -1,0 +1,90 @@
+# Independent verification of WC4 (χ₄ window certificate) and of the conductor-43 numeric inputs
+
+**Master-plan ID:** F0.8 (window spectral certificates). **Base commit:** `d430b32ae6e1bea3933073b8949045a11bb3282b`.
+**Status:** independent *verification* of existing statements; no new theorem, no status change requested.
+**Provenance:** prepared on 18 December 2026 by a language model (Claude, Anthropic) for SocrateAI Lab; not reviewed
+by a human mathematician. Original material, CC BY 4.0.
+
+## Scope
+
+1. [WC4](../../../manuscript/28-window-spectral-certificates.md) (the odd character modulo four, support length
+   L ≤ 4/5): the four numerical claims are re-derived with rigorous ball arithmetic, by code written without
+   reusing `computations/check_chi4_window.py`, and the three exact rational inequalities are checked by the Lean kernel.
+2. [Chapter 39](../../../manuscript/39-spectral-shift-energy.md) (χ₄₃, L = 3/2): the twelve elementary numeric
+   inputs and the final rational value are re-checked with ball arithmetic.
+
+Not covered: the analytic steps of either chapter (the digamma series S ≥ s, monotonicity of S, the
+Fourier/Cauchy–Schwarz step, the shift radii and the gamma-integral lower bound of Chapter 39). They are read as
+hypotheses here. Nothing in this directory bears on the absolute-shtuka definitions.
+
+## 1. WC4 with ball arithmetic — `verify_chi4_arb.py`
+
+Dependencies: Python 3.14, python-flint 0.9.0 (Arb), 200-bit precision. Run from anywhere:
+`python3 verify_chi4_arb.py` (about 1 s). Output of the run of 18 December 2026:
+
+```text
+S(0) = [-0.84429640451598172494 +/- 4.16e-21] | claimed > -17/20: True
+root of S = 1 in [ [4.27966823120719 +/- 3.33e-15] , [4.27966823120719 +/- 3.33e-15] ]  (claimed support within [-5, 5]: True )
+A1 = [1.10602869756111 +/- 2.56e-15] | claimed < 23/20: True
+certificate at L = 4/5: Q >= (1 - L A1) ||f||^2 with 1 - L A1 = [0.115177041951 +/- 1.15e-13] | claimed > 2/25: True
+same method at L = log 3 (last length without prime terms): [-0.215096718760 +/- 2.17e-13] | positive: False
+```
+
+Here S(y) = log(4/π) + Re ψ(3/4 + iy/2) and A₁ = (1/π)∫₀^{y₀}(1 − S), y₀ the root of S = 1; the integral is enclosed
+by `acb.integral`. All four claims of WC4 hold. Negative control `python3 verify_chi4_arb.py --wrong` (gamma shift
+1/4 instead of 3/4): the mass becomes 1.606 and the last two claims are reported False, as they should be.
+
+Two remarks, neither a correction:
+- with the true mass, the same mass argument gives a positive constant for every L < 1/A₁ = 0.90413…; it does not
+  reach L = log 3 (constant −0.2151), so it does not compete with the matrix certificate of Chapter 33;
+- at L = 4/5 the constant is 0.1152 (WC4 states the weaker 2/25).
+
+## 2. Rational core of WC4 in Lean — `Chi4WindowCore.lean`
+
+Toolchain: Lean `v4.34.0-rc2`, Mathlib revision `85e3a25e006c35636f0e53b0e9296caca2685bc0`. The file compiles (rc 0,
+about 20 s after the Mathlib import) and ends with `#print axioms`, whose output was:
+
+```text
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Kernel-checked: (1) s(5) > 1; (2) (1/(20·157/50))·Σ_{j<100}(1 − s(j/20))₊ < 23/20, by `decide +kernel` on exact
+rationals; (3) 1 − (4/5)(23/20) = 2/25; and the implication "A₁ ≤ that Riemann sum ⇒ 2/25 < 1 − (4/5)A₁".
+No `sorry`, no `native_decide`, no added axiom.
+
+**Limits.** The file is a check of arithmetic, not a formalisation of WC4: the hypothesis `hA` of
+`chi4_window_positive` *is* the analytic content (S ≥ s, monotonicity, π > 157/50, left Riemann sum of a decreasing
+function). The file was compiled directly with `lean` against prebuilt Mathlib oleans, not through `lake build`, and
+it was **not** replayed with `leanchecker`/`lean4checker`.
+
+Mutants of the Lean file (each compiled separately):
+
+| Mutant | Result |
+|---|---|
+| mass bound 23/20 → 11/10 | rejected (`decide` fails) |
+| s(5) > 1 → s(4) > 1 | rejected |
+| constant −17/20 → −18/20 in s | rejected (mass bound fails) |
+| final constant with 4/5 → 9/10 | rejected |
+| Riemann sum over 99 points instead of 100 | **accepted** |
+
+The last line is expected and worth stating: a shorter sum is a smaller number, so the inequality still holds; that
+100 points of step 1/20 cover the support [0, 5] is part of the hypothesis `hA`, not of the kernel-checked core.
+Likewise, replacing 157/50 by a number above π would not be detected by this file.
+
+## 3. Chapter 39, conductor 43 — `verify_chi43_arb.py`
+
+`python3 computations/check_shift_bound.py` at the base commit prints
+`Exact lower bound: 57361/433000 > 1/8 for chi_43 at L=3/2.` (reproduced). Independently,
+`python3 verify_chi43_arb.py` (python-flint, 200 bits) confirms each of the twelve numeric inputs
+(the bounds on log 2, log 3, log 5, log 43, log π, γ, √3, π/2, e^{−9/8}, e^{−9/4}) and that the rational combination
+equals 57361/433000 = 0.132473… > 1/8. With the true constants the same expression is 0.143305606567…, a margin of
+0.0183 over 1/8. Negative control `--wrong` (the prime 5 wrongly placed inside the window): reported NOT OK.
+
+## Remaining gaps
+
+- No formalisation of the analytic inputs of WC4 or of Chapter 39.
+- No `leanchecker` replay; no `lake` project (a `lakefile` pinning the revision above would be the natural next step).
+- The ball-arithmetic runs were made on one machine.
