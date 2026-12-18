@@ -502,3 +502,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-298](../checkpoints/CP-298-path-active-overlap-threshold.md) gives exact active-only and mixed ordinary/active robustness thresholds for the parity path under a specified nonresonant palette.
 
 [CP-299](../checkpoints/CP-299-star-parity-payload-threshold.md) quantifies ordinary-payload robustness of the star exclusion through a certified enlargement to source-compatible target rays.
+
+[CP-300](../checkpoints/CP-300-gauged-overlap-triangular-detector.md) gives a transported and sharply stationary detector comparison on the genuine gauged chart overlap, including one global branch with different 2 and 3 section results.

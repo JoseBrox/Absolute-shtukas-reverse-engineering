@@ -765,3 +765,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-297](../checkpoints/CP-297-folded-two-port-gluing.md): Glue both chart projection ports without choosing a splitting.
 - [CP-298](../checkpoints/CP-298-path-active-overlap-threshold.md): Bound active overlap and mixed escape from the path obstruction.
 - [CP-299](../checkpoints/CP-299-star-parity-payload-threshold.md): Give a quantitative ordinary-payload threshold for a parity star.
+- [CP-300](../checkpoints/CP-300-gauged-overlap-triangular-detector.md): Transport the triangular detector across the gauged overlap.

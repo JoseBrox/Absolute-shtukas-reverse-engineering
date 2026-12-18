@@ -1,0 +1,50 @@
+# Transported and stationary triangular detectors on the 122/76 gauged overlap
+
+Use the actual constrained two-singleton gauges and four-chart 122/76 overlap of [CP-290](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/5b9ae09), the two-receiver carried detector of [CP-284](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/f202a06), and the genuine folded-section versus projected-section computation of [CP-292](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/1a52f10). The comparison below concerns the displayed added rank/Smith read on the actual common parity product. It does not add a covariance to the 224 flags or put them all in one untyped comparison table.
+
+## 1. A transported detector preserves all the named overlap flags
+
+In CP-290 let $T_A,T_B$ be the actual signed folds and write $\Phi_A=S_A T_A S_A^{-1}$ and $\Phi_B=S_BT_BS_B^{-1}$ for its constrained gauges. The nontrivial part of either $S$ is supported on a singly-middle moving source in an old *pure* complementary corner, and lands in a double-extreme target. It is literally zero on the double-middle block; no gauge summand maps into that block. The same is therefore true of $S^{-1}-1$. On the actual double-middle coordinate block, each $\Phi$ is exactly its signed $T$ on the tested middle pair, and it acts as the identity on the fine suffix, private and outside-selector registers carried along with that block.
+
+Attach the source, phase, coefficient-branch image, marked receiver and carried ambient of CP-292 on that block. For the chart $I\subseteq\{A,B\}$ transport **all of them** by $\Phi_I=\prod_{a\in I}\Phi_a$, including its particular folded sheet and its complementary receiver. The radix overflow of the two retained suffix digits is a function only of the suffix registers, so its projector agrees literally across the charts. In each chart it is evaluated on the two coordinates in that chart's own word basis. This does not identify the CNOT permutation of old physical words with the nonmonomial matrix on their old fibers. The same integer cocycle transports both the branch-recomputed spaces and the marked inherited submodule once placed in the selected/common repaired chart. Choose a split external graph observation as above, or observe only the isolated double-middle support by an actual cross-color old graph row; either retains the same profiles. Hence each chart realizes exactly the original $1/28$ normalized folded-section carry gap at every base-prime depth in the exhibited local model, with the original doubled analysis (raw inherited gap, no corresponding projected or recomputed gap) unchanged.
+
+The 122/76 common flags, including the two selected old own phases and all their named carries, are retained literally on the overlap: the detector is a new circuit read on their shared pure product, not an operation moving the old names. The transported detector maps on different charts are typed by their own projectors. This construction does not require the CP-290 gauge on an **unselected** weighted root order to be integral; it uses the repaired selected chart and transports the already marked inherited image. It avoids exactly the unsupported assertion that the old unselected chart can recompute all folds with its repaired primitivity.
+
+## 2. No stationary private phase can preserve both literal port systems
+
+On the actual $A$ middle plane use the old ordered ports in which
+\[
+       T_A=\begin{pmatrix}-1&1\\0&1\end{pmatrix}.
+\]
+If a private phase is diagonal on the old two literal port projectors it is $\operatorname{diag}(P_0,P_1)$, where the $P$ can be completely arbitrary register-linear matrices. If it also preserves the two literal port projectors on the folded chart then it commutes with their conjugate projectors $T_A Q_iT_A^{-1}$. Their off-diagonal is a literal unit, hence $P_0=P_1$. This argument works in characteristic two as well and allows arbitrary mixing within a port register. If one instead asks for a diagonal-on-old phase commuting with the transition matrix itself, the same equality follows from its off-diagonal. If both pair folds are admitted in the four-chart overlap, preserving every chart's literal projectors in both pairs gives the same private matrix in all four middle-word cells. It therefore preserves each repeated branch source $H\otimes L_{\rm priv}$ exactly, and there is no difference in the named triangular rank or Smith tests. This obstruction is to one *stationary* literal-port-preserving phase, not to the transported switch of §1.
+
+## 3. Even non-coordinate stationary phases cannot recover the strong middle gap at 3
+
+Consider the actual CP-292 example $d=7,(a_i)=(3,0,3,0)$, with the genuine folded $B$ sheet $q=e_{b0}+e_{b1}$. In the selected repaired chart its true inherited section on $A$ is
+\[
+     J=U^{K+1}Tv+U^{K+3}T^2,\qquad v=(1,-1),\quad K=4,
+\]
+where $T$ here is the scalar order, not a fold. This is the same submodule as that generated by $U^{K+1}(1,-1)$ and $U^{K+3}(0,1)$. The recomputed section is the whole $T^2$. At prime 3 one can use $U^7=3$, or $U^7=6$ with its unit 2; either way $3$ is a unit times $U^7$. Modulo $U^2$ the signed $A$ fold has the two distinct eigenvalues $\pm1$ and $v$ generates its $+1$ eigenspace: the equation is $b=2a$, and $-1=2$ modulo $U^2$. Accordingly $J$ is $U^{K+1}$ times the full inverse image of that canonical eigenspace. After tensoring with any free private register, **every** integral phase commuting with the actual $\Phi_A$ on this section preserves that inverse image. If it is an automorphism on the section's ambient plane tensored with the private register, its inverse does too, so it preserves the inherited lattice exactly. In particular the fixed private coordinate receiver cannot show the desired positive on-minus-off gap at 3. Even larger ambient mixing followed by equivariant projection to the same folded sheet and receiver cannot increase its image past $J$: the projected map factors through the same eigenspace condition modulo $U^2$. This last statement is an upper bound on the requested positive gain, not a claim that a nonsplit external projection cannot lose image.
+
+The difference from §2 is significant: no condition of being diagonal on the old two ports is here imposed at all. It is the actual dyadic/triadic integral arithmetic of the weighted section and of the signed involution. The untransported fixed marked source and the same stationary phase cannot reproduce the all-prime transported detector of §1.
+
+More generally, let $J_{a,b}=U^aTv+U^b T^2$, $a\le b$ in such a coefficient chart. Set $s=\min(b-a,dN)$ at $\ell=3$ where $3=U^{dN}$ up to a unit, and $s=0$ at other base primes. Every phase commuting with the actual signed fold (on retained sections or followed by the just-described equivariant projections) has receiver image in
+\[
+                   J_{\max}=U^a(Tv+U^sT^2).
+\]
+At 3 this uses exactly the same eigenspace argument modulo $U^s$; elsewhere the bound is just the uniform ideal $U^aT^2$, preserved by every integral map. This gives a sharp upper saturation/Smith improvement bound for this actual marked source. An equivalent block proof, allowing arbitrary other-register linear maps, is that every commuting presentation in the two actual $A$ ports is $\left(\begin{smallmatrix}P&Q\\0&P+2Q\end{smallmatrix}\right)$. On $(u,-u)$ its output sum is $-3Qu$; from the $U^b$ summand its output sum is divisible by $U^b$. Both output components remain divisible by $U^a$. The target image is exactly bounded by the resulting $(3U^a,U^b)$ sum ideal, without any use of simultaneous integral eigensplittings.
+
+## 4. Sharp stationary escape away from 3, which keeps the genuine top read
+
+Let the private rank-two register have a nilpotent $E$ sending its input $w=0$ to output $w=1$ and killing $w=1$. Use, on the carry lanes of the double-middle,
+\[
+ V=1+(1+T_A)\otimes E,\qquad
+ 1+T_A=\begin{pmatrix}0&1\\0&2\end{pmatrix}.
+\]
+It is an integral unimodular phase (inverse changes the sign), acts trivially on the complementary pure block, commutes with the actual gauged $\Phi_A,\Phi_B$, and preserves the scalar retained suffix carry projector. It is deliberately not diagonal in both literal port decompositions. Take the ordinary private coordinate receiver at $w=1$. Off gives $J_{a,b}$; on gives $J_{a,b}+(1+T_A)J_{a,b}=J_{\max}$. Indeed $(1+T_A)v=(-1,-2)=-v-3(0,1)$ and all other new images are already in $U^bT^2$, so the extra ideal is generated by $U^b$ and $3U^a$. Thus the upper bound of §3 is attained at every prime and finite depth. For the actual checked local $J$ this gives weights $(5,5)$ on versus $(5,7)$ off when $\ell\ne3$, and leaves $(5,7)$ at $\ell=3$. At the repaired primitive section both phases still have rank 2.
+
+On the actual product **top**, with $A$ graph vector $g=(1,1)$, the two receiver directions $g,(1+T_A)g=(1,2)$ have determinant one. Hence this stationary phase also gives exactly the original extra primitive rank and the inherited reciprocal-weight difference on that top at every prime, even at 3. It is the **strong folded middle-sheet** read that is obstructed there, not all detector ranks. The new phase is inserted only as a read; it is not asserted to fix all physical word projectors or to act as a source symmetry of the new 224-point covariance diagram.
+
+These facts separate chart-dependent actual transport, stationary common maps, and stationarity that would preserve literally both coordinate decompositions. They use only CP-290’s actual constrained supports, not any unsupported action of a nonlinear alphabet on its old quarter grades.
+
+The checker verifies 54 exact local HNF/Smith cases and, independently, the single global order $\mathbb Z[U]/(U^7-6)$: its stationary folded-section carry gap is $1/28$ at 2 at every positive depth and zero at 3, while the actual top has the original two-direction graph gain on this same order. This is a common finite branch comparison, not a new analytic input at either prime.
