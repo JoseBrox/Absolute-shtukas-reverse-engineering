@@ -598,3 +598,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-346](../checkpoints/CP-346-local-walsh-fold-restriction-composition.md) classifies the local fold-restriction square and gives explicit minimal torsion and composition examples.
 
 [CP-347](../checkpoints/CP-347-comparable-orbit-mixed-cross-star-sections.md) computes exact joint source and intrinsic dual costs on the newly activated genuine middle–bottom graph.
+
+[CP-348](../checkpoints/CP-348-local-walsh-fold-finite-depth.md) computes exact additional marked overlap at every p-adic depth, including primitive full-image cases.
