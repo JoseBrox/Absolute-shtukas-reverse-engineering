@@ -92,3 +92,5 @@ The pinned GRH proof establishes its Dirichlet prime-remainder estimate via CM a
 [CP-178](../checkpoints/CP-178-twisted-artin-order-certificates.md) characterizes fixed-field regularized Artin GRH by compact-band boundedness and coefficient signs. Pre-twisting the prime powers yields a separate finite order test conditioned on the stated local certificate.
 
 [CP-185](../checkpoints/CP-185-quadratic-artin-zero-certificate-and-prefix-boundary.md) gives a direct finite Artin certificate using the entire fixed-field period law and completion; a finite local prefix alone does not determine an exact zero certificate.
+
+[CP-193](../checkpoints/CP-193-certified-radius-and-small-artin-readout.md) implements both pieces in a fixed example: an exact finite archimedean guard and a certified compact prime-power readout of the signed order.

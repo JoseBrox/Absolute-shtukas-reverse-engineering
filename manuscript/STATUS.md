@@ -658,3 +658,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-190](../checkpoints/CP-190-star-graph-reader-correction.md): graph-reader inconsistency; the positive combined stars of CP-170, CP-175 and CP-181 are not verified. The independent graph sector and rank inequalities remain.
 - [CP-191](../checkpoints/CP-191-relative-primitive-filtration.md): exact primitive layer recovery, sharp marked precision offset, and relative tail criterion at a common normalization.
 - [CP-192](../checkpoints/CP-192-fixed-scalar-graph-reader-repair.md): verified alternative positive star reader with fixed scalars and corrected parameters; not a full star or restoration of the original formulas.
+- [CP-193](../checkpoints/CP-193-certified-radius-and-small-artin-readout.md): independently computed radius guard and actual compact finite order readout in the quadratic example.
