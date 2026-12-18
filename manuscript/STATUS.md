@@ -738,3 +738,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-270](../checkpoints/CP-270-mixed-beal-matching-law.md): exact marked matching factor law under physical relabeling and a strict-chart shear incompatibility.
 - [CP-271](../checkpoints/CP-271-actual-shear-branch-kernels.md): exact Cartesian branch-kernel losses on the actual 111- and 207-mark shear diagrams, even at zero selected slopes.
 - [CP-272](../checkpoints/CP-272-fixed-six-edge-parity-boundary.md): independent audit of the all-six chart and explicit standalone parity obstructions on the fixed carrier.
+- [CP-273](../checkpoints/CP-273-all-six-graph-readout-enlargement.md): exact all-six mixed graph law and a sharp integral enlargement preserving external graph readings.

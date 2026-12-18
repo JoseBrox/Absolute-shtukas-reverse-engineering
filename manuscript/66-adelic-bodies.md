@@ -448,3 +448,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-271](../checkpoints/CP-271-actual-shear-branch-kernels.md) shows that the native zero-slope check on a selected branch cannot certify transport of the actual original shear flags. Single-flag and mixed kernels have exact finite defect measures.
 
 [CP-272](../checkpoints/CP-272-fixed-six-edge-parity-boundary.md) verifies that the named all-six covariance chart is correct and proves that its exact fixed ledger cannot simply acquire any standalone parity. The capacity argument applies to the wider stipulated upward-shear family, not to all redesigned carriers.
+
+[CP-273](../checkpoints/CP-273-all-six-graph-readout-enlargement.md) preserves the external mixed graph reads of the literal all-six chart by an explicit marked enlargement. It has different minimum sizes for actual column transport and actual covector pullback.
