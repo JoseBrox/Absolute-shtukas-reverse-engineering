@@ -518,3 +518,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-306](../checkpoints/CP-306-beal-shape-sensitive-height.md) sharpens the elementary combination of the source’s marked Beal height inequalities and gives an actual finite-projection obstruction on its three-full family.
 
 [CP-307](../checkpoints/CP-307-full-72-gauged-chart-overlaps.md) classifies all actual overlaps of the original 224-mark orbit, distinguishing the signed coordinate change from literal matching exchange and numerical partition aliases.
+
+[CP-308](../checkpoints/CP-308-full-six-disjoint-quarter-products.md) adds actual disjoint-quarter convolution products, extends the gauged atlas intersections, and computes the exact nonpure core stable under all declared ray retractions.

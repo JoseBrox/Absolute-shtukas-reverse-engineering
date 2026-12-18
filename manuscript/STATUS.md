@@ -773,3 +773,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-305](../checkpoints/CP-305-resonant-path-overlap.md): Test the exact resonant escape from the parity-path obstruction.
 - [CP-306](../checkpoints/CP-306-beal-shape-sensitive-height.md): Refine Beal’s source height bound by the size of the smallest term.
 - [CP-307](../checkpoints/CP-307-full-72-gauged-chart-overlaps.md): Measure the genuine overlaps of the full gauged chart atlas.
+- [CP-308](../checkpoints/CP-308-full-six-disjoint-quarter-products.md): Build all sixteen disjoint quarter products on the common chart.
