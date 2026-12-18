@@ -400,3 +400,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-247](../checkpoints/CP-247-cartesian-mark-and-multi-root-boundaries.md) keeps the actual reindexed Frobenius controls on the Cartesian ladder and shows why that does not retain every primitive parity mark. The tracked branch calculations also identify genuine higher-depth costs from several root directions.
 
 [CP-248](../checkpoints/CP-248-star-parity-and-orientation-boundaries.md) adds three genuine graph parity flags to the literal star, and isolates concrete failures beyond the named table in compound parity carries and the other centered split orientation.
+
+[CP-249](../checkpoints/CP-249-native-root-marks-and-saturation.md) determines when the marked root pairings recover line-diagonal relative lengths and gives an actual coherent counterexample when line maps do not span the primitive plane integrally.

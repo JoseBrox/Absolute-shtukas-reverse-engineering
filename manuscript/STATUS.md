@@ -714,3 +714,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-246](../checkpoints/CP-246-shared-rank-and-leading-tail-limits.md): obstruction with rank-blind reflections and a shared-rank mode matching the leading deconvolved tails without matching the full law.
 - [CP-247](../checkpoints/CP-247-cartesian-mark-and-multi-root-boundaries.md): exact Cartesian reindexed controls, a nonperfect parity mark, and deeper tracked multi-root costs.
 - [CP-248](../checkpoints/CP-248-star-parity-and-orientation-boundaries.md): 90 marked observations including standalone parity, with exact limitations for specified parity carries and the other split orientation.
+- [CP-249](../checkpoints/CP-249-native-root-marks-and-saturation.md): sharp marked diagonal recovery and actual coherent restrictions whose root lines do not determine their primitive planes.
