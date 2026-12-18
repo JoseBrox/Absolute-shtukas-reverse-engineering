@@ -70,3 +70,53 @@ For a fixed lattice of rank $b>md$, the entries of $R\Gamma_{md}(T)-\Gamma_d(T)R
 A polynomial $P$ of total degree less than $b$ vanishing on this group vanishes on all matrices. For any $Z\in\mathrm{SL}_b(\mathbf Q)$ the polynomial $P(Z\operatorname{diag}(t_1,\ldots,t_b))$ vanishes on the torus $\prod t_i=1$. Distinct monomials of degree less than $b$ remain distinct there: two nonnegative exponent vectors differing by a nonzero multiple of $(1,\ldots,1)$ cannot both have degree less than $b$. Thus it vanishes on the full diagonal torus. This accounts for every invertible rational matrix, which form a dense open set. The putative retraction therefore commutes with every integral endomorphism. Coordinate projections yield compatible maps on coordinate summands, with naturality under zeroing and folding. All polarization tests need at most $md$ labels and fit inside this one lattice.
 
 If basis equivariance is dropped, use the monomial symmetric functions in each label. The Adams operator multiplies all parts of every partition by $m$. Its image is therefore spanned by a subset of a basis; project onto that subset and divide the part indices there. This is a linear retraction, not in general a natural one.
+
+## 5. All actual augmentation truncations, with a closed formula
+
+The correction can be measured **before taking the packet quotient at every length**, not just on the whole weight. For $1\le s\le d$ use the actual free stage groups $T_{d,s}=(\Gamma/I^{s+1})_d$. The exact positive multiplier for a natural left inverse of $A_m:T_{d,s}\to T_{md,s}$ is
+$$
+          D_{m,d,s}=m^s\,\big[(s-1)!\,\gcd(s,d)\big]_{m},
+$$
+where $[n]_m=\prod_{p\mid m}p^{v_p(n)}$. Here $b>s$ already suffices for one truncated pair with unimodular equivariance: the coefficient of an output monomial with at most $s$ factors in a binomial curve substitution has polynomial degree at most $s$ in the matrix entries, so §4 applies with that bound, and the polarized functional uses at most $s$ labels. At $s=d$ (for the now truncated source $T_{md,d}$) this specializes to §1. At $s=1$ the price is exactly $m$; at length cutoff two with even $m$, the extra factor two is present exactly when the weight $d$ is even.
+
+Here are the changes to the proof; they also explain why the weight $d$ reappears. For a partition of $d$ write $\alpha_j$ for the number of parts of size $j$ and $l=\sum_j\alpha_j$ for its length. At $p\mid m$, in the coefficient of a weight-$d$ monomial of length $l$ in $[1/m]h_d$, the denominator has order
+$$
+             l v_p(m)+\sum_j v_p(\alpha_j!).
+$$
+Indeed, the coefficient is $\prod_{i=0}^{l-1}(1-im)/(m^l\prod_j\alpha_j!)$. For products of source generators, multiply the binomial expansions and group the parts by their weight, also across labels. The product of factorials of any subdivision of a multiplicity divides its factorial. The same displayed order is therefore an upper bound termwise, with the aggregate $\alpha$. Terms of length $>s$ vanish. Both $V_m^*$ and $[1/m]$ preserve the augmentation filtration, so clearing the maximum of these orders gives a natural integral retraction multiplier.
+
+For necessity, repeat §2 with variables $X_{j,\beta}$ for an input factor of weight $j$ and a **nonempty output partition** $\beta$. Write $\mathbf x^\beta=\prod x_i^{\beta_i}$ and $|\beta|_w=\sum i\beta_i$. For a fixed output multiindex $\alpha$ of weight $d$ and length $l\le s$, evaluate the functional on monomials with input total weight $md$ and total output multiindex $\alpha$, by extracting $\prod_i h_{\beta(i)}(e_i)$ on distinct labels. Here $h_\beta$ denotes $\prod_j h_j^{\beta_j}$. A target coefficient after folding is the sum over all ways of writing each prescribed output multiindex as a sum of nonempty multiindices on the temporary labels. Conversely the right-hand specialization now retains $B_{a,\beta}=1$ precisely when $\beta$ is a single part of size $a$. The same identity (1) holds in this multidegree. No contribution is lost to the source truncation: an expanded term with more than $s$ input factors cannot be apportioned $l\le s$ output factors, and it is already zero in the truncated source.
+
+In the universal $B(w,\mathbf x)$ retain the Euler factors on the plane $a=|\beta|_w$, instead of the diagonal ray. This is a union of rays; refactorization on any individual ray preserves it or misses it. Under the norm, the $(j,\beta)$ factor of $H$ lands on this plane exactly when $j=m|\beta|_w$, in which case $\gcd(j,m)=m$. The retained Euler product is therefore an $m$-th power in the integral polynomial ring, as in (2). Let $D$ clear the maximum displayed denominator over the partitions of $d$ of length at most $s$, at all $p\mid m$. Use as $F$ the $(d,\alpha)$ coefficient of $D$ times the rational $m$-th root of the retained product. This is an integral polynomial: a root-expansion term using $k$ terms of its positive part has $k\le l$, and the product of factorials of the multiplicities of identical selected multiindices divides $\prod_j\alpha_j!$. To see the divisibility, assign to each nonempty multiindex type any one of its nonzero coordinates $j$; the total number assigned to $j$ is at most $\alpha_j$. Multiplying by $D$ thus clears every such coefficient. All input Euler coordinates used in the extraction are themselves integral.
+
+After norm substitution every coefficient of $F(B)$ is divisible by $D$. After the right-hand specialization the entire series is $1+\sum_j w^j x_j$, supported on the plane, so the scalar evaluated in (1) is
+$$
+                 D\,\frac{\prod_{i=0}^{l-1}(1-im)}
+                               {m^l\prod_j\alpha_j!}.
+$$
+At each $p\mid m$ choose a maximizing $\alpha$; the last scalar is then a $p$-unit. Necessity follows exactly as before. No simultaneous maximizing partition for all primes was needed.
+
+Finally, at fixed $l$ the minimum $p$-valuation of $M=l!/\prod_j\alpha_j!$ is $\max(0,v_p(l)-v_p(d))$. The lower bound follows because $(d/l)M=\sum_j j(l-1)!/((\alpha_j-1)!\prod_{i\ne j}\alpha_i!)$ is an integer (omit zero multiplicities). If $d=l$ use all ones. Otherwise put $q=p^{\min(v_p(l),v_p(d))}$, take $q$ copies of $1+(d-l)/q$ and $l-q$ copies of one. Here $M=\binom lq$ and $\binom{l-1}{q-1}=\prod_{i=1}^{q-1}(l-i)/i$ is a $p$-unit since $q\mid l$. This realizes the bound. Hence the maximal denominator order at this length is $l v_p(m)+v_p((l-1)!)+\min(v_p(l),v_p(d))$. It strictly increases when $l$ increases by one, since the gain from the factorial covers any fall in the last term. The maximum at $l=s$ gives the asserted closed formula.
+
+## 6. The price of coherent composition
+
+Work on the fixed-cutoff $s$ tower, and denote the minimal positive multiplier by $D_{m,d,s}$. The one-step witness $D_{m,d,s}[1/m]V_m^*$ need not be the pointwise minimum **and** compose without additional scalars. The exact quotient of the two prices along $d\to kd\to mkd$ is
+$$
+ \frac{D_{k,d,s}D_{m,kd,s}}{D_{mk,d,s}}
+ =\big[(s-1)!\,\gcd(s,kd)\big]_{\gcd(m,k)}.
+$$
+This follows by comparing the exponents in §5 for $p\mid k$ only, $p\mid m$ only, and the shared primes. Thus coprime steps compose at their minima. For $s=d=2$ two steps with index two cost $8\cdot8=64$, whereas one index-four step costs only $32$.
+
+Suppose a family of integral natural retractions with **positive** multipliers $E_{m,d,s}$ is required to satisfy $R_{mk,d,s}=R_{k,d,s}R_{m,kd,s}$. Composing with $A_{mk}$ forces the same multiplicativity of its multipliers. There is a least such system in the divisibility order. At $p$, writing $a=v_p(m)$, it has exponent
+$$
+      as+a v_p((s-1)!)+\sum_{j=0}^{a-1}\min(v_p(s),v_p(d)+j).
+$$
+Necessity follows by factoring $m$ into prime-index steps. On each step the one-step minimum divides the multiplier, and only the number of earlier $p$ steps affects its $p$-price. Conversely take exactly the prime-step minima and multiply along any prime factorization. The displayed counts show independence of order and the required multiplicativity; the maps $E_{m,d,s}[1/m]V_m^*$ are integral by composing the prime-step maps, and compose because the rational scalar and Verschiebung operations commute. This addresses coherence of these unary retractions, not coherence of all marked comparisons in the three sixteen-letter frames.
+
+## Checks and boundaries
+
+* $d=1$ gives $m$. At weight two the answer is $m^2\gcd(2,m)$. For instance the finite-stage formula $A_2 h_2=2h_4-2h_1 h_3+h_2^2$ does not support a division by four on the entire two-factor truncation; the natural ungraded retraction price at $(m,d)=(2,2)$ is eight.
+* The first repeated-prime factorial test is $D_{2,4}=128$. The [short integer certificate](../../computations/check_witt_denominator.py) independently proves the lower bound here by five finite polarized evaluations; the rational Verschiebung witness supplies the matching upper bound. No numerical experiment is used for the general lower bound.
+* This is a same-object finite-stage comparison of the actual ungraded Witt operators. It explains a cost of requiring compatibility with arbitrary integral coefficient basis changes. It does not impose that full basis group on a smaller marked geometry, give a common real allowance on sixteen-letter mixed rows, or prove an unrestricted arithmetic or analytic comparison.
+
+**Provenance.** The integral Witt Hopf algebra, $A_m$ and the equality $V_m^*A_m=[m]$ are standard inputs as developed in [Chapter 65](../../manuscript/65-witt-frobenius.md) and its [references](../../references.md#cp-103). The preceding polarization functional and diagonal Euler-factor argument give the sharp natural multiplier; no external existence theorem and no priority claim are used.

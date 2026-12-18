@@ -16,7 +16,7 @@ Each two-name list is separately the image of a single four-letter-factor pair, 
 
 Let $m$ denote the same-factor covariance of a singleton with a three-class split whose merged side contains that singleton. Any model satisfying the three requirements must obey
 $$
-                        2m\le s. 
+                        2m\le s.
 $$
 Indeed, the two relabelings give $\langle F_U,F_P\rangle=\langle F_U,F_Q\rangle=m$. The disjoint-factor product has $F_X=F_P*F_Q$. Rank convolution is superadditive in the pairing:
 $$
