@@ -252,3 +252,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-164](../checkpoints/CP-164-joint-kummer-orbits.md) gives an arithmetic source benchmark where the exact local evaluation lattices alone do not characterize a common Galois frame. The finite composite orbit imposes quadratic-character compatibility, with an exact quotient-visible index after monomial maps.
 
 [CP-165](../checkpoints/CP-165-crossed-threshold-refinement-and-obstructions.md) gives exact compatible threshold refinements of the engineered coarse crossed pair, and certifies incompatible interior cuts even under independent contrast-local invertible gauges. This delineates the scope of the earlier finite table.
+
+[CP-166](../checkpoints/CP-166-triangle-price-bounds-and-pure-depth.md) bounds normalized graphical triangle tails by \(\log3/24\) and the total by \(\log3/12\), and gives improved fixed-prime depth blocks. The allowed columns and normalization are essential.

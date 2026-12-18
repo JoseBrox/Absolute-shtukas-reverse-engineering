@@ -1,6 +1,6 @@
 # Odd-prime Kummer evaluation and the exact mixed-prime obstruction
 
-This continues the varying-input Kummer certificate. Use the same F=Q(T), rational prime and irreducible-polynomial generators g_i, exponent matrix A, and aligned choices of roots. Here the prime of observation is arbitrary and we distinguish separate local orbits from a joint Galois orbit. The reference point is Glazer's dyadic last-row orbit comparison [Primitive Recursive Schanuel, raw TeX lines 2000–2117](https://github.com/elliotglazer/astra-6-3-math/blob/f85acaa66a368c350b9083ea1793fdc5fc294115/exponential-graph/manuscript/exponential-graph.tex#L2000-L2117). Nothing here supplies the common tensor state, the analytic measurement theorem, or a Schanuel derivation.
+This continues the varying-input Kummer certificate. Use the same F=Q(T), rational prime and irreducible-polynomial generators g_i, exponent matrix A, and aligned choices of roots. Here the prime of observation is arbitrary and we distinguish separate local orbits from a joint Galois orbit. The reference point is Glazer's dyadic last-row orbit comparison [Primitive Recursive Schanuel, raw TeX lines 1890–1975](https://github.com/elliotglazer/astra-6-3-math/blob/f85acaa66a368c350b9083ea1793fdc5fc294115/exponential-graph/manuscript/exponential-graph.tex#L1890-L1975). Nothing here supplies the common tensor state, the analytic measurement theorem, or a Schanuel derivation.
 
 ## 1. Exact all-degree evaluation Smith orders at odd p
 
