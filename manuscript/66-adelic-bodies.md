@@ -350,3 +350,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-222](../checkpoints/CP-222-native-anchors-and-determinant-cup.md) identifies a finite tightness certificate in the existing balanced projections; a separate rank-sixteen example keeps the determinant cup and integral relation composition but still has prime escape.
 
 [CP-223](../checkpoints/CP-223-nonadditive-carry-and-minimum-variance.md) gives a primitive integral adjacent carry with strictly nonadditive covariance and a separate one-bias quartet. At the sharp structural variance, shared graph branches still cannot meet the adjacent opposite-bias tables if each edge reduces the spectator.
+
+[CP-224](../checkpoints/CP-224-witt-ramified-triangle-phase.md) determines the precise triangle phase choice on actual symmetric marked charts; numerical pair jets and the phase bit recover the determinant depth, whereas separate pair isometry classes do not.
