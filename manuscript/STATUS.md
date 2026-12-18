@@ -775,3 +775,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-307](../checkpoints/CP-307-full-72-gauged-chart-overlaps.md): Measure the genuine overlaps of the full gauged chart atlas.
 - [CP-308](../checkpoints/CP-308-full-six-disjoint-quarter-products.md): Build all sixteen disjoint quarter products on the common chart.
 - [CP-309](../checkpoints/CP-309-fixed-scalar-bipolar-receiver.md): Find the sharp fixed scalar receiver for both signed anchors.
+- [CP-310](../checkpoints/CP-310-sharp-gauged-overlaps-and-projection-eligibility.md): Prove sharp chart overlaps and exact projection eligibility.

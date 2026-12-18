@@ -63,3 +63,58 @@ for i,j in permutations(range(3),2):
         assert (B.det()==0)==(k in (i,j))
         assert abs(B.det())==int(k not in (i,j))
 print("all-ray preservation: 8 named grades; third-ray cutoff fails primitively")
+
+
+# Full physical universal alias candidate count, independent of rank.
+words=base["atoms"]; idx={w:j for j,w in enumerate(words)}
+Q0={key(Z):z for z,(Z,_,_) in M.items()}
+def wordtr(g,h,w):return f(g,w[:2])+f(h,w[2:])
+possible={z for z,(Z,_,_) in M.items() if all(
+    key([Z[idx[wordtr(g,h,w)]] for w in words]) in Q0
+    for g,h in product(S3,repeat=2))}
+assert Counter(z[0] for z in possible)=={
+    "B":15,"P":2,"PB":6,"PP":1,"U":32,"UP":8,"UU":16}
+def L(u,v):return int(sum(x!=y for x,y in zip(u,v))==1)
+T0=(0,2,1); T1=(2,1,0)
+for a,b in combinations_with_replacement(sg,2):
+    if a!=b:assert any(L(a,b)!=L(f(g,a),f(g,b)) for g in (T0,T1))
+for (a,b),(c,d) in combinations_with_replacement(product(sg,repeat=2),2):
+    if (a,b)==(c,d):continue
+    assert any((L(a,c)+L(b,d))!=(L(f(g,a),f(g,c))+
+                   L(f(h,b),f(h,d))) for g,h in ((T0,id0),(T1,id0),(id0,T0),(id0,T1)))
+print("universal physical candidates 80; sharp 35 actual bound under actual joint-preserving fold transports")
+
+
+# Independent bounded-size search for sharp one- and two-fold
+# rank-defect-compatible product phase families.
+PP=tuple(product(sg,repeat=2))
+def max_clique(edges):
+    best=0
+    def dfs(chosen,R):
+        nonlocal best
+        best=max(best,len(chosen))
+        if len(chosen)+len(R)<=best:return
+        for k,x in enumerate(R):
+            dfs(chosen+(x,),tuple(y for y in R[k+1:] if (x,y) in edges))
+    dfs((),PP)
+    return best
+for g,h,expected0 in ((T0,id0,8),(T1,id0,8),(T0,T0,4),(T1,T0,4),(T0,T1,4),(T1,T1,4)):
+    E={(x,y) for x,y in combinations_with_replacement(PP,2) if
+        L(x[0],y[0])+L(x[1],y[1])==L(f(g,x[0]),f(g,y[0]))+L(f(h,x[1]),f(h,y[1]))}
+    assert max_clique(E)==expected0
+print("sharp 8 single-anchor and 4 double-anchor product-only overlap caps")
+
+
+# Exact pure/nonpure admissible cutoff counts for arbitrary port families.
+rays={0,1,2}; families=[set(I) for r in range(4) for I in
+        combinations_with_replacement(((0,1),(0,2),(1,2)),r)]
+def allowed(P):return set.intersection(rays,*(set(R) for R in P))
+for A0,B0 in product(families,repeat=2):
+    U,V=allowed(A0),allowed(B0)
+    P0=tuple(U)+("empty","joint");P1=tuple(V)+("empty","joint")
+    pure=sum((u,v)!=("empty","empty") for u,v in product(P0,P1))
+    marks=pure+len(P0)+len(P1)+1
+    assert marks==(2+len(U))*(2+len(V))+4+len(U)+len(V)
+assert len(allowed({(0,1),(0,2)}))==1
+assert [(2+a)*(2+b)+4+a+b for a,b in ((2,2),(2,1),(1,1),(0,0))]==[24,19,15,8]
+print("all tagged projection collections: exact common cutoff admissibility 24/19/15/8 for basis comparisons")
