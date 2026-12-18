@@ -745,3 +745,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-277](../checkpoints/CP-277-priced-native-repairs.md): least scalar overorder and factorwise lattice repair for the actual all-six shear packets, with distinct transition and dual costs.
 - [CP-278](../checkpoints/CP-278-robust-and-asymmetric-parity-boundaries.md): exact parity repinning and an explicit overlapping-support bound with unequal signed carrier populations.
 - [CP-279](../checkpoints/CP-279-triangular-literal-contraction.md): unary and actual parity-carry contractions distinguish moving rank selectors, with sharp all-prime fixed-depth limits.
+- [CP-280](../checkpoints/CP-280-coordinate-native-repairs-and-ports.md): exact compatible repaired coordinate diagrams, sharp functorial readouts and separate ambient/marked costs.

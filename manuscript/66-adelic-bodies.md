@@ -462,3 +462,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-278](../checkpoints/CP-278-robust-and-asymmetric-parity-boundaries.md) gives a quantitative finite-rank repair for near-pinned parity and excludes overlapping supports in the named asymmetric upward-carrier family.
 
 [CP-279](../checkpoints/CP-279-triangular-literal-contraction.md) gives exact all-prime restrictions distinguishing the internal triangular packet and external selector, and a sharp noncommuting boundary for fixed-depth versus summed arithmetic loss.
+
+[CP-280](../checkpoints/CP-280-coordinate-native-repairs-and-ports.md) makes the repaired native chart and compensated external graph reads commute with supported coordinate restrictions. The proof retains the inherited discarded coefficient line and distinguishes rank overhead from a torsion charge.
