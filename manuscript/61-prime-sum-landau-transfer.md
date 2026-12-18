@@ -84,3 +84,5 @@ The pinned GRH proof establishes its Dirichlet prime-remainder estimate via CM a
 [CP-158](../checkpoints/CP-158-small-height-linked-quadratic-windows.md) lowers the finite-family discriminant budget and allows literal prescribed or reference local prefixes. It preserves the linked finite window, not a single field as that window tends to infinity.
 
 [CP-161](../checkpoints/CP-161-linked-windows-and-global-obstruction.md) distinguishes actual finite linked Frobenius moments from a genuine global factor. A compatible local limit has strong prime-linear estimates but a half-integral order at the first square-prime boundary. Genuine fixed quadratic characters instead have an unconditional square-root lower obstruction for this band.
+
+[CP-167](../checkpoints/CP-167-artin-prime-bands-and-signed-orders.md) separates the exact prime-square calibration from conditional recovery of signed Artin orders and a nonabelian obstruction to any purely local converse.

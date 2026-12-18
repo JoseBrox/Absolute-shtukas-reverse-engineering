@@ -632,3 +632,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-164](../checkpoints/CP-164-joint-kummer-orbits.md): exact rational-base local Kummer evaluation lattices and mixed-prime quadratic gluing equations; no general tensor comparison or Schanuel derivation.
 - [CP-165](../checkpoints/CP-165-crossed-threshold-refinement-and-obstructions.md): crossed eight-by-four exact ranks and nested engineered refinements; interior no-go for contrast-local gauges. No native Gaussian calibration.
 - [CP-166](../checkpoints/CP-166-triangle-price-bounds-and-pure-depth.md): graphical triangle tail and total upper bounds with explicit stronger fixed-prime depth families; no unrestricted six-edge bound.
+- [CP-167](../checkpoints/CP-167-artin-prime-bands-and-signed-orders.md): Artin residue and prime-square calibration, conditional signed Fourier readout, and an unconditional nonabelian locally realizable countermodel.
