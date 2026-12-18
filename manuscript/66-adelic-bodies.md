@@ -524,3 +524,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-309](../checkpoints/CP-309-fixed-scalar-bipolar-receiver.md) derives and attains sharp rank and gain bounds for a fixed scalar bipolar receiver under both actual signed anchors.
 
 [CP-310](../checkpoints/CP-310-sharp-gauged-overlaps-and-projection-eligibility.md) proves the exact optimality of the tracked chart overlaps and determines common cut eligibility for any specified family of ray projection ports.
+
+[CP-311](../checkpoints/CP-311-active-private-native-lattice-and-branch-budget.md) realizes the actual active private detector using true pre-branch packet images and computes exact least native hull, observer and hidden-loss budgets.
