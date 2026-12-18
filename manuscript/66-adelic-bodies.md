@@ -416,3 +416,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-255](../checkpoints/CP-255-one-source-dyadic-triadic-anchor.md) realizes both finite weighted source kernel diagrams from one arithmetic fibre by a common connected order and explicit integral local gauges. It preserves their defects without identifying the pure local brackets.
 
 [CP-256](../checkpoints/CP-256-nonuniform-parity-star.md) keeps the original physical bit cuts and changes the residual law to add a quartet of singleton parity carries. It shows separately which split/split comparison this repairs and which mixed tests still fail.
+
+[CP-257](../checkpoints/CP-257-glazer-projected-jet-and-compression.md) computes the least arithmetic precision for supplied projected Glazer jets and a sharp width bound in the actual Laurent anticommutator template, without claiming the missing simultaneous packet comparison.

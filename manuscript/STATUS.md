@@ -722,3 +722,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-254](../checkpoints/CP-254-fixed-star-parity-gap.md): exact positive lower bound for the parity carry discrepancy across all flags meeting the named tests on the fixed carrier.
 - [CP-255](../checkpoints/CP-255-one-source-dyadic-triadic-anchor.md): one connected finite model for the true dyadic and triadic kernel diagrams of a single actual source fibre.
 - [CP-256](../checkpoints/CP-256-nonuniform-parity-star.md): 94 compatible named marks, a repaired split/split parity comparison, and a remaining structural mixed-carry obstruction.
+- [CP-257](../checkpoints/CP-257-glazer-projected-jet-and-compression.md): exact projected-kernel cutoff and sharp width in the actual finite compression template.
