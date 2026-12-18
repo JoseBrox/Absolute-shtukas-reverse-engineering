@@ -9,6 +9,14 @@
 
 Both contributions are reproduced or adapted under the credited CC BY 4.0 sources. This checkpoint records selective integration into main, not a GitHub merge or closure of either PR.
 
+## Mixed-frame and Witt follow-ups
+
+1. **CP123-C:** [Mixed comparable chains](../research/intrinsic-comparison/mixed-bit-chains.md) admit bit-mask separators and retain their split increment law. This controls one chain, not interactions of unrelated paths.
+2. **CP123-M:** [Disjoint parity support](../research/intrinsic-comparison/disjoint-parity-sheets.md) permits genuinely mixed-frame row tests with the original all-prime two-packet comparison. On each range of the sufficient criterion, 481 of 643 physical marks are available. The included exact enumeration reproduces these counts, not the arithmetic limit.
+3. **CP123-G:** [Mixed shear](../research/intrinsic-comparison/mixed-price-gauge.md) realizes a prescribed weighted log-index cost, including infinite cost, without changing the individual frame or single-chain readings. This is a counterexample to an inference, not to the existence of a better joint geometry.
+4. **CP123-Q:** [Mass criterion](../research/intrinsic-comparison/quadratic-column-regime.md) gives the quadratic price even for two active packets under a test on the mean column fractions. A two-column control separates scalar optimality from arithmetic sharpness.
+5. **CP123-W:** [Growth-graded Witt comparison](../research/intrinsic-comparison/witt-length-grades.md) gives split normalization and exact Smith convolution; [natural ungraded retractions](../research/intrinsic-comparison/witt-natural-retractions.md) have sharp low-weight denominators. These are native coefficient operations, not a reconstruction of actual placed Frobenius on every mixed row.
+
 ## Next steps
 
 1. Test mixed paths, nonbit pairings and total prime-depth loss on the actual overlapped lattices.
