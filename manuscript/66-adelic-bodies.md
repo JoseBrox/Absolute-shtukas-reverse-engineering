@@ -514,3 +514,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-304](../checkpoints/CP-304-openai-contact-and-beal-spectral-readouts.md) makes one original Schanuel contact test effective and realizes an actual Beal mean as a marked integral spectral read with a sharper elementary envelope.
 
 [CP-305](../checkpoints/CP-305-resonant-path-overlap.md) constructs an actual local resonance and proves a quantitative global obstruction for the specified half-rich parity path.
+
+[CP-306](../checkpoints/CP-306-beal-shape-sensitive-height.md) sharpens the elementary combination of the source’s marked Beal height inequalities and gives an actual finite-projection obstruction on its three-full family.
