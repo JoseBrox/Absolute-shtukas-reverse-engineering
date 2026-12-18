@@ -258,3 +258,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-168](../checkpoints/CP-168-stable-kummer-coupling-and-higher-characters.md) gives stable visible constraints for the restricted inverse-limit Kummer family. A nonrational constant yields a mixed cubic obstruction, so the quadratic code cannot be imposed on general bases and radicands.
 
 [CP-169](../checkpoints/CP-169-kummer-character-base-and-divisors.md) tests relative coupling over cyclotomic constant fields using the full character group, and extends the comparison to a genuine geometric function field by saturated divisor orders.
+
+[CP-170](../checkpoints/CP-170-earlier-private-star-quartets.md) fits the singleton quartets and designated other-edge paths on one three-edge star using an earlier-private overlap. Later own-edge split signs remain open and impose a genuine additional variance demand.

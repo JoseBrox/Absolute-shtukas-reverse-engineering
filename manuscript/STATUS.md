@@ -635,3 +635,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-167](../checkpoints/CP-167-artin-prime-bands-and-signed-orders.md): Artin residue and prime-square calibration, conditional signed Fourier readout, and an unconditional nonabelian locally realizable countermodel.
 - [CP-168](../checkpoints/CP-168-stable-kummer-coupling-and-higher-characters.md): stable visible mixed-prime constraints with exact restriction behavior; explicit odd-primary coupled radical over a cyclotomic base.
 - [CP-169](../checkpoints/CP-169-kummer-character-base-and-divisors.md): stable relative Kummer character test and divisor-saturated extension to genuine function fields.
+- [CP-170](../checkpoints/CP-170-earlier-private-star-quartets.md): exact integral overlap for singleton quartets on a three-edge star, with a quantitative own-split obstruction.
