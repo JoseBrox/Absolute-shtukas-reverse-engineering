@@ -586,3 +586,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-340](../checkpoints/CP-340-three-more-active-orbits.md) constructs three simultaneous active orbits and identifies the required comparable angle on the existing private register.
 
 [CP-341](../checkpoints/CP-341-balanced-full-block-product-port-catalogue.md) rules out the stronger balanced-product family with an exact disjoint-sector variance certificate, not an assumption of separate factor stability.
+
+[CP-342](../checkpoints/CP-342-six-local-walsh-graphic-geometry.md) builds a genuine primitive six-edge local rank arrangement with exact forest and restriction criteria.

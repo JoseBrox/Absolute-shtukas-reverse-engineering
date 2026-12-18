@@ -807,3 +807,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-339](../checkpoints/CP-339-beal-common-literal-root-and-carry.md): Protect the literal Beal root jointly at 2 and 3.
 - [CP-340](../checkpoints/CP-340-three-more-active-orbits.md): Reach 286 marked comparisons on the same nonlinear carrier.
 - [CP-341](../checkpoints/CP-341-balanced-full-block-product-port-catalogue.md): Exclude new balanced full-block products even without factor port stability.
+- [CP-342](../checkpoints/CP-342-six-local-walsh-graphic-geometry.md): Build one primitive local geometry for all six Walsh edges.
