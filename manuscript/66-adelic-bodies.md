@@ -464,3 +464,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-279](../checkpoints/CP-279-triangular-literal-contraction.md) gives exact all-prime restrictions distinguishing the internal triangular packet and external selector, and a sharp noncommuting boundary for fixed-depth versus summed arithmetic loss.
 
 [CP-280](../checkpoints/CP-280-coordinate-native-repairs-and-ports.md) makes the repaired native chart and compensated external graph reads commute with supported coordinate restrictions. The proof retains the inherited discarded coefficient line and distinguishes rank overhead from a torsion charge.
+
+[CP-281](../checkpoints/CP-281-overlapping-standalone-parity-triangle.md) realizes a triangle of overlapping standalone parities by reversing actual packets. It separately establishes a finite bound on the wider signed-direction carrier, not a general parity impossibility.

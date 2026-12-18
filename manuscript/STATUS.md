@@ -746,3 +746,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-278](../checkpoints/CP-278-robust-and-asymmetric-parity-boundaries.md): exact parity repinning and an explicit overlapping-support bound with unequal signed carrier populations.
 - [CP-279](../checkpoints/CP-279-triangular-literal-contraction.md): unary and actual parity-carry contractions distinguish moving rank selectors, with sharp all-prime fixed-depth limits.
 - [CP-280](../checkpoints/CP-280-coordinate-native-repairs-and-ports.md): exact compatible repaired coordinate diagrams, sharp functorial readouts and separate ambient/marked costs.
+- [CP-281](../checkpoints/CP-281-overlapping-standalone-parity-triangle.md): a literal all-six chart admits three overlapping standalone parities via reversed packets, but all six parities fail in the stated signed-direction family.
