@@ -688,3 +688,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-220](../checkpoints/CP-220-native-opposite-single-edge-obstruction.md): one carried bit forces a strictly positive calibration loss on the stipulated native coefficients.
 - [CP-221](../checkpoints/CP-221-beal-algebraic-receiver-capture.md): exact preservation of prescribed attained non-scalar pivots inside a finite shared order at a fixed prime.
 - [CP-222](../checkpoints/CP-222-native-anchors-and-determinant-cup.md): three genuine balanced projection tests suffice in the affine-grade setting; actual perfect determinant cups and integral relations alone do not ensure tightness.
+- [CP-223](../checkpoints/CP-223-nonadditive-carry-and-minimum-variance.md): actual nonadditive carries, complete one-bias singleton calibration, and a minimum-variance two-edge obstruction.

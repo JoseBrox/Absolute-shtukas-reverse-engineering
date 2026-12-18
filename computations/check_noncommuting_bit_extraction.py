@@ -61,4 +61,12 @@ assert mix_cov(graph,C,graph,Uline)==F(-1,16)
 assert cov(graph,Uline,id,B_x)==cov(graph,Uline,id,B_y)==F(-1,8)
 assert cov(graph,Uline,graph,Uline)==F(1,32)
 assert F(23,128)*(F(12,25)-F(1,32))>F(17,64)**2
-print(f"{counts} exact rank-covariance/carry cases; unit middle pivots; fine-singleton fill bound")
+a=F(101,200)
+C=[F(3,2),a,-a,F(-3,2)]
+for bit,value in ((B_x,F(1)),(B_y,F(199,400)),(J,F(3,2))):
+    assert F(201,202)*cov(id,C,id,bit)+F(1,202)*cov(graph,C,id,bit)==value
+s=F(3,2)-cov(id,C,id,C)
+assert s==F(19799,80000)
+assert F(6782,1000)**2<46 and F(1414,1000)**2<2<F(1415,1000)**2
+assert F(13,38)/(4*s)<((2*F(6782,1000)+F(1414,1000))/(24+F(1415,1000)))**2
+print(f"{counts} exact rank-covariance/carry cases; unit middle pivots; single and quartet fill bounds")
