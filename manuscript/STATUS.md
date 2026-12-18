@@ -720,3 +720,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-252](../checkpoints/CP-252-coherent-cartesian-parity-presentation.md): exact coherent parity presentations, with hidden ordinary and derived self-tensor charges.
 - [CP-253](../checkpoints/CP-253-glazer-marked-orbit-selector.md): primitive-recursive selection of actual finite Glazer orbit rows from supplied marked algebraic input, with explicit scope.
 - [CP-254](../checkpoints/CP-254-fixed-star-parity-gap.md): exact positive lower bound for the parity carry discrepancy across all flags meeting the named tests on the fixed carrier.
+- [CP-255](../checkpoints/CP-255-one-source-dyadic-triadic-anchor.md): one connected finite model for the true dyadic and triadic kernel diagrams of a single actual source fibre.

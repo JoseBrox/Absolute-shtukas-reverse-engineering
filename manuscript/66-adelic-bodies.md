@@ -412,3 +412,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-253](../checkpoints/CP-253-glazer-marked-orbit-selector.md) rederives a quantitative finite Glazer orbit-row lemma and selects the actual rows by bounded computation in a marked common radical algebra. The analytic witness and induction-strength question remain separate.
 
 [CP-254](../checkpoints/CP-254-fixed-star-parity-gap.md) strengthens the compound parity boundary to arbitrary flags satisfying the named standalone tests on the fixed literal star. A finite integral certificate measures the remaining gap.
+
+[CP-255](../checkpoints/CP-255-one-source-dyadic-triadic-anchor.md) realizes both finite weighted source kernel diagrams from one arithmetic fibre by a common connected order and explicit integral local gauges. It preserves their defects without identifying the pure local brackets.
