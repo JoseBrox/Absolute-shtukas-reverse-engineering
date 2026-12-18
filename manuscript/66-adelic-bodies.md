@@ -386,3 +386,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-240](../checkpoints/CP-240-prime-witness-and-root-norm-jets.md) gives sharp prime-witness complexity for exact determinant lengths and a separate native comparison: numerical root norm jets determine the restricted determinants of a supplied form at a sharp precision.
 
 [CP-241](../checkpoints/CP-241-beal-weighted-profile-restrictions.md) gives one coherent family of weighted receiver restriction arrows and computes which intermediate kernel-defect classes disappear on reaching the final profile.
+
+[CP-242](../checkpoints/CP-242-literal-bit-star-and-independent-carries.md) repairs the carried-singleton failure of CP-238 on a new shared carrier. It verifies all listed independent coordinate-bit carries while preserving the original two-level physical bit scores, not merely their covariances.
