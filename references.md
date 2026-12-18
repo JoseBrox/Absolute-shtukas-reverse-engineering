@@ -728,3 +728,8 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 ## CP-134 · Small-mean phases
 
 - Y. Bilu, [*Limit distribution of small points on algebraic tori*](https://people.math.harvard.edu/~demarco/Math295/Bilu_equidistribution.pdf), Theorem 1.1, is used only for the optional single-orbit refinement of the [phase construction](research/intrinsic-comparison/small-mean-skolem-phases.md). The finite-multiset torus average is given directly in the note.
+
+## CP-135 · Effective source comparisons
+
+- [*Primitive Recursive Schanuel*, version 1.0.0](https://github.com/elliotglazer/astra-6-3-math/blob/f85acaa66a368c350b9083ea1793fdc5fc294115/exponential-graph/manuscript/exponential-graph.tex). Exact source and restrictions are in the [dyadic orbit](research/intrinsic-comparison/dyadic-kummer-orbit-grid.md) and [binomial correction](research/intrinsic-comparison/binomial-exponential-correction.md) notes.
+- [*Peano Proofs*, public-v1.40.0](https://github.com/elliotglazer/peano-proofs/tree/4aa5f754bbace47d3ea7793a054ec2d2ddf68df7), December 17, 2026. The [effectivity note](research/intrinsic-comparison/peano-effectivity-gates.md) cites the actual PA abc and IΣ₁ ERH/Schanuel manuscripts and distinguishes their proof-status claims from the local checks.

@@ -1,0 +1,9 @@
+# CP-135. Effective orbit rows, binomial correction and finite arithmetic gates
+
+18 December 2026 · Main/D · D-019 · F0.7a/F0.7b · Base `2a1a779f85b005c4b266183330348b43c46a6e7b`
+
+1. **Glazer's dyadic orbit step.** [A Newton simplex of actual prime-radical Galois rows](../research/intrinsic-comparison/dyadic-kummer-orbit-grid.md) gives a square integer determinant with an explicit primitive-recursive bound on its dyadic orders. This rederives a restricted arithmetic step of the pinned Primitive Recursive Schanuel proof. Both exact determinant controls were reproduced. It is not the varying-input Hodge/Betti comparison in Proposition 3.1 U.
+2. **Binomial correction.** [An integer-minor and height argument](../research/intrinsic-comparison/binomial-exponential-correction.md) corrects the whole qualifying family of exponential binomials at once, with a polynomial exponent in the input height for fixed dimension. It does not correct general exponential-graph polynomials or establish the algebraic independence or decision theorem.
+3. **Proof-strength and verification gates.** [The PA/IΣ₁ comparison note](../research/intrinsic-comparison/peano-effectivity-gates.md) reads the pinned rational abc, Dedekind ERH and finite-precision Schanuel manuscripts and isolates the needed quantifier order in their finite records. A finite stage has a primitive-recursive arithmetic verifier. A bounded-entry Fibonacci family shows why local convergence does not yield a uniform global loss or a stage selector. The coherent Witt domain alone also loses positive residue slots that the actual abc construction reads. No formal PA derivation or whole external proof is reproduced.
+
+The point of the comparison is to rederive the named operations or bounds internally where possible. The proposed informal proof-strength texts are not treated as machine-checked derivations or as axioms for the project.

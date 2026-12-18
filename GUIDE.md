@@ -68,6 +68,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **CP-133.** [The polynomial two-site comparison](research/intrinsic-comparison/polynomial-gauss-atlas.md) now preserves all formal Gauss values for the specified finite catalogue even when several monomials enter one column. [The phase comparison](research/intrinsic-comparison/simultaneous-gauss-phases.md) gives exact finite-place specializations and shows why their complex sizes require a separate argument.
 
+**Effective-source checks.** [CP-135](checkpoints/CP-135-effective-source-controls.md) gives two small pieces of Glazer’s argument inside our arithmetic tools: explicit evaluation rows in a prime-radical orbit and simultaneous correction of binomial tests. It also explains why a computable check of a chosen finite stage is not an effective way to find the right stage.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
