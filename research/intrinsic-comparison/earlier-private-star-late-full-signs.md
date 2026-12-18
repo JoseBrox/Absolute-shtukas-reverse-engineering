@@ -1,5 +1,7 @@
 # A rank-three private repair attains the four local signs on each selected late split
 
+**Correction (CP-190).** [The shared graph reader does not have the claimed pairings](../../checkpoints/CP-190-star-graph-reader-correction.md). Treat the combined star realization and its propagated tests below as unproved; independently verified flag gadgets and rank inequalities remain available with their stated assumptions.
+
 **Result.** The reweighted [earlier-private star](earlier-private-star-quarter-calibration.md) admits new independent private corrections on each late edge. They retain its four singleton norms, all six within-edge singleton covariances, every prescribed adjacent-disjoint singleton covariance of the three-edge star, and all previously checked mixed readings with the old fixed probes. On each late edge one can now realize **both fine signs \(+\rho\) and both merged signs \(-\rho\)** with an explicit unit split. The two chosen own-edge splits are not certified as outgoing mixed splits: in fact no split on the fixed new singleton geometry can achieve the critical zero comparison with a same-bit singleton on the other late edge; the reverse-convolution contradiction has an exact gap \(>0.039\). In particular this is not a valid full star chart, nor a second opposite-bias split on either edge.
 
 ## 1. Put the private covariance exactly at its required value

@@ -1,5 +1,7 @@
 # A late split reading earlier-private modes and attaining three of four own signs
 
+**Correction (CP-190).** [The shared graph reader does not have the claimed pairings](../../checkpoints/CP-190-star-graph-reader-correction.md). Treat the combined star realization and its propagated tests below as unproved; independently verified flag gadgets and rank inequalities remain available with their stated assumptions.
+
 This audits the fixed [earlier-private star quartet](earlier-private-star-quarter-calibration.md) and supplies a partial own-edge split. The four old singleton signs on one late edge are not simultaneously attainable for that quartet: the rational rank-convolution obstruction below rules that out. We attain the optimal **number** of individual own sign matches, one fine and both merged, while preserving the tested zero pairings against the other edges. The construction really reads the earlier-private modes. This is not a completed star or a new mixed all-prime summed-price theorem.
 
 ## The old star and why a full own split cannot work
