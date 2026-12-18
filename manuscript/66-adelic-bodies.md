@@ -558,3 +558,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-326](../checkpoints/CP-326-native-two-q-ports.md) computes exact two-port native marginals, branch-order defects and a universal joint-image obstruction.
 
 [CP-327](../checkpoints/CP-327-five-nonlinear-port-interactions.md) gives an independent actual nonlinear catalogue check and a stronger old-comparison obstruction to mixing specified extensions.
+
+[CP-328](../checkpoints/CP-328-nonlinear-ninth-native-branch-sections.md) identifies genuine nonlinear support cuts for the branch detector, prices its real source retraction hulls and computes the native rank-five paired dual obstruction.
