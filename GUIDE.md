@@ -1,6 +1,6 @@
 # A short guide
 
-**Updated 18 December 2026 (selected results through CP-268).** [Main manuscript](manuscript/README.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Current proof status](manuscript/STATUS.md) · [How to contribute](WORKFLOW.md).
+**Updated 18 December 2026 (selected results through CP-290).** [Main manuscript](manuscript/README.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Current proof status](manuscript/STATUS.md) · [How to contribute](WORKFLOW.md).
 
 ## What we are trying to build
 
@@ -14,6 +14,7 @@ The sixteen letters are the four bits taken together. Pairing those bits in thre
 
 - **One model for many local tests.** [CP-128](checkpoints/CP-128-joint-integral-grid-witness.md) replaces a collection of separate prime-by-prime witnesses with one finite integral model, for a fixed rational grid and declared tests. [CP-227](checkpoints/CP-227-beal-cross-prime-algebraic-patching.md) does something different: it builds one order carrying actual finite pieces of OpenAI's Beal construction at chosen primes. Exact equations must agree across the pieces before the order can preserve the marked values. Neither theorem proves Beal or controls an unbounded family of tests.
 - **One model now covers the named tests on all six edges.** [CP-267](checkpoints/CP-267-one-literal-chart-for-all-six-edges.md) fits 207 named observations in one integral chart. It keeps the original bit cuts, both ways to split each edge, and the specified carries by independent coordinate bits. Getting all six edges into one model is new. It still leaves parity carries, arbitrary changes of alphabet, and arithmetic costs under refinement to be solved.
+- **Some changes of alphabet now work on the same integral lattice.** [CP-290](checkpoints/CP-290-signed-fold-atlas.md) uses parity, the product of two signs, as a new coordinate in either pair. Four charts fit together, each with its own 224 named comparisons. A one-pair change keeps 122 actual flags; two changes keep 76. Some partitions have the same names but different flags, so this is not yet a way to make every comparison in a single chart.
 - **Which maps are being preserved?** [CP-222](checkpoints/CP-222-native-anchors-and-determinant-cup.md) shows that three pairs of actual projections suffice in a restricted model. A different example keeps a perfect pairing but still loses control as the bad primes move. The lesson is to inspect the specific maps and their targets, not just to say that the model has duality.
 - **Matching many observations is not matching a law.** [CP-225](checkpoints/CP-225-central-and-held-out-gaussian-calibration.md) matches prescribed central and tail cuts together. [CP-228](checkpoints/CP-228-exterior-deconvolution-tail-obstruction.md) shows why adding more cuts of that same kind cannot match the whole distribution under the stated assumptions. This tells us which part of the construction has to change.
 
@@ -49,9 +50,9 @@ These are scoped written proofs, with exact finite controls and independent revi
 
 ## 4. The central open problem
 
-**The next foundational milestone is one integral geometry for the full sixteen-letter frames.** View the letters as four bits. Group them as pairs $12|34$ or $13|24$. Each grouping has its own working product geometry. We need a single object retaining the common bit flags *and* the mixed ranks, products, chains, primitive maps and arithmetic readings from both groupings. Then require coherence around $14|23$. This is more than a bijection of alphabets.
+**The next foundational milestone is a common geometry that supports all the required mixed operations.** View the letters as four bits. Group them as pairs $12|34$ or $13|24$. Each grouping has its own working product geometry. We need a single object retaining the common bit flags *and* the mixed ranks, products, chains, primitive maps and arithmetic readings from both groupings. Then require coherence around $14|23$. This is more than a bijection of alphabets.
 
-If that succeeds, the next steps are sharper all-prime prices and arbitrary alphabet changes, coherent mixed operations with the actual Witt and Frobenius structure, intrinsic planar comparison and controlled passage to arithmetic applications. The precise gates are in the [master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122). The original sharp cotangent inequality in [Chapter 16](manuscript/16-global-cornerstone.md) remains open along this intrinsic route.
+The charts above give a finite starting point. The next steps are to extend their shared arithmetic maps, control the costs under repeated refinement and general changes of alphabet, and make the operations compatible with Witt and Frobenius. The goal is to use those operations to derive arithmetic results, not just recognize examples of them. The precise gates are in the [master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122). The original sharp cotangent inequality in [Chapter 16](manuscript/16-global-cornerstone.md) remains open along this intrinsic route.
 
 ## 5. The separate analytic branch
 

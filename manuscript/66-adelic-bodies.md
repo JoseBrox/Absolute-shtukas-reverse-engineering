@@ -482,3 +482,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-288](../checkpoints/CP-288-disjoint-parity-fold-branch-budget.md) calculates true folded high, middle and dual branch costs and the actual external graph correction with exact integer Smith controls.
 
 [CP-289](../checkpoints/CP-289-parity-product-abc-reduction.md) separates an exact multiplicative parity read from native shear equivariance, and recovers and tightens the elementary many-term abc frame reduction under its original hard input.
+
+[CP-290](../checkpoints/CP-290-signed-fold-atlas.md) constructs exact signed and gauged four-chart alphabet transitions with sharp retained own phases and literal nonpure overlaps, while ruling out gluing all identical partition names.

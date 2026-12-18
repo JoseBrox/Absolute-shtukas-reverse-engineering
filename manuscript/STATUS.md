@@ -755,3 +755,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-287](../checkpoints/CP-287-signed-direction-parity-support-shapes.md): Classify the signed-direction parity support shapes.
 - [CP-288](../checkpoints/CP-288-disjoint-parity-fold-branch-budget.md): Compute the genuine parity-product branch budget.
 - [CP-289](../checkpoints/CP-289-parity-product-abc-reduction.md): Compute folded radical prices and tighten the many-term abc reduction.
+- [CP-290](../checkpoints/CP-290-signed-fold-atlas.md): Glue four integral charts along genuine shared flags.
