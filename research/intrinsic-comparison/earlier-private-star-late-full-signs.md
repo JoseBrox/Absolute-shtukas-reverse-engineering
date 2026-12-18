@@ -1,6 +1,6 @@
 # A rank-three private repair attains the four local signs on each selected late split
 
-**Result.** The reweighted [earlier-private star](earlier-private-star-quarter-calibration.md) admits new independent private corrections on each late edge. They retain its four singleton norms, all six within-edge singleton covariances, every prescribed adjacent-disjoint singleton covariance of the three-edge star, and all previously checked mixed readings with the old fixed probes. On each late edge one can now realize **both fine signs \(+\rho\) and both merged signs \(-\rho\)** with an explicit unit split. The two chosen own-edge splits are not certified as outgoing mixed splits: each fails the critical zero comparison with a same-bit singleton on the other late edge. The proof gives an exact necessary noncommuting defect \(>0.039\) for any completion preserving the new singleton geometry. In particular this is not a valid full star chart, nor a second opposite-bias split on either edge.
+**Result.** The reweighted [earlier-private star](earlier-private-star-quarter-calibration.md) admits new independent private corrections on each late edge. They retain its four singleton norms, all six within-edge singleton covariances, every prescribed adjacent-disjoint singleton covariance of the three-edge star, and all previously checked mixed readings with the old fixed probes. On each late edge one can now realize **both fine signs \(+\rho\) and both merged signs \(-\rho\)** with an explicit unit split. The two chosen own-edge splits are not certified as outgoing mixed splits: in fact no split on the fixed new singleton geometry can achieve the critical zero comparison with a same-bit singleton on the other late edge; the reverse-convolution contradiction has an exact gap \(>0.039\). In particular this is not a valid full star chart, nor a second opposite-bias split on either edge.
 
 ## 1. Put the private covariance exactly at its required value
 
@@ -67,21 +67,21 @@ The minimum norm squared of a split attaining \((+\rho,-\rho)\) is
 It is attained by the actual combination
 \(\rho((z+g)v_f-(\ell+g)v_m)/D\) of those three split directions. Fill the remaining variance with an independent centered scalar. This gives both fine and both merged signs on the chosen coordinate split of each late edge. The construction may be tensored with the existing balanced bit layer for its stated finite pair tests. It does not assert a uniform exact finite Hilbert law for the old Gaussian normalization, nor new prime-depth or mixed-price assertions.
 
-## 3. Second-pass test: outgoing mixed zero needs a defect greater than 0.039
+## 3. Second-pass test: no outgoing mixed zero on this fixed geometry
 
-Let \(X_f\) be the full unit half-convolution of the new two fine labels on \(f\), with common part \(E+O\) and private reader part \(\sqrt{L}\,B\), before division by \(\sqrt\ell\). For a singleton \(Z\) of the same bit value on \(g\), the actual pair comparison is
+Let \(X_f\) be the unit-normalized half-convolution of the new two fine labels on \(f\), with common part \(E+O\) and private reader part \(\sqrt{L}\,B\), before division by \(\sqrt\ell\). For a singleton \(Z\) of the same bit value on \(g\), the actual pair comparison is
 \[
- r=\langle X_f,Z\rangle=\frac{\eta+2\beta^2 K_o}{\sqrt\ell}.
+ r=\langle X_f,Z\rangle=\frac{\eta+2\beta^2 K_o}{\sqrt\ell}>0.
 \]
-Indeed the two private corrections are independent, and the same-bit raw covariance is the disjoint covariance \(\eta\) with the odd-mode difference reversed. The unchanged graph term and shared sign scalar are already included in \(\eta\). A split \(C_f\) attaining both positive fine signs needs \(\langle C_f,X_f\rangle\ge\rho/\sqrt\ell\) by convolution superadditivity. Outgoing comparison with carried bits would require \(\langle C_f,Z\rangle=0\). If these three flags co-split, Bessel would give \(\rho^2+(\eta+2\beta^2 K_o)^2\le\ell\), whereas the exact computation gives a positive gap greater than \(0.027\). The construction of §2 is subject to this Bessel test: on shared factors it uses the designated common scalar grid, and on each private factor at most two of these three flags are nonconstant. Thus the new split genuinely fails this outgoing mixed comparison.
+Indeed the two private corrections are independent, and the same-bit raw covariance is the disjoint covariance \(\eta\) with the odd-mode difference reversed. A split \(C_f\) attaining both positive fine signs needs \(\langle C_f,X_f\rangle\ge\rho/\sqrt\ell\) by convolution superadditivity. The outgoing comparison with carried bits would require \(\langle C_f,Z\rangle=0\).
 
-More generally \(X_f,Z\) split, so in their actual pair grid express \(X_f=(rZ)*(\sqrt{1-r^2}\,Q)\) with \(Q\) unit. By two-flag Cauchy, any replacement split realizing the prescribed local fine signs and mixed zero necessarily has convolution defect at least
+A **reverse** two-flag identity makes the contradiction independent of any co-splitting or additivity assumption on \(C_f\). In an actual \(X_f,Z\) pair grid define \(Q_*=rZ-X_f\), so that \(rZ=X_f*Q_*\). Then
 \[
-  \langle C_f,X_f\rangle-r\langle C_f,Z\rangle
-       -\sqrt{1-r^2}\langle C_f,Q\rangle
-     \ge \rho/\sqrt\ell-\sqrt{1-r^2}>0.039 .
+  0=r\langle C_f,Z\rangle
+       \ \ge\ \langle C_f,X_f\rangle+\langle C_f,Q_*\rangle
+       \ \ge\ \langle C_f,X_f\rangle-\sqrt{1-r^2}.
 \]
-The argument does not assume that the three flags have a common splitting for a proposed noncommuting repair. This isolates a quantitative requirement beyond the verified local sign fit.
+The exact interval test gives \(\rho/\sqrt\ell-\sqrt{1-r^2}>0.039\). This is an obstruction for **any** candidate own split on the enlarged fixed singleton geometry. In particular allowing a nonadditive or graph-mixed split on these fixed singleton flags does not resolve the outgoing test. The necessary next change concerns the singleton geometry or its shared coupling, not just its split marks.
 
 **Exact controls.** The [exact checker](../../computations/check_late_rank3_sign_repair.py) computes logarithm intervals by rational atanh series (positive geometric tail), encloses square roots by integer squaring, and checks
 \[
@@ -90,4 +90,57 @@ The argument does not assume that the three flags have a common splitting for a 
     -0.341<\nu<-0.340,\quad
     0.9910< R_\rho(\ell+z+2g)/D<0.9913.
 \]
-It also certifies the strict outgoing defect threshold, and the primitive bases and transversal evaluations used above are displayed explicitly.
+It also certifies the strict outgoing gap; the primitive bases and transversal evaluations are displayed explicitly above.
+
+
+## 4. Whole-family outgoing obstruction, including an extra signed scalar
+
+The reverse argument also rules out **every** even/odd tuning in the shared construction, with arbitrary corrections independently private to each late edge. It even rules out a natural extension adding a common scalar whose sign is odd across the two bit values and reversed between the two late edges.
+
+Write \(A=G_0+K_e\), \(A_\times=G_\times+K_e\). Keep the fixed borrowed modes \(W_f+P_e, W_g+P_e\) from the star and \(P_o\), with amplitudes \(\alpha,\beta\) such that
+\[
+ \alpha=(\eta-\beta K_o)/A.
+\]
+Thus all earlier disjoint comparisons are \(\eta\). The four labels on either late edge have the same shared component at a fixed bit value. In the basic family their common squared norm is
+\[
+ S=\alpha^2A+\beta^2K_o+|J_0|,\qquad
+ J_0=\alpha^2 A_\times-\beta^2K_o-\eta,
+\]
+and between opposite bit values it is \(c=S-b\), \(b=2\beta^2K_o\). The shared even \(f,g\) scalar of variance \(|J_0|\) sets the adjacent opposite-bit covariance exactly to \(\eta\); their same-bit covariance is then \(\eta+b\). Independent private corrections can change none of these cross-edge readings.
+
+There are two simultaneous necessary conditions. First the outgoing comparison with a same-bit singleton on the other edge gives, by the reverse identity above,
+\[
+ b\le\sqrt{\ell-R_\rho}-\eta.
+\]
+Second, the full half-convolution \(X_f\) of the fine pair, normalized by \(\sqrt{\ell}\), pairs with either merged singleton by at least
+\[
+        \frac{S-b-\sqrt{(\ell-S)(1-S)}}{\sqrt{\ell}}.
+\]
+This is the actual shared score pairing \(S-b\), plus the worst possible independent private pairing by Cauchy: fine half norm \(\sqrt{\ell-S}\) and merged norm \(\sqrt{1-S}\). A viable local own split with fine \(+\rho\) and merged \(-\rho\) puts the upper bound
+\[
+     -\frac{R_\rho}{\sqrt\ell}
+          +\sqrt{(1-R_\rho/\ell)(1-R_\rho)}
+\]
+on that same covariance (the sharp reverse two-flag estimate in the cited star note). Neither estimate assumes a common triple splitting with the sought own split.
+
+Cauchy in the actual orthogonal pair of available borrowed modes gives \(S\ge\eta^2/(A+K_o)\). The lower bound \(S-b-\sqrt{(\ell-S)(1-S)}\) is increasing in \(S\in[0,\ell]\) and decreasing in \(b\). Its lowest possible value under the outgoing bound is still above the required local upper bound: in the scale after multiplying by \(\sqrt{\ell}\), it is \(>-0.158\), whereas the stipulated upper bound is \(<-0.202\). The exact checker certifies the strict comparison. This proves that the apparently surviving odd amplitude in the rank-three §1 is only a genuinely local repair, never a simultaneous completion of this family.
+
+### Allow an antisymmetric odd correction to alter the across-edge readings
+
+For clarity a natural extension is still ruled out. Add an independent scalar of variance \(h\ge0\), with opposite signs on the two bit groups and negated between \(f\) and \(g\). This leaves all old earlier comparisons unchanged. Retune the signed even correction, replacing \(J_0\) by \(J_0+h\), to keep the adjacent disjoint value \(\eta\). Now
+\[
+ S=\alpha^2 A+B+h+|J_0+h|,\quad c=S-2(B+h),\quad
+ B=\beta^2K_o,\quad \text{same-bit cross}=\eta+2(B-h).
+\]
+The outgoing bound, whenever its same-bit cross is positive, implies \(h\ge B-H\), where \(H=(\sqrt{\ell-R_\rho}-\eta)/2>0\); that inequality holds automatically if the same-bit cross is nonpositive. This extension is tested even when the generators used as corrections on an individual edge are noncommuting, as long as each such private factor is independent of every retained common score or scalar sector and of the other edge’s private factor.
+
+For fixed \(\beta\), among \(h\ge\max(0,B-H)\) the smallest possible value of \(c-\sqrt{(\ell-S)(1-S)}\) on the feasible interval \(S\le\ell\) occurs at
+\[
+        h_0=\max(0,B-H,-J_0).
+\]
+Indeed for \(h\le-J_0\), \(S\) is constant and \(c\) decreases in \(h\); for \(h\ge-J_0\), \(c\) is constant and \(S\) is increasing. If \(S(h_0)>\ell\), no feasible \(h\) exists. Also \(S\ge B\) gives \(|\beta|<8\). The checker exhausts this closed interval by exact rational interval bisection. At each node it certifies either \(S(h_0)>\ell\), or, writing \(\Gamma=R_\rho-\sqrt{(\ell-R_\rho)(1-R_\rho)}\), both
+\[
+               c+\Gamma>0,\qquad
+               (c+\Gamma)^2>(\ell-S)(1-S).
+\]
+The latter pair entails the strict failure of the required local upper bound. This leaves geometries with further odd directions not of the specified common scalar form, a different earlier coupling, or non-independent late private factors open.

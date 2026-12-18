@@ -5,3 +5,5 @@
 CP-175 ruled out completing the late splits of the fixed CP-170 singleton model. [A different singleton construction](../research/intrinsic-comparison/earlier-private-star-late-full-signs.md) now gives all four local signs on one selected split on each late edge, while retaining the specified singleton and old-probe comparisons. It uses reweighted shared modes and explicit rank-three private flags.
 
 The new chosen splits still fail the outgoing mixed zero. Preserving this new singleton geometry while repairing that failure requires the precise noncommuting convolution defect in the note to exceed (0.039). The opposite-bias second split is also open. This is not a full three-edge chart.
+
+[CP-183](CP-183-star-outgoing-rank-obstruction.md) strengthens the outgoing limitation to impossibility on this fixed singleton geometry; a noncommuting split alone cannot evade it.

@@ -71,3 +71,62 @@ defect=root(R/ell)-root(1-eta_bit**2/ell)
 assert gap.l>F(27,1000) and defect.l>F(39,1000)
 for name in ("mu","T","nu","cost","gap","defect"):
     print(name, globals()[name])
+
+
+# Outgoing local/mixed incompatibility for the entire unmodified family.
+a=G+Ke
+ac=Gx+Ke
+H=(root(ell-R)-eta)/2
+Gamma=R-root((ell-R)*(1-R))
+assert H.l>0
+Smin=eta**2/(a+Ko)
+base_lo=Smin-2*H-root((ell-Smin)*(1-Smin))
+assert base_lo.l>F(-158,1000)
+assert Gamma.l>F(202,1000)
+assert (base_lo+Gamma).l>0
+print("basic family lower and comparison limit:",base_lo,-Gamma)
+
+
+def slim(i, scale=10**12):
+    """Store a rational outward interval with common small decimal denominator."""
+    x=i.l*scale
+    y=i.u*scale
+    return I(F(x.numerator//x.denominator,scale),
+             F(-((-y.numerator)//y.denominator),scale))
+
+
+def mxi(*args):
+    return I(max(I.co(x).l for x in args),max(I.co(x).u for x in args))
+
+
+def absi(x):
+    return I(0 if x.l <= 0 <= x.u else min(abs(x.l),abs(x.u)),
+             max(abs(x.l),abs(x.u)))
+
+
+a,ac,Ko,H,Gamma,eta,ell=map(slim,(a,ac,Ko,H,Gamma,eta,ell))
+assert 64*Ko.l>ell.u
+
+# Each checked interval eliminates every amplitude in it. No floating values used.
+stack=[(F(-8),F(8),0)]
+checked=0
+deepest=0
+while stack:
+    lo,hi,depth=stack.pop()
+    beta=I(lo,hi)
+    B=beta**2*Ko
+    alpha=(eta-beta*Ko)/a
+    J0=alpha**2*ac-B-eta
+    h=mxi(0,B-H,-J0)
+    S=alpha**2*a+B+h+absi(J0+h)
+    # Algebraically, c is independent of h whenever h >= -J0.
+    c=alpha**2*(a+ac)-eta-2*B
+    if S.l>ell.u or ((c+Gamma).l>0 and
+                      ((c+Gamma)**2).l>max(F(0),((ell-S)*(1-S)).u)):
+        checked+=1
+        deepest=max(depth,deepest)
+        continue
+    assert depth<24, (lo,hi,B,h,S,c)
+    md=(lo+hi)/2
+    stack.extend(((lo,md,depth+1),(md,hi,depth+1)))
+print("antisymmetric odd family eliminated:",checked,"intervals; depth",deepest)
