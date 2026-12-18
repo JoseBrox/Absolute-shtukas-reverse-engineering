@@ -712,3 +712,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-244](../checkpoints/CP-244-beal-kernel-conductor-depth.md): sharp marked reconstruction precision, coherent anchors and exact lower conormal limit in a fixed weighted family.
 - [CP-245](../checkpoints/CP-245-sparse-beal-conormal-limits.md): exact lower order-two conductor image for sparse tails, with distinct periodic and aperiodic readouts.
 - [CP-246](../checkpoints/CP-246-shared-rank-and-leading-tail-limits.md): obstruction with rank-blind reflections and a shared-rank mode matching the leading deconvolved tails without matching the full law.
+- [CP-247](../checkpoints/CP-247-cartesian-mark-and-multi-root-boundaries.md): exact Cartesian reindexed controls, a nonperfect parity mark, and deeper tracked multi-root costs.
