@@ -4,6 +4,8 @@
 
 This is not yet a valid full star chart: the new \(f,g\) labels do not have the required own-split fine/merged pairings with \(C,D\). In fact any later split that retains those fine pairings must now itself use the borrowed earlier-private geometry. If that split decomposes additively across the borrowed factors and the rest, its borrowed share must exceed \(1/5\) of unit residual variance. No assertion about all six edges, incomparable profile tests, or summed arithmetic price follows.
 
+[CP-175](../../checkpoints/CP-175-star-late-split-obstruction-and-optimal-partial-fit.md) strengthens the boundary: on this fixed quartet, no latent split can realize all four signs even if arbitrary mixing is allowed. It also constructs a late split realizing three signs, which is the best possible count on this quartet.
+
 ## Old-private directions, with an actual reflected spare
 
 Use \(R_\rho=\rho^2\), \(\ell=(1+r_0)/2,\ \lambda=1-\ell\), \(q_0=\sqrt2/(24+\sqrt2)\). Set

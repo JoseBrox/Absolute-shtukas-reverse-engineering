@@ -266,3 +266,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-173](../checkpoints/CP-173-parity-only-six-edge-alias-transfer.md) carries the unpinned triangle torsion profile to six active parity edges by exact alias attachments. No auxiliary coordinate pins are used.
 
 [CP-174](../checkpoints/CP-174-crossed-private-repair-and-triangular-boundary.md) repairs a missing interior crossed test by changing private scalar geometry inside physical cells. Its triangular-radical obstruction rules out a different, larger class of cross-cell changes as the cause of the improvement.
+
+[CP-175](../checkpoints/CP-175-star-late-split-obstruction-and-optimal-partial-fit.md) shows that the singleton-star model itself must change to complete its own-edge signs. A rank-convolution test rules out four signs, and an integral old-private reader attains three on each late edge.

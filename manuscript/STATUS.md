@@ -640,3 +640,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-172](../checkpoints/CP-172-translated-a5-prime-band-readout.md): two-channel compact Artin hypotheses and finite-certified-strip translated order readout, with explicit gap and detuning bounds.
 - [CP-173](../checkpoints/CP-173-parity-only-six-edge-alias-transfer.md): exact preservation of the unpinned triangle transfer on six active parity edges, including dyadic layers.
 - [CP-174](../checkpoints/CP-174-crossed-private-repair-and-triangular-boundary.md): literal old-cut preservation with a repaired interior comparison, and exact non-improvement for downward physical-cell gauges.
+- [CP-175](../checkpoints/CP-175-star-late-split-obstruction-and-optimal-partial-fit.md): arbitrary-split no-go on the fixed singleton geometry, and attained maximal three-of-four own signs on both late edges.
