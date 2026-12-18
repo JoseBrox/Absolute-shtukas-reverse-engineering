@@ -790,3 +790,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-322](../checkpoints/CP-322-paired-bipolar-rank-five-detector.md): Preserve both polarities with one integral rank-five phase.
 - [CP-323](../checkpoints/CP-323-nonlinear-common-port-extension.md): Find genuinely nonlinear flags common to every folded chart and projection.
 - [CP-324](../checkpoints/CP-324-sharp-invariant-word-family.md): Prove the sharp nonlinear bound in the invariant word-score family.
+- [CP-325](../checkpoints/CP-325-near-frozen-m-parity-repair.md): Exclude nearby frozen-covariance parity repairs under the actual calibration.

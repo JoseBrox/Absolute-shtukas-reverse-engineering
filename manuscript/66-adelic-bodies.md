@@ -552,3 +552,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-323](../checkpoints/CP-323-nonlinear-common-port-extension.md) finds actual mixed nonlinear extensions to 244 marks, with twelve common projection-stable flags, and independently tests the ninth mark and a restriction boundary.
 
 [CP-324](../checkpoints/CP-324-sharp-invariant-word-family.md) certifies sharp finite nonlinear completeness under explicit invariant-partition and sector-score hypotheses.
+
+[CP-325](../checkpoints/CP-325-near-frozen-m-parity-repair.md) excludes exact near-original-mass parity repair when the true site Gram and old allocation remain prescribed.
