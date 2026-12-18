@@ -774,3 +774,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-306](../checkpoints/CP-306-beal-shape-sensitive-height.md): Refine Beal’s source height bound by the size of the smallest term.
 - [CP-307](../checkpoints/CP-307-full-72-gauged-chart-overlaps.md): Measure the genuine overlaps of the full gauged chart atlas.
 - [CP-308](../checkpoints/CP-308-full-six-disjoint-quarter-products.md): Build all sixteen disjoint quarter products on the common chart.
+- [CP-309](../checkpoints/CP-309-fixed-scalar-bipolar-receiver.md): Find the sharp fixed scalar receiver for both signed anchors.
