@@ -342,3 +342,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-218](../checkpoints/CP-218-two-sided-visible-quantile-lanes.md) repairs the previous negative witness while retaining the positive calibrations. Its new central witness keeps the compact obstruction for the stated broader class.
 
 [CP-219](../checkpoints/CP-219-three-by-three-marked-smith-strata.md) gives exact marked determinant strata with canonical residue forms and exhibits mixed information invisible to either full Smith or disconnected pair data.
+
+[CP-220](../checkpoints/CP-220-native-opposite-single-edge-obstruction.md) derives the carried flag rather than assuming third-flag additivity, reduces the obstruction to one edge plus a witness, and proves an angular lower bound for the resulting bit-covariance loss.
