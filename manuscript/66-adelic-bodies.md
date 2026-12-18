@@ -392,3 +392,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-243](../checkpoints/CP-243-cartesian-root-square-normalization.md) gives exact marked restriction over the Cartesian coefficient product and computes the index and rank lost when it is replaced by one normalized root.
 
 [CP-244](../checkpoints/CP-244-beal-kernel-conductor-depth.md) identifies the needed precision for actual weighted kernel diagrams and computes the exact lower-receiver image for consecutive tails in the verified fixed-prime family.
+
+[CP-245](../checkpoints/CP-245-sparse-beal-conormal-limits.md) extends the explicit consecutive lower conormal image to sparse receiver tails. Periodic tails have finite algebraic shifts; an aperiodic tail instead gives a finite test for each input.
