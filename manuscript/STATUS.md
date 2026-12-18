@@ -642,3 +642,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-174](../checkpoints/CP-174-crossed-private-repair-and-triangular-boundary.md): literal old-cut preservation with a repaired interior comparison, and exact non-improvement for downward physical-cell gauges.
 - [CP-175](../checkpoints/CP-175-star-late-split-obstruction-and-optimal-partial-fit.md): arbitrary-split no-go on the fixed singleton geometry, and attained maximal three-of-four own signs on both late edges.
 - [CP-176](../checkpoints/CP-176-picard-obstructions-and-shared-optimal-kummer-rows.md): exact curve divisor/Picard/constant tests and minimum-size shared optima on specified elliptic block families.
+- [CP-177](../checkpoints/CP-177-graphical-k4-upper-and-dyadic-delay.md): sharper active graphical vacancy price and one-layer dyadic delay in the pinned comparison.
