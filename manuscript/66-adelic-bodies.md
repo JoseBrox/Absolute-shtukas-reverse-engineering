@@ -254,3 +254,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-165](../checkpoints/CP-165-crossed-threshold-refinement-and-obstructions.md) gives exact compatible threshold refinements of the engineered coarse crossed pair, and certifies incompatible interior cuts even under independent contrast-local invertible gauges. This delineates the scope of the earlier finite table.
 
 [CP-166](../checkpoints/CP-166-triangle-price-bounds-and-pure-depth.md) bounds normalized graphical triangle tails by \(\log3/24\) and the total by \(\log3/12\), and gives improved fixed-prime depth blocks. The allowed columns and normalization are essential.
+
+[CP-168](../checkpoints/CP-168-stable-kummer-coupling-and-higher-characters.md) gives stable visible constraints for the restricted inverse-limit Kummer family. A nonrational constant yields a mixed cubic obstruction, so the quadratic code cannot be imposed on general bases and radicands.
