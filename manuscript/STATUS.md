@@ -708,3 +708,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-240](../checkpoints/CP-240-prime-witness-and-root-norm-jets.md): sharp exact-length fan witnesses and sharp determinant precision from numerical norms on the actual root lattice.
 - [CP-241](../checkpoints/CP-241-beal-weighted-profile-restrictions.md): exact compatible restrictions throughout a weighted profile family and a filtration of the hidden deletion cost.
 - [CP-242](../checkpoints/CP-242-literal-bit-star-and-independent-carries.md): 87 marked observations on three adjacent edges, original physical bit cuts, and the specified independent carries.
+- [CP-243](../checkpoints/CP-243-cartesian-root-square-normalization.md): exact Cartesian base change, with explicit integral cost and possible rank loss on selecting a normalized branch.

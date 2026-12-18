@@ -388,3 +388,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-241](../checkpoints/CP-241-beal-weighted-profile-restrictions.md) gives one coherent family of weighted receiver restriction arrows and computes which intermediate kernel-defect classes disappear on reaching the final profile.
 
 [CP-242](../checkpoints/CP-242-literal-bit-star-and-independent-carries.md) repairs the carried-singleton failure of CP-238 on a new shared carrier. It verifies all listed independent coordinate-bit carries while preserving the original two-level physical bit scores, not merely their covariances.
+
+[CP-243](../checkpoints/CP-243-cartesian-root-square-normalization.md) gives exact marked restriction over the Cartesian coefficient product and computes the index and rank lost when it is replaced by one normalized root.
