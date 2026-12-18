@@ -609,3 +609,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-141](../checkpoints/CP-141-colored-cyclotomic-quotients.md): strict same-color quotient arrows, exact mixed units and rigidity on a fixed saturated tower. No general strict physical descent.
 - [CP-142](../checkpoints/CP-142-artin-quotient-graphs.md): exact labelled finite-local quotient data, tame/exact and wild/defective modular intersection, and norm/trace control. No global Artin/GRH result.
 - [CP-143](../checkpoints/CP-143-graph-discriminant-and-finite-symmetry.md): finite factor-symmetry rank bound, graph-cycle Smith formulas, and explicit vanishing summed price for one symmetric cycle test. Not physical alphabet descent.
+- [CP-144](../checkpoints/CP-144-weighted-parity-and-two-row-tests.md): exact weighted one-row parity and coordinate-mask Smith formula; a separate exhaustive two-row TU census. No unrestricted mixed array theorem.
