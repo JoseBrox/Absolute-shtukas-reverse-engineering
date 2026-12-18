@@ -452,3 +452,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-273](../checkpoints/CP-273-all-six-graph-readout-enlargement.md) preserves the external mixed graph reads of the literal all-six chart by an explicit marked enlargement. It has different minimum sizes for actual column transport and actual covector pullback.
 
 [CP-274](../checkpoints/CP-274-all-six-coordinate-restriction.md) realizes the exact supported coordinate restrictions and actual site permutations on one indexed all-six chart. The restriction maps preserve the displayed marked cuts, not just numerical equalities.
+
+[CP-275](../checkpoints/CP-275-bilateral-moments-and-moving-rank.md) distinguishes arbitrary finite moment agreement from a fixed-law match, and a moving integer rank cutoff from genuine escape in score coordinates.
