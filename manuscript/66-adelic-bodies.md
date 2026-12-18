@@ -398,3 +398,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-246](../checkpoints/CP-246-shared-rank-and-leading-tail-limits.md) separates genuinely rank-blind reflection obstructions from a shared-rank-dependent mode that matches both leading deconvolved tails. Leading tails alone no longer settle the ordinary joint-law comparison.
 
 [CP-247](../checkpoints/CP-247-cartesian-mark-and-multi-root-boundaries.md) keeps the actual reindexed Frobenius controls on the Cartesian ladder and shows why that does not retain every primitive parity mark. The tracked branch calculations also identify genuine higher-depth costs from several root directions.
+
+[CP-248](../checkpoints/CP-248-star-parity-and-orientation-boundaries.md) adds three genuine graph parity flags to the literal star, and isolates concrete failures beyond the named table in compound parity carries and the other centered split orientation.
