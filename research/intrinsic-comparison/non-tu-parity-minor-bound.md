@@ -1,0 +1,38 @@
+# A scalar maximal-minor bound for nonunimodular parity maps and primitive outputs
+
+On the fixed four-bit binary parity sheet let $B$ be an arbitrary integer scalar array of effective rank $r$. Columns may take a positive parity half-cut or any coordinate pin space, including empty and whole states or literal masks. Measure scalar coordinates in the primitive lattice of the rational scalar target, and let $\Delta(B)$ be the largest absolute nonzero full-rank scalar minor in this lattice. This number is invariant under integral changes of basis of that effective target (all full-rank minors acquire only a determinant unit); no bound on its lower minors is required. Then the raw image-saturation charge satisfies
+$$
+                \log |\operatorname{Tor}\operatorname{coker} M|
+                        \le 7r\log2+16\log\Delta(B).                 \tag{1}
+$$
+In the [restricted raw TU setting](fixed-parity-row-price.md) $\Delta(B)=1$ this recovers the row bound. Dividing by the full effective target dimension $16r$ gives $(7/16)\log2+\log\Delta(B)/r$. The height coefficient cannot be decreased in a bound of this form with a fixed additive constant: whole-space columns for a scalar square matrix of determinant $\Delta$ have torsion exactly $\Delta^{16}$. The additive parity constant is not claimed sharp. The harmless case $r=0$ has zero cost. In the actual larger scalar target the effective primitive target is a free direct summand, so this loses no torsion.
+
+## Rational normalization, with the ambient change paid explicitly
+
+Choose an actual scalar column basis $B_0$ of determinant of absolute value $\Delta=\Delta(B)$. Write $B'=B_0^{-1}B$. **Every rational minor** of $B'$ has absolute value at most one: embed it as a full-rank determinant by replacing the corresponding coordinate basis columns of the identity, and in the original coordinates divide the resulting scalar $r\times r$ determinant by $\det B_0$. Minors with repeated columns or rows simply vanish. This normalization changes the effective target to the lattice
+$$
+                              \Lambda=B_0^{-1}\mathbb Z^r.
+$$
+It contains $\mathbb Z^r$ with index $\Delta$. The actual raw map remains integral **in that lattice**, not necessarily in its displayed rational coordinates.
+
+For each occupancy sector, choose a rationally independent list of actual coordinate pins spanning all the pin spaces, and extend using actual two-word move columns to a basis of the rational raw image. This choice only needs rational rank, not primitive pin sublattices. As in the TU count, if $s$ is the sum of ranks of the six scalar edge spaces, occupancy one uses at most $\min(4r,s)$ moves and occupancy two at most $6r-s$. In occupancy three the move of an edge coefficient, modulo the two other vacancy pins, is the image of that coefficient under a common diagonal map into the four vacancy quotients. Thus a rational basis of the active scalar coefficient space already generates all those moves modulo pins, and at most $r$ moves are chosen. Occupancies zero and four use only pins. Therefore there are at most $7r$ two-word columns in a maximal rationally independent list. Additional coordinate pins do not invalidate this argument.
+
+Project such a list onto a choice of its maximal nonzero coordinate minor, grouping the selected target rows by physical word. Expand each two-word column into its two single-word summands. Every resulting term separates into scalar minors of $B'$, hence has absolute value at most one. The determinant in these rational coordinates has absolute value at most $2^m$ where $m$ is the number of moves in the selected list.
+
+To convert this bound to actual index, fix a word with selected coordinate subset $J$. Its ambient row lattice in these coordinates is $\pi_J\Lambda\supseteq\mathbb Z^J$. The quotient is an image of $\Lambda/\mathbb Z^r$, so its covolume is at least $1/\Delta$. Take the product over selected words, at most 16. The coordinate projection is injective on the rational image (by selection of the minor); it sends its saturation to a full sublattice of the product projected ambient lattice, of covolume at least that of the latter. The selected columns form a sublattice of the full image and have covolume equal to the selected coordinate determinant. Thus the saturation index of the actual image is at most that determinant times $\Delta^{16}$. This proves (1); sectorwise accounting gives the same bound since every physical word occurs in exactly one occupancy.
+
+The bound is independent of the number of columns and the scalar threshold mesh. On the fixed Gaussian sheet each conditional full/high/empty word just changes which columns are pins or moves; use the **same** $B_0$, normalization and bound for all cells, even when a particular cell's raw map has smaller rank. Direct sums average the cost after the usual mass normalization. For fixed $r$ and fixed bound on $\Delta$, (1) also gives actual uniform finite cutoffs: no prime exceeds $2^{7r}\Delta^{16}$ and no nonzero depth at $p$ exceeds $\lfloor(7r\log2+16\log\Delta)/\log p\rfloor$. On a scalar mixture this follows cellwise, not just from the averaged bound. These cutoffs do not persist uniformly in $r$, as the existing TU prime- and depth-escape constructions show.
+
+## A bound for declared primitive output operations
+
+Let $D$ be a direct sum of elementary cut lattices, and take integer scalar maps $A:D\to V$, $P:D\to W$ (where all targets are free lattices, and the maps may act by an integer scalar matrix on the common physical basis). For $D_0=\ker(A:D\to V)$, the actual output charge has an injection
+$$
+   \frac{\operatorname{Sat}_W(PD_0)}{PD_0}
+           \ \hookrightarrow\
+   \frac{\operatorname{Sat}_{V\oplus W}(A,P)(D)}{(A,P)(D)} .           \tag{2}
+$$
+Use the inclusion into the second target summand. In fact the raw image intersects $0\oplus W$ in $0\oplus PD_0$, and its rational span intersects $0\oplus W_{\mathbb Q}$ in $0\oplus P\ker A_{\mathbb Q}$. Rational kernel commutes here with tensoring the free integral source by $\mathbb Q$. This proves (2) for the actual integral lattices, with no assertion that reduction commutes with forming a primitive kernel.
+
+If the operation first saturates $PD_0$ in $W$ and then applies a further integer scalar map $g:W\to U$, its output $g\operatorname{Sat}(PD_0)$ contains $gPD_0$ with the same rational span, and its saturation quotient is a **quotient** of the latter charge. Apply (2) using $(A,gP)$ to bound it. Thus (1) bounds all such declared output charges through their control stacks, and hence any fixed genuine finite Gaussian mixture of them on this sheet. For more general primitive expressions the conclusion applies only when their stated finite presentation or subquotient controls are of this form. It does not identify a primitive value with a raw Smith value, or provide a bound normalized by the final output rank rather than the control-stack rank. Rational scalar maps must first display any needed denominator clearing; the claim is for the resulting indicated integer presentations, not a discount of those denominators.
+
+**Reproduction.** The [exact determinant checker](../../computations/check_non_tu_parity_minor_bound.py) verifies the given inequality with integral Smith form on exact non-TU instances, including a large-coordinate unimodular change of the scalar basis, and compares actual primitive kernel-output charges against their raw bordered Smith controls. The proof of (1) does not rely on these tests and deliberately uses the maximal full-rank determinant rather than a matrix entrywise bound.

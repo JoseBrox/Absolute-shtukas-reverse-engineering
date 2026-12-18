@@ -627,3 +627,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-159](../checkpoints/CP-159-row-uniform-prices-and-triangle-escape.md): tighter fixed-sheet raw TU summed bound and controlled triangle prime/depth tails. No global optimum or unrestricted primitive price.
 - [CP-160](../checkpoints/CP-160-finite-crossed-two-level-table.md): exact shared two-level crossed table and all-prime arithmetic on a coarse literal-bit model. No full Gaussian law or arbitrary alphabet compatibility.
 - [CP-161](../checkpoints/CP-161-linked-windows-and-global-obstruction.md): linked tower with a sharp overlap boundary; pseudo Euler branch and genuine fixed-quadratic square-root obstruction. No fixed-field GRH.
+- [CP-162](../checkpoints/CP-162-parity-height-and-primitive-prices.md): fixed-sheet determinant-height cost with sharp height coefficient and selected primitive control stacks. No unrestricted mixed primitive price.

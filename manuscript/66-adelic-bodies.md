@@ -246,3 +246,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-159](../checkpoints/CP-159-row-uniform-prices-and-triangle-escape.md) bounds normalized total raw TU torsion on the fixed parity sheet while explicit triangle sequences still produce positive pure prime and depth tails. In one prime-escape family the rate approaches a specified Mahler-measure lower bound, not an optimal total price.
 
 [CP-160](../checkpoints/CP-160-finite-crossed-two-level-table.md) matches a complete two-level crossed intersection table on an explicit finite literal-bit model. Both complementary cases use the same commuting phases. Its arithmetic equality holds at every prime and depth at those levels; the Gaussian refinement question remains open.
+
+[CP-162](../checkpoints/CP-162-parity-height-and-primitive-prices.md) extends the fixed parity sheet's total price to nonunimodular integer scalar arrays with a sharp maximal-minor term. Declared primitive kernel/output charges use bordered raw control stacks and their actual integral torsion, not saturation after reduction.
