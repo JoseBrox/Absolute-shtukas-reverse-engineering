@@ -70,6 +70,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **Effective-source checks.** [CP-135](checkpoints/CP-135-effective-source-controls.md) gives two small pieces of Glazer’s argument inside our arithmetic tools: explicit evaluation rows in a prime-radical orbit and simultaneous correction of binomial tests. It also explains why a computable check of a chosen finite stage is not an effective way to find the right stage.
 
+**Three flags on one lattice.** [CP-138](checkpoints/CP-138-cyclotomic-opposition-and-phase-cuts.md) constructs three flags so that any two can serve as coordinate axes and the third has the largest possible projection onto any set of blocks. The same construction works at every prime without changing basis from prime to prime. It even lets us permute the three flag names on the same lattice. It gives a building block, not the full sixteen-letter geometry. The checkpoint also explains why complex phase cuts cannot simply be reused as rational flags.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
