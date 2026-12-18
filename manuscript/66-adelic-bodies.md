@@ -544,3 +544,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-319](../checkpoints/CP-319-port-stable-product-catalogue.md) classifies the port-stable common observations under genuine two-block factor and linear-factor hypotheses.
 
 [CP-320](../checkpoints/CP-320-beal-shared-opposition-chart.md) joins actual Beal real opposition readouts and arithmetic fibres on one integral chart and identifies the exact linked Witt restriction cost.
+
+[CP-321](../checkpoints/CP-321-frozen-m-retiming-and-payload.md) classifies genuine retiming at frozen original numerical comparisons and computes the exact available ordinary payload budget.

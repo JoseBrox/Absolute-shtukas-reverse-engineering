@@ -786,3 +786,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-318](../checkpoints/CP-318-resonant-frozen-m-retiming.md): Create an exact resonance while preserving all original numerical comparisons.
 - [CP-319](../checkpoints/CP-319-port-stable-product-catalogue.md): Classify all port-stable products in the mixed linear catalogue.
 - [CP-320](../checkpoints/CP-320-beal-shared-opposition-chart.md): Build one integral Beal opposition chart with genuine linked Witt jets.
+- [CP-321](../checkpoints/CP-321-frozen-m-retiming-and-payload.md): Classify frozen-covariance retiming and its exact ordinary payload budget.
