@@ -566,3 +566,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-330](../checkpoints/CP-330-moving-nonlinear-ray-common-orbits.md) constructs genuine movable nonlinear orbits and an explicit minimal active-factor enlargement retaining all old physical projection ports.
 
 [CP-331](../checkpoints/CP-331-invariant-independent-partition-catalogue.md) classifies all physically independent pairs in the full catalogue of individually invariant partitions.
+
+[CP-332](../checkpoints/CP-332-frozen-m-modulated-ordinary-payload.md) certifies genuine frozen-numeric nonconstant-shear families and computes their exact optimal ordinary payload budget.
