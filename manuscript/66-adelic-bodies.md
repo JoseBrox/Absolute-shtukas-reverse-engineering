@@ -532,3 +532,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-313](../checkpoints/CP-313-resonant-path-star-physical-count.md) separates local resonance from global realizability using exact physical word counts and capacity of actual matched roles.
 
 [CP-314](../checkpoints/CP-314-three-tag-common-product-detector.md) attains the full stationary three-tag detector under both actual projected reads and quantifies the sharp rank-two section loss.
+
+[CP-315](../checkpoints/CP-315-beal-effective-marked-ratio-windows.md) gives a primitive-recursive uniform bound for the marked real ratio-window witness on the actual source elliptic family.

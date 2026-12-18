@@ -780,3 +780,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-312](../checkpoints/CP-312-common-quarter-product-graph-observers.md): Build minimal genuine graph observers on the common products.
 - [CP-313](../checkpoints/CP-313-resonant-path-star-physical-count.md): Prove robust physical-count obstructions for resonant parity paths and stars.
 - [CP-314](../checkpoints/CP-314-three-tag-common-product-detector.md): Restore both projected reads with a genuine three-tag detector.
+- [CP-315](../checkpoints/CP-315-beal-effective-marked-ratio-windows.md): Make the marked Beal ratio-window selection effective.
