@@ -817,3 +817,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-349](../checkpoints/CP-349-active-overlap-cone-and-seventh-orbit.md): Construct the seventh active orbit and a sharp overlap test.
 - [CP-350](../checkpoints/CP-350-local-k4-paired-folds.md): Price paired alphabet folds on genuine old Walsh cutoffs.
 - [CP-351](../checkpoints/CP-351-mixed-native-carry-separated-marks.md): Distinguish literal carry, independent marks, and primitive restriction.
+- [CP-352](../checkpoints/CP-352-localized-active-orbit-paired-comparison.md): Find sharp paired receiver costs for localized nonlinear restrictions.

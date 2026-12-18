@@ -606,3 +606,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-350](../checkpoints/CP-350-local-k4-paired-folds.md) constructs and proves least exact paired fold repairs on the actual local Walsh slots with old nonlinear cutoffs.
 
 [CP-351](../checkpoints/CP-351-mixed-native-carry-separated-marks.md) computes exact carry obstruction and independent-mark lower bounds and connects them to a genuine local Walsh restriction defect.
+
+[CP-352](../checkpoints/CP-352-localized-active-orbit-paired-comparison.md) computes exact paired and coherent receiver costs on actual localized nonlinear grades, keeping marginal gains separate.
