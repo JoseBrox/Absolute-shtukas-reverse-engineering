@@ -376,3 +376,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-235](../checkpoints/CP-235-gated-and-reflected-tail-rigidity.md) tests genuinely different far modes. A gate preserves the known extreme residual laws but changes the original saddle; a different exponent argument excludes the broader sign-matched and one-sided reflected class.
 
 [CP-236](../checkpoints/CP-236-weighted-beal-row-kernel.md) computes the exact restriction defect for a measured non-scalar Beal row, not just for a graph map after adding a test operator. A marked wedge across the shared conductor determines descent when the local kernels are primitive lines.
+
+[CP-237](../checkpoints/CP-237-terminal-fan-and-pentagon-phases.md) extends the phase analysis to two-terminal fans and genuine five-slot integral examples. Here a full determinant may constrain several signs nonlinearly, even when every proper numerical reading agrees.

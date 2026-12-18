@@ -702,3 +702,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-234](../checkpoints/CP-234-actual-witt-operator-boundaries.md): exact finite Witt lift conditions and an explicit native Frobenius constraint at the cyclotomic endpoint.
 - [CP-235](../checkpoints/CP-235-gated-and-reflected-tail-rigidity.md): exact gated tail exponents and broader one-sided reflected obstruction without a selector-frequency premise.
 - [CP-236](../checkpoints/CP-236-weighted-beal-row-kernel.md): exact kernel-descent test for actual weighted Beal rows; sharp lower-pair and two-step finite conductors.
+- [CP-237](../checkpoints/CP-237-terminal-fan-and-pentagon-phases.md): exact terminal-fan phase counts, nonlinear five-slot gluing, and a pentagon invisible to proper numerical restrictions.
