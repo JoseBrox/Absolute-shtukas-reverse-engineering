@@ -1,0 +1,5 @@
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=27

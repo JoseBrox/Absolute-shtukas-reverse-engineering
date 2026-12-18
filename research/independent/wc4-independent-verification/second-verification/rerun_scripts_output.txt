@@ -1,0 +1,54 @@
+=== COMMAND: /mnt/data/xdev-cache/venv-arb/bin/python3 -I research/independent/wc4-independent-verification/verify_chi4_arb.py ===
+S(0) = [-0.84429640451598172494 +/- 4.16e-21] | claimed > -17/20: True
+root of S = 1 in [ [4.27966823120719 +/- 3.33e-15] , [4.27966823120719 +/- 3.33e-15] ]  (claimed support within [-5, 5]: True )
+A1 = [1.10602869756111 +/- 2.56e-15] | claimed < 23/20: True
+certificate at L = 4/5: Q >= (1 - L A1) ||f||^2 with 1 - L A1 = [0.115177041951 +/- 1.15e-13] | claimed > 2/25: True
+same method at L = log 3 (last length without prime terms): [-0.215096718760 +/- 2.17e-13] | positive: False
+rc=0
+=== COMMAND: /mnt/data/xdev-cache/venv-arb/bin/python3 -I research/independent/wc4-independent-verification/verify_chi4_arb.py --wrong ===
+S(0) = [-3.9858890581057749634 +/- 1.51e-21] | claimed > -17/20: False
+root of S = 1 in [ [4.27970699948568 +/- 1.79e-15] , [4.27970699948568 +/- 1.79e-15] ]  (claimed support within [-5, 5]: True )
+A1 = [1.60602777546638 +/- 1.56e-15] | claimed < 23/20: False
+certificate at L = 4/5: Q >= (1 - L A1) ||f||^2 with 1 - L A1 = [-0.284822220373 +/- 1.06e-13] | claimed > 2/25: False
+same method at L = log 3 (last length without prime terms): [-0.764401850070 +/- 3.26e-13] | positive: False
+rc=0
+=== COMMAND: /mnt/data/xdev-cache/venv-arb/bin/python3 -I research/independent/wc4-independent-verification/verify_chi43_arb.py ===
+ok   1/2 < log 2 < 3/4
+ok   3/4 < log 3 < 3/2
+ok   log 5 > 3/2 (5 outside the window)
+ok   log 43 > 94/25
+ok   log pi < 573/500
+ok   gamma < 29/50
+ok   log 2 < 347/500
+ok   log 3 < 1099/1000
+ok   sqrt 3 > 433/250
+ok   pi/2 > 157/100
+ok   exp(-9/8) > 81/250
+ok   exp(-9/4) > 21/200
+rational lower bound: [0.132473441108545 +/- 3.47e-17]  equals 57361/433000: True  > 1/8: True
+same expression with true constants: [0.143305606567018 +/- 4.84e-16]  margin over 1/8: [0.0183056 +/- 6.57e-9]
+ALL OK
+rc=0
+=== COMMAND: /mnt/data/xdev-cache/venv-arb/bin/python3 -I research/independent/wc4-independent-verification/verify_chi43_arb.py --wrong ===
+ok   1/2 < log 2 < 3/4
+ok   3/4 < log 3 < 3/2
+ok   log 5 > 3/2 (5 outside the window)
+ok   log 43 > 94/25
+ok   log pi < 573/500
+ok   gamma < 29/50
+ok   log 2 < 347/500
+ok   log 3 < 1099/1000
+ok   sqrt 3 > 433/250
+ok   pi/2 > 157/100
+ok   exp(-9/8) > 81/250
+ok   exp(-9/4) > 21/200
+rational lower bound: [-0.672026558891455 +/- 3.47e-17]  equals 57361/433000: False  > 1/8: False
+same expression with true constants: [0.143305606567018 +/- 4.84e-16]  margin over 1/8: [0.0183056 +/- 6.57e-9]
+NOT OK
+rc=0
+=== COMMAND: python3 -I computations/check_chi4_window.py ===
+Exact certificate: mass < 23/20; chi_4 form > (2/25)||f||^2 for nonzero tests of support length <= 4/5.
+rc=0
+=== COMMAND: python3 -I computations/check_shift_bound.py ===
+Exact lower bound: 57361/433000 > 1/8 for chi_43 at L=3/2.
+rc=0

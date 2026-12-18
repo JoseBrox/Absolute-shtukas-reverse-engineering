@@ -1,0 +1,42 @@
+============================================================
+MUTANT: mutant_A_tight_mass_569_500.lean
+/mnt/data/xdev-cache/chi4/agy/scratch/mutant_A_tight_mass_569_500.lean:17:2: error: Tactic `decide` failed for proposition
+  riemann / (20 * (157 / 50)) < 569 / 500
+because its `Decidable` instance
+  (riemann / (20 * (157 / 50))).instDecidableLt (569 / 500)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match (riemann / (20 * (157 / 50))).blt (569 / 500), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+rc=1 seconds=19
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: mutant_B_support_edge_22_5.lean
+/mnt/data/xdev-cache/chi4/agy/scratch/mutant_B_support_edge_22_5.lean:11:33: error: unsolved goals
+⊢ False
+rc=1 seconds=12
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: mutant_C_digamma_6terms.lean
+/mnt/data/xdev-cache/chi4/agy/scratch/mutant_C_digamma_6terms.lean:18:2: error: Tactic `decide` failed for proposition
+  riemann / (20 * (157 / 50)) < 23 / 20
+because its `Decidable` instance
+  (riemann / (20 * (157 / 50))).instDecidableLt (23 / 20)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match (riemann / (20 * (157 / 50))).blt (23 / 20), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+rc=1 seconds=18
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: mutant_D_empty_riemann_sum.lean
+rc=0 seconds=14
+MUTANT_EXIT_CODE=0
