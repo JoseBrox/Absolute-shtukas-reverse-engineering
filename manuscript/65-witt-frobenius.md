@@ -161,3 +161,5 @@ On the integral tower, quotient each input separately by products of positive we
 [CP-146](../checkpoints/CP-146-beal-slots-and-taylor-buffer.md) separates the untilt CRT conductor of the actual Beal column from the project's coefficient Witt operations. The exact two-order-one pivot law exhibits a Frobenius coupling before the conormal layer. The finite Taylor calculation is a rank-preserving, buffered kernel comparison and does not produce the general analytic constructions.
 
 [CP-150](../checkpoints/CP-150-paired-two-layer-beal-pivots.md) derives the exact paired Beal pivots after two lower-slot reads in the actual untilt rings. The second upper reading depends on the genuine thickening coefficients. For the slope $s=p$ the lower kernel leaves one scalar module simultaneously in all remaining receivers.
+
+[CP-156](../checkpoints/CP-156-rational-a-even-beal-fibre.md) applies the shared untilt elimination to the actual rational A-even two-adic $D$ fibre of the pinned Beal paper. It computes its unique optimal weight and normalized saving after the source fee. The examples realize the rational fibre orders, not putative powered triples.

@@ -621,3 +621,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-153](../checkpoints/CP-153-fixed-sheets-and-escaping-prices.md): fixed-test uniform summed convergence on a fixed sheet, and nonzero prime/depth escape for moving cores. Uniform total cost alone does not give tight tails.
 - [CP-154](../checkpoints/CP-154-simultaneous-crossed-constraints.md): exact feasibility and 48-of-96 full-law bound in a specified scrambling class; all 96 covariance matches in a larger asymmetric class. Full joint equality remains open.
 - [CP-155](../checkpoints/CP-155-quadratic-prime-moment-cubes.md): exact quadratic cube signatures and a centered original-kernel estimate through a fixed polynomial scale range. Not a fixed-field theorem or GRH.
+- [CP-156](../checkpoints/CP-156-rational-a-even-beal-fibre.md): exact rational D A-even two-adic profile and improved optimal normalized local savings at order four and above. No powered-triple or global theorem.
