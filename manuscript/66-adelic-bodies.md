@@ -478,3 +478,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-286](../checkpoints/CP-286-folded-external-graph-readout.md) computes the exact external graph-read closure of the actual nonmonomial fold, including a sharp two-port augmentation and the dependence on the chosen matching anchor.
 
 [CP-287](../checkpoints/CP-287-signed-direction-parity-support-shapes.md) classifies the exact attainable standalone parity support shapes in the signed-direction family and identifies an ordinary-incidence relaxation under which the classification remains unchanged.
+
+[CP-288](../checkpoints/CP-288-disjoint-parity-fold-branch-budget.md) calculates true folded high, middle and dual branch costs and the actual external graph correction with exact integer Smith controls.

@@ -753,3 +753,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-285](../checkpoints/CP-285-signed-direction-sharp-parity-count.md): sharp maximum of three standalone parity supports in the named even signed-direction incidence family.
 - [CP-286](../checkpoints/CP-286-folded-external-graph-readout.md): sharp integral external read augmentation and compatible matching restrictions under the actual nonmonomial fold.
 - [CP-287](../checkpoints/CP-287-signed-direction-parity-support-shapes.md): Classify the signed-direction parity support shapes.
+- [CP-288](../checkpoints/CP-288-disjoint-parity-fold-branch-budget.md): Compute the genuine parity-product branch budget.
