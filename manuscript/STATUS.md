@@ -651,3 +651,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-183](../checkpoints/CP-183-star-outgoing-rank-obstruction.md): reverse-convolution no-go for arbitrary outgoing splits on the fixed new star and a whole family of reweightings.
 - [CP-184](../checkpoints/CP-184-crossed-finite-repair-and-gaussian-local-control.md): simultaneous exact two-cut coarse repair and finite-rank signed local control on a genuine Gaussian mesh; no full-law repair.
 - [CP-185](../checkpoints/CP-185-quadratic-artin-zero-certificate-and-prefix-boundary.md): exact direct first-pair certificate for the Q(i) factor and two structural finite-prefix obstructions.
+- [CP-186](../checkpoints/CP-186-faithful-algebraic-elliptic-samples.md): faithful cubic Kummer specialization with moving bounded heights and exact source-scale boundaries, not a proof of the analytic comparison.
