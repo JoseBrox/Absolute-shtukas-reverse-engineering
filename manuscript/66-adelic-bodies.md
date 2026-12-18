@@ -468,3 +468,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-281](../checkpoints/CP-281-overlapping-standalone-parity-triangle.md) realizes a triangle of overlapping standalone parities by reversing actual packets. It separately establishes a finite bound on the wider signed-direction carrier, not a general parity impossibility.
 
 [CP-282](../checkpoints/CP-282-alpoge-envelope-and-restriction.md) improves the elementary multiplier in the pinned powerful-parts argument conditional on the same external radical lower bound, and gives exact marked deletion maps separately from parity merging.
+
+[CP-283](../checkpoints/CP-283-primitive-folded-alphabet-rechart.md) gives a genuine non-coordinate folded rechart for a supported part of the disjoint parity atlas. Its primitive spectator maps compose, but their fibers are not identical and the old singleton diagram is not equivariant under the full pure symmetry.
