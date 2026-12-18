@@ -76,6 +76,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **A compatible change of resolution.** [CP-140](checkpoints/CP-140-nested-and-saturated-grids.md) proves that a finer grid can preserve every earlier step and its integral arithmetic, while adding new exact block projections. It does not say that the most convenient formulas at different sizes automatically agree.
 
+**Restrictions can agree on arithmetic without agreeing as maps.** In [CP-141](checkpoints/CP-141-colored-cyclotomic-quotients.md), removing pieces named by different flags in either order gives the same quotient, but the maps differ by a root of unity. The difference cannot be removed while keeping all the prescribed flag images in this particular family.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
