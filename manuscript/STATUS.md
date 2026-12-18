@@ -741,3 +741,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-273](../checkpoints/CP-273-all-six-graph-readout-enlargement.md): exact all-six mixed graph law and a sharp integral enlargement preserving external graph readings.
 - [CP-274](../checkpoints/CP-274-all-six-coordinate-restriction.md): literal nested coordinate restrictions and a genuine site permutation action on one redesigned all-six atlas.
 - [CP-275](../checkpoints/CP-275-bilateral-moments-and-moving-rank.md): arbitrarily high finite moment agreement with sharp capacity and an exact fixed-cut separation for moving internal rank thresholds.
+- [CP-276](../checkpoints/CP-276-all-six-disjoint-parity-products.md): 224 named comparisons on all six edges with two disjoint parities and specific products; explicit split-carry limits.

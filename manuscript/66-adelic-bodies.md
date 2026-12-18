@@ -454,3 +454,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-274](../checkpoints/CP-274-all-six-coordinate-restriction.md) realizes the exact supported coordinate restrictions and actual site permutations on one indexed all-six chart. The restriction maps preserve the displayed marked cuts, not just numerical equalities.
 
 [CP-275](../checkpoints/CP-275-bilateral-moments-and-moving-rank.md) distinguishes arbitrary finite moment agreement from a fixed-law match, and a moving integer rank cutoff from genuine escape in score coordinates.
+
+[CP-276](../checkpoints/CP-276-all-six-disjoint-parity-products.md) relocates actual packets to keep all six edge comparisons while adding two disjoint parities and their listed product marks. This gives a concrete finite enlargement beyond the original 207 observations, without compound parity closure.
