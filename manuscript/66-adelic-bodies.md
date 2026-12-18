@@ -436,3 +436,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-265](../checkpoints/CP-265-beal-upper-lifts-and-graph-pivots.md) keeps the actual source weighted row while comparing literal marked lifts. Physical dual restrictions give an exact mixed pivot with a one-valuation connectedness loss.
 
 [CP-266](../checkpoints/CP-266-both-orientations-and-standalone-parity.md) relocates actual primitive packets to add all three standalone outer parity marks to the both-orientation adjacent and star charts. It does not imply parity-carry closure.
+
+[CP-267](../checkpoints/CP-267-one-literal-chart-for-all-six-edges.md) realizes the named two-flag rank and covariance comparisons on all six physical edges in a single primitive integral chart. It keeps both split orientations and listed independent carries; the wider marked alphabet and prime-depth transport problems remain.
