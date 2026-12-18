@@ -820,3 +820,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-352](../checkpoints/CP-352-localized-active-orbit-paired-comparison.md): Find sharp paired receiver costs for localized nonlinear restrictions.
 - [CP-353](../checkpoints/CP-353-primitive-ternary-compound-mark.md): Construct a primitive ternary compound mark on the old integral chart.
 - [CP-354](../checkpoints/CP-354-star-walsh-effective-depth-product.md): Recover true mixed-prime observations on an explicitly typed tensor product.
+- [CP-355](../checkpoints/CP-355-double-tagged-hecke-carry-foreign-frobenius.md): Build commuting tagged relative carries and price absolute Frobenius limits.

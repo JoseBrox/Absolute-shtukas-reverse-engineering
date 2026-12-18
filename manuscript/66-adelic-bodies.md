@@ -612,3 +612,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-353](../checkpoints/CP-353-primitive-ternary-compound-mark.md) constructs and verifies a genuine primitive ternary compound without asserting an unavailable factorization.
 
 [CP-354](../checkpoints/CP-354-star-walsh-effective-depth-product.md) gives exact tensor effective-depth recovery and separate marked counterexamples to using only whole or local Smith profiles.
+
+[CP-355](../checkpoints/CP-355-double-tagged-hecke-carry-foreign-frobenius.md) constructs the exact double-tagged relative carry grid and identifies sharp foreign Frobenius and absolute coefficient boundaries.
