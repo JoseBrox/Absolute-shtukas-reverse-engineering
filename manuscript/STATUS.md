@@ -796,3 +796,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-328](../checkpoints/CP-328-nonlinear-ninth-native-branch-sections.md): Measure actual native branch and bipolar restrictions of nonlinear cuts.
 - [CP-329](../checkpoints/CP-329-beal-protective-linked-orders.md): Protect the genuine Beal link through a successor deletion.
 - [CP-330](../checkpoints/CP-330-moving-nonlinear-ray-common-orbits.md): Construct nonlinear moving-ray orbits and recover universal physical ports.
+- [CP-331](../checkpoints/CP-331-invariant-independent-partition-catalogue.md): Classify independent invariant observation pairs.

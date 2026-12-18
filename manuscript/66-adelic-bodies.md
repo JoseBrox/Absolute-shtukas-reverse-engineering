@@ -564,3 +564,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-329](../checkpoints/CP-329-beal-protective-linked-orders.md) constructs division-free protective marked bases, computes minimal successor repairs and gives a genuine tame coefficient comparison.
 
 [CP-330](../checkpoints/CP-330-moving-nonlinear-ray-common-orbits.md) constructs genuine movable nonlinear orbits and an explicit minimal active-factor enlargement retaining all old physical projection ports.
+
+[CP-331](../checkpoints/CP-331-invariant-independent-partition-catalogue.md) classifies all physically independent pairs in the full catalogue of individually invariant partitions.
