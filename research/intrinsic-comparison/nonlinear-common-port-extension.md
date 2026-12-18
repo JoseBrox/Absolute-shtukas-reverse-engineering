@@ -72,3 +72,28 @@ Do not claim all five coexist from these scores. The first mixed partition refin
 The strict inequality reduces to \(H_3>4H_0/(4+H_0)\), which follows from \(H_3>1.6,\ H_0<2\). This exclusion is for these fixed literal moments, not a classification of arbitrary flags reproducing those physical partitions.
 
 The exact [new/old plus new/new checker](../../computations/check_nonlinear_common_port_extension.py) uses the explicit old physical catalogue in [its companion](../../computations/check_invariant_nonlinear_word_scores.py); it checks 1200 new/old pair tables, 13 comparable occurrences, all indicated new/new pairs, the local old-status-independent rank identities' score hypotheses, and the Walsh orthogonality. The companion also enumerates 63 invariant partitions by closing 13 pair orbitals under equivalence; the positive proofs above need neither a completeness claim over all possible nonlinear partitions nor a numerical search for real coefficients.
+
+## 3. Sharp twelve within the invariant word-score family
+
+Here is a restricted exact upper bound. Require the physical partition **itself** to be invariant under all \(S_3^2\) physical chart relabelings (not merely to belong to a larger permuted family). Require its new grade to have a word part \(f(a,b)\) and optional centered, old-invisible Walsh fills on the existing independent register. Require the word part to be nondecreasing along the actual old packet steps so the existing shears can be undone in its pair tests. We do not assume any nonlinear dependence between this grade and its physical labels. The pre-existing eight common flags are kept, not required to be re-realized as word scores. Exactly **five new physical partitions can be realized one at a time** in this family, namely those above. No simultaneous catalogue of more than four of the five is possible, so the common count twelve is sharp in this stated class.
+
+For the exclusion calculation let \(x=\langle f,B_i\rangle\) for \(i\) in \(A\), \(y\) similarly in \(B\), and \(u,v\) the corresponding one-mover contribution to an old raw singleton. Put \(q=sa+tb\) in the old calibration notation for amplitudes (these are not the plus counts). Use \(\gamma(a,b)=0\) off the four indicated sectors and
+\[
+  \gamma(1,0)=32/3,\quad\gamma(2,0)=-64/3,\quad
+  \gamma(1,2)=16/3,\quad\gamma(2,2)=-32/3 .
+\]
+This is the conditional word-sector mean of one \(A\)-mover's uncentered raw \(E\), in units \(q\). Indeed the covariance of any \(f\) with that population's raw \(E\) is
+\[
+     2q\{(2/3)[f(1,0)-f(2,0)]+(1/3)[f(1,2)-f(2,2)]\},
+\]
+using both actual endpoints of each rank-three packet; divide by the four sector masses. Thus the four comparison functionals are the word pairings with
+\[
+  a-1,\qquad b-1,\qquad
+  p(a-1)+q\{4(a-1)+\gamma(a,b)\},\qquad
+  p(b-1)+q\{4(b-1)+\gamma(b,a)\}.
+\]
+All old comparisons are combinations of these with the literal coefficient counts and singleton endpoint counts. This necessary linear rule uses the same packet/whole-registry pair splitting as §1. The optional fill is orthogonal to the functionals and cannot reduce the required word norm.
+
+The exact [restricted-family certificate](../../computations/check_sharp_invariant_word_family.py) enumerates the 63 invariant partitions. To see the enumeration is exhaustive, a \(G\)-invariant equivalence relation is a union of off-diagonal pair orbitals and the diagonal. From the discrete relation, add a missing pair orbital and take equivalence closure; this preserves invariance, and iterating reaches any prescribed invariant relation by only choosing orbitals in it. There are exactly 13 unordered off-diagonal orbitals of the actual action, and every produced partition is checked against every element. Nine outcomes are old or constant. Of the 54 new outcomes, 31 fail even the exact necessary linear comparisons, using only physical comparison/independence and table equalities with **fixed new output row order**. This restricted equality test is sound (it can omit tests, never invents them). Entropy values are exact rational combinations of binary logarithms of primes at most 13, whose rational linear independence follows by unique factorization. For each of 18 further outcomes the checker gives integer multipliers of the exact table rows. The resulting required comparison \(\langle f,Z\rangle=B\) has \(|B|^2>H\|Z\|^2\), with certified rational intervals for the exact old calibration and entropies; Cauchy rules it out. The intervals for the logarithms use the positive odd-power series for \(2\operatorname{arctanh}((x-1)/(x+1))\) with a geometric tail on \(1\le x\le2\). The other five are exactly those constructed above, which were separately checked using **full** table equality.
+
+Finally \(R_0\) has literal moments \(x=y=H_0/4\) by full-joint comparability and the equal tables with the two blocks. The required \(R_3\) comparisons with \(J\), \(U_B^{++}\) carried by \(J_A\), and the positive \(B\)-split carried by \(J_A\) give \(x=H_3/2,y=0\) by the four-function rule. Hence the Cauchy incompatibility in §2 applies to every realization in this family, not only our chosen fillers. Since four can be retained together, twelve is sharp. This does not exclude partitions moved nontrivially by chart relabeling, grades with other genuine register dependence, or incompatible/unlisted projections.
