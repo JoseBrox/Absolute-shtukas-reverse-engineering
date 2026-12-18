@@ -638,3 +638,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-170](../checkpoints/CP-170-earlier-private-star-quartets.md): exact integral overlap for singleton quartets on a three-edge star, with a quantitative own-split obstruction.
 - [CP-171](../checkpoints/CP-171-pinned-six-edge-depth-transfer.md): four-copy pinned depth transfer, exact six-edge attachment, and odd-prime splitting with opposite-word pins.
 - [CP-172](../checkpoints/CP-172-translated-a5-prime-band-readout.md): two-channel compact Artin hypotheses and finite-certified-strip translated order readout, with explicit gap and detuning bounds.
+- [CP-173](../checkpoints/CP-173-parity-only-six-edge-alias-transfer.md): exact preservation of the unpinned triangle transfer on six active parity edges, including dyadic layers.

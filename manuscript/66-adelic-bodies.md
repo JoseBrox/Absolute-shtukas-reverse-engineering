@@ -262,3 +262,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-170](../checkpoints/CP-170-earlier-private-star-quartets.md) fits the singleton quartets and designated other-edge paths on one three-edge star using an earlier-private overlap. Later own-edge split signs remain open and impose a genuine additional variance demand.
 
 [CP-171](../checkpoints/CP-171-pinned-six-edge-depth-transfer.md) gives exact large-depth arithmetic on an actual six-edge residual sheet with specific coordinate pins, and determines which added edge supports lose charge. The residual pins are not asserted to be calibrated Gaussian marks.
+
+[CP-173](../checkpoints/CP-173-parity-only-six-edge-alias-transfer.md) carries the unpinned triangle torsion profile to six active parity edges by exact alias attachments. No auxiliary coordinate pins are used.
