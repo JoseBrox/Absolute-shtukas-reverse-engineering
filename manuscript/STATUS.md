@@ -791,3 +791,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-323](../checkpoints/CP-323-nonlinear-common-port-extension.md): Find genuinely nonlinear flags common to every folded chart and projection.
 - [CP-324](../checkpoints/CP-324-sharp-invariant-word-family.md): Prove the sharp nonlinear bound in the invariant word-score family.
 - [CP-325](../checkpoints/CP-325-near-frozen-m-parity-repair.md): Exclude nearby frozen-covariance parity repairs under the actual calibration.
+- [CP-326](../checkpoints/CP-326-native-two-q-ports.md): Separate joint folded observations from their two native marginals.

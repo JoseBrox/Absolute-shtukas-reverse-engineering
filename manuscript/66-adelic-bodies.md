@@ -554,3 +554,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-324](../checkpoints/CP-324-sharp-invariant-word-family.md) certifies sharp finite nonlinear completeness under explicit invariant-partition and sector-score hypotheses.
 
 [CP-325](../checkpoints/CP-325-near-frozen-m-parity-repair.md) excludes exact near-original-mass parity repair when the true site Gram and old allocation remain prescribed.
+
+[CP-326](../checkpoints/CP-326-native-two-q-ports.md) computes exact two-port native marginals, branch-order defects and a universal joint-image obstruction.
