@@ -54,11 +54,28 @@ about 20 s after the Mathlib import) and ends with `#print axioms`, whose output
 'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-Kernel-checked: (1) s(5) > 1; (2) (1/(20·157/50))·Σ_{j<100}(1 − s(j/20))₊ < 23/20, by `decide +kernel` on exact
+Kernel-checked in the first version: (1) s(5) > 1; (2) (1/(20·157/50))·Σ_{j<100}(1 − s(j/20))₊ < 23/20, by `decide +kernel` on exact
 rationals; (3) 1 − (4/5)(23/20) = 2/25; and the implication "A₁ ≤ that Riemann sum ⇒ 2/25 < 1 − (4/5)A₁".
 No `sorry`, no `native_decide`, no added axiom.
 
-**Limits.** The file is a check of arithmetic, not a formalisation of WC4: the hypothesis `hA` of
+Added after the second verification, to tie the pieces together (17 declarations in all, same three axioms each):
+
+| Declaration | Statement |
+|---|---|
+| `s_neg`, `s_mono` | s is even, and nondecreasing on y ≥ 0 |
+| `one_lt_s_of_five_le_abs` | 1 < s(y) whenever \|y\| ≥ 5 — with S ≥ s, the support claim of WC4 |
+| `s_grid_88`, `s_grid_89`, `riemann_term_zero` | s(88/20) < 1 < s(89/20); the terms j ≥ 89 of the Riemann sum vanish |
+| `pi_gt` | 157/50 < π, from Mathlib's `Real.pi_gt_d2` |
+| `chi4_window_constant` | for the real π: if 0 ≤ A₁ ≤ riemann/(20π) and L ≤ 4/5 then 2/25 < 1 − L·A₁ |
+| `chi43_combination`, `chi43_gt_eighth` | the rational combination of Chapter 39 equals 57361/433000 > 1/8 |
+| `chi43_half_pi`, `chi43_log_two`, `chi43_sqrt_three` | π/2 > 157/100; 1/2 < log 2 < 347/500; √3 > 433/250 (from Mathlib) |
+
+What remains a hypothesis is now narrower and explicit: S ≥ s (the digamma series), that the mass
+(1/2π)∫(1 − S)₊ is at most the left Riemann sum of (1 − s)₊ divided by 20π (monotonicity of S and the Riemann-sum
+inequality for a decreasing function), and the Fourier/Cauchy–Schwarz step. For Chapter 39 the other nine numeric
+inputs (log 3, log 5, log 43, log π, γ, the two exponentials) and the whole analytic argument are not in Lean.
+
+**Limits.** The file is still a check of arithmetic, not a formalisation of WC4: the hypothesis `hA` of
 `chi4_window_positive` *is* the analytic content (S ≥ s, monotonicity, π > 157/50, left Riemann sum of a decreasing
 function). The file was compiled directly with `lean` against prebuilt Mathlib oleans, not through `lake build`, and
 it was **not** replayed with `leanchecker`/`lean4checker`.
@@ -99,7 +116,8 @@ scripts now exit with code 1 when a check fails. Same machine as the first run; 
 
 ## Remaining gaps
 
-- The Lean file covers three of the seven exact rational inequalities of `computations/check_chi4_window.py`.
+- Of the elementary bounds of `computations/check_chi4_window.py`, only π > 157/50 is in the Lean file; γ < 29/50,
+  log(2π) < 46/25 and log 3 > 4/5 are not.
 
 - No formalisation of the analytic inputs of WC4 or of Chapter 39.
 - No `leanchecker` replay; no `lake` project (a `lakefile` pinning the revision above would be the natural next step).
