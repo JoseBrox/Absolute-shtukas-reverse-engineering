@@ -600,3 +600,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-347](../checkpoints/CP-347-comparable-orbit-mixed-cross-star-sections.md) computes exact joint source and intrinsic dual costs on the newly activated genuine middle–bottom graph.
 
 [CP-348](../checkpoints/CP-348-local-walsh-fold-finite-depth.md) computes exact additional marked overlap at every p-adic depth, including primitive full-image cases.
+
+[CP-349](../checkpoints/CP-349-active-overlap-cone-and-seventh-orbit.md) constructs six more genuine nonlinear flags and gives a sharp overlap cone and a rejected candidate with explicit old comparisons.
