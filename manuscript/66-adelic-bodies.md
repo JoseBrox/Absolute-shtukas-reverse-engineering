@@ -562,3 +562,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-328](../checkpoints/CP-328-nonlinear-ninth-native-branch-sections.md) identifies genuine nonlinear support cuts for the branch detector, prices its real source retraction hulls and computes the native rank-five paired dual obstruction.
 
 [CP-329](../checkpoints/CP-329-beal-protective-linked-orders.md) constructs division-free protective marked bases, computes minimal successor repairs and gives a genuine tame coefficient comparison.
+
+[CP-330](../checkpoints/CP-330-moving-nonlinear-ray-common-orbits.md) constructs genuine movable nonlinear orbits and an explicit minimal active-factor enlargement retaining all old physical projection ports.
