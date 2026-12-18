@@ -724,3 +724,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-256](../checkpoints/CP-256-nonuniform-parity-star.md): 94 compatible named marks, a repaired split/split parity comparison, and a remaining structural mixed-carry obstruction.
 - [CP-257](../checkpoints/CP-257-glazer-projected-jet-and-compression.md): exact projected-kernel cutoff and sharp width in the actual finite compression template.
 - [CP-258](../checkpoints/CP-258-three-prime-beal-pivot-witnesses.md): exact marked pivot witnesses at 2, 3 and 7, and the sharp connected-order obstruction for the upper pivot.
+- [CP-259](../checkpoints/CP-259-competing-gaussian-activations.md): exact common-rank leading response under competing activations and a surviving faster obstruction.
