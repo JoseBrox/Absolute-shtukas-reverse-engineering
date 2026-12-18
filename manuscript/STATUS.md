@@ -624,3 +624,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-156](../checkpoints/CP-156-rational-a-even-beal-fibre.md): exact rational D A-even two-adic profile and improved optimal normalized local savings at order four and above. No powered-triple or global theorem.
 - [CP-157](../checkpoints/CP-157-shared-graph-defect-sector.md): exact shared two-split sector with a sharp feasible disk and an obstruction to a later completion that avoids earlier private factors. No full six-edge calibration.
 - [CP-158](../checkpoints/CP-158-small-height-linked-quadratic-windows.md): polynomial-height prime-window estimates with controlled local prefixes. The near-entropy arbitrary-sign comparison is conditional; no fixed-field passage.
+- [CP-159](../checkpoints/CP-159-row-uniform-prices-and-triangle-escape.md): tighter fixed-sheet raw TU summed bound and controlled triangle prime/depth tails. No global optimum or unrestricted primitive price.
