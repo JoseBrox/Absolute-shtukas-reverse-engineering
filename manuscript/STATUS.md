@@ -809,3 +809,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-341](../checkpoints/CP-341-balanced-full-block-product-port-catalogue.md): Exclude new balanced full-block products even without factor port stability.
 - [CP-342](../checkpoints/CP-342-six-local-walsh-graphic-geometry.md): Build one primitive local geometry for all six Walsh edges.
 - [CP-343](../checkpoints/CP-343-localized-low-private-joint-lift.md): Price the actual localized low-private lift at every phase order.
+- [CP-344](../checkpoints/CP-344-beal-literal-carry-tower-minimal-freeness.md): Prove minimal ranks for the literal mixed-prime Beal carry tower.

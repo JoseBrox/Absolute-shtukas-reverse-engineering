@@ -590,3 +590,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-342](../checkpoints/CP-342-six-local-walsh-graphic-geometry.md) builds a genuine primitive six-edge local rank arrangement with exact forest and restriction criteria.
 
 [CP-343](../checkpoints/CP-343-localized-low-private-joint-lift.md) computes a genuine localized dyadic low-section obstruction and its least typed repair across all phase orders.
+
+[CP-344](../checkpoints/CP-344-beal-literal-carry-tower-minimal-freeness.md) computes exact carry-tower minimal ranks and the genuine dyadic virtual-arm nonflatness under explicit native conditions.
