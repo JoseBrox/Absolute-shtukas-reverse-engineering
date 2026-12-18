@@ -332,3 +332,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-212](../checkpoints/CP-212-native-antipodal-two-edge-obstruction.md) is a structural obstruction to the full two-bias carried-bit calibration in the specified native scalar-core rules. It does not negate the selected local paths or claim a no-go for changed observations.
 
 [CP-213](../checkpoints/CP-213-bounded-strip-obstruction.md) gives a quantitative finite grid obstructing fixed bounded-rectangle exhaustion for the guarded sum-blind class. This is compatible with countably many exact clusters escaping in translated strips.
+
+[CP-214](../checkpoints/CP-214-quadratic-order-ideal-heat.md) distinguishes normalized heat on a fixed marked determinant from the ideal-squarefree predicate after base change. Exact equal-height heat counterexamples require preservation of the prime-ideal labels.
