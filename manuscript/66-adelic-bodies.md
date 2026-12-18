@@ -290,3 +290,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-187](../checkpoints/CP-187-primitive-price-information-obstructions.md) gives explicit same-profile counterexamples even when both raw Smith lists are kept, with a saturation-projection exact sequence explaining the missing information.
 
 [CP-188](../checkpoints/CP-188-geometric-common-rows-and-base-field-obstruction.md) extends minimum common evaluation rows to rational function lists on the indicated varieties over Q. Quadratic base codes need not retain the same minimum, already for pure cyclotomic observations.
+
+[CP-189](../checkpoints/CP-189-active-visible-crossed-covariance.md) escapes the contrast-blind covariance obstruction with actual commuting integral phases. It explicitly separates this repair from equality of crossed joint laws.
