@@ -434,3 +434,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-264](../checkpoints/CP-264-glazer-packet-compound-fragment.md) proves a restricted arithmetic packet comparison with exact joint and graded loss. The actual dyadic Beal link supplies a precise comparison after retaining its weighted kernel marks; its raw receiver projections do not.
 
 [CP-265](../checkpoints/CP-265-beal-upper-lifts-and-graph-pivots.md) keeps the actual source weighted row while comparing literal marked lifts. Physical dual restrictions give an exact mixed pivot with a one-valuation connectedness loss.
+
+[CP-266](../checkpoints/CP-266-both-orientations-and-standalone-parity.md) relocates actual primitive packets to add all three standalone outer parity marks to the both-orientation adjacent and star charts. It does not imply parity-carry closure.
