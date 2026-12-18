@@ -276,3 +276,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-179](../checkpoints/CP-179-canonical-dyadic-delay-sharpness.md) shows that the one-layer guarantee for the canonical pinned vacancy map is sharp for its image. The target itself retains full depth in the example.
 
 [CP-180](../checkpoints/CP-180-elliptic-evaluation-conditioning-and-height.md) gives a uniform finite-adelic inverse denominator on the common elliptic rows. Finite-prime integer replacements preserve the local lattices; a diagonal ordinary-integer realization over all primes is impossible.
+
+[CP-181](../checkpoints/CP-181-star-local-signs-with-rank-three-flags.md) changes the fixed singleton star and obtains all four local signs for each selected late split via private rank-three flags. The outgoing mixed zero demands a noncommuting correction and does not follow.

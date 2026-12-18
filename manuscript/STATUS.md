@@ -646,3 +646,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-178](../checkpoints/CP-178-twisted-artin-order-certificates.md): finite conductor-uniform phase-free Artin order test conditional on local spectral input and an exact fixed-field band criterion, not proof of the required bounds.
 - [CP-179](../checkpoints/CP-179-canonical-dyadic-delay-sharpness.md): exact arbitrarily deep sharpness for the canonical map, not the whole occupancy-two target.
 - [CP-180](../checkpoints/CP-180-elliptic-evaluation-conditioning-and-height.md): uniform finite-adelic inverse bound, depth-independent finite-prime CRT replacement, and an all-prime diagonal-integer obstruction.
+- [CP-181](../checkpoints/CP-181-star-local-signs-with-rank-three-flags.md): four local signs for one selected split per late edge on a reweighted star, with explicit outgoing mixed obstruction.

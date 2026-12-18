@@ -47,6 +47,10 @@ pad=ell-S-j; op=1-ell-b
 sp=gam2*(Pe+Po)
 assert all(x.l>0 for x in (u2,j,b,pad,op))
 assert sp.l>(ell-R).u
+assert (R+(eta+b)**2).l > ell.u
+assert (b/2+(1-ell)/4).u < R.l
+assert (ell-b).l > 0
+assert (R/ell).l > F(95,100)**2 and R.l>F(1,10)
 # Quantitative borrowed-split lower bound:
 # require sqrt(sp * v) + sqrt((ell-sp)*(1-v)) >= sqrt(R).
 # The left side increases for v < sp/ell; check v=1/5 by rational squaring.
@@ -55,3 +59,22 @@ assert v < (sp/ell).l and gap>0 and gap**2>4*A.u*H.u
 for name in ['B','e2','o2','Pe','Po','K','S','j','b','pad','op','sp','R','ell']:
     print(name, globals()[name])
 print("all exact interval inequalities passed; required borrowed split variance > 1/5")
+
+
+def root(x):
+    from math import isqrt
+    scale=10**10
+    L=isqrt((x.l*scale*scale).numerator//(x.l*scale*scale).denominator)
+    H=isqrt((x.u*scale*scale).numerator//(x.u*scale*scale).denominator)+1
+    return I(F(L,scale),F(H,scale))
+
+beta=F(7,2); alpha=(eta-beta*Po)/(G+Pe)
+S0=alpha**2*(G+Pe)+beta**2*Po
+J0=alpha**2*(GX+Pe)-beta**2*Po-eta
+jnew=I(0 if J0.l<=0<=J0.u else min(abs(J0.l),abs(J0.u)),max(abs(J0.l),abs(J0.u)))
+bp=2*beta**2*Po; Snew=S0+jnew; crossnew=Snew-bp
+assert (ell-Snew).l>0 and (1-ell-bp).l>0
+low=(crossnew-root((ell-Snew)*(1-Snew)))/root(ell)
+need=-R/root(ell)+root((1-R/ell)*(1-R))
+assert low.u < need.l
+print("reweighted surviving necessary test:",low,need)
