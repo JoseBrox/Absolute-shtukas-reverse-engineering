@@ -498,3 +498,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-296](../checkpoints/CP-296-signed-fold-equivariant-quotients.md) gives the canonical signed-fold quotient, distinct dyadic and triadic section/complement budgets and actual fixed-color Smith profiles under the two folded lifts.
 
 [CP-297](../checkpoints/CP-297-folded-two-port-gluing.md) constructs the minimal integral two-port state, proves its supported matrix closure and detects a free defect in unrestricted mixed restriction.
+
+[CP-298](../checkpoints/CP-298-path-active-overlap-threshold.md) gives exact active-only and mixed ordinary/active robustness thresholds for the parity path under a specified nonresonant palette.
