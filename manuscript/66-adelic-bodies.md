@@ -458,3 +458,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-276](../checkpoints/CP-276-all-six-disjoint-parity-products.md) relocates actual packets to keep all six edge comparisons while adding two disjoint parities and their listed product marks. This gives a concrete finite enlargement beyond the original 207 observations, without compound parity closure.
 
 [CP-277](../checkpoints/CP-277-priced-native-repairs.md) repairs the actual all-six cyclotomic statuses by two different priced operations. The old marks require explicit saturation; a branchwise unit alone is not the true native repair.
+
+[CP-278](../checkpoints/CP-278-robust-and-asymmetric-parity-boundaries.md) gives a quantitative finite-rank repair for near-pinned parity and excludes overlapping supports in the named asymmetric upward-carrier family.

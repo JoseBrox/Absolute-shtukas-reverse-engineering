@@ -743,3 +743,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-275](../checkpoints/CP-275-bilateral-moments-and-moving-rank.md): arbitrarily high finite moment agreement with sharp capacity and an exact fixed-cut separation for moving internal rank thresholds.
 - [CP-276](../checkpoints/CP-276-all-six-disjoint-parity-products.md): 224 named comparisons on all six edges with two disjoint parities and specific products; explicit split-carry limits.
 - [CP-277](../checkpoints/CP-277-priced-native-repairs.md): least scalar overorder and factorwise lattice repair for the actual all-six shear packets, with distinct transition and dual costs.
+- [CP-278](../checkpoints/CP-278-robust-and-asymmetric-parity-boundaries.md): exact parity repinning and an explicit overlapping-support bound with unequal signed carrier populations.
