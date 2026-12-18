@@ -422,3 +422,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-258](../checkpoints/CP-258-three-prime-beal-pivot-witnesses.md) shows that the connected mixed model preserves completed pivot minima but can fail to supply a global upper minimizing column. Two rational coefficient pieces suffice, sharply, for the explicit three-prime fibre.
 
 [CP-259](../checkpoints/CP-259-competing-gaussian-activations.md) computes the leading Gaussian rare response of competing common-rank activations. It exhibits exact leading cancellation but distinguishes the displayed phase by a faster conditional mean test.
+
+[CP-260](../checkpoints/CP-260-branch-control-and-normalization-tail.md) separates scalar normalization prices from the actual projected primitive kernel defect. On exactly inherited scalar branches the normalized cost persists by at least one half, sharply.

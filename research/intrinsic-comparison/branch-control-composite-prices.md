@@ -68,3 +68,5 @@ Normalizing the actual same objects gives output \(w^dR_L\). Taking indices thro
 These facts bound what a finite composite budget must retain: actual branch maps and their relative kernel/Tor images, actual Apéry normalization inclusions, and a tight common prime/depth normalization. A choice of one normal branch with ambient index zero is not such a budget.
 
 **Checks.** Companion `branch_control_composite_prices.py` computes the true homogeneous kernel before branch projection by integer HNF at two and three root orders, verifies its projected Smith form and the same branch recomputation, checks actual gluing-conductor indices, and computes the actual parity kernel-output over Apéry bases before and after normalization.
+
+[Exact checker](../../computations/branch_control_composite_prices.py).

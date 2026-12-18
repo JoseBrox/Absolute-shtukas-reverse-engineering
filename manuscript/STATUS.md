@@ -725,3 +725,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-257](../checkpoints/CP-257-glazer-projected-jet-and-compression.md): exact projected-kernel cutoff and sharp width in the actual finite compression template.
 - [CP-258](../checkpoints/CP-258-three-prime-beal-pivot-witnesses.md): exact marked pivot witnesses at 2, 3 and 7, and the sharp connected-order obstruction for the upper pivot.
 - [CP-259](../checkpoints/CP-259-competing-gaussian-activations.md): exact common-rank leading response under competing activations and a surviving faster obstruction.
+- [CP-260](../checkpoints/CP-260-branch-control-and-normalization-tail.md): exact marked branch kernel obstruction and sharp inherited scalar normalization persistence.

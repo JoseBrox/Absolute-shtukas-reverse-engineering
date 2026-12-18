@@ -36,3 +36,5 @@ Thus bounded summed selected-branch normalization prices imply uniform prime tig
 It becomes asymptotically \((1-1/p)(\log p)/(2N_0)\) as that place is refined. With \(N_0\) comparable to \(\log p\) in the escaping tower, each of infinitely many activated prime charts permanently costs a positive constant if normalized to the single root. Thus no bounded total can pay those full normalized branch comparisons, although the whole Cartesian typed Frobenius/reindexed primitive controls remain actual and have bounded (but not tight) primitive prices. The cheap rank-one parity-ideal defects and the scalar normalization budget are genuinely different.
 
 **Checks.** Companion `inherited_apery_tightness.py` computes exact least representatives for the sharp examples; it also exhaustively checks literal semigroup inheritance and depth/genus bounds in finite families, independently of the explicit root presentations.
+
+[Exact checker](../../computations/inherited_apery_tightness.py).
