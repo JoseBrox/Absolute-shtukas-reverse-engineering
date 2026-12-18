@@ -652,3 +652,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-184](../checkpoints/CP-184-crossed-finite-repair-and-gaussian-local-control.md): simultaneous exact two-cut coarse repair and finite-rank signed local control on a genuine Gaussian mesh; no full-law repair.
 - [CP-185](../checkpoints/CP-185-quadratic-artin-zero-certificate-and-prefix-boundary.md): exact direct first-pair certificate for the Q(i) factor and two structural finite-prefix obstructions.
 - [CP-186](../checkpoints/CP-186-faithful-algebraic-elliptic-samples.md): faithful cubic Kummer specialization with moving bounded heights and exact source-scale boundaries, not a proof of the analytic comparison.
+- [CP-187](../checkpoints/CP-187-primitive-price-information-obstructions.md): same constraint and bordered profiles with different actual primitive charge, and an unbounded price per final rank.

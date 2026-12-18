@@ -286,3 +286,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-184](../checkpoints/CP-184-crossed-finite-repair-and-gaussian-local-control.md) goes beyond coarse score bands with true-mesh signed local control of finitely many crossed ranks, alongside a separate exact two-cut coarse repair. Neither establishes global law equality.
 
 [CP-186](../checkpoints/CP-186-faithful-algebraic-elliptic-samples.md) realizes the exact generic elliptic phase orbit on faithful low-degree samples. Cover degree and local analytic rank still have to be checked independently.
+
+[CP-187](../checkpoints/CP-187-primitive-price-information-obstructions.md) gives explicit same-profile counterexamples even when both raw Smith lists are kept, with a saturation-projection exact sequence explaining the missing information.
