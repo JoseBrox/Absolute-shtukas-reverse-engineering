@@ -698,3 +698,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-230](../checkpoints/CP-230-four-slot-all-prime-cycle-phase.md): one residual square phase bit and an exact all-prime gluing criterion for four marked slots with common coefficients.
 - [CP-231](../checkpoints/CP-231-directed-native-projections.md): solve the six directed projector refinement problem and compute its full commutator Smith array; prime escape persists.
 - [CP-232](../checkpoints/CP-232-beal-graph-kernel-deletion.md): simultaneous plain graph kernel transport and a sharp characteristic-zero conormal obstruction invisible to post-deletion exterior degrees.
+- [CP-233](../checkpoints/CP-233-shared-triad-two-edge-calibration.md): true split-center rigidity and a noncommuting realization of the named shared-orientation two-edge covariance table.

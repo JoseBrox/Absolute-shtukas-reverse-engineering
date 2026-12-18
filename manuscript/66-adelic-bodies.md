@@ -368,3 +368,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-231](../checkpoints/CP-231-directed-native-projections.md) computes the exact native commutators of all six directed balanced projectors, solves the corresponding refinement inequalities and gives a marked prime-escape example despite unit commutator factors.
 
 [CP-232](../checkpoints/CP-232-beal-graph-kernel-deletion.md) computes actual kernel transport for all six finite Beal graph marks and shows exactly how one additional conormal map can obstruct it, even when the specialized exterior ideals agree.
+
+[CP-233](../checkpoints/CP-233-shared-triad-two-edge-calibration.md) keeps the forced split centers but changes the actual singleton grading, realizing the named shared-orientation two-edge covariance table. This does not settle other split orientations, mixed maps or uniform prime costs.
