@@ -694,3 +694,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-226](../checkpoints/CP-226-native-operation-support-checklist.md): finite affine test for actual tensor supports, plus precise limits on coefficient Frobenius and same-grade Witt operations.
 - [CP-227](../checkpoints/CP-227-beal-cross-prime-algebraic-patching.md): one characteristic-zero order over a finite prime set, with exact kernel compatibility and a sharp connectedness obstruction.
 - [CP-228](../checkpoints/CP-228-exterior-deconvolution-tail-obstruction.md): conditional tail exponents obstruct full joint-law matching in the specified Gaussian family, without any untouched interval.
+- [CP-229](../checkpoints/CP-229-primitive-flags-exterior-restrictions.md): common primitive bases, stable determinantal ideals, and all exterior reads on the signed physical graph fragment.
