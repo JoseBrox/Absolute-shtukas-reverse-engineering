@@ -424,3 +424,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-259](../checkpoints/CP-259-competing-gaussian-activations.md) computes the leading Gaussian rare response of competing common-rank activations. It exhibits exact leading cancellation but distinguishes the displayed phase by a faster conditional mean test.
 
 [CP-260](../checkpoints/CP-260-branch-control-and-normalization-tail.md) separates scalar normalization prices from the actual projected primitive kernel defect. On exactly inherited scalar branches the normalized cost persists by at least one half, sharply.
+
+[CP-261](../checkpoints/CP-261-two-orientations-on-literal-edges.md) realizes both split orientations on two actual adjacent edges and, separately, on a disjoint matching. The root-grade test determines a different arithmetic requirement on the very shears used by those covariance comparisons.

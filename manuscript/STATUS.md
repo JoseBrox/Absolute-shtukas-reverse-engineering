@@ -726,3 +726,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-258](../checkpoints/CP-258-three-prime-beal-pivot-witnesses.md): exact marked pivot witnesses at 2, 3 and 7, and the sharp connected-order obstruction for the upper pivot.
 - [CP-259](../checkpoints/CP-259-competing-gaussian-activations.md): exact common-rank leading response under competing activations and a surviving faster obstruction.
 - [CP-260](../checkpoints/CP-260-branch-control-and-normalization-tail.md): exact marked branch kernel obstruction and sharp inherited scalar normalization persistence.
+- [CP-261](../checkpoints/CP-261-two-orientations-on-literal-edges.md): both orientations on an adjacent pair, a separate disjoint chart, and an exact moved-site root-grade obstruction.
