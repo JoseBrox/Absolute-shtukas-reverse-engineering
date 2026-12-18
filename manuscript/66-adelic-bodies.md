@@ -432,3 +432,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-263](../checkpoints/CP-263-many-prime-beal-pivot-factors.md) gives actual common source families at any prescribed finite extra prime set and determines exact component and ramification requirements when the actual dyadic three-slot sequence replaces a pair.
 
 [CP-264](../checkpoints/CP-264-glazer-packet-compound-fragment.md) proves a restricted arithmetic packet comparison with exact joint and graded loss. The actual dyadic Beal link supplies a precise comparison after retaining its weighted kernel marks; its raw receiver projections do not.
+
+[CP-265](../checkpoints/CP-265-beal-upper-lifts-and-graph-pivots.md) keeps the actual source weighted row while comparing literal marked lifts. Physical dual restrictions give an exact mixed pivot with a one-valuation connectedness loss.
