@@ -735,3 +735,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-267](../checkpoints/CP-267-one-literal-chart-for-all-six-edges.md): one primitive 207-mark rank chart on all six edges with both split orientations and listed coordinate carries.
 - [CP-268](../checkpoints/CP-268-named-parity-branch-budget.md): actual CP-222 parity branch-kernel budgets, sharp equal-grade persistence, and strict unequal-grade escape.
 - [CP-269](../checkpoints/CP-269-alpoge-powerful-parts-packet-grades.md): sharp finite powerful-parts correction and exact obstruction to recovering isolated powers from finite packets.
+- [CP-270](../checkpoints/CP-270-mixed-beal-matching-law.md): exact marked matching factor law under physical relabeling and a strict-chart shear incompatibility.
