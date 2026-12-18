@@ -304,3 +304,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-195](../checkpoints/CP-195-exact-transport-and-projective-compression.md) separates local Smith certificates from exact named phase transport. A projective observer has cheaper individual packets, but the common connected cover and separate period rank cannot be dropped.
 
 [CP-196](../checkpoints/CP-196-crossed-extreme-tail-match-and-finite-mismatch.md) matches the corrected extreme tails on both readings and exhibits an explicit ordinary finite cut that still differs.
+
+[CP-197](../checkpoints/CP-197-nested-native-prime-escape.md) derives the exact moving-prime age correction and shows on one nested genuine native tower that inherited-grade equality is not enough for prime tightness.
