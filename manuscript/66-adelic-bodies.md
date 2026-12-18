@@ -496,3 +496,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-295](../checkpoints/CP-295-graph-generated-triangular-observer.md) identifies optimal graph-generated observations for the actual triangular detector and separates dyadic all-six completion, triadic compressed completion and the signed escape.
 
 [CP-296](../checkpoints/CP-296-signed-fold-equivariant-quotients.md) gives the canonical signed-fold quotient, distinct dyadic and triadic section/complement budgets and actual fixed-color Smith profiles under the two folded lifts.
+
+[CP-297](../checkpoints/CP-297-folded-two-port-gluing.md) constructs the minimal integral two-port state, proves its supported matrix closure and detects a free defect in unrestricted mixed restriction.
