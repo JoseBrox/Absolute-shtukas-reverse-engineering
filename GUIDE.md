@@ -66,6 +66,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **CP-129.** [A new local chart](research/intrinsic-comparison/quarter-anchor-repair.md) passes the quarter-product test by using interacting integral flags in place of scalar residuals. It still fails another test, so it is a candidate for further revision. Separately, [one fixed-grid witness](research/intrinsic-comparison/finite-grid-all-rewards.md) now reads every local weighted determinant valuation for the chosen rows.
 
+**CP-133.** [The polynomial two-site comparison](research/intrinsic-comparison/polynomial-gauss-atlas.md) now preserves all formal Gauss values for the specified finite catalogue even when several monomials enter one column. [The phase comparison](research/intrinsic-comparison/simultaneous-gauss-phases.md) gives exact finite-place specializations and shows why their complex sizes require a separate argument.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.

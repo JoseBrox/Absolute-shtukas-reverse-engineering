@@ -1,0 +1,9 @@
+# CP-133. Polynomial two-site Gauss comparison and simultaneous phases
+
+18 December 2026 · Main/D · D-019 · F0.7b · Base `d5fe7cd8615f4ee2710e46284fd5e419a3c9f3dc`
+
+1. **Polynomial two-site replication.** [One common integral polynomial Gauss witness](../research/intrinsic-comparison/polynomial-gauss-atlas.md) realizes the complete generic nonarchimedean pivot measures on every test in a fixed finite rationally binned catalogue, for all formal weights, primes and scales. It allows cancellation in a column. The [supported-gate proof](../research/intrinsic-comparison/overlapping-supported-gates.md) gives the exact algebraic scope for overlapping register axes, not a replacement for independently specified physical flags. A separate review checked the weighted valuation, finite facet and independent-embedding arguments.
+2. **An intrinsic polynomial height bound.** [The exposed-face contents](../research/intrinsic-comparison/polynomial-gauss-height.md) give the exact first-order slope of the total two-site adelic loss; the exterior-power inequality bounds it on the unit torus, without importing the source height estimate. This extends the tagged-row case but not the general Newton-cut deformation comparison.
+3. **Phase and archimedean boundaries.** [Simultaneous phases](../research/intrinsic-comparison/simultaneous-gauss-phases.md) realize any prescribed finite-support rational local radii on one actual algebraic tuple without loss of the Gauss minors. A separate fixed-unit-phase construction covers all locally realizable radii. Exact finite-place agreement cannot in general give a uniform archimedean house bound or the untruncated torus logarithm average. A monic univariate construction gives a small mean radial defect and angular equidistribution on its full root multiset.
+
+These are replications of the specified two-site operations and estimates, not the unrestricted planar tensor theorem, Beal, or either Schanuel theorem.
