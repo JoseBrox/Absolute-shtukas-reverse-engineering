@@ -476,3 +476,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-285](../checkpoints/CP-285-signed-direction-sharp-parity-count.md) reduces any proposed four standalone parities in the stipulated signed-direction carrier to two exact support cases with incompatible budgets. The earlier triangle attains the sharp count.
 
 [CP-286](../checkpoints/CP-286-folded-external-graph-readout.md) computes the exact external graph-read closure of the actual nonmonomial fold, including a sharp two-port augmentation and the dependence on the chosen matching anchor.
+
+[CP-287](../checkpoints/CP-287-signed-direction-parity-support-shapes.md) classifies the exact attainable standalone parity support shapes in the signed-direction family and identifies an ordinary-incidence relaxation under which the classification remains unchanged.
