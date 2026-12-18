@@ -378,3 +378,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-236](../checkpoints/CP-236-weighted-beal-row-kernel.md) computes the exact restriction defect for a measured non-scalar Beal row, not just for a graph map after adding a test operator. A marked wedge across the shared conductor determines descent when the local kernels are primitive lines.
 
 [CP-237](../checkpoints/CP-237-terminal-fan-and-pentagon-phases.md) extends the phase analysis to two-terminal fans and genuine five-slot integral examples. Here a full determinant may constrain several signs nonlinearly, even when every proper numerical reading agrees.
+
+[CP-238](../checkpoints/CP-238-three-edge-star-and-compound-test.md) realizes one common 37-mark covariance table on three incident edges. No independent fill repairs the older even-carrier design; a new carrier does. Carrying a free bit on the singleton, rather than the split, gives an explicit failed comparison beyond the named table.
