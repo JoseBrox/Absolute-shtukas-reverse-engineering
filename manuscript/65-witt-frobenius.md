@@ -167,3 +167,5 @@ On the integral tower, quotient each input separately by products of positive we
 [CP-204](../checkpoints/CP-204-sharp-beal-shared-core-compression.md) bounds the loss of local Witt pivot sharing by a sharp pair-incidence sum for the actual Beal receivers. This supplies a finite common-core approximation of those readouts.
 
 [CP-210](../checkpoints/CP-210-beal-finite-flag-transport.md) recovers the stated local weighted flag domains on finite cores from exact congruence data and gives matching-order height cost for a common integral lift.
+
+[CP-216](../checkpoints/CP-216-actual-beal-native-finite-core.md) realizes a marked finite sixteen-coordinate chart on a saturated common Beal order. The inherited root is relative, not a simultaneous root of the constant uniformizer in different receiver slots.

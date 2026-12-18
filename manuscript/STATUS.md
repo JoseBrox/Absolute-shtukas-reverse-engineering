@@ -681,3 +681,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-213](../checkpoints/CP-213-bounded-strip-obstruction.md): explicit bounded-grid obstruction for the guarded one-sided sum-blind Gaussian gauge class.
 - [CP-214](../checkpoints/CP-214-quadratic-order-ideal-heat.md): exact quadratic-order determinant heat and densities, and fixed-field grouped-heat information loss.
 - [CP-215](../checkpoints/CP-215-nonsymmetric-native-escape-and-self-tensor.md): exact nonsymmetric pair inheritance can still escape; literal self-tensor inheritance gives sharp persistence.
+- [CP-216](../checkpoints/CP-216-actual-beal-native-finite-core.md): literal shared finite Beal suborder with relative root refinement, exact inherited duals, and six primitive graph marks.
