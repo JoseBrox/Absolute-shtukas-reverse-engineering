@@ -686,3 +686,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-218](../checkpoints/CP-218-two-sided-visible-quantile-lanes.md): forty exact signed cuts with disjoint inverse lanes and a robust core boundary.
 - [CP-219](../checkpoints/CP-219-three-by-three-marked-smith-strata.md): intrinsic all-prime symmetric three-by-three strata with marked mixed information obstructions.
 - [CP-220](../checkpoints/CP-220-native-opposite-single-edge-obstruction.md): one carried bit forces a strictly positive calibration loss on the stipulated native coefficients.
+- [CP-221](../checkpoints/CP-221-beal-algebraic-receiver-capture.md): exact preservation of prescribed attained non-scalar pivots inside a finite shared order at a fixed prime.
