@@ -1,6 +1,6 @@
 # A short guide
 
-**Updated 18 December 2026, through CP-164.** [Main manuscript](manuscript/README.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Current proof status](manuscript/STATUS.md) · [How to contribute](WORKFLOW.md).
+**Updated 18 December 2026, through CP-176.** [Main manuscript](manuscript/README.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Current proof status](manuscript/STATUS.md) · [How to contribute](WORKFLOW.md).
 
 ## What we are trying to build
 
@@ -85,6 +85,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 **One crossed comparison now agrees.** [CP-152](checkpoints/CP-152-nonlocal-crossed-repair.md) changes how one frame meets another without changing either frame's own tests. The two designated score pairs then have the same joint distribution in the limit, and the specified arithmetic tests of those scores agree too. This is one repaired comparison, not a way to make all mixed tests agree at once.
 
 **Agreement at each prime need not mean agreement across primes.** [CP-164](checkpoints/CP-164-joint-kummer-orbits.md) gives a small example: changes to roots of 3 that are legal separately at levels 4 and 3 need not come from one change at level 12. The missing information is which quadratic square roots the two levels can see together. In this finite model we know exactly what extra information to keep. This is not a proof of Schanuel.
+
+**One set of observations can still be optimal at all primes.** [CP-176](checkpoints/CP-176-picard-obstructions-and-shared-optimal-kummer-rows.md) makes this precise for a family of elliptic functions. We cannot glue arbitrary choices made independently at each prime, but we can pick a smallest possible set of actual shared Galois observations that gives all the optimal local evaluation lattices. This is a finite arithmetic comparison, not the analytic part of Schanuel.
 
 ## Where to start contributing
 
