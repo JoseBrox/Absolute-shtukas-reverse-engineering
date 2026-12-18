@@ -55,4 +55,3 @@ assert v < (sp/ell).l and gap>0 and gap**2>4*A.u*H.u
 for name in ['B','e2','o2','Pe','Po','K','S','j','b','pad','op','sp','R','ell']:
     print(name, globals()[name])
 print("all exact interval inequalities passed; required borrowed split variance > 1/5")
-
