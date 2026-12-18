@@ -540,3 +540,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-317](../checkpoints/CP-317-three-ray-tag-primitive-graph-observers.md) computes exact primitive and sparse graph observer costs for the actual three-tag phase and compares full typed versus weighted projected retention.
 
 [CP-318](../checkpoints/CP-318-resonant-frozen-m-retiming.md) builds a resonant atlas at the genuinely frozen original numerical covariance and identifies the fixed-mass obstruction.
+
+[CP-319](../checkpoints/CP-319-port-stable-product-catalogue.md) classifies the port-stable common observations under genuine two-block factor and linear-factor hypotheses.
