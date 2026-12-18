@@ -815,3 +815,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-347](../checkpoints/CP-347-comparable-orbit-mixed-cross-star-sections.md): Measure the genuine mixed graph section activated by a comparable orbit.
 - [CP-348](../checkpoints/CP-348-local-walsh-fold-finite-depth.md): Detect new finite-depth marked overlap after additive folding.
 - [CP-349](../checkpoints/CP-349-active-overlap-cone-and-seventh-orbit.md): Construct the seventh active orbit and a sharp overlap test.
+- [CP-350](../checkpoints/CP-350-local-k4-paired-folds.md): Price paired alphabet folds on genuine old Walsh cutoffs.
