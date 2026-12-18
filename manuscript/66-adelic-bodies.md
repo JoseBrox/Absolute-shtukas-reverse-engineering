@@ -390,3 +390,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-242](../checkpoints/CP-242-literal-bit-star-and-independent-carries.md) repairs the carried-singleton failure of CP-238 on a new shared carrier. It verifies all listed independent coordinate-bit carries while preserving the original two-level physical bit scores, not merely their covariances.
 
 [CP-243](../checkpoints/CP-243-cartesian-root-square-normalization.md) gives exact marked restriction over the Cartesian coefficient product and computes the index and rank lost when it is replaced by one normalized root.
+
+[CP-244](../checkpoints/CP-244-beal-kernel-conductor-depth.md) identifies the needed precision for actual weighted kernel diagrams and computes the exact lower-receiver image for consecutive tails in the verified fixed-prime family.

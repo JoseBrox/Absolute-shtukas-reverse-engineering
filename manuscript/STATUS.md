@@ -709,3 +709,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-241](../checkpoints/CP-241-beal-weighted-profile-restrictions.md): exact compatible restrictions throughout a weighted profile family and a filtration of the hidden deletion cost.
 - [CP-242](../checkpoints/CP-242-literal-bit-star-and-independent-carries.md): 87 marked observations on three adjacent edges, original physical bit cuts, and the specified independent carries.
 - [CP-243](../checkpoints/CP-243-cartesian-root-square-normalization.md): exact Cartesian base change, with explicit integral cost and possible rank loss on selecting a normalized branch.
+- [CP-244](../checkpoints/CP-244-beal-kernel-conductor-depth.md): sharp marked reconstruction precision, coherent anchors and exact lower conormal limit in a fixed weighted family.
