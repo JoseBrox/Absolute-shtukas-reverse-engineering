@@ -296,3 +296,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-190](../checkpoints/CP-190-star-graph-reader-correction.md) corrects the graph-reader step of CP-170, CP-175 and CP-181. Their positive combined-star constructions are unproved; the rank bounds are useful with separately verified pairing data.
 
 [CP-191](../checkpoints/CP-191-relative-primitive-filtration.md) identifies a single marked relative filtration sufficient to recover all primitive layers, and bounds the refinement precision and relative tails.
+
+[CP-192](../checkpoints/CP-192-fixed-scalar-graph-reader-repair.md) supplies a corrected fixed-reader construction with independent scalar axes, recovering the scoped singleton and local-sign star results with changed parameters, but not the outgoing mixed charts.

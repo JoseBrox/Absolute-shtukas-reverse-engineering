@@ -9,3 +9,5 @@ CP-175 ruled out completing the late splits of the fixed CP-170 singleton model.
 The new chosen splits still fail the outgoing mixed zero. Preserving this new singleton geometry while repairing that failure requires the precise noncommuting convolution defect in the note to exceed (0.039). The opposite-bias second split is also open. This is not a full three-edge chart.
 
 [CP-183](CP-183-star-outgoing-rank-obstruction.md) strengthens the outgoing limitation to impossibility on this fixed singleton geometry; a noncommuting split alone cannot evade it.
+
+[CP-192](CP-192-fixed-scalar-graph-reader-repair.md) gives replacement scalar readers and corrected parameters for the specified positive constructions, retaining the graph-reader counterexample to the old formulas.
