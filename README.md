@@ -30,7 +30,7 @@ The general intrinsic foundation remains open. The scope and review status of th
 
 We welcome focused proofs, corrections, counterexamples and improvements to arithmetic applications. Start with the [short guide](GUIDE.md), [current open problems](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122), and [proof status](manuscript/STATUS.md). Follow [WORKFLOW.md](WORKFLOW.md) and [AGENTS.md](AGENTS.md). In a contribution, identify the master-plan ID, exact base commit, hypotheses, dependency and provenance of each result, and the proof or reproducible tests. For foundational contributions, distinguish the actual integral objects and maps from numerical profile analogies and show which comparisons hold on the same objects.
 
-The [CP-122 disposition](checkpoints/CP-122-support-triage-and-comparison-corrections.md#5-maintainer-disposition) records the selective integrations and PR closures; unreviewed archive material is not automatically adopted. [PR #57](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/57) (artuskg, A2/Row 19 conditional entropy, head `6deaeaf9a1655b923f0ba33370a0180f9d9059f5`) is a newly received contribution pending review. Its claimed restricted result and conditional product consequence are not incorporated or certified in this snapshot. No P0 status changes follow from the submission.
+The [CP-122 disposition](checkpoints/CP-122-support-triage-and-comparison-corrections.md#5-maintainer-disposition) records the selective integrations and PR closures; unreviewed archive material is not automatically adopted. The [CP-123 review](checkpoints/CP-123-bit-atlas-prices-and-contributions.md) adopts two contributions by **artuskg**: [row entropy for restricted affine cubes](research/intrinsic-comparison/serious-row-entropy.md) and [four-site crossed-wire rate one](research/intrinsic-comparison/si-fixed-site-rate-one/README.md). Their extensions give [a product bound for S-unit cosets](research/intrinsic-comparison/affine-cube-unit-cosets.md) and [one set of jet maps for all odd primes](research/intrinsic-comparison/si-fixed-site-universal-jets.md), respectively. Neither result closes the mixed-frame comparison.
 
 <details>
 <summary>Historical checkpoint notes (CP-120 and earlier)</summary>
@@ -230,6 +230,8 @@ Our test objects, exact lattice calculations, metric comparisons, obstruction th
 See the [bibliography](references.md) and the attribution notes at the relevant constructions in the manuscript for the precise distinction between a theorem used as an input, an adaptation, a conceptual precedent, and an open conjectural connection. The [additional consequences](new-consequences/README.md) separately credit earlier conditional implications and distinguish project-developed deductions whose priority remains unverified.
 
 ### Research contributions
+
+- **artuskg** ([#57](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/57), [#58](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/58)): conditional entropy for the affine-cube row label and the four-site jet construction, respectively. See [the audit and extensions](checkpoints/CP-123-bit-atlas-prices-and-contributions.md) for proof scope, licensed source pins and verification.
 
 We thank **Charles Hoskinson ([`CharlesHoskinson`](https://github.com/CharlesHoskinson))** for his substantial contributions to the arithmetic comparison programme. In particular:
 

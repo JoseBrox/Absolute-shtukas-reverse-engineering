@@ -587,3 +587,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 
 - [CP123-D](../research/intrinsic-comparison/dyadic-two-packet-price.md): paper proof with exact scalar certificate, improving the mixed ordered row-entropy coefficient to below $0.56105$ on the same labels; not sharpness of the arithmetic bound.
 - [CP123-B](../research/intrinsic-comparison/common-bit-atlas.md): paper proof of the common integral overlap of all three sixteen-letter frames, preserving the original within-frame tests. Cross-frame profiles and summed mixed prime-depth loss remain open.
+- [CP-123 contributor audit](../checkpoints/CP-123-bit-atlas-prices-and-contributions.md): A2-R19-J and SI-J/C/F/P adopted on their stated scopes with artuskg attribution. A2-R19-P remains conditional; the valuation-coset fibre bound and uniform away-from-two jet extension have paper proofs. Exact finite determinant checks reproduced; Lean not rerun.

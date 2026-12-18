@@ -54,6 +54,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **CP-122.** We gratefully acknowledge **Charles Hoskinson** for his [level-one comparison](research/independent/minimum-level-audit.md), the [IR79a jet-order correction](research/independent/81a-transfer-models.md#4-a-geometric-implication-with-supplied-numerical-parameters), [evaluation and matching diagnostics](research/intrinsic-comparison/evaluated-matching.md), and the [single-prime lower bound in Gras's Conjecture 7.2](research/independent/quadratic-ramification-torsion.md). We have extended the last result to simultaneous prescribed proportions at several primes on the same quadratic fields. The upper direction remains open. The [audit](checkpoints/CP-122-support-triage-and-comparison-corrections.md) and [credit record](README.md#research-contributions) identify original contributions, extensions and remaining conditions. Integration was selective, not certification of every proposal.
 
+**CP-123 contributor results.** [Artuskg's two contributions](checkpoints/CP-123-bit-atlas-prices-and-contributions.md) study how much an arithmetic label reveals about an affine cube, and how efficiently a four-site tensor can produce crossed wires. They are useful tests and applications, not a solution to the common-foundation problem.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
