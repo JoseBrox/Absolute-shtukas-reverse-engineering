@@ -336,3 +336,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-214](../checkpoints/CP-214-quadratic-order-ideal-heat.md) distinguishes normalized heat on a fixed marked determinant from the ideal-squarefree predicate after base change. Exact equal-height heat counterexamples require preservation of the prime-ideal labels.
 
 [CP-215](../checkpoints/CP-215-nonsymmetric-native-escape-and-self-tensor.md) separates exact inherited pair factorizations from exact inherited self-tensors. The latter restore prime tightness under the stated bound without transitive site symmetry.
+
+[CP-217](../checkpoints/CP-217-noncommuting-bit-extraction.md) leaves scalar bit extraction by a genuine finite rank packet, but its independent two-edge enlargement does not satisfy the split subtotal.
