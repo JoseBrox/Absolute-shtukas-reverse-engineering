@@ -695,3 +695,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-227](../checkpoints/CP-227-beal-cross-prime-algebraic-patching.md): one characteristic-zero order over a finite prime set, with exact kernel compatibility and a sharp connectedness obstruction.
 - [CP-228](../checkpoints/CP-228-exterior-deconvolution-tail-obstruction.md): conditional tail exponents obstruct full joint-law matching in the specified Gaussian family, without any untouched interval.
 - [CP-229](../checkpoints/CP-229-primitive-flags-exterior-restrictions.md): common primitive bases, stable determinantal ideals, and all exterior reads on the signed physical graph fragment.
+- [CP-230](../checkpoints/CP-230-four-slot-all-prime-cycle-phase.md): one residual square phase bit and an exact all-prime gluing criterion for four marked slots with common coefficients.

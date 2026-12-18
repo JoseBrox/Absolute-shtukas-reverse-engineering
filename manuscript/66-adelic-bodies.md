@@ -362,3 +362,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-228](../checkpoints/CP-228-exterior-deconvolution-tail-obstruction.md) cancels the independent Gaussian exterior and finds incompatible conditional tail exponents. The scoped obstruction survives closing the visible gaps and a uniform family of weak limits.
 
 [CP-229](../checkpoints/CP-229-primitive-flags-exterior-restrictions.md) gives exact exterior readouts for the signed physical graph fragment at every prime, including literal coordinate projections. It separates these compatible ideals from the new kernel vectors that a nonflat receiver deletion can create.
+
+[CP-230](../checkpoints/CP-230-four-slot-all-prime-cycle-phase.md) upgrades the marked comparison to four slots with fixed common coefficients: at most one square phase per prime and depth remains, and cycle consistency exactly governs whether those marks glue.
