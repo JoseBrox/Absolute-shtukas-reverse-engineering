@@ -1,0 +1,31 @@
+# The genuine cyclotomic Adams endpoint distinguishes an actual lift from native Frobenius
+
+Chapter 65 CP103-W gives a second actual coefficient family, beyond the balanced projectors and the CP109-W augmentation example. Its forward cyclotomic modification lifts on the realized root polynomial lattice, but its **full Frobenius congruence on the enlarged native generators** is a strictly stronger condition. This gives a concrete finite obstruction to identifying every stage of a marked native restriction ladder with the unchanged ordinary Witt Frobenius. It is not an obstruction to a different semilinear, prismatic, or retargeted construction.
+
+## 1. The actual root-level calculation at weight \(p\)
+
+Take the one-label first two \(p\)-typical digits \(x_0,x_1\) on the genuine Chapter 65/CP-S17 sector. On the original lattice \(h_1=x_0\), and the actual ghost/Adams map is
+\[
+                         A_p(h_1)=P_p=x_0^p+p x_1 .
+\]
+This is also intrinsically the \(t^p\) coefficient of the real cyclotomic endpoint \(B_p(\zeta_p)H=\prod_{a=0}^{p-1}H(\zeta_p^a t)=(A_p H)(t^p)\) from CP103-W. For example, specializing away the other Euler digits, the product of the bottom denominators is \(1-x_0^p t^p\) and the next-digit denominators are all \(1-x_1t^p\); the resulting coefficient is precisely \(x_0^p+px_1\). This proof is before reduction; the unit carry term is not a ghost-mod-\(p\) inference.
+
+Now give \(x_0,x_1\) the same native residue \(r\) in \(R_N=\mathbf Z_p[z]/(z^N-p)\) and homogeneous generators \(y_i=z^{-r}x_i\). The same residue is forced if the normalized indecomposable \(A_p/p\) and \(V_p^*\) of CP108-W §1 are required to be mutually inverse **native** maps on these two marked lines (they are identity in the invariant bases). The full, fixed generic Adams map then necessarily has actual matrix row
+\[
+                    A_p(y_0)=z^{(p-1)r}y_0^p+p y_1.                   \tag{1}
+\]
+It is integral, grade-preserving, and agrees with the ordinary-label Frobenius congruence on \(x_0\). But on the actual native generator \(y_0\), its reduction mod \(p\) equals relative \(p\)-th power **if and only if** \(r=0\). In \(R_N/p=\mathbf F_p[z]/(z^N)\) the coefficient \(z^{(p-1)r}\) is \(1\) only in that case; otherwise it is a nonunit, possibly zero. The same failure is visible at mod \(z\). Here “relative \(p\)-th power on generators” is already a necessary condition for a full native Frobenius: no assumption about lifting the Frobenius of the ramified scalar ring is hidden.
+
+The generic arithmetic array determines (1) over the torsion-free native polynomial model, so it cannot be changed by choosing another integral presentation with the same exact marked generic map and invariant digit frames. Trying to divide out the first factor by \(z^{(p-1)r}\) instead changes the generic comparison and changes the second coefficient to \(p z^{-(p-1)r}\). It is integral only for \((p-1)r\le N\), and for \(r>0\) it **never** vanishes mod \(p\) when integral. In the genuine moving-prime example \(r/N\) on a fixed high word is of order \(1/\log p\), so this attempted division even becomes nonintegral at sufficiently large fresh primes. If one changes the target digit residue or the base/root Frobenius, these equations change; (1) is a restriction on the stated common-ladder comparison, not a claim about every possible realization of Frobenius.
+
+## 2. Forward modification, units, and what is actually retained
+
+For any \(B_m(q)h_d\) in CP103-W's forward formula each term comes from choosing positive entries of \(H\) in some slots. On one marked label of constant residual \(r\), its length-\(l\) coefficient in the scaled model acquires exactly \(z^{(l-1)r}\), and \(l\ge1\). Thus the forward polynomial operators are actual (with the \(q\)-coefficient or its cyclotomic specialization as prescribed), whereas hypotheses about their inverse after localization do not imply corresponding unit entries at the cyclotomic divisor. \(D_m(q)h_d=[m]_q^d h_d\) is scalar. The reindexed forward specialization gives (1) exactly. This provides a genuine second family of operations retaining the inherited ordinary arrays while the stronger Frobenius congruence fails. Treating the coefficient root group power as a Frobenius lift of the ramified scalar ring would not repair it.
+
+There is an independent and even simpler actual unit test. In Chapter 65, the **additive** Hopf counit evaluates \(H=1\), hence every positive \(h_j\) is sent to zero. This is harmless in the scaled root polynomial algebra. In contrast the unit of the actual Witt product is \(H=(1-t)^{-1}\), so its prescribed specialization sends \(h_1\) to \(1\). If this multiplicative unit is required as an integral marked specialization on the same universal word-label curve with untwisted target, it sends \(y_0=z^{-r}h_1\) to \(z^{-r}\), and therefore forces \(r=0\). It is not enough to know the tensor category has a separate unit object, or that a separate ordinary scalar label has a unit. Such a specialization must be shown on the actual word object whose price is being measured. Unary label operations, the full actual finite carry polynomials, and the ordinary invariant matrices in the escape model remain valid; this stronger marked Witt-unit or Frobenius property does not.
+
+Thus the real finite gate separates three different facts: actual polynomial lift with fixed generic map, exact inherited pure-power/weight lattice, and literal mod-\(p\) Frobenius on the native (rather than just the invariant ordinary) generators. The first is compatible with escape. The second, if the full native square is genuinely inherited, enforces persistence. The third in this rigid same-label realization already forces trivial root residuals. The existing project identity proves it for the original ordinary Chapter 65 coefficients, not for an arbitrary larger graded lattice proposed to glue all sixteen-letter charts.
+
+**Checks.** Companion `native_cyclotomic_frobenius_gate.py` checks the named cyclotomic multiplication of the primitive denominator at small primes, actual mod-\(p\) native coefficients including the proposed normalization, and the exact first detecting invariant-weight calculation for the compatible word ladder.
+
+[Exact checker](../../computations/native_cyclotomic_frobenius_gate.py).

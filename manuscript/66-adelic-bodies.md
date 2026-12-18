@@ -370,3 +370,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-232](../checkpoints/CP-232-beal-graph-kernel-deletion.md) computes actual kernel transport for all six finite Beal graph marks and shows exactly how one additional conormal map can obstruct it, even when the specialized exterior ideals agree.
 
 [CP-233](../checkpoints/CP-233-shared-triad-two-edge-calibration.md) keeps the forced split centers but changes the actual singleton grading, realizing the named shared-orientation two-edge covariance table. This does not settle other split orientations, mixed maps or uniform prime costs.
+
+[CP-234](../checkpoints/CP-234-actual-witt-operator-boundaries.md) distinguishes exact finite Witt lifts from exact inherited native pure powers, and computes the named cyclotomic Adams endpoint on the actual native generators.

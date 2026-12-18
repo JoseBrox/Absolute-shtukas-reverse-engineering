@@ -699,3 +699,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-231](../checkpoints/CP-231-directed-native-projections.md): solve the six directed projector refinement problem and compute its full commutator Smith array; prime escape persists.
 - [CP-232](../checkpoints/CP-232-beal-graph-kernel-deletion.md): simultaneous plain graph kernel transport and a sharp characteristic-zero conormal obstruction invisible to post-deletion exterior degrees.
 - [CP-233](../checkpoints/CP-233-shared-triad-two-edge-calibration.md): true split-center rigidity and a noncommuting realization of the named shared-orientation two-edge covariance table.
+- [CP-234](../checkpoints/CP-234-actual-witt-operator-boundaries.md): exact finite Witt lift conditions and an explicit native Frobenius constraint at the cyclotomic endpoint.
