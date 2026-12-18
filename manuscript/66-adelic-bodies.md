@@ -530,3 +530,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-312](../checkpoints/CP-312-common-quarter-product-graph-observers.md) constructs the minimal real cross-color observer on the common product chart and an exact sparse one-color triadic obstruction and repair.
 
 [CP-313](../checkpoints/CP-313-resonant-path-star-physical-count.md) separates local resonance from global realizability using exact physical word counts and capacity of actual matched roles.
+
+[CP-314](../checkpoints/CP-314-three-tag-common-product-detector.md) attains the full stationary three-tag detector under both actual projected reads and quantifies the sharp rank-two section loss.

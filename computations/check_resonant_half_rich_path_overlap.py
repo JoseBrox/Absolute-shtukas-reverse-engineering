@@ -80,7 +80,7 @@ C=S.expand(plane(2,X,Y)+plane(Z,X,Y)+plane(Z,X,Y))
 assert C.subs({X:S.Rational(2,3),Y:0,Z:1})==S.Rational(28,9)
 assert plane(S.Integer(2),S.Integer(1),S.Integer(0))*3==6
 assert 6*Q(4,10000)/12==Q(1,5000) < eps
-print("exact resonant a,b box; old 207 selector-orbit calibration unchanged")
+print("exact resonant a,b box; retuned 207 selector-orbit comparison pattern preserved")
 print("small local counterfeit: 6m incidence price, 28/9*m transverse if matched")
 print("resonant path cannot be repaired with active overlap <=",eps)
 
