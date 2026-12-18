@@ -534,3 +534,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-314](../checkpoints/CP-314-three-tag-common-product-detector.md) attains the full stationary three-tag detector under both actual projected reads and quantifies the sharp rank-two section loss.
 
 [CP-315](../checkpoints/CP-315-beal-effective-marked-ratio-windows.md) gives a primitive-recursive uniform bound for the marked real ratio-window witness on the actual source elliptic family.
+
+[CP-316](../checkpoints/CP-316-beal-good-prime-pivot-optima.md) derives exact original good-prime pivots and sharp opposite local effects realized simultaneously on actual marked Beal fibers.

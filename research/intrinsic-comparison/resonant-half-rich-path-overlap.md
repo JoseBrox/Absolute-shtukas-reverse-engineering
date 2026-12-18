@@ -1,6 +1,6 @@
 # An exact \(\pm2a\) target/source resonance and its parity-path cost
 
-The no-payload [path overlap bound](path-active-overlap-threshold.md) assumed a nonresonant palette. Here the literal all-six atlas itself can be retuned to a genuine **exact \(2a\) resonance** while retaining its 207 labels, physical contingency classes, and prescribed norm, comparable and independent relations. The free adjacent same-bias numerical value \(M=p^2+G\) changes with this retuning. We exhibit the smallest local Walsh-grade substitution it permits, verify the actual old split and parity flag behavior, and prove that even this resonance does not repair the three-edge parity path with a small active-axis overlap. This is a local counterfeit, **not** a global positive construction of a path or a star.
+The no-payload [path overlap bound](path-active-overlap-threshold.md) assumed a nonresonant palette. Here the literal all-six atlas itself can be retuned to a genuine **exact \(2a\) resonance** while retaining its 207 labels, physical contingency classes, and prescribed norm, comparable and independent relations. The free adjacent same-bias numerical value \(M=p^2+(G-\Delta)/2\) changes with this retuning. We exhibit the smallest local Walsh-grade substitution it permits, verify the actual old split and parity flag behavior, and prove that even this resonance does not repair the three-edge parity path with a small active-axis overlap. This is a local counterfeit, **not** a global positive construction of a path or a star.
 
 ## Exact resonant 207 atlas
 
