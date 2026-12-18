@@ -691,3 +691,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-223](../checkpoints/CP-223-nonadditive-carry-and-minimum-variance.md): actual nonadditive carries, complete one-bias singleton calibration, and a minimum-variance two-edge obstruction.
 - [CP-224](../checkpoints/CP-224-witt-ramified-triangle-phase.md): numerical pair minors plus one sharp marked phase bit recover the determinant valuation; actual Witt and ramified tests.
 - [CP-225](../checkpoints/CP-225-central-and-held-out-gaussian-calibration.md): central shutters and a compatible bridge give exact prescribed Gaussian cuts, including the former held-out cut, but not a whole region.
+- [CP-226](../checkpoints/CP-226-native-operation-support-checklist.md): finite affine test for actual tensor supports, plus precise limits on coefficient Frobenius and same-grade Witt operations.
