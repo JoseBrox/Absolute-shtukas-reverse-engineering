@@ -328,3 +328,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-209](../checkpoints/CP-209-higher-cyclotomic-character-capacities.md) strengthens common evaluation capacity beyond odd binary characters and identifies the limit of combining minimal pure cyclotomic bases.
 
 [CP-211](../checkpoints/CP-211-countable-translated-gaussian-cut-balancing.md) passes from finite translated-cluster steering to one countable family compatible with all the previous tested cuts. It leaves a finite held-out discrepancy and does not identify distinct physical contrast tags.
+
+[CP-212](../checkpoints/CP-212-native-antipodal-two-edge-obstruction.md) is a structural obstruction to the full two-bias carried-bit calibration in the specified native scalar-core rules. It does not negate the selected local paths or claim a no-go for changed observations.
