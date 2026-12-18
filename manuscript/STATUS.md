@@ -667,3 +667,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-199](../checkpoints/CP-199-ramified-biquadratic-two-channel-readout.md): actual ramified two-channel compact benchmark with two separately certified signed allocations.
 - [CP-200](../checkpoints/CP-200-multiquadratic-shared-smith-optimum.md): exact shared fixed-degree Smith minimum over multiquadratic bases with rational-constant phases and at least one translation axis.
 - [CP-201](../checkpoints/CP-201-factored-elliptic-transport-packets.md): exact separate-prime named target packets and sharp joint-target boundary; conditional measurement comparison only.
+- [CP-202](../checkpoints/CP-202-true-gaussian-twenty-joint-crossed-cuts.md): simultaneous exact twenty-cut Gaussian repair with covariance and extreme residual match; explicit held-out mismatch.
