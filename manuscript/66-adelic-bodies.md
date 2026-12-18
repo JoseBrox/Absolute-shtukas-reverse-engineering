@@ -372,3 +372,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-233](../checkpoints/CP-233-shared-triad-two-edge-calibration.md) keeps the forced split centers but changes the actual singleton grading, realizing the named shared-orientation two-edge covariance table. This does not settle other split orientations, mixed maps or uniform prime costs.
 
 [CP-234](../checkpoints/CP-234-actual-witt-operator-boundaries.md) distinguishes exact finite Witt lifts from exact inherited native pure powers, and computes the named cyclotomic Adams endpoint on the actual native generators.
+
+[CP-235](../checkpoints/CP-235-gated-and-reflected-tail-rigidity.md) tests genuinely different far modes. A gate preserves the known extreme residual laws but changes the original saddle; a different exponent argument excludes the broader sign-matched and one-sided reflected class.

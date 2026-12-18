@@ -700,3 +700,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-232](../checkpoints/CP-232-beal-graph-kernel-deletion.md): simultaneous plain graph kernel transport and a sharp characteristic-zero conormal obstruction invisible to post-deletion exterior degrees.
 - [CP-233](../checkpoints/CP-233-shared-triad-two-edge-calibration.md): true split-center rigidity and a noncommuting realization of the named shared-orientation two-edge covariance table.
 - [CP-234](../checkpoints/CP-234-actual-witt-operator-boundaries.md): exact finite Witt lift conditions and an explicit native Frobenius constraint at the cyclotomic endpoint.
+- [CP-235](../checkpoints/CP-235-gated-and-reflected-tail-rigidity.md): exact gated tail exponents and broader one-sided reflected obstruction without a selector-frequency premise.
