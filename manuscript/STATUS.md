@@ -649,3 +649,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-181](../checkpoints/CP-181-star-local-signs-with-rank-three-flags.md): four local signs for one selected split per late edge on a reweighted star, with explicit outgoing mixed obstruction.
 - [CP-182](../checkpoints/CP-182-six-edge-simultaneous-primitive-price.md): one six-edge parity core with two exact primitive outputs, and identical raw bordered profiles giving different primitive charges.
 - [CP-183](../checkpoints/CP-183-star-outgoing-rank-obstruction.md): reverse-convolution no-go for arbitrary outgoing splits on the fixed new star and a whole family of reweightings.
+- [CP-184](../checkpoints/CP-184-crossed-finite-repair-and-gaussian-local-control.md): simultaneous exact two-cut coarse repair and finite-rank signed local control on a genuine Gaussian mesh; no full-law repair.

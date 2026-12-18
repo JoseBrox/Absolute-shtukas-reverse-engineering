@@ -107,3 +107,76 @@ for t,y in product(range(2),map(F,(-2,-1,2))):
     assert all(safe(v,t,y) for v,u in product(CELLS,repeat=2)
                if less(v,u) and safe(u,t,y))
 print("all high-side radical cover certificates passed; low exceptions only two at Y=-1.")
+
+# One truly contrast-changing unit shear, for the two allowed low loss links.
+# It is deliberately not the repairing gauge.
+for k in (2,4):
+    v=(-1,1,-1,1,Z[0],Z[0],0,0,2)
+    w=(-1,1,-1,-1,Z[0],Z[1],0,0,12-k)
+    assert less(w[:4],v[:4])
+    def loses(t,e,x,y):
+        U={r for r in BASIS if cutoff_x(r,t,x)}
+        G=list(generators(e,y,k))
+        gv=next((q for q in G if v in q),())
+        gw=next((q for q in G if w in q),())
+        assert not gv or not gw or gv!=gw
+        return bool(gv and all(r in U for r in gv)
+                    and w not in U and not(gw and all(r in U for r in gw if r!=w)))
+    for e,y in product(range(2),FOUR):
+        G=list(generators(e,y,k))
+        gv=next((q for q in G if v in q),())
+        gw=next((q for q in G if w in q),())
+        assert not gv or gw==(w,)  # radical fixes these old Y subspaces
+    actual=[(t,e) for t,e in product(range(2),repeat=2)
+            if loses(t,e,F(-93,200),F(-1))]
+    assert actual==[(0,0)],actual
+print("genuine cross-cell single shear fixes all old Y levels, strictly worsens one low Y=-1 comparison")
+
+# A structurally smaller enlargement: mix visible private z with H only,
+# preserving ALL bit and parity-multiplicity projectors, using unipotent shears.
+A=[]
+for (h,j),ss in [
+    ((11,12),list(product(Z,range(2),range(2)))),
+    ((10,13),list(product(Z,range(2),range(2)))),
+    ((9,14),list(product(Z,(0,),range(2))))]:
+    for w,m,n in ss:
+        A.append(((-1,-1,1,-1,Z[0],w,m,n,h),
+                  (-1,-1,1,-1,Z[1],w,m,n,j)))
+A+= [(reflect(v),reflect(w)) for v,w in tuple(A)]
+T=dict(A)
+assert len(T)==40 and not(set(T)&set(T.values())) and len(set(T.values()))==40
+assert all(v[:4]==w[:4] and v[6:8]==w[6:8] for v,w in A)
+
+def image_rank_with_unit_certificate(t,e,x,y,k):
+    piv={}
+    selected={v for v in BASIS if cutoff_x(v,t,x)}
+    ncols=0
+    for g in generators(e,y,k):
+        col={}
+        ncols+=1
+        for v in g:
+            for w in (v,T.get(v)):
+                if w is not None and w not in selected:col[w]=col.get(w,0)+1
+        while True:
+            u=next((u for u in col if u in piv),None)
+            if u is None: break
+            mult=col[u]
+            for w,a in piv[u].items():
+                b=col.get(w,0)-mult*a
+                if b:col[w]=b
+                else:col.pop(w,None)
+        if col:
+            u=next(w for w in col if abs(col[w])==1)
+            piv[u]={w:a*col[u] for w,a in col.items()}
+    return ncols-len(piv)  # dimension of X∩QY, with a unit maximal minor witness
+
+for e,y,k in product(range(2),FOUR,(2,4)):
+    g=list(generators(e,y,k))
+    coords={v for c in g if len(c)==1 for v in c}
+    support={v for c in g for v in c}
+    assert all(v not in support or t in coords for v,t in A)
+
+for t,k in product(range(2),(2,4)):
+    assert [image_rank_with_unit_certificate(t,e,F(-93,200),F(-2),k) for e in (t,1-t)]==[280,280]
+
+print("40 exterior-private unit shears also repair both comparisons at ranks 280/280, fixing all multiplicity projectors.")

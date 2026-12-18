@@ -282,3 +282,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-182](../checkpoints/CP-182-six-edge-simultaneous-primitive-price.md) distinguishes identical raw bordered Smith data from actual primitive output on one six-edge core. The additional information is the declared constraint and its interaction with a literal residual-word control.
 
 [CP-183](../checkpoints/CP-183-star-outgoing-rank-obstruction.md) strengthens CP-181: arbitrary changes to the outgoing split cannot repair the fixed singleton model. With independent late-private directions the entire stated common-borrowing reweighting family is obstructed.
+
+[CP-184](../checkpoints/CP-184-crossed-finite-repair-and-gaussian-local-control.md) goes beyond coarse score bands with true-mesh signed local control of finitely many crossed ranks, alongside a separate exact two-cut coarse repair. Neither establishes global law equality.
