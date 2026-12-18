@@ -414,3 +414,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-254](../checkpoints/CP-254-fixed-star-parity-gap.md) strengthens the compound parity boundary to arbitrary flags satisfying the named standalone tests on the fixed literal star. A finite integral certificate measures the remaining gap.
 
 [CP-255](../checkpoints/CP-255-one-source-dyadic-triadic-anchor.md) realizes both finite weighted source kernel diagrams from one arithmetic fibre by a common connected order and explicit integral local gauges. It preserves their defects without identifying the pure local brackets.
+
+[CP-256](../checkpoints/CP-256-nonuniform-parity-star.md) keeps the original physical bit cuts and changes the residual law to add a quartet of singleton parity carries. It shows separately which split/split comparison this repairs and which mixed tests still fail.
