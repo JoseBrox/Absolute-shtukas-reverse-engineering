@@ -1,0 +1,33 @@
+# Two exact crossed native pair products force the common affine grade law
+
+This strengthens the symmetric-site tightness criterion without assuming that any two-bit factor itself is a tensor of one-bit native objects. At fresh primes the crucial hypotheses are actual crossed **integral** products on the invariant word bases, genuine site symmetry, and one unshifted ambient for the charged controls. Mere additive bookkeeping of graded weights modulo the root order is insufficient.
+
+Let a genuine finite CP086-G coefficient at \(p\) have a sixteen-letter ambient \(W\) with homogeneous primitive word lines labeled by the four named bits and with fixed generic invariant word bases. Assume at least two of the crossed product descriptions, say \(12|34\) and \(13|24\), are actual native tensor identifications on the literal labeled word lines, with genuine graded two-bit pair objects. Require exact grade-zero products in those frames: the tensor of the two inherited invariant factor lattices is exactly the invariant tensor lattice in the same word coordinates. The two-bit factor objects can differ between frames; we do **not** posit the existence of graded site factors or assert equality of all pair objects. Assume the native site \(S_4\) acts by permuting the actual word lines preserving their grading; transitivity on words of each Hamming weight would suffice.
+
+For a graded line, let the residual \(r\in[0,N-1]\) be the exponent of \(z_N\) taking a homogeneous generator to the invariant one. On two factor lines with residues \(r,s\), the actual multiplication from the two invariant lines has coefficient \(p^{\lfloor(r+s)/N\rfloor}\) in the invariant tensor basis. Indeed the tensor residue is \((r+s)\bmod N\); this is the native tensor carry. Thus exact grade-zero products mean that the residue of every labeled word in \(W\) has **integer** decompositions
+\[
+ R(b)=r_{12}(b_1,b_2)+r_{34}(b_3,b_4)
+     =r_{13}(b_1,b_3)+r_{24}(b_2,b_4),\qquad 0\le R(b)<N.              \tag{1}
+\]
+As usual, an exact grade-preserving isomorphism of primitive homogeneous word lines cannot introduce a nonunit to avoid this conclusion.
+
+Any integer-valued function of four bits with both additive decompositions in (1) is affine in the individual bits. For a finite difference coefficient
+\[
+ c_J=\sum_{U\subset J}(-1)^{|J|-|U|}R(1_U)
+\]
+belonging to a subset \(J\) of size at least two, some pair of its elements is separated by at least one of the two crossed factorizations. A function split across that factorization has \(c_J=0\). Boolean inclusion–exclusion then gives \(R(b)=a+\sum_i t_i b_i\). Site symmetry makes the four \(t_i\) equal, giving the **actual integer** law \(R_k=a+k t\) by occupancy \(k\). Two distinct pairings establish affineness even without symmetry; the third is not needed. If the literal site action is already known, just **one** exact invariant product suffices: permutation invariance transports its integer separation identity to the other pairings, as a statement about the same function \(R\), even without naming factor objects for them.
+
+Now pass to a compatible actual refinement \(N\to mN\) with the same marked word lines and literal inherited grades, and with the preceding product and symmetry conditions at the fine stage. Both stages have affine residuals \(R_k,R'_k\); exact inherited word grades imply
+\[
+                              R'_k=m R_k+\epsilon_k,\qquad
+                              0\le\epsilon_k\le m-1.
+\]
+The differences \(\epsilon_k\) are affine in \(k\). In particular \(|t'-mt|=|\epsilon_4-\epsilon_0|/4\le(m-1)/4\). For any \(t\ne0\) the occupancy order is unchanged and the four interior widths are at least \(3/4\) of their old **normalized** widths, even directly over arbitrarily many refinement steps. This is exactly the interval estimate needed for the unshifted marked control theorem; the persistence proof uses only this affine law, not the existence of actual site factors.
+
+Consequently, in a tower with these two actual crossed products, with all objects of a fixed finite collection of marked controls saturated in finite sums of this same \(W\), and with the same fixed generic maps, bounded summed prices force all-prime/depth tightness under the common normalization. It is enough for the crossed grade-zero hypotheses to hold outside a fixed finite set: at any retained place the ambient grade lattices, in the split word basis, enlarge a fixed ordinary lattice by \(p^{-1}\) on a subset of its sixteen words. This gives finitely many exact templates for the marked charges at that fixed prime, whether or not its carrying laws are affine. At fresh primes the grade-zero condition is automatic if the tower starts from ordinary exact factor products there and literally preserves the invariant pair lattices, tensor identification and whole invariant word lattice: the natural grade-zero multiplication remains the identical integral isomorphism on those inherited lattices. It is not automatic from a stage-dependent rational identification or a choice of abstractly isomorphic grade-zero lattices. More generally, if the labeled frame's rational coordinate coefficients and its three invariant lattices are fixed in the inherited generic frames, the coefficients have finite nonunit support. At other primes their valuations are zero, so a genuine graded frame isomorphism cannot have an invariant carry there. The wrapped-pair-frame example realizes the alternative with a genuinely changing coefficient.
+
+**Why the integral product condition matters.** Modulo \(N=5\), the symmetric pair residuals \(r_{00}=0,\ r_{01}=r_{10}=4,\ r_{11}=3\) give whole residues \(R_k=4k\bmod5=(0,4,3,2,1)\) through every pairing. For the word \(1100\), the pair residual sums are \(3\) in one frame and \(8\) in a crossed frame: the latter carries \(p\). Hence the arithmetic grade law does not follow from native degree classes or symmetry alone. The genuine all-edge common-twist escape has yet another failure: the compared source and target are different relative twists, not cuts and outputs of one common unshifted word ambient. No inference to arbitrary physical alphabet permutations or the full calibrated crossed-quarter constraints is intended.
+
+**Checks.** Companion `crossed_native_pair_frame_rigidity.py` enumerates finite exact decomposition cases over small integer residues, verifies the affine test on every admitted case, and separately checks the modular carry counterexample. The underlying integer finite-difference and exact price results are proved above and in the symmetric-site theorem.
+
+[Exact checker](../../computations/crossed_native_pair_frame_rigidity.py).
