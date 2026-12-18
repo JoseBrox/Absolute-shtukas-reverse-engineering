@@ -764,3 +764,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-296](../checkpoints/CP-296-signed-fold-equivariant-quotients.md): Resolve the integral ray quotient and the distinct costs at 2 and 3.
 - [CP-297](../checkpoints/CP-297-folded-two-port-gluing.md): Glue both chart projection ports without choosing a splitting.
 - [CP-298](../checkpoints/CP-298-path-active-overlap-threshold.md): Bound active overlap and mixed escape from the path obstruction.
+- [CP-299](../checkpoints/CP-299-star-parity-payload-threshold.md): Give a quantitative ordinary-payload threshold for a parity star.

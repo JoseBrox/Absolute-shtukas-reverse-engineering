@@ -500,3 +500,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-297](../checkpoints/CP-297-folded-two-port-gluing.md) constructs the minimal integral two-port state, proves its supported matrix closure and detects a free defect in unrestricted mixed restriction.
 
 [CP-298](../checkpoints/CP-298-path-active-overlap-threshold.md) gives exact active-only and mixed ordinary/active robustness thresholds for the parity path under a specified nonresonant palette.
+
+[CP-299](../checkpoints/CP-299-star-parity-payload-threshold.md) quantifies ordinary-payload robustness of the star exclusion through a certified enlargement to source-compatible target rays.
