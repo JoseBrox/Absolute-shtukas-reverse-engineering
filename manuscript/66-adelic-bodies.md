@@ -472,3 +472,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-283](../checkpoints/CP-283-primitive-folded-alphabet-rechart.md) gives a genuine non-coordinate folded rechart for a supported part of the disjoint parity atlas. Its primitive spectator maps compose, but their fibers are not identical and the old singleton diagram is not equivariant under the full pure symmetry.
 
 [CP-284](../checkpoints/CP-284-supported-parity-detector.md) separates a genuine retained carry from supported spectator deletion and measures the exact inherited and recomputed readout on one global weighted branch.
+
+[CP-285](../checkpoints/CP-285-signed-direction-sharp-parity-count.md) reduces any proposed four standalone parities in the stipulated signed-direction carrier to two exact support cases with incompatible budgets. The earlier triangle attains the sharp count.
