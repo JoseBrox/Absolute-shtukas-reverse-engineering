@@ -664,3 +664,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-196](../checkpoints/CP-196-crossed-extreme-tail-match-and-finite-mismatch.md): an active tail exchange matches covariance and extreme residual laws but fails explicit finite ordinary and tagged tests.
 - [CP-197](../checkpoints/CP-197-nested-native-prime-escape.md): exact moving-prime age criterion and coherent bounded-price native tower with escaping first layers.
 - [CP-198](../checkpoints/CP-198-repaired-borrower-families.md): full stated scalar-family obstruction for corrected readers, and a lighter local fit that evades its necessary inequality.
+- [CP-199](../checkpoints/CP-199-ramified-biquadratic-two-channel-readout.md): actual ramified two-channel compact benchmark with two separately certified signed allocations.
