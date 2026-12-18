@@ -778,3 +778,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-310](../checkpoints/CP-310-sharp-gauged-overlaps-and-projection-eligibility.md): Prove sharp chart overlaps and exact projection eligibility.
 - [CP-311](../checkpoints/CP-311-active-private-native-lattice-and-branch-budget.md): Realize the active private repair on genuine native branches.
 - [CP-312](../checkpoints/CP-312-common-quarter-product-graph-observers.md): Build minimal genuine graph observers on the common products.
+- [CP-313](../checkpoints/CP-313-resonant-path-star-physical-count.md): Prove robust physical-count obstructions for resonant parity paths and stars.
