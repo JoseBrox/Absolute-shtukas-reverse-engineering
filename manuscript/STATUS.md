@@ -644,3 +644,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-176](../checkpoints/CP-176-picard-obstructions-and-shared-optimal-kummer-rows.md): exact curve divisor/Picard/constant tests and minimum-size shared optima on specified elliptic block families.
 - [CP-177](../checkpoints/CP-177-graphical-k4-upper-and-dyadic-delay.md): sharper active graphical vacancy price and one-layer dyadic delay in the pinned comparison.
 - [CP-178](../checkpoints/CP-178-twisted-artin-order-certificates.md): finite conductor-uniform phase-free Artin order test conditional on local spectral input and an exact fixed-field band criterion, not proof of the required bounds.
+- [CP-179](../checkpoints/CP-179-canonical-dyadic-delay-sharpness.md): exact arbitrarily deep sharpness for the canonical map, not the whole occupancy-two target.

@@ -272,3 +272,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-176](../checkpoints/CP-176-picard-obstructions-and-shared-optimal-kummer-rows.md) separates divisor, Picard and constant obstructions and constructs common minimum-size evaluations attaining each primewise Smith optimum on specified elliptic products. This is a positive common-frame test despite pointwise gluing failures.
 
 [CP-177](../checkpoints/CP-177-graphical-k4-upper-and-dyadic-delay.md) bounds the graphical vacancy sector by a four-color determinant argument and obtains a one-layer dyadic transfer guarantee for specific opposite-word pins.
+
+[CP-179](../checkpoints/CP-179-canonical-dyadic-delay-sharpness.md) shows that the one-layer guarantee for the canonical pinned vacancy map is sharp for its image. The target itself retains full depth in the example.
