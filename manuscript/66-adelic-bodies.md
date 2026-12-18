@@ -446,3 +446,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-270](../checkpoints/CP-270-mixed-beal-matching-law.md) computes the relative physical matching law on the actual dyadic mixed Beal test. A simultaneous relabeling preserves it, while a relative one can change the number of pieces needed for true marked witnesses.
 
 [CP-271](../checkpoints/CP-271-actual-shear-branch-kernels.md) shows that the native zero-slope check on a selected branch cannot certify transport of the actual original shear flags. Single-flag and mixed kernels have exact finite defect measures.
+
+[CP-272](../checkpoints/CP-272-fixed-six-edge-parity-boundary.md) verifies that the named all-six covariance chart is correct and proves that its exact fixed ledger cannot simply acquire any standalone parity. The capacity argument applies to the wider stipulated upward-shear family, not to all redesigned carriers.
