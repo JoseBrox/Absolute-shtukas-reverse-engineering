@@ -584,3 +584,6 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 ## CP123-P · F0.7a / F0.7b
 
 [Sharp scalar dilation and two-packet price](../research/intrinsic-comparison/sharp-two-packet-price.md): paper proof reducing the ordered mixed-column row-entropy coefficient to $1/(2\log 2)$ on CP121-T's specified labels, with one transport for all primes. Sharp for the scalar stop-loss step only. No change to the shared-frame or global comparison gates.
+
+- [CP123-D](../research/intrinsic-comparison/dyadic-two-packet-price.md): paper proof with exact scalar certificate, improving the mixed ordered row-entropy coefficient to below $0.56105$ on the same labels; not sharpness of the arithmetic bound.
+- [CP123-B](../research/intrinsic-comparison/common-bit-atlas.md): paper proof of the common integral overlap of all three sixteen-letter frames, preserving the original within-frame tests. Cross-frame profiles and summed mixed prime-depth loss remain open.

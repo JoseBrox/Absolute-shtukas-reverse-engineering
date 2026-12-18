@@ -77,7 +77,7 @@ $$
   \mathbf E(X+Y-z)_+=\frac{z}{e^z-1}
       \le \frac32\log(1+e^{-2z/3})=\mathbf E(\tfrac32X-z)_+ .
 $$
-The value at zero is by continuity. The first equality integrates $\log(1+e^{-z}(1-x)/x)$ over $x$. For the inequality put $z=3t$, use $\log(1+a)\ge 2a/(2+a)$ and $e^{3t}-1\ge t(2e^{2t}+1)$ by coefficient comparison, since $(3/2)^n\ge n$ for $n\ge2$. Symmetry gives the negative half. Bounding the selected integral by $s_j z$ plus the positive part and optimizing in $z$ gives $\tfrac32 H(s_j)$. This proves (5). [CP123-P](sharp-two-packet-price.md) replaces $3/2$ with the sharp scalar dilation $1/\log 2$ and improves the second bound in (1).
+The value at zero is by continuity. The first equality integrates $\log(1+e^{-z}(1-x)/x)$ over $x$. For the inequality put $z=3t$, use $\log(1+a)\ge 2a/(2+a)$ and $e^{3t}-1\ge t(2e^{2t}+1)$ by coefficient comparison, since $(3/2)^n\ge n$ for $n\ge2$. Symmetry gives the negative half. Bounding the selected integral by $s_j z$ plus the positive part and optimizing in $z$ gives $\tfrac32 H(s_j)$. This proves (5). [CP123-P](sharp-two-packet-price.md) replaces $3/2$ with the sharp scalar dilation $1/\log 2$ and improves the second bound in (1). [CP123-D](dyadic-two-packet-price.md) goes further, using the actual dyadic prefix bound.
 
 ## 6. The complementary determinant and the transport
 
