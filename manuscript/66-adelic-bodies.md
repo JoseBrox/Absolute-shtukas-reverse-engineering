@@ -374,3 +374,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-234](../checkpoints/CP-234-actual-witt-operator-boundaries.md) distinguishes exact finite Witt lifts from exact inherited native pure powers, and computes the named cyclotomic Adams endpoint on the actual native generators.
 
 [CP-235](../checkpoints/CP-235-gated-and-reflected-tail-rigidity.md) tests genuinely different far modes. A gate preserves the known extreme residual laws but changes the original saddle; a different exponent argument excludes the broader sign-matched and one-sided reflected class.
+
+[CP-236](../checkpoints/CP-236-weighted-beal-row-kernel.md) computes the exact restriction defect for a measured non-scalar Beal row, not just for a graph map after adding a test operator. A marked wedge across the shared conductor determines descent when the local kernels are primitive lines.
