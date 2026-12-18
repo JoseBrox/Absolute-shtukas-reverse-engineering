@@ -494,3 +494,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-294](../checkpoints/CP-294-glazer-positive-logarithmic-witnesses.md) records an exact positive logarithmic witness and winding-lattice comparison with Glazer, including explicit sharp conditioning and a genuine barrier to generalizing the semialgebraic reduction.
 
 [CP-295](../checkpoints/CP-295-graph-generated-triangular-observer.md) identifies optimal graph-generated observations for the actual triangular detector and separates dyadic all-six completion, triadic compressed completion and the signed escape.
+
+[CP-296](../checkpoints/CP-296-signed-fold-equivariant-quotients.md) gives the canonical signed-fold quotient, distinct dyadic and triadic section/complement budgets and actual fixed-color Smith profiles under the two folded lifts.

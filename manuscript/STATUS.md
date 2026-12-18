@@ -761,3 +761,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-293](../checkpoints/CP-293-path-parity-payload-threshold.md): Bound the ordinary payload needed to escape the path obstruction.
 - [CP-294](../checkpoints/CP-294-glazer-positive-logarithmic-witnesses.md): Recover a primitive-recursive logarithmic witness fragment.
 - [CP-295](../checkpoints/CP-295-graph-generated-triangular-observer.md): Choose optimal genuine graph observation ports.
+- [CP-296](../checkpoints/CP-296-signed-fold-equivariant-quotients.md): Resolve the integral ray quotient and the distinct costs at 2 and 3.
