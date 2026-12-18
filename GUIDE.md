@@ -80,6 +80,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **One budget across all primes.** [CP-145](checkpoints/CP-145-symmetric-summed-prices.md) builds a common model for six edge packages with actual four-site symmetry. For a fixed collection of supported tests, the small error still tends to zero when added across all primes and depths. This concerns the integral costs beyond rank loss, not an unrestricted budget for every chart.
 
+**The bit symmetries act on the models.** [CP-148](checkpoints/CP-148-refining-cube-symmetry.md) makes flipping a bit or permuting the four sites an actual map, not just a symmetry of the numerical answers. The refined rational grids keep their earlier supported tests. This is the symmetry of the four-dimensional cube, not every possible relabeling of its sixteen vertices.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.

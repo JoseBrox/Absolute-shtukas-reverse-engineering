@@ -613,3 +613,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-145](../checkpoints/CP-145-symmetric-summed-prices.md): actual site-equivariant shared supported gates with summed finite arithmetic convergence and a regularized real average on a fixed catalogue. No arbitrary physical charts, unregularized metrics, or refinement-uniform budget.
 - [CP-146](../checkpoints/CP-146-beal-slots-and-taylor-buffer.md): exact coupled untilt gluing and two order-one Beal pivots, and a finite Taylor-kernel buffer. No general Schanuel or Beal transfer.
 - [CP-147](../checkpoints/CP-147-glazer-kummer-estimates.md): restricted moving Kummer frames and exact prime-radical trace geometry with maximality at odd primes. No general Proposition U measurements.
+- [CP-148](../checkpoints/CP-148-refining-cube-symmetry.md): rational supported refinements, exact cube action and sharp finite projection tradeoff. No arbitrary physical alphabet descent.
