@@ -768,3 +768,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-300](../checkpoints/CP-300-gauged-overlap-triangular-detector.md): Transport the triangular detector across the gauged overlap.
 - [CP-301](../checkpoints/CP-301-common-two-anchor-gauge.md): Use one gauge for both anchor folds within each pair.
 - [CP-302](../checkpoints/CP-302-signed-gauged-typed-external-reads.md): Complete typed graph reads for actual signed and gauged folds.
+- [CP-303](../checkpoints/CP-303-stationary-signed-native-spectrum.md): Distinguish stationary torsion from native transport.
