@@ -584,3 +584,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-339](../checkpoints/CP-339-beal-common-literal-root-and-carry.md) gives a joint integral literal-root chart with exact rank, carry and nested receiver-deletion limits.
 
 [CP-340](../checkpoints/CP-340-three-more-active-orbits.md) constructs three simultaneous active orbits and identifies the required comparable angle on the existing private register.
+
+[CP-341](../checkpoints/CP-341-balanced-full-block-product-port-catalogue.md) rules out the stronger balanced-product family with an exact disjoint-sector variance certificate, not an assumption of separate factor stability.
