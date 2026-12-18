@@ -630,3 +630,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-162](../checkpoints/CP-162-parity-height-and-primitive-prices.md): fixed-sheet determinant-height cost with sharp height coefficient and selected primitive control stacks. No unrestricted mixed primitive price.
 - [CP-163](../checkpoints/CP-163-rational-measured-beal-fibres.md): exact best measured rational two-adic Beal gains for even B or C of order at least four, including the ramified half-order pivot. No global proof.
 - [CP-164](../checkpoints/CP-164-joint-kummer-orbits.md): exact rational-base local Kummer evaluation lattices and mixed-prime quadratic gluing equations; no general tensor comparison or Schanuel derivation.
+- [CP-165](../checkpoints/CP-165-crossed-threshold-refinement-and-obstructions.md): crossed eight-by-four exact ranks and nested engineered refinements; interior no-go for contrast-local gauges. No native Gaussian calibration.

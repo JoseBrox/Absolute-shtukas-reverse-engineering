@@ -250,3 +250,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-162](../checkpoints/CP-162-parity-height-and-primitive-prices.md) extends the fixed parity sheet's total price to nonunimodular integer scalar arrays with a sharp maximal-minor term. Declared primitive kernel/output charges use bordered raw control stacks and their actual integral torsion, not saturation after reduction.
 
 [CP-164](../checkpoints/CP-164-joint-kummer-orbits.md) gives an arithmetic source benchmark where the exact local evaluation lattices alone do not characterize a common Galois frame. The finite composite orbit imposes quadratic-character compatibility, with an exact quotient-visible index after monomial maps.
+
+[CP-165](../checkpoints/CP-165-crossed-threshold-refinement-and-obstructions.md) gives exact compatible threshold refinements of the engineered coarse crossed pair, and certifies incompatible interior cuts even under independent contrast-local invertible gauges. This delineates the scope of the earlier finite table.
