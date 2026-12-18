@@ -704,3 +704,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-236](../checkpoints/CP-236-weighted-beal-row-kernel.md): exact kernel-descent test for actual weighted Beal rows; sharp lower-pair and two-step finite conductors.
 - [CP-237](../checkpoints/CP-237-terminal-fan-and-pentagon-phases.md): exact terminal-fan phase counts, nonlinear five-slot gluing, and a pentagon invisible to proper numerical restrictions.
 - [CP-238](../checkpoints/CP-238-three-edge-star-and-compound-test.md): the named 37-mark three-edge star calibrates exactly; carried singletons give an explicit obstruction beyond it.
+- [CP-239](../checkpoints/CP-239-relative-native-frobenius-square.md): actual graded relative Witt Frobenius with an exact restriction-square defect and a composite cost criterion.

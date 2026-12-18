@@ -380,3 +380,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-237](../checkpoints/CP-237-terminal-fan-and-pentagon-phases.md) extends the phase analysis to two-terminal fans and genuine five-slot integral examples. Here a full determinant may constrain several signs nonlinearly, even when every proper numerical reading agrees.
 
 [CP-238](../checkpoints/CP-238-three-edge-star-and-compound-test.md) realizes one common 37-mark covariance table on three incident edges. No independent fill repairs the older even-carrier design; a new carrier does. Carrying a free bit on the singleton, rather than the split, gives an explicit failed comparison beyond the named table.
+
+[CP-239](../checkpoints/CP-239-relative-native-frobenius-square.md) constructs genuine relative Adams–Verschiebung maps on the typed root charts and computes the exact defect when the independent restriction comparison is required to commute.
