@@ -40,6 +40,12 @@ G,Gx,M,M0,Ke,Ko=areas(F(7,500))
 assert (M0-R).l>F(16,10000)
 beta=F(683,200);alpha=(eta-beta*Ko)/(G+Ke);J=alpha**2*(Gx+Ke)-beta**2*Ko-eta
 assert J.l>0
+# The reflected spare remains a positive multiple on the old integral grid.
+t=F(7,500);Q=(1-t)*q;DD0=M+t*(1-ell)
+x2=M*R/M0**2;z2=Q*DD0**2*R/((DD0+4*Q)**2*M0**2);y2=4*Q*z2*M/DD0**2;u2=1-R/M0
+De=(y2+u2)/2
+le=root(Q*z2/(4*(z2+De)**2));lo=root(M*x2/(4*(x2+De)**2))
+assert (alpha*le-beta*lo).l>F(81,1000)
 S=alpha**2*(G+Ke)+beta**2*Ko+J
 b=2*beta**2*Ko;c=S-b;V=1-S;L=ell-S;T=r0-c
 w=root(3*(V-L)/2);s=root(L/2);u1,u2,u3=w-s,2*s,-w-s

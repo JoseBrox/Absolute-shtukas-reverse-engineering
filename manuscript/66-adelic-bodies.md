@@ -298,3 +298,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-191](../checkpoints/CP-191-relative-primitive-filtration.md) identifies a single marked relative filtration sufficient to recover all primitive layers, and bounds the refinement precision and relative tails.
 
 [CP-192](../checkpoints/CP-192-fixed-scalar-graph-reader-repair.md) supplies a corrected fixed-reader construction with independent scalar axes, recovering the scoped singleton and local-sign star results with changed parameters, but not the outgoing mixed charts.
+
+[CP-194](../checkpoints/CP-194-native-refinement-and-relative-primitive-price.md) carries the marked relative and primitive price through strict native pullback and bounds inserted-grade changes. The moving-prime example rules out dropping the prime-support control.
