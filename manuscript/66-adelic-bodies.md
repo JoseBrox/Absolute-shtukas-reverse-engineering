@@ -480,3 +480,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-287](../checkpoints/CP-287-signed-direction-parity-support-shapes.md) classifies the exact attainable standalone parity support shapes in the signed-direction family and identifies an ordinary-incidence relaxation under which the classification remains unchanged.
 
 [CP-288](../checkpoints/CP-288-disjoint-parity-fold-branch-budget.md) calculates true folded high, middle and dual branch costs and the actual external graph correction with exact integer Smith controls.
+
+[CP-289](../checkpoints/CP-289-parity-product-abc-reduction.md) separates an exact multiplicative parity read from native shear equivariance, and recovers and tightens the elementary many-term abc frame reduction under its original hard input.

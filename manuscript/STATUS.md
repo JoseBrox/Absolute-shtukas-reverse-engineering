@@ -754,3 +754,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-286](../checkpoints/CP-286-folded-external-graph-readout.md): sharp integral external read augmentation and compatible matching restrictions under the actual nonmonomial fold.
 - [CP-287](../checkpoints/CP-287-signed-direction-parity-support-shapes.md): Classify the signed-direction parity support shapes.
 - [CP-288](../checkpoints/CP-288-disjoint-parity-fold-branch-budget.md): Compute the genuine parity-product branch budget.
+- [CP-289](../checkpoints/CP-289-parity-product-abc-reduction.md): Compute folded radical prices and tighten the many-term abc reduction.
