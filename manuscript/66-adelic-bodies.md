@@ -248,3 +248,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-160](../checkpoints/CP-160-finite-crossed-two-level-table.md) matches a complete two-level crossed intersection table on an explicit finite literal-bit model. Both complementary cases use the same commuting phases. Its arithmetic equality holds at every prime and depth at those levels; the Gaussian refinement question remains open.
 
 [CP-162](../checkpoints/CP-162-parity-height-and-primitive-prices.md) extends the fixed parity sheet's total price to nonunimodular integer scalar arrays with a sharp maximal-minor term. Declared primitive kernel/output charges use bordered raw control stacks and their actual integral torsion, not saturation after reduction.
+
+[CP-164](../checkpoints/CP-164-joint-kummer-orbits.md) gives an arithmetic source benchmark where the exact local evaluation lattices alone do not characterize a common Galois frame. The finite composite orbit imposes quadratic-character compatibility, with an exact quotient-visible index after monomial maps.

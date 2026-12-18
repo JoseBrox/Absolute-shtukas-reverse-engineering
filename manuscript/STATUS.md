@@ -629,3 +629,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-161](../checkpoints/CP-161-linked-windows-and-global-obstruction.md): linked tower with a sharp overlap boundary; pseudo Euler branch and genuine fixed-quadratic square-root obstruction. No fixed-field GRH.
 - [CP-162](../checkpoints/CP-162-parity-height-and-primitive-prices.md): fixed-sheet determinant-height cost with sharp height coefficient and selected primitive control stacks. No unrestricted mixed primitive price.
 - [CP-163](../checkpoints/CP-163-rational-measured-beal-fibres.md): exact best measured rational two-adic Beal gains for even B or C of order at least four, including the ramified half-order pivot. No global proof.
+- [CP-164](../checkpoints/CP-164-joint-kummer-orbits.md): exact rational-base local Kummer evaluation lattices and mixed-prime quadratic gluing equations; no general tensor comparison or Schanuel derivation.
