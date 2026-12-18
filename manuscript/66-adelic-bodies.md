@@ -574,3 +574,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-334](../checkpoints/CP-334-second-active-nonlinear-orbit.md) adds a second actual moving nonlinear orbit on the same active register and computes a sharp distinction between compatible and universal private ports.
 
 [CP-335](../checkpoints/CP-335-active-rank-four-bipolar-boundary.md) constructs the genuine no-new-tag bipolar phase and proves exact physical-ray and retained-private-rank obstructions.
+
+[CP-336](../checkpoints/CP-336-third-active-reveal-five-orbit.md) constructs the third genuine active orbit with exact full table tests and separates old physical from new private restriction counts.
