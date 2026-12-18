@@ -49,4 +49,24 @@ Now $v=p m^p [1/m]h_p$ is an integral vector over $\mathbf Z_{(p)}$; the coeffic
 
 Write $d=tp+s$, $0\le s<p$. Take $t$ distinct labels bearing $v$ and $s$ further labels bearing $h_1$, and multiply. In the output of $R$ project to group weights $(p,\ldots,p,1,\ldots,1)$. By §2 the composite kills all contributions exceeding length $p$ or 1 in the corresponding separate group. On the truncated input, $A_m$ of the product is therefore divisible by $(p m^p)^t m^s=p^t m^d$. Applying $R$ and projecting gives $N$ times the original product, which has a $p$-unit coefficient. This proves $v_p(N)\ge d v_p(m)+t$, as required. Empty families of either type are allowed.
 
+## 4. The first prime-square case: $D_{2,4}=128$
+
+The bounds above leave $64$ and $128$. Here is an integral congruence certificate excluding $64$. For a multiset of pairs $(a_i,t_i)$ let $r$ of that multiset denote the coefficient of $\prod_i h_1(e_i)^{t_i}$ in $R(\prod_i h_{a_i}(e_i))$ on distinct labels. Order is immaterial by naturality. In the following five abbreviations subscripts are the $t_i$, exponents denote multiplicity of pairs:
+$$
+ x=r(1_1^2,3_1^2),\quad y=r(1_1,2_1^2,3_1),\quad
+ z=r(2_1^4),\quad w=r(2_1^2,4_2),\quad v=r(4_2^2).
+$$
+
+For each table row evaluate $R A_2-N$ on $\prod_i h_{a_i}(e_i)$ and take the coefficient of $\prod_i h_1(e_i)^{t_i}$. It vanishes. The right column is the indicated multiple of that evaluation **modulo 128**.
+
+| $a$ | $t$ | Multiplier | Result |
+| --- | --- | ---: | --- |
+| $(1,3)$ | $(2,2)$ | $64$ | $64x$ |
+| $(2,2)$ | $(2,2)$ | $-16$ | $-64x+64y-16z-64w-64v$ |
+| $(1,1,2)$ | $(1,1,2)$ | $-8$ | $64y-32z-64w$ |
+| $(4)$ | $(4)$ | $-64$ | $-64v$ |
+| $(1,1,1,1)$ | $(1,1,1,1)$ | $3$ | $48z-3N$ |
+
+For reproducibility, the entire expansion rule for the table is as follows. In input slot $i$ expand $A_2h_{a_i}=[u^{2a_i}]H(u)H(-u)$. A resulting product $h_{b_1}\cdots h_{b_k}$ in that slot is temporarily placed on $k$ distinct labels. Sum over the **ordered positive** compositions $t_i=u_1+\cdots+u_k$, entering the pairs $(b_j,u_j)$ in $r$. This is precisely extraction after folding: all positive-weight factors must survive on their own labels by naturality, and terms containing $h_j$ for $j>1$ do not contribute to an output containing only $h_1$ after folding. Multiply by the expansion coefficients and add over all input slots' choices. Only the last row has nonzero $N$ contribution. Summing the five congruences cancels $x,z$ and all other coefficients are multiples of 128, forcing $3N\equiv0\pmod {128}$. The upper bound from §1 is $128$, proving equality. [Exact check](../../computations/check_witt_denominator.py) reproduces the certificate with integer arithmetic; it is not a Lean formalization.
+
 **Limits and dependencies.** The scalar action, Newton ghosts and $V_m^*A_m=[m]$ are classical integral symmetric-function identities implemented in Chapter 65. The obstruction uses the ungraded matrix and naturality, not a primewise choice of Smith basis. The bounds here do not determine the answer for every $d\ge p^2$ at $p\mid m$. They do not prove an obstruction for an arithmetic subcategory with fewer coefficient maps, nor do they identify the two changes of weight in the full shared-frame geometry.

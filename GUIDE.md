@@ -56,6 +56,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **CP-123 contributor results.** [Artuskg's two contributions](checkpoints/CP-123-bit-atlas-prices-and-contributions.md) study how much an arithmetic label reveals about an affine cube, and how efficiently a four-site tensor can produce crossed wires. They are useful tests and applications, not a solution to the common-foundation problem.
 
+**CP-124.** [A tagged model](research/intrinsic-comparison/scattered-mixed-pair.md) repairs one crossed comparison but breaks another basic one. This points to a specific limitation of scalar corrections, not to an impossibility of a common geometry. The [checkpoint](checkpoints/CP-124-crossed-tests-and-integral-refinements.md) separates this experiment from the positive transport and Witt results.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
