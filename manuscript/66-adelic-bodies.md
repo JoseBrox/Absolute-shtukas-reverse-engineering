@@ -546,3 +546,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-320](../checkpoints/CP-320-beal-shared-opposition-chart.md) joins actual Beal real opposition readouts and arithmetic fibres on one integral chart and identifies the exact linked Witt restriction cost.
 
 [CP-321](../checkpoints/CP-321-frozen-m-retiming-and-payload.md) classifies genuine retiming at frozen original numerical comparisons and computes the exact available ordinary payload budget.
+
+[CP-322](../checkpoints/CP-322-paired-bipolar-rank-five-detector.md) constructs and verifies a single paired bipolar phase, preserving marginal projected profiles and old joint kernels on declared primitive subobjects.

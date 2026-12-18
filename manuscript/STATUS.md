@@ -787,3 +787,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-319](../checkpoints/CP-319-port-stable-product-catalogue.md): Classify all port-stable products in the mixed linear catalogue.
 - [CP-320](../checkpoints/CP-320-beal-shared-opposition-chart.md): Build one integral Beal opposition chart with genuine linked Witt jets.
 - [CP-321](../checkpoints/CP-321-frozen-m-retiming-and-payload.md): Classify frozen-covariance retiming and its exact ordinary payload budget.
+- [CP-322](../checkpoints/CP-322-paired-bipolar-rank-five-detector.md): Preserve both polarities with one integral rank-five phase.
