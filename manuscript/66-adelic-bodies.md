@@ -402,3 +402,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-248](../checkpoints/CP-248-star-parity-and-orientation-boundaries.md) adds three genuine graph parity flags to the literal star, and isolates concrete failures beyond the named table in compound parity carries and the other centered split orientation.
 
 [CP-249](../checkpoints/CP-249-native-root-marks-and-saturation.md) determines when the marked root pairings recover line-diagonal relative lengths and gives an actual coherent counterexample when line maps do not span the primitive plane integrally.
+
+[CP-250](../checkpoints/CP-250-sparse-continuity-and-triadic-beal.md) separates finitely many marked conductor tests from simultaneous recovery of the whole module, and gives a new actual weighted triadic family with a sharp bounded-depth anchor.

@@ -715,3 +715,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-247](../checkpoints/CP-247-cartesian-mark-and-multi-root-boundaries.md): exact Cartesian reindexed controls, a nonperfect parity mark, and deeper tracked multi-root costs.
 - [CP-248](../checkpoints/CP-248-star-parity-and-orientation-boundaries.md): 90 marked observations including standalone parity, with exact limitations for specified parity carries and the other split orientation.
 - [CP-249](../checkpoints/CP-249-native-root-marks-and-saturation.md): sharp marked diagonal recovery and actual coherent restrictions whose root lines do not determine their primitive planes.
+- [CP-250](../checkpoints/CP-250-sparse-continuity-and-triadic-beal.md): sharp continuity for actual sparse conductor images and an actual weighted triadic source family.
