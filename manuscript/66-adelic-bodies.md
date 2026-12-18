@@ -346,3 +346,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-220](../checkpoints/CP-220-native-opposite-single-edge-obstruction.md) derives the carried flag rather than assuming third-flag additivity, reduces the obstruction to one edge plus a witness, and proves an angular lower bound for the resulting bit-covariance loss.
 
 [CP-221](../checkpoints/CP-221-beal-algebraic-receiver-capture.md) realizes any finite list of attained value and conormal pivots at a fixed prime in one actual finite algebraic order. This extends arithmetic capture, not the monic graded structure or uniform height control.
+
+[CP-222](../checkpoints/CP-222-native-anchors-and-determinant-cup.md) identifies a finite tightness certificate in the existing balanced projections; a separate rank-sixteen example keeps the determinant cup and integral relation composition but still has prime escape.
