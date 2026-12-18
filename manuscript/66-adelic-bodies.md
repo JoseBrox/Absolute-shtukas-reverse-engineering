@@ -466,3 +466,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-280](../checkpoints/CP-280-coordinate-native-repairs-and-ports.md) makes the repaired native chart and compensated external graph reads commute with supported coordinate restrictions. The proof retains the inherited discarded coefficient line and distinguishes rank overhead from a torsion charge.
 
 [CP-281](../checkpoints/CP-281-overlapping-standalone-parity-triangle.md) realizes a triangle of overlapping standalone parities by reversing actual packets. It separately establishes a finite bound on the wider signed-direction carrier, not a general parity impossibility.
+
+[CP-282](../checkpoints/CP-282-alpoge-envelope-and-restriction.md) improves the elementary multiplier in the pinned powerful-parts argument conditional on the same external radical lower bound, and gives exact marked deletion maps separately from parity merging.
