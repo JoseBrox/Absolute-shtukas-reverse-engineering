@@ -426,3 +426,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-260](../checkpoints/CP-260-branch-control-and-normalization-tail.md) separates scalar normalization prices from the actual projected primitive kernel defect. On exactly inherited scalar branches the normalized cost persists by at least one half, sharply.
 
 [CP-261](../checkpoints/CP-261-two-orientations-on-literal-edges.md) realizes both split orientations on two actual adjacent edges and, separately, on a disjoint matching. The root-grade test determines a different arithmetic requirement on the very shears used by those covariance comparisons.
+
+[CP-262](../checkpoints/CP-262-both-orientations-literal-star.md) realizes the named 111-mark table with both split orientations on all three incident edges. The corresponding unshifted native packets test all four site slopes, but that does not construct general inherited price control.

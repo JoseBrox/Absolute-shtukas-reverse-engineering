@@ -727,3 +727,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-259](../checkpoints/CP-259-competing-gaussian-activations.md): exact common-rank leading response under competing activations and a surviving faster obstruction.
 - [CP-260](../checkpoints/CP-260-branch-control-and-normalization-tail.md): exact marked branch kernel obstruction and sharp inherited scalar normalization persistence.
 - [CP-261](../checkpoints/CP-261-two-orientations-on-literal-edges.md): both orientations on an adjacent pair, a separate disjoint chart, and an exact moved-site root-grade obstruction.
+- [CP-262](../checkpoints/CP-262-both-orientations-literal-star.md): all three incident edges with both split orientations and 111 named comparison marks; all four site slopes tested in the unshifted native lift.
