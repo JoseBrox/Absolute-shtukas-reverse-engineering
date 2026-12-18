@@ -410,3 +410,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-252](../checkpoints/CP-252-coherent-cartesian-parity-presentation.md) describes the actual Cartesian parity mark with two coherent generators and computes the torsion in its ordinary and derived self-tensor, even when the degree-zero comparison cannot detect it.
 
 [CP-253](../checkpoints/CP-253-glazer-marked-orbit-selector.md) rederives a quantitative finite Glazer orbit-row lemma and selects the actual rows by bounded computation in a marked common radical algebra. The analytic witness and induction-strength question remain separate.
+
+[CP-254](../checkpoints/CP-254-fixed-star-parity-gap.md) strengthens the compound parity boundary to arbitrary flags satisfying the named standalone tests on the fixed literal star. A finite integral certificate measures the remaining gap.

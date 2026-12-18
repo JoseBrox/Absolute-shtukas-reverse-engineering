@@ -719,3 +719,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-251](../checkpoints/CP-251-subleading-mean-diagnostic.md): exact exponential scale of a remaining conditional mean gap in the leading-tail-balanced mode.
 - [CP-252](../checkpoints/CP-252-coherent-cartesian-parity-presentation.md): exact coherent parity presentations, with hidden ordinary and derived self-tensor charges.
 - [CP-253](../checkpoints/CP-253-glazer-marked-orbit-selector.md): primitive-recursive selection of actual finite Glazer orbit rows from supplied marked algebraic input, with explicit scope.
+- [CP-254](../checkpoints/CP-254-fixed-star-parity-gap.md): exact positive lower bound for the parity carry discrepancy across all flags meeting the named tests on the fixed carrier.
