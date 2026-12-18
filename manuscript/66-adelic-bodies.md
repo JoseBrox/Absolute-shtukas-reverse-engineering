@@ -594,3 +594,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-344](../checkpoints/CP-344-beal-literal-carry-tower-minimal-freeness.md) computes exact carry-tower minimal ranks and the genuine dyadic virtual-arm nonflatness under explicit native conditions.
 
 [CP-345](../checkpoints/CP-345-local-walsh-alphabet-folds.md) classifies exact additive fold defects and genuine descent for the local six-edge Walsh module.
+
+[CP-346](../checkpoints/CP-346-local-walsh-fold-restriction-composition.md) classifies the local fold-restriction square and gives explicit minimal torsion and composition examples.
