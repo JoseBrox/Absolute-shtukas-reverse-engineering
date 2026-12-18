@@ -538,3 +538,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-316](../checkpoints/CP-316-beal-good-prime-pivot-optima.md) derives exact original good-prime pivots and sharp opposite local effects realized simultaneously on actual marked Beal fibers.
 
 [CP-317](../checkpoints/CP-317-three-ray-tag-primitive-graph-observers.md) computes exact primitive and sparse graph observer costs for the actual three-tag phase and compares full typed versus weighted projected retention.
+
+[CP-318](../checkpoints/CP-318-resonant-frozen-m-retiming.md) builds a resonant atlas at the genuinely frozen original numerical covariance and identifies the fixed-mass obstruction.
