@@ -326,3 +326,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-208](../checkpoints/CP-208-native-pair-frame-inheritance.md) isolates the role of the inherited crossed tensor identifications in prime-depth tightness, with an explicit wrapped counterexample when just the objects inherit.
 
 [CP-209](../checkpoints/CP-209-higher-cyclotomic-character-capacities.md) strengthens common evaluation capacity beyond odd binary characters and identifies the limit of combining minimal pure cyclotomic bases.
+
+[CP-211](../checkpoints/CP-211-countable-translated-gaussian-cut-balancing.md) passes from finite translated-cluster steering to one countable family compatible with all the previous tested cuts. It leaves a finite held-out discrepancy and does not identify distinct physical contrast tags.

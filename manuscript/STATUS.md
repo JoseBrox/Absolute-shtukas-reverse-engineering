@@ -676,3 +676,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-208](../checkpoints/CP-208-native-pair-frame-inheritance.md): affine rigidity for inherited crossed frames and a genuine wrapped six-edge obstruction without inherited tensor identifications.
 - [CP-209](../checkpoints/CP-209-higher-cyclotomic-character-capacities.md): exponent-four class capacities and sharp examples of surplus shared rows in pure cyclotomic observers.
 - [CP-210](../checkpoints/CP-210-beal-finite-flag-transport.md): precise finite-core flag compatibility, one integral finite-prime lift and strict local non-scalar partition costs.
+- [CP-211](../checkpoints/CP-211-countable-translated-gaussian-cut-balancing.md): one countable translated-tail inverse system with all prior named finite cuts retained, but a held-out mismatch.
