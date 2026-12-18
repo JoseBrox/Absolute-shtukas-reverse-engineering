@@ -165,3 +165,5 @@ On the integral tower, quotient each input separately by products of positive we
 [CP-156](../checkpoints/CP-156-rational-a-even-beal-fibre.md) applies the shared untilt elimination to the actual rational A-even two-adic $D$ fibre of the pinned Beal paper. It computes its unique optimal weight and normalized saving after the source fee. The examples realize the rational fibre orders, not putative powered triples.
 
 [CP-204](../checkpoints/CP-204-sharp-beal-shared-core-compression.md) bounds the loss of local Witt pivot sharing by a sharp pair-incidence sum for the actual Beal receivers. This supplies a finite common-core approximation of those readouts.
+
+[CP-210](../checkpoints/CP-210-beal-finite-flag-transport.md) recovers the stated local weighted flag domains on finite cores from exact congruence data and gives matching-order height cost for a common integral lift.
