@@ -60,6 +60,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **CP-125.** [On a fixed rational grid](research/intrinsic-comparison/finite-grid-witness.md), one finite calculation now certifies which primes can contribute loss. [CP-126](research/intrinsic-comparison/finite-grid-depth.md) also bounds how deep that loss can extend at each of those primes. These bounds are not uniform over grid refinements or arbitrary curved cuts.
 
+**CP-127 changes the research target.** [A sixteen-letter example](research/intrinsic-comparison/quarter-product-obstruction.md) shows that the current chart gives two incompatible answers for a quarter and a product. The common bit atlas still works on its stated domain, but extending it to all physical relabelings will require changing the local rules for unbalanced observations.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
