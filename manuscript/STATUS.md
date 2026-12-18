@@ -684,3 +684,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-216](../checkpoints/CP-216-actual-beal-native-finite-core.md): literal shared finite Beal suborder with relative root refinement, exact inherited duals, and six primitive graph marks.
 - [CP-217](../checkpoints/CP-217-noncommuting-bit-extraction.md): actual one-edge bit-extraction defect and exact limit of the separate-branch enlargement.
 - [CP-218](../checkpoints/CP-218-two-sided-visible-quantile-lanes.md): forty exact signed cuts with disjoint inverse lanes and a robust core boundary.
+- [CP-219](../checkpoints/CP-219-three-by-three-marked-smith-strata.md): intrinsic all-prime symmetric three-by-three strata with marked mixed information obstructions.
