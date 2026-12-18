@@ -777,3 +777,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-309](../checkpoints/CP-309-fixed-scalar-bipolar-receiver.md): Find the sharp fixed scalar receiver for both signed anchors.
 - [CP-310](../checkpoints/CP-310-sharp-gauged-overlaps-and-projection-eligibility.md): Prove sharp chart overlaps and exact projection eligibility.
 - [CP-311](../checkpoints/CP-311-active-private-native-lattice-and-branch-budget.md): Realize the active private repair on genuine native branches.
+- [CP-312](../checkpoints/CP-312-common-quarter-product-graph-observers.md): Build minimal genuine graph observers on the common products.
