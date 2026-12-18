@@ -1,0 +1,63 @@
+# Relative annihilator data and sharp finite precision for primitive Smith prices
+
+This is an exact arithmetic addendum to the simultaneous six-edge parity-sheet tests. It applies to each actual integral status matrix, including all six active edges and declared primitive controls. Separate constraint and bordered Smith lists do not suffice. The missing data can be retained as one filtered image lattice, or at a single bounded precision for a designated prime layer. Neither result assumes the full sixteen-letter comparison.
+
+## 1. One pushed-forward annihilator filtration suffices
+
+For free lattices let $A:D\to V$, $P:D\to W$, $C=(A,P)(D)$, $L=\operatorname{Sat}_{V\oplus W}(C)$, and let $\pi:L\to E=\pi(L)\subset V$ be coordinate projection with its **actual image** as codomain. Set
+$$
+  Z=\ker\pi,quad M=C\cap Z,quad G=L/C,quad K=Z/M,quad B=E/\pi C.
+$$
+Then $Z=\operatorname{Sat}_W(P\ker_{\mathbf Z}A)$ and $M=P\ker_{\mathbf Z}A$, using the identification with the second coordinate. In particular these definitions give the actual primitive charge, with exact sequence $0\to K\to G\to B\to0$. The rank of the primitive output is $\operatorname{rk}L-\operatorname{rk}E$. In general $E$ need not be the saturation of $A(D)$ in $V$.
+
+For a prime $p$ put $C_{p,h}=\{x\in L:p^h x\in C\}$, including $C_{p,0}=C$. Equivalently $C_{p,h}/C=G[p^h]$. Keep the single increasing relative filtration
+$$
+                         B_{p,h}=\pi(C_{p,h})/\pi C\ \subset B_p .
+$$
+It is the image of $G[p^h]\to B$, so
+$$
+  |K[p^h]|=|G[p^h]|/|B_{p,h}|,
+  \qquad \nu_{p,h}(K)=\nu_{p,h}(G)-\log_p[\pi C_{p,h}:\pi C_{p,h-1}].       \tag{1}
+$$
+Here $\nu_{p,h}$ counts elementary divisors divisible by $p^h$. This computes all layers and the total price; no extension class or choice of kernel basis has to be retained. As numerical data, the orders of the images $B_{p,h}$ are enough, and given the raw profile they are determined back by the primitive profile. These are **not** the orders of $B[p^h]$ in general. For $G=\mathbf Z/p^m\to B=\mathbf Z/p$ by quotient, the sole image increment is at $h=m$, even though the relative quotient itself has length one and is killed by $p$.
+
+One economical finite datum per supported prime: at $a=v_p(\exp G)$, work locally over $R=\mathbf Z_p$, retain the image of $C$ in $L/p^aL$ and the marked projection to $E/p^aE$. Then $G_p$ is the corresponding quotient, $B_p$ is its projection quotient, and all $B_{p,h}$ are images of the successive annihilators in this **single** finite module. If $a=0$ the prime contributes nothing. Alternatively, if (SCT) is diagonal Smith for an actual bordered matrix (using the same notation $C$ for the matrix of generators), divide each nonzero Smith diagonal $d_i$ by $\gcd(d_i,p^h)$ before applying $S^{-1}$ and projecting; the new column lattice is $\pi C_{p,h}$. The index ratio in (1) can then be read by two HNF/SNF covolumes in the same rational space. Both procedures keep the marked relative location rather than making independent unimodular choices for the two original raw groups.
+
+## 2. Optimal modulus offset for a designated layer
+
+Over $R=\mathbf Z_p$, let $e=v_p(\exp B)$, meaning $p^eE\subset\pi C$ with $e$ least. For a requested $h\ge1$ set $H=h+e$. Take the kernel of projection on the **image** of $C$ modulo $p^H L$ to $E/p^H E$; via $Z/p^H Z=\ker(L/p^H L\to E/p^H E)$, reduce this kernel image to $Z/p^hZ$. This is exactly the image of $M=C\cap Z$ modulo $p^hZ$. Indeed, lift an approximate kernel element to $c\in C$ with $\pi c\in p^H E\subset p^h\pi C$. Choose $c'\in p^h C$ with $\pi c'=\pi c$; then $c-c'\in M$ has the same reduction modulo $p^h L$. The reverse inclusion is immediate. The quotient $Z/(M+p^h Z)=K/p^hK$ and its previous truncation give the layer. The same witness at $H$ works for all $h'\le h$. If the exponent of the raw group $G_p$ is known, the single-modulus method in §1 can be cheaper; the present offset is a guarantee for this **truncated projection** method, not a necessity beyond either of the two regimes.
+
+This offset is sharp even if both **complete** raw Smith lists are supplied. For each prime $p$ and integers $e,h\ge1$, use $L=\mathbf Z^2\oplus\mathbf Z^2$, with projection to the two first coordinates of the respective blocks and second coordinates marked as outputs. In each block put the two indicated columns:
+$$
+\begin{array}{c|c|c|c}
+  &g_i& f_i\text{ for }C & f_i'\text{ for }C'\\ \hline
+ 1&(p^e,p-1)&(0,p^{h-1})&(-p^{h+e-1},p^{h-1})\\
+ 2&(p^{e-1},1)&(0,p^{h+1})&((p-1)p^{h+e-1},p^{h+1}).
+\end{array}
+$$
+The two matrices (with the same constant marked output/constraint projection on the target) are identical modulo $p^{h+e-1}$, not just isomorphic there. Their projection lattice is $p^e\mathbf Z\oplus p^{e-1}\mathbf Z$. Each $g_i$ is primitive in its block, so the two raw bordered nonunit exponents, padded with units, are $e+h-1,e+h$ in both matrices. For the unprimed columns each output kernel is generated by $f_i$; for the primed ones subtract $f_i'.x/g_i.x$ times $g_i$, yielding exactly $p^h$ in each output. Hence the respective primitive exponents are
+$$
+                                    (h-1,h+1),\qquad(h,h).
+$$
+Their $h$-th layers differ, also for $h=1$ when the exponent zero is a unit. This is an integral example with no extra primes. It can be appended as a direct coordinate-control summand to a fixed actual six-edge presentation, without changing its genuine six-edge channels. The auxiliary displayed controls are not claimed to be TU as constraint matrices.
+
+## 3. Exact relation between summed all-prime tails
+
+For a finite abelian group $X$ write
+$$
+ {\cal T}_{S,H}(X)
+   =\sum_{p\notin S}(\log p)\log_p|X_p|
+    +\sum_{p\in S}(\log p)\log_p|p^H X_p|
+$$
+for the weighted tail outside the rectangle of primes $S$ and depths $1,\ldots,H$. For any exact sequence $0\to K\to G\to B\to0$,
+$$
+ \begin{split}
+ {\cal T}_{S,H}(K)+{\cal T}_{S,H}(B)&\le {\cal T}_{S,H}(G),\\
+ {\cal T}_{S,H_1+H_2}(G)&\le {\cal T}_{S,H_1}(K)+{\cal T}_{S,H_2}(B).
+ \end{split}                                                     \tag{2}
+$$
+For $p\notin S$ orders multiply. At a retained $p$, $p^H G_p\to p^H B_p$ is onto and its kernel contains $p^H K_p$, proving the first bound. For the second, apply $p^{H_1}$ to $p^{H_2} G_p$; the image of $p^{H_2}G_p\cap K_p$ lies in $p^{H_1}K_p$, and the quotient by that image is a quotient of $p^{H_2}B_p$. Taking orders proves the estimate. The additive shift cannot be improved in general: $G=\mathbf Z/p^{a+b}$, $K=p^bG\$, $B=G/K$ at $H_1=a,H_2=b$.
+
+Thus for any family of these diagrams and any **common** positive stage normalization, raw bordered prime-depth tightness is equivalent to simultaneous tightness of primitive and intrinsic relative projection prices. Raw tightness plus convergence of the local marked data in (1) suffices for weighted \$\ell^1\$ convergence of the primitive arrays. There is no comparison after independently renormalizing the smaller primitive output by its own rank. The separate raw profiles still do not determine the intermediate image filtration or the primitive array. In particular, despite the tail criterion, the layer-wise differences in (1) are not the Smith layers of $B$.
+
+**Verification.** The [exact checker](../../computations/relative_primitive_filtration.py) compares the relative image method to independent integer-kernel extraction on the actual six-edge matrices, checks the sharpness example at multiple primes/heights with Smith and exact module reduction, and checks (2) on enumerable finite p-group extensions. The general claims are proved above, not inferred from the examples. Related project results are the six-edge simultaneous primitive control and total-gap proofs; the elementary filtration argument makes no priority claim.

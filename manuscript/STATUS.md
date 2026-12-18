@@ -656,3 +656,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-188](../checkpoints/CP-188-geometric-common-rows-and-base-field-obstruction.md): geometric rational-base filtered common Smith optimum and exact surplus-row criterion for odd Legendre base codes.
 - [CP-189](../checkpoints/CP-189-active-visible-crossed-covariance.md): genuine active and visible covariance repair with literal physical/parity projectors, but a finite tail grid detects unequal joint laws.
 - [CP-190](../checkpoints/CP-190-star-graph-reader-correction.md): graph-reader inconsistency; the positive combined stars of CP-170, CP-175 and CP-181 are not verified. The independent graph sector and rank inequalities remain.
+- [CP-191](../checkpoints/CP-191-relative-primitive-filtration.md): exact primitive layer recovery, sharp marked precision offset, and relative tail criterion at a common normalization.
