@@ -90,3 +90,5 @@ The pinned GRH proof establishes its Dirichlet prime-remainder estimate via CM a
 [CP-172](../checkpoints/CP-172-translated-a5-prime-band-readout.md) proves quantitative signed two-channel readout for a fixed degree-three Artin pair, with a calibration using an external finite-height certificate instead of global ERH.
 
 [CP-178](../checkpoints/CP-178-twisted-artin-order-certificates.md) characterizes fixed-field regularized Artin GRH by compact-band boundedness and coefficient signs. Pre-twisting the prime powers yields a separate finite order test conditioned on the stated local certificate.
+
+[CP-185](../checkpoints/CP-185-quadratic-artin-zero-certificate-and-prefix-boundary.md) gives a direct finite Artin certificate using the entire fixed-field period law and completion; a finite local prefix alone does not determine an exact zero certificate.
