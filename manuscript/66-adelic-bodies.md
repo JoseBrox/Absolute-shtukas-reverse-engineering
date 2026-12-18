@@ -310,3 +310,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-198](../checkpoints/CP-198-repaired-borrower-families.md) redoes the whole-family scalar exclusion after the graph-reader repair, and constructs a different-weight local fit that passes the necessary outgoing inequality without claiming an outgoing zero.
 
 [CP-200](../checkpoints/CP-200-multiquadratic-shared-smith-optimum.md) shows that a translation axis gives enough local basis flexibility to restore simultaneous minimum-cardinality Smith evaluations in the rational-constant multiquadratic comparison.
+
+[CP-201](../checkpoints/CP-201-factored-elliptic-transport-packets.md) separates factoring the actual phase packets from changing the observation lattice. A common arithmetic source can serve separate target packets, but any measurement transfer between them still requires proof.
