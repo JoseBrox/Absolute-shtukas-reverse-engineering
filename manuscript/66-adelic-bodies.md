@@ -278,3 +278,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-180](../checkpoints/CP-180-elliptic-evaluation-conditioning-and-height.md) gives a uniform finite-adelic inverse denominator on the common elliptic rows. Finite-prime integer replacements preserve the local lattices; a diagonal ordinary-integer realization over all primes is impossible.
 
 [CP-181](../checkpoints/CP-181-star-local-signs-with-rank-three-flags.md) changes the fixed singleton star and obtains all four local signs for each selected late split via private rank-three flags. The outgoing mixed zero demands a noncommuting correction and does not follow.
+
+[CP-182](../checkpoints/CP-182-six-edge-simultaneous-primitive-price.md) distinguishes identical raw bordered Smith data from actual primitive output on one six-edge core. The additional information is the declared constraint and its interaction with a literal residual-word control.
