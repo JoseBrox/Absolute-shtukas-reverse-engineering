@@ -444,3 +444,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-269](../checkpoints/CP-269-alpoge-powerful-parts-packet-grades.md) recovers the finite prime-depth overlap step in the released powerful-parts argument and isolates the global radical input that this arithmetic comparison does not yet supply.
 
 [CP-270](../checkpoints/CP-270-mixed-beal-matching-law.md) computes the relative physical matching law on the actual dyadic mixed Beal test. A simultaneous relabeling preserves it, while a relative one can change the number of pieces needed for true marked witnesses.
+
+[CP-271](../checkpoints/CP-271-actual-shear-branch-kernels.md) shows that the native zero-slope check on a selected branch cannot certify transport of the actual original shear flags. Single-flag and mixed kernels have exact finite defect measures.
