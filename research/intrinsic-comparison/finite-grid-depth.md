@@ -43,3 +43,16 @@ Finally, sizes with all $n_i$ prime to $p$ suffice for the supremum. In each fac
 ## 3. Finite support and limitations
 
 Put $L_{p,0}=0$, and $e_{p,h}=R-(L_{p,h}-L_{p,h-1})$. At finite native stages the analogous difference is exactly the normalized number of nonzero Smith entries divisible by $p^h$. Taking the fixed-depth packet limit shows these nonnegative numbers decrease in $h$. By quantization here and in the rational-witness theorem, $e_{p,h}\in D^{-1}\mathbf Z$. That theorem also gives $\sum_{j=1}^h e_{p,j}=hR-L_{p,h}\le T_p$. If $e_{p,h}>0$ then $h/D\le T_p$, proving the announced cutoff. For any finite family of generated primitive maps take the finitely many integral stacks required in CP121-U §4; the subquotient bounds there give the same finiteness for their layers. No equality to a particular witness's local Smith form is needed. The bound is presentation-dependent and does not provide a uniform cutoff for all refinements or all integral maps.
+
+## An explicit modulus bound from the scalar array
+
+This bound does not require having a rank witness in hand. For a raw test append full emergency identity columns, obtaining $B=[A\mid I]$ on $r$ rows. Take a greedy path reading all of the tested down-sets first and put reward $h$ there and zero on the later entries. The path's polar deficit is $hR-L_{p,h}$, by the emergency presentation in CP121-U. The [common-prime transport estimate](product-prices.md) therefore bounds the sum of $\log p\,\sup_h(hR-L_{p,h})$. With $k$ packet factors one may use the coarse row-entropy coefficient $c=\max(1,k-1)$: the one- and two-packet bounds are smaller, and the general estimate in §8 is at most that coefficient. If $M_l=\max_j|B_{lj}|\ge1$ and $s_l$ is the number of nonzero entries in row $l$, then row supports and the entropy bound give
+$$
+ \sum_p\log p\,\sup_h(hR-L_{p,h})
+ \le \sum_{l=1}^r\log(M_l s_l^c).
+$$
+If the normalized layer at $p^h$ is nonzero, its value and all previous layers are at least $1/D$ by quantization and monotonicity. Hence
+$$
+                p^h\le\left(\prod_{l=1}^r M_l s_l^c\right)^D .
+$$
+This bounds the required prime powers using only the fixed grid denominator and the elementary scalar array. Primitive-map support follows by applying it to their controlling stacks. It is not a size or height bound for the joint integral witness; refinements can increase $D$.

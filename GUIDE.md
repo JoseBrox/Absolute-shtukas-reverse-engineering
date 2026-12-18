@@ -64,6 +64,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **CP-128.** On a fixed rational grid, [one finite integral model](research/intrinsic-comparison/finite-grid-joint-witness.md) now reads every prime and depth for the chosen finite test list. What remains is to control the sizes and real metrics of such models, and to choose local data that pass the alphabet tests.
 
+**CP-129.** [A new local chart](research/intrinsic-comparison/quarter-anchor-repair.md) passes the quarter-product test by using interacting integral flags in place of scalar residuals. It still fails another test, so it is a candidate for further revision. Separately, [one fixed-grid witness](research/intrinsic-comparison/finite-grid-all-rewards.md) now reads every local weighted determinant valuation for the chosen rows.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
