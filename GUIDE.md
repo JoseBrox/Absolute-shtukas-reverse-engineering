@@ -74,6 +74,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **One balanced model for the three frames.** [CP-139](checkpoints/CP-139-cyclotomic-balanced-bits.md) puts the three ways of pairing four bits on one finite lattice. It keeps the shared score of a bit or group of bits and lets the four sites be permuted on that lattice. It also gives a genuine interaction of two overlapping edge flags. These are exact balanced tests at every prime, not a solution for the unbalanced marks or arbitrary permutations of the sixteen letters.
 
+**A compatible change of resolution.** [CP-140](checkpoints/CP-140-nested-and-saturated-grids.md) proves that a finer grid can preserve every earlier step and its integral arithmetic, while adding new exact block projections. It does not say that the most convenient formulas at different sizes automatically agree.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.

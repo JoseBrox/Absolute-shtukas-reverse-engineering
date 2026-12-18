@@ -1,0 +1,9 @@
+# CP-140: nested projection grids and smaller integral cores
+
+18 December 2026 · Main/D · D-019 · F0.7a/F0.7b · Base 12586031f067b6840d168a578e06919dc045c98a
+
+1. **Compatible refinements.** [Nested cyclic grids](../research/intrinsic-comparison/nested-cyclotomic-refinement.md) preserve the original steps and all their normalized arithmetic after a finite number-ring extension and, if necessary, amplification. They add the exact new whole-block projections simultaneously. A finite list of new raw tests can also attain its generic minor contents at the specified refinement size. The theorem does not lift a prescribed strict color action, compare against all universal new raw words, or solve the physical frame price.
+2. **Quadratic rank.** A [saturated prime-conductor evaluation flag](../research/intrinsic-comparison/cyclotomic-saturated-core.md) has rank less than twice the square of the number of blocks, and retains integral cyclic opposition and color symmetry. This order of growth is optimal in the consecutive cyclotomic evaluation family, not among arbitrary models. The unaltered evaluation-image convention requires [a larger sharp order](../research/intrinsic-comparison/cyclotomic-normalizer-size.md), and must not be identified with saturation at the ramified prime.
+3. **Exact controls.** Independently expanded 498 square projection minors on the saturated axes in six prime-conductor cases. The independent Newton-action checker verifies exact flag maps and group identities over the characteristic-zero function field. The proofs, rather than these controls, extend to all sizes and rational prime powers.
+
+The positive refinement theorem does not contradict the CP-139 monodromy obstruction: it extends a chosen earlier grid instead of attempting to coarsen a separately chosen finer cyclotomic core.
