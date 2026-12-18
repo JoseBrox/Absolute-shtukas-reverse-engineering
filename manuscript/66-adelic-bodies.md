@@ -580,3 +580,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-337](../checkpoints/CP-337-modulated-frozen-m-parity-boundary.md) proves the broader variable-gap parity boundary and its rare-cohort refinement using exact checked endpoint estimates.
 
 [CP-338](../checkpoints/CP-338-conditional-all-port-catalogue.md) classifies independent nonlinear conditional output patterns using exact table and genuine rank inequalities with independent signed reads.
+
+[CP-339](../checkpoints/CP-339-beal-common-literal-root-and-carry.md) gives a joint integral literal-root chart with exact rank, carry and nested receiver-deletion limits.
