@@ -82,3 +82,5 @@ The pinned GRH proof establishes its Dirichlet prime-remainder estimate via CM a
 [CP-155](../checkpoints/CP-155-quadratic-prime-moment-cubes.md) supplies a centered power estimate on actual finite families of quadratic fields for the exact source prime moment. It does not justify applying the preceding fixed-field analytic continuation to one quadratic field over all scales.
 
 [CP-158](../checkpoints/CP-158-small-height-linked-quadratic-windows.md) lowers the finite-family discriminant budget and allows literal prescribed or reference local prefixes. It preserves the linked finite window, not a single field as that window tends to infinity.
+
+[CP-161](../checkpoints/CP-161-linked-windows-and-global-obstruction.md) distinguishes actual finite linked Frobenius moments from a genuine global factor. A compatible local limit has strong prime-linear estimates but a half-integral order at the first square-prime boundary. Genuine fixed quadratic characters instead have an unconditional square-root lower obstruction for this band.
