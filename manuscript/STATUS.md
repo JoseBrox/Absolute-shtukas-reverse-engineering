@@ -733,3 +733,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-265](../checkpoints/CP-265-beal-upper-lifts-and-graph-pivots.md): exact compatible upper witnesses and sharp connectedness cost for an actual mixed three-mark pivot.
 - [CP-266](../checkpoints/CP-266-both-orientations-and-standalone-parity.md): the both-orientation adjacent and star charts admit the three standalone outer parities after relocation, with a precise adjacent compound failure.
 - [CP-267](../checkpoints/CP-267-one-literal-chart-for-all-six-edges.md): one primitive 207-mark rank chart on all six edges with both split orientations and listed coordinate carries.
+- [CP-268](../checkpoints/CP-268-named-parity-branch-budget.md): actual CP-222 parity branch-kernel budgets, sharp equal-grade persistence, and strict unequal-grade escape.

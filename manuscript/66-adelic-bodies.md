@@ -438,3 +438,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-266](../checkpoints/CP-266-both-orientations-and-standalone-parity.md) relocates actual primitive packets to add all three standalone outer parity marks to the both-orientation adjacent and star charts. It does not imply parity-carry closure.
 
 [CP-267](../checkpoints/CP-267-one-literal-chart-for-all-six-edges.md) realizes the named two-flag rank and covariance comparisons on all six physical edges in a single primitive integral chart. It keeps both split orientations and listed independent carries; the wider marked alphabet and prime-depth transport problems remain.
+
+[CP-268](../checkpoints/CP-268-named-parity-branch-budget.md) computes the true branch loss of a named integral parity mark and separates its equal-grade persistence from strict unequal-grade examples at moving primes.
