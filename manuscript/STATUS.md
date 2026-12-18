@@ -614,3 +614,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-146](../checkpoints/CP-146-beal-slots-and-taylor-buffer.md): exact coupled untilt gluing and two order-one Beal pivots, and a finite Taylor-kernel buffer. No general Schanuel or Beal transfer.
 - [CP-147](../checkpoints/CP-147-glazer-kummer-estimates.md): restricted moving Kummer frames and exact prime-radical trace geometry with maximality at odd primes. No general Proposition U measurements.
 - [CP-148](../checkpoints/CP-148-refining-cube-symmetry.md): rational supported refinements, exact cube action and sharp finite projection tradeoff. No arbitrary physical alphabet descent.
+- [CP-149](../checkpoints/CP-149-parity-torsion-realization.md): arbitrary prescribed integral torsion with a full four-edge formula; separate exhaustive three-row TU classification. No divergence theorem for normalized prices.
