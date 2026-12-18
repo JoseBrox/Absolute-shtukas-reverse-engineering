@@ -358,3 +358,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-226](../checkpoints/CP-226-native-operation-support-checklist.md) gives a finite rational feasibility test based on actual marked operations, including maps with positive old exponent. Exact graded Witt ring laws impose stronger conditions than the normalized primitive label maps.
 
 [CP-227](../checkpoints/CP-227-beal-cross-prime-algebraic-patching.md) patches actual local Beal cores into one finite free characteristic-zero order. Exact marked pivots require the propagated kernel equations; matching every congruence alone does not ensure a common algebraic zero.
+
+[CP-228](../checkpoints/CP-228-exterior-deconvolution-tail-obstruction.md) cancels the independent Gaussian exterior and finds incompatible conditional tail exponents. The scoped obstruction survives closing the visible gaps and a uniform family of weak limits.

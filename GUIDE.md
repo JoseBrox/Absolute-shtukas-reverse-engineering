@@ -1,12 +1,20 @@
 # A short guide
 
-**Updated 18 December 2026, through CP-176.** [Main manuscript](manuscript/README.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Current proof status](manuscript/STATUS.md) · [How to contribute](WORKFLOW.md).
+**Updated 18 December 2026 (selected results through CP-228).** [Main manuscript](manuscript/README.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Current proof status](manuscript/STATUS.md) · [How to contribute](WORKFLOW.md).
 
 ## What we are trying to build
 
 A shtuka over a finite field joins a geometric object to its Frobenius transform. We seek an arithmetic analogue over the integers, with compatible local structures at every prime and a real size at infinity. Our goal is a common foundation for the arithmetic comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai, powerful enough to produce further results.
 
 We began from the announced Lean targets. After the proof releases we started comparing actual mechanisms, not just guessing a theory from the statements. [CP-096](checkpoints/CP-096-released-lean-proof-foundations-audit.md) records the source audit. We do not claim to have reconstructed the authors' general absolute shtuka or independently verified the complete external proof chains.
+
+## The current frontier
+
+The sixteen letters are the four bits taken together. Pairing those bits in three different ways describes three tensor frames on the same labels. The easy tests see one frame at a time. The hard tests compare different frames while still preserving the actual integral maps, not just the ranks that those maps happen to give.
+
+- **One model for many local tests.** [CP-128](checkpoints/CP-128-joint-integral-grid-witness.md) replaces a collection of separate prime-by-prime witnesses with one finite integral model, for a fixed rational grid and declared tests. [CP-227](checkpoints/CP-227-beal-cross-prime-algebraic-patching.md) does something different: it builds one order carrying actual finite pieces of OpenAI's Beal construction at chosen primes. Exact equations must agree across the pieces before the order can preserve the marked values. Neither theorem proves Beal or controls an unbounded family of tests.
+- **Which maps are being preserved?** [CP-222](checkpoints/CP-222-native-anchors-and-determinant-cup.md) shows that three pairs of actual projections suffice in a restricted model. A different example keeps a perfect pairing but still loses control as the bad primes move. The lesson is to inspect the specific maps and their targets, not just to say that the model has duality.
+- **Matching many observations is not matching a law.** [CP-225](checkpoints/CP-225-central-and-held-out-gaussian-calibration.md) matches prescribed central and tail cuts together. [CP-228](checkpoints/CP-228-exterior-deconvolution-tail-obstruction.md) shows why adding more cuts of that same kind cannot match the whole distribution under the stated assumptions. This tells us which part of the construction has to change.
 
 ## 1. From integers to cyclotomic geometry
 

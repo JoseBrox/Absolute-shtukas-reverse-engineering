@@ -693,3 +693,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-225](../checkpoints/CP-225-central-and-held-out-gaussian-calibration.md): central shutters and a compatible bridge give exact prescribed Gaussian cuts, including the former held-out cut, but not a whole region.
 - [CP-226](../checkpoints/CP-226-native-operation-support-checklist.md): finite affine test for actual tensor supports, plus precise limits on coefficient Frobenius and same-grade Witt operations.
 - [CP-227](../checkpoints/CP-227-beal-cross-prime-algebraic-patching.md): one characteristic-zero order over a finite prime set, with exact kernel compatibility and a sharp connectedness obstruction.
+- [CP-228](../checkpoints/CP-228-exterior-deconvolution-tail-obstruction.md): conditional tail exponents obstruct full joint-law matching in the specified Gaussian family, without any untouched interval.
