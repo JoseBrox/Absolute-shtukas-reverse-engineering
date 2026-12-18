@@ -80,3 +80,5 @@ The pinned GRH proof establishes its Dirichlet prime-remainder estimate via CM a
 [CP-151](../checkpoints/CP-151-alpoge-finite-prime-band.md) builds a distinct compact positive kernel by exact cancellation of the pinned Alpöge kernel at both ends. Its checked Mellin multiplier permits an analogous fixed-field lower-bound criterion without poles from filter zeros in the relevant strip. The prime power saving is a hypothesis, not a result of the filter construction.
 
 [CP-155](../checkpoints/CP-155-quadratic-prime-moment-cubes.md) supplies a centered power estimate on actual finite families of quadratic fields for the exact source prime moment. It does not justify applying the preceding fixed-field analytic continuation to one quadratic field over all scales.
+
+[CP-158](../checkpoints/CP-158-small-height-linked-quadratic-windows.md) lowers the finite-family discriminant budget and allows literal prescribed or reference local prefixes. It preserves the linked finite window, not a single field as that window tends to infinity.

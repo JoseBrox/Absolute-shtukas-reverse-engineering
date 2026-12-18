@@ -623,3 +623,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-155](../checkpoints/CP-155-quadratic-prime-moment-cubes.md): exact quadratic cube signatures and a centered original-kernel estimate through a fixed polynomial scale range. Not a fixed-field theorem or GRH.
 - [CP-156](../checkpoints/CP-156-rational-a-even-beal-fibre.md): exact rational D A-even two-adic profile and improved optimal normalized local savings at order four and above. No powered-triple or global theorem.
 - [CP-157](../checkpoints/CP-157-shared-graph-defect-sector.md): exact shared two-split sector with a sharp feasible disk and an obstruction to a later completion that avoids earlier private factors. No full six-edge calibration.
+- [CP-158](../checkpoints/CP-158-small-height-linked-quadratic-windows.md): polynomial-height prime-window estimates with controlled local prefixes. The near-entropy arbitrary-sign comparison is conditional; no fixed-field passage.
