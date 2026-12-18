@@ -792,3 +792,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-324](../checkpoints/CP-324-sharp-invariant-word-family.md): Prove the sharp nonlinear bound in the invariant word-score family.
 - [CP-325](../checkpoints/CP-325-near-frozen-m-parity-repair.md): Exclude nearby frozen-covariance parity repairs under the actual calibration.
 - [CP-326](../checkpoints/CP-326-native-two-q-ports.md): Separate joint folded observations from their two native marginals.
+- [CP-327](../checkpoints/CP-327-five-nonlinear-port-interactions.md): Prove robust nonlinear coexistence and incompatibility.

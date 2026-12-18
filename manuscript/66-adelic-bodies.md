@@ -556,3 +556,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-325](../checkpoints/CP-325-near-frozen-m-parity-repair.md) excludes exact near-original-mass parity repair when the true site Gram and old allocation remain prescribed.
 
 [CP-326](../checkpoints/CP-326-native-two-q-ports.md) computes exact two-port native marginals, branch-order defects and a universal joint-image obstruction.
+
+[CP-327](../checkpoints/CP-327-five-nonlinear-port-interactions.md) gives an independent actual nonlinear catalogue check and a stronger old-comparison obstruction to mixing specified extensions.
