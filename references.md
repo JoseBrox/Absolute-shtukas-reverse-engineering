@@ -710,3 +710,8 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 
 - Igor Klep, Victor Vinnikov and Jurij Volčič, [*Multipartite rational functions*](https://arxiv.org/abs/1509.03316), Proposition 2.6. The fixed-size division ring property is used in the [exact grid witness theorem](research/intrinsic-comparison/finite-grid-witness.md).
 - Ulam.ai, [*Shtukas over Spec Z: Definition, Calculus and Use*](https://www.ulam.ai/archive/shtukas-over-spec-z.pdf), §16, Proposition 16.2 and Definition 16.4 (60-page version), compared in [balanced reductions](research/intrinsic-comparison/balanced-local-reductions.md). This is separate from the 36-page version used in CP121-C.
+
+## CP-128 · Simultaneous integral witnesses
+
+- Robert Rumely, [*Arithmetic over the Ring of All Algebraic Integers*](https://math.uchicago.edu/~shmuel/lg-readings/Rumley.pdf), J. Reine Angew. Math. 368 (1986), 127–133, for the primitive polynomial unit-value theorem.
+- Laurent Moret-Bailly, [*Groupes de Picard et problèmes de Skolem. I*](https://www.numdam.org/item/10.24033/asens.1581.pdf), Ann. Sci. École Norm. Sup. (4) 22 (1989), 161–179, Théorème 1.7 and §1.9, for the integral-point version over rings of integers. [CP-128](research/intrinsic-comparison/finite-grid-joint-witness.md) uses these for independent-conjugate specialization.

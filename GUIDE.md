@@ -62,6 +62,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **CP-127 changes the research target.** [A sixteen-letter example](research/intrinsic-comparison/quarter-product-obstruction.md) shows that the current chart gives two incompatible answers for a quarter and a product. The common bit atlas still works on its stated domain, but extending it to all physical relabelings will require changing the local rules for unbalanced observations.
 
+**CP-128.** On a fixed rational grid, [one finite integral model](research/intrinsic-comparison/finite-grid-joint-witness.md) now reads every prime and depth for the chosen finite test list. What remains is to control the sizes and real metrics of such models, and to choose local data that pass the alphabet tests.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
