@@ -512,3 +512,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-303](../checkpoints/CP-303-stationary-signed-native-spectrum.md) computes the sharp one-anchor stationary hull, alternate actual spectra, an exact Beal phantom-kernel contrast and native observer-side price.
 
 [CP-304](../checkpoints/CP-304-openai-contact-and-beal-spectral-readouts.md) makes one original Schanuel contact test effective and realizes an actual Beal mean as a marked integral spectral read with a sharper elementary envelope.
+
+[CP-305](../checkpoints/CP-305-resonant-path-overlap.md) constructs an actual local resonance and proves a quantitative global obstruction for the specified half-rich parity path.

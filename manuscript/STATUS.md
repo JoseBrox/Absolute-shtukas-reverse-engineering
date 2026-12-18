@@ -770,3 +770,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-302](../checkpoints/CP-302-signed-gauged-typed-external-reads.md): Complete typed graph reads for actual signed and gauged folds.
 - [CP-303](../checkpoints/CP-303-stationary-signed-native-spectrum.md): Distinguish stationary torsion from native transport.
 - [CP-304](../checkpoints/CP-304-openai-contact-and-beal-spectral-readouts.md): Make the Schanuel contact test effective and recover a Beal spectral term.
+- [CP-305](../checkpoints/CP-305-resonant-path-overlap.md): Test the exact resonant escape from the parity-path obstruction.
