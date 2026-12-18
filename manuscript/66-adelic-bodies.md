@@ -430,3 +430,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-262](../checkpoints/CP-262-both-orientations-literal-star.md) realizes the named 111-mark table with both split orientations on all three incident edges. The corresponding unshifted native packets test all four site slopes, but that does not construct general inherited price control.
 
 [CP-263](../checkpoints/CP-263-many-prime-beal-pivot-factors.md) gives actual common source families at any prescribed finite extra prime set and determines exact component and ramification requirements when the actual dyadic three-slot sequence replaces a pair.
+
+[CP-264](../checkpoints/CP-264-glazer-packet-compound-fragment.md) proves a restricted arithmetic packet comparison with exact joint and graded loss. The actual dyadic Beal link supplies a precise comparison after retaining its weighted kernel marks; its raw receiver projections do not.

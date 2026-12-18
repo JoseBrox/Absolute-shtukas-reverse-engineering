@@ -729,3 +729,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-261](../checkpoints/CP-261-two-orientations-on-literal-edges.md): both orientations on an adjacent pair, a separate disjoint chart, and an exact moved-site root-grade obstruction.
 - [CP-262](../checkpoints/CP-262-both-orientations-literal-star.md): all three incident edges with both split orientations and 111 named comparison marks; all four site slopes tested in the unshifted native lift.
 - [CP-263](../checkpoints/CP-263-many-prime-beal-pivot-factors.md): actual multi-prime source families with common true pivots, and sharp factor/ramification bounds on the actual dyadic three-slot profile.
+- [CP-264](../checkpoints/CP-264-glazer-packet-compound-fragment.md): exact arithmetic split-packet and compound-grade controls, and the precise link to the marked dyadic Beal receiver.
