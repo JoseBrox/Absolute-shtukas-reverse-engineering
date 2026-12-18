@@ -486,3 +486,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-290](../checkpoints/CP-290-signed-fold-atlas.md) constructs exact signed and gauged four-chart alphabet transitions with sharp retained own phases and literal nonpure overlaps, while ruling out gluing all identical partition names.
 
 [CP-291](../checkpoints/CP-291-folded-read-atlas-beal.md) computes a minimal external read atlas under the oriented pure folded group and compares actual marked Beal graphs before and after deliberately changing the last external observation.
+
+[CP-292](../checkpoints/CP-292-folded-triangular-detector.md) compares the folded section and projected triangular detectors, gives a precise passive-observation failure, and bounds the true absolute and composite carry prices sharply.
