@@ -548,3 +548,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-321](../checkpoints/CP-321-frozen-m-retiming-and-payload.md) classifies genuine retiming at frozen original numerical comparisons and computes the exact available ordinary payload budget.
 
 [CP-322](../checkpoints/CP-322-paired-bipolar-rank-five-detector.md) constructs and verifies a single paired bipolar phase, preserving marginal projected profiles and old joint kernels on declared primitive subobjects.
+
+[CP-323](../checkpoints/CP-323-nonlinear-common-port-extension.md) finds actual mixed nonlinear extensions to 244 marks, with twelve common projection-stable flags, and independently tests the ninth mark and a restriction boundary.

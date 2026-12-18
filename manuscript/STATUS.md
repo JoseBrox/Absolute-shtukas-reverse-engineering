@@ -788,3 +788,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-320](../checkpoints/CP-320-beal-shared-opposition-chart.md): Build one integral Beal opposition chart with genuine linked Witt jets.
 - [CP-321](../checkpoints/CP-321-frozen-m-retiming-and-payload.md): Classify frozen-covariance retiming and its exact ordinary payload budget.
 - [CP-322](../checkpoints/CP-322-paired-bipolar-rank-five-detector.md): Preserve both polarities with one integral rank-five phase.
+- [CP-323](../checkpoints/CP-323-nonlinear-common-port-extension.md): Find genuinely nonlinear flags common to every folded chart and projection.
