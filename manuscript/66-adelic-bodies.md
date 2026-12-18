@@ -492,3 +492,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-293](../checkpoints/CP-293-path-parity-payload-threshold.md) quantifies an ordinary-row payload threshold for the path parity obstruction, allowing arbitrary amplitudes on a small exceptional support without claiming sharpness.
 
 [CP-294](../checkpoints/CP-294-glazer-positive-logarithmic-witnesses.md) records an exact positive logarithmic witness and winding-lattice comparison with Glazer, including explicit sharp conditioning and a genuine barrier to generalizing the semialgebraic reduction.
+
+[CP-295](../checkpoints/CP-295-graph-generated-triangular-observer.md) identifies optimal graph-generated observations for the actual triangular detector and separates dyadic all-six completion, triadic compressed completion and the signed escape.
