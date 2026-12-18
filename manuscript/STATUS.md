@@ -680,3 +680,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-212](../checkpoints/CP-212-native-antipodal-two-edge-obstruction.md): antipodal native two-bias obstruction under exact carried-bit hypotheses, stable under controlled Gaussian limits.
 - [CP-213](../checkpoints/CP-213-bounded-strip-obstruction.md): explicit bounded-grid obstruction for the guarded one-sided sum-blind Gaussian gauge class.
 - [CP-214](../checkpoints/CP-214-quadratic-order-ideal-heat.md): exact quadratic-order determinant heat and densities, and fixed-field grouped-heat information loss.
+- [CP-215](../checkpoints/CP-215-nonsymmetric-native-escape-and-self-tensor.md): exact nonsymmetric pair inheritance can still escape; literal self-tensor inheritance gives sharp persistence.
