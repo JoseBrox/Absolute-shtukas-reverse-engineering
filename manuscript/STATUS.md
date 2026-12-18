@@ -668,3 +668,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-200](../checkpoints/CP-200-multiquadratic-shared-smith-optimum.md): exact shared fixed-degree Smith minimum over multiquadratic bases with rational-constant phases and at least one translation axis.
 - [CP-201](../checkpoints/CP-201-factored-elliptic-transport-packets.md): exact separate-prime named target packets and sharp joint-target boundary; conditional measurement comparison only.
 - [CP-202](../checkpoints/CP-202-true-gaussian-twenty-joint-crossed-cuts.md): simultaneous exact twenty-cut Gaussian repair with covariance and extreme residual match; explicit held-out mismatch.
+- [CP-203](../checkpoints/CP-203-native-dual-refinement-rigidity.md): perfect inherited evaluation exactly detects strict native pullback, with defect ranks controlling primitive prices.
