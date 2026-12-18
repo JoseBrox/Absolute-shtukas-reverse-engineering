@@ -756,3 +756,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-288](../checkpoints/CP-288-disjoint-parity-fold-branch-budget.md): Compute the genuine parity-product branch budget.
 - [CP-289](../checkpoints/CP-289-parity-product-abc-reduction.md): Compute folded radical prices and tighten the many-term abc reduction.
 - [CP-290](../checkpoints/CP-290-signed-fold-atlas.md): Glue four integral charts along genuine shared flags.
+- [CP-291](../checkpoints/CP-291-folded-read-atlas-beal.md): Close external graph reads under the original folded group.

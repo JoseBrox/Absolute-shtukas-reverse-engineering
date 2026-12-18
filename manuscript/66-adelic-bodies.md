@@ -484,3 +484,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-289](../checkpoints/CP-289-parity-product-abc-reduction.md) separates an exact multiplicative parity read from native shear equivariance, and recovers and tightens the elementary many-term abc frame reduction under its original hard input.
 
 [CP-290](../checkpoints/CP-290-signed-fold-atlas.md) constructs exact signed and gauged four-chart alphabet transitions with sharp retained own phases and literal nonpure overlaps, while ruling out gluing all identical partition names.
+
+[CP-291](../checkpoints/CP-291-folded-read-atlas-beal.md) computes a minimal external read atlas under the oriented pure folded group and compares actual marked Beal graphs before and after deliberately changing the last external observation.
