@@ -3,17 +3,18 @@
   base commit d430b32). Proposed 18 Dec 2026 by a language model (Claude, Anthropic) for SocrateAI Lab.
   Compiled 18 Dec 2026 with Lean v4.34.0-rc2 and Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0 (rc 0; see README.md).
 
-  What this file checks in the kernel: three of the exact rational inequalities of WC4 (the elementary bounds on
-  pi, gamma, log(2 pi) and log 3 verified by computations/check_chi4_window.py are NOT covered here)
+  First part (first version of the file): three of the exact rational inequalities of WC4
     (1) s(5) > 1                                    (support of w_1 inside [-5, 5])
     (2) (1 / (20 * 157/50)) * sum_{j<100} (1 - s(j/20))_+ < 23/20   (mass bound, left Riemann sum)
     (3) 1 - (4/5) * (23/20) = 2/25                  (final constant)
-  What it does NOT check (the analytic inputs; they are collapsed into the single hypothesis `hA` of
-  `chi4_window_positive`, whose variable `A1` is otherwise unconstrained, and `s_five` is not used there):
-    S(y) >= s(y) (digamma series), S increasing on y >= 0, pi > 157/50, the Fourier/Cauchy-Schwarz step.
-  Added after the second verification (see the section below): s is even and nondecreasing, so 1 < s(y) for
-  |y| >= 5; the grid terms vanish from j = 89; pi > 157/50 from Mathlib; `chi4_window_constant` with the real pi
-  and any L <= 4/5; the rational combination of the conductor-43 certificate and three of its inputs.
+  Second part (added after the second verification): on rational y, s is even and nondecreasing on y >= 0, so
+  1 < s(y) for |y| >= 5; the grid terms vanish from j = 89; pi > 157/50 from Mathlib; `chi4_window_constant` with
+  the real pi and any L <= 4/5; the rational combination of the conductor-43 certificate and three of its inputs.
+  What is NOT checked: S(y) >= s(y) (digamma series); that the mass (1/2pi) int (1-S)_+ is at most the left Riemann
+  sum of (1-s)_+ over 20 pi (these two are the hypotheses on `A1` in `chi4_window_constant`); the
+  Fourier/Cauchy-Schwarz step; the bounds on gamma, log(2 pi) and log 3 of computations/check_chi4_window.py.
+  The final theorems use only `mass_bound`, `riemann_nonneg` and `pi_gt`: the lemmas on s (support, monotonicity,
+  grid cutoff) are proved alongside and are not premises of the final statement.
   The file contains no unfinished proof, no native evaluation and no added axiom.
 -/
 import Mathlib
@@ -49,11 +50,12 @@ theorem chi4_window_positive (A1 : ℝ) (hA : A1 ≤ ((riemann : ℚ) : ℝ) / (
     exact h
   linarith
 
-/-! ### Additions after the second verification: the pieces are now tied together
+/-! ### Additions after the second verification
 
-`s` is even and nondecreasing on `y ≥ 0`, hence `1 < s y` for every `|y| ≥ 5` (the support claim follows from
-`s_five`); the grid terms vanish from `j = 89` on; `π > 157/50` is taken from Mathlib; and the final statement
-uses the real `π`, any length `L ≤ 4/5`, and a mass bounded by the Riemann sum. -/
+On rational `y`: `s` is even and nondecreasing on `y ≥ 0`, hence `1 < s y` for every `|y| ≥ 5` (from `s_five`);
+the grid terms vanish from `j = 89` on. `π > 157/50` is taken from Mathlib, and the final statement uses the real
+`π`, any length `L ≤ 4/5`, and a mass bounded by the Riemann sum. The lemmas on `s` are not premises of the final
+statement: they are the rational facts the analytic argument relies on, proved next to it. -/
 
 theorem s_neg (y : ℚ) : s (-y) = s y := by
   unfold s; simp only [neg_div, neg_sq]
@@ -145,6 +147,8 @@ end SocrateAI.Chi4Window
 #print axioms SocrateAI.Chi4Window.final_constant
 #print axioms SocrateAI.Chi4Window.chi4_window_positive
 #print axioms SocrateAI.Chi4Window.s_neg
+#print axioms SocrateAI.Chi4Window.term_mono
+#print axioms SocrateAI.Chi4Window.riemann_nonneg
 #print axioms SocrateAI.Chi4Window.s_mono
 #print axioms SocrateAI.Chi4Window.one_lt_s_of_five_le_abs
 #print axioms SocrateAI.Chi4Window.s_grid_89

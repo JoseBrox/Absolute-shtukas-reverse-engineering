@@ -22,14 +22,13 @@ claims = [
 ok = True
 for n, c in claims:
     print(("ok   " if c else "FAIL ") + n); ok &= bool(c)
-base = Q(94,25) - Q(573,500) - Q(29,50) + Q(157,100) - 3*Q(347,500)
-prime = Q(3,2)*Q(347,500) + Q(1099,1000)/Q(433,250)
-gam = Q(2,3)*(Q(81,250) + Q(21,200))
-if wrong: prime = Q(3,2)*Q(347,500) + Q(1099,1000)/Q(433,250) + Q(1,2)*Q(1609,1000)   # control: pretend 5 is in the window
-low = base + gam - prime
-R = lambda a, b: fmpq(a, b)                 # the same combination in exact rational arithmetic
-low_q = (R(94,25) - R(573,500) - R(29,50) + R(157,100) - 3*R(347,500)) + R(2,3)*(R(81,250) + R(21,200)) \
-        - (R(3,2)*R(347,500) + R(1099,1000)/R(433,250))
+R = fmpq                                    # exact rational arithmetic; `low` below is the ball of this same number
+base = R(94,25) - R(573,500) - R(29,50) + R(157,100) - 3*R(347,500)
+prime = R(3,2)*R(347,500) + R(1099,1000)/R(433,250)
+gam = R(2,3)*(R(81,250) + R(21,200))
+if wrong: prime = prime + R(1,2)*R(1609,1000)   # crude negative control: an extra prime term, as if 5 were in the window
+low_q = base + gam - prime
+low = arb(low_q)
 print("rational lower bound:", low.str(15), " exact combination equals 57361/433000:", bool(low_q == fmpq(57361, 433000)), " > 1/8:", bool(low > Q(1,8)))
 true = arb(43).log() - pi.log() - g + pi/2 - 3*arb(2).log() + Q(2,3)*((-Q(9,8)).exp() + (-Q(9,4)).exp()) - (Q(3,2)*arb(2).log() + arb(3).log()/arb(3).sqrt())
 print("same expression with true constants:", true.str(15), " margin over 1/8:", (true - Q(1,8)).str(6))

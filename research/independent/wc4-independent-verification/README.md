@@ -9,7 +9,7 @@ by a human mathematician. Original material, CC BY 4.0.
 
 1. [WC4](../../../manuscript/28-window-spectral-certificates.md) (the odd character modulo four, support length
    L ≤ 4/5): the four numerical claims are re-derived with rigorous ball arithmetic, by code written without
-   reusing `computations/check_chi4_window.py`, and the three exact rational inequalities are checked by the Lean kernel.
+   reusing `computations/check_chi4_window.py`, and part of its exact arithmetic is checked by the Lean kernel (§2).
 2. [Chapter 39](../../../manuscript/39-spectral-shift-energy.md) (χ₄₃, L = 3/2): the twelve elementary numeric
    inputs and the final rational value are re-checked with ball arithmetic.
 
@@ -44,49 +44,50 @@ Two remarks, neither a correction:
 
 ## 2. Rational core of WC4 in Lean — `Chi4WindowCore.lean`
 
-Toolchain: Lean `v4.34.0-rc2`, Mathlib revision `85e3a25e006c35636f0e53b0e9296caca2685bc0`. The file compiles (rc 0,
-about 20 s after the Mathlib import) and ends with `#print axioms`, whose output was:
+Toolchain: Lean `v4.34.0-rc2`, Mathlib revision `85e3a25e006c35636f0e53b0e9296caca2685bc0`. The file (19 theorems, 2 definitions)
+compiles with rc 0 in 20 to 30 s after the Mathlib import, and ends with one `#print axioms` per theorem. Each of the 19
+lines reads `depends on axioms: [propext, Classical.choice, Quot.sound]`; for example:
 
 ```text
 'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 Kernel-checked in the first version: (1) s(5) > 1; (2) (1/(20·157/50))·Σ_{j<100}(1 − s(j/20))₊ < 23/20, by `decide +kernel` on exact
 rationals; (3) 1 − (4/5)(23/20) = 2/25; and the implication "A₁ ≤ that Riemann sum ⇒ 2/25 < 1 − (4/5)A₁".
 No `sorry`, no `native_decide`, no added axiom.
 
-Added after the second verification, to tie the pieces together (17 declarations in all, same three axioms each):
+Added after the second verification (15 further theorems). The lemmas on s are stated for rational y, and they are
+proved next to the final statement, not used by it: `chi4_window_constant` depends only on `mass_bound`,
+`riemann_nonneg` and `pi_gt`.
 
 | Declaration | Statement |
 |---|---|
-| `s_neg`, `s_mono` | s is even, and nondecreasing on y ≥ 0 |
-| `one_lt_s_of_five_le_abs` | 1 < s(y) whenever \|y\| ≥ 5 — with S ≥ s, the support claim of WC4 |
+| `s_neg`, `term_mono`, `s_mono` | on ℚ: s is even, and nondecreasing on y ≥ 0 |
+| `one_lt_s_of_five_le_abs` | on ℚ: 1 < s(y) whenever \|y\| ≥ 5 (with S ≥ s and continuity, the support claim of WC4) |
 | `s_grid_88`, `s_grid_89`, `riemann_term_zero` | s(88/20) < 1 < s(89/20); the terms j ≥ 89 of the Riemann sum vanish |
-| `pi_gt` | 157/50 < π, from Mathlib's `Real.pi_gt_d2` |
+| `riemann_nonneg`, `pi_gt` | the Riemann sum is ≥ 0; 157/50 < π, from Mathlib's `Real.pi_gt_d2` |
 | `chi4_window_constant` | for the real π: if 0 ≤ A₁ ≤ riemann/(20π) and L ≤ 4/5 then 2/25 < 1 − L·A₁ |
 | `chi43_combination`, `chi43_gt_eighth` | the rational combination of Chapter 39 equals 57361/433000 > 1/8 |
 | `chi43_half_pi`, `chi43_log_two`, `chi43_sqrt_three` | π/2 > 157/100; 1/2 < log 2 < 347/500; √3 > 433/250 (from Mathlib) |
 
-What remains a hypothesis is now narrower and explicit: S ≥ s (the digamma series), that the mass
-(1/2π)∫(1 − S)₊ is at most the left Riemann sum of (1 − s)₊ divided by 20π (monotonicity of S and the Riemann-sum
-inequality for a decreasing function), and the Fourier/Cauchy–Schwarz step. For Chapter 39 the other nine numeric
-inputs (log 3, log 5, log 43, log π, γ, the two exponentials) and the whole analytic argument are not in Lean.
+What remains outside Lean: S ≥ s (the digamma series); that the mass (1/2π)∫(1 − S)₊ is at most the left Riemann
+sum of (1 − s)₊ divided by 20π (evenness, S ≥ s, monotonicity of s on the reals, and the Riemann-sum inequality for a
+decreasing function) — these two are the hypotheses on `A1`; and the Fourier/Cauchy–Schwarz step. For Chapter 39 the
+other eight numeric inputs (log 3 twice, log 5, log 43, log π, γ, the two exponentials) and the whole analytic argument are not in Lean.
 
-**Limits.** The file is still a check of arithmetic, not a formalisation of WC4: the hypothesis `hA` of
-`chi4_window_positive` *is* the analytic content (S ≥ s, monotonicity, π > 157/50, left Riemann sum of a decreasing
-function). The file was compiled directly with `lean` against prebuilt Mathlib oleans, not through `lake build`, and
+**Limits.** The file is still a check of arithmetic, not a formalisation of WC4: the hypotheses on `A1` *are* the
+analytic content, and nothing in Lean forces `riemann` to be the right sum (a file with an empty sum also compiles). The file was compiled directly with `lean` against prebuilt Mathlib oleans, not through `lake build`, and
 it was **not** replayed with `leanchecker`/`lean4checker`.
 
-Mutants of the Lean file (each compiled separately):
+Mutants of the first version of the Lean file (each compiled separately; a later reviewer re-applied them to the
+present file with the same outcome; in all it compiled twenty false-statement mutants, all rejected):
 
 | Mutant | Result |
 |---|---|
 | mass bound 23/20 → 11/10 | rejected (`decide` fails) |
 | s(5) > 1 → s(4) > 1 | rejected |
-| constant −17/20 → −18/20 in s | rejected (mass bound fails) |
+| constant −17/20 → −18/20 in s | rejected (the mass bound fails; in the present file `s_grid_89` fails too) |
 | final constant with 4/5 → 9/10 | rejected |
 | Riemann sum over 99 points instead of 100 | **accepted** |
 
@@ -114,6 +115,15 @@ the first version of this README and of the Lean file, not the present one).
 It reproduced every number, recomputed them with mpmath and exact fractions, and found two factual errors in this
 README, an inexact equality test and overstated docstrings; all are corrected in the present version. Both
 scripts now exit with code 1 when a check fails. Same machine as the first run; no human review yet.
+
+## Review of the additions
+
+The second verifier's quota ran out before it could audit the additions. They were reviewed instead by a second
+instance of the *same* model family as the producer (Claude), with a brief to refute: verdict `accept_with_notes`,
+report in [`second-verification/extension/`](second-verification/extension/REPORT_extension_first_filter.md). It found
+no false mathematical statement and nine inaccuracies of description (a wrong count of declarations, a stale header,
+"tied together" overstated, rational versus real y, eight inputs not nine, an exact test that did not test the
+printed value); all are corrected here. A same-family review is a first filter, not an independent audit.
 
 ## Remaining gaps
 

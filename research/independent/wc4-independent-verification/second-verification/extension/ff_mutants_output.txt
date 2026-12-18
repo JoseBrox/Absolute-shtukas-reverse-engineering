@@ -1,0 +1,748 @@
+============================================================
+MUTANT: M00_control_unmutated_plus_probes.lean
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.term_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFProbe.hA0_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFProbe.riemann_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFProbe.s_mono_needs_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=34
+MUTANT_EXIT_CODE=0
+============================================================
+MUTANT: M01_s_grid_89_at_88.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M01_s_grid_89_at_88.lean:88:37: error: unsolved goals
+⊢ False
+/mnt/data/xdev-cache/chi4/review2/scratch/M01_s_grid_89_at_88.lean:98:83: error: Application type mismatch: The argument
+  h1
+has type
+  89 / 20 ≤ ↑j / 20
+but is expected to have type
+  88 / 20 ≤ ↑j / 20
+in the application
+  s_mono ?m.84 h1
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M02_pi_gt_22_7.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M02_pi_gt_22_7.lean:105:45: error: linarith failed to find a contradiction
+this : 157 / 50 < Real.pi
+a✝ : Real.pi ≤ 22 / 7
+⊢ False
+failed
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=27
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M03_constant_L_9_10.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M03_constant_L_9_10.lean:118:60: error: Application type mismatch: The argument
+  hL
+has type
+  L ≤ 9 / 10
+but is expected to have type
+  L ≤ 4 / 5
+in the application
+  mul_le_mul_of_nonneg_right hL
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=25
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M04_constant_without_hA0.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M04_constant_without_hA0.lean:118:63: error(lean.unknownIdentifier): Unknown identifier `hA0`
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=25
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M05_log_two_693.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M05_log_two_693.lean:134:52: error: linarith failed to find a contradiction
+case right
+this : Real.log 2 < 108304247 / 156250000
+a✝ : 693 / 1000 ≤ Real.log 2
+⊢ False
+failed
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=28
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M06_sqrt_three_1733.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M06_sqrt_three_1733.lean:136:60: error: unsolved goals
+⊢ False
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M07_s_mono_without_nonneg.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M07_s_mono_without_nonneg.lean:70:63: error: linarith failed to find a contradiction
+x y : ℚ
+hxy : x ≤ y
+a✝ : x / 2 < 0
+⊢ False
+failed
+/mnt/data/xdev-cache/chi4/review2/scratch/M07_s_mono_without_nonneg.lean:84:47: error: Function expected at
+  s_mono ?m.59
+but this term has type
+  s ?m.57 ≤ s ?m.58
+
+Note: Expected a function because this term is being applied to the argument
+  h
+/mnt/data/xdev-cache/chi4/review2/scratch/M07_s_mono_without_nonneg.lean:84:55: error: unsolved goals
+y : ℚ
+h : 5 ≤ y
+ha : |y| = y
+right✝ : 0 ≤ y
+⊢ ?m.57 ≤ ?m.58
+/mnt/data/xdev-cache/chi4/review2/scratch/M07_s_mono_without_nonneg.lean:85:61: error: Function expected at
+  s_mono ?m.77
+but this term has type
+  s ?m.75 ≤ s ?m.76
+
+Note: Expected a function because this term is being applied to the argument
+  h
+/mnt/data/xdev-cache/chi4/review2/scratch/M07_s_mono_without_nonneg.lean:85:69: error: unsolved goals
+y : ℚ
+h : 5 ≤ -y
+ha : |y| = -y
+right✝ : y < 0
+⊢ ?m.75 ≤ ?m.76
+/mnt/data/xdev-cache/chi4/review2/scratch/M07_s_mono_without_nonneg.lean:98:62: error: Function expected at
+  s_mono ?m.84
+but this term has type
+  s ?m.82 ≤ s ?m.83
+
+Note: Expected a function because this term is being applied to the argument
+  h1
+/mnt/data/xdev-cache/chi4/review2/scratch/M07_s_mono_without_nonneg.lean:98:70: error: unsolved goals
+j : ℕ
+hj : 89 ≤ j
+h1 : 89 / 20 ≤ ↑j / 20
+⊢ ?m.82 ≤ ?m.83
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M08_support_from_abs_4.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M08_support_from_abs_4.lean:84:68: error: Application type mismatch: The argument
+  h
+has type
+  4 ≤ y
+but is expected to have type
+  5 ≤ y
+in the application
+  s_mono ?m.59 h
+/mnt/data/xdev-cache/chi4/review2/scratch/M08_support_from_abs_4.lean:85:82: error: Application type mismatch: The argument
+  h
+has type
+  4 ≤ -y
+but is expected to have type
+  5 ≤ -y
+in the application
+  s_mono ?m.76 h
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=25
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M09_combination_57362.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M09_combination_57362.lean:125:70: error: unsolved goals
+⊢ False
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M10_term_zero_from_88.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M10_term_zero_from_88.lean:98:83: error: Application type mismatch: The argument
+  h1
+has type
+  88 / 20 ≤ ↑j / 20
+but is expected to have type
+  89 / 20 ≤ ↑j / 20
+in the application
+  s_mono ?m.84 h1
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M11_gt_eighth_2_15.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M11_gt_eighth_2_15.lean:127:55: error: unsolved goals
+⊢ False
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M12_half_pi_1571.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M12_half_pi_1571.lean:129:60: error: linarith failed to find a contradiction
+a✝ : Real.pi / 2 ≤ 1571 / 1000
+⊢ False
+failed
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M13_term_mono_without_hc.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M13_term_mono_without_hc.lean:64:26: error: failed to prove positivity/nonnegativity/nonzeroness
+/mnt/data/xdev-cache/chi4/review2/scratch/M13_term_mono_without_hc.lean:64:42: error: failed to prove positivity/nonnegativity/nonzeroness
+/mnt/data/xdev-cache/chi4/review2/scratch/M13_term_mono_without_hc.lean:65:52: error(lean.unknownIdentifier): Unknown identifier `hc`
+/mnt/data/xdev-cache/chi4/review2/scratch/M13_term_mono_without_hc.lean:77:10: error: Function expected at
+  term_mono ?m.376 ?m.379 ?m.380
+but this term has type
+  ?m.377 / (?m.376 * (?m.376 ^ 2 + ?m.377)) ≤ ?m.378 / (?m.376 * (?m.376 ^ 2 + ?m.378))
+
+Note: Expected a function because this term is being applied to the argument
+  (sq_nonneg _)
+/mnt/data/xdev-cache/chi4/review2/scratch/M13_term_mono_without_hc.lean:77:25: error: Application type mismatch: The argument
+  hsq
+has type
+  (x / 2) ^ 2 ≤ (y / 2) ^ 2
+but is expected to have type
+  0 ≤ ?m.377
+in the application
+  term_mono ?m.376 ?m.379 hsq
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=27
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M14_constant_hA_with_157_50_only_L_1.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M14_constant_hA_with_157_50_only_L_1.lean:118:60: error: Application type mismatch: The argument
+  hL
+has type
+  L ≤ 1
+but is expected to have type
+  L ≤ 4 / 5
+in the application
+  mul_le_mul_of_nonneg_right hL
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=27
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M15_constant_conclusion_3_25.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M15_constant_conclusion_3_25.lean:119:2: error: linarith failed to find a contradiction
+A1 L : ℝ
+hA0 : 0 ≤ A1
+hA : A1 ≤ ↑riemann / (20 * Real.pi)
+hL : L ≤ 4 / 5
+hr : 0 ≤ ↑riemann
+h1 : ↑riemann / (20 * Real.pi) ≤ ↑riemann / (20 * (157 / 50))
+h2 : ↑riemann / (20 * (157 / 50)) < 23 / 20
+h3 : L * A1 ≤ 4 / 5 * A1
+a✝ : 1 - L * A1 ≤ 3 / 25
+⊢ False
+failed
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M16_s_grid_88_at_89.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M16_s_grid_88_at_89.lean:91:37: error: unsolved goals
+⊢ False
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=26
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M17_log_two_lower_694.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M17_log_two_lower_694.lean:133:52: error: linarith failed to find a contradiction
+case left
+this : 6931471803 / 10000000000 < Real.log 2
+a✝ : Real.log 2 ≤ 347 / 500
+⊢ False
+failed
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=25
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M18_control_falsity_probes.lean
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFProbe2.riemann_ge65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFProbe2.L_9_10_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFProbe2.support_4_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFProbe2.riemann_eq_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=40
+MUTANT_EXIT_CODE=0
+============================================================
+MUTANT: M19_readme_mass_11_10.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M19_readme_mass_11_10.lean:37:2: error: Tactic `decide` failed for proposition
+  riemann / (20 * (157 / 50)) < 11 / 10
+because its `Decidable` instance
+  (riemann / (20 * (157 / 50))).instDecidableLt (11 / 10)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match (riemann / (20 * (157 / 50))).blt (11 / 10), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/mnt/data/xdev-cache/chi4/review2/scratch/M19_readme_mass_11_10.lean:49:4: error: Type mismatch
+  h
+has type
+  ↑riemann / (20 * (157 / 50)) < 11 / 10
+but is expected to have type
+  ↑riemann / (20 * (157 / 50)) < 23 / 20
+/mnt/data/xdev-cache/chi4/review2/scratch/M19_readme_mass_11_10.lean:117:4: error: Type mismatch
+  h
+has type
+  ↑riemann / (20 * (157 / 50)) < 11 / 10
+but is expected to have type
+  ↑riemann / (20 * (157 / 50)) < 23 / 20
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=24
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M20_readme_s_four.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M20_readme_s_four.lean:29:28: error: unsolved goals
+⊢ False
+/mnt/data/xdev-cache/chi4/review2/scratch/M20_readme_s_four.lean:84:68: error: Application type mismatch: The argument
+  h
+has type
+  5 ≤ y
+but is expected to have type
+  4 ≤ y
+in the application
+  s_mono ?m.59 h
+/mnt/data/xdev-cache/chi4/review2/scratch/M20_readme_s_four.lean:85:82: error: Application type mismatch: The argument
+  h
+has type
+  5 ≤ -y
+but is expected to have type
+  4 ≤ -y
+in the application
+  s_mono ?m.76 h
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=25
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M21_readme_minus_18_20.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M21_readme_minus_18_20.lean:37:2: error: Tactic `decide` failed for proposition
+  riemann / (20 * (157 / 50)) < 23 / 20
+because its `Decidable` instance
+  (riemann / (20 * (157 / 50))).instDecidableLt (23 / 20)
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match (riemann / (20 * (157 / 50))).blt (23 / 20), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/mnt/data/xdev-cache/chi4/review2/scratch/M21_readme_minus_18_20.lean:88:37: error: unsolved goals
+⊢ False
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=24
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M22_readme_final_9_10.lean
+/mnt/data/xdev-cache/chi4/review2/scratch/M22_readme_final_9_10.lean:40:62: error: unsolved goals
+⊢ False
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=1 seconds=24
+MUTANT_EXIT_CODE=1
+============================================================
+MUTANT: M23_readme_99_points.lean
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=24
+MUTANT_EXIT_CODE=0
+============================================================
+MUTANT: M24_empty_riemann_sum.lean
+'SocrateAI.Chi4Window.s_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.one_lt_s_of_five_le_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.s_grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.riemann_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.pi_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi4_window_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_gt_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_half_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SocrateAI.Chi4Window.chi43_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=17
+MUTANT_EXIT_CODE=0
