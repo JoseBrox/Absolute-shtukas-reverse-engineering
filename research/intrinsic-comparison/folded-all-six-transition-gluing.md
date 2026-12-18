@@ -74,3 +74,49 @@ Both equations are integral polynomial identities, so every prime including 2 ha
 Perform the same construction on \(B\), giving \(\Phi_B\). The gauges \(S_A,S_B\) commute: each sends a middle source of its pair in a pure corner of the other to target rows pure in both pairs; neither nontrivial part acts on the targets of the other. Each \(S_A\) commutes with the other signed fold \(T_B\) because \(T_B\) is the identity on the pure \(B\) corners used by its nontrivial part, and likewise for \(S_B,T_A\). Thus \(\Phi_A,\Phi_B\) are commuting involutions with exactly the same four-chart cocycle law as before. Their pure flag action is that of the same two folds but their matrices need not belong even to the sign-twisted pure group. They use actual old cyclotomic coefficients \(b_\tau\) in the gauge and determinant one rank changes, not new or adjusted status differences.
 
 There cannot be a third old own singleton carried to its physical CNOT alias by any isomorphism preserving \(J_A\). Among any three of the four binary phase labels there is at least one pair whose difference CNOT changes between the double-sign vector and a one-sign vector. The intrinsic associated-grade defect for their raw versus actual comparison is correspondingly \(0\leftrightarrow X\), while an isomorphism of flags preserving the named \(J_A\) must preserve that defect. In particular neither remaining anchor-minus label can also be retained by the above gauge. Their carried aliases cannot conceal disagreement: on the complementary block both the old and new base flags split **the same** chosen spectator-grade decomposition (actual packet movements are on their own block, and complementary middle rows are scalar for them). A carry adds a constant on each such slot, so equality after a matched carry implies equality of the original bare flags. This proves exact overlap counting rather than a lower bound: **122** adjacent and **76** opposite/triple/fourfold common named flags. The latter adds the two fixed-anchor phases with five spectator choices in **each** block to the original 56. In particular the new parity-oriented split is attainable while keeping the sharp maximum of two actual old own singletons, all their prescribed complementary carries, and the 112-mark base overlap; the fixed-quartet impossibility and the obstruction to fusing all physically aliased marks still hold.
+
+
+**Sharp retention also without a transporting isomorphism.** There is an intrinsic stronger bound if instead one attempts an unrelated new carrier for the remaining phases. Keep any two old own singletons of the **same** folded parity sign \(\eta=\sigma\tau\), and append both parity-oriented split biases with the native opposite-table, comparable, and entropy conditions. Their center is again \(N'=(P*J)/2\). Associated grading over the actual \(N'\) restores the two retained old singleton raws. Exactly as in CP-283, each required fine plus merged sum is \(3p\); superadditivity and the actual raw \(N'\) comparison \(3p/2\) force both raw comparisons to attain their required individual values. In the \(N'\)-graded space the opposed residuals \(D',D'^-\) have norm \(1/2\), and the two raws pair with them by \(\eta p/2,-\eta p/2\), respectively. The actual convolution midpoint of these two raw flags has the same comparisons by the opposed-residual sandwich. But its grade in the old folded grid is
+\[
+                          M=pJ+E+\eta fF .
+\]
+The two old phases differ in both signs, so both incidence scores cancel in this actual midpoint. Also \(J\) is scalar in the \(N'\) slots and \(\langle J,D'\rangle=0\) from the equal exact comparable pairings with the two new splits. Subtracting \(pJ\) in those slots preserves the midpoint's pairing with \(D'\). Cauchy's inequality therefore gives
+\[
+         p/2\le \|D'\|\,\|E+\eta fF\|
+             =\tfrac12\sqrt{2p-4p^2}<p/2 .
+\]
+The last inequality is \(p>2/5\). Thus **at most one retained old own phase per folded parity sign** is possible even if the remaining singleton phases and the candidate split flags are rebuilt arbitrarily; no quartet transport or common fixed new carrier is assumed in this upper bound. The gauged construction keeps one of each and attains it. With the exact center, residual norms and \(J\)-pin still fixed, the same raw-sum and opposite-residual argument shows that some comparison on two retained same-parity phases misses its target by at least \((p-\sqrt{2p-4p^2})/2>.0071\). This approximate claim does not cover drift of the center or of the comparable \(J\)-pin.
+
+
+## 5. Projection ports are not freely glued at the prime 2
+
+The flag cocycle transports each chart's chosen coordinate projections by conjugation, so a projection followed through a change of coordinates has the correct transported port. It does **not** identify two independently chosen coordinate projections merely because their image is the same common pure upper flag. On the anchor's two-row middle quotient let
+\[
+ Q=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}-1&1\\0&1\end{pmatrix}.
+\]
+The literal port \(Q\) and the folded port \(TQT^{-1}=\left(\begin{smallmatrix}1&-1\\0&0\end{smallmatrix}\right)\) have the same image and different kernels; they do not commute, since \(Q(TQT^{-1})=TQT^{-1}\) whereas \((TQT^{-1})Q=Q\). This difference is a unit off-diagonal, not a harmless change of common labels. The same is true on the middle associated grade of the gauged fold.
+
+There is additionally a forced **2-primary** obstruction to choosing any invariant primitive port instead. Let the two middle rows have an arbitrary common free register \(L\). A complement of the anchor \(L\oplus0\) in \(L\oplus L\) is the graph \((k(b),b)\) of some register-linear map \(k\) (allow all mixings inside the register). Invariance under the signed \(T:(a,b)\mapsto(-a+b,b)\) forces \(2k(b)=b\) for every \(b\). This is impossible over \(\mathbf Z\) and in characteristic two for a nonzero free register, including after adjoining the existing cyclotomic coefficients. It remains impossible for any port respecting the actual joint filtration, since such an invariant splitting would induce one on its middle associated grade. The two sign lifts of the transposition yield the same condition. Over a ring with 2 inverted the invariant idempotent on the middle is \((1-T)/2\). Its rational complementary direction, saturated over the integers, is \(\{(a,2a):a\in L\}\). Together with the anchor its inclusion has exactly one Smith factor \(2\) per free register row:
+\[
+        (L\oplus L)\big/\bigl((L\oplus0)+\{(a,2a)\}\bigr)
+                         \simeq L/2L .
+\]
+Thus primitive chart-specific ports can remain as distinct named maps and be conjugated, or one can take the common invariant rational port and record an exact nonunit 2-factor in its underlying integral comparison. Neither operation turns the common pure upper flag into a single primitive fold-invariant splitting at the prime 2. This is separate from the singleton alias obstruction: it already occurs in the pure transition diagram, and concerns split projection ports rather than the existence of the pure flag cocycle.
+
+
+## 6. One common gauge for both choices of anchor
+
+Within one marked pair the two anchor folds do not commute, but both of their sharp retained-phase constructions can be made with **the same** common ambient gauge. On each synchronized middle-source pair \(j_1=e_{+-},j_2=e_{-+}\), use \(L_j\) as in §4 from the two old anchor-\(i\)-positive labels, and define \(L_i\) symmetrically from the two old anchor-\(j\)-positive labels and their mover-\(i\) low targets. Set
+\[
+ S(j_1)=j_1+L_j,\qquad S(j_2)=j_2+L_i,
+ \qquad S\vert_{\mathrm{targets}}=1 .
+\]
+It is integral unipotent and fixes the actual pure flags. On the source plane the two signed folds are
+\[
+       T_i=\begin{pmatrix}-1&1\\0&1\end{pmatrix},
+       \qquad T_j=\begin{pmatrix}1&0\\1&-1\end{pmatrix}.
+\]
+Writing \(L=(L_j,L_i)\), the upper target block of \(ST_iS^{-1}\) is \(L(T_i-1)\), which involves only \(L_j\); similarly \(L(T_j-1)\) involves only \(L_i\). Thus each conjugated fold is exactly its independently desired anchored gauge of §4 and keeps its corresponding two old own phases. Moreover \(T_i^2=T_j^2=(T_iT_j)^3=1\), hence the **same** conjugation transports all these group relations literally, even on vectors and coefficient registers. There is no braid defect in choosing the two useful folds at once.
+
+Taking the two matched blocks together, use this common gauge on both to conjugate the disclosed signed pure lift, including pair exchange. It yields an exact chart transition action of the signed \(S_3\times S_3\) with the block exchange (order 72 over characteristic zero); the pure flag action is unchanged. Each anchor fold furnishes the corresponding all-six rechart, with the marked overlaps of §4 for the applicable choice of anchor. This is not a statement that every element keeps those same two singleton phases. For example both generators fix \(U_{++}\), but a three-cycle moves all three other physical phases, while its associated grading over the actual old joint fixes each old raw phase separately (each is scalar on the synchronized middle pairs). Hence a three-cycle retains exactly one of the four old own singleton aliases, not two. We do not assert that any of these matrices acts as a self-isometry of the whole fixed original all-six diagram: they give coherent transitions to conjugate charts. The common gauge does not remove the projection defect on the middle associated grade discussed in §5.

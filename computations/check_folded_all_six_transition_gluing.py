@@ -147,3 +147,42 @@ assert t0==-oldlift[(0,2,1)] and t0 not in tuple(oldlift.values())
 local={tuple(C) for M0 in oldlift.values() for C in (M0,-M0)}
 assert len(local)==12 and 2*len(local)**2==288
 print("signed matrix lift distinct from CP283 oriented lift, both induce same line permutations")
+
+
+# Intrinsic bound: retaining two SAME parity raws is incompatible with new D.
+def logbox(k,N=36):
+    x=Q(k-1,k+1);v=2*sum(x**(2*r+1)/Q(2*r+1) for r in range(N))
+    return v,v+2*x**(2*N+1)/((2*N+1)*(1-x*x))
+L2,H2=logbox(2);L3,H3=logbox(3)
+pL,pH=1-Q(3,8)*H3/L2,1-Q(3,8)*L3/H2
+z=Q("0.3914")
+assert 2*pH-4*pL**2<z**2
+assert (pL-z)/2>Q(".0071")
+print("two retained old same-parity phases violate native midpoint Cauchy, gap > .0071")
+
+
+# Pure port obstruction: the invariant complementary slope is 1/2.
+from sympy.matrices.normalforms import smith_normal_form, ZZ
+Q0=S.diag(1,0)
+Q1=t0*Q0*t0
+assert Q1==S.Matrix([[1,-1],[0,0]]) and Q0*Q1==Q1 and Q1*Q0==Q0
+Qe=(S.eye(2)-t0)/2
+assert Qe**2==Qe and Qe*t0==t0*Qe
+A0=S.Matrix([[1,1],[0,2]])
+assert smith_normal_form(A0,domain=ZZ)==S.diag(1,2)
+assert t0*S.Matrix([1,2])==S.Matrix([1,2])
+assert (Q1-Q0).applyfunc(lambda v: v%2)!=S.zeros(2)
+print("common pure fold-invariant port requires one Smith 2 per register row")
+
+
+# A single target gauge realizes both individual sharp-retention folds,
+# and transports the S3 relation literally rather than only on pure flags.
+Tleft=T0.copy();Tright=S.eye(6);Tright[5,5]=-1;Tright[5,4]=1
+xi,eta=S.symbols("xi eta")
+Lother=xi*hi+eta*li
+Pboth=P.copy();Pboth[:,5]=j2+Lother
+Pother=S.eye(6);Pother[:,5]=j2+Lother
+Fleft=Pboth*Tleft*Pboth.inv();Fright=Pboth*Tright*Pboth.inv()
+assert Fleft==Phi and Fright==Pother*Tright*Pother.inv()
+assert Fleft**2==Fright**2==(Fleft*Fright)**3==S.eye(6)
+print("common gauge makes both sharp anchor folds satisfy actual S3 relation")

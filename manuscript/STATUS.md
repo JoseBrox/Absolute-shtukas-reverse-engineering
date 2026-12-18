@@ -766,3 +766,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-298](../checkpoints/CP-298-path-active-overlap-threshold.md): Bound active overlap and mixed escape from the path obstruction.
 - [CP-299](../checkpoints/CP-299-star-parity-payload-threshold.md): Give a quantitative ordinary-payload threshold for a parity star.
 - [CP-300](../checkpoints/CP-300-gauged-overlap-triangular-detector.md): Transport the triangular detector across the gauged overlap.
+- [CP-301](../checkpoints/CP-301-common-two-anchor-gauge.md): Use one gauge for both anchor folds within each pair.
