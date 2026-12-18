@@ -506,3 +506,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-300](../checkpoints/CP-300-gauged-overlap-triangular-detector.md) gives a transported and sharply stationary detector comparison on the genuine gauged chart overlap, including one global branch with different 2 and 3 section results.
 
 [CP-301](../checkpoints/CP-301-common-two-anchor-gauge.md) extends the chart atlas to both anchor choices with genuine signed braid relations and strengthens the intrinsic old-phase retention and supported projection bounds.
+
+[CP-302](../checkpoints/CP-302-signed-gauged-typed-external-reads.md) computes exact minimal typed read registers and triadic defects on actual signed and gauged charts, with separate scopes for full and sparse graph data.
