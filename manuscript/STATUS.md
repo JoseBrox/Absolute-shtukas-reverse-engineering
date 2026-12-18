@@ -671,3 +671,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-203](../checkpoints/CP-203-native-dual-refinement-rigidity.md): perfect inherited evaluation exactly detects strict native pullback, with defect ranks controlling primitive prices.
 - [CP-204](../checkpoints/CP-204-sharp-beal-shared-core-compression.md): sharp block splitting cost in actual Beal slots, with a uniform finite shared core loss bound.
 - [CP-205](../checkpoints/CP-205-native-six-edge-symmetry-and-tightness.md): S4-equivariant genuine all-edge escape with a line twist and separate sharp unshifted four-site tightness criterion.
+- [CP-206](../checkpoints/CP-206-dense-finite-gaussian-cut-steering.md): exact additive finite tail steering on arbitrarily close thresholds with sharp same-height radius loss.
