@@ -634,3 +634,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-166](../checkpoints/CP-166-triangle-price-bounds-and-pure-depth.md): graphical triangle tail and total upper bounds with explicit stronger fixed-prime depth families; no unrestricted six-edge bound.
 - [CP-167](../checkpoints/CP-167-artin-prime-bands-and-signed-orders.md): Artin residue and prime-square calibration, conditional signed Fourier readout, and an unconditional nonabelian locally realizable countermodel.
 - [CP-168](../checkpoints/CP-168-stable-kummer-coupling-and-higher-characters.md): stable visible mixed-prime constraints with exact restriction behavior; explicit odd-primary coupled radical over a cyclotomic base.
+- [CP-169](../checkpoints/CP-169-kummer-character-base-and-divisors.md): stable relative Kummer character test and divisor-saturated extension to genuine function fields.

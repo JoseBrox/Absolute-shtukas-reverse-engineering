@@ -256,3 +256,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-166](../checkpoints/CP-166-triangle-price-bounds-and-pure-depth.md) bounds normalized graphical triangle tails by \(\log3/24\) and the total by \(\log3/12\), and gives improved fixed-prime depth blocks. The allowed columns and normalization are essential.
 
 [CP-168](../checkpoints/CP-168-stable-kummer-coupling-and-higher-characters.md) gives stable visible constraints for the restricted inverse-limit Kummer family. A nonrational constant yields a mixed cubic obstruction, so the quadratic code cannot be imposed on general bases and radicands.
+
+[CP-169](../checkpoints/CP-169-kummer-character-base-and-divisors.md) tests relative coupling over cyclotomic constant fields using the full character group, and extends the comparison to a genuine geometric function field by saturated divisor orders.

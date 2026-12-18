@@ -102,5 +102,70 @@ def main():
     print(f"{n_fibre} finite fibres, {n_fixed} fixed-character reductions, "
           f"{n_forget} forgetful reductions")
 
+
+def general_projection_controls():
+    """Four independently projected Smith charts; include erased axes."""
+    matrices = (
+        ((1,0,0),(0,1,0),(0,0,1)),
+        ((1,0,0),(1,1,0),(0,-1,1)),
+        ((1,1,0),(0,1,0),(1,1,1)),
+        ((1,1,0),(1,2,0),(0,1,1)),
+    )
+    nr = 0
+    for u, k, e0, e1 in product(matrices, range(1,4), range(4), range(4)):
+        n = 1<<k
+        steps = (1<<e0,1<<e1)
+        visible = [j for j in range(2) if steps[j] < n]
+        sigs = set()
+        for a, relative in product((1,3,5,15),(False,True)):
+            for x in range(1,n*a):
+                if gcd(x,n*a)==1:
+                    sig = signs(n*a,x,relative)
+                    if sig is not None:
+                        sigs.add(sig)
+        spaces = [set() for _ in range(len(sigs))]
+        for idx, sig in enumerate(sorted(sigs,key=str)):
+            code = {(0,0,0):0}
+            for c,t in zip(((1,0,0),(0,1,0),(1,1,0)),sig):
+                if t is not None:
+                    code[c]=t
+            expect=set()
+            for row in product(*(range(0,n,min(n,d)) for d in steps)):
+                ok=True
+                for choice in product((0,1),repeat=len(visible)):
+                    c=tuple(sum(u[i][j]*b for j,b in zip(visible,choice))%2
+                            for i in range(3))
+                    if c in code and sum((row[j]//steps[j])*b
+                                          for j,b in zip(visible,choice))%2!=code[c]:
+                        ok=False
+                        break
+                if ok:
+                    expect.add(row)
+            for src in product(range(n),repeat=3):
+                if any(sum(v*b for v,b in zip(src,c))%2!=t
+                       for c,t in code.items()):
+                    continue
+                row=tuple(steps[j]*sum(src[i]*u[i][j] for i in range(3))%n
+                          for j in range(2))
+                spaces[idx].add(row)
+            assert expect == spaces[idx]
+            nr+=1
+    return nr
+
+def quartic_control():
+    """Character pairs in the dual C4 x C12 of units mod 65."""
+    theta, legendre_13, phi = (1,0), (0,6), (1,6)
+    kc = {(j,0) for j in range(4)}
+    ec = {(j,6*j%12) for j in range(4)}
+    joint = {((a+c)%4,(b+d)%12) for a,b in ec for c,d in kc}
+    assert theta in kc and phi in ec
+    assert legendre_13 in joint and legendre_13 not in ec|kc
+    assert not any((a+c)%4==0 and (b+d)%12==6
+                   for a,b in ec for c,d in kc if a%2==c%2==0)
+    assert [(-1)**(t//2) for t in (0,2)] == [1,-1]
+
+
 if __name__ == "__main__":
     main()
+    print(f"{general_projection_controls()} independent Smith projections")
+    quartic_control()
