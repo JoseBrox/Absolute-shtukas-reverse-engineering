@@ -803,3 +803,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-335](../checkpoints/CP-335-active-rank-four-bipolar-boundary.md): Realize the typed bipolar phase on the existing active register.
 - [CP-336](../checkpoints/CP-336-third-active-reveal-five-orbit.md): Extend the active nonlinear atlas to 268 marked comparisons.
 - [CP-337](../checkpoints/CP-337-modulated-frozen-m-parity-boundary.md): Extend near-original parity obstructions to genuine variable gaps.
+- [CP-338](../checkpoints/CP-338-conditional-all-port-catalogue.md): Classify nonlinear all-port partners of one full block.

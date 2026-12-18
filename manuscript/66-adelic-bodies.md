@@ -578,3 +578,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-336](../checkpoints/CP-336-third-active-reveal-five-orbit.md) constructs the third genuine active orbit with exact full table tests and separates old physical from new private restriction counts.
 
 [CP-337](../checkpoints/CP-337-modulated-frozen-m-parity-boundary.md) proves the broader variable-gap parity boundary and its rare-cohort refinement using exact checked endpoint estimates.
+
+[CP-338](../checkpoints/CP-338-conditional-all-port-catalogue.md) classifies independent nonlinear conditional output patterns using exact table and genuine rank inequalities with independent signed reads.
