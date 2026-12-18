@@ -316,3 +316,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-202](../checkpoints/CP-202-true-gaussian-twenty-joint-crossed-cuts.md) makes the true Gaussian finite-rank repair simultaneous on twenty explicit cuts, while keeping covariance and extremes. Its held-out rank obstruction is for the stated gauge family, not a general no-go.
 
 [CP-203](../checkpoints/CP-203-native-dual-refinement-rigidity.md) rules out native prime escape when the true dual evaluation is perfect on a common inherited ambient. Its diagonal defect gives explicit control of all relative-price changes.
+
+[CP-205](../checkpoints/CP-205-native-six-edge-symmetry-and-tightness.md) distinguishes a common relative line twist with genuinely all-edge escape from an unshifted symmetric four-site tensor with sharp grade persistence.
