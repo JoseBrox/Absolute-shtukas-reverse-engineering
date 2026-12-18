@@ -724,3 +724,7 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 
 - OpenAI, [*Simultaneous adelic comparison and arithmetic tensor geometry*, December 14 pinned source](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex), A1, A3, A4 and A5. The [tagged-row calculation](research/intrinsic-comparison/gauss-tagged-rows.md) pins the corresponding Schanuel follow-up source and its restricted row comparison.
 - OpenAI, [*Beal's conjecture and primes of order three*, December 14 pinned source](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L1420-L1535), for the compatible bracket, untilt kernel and first-order coefficient calculations compared in [Witt coherent domains](research/intrinsic-comparison/witt-coherent-domains.md). The released formal proof is a distinct argument.
+
+## CP-134 · Small-mean phases
+
+- Y. Bilu, [*Limit distribution of small points on algebraic tori*](https://people.math.harvard.edu/~demarco/Math295/Bilu_equidistribution.pdf), Theorem 1.1, is used only for the optional single-orbit refinement of the [phase construction](research/intrinsic-comparison/small-mean-skolem-phases.md). The finite-multiset torus average is given directly in the note.
