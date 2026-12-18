@@ -27,7 +27,12 @@ prime = Q(3,2)*Q(347,500) + Q(1099,1000)/Q(433,250)
 gam = Q(2,3)*(Q(81,250) + Q(21,200))
 if wrong: prime = Q(3,2)*Q(347,500) + Q(1099,1000)/Q(433,250) + Q(1,2)*Q(1609,1000)   # control: pretend 5 is in the window
 low = base + gam - prime
-print("rational lower bound:", low.str(15), " equals 57361/433000:", bool((low - Q(57361,433000)).contains(0) and (low-Q(57361,433000)).rad() < 1e-50), " > 1/8:", bool(low > Q(1,8)))
+R = lambda a, b: fmpq(a, b)                 # the same combination in exact rational arithmetic
+low_q = (R(94,25) - R(573,500) - R(29,50) + R(157,100) - 3*R(347,500)) + R(2,3)*(R(81,250) + R(21,200)) \
+        - (R(3,2)*R(347,500) + R(1099,1000)/R(433,250))
+print("rational lower bound:", low.str(15), " exact combination equals 57361/433000:", bool(low_q == fmpq(57361, 433000)), " > 1/8:", bool(low > Q(1,8)))
 true = arb(43).log() - pi.log() - g + pi/2 - 3*arb(2).log() + Q(2,3)*((-Q(9,8)).exp() + (-Q(9,4)).exp()) - (Q(3,2)*arb(2).log() + arb(3).log()/arb(3).sqrt())
 print("same expression with true constants:", true.str(15), " margin over 1/8:", (true - Q(1,8)).str(6))
-print("ALL OK" if ok and low > Q(1,8) else "NOT OK")
+good = bool(ok and low > Q(1,8) and low_q == fmpq(57361, 433000))
+print("ALL OK" if good else "NOT OK")
+sys.exit(0 if good else 1)

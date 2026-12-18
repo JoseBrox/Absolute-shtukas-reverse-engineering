@@ -34,6 +34,7 @@ for _ in range(120):
     else:
         break
 y0 = arb(lo.mid()); y1 = arb(hi.mid())
+assert S(y0).real < 1 and S(y1).real > 1, "the bracket [y0, y1] must be re-certified after taking midpoints"
 print("root of S = 1 in [", y0.str(15), ",", y1.str(15), "]  (claimed support within [-5, 5]:", bool(y1 < 5), ")")
 # rigorous integral of (1 - S) on [0, y1] (upper bound: the integrand is >= 0 on [0, y0] and (1-S) <= 0 beyond y0,
 # so integrating up to y1 >= root adds a non-positive quantity smaller in size than |y1 - y0| * max|1-S|; we bound it)
@@ -42,8 +43,10 @@ slack = (y1 - y0) * abs(1 - S(acb(y0)).real) + (y1 - y0) * abs(1 - S(acb(y1)).re
 A1 = (I + arb(0, slack.upper())) / arb.pi()
 print("A1 =", A1.str(15), "| claimed < 23/20:", bool(A1 < arb(23) / 20))
 L = arb(4) / 5
+ALL = bool(s0 > arb(-17) / 20) and bool(y1 < 5) and bool(A1 < arb(23) / 20) and bool(1 - L * A1 > arb(2) / 25)
 print("certificate at L = 4/5: Q >= (1 - L A1) ||f||^2 with 1 - L A1 =", (1 - L * A1).str(12),
       "| claimed > 2/25:", bool(1 - L * A1 > arb(2) / 25))
 Lmax = arb(3).log()
 print("same method at L = log 3 (last length without prime terms):", (1 - Lmax * A1).str(12),
       "| positive:", bool(1 - Lmax * A1 > 0))
+sys.exit(0 if ALL else 1)      # exit code 1 when any of the four WC4 claims is not certified

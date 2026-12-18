@@ -3,11 +3,13 @@
   base commit d430b32). Proposed 18 Dec 2026 by a language model (Claude, Anthropic) for SocrateAI Lab.
   Compiled 18 Dec 2026 with Lean v4.34.0-rc2 and Mathlib 85e3a25e006c35636f0e53b0e9296caca2685bc0 (rc 0; see README.md).
 
-  What this file checks in the kernel: the three exact rational inequalities of WC4
+  What this file checks in the kernel: three of the exact rational inequalities of WC4 (the elementary bounds on
+  pi, gamma, log(2 pi) and log 3 verified by computations/check_chi4_window.py are NOT covered here)
     (1) s(5) > 1                                    (support of w_1 inside [-5, 5])
     (2) (1 / (20 * 157/50)) * sum_{j<100} (1 - s(j/20))_+ < 23/20   (mass bound, left Riemann sum)
     (3) 1 - (4/5) * (23/20) = 2/25                  (final constant)
-  What it does NOT check (analytic inputs, kept as named hypotheses in `chi4_window_positive`):
+  What it does NOT check (the analytic inputs; they are collapsed into the single hypothesis `hA` of
+  `chi4_window_positive`, whose variable `A1` is otherwise unconstrained, and `s_five` is not used there):
     S(y) >= s(y) (digamma series), S increasing on y >= 0, pi > 157/50, the Fourier/Cauchy-Schwarz step.
   No `sorry`, no `native_decide`, no new axiom.
 -/
@@ -34,7 +36,8 @@ theorem mass_bound : riemann / (20 * (157/50)) < 23/20 := by
 /-- (3) The final constant. -/
 theorem final_constant : (1 : ℚ) - (4/5) * (23/20) = 2/25 := by norm_num
 
-/-- The certificate, with every analytic input stated as a hypothesis (A1 is the true mass (1/2π)∫(1-S)_+). -/
+/-- Linear-arithmetic step only: if `A1` is at most the Riemann-sum bound, the constant exceeds 2/25. The hypothesis
+    `hA` stands for the whole analytic argument (A1 is meant to be the true mass (1/2π)∫(1-S)_+). -/
 theorem chi4_window_positive (A1 : ℝ) (hA : A1 ≤ ((riemann : ℚ) : ℝ) / (20 * (157/50))) :
     (2 : ℝ)/25 < 1 - (4/5) * A1 := by
   have h2 : ((riemann : ℚ) : ℝ) / (20 * (157/50)) < 23/20 := by

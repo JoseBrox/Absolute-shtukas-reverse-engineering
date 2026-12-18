@@ -32,11 +32,14 @@ same method at L = log 3 (last length without prime terms): [-0.215096718760 +/-
 
 Here S(y) = log(4/π) + Re ψ(3/4 + iy/2) and A₁ = (1/π)∫₀^{y₀}(1 − S), y₀ the root of S = 1; the integral is enclosed
 by `acb.integral`. All four claims of WC4 hold. Negative control `python3 verify_chi4_arb.py --wrong` (gamma shift
-1/4 instead of 3/4): the mass becomes 1.606 and the last two claims are reported False, as they should be.
+1/4 instead of 3/4): S(0) becomes −3.986 and the mass 1.606, so three of the four claims are reported False (the
+support claim stays True) and the script exits with code 1.
 
 Two remarks, neither a correction:
-- with the true mass, the same mass argument gives a positive constant for every L < 1/A₁ = 0.90413…; it does not
-  reach L = log 3 (constant −0.2151), so it does not compete with the matrix certificate of Chapter 33;
+- with the true mass and the plateau β = 1 of WC4, the same mass argument gives a positive constant for every
+  L < 1/A₁ = 0.90413…; at L = 1, the length of the χ₄ matrix certificate of Chapter 33, the constant is
+  1 − A₁ = −0.1060, so it does not compete with that certificate (other values of β were not examined by us; the
+  second verifier estimates a reach of about 0.933 when β varies, still below 1);
 - at L = 4/5 the constant is 0.1152 (WC4 states the weaker 2/25).
 
 ## 2. Rational core of WC4 in Lean — `Chi4WindowCore.lean`
@@ -70,9 +73,11 @@ Mutants of the Lean file (each compiled separately):
 | final constant with 4/5 → 9/10 | rejected |
 | Riemann sum over 99 points instead of 100 | **accepted** |
 
-The last line is expected and worth stating: a shorter sum is a smaller number, so the inequality still holds; that
-100 points of step 1/20 cover the support [0, 5] is part of the hypothesis `hA`, not of the kernel-checked core.
-Likewise, replacing 157/50 by a number above π would not be detected by this file.
+The last line needs care. Since s(88/20) < 1 < s(89/20), the terms (1 − s(j/20))₊ vanish for j ≥ 89: the 99-point
+sum is *equal* to the 100-point sum, so this mutant changes nothing (an earlier version of this README wrongly said
+the sum was smaller; the second verifier corrected it). The real limit is shown by the second verifier's mutant D:
+an empty sum together with a bound above π is also accepted, because `chi4_window_positive` is not formally tied to
+`s_five`, to the coverage of [0, 5] by the grid, or to π > 157/50. All of that sits in the hypothesis `hA`.
 
 ## 3. Chapter 39, conductor 43 — `verify_chi43_arb.py`
 
@@ -80,10 +85,21 @@ Likewise, replacing 157/50 by a number above π would not be detected by this fi
 `Exact lower bound: 57361/433000 > 1/8 for chi_43 at L=3/2.` (reproduced). Independently,
 `python3 verify_chi43_arb.py` (python-flint, 200 bits) confirms each of the twelve numeric inputs
 (the bounds on log 2, log 3, log 5, log 43, log π, γ, √3, π/2, e^{−9/8}, e^{−9/4}) and that the rational combination
-equals 57361/433000 = 0.132473… > 1/8. With the true constants the same expression is 0.143305606567…, a margin of
+equals 57361/433000 = 0.132473… > 1/8 (the identity is tested in exact rational arithmetic). With the true constants the same expression is 0.143305606567…, a margin of
 0.0183 over 1/8. Negative control `--wrong` (the prime 5 wrongly placed inside the window): reported NOT OK.
 
+## Second verification
+
+A second model family (Gemini 4 Carbon, Google Antigravity CLI) audited this directory at commit `9e3cd08` with a
+brief asking it to refute: verdict `accept_with_notes`. Its report, scripts and outputs are in
+[xaviercallens/Absolute-shtukas-reverse-engineering#1](https://github.com/xaviercallens/Absolute-shtukas-reverse-engineering/pull/1).
+It reproduced every number, recomputed them with mpmath and exact fractions, and found two factual errors in this
+README, an inexact equality test and overstated docstrings; all are corrected in the present version. Both
+scripts now exit with code 1 when a check fails. Same machine as the first run; no human review yet.
+
 ## Remaining gaps
+
+- The Lean file covers three of the seven exact rational inequalities of `computations/check_chi4_window.py`.
 
 - No formalisation of the analytic inputs of WC4 or of Chapter 39.
 - No `leanchecker` replay; no `lake` project (a `lakefile` pinning the revision above would be the natural next step).
