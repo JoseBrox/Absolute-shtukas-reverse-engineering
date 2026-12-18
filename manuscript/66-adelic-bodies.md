@@ -604,3 +604,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-349](../checkpoints/CP-349-active-overlap-cone-and-seventh-orbit.md) constructs six more genuine nonlinear flags and gives a sharp overlap cone and a rejected candidate with explicit old comparisons.
 
 [CP-350](../checkpoints/CP-350-local-k4-paired-folds.md) constructs and proves least exact paired fold repairs on the actual local Walsh slots with old nonlinear cutoffs.
+
+[CP-351](../checkpoints/CP-351-mixed-native-carry-separated-marks.md) computes exact carry obstruction and independent-mark lower bounds and connects them to a genuine local Walsh restriction defect.
