@@ -614,3 +614,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-354](../checkpoints/CP-354-star-walsh-effective-depth-product.md) gives exact tensor effective-depth recovery and separate marked counterexamples to using only whole or local Smith profiles.
 
 [CP-355](../checkpoints/CP-355-double-tagged-hecke-carry-foreign-frobenius.md) constructs the exact double-tagged relative carry grid and identifies sharp foreign Frobenius and absolute coefficient boundaries.
+
+[CP-356](../checkpoints/CP-356-active-cyclotomic-total-fold.md) constructs an actual all-prime cyclotomic rank-five fold and its sharp rank-six boundary when retaining more of the active diagram.
