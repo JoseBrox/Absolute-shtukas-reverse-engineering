@@ -794,3 +794,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-326](../checkpoints/CP-326-native-two-q-ports.md): Separate joint folded observations from their two native marginals.
 - [CP-327](../checkpoints/CP-327-five-nonlinear-port-interactions.md): Prove robust nonlinear coexistence and incompatibility.
 - [CP-328](../checkpoints/CP-328-nonlinear-ninth-native-branch-sections.md): Measure actual native branch and bipolar restrictions of nonlinear cuts.
+- [CP-329](../checkpoints/CP-329-beal-protective-linked-orders.md): Protect the genuine Beal link through a successor deletion.
