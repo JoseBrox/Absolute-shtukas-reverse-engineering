@@ -82,6 +82,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **The bit symmetries act on the models.** [CP-148](checkpoints/CP-148-refining-cube-symmetry.md) makes flipping a bit or permuting the four sites an actual map, not just a symmetry of the numerical answers. The refined rational grids keep their earlier supported tests. This is the symmetry of the four-dimensional cube, not every possible relabeling of its sixteen vertices.
 
+**One crossed comparison now agrees.** [CP-152](checkpoints/CP-152-nonlocal-crossed-repair.md) changes how one frame meets another without changing either frame's own tests. The two designated score pairs then have the same joint distribution in the limit, and the specified arithmetic tests of those scores agree too. This is one repaired comparison, not a way to make all mixed tests agree at once.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.

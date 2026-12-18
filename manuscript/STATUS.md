@@ -617,3 +617,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-149](../checkpoints/CP-149-parity-torsion-realization.md): arbitrary prescribed integral torsion with a full four-edge formula; separate exhaustive three-row TU classification. No divergence theorem for normalized prices.
 - [CP-150](../checkpoints/CP-150-paired-two-layer-beal-pivots.md): exact shared-column paired order-one and conormal reads in actual untilt slots. No global Beal result or reconstruction of the untilt rings.
 - [CP-151](../checkpoints/CP-151-alpoge-finite-prime-band.md): exact compact positive filter, conditional fixed-field transfer, and a sharp local-data information radius. The prime power estimate and global analytic implications remain open.
+- [CP-152](../checkpoints/CP-152-nonlocal-crossed-repair.md): literal shared masks and a repaired named crossed bivariate law, including fixed two-score Smith arithmetic. Not all mixed tests.
