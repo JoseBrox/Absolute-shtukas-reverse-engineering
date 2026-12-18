@@ -404,3 +404,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-249](../checkpoints/CP-249-native-root-marks-and-saturation.md) determines when the marked root pairings recover line-diagonal relative lengths and gives an actual coherent counterexample when line maps do not span the primitive plane integrally.
 
 [CP-250](../checkpoints/CP-250-sparse-continuity-and-triadic-beal.md) separates finitely many marked conductor tests from simultaneous recovery of the whole module, and gives a new actual weighted triadic family with a sharp bounded-depth anchor.
+
+[CP-251](../checkpoints/CP-251-subleading-mean-diagnostic.md) distinguishes the actual leading-tail-balanced phase by a subleading conditional mean discrepancy, with an exact logarithmic rate.
