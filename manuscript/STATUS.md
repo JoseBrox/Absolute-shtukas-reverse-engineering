@@ -798,3 +798,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-330](../checkpoints/CP-330-moving-nonlinear-ray-common-orbits.md): Construct nonlinear moving-ray orbits and recover universal physical ports.
 - [CP-331](../checkpoints/CP-331-invariant-independent-partition-catalogue.md): Classify independent invariant observation pairs.
 - [CP-332](../checkpoints/CP-332-frozen-m-modulated-ordinary-payload.md): Compute the sharp frozen-covariance payload budget with variable shear gaps.
+- [CP-333](../checkpoints/CP-333-beal-successive-witt-root-tower.md): Make genuine Beal receiver deletions and root refinements coexist.

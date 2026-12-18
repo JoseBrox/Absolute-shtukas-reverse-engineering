@@ -568,3 +568,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-331](../checkpoints/CP-331-invariant-independent-partition-catalogue.md) classifies all physically independent pairs in the full catalogue of individually invariant partitions.
 
 [CP-332](../checkpoints/CP-332-frozen-m-modulated-ordinary-payload.md) certifies genuine frozen-numeric nonconstant-shear families and computes their exact optimal ordinary payload budget.
+
+[CP-333](../checkpoints/CP-333-beal-successive-witt-root-tower.md) constructs exact protective successive-deletion and root-refinement orders and computes sharp linked D/X ranks in the named models.
