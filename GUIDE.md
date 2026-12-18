@@ -58,6 +58,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **CP-124.** [A tagged model](research/intrinsic-comparison/scattered-mixed-pair.md) repairs one crossed comparison but breaks another basic one. This points to a specific limitation of scalar corrections, not to an impossibility of a common geometry. The [checkpoint](checkpoints/CP-124-crossed-tests-and-integral-refinements.md) separates this experiment from the positive transport and Witt results.
 
+**CP-125.** [On a fixed rational grid](research/intrinsic-comparison/finite-grid-witness.md), one finite calculation now certifies which primes can contribute loss. No finite list of primes is yet known to work across all grid refinements or arbitrary curved cuts.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
