@@ -306,3 +306,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-196](../checkpoints/CP-196-crossed-extreme-tail-match-and-finite-mismatch.md) matches the corrected extreme tails on both readings and exhibits an explicit ordinary finite cut that still differs.
 
 [CP-197](../checkpoints/CP-197-nested-native-prime-escape.md) derives the exact moving-prime age correction and shows on one nested genuine native tower that inherited-grade equality is not enough for prime tightness.
+
+[CP-198](../checkpoints/CP-198-repaired-borrower-families.md) redoes the whole-family scalar exclusion after the graph-reader repair, and constructs a different-weight local fit that passes the necessary outgoing inequality without claiming an outgoing zero.

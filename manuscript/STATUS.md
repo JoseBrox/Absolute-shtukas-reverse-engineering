@@ -663,3 +663,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-195](../checkpoints/CP-195-exact-transport-and-projective-compression.md): sharp elliptic literal transport precision, cheaper individual projective packets, and common connected-cover and period-rank boundaries.
 - [CP-196](../checkpoints/CP-196-crossed-extreme-tail-match-and-finite-mismatch.md): an active tail exchange matches covariance and extreme residual laws but fails explicit finite ordinary and tagged tests.
 - [CP-197](../checkpoints/CP-197-nested-native-prime-escape.md): exact moving-prime age criterion and coherent bounded-price native tower with escaping first layers.
+- [CP-198](../checkpoints/CP-198-repaired-borrower-families.md): full stated scalar-family obstruction for corrected readers, and a lighter local fit that evades its necessary inequality.
