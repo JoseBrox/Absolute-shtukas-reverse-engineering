@@ -2,11 +2,11 @@
 
 **Building absolute shtukas as a common foundation for arithmetic comparison**
 
-**Research status — CP-144.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
+**Research status — CP-145.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
 
 [Short guide](GUIDE.md) · [Main manuscript](manuscript/README.md) · [Current technical synthesis (Ch. 66)](manuscript/66-adelic-bodies.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Status ledger](manuscript/STATUS.md) · [Bottlenecks](BOTTLENECKS.md) · [Current assignments](mailbox/CURRENT.md).
 
-The three sixteen-letter matching frames now share [one finite integral model for their balanced tests](checkpoints/CP-139-cyclotomic-balanced-bits.md). It preserves the four bit scores and their site permutations at every prime. The [local projection grids](checkpoints/CP-140-nested-and-saturated-grids.md) can now be refined compatibly. The unbalanced marks and general changes of alphabet are still open.
+The three sixteen-letter matching frames now share [one finite integral model for their balanced tests](checkpoints/CP-139-cyclotomic-balanced-bits.md). It preserves the four bit scores and their site permutations at every prime. The [local projection grids](checkpoints/CP-140-nested-and-saturated-grids.md) can now be refined compatibly. On a [specified symmetric scaffold](checkpoints/CP-145-symmetric-summed-prices.md), its fixed supported tests now have convergence for the sum of the arithmetic losses, not just at one prime at a time. The unbalanced marks and general changes of alphabet are still open.
 
 ## Current foundations at a glance
 

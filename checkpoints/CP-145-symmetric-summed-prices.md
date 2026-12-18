@@ -1,0 +1,9 @@
+# CP-145: one symmetric integral scaffold with a summed arithmetic budget
+
+18 December 2026 · Main/D · D-019 · F0.7a/F0.7b
+
+- [The anchored matching model](../research/intrinsic-comparison/anchored-matchings.md) allows two fixed opposite flags on each pair without changing the unrestricted packet-only readings on a disjoint matching. Mixed tests involving the specified bit masks have their own supported-model targets.
+- [The palette construction](../research/intrinsic-comparison/equivariant-palette-limit.md) realizes a genuine site-permutation action on a common four-axis lattice with all six edge packages. The products indexed by distinct palettes exactly realize every specified fixed test. The repeated-palette proportion is at most \(\binom{k}{2}/m\). The construction retains all fixed-depth readouts and admits a noncanonical integral operator-algebra limit on the named support diagram.
+- [The summed-price theorem](../research/intrinsic-comparison/equivariant-palette-summed-prices.md) bounds the total log-prime weighted error in the positive Smith layers by that same small proportion, after separating rational rank loss. It also controls the arithmetic penalty uniformly over real ordered rewards and attains regularized Euclidean row averages **on the same objects** for the fixed polynomial scaffold.
+
+This supplies a common arithmetic budget, not just pointwise agreement at primes. It concerns a fixed finite catalogue of block-additive supported tests (and declared primitive extensions); it does not include arbitrary operators that exchange palette blocks as factors in those tests, a uniform bound through changing refinements, nor comparison of all prescribed physical unbalanced charts. The genuine site group in the balanced four-bit example is \(S_4\), not arbitrary \(S_{16}\) relabeling.

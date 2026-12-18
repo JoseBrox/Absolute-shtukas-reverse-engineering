@@ -78,6 +78,8 @@ Coefficient Frobenius is distinct from Galois Frobenius. The finite ramified rea
 
 **Restrictions can agree on arithmetic without agreeing as maps.** In [CP-141](checkpoints/CP-141-colored-cyclotomic-quotients.md), removing pieces named by different flags in either order gives the same quotient, but the maps differ by a root of unity. The difference cannot be removed while keeping all the prescribed flag images in this particular family.
 
+**One budget across all primes.** [CP-145](checkpoints/CP-145-symmetric-summed-prices.md) builds a common model for six edge packages with actual four-site symmetry. For a fixed collection of supported tests, the small error still tends to zero when added across all primes and depths. This concerns the integral costs beyond rank loss, not an unrestricted budget for every chart.
+
 ## Where to start contributing
 
 1. Read [Chapter 65](manuscript/65-witt-frobenius.md) and [Chapter 66](manuscript/66-adelic-bodies.md), followed by [CP-121](checkpoints/CP-121-interacting-packets-and-completion.md) for the active foundational objects and scope.
