@@ -474,3 +474,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-284](../checkpoints/CP-284-supported-parity-detector.md) separates a genuine retained carry from supported spectator deletion and measures the exact inherited and recomputed readout on one global weighted branch.
 
 [CP-285](../checkpoints/CP-285-signed-direction-sharp-parity-count.md) reduces any proposed four standalone parities in the stipulated signed-direction carrier to two exact support cases with incompatible budgets. The earlier triangle attains the sharp count.
+
+[CP-286](../checkpoints/CP-286-folded-external-graph-readout.md) computes the exact external graph-read closure of the actual nonmonomial fold, including a sharp two-port augmentation and the dependence on the chosen matching anchor.

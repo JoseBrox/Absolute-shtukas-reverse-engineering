@@ -751,3 +751,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-283](../checkpoints/CP-283-primitive-folded-alphabet-rechart.md): exact integral double parity rechart and pure symmetry with precise limits for spectator sheets and singleton transport.
 - [CP-284](../checkpoints/CP-284-supported-parity-detector.md): genuine retained-coordinate detector on actual parity sheets; exact inherited/primitive gap and visible Tor correction.
 - [CP-285](../checkpoints/CP-285-signed-direction-sharp-parity-count.md): sharp maximum of three standalone parity supports in the named even signed-direction incidence family.
+- [CP-286](../checkpoints/CP-286-folded-external-graph-readout.md): sharp integral external read augmentation and compatible matching restrictions under the actual nonmonomial fold.
