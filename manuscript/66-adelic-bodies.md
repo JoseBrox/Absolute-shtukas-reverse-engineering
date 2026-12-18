@@ -206,3 +206,5 @@ At fixed rational grids [the generic block witness](../research/intrinsic-compar
 **One finite integral witness.** On a fixed rational grid [CP-128](../research/intrinsic-comparison/finite-grid-joint-witness.md) realizes the chosen finite list of exact rational and local readings on one finite model. The construction is simultaneous across primes and depths, but not a uniform finite-real comparison or a solution to the nonlinear chart obstruction.
 
 [CP-129](../checkpoints/CP-129-revised-chart-and-local-rewards.md) gives a noncommuting partial repair of the merged-quarter test, but proves the limitation of independent edge residuals at the next calibration. On fixed rational grids the integral witness also gives all anchored determinant valuations for the chosen sources. This makes no claim about real covolumes for the joint witness.
+
+[The tagged two-site Gauss comparison](../research/intrinsic-comparison/gauss-tagged-rows.md) identifies actual local pivot measures and bounds their adelic loss by weighted successive integral indices on one prescribed finite-grid object. It does not identify the general three-site or multicloud tensor comparison.

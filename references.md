@@ -719,3 +719,8 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 ## CP-131 · Further theorem source
 
 - Andrew Sutherland, [*The further theorems*](https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html#manytermabc), check record for ManyTermAbc, independently checked readable edition of Alpöge–Anonymous–Claude. [The residue-Frobenius comparison](research/intrinsic-comparison/many-term-radical-frobenius.md) pins the standalone statement, bridge, original proof correspondence and the Mathlib finite-place normalization.
+
+## CP-132 · Direct operations in the released papers
+
+- OpenAI, [*Simultaneous adelic comparison and arithmetic tensor geometry*, December 14 pinned source](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex), A1, A3, A4 and A5. The [tagged-row calculation](research/intrinsic-comparison/gauss-tagged-rows.md) pins the corresponding Schanuel follow-up source and its restricted row comparison.
+- OpenAI, [*Beal's conjecture and primes of order three*, December 14 pinned source](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L1420-L1535), for the compatible bracket, untilt kernel and first-order coefficient calculations compared in [Witt coherent domains](research/intrinsic-comparison/witt-coherent-domains.md). The released formal proof is a distinct argument.
