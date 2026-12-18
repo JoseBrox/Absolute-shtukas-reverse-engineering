@@ -418,3 +418,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-256](../checkpoints/CP-256-nonuniform-parity-star.md) keeps the original physical bit cuts and changes the residual law to add a quartet of singleton parity carries. It shows separately which split/split comparison this repairs and which mixed tests still fail.
 
 [CP-257](../checkpoints/CP-257-glazer-projected-jet-and-compression.md) computes the least arithmetic precision for supplied projected Glazer jets and a sharp width bound in the actual Laurent anticommutator template, without claiming the missing simultaneous packet comparison.
+
+[CP-258](../checkpoints/CP-258-three-prime-beal-pivot-witnesses.md) shows that the connected mixed model preserves completed pivot minima but can fail to supply a global upper minimizing column. Two rational coefficient pieces suffice, sharply, for the explicit three-prime fibre.
