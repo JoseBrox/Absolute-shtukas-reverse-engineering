@@ -785,3 +785,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-317](../checkpoints/CP-317-three-ray-tag-primitive-graph-observers.md): Identify the sharp graph observer for three actual ray tags.
 - [CP-318](../checkpoints/CP-318-resonant-frozen-m-retiming.md): Create an exact resonance while preserving all original numerical comparisons.
 - [CP-319](../checkpoints/CP-319-port-stable-product-catalogue.md): Classify all port-stable products in the mixed linear catalogue.
+- [CP-320](../checkpoints/CP-320-beal-shared-opposition-chart.md): Build one integral Beal opposition chart with genuine linked Witt jets.
