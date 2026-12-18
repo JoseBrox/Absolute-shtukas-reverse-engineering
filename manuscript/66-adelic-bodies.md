@@ -320,3 +320,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-205](../checkpoints/CP-205-native-six-edge-symmetry-and-tightness.md) distinguishes a common relative line twist with genuinely all-edge escape from an unshifted symmetric four-site tensor with sharp grade persistence.
 
 [CP-206](../checkpoints/CP-206-dense-finite-gaussian-cut-steering.md) permits an arbitrary finite translated cluster alongside the previous exact cuts. The sharp spectator-controlled loss of steering radius separates the finite theorem from a full-law limit.
+
+[CP-207](../checkpoints/CP-207-power-free-boxes-and-height-boundary.md) compares exact local Smith root counts with labelled finite box density for the product and a nonlinear determinant. The box placement and coefficient scale cannot be discarded.
