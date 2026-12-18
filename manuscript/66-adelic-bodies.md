@@ -576,3 +576,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-335](../checkpoints/CP-335-active-rank-four-bipolar-boundary.md) constructs the genuine no-new-tag bipolar phase and proves exact physical-ray and retained-private-rank obstructions.
 
 [CP-336](../checkpoints/CP-336-third-active-reveal-five-orbit.md) constructs the third genuine active orbit with exact full table tests and separates old physical from new private restriction counts.
+
+[CP-337](../checkpoints/CP-337-modulated-frozen-m-parity-boundary.md) proves the broader variable-gap parity boundary and its rare-cohort refinement using exact checked endpoint estimates.
