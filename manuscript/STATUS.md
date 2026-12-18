@@ -615,3 +615,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-147](../checkpoints/CP-147-glazer-kummer-estimates.md): restricted moving Kummer frames and exact prime-radical trace geometry with maximality at odd primes. No general Proposition U measurements.
 - [CP-148](../checkpoints/CP-148-refining-cube-symmetry.md): rational supported refinements, exact cube action and sharp finite projection tradeoff. No arbitrary physical alphabet descent.
 - [CP-149](../checkpoints/CP-149-parity-torsion-realization.md): arbitrary prescribed integral torsion with a full four-edge formula; separate exhaustive three-row TU classification. No divergence theorem for normalized prices.
+- [CP-150](../checkpoints/CP-150-paired-two-layer-beal-pivots.md): exact shared-column paired order-one and conormal reads in actual untilt slots. No global Beal result or reconstruction of the untilt rings.
