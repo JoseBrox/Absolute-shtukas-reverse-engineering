@@ -1,0 +1,55 @@
+# Exterior-private repair and an exact obstruction to a contrast-moving radical
+
+We widen the [finite $8\times4$ calibration](finite-crossed-richer-grid.md) in two different directions. A sparse **cell-diagonal** gauge mixes a target-visible private scalar with the old source register and exactly repairs the formerly forbidden interior cut at $X=-.465,Y=-2$, without touching any old named target cut. A sharper **negative** result covers arbitrary genuinely cross-cell triangular gauges preserving the literal lower physical masks: their triangular radical cannot improve the crossed comparison, even after allowing arbitrary diagonal blocks. This distinction avoids counting a term that moves contrast but has no repairing effect.
+
+## 1. Exact positive escape outside the old exterior-local class
+
+Order the sites by target matching, with physical bit labels $(a,b,c,d)\in\{-,+\}^4$; inside source singleton endpoints are $a,c$. Let $z_e,z_f\in\{-,+\}$ denote the two private three-class scalar levels, with numerical values $\pm1/2$. The rank labels are $(m_e,m_f)\in\{0,1\}^2$ for the two parity multiplicity halves and $h\in\{0,\ldots,15\}$ in the one reused $H$ register. These give the effective basis of dimension $4096$; any spectator multiplicity from the bit-cell realization just tensors with the identity. Keep both old cyclic phases $k=2,4$ with equal copies and the same definitions of the two target chart scores. Let $X_k$ here mean the source using the outside bit $b$ (not the phase index), so its low comparison is with free parity on $e=(a,b)$ and its high comparison uses $f=(c,d)$.
+
+After each old phase make the following transpositions of actual coordinate basis vectors. Treat the signs of $z$ in these displays as $\pm1/2$.
+
+* In physical cell $(-,+,-,-)$, for $r=0,1,2$ and $m_e=0,1$, exchange
+$$
+     (z_e,z_f,m_f,h)=(-,-,1,3+r)
+                \quad\longleftrightarrow\quad(-,+,0,r).
+$$
+There are six exchanges. The low parity graph at $Y=-2$ is selected in the old $z_f=-$ fibre and absent in $z_f=+$; its contrast partner of the first slot has $H$ label $3+r+k$, which still lies in the $X=-.465$ cut there. The selected $X$ rank moves into that low graph, gaining one in the low comparison. The high $Y$ half in this physical cell selects $m_f=0$, so the same exchange loses one there. The complementary source using $d$ includes all its hidden ranks at these positions, hence the exchange does not affect it.
+* In physical cell $(-,-,+,-)$, for each of the eight $(z_f,m_e,m_f)$ exchange $(z_e,h)=(-,11)\longleftrightarrow(+,12)$. This leaves the low reading unchanged and loses one in the high comparison: the selected $h=11$ leaves the graph-bearing $z_e=-$ fibre, and its original graph partner is selected; the (d)-selected complementary source excludes that partner. There are eight exchanges.
+* Include the reflections exchanging the two target edges, including their private and multiplicity labels. These operate in two different physical cells and give the exact reflected correction for the complementary outside bit.
+
+All 28 transpositions are disjoint. The six double-effect exchanges and eight high-only exchanges contribute $+6$ in low and $-14$ in high for each complement. This can also be read directly from the supports: the possible graph partners moved by the reflected construction use different $H$ ranks and give no interaction with the listed support changes. For each baseline phase $k=2,4$, the old absolute low/high ranks $280,300$ become $286,286$ on dimension $4096$. Thus the newly equal normalized intersection rank is $143/2048$. The [exact checker](../../computations/check_crossed_gauge_escape.py) certifies these counts using the rational enclosure of $p$.
+
+This is an integral coordinate permutation preserving every literal physical bit projection, and hence **also** the physical contrast projections. It is not a contrast-moving map. It escapes the previous exterior-local obstruction because it mixes the private scalar $z_e$ or $z_f$ with the hidden scalar $H$, and some exchanges also move a parity multiplicity coordinate. Those private score cuts in the target chart are conjugated together with the parity flags, so all of that chart's finite tests remain exactly the same by one common conjugacy; nothing in the other charts is changed. At every **old** $Y$ level in the $8\times4$ table the two endpoints of each transposition are in the same whole/empty contribution, or in the same undisturbed coordinate block (the private variable moved by that transposition is irrelevant for the other edge's parity cut). Thus the old named target **subspaces** remain literally fixed, as the checker verifies, not merely their old rank tests. We repair one extra cut pair for both complementary comparisons; this is not an assertion that the entire $8\times5$ rectangle with the new $Y$ level matches.
+
+Every $Y$ cut in the construction is spanned by disjoint coordinate lines and disjoint primitive pair-sums (graph columns); a permutation preserves that property. Its sum with any coordinate $X$ cut is primitive, since after modding out the selected coordinate axes each remaining line has disjoint support and a unit coefficient. The new comparison therefore has the same two-flag primitive and all-prime arithmetic at the repaired pair of levels. Tensoring with copies preserves every normalized statement and keeps the same phase rule. Conversely any common corrective gauge $Q$ on the effective dimension $B$ that changes the low/high gap by $20/4096$ must have $\mathrm{rank}(Q-I)/B\ge10/4096$: an individual intersection rank can change by at most $\mathrm{rank}(Q-I)$ by projecting the moving columns modulo the fixed $X$. Thus a sublinear-rank perturbation of tensor amplifications will not produce this fixed coarse repair. The 28-swap construction is sparse, not claimed globally minimal.
+
+## 2. Genuine contrast mixing: the whole triangular radical is non-repairing
+
+For the strongest interpretation of literal physical masks as the commuting coordinate **projectors**, a mask-preserving gauge is cell diagonal, so genuine physical contrast mixing is impossible at the outset. The following treats the strictly larger interpretation in which only the named lower physical **cut sublattices** must be preserved. An integral gauge preserving these four lower unary cuts has block matrix supported on $v\le u$ in the Boolean product order of physical cells (source $u$, target $v$). It factors as $Q=UP$, with $P$ its invertible cell-diagonal blocks and $U=1+N$ strictly descending in the physical order off the diagonal. The converse also holds for these cuts and for all common down-set masks. The blocks of $P$ below are **arbitrary**, including mixing the hidden, both private scalar, and parity multiplicity coordinates. $U$ can change the physical contrast and cross the chart-private scalar fibres; it need not be a coordinate permutation or a sum of commuting elementary shears.
+
+We prove that at $X=-.465$ and each forbidden $Y=-2,-1,2$, the high rank after $UP$ is exactly the high rank after $P$ alone. The low rank is unchanged for $Y=-2,2$, and can only decrease for $Y=-1$. It follows that a purely contrast-moving triangular correction cannot realize the desired increase of low-minus-high rank, even with an arbitrary additional cell-diagonal gauge. In particular the positive construction of §1 operates by the diagonal enlargement, not by a hidden use of the radical.
+
+Here is a field-independent filtration argument. Work on one comparison, and put $Y'=PY$. Grade the ambient cells by their total Boolean weight. Both $X$ and $Y'$ are direct sums of homogeneous subspaces for that grading. The graph part of $Y$ connects only the two opposite contrast cells of an edge, which have the same weight and identical exterior bit values; conjugating within each cell by $P$ still preserves this property. Since $U$ is the identity on associated gradeds, filtration of the intersection proves
+$$
+                   \dim(X\cap UY')\le \dim(X\cap Y').
+$$
+
+For the equality criterion call a physical cell **safe** if either:
+1. it is wholly contained in $X$;
+2. it is wholly contained in the baseline $Y$ (and hence in $Y'$); or
+3. it is a contrast cell whose partner cell is wholly in $X$, and the projection of baseline $Y$ onto it is surjective.
+
+In the third case surjectivity means each private score half in that cell is either full, or carries the selected parity graph half, so surjectivity survives arbitrary $P$. Every vector supported in that safe cell has a $Y'$ lift supported on it and its partner; the partner is safe by (1). For each of the cuts under study, the exact checker also verifies that the safe cells are downward closed, independently of the diagonal gauge. Let $S$ be the sum of all safe cells. We have
+$$
+                       S=(X\cap S)+(Y'\cap S),
+           \qquad      S=(X\cap S)+(UY'\cap S).
+$$
+The first identity follows by the supported lifts, and the second by the same identity on associated gradeds and downward triangular elimination inside $S$, which is $U$-stable. If every strict descendant of a cell that can support part of $X\cap Y'$ is safe, then $N(X\cap Y')\subseteq S$. Any old intersection vector can consequently be adjusted by an element of $UY'\cap S$ to lift its old coset modulo $S$ into $X\cap UY'$. The intersection dimension within $S$ is unchanged by the two displayed sum identities. Thus the total dimension is at least its old value, and the filtration upper bound gives equality.
+
+It remains to certify the stated cell condition, independently of $P$. For a given source cell, nonzero projection of $X\cap Y'$ is possible only when its $X$ cut is nonzero and some private score state selects part of $Y$. If that cell is a contrast cell in which no private state selects the *entire* cell, its graph projection also needs nonzero $X$ in the partner cell. These tests, and the safe-cell tests, only use the original scalar cut counts at each physical cell and the flags' support. The exact checker evaluates the sixteen cells: all three high comparisons have **no** unsafe strict descendant of a possible source; low has none at $Y=-2,2$, and only the two directed links
+$$
+        (-,+,-,+)\to(-,+,-,-),\qquad (+,-,-,+)\to(+,-,-,-)
+$$
+at $Y=-1$ (written with active parity on the first two sites). The general nonincrease bound suffices there. This proves the no-go for the entire triangular radical, not just for tested rank-one shears. It also addresses possible multi-step use of an incomparable graph partner, which cannot be dismissed by checking only rank-one perturbations. In the safe-cell proof every graph lift stays in the same downward-closed $S$.
+
+The no-go is a finite statement for these scores. It leaves open other score assignments and the native Gaussian full-law repair. It also tells where to look for a true extension: change the exterior/private geometry inside physical cells (as in §1), or change the literal shared-mask requirement; merely inserting arbitrary downward contrast couplings cannot improve this interior obstruction.

@@ -639,3 +639,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-171](../checkpoints/CP-171-pinned-six-edge-depth-transfer.md): four-copy pinned depth transfer, exact six-edge attachment, and odd-prime splitting with opposite-word pins.
 - [CP-172](../checkpoints/CP-172-translated-a5-prime-band-readout.md): two-channel compact Artin hypotheses and finite-certified-strip translated order readout, with explicit gap and detuning bounds.
 - [CP-173](../checkpoints/CP-173-parity-only-six-edge-alias-transfer.md): exact preservation of the unpinned triangle transfer on six active parity edges, including dyadic layers.
+- [CP-174](../checkpoints/CP-174-crossed-private-repair-and-triangular-boundary.md): literal old-cut preservation with a repaired interior comparison, and exact non-improvement for downward physical-cell gauges.
