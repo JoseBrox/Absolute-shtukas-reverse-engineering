@@ -536,3 +536,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-315](../checkpoints/CP-315-beal-effective-marked-ratio-windows.md) gives a primitive-recursive uniform bound for the marked real ratio-window witness on the actual source elliptic family.
 
 [CP-316](../checkpoints/CP-316-beal-good-prime-pivot-optima.md) derives exact original good-prime pivots and sharp opposite local effects realized simultaneously on actual marked Beal fibers.
+
+[CP-317](../checkpoints/CP-317-three-ray-tag-primitive-graph-observers.md) computes exact primitive and sparse graph observer costs for the actual three-tag phase and compares full typed versus weighted projected retention.

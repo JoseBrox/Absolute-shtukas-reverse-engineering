@@ -782,3 +782,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-314](../checkpoints/CP-314-three-tag-common-product-detector.md): Restore both projected reads with a genuine three-tag detector.
 - [CP-315](../checkpoints/CP-315-beal-effective-marked-ratio-windows.md): Make the marked Beal ratio-window selection effective.
 - [CP-316](../checkpoints/CP-316-beal-good-prime-pivot-optima.md): Compute the exact good-prime pivots and stronger marked weights.
+- [CP-317](../checkpoints/CP-317-three-ray-tag-primitive-graph-observers.md): Identify the sharp graph observer for three actual ray tags.
