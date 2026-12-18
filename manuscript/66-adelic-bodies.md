@@ -382,3 +382,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-238](../checkpoints/CP-238-three-edge-star-and-compound-test.md) realizes one common 37-mark covariance table on three incident edges. No independent fill repairs the older even-carrier design; a new carrier does. Carrying a free bit on the singleton, rather than the split, gives an explicit failed comparison beyond the named table.
 
 [CP-239](../checkpoints/CP-239-relative-native-frobenius-square.md) constructs genuine relative Adams–Verschiebung maps on the typed root charts and computes the exact defect when the independent restriction comparison is required to commute.
+
+[CP-240](../checkpoints/CP-240-prime-witness-and-root-norm-jets.md) gives sharp prime-witness complexity for exact determinant lengths and a separate native comparison: numerical root norm jets determine the restricted determinants of a supplied form at a sharp precision.
