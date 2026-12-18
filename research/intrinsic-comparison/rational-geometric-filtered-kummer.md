@@ -1,0 +1,33 @@
+# Common evaluation lattices for rational geometric Kummer data
+
+The [elliptic construction](elliptic-picard-kummer-smith.md) and the [filtered monomial observer](elliptic-kummer-filtered-aliases.md) extend to arbitrary finite lists of nonzero rational functions on a smooth proper geometrically integral variety \(X/\mathbf Q\). Let \(W_1,\ldots,W_m\in\mathbf Q(X)^\times\). Work with their inverse-limit Kummer observation including the cyclotomic coordinate; choose all roots through one compatible divisibility system. After normalizing the independent translation directions, let their number be \(k\). The common \(\binom{D+k+1}{k+1}\) optimal rows exist at every degree \(D\), with one degree-filtered family at all primes. This is a finite algebraic evaluation result; it does not transfer analytic measurements or the Schanuel proof.
+
+## 1. Principal saturation eliminates all nonconstant Kummer divisibilities
+
+Let \(L\subset\operatorname{Div}(X)\) be spanned by the \(\operatorname{div}(W_j)\), and \(S=(L\otimes\mathbf Q)\cap\operatorname{Div}(X)\) its saturation on the finite support. Let \(P=S\cap\operatorname{Prin}(X)\). Then \(L\subset P\subset S\), with \(S/L\) finite. Choose a basis \(D_i\) of \(P\) and \(h_i\in\mathbf Q(X)^\times\) such that \(\operatorname{div}h_i=D_i\). The quotient of \(W_j\) by the corresponding product of \(h_i\) has trivial divisor and is therefore a nonzero rational constant: regularity in codimension one on normal \(X\) gives global invertibility, and geometric integrality and properness give global constants \(\mathbf Q\). Factoring the constants gives
+\[
+ W_j=(-1)^{\sigma_j}\prod_{\ell}\ell^{A_{\ell j}}\prod_i h_i^{B_{ij}},
+ \qquad \sigma_j\in\{0,1\}.
+\tag{1}
+\]
+Only finitely many positive prime factors \(\ell\) occur.
+
+If a product of the \(h_i\) times a positive rational constant is an \(N\)th power over \(\mathbf Q(X)\mathbf Q(\mu_N)\), its divided divisor is integral over \(\mathbf Q\): constant extension is finite étale, so splitting a prime divisor does not multiply orders. The divided divisor \(D\) is principal after base change. It is already principal on \(X\), since \(\mathcal O(D)\) becomes trivial and flat scalar extension commutes with its global sections. A nonzero section over \(\mathbf Q\) pulls back to a nonzero constant section under a trivialization, so is nowhere vanishing before extension as well. Thus \(D\in P\); in the \(D_i\) basis this forces every \(h_i\)-exponent to be divisible by \(N\). After dividing away the corresponding function power, the remaining root of a constant lies in \(\mathbf Q(\mu_N)\) by geometric integrality.
+
+The remaining annihilator over \(\mathbf Q(\mu_N)\) consists precisely of the familiar rational squareclass tests. A positive real \(N\)th root of a positive rational in this abelian field generates a Galois subfield of \(\mathbf R\). Its conjugates are real \(N\)th roots, so it is rational for odd \(N\), and for even \(N\) its degree is at most two and its square is rational. Prime valuations then force the constant exponent vector modulo \(N\) to be zero, or, when \(N\) is even, \((N/2)c\) for a binary vector \(c\), whose squareclass must have conductor dividing \(N\). Conversely these conditions supply precisely the square roots. Taking finite annihilators gives the exact affine orbit and its actual inverse limit, with the free \(h_i\) directions and the quadratic signs on the rational-prime registers. In particular the algebraic geometry can have a torsion obstruction to *raw* divisor saturation; it creates no further exponent constraint once the principal lattice \(P\) is used.
+
+For an effective presentation on a curve this reduces to finitely many principality tests, not computation of the entire Picard group: compute the finite quotient \(S/L\), test a representative of each class for principality, and recover \(P\) by integer lattice operations. These divisors on a curve have degree zero, so the exact test is nonvanishing of \(H^0(X,\mathcal O(D))\), with any nonzero section giving the function. This is a reduction to Riemann–Roch computation over the supplied curve, not a complexity bound for that computation.
+
+## 2. Negative constants are a cyclotomic shear, not an extra axis
+
+For positive-prime and \(h_i\) phases collected in a row \(u\), let \(A_+\) be their exponent matrix in (1) and let \(k=\operatorname{rank} A_+\). The nonnegative-sign observer first has phase vector \(y=uA_+\). Take the compatible root \((-1)^{1/N}=\zeta_{2N}\). Its phase at this level is \((\chi-1)/2\bmod N\), using the character on \(2N\)th roots. Thus, in the full inverse limit, the signed observer is
+\[
+        (\chi,y)\longmapsto
+        \bigl(\chi,y+\sigma(\chi-1)/2\bigr).
+\tag{2}
+\]
+The expression is integral on the actual domain; at 2 it is not an integral ambient polynomial change in the coordinates \((\chi,y)\). This causes no issue for *equality of generated lattices*: degree-\(\le D\) evaluation after (2) is a fixed \(\mathbf Q_p\)-linear map on evaluation rows with coefficients depending on \(D,\sigma\). The image of a generated \(\mathbf Z_p\)-lattice is generated by the images of the same rows, even for a nonintegral matrix when all resulting rows of the domain are integral. The reverse affine shear is also degree-preserving over \(\mathbf Q_p\); no rank is gained or lost. The minimum degree rank is the number of monomials in \(\chi\) and \(k\) independent active phases. At fixed dyadic depth \(n\), (2) requires recording the cyclotomic character through \(2^{n+1}\); if only \(2^n\) is observed, project after allowing the next digit. At odd depths the quotient by 2 is already defined.
+
+Finally apply the [filtered monomial construction](elliptic-kummer-filtered-aliases.md) to the unsigned observations: it depends only on the linear visible quadratic code and its prime support, not on the names of the augmented free functions. Each surviving pure-dyadic positive squareclass is 1 or 2; independent odd-support directions are assigned odd-prime pivots, and all remaining variables are in the explicit nested dyadic core. Carry the resulting rows through (2). The same countable degree filtration and full separate-prime generation follow. This argument does not identify an analytic frame, nor does it assert that every Smith order stays unchanged under (2).
+
+**Scope.** The rational constant hypothesis is essential for this shared minimum statement as proved. With nonrational base constants, even a pure cyclotomic observer can require a surplus row; see the [quadratic-base obstruction](quadratic-base-shared-cyclotomic-rows.md). The relevant distinction is whether the cyclotomic projections are coupled already before any translation observations.
