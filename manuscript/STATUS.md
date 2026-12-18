@@ -799,3 +799,4 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-331](../checkpoints/CP-331-invariant-independent-partition-catalogue.md): Classify independent invariant observation pairs.
 - [CP-332](../checkpoints/CP-332-frozen-m-modulated-ordinary-payload.md): Compute the sharp frozen-covariance payload budget with variable shear gaps.
 - [CP-333](../checkpoints/CP-333-beal-successive-witt-root-tower.md): Make genuine Beal receiver deletions and root refinements coexist.
+- [CP-334](../checkpoints/CP-334-second-active-nonlinear-orbit.md): Extend the nonlinear atlas without enlarging the private module.

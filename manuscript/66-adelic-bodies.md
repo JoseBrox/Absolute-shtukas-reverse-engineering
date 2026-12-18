@@ -570,3 +570,5 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-332](../checkpoints/CP-332-frozen-m-modulated-ordinary-payload.md) certifies genuine frozen-numeric nonconstant-shear families and computes their exact optimal ordinary payload budget.
 
 [CP-333](../checkpoints/CP-333-beal-successive-witt-root-tower.md) constructs exact protective successive-deletion and root-refinement orders and computes sharp linked D/X ranks in the named models.
+
+[CP-334](../checkpoints/CP-334-second-active-nonlinear-orbit.md) adds a second actual moving nonlinear orbit on the same active register and computes a sharp distinction between compatible and universal private ports.
