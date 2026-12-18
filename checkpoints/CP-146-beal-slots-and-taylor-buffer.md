@@ -1,0 +1,7 @@
+# CP-146: exact coupled Beal slots and a finite Taylor-kernel buffer
+
+18 December 2026 · Main/D · D-019 · F0.7a/F0.8 · base 5d2f5ed3341f1911aff9242643369829749c1947
+
+[Integral gluing in the shared Beal column](../research/intrinsic-comparison/beal-integral-slots-and-jet-stability.md) gives the actual conductor across the chosen untilt slots and the ordered, weighted defect from their pair interactions. Its weighted cost can remain bounded while the power of \(p\) needed to annihilate the whole gluing defect grows. The note gives two sufficient dominance regimes for the genuine order-one and order-two lifts. For exactly [two order-one observations](../research/intrinsic-comparison/beal-two-order-one-slots.md) it computes all pivots, including examples in which separate preferences give the wrong shared-column value. It does not replace the paper's order-two paired tests.
+
+Separately, a finite valuation-ring matrix can be perturbed and then restricted to its exact saturated kernel if the perturbation clears a pivot buffer and the rank stays fixed. The resulting transported kernel and the exact observable-depth bound provide a finite analogue of an ambient-before-kernel step of the p-adic Schanuel paper. The reproducible integer checker includes examples showing why the buffer cannot be omitted. This is not a reconstruction of the analytic comparison or a proof of either headline theorem. The Beal paper and the distinct formal proof remain separate.
