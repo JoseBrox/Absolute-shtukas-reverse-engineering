@@ -710,3 +710,11 @@ On the [placed setwise atlas](../research/intrinsic-comparison/projected-read-pa
 In the [primitive-27 split orbit](../research/intrinsic-comparison/split-linked-unit-width-descent.md), truly descended repaired tuples have a linked raw lift exactly when their anchor does. Descending only the shared reduced data leaves extra independent differences between children and, at the larger width, a divided-half defect. The joint trace and cross-deck comparison retains information that per-child decks alone miss.
 
 For [supplied Gaussian-rational graph inputs](../research/intrinsic-comparison/glazer-gaussian-threshold-gap.md), grouped squared comparisons either cancel exactly or have a primitive-recursive gap. This provides a stage bound on the scoped strict-failure tests against a rational or exponential-rational threshold. It does not choose inputs or cover a free period slot.
+
+### CP-376. Stationary operators, chosen lifts, and a relation circuit
+
+The [stationary slot algebra](../research/intrinsic-comparison/stationary-slot-operator-algebra.md) classifies a common linear matrix on every chart of the placed atlas. Before taking a finite quotient, the generated algebra permits precisely block-circulant matrices with a typed row-sum congruence. At bad primes some additional matrices act nontrivially on the finite sections and do not lift, while other nonlifting matrices have no new effect on sections.
+
+For [chosen raw lifts](../research/intrinsic-comparison/chosen-raw-lift-descent.md), descent of the repaired value only guarantees that good lifts exist. The exact raw obstruction remembers horizontal comparisons and an anchor sign comparison. A canonical affine mean fixes the horizontal comparisons, while the actual sign swap rules out an equivariant choice of vertical correction.
+
+On [one supplied Gaussian graph](../research/intrinsic-comparison/gaussian-graph-relation-fibres.md), exact relation fibres give one coefficient model at all primes if the frequency labels are retained. Cutting the supports can break gluing already at the first three-point fibre. Actual exponential equality and equality of the finite Taylor surrogate are distinct even on this circuit.

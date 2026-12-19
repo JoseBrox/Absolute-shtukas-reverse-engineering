@@ -749,3 +749,7 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 ## CP-375 · Effective thresholds on fixed exponential graph inputs
 
 - Elliot Glazer and collaborators, [*Primitive Recursive Schanuel*, pinned source](https://github.com/elliotglazer/astra-6-3-math/blob/f85acaa66a368c350b9083ea1793fdc5fc294115/exponential-graph/manuscript/exponential-graph.tex); [*Peano Proofs*, pinned IΣ₁ Schanuel manuscript](https://github.com/elliotglazer/peano-proofs/blob/4aa5f754bbace47d3ea7793a054ec2d2ddf68df7/releases/v1.28.0/schanuel-isigma1.tex). The [fixed-input threshold note](research/intrinsic-comparison/glazer-gaussian-threshold-gap.md) states the specific tests compared and independently gives the explicit Hermite estimate.
+
+## CP-376 · Prescribed graph circuit and Taylor surrogate
+
+- [Pinned Peano (ISigma_1) Schanuel numerical source](https://github.com/elliotglazer/peano-proofs/blob/4aa5f754bbace47d3ea7793a054ec2d2ddf68df7/releases/v1.28.0/schanuel-isigma1.tex), numerical sentence defining (E_B). The [fixed graph relation note](research/intrinsic-comparison/gaussian-graph-relation-fibres.md) uses the source's exact Taylor definition and distinguishes its approximate inequalities from equality of actual exponential graph values.
