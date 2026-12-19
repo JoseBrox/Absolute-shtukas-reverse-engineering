@@ -34,8 +34,11 @@ since \(B^2\) and \(2Bx\) lie in \(J_5\).
 It is zero on the old dyadic carrier. In the actual shifted
 dyadic carrier, put \(x=w^4 a\). Only
 \(2w^8 a_0^2\) survives, at physical exponent 23;
-the cross term goes into \(4I_9\subset J_5\) and the next
-square into \(2I_{10}\subset J_5\).
+in the embedded order the cross term goes into \(4I_9\subset J_5\)
+and the next square into \(2I_{10}\subset J_5\). In shifted saturation
+the coefficient expansion can advance by \(U\) rather than \(w=U^2\).
+The cross and higher square terms then lie in \(4U^{17}T\) and
+\(2U^{18}T\), respectively, both in the saturated \(J_5=U^{24}T\).
 The coefficient Frobenius is bijective on \(O/2\), so exactly
 one leading reciprocal coefficient per exposed short pair is
 needed, once the tag is visible. Signed zero-total inputs

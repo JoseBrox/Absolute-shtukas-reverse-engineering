@@ -180,10 +180,7 @@ rows in each chart have negative compensation score
 \(F-2(p+4q)+2a_0\) since \(2a_0-8q>0\).
 Thus on the five shared physical coordinates the two actual
 upper cutoffs are precisely
-\(\langle H_
-u,s+H_
-u+L_
-u\rangle\), \(\nu=0,1\).
+\(\langle H_i,s+H_i+L_i\rangle\), \(i=0,1\).
 Their intersection is zero, their source projections agree,
 and their sum is primitive by the target minor on the four
 target rows. The old literal joint upper cut on \(i_0,i\)

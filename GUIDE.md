@@ -33,6 +33,8 @@ to vanish is a third test. A [real best fit](research/intrinsic-comparison/real-
 
 For the [pure pair rules](research/intrinsic-comparison/four-site-parity-graph-receiver.md), draw an edge for each pair being compared. Three pairs in a chain admit one shared basis for the pure rules; keeping the original low, middle and high grades breaks this. Three pairs with one common center can keep the grades as well. This does not yet include every marked operation.
 
+In one [worked four-step example](research/intrinsic-comparison/common-active-filtered-comparison.md), any two of the three matching charts can share a basis, but no basis works for all three at once. We can still record their different cuts in one integral model. Sharing a model does not require making every cut look the same.
+
 ## Three concrete tests
 
 1. **Can one integral object work at every prime?** Yes for a
