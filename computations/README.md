@@ -26,6 +26,8 @@ python3 computations/check_four_star_incidence_descent.py
 python3 computations/check_carried_star_spectator_descent.py
 python3 computations/check_common_active_filtered_comparison.py
 python3 computations/check_multiphase_active_atlas.py
+python3 computations/check_multiphase_mixed_intersection.py
+python3 computations/check_multiphase_projection_records.py
 ~~~
 
 The CP-391 command also runs the CP-390 descriptor checker and the CP-283
@@ -45,6 +47,12 @@ triadic residue lanes. Run `python3 computations/check_real_cubic_two_deletion_p
 (standard library) for the real cubic fixture, its exact local orders,
 its rational frame bounds and the supplied-integer height gate. The
 uniform cubic count is proved in the research note, not by the replay.
+
+For the all-digit mark and the packet sensor, also run
+`python3 computations/check_all_digit_native_mark_sparsity.py` and
+`python3 computations/check_window_sensor_chart_assignment.py`. The latter
+replays the CP-391 placement and needs SymPy. Neither test checks an
+analytic window limit.
 
 ## Arithmetic differential checks
 

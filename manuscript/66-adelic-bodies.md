@@ -836,3 +836,11 @@ The [multiphase atlas](../research/intrinsic-comparison/multiphase-active-atlas.
 The [third-digit receiver](../research/intrinsic-comparison/third-digit-graded-receiver.md) gives exact finite observations on the monic retimed source. Keeping the embedded relative mark retains a triadic product contribution that the saturated receiver cannot see. This does not produce a same-ring Frobenius.
 
 The [real cubic comparison](../research/intrinsic-comparison/real-cubic-two-deletion-places.md) derives the optimized height inequality on a restricted family in the real cubic subfield of the seventh cyclotomic field. Two independently placed real coordinates can contribute to the loss from deleting a term, with a matching sharp supremum. The exact sieve and the source height gate are separate from the finite fixture.
+
+### CP-394. Hidden endpoints, persistent Witt carries and a cubic sensor
+
+The [mixed-intersection receiver](../research/intrinsic-comparison/multiphase-mixed-intersection.md) separates two problems. One can align the labelled copies of a common source without recovering endpoint information lost by projecting each chart first. On the named literal masks the retained-coordinate record is exact, with a different example involving two projections on distinct words.
+
+The [all-digit calculation](../research/intrinsic-comparison/all-digit-native-mark-sparsity.md) uses the genuine Witt polynomials on the placed monic rails. Dyadic addition keeps a predecessor carry at every level, whereas the embedded triadic product has only a finite list of nonzero digit marks. Reading an earlier combined output is not the same as retaining its operands.
+
+The [cubic window test](../research/intrinsic-comparison/window-sensor-chart-assignment.md) aligns the actual labelled seed observation across a declared sum of packets. Two assignments with the same aggregate source and the same quadratic data differ in the cubic read. This is a finite coefficient comparison, not the limiting window price.
