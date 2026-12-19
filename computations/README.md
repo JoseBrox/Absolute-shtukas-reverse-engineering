@@ -530,3 +530,5 @@ The [reciprocal tensor-square construction](../research/intrinsic-comparison/six
 Run `node computations/check_sixteen_letter_fourth_axis_complement.js` for the [eight complementary geometry signatures](../research/intrinsic-comparison/sixteen-letter-fourth-axis-complement.md): physical shear compositions, all 21 unit comparisons, and the exact positive weights.
 
 The [reciprocal exterior restrictions](../research/intrinsic-comparison/sixteen-letter-reciprocal-exterior-cuts.md) have deterministic Node replays under `computations/reciprocal-exterior/`, for the integral nonzero-tail construction and the isolated zero-tail obstruction modulo three.
+
+See the [pure tensor obstruction](../research/intrinsic-comparison/sixteen-letter-functorial-tensor-obstruction.md) and the three deterministic Node scripts in `computations/pure-tensor-obstruction/` for the coupled rank identities, square rows and characteristic checks.
