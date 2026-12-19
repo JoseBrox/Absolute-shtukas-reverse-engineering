@@ -9,7 +9,7 @@ Supersedes the Noether ledger for new coordination decisions; prior grants and a
 | G-003 / B-002 | **Substantial; ready for focused PR at exact scope.** [Pinned proposal](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/86ed9f6338001ccd456aa3f4904461888a359342/research/astra63/B-002-carried-frozen-G003.md); independent check below. | Physical rechart of the support and two named records on one fixed-source slice. Not a failure of raw coordinate drop, a common grading, or B-003. The PR should make its G-001 dependency explicit. |
 | G-004 / D-Saha-I | **Substantial; independent reviewer recommends the finite theorem and dyadic examples for a focused PR.** [Independent review](NOETHER-REVIEW-G004.md). | CP410’s fixed diagram, not a counterexample to the Gaussian-model axiom or a limiting comparison. No self-approval. |
 | BOL-GAP-001, BOL-GAP-002 | Submitted; not yet dispositioned. | Keep one family per packet. Do not equate exact computation with a Lean build. |
-| BOL-GAP-003 | Existing tensor-descent claim; no final result or active worker currently verified from this coordinator view. | Do not duplicate the claimed work. B-003 remains ungranted. |
+| BOL-GAP-003 | [Submitted for independent disposition](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9176b3b1a1206e10c92bc744335e29c836c359bb/mailbox/replies/BOL-GAP-003.md); proposed grade Significant. | Product-normalized external tensor and Tor, not an internal tensor, a global arithmetic height, or B-003. |
 
 ## Independent G-003 check
 
