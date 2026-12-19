@@ -2,6 +2,8 @@
 
 **Historical baseline: 16 December 2026, through CP-122.** For the later proof record, jump to [recent checkpoint updates](#recent-checkpoint-updates). The [CP-121](#cp-121-current-status) and [CP-122](#cp-122-current-status) entries give the foundation and contribution status at that baseline. See [Chapter 66 §17](66-adelic-bodies.md#17-evaluation-degree-and-the-cp-122-boundary) for the next shared-bit-flag target. The original harmonic rational kernel, full alphabet action, general intrinsic planar comparison and full arithmetic foundation remain open. The older entries preserve the scope of each checkpoint; later entries may resolve or correct earlier gaps.
 
+**Current first priority: open.** See the [common comparison on the original sixteen letters](../MASTER_PLAN.md#sixteen-letter-foundation) for the proved overlap, missing mixed comparisons, and acceptance criteria. The original harmonic rational comparison remains a separate open problem. Finite tests, results for modified flags and independent arithmetic theorems do not establish this priority unless a comparison to the original objects is proved.
+
 Vocabulary:
 - **Known:** established background with a suitable reference.
 - **Proved here:** a complete mathematical argument is written here; independent review and formal verification are separate fields.

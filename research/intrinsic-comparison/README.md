@@ -70,7 +70,7 @@ For a proposed comparison, record the following on the actual source and target.
 - Establish a nontrivial theorem on these native objects, or a precise realization theorem that makes an external theorem apply. Show a prediction/test of the original geometry that was not inserted into the definition of the numerical invariant.
 - Record the proof dependencies. In particular, removing the December ATG/ACH conclusions must not remove the proof of any claim labeled independently proved. A verified transfer using them can still contribute to a unified theory, but it does not independently establish them.
 
-The decisive promotion test remains a genuinely nonzero actual weight-four comparison with all original support and both marked maps/homotopies, independently specified finite-real metrics and a new useful arithmetic comparison bound. The existing P0, RAG-P1, AHE-P1 and F0.8 gates retain their meaning. Do not assume the target height inequality, a free positivity axiom, or a universal norm estimate equivalent to it.
+For the original supported weight-four route, the decisive test remains a genuinely nonzero comparison with all original support and both marked maps/homotopies, independently specified finite-real metrics and a new useful arithmetic comparison bound. This is not a prerequisite for proving the leading common-foundation comparison by a different route. The existing P0, RAG-P1, AHE-P1 and F0.8 requirements retain their meaning. Do not assume the target height inequality, a free positivity axiom, or a universal norm estimate equivalent to it.
 
 ## First intrinsic results (CP-086)
 

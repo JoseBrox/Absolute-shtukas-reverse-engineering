@@ -7,6 +7,8 @@ matching its notation. This is an open research programme, not a
 finished definition of absolute shtukas or a proof of the announced
 global results.
 
+The first unresolved step in the present construction is the [common comparison on sixteen letters](MASTER_PLAN.md#sixteen-letter-foundation). The three groupings share the four bit flags. What is missing is one integral model for using the other flags together, with compatible maps and arithmetic and real estimates. The results below are contributions to that problem or independent theorems on explicitly stated domains; none replaces it.
+
 ## Start here
 
 1. **Get the idea.** The [short guide](GUIDE.md) starts with sixteen words and shows why matching their names does not make their arithmetic agree.
