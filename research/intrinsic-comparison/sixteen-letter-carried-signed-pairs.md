@@ -60,3 +60,22 @@ For the real comparison, equip the replica coordinates with their standard ortho
 The construction can be made equivariant under physical relabeling by taking regular copies, carrying the chosen parameters and all named cuts together; a common choice of exponents, translation and replica length suffices since the labelled lists are finite. The signed comparisons obtained this way may have a nontrivial integral index at finite stages. They do have rational exactness, the stated bounded total index, and uniform fixed-depth limiting ranks. The argument does not prove a simultaneous literal signed atlas: in particular a family of kernels for different bit cuts need not furnish commuting projections or preserve the full signed score convolutions.
 
 The [scalar-cell tensor obstruction](sixteen-letter-signed-tensor-modes.md) shows that the elementary signed forms cannot simply be assigned to all six edges of a single literal frame, even with arbitrary correlated choices. Independent-star defects would force the wrong plane rank for complementary triangles.
+
+## Commuting projections for two compatible carried partitions
+
+Let $T=\langle x,b\rangle$ and $T'=\langle x',b'\rangle$ be complementary physical two-planes. Use the actual complementary hyperplanes $K=\langle b,T'\rangle$ and $K'=\langle b',T\rangle$. The primitive two-copy construction for the particular partners $b,b'$ gives commuting projections between the two factors, by using separate two-copy indices. This statement concerns the partner-dependent kernels, not the shared-all-partners affine interpolation.
+
+The base retractions $e,e'$ can be taken to commute. On the five-vertex graph, retractions onto active root lines kill the other active root line, since it is in the corresponding $K$; zero and full cuts are trivial. On the character-basis block, if either counted observation is outside $H$, its rank-one cut meets the other cut trivially and both retractions preserve the other's cut. Hence both composites vanish. If both observations are inside $H$, write $y_0=k|_H,\ y_0'=k'|_H$ for the defining forms of $K,K'$, and $s=(-1)^{y_0(t_0)}$, where $q_{t_0}$ is any outside line in $K$; define $s'$ in the same way. On character rows $f_y$, the two formulas fix a row when its corresponding bit equals one, and otherwise add the corresponding character $y_0$ or $y_0'$ to the row label with coefficient $-s$ or $-s'$. Since $y_0(x')=y_0'(x)=0$, these rules commute. On $v$, both composite values are
+\[
+  \frac{(1-s)(1-s')}{2}\sum_{\{y:\,y(x)=y(x')=1\}} f_y.
+\]
+This follows by pairing $y,y+y_0$ or $y,y+y_0'$ in the two sums. The integral joint decomposition of two commuting idempotents gives commuting induced retractions on exterior degrees, exterior thresholds, tensor-square upper sums and duals.
+
+On the regular copies choose the retractions equivariantly with the physical labels. The shear for $T$ fixes $x'$, preserves $K'$, and commutes with the shear for $T'$, so it commutes with the other retraction. The same holds in the reverse direction. Thus the two-copy formula for either factor, including its polynomial inverse on the parity cut, commutes with the formula for the other factor on distinct ancillary indices. This gives simultaneous integral signed splits on the same positive carrier.
+
+In particular both projections preserve the other's signed and positive cuts and intrinsic discrete steps. On any preserved word $W$ in the tested flags, the rank of $Y\cap W$ is $r(W)-r(X\cap W)$; for the two compatible kernels,
+\[
+ r(Y\cap Y'\cap W)
+ =r(W)-r(X\cap W)-r(X'\cap W)+r(X\cap X'\cap W)
+\]
+whenever the projections preserve $W$. The elementary signed product intersections in the selected grades follow by these subtractions from the calibrated positive ranks; the same direct splittings give the prescribed fixed-depth leakage on the selected restrictions. This is not a classification of every mixed signed lattice word, and does not prove that the partner-dependent kernels agree with a single four-bit decomposition in all three pairings.
