@@ -16,7 +16,7 @@ $(2:1)$; no source inequality is used here.
 
 ## Exact transfer of the observable
 
-Use [Alpöge–Anonymous–Claude condition 260](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/EffectiveHeightBounds/FormHeights/ComputableComputableCondition.lean#L48-L63),
+Use [Alpöge–Anonymous–Claude condition 260](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/EffectiveHeightBounds/FormHeights/ComputableComputableCondition.lean#L55-L69),
 not condition 255. Its simplex forms are the three coordinate forms and
 their sum, whose evaluations on the tail are the three tail entries and
 $-x_0$. Every three distinct forms are independent (determinant

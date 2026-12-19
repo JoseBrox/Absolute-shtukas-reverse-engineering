@@ -47,6 +47,7 @@ to vanish is a third test. A [real best fit](research/intrinsic-comparison/real-
    with first bit 1 and keeping words with last bit 1 both keep
    `1001` and both miss `0110`. Two neighboring charts can each lift
    the same patches, yet force different values for the missing word.
+   Even when the readings paste, the [best fills under a chosen size rule](research/intrinsic-comparison/two-mask-optimizer-gluing.md) can disagree with the union: both cuts can choose the same missing value while the visible pairs force another.
 3. **Can we multiply without losing that agreement?** On the
    [named scalar slots](research/intrinsic-comparison/slot-product-and-marked-pasting.md),
    taking the span of products of a fixed degree commutes with gluing

@@ -1,10 +1,10 @@
 # Reciprocal transport of the actual Beal D flags
 
 The pinned source uses
-[short and long flag vectors](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L817-L835),
-[good-prime D contact](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L1925-L1953)
+[short and long flag vectors](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L885-L902),
+[good-prime D contact](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L2072-L2085)
 and an
-[actual weighted pair of Fontaine inputs](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L1415-L1486).
+[actual weighted pair of Fontaine inputs](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L1483-L1510).
 Here we compare their exact local rows, including successive kernels at
 any **declared** width. The source itself uses only its one- and two-read
 profiles. Neither an extra term in its gain nor a result about the

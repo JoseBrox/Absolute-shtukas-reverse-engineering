@@ -163,3 +163,5 @@ within its own target fibre in either model. Multiplying back by
 6 gives the physical slots.
 
 [Exact reproduction](../../computations/check_discrete_literal_metric.py) checks the corresponding finite identities and placed controls.
+
+[Lean verifies the cyclotomic difference Gram and axis rigidity](../../computations/formal/cp381/GramMixedRigidity.lean) on the coefficient grid. The embedding and ideal identifications are the separate written proofs.

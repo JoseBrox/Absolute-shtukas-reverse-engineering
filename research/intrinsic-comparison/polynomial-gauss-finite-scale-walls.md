@@ -3,7 +3,7 @@
 Work in the actual two-site [integral polynomial atlas](polynomial-gauss-atlas.md)
 of site distance \(w>0\), with a fixed integral Laurent matrix \(T\)
 of formal rank \(q\). The pinned
-[OpenAI A5](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L1264-L1310)
+[OpenAI A5](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L1402-L1414)
 gives an upper bound using whole Newton prefix groups. Here we
 compute an exact two-site scale law, and show that even an actual
 selected survivor tensor cannot always determine the finite-place
@@ -104,7 +104,7 @@ Thus the first switch occurs at 1 for \(T_1\) and 2 for \(T_2\).
 At scale two their values are \(\log(3/4)\) and \(\log(1/2)\).
 
 This example satisfies the actual
-[deformation budget and prefix rules](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L1223-L1279):
+[deformation budget and prefix rules](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L1321-L1379):
 take one full-prefix state with added \(U\) weight \(\log2\),
 mass \(\lambda\), and log radii \((0,\log2)\).
 It has geometric value \(C_i=\log(3/2)\) and Frobenius
@@ -123,7 +123,7 @@ inputs. The discarded rank is at most
 finite value of the exact survivor tends to \(\log2-\lambda\log2\).
 The same is the normalized value of the entire selected coefficient.
 Consequently the source's
-[selected-coefficient inequality](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L1374-L1396)
+[selected-coefficient inequality](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L1482-L1495)
 is strictly separated from equality by \(\log(3/2)\) for \(T_1\)
 at scale two and attains equality for \(T_2\). Even giving the
 exact whole survivor, not just its A5 budget, cannot distinguish
@@ -131,7 +131,7 @@ them. The higher-weight prime-unit face is extra information.
 
 ## An actual moving weight reveals an otherwise silent wall
 
-From the source illustration \(\mathrm{diag}(1,U,V)\) take
+From the [source illustration](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L1382-L1399) \(\mathrm{diag}(1,U,V)\) take
 the integral row and column compression
 \[
  T=\begin{pmatrix}M+U&M\\M&M+V\end{pmatrix},\qquad M=p^a.

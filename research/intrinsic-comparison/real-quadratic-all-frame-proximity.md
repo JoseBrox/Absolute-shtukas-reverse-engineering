@@ -5,7 +5,7 @@ complex place and the measured three-coordinate tail reaches the
 same maximum as the full four-term vector. On the same formal
 four-term simplex we now give a real quadratic fibre where this
 property genuinely fails. We compute the precise correction in
-the pinned [condition 260](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/EffectiveHeightBounds/FormHeights/ComputableComputableCondition.lean#L48-L63),
+the pinned [condition 260](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/EffectiveHeightBounds/FormHeights/ComputableComputableCondition.lean#L55-L69),
 and prove its scoped inequality without the general source theorem.
 
 Let \(K=\mathbb Q(\sqrt2)\), \(O=\mathbb Z[\sqrt2]\),

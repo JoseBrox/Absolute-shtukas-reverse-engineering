@@ -302,3 +302,5 @@ those carried charts, or the literal original cuts, not an
 identification of fixed-word values across weight changes.
 
 [Exact controls](../../computations/check_cp385.py) verify the real projection, mask sets, selected good-prime roots, and scalar residue fixtures. The stated finite and variational identities are proved above.
+
+**Lean certificates.** [The two metric projections and seam squares](../../computations/formal/cp385/MetricProjection.lean), [primitive residual and clearing identities](../../computations/formal/cp385/PrimitiveProjection.lean), [selected-total algebra](../../computations/formal/cp385/SelectedTotal.lean), [monic depth identities](../../computations/formal/cp385/MonicSelectedDepth.lean), and [finite placement and residue fixtures](../../computations/formal/cp385/PlacedMasks.lean) check these parts of the argument separately. They do not formalize the whole marked geometry or establish an inherited adelic metric.
