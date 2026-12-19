@@ -67,6 +67,8 @@ The prescribed values violate it by $1/36-(9/28)(1/12)=1/1008$. The same inequal
 \]
 dimensions of mixed defect altogether. Terms outside the allowed degree range are zero. The joint plane rank of that summand is bounded by $4\binom{d-4}{k-2}/\binom dk$, regardless of the cycle: each complementary pair of retained graphic triangles still splits into two planes, and all other pairs contribute zero. There are finitely many actual choices of cycle and ordering and each mixed defect is nonnegative. Thus their normalized sum tending to zero forces the total contribution of the bad summands to the average joint plane rank to tend to zero. This argument does not assume bounded ambient dimension or a positive lower bound on the mass of any fixed exterior degree.
 
+A [mixed integral construction](sixteen-letter-plane-product.md) outside the class attains the native plane entries but still fails the scalar entries. Thus the obstruction is specific to the stated exterior constructions, not to the required numerical plane entries themselves.
+
 The result is a rational obstruction for these models, not for general integral marked subspaces. In particular it does not identify a general obstruction to the full sixteen-letter comparison.
 
 The six-cycle witness was derived and independently checked within the Ultra team. The finite span bound was replayed independently using the determinant bound above. No formal verification is asserted.
