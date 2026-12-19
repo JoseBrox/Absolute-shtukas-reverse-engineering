@@ -43,3 +43,5 @@ Run the [exact replay](../../computations/check_sixteen_letter_calibrated_tensor
 
 
 An independent reconstruction used 3,920 native factor bases and checked 20,160 actual marks in the primitive subspace decompositions, then recomputed the uncompressed 40 rows and the exact nonnegative weight endpoint. It obtained the same column and weights.
+
+The [rank-824 variant](sixteen-letter-seven-partner-summand.md) retains the calibration at the same $1/25$ weight and verifies all seven partner isomorphisms on one axis of each carried copy.
