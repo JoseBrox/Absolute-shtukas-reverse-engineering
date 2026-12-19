@@ -536,3 +536,5 @@ See the [pure tensor obstruction](../research/intrinsic-comparison/sixteen-lette
 Run `node computations/check_sixteen_letter_four_sign_cells.js` for the [four sign-cell comparison](../research/intrinsic-comparison/sixteen-letter-four-sign-cell-comparison.md): exact rational probabilities, the two rooted carries, and the double-negative Smith witness.
 
 Run `node computations/check_sixteen_letter_reciprocal_coordinate_retractions.js` for the [reciprocal coordinate retractions](../research/intrinsic-comparison/sixteen-letter-reciprocal-coordinate-retractions.md): physical regular orbit, native marks, and unit partner bijections for three decorations and their duals.
+
+Run `node computations/check_sixteen_letter_third_axis_preserved_mark.js` for the [third-axis preserved-mark obstruction](../research/intrinsic-comparison/sixteen-letter-third-axis-preserved-mark.md): exact ranks on the physical carried mark and on the fixed signed cut.
