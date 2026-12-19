@@ -542,3 +542,5 @@ Run `node computations/check_sixteen_letter_third_axis_preserved_mark.js` for th
 Run `node computations/check_sixteen_letter_four_cell_covariance.js` for the [four-cell covariance comparison](../research/intrinsic-comparison/sixteen-letter-four-cell-covariance.md): outward-rounded exact bounds on the signed-quartile covariance.
 
 Run `node computations/check_sixteen_letter_third_axis_two_marks.js` for the two-mark third-axis obstruction. The isolated zero-tail exterior obstruction also has an exact rational replay in `computations/reciprocal-exterior/verify_zero_tail_rational.py`.
+
+Run `node computations/check_sixteen_letter_four_cell_band_derivative.js` for the [positive interval of native quarter thresholds](../research/intrinsic-comparison/sixteen-letter-four-cell-native-band.md): exact outward derivative and hazard-ratio comparisons at the zero row.

@@ -16,3 +16,5 @@ Write z=Y/√2, so the base density is standard normal φ. The six subprobabilit
 
 
 Independent exact replay reproduced the covariance bounds with integer endpoints at scale $10^{33}$, including the location of each quartile boundary strictly inside the quadrature range. One fixed test of the remaining joint-law discrepancy takes $t=2\sqrt{s}$ and $d=t/p$. The refilled conditional upper tail of $U$ is at most $8\overline\Phi(2)<2/7$, whereas the native Gaussian conditional tail exceeds $1/2$ on $Y>d$. The native $(U>t,Y>d)$ mass exceeds the modified mass by more than $(3/14)\Pr(Y>d)>1/7500$. The exact zero-threshold image-length witness is unchanged.
+
+A [further comparison](sixteen-letter-four-cell-native-band.md) preserves the unaltered Gaussian upper-cut law on a nonempty interval of quarter thresholds, with the same covariance and all four finite sign-cell arithmetic comparisons. It still does not preserve the full pair law.
