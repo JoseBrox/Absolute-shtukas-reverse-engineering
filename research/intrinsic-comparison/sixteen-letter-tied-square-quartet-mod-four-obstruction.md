@@ -1,0 +1,19 @@
+# A mod-four obstruction for the fixed tied-square quartet
+
+The [exact characteristic-two comparison](sixteen-letter-tied-square-commuting-quartet-characteristic-two.md) on the original tied-square quartet can give three simultaneous partner isomorphisms. It does not lift to an isomorphism modulo four in the following fixed architecture, even if the marked port coefficients are allowed to vary away from either of the displayed characteristic-two witnesses.
+
+Take either of the [two integral high half-shears](sixteen-letter-integral-half-shears-on-high-tied-square.md) for \(q_1\) on \(7\to6\), either lower literal tail-\(2\) or tail-\(10\) shear on \(3\to2\), the corrected fourth-head diagonal maps on \(7,6\), and the original fourth-head diagonals on \(3,2\). Keep the original tied-square charts, all actual carried marks, and the literal head images. In the first-head gauge allow arbitrary fourth-head values in all three actual same-shared-sign port spaces \(7\to3,\;6\to2,\;7\to2\), of widths \(1544,1548,900\), respectively. The third port is allowed even though it vanishes in both characteristic-two witnesses.
+
+**Proposition.** The high \(P_5\to X_4\) restriction of any such mod-four comparison reduces to a map of rank at most \(54\) in its actual rank-\(63\) physical bases. Consequently the high restriction is not a unit modulo four or over the integers. This does not exclude other diagonal gauges, different first-head data, or larger mixed carriers.
+
+## Actual carried equations and necessary residue constraints
+
+Let \(F\) and \(L\) denote the fixed high and lower first-head blocks, and let \(H,B,Z\) denote the three normalized fourth-head ports in order. The three actual blocks whose carries must be checked are \(H,\ B,\ Z+BF-LH\), in the corresponding raw matrix convention. Impose all generator–annihilator pairings for each actual \(K_4\) mark on these whole blocks. The resulting integer system has \(3{,}992\) variables and \(14{,}458\) nonzero rows before repetitions are removed.
+
+Perform exact elimination modulo four, using odd entries as unit pivots. A resulting row which is entirely even, represented by \(2r\) modulo four, forces \(r\cdot x=0\) modulo two for any lifted solution. This is a necessary condition, not division by two as an equivalence modulo four. Reducing the original rows gives rank \(3{,}756\); adding all independent divided constraints raises the rank to \(3{,}866\), for each of the four high/lower gauge choices. Thus every actual residue of a mod-four solution belongs to a necessary binary space of dimension \(126\). This need not be the entire liftable set. In particular neither of the displayed characteristic-two witnesses lies in that necessary space for its matching gauge.
+
+## A common kernel of the entire necessary comparison space
+
+Construct the physical high \(P_5\) basis with its original slot \(7\) and slot \(3\) generators, and the actual fourth-head image basis, both of size \(63\). The high comparison matrix is affine in the surviving residue coefficients. Take its baseline and its variations on a basis of all \(126\) directions. Stacking their source row functionals has exact rank \(54\). Thus a single nine-dimensional source subspace is killed by **every** comparison in the necessary residue space. This calculation uses the original complete bases and does not infer a maximum from sampled lifts. Rank \(54\) is attained at a point of the necessary binary space; we do not claim that this point itself lifts to a mod-four solution.
+
+The [independent replay](sixteen-letter-tied-square-quartet-mod-four-obstruction.py) reconstructs the raw marked equations and performs a separate bit-plane elimination modulo four. It independently computes the necessary kernel in the actual physical basis. The primary obstruction is due to the signed construction worker, with the separate exact bit-plane and primitive comparison audit by the paired reviewer.
