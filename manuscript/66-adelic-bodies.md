@@ -692,3 +692,7 @@ On the [placed setwise atlas](../research/intrinsic-comparison/literal-bit-pasti
 In the [two actual centered refinements](../research/intrinsic-comparison/refined-raw-width-guard-transport.md), the raw cubic read $h$ becomes $A-h$ at one step, for an additive invariant $A$. The marked backward norm consequently requires the inverse coordinate change, which cancels only after two steps. The extra read cannot be removed by a uniform additive recentering.
 
 The [Gaussian fibre](../research/intrinsic-comparison/gaussian-same-fibre-capped-height.md) preserves the full product point while split prime ideals carry asymmetric marked states impossible by rational scalar extension. The exact shortest relation and positive-density capped height comparison are proved in this fibre. Finite marked records still do not determine unseen overflow.
+
+### CP-373. The first multiplicative envelope of the marked atlas
+
+For the [declared scalar slot product](../research/intrinsic-comparison/slot-product-and-marked-pasting.md), on a marked pair of weight $k$ the generated total corrections are $J_k=2I_{2k}+I_{k+7}$. Local closure then pasting only matches totals modulo $J_4$; closure after global pasting requires the long totals to agree modulo $J_5$ as well. Their exact difference is $(J_4/J_5)^2$. Homogeneous spans of any one degree still paste. Old normalized reciprocals retain a factor of $U^k$ in this product, and adjoining a scalar unit gives a separate dyadic condition.
