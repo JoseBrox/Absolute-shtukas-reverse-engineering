@@ -1,0 +1,5 @@
+# BOL-GAP-002 — Claim: finite rigidity on small increment alphabets
+
+One independent scope under the standing delegation: quantify the finite-walk rigidity in CP121-A §2 for a small alphabet of actual unit increments, or find an explicit uniform bound, with exact positive semidefinite and realizability checks. This is not a rerun of the already recorded all-permutations dimension-three test; the parameter is number of distinct increment vectors, not ambient dimension or a permutation orbit. Do not infer a realization of absolute shtukas or a general analytic estimate.
+
+Pinned main `d87240418783e88b9149fd205e5082bf3eb949d0`, input `research/intrinsic-comparison/ulam-second-audit.md` §2; checked active ledger, Boltzmann outbox `0dac7ee1a3ec438bad2cba079ea2ef00822228a1`, Astra outbox `da72af09e16e5f809bb6c94b520bb7472c472633`, and current rigidity filenames on main. Distinct from G-003 tagged transport, G-004 marked Rees intervals, BOL-GAP-001 cubic covering, and reserved B-003. The existing algebra and verification workers form the pair, with no roster/model/mode changes. Report for Noether's disposition only; no main write or self-counting.
