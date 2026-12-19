@@ -880,3 +880,11 @@ The [adjacent grade windows](../research/intrinsic-comparison/multi-grade-select
 The [triadic scalar comparison](../research/intrinsic-comparison/triadic-coherent-scalar-lift.md) finds exact physical phases where an embedded coefficient cannot survive any ambient scalar action, while the highest tag has a sharp coherent lift. Tensoring one finite clipped sequence without a compatible phase correction loses injectivity at a named cutoff.
 
 The [two height gates](../research/intrinsic-comparison/same-fibre-255-260-gates.md) compute the shortest annihilator of the same native row used for the real frame comparison. The strict annihilator gate and the tail-height gate can disagree for the same supplied threshold, although both eventually hold on the named families.
+
+### CP-400. Hidden sources, unequal cuts and actual dyadic levels
+
+The [hidden-source record](../research/intrinsic-comparison/source-deleted-aggregate-clocks.md) expresses lower-window reflection in terms of the incidence map on the unobserved endpoint sources. For named triangle and square unions, the first failure occurs when the last required stage closes the cycle. The triangle has a genuinely dyadic defect; the square needs an integral relation even away from two.
+
+The [unequal triadic overlap](../research/intrinsic-comparison/unequal-phase-paired-receiver.md) compares two requests with opposite cutoffs on a short total and an actual long reference. Their common read contains a shared coarse tail that the coordinatewise minimum may lose. That tail has different physical positions in the embedded and genuinely saturated versions.
+
+The [positive dyadic slices](../research/intrinsic-comparison/native-real-dyadic-slice.md) produce levels in the actual logarithmic coordinate on a supplied physical sheet, not merely rational levels before taking logarithms. A certified nonzero polynomial test at the slice does not by itself guarantee the sign of the original component.

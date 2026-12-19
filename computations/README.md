@@ -73,6 +73,8 @@ For the uncompressed finite sensor run python3 computations/check_uncompressed_j
 
 For the triadic lift and the same-fibre height comparison run the CP-399 scripts check_triadic_coherent_scalar_lift.py and check_same_fibre_255_260_gates.py in this directory. The finite controls check the particular tag lanes and supplied fixtures, not a global lift or source height theorem.
 
+For CP-400, run `check_source_deleted_aggregate_clocks.py`, `check_unequal_phase_paired_receiver.py`, and `check_native_real_dyadic_slice.py` from this directory. They verify the named arity, caps, and supplied real branch.
+
 ## Arithmetic differential checks
 
 Run `python3 computations/check_arithmetic_differentials.py`. An equivalent local Python calculation was executed on the full specified range: 6,856 ordered primitive triples with $3\le c\le150$, including 6,792 explicit two-coordinate congruence-kernel enumerations for modulus at most 32. The saturation factor was at most 7 in that range (attained at $(1,127,128)$). This is finite evidence for the elementary identities, not evidence that the desired asymptotic slope bound holds. Exact rational arithmetic also checked the two numerical Laurent-series bounds in ELL1, $99/3136$ and $1521/43904$, against $1/16$.
