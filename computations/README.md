@@ -514,3 +514,5 @@ Run `node computations/check_sixteen_letter_reciprocal_signed_retractions.js` fo
 Run `node computations/check_sixteen_letter_quarter_conditional_comparison.js` for the [conditional quarter comparison](../research/intrinsic-comparison/sixteen-letter-quarter-conditional-comparison.md): exact finite probabilities, both rooted transports, a strict Smith test and the fine-anchor limitations.
 
 Run `node computations/check_sixteen_letter_expanded_mixed_retractions.js` for the [enlarged mixed summand](../research/intrinsic-comparison/sixteen-letter-expanded-mixed-retractions.md): balancing tests, the actual shear and both integral rank calculations.
+
+Run `node computations/check_sixteen_letter_reciprocal_comb_retractions.js` for the [reciprocal comb retractions](../research/intrinsic-comparison/sixteen-letter-reciprocal-comb-retractions.md): eight actual marked arrows and both integral rank-36 restrictions.
