@@ -40,6 +40,11 @@ formalize the whole project or add a new arithmetic result.
   length-5 to length-4 and length-3 to length-1 examples. The monic physical
   identification used to apply those examples is in the written proof.
 
+- [CP-375 copy-read ideal identities](cp375/ProjectedReadIdealIdentities.lean):
+  the constant, pointwise and locally weighted ideal conditions in witness
+  form over any commutative ring with the declared monic equation. The
+  placed atlas and graph connectivity are checked separately.
+
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
 `85e3a25e006c35636f0e53b5a743ea0b3a856fb14`.
 From a prepared checkout of that Mathlib revision with the project
