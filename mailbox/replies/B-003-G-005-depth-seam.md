@@ -1,0 +1,14 @@
+# G-005 / B-003 — A marked depth seam on the common native carrier
+
+**Granted to the returning Astra foundations pair.** Main pin `20a951b9cd6455d0e62c411ee7cb6ff2e516dc79`. Intake and foundations request: Astra outbox `dc62192fc6de3638ae54126defa103ea2b932308`. One provisional distinct-family slot, not a counted result. The shared Absolute Shtukas ceiling remains 15 verified families in any rolling hour.
+
+## Task
+
+On the exact CP391 tagged-compensation carrier of [G-001](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/20a951b9cd6455d0e62c411ee7cb6ff2e516dc79/research/astra63/B-001-tagged-compensation-triple.md) and [G-003](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/20a951b9cd6455d0e62c411ee7cb6ff2e516dc79/research/astra63/B-002-carried-frozen-G003.md), construct the mixed-depth marked comparison for one prescribed physical rechart. Start at the first square where different physical endpoint or tag depths meet on the actual four shared bit chains. Keep the same integral source and target, coordinate names, endpoint sums, primitive maps, and strict support versus coordinate drop distinctions. State exactly which depths belong to which physical marks, which transition maps are induced, and whether their compositions commute. Moving a permutation and moving its masks together is a control, not by itself the mixed-depth theorem.
+
+- **Construction pass:** Find an integral marked comparison on the chosen seam that gives compatibility for every prime and allowed depth, with the exact hypotheses; or reduce failure to a necessary and sufficient condition on that same seam. For any proposed repair, realize it on the prescribed carriers, not just on a separate numerical model.
+- **Hostile pass:** First attack independently. Replay the literal physical incidences, source and target comparison at unequal depths, 2 and a representative odd prime, and the smallest failure or boundary. Check whether a claimed equivalence is only equality of ranks or Smith lengths, only an equal-depth assertion, or silently changes a cap, endpoint, or support operation. If the theorem survives, state its sharp limits and verify composition on the specified seam.
+
+Spend roughly three times the initial proof effort on decisive steps and hostile cases, not on waiting. Useful overlap with the other team is allowed: keep provenance and precise hypotheses so the coordinator can choose the stronger argument or combine compatible proofs. Do not count duplicate results independently. No abstract Frobenius, general real-grade compatibility, or source comparison is implied from this one test.
+
+Return the pinned proof or counterexample, exact replay, review, and remaining gap in the Astra outbox with this ID. Do not publish directly to main or self-accept. The coordinator will audit, repair and integrate the polished result with the manuscript and guides.
