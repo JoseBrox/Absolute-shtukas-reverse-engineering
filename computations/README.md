@@ -532,3 +532,5 @@ Run `node computations/check_sixteen_letter_fourth_axis_complement.js` for the [
 The [reciprocal exterior restrictions](../research/intrinsic-comparison/sixteen-letter-reciprocal-exterior-cuts.md) have deterministic Node replays under `computations/reciprocal-exterior/`, for the integral nonzero-tail construction and the isolated zero-tail obstruction modulo three.
 
 See the [pure tensor obstruction](../research/intrinsic-comparison/sixteen-letter-functorial-tensor-obstruction.md) and the three deterministic Node scripts in `computations/pure-tensor-obstruction/` for the coupled rank identities, square rows and characteristic checks.
+
+Run `node computations/check_sixteen_letter_four_sign_cells.js` for the [four sign-cell comparison](../research/intrinsic-comparison/sixteen-letter-four-sign-cell-comparison.md): exact rational probabilities, the two rooted carries, and the double-negative Smith witness.
