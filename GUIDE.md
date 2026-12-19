@@ -26,7 +26,7 @@ On the atlas, a [product of values in named slots](research/intrinsic-comparison
 
 For the [ordered arithmetic comparison on two tensor factors](research/astra63/B-005-G-007-quadratic-two-packet-price.md), the quadratic bound holds when one factor uses at most two flags, meaning two nested sequences of subspaces. Put those two sequences in opposite orders on a common basis, then apply the one-factor bound to the other factor. This is a comparison of the arithmetic charge, not a multiplication on marked objects.
 
-A [balanced parity test](research/intrinsic-comparison/sixteen-letter-parity-relabeling.md) gives a simple reason to check all three observations at once: the triangle and star have identical pairwise ranks, but the required relabelings give different ranks for their three-way sums.
+A [balanced parity test](research/intrinsic-comparison/sixteen-letter-parity-relabeling.md) gives a simple reason to check all three observations at once: the triangle and star have identical pairwise ranks, but the required relabelings give different ranks for their three-way sums. A [further integral model](research/astra63/B-007-G-009-balanced-spectator-restriction.md) gets those triple ranks right. It still fails when two other bit cuts are imposed together, even though imposing either cut alone works.
 
 ## Why this matters
 

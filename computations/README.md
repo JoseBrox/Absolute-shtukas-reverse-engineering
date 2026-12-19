@@ -488,3 +488,5 @@ Run `node computations/check_sixteen_letter_controlled_transport.js` for the [co
 For the [three-one-step-flag entropy deduction](../research/astra63/B-006-G-008-three-flag-entropy-deduction.md), run `node research/astra63/check_B006_G008_three_subspaces.js` and `node research/astra63/check_B006_G008_hostile.js` for the finite triple types, exact ranks and arithmetic fixtures.
 
 Run `node computations/check_sixteen_letter_symmetric_refill.js` for the [symmetric refill](../research/intrinsic-comparison/sixteen-letter-symmetric-refill.md): the outward interval checks of the conditional Gaussian score, repaired covariances, and two laws that still fail.
+
+Run `node research/astra63/check_B007_G009_spectator_restriction.js` for the [balanced integral comparison](../research/astra63/B-007-G-009-balanced-spectator-restriction.md): the eight parity triples, the refined discrete levels, and the rank difference under restriction to both spectator cuts.
