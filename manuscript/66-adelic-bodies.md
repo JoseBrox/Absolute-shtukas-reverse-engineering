@@ -896,3 +896,11 @@ The [upper two-word record](../research/intrinsic-comparison/upper-two-word-join
 The [three-way unequal phase test](../research/intrinsic-comparison/three-way-unequal-phase-descent.md) proves that any finite family of rectangular raw observations pastes from true pairwise compatibility on the named arrow. Retaining separate differences instead leaves an actual signed-cycle obstruction; at the two highest triadic phases the two defects, when both live, are linked by the scalar action.
 
 The [real segment minimum](../research/intrinsic-comparison/native-real-segment-minimum.md) certifies exact minimizers of rational tests between two literal log-dyadic levels on a supplied branch, including genuine isolated interior minima. For a guarded mixed-log class it certifies strict thresholds without claiming a general exact optimizer.
+
+### CP-402. Odd triangle charges, carried comparisons and a qualifying native row
+
+The [upper three-word comparison](../research/intrinsic-comparison/upper-three-word-odd-charge.md) shows that three words on a triangle can have an odd-prime obstruction although each pair lifts. This cannot happen on a forest. The first charges of three, five and nine require seven, eight and nine actual marks, respectively.
+
+The [carried comparison cycle](../research/intrinsic-comparison/typed-three-way-transport-cycle.md) follows the genuine permutations on the marked arrow. Freezing one physical observer can invalidate the comparison; freezing it consistently can instead conceal a missing independent reference. The named finite receivers distinguish these cases.
+
+The [condition-255 examples](../research/intrinsic-comparison/native-proof-selected-255-witnesses.md) meet the actual proof-selected cutoff on a native family and check the clipped inequality directly there. A large supplied cutoff does not become an estimate for the independently defined condition 260.
