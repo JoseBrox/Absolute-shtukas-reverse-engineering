@@ -14,4 +14,4 @@ Run the [exact replay](../../computations/check_sixteen_letter_mixed_exterior_sq
 
 Independent exact reconstruction used the actual wedge mark bases and checked 143,692 marked generator evaluations, both commuting retractions, and the zero products $N^2=Ne_1N=Ne_2N=0$. It verified the two projected unit determinants and the full rational rank 79 for each restriction. Thus the mixed arrows remove the isolated square obstruction on the exterior outputs exactly, but the partner maps on the introduced summands remain defective.
 
-A [rank-222 enlargement](sixteen-letter-mixed-exterior-completion.md) using eighteen actual coordinate lines supplies the missing rank-nine interfaces and gives both full (97\times97) isomorphisms. This is a local completion, not a fixed-weight global repair.
+A [rank-222 enlargement](sixteen-letter-mixed-exterior-completion.md) using eighteen actual coordinate lines supplies the missing rank-nine interfaces and gives both full rank-97 isomorphisms. This is a local completion, not a fixed-weight global repair.
