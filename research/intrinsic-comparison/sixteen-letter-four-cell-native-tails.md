@@ -1,5 +1,7 @@
 # Exact native allocations on both extreme quarter-score tails
 
+The native parameters allow the [explicit standardized joins −5 and 5](sixteen-letter-four-cell-explicit-tail-seams.md).
+
 In the [four-cell native-pair problem with opposite ordering in the literal positive quarter](sixteen-letter-antitone-quarter-lifting.md), we construct the two extreme tails of the auxiliary Gaussian score on the original sign cells. Together they obey the shared score marginal law and the true sign-cell column capacities. They satisfy every required quadrant comparison whose quarter threshold lies in either tail. The central comparison and the exact allocation of the remaining columns are not solved.
 
 ## The prescribed rows and columns
