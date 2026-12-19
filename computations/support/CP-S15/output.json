@@ -1,0 +1,114 @@
+{
+  "method": "exact truncated monic ring BigInt arithmetic, explicit nonaligned maps and blockwise Kronecker comparisons; arbitrary sample units (not numerical Tate periods); exact Fourier check",
+  "counts": {
+    "ringSpan": 480,
+    "retraction": 480,
+    "originalComparisons": 6,
+    "coefficientDescent": 5,
+    "shiftProjection": 6,
+    "auxiliaryTerms": 543,
+    "gradedEntries": 16662,
+    "finalCoordinates": 576,
+    "sharpResidual": 498,
+    "cyclicSupports": 129,
+    "FourierCoefficients": 584,
+    "cancellationPositions": 4284
+  },
+  "cases": [
+    {
+      "p": 2,
+      "N": 2,
+      "D": 1,
+      "h": 1,
+      "L": 5,
+      "s": 3,
+      "allGrades": false,
+      "originalCopies": 7,
+      "constructedBlocks": 30,
+      "extraBaseExponent": 0
+    },
+    {
+      "p": 2,
+      "N": 4,
+      "D": 2,
+      "h": 2,
+      "L": 7,
+      "s": 3,
+      "allGrades": false,
+      "originalCopies": 9,
+      "constructedBlocks": 136,
+      "extraBaseExponent": 0
+    },
+    {
+      "p": 3,
+      "N": 3,
+      "D": 3,
+      "h": 3,
+      "L": 5,
+      "s": 3,
+      "allGrades": false,
+      "originalCopies": 7,
+      "constructedBlocks": 63,
+      "extraBaseExponent": 0
+    },
+    {
+      "p": 5,
+      "N": 5,
+      "D": 10,
+      "h": 5,
+      "L": 7,
+      "s": 3,
+      "allGrades": false,
+      "originalCopies": 9,
+      "constructedBlocks": 160,
+      "extraBaseExponent": 0
+    },
+    {
+      "p": 2,
+      "N": 4,
+      "D": 2,
+      "h": 2,
+      "L": 11,
+      "s": 3,
+      "allGrades": true,
+      "originalCopies": 9,
+      "constructedBlocks": 136,
+      "extraBaseExponent": 1
+    },
+    {
+      "p": 2,
+      "N": 2,
+      "D": 1,
+      "h": 1,
+      "L": 5,
+      "s": 4,
+      "allGrades": false,
+      "originalCopies": 4,
+      "constructedBlocks": 18,
+      "extraBaseExponent": 0
+    }
+  ],
+  "fourier": [
+    {
+      "q": 1,
+      "targetSize": 4,
+      "originalBaseScalar": "4",
+      "selectedValuationClasses": 1,
+      "cancellationPositions": 12
+    },
+    {
+      "q": 2,
+      "targetSize": 16,
+      "originalBaseScalar": "16",
+      "selectedValuationClasses": 1,
+      "cancellationPositions": 240
+    },
+    {
+      "q": 3,
+      "targetSize": 64,
+      "originalBaseScalar": "64",
+      "selectedValuationClasses": 1,
+      "cancellationPositions": 4032
+    }
+  ]
+}
