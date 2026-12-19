@@ -79,6 +79,8 @@ For CP-401 the upper two-word, three-way unequal phase, graphic, and real segmen
 
 For CP-402, run the three-word upper charge, typed three-way return, normalized fixed-word swap, and Native 255 witness scripts. The source scripts check small structural controls, not evaluation of the proof-selected integer.
 
+For CP-403, `check_upper_four_word_cycle_prime.py` compares the actual upper and pre-anchor profiles, exact Smith forms, modular image witnesses and the carried/frozen cut.
+
 ## Arithmetic differential checks
 
 Run `python3 computations/check_arithmetic_differentials.py`. An equivalent local Python calculation was executed on the full specified range: 6,856 ordered primitive triples with $3\le c\le150$, including 6,792 explicit two-coordinate congruence-kernel enumerations for modulus at most 32. The saturation factor was at most 7 in that range (attained at $(1,127,128)$). This is finite evidence for the elementary identities, not evidence that the desired asymptotic slope bound holds. Exact rational arithmetic also checked the two numerical Laurent-series bounds in ELL1, $99/3136$ and $1521/43904$, against $1/16$.

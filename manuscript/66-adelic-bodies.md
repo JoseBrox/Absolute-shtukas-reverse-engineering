@@ -904,3 +904,7 @@ The [upper three-word comparison](../research/intrinsic-comparison/upper-three-w
 The [carried comparison cycle](../research/intrinsic-comparison/typed-three-way-transport-cycle.md) follows the genuine permutations on the marked arrow. Freezing one physical observer can invalidate the comparison; freezing it consistently can instead conceal a missing independent reference. The named finite receivers distinguish these cases.
 
 The [condition-255 examples](../research/intrinsic-comparison/native-proof-selected-255-witnesses.md) meet the actual proof-selected cutoff on a native family and check the clipped inequality directly there. A large supplied cutoff does not become an estimate for the independently defined condition 260.
+
+### CP-403. A square with a new prime charge
+
+The [four-word square](../research/intrinsic-comparison/upper-four-word-cycle-prime.md) forces a prime-seven congruence even though every proper marginal is free. The first occurrence is at eleven stages in the pre-anchor window and sixteen in the upper window. The two-grade comparison separates the arithmetic obstruction from the physical number of marks needed to expose it. The named upper witness survives actual carriage but not the frozen observer. On the other four-word shape, attaching a leaf to a triangle introduces no new odd prime.
