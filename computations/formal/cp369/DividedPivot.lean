@@ -1,5 +1,5 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Tactic.Algebra.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 namespace DividedPivot
 
@@ -35,55 +35,71 @@ theorem psi_scaling (a z : R) : psi (a*z) = a * psiWeighted a z := by
 
 end Ring
 
-section Rat
-variable {R : Type*} [CommRing R] [Algebra ℚ R]
+section Five
+variable {R : Type*} [CommRing R]
 
-local notation "C" => algebraMap ℚ R
+def phi (r q : R) : R := cubic r (-3*r^3) (13*r^5) q
 
-def phi (q : R) : R := cubic (C (1/5)) (C (-3/125)) (C (13/3125)) q
-
-theorem psi_phi (q : R) (h : q^4 = 0) : psi (phi q) = q := by
+theorem psi_phi (r q : R) (hr : 5*r = 1) (h : q^4 = 0) : psi (phi r q) = q := by
   unfold psi phi
   rw [cubic_comp _ _ _ _ _ _ _ h]
-  unfold cubic
-  algebra with ℚ
+  have h₂ : 5*(-3*r^3)+3*r^2=0 := by
+    linear_combination (-3*r^2)*hr
+  have h₃ : 5*(13*r^5)+2*3*r*(-3*r^3)+1*r^3=0 := by
+    linear_combination r^3*(13*r-1)*hr
+  rw [hr, h₂, h₃]
+  simp [cubic]
 
-theorem phi_psi (z : R) (h : z^4 = 0) : phi (psi z) = z := by
+theorem phi_psi (r z : R) (hr : 5*r = 1) (h : z^4 = 0) : phi r (psi z) = z := by
   unfold psi phi
   rw [cubic_comp _ _ _ _ _ _ _ h]
-  unfold cubic
-  algebra with ℚ
+  have h₁ : r*5=1 := by rw [mul_comm, hr]
+  have h₂ : r*3+(-3*r^3)*5^2=0 := by
+    linear_combination (-3*r)*(5*r+1)*hr
+  have h₃ : r*1+2*(-3*r^3)*5*3+(13*r^5)*5^3=0 := by
+    linear_combination r*(5*r+1)*(65*r^2-1)*hr
+  rw [h₁, h₂, h₃]
+  simp [cubic]
 
-theorem antidiagonal (q : R) (h : q^4 = 0) :
-    psi (-phi q) = -q + (6 / 25 : ℚ) • q^2 - (36 / 625 : ℚ) • q^3 := by
-  have hn : -phi q = cubic (C (-1/5)) (C (3/125)) (C (-13/3125)) q := by
+theorem antidiagonal (r q : R) (hr : 5*r = 1) (h : q^4 = 0) :
+    psi (-phi r q) = -q + 6*r^2*q^2 - 36*r^4*q^3 := by
+  have hn : -phi r q = cubic (-r) (3*r^3) (-13*r^5) q := by
     unfold phi cubic
-    algebra with ℚ
+    ring
   rw [hn]
   unfold psi
   rw [cubic_comp _ _ _ _ _ _ _ h]
+  have h₁ : 5*(-r)=(-1 : R) := by
+    linear_combination -hr
+  have h₂ : 5*(3*r^3)+3*(-r)^2=6*r^2 := by
+    linear_combination (3*r^2)*hr
+  have h₃ : 5*(-13*r^5)+2*3*(-r)*(3*r^3)+1*(-r)^3= -36*r^4 := by
+    linear_combination (-r^3)*(13*r-1)*hr
+  rw [h₁, h₂, h₃]
   unfold cubic
-  algebra with ℚ
+  ring
 
-theorem oldPairDiscard (q : R) (h : q^4 = 0) :
-    psi (phi q + phi (-q)) = (-6 / 25 : ℚ) • q^2 := by
-  have hn : phi q + phi (-q) = cubic 0 (C (-6/125)) 0 q := by
+theorem oldPairDiscard (r q : R) (hr : 5*r = 1) (h : q^4 = 0) :
+    psi (phi r q + phi r (-q)) = -6*r^2*q^2 := by
+  have hn : phi r q + phi r (-q) = cubic 0 (-6*r^3) 0 q := by
     unfold phi cubic
-    algebra with ℚ
+    ring
   rw [hn]
   unfold psi
   rw [cubic_comp _ _ _ _ _ _ _ h]
-  unfold cubic
-  algebra with ℚ
+  have hc : 5*(-6*r^3) = -6*r^2 := by
+    linear_combination (-6*r^2)*hr
+  calc
+    _ = (5 * (-6 * r^3)) * q^2 := by unfold cubic; ring
+    _ = _ := by rw [hc]
 
-def phiWeighted (a q : R) : R :=
-  cubic (C (1/5)) (C (-3/125)*a) (C (13/3125)*a^2) q
+def phiWeighted (r a q : R) : R := cubic r (-3*r^3*a) (13*r^5*a^2) q
 
-theorem phi_scaling (a q : R) : phi (a*q) = a * phiWeighted a q := by
+theorem phi_scaling (r a q : R) : phi r (a*q) = a * phiWeighted r a q := by
   unfold phi phiWeighted cubic
   ring
 
-end Rat
+end Five
 end DividedPivot
 
 #print axioms DividedPivot.psi_phi

@@ -113,4 +113,4 @@ polarizations and the two contrasts. The result is a finite weighted
 placement and an obstruction to the old additive rule, not a native
 global Schanuel reproduction.
 
-**Additional Lean check.** The [Lean certificate](../../computations/formal/cp369/DividedPivot.lean) checks the nilpotent inverse, antipodal and scaling identities over a rational algebra. The finite divided-slot placement is checked by the separate exact computation above.
+**Additional Lean check.** The [Lean certificate](../../computations/formal/cp369/DividedPivot.lean) checks the nilpotent inverse, antipodal and scaling identities over a commutative ring with 5 invertible. The finite divided-slot placement is checked by the separate exact computation above.
