@@ -726,3 +726,11 @@ On the [placed atlas with literal cuts](../research/intrinsic-comparison/cut-nat
 For the [actual monic coefficient order](../research/intrinsic-comparison/monic-coefficient-frobenius-gate.md), ordinary Frobenius lifts at the unramified primes. At the bad primes the obstruction already appears at the first mixed-characteristic depth, and a residue-compatible action preserving marked arithmetic is not the same test as an absolute lift.
 
 On a [genuine good-prime X flag of OpenAI's Beal source](../research/intrinsic-comparison/beal-x-third-pivot.md), extending the same slot by one power of the Fontaine parameter gives a third pivot. Two named choices of the weight have identical first two pivot outputs and different third ones. This is a declared local width extension, not a third-layer gain in the source.
+
+### CP-378. Variable operators, a changed source order, and a ramified flag
+
+On the [placed overlap atlas](../research/intrinsic-comparison/chart-dependent-overlap-operators.md), varying the matrices by chart produces genuinely more operations while preserving fixed physical gluing. The integral image accounts for every finite effective linear-equalizer action, but finite actions on the generated algebra can still see extra short corrections. A declared weight-changing comparison keeps a separate reciprocal obstruction.
+
+The [relative monic power map](../research/intrinsic-comparison/relative-twisted-monic-order.md) uses the source equation (V^7=6^p), not (U^7=6). It has a finite-index coefficient image and an exact discrepancy on the scaled long marks. The larger scaled receiver cannot be substituted for the embedded source without losing information about this defect.
+
+The [actual Beal D short flag](../research/intrinsic-comparison/beal-d-third-pivot.md) extends the same local input by a third width. At minimal ramification contact, a unit correction ceases to be absorbable but remains below the leading effect on the numerical pivot. The third read still distinguishes some weights with the same first two numerical outputs.

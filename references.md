@@ -757,3 +757,7 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 ## CP-377 · Third pivot on a Beal X flag
 
 - OpenAI, [*Beal's conjecture and primes of order three*, pinned manuscript](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex). [The third-pivot comparison](research/intrinsic-comparison/beal-x-third-pivot.md) specifies the actual X input, the width-two source observation, and the separately declared local width-three extension.
+
+## CP-378 · Ramified Beal D flag
+
+- [Pinned Beal manuscript](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex), actual D cover and measured good-prime flags; see [the local third-width note](research/intrinsic-comparison/beal-d-third-pivot.md) for precise flags, inputs and the distinction from the original profile.

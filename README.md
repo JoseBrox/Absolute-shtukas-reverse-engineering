@@ -17,7 +17,7 @@ global results.
 
 ## Current foundations at a glance
 
-**Through CP-377.** Picture four bits arranged in two pairs. The
+**Through CP-378.** Picture four bits arranged in two pairs. The
 sixteen resulting words have three different pairings, hence three
 different tensor frames. We want them to share their arithmetic
 without forgetting which word, projection or evaluation we used.
