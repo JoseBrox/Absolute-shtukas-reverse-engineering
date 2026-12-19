@@ -47,6 +47,16 @@ Choose successive primes $k\to\infty$ and take $L=k+2$. At stage $n$ choose a fi
 
 The proof uses primes growing beyond the local box length. It does not contradict a comparison that first fixes a prime and a truncation depth, nor does it rely on comparing real singular values of a particular pair of frames. The arithmetic obstruction specifically concerns retaining the **raw integral sum index**. The all-directions construction and growing auxiliary palette are essential to the proof given here.
 
+## Why this certificate does not settle fixed color count
+
+The integer cross block raises total box degree strictly: its constant term is zero. Its two phase halves have the same box-graded dimensions. The tail starting at any degree $d$ must map into the tail starting at $d+1$, so rational nullity is at least the largest grade dimension. For $N=km^q$ box variables the grade law is the sum of $N$ independent uniforms on $\{0,\dots,L-1\}$. Chebyshev puts at least $11/12$ of its mass in an interval of radius $L\sqrt N$, so its largest atom is at least $1/(4L\sqrt N)$. The unavoidable rational nullity divided by $b$ is at least $1/(8L\sqrt N)$.
+
+For any prime $p$, put $P_p=p^{\lceil\log_p L\rceil}$. The nilpotence bound still holds with $D=1+k(m-1)(P_p-1)$ because each phase-difference generator has $P_p$-th power zero. Thus even with the true rational rank, the best positive first-layer rank gap certified by this bound is at most
+$
+\left[\frac1{2D}-\frac1{8L\sqrt N}\right]_+ .
+$
+For $q=2$ and $k\ge256$ this is zero for every prime: positivity would require $P_p<8L\sqrt N/[k(m-1)]\le L$. More generally at fixed $q$ the sum of all guaranteed contributions weighted by $\log p$ is $O_q((1+\log m)/(km))$. To see this, the primes $p\le L$ contribute at most $O(1/(km))$ by $D\gg kmL$ and the elementary Chebyshev bound on $\sum_{p\le L}\log p$. For $p>L$, positivity cuts off $p$ at $O(L\sqrt N/[k(m-1)])$, and each dyadic interval contributes $O(1)$ to $\sum\log(p)/p$. This is a limitation of the particular rank certificate **even if the rational rank is computed exactly**. It is not a bound on the actual raw index or on deeper Smith layers.
+
 ## Exact controls and scope
 
 The [finite replay](../../computations/check_cp120_shared_frame_index.js) checks a small local rank drop directly and uses an exact central-binomial inequality to certify a nonzero drop in one literal all-directions box. These are finite checks of the mechanisms, not extrapolated evidence for the growth theorem. Independent proof passes verified the rational pivots, nilpotent cross block, literal half cuts and order of choices. No Lean verification is asserted.
