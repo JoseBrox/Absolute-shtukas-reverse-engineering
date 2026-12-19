@@ -53,7 +53,7 @@ In one [worked four-step example](research/intrinsic-comparison/common-active-fi
    the same patches, yet force different values for the missing word.
    Even when the readings paste, the [best fills under a chosen size rule](research/intrinsic-comparison/two-mask-optimizer-gluing.md) can disagree with the union: both cuts can choose the same missing value while the visible pairs force another.
    Keeping [separate copies of a shared word](research/intrinsic-comparison/multiphase-active-atlas.md) can let different charts read it correctly without making their intersections agree.
-   Keeping [only the three pair words on a triangle](research/intrinsic-comparison/global-projected-word-metric.md) can leave a real solution that cannot be filled integrally at 3. Keeping the singleton source sums makes this a different test.
+   Keeping [only the three pair words on a triangle](research/intrinsic-comparison/global-projected-word-metric.md) can leave a real solution that cannot be filled integrally at 3. Keeping the singleton source sums makes this a different test. On another cutoff, [two pair words that share a site](research/intrinsic-comparison/upper-two-word-joint-record.md) can each pass their own arithmetic test while failing the test together.
 3. **Can we multiply without losing that agreement?** On the
    [named scalar slots](research/intrinsic-comparison/slot-product-and-marked-pasting.md),
    taking the span of products of a fixed degree commutes with gluing

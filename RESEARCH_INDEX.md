@@ -392,6 +392,8 @@ No major announced conjecture has been independently proved here, and no implica
 
 ## Part I — The 41 announced Lean targets (Alpöge)
 
+For theorems outside the original announcement, see Andrew Sutherland’s [pinned further-results inventory](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/README.md#further-theorems-in-the-source) and [verification record](https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html). The inventory lists 62 entries; 60 have standalone statement checks. The two remaining entries are conditional Artin variants whose unconditional counterparts do have standalone checks. These are external source checks, not new consequences or rederivations in this project.
+
 This is the original statement-release inventory, **not our list of additional consequences**. This conditional roadmap accounts for all 41 Lean statement files. It distinguishes direct geometric targets from consequences requiring stronger uniformity, further realizations, or independent arguments. It is not a list of proved theorems.
 
 The [clues from the Lean statements](#clues-from-the-lean-statements) explain how the source definitions constrain our test constructions. The tables below instead describe the conditional routes to the announced results and the additional proof obligations.

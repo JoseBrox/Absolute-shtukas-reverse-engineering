@@ -888,3 +888,11 @@ The [hidden-source record](../research/intrinsic-comparison/source-deleted-aggre
 The [unequal triadic overlap](../research/intrinsic-comparison/unequal-phase-paired-receiver.md) compares two requests with opposite cutoffs on a short total and an actual long reference. Their common read contains a shared coarse tail that the coordinatewise minimum may lose. That tail has different physical positions in the embedded and genuinely saturated versions.
 
 The [positive dyadic slices](../research/intrinsic-comparison/native-real-dyadic-slice.md) produce levels in the actual logarithmic coordinate on a supplied physical sheet, not merely rational levels before taking logarithms. A certified nonzero polynomial test at the slice does not by itself guarantee the sign of the original component.
+
+### CP-401. Two-word coupling, three-way phases and a real minimum
+
+The [upper two-word record](../research/intrinsic-comparison/upper-two-word-joint-record.md) gives independent marginals through three stages. Four stages can already couple incident words. A fifth can give a full-rank image with an extra parity condition. Complementary words draw from disjoint source sectors and remain independent.
+
+The [three-way unequal phase test](../research/intrinsic-comparison/three-way-unequal-phase-descent.md) proves that any finite family of rectangular raw observations pastes from true pairwise compatibility on the named arrow. Retaining separate differences instead leaves an actual signed-cycle obstruction; at the two highest triadic phases the two defects, when both live, are linked by the scalar action.
+
+The [real segment minimum](../research/intrinsic-comparison/native-real-segment-minimum.md) certifies exact minimizers of rational tests between two literal log-dyadic levels on a supplied branch, including genuine isolated interior minima. For a guarded mixed-log class it certifies strict thresholds without claiming a general exact optimizer.
