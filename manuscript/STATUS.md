@@ -997,6 +997,8 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 
 **G-008 / B-006 entropy deduction for three one-step flags.** [A stronger ordered estimate](../research/astra63/B-006-G-008-three-flag-entropy-deduction.md) subtracts an explicit column-entropy term on a domain already covered by the quadratic coefficient. Verified fixed-factor rank comparison, original marginals and two exact native fixtures. This is a refinement of the ordered comparison, not a result on three unrestricted flags or the original sixteen-letter amalgamation.
 
+**Signed product on the ten graph observations.** The [ten-label construction](../research/intrinsic-comparison/sixteen-letter-ten-label-signed-product.md) keeps one complementary cut per carried partition and commuting bit projections for the original frame and three pairings. It does not extend the signed comparison to the other five observations or the full score system.
+
 **Balanced positive zero-cut product.** The [common integral model](../research/intrinsic-comparison/sixteen-letter-balanced-product.md) realizes the full native product of two complementary triangles, both spectator restrictions and uniform four-bit overlap. Intrinsic filtrations refine both discrete quotient flags on rational grids. The full signed, unbalanced and arithmetic comparisons remain open.
 
 **G-011 Boolean upper-cut obstruction.** The [tail inequality](../research/astra63/G-011-boolean-gaussian-tail.md) excludes a full Gaussian comparable pair on the literal sum when the actual Boolean upper transport and the positive spectator law are preserved. Independently checked; a different same-object auxiliary comparison is not excluded.
