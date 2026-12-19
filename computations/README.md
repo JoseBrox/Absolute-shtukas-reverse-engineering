@@ -528,3 +528,5 @@ Run `node computations/check_sixteen_letter_two_complete_axes.js` for the [two-a
 The [reciprocal tensor-square construction](../research/intrinsic-comparison/sixteen-letter-reciprocal-tensor-retractions.md) has a portable Python/Node replay in `computations/reciprocal-tensor/`, with eight explicit integer arrows and two whole-restriction determinant tests.
 
 Run `node computations/check_sixteen_letter_fourth_axis_complement.js` for the [eight complementary geometry signatures](../research/intrinsic-comparison/sixteen-letter-fourth-axis-complement.md): physical shear compositions, all 21 unit comparisons, and the exact positive weights.
+
+The [reciprocal exterior restrictions](../research/intrinsic-comparison/sixteen-letter-reciprocal-exterior-cuts.md) have deterministic Node replays under `computations/reciprocal-exterior/`, for the integral nonzero-tail construction and the isolated zero-tail obstruction modulo three.
