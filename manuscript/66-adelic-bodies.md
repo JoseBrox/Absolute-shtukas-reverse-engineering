@@ -794,3 +794,11 @@ The [four-site pure graph receiver](../research/intrinsic-comparison/four-site-p
 The [two retimed coherent reads](../research/intrinsic-comparison/coherent-weight-retiming-receiver.md) distinguish agreement at common precision from extension to one coherent section at the larger precision. Retaining separate marked clocks preserves the original two readings; the common cut loses a finite kernel. Advancing the long clock can force a stricter test than the overlap sees.
 
 The [literal-period exponential comparison](../research/intrinsic-comparison/glazer-typed-period-slice.md) uses the supplied Gaussian labels and rational periods to recover exact bounded exponential-only relations, keeping the original lifts for integer period winding. The integral torsion-field inclusions are saturated, but selected Gaussian spans of roots of unity need not be: the first denominator with a failure is 105. This is not a native derivation of the general Glazer selection or mixed-polynomial result.
+
+### CP-388. Four star overlaps, generated retiming, and three growing overflows
+
+The [four-star incidence comparison](../research/intrinsic-comparison/four-star-incidence-descent.md) uses the synchronized word slate but distinguishes the local sum in each anchored chart from its named shared pair. True integral overlaps leave a dyadic class, and reducing those overlaps is not the same as recomputing them at finite depth. In the higher occupancy sectors the true complex is exact, whereas the smaller prescribed pair overlaps lose free relations.
+
+The [generated five-word comparison](../research/intrinsic-comparison/generated-retiming-master.md) has a different master-lift criterion from the old two-equation graph. Raw generated reads glue when their coarse overlap agrees; independently retained short reference tags can see a stricter difference. Transporting the tag with the long reference and rescaling it with the short read are distinct operations.
+
+The [real quadratic joint-overflow family](../research/intrinsic-comparison/real-quadratic-joint-overflow.md) admits moving cylinders with non-squarefree marked powers growing on all three factors. A uniform sieve on the actual two-place strip proves a restricted optimized height inequality without assuming the general source theorem. The measured-tail threshold is checked separately.
