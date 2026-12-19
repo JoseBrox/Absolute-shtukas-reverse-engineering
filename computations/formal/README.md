@@ -105,6 +105,12 @@ formalize the whole project or add a new arithmetic result.
 - CP-402 [frozen receiver](cp402/FrozenReceiver.lean) and [normalized retiming](cp402/NormalizedRetime.lean) check selected receiver identities. The [cutoff arithmetic](cp402/ProofCutoffArithmetic.lean) and [logarithmic bounds](cp402/ProofCutoffInequalities.lean) check bounds under the stated witness construction data, not the source theorem or the geometric existence step.
 - CP-403 [four-cycle image](cp403/CycleImage.lean) checks the general ring principal-ideal criterion and the named mod-seven failure and rational lift. [Four-cycle Smith](cp403/CycleSmith.lean) checks explicit diagonalization. Physical placement and sharp stage counts remain in the written proof.
 
+### CP-408–409 formal supplements
+
+- CP-408: [rooted record](cp408/RootedRecord.lean) checks exact physical-word sum preservation under the ordered correction and its covariance, with the two named raw tags; [disjoint-swap half-sum](cp408/DisjointSwapHalfSum.lean) checks the linear contradiction from the invariant parity hypotheses. These do not formalize the rank census or the physical subgroup classification.
+- CP-408: [sealed operands](cp408/SealedOperandGluing.lean) checks the additive common-lift criterion and the sharp three-request obstruction, including restricted contribution subgroups. [Complementary quarter arithmetic](cp408/ComplementaryQuarter.lean) checks the directional formulas, subgroup intersections and monic coefficient cutoffs, not physical placement or eligibility.
+- CP-409: [covering arithmetic](cp409/CubicCoveringArithmetic.lean) checks the three-coordinate sign cancellation and the bound of 480 from the normalized minima assumptions. [Endpoint height budget](cp409/EndpointHeightBudget.lean) checks the two-prime logarithmic comparison given the width, height and radical bounds. Neither includes the lattice and CRT construction or the source theorem.
+
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
 `85e3a25e006c35636f0e53b0e9296caca2685bc0`.
 From a prepared checkout of that Mathlib revision with the project

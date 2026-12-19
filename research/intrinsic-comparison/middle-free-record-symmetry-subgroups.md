@@ -27,3 +27,5 @@ A subgroup with order divisible by four contains an order-four subgroup. Such a 
 If the free record is additionally required to factor through $A$, the positive list shrinks to the trivial group, a cyclic three-group, or a single double-transposition group. For the cyclic three-group choose one oriented high pivot on each edge orbit and carry it around the orbit. Set the sources to one and these residuals to $-2$; this gives a primitive invariant vector in the exact quotient kernel, and its free quotient has rank 27. The negative cases follow from the single-transposition test and the order-four obstructions above.
 
 [Exact controls](../../computations/check_middle_free_record_symmetry_subgroups.py).
+
+[Lean checks for the rooted correction](../../computations/formal/cp408/RootedRecord.lean) and [the disjoint-swap half-sum](../../computations/formal/cp408/DisjointSwapHalfSum.lean) verify the displayed algebra under the stated carriage and parity hypotheses.

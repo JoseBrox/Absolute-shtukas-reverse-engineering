@@ -41,3 +41,5 @@ For fixed intervals a single fresh $p$ suffices: take $L=481D/W$, take $p>\max(2
 For a small exact structural control, the checker uses $u=30471190+85378376\theta+37996952\theta^2$. Its two short embeddings lie in $(0.411,0.412)$ and $(0.611,0.612)$, while the long one lies in $(196019952,196019954)$. It retains $u\equiv2\pmod4$ and exact order one of $u+1$ at the ramified prime over 7. The selected degree-one ideals over 13 and 29 each divide $u$ exactly once, and no other primes above them divide $u$. Its exact norms and clipped product are tested with rational interval arithmetic. This toy control does not claim to evaluate or exceed the actual $A_3$ cutoff.
 
 [Exact controls](../../computations/check_marked_cubic_selected_255.py).
+
+[Lean covering arithmetic](../../computations/formal/cp409/CubicCoveringArithmetic.lean) and [endpoint height budget](../../computations/formal/cp409/EndpointHeightBudget.lean) verify the numerical and logarithmic steps under the displayed assumptions. They do not prove the lattice or CRT construction.

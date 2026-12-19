@@ -166,3 +166,5 @@ The tag therefore changes at cap 24 although one observed
 quarter is equal at every cap and the other factor's common
 total cannot vary. At input cap 16 the edit in \(b\) would
 have been visible.
+
+[Lean checks for the directional formulas](../../computations/formal/cp408/ComplementaryQuarter.lean) verify the slot arithmetic and exact contribution intersections, not physical placement.

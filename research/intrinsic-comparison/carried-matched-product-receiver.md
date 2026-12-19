@@ -175,3 +175,5 @@ overlap coverage, not changes of a scalar merely
 because the old word name has a new type.
 
 [Exact controls](../../computations/check_carried_matched_product_receiver.py).
+
+[Lean checks for the additive common-lift criterion](../../computations/formal/cp408/SealedOperandGluing.lean) verify the abstract two- and three-request bounds, independently of physical placement.
