@@ -50,6 +50,10 @@ Let $T_n=\operatorname{tors}X_n$ and quotient $X_n$ by $N_nT_n$ with $N_n=\prod_
 
 It follows that the finite-mass classes are exactly those with some bounded-height representative. If the sizes $b_n$ are bounded along $\mathcal U$, every bounded representative already has zero escape: a nonzero layer forces $h\log p\le b_nH_X(n)$, which ranges over a finite cutoff. If instead $b_n\to_{\mathcal U}\infty$, adjoin a single cyclic group of order $p^{\lfloor Eb_n/\log p\rfloor}$ to a zero-escape representative. This preserves its class and adds any prescribed finite escape $E\ge0$. These conclusions describe stage log torsion, not a global degree including real places.
 
+## Exact sequences
+
+The [rank-zero exactness result](packet-torsion-mass-exactness.md) treats a different operation: total fixed-layer mass adds on short exact sequences of torsion packet objects, and a finite-mass row can be tightened simultaneously without losing exactness at the stages.
+
 ## Boundaries and checks
 
 Use a fixed prime $p$ and sizes $b_n=c_n=n$.

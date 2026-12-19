@@ -414,3 +414,7 @@ Run `node computations/check_saha_marked_defect_index.js` from the repository ro
 ## Weighted packet tails
 
 Run `node computations/check_packet_tensor_torsion_tails.js` from the repository root. It checks 4,096 one-prime cases of the [external tensor tail formulas](../research/intrinsic-comparison/packet-tensor-torsion-tails.md) with the factor $\log p$ cancelled, and exercises the examples that show why the input bounds matter.
+
+## Exact lengths of torsion packet sequences
+
+Run `node computations/check_packet_torsion_exactness.js` from the repository root. It tests 28,512 cyclic-by-cyclic depth configurations using their two Smith exponents, as a finite check of the [two truncated-length inequalities](../research/intrinsic-comparison/packet-torsion-mass-exactness.md#exactness-after-taking-all-fixed-layers).
