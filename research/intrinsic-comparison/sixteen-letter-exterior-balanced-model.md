@@ -59,6 +59,8 @@ On a fixed rational grid the bin probabilities are rational. Clear their denomin
 
 ## A remaining product test: two complementary triangles
 
+The failure extends beyond this model. A [six-cycle obstruction](sixteen-letter-complementary-triangle-obstruction.md) rules out exterior algebras of arbitrary partial quotients of the six-vertex edge lattice by graph cycle relations, with inactive cuts and arbitrary coordinate decorations. The proof tests distributivity of a mixed sum and intersection, not just the rank of the sum of all six cuts.
+
 This construction does not yet satisfy the original four-by-four product when **both** independent factors each carry a triangle. Two complementary binary two-planes have disjoint triples of nonzero labels. Among the 280 unordered complementary pairs, 100 are both graphic, 120 have one graphic triangle, and 60 are two matchings. Indeed a graphic triangle has ten complementary graphic triangles (at most one common vertex) and six complementary matchings. If both are graphic their combined edge span has rank four. If just one is graphic the matching attaches all three remaining vertices and the rank is five. Two disjoint perfect matchings form a six-cycle and again have edge rank five. The normalized codimension of the sum of exterior ideals spanning $r$ directions is $2^{-r}$. On the coordinate component, the six signs of a complementary pair are not independent in the rank-32 realization above: for each triangle their sign parity is the common bit $c$. The all-lower probability is $1/32$ (only the choice $c=0$ and all four linear coordinates zero). Thus in this particular rank-32 version the mixed zero-cut sum has codimension
 $
 \frac7{12}\left(\frac{5/14}{16}+\frac{9/14}{32}\right)+\frac5{12}\frac1{32}
