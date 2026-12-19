@@ -552,3 +552,5 @@ Run `node computations/check_sixteen_letter_mixed_exterior_completion.js` for th
 The [degree-one graph comparison](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-one.md) has its exact Python verifier and 35 representative certificates in `computations/reciprocal-graph-degree-one/`.
 
 The [degree-two graph comparison](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-two.md) has its 63 positive certificates and the independent isolated binary test in `computations/reciprocal-graph-degree-two/`.
+
+Run `node computations/reciprocal-graph-degree-two-paired/check.js` for the [paired degree-two completion](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-two-completion.md): full primal and dual determinants and exact matching of the two regular-orbit classes.
