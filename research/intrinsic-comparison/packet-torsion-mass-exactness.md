@@ -51,3 +51,5 @@ $$
 have torsion mass zero, but their cokernel has infinite mass at $p$. This is precisely where the rank-zero condition is used. Even inside rank zero, exactness here is an assertion about the sum of all fixed layers, not a claim that the truncation at a single depth is exact.
 
 The [finite replay](../../computations/check_packet_torsion_exactness.js) checks the two inequalities on cyclic-by-cyclic extension presentations. The exactness theorem itself is proved by the stage argument above. No Lean verification, real-place degree, or global height comparison is claimed.
+
+The [external tensor index](packet-virtual-index.md) uses this exact mass on the kernel and cokernel of maps to obtain a product rule with a Tor correction. The correction concerns morphisms in the ordinary packet quotient, not degree at the real place.

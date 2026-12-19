@@ -990,3 +990,7 @@ The [bounded-input torsion-tail theorem](../research/intrinsic-comparison/packet
 ### 18.6. Exact sequences at normalized rank zero
 
 The [total fixed-layer mass](../research/intrinsic-comparison/packet-torsion-mass-exactness.md) is additive on short exact sequences of rank-zero packet objects. The proof compares lengths at one finite depth with lengths at the sum of two depths, then takes the supremum at each fixed prime. The finite-mass objects are closed under subobjects, quotients, and extensions in this rank-zero category. Moreover, truncating only the middle stage group produces an actual stage-exact row whose three raw limiting log orders all realize their respective masses. This exactness is not a degree statement on the full category: a quotient of free packets can have infinite torsion mass.
+
+### 18.7. An arithmetic index for packet maps
+
+A map with rank-zero finite-mass defects has a signed index: the mass of its cokernel minus that of its kernel. The [external tensor index law](../research/intrinsic-comparison/packet-virtual-index.md) is the rank-weighted product rule after subtracting the index of the induced Tor map. An exact unsigned identity accounts for all the kernel and cokernel mass as well. Unlike the raw-height tail estimate, this statement does not require bounded input torsion height for the other packet. It still makes no claim about the full marked or real-place degree.

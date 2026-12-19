@@ -418,3 +418,7 @@ Run `node computations/check_packet_tensor_torsion_tails.js` from the repository
 ## Exact lengths of torsion packet sequences
 
 Run `node computations/check_packet_torsion_exactness.js` from the repository root. It tests 28,512 cyclic-by-cyclic depth configurations using their two Smith exponents, as a finite check of the [two truncated-length inequalities](../research/intrinsic-comparison/packet-torsion-mass-exactness.md#exactness-after-taking-all-fixed-layers).
+
+## Tor-corrected packet index
+
+Run `node computations/check_packet_virtual_index.js` from the repository root. It tests the [signed and unsigned index formulas](../research/intrinsic-comparison/packet-virtual-index.md) on 3,294 cyclic prime-power maps by explicit chain lifts, with the common factor $\log p$ cancelled.
