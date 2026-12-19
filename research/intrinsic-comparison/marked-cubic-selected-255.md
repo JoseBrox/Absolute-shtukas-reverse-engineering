@@ -6,6 +6,8 @@ Choose two named short embeddings and rational open intervals $I_1,I_2\subset(1/
 
 ## Covering every specified ideal coset
 
+The covering input alone has since been strengthened: the [two-combination proof](cp409-open-box-covering.md) guarantees a point in every translated open box at volume $453.803N(J)$, or at the smaller exact coefficient $(999/130)^3$. The selector below retains its original constants and certified arithmetic.
+
 For a nonzero integral ideal $J$ with $Q=NJ$, the real embedding lattice has covolume $7Q$. Each nonzero vector has product of absolute coordinates at least $Q$, since its principal ideal lies in $J$. Rescale an open rectangular box of volume $V$ by a positive diagonal map of determinant one to a cube: both these properties persist.
 
 Normalize the successive sup-norm minima of the rescaled lattice by $Q^{1/3}$ and write them $a\le b\le d$. Each is at least one, and Minkowski's second theorem on the cube gives $abd\le7$. In fact $b\ge 2^{1/3}$. Otherwise two independent lattice vectors would each have all three absolute coordinates between $1/2^{2/3}$ and $2^{1/3}$ in this normalization. Choose their sum or difference to cancel the signs in at least two coordinates. The product of its absolute coordinates would be less than

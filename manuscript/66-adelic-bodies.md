@@ -951,6 +951,8 @@ The [order-four measured-C long case](../research/intrinsic-comparison/beal-meas
 
 The [marked cubic selector](../research/intrinsic-comparison/marked-cubic-selected-255.md) keeps a fixed compatible finite ideal coset and independently specified short intervals at the two named real places. A sharp enough norm-lattice covering bound and two designated split primes accommodate a width product as small as the declared endpoint scale. They preserve the exact selected height and clipped comparison without assuming the general source condition. The small exact cubic check is a structural fixture, not an evaluation of the released symbolic cutoff.
 
+The [sharper cubic covering lemma](../research/intrinsic-comparison/cp409-open-box-covering.md) uses both signed combinations of two short lattice vectors. It forces the second sup-norm minimum above $13/10$ after normalization, so every marked ideal translate meets an open box at volume $453.803N(J)$, including equality at the smaller exact threshold $(999/130)^3N(J)$. The selector's primes, widths and height claims are unchanged.
+
 ### Source comparison: Saha's adelic-height reading note
 
 The [Reading Note 04 v3 audit](../research/intrinsic-comparison/saha-adelic-height-note-audit.md) checks the source definitions, ordinary determinant and Smith calibrations, and the limitations of the abstract Gaussian and cone constructions. It does not import an existence theorem onto the native marked atlas.

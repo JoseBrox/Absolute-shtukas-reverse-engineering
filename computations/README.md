@@ -402,3 +402,7 @@ node computations/check_packet_tensor_layers.js
 ~~~
 
 The first replay checks 37,632 tagged fixtures, including 1,008 pair lifts. The next two replay physical row transport and the distinction between carried and frozen names. The interval replay checks the persistent dyadic defect and all 65,536 ordered binary depth-one pairs in the CP410 square. The tensor replay checks 48,400 pair/prime/depth cases for the two layer formulas. These are finite checks, not proofs of descent.
+
+## Cubic open-box covering bound
+
+Run `node computations/check_cp409_open_box_covering.js` from the repository root. This checks the exact rational margins in the [CP409 covering refinement](../research/intrinsic-comparison/cp409-open-box-covering.md), not the covering argument or the released selector's source cutoff.

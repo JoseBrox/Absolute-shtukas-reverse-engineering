@@ -12,13 +12,13 @@ A cut gives a useful warning. Requiring the first bit to be 1 and requiring the 
 
 ### 1. Check more than pairs
 
-On [one fixed part of the three-frame atlas](research/astra63/B-001-tagged-compensation-triple.md), six entries have a shared total. Each of three reports specifies two entries and asks for total zero. Any two reports leave a spare entry that can compensate; all three together fix a nonzero total. This uses the same underlying object for every pair, not a different model for each check.
+On [one fixed part of the three-frame atlas](research/astra63/B-001-tagged-compensation-triple.md), six entries have a shared total. The three reports specify pairs $(1,0)$, $(0,0)$ and $(0,0)$, and each asks for total zero. Any two reports leave an unseen entry that can cancel the 1. Together they fix all six entries, and the total is 1. This uses the same underlying object for every pair, not a different model for each check.
 
 [Relabeling is a separate test](research/astra63/B-002-carried-frozen-G003.md). A reading can travel with the sites or keep its original name after the move. The two records do not agree in general. In the example we can determine exactly what both retain. This is about the named readings, not the entire list of raw coordinates.
 
 ### 2. Check more than the first layer
 
-A [finite integral model](research/intrinsic-comparison/finite-grid-joint-witness.md) can supply all prime-power readings for a given grid and list of tests. But a check at one depth may still miss a genuine constraint. On the [marked square](research/intrinsic-comparison/saha-marked-interval-G004.md), one pair of profiles passes modulo 2 and fails modulo 4, with the same equations and the same marks. The failure persists at all larger dyadic depths.
+A [finite integral model](research/intrinsic-comparison/finite-grid-joint-witness.md) can supply all prime-power readings for a given grid and list of tests. But a check at one depth may still miss a genuine constraint. On the [marked square](research/intrinsic-comparison/saha-marked-interval-G004.md), every point allowed by the combined profile is a sum of points allowed by the two individual profiles modulo 2. Modulo 4 some points cannot be assembled this way, although the equations and marks have not changed. The failure persists at all larger dyadic depths.
 
 ### 3. Say which kind of product works
 
@@ -26,7 +26,7 @@ On the atlas, a [product of values in named slots](research/intrinsic-comparison
 
 ## Why this matters
 
-To recover an arithmetic theorem inside the proposed geometry, we first have to recover the quantities its proof actually uses. The [Alpöge height examples](research/intrinsic-comparison/gaussian-all-frame-proximity.md) do this for a restricted family; they are not a proof of general many-term abc. The [OpenAI divided-pivot comparison](research/intrinsic-comparison/varying-divided-pivot.md) and the [Glazer finite-jet comparison](research/intrinsic-comparison/glazer-projected-jet-cutoff-and-compression.md) similarly isolate operations on specified inputs rather than transferring their full results. The [Ulam.ai audit](research/intrinsic-comparison/ulam-second-audit.md) tests which types of completion can work.
+To recover an arithmetic theorem inside the proposed geometry, we first have to recover the quantities its proof actually uses. The [Alpöge height examples](research/intrinsic-comparison/gaussian-all-frame-proximity.md) do this for a restricted family; they are not a proof of general many-term abc. The [OpenAI divided-pivot comparison](research/intrinsic-comparison/varying-divided-pivot.md) and the [Glazer finite-jet comparison](research/intrinsic-comparison/glazer-projected-jet-cutoff-and-compression.md) similarly isolate operations on specified inputs rather than transferring their full results. A separate [cubic covering result](research/intrinsic-comparison/cp409-open-box-covering.md) shrinks the box size needed to find a point with prescribed congruences, without extending the height theorem. The [Ulam.ai audit](research/intrinsic-comparison/ulam-second-audit.md) tests which types of completion can work.
 
 ## Where to go next
 
