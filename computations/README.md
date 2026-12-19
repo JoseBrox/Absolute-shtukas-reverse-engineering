@@ -556,3 +556,5 @@ The [degree-two graph comparison](../research/intrinsic-comparison/sixteen-lette
 Run `node computations/reciprocal-graph-degree-two-paired/check.js` for the [paired degree-two completion](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-two-completion.md): full primal and dual determinants and exact matching of the two regular-orbit classes.
 
 The [coupled carried-mark calculation](../research/intrinsic-comparison/sixteen-letter-coupled-lower-mark-constraints.md) has separate rational and binary Node replays under `computations/coupled-lower-marks/`.
+
+Run `node computations/check_sixteen_letter_zero_tail_arbitrary_retractions.js` for the arbitrary-map obstruction on the isolated exterior group, and `node computations/check_sixteen_letter_coordinate_exterior_graph_triangularity.js` for the primitive span tests in the grouped coordinate–exterior–graph theorem.
