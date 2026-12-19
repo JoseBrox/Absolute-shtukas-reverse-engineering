@@ -139,7 +139,7 @@ the same source. Strict support commutes with the sum for
 actual conjunctions at this grade: cancellation could only
 produce a new low difference if the source were deleted but
 two arms survived, which is not an allowed conjunction.
-At compensation projection now commutes with intersection
+Among the compensation steps, projection now commutes with intersection
 for every actual conjunction. Its only possible low condition
 is equality of the visible selected low coordinates if the
 source has been omitted, and there is at most one of them.
@@ -154,7 +154,7 @@ and after finite reduction. In particular the literal singleton
 cut keeping only the source site, with all other sites minus,
 changes from a projection/intersection defect to a strict/sum
 defect at exactly \(T_C\). There are six actual descriptor
-copies for that source word. Below \(T_L\) the two failures stop.
+copies for that source word. Below \(T_L\) the two failures stop. Mixed-stage comparisons are different: on the same source-only cut, an earlier source plane and a foreign compensation hyperplane can separately project onto the source even though their actual intersection does not.
 A union of conjunctions need not satisfy the one-visible-arm
 property.
 
@@ -406,3 +406,5 @@ are not one rank-56 unscaled integral quotient.
 [Exact controls](../../computations/check_common_active_filtered_comparison.py)
 check the named physical allocation, four stages and arithmetic
 receivers.
+
+[Lean certificates](../../computations/formal/README.md) check selected ring identities, the exact source-mark image, the finite descriptor orbit, and the aggregate scalar and mixed-cut controls separately.

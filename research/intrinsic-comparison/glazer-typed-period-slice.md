@@ -15,12 +15,15 @@ does not treat \(z_j\) or \(\theta\) as independent polynomial variables.
 
 ## 1. Grouped coefficients and winding
 
-After clearing coefficient denominators, group monomials by
+For coefficients in the declared field \(K\) (in particular Gaussian
+rationals), clear denominators and group monomials by
 \(\beta=\sum_j\nu_j A_j\), with coefficient
 \(\sum_{\nu\text{ in that group}}c_\nu\zeta_D^{M\cdot\nu}\) in \(O\).
 Compute this coefficient by reduction modulo \(\Phi_L\), taking
 \(i=\zeta_L^{L/4}\). Distinct torsion labels are not formal independent
-basis elements. The [algebraic norm gap](glazer-gaussian-threshold-gap.md)
+basis elements. If external algebraic coefficients are supplied, first
+adjoin their field and include its conjugate for squared tests; the lone
+cyclotomic polynomial does not represent that larger field. The [algebraic norm gap](glazer-gaussian-threshold-gap.md)
 shows that a true test vanishes exactly when every grouped coefficient
 vanishes.
 
@@ -112,7 +115,9 @@ For \(U/V=\zeta_D\) (take \(M=(1,-1,0)\)), let
 If the combined numerical error is below \(2^{-j-1}\), a passing
 Peano-style guard with margin \(2^{-j}\) implies
 \(T-|P|>2^{-j-1}\). Hence any such passing level satisfies
-\(2^j>D^2/(10T)\), even with fixed support, heights and threshold.
+\(2^j>D^2/(10T)\), even with fixed polynomial support and coefficient heights, bounded
+archimedean input size, and fixed threshold. The rational period
+denominator is allowed to grow.
 
 ## 3. Sharp Gaussian saturation and an integral carry
 

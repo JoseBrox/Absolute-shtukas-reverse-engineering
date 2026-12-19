@@ -63,8 +63,28 @@ formalize the whole project or add a new arithmetic result.
   the shifted overflow supports and finite conductor cutoffs in the
   stated numerical semigroup model, not the module identifications.
 
+- [CP-381 mixed trace Gram](cp381/GramMixedRigidity.lean) checks the finite
+  Gram and probe identities on the chosen integral all-embedding metric,
+  not an adelic minimizer for an arbitrary metric.
+- [CP-385 metric](cp385/MetricProjection.lean),
+  [primitive projection](cp385/PrimitiveProjection.lean),
+  [selected total](cp385/SelectedTotal.lean),
+  [monic depth](cp385/MonicSelectedDepth.lean), and
+  [placed masks](cp385/PlacedMasks.lean) check the quotient and visible
+  repairs, selected-total identities, coefficient depths and exact
+  named finite controls. They do not prove the entire optimizer atlas.
+
+- [CP-389–391 generated and active receivers](cp391/GeneratedActiveReceivers.lean)
+  checks the pair-product and ghost identities, exact source-mark image and
+  kernel, parity span, and the declared quadratic norm identities.
+  [The CP-391 endpoint aggregate](cp391/Aggregate.lean) checks the scalar
+  divisibility and concrete tree versus mixed-grade obstruction.
+  [The labelled orbit](cp391/TagOrbit.lean) checks the finite
+  source/high-target stabilizer sizes. These files do not formalize the
+  full calibrated packing, rank optimality, or any source theorem.
+
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
-`85e3a25e006c35636f0e53b5a743ea0b3a856fb14`.
+`85e3a25e006c35636f0e53b0e9296caca2685bc0`.
 From a prepared checkout of that Mathlib revision with the project
 repository path in `REPO`, run:
 

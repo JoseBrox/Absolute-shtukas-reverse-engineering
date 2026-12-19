@@ -119,8 +119,8 @@ from \(2u\). With one output shift the remaining 25 has
 the same caps 26 and 33. Saturation kills 25 but also
 allows 23 as a genuine \(v\)-lane; full numerator precision
 there is raised to 31. This is not simply the loss of one
-tag under a surjection. At old source cutoff nine, the
-shifted dyadic square tag at 23 is determined by the leading
+tag under a surjection. At inherited physical input cutoff nine on the shifted carrier,
+the dyadic square tag at 23 is determined by the leading
 coefficient of the original short row even if the full
 higher product is not available.
 
