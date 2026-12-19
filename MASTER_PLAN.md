@@ -657,6 +657,8 @@ Both routes remain open, are not independently reviewed, and must be tested on f
 | D5 | ERH, Artin holomorphy, Dedekind quotient | F0.7–8; analytic continuation and all local factors |
 | D6 | Effective Zilber–Pink, class groups, field counting, torsion, Galois images | Establish separate geometric/analytic inputs; avoid assuming a single arrow suffices |
 
+**D6 rational-grid comparison.** [The contribution by artuskg](research/intrinsic-comparison/si-unified-b4-cubic-torsion/README.md) connects quadratic 5-torsion and cubic 2-torsion to the same fifteen-slot rational test. The [weighted cubic refinement](research/intrinsic-comparison/si-unified-b4-cubic-torsion/weighted-cubic.md) gives a conditional exponent $9/40$ at $j=4$. The required grid bound, the short-window occupancy bound, and Q12(a) remain open. The collective degree obstruction does not imply a lower bound on grid occupancy.
+
 P1 may proceed conditionally in parallel, explicitly isolated from P0. For every claim record a dependency path and whether the intended announced statement or an independently proved theorem is used.
 
 ## P2 — Consequences and exploratory applications

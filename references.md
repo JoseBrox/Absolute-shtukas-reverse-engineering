@@ -705,6 +705,7 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 
 - artuskg, [Serious Integers, theorem (J)](https://github.com/artuskg/serious-integers-public/blob/e0f784767c6e51ad5a09518d9b71bd225f0f069a/attacks/wave-24/affine_cube_entropy.txt), CC BY 4.0. Adapted in [A2-R19-J](research/intrinsic-comparison/serious-row-entropy.md).
 - artuskg, [four-site jet and Kummer constructions, PR #58 at the reviewed head](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/d77c46e73c8368bdf483022ecc551b1c08974df0/research/intrinsic-comparison/si-fixed-site-rate-one), CC BY 4.0; the [integrated note](research/intrinsic-comparison/si-fixed-site-rate-one/README.md) records the external Serious Integers source pins and verification scope.
+- artuskg, [Serious Integers rational-grid adaptation, PR #59](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/59), CC BY 4.0, from [source revision ae02e04](https://github.com/artuskg/serious-integers-public/tree/ae02e046331905e8a36c846843d247297fe6af96). The [integrated note](research/intrinsic-comparison/si-unified-b4-cubic-torsion/README.md) distinguishes the original fixed selections and finite degree obstruction from the maintainer’s weighted cubic refinement.
 
 ## CP-125 · Exact grid witnesses and local reductions
 
