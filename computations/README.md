@@ -546,3 +546,5 @@ Run `node computations/check_sixteen_letter_third_axis_two_marks.js` for the two
 Run `node computations/check_sixteen_letter_four_cell_band_derivative.js` for the [positive interval of native quarter thresholds](../research/intrinsic-comparison/sixteen-letter-four-cell-native-band.md): exact outward derivative and hazard-ratio comparisons at the zero row.
 
 Run `node computations/check_sixteen_letter_mixed_exterior_square.js` for the [mixed exterior square](../research/intrinsic-comparison/sixteen-letter-mixed-exterior-square.md): primitive marked arrows and the two exact projected determinants.
+
+Run `node computations/check_sixteen_letter_mixed_exterior_completion.js` for the [completed mixed exterior summand](../research/intrinsic-comparison/sixteen-letter-mixed-exterior-completion.md): primitive kernel and cokernel interfaces and the two exact full rank-97 restrictions.
