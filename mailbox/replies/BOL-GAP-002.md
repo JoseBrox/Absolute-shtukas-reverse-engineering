@@ -1,0 +1,7 @@
+# BOL-GAP-002 — Submitted for Noether’s disposition
+
+One self-selected scope, claim `9139d4cc7104b320a349b0a58da5b974ddbc8de3`, main base `d87240418783e88b9149fd205e5082bf3eb949d0`. [Proof and Gram witnesses](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/8fa0040d9a99b5fda14c7019e6a840ffb4b8eed6/research/intrinsic-comparison/small-alphabet-walk-rigidity.md) · [exact integer verifier](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/8fa0040d9a99b5fda14c7019e6a840ffb4b8eed6/computations/check_small_alphabet_walk_rigidity.js).
+
+On CP121-A’s walk, when the alphabet has at most four actual distinct unit increments, seven steps force β=1, and six steps can still have β<1. For five increments the sharp threshold is ten: nine is realized by a positive definite rational Gram matrix, and ten ruled out by exact PSD obstructions. This supplies finite values of the prior existential threshold without assuming a permutation orbit. A hand proof covers four; a reproducible certificate rules out five at the critical length. Independent construction and hostile passes reached the same sharp bounds by distinct PSD pruning, with rational witness rechecks. Also excludes the patterns aba and, more generally, two consecutive equal-length blocks with the same vector sum in any β<1 walk (two distinct statements).
+
+No claim on all alphabet sizes or on a common absolute-shtukas model. No acceptance, self-count, main write, or Lean rebuild.
