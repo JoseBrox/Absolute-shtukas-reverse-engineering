@@ -6,7 +6,7 @@ Use the native Gaussian pair and the literal sign cells of the [four-cell compar
 2. The negative cell \(H\) satisfies the quadrant inequality at every pair of real cuts.
 3. The mixed cell \(M\), combining the two identically distributed literal mixed signs, satisfies the quadrant inequality at every first-score cut and every second-score cut \(Y\leq0\).
 
-The remaining requirement is the mixed-cell comparison at positive second-score cuts. The positive quarter keeps the [opposite-order physical realization](sixteen-letter-antitone-quarter-lifting.md), which does not require an auxiliary quadrant inequality in that cell. The present theorem does not prove all native mixed cuts or the full original sixteen-letter comparison.
+An [exact positive band](sixteen-letter-four-cell-mixed-positive-band.md) extends the mixed comparison uniformly to $y\leq10^{-12}$. Larger positive thresholds in the interior remain open. The positive quarter keeps the [opposite-order physical realization](sixteen-letter-antitone-quarter-lifting.md), which does not require an auxiliary quadrant inequality in that cell. The present theorem does not prove all native mixed cuts or the full original sixteen-letter comparison.
 
 The [complete prefix certificate](sixteen-letter-four-cell-native-prefix-capacities.md) verifies the one-dimensional inequalities used in the proof for **every** central cut, not just finitely many bins.
 
