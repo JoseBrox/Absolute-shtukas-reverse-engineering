@@ -23,13 +23,13 @@ evaluation can depend on the grouping. Matching the words or the
 dimensions of two models does not prove that the *same operations*
 work in both.
 
-Think of reading two pages of a map. The street names can agree
-where the pages overlap while the scales disagree as you go around
-a loop. In the actual arithmetic models there are several ways to
-match pages: match the coordinates that are visible on both,
-require all omitted coordinates to be zero, or transport an entire
-frame. These are different tests. The project keeps the labels
-needed to tell them apart.
+Two charts can agree in different ways. **Fixed matching** compares
+the entries on the same words. **Ordered transport** carries each slot
+and its reading rule with the site move. On [one marked loop](research/intrinsic-comparison/two-views-on-the-marked-return.md),
+two charts read the fixed pair `0101`, `1010` at different weights.
+Following the full ordered lap instead carries that pair to `0110`,
+`1001` with its reading rules intact. Requiring omitted coordinates
+to vanish is a third test.
 
 ## Three concrete tests
 

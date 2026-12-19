@@ -50,6 +50,14 @@ formalize the whole project or add a new arithmetic result.
   given square characteristic. These lemmas do not formalize the
   conductor or chosen marked slot comparisons.
 
+- [CP-378 ramified flag identities](cp378/RamifiedFlagIdentities.lean):
+  the algebraic half-shear, even Kummer equation and rational clipping
+  identities on the named already-proved comparison, not Fontaine or
+  Hensel theory.
+- [CP-379 monic return kernel](cp379/MonicReturnKernel.lean):
+  the exact seven-slot kernel of multiplication by the old root minus one,
+  not the placed chart incidence or reciprocal maps.
+
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
 `85e3a25e006c35636f0e53b5a743ea0b3a856fb14`.
 From a prepared checkout of that Mathlib revision with the project
