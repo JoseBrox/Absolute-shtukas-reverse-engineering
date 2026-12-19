@@ -6,6 +6,8 @@ Consequently the finite integral construction gives both actual rooted carries a
 
 The result does not give the original simultaneous own-bit pair laws, a two-sided literal score identity, arbitrary fine-anchor or joint contexts, or a common diagram for all three physical groupings. The full sixteen-letter comparison remains open. In particular, a [fixed rectangular cut](sixteen-letter-common-score-additive-obstruction.md) rules out one common-coordinate representation by additive signed site scores; it does not affect the native pair on a single edge.
 
+On one designated triangle the [conditional comparison with a common first coordinate](sixteen-letter-common-coordinate-conditional-comparison.md) recovers the stated overlapping cut comparisons after changing the auxiliary second-coordinate rule.
+
 ## The original data
 
 Let f(u,y)=φ(u)φτ(y−ρu)=φ(y)φτ(u−ρy), τ²=1−ρ². H=--, Q=++, distinct labels M₁=-+ and M₂=+- with M=M₁∪M₂. The prescribed conditional mixed fraction at Y=y is q(y)=2Φbar(|y|), with its complementary fraction all H for y<0 and all Q for y>0. Split M exactly equally between its two physical mixed labels. Denote B(u)=Φbar(ρu/τ). If A_±(u)=P(M,±Y>0|X=u), the common X law on H,M₁,M₂ is exactly 3A_-(u)+A_+(u)=2B(u). H has row (B+A_+)/3, overall M row 2(B+A_+)/3. Normalized full M marginal has density μ(u)=(4/3)(B+A_+)φ.
