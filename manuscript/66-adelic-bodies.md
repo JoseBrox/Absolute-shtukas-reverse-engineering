@@ -866,3 +866,9 @@ The [positive projection comparison](../research/intrinsic-comparison/regular-po
 The [global projected word calculation](../research/intrinsic-comparison/global-projected-word-metric.md) starts from actual common-grade stage intersections and sums literal words. A single bit conjunction allows only dyadic torsion, while genuine unions of target words allow cycle obstructions at 3, 5 and 7. The calculation bounds the dyadic exponent as well, with named sharp examples.
 
 The same carrier, measured in the declared orthonormal metric, has exact real and integral lift costs: equal splitting gives the real optimum, and balanced integer entries give the least integral lift at fixed source totals. On the named triangle the torsion of ordinary word attainment and the arithmetic of the repeated real optimum are different. This does not select a universal adelic metric.
+
+### CP-398. Short and long word data and the uncompressed seed
+
+The [marked-product comparison](../research/intrinsic-comparison/marked-product-physical-bridge.md) places a declared short/long coefficient pair on the same physical word. The old complementary-pair conditions require more than a physical word sum, and an assigned old lift may still use an independent hidden long reference. The already-defined typed product cannot in general be descended through those sums.
+
+The [uncompressed source comparison](../research/intrinsic-comparison/uncompressed-j1-seed-conversion.md) verifies the finite binomial conversion at the actual retained old control and independent seed tap. At the chosen dyadic slot, the original duplicate label and the repaired Teichmüller seed add different visible information before they give different unlabelled pivot data. The ordinary finite computation is not the sector baseline or a proof of the price limit.
