@@ -504,3 +504,5 @@ Run `node computations/check_sixteen_letter_graded_exterior.js` for the triangle
 Run `node computations/check_sixteen_letter_complementary_triangles.js` for the [complementary-triangle obstruction](../research/intrinsic-comparison/sixteen-letter-complementary-triangle-obstruction.md): exact enumeration of graph edge sets and triangle relation spans avoiding a Hamiltonian cycle.
 
 Run `node computations/check_sixteen_letter_exterior_atlas.js` for the [balanced exterior model](../research/intrinsic-comparison/sixteen-letter-exterior-balanced-model.md): the six-point labeling, all binary basis forests, exact unit tree determinants, both-spectator completions, and the rational type table for a refined quotient.
+
+Run `node computations/check_sixteen_letter_reversed_quarter.js` for the [reversed quarter obstruction](../research/intrinsic-comparison/sixteen-letter-reversed-quarter-obstruction.md): physical transport, two simultaneous spectators, and the finite noncoordinate intersection witness.
