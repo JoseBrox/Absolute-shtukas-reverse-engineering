@@ -410,3 +410,7 @@ Run `node computations/check_cp409_open_box_covering.js` from the repository roo
 ## Exact CP410 defect sizes
 
 Run `node computations/check_saha_marked_defect_index.js` from the repository root. It checks the 70 marked maximal minors and four binary depth-transition histograms, then compares the [arbitrary-cap defect formula](../research/intrinsic-comparison/saha-marked-interval-defect-index.md) against 504 direct modular profile-pair controls.
+
+## Weighted packet tails
+
+Run `node computations/check_packet_tensor_torsion_tails.js` from the repository root. It checks 4,096 one-prime cases of the [external tensor tail formulas](../research/intrinsic-comparison/packet-tensor-torsion-tails.md) with the factor $\log p$ cancelled, and exercises the examples that show why the input bounds matter.
