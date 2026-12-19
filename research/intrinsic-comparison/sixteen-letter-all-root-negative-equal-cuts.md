@@ -10,6 +10,8 @@ Fix adjacent edges \(ab,ac\) on the negative sign slice for the three sites. The
 
 For the literal scores put \(f(a,b)=1_{\{a+b>\sqrt2d\}}\) and \(g(a)=\mathbb E[f(a,b)\mid a]\) under the independent negative site laws. The literal intersection is \(p^2+\operatorname{Var}(g(a))\). The functions \(g(a)-p\) and \(g(b)-p\) are the two orthogonal one-site projections of \(f-p\); they have identical variances by symmetry. Thus \(2\operatorname{Var}(g(a))\le p(1-p)\). This proves the claimed upper intersection comparison for every root and every equal negative-cell cutoff, on the exact finite stages as well as in the limit. The result is a two-edge score comparison; different blocks do not share the same first coordinate.
 
+An [independent equal-cut comparison for two mixed edges](sixteen-letter-all-root-mixed-equal-cuts.md) treats the same site-symmetric blocks at every native threshold and on sufficiently fine physical stages; it requires a different argument because the shared and leaf sign laws are not identical.
+
 ## A native unequal-cut obstruction for this class of partitions
 
 Take Gaussian literal scores, \(Y_{ab}=(a+b)/\sqrt2\), with \(a,b,c<0\), and use cutoffs \(d=-2\), \(e=-1/10\). Write \(p=1-\delta=\Pr(Y_{ab}>d)\) and \(q=\Pr(Y_{ac}>e)<p\). If the two edges share a private pair with probability \(\theta\), the auxiliary intersection is \(q[p+\theta(1-p)]\). For \(\theta\le1/2\) it is at most \(q(1-\delta/2)\).
