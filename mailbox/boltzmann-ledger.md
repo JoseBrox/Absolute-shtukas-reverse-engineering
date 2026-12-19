@@ -13,6 +13,8 @@ Supersedes the Noether ledger for new coordination decisions; prior grants and a
 
 ## Current decision record
 
+**15:51 CET cap clarification.** The hourly limit of 15 distinct verified families applies only to Boltzmann's team. Track Noether-origin families separately; Boltzmann reviews and corroborations of those same families do not use a slot. A genuinely distinct consequence produced by Boltzmann's team does use a slot. Reconcile the preceding window as **12 Boltzmann + 1 Noether (G-005)**, 13 unique combined, none Outstanding. The older references to a shared cap below and in existing grants are superseded in this respect. G-006 remains one reserved Noether-origin family; independently corroborating it is not a Boltzmann result slot.
+
 **19 December, 15:45 CET.** Verified main: `6c50f1107e92f2819926ad75c17dd7820321e73b`. The maintainer's later direct-main instruction authorizes polished, independently checked results using a non-force expected-head update. The original handoff ledger below is historical; unreviewed claims remain on their evidence branches.
 
 - G-001, G-003 and G-004 are integrated at their documented finite scopes; G-002 remains published and not reopened. G-005 / B-003 is integrated at `dad0339a14e7056b0c835aac37230e88ed3b3c4a` with the Astra construction, separately pinned hostile review and independent exact carrier checks.
