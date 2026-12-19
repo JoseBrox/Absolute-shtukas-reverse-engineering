@@ -676,3 +676,11 @@ Using [all 24 pointwise-marked states](../research/intrinsic-comparison/all-poin
 In the [actual primitive-27 refinement](../research/intrinsic-comparison/higher-orbit-norm-descent-marks.md), total norm and the twisted cross-deck cocycle determine independently writable descendants up to a diagonal ninth root of unity; one optimal multiplicative residue label suffices. Separate child cocycles instead leave three independent cube-root choices. Three independent observable conditions recover the descended locus.
 
 The [same-fibre comparison](../research/intrinsic-comparison/many-term-same-fibre-height-and-overflow.md) works on rational four-term tuples from the actual capped radical construction. It proves an exact clipped-height relation on explicit positive-density progressions, computes the shortest annihilator on the same height-preserving tail, and shows why any finite observation can miss arbitrary overflow. The global source inequality is not derived.
+
+### CP-371. Setwise reversals, unit widths, and absolute height
+
+On the [96 setwise arrows](../research/intrinsic-comparison/all-setwise-marked-compression.md), a fixed literal first word removes reversal signs from the compression equation without division by two. Combining literal gluing with full chart transport is a stricter intersection with a genuine transient dyadic lift defect.
+
+The [original and repaired width guards](../research/intrinsic-comparison/raw-and-repaired-width-norm-guards.md) detect different multiplicative unit information. The raw cubic guard is additive and splits the raw width cut; linked repaired images retain a divided-half test for the existence of linked raw lifts. The sharp detector sizes are for ordinary group homomorphisms, not for a purported simultaneous physical return.
+
+On [the chosen rational source fibre after field extension](../research/intrinsic-comparison/height-and-cap-after-number-field-change.md), the absolute shortest relation is the same even for arbitrary number-field coefficients. The cap can drop by up to three times the log root-discriminant increase, attained in a tame tower. This preserves the scoped height comparison but does not prove its general source condition.
