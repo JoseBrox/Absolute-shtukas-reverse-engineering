@@ -143,6 +143,8 @@ $$
 
 This simple certificate only uses the mass bound (no matrix diagonalization). It provides a reproducible unconditional example where the uniform gamma minimum bound of RS5 is negative but the full-window form is strictly positive. It is not a new unconditional proof of positivity for all support lengths or all representations, and is not claimed to be an improvement on the best known results for this character. The general finite-matrix scheme above has been proved but not implemented here.
 
+**Independent verification and elementary extension.** [The contribution by xaviercallens / SocrateAI Lab](../research/independent/wc4-independent-verification/README.md) independently checks the WC4 numerical inputs. A [separate exact-rational refinement](../research/independent/wc4-independent-verification/elementary-extension.md) certifies the scalar mass bound at length $0.93230$ and locates the best length for that specific argument. Chapter 33 already reaches length one by a different method.
+
 ## Remaining spectral problem
 
 The finite-window infimum is now a well-defined computable spectral quantity; a negative witness or strictly positive fixed-window lower certificate can be verified without using the zeros. This does not imply that every window is positive, does not address all field extensions uniformly, and does not construct an absolute geometric trace. An independent positive pairing or a genuinely global analytic estimate remains necessary.
