@@ -474,3 +474,5 @@ For the [three-view gluing test](../research/astra63/B-004-G-006-three-view-dept
 Run `node computations/check_cp391_capped_section.js` for the [capped receiver](../research/intrinsic-comparison/cp391-capped-equivariant-section.md): the actual 168 rows, both rank-120 choices, the rank-144 joint choice, 12,096 site transport identities, 40,824 literal mask checks and signed first-depth failures at primes 2, 3 and 5.
 
 Run `node computations/check_cp120_shared_frame_index.js` for the [basis-invariant inability to use a shared integral frame](../research/intrinsic-comparison/cp120-shared-frame-obstruction.md). It checks an exact index-eight local example and a certified residue-rank loss in a literal all-directions box; the growth result uses the proof, not an extrapolation from these controls.
+
+Run `node computations/check_cp120_primepower_smith.js` for the [prime-power depth comparison](../research/intrinsic-comparison/cp120-primepower-smith-depth.md). The exact modular triangular solves reproduce 384 unit and 48 valuation-one factors in the full local (q=2) box, and the strict (q=3) block with 768 unit and 160 valuation-one factors.
