@@ -256,9 +256,10 @@ yet its relative tag is nonzero. Positive carried short
 retiming is a different experiment: the missing difference
 of a genuine full short product pair lies in \(I_{11}\);
 a further \(w\)-tick sends it into \(I_{12}\subset J_5\).
-For those positively retimed products a frozen singleton
-does determine the relative read, while it still does not
-recover the raw omitted word.
+For those positively retimed products the frozen singleton
+**at its separately retained short weight** determines the relative
+read. The mixed sum of short and long values is not that reading,
+and the typed singleton still does not recover the raw omitted word.
 
 [Exact controls](../../computations/check_marked_product_physical_bridge.py)
 verify the actual placement, the prime-specific monic masks and
