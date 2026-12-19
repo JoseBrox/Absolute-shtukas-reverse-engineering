@@ -554,3 +554,5 @@ The [degree-one graph comparison](../research/intrinsic-comparison/sixteen-lette
 The [degree-two graph comparison](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-two.md) has its 63 positive certificates and the independent isolated binary test in `computations/reciprocal-graph-degree-two/`.
 
 Run `node computations/reciprocal-graph-degree-two-paired/check.js` for the [paired degree-two completion](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-two-completion.md): full primal and dual determinants and exact matching of the two regular-orbit classes.
+
+The [coupled carried-mark calculation](../research/intrinsic-comparison/sixteen-letter-coupled-lower-mark-constraints.md) has separate rational and binary Node replays under `computations/coupled-lower-marks/`.
