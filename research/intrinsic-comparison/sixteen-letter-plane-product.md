@@ -39,3 +39,28 @@ The common coordinate remainder above cannot complete the comparison. The normal
 Keeping the first three block weights and decorations fixed, no choice of the remaining summand can repair both values. Its required contributions to single-empty and joint-empty codimension are respectively $1/396$ and $13/1056$. The joint codimension of a sum of six cuts cannot exceed either codimension for its subsets of three, and averaging over complementary pairs preserves this upper bound. But $13/1056>1/396$. Thus the noncoordinate blocks must themselves change. No full scalar product, common comparison of two discrete quotient flags, or signed and unbalanced comparison follows.
 
 A separate [seven-label graph extension](sixteen-letter-seven-label-extension.md) couples an additional physical mark to two complementary triangle factors while preserving every independent list of those seven labels. It does not repair the missing scalar entries or impose the native spectator distribution.
+
+## A scalar obstruction for the three basic block families
+
+Allow arbitrary mixtures of coordinate blocks, tensors of any subset of the five marked planes in a partition of the fifteen labels into triangles, and single exterior degrees of the complete graph on four or five vertices among $0,e_1,e_2,e_3,e_4$. Inactive marks may be zero or full with arbitrary correlations. Blocks may be carried under any physical linear relabeling.
+
+Let $F_{\rm ef}$ be the average rank on an unordered complementary pair where one triangle is an empty scalar and the other a full scalar, in either order. Here the types are read in the splitting of the positive marks. Then
+\[
+  J\le\frac1{280}+\frac{24}{65}F_{\rm ef}.
+\]
+The required product gives $J=1/36$ and $F_{\rm ef}=2(1/6)^2=1/18$, violating the inequality by $121/32760$.
+
+For a block of dimension $d$, sum the unnormalized joint plane ranks and the unnormalized empty/full ranks over all 280 unordered complementary pairs, calling them $Q$ and $R$. It suffices to show $65Q-24R\le65d$. The [exact replay](../../computations/check_sixteen_letter_plane_scalar_bound.js) gives the following checks, minimizing $R$ over all possible inactive records. Coordinate and trivial-degree blocks have $Q=0$.
+
+| Block | $d$ | $Q$ | Minimum $R$ |
+| --- | ---: | ---: | ---: |
+| 1 active marked plane | 2 | 0 | 0 |
+| 2 active marked planes | 4 | 4 | 0 |
+| 3 active marked planes | 8 | 24 | 48 |
+| 4 active marked planes | 16 | 96 | 252 |
+| 5 active marked planes | 32 | 320 | 780 |
+| 4 vertices, degree 1 or 2 | 3 | 0 | 0 |
+| 5 vertices, degree 1 or 3 | 4 | 0 | 0 |
+| 5 vertices, degree 2 | 6 | 60 | 160 |
+
+For a tensor of marked planes, an entire active triangle in either position cannot give an empty or full scalar. In every other pair, each visited active group contributes one allowed basis coordinate: if it has one label in each triangle, those two occupations must be opposite. An unvisited group contributes two coordinates. In a graph block the rank for first empty and second full is $\binom{\dim L-r_A-r_B}{k-r_B}$ in degree $k$, once inactive signs match, where $r_A,r_B$ are the ranks of the included edge spans; reverse the ranks for the other orientation. The joint edge bases give this formula directly. Every partition of the fifteen labels into triangles is equivalent by a linear change of coordinates: take two members as complementary axes and normalize a third to the identity graph. The last two must then be the graphs of the two order-three elements in $\mathrm{GL}_2(\mathbf F_2)$. The replay checks every active subset of a representative partition. The inequality does not cover arbitrary coupled blocks or tensoring the basic blocks with other geometric factors.

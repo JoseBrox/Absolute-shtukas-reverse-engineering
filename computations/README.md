@@ -491,6 +491,8 @@ Run `node computations/check_sixteen_letter_symmetric_refill.js` for the [symmet
 
 Run `node research/astra63/check_B007_G009_spectator_restriction.js` for the [balanced integral comparison](../research/astra63/B-007-G-009-balanced-spectator-restriction.md): the eight parity triples, the refined discrete levels, and the rank difference under restriction to both spectator cuts.
 
+Run `node computations/check_sixteen_letter_plane_scalar_bound.js` for the empty/full obstruction for the basic block families, with all inactive sign records tested.
+
 Run `node computations/check_sixteen_letter_plane_product.js` for the [mixed integral model](../research/intrinsic-comparison/sixteen-letter-plane-product.md): exact plane entries and codimension failures on the scalar entries.
 
 Run `node computations/check_sixteen_letter_graded_exterior.js` for the triangle-subset inequality that extends the complementary-triangle obstruction to individual exterior degrees.
