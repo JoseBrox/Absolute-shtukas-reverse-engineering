@@ -745,3 +745,7 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 ## CP-374 · Relative logarithm in the multiplication template
 
 - Elliot Glazer, [*Primitive Recursive Schanuel*, pinned second multiplication template](https://github.com/elliotglazer/astra-6-3-math/blob/f85acaa66a368c350b9083ea1793fdc5fc294115/exponential-graph/manuscript/exponential-graph.tex#L2256-L2296) and [centered coordinate change and division step](https://github.com/elliotglazer/astra-6-3-math/blob/f85acaa66a368c350b9083ea1793fdc5fc294115/exponential-graph/manuscript/exponential-graph.tex#L2383-L2397). The [integral comparison](research/intrinsic-comparison/glazer-integral-log-nuisance-lattice.md) computes the uncorrected nuisance images and projected precision in a separately declared finite identity sample. The characteristic-zero substitution and full availability theorem are not rederived.
+
+## CP-375 · Effective thresholds on fixed exponential graph inputs
+
+- Elliot Glazer and collaborators, [*Primitive Recursive Schanuel*, pinned source](https://github.com/elliotglazer/astra-6-3-math/blob/f85acaa66a368c350b9083ea1793fdc5fc294115/exponential-graph/manuscript/exponential-graph.tex); [*Peano Proofs*, pinned IΣ₁ Schanuel manuscript](https://github.com/elliotglazer/peano-proofs/blob/4aa5f754bbace47d3ea7793a054ec2d2ddf68df7/releases/v1.28.0/schanuel-isigma1.tex). The [fixed-input threshold note](research/intrinsic-comparison/glazer-gaussian-threshold-gap.md) states the specific tests compared and independently gives the explicit Hermite estimate.

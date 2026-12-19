@@ -702,3 +702,11 @@ For the [declared scalar slot product](../research/intrinsic-comparison/slot-pro
 On the [placed atlas](../research/intrinsic-comparison/unsplit-long-residue-repair.md), two actual short comparisons of the incident long totals modulo their own correction ideal recover precisely the globally generated nonunital algebra. A full short pair provides a canonical additive reference for the smaller correction; after cutting away that total, the absolute tag retains genuinely necessary information. The additive section is not an algebra section at 2 or 3.
 
 For [Glazer’s second multiplication template](../research/intrinsic-comparison/glazer-integral-log-nuisance-lattice.md), a marked identity sample permits exact comparison of ordinary, cleared, and divided relative-log lattices. The exact substitution kernel is larger than the uncorrected integral nuisance images. The additional rows needed for the actual two-input projection are fewer than those needed for the ambient kernel. This is a declared finite read with fixed geometric cutoff, not a proof of global availability or a source theorem.
+
+### CP-375. Copy reads, linked descent, and an effective comparison stage
+
+On the [placed setwise atlas](../research/intrinsic-comparison/projected-read-pasting.md), each old column-copy read alone forces all twelve physical slots to have the same value if its outputs are to paste. Pointwise overlaps or transported tags allow separate short and long values. Local weighted admissibility is a distinct, weaker condition than fixed physical pasting.
+
+In the [primitive-27 split orbit](../research/intrinsic-comparison/split-linked-unit-width-descent.md), truly descended repaired tuples have a linked raw lift exactly when their anchor does. Descending only the shared reduced data leaves extra independent differences between children and, at the larger width, a divided-half defect. The joint trace and cross-deck comparison retains information that per-child decks alone miss.
+
+For [supplied Gaussian-rational graph inputs](../research/intrinsic-comparison/glazer-gaussian-threshold-gap.md), grouped squared comparisons either cancel exactly or have a primitive-recursive gap. This provides a stage bound on the scoped strict-failure tests against a rational or exponential-rational threshold. It does not choose inputs or cover a free period slot.
