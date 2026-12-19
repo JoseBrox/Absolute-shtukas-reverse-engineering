@@ -46,3 +46,5 @@ A floating preliminary check (not evidence of certified continuum feasibility) f
 The proof was independently checked, including the rationality of the sign-cell masses, the passage through fixed dyadic boundaries, and use of the actual carried mixed sign cells in the integral realization. The limiting argument does not require the selected finite solutions themselves to form a compatible sequence.
 
 The [exact four-bin certificate](sixteen-letter-four-cell-bin-certificate.md) proves feasibility on that native Gaussian cut grid and gives an analytic upper bound on the feasible correlations. It leaves arbitrarily fine feasibility at the native correlation open.
+
+If the literal scores in the positive quarter may be coupled in opposite order, the [modified exact physical realization](sixteen-letter-antitone-quarter-lifting.md) shows that the rational tests can omit the positive-quarter quadrant rows. Feasibility of this weaker series at the native parameter remains open.
