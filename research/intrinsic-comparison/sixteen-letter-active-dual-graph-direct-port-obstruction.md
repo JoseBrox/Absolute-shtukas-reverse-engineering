@@ -2,7 +2,7 @@
 
 Consider a literal original degree-one graph chart whose physical head is active, and take its genuine annihilator dual. Let \(K\) be the complementary carried physical hyperplane. A marked off-diagonal block that vanishes on the actual source head, lands in the actual target head, and preserves each of the seven carried sublattices cannot map this source to an original comb, tied tensor square, third exterior component, or degree-two graph chart, in either of their actual signs: the block is zero. This statement holds over the integers and after base change to every field.
 
-This is a statement about one direct block on the original marks. It does not fix a natural retraction on the source, restrict another head, or require any specific destination gauge. A retraction onto a direct sum of the literal head sublattices supplies the two vanish/land conditions automatically for its off-diagonal blocks. It does not follow that multi-step paths or couplings from other source types are trivial.
+This is a statement about one direct block on the original marks. It does not fix a natural retraction on the source, restrict another head, or require any specific destination gauge. A retraction onto a direct sum of the literal head sublattices supplies the two vanish/land conditions automatically for its off-diagonal blocks. It does not follow that multi-step paths or couplings from other source types are trivial. The [paired graph type with a full inactive partner](sixteen-letter-two-head-graph-donor-inactive-full-partner.md) illustrates a different direction of coupling between its signs, while leaving any subsequent coupling to tied-square charts open.
 
 ## Reduction to a primitive intersection
 
