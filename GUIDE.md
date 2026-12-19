@@ -40,7 +40,7 @@ For an unbalanced quarter, [one change of grouping](research/intrinsic-compariso
 
 When two edges meet, their individual comparisons do not determine their joint comparison. On a designated triangle, the [same first coordinate and a common conditional quantile](research/intrinsic-comparison/sixteen-letter-common-coordinate-conditional-comparison.md) suffice for two nonquarter edges of the same type. They also work for one negative and one mixed edge when their cuts are nested. The joint literal scores are not reconstructed.
 
-There is a stronger result on one particular sign pattern. With [one negative site](research/intrinsic-comparison/sixteen-letter-one-negative-mixed-star.md), the three mixed edges meeting there have the same joint second-coordinate law as the three original sums, even at unequal cutoffs. The first coordinates are retained as individual reference marks, not included in that joint-law claim.
+There is a stronger result on one particular sign pattern. With [one negative site](research/intrinsic-comparison/sixteen-letter-one-negative-mixed-star.md), the three mixed edges meeting there have the same joint second-coordinate law as the three original sums, even at unequal cutoffs. The first coordinates are retained as individual reference marks, not included in that joint-law claim. The [opposite sign pattern](research/intrinsic-comparison/sixteen-letter-three-negative-binary-native-star.md) also has an exact mixed star if the first coordinate is reduced to its native binary cut at zero.
 
 
 ## Why this matters
