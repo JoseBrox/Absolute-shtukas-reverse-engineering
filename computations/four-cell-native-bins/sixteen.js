@@ -28,7 +28,7 @@ function approx(x,which){
   a=n%2?mn(a,t):pl(a,t);
   t=which?ml(t,ml(X2,f(2*n+1,(2*n+2)*(2*n+3)))):ml(t,ml(X2,f(1,2*n+2)));
  }
- a=pl(a,i(-t[1],0n));
+ a=pl(a,i(0n,t[1]));
  return which?pl(half,ml(C,a)):ml(C,a);
 }
 const pCache=new Map(), FCache=new Map();
