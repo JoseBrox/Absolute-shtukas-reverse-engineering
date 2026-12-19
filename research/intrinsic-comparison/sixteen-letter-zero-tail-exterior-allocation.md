@@ -25,3 +25,14 @@ Remaining matching issue: scalar donors have (head,P)=(0,1), and scalar sinks (h
 Independent reconstruction verified both prime-independent primal and dual determinants, 111,820 carried-mark equations on each orientation, and the fixed-frame allocation inequality. In particular the available coordinate weight is sufficient for the indicated exterior component, but this alone cannot restore the required isomorphisms on the leftover coordinate part.
 
 The [full coordinate–exterior subsystem](sixteen-letter-coordinate-exterior-triangularity.md) has a stronger triangularity property. Keeping all of its original rank weights, any integral repair on that subsystem would have to repair the exterior diagonal itself. This is separate from the leftover imbalance for the particular allocation above.
+
+
+## A quotient obstruction on all remaining templates
+
+The specific scalar allocation above cannot be combined with an independently repaired remainder even if that remainder mixes its scalar and geometric summands arbitrarily. Fix one of the two axes $i$ and call the other $j$. Since $X_j$ is a carried mark for $q_i$, any surjective partner restriction $P\to X_i$ induces a surjection
+\[
+  (P+X_j)/X_j\ \longrightarrow\ (X_i+X_j)/X_j
+\]
+on the same marked carrier. The full regular model has equal dimensions on the two sides, because the physical shear interchanging $P$ and $X_i$ fixes $X_j$. The removed exterior-three groups also have equal dimensions in this quotient: their geometry signatures $\{1,2,3\}$, with equal multiplicities in each orientation, are preserved by that shear.
+
+By contrast each removed scalar donor in the allocation belongs to $P$ but not to $X_j$, and therefore contributes one to the removed source quotient. Each removed scalar sink belongs to both axis marks and not to $P$, and contributes zero to the removed target quotient. After removing the indicated allocation, the residual target quotient is consequently larger than the residual source quotient by $12\lambda$ in normalized rank, where $\lambda$ is the block multiplicity above. Therefore no marked retraction on the remainder alone can give a surjective partner map. This argument places no template restrictions on mixing inside the remainder. A full comparison must change the allocation or couple it back to the repaired block itself. It is not an obstruction on the whole original carrier, where the shear balances the two dimensions.
