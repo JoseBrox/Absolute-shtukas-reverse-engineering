@@ -780,3 +780,9 @@ The [two-site polynomial Gauss analysis](../research/intrinsic-comparison/polyno
 ### CP-385. The metric gluing problem on the two positive masks
 
 The [actual five-word union](../research/intrinsic-comparison/two-mask-optimizer-gluing.md) pins a unique old lift. Matching the two local optimal totals does not ensure that they match this union total. The exact metric loss splits into two squares; the closest quotient-metric repair preserves the shared physical word while the visible-coordinate repair generally moves it. Primitive finite conditions can have extra dyadic solutions that are not simultaneous arithmetic reductions. In the discrete generated metric, even the correct inherited residue can fail to recover the prescribed opposite representatives.
+
+### CP-386. Incident pure stars and fractional marked reductions
+
+The [actual pure star](../research/intrinsic-comparison/incident-third-color-fixed-depth.md) splits four binary coordinates by a single integral shear on sixteen named word fibres. This preserves the specified leaf retractions but not the old literal anchor projector. On the full CP123 placement the literal crossed endpoint has a positive native parity-image defect, including on its restricted intersection; this is a fixed-depth result, not a simultaneous all-prime price bound.
+
+The [periodic Ulam comparison](../research/intrinsic-comparison/ulam-fractional-primitive-graph.md) uses actual monic lane shifts to retain the marked optimizer graph at finite phases. The coherent dyadic ghost is transient along the tower; the shifted selected-colon obstruction is a distinct fractional pulse. The original periodic specialization is pure, not refuted by failure of the intrinsic finite equalizer.
