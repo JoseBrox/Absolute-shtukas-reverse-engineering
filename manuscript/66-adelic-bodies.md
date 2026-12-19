@@ -618,3 +618,7 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 [CP-356](../checkpoints/CP-356-active-cyclotomic-total-fold.md) constructs an actual all-prime cyclotomic rank-five fold and its sharp rank-six boundary when retaining more of the active diagram.
 
 [CP-357](../checkpoints/CP-357-overlap-six-section-paired-carry.md) computes sharp genuine nonlinear section comparison helper ranks and nonduplicated native lift charges.
+
+### CP-359. Marked local overlaps and one primitive relation
+
+[Three charts on the actual active six-slot comparison](../research/intrinsic-comparison/three-chart-active-marked-atlas.md) recover the Walsh restrictions and split coordinate cuts over any coefficient ring, with one relation that appears exactly when the two distinct anchor components survive. The linear atlas distinguishes genuine overlap gluing from an additive alphabet fold, which can collapse the intersection and introduce a dyadic defect. [One typed old observation](../research/intrinsic-comparison/reveal_six_hidden_symmetry.md) recovers the physical arm decomposition in the specified word support. The actual global mixed metric, private reductions and carry maps are not supplied by these linear arguments.

@@ -823,3 +823,5 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 - [CP-355](../checkpoints/CP-355-double-tagged-hecke-carry-foreign-frobenius.md): Build commuting tagged relative carries and price absolute Frobenius limits.
 - [CP-356](../checkpoints/CP-356-active-cyclotomic-total-fold.md): Fold the genuine active six-slot block with a sharp selective repair.
 - [CP-357](../checkpoints/CP-357-overlap-six-section-paired-carry.md): Price simultaneous paired comparisons across six genuine nonlinear sections.
+
+**CP-358–359, restricted active comparison.** [The two-reservoir exclusion](../research/intrinsic-comparison/two-reservoir-active-stopping-theorem.md) is proved in its specified finite family. [The three-chart presentation](../research/intrinsic-comparison/three-chart-active-marked-atlas.md) is proved over every coefficient ring for the declared six-slot linear marks and literal restrictions. [Typed physical alphabet recovery](../research/intrinsic-comparison/reveal_six_hidden_symmetry.md) is proved for the specified seven-orbit word supports, not for the full private module. The global integral and metric comparison remains open.
