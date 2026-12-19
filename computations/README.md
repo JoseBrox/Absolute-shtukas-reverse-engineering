@@ -28,6 +28,7 @@ python3 computations/check_common_active_filtered_comparison.py
 python3 computations/check_multiphase_active_atlas.py
 python3 computations/check_multiphase_mixed_intersection.py
 python3 computations/check_multiphase_projection_records.py
+python3 computations/check_rotating_quarter_common_record.py
 ~~~
 
 The CP-391 command also runs the CP-390 descriptor checker and the CP-283
@@ -53,6 +54,11 @@ For the all-digit mark and the packet sensor, also run
 `python3 computations/check_window_sensor_chart_assignment.py`. The latter
 replays the CP-391 placement and needs SymPy. Neither test checks an
 analytic window limit.
+
+For clipped dyadic records and the higher packet counts, run
+`python3 computations/check_dyadic_filtered_linear_supplement.py` and
+`python3 computations/check_window_packet_multiset_cutoff.py`. The latter
+replays the CP-391 placement and needs SymPy.
 
 ## Arithmetic differential checks
 

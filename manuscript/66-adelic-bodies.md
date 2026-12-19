@@ -844,3 +844,11 @@ The [mixed-intersection receiver](../research/intrinsic-comparison/multiphase-mi
 The [all-digit calculation](../research/intrinsic-comparison/all-digit-native-mark-sparsity.md) uses the genuine Witt polynomials on the placed monic rails. Dyadic addition keeps a predecessor carry at every level, whereas the embedded triadic product has only a finite list of nonzero digit marks. Reading an earlier combined output is not the same as retaining its operands.
 
 The [cubic window test](../research/intrinsic-comparison/window-sensor-chart-assignment.md) aligns the actual labelled seed observation across a declared sum of packets. Two assignments with the same aggregate source and the same quadratic data differ in the cubic read. This is a finite coefficient comparison, not the limiting window price.
+
+### CP-395. Rotating physical marks and sharp finite records
+
+The [rotating-quarter comparison](../research/intrinsic-comparison/rotating-quarter-common-record.md) tests different actual carried marks on the same packet. Separate arm projections can allow all six target directions while no common full row realizes them. A single linear record reflecting the indicated intersections cannot forget even one direction of the original packet. This does not rule out more general shared constructions.
+
+The [dyadic supplement calculation](../research/intrinsic-comparison/dyadic-filtered-linear-supplement.md) determines what extra information a fixed linear reader needs once part of a persistent Witt carry is already visible. The answer depends on which coefficient actions are allowed and on separately specified cutoffs for the two words.
+
+The [window packet comparison](../research/intrinsic-comparison/window-packet-multiset-cutoff.md) calculates the least raw and cubic residue precisions for unordered packets of a given size. Actual source-power truncation, multiplicity-preserving trace and deduplication are different observations; none is identified with the limiting price theorem.
