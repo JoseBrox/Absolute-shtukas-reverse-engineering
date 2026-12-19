@@ -752,3 +752,11 @@ The [all-embedding Hermitian norm](../research/intrinsic-comparison/discrete-all
 The [relative balanced-half graph](../research/intrinsic-comparison/relative-balanced-half-graph.md) reduces across the genuine changed source at 2 and 3. Native, embedded and saturated receivers have different dimensions and first-failure depths. A finite solution of a fresh half equation is not always an actual reduction of a balanced real lift.
 
 For the [actual Gaussian circuit](../research/intrinsic-comparison/gaussian-toric-rational-surrogate.md), a rational torus surrogate preserves all bounded relations and actual complex conjugation with explicit primitive-recursive size. Strict inequalities need a separate error budget. The finite family of chart refinements is compatible, but exact Gaussian-rational coherence already fails on a dyadic denominator tower. No global selected-input Schanuel result follows.
+
+### CP-382. Compatible optimizers, balanced marks, and reciprocal flags
+
+[Cyclotomic metric probes](../research/intrinsic-comparison/cyclotomic-cut-probe-gluing.md) must satisfy both families of triangle identities. Exact opposite failures in the old and generated placed models are visible on the specified one-word cyclotomic inputs. The result uses the declared all-embedding metric, not an arbitrary norm.
+
+[Balanced long marks](../research/intrinsic-comparison/balanced-absolute-long-marks.md) give exact native, embedded and saturated absolute receivers with their fixed-cut ambiguity. In the actual generated sections, two independent contrasts survive even if the old balanced reference is supplied. At dyadic depth four saturation also introduces a new diagonal reference change, a distinct phenomenon.
+
+The [actual reciprocal Beal D flags](../research/intrinsic-comparison/beal-d-reciprocal-flag-interface.md) transport the same weighted Fontaine column and all successive declared kernels. An X comparison at equal contact needs a different marked input, and forgetting the short opposition sign produces a separate exact carry threshold for a declared linked lower shear. These are not new terms in the source gain.
