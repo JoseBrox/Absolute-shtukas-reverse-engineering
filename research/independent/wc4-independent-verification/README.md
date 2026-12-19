@@ -23,12 +23,14 @@ proof-assistant source remain in the PR.
   $57361/433000>1/8$. The planted extra coefficient makes the lower margin
   fail; it is not the literal Euler contribution of the character at five.
   Neither this nor the previous check formalizes the underlying analysis.
-- **Proof-assistant scope:** the submitted Lean file remains in the reviewed
-  PR. It proves properties of a rational grid and a conditional arithmetic
-  corollary; the bound on the actual mass by the grid is a hypothesis.
-  Neither the analytic comparison nor the Fourier argument is formalized.
-  Our replay of the exact submitted revision is pending and does not
-  enter any proof here.
+- **Proof-assistant scope:** [`Chi4WindowCore.lean`](Chi4WindowCore.lean)
+  is the unmodified arithmetic core by SocrateAI Lab from the reviewed
+  head, under CC BY 4.0. It proves properties of the rational grid, several
+  elementary inequalities, and a *conditional* numerical corollary. In it
+  the bound on the actual mass by the grid is a hypothesis; neither the
+  analytic comparison nor the Fourier argument is formalized.
+  The maintainer rerun kernel-checked all 19 statements. Their printed axiom
+  dependencies are `propext`, `Classical.choice`, and `Quot.sound`.
 - **Separate strengthening:** the [elementary plateau proof](elementary-extension.md)
   and its pure-rational checker certify length $0.93230$ and locate the
   best threshold of this particular mass-only proof. This does not beat
@@ -48,3 +50,11 @@ python check_chi4_elementary_length.py
 For each Arb checker, append `--wrong` to run a planted control.
 The expected exit is 1, with exit 2 reserved for unexpected mutation
 behavior. The rational checker independently tests the shifted formula.
+
+For the Lean core, use Lean `v4.34.0-rc2` and
+[Mathlib at `85e3a25e`](https://github.com/leanprover-community/mathlib4/tree/85e3a25e006c35636f0e53b0e9296caca2685bc0)
+with its pinned dependencies and build/cache artifacts. From that Mathlib
+checkout, run `lake env lean /absolute/path/to/Chi4WindowCore.lean`.
+The original source's Git blob SHA is
+`f7479ea8bd79a171381ddfe4ba45a582280fda19`. This is a Lean source replay,
+not a separate `leanchecker` replay.
