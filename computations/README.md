@@ -534,3 +534,5 @@ The [reciprocal exterior restrictions](../research/intrinsic-comparison/sixteen-
 See the [pure tensor obstruction](../research/intrinsic-comparison/sixteen-letter-functorial-tensor-obstruction.md) and the three deterministic Node scripts in `computations/pure-tensor-obstruction/` for the coupled rank identities, square rows and characteristic checks.
 
 Run `node computations/check_sixteen_letter_four_sign_cells.js` for the [four sign-cell comparison](../research/intrinsic-comparison/sixteen-letter-four-sign-cell-comparison.md): exact rational probabilities, the two rooted carries, and the double-negative Smith witness.
+
+Run `node computations/check_sixteen_letter_reciprocal_coordinate_retractions.js` for the [reciprocal coordinate retractions](../research/intrinsic-comparison/sixteen-letter-reciprocal-coordinate-retractions.md): physical regular orbit, native marks, and unit partner bijections for three decorations and their duals.
