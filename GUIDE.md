@@ -31,6 +31,8 @@ Following the full ordered lap instead carries that pair to `0110`,
 `1001` with its reading rules intact. Requiring omitted coordinates
 to vanish is a third test. A [real best fit](research/intrinsic-comparison/real-quotients-on-literal-cuts.md) can also require values outside the integral model, even when an ordinary integral fill exists.
 
+There is a separate question: should one smaller record still work after relabelling the sites? On a [specific middle test](research/intrinsic-comparison/middle-free-record-symmetry-subgroups.md), yes if one site stays put. Keeping a four-cycle instead forces one more coordinate. Simply counting the visible words would miss the difference.
+
 For the [pure pair rules](research/intrinsic-comparison/four-site-parity-graph-receiver.md), draw an edge for each pair being compared. Three pairs in a chain admit one shared basis for the pure rules; keeping the original low, middle and high grades breaks this. Three pairs with one common center can keep the grades as well. This does not yet include every marked operation.
 
 In one [worked four-step example](research/intrinsic-comparison/common-active-filtered-comparison.md), any two of the three matching charts can share a basis, but no basis works for all three at once. We can still record their different cuts in one integral model. Sharing a model does not require making every cut look the same.

@@ -81,9 +81,7 @@ For CP-402, run the three-word upper charge, typed three-way return, normalized 
 
 For CP-403, `check_upper_four_word_cycle_prime.py` compares the actual upper and pre-anchor profiles, exact Smith forms, modular image witnesses and the carried/frozen cut.
 
-### Formal supplements for CP-400–403
-
-The [dyadic bounds](formal/cp400/DyadicSliceBounds.lean), [three-way comparison](formal/cp401/ComparisonTriangle.lean), [highest coefficient chain](formal/cp401/HighestChain.lean), [frozen receiver](formal/cp402/FrozenReceiver.lean), [normalized retiming](formal/cp402/NormalizedRetime.lean), [cutoff arithmetic](formal/cp402/ProofCutoffArithmetic.lean), [logarithmic bounds](formal/cp402/ProofCutoffInequalities.lean), and [four-cycle Smith check](formal/cp403/CycleSmith.lean) are self-contained algebraic or arithmetic certificates for stated parts of the written proofs. From the Mathlib checkout at commit `85e3a25e006c35636f0e53b0e9296caca2685bc0` using Lean `v4.34.0-rc2`, run `lake env lean /absolute/path/to/the/certificate.lean`. The certificates are standalone inputs; this repository does not need its own Lake package. These checks do not replace the physical placement and source-comparison arguments.
+See the [formal inventory and replay instructions](formal/README.md#cp-400403-formal-supplements) for the nine CP-400–403 Lean supplements.
 
 For CP-404 the full six-chord and complementary-operand scripts replay the actual marked incidence and the product precision controls on the named observations.
 
@@ -384,3 +382,5 @@ Executed the exact BigInt run function in research/grh-comparison/check_selmer_m
 Executed the exact BigInt run function in research/grh-comparison/check_class_anchor_selmer.js in ECMAScript tool isolate (no separate Node run claimed). Git blob 1083ac0ed7294704a03c31c2be59ae1b06cbac74. Counts: cosetMass=542, anchor=542, altAnchor=542, classNumber=25, branchBudget=25, selmer=588, window=144; total 2408. Generalized Bernoulli anchors mod p^8 and exact fraction-free determinant valuations at the 25 odd primes through 101 agree; H_p=1 at 37,59,67,101, zero at other tested primes. Finite character-group tests check scalar optimized annihilator quotients, not actual global Selmer groups. No higher Galois or supported comparison-functor computation or Lean verification. Specialist tests not rerun as whole. See [CP-060](../checkpoints/CP-060-class-number-anchor-scalar-lifting.md).
 
 For CP-407, run `check_equivariant_middle_free_record.py`, `check_common_quadratic_embedded_saturated.py`, `check_complementary_product_common_receiver.py`, and `check_beal_measured_c_order_three.py`. These replay the carried middle/upper controls, actual saturated dyadic product lanes, complementary observation counts and triadic source branch profiles respectively.
+
+For CP-408, run `check_middle_free_record_symmetry_subgroups.py`, `check_carried_matched_product_receiver.py`, `check_carried_complementary_quarter.py`, and `check_beal_measured_c_order_four.py`. These check the complete physical subgroup catalogue, the exact dyadic mask gluing and quarter tests, and the selected order-four local source coefficient fixtures.

@@ -98,6 +98,13 @@ formalize the whole project or add a new arithmetic result.
   integers with a fixed sum. These do not formalize the placed
   atlas or the real metric comparison.
 
+### CP-400–403 formal supplements
+
+- CP-400 [dyadic bounds](cp400/DyadicSliceBounds.lean) check the coefficient inequalities on the named slice.
+- CP-401 [three-way comparison](cp401/ComparisonTriangle.lean) and [highest chain](cp401/HighestChain.lean) check the declared comparison identities and coefficient chain.
+- CP-402 [frozen receiver](cp402/FrozenReceiver.lean) and [normalized retiming](cp402/NormalizedRetime.lean) check selected receiver identities. The [cutoff arithmetic](cp402/ProofCutoffArithmetic.lean) and [logarithmic bounds](cp402/ProofCutoffInequalities.lean) check bounds under the stated witness construction data, not the source theorem or the geometric existence step.
+- CP-403 [four-cycle image](cp403/CycleImage.lean) checks the general ring principal-ideal criterion and the named mod-seven failure and rational lift. [Four-cycle Smith](cp403/CycleSmith.lean) checks explicit diagonalization. Physical placement and sharp stage counts remain in the written proof.
+
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
 `85e3a25e006c35636f0e53b0e9296caca2685bc0`.
 From a prepared checkout of that Mathlib revision with the project
