@@ -18,7 +18,7 @@ On [one fixed part of the three-frame atlas](research/astra63/B-001-tagged-compe
 
 ### 2. Check more than the first layer
 
-A [finite integral model](research/intrinsic-comparison/finite-grid-joint-witness.md) can supply all prime-power readings for a given grid and list of tests. But a check at one depth may still miss a genuine constraint. On the [marked square](research/intrinsic-comparison/saha-marked-interval-G004.md), every point allowed by the combined profile is a sum of points allowed by the two individual profiles modulo 2. Modulo 4 some points cannot be assembled this way, although the equations and marks have not changed. The failure persists at all larger dyadic depths.
+A [finite integral model](research/intrinsic-comparison/finite-grid-joint-witness.md) can supply all prime-power readings for a given grid and list of tests. But a check at one depth may still miss a genuine constraint. On the [marked square](research/intrinsic-comparison/saha-marked-interval-G004.md), every point allowed by the combined profile is a sum of points allowed by the two individual profiles modulo 2. Modulo 4 some points cannot be assembled this way, although the equations and marks have not changed. The failure persists at all larger dyadic depths. In a separate [three-frame example](research/astra63/B-003-G-005-mixed-depth-carrier.md), the true shared record at unequal depths can be computed exactly, but reducing each chart first can introduce a false common reading.
 
 ### 3. Say which kind of product works
 
