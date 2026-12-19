@@ -134,6 +134,8 @@ For existence of some common drift lift, the displayed
 cap-and-ideal test already suffices; no extra marker is
 needed if all these caps and coefficients are known.
 
+The [one-bit certification result](carried-product-one-bit-certification.md) gives a different test when only pairs with one reporting row are to be checked. It marks one ordered operand's carried total and is sharp for that local test; the direct cap criterion above is unchanged.
+
 ## First obstruction if the physical overlap is frozen instead
 
 At the start the converted short pair is \(be\). After

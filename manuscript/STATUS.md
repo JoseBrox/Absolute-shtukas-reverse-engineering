@@ -947,3 +947,11 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 **CP121-C rank-zero exactness.** [Total fixed-layer mass is additive](../research/intrinsic-comparison/packet-torsion-mass-exactness.md) on short exact sequences of normalized-rank-zero packet objects, including infinite values. Finite-mass exact sequences have simultaneous stage-exact, zero-escape representatives. Independently reviewed. Without the rank-zero restriction, finite mass alone is not closed under quotients. No Lean or global degree claim.
 
 **CP121-C packet index.** [The signed index after the Tor correction and the unsigned defect identity](../research/intrinsic-comparison/packet-virtual-index.md) are proved for finite-mass rank-zero defects. External tensor and Tor preserve this class of maps with arbitrary second packet. Independently reviewed; no marked, real-place, or global degree asserted.
+
+**Native marked packet index.** [The CP111-D finite charge is the packet index of the actual native coimage injection](../research/intrinsic-comparison/marked-packet-index-bridge.md). The literal product rule holds for independently generated pure products, with normalized image ranks and all fixed depths summed. Independently checked on the actual lattices and a mixed-column control. No all-mixed or marked-height tensor law.
+
+
+**CP408 one-bit certification.** [The carried short-total read](../research/intrinsic-comparison/carried-product-one-bit-certification.md) gives a sharp one-bit test at one reporting anchor for the actual uniform whole-operand seals. Independently checked; this is certification of lift existence from anchor pairs, not a way to repair the inconsistent triple or preserve chosen coefficient values.
+
+
+**CP121-C tight marked flags.** [Two finite flags admit simultaneous stage representatives](../research/intrinsic-comparison/packet-tight-marked-flags.md) with canonical double-graded cells and tight masses. A separate finite diagram obstructs preservation of the old intersections by any negligible quotient of its fixed stage ambient. Independently checked; no arbitrary prescribed diagram lifting asserted.

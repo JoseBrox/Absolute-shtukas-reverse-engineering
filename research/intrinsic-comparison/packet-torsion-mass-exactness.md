@@ -29,6 +29,8 @@ $$
 $$
 Together with $|B|=|A||C|$, this is the second inequality.
 
+[CP111-D §1](column-degree.md#1-actual-arithmetic-data) proves additivity for pointwise exact rows of finite stage groups. Here the exact row has first been lifted from the rank-zero quotient, and the next section constructs simultaneous tight representatives for any finite-mass row.
+
 Apply these inequalities to the actual stage row and take normalized ultralimits at fixed depths. The first gives $M_p(B)\le M_p(A)+M_p(C)$. The second gives the reverse inequality by letting $h=k$ grow. This remains valid with infinite limits because the terms are nonnegative and monotone in depth. Summing the equalities over primes gives $M(B)=M(A)+M(C)$, including infinite values. Finite mass is therefore closed under subobjects, quotients, and extensions inside the normalized-rank-zero subcategory.
 
 ## Tightening the three terms at once
@@ -53,3 +55,5 @@ have torsion mass zero, but their cokernel has infinite mass at $p$. This is pre
 The [finite replay](../../computations/check_packet_torsion_exactness.js) checks the two inequalities on cyclic-by-cyclic extension presentations. The exactness theorem itself is proved by the stage argument above. No Lean verification, real-place degree, or global height comparison is claimed.
 
 The [external tensor index](packet-virtual-index.md) uses this exact mass on the kernel and cokernel of maps to obtain a product rule with a Tor correction. The correction concerns morphisms in the ordinary packet quotient, not degree at the real place.
+
+For simultaneous marked comparisons, the [two-flag theorem](packet-tight-marked-flags.md) goes beyond a single row. The double-graded cells can be realized together in one tight ambient after recomputing intersections, and there is a concrete obstruction to preserving every old overlap by literal pushforward.

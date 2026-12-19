@@ -994,3 +994,17 @@ The [total fixed-layer mass](../research/intrinsic-comparison/packet-torsion-mas
 ### 18.7. An arithmetic index for packet maps
 
 A map with rank-zero finite-mass defects has a signed index: the mass of its cokernel minus that of its kernel. The [external tensor index law](../research/intrinsic-comparison/packet-virtual-index.md) is the rank-weighted product rule after subtracting the index of the induced Tor map. An exact unsigned identity accounts for all the kernel and cokernel mass as well. Unlike the raw-height tail estimate, this statement does not require bounded input torsion height for the other packet. It still makes no claim about the full marked or real-place degree.
+
+### 18.8. The index on the native marked scalar map
+
+The [marked packet bridge](../research/intrinsic-comparison/marked-packet-index-bridge.md) identifies the CP111-D finite charge with the index of the actual coimage injection into the primitive image lattice. On independent generated factors these coimage injections tensor to the coimage injection of the literal native product map, giving the finite product rule with the normalized image ranks. The proof does not substitute a different map with the same determinant. A mixed-column example realizes the calculation on non-coordinate flags. A graph-shear example with zero index for the named first projection but unbounded marked height separates this arithmetic charge from the full height.
+
+
+### 18.9. One bit for the carried matched product
+
+The [CP408 certification theorem](../research/intrinsic-comparison/carried-product-one-bit-certification.md) reads one bit on the actual carried short-pair total of one operand at a single reporting row. Fixing that bit makes the anchor's pairs with the other rows sufficient to certify one physical lift. On the existing inconsistent triple a symmetric anchor read, even the complete wordwise product, cannot tell which operand changed. The new read is ordered and detects that obstruction; it does not change the original joint criterion.
+
+
+### 18.10. Two flags in one tight packet
+
+The [two-flag theorem](../research/intrinsic-comparison/packet-tight-marked-flags.md) lifts the marked subobjects, tightens a single ambient stage packet, and recomputes the intersection diagram there. The two orders of passing to associated graded pieces give canonically isomorphic cells and the same additive mass. The distinction between choosing a new representative and literally pushing forward an existing stage diagram is essential: a marked cyclic-shift example obstructs the latter for every negligible quotient that removes the escaping mass.

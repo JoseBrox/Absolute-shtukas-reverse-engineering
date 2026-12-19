@@ -422,3 +422,17 @@ Run `node computations/check_packet_torsion_exactness.js` from the repository ro
 ## Tor-corrected packet index
 
 Run `node computations/check_packet_virtual_index.js` from the repository root. It tests the [signed and unsigned index formulas](../research/intrinsic-comparison/packet-virtual-index.md) on 3,294 cyclic prime-power maps by explicit chain lifts, with the common factor $\log p$ cancelled.
+
+## Native marked product charge
+
+Run `node computations/check_marked_packet_index_bridge.js` from the repository root. It directly computes the truncated image lengths of the [two mixed-column maps and their product](../research/intrinsic-comparison/marked-packet-index-bridge.md) over the relevant powers of 2. At product size 16 it recovers the unnormalized defect lengths 11, 19, 21, 21.
+
+
+## One-bit carried-product replay
+
+Run `node computations/check_carried_product_one_bit.js` from the repository root. It verifies all 524,288 [normalized anchor-star profiles](../research/intrinsic-comparison/carried-product-one-bit-certification.md) and detects 690 false positives if the bit is forgotten.
+
+
+## Tight marked flags
+
+Run `node computations/check_packet_tight_marked_flags.js` from the repository root. It tests the [double-graded cell and overlap formulas](../research/intrinsic-comparison/packet-tight-marked-flags.md) on flags and quotient overlaps in a finite three-dimensional space.
