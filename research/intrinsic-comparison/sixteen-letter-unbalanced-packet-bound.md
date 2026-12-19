@@ -47,3 +47,11 @@ For an adjacent split and sign cell, the bound for $\langle t,d'\rangle$ is now 
  c\le \frac{1+r-2\rho^2}{2}+2\rho\eta+4\rho\zeta .
 \]
 In particular a repair with both the exact comparable laws and exact disjoint-quarter transport needs $\zeta\ge(3\rho^2-1)/(4\rho)>0$. Allowing cancellation only formally is not enough; the actual comparable arithmetic would have to accommodate this positive amount of opposite-color overlap. The inequality does not say whether such a realization is possible.
+
+## A local integral operation that allows opposite colors
+
+The necessary overlap above is realizable on an individual two-color chain, so it is not an all-prime impossibility. For a finite number $m$ of colors choose distinct primes $\ell_1,\ell_2>m$, set $q=\ell_1\ell_2$, and use $O=\mathbf Z[\zeta_q]$. In $O^2$ take the lines $L_j=O(1,\zeta_q^j)$ for $0\le j<m$. Every two distinct lines are a primitive direct sum: the determinant is $\zeta_q^i(\zeta_q^{j-i}-1)$ up to sign; its second factor is a unit since the exponent is coprime to $q$ and $\Phi_q(1)=1$. This gives an integral splitting of the underlying free $\mathbf Z$-module at every prime and depth.
+
+On a specified ordered pair of distinct lines, use opposite scores $r,-r$ on the two summands, with matched nonnegative magnitude lists on replicated copies. A weighted sum of the two opposite scores then has the difference of the weights as its signed amplitude on this **same** primitive split. This gives a genuine arithmetic operation on the chosen pair. For example, taking an independent scalar of unit variance with the same coefficient $1/\sqrt2$ in each of two normalized residuals cancels their opposite-color covariance $-1/2$ against the shared scalar covariance $+1/2$. The signed covariance can therefore be zero with an opposite-color overlap of $1/2$.
+
+This example only concerns a selected pair and carries its chosen complement. It does not choose compatible complements for every color in every chain, does not justify three-color additions on one split, and does not realize the entire system of quarter and split scores on the sixteen letters. It shows concretely what must be generalized to use cancellation as source recovery, rather than treating a signed covariance cancellation as an arithmetic comparison by itself.
