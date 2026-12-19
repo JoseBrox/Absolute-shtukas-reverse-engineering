@@ -4,7 +4,7 @@ At the original correlation \(\rho=\sqrt{1-3\log(3)/(8\log(2))}\), the [revised 
 
 Consequently the finite integral construction gives both actual rooted carries and the earlier one-sided comparisons for coherently oriented scalar image arrays in the four original cells, with the stipulated carried disjoint spectators, at every prime and depth. The finite tables have exact finite marginals; their pairs tend in distribution and second moments to the full native Gaussian pair. In the original score units, \(U=\sqrt{2p}\,X\) and \(D'=\sqrt2\,Y\), with \(p=\rho^2\), so the conclusion recovers the joint law, not just its covariance.
 
-The result does not give the original simultaneous own-bit pair laws, a two-sided literal score identity, arbitrary fine-anchor or joint contexts, or a common diagram for all three physical groupings. The full sixteen-letter comparison remains open.
+The result does not give the original simultaneous own-bit pair laws, a two-sided literal score identity, arbitrary fine-anchor or joint contexts, or a common diagram for all three physical groupings. The full sixteen-letter comparison remains open. In particular, a [fixed rectangular cut](sixteen-letter-common-score-additive-obstruction.md) rules out one common-coordinate representation by additive signed site scores; it does not affect the native pair on a single edge.
 
 ## The original data
 
