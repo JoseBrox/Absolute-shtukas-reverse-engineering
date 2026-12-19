@@ -24,4 +24,23 @@ const B=binomial(216,108), total=1n<<216n;
 ok(18n*B<total,"q=5 all-directions central probability < 1/18");
 // p=2, m=6, k=1 gives D=6; thus the rank gap exceeds (1/12-1/18)*b=b/36.
 ok(36n*(18n-12n)===12n*18n,"normalized lower bound");
-console.log(JSON.stringify({finiteIndex,allDirections:{q:5,m:6,L:2,K:216,p:2,D:6,rankGapStrictlyGreaterThan:"b/36"}}));
+// Parity of literal signed-step walks for the characteristic-two cross block.
+function parity(n) {
+  const steps=Array.from({length:2*n-2},(_,i)=>i<n-1?-(i+1):i-(n-2));
+  const full=(1<<steps.length)-1, cache=new Map();
+  function rec(mask,x) {
+    if(mask===full) return +(x===0);
+    const key=mask*n+x;
+    if(cache.has(key)) return cache.get(key);
+    let r=0;
+    for(let i=0;i<steps.length;i++) if(!(mask&(1<<i))) {
+      const y=x+steps[i];
+      if(y>=0&&y<n) r^=rec(mask|(1<<i),y);
+    }
+    cache.set(key,r);return r;
+  }
+  return rec(0,0);
+}
+const oddWalkParity=[3,5,7,9].map(n=>[n,parity(n)]);
+ok(oddWalkParity.every(([,p])=>p===1),"linear nilpotence lower bound");
+console.log(JSON.stringify({finiteIndex,oddWalkParity,allDirections:{q:5,m:6,L:2,K:216,p:2,D:6,rankGapStrictlyGreaterThan:"b/36"}}));
