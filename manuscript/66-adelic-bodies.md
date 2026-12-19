@@ -872,3 +872,11 @@ The same carrier, measured in the declared orthonormal metric, has exact real an
 The [marked-product comparison](../research/intrinsic-comparison/marked-product-physical-bridge.md) places a declared short/long coefficient pair on the same physical word. The old complementary-pair conditions require more than a physical word sum, and an assigned old lift may still use an independent hidden long reference. The already-defined typed product cannot in general be descended through those sums.
 
 The [uncompressed source comparison](../research/intrinsic-comparison/uncompressed-j1-seed-conversion.md) verifies the finite binomial conversion at the actual retained old control and independent seed tap. At the chosen dyadic slot, the original duplicate label and the repaired Teichmüller seed add different visible information before they give different unlabelled pivot data. The ordinary finite computation is not the sector baseline or a proof of the price limit.
+
+### CP-399. Adjacent grades, triadic tags and two height gates
+
+The [adjacent grade windows](../research/intrinsic-comparison/multi-grade-selective-window.md) show which labelled comparisons need more than the visible coordinates. A lower window admits literal labelled projection itself, while the first upper window already forces the full record for pairs. Full word sums in the lower window have a different four-stage obstruction.
+
+The [triadic scalar comparison](../research/intrinsic-comparison/triadic-coherent-scalar-lift.md) finds exact physical phases where an embedded coefficient cannot survive any ambient scalar action, while the highest tag has a sharp coherent lift. Tensoring one finite clipped sequence without a compatible phase correction loses injectivity at a named cutoff.
+
+The [two height gates](../research/intrinsic-comparison/same-fibre-255-260-gates.md) compute the shortest annihilator of the same native row used for the real frame comparison. The strict annihilator gate and the tail-height gate can disagree for the same supplied threshold, although both eventually hold on the named families.

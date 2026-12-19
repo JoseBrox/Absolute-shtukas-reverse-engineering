@@ -32,6 +32,7 @@ python3 computations/check_rotating_quarter_common_record.py
 python3 computations/check_tag_mixed_global_grade_record.py
 python3 computations/check_global_projected_word_metric.py
 python3 computations/check_marked_product_physical_bridge.py
+python3 computations/check_multi_grade_selective_window.py
 ~~~
 
 The CP-391 command also runs the CP-390 descriptor checker and the CP-283
@@ -69,6 +70,8 @@ For the finite scalar lift and the positive projection examples, run
 The latter replays the CP-391 placement and needs SymPy.
 
 For the uncompressed finite sensor run python3 computations/check_uncompressed_j1_seed_conversion.py; it uses SymPy and the verified CP-391 placement. It does not check the analytic sector limit.
+
+For the triadic lift and the same-fibre height comparison run the CP-399 scripts check_triadic_coherent_scalar_lift.py and check_same_fibre_255_260_gates.py in this directory. The finite controls check the particular tag lanes and supplied fixtures, not a global lift or source height theorem.
 
 ## Arithmetic differential checks
 
