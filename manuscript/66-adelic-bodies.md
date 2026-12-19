@@ -908,3 +908,9 @@ The [condition-255 examples](../research/intrinsic-comparison/native-proof-selec
 ### CP-403. A square with a new prime charge
 
 The [four-word square](../research/intrinsic-comparison/upper-four-word-cycle-prime.md) forces a prime-seven congruence even though every proper marginal is free. The first occurrence is at eleven stages in the pre-anchor window and sixteen in the upper window. The two-grade comparison separates the arithmetic obstruction from the physical number of marks needed to expose it. The named upper witness survives actual carriage but not the frozen observer. On the other four-word shape, attaching a leaf to a triangle introduces no new odd prime.
+
+### CP-404. Completing the six-word observation and reading an actual product
+
+The [six-word comparison](../research/intrinsic-comparison/full-six-chord-repair.md) shows how chords preserve or remove the odd charge of a square on actual compatible extensions. A closed chord can replace a modular charge by a primitive equality on the larger observation, while forgetting it recovers the old obstruction. It also classifies the closed upper incidence arrays with all four sources alive.
+
+The [complementary-operand product](../research/intrinsic-comparison/carried-complementary-operand-product.md) keeps one literal word from each factor and independently clipped pair tags. It computes the exact variation of the product on that observation and the resulting universal additive ambiguity. A particular fibre can be nonadditive, and even a surviving output phase can require different input precision after genuine saturation.
