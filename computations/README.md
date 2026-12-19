@@ -482,3 +482,5 @@ For the [quadratic two-factor comparison](../research/astra63/B-005-G-007-quadra
 Run `node computations/check_sixteen_letter_parity_relabeling.js` for the [original sixteen-letter parity test](../research/intrinsic-comparison/sixteen-letter-parity-relabeling.md): all eight edge triples, 128 physical rechart checks and the finite Smith lengths in the graph and its relabeled target.
 
 Run `node computations/check_sixteen_letter_three_profile_gauge.js` for the [three-profile arithmetic test](../research/intrinsic-comparison/sixteen-letter-three-profile-gauge.md): exact signed-pair and mixed-profile Smith comparisons in the rank-three part of the shared scalar register.
+
+Run `node computations/check_sixteen_letter_controlled_transport.js` for the [controlled relabeling](../research/intrinsic-comparison/sixteen-letter-controlled-transport.md): the literal sixteen-word transformations, exact finite bit-parity histograms, and the Smith factors of one mixed row.
