@@ -3,7 +3,7 @@
 Keep the actual normalized source chart of
 [CP-361](ordinary-integral-schanuel-pivots.md) and the marked
 fixed-word logarithm of [CP-365](marked-divided-logarithm.md).
-Let the varying pointed divided inputs be $X=a-1$ and $B=b$
+Write $\eta^2-\eta-1=0$. Let the varying pointed divided inputs be $X=a-1$ and $B=b$
 through degree six over $A=\mathbb Z[\eta,1/5]$, and put
 $$
  Q=B-X-2X^2,\qquad F(W)=6W-\log(1+W),\qquad F(W)=Q.
@@ -65,7 +65,7 @@ same degree because the new coefficient has unit multiplier 5.
 
 ## Ordinary poles versus the ordinary logarithm
 
-For ordinary supplied $Q$, let $d$ be the first degree with
+At the actual unramified places over 2 and 3, for an ordinary integral supplied $Q$, let $d$ be the first degree with
 nonzero residue at 2 or 3. The CP-361 ordinary pivot test gives
 first pole in degree $pd$ (when $pd\le6$), with
 $p[ s^{pd}]W\equiv q_d^p\pmod p$ for this chart. The
@@ -93,4 +93,4 @@ not recovery of the original ordinary pole.
 
 The [exact checker](../../computations/check_varying_divided_pivot.py)
 tests the round trip, endpoint composition, ordinary coefficients
-and the first defect degree in all six depth controls.
+and the first defect degree in six depths for each order regime.

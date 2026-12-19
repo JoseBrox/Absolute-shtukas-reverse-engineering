@@ -79,8 +79,9 @@ More generally, for any nonzero centred quotient and a retained
 residue field $k$, the tensor fibre over $k$ is $k[N]/N^2$:
 $U=C+N$ goes to zero. The original quotient has fibre $k$.
 Thus unchanged, Cartesian extension to the repaired algebra
-is impossible. The already separated image gives the smaller
-quotient, not the inherited abstract sign repair.
+is impossible. The common image of the sign-specialized linked and repaired
+orders inside the separated pair is $Q$; it is not the whole
+separated product or the inherited abstract sign repair.
 
 The [finite checker](../../computations/check_maximal_signed_quotient.py)
 tests both widths, linked sign coefficients and geometric depths.
