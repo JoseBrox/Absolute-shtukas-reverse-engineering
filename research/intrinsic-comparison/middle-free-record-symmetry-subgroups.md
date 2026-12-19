@@ -1,6 +1,6 @@
 # Which physical symmetries permit a free 27-coordinate middle record?
 
-Use the two [middle stages](middle-wall-mixed-reflection.md) where six observed pair words first require parity data at arity three, and hide singleton outputs as before. Let $G\le S_4$ act by actually relabelling the four sites and the ordered descriptors. An exact linear free record of rank 27 exists **if and only if $4\nmid |G|$**. Otherwise the sharp free rank is 28. This is valid over the integers and characteristic-zero unramified dyadic discrete valuation rings with the same marked model. Records may mix all 168 raw coordinates. The assertion is not a classification of arbitrary coefficient rings or larger alphabets.
+Use the two [middle chambers](middle-wall-mixed-reflection.md) where six observed pair words first require parity data at arity three, and hide singleton outputs as before. Let $G\le S_4$ act by actually relabelling the four sites and the ordered descriptors. A $G$-equivariant exact linear free record of rank 27 exists **if and only if $4\nmid |G|$**. Otherwise the sharp free $G$-equivariant rank is 28. This is valid over the integers and characteristic-zero unramified dyadic discrete valuation rings with the same marked model. Records may mix all 168 raw coordinates. The assertion is not a classification of arbitrary coefficient rings or larger alphabets.
 
 ## Positive construction at a fixed site
 

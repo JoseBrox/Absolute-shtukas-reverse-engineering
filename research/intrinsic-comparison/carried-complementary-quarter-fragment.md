@@ -160,7 +160,7 @@ at every cap, again take \(a=b=U^8\), \(V=W=0\). Set
 \(n_b=15,\ n_a\ge16,\ M_B=15,\ M_A\ge16\).
 In the second saturated operand add \(U^{15}\) both to the
 observed \(b\) (hidden at its declared cap) and to its common
-total \(W\). The carried \(e\) word \(a(W-b)\) is unchanged
+total \(W\). The word edit itself is embedded; it is the paired edit of the common total that is available only in the saturated total ideal. The carried \(e\) word \(a(W-b)\) is unchanged
 identically; the carried \(b\) word changes by \(-U^{23}\).
 The tag therefore changes at cap 24 although one observed
 quarter is equal at every cap and the other factor's common

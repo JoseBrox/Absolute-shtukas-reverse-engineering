@@ -18,7 +18,7 @@ $$
 $$
 The simple-root equation shows that $K$ really is unramified. The raw cubic root retains a ramified mark $U=-1-\epsilon\bar x$ modulo three where $\epsilon=\rho\bmod3$; that mark is not the formal conormal parameter below.
 
-For square $\bar a^2$, the three labels require $\mathbb F_{27}$; over the native $\mathbb F_{81}$ the extension degree is exactly three. For nonsquare $\bar a^2$, the labels are $j-\bar a$ for $j\in\mathbb F_3$, already in $\mathbb F_9$. The same trace and Hensel argument as for measured $B$ applies. Primitive triples $(-4,-31,27)$ and $(23,-31,54)$ show that the unchanged integer entries modulo 27 do not determine the type: they agree modulo 27 and have opposite square classes. Modulo 81 determines the type, not a chosen root.
+For $\bar a^2=1$ (square in $\mathbb F_3$), the three labels require $\mathbb F_{27}$; over the native $\mathbb F_{81}$ the extension degree is exactly three. For $\bar a^2=-1$ (nonsquare in $\mathbb F_3$), the labels are $j-\bar a$ for $j\in\mathbb F_3$, already in $\mathbb F_9$. The same trace and Hensel argument as for measured $B$ applies. Primitive triples $(-4,-31,27)$ and $(23,-31,54)$ show that the unchanged integer entries modulo 27 do not determine the type: they agree modulo 27 and have opposite square classes. Modulo 81 determines the type, not a chosen root.
 
 ## Exact paired read and integral clearing cost
 

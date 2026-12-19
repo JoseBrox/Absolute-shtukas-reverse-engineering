@@ -51,7 +51,7 @@ reported left one. At phase \(25\), a zero \(g_B\) and
 nonzero \(k_B\) are realized by signed \(A_i\)'s with
 \(D_i=R_i=0\). Using the reported right leg as the old
 anchor falsely reports \(k_B\); this independent error
-first appears at cap \(26\) and is erased by saturation.
+first appears if that leg is retained through cap \(26\) and is erased by saturation.
 This is not a failure of the genuinely oriented transport.
 
 ## A compatible three-stage product request need not have a common lift
@@ -92,7 +92,7 @@ raw matches are preserved simultaneously. Thus a requested
 phase-\(23\) value must be the same on every stage that
 retains it (after carrying the orientation), and its drift
 must lie in \(I_{\mathrm{joint}}\). On a stage which does
-not retain it, only that stage's input constraints apply.
+not retain it, only that stage's input constraints restrict this drift. The lower output phases must still match. Only a retained saturated short or exterior leg reads the drift, not the central long equality.
 If every stage requests the same drift, the gap between
 separate and common realizability is exactly
 \((\bigcap_m I_m)/I_{\mathrm{joint}}\).
@@ -125,9 +125,7 @@ comparisons example of CP401.
 On a coefficient factor where only one \(\nu_i\) is
 nonzero, no such exchange between the two available
 contributions is possible. In general a failure on this
-dyadic lane needs at most three rows to witness it: a row
-reporting a nonzero prescribed drift and a row sealing each
-useful operand on the obstructing coefficient factor.
+dyadic lane needs at most three rows to witness it. Distinct reported drifts already fail on a pair. For a consistent nonzero drift excluded by the raw masks, pick a reporting row and a row sealing each useful operand on the obstructing coefficient factor.
 If every row reports the same drift, at most two suffice.
 Storing a separate contracted contribution
 \(\nu_2\mu_1\) along with the total drift distinguishes
