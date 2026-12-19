@@ -1,6 +1,6 @@
 # Extending the native score interval to three sixteenths
 
-The construction for the actual three-negative mixed star admits one nested first-coordinate score on the standardized interval \([-3/16,0]\). It gives the same native projection and exact literal joint law of the three mixed second coordinates as the [one-eighth interval](sixteen-letter-three-negative-one-eighth-band.md). The actual rooted carries, disjoint edge products, and finite preparation are unchanged. This is a wider interval, not a reconstruction of the first score outside the interval.
+The construction for the actual three-negative mixed star admits one nested first-coordinate score on the standardized interval \([-3/16,0]\). It gives the same native projection and exact literal joint law of the three mixed second coordinates as the [one-eighth interval](sixteen-letter-three-negative-one-eighth-band.md). The actual rooted carries, disjoint edge products, and finite preparation are unchanged. This is a wider interval, not a reconstruction of the first score outside the interval. The [symmetric-kernel criterion](sixteen-letter-full-native-positive-star-color-kernel-criterion.md) states the remaining feasibility problem and proves an exact finite lift if it is solved.
 
 ## A sharper quarter estimate
 
