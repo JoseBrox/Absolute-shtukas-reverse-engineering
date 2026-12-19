@@ -194,3 +194,5 @@ congruence, and the first finite mask profiles. See the [replay
 instructions](../../computations/formal/README.md) for precise
 scope. The identification with the physical chart and the rest of
 the finite controls retain the written proof and exact checker above.
+
+**Additional Lean check.** The [Lean nonsplitting certificate](../../computations/formal/cp373/MarkedPastingNonsplit.lean) verifies the generic module obstruction and the two corresponding truncated-polynomial examples. The identification with the actual physical marked quotients remains the argument above.

@@ -1,8 +1,23 @@
-# Lean certificates for selected parts of CP-372 and CP-373
+# Lean certificates for selected comparison steps
 
 These files verify components of the written results; they do not
 formalize the whole project or add a new arithmetic result.
 
+- [CP-369 divided pivot](cp369/DividedPivot.lean): inverse, antipodal
+  and weight-scaling identities for pointed nilpotent inputs over a
+  commutative rational algebra, not the finite-characteristic
+  placement or any Schanuel theorem.
+- [CP-371 marked finite atlas](cp371/FiniteSetwiseAtlas.lean):
+  actual ordered states, typed setwise arrows and port blocks,
+  with pointwise reachability certificates. [CP-371 exceptional
+  archimedean bounds](cp371/ExceptionalArchBounds.lean) checks the
+  two local complex norm certificates, not the global height
+  comparison or discriminant calculation.
+- [CP-372 masks](cp372/MaskUnion.lean) checks the chart incidences
+  and component counts for all 64 retained unions. [CP-372 scalar
+  raw guard](cp372/RawCubicGuard.lean) checks addition and centered
+  cube transport in characteristic dividing 4. Neither file
+  identifies the whole physical arithmetic or norm diagram.
 - [CP-372 Gaussian fibre](cp372/GaussianSameFibre.lean): primitive
   minor, cancellation-free kernel reconstruction, complex
   dominance and the exact wedge boundary. The projective-height
@@ -19,7 +34,11 @@ formalize the whole project or add a new arithmetic result.
   masks](cp373/FiniteMonicMasks.lean): the crossed-short two-bit
   criterion, unital colon identity, and the [generic monic shift and defect masks](cp373/MonicShiftImage.lean), and concrete
   first-layer/moduli checks, not a formalization of all finite
-  depths, marked reciprocals or real tensor structures.
+  depths, marked reciprocals or real tensor structures. [The CP-373
+  nonsplitting certificate](cp373/MarkedPastingNonsplit.lean)
+  checks the general truncated-polynomial obstruction and the
+  length-5 to length-4 and length-3 to length-1 examples. The monic physical
+  identification used to apply those examples is in the written proof.
 
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
 `85e3a25e006c35636f0e53b5a743ea0b3a856fb14`.
@@ -27,7 +46,7 @@ From a prepared checkout of that Mathlib revision with the project
 repository path in `REPO`, run:
 
 ```sh
-for f in "$REPO"/computations/formal/cp372/*.lean "$REPO"/computations/formal/cp373/*.lean; do
+for f in "$REPO"/computations/formal/cp*/*.lean; do
   lake env lean "$f" || exit
 done
 ```

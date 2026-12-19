@@ -132,3 +132,5 @@ The [exact checker](../../computations/check_literal_bit_pasting.py)
 builds the actual oriented states, old reciprocal slots, and all
 unions of retained physical words; it tests both witnessed
 obstructions in the original finite monic orders.
+
+**Additional Lean check.** The [Lean finite mask certificate](../../computations/formal/cp372/MaskUnion.lean) checks the chart incidences and all 64 union component counts. It does not formalize the arithmetic lifts or reciprocal marks.

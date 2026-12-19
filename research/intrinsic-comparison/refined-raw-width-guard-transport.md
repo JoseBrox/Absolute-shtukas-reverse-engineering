@@ -123,3 +123,5 @@ endomorphism after that return.
 The [exact checker](../../computations/check_refined_width_guard_transport.py)
 verifies both marked branches, the coefficients, norm pair
 and the nonreduced physical controls.
+
+**Additional Lean check.** The [Lean scalar guard certificate](../../computations/formal/cp372/RawCubicGuard.lean) checks addition and centered cube transport over a commutative ring with $4=0$. It makes no claim about the full physical return or the marked determinant norm.

@@ -119,3 +119,5 @@ No general assertion of condition 255 or many-term abc follows.
 The [exact checker](../../computations/check_number_field_height_guard.py)
 verifies the saturated basis, rational sharp witnesses, exceptional
 archimedean certificates and normalized cap and tower data.
+
+**Additional Lean check.** The [Lean complex certificate](../../computations/formal/cp371/ExceptionalArchBounds.lean) checks the two exceptional local norm estimates. The global product formula and discriminant comparison remain written proofs.

@@ -110,3 +110,5 @@ values are all zero, but reversing arrows fail literal equality.
 The [exact checker](../../computations/check_all_setwise_cover.py)
 builds all allowed permutations and tests their arithmetic in the
 original monic residue images.
+
+**Additional Lean check.** The [Lean finite atlas certificate](../../computations/formal/cp371/FiniteSetwiseAtlas.lean) checks the ordered states, 96 arrows, port blocks, and pointwise reachability. It does not formalize the arithmetic incidence quotient.
