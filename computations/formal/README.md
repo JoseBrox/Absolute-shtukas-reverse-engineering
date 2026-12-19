@@ -45,6 +45,11 @@ formalize the whole project or add a new arithmetic result.
   form over any commutative ring with the declared monic equation. The
   placed atlas and graph connectivity are checked separately.
 
+- [CP-377 monic lift obstructions](cp377/MonicLiftObstructions.lean):
+  the exceptional residual equations over commutative rings of the
+  given square characteristic. These lemmas do not formalize the
+  conductor or chosen marked slot comparisons.
+
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
 `85e3a25e006c35636f0e53b5a743ea0b3a856fb14`.
 From a prepared checkout of that Mathlib revision with the project

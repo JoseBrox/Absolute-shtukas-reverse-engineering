@@ -34,9 +34,9 @@ This repair preserves the old weighted input module for \(x\ge0\). The basis cha
 \[
  s_{\rm sym}=\frac{s}{1+s/2}=\frac{2(1-U_0)}{\rho(1+U_0)} .
 \]
-For \(v=(U_0-1)/(U_0+1)\), one has \(T_0=v(3+v^2)/(1+3v^2)\). Thus \(E=v^2\) is the small root of \(E(3+E)^2-T_0^2(1+3E)^2=0\), with simple derivative \(9\) on reduction. As \(T_0^2\) is unramified, \(E\) and \(h_{\rm sym}=-(2/\rho)(1+3E)/(3+E)\) are unramified. The symmetric-chart normalized unit therefore has a canonical integral lift at every width, not just width three. This gives another proof of the width-three repair criterion: \(h_k=h_{\rm sym}/(1-(k+1/2)T_0h_{\rm sym})\), and integrality is equivalent to integrality of \((k+1/2)\widetilde T\) in the named chart. The nonabsorption at \(k=0\) is a real fixed-chart distinction, not a basis-invariant obstruction.
+For \(v=(U_0-1)/(U_0+1)\), one has \(T_0=v(3+v^2)/(1+3v^2)\). Thus \(E=v^2\) is the small root of \(E(3+E)^2-T_0^2(1+3E)^2=0\), with simple derivative \(9\) on reduction. As \(T_0^2\) is unramified, \(E\) and \(h_{\rm sym}=-(2/\rho)(1+3E)/(3+E)\) are unramified. The symmetric-chart normalized unit therefore has a canonical integral lift at every width, not just width three. This gives another proof of the width-three repair criterion: \(h_k=h_{\rm sym}/(1-(k+1/2)T_0h_{\rm sym})\), and integrality is equivalent to integrality of \((k+1/2)\widetilde T\) in the named chart. The nonabsorption at \(k=0\) is a real fixed-chart distinction, not a basis-invariant obstruction. The repair concerns the **normalized unit**, not the ramified slope: at \(m=3\), an integral representative of \(\widetilde s_k\) would give one of \(\widetilde T\) by the inverse Möbius expression \(\widetilde s_k/[h_{\rm sym}(1+(k+1/2)\widetilde s_k)]\), whose denominator is an evaluation unit.
 
-For odd \(m=2e+1\) the same marked-unit test extends to any finite width \(N\). Choose a compatible \(B_0^2=P\) and a canonical unramified unit \(\widehat a\) with \(\widehat a^{\,2}=\widehat u\). Then
+For odd \(m=2e+1\) the same marked-unit test extends to any finite width \(N\). Choose a compatible \(B_0^2=P\) and a canonical unramified unit \(\widehat a\) with \(\widehat a^{\,2}=\widehat u\) and sign fixed by \(\theta(\widehat a B_0)=p^{-e}T_0\). Then
 \[
   \widetilde T=\widehat a\,p^e B_0(1-\xi/p)^{-1/2}\pmod{\xi^N}.
 \]

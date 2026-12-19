@@ -734,3 +734,7 @@ On the [placed overlap atlas](../research/intrinsic-comparison/chart-dependent-o
 The [relative monic power map](../research/intrinsic-comparison/relative-twisted-monic-order.md) uses the source equation (V^7=6^p), not (U^7=6). It has a finite-index coefficient image and an exact discrepancy on the scaled long marks. The larger scaled receiver cannot be substituted for the embedded source without losing information about this defect.
 
 The [actual Beal D short flag](../research/intrinsic-comparison/beal-d-third-pivot.md) extends the same local input by a third width. At minimal ramification contact, a unit correction ceases to be absorbable but remains below the leading effect on the numerical pivot. The third read still distinguishes some weights with the same first two numerical outputs.
+
+### CP-379. Fixed and transported views on the same named loop
+
+The [marked return comparison](../research/intrinsic-comparison/two-views-on-the-marked-return.md) separates an old literal shortcut from the genuine ordered site return. On the true return, the two full pair records require independent short and long first values and, in the generated algebra, a short-versus-long total correction. On a *physically matched* pair the two typed relative readings are compatible, but not generally equal as unscaled numbers. Bad-prime annihilators and the changed-source scaled overflow give exact limits on what can be recovered after cuts or normalization.

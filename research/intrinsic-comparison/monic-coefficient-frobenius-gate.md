@@ -65,3 +65,5 @@ On the additional tail \(J_4/J_5=U^a(\mathcal O/p)[U]/U^b\), the typed transfer 
 
 **Reproduction.** Run [check_monic_frobenius_lift_gate.py](../../computations/check_monic_frobenius_lift_gate.py). It uses the full \(56\)-lane order, checks exceptional Taylor defects and all monic perturbation directions, compatible good and retaining maps at finite depths, the marked slot gates, typed scalar image tails and the actual \(3\)-adic Apéry controls.
 
+
+[Lean verifies the five elementary equation residues](../../computations/formal/cp377/MonicLiftObstructions.lean) over arbitrary commutative rings with the named square characteristic. The monic basis proves nonvanishing here; the conductor and marked comparisons are separately justified in the written argument.
