@@ -6,7 +6,7 @@ We qualify concrete, finitely specified rows of the existing native comparisons 
 
 Fix $t\ge1$, the dimension $n=3$ and the number of forms $q=4$. From the pinned [proof assembly, L323–344](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/SubspaceTheoremEstimates/CCComputable.lean#L323-L344), define
 $$
- A_d=\operatorname{maxInProof}_{32}(\operatorname{maxInProof}_{89},\operatorname{factorialInProof}_{102})(3,4,d,t).
+ A_d=\operatorname{maxInProof}_{32}(\operatorname{maxInProof}_{89},\operatorname{factorialInProof}_{108})(3,4,d,t).
 $$
 Equivalently this is the maximum of $\operatorname{maxInProof}_{89}(3,4,d,2t+1)$ and $98304(t+1)+1$. Here $\operatorname{maxInProof}_{89}$ is defined at [L66–68](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/AbcPolynomialMethod/SubspaceTheoremEstimates/CCComputable.lean#L66-L68), and the elementary branch in the maximum is $2(t+1)\cdot49152+1$. Treat the Lean expression as the specified natural integer; we do not claim to evaluate it in decimal.
 
@@ -25,7 +25,7 @@ Take the least prime $u>2^{\lceil 3A_1/2\rceil}$, specified by a bounded search 
 
 ### Keeping a prescribed finite cylinder
 
-For a fixed compatible rational cylinder choose $u\equiv a\bmod M_0$, with $a\equiv1\bmod4$ and exact marked odd orders $j_p$ in $D=u(u+1)(2u+1)$ specified modulo $p^{j_p+1}$. Let $B_0=\prod_{p\text{ marked}}p^{\max(0,2j_p-3)}$. For integer $X\ge1$ let $u_0$ be the first candidate at least $X$. Set $H=\max(36\lceil\sqrt{X+1}\rceil,1296M_0)$ and search the $H$ integers $u_0+iM_0$. An unmarked odd prime whose square divides a leg gives at most three excluded classes of $i\bmod p^2$ and has $p\le\sqrt{2X+2M_0H+1}$. The count of bad candidates is at most
+For a fixed compatible rational cylinder choose $u\equiv a\bmod M_0$, with $4\mid M_0$, $a\equiv1\bmod4$, and exact marked orders $j_p$ in $D=u(u+1)(2u+1)$ specified modulo $p^{j_p+1}$ for every odd prime dividing $M_0$. Let $B_0=\prod_{p\text{ marked}}p^{\max(0,2j_p-3)}$. For integer $X\ge1$ let $u_0$ be the first candidate at least $X$. Set $H=\max(36\lceil\sqrt{X+1}\rceil,1296M_0)$ and search the $H$ integers $u_0+iM_0$. An unmarked odd prime whose square divides a leg gives at most three excluded classes of $i\bmod p^2$ and has $p\le\sqrt{2X+2M_0H+1}$. The count of bad candidates is at most
 $$
  3H\sum_{n\ge3,\ n\text{ odd}}n^{-2}
    +(3/2)\sqrt{2X+2M_0H+1}\ \le\ 11H/12.
