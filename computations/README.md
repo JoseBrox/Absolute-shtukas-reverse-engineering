@@ -83,7 +83,7 @@ For CP-403, `check_upper_four_word_cycle_prime.py` compares the actual upper and
 
 ### Formal supplements for CP-400–403
 
-The [dyadic bounds](formal/cp400/DyadicSliceBounds.lean), [three-way comparison](formal/cp401/ComparisonTriangle.lean), [highest coefficient chain](formal/cp401/HighestChain.lean), [frozen and retimed receivers](formal/cp402/NormalizedRetime.lean), [cutoff arithmetic](formal/cp402/ProofCutoffArithmetic.lean), and [four-cycle Smith check](formal/cp403/CycleSmith.lean) are self-contained algebraic or arithmetic certificates for stated parts of the written proofs. Run `lake env lean <file>` in an environment using Lean `v4.34.0-rc2` and Mathlib commit `85e3a25e006c35636f0e53b0e9296caca2685bc0`. These checks do not replace the physical placement and source-comparison arguments.
+The [dyadic bounds](formal/cp400/DyadicSliceBounds.lean), [three-way comparison](formal/cp401/ComparisonTriangle.lean), [highest coefficient chain](formal/cp401/HighestChain.lean), [frozen receiver](formal/cp402/FrozenReceiver.lean), [normalized retiming](formal/cp402/NormalizedRetime.lean), [cutoff arithmetic](formal/cp402/ProofCutoffArithmetic.lean), [logarithmic bounds](formal/cp402/ProofCutoffInequalities.lean), and [four-cycle Smith check](formal/cp403/CycleSmith.lean) are self-contained algebraic or arithmetic certificates for stated parts of the written proofs. From the Mathlib checkout at commit `85e3a25e006c35636f0e53b0e9296caca2685bc0` using Lean `v4.34.0-rc2`, run `lake env lean /absolute/path/to/the/certificate.lean`. The certificates are standalone inputs; this repository does not need its own Lake package. These checks do not replace the physical placement and source-comparison arguments.
 
 ## Arithmetic differential checks
 

@@ -49,8 +49,9 @@ values and the same exact equation
 \(\delta_L-\eta-\delta_R=0\), at the original indicated
 physical caps. If one reports the transported arrow in the
 opposite orientation, the comparison triple becomes
-\((\delta_R,-\eta,\delta_L)\); the signed relation changes
-only by sign. At differing caps only form the signed sum
+\((\delta_R,-\eta,\delta_L)\), with the two exterior caps
+also interchanged; the signed relation changes only by sign.
+At differing caps only form the signed sum
 through the minimum of the three. The transported data
 themselves keep their separate higher caps. This is not a
 claim that unrelated absolute real grades coincide.
@@ -298,8 +299,8 @@ read gives either \(d\) (independent \(af\)) or
 through \(a\).
 The unit \(1+w\) preserves the physical filtration, so either
 is the same vanishing test, and the retained value can be
-normalized by its filtered inverse. The actual old \(G\) lift of
-the new raw reads is equivalent to \(d=0\) through \(a\)
+normalized by its filtered inverse. An actual lift in the declared \(G\) receiver of the new typed
+full-pair readings under those eligible translated caps is equivalent to \(d=0\) through \(a\)
 and \(wd=0\) through \(b\). For old \(F\) input and new
 \(F\) output replace the second test by \(\theta=0\)
 through \(b\). These are the fixed-type raw lifting tests of

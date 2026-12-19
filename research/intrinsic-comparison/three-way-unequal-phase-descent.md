@@ -18,7 +18,7 @@ Each physical cap \(N\) retains exponents strictly less
 than \(N\). Use the actual CP399 relative map
 \(V^7=6^3,\ V\mapsto U^3\), not a same-ring lift.
 
-## Arbitrarily many rectangular raw requests do glue
+## Any finite family of rectangular raw requests glues
 
 A raw request observes \(X,\ell,r\) at three declared caps.
 Observing none of one component is allowed. Use the **true**
@@ -81,7 +81,7 @@ changes are
 Indeed \(X,\ell,r\) may each change by an independent
 \(K\)-tail with the raw base unchanged; any common coarse
 change cancels in the displayed differences. Thus **each
-pair** of requests lifts whenever its base agrees. Their
+pair** of individually attainable requests with the same actual raw base lifts. Their
 true pair common quotient is just that common raw base.
 But three requested comparisons glue only if their signed
 sum vanishes through \(m=\min(a,b,c)\).
