@@ -21,6 +21,8 @@ global results.
 - **A coordinate change cannot always repair height.** In a [native two-color example](research/intrinsic-comparison/cp120-shared-frame-obstruction.md), every common integral coordinate frame gives divergent combined height. The obstruction comes from primes escaping every fixed truncation.
 - **Two packets can be tensored with a product size.** In the [packet quotient](research/intrinsic-comparison/packet-product-size-tensor.md), tensor and its torsion correction, Tor, survive when input sizes $b,c$ are combined using output size $bc$. At a fixed size, the same construction can turn two objects that count as zero into a nonzero object. When both input torsion heights are bounded, a [tail estimate](research/intrinsic-comparison/packet-tensor-torsion-tails.md) shows exactly which arithmetic mass the output retains.
 
+- **The sharp arithmetic bound holds for some mixed tensor tests.** [One factor with at most two flags](research/astra63/B-005-G-007-quadratic-two-packet-price.md) suffices for the quadratic bound, even when the other factor has many flags and each column uses both. The unrestricted comparison is open.
+
 The open task is to put the marked operations, Frobenius and real size comparisons on the same objects. The [technical reading paths](RESEARCH_INDEX.md#technical-reading-paths-for-the-four-site-atlas) collect the other finite tests by topic.
 
 ## Intellectual origins and attribution

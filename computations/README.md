@@ -476,3 +476,5 @@ Run `node computations/check_cp391_capped_section.js` for the [capped receiver](
 Run `node computations/check_cp120_shared_frame_index.js` for the [basis-invariant inability to use a shared integral frame](../research/intrinsic-comparison/cp120-shared-frame-obstruction.md). It checks an exact index-eight local example and a certified residue-rank loss in a literal all-directions box; the growth result uses the proof, not an extrapolation from these controls.
 
 Run `node computations/check_cp120_primepower_smith.js` for the [prime-power depth comparison](../research/intrinsic-comparison/cp120-primepower-smith-depth.md). The exact modular triangular solves reproduce 384 unit and 48 valuation-one factors in the full local (q=2) box, and the strict (q=3) block with 768 unit and 160 valuation-one factors.
+
+For the [quadratic two-factor comparison](../research/astra63/B-005-G-007-quadratic-two-packet-price.md), run `node research/astra63/check_B005_G007_two_colors_each.js` and `node research/astra63/check_B005_G007_hostile.js`. They check the exact mixed determinant example, the common transport, and rank comparisons with the second factor fixed.
