@@ -52,3 +52,12 @@ The following eight rows are exactly the rows in the [original positive calibrat
 For the exterior row the nonzero-tail triples are \((7,6,5),(11,10,9),(15,14,13)\); they are disjoint and exhaust nine original signatures. The neutral signatures \(4,8,12\) have both heads and the partner inside the comb hyperplane. Each ordinary native comb comparison there is a unit with its natural complement. If a partner \(P\) is the graph over \(X_i\) along this complement, the exterior power of its graph shear preserves the submodule of at most one \(X_i\)-factor and acts as the identity on the quotient. Thus the degree-three threshold requiring at least two \(X_i\)-factors induces a unit comparison on the corresponding partner threshold. The two exterior retractions commute in the common integral word decomposition; each preserves the carried thresholds because its ordinary retraction preserves the carried mark and splits it. True annihilator duality gives the opposite sign. The [independent neutral replay](sixteen-letter-fixed-reciprocal-neutrals.js) verifies the full rank-28 determinants in both signs and the actual carried equations in each of the three geometries. These neutral signatures together with the nine nonzero-tail signatures and the zero-tail three give all fifteen with equal original multiplicities.
 
 Take the direct sum of these comparisons, retaining the mixed exterior and degree-two blocks as the indicated combined summands. Every literal mark and positive rank weight remains the one in the original calibration. Each summand is an integral isomorphism on both partner restrictions, so the whole direct sum proves the stated fixed-pair comparison.
+
+## Two intrinsic restrictions in the selected triangle
+
+For a fixed \(i\) let \(j\) be the other head. The comparison also gives
+\[
+ q_i(P\cap X_j)=X_i\cap X_j,\qquad
+ q_i\big(P\cap(X_i+X_j)\big)=X_i\cap(P+X_j).
+\]
+For the first equality, \(q_i\) preserves \(X_j\). The image of \(P\cap X_j\) is primitive in \(X_i\), since \(X_j\) is primitive and \(q_i|_P\) is an integral isomorphism. The physical shear exchanges \(P\) and \(X_i\) while fixing \(X_j\), so the two intersections have equal rank. For the second, if \(p=x+b\) with \(x\in X_i\), \(b\in X_j\), then \(p-q_i(p)=b-q_i(b)\in X_j\). Conversely, if \(x=p+b\in X_i\cap(P+X_j)\), the first equality gives \(p_0\in P\cap X_j\) with \(q_i(p_0)=q_i(b)\). Then \(q_i(p+p_0)=x\), with \(p+p_0\in P\cap(X_i+X_j)\). These statements concern the intrinsic restrictions for this triangle, not independently prescribed fine signed flags.
