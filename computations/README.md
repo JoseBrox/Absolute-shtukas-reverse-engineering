@@ -484,3 +484,5 @@ Run `node computations/check_sixteen_letter_parity_relabeling.js` for the [origi
 Run `node computations/check_sixteen_letter_three_profile_gauge.js` for the [three-profile arithmetic test](../research/intrinsic-comparison/sixteen-letter-three-profile-gauge.md): exact signed-pair and mixed-profile Smith comparisons in the rank-three part of the shared scalar register.
 
 Run `node computations/check_sixteen_letter_controlled_transport.js` for the [controlled relabeling](../research/intrinsic-comparison/sixteen-letter-controlled-transport.md): the literal sixteen-word transformations, exact finite bit-parity histograms, and the Smith factors of one mixed row.
+
+For the [three-one-step-flag entropy deduction](../research/astra63/B-006-G-008-three-flag-entropy-deduction.md), run `node research/astra63/check_B006_G008_three_subspaces.js` and `node research/astra63/check_B006_G008_hostile.js` for the finite triple types, exact ranks and arithmetic fixtures.

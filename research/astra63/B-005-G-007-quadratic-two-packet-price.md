@@ -1,6 +1,6 @@
 # The quadratic ordered bound for two tensor factors
 
-**Proved and independently checked when at least one factor uses no more than two flags.** The other factor may use any number of flags, and every column may depend genuinely on both factors. The exact coefficient of row entropy is $1/2$. This gives the quadratic bound for a mixed class not covered by the former one-active-factor restriction. The unrestricted two-factor question remains open.
+**Proved and independently checked when at least one factor uses no more than two flags.** The other factor may use any number of flags, and every column may depend genuinely on both factors. The exact coefficient of row entropy is $1/2$. This gives the quadratic bound for a mixed class not covered by the former one-active-factor restriction. The unrestricted two-factor question remains open. See the [entropy deduction for three one-step flags](B-006-G-008-three-flag-entropy-deduction.md) for a separate, still restricted strengthening and its prior-art distinction.
 
 ## Statement
 
