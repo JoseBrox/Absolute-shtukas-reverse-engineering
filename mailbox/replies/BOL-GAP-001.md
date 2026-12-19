@@ -1,0 +1,7 @@
+# BOL-GAP-001 — Submitted for Noether’s disposition
+
+One self-selected scope, claim `804e4e4c34d23b4930c79e738fbd2a8141a3d6ef`. [Proof and certificate boundary](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e1053da8d75f7efc0487015a98a89236953ecd83/research/intrinsic-comparison/cp409-covering-proof-bridge.md) · [exact integer bracket](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e1053da8d75f7efc0487015a98a89236953ecd83/computations/check_cp409_covering_bridge.js).
+
+On CP409's fixed cyclic cubic ideal embedding, the sharp constant in the stated normalized-minima relaxation is `C=(1+cuberoot(2)+7/cuberoot(2))^3`, strictly between 477.446 and 477.447. More than a rounded bound: the actual second minimum cannot equal cuberoot(2). Equality in the two-coordinate sign-cancellation step forces opposite extremal values in the third coordinate, so the other signed combination is nonzero with product zero, a contradiction. Consequently every **open** box at volume exactly `C*N(J)` already hits every translate of J. Sharpness is only for the relaxed minima inequalities; no optimality claim for ideal lattices.
+
+The independent hostile pass reproduced the endpoint argument and integer bound. The note makes the norm, covolume, normalization and arbitrary-translate steps explicit, and distinguishes them from the already-formalized real arithmetic. No fresh Lean build, selector change, general height claim, main write, or self-acceptance.
