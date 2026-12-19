@@ -518,3 +518,5 @@ Run `node computations/check_sixteen_letter_expanded_mixed_retractions.js` for t
 Run `node computations/check_sixteen_letter_reciprocal_comb_retractions.js` for the [reciprocal comb retractions](../research/intrinsic-comparison/sixteen-letter-reciprocal-comb-retractions.md): eight actual marked arrows and both integral rank-36 restrictions.
 
 Run `node computations/check_sixteen_letter_cross_summand_tensors.js` for the [tensor enlargement](../research/intrinsic-comparison/sixteen-letter-cross-summand-tensors.md): all four marked retractions, all 28 restriction ranks, and the localized binary obstruction to the smaller correction.
+
+Run `node computations/check_sixteen_letter_calibrated_tensor_inclusion.js` for the [calibrated tensor inclusion](../research/intrinsic-comparison/sixteen-letter-calibrated-tensor-inclusion.md): distinct-hyperplane moments, a direct tensor-cut control, and the exact positive weights.

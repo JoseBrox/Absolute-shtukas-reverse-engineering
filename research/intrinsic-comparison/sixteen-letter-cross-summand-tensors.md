@@ -26,3 +26,5 @@ Run the [exact replay](../../computations/check_sixteen_letter_cross_summand_ten
 
 
 An independent computation checked all four integral idempotents, all six commutators, 256,188 marked generator evaluations, and all 28 restriction ranks by 12,902 unit pivots. It also checked the sixteen literal positive product images on the enlarged object and independently verified the localized binary inconsistency for the rank-376 correction.
+
+The [exact reweighting](sixteen-letter-calibrated-tensor-inclusion.md) includes physical translates of the enlarged summand at weight $1/25$ in the full calibrated positive model. This does not turn other summands' partner maps into isomorphisms.
