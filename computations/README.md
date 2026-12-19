@@ -508,3 +508,5 @@ Run `node computations/check_sixteen_letter_exterior_atlas.js` for the [balanced
 Run `node computations/check_sixteen_letter_reversed_quarter.js` for the [reversed quarter obstruction](../research/intrinsic-comparison/sixteen-letter-reversed-quarter-obstruction.md): physical transport, two simultaneous spectators, and the finite noncoordinate intersection witness.
 
 Run `node computations/check_sixteen_letter_directed_signed_retractions.js` for the [simultaneous signed retractions](../research/intrinsic-comparison/sixteen-letter-directed-signed-retractions.md): physical-frame commutation and the unit polynomial restriction.
+
+Run `node computations/check_sixteen_letter_reciprocal_signed_retractions.js` for the [reciprocal integral retractions](../research/intrinsic-comparison/sixteen-letter-reciprocal-signed-retractions.md): the two unit restrictions and the vanishing spaces of marked maps on a different summand.
