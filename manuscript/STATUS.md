@@ -999,6 +999,8 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 
 **Balanced positive zero-cut product.** The [common integral model](../research/intrinsic-comparison/sixteen-letter-balanced-product.md) realizes the full native product of two complementary triangles, both spectator restrictions and uniform four-bit overlap. Intrinsic filtrations refine both discrete quotient flags on rational grids. The full signed, unbalanced and arithmetic comparisons remain open.
 
+**G-011 Boolean upper-cut obstruction.** The [tail inequality](../research/astra63/G-011-boolean-gaussian-tail.md) excludes a full Gaussian comparable pair on the literal sum when the actual Boolean upper transport and the positive spectator law are preserved. Independently checked; a different same-object auxiliary comparison is not excluded.
+
 **G-010 affine-vertex spectator bound.** The [rank inequality](../research/astra63/G-010-affine-vertex-spectator-bound.md) excludes line and annihilator-hyperplane models with distributive vertex stars and the stated symmetry. The native rank increment misses the bound by $1/96$. Independently checked; exterior-power cuts lie outside the obstruction.
 
 **G-009 / B-007 integral balanced model and two-spectator failure.** [Exact finite comparison](../research/astra63/B-007-G-009-balanced-spectator-restriction.md) for the eight parity triples and the stated refined zero-cut tests. It fails the joint restriction to both spectator cuts. The separate signed-cut contradiction would require resetting a carried complementary partition and is not accepted under original descent. A corrected necessary lower bound concerns rank leakage, not torsion. No full balanced or sixteen-letter comparison.
