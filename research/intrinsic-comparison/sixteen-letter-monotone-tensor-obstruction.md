@@ -42,3 +42,5 @@ Each input has exactly 13 possibly retained triangles, each with $p=1/3$: ten gr
 For a common function all the products of coefficients are squares. Each input has mean $\rho=13/420$ over triangles. A nonempty product of correlations is bounded by the mean of its factors, so the average pair gap is at most $(13/420)/4$. The trace inequality gives the defect bound $13/420$. Taking the Boolean function to be one input bit gives back the original marked input, which attains it. The bounds hold blockwise and therefore for normalized mixtures and limits.
 
 The obstruction already occurs in a single positive triangle statistic. It does not concern what may be obtained by changing the marked subspaces or introducing genuinely mixed integral maps rather than taking monotone tensor expressions.
+
+The [finite exterior-threshold analogue](sixteen-letter-exterior-threshold-obstruction.md) treats a single exterior degree and arbitrary thresholds without assuming independence of the resulting occupation signs.
