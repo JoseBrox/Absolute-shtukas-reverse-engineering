@@ -48,3 +48,5 @@ The proof was independently checked, including the rationality of the sign-cell 
 The [exact four-bin certificate](sixteen-letter-four-cell-bin-certificate.md) proves feasibility on that native Gaussian cut grid and gives an analytic upper bound on the feasible correlations. It leaves arbitrarily fine feasibility at the native correlation open.
 
 If the literal scores in the positive quarter may be coupled in opposite order, the [modified exact physical realization](sixteen-letter-antitone-quarter-lifting.md) shows that the rational tests can omit the positive-quarter quadrant rows. Feasibility of this weaker series at the native parameter remains open.
+
+The [exact eight- and sixteen-bin certificates](sixteen-letter-four-cell-finer-bin-certificates.md) pass with the true native real Gaussian capacities and every required quadrant constraint on those grids. Finer resolutions and the continuum problem remain open.
