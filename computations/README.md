@@ -516,3 +516,5 @@ Run `node computations/check_sixteen_letter_quarter_conditional_comparison.js` f
 Run `node computations/check_sixteen_letter_expanded_mixed_retractions.js` for the [enlarged mixed summand](../research/intrinsic-comparison/sixteen-letter-expanded-mixed-retractions.md): balancing tests, the actual shear and both integral rank calculations.
 
 Run `node computations/check_sixteen_letter_reciprocal_comb_retractions.js` for the [reciprocal comb retractions](../research/intrinsic-comparison/sixteen-letter-reciprocal-comb-retractions.md): eight actual marked arrows and both integral rank-36 restrictions.
+
+Run `node computations/check_sixteen_letter_cross_summand_tensors.js` for the [tensor enlargement](../research/intrinsic-comparison/sixteen-letter-cross-summand-tensors.md): all four marked retractions, all 28 restriction ranks, and the localized binary obstruction to the smaller correction.

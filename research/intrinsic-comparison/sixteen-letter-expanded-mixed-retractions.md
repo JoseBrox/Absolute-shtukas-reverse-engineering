@@ -30,3 +30,5 @@ Its image is $X_0$, which it fixes, and it preserves all seven carried marks. Th
 In the literal variant the only remaining commutator is the tensor block from signature 7 to signature 6, with 54 nonzero unit entries. Thus this variant gives a commuting integral family on three axes, not a simultaneous signed repair on all four. Keeping just the diagonal blocks in the original mixed variant does not solve the problem, because projected maps can lose preservation of the carried marks.
 
 The replay constructs $G$ and both retractions from the primitive marked bases and tests the actual restrictions. A separate exact computation derived $G$ from the physical binary shear, checked 57,456 carried-mark evaluations for all physical forms, then verified the unit restriction ranks and commutators with different elimination and mark bases. The enlargement is not a new calibration of the full fifteen-form balanced carrier.
+
+A [further tensor enlargement](sixteen-letter-cross-summand-tensors.md) removes the remaining commutator on a larger object, at the cost of changing the normalized positive ranks. It is not a repair on the rank-376 object itself.
