@@ -548,3 +548,5 @@ Run `node computations/check_sixteen_letter_four_cell_band_derivative.js` for th
 Run `node computations/check_sixteen_letter_mixed_exterior_square.js` for the [mixed exterior square](../research/intrinsic-comparison/sixteen-letter-mixed-exterior-square.md): primitive marked arrows and the two exact projected determinants.
 
 Run `node computations/check_sixteen_letter_mixed_exterior_completion.js` for the [completed mixed exterior summand](../research/intrinsic-comparison/sixteen-letter-mixed-exterior-completion.md): primitive kernel and cokernel interfaces and the two exact full rank-97 restrictions.
+
+The [degree-one graph comparison](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-one.md) has its exact Python verifier and 35 representative certificates in `computations/reciprocal-graph-degree-one/`.
