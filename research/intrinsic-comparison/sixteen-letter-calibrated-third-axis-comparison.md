@@ -43,3 +43,15 @@ A second sparse choice of the same integral \(G\) gives two independent primitiv
 | \(7,15\) | \(\begin{psmallmatrix}-2&1\\-1&0\end{psmallmatrix}\) | 1 |
 
 The full quotient image on the lower target has rank two on each partner, not just rank two after reduction at selected primes. The actual annihilator dual supplies the same two primitive increments on its disjoint copy: for an old primal kernel vector \(k\) and a functional \(\lambda\) annihilating the old target image, pull \(\lambda\) back by \(p_2^T\) into the old dual partner kernel, then evaluate the new dual map at \(k\). The pairing matrix is the negative transpose of the displayed one. Consequently the paired comparisons have rank \(2{,}296\), increased from \(2{,}292\), with corank \(896\) on the same rank-\(3{,}192\) target. The integral isomorphism at \(12\) is unaffected, and there are still only fifteen full partner isomorphisms out of twenty-eight.
+
+## The bound for this fixed square
+
+The gain is sharp within the specified square, even if its two axis-2 maps are first allowed to differ. Here the four diagonal maps, the tensor flip, the \(C\to H\) leg, and the common negative signs for the two complete axes are fixed. No other arrows are allowed. The fourth commutator forces the \(H\to T\) map to land in the positive fourth eigenspace; on \(C\to T\) the only additional permitted block goes from sign word \(0\) to sign word \(4\). The three native systems, assembled with the actual marked generators and annihilators, have the following rational nullities.
+
+| Allowed nonzero blocks | Scalar variables | Nonzero equations | Nullity |
+|---|---:|---:|---:|
+| \(C\to T\): \(0\to4,\ 0\to12,\ 8\to12\) | 384 | 1,660 | 12 |
+| \(H\to T\): \(0\to12,\ 8\to12\) | 224 | 970 | 12 |
+| Difference supported on \(8\to12\) | 64 | 970 | 0 |
+
+In the first row the \(0\to4\) block is always zero. The two high-output systems are the same after the tensor flip, because the output lies in \(T_8\) and thus the single cut enlargement in \(H\) adds no restriction. Fourth commutation forces the two maps to agree on word \(0\); the last row forces their remaining difference to vanish. For every one of the six physical partner kernels, the scalar source functionals of the twelve allowed rational modes span a two-dimensional space even before taking the quotient by the old target image. This gives an upper bound of two new primary directions, achieved by the optimized map at each partner. The [exact bound replay](sixteen-letter-calibrated-third-axis-fixed-square-bound.js) checks the three systems and the source ranks separately. It does not bound modifications of the diagonal maps, other sign supports, or paths through different components.
