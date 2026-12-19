@@ -89,6 +89,8 @@ For CP-404 the full six-chord and complementary-operand scripts replay the actua
 
 For CP-405, run the full-six reflection checker, the eligible normalized transport product checkers, and the triadic weight-zero Beal checker. These test actual stage profiles, finite named masks and displayed arithmetic; they do not compile or replace the source theorem.
 
+For CP-406, run the middle-wall mixed-reflection, finite-only normalized product and saturation, and order-four triadic Beal scripts. These are exact checks of the named controls, not proofs of a global completion or a source theorem.
+
 ## Arithmetic differential checks
 
 Run `python3 computations/check_arithmetic_differentials.py`. An equivalent local Python calculation was executed on the full specified range: 6,856 ordered primitive triples with $3\le c\le150$, including 6,792 explicit two-coordinate congruence-kernel enumerations for modulus at most 32. The saturation factor was at most 7 in that range (attained at $(1,127,128)$). This is finite evidence for the elementary identities, not evidence that the desired asymptotic slope bound holds. Exact rational arithmetic also checked the two numerical Laurent-series bounds in ELL1, $99/3136$ and $1521/43904$, against $1/16$.

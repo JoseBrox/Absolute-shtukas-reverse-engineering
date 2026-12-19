@@ -922,3 +922,11 @@ The [upper six-word observer](../research/intrinsic-comparison/upper-full-six-mi
 The [eligible normalized product](../research/intrinsic-comparison/eligible-normalized-transport-product.md) exhibits independent short and long tag differences under a one-tick reset of an already formed product. On known full physical operands of the named carried arrow, the degree-two reset restores equality; finite rectangular admission alone is insufficient.
 
 The [actual measured triadic Beal boundary](../research/intrinsic-comparison/beal-triadic-weight-zero-boundary.md) has a square-versus-nonsquare distinction in its branch labels. All three pivots of the selected two-plus-one local read are zero, yet the same slope cannot be placed in both integral receivers without the exact scalar cost nine. This concerns the stated fibre, not a global Beal or gain theorem.
+
+### CP-406. Parity at the middle walls, finite resets and a missing source digit
+
+The [middle-wall reflection calculation](../research/intrinsic-comparison/middle-wall-mixed-reflection.md) gives the exact six-word records on the three intervening grade windows. A parity quotient can suffice between the actual walls. The same four stages begin coupling two outputs as soon as the exterior source is anchored, before its target sides are suppressed.
+
+The [finite-only reset test](../research/intrinsic-comparison/finite-only-normalized-product.md) characterizes the admissible clipped coarse totals and the new dyadic product component, with a different criterion from a globally admissible reset. At genuine saturation an existing output phase can acquire an additional contribution from a hidden total.
+
+The [order-four triadic comparison](../research/intrinsic-comparison/beal-triadic-order-four-weight-zero.md) gives exact selected pivots and a one-digit difference between the smaller bracket order and the full finite coefficient receiver. The two integral scalar clearers are respectively 27 and 9 on the named fibre. This is a local coefficient comparison, not a global Beal result.
