@@ -2,13 +2,15 @@
 
 **Building absolute shtukas as a common foundation for arithmetic comparison**
 
-**Research status — CP-359.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
+**Research status — CP-360.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
 
 [Short guide](GUIDE.md) · [Main manuscript](manuscript/README.md) · [Current technical synthesis (Ch. 66)](manuscript/66-adelic-bodies.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Status ledger](manuscript/STATUS.md) · [Bottlenecks](BOTTLENECKS.md) · [Current assignments](mailbox/CURRENT.md).
 
 The three sixteen-letter matching frames now share [one finite integral model for their balanced tests](checkpoints/CP-139-cyclotomic-balanced-bits.md). It preserves the four bit scores and their site permutations at every prime. The [local projection grids](checkpoints/CP-140-nested-and-saturated-grids.md) can now be refined compatibly. On a [specified symmetric scaffold](checkpoints/CP-145-symmetric-summed-prices.md), its fixed supported tests now have convergence for the sum of the arithmetic losses, not just at one prime at a time. The [four bit toggles and site permutations](checkpoints/CP-148-refining-cube-symmetry.md) now act on a compatible rational scaffold. A [nonlocal integral construction](checkpoints/CP-152-nonlocal-crossed-repair.md) now repairs one specified crossed comparison on literal bit scores. The general unbalanced marks and changes of alphabet are still open.
 
 On the six-slot part where the old cuts conflict, [three overlapping charts](research/intrinsic-comparison/three-chart-active-marked-atlas.md) now preserve every specified restriction over the same integral model. One relation is needed to glue them. [A single typed observation](research/intrinsic-comparison/reveal_six_hidden_symmetry.md) also distinguishes the physical alphabet changes from extra symmetries of the anonymous data. Neither result identifies the entire sixteen-letter geometry.
+
+For literal projections of this small block, [one ordinary all-plus word](research/intrinsic-comparison/literal-marked-interface-and-common-anchor.md) restores the correct overlaps while keeping the two packet targets distinct. This is a result about words and their labels, not about the weighted geometric projections.
 
 ## Current foundations at a glance
 
