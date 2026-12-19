@@ -946,3 +946,7 @@ The [middle symmetry classification](../research/intrinsic-comparison/middle-fre
 For [carried matched-input products](../research/intrinsic-comparison/carried-matched-product-receiver.md), the actual same two completions must be carried at all stages. Three named requests can have a common lift on each pair yet none on the full triple. The exact obstruction and its cap are measured on the dyadic drift coordinate; a [literal quarter companion](../research/intrinsic-comparison/carried-complementary-quarter-fragment.md) gives the directional raw-output sealing law and its sharp input threshold.
 
 The [order-four measured-C long case](../research/intrinsic-comparison/beal-measured-c-order-four.md) has exact selected pivots `(0,0,3/2)`, distinct bracket and linear conormal bounds, and a common coefficient clearer of 3 in the full selected core versus 9 in the smaller order. These comparisons do not give a new global Beal result.
+
+### CP-409. A selected cubic height witness with prescribed marks
+
+The [marked cubic selector](../research/intrinsic-comparison/marked-cubic-selected-255.md) keeps a fixed compatible finite ideal coset and independently specified short intervals at the two named real places. A sharp enough norm-lattice covering bound and two designated split primes accommodate a width product as small as the declared endpoint scale. They preserve the exact selected height and clipped comparison without assuming the general source condition. The small exact cubic check is a structural fixture, not an evaluation of the released symbolic cutoff.

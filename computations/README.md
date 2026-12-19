@@ -384,3 +384,5 @@ Executed the exact BigInt run function in research/grh-comparison/check_class_an
 For CP-407, run `check_equivariant_middle_free_record.py`, `check_common_quadratic_embedded_saturated.py`, `check_complementary_product_common_receiver.py`, and `check_beal_measured_c_order_three.py`. These replay the carried middle/upper controls, actual saturated dyadic product lanes, complementary observation counts and triadic source branch profiles respectively.
 
 For CP-408, run `check_middle_free_record_symmetry_subgroups.py`, `check_carried_matched_product_receiver.py`, `check_carried_complementary_quarter.py`, and `check_beal_measured_c_order_four.py`. These check the complete physical subgroup catalogue, the exact dyadic mask gluing and quarter tests, and the selected order-four local source coefficient fixtures.
+
+For CP-409, run `check_marked_cubic_selected_255.py` for exact small cubic CRT, real interval, clipped product and constant controls. It does not evaluate the proof-selected cutoff.
