@@ -662,3 +662,9 @@ The [actual overlap triangle](../research/intrinsic-comparison/three-matching-la
 ### CP-368. Signed residues and corrected word-arrow controls
 
 On [the actual marked sign chart](../research/intrinsic-comparison/physical-sign-swap-and-coefficient-norm.md), one-sided physical transport can break a linked residue without changing its coefficient norm. On the [corrected pivot chart](../research/intrinsic-comparison/corrected-pivot-fold-and-average-controls.md), literal masks, fold and duplication keep different exact effects. A rational averaging example detects order on a restricted integral probe; it does not supply an old weighted receiver.
+
+### CP-369. Embedded gluing and two marked comparison tests
+
+The [six marked charts](../research/intrinsic-comparison/six-cover-compression-cycle.md) share a cycle of actual coordinate drops. With $I_k=U^kR$ the compatible image is $I_4^3\oplus I_5^3\oplus I_7$; placing the drops in strict supported lines deletes the last summand. Full site transport enforces different equalities. The signed reciprocal evaluation detects the shared $I_7$ defect in the correctly normalized targets, and all finite embedded sections are reductions of integral sections.
+
+On the [first actual cubic](../research/intrinsic-comparison/cubic-norm-deck-augmentation.md), norm and pure coefficient-deck cocycle determine a unit up to the three base cube roots; a minimal deck-covariant residue mark separates them while preserving the physical sign comparison. On the [actual weighted star–Walsh test](../research/intrinsic-comparison/weighted-star-walsh-divided-pivot.md), a placed divided log goes through the original fold but its forcing after re-evaluation is nonadditive. Weighting before nonlinear evaluation and re-embedding a normalized result give different finite-depth thresholds.
