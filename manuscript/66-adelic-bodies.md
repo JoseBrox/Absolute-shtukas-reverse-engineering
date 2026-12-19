@@ -760,3 +760,11 @@ For the [actual Gaussian circuit](../research/intrinsic-comparison/gaussian-tori
 [Balanced long marks](../research/intrinsic-comparison/balanced-absolute-long-marks.md) give exact native, embedded and saturated absolute receivers with their fixed-cut ambiguity. In the actual generated sections, two independent contrasts survive even if the old balanced reference is supplied. At dyadic depth four saturation also introduces a new diagonal reference change, a distinct phenomenon.
 
 The [actual reciprocal Beal D flags](../research/intrinsic-comparison/beal-d-reciprocal-flag-interface.md) transport the same weighted Fontaine column and all successive declared kernels. An X comparison at equal contact needs a different marked input, and forgetting the short opposition sign produces a separate exact carry threshold for a declared linked lower shear. These are not new terms in the source gain.
+
+### CP-383. Cyclic metric gluing, exact literal recovery and two real places
+
+For [quintic observations](../research/intrinsic-comparison/quintic-cyclic-metric-gap.md) the five circle cuts compute the old metric excess. A regular pentagon gives its supremum, approached but unattainable on integral placed data. In the generated algebra separately minimizing common residues can fail before the omitted entries are lifted.
+
+[Literal tag recovery](../research/intrinsic-comparison/literal-recovery-of-balanced-tags.md) separates how much is observed from which word is observed. At the specified triadic depths even retaining every word except the complementary short coordinate fails; observing the compatible cut one step deeper is a sharp alternative.
+
+On the [real quadratic source simplex](../research/intrinsic-comparison/real-quadratic-all-frame-proximity.md) the omitted coordinate wins at one real place, changing the measured height. The exact all-frame quantity and thin-strip sieve prove the source inequality on a positive-density restricted family, not the general comparison.
