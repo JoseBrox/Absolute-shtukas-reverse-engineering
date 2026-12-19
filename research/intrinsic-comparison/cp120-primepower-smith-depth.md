@@ -54,3 +54,24 @@ $$
 \frac{L^4/L'^2-L^2}{2}
 $$
 nonzero factors of valuation at least $h$, for $1\le h\le e$. The three diagonal spectators multiply this count by $L^3$. In particular the maximal nonzero Smith depth is at least $e$. This is an actual all-directions local fixed-color depth phenomenon. It is not a statement that the normalized raw index diverges, nor a substitute for analysis of the harmonic half-cut limit.
+
+## On this local carrier the depth is only logarithmic
+
+For the three-phase upper-third carrier, the lower bound on maximal depth has the right order in $e$: every $p$-primary factor has valuation at most $12e$. This does not control other primes or the harmonic tensor sequence.
+
+Work over $\mathbb Z_p$ in one binary factor $A=\mathbb Z_p[x,y]/(x^L,y^L)$, with $S=x+y$ (a sign change makes the signed-difference version equivalent). Put $a=L-1$. Use as above the raising map $E=S$ and its lowering map $D$, with $D(x^i)=i(L-i)x^{i-1}$ in one coordinate. A diagonal positive form over $\mathbb Q$ making them adjoints has weights $w_i=i!a!/(a-i)!$ in one coordinate and their products in two. In degree $r\le a$ a lowest vector killed by $D$ has coefficients, on $x^iy^{r-i}$,
+$$
+c_i=(-1)^i\binom ri\,\frac{(a-r+i)!(a-i)!}{(a-r)!\,a!}.
+$$
+The adjacent-coefficient recurrence verifies $D v_r=0$. Since $\nu_p(L-j)=\nu_p(j)$ for $0<j<L$, $\nu_p(c_i)=2\nu_p\binom ri\ge0$. The raising chains on these vectors are orthogonal in every degree: different chains become orthogonal by moving powers of $E$ to $D$ and using that their starting vectors are killed by $D$. They give the full rational basis with the odd chain lengths used above. By the binomial convolution (or the coefficient of degree $r$ in $(1-t)^{-2(a-r+1)}$),
+$$
+\|v_r\|^2=(r!)^2\binom{2a-r+1}{r}.
+$$
+For $d=r+j$ in the chain, the raising/lowering recurrence gives
+$$
+\frac{\|E^jv_r\|^2}{(d!)^2}=
+\frac{\binom{2(a-r)}{j}\binom{2a-r+1}{r}}{\binom d r^2}.
+$$
+Every binomial here has top less than $2L\le p^{e+1}$ and thus valuation at most $e$ by the factorial valuation formula. The normalized norm in this display has valuation at most $2e$. The coordinate weights in degree $d$, divided by $(d!)^2$, have valuations $-2\nu_p\binom di\ge-2e$. Since the chain vectors are integral, the orthogonal projection formula bounds below the valuations of the coefficients of any integral vector in the chain basis by $-4e$.
+
+It follows that the $S$-stable chain lattice $M$ satisfies $p^{4e}A\subseteq M\subseteq A$. Each chain has unit raising arrows, so $M$ is a direct sum of $\mathbb Z_p[S]/(S^\ell)$. Its tensor cube over $\mathbb Z_p[S]$ is therefore free over $\mathbb Z_p$. Tensor the two maps from $A$ to $M$ by multiplication by $p^{4e}$ and back by inclusion. Their composite on the tensor cube is multiplication by $p^{12e}$ and factors through the free cube of $M$, hence kills the original torsion. This proves the claimed depth bound. Together with the four-variable relation rank and diagonal spectators, the total normalized $p$-contribution to the raw log index in this local model is at most $2e\log p\,(L^{-2}-L^{-4})$ even though the deepest factor grows. The two facts concern different aspects of the Smith data.
