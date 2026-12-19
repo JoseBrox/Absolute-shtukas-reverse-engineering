@@ -71,3 +71,26 @@ $$
 \ge t/8-\frac{t^2}{2\sqrt h}=\sqrt h/128.
 $$
 Cauchy–Schwarz and the identity above give $\delta\ge h/32768$. Thus adjusting a genuinely independent edge-local scalar register cannot approach all of these conditions simultaneously. This is a restriction on the stated scalar realization, not on all noncommuting integral models. For instance, allowing $P$ to depend on the spectator score $b_3$ permits the Gaussian expression $b_1+(b_2+\operatorname{sgn}(b_1)b_3)/2$ with the required comparable covariance and exact controlled invariance. But it is not independent of that spectator, since $\mathbb E[P^2b_3]=h\mathbb E|b_1|>0$, and on the branch-local $U_{13}$ constructed above it restores the incompatible mixed pairing $3s/4$. That does not repair the original product and transport requirements together.
+
+### A bound when the positive branch may read the other bit through the center
+
+A little more remains impossible even if the positive branch is not edge-local. In this paragraph scale the bit variance to one and write $s=H_{\rm bin}(1/4)/\log2$. Keep the constructed $U=\kappa M+\xi_{13}$, with $\kappa=s/v$, independent refill variance $v_\xi=s-s^2/v$, and the prescribed swap of $\xi_{12},\xi_{13}$. Put $(a,b,c)=(b_1,b_2,b_3)$ in these units and $C=b+c$. Allow the centered split score $P$ to have arbitrary conditional residual $R=P-a$ on the negative branch, and on the positive branch to depend on $a,C$ and private slots independent of the bit coordinates. It may depend on the very refill registers used in $U$. Require the original jointly Gaussian pair $(P,a)$, so $\mathbb E[R\mid a]=0$ and $\mathbb E[R^2\mid a]=1/2$. Impose invariance under the actual controlled swap, including the private-slot exchange.
+
+We cannot simultaneously have $\operatorname{Cov}(P,a+b)=3/2$ and $\operatorname{Cov}(P,U)\le s/2$. Here is an explicit bound. Set $F=(\xi_{12}+\xi_{13})/2$. In expectations against $R$, the $b$ test becomes $l_-=b$ on the negative branch and $l_+=C/2$ on the positive branch. The $U$ test, after dropping its conditional mean in $a$, becomes
+$$
+\chi_-=F,\qquad
+\chi_+=\kappa(\Psi_a(C)-\mathbb E[\Psi_a(C)\mid a])+F,\qquad
+\Psi_a(C)=\mathbb E[M\mid a,C].
+$$
+The first replacement uses center measurability on the positive branch. The second uses symmetry of $R$ under the actual swap and independence of the private variables from the bits. The condition on $\operatorname{Cov}(P,U)$ becomes $\mathbb E[R\chi]\le0$. On the negative branch $l_-$ and $F$ are uncorrelated. On the positive branch $\mathbb E[l_+\chi_+\mid a>0]=s/2$: the $cM$ moment comes entirely from that branch and $\mathbb E[cM]=v/2$. Thus Cauchy–Schwarz in each branch, with $t=4/5$, gives
+$$
+\mathbb E[Rb]\le
+\frac{\sqrt{1+t^2v_\xi/2}+\sqrt{1/2-ts+t^2 q}}{2\sqrt2},
+\qquad q=\kappa^2\mathbb E[\operatorname{Var}(\Psi_a(C)\mid a)\mid a>0]+v_\xi/2 .
+$$
+
+For the variance bound put $\alpha=1/\sqrt{2\pi}$, $c_0=-4\alpha/3$ and $d=a-c_0$ on $a>0$. The function of a standard Gaussian $g$ in $M$ is $c_0+(d+g)1_{g>0}$. Its first two nonconstant orthonormal Hermite coefficients are $1/2+\alpha d$ and $\alpha/\sqrt2$. Conditional expectation on $C/\sqrt2$ multiplies the coefficient of order $j$ by $2^{-j/2}$, by the Gaussian generating function. Consequently, writing $A=\alpha^2$, the mean conditional variance is at most
+$$
+\frac{3}{16}+\frac{317}{144}A+\frac83 A^2<0.606.
+$$
+Indeed, the bound is three eighths of the mean square of the first coefficient, plus one eighth of the sum of the mean original variance and the square of the second coefficient; these means are $1/4+(13/3)A+(64/9)A^2$ and $3/4+(37/9)A$. Using $157/50<\pi<22/7$ and $477/588<s<43/53$ gives $v_\xi<0.173$, $\kappa^2<0.621$, and the numerator of the Cauchy bound is less than $1.413<\sqrt2$. The entropy brackets follow from $2^{84}<3^{53}$ and $3^{147}<2^{233}$. Hence $\mathbb E[Rb]<1/2$, contrary to the required comparable covariance. This excludes the center-dependent repair **with the fixed refill construction for $U$**; changing $U$, using additional bit dependence not determined by the center, or using a genuinely noncommuting realization is outside this calculation.
