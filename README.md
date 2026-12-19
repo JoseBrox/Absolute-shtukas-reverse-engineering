@@ -2,7 +2,7 @@
 
 **Building absolute shtukas as a common foundation for arithmetic comparison**
 
-**Research status — CP-367.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
+**Research status — CP-368.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
 
 [Short guide](GUIDE.md) · [Main manuscript](manuscript/README.md) · [Current technical synthesis (Ch. 66)](manuscript/66-adelic-bodies.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Status ledger](manuscript/STATUS.md) · [Bottlenecks](BOTTLENECKS.md) · [Current assignments](mailbox/CURRENT.md).
 

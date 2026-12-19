@@ -658,3 +658,7 @@ The [two matching frames](../research/intrinsic-comparison/two-physical-matching
 ### CP-366. Three named edges, a maximal quotient, and a varying pivot
 
 The [actual overlap triangle](../research/intrinsic-comparison/three-matching-labelled-triangle.md) forces one reciprocal mismatch and an odd literal return, and separates the stationary parity hull from the fully cut support. The [signed common quotient](../research/intrinsic-comparison/maximal-compatible-signed-quotient.md) retains the first jet but cannot remain unchanged by tensoring with the repaired order. The [varying divided pivot](../research/intrinsic-comparison/varying-divided-pivot.md) is computed through degree six on a fixed cue; its revised endpoint map is coherent but differs from the old linear transport of the named input.
+
+### CP-368. Signed residues and corrected word-arrow controls
+
+On [the actual marked sign chart](../research/intrinsic-comparison/physical-sign-swap-and-coefficient-norm.md), one-sided physical transport can break a linked residue without changing its coefficient norm. On the [corrected pivot chart](../research/intrinsic-comparison/corrected-pivot-fold-and-average-controls.md), literal masks, fold and duplication keep different exact effects. A rational averaging example detects order on a restricted integral probe; it does not supply an old weighted receiver.
