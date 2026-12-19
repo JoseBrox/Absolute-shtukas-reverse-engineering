@@ -914,3 +914,11 @@ The [four-word square](../research/intrinsic-comparison/upper-four-word-cycle-pr
 The [six-word comparison](../research/intrinsic-comparison/full-six-chord-repair.md) shows how chords preserve or remove the odd charge of a square on actual compatible extensions. A closed chord can replace a modular charge by a primitive equality on the larger observation, while forgetting it recovers the old obstruction. It also classifies the closed upper incidence arrays with all four sources alive.
 
 The [complementary-operand product](../research/intrinsic-comparison/carried-complementary-operand-product.md) keeps one literal word from each factor and independently clipped pair tags. It computes the exact variation of the product on that observation and the resulting universal additive ambiguity. A particular fibre can be nonadditive, and even a surviving output phase can require different input precision after genuine saturation.
+
+### CP-405. Minimum shared records, quadratic retiming and the Beal boundary
+
+The [upper six-word observer](../research/intrinsic-comparison/upper-full-six-mixed-reflection.md) has sharp shared record ranks six, twelve and twenty-eight through one, two and three stages. Although its true joint output factors through triples, reflecting all such intersections needs the hidden source aggregates.
+
+The [eligible normalized product](../research/intrinsic-comparison/eligible-normalized-transport-product.md) exhibits independent short and long tag differences under a one-tick reset of an already formed product. On known full physical operands of the named carried arrow, the degree-two reset restores equality; finite rectangular admission alone is insufficient.
+
+The [actual measured triadic Beal boundary](../research/intrinsic-comparison/beal-triadic-weight-zero-boundary.md) has a square-versus-nonsquare distinction in its branch labels. All three pivots of the selected two-plus-one local read are zero, yet the same slope cannot be placed in both integral receivers without the exact scalar cost nine. This concerns the stated fibre, not a global Beal or gain theorem.
