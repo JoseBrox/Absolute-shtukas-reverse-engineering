@@ -1,6 +1,6 @@
 # Discrete quotient flags from primitive triangle diagrams
 
-This is a conditional refinement for the original balanced zero-cut problem. Suppose a common integral model supplies the required product multiplicities for one triangle with two independent spectators and for two complementary triangles. Suppose that on each such list the marked diagrams realize these multiplicities as primitive decompositions, not just as separate ranks. Then both named discrete quotients can be given their required product laws on every fixed rational grid. This reduces the discrete refinement in this scope to the still-open problem of producing the complete zero-cut product. It does not derive the refined flags as convolutions of full continuously distributed signed bit scores.
+This is a conditional refinement for the original balanced zero-cut problem. Suppose a common integral model supplies the required product multiplicities for one triangle with two independent spectators and for two complementary triangles. Suppose that on each such list the marked diagrams realize these multiplicities as primitive decompositions, not just as separate ranks. Then both named discrete quotients can be given their required product laws on every fixed rational grid. The [balanced product construction](sixteen-letter-balanced-product.md) now supplies this hypothesis for the stated zero-cut lists. It does not derive the refined flags as convolutions of full continuously distributed signed bit scores.
 
 ## Five intrinsic steps
 

@@ -78,3 +78,5 @@ For brevity use $E,S,D,F,P$ for the five types (aggregate the three scalar patte
  4E_0+22S_0+24S_1-2P_1+6EE+5EF+7EP-2SD-2PP\ \ge\ 5499/1120.
 \]
 The required product gives $353/72$, below the bound by $71/10080$. The check is an exact evaluation of one linear functional, not a reliance on a floating-point optimization result. Run the program with `--inventory` to obtain the indexed profiles and their four-bit rank counts. The finite inequality is not a universal rank obstruction or a claim about carriers built by additional tensor operations.
+
+The subsequent [balanced product construction](sixteen-letter-balanced-product.md) realizes the complete scalar and plane tables by adding new tensor and exterior blocks outside the finite families tested here.
