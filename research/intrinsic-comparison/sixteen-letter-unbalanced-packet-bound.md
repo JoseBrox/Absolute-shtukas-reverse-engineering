@@ -37,3 +37,13 @@ The computation uses only ordinary Euclidean inequalities for amplitude vectors,
 If the disjoint-quarter invariant comparison is exact, substitute $c=r+\rho^2$. It forces $2\rho\eta\ge3\rho^2-1>0$. In raw covariance units, the necessary excess on some anchored comparable comparison is at least $h(5p-2)/4$. If instead those comparable laws are exact, the within-edge average exceeds the adjacent disjoint-quarter average by at least $hp(5p-2)$. These conclusions use all three pairings and cannot be avoided merely by correlating the residual factors within this recipe.
 
 The result does not rule out changing the frozen coefficients with a proof of source recovery, using comparable chains with genuinely opposing residual colors and a different proof of descent, or constructing nonadditive mixed flags. The [balanced integral product](sixteen-letter-balanced-product.md) is not affected.
+
+## How much opposite-color overlap a repair would need
+
+Retain the additive nonnegative-amplitude model but now permit different colors on the comparable chains. Let $\zeta$ be the average, over the 96 anchored adjacent split–quarter comparisons used in the proof (including both orientations), of the amplitude product summed over the factors where the two active colors differ. The exact on-edge comparable pairings still imply $\langle t,d\rangle\ge2\rho$. Indeed, factor by factor the sum of the signed pairings against $t$ is at most $t|x-y|$ when the two quarter colors differ, and at most $t(x+y)$ otherwise. Thus the same squared-norm calculation gives $\|d-2\rho t\|^2\le2+2r_{\rm cell}-4\rho^2$.
+
+For an adjacent split and sign cell, the bound for $\langle t,d'\rangle$ is now the signed sum of the two comparisons plus twice their opposite-color amplitude overlaps: $d'\le x'+y'$ pointwise. Summing the previous calculation with this correction gives
+\[
+ c\le \frac{1+r-2\rho^2}{2}+2\rho\eta+4\rho\zeta .
+\]
+In particular a repair with both the exact comparable laws and exact disjoint-quarter transport needs $\zeta\ge(3\rho^2-1)/(4\rho)>0$. Allowing cancellation only formally is not enough; the actual comparable arithmetic would have to accommodate this positive amount of opposite-color overlap. The inequality does not say whether such a realization is possible.
