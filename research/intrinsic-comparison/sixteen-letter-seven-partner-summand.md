@@ -26,3 +26,5 @@ Run the [exact replay](../../computations/check_sixteen_letter_seven_partner_sum
 
 
 Independent exact reconstruction tested the four marked retractions, all six commutators, and 351,832 nontrivial mark evaluations. It verified all 28 restriction ranks by 17,591 unit pivots and matched all 40 ordered positive moments at both the $1/25$ weight and the nonnegative endpoint.
+
+A [larger construction](sixteen-letter-two-complete-axes.md) uses an actual commuting square to give all seven partner isomorphisms on each of two axes. Its calibrated inclusion uses weight $1/50$, with no claim about the full direct sum.

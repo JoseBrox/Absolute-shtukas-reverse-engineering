@@ -522,3 +522,5 @@ Run `node computations/check_sixteen_letter_cross_summand_tensors.js` for the [t
 Run `node computations/check_sixteen_letter_calibrated_tensor_inclusion.js` for the [calibrated tensor inclusion](../research/intrinsic-comparison/sixteen-letter-calibrated-tensor-inclusion.md): distinct-hyperplane moments, a direct tensor-cut control, and the exact positive weights.
 
 Run `node computations/check_sixteen_letter_seven_partner_summand.js` for the [seven partner isomorphisms](../research/intrinsic-comparison/sixteen-letter-seven-partner-summand.md): all four commuting retractions, 28 restriction ranks, and the exact reweight.
+
+Run `node computations/check_sixteen_letter_two_complete_axes.js` for the [two-axis construction](../research/intrinsic-comparison/sixteen-letter-two-complete-axes.md): physical shear compositions, exact partner ranks, and the certified positive reweight.
