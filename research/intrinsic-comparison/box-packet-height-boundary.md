@@ -29,3 +29,17 @@ For the graph of a scalar matrix $g$ on $S$, the annihilator is the literal inte
 On the two-row antidiagonal the box height is $\log2$ at unit prices. With the column $(1,1)$, new price $3/4$, and residual prices $1/4$, the finite $\gamma=1$ column lower bound is $\log(3/2)$: the box height passes where the Euclidean height $\tfrac12\log2$ fails. This does not extend to quadratic budgets. Start at zero in three unit-price rows and add $v=(1,1,1)$, with $a=1/\sqrt3$ and all $s_i=\sqrt{2/3}$. The $\gamma=2$ budget holds exactly. The column has zero defect and rank gain one. Its primitive two-coordinate annihilator minors have absolute values 1, so the normalized new box height is $\log(3s_i^2)=\log2$. The column inequality would require $0\ge\log(2/\sqrt3)$. The same prices on the graph of the map from one full row to this diagonal make the quadratic graph inequality fail. More generally the same diagonal in $n$ rows, with $a=n^{-1/\gamma}$ and all $s_i=(1-1/n)^{1/\gamma}$, rules out every fixed $\gamma>1$ uniformly in row count: $n a s_i^{n-1}=n^{1-1/\gamma}(1-1/n)^{(n-1)/\gamma}$ eventually exceeds one. The [exact control](../../computations/check_box_packet_height.js) verifies the elementary comparisons without approximating logarithms.
 
 Finally, coordinate Hodge complement identifies the primitive dual wedge with complementary coordinates of the primitive primal wedge. Thus $h_1\ge h_E$ at every stage and price. The already proved [divergence on allowed CP120-S half cuts](euclidean-packet-height-boundary.md#divergence-on-an-allowed-native-half-cut) applies to the box height as well. In particular these exact finite inequalities do not give the native elementary entropy bound or even a finite real limit on those cuts. They also do not imply rank-class descent. A single negligible rank graph with slope $p^b$ has box height $b^{-1}\log(1+p^b)\to\log p$ while its native fixed-depth charge vanishes. No Lean verification or replacement native height is claimed.
+
+## A correction must see more than the marginal ranks
+
+In two physical rows let $S_0=U\oplus0$ for a native elementary cut $U$ of rank $u$, and add the column $(1,1)$, giving $T=\{(x,y):x-y\in U\}$. Both projections of $T$ are full, with kernel $U$ and zero index. The added column has rank gain one and zero index: every lattice point splits integrally as $(x-y,0)+(y,y)$. For the box wedge, the annihilator of $T$ consists of $(\xi,-\xi)$ with $\xi$ annihilating $U$. In each wedge minor, a coordinate may be taken from either row, and selecting it twice gives a duplicate column and vanishing determinant. For every set of distinct coordinates the absolute determinant is independent of the row choices. Summing the weighted minors gives
+$$
+h_{\Box}(T;t_1,t_2)=h_{\Box}(U;1)+(1-u)\log(t_1+t_2).
+$$
+
+Suppose a price-independent subtraction $C$ respects direct-sum padding by the zero mark and leaves the original projection and linear-budget column rules valid. Projection at unit prices, and the column rule using new-column price $1/2$ and both residual prices $1/2$, give respectively
+$$
+C(T)\le C(U)+(1-u)\log2,\qquad C(T)\ge C(U)-\log2.
+$$
+Thus the correction must follow the divergent native cut into a mark whose **two physical marginals are full**. An additive correction depending only on those marginal ranks and normalized to vanish on the full row has $C(T)=0$ and cannot cancel the divergence on $U$. This argument does not rule out a correction that depends on the marked differences or other internal data.
+
