@@ -1,0 +1,32 @@
+# Reciprocal restrictions on the degree-two graph component: covered orbits and an isolated obstruction
+
+Fix the physical axes with masks 1 and 2, the shared partner mark with mask 3, and the original degree-two graph template of the [balanced model](sixteen-letter-balanced-product.md). The active cuts are the primitive exterior ideals of the ten root lines of the five-vertex graph. The three decorated full marks are forms 13, 14 and 15; forms 7 and 11 are zero. On this original marked carrier, 63 of 64 classes of six-copy physical orbits admit exact reciprocal integral retractions, covering 19,944 of the 20,160 physical pullbacks. The remaining class represents 216 pullbacks. Its isolated six-copy marked orbit has a characteristic-two obstruction, which rules out an integral unit repair on that orbit alone. It does not rule out coupling to other orbits or template types.
+
+## The 63 covered classes
+
+As for the [degree-one component](sixteen-letter-reciprocal-graph-degree-one.md), divide the regular orbit into six-copy orbits under the linear changes of the two axes and their parity, fixing both spectators. Use the actual 12-element decorated vertex stabilizer and the six changes of the two spectator axes to transport the representatives integrally. The 64 double cosets are disjoint and cover all 3,360 six-copy physical orbits. The 63 covered classes account for 3,324 of these orbits, or $277/280$ of this marked component.
+
+In each actual word basis, the [integer certificate](../../computations/reciprocal-graph-degree-two/certificate.json) gives a strict word-raising conjugation. It leaves the image of each literal retraction unchanged and verifies the actual two carried families by primitive generating and annihilating vectors. Both restrictions from the literal partner mark have unit determinant. On the covered part of the complete regular orbit, each partner restriction has rank 63,864 on the primal component and 55,800 on its annihilator dual. Independent reconstruction of the physical exterior ideals and their annihilators checked 226,656 marked generator evaluations on each orientation, and reproduced all unit determinants.
+
+## The remaining isolated class
+
+Use the actual pullback whose columns are $(4,11,3,9)$, with its six physical linear changes of the two heads fixing both tails. This is precisely one actual six-copy summand of that inventory, not a claim about a cross-orbit, primal/dual, scalar, other-template, or enlarged mixed system. It gives a characteristic-two obstruction, hence an obstruction to an integral repair supported on this isolated six-copy orbit.
+
+### The necessary form of any commuting retractions
+
+Let e_i be the natural commuting positive projectors, with joint word cells E_w (w in {00,10,01,11}, where bit numbers are labelled by the heads). Let q_i be any two putative commuting retractions with the same actual images X_i. Their joint idempotents give word projections Q_w. For v in E_w, q_i v=v whenever w has bit i, since X_i is fixed. Therefore only Q_u v with u containing w can occur. The sum S of Q_w restricted to E_w is the identity modulo strict word raising: S(v)=v−Σ_{u⊋w}Q_u v, and each summand lies in all X_i with i in u. It follows that S is a unitriangular isomorphism and q_i S=S e_i. Put S^{-1}=I+N. Thus q_i=(I−N+N²)e_i(I+N) with arbitrary strict raises N, not just shear-supported ones.
+
+Write N by its five word blocks: A_1:00→10, A_2:00→01, B_1:01→11, B_2:10→11, and D:00→11. Since N³=N²e_i=0,
+  q_1=e_1+A_1+B_1+D−B_2 A_1,
+  q_2=e_2+A_2+B_2+D−B_1 A_2.
+The diagonal maps e_i already preserve every relevant actual mark. Over F₂ the minus signs are immaterial but the coupled quadratic recipient constraints are included.
+
+For these six physical pullbacks the actual parity mark P splits by the natural word cells: P_00=E_00 has rank6, P_10 and P_01 have rank6 each, and P_11=0. The target X_i has rank18, consisting of rank12 E_i and rank6 E_11. On P_i the actual retraction q_i is the identity, and on P_other its output is in E_11 through B_i. The restriction P→X_i is a unit exactly if A_i gives a rank-six isomorphism E_00→E_i/P_i and B_i gives a rank-six isomorphism P_other→E_11. The other 00→11 entries cannot compensate because the two-stage restriction matrix is block triangular in these source and target words. Thus this determinant criterion makes no extra hypothesis about the replacement retractions.
+
+### Exhaustive binary verification
+
+For each head, first allow arbitrary B_i and an independent 00→11 additive term when imposing the linear carried-mark equations. This is a relaxation only for generating candidates for A_i: every actual q_i occurs in it. The resulting binary projection onto A_i has dimension six. Filtering by the required rank-six A_i unit leaves eight distinct candidates for each head. For every one of the resulting 64 ordered pairs, keep both A_i fixed and reimpose the true two equations above with shared D and the actual mixed products B_other A_i. These become linear equations over F₂ in the remaining B_1,B_2,D columns. All 64 pairs have affine dimension ten. Exhausting these 65,536 states leaves rank at most three in each required second restriction. Separate maximal B rank for both heads is at most 3 on the required rank-six domain. Therefore an isolated commuting reciprocal unit is impossible here, even if the change of basis is only required to be unitriangular and need not preserve the carries itself. Since every pair of commuting retractions with these images admits the normal form, the obstruction is an absolute one for this particular isolated six-copy marked orbit over F₂, not merely for the earlier small-arrow ansatz.
+
+The [standalone binary verifier](../../computations/reciprocal-graph-degree-two/verify_isolated_binary.py) checks this computation. It reconstructs the root and wedge cuts integrally (including annihilator rows and word basis) before doing the binary elimination and affine enumeration; no optional optimizer, random branch choice or anti-assumption on geometry mixing inside the orbit enters. Independent replay recovered the same branch counts and maximal ranks from separately generated primitive root ideals. Since an integral isomorphism reduces to an isomorphism modulo two, this excludes an integral repair supported on that one orbit.
+
+The covered cases can be replayed with `python computations/reciprocal-graph-degree-two/verify.py computations/reciprocal-graph-degree-two/certificate.json`. Run the binary verifier with Python and no arguments.

@@ -550,3 +550,5 @@ Run `node computations/check_sixteen_letter_mixed_exterior_square.js` for the [m
 Run `node computations/check_sixteen_letter_mixed_exterior_completion.js` for the [completed mixed exterior summand](../research/intrinsic-comparison/sixteen-letter-mixed-exterior-completion.md): primitive kernel and cokernel interfaces and the two exact full rank-97 restrictions.
 
 The [degree-one graph comparison](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-one.md) has its exact Python verifier and 35 representative certificates in `computations/reciprocal-graph-degree-one/`.
+
+The [degree-two graph comparison](../research/intrinsic-comparison/sixteen-letter-reciprocal-graph-degree-two.md) has its 63 positive certificates and the independent isolated binary test in `computations/reciprocal-graph-degree-two/`.
