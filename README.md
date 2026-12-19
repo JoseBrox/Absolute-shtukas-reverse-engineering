@@ -2,7 +2,7 @@
 
 **Building absolute shtukas as a common foundation for arithmetic comparison**
 
-**Research status — CP-369.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
+**Research status — CP-370.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
 
 [Short guide](GUIDE.md) · [Main manuscript](manuscript/README.md) · [Current technical synthesis (Ch. 66)](manuscript/66-adelic-bodies.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Status ledger](manuscript/STATUS.md) · [Bottlenecks](BOTTLENECKS.md) · [Current assignments](mailbox/CURRENT.md).
 
@@ -13,6 +13,8 @@ On the six-slot part where the old cuts conflict, [three overlapping charts](res
 For literal projections of this small block, [one ordinary all-plus word](research/intrinsic-comparison/literal-marked-interface-and-common-anchor.md) restores the correct overlaps while keeping the two packet targets distinct. This is a result about words and their labels, not about the weighted geometric projections.
 
 On a [specific six-chart loop](research/intrinsic-comparison/six-cover-compression-cycle.md), the old local readings now glue over the same integral order. Matching the shared words leaves one extra parameter; requiring each overlap to be strictly supported removes it. At 2 and 3 the difference first appears at the second layer. This separates literal overlap from full transport and does not settle the general atlas.
+
+The [full pointwise cover](research/intrinsic-comparison/all-pointwise-marked-compression.md) has 24 labelled states. It reveals additional compatibility tests: checking every small square can still miss a global obstruction. The computation keeps the original word and reciprocal labels and does not assume arbitrary changes of alphabet.
 
 ## Current foundations at a glance
 
