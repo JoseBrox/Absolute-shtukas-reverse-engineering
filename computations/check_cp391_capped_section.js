@@ -82,4 +82,53 @@ for(const w of [3,5,9,6,10,12]){
   const b=new Set(local.filter(i=>pos(rows[i])===1).map(i=>families.map(h=>h[i]).join("")));
   ok(a.size===2&&b.size===2&&[...a].every(x=>!b.has(x)),"two regular class orbits");
 }
-console.log(JSON.stringify({physicalRows:rows.length,carried,maskChecks,depthChecks,signed,carriedProfiles:families.length,ranks:[120,120,144]}));
+// Scaled rank-120 comparisons, with explicit images in the original rows.
+function moveIndex(r,g) { return keys.get(key(r.d.map(x=>g[x]),r.k,r.n<0?-1:g[r.n])); }
+function swap(a,b) { return sites.map(x=>x===a?b:x===b?a:x); }
+function scaled(c, route, order, pairSource){
+ return rows.map((r,i)=>{
+  if(r.k!=="high") {
+   if(!pairSource) return [[i,c]];
+   const d=[r.d[0],r.d[1],r.d[3],r.d[2]];
+   return [[i,1],[keys.get(key(d,r.k,r.n)),1]];
+  }
+  if(pairSource) return [[i,c]];
+  const [s,...d]=r.d,n=r.n,out=d.filter(x=>x!==n);
+  const a=out[0],b=out[1],j=route[pos(r)];
+  out.splice(j,0,n);
+  const x=rows[keys.get(key([s,...out],r.k,n))], count=order[j];
+  const G=P.filter(g=>(g[s]===s&&g[n]===n)||(g[s]===n&&g[n]===s));
+  const images=count===4?G.map(g=>moveIndex(x,g)):
+    count===2?[keys.get(key(x.d,x.k,x.n)),moveIndex(x,swap(s,n))]:[keys.get(key(x.d,x.k,x.n))];
+  return images.map(i=>[i,c/count]);
+ });
+}
+const scaledTests=[
+ [2,scaled(2,[0,1,1],[2,2,1],false),[a,b]],
+ [4,scaled(4,[0,1,2],[4,4,2],false),[[1,2,2],[2,1,2],[2,2,1]]],
+ [2,scaled(2,[0,1,2],[1,1,1],true),[[1,2,2],[2,1,2],[2,2,1]]]
+];let scaledCarry=0, scaledIdentities=0;
+function mapKey(v) { return [...v].sort((a,b)=>a[0]-b[0]).map(x=>x.join(":")).join("|"); }
+for(const [c,cols,profiles] of scaledTests){
+ ok(new Set(cols.map(mapKey)).size===120,"disjoint scaled output supports");
+ const support=new Map();
+ for(const [i,r] of rows.entries()){
+  const col=cols[i], sig=mapKey(col), acc=new Map();
+  ok(col.reduce((z,x)=>z+x[1],0)===c,"scaled sum");
+  for(const [j,x] of col){
+   if(support.has(j)) ok(support.get(j)===sig,"equal or disjoint supports");
+   support.set(j,sig);
+   ok(rows[j].w===r.w&&rows[j].k===r.k,"physical type preserved");
+   for(const h of profiles) if(r.k==="high")
+     ok(h[pos(rows[j])]<=h[pos(r)],"all-prime cap admissibility");
+   for(const [k,y] of cols[j]) acc.set(k,(acc.get(k)??0)+x*y);
+  }
+  ok(mapKey([...acc])===mapKey(col.map(([j,x])=>[j,c*x])),"scaled idempotence");
+  scaledIdentities++;
+  for(const g of P){
+    ok(mapKey(col.map(([j,x])=>[moveIndex(rows[j],g),x]))===mapKey(cols[moveIndex(r,g)]),"scaled carry");
+    scaledCarry++;
+  }
+ }
+}
+console.log(JSON.stringify({physicalRows:rows.length,carried,maskChecks,depthChecks,signed,scaledCarry,scaledIdentities,carriedProfiles:families.length,ranks:[120,120,144]}));
