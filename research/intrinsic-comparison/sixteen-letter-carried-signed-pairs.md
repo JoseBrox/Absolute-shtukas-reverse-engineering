@@ -79,3 +79,5 @@ In particular both projections preserve the other's signed and positive cuts and
  =r(W)-r(X\cap W)-r(X'\cap W)+r(X\cap X'\cap W)
 \]
 whenever the projections preserve $W$. The elementary signed product intersections in the selected grades follow by these subtractions from the calibrated positive ranks; the same direct splittings give the prescribed fixed-depth leakage on the selected restrictions. This is not a classification of every mixed signed lattice word, and does not prove that the partner-dependent kernels agree with a single four-bit decomposition in all three pairings.
+
+A [separate local rank obstruction](sixteen-letter-signed-local-repair.md) shows that merely altering one first-bit retraction on two of the actual template copies cannot work when the other three literal projections stay unchanged. It leaves simultaneous changes and other couplings open.
