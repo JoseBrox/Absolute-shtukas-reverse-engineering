@@ -6,7 +6,7 @@ A shtuka over a finite field relates a geometric object to its Frobenius transfo
 
 Write down the sixteen words made from four bits. Group the positions as $12|34$, $13|24$ or $14|23$. For example, `0101` reads `01|01` in the first grouping and `00|11` in the second. The word has not changed, but a rule attached to a pair of positions may read something different. The goal is to compare these frames without losing the rules that distinguish them.
 
-A cut gives a useful warning. Requiring the first bit to be 1 and requiring the last bit to be 1 both keep `1001` and both miss `0110`. Agreeing on the visible words does not guarantee that two readings can be extended in the same way. In the [actual bit-cut example](research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md), two locally valid readings force different values for a missing word.
+A cut gives a useful warning. In one [carried product test](research/intrinsic-comparison/carried-product-one-bit-certification.md), a single ordered read is enough to detect a missed compatibility; a [later product layer](research/intrinsic-comparison/carried-product-phase25-interface.md) can require a second one. Requiring the first bit to be 1 and requiring the last bit to be 1 both keep `1001` and both miss `0110`. Agreeing on the visible words does not guarantee that two readings can be extended in the same way. In the [actual bit-cut example](research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md), two locally valid readings force different values for a missing word.
 
 ## What the tests teach us
 

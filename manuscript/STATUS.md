@@ -957,3 +957,11 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 **CP121-C tight marked flags.** [Two finite flags admit simultaneous stage representatives](../research/intrinsic-comparison/packet-tight-marked-flags.md) with canonical double-graded cells and tight masses. A separate finite diagram obstructs preservation of the old intersections by any negligible quotient of its fixed stage ambient. Independently checked; no arbitrary prescribed diagram lifting asserted.
 
 **Strict tightening of two flags.** [The downset-lattice construction](../research/intrinsic-comparison/packet-strict-flag-tightening.md) preserves all old meets of the two flags' generated lattice after a controlled enlargement of the negligible kernel. This requires both lattice laws; it does not negate the obstruction for arbitrary fixed intersection diagrams. Independently checked.
+
+**Native marked downsets.** [The exact cell-charge sum](../research/intrinsic-comparison/marked-downset-index.md) is proved on downsets of two nested native flags for rationally injective scalar factor maps. Numerical fixed-depth additivity and the uncorrected rule with a kernel both fail on an actual L-shape. Independently checked; no arbitrary mixed-mark or real-height claim.
+
+
+**CP408 phase-25 interface.** [The signed variable-embedded subclass](../research/intrinsic-comparison/carried-product-phase25-interface.md) has a genuine crossed-seal failure with the original bit, and an exact two-bit anchor test for fixed references. Two bits are sharp even for arbitrary anchor-only labels. With complete embedded inputs prescribed, the additional leg is instead a constant check. Independently reviewed; no arbitrary higher read or Lean verification asserted.
+
+
+**Strictification of distributive quotient marks.** [The finite bounded quotient-distributive case](../research/intrinsic-comparison/packet-quotient-distributive-strictification.md) is proved even if the raw stage marks fail distributivity. One negligible correction preserves all old lattice-term images. Independently checked; not arbitrary marked diagram lifting.

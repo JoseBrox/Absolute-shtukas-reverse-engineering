@@ -437,3 +437,17 @@ Run `node computations/check_carried_product_one_bit.js` from the repository roo
 
 Run `node computations/check_packet_tight_marked_flags.js` from the repository root. It tests the [double-graded cell and overlap formulas](../research/intrinsic-comparison/packet-tight-marked-flags.md) on flags and quotient overlaps in a finite three-dimensional space.
 The same script checks the [strict enlargement construction](../research/intrinsic-comparison/packet-strict-flag-tightening.md) on 1,024 small flag/kernel cases, preserving all 409,600 tested labeled meets.
+
+## Finite charge on the marked L-shape
+
+Run `node computations/check_marked_downset_index.js` from the repository root. It directly reduces the [non-coordinate marked maps](../research/intrinsic-comparison/marked-downset-index.md) modulo powers of 2 and checks the fixed-depth and graded-kernel boundaries.
+
+
+## Carried phase-25 comparison
+
+Run `node computations/check_carried_product_phase25.js` from the repository root. It checks the [four signed anchor combinations](../research/intrinsic-comparison/carried-product-phase25-interface.md) in the monic ring and verifies the exact phases appearing in the phase-23 and phase-25 comparison.
+
+
+## Quotient-distributive repair
+
+Run `node computations/check_packet_distributive_repair.js` from the repository root. It checks 816 literal meet/join comparisons on the [nondistributive stage fixture](../research/intrinsic-comparison/packet-quotient-distributive-strictification.md), distinguishing scalar truncation from the strict repair.

@@ -1010,3 +1010,17 @@ The [CP408 certification theorem](../research/intrinsic-comparison/carried-produ
 The [two-flag theorem](../research/intrinsic-comparison/packet-tight-marked-flags.md) lifts the marked subobjects, tightens a single ambient stage packet, and recomputes the intersection diagram there. The two orders of passing to associated graded pieces give canonically isomorphic cells and the same additive mass. The distinction between choosing a new representative and literally pushing forward an existing stage diagram is essential: a marked cyclic-shift example obstructs the latter for every negligible quotient that removes the escaping mass.
 
 For **two** flags there is also a [strict tightening construction](../research/intrinsic-comparison/packet-strict-flag-tightening.md). Their intersections generate a distributive downset lattice. Enlarge the negligible kernel by a bounded factor in each primary generator count, and the quotient preserves the images of every old meet in that lattice. This is why the cyclic-shift obstruction for arbitrary fixed marks does not apply to two flags.
+
+### 18.11. The finite charge of a marked downset
+
+The [downset comparison](../research/intrinsic-comparison/marked-downset-index.md) filters the literal product map on an actual sum of cells of two independent nested marks. Under rational injectivity, its finite charge is the sum of the native primitive quotient-cell charges even though their fixed-depth truncations can disagree. A non-coordinate L-shape exhibits the difference. With a kernel, a finite graded-kernel lifting term can subtract from the sum; the same L-shape already detects that failure. No product law for the full marked height is implied.
+
+
+### 18.12. Two ordered bits for the variable embedded product
+
+The [phase-25 comparison](../research/intrinsic-comparison/carried-product-phase25-interface.md) distinguishes a fixed complete embedded source from a source to be jointly recovered from its carried caps. In the latter signed subclass, one more physically read bit is necessary and sufficient for anchor-pair certification. The failure survives even when the complete saturated witness is the same on every pair. This is a genuine extra embedded observation, not a phase-25 value derived from the saturated product.
+
+
+### 18.13. When a distributive quotient can restore the old lattice terms
+
+The [quotient-distributive strictification](../research/intrinsic-comparison/packet-quotient-distributive-strictification.md) starts with fixed raw marks that may fail distributivity at the stages. If their finite generated quotient lattice is distributive, one negligible correction makes the image of every old lattice expression agree with the literal expression of the images, and the final finite-mass ambient is tight. The proof lifts join-irreducibles and removes the negligible discrepancy at each induction step. A three-mark example distinguishes this correction from scalar truncation. An arbitrary nondistributive mesh still need not allow strict pushforward.
