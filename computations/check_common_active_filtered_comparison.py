@@ -63,17 +63,13 @@ for mask in product((-1,0,1),repeat=4):
         T={i for i in range(4) if j!=i and retained({i,j})}
         if not retained({j}):
             assert len(T)<=1
-print("Four-grade algebra, eight finite joint-mark rings, 729 metric controls and all literal mask types verified.")
+print("Four-grade algebra, eight finite joint-mark rings, 729 metric controls and literal mask shapes verified.")
 
 # Replay the actual old ledger and extend its pinned allocations to 168 rows.
 from runpy import run_path
 from pathlib import Path
 from itertools import permutations
 p390=run_path(str(Path(__file__).with_name('check_active_descriptor_transport_atlas.py')))
-# The standalone CP390 loop binds an endpoint under the name w at EOF.
-def word(*plus):
-    return tuple(1 if i in plus else -1 for i in range(4))
-p390['packed'].__globals__['w']=word
 B,ids,tags,D8,mate,mat,mw,co,act,exists,packed,own_old,Mats,ip=(
     p390[k] for k in ('B','ids','tags','D8','mate','mat','mw','co','act',
                        'exists','packed','own_old','Mats','ip'))

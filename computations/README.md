@@ -14,6 +14,27 @@ Verified 17 exact cyclotomic gluing indices.
 
 The script constructs the actual residue matrix in integral monomial bases, computes its determinant using fraction-free Bareiss elimination, and compares it to Theorem C3c. The cases use primes 2, 3 and 5, with several layers and thicknesses; matrices of dimension greater than 60 are skipped. This is a finite independent check of the proof's formula, not a proof of the formula or of a major conjecture. Executed locally before the initial commit. No external dependencies, secrets, or network access are required.
 
+## Active matching and word-support checks
+
+Run these checks from the repository root with Python 3.10 or later.
+The active-packet replays use SymPy (tested with 1.14.0); the pure-graph
+check needs only the standard library.
+
+~~~sh
+python3 computations/check_four_site_parity_graph_receiver.py
+python3 computations/check_four_star_incidence_descent.py
+python3 computations/check_carried_star_spectator_descent.py
+python3 computations/check_common_active_filtered_comparison.py
+~~~
+
+The last command also runs the CP-390 descriptor checker and the CP-283
+mirrored-ledger replay. The neutral spectator cuts have their own replay
+because they and the active shared-source comparison use different
+physical placements. These are exact checks of named matrices, cut
+shapes, selected finite receivers and grade ordering, not a simultaneous
+calibration of all old mixed flags. See the [Lean certificate index](formal/README.md)
+for independent formal checks of selected identities.
+
 ## Arithmetic differential checks
 
 Run `python3 computations/check_arithmetic_differentials.py`. An equivalent local Python calculation was executed on the full specified range: 6,856 ordered primitive triples with $3\le c\le150$, including 6,792 explicit two-coordinate congruence-kernel enumerations for modulus at most 32. The saturation factor was at most 7 in that range (attained at $(1,127,128)$). This is finite evidence for the elementary identities, not evidence that the desired asymptotic slope bound holds. Exact rational arithmetic also checked the two numerical Laurent-series bounds in ELL1, $99/3136$ and $1521/43904$, against $1/16$.
