@@ -31,6 +31,8 @@ Following the full ordered lap instead carries that pair to `0110`,
 `1001` with its reading rules intact. Requiring omitted coordinates
 to vanish is a third test. A [real best fit](research/intrinsic-comparison/real-quotients-on-literal-cuts.md) can also require values outside the integral model, even when an ordinary integral fill exists.
 
+For the [pure pair rules](research/intrinsic-comparison/four-site-parity-graph-receiver.md), draw an edge for each pair being compared. Three pairs in a chain admit one shared basis for the pure rules; keeping the original low, middle and high grades breaks this. Three pairs with one common center can keep the grades as well. This does not yet include every marked operation.
+
 ## Three concrete tests
 
 1. **Can one integral object work at every prime?** Yes for a

@@ -21,7 +21,7 @@ Construct absolute shtukas as a common foundation for Alpöge, Anonymous and Cla
 
 ## Dependencies and workflow
 
-The CP-122 disposition records the contributor and Support integrations and closures without merge; the mathematical queue is unchanged. The new [PR #57](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/57) (artuskg, `6deaeaf9a1655b923f0ba33370a0180f9d9059f5`) is a P2/A2 contribution pending independent review and maintainer disposition, with no adoption or claim promotion. The [operative plan](../MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) states the acceptance gate for the shared-bit-flag problem.
+The CP-122 disposition records the contributor and Support integrations and closures without merge; the mathematical queue is unchanged. The [current research contribution links](../README.md#research-contributions) record the later attributions and dispositions. The [operative plan](../MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) states the acceptance gate for the shared-bit-flag problem.
 
 Use [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) for specialist pins and [CP-096](../checkpoints/CP-096-released-lean-proof-foundations-audit.md) for provenance. Read the actual source and state all external inputs. Refresh heads before publication. No self-approval or merge. Earlier branch assignments are archived below for reference.
 

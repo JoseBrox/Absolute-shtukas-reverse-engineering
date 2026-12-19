@@ -4,7 +4,7 @@ This is a fixed-depth comparison on specified native *pure*
 paths, not a simultaneous realization of the full
 [CP123 bit atlas](common-bit-atlas.md) with all third colors.
 We use the unit graph recipe on the actual word-labelled slate of
-[CP276](full-six-fixed-ledger-parity-audit.md), and separately its
+[CP276](full-six-two-disjoint-standalone-parities.md), and separately its
 neutral [CP308 packet slice](full-six-disjoint-quarter-products.md)
 for the named port comparison. The
 [one-chain result](mixed-bit-chains.md) and
