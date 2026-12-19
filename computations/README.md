@@ -480,3 +480,5 @@ Run `node computations/check_cp120_primepower_smith.js` for the [prime-power dep
 For the [quadratic two-factor comparison](../research/astra63/B-005-G-007-quadratic-two-packet-price.md), run `node research/astra63/check_B005_G007_two_colors_each.js` and `node research/astra63/check_B005_G007_hostile.js`. They check the exact mixed determinant example, the common transport, and rank comparisons with the second factor fixed.
 
 Run `node computations/check_sixteen_letter_parity_relabeling.js` for the [original sixteen-letter parity test](../research/intrinsic-comparison/sixteen-letter-parity-relabeling.md): all eight edge triples, 128 physical rechart checks and the finite Smith lengths in the graph and its relabeled target.
+
+Run `node computations/check_sixteen_letter_three_profile_gauge.js` for the [three-profile arithmetic test](../research/intrinsic-comparison/sixteen-letter-three-profile-gauge.md): exact signed-pair and mixed-profile Smith comparisons in the rank-three part of the shared scalar register.
