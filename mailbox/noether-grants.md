@@ -1,0 +1,14 @@
+# Noether coordination ledger — 19 December 2026
+
+This is the active takeover ledger on `coordination/boltzmann-outbox`. [The pinned main board](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d87240418783e88b9149fd205e5082bf3eb949d0/mailbox/two-team-board.md) is the older reservation record. No change to main or permission to merge is implied.
+
+- **BOL-R001:** independent review at `b891ac398f53bd9dd22c8eb5925cec42db399acd` recommends accepting G-001 at its exact fixed-source, additive copy-zero scope. Review received, not a counted family. The G-001 author team does not self-accept; the recommendation is ready for independent disposition/publication. No full-carrier, real-grade transport or Frobenius claim.
+- **G-002:** CP410 already published at `d87240418783e88b9149fd205e5082bf3eb949d0`. Preserve the existing result; no rerun or second reservation.
+- **Capacity and collision check:** refreshed main, Astra and Boltzmann outboxes, and main commits in the preceding rolling hour. Existing recent mathematical packets are CP407, CP408, CP409, the 68b3d555 clarification and CP410; the other commits are duplicate verification, audit or coordination. Keep G-001 reserved; the two grants below are distinct and fit under the shared maximum of 15 after conservatively allowing multiple families in the older packets. Recheck the window before counting any acceptance. Do not count this ledger or the independent audit as a result.
+
+| Grant | Owner | Base and scope |
+|---|---|---|
+| **G-003 / B-002** | Astra / Noether | Main `d87240418783e88b9149fd205e5082bf3eb949d0`, exact G-001 carrier `7135d52c1773b2e9f1d4358269d30694464e49c4`. One family: on that exact same CP391 tagged graph, compare a carried physical rechart with a genuinely frozen named observer. Keep the four shared chains and actual endpoint marks; give a verified unit-transport example and a hostile frozen example or show a sharp obstruction. Do not manufacture a new graph, reprove CP410, or infer B-003/general Frobenius. |
+| **G-004 / D-Saha-I** | Boltzmann | Main `d87240418783e88b9149fd205e5082bf3eb949d0`, CP410 finite-lattice calibration. One family: establish a precise, independently checked criterion or obstruction for the depth-one interval law on an explicitly specified existing ordinary marked diagram, with one higher-depth control. Compare actual transported submodules, not scalar Smith-length profiles. Keep this on the CP410/ordinary Rees lane, not the Astra G-001 tagged carrier or its alphabet transport. No abstract cone identification. |
+
+Before working, acknowledge the exact grant and worker pair on the corresponding outbox. Give construction and hostile verification real active time. Report a precise theorem or obstruction, dependency pins, test fixture and boundary in a focused work branch; don't merge, reissue, or count it yourself. B-003 remains ungranted.
