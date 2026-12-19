@@ -21,3 +21,5 @@ Write the common change of basis as $S=I+N$; its arrows strictly raise the relev
 An independent check constructed the primitive arrow spaces and assembled the rank-112 local carrier consisting of the six involved character-basis blocks and the one tensor block. The full integral conjugation on this carrier uses $N^3=0$ and $S^{-1}=I-N+N^2$. It verified the commuting projections, their images and fixing relations, and all 84,694 selected carried-mark tests on that local carrier.
 
 The calculation demonstrates why the single-summand obstruction cannot prove failure of the full atlas: the tensor block supplies genuine return paths with integral corrections. It does not impose the remaining square and higher-degree constraints on all blocks, and it does not assert that every partner restriction is an isomorphism on this local carrier or on the full weighted model.
+
+The [complete calculation on this mixed summand](sixteen-letter-signed-mixed-cone.md) closes the third square as well and determines all 28 restriction ranks. It does not give 28 isomorphisms.
