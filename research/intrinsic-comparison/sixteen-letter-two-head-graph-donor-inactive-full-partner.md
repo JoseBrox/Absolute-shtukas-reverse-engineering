@@ -1,6 +1,6 @@
 # A two-head graph comparison with an inactive full partner
 
-There is an exact integral comparison on a pair of genuine signs of one original degree-one graph chart in which the literal partner \(P_5\) is full in the primal and zero in the dual. Both \(q_1:P_5\to X_1\) and \(q_4:P_5\to X_4\) are integral isomorphisms of rank four, and the two retractions commute and carry all actual marked sublattices. This gives a candidate graph donor for a tied-square comparison, not a coupling to a tied-square chart. The second head cannot be made a commuting companion on this isolated paired graph chart while retaining the first \(P_5\) isomorphism.
+There is an exact integral comparison on a pair of genuine signs of one original degree-one graph chart in which the literal partner \(P_5\) is full in the primal and zero in the dual. Both \(q_1:P_5\to X_1\) and \(q_4:P_5\to X_4\) are integral isomorphisms of rank four, and the two retractions commute and carry all actual marked sublattices. This gives a candidate graph donor for a tied-square comparison, not a coupling to a tied-square chart. An [integral local coupling](sixteen-letter-mixed-tied-square-graph-primitive-rank-gain.md) does gain three primitive ranks on one mixed packet, but uses this graph copy as an alternative to its existing allocation. The second head cannot be made a commuting companion on this isolated paired graph chart while retaining the first \(P_5\) isomorphism.
 
 ## Literal paired chart and two exact maps
 
