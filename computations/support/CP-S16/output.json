@@ -1,0 +1,168 @@
+{
+  "method": "exact BigInt determinants, independent wedge-minor quotient indices, rational orthogonal projection, exact weighted trace determinant inequalities; elementary source amplification and entropy arithmetic controls, not Lean replay",
+  "counts": {
+    "cases": 425,
+    "nonsplitCases": 127,
+    "stageIndex": 2106,
+    "primitiveKernels": 396,
+    "determinantProjection": 425,
+    "exactVolumeIdentity": 425,
+    "weightedTraceBounds": 1700,
+    "matchingSupport": 425,
+    "amplification": 90,
+    "entropySlack": 1950
+  },
+  "total": 8069,
+  "examples": [
+    {
+      "M": "1",
+      "index": "1",
+      "masses": [
+        1,
+        1,
+        2
+      ],
+      "matrix": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "detF2": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "M": "2",
+      "index": "2",
+      "masses": [
+        1,
+        1,
+        2
+      ],
+      "matrix": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "detF2": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "M": "17",
+      "index": "17",
+      "masses": [
+        1,
+        1,
+        2
+      ],
+      "matrix": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "detF2": [
+        "289",
+        "290"
+      ]
+    },
+    {
+      "M": "1000000",
+      "index": "1000000",
+      "masses": [
+        1,
+        1,
+        2
+      ],
+      "matrix": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "detF2": [
+        "1000000000000",
+        "1000000000001"
+      ]
+    },
+    {
+      "name": "three distinct nonsplit lines",
+      "index": "1",
+      "masses": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "matrix": [
+        [
+          "1",
+          "0",
+          "0",
+          "2",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1",
+          "2",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "3",
+          "1",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "detF2": [
+        "101",
+        "2"
+      ]
+    }
+  ]
+}
