@@ -810,3 +810,11 @@ The [carried spectator cover](../research/intrinsic-comparison/carried-star-spec
 The [retimed product comparison](../research/intrinsic-comparison/retimed-generated-operation.md) keeps the native nonunital product. The retiming powers add when multiplying; reusing the input powers for the output changes its physical and tagged value. The span of genuine products is distinct from the outputs of a single product, and some relative tags can be read one precision at which the whole product is not yet available.
 
 The [three-site Gauss comparison](../research/intrinsic-comparison/gauss-marginal-tripod.md) uses actual integral site maps and declared primitive pair contractions. Identical marked pair tensors can keep the same geometric value while losing different arithmetic prices. Complete collapsed cut data and literal contractions are separate tests; neither is an arbitrary reconstruction from all contractions.
+
+### CP-390. Active descriptor transport and two economical receivers
+
+The [active descriptor atlas](../research/intrinsic-comparison/active-descriptor-transport-atlas.md) transports the actual ordered packets across the three matching charts. The joint source-and-target receiver is primitive, and its symmetry admits a section after inverting two but still not at two. Literal strict support and projection have different images; no simultaneous calibration of the old mixed atlas follows.
+
+The [power and carry comparison](../research/intrinsic-comparison/witt-graded-product-power.md) separates the slotwise power from the first additive carry and compares the genuine changed source. Retaining full numerator words and retaining only their sum have different exact precision thresholds for the short relative tag.
+
+The [mixed tripod receiver](../research/intrinsic-comparison/tripod-hidden-price-receiver.md) recovers the split joint Gauss value by a single balanced marked contraction at a rescaled clock. Other contractions can leave exactly identical pair price curves even if the tripod differs, and the active coefficient histogram describes what remains necessary when different polynomial exponents compete.
