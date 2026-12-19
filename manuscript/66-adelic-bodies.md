@@ -852,3 +852,11 @@ The [rotating-quarter comparison](../research/intrinsic-comparison/rotating-quar
 The [dyadic supplement calculation](../research/intrinsic-comparison/dyadic-filtered-linear-supplement.md) determines what extra information a fixed linear reader needs once part of a persistent Witt carry is already visible. The answer depends on which coefficient actions are allowed and on separately specified cutoffs for the two words.
 
 The [window packet comparison](../research/intrinsic-comparison/window-packet-multiset-cutoff.md) calculates the least raw and cubic residue precisions for unordered packets of a given size. Actual source-power truncation, multiplicity-preserving trace and deduplication are different observations; none is identified with the limiting price theorem.
+
+### CP-396. A common numerical cutoff and two different observations
+
+The [global grade record](../research/intrinsic-comparison/tag-mixed-global-grade-record.md) isolates a physical source sector at one common threshold, even if the single receiver can mix packet tags. A record retaining labelled words and a record retaining only sums on physical words have different exact size requirements.
+
+The [periodic scalar lift](../research/intrinsic-comparison/periodic-scalar-tag-lift.md) separates the pointwise minimum needed to retain a shifted dyadic tag from a compatible receiver under the actual phase cuts. Scalar extension adds a difference that cannot be omitted at earlier stages if its later descendant is to survive.
+
+The [positive projection comparison](../research/intrinsic-comparison/regular-positive-projection-condition.md) gives exact local conditioning at supplied positive real points and a native projection where an unchanged regular graph determinant does not prevent a critical point. No global selection or general source theorem is inferred.

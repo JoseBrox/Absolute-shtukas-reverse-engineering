@@ -29,6 +29,7 @@ python3 computations/check_multiphase_active_atlas.py
 python3 computations/check_multiphase_mixed_intersection.py
 python3 computations/check_multiphase_projection_records.py
 python3 computations/check_rotating_quarter_common_record.py
+python3 computations/check_tag_mixed_global_grade_record.py
 ~~~
 
 The CP-391 command also runs the CP-390 descriptor checker and the CP-283
@@ -59,6 +60,11 @@ For clipped dyadic records and the higher packet counts, run
 `python3 computations/check_dyadic_filtered_linear_supplement.py` and
 `python3 computations/check_window_packet_multiset_cutoff.py`. The latter
 replays the CP-391 placement and needs SymPy.
+
+For the finite scalar lift and the positive projection examples, run
+`python3 computations/check_periodic_scalar_tag_lift.py` and
+`python3 computations/check_regular_positive_projection_condition.py`.
+The latter replays the CP-391 placement and needs SymPy.
 
 ## Arithmetic differential checks
 
