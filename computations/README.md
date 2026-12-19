@@ -540,3 +540,5 @@ Run `node computations/check_sixteen_letter_reciprocal_coordinate_retractions.js
 Run `node computations/check_sixteen_letter_third_axis_preserved_mark.js` for the [third-axis preserved-mark obstruction](../research/intrinsic-comparison/sixteen-letter-third-axis-preserved-mark.md): exact ranks on the physical carried mark and on the fixed signed cut.
 
 Run `node computations/check_sixteen_letter_four_cell_covariance.js` for the [four-cell covariance comparison](../research/intrinsic-comparison/sixteen-letter-four-cell-covariance.md): outward-rounded exact bounds on the signed-quartile covariance.
+
+Run `node computations/check_sixteen_letter_third_axis_two_marks.js` for the two-mark third-axis obstruction. The isolated zero-tail exterior obstruction also has an exact rational replay in `computations/reciprocal-exterior/verify_zero_tail_rational.py`.
