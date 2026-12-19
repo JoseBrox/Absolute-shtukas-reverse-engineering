@@ -626,3 +626,15 @@ For a fixed polynomial catalogue the [small-mean phase construction](../research
 ### CP-360. A common word anchor and the limits of folded restrictions
 
 The [literal all-plus anchor](../research/intrinsic-comparison/literal-marked-interface-and-common-anchor.md) gives commuting restriction maps for the old word ports while preserving the separately named targets. This does not imply a corresponding identity for weighted projections. For the distinct cyclotomic rank-five quotient, the [reverse-cut defect](../research/intrinsic-comparison/frozen-m-active-total-fold-reverse-cuts.md) is a free line exactly when its Walsh component misses every zero anchor. [The finite-depth calculations](../research/intrinsic-comparison/local-walsh-coherent-depth-towers.md) distinguish discrepancies that survive a compatible prime-adic tower from classes present at individual levels but killed by reduction.
+
+### CP-361. Local-source comparisons and relative coefficient tests
+
+Each result keeps its original marked scope and states the comparison that remains missing.
+
+- [Schanuel contact precision](../research/intrinsic-comparison/schanuel-contact-precision.md). Sharp denominators for divided, ordinary and mixed pivots on a supplied chart.
+- [Schanuel ordinary lifts](../research/intrinsic-comparison/ordinary-integral-schanuel-pivots.md). A residue test and exact first pole in the stated ramification range; it does not construct the chart.
+- [Glazer local jets](../research/intrinsic-comparison/glazer-identity-jet-frame.md). An explicit common selected input and local jet precision, not a result at arbitrary prescribed inputs.
+- [Glazer rational slices](../research/intrinsic-comparison/prescribed-coordinate-finite-separation.md). Forced collisions for fixed rational coordinates, followed by one freely selected input in the remaining coordinates.
+- [Alpöge local cap](../research/intrinsic-comparison/many-term-clipped-radical-baseline.md). The exact clipped finite-place expression with a necessary baseline mark; the height implication still requires the source hypothesis.
+- [Mixed marked carry](../research/intrinsic-comparison/mixed-marked-orbit-carry-rank.md). Sharp orbit-weighted rank for the specified linked receiver and retained sign marks.
+- [Relative Adams cut](../research/intrinsic-comparison/relative-adams-width-cut-charge.md). The repair commutes with the marked width cut, but individual charged layers need not.
