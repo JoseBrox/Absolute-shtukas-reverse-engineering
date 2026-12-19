@@ -776,3 +776,7 @@ On the [real quadratic source simplex](../research/intrinsic-comparison/real-qua
 The [actual d and e cuts](../research/intrinsic-comparison/joint-balanced-literal-cuts.md) give different tests for sharing a total, minimizing their union, and gluing their global optimal extensions. Native and embedded finite marks compare differently from the full triadic diagonal.
 
 The [two-site polynomial Gauss analysis](../research/intrinsic-comparison/polynomial-gauss-finite-scale-walls.md) gives exact curvature and reduced intercept. Equal genuine selected surviving tensors need not determine the positive-scale native value. A literal deformation makes an otherwise silent price wall visible and separates the actual finite read from residue matching alone.
+
+### CP-385. The metric gluing problem on the two positive masks
+
+The [actual five-word union](../research/intrinsic-comparison/two-mask-optimizer-gluing.md) pins a unique old lift. Matching the two local optimal totals does not ensure that they match this union total. The exact metric loss splits into two squares; the closest quotient-metric repair preserves the shared physical word while the visible-coordinate repair generally moves it. Primitive finite conditions can have extra dyadic solutions that are not simultaneous arithmetic reductions. In the discrete generated metric, even the correct inherited residue can fail to recover the prescribed opposite representatives.
