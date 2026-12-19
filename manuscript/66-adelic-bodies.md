@@ -930,3 +930,11 @@ The [middle-wall reflection calculation](../research/intrinsic-comparison/middle
 The [finite-only reset test](../research/intrinsic-comparison/finite-only-normalized-product.md) characterizes the admissible clipped coarse totals and the new dyadic product component, with a different criterion from a globally admissible reset. At genuine saturation an existing output phase can acquire an additional contribution from a hidden total.
 
 The [order-four triadic comparison](../research/intrinsic-comparison/beal-triadic-order-four-weight-zero.md) gives exact selected pivots and a one-digit difference between the smaller bracket order and the full finite coefficient receiver. The two integral scalar clearers are respectively 27 and 9 on the named fibre. This is a local coefficient comparison, not a global Beal result.
+
+### CP-407. Carriage, true completion and a long source flag
+
+The [six-word equivariant record](../research/intrinsic-comparison/equivariant-middle-free-record.md) is sharp: the middle triples admit a free rank-27 record without symmetry, but exact physical carriage requires 28, even with arbitrary mixing of all 168 raw coordinates. The obstruction already holds for the actual Klein four subgroup or one four-cycle; one half-turn alone still allows 27. The sharp rank-28 aggregate handles mixed middle and upper windows.
+
+The [matched quadratic comparison](../research/intrinsic-comparison/common-quadratic-embedded-saturated.md) proves where actual dyadic saturated completions can alter a surviving product tag while agreeing on all named clipped words. The two disappearing high labels of the embedded signed receiver are independent of that drift. A [complementary-mask check](../research/intrinsic-comparison/complementary-product-common-receiver.md) separates the exact fixed-record ambiguity from the nonlinear low-cap range.
+
+On the [actual measured-C triadic Beal branch](../research/intrinsic-comparison/beal-measured-c-order-three.md) of order three, the selected long flag has exact pivots `(0,0,1)`. The prescribed lower conormal and upper value require a common clearer of exactly 3. Three square-type upper labels distinguish modulo 27; the fixed nonsquare complement has a permanent alias which an allowed shear breaks. This is a local selected comparison, not a reconstruction of the source theorem.
