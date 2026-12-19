@@ -4,6 +4,8 @@ The [site-symmetric two-block comparison](sixteen-letter-all-root-negative-equal
 
 Fix actual signs with the two leaf signs opposite to that of the shared site. The two mixed reference laws are equal. The auxiliary second coordinates are identical when their edges share a private pair and independent otherwise. Each case has probability \(1/2\), so their auxiliary upper intersection is \((p+p^2)/2\) for marginal upper mass \(p\). This leaves the actual rooted transports and disjoint edge products unchanged.
 
+A [different construction for a one-negative word](sixteen-letter-one-negative-mixed-star.md) recovers the full joint law of its three mixed second coordinates, including unequal cutoffs. The two-block construction proved here is used for the general equal-cut result.
+
 ## The continuous comparison
 
 Use independent positive site magnitudes with half-normal density \(f\) and distribution function \(F\). Express thresholds in raw difference units: the standardized sum of one positive and one negative site score is this signed difference divided by \(\sqrt2\). For a nonnegative difference cutoff \(d\), the two rooted literal intersection probabilities concern one shared magnitude greater than both others by \(d\), or less than both others by \(d\).
