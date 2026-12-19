@@ -403,6 +403,8 @@ three the rank-22 wordwise section is already available.
 The local choices are different integral structures; they
 are not one rank-56 unscaled integral quotient.
 
+The [capped receiver calculation](cp391-capped-equivariant-section.md) asks for one such integral section to descend on several physical depth profiles. Its sharp ranks are 120, 144 or 168 according to the minimal high-position signatures.
+
 [Exact controls](../../computations/check_common_active_filtered_comparison.py)
 check the named physical allocation, four stages and arithmetic
 receivers.
