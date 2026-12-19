@@ -4,7 +4,7 @@ The [native binary cut on a three-negative word](sixteen-letter-three-negative-b
 \[
   -10^{-6}\le t\le0 .
 \]
-The complete reference projection retains each cut \(X\le t\) jointly with every second-score cut, and the two regions outside the band may be collapsed to the end intervals. On each actual three-negative word the three auxiliary mixed second coordinates have the full literal joint law, including unequal cutoffs. The original rooted transports and disjoint products hold at the exact finite stages. This is a conservative positive width, not a maximal band, the full original first coordinate, or an arbitrary joint first- and second-coordinate comparison.
+The complete reference projection retains each cut \(X\le t\) jointly with every second-score cut, and the two regions outside the band may be collapsed to the end intervals. On each actual three-negative word the three auxiliary mixed second coordinates have the full literal joint law, including unequal cutoffs. The original rooted transports and disjoint products hold at the exact finite stages. This is a conservative positive width, not a maximal band, the full original first coordinate, or an arbitrary joint first- and second-coordinate comparison. The [sharper derivative bound](sixteen-letter-three-negative-wider-score-band.md) extends the same comparison to the wider interval \([-1/3000,0]\).
 
 ## Nested reference tables
 
