@@ -1,6 +1,6 @@
 # A reciprocal comparison using zero-tail exterior and graph components
 
-The [degree-two graph comparison](sixteen-letter-reciprocal-graph-degree-two-completion.md) gives integral isomorphisms for one fixed reciprocal pair on the degree-two graph component itself. The zero-tail part of the [third exterior power](sixteen-letter-reciprocal-exterior-cuts.md) has an isolated obstruction. Some of it can instead be compared by exchanging marked components with three of the original graph components. This construction keeps the original weights and does not use any of the original coordinate lines.
+The [degree-two graph comparison](sixteen-letter-reciprocal-graph-degree-two-completion.md) gives integral isomorphisms for one fixed reciprocal pair on the degree-two graph component itself. The zero-tail part of the [third exterior power](sixteen-letter-reciprocal-exterior-cuts.md) has an isolated obstruction that [cannot be removed by mixing the exterior inventory alone](sixteen-letter-exterior-inventory-obstruction.md). Some of it can instead be compared by exchanging marked components with three of the original graph components. This construction keeps the original weights and does not use any of the original coordinate lines.
 
 ## Integral comparison on the combined lattice
 
