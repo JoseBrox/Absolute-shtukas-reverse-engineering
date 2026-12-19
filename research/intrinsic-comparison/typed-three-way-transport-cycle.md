@@ -226,11 +226,16 @@ valid cycle statistic alone does not detect this role error.
 
 ### Keeping normalized values, by changing physical values
 
-Align signed slots by their contributing word but do not claim the
-unchanged old named pivot maps. Preserving the two old normalized
-word values on the fixed pair names instead requires multiplying
-old short \(cd\) by \(w\) and moving old long \(be\) down by one
-\(w\)-tick. The latter is an inverse on its typed ideal, not
+Start with the genuinely carried endpoint in the table: it puts
+the values \(X\) at physical \(be\) and \(\ell\) at physical \(cd\).
+Freeze the observer's original assignment of types to names, not
+the data at their original pre-carriage names. Thus the frozen
+observer treats endpoint \(be\) as long and endpoint \(cd\) as short.
+To preserve the normalized values on those endpoint names, multiply
+the carried \(X\) by \(w\) on \(be\), and move the carried
+\(\ell\) down by one \(w\)-tick on \(cd\). Align signed slots by
+their contributing word, without asserting unchanged pivot maps.
+The downshift is an inverse on its typed ideal, not
 division in the finite order: multiplication maps the reduced
 \(I_4\) at cap \(M\) isomorphically to the reduced \(I_5\) at
 cap \(M+s\) *as that multiplied image*, by the monic coefficient
