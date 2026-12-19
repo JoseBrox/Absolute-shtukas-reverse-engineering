@@ -472,3 +472,5 @@ Run `node research/astra63/check_B003_G005_native_mixed_depth.js` and `node rese
 For the [three-view gluing test](../research/astra63/B-004-G-006-three-view-depth.md), run `node research/astra63/check_B004_G006_native_three_depth.js` for the direct finite images and `node research/astra63/check_B004_G006_hostile.js` for independent sumset checks, literal rechart controls and malformed overlaps.
 
 Run `node computations/check_cp391_capped_section.js` for the [capped receiver](../research/intrinsic-comparison/cp391-capped-equivariant-section.md): the actual 168 rows, both rank-120 choices, the rank-144 joint choice, 12,096 site transport identities, 40,824 literal mask checks and signed first-depth failures at primes 2, 3 and 5.
+
+Run `node computations/check_cp120_shared_frame_index.js` for the [basis-invariant inability to use a shared integral frame](../research/intrinsic-comparison/cp120-shared-frame-obstruction.md). It checks an exact index-eight local example and a certified residue-rank loss in a literal all-directions box; the growth result uses the proof, not an extrapolation from these controls.

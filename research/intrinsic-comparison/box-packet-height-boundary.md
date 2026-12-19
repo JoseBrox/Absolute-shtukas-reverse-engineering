@@ -59,3 +59,4 @@ u\log\frac{1+a}{\sqrt{1+a^2}}.
 $$
 Indeed, the two primal wedge norms gain $(1+a)^{ub}$ and $(1+a^2)^{ub/2}$ respectively by the row choices in the graph minors (primitive dual and primal wedges have the same unit-price norms). The increment is strictly less than the literal projection charge $u\log a$ onto the second row, so this subtraction violates the projection rule. None of these tests provides a height for mixed colors sharing the physical rows.
 
+The [basis-invariant raw index obstruction](cp120-shared-frame-obstruction.md) goes further: on an allowed harmonic sequence with growing auxiliary colors, no shared integral frame can keep the heights of two fixed color cuts bounded, even if the frame is not a named color.
