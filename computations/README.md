@@ -491,6 +491,8 @@ Run `node computations/check_sixteen_letter_symmetric_refill.js` for the [symmet
 
 Run `node research/astra63/check_B007_G009_spectator_restriction.js` for the [balanced integral comparison](../research/astra63/B-007-G-009-balanced-spectator-restriction.md): the eight parity triples, the refined discrete levels, and the rank difference under restriction to both spectator cuts.
 
+Run `node computations/check_sixteen_letter_arithmetic_words.js` for the [arithmetic controls](../research/intrinsic-comparison/sixteen-letter-balanced-arithmetic.md): exact one-row minor check and prime-power image sizes for the arbitrary-index words.
+
 Run `node computations/check_sixteen_letter_balanced_product.js` for the [balanced integral product](../research/intrinsic-comparison/sixteen-letter-balanced-product.md): exact replay of all triangle–spectator and complementary-triangle type weights.
 
 Run `node computations/check_sixteen_letter_plane_scalar_bound.js` for the empty/full obstruction for the basic block families, with all inactive sign records tested.
