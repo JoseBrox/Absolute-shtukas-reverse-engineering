@@ -39,7 +39,7 @@ The original two ordered A projections are the coordinate projections \(p_0,p_1\
 \]
 These are the two existing genuine rays in this transported ordered chart, not an averaging projection. Their duals are \((p'_i)^{\mathsf T}=C_A^{-\mathsf T}p_i^{\mathsf T}C_A^{\mathsf T}\). An exact intertwining on \(J\) already determines the transported projections over the generic field because \(J\) spans both physical directions there; it does not determine them if the requirement is weakened to matching Smith profiles. The displayed integral conjugations give the required marked maps without a new coefficient denominator.
 
-The transported split-read images follow from the literal formulas \(p'_iC_A=C_Ap_i\) and their dual versions. In particular full **true-section** gain and the **no-gain** condition on each transported projected profile are simultaneously preserved. Measuring the moved sources with the old coordinate projectors instead gives the following countercheck (the duals are normalized in their inherited \(U^{-7}\) and \(U^{-5}\) ambients):
+The transported split-read images follow from the literal formulas \(p'_iC_A=C_Ap_i\) and their dual versions. In particular full **true-section** gain and the **no-gain** condition on each transported projected profile are simultaneously preserved. Measuring the moved sources with the old coordinate projectors instead gives the following countercheck (the duals are normalized in their inherited \(U^{-7}\) and \(U^{-5}\) ambients). The numerical pairs in the table are sorted Smith profiles, not named coordinate order:
 
 | Moved source | Off profile | On with the transported A-ports | On using old A-ports at 2 | On using old A-ports at 3 |
 |---|---|---|---|---|

@@ -4,7 +4,7 @@ The [chosen six-chart cover](literal-triangle-marked-cover.md) permits three
 different comparisons. Agreement of the literal coordinate drops is weaker
 than full site transport. Requiring those drops to land on the strictly
 supported lines is another, independent condition. All three are computed here
-on the selected arithmetic lane, without cancelling its uniformizing monomial.
+on the selected arithmetic lane, without cancelling the branch monomial $U$.
 
 ## Exact compression sequence
 

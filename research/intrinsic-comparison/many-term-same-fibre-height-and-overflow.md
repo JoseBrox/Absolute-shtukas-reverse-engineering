@@ -54,7 +54,7 @@ subfamilies, by an exact identity rather than an appeal to 255.
 The product of the absolute coordinates is $QD^2$, so
 $$
  C=\exp R_{\rm clip}
-   =\prod_\ell \ell^{\min(3,,v_\ell(Q)+2v_\ell(D))}
+   =\prod_\ell \ell^{\min(3,\,v_\ell(Q)+2v_\ell(D))}
    =D^2 E_Q/W,qquad
  W=\prod_{v_\ell(D)\ge2}\ell^{2v_\ell(D)-3}.
 $$

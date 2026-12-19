@@ -79,8 +79,8 @@ Indeed the difference map from the independent sign product onto the common resi
 ### Independent higher-branch and depth-four controls
 
 For the primitive order-27 branch over fixed $\mathbb F_{64}$ the named
-cubic has roots $\lambda,\lambda^{10},\lambda^{19}$. The six-step
-$A_{64}$ fixes the factor but sends $\lambda\mapsto\lambda^{64}$,
+cubic $T^3-\lambda$ has roots $\xi,\xi^{10},\xi^{19}$. The six-step
+$A_{64}$ fixes the label $\lambda=\xi^3$ but sends $\xi\mapsto\xi^{64}=\xi^{10}$,
 not the same individually named root, and $U\mapsto U+63N$.
 The triples (closed degree, outer factor return, root return) are
 $(9,2,18)$ over fixed $\mathbb F_4$ and $(3,6,18)$ over fixed

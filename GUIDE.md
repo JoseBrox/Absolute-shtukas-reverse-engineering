@@ -45,16 +45,17 @@ needed to tell them apart.
    agreeing on shared words and lifting within every chart can still
    leave one precise missing parameter. For example, keeping words
    with first bit 1 and keeping words with last bit 1 both keep
-   `1001` and both miss `0110`. The two lifts can require different
-   values for the missing word.
+   `1001` and both miss `0110`. Two neighboring charts can each lift
+   the same patches, yet force different values for the missing word.
 3. **Can we multiply without losing that agreement?** On the
    [named scalar slots](research/intrinsic-comparison/slot-product-and-marked-pasting.md),
-   products of any one fixed degree paste. But allowing sums of
-   different degrees changes the answer: generating the algebra from
+   taking the span of products of a fixed degree commutes with gluing
+   the full marked sections. Mixing degrees changes the answer: generating the algebra from
    already glued readings is more restrictive than generating it in
    each chart and then gluing. A pair with values $(u,-u)$, for example,
    has sum zero but its slotwise square has sum $2u^2$. The mismatch is
-   exact at 2 and 3.
+   first visible at depth two at 2 and 3 without adjoining the unit.
+   Adjoining a unit is a separate test, with a dyadic class already at depth one.
    This tells us what a common multiplication would need to retain;
    it does not identify the slot operation with any external tensor product.
 

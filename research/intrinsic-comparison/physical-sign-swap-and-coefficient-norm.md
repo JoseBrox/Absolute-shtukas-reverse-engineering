@@ -1,6 +1,6 @@
 # The physical sign swap and the exact coefficient-norm boundary
 
-On the original mod-4 signed projective chart, multiplying the actual \(t_X\) coordinate by \(i\) exchanges the two opposition signs. It acts nontrivially on their full common mod-2 algebra, even though its action on the closed residue field is trivial. On the first actual nonsplit cubic orbit, the coefficient norm detects the bare \(t_X\) shift but does not detect all one-sided physical sign mismatches. The exact missing conditions are a constant norm-one ratio and a trace-zero first-jet ratio.
+On the original mod-4 signed projective chart, multiplying the actual \(t_X\) coordinate by \(i\) exchanges the two opposition signs. It acts nontrivially on their full common mod-2 algebra, even though its action on the closed residue field is trivial. On the first actual nonsplit cubic orbit, the coefficient norm detects the bare \(t_X\) shift but does not detect all one-sided physical sign mismatches. The ambiguity left by norm equality is exactly a norm-one constant ratio and a trace-zero first-jet ratio.
 
 ## 1. The physical sign maps on the original reduced support
 

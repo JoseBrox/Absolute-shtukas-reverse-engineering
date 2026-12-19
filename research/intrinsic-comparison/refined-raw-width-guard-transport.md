@@ -105,7 +105,7 @@ vanishing pair while remaining nontrivial.
 
 There is a physical sign control before the relative return.
 On both actual mod-4 signs take the initially linked units
-$1+x_sU-x_s^3U^3/3$ with $x_s=t_s\xi$ on an adjacent cubic.
+$1+x_sU-x_s^3U^3/3$ with $x_s=t_s\xi$ on the order-nine cubic over the original base.
 Their coefficient norms are exactly one, also after
 one-sided physical transport: the three conjugate linear
 coefficients have zero first and second elementary sums and
@@ -114,9 +114,10 @@ Initially the cubic read $h$ is zero on both signs. The
 one-sided sign change has nonzero difference in $A$ on the
 full common ring, $(\bar i-1)t\xi$ up to order of subtraction.
 Here $\bar i$ is reduction in the *nonreduced* common ring:
-its closed reduction is 1. One literal cube exposes the
-difference in $h$, whereas two restore its invisibility in
-that coordinate. This is not the physical relative return
+its closed reduction is 1. The outgoing cube to the order-27
+chart exposes the difference in $h$. Separately, the two-edge
+calculation above shows that the cubic coordinate is restored
+under two successive centered substitutions. Neither comparison is the physical relative return
 $A_4$ or $A_{64}$ and imposes no claim about a full raw
 endomorphism after that return.
 

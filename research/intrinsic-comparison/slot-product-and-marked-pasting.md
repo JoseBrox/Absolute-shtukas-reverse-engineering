@@ -153,7 +153,7 @@ $B_5-2x_5\in I_7+2I_5$. One *global* unit coefficient instead
 requires that long first coordinates agree modulo $I_5$ and
 long totals modulo $J_5$. Their extra difference class is
 $$
- D_u=(I_4\cap (I_7+2I_5:2))/I_5=3(I_4/I_5).
+ D_u=(I_4\cap ((I_7+2I_5):2))/I_5=3(I_4/I_5).
 $$
 Indeed, after subtracting a suitable $y\in I_5$ use
 $x-y=3(x-y)-2(x-y)$ and $2(x-y)\in I_7$; conversely

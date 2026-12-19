@@ -6,8 +6,8 @@ started with rational projective points. Here the same literal
 four-term simplex has genuinely nonrational parameters in $\mathbb Q(i)$.
 On positive-density Gaussian progressions the exact projective
 height, shortest relation and capped finite term can all be computed.
-The two primes above 5 have different marked states, so these points
-are not obtained by base-changing rational witnesses.
+The two primes above 5 have different marked states when $k=1,2$.
+None of the points in this family is obtained by base-changing a rational point.
 
 ## The same prescribed tail and both exact heights
 
@@ -58,7 +58,7 @@ extending the valuations of a rational point.
 Require $D$ squarefree away from $\pi$. At any prime ideal
 $\mathfrak p\nmid w\pi\bar\pi$, there are exactly three excluded
 classes modulo $\mathfrak p^2$ from the three distinct roots of
-the linear factors. In expanding Gaussian boxes, or either
+the linear factors. In expanding homothetic first-quadrant Gaussian boxes, or either
 of their two open triangular halves, the relative density in the
 Gaussian lattice is
 $$
