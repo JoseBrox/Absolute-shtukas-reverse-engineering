@@ -506,3 +506,5 @@ Run `node computations/check_sixteen_letter_complementary_triangles.js` for the 
 Run `node computations/check_sixteen_letter_exterior_atlas.js` for the [balanced exterior model](../research/intrinsic-comparison/sixteen-letter-exterior-balanced-model.md): the six-point labeling, all binary basis forests, exact unit tree determinants, both-spectator completions, and the rational type table for a refined quotient.
 
 Run `node computations/check_sixteen_letter_reversed_quarter.js` for the [reversed quarter obstruction](../research/intrinsic-comparison/sixteen-letter-reversed-quarter-obstruction.md): physical transport, two simultaneous spectators, and the finite noncoordinate intersection witness.
+
+Run `node computations/check_sixteen_letter_directed_signed_retractions.js` for the [simultaneous signed retractions](../research/intrinsic-comparison/sixteen-letter-directed-signed-retractions.md): physical-frame commutation and the unit polynomial restriction.
