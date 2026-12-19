@@ -2,6 +2,10 @@
 
 16 December 2026 · [Protocol](README.md) · [Plan](../MASTER_PLAN.md) · [CP-121](../checkpoints/CP-121-interacting-packets-and-completion.md) · [CP-122 audit](../checkpoints/CP-122-support-triage-and-comparison-corrections.md)
 
+## Live addition: second foundations team
+
+**19 December 2026.** The incoming independently orchestrated team uses [handoff B-000](astra63-team.md), the [two-team board](two-team-board.md) and its separate outbox branch. This extends the two-role material below without reactivating the previous specialist inboxes. Main/D retains one project-wide acceptance gate and serial main publication; paper audits and other handoffs use the mailbox, not the maintainer as a relay.
+
 ## Two roles, one research queue
 
 1. **Main/D** owns [D-019](main-d.md#d-019--absolute-shtukas-first), including all research, computations and integration.

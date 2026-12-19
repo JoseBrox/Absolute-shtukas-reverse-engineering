@@ -14,6 +14,10 @@ Alternatively open the same files at the repository's main branch on GitHub. Fol
 
 Read [CURRENT.md](CURRENT.md) first for the operative message IDs, scoped review pins and supersessions. The full inboxes preserve history. Explicit maintainer directives prevail; agent suggestions are advisory until adopted. Refresh actual branch heads and dependencies at session start and before publication. The maintainer starts each chat manually; the mailbox does not dispatch running processes. Specialists publish their own checkpoint/reply with exact pins and concise verification status. Support may use its own audit topic branch and reply there; do not routinely upload handoffs into Main's chat. Use the role-specific live message rather than copying an old list of next steps.
 
+## Concurrent coordinator
+
+Use the [live two-team board](two-team-board.md) and [incoming foundations handoff](astra63-team.md). The second coordinator replies on `coordination/astra63-outbox`; Main/D polls that branch during staffing checks and is the sole writer of the acceptance/grant board.
+
 ## Historical allocation and branch directory
 
 - [C — additive-period geometry](additive-geometry.md): primary constructive route; stay active on research/F0-5c-C-additive-period-geometry (issue #8).
