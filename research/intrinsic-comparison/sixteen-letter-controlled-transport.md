@@ -50,3 +50,24 @@ $$
 This loses even that original comparable covariance. The parity construction also gives an exact rank difference: at zero its top lies in the sum of the two literal bit tops on every reverse pair. The three-cut sum therefore has rank $3/4$ at every even symmetric grid, with unit Smith factors, not the original CP120-S value $5/6$. Correct pair histograms do not remove this difference. Thus covariance agreement on the crossed row cannot substitute for the original within-description laws. One must change the construction or prove why revised laws recover the intended comparisons. No full mixed rank law, arbitrary relabeling identity, original Gaussian score system or Frobenius realization follows.
 
 The [finite checks](../../computations/check_sixteen_letter_controlled_transport.js) verify the sixteen-word permutations, empirical histograms, and a sample with Smith factors $(1,6)$. The arithmetic, real bound and failed Gaussian law follow from the preceding proofs.
+
+## A quantitative obstruction to repairing only the local split score
+
+Keep independent $b_1,b_2,b_3\sim N(0,h)$, the actual controlled swap, and an edge-local scalar score $P$ depending on $(b_1,b_2)$ and private data. Assume $b_3$ has conditional mean zero given all those data, not merely that it is marginally independent of a private register. Assume the swap preserves the entire thresholded $P$ flag with its threshold labels and its positive anchor region, so that the joint scalar law on this region is carried to the corresponding law with $b_2,b_3$ exchanged. This holds for literal invariant scalar scores and also when a stage comparison preserves all these joint threshold ranks. Fix $\mathbb E P=0$, $\operatorname{Var}P=3h/2$ and $\operatorname{Cov}(P,b_1)=h$.
+
+Then $\mathbb E[P\,b_2\,1_{b_1>0}]=\mathbb E[P\,b_3\,1_{b_1>0}]=0$. Set $D=b_1+b_2$ and $P_* = b_1+1_{b_1<0}b_2$. With $\delta=3h/2-\operatorname{Cov}(P,D)$, the exact identity
+$$
+\mathbb E(P-P_*)^2=2\delta
+$$
+follows by expanding the square: both residuals after subtracting $b_1$ have squared norm $h/2$, and their scalar product is $\operatorname{Cov}(P,b_2)$. In particular the required comparable covariance $\delta=0$ forces $P=P_*$ almost surely. This score gives an actual invariant word-level flag and the exact covariance, but $\Pr(P_*>0)=5/8$, not $1/2$: the additional region $b_1<0,\ b_1+b_2>0$ has probability $1/8$ by angular symmetry.
+
+There is even a positive gap for Gaussian $P$. For $x>0$,
+$$
+\Pr(0<P_*<x)\le \Pr(0<b_1<x)+\Pr(0<b_1+b_2<x)\le x/\sqrt h
+$$
+by the two Gaussian density bounds. A centered Gaussian $P$ has $\Pr(P>0)=1/2$. For the 1-Lipschitz function $f(x)=\min(x_+,t)$ with $t=\sqrt h/8$,
+$$
+\mathbb E f(P_*)-\mathbb E f(P)
+\ge t/8-\frac{t^2}{2\sqrt h}=\sqrt h/128.
+$$
+Cauchy–Schwarz and the identity above give $\delta\ge h/32768$. Thus adjusting a genuinely independent edge-local scalar register cannot approach all of these conditions simultaneously. This is a restriction on the stated scalar realization, not on all noncommuting integral models. For instance, allowing $P$ to depend on the spectator score $b_3$ permits the Gaussian expression $b_1+(b_2+\operatorname{sgn}(b_1)b_3)/2$ with the required comparable covariance and exact controlled invariance. But it is not independent of that spectator, since $\mathbb E[P^2b_3]=h\mathbb E|b_1|>0$, and on the branch-local $U_{13}$ constructed above it restores the incompatible mixed pairing $3s/4$. That does not repair the original product and transport requirements together.
