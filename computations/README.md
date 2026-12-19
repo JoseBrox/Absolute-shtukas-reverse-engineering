@@ -451,3 +451,12 @@ Run `node computations/check_carried_product_phase25.js` from the repository roo
 ## Quotient-distributive repair
 
 Run `node computations/check_packet_distributive_repair.js` from the repository root. It checks 816 literal meet/join comparisons on the [nondistributive stage fixture](../research/intrinsic-comparison/packet-quotient-distributive-strictification.md), distinguishing scalar truncation from the strict repair.
+
+## Unknown reference labels and three complementary marks
+
+Run `node computations/check_carried_unknown_reference_labels.js` for the [phase-25 label counts](../research/intrinsic-comparison/carried-product-unknown-reference-labels.md): it checks all 256 targets and 5,683,056 lower-bound witness pairs. Run `node computations/check_packet_three_complementary_marks.js` for the [three-arm graph correction](../research/intrinsic-comparison/packet-three-complementary-marks.md): it checks literal overlap failure under scalar truncation and its repair in three finite controls.
+
+
+## Euclidean marked-height controls
+
+Run `node computations/check_euclidean_packet_height.js` for the [Euclidean boundary](../research/intrinsic-comparison/euclidean-packet-height-boundary.md). It checks the rational antidiagonal discrepancy and 196 unit minors of finite local shift boxes.

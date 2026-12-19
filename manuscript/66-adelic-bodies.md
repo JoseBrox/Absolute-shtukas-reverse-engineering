@@ -1024,3 +1024,16 @@ The [phase-25 comparison](../research/intrinsic-comparison/carried-product-phase
 ### 18.13. When a distributive quotient can restore the old lattice terms
 
 The [quotient-distributive strictification](../research/intrinsic-comparison/packet-quotient-distributive-strictification.md) starts with fixed raw marks that may fail distributivity at the stages. If their finite generated quotient lattice is distributive, one negligible correction makes the image of every old lattice expression agree with the literal expression of the images, and the final finite-mass ambient is tight. The proof lifts join-irreducibles and removes the negligible discrepancy at each induction step. A three-mark example distinguishes this correction from scalar truncation. An arbitrary nondistributive mesh still need not allow strict pushforward.
+
+### 18.14. What an anchor must remember about undisclosed leads
+
+The [unknown-reference CP408 comparison](../research/intrinsic-comparison/carried-product-unknown-reference-labels.md) distinguishes two actual capped interfaces. If repeated raw disclosures are already known consistent, each nonzero field component of the requested embedded product needs 15 labels and each zero component needs two. If the star must detect raw disagreement itself, a zero component needs 31. The lower bounds are realized by actual converted-left cap-11 disclosures; the saturated block adds a factor of two only when a nonzero drift can be realized from either operand alone.
+
+### 18.15. Three complementary packet marks
+
+The [three-arm repair](../research/intrinsic-comparison/packet-three-complementary-marks.md) uses an exact graph of one isomorphism inside a lower stage frame. Matching the two coordinate corrections makes the ambient tight while preserving every old expression in the three marks. The known four-arm cyclic obstruction needs two incompatible graph identifications and remains outside this result.
+
+
+### 18.16. Why Euclidean covolume is not the native height
+
+[The Euclidean comparison](../research/intrinsic-comparison/euclidean-packet-height-boundary.md) identifies the exact projection slack and proves the finite graph inequality with the raw lattice index. But the generating column rule forces a different value already on a replicated primitive line. On the allowed CP120-S equal-weight shift arrays, elementary half-cut Euclidean covolumes diverge while the entropy allowance stays finite. Thus taking a real covolume does not by itself complete the marked degree.

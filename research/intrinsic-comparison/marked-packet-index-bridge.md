@@ -51,3 +51,5 @@ Finally, the finite index alone does not determine the CP111-D unit-price marked
 The primitive-lattice comparison and its limits were checked independently. The modular replay checks the finite example, not a general height or a Lean certificate.
 
 The [marked-downset refinement](marked-downset-index.md) treats the next non-product case: a downset of two nested native flags. It adds finite charges through the actual primitive quotient cells under rational injectivity, and isolates the correction caused by a graded kernel that does not lift integrally.
+
+The [Euclidean comparison](euclidean-packet-height-boundary.md) tests a concrete real-place candidate. It satisfies the finite-stage projection and graph inequalities, but the native column rule and elementary shift bounds rule it out as the CP111-D height.

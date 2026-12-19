@@ -965,3 +965,10 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 
 
 **Strictification of distributive quotient marks.** [The finite bounded quotient-distributive case](../research/intrinsic-comparison/packet-quotient-distributive-strictification.md) is proved even if the raw stage marks fail distributivity. One negligible correction preserves all old lattice-term images. Independently checked; not arbitrary marked diagram lifting.
+
+**CP408 undisclosed references.** [The optimal marker alphabet](../research/intrinsic-comparison/carried-product-unknown-reference-labels.md) is proved for actual cap-11 disclosures in the signed phase-25 subclass. The exact counts distinguish prechecked raw consistency from detecting inconsistent leaves; the saturated block has a separate two-axis condition. Independently checked, no extension to general higher observations.
+
+**Three complementary rank-zero marks.** [Strict tight repair](../research/intrinsic-comparison/packet-three-complementary-marks.md) is proved for a three-arm complement diamond with an arbitrary negligible seed, including all old lattice-term images. Independently checked. The known four-arm obstruction and limitations for larger arbitrary diagrams remain.
+
+
+**Euclidean height boundary.** [Exact finite Euclidean projection and graph laws](../research/intrinsic-comparison/euclidean-packet-height-boundary.md) hold with raw stage indices. The native column rule rules out this metric already on replicated lines, and the entropy bound fails on actual admissible equal-weight CP120-S half cuts. Independently reviewed; neither a claim about all harmonic arrays nor a new marked-height construction.
