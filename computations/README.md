@@ -460,3 +460,7 @@ Run `node computations/check_carried_unknown_reference_labels.js` for the [phase
 ## Euclidean marked-height controls
 
 Run `node computations/check_euclidean_packet_height.js` for the [Euclidean boundary](../research/intrinsic-comparison/euclidean-packet-height-boundary.md). It checks the rational antidiagonal discrepancy and 196 unit minors of finite local shift boxes.
+
+## Finite box and graph-orbit controls
+
+Run `node computations/check_box_packet_height.js` for the [linear versus quadratic box budget](../research/intrinsic-comparison/box-packet-height-boundary.md), and `node computations/check_packet_graph_orbit_repair.js` for 90,400 [split correction tests](../research/intrinsic-comparison/packet-graph-orbit-repair.md) and a graph–graph overlap failure.

@@ -972,3 +972,7 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 
 
 **Euclidean height boundary.** [Exact finite Euclidean projection and graph laws](../research/intrinsic-comparison/euclidean-packet-height-boundary.md) hold with raw stage indices. The native column rule rules out this metric already on replicated lines, and the entropy bound fails on actual admissible equal-weight CP120-S half cuts. Independently reviewed; neither a claim about all harmonic arrays nor a new marked-height construction.
+
+**Finite linear box height.** The [weighted primitive annihilator norm](../research/intrinsic-comparison/box-packet-height-boundary.md) satisfies CP111-D's finite $\gamma=1$ projection, graph and column laws with raw indices. Quadratic budgets and actual shift entropy bounds fail. Independently checked; no native limiting height or Lean claim.
+
+**Literal graph orbit repair.** [The least split orbit correction](../research/intrinsic-comparison/packet-graph-orbit-repair.md) is proved for the named axis and graph–axis meets, with an exact negligible-size criterion and separate graph–graph obstruction. Independently checked on literal stage graphs, not arbitrary quotient-only marks.
