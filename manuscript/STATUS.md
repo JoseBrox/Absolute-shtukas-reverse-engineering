@@ -929,3 +929,5 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 **CP-409.** Proved on the actual positive cubic fibre: a [certified finite selector](../research/intrinsic-comparison/marked-cubic-selected-255.md) preserves compatible finite marks and two specified short real intervals while passing the selected condition-255 height and clipped-radical tests. Includes shrinking-width endpoint, not a proof of the general source condition or condition 260.
 
 **External source audit.** [Saha's adelic-height reading note](../research/intrinsic-comparison/saha-adelic-height-note-audit.md) is a useful exposition of the pinned Sernau rewrite. The classical calculations agree with existing finite checks; exact comparison with the abstract cone and preservation of our marked integral carriers remain open.
+
+**CP-410.** Proved on ordinary labelled lattices and the actual CP403 marked square: the [graph/Rees finite comparison](../research/intrinsic-comparison/saha-marked-rees-graph.md) with unequal depths, saturated target subtraction and residue lift controls. It is not a same-object identification with the abstract adelic model.

@@ -954,3 +954,7 @@ The [marked cubic selector](../research/intrinsic-comparison/marked-cubic-select
 ### Source comparison: Saha's adelic-height reading note
 
 The [Reading Note 04 v3 audit](../research/intrinsic-comparison/saha-adelic-height-note-audit.md) checks the source definitions, ordinary determinant and Smith calibrations, and the limitations of the abstract Gaussian and cone constructions. It does not import an existence theorem onto the native marked atlas.
+
+### CP-410. Finite Rees comparisons with named input and output depths
+
+The [ordinary marked graph comparison](../research/intrinsic-comparison/saha-marked-rees-graph.md), prompted by Saha's reading note, recovers the finite degree change under moving diagonal lattices. It identifies exactly what a family of weighted indices can recover and what it cannot. On the actual CP403 word matrix, coefficient depths activate different local digits, and equal scalar output profiles still do not identify the marked lifts. A direct decoder on the odd-prime square keeps the separate source readings. No equivalence to the abstract source cone or resolution of the three-frame problem is claimed.

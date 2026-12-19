@@ -386,3 +386,5 @@ For CP-407, run `check_equivariant_middle_free_record.py`, `check_common_quadrat
 For CP-408, run `check_middle_free_record_symmetry_subgroups.py`, `check_carried_matched_product_receiver.py`, `check_carried_complementary_quarter.py`, and `check_beal_measured_c_order_four.py`. These check the complete physical subgroup catalogue, the exact dyadic mask gluing and quarter tests, and the selected order-four local source coefficient fixtures.
 
 For CP-409, run `check_marked_cubic_selected_255.py` for exact small cubic CRT, real interval, clipped product and constant controls. It does not evaluate the proof-selected cutoff.
+
+For CP-410, run `check_saha_marked_rees_graph.py` for direct finite graph counts, labelled minor selection, real CP403 cap tests, and an independent path-decoder comparison. It does not evaluate the abstract source ultralimit.
