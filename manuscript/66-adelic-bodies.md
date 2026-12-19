@@ -802,3 +802,11 @@ The [four-star incidence comparison](../research/intrinsic-comparison/four-star-
 The [generated five-word comparison](../research/intrinsic-comparison/generated-retiming-master.md) has a different master-lift criterion from the old two-equation graph. Raw generated reads glue when their coarse overlap agrees; independently retained short reference tags can see a stricter difference. Transporting the tag with the long reference and rescaling it with the short read are distinct operations.
 
 The [real quadratic joint-overflow family](../research/intrinsic-comparison/real-quadratic-joint-overflow.md) admits moving cylinders with non-squarefree marked powers growing on all three factors. A uniform sieve on the actual two-place strip proves a restricted optimized height inequality without assuming the general source theorem. The measured-tail threshold is checked separately.
+
+### CP-389. Carried spectator cuts, product clocks, and an actual tripod
+
+The [carried spectator cover](../research/intrinsic-comparison/carried-star-spectator-descent.md) uses actual grade cuts on synchronized old registers. Two individually exact cuts leave a shared-word obstruction before their union is computed. Two named cross overlaps account exactly for the difference between the sum of those cut complexes and the literal union complex.
+
+The [retimed product comparison](../research/intrinsic-comparison/retimed-generated-operation.md) keeps the native nonunital product. The retiming powers add when multiplying; reusing the input powers for the output changes its physical and tagged value. The span of genuine products is distinct from the outputs of a single product, and some relative tags can be read one precision at which the whole product is not yet available.
+
+The [three-site Gauss comparison](../research/intrinsic-comparison/gauss-marginal-tripod.md) uses actual integral site maps and declared primitive pair contractions. Identical marked pair tensors can keep the same geometric value while losing different arithmetic prices. Complete collapsed cut data and literal contractions are separate tests; neither is an arbitrary reconstruction from all contractions.

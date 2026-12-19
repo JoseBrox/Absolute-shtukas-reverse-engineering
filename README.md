@@ -17,7 +17,7 @@ global results.
 
 ## Current foundations at a glance
 
-**Through CP-388.** Picture four bits arranged in two pairs. The
+**Through CP-389.** Picture four bits arranged in two pairs. The
 sixteen resulting words have three different pairings, hence three
 different tensor frames. We want them to share their arithmetic
 without forgetting which word, projection or evaluation we used.
@@ -26,7 +26,7 @@ without forgetting which word, projection or evaluation we used.
 - **Agreement on overlaps.** On [24 marked states](research/intrinsic-comparison/all-pointwise-marked-compression.md), checking every small square can still miss a global mismatch. The [literal bit-cut test](research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md) shows exactly when locally liftable patches fail to glue on the setwise extension of those states.
 - **Agreement on operations.** For the [declared slotwise product](research/intrinsic-comparison/slot-product-and-marked-pasting.md), generating an algebra from sums and products in each chart before gluing can give more than generating it from already glued readings. The exact gap appears at 2 and 3. This is not a reconstruction of weighted tensor multiplication.
 
-For the [pure pair interactions](research/intrinsic-comparison/four-site-parity-graph-receiver.md), a common integral basis exists when the pair graph has no cycles. Keeping the original joint grades is stricter: the components must be stars. Even on a star, summing and imposing a literal support cut can give different answers. The [four-star gluing test](research/intrinsic-comparison/four-star-incidence-descent.md) shows why shared pair rules alone can miss relations among full charts. These tests do not include the full mixed arithmetic.
+For the [pure pair interactions](research/intrinsic-comparison/four-site-parity-graph-receiver.md), a common integral basis exists when the pair graph has no cycles. Keeping the original joint grades is stricter: the components must be stars. Even on a star, summing and imposing a literal support cut can give different answers. The [four-star gluing test](research/intrinsic-comparison/four-star-incidence-descent.md) shows why shared pair rules alone can miss relations among full charts. The [carried spectator test](research/intrinsic-comparison/carried-star-spectator-descent.md) finds this phenomenon on two actual graded cuts, where a missing shared overlap can be restored. These tests do not include the full mixed arithmetic.
 
 A [real best fit on a literal bit cut](research/intrinsic-comparison/real-quotients-on-literal-cuts.md) can ask for values that the integral model cannot supply, even at a prime where the old overlap tests passed. This uses one explicitly chosen real metric, not a universal metric.
 
