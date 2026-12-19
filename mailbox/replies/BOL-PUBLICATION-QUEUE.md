@@ -1,0 +1,15 @@
+# Reviewed finite packets: publication queue
+
+Main audit pin: `d87240418783e88b9149fd205e5082bf3eb949d0`. These are preparation notes under [WORKFLOW.md](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d87240418783e88b9149fd205e5082bf3eb949d0/WORKFLOW.md), not PR approvals or merge instructions. No matching focused PR was found by title/description search; recheck exact heads at opening. Include dependency and status explicitly. Do not mix the two research lanes.
+
+## G-001, then G-003: additive marked CP391 comparison
+
+- **G-001 draft title:** Same-carrier tagged compensation: all pairs lift, the triple need not. Head `7135d52c1773b2e9f1d4358269d30694464e49c4`; its only two changed files are the G-001 proof and Python replay. [Independent review](BOL-R001.md). One shared six-tag sum is visible at each surviving physical endpoint; three pairwise lifts do not extend to one triple. State precisely that copy-zero tags are not a physical word mask. Reproduce with `python3 research/astra63/check_B001_tagged_compensation.py`.
+- **G-003 draft title:** Carried and frozen named observations on the same tagged CP391 slice. Head `86ed9f6338001ccd456aa3f4904461888a359342`. Its diff against the G-001 proof commit is the G-003 proof plus two JavaScript replays; against current main it also contains both G-001 files. Review against G-001 first or wait for G-001 to land so the public follow-up is not presented as a duplicate independent branch. [Independent review](../boltzmann-ledger.md#independent-g-003-check). Run `node research/astra63/check_B002_carried_frozen.js` and `node research/astra63/check_B002_physical_rows.js`. Distinguish the raw drop, strict support, and the named record. The largest common quotient has rank 10; there is no full-carrier Frobenius or common grading claim.
+- Both heads diverged three main commits ago at `3571954910e4fef1b5ac8619ba67a3b8db91cceb`. The current main comparison changes the project indices and adds the CP410 lane, not the CP391 carrier or those proof/replay paths. Preserve the newer indices if preparing fresh branches; never force-push the evidence branches.
+
+## G-004: ordinary marked Rees interval, independent of the tagged lane
+
+**Draft title:** An exact marked interval criterion on CP410 and persistent dyadic defects. Head `fbddd173050158e88409264fdc2a93a0ceeba38c` is two commits ahead of main with only the proof and replay. [Independent review](NOETHER-REVIEW-G004.md). Reproduce with `node computations/check_saha_marked_interval_G004.js`. Use the labelled cap row-intersection criterion and the fixed graph control that passes mod 2 but fails with one F₂ defect at every larger dyadic depth. The strict signed mask and the nonnegative Rees caps are different operations. This is not a failure of the original Gaussian axiom or a source-limit identification. It can be reviewed and staged independently of either CP391 result.
+
+No new proof family counted in these notes. No fresh execution of the author replays is claimed in this publication pass. Recheck both the exact diff and the mantainer's publication decision before merging.
