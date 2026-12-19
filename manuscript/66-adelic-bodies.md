@@ -1036,13 +1036,13 @@ The [three-arm repair](../research/intrinsic-comparison/packet-three-complementa
 
 ### 18.16. Why Euclidean covolume is not the native height
 
-[The Euclidean comparison](../research/intrinsic-comparison/euclidean-packet-height-boundary.md) identifies the exact projection slack and proves the finite graph inequality with the raw lattice index. But the generating column rule forces a different value already on a replicated primitive line. On the allowed CP120-S equal-weight shift arrays, elementary half-cut Euclidean covolumes diverge while the entropy allowance stays finite. Thus taking a real covolume does not by itself complete the marked degree.
+[The Euclidean comparison](../research/intrinsic-comparison/euclidean-packet-height-boundary.md) identifies the exact projection slack and proves the finite graph inequality with the raw lattice index. But the generating column rule forces a different value already on a replicated primitive line. On allowed CP120-S shift arrays, elementary half-cut Euclidean covolumes diverge while the entropy allowance stays finite, both for equal weights and for the prescribed harmonic weights on a specified common grid. Thus taking a real covolume does not by itself complete the marked degree.
 
 ### 18.17. A finite box model and an orbit criterion
 
 The [weighted exterior box norm](../research/intrinsic-comparison/box-packet-height-boundary.md) gives the finite projection, graph and column inequalities for the linear price budget. It is not the CP111-D limiting height: the quadratic budget fails and the elementary shift divergence persists. This separates a valid real-place stage comparison from the missing native degree.
 
-For [literal graph marks on two axes](../research/intrinsic-comparison/packet-graph-orbit-repair.md), the least strict correction is the orbit span of the two projections of the seed, transported across the axes. This gives an exact negligible-size criterion for the axis/graph overlaps and controlled positive cases beyond one graph. The additional graph–graph intersections can still fail, even when the axis/graph orbit is small.
+For [literal graph marks on two axes](../research/intrinsic-comparison/packet-graph-orbit-repair.md), the least strict correction is the orbit span of the two projections of the seed, transported across the axes. This gives an exact negligible-size criterion for the axis/graph overlaps and controlled positive cases beyond one graph. For selected graph pairs required to be actual complements, the stable kernels of their differences must also enter the orbit. These can be large even when the original axis/graph correction is small.
 
 ### 18.18. The mixed-depth seam on the marked CP391 carrier
 
