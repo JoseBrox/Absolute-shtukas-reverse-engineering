@@ -31,3 +31,7 @@ Each required partner restriction decomposes into single geometries and disjoint
 Thus V1B1 and V′1B′1 are invertible, forcing U1 and U′1 invertible. The first square forces A1=−A2 and the second A1=A2, so 2A1=0 over Q, contrary to its required invertibility. The signs belong to actual primitive comb marks. The argument does not assert either an obstruction in characteristic two or an obstruction to incorporating other original calibrated templates.
 
 Run the adjacent Python file; it requires only the standard library and reconstructs the linear marked equations, the two ordered commutators and the deficiency ranks.
+
+## Odd-characteristic fields
+
+The obstruction also holds over every odd-characteristic field. In the [independently assembled replay](sixteen-letter-shared-head-comb-odd-field.js), all 1,350 actual carried linear systems and the eight guarded systems have integer elimination using only unit pivots \(1,-1\). There is no division by a row content. The displayed kernel basis matrices also have a full-rank unit-pivot certificate. Thus the same allowed supports and guarded kernels hold after reduction, including at the small odd primes. The physical deficiency blocks have the same direct splittings because their identifying matrices are unimodular. The ordered products in the two squares therefore remain exactly as displayed; the sole characteristic restriction is the contradiction between the invertibility of \(A_1\) and \(2A_1=0\). No conclusion in characteristic two follows from this argument.
