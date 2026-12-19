@@ -718,3 +718,11 @@ The [stationary slot algebra](../research/intrinsic-comparison/stationary-slot-o
 For [chosen raw lifts](../research/intrinsic-comparison/chosen-raw-lift-descent.md), descent of the repaired value only guarantees that good lifts exist. The exact raw obstruction remembers horizontal comparisons and an anchor sign comparison. A canonical affine mean fixes the horizontal comparisons, while the actual sign swap rules out an equivariant choice of vertical correction.
 
 On [one supplied Gaussian graph](../research/intrinsic-comparison/gaussian-graph-relation-fibres.md), exact relation fibres give one coefficient model at all primes if the frequency labels are retained. Cutting the supports can break gluing already at the first three-point fibre. Actual exponential equality and equality of the finite Taylor surrogate are distinct even on this circuit.
+
+### CP-377. Nonlinear slot operations, the coefficient lift gate, and an exact third pivot
+
+On the [placed atlas with literal cuts](../research/intrinsic-comparison/cut-natural-slot-polynomials.md), stationarity and cut descent together force a single wordwise function at each weight. In the integral polynomial case the original equalizer allows only common affine operations, while the generated algebra allows higher slotwise powers with controlled pair totals. Finite stages permit new actions that do not lift integrally.
+
+For the [actual monic coefficient order](../research/intrinsic-comparison/monic-coefficient-frobenius-gate.md), ordinary Frobenius lifts at the unramified primes. At the bad primes the obstruction already appears at the first mixed-characteristic depth, and a residue-compatible action preserving marked arithmetic is not the same test as an absolute lift.
+
+On a [genuine good-prime X flag of OpenAI's Beal source](../research/intrinsic-comparison/beal-x-third-pivot.md), extending the same slot by one power of the Fontaine parameter gives a third pivot. Two named choices of the weight have identical first two pivot outputs and different third ones. This is a declared local width extension, not a third-layer gain in the source.

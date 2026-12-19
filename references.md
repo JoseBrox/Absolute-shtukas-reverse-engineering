@@ -753,3 +753,7 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 ## CP-376 · Prescribed graph circuit and Taylor surrogate
 
 - [Pinned Peano (ISigma_1) Schanuel numerical source](https://github.com/elliotglazer/peano-proofs/blob/4aa5f754bbace47d3ea7793a054ec2d2ddf68df7/releases/v1.28.0/schanuel-isigma1.tex), numerical sentence defining (E_B). The [fixed graph relation note](research/intrinsic-comparison/gaussian-graph-relation-fibres.md) uses the source's exact Taylor definition and distinguishes its approximate inequalities from equality of actual exponential graph values.
+
+## CP-377 · Third pivot on a Beal X flag
+
+- OpenAI, [*Beal's conjecture and primes of order three*, pinned manuscript](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex). [The third-pivot comparison](research/intrinsic-comparison/beal-x-third-pivot.md) specifies the actual X input, the width-two source observation, and the separately declared local width-three extension.
