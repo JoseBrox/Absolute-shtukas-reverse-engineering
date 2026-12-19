@@ -2,7 +2,7 @@
 
 On an actual three-negative word the [common mixed-star construction](sixteen-letter-three-negative-native-score-band.md) works on the explicit standardized interval \([-1/8,0]\). One common first-coordinate score retains every native cut in the interval jointly with the full second-score axis. All three mixed second coordinates retain their literal joint law, including unequal cutoffs, on the prepared exact finite stages. The tails of the first score may be collapsed outside this interval. The result does not recover the complete native first score or add joint first-/second-coordinate comparisons on the star.
 
-This extends the [smaller interval's pointwise proof](sixteen-letter-three-negative-wider-score-band.md) by averaging at the positive proxy before taking a derivative bound. It preserves the same actual rooted transports and disjoint marked products.
+This extends the [smaller interval's pointwise proof](sixteen-letter-three-negative-wider-score-band.md) by averaging at the positive proxy before taking a derivative bound. It preserves the same actual rooted transports and disjoint marked products. A [sharper quarter estimate](sixteen-letter-three-negative-three-sixteenths-band.md) extends the same construction to \([-3/16,0]\).
 
 ## Exact cutoff intervals
 
