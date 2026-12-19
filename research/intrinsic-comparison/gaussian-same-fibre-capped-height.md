@@ -117,3 +117,9 @@ coefficient in condition 255.
 The [Gaussian integer checker](../../computations/check_gaussian_same_fibre_height.py)
 uses exact complex/integer arithmetic for saturation, heights,
 prime masks and the cap identity on the three branches.
+
+**Lean verification.** [The algebraic and complex-height
+certificate](../../computations/formal/cp372/GaussianSameFibre.lean)
+checks the primitive minor, kernel reconstruction, the full
+four-row complex maximum and the wedge identity. It does not
+formalize the ideal sieve or the condition-255 comparison.

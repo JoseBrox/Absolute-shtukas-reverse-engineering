@@ -112,7 +112,7 @@ for $c_0=1,2$ and zero otherwise.
 The obstruction to matching $F_R$ instead is:
 $$
 \begin{array}{c|c}
- c_0 & \text{exact module of missing conditions}\
+ c_0 & \text{exact module of missing conditions}\\
  \hline
  0&0\\
  1&I_7/J_4\\
@@ -186,3 +186,11 @@ tests the product generators, finite masks, and named marked
 witnesses. The result is a scoped operation-and-pasting test
 on the named arithmetic atlas, not a reconstruction of an
 external tensor multiplication law.
+
+**Lean verification.** The [companion files](../../computations/formal/cp373)
+check the local product-ideal identity and fixed-factor realization,
+the additive long-total quotient, the unital colon and two-bit
+congruence, and the first finite mask profiles. See the [replay
+instructions](../../computations/formal/README.md) for precise
+scope. The identification with the physical chart and the rest of
+the finite controls retain the written proof and exact checker above.
