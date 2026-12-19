@@ -25,15 +25,26 @@ python3 computations/check_four_site_parity_graph_receiver.py
 python3 computations/check_four_star_incidence_descent.py
 python3 computations/check_carried_star_spectator_descent.py
 python3 computations/check_common_active_filtered_comparison.py
+python3 computations/check_multiphase_active_atlas.py
 ~~~
 
-The last command also runs the CP-390 descriptor checker and the CP-283
-mirrored-ledger replay. The neutral spectator cuts have their own replay
+The CP-391 command also runs the CP-390 descriptor checker and the CP-283
+mirrored-ledger replay. The CP-393 command checks 2,796 chart-stage
+source-copy lifts against the old marks and the certified score intervals. The neutral spectator cuts have their own replay
 because they and the active shared-source comparison use different
 physical placements. These are exact checks of named matrices, cut
 shapes, selected finite receivers and grade ordering, not a simultaneous
 calibration of all old mixed flags. See the [Lean certificate index](formal/README.md)
 for independent formal checks of selected identities.
+
+## Third-digit and cubic arithmetic checks
+
+Run `python3 computations/check_third_digit_graded_receiver.py` (SymPy)
+for integer ghost identities, exact finite monic clocks and the two
+triadic residue lanes. Run `python3 computations/check_real_cubic_two_deletion_places.py`
+(standard library) for the real cubic fixture, its exact local orders,
+its rational frame bounds and the supplied-integer height gate. The
+uniform cubic count is proved in the research note, not by the replay.
 
 ## Arithmetic differential checks
 

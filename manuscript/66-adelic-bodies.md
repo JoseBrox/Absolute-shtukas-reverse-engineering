@@ -828,3 +828,11 @@ The [shared-source four-grade atlas](../research/intrinsic-comparison/common-act
 The [fixed physical quarter comparison](../research/intrinsic-comparison/fixed-quarter-mark-three-matching.md) uses the original singleton and carried bit on the shared active rows. The flags can have equal ranks and identical separately projected supports while the true mixed intersection loses a primitive direction. Its genuine source shear changes target with the incidence sign. This is not a relabelling of the previous common product's grade.
 
 The [finite window sensor](../research/intrinsic-comparison/window-sensor-joint-mark-fixture.md) applies the actual labelled seed presentation to the three dependent marks of one native descriptor. Shallow linear and quadratic data hide the joint carry; the labelled seed-bearing quadratic coefficient recovers it at the exact deeper cutoff. The traced and deduplicated sensors differ, and the finite construction makes no assertion about the source's limiting window price.
+
+### CP-393. A supported chart repair and two precision tests
+
+The [multiphase atlas](../research/intrinsic-comparison/multiphase-active-atlas.md) recovers the individual actual grade cuts on a word-labelled presentation of each shared-source packet. Additional copies of the source keep the maps to each chart faithful on its own support. This is different from finding a single basis of the original flags or preserving their mixed intersections.
+
+The [third-digit receiver](../research/intrinsic-comparison/third-digit-graded-receiver.md) gives exact finite observations on the monic retimed source. Keeping the embedded relative mark retains a triadic product contribution that the saturated receiver cannot see. This does not produce a same-ring Frobenius.
+
+The [real cubic comparison](../research/intrinsic-comparison/real-cubic-two-deletion-places.md) derives the optimized height inequality on a restricted family in the real cubic subfield of the seventh cyclotomic field. Two independently placed real coordinates can contribute to the loss from deleting a term, with a matching sharp supremum. The exact sieve and the source height gate are separate from the finite fixture.
