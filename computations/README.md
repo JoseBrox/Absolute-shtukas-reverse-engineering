@@ -491,6 +491,8 @@ Run `node computations/check_sixteen_letter_symmetric_refill.js` for the [symmet
 
 Run `node research/astra63/check_B007_G009_spectator_restriction.js` for the [balanced integral comparison](../research/astra63/B-007-G-009-balanced-spectator-restriction.md): the eight parity triples, the refined discrete levels, and the rank difference under restriction to both spectator cuts.
 
+Run `node computations/check_sixteen_letter_graded_exterior.js` for the triangle-subset inequality that extends the complementary-triangle obstruction to individual exterior degrees.
+
 Run `node computations/check_sixteen_letter_complementary_triangles.js` for the [complementary-triangle obstruction](../research/intrinsic-comparison/sixteen-letter-complementary-triangle-obstruction.md): exact enumeration of graph edge sets and triangle relation spans avoiding a Hamiltonian cycle.
 
 Run `node computations/check_sixteen_letter_exterior_atlas.js` for the [balanced exterior model](../research/intrinsic-comparison/sixteen-letter-exterior-balanced-model.md): the six-point labeling, all binary basis forests, exact unit tree determinants, both-spectator completions, and the rational type table for a refined quotient.
