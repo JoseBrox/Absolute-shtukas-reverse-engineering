@@ -514,6 +514,8 @@ Choose a bounded task in the [master plan](MASTER_PLAN.md) and follow the [agent
 
 ## Technical reading paths for the four-site atlas
 
+For the sixteen-letter signed restriction, start with the [complete fixed reciprocal comparison](research/intrinsic-comparison/sixteen-letter-fixed-reciprocal-comparison.md). Its statement distinguishes the original calibrated lattice, the two selected retractions, and the simultaneous signed and unbalanced comparison that remains open.
+
 The [short guide](GUIDE.md) gives the first example. These paths preserve the detailed comparisons without making them required reading.
 
 ### Pair rules and shared bases
