@@ -31,3 +31,15 @@ At label \(5\) both the source and target of the axis-2 comparison still have ra
 For the reused component, the normalized column is the sum of the pure comb, equal-frame tensor, distinct-frame tensor and single-modified-cut columns with coefficients \(7,56,240,96\), divided by \(399\). Checking the same forty uncompressed product equations gives a strictly positive inclusion at weight \(1/40\); the sharp maximum in the eight-template menu is \(11288375/430151916\), again with only the last scalar weight zero at the endpoint. This is a fixed-rank improvement after changing the two specified cuts and recalibrating, not an isomorphism on the unchanged original marked lattice or closure of the signed atlas.
 
 The [exact replay](sixteen-letter-calibrated-third-axis-comparison.js) checks the labeled decompositions and calibration with integer and rational arithmetic. Use `--reuse` for the fixed-rank substitution. The [original marked correction](sixteen-letter-third-axis-auxiliary-audit.js) supplies the direct integral witness used here.
+
+## Two primitive directions simultaneously on all six comparisons
+
+A second sparse choice of the same integral \(G\) gives two independent primitive residues on **each** of the six comparisons at indices \(5,6,7,13,14,15\). The choice is fixed before the partner index is chosen. Every term still lands in the positive fourth eigenspace and the same carried target marks, so using the very same \(G\) on both incoming legs preserves the marked commuting square and all positive calibration weights. The [optimized exact replay](sixteen-letter-calibrated-third-axis-optimized.js) rebuilds the native signed tensor bases, checks the original carried equations, and evaluates the map on each actual physical partner kernel. After quotienting by the old rank-six lower output, it finds these integral minors of order two:
+
+| Partner indices | Minor | Determinant |
+|---|---|---:|
+| \(5,13\) | \(\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}\) | −1 |
+| \(6,14\) | \(\begin{psmallmatrix}0&-1\\1&-1\end{psmallmatrix}\) | 1 |
+| \(7,15\) | \(\begin{psmallmatrix}-2&1\\-1&0\end{psmallmatrix}\) | 1 |
+
+The full quotient image on the lower target has rank two on each partner, not just rank two after reduction at selected primes. The actual annihilator dual supplies the same two primitive increments on its disjoint copy: for an old primal kernel vector \(k\) and a functional \(\lambda\) annihilating the old target image, pull \(\lambda\) back by \(p_2^T\) into the old dual partner kernel, then evaluate the new dual map at \(k\). The pairing matrix is the negative transpose of the displayed one. Consequently the paired comparisons have rank \(2{,}296\), increased from \(2{,}292\), with corank \(896\) on the same rank-\(3{,}192\) target. The integral isomorphism at \(12\) is unaffected, and there are still only fifteen full partner isomorphisms out of twenty-eight.
