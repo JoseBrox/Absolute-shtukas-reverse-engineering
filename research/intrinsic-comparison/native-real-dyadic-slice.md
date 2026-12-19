@@ -44,3 +44,5 @@ for $\tau\ne0$, using the linked Hermite bound $\lambda$ for an integer polynomi
 Nonvanishing of the test on the slice is not the connected-sign test. In the $r=2$ example, $F=(5w-7)(20w-29)$ is positive at all three supplied rational points. But the left cut $1/64$ has $71/50<w_\tau<36/25$ by the rational logarithm bounds above, so $F(w_\tau)<0$ and $|F(w_\tau)|>1/50$. On the right cut $1/32$, $5/3<w_\tau<7/4$ and $F(w_\tau)>52/9$. Exact univariate root isolation on the supplied rational bracket can certify a genuinely connected strict-sign guard, as it does immediately for $F=w-1$ on $[4/3,2]$; the reciprocal branch then has the opposite sign. These opposite outcomes show why the branch label and the connected sign condition are part of the transfer.
 
 [Exact controls](../../computations/check_native_real_dyadic_slice.py).
+
+[Lean arithmetic check](../../computations/formal/cp400/DyadicSliceBounds.lean) proves the minimum dyadic depth from strict bounds and the rational inequalities. It does not formalize the logarithm estimates or the source induction.

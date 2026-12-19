@@ -81,6 +81,10 @@ For CP-402, run the three-word upper charge, typed three-way return, normalized 
 
 For CP-403, `check_upper_four_word_cycle_prime.py` compares the actual upper and pre-anchor profiles, exact Smith forms, modular image witnesses and the carried/frozen cut.
 
+### Formal supplements for CP-400–403
+
+The [dyadic bounds](formal/cp400/DyadicSliceBounds.lean), [three-way comparison](formal/cp401/ComparisonTriangle.lean), [highest coefficient chain](formal/cp401/HighestChain.lean), [frozen and retimed receivers](formal/cp402/NormalizedRetime.lean), [cutoff arithmetic](formal/cp402/ProofCutoffArithmetic.lean), and [four-cycle Smith check](formal/cp403/CycleSmith.lean) are self-contained algebraic or arithmetic certificates for stated parts of the written proofs. Run `lake env lean <file>` in an environment using Lean `v4.34.0-rc2` and Mathlib commit `85e3a25e006c35636f0e53b0e9296caca2685bc0`. These checks do not replace the physical placement and source-comparison arguments.
+
 ## Arithmetic differential checks
 
 Run `python3 computations/check_arithmetic_differentials.py`. An equivalent local Python calculation was executed on the full specified range: 6,856 ordered primitive triples with $3\le c\le150$, including 6,792 explicit two-coordinate congruence-kernel enumerations for modulus at most 32. The saturation factor was at most 7 in that range (attained at $(1,127,128)$). This is finite evidence for the elementary identities, not evidence that the desired asymptotic slope bound holds. Exact rational arithmetic also checked the two numerical Laurent-series bounds in ELL1, $99/3136$ and $1521/43904$, against $1/16$.

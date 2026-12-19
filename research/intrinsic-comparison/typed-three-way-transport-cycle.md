@@ -354,3 +354,5 @@ totals zero; these do not arise from an embedded \(wK\) class.
 Untyped equality of dimensions cannot identify either receiver.
 
 [Normalized fixed-word controls](../../computations/check_normalized_fixed_word_swap.py).
+
+[Lean frozen-receiver algebra](../../computations/formal/cp402/FrozenReceiver.lean) and [normalized-retiming algebra](../../computations/formal/cp402/NormalizedRetime.lean) check the corresponding quotient and kernel identities under their declared hypotheses, not the chart or cap realization.

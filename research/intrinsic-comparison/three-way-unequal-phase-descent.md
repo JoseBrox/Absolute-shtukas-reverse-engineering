@@ -309,3 +309,5 @@ phases, where coefficient columns are independent as
 extensions into independent additive columns.
 
 [Graphic phase controls](../../computations/check_three_way_graphic_descent.py).
+
+[Lean signed-triple check](../../computations/formal/cp401/ComparisonTriangle.lean) and [two-lane check](../../computations/formal/cp401/HighestChain.lean) certify abstract additive caps and the shift-compatible nilpotent model. They do not formalize the physical placement of the coefficient lanes.
