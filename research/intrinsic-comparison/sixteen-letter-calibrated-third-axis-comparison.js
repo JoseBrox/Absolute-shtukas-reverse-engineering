@@ -279,7 +279,9 @@ function solve(col){
  return R.slice(0,8).map(r=>r[8]);
 }
 const coH=solve(h.aux),coCross=solve(h.old);
-const comb=coH.map((q,i)=>add(F(i===0?7n:i===4?56n:0n,495n),add(mul(F(336n,495n),coCross[i]),mul(F(96n,495n),q))));
+const reuse=typeof process!=="undefined"&&process.argv.includes("--reuse");
+const den=reuse?399n:495n, distinct=reuse?240n:336n;
+const comb=coH.map((q,i)=>add(F(i===0?7n:i===4?56n:0n,den),add(mul(F(distinct,den),coCross[i]),mul(F(96n,den),q))));
 const ratios=comb.map((q,i)=>q[0]>0n?div(parse(oldW[i]),q):null);
 const min=ratios.filter(Boolean).reduce((a,b)=>a[0]*b[1]<=b[0]*a[1]?a:b);
 const eps=F(1n,40n);
@@ -300,7 +302,7 @@ let rows=0;
 for(let j=0;j<40;j++){
  if(!eq(coH.reduce((z,x,i)=>add(z,mul(x,O[i][j])),F(0n)),H[j]))throw "aux span failure";
  if(!eq(coCross.reduce((z,x,i)=>add(z,mul(x,O[i][j])),F(0n)),X[j]))throw "cross span failure";
- const column=mul(F(1n,495n),[mul(F(7n),O[0][j]),mul(F(56n),O[4][j]),mul(F(336n),X[j]),mul(F(96n),H[j])].reduce(add,F(0n)));
+ const column=mul(F(1n,den),[mul(F(7n),O[0][j]),mul(F(56n),O[4][j]),mul(F(distinct),X[j]),mul(F(96n),H[j])].reduce(add,F(0n)));
  const actual=residual.reduce((z,x,i)=>add(z,mul(x,O[i][j])),mul(eps,column));
  if(!eq(actual,target40[j]))throw "full uncompressed calibration mismatch";rows++;
 }
