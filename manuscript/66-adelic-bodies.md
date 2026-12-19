@@ -768,3 +768,11 @@ For [quintic observations](../research/intrinsic-comparison/quintic-cyclic-metri
 [Literal tag recovery](../research/intrinsic-comparison/literal-recovery-of-balanced-tags.md) separates how much is observed from which word is observed. At the specified triadic depths even retaining every word except the complementary short coordinate fails; observing the compatible cut one step deeper is a sharp alternative.
 
 On the [real quadratic source simplex](../research/intrinsic-comparison/real-quadratic-all-frame-proximity.md) the omitted coordinate wins at one real place, changing the measured height. The exact all-frame quantity and thin-strip sieve prove the source inequality on a positive-density restricted family, not the general comparison.
+
+### CP-384. Coupled probes, competing cut minima, and visible Newton walls
+
+[Coupled cyclotomic probes](../research/intrinsic-comparison/coupled-cyclotomic-metric-probes.md) share one two-dimensional rounding shift. The coupling overhead beyond the three separate row optima is sharply bounded, and actual generated references can fail to agree before any hidden fills are chosen.
+
+The [actual d and e cuts](../research/intrinsic-comparison/joint-balanced-literal-cuts.md) give different tests for sharing a total, minimizing their union, and gluing their global optimal extensions. Native and embedded finite marks compare differently from the full triadic diagonal.
+
+The [two-site polynomial Gauss analysis](../research/intrinsic-comparison/polynomial-gauss-finite-scale-walls.md) gives exact curvature and reduced intercept. Equal genuine selected surviving tensors need not determine the positive-scale native value. A literal deformation makes an otherwise silent price wall visible and separates the actual finite read from residue matching alone.
