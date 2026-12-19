@@ -1,6 +1,6 @@
 # Alternative deductions among the announced statements
 
-**Status: conditional.** The conclusions in this note are already present in the 41-file statement-only release. None is an additional conjecture beyond the announcement. We give complete mathematical deductions of their intended assertions, not Lean kernel proofs. The original source declarations were checked directly.
+**Status: conditional.** The conclusions in this note are already present in the 41-file statement-only release. None is an additional conjecture beyond the announcement. This note gives written mathematical deductions, not Lean source. A separate external check of AI2 is linked below. The original source declarations were checked directly.
 
 ## AI1. Artin holomorphy implies both Dedekind quotient assertions
 
@@ -93,6 +93,8 @@ Then $`N h(x:y:u:v)\le C_3`$. If $`N>C_3/\log2`$, choose a primitive integer rep
 If a pair cancels, the complementary pair also cancels since the total is zero. Matching coefficients (the pair with coefficients 1 and -1, or 3 and -3) give equality of matching variables, and the other matching pair gives the other equality, since odd powers are injective in $\mathbb Q$. For a cross pair, if both terms are nonzero, cancellation would imply that $3$ or $-3$ is an $N$-th power in $\mathbb Q$, impossible by the valuation at 3 for $`N>1`$. If a cross pair cancels with a zero term, both its variables vanish; its complement is again a cross pair and must also have both variables zero. These exhaust all pairs. Hence every odd integer $N\ge7$ satisfying the displayed strict height threshold works.
 
 This is an alternative, elementary conditional derivation, not an additional result of the release. An effective uniform binomial strengthening over number fields, with coefficient 5 (priority unverified), is proved in [NC4](../new-consequences/polynomial-injections.md).
+
+A [separate external Lean replay](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/issues/17) reported by parasxos checks AI2 and its explicit threshold against the original archive declarations. The four-term bound remains a hypothesis; this is not a maintainer replay.
 
 ## AI3–AI4. General Skolem from effective truncated Vojta or effective Subspace
 
