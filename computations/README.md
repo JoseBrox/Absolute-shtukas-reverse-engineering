@@ -406,3 +406,7 @@ The first replay checks 37,632 tagged fixtures, including 1,008 pair lifts. The 
 ## Cubic open-box covering bound
 
 Run `node computations/check_cp409_open_box_covering.js` from the repository root. This checks the exact rational margins in the [CP409 covering refinement](../research/intrinsic-comparison/cp409-open-box-covering.md), not the covering argument or the released selector's source cutoff.
+
+## Exact CP410 defect sizes
+
+Run `node computations/check_saha_marked_defect_index.js` from the repository root. It checks the 70 marked maximal minors and four binary depth-transition histograms, then compares the [arbitrary-cap defect formula](../research/intrinsic-comparison/saha-marked-interval-defect-index.md) against 504 direct modular profile-pair controls.

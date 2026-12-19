@@ -28,6 +28,10 @@ Lξ = span(e0,e1,e2−2e3),   Lη = span(e2),   Lξ+η(profile) = span(e1).
 ```
 Indeed the first mask removes only output 23; the second retains x2 and outputs 12,23; the third retains x0,x1,x2 and outputs 01,12, hence imposes x3=0, 2x2=0, x3+x0=0. Over Z₂ the strict third lift therefore has x0=x2=x3=0. After reduction modulo 2 the intersection of the first two displayed reductions contains e2 but the third reduction does not. In the congruence-support interpretation the third module instead contains Ann(2)e2, repairing this lower control. This comparison uses thresholded signed profiles, not an assertion that signed profiles are entrywise nonnegative caps or that the two native operations are identical.
 
+## Exact defect size
+
+The [determinant refinement](saha-marked-interval-defect-index.md) computes the length of the upper defect for arbitrary caps and depth. On this fixed matrix all odd primes except 7 give the same answer; the contribution at 7 is determined by the gap between the capped source and output depths. The refinement also records the binary depth-two defect distribution.
+
 ## Checks and boundaries
 
 The construction and hostile passes were independent. The [exact replay](../../computations/check_saha_marked_interval_G004.js) enumerates the displayed native cap fixtures over Z/2, Z/4 and Z/8 and all 65,536 ordered depth-one binary cap pairs at 2; 35,672 meet the upper inclusion, 29,864 fail it. The count is only a reproducibility check, not the proof. Separate signed-mask controls directly checked the strict/congruence boundary and physical transport. The source [coefficient-profile axiom](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Adelic/Defs.lean#L63-L72) concerns the specified Gaussian model at depth one. These native tests are not counterexamples to that axiom and do not supply a map from that model to CP410. CP410 already computes marked lengths and lift tests; the new question answered here is the interval inclusion for a pair of profiles and their sum, with a precise labelled criterion and explicit limits.
