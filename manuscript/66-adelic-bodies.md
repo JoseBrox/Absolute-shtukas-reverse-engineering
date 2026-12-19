@@ -822,3 +822,9 @@ The [mixed tripod receiver](../research/intrinsic-comparison/tripod-hidden-price
 ### CP-391. The full active comparison has a fourth, decisive grade
 
 The [shared-source four-grade atlas](../research/intrinsic-comparison/common-active-filtered-comparison.md) retains the actual three matching windows on 168 named physical rows. The foreign compensation rows appear at a grade strictly between the source and its own low target. Any two full flags split, whereas all three have a free distributivity obstruction over every field. Before compensation the simultaneous low readings also have a separate dyadic Smith factor; the actual compensation row restores the missing read. A smaller nonsymmetric aggregate and a larger symmetry-preserving one give different exact descent guarantees. The declared local Euclidean comparison illustrates the finite-versus-real distinction, without choosing a universal adelic metric.
+
+### CP-392. A fixed old quarter mark and a finite presented sensor
+
+The [fixed physical quarter comparison](../research/intrinsic-comparison/fixed-quarter-mark-three-matching.md) uses the original singleton and carried bit on the shared active rows. The flags can have equal ranks and identical separately projected supports while the true mixed intersection loses a primitive direction. Its genuine source shear changes target with the incidence sign. This is not a relabelling of the previous common product's grade.
+
+The [finite window sensor](../research/intrinsic-comparison/window-sensor-joint-mark-fixture.md) applies the actual labelled seed presentation to the three dependent marks of one native descriptor. Shallow linear and quadratic data hide the joint carry; the labelled seed-bearing quadratic coefficient recovers it at the exact deeper cutoff. The traced and deduplicated sensors differ, and the finite construction makes no assertion about the source's limiting window price.
