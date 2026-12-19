@@ -1008,3 +1008,5 @@ The [CP408 certification theorem](../research/intrinsic-comparison/carried-produ
 ### 18.10. Two flags in one tight packet
 
 The [two-flag theorem](../research/intrinsic-comparison/packet-tight-marked-flags.md) lifts the marked subobjects, tightens a single ambient stage packet, and recomputes the intersection diagram there. The two orders of passing to associated graded pieces give canonically isomorphic cells and the same additive mass. The distinction between choosing a new representative and literally pushing forward an existing stage diagram is essential: a marked cyclic-shift example obstructs the latter for every negligible quotient that removes the escaping mass.
+
+For **two** flags there is also a [strict tightening construction](../research/intrinsic-comparison/packet-strict-flag-tightening.md). Their intersections generate a distributive downset lattice. Enlarge the negligible kernel by a bounded factor in each primary generator count, and the quotient preserves the images of every old meet in that lattice. This is why the cyclic-shift obstruction for arbitrary fixed marks does not apply to two flags.

@@ -1,6 +1,6 @@
 # Two tight marked flags, and an obstruction to pushing the old flags forward
 
-**Proved and independently reviewed on the finite-mass rank-zero CP121-C quotient.** Two flags in the same ambient packet admit simultaneous tight stage representatives of their canonical intersection diagram. The common double-graded cells give the same answer in either order. The statement allows recomputing intersections in the tight ambient: sometimes no single negligible quotient of a prescribed stage ambient preserves its old intersections literally.
+**Proved and independently reviewed on the finite-mass rank-zero CP121-C quotient.** Two flags in the same ambient packet admit simultaneous tight stage representatives of their canonical intersection diagram. The common double-graded cells give the same answer in either order. Recomputing intersections in the tight ambient always suffices for the diagram below. In fact a [separate two-flag refinement](packet-strict-flag-tightening.md) shows that a larger negligible kernel can preserve the original intersections of their distributive lattice. For general fixed stage marks this can fail, as the obstruction below shows.
 
 ## Two flags in one stage ambient
 

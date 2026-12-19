@@ -955,3 +955,5 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 
 
 **CP121-C tight marked flags.** [Two finite flags admit simultaneous stage representatives](../research/intrinsic-comparison/packet-tight-marked-flags.md) with canonical double-graded cells and tight masses. A separate finite diagram obstructs preservation of the old intersections by any negligible quotient of its fixed stage ambient. Independently checked; no arbitrary prescribed diagram lifting asserted.
+
+**Strict tightening of two flags.** [The downset-lattice construction](../research/intrinsic-comparison/packet-strict-flag-tightening.md) preserves all old meets of the two flags' generated lattice after a controlled enlargement of the negligible kernel. This requires both lattice laws; it does not negate the obstruction for arbitrary fixed intersection diagrams. Independently checked.

@@ -436,3 +436,4 @@ Run `node computations/check_carried_product_one_bit.js` from the repository roo
 ## Tight marked flags
 
 Run `node computations/check_packet_tight_marked_flags.js` from the repository root. It tests the [double-graded cell and overlap formulas](../research/intrinsic-comparison/packet-tight-marked-flags.md) on flags and quotient overlaps in a finite three-dimensional space.
+The same script checks the [strict enlargement construction](../research/intrinsic-comparison/packet-strict-flag-tightening.md) on 1,024 small flag/kernel cases, preserving all 409,600 tested labeled meets.
