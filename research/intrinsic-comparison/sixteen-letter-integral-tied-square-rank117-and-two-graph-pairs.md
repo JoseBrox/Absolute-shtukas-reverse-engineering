@@ -29,7 +29,7 @@ For the fixed integral tied-square comparison \(C\) of rank \(117\), block-diago
 | \([10,3,5,13]\) | 8 | 6 |
 | Both together | 8 | 6 |
 
-The fixed-family rational comparison cannot be surjective. Its residue misses at least three, and the two-pair construction attains this residue bound with integral primitive factors. Neither conclusion covers a changed tied-square baseline, a third donor type, a mixed first-head retraction, or a full signed model.
+The fixed-family rational comparison cannot be surjective. Its residue misses at least three, and the two-pair construction attains this residue bound with integral primitive factors. Neither conclusion covers a changed tied-square baseline, a third donor type, a mixed first-head retraction, or a full signed model. A [three-type five-pair comparison](sixteen-letter-mixed-five-graph-pairs-full-two-head-comparison.md) supplies the missing directions and gives a full integral unit on an alternative local packet.
 
 The first graph frame is an original copy already assigned by the [calibrated exceptional packet comparison](sixteen-letter-exceptional-graph-coordinate-fourth-head-unit.md), through its actual decorated-chart equivalence. The second is a distinct original chart not assigned that fourth-head unit, but has existing first-head use. The per-chart gross ratio \(g/o=28541/31232\) is therefore only an alternative-allocation ceiling for this two-pair fixture, not available extra supply or a simultaneous calibrated gain.
 
