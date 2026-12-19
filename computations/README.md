@@ -486,3 +486,5 @@ Run `node computations/check_sixteen_letter_three_profile_gauge.js` for the [thr
 Run `node computations/check_sixteen_letter_controlled_transport.js` for the [controlled relabeling](../research/intrinsic-comparison/sixteen-letter-controlled-transport.md): the literal sixteen-word transformations, exact finite bit-parity histograms, and the Smith factors of one mixed row.
 
 For the [three-one-step-flag entropy deduction](../research/astra63/B-006-G-008-three-flag-entropy-deduction.md), run `node research/astra63/check_B006_G008_three_subspaces.js` and `node research/astra63/check_B006_G008_hostile.js` for the finite triple types, exact ranks and arithmetic fixtures.
+
+Run `node computations/check_sixteen_letter_symmetric_refill.js` for the [symmetric refill](../research/intrinsic-comparison/sixteen-letter-symmetric-refill.md): the outward interval checks of the conditional Gaussian score, repaired covariances, and two laws that still fail.
