@@ -860,3 +860,9 @@ The [global grade record](../research/intrinsic-comparison/tag-mixed-global-grad
 The [periodic scalar lift](../research/intrinsic-comparison/periodic-scalar-tag-lift.md) separates the pointwise minimum needed to retain a shifted dyadic tag from a compatible receiver under the actual phase cuts. Scalar extension adds a difference that cannot be omitted at earlier stages if its later descendant is to survive.
 
 The [positive projection comparison](../research/intrinsic-comparison/regular-positive-projection-condition.md) gives exact local conditioning at supplied positive real points and a native projection where an unchanged regular graph determinant does not prevent a critical point. No global selection or general source theorem is inferred.
+
+### CP-397. Prime-depth and real least lifts on the same words
+
+The [global projected word calculation](../research/intrinsic-comparison/global-projected-word-metric.md) starts from actual common-grade stage intersections and sums literal words. A single bit conjunction allows only dyadic torsion, while genuine unions of target words allow cycle obstructions at 3, 5 and 7. The calculation bounds the dyadic exponent as well, with named sharp examples.
+
+The same carrier, measured in the declared orthonormal metric, has exact real and integral lift costs: equal splitting gives the real optimum, and balanced integer entries give the least integral lift at fixed source totals. On the named triangle the torsion of ordinary word attainment and the arithmetic of the repeated real optimum are different. This does not select a universal adelic metric.

@@ -30,6 +30,7 @@ python3 computations/check_multiphase_mixed_intersection.py
 python3 computations/check_multiphase_projection_records.py
 python3 computations/check_rotating_quarter_common_record.py
 python3 computations/check_tag_mixed_global_grade_record.py
+python3 computations/check_global_projected_word_metric.py
 ~~~
 
 The CP-391 command also runs the CP-390 descriptor checker and the CP-283
