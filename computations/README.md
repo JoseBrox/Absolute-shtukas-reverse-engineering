@@ -512,3 +512,5 @@ Run `node computations/check_sixteen_letter_directed_signed_retractions.js` for 
 Run `node computations/check_sixteen_letter_reciprocal_signed_retractions.js` for the [reciprocal integral retractions](../research/intrinsic-comparison/sixteen-letter-reciprocal-signed-retractions.md): the two unit restrictions and the vanishing spaces of marked maps on a different summand.
 
 Run `node computations/check_sixteen_letter_quarter_conditional_comparison.js` for the [conditional quarter comparison](../research/intrinsic-comparison/sixteen-letter-quarter-conditional-comparison.md): exact finite probabilities, both rooted transports, a strict Smith test and the fine-anchor limitations.
+
+Run `node computations/check_sixteen_letter_expanded_mixed_retractions.js` for the [enlarged mixed summand](../research/intrinsic-comparison/sixteen-letter-expanded-mixed-retractions.md): balancing tests, the actual shear and both integral rank calculations.
