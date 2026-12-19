@@ -56,7 +56,12 @@ formalize the whole project or add a new arithmetic result.
   Hensel theory.
 - [CP-379 monic return kernel](cp379/MonicReturnKernel.lean):
   the exact seven-slot kernel of multiplication by the old root minus one,
-  not the placed chart incidence or reciprocal maps.
+  not the placed chart incidence or reciprocal maps. [The joint-receiver
+  equivalence](cp379/JointReceiver.lean) checks only the additive image
+  and coincidence identity for the two prescribed probes.
+- [CP-378/379 Apéry exponent controls](cp379/ShiftedApery.lean):
+  the shifted overflow supports and finite conductor cutoffs in the
+  stated numerical semigroup model, not the module identifications.
 
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
 `85e3a25e006c35636f0e53b5a743ea0b3a856fb14`.

@@ -51,7 +51,7 @@ For the \(3\)-adic actual lattice, put \(V=\zeta_3-1\) and \(w_0=V/U^3\) in the 
 \]
 Thus \(w_0\) is a normalization uniformizer. The actual basis \(U^i V^j\), \(0\le i<7,\ 0\le j<2\), has values \(2i+7j\), distinct modulo \(14\). The gaps are \(1,3,5\); the normalization adds their three coefficient layers and the conductor is \(w_0^6\) times the normalized order. For instance the shifted basis elements \(U^4V/3,U^5V/3,U^6V/3\) have exactly those three values and complete the normalization lattice after the three corresponding basis replacements. Conductor containment follows by complete successive leading-term subtraction from values at least \(6\). This verifies that high-valuation divisibility used in the rail test is divisibility in the old lattice, not just its normalization.
 
-For a **full** congruence comparison of an upstairs endomorphism with the \(p\)-power functions, the largest possible quotient at \(2,3,5,7\), respectively, kills
+For a **full** congruence comparison of an upstairs endomorphism at depth \(h\ge2\) with the \(p\)-power functions, the largest possible quotient at \(2,3,5,7\), respectively, kills
 \[
        (U),\quad (U,\zeta_3-1),\quad (\zeta_5-1),\quad (U+1).
 \]

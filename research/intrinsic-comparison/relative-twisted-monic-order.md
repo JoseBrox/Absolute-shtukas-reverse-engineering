@@ -42,7 +42,7 @@ Use the [CP-374](unsplit-long-residue-repair.md) scheme, but with shifted weight
 \[
    S/(p^m,2V,V^4),\qquad S/(p^m,2V^3,V^5),
 \]
-mapping by \(V\mapsto U^p\) to the saturated target \(T/(p^m,U^a)\), \(T/(p^m,U^b)\), where \((a,b)=(8,10)\) at \(2\) and \((3,9)\) at \(3\). Between these is the physical embedded image of the source mark. The following entries are kernel/cokernel lengths **from the native source to the saturated target**, per original coefficient lane:
+mapping by \(V\mapsto U^p\) to the saturated target \(T/(p^m,U^a)\), \(T/(p^m,U^b)\), where \((a,b)=(8,10)\) at \(2\) and \((3,9)\) at \(3\). Between these is the quotient of the physically embedded total by its embedded correction, before mapping it to the saturated mark. The following entries are kernel/cokernel lengths **from the native source to the saturated target**, per original coefficient lane:
 \[
 \begin{array}{c|c|c|c|c}
 p&m&\text{absolute long}&\text{coarse}&\text{correction tail}\\\hline
@@ -60,3 +60,5 @@ Even the first omitted saturated *coarse* class \(U^{7p+1}\) forces full coeffic
 
 **Reproduction.** Run [check_relative_twisted_monic_order.py](../../computations/check_relative_twisted_monic_order.py). It checks both exact monic lattices and conductors, all depths \(1\) through \(9\), the native/embedded/saturated quotient comparisons, and the old long reciprocal witness at the genuinely shifted weights.
 
+
+[Lean verifies the shifted exponent supports and conductor cutoffs](../../computations/formal/cp379/ShiftedApery.lean) for the numerical semigroup model used here.
