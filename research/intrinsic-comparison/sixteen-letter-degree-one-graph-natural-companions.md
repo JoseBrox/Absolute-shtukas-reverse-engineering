@@ -43,4 +43,6 @@ On each of the 24 excluded isolated orbits, every carried block must be scalar o
 
 [Construction replay (JavaScript)](sixteen-letter-degree-one-graph-natural-companions.js) · [Independent replay (Python)](sixteen-letter-degree-one-graph-natural-companions-independent.py)
 
+The [area-lattice construction](sixteen-letter-degree-two-graph-natural-companions.md) gives the corresponding result on $41/42$ of the original degree-two component.
+
 The orbit construction is due to the exact diagram worker. The independent signed reviewer rebuilt the actual vertex potentials, fiber lattices, and full partner matrices, and verified the calibration and the excluded orbits separately.
