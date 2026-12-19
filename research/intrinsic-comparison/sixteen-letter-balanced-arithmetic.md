@@ -48,3 +48,19 @@ Each step so far uses unit pivots; the displayed solves remain valid after base 
 and the normalized total log index is $(\log n)/144$. In particular there is no uniform bound over all such generated words on this fixed carrier, even though no coefficients beyond those implicit in sums and intersections were supplied.
 
 This does not contradict a required *fixed-word* comparison. It shows that a bound claimed uniformly over generated operations must account for the expression or constrain the allowable operations. The signed, unbalanced and global arithmetic degree problems remain open.
+
+## Dependence on expression size
+
+The index $n$ can be produced with $O(\log n)$ leaves, even when the expression is a tree rather than a circuit with shared subexpressions. Define
+\[
+  D_-=(P_{13}+P_{31})\cap(P_{12}+P_{21})=\mathbf Z(b-c),\qquad K=P_{11}+D .
+\]
+Then $(Q_i+P_{21})\cap K$ is the line of $a+ib+ic$, and adding $D_-$ and intersecting with $X$ yields the line of $a+2ib$. These solves again have unit pivots and work at every finite depth. Combine the doubling operation with the previous successor operation along the binary expansion of $n$; each uses its preceding word once. In particular a prime-power loss linear in word size is attained by $n=2^m$ at depth $h\ge m$.
+
+The real growth on this same model is also proportional to $\log n$. In the product basis the primitive line $H_n$ has length $\sqrt{n^2+1}$ and its raw sum with $P_{21}$ has area $n$ on each joint plane cell. Other cells have bounded heights. Comparing this metric with the fixed template metric therefore gives normalized log covolumes $(\log\sqrt{n^2+1})/144+O(1)$ and $(\log n)/144+O(1)$, respectively, with the constants independent of the grids and of $n$.
+
+There is a matching linear upper order for trees of **primitive rational** joins and meets from the basic cuts, followed by at most one final raw sum. In a product cell let $H(U)$ denote the covolume of the saturated lattice in $U$, in the canonical Euclidean product basis. Put $I=U\cap V$. Orthogonal projection through $I$ and the volume bound for two wedges give
+\[
+ H(U+V)\,H(I)\,[\,\Lambda(U+V):\Lambda(U)+\Lambda(V)\,]\le H(U)H(V).
+\]
+Here $\Lambda(\cdot)$ is the corresponding saturated lattice; dividing the two basis volumes by $H(I)$ gives the volume bound in the quotient. Each height is at least one, so the log height of either primitive operation, or the log index of a final raw sum, is bounded by the sum of the two log heights at its inputs. Basic rectangles have height at most $2$ on a four-dimensional joint plane, at most $\sqrt2$ on one plane, and one on a scalar. Inductively a tree with $L$ leaves has normalized log height at most $L\log(2)/4$ in the product metric, and the same bound holds for the normalized log index of a final raw sum. Fixed metric distortion adds a bounded normalized constant to the real statement. This argument does not bound arbitrary computations in which unsaturated sublattices are retained through intermediate stages.
