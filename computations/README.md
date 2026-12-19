@@ -526,3 +526,5 @@ Run `node computations/check_sixteen_letter_seven_partner_summand.js` for the [s
 Run `node computations/check_sixteen_letter_two_complete_axes.js` for the [two-axis construction](../research/intrinsic-comparison/sixteen-letter-two-complete-axes.md): physical shear compositions, exact partner ranks, and the certified positive reweight.
 
 The [reciprocal tensor-square construction](../research/intrinsic-comparison/sixteen-letter-reciprocal-tensor-retractions.md) has a portable Python/Node replay in `computations/reciprocal-tensor/`, with eight explicit integer arrows and two whole-restriction determinant tests.
+
+Run `node computations/check_sixteen_letter_fourth_axis_complement.js` for the [eight complementary geometry signatures](../research/intrinsic-comparison/sixteen-letter-fourth-axis-complement.md): physical shear compositions, all 21 unit comparisons, and the exact positive weights.

@@ -28,3 +28,5 @@ Run the [exact replay](../../computations/check_sixteen_letter_two_complete_axes
 
 
 Independent reconstruction checked the actual physical shears and the nonzero common two-step product of primitive rank two. It checked the marked retractions and all six commutators, performed unit elimination on all 56 base-group restrictions, and independently verified the exact 40-row reweight. The resulting tensor ranks use the primitive intersection formula above.
+
+On the [omitted fourth-axis geometry signatures](sixteen-letter-fourth-axis-complement.md), a separate integral construction realizes all 21 comparisons on the first three axes. The two summands do not combine into a three-axis comparison by direct sum.
