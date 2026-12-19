@@ -538,3 +538,5 @@ Run `node computations/check_sixteen_letter_four_sign_cells.js` for the [four si
 Run `node computations/check_sixteen_letter_reciprocal_coordinate_retractions.js` for the [reciprocal coordinate retractions](../research/intrinsic-comparison/sixteen-letter-reciprocal-coordinate-retractions.md): physical regular orbit, native marks, and unit partner bijections for three decorations and their duals.
 
 Run `node computations/check_sixteen_letter_third_axis_preserved_mark.js` for the [third-axis preserved-mark obstruction](../research/intrinsic-comparison/sixteen-letter-third-axis-preserved-mark.md): exact ranks on the physical carried mark and on the fixed signed cut.
+
+Run `node computations/check_sixteen_letter_four_cell_covariance.js` for the [four-cell covariance comparison](../research/intrinsic-comparison/sixteen-letter-four-cell-covariance.md): outward-rounded exact bounds on the signed-quartile covariance.

@@ -36,3 +36,5 @@ The [exact replay](../../computations/check_sixteen_letter_four_sign_cells.js) u
 Let $X$ be the original Gaussian quarter score, with variance $s$ and covariance $s$ with the literal sum. The retained joint sign row gives $\mathbf E[Y\operatorname{sgn} U]=\mathbf E[Y\operatorname{sgn} X]=\sqrt{2s/\pi}$ by Gaussian regression. The independent half-normal magnitude has the same mean. Thus the modified comparable covariance is $\operatorname{Cov}(U,D')=2s/\pi<s$.
 
 An independent exact replay using reduced fractions checked the shared pass rate, the strict arithmetic witness at four dyadic depths and three odd primes, and all 8,192 carries with the actual sign labels and their piecewise spectator. The unit-versus-two local image description proves the depth assertion in general.
+
+The independent-magnitude version above has reduced covariance. A [conditional quartile variant](sixteen-letter-four-cell-covariance.md) restores the native covariance without changing the exact four-cell arithmetic comparison or the native zero-threshold row, but still fails the full Gaussian pair law.
