@@ -96,3 +96,21 @@ $$
 Indeed, the bound is three eighths of the mean square of the first coefficient, plus one eighth of the sum of the mean original variance and the square of the second coefficient; these means are $1/4+(13/3)A+(64/9)A^2$ and $3/4+(37/9)A$. Using $157/50<\pi<22/7$ and $477/588<s<43/53$ gives $v_\xi<0.173$, $\kappa^2<0.621$, and the numerator of the Cauchy bound is less than $1.413<\sqrt2$. The entropy brackets follow from $2^{84}<3^{53}$ and $3^{147}<2^{233}$. Hence $\mathbb E[Rb]<1/2$, contrary to the required comparable covariance. This excludes the center-dependent repair **with the fixed refill construction for $U$**; changing $U$, using additional bit dependence not determined by the center, or using a genuinely noncommuting realization is outside this calculation.
 
 The [symmetric refill construction](sixteen-letter-symmetric-refill.md) goes beyond center measurability and recovers the selected comparable and crossed covariances with a rigorous finite-bin estimate. It still fails the full Gaussian law of the comparable pair and disjoint-factor independence; it is not a solution of the original calibration.
+
+## Independence cannot be restored by a different scalar quarter score
+
+A stronger scalar obstruction no longer fixes $U$, imposes edge locality, or restricts the positive branch to the pair's center. Keep the actual bit scores $a,b,c$ of sites 1,2,3 in variance-one units. Suppose a scalar score $P$ has the original jointly Gaussian pair with $a$, so $R=P-a$ has conditional mean zero and variance $1/2$. Suppose the actual controlled transport preserves the positive anchor branch and carries the joint $P,b$ threshold laws there to those of $P,c$. In particular the two positive-branch moments
+$$
+t=\mathbb E[Rb\,1_{a>0}]=\mathbb E[Rc\,1_{a>0}]
+$$
+are equal. Retaining $\operatorname{Cov}(P,a+b)=3/2$ gives $\mathbb E[Rb]=1/2$. If $P$ is independent of the physically disjoint bit $c$, then $\mathbb E[Rc]=0$.
+
+On the negative branch the two orthogonal tests $b1_{a<0},c1_{a<0}$ each have squared norm $1/2$, and the residual on that branch has squared norm $1/4$. Bessel's inequality gives
+$$
+(1/2-t)^2+t^2\le 1/8.
+$$
+This forces $t=1/4$ and equality. On the positive branch the analogous inequality is also an equality. Thus the only possible scalar score with the stated covariances is
+$$
+P_*=a+\frac{b+\operatorname{sgn}(a)c}{2}.
+$$
+It is invariant under the controlled exchange and has the required scalar Gaussian comparable pairs, but $\mathbb E[P_*^2c]=\mathbb E|a|>0$. It is **uncorrelated** with $c$, not independent of it. Consequently the original comparable laws, the controlled transport and disjoint-factor independence cannot all hold in this scalar realization, regardless of how the quarter score is chosen. The proof uses the actual transported branch and threshold data; agreement at one threshold is not enough. It does not apply to a general noncommuting description by primitive flags. In the previous fixed quarter model this unique zero-spectator-covariance score also gives the incompatible crossed covariance $3s/4$.
