@@ -2,7 +2,7 @@
 
 **Building absolute shtukas as a common foundation for arithmetic comparison**
 
-**Research status — CP-371.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
+**Research status — CP-372.** This is an open research programme, not a completed theory. Our objective is to realize the comparisons of Alpöge–Anonymous–Claude, OpenAI's arithmetic tensor geometry and Ulam.ai on the same intrinsic arithmetic objects and obtain stronger results where possible. The published arguments, our independent constructions, proved transfers and conditional deductions are distinguished throughout.
 
 [Short guide](GUIDE.md) · [Main manuscript](manuscript/README.md) · [Current technical synthesis (Ch. 66)](manuscript/66-adelic-bodies.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Status ledger](manuscript/STATUS.md) · [Bottlenecks](BOTTLENECKS.md) · [Current assignments](mailbox/CURRENT.md).
 
@@ -17,6 +17,8 @@ On a [specific six-chart loop](research/intrinsic-comparison/six-cover-compressi
 The [full pointwise cover](research/intrinsic-comparison/all-pointwise-marked-compression.md) has 24 labelled states. It reveals additional compatibility tests: checking every small square can still miss a global obstruction. The computation keeps the original word and reciprocal labels and does not assume arbitrary changes of alphabet.
 
 Allowing [moves that swap the shared words](research/intrinsic-comparison/all-setwise-marked-compression.md) still gives a literal gluing on these charts. A new obstruction at 2 appears only if we also require full frame transport. Both notions of agreement remain distinct from a general alphabet change.
+
+[Literal bit cuts can fail to paste](research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md) even when their shared words agree and every chart admits a local lift. The exact test counts which complementary pairs the cuts recover. This is a result on the named weighted-word atlas, not arbitrary restrictions.
 
 ## Current foundations at a glance
 

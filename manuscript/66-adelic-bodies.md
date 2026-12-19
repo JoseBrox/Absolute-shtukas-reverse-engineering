@@ -684,3 +684,11 @@ On the [96 setwise arrows](../research/intrinsic-comparison/all-setwise-marked-c
 The [original and repaired width guards](../research/intrinsic-comparison/raw-and-repaired-width-norm-guards.md) detect different multiplicative unit information. The raw cubic guard is additive and splits the raw width cut; linked repaired images retain a divided-half test for the existence of linked raw lifts. The sharp detector sizes are for ordinary group homomorphisms, not for a purported simultaneous physical return.
 
 On [the chosen rational source fibre after field extension](../research/intrinsic-comparison/height-and-cap-after-number-field-change.md), the absolute shortest relation is the same even for arbitrary number-field coefficients. The cap can drop by up to three times the log root-discriminant increase, attained in a tame tower. This preserves the scoped height comparison but does not prove its general source condition.
+
+### CP-372. Bit-patch gluing, refined marked norms, and a Gaussian source fibre
+
+On the [placed setwise atlas](../research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md) locally liftable fixed bit patches have one extra obstruction precisely when their union completes one or two of the three complementary pairs. The two old reciprocal weights detect the same shared arithmetic defect.
+
+In the [two actual centered refinements](../research/intrinsic-comparison/refined-raw-width-guard-transport.md), the raw cubic read $h$ becomes $A-h$ at one step, for an additive invariant $A$. The marked backward norm consequently requires the inverse coordinate change, which cancels only after two steps. The extra read cannot be removed by a uniform additive recentering.
+
+The [Gaussian fibre](../research/intrinsic-comparison/gaussian-same-fibre-capped-height.md) preserves the full product point while split prime ideals carry asymmetric marked states impossible by rational scalar extension. The exact shortest relation and positive-density capped height comparison are proved in this fibre. Finite marked records still do not determine unseen overflow.
