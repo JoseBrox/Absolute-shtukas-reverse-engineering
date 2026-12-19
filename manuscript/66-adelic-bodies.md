@@ -950,3 +950,7 @@ The [order-four measured-C long case](../research/intrinsic-comparison/beal-meas
 ### CP-409. A selected cubic height witness with prescribed marks
 
 The [marked cubic selector](../research/intrinsic-comparison/marked-cubic-selected-255.md) keeps a fixed compatible finite ideal coset and independently specified short intervals at the two named real places. A sharp enough norm-lattice covering bound and two designated split primes accommodate a width product as small as the declared endpoint scale. They preserve the exact selected height and clipped comparison without assuming the general source condition. The small exact cubic check is a structural fixture, not an evaluation of the released symbolic cutoff.
+
+### Source comparison: Saha's adelic-height reading note
+
+The [Reading Note 04 v3 audit](../research/intrinsic-comparison/saha-adelic-height-note-audit.md) checks the source definitions, ordinary determinant and Smith calibrations, and the limitations of the abstract Gaussian and cone constructions. It does not import an existence theorem onto the native marked atlas.
