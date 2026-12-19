@@ -61,3 +61,17 @@ Choose finite symmetric quantile lists for the bit variables and private registe
 This resolves the covariance obstacle for this **specified** transported diagram, not the original common comparison. The quarter score still lacks its original Gaussian law, and the paired-extremes parity still has its altered three-way rank. In particular this repair cannot be used to replace the first foundational requirement by a weaker list of moments. The two-factor independence and the remaining comparable and mixed rank laws have to be proved on the same integral objects.
 
 The [outward interval certificate](../../computations/check_sixteen_letter_symmetric_refill.js) reproduces the finite-bin covariances and the strict margin above $1/2$. It uses integer interval arithmetic for the normal quantile brackets, densities and constants. A different independently certified rational ordering gives the same strict conclusion. The sorting key only defines the construction; optimality of that order is not required.
+
+## A spectator covariance is unavoidable with this fixed quarter score
+
+The failure of disjoint-factor independence is not an artifact of the particular order of bins. Keep the same $U$, its independent private refill registers, and the actual involution including the global interchange of the two refills. Suppose $R$ is invariant under that involution, has conditional mean zero and variance $1/2$ given $a$, and satisfies $\mathbb E[Rb]=1/2$ and $\mathbb E[RU]\le0$. The positive branch may depend on the full exchange-invariant bit data, not just the center.
+
+Test $K=b-0.3c-0.5U$. Against $R$, on the negative branch this is $b-0.3c-0.5F$: the constant part of $U$ drops and the filler average follows by the **actual refill swap even on this branch**. On the positive branch symmetrization gives $0.7L-0.5\chi$ with $L=(b+c)/2$ and with the symmetrized $\chi$ above, centered in $a$. The variance on the negative branch is less than $1.111625$, since $q<0.0865$. On the positive branch the mean conditional variance of $\chi$ is
+$$
+q_+=\frac{\kappa^2}{2}\,\mathbb E\bigl[\operatorname{Var}(M(a,b)\mid a)\mid a>0\bigr]+q<0.523.
+$$
+The inequality uses $\kappa^2<0.621$ and the mean variance bound $1.405$ from the [Gaussian moment calculation](sixteen-letter-controlled-transport.md#a-bound-when-the-positive-branch-may-read-the-other-bit-through-the-center). As there, $\operatorname{Cov}(L,\chi)$ averaged on the positive branch is $s/2$. Therefore the mean conditional variance of the positive test is less than $0.245+0.25(0.523)-0.35s<0.0919$. Cauchy–Schwarz in each branch and averaging the square-root bounds give
+$$
+\mathbb E[RK]<\frac{1.055+0.304}{2\sqrt2}<0.481.
+$$
+But $\mathbb E[RK]\ge 1/2-0.3\,\mathbb E[Rc]$, so $\operatorname{Cov}(P,c)=\mathbb E[Rc]>0.063$ in normalized units. Thus the original disjoint-factor independence is impossible in this entire symmetric scalar class **with that fixed quarter score and those covariance requirements**. A broader construction must change the quarter realization or escape the scalar hypotheses, not just find a different order of the same bins.
