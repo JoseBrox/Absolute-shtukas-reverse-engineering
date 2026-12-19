@@ -113,15 +113,15 @@ for lit in product((-1,0,1),repeat=4):
     visible={S for S in tuple((i,) for i in ids)+edges
              if all(t<0 or int(j in S)==t for j,t in enumerate(lit))}
     components=[{S} for S in visible]
-    for v,w in arcs:
-        if v in visible and w in visible:
+    for v,w0 in arcs:
+        if v in visible and w0 in visible:
             X=next(c for c in components if v in c)
-            Y=next(c for c in components if w in c)
+            Y=next(c for c in components if w0 in c)
             if X is not Y:
                 components.remove(Y)
                 X.update(Y)
-    seed={v if v in visible else w for v,w in arcs
-          if (v in visible)!=(w in visible)}
+    seed={v if v in visible else w0 for v,w0 in arcs
+          if (v in visible)!=(w0 in visible)}
     defects=sum(bool(c&seed) for c in components)
     if not visible:
         count[1]+=1

@@ -323,6 +323,86 @@ rings since the remaining factors two and three are coprime.
 This scale concerns the symmetric lift, not primitivity of
 the physical aggregation.
 
+## An unscaled section over all primes costs more
+
+There is a different minimum if the section itself must be
+integral and unscaled, rather than a section of a multiple of
+the rank-22 record. Let a quotient of the actual 168 rows
+factor the physical high/source/low word record, and require
+an \(S_4\)-equivariant section preserving the native high band,
+**each chart's actual source band**, and the single-plus
+literal cuts. The least possible rank over \(\mathbf Z\)
+is **120**. The construction below in fact preserves
+all literal coordinate masks and all four chart stages.
+
+Write \(P\) for the idempotent formed by section after quotient.
+Its source block stays on the same physical word. A pure
+target column is on the intersection of its two positive
+bit cuts, so it stays on that exact two-plus word and
+has no source component. The high band separates high from
+low. Thus the source, low and high diagonal blocks are
+idempotent and their ranks add. For source word \(j\) the
+stabilizer acts regularly on its six tags. The source block
+has six equal integer diagonal entries and nonzero rank
+(it preserves the physical source sum); its trace forces
+rank six and it is the identity.
+
+For a source row \(s_d\) at word \(j\), consider any target
+word \(E'\) incident to \(j\). Choose a different incident edge
+\(E\) and use the actual vector \(s_d+L_{d,E}\) in the source
+band of the unique chart whose matching contains \(E\).
+The pure target input stays at word \(E\), so it cannot hide
+an output low on foreign word \(E'\). That chart's active
+source band excludes such a low. Therefore the output of
+\(s_d\) has no low component. Applying the same source
+condition to each \(s_d+L_{d,E}\) now forces the low diagonal
+block to fix every \(L_{d,E}\), because its source projection
+is exactly \(s_d\). This uses the shared actual source with
+three partners and the individual chart conditions, not
+an assumption about distinct source copies.
+
+The stabilizer of a high target word \(E\) acts on its twelve
+tags as three regular orbits of size four. Equivariance and
+integrality force the block's trace to be a multiple of four.
+It is positive because the high word sum is retained, hence
+at least four. The lower bound is \(24+72+24=120\).
+To attain it, retain the actual source and low tags, and in
+each high row move its target partner to the first nonsource
+position of its ordered descriptor, retaining the relative
+order of the two remaining sites. Sum the three corresponding
+high coefficients and lift to the first-position copy.
+This operation is equivariant, fixes the target word and its
+unique matching, and never changes which high stage can
+contain the output. It yields the claimed unscaled section at
+every prime and depth.
+
+For comparison over \(\mathbf Z_{(p)}\), the minima with the
+same preservation requirements are 56 at two, 54 at three
+and 22 at other primes. Indeed each source block is a nonzero
+augmentation-preserving idempotent direct summand of the
+regular source tag module. Restrict to a cyclic subgroup of
+order \(p\) for \(p=2,3\). The group algebra of this finite
+\(p\)-group over \(\mathbf Z_{(p)}\) is local (reduce to
+the group algebra over \(\mathbf F_p\), whose augmentation
+ideal is nilpotent); direct summands of its free modules are
+free. The rank is therefore a positive multiple of \(p\).
+The individual source-band argument still prohibits leakage
+to foreign low words and ties each oriented low block to the
+source block. At two the high calculation similarly uses the
+order-four stabilizer of a target edge, a two-group, so at
+least four high tags remain per word. At three at least one
+remains. These bounds are attained by right averaging each
+source block's relative order positions over a subgroup of
+order three at two and order two at three, and using the
+identical averaging on each of its oriented low blocks.
+Right averaging commutes with the genuine left site action
+and retains the partner word in the chosen oriented block.
+For high blocks use the first-position section above at two
+and average its four tags at other primes. Away from two and
+three the rank-22 wordwise section is already available.
+The local choices are different integral structures; they
+are not one rank-56 unscaled integral quotient.
+
 [Exact controls](../../computations/check_common_active_filtered_comparison.py)
 check the named physical allocation, four stages and arithmetic
 receivers.

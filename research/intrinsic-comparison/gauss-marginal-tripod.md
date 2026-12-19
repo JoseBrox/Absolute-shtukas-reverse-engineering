@@ -166,7 +166,7 @@ Frobenius norms can both be matched by adding a local two-coordinate
 factor at one site: use \((1,0)\) on the wire product and
 \((1,pU)\) on the triple diagonal. Both factors split by integral
 local maps, have scalar value zero at the declared weights, and
-do not change the cut comparisons. The common Frobenius norm then
+do not change the cut comparisons at nonnegative formal weight. The common Frobenius norm then
 is \((1+|pU|^2)^{3/2}\).
 
 The two types of observation can be required together. On an
@@ -188,7 +188,7 @@ nonnegative valuation and the selected five-row minor has an
 unchanged lowest monomial (choose a unit coordinate of the internal
 wire when present). Thus all clustered Smith data still agree.
 
-At the two-adic scale \(\lambda=W\), set \(\eta=e^{-t/W}\) and
+At weight \(t\ge0\) and the two-adic scale \(\lambda=W\), set \(\eta=e^{-t/W}\) and
 \(z=\eta/2\). The unperturbed hidden soft masses are
 \((1+z)^2\) and \((1+z^{3/2})^2\), respectively; the unit
 visible block adds one. The correction has soft mass at most

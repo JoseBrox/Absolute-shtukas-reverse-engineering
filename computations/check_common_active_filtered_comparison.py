@@ -181,3 +181,42 @@ new=record+change
 assert new[6:10,0]==new[10+4*ms.index(N):14+4*ms.index(N),0]
 assert change[6:10,0]==sp.zeros(4,1) and sum(a)==0
 print("Exact S4 scale-twelve endpoint lift and rank-19 mixed-stage countercontrol checked.")
+
+# Unscaled rank-120 integral section: only high-target order orbits are merged.
+def canonical(row):
+    d,n,b=row
+    if b!=0:
+        return row
+    return ((d[0],n)+tuple(i for i in d[1:] if i!=n),n,b)
+
+assert len({canonical(row) for row in raw})==120
+for row in raw:
+    d,n,b=row
+    c=canonical(row)
+    assert c in raw and canonical(c)==c
+    assert (c[0][0],c[1],c[2])==(d[0],n,b)
+    # The physical target word and its unique matching have not changed.
+    for p in tags:
+        def move(row):
+            a,n,b=row
+            return (rel(a,p),p[n] if n>=0 else n,b)
+        assert canonical(move(row))==move(c)
+
+# Actual block sizes and local subgroup averaging for the source/low lanes.
+from fractions import Fraction
+from itertools import permutations
+S3=list(permutations(range(3)))
+def compose(a,b):
+    return tuple(a[b[i]] for i in range(len(a)))
+for p,group,expected in [(2,[(0,1,2),(1,2,0),(2,0,1)],2),
+                         (3,[(0,1,2),(1,0,2)],3),
+                         (5,S3,1)]:
+    A=sp.Matrix(6,6,lambda i,j: Fraction(int(S3[i] in
+                 [compose(S3[j],h) for h in group]),len(group)))
+    assert A*A==A and A.rank()==expected
+    assert all(sum(A[i,j] for i in range(6))==1 for j in range(6))
+    for g in S3:
+        P=sp.Matrix(6,6,lambda i,j:int(S3[i]==compose(g,S3[j])))
+        assert P*A==A*P
+    assert 16*expected+6*(4 if p==2 else 1)=={2:56,3:54,5:22}[p]
+print("Exact rank-120 canonical high section and local averaging ranks checked.")
