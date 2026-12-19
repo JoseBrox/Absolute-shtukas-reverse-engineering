@@ -696,3 +696,9 @@ The [Gaussian fibre](../research/intrinsic-comparison/gaussian-same-fibre-capped
 ### CP-373. The first multiplicative envelope of the marked atlas
 
 For the [declared scalar slot product](../research/intrinsic-comparison/slot-product-and-marked-pasting.md), on a marked pair of weight $k$ the generated total corrections are $J_k=2I_{2k}+I_{k+7}$. Local closure then pasting only matches totals modulo $J_4$; closure after global pasting requires the long totals to agree modulo $J_5$ as well. Their exact difference is $(J_4/J_5)^2$. Homogeneous spans of any one degree still paste. Old normalized reciprocals retain a factor of $U^k$ in this product, and adjoining a scalar unit gives a separate dyadic condition.
+
+### CP-374. Repairing the short overlap and testing the relative log
+
+On the [placed atlas](../research/intrinsic-comparison/unsplit-long-residue-repair.md), two actual short comparisons of the incident long totals modulo their own correction ideal recover precisely the globally generated nonunital algebra. A full short pair provides a canonical additive reference for the smaller correction; after cutting away that total, the absolute tag retains genuinely necessary information. The additive section is not an algebra section at 2 or 3.
+
+For [Glazer’s second multiplication template](../research/intrinsic-comparison/glazer-integral-log-nuisance-lattice.md), a marked identity sample permits exact comparison of ordinary, cleared, and divided relative-log lattices. The exact substitution kernel is larger than the uncorrected integral nuisance images. The additional rows needed for the actual two-input projection are fewer than those needed for the ambient kernel. This is a declared finite read with fixed geometric cutoff, not a proof of global availability or a source theorem.
