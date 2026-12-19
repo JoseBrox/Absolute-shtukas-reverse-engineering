@@ -388,3 +388,17 @@ For CP-408, run `check_middle_free_record_symmetry_subgroups.py`, `check_carried
 For CP-409, run `check_marked_cubic_selected_255.py` for exact small cubic CRT, real interval, clipped product and constant controls. It does not evaluate the proof-selected cutoff.
 
 For CP-410, run `check_saha_marked_rees_graph.py` for direct finite graph counts, labelled minor selection, real CP403 cap tests, and an independent path-decoder comparison. It does not evaluate the abstract source ultralimit.
+
+## Marked observers and the interval test
+
+Run from the repository root with Python 3 or Node.js. These scripts use no third-party packages.
+
+~~~sh
+python3 research/astra63/check_B001_tagged_compensation.py
+node research/astra63/check_B002_carried_frozen.js
+node research/astra63/check_B002_physical_rows.js
+node computations/check_saha_marked_interval_G004.js
+node computations/check_packet_tensor_layers.js
+~~~
+
+The first replay checks 37,632 tagged fixtures, including 1,008 pair lifts. The next two replay physical row transport and the distinction between carried and frozen names. The interval replay checks the persistent dyadic defect and all 65,536 ordered binary depth-one pairs in the CP410 square. The tensor replay checks 48,400 pair/prime/depth cases for the two layer formulas. These are finite checks, not proofs of descent.

@@ -1,5 +1,7 @@
 # Background notes for the short guide
 
+**Choose a route.** For the starting example and the current results, use the [short guide](GUIDE.md). For detailed tests on the four-site atlas, use the [technical reading paths](RESEARCH_INDEX.md#technical-reading-paths-for-the-four-site-atlas). The notes below give the broader motivation and earlier examples.
+
 This preserves the earlier, longer orientation, including the worked cyclotomic and arithmetic background and older checkpoints. The [short guide](GUIDE.md) is the current starting point.
 
 **Updated 19 December 2026 (selected results through CP-369).** [Main manuscript](manuscript/README.md) · [Master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122) · [Current proof status](manuscript/STATUS.md) · [How to contribute](WORKFLOW.md).

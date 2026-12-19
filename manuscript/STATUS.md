@@ -931,3 +931,9 @@ Contributor credit: [Charles Hoskinson (`CharlesHoskinson`)](https://github.com/
 **External source audit.** [Saha's adelic-height reading note](../research/intrinsic-comparison/saha-adelic-height-note-audit.md) is a useful exposition of the pinned Sernau rewrite. The classical calculations agree with existing finite checks; exact comparison with the abstract cone and preservation of our marked integral carriers remain open.
 
 **CP-410.** Proved on ordinary labelled lattices and the actual CP403 marked square: the [graph/Rees finite comparison](../research/intrinsic-comparison/saha-marked-rees-graph.md) with unequal depths, saturated target subtraction and residue lift controls. It is not a same-object identification with the abstract adelic model.
+
+**Tagged overlaps on CP391.** [Pairwise lifting without a triple lift](../research/astra63/B-001-tagged-compensation-triple.md) and the [carried versus fixed named comparison](../research/astra63/B-002-carried-frozen-G003.md) are proved over the fixed source-resolved graph. The common quotient in the latter comparison has rank 10. Independently checked at the stated scope; no full atlas gluing or Lean verification claimed.
+
+**Marked intervals on CP410.** [The finite row-intersection criterion and persistent dyadic example](../research/intrinsic-comparison/saha-marked-interval-G004.md) are proved; the original nonnegative caps and the signed strict-support comparison are distinct. Independently checked on the actual square; no abstract Gaussian or limiting identification.
+
+**External tensor on CP121-C.** [Tensor and Tor₁ descend at product size](../research/intrinsic-comparison/packet-product-size-tensor.md); an internal tensor at the same size fails even when the output fits. The stated fixed-depth formulas and separately bounded stage-derived variant are proved and independently reviewed. No identification with the derived category of the quotient, global height or Lean verification claimed.
