@@ -738,3 +738,9 @@ The [actual Beal D short flag](../research/intrinsic-comparison/beal-d-third-piv
 ### CP-379. Fixed and transported views on the same named loop
 
 The [marked return comparison](../research/intrinsic-comparison/two-views-on-the-marked-return.md) separates an old literal shortcut from the genuine ordered site return. On the true return, the two full pair records require independent short and long first values and, in the generated algebra, a short-versus-long total correction. On a *physically matched* pair the two typed relative readings are compatible, but not generally equal as unscaled numbers. Bad-prime annihilators and the changed-source scaled overflow give exact limits on what can be recovered after cuts or normalization.
+
+### CP-380. Real cut quotients and Gaussian all-frame proximity
+
+For the [declared reciprocal-coordinate norm](../research/intrinsic-comparison/real-quotients-on-literal-cuts.md), literal bit cuts have explicit best extensions. Nested real quotients agree, and the ordered return is an isometry only with the carried mask and weights. Recovering a best extension in the placed integral equalizer is a separate problem: the sharp universal scalers are 444, 555 and 666 according to the number of kept words. The metric denominator can introduce a branch above 37; the primitive finite stationary equation may first fail after earlier compatible-looking depths.
+
+On the [Gaussian four-term simplex](../research/intrinsic-comparison/gaussian-all-frame-proximity.md), optimizing actual condition-260 frame choice and set cost produces the clipped arithmetic exactly. The inequality follows independently when a single leg is squarefree off the marked dyadic prime, and the least coefficient for the originally admitted three branches is attained. Bounded translations preserving finite selected marks can defeat stable recovery of the sharp source slack even with close real data. The general height comparison remains open.

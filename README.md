@@ -17,7 +17,7 @@ global results.
 
 ## Current foundations at a glance
 
-**Through CP-379.** Picture four bits arranged in two pairs. The
+**Through CP-380.** Picture four bits arranged in two pairs. The
 sixteen resulting words have three different pairings, hence three
 different tensor frames. We want them to share their arithmetic
 without forgetting which word, projection or evaluation we used.
@@ -25,6 +25,8 @@ without forgetting which word, projection or evaluation we used.
 - **All primes at once.** For a [fixed rational grid and finite list of tests](research/intrinsic-comparison/finite-grid-joint-witness.md), one finite integral model realizes every prime and depth. This does not yet give uniform control as grids grow or alphabets change.
 - **Agreement on overlaps.** On [24 marked states](research/intrinsic-comparison/all-pointwise-marked-compression.md), checking every small square can still miss a global mismatch. The [literal bit-cut test](research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md) shows exactly when locally liftable patches fail to glue on the setwise extension of those states.
 - **Agreement on operations.** For the [declared slotwise product](research/intrinsic-comparison/slot-product-and-marked-pasting.md), generating an algebra from sums and products in each chart before gluing can give more than generating it from already glued readings. The exact gap appears at 2 and 3. This is not a reconstruction of weighted tensor multiplication.
+
+A [real best fit on a literal bit cut](research/intrinsic-comparison/real-quotients-on-literal-cuts.md) can ask for values that the integral model cannot supply, even at a prime where the old overlap tests passed. This uses one explicitly chosen real metric, not a universal metric.
 
 On this atlas, [carrying the missing long total](research/intrinsic-comparison/unsplit-long-residue-repair.md) repairs the product-gluing mismatch. It also shows why retaining only visible words can lose information that a later operation needs.
 

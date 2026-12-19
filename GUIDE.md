@@ -29,7 +29,7 @@ and its reading rule with the site move. On [one marked loop](research/intrinsic
 two charts read the fixed pair `0101`, `1010` at different weights.
 Following the full ordered lap instead carries that pair to `0110`,
 `1001` with its reading rules intact. Requiring omitted coordinates
-to vanish is a third test.
+to vanish is a third test. A [real best fit](research/intrinsic-comparison/real-quotients-on-literal-cuts.md) can also require values outside the integral model, even when an ordinary integral fill exists.
 
 ## Three concrete tests
 
@@ -69,9 +69,7 @@ theorem. The notes state which step is proved.
 - In the [Alpöge comparison](research/intrinsic-comparison/many-term-clipped-radical-baseline.md),
   the capped prime term can be read exactly when the fold keeps one
   missing baseline. The [Gaussian example](research/intrinsic-comparison/gaussian-same-fibre-capped-height.md)
-  goes further: it proves a height bound on specified positive-density
-  families of genuinely nonrational points, without invoking the
-  global source inequality. It does not prove general many-term abc.
+  goes further: on a genuinely nonrational family, [choosing any finite set of primes and its readings](research/intrinsic-comparison/gaussian-all-frame-proximity.md) gives exactly the capped quantity after optimization. A height inequality follows on a larger restricted class without invoking the source theorem. It does not prove general many-term abc.
 - In the [OpenAI comparison](research/intrinsic-comparison/varying-divided-pivot.md),
   a varying divided Schanuel read is computed from supplied data
   on a named finite chart. An old additive fold cannot simply carry the nonlinear
