@@ -150,3 +150,15 @@ Now split each graded $P$-cut along finitely many coarse bins of the original $c
 For a concrete distinction between the two transport hypotheses, take four positive-word rows $x,x',y,y'$ at a fixed positive anchor level with $(b,c)$-levels $(1,3),(3,1),(5,7),(7,5)$. Let $\tau_0$ exchange primed partners and let the unit shear $S$ send $x$ to $x+y$ and fix the other rows. It preserves all the upper $a,b,c,a+b$ cuts and all cuts of the displayed candidate $a+(b+c)/2$. The conjugate $S\tau_0 S^{-1}$ carries the actual upper $b,c$-cuts to each other. At threshold $4$ its transport of the lower $b$-cut is the span of $x'-y',x+y$, not the literal lower $c$-cut spanned by $x',x$. The difference of the transported and literal projectors has rank two on these four rows, with unit nonzero Smith entries. This fixture can be repeated on equally populated, separated positive level bins, giving a positive normalized difference while preserving the upper-cut transport. It is an escape from diagonal-projector transport, but **not** from the theorem in this section. The candidate score still fails true spectator independence.
 
 The stronger obstruction is still scoped to the literal anchor and sum, the physical upper-cut exchange stated here, and the original signed spectator law. A comparison that proves recovery of the original laws without that exchange, or changes the auxiliary source and target while retaining the intended consequences, is not excluded.
+
+### A quantitative gap
+
+Under the same hypotheses, the upper limit of the comparable covariance is at most $3/2-1/200$ in variance-one units. To see this, take a subsequence realizing the covariance's upper limit and use the scalar reduction above. Write $R=z-a$, $w=\mathbb E[Rb]$, $u=\mathbb E[Rb\,1_{a>0}]=\mathbb E[Rc\,1_{a>0}]$, and $\delta=1/2-w$. The flag covariance is at most $1+w$. Negative-branch Bessel gives
+\[
+ |u-w/2|\le \tfrac14\sqrt{1-4w^2}.
+\]
+Putting $z_*=a+(b+\operatorname{sgn}(a)c)/2$ and using $\mathbb E[Rc]=0$, the two residual norms and their inner product give
+\[
+  \|z-z_*\|_2^2=1-w-2u\le 2\delta+\sqrt{\delta}.
+\]
+On the other hand, independence gives $\mathbb E[z^2c]=0$ and $\mathbb E[z^2c^2]=3/2$, while direct Gaussian moments give $\mathbb E[z_*^2c]=\sqrt{2/\pi}$ and $\mathbb E[z_*^2c^2]=2$. Cauchy–Schwarz applied to $(z-z_*)(z+z_*)c$ thus gives $\|z-z_*\|_2^2\ge 2/(7\pi)$. If $\delta\le1/200$, the upper bound is at most $1/100+1/(10\sqrt2)<1/11<2/(7\pi)$, a contradiction. All moments in this last step are of the scalar limit with the prescribed Gaussian marginals; there is no assumption of third-moment convergence for the original noncommuting flags.
