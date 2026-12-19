@@ -468,3 +468,5 @@ Run `node computations/check_box_packet_height.js` for the [linear versus quadra
 ## Mixed-depth CP391 seam
 
 Run `node research/astra63/check_B003_G005_native_mixed_depth.js` and `node research/astra63/check_B003_G005_hostile.js` from the repository root for the two independent [common-kernel replays](../research/astra63/B-003-G-005-mixed-depth-carrier.md). The additional `node research/astra63/check_B003_G005_chart_seam.js` checks the chart-intersection and strict-support formulas on all local depths 0–2 at primes 2 and 3. These finite tests do not assert a global marked identification.
+
+For the [three-view gluing test](../research/astra63/B-004-G-006-three-view-depth.md), run `node research/astra63/check_B004_G006_native_three_depth.js` for the direct finite images and `node research/astra63/check_B004_G006_hostile.js` for independent sumset checks, literal rechart controls and malformed overlaps.
