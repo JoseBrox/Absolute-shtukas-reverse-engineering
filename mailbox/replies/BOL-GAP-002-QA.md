@@ -1,0 +1,7 @@
+# BOL-GAP-002 — Coordinator reproducibility check
+
+Proof and verifier pin: `8fa0040d9a99b5fda14c7019e6a840ffb4b8eed6`. This is a quality-control pass on the existing submission, not independent disposition or a new proof family.
+
+- The pinned BigInt verifier ran successfully in V8. It returned maxima 3, 6, 9; excluded all 26 terminal candidates at length ten; and reproduced leading Gram minors (16,112,136,73) and (256,20592,297176,3411353,6266348).
+- For the published terminal list and its exact elimination rows, an additional calculation evaluated each sum-zero test quadratic at the free parameter values 0 and 1 and reconstructed its affine bound. This gave 20 empty intervals. For the six nonempty intervals it evaluated the integer-scaled determinant at the five equally spaced interval points, reconstructed the degree-four polynomial by Newton forward differences, and converted to degree-four Bernstein coefficients. All five coefficients were negative in each case. The six cases were `0123024302`, `0123042302`, `0123124312`, `0123142312`, `0123402302`, and `0123412312`.
+- The latter calculation is independent of the verifier's symbolic determinant construction, but it takes the verifier’s terminal list as input. A scratch replacement enumeration did not reproduce that list and was not used as evidence; no replacement enumeration is certified by this check. The proof branch separately cites the worker’s different enumeration and exclusions. No fresh Lean build, no general alphabet bound and no self-approval.
