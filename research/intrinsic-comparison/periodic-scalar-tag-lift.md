@@ -275,3 +275,5 @@ global shtuka or tensor gluing.
 [Exact controls](../../computations/check_periodic_scalar_tag_lift.py)
 check the split scalar lift and its cutoff profile, the CRT and
 phase comparisons, and the actual two incomparable-patch examples.
+
+[Lean controls](../../computations/formal/cp396/PeriodicScalar.lean) check the named coordinate, retraction and finite phase identities. They take the scalar-extension and periodic-lattice identifications from the written argument.

@@ -83,6 +83,21 @@ formalize the whole project or add a new arithmetic result.
   source/high-target stabilizer sizes. These files do not formalize the
   full calibrated packing, rank optimality, or any source theorem.
 
+- [CP-396 periodic scalar coordinates](cp396/PeriodicScalar.lean):
+  induced-coordinate kernel, old tip, retraction obstruction,
+  paired and overlapping reads, and finite phase table. The monic
+  orders, tensor identification and lattice construction are inputs
+  from the written proof, not formalized here.
+
+- [CP-397 triangle](cp397/Triangle.lean): exact image and kernel,
+  six-equal-tag scale 54, and explicit integer diagonalizations.
+  [The weighted square](cp397/WeightedSquare.lean) checks the
+  target image, kernel, anchored record, and one projected-cut
+  condition over commutative rings. [Integer balancing](cp397/IntegerBalance.lean)
+  checks the exact lower bound and residue cost identity for
+  integers with a fixed sum. These do not formalize the placed
+  atlas or the real metric comparison.
+
 Tested on Lean `v4.34.0-rc2` and Mathlib revision
 `85e3a25e006c35636f0e53b0e9296caca2685bc0`.
 From a prepared checkout of that Mathlib revision with the project

@@ -9,7 +9,7 @@ estimate, or any result in Peano arithmetic.
 ## Change of regular coordinate projection
 
 Let \(w_i=e^{z_i}>0\) at a supplied algebraic point in a field of
-degree \(d\), on a real logarithmic chart \(H(w)=0\) of rank \(m<n\).
+degree \(d\), on a real logarithmic chart \(H(w)=0\) of rank \(1\le m<n\).
 The chart rows are polynomials or integer linear combinations of
 logarithms of positive rational functions. Put \(J=D_zH\) and
 let \(\Delta_I^{(z)}\) be its minor on a set \(I\) of \(m\)

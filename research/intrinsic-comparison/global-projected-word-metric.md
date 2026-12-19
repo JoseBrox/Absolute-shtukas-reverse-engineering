@@ -28,7 +28,8 @@ has an independent unit pivot. An observed singleton also gives
 a unit pivot. After eliminating both, the remaining matrix contains
 the two nonnegative weights of each constrained pair on its hidden
 sources, or a single remaining weight. A zero row is an exact
-vanishing condition; it is not torsion.
+vanishing condition on the adjusted right-hand side after the
+visible contributions are subtracted; it is not torsion.
 
 For one **literal conjunction** with no prescribed positive bits,
 every observed pair has its two singleton sources observed.
@@ -60,7 +61,7 @@ system. A triangle gives an odd part in \(\{1,3,5,9\}\);
 a four-cycle gives an odd part in \(\{1,3,5,7,15\}\).
 Over an odd-local ring, deleting a cycle row and an adjacent
 column from a nonzero maximal minor leaves a unit minor of
-size one less, after the tree pivots. Thus the odd torsion is
+size one less, after the tree pivots. Thus the odd part of the integer Smith torsion is
 cyclic and can have only the primes 3, 5 and 7, with exponents
 at most \(2,1,1\), respectively. The order divides one of
 \(1,3,5,7,9,15\).
@@ -123,8 +124,9 @@ the sum of squares. All the source copies have the same weight
 and free-axis copies the same weight, and the uniform actual stages
 admit these splits. Minimize over the still hidden source
 totals to obtain the overall quotient norm. If measuring only
-the projected display, count only the visible tied/source axes
-in \(\omega_s\) and omit the same invisible free targets.
+the Euclidean norm of the retained original coordinates (not
+of the aggregated word-sum vector), count only the visible
+tied/source axes in \(\omega_s\) and omit the same invisible free targets.
 A strict support cut instead kills a source if its word or any
 linked word is absent; it is not this minimization after projection.
 
@@ -148,7 +150,7 @@ coefficient ring is
 For instance \(Y=(0,0,3)\) has a real lift with
 \(X=(1/3,-2/3,4/3)\), passes the mod-3 test and fails the mod-9
 test. The real squared norm on triangle data is
-\((2/27)\|Y_{\rm const}\|^2+(2/9)\|Y_0\|^2\), where \(Y_0\)
+\((2/27)\|Y_{\rm const}\|^2+(2/9)\|Y_\perp\|^2\), where \(Y_\perp\)
 in this expression denotes the zero-sum component. For integral
 data in the image the difference from the real optimum is
 \((2/3)\sum_i j_i(6-j_i)\le18\), with equality for \(X_i=3\)
@@ -187,7 +189,7 @@ Two further sharp comparisons help separate the losses.
   triangular integer vector have an integral **real optimum**;
   a basis target reads a coefficient with denominator 54.
   These are arithmetic reductions of a repeated linear lift,
-  not minimization in a finite residue ring. In \(O/p^h\),
+  not minimization in a finite residue ring. Over \(\mathbf Z/p^h\mathbf Z\),
   lengths at 2 are \(3h\) and \(3(h-1)_+\); at 3 they are
   \(2h+(h-2)_+\) and \(2(h-1)_++(h-3)_+\), for ordinary and
   equal-tag images respectively (units at that prime removed).
@@ -204,12 +206,12 @@ coefficients are then \(1/2\), with simultaneous integer balances,
 so the bound is attained (42 with all 168 coordinates live).
 
 The real norm itself does not recognize all these congruences.
-On the all-two triangle, \(Y=(4,5,6)\) and \(Y'=(6,5,4)\)
+On the directed tail-two/head-one triangle, \(Y=(4,5,6)\) and \(Y'=(6,5,4)\)
 have source totals \((4,4,7)/3\) and \((2,2,1)\) respectively.
 Both give squared full norm 6 and squared projected raw norm
 \(9/2\), yet the first fails the depth-two triadic test and the
-second has an integral lift. On the all-two square with the
-same tail-weight convention, \(Y=(5,4,3,3)\), \(Y'=(5,3,3,4)\)
+second has an integral lift. On the directed square with the same tail-two/head-one
+convention, \(Y=(5,4,3,3)\), \(Y'=(5,3,3,4)\)
 likewise have source totals \((9,7,6,3)/5\), \((2,1,1,1)\).
 Both give squared full norm \(14/3\), but only the second is
 attainable; the first has a mod-5 defect. These are equalities
@@ -231,11 +233,13 @@ minimum 3. Thus a primitive repair does not eliminate the
 metric difference. In the dyadic order-16
 example, free one target on the last unary word; the remaining
 bidiagonal path has a unit three-by-three minor. Zero releases
-do not suffice in those fixtures. Exposing a source coordinate
-instead creates a primitive graph receiver for the corresponding
-cycle, but projection back to just the old target words still
+do not suffice in those fixtures. Exposing one source coordinate
+on the named directed cycle instead creates a primitive graph
+receiver, but projection back to just the old target words still
 has the original arithmetic defect.
 
 [Exact controls](../../computations/check_global_projected_word_metric.py)
 replay the actual common-grade marks behind the edge weights and
 verify the Smith and metric fixtures.
+
+[Lean certificates](../../computations/formal/cp397/Triangle.lean) check the triangle recurrence and the ordinary/equal-tag diagonalizations. A [separate square certificate](../../computations/formal/cp397/WeightedSquare.lean) checks its image, kernel, anchored graph and literal-cut condition. [The integer balancing certificate](../../computations/formal/cp397/IntegerBalance.lean) checks the fixed-sum integer lower bound and the residue cost identity. The physical pins and the real norm claims are checked separately.
