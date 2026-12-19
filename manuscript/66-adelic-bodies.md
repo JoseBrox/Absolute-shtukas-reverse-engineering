@@ -638,3 +638,7 @@ Each result keeps its original marked scope and states the comparison that remai
 - [Alpöge local cap](../research/intrinsic-comparison/many-term-clipped-radical-baseline.md). The exact clipped finite-place expression with a necessary baseline mark; the height implication still requires the source hypothesis.
 - [Mixed marked carry](../research/intrinsic-comparison/mixed-marked-orbit-carry-rank.md). Sharp orbit-weighted rank for the specified linked receiver and retained sign marks.
 - [Relative Adams cut](../research/intrinsic-comparison/relative-adams-width-cut-charge.md). The repair commutes with the marked width cut, but individual charged layers need not.
+
+### CP-362. Frozen outputs and signed width cuts
+
+On [the actual frozen CP-357 receiver](../research/intrinsic-comparison/frozen-named-receiver-obstruction.md), no nonzero coefficient-linear output transport intertwines both named arrows; this does not force the source map to vanish. In [the actual signed width comparison](../research/intrinsic-comparison/actual-sign-width-depth-image.md), taking the integral depth-three annihilator before reading either sign gives zero after the cut. In the reverse order the inherited abstract charge has the full sign-ring direction. The two embedded reduced charges vanish.
