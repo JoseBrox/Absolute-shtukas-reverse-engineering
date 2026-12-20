@@ -63,7 +63,7 @@ The native approach keeps the sixteen words and every marked reading. It asks wh
 
 ### Rebuild from systems of equations
 
-The [separate rebuild](research/foundations-rebuild/README.md) starts with the volume of a system of equations and asks what can be recovered from it. Its wire model gives ranks for separate registers. The [full-word construction](research/foundations-rebuild/gaussian-physical-registers.md) then recovers the positive readings and gives a Gaussian law for each pair. The two routes meet at explicit comparisons, not by sharing terminology. The [prime comparison](research/foundations-rebuild/prime-volumes-on-the-full-word-space.md) now puts scalar arithmetic on those same arrays. Starting from one given plane with compatible prices, the [joint construction](research/foundations-rebuild/construction-of-the-joint-prime-prices.md) derives measurements for all primes, rather than importing a separate rule at each prime. It still does not build that starting plane from scratch, recover the original signed maps, or handle products of arbitrary local systems.
+The [short guide to the new foundations](research/foundations-rebuild/GUIDE.md) takes a different starting point. It gives systems of equations a numerical score and explains, through worked examples, how ranks and prime-by-prime measurements can be recovered. The two routes meet only when a comparison preserves the original named objects and maps.
 
 ## Why this matters
 

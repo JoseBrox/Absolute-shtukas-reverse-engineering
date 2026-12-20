@@ -11,7 +11,7 @@ The first unresolved step in the present construction is the [common comparison 
 
 ## Start here
 
-1. **Get the idea.** The [short guide](GUIDE.md) starts with sixteen words and shows why matching their names does not make their arithmetic agree.
+1. **Get the idea.** Choose the [original sixteen-word guide](GUIDE.md) or the [new foundations guide](research/foundations-rebuild/GUIDE.md), which explains how ranks and arithmetic come out of systems of equations.
 2. **Read the mathematics.** The [main manuscript](manuscript/README.md) leads to the [current synthesis](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) and the [proof status ledger](manuscript/STATUS.md). For individual proofs and earlier examples, see the [research index](RESEARCH_INDEX.md#technical-reading-paths-for-the-four-site-atlas).
 3. **Check or extend a result.** See the [exact replays](computations/README.md#marked-observers-and-the-interval-test), [selected Lean certificates](computations/formal/README.md) and [master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122).
 

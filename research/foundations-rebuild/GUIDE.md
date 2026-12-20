@@ -1,0 +1,33 @@
+# A short guide to the new foundations
+
+The original project starts with sixteen named words and tries to put all their readings into one arithmetic geometry. The new approach, called **AP-007**, reverses the order: give systems of equations a consistent numerical score, recover a geometry from those scores, and then ask whether it contains the original named objects. The last step matters. Two models can give the same numbers while disagreeing about which map sends one labelled input to another.
+
+## 1. Start with equations, not with a space
+
+Imagine two variables, $x$ and $y$. Require $x+y=0$, but read out only $x$. Over the rationals, every value of $x$ is possible: $y=-x$ supplies the missing variable. Add $y=0$ and the readout is forced to zero. The first readout has **rank** one (one independent direction); the second has rank zero. A variable you can choose to make the equations hold, without keeping it in the answer, is a **witness**.
+
+Write $A$ for the rows of equations and $B$ for the rows we keep as outputs. The rebuild starts with a real score $J$ for a matrix whose columns carry labels and numerical shifts. It calls this score a **volume**, but it is not ordinary Euclidean volume or a count of solutions. It obeys rules such as additivity for separate systems and invariance under invertible changes of rows. The score for the readout with the constraint $A\mathbf x=0$ is computed by scoring the stacked rows $[A;B]$ and subtracting the score of $A$ alone (in the theorem’s full presentations). It is the same idea as subtracting the information already accounted for by the constraints. The theorem has to prove that a different presentation of the same readout gives the same answer.
+
+## 2. Turn a change in score into a rank
+
+Think of a **cut** as keeping what is still visible at a chosen threshold. Append a reference copy of each output direction and move all these copies through the threshold together. If a direction is already supplied by the system, the extra reference makes no marginal contribution there. An otherwise missing direction contributes at unit rate.
+
+Here is the one-direction model. If the original direction has height $t$ and the reference has movable height $s$, the score is $\max(t,s)$. Its slope just to the left of $s$ is zero for $s\le t$ and one for $s>t$. So one minus that slope reads exactly whether the direction is present at the cut. In the actual theorem, with $m$ output directions, the rank is $m$ minus the left slope of the score after the reference columns are added.
+
+A **window** is a finite interval between two reference levels. Work inside the interval, divide measured lengths by its width, and compare with a shifted or rescaled interval. The proof uses exact scaling and compatibility under taking restrictions and outputs to show that the recovered ranks do not depend on the chosen window. This is what lets one recover ranks of whole systems with witnesses, not just ranks of individual columns. It requires the stated score laws and regularity assumptions; arbitrary scores do not determine a geometry.
+
+## 3. Read the arithmetic on the same labels
+
+Rank over a field misses divisibility. Multiplication by $2$ on the integers has rational rank one, just like multiplication by $1$. But modulo $4$ its image is only $\{0,2\}$, and $2x=0$ has the hidden solutions $x=0,2$. Reduce those two solutions modulo $2$ and both become zero. Solve the equation afresh modulo $2$, and both residues are possible again. That is why the project keeps track of **prime-power depth**: depth $h$ at a prime $p$ means working modulo $p^h$, and solving again can differ from reducing solutions.
+
+In the rebuild, the same labelled arrays used on the geometric side also supply the data for the scalar volumes at each prime. The geometric comparison uses real measurements; the prime measurements see divisibility. A shared array is stronger than finding a separate example at each prime. It still does not identify the original integral maps, which must preserve the named inputs, outputs, and their pairings, not just the scores.
+
+## 4. What’s proved, and what would move the project forward?
+
+- **Proved from the score laws:** the rank-recovery theorem. The project also has constructions of these scores using all words in the word arrays, rather than a balanced subset.
+- **Proved with a starting comparison supplied:** compatible prime measurements and a rational matrix comparison. The starting **plane** is a configuration of spectral test points whose distances realize a flat two-dimensional geometry. The current deduction can use it; constructing the needed starting geometry independently is still open.
+- **Still to prove on the original objects:** the full comparison with the named 456-dimensional signed model. Its inputs, outputs, and tested subspaces have fixed names, with positive and negative readings linked by a specified pairing. The tests at 2 and 7 concern particular attached readers and return maps, not a claim that the determinant-one core itself fails at those primes.
+
+The new foundation is therefore a way to derive much of the geometry from fewer starting descriptions. It is not yet a replacement for the original construction or a proof of the project’s global number-theory goals.
+
+**Next read:** [the original sixteen-word guide](../../GUIDE.md) for what the model must preserve; [the slope theorem](differentiating-homogeneous-volumes.md) for the proof; [the companion manuscript](../../manuscript/foundations-rebuild.md) for the mathematical story; [the roadmap](PLAN.md) for the remaining work.

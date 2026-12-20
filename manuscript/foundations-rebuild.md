@@ -2,6 +2,8 @@
 
 **Track AP-007 · geometric, rational, and scalar arithmetic comparisons.** This companion develops Persistent's alternative starting definitions. It is separate from [Chapter 66's native marked geometry](66-adelic-bodies.md#19-from-equation-scores-to-marked-checks) and is not part of its established integral proof chain. The [research notes](../research/foundations-rebuild/README.md) give full arguments and attribution.
 
+New readers can start with the [short guide](../research/foundations-rebuild/GUIDE.md) for the examples and definitions behind this companion.
+
 ## Conditional reconstruction and geometric realization
 
 The first [two-cloud calculation](../research/foundations-rebuild/two-clouds-and-the-dilute-exterior-power.md) in this reconstruction evaluates a finite algebraic wire at fixed physical separation, with the register dimension growing. It computes the scalar value by averaging matrix pivot weights over a single shared Gaussian displacement, and exhibits a Poisson limit for the full exterior-degree weights. It uses the released scored exterior-power theorem rather than a measured-subgroup model, and does not itself construct joint rank laws or transport on the marked carrier.

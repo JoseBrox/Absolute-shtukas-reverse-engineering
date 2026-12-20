@@ -2,6 +2,8 @@
 
 This is the separate home for Persistent's equation-first reconstruction. It starts with the geometric tensor functional and asks what rank geometry can be derived from values of systems of equations. It does not replace the [native sixteen-letter construction](../intrinsic-comparison/README.md). For the mathematical narrative, read the [companion manuscript](../../manuscript/foundations-rebuild.md). The [roadmap](PLAN.md) orders the unresolved work. Current reviews and outstanding claims are in the [research ledger](../../mailbox/research-ledger.md#ap-007-rebuild).
 
+**New here?** Start with [the short guide](GUIDE.md). The list below is a proof index.
+
 ## Read in order
 
 1. **Recover ranks from scalar volumes.** [Homogeneous volumes and windows](differentiating-homogeneous-volumes.md) and [independence from concentration and duality](independence-by-concentration-and-duality.md) give conditional reconstruction and product criteria.
@@ -14,14 +16,6 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 6. **Isolate the plane input.** [The finite-ring two-rank test](the-plane-and-two-ranks-over-finite-rings.md) is equivalent to the modular plane under the cited spectral and metric ingredients. A direct superlinear lower bound at one fixed precision remains the independent construction target.
 
 7. **Calibrate the exact crossing cost.** [The unequal-alphabet two-cut bound](the-exact-two-cut-cost-of-the-crossing.md) computes the exact regularized rank cost using a supplied field plane. The result is a benchmark, not a way to prove the scaled finite-ring lower bound.
-
-27. **Replace long wire paths by local choices.** [Two tree substitutions](two-tree-substitutions-for-wires.md) show how to pay for a path with one sign and contract a same-sign chain to one endpoint wire. They do not prove the starting plane or implement address-dependent routing.
-
-## How it meets the native project
-
-The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
-
-File new AP-007 proofs here. Keep results about the original marked carrier in the native track; give a cross-track theorem an explicit source, target and proof of compatibility rather than identifying the two constructions by notation.
 
 8. **Try the square-composition test.** [Finite-precision sums of squares](composition-of-quadratic-forms-at-finite-precision.md) gives another equivalent fixed-scale target. It determines the low-precision exponent exactly and shows where a superlinear lower bound could still be found. [Lean support](lean/ap-007-6d/README.md) independently checks three elementary ingredients, not the whole theorem.
 
@@ -60,3 +54,11 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 25. **Optimize what a slice can fix.** [The separate-label result](arithmetic-loss-from-separate-labels.md) allows a deterministic function of each whole word, rather than fixing whole original legs. The resulting linear program is the exact exponential optimum for that procedure, not a formula for the true arithmetic loss.
 
 26. **Deduct the full copying gain.** [The signed binary auxiliary](the-full-copying-gain-in-the-height-bound.md) makes the arithmetic loss bound use the whole geometric gain, including correlated labels. A compactness argument chooses one width-one shape that satisfies the bound for all tensors in the fixed price system. The starting geometry is still supplied.
+
+27. **Replace long wire paths by local choices.** [Two tree substitutions](two-tree-substitutions-for-wires.md) show how to pay for a path with one sign and contract a same-sign chain to one endpoint wire. They do not prove the starting plane or implement address-dependent routing.
+
+## How it meets the native project
+
+The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
+
+File new AP-007 proofs here. Keep results about the original marked carrier in the native track; give a cross-track theorem an explicit source, target and proof of compatibility rather than identifying the two constructions by notation.
