@@ -1,0 +1,30 @@
+
+const gcd=(a,b)=>{if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a};
+const q=(a,b=1)=>{a=BigInt(a);b=BigInt(b);const g=gcd(a,b);return[a/g,b/g]};
+const add=(a,b)=>q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const neg=a=>q(-a[0],a[1]);
+const sub=(a,b)=>add(a,neg(b));
+const mul=(a,b)=>q(a[0]*b[0],a[1]*b[1]);
+const div=(a,b)=>q(a[0]*b[1],a[1]*b[0]);
+const sq=a=>mul(a,a);
+const expTr=(x,N)=>{let r=q(1),a=q(1);for(let n=1;n<=N;n++){a=div(mul(a,x),q(n));r=add(r,a)}return r};
+let n=0;
+function lt(a,b,label){if(a[0]*b[1]>=b[0]*a[1])throw Error(label);n++}
+const c=q(14,1000), eta=q(6,10000), s=q(14,100000);
+lt(q(2900),expTr(q(8),25),'exp8');
+lt(div(q(2,5),q(2900)),s,'sigma4');
+lt(mul(c,s),q(105,10000000),'old native lower band');
+const zl=q(329,100), z0=div(mul(q(4),q(636,1000)),q(772,1000));
+lt(zl,z0,'right Gaussian bound standardized');
+lt(q(27,5),div(sq(zl),q(2)),'right exponent');
+lt(q(210),expTr(q(27,5),25),'exp 5.4');
+lt(div(q(2,5),mul(q(999,1000),mul(zl,q(210)))),eta,'eta');
+const z1=div(add(q(55,100),mul(q(638,1000),q(4))),q(770,1000));
+const x=div(sub(sq(z1),q(16)),q(2));
+lt(q(0),x,'negative exponent');
+lt(c,mul(div(q(125,10000),q(772,1000)),sub(q(1),x)),'band floor at d4 via e^-x >= 1-x');
+const b=div(q(638,1000),q(770,1000)), a=div(q(55,100),q(770,1000));
+lt(mul(a,b),mul(q(4),sub(q(1),sq(b))),'increasing band exponent');
+lt(q(0),sub(q(1),add(eta,mul(c,s))),'tail coefficient');
+lt(eta,mul(c,sub(q(45,1000),s)),'sign');
+text({n,accepted:true});
