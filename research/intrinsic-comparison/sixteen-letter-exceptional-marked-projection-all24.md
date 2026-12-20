@@ -4,6 +4,8 @@ The [repaired rank-44 packets](sixteen-letter-exceptional-graph-coordinate-fourt
 
 The projected map onto the old target has rank three rather than two. **The full marked comparison is still not onto.** Its source and target dimensions on the enlarged dual negative mark are 18 and 19; the additional direction into the old target is accompanied by a constraint on the donor component. In the zero-based raw basis of either prototype, \(e_5+e_6\) in the old target, with zero donor coordinates, has no simultaneous marked lift: adding that vector to the rank-18 image raises the rank to 19. Thus the projection onto the old target is surjective, but the joint marked comparison is not.
 
+A [larger comparison with arrows in both directions](sixteen-letter-exceptional-second-head-cross-returns.md) adds three primitive second-head directions in each sign without losing these companion isomorphisms; the full marked second-head map is still not an isomorphism.
+
 ## The exact comparisons
 
 Start from the exceptional quartet \([3,5,9,14]\). Use either clean degree-one class \([1,3,12,4]\) or \([1,3,12,7]\), taking the corresponding quartet \([1,3,15,4]\) or \([1,3,15,7]\) for the nonzero off-diagonal map. The two prototypes have rank 140. The replay gives all matrix entries in the original root and scalar bases. For example, the new incoming block in the second prototype, written as triples of zero-based donor source row, old target column, and coefficient, is
