@@ -44,6 +44,8 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 [One-layer tagged shortening](../research/foundations-rebuild/routing-tagged-words-with-two-tree-rules.md) assembles the two tree rules with unequal widths and checks actual addresses and both arithmetic errors. It uses the released combinatorial subdivision and sorting ingredients. The complete accelerator and final identity contradiction remain unproved by this result.
 
+[A four-point width reduction](../research/foundations-rebuild/compressing-wires-by-a-four-point-transfer.md) replaces the six-site energy decrease for one fixed retained-term reduction under the tree hypothesis. It restores bounded degree by a median tail estimate. It does not yet replace the repeated numerical and task-budget compressor used in the plane proof.
+
 ## Interface with the native theory
 
 [The K-side reconstruction](../research/foundations-rebuild/reconstructing-the-k-side-of-the-labelled-repair.md) now derives the stable K reader lattice, legacy incoming port and two correction shapes from the physical frame labels and natural heads. The released head is a control for those objects; the repair weights and old ambient core remain supplied. A different legal port has the same stable readout but changes a literal source reading.

@@ -75,6 +75,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 36. **Test whether both sparse bases lift together.** [The sharp marked example](the-marked-basis-lift-obstruction-for-the-four-site-crossing.md) has two individually diagonalizable channels, but its common singleton partition breaks at one digit, with an exact degree jump. It is not a cheap total-rank witness.
 
+37. **Reduce retained wire width without six-site energy.** [The four-point transfer](compressing-wires-by-a-four-point-transfer.md) shrinks unequal bundles under the tree hypothesis and restores bounded degree. Iteration and the full arithmetic compressor remain separate.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
