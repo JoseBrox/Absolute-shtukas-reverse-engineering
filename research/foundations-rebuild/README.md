@@ -128,6 +128,9 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 76. **Copy the anchors without assuming nested digits.** [The product-digit argument](copying-the-anchors-of-ordered-product-digits.md) copies each anchor and its hub by a group action. The matrix norm still sees a second alphabet-size factor. A genuinely common direct factor pays that part, but a common stabilizer alone need not.
 
+77. **Read targets before choosing receivers.** [The pre-routing equations](what-the-pre-routing-equations-read-at-depth-two42.md) determine six values by destination, but all 24 passive assignments really do extend to the raw four-pole diagrams.
+78. **Test which assignments rely on the repair.** [Retuning the same repair](retuning-the-two-or3-landings42.md) releases the active assignment. Fixing the repair modulo 7 and one named parity bit restores it in the stated family.
+
 48. **Recover the sharp two-cut rates.** [The finite-ideal region](the-sharp-arithmetic-region-for-two-matrix-cuts.md) gives the full unequal-alphabet region and homogeneous sum costs, including the equal-size exponent √2. Its lower bound allows arbitrarily large moduli under the stated precision conditions.
 
 49. **Move one physical chart and preserve its marked return.** [The rebuilt two-chart overlap](a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) compares all 181 stable readers and both dyadic probes integrally for the physical swap, relative to the old core boundary.
