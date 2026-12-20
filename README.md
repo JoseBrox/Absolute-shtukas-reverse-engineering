@@ -17,7 +17,7 @@ The first unresolved step in the present construction is the [common comparison 
 
 ## Two routes toward the foundation
 
-Persistent is rebuilding the starting definitions around systems of equations. Euler is checking the existing definitions on fixed marked examples and auditing their source comparisons. The [live research ledger](mailbox/research-ledger.md) distinguishes published proofs, pending audits, and the next tests. Neither route is a finished foundation.
+Persistent is rebuilding the starting definitions around systems of equations. Euler is checking the existing definitions on fixed marked examples and auditing their source comparisons. The [live research ledger](mailbox/research-ledger.md) distinguishes published proofs, pending audits, and the next tests. The [wire construction](research/intrinsic-comparison/complementary-volumes-of-wire-presentations.md) now gives a rational model for equations on separate registers; matching those observations to the physical letters and their arithmetic remains open. Neither route is a finished foundation.
 
 ## What works, and where it stops
 
