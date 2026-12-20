@@ -17,7 +17,10 @@ The first unresolved step in the present construction is the [common comparison 
 
 ## Two routes toward the foundation
 
-Persistent is rebuilding the starting definitions around systems of equations. Euler is checking the existing definitions on fixed marked examples and auditing their source comparisons. The [live research ledger](mailbox/research-ledger.md) distinguishes published proofs, pending audits, and the next tests. The [wire construction](research/intrinsic-comparison/complementary-volumes-of-wire-presentations.md) now gives a rational model for equations on separate registers. The [full-word construction](research/intrinsic-comparison/gaussian-physical-registers.md) matches the positive physical readings, while the prime comparison on those same arrays is still open. Neither route is a finished foundation.
+- **Native sixteen-letter construction.** Keep the original words and named readings and test which maps preserve them at each prime and over the reals. Start with the [native comparison](research/intrinsic-comparison/README.md).
+- **Separate foundations rebuild (AP-007).** Start with volumes of systems of equations and recover ranks. Persistent's [rebuild](research/foundations-rebuild/README.md) now gives a rational wire model and positive readings on all words. The signed marked comparison and the prime comparison on those same arrays are still open.
+
+Neither route is a completed foundation. The [research ledger](mailbox/research-ledger.md) records what's proved within each track and what has actually been transferred.
 
 ## What works, and where it stops
 

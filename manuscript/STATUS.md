@@ -4,6 +4,8 @@
 
 **Current first priority: open.** See the [common comparison on the original sixteen letters](../MASTER_PLAN.md#sixteen-letter-foundation) for the proved overlap, missing mixed comparisons, and acceptance criteria. The original harmonic rational comparison remains a separate open problem. Finite tests, results for modified flags and independent arithmetic theorems do not establish this priority unless a comparison to the original objects is proved.
 
+**Separate AP-007 proof record.** The [companion manuscript](foundations-rebuild.md) and its [track ledger](../mailbox/research-ledger.md#ap-007-rebuild) record the geometric rebuild without changing the status of the native marked and arithmetic claims below.
+
 Vocabulary:
 - **Known:** established background with a suitable reference.
 - **Proved here:** a complete mathematical argument is written here; independent review and formal verification are separate fields.

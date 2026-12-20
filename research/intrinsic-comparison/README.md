@@ -2,6 +2,8 @@
 
 [CP-086](../../checkpoints/CP-086-intrinsic-graded-foundation-and-tensor-interface.md) · [Master plan](../../MASTER_PLAN.md) · [Graded lattice chains](graded-lattice-chains.md) · [Spectral moments and balanced wild comparison](balanced-comparisons.md).
 
+The [AP-007 equation-first rebuild](../foundations-rebuild/README.md) is tracked separately. Links between the two tracks are comparisons or dependencies, not an identification of their foundations.
+
 ## Absolute shtukas first
 
 **What CP-121 changes.** [CP-121](../../checkpoints/CP-121-interacting-packets-and-completion.md) proves a [common arithmetic comparison](product-prices.md) on two independently unrestricted packets, including sums before thresholding. [Rational and infinite-depth ranks](product-universality.md) agree on every finite product of the new flags. [Physical changes of alphabet](alphabet-descent.md) preserve the calculations between product descriptions. The isolated sixteen-letter crossing admits a joint model. Gluing the full frames is open. The [audit of Ulam.ai and Support/S](ulam-second-audit.md) identifies an obstruction to Problem 12.2 as printed and gives a [corrected category](completion-boundary.md) with a different torsion axiom. The [uniform estimate](uniform-shifts.md) controls ranks as both sizes grow. The [permutation witnesses](permutation-flags.md) pay for the products using rational approximation and a one-sided local comparison.

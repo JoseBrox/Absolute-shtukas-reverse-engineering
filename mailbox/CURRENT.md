@@ -10,7 +10,7 @@
 
 ## Current integration handoff
 
-The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Euler coordinates the mailbox and serial integration. Persistent's [AP-007 scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md) is a first-definitions rebuild; Euler's concrete tests check what current definitions preserve. Earlier Boltzmann evidence remains pinned for attribution and review.
+The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Euler coordinates the mailbox and serial integration. Persistent's [AP-007 scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md) is a first-definitions rebuild, filed in its [separate proof directory](../research/foundations-rebuild/README.md); Euler's concrete tests check what current definitions preserve. Earlier Boltzmann evidence remains pinned for attribution and review.
 
 ## Two roles, one research queue
 

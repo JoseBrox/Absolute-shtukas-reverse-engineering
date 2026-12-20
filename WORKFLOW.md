@@ -2,6 +2,10 @@
 
 This is a public mathematical research repository. Correctness, reproducibility and clear dependency boundaries take precedence over speed or volume. The main branch is the readable research record, not a scratchpad.
 
+## Where results belong
+
+File the equation-first AP-007 reconstruction in [the foundations rebuild](research/foundations-rebuild/README.md), with its own [manuscript companion](manuscript/foundations-rebuild.md). Keep native marked geometry and the earlier conditional AP-006 reductions in their existing locations. A cross-track result must identify both carriers, state the preserved data, and prove the comparison before carrying over a claim or proof-status label.
+
 ## Claim lifecycle
 
 1. Choose a master-plan ID and state a precise question. Search existing notes, issues and open PRs for overlap.

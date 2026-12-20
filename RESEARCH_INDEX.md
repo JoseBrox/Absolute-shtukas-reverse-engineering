@@ -1,6 +1,6 @@
 # Detailed research index and historical overview
 
-This preserves the earlier, detailed project README, including the full list of announced targets, historical directions and sources. Research status moves on; use the [project overview](README.md) and [proof status ledger](manuscript/STATUS.md) for the current entry point.
+This preserves the earlier, detailed project README, including the full list of announced targets, historical directions and sources. For the separate equation-first track, see the [AP-007 reading order](research/foundations-rebuild/README.md); its results are not part of the native proof chain without a comparison. Research status moves on; use the [project overview](README.md) and [proof status ledger](manuscript/STATUS.md) for the current entry point.
 
 **Building absolute shtukas as a common foundation for arithmetic comparison**
 
