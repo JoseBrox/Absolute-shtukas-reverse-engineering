@@ -50,6 +50,8 @@ For $y^2=x^3-x$ at $5$, [the integral pole-graded construction](research/intrins
 
 The [weighted-frame metric calculation](research/intrinsic-comparison/metric-elimination-and-ramification.md) eliminates the real metrics exactly and identifies the determinant optimization shared with the tensor comparison. Conditional on the original weighted-frame volume comparison, it also yields a weighted radical inequality for every coprime $A+B=C$ that detects divisibility of prime multiplicities. Neither result constructs the weighted-frame comparison intrinsically or proves an unconditional $abc$ or Beal theorem.
 
+The [simultaneous three-evaluation construction](research/intrinsic-comparison/elliptic-five-triple-pole-graded-evaluator.md) uses one degree-four section space on the same curve. The pairwise cokernel lengths are $8,32,40$, but the simultaneous cokernel has length $80$. The same local data lift through every pair and fail jointly at curve-uniformizer depth six. This is a geometric depth on the explicit localized model, not an arithmetic $5$-power depth or a general localization theorem.
+
 ## Intellectual origins and attribution
 
 Drinfeld’s shtukas and the cyclotomic, Frobenius and arithmetic
