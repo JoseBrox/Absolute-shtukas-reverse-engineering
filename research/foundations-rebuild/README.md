@@ -67,6 +67,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 32. **Test localized transport at true finite precision.** [The two-cut depth bound](finite-depth-transport-for-the-four-site-crossing.md) forces superlinear growth for sufficiently localized block graphs in one channel, even with arbitrary higher digits. Dense transport is not ruled out.
 
+33. **Recover all prescribed W readings.** [The complete frozen W subtable](the-full-frozen-w-subtable-on-the-primary-core.md) matches all 162 rows on the original carrier and proves a sharp support requirement for this signed solve. Its rank is 420, not 456.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
