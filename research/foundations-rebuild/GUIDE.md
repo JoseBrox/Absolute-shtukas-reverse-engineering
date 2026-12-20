@@ -8,6 +8,15 @@ A **test point** is a place where we can act on its own part of the array. A **w
 
 The inequality alone does not determine the price of sharing **one bit among three points**. If the three sides have length one, keeping just two copies of the shared bit shows a lower bound of 1, and building it from two wires shows an upper bound of 2. The [Euclidean planar price](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2444-L2460) is exactly 3/2. A starting plane supplies compatible prices like this, not just distances between pairs.
 
+<details>
+<summary>Optional example: same ranks, different prices</summary>
+
+At that same triangle, put the three edge wires in **separate blocks**: in each block one pair shares a bit and the third vertex has a fixed label. Compare this with one label shared by all three vertices that can take five values. Splitting any vertex from the other two gives matrix rank $2+2+1=5$ for the three-block example, and rank 5 for the common label.
+
+Their prices differ. Separate blocks combine by exponentiating at the triangle's scale $3/2$, adding, and taking the scaled logarithm again. Thus the first price is $1+\tfrac32\log_2 3\approx3.377$ bits; the common label costs $\tfrac32\log_2 5\approx3.483$ bits. Equal cut ranks are not enough to determine a placed price. This is the tensor example underlying [Ozawa's knot construction](https://hexagonmath.org/2612.04735v1), not a claim about the topology.
+
+</details>
+
 ## 1. Start with equations, not with a space
 
 Imagine two variables, $x$ and $y$. Require $x+y=0$, but read out only $x$. Over the rationals, every value of $x$ is possible: $y=-x$ supplies the missing variable. Add $y=0$ and the readout is forced to zero. The first readout has **rank** one (one independent direction); the second has rank zero. A variable you can choose to make the equations hold, without keeping it in the answer, is a **witness**.
