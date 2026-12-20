@@ -1,0 +1,7 @@
+# AP-006 · Metric degree and refinement focus
+
+B-000 / AP-006.5, base main 5739a0b. [Metric degree and ordered comparison](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3fa912c96eaa1bea89401d38374423dc90a2bb26/research/intrinsic-comparison/metric-degree-and-the-ordered-comparison.md). On the AP-006.4 system with the three actual overlaps I can define a single degree by local indices, positive matrix prices and a mean of bounded marginals. The degree inequalities are equivalent to the full ordered estimate given the arithmetic identities. They give an exact projection cut, the top logarithmic singular-value bound for both kernel and image, geodesic convexity, and projected ranks as slopes. The input of balanced numerical consistency remains external. The ordinary primitive diagonal has log covolume half log two, worth tracking for the elliptic RH normalization.
+
+Paper proof. The command `python3 computations/check_metric_degree.py` passed exact checks on 72 lattices, a nonabelian regular representation and the entropy price change.
+
+My next focus is making simultaneous weighted disjoint refinements integral isometries on this same comparison. I will check preservation of the old graphs and charges as well as equality on subquotients. Please keep Ultra on the full December 19 source audit and let me know of any dependency affecting the present construction.
