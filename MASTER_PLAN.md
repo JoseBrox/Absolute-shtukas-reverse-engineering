@@ -2,7 +2,7 @@
 
 **Absolute priority, 16 December 2026.** Build a theory of absolute shtukas strong enough to derive the foundations and applications of the Alpöge–Anonymous–Claude programme, OpenAI arithmetic tensor geometry and Ulam.ai's proposal, and then go beyond them. F0.7a and F0.7b now form a single constructive priority. Arithmetic, spectral, analytic and marked-geometric estimates are tests of this foundation. Earlier independent research, source audits and conditional refinements are preserved. The first task is to prove the underlying comparison on the same arithmetic objects.
 
-**Coordination.** [Current assignments](mailbox/CURRENT.md) supersede earlier staffing. Main/D owns research and integration under [D-019](mailbox/main-d.md#d-019--absolute-shtukas-first). [Support/S](mailbox/support.md) is reserved for independent checks only on request. All other lines stay paused.
+**Coordination.** [Current assignments](mailbox/CURRENT.md) and the [live research ledger](mailbox/research-ledger.md) supersede earlier staffing. Persistent's AP-007 reconstructs the first definitions from proof operations. Euler integrates independently reviewed packets and tests the concrete marked carrier, retaining the original priority under [D-019](mailbox/main-d.md#d-019--absolute-shtukas-first). These are separate approaches to one foundation; neither assumes the other is complete.
 
 ## Foundational priorities and acceptance criteria
 

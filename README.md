@@ -15,6 +15,10 @@ The first unresolved step in the present construction is the [common comparison 
 2. **Read the mathematics.** The [main manuscript](manuscript/README.md) leads to the [current synthesis](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) and the [proof status ledger](manuscript/STATUS.md). For individual proofs and earlier examples, see the [research index](RESEARCH_INDEX.md#technical-reading-paths-for-the-four-site-atlas).
 3. **Check or extend a result.** See the [exact replays](computations/README.md#marked-observers-and-the-interval-test), [selected Lean certificates](computations/formal/README.md) and [master plan](MASTER_PLAN.md#operative-programme-after-cp-121-and-cp-122).
 
+## Two routes toward the foundation
+
+Persistent is rebuilding the starting definitions around systems of equations. Euler is checking the existing definitions on fixed marked examples and auditing their source comparisons. The [live research ledger](mailbox/research-ledger.md) distinguishes published proofs, pending audits, and the next tests. Neither route is a finished foundation.
+
 ## What works, and where it stops
 
 - **Balanced comparisons.** The [common integral model](research/intrinsic-comparison/sixteen-letter-balanced-product.md) realizes the positive cuts at threshold zero on all fifteen nonzero linear observations, including the complete product of two complementary triangles and both independent spectator restrictions. Both discrete quotient flags can be refined together on rational grids.

@@ -26,7 +26,8 @@ Snapshot: [Persistent outbox \(48485e3\)](https://github.com/JoseBrox/Absolute-s
 | B-001/G-001, B-002/G-003, G-004 | Published as scoped tagged and CP410 results. The historical [publication queue](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-PUBLICATION-QUEUE.md) is not a request to repeat them. |
 | AP-006.14a | Audited and integrated with exact finite controls and the hypotheses stated above. |
 | AP-006.14b | In audit: signed grading, preservation of independent disjoint products, and the common-raise limit. Check induced-output estimates and dependencies before promoting. |
-| AP-006.14c–d | In audit: integer presentations, determinant invariance and ordinary prime-power limits. Keep the external positive-geometric input explicit; do not identify a conditional construction with AP-007. |
+| AP-006.14c | [Published with an independent check](../research/intrinsic-comparison/volumes-of-linear-systems.md): integer column scores extend to rational systems and give a presentation-independent volume under the scalar hypotheses. The moving-input convexity uses the reviewed metric lemma. |
+| AP-006.14d | In audit: ordinary prime-power limits. Keep the external positive-geometric and scalar inputs explicit; no identification with AP-007. |
 | AP-006.13a–c and earlier unmerged packets | Dependency and duplicate triage. Trace geometric, rank, product and arithmetic hypotheses individually; compare exact current main files, not just branch name or commit count. |
 | AP-007 | Active foundational reconstruction, no integrated result implied by the focus notes. |
 
