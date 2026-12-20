@@ -26,6 +26,8 @@ The [complementary-row theorem](../research/foundations-rebuild/complementary-ro
 
 ## Comparing the algebraic starting orders
 
+[The block-equivalence theorem](../research/foundations-rebuild/one-arithmetic-order-with-or-without-blocks.md) identifies blocked, unrestricted, and signed rates over a number field for any fixed menu of supplies. Its fixed-length seed batching preserves every seed. Finite-ring obstructions are uniform with no upper bound on the modulus, while the constructive direction has a fixed exponential upper range.
+
 The [finite-ring comparison](../research/foundations-rebuild/one-integral-comparison-in-three-presentations.md) identifies the signed contraction order in the pinned Alpöge source with OpenAI's two-error dyadic order for fixed integral tensors and unrestricted eventual thresholds. It also gives an equivalent congruence with a small integer error box for suitable prescribed moduli, including powers of a fixed odd prime. This is a conversion of witnesses. It does not supply a price, the crossing lower bound, comparable convergence rates, or the number-field blocked order.
 
 ## Constructing the starting plane
