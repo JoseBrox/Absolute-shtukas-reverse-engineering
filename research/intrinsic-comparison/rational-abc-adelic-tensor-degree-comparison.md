@@ -20,7 +20,7 @@ Thus the right derivative of \(H-P_{p,\lambda}\) at \(\lambda=0\) is \((\log p)\
 
 For a sequence of rational joins of integral columns, let \(L_i\) be the saturated lattice in the \(i\)-th rational join. The matrix with columns a primitive basis of \(L_i\) and the next prescribed column has image the lattice whose index in \(L_{i+1}\) is the local cost of that step. The derivative just computed reads this individual cost. This is an exact ordinary lattice calculation. It does not identify that lattice model with the released arithmetic specialization or the relative defect in M32461.
 
-The [exact calculation in the released system](rational-abc-actual-two-step-column-loss.md) now exhibits this order dependence for two actual elementary steps of rank $1/2$, not just for ordinary lattices.
+The [exact calculation in the released system](rational-abc-actual-two-step-column-loss.md) now exhibits this order dependence for two actual elementary steps of rank $1/2$, not just for ordinary lattices. A [positive transfer on ordinary rational subspaces](rational-abc-ordinary-coordinate-degree-transfer.md) identifies the actual local defects and gives a covolume degree on that subfamily, not on all filtration objects.
 
 ## Why the final tensor is not enough
 
