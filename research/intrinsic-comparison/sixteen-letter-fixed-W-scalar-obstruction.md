@@ -33,3 +33,5 @@ node sixteen-letter-fixed-W-scalar-obstruction.js \
   sixteen-letter-integral-incoming-U-and-W.json \
   relative-U-degree-two-replay/arrows.json
 ```
+
+The [same twelve directions also escape the primal tied-square receivers](sixteen-letter-fixed-W-primal-OR-obstruction.md) whose (U) source and target both vanish. This does not exclude other non-scalar receivers.

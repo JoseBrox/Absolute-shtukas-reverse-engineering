@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+"use strict";
+const fs=require("node:fs"), {createHash}=require("node:crypto");
+const pins=["e380ea3657c0bc222ce618f17cbbd76a4b5b0ba4","dfbe80c573a644af2c185ce8eb7a427c40172530","5bfdcda3130ace3ce3671444882e0fb5add23fe7","4f8479776deb26dcb086e4b751b2b1c1ad38b71a","e25c02053d367d50ae02205775ebdf8050a992aa"];
+const ok=(b,msg)=>{if(!b)throw Error(msg);};
+function quarter(C,S,E,D,W){
+ let s=C.replace(/^#![^\n]*\n/,"").replace('const fs=require("node:fs");','').split('if(typeof require')[0];
+ const anchor='return {trail, checks, live, peak:String(peak), quarters:labels.quarters.length, seedIndices:data.J.length};';
+ ok(s.split(anchor).length===2,"bad replay anchor");
+ const hook=String.raw`
+ const ro=[],co=[]; let rr=0,cc=0;
+ for(const [i,I]of nodes.entries()){ro[i]=rr;co[i]=cc;rr+=I.r;cc+=I.h;}
+ if(rr!==456||cc!==456||peak!==11n||checks!==664574||live!==166||labels.quarters.length!==4)throw Error("wrong max11 quarter");
+ const F=Array.from({length:rr},()=>Array(cc).fill(0n));
+ for(const {i,j,M}of H.values()){
+  const I=nodes[i],J=nodes[j];
+  const B=M.map((r,p)=>r.map((v,q)=>v+(i===j?Gr[I.a][1][p][q]:0n)));
+  const Z=bmm(big(T[I.a].M[3]),B).map(coordinates[J.a]);
+  for(let p=0;p<I.r;p++)for(let q=0;q<J.h;q++)F[ro[i]+p][co[j]+q]=Z[p][q];
+ }
+ return {F,P:nodes.map(o=>T[o.a].M[3]),X:nodes.map(o=>T[o.a].M[2]),shape:nodes.map(o=>[o.a,T[o.a].n,o.r,o.h]),trail,checks,live,peak:String(peak)};
+ `;
+ return Function("S","E","D","W",s.replace(anchor,hook)+"\nreturn check(S,E,D,JSON.parse(W));")(S,E,D,W);
+}
+const mod=(x,p)=>(x%=p)<0?x+p:x;
+function invP(x,p){let r=1;for(let e=p-2;e;e>>=1,x=x*x%p)if(e&1)r=r*x%p;return r;}
+function exactInverse(F){
+ const n=F.length, Z=F.map(()=>Array(n).fill(0n)), primes=[65521,65519,65497,65479,65449];
+ let P=1n;
+ for(const p of primes){
+  const b=BigInt(p), J=invP(Number(P%b),p);
+  const A=F.map((u,i)=>Int32Array.from([...u.map(x=>mod(Number(x%b),p)),...Array.from({length:n},(_,j)=>+(i===j))]));
+  for(let k=0;k<n;k++){
+   let j=k;while(j<n&&!A[j][k])j++;ok(j<n,"singular mod "+p);
+   [A[k],A[j]]=[A[j],A[k]];
+   const r=A[k], ip=invP(r[k],p);for(let t=k;t<2*n;t++)r[t]=r[t]*ip%p;
+   for(let i=0;i<n;i++)if(i!==k){const s=A[i],v=s[k];if(!v)continue;s[k]=0;for(let t=k+1;t<2*n;t++)s[t]=mod(s[t]-v*r[t],p);}
+  }
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)Z[i][j]+=BigInt(mod(A[i][n+j]-Number(Z[i][j]%b),p)*J%p)*P;
+  P*=b;
+ }
+ const I=Z.map(u=>u.map(x=>x>P/2n?x-P:x));
+ const rows=F.map(u=>u.flatMap((v,k)=>v?[[k,v]]:[]));
+ const cols=F[0].map((_,j)=>F.flatMap((u,k)=>u[j]?[[k,u[j]]]:[]));
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  const d=BigInt(i===j);
+  ok(rows[i].reduce((s,[k,x])=>s+x*I[k][j],0n)===d,"left inverse failure");
+  ok(cols[j].reduce((s,[k,x])=>s+I[i][k]*x,0n)===d,"right inverse failure");
+ }
+ return I;
+}
+const sum=u=>u.reduce((a,x)=>a+x,0n);
+const dot=(u,v)=>sum(u.map((x,j)=>x*v[j]));
+const minor=(G,i,j)=>G.filter((_,k)=>k!==i).map(r=>r.filter((_,k)=>k!==j));
+const sg=i=>i%2?-1n:1n;
+function det(G){return G.length?sum(G[0].map((x,j)=>sg(j)*x*det(minor(G,0,j)))):1n;}
+function groups(bases,shape){
+ const out=[];let off=0;
+ for(const [h,B] of bases.entries()){
+  const [k,n]=shape[h], sign=(k%2?-1:1), lanes=new Map();
+  const key=j=>n===44&&j>=16?-j:j>>2;
+  for(const [i,row] of B.entries()){
+   const supp=row.flatMap((x,j)=>x?[j]:[]),t=key(supp[0]);ok(supp.length&&supp.every(j=>key(j)===t),"nonlocal basis row");
+   if(!lanes.has(t))lanes.set(t,[]);lanes.get(t).push([off+i,row.map(BigInt)]);
+  }
+  for(const [t,C] of lanes){
+   const eps=t<0?0:sign;
+   const H=C.map(([,u])=>C.map(([,v])=>5n*dot(u,v)+(eps===1?5n:eps===-1?-1n:0n)*sum(u)*sum(v)));
+   const d=det(H),adj=H.map((r,i)=>r.map((_,j)=>sg(i+j)*det(minor(H,j,i))));
+   ok(d>0n&&adj.every((r,i)=>r.every((_,j)=>sum(r.map((x,k)=>x*H[k][j]))===(i===j?d:0n))),"wrong Gram adjugate");
+   out.push({ix:C.map(x=>x[0]),H,eps,d,adj});
+  }
+  off+=B.length;
+ }
+ ok(off===456,"wrong endpoint rank");return out;
+}
+function gcd(a,b){if(a<0n)a=-a;while(b)[a,b]=[b,a%b];return a;}
+function Q(a,b){const g=gcd(a,b);return [a/g,b/g];}
+const add=([a,b],[c,d])=>Q(a*d+b*c,b*d),mul=([a,b],[c,d])=>Q(a*c,b*d);
+const poly=()=>Array.from({length:5},()=>[0n,1n]);
+function receipt(M,S,T,w){
+ const HS=poly(), lower=poly();
+ let wt=0, cnt=0;
+ for(const U of S)for(const V of T){
+  const A=U.ix.map(i=>V.ix.map(j=>M[i][j]));
+  if(!A.some(r=>r.some(Boolean)))continue;
+  const K=A.map(r=>A.map(s=>sum(r.map((u,h)=>u*dot(V.H[h],s)))));
+  const v=sum(U.adj.map((r,i)=>dot(r,K[i]))), k=2+V.eps-U.eps;
+  ok(v>0n,"negative nonzero trace contribution"); cnt++;
+  HS[k]=add(HS[k],Q(v,U.d));
+  const i=U.ix.indexOf(w);
+  if(i>=0){ok(U.eps===0&&U.H[i][i]===5n,"wrong scalar witness");wt++;lower[k]=add(lower[k],Q(K[i][i],5n));}
+ }
+ ok(wt>0,"empty witness");return {HS,lower,cnt};
+}
+const l=6309n,h=6310n,d=10000n;
+function posPow(a,b,k){return k>=0?[a**BigInt(k),b**BigInt(k)]:[b**BigInt(-k),a**BigInt(-k)];}
+function endpoint(A,upper){
+ return A.reduce((s,x,i)=>add(s,mul(x,posPow((i>=2)===upper?h:l,d,i-2))),[0n,1n]);
+}
+function main(files){
+ ok(10n*l**5n<d**5n&&10n*h**5n>d**5n,"invalid bracket");
+ const R=quarter(...files), F=R.F,I=exactInverse(F), S=groups(R.P,R.shape),T=groups(R.X,R.shape);
+ ok(R.P[0][7].every((x,k)=>x===+(k===17))&&R.X[6][23].every((x,k)=>x===+(k===31)),"wrong witness raw axes");
+ const f=receipt(F,S,T,7),g=receipt(I,T,S,127);
+ const out={certificate:{trail:R.trail,checks:R.checks,live:R.live,peak:R.peak},scaleBounds:["6309/10000","6310/10000"],forward:f,inverse:g};
+ for(const [z,HSlo,HShi,OpLo] of [[f,164n,165n,26n],[g,816n*10n**20n,817n*10n**20n,25n*10n**21n]]){
+  z.HSSqBounds=[endpoint(z.HS,false),endpoint(z.HS,true)];
+  z.witnessSqLower=endpoint(z.lower,false);
+  const [[a,b],[c,d]]=z.HSSqBounds,[x,y]=z.witnessSqLower;
+  ok(a>HSlo**2n*b&&c<HShi**2n*d&&x>OpLo**2n*y,"incorrect asserted norm bounds");
+ }
+ return out;
+}
+if(require.main===module){
+ const paths=process.argv.slice(2);
+ ok(paths.length===pins.length,"usage: node this.js complementary.js integral.js exceptional.js clean.js complementary.json");
+ const files=paths.map((path,i)=>{
+  const raw=fs.readFileSync(path), hash=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+  ok(hash===pins[i],"incorrect pinned blob "+path);return raw.toString("utf8");
+ });
+ console.log(JSON.stringify(main(files),(_,x)=>typeof x==="bigint"?String(x):x,2));
+}
