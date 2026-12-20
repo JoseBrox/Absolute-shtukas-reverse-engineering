@@ -4,6 +4,8 @@ The [six-edge construction for the sole-positive words](sixteen-letter-common-si
 
 The exact native nonquarter first–second score law holds on \(U\ge5\); below \(5\) this construction retains the earlier quadrant comparisons and a fixed fraction of the native measure, not the full law. The full actual first-score vector is **not** asserted to be equal between words with different quarter edges: only the nonquarter reads are taken from the common record.
 
+The [larger native region](sixteen-letter-native-right-and-thick-left-retention.md) retains the whole right tail from $U\ge3.42$ and more than $7.92\%$ of every far-left tail, while keeping all one-edge quadrant comparisons.
+
 ## Extending the common private record
 
 For each of the sixteen words start with a private copy of that word's entire literal six-component second-score law. Opposite coordinates are independent. If an edge is negative or mixed, attach the appropriate modified conditional native first-score row of the previous construction. At a positive-quarter edge put a private auxiliary first-score row of law \(\pi\), the common nonquarter first-score law, independently of its private second score. Neither of the two private scores at a quarter edge will be displayed as its actual score.
