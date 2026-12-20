@@ -42,3 +42,5 @@ Over the local DVR \(R=\mathcal O_{C,P}\) at a closed fixed point (or its comple
 [Exact finite-field replay](../../computations/elliptic-five-evaluation.js).
 
 The [three-evaluation comparison](elliptic-five-triple-evaluation.md) adds the shifted pair and the full simultaneous image on the same curve. It distinguishes a pairwise lift from a joint lift and records the exact maps a native specialization must preserve.
+
+For $y^2=x^3-x$ at $5$, [the integral pole-graded construction](elliptic-five-pole-graded-evaluator.md) now builds both evaluation maps from one set of coefficient multiplication laws. Explicit localization recovers the actual charts and Frobenius pullbacks after reduction, with cokernel lengths $8$ and $32$. This gives the analogue on this one curve; it does not supply a general intrinsic localization theorem or integral Frobenius. The naive power map already fails modulo $25$.

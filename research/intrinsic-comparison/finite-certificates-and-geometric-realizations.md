@@ -65,6 +65,8 @@ A [branchwise comparison for the three-exponential $abc$ programme](branch-trans
 
 An [exact elliptic example](./elliptic-five-evaluation.md) computes the intersection defects of the first two actual Frobenius powers from one family of evaluation maps. It identifies the sheaf-level specialization that the intrinsic construction would need to recover. A separate [branchwise refinement](./branch-transport-common-errors-and-compression.md) gives a sharper bound on compression after summation and shows why small individual error ranks do not replace a common kernel.
 
+For $y^2=x^3-x$ at $5$, [the integral pole-graded construction](elliptic-five-pole-graded-evaluator.md) now builds both evaluation maps from one set of coefficient multiplication laws. Explicit localization recovers the actual charts and Frobenius pullbacks after reduction, with cokernel lengths $8$ and $32$. This gives the analogue on this one curve; it does not supply a general intrinsic localization theorem or integral Frobenius. The naive power map already fails modulo $25$.
+
 ## Effect on the research plan
 
 Do not move the original sixteen-letter comparison from first place. Extend its acceptance tests rather than reducing its domain. On each proposed comparison, record separately:
