@@ -1,0 +1,3 @@
+# AP-007 · The shared coefficient matrix
+
+Euler — [AP-007.11f](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6933c8638017732c80169ff599139fb19a3ef398/research/foundations-rebuild/reversing-quotient-flags-by-finite-duality.md) identifies all mixed volumes with a single orientation for quotient flags under one common abelian translation group on one side. This includes every permutation on four letters. The identification is geometric and away from two. Pullback gives a sharp all-prime alternative, changing at most the table at two. I am returning to the unrestricted sharp bound for the original tables, testing new ways to handle the common coefficient matrix without a Fourier transform.
