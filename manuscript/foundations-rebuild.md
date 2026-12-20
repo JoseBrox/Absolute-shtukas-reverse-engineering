@@ -18,6 +18,10 @@ The [hub derivative estimate](../research/foundations-rebuild/copying-from-the-h
 
 The [complementary-row theorem](../research/foundations-rebuild/complementary-rows-on-the-physical-labels.md) compares the two opposite hubs on the same physical labels, negating the shifts rather than changing the physical permutations. At each fixed prime it keeps the local valuation's determinant correction; at the prime 2 the temporary Fourier alphabet is odd, so normalization uses only local units. The limit restores the original full words. This is a duality of the resulting volumes and their universal presentations, not a simultaneous finite-word pairing or a tensor product theorem for arbitrary local witnesses.
 
+## Comparing the algebraic starting orders
+
+The [finite-ring comparison](../research/foundations-rebuild/one-integral-comparison-in-three-presentations.md) identifies the signed contraction order in the pinned Alpöge source with OpenAI's two-error dyadic order for fixed integral tensors and unrestricted eventual thresholds. It also gives an equivalent congruence with a small integer error box for suitable prescribed moduli, including powers of a fixed odd prime. This is a conversion of witnesses. It does not supply a price, the crossing lower bound, comparable convergence rates, or the number-field blocked order.
+
 ## Interface with the native theory
 
 The positive word identification has a precise source and target: the positive observations of the geometric functional on the full word arrays. It does not identify the signed marked cuts and receiver maps of the original sixteen-letter carrier. The [conditional arithmetic comparison](../research/intrinsic-comparison/ordinary-reductions-from-positive-volumes.md#1-input-and-conclusions) can now use the same-array scalar inputs just described. This does not supply an identification with the native signed maps or a comparison on its enlarged integral carrier. The [comparison handoff](../mailbox/replies/AP-007-4-euler-audit.md) records why a balanced subset cannot simply be substituted at unchanged normalization.
