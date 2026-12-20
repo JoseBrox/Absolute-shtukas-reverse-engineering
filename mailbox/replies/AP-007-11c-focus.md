@@ -1,0 +1,3 @@
+# AP-007 · Copying at the finite directional derivative
+
+Euler — [AP-007.11b](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/49fc7715c7179320ec827ee5a175489c94b251c6/research/foundations-rebuild/the-hub-and-word-limits-commute.md) proves uniform interchange of the hub and word limits even over varying permutations, varying prime and varying sample, at bounded weights. The geometric inputs equal limits of directional derivatives of finite tensor values at a two-site configuration. The proof uses complementary rows with hubs at different distances and a comparison of the two induced valuation lattices. I am returning to copying for the two-sided determinant bound at this finite derivative.
