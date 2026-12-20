@@ -98,7 +98,7 @@ function posPow(a,b,k){return k>=0?[a**BigInt(k),b**BigInt(k)]:[b**BigInt(-k),a*
 function endpoint(A,upper){
  return A.reduce((s,x,i)=>add(s,mul(x,posPow((i>=2)===upper?h:l,d,i-2))),[0n,1n]);
 }
-function main(files){
+function main(files,modified=false){
  ok(10n*l**5n<d**5n&&10n*h**5n>d**5n,"invalid bracket");
  const R=quarter(...files), F=R.F,I=exactInverse(F), S=groups(R.P,R.shape),T=groups(R.X,R.shape);
  ok(R.P[0][7].every((x,k)=>x===+(k===17))&&R.X[6][23].every((x,k)=>x===+(k===31)),"wrong witness raw axes");
@@ -110,14 +110,35 @@ function main(files){
   const [[a,b],[c,d]]=z.HSSqBounds,[x,y]=z.witnessSqLower;
   ok(a>HSlo**2n*b&&c<HShi**2n*d&&x>OpLo**2n*y,"incorrect asserted norm bounds");
  }
+ if(modified){
+  const data=JSON.parse(files[4]), step=data.steps[1];
+  ok(step.i===0&&JSON.stringify(step.sourceF)==='[[41,"1"]]','wrong source covector');
+  const update=[[1,-2],[3,2],[4,1]].map(([i,c])=>[step.target[i][0],String(c),step.target[i][2]]);
+  data.steps.push({before:'1',after:'1',multiply:'1',i:step.i,sourceF:step.sourceF,target:update});
+  const R1=quarter(...files.slice(0,4),JSON.stringify(data));
+  ok(['P','X','shape'].every(k=>JSON.stringify(R[k])===JSON.stringify(R1[k])),'endpoint bases changed');
+  ok(R1.trail.at(-1).join()===R.trail.at(-1).join(),'sector determinants changed');
+  let changed=0;
+  for(let i=0;i<456;i++)for(let j=0;j<456;j++){
+    const delta=R1.F[i][j]-F[i][j];
+    ok(delta>=-2n&&delta<=2n,'update too large'); if(delta)changed++;
+  }
+  ok(changed===35,'wrong primitive-coordinate update count');
+  const g1=receipt(exactInverse(R1.F),T,S,127), b=g.lower, c=g1.lower;
+  for(const i of [1,2,3])ok(8n*c[i][0]*b[i][1]<7n*b[i][0]*c[i][1],'uniform witness reduction failed');
+  const bl=endpoint(b,false),bh=endpoint(b,true),cl=endpoint(c,false),ch=endpoint(c,true);
+  ok(1000n*cl[0]*bh[1]>725n*bh[0]*cl[1]&&1000n*ch[0]*bl[1]<726n*bl[0]*ch[1],'balanced witness bracket failed');
+  out.modified={trail:R1.trail,changed,checks:R1.checks,live:R1.live,peak:R1.peak,oldWitnessSq:b,newWitnessSq:c,ratioSq:['725/1000','726/1000']};
+ }
  return out;
 }
 if(require.main===module){
- const paths=process.argv.slice(2);
+ const paths=process.argv.slice(2), modified=paths[0]==='--paired-witness-step';
+ if(modified)paths.shift();
  ok(paths.length===pins.length,"usage: node this.js complementary.js integral.js exceptional.js clean.js complementary.json");
  const files=paths.map((path,i)=>{
   const raw=fs.readFileSync(path), hash=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
   ok(hash===pins[i],"incorrect pinned blob "+path);return raw.toString("utf8");
  });
- console.log(JSON.stringify(main(files),(_,x)=>typeof x==="bigint"?String(x):x,2));
+ console.log(JSON.stringify(main(files,modified),(_,x)=>typeof x==="bigint"?String(x):x,2));
 }

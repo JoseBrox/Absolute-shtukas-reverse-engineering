@@ -21,3 +21,5 @@ The non-solved inputs cannot recover these directions: the old scalar \(W\) inpu
 ## Deterministic replay
 
 Run `node sixteen-letter-fixed-W-primal-OR-obstruction.js .` (Node 18 or later) from this directory. The script tests the Git blob IDs of all inputs before rebuilding the pinned constructions. Use the named files at [d71e5ad5](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/d71e5ad5236d6da8576579a8b846858c11c848cc), except for the relative-\(U\) graph engine pinned at [1f9bd143](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/1f9bd143eea1573de5f421f2506e09b386d5c079). The expected output has `fixedWBlind:12`, `tested:119376` and `allZero:true`.
+
+The [independent true-dual test](sixteen-letter-fixed-W-dual-OR-obstruction.md) also excludes the individually U-balanced natural true-dual receivers, with a different receiver census.
