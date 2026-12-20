@@ -19,7 +19,7 @@
 
 ## Audit and integration queue
 
-Snapshot: [Persistent outbox \(48485e3\)](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/48485e3abaedc8486ebb5d6b2154abf35f74b621) and [Boltzmann outbox \(2f409de\)](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/2f409dea8f3eaff41980c0e7896e88523be4481a). Do not merge either outbox as a unit: their comparison base predates substantial main work and “added” paths in a branch comparison can already exist on main.
+Snapshot: [Persistent outbox \(9206bcb\)](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/9206bcb90ac9726d7dbe0020decc5f0cac048158) and [Boltzmann outbox \(2f409de\)](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/2f409dea8f3eaff41980c0e7896e88523be4481a). Do not merge either outbox as a unit: their comparison base predates substantial main work and “added” paths in a branch comparison can already exist on main.
 
 | Packet | Status and next proof obligation |
 | --- | --- |

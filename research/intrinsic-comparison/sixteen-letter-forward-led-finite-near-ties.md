@@ -47,4 +47,16 @@ In the first strip normalize the inverse relative weight to \(P_+/X_-=1\) and di
 
 The exact replay uses the same five immutable native inputs, still checks the integral inverse identities, and computes nine rational certificates and both strips. It also checks 36 configurations with each retained pair imbalanced by \(2^{200}\), using weighted **global** old projection maxima, not the matching comparison used in the theorem.
 
-Run [the replay](sixteen-letter-forward-led-finite-near-ties.js) with the [conditioning source at the independent replay pin](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/64cb6fa3728cc608f0f2c832be97e3dc2bfac9a6/research/intrinsic-comparison/sixteen-letter-eight-donor-actual-root-conditioning.js) first and the same five arguments as that source, in its listed order. The script rechecks the six git blob identities locally before running.
+Run [the replay](sixteen-letter-forward-led-finite-near-ties.js) with the pinned conditioning checker and the five native data files in this order; omit the old `--paired-witness-step` flag, since the wrapper installs the correction itself:
+
+```sh
+node sixteen-letter-forward-led-finite-near-ties.js \
+  sixteen-letter-eight-donor-actual-root-conditioning.js \
+  sixteen-letter-eight-donor-complementary-transpose.js \
+  sixteen-letter-eight-donor-integral-isomorphism.js \
+  sixteen-letter-exceptional-graph-coordinate-fourth-head-unit.js \
+  sixteen-letter-degree-one-clean-orbit-fourth-head-unit.js \
+  sixteen-letter-eight-donor-complementary-transpose.json
+```
+
+The [conditioning source pin](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/64cb6fa3728cc608f0f2c832be97e3dc2bfac9a6/research/intrinsic-comparison/sixteen-letter-eight-donor-actual-root-conditioning.js) and its input blobs are checked before running.
