@@ -2,6 +2,8 @@
 
 On the original two-positive word \(++--\), retain the actual quarter anti-quantile input and its accepted native output law on edge \(12\). Retain also the one-edge fine-spectator comparisons on the pure mixed edge \(13\). These requirements are incompatible with full adjacent quarter–mixed upper domination on a **common scalar score model**. The mixed output need not be independent of the quarter first score: it is enough that a particular mixed upper cut has at least its literal product mass with the actual fine positive score at site 2. Thus changing only the output tie is not the fundamental restriction.
 
+A [later construction](sixteen-letter-full-second-score-panels-with-quarter-exteriors.md) removes the adjacent second-score failure by replacing the quarter first-score input, rather than preserving the old unconditional anti-quantile flag. The limitation proved here applies to the present input rule.
+
 ## Which earlier comparison is used
 
 Write \(x_1,x_2\) for the actual positive half-normal scores and \(a_3,a_4\) for the actual negative magnitudes on the specified word. The literal scores are \(Q=(x_1+x_2)/\sqrt2\) and \(M=(x_1-a_3)/\sqrt2\). The adjacent equal-threshold comparison at level \(d>0\), with exact individual scores, forces \(M'>d\) to imply \(Q'>d\) almost surely: the literal upper intersection already has the maximal possible mass \(\Pr(M>d)\).
