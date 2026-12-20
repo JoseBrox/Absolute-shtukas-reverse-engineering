@@ -82,6 +82,8 @@ On the fixed repaired OR3/K carrier, [the exact overlap rule](../research/founda
 
 [One actual pole move](../research/foundations-rebuild/moving-the-labelled-or3-k-pole.md) now carries the rebuilt OR3/K receiver, signed maps and all-depth return from pole 8 to pole 1 while retaining the fixed named boundary. The eight changed-parity form labels cannot be held numerically fixed; this is not a reconstruction of the ambient release.
 
+[Mixed-depth receiver sharing](../research/foundations-rebuild/mixed-depth-sharing-between-rebuilt-or3-charts.md) works across the three pole-fixed rebuilt charts after independently recalibrating each short-weight return kernel. Literal sharing uses receiver-specific common depths and can force a shallow probe to vanish without constraining the deeper bit. At 7, changing just one shared depth can destroy a joint match while each marginal still passes.
+
 [The determinant-one synthesis](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) now reaches the complete named U/W/I benchmark on the original raw carrier, with prescribed incidence, companion heads and target rows. It produces two different units with the same marked readings, so those readings do not determine the unmarked matrix or derive it from scalar scores.
 
 [The marked repair weight lattice](../research/foundations-rebuild/the-weight-lattice-for-one-marked-k-or3-return.md) now derives the numerical criterion for the prescribed single-A-receiver family. It reproduces both prime checks with a four-block one-receiver repair, at larger peak, or keeps two receivers and the total peak while lowering the B weights. This is not a global optimization across other block shapes.
