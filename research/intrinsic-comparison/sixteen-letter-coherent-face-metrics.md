@@ -86,3 +86,7 @@ text({rationalGramChecks:n,minRhoHalf:"lambda^2=4/3",q41:"orthogonal E4"});
 ```
 
 **Bounded versus lossless.** Within this particular preset one-parameter metric family, if one is allowed to choose a single graph for that specified G_ρ, t=0 and integral s nearest to −ρ always give local D≤½log(4/3), with equality only at |ρ|=1/2. For |ρ|≤1/2 use ρ²/(1−ρ²)≤1/3; for |ρ|≥1/2 use (1−|ρ|)/(1+|ρ|)≤1/3. Thus positive error at rank40 is a lossless-condition obstruction, not the failure of every finite uniform tolerance on this fixed family. Independent stage-by-stage minimizers do not automatically define a coherent section if the physical overlaps or dominant metric change. For the fixed Gρ and the chosen graph, orthogonal replication preserves the stated normalized product cost without growth.
+
+## Comparison with released norms and heights
+
+Two ordinary coefficient embeddings can [agree on the observed quotient metrics but disagree on their common refinement](sixteen-letter-frobenius-refinement-metrics.md). Separately, [the released height normalization](sixteen-letter-released-height-calibration.md) shows why unscaled ordinary reductions of the two diagonals cannot serve as its local windows.
