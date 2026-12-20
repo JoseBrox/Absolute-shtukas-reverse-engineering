@@ -62,6 +62,8 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 ## Interface with the native theory
 
+[The moved OR3/K overlap](../research/foundations-rebuild/a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) independently rebuilds the two local charts for the physical swap of axes 1 and 2, and compares their full 181-reader matrices over the integers. The old 85-reader boundary and short repair weights are fixed. The stale detectors and released-head raw addresses fail in the new chart, so the fixed-template obstruction remains distinct.
+
 [The held-out signed reading](../research/foundations-rebuild/a-held-signed-entry-as-a-free-integral-parameter.md) now has an exact insufficiency result: a receiver-preserving source change identifies every linear witness test on the declared cut-and-receiver interface, even with the whole comparison graph present, while the unanchored reading takes any integer value. Adding one oriented source port detects it. The result does not cover an independently observed ambient natural head or the positive real metrics.
 
 [The determinant-one synthesis](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) now reaches the complete named U/W/I benchmark on the original raw carrier, with prescribed incidence, companion heads and target rows. It produces two different units with the same marked readings, so those readings do not determine the unmarked matrix or derive it from scalar scores.

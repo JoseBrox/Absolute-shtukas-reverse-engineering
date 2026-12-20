@@ -94,6 +94,8 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 
 ## Concrete acceptance tests for the first-definition rebuild
 
+**Moved33: one relative chart overlap (Outstanding).** [The independently rebuilt pair](../research/foundations-rebuild/a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) preserves the exact entry-11 stable return, signed mates and dyadic readouts at every depth for one physical swap. It does not relocate the pole, install a moved ambient release, or give all chart transitions.
+
 **ENTRY33: exact limitation of the named linear interface (Outstanding).** [The same-name gauge](../research/foundations-rebuild/a-held-signed-entry-as-a-free-integral-parameter.md) preserves the receiver, source cuts, carried fourth head and the full comparison graph as a relation; the held-out read still ranges over every integer. One oriented source input sees it. An independently observed ambient natural head is outside the obstruction.
 
 **UW32: original 456 named benchmark passes with supplied data (Outstanding).** [The integral synthesis](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) matches all U/W/I rows with determinant +1 on 44 forced group pairs. Two such comparators disagree on an unmarked raw entry. Deriving these inputs from equation-first scores remains open.

@@ -99,6 +99,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 48. **Recover the sharp two-cut rates.** [The finite-ideal region](the-sharp-arithmetic-region-for-two-matrix-cuts.md) gives the full unequal-alphabet region and homogeneous sum costs, including the equal-size exponent √2. Its lower bound allows arbitrarily large moduli under the stated precision conditions.
 
+49. **Move one physical chart and preserve its marked return.** [The rebuilt two-chart overlap](a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) compares all 181 stable readers and both dyadic probes integrally for the physical swap, relative to the old core boundary.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
