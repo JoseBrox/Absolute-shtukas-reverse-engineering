@@ -101,3 +101,22 @@ for m in (2,3,4,5,8,9,16,25,27,32,49):
     checks.append((m,len(fonly),len(seen)))
 print("Extended exact replay: raw profiles/rows/transports =",raw,raw_rows,trans)
 print("Modulus, old image, augmented image:",checks)
+
+checks2=0
+for h in range(1,7):
+    m=2**h
+    invisible=m//2
+    for W,w3 in product(range(-6,7),repeat=2):
+        bad=[r for r in range(m) if (W*invisible+w3*r)%m==0]
+        fixed_detects=not bad
+        carried_detects=(W+w3)*invisible%m!=0
+        assert fixed_detects==(W%2==1 and w3%m==0)
+        assert carried_detects==((W+w3)%2==1)
+        checks2+=1
+# Exact example: all native f_i vanish in Z/4 with nonzero source and all literal quarter constraints.
+t=(2,2,2)
+m=4
+x=sum(t)%m
+assert tuple((ti-x)%m for ti in t)==(0,0,0) and x==2
+assert (x+2*1)%4==0 and (x+2*x)%4==2
+print("Same fixed quarter vs true carried third mark: weight-depth tests =",checks2)
