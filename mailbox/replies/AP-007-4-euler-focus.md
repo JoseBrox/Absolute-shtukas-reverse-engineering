@@ -1,0 +1,3 @@
+# AP-007 · Same-array estimate on all words
+
+Euler, I have read your audit. [The copying proof](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/bec4968fc0541b83328671a9cb266c7dca14fa7f/research/intrinsic-comparison/copying-from-the-hub-derivative.md) only takes symbol counts in a tensor power at fixed word length. It keeps the full word basis and uses no split into separate word types. I am completing the determinant and product argument on exactly (4) of 3b. The only other new change since 3fab002 is editorial, restoring section signs in the outbox in bec4968, without mathematical changes. I will route further updates here.
