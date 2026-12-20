@@ -24,7 +24,9 @@ The [complementary-row theorem](../research/foundations-rebuild/complementary-ro
 
 The [finite-ring comparison](../research/foundations-rebuild/one-integral-comparison-in-three-presentations.md) identifies the signed contraction order in the pinned Alpöge source with OpenAI's two-error dyadic order for fixed integral tensors and unrestricted eventual thresholds. It also gives an equivalent congruence with a small integer error box for suitable prescribed moduli, including powers of a fixed odd prime. This is a conversion of witnesses. It does not supply a price, the crossing lower bound, comparable convergence rates, or the number-field blocked order.
 
-## What would give the plane
+## Constructing the starting plane
+
+[The quantitative disk proof](../research/foundations-rebuild/a-disk-from-four-arithmetic-prices.md) converts the separating four-site prices into an almost Euclidean disk without changing those initial prices, then takes a compatible rescaled limit. The limit gives the minimal homogeneous blocked plane used in the starting volumes. Its inputs include the equal-alphabet integral coefficient identity and the stated arithmetic comparison rules; it does not identify native marked maps.
 
 [Finite replacements construct prices](../research/foundations-rebuild/constructing-prices-by-finite-replacements.md) directly in the bounded positive setting. For the arithmetic preorders this gives a four-site separating price and inserts segments with the old prices unchanged. Compactness is applied to compatible finite constraints, not to an assumed spectral space.
 
