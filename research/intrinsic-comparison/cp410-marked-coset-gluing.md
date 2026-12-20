@@ -25,3 +25,5 @@ This follows from the sum of the two ideals \(d_i\pi^aO+\pi^{b_i}O\). When \(d_i
 Over \(\mathbb Z_2\), for each \(h\ge2\) one chain asks \(x_0=2^{h-2}\bmod 2^{h-1}\), \(x_1=0\bmod 2^h\); the other asks \(x_1=0\bmod 2^{h-1}\), \(y_0=0\bmod 2^h\). Each lifts separately; for the second take \(x_0=x_1=0\). The common label agrees and every level below \(h\) lifts, but at \(h\) the union forces \(2x_0+x_1=2^{h-1}\bmod 2^h\), a contradiction. Thus overlap agreement does not replace the exact joint test, even when the first failure is arbitrarily deep.
 
 The proof is the coset calculation above. Independent bounded direct enumeration compared simultaneous assignments with 19,567 profiles and 43,316 minimum-seam choices, including unramified, truncated ramified and equal-characteristic controls where coefficients become zero. Those checks do not extend the theorem to any other marked diagram.
+
+On the actual [positive-site-1 restriction](cp403-positive-bit1-marked-gluing.md) of the original upper CP403 witness, the retained sums have a two-label dyadic gluing obstruction and no seven-adic cycle condition.
