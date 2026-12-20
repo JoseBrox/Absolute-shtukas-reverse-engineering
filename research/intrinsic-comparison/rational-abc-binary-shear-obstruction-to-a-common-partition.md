@@ -40,3 +40,22 @@ The one-frame case of [M70770](https://github.com/Deicyde/alpoge-dec14/blob/e4d4
 Hence \(d(V,Z)\ge1/\sqrt2\), and quantization leaves a positive gap. The derived flag can still lie in a **different** model.
 
 The positive split transfer thus applies when the actual chosen translations stay in a common partition, not just when they satisfy the separate label coupling. The released callers and their residue or tangent bounds are not refuted. The next comparison must retain genuinely nonsplit joint data, or establish that a specific construction in the proof never needs the nonsplit input exhibited here.
+
+## A ternary coefficient rank that no pair diagram determines
+
+There is a separate sign-only version of the comparison. Use the actual integer flags taking values \(0,1\) according to the zero cuts \(U_1,U_2,U_3\) of \(X,Y,Z\), and take radius one. Compare them with three independent singleton inputs \(r,s,t\) on spare binary sites. Use the same three frame parameters and leave all label functions unchanged. For each of the three ordered pairs there is a finite site permutation carrying the split pair to the corresponding shear pair, fixing the label data and frame scalars. For the pairs involving the third coordinate one uses the inverse of \((r,s,t)\mapsto(r,t,r+s)\) or \((r,s,t)\mapsto(t,s,r+s)\); for the first two coordinates use the identity. Thus their entire pair-generated diagrams of actual marks, integral maps, specialization and reduction agree equivariantly. No single map of all three flags is asserted.
+
+Let \(W=(X\boxplus_2Y)/\sqrt2\). The binary shear and the swap fix the joint partition, so the pair \((W,X_i)\) has standard Gaussian correlation \(1/\sqrt2\) in each of the three actual pair models. Put \(D=W.\mathrm{step}(\Phi^{-1}(1/3))\). Then \(r(D)=2/3\), and
+\[
+  r(U_i\cap D)=\int_{1/3}^{1}u\,du=4/9 .
+\]
+This follows because the conditional probability of a nonnegative coordinate given \(W=w\) is \(\Phi(w)\). Quotienting each \(U_i\) by its intersection with \(D\) gives
+\[
+  r(U_1\vee U_2\vee U_3)
+   \le 2/3+3(1/2-4/9)=5/6.
+\]
+For the three independent singleton cuts the join has exact rank \(7/8\).
+
+At the actual coefficient stage \(e=2\) for \(N=(-1,-2,-3)\), the inverse chart requires \(c_0+N_vc_1\) in \(U_v\): the next chart coefficient is in the full row. The three-row map identifies the rational two-coefficient source with the kernel of the relation \(u_1-2u_2+u_3=0\) on \(U_1\oplus U_2\oplus U_3\). The image of that relation is the join of the three \(U_i\). Hence the actual source coefficient rank is at least \(2/3\) on the shear triple, and exactly \(5/8\) on the split triple. The gap is at least \(1/24\), despite the equivariant identification of every pair diagram. At every admitted odd prime the same bound follows from preservation of ranks and inclusion of the reduced intersection in the actual intersection of the reductions; on the split side reduction is exact on its finite partitions. At \(2\) the frame directions collide and the example is not an admitted residue comparison.
+
+This rank calculation uses a sign-only sibling of the earlier finely quantized example. It neither gives the exact shear-triple join nor concludes that three positive cuts alone cannot share a partition.
