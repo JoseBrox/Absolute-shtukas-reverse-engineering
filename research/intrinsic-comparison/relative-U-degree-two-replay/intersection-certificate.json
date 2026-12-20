@@ -1,0 +1,75 @@
+{
+  "labels": [
+    1,
+    4,
+    5,
+    9,
+    12,
+    13
+  ],
+  "source": 40,
+  "target": 66,
+  "old": {
+    "rank": 40,
+    "index": null
+  },
+  "withBothOR": {
+    "rank": 64,
+    "index": null
+  },
+  "nPivotNonunit": 1,
+  "oldRelation": [
+    [
+      "344",
+      "706",
+      "-223"
+    ],
+    null,
+    null
+  ],
+  "extension": [
+    {
+      "si": 13,
+      "type": 5,
+      "coefficients": [
+        1,
+        4,
+        0
+      ],
+      "raw": [
+        [
+          66,
+          1
+        ],
+        [
+          69,
+          4
+        ]
+      ]
+    },
+    {
+      "si": 13,
+      "type": 5,
+      "coefficients": [
+        0,
+        3,
+        1
+      ],
+      "raw": [
+        [
+          69,
+          3
+        ],
+        [
+          74,
+          1
+        ]
+      ]
+    }
+  ],
+  "completed": {
+    "rank": 66,
+    "index": "1"
+  },
+  "mod2": 66
+}

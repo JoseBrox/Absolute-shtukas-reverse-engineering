@@ -1,0 +1,425 @@
+{
+  "sourceBlob": "92da98bdf521fb6b17c369ae99a0c8670d9ace28",
+  "distinctActualFrames": 48,
+  "rawCarryPairs": 32688,
+  "perRelativeUReceiver": {
+    "primalMassB": "1/2",
+    "trueDualMassB": "1/2",
+    "availablePerSignedGraphChartB": "771680/998935"
+  },
+  "relativeDimensions": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "stockPairs": [
+    {
+      "quarter": 0,
+      "receiver": 0,
+      "primal": [
+        13,
+        7,
+        4,
+        6
+      ],
+      "dual": [
+        7,
+        13,
+        2,
+        14
+      ]
+    },
+    {
+      "quarter": 0,
+      "receiver": 1,
+      "primal": [
+        13,
+        7,
+        5,
+        6
+      ],
+      "dual": [
+        7,
+        13,
+        3,
+        15
+      ]
+    },
+    {
+      "quarter": 0,
+      "receiver": 2,
+      "primal": [
+        13,
+        7,
+        8,
+        11
+      ],
+      "dual": [
+        7,
+        13,
+        4,
+        8
+      ]
+    },
+    {
+      "quarter": 0,
+      "receiver": 3,
+      "primal": [
+        13,
+        7,
+        9,
+        11
+      ],
+      "dual": [
+        7,
+        13,
+        5,
+        9
+      ]
+    },
+    {
+      "quarter": 0,
+      "receiver": 4,
+      "primal": [
+        13,
+        11,
+        4,
+        7
+      ],
+      "dual": [
+        7,
+        14,
+        1,
+        13
+      ]
+    },
+    {
+      "quarter": 0,
+      "receiver": 5,
+      "primal": [
+        13,
+        11,
+        5,
+        7
+      ],
+      "dual": [
+        7,
+        14,
+        3,
+        15
+      ]
+    },
+    {
+      "quarter": 1,
+      "receiver": 0,
+      "primal": [
+        13,
+        11,
+        8,
+        10
+      ],
+      "dual": [
+        7,
+        14,
+        4,
+        8
+      ]
+    },
+    {
+      "quarter": 1,
+      "receiver": 1,
+      "primal": [
+        13,
+        11,
+        9,
+        10
+      ],
+      "dual": [
+        7,
+        14,
+        6,
+        10
+      ]
+    },
+    {
+      "quarter": 1,
+      "receiver": 2,
+      "primal": [
+        14,
+        7,
+        4,
+        5
+      ],
+      "dual": [
+        7,
+        15,
+        1,
+        13
+      ]
+    },
+    {
+      "quarter": 1,
+      "receiver": 3,
+      "primal": [
+        14,
+        7,
+        6,
+        5
+      ],
+      "dual": [
+        7,
+        15,
+        2,
+        14
+      ]
+    },
+    {
+      "quarter": 1,
+      "receiver": 4,
+      "primal": [
+        14,
+        7,
+        8,
+        11
+      ],
+      "dual": [
+        7,
+        15,
+        5,
+        9
+      ]
+    },
+    {
+      "quarter": 1,
+      "receiver": 5,
+      "primal": [
+        14,
+        7,
+        10,
+        11
+      ],
+      "dual": [
+        7,
+        15,
+        6,
+        10
+      ]
+    },
+    {
+      "quarter": 2,
+      "receiver": 0,
+      "primal": [
+        14,
+        11,
+        4,
+        7
+      ],
+      "dual": [
+        11,
+        13,
+        2,
+        14
+      ]
+    },
+    {
+      "quarter": 2,
+      "receiver": 1,
+      "primal": [
+        14,
+        11,
+        6,
+        7
+      ],
+      "dual": [
+        11,
+        13,
+        3,
+        15
+      ]
+    },
+    {
+      "quarter": 2,
+      "receiver": 2,
+      "primal": [
+        14,
+        11,
+        8,
+        9
+      ],
+      "dual": [
+        11,
+        13,
+        8,
+        4
+      ]
+    },
+    {
+      "quarter": 2,
+      "receiver": 3,
+      "primal": [
+        14,
+        11,
+        10,
+        9
+      ],
+      "dual": [
+        11,
+        13,
+        9,
+        5
+      ]
+    },
+    {
+      "quarter": 2,
+      "receiver": 4,
+      "primal": [
+        15,
+        7,
+        5,
+        4
+      ],
+      "dual": [
+        11,
+        14,
+        1,
+        13
+      ]
+    },
+    {
+      "quarter": 2,
+      "receiver": 5,
+      "primal": [
+        15,
+        7,
+        6,
+        4
+      ],
+      "dual": [
+        11,
+        14,
+        3,
+        15
+      ]
+    },
+    {
+      "quarter": 3,
+      "receiver": 0,
+      "primal": [
+        15,
+        7,
+        9,
+        11
+      ],
+      "dual": [
+        11,
+        14,
+        8,
+        4
+      ]
+    },
+    {
+      "quarter": 3,
+      "receiver": 1,
+      "primal": [
+        15,
+        7,
+        10,
+        11
+      ],
+      "dual": [
+        11,
+        14,
+        10,
+        6
+      ]
+    },
+    {
+      "quarter": 3,
+      "receiver": 2,
+      "primal": [
+        15,
+        11,
+        5,
+        7
+      ],
+      "dual": [
+        11,
+        15,
+        1,
+        13
+      ]
+    },
+    {
+      "quarter": 3,
+      "receiver": 3,
+      "primal": [
+        15,
+        11,
+        6,
+        7
+      ],
+      "dual": [
+        11,
+        15,
+        2,
+        14
+      ]
+    },
+    {
+      "quarter": 3,
+      "receiver": 4,
+      "primal": [
+        15,
+        11,
+        9,
+        8
+      ],
+      "dual": [
+        11,
+        15,
+        9,
+        5
+      ]
+    },
+    {
+      "quarter": 3,
+      "receiver": 5,
+      "primal": [
+        15,
+        11,
+        10,
+        8
+      ],
+      "dual": [
+        11,
+        15,
+        10,
+        6
+      ]
+    }
+  ],
+  "originalScalarPairOmissionsQuarter": {
+    "2,6": 12,
+    "2,10": 12,
+    "2,12": 4,
+    "2,9": 2,
+    "2,8": 2
+  },
+  "originalScalarPairOmissionsInB": {
+    "2,6": 48,
+    "2,10": 48,
+    "2,12": 16,
+    "2,9": 8,
+    "2,8": 8
+  },
+  "naturalScalarPairWeightB": "1396800/28541"
+}

@@ -2,6 +2,9 @@
 
 **Result.** Adding two original scalar lines makes this specified relative comparison square of size 140 per group, but the largest rank with the first and fourth projections fixed is 134. The bound is attained with 134 unit Smith factors. The rank deficiency is not a failure of the previously verified incoming surjection; it concerns a unit on the entire enlarged relative source and target.
 
+
+A [different original allocation](sixteen-letter-integral-relative-U-with-degree-two-donors.md) attains an integral isomorphism on the relative $U$ cut using degree-two graph inputs and a revised scalar panel. That positive allocation does not change the fixed-inventory obstruction proved below.
+
 ## Original slots and relative dimensions
 
 Use the verified [entry-bound-nine integral comparison](sixteen-letter-eight-donor-small-integral-isomorphism.md) \(A:P_S\to X_S\), with its actual unchanged \(U=A_1\cap A_5\cap A_{13}\) incoming panel. The packet \(S\) comprises the original paired exceptional E0/E1 and approved A/J clean charts (8 signed gauge types, counts \((4,4,2,2,1,1,1,1)\)). Its relative source and target have dimensions \(90\to128\). The source complement here includes the actually used 34 natural scalar-panel donors, the two additional \(\{2,8\}\)-omitted scalar lines for the \(U,W\) intersection, the six normal-12 primal tensor-square donors and six normal-3 primal tensor-square donors. This is the present active donor allocation, not all original available complement types. All companions stay fixed and strictly literal as in the accepted maps.
