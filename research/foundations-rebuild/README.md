@@ -42,3 +42,9 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 17. **Test a supplied triangle price for extension.** [The sharp-star criterion](when-a-three-site-price-is-euclidean.md) characterizes when a specified three-site price with equal wires fills an isometric equilateral triangle. The triangle's prices are then determined. Coherent nested data can give a plane, but the result does not supply starting arithmetic data.
 
 18. **Round arithmetic maps without an auxiliary field.** [The conditional integer table](conditional-rounding-of-integral-maps.md) keeps designated averages exact while limiting errors, so a short sum of integral local maps can replace the auxiliary-field trace in the arithmetic step. It preserves residual bounds supplied by the geometry; it does not produce the geometry.
+
+19. **Keep just three sites for the geometric tests.** [The retained-site estimates](three-retained-sites-for-the-height-comparison.md) replace a stored boundary mesh by three anchor prices. They control microscopic tile values in mean, starting from a minimal homogeneous blocked plane.
+
+20. **Obtain the height obstruction over the base field.** [The comparison proof](a-three-site-height-obstruction-over-the-base-field.md) combines the three-site estimates and conditional rounding while keeping the prescribed blocks. No auxiliary number-field trace is needed.
+
+21. **Choose the prime laws together.** [The joint construction](construction-of-the-joint-prime-prices.md) works at all finite places and keeps the chosen geometric plane fixed through field extensions. Initial geometry and native marked transfer are still separate obligations.
