@@ -53,3 +53,5 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 1. On the original 16 letters, recover the actual named paired-core restrictions and true receiver adjoints, and distinguish a signed commuting map from a primitive isomorphism of the full carrier.
 2. Explain why additional readers at 2 can be radical while a factor at 7 changes the return, and reproduce the marked all-prime repair without changing the domain. Do not equate any finite numerical rank with a literal map.
 3. State where absolute volume, local scalar inputs and disjoint product laws come from. The AP-006.14 series recovers conditional consequences; AP-007 need not assume those existence inputs forever, but a new definition must specify which it has actually derived.
+ 
+The [native dyadic reader calibration](../research/intrinsic-comparison/sixteen-letter-max11-k-prime-seven-four-copy-repair.md#hidden-variable-observations-on-a-native-dyadic-receiver) gives two hidden bits per rank-16 return fibre, distinguishes direct reduction from equation pullback, and tests shared versus genuinely disjoint receivers without asserting an arbitrary local product.

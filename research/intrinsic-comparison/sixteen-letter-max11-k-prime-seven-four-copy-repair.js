@@ -344,7 +344,7 @@ const stable = O.map((X,j)=>{
   assert0(testers.every(r=>no0([vp(r,S.Q[1]).map(z=>z%2n)])&&S.ann[3].concat(C).every(c=>dot0(r,c)%2n===0n)&&dot0(r,f3)===0n&&dot0(r,phi)===0n),'extra readers not radical');
   assert0(smith0(D.concat(testers)).filter(x=>BigInt(x)%2n===1n).length===18,'extra readers dependent');
  }
- return {D,K:D.map(icoords(T[j],n)),sf};
+ return {D,K:D.map(icoords(T[j],n)),sf,C};
 });
 const QH=[3,6,5].flatMap((num,t)=>Array.from({length:num},(_,i)=>stable[t].K.map((row,k)=>{
  const w=Array(GG.length).fill(0n);
@@ -425,6 +425,60 @@ for(let i=1;i<5;i++)for(const j of [0,4]){
 const fixFactors=altSM(Hfix).map(String);
 assert0(checks===98304&&peak===590n&&fixFactors.join()===Array(8).fill('1').join(),'wrong four-copy repair');
 receipts.push({label:'prime-seven-four-copy-repair',checks,peak:String(peak),factors:fixFactors,zero:165,dyadicExtraRadical:12});
+const obs=[vec(64,[12,36],[44]),vec(64,[33,36],[37])];
+const src=[vec(64,[12,14,36,38,42],[10,34,44,46]),
+ vec(64,[11,12,26,29,35,36,51,52],[10,13,27,28,34,37,50,53])];
+const cb=icoords(markSpan(big(Sd.marks[2]),64),64);
+for(let i=0;i<2;i++){
+ cb(src[i]);cb(obs[i]);
+ assert0([1,5,13].every(l=>Sd.ann[l].every(w=>!dot0(src[i],w))), 'actual U');
+ assert0(eq0([vp(src[i],Sd.Q[2])],[obs[i].map(x=>2n*x)]),'actual fourth head certificate');
+ assert0(z2.every((w,j)=>dot0(w,obs[i])===-(BigInt(i===j))),'literal tester read');
+ assert0(!dot0(z2[i],f3)&&!dot0(z2[i],phi)&&[A83,A91,A95,b].every(v=>!dot0(z2[i],v)),'probe tester is not radical for the actual return');
+}
+const rawA=tr(S.Q[1]).concat(S.ann[3],stable[1].C);
+function obsLogImage(A,h){
+ const q=1n<<BigInt(h), rem=x=>(x%q+q)%q, B=A.map(r=>r.map(rem));
+ const m=B.length,n=B[0].length;
+ const val=x=>{if(!x)return h;let j=0;while(!(x&1n)){j++;x>>=1n;}return j;};
+ const inv=x=>{let a=q,b=x,c=0n,d=1n;while(b){let u=a/b;[a,b]=[b,a-u*b];[c,d]=[d,c-u*d];}assert0(a===1n,'unit');return rem(c);};
+ let out=0;
+ for(let k=0;k<Math.min(m,n);k++){
+  let b=h,i0=-1,j0=-1;
+  scan:for(let i=k;i<m;i++)for(let j=k;j<n;j++){let v=val(B[i][j]);if(v<b){b=v;i0=i;j0=j;if(!b)break scan;}}
+  if(i0<0)break;
+  [B[i0],B[k]]=[B[k],B[i0]];
+  for(let i=k;i<m;i++)[B[i][j0],B[i][k]]=[B[i][k],B[i][j0]];
+  const d=1n<<BigInt(b), unit=inv(B[k][k]/d);
+  for(let j=k;j<n;j++)B[k][j]=rem(B[k][j]*unit);
+  for(let i=k+1;i<m;i++){assert0(B[i][k]%d===0n,'minimum pivot');let u=B[i][k]/d;if(u)for(let j=k+1;j<n;j++)B[i][j]=rem(B[i][j]-u*B[k][j]);}
+  out+=h-b; // implicit right-column clearing does not change trailing block
+ }
+ return out;
+}
+const ppChecks=[];let depthPairs=0;
+for(let h=1;h<=7;h++){
+ const rank=obsLogImage(rawA,h),floor=1n<<BigInt(h-1),q=2n*floor;
+ assert0(64*h-rank===16*h+2&&obsLogImage(rawA.concat(obs),h)-rank===2,'actual native observed image');
+ const vals=new Set;
+ for(let t=0;t<4;t++){
+  const r=z2[0].map((x,i)=>floor*(BigInt(t&1)*x+BigInt(t>>1)*z2[1][i]));
+  assert0(rawA.every(v=>dot0(v,r)%q===0n),'actual finite witness');
+  vals.add(obs.map(v=>String((dot0(v,r)%q+q)%q)).join());
+ }
+ assert0(vals.size===4,'all values attained');
+ for(let k=1;k<h;k++){
+  const sc=1n<<BigInt(h-k), step=1n<<BigInt(k);
+  assert0(obsLogImage(rawA.concat(obs.map(r=>r.map(x=>sc*x))),h)===rank,'no direct reduced observations');
+  const inputs=rawA.map(r=>r.map(x=>sc*x).concat([0n,0n]));
+  const out=obs.map((r,j)=>r.concat(j?[0n,step]:[step,0n]));
+  assert0(obsLogImage(inputs.concat(out),h)-obsLogImage(inputs,h)===2*(h-k+1),'whole pp pullback');
+  depthPairs++;
+ }
+ ppChecks.push({h, kernel:64*h-rank, observation:2, separateCopies:vals.size**2, identicalReceiver:vals.size});
+}
+receipts.push({label:'dyadic-pp-observation',depthPairs,ppChecks});
+
 
 return receipts;
 })();
