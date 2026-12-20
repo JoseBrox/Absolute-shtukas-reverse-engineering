@@ -71,6 +71,8 @@ The [weighted-frame metric calculation](metric-elimination-and-ramification.md) 
 
 The [absolute logarithmic differential comparison](absolute-logarithmic-transport.md) identifies the tame Euler coefficient before residue-field reduction and gives a kernel modification compatible with wild extension. It also recovers the good-place tangent congruence from Glazer’s short-vector inputs, not the global tangent theorem or an intrinsic proof of Vojta.
 
+The [stratified tangent comparison](stratified-tangent-tensors.md) gives one finite partition for every tensor degree, conditional on the source’s effective tangent theorem. The [simultaneous Leibniz calculation](simultaneous-integral-leibniz.md) determines the exact lattice and the contribution of a prime in a moving quotient. Its short integral bases and logarithmic bounds use the same external input; they concern relative, not raw, prime coefficients.
+
 ## Effect on the research plan
 
 Do not move the original sixteen-letter comparison from first place. Extend its acceptance tests rather than reducing its domain. On each proposed comparison, record separately:

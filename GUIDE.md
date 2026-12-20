@@ -59,6 +59,8 @@ There is a concrete [elliptic experiment](research/intrinsic-comparison/elliptic
 
 Returning to the sixteen words, the [adjacent-face example](research/intrinsic-comparison/sixteen-letter-adjacent-face-hull.md) teaches the same lesson in another form. A section can preserve each face on its own and still fail an original cut that only appears when the faces are viewed together. The [two-cut comparison](research/intrinsic-comparison/sixteen-letter-two-endpoint-fine-cuts.md) succeeds on one fixed face; the question is how to extend it without losing any of the original marks.
 
+The [stratified tangent comparison](research/intrinsic-comparison/stratified-tangent-tensors.md) gives one finite partition for every tensor degree, conditional on the source’s effective tangent theorem. The [simultaneous Leibniz calculation](research/intrinsic-comparison/simultaneous-integral-leibniz.md) determines the exact lattice and the contribution of a prime in a moving quotient. Its short integral bases and logarithmic bounds use the same external input; they concern relative, not raw, prime coefficients.
+
 ## Where to go next
 
 - **For proofs:** [Chapter 65](manuscript/65-witt-frobenius.md) covers coefficients and Frobenius; [Chapter 66](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) covers the marked comparisons. The [status ledger](manuscript/STATUS.md) distinguishes proofs, conditional deductions and open problems.
