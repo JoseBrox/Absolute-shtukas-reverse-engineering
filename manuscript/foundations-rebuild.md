@@ -22,6 +22,10 @@ The [complementary-row theorem](../research/foundations-rebuild/complementary-ro
 
 The [finite-ring comparison](../research/foundations-rebuild/one-integral-comparison-in-three-presentations.md) identifies the signed contraction order in the pinned Alpöge source with OpenAI's two-error dyadic order for fixed integral tensors and unrestricted eventual thresholds. It also gives an equivalent congruence with a small integer error box for suitable prescribed moduli, including powers of a fixed odd prime. This is a conversion of witnesses. It does not supply a price, the crossing lower bound, comparable convergence rates, or the number-field blocked order.
 
+## What would give the plane
+
+[The two-rank finite-ring criterion](../research/foundations-rebuild/the-plane-and-two-ranks-over-finite-rings.md) isolates the dimension-two input. It asks for a superlinear lower bound at one fixed precision, along infinitely many sizes, for a scaled identity approximated by a sum of two cut factorizations with a small integer error. Under the established spectral comparison and metric tools this is equivalent to the modular plane. With a plane already available, the exponent is computed only after the size limsup and then the precision limit. This proves neither the direct lower bound without the existing geometric input nor the later blocked extension, local selection, or contraction.
+
 ## Interface with the native theory
 
 The positive word identification has a precise source and target: the positive observations of the geometric functional on the full word arrays. It does not identify the signed marked cuts and receiver maps of the original sixteen-letter carrier. The [conditional arithmetic comparison](../research/intrinsic-comparison/ordinary-reductions-from-positive-volumes.md#1-input-and-conclusions) can now use the same-array scalar inputs just described. This does not supply an identification with the native signed maps or a comparison on its enlarged integral carrier. The [comparison handoff](../mailbox/replies/AP-007-4-euler-audit.md) records why a balanced subset cannot simply be substituted at unchanged normalization.

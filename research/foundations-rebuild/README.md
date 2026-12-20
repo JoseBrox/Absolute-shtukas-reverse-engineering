@@ -11,6 +11,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 5. **Compare the starting orders.** [One integral comparison in three presentations](one-integral-comparison-in-three-presentations.md) identifies the signed and dyadic unrestricted eventual orders with a finite-ring test using a small integer error box. It does not construct an admissible price or the plane.
 
+6. **Isolate the plane input.** [The finite-ring two-rank test](the-plane-and-two-ranks-over-finite-rings.md) is equivalent to the modular plane under the cited spectral and metric ingredients. A direct superlinear lower bound at one fixed precision remains the independent construction target.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
