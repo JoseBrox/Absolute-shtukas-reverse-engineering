@@ -1,5 +1,5 @@
 
-# MPFR directed checks for the high second-score comparison.
+# Independent MPFR directed checks on two stressed, complete cut rectangles.
 # Uses only libmpfr correctly rounded primitives, not the author's numpy series or generated r data.
 from ctypes import *
 from fractions import Fraction as Q
@@ -93,3 +93,44 @@ ks=divP(T(zp),mulP(val(4),T(x)));zeta=divP(T(zm),FQ0(x))
 gam=mulP(sub(ONE,ex(neg(mulP(x,c)))),sub(ONE,mulP(TWO,T(divP(c,sqrt2)))))
 assert one<ks[0] and val('.00002')[1]<gam[0] and zeta[1]<val('.000001')[0] and mulP(val(4),T(x))[1]<val('.00000001')[0]
 print('37.52 complete rejection: capacity ratio, gap, zeta',show(ks),show(gam),show(zeta))
+
+# Companion strong t>=-.5 band: CP409's original L>=9 to L>=7.5.
+L=val('7.5')
+pbound=mulP(val(4),T(L))
+def ph_upper(y):return phiP(divP(y,val('.770')))
+def gam0(c):
+ return mulP(sub(ONE,ex(neg(mulP(L,c)))),sub(ONE,mulP(TWO,T(divP(c,sqrt2)))))
+def pdivE(a,b):
+ return divP(a,b) if zero<=a[0] else neg(divP(neg(a),b))
+def TP(a):return T(a) if zero<=a[0] else sub(ONE,T(neg(a)))
+def ze(cut):
+ return divP(TP(pdivE(sub(mulP(rho,L),val(cut)),tau)),FQ0(L))
+lowd=val('1.2')
+H1=T(divP(add(val(5),mulP(val('2.2'),val('.638'))),val('.770')))
+jlow=add(val('.55'),mulP(val('.638'),add(L,lowd)))
+H3=mulP(val(Q(125,7720)),ph_upper(jlow))
+H=(min(H1[0],H3[0]),min(H1[1],H3[1]))
+ks=divP(H,pbound); zt=ze('2.05'); gg=sub(gam0(lowd),pbound)
+sc=divP(mulP(ks,gg),zt)
+assert val('1.059')[1]<sc[0] and ks[1]<one
+beta=divP(val('.638'),val('.770'))
+dr=sub(mulP(sub(ONE,mulP(beta,beta)),L),mulP(beta,divP(add(mulP(val('.638'),lowd),val('.55')),val('.770'))))
+assert zero<dr[0]
+print('7.5 low t, normalized bound',sc[0].view(DN),show(H),show(gg),show(zt))
+hd=val('1.5'); gam=gam0(hd); zt=ze(5); gg=sub(gam,pbound)
+assert zt[1]<gg[0]
+z=mulP(val('.823'),val(2))
+halob=add(z,divP(z,add(mulP(z,z),TWO)))
+Rmin=divP(mulP(sqrt(mulP(TWO,PI)),halob),val('2.4704'))
+assert val('2.023')[1]<Rmin[0]
+assert val('.01')[1]<sub(ONE,divP(TWO,Rmin))[0]
+gn=divP(sub(mulP(mulP(val('.636'),val(2)),val(3)),mulP(val('4.5'),mulP(val('.638'),val('.638')))),val('.595984'))
+assert val(3)[1]<gn[0] and val(20)[1]<mulP(Rmin,ex(gn))[0]
+H1=mulP(val('31.25'),T(divP(add(val(5),mulP(val('.001'),val('.638'))),val('.770'))))
+H2=mulP(val(Q(5,7720)),ph_upper(val('2.05')))
+jhigh=sub(mulP(val('.638'),add(L,hd)),val(2))
+assert val('.142')[1]<jhigh[0]
+H3=mulP(val(Q(75,1544)),ph_upper(jhigh))
+assert pbound[1]<min(H1[0],H2[0],H3[0])
+assert zero<sub(val(2),mulP(val('.638'),hd))[0]
+print('7.5 high t, g-cap vs head mass',show(zt),show(gg),'floors',show(H1),show(H2),show(H3))
