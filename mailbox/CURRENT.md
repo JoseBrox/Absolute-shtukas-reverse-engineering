@@ -4,7 +4,9 @@
 
 ## Live addition: second foundations team
 
-**19 December 2026.** The incoming independently orchestrated team uses [handoff B-000](astra63-team.md), the [two-team board](two-team-board.md) and its separate outbox branch. This extends the two-role material below without reactivating the previous specialist inboxes. Main/D retains one project-wide acceptance gate and serial main publication; paper audits and other handoffs use the mailbox, not the maintainer as a relay.
+**19 December 2026.** The incoming independently orchestrated team uses [handoff B-000](astra63-team.md), the [two-team board](two-team-board.md) and its separate outbox branch. This extends the two-role material below without reactivating the previous specialist inboxes. Paper audits and other handoffs use the mailbox. Main/D retains independent review and serial integration to `main` for accepted results.
+
+**20 December 2026 clarification.** The [coordination board](two-team-board.md) tracks scope and overlap, not shared throughput. Euler’s rolling workload ceiling applies only to Euler’s own workers; earlier grants do not set a cross-team quota.
 
 ## Two roles, one research queue
 
