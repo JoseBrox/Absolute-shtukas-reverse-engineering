@@ -26,4 +26,6 @@ On rational finite grids use the earlier exact cap, rounding and rational approx
 
 This construction is not an exact literal second-score vector after the actual quarter outputs have been inserted. In a two-positive word, an actual quarter edge and an adjacent mixed edge use independent private and literal records, so their second-score covariance in this model is zero. In the literal two-edge law it is \(v/2>0\), where \(v\) is the half-normal variance and the positive endpoint is shared. Integrating upper-intersection comparisons over clipped scores would force covariance at least \(v/2\) if all such comparisons held. Thus some adjacent quarter–nonquarter tests actually fail here. Exact all-nonquarter distributions, opposite products, and the genuine quarter one-edge comparison do not remove that obstruction.
 
+A [different quarter tie](sixteen-letter-quarter-mixed-max-tie-upper-cuts.md) restores adjacent quarter–mixed domination on a fixed range of large upper cuts, but fails other cut ratios and does not settle the full adjacent law.
+
 The all-sixteen construction is a common model for the stated nonquarter marks and their carried comparisons. It does not settle adjacent quarter overlaps, undamped native nonquarter laws below \(5\), or the general arithmetic and real comparison of the master plan.
