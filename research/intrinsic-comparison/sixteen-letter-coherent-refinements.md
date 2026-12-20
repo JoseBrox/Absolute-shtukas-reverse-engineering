@@ -63,3 +63,5 @@ text({finiteDepthCases:n});
 
 
 A [real-metric test on those same marked faces](sixteen-letter-coherent-face-metrics.md) shows why integral compatibility is insufficient: one common positive metric can make every rank-$40$ section incur a positive volume cost. This is a declared test metric, not a native metric supplied by the existing CP123 comparison.
+
+The [simultaneous quotient equations](sixteen-letter-marked-quotient-equations.md) describe common lifts for one actual marked row and show why all proper-sublist tests can miss a cross-arrow relation.
