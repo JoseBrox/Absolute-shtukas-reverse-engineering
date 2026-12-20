@@ -102,3 +102,5 @@ Exact finite thresholds: choose endpoint grid weights rational and strictly log-
 [Exact rational checks](sixteen-letter-adjacent-quarter-mixed-joint-check.js) cover the numerical comparisons in the countermodel and finite conditional-order controls. The continuum proof is not a statement for arbitrary finite gridding: an exact finite exterior stage must preserve log-concavity of the endpoint grid and the stated exterior one-edge shape. The native central four-cut comparison and the original non-bit/integral comparisons remain open.
 
 The [complete weighted three-cut comparison](sixteen-letter-quarter-mixed-weighted-three-cuts.md) now treats both first cuts together with the quarter second cut at every threshold. The central four-cut comparison, and the separate three-cut test with only the mixed second score, are not asserted here.
+
+The [additional mixed second-cut regions](sixteen-letter-quarter-mixed-second-cut-regions.md) give the full four cuts at high second thresholds and a separate central comparison with the mixed second cutoff. They do not close the general central region.
