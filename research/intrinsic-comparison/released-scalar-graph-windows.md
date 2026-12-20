@@ -16,3 +16,5 @@ Exact normalization and theorem cross-check at RH I commit 25d68c071b4859f800ddb
 ## The labelled intersection
 
 Continuity of the specialization rays gives equality with the first-axis window also at $H=a_p$. This initial segment embeds in both longer windows. It has the full length of their intersection, and the length is strictly positive on any nonzero quotient, so it is the entire intersection. Translating the common window to origin $\alpha$ gives the actual first-axis segment $\Gamma_0[\alpha,\alpha+\min(H,a_p)]$. Arbitrarily long common durations suffice for saturation if all active thresholds and the queried window can be tested together.
+
+The [ordinary scalar projection formulas](scalar-graph-denominator-precision.md) give exact bounded precision, not an uncapped prime-tail bound.
