@@ -1,6 +1,6 @@
 # Nonlinear fourth-head improvement on the contaminated graph packets
 
-On the original same-sign rank-240 enlargement of each contaminated graph packet, a coupled change of two retractions increases the primitive fourth-head comparison rank from \(86\) to \(104\) of \(112\) in the primal orientation and from \(102\) to \(120\) of \(128\) in the true annihilator dual. All three first-head comparisons remain integral isomorphisms, with the three pairwise commutators and every actual carried mark preserved. The natural second-head comparison remains rectangular, of rank \(64\) on \(112\to72\) and rank \(120\) on \(128\to168\), respectively. Neither the fourth- nor the second-head comparison is complete.
+On the original same-sign rank-240 enlargement of each contaminated graph packet, a coupled change of two retractions increases the primitive fourth-head comparison rank from \(86\) to \(104\) of \(112\) in the primal orientation and from \(102\) to \(120\) of \(128\) in the true annihilator dual. All three first-head comparisons remain integral isomorphisms, with the three pairwise commutators and every actual carried mark preserved. With the natural second retraction, the second-head comparison is rectangular, of rank \(64\) on \(112\to72\) and rank \(120\) on \(128\to168\), respectively. Changing only the second retraction reaches full rank in these rectangular comparisons, as shown below. This does not give a second-head isomorphism or complete the fourth head.
 
 ## The original packet and two nonlinear changes
 
@@ -17,3 +17,18 @@ With the resulting first head fixed and the second head unchanged, add the liste
 ## Exact support and checks
 
 The full witness transports to all 12 original contaminated cosets, containing all 24 exceptional quartets and 288 distinct original raw graph charts in each sign. The [construction replay](sixteen-letter-contaminated-h240-nonlinear-fourth-head.js) and [independent replay](sixteen-letter-contaminated-h240-nonlinear-fourth-head-independent.py) check the literal image and identity, idempotences and commutators, 278,656 marked carries per sign, the full first-head determinants, both primitive fourth-head ranks, and the actual sign and slot inventory. The improvement is a whole comparison on each original packet, not only a projection onto its old part. It does not complete the general signed comparison or the sixteen-letter foundation.
+
+
+## Simultaneous improvement of the second-head comparison
+
+Keep the final first and fourth retractions above, on exactly the same packet. Add to the natural second retraction the eight integral maps specified in the [construction replay](sixteen-letter-contaminated-h240-second-head.js). Each kills the native second-head image, has image in that lattice, respects its carried marks and commutes with the two fixed retractions. Their sum therefore preserves the retraction identity. The actual partner map is now surjective on \(112\to72\); its true annihilator dual is injective with primitive image on \(128\to168\). The fourth-head ranks remain \(104\) and \(120\), and the three first-head comparisons remain integral isomorphisms. Both signs retain the same original allocation. The second-head maps are still rectangular, not isomorphisms.
+
+## Sharp fourth-head rank with these companions fixed
+
+Fix the displayed first retraction and the improved second retraction. Any alternative fourth map differs from the reference by a map that kills the native fourth-head image, lands in it, carries the same marks and commutes with both companions. Conversely these linear conditions suffice: adding such a map preserves the retraction and the two commutators.
+
+The [independent replay](sixteen-letter-contaminated-h240-second-head-independent.py) verifies the new integral comparison and reconstructs the complete rational difference space from the original marked source and target matrices. Local carried maps give \(6816\) independent variables. The two commutators give \(11716\) nonzero scalar equations of rank \(5314\); the replay checks a basis of the resulting \(1502\)-dimensional space against all original equations before projecting to the actual fourth-head comparison.
+
+Write \(A\) for the attained \(112\)-by-\(112\) comparison and \(\mathcal C\) for the projected difference space. In row convention, a generalized inverse \(G\) satisfies \(AGA=A\), and the replay checks it by integral unit reduction. Starting with \(W=\ker A\), form \(Y=\operatorname{span}_{C\in\mathcal C}WC\), check \((yG)A=y\) on a basis of \(Y\), and enlarge \(W\) by \(YG\). The successive dimension pairs \((\dim W,\dim Y)\) are \((8,37)\) and \((45,37)\). At the latter stage \(W\) is stable, and the replay verifies \(WC\subseteq WA\) for all differences. Therefore \((A+C)|_W\) has source dimension \(45\) and image dimension at most \(37\), forcing total rank at most \(104\). The attained rank is thus sharp. On the true complementary sign the rank relation is \(r_{\mathrm{dual}}=240-112-112+r\), giving the sharp bound \(120\).
+
+The upper bound is rational, for this fixed packet with these two fixed companions. It does not bound changes to either companion, larger packets or models chosen independently in a residue field. The global comparison remains open.
