@@ -77,6 +77,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 37. **Reduce retained wire width without six-site energy.** [The four-point transfer](compressing-wires-by-a-four-point-transfer.md) shrinks unequal bundles under the tree hypothesis and restores bounded degree. Iteration and the full arithmetic compressor remain separate.
 
+38. **Derive the permitted repair weights.** [The marked weight lattice](the-weight-lattice-for-one-marked-k-or3-return.md) classifies the one-A-receiver family and gives a sharp one-receiver cost, as well as a lower-B-weight two-receiver repair.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

@@ -86,6 +86,8 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 
 ## Concrete acceptance tests for the first-definition rebuild
 
+**K32: sharp scoped arithmetic (Outstanding).** [The weight lattice](../research/foundations-rebuild/the-weight-lattice-for-one-marked-k-or3-return.md) classifies the exact same receiver repair family at all primes, with literal paired carries and dyadic controls. One receiver needs peak 41,884 there; two receivers keep 590.
+
 **K31: narrower supplied boundary (Outstanding).** [The K-side reconstruction](../research/foundations-rebuild/reconstructing-the-k-side-of-the-labelled-repair.md) recovers the labelled stable lattice and three block shapes without the released fourth-head coefficients. It retains the old core, mediation seeds and numerical repair weights in the full replay.
 
 **OR3/K test: relative pass (Outstanding).** [The same labelled extension](../research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md) reproduces its different tests at 2 and 7 with supplied entry-11 K/core data. This does not establish a full marked identification with the primary 456 comparison.

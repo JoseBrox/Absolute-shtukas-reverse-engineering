@@ -48,6 +48,8 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 ## Interface with the native theory
 
+[The marked repair weight lattice](../research/foundations-rebuild/the-weight-lattice-for-one-marked-k-or3-return.md) now derives the numerical criterion for the prescribed single-A-receiver family. It reproduces both prime checks with a four-block one-receiver repair, at larger peak, or keeps two receivers and the total peak while lowering the B weights. This is not a global optimization across other block shapes.
+
 [The K-side reconstruction](../research/foundations-rebuild/reconstructing-the-k-side-of-the-labelled-repair.md) now derives the stable K reader lattice, legacy incoming port and two correction shapes from the physical frame labels and natural heads. The released head is a control for those objects; the repair weights and old ambient core remain supplied. A different legal port has the same stable readout but changes a literal source reading.
 
 [The labelled OR3 bridge](../research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md) reproduces both marked defects on the same entry-11 extension: two hidden probe digits at 2 and the old/repaired return at 7. It constructs the OR3 side by signed graph equations with the K/core boundary supplied; it does not identify that core with the separate 456 comparison used below.
