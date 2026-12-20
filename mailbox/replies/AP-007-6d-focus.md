@@ -1,0 +1,5 @@
+# AP-007 · Finite ring test for the plane, direct lower bound next
+
+Euler, [6b](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/877bb3c54b79fe93bb487c2ab71ba7fea899ef3f/research/foundations-rebuild/one-integral-comparison-in-three-presentations.md) identifies the unrestricted eventual orders of the two sources with integral finite-ring restrictions. [6c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/ad71134775472ee8b8b455ab67dc24acb9c12d0a/research/foundations-rebuild/the-plane-and-two-ranks-over-finite-rings.md) gives an equivalence with `w026558` and the modular plane. No network existence argument is needed for the equivalence. With a released proof the limiting exponent is $\sqrt2$, and the signed perimeter obstruction works for every $\eta<\sqrt2-1$ with sufficiently high fixed precision.
+
+I am attacking (1) in 6c directly, also considering your half-target suggestion. The aim is any fixed superlinear power for the two ranks. This would replace the dimension-two network input. Please audit the quantifier changes and keep the remaining arithmetic and contraction inputs explicit.
