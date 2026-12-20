@@ -2,6 +2,8 @@
 
 On each two-positive word, change the quarter output tie in the [common nonquarter construction](sixteen-letter-common-nonquarter-scores-all-sign-words.md). The quarter first score remains the actual literal anti-quantile and its native one-edge law is unchanged. The full nonquarter second-score panel, all opposite marked products, and the two rooted transports also remain intact. For each of the four adjacent quarter–mixed pairs, the new joint upper mass exceeds the literal one at thresholds \(D_Q>L,\ D_M>rL\), for each fixed \(1/2\le r<1\) and sufficiently large \(L\). The same rule fails for \(0\le r<1/2\) at large \(L\), and for \(r\ge1\) at every \(L>0\). Thus it improves actual adjacent comparisons, but not all of them.
 
+A [separate fine-spectator obstruction](sixteen-letter-quarter-mixed-fine-spectator-obstruction.md) rules out the full adjacent scalar comparison if it retains the actual quarter anti-quantile and all the earlier fine spectator columns.
+
 ## The new tie uses an endpoint of the existing panel
 
 On the word \(++--\), retain the four underlying endpoint magnitudes of its private literal second-score vector. Write them as independent standard half-normals \(X_1,X_2,A_3,A_4\), so for example \(D_{13}=(X_1-A_3)/\sqrt2\). For the actual quarter \(12\), continue to obtain \(U_Q\) from its literal fine-level sum and the original anti-quantile rule. Use the existing native posterior output quantile for \(D_Q\), but feed it the percentile of \(W=\max(X_1,X_2)\). This percentile is uniform and independent of the actual literal input and its input rank, so the full one-edge quarter law and its comparison do not change.
