@@ -304,6 +304,127 @@ function certifyTiedStars(F,F1,I,I1,S,T,hostile=false){
  return out;
 }
 
+
+function certifyForwardTiedRectangles(F,F1,S,T,cones,hostile=false){
+ const abs=x=>x<0n?-x:x,lcm=(a,b)=>a*b/gcd(a,b),tr=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+ const lt=([a,b],[c,d])=>a*d<b*c;
+ const pairs=[[-1,0],[-1,1],[0,1]],ix=G=>G.flatMap(z=>z.ix),pick=(G,k)=>G.filter(z=>z.eps===k);
+ const D=G=>G.reduce((a,z)=>lcm(a,z.d),1n);
+ function sections(G,chosen){let pos=0;return chosen.flatMap(k=>pick(G,k)).map(z=>({...z,L:z.ix.map(()=>pos++)}));}
+ function cut(M,U,V){const b=ix(V);return ix(U).map(i=>b.map(j=>M[i][j]));}
+ function applyGram(G,x,inv=false,den=1n){
+  const y=Array(x.length).fill(0n);
+  for(const z of G)for(const [i,t]of z.L.entries())y[t]=sum(z.L.map((u,j)=>x[u]*(inv?z.adj[i][j]*(den/z.d):z.H[i][j])));
+  return y;
+ }
+ function sliceQuad(M,G,k){const t=pick(G,k), W=M.map(r=>applyGram(t,r));return W.map(r=>M.map(s=>dot(r,s)));}
+ function numericChol(A,n){
+  const L=Array.from({length:n},(_,i)=>new Float64Array(i+1));
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
+   let v=A[i][j];for(let k=0;k<j;k++)v-=L[i][k]*L[j][k];
+   if(i===j){if(!(v>0&&Number.isFinite(v)))return null;L[i][i]=Math.sqrt(v);}else L[i][j]=v/L[j][j];
+  }return L;
+ }
+ function pd(A){
+  const n=A.length,D=A.reduce((d,r,i)=>r[i]>d?r[i]:d,0n);if(D<=0n)return null;
+  const L=numericChol(A.map(r=>r.map(x=>Number(x)/Number(D))),n);if(!L)return null;
+  const W=Array.from({length:n},(_,i)=>new Float64Array(i+1));
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let v=+(i===j);for(let k=j;k<i;k++)v-=L[i][k]*W[k][j];W[i][j]=v/L[i][i];}
+  const Z=2n**(hostile?24n:30n), Z2=Z*Z, Z4=Z2*Z2, round=r=>Array.from(r,x=>BigInt(Math.round(x*Number(Z))));
+  const u=L.map(round),v=W.map(round), E=Array(n).fill(0n);let inv=0n,kerr=0n;
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
+   let f=0n,g=0n;for(let k=0;k<=j;k++)f+=u[i][k]*u[j][k];for(let k=j;k<=i;k++)g+=v[i][k]*u[k][j];
+   const err=abs(A[i][j]*Z2-D*f),e=g-BigInt(i===j)*Z2;
+   E[i]+=err;if(i!==j)E[j]+=err;kerr+=e*e;inv+=v[i][j]*v[i][j];
+  }
+  const r=E.reduce((v,w)=>v>w?v:w,0n);
+  if(!(10000n*kerr<Z4&&10000n*r*inv<9801n*D*Z4))return null;
+  return {gramResidual:Q(r,D*Z2), inverseResidualSq:Q(kerr,Z4)};
+ }
+ function hard(U,V,old,new0,tag){
+  const n=old.length,m=old[0].length,u=U[0].eps,v=V[0].eps,
+    ul=Array(n),vl=Array(m),UH=Array.from({length:n},()=>Array(n).fill(0n)),denV=D(V);
+  for(const z of U)for(const [i,j]of z.L.entries()){
+   ul[j]=+(z.eps!==u); for(const [k,l]of z.L.entries())UH[j][l]=z.H[i][k];
+  }
+  for(const z of V)for(const j of z.L)vl[j]=+(z.eps!==v);
+  const old0=sliceQuad(old,V,v),old1=sliceQuad(old,V,V.at(-1).eps),nf=[sliceQuad(new0,V,v),sliceQuad(new0,V,V.at(-1).eps)],
+    of=[old0,old1].map(M=>M.map(r=>r.map(Number))), oldT=tr(old).map(r=>r.map(Number)),
+    Us=hostile?[1n,2n]:[1n,1n],Vs=hostile?[2n,1n]:[1n,1n];
+  function weights(p,d,B){return [B[0]*(d-p),B[1]*p];}
+  function proposal(p,t,d){
+   const sw=weights(p,d,Us).map(x=>Number(x)/Number(d)),tw=weights(t,d,Vs).map(x=>Number(x)/Number(d));
+   const b=of[0].map((r,i)=>Float64Array.from(r,(q,j)=>(tw[0]*q+tw[1]*of[1][i][j])*sw[ul[j]]));
+   let x=Float64Array.from(Array.from({length:n},(_,i)=>hostile?(19*i+37)%101-50:(31*i+17)%103-51));
+   for(let it=0;it<96;it++){
+    const y=new Float64Array(n);for(let i=0;i<n;i++)for(let j=0;j<n;j++)y[i]+=b[i][j]*x[j];
+    for(const z of U)for(const [i,j]of z.L.entries()){
+     x[j]=0;for(const [k,l]of z.L.entries())x[j]+=Number(z.adj[i][k])*y[l]; x[j]/=Number(z.d);
+    }
+    const a=x.reduce((s,v)=>Math.max(s,Math.abs(v)),0); for(let i=0;i<n;i++)x[i]/=a;
+   }
+   const r=oldT.map(a=>a.reduce((s,z,i)=>s+z*sw[ul[i]]*x[i],0)),y=new Float64Array(m);
+   for(const z of V)for(const [i,j]of z.L.entries())for(const [k,l]of z.L.entries())y[j]+=Number(z.H[i][k])*r[l];
+   const q=y.reduce((s,v)=>Math.max(s,Math.abs(v)),0), quant=z=>BigInt(Math.round(z*(hostile?131071:1048573)));
+   ok(Number.isFinite(q)&&q>0,'invalid rectangle proposal');return [Array.from(x,quant),Array.from(y,z=>quant(z/q))];
+  }
+
+  function witness(p,t,d){
+   const [x,y]=proposal(p,t,d), aa=[0n,0n], bb=[0n,0n], cc=[[0n,0n],[0n,0n]],
+     gx=applyGram(U,x),gy=applyGram(V,y,true,denV);
+   for(let i=0;i<n;i++){
+    aa[ul[i]]+=x[i]*gx[i];
+    for(let j=0;j<m;j++)cc[ul[i]][vl[j]]+=x[i]*old[i][j]*y[j];
+   }
+   for(let j=0;j<m;j++)bb[vl[j]]+=y[j]*gy[j];
+   function val(p,q,d){const sw=weights(p,d,Us),tw=weights(q,d,Vs);return [dot(sw,cc.map(r=>dot(tw,r))),dot(sw,aa)*dot(tw,bb)];}
+   const [N,B]=val(p,t,d);ok(N!==0n&&B>0n,'invalid midpoint Rayleigh');
+   return (p,t,d)=>{const [C,E]=val(p,t,d);return Q(2n*N*C*B-N*N*E,B*B*d*d).map((w,i)=>i===0?w*denV:w);};
+  }
+  const leaves=[];let tests=0;
+  function verify(x0,x1,y0,y1,d,depth){
+   const w=witness(x0+x1,y0+y1,2n*d),proof=[];
+   function endpoint(p,t){
+    const [a,b]=w(p,t,d);if(a<=0n)return null;
+    const sw=weights(p,d,Us),tw=weights(t,d,Vs),J=ul.flatMap((k,i)=>sw[k]?[i]:[]),
+     L=sw.filter(Boolean).reduce(lcm,1n),up=289n*a*d*d,low=256n*b*L;
+    const A=J.map((i,k)=>J.slice(0,k+1).map(j=>up*(L/sw[ul[i]])*UH[i][j]-low*(tw[0]*nf[0][i][j]+tw[1]*nf[1][i][j])));
+    tests++;return pd(A);
+   }
+   for(const p of [x0,x1])for(const q of [y0,y1])if(!proof.length||proof.at(-1))proof.push(endpoint(p,q));
+   if(proof.length===4&&proof.every(Boolean)){leaves.push({x:[Q(x0,d),Q(x1,d)],y:[Q(y0,d),Q(y1,d)],proof});return;}
+   ok(depth<5,'uncertified rectangle '+[tag,x0,x1,y0,y1,d]);
+   const a=x0+x1,b=y0+y1;
+   for(const [p,q]of [[2n*x0,a],[a,2n*x1]])for(const [r,s]of [[2n*y0,b],[b,2n*y1]])verify(p,q,r,s,2n*d,depth+1);
+  }
+  verify(0n,1n,0n,1n,1n,0);return {leaves,tests};
+ }
+ const out=[];
+ for(const a of pairs)for(const b of pairs){
+  const U=sections(S,a),V=sections(T,b),M=cut(F,U,V),N=cut(F1,U,V),
+        im=[-1,0,1].find(i=>!b.includes(i)),jm=[-1,0,1].find(i=>!a.includes(i)), c=cones.inverse.find(q=>q.key===im+'/'+jm);
+  ok(c&&c.lower.every(r=>lt(c.hi,mul(r.lower,[936n**2n,1000n**2n]))),'bad inverse singleton');
+  if(jm===-1&&im>=0){out.push({a,b,inverse:[im,jm],ratio:[1989n,2000n],...hard(U,V,M,N,[a,b])});continue;}
+  let A=[0n,1n];
+  for(const i of a)for(const j of b){
+   const P=pick(U,i),V0=pick(V,j),e=ix(P),f=ix(V0),C=e.map(i=>f.map(j=>F1[i][j]-F[i][j]));
+   if(!C.some(r=>r.some(Boolean)))continue;
+   let h=[0n,1n];
+   for(const p0 of P)for(const q0 of V0){
+    const E=p0.ix.map(i=>q0.ix.map(j=>F1[i][j]-F[i][j])),Q1=E.map(r=>E.map(s=>sum(r.map((x,j)=>x*dot(q0.H[j],s)))));
+    h=add(h,Q(sum(p0.adj.map((r,j)=>dot(r,Q1[j]))),p0.d));
+   }
+   const lower=cones.forward.find(x=>x.key===i+'/'+j).lower[0].lower;
+   A=add(A,mul(h,[lower[1],lower[0]]));
+  }
+  let t=1n;while(!lt(A,[t*t,10000n]))t++;
+  const K=[100n+t,100n],J=[1989n,2000n],L=mul(J,[K[1],K[0]]);
+  ok(c.lower.every(r=>lt(c.hi,mul(r.lower,[L[0]**2n,L[1]**2n]))),'innocuous rectangle product failed '+[a,b]);
+  out.push({a,b,inverse:[im,jm],ratio:J,forwardUpper:K,deltaRelSq:A});
+ }
+ return out;
+}
+
 const mod=(x,p)=>(x%=p)<0?x+p:x;
 function invP(x,p){let r=1;for(let e=p-2;e;e>>=1,x=x*x%p)if(e&1)r=r*x%p;return r;}
 function exactInverse(F){
@@ -740,6 +861,7 @@ function main(files,modified=false){
   out.modified.positiveScales=completePositiveScales(F,R1.F,I,S,T,g1,out.modified.metricInterval,out.modified.largeTail);
   out.modified.independentSector=independentSector(F,R1.F,I,I1,S,T,g1);
   out.modified.separatedCones=verifySeparatedCones(F,R1.F,I,I1,S,T,receipt(R1.F,S,T,7),g1);
+  out.modified.forwardTiedRectangles=certifyForwardTiedRectangles(F,R1.F,S,T,out.modified.separatedCones);
   out.modified.tiedModes=certifyTiedStars(F,R1.F,I,I1,S,T);
   out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];
  }
