@@ -125,6 +125,9 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 74. **Separate opposite readings without a large raise.** [Permuting positions](arbitrary-recodings-by-permutations-of-positions.md) handles arbitrary fixed recodings within each letter; [separation on one word](separation-on-one-word-before-raising.md) then identifies the positive limits with the independent-word limits. This does not identify finite words or prove the sharp mixed determinant bound.
 75. **Reduce the binary comparison to a common residue calculation.** [The exterior specialization](residue-lifts-and-the-binary-exterior-algebra.md) gives a value below both binary endpoint values at 2. Arbitrary full-rank letter lifts give the same interior value in the limit. The two endpoints are not identified.
 
+
+76. **Copy the anchors without assuming nested digits.** [The product-digit argument](copying-the-anchors-of-ordered-product-digits.md) copies each anchor and its hub by a group action. The matrix norm still sees a second alphabet-size factor. A genuinely common direct factor pays that part, but a common stabilizer alone need not.
+
 48. **Recover the sharp two-cut rates.** [The finite-ideal region](the-sharp-arithmetic-region-for-two-matrix-cuts.md) gives the full unequal-alphabet region and homogeneous sum costs, including the equal-size exponent √2. Its lower bound allows arbitrarily large moduli under the stated precision conditions.
 
 49. **Move one physical chart and preserve its marked return.** [The rebuilt two-chart overlap](a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) compares all 181 stable readers and both dyadic probes integrally for the physical swap, relative to the old core boundary.

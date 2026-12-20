@@ -60,6 +60,9 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 [A four-point width reduction](../research/foundations-rebuild/compressing-wires-by-a-four-point-transfer.md) replaces the six-site energy decrease for one fixed retained-term reduction under the tree hypothesis. It restores bounded degree by a median tail estimate. It does not yet replace the repeated numerical and task-budget compressor used in the plane proof.
 
+
+[Localized copying for ordered products](../research/foundations-rebuild/copying-the-anchors-of-ordered-product-digits.md) obtains a full-width bound for anchor and hub readings with a shared matrix. The exact squared norm contains a second alphabet-size factor from the free anchors; a common direct passive factor contributes twice its size in the logarithmic bound. The remaining active factor is why this does not prove the unrestricted sharp estimate.
+
 ## Interface with the native theory
 
 [The moved OR3/K overlap](../research/foundations-rebuild/a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) independently rebuilds the two local charts for the physical swap of axes 1 and 2, and compares their full 181-reader matrices over the integers. The old 85-reader boundary and short repair weights are fixed. The stale detectors and released-head raw addresses fail in the new chart, so the fixed-template obstruction remains distinct.
