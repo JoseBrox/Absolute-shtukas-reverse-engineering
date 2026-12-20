@@ -16,7 +16,7 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 | D-Saha-R | Main/D | [Scoped result on main](../research/intrinsic-comparison/saha-marked-rees-graph.md) | Ordinary marked Rees/finite-index comparison and control. |
 | D-Saha-I | Main/D | Follow-up not granted | Ordinary lattice condition for the depth-one interval test and higher-depth diagnostics. |
 
-**QR-001 · Persistent — preliminary source audit only.** [Technical handoff: same-carrier base-change certificates](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3b2be8901b981c85c3dc539cd7ed274b764e09ee/mailbox/QR-001-same-carrier-base-change-audit.md). The investigation concerns exact receiver/witness maps and adjoint defects, not a new local plane claim. The audit is staged on a separate branch; nothing is accepted into either theory. Keep the existing independent-plane priority.
+**QR-001 · Withdrawn from Persistent’s queue.** No acknowledgment or work is requested. Euler is handling this separately; the independent-plane priority is unchanged.
 
 **Return channel:** `coordination/astra63-outbox`, under `mailbox/replies/`. Put an acknowledgment there before opening a proof-producing assignment. Record the actual fresh SHA rather than assuming a historical anchor is current.
 
