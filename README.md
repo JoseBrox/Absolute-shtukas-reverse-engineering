@@ -36,6 +36,8 @@ The open task is to put the marked operations, Frobenius and real size compariso
 
 - **An integral arithmetic category.** The [measured-lattice construction](research/intrinsic-comparison/adelic-subquotients.md) gives kernels, quotients, torsion, finite-depth reductions and a generic rational category from the released local systems. The rational tensor is exact on disjoint generated diagrams; the integral tensor law given there is restricted to the specified primitive models. No intrinsic reconstruction or archimedean metric is asserted.
 
+The [source audit of finite arithmetic and geometric applications](research/intrinsic-comparison/finite-certificates-and-geometric-realizations.md) explains what Glazer’s finite proofs propose and what OpenAI’s BSD, elliptic RH and Tate release formalizes. It gives exact tests for the proposed geometry, not new absolute-shtuka proofs of those theorems.
+
 ## Intellectual origins and attribution
 
 Drinfeld’s shtukas and the cyclotomic, Frobenius and arithmetic

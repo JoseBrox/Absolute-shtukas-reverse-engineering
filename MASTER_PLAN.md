@@ -50,6 +50,15 @@ In parallel with the original sixteen-letter comparison, trace the actual arithm
 
 **Integral category from the supplied local systems.** The [arithmetic subquotient construction](research/intrinsic-comparison/adelic-subquotients.md) gives the largest closed integral modification category under its stated generic-quotient conditions, with actual torsion and exact reductions. Keep its generated finite-length domain distinct from completed rank-zero modifications. The next foundational task is to recover the local systems and their comparison maps intrinsically, and to supply a compatible archimedean theory. The original signed and non-bit sixteen-letter requirements remain open. No unrestricted integral tensor or full reconstruction is inferred from this category.
 
+### Finite certificates and geometric realizations
+
+The [Glazer and OpenAI release audit](research/intrinsic-comparison/finite-certificates-and-geometric-realizations.md) adds two acceptance tests without changing the order of the foundational priorities.
+
+1. For a finite certificate, state input presentations and promises, witness order, common accuracy, and the passage back to the mathematical statement. On the first original mixed diagram, compare the simultaneous defect maps and their Smith lengths, not merely the lengths for the separate charts. Test determinant bounds at ramified places on the actual integral matrices.
+2. For a geometric realization, use one carrier for the finite index and independently defined real cost. Compare tame and wild base change, and distinguish nonabelian Frobenius on inertia invariants from coefficient Frobenius. For elliptic applications, recover the local Euler and infinite terms and a uniform prime-power estimate before claiming the analytic comparison. Keep the analytic rank, the Mordell–Weil rank, and the leading coefficient as different obligations.
+
+These are parallel tests of the intrinsic geometry. The stronger application targets do not replace the first comparison on the original sixteen letters.
+
 ## Operative programme after CP-121 and CP-122
 
 <a id="operative-programme-after-cp-121"></a>

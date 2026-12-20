@@ -46,6 +46,10 @@ The most concrete local fingerprints are in SharpMordellConjecture: a pointed cu
 
 The BMY and height statements employ determinants and local/Archimedean differential-form data. Effective Subspace uses local frames of linear forms and bounded-height exceptional relations. These are concrete specifications for a comparison theory; they do not supply a proof of it. The [public announcement](../references.md#motivation-and-statement-release) also mentions a [Stepanov-style](../references.md#cohomological-and-spectral-programmes) approach to ERH, motivating divided-jet algebra, but does not identify it with the absolute-shtuka candidate.
 
+## Finite certificates and arithmetic realizations
+
+The [release comparison](../research/intrinsic-comparison/finite-certificates-and-geometric-realizations.md) distinguishes uniform finite witnesses from a geometric construction of the data they measure. In checking the latter, compare simultaneous conditions before reducing to scalar lengths. Even for ordinary lattices, the same pair of subspaces can contribute both a finite index and a real angle term. In the analytic programme, the Euler factors, completed function and degree limit must be identified before comparing that limit with an algebraic rank; finiteness of torsion and leading coefficients need their own arguments.
+
 ## Conventions
 
 For a number field $K$, write $`d=[K:\mathbb Q]`$. At a finite prime $v$, use $`|x|_v=(Nv)^{-\mathop{\mathrm{ord}}_v(x)}`$. At a complex place use the ordinary complex absolute value with weight two, and weight one at real places. Thus the product formula holds. Arithmetic degrees and absolute logarithmic heights divide the sum by $d$.

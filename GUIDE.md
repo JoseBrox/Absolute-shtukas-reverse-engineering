@@ -53,6 +53,8 @@ To recover an arithmetic theorem inside the proposed geometry, we first have to 
 
 The [arithmetic category](research/intrinsic-comparison/adelic-subquotients.md) explains which integral information is kept when lattices are compared with the same rational object. It makes torsion and prime-power reductions actual objects and tells when a rational map extends integrally. This construction starts with the measured local systems; building those systems and their real metrics intrinsically is a further step.
 
+The [comparison of two recent releases](research/intrinsic-comparison/finite-certificates-and-geometric-realizations.md) gives another way to see the gap. A finite record can certify a defect, such as a contact at a prime or a zero in a disk. The geometry still has to build the objects that supply those records and show that their finite and real measurements agree. For elliptic curves, counting the order of a zero, comparing it with the rank of rational points, and finding its leading coefficient are three separate problems.
+
 ## Where to go next
 
 - **For proofs:** [Chapter 65](manuscript/65-witt-frobenius.md) covers coefficients and Frobenius; [Chapter 66](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) covers the marked comparisons. The [status ledger](manuscript/STATUS.md) distinguishes proofs, conditional deductions and open problems.
