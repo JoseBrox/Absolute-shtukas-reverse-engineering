@@ -8,6 +8,8 @@ The relevant precedents are the [valuation extensions of the Alpöge project](ht
 
 ## 1. Least extension
 
+Theorem 1 is the trivial-valuation case of OpenAI's [earlier price extension theorem](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L69-L181) in *The matrix multiplication exponent is nine fourths*. The proof here is an alternative differentiable version of the supporting-form argument, using an exact binomial identity. The [earlier geodesic-hull determination result](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/prices.tex#L238-L269) starts from the full old prices, not just the old wire distances.
+
 Work over a field. On a finite set $Y$ of at least two sites let $F$ be an ordinary tensor spectral point. It preserves zero and unit, multiplies on tensor products, adds on synchronized direct sums and is monotone under local linear maps. Put $H=w\log F$ for a fixed $w>0$, with natural logs and $H(0)=-\infty$.
 
 Adjoin finitely many distinct sites $J$, initially without metric constraints. For a nonzero tensor $S$ on $Y\sqcup J$ define

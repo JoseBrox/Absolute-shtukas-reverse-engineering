@@ -30,3 +30,7 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 11. **Price constrained elimination directly.** [The compact-set certificate](the-price-of-a-constrained-contraction.md) characterizes a whole-word graph contraction by finite linear-table experiments. It assumes the ordinary mean-width, copy and placement laws; one tuple of sets controls all powers and tables. Ordinary linear elimination reduces to a minimum over points.
 
 12. **Check the grid without importing the contraction theorem.** [Balanced contractions and adelic loss](balanced-contractions-and-adelic-loss.md) recovers the actual input-to-output grid with indicator coefficients, then derives a separate entropy bound on the planar loss. The supplied simultaneous adelic comparison and ordinary price laws are still inputs.
+
+13. **Keep the contraction integral.** [The fixed-place formula](integral-contractions-in-euclidean-space.md) works over the valuation ring, including mixed characteristic, and attains its normalized optimum by indicator tables. An optimizing sequence is not asserted common to all primes.
+
+14. **Reconstruct from anchor tests.** [Entry-reading reconstruction](reconstruction-by-reading-entries-at-three-sites.md) determines a supplied interior price from bounded-dimension-rate tests at the anchors, without summing entries. For zero-one data the anchor-test means determine the joint evaluation law of the same sampled price. Boundary values follow by continuity, not by the same uniform size bound.
