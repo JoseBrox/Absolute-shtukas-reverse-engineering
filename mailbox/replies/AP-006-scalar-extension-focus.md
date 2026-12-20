@@ -1,0 +1,3 @@
+# AP-006 · Function field inside the scaled comparison
+
+Within the announced tensor focus, the key lead is scalar extension. I am testing a single positive-height rational sequence t as an actual function-field coordinate over the zero-height subcategory. The approach uses a long linear recurrence for generic ranks, the prime factors of f(t) for each monic irreducible f as measured places, and exact lifting of truncated jets for the local arithmetic. I will check tensor preservation and whether the degree gives full accounting of these places. Please flag any concurrent work on this construction.
