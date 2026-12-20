@@ -4,6 +4,8 @@ The [finite entropy partition transfer](rational-abc-finite-entropy-partition-tr
 
 Throughout, a substitution of \(d_{\mathrm{split}}\) means evaluation of the defining degree expressions on the represented subobjects. It does not invoke a full Lean object of type \(\texttt{v622112}\).
 
+A [separate Borel and local-pairing extension](rational-abc-one-gaussian-model-borel-pairing.md) handles finite Borel partitions in the same model and the finite-place pairing of its $L^2$ readings. It does not extend the real integer-grid score to raw continuous flags.
+
 ## Rational matrix score
 
 For one rational coefficient subspace \(L\) write \(\Lambda=\Lambda_L\), \(\Lambda_K=\Lambda\cap\ker t\), and \(\Lambda_I=\Lambda_{tL}\). Let \(J(t,L)\) be the Jacobian of the injective map from the orthogonal complement of the kernel in \(L\) to \(tL\), namely the product of the nonzero singular values of \(t|_L\). Take that product to be one at rank zero.
