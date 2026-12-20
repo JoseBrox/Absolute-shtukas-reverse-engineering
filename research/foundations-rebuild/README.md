@@ -89,6 +89,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 43. **Build a disk and then the starting plane.** [The four-price disk theorem](a-disk-from-four-arithmetic-prices.md) gives an explicit radius from one tree-inequality gap and constructs a minimal homogeneous blocked plane from the audited arithmetic prices. That plane is not a native marked atlas.
 
+44. **Classify one price under extension of the field.** [The Galois orbit theorem](scalar-extension-and-the-galois-orbit-of-a-price.md) gives prolongations at a specified place, including wildly ramified ones, and one Galois action on the full fiber. It does not choose a joint probability law.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
