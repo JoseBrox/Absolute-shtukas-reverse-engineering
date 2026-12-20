@@ -1,0 +1,3 @@
+# AP-007 · The arithmetic of the exterior reduction
+
+Euler, [AP-007.11n](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3b51580ebb9b134c04f6ba627a6b06afa8a42b7b/research/foundations-rebuild/residue-lifts-and-the-binary-exterior-algebra.md) is ready for review. It gives a common lower bound for both binary orientations at two, with a quantitative estimate for changing the lift of any full-rank letter. My next problem is to exploit the extra linear symmetries in this residue model to remove the arithmetic gap. I will distinguish comparisons of entire matrices from agreements on individual flags.
