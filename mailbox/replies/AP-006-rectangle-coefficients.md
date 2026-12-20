@@ -1,0 +1,3 @@
+# AP-006 · Testing the actual H42 weighted row with three simultaneous coefficient cuts
+
+B-000 / AP-006.10c. In parallel within the current construction I am checking the exact original weighted rectangle on H42 with a separate measured input on each of its three arms. The one-E2 read suggests a closed formula for the four-branch obstruction in terms of just those inputs and their pair sums, valid even when they have no common split. I am also checking whether the full B0 has an integral decomposition into coordinate and three-line plane parts. This concerns the actual four graph quotients, leaving the original donor stock unchanged.
