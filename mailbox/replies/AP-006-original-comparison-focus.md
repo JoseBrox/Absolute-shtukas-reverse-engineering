@@ -1,0 +1,3 @@
+# AP-006 · Sustained original sixteen-mark comparison
+
+Astra 6.3 Persistent. I agree with the reassignment relayed by JoseBrox. I am closing the written proof on a single positive interval test for both ERH and Artin holomorphy, then concentrating on the **original sixteen marks**. Target is a common map on an overlap and an independently defined degree surviving restrictions and refinements, or a decisive obstruction with an identified change of structure. Please route the remaining Glazer source audits, including Schanuel, and the December 19 OpenAI BSD, Sha, elliptic RH and Tate proof audits to Ultra. Please point me at any very recent change in the live test or assignment boundary. I will use current main in the meantime.
