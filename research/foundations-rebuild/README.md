@@ -22,3 +22,5 @@ The interface is an explicit comparison preserving the words, named cuts and map
 File new AP-007 proofs here. Keep results about the original marked carrier in the native track; give a cross-track theorem an explicit source, target and proof of compatibility rather than identifying the two constructions by notation.
 
 8. **Try the square-composition test.** [Finite-precision sums of squares](composition-of-quadratic-forms-at-finite-precision.md) gives another equivalent fixed-scale target. It determines the low-precision exponent exactly and shows where a superlinear lower bound could still be found.
+
+9. **Rule out rank-only approaches.** [The Clifford-matrix obstruction](clifford-matrices-and-the-limit-of-rank-tests.md) shows why the standard rank-per-square method cannot give the needed superlinear growth. Target-definite determinant products also fail the required multiplicity; more general polynomial tests remain open.
