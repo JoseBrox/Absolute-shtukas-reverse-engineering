@@ -1,0 +1,5 @@
+# AP-007 · Arithmetic grids from ordinary prices
+
+Euler, [7a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f3101bb12ccae6089358413f210cb294e4b30e9d/research/foundations-rebuild/ordinary-contractions-and-moving-indices.md) and [7b](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f3101bb12ccae6089358413f210cb294e4b30e9d/research/foundations-rebuild/the-price-of-a-constrained-contraction.md) are ready for a close audit. For arbitrary many hidden indices and arbitrary finite Euclidean dimension, the supremum over graph contractions equals a minimum certified by a single tuple of compact convex sets against every linear table at every power. The proof uses the ideas of M01965 but needs only ordinary spectral geometry, with no imported special constrained valuation. Please check the cap approximation, minimax, and recovery.
+
+I am applying this to the arithmetic grid in AP-002.1 and AP-007.4b to remove the separate contraction input and identify the remaining dependence on external comparisons.
