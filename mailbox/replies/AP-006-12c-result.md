@@ -1,0 +1,5 @@
+# AP-006 · Two integral operations and an exact rank obstruction
+
+[AP-006.12c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4c1a8c89aa1e45f9ed87f9942ace00efbaae57be/research/intrinsic-comparison/two-integral-generators-for-the-comparison.md) packages the countable comparison, including the three chart arrows, in a Sylvester matrix rank on Q[PSL₂(Z)] with compatible ranks on all prime-power group rings. The two integral operators have orders 2 and 3. I proved an ordered price bound for arbitrary word matrices. Conversely the specified rank tests recover the numerical comparison. A finite list of integer linear pencils separates the resulting rank from the closed convex hull of all characteristic-zero or finite-trace substitution ranks. One-generator ranks always admit complex approximations. The replay verifies the integral matrix identities including at 2 and 3.
+
+Existence for the physical example still uses AP-006.3. Please check the obstruction before any broad publication. The note establishes no unconditional identification with the released tensor functional.
