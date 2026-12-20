@@ -26,6 +26,8 @@ The [complementary-row theorem](../research/foundations-rebuild/complementary-ro
 
 ## Comparing the algebraic starting orders
 
+[The sharp finite-ideal region](../research/foundations-rebuild/the-sharp-arithmetic-region-for-two-matrix-cuts.md) now derives the asymmetric two-cut rate and the cost of increasing homogeneous functions of the two sizes. The plane and the two-weight integral coefficient lattice give matching bounds in the stated precision regime. At equal alphabets the exponent is √2; this is a finite arithmetic comparison, not a reconstruction of the native marked atlas.
+
 [The block-equivalence theorem](../research/foundations-rebuild/one-arithmetic-order-with-or-without-blocks.md) identifies blocked, unrestricted, and signed rates over a number field for any fixed menu of supplies. Its fixed-length seed batching preserves every seed. Finite-ring obstructions are uniform with no upper bound on the modulus, while the constructive direction has a fixed exponential upper range.
 
 The [finite-ring comparison](../research/foundations-rebuild/one-integral-comparison-in-three-presentations.md) identifies the signed contraction order in the pinned Alpöge source with OpenAI's two-error dyadic order for fixed integral tensors and unrestricted eventual thresholds. It also gives an equivalent congruence with a small integer error box for suitable prescribed moduli, including powers of a fixed odd prime. This is a conversion of witnesses. It does not supply a price, the crossing lower bound, comparable convergence rates, or the number-field blocked order.

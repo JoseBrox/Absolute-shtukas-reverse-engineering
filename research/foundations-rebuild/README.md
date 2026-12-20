@@ -97,6 +97,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 47. **Find a reading the cut-and-receiver interface cannot determine.** [The held-out entry](a-held-signed-entry-as-a-free-integral-parameter.md) varies through every integer in a determinant-one family whose full labelled linear interface is unchanged. An oriented source port detects it; the obstruction excludes stronger ambient observations.
 
+48. **Recover the sharp two-cut rates.** [The finite-ideal region](the-sharp-arithmetic-region-for-two-matrix-cuts.md) gives the full unequal-alphabet region and homogeneous sum costs, including the equal-size exponent √2. Its lower bound allows arbitrarily large moduli under the stated precision conditions.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
