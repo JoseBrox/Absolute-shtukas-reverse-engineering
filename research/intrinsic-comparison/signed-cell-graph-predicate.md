@@ -32,3 +32,5 @@ Even the complete numerical table with one extra **abstract** name cannot orient
 [Exact replay of the original cell transport and raw intersections](../../computations/signed-cell-graph-predicate.js).
 
 Determination of signed numerical lengths in the [balanced extension](balanced-tests-and-all-physical-flags.md) does not orient the named physical transport in this example.
+
+The actual swap [preserves every full discrete-score band](signed-graph-discrete-score-grading.md). This lets the signed reconstruction include its primitive diagonal when it is supplied, unlike an arbitrary primitive unary predicate.
