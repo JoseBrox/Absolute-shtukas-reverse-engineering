@@ -46,6 +46,8 @@ A [reconstruction theorem](../research/intrinsic-comparison/geometry-from-prime-
 
 The [balanced-to-signed construction](../research/intrinsic-comparison/balanced-tests-and-all-physical-flags.md) extends the released, numerically certified input to a single measured system for arbitrary finite alphabets and signed chains. It recovers the original split-bit diagram in the measured limit, and the nonnegative tests determine the signed local weights. It does not construct the specified internal overlap maps or an independent real degree.
 
+The [three chart changes](../research/intrinsic-comparison/conditional-maps-on-the-original-marks.md) are [actual integral isomorphisms](../research/intrinsic-comparison/permutation-arrows-and-arithmetic-volume.md) on one enlarged measured system. Their direct and two-step maps agree on the whole object. They preserve the old scalar formulas but need not coincide with any previously named finite lattice graphs. The free group-ring isogenies have an exact arithmetic determinant; a common metric degree on arbitrary marked subquotients is still open.
+
 ## Calibration from the statement release
 
 The most concrete local fingerprints are in SharpMordellConjecture: a pointed curve is encoded by a subalgebra of a Laurent-series field with prescribed pole orders; local discs have embeddings preserving orders and scaling leading coefficients by powers of a local parameter. Normalized functions at pole orders between $2g$ and $4g$ are required to have bounded coefficients. Marked discs also control evaluation at marked points. Global heights add logarithms of the leading-coefficient scales with local weights. This suggests an intrinsic norm on cotangent data, not merely a free scalar metric.

@@ -33,3 +33,5 @@ The gap has positive limiting CP123-B mass. On the B leg take i in (1,1.1), k an
 
 This gives both sides of the downstream limitation: with the stipulated physical graph one retains full mixed signed numerical reconstruction conditional on its positive table; with only abstract numerical data the physical sign orientation is not selected; and if even the D grading is dropped, positive values need not determine signed numerical weights for the enlarged language.
 [Exact replay](../../computations/signed-graph-discrete-score-grading.js).
+
+The later [permutation-arrow enlargement](permutation-arrows-and-arithmetic-volume.md) realizes chosen chart transitions. It does not identify their graphs with any previously named primitive unary predicate merely from equality of transported cut names.

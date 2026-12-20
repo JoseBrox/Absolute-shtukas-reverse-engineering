@@ -173,3 +173,5 @@ Let $R$ tend to infinity and the mesh decrease to zero. This proves determinatio
 ## Quantitative and marked consequences
 
 The [coding comparison](finite-depth-alphabet-coding.md) gives an explicit weighted depth budget for capped formulas. The [bounded signed-cut test](bounded-quarter-signed-cut-tests.md) keeps a positive margin after a certified finite approximation. For a graph added as a new name, [discrete-score grading](signed-graph-discrete-score-grading.md) is an extra condition: a primitive name by itself need not preserve the determination of signed weights.
+
+The [conditional changes](conditional-maps-on-the-original-marks.md) and their [integral graph enlargement](permutation-arrows-and-arithmetic-volume.md) add actual arrows to this scalar comparison.
