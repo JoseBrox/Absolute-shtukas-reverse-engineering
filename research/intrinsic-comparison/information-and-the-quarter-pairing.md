@@ -147,3 +147,5 @@ For positive conditional information, (1) and (2) apply inside every term of (3)
 ## Consequences for a replacement
 
 The [signed depth comparison](quarter-signed-depth-comparison.md) gives a necessary defect for both literal opposite cuts and computes the exact Smith correction to modular intersections. The [conditional refinement inequality](conditional-refinement-covariance.md) bounds changes of covariance when either reading is refined and gives a stronger lower endpoint for the original quarter. Neither is an integral construction.
+
+A separate [two-frame example](sixteen-letter-two-frame-score-obstruction.md) rules out a common positive semidefinite matrix of the prescribed **score** pairings, even for an old entry that meets the information bound. The [quarter and third-direction restrictions](quarter-third-direction-restriction.md) distinguish the marked cuts on which convolution must fail to commute with restriction from the cuts on which a retained covariance would force exact commutation.
