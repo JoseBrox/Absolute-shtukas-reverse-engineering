@@ -1,0 +1,2 @@
+600 scalar extreme pairs verified
+600 of those also checked against the entire spectrum

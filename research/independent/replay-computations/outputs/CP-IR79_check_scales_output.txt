@@ -1,0 +1,4 @@
+Dimension chains with an equal adjacent pair: 59279
+Exact simplex mesh and excess-volume checks: 36
+Prime-independent moment margins for ranks 1 through 8
+Aperture and outside alphabet exponent checks: 80
