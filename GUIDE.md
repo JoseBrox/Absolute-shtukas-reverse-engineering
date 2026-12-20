@@ -61,6 +61,8 @@ The [controlled three-cycle obstruction](research/intrinsic-comparison/sixteen-l
 
 A [branchwise comparison for the three-exponential $abc$ programme](research/intrinsic-comparison/branch-transport-and-positions.md) allows different column blocks to use different changes of coordinates, provided their joint heights, common error condition and the rank of the combined map are controlled. It does not construct those changes for the source’s algebraic labels or prove a three-exponential bound.
 
+An [exact elliptic example](research/intrinsic-comparison/elliptic-five-evaluation.md) computes the intersection defects of the first two actual Frobenius powers from one family of evaluation maps. It identifies the sheaf-level specialization that the intrinsic construction would need to recover. A separate [branchwise refinement](research/intrinsic-comparison/branch-transport-common-errors-and-compression.md) gives a sharper bound on compression after summation and shows why small individual error ranks do not replace a common kernel.
+
 ## Where to go next
 
 - **For proofs:** [Chapter 65](manuscript/65-witt-frobenius.md) covers coefficients and Frobenius; [Chapter 66](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) covers the marked comparisons. The [status ledger](manuscript/STATUS.md) distinguishes proofs, conditional deductions and open problems.

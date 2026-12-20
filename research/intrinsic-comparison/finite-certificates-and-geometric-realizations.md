@@ -63,6 +63,8 @@ Three exact tests of the geometric and analytic interfaces are [a labelled nonab
 
 A [branchwise comparison for the three-exponential $abc$ programme](branch-transport-and-positions.md) allows different column blocks to use different changes of coordinates, provided their joint heights, common error condition and the rank of the combined map are controlled. It does not construct those changes for the source’s algebraic labels or prove a three-exponential bound.
 
+An [exact elliptic example](./elliptic-five-evaluation.md) computes the intersection defects of the first two actual Frobenius powers from one family of evaluation maps. It identifies the sheaf-level specialization that the intrinsic construction would need to recover. A separate [branchwise refinement](./branch-transport-common-errors-and-compression.md) gives a sharper bound on compression after summation and shows why small individual error ranks do not replace a common kernel.
+
 ## Effect on the research plan
 
 Do not move the original sixteen-letter comparison from first place. Extend its acceptance tests rather than reducing its domain. On each proposed comparison, record separately:
