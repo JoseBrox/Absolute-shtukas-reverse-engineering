@@ -41,6 +41,8 @@ For each atom, put a probability distribution on permutations assigning its sele
 \]
 with zero-weight terms omitted and \(b\) the augmented original column list. This supplies the physical weight witness in [the source column clause](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M32461.lean#L42-L54), on the covered entropy partitions. It is not a substitution of one final tensor for the ordered proof.
 
+The [matching finite and real power-column calculation](rational-abc-finite-real-power-column-comparison.md) reaches one downstream component on the same marked objects, with an explicit covariance term and remainder.
+
 ## Degree and limits
 
 The weighted negative logarithmic covolume gives the source injection and cut inequalities on each such split family by the ordinary degree calculation, as well as finiteness of the local defect sums and the entropy lower bound. On common represented objects this degree does not depend on the qualifying partition. Indeed a representation puts mass \(w_\gamma\) at each rational subspace \(L_\gamma\). For any rational line \(R\), the rank of the intersection with the full row subobject along \(R\) is the total mass of types containing \(R\). For any nonzero type \(L\) in the finite union of two representations' supports, choose a line in \(L\) outside every listed type not containing \(L\); this is possible over \(\mathbb Q\). That rank gives the total mass of types containing \(L\). Descending subtraction on the inclusion poset recovers each mass, and total mass one recovers the zero type. The degree is therefore intrinsic where both representations exist and is invariant under transport of valid partitions.
