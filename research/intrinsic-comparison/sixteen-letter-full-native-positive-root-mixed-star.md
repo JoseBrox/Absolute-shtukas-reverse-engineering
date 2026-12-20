@@ -16,6 +16,8 @@ The baseline has exact degree r. D has zero ζ-restricted row integral. Its stro
 
 Take the pointwise minimum in the linked certificate and divide the resulting nonnegative coefficient by its actual π mass. Its exact π-mass lower is **1006417390201479471226277/10²⁴=1.006417390201479471226277>1**; normalizing can only reduce it pointwise. It is obtained by the pointwise minimum of the corrected v2 tiny [0,.03] table (15 exact slabs) with the independent tightly directed [.03,4] residual table (544 exact slabs); the coverage check verifies every rational seam, from 0 to 4, with no gaps. This is a genuine all-points-in-the-slab interval bound for the actual warped degree r, not a discrete grid of sample points. CP409's independent conservative medium uses m_H≤1 and zero lower ballast loss, with independently verified bit-identical valid upper-loss and m_L endpoints, and after the same corrected tiny table gives >1.006400803806. Either certificate alone suffices for closure. The original-degree compact fit and the withdrawn uncorrected H-lower data are not used in this conclusion.
 
+The [two-edge obstruction](sixteen-letter-positive-root-identical-first-coordinate-obstruction.md) shows that any two mixed edges must use distinct actual first scores with positive probability; having the same first-score law does not force the scores to be equal.
+
 [Certificate, directed tables, and exact final intersection replay](sixteen-letter-full-native-positive-root-mixed-star-certificate/README.md).
 
 ## Actual marked star and finite integral transfer
