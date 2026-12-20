@@ -132,6 +132,69 @@ function independentSector(F,F1,I,I1,S,T,g1){
          hostileRayleigh:[rF,rI]};
 }
 
+
+function verifySeparatedCones(F,F1,I,I1,S,T,f1,g1){
+ const n=F.length,pick=(G,k)=>G.filter(z=>z.eps===k),ix=G=>G.flatMap(z=>z.ix),abs=x=>x<0n?-x:x;
+ const lt=([a,b],[c,d])=>a*d<b*c, div=([a,b],[c,d])=>Q(a*d,b*c);
+ function gram(v,G){let x=Array(n).fill(0n);for(const z of G)for(const [i,t]of z.ix.entries())x[t]=sum(z.ix.map((k,j)=>v[k]*z.H[j][i]));return x;}
+ const norm=(v,G)=>dot(v,gram(v,G));
+ function ray(M,U,V,steps,si){
+  const ui=ix(U),vi=ix(V),A=ui.map(i=>vi.flatMap(j=>M[i][j]?[[j,M[i][j]]]:[]));
+  const order=ui.map(i=>[i,norm(M[i],V)]).sort((a,b)=>a[1]>b[1]?-1:a[1]<b[1]?1:a[0]-b[0]),[seed,v]=order[si];
+  ok(v>0n,'wrong nonzero block');
+  function apply(v){const w=Array(n).fill(0n);for(const [k,i]of ui.entries())if(v[i])for(const [j,x]of A[k])w[j]+=v[i]*x;return w;}
+  const D=U.reduce((d,z)=>d*z.d/gcd(d,z.d),1n), x=Array(n).fill(0n);x[seed]=1n;
+  for(let k=0;k<steps;k++){
+   const h=gram(apply(x),V),p=Array(n).fill(0n);
+   for(const [j,i]of ui.entries())p[i]=sum(A[j].map(([l,x])=>x*h[l]));
+   for(const z of U)for(const [j,t] of z.ix.entries())x[t]=sum(z.ix.map((k,i)=>p[k]*z.adj[i][j]))*(D/z.d);
+   const c=x.reduce((s,v)=>gcd(s,abs(v)),0n);ok(c!==0n,'zero test iterand');for(let t of ui)x[t]/=c;
+  }
+  return {seed,lower:Q(norm(apply(x),V),norm(x,U))};
+ }
+ function hs(M,U,V){
+  let h=[0n,1n];
+  for(const A of U)for(const B of V){
+   const C=A.ix.map(i=>B.ix.map(j=>M[i][j])), k=C.map(r=>C.map(s=>sum(r.map((x,j)=>x*dot(B.H[j],s)))));
+   h=add(h,Q(sum(A.adj.map((r,j)=>dot(r,k[j]))),A.d));
+  }
+  return h;
+ }
+ const mode=G=>G.reduce((p,z)=>(z.ix.forEach(i=>p[i]=z.eps),p),[]), e=mode(S), f=mode(T),ft=[],it=[];
+ for(const i of [-1,0,1])for(const j of [-1,0,1]){
+  const U=pick(S,i),V=pick(T,j),Vi=pick(T,i),Ui=pick(S,j),key=i+'/'+j;
+  const core=ix(U).flatMap(p=>ix(V).map(q=>[F[p][q],F1[p][q]])),same=core.every(([a,b])=>a===b);
+  if(i===-1&&j===1){ok(same&&!core.some(([a])=>a),'wrong forward zero');ft.push({key,zero:true});}
+  else{
+   ok(core.some(([a])=>a)&&core.some(([a,b])=>b),'wrong forward support');
+   const lower=[ray(F,U,V,16,0),ray(F,U,V,32,1)];
+   ok(lower.every(q=>lt([289n,1n],q.lower)),'bad forward modal lower');
+   let upper=null;
+   if(!same){
+    const c=({'0/-1':2460n,'0/0':3210n,'1/0':2175n})[key];ok(c,'unexpected changed forward cone');
+    const M=F1.map((r,p)=>r.map((v,q)=>e[p]===i&&f[q]===j?v:0n));
+    upper=forwardCertificate(M,S,T,c,0n,[1n,1n]);
+    const [a,b]=upper.upper,s=[10000n*a*a,102n**2n*b*b];
+    ok(lower.every(q=>lt(s,q.lower)),'forward cone ratio failed');
+   }
+   ft.push({key,same,lower,upper});
+  }
+  const hi=hs(I1,Vi,Ui),lower=[ray(I,Vi,Ui,10,0),ray(I,Vi,Ui,16,1)],m=i===-1&&j===1?90000n:2n*10n**21n;
+  ok(hi[0]>0n&&lower.every(q=>lt([m*m,1n],q.lower)&&lt(div(hi,q.lower),[936n**2n,1000n**2n])),'inverse cone ratio failed');
+  it.push({key,hi,lower});
+ }
+ ok(ft.filter(z=>z.same).length===5&&['-1/-1','-1/0','0/1','1/1'].every(k=>ft.find(z=>z.key===k)?.same),'fallback blocks changed');
+ const Hf=f1.HS.reduce(add,[0n,1n]),Hi=g1.HS.reduce(add,[0n,1n]);
+ ok(lt(Hf,[151n**2n,1n])&&lt(Hi,[(62n*10n**21n)**2n,1n]),'repaired remainder bounds');
+ function productBound(s,L){
+  return mul(add([102n,100n],[151n,17n*s]),add([936n,1000n],[62n*10n**21n,L*s]));
+ }
+ const wide=productBound(10n**20n,90000n), other=productBound(10n**4n,2n*10n**21n);
+ ok(lt(wide,[963n,1000n])&&lt(other,[960n,1000n]),'finite separated bounds failed');
+ return {forward:ft,inverse:it,powerRayRatioUpper:'0.95472',allOrders:{gap:'1e40',bound:wide},
+  exceptionalInverseLeaderExcluded:{gap:'1e8',bound:other}};
+}
+
 const mod=(x,p)=>(x%=p)<0?x+p:x;
 function invP(x,p){let r=1;for(let e=p-2;e;e>>=1,x=x*x%p)if(e&1)r=r*x%p;return r;}
 function exactInverse(F){
@@ -567,6 +630,7 @@ function main(files,modified=false){
   out.modified.largeTail=extendLargeScale(F,R1.F,I,S,T,g1,out.modified.largeScale,out.modified.metricInterval);
   out.modified.positiveScales=completePositiveScales(F,R1.F,I,S,T,g1,out.modified.metricInterval,out.modified.largeTail);
   out.modified.independentSector=independentSector(F,R1.F,I,I1,S,T,g1);
+  out.modified.separatedCones=verifySeparatedCones(F,R1.F,I,I1,S,T,receipt(R1.F,S,T,7),g1);
   out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];
  }
  return out;
