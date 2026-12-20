@@ -37,6 +37,18 @@ Hence the stack of δ_P and δ_C admits an integral reading of q₀,q₁,q₂,q�
 
 If one tries to invert the unsaturated two-part of the **actual row** over a ramified extension of 2 before reading a common polar direction, its restriction to those coordinates is T=(1/2)I₁₂₀ in the simultaneous integral basis, so 2T mod 2O has rank-120 free image, not one common cyclic direction. Even after projecting to Q the eight surviving two-directions already rule that condition out; the section-defect stack is integral and has no poles. This tests that named inverse normalization only, not a new direction property on every row.
 
+## Euclidean covolume on the same row
+
+Endow the split basis `(a_j,b_j)` of the selected face $E$ with the ordinary dot product. This is a specified Euclidean choice for this calculation, not an identification with the source's native height. The cyclic permutation of the three tensor factors is isometric for this choice.
+
+The two primitive parity columns have Gram matrix $\bigl(\begin{smallmatrix}2&-1\\-1&3\end{smallmatrix}\bigr)$, so their lattice $P$ has covolume $\sqrt5$. For the three-class lattice $C$, split off the two orthogonal unit columns $a_5$ and $b_5$ after subtracting their contributions from the other columns. The remaining four columns have distinct unit leading coordinates and residual two-row matrix $A$ with $AA^{\mathsf T}=\bigl(\begin{smallmatrix}3&-1\\-1&2\end{smallmatrix}\bigr)$. Their Gram determinant is $\det(I_2+AA^{\mathsf T})=11$. Thus $\operatorname{covol}(C)=\sqrt{11}$.
+
+The saturation $S$ of the actual mixed row is the kernel of the integral quotient to $(E/P)\otimes(E/C)\otimes(E/P)$. Orthogonal projection to $S^\perp$ on elementary tensors is the product of the three factor projections. Consequently this quotient lattice with its induced metric is the tensor product of the three Euclidean quotient lattices, of respective dimensions $10,6,10$ and covolumes $1/\sqrt5,1/\sqrt{11},1/\sqrt5$. Multiplicativity in the orthogonal quotient and the tensor determinant formula give
+$$
+\operatorname{covol}(S)=5^{60}11^{50}.
+$$
+The exact index $2^{120}$ computed above therefore gives covolume $2^{120}5^{60}11^{50}$ for the mixed row itself. On the displayed coordinate quotient the corresponding covolume is $2^8$. Both real computations use the same maps as the local Smith calculation. They do not prove compatibility with the native real comparison or with refinements outside this face.
+
 ## 4. Replay and limitations
 
 Standalone finite arithmetic replay below checks the actual marked generators, simultaneous Smith count, the explicit integral left-inverse rows of the full section stack (46,440 entries), and all 1,119,744 entries of the three section carries. The code counts in B₃ coordinates only after the integral basis proof, and does not generate the enormous full outside source stage. No passing result about a three-color Gaussian limit or a real height is inferred. In particular a candidate for the full program must move beyond this one positive face with its trivial bit restrictions: carry actual nontrivial complementary bit projectors and signed fine bins through a nonlinear physical comparison, without using this finite cycle to infer those laws. No overlap with the separate controlled negative-anchor obstruction.
