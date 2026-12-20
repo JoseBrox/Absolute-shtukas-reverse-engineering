@@ -2,6 +2,8 @@
 
 The [integral comparison on 540 original clean orbits](sixteen-letter-degree-one-clean-orbit-fourth-head-unit.md) has a disjoint additional witness on the decorated class \([1,2,4,9]\), covering \(24\) more actual physical 24-chart orbits in each sign. The same first-head three partner isomorphisms and the fourth-head \(P_5\) isomorphism hold, with all literal marks and natural second head retained. This brings the independently checked clean support to \(564/840=47/70\) of the original degree-one weight per sign, without using any of the earlier exceptional graph–coordinate packets. The fourth-head dimensions in the added class are \(20\) and true dual \(76\), and both determinants are units. The [complete positive replay](sixteen-letter-degree-one-clean-orbit-sharp-boundary-positive.py) checks all 42 positive decorated classes together.
 
+The later [joint conjugation on four more clean classes](sixteen-letter-degree-one-joint-first-fourth-conjugation.md) changes the first retraction and reaches fourth-head isomorphisms on the first four classes in the table. The bounds below remain valid for the frozen first retraction.
+
 ## Exact bounds with the first head fixed
 
 For eight other clean decorated classes, freeze the **specific** earlier first-head map transported with the actual physical orbit, and keep the natural second head. Allow an arbitrary rational fourth-head retraction on the entire 96-dimensional packet, with the original literal image, identity, all \(K_4\) inclusions, and commutation with those two fixed heads. In the actual rank-\(28\) comparison bases, the following are sharp upper ranks:
