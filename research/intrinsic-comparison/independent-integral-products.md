@@ -157,3 +157,5 @@ with a zero-rank summand read as zero. In particular tensoring any mixed map wit
 For example, on a block take two steps $U,V$ with overlap of rank $a$. In two rows put $T=U\oplus V$ and take $f$ with columns $(1,0)^t,(1,p^b)^t$, $b\ge1$. On the overlap the Smith valuations are $0,b$, and on either exclusive part the single valuation is zero. Thus $D_p(f,T)=ab$. Against **any** disjoint generated map $g$ the second term of (8) is $ab\,r(gS)$, while the first is $(r(U)+r(V))D_p(g,S)$. The coefficient $a$ is the actual two-flag overlap and need not be a product of the two marginal ranks.
 
 **Boundary.** The proof does not give a simultaneous splitting for three unrestricted flags on one block. Nor does it deduce an ordinary finite free lattice approximation to the source system or identify the old frozen four-letter readings with this one. Its arithmetic assertion is internal to the measured geometry, for the explicit products and mixed diagrams above.
+
+The [finite-depth stability estimate](independent-product-depth-stability.md) bounds the effects of changing external cell laws and gives an exact example where untruncated heights fail to be uniformly stable.
