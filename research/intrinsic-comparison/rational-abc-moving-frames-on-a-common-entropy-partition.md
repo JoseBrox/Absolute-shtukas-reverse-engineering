@@ -28,4 +28,21 @@ Thus the actual regularized bundle is constant on each retained atom, in each co
 
 For the source tangent test \(\texttt{w002778}\) in [M69642](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M69642.lean#L117-L122), additionally take the bounded integer test flag \(z'\) on the same partition and keep the original regular-direction hypotheses. The constant bundle jet on a retained atom has \(R'+Z'_\gamma\) permitted rows out of \(2R'\). Subtracting \(R'\) rows and integrating the original upper steps against this count gives \(\mathbb E[YZ']\); the source centering term then gives \(\operatorname{Cov}(Y,Z')\). The [actual centered finite pairing](rational-abc-finite-real-power-column-comparison.md) evaluates the other side at the same valuation scale, so this tangent comparison is equality with zero error on the stated domain.
 
+## The covered multi-frame score combinations
+
+Keep the original frame and direction hypotheses of [M69642](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M69642.lean#L86-L108). Use the same common partition for all bounded integer input flags; take the local points in the source correction term to be actual centered \(L^2\) points of this same Gaussian model. Substitute the restricted degree \(d_{\mathrm{split}}\) in the score expressions, not the degree chosen by the unrestricted existence theorem.
+
+Write \(Y=\sum_v Z_v\) for the actual transverse output, \(C_v=\operatorname{Cov}(Y,Z_v)\), \(h=\operatorname{ht}(p)\), and \(L_v=\log|u_v(p)|\) for the original first-row evaluations. The [exact finite pairing](rational-abc-one-gaussian-model-borel-pairing.md) makes the local terms linear in \(Y\), while the split degree is zero on the one-row steps. The source correction terms therefore cancel exactly across the input and output flags. The finite scores are \(L_v C_v\), and \(\sum_v C_v=\operatorname{Var}Y\). Thus the actual gap in the first estimate in \(\texttt{w801447}\) is
+\[
+ h\operatorname{Var}Y-\sum_v L_v C_v=\sum_v(h-L_v)C_v.
+\]
+If there are \(k\) frames of radius \(R\), then \(|C_v|\le kR^2\) by Cauchy–Schwarz and \(0\le L_v\le h+\log(2H)\) by the original coefficient bound. Consequently the gap is at most \(kR^2\sum_v(h-L_v)_+ + k^2R^2\log(2H)\); each individual score is at most \(h\,\sigma_Y\sigma_v+kR^2\log(2H)\). In the distinguished identity frame, the [exact power term](rational-abc-finite-real-power-column-comparison.md) instead gives \(h C_v\) plus its nonnegative remainder, so this frame drops out of the deficit sum in the third estimate. These bounds suffice for the three displayed source inequalities on this restricted family.
+
+The same cancellation in the original four-frame clause \(\texttt{w246758}\) at \((1,-1)\) leaves
+\[
+ \log c\,(\operatorname{Cov}(Z_3,Y)-\operatorname{Var}Z_3)
+ -\log(c/b)\operatorname{Cov}(Z_3,Z_1)+\mathcal E ,
+\]
+where \(Y=\sum_{v=0}^3 Z_v\) and \(\mathcal E\) is the explicit nonnegative power remainder. Since \(c/b\le2\), the excess over \(\log c\,\sigma_3\sigma_Y\) is bounded by \(R_0R_1\log2+R_1\log(2R_0+1)\), sufficient for the source error at the stated radii. All moving-frame guards are retained. The original callers still require these estimates for moving translates and auxiliary flags not proved to lie in a common split family; none of these restricted estimates supplies the full consumer M12451.
+
 The reductions, node and tangent statements here use genuine source declarations. The larger rational abc consumer also requires moving translates and auxiliary test flags, which are not proved to share these partitions, as well as other uniform estimates. Consequently this is not a proof of the whole constant-2000 package or of the auxiliary existence theorem M12451. The mathematical source audit was independently checked; it is not a new Lean kernel replay.
