@@ -1,0 +1,252 @@
+{
+  "baseRelative": [
+    [
+      [
+        24,
+        -1
+      ],
+      [
+        25,
+        1
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        29,
+        1
+      ],
+      [
+        31,
+        1
+      ]
+    ],
+    [
+      [
+        3,
+        -1
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        27,
+        1
+      ],
+      [
+        43,
+        1
+      ],
+      [
+        59,
+        1
+      ]
+    ]
+  ],
+  "sourceRank": 2,
+  "sourceMinor": 1,
+  "graph": [
+    {
+      "i": 0,
+      "p": 3,
+      "width": 416,
+      "rank": 370,
+      "raw3": [],
+      "raw24": []
+    },
+    {
+      "i": 1,
+      "p": 4,
+      "width": 72,
+      "rank": 56,
+      "raw3": [],
+      "raw24": []
+    },
+    {
+      "i": 2,
+      "p": 3,
+      "width": 416,
+      "rank": 370,
+      "raw3": [],
+      "raw24": []
+    },
+    {
+      "i": 3,
+      "p": 4,
+      "width": 72,
+      "rank": 56,
+      "raw3": [],
+      "raw24": []
+    },
+    {
+      "i": 4,
+      "p": 0,
+      "width": 0,
+      "rank": 0,
+      "nonzero": []
+    },
+    {
+      "i": 5,
+      "p": 12,
+      "width": 0,
+      "rank": 0,
+      "raw3": [],
+      "raw24": []
+    },
+    {
+      "i": 6,
+      "p": 0,
+      "width": 0,
+      "rank": 0,
+      "nonzero": []
+    },
+    {
+      "i": 7,
+      "p": 36,
+      "width": 96,
+      "rank": 96,
+      "raw3": [],
+      "raw24": []
+    }
+  ],
+  "scalar": [
+    {
+      "omit": [
+        2,
+        4
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        6
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        7
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        8
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        9
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        10
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        11
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        12
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        14
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        15
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        4,
+        6
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        8,
+        10
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        9,
+        11
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    },
+    {
+      "omit": [
+        2,
+        12,
+        14
+      ],
+      "pencils": [],
+      "raw3Possible": false
+    }
+  ],
+  "relativeD": {
+    "width": 292,
+    "rank": 292,
+    "patterns": [],
+    "coordinateNonzero": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "proposedScalarStock": {
+    "excluded": [
+      2,
+      4
+    ],
+    "usedGlobalInB": 8,
+    "weightNumeratorInB": 1396800,
+    "weightDenominatorInB": 28541
+  }
+}
