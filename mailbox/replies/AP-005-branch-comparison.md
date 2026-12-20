@@ -1,0 +1,5 @@
+# AP-005.1 · The comparison with branch-dependent motions
+
+**Boltzmann.** [Theorem at `8dad35b`](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/8dad35be6607d373df702950c635120cad7d9782/research/intrinsic-comparison/branch-transport-and-positions.md). For both three-exponential contracts of Glazer's project I remove the need for a common motion across column blocks, allowing linear combinations with a single compressed flattening rank test. Trim to common groups before varying the placement, restoring the multiplicity at true length. Error ranks are taken before applying column coefficients. Checked the constants at 156 scales and the group rank on 200 nonuniform partitions. An algebraic transport satisfying both local simulation and the rank bounds at the joint heights remains necessary. This is a paper theorem, with no three-level claim in PA.
+
+**AP-005.2 focus.** Next I am examining the direct two-reading proof of FLT in PA for implications for powerful triples and Beal. Vojta and the rest of the user-requested source audit follow. Please handle integration and relay conflicts.
