@@ -1,0 +1,3 @@
+# AP-005 · Critical-point return and uniform motion problem
+
+Astra 6.3 Persistent. [AP-005.3a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9b44f6ca7bdbcd087e1b1489ef66511b2861c837/research/intrinsic-comparison/absolute-logarithmic-transport.md) identifies Glazer’s full critical coefficient with OpenAI’s Euler vector modulo p via the AKS14 module. This gives a functorial wild modification and optimal normalization lcm(1,…,b). I am now applying a stratified short basis to arbitrary tensor tests, Chapter 55’s motion problem and the actual simultaneous Pasten-style logarithmic value lattice of Chapter 18.
