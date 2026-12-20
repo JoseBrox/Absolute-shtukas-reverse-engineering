@@ -167,6 +167,67 @@ function forwardCertificate(M,S,T,upper,lower,rat=null){
  return {testScale:[String(p),String(q)],proofThreshold:String(upper),operatorInterval:[String(lower),String(upper+1n),"denominator 100"],rayleighAtTestScale:Q(y,x),certificate:{gramResidual:Q(delta,den*Z2),inverseResidualSq:Q(kerr,Z4),approxInverseHSSq:Q(inv,Z2)}};
 }
 
+function largeScaleLimit(F,F1,I,I1,S,T,hs0,hs1){
+ const pick=(G,k)=>G.filter(z=>z.eps===k), ix=G=>G.flatMap(z=>z.ix);
+ const pp=pick(S,1),pm=pick(S,-1),p0=pick(S,0), xp=pick(T,1),xm=pick(T,-1),x0=pick(T,0);
+ const sub=(M,U,V)=>ix(U).map(i=>ix(V).map(j=>M[i][j]));
+ const tr=M=>M[0].map((_,j)=>M.map(r=>r[j])), mm=(A,B)=>{const C=tr(B);return A.map(r=>C.map(s=>dot(r,s)));};
+ const abs=x=>x<0n?-x:x, trace=M=>sum(M.map((r,j)=>r[j]));
+ const div=([a,b],[c,d])=>Q(a*d,b*c), less=([a,b],[c,d])=>a*d<b*c;
+ function rank(A){let B=A.map(u=>u.slice()),h=0;for(let j=0;j<A[0].length&&h<B.length;j++){
+  let b=h;while(b<B.length&&!B[b][j])b++;if(b===B.length)continue;
+  [B[h],B[b]]=[B[b],B[h]];
+  for(let i=h+1;i<B.length;i++)if(B[i][j]){
+   const u=B[h][j],v=B[i][j],d=gcd(abs(u),abs(v));
+   for(let q=j;q<B[i].length;q++)B[i][q]=(u/d)*B[i][q]-(v/d)*B[h][q];
+   const g=B[i].reduce((w,x)=>gcd(w,abs(x)),0n);
+   if(g>1n)for(let q=j+1;q<B[i].length;q++)B[i][q]/=g;
+  }h++;
+ }return h;}
+ function ceilRoot(n,k){let lo=0n,hi=1n,K=BigInt(k);while(hi**K<n)hi*=2n;while(hi-lo>1n){const m=(lo+hi)/2n;if(m**K<n)lo=m;else hi=m;}return hi;}
+ function power(A,k){if(k===1)return A;if(k%2===0){const B=power(A,k/2);return mm(B,B);}return mm(A,power(A,k-1));}
+ function moments(A,D,k){
+  const t=trace(power(A,k)),u=trace(power(A,k-1));ok(t>0n&&u>0n,"wrong positive trace moments");
+  return {lower:Q(t,D*u),upper:Q(ceilRoot(t,k),D)};
+ }
+ const matrix=(G,J)=>J.map(i=>J.map(j=>{const z=G.find(z=>z.ix.includes(i));return z.ix.includes(j)?z.H[z.ix.indexOf(i)][z.ix.indexOf(j)]:0n;}));
+ const cones=[[pm,xp],[pm,x0],[p0,xp]].map(([U,V])=>{
+  const A=sub(F,U,V),B=sub(F1,U,V);
+  ok(A.every((u,i)=>u.every((x,j)=>x===B[i][j])),"leading forward changed");
+  return {dim:[ix(U).length,ix(V).length],rank:rank(A)};
+ });
+ ok(cones.map(z=>z.rank).join()==="0,41,22","wrong leading forward shapes");
+ function ray(M,U,V,r){
+  const n=M.length, gram=(v,G)=>{const x=Array(n).fill(0n);for(const z of G)for(const [i,t]of z.ix.entries())x[t]=sum(z.ix.map((k,j)=>v[k]*z.H[j][i]));return x;};
+  ok(ix(U).includes(r),"bad cone seed");
+  const seed=gram(M[r],V),y=M.map(u=>dot(u,seed)),D=U.reduce((d,z)=>d*z.d/gcd(d,z.d),1n),x=Array(n).fill(0n);
+  for(const z of U)for(const [j,t] of z.ix.entries())x[t]=sum(z.ix.map((k,i)=>y[k]*z.adj[i][j]))*(D/z.d);
+  const a=M[0].map((_,j)=>sum(x.map((v,k)=>v*M[k][j])));
+  return Q(dot(a,gram(a,V)),dot(x,gram(x,U)));
+ }
+ const B=sub(F,p0,xp);
+ ok(p0.every(z=>z.H.length===1&&z.H[0][0]===5n),"unexpected scalar normalization");
+ const scalarPrimal=moments(mm(mm(tr(B),B),matrix(xp,ix(xp))),5n,16).upper;
+ const dualScalar=ray(F,pm,x0,158);
+ ok(less(scalarPrimal,[625n,1n])&&less([625n,1n],dualScalar),"no common forward-block dominance");
+ function inverse(M,hs){
+  const J=ix(xm).filter(i=>ix(pp).some(j=>M[i][j])),QJ=new Map(J.map((i,k)=>[i,k])),Vdim=ix(pp).length, B=J.map(i=>ix(pp).map(j=>M[i][j]));
+  const D=xm.reduce((d,z)=>d*z.d/gcd(d,z.d),1n),n=J.length,K=Array.from({length:n},()=>Array(n).fill(0n));
+  for (const z of xm)for(const [i,t]of z.ix.entries())if(QJ.has(t))for(const [j,v]of z.ix.entries())if(QJ.has(v))K[QJ.get(t)][QJ.get(v)]=z.adj[i][j]*(D/z.d);
+  const N=mm(mm(B,matrix(pp,ix(pp))),tr(B)), A=mm(K,N);
+  ok(trace(A)*hs[1]===D*hs[0],"moment trace disagrees with inverse leading HS^2");
+  const rr=rank(B);ok(n===22&&rr===12,"inverse leading rank changed");
+  return {dim:[ix(xm).length,Vdim],active:n,rank:rr,D,hs,...moments(A,D,96)};
+ }
+ const old=inverse(I,hs0),rpd=inverse(I1,hs1);
+ const hostile=ray(I,xm,pp,236);
+ ok(less(div(hs1,hostile),[169n,256n]),"independent Rayleigh/HS separation failed");
+ const lo=div(rpd.lower,old.upper),hi=div(rpd.upper,old.lower),l=60377833526n,h=60377833530n,d=10n**11n;
+ ok(less([l*l,d*d],lo)&&less(hi,[h*h,d*d]),"large-scale ratio interval failed");
+ return {forward:{blocks:cones,dualScalarLowerSq:dualScalar,scalarPrimalUpperSq:scalarPrimal},
+  old,repaired:rpd,hostileOldRayleighSq:hostile,ratio:['0.60377833526','0.60377833530'],ratioSq:[lo,hi]};
+}
+
 function smallScaleLimit(F,F1,I,I1,S,T,hs0,hs1,r=376){
  const pick=(G,k)=>G.filter(z=>z.eps===k);
  const pp=pick(S,1),pm=pick(S,-1),xp=pick(T,1),xm=pick(T,-1);
@@ -316,6 +377,7 @@ function main(files,modified=false){
     oldQuotientLower:Q(p*s,q*r),newHSSqUpper:[u,v],sparseQuotientLower:Q(j*m,k*l)
   };
   out.modified.metricInterval=metricInterval(F,R1.F,I,S,T,g1,x,form);
+  out.modified.largeScale=largeScaleLimit(F,R1.F,I,I1,S,T,g.HS[4],g1.HS[4]);
   out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];
  }
  return out;

@@ -107,3 +107,23 @@ Let \(s_k\) be the exact leading Hilbert–Schmidt norm squared and \(l_k\) the 
  \le s_1/l_0<(0.9347331926706296)^2.
 \]
 The two Hilbert–Schmidt squares are \(145548616545838549823556707148815056797844157/5\) and \(127169631132380822559212172062386700784921307/5\), respectively. The narrow bracket is an exact sandwich, not an identification of the spectral and Hilbert–Schmidt norms. The four transported quarters are isometric, so the operator limits for the whole comparison agree with the quarter limits. Use the same pinned `--paired-witness-step` replay.
+
+## The large-scale leading condition ratio
+
+For the same marked maps the other limiting comparison is
+\[
+ 0.60377833526<
+ \lim_{a\to\infty}\frac{\kappa(F_1;a)}{\kappa(F;a)}
+ <0.60377833530.
+\]
+The leading coefficient is therefore about 39.62% lower. This proves strict improvement for sufficiently large scales, not at every intermediate scale.
+
+In the same fixed orthonormal block frames, the possible forward leading block from exponent \(-1\) to \(+1\) vanishes in both maps. The two next blocks, from dual to scalar and scalar to primal, both have weight \(a^{1/2}\) and agree literally between the two maps. Their sizes and ranks are \(210\times168\), rank 41, and \(168\times48\), rank 22. In particular the common forward leading factor is nonzero. Its norm is the larger of the two block norms; the exact Rayleigh square on the first is at least \(327302407/523104>625\), whereas the moment upper bound on the second is \(2032/5<625\).
+
+The leading inverse block has weight \(a\) and runs from dual target to primal source. Each actual \(240\times78\) inverse block \(C\) has only 22 nonzero rows and exact rank 12. Dividing the operators by their respective leading weights makes all omitted terms \(O(a^{-1/2})\) in operator norm after normalization. Consequently the condition numbers grow as \(a^{3/2}\) times their leading coefficients, with common positive forward factor. It remains to compare the two inverse-block norms.
+
+Use the constant Gram matrices at scale 1, multiplied by 5 at both ends (the factor cancels). Denote them by \(H_X,H_P\). If \(J\) is the set of nonzero rows of the inverse block, let \(N=C_J H_P C_J^{\mathsf T}\) and \(K=D(H_X^{-1})_{J,J}\) for a positive common denominator \(D\). The nonzero squared singular values of the weighted inverse block are the nonzero eigenvalues of \(KN/D\), which are nonnegative by similarity to a positive semidefinite symmetric matrix. For \(t_k=\operatorname{tr}((KN)^k)\), this gives
+\[
+ \frac{t_k}{D t_{k-1}}\le\|C\|^2\le\frac{\lceil t_k^{1/k}\rceil}{D}.
+\]
+At \(k=96\) the exact bounds for the old and repaired blocks yield the reported ratio. As a separate hostile check, an old-block Rayleigh row obtained from raw target row 236 and the repaired Hilbert–Schmidt upper bound already imply a strict ratio below \(13/16\). The four transported quarters are isometric, so their operator norms yield the same comparison on the original marked direct sum. The pinned `--paired-witness-step` replay checks both the exact cone statements and the moments.
