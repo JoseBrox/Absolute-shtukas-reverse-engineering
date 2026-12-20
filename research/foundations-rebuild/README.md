@@ -24,3 +24,5 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 8. **Try the square-composition test.** [Finite-precision sums of squares](composition-of-quadratic-forms-at-finite-precision.md) gives another equivalent fixed-scale target. It determines the low-precision exponent exactly and shows where a superlinear lower bound could still be found.
 
 9. **Rule out rank-only approaches.** [The Clifford-matrix obstruction](clifford-matrices-and-the-limit-of-rank-tests.md) shows why the standard rank-per-square method cannot give the needed superlinear growth. Target-definite determinant products also fail the required multiplicity; more general polynomial tests remain open.
+
+10. **Derive ordinary contraction duality.** [The least extension and moving-index formula](ordinary-contractions-and-moving-indices.md) recover an ordinary spectral extension from exact finite contractions, and convert linear charges on segment positions into two-wire experiments. The segment limit still uses the supplied ordinary spectral metric geometry.

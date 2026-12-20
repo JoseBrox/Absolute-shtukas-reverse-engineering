@@ -37,3 +37,5 @@ The positive word identification has a precise source and target: the positive o
 A transfer must name the actual carrier, restriction and transport maps, and verify the corresponding arithmetic and real readings. Until then, results here are reported separately from integral descent, signed transport, and full all-place comparison in the original construction.
 
 [The Clifford rank obstruction](../research/foundations-rebuild/clifford-matrices-and-the-limit-of-rank-tests.md) limits linear rank-per-square arguments and target-definite determinant pencils. It does not rule out general high-multiplicity polynomials or construct the modular plane.
+
+[Ordinary contraction duality](../research/foundations-rebuild/ordinary-contractions-and-moving-indices.md) identifies the least ordinary spectral extension price with the best regularized contraction at the added sites. It then treats several moving indices along segments using the given CAT(0) spectral geometry. It does not construct an arithmetic price or a plane.
