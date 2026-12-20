@@ -60,7 +60,7 @@ where $[w]_{i,s}$ records at each letter the bits of weight at least $s$ in colu
 $$
                        \beta_i-\sqrt{n/2}\,c\sum_j a_{ij}.           \tag{3}
 $$
-Here $a_{ij}$ denotes bit $j Denote the scored array by $T_n$. For $m$ rows of full rank and $D=2^{nb}$ the formula is
+Here $a_{ij}$ is the weight of bit $j$ in column $i$. Denote the scored array by $T_n$. For $m$ rows of full rank and $D=2^{nb}$ the formula is
 $$
 \begin{aligned}
   \int_{\mathbf R}\!\left[r\left(\sum_i B_i F_{X_i}(z-\beta_i)\right)
@@ -70,20 +70,6 @@ $$
 \end{aligned}                                                        \tag{4}
 $$
 Indeed insert a tap at each listed temperature lying between zero and the given endpoint, using AP-007.3a `2. Relabel the readings at each site as indicated. Formula (3) is exactly the sum of their normalization scores plus the shift. Now apply AP-007.1a (2).
-
-The description depends only on the partitions at the positive levels, with the full word retained at zero. Equal physical readings agree even inside arbitrary lists, by adding the common taps and renaming cells. In particular the switch of two equal readings is that of a repeated reading, so the two flags coincide. Common physical permutations act by changing the hub and zero labels and consistently relabeling the partitions. Padding by unused bits tensors by a common zero-temperature wire. All these identifications pass to every generated rank by differentiation. Addition of the same disjoint score to every column preserves the integral by product additivity and centering. Convexity in the shifts follows from the construction of $J$.
-
-This proves precisely the positive geometric hypotheses used for [the signed grading](signed-grading-and-the-raised-volume.md#1-input-and-statement). The arbitrary signed matrix comparison still needs that grading or an equivalent argument. In particular simply reversing copied intervals in unrelated physical frames would introduce unrelated Walsh changes at the hub. We have used reversals for the metric and the tail estimate, with the physical comparison taken only on the positive arrays (4).
-s weight in column $i$. Denote the scored array by $T_n$. For $m$ rows of full rank and $D=2^{nb}$ the formula is
-$$
-\begin{aligned}
-  \int_{\mathbf R}\!\left[r\left(\sum_i B_i F_{X_i}(z-\beta_i)\right)
-                                     -m1_{z<0}\right]dz
-       &=m\lim_{h\to\infty}\lim_{n\to\mathcal U}
-                    \big(H^*(T_n)-h\log(mD)\big).
-\end{aligned}                                                        \tag{4}
-$$
-Indeed insert a tap at every temperature between zero and the given endpoint in the finite list, using AP-007.3a `2. Relabel the readings at each site as indicated. Formula (3) is exactly the sum of their normalization scores plus the shift. Now apply AP-007.1a (2).
 
 The description depends only on the partitions at the positive levels, with the full word retained at zero. Equal physical readings agree even inside arbitrary lists, by adding the common taps and renaming cells. In particular the switch of two equal readings is that of a repeated reading, so the two flags coincide. Common physical permutations act by changing the hub and zero labels and consistently relabeling the partitions. Padding by unused bits tensors by a common zero-temperature wire. All these identifications pass to every generated rank by differentiation. Addition of the same disjoint score to every column preserves the integral by product additivity and centering. Convexity in the shifts follows from the construction of $J$.
 
