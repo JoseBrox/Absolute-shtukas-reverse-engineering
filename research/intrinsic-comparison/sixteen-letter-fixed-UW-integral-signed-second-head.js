@@ -476,7 +476,88 @@ const extra=String.raw`
  const j0=R[0],j4=R[4], Arecv=A.map((w,i)=>w.concat(i>=j0.p&&i<j0.p+j0.r?p[0][i-j0.p][30]:0n)).concat([pad(xc[1](er).map(y=>-y),j4.x).concat(0n)]);
  const receiverRanked=[rank(Arecv,2),rank(Arecv,3)];ck(receiverRanked.join()==='446,448','wrong actual paired receiver comparison ranks');
 
- return {active,equations,nonzero,peak,cuts,ranked,rationalRank:pivots.size,receiverRanked,replacedBlocks,replacementRows,replacementRank,replacementNZ,changedUpper,maxChange,rawBasisChecks,receiverRead:'1',hostileE37Commutes:true};
+
+ const deltaUnit=Id(456).map(r=>r.map(()=>0n)), additions=[];
+ const atUnit=(i,j,a,b,z)=>additions.push([i,j,a,b,z]);
+ const fUnit=[[0,-1],[1,1],[2,1],[3,-1],[6,1],[10,1],[11,1],[12,1],[13,1],[14,1],[15,1]];
+ for(const [a,z] of fUnit){atUnit(0,1,a,33,z);atUnit(1,2,a,33,z);}
+ for(const a of [24,25,26,27]){
+   atUnit(0,14,a,33,1);atUnit(8,14,a,28,1);atUnit(8,14,a,29,1);
+ }
+ const rows08={
+   0:[[6,-1],[7,-1],[13,-1]],1:[[7,1]],2:[[7,1]],3:[[6,1],[8,-1],[13,1]],6:[[6,-1],[7,1],[13,-1]],
+   7:[[6,-1],[13,-1]],8:[[6,1],[13,1]],9:[[6,2],[13,2]],10:[[6,-1],[8,1],[13,-1]],
+   11:[[6,1],[8,1],[13,1]],12:[[8,1]],13:[[7,1]],14:[[7,1]],15:[[7,1]]
+ };
+ for(const [a,bb] of Object.entries(rows08))for(const [b,z] of bb)atUnit(0,8,Number(a),b,z);
+ const gUnit=[[0,2],[2,-2],[9,-2],[11,-2],[12,-1],[13,-1],[15,-1]];
+ for(const a of [24,25,27,32,33,35])atUnit(1,2,a,14,-1);
+ for(const a of [26,34])for(const [b,z] of gUnit)atUnit(1,2,a,b,-z);
+ for(const a of [32,33,34,35])atUnit(1,2,a,25,-1);
+ for(const [i,j,a,b,z] of additions){
+   ck(a<KB[R[i].a].length&&b<KB[R[j].a].length,'unit edit exceeds actual quotient');
+   const h=off[i]+a,k=off[j]+b;ck(h<k&&!deltaUnit[h][k],'repeated upper unit edit');
+   deltaUnit[h][k]=BigInt(z);deltaUnit[k][h]=-BigInt(z);
+ }
+ ck(additions.length===85,'wrong sparse unit edit count');
+ function newPart(V){
+   const b=row(V.flatMap((w,i)=>desc(types[i],w)),deltaUnit,456),Y=R.map(r=>Z(N[r.a]));
+   for(const [j,t] of R.entries()){
+     const d=b.slice(off[j],off[j]+KB[t.a].length), i=pm[j];if(d.some(Boolean))Y[i]=row(dual[j](d),x[types[i]],N[types[i]]);
+   }
+   return Y;
+ }
+ function Q2new(V){const X=Q2(V);for(const [i,y] of newPart(V).entries())add(X[i],y);return X;}
+ const Mfull=R.map((j,i)=>Id(N[j.a]).map(w=>Q2new(one(i,w))));
+ function appUnit(V){const Y=R.map(j=>Z(N[j.a]));for(const [i,z] of V.entries())for(const [k,c] of z.entries())if(c)for(const [j,w] of Mfull[i][k].entries())add(Y[j],w,c);return Y;}
+ let rawUnit=0, pairUnit=0, carryUnit=0,peakUnit=0;
+ for(const [i,j] of R.entries())for(const [k,w]of Id(N[j.a]).entries()){
+   const S0=one(i,w), A0=Mfull[i][k];rawUnit++;
+   for(const v of A0)for(const z of v)peakUnit=Math.max(peakUnit,Math.abs(Number(z)));
+   ck(EQ(appUnit(Q1(S0)),Q1(A0))&&EQ(appUnit(Q4(S0)),Q4(A0)),'new full raw 1/4 fails');
+   ck(EQ(appUnit(A0),A0)&&EQ(appUnit(one(i,G[types[i]][1][k])),one(i,G[types[i]][1][k])),'new literal image/retraction fails');
+   for(const [h,r] of R.entries())for(let l=0;l<N[r.a];l++){
+     ck(A0[pm[h]][l]+Mfull[h][l][pm[i]][k]===BigInt(+(h===pm[i]&&k===l)),'new physical sign mate fails');pairUnit++;
+   }
+ }
+ for(const l of K)for(const [i,j] of R.entries())for(const w of marks[j.a][l]){
+   const Y=appUnit(one(i,w));for(const [h,r] of R.entries())for(const f of ann[r.a][l]){ck(!dot(Y[h],f),'new raw marked carry fails');carryUnit++;}
+ }
+ ck(rawUnit===912&&pairUnit===831744&&carryUnit===1455552&&peakUnit===8,'wrong literal raw census');
+ const C=R.flatMap((j,i)=>p[j.a].map(v=>pack(appUnit(one(i,v)))));
+ const unitNamed=[U,W,I].map(S=>{
+   let count=0;for(const [i,j] of R.entries())for(const v of rel(j.a,p[j.a],S)){
+     const w=pad(v,j.p);ck(eq(row(w,C,456),row(w,Q.Z,456)),'named literal row changed');count++;
+   }
+   return count;
+ });
+ ck(unitNamed.join()==='90,162,40','wrong named unit census');
+ ck(EQ(appUnit(one(4,er)),one(4,er))&&x[0].every(w=>!dot(w,er))&&praw(oldN,R[0])[30]===1n,'source receiver or mate changed');
+ function unit20(A,n=A.length){
+   const M=A.map(r=>r.slice()), dim=M.length;let det=1n,k=0;
+   function eg(x,y){let s=1n,t=0n,u=0n,v=1n;while(y){const q=x/y;[x,y]=[y,x-q*y];[s,u]=[u,s-q*u];[t,v]=[v,t-q*v]}return x<0n?[-s,-t]:[s,t];}
+   for(;k<n;k++){
+     const nr=Array(n).fill(0), nc=nr.slice();for(let i=k;i<n;i++)for(let j=k;j<n;j++)if(M[i][j]){nr[i]++;nc[j]++;}
+     let a=-1,b=-1,best=Infinity;
+     search:for(let i=k;i<n;i++)if(nr[i])for(let j=k;j<n;j++)if(nc[j]){const q=(nr[i]-1)*(nc[j]-1);if(q<best&&(M[i][j]===1n||M[i][j]===-1n)){a=i;b=j;best=q;if(!q)break search;}}
+     if(a<0){let z=null,score=Infinity;
+       for(let i=k;i<n;i++)if(nr[i])for(let j=k;j<n;j++)if(M[i][j])for(let l=j+1;l<n;l++)if(M[i][l]&&nc[j]+nc[l]<score&&gcd0(M[i][j],M[i][l])===1n){z=[0,i,j,l];score=nc[j]+nc[l];}
+       for(let i=k;i<n;i++)if(nc[i])for(let j=k;j<n;j++)if(M[j][i])for(let l=j+1;l<n;l++)if(M[l][i]&&nr[j]+nr[l]<score&&gcd0(M[j][i],M[l][i])===1n){z=[1,i,j,l];score=nr[j]+nr[l];}
+       if(!z)break;const [h,i,j,l]=z;
+       if(!h){const x=M[i][j],y=M[i][l],[s,t]=eg(x,y);for(const r of M){const p=r[j],q=r[l];r[j]=s*p+t*q;r[l]=-y*p+x*q;}a=i;b=j;}
+       else{const x=M[j][i],y=M[l][i],[s,t]=eg(x,y),p=M[j],q=M[l];M[j]=p.map((v,k)=>s*v+t*q[k]);M[l]=p.map((v,k)=>-y*v+x*q[k]);a=j;b=i;}
+     }
+     if(a!==k){[M[a],M[k]]=[M[k],M[a]];det=-det;}if(b!==k){for(const r of M)[r[b],r[k]]=[r[k],r[b]];det=-det;}
+     const d=M[k][k];ck(d===1n||d===-1n,'nonunit step');det*=d;const cols=[];for(let j=k+1;j<dim;j++)if(M[k][j])cols.push(j);
+     for(let i=k+1;i<dim;i++)if(M[i][k]){const v=M[i][k]*d;for(const j of cols)M[i][j]-=v*M[k][j];M[i][k]=0n;}for(const j of cols)M[k][j]=0n;
+   }
+   return {k,det,tail:M.slice(k).map(r=>r.slice(k))};
+ }
+ const unit=unit20(C);ck(unit.k===456&&unit.det===1n&&!unit.tail.length,'old paired core is not an oriented integral unit');
+ const Crecv=C.map((w,i)=>w.concat(i>=j0.p&&i<j0.p+j0.r?p[0][i-j0.p][30]:0n)).concat([pad(xc[1](er).map(y=>-y),j4.x).concat(0n)]);
+ const border=unit20(Crecv,456);ck(border.k===456&&border.det===1n&&border.tail.length===1&&border.tail[0].length===1&&border.tail[0][0]===0n,'wrong actual primitive bordered profile');
+ const primitiveCore={borderSmith:{units:border.k,zeros:1},determinant:String(unit.det),unitPivots:unit.k,rawUnit,pairUnit,carryUnit,peakUnit,unitNamed,upperEdits:additions.length,receiverRead:'1'};
+ return {active,equations,nonzero,peak,cuts,ranked,rationalRank:pivots.size,receiverRanked,primitiveCore,replacedBlocks,replacementRows,replacementRank,replacementNZ,changedUpper,maxChange,rawBasisChecks,receiverRead:'1',hostileE37Commutes:true};
  })();
 
  return {repairedSecond,release,joint,narrow,forward:mf.map(f=>f.flatMap((x,j)=>x?[[j,String(x)]]:[])),reverse,headChecks:head,carryChecks:carry,
