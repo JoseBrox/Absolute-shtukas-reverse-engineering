@@ -1,0 +1,51 @@
+# Moving the labelled OR3/K pole from 8 to 1
+
+This is one finite relative comparison with [the third chart of the existing OR3/K cycle](a-three-chart-labelled-or3-k-cycle.md), not an ambient release or a classification of pole-changing maps. The old 85-reader/core boundary is fixed as **named data**: the same underlying alternating form, the same six old landing coefficients, the same literal OR1 coanchor and the same old core destination. The named K boundary readers are reevaluated in the new physical chart. Keeping their old numerical addresses would be wrong.
+
+## 1. Independent graph construction at the new pole
+
+Start with cycle chart 2, whose OR3 frame is $(8,9,4,2)$ at pole 8 and whose K frame representative is $(1,7,8,4)$. Exchange the physical axes $1\leftrightarrow8$ and $2\leftrightarrow4$. The new pole is 1, the actual OR3 frame is $(1,9,2,4)$, and the K representative is $(8,14,1,2)$. The numerically ordered horizontal section is
+$$
+          (0,2,4,6,8,10,12,14),
+$$
+not the old eight-word section. For an actual form $x$ and horizontal label $y$, evaluate the physical binary parity $x\cdot y$. The graph type is selected by $x\cdot 1$. The natural head for a local mask uses the dual toggle $k$ determined by the actual four frame forms, and the conditional route is selected by $k\cdot 1$. Its horizontal component is obtained by removing the new pole bit, not by stripping the old high bit. Build the two signed OR3 copies from these equations, with the opposite head given by the actual cotranspose on the horizontal tensor word coordinates. Separately rebuild the literal K augmentations, edge spans, quartet splittings and true negatives from the new physical K representative.
+
+The actual relative frame map is solved from those two physical frames. On a given horizontal word it applies the displayed coordinate permutation and locates the result in the new **ordered** horizontal section. In zero-based horizontal positions the index permutation is $(0,4,2,6,1,5,3,7)$. K rows are located by their actual frame and vertex dictionaries. The forward and reverse maps thus preserve the physical labeling and both true evaluation pairings. Their literal marked spans, natural heads and mate diagrams are compared after independently constructing both endpoints.
+
+## 2. A boundary that really stays fixed
+
+The old chart-2 source receiver $e_{37}$ becomes the actual target word $e_{13}$. Its two normalized reads are still $f_3=0,\phi=1$. At this particular pole-moving edge, the newly reconstructed $f_3$ and $\phi$ on the two **different** horizontal sections even have the same raw numerical coordinates:
+$$
+                        f_3=-e_{10}-e_{34}+e_{42}.
+$$
+Indeed the two positive taps in $d(a,b)=e_a+e_b-e_{a\ \mathrm{xor}\ b}$ exchange positions while the second tensor-factor word stays at its assigned position. Thus the literal OR3-to-OR1 arrow with covector $\phi$, and the literal OR3-to-core landing $f_3\otimes t_3$, are unchanged numerically; they were re-evaluated from the new word expressions, not conjugated as input. The fixed old coanchor is $e_{11}+e_{25}+e_{27}$ in its own OR1 chart and the old target $t_3=e_1+e_5+e_9+e_{13}$ is not moved.
+
+The K reader symbols formerly at raw coordinates $(83,67)$ are now at $(80,64)$: their named vertex 8 has become the actual vertex 1, while the named response frames move in the prescribed chart. The fresh legacy K covector is $e_{64}^*-e_{72}^*$ and reads one on its normalized target word. Solve the $A,B$ port head and carry systems separately on the new chart. The new $A$ source axes are $(80,88,92)$ and the new $B$ source axes are $(64,76)$. The respective ranks remain 8 of 9 and 1 of 2; the primitive integral normalizations are the usual diagonal and sum. Compute all true opposite arrows and check their literal marked equations. The old weights and old left boundary coefficients are given; these local arrows are independently rebuilt.
+
+## 3. Unsaturated dyadic transport and the actual prime-seven return
+
+On the target make the two actual opposite cuts separately and take the unsaturated head-closed sum seeded by \(A_3^-q_2^-+U^-+W^-\). On each endpoint this lattice has rank 33 and factors $2,2$ inside its actual $X_2^-$. Two-way integral membership checks compare it and the raw constraint systems. The new literal probes and detector rows are
+$$
+\begin{split}
+ v_1&=e_{18}+e_{34}-e_{50},&v_2&=e_{18}+e_{20}-e_{22},\\
+ z_1&=e_{15}+e_{23}+e_{47}+e_{50}+e_{51}+e_{54},&
+ z_2&=e_{14}+e_{22}+e_{46}+e_{54}.
+\end{split}
+$$
+Solve the lifts of $2v_i$ independently in the new literal opposite $U$ cut by row tracking in its fourth-head image. That image has rank 4; the affine lift kernel has rank 12. The two independent lifting conventions are not numerically equivariant: the transported first source lift minus the independently chosen target lift has new raw coordinate 9 equal to 1, but its entire difference is in the actual homogeneous kernel. Thus sameness of visible observations does not identify a chosen raw lift. The detectors pair as $-I_2$. The transport sends the entire integral hidden equation span and the two individually labelled observation rows to their target counterparts. Hence actual reduction, full fresh-error pullback, output-only pullback, and shared versus independently tagged witness conditions commute at **every** finite depth. Exact depth fixtures are additional controls, not the reason the all-depth comparison is valid.
+
+Recover the sixteen integral OR3 stable reader rows at each endpoint directly from its kernel, not by imposing a transported ordered basis. Evaluate the original six boundary landing coefficients on the newly solved local readers and add the existing short $A,B$ repair using the actual local shapes. On the fixed 85 left readers use the identity in their **named** basis, evaluating the K names on $(83,67)$ in the source and $(80,64)$ in the target. On the OR3 readers, the physical edge induces an independently verified integral change of basis and inverse. With these changes, the full actual 181-by-181 paired comparisons are equal integrally before and after the repair. The source boundary is first compared to the exact pinned native original stable form, using the previously constructed endpoint of the cycle. Both unrepaired forms are $J^7\oplus7J\oplus0_{165}$ and both repaired forms are $J^8\oplus0_{165}$. Thus no isolated target is chosen just to match Smith data.
+
+## 4. Sharp failure if the wrong data are held fixed
+
+**Absolute form names.** Rebuilding the target but demanding that physical form 8 still denote the same mark fails before any transport of arrows: its positive/opposite ranks are $(15,49)$ in the source and $(48,16)$ in the target. The unchanged physical form 1 has the exact reverse rank mismatch. These are ranks in two independently rebuilt charts, not just the earlier stale fixed-template test. The sharp dichotomy comes from whether the form evaluates nontrivially on the pole. In the first case the positive horizontal graph has rank 1 and the opposite horizontal graph has rank 7, giving OR3 dimensions $8+8-1=15$ and $7^2=49$. In the second case the two horizontal ranks are 4, giving dimensions $32+32-16=48$ and $4^2=16$. The horizontal graphs are split integral summands (a pole graph has unit origin coordinate), so these ranks and the obstruction persist modulo every prime power. Exactly eight nonzero physical form labels evaluate differently on poles 8 and 1 and suffer this rank obstruction with absolute names. Equality of ranks on the other seven labels does not itself give transport with their names fixed. The relative edge transports the physical form names, including the pole form; it never equates these two same-name unequal-rank spaces.
+
+**Literal raw K addresses.** In the new K opposite closure, $e_{83}^*$ and $e_{67}^*$ occur integrally. Thus the stale raw readers at those addresses are excluded already modulo every prime. The newly solved direct K covector reads one at $e_{64}$, while reusing the stale source covector reads zero there. Applying the new correction blocks to the stale raw reader addresses instead of the moved named pair makes the correction invisible on the tested stable return, so its alternating factor 7 remains. The local raw K reader embedding therefore must move, even though its abstract old boundary coordinate remains fixed.
+
+**Literal stale dyadic detector addresses.** The old detector rows read $(0,0)$ on both new probes and each violates a new raw second-head constraint by an odd value. Retagging the detector and retaining the unsaturated opposite closure are necessary, not optional postprocessing.
+
+The construction moves the pole on the finite local receiver comparison with its stated external boundary. It neither installs an ambient moved released fourth head or seed arrow nor contradicts any obstruction to transporting the old fixed template. It does not prove a global arithmetic atlas.
+
+## Reproduction
+
+The [Node checker](rebuild-labelled-pole-moving36.js) validates the same eight immutable native source files as the earlier local receiver comparison. The reference stable form comes from native commit c0f393b98f966e9a48aa042d21852684ad008264, checker blob 984bad3db25c0fa9158bcd861f72a9f73ff74a09. The checker performs the old boundary derivation before the native packed repair block and then independently solves both local chart systems. The full replay passed 79,872 natural head entry comparisons, 5,040 marked generator rows, 24,704 literal legacy carry checks on each endpoint, and 12,288 true paired carry checks per new correction shape at each endpoint. All entries of the unrepaired and repaired stable forms were compared. Both endpoints passed seven dyadic depths and all 21 strict depth pairs including the output-only control; the shared receiver has four diagonal pairs versus sixteen independent tagged pairs. The stale K addresses give alternating factors $1,1,1,1,1,1,1,7$ rather than eight units. An independent pass also recovered exactly the earlier chart-2 signed mark/head and port data on the old pole. Run the standalone file with the existing intrinsic-comparison directory as its argument.

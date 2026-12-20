@@ -72,11 +72,15 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 [The two-sided word comparison](../research/foundations-rebuild/separating-opposite-readings-of-the-same-word.md) gives an exact value-level separation: the whole left chain of a column can read an independent copy of the original word, even when the left and right frames originally overlapped and vary across columns. Every signed geometric and prime matrix value and every resulting witness difference is preserved. The commuting actions are on measured presentations, not yet on one recovered native integral carrier.
 
+[The uniform hub estimate](../research/foundations-rebuild/the-hub-and-word-limits-commute.md) permits interchanging the hub and word-length limits for fixed matrix and bounded weights, even for varying frames and prime samples. In the geometric case the hub limit equals a directional derivative of a finite test. This compares the same data in both orders; it does not imply uniqueness of the price or a word ultrafilter.
+
 On the fixed repaired OR3/K carrier, [the exact overlap rule](../research/foundations-rebuild/gluing-overlapping-marked-receivers.md) gives the joint return class and the original probes that must agree to share raw receiver variables. It works at every prime and depth, including when separately compatible receivers cannot be shared simultaneously. This is a fixed-carrier theorem, distinct from separation of measured values and not a general tensor product law.
 
 [Different receiver overlaps](../research/foundations-rebuild/different-receiver-overlaps-and-the-cycle-obstruction.md) on this same carrier satisfy an exact cycle criterion in addition to pairwise agreement. At each prime and depth, the weakest edge precision controls the cycle; actual three-copy failures occur at 2, 5 and 7. These are agreements among multiple copies of a fixed chart, not transition rules between distinct charts.
 
 [Three independently rebuilt physical charts](../research/foundations-rebuild/a-three-chart-labelled-or3-k-cycle.md) now close an integral cycle on the relative OR3/K test, with the old 85-reader boundary fixed. They preserve the full return and dyadic equations, and their affine lift offsets satisfy the cycle identity. This is not a transition for a moving pole or a reconstruction of the ambient release.
+
+[One actual pole move](../research/foundations-rebuild/moving-the-labelled-or3-k-pole.md) now carries the rebuilt OR3/K receiver, signed maps and all-depth return from pole 8 to pole 1 while retaining the fixed named boundary. The eight changed-parity form labels cannot be held numerically fixed; this is not a reconstruction of the ambient release.
 
 [The determinant-one synthesis](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) now reaches the complete named U/W/I benchmark on the original raw carrier, with prescribed incidence, companion heads and target rows. It produces two different units with the same marked readings, so those readings do not determine the unmarked matrix or derive it from scalar scores.
 
