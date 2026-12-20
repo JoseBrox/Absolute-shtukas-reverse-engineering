@@ -45,3 +45,30 @@ For a weighted high arrow \(Z=w_0 h_0+w_1 h_1+w_3h_3\), put \(W=w_0+w_1\). After
 It follows that the extra read detects all source ambiguity modulo \(2^h\) precisely when \(W\) is odd and \(2^h\mid w_3\). Indeed, the nonzero blind source increment has \(t_i=u=2^{h-1}\), \(x=u\bmod 2^h\). Its possible extra readings are \(Wu+w_3(\mathbb Z/2^h)\), so recovery requires that this coset exclude zero. The statement concerns recovery of the source coefficients, not of the unconstrained third high coordinate.
 
 For example, the *same* literal read \(Z=h_0+2h_3\) detects the ambiguity modulo 2 but misses it modulo 4. In the latter ring use \(t=(2,2,2)\), \(h_0=h_1=x=2\), \(h_3=1\): all compensation reads and \(Z\) vanish. If the third quarter is instead actually carried, it imposes \(h_3=x\), and the same read becomes \(3x\). It then gives integral recovery, since \(x=Z+\sum_i f_i\). The construction replay includes these fixed-name and carried comparisons over 1,014 weight-depth cases.
+
+
+## Unequal depths on the fixed and carried graphs
+
+These depths apply to the **outputs after forming the true marked graph**, not to the result of clipping the physical inputs first. Work in a DVR with uniformizer \(\pi\), write \(W=w_0+w_1\) and \(H=h_3\) for the free high coordinate on the fixed-name graph. Read \(f_i\) at depths \(e_i\), the actual weighted read \(Z=Wx+w_3H\) at depth \(z\), and optionally \(H\) itself at depth \(k\) (use \(k=0\) if it is unobserved). Set
+\[
+ e=\min_i e_i,\qquad
+ m=\min(z,k+v_\pi(w_3)),\qquad
+ s_x=\max\{(e-v_\pi(2))_+,\,(m-v_\pi(W))_+\}.
+\]
+Infinite valuations have the convention \((n-\infty)_+=0\). The exact precision of the recovered source is \(s_x\): two lifts of the same observations can differ in \(x\) by precisely the ideal \(\pi^{s_x}\). In fact their differences must satisfy
+\[
+ 2\,\delta x\in\pi^e O,\qquad W\,\delta x\in\pi^m O,
+\]
+and these two conditions suffice, by choosing the free compensation lifts to have sum \(-2\,\delta x\) and freely correcting \(\delta H\) in \(\pi^kO\). For any actual residue representatives, the same reasoning gives the exact image criterion: there must be an \(x\) solving the inhomogeneous congruences \(2x\equiv-\sum_i\widetilde f_i\bmod\pi^e\) and \(Wx\equiv\widetilde Z-w_3\widetilde H\bmod\pi^m\).
+
+The exact precision of \(t_i=f_i+x\) is
+\[
+ \min\bigl(s_x,\max(e_i,\min_{j\ne i}e_j)\bigr).
+\]
+To see this, hold the allowed \(\delta x\) fixed. If \(e_i\le m_i=\min_{j\ne i}e_j\), then \(\delta f_i=-2\delta x+\pi^{m_i}q\); otherwise \(\delta f_i\) is unrestricted in \(\pi^{e_i}O\). Combining with the source ideal proves the formula. When the third quarter is carried, replace \(W,m\) by \(W+w_3,z\), since there is no independent \(H\) correction.
+
+If the weighted read is formed *from already clipped high coordinates* of depths \(k_0,k_1,k_3\), the precise condition for a well-defined read at depth \(z\) on the fixed graph is
+\[
+ z\le\min\{\max(k_0,k_1)+v_\pi(W),\,k_3+v_\pi(w_3)\}.
+\]
+On the carried graph it is \(z\le\max_i k_i+v_\pi(W+w_3)\). This follows by comparing the independent coordinate difference ideals; repeated observations of the same source use the largest depth, not the sum of depths. The [independent unequal-depth replay](../../computations/check_carried_quarter_high_arrow_caps.js) tests the fixed and carried formulas over the selected depths at 2, 3 and 5.
