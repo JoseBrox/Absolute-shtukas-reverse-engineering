@@ -180,3 +180,5 @@ checks the named cyclotomic matrix and finite carry examples. These are
 supplied-input exponential tests and a coefficient transport result,
 not a recovery of Glazer's global selection, mixed-polynomial degree,
 or correction theorem.
+
+The [pure-period pivot](glazer-native-pure-period-pivot.md) treats the lifted source variable when the Gaussian offset vanishes. It adds a primitive-recursive algebraic-polynomial gap and exact linear rows, but not the full source theorem.

@@ -92,3 +92,18 @@ For any cell let \(U/100\) be that forward upper bound. Choose an original-forwa
  99^2 L a^2 N_F(a)N_I(a) > U^2 D_F(a)D_I(a) H(a).
 \]
 Both polynomial sides are nondecreasing on the positive axis. On each of 512 closed equal subdivisions of each of the six cells, the replay evaluates the left polynomial at the left endpoint and the right polynomial at the right endpoint after clearing denominators to degree eight. All 3,072 strict comparisons pass. This controls all scales and both endpoints, not just sampled signs. The certificate uses the original forward rows proposed near \(0.45,0.55,0.60,0.90,1.40,1.90\), with exact Gram computations thereafter. The same pinned replay with `--paired-witness-step` checks the seven anchor certificates and the full interval.
+
+## The small-scale leading condition ratio
+
+For the same two marked maps, the ratio of their condition numbers has a limit as \(a\to0^+\), strictly between \(0.9347331926706295\) and \(0.9347331926706296\). This is an improvement of about 6.53% in the leading coefficient; it says nothing about a crossing or uniform behavior between this limit and the separately certified interval.
+
+The fixed block frames have scale weights \(a^{\epsilon/2}\), with \(\epsilon\in\{-1,0,1\}\). Multiplying each weighted operator by \(a\) leaves only the block from exponent \(+1\) on the source to exponent \(-1\) on the target. For \(0<a\le1\), every omitted block is bounded in operator norm by its unscaled Hilbert–Schmidt norm times \(\sqrt a\); the orthogonal block decomposition gives the same order with the root-sum-square constant. Thus the four scaled norms converge to their leading block norms. The common forward block is identical for the two maps, nonzero and of rank 64 on one quarter. In the correction, the first arrow starts at a scalar source and its negative complementary adjoint ends at a scalar target, so neither changes this block. The replay checks all \(78\times240\) entries. The old and repaired inverse leading blocks \(C_0,C_1\) each have size \(48\times210\) and exact rank 30. The common forward factor cancels in the limiting ratio, leaving \(\|C_1\|/\|C_0\|\).
+
+Let \(s_k\) be the exact leading Hilbert–Schmidt norm squared and \(l_k\) the squared Rayleigh lower bound on the same inverse block. With the constant root Gram matrices at scale 1, use the test vector obtained from coordinate row 376 by applying the leading block followed by its metric adjoint and clearing denominators. An independent test starts from row 360. For both tests the exact replay verifies
+\[
+ 0\le (s_k-l_k)/s_k<10^{-38},\qquad
+ (0.9347331926706295)^2< l_1/s_0
+ \le \frac{\|C_1\|^2}{\|C_0\|^2}
+ \le s_1/l_0<(0.9347331926706296)^2.
+\]
+The two Hilbert–Schmidt squares are \(145548616545838549823556707148815056797844157/5\) and \(127169631132380822559212172062386700784921307/5\), respectively. The narrow bracket is an exact sandwich, not an identification of the spectral and Hilbert–Schmidt norms. The four transported quarters are isometric, so the operator limits for the whole comparison agree with the quarter limits. Use the same pinned `--paired-witness-step` replay.

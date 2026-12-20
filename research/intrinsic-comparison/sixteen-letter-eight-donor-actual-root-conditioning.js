@@ -167,6 +167,46 @@ function forwardCertificate(M,S,T,upper,lower,rat=null){
  return {testScale:[String(p),String(q)],proofThreshold:String(upper),operatorInterval:[String(lower),String(upper+1n),"denominator 100"],rayleighAtTestScale:Q(y,x),certificate:{gramResidual:Q(delta,den*Z2),inverseResidualSq:Q(kerr,Z4),approxInverseHSSq:Q(inv,Z2)}};
 }
 
+function smallScaleLimit(F,F1,I,I1,S,T,hs0,hs1,r=376){
+ const pick=(G,k)=>G.filter(z=>z.eps===k);
+ const pp=pick(S,1),pm=pick(S,-1),xp=pick(T,1),xm=pick(T,-1);
+ const ix=G=>G.flatMap(z=>z.ix), extract=(M,U,V)=>ix(U).map(i=>ix(V).map(j=>M[i][j]));
+ const norm1=(u,G)=>sum(G.map(z=>{const x=z.ix.map(i=>u[i]);return sum(x.map((c,j)=>c*dot(z.H[j],x)));}));
+ const abs=x=>x<0n?-x:x;
+ function rank(A){let B=A.map(u=>u.slice()),h=0;for(let j=0;j<A[0].length&&h<B.length;j++){
+  let b=h;while(b<B.length&&!B[b][j])b++;if(b===B.length)continue;
+  [B[h],B[b]]=[B[b],B[h]];
+  for(let i=h+1;i<B.length;i++)if(B[i][j]){
+   const u=B[h][j],v=B[i][j],d=gcd(abs(u),abs(v));
+   for(let k=j;k<B[i].length;k++)B[i][k]=(u/d)*B[i][k]-(v/d)*B[h][k];
+   const g=B[i].reduce((w,x)=>gcd(w,abs(x)),0n);
+   if(g>1n)for(let k=j+1;k<B[i].length;k++)B[i][k]/=g;
+  }
+  h++;
+ }return h;}
+ const C=extract(F,pp,xm),C1=extract(F1,pp,xm);
+ ok(C.length===78&&C[0].length===240&&C.every((u,i)=>u.every((x,j)=>x===C1[i][j]))&&rank(C)===64,"wrong common forward cone");
+ const led=(A,hs)=>{
+  const X=extract(A,xp,pm);
+  ok(X.length===48&&X[0].length===210&&X.filter(u=>u.some(Boolean)).length===30&&rank(X)===30,"wrong inverse cone");
+  const e=ix(xp);ok(e.includes(r),"not a primal target seed");
+  const v=Array(A.length).fill(0n);
+  for(const z of pm)for(const [i,t] of z.ix.entries())v[t]=sum(z.ix.map((s,j)=>A[r][s]*z.H[j][i]));
+  const y=A.map(u=>dot(u,v)),D=xp.reduce((p,b)=>p*b.d/gcd(p,b.d),1n), x=Array(A.length).fill(0n);
+  for(const z of xp)for(const [j,i] of z.ix.entries())x[i]=sum(z.ix.map((k,h)=>y[k]*z.adj[h][j]))*(D/z.d);
+  const xA=A[0].map((_,j)=>sum(x.map((v,k)=>v*A[k][j])));
+  const low=Q(norm1(xA,pm),norm1(x,xp));
+  const [a,b]=hs,[c,d]=low, gap=a*d-b*c;
+  ok(gap>=0n&&gap*10n**38n<a*d,"unexpected spectral-HS gap");
+  return {lower:low,upper:hs,rank:30,witnessSupport:x.filter(Boolean).length};
+ };
+ const old=led(I,hs0),rpd=led(I1,hs1);
+ const frac=([a,b],[c,d])=>Q(a*d,b*c), lo=frac(rpd.lower,old.upper),hi=frac(rpd.upper,old.lower);
+ const l=9347331926706295n,h=9347331926706296n,d=10n**16n;
+ ok(lo[0]*d*d>lo[1]*l*l&&hi[0]*d*d<hi[1]*h*h,"bad leading condition ratio bracket");
+ return {forward:{dimensions:[78,240],rank:64},old,repaired:rpd,ratio:['0.9347331926706295','0.9347331926706296'],seed:r,ratioSq:[lo,hi]};
+}
+
 function metricInterval(F,F1,I,S,T,g1,x,form){
  const anchors=[[45,5920],[50,5590],[60,5120],[70,4810],[90,4440],[180,4430],[200,4540]];
  const witness=[45,55,60,90,140,190];
@@ -235,7 +275,7 @@ function main(files,modified=false){
     ok(delta>=-2n&&delta<=2n,'update too large'); if(delta)changed++;
   }
   ok(changed===35,'wrong primitive-coordinate update count');
-  const g1=receipt(exactInverse(R1.F),T,S,127), b=g.lower, c=g1.lower;
+  const I1=exactInverse(R1.F),g1=receipt(I1,T,S,127), b=g.lower, c=g1.lower;
   for(const i of [1,2,3])ok(8n*c[i][0]*b[i][1]<7n*b[i][0]*c[i][1],'uniform witness reduction failed');
   const bl=endpoint(b,false),bh=endpoint(b,true),cl=endpoint(c,false),ch=endpoint(c,true);
   ok(1000n*cl[0]*bh[1]>725n*bh[0]*cl[1]&&1000n*ch[0]*bl[1]<726n*bl[0]*ch[1],'balanced witness bracket failed');
@@ -276,6 +316,7 @@ function main(files,modified=false){
     oldQuotientLower:Q(p*s,q*r),newHSSqUpper:[u,v],sparseQuotientLower:Q(j*m,k*l)
   };
   out.modified.metricInterval=metricInterval(F,R1.F,I,S,T,g1,x,form);
+  out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];
  }
  return out;
 }

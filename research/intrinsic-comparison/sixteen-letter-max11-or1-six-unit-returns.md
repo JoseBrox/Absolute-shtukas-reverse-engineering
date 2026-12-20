@@ -30,3 +30,5 @@ Write \(A_0\) for its upper-left block and \(E_0\) for its upper-right block. Th
 The two terms of \(v_2\) have cleared coefficients \(-76340,59563\) against \(v_1\), and the displayed Bézout weights give exactly 1. This proves independence modulo the original four directions and splitting over the integers and at every residue depth. It makes no bound on the norms of the extra test vectors.
 
 The [exact replay](sixteen-letter-max11-or1-six-unit-returns.js) preserves the old four pinned inputs and all 58,772 carried raw checks. It independently verifies the matrix of six solved rows, the signs, and determinant 1. Run `node sixteen-letter-max11-or1-six-unit-returns.js .` in this directory.
+
+The [full frozen natural-defect computation](sixteen-letter-max11-or1-eight-unit-returns.md) gives two further unit directions and proves that these eight exhaust this fixed return.
