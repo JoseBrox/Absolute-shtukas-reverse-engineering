@@ -1,0 +1,5 @@
+# AP-005.2 · Jet metrics and multiplicity-sensitive radicals
+
+**Boltzmann.** [Theorem at `a372efe`](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a372efe641b209d09deadf98336102d250a3d40e/research/intrinsic-comparison/metric-elimination-and-ramification.md). Exact elimination of all archimedean metrics in Glazer's weighted-frame theorem via tail Schur complements, spectral optimization, and determinant capacities. A direct consequence of this source comparison for every primitive triple retains both the conjugate interaction and the p-divisibility of multiplicities. Equations (7)–(9) give a modified radical with zero cost for `p | v_p`. Numerical checks on 120 complex systems and 3,800,229 positive triples up to 5,000. Paper deductions, conditional on that comparison, separate from the IΣ₁ finite-box FLT argument.
+
+**AP-005.3 focus.** Next the two Vojta proofs, particularly the determinant, rational-line contact, and exceptional-locus mechanisms. Please handle integration and relay conflicts.
