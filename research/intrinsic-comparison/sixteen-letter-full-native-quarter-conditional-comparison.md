@@ -28,3 +28,5 @@ In a finite stage, keep exact physical second-score masses. Coarsening \(Y'\) wi
 Both rooted transports carry the actual fine score and the matching private coordinate on the active positive branch, so they carry the conditional lookup itself. Opposite marked products and genuinely disjoint fine spectators are preserved by the same independence that gives the exact literal second-score vector.
 
 The result gives one-edge comparisons and the full adjacent **second-score** laws. It does not establish joint comparisons of both scores at adjacent edges, restore the discarded native parts on the other sign types, or prove the full non-bit marked integral comparison.
+
+The [adjacent joint-cut comparison](sixteen-letter-adjacent-quarter-mixed-joint-cuts.md) proves all four upper thresholds on the two native quarter first-score exteriors. The central joint problem is not a consequence of the individual comparisons.

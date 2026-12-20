@@ -25,7 +25,7 @@ $$
           \frac{H(T)-P_{p,\lambda}(T)}{\lambda}
              \ \le\ \log b+\tfrac12\delta .\quad}              \tag{2}
 $$
-Every term is nonnegative. One may also take any positive scale at each prime in place of its limit, for example $1/\log p$.
+Every term is nonnegative. The same bound holds with the normalized loss $[H(T)-P_{p,\lambda_p}(T)]/\lambda_p$ at any positive scale $\lambda_p$ chosen separately at each prime, for example $1/\log p$.
 
 ## 2. Nearly maximal geometric value on a grid
 
