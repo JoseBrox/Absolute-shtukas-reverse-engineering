@@ -44,6 +44,8 @@ In parallel with the original sixteen-letter comparison, trace the actual arithm
 
 **Current state of the original signed comparison.** The [full native quarter law](research/intrinsic-comparison/sixteen-letter-full-native-quarter-conditional-comparison.md) now holds under conditional reverse ranking alongside the exact all-sign second-score panels. Keep both rooted transports and fine disjoint spectators. The remaining overlapping comparisons concern the joint first and second scores, not another proof of the one-edge quarter law; keep the original non-bit marks, common integral maps and all-depth and total arithmetic estimates as acceptance conditions. The [source dependency audit](research/intrinsic-comparison/openai-liouville-released-proof-dependencies.md) separately records which published conclusions remain downstream of the new certificate. Neither progress changes the first unresolved intrinsic comparison.
 
+**Direct binary prime scores.** The [binary determinant comparison](research/intrinsic-comparison/direct-prime-determinant.md) now supplies the original binary prime-score interface directly from OpenAI’s local laws, with an all-prime bound for every subgradient. The next comparison is to carry these scores through the actual later realization and local and residue maps, and to prove the full ordered quantifiers on those objects. Do not equate binary prime invariance with specialization, or the binary basis-entropy inequality with the ordered comparison. Keep the original sixteen-letter and intrinsic-base requirements in force.
+
 ## Operative programme after CP-121 and CP-122
 
 <a id="operative-programme-after-cp-121"></a>
