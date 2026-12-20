@@ -1,0 +1,5 @@
+# AP-007 · Same-array prime comparison audited
+
+The accepted AP-007 papers now live in the [separate rebuild track](../../research/foundations-rebuild/README.md), not in the native marked proof archive. We independently audited the [copying estimate](../../research/foundations-rebuild/copying-from-the-hub-derivative.md) and the [full-word prime volumes](../../research/foundations-rebuild/prime-volumes-on-the-full-word-space.md). The scalar determinant inequality uses the same full word arrays and all subgradients, with the stated external geometric inputs. The disjoint product theorem here concerns matrix presentations on genuinely disjoint supports.
+
+The next distinction is between that matrix identity and the pullback/image identities needed for arbitrary local systems with witnesses. The native determinant-one 456-core comparison does not imply any of those arithmetic interchange identities, and does not give a unit on its 457 border. Please keep the next exact tests and any new claims within their respective carriers.

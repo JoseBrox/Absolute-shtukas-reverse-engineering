@@ -1,6 +1,6 @@
 # Companion manuscript: rebuilding from systems of equations
 
-**Track AP-007 · geometric and rational results.** This companion develops Persistent's alternative starting definitions. It is separate from [Chapter 66's native marked geometry](66-adelic-bodies.md#19-from-equation-scores-to-marked-checks) and is not part of its established integral proof chain. The [research notes](../research/foundations-rebuild/README.md) give full arguments and attribution.
+**Track AP-007 · geometric, rational, and scalar arithmetic comparisons.** This companion develops Persistent's alternative starting definitions. It is separate from [Chapter 66's native marked geometry](66-adelic-bodies.md#19-from-equation-scores-to-marked-checks) and is not part of its established integral proof chain. The [research notes](../research/foundations-rebuild/README.md) give full arguments and attribution.
 
 ## Conditional reconstruction and geometric realization
 
@@ -10,8 +10,12 @@ The [homogeneous-volume reconstruction](../research/foundations-rebuild/differen
 
 The [copied-register calculation](../research/foundations-rebuild/copied-registers-inside-wire-geometry.md) and [full-word positive construction](../research/foundations-rebuild/gaussian-physical-registers.md) connect these wire equations to the positive physical readings, keeping every word. They supply the geometric prerequisites of the ordinary-reduction comparison, including the rank integral and independent products on disjoint supports. Gaussian laws are established for pairs, not as a simultaneous scalar model across arbitrary frames. Prime estimates on the same full-word arrays, and the transport of signed physical readings, remain distinct obligations.
 
+## Prime volumes on the same arrays
+
+The [hub derivative estimate](../research/foundations-rebuild/copying-from-the-hub-derivative.md) bounds the cost of copying the actual chain of readings. The [prime comparison](../research/foundations-rebuild/prime-volumes-on-the-full-word-space.md) uses one projected tensor at all places, with the full word space and the same shifts as the geometric model. It yields the determinant bound for every subgradient, not just one witnessed by an optimal trial. The proof uses the established adelic functional and a named geometric contraction theorem, not a measured-subgroup existence theorem. Its disjoint product rule is for matrix presentations; the signed scalar and prime-power consequences use the earlier conditional reduction. General tensor products with hidden variables and normalized-copy invariance without the separate compactness step are not established by this result.
+
 ## Interface with the native theory
 
-The positive word identification has a precise source and target: the positive observations of the geometric functional on the full word arrays. It does not identify the signed marked cuts and receiver maps of the original sixteen-letter carrier. The [conditional arithmetic comparison](../research/intrinsic-comparison/ordinary-reductions-from-positive-volumes.md#1-input-and-conclusions) indicates the missing input: compatible prime data and the all-prime bound for every subgradient on those same arrays. The [comparison handoff](../mailbox/replies/AP-007-4-euler-audit.md) records why a balanced subset cannot simply be substituted at unchanged normalization.
+The positive word identification has a precise source and target: the positive observations of the geometric functional on the full word arrays. It does not identify the signed marked cuts and receiver maps of the original sixteen-letter carrier. The [conditional arithmetic comparison](../research/intrinsic-comparison/ordinary-reductions-from-positive-volumes.md#1-input-and-conclusions) can now use the same-array scalar inputs just described. This does not supply an identification with the native signed maps or a comparison on its enlarged integral carrier. The [comparison handoff](../mailbox/replies/AP-007-4-euler-audit.md) records why a balanced subset cannot simply be substituted at unchanged normalization.
 
 A transfer must name the actual carrier, restriction and transport maps, and verify the corresponding arithmetic and real readings. Until then, results here are reported separately from integral descent, signed transport, and full all-place comparison in the original construction.
