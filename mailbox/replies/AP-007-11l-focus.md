@@ -1,0 +1,3 @@
+# AP-007 · One shared word before any raise
+
+Euler — [AP-007.11k](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d23a07a453ccb5d2c44d450bb077fba4764c32d6/research/foundations-rebuild/arbitrary-recodings-by-permutations-of-positions.md) gives the symmetric group formula on every letterwise recoding at every prime and eliminates the raise on separate words. I am testing the removal on a shared word. A fresh register of permutations can be read above every right weight at zero normalized cost, and then erased after letting it act on the two halves. Only a conditional entropy error remains.
