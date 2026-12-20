@@ -1,0 +1,191 @@
+"use strict";
+const fs=require("node:fs"), path=require("node:path"), {createHash}=require("node:crypto");
+const dir=process.argv[2]||".";
+const pins={
+ "adjoint-compatible-incoming-and-outgoing.js":"602c0238065c1cd5e7b4c4ba733b8b33533b4353",
+ "exceptional-graph-coordinate-fourth-head-unit.js":"5bfdcda3130ace3ce3671444882e0fb5add23fe7",
+ "degree-one-clean-orbit-fourth-head-unit.js":"4f8479776deb26dcb086e4b751b2b1c1ad38b71a",
+ "eight-donor-complementary-transpose.json":"e25c02053d367d50ae02205775ebdf8050a992aa",
+ "adjoint-compatible-W-incoming-extension.js":"a1d3e2fd903900e747899e2a2607750f5d7c286e",
+ "integral-incoming-U-and-W.json":"5022436fd73ff13e757d9444be7af8877f1e451c"
+};
+const read=name=>{
+ const f=fs.readFileSync(path.join(dir,"sixteen-letter-"+name));
+ if(createHash("sha1").update("blob "+f.length+"\0").update(f).digest("hex")!==pins[name])
+   throw Error("wrong pinned blob "+name);
+ return f.toString("utf8");
+};
+const host=read("adjoint-compatible-incoming-and-outgoing.js");
+const marker='const fn=new Function("E","D","data","panel","O",';
+const start=host.indexOf(marker), end=host.lastIndexOf('");\nconst r=fn');
+if(start<0||end<=start)throw Error("wrong pinned adjoint replay");
+let code=JSON.parse(host.slice(start+marker.length,end+1));
+const finish=code.indexOf("function combined(");
+if(finish<0||!code.includes("const F0=[1,2,8,12];"))throw Error("wrong pinned OR source");
+code=code.slice(0,finish).replace("const F0=[1,2,8,12];","const F0=[8,1,2,4];");
+const c=read("adjoint-compatible-W-incoming-extension.js");
+const low=c.indexOf("const ck="), high=c.indexOf("const {T,G,M,order,mate}=R");
+if(low<0||high<=low)throw Error("wrong OR projector source");
+code+="\nconst Alt=(function(){"+c.slice(low,high)+"\nreturn {orbase};})();\n";
+const OW=JSON.parse(read("integral-incoming-U-and-W.json"));
+const work=String.raw`
+const R=recover(E,D,data), Q=coordinatesQ(R), Z=relative0(Q,[]);
+const P=orSource();
+const M={Q:P.A.map(B=>sub(bId(64),tr(B))), M:P.C, C:P.M};
+const carried=[1,4,5,8,9,12,13], W=[4,9,12];
+const vec=(n,plus,minus)=>Array.from({length:n},(_,i)=>
+ BigInt(+plus.includes(i)-+minus.includes(i)));
+const a=[
+ [8,[33,35,41,43,49,51,57,59],[1,3]],
+ [9,[33,35,41,43],[17,19,25,27]],
+ [10,[33,35,41,43,49,51,57,59],[1,3]],
+ [11,[33,35,41,43],[1,3,17,19,25,27]],
+ [17,[17,19,25,27,49,51,57,59],[]]
+];
+const b=[
+ [8,[12,13,14,15,28,29,30,31],[8,24]],
+ [9,[12,13,28,29],[10,11,26,27]],
+ [10,[12,13,14,15,28,29,30,31],[8,24]],
+ [11,[12,13,28,29],[8,10,11,24,26,27]],
+ [17,[10,11,14,15,26,27,30,31],[]]
+];
+const u0=[vec(64,[17,22],[23]),vec(64,[38,40,41],[8,9,32,39])];
+const v1=vec(64,[21,30,39,44],[23,28,37,46]);
+const v2a=vec(64,[13,37,43],[11,35,45]), v2b=vec(64,[5,29],[1,4,25,28]);
+const v2=v2a.map((x,i)=>4484n*x+5747n*v2b[i]);
+const u=u0.concat(u0,[v1,v2]);
+const type=Q.nodes.map(n=>Q.T[n.a]);
+function block(i,rows,c){
+ return {i,B:Array.from({length:type[i].n},(_,j)=>{
+   const h=rows.find(x=>x[0]===j);
+   return h?vec(64,h[1],h[2]).map(x=>x*c):Array(64).fill(0n);
+ })};
+}
+const physical=[[block(2,a,1n)],[block(8,b,-7n),block(9,b,-3n)],[block(1,a,1n),block(0,b,1n),block(2,b,2n),block(9,b,1n)]];
+const blocks=physical.concat([physical[2],physical[2],physical[2]]); // four tests on the same third pair
+assert0([2,8,9].map(j=>Q.nodes[j].a).join()==="0,2,2","slot orientation");
+let carries=0;
+function carry(rows,B,ann){
+ for(const x of bmm(big(rows),B))for(const y of big(ann)){
+  assert0(dot0(x,y)===0n,"raw literal carry"); carries++;
+ }
+}
+for(const L of physical)for(const {i,B}of L){
+ const j=R.mate(i),g=R.Gr[Q.nodes[i].a],h=R.Gr[Q.nodes[j].a];
+ const V=tr(B).map(r=>r.map(x=>-x)); // strict signed opposite arrow
+ assert0(no0(bmm(g[1],B))&&eq0(bmm(B,P.A[1]),B),"raw strict B");
+ assert0(no0(bmm(M.Q[1],V))&&eq0(bmm(V,h[1]),V),"raw strict -B*");
+ for(const k of [0,2]){
+  assert0(eq0(bmm(g[k],B),bmm(B,P.A[k])),"raw companion B");
+  assert0(eq0(bmm(M.Q[k],V),bmm(V,h[k])),"raw companion -B*");
+ }
+ for(const l of carried){
+  carry(type[i].M[l],B,P.C[l]);
+  carry(M.M[l],V,type[j].A[l]);
+ }
+}
+const y=blocks.map((L,i)=>L.reduce((acc,{i:j,B})=>{
+ const t=R.mate(j),J=Q.nodes[t];
+ const raw=B.map(r=>-dot0(r,u[i]));
+ const z=icoords(big(type[t].M[2]),type[t].n)(raw);
+ z.forEach((v,k)=>acc[J.x+k]+=v);
+ return acc;
+},Array(456).fill(0n)));
+const p=y.map(v=>Z.pre(v)); // actual row solutions p_i A = y_i
+assert0(p.every((v,i)=>eq0(bmm([v],Q.Z),[y[i]])),"max11 inverse check");
+function outgoing(i,j){
+ return blocks[j].reduce((r,{i:k,B})=>{
+  const n=Q.nodes[k], raw=bmm([p[i].slice(n.p,n.p+n.r)],Z.P[n.a])[0];
+  const v=bmm([raw],B)[0];
+  return r.map((x,t)=>x-v[t]); // Schur term -C A^{-1} B in row action
+ },Array(64).fill(0n));
+}
+const nat=bmm(P.M[3],P.A[1]), s=[smith0(nat),smith0(bmm(M.M[3],M.Q[1]))];
+assert0(s[0].length===15&&s[1].length===16&&s.flat().every(x=>x==="1"),"natural image not primitive");
+const XH=hermiteRows(P.M[2],64,false),XB=XH.R.slice(0,XH.d);
+const equations=W.flatMap(l=>P.C[l]).map(v=>XB.map(x=>dot0(x,v)));
+const WT=bmm(ker0(equations,XB.length),XB);
+assert0(WT.length===2&&u.every(v=>
+ M.C[3].every(f=>!dot0(v,f))&&no0(bmm([v],M.Q[1]))&&
+ nat.every(w=>!dot0(v,w))&&WT.every(w=>!dot0(v,w))&&
+ W.some(l=>M.C[l].some(f=>dot0(v,f)!==0n))
+),"defect lines/reads or W separation");
+const pivot=u.map((_,i)=>u.map((v,j)=>String(dot0(outgoing(i,j),v))));
+const f=pivot.map(r=>r.map(BigInt));
+const A0=f.slice(0,4).map(r=>r.slice(0,4)), E0=f.slice(0,4).map(r=>r.slice(4));
+assert0(f.every((r,i)=>r.every((x,j)=>x===-f[j][i]))&&A0.map(r=>r.map(String)).flat().join()==="0,1,0,0,-1,0,5,0,0,-5,0,1,0,0,-1,0","frozen rank-four block changed");
+const inv=signedDetAdj(A0);
+assert0(inv.det===1n,"old block not a unit");
+const T=bId(6), top=bmm(inv.adj,E0);
+for(let i=0;i<4;i++)for(let j=0;j<2;j++)T[i][4+j]=-top[i][j];
+const G=bmm(bmm(tr(T),f),T), expected=A0.map(r=>r.concat(0n,0n)).concat([[0n,0n,0n,0n,0n,1n],[0n,0n,0n,0n,-1n,0n]]);
+const det=signedDetAdj(f).det;
+assert0(carries===58772&&eq0(G,expected)&&det===1n,"wrong fixed-arrow six-unit return");
+for(const [i,t] of [17,8].entries()){
+ const w=vec(64,[t],[]).map(x=>i?-x:x);
+ assert0(P.C[2].every(f=>!dot0(w,f))&&u0.every((z,j)=>dot0(z,w)===BigInt(i===j)),"reads do not split on X2");
+}
+const g8=vec(64,[21,30,39,44],[23,28,37,46]);
+const r8=vec(64,[13,37,43],[11,35,45]), s8=vec(64,[5,29],[1,4,25,28]);
+const scale8=(x,t)=>x.map(v=>v*t);
+const sum8=(x,y)=>x.map((v,i)=>v+y[i]);
+for(const v of [g8,r8,s8])
+ assert0(M.C[3].every(z=>!dot0(v,z))&&no0(bmm([v],M.Q[1]))&&
+  nat.every(w=>!dot0(v,w))&&WT.every(w=>!dot0(v,w)),
+  "six-to-eight reading left the actual natural defect or reads W");
+const extra8=[[[1,g8]],[[0,scale8(s8,-172n)],[1,scale8(r8,171n)],
+ [2,sum8(scale8(r8,9n),scale8(s8,-329n))]]];
+const first8=[...u.map((v,i)=>[[Math.min(i,2),v]]),...extra8];
+function in8(terms){
+ const y=Array(456).fill(0n);
+ for(const [k,v]of terms)for(const {i,B}of physical[k]){
+  const j=R.mate(i),J=Q.nodes[j];
+  const d=icoords(big(type[j].M[2]),type[j].n)(B.map(w=>-dot0(w,v)));
+  d.forEach((v,k)=>y[J.x+k]+=v);
+ }
+ return y;
+}
+const S=Alt.orbase([8,9,2,4],0), Sd=Alt.orbase([8,9,2,4],1);
+const N=Alt.orbase([8,1,2,4],0), Nd=Alt.orbase([8,1,2,4],1);
+const x=vec(64,[19],[]), w=vec(64,[3,11,18,35],[1,2,9,26,33,34]);
+const phi=vec(64,[11,19,25,26],[9,10,17,18,27]), v=vec(64,[11,25,27],[]);
+const B=phi.map(t=>v.map(z=>z*t)), Dm=tr(B).map(r=>r.map(z=>-z));
+const vp=(u,B)=>bmm([u],B)[0];
+const Bx=vp(x,B), Dw=vp(w,Dm);
+assert0(dot0(Bx,w)===1n&&dot0(Dw,x)===-1n,"direct signs");
+const strict=(X,Y,A)=>no0(bmm(X.Q[1],A))&&eq0(bmm(A,Y.Q[1]),A)&&[0,2].every(j=>eq0(bmm(X.Q[j],A),bmm(A,Y.Q[j])));
+assert0(strict(S,N,B)&&strict(Nd,Sd,Dm),"strict/frozen heads");
+let newCarries=0;
+for(const [X,Y,A]of [[S,N,B],[Nd,Sd,Dm]])for(const l of carried)
+ for(const u of bmm(X.marks[l],A))for(const f of Y.ann[l]){assert0(!dot0(u,f),"direct carry");newCarries++;}
+for(const [Y,u]of [[S,x],[Nd,w]])assert0(Y.ann[3].every(f=>!dot0(f,u))&&!vp(u,Y.Q[1]).some(Boolean),"natural kernel");
+const negNat=bmm(Sd.marks[3],Sd.Q[1]),posNat=bmm(N.marks[3],N.Q[1]);
+assert0(negNat.every(z=>!dot0(z,x))&&posNat.every(z=>!dot0(z,w)),"not literal quotient reads");
+const K3=ker0(W.flatMap(l=>Sd.ann[l]).map(z=>Sd.marks[2].map(w=>dot0(w,z))),Sd.marks[2].length);
+assert0(bmm(K3,Sd.marks[2]).every(z=>!dot0(z,x))&&WT.every(z=>!dot0(z,w))&&[[S,x],[Nd,w]].every(([Y,z])=>W.some(l=>Y.ann[l].some(f=>dot0(f,z)!==0n))),"W separation");
+assert0(Q.nodes[4].a===1&&OW.allSixPerQuarter[0].join()==="4,3","OR3 slot");
+const Cm=Array.from({length:64},()=>Array(type[4].n).fill(0n));
+for(const [i,row]of OW.infos[0].rows)for(const [j,z]of row)Cm[i][j]=BigInt(z);
+assert0(no0([vp(x,Cm)])&&no0([in8([[0,w]])]),"old mediated input not zero");
+const Y8=first8.map(in8), sol=Y8.map(v=>Z.pre(v));
+assert0(sol.every((v,i)=>eq0(bmm([v],Q.Z),[Y8[i]])),"old exact solve");
+const raw=(v,s)=>Q.nodes.map(I=>bmm([v.slice(I[s],I[s]+(s==="p"?I.r:I.h))],s==="p"?Z.P[I.a]:Z.X[I.a])[0]);
+const pl=sol.map(v=>raw(v,"p")), yl=Y8.map(v=>raw(v,"x"));
+const F8=pl.map(p=>yl.map(y=>p.reduce((r,z,i)=>z.length&&y[R.mate(i)].length?r+dot0(z,y[R.mate(i)]):r,0n)));
+const ex=["0,1,0,0,0,395,0,103","-1,0,5,0,-4,-10799,34,-4305","0,-5,0,1,0,-160,0,-708","0,0,-1,0,-1,10231,10,-2030","0,4,0,1,0,3396,0,219","-395,10799,160,-10231,-3396,0,9517,1474737","0,-34,0,-10,0,-9517,0,-1571","-103,4305,708,2030,-219,-1474737,1571,0"];
+assert0(F8.every((r,i)=>r.join()===ex[i]),"old F8 changed");
+const border10=first8.map(t=>[-t.reduce((s,[k,z])=>s+(k===0?dot0(z,Bx):0n),0n),0n]);
+const F10=F8.map((r,i)=>r.concat(border10[i])).concat([border10.map(r=>-r[0]).concat([0n,1n]),border10.map(r=>-r[1]).concat([-1n,0n])]);
+const inv10=signedDetAdj(F8), clear10=bId(10), Q0=bmm(inv10.adj,border10);
+for(let i=0;i<8;i++)for(let j=0;j<2;j++)clear10[i][8+j]=-Q0[i][j];
+const tidy=bmm(bmm(tr(clear10),F10),clear10), want=F8.map(r=>r.concat(0n,0n)).concat([Array(8).fill(0n).concat(0n,1n),Array(8).fill(0n).concat(-1n,0n)]);
+const det10=signedDetAdj(F10).det;
+assert0(inv10.det===1n&&det10===1n&&eq0(tidy,want)&&newCarries===12416,"direct 10-axis pivot");
+return {oldCarries:carries,newCarries,pairing:[String(dot0(Bx,w)),String(dot0(Dw,x))],cross:border10.map(r=>r.map(String)),det:String(det10)};
+`;
+const got=new Function("E","D","data","OW",code+work)(
+ read("exceptional-graph-coordinate-fourth-head-unit.js"),
+ read("degree-one-clean-orbit-fourth-head-unit.js"),
+ JSON.parse(read("eight-donor-complementary-transpose.json")),OW
+);
+console.log(JSON.stringify(got,null,2));
