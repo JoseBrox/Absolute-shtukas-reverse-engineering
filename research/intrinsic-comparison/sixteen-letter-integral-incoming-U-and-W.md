@@ -5,6 +5,9 @@
 
 **Fixed diagonal in the explicit witness.** The quotient and its given coordinates use the [four-correction integral witness](sixteen-letter-eight-donor-integral-isomorphism.md) specified by the original correction data, not the later entry-bound-nine or complementary-transpose witnesses. All use the same physical marks and frozen first and fourth projections, but the images of their relative source cuts need not coincide. The incoming maps themselves have the stated literal carries; surjectivity onto the relative quotients for a different diagonal must be checked separately.
 
+
+[The refined exact replay](sixteen-letter-compatible-incoming-intersection.md) also proves these same incoming maps on the entry-bound-nine diagonal. The three-cut construction there adds two disjoint scalar lines per group to cover the intersection. The complementary-transpose diagonal is not covered by that replay.
+
 ## What the actual existing U map does on W
 
 Per solved quarter, the literal P₃∩W and X₂∩W dimensions are 162 and 168. The existing solved unit's restriction has primitive image of rank 162. All 24 scalar rank-one arrows used for the U panel whose source mask also permits W take their W inputs into this fixed image: after the exact W quotient change of basis, their six output coordinates vanish integrally. The already chosen primal OR normal12 source has literal P₃∩W=0. Thus the already specified incoming U panel supplies no W quotient direction.

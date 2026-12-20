@@ -5,6 +5,9 @@
 
 **Fixed diagonal in the explicit witness.** The quotient and its given coordinates use the [four-correction integral witness](sixteen-letter-eight-donor-integral-isomorphism.md) specified by the original correction data, not the later entry-bound-nine or complementary-transpose witnesses. All use the same physical marks and frozen first and fourth projections, but the images of their relative source cuts need not coincide. The incoming maps themselves have the stated literal carries; surjectivity onto the relative quotients for a different diagonal must be checked separately.
 
+
+[The refined exact replay](sixteen-letter-compatible-incoming-intersection.md) also proves these same incoming maps on the entry-bound-nine diagonal. The three-cut construction there adds two disjoint scalar lines per group to cover the intersection. The complementary-transpose diagonal is not covered by that replay.
+
 ## The missing primitive directions and the actual OR return
 
 Use the [32 primitive directions from the natural scalar panel](sixteen-letter-fixed-family-incoming-obstruction.md) on each solved group. Its quotient remainder is free of rank six, with exact unit-permuted output selectors raw coordinate 33 in literal E-negative slots 4,5,6,7,10,11. This is the actual signed coordinate from the scalar complement of {3,4}; its coordinate in the canonical relative target basis is 3. No normal-form coefficients outside those six are present.
