@@ -1,0 +1,18 @@
+# Up to three K copies cannot repair the stable prime-seven deficit
+
+**Result (outstanding, scoped).** The [head-stable simultaneous return](sixteen-letter-max11-k-stable-marked-readers.md) has two factors of 7. Adding arbitrary K-to-OR3 direct couplings on **any set of up to three existing K copies**, with their true signed mates and all other arrows frozen, cannot give equal rational and reduction-mod-7 rank on the same marked reader domain. The proof allows arbitrary integral cross blocks on those copies, so there is no need to enumerate admissible raw modes. This is not an obstruction to coupling four or five K copies or changing other arrow families.
+
+Write the fixed stable domain as \(L\oplus R\), where \(L\) contains the three OR1 and five K reader groups, and \(R\) the six OR3 groups. The exact frozen restriction to \(L\) is \(J\oplus7J\) plus zeros. The old OR3 terms factor through the six installed \(f_3\) reads, a split surjection \(f:R\to\mathbf Z^6\). The direct \(\phi\) read vanishes on the literal \(U\)-admissible domain. After any one, two, or three K deletions the retained ranks over the rationals and modulo 7 are respectively 16 and 14; after four deletions both are 12. The compact replay checks all subsets. These properties use the actual reader lattices, not saturated replacements of an image.
+
+Let \(K_S\) be the sum of the changed \(K\) groups and add a cross form \(C:K_S\times R\to\mathbf Z\) with its alternating opposite. For \(k=\mathbf Q\) or \(\mathbf F_7\), let \(t_k\) be the rank of \(C\) over \(k\) on \(K_S\times\ker f\). Since the old read is split, its kernel reduces to the actual six-read kernel at 7 and \(t_{\mathbf F_7}\le t_{\mathbf Q}\).
+
+All OR3 dependence factors through a vector space of dimension at most \(6+t_k\): six old reads and at most \(t_k\) new reads on their kernel. The fixed \(L\)-block has rank 4 over \(\mathbf Q\) and rank 2 over \(\mathbf F_7\). Appending a complementary space of dimension \(6+t_k\) raises rank by at most \(2(6+t_k)\). For the reverse inequality remove \(K_S\), leaving the old ranks (16,14) and putting \(\ker f\) in the radical of the remaining domain. Restoring \(K_S\) gives \(t_k\) independent pairs between restored rows and old \(\ker f\) rows. Clearing against the old nondegenerate part leaves these pairings unchanged since the latter rows were radical. The resulting block raises rank by at least \(2t_k\). Consequently
+\[
+  \operatorname{rk}_{\mathbf Q}=16+2t_{\mathbf Q},\qquad
+  \operatorname{rk}_{\mathbf F_7}=14+2t_{\mathbf F_7}.
+\]
+At least two elementary divisors therefore remain divisible by 7, although not necessarily at the old valuations. In particular leaving rational rank 16 cannot clear the defect. Increasing it with a new read does not solve the all-prime problem either.
+
+A lawful hostile block on the first \(K\)-to-first OR3 slot, with its true negative-transpose mate, has \(t_{\mathbf Q}=t_{\mathbf F_7}=1\). Its exact new profile is \(J^8\oplus14J\oplus0_{163}\). This raises rational rank to 18 but reduction rank only to 16. The two dyadic torsion testers still pair to zero in this example because both exact new reads vanish; the free factor acquires a 2 as well as a 7. The no-go itself compares the same integral stable reader domain over \(\mathbf Q,\mathbf F_7\), not the enlarged dyadic finite reader module.
+
+The [exact replay](sixteen-letter-max11-k-prime-seven-three-copy-obstruction.js) checks the split old OR3 reads and all 32 deletion subsets on the full fixed physical comparison. It verifies all 12,288 literal carries of the hostile signed block and its resulting profile.
