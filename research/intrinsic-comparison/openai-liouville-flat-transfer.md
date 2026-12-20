@@ -106,6 +106,8 @@ $$
 $$
 This is impossible for arbitrarily large $m$. Therefore $v\le H(T)\le s$, stronger than the required $v-\kappa N\le\max(s,0)$. There is no need to choose a flat depending on $L$, or to assume the source's stronger asymptotic restriction property `w078039`. $\square$
 
+The [subsequent refinements](openai-liouville-flat-transfer-refinements.md) give a shorter common-scale proof without auxiliary primes or coefficient caps, a quantitative smaller admissible certificate constant, and a separate lower bound for this singleton. The original transfer and authorship are unchanged.
+
 ## 4. Where the certificate enters the proof
 
 The following implications use the named results of the released source. They distinguish what is supplied by the transfer from what remains the work of those results. The four steps use **project-11**.
