@@ -54,3 +54,6 @@ because (1−δ)²=(2i)²=−4 and 1−r² remains a unit. The open covers this 
 
 There is a sharp arithmetic distinction from the cyclotomic 5-branch. The chosen i lifts to 18 mod25 and δ/5≡3 mod5. In the actual quartic normalization s⁴/5≡3 in its residue field, whereas for τ=ζ₅−1 the polynomial Φ₅(1+τ) gives τ⁴/5≡−1≡4. In a totally ramified quartic over Q₅ this residue class is invariant under choosing a different uniformizer, since a unit fourth power has residue 1. Thus the two quartic coefficient fields/orders are not identified even though their residue thicknesses and degrees fit the same numerical graph pattern. Ch41 with new supplied coefficient data is not excluded; what is missing from a fixed cyclotomic-branch label is the actual arithmetic lift.
 
+
+
+On the same curve at $3$, an [exact obstruction modulo $9$](elliptic-three-frobenius-obstruction.md) rules out lifting the actual Frobenius as a self-map of the fixed curve. This leaves characteristic-three evaluations and varying-target isogenies available; a fixed-model integral self-map cannot be a uniform requirement at all primes.
