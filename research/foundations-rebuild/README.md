@@ -147,6 +147,12 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 - [Signed linear flags](signed-linear-flags-from-a-finite-flat-hopf-algebra.md) give an all-prime matrix-volume construction on weighted residue flags. [Seven binary directions](seven-directions-distinguish-two-integral-readings.md) obstruct a common letterwise linear identification with the group reading.
 - [Integral relations and determinant lines](integral-relations-and-their-determinant-lines.md) recover the real determinant norm from finite modifications of a reversible word presentation. Matching actual witnesses, saturating the output, and retaining higher torsion give distinct primewise terms.
 
+### The return pencil and arithmetic contact
+
+- [The 181-reader pencil](the-integral-pencil-of-the-181-readers.md) gives a single integral basis for the old return and the original four-copy repair. The exact word embedding supplies the metric and the separate raw dyadic witness test.
+- [Projective reconstruction](recovering-integral-relations-on-the-projective-line.md) uses the paired torsion sheaf and cohomology to recover the alternating maps. [The two-order construction](two-orders-and-a-projective-modification.md) recovers the modified curve and gives a trace metric with an exact obstruction to matching the word metric.
+- [Integral jets](integral-jets-and-the-degree-of-a-comparison.md) give the residual resultant and the determinant-line degree from finite contact and parameter angles, including tests with common or repeated components.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

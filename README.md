@@ -22,6 +22,8 @@ The first unresolved step in the present construction is the [common comparison 
 
 The rebuild now [recovers real determinant norms from finite lattice indices](research/foundations-rebuild/integral-relations-and-their-determinant-lines.md) when a finite word presentation retains reversal. It also [constructs signed residue volumes](research/foundations-rebuild/signed-linear-flags-from-a-finite-flat-hopf-algebra.md) and [finds a three-bit obstruction at 2](research/foundations-rebuild/seven-directions-distinguish-two-integral-readings.md) to identifying two readings by a single change of basis on letters.
 
+On the [181-reader benchmark](research/foundations-rebuild/the-integral-pencil-of-the-181-readers.md), one integral family now gives both the old return and its original repair. Its curve gives a determinant degree that [integral jets also compute](research/foundations-rebuild/integral-jets-and-the-degree-of-a-comparison.md). The [trace metric fails to recover the original word metric even up to scale](research/foundations-rebuild/two-orders-and-a-projective-modification.md#5-a-metric-and-a-failure-of-descent).
+
 Neither route is a completed foundation. The [research ledger](mailbox/research-ledger.md) records what's proved within each track and what has actually been transferred.
 
 ## What works, and where it stops
