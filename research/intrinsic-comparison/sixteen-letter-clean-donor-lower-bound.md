@@ -2,6 +2,9 @@
 
 With the original fourth projection fixed, a full marked second comparison for all 24 exceptional matched-sign pairs requires at least seven matched-sign pairs from the 46 approved clean classes. Five suffice for the unprojected rank tests, but the projected sums eliminate both such choices, and an intersection with the kernel of the fourth projection eliminates the last six-donor choices. The result does not construct an isomorphism with seven donors or rule out other original inventories, unmatched signs, or changes to the earlier projections.
 
+
+[With both the first and fourth projections fixed](sixteen-letter-eight-donor-lower-bound.md), the complete marked comparison excludes all seven-donor allocations as well. The bound below needs only the fourth projection.
+
 ## 1. Objects, original inventory, and carries
 
 Write `P=A3`, `X=A2`, and `K={1,4,5,8,9,12,13}`. For each set of labels S in K, `P_S=P∩⋂_(i in S) A_i` and `X_S` analogously. In each actual signed packet define `Δ(S)=dim P_S−dim X_S`, add across opposite signs, and write `W={4,9,12}`. A second comparison isomorphism means that the integral projection q2 restricts to an isomorphism P→X, preserves each actual named K mark on the ambient carrier, and commutes with the already fixed q4. In particular P and X are q4-invariant, since indices 2 and 3 belong to the fourth head's literal carried list. Restricted q4 images are therefore precisely P∩A4 and X∩A4. This proves the mandatory equality `Δ({4})=0` on any standalone unit packet. No inverse carrying all other intersections is assumed.
