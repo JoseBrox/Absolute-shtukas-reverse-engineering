@@ -55,7 +55,7 @@ $$
 $$
 Compact the enabled slots and use zero words and identity tags as fillers. The installed bound for the new calls is independent of the old installed constant. Enabled volume at the next height is at most $25U_i$ from these parents, plus $o(W_i)$ from delayed checks. The latter follows by geometric summation and the uniform little-oh bound. Thus the capacities propagate. The checked counts of AP-007.9b apply even on cutting out the new calls.
 
-Here one can replace the geometric frame estimate by **two cuts per cell position**. Let $N_i$ be the reserve per parent in AP-007.9b. Form rows of $q$ cells, a power of two comparable to $W_i/E$ with a sufficiently large constant that $(q-1)E/r\ge m N_i$. Each cell has $E/r$ old rails. The row length is only polynomial in $h$, whereas even after all stage mergers $r=T,2^{-O((log h)^2)}$, so the power-of-two row partition is available. Place each of its $mN_i$ new identities on a distinct rail of other cells in the row. Different cells may use the same rail in series. Wire the events on a rail from left to right, inserting its original two open legs at its home cell as one event with independent ends. Before substitution the new identities merely continue each exterior bit to the home cell. Merge each row into a block.
+Here one can replace the geometric frame estimate by **two cuts per cell position**. Let $N_i$ be the reserve per parent in AP-007.9b. Form rows of $q$ cells, a power of two comparable to $W_i/E$ with a sufficiently large constant that $(q-1)E/r\ge m N_i$. Each cell has $E/r$ old rails. The row length is only polynomial in $h$, whereas even after all stage mergers $r=T\,2^{-O((\log h)^2)}$, so the power-of-two row partition is available. Place each of its $mN_i$ new identities on a distinct rail of other cells in the row. Different cells may use the same rail in series. Wire the events on a rail from left to right, inserting its original two open legs at its home cell as one event with independent ends. Before substitution the new identities merely continue each exterior bit to the home cell. Merge each row into a block.
 
 For a set-aside descriptor, fix a column of the rows. Cut just before the old hardware of that cell, separating the negative reserve ends of its replacement from the rest of the replacement. Alternatively cut just after the old hardware, separating its positive reserve ends. On the other cells put the entire computation on its own side. In either cut there is one binary wire per rail **except** those with a new identity at the chosen column. On those rails the indicated flattening of the replacement suffices. This follows by factoring that flattening as a rank factorization and following every other rail across the cut once. In particular a home rail has one crossing, on the indicated side of its two independent ends. The same cut is used in each row. Over the $2q$ cuts, the sum of the upper bounds on log rank is at most
 $$
@@ -182,7 +182,7 @@ $$
 $$
 where $G',L'$ have level $18E$ for large $h$. A common denominator of $C'$ is $2^b$ with $b\le e h^{O(1)}$.
 
-Write $n=2^E$, $r=\operatorname{rk} C'$. Using the equality below, rather than rounding the low error separately, the integral matrix
+Write $n=2^E$, $r=\operatorname{rk} C'$. The following matrix is integral by the equality itself; there is no separate rounding of the low error. The matrix
 $$
                       2^b(m_0 I-L')=2^b(C'+G')
 $$
