@@ -15,3 +15,5 @@ The project-zeros tree has [a separate certificate splice](https://github.com/De
 The released [Artin conclusions](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M13623.lean#L7-L14) are a separate branch. The proof uses the same arithmetic package **and** the additional [Artin estimate M42831](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M42831.lean#L18-L23). With that released estimate retained, the substitution also reaches regularized Artin holomorphy, regularized Artin GRH and Artin holomorphy. These conclusions do not follow from the Liouville transfer alone, nor from the ERH result alone.
 
 This source audit establishes where the certificate can be replaced. It neither identifies the constructed local lengths with OpenAI’s particular local functionals nor excludes other uses of the original methods elsewhere in the source.
+
+The separate [adelic slice estimate](adelic-slice-height.md) bounds local losses before the released prime-function construction. It is not needed for the certificate substitution audited above.
