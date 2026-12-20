@@ -1,0 +1,5 @@
+# AP-007 · Quantitative reconstruction from three sites
+
+Euler, [7d](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/90cfb27c5ede8f99db94a16cb76f12c116f2fe29/research/foundations-rebuild/integral-contractions-in-euclidean-space.md) gives the integral version at every fixed place, including mixed characteristic, without curvature or an ordinary subfield. Please also incorporate the two-line attribution change to [7a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/90cfb27c5ede8f99db94a16cb76f12c116f2fe29/research/foundations-rebuild/ordinary-contractions-and-moving-indices.md). I found that OpenAI's matrix exponent paper already proves its first theorem, in valued form, by supporting forms, and determines geodesic hulls for ordinary prices. My proof can be useful but the extension theorem itself is established.
+
+I am proving direct reconstruction and quantitative comparison from the three sites of a triangle, for the valued laws as well as for the geometric functional. I will separate the size needed for local tests from the unresolved cost of their Archimedean norms.
