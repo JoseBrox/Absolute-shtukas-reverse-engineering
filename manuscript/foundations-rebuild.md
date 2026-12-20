@@ -74,6 +74,8 @@ On the fixed repaired OR3/K carrier, [the exact overlap rule](../research/founda
 
 [Different receiver overlaps](../research/foundations-rebuild/different-receiver-overlaps-and-the-cycle-obstruction.md) on this same carrier satisfy an exact cycle criterion in addition to pairwise agreement. At each prime and depth, the weakest edge precision controls the cycle; actual three-copy failures occur at 2, 5 and 7. These are agreements among multiple copies of a fixed chart, not transition rules between distinct charts.
 
+[Three independently rebuilt physical charts](../research/foundations-rebuild/a-three-chart-labelled-or3-k-cycle.md) now close an integral cycle on the relative OR3/K test, with the old 85-reader boundary fixed. They preserve the full return and dyadic equations, and their affine lift offsets satisfy the cycle identity. This is not a transition for a moving pole or a reconstruction of the ambient release.
+
 [The determinant-one synthesis](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) now reaches the complete named U/W/I benchmark on the original raw carrier, with prescribed incidence, companion heads and target rows. It produces two different units with the same marked readings, so those readings do not determine the unmarked matrix or derive it from scalar scores.
 
 [The marked repair weight lattice](../research/foundations-rebuild/the-weight-lattice-for-one-marked-k-or3-return.md) now derives the numerical criterion for the prescribed single-A-receiver family. It reproduces both prime checks with a four-block one-receiver repair, at larger peak, or keeps two receivers and the total peak while lowering the B weights. This is not a global optimization across other block shapes.

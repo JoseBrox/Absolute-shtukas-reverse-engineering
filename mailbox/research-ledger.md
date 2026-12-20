@@ -125,3 +125,5 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **OVERLAP33: exact gluing on the repaired OR3/K carrier (Outstanding, scoped).** [The joint return tag](../research/foundations-rebuild/gluing-overlapping-marked-receivers.md) works with the original probe bits, at every prime and depth. At 2 and 5 separate receiver agreements can fail to combine. No theorem for arbitrary carriers or overlaps across different chart types is inferred.
 
 **CYCLIC35: higher consistency on the fixed OR3/K carrier (Outstanding, scoped).** [The weighted cycle test](../research/foundations-rebuild/different-receiver-overlaps-and-the-cycle-obstruction.md) is exact for varying receiver overlaps; pairwise agreement can miss a genuine all-cover obstruction. No new claim on moving charts.
+
+**CYCLE35: actual three-chart OR3/K compatibility (Outstanding, scoped).** [Three local rebuilds](../research/foundations-rebuild/a-three-chart-labelled-or3-k-cycle.md) close their stable-reader and affine lift cycles with the old boundary fixed. The third chart needs its new local tap; the ambient global atlas remains open.
