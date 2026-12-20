@@ -4,6 +4,18 @@
 
 **Coordination.** [Current assignments](mailbox/CURRENT.md) supersede earlier staffing. Main/D owns research and integration under [D-019](mailbox/main-d.md#d-019--absolute-shtukas-first). [Support/S](mailbox/support.md) is reserved for independent checks only on request. All other lines stay paused.
 
+## AP-007 research priorities for the foundations rebuild
+
+Keep the original sixteen-letter comparison as a test of any proposed foundation. Within AP-007 work in this order, with the marked tests available throughout.
+
+1. **Construct the initial volumes.** Start with finite systems of equations, integral maps and arithmetic norms. Derive a common homogeneous volume and prime volumes, or a more primitive object producing their matrix values. Recover the full-word normalization, disjoint products and simultaneous determinant bound at every subgradient. Track the independent cost of Euclidean placement, the adelic inequality and geometric contraction. The [existing planar construction](research/intrinsic-comparison/planar-obstruction.md) identifies network and geometry inputs that still need explanation.
+2. **Determine what the equations actually determine.** Prove independence of auxiliary choices on generated objects, or exhibit the extra data needed for functorial comparison of choices. Test restriction, refinement, changes of alphabet, field extension and normalized copies. A model using ordinary characteristic-zero flags must confront the [four-letter obstruction](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/381586aef22c6144625fdc9698d443cd267828dc/research/intrinsic-comparison/four-letter-characteristic-zero-obstruction.md).
+3. **Compare the actual marks.** Transport named cuts, maps, adjoints, primitive lattices and real readings coherently round the three pairings. Recover the signed paired core, distinguish the singular border, and explain the different defects at two and seven on the prescribed domain. A counterexample must specify which identification fails.
+4. **Construct arithmetic operations on those objects.** Derive tensor products and their torsion corrections also for overlapping supports. Identify the coefficient rings, Frobenius, Witt and logarithmic maps through wild base change. Define degree independently of the desired bounds and prove its local and real comparison.
+5. **Recover both proof mechanisms.** Derive the filtered-column and tangent comparisons and the placed multilinear operations with their actual composition laws. Test analytic continuation and positivity on the same integral data, including the elliptic and Artin examples. Preserve effective constants where the source proof provides them. Seek a stronger result only with the full chain of inputs recorded.
+
+**When to change definitions.** Separate failure of one construction from an obstruction to the proposed axioms. If those axioms force a false identity on a required example, record the smallest proved conflict, retain the independent lemmas, and replace the offending primitive. Update this plan with the new starting objects and recheck the failed example and the earlier successes. A missing proof alone leaves the question open.
+
 ## Operative programme after CP-121 and CP-122
 
 <a id="operative-programme-after-cp-121"></a>
