@@ -4,6 +4,8 @@ On the original four sites, choose any one of the four words with exactly one po
 
 This uses a different joint law for the first scores from the [canonical rule for the mixed star](sixteen-letter-full-native-positive-root-mixed-star.md). The [six-edge obstruction](sixteen-letter-three-negative-canonical-first-score-obstruction.md) explains why that particular rule cannot be retained when all the adjacent comparisons are imposed.
 
+A [later construction on all sixteen sign words](sixteen-letter-common-nonquarter-scores-all-sign-words.md) extends this result to their nonquarter scores and keeps the separate quarter reference; it does not solve adjacent quarter overlaps.
+
 ## One law for all six first scores
 
 For a fixed word, sample the entire literal second-score vector \(D\) using its four independent site magnitudes. Its two coordinates on opposite edges are independent. Write \(\pi\) for the common native first-score law on the negative and mixed edges. Set \(B=[5,\infty)\), \(C=B^{\mathrm c}\), and \(\pi_C=\pi(\cdot\mid C)\). Given a second score \(d_e\), use the exact native conditional first-score measure on \(B\) for that edge and put all the remaining probability on \(\pi_C\). Call the resulting probability measure \(L_e\), and its mass on \(B\) \(a_e\). The bound proved below gives \(a_e\le1/6\) in each of the negative and mixed types.
