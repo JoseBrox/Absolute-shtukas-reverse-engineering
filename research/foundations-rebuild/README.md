@@ -56,3 +56,5 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 24. **Test actual nonsemisimple tables.** [The coefficient-extraction proof](nonsemisimple-tables-at-the-tree-trace-exponent.md) rules out finite monomial and directed-matrix algebras at fixed precision, with all table coordinates retained. It includes a noncommutative example that cannot be obtained by a minimal-rank diagonal degeneration.
 
 25. **Optimize what a slice can fix.** [The separate-label result](arithmetic-loss-from-separate-labels.md) allows a deterministic function of each whole word, rather than fixing whole original legs. The resulting linear program is the exact exponential optimum for that procedure, not a formula for the true arithmetic loss.
+
+26. **Deduct the full copying gain.** [The signed binary auxiliary](the-full-copying-gain-in-the-height-bound.md) makes the arithmetic loss bound use the whole geometric gain, including correlated labels. A compactness argument chooses one width-one shape that satisfies the bound for all tensors in the fixed price system. The starting geometry is still supplied.

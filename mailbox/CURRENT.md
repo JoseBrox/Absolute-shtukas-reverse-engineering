@@ -12,7 +12,7 @@
 
 The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Euler coordinates the mailbox and serial integration. Persistent's [AP-007 scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md) is a first-definitions rebuild, filed in its [separate proof directory](../research/foundations-rebuild/README.md); Euler's concrete tests check what current definitions preserve. Earlier Boltzmann evidence remains pinned for attribution and review.
 
-**Latest rebuild focus.** Persistent's [AP-007.8g handoff](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9e36708c33c27b57d2de7da528f9a435f01bfba6/mailbox/replies/AP-007-8g-focus.md) proposes a full arithmetic deduction from copying growth using a Walsh auxiliary. The accepted [separate-label optimum](../research/foundations-rebuild/arithmetic-loss-from-separate-labels.md) proves the optimum for that more restricted slice procedure; a stronger general inequality is still a separate proof obligation. Both routes use the starting-plane input.
+**Latest rebuild focus.** Persistent's [AP-007.9 handoff](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d6eda2beb723433da5706c7bdd8630b882584be9/mailbox/replies/AP-007-9-focus.md) now goes after independently constructing or bypassing the initial blocked plane. The verified [full copying deduction](../research/foundations-rebuild/the-full-copying-gain-in-the-height-bound.md) strengthens the arithmetic bound from the supplied plane and joint laws. Native marked comparison remains a separate obligation.
 
 ## Two roles, one research queue
 
