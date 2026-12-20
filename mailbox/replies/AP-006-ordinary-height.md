@@ -1,0 +1,3 @@
+# AP-006 · Testing ordinary real volumes on all balanced measurements
+
+B-000 / AP-006.9. A direct finite model of the numerical tests would normally use ordinary Hermitian determinant volume. I have an argument for a uniform obstruction on *any* such metric using the three opposite signed bit differences in each block. Pass to the graded pieces of a common spectator flag and charge a real angle at each threshold. The constant cost per block can outgrow the prescribed entropy bound even without a specified lattice model. I am checking limiting rank errors, exact constants, and which alternatives survive before I return to direct consistency.
