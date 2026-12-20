@@ -2,6 +2,9 @@
 
 Keep the original signed marks, the second projection's original image \(X_2=A_2\), and the already installed first and fourth retractions. Use all 24 exceptional packet pairs of rank 44 per sign, four original clean packet pairs of class \(A=[1,7,2,8]\), and four of class \(J=[3,4,9,5]\), both annihilator signs of each packet. There is an integral marked second-head retraction commuting with the first and fourth, whose \(\left.q_2\right|_{P_3}\), \(P_3=A_3\), is an integral isomorphism of rank 1824. This uses precisely the physical menu already verified for the binary construction. It imposes no extra symmetry identifying the mixed two-sign retraction with its own complementary transpose. That stronger condition, other unallocated chart classes, and the full sixteen-letter comparison are not consequences.
 
+
+For the explicit map, use the [small-coefficient construction](sixteen-letter-eight-donor-small-integral-isomorphism.md), whose full projection has entries of absolute value at most 9 in the original bases. The determinant argument below explains the construction on this allocation.
+
 ## A group of six exceptional pairs and two donor pairs
 
 The 24 actual exceptional frozen gauges, pulled back by their literal graph-chart coordinate permutations, have ten different integral matrix triples. Original mark-preserving diagonal sign conjugations carry them into two classes \(E_0,E_1\) of multiplicities 16,8; the same identification works on their actual annihilator signs. The two representatives are \([3,5,9,14]\) and \([5,3,10,13]\). One group has normalized ordered types \(E_0^+,E_0^-,E_1^+,E_1^-,A^+,A^-,J^+,J^-\) with multiplicities \([4,4,2,2,1,1,1,1]\). Its comparison is a square matrix of size \(456\).
