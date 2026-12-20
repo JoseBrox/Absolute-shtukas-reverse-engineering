@@ -59,3 +59,5 @@ There is a sharp arithmetic distinction from the cyclotomic 5-branch. The chosen
 On the same curve at $3$, an [exact obstruction modulo $9$](elliptic-three-frobenius-obstruction.md) rules out lifting the actual Frobenius as a self-map of the fixed curve. This leaves characteristic-three evaluations and varying-target isogenies available; a fixed-model integral self-map cannot be a uniform requirement at all primes.
 
 On the tested rational fixed tube, the [pair-pass quotient](elliptic-pair-pass-quotients-at-three-and-five.md) is a free primitive line, not merely a nonzero class modulo $5$.
+
+The [primitive residual jet](elliptic-five-primitive-jet-detector.md) gives an explicit retraction onto the pair-pass line and determines when the literal witness survives simultaneous arithmetic and geometric truncation.
