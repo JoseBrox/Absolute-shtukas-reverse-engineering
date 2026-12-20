@@ -54,6 +54,8 @@ The [simultaneous three-evaluation construction](research/intrinsic-comparison/e
 
 On the same curve, an [explicit integral CM lift at $5$](research/intrinsic-comparison/elliptic-five-integral-CM-evaluator.md) gives a multiplicative map on the pole-graded coefficient algebra and a finite flat simultaneous cokernel of rank $80$ over $\mathbb Z_5$. The shifted pair is finite flat of rank $40$ but not étale. This uses the elliptic group law and the named CM automorphism at this special prime; no general intrinsic Frobenius or absolute line construction follows. On the same curve at $3$, an [exact obstruction modulo $9$](research/intrinsic-comparison/elliptic-three-frobenius-obstruction.md) rules out lifting the actual Frobenius as a self-map of the fixed curve. This leaves characteristic-three evaluations and varying-target isogenies available; a fixed-model integral self-map cannot be a uniform requirement at all primes.
 
+The [absolute logarithmic differential comparison](research/intrinsic-comparison/absolute-logarithmic-transport.md) identifies the tame Euler coefficient before residue-field reduction and gives a kernel modification compatible with wild extension. It also recovers the good-place tangent congruence from Glazer’s short-vector inputs, not the global tangent theorem or an intrinsic proof of Vojta.
+
 ## Intellectual origins and attribution
 
 Drinfeld’s shtukas and the cyclotomic, Frobenius and arithmetic

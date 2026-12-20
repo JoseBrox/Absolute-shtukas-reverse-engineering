@@ -69,6 +69,8 @@ For $y^2=x^3-x$ at $5$, [the integral pole-graded construction](elliptic-five-po
 
 The [weighted-frame metric calculation](metric-elimination-and-ramification.md) eliminates the real metrics exactly and identifies the determinant optimization shared with the tensor comparison. Conditional on the original weighted-frame volume comparison, it also yields a weighted radical inequality for every coprime $A+B=C$ that detects divisibility of prime multiplicities. Neither result constructs the weighted-frame comparison intrinsically or proves an unconditional $abc$ or Beal theorem.
 
+The [absolute logarithmic differential comparison](absolute-logarithmic-transport.md) identifies the tame Euler coefficient before residue-field reduction and gives a kernel modification compatible with wild extension. It also recovers the good-place tangent congruence from Glazer’s short-vector inputs, not the global tangent theorem or an intrinsic proof of Vojta.
+
 ## Effect on the research plan
 
 Do not move the original sixteen-letter comparison from first place. Extend its acceptance tests rather than reducing its domain. On each proposed comparison, record separately:
