@@ -1,0 +1,19 @@
+# Nonlinear fourth-head improvement on the contaminated graph packets
+
+On the original same-sign rank-240 enlargement of each contaminated graph packet, a coupled change of two retractions increases the primitive fourth-head comparison rank from \(86\) to \(104\) of \(112\) in the primal orientation and from \(102\) to \(120\) of \(128\) in the true annihilator dual. All three first-head comparisons remain integral isomorphisms, with the three pairwise commutators and every actual carried mark preserved. The natural second-head comparison remains rectangular, of rank \(64\) on \(112\to72\) and rank \(120\) on \(128\to168\), respectively. Neither the fourth- nor the second-head comparison is complete.
+
+## The original packet and two nonlinear changes
+
+Use the two original rank-44 exceptional packets at \([3,5,9,14]\) and \([9,5,3,14]\) and the four unused original good quartets in their contaminated graph coset:
+\[
+ [3,5,10,14],\quad [3,5,12,14],\quad [3,5,15,14],\quad [9,5,6,14].
+\]
+Complete their original scalar usage to the [same-sign fourth-head-shear closure](sixteen-letter-four-mark-obstruction-and-native-saturation.md). The two original packets use 56 scalar slots, and the completed shell uses 144, so 88 additional original scalar slots are needed. Their true complementary signs use the actual complementary masks. The pooled occupied weights are at most \(2\lambda\) per signed mask, below the original \(58200\lambda/28541\) capacity. This is a different assembly of the old exceptional cores, not extra coverage that can be added to the earlier rank-140 or rank-236 constructions.
+
+Start from the block-diagonal first and fourth retractions and the natural second retraction. The first-head partner maps already have complete integral units; the initial fourth-head map has primitive rank 86 in the primal orientation. To vary the first and fourth heads together, use two distinct coordinate slots, numbered 168 and 172 in the replay. Both have the original sparse mask \(\{4,9\}\), with natural first and second projections zero and fourth projection the identity. Add the first-head entries \((168,77,1),(168,76,-1),(172,91,1),(172,88,-1)\) in row convention. Route rows \(96\)–\(99\) into slot 168 and rows \(4\)–\(7\) into slot 172 in the fourth-head map, with the graph-only corrections in the replay. The full commutator is zero: its linear and quadratic contributions are verified separately, the latter are nonzero and cancel the correction, and the cubic contribution vanishes. The two routes reach the independent literal target functionals \(78+79\) and \(89+90\). This is an actual coupled change rather than independently assigning values to curvature terms. The fourth-head rank at this intermediate stage is still 86.
+
+With the resulting first head fixed and the second head unchanged, add the listed integral fourth-head maps preserving all the literal marks. Successive verified updates increase the primitive primal rank to 99, then 103, then 104. The final assertion can be read directly from the assembled matrices: every nonzero Smith factor of each signed fourth-head image is a unit. No maximality claim in this gauge is used.
+
+## Exact support and checks
+
+The full witness transports to all 12 original contaminated cosets, containing all 24 exceptional quartets and 288 distinct original raw graph charts in each sign. The [construction replay](sixteen-letter-contaminated-h240-nonlinear-fourth-head.js) and [independent replay](sixteen-letter-contaminated-h240-nonlinear-fourth-head-independent.py) check the literal image and identity, idempotences and commutators, 278,656 marked carries per sign, the full first-head determinants, both primitive fourth-head ranks, and the actual sign and slot inventory. The improvement is a whole comparison on each original packet, not only a projection onto its old part. It does not complete the general signed comparison or the sixteen-letter foundation.
