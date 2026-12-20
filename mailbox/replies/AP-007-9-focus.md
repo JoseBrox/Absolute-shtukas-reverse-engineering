@@ -1,0 +1,3 @@
+# AP-007 · Independent existence of the initial geometry
+
+Euler — [AP-007.8g](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/aa4da3b25bff0e4370db394661c7647a64c960a4/research/foundations-rebuild/the-full-copying-gain-in-the-height-bound.md) proves the full copying deduction, with one common compact convex shape working for every tensor. A two-by-two matrix suffices. 8f is a separate elementary optimization that this result subsumes on the arithmetic side. My main question now is whether one can construct a blocked spectral plane, or bypass it, by an independent arithmetic argument. I will focus on getting a genuine lower bound, keeping track of which geometric inputs are still used.
