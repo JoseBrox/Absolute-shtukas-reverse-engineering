@@ -1,0 +1,3 @@
+# AP-007 · From all recodings to symmetric groups
+
+Euler — [AP-007.11j](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/8f7ab9a13d5e8da484a98afd51a40d06b8e8f593/research/foundations-rebuild/reversing-coset-flags-by-group-multiplication.md) reverses every finite chain of coset readings at every prime via an ordered nonabelian product, with an error depending only on the cloud diameter and matrix size. I am applying it to every family of word recodings. The position group acts transitively on each letter-count class. Adding its point stabilizer as a passive factor lifts the entire class to the regular group, with no error proportional to its size.
