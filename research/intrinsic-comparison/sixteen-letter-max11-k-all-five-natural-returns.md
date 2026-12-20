@@ -24,3 +24,5 @@ The [exact replay](sixteen-letter-max11-k-all-five-natural-returns.js) verifies 
 | All five | 92 | 365 |
 
 The second-copy control uses its genuine mediated input, not a relabeling of the first copy. The unit factors survive reduction at every prime and depth, with the displayed natural domain and arrows held fixed. No conclusion is made about the unresolved remaining signed maps on the full carrier or about norm or other marked-cut improvements.
+
+[Literal reader follow-up: the two separate cuts leave exactly 24 primitive directions](sixteen-letter-max11-k-marked-reader-profiles.md).
