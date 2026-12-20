@@ -2,6 +2,9 @@
 
 **Result.** Keep the actual integral eight-donor solved second-head diagonal and the [verified scalar and tensor-square incoming map](sixteen-letter-integral-incoming-U-surjection.md) for U=A₁∩A₅∩A₁₃. An additional disjoint allocation of original primal tensor-square charts with normal 3 gives a primitive surjection onto the W=A₄∩A₉∩A₁₂ quotient as well. The same combined integral map thus supplies the rank-152 and rank-24 incoming quotients for U and W, respectively, keeping both original solved companions fixed and not reusing a donor. This is a joint incoming comparison, not a closed full second-head unit on the whole atlas, nor an outer full signed comparison on these donor components.
 
+
+**Fixed diagonal in the explicit witness.** The quotient and its given coordinates use the [four-correction integral witness](sixteen-letter-eight-donor-integral-isomorphism.md) specified by the original correction data, not the later entry-bound-nine or complementary-transpose witnesses. All use the same physical marks and frozen first and fourth projections, but the images of their relative source cuts need not coincide. The incoming maps themselves have the stated literal carries; surjectivity onto the relative quotients for a different diagonal must be checked separately.
+
 ## What the actual existing U map does on W
 
 Per solved quarter, the literal P₃∩W and X₂∩W dimensions are 162 and 168. The existing solved unit's restriction has primitive image of rank 162. All 24 scalar rank-one arrows used for the U panel whose source mask also permits W take their W inputs into this fixed image: after the exact W quotient change of basis, their six output coordinates vanish integrally. The already chosen primal OR normal12 source has literal P₃∩W=0. Thus the already specified incoming U panel supplies no W quotient direction.

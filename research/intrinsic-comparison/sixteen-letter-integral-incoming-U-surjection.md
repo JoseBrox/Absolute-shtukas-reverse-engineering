@@ -2,6 +2,9 @@
 
 **Result.** Keep the exact solved second-head diagonal on the original 24 E, four A and four J paired packets. Its relative U target quotient has rank 152, where U=A₁∩A₅∩A₁₃. Original unused natural scalar lines and original primal OR copies supply one uniform, simultaneous, integral incoming map onto that quotient, with no change to the solved second-head diagonal, and no change to its frozen first/fourth companions. This proves an actual incoming interface only. It does not construct an integral second-head unit on the whole original atlas, choose any demanded stronger outer signed comparison, or assert completion on W.
 
+
+**Fixed diagonal in the explicit witness.** The quotient and its given coordinates use the [four-correction integral witness](sixteen-letter-eight-donor-integral-isomorphism.md) specified by the original correction data, not the later entry-bound-nine or complementary-transpose witnesses. All use the same physical marks and frozen first and fourth projections, but the images of their relative source cuts need not coincide. The incoming maps themselves have the stated literal carries; surjectivity onto the relative quotients for a different diagonal must be checked separately.
+
 ## The missing primitive directions and the actual OR return
 
 Use the [32 primitive directions from the natural scalar panel](sixteen-letter-fixed-family-incoming-obstruction.md) on each solved group. Its quotient remainder is free of rank six, with exact unit-permuted output selectors raw coordinate 33 in literal E-negative slots 4,5,6,7,10,11. This is the actual signed coordinate from the scalar complement of {3,4}; its coordinate in the canonical relative target basis is 3. No normal-form coefficients outside those six are present.

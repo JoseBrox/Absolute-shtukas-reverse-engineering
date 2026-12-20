@@ -8,6 +8,9 @@ The result concerns original fixed first/fourth companions, the same genuine mar
 \]
 It is not a no-go for arbitrary original companion choices, unapproved/nonclean packets, other templates, or the full sixteen-letter problem.
 
+
+**Diagonal convention.** The exhibited primitive scalar panel and its displayed quotient coordinates use the original four-correction witness. The vanishing on the named raw receiver coordinates does not assume that witness is retained, as explained below.
+
 ## The exact incoming quotient on the solved packet
 
 One verified quarter of the solved packet gives \(P_3\cap U\to X_2\cap U\) of ranks \(90\to128\). The image of \(P_3\cap U\) is primitive inside \(X_2\): the relative source is a saturated intersection in \(P_3\), and the actual whole restriction \(q_2:P_3\to X_2\) is an integral unit. The quotient inside \(X_2\cap U\) therefore embeds in a free \(\mathbb Z\)-module. It is the actual free rank-38 quotient, not just a residue-field rank difference.
