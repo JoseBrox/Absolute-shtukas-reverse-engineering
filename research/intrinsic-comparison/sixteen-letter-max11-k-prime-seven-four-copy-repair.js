@@ -452,6 +452,41 @@ for(let i=1;i<5;i++)for(const j of [0,4]){
 const fixFactors=altSM(Hfix).map(String);
 assert0(checks===98304&&peak===590n&&fixFactors.join()===Array(8).fill('1').join(),'wrong four-copy repair');
 receipts.push({label:'prime-seven-four-copy-repair',checks,peak:String(peak),factors:fixFactors,zero:165,dyadicExtraRadical:12});
+const ps22=v=>v.length?v.flatMap((x,j)=>ps22(v.slice(0,j).concat(v.slice(j+1))).map(w=>[x,...w])):[[]];
+const go22=(p,l)=>p.reduce((s,x,j)=>s^(l&(1<<j)?x:0),0), F22=[8,9,2,4];
+const ex22=['0,0','2,194','6,-344','8,-428','12,194','14,-590'];
+const st22=stock5.quarters.flat(), cf22=stable[1].D.map(r=>dot0(r,f3));
+assert0(cf22[4]===1n&&cf22[6]===0n&&stable[2].D[0].join()===vec(96,[83],[]).join(),'literal witness');
+for(let r=171;r<173;r++)for(let j=0;j<6;j++)for(let t=0;t<16;t++)assert0(Hfix[r][75+16*j+t]===cf22[t]*Hfix[r][79+16*j],'first K new cross');
+const ord22=M=>M.map(r=>r.join()).sort().join(';'), ran22=(X,l)=>markSpan(big(X.marks[l]),64).length;
+assert0(ran22(S,1)===15&&ran22(Sd,1)===49,'source OR3 A1');
+const got22=[], count22=[0];
+for(const p of ps22([1,2,4,8])){
+ const F=F22.map(x=>go22(p,x)), X=Alt.orbase(F,0), Y=Alt.orbase(F,1);
+ if(p[3]!==8){
+  const n=F.reduce((s,v,j)=>s+((v&8)?1<<j:0),0);
+  assert0([2,4,8].includes(n)&&ran22(X,1)===48&&ran22(Y,1)===16,'wrong native pole test');count22[0]++;continue;
+ }
+ const j22=i=>8*go22(p,i>>3)+go22(p,i&7);
+ const push22=r=>{const t=Array(64).fill(0n);r.forEach((v,i)=>t[j22(i)]=v);return t;};
+ for(const [O,T] of [[S,X],[Sd,Y]]){
+  for(let l=1;l<16;l++)assert0(ord22(big(O.marks[l]).map(push22))===ord22(big(T.marks[l])),'literal signed marks');
+  for(let h=0;h<3;h++)for(let i=0;i<64;i++)assert0(push22(O.Q[h][i]).join()===T.Q[h][j22(i)].join(),'literal heads');
+ }
+ const k=st22.findIndex(z=>z.p.join()===p.join()), i=k%5;
+ assert0(k>=0&&ord22(KR.frames.map(f=>f.map(l=>go22(p,l))))===ord22(KR.frames.map(f=>f.map(l=>go22(st22[k].p,l)))),'native K packet');
+ const w=Hfix[171+2*i][81];assert0(w===-2n*BigInt(a[i])&&(k===0||w%7n!==0n),'exact cross witness');got22.push([k,w].join());
+ if(k===2){
+  const pp=stable[1].D.map(push22), z=z2.map(push22), pv=[vec(64,[12,36],[44]),vec(64,[33,36],[37])].map(push22);
+  const rk=M=>smith0(M).filter(x=>BigInt(x)%2n===1n).length;
+  assert0(rk(pp)===16&&rk(pp.concat(z))===18&&rk(pp.concat(z2))===16,'dyadic reset erases quotient flags');
+  assert0(z.every((r,i)=>pv.every((v,j)=>dot0(r,v)===-BigInt(i===j)))&&z2.every(r=>pv.every(v=>dot0(r,v)===0n)),'dyadic literal flags');
+  const d=push22(stable[1].D[6]);assert0(dot0(d,push22(f3))===0n&&dot0(d,f3)===1n,'hostile old f3 reset');
+ }
+}
+assert0(got22.join(';')===ex22.join(';')&&count22[0]===18,'complete site census');
+receipts.push({label:'raw-typed-alphabet-test',poleFixing:got22,poleMoving:count22[0]});
+
 const obs=[vec(64,[12,36],[44]),vec(64,[33,36],[37])];
 const src=[vec(64,[12,14,36,38,42],[10,34,44,46]),
  vec(64,[11,12,26,29,35,36,51,52],[10,13,27,28,34,37,50,53])];
