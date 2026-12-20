@@ -18,3 +18,5 @@ The normalized finite-stage uncapped index is \(\log(2^{q_j}-1)/q_j\to\log2\), b
 [Exact finite Smith and word-level checks](../../computations/group-determinant-prime-escape.js). The escape statement follows for every selected prime cycle from the order argument, not from the small finite checks.
 
 In the [metric degree construction](metric-degree-and-the-ordered-comparison.md), this operator falls outside the rational coordinate-change identity. Its general map inequality still holds and can be strict.
+
+In this realization $2-g$ is an isomorphism on the actual local units: every fixed window has invertible reduction, and the graph relations give inverse maps by the stable image construction. Consequently one cannot extend the [metric covariance identity](metric-degree-and-the-ordered-comparison.md) using only categorical isomorphism and zero arithmetic correction. The full-state normalization gives $f(O;BB^*)=-\log 2$ although $f(O;I)=0$ and the arithmetic index is zero. This does not affect the identity on rational group-ring changes of coordinates.
