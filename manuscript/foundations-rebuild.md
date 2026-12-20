@@ -85,6 +85,14 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 [AP-007.12e](../research/foundations-rebuild/integral-jets-and-the-degree-of-a-comparison.md) computes the arithmetic contact for a generically invertible square homogeneous binary matrix. Consecutive jet lengths give the order of the residual resultant after stabilization of the rational kernel, and a connecting cokernel measures the discrepancy at a fixed order. The alternating version uses half-lengths. The degree on the determinant line comes from those finite contacts and the angles on the parameter line. In this example it agrees with the trace construction. The original marked maps and their metric require the labelled word data.
 
+## Word metric and gluing from labelled marks
+
+[AP-007.12f](../research/foundations-rebuild/recovering-the-word-metric-from-the-marks.md) recovers the 181-reader word metric from the full labelled OR and K raw marks, copy tags, and the prescribed duality, including the nonzero endpoint pairing. In a two-word OR block on eight letters there are 64 word vectors. The 42 extra endomorphism directions at 2 vanish on one-level lift. [AP-007.12h](../research/foundations-rebuild/overlapping-pairs-and-their-common-endomorphisms.md) classifies the corresponding operators on a connected overlap graph by proper three-colourings in each binary plane. The complete graph from three pairings has only scalar endomorphisms over every commutative coefficient ring.
+
+[AP-007.12i](../research/foundations-rebuild/the-three-pairings-and-the-dyadic-obstruction.md) asks whether pairwise charts glue. A triple low-mark intersection detects an edge switch. Over the field of two elements there is also a bit per binary plane, read by intersections of named marks. In the eight-letter case the replay distinguishes all 256 classes on 4096 raw word vectors. The dyadic bits vanish in any pairwise system lifting to depth two. The Gaussian filtrations on the original alphabet are outside this result.
+
+[AP-007.12g](../research/foundations-rebuild/the-local-and-global-ambiguity-of-paired-marks.md) classifies global integral forms for separately labelled pairs with the same prime-power marked models. Three pairs already permit a nonstandard integral self-dual lattice with even $E_8$ blocks and matching proper eigenfaces. With a common rational chart for several matchings, the relative integral ambiguity comes only from edges common to them all.
+
 ## Interface with the native theory
 
 [The moved OR3/K overlap](../research/foundations-rebuild/a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) independently rebuilds the two local charts for the physical swap of axes 1 and 2, and compares their full 181-reader matrices over the integers. The old 85-reader boundary and short repair weights are fixed. The stale detectors and released-head raw addresses fail in the new chart, so the fixed-template obstruction remains distinct.

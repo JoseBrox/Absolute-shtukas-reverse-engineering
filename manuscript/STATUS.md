@@ -6,7 +6,7 @@
 
 **Separate AP-007 proof record.** The [companion manuscript](foundations-rebuild.md) and its [track ledger](../mailbox/research-ledger.md#ap-007-rebuild) record the geometric rebuild without changing the status of the native marked and arithmetic claims below.
 
-**Latest finite AP-007 results.** The [return pencil and degree comparison](foundations-rebuild.md#the-return-pencil-its-sheaf-and-its-degrees) records the simultaneous integral model, reconstruction from a paired sheaf, the trace metric obstruction and the residual resultant formula from integral jets. Descent of the original word metric and the full native marked comparison remain open.
+**Latest finite AP-007 results.** [Labelled marks and gluing](foundations-rebuild.md#word-metric-and-gluing-from-labelled-marks) records metric recovery on the 181-reader benchmark, overlap and pairwise-gluing tests on raw OR word modules, and integral forms with the same local marked models. The original Gaussian filtrations and the full marked comparison remain open.
 
 **Current AP-007 checkpoints.** The [alternative plane derivation](../research/foundations-rebuild/repeating-the-four-point-reduction-with-both-errors.md) includes its own repeated compression step; the [four-price disk construction](../research/foundations-rebuild/a-disk-from-four-arithmetic-prices.md) supplies the starting plane from the finite obstruction, with stated arithmetic, integral coefficient, metric and verification inputs. The [primary determinant-one benchmark](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) preserves all named U/W/I rows from supplied data. Neither result proves the full native integral atlas or the external arithmetic theorems.
 

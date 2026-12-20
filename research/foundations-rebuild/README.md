@@ -153,6 +153,12 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 - [Projective reconstruction](recovering-integral-relations-on-the-projective-line.md) uses the paired torsion sheaf and cohomology to recover the alternating maps. [The two-order construction](two-orders-and-a-projective-modification.md) recovers the modified curve and gives a trace metric with an exact obstruction to matching the word metric.
 - [Integral jets](integral-jets-and-the-degree-of-a-comparison.md) give the residual resultant and the determinant-line degree from finite contact and parameter angles, including tests with common or repeated components.
 
+### Metric recovery and matching of raw words
+
+- [Labelled OR and K marks](recovering-the-word-metric-from-the-marks.md) recover the 181-reader word metric. [Overlapping pairs](overlapping-pairs-and-their-common-endomorphisms.md) determine the simultaneous operators over all coefficient rings.
+- [Three pairings from pairwise charts](the-three-pairings-and-the-dyadic-obstruction.md) gives an edge switch and dyadic plane bits as the complete gluing tests on the raw four-slot word module.
+- [Global forms with the same local marks](the-local-and-global-ambiguity-of-paired-marks.md) first differ for three disjoint pairs, with an $E_8$ block in the modified form. In a common rational chart, changing pairings confines ambiguity to the common edges.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
