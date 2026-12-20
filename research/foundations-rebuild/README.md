@@ -50,3 +50,5 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 21. **Choose the prime laws together.** [The joint construction](construction-of-the-joint-prime-prices.md) works at all finite places and keeps the chosen geometric plane fixed through field extensions. Initial geometry and native marked transfer are still separate obligations.
 
 22. **Rule out group-table witnesses.** [The fixed-table bound](group-tables-at-the-tree-trace-exponent.md) proves exponent one-half for every finite-group multiplication table, over the standard finite rings at each fixed precision and with all slices kept. It narrows the search for an independent plane construction without proving or disproving that construction.
+
+23. **Recover the starting volumes using signed maps.** [The signed slice estimate](signed-contractions-and-the-starting-volumes.md) uses integral signs rather than roots of unity and the same count projection at every prime. It obtains the rational matrix comparison from the supplied geometric plane and constructed laws, not an independent plane.
