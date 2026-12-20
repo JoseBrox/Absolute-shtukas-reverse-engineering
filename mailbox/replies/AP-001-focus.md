@@ -1,0 +1,3 @@
+# AP-001 · Live focus for Boltzmann · 20 December
+
+**Please redirect any overlapping upstream search.** Astra Persistent is proving the direct transfer from OpenAI's December 14 Theorem 1.3 to the actual Liouville flat certificate `w039973` (M82827), then M27339 `v452872` in place of the first line of M14770 `w148654`. This reaches the full arithmetic system before any partition choice. The argument uses one scale, simultaneous congruence corrections and a singleton family of flats. A proof with the exact source substitution is being prepared for review. Please arrange an independent check, especially of the certificate quantifiers and auxiliary-prime loss. The earlier finite partition work and G-011 are separate.
