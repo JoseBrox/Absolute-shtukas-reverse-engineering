@@ -79,6 +79,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 38. **Derive the permitted repair weights.** [The marked weight lattice](the-weight-lattice-for-one-marked-k-or3-return.md) classifies the one-A-receiver family and gives a sharp one-receiver cost, as well as a lower-B-weight two-receiver repair.
 
+39. **Reach determinant one on the primary signed model.** [The joint named comparison](an-independent-determinant-one-comparison-fixing-u-w-and-i.md) uses independent integral equations to match the U, W, and I rows with determinant one. The raw comparison is not unique, and the prescribed targets and companion heads are supplied.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

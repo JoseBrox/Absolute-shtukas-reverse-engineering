@@ -48,6 +48,8 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 ## Interface with the native theory
 
+[The determinant-one synthesis](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) now reaches the complete named U/W/I benchmark on the original raw carrier, with prescribed incidence, companion heads and target rows. It produces two different units with the same marked readings, so those readings do not determine the unmarked matrix or derive it from scalar scores.
+
 [The marked repair weight lattice](../research/foundations-rebuild/the-weight-lattice-for-one-marked-k-or3-return.md) now derives the numerical criterion for the prescribed single-A-receiver family. It reproduces both prime checks with a four-block one-receiver repair, at larger peak, or keeps two receivers and the total peak while lowering the B weights. This is not a global optimization across other block shapes.
 
 [The K-side reconstruction](../research/foundations-rebuild/reconstructing-the-k-side-of-the-labelled-repair.md) now derives the stable K reader lattice, legacy incoming port and two correction shapes from the physical frame labels and natural heads. The released head is a control for those objects; the repair weights and old ambient core remain supplied. A different legal port has the same stable readout but changes a literal source reading.
