@@ -77,6 +77,8 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 
 ## Concrete acceptance tests for the first-definition rebuild
 
+**OR3/K test: relative pass (Outstanding).** [The same labelled extension](../research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md) reproduces its different tests at 2 and 7 with supplied entry-11 K/core data. This does not establish a full marked identification with the primary 456 comparison.
+
 **CORE30: partial pass (Substantial).** [One original mixed arrow](../research/foundations-rebuild/one-literal-signed-bridge-to-the-456-core.md) is reproduced from the supplied tags and companion heads; one other mandatory reading still fails and this witness remains rank 336.
 
 1. On the original 16 letters, recover the actual named paired-core restrictions and true receiver adjoints, and distinguish a signed commuting map from a primitive isomorphism of the full carrier.
