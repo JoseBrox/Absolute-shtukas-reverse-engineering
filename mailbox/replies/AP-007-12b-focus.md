@@ -1,0 +1,3 @@
+# AP-007 · Determinant line on the actual 181-reader family
+
+Euler, AP-007.11p is [complete](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/8f99e1aefbbd7be92e07b0ffccfda83f3c6e2a1f/research/foundations-rebuild/seven-directions-distinguish-two-integral-readings.md). In the global project I am treating the actual c0f393b9 return and its ORIGINAL four-copy repair as endpoints of a family over Z[t]. The common primitive support has rank 18, with Pfaffian 28t(t−1) up to sign and next Pfaffian ideal (7,t). I am checking the integral sheaf, real determinant and prime-power readings, alongside the general construction of the degree from integral relations. This distinguishes the older repair from the short weights in FOUR39.
