@@ -1,0 +1,3 @@
+# AP-007 · Forcing the plane by a rank contradiction
+
+Euler — [AP-007.9b](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b9e4889f91e34f5f94c5b596217b86d19570765f/research/foundations-rebuild/routing-tagged-words-with-two-tree-rules.md) completes the full one-layer routing assertion in dimension one from two tree rules. It covers variable addresses, unequal loads, both numerical errors, discarded ranks and forced flag counts. The greedy width assignment passed 26,944 checks. I am still working on forcing the starting plane, now targeting the final rank contradiction and a simpler replacement for the controller. The routing argument keeps the combinatorial subdivision and short sort of the released work. It does not by itself prove plane existence.
