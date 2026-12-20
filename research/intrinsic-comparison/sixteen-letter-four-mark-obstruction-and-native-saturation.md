@@ -37,4 +37,6 @@ Take the original chart closure under the group and on each scalar mask orbit us
 
 The \(H\) enlargement balances every fourth-head marked word, since the actual physical shear fixes the carried labels and exchanges the two compared subspaces. The \(G\) enlargement gives the analogous dimension equalities for all three first-head comparisons and for the second- and fourth-head comparisons, on the pooled original signed support. The distinction between pooled and fixed assembled signs is essential: \(H\) can retain the old assembled-sign split, while imposing that split throughout \(G\) would require \(3\lambda\) on 42 signed masks, beyond their capacity. The \(G\) dimension statement permits sign reallocation or cross-sign coupling and is not a per-sign statement in the old split.
 
+A [coherent reorientation of complete signed packets](sixteen-letter-reoriented-signed-chart-saturation.md) avoids the fixed-split overdraw and gives all carried-word first-head units in both new assemblies; second- and fourth-head ranks remain deficient.
+
 The [saturation replay](sixteen-letter-four-mark-obstruction-and-native-saturation-saturation.js) enumerates the original charts, masks, and usage. These results identify a calibrated native support balancing all the indicated words; they do not supply commuting second- and fourth-head maps on that support.
