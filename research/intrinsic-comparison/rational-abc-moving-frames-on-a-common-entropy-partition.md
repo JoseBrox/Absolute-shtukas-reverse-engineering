@@ -47,4 +47,29 @@ The same cancellation in the original four-frame clause \(\texttt{w246758}\) at 
 \]
 where \(Y=\sum_{v=0}^3 Z_v\) and \(\mathcal E\) is the explicit nonnegative power remainder. Since \(c/b\le2\), the excess over \(\log c\,\sigma_3\sigma_Y\) is bounded by \(R_0R_1\log2+R_1\log(2R_0+1)\), sufficient for the source error at the stated radii. All moving-frame guards are retained. The original callers still require these estimates for moving translates and auxiliary flags not proved to lie in a common split family; none of these restricted estimates supplies the full consumer M12451.
 
+
+## Integral comparison at every coefficient degree
+
+On the same common partition, fix an atom with \(q_v=R_v-Z_v\), and set \(q=\sum_v q_v\). In the actual integral coefficient diagram, let \(C_e\) consist of the inverse-chart rows \(0\le j<q_v\) in each frame (rows with \(j\ge e\) are zero). In the augmented coefficient map, the allowed-coordinate summands supply unit columns. Clearing those rows leaves exactly \(C_e\), together with the split unit factors. This identifies the local valued comparison in [M32461](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M32461.lean#L63-L72) with the atom-weighted lengths of these matrices.
+
+At a prime \(p\), write \(k_0\le\cdots\le k_{q-1}\) for the Smith valuations of \(C_q\). The nonzero Smith factors of \(C_e\) have valuations exactly the first \(\min(e,q)\) terms of this list, and
+\[
+  \sum_{i<q}k_i=\sum_{v<w} q_vq_w\,v_p\!\det(\ell_v,\ell_w).
+\]
+Here the determinant takes the two coefficient rows, and its valuation is unchanged by its sign. In particular the defect from full rational-rank image in \(C_e\bmod p^h\) is \(\sum_{i<\min(e,q)}\min(h,k_i)\). These statements concern integral lengths, not just ranks over residue fields.
+
+**Proof.** Extend to the discrete valuation ring \(\mathbb Z_{(p)}[T]_{(p)}\), which preserves Smith valuations. The common determinant-one shear sending \((a_v,b_v)\) to \((a_v+b_vT,b_v)\) makes every first coefficient a unit. Write \(a,b,c,d\) for the entries of a frame after this change and set \(\tau=-b/a\). The chart applied to a dehomogenized polynomial \(f\) of degree less than \(e\) is
+\[
+ (a-cs)^{e-1}f\!\left(\tau+\frac{s}{a(a-cs)}\right).
+\]
+Thus its first \(q_v\) coefficients differ from the Hasse jet at \(\tau_v\) by a triangular invertible change in that block, with diagonal \(a^{e-1-2j}\). For \(e=q\), the monic Newton basis with entries
+\[
+ (t-\tau_v)^j\prod_{w<v}(t-\tau_w)^{q_w},\qquad 0\le j<q_v,
+\]
+gives a block triangular jet matrix of determinant, up to sign, \(\prod_{v<w}(\tau_w-\tau_v)^{q_vq_w}\). Since the \(a_v\) are units, this gives the stated valuation. For \(e>q\), monic division by \(\prod_v(t-\tau_v)^{q_v}\) splits off the extra integral kernel.
+
+For the early degrees, diagonalize the same jet map \(J\) simultaneously in the degree filtration. Start with \(f_0=1\), whose jet is primitive when \(q>0\). Suppose the monic polynomials \(f_i\) of successive degrees have images \(p^{k_i}e_i\) in a target basis, for \(i\le j\), with nondecreasing valuations. Multiplication by \(t\) acts integrally on the entire jet tuple (on the block at \(\tau_v\) it has diagonal \(\tau_v\) and subdiagonal \(1\)). Hence \(J(tf_j)\) is divisible by \(p^{k_j}\). Subtract integral multiples of the earlier \(f_i\) to clear their coordinates, then choose a primitive pivot in the unused target summand. Until degree \(q\) the resulting jet is nonzero by the determinant calculation. The next pivot valuation is at least \(k_j\), and the new polynomial is again monic. This one basis respects all initial degree spaces, proving the assertion. The case \(q=0\) is empty.
+
+For example, for two frames with first rows \((1,0)\), \((1,-p^a)\) and multiplicities \((2,2)\), the valuations at \(e=3\) are \(0,0,r\), where \(r=\min(2a,a+v_p(2))\); at \(e=4\) the final valuation is \(4a-r\). Indeed, after clearing the first two unit rows, the degree-three matrix has entries \(p^{2a}\) and \(2p^a\) in the remaining column; the degree-four residual block has determinant \(p^{4a}\). This also illustrates why formal collision in residue cannot recover the complete valuation list. When first rows collide modulo \(p\), the official residue-frame error has no admitted frame there; it is not the valued length computed above. No nonsplit comparison is asserted.
+
 The reductions, node and tangent statements here use genuine source declarations. The larger rational abc consumer also requires moving translates and auxiliary test flags, which are not proved to share these partitions, as well as other uniform estimates. Consequently this is not a proof of the whole constant-2000 package or of the auxiliary existence theorem M12451. The mathematical source audit was independently checked; it is not a new Lean kernel replay.
