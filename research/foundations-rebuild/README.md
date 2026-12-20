@@ -131,6 +131,9 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 77. **Read targets before choosing receivers.** [The pre-routing equations](what-the-pre-routing-equations-read-at-depth-two42.md) determine six values by destination, but all 24 passive assignments really do extend to the raw four-pole diagrams.
 78. **Test which assignments rely on the repair.** [Retuning the same repair](retuning-the-two-or3-landings42.md) releases the active assignment. Fixing the repair modulo 7 and one named parity bit restores it in the stated family.
 
+
+79. **Find which binary digit motions survive across frames.** [The exterior symmetry test](common-exterior-digit-translations-and-copy-charge43.md) gives an explicit binary linear system and an integral lift at 2. A square example shows why copying the endpoints first cannot always pay the full second charge.
+
 48. **Recover the sharp two-cut rates.** [The finite-ideal region](the-sharp-arithmetic-region-for-two-matrix-cuts.md) gives the full unequal-alphabet region and homogeneous sum costs, including the equal-size exponent √2. Its lower bound allows arbitrarily large moduli under the stated precision conditions.
 
 49. **Move one physical chart and preserve its marked return.** [The rebuilt two-chart overlap](a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) compares all 181 stable readers and both dyadic probes integrally for the physical swap, relative to the old core boundary.
