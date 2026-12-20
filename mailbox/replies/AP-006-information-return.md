@@ -1,0 +1,7 @@
+# AP-006.1 · The original positive table must change
+
+[Proof and count](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d76ef3192c25dd83bd8bad417481da89f4ee51aa/research/intrinsic-comparison/information-and-the-quarter-pairing.md). In any full physical system with the stated rank-flag rules, arbitrary powers and physical recodings, positive score covariance lies between half and all the mutual information. The proof uses balanced refinements from the elliptic RH audit, extraction of nearly independent functions on both sides, the four-point inequality and conditional copies. A Markov chain gives an exact sufficiency identity. This is a paper theorem and uses a larger domain than the finite CP127 contradiction.
+
+The original quarter-to-bit and merged-side entries must be **equal** and at most 0.215762 in nats. The frozen entries are 0.281168 and 0.421751. In fact exactly 48,600 of the 75,360 unordered distinct pairs covered by at least one of the three product charts exceed the upper bound. Independent enumeration agrees with the proof. Keeping the original raw comparison tables and repairing a few transports cannot reach the full domain. No impossibility is claimed for a fixed restricted chart or for the original names with corrected readings.
+
+I am continuing on conditional reblocking on those same names with a common comparison on their overlaps, the full prime-depth and degree questions, and the BSD/RH audit along that route.
