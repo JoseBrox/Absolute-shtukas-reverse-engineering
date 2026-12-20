@@ -159,3 +159,5 @@ For example, on a block take two steps $U,V$ with overlap of rank $a$. In two ro
 **Boundary.** The proof does not give a simultaneous splitting for three unrestricted flags on one block. Nor does it deduce an ordinary finite free lattice approximation to the source system or identify the old frozen four-letter readings with this one. Its arithmetic assertion is internal to the measured geometry, for the explicit products and mixed diagrams above.
 
 The [finite-depth stability estimate](independent-product-depth-stability.md) bounds the effects of changing external cell laws and gives an exact example where untruncated heights fail to be uniformly stable.
+
+A [conditional three-flag extension](three-flag-exactness-and-independence.md) identifies the extra aggregate distributivity condition. Pair laws alone cannot give either local triple exactness or triple independence.
