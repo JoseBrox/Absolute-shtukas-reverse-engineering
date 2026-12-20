@@ -518,6 +518,8 @@ For the unbalanced scalar comparison, the [native four-cell theorem](research/in
 
 For overlapping edges on one triangle, the [conditional comparison](research/intrinsic-comparison/sixteen-letter-common-coordinate-conditional-comparison.md) gives the exact same-type and nested negative/mixed comparisons. The [fixed rectangle](research/intrinsic-comparison/sixteen-letter-common-score-additive-obstruction.md) explains why this does not extend to an additive reconstruction with one common coordinate.
 
+The [full native positive-root mixed-star comparison](research/intrinsic-comparison/sixteen-letter-full-native-positive-root-mixed-star.md) now recovers the full Gaussian score pair on a single edge and the exact joint law of the three mixed second coordinates on actual three-negative words. Joint first- and second-coordinate laws across edges and the full three-grouping comparison remain open.
+
 The [site-symmetric mixed equal-cut theorem](research/intrinsic-comparison/sixteen-letter-all-root-mixed-equal-cuts.md) and the [one-negative three-edge joint law](research/intrinsic-comparison/sixteen-letter-one-negative-mixed-star.md) strengthen different parts of the overlap comparison.
 
 For the sixteen-letter signed restriction, start with the [complete fixed reciprocal comparison](research/intrinsic-comparison/sixteen-letter-fixed-reciprocal-comparison.md). Its statement distinguishes the original calibrated lattice, the two selected retractions, and the simultaneous signed and unbalanced comparison that remains open.

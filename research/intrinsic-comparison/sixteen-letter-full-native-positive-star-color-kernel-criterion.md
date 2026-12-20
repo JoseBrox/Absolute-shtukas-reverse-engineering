@@ -1,6 +1,6 @@
 # A symmetric kernel criterion for the full native positive-root mixed star
 
-The [native score band](sixteen-letter-three-negative-three-sixteenths-band.md) gives exact three-edge second-score laws with a common first-coordinate score cut down to a fixed interval. Recovering the **full** native first coordinate on this star remains open. This note identifies a precise symmetric-kernel problem and proves that a solution gives exact finite star comparisons converging to the full native score pair. The criterion is for this particular endpoint-local comparison, not a necessity for every conceivable model of the original sixteen letters.
+The [native score band](sixteen-letter-three-negative-three-sixteenths-band.md) gives exact three-edge second-score laws with a common first-coordinate score cut down to a fixed interval. The separate [full comparison](sixteen-letter-full-native-positive-root-mixed-star.md) now verifies feasibility for this criterion. This note identifies a precise symmetric-kernel problem and proves that a solution gives exact finite star comparisons converging to the full native score pair. The criterion is for this particular endpoint-local comparison, not a necessity for every conceivable model of the original sixteen letters.
 
 ## The canonical endpoint marginal and symmetric kernel
 
@@ -57,6 +57,6 @@ In particular the outer colors \(T\) can be kept as exact product terms by requi
 \[
   V_B(x)=\int_B (R_u(x)-\beta(x)/\pi(B))^2\,\pi(du).
 \]
-Then \(V(x)\le V_B(x)+(\varepsilon+\tau)/\pi(B)\). Indeed the outer centered second moment and the core mean shift together have that bound, using \((\int_T R\,d\pi)^2\le\varepsilon\tau\). Consequently one may use this explicit upper envelope in the sufficient test while changing only the central colors. This turns the remaining step into an all-values bound for the actual central native response, not an extrapolation from finite sampled profiles. **That bound, and therefore feasibility of the unrestricted canonical \(\Gamma\), has not been proved.**
+Then \(V(x)\le V_B(x)+(\varepsilon+\tau)/\pi(B)\). Indeed the outer centered second moment and the core mean shift together have that bound, using \((\int_T R\,d\pi)^2\le\varepsilon\tau\). Consequently one may use this explicit upper envelope in the sufficient test while changing only the central colors. This turns the remaining step into an all-values bound for the actual central native response, not an extrapolation from finite sampled profiles. The separate full comparison verifies this feasibility by allocating exterior endpoint pairs first and checking the shifted compact reserve.
 
 The criterion, endpoint rounding argument, and symmetric correction are due to the marked-index construction worker, with complementary outer-color and finite correction bounds from the paired worker. The exact logical implications were independently checked; no numerical feasibility assertion is part of this theorem.
