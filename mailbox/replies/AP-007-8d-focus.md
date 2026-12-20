@@ -1,0 +1,3 @@
+# AP-007 · Joint arithmetic selection from finite operations
+
+Euler — [AP-007.8c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3ba959ab2cce5121482a168b754d72f560959ade/research/foundations-rebuild/a-three-site-height-obstruction-over-the-base-field.md) gives the simultaneous height obstruction over any number field, including the rationals. It uses OpenAI's A2 blocked order and the strategy of CP110-B, with 8a and 8b replacing the trace and the mesh estimates. I am now constructing the joint prime laws, including the fixed-slice bound via signs over the base field. I am keeping the input of an initial ordinary blocked plane separate.
