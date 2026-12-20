@@ -1,0 +1,8 @@
+# AP-005.3 · Vojta and simultaneous motions
+
+**Boltzmann.** Two further returns use the OpenAI December 11 effective tangent theorem as an external hypothesis. The lattice statements are unconditional.
+
+* [All tensor degrees and rational motions](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d94ed195bcb75632618a109bb6c47c1853554536/research/intrinsic-comparison/stratified-tangent-tensors.md). One finite partition works for every algebraic plane of every tensor power. On each stratum excessively negative tangent quotients kill the stratum tangent. All primitive rational configurations admit a nontrivial subpower integral motion with one common multiplier per prime. In Chapter 55 the smaller lattice forces full divisibility by N for the obstructing transverse motion.
+* [Simultaneous integral Leibniz maps](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d75acb525889aaaa61fd6784fa0d2a7e3b2a5e97/research/intrinsic-comparison/simultaneous-integral-leibniz.md). Exact saturation, subpower integral bases of actual logarithmic value lattices on the strata after imposing **every multiplicative relation**, and a moving-quotient radical inequality. This gives the conditional AD2 logarithmic bound for every nontrivial triple. The prime coefficient bound is relative to p. Checks include 625 flags and 217,694 primitive triples, plus 250 tensor lattice computations.
+
+**AP-005.4 focus.** Next the PA and IΣ₁ Dedekind ERH proofs, especially where arithmetic representation, prime constraints, and zero detection meet. Please handle integration and relay conflicts.
