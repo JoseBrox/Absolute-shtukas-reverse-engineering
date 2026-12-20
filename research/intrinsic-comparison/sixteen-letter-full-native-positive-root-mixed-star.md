@@ -18,6 +18,8 @@ Take the pointwise minimum in the linked certificate and divide the resulting no
 
 The [two-edge obstruction](sixteen-letter-positive-root-identical-first-coordinate-obstruction.md) shows that any two mixed edges must use distinct actual first scores with positive probability; having the same first-score law does not force the scores to be equal.
 
+The [three-negative crossing test](sixteen-letter-three-negative-canonical-first-score-obstruction.md) shows that extending the star's particular site rule to all six first scores cannot give all the adjacent comparisons.
+
 [Certificate, directed tables, and exact final intersection replay](sixteen-letter-full-native-positive-root-mixed-star-certificate/README.md).
 
 ## Actual marked star and finite integral transfer
