@@ -886,6 +886,102 @@ function certifyInverseTiedRectangles(F,F1,I,I1,S,T,cones){
  return out;
 }
 
+
+function finiteNearTiedInverse(F,F1,I,I1,S,T,cones,hostile=false){
+ const lt=([a,b],[c,d])=>a*d<b*c, div=([a,b],[c,d])=>Q(a*d,b*c), sq=([a,b])=>Q(a*a,b*b),
+       minus=([a,b],[c,d])=>Q(a*d-b*c,b*d), minQ=(a,b)=>lt(a,b)?a:b,maxQ=(a,b)=>lt(a,b)?b:a,
+       sumQ=a=>a.reduce(add,[0n,1n]), zero=[0n,1n],one=[1n,1n], modes=[-1,0,1],pairs=[[0,1],[0,2],[1,2]],
+       ix=(G,k)=>G.filter(z=>z.eps===k).flatMap(z=>z.ix),
+       cmp=(x,y)=>Array.isArray(x)?Array.isArray(y)&&x.length===y.length&&x.every((z,j)=>cmp(z,y[j])):x===y;
+ const A=inverseModeMoments(I,T,S),B=inverseModeMoments(I1,T,S);
+ if(hostile){
+  for(const [x,M] of [[A,I],[B,I1]]){
+   const y=inverseModeAdjointMoments(M,T,S);
+   for(const k of ["h","t","d"])ok(cmp(x[k],y[k]),"finite inverse adjoint mismatch");
+  }
+ }
+ const caps=[[3075,2795,0],[2460,3210,2035],[1880,2175,2380]], gden=[...S,...T].reduce((d,z)=>d*z.d/gcd(d,z.d),1n), fc=[];
+ for(const a of modes){const row=[];for(const b of modes){
+  const c=cones.forward.find(x=>x.key===a+'/'+b);
+  if(c.zero){row.push({upper:zero});continue;}
+  if(!c.same&&!hostile){row.push(c.upper);continue;}
+  let SU=S.filter(z=>z.eps===a),TV=T.filter(z=>z.eps===b),u=SU.flatMap(z=>z.ix),v=TV.flatMap(z=>z.ix),M=F1;
+  if(hostile){[SU,TV]=[TV,SU];[u,v]=[v,u];M=F1[0].map((_,j)=>F1.map(r=>r[j]));}
+  const n=Math.max(u.length,v.length);
+  const rec=U=>{let k=0;const g=U.map(z=>({...z,eps:0,ix:z.ix.map(()=>k++),
+   H:hostile?z.adj.map(r=>r.map(x=>x*(gden/z.d))):z.H}));
+   while(k<n)g.push({eps:0,ix:[k++],H:[[5n]],d:5n,adj:[[1n]]});return g;};
+  const W=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i<u.length&&j<v.length?M[u[i]][v[j]]:0n));
+  row.push(forwardCertificate(W,rec(SU),rec(TV),BigInt(caps[a+1][b+1]),0n,[1n,1n]));
+ }fc.push(row);}
+ const Fsq=fc.map(r=>r.map(x=>sq(x.upper))),Isq=B.h.map(r=>r.map(x=>Q(x,B.d)));
+ const Fl=modes.map(i=>modes.map(j=>cones.forward.find(z=>z.key===i+'/'+j).lower?.map(a=>a.lower).reduce(maxQ)??zero)),
+       Il=modes.map(i=>modes.map(j=>cones.inverse.find(z=>z.key===i+'/'+j).lower.map(a=>a.lower).reduce(maxQ)));
+ const multiply=(a,b)=>a.reduce((r,x,i)=>(b.forEach((y,j)=>r[i+j]+=x*y),r),Array(a.length+b.length-1).fill(0n)),
+       sub=(a,b)=>a.map((x,i)=>x-b[i]),plus=(a,b)=>a.map((x,i)=>x+b[i]),scale=(k,a)=>a.map(x=>k*x),
+       pow=(a,k)=>Array.from({length:k},()=>a).reduce(multiply,[1n]), allpos=p=>p.every(x=>x>0n);
+ function limitInverse(a,b,c,range=null){
+  const u=a.map(i=>b.map(j=>A.h[i][j])),v=a.map(i=>b.map(j=>B.h[i][j])),
+        t=(W,i,j)=>[W.t[a[i]][a[j]][b[0]][b[0]],W.t[a[i]][a[j]][b[0]][b[1]]+W.t[a[i]][a[j]][b[1]][b[0]],W.t[a[i]][a[j]][b[1]][b[1]]];
+  const [N,D]=sq(c);
+  if(a[0]===0){
+   const p=[0,1].map(i=>sub(scale(N,t(A,i,i)),scale(D,multiply(u[i],v[i])))),
+        q=sub(multiply(p[0],p[1]),scale(D*D,multiply(multiply(u[0],u[1]),t(B,0,1))));
+   function restrict(P){if(range===null)return P;
+    return P.map((z,k)=>scale(z,multiply(pow([range,1n],P.length-1-k),pow([1n,range],k)))).reduce(plus);}
+   ok([...p,q].every(P=>allpos(restrict(P))),"sharpened inverse row-star certificate failed");
+  }else{
+   const p=t(A,0,0).concat(plus(t(A,0,1),t(A,1,0)),t(A,1,1)),
+         q=multiply(u[0],v[0]).concat(plus(multiply(u[0],v[1]),multiply(u[1],v[0])),multiply(u[1],v[1]));
+   ok(allpos(sub(scale(N,p),scale(D,q))),"sharpened inverse whole-moment certificate failed");
+  }
+ }
+ const d0=[25n,200n,1000n,400n,800n,250n,60n,70n,10n],rI=[938n,945n,945n,936n,945n,945n,936n,936n,796n];
+ const ret=[];
+ for(const a of pairs)for(const b of pairs){
+  const p=[0,1,2].find(i=>!b.includes(i)),x=[0,1,2].find(i=>!a.includes(i)),L=cones.forward.find(z=>z.key===modes[p]+'/'+modes[x]),k=ret.length;
+  const iP=sumQ(a.map(i=>div(Isq[i][p],b.map(j=>Il[i][j]).reduce(maxQ)))),
+        iX=sumQ(b.map(j=>div(Isq[x][j],a.map(i=>Il[i][j]).reduce(maxQ)))),
+        iB=div(Isq[x][p],a.flatMap(i=>b.map(j=>Il[i][j])).reduce(maxQ));
+  let f0=zero,fP=zero,fX=zero,fB=zero,split=[];
+  if(!L.zero){
+   const l=Fl[p][x];
+   f0=L.same?one:div(Fsq[p][x],l);
+   fP=div(sumQ(b.map(i=>Fsq[i][x])),l);
+   fX=div(sumQ(a.map(j=>Fsq[p][j])),l);
+   fB=div(sumQ(b.flatMap(i=>a.map(j=>Fsq[i][j]))),l);
+  }else{
+   ok(p===0&&x===2&&same(p,x),"wrong absent finite forward leader");
+   for(const i of b)ok(same(i,x),"finite fallback column star changed");
+   for(const j of a)ok(same(p,j),"finite fallback row star changed");
+   split=b.flatMap(i=>a.map(j=>[div(Fsq[i][j],Fl[p][j]),div(Fsq[i][j],Fl[i][x])]));
+  }
+  function same(i,j){const U=ix(S,modes[i]),V=ix(T,modes[j]);return U.every(p=>V.every(q=>F[p][q]===F1[p][q]&&(!L.zero||i!==0||j!==2||F[p][q]===0n)));}
+  function envelope(eP,eX,c,R){
+   const ab=mul(eP,eX), i2=add(sq(c),sumQ([mul(eP,iP),mul(eX,iX),mul(ab,iB)]));
+   if(!L.zero){
+    const f2=add(f0,sumQ([mul(eP,fP),mul(eX,fX),mul(ab,fB)]));
+    ok(lt(mul(i2,f2),sq(R)),"finite regular condition bound failed");
+    return {i2,f2};
+   }
+   const q=sumQ(split.map(([u,v])=>minQ(mul(eP,u),mul(eX,v)))),
+         r=minus(minus(div(sq(R),i2),one),q);
+   ok(r[0]>0n&&lt(mul([4n,1n],q),sq(r)),"finite crossed-star condition bound failed");
+   return {i2,forwardCorrectionSq:q};
+  }
+  const c=Q(rI[k],1000n),e=[1n,d0[k]], R=[499n,500n];
+  limitInverse(a,b,c);
+  let widened=null;
+  if(L.zero){const c0=[411n,500n],q=10n**30n, u=[1n,100n],r=[97n,100n];
+   limitInverse(a,b,c0,q);
+   widened={targetRatioLow:[1n,q],targetRatioHigh:[q,1n],suppressedCap:u,ratioUpper:r,receipt:envelope(u,u,c0,r)};
+  }
+  ret.push({inverseSource:a.map(i=>modes[i]),inverseTarget:b.map(i=>modes[i]),suppressedCap:e,ratioUpper:R,
+   receipt:envelope(e,e,c,R),uniform001:envelope([1n,1000n],[1n,1000n],c,R),widened});
+ }
+ return {cases:ret,forwardCaps:fc};
+}
+
 function main(files,modified=false){
  ok(10n*l**5n<d**5n&&10n*h**5n>d**5n,"invalid bracket");
  const R=quarter(...files), F=R.F,I=exactInverse(F), S=groups(R.P,R.shape),T=groups(R.X,R.shape);
@@ -958,6 +1054,7 @@ function main(files,modified=false){
   out.modified.positiveScales=completePositiveScales(F,R1.F,I,S,T,g1,out.modified.metricInterval,out.modified.largeTail);
   out.modified.independentSector=independentSector(F,R1.F,I,I1,S,T,g1);
   out.modified.separatedCones=verifySeparatedCones(F,R1.F,I,I1,S,T,receipt(R1.F,S,T,7),g1);
+  out.modified.finiteNearTiedInverse=finiteNearTiedInverse(F,R1.F,I,I1,S,T,out.modified.separatedCones);
   out.modified.inverseTiedRectangles=certifyInverseTiedRectangles(F,R1.F,I,I1,S,T,out.modified.separatedCones);
   out.modified.forwardTiedRectangles=certifyForwardTiedRectangles(F,R1.F,S,T,out.modified.separatedCones);
   out.modified.tiedModes=certifyTiedStars(F,R1.F,I,I1,S,T);

@@ -263,3 +263,30 @@ For the other three rectangles use the entire weighted Gram \(A\). The analogous
 Here the old trace ratio supplies the lower bound and the new trace supplies the upper bound. Both calculations were performed on exact modal products; whitening is used only to justify the inequalities. The replay clears denominators and verifies each trace coefficient twice, using source-side and target-adjoint formulas, and checks 93 strict polynomial coefficients in total.
 
 In every nonzero complementary forward singleton the ratio is less than \(51/50\) or the block is unchanged. For the only identically zero complementary block the forward fallback uses unchanged blocks; the full leading fallback is unchanged, even when its contenders tie. The product of the bounds is \((39/40)(51/50)=1989/2000\). The limiting comparison follows by scaling out the leading powers with the specified positive prefactors; no estimate on the speed of separation is asserted.
+
+## Explicit finite neighborhoods of the inverse-led ties
+
+**Result (outstanding, scoped).** The inverse-led rectangles admit a finite neighborhood, not just a limiting comparison. Let \(a\) be the retained pair of low-\(X\) modes and \(b\) the retained pair of high-\(P\) modes, and let \(x,p\) be their respective omitted modes. All six weights are positive Gram weights, not square-root amplitudes. Define
+\[
+  \epsilon_P=\frac{w(P_p)}{\min_{j\in b}w(P_j)},\qquad
+  \epsilon_X=\frac{\max_{i\in a}w(X_i)}{w(X_x)}.
+\]
+If both are at most \(1/1000\), the actual finite repaired-to-old condition ratio is less than \(499/500\) in all nine cases. There is no restriction on the ratio within either retained pair. The exact casewise common caps in the order \((-,0),(-,+),(0,+)\) for both pairs are:
+
+| \(a\backslash b\) | \((-,0)\) | \((-,+)\) | \((0,+)\) |
+| --- | ---: | ---: | ---: |
+| \((-,0)\) | \(1/25\) | \(1/200\) | \(1/1000\) |
+| \((-,+)\) | \(1/400\) | \(1/800\) | \(1/250\) |
+| \((0,+)\) | \(1/60\) | \(1/70\) | \(1/10\) |
+
+For the inverse, denote by \(L_I(i,j)\) the largest recorded squared old Rayleigh lower bound on mode block \((i,j)\), and let \(U_I(i,j)\) be the new squared Hilbert–Schmidt upper bound on that same block, with pure weights removed. Let \(c\) be the exact retained inverse ratio bound certified by the moment inequalities above; the checker uses respective numerators \(938,945,945;936,945,945;936,936,796\) over 1000. Split the operator into the retained block and its three omitted slabs. The block norm inequality bounds the square of the norm by the sum of the squared norms of the four blocks. Each omitted block can be compared to an old retained block sharing an endpoint, so the weights in that retained endpoint cancel, irrespective of how unbalanced the pair is. This gives
+\[
+ c^2+\epsilon_P\sum_{i\in a}\frac{U_I(i,p)}{\max_{j\in b}L_I(i,j)}
+ +\epsilon_X\sum_{j\in b}\frac{U_I(x,j)}{\max_{i\in a}L_I(i,j)}
+ +\epsilon_P\epsilon_X\frac{U_I(x,p)}{\max_{i\in a,j\in b}L_I(i,j)}
+\]
+as an upper bound for the squared inverse ratio. The omitted forward slabs are similarly bounded using the squared new block-operator caps and the squared old lower bound at \((p,x)\). If that singleton is unchanged, its contribution is one.
+
+In the missing-\((-,+)\) forward corner, the \(2\times2\) macroblock matrix has the form \(\begin{bmatrix}0&B\\ C&D\end{bmatrix}\). The row and column stars \(B,C\) are literally unchanged, and the norm of the matrix with \(D=0\) is \(\max(\|B\|,\|C\|)\), at most the old whole norm. Compare each block of \(D\) with both unchanged stars at its shared endpoints and use the minimum of the two squared bounds. Their sum \(q\) bounds \(\|D\|^2/\|F_{\rm old}\|^2\), so the forward ratio is at most \(1+\sqrt q\). The replay proves the final bound by rational inequalities: for squared inverse envelope \(i^2\) and proposed condition bound \(R\), check \(R^2/i^2-1-q>0\) and its square \(>4q\). In all other cases it multiplies the rational squared envelopes.
+
+This corner also has a wider, separate finite region: \(\epsilon_P,\epsilon_X\le1/100\) and \(10^{-30}\le w(P_+)/w(P_0)\le10^{30}\) give ratio \(<97/100\). Here the retained inverse moment proof uses \(c=411/500\) on the indicated positive sector: the homogeneous coefficient substitution with rays \((10^{30},1)\) and \((1,10^{30})\) certifies the strengthened inequalities throughout it. Both source-side and target-adjoint checks reproduce the finite receipts from the same five pinned blobs. These conclusions concern the nine inverse-led finite neighborhoods on the fixed map; they do not prove the forward-led finite statement or global optimality.
