@@ -57,6 +57,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 27. **Replace long wire paths by local choices.** [Two tree substitutions](two-tree-substitutions-for-wires.md) show how to pay for a path with one sign and contract a same-sign chain to one endpoint wire. They do not prove the starting plane or implement address-dependent routing.
 
+28. **Recover one original signed arrow.** [The literal 456-core test](one-literal-signed-bridge-to-the-456-core.md) derives one mixed reading while retaining the named domains and signed constraints. It still has rank 336 and fails another frozen reading.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

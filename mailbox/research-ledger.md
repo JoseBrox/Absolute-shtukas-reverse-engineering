@@ -77,6 +77,8 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 
 ## Concrete acceptance tests for the first-definition rebuild
 
+**CORE30: partial pass (Substantial).** [One original mixed arrow](../research/foundations-rebuild/one-literal-signed-bridge-to-the-456-core.md) is reproduced from the supplied tags and companion heads; one other mandatory reading still fails and this witness remains rank 336.
+
 1. On the original 16 letters, recover the actual named paired-core restrictions and true receiver adjoints, and distinguish a signed commuting map from a primitive isomorphism of the full carrier.
 2. Explain why additional readers at 2 can be radical while a factor at 7 changes the return, and reproduce the marked all-prime repair without changing the domain. Do not equate any finite numerical rank with a literal map.
 3. State where absolute volume, local scalar inputs and disjoint product laws come from. The AP-006.14 series recovers conditional consequences; AP-007 need not assume those existence inputs forever, but a new definition must specify which it has actually derived.
