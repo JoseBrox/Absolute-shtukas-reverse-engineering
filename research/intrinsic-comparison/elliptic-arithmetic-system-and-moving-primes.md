@@ -192,3 +192,5 @@ These results concern real-length windows and height. In particular an element o
 Two concrete tests are the [scaled Hadamard graph](exact-scaled-hadamard-height.md) and the [zero-amplitude tagged refinement](zero-amplitude-tagged-refinement-test.md). They distinguish ordinary fixed charges, nonzero limiting arrow ranks, and amplified local charges.
 
 The [local elliptic pair-pass comparison](elliptic-pair-pass-quotients-at-three-and-five.md) is a test of retaining the first-scale arrows alongside this logarithmic scale. A fixed vertical torsion module and a primitive free obstruction line behave differently after normalization.
+
+The [common-lift minimizer test](elliptic-common-lift-minimizer-test.md) identifies the next variational step used by the released proof. The first-side minimizer and its cut inequality already follow in this arithmetic system; the asserted lift must carry that minimizer to the minimizer over the entire target cone.
