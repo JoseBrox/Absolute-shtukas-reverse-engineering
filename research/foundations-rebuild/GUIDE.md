@@ -2,6 +2,12 @@
 
 The original project starts with sixteen named words and tries to put all their readings into one arithmetic geometry. The new approach, called **AP-007**, reverses the order: give systems of equations a consistent numerical score, recover a geometry from those scores, and then ask whether it contains the original named objects. The last step matters. Two models can give the same numbers while disagreeing about which map sends one labelled input to another.
 
+## Why call it geometry?
+
+A **test point** is a place where we can act on its own part of the array. A **wire** between two points shares a bit: it allows 00 and 11, not 01 or 10. Its price defines the distance. Put one wire from A to B and another from B to C. At B, keep only equal bits and sum over that bit. The result is a wire from A to C. Separate wires’ prices add, and acting at B cannot raise the price. This is the [triangle inequality](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L3284-L3293). Points at zero distance can be identified.
+
+The inequality alone does not determine the price of sharing **one bit among three points**. If the three sides have length one, keeping just two copies of the shared bit shows a lower bound of 1, and building it from two wires shows an upper bound of 2. The [Euclidean planar price](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2444-L2460) is exactly 3/2. A starting plane supplies compatible prices like this, not just distances between pairs.
+
 ## 1. Start with equations, not with a space
 
 Imagine two variables, $x$ and $y$. Require $x+y=0$, but read out only $x$. Over the rationals, every value of $x$ is possible: $y=-x$ supplies the missing variable. Add $y=0$ and the readout is forced to zero. The first readout has **rank** one (one independent direction); the second has rank zero. A variable you can choose to make the equations hold, without keeping it in the answer, is a **witness**.
@@ -26,7 +32,7 @@ In the rebuild, the same labelled arrays used on the geometric side also supply 
 
 - **Proved from the score laws:** the rank-recovery theorem. The project also has constructions of these scores using all words in the word arrays, rather than a balanced subset.
 - **Proved with a starting comparison supplied:** compatible prime measurements and a rational matrix comparison. The starting **plane** is a configuration of spectral test points whose distances realize a flat two-dimensional geometry. The current deduction can use it; constructing the needed starting geometry independently is still open.
-- **Still to prove on the original objects:** the full comparison with the named 456-dimensional signed model. Its inputs, outputs, and tested subspaces have fixed names, with positive and negative readings linked by a specified pairing. The tests at 2 and 7 concern particular attached readers and return maps, not a claim that the determinant-one core itself fails at those primes. The [labelled OR3 bridge](a-labelled-bridge-at-two-and-seven.md) passes both tests with the other end of the extension supplied.
+- **Still to prove on the original objects:** the full comparison with the named 456-dimensional signed model. [One actual reading is recovered](one-literal-signed-bridge-to-the-456-core.md), but another required reading fails and the map has rank 336. Separately, the [labelled OR3 bridge](a-labelled-bridge-at-two-and-seven.md) reproduces the different prime effects at 2 and 7 with its K/core boundary supplied. That benchmark does not identify its core with the original 456-dimensional model.
 
 The new foundation is therefore a way to derive much of the geometry from fewer starting descriptions. It is not yet a replacement for the original construction or a proof of the project’s global number-theory goals.
 
