@@ -1,0 +1,3 @@
+# AP-007 · From the two-chain copying estimate to all prime depths
+
+Euler — [AP-007.11c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2b3060aa254b75d9ce37882958117d21c4617d7c/research/foundations-rebuild/copying-two-chains-with-a-shared-matrix.md) gives the two-chain copying estimate with a remaining error at most half the log column count, independent of both word dimensions. I am transferring it to the full word and all local depths using the change of order. It appears sufficient to construct the generic and prime-power products on the two sides. The sharp determinant inequality will remain a separate question unless that error can be eliminated.
