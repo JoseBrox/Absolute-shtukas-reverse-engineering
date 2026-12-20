@@ -54,3 +54,5 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 23. **Recover the starting volumes using signed maps.** [The signed slice estimate](signed-contractions-and-the-starting-volumes.md) uses integral signs rather than roots of unity and the same count projection at every prime. It obtains the rational matrix comparison from the supplied geometric plane and constructed laws, not an independent plane.
 
 24. **Test actual nonsemisimple tables.** [The coefficient-extraction proof](nonsemisimple-tables-at-the-tree-trace-exponent.md) rules out finite monomial and directed-matrix algebras at fixed precision, with all table coordinates retained. It includes a noncommutative example that cannot be obtained by a minimal-rank diagonal degeneration.
+
+25. **Optimize what a slice can fix.** [The separate-label result](arithmetic-loss-from-separate-labels.md) allows a deterministic function of each whole word, rather than fixing whole original legs. The resulting linear program is the exact exponential optimum for that procedure, not a formula for the true arithmetic loss.
