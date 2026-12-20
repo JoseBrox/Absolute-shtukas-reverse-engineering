@@ -36,3 +36,11 @@ since \(\rho/\tau>.82\). The adjacent containment would force the larger protect
 All cuts are fixed and have atomless limiting boundaries. The strict comparison of rank-interval lengths also allows finite anti-quantile ties when passing to refining stages. No tail threshold tending to infinity on one fixed finite carrier is needed.
 
 This rules out keeping these exact fine-spectator comparisons **and** adding full adjacent scalar domination with the accepted native quarter input. It does not rule out a replacement quarter input or a comparison in a different, noncoordinate model. If only coarser spectator data are required, the fine cut comparison is an additional hypothesis and the obstruction is conditional on it. The [proved range of adjacent quarter–mixed upper cuts](sixteen-letter-quarter-mixed-max-tie-upper-cuts.md) remains valid; it does not include the equal-threshold cut used here.
+
+## The corresponding test for noncoordinate subspaces
+
+The same contradiction does not require scalar-valued auxiliary thresholds if the **same rank readings inside the fixed word** are imposed. In that case let \(C\) be the actual fine coordinate cut and \(F\) the actual lower quarter-input cut above; the literal anti-quantile still gives \(C\subseteq F\). Write \(M_d,Q_d\) for the auxiliary upper subspaces, and require the one-row contextual comparison \(r(C+M_d)\le r(C+M_d^{\rm lit})\), the exact individual mixed rank, the exact native quarter joint reading \(r(Q_d\cap F)\), and the saturated adjacent rank \(r(M_d\cap Q_d)=r(M_d)\) (or errors tending to zero). The contextual sum bound and equal mixed ranks give \(r(M_d\cap C)\ge r(M_d^{\rm lit}\cap C)\). Quotienting \(M_d\cap C\) by its intersection with \(Q_d\) gives
+\[
+  r(M_d\cap C)\le r(Q_d\cap F)+r(M_d)-r(M_d\cap Q_d).
+\]
+The same strictly separated literal and native tail counts contradict these inequalities. This formulation applies to noncoordinate subspaces **when those contextual ranks and joint readings are actually retained**. It does not assert that every noncommuting filtered comparison has these readings.
