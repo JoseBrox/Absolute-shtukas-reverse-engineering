@@ -129,6 +129,40 @@ function main(files,modified=false){
   const bl=endpoint(b,false),bh=endpoint(b,true),cl=endpoint(c,false),ch=endpoint(c,true);
   ok(1000n*cl[0]*bh[1]>725n*bh[0]*cl[1]&&1000n*ch[0]*bl[1]<726n*bl[0]*ch[1],'balanced witness bracket failed');
   out.modified={trail:R1.trail,changed,checks:R1.checks,live:R1.live,peak:R1.peak,oldWitnessSq:b,newWitnessSq:c,ratioSq:['725/1000','726/1000']};
+  const gramAtOne=(input,groups)=>{
+    const output=Array(input.length).fill(0n);
+    for(const z of groups)for(const [i,t] of z.ix.entries())
+      output[t]=sum(z.ix.map((s,j)=>input[s]*z.H[j][i]));
+    return output;
+  };
+  const seed=gramAtOne(I[127],S), y=I.map(row=>dot(row,seed));
+  const D=T.reduce((p,b)=>p*b.d/gcd(p,b.d),1n), x=Array(456).fill(0n);
+  for(const z of T)for(const [j,t] of z.ix.entries())
+    x[t]=sum(z.ix.map((k,i)=>y[k]*z.adj[i][j]))*(D/z.d);
+  const inverseImage=input=>I[0].map((_,j)=>sum(input.map((v,k)=>v*I[k][j])));
+  const form=(input,groups)=>{
+    const a=poly();
+    for(const z of groups){
+      const q=z.ix.map(i=>input[i]), k=sum(q.map((w,j)=>w*dot(z.H[j],q)));
+      ok(k>=0n,'negative Gram block');
+      a[z.eps+2][0]+=k;
+    }
+    return a;
+  };
+  const [p,q]=endpoint(form(inverseImage(x),S),false);
+  const [r,s]=endpoint(form(x,T),true), [u,v]=endpoint(g1.HS,true);
+  ok(r>0n&&p*s>(740n*10n**20n)**2n*q*r&&u<(668n*10n**20n)**2n*v,'operator separation failed');
+  const sparse=Array(456).fill(0n);
+  for(const [k,n] of [[54,2],[55,2],[90,1],[122,-1],[123,1],[124,-1],[127,2],[156,-1],
+                      [159,1],[160,1],[163,-2],[212,-1],[215,2],[244,1],[246,-1],[247,-2]])
+    sparse[k]=BigInt(n);
+  const [j,k]=endpoint(form(inverseImage(sparse),S),false);
+  const [l,m]=endpoint(form(sparse,T),true);
+  ok(l>0n&&j*m>(688n*10n**20n)**2n*k*l,'sparse witness separation failed');
+  out.modified.operatorSeparation={
+    oldInverseLower:'7.4e22',newInverseUpper:'6.68e22',
+    oldQuotientLower:Q(p*s,q*r),newHSSqUpper:[u,v],sparseQuotientLower:Q(j*m,k*l)
+  };
  }
  return out;
 }

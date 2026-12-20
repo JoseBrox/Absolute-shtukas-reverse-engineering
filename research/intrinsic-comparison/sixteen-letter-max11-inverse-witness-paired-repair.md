@@ -1,6 +1,6 @@
 # A marked paired step reduces the published inverse witness
 
-**Result (F0.7a/F0.7b).** Keep the exact original signed marks, frozen companions and endpoint bases of the [max-11 marked isomorphism](sixteen-letter-eight-donor-complementary-transpose.md). A single additional paired strict correction preserves complementary transpose, both unit fourth-sector determinants, and the bound of 11 on raw entries. In the [root metric used for the published distortion certificate](sixteen-letter-eight-donor-actual-root-conditioning.md), it reduces the squared norm of the **same** inverse witness (target scalar row 127, normalized node 6, raw \(+e_{31}\)) at every positive scale. At the balanced scale the new squared norm is between 0.725 and 0.726 of the old one. This reduces one actual witness, not a certified global inverse operator norm or condition number.
+**Result (F0.7a/F0.7b).** Keep the exact original signed marks, frozen companions and endpoint bases of the [max-11 marked isomorphism](sixteen-letter-eight-donor-complementary-transpose.md). A single additional paired strict correction preserves complementary transpose, both unit fourth-sector determinants, and the bound of 11 on raw entries. In the [root metric used for the published distortion certificate](sixteen-letter-eight-donor-actual-root-conditioning.md), it reduces the squared norm of the **same** inverse witness (target scalar row 127, normalized node 6, raw \(+e_{31}\)) at every positive scale. At the balanced scale the new squared norm is between 0.725 and 0.726 of the old one. The same repair also strictly decreases the inverse operator norm at the balanced scale. We do not compare the forward norm or the condition-number product.
 
 ## Exact paired step
 
@@ -18,3 +18,35 @@ For the squared norm of the original and modified inverse image of row 127, mult
 Eight times each new coefficient is less than seven times the corresponding old coefficient, so the squared ratio is \(<7/8\) for all \(a>0\) in the same reciprocal metric family. At \(a=10^{-1/5}\), the exact rational bracket \(6309/10000<a<6310/10000\) gives the sharper interval \((725/1000,726/1000)\). Equivalently the norm drops by about 15 percent on this scalar.
 
 Run the [same deterministic conditioning replay](sixteen-letter-eight-donor-actual-root-conditioning.js) with `--paired-witness-step` inserted before the five pinned inputs. It checks the original hashes, adds the step in memory, verifies both determinant trails and the unchanged endpoint bases, reconstructs the new inverse with both integer products checked, and certifies the displayed ratio bounds. No new normalization or inverse witness is chosen.
+
+
+## The inverse operator norm decreases
+
+Write \(F\) for the original comparison and \(F_1\) for this same repaired comparison. For the balanced root metric, and throughout the rational bracket \(6309/10000<a<6310/10000\), the exact certificates give
+\[
+ \|F_1^{-1}\|_a < 6.68\cdot10^{22} < 7.4\cdot10^{22} < \|F^{-1}\|_a.
+\]
+Thus the inverse norm decreases by more than nine percent on the actual marked comparison, not just on a single test row. Neither the forward norm nor optimality among marked repairs is asserted.
+
+For the upper bound, reconstruct each inverse in the original endpoint bases and check both integer products. The repaired squared Hilbert–Schmidt norm has coefficients
+\[
+ \left(
+ \frac{127169631132380822559212172062386700784921307}{5},
+ \frac{3004261469733638639625294314015815886095974379}{2},
+ \frac{7929470092755252050058847857272947594134474456}{5},
+ \frac{1359279920868493670625287879269668032296857365}{2},
+ 5628816719
+ \right)
+\]
+in powers \(a^{-2},a^{-1},1,a,a^2\). Evaluate each term at the upper endpoint of its monotonic range. Their sum is bounded by the rational
+\[
+ \frac{177506757995808351423734989272701328270876021682850410892579}
+      {39803481000000} < (6.68\cdot10^{22})^2.
+\]
+The operator norm is at most the Hilbert–Schmidt norm. The full comparison is an orthogonal direct sum of four isometric copies of the displayed quarter, so the operator norm bound does not pick up a factor of two.
+
+For the original lower bound let \(I=F^{-1}\) on one quarter. In the row convention, form the rational test row
+\[
+ x=e_{127} I H_P(1) I^{\mathsf T} H_X(1)^{-1}.
+\]
+Scale away denominators. The metric at \(1\) is used only to *choose* this row; evaluate the quotient \(\|xI\|_{P,a}^2/\|x\|_{X,a}^2\) in the actual metric. Exact block Gram evaluation and the same rational bracket bound the quotient below by \((7.4\cdot10^{22})^2\). As a separate check, a test row on sixteen scalar coordinates, recorded verbatim in the replay, gives an original norm lower bound \(6.88\cdot10^{22}\), also above the repaired upper bound. The replay's marked checks, determinant, and endpoint-basis checks are unchanged.

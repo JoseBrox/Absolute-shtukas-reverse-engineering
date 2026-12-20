@@ -50,4 +50,4 @@ node sixteen-letter-eight-donor-actual-root-conditioning.js \
   sixteen-letter-eight-donor-complementary-transpose.json
 ```
 
-A [paired marked correction](sixteen-letter-max11-inverse-witness-paired-repair.md) improves the same inverse witness while keeping the unit determinants. The bounds above describe the original map; the correction does not certify a better operator norm.
+A [paired marked correction](sixteen-letter-max11-inverse-witness-paired-repair.md) keeps the marks and unit determinants and strictly improves the inverse operator norm at the balanced scale. The displayed bounds above still describe the original map; the forward norm of the repaired map is not compared.
