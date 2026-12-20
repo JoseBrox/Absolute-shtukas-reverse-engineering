@@ -4,6 +4,8 @@ The six second scores on **each** original sign word can have their complete lit
 
 The change at the quarter is substantive: its actual first score is now a private read of its second score, not the old unconditional anti-quantile of the actual literal fine sum. The previous contextual upper inequality survives, but the old literal first-score flag and its exact Fréchet coupling are not retained. The [fine-spectator obstruction](sixteen-letter-quarter-mixed-fine-spectator-obstruction.md) explains why that distinction is necessary. No equality to the full native law in the quarter center, joint adjacent first–second score comparison, or full foundation is asserted.
 
+A [conditional reverse-rank variant](sixteen-letter-half-native-quarter-center.md) retains one-half of the actual native quarter center as well as both exact exteriors, while preserving all one-edge comparisons and complete second-score panels.
+
 ## Quadrant comparison at the native quarter exteriors
 
 Write \(T=1-\Phi\) for the standard normal tail, \(\phi\) for its density, and \(\phi_\tau\) for the centered normal density of standard deviation \(\tau=\sqrt{1-\rho^2}\). On the positive literal second score \(Y=y>0\), the native quarter column weight is \(q_Q(y)=2\int_0^y\phi\). Use the [accepted unchanged exterior allocations](sixteen-letter-four-cell-explicit-tail-seams.md) of the native pair.
