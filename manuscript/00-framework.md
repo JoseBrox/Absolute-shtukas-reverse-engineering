@@ -66,6 +66,8 @@ The [weighted-frame metric calculation](../research/intrinsic-comparison/metric-
 
 The [simultaneous three-evaluation construction](../research/intrinsic-comparison/elliptic-five-triple-pole-graded-evaluator.md) uses one degree-four section space on the same curve. The pairwise cokernel lengths are $8,32,40$, but the simultaneous cokernel has length $80$. The same local data lift through every pair and fail jointly at curve-uniformizer depth six. This is a geometric depth on the explicit localized model, not an arithmetic $5$-power depth or a general localization theorem.
 
+On the same curve, an [explicit integral CM lift at $5$](../research/intrinsic-comparison/elliptic-five-integral-CM-evaluator.md) gives a multiplicative map on the pole-graded coefficient algebra and a finite flat simultaneous cokernel of rank $80$ over $\mathbb Z_5$. The shifted pair is finite flat of rank $40$ but not étale. This uses the elliptic group law and the named CM automorphism at this special prime; no general intrinsic Frobenius or absolute line construction follows.
+
 ## Conventions
 
 For a number field $K$, write $`d=[K:\mathbb Q]`$. At a finite prime $v$, use $`|x|_v=(Nv)^{-\mathop{\mathrm{ord}}_v(x)}`$. At a complex place use the ordinary complex absolute value with weight two, and weight one at real places. Thus the product formula holds. Arithmetic degrees and absolute logarithmic heights divide the sum by $d$.
