@@ -48,6 +48,8 @@ In parallel with the original sixteen-letter comparison, trace the actual arithm
 
 **Ordered columns and internal depthwise products.** The [ordered determinant estimate](research/intrinsic-comparison/ordered-determinant-and-filtered-columns.md) follows the selected released realization and recovers the actual ordered margins, with a filtered-column extension. The [independent-product theorem](research/intrinsic-comparison/independent-integral-products.md) treats one arbitrary generated diagram against disjoint blocks with at most two elementary flags each, including unsaturated images and prime-depth losses. These now form proved interfaces in the measured geometry. The missing source-to-foundation step is an intrinsic realization with these operations and compatible archimedean metrics, not another proof of the binary existence estimate. Keep exact finite approximation, more general overlapping marks, descent and the original sixteen-letter gate separate.
 
+**Integral category from the supplied local systems.** The [arithmetic subquotient construction](research/intrinsic-comparison/adelic-subquotients.md) gives the largest closed integral modification category under its stated generic-quotient conditions, with actual torsion and exact reductions. Keep its generated finite-length domain distinct from completed rank-zero modifications. The next foundational task is to recover the local systems and their comparison maps intrinsically, and to supply a compatible archimedean theory. The original signed and non-bit sixteen-letter requirements remain open. No unrestricted integral tensor or full reconstruction is inferred from this category.
+
 ## Operative programme after CP-121 and CP-122
 
 <a id="operative-programme-after-cp-121"></a>
