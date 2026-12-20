@@ -2,6 +2,8 @@
 
 One further step of the released degree argument transfers on the [common Gaussian partition family](rational-abc-correlated-gaussian-polyhedral-transfer.md). For the actual moving-frame coefficient spaces, the permitted polynomials on each atom are precisely the multiples of a product of linear forms. This gives the source's good-reduction comparison with **zero error** on this family and the same exact regularized output flag at every nonzero direction. It does not show that the moving input flags used in the full rational abc construction admit one common partition.
 
+A [binary-shear example in the actual caller](rational-abc-binary-shear-obstruction-to-a-common-partition.md) shows that separately valid pair partitions can fail to extend to three translated flags, even with the stated label-coupling bound. The common partition is a real additional hypothesis.
+
 ## The actual coefficient space
 
 Use the frame type and coefficient subspace of [M91655](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M91655.lean#L13-L32). The invertible frame matrices have pairwise nonproportional first rows. For frame \(v\), let \(\ell_v,m_v\) be the two row linear forms. In homogeneous degree \(e-1\), the actual basis from [M75980](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M75980.lean#L22-L39) consists of \(\ell_v^j m_v^{e-1-j}\). This is a basis over every field when the frame is invertible.
