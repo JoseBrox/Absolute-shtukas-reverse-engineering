@@ -93,6 +93,8 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 
 ## Concrete acceptance tests for the first-definition rebuild
 
+**ENTRY33: exact limitation of the named linear interface (Outstanding).** [The same-name gauge](../research/foundations-rebuild/a-held-signed-entry-as-a-free-integral-parameter.md) preserves the receiver, source cuts, carried fourth head and the full comparison graph as a relation; the held-out read still ranges over every integer. One oriented source input sees it. An independently observed ambient natural head is outside the obstruction.
+
 **UW32: original 456 named benchmark passes with supplied data (Outstanding).** [The integral synthesis](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) matches all U/W/I rows with determinant +1 on 44 forced group pairs. Two such comparators disagree on an unmarked raw entry. Deriving these inputs from equation-first scores remains open.
 
 **K32: sharp scoped arithmetic (Outstanding).** [The weight lattice](../research/foundations-rebuild/the-weight-lattice-for-one-marked-k-or3-return.md) classifies the exact same receiver repair family at all primes, with literal paired carries and dyadic controls. One receiver needs peak 41,884 there; two receivers keep 590.

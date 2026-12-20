@@ -60,6 +60,8 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 ## Interface with the native theory
 
+[The held-out signed reading](../research/foundations-rebuild/a-held-signed-entry-as-a-free-integral-parameter.md) now has an exact insufficiency result: a receiver-preserving source change identifies every linear witness test on the declared cut-and-receiver interface, even with the whole comparison graph present, while the unanchored reading takes any integer value. Adding one oriented source port detects it. The result does not cover an independently observed ambient natural head or the positive real metrics.
+
 [The determinant-one synthesis](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) now reaches the complete named U/W/I benchmark on the original raw carrier, with prescribed incidence, companion heads and target rows. It produces two different units with the same marked readings, so those readings do not determine the unmarked matrix or derive it from scalar scores.
 
 [The marked repair weight lattice](../research/foundations-rebuild/the-weight-lattice-for-one-marked-k-or3-return.md) now derives the numerical criterion for the prescribed single-A-receiver family. It reproduces both prime checks with a four-block one-receiver repair, at larger peak, or keeps two receivers and the total peak while lowering the B weights. This is not a global optimization across other block shapes.

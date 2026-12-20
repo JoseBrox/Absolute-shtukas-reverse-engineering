@@ -95,6 +95,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 46. **Identify the arithmetic order with or without prescribed blocks.** [The mixed-rate equivalence](one-arithmetic-order-with-or-without-blocks.md) preserves every prescribed seed partition and gives finite tests for the limiting rate. The obstruction allows arbitrarily large moduli; its converse has a fixed exponent bound.
 
+47. **Find a reading the cut-and-receiver interface cannot determine.** [The held-out entry](a-held-signed-entry-as-a-free-integral-parameter.md) varies through every integer in a determinant-one family whose full labelled linear interface is unchanged. An oriented source port detects it; the obstruction excludes stronger ambient observations.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
