@@ -62,3 +62,23 @@ Set \(J=\bigcup J_r\). Any commuting family of sections must fix the literal sha
 A positive control outside this one-parameter family: the two original directions (0,0,2) and (0,1,2) have the same fixed bad submodule \(a_I,A_I,A_2,A_3\), and the same canonical coordinate kernel \(\langle A_4\rangle\). The only change in adjacent raw good corrections is the extra far phase \(\varphi(j)+1\) at negative good \(j\), which is in \(\{0,1,2\}\) and not \(A_4\). Both therefore admit the same exact overlapping rank20 section, with the entire distinct adjacent raw faces retained. The union needs rank29 and the common old face rank11. Again this is an actual original common-label diagram, not identical recognition of distinct extra directions.
 
 This result concerns the shared sums of the displayed actual branch hulls and their two-endpoint fine marks. It does not assert anything about adding every two-near-direction box address or other comparison architectures. Portable exact replay independently constructs all selected full and restricted columns, confirms the bad support/vertical lattices by integral unit elimination, and checks the identical-kernel lifts and whole faces: [the exact arithmetic replay](../../computations/sixteen-letter-branch-section-naturality.js).
+
+## 4. Exact Smith factors of the section discrepancy on the actual shared weighted row
+
+For the specific same-kernel pair of §2, the entire weighted discrepancy has **166 unit factors and 39 factors two**. This measures the difference of the two product sections on the exact shared projected row; it does not identify a real or intrinsic height. Let \(Q_0\) be the ten-dimensional sublattice of \(E/K\) on the six good axes and the bad \(A_0,A_1,A_3,A_5\), and \(w=q(A_2)\). The original common active \(P,C\) are in root \(\otimes Q_0\). Thus the shared projected row \(I=P(1)+C(2)+2P(3)\) splits directly by the subset \(S\) of spectator slots carrying the special \(w\). The first terms cannot be active on positions in \(S\). The difference of sections on that entire summand is tensoring on those positions by
+\[
+\bigotimes_{i\in S}(A_2-k)-\bigotimes_{i\in S}A_2.
+\]
+For \(S\ne\varnothing\) this is a primitive vector: the first designated \(k\)-position with \(A_2\) in the others has coefficient minus one. The target blocks with different \(S\) are disjoint integral coordinate blocks after using the original decomposition \(E=s_2(Q_0)\oplus\mathbb Z A_2\oplus\mathbb Z k\). Thus the discrepancy on each nonempty \(S\) has exactly the Smith factors of the original shared row on the remaining active slots; for \(S\) empty it is zero, and all three special gives no active input.
+
+For each nonempty proper \(S\) write \(U_S\) for the unweighted sum from active legs 1/2 and \(V_S\) for its augmentation by the unweighted active leg 3. The actual row is \(U_S+2V_S\). Direct original signed-column assembly in the ten-coordinate complement gives the following exact unit pivot lattice ranks (both unweighted sums are primitive):
+\[
+\begin{array}{c|rrrrrr}
+S & 1 & 2 & 3 & 12 & 13 & 23\\
+\operatorname{rk}U_S &60&20&78&0&6&2\\
+\operatorname{rk}V_S &78&39&78&2&6&2 .
+\end{array}
+\]
+Therefore the difference has \(\sum\operatorname{rk} U_S=166\) units and \(\sum(\operatorname{rk} V_S-\operatorname{rk} U_S)=39\) twos. At depth \(h\) its image length is \(166h+39(h-v_\pi(2))_+\). At odd residue primes it already has all 205 active factors in the first layer; at a dyadic first layer only the 166 unit factors show. Reproducible unit elimination with no nonzero residual: [exact unit-pivot replay](../../computations/sixteen-letter-branch-weighted-discrepancy.js). This numerical profile is for the specifically exhibited same-kernel section pair, not a sharp universal minimum over all possible incompatible section choices.
+
+The same numerical profile holds for all product section pairs with a common primitive killed line and both local ranks 20. Indeed for any common generator \(k\) the coefficients of \(A_2\) and \(A_4\) have absolute value one, since the two forced primitive bad subspaces are respectively the kernels of the local retractions. The two lifts agree on \(Q_0\) and differ on \(w=q(A_2)\) by a unit multiple of \(k\). Then \(E=s_2(Q_0)\oplus\mathbb ZA_2\oplus\mathbb Z k\) again, and the same exact tensor calculation applies. No minimum for arbitrary nonproduct global sections or distinct raw quotients is asserted.

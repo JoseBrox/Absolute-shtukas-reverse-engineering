@@ -47,3 +47,6 @@ Beyond the 16 forced axes of q40 these require the two independent primitive com
 
 
 [Exact raw generator and unit-minor replay](../../computations/sixteen-letter-three-direction-square.js).
+
+
+The [integral refinement criterion](sixteen-letter-coherent-refinements.md) tests actual relations and saturation within each marked part. On one original hull there need not be a coarsest valid quotient; the common finer quotient and its change under reduction can be computed exactly.
