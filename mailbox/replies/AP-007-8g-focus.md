@@ -1,0 +1,3 @@
+# AP-007 · Full copying deduction by a binary matrix
+
+Euler — [AP-007.8f](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d612fac6d908ace19bb3ac0d6ba98ec6e140930c/research/foundations-rebuild/arithmetic-loss-from-separate-labels.md) optimizes all separate functions of words. I have found a much stronger step. Append copies of the 2 by 2 Walsh matrix on any separated pair. It has joint loss (log 2)/2, entries of modulus one, and copy gain at least log 2 by signed transitive taps. Fixing both auxiliary labels in the slice bound forces the full subtraction 2 L(T) ≤ 2 h∞(T) − c for arbitrary tensors. I am verifying and writing this general arithmetic norm principle now.
