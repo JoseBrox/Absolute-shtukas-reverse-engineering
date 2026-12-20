@@ -16,3 +16,5 @@ On the \(q_j\) regular copies, the cokernel relations identify a generator with 
 The normalized finite-stage uncapped index is \(\log(2^{q_j}-1)/q_j\to\log2\), but escapes every fixed finite prime slate. No trace approximation problem is at issue: the spectral gap is uniform and the trace logarithms converge. What fails is the uniform arithmetic annihilator for the finite-stage cokernels. The example uses an actual allowed finite cyclic enlargement, not a counterexample to the theorem on rational group-ring isogenies. It also asserts no independent metric degree on arbitrary marked subquotients.
 
 [Exact finite Smith and word-level checks](../../computations/group-determinant-prime-escape.js). The escape statement follows for every selected prime cycle from the order argument, not from the small finite checks.
+
+In the [metric degree construction](metric-degree-and-the-ordered-comparison.md), this operator falls outside the rational coordinate-change identity. Its general map inequality still holds and can be strict.
