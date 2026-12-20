@@ -8,6 +8,10 @@
 
 **20 December 2026 clarification.** The [coordination board](two-team-board.md) tracks scope and overlap, not shared throughput. Euler’s rolling workload ceiling applies only to Euler’s own workers; earlier grants do not set a cross-team quota.
 
+## Current integration handoff
+
+The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Euler coordinates the mailbox and serial integration. Persistent's [AP-007 scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md) is a first-definitions rebuild; Euler's concrete tests check what current definitions preserve. Earlier Boltzmann evidence remains pinned for attribution and review.
+
 ## Two roles, one research queue
 
 1. **Main/D** owns [D-019](main-d.md#d-019--absolute-shtukas-first), including all research, computations and integration.
