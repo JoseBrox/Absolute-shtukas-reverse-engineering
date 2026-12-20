@@ -44,6 +44,8 @@ For a common rank-flag system allowing physical recodings and all independent po
 
 A [reconstruction theorem](../research/intrinsic-comparison/geometry-from-prime-power-tests.md) now constructs the generated additive local and rational categories from a consistent table of finite lengths and determinant tests. One finite formula gives a weighted approximation to a primitive lift across all primes. The full original consistency, tensor comparison, and independent real degree are still open.
 
+The [balanced-to-signed construction](../research/intrinsic-comparison/balanced-tests-and-all-physical-flags.md) extends the released, numerically certified input to a single measured system for arbitrary finite alphabets and signed chains. It recovers the original split-bit diagram in the measured limit, and the nonnegative tests determine the signed local weights. It does not construct the specified internal overlap maps or an independent real degree.
+
 ## Calibration from the statement release
 
 The most concrete local fingerprints are in SharpMordellConjecture: a pointed curve is encoded by a subalgebra of a Laurent-series field with prescribed pole orders; local discs have embeddings preserving orders and scaling leading coefficients by powers of a local parameter. Normalized functions at pole orders between $2g$ and $4g$ are required to have bounded coefficients. Marked discs also control evaluation at marked points. Global heights add logarithms of the leading-coefficient scales with local weights. This suggests an intrinsic norm on cotangent data, not merely a free scalar metric.

@@ -10,6 +10,8 @@ The readings are not the same thing as their old numerical table. For a common m
 
 A [reconstruction theorem](research/intrinsic-comparison/geometry-from-prime-power-tests.md) now constructs the generated additive local and rational categories from a consistent table of finite lengths and determinant tests. One finite formula gives a weighted approximation to a primitive lift across all primes. The full original consistency, tensor comparison, and independent real degree are still open.
 
+The [balanced-to-signed construction](research/intrinsic-comparison/balanced-tests-and-all-physical-flags.md) extends the released, numerically certified input to a single measured system for arbitrary finite alphabets and signed chains. It recovers the original split-bit diagram in the measured limit, and the nonnegative tests determine the signed local weights. It does not construct the specified internal overlap maps or an independent real degree.
+
 A cut gives a useful warning. In one [carried product test](research/intrinsic-comparison/carried-product-one-bit-certification.md), a single ordered read is enough to detect a missed compatibility; a [later product layer](research/intrinsic-comparison/carried-product-phase25-interface.md) can require a second one. Requiring the first bit to be 1 and requiring the last bit to be 1 both keep `1001` and both miss `0110`. Agreeing on the visible words does not guarantee that two readings can be extended in the same way. In the [actual bit-cut example](research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md), two locally valid readings force different values for a missing word.
 
 ## What the tests teach us

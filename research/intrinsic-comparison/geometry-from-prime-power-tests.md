@@ -231,3 +231,5 @@ Renaming a family preserving every weight induces an isometry at each level, by 
 ## Checks on the proposed marked comparison
 
 On the actual weighted row, the [rectangle relation](sixteen-letter-rectangle-pp-weight.md) has a nonzero exact weight beyond the triple tests. For two copies, the [scalar graph formulas](scalar-graph-denominator-precision.md) make clear why a perfect bounded-depth approximation need not control a prime tail. The [signed cell example](signed-cell-graph-predicate.md) exhibits the physical orientation data that the numerical table alone cannot supply.
+
+The [balanced-to-signed extension](balanced-tests-and-all-physical-flags.md) constructs the specified measured tables for mixed signed chains from the externally certified balanced input, without claiming physical overlap arrows.

@@ -30,3 +30,5 @@ Faithful finite weights and relation stabilization then preserve these equalitie
 Even the complete numerical table with one extra **abstract** name cannot orient it relative to the physically prescribed transport $\tau$. The same reversal sends $M_+=\{x+\tau x\}$ to $M_-=\{x-\tau x\}$ and preserves all old predicates and scalar wires. Hence every formula in the expanded language has identical weight in these two realizations. It is the identification of the added name with the actual physical cut $M_+$ that determines the orientation. More quantitatively, every invariant subobject has distance at least $r[h-\min(h,v_p(2))]$ from $G_+$, by the triangle inequality and invariance.
 
 [Exact replay of the original cell transport and raw intersections](../../computations/signed-cell-graph-predicate.js).
+
+Determination of signed numerical lengths in the [balanced extension](balanced-tests-and-all-physical-flags.md) does not orient the named physical transport in this example.

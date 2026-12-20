@@ -80,3 +80,5 @@ On four physical cells (++,+−,−+,−−) use A,B scores ±1 and D=A+B. Give 
 \]
 Thus both weighted signed defects equal \(1-\eta=\Delta\); (B) is sharp as a finite module inequality. At k=0 the tested pair meets are primitive at every depth. At e≤k the gaps vanish despite the same rational diagram and unchanged D. This is a small signed rank control, with neither the target quarter entropy nor a native comparison of the sixteen-letter marks asserted. The [standalone exact replay](../../computations/quarter-signed-depth-comparison.js) enumerates the actual cut intersections directly in 36 cases (p=2,3,5, k=0,…,3, e=1,…,3), and checks both sharp equalities and signed inequalities without floating point.
 For the related positive convolution defect at an actual fixed cut, see the [quarter and third-direction restriction test](quarter-third-direction-restriction.md).
+
+In the [balanced-to-signed realization](balanced-tests-and-all-physical-flags.md), the common reversible discrete direction gives equality in the opposite covariance bound and a pointwise positive defect. The inequalities here still apply without that additional direction.
