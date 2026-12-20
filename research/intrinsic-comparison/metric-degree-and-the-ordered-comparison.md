@@ -296,3 +296,7 @@ The argument proves an equivalence on the given arithmetic data, including the f
 [Finite checks](../../computations/check_metric_degree.py) use exact rational arithmetic and SymPy on 72 lattices with varying metrics, a noncommuting regular representation of $S_3$ and the scalar price change including its endpoint cases. They test the finite formulas. The construction of the simultaneous degree is a paper proof.
 
 For arithmetic quotients, the [Euler correction](invariant-scalar-quotient-index.md) is necessary when an invariant denominator is not pure. The [carried-family example](finite-orbit-family-index.md) separately distinguishes the index on an external sum from its index on the actual join. Neither formula selects a metric on that quotient.
+
+## Consequences on the generated system
+
+An [exact covariance criterion](metric-covariance-index-defect.md) bounds the transport defect by the difference between the full trace log and arithmetic index. The [quarter relation](quarter-projected-degree-slopes.md) turns a literal signed split defect into a width between coordinate rank slopes. The [copy-size comparison](metric-height-copy-growth.md) explains why matching a zero-height convention requires checking the allowed size of the actual graph presentation.

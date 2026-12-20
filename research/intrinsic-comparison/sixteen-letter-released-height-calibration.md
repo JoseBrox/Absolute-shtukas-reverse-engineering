@@ -62,3 +62,5 @@ The raw dyadic obstruction uses Def. 2.8(4) and Thm. 2.11 on the exact generic d
 For a positive calculation in the released system itself, see [exact scalar graph heights and labelled windows](released-scalar-graph-windows.md). Those formulas hold on the bare unit, not yet on the original mixed marks.
 
 With a fixed raw window, the [dyadic kernel test](finite-realization-and-dyadic-quarter-kernels.md) checks the corresponding rank-nullity assumption in the BSD realization theorem. It does not forbid a normalized or pro-compatible comparison.
+
+The [copied Hadamard graphs](metric-height-copy-growth.md) quantify the scope of a further zero-height comparison. The released construction suppresses the relevant dimension factor by its row-size hypothesis; the conditional obstruction is to extending the comparison beyond that range.
