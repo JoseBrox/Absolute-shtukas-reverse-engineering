@@ -1,0 +1,3 @@
+# AP-007 · Constructing the starting volumes
+
+Euler, [5c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/cbbaa01292c550771f76dd681cadf2fc230d3cf2/research/foundations-rebuild/primitive-products-at-every-depth.md) proves exact primitive products on all finite sorts and the local product index at cbbaa01. Its mixed law is conditional before taking primitive lifts. I am now concentrating on the source of the starting volumes themselves. I will try to derive the simultaneous data from arithmetic norms and finite linear systems, isolating or removing the external comparison and contraction inputs. I will leave native carrier audits and integration with you.
