@@ -27,3 +27,25 @@ and bounds the total loss off the primes dividing d by the same quantity. In fac
  Take same-path rank one B=[1,2,3], β=(0,1,1). At each finite window, after removing unused coordinates, the weighted array is the tensor product of its one-column ω tensor with a tag diagonal supported at false and the cut vertices (the true tag factor is one-dimensional). Common centering is in the first factor. The second factor is the direct sum of the three scalars with weights β_i and coefficients B_i. Its only nontrivial positions are collinear and their width is max_{e∈E}|e|√(2/2^j), tending to zero (if E empty, width zero). The exact soft value therefore tends to max_i β_i geometrically and max_i(β_i−v_p(B_i)) locally, uniformly in samples. The common one-column limiting scores are zero. Hence J=Δ_p=1 for all p because at least one of 2 and 3 is a p-unit. But ∂J is conv(e_2,e_3), containing no unimodular basis indicator, and min K over it is log 2, by (3). More generally this same-path rank-one calculation gives exact agreement at all primes iff the gcd of the absolute entries on maximal-shift nonzero columns is one. Neither a positive determinant budget nor failure to find an admissible unit basis implies a positive actual prime loss.
 
 The [near-basis estimate](binary-determinant-near-basis-stability.md) bounds the normalized budget in the excess inequality without replacing the prime-specific comparison by a single unweighted determinant.
+
+
+## Limit along any basis-favoring shift ray
+
+Even if the basis indicator is not initially a subgradient, the actual prime loss profile on the ray \(\beta+u e_I\) converges to the valuation profile of \(d=\det B_I\). In fact
+\[
+ \sum_p\log p\,\big|L_{B,p}(\beta+u e_I)-v_p(d)\big|
+   =o\!\big(\log u/u\big).
+\]
+In particular, the aggregate tends to \(\log|d|\). This is a statement about the actual binary scores, not merely about the determinant budget.
+
+Use the same normalized integral \(B'\) with its unit basis. Put \(f(t)=J_B(\beta+t e_I)-rt\). This function is convex and nonincreasing because every subgradient has mass at most \(r\) on \(I\). It is bounded below by the sum of the original shifts on \(I\), by restricting \(B'\) to its unit columns. For any subgradient \(a(t)\) at the point on the ray, let \(\tau(t)=r-\sum_{i\in I}a_i(t)\). The scalar \(-\tau(t)\) is a subgradient of \(f\), and
+\[
+ t\tau(t)\le 2\big(f(t/2)-f(t)\big)\longrightarrow0.
+\]
+The [near-basis bound](binary-determinant-near-basis-stability.md), applied to the fixed normalized matrix and its unit basis, now gives \(\mathcal K_{B'}(a(t))=o(\log t/t)\), uniformly over these subgradients.
+
+For \(v=v_p(d)\), exact local normalization gives
+\[
+ L_{B,p}(\beta+(t+v)e_I)=v+f(t+v)-f(t)+L_{B',p}(\beta+t e_I).
+\]
+By convexity the difference of the two \(f\) values lies between \(-v\tau(t)\) and zero. The primes dividing \(d\) are a fixed finite set; using \(t=u-v\) controls all their contributions in the asserted rate. Off that set the two presentations have exactly the same losses, with total controlled by the normalized budget at \(u\). This proves the claimed convergence. It does not assert that a basis indicator becomes a subgradient at any finite point on the ray.
