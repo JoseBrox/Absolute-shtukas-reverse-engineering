@@ -36,6 +36,8 @@ The [two-cut crossing benchmark](../research/foundations-rebuild/the-exact-two-c
 
 Under the hypothesis that the spectral metrics are trees, [two local substitutions](../research/foundations-rebuild/two-tree-substitutions-for-wires.md) compress a path with one sign and a same-sign chain with one endpoint transfer. The fixed-width endpoint count and two-error templates are separate from implementing a variable-address controller; these substitutions do not prove the starting plane.
 
+[One-layer tagged shortening](../research/foundations-rebuild/routing-tagged-words-with-two-tree-rules.md) assembles the two tree rules with unequal widths and checks actual addresses and both arithmetic errors. It uses the released combinatorial subdivision and sorting ingredients. The complete accelerator and final identity contradiction remain unproved by this result.
+
 ## Interface with the native theory
 
 [The labelled OR3 bridge](../research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md) reproduces both marked defects on the same entry-11 extension: two hidden probe digits at 2 and the old/repaired return at 7. It constructs the OR3 side by signed graph equations with the K/core boundary supplied; it does not identify that core with the separate 456 comparison used below.

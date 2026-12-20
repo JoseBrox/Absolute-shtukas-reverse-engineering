@@ -63,6 +63,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 30. **Find where the all-distinct trace test can hide its carries.** [The fixed-table calculation](carries-and-two-probes-for-the-all-distinct-tensor.md) forces many large carries or cancellations below a stated dimension, but two exact slice probes alone already succeed one unit above square dimension.
 
+31. **Route tagged words through one layer.** [The unequal-width shortening step](routing-tagged-words-with-two-tree-rules.md) uses the tree substitutions with variable addresses, checked tags, and both arithmetic errors. It keeps the released subdivision and sort lifting; it is not the final plane proof.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
