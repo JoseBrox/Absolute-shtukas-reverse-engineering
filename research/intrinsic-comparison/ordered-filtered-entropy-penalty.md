@@ -60,3 +60,14 @@ At fixed \(u_i,d_i\), the graph basis status in each pair has probabilities \(d_
    + \bigl(\sum_i f(\epsilon_i,r_i)-H(\text{singleton choices}\mid I)\bigr).
 \]
 The second term is zero for the AP conditional optimum (independent singleton choices given I with the fixed allowed probabilities). The first term is \(D_{\rm KL}(\pi\Vert\mu_d)\) and obeys \(D_{\rm KL}(\pi\Vert\mu_d)\ge-\log\mu_d(\mathcal B)\), where \(\mathcal B\) is the nonsingular basis family, by conditioning the product law on its support. Equality is possible if that conditioned law has the required marginals. Independent outcomes across all pairs are impossible if some \(d_i\notin\{0,1\}\): then the independent double count has positive variance, while the actual double set has constant cardinality m. As an actual rank-one sharp check take \(n\) repeated unit columns with increasing Gaussian-axis step ranks \(i/n\), so \(d_i=1/n\) and every singleton is a basis. The conditioned product law is uniform on the n bases and has the correct marginals; the exact residual deficit is \(nH_2(1/n)-\log n=-(n-1)\log(1-1/n)\to1\). This distinguishes conditional independence that attains the true surcharge from an invalid globally independent replacement with the same marginal data.
+
+
+### The exact cost of two scalar filtered additions
+
+For two elementary one-row steps of ranks \(a,b\) and overlap rank \(w\), use arbitrary nonzero integer coefficients \(\alpha,\beta\). Appending a full unit column, if needed, has zero cost. The exact all-prime cost in the order \(A,B\) is
+\[
+ a\log|\alpha|+(b-w)\log|\beta|,
+\]
+and in the reverse order it is \(b\log|\beta|+(a-w)\log|\alpha|\). Thus the order difference is \(w(\log|\alpha|-\log|\beta|)\).
+
+At \(p\), write \(P,Q\) for the primitive lifts. The first loss is \(v_p(\alpha)a\). The actual pair exactness identifies the next target with \(P+Q\); its denominator is \(P+p^j Q\), \(j=v_p(\beta)\), since unit factors do not change the local image. Relative additivity and the modular image rule give the next loss as the length of \(Q\) over \(P\cap Q+p^jQ\). Purity gives \(P\cap p^j Q=p^j(P\cap Q)\), so this length is \(j(b-w)\). Summing at the finitely many relevant primes proves the formula. Neither a simultaneous local splitting nor a rule for arbitrary earlier prefixes is needed.
