@@ -118,3 +118,5 @@ $$
                      \ell(y)\in N\mathbb Z .
 $$
 This strengthens the $N/\operatorname{rad}(N)$ divisibility for the larger motion lattice in Chapter 55. For any fixed $\epsilon<1$ and all large $N$, (5) on the unit edges forces $\ell(y)=0$, even for squarefree $N$. After normalizing the first two marks, this is precisely the tangent line to the parallel family. In particular the smaller lattice still need not have an almost nonnegative minimum slope. The finite partition gives directions along which the small basis survives.
+
+The [local tests for one shared multiplier](common-multiplier-local-tests.md) show that the stronger motion lattice has exact transverse image $N\mathbb Z$, including for odd and squarefree $N$, and compute its exact quotient norm in the displayed edge metric. These are independently proved follow-up examples, not an unrestricted short-motion theorem.

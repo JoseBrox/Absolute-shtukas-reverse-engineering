@@ -1,0 +1,31 @@
+# Exact local tests for a shared prime multiplier
+
+Exact AP source d94ed195bcb75632618a109bb6c47c1853554536, research/intrinsic-comparison/stratified-tangent-tensors.md, blob 179cbfbbfbdc236518cd8e05abb51a9940c05b97, lines 82, 95–118. These are local/lattice consequences only, not a new tangent existence, Vojta or global positivity theorem.
+
+## Product correction is not the independent product correction
+Over R=Z_p use two actual integral points x=p on log affine lines with boundary coordinate x. In both factors B_i^0=R dlog x and the absolute evaluation ψ_i sends dlog x to [p], generating C_Qp=R/p. Thus each independent tangent lattice is p⁻¹R; their direct sum is p⁻¹R². On the genuine product point (p,p) the one absolute log map is the **sum** ψ(a,b)=(a+b)[p], whose kernel is {(a,b):a+b≡0 mod p}. Its dual tangent is R²+R p⁻¹(1,1), length one over R² rather than two. The independent tangent (p⁻¹,0) fails in this smaller lattice as seen by pairing with (1,−1). This is the same two marked log forms on one actual product. It exhibits the common scalar constraint explicitly and confirms why the product correction cannot coexist with arbitrary independent bases. Over any point-field extension the modified lattices base-change as in AP‑005.3a, keeping this distinction.
+
+## Exact strict-motion image on all parallel configurations
+Let a=(0,1,N,N+1), N≥2, and let L_strict⊂Z⁴ consist of the integer motions satisfying the literal common-multiplier congruences (5), without any real bound. Mod translations and Euler define T_strict=L_strict/(Z 1+Z a), with the quotient of the sum-of-squares logarithmic edge norm (the same geometric norm as Chapter 55). Put ℓ(y)=(y₄−y₃)−(y₂−y₁), which annihilates both removed directions. Then
+ℓ(T_strict)=N Z,
+and its actual rank-one quotient has normalized degree −log N+log||ℓ||_∞ = −log N+O(1). This strengthens the source’s containment to equality; it is not an assertion that the whole lattice has a small basis.
+
+For an oriented edge d=a_i−a_j of positive p-order e, its congruence is
+y_i−y_j ≡ λ_p (d/p)e  (mod p^e).
+Edges of order zero impose none on integer motions. The two length-N edges can be oriented with identical d=N, so subtracting their congruences forces ℓ(y) divisible by p^{v_p(N)}. For each p this is attained as a valuation, as follows.
+- If p|N, use λ_p=0 and y₃=p^{v_p(N)}, all other velocities zero. At that p only the two length-N edges are nonunits, so this is valid and gives exact ℓ-order v_p(N).
+- If p∤N and p is odd, at most one edge of length N−1 or N+1 is nonunit, since gcd(N−1,N+1)|2. Give velocity 1 to any vertex outside that edge and zero to the others; λ_p=0 and ℓ=±1. If all edges are units any vertex suffices.
+- If p=2 and N is odd, the two even edges N−1 and N+1 are disjoint, and exactly one has order 1, the other at least 2. Choose λ₂=1 and set the integer oriented differences on those two disjoint edges to (d/2)v₂(d) exactly, with arbitrary zero at one endpoint of each edge. All other edges odd, hence impose no congruences. Exactly one of the chosen differences is odd, so ℓ is odd (mod 2 it is the sum of those two disjoint edge differences). This also works when the deeper order is odd: one genuinely sets its required even value and does not assume its congruence RHS vanishes.
+
+Only finitely many primes enter the displayed congruences. At each p they define a linear subgroup using the auxiliary λ mod p; the global lattice is their CRT intersection, and its localization has exactly the described conditions. Equivalently a local valuation witness can be made global by imposing that witness modulo a sufficiently large p-power and zero modulo all other relevant prime powers. Hence the local minima give the exact global principal ideal NZ. Using a real representative centered modulo Euler, ℓ is unaffected and it is the difference of the two unit-edge logarithmic velocity components. Cauchy–Schwarz gives ||ℓ||≤√2. The representative y=(0,−1/2,0,1/2) has ℓ=1 and full edge norm squared
+1/2+1/(4(N+1)²)+1/(4(N−1)²)+1/N²≤3/2;
+its quotient norm is no larger, proving 1/√(3/2)≤||ℓ||. The finite primitive generator of the image rank-one lattice is N, its quotient real norm is N/||ℓ||, and the degree formula follows. In particular at large N the contained small motions of (5) with fixed ε<1 have ℓ=0 because the two unit edge values each have size O(N^ε), compatible with the computed negative transverse quotient. This stays true for squarefree N.
+
+The independent standard-Node control [exact arithmetic replay](../../computations/common-multiplier-local-tests.js) replayed 1,125 local parallel witnesses for N=2,…,220, including the p=2 odd-N condition and its specified deeper edge. The finite computations corroborate the exact proof and are not an asymptotic verification.
+
+### Exact archimedean constant in the stated Chapter 53 metric
+Chapter 51 GM1 literally defines the six-edge Euclidean norm, and Chapter 53 LT3 computes its quotient by subtracting the mean of the six velocities. Thus the exact, stronger degree is −½log((N²+1)/2). In the representative y=(0,0,(N−1)/2,(N+1)/2), ℓ=1 and the mean of the ordered velocities (12,13,14,23,24,34) is 1/2. Centering gives (−1/2,−1/(2N),0,0,1/(2N),1/2). Every ℓ=0 motion has centered velocities b₁₂=b₃₄ and b₁₃=b₂₄, since b₃₄−b₁₂=ℓ and b₂₄−b₁₃=ℓ/N. This representative is therefore orthogonal to the entire quotient kernel, and the quotient squared norm at ℓ=1 is (1+N⁻²)/2. Combining with the exact generator N proves the degree formula. A different uniformly comparable archimedean metric only implies the bounded-error version above.
+
+## A short class need not be primitive in the ambient quotient
+
+Normalize $y_1=y_2=0$. For fixed $\epsilon<1$ and sufficiently large $N$, a motion with unit-edge bound $O(N^\epsilon)$ must have $\ell=0$, so $y_3=y_4=C$. If $N\equiv-1\pmod9$ then the edge $N+1$ has valuation at least two at $3$. Its common-multiplier condition forces $3\mid C$. Hence no nonzero short class is a primitive vector of the ambient quotient $\mathbb Z^2$ along that line. Dividing by the largest divisor **in the actual motion lattice** is different. Primitivity of the original marks by itself does not make the short output class primitive in the ambient lattice.
