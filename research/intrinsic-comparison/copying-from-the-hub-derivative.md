@@ -47,7 +47,7 @@ By convexity, the maximum at zero is at least the displayed value minus $C\log L
 
 ## 3. Two extremes suffice
 
-For now assume a common symmetry group as in `2 acts transitively on the active symbols at the origin and separately on those at the hub. Write $a_0,a_H$ for their counts. Take $\lambda\ge0$ satisfying
+For now assume a common symmetry group as in §2 acts transitively on the active symbols at the origin and separately on those at the hub. Write $a_0,a_H$ for their counts. Take $\lambda\ge0$ satisfying
 $$
                  f(h+s)\ge f(h)+\lambda s\qquad(s\ge0).
 $$
@@ -97,7 +97,7 @@ Fix $0<h_0<h$. In $T^{\otimes p}$ project to prescribed counts of every symbol a
 $$
                 \Pi(T_p;h)\ge p f(h)-O_T(\log(p+1)).
 $$
-At $h_0$ it has value at most $p f(h_0)$. Its origin and hub alphabets are separately transitive under the same simultaneous permutations of the $p$ slots, since each has fixed symbol counts and the support is invariant. The chain condition persists. Moreover $C_KT_p$ is a restriction of $(C_KT)^{\otimes p}$ by checking the counts on one translate. Apply `3 to $T_p$ using the secant between $h_0$ and $h$. Divide by $p$ and pass to infinity. Sending $h_0\uparrow h$ proves (1).
+At $h_0$ it has value at most $p f(h_0)$. Its origin and hub alphabets are separately transitive under the same simultaneous permutations of the $p$ slots, since each has fixed symbol counts and the support is invariant. The chain condition persists. Moreover $C_KT_p$ is a restriction of $(C_KT)^{\otimes p}$ by checking the counts on one translate. Apply §3 to $T_p$ using the secant between $h_0$ and $h$. Divide by $p$ and pass to infinity. Sending $h_0\uparrow h$ proves (1).
 
 In particular, for a sequence of tests with $Y=O(n^{-1/2})$, hub dimension at most $e^{pL_n}$ with $L_n=O(n)$, and
 $$

@@ -11,7 +11,7 @@ $$
            F_{X\oplus Y}=F_X\star F_Y,\qquad
                   \operatorname{Cov}(X,Y)=0.                        \tag{1}
 $$
-The covariance uses their two-flag rank law. Both statements follow, for instance, from the Euclidean metric on the quadrant $sX\oplus tY$ in [AP-007.1a `5](differentiating-homogeneous-volumes.md#5-families-of-labels), with the axes orthogonal. This test uses only two-column volumes.
+The covariance uses their two-flag rank law. Both statements follow, for instance, from the Euclidean metric on the quadrant $sX\oplus tY$ in [AP-007.1a §5](differentiating-homogeneous-volumes.md#5-families-of-labels), with the axes orthogonal. This test uses only two-column volumes.
 
 Write $B$ also for the data of its input labels and shifts. On the disjoint Kronecker product $B\otimes C$ the labels are $X_i\oplus Y_j$, the shifts $\beta_i+\gamma_j$. Write $[B\ I_s]$ for adjoining the identity with zero labels and constant shift $s$. For any full row rank $B$ with $m>0$ rows assume positive numbers $Z_\theta(B)$ for sufficiently small $\theta>0$ such that
 $$
@@ -108,7 +108,7 @@ $$
 $$
 To see this, parametrize $\ker B$ by $C^t$ and take the annihilator of $(C^t)^{-1}D$. Integrate the identity with the ambient ranks subtracted on the negative half-line. The last term uses the reflected variable $-z$ with shifts $-\beta_i$ up to the null set of atoms, and the integral for $D$ gives $\sum_i\beta_i$. This proves (3).
 
-Apply ``2–3 to the second orientation. If $K=D\cap\ker g$, then $K^\perp=D^\perp+\operatorname{im}g^t$ is an image of a direct sum of dual cuts and full factors, or a limit of such images in case of atoms. For $K,L$ of this kind the dual image assertion implies $\delta(K,L)=0$. Indeed
+Apply §§2–3 to the second orientation. If $K=D\cap\ker g$, then $K^\perp=D^\perp+\operatorname{im}g^t$ is an image of a direct sum of dual cuts and full factors, or a limit of such images in case of atoms. For $K,L$ of this kind the dual image assertion implies $\delta(K,L)=0$. Indeed
 $$
  r^-(K^\perp\boxtimes L^\perp)
               =ab-b\,r(K)-a\,r(L)+r(K\boxtimes L),
@@ -117,7 +117,7 @@ by reversing the sum of the two cylinders in the array. This proves the missing 
 
 ## 5. Systems with witnesses
 
-Here we use the elementary projection argument of Alpöge, Anonymous and Claude, [M14778, `w692983`](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M14778.lean) and [M51586, `w081954`](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M51586.lean). Fix $T$ for which (4) holds against all the images and kernels of `3. Every finite system on the other side has the form
+Here we use the elementary projection argument of Alpöge, Anonymous and Claude, [M14778, `w692983`](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M14778.lean) and [M51586, `w081954`](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M51586.lean). Fix $T$ for which (4) holds against all the images and kernels of §3. Every finite system on the other side has the form
 $$
                   P=g(D\cap\ker f).
 $$

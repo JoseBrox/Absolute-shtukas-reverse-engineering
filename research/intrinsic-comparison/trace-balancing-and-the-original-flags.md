@@ -1,6 +1,6 @@
 # Trace balancing and the four-letter obstruction in finite von Neumann algebras
 
-**AP-006.12a.** No projection lattice of a finite von Neumann algebra with a faithful normal tracial state realizes the required four-letter comparison, even in a limit of such lattices. The obstruction holds for arbitrary finite factors, including type $\mathrm{II}_1$, without a matrix approximation hypothesis. It includes the explicit finite test on pairs of signed cuts in [AP-006.11b `4](four-letter-characteristic-zero-obstruction.md#4-a-finite-rank-test-with-an-error-margin).
+**AP-006.12a.** No projection lattice of a finite von Neumann algebra with a faithful normal tracial state realizes the required four-letter comparison, even in a limit of such lattices. The obstruction holds for arbitrary finite factors, including type $\mathrm{II}_1$, without a matrix approximation hypothesis. It includes the explicit finite test on pairs of signed cuts in [AP-006.11b §4](four-letter-characteristic-zero-obstruction.md#4-a-finite-rank-test-with-an-error-margin).
 
 We prove a variational theorem for a finite list of arbitrary real-weight projection flags. The issue is that bounded directions in the metric of positive operators need not be compact. The proof constructs a single descending direction from a normalized gradient flow. A perturbation by the test flags then recovers the required exact inner products with the common slope direction.
 
@@ -36,7 +36,7 @@ In particular this recovers the simultaneous trace bound of [AP-006.11b](four-le
 
 **Flag calculus.** Dimension is modular by polar decomposition of $(1-p)q$, whose initial and final projections have traces $\tau(q)-\tau(q\wedge p)$ and $\tau(p\vee q)-\tau(p)$. The modular identity for the lattice follows by inclusion and faithfulness. For two flags with increasing lists of projections $p_i,q_j$, split each rectangle $p_i\wedge q_j$ by taking the complement in it of the join of the two preceding strips. The new projections have traces the mixed differences of the rectangle traces. They span by joins and their traces sum to one. Hence all subset joins have the sums of their traces, and by modularity intersections give the common subsets. No orthogonality of this two-flag splitting is needed.
 
-This proves the usual sum operation $F*H$ and its norm identity. Restricting to a projection shows $c(Y,F*H)\ge c(Y,F)+c(Y,H)$, by the cut formula. Thus the metric, midpoint, contraction and pairing inequalities of [AP-006.11b `2](four-letter-characteristic-zero-obstruction.md#2-a-simultaneous-trace-bound) hold here, including on completion. In particular
+This proves the usual sum operation $F*H$ and its norm identity. Restricting to a projection shows $c(Y,F*H)\ge c(Y,F)+c(Y,H)$, by the cut formula. Thus the metric, midpoint, contraction and pairing inequalities of [AP-006.11b §2](four-letter-characteristic-zero-obstruction.md#2-a-simultaneous-trace-bound) hold here, including on completion. In particular
 $$
                   |c(Y,F)-c(Y,H)|\le \|Y\|d(F,H).
 $$
@@ -138,7 +138,7 @@ $\|S(G_t)-h A_{Y_t}(G_t)\|_2\to0$, and each liminf of $\tau(S(G_t)A_F(G_t))$ is 
 
 ## 5. Application and boundary
 
-Equations (2)–(3) here are precisely the two comparison steps used in [AP-006.11b ``3–4](four-letter-characteristic-zero-obstruction.md#3-a-four-sign-inequality-and-the-limit). Thus the same four-sign estimate forces $s\le4/5$ for the positive distances there and gives the same signed finite-grid contradiction. This includes limits with changing algebras and traces. Flags defined by metric limits of finite flags are covered by finite approximation of the individual scores. A finite projection corner in a semifinite algebra is covered upon normalizing its trace.
+Equations (2)–(3) here are precisely the two comparison steps used in [AP-006.11b §§3–4](four-letter-characteristic-zero-obstruction.md#3-a-four-sign-inequality-and-the-limit). Thus the same four-sign estimate forces $s\le4/5$ for the positive distances there and gives the same signed finite-grid contradiction. This includes limits with changing algebras and traces. Flags defined by metric limits of finite flags are covered by finite approximation of the individual scores. A finite projection corner in a semifinite algebra is covered upon normalizing its trace.
 
 The conclusion also excludes an additive rank realization by closed submodules of a common finite free tracial Hilbert module with intersections and closed sums. Those projections lie in a matrix amplification with its normalized trace. The argument does not exclude using a trace on an auxiliary algebra of symmetries or on scalar matrices to measure their singular values. It requires the **named flag intersections** to have the given projection ranks. It says nothing directly about vector spaces over a positive-characteristic field.
 

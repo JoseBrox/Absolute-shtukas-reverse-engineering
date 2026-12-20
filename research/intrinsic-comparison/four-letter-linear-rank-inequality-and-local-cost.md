@@ -22,7 +22,7 @@ In particular there are no assumptions about opposite pairs, Gaussian laws, acti
 $$
   \beta_i=d(T_i,X_i),\qquad \alpha_{ij}=\|X_i*X_j\|.
 $$
-Take the simultaneous Hilbert vectors from [AP-006.11b `2](four-letter-characteristic-zero-obstruction.md#2-a-simultaneous-trace-bound) or [AP-006.12a](trace-balancing-and-the-original-flags.md) for the list of six $Y$ flags. The additional tests include the four $U$ flags. The sum vector of the list has norm $h$ equal to the supremum of $\sum c(Z,Y_{i,\sigma})$ for $\|Z\|\le1$. By superadditivity and the pairing bound there,
+Take the simultaneous Hilbert vectors from [AP-006.11b §2](four-letter-characteristic-zero-obstruction.md#2-a-simultaneous-trace-bound) or [AP-006.12a](trace-balancing-and-the-original-flags.md) for the list of six $Y$ flags. The additional tests include the four $U$ flags. The sum vector of the list has norm $h$ equal to the supremum of $\sum c(Z,Y_{i,\sigma})$ for $\|Z\|\le1$. By superadditivity and the pairing bound there,
 $$
  h\le\sum_i\beta_i+\tfrac12\sum_{i<j}\alpha_{ij},\qquad
                   h^2\le4\sum_i\beta_i^2+3\sum_{i<j}\alpha_{ij}^2 .
@@ -83,7 +83,7 @@ using $r>0.47695$ and $1/\sqrt3>0.57735$. These are evaluations of a linear form
 
 ## 3. Linear loss on every lift
 
-Let $R$ be a discrete valuation ring of mixed characteristic with uniformizer $\pi$. Take thirteen chains of primitive submodules of $R^D$. At level $n$ use the actual reductions in $(R/\pi^n)^D$ and normalize length by $nD$. Suppose the single and pair ranks of `2 at this level have error at most $10^{-6}$. The chains can also be given first as direct summands at that finite depth. Each chain separately lifts to primitive submodules by choosing an adapted basis and lifting its invertible matrix.
+Let $R$ be a discrete valuation ring of mixed characteristic with uniformizer $\pi$. Take thirteen chains of primitive submodules of $R^D$. At level $n$ use the actual reductions in $(R/\pi^n)^D$ and normalize length by $nD$. Suppose the single and pair ranks of §2 at this level have error at most $10^{-6}$. The chains can also be given first as direct summands at that finite depth. Each chain separately lifts to primitive submodules by choosing an adapted basis and lifting its invertible matrix.
 
 For cuts $A,B$ in two chains let $J_n(A,B)$ be the sum of $\min(n,\nu)$ over the valuations $\nu$ of the **nonzero** Smith entries of the map $A\oplus B\to R^D$ by addition. Then
 $$
@@ -92,7 +92,7 @@ $$
 $$
 This is rank-nullity using the actual image of the sum in the depth ambient. In particular every discrepancy has the same sign. The single ranks are unchanged.
 
-Apply (1) on the fraction field, and (3) at both levels. Write $\Delta(F,G)$ for the sum of $a_i a'_j J_n(P_i,Q_j)$ on that pair of flags, with the assigned jumps of `2. By (4) the positive cross terms of (1) can only increase at depth $n$. Thus the negative cross terms alone must pay at least
+Apply (1) on the fraction field, and (3) at both levels. Write $\Delta(F,G)$ for the sum of $a_i a'_j J_n(P_i,Q_j)$ on that pair of flags, with the assigned jumps of §2. By (4) the positive cross terms of (1) can only increase at depth $n$. Thus the negative cross terms alone must pay at least
 $$
        8\sum_{i,\sigma}\Delta(X_i,Y_{i,\sigma})+
        2\sum_{t,i}\Delta(U_t,Y_{i,t_i})\ >\ 0.025\, nD.                 \tag{5}
@@ -114,7 +114,7 @@ The full saturation index dominates this truncated price. In particular no bound
 
 ## 4. A dimension bound using two depths
 
-Suppose now that the direct summand chains over $R/\pi^n$ pass the ranks of `2 with errors at most $10^{-8}$ both at $n$ and after reduction to level one. Let $p$ be the residue characteristic and $e=v_\pi(p)$. Then with an absolute constant,
+Suppose now that the direct summand chains over $R/\pi^n$ pass the ranks of §2 with errors at most $10^{-8}$ both at $n$ and after reduction to level one. Let $p$ be the residue characteristic and $e=v_\pi(p)$. Then with an absolute constant,
 $$
                      \log(2+(n/e)\log p)\ \ll\ D^2 .                 \tag{7}
 $$
@@ -130,7 +130,7 @@ Use a separate $D$-square invertible matrix for each flag, with initial segments
 $$
                       LBH=I_{r_0},\qquad B=VW
 $$
-with new rectangular variables, the second factorization through $r_1$ columns. These are polynomial equations of degree at most three and coefficient sizes bounded independently of $D$. The numbers of variables and equations are both $O(D^2)$ since the list is fixed. They are solvable over the depth-$m$ ring by Smith form and reduction. They have no complex solution. Indeed over $\mathbf C$ all the image ranks would lie between the two bounds, and the resulting intersection ranks would differ from their targets by at most $5\cdot10^{-8}$, contrary to `2.
+with new rectangular variables, the second factorization through $r_1$ columns. These are polynomial equations of degree at most three and coefficient sizes bounded independently of $D$. The numbers of variables and equations are both $O(D^2)$ since the list is fixed. They are solvable over the depth-$m$ ring by Smith form and reduction. They have no complex solution. Indeed over $\mathbf C$ all the image ranks would lie between the two bounds, and the resulting intersection ranks would differ from their targets by at most $5\cdot10^{-8}$, contrary to §2.
 
 For clarity, the standard arithmetic Nullstellensatz used here is the fixed-degree consequence of Krick, Pardo and Sombra, *Sharp estimates for the arithmetic Nullstellensatz*, Duke Math. J. 109 (2001), Theorem 1. For bounded degree, bounded coefficient heights, $O(D^2)$ variables and $O(D^2)$ equations with empty complex zero set, their ideal over $\mathbf Z$ contains a nonzero integer $a$ with $\log |a|\le\exp(O(D^2))$. Evaluating at the solution modulo $\pi^m$ gives $e v_p(a)\ge m$, so $\log |a|\ge(m/e)\log p$. This proves (7). For a solution over a field of characteristic $p$, simply use $p\mid a$.
 

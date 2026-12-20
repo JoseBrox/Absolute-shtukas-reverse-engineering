@@ -114,7 +114,7 @@ This avoids any continuity assumption on a choice of graded basis. Put $T_i=C_{i
 $$
             d(B_{ij},D)\to0,\qquad d(T_i,X_i*D)\to0 .
 $$
-For the first both squared norms tend to 2 and the pairing has lower limit at least 2. For the second both squared norms tend to 5 and the pairing has lower limit at least $2+3=5$. In the second comparison replace $D$ by $B_{ij}$ at vanishing cost using the contraction in `2. Now $X_i*B_{ij}$ and $X_j*B_{ij}$ add to $3 B_{ij}$ in a single two-flag split. Thus
+For the first both squared norms tend to 2 and the pairing has lower limit at least 2. For the second both squared norms tend to 5 and the pairing has lower limit at least $2+3=5$. In the second comparison replace $D$ by $B_{ij}$ at vanishing cost using the contraction in §2. Now $X_i*B_{ij}$ and $X_j*B_{ij}$ add to $3 B_{ij}$ in a single two-flag split. Thus
 $$
                             d(T_i*T_j,3D)\to0 .
 $$
@@ -147,7 +147,7 @@ $$
  c(u_t,y_{i,t_i})&s/4
 \end{array}                                                          \tag{7}
 $$
-For the full signed comparison these entries follow from the common discrete-score translation in [AP-006.3 `5](balanced-tests-and-all-physical-flags.md#5-the-split-bit-overlap-and-the-signed-quarter). The bivariate laws are Gaussian. No simultaneous Gaussian coupling is used.
+For the full signed comparison these entries follow from the common discrete-score translation in [AP-006.3 §5](balanced-tests-and-all-physical-flags.md#5-the-split-bit-overlap-and-the-signed-quarter). The bivariate laws are Gaussian. No simultaneous Gaussian coupling is used.
 
 **Theorem 2.** On finite-dimensional characteristic-zero flags even absolute error $\epsilon=2\cdot10^{-6}$ in each entry of (7) is impossible.
 

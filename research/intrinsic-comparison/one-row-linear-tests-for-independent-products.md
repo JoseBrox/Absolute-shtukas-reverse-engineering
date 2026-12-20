@@ -8,7 +8,7 @@ We do not prove absence of all cancellation certificates independently of the re
 
 ## 1. The test
 
-Let $K$ denote the compact convex set of all tables of [AP-006.13b ``1–2](one-filtration-and-three-bit-changes.md#1-the-ring-and-ranks) **omitting (7)**, the disjoint product rule. This includes all the local tables and the arithmetic tests (9). It could a priori be empty. Every matrix rank has a fixed upper bound, given by the smaller dimension times the normalization. All requirements are closed linear equalities and inequalities.
+Let $K$ denote the compact convex set of all tables of [AP-006.13b §§1–2](one-filtration-and-three-bit-changes.md#1-the-ring-and-ranks) **omitting (7)**, the disjoint product rule. This includes all the local tables and the arithmetic tests (9). It could a priori be empty. Every matrix rank has a fixed upper bound, given by the smaller dimension times the normalization. All requirements are closed linear equalities and inequalities.
 
 A *one-row condition* $P$ is a rational positive primitive formula in one free row over the algebra of transported projections on finitely many bits. The projections are $g[e_{i,t}]$ in the notation of AP-006.13b. Only these and rational scalars occur as coefficients. In a table $b\in K$, write $b(P)$ for its rational rank, a linear expression by AP-006.13b (3). Write $1$ for the unconstrained row. Put
 $$
@@ -20,7 +20,7 @@ after moving to disjoint sets of bits. Any choices of the two relocations agree 
 $$
                          b_U(P)=b(P*U)\quad\text{for all }P.          \tag{1}
 $$
-In the cone all requirements are homogenized, including constants, upper bounds and normalizations. In particular mass zero gives the zero table. This is a linear feasibility problem with no products of unknowns. One can equivalently use the cancellation criterion of `5, in which there are no table variables.
+In the cone all requirements are homogenized, including constants, upper bounds and normalizations. In particular mass zero gives the zero table. This is a linear feasibility problem with no products of unknowns. One can equivalently use the cancellation criterion of §5, in which there are no table variables.
 
 **Theorem.** This criterion is equivalent to existence of a member of $K$ satisfying the full (7) of AP-006.13b. Consequently it is equivalent to the balanced tests of [AP-006.3](balanced-tests-and-all-physical-flags.md). In the sufficient direction a single one-row condition in (1) suffices as the extra argument, with no passage to quotient intervals or extra conditional requirements on $b_U$.
 
@@ -105,7 +105,7 @@ $$
 $$
 for every $P$, still with mass $b(U)$. This apparently one-sided test already gives equality, prior to selection. Normalize all statements below by the original unit, so $b_U$ still has its given mass.
 
-In fact for every pp object $A$ the successive coordinate projections of `3 give
+In fact for every pp object $A$ the successive coordinate projections of §3 give
 $$
                        b_U(A)\ \ge\ b(A\boxtimes U).
 $$

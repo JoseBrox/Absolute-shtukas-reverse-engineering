@@ -84,7 +84,7 @@ The arm ranks are $(10647,33462,10647)$ and the pair ranks in order $12,13,23$ a
 
 ## 3. Exact prices on independent arithmetic inputs
 
-Take three cuts from `1 of [AP-006.10b](generic-flags-on-the-original-readings.md), using their measured subgroups at each depth. Use $u_S$ for generic rank per coefficient dimension of $S$. Write $j(S)=u_{S+F}-u_S$ and $k=u_F-u_{A\cap B\cap F}$. Put $h=\log 2$. The loss against depth times generic rank of $X_r$ at $p^n$ is $\min(n,v_p(2))\,e_r$, where
+Take three cuts from §1 of [AP-006.10b](generic-flags-on-the-original-readings.md), using their measured subgroups at each depth. Use $u_S$ for generic rank per coefficient dimension of $S$. Write $j(S)=u_{S+F}-u_S$ and $k=u_F-u_{A\cap B\cap F}$. Put $h=\log 2$. The loss against depth times generic rank of $X_r$ at $p^n$ is $\min(n,v_p(2))\,e_r$, where
 $$
 \begin{aligned}
  e_2&=7u_F,\\

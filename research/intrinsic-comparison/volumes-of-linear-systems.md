@@ -121,7 +121,7 @@ For further use, replacing one one-row lattice $A$ by $B$ in a spanning sum $\su
 
 ## 4. Convexity for moving inputs
 
-Write $O=L_0(0)$. Use the metric of [AP-006.14a `2](cube-rigidity-for-the-local-volumes.md#2-metric-facts-and-the-loss-in-sorting) with valuation $v_m/m$ in positive arity. Its component at $O^m$ consists of points with both relative gains integrable on the positive half-line. Work also with its metric completion. For one-row points $A_i(u)$ following geodesics on $0\le u\le1$ and fixed spanning rational columns $v_i$, the function
+Write $O=L_0(0)$. Use the metric of [AP-006.14a §2](cube-rigidity-for-the-local-volumes.md#2-metric-facts-and-the-loss-in-sorting) with valuation $v_m/m$ in positive arity. Its component at $O^m$ consists of points with both relative gains integrable on the positive half-line. Work also with its metric completion. For one-row points $A_i(u)$ following geodesics on $0\le u\le1$ and fixed spanning rational columns $v_i$, the function
 $$
                         u\longmapsto
                      v_m\left(\sum_i v_i A_i(u)\right)               \tag{6}
@@ -156,6 +156,6 @@ In particular suppose the individual labels in each of several frames have the e
 
 ## 5. The trivial valuation
 
-There is a useful version over $\mathbf Q$ with the valuation identically zero. Replace the prime rule by invariance under nonzero integer column rescaling at fixed shift. All other scalar hypotheses are unchanged. Then (1)–(6) hold with the trivial valuation. In `2 the column scaling argument is immediate using the reserve, and all determinant costs vanish. In `3 test increasing rational subspaces with no periodicity condition. The free test at $s$ takes the rational span of the $z_i$ of the indicated label with $t_i\le s$. This gives exactly (2) with the trivial valuation in the same witness argument. The bounds in `4 have $M=N=0$.
+There is a useful version over $\mathbf Q$ with the valuation identically zero. Replace the prime rule by invariance under nonzero integer column rescaling at fixed shift. All other scalar hypotheses are unchanged. Then (1)–(6) hold with the trivial valuation. In §2 the column scaling argument is immediate using the reserve, and all determinant costs vanish. In §3 test increasing rational subspaces with no periodicity condition. The free test at $s$ takes the rational span of the $z_i$ of the indicated label with $t_i\le s$. This gives exactly (2) with the trivial valuation in the same witness argument. The bounds in §4 have $M=N=0$.
 
 Thus the same formula (3) makes sense on the geometric and arithmetic sides before any flags or reductions have been extracted.

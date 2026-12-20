@@ -14,7 +14,7 @@ On a rational matrix $B$ of $m>0$ rows, $\ell$ columns, full row rank, form the 
 $$
                  e_i\otimes v\longmapsto B_i\otimes G_{i,n}v
 $$
-on the $i$th block of the untransformed wires. Use disjoint block tags $i$ at **every** cloud site, including zero, and no separate column tag at the hub. Give the $i$th branch score $\beta_i$ once, on a cloud tag at zero. Use $H^*$ as in [AP-007.2a `1](two-clouds-and-the-dilute-exterior-power.md#1-statement). Denote the resulting weighted tensor by $T^+_n(B)$. Also use $T^-_n(B)$ with hub at $(0,-h)$, the same cloud, and $G_{i,n}^{-t}$ instead of $G_{i,n}$. In the minus construction the shifts are still the ones supplied to the test.
+on the $i$th block of the untransformed wires. Use disjoint block tags $i$ at **every** cloud site, including zero, and no separate column tag at the hub. Give the $i$th branch score $\beta_i$ once, on a cloud tag at zero. Use $H^*$ as in [AP-007.2a §1](two-clouds-and-the-dilute-exterior-power.md#1-statement). Denote the resulting weighted tensor by $T^+_n(B)$. Also use $T^-_n(B)$ with hub at $(0,-h)$, the same cloud, and $G_{i,n}^{-t}$ instead of $G_{i,n}$. In the minus construction the shifts are still the ones supplied to the test.
 
 Write, for either sign,
 $$
@@ -90,7 +90,7 @@ On one varying coordinate the other wires factor out. The switch is (1) of AP-00
 $$
                           \mathbb E(tG-s)_+,\qquad G\sim N(0,\log 2).
 $$
-It follows that each such line has the stated metric. Every point belongs to the origin component by joining its coordinates in sequence, using translation invariance and the directed triangle bound of [AP-006.14a `2](cube-rigidity-for-the-local-volumes.md#2-metric-facts-and-the-loss-in-sorting). The distance from zero is a seminorm by translation invariance, dilation, symmetry and the triangle inequality. Affine segments are geodesics. The midpoint inequality at zero applied to $x,y$ and then to $x+y,x-y$ gives both parallelogram inequalities, so the seminorm is quadratic after squaring.
+It follows that each such line has the stated metric. Every point belongs to the origin component by joining its coordinates in sequence, using translation invariance and the directed triangle bound of [AP-006.14a §2](cube-rigidity-for-the-local-volumes.md#2-metric-facts-and-the-loss-in-sorting). The distance from zero is a seminorm by translation invariance, dilation, symmetry and the triangle inequality. Affine segments are geodesics. The midpoint inequality at zero applied to $x,y$ and then to $x+y,x-y$ gives both parallelogram inequalities, so the seminorm is quadratic after squaring.
 
 For $e_i+e_j$ with $i\ne j$ the two wires start at the same position in each of the two branches. Group them into a single wire of dimension $d^2$. AP-007.2a with $c=2\log 2$ gives squared length $2\log 2$. Polarization proves (3). For labels from disjoint supports use the common product frame. The unused registers in each branch are at zero, so a change of basis on those registers transfers freely to their coincident cloud ends. Hence the quadrant of a pair of disjoint labels is Euclidean with the indicated orthogonal axes.
 

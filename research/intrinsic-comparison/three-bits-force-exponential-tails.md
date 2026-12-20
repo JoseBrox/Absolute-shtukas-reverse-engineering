@@ -22,7 +22,7 @@ $$
           \mathbb E\exp\!\left(\frac{|X|}{10^4 M_0}\right)
                              \le 1.04 .                              \tag{1}
 $$
-In particular for a law on the ordinary line some exponential moment always exists. If $\mu$ is nonconstant it has no atom at its lower or upper endpoint. Thus a nonconstant law cannot have finite support. Any admissible collection of tilted laws also satisfies (1) at its own quantiles, as detailed in `5.
+In particular for a law on the ordinary line some exponential moment always exists. If $\mu$ is nonconstant it has no atom at its lower or upper endpoint. Thus a nonconstant law cannot have finite support. Any admissible collection of tilted laws also satisfies (1) at its own quantiles, as detailed in §5.
 
 Here and below rank completions cause no problem. For a finite number of variables the error of a sum, intersection or linear image is at most the sum of the errors in rank distance. A finite direct splitting may be used by forming the graphs of its projections from the summands. Refinement, followed by completion, gives the usual events in each splitting. More explicitly, differences of finite grid events have exactly the mass of the symmetric difference as rank distance, so approximation in measure suffices. The compatibility for projections passes to limits by the same graph calculation. Once a sum is finite almost surely, disjoint separated bands therefore have zero cross projections. Approximate a lower band and the complementary upper band from within, assigning a possible boundary atom to one side and leaving a shrinking open gap on the other. This gives equality of the two split sums, including their two complementary subspaces.
 
