@@ -66,4 +66,4 @@ node sixteen-letter-eight-donor-integral-isomorphism-independent.js "$E" "$D" \
   sixteen-letter-eight-donor-integral-isomorphism-corrections.json sixteen-letter-eight-donor-integral-isomorphism-transports.json
 ```
 
-The raw integer coefficients have not been optimized. The resulting comparison uses both signs but has not been made invariant under a fixed complementary-transpose identification of the two signs.
+The witness here uses both signs but does not satisfy the fixed complementary-transpose identity. A [separate integral construction](sixteen-letter-eight-donor-complementary-transpose.md) does satisfy it on the same allocation, with entries bounded by 11.
