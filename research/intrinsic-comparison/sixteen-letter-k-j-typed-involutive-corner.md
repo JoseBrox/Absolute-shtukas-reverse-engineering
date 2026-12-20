@@ -21,7 +21,7 @@ using zero-based raw J coordinates
  v_0=e_{25}+e_{27}+e_{77}+e_{79},\qquad
  v_2=-e_{13}-e_{15}-e_{25}-e_{27}-e_{77}-e_{79}+e_{89}+e_{91}.
 \]
-Coordinates 13 and 25 on old J have a unit minor, so this is a split primitive rank-two landing over every base change. Both vectors are in the literal negative \(P_3\cap X_2\) of J, fixed by the first and second heads and killed by the fourth. The old 456 inverse really fixes each isolated old landed vector. The corresponding span on J′ is a primitive section under its natural second head, not an inverse of a necessarily invertible new full comparison.
+Coordinates 13 and 25 on old J have a unit minor, so this is a split primitive rank-two landing over every base change. Both vectors are in the literal negative \(P_3\cap X_2\) of J, fixed by the first and second heads and killed by the fourth. The old 456 inverse really fixes each isolated old landed vector. The corresponding span on J′ is a primitive section under its natural second head, not an inverse for the whole enlarged comparison, whose invertibility is not claimed.
 
 Both landed vectors annihilate the true opposite \(P_3\) and \(X_2\) in the signed pairing. The same holds on J′ by transport. Consequently the entire restored tagged corner contributes zero to the isolated stable return on these directions. The original full-return coefficient \(194\), nonzero mod 7, is not removed by this local repair. Resetting the vertex coordinates rather than carrying them fails even modulo 2. Thus support, a lawful local corner, and full-return equivariance remain distinct tests.
 
