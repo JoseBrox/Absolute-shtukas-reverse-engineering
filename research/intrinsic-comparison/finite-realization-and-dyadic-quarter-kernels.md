@@ -53,3 +53,5 @@ console.log({dyadicDepths:8,rankOneKernelExcess:1,reductionImage:"same literal d
 The stabilized image of these raw kernels is the diagonal, as is their inverse limit in the fixed ambient lattice. There is therefore no obstruction to pro-compatibility as such. Also, although the full submodule doctrine at a fixed depth is valid, its concrete finite module lattice need not be generic in the theorem’s sense: in the full submodule lattice of $R_h^2$, the least cut of a vector $x$ is $R_hx$, so the top cut has no generic element.
 
 The [simultaneous quotient equations](sixteen-letter-marked-quotient-equations.md) describe common lifts for one actual marked row and show why all proper-sublist tests can miss a cross-arrow relation.
+
+The [reconstruction from prime-power tests](geometry-from-prime-power-tests.md) gives a conditional construction of these additive data and a weighted error bound for recovering a primitive lift. Raw finite kernels and the reductions of stable kernels remain distinct.

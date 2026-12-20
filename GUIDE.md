@@ -8,6 +8,8 @@ Write down the sixteen words made from four bits. Group the positions as $12|34$
 
 The readings are not the same thing as their old numerical table. For a common model compatible with repeated independent copies and physical relabeling, [mutual information sets a ceiling on covariance](research/intrinsic-comparison/information-and-the-quarter-pairing.md). The original quarter-to-bit and quarter-to-merged-side entries must agree and lie below both old values. Keep the sixteen words and their marks, but replace the incompatible pairings.
 
+A [reconstruction theorem](research/intrinsic-comparison/geometry-from-prime-power-tests.md) now constructs the generated additive local and rational categories from a consistent table of finite lengths and determinant tests. One finite formula gives a weighted approximation to a primitive lift across all primes. The full original consistency, tensor comparison, and independent real degree are still open.
+
 A cut gives a useful warning. In one [carried product test](research/intrinsic-comparison/carried-product-one-bit-certification.md), a single ordered read is enough to detect a missed compatibility; a [later product layer](research/intrinsic-comparison/carried-product-phase25-interface.md) can require a second one. Requiring the first bit to be 1 and requiring the last bit to be 1 both keep `1001` and both miss `0110`. Agreeing on the visible words does not guarantee that two readings can be extended in the same way. In the [actual bit-cut example](research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md), two locally valid readings force different values for a missing word.
 
 ## What the tests teach us
