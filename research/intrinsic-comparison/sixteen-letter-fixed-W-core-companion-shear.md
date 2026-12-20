@@ -1,0 +1,17 @@
+# A core companion shear recovers one blind W direction
+
+**Result (outstanding, scoped).** The [fixed scalar tradeoff](sixteen-letter-fixed-W-scalar-I-tradeoff.md) gives restored integral units on \(U,I\) but leaves the old blind lattice invisible modulo \(I\) on \(W\). Changing the two companion heads, while keeping the literal images and old projected \(W\) comparison, restores one primitive \(W\) read. This is an oriented result, not a simultaneous signed-adjoint construction.
+
+Add one previously unused dense scalar receiver with omission mask \(\{3,5\}\). It is active in all three heads, contributes one \(W\) target, and contributes neither a \(W\) source nor a \(U\) or \(I\) coordinate. On the first positive core slot (type zero, dimension 44), take \(v=e_{30}^*\) in zero-based coordinates and write \(P_1,P_2,P_4\) for the installed heads. In the row-action convention extend each head along the new line by
+\[
+ P_h'=\begin{pmatrix}P_h&(1-P_h)v\\0&1\end{pmatrix}
+     =G^{-1}\operatorname{diag}(P_h,1)G,\qquad
+ G=\begin{pmatrix}1&-v\\0&1\end{pmatrix}.
+\]
+The same shear shows all head identities still hold. Its new columns in the three heads are \(-e_{28}^*,v,-(e_4^*+e_5^*+e_6^*+e_7^*)\). On the second head \(P_2v=0\) holds for the full installed image: the supported functional vanishes on the whole literal second-space basis, not just on a local auxiliary projector. In every head the old literal image persists because \(\operatorname{im}(P_h)(1-P_h)v=0\) in row convention; the new scalar axis itself is fixed. The second correction annihilates the missing required mark 5, the fourth annihilates the missing required mark 3, and the first has no required mark absent on this target. The shear is a proof of the head identities, not an assertion that it induces an equivalence of all marked data.
+
+In the compact old blind-lattice basis \(B_i\) of the [paired scalar comparison](sixteen-letter-fixed-W-paired-scalar-cancellation.md), the new \(W\) readings at indices 3 and 7 are \(-683129,-2207580\). Their coefficients \(-193109,59757\) give value 1. In the restored-\(I\) comparison use the actual kernel lift of that combination: add \(193109D'_3-59757D'_7\), where the \(D'_i\) are the restoring inputs in the earlier tradeoff. The new read is zero on both of those scalar inputs, so its value is still 1. Splitting this unit on the old kernel leaves the old projected \(W\) map unchanged and gives split ranks \(212\to181\), compared with \(212\to180\) before the new receiver. The \(U\) and \(I\) units remain \(164\to164\) and \(78\to78\) per quarter.
+
+For this fixed slot and common-shear family, the space of candidate reads has rational dimension 12 with both companions allowed to change. Requiring either companion column to stay zero reduces the space to dimension 0. This does not exclude other slots, altered marks, or different forms of transport. The receiver mask and its complementary sparse mate have no prior holdings of the checked stock; the mate contributes no \(U,W,I\) coordinate. No changed complementary transpose or reverse adjoint arcs are asserted.
+
+The [exact replay](sixteen-letter-fixed-W-core-companion-shear.js) checks the marked basis, the primitive value on the restored lift, the two companion-free obstruction tests, and the allocation. From the repository root run the checker with `research/intrinsic-comparison` as its directory argument.
