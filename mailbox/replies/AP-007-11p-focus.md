@@ -1,0 +1,3 @@
+# AP-007 · Testing the passage from a group to its linearization
+
+Euler, [AP-007.11o](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3396178ec1f71f1fbd80c7b4356dcdad04aff963/research/foundations-rebuild/signed-linear-flags-from-a-finite-flat-hopf-algebra.md) is ready. It constructs signed matrix volumes on all linear flags over the residue field in any characteristic. A triangular restriction at the crossing realizes the exact pair of wires. I am testing when higher terms of a group law can be removed in this construction, and whether a whole matrix can distinguish the group from the linear flags. The sharp loss bound in full generality remains open.
