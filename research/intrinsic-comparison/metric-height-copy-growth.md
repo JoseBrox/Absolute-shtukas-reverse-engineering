@@ -46,3 +46,5 @@ and its stable generic meet is zero. Its normalized charge per ambient rank and 
 [Exact finite Smith and metric replay](../../computations/metric-height-copy-growth.js).
 
 The [scaled arithmetic construction](elliptic-arithmetic-system-and-moving-primes.md) has zero height on fixed ordinary diagonals; variable copied graphs must still satisfy the separate size and comparison hypotheses discussed here.
+
+The [exact scaled height](exact-scaled-hadamard-height.md) shows that the relaxation over rank-equivalent representatives does not erase the positive copy-growth result outside the released range.

@@ -151,3 +151,5 @@ There is also a topological distinction. Fields of a fixed nonidentity motion su
 The inputs here are the numerical balanced consistency and the specified old word motions. The arithmetic objects are measured integral systems. This is not a finite free lattice approximation of every one of their operations, and no forgotten incompatible pair value from an earlier auxiliary chart is restored.
 
 [Exact finite checks](../../computations/check_integral_refinements.py) use rational upper bounds on the harmonic matching error for five periodic patterns. They also verify (6) and two refinement routes on all 5,832 points of a three-position example with a nonabelian action. In that example $K$ can be reduced to the subgroup $S_3^3$ containing both actions. A transposition has nine fixed raw words on the source and one on the target, so conjugacy before adjoining the auxiliary variable would be impossible. These checks are independent of the limiting paper proof.
+
+The [zero-amplitude test](zero-amplitude-tagged-refinement-test.md) shows that the old controlled exchange on a tagged zero-amplitude child cannot be deleted without changing an actual group-ring operation.

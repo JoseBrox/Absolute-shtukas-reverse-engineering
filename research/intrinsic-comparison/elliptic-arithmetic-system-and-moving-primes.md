@@ -188,3 +188,5 @@ These results concern real-length windows and height. In particular an element o
 
 
 [Finite checks](../../computations/check_moving_prime_windows.py) verify both directed gaps and the line-intersection excess on 500 rational phase grids. They also compare (9) with exhaustive allocation at 600 budgets with rational band data, including the simultaneous construction. The general theorems are paper proofs.
+
+Two concrete tests are the [scaled Hadamard graph](exact-scaled-hadamard-height.md) and the [zero-amplitude tagged refinement](zero-amplitude-tagged-refinement-test.md). They distinguish ordinary fixed charges, nonzero limiting arrow ranks, and amplified local charges.
