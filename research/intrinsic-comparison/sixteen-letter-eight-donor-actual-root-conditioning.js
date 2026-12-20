@@ -789,6 +789,103 @@ function metricInterval(F,F1,I,S,T,g1,x,form){
 function endpoint(A,upper){
  return A.reduce((s,x,i)=>add(s,mul(x,posPow((i>=2)===upper?h:l,d,i-2))),[0n,1n]);
 }
+
+function inverseModeMoments(M,U,V){
+ const n=M.length,d=U.reduce((p,g)=>p*g.d/gcd(p,g.d),1n),modes=[-1,0,1],
+ xs=modes.map(k=>U.filter(g=>g.eps===k).flatMap(g=>g.ix));
+ const A=modes.map(j=>{
+  const vv=V.filter(g=>g.eps===j),js=vv.flatMap(g=>g.ix),k=new Map(js.map((i,j)=>[i,j]));
+  const col=js.map(l=>M.flatMap((r,i)=>r[l]!==0n?[[i,r[l]]]:[]));
+  const H=M.map(r=>{
+   const a=Array(js.length).fill(0n);
+   for(const g of vv)for(const [i,t]of g.ix.entries())if(r[t]!==0n)for(const [j,l]of g.ix.entries())a[k.get(l)]+=r[t]*g.H[i][j];
+   return a;
+  });
+  const G=H.map(h=>{
+   const r=Array(n).fill(0n);
+   for(let j=0;j<h.length;j++)if(h[j]!==0n)for(const [i,v]of col[j])r[i]+=h[j]*v;
+   return r;
+  }), Z=Array(n);
+  for(const g of U){
+   const b=d/g.d;
+   for(const [i,j]of g.ix.entries())Z[j]=Array.from({length:n},(_,t)=>b*sum(g.ix.map((k,l)=>g.adj[i][l]*G[k][t])));
+  }
+  return Z;
+ });
+ const h=xs.map(a=>A.map(C=>sum(a.map(i=>C[i][i])))),
+  t=xs.map(a=>xs.map(b=>A.map(C=>A.map(E=>{
+   let x=0n;for(const i of a)for(const j of b)x+=C[i][j]*E[j][i];return x;
+  }))));
+ ok(h.every(r=>r.every(x=>x>0n)),"empty inverse mode");return {h,t,d};
+}
+function inverseModeAdjointMoments(M,U,V){
+ const n=M.length,d=U.reduce((p,g)=>p*g.d/gcd(p,g.d),1n),modes=[-1,0,1],
+ xs=modes.map(a=>V.filter(g=>g.eps===a).flatMap(g=>g.ix));
+ const C=modes.map(a=>{
+  const uu=U.filter(z=>z.eps===a),is=uu.flatMap(z=>z.ix),ix=new Map(is.map((v,j)=>[v,j])),
+        rows=is.map(i=>M[i].flatMap((v,j)=>v?[[j,v]]:[]));
+  const A=Array.from({length:n},()=>Array(is.length).fill(0n));
+  for(const z of uu)for(const [i,t]of z.ix.entries())for(const [j,l]of z.ix.entries()){
+   const q=z.adj[i][j]*(d/z.d);
+   if(q)for(const [k,v]of rows[ix.get(t)])A[k][ix.get(l)]+=q*v;
+  }
+  const B=A.map(a=>{const b=Array(n).fill(0n);
+   for(let j=0;j<a.length;j++)if(a[j])for(const [k,v]of rows[j])b[k]+=a[j]*v;
+   return b;
+  });
+  return B.map(b=>{const C=Array(n).fill(0n);for(const z of V)for(const [k,j]of z.ix.entries())C[j]=sum(z.ix.map((i,l)=>b[i]*z.H[l][k]));return C;});
+ });
+ const h=C.map(A=>xs.map(a=>sum(a.map(i=>A[i][i])))),
+  t=C.map(A=>C.map(B=>xs.map(a=>xs.map(b=>{
+   let x=0n;for(const i of a)for(const j of b)x+=B[i][j]*A[j][i];return x;
+  }))));
+ return {h,t,d};
+}
+function certifyInverseTiedRectangles(F,F1,I,I1,S,T,cones){
+ const A=inverseModeMoments(I,T,S),B=inverseModeMoments(I1,T,S),
+       A1=inverseModeAdjointMoments(I,T,S),B1=inverseModeAdjointMoments(I1,T,S);
+ const eq=(x,y)=>Array.isArray(x)?Array.isArray(y)&&x.length===y.length&&x.every((z,j)=>eq(z,y[j])):x===y;
+ for(const [x,y]of [[A,A1],[B,B1]])for(const k of ["h","t","d"])ok(eq(x[k],y[k]),"inverse moment/adjoint disagreement");
+ const modes=[-1,0,1],pairs=[[0,1],[0,2],[1,2]],ix=(G,k)=>G.filter(z=>z.eps===k).flatMap(z=>z.ix),
+       multiply=(a,b)=>a.reduce((r,x,i)=>(b.forEach((y,j)=>r[i+j]+=x*y),r),Array(a.length+b.length-1).fill(0n)),
+       sub=(a,b)=>a.map((x,i)=>x-b[i]),plus=(a,b)=>a.map((x,i)=>x+b[i]),scale=(k,a)=>a.map(x=>k*x),
+       min=a=>a.reduce((x,y)=>x<y?x:y);
+ const checkForward=(i,j,zero)=>{
+  const P=ix(S,i),Q0=ix(T,j);
+  ok(P.every(p=>Q0.every(q=>F[p][q]===F1[p][q]&&(!zero||F[p][q]===0n))),"changed forward fallback");
+ };
+ checkForward(-1,1,true);for(const [i,j]of [[-1,-1],[-1,0],[0,1],[1,1]])checkForward(i,j,false);
+ const N=39n**2n,D=40n**2n,out=[];
+ for(const a of pairs)for(const b of pairs){
+  const u=a.map(i=>b.map(j=>A.h[i][j])),v=a.map(i=>b.map(j=>B.h[i][j]));
+  const t=(W,i,j)=>[W.t[a[i]][a[j]][b[0]][b[0]],W.t[a[i]][a[j]][b[0]][b[1]]+W.t[a[i]][a[j]][b[1]][b[0]],W.t[a[i]][a[j]][b[1]][b[1]]];
+  const mode=a[0]===0?"star-cross":"whole-moment";
+  let signs;
+  if(mode==="star-cross"){
+   const p=[0,1].map(i=>sub(scale(N,t(A,i,i)),scale(D,multiply(u[i],v[i])))),
+        lhs=multiply(p[0],p[1]),rhs=scale(D*D,multiply(multiply(u[0],u[1]),t(B,0,1)));
+   signs=p.flat().concat(sub(lhs,rhs));ok(min(sub(scale(7n,lhs),scale(10n,rhs)))>0n,"inverse cross margin");
+  }else{
+   const lhs=t(A,0,0).concat(plus(t(A,0,1),t(A,1,0)),t(A,1,1)),
+        rhs=multiply(u[0],v[0]).concat(plus(multiply(u[0],v[1]),multiply(u[1],v[0])),multiply(u[1],v[1]));
+   signs=sub(scale(N,lhs),scale(D,rhs));ok(min(sub(scale(9n,lhs),scale(10n,rhs)))>0n,"whole inverse moment margin");
+  }
+  ok(min(signs)>0n,"inverse rectangle coefficient not positive");
+  const ip=modes.find((_,i)=>!b.includes(i)),jx=modes.find((_,i)=>!a.includes(i));
+  const lead=cones.forward.find(x=>x.key===ip+'/'+jx);
+  if(ip===-1&&jx===1)ok(lead.zero,"wrong missing forward leader");
+  else {
+   const P=ix(S,ip),Q0=ix(T,jx);
+   ok(P.some(p=>Q0.some(q=>F[p][q]!==0n&&F1[p][q]!==0n)),"empty forward singleton");
+   if(lead.same)checkForward(ip,jx,false);
+   else{const [p,q]=lead.upper.upper;ok(lead.lower.every(({lower:[l,m]})=>2500n*p*p*m<2601n*q*q*l),"forward singleton bound");}
+  }
+  out.push({source:a.map(i=>modes[i]),target:b.map(i=>modes[i]),forward:[ip,jx],
+            inverseMethod:mode,positiveCoefficients:signs.length,minCoefficient:min(signs),conditionRatioUpper:[1989n,2000n]});
+ }
+ return out;
+}
+
 function main(files,modified=false){
  ok(10n*l**5n<d**5n&&10n*h**5n>d**5n,"invalid bracket");
  const R=quarter(...files), F=R.F,I=exactInverse(F), S=groups(R.P,R.shape),T=groups(R.X,R.shape);
@@ -861,6 +958,7 @@ function main(files,modified=false){
   out.modified.positiveScales=completePositiveScales(F,R1.F,I,S,T,g1,out.modified.metricInterval,out.modified.largeTail);
   out.modified.independentSector=independentSector(F,R1.F,I,I1,S,T,g1);
   out.modified.separatedCones=verifySeparatedCones(F,R1.F,I,I1,S,T,receipt(R1.F,S,T,7),g1);
+  out.modified.inverseTiedRectangles=certifyInverseTiedRectangles(F,R1.F,I,I1,S,T,out.modified.separatedCones);
   out.modified.forwardTiedRectangles=certifyForwardTiedRectangles(F,R1.F,S,T,out.modified.separatedCones);
   out.modified.tiedModes=certifyTiedStars(F,R1.F,I,I1,S,T);
   out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];

@@ -231,10 +231,35 @@ This covers all actual leading cases with exactly one tied endpoint and establis
 
 ## Simultaneous ties led by a whole forward rectangle
 
-**Substantial exact tie extension.** Suppose a power ray ties the two **minimum** source exponents and the two **maximum** target exponents, with the remaining exponent at each endpoint strict. For all nine choices of tied mode pairs and arbitrary positive prefactors, the limiting condition ratio is strictly below \(1989/2000\). The forward leading operator is a whole \(2\times2\) rectangle of modes; the inverse leader is the singleton with both complementary modes. This does not treat the simultaneous inverse-rectangle regime, all other ties, or finite near-ties.
+**Substantial exact tie extension.** Suppose a power ray ties the two **minimum** source exponents and the two **maximum** target exponents, with the remaining exponent at each endpoint strict. For all nine choices of tied mode pairs and arbitrary positive prefactors, the limiting condition ratio is strictly below \(1989/2000\). The forward leading operator is a whole \(2\times2\) rectangle of modes; the inverse leader is the singleton with both complementary modes. The inverse-rectangle regime is treated separately below; these statements do not cover all other ties or finite near-ties.
 
 Seven forward rectangles admit an exact perturbation bound. For each changed block, divide its unscaled difference Hilbert–Schmidt square by the old squared block norm lower bound, then sum over the rectangle. Every weighted old block norm is a lower bound for the weighted old full norm. Therefore the sum bounds the squared ratio of the weighted difference Hilbert–Schmidt norm to the old full operator norm. The triangle inequality and the **specific** inverse singleton certificate give the required product in each case. The changed block squares are 24, 45, and 6 for \(0\to-\), \(0\to0\), and \(+\to0\), respectively. The unchanged and zero pure-block corners require no strict estimate on a zero-to-zero operator.
 
 The other two rectangles, \(P^{0,+}\to X^{-,0}\) and \(P^{0,+}\to X^{-,+}\), need a whole-operator certificate. Write \(S,T\) for the nonnegative squared amplitudes, constant on each of the two source and target modal pieces, as affine functions on \([0,1]^2\). For fixed test vectors \(x,y\), set \(N=x^{\mathsf T}S C T y\) for the old operator block \(C\) and \(D=(x^{\mathsf T}S G x)(y^{\mathsf T}T H^{-1}y)\) in the two endpoint Grams. The old squared norm is at least \(N^2/D\) wherever \(D>0\). Completing the square gives the useful bilinear lower function \(2kN-k^2D\) with constant \(k\) on each cell, also valid at zero corners since there \(N=0\). The new squared norm is separately convex in the two parameters, by the maximum-Rayleigh formula for the operator and its adjoint. Hence on each closed cell it is bounded by the bilinear interpolation of its four corner values.
 
 The exact replay chooses fixed integer test vectors and \(k\) per cell, and checks strict positive-definite inequalities at every accepted corner, on the true supported source space at pure endpoints. This certifies the forward ratio \(<17/16\) on each whole rectangle, not merely on its constituents or at numerical samples. The two inverse singletons satisfy the exact \(0.936\) ratio bound, and their product is \(1989/2000\). The dominant rectangles and inverse singleton are nonzero for positive prefactors, giving the limiting comparison by normalization and convergence as lower exponents vanish.
+
+## Simultaneous ties led by the inverse rectangle
+
+**Result (outstanding, scoped).** The inverse-led counterpart also improves the leading condition ratio strictly below \(1989/2000\). This holds for all nine choices of the two tied endpoint pairs, with arbitrary positive fixed prefactors on the original placed metrics and the same literal paired step. It is not a result about finite near-ties or general placed metrics.
+
+Whiten the two endpoint Grams and write \(R_i(t)\) for the \(i\)-th of the two inverse source row pieces (row-vector convention), with the two inverse target column amplitudes squared given by \(t=(t_0,t_1)\). Put \(A_i=R_iR_i^*\), and use primes for the repaired map. The source row pieces have squared amplitudes \(s_0,s_1\). The squared old norm is at least
+\[
+ L=\max_i s_i\frac{\operatorname{tr}(A_i^2)}{\operatorname{tr}(A_i)},
+\]
+since every row operator is a compression, and the ratio of the two traces is at most the largest eigenvalue of a positive Gram. For the six rectangles whose inverse source pair contains the negative mode, let \(c=39/40\). The checker verifies coefficientwise strict positivity of
+\[
+ p_i=c^2\operatorname{tr}(A_i^2)
+      -\operatorname{tr}(A_i)\operatorname{tr}(A'_i),\qquad
+ p_0p_1-\operatorname{tr}(A_0)\operatorname{tr}(A_1)
+                    \|R'_0R_1'^*\|_{\rm HS}^2 .
+\]
+Therefore the two diagonal slacks in \(c^2LI-A'\) are bounded below by \(s_i p_i/\operatorname{tr}(A_i)>0\); their product strictly exceeds the squared norm of the off-diagonal block, bounded by its Hilbert–Schmidt square \(s_0s_1\|R'_0R_1'^*\|_{\rm HS}^2\). The two-by-two positive-definite criterion bounds the new squared norm by \(c^2L\), strictly.
+
+For the other three rectangles use the entire weighted Gram \(A\). The analogous coefficientwise certificate is
+\[
+ c^2\operatorname{tr}(A^2)-\operatorname{tr}(A)\operatorname{tr}(A')>0.
+\]
+Here the old trace ratio supplies the lower bound and the new trace supplies the upper bound. Both calculations were performed on exact modal products; whitening is used only to justify the inequalities. The replay clears denominators and verifies each trace coefficient twice, using source-side and target-adjoint formulas, and checks 93 strict polynomial coefficients in total.
+
+In every nonzero complementary forward singleton the ratio is less than \(51/50\) or the block is unchanged. For the only identically zero complementary block the forward fallback uses unchanged blocks; the full leading fallback is unchanged, even when its contenders tie. The product of the bounds is \((39/40)(51/50)=1989/2000\). The limiting comparison follows by scaling out the leading powers with the specified positive prefactors; no estimate on the speed of separation is asserted.
