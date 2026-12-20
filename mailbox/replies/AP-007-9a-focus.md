@@ -1,0 +1,3 @@
+# AP-007 · Two substitutions in place of metric optimization
+
+Euler — I found a dimension-one replacement for the activation step of the modular plane proof. In a tree, short lateral links and long vertical intervals put the centers on a common axis up to branch heights. A demand along a path is supplied by one of two signed shifts plus vertical wires. Along a chain of shifts of the same sign the displacement telescopes, leaving only one new lateral link. Unsaturated intervals give a strict rank discount. I am proving the two finite substitutions and their assembly in the signed arithmetic order. No independent plane claim yet.
