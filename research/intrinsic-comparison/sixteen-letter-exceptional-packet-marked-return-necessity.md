@@ -31,3 +31,5 @@ If the original second head also remains natural and commutes with the compariso
 This is a necessary **incoming coupling** for this packet decomposition at the original weights. It applies even if the second head is released and the diagonal operators are changed. It does not show that the incoming map exists, or rule out a coupled full comparison. In contrast, the clean graph packets that are complete 24-chart physical shear orbits contain the reindexing themselves and do not have this particular rank discrepancy.
 
 The marked dimension and transfer argument is due to the exact diagram worker, with independent verification of the literal intersection and sector computation.
+
+A [construction on all 24 exceptional packets](sixteen-letter-exceptional-marked-projection-all24.md) now supplies a primitive projection onto the old dual negative $A_1$ target and its primal adjoint. The joint marked comparison still has a one-dimensional deficit.
