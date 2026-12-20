@@ -26,7 +26,7 @@ The [finite-ring comparison](../research/foundations-rebuild/one-integral-compar
 
 ## What would give the plane
 
-[The rail-order proof](../research/foundations-rebuild/forcing-the-plane-by-summing-over-rail-orders.md) now derives the rational modular plane without applying the released flat theorem. It uses the two local tree substitutions, audited one-layer routing and a rank contradiction, but retains OpenAI’s internal compression and its tagged implementation. This is an alternative proof from specified inputs, not an independent construction from first definitions.
+[The rail-order proof](../research/foundations-rebuild/forcing-the-plane-by-summing-over-rail-orders.md) derives the rational modular plane without applying the released flat theorem. Its first version used the released compression lemma; the [repeated four-point reduction](../research/foundations-rebuild/repeating-the-four-point-reduction-with-both-errors.md) now proves that input, including both arithmetic errors and the task bounds. The argument still uses modular signed templates, the non-tree-to-plane metric step and published elementary verification machinery. It is not a construction independent of all those inputs.
 
 [A sharp common-basis obstruction](../research/foundations-rebuild/the-marked-basis-lift-obstruction-for-the-four-site-crossing.md) shows that separate integral line bases do not ensure one common sparse basis even when the channels share a line basis through the coarse depth. A fixed exact modular example forces the common support degree to jump at the next digit. It does not rule out cheap unrestricted decompositions.
 

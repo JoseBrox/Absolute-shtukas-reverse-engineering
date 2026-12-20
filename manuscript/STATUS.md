@@ -6,6 +6,8 @@
 
 **Separate AP-007 proof record.** The [companion manuscript](foundations-rebuild.md) and its [track ledger](../mailbox/research-ledger.md#ap-007-rebuild) record the geometric rebuild without changing the status of the native marked and arithmetic claims below.
 
+**Current AP-007 checkpoints.** The [alternative plane derivation](../research/foundations-rebuild/repeating-the-four-point-reduction-with-both-errors.md) includes its own repeated compression step, with stated modular, metric and verification inputs. The [primary determinant-one benchmark](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) preserves all named U/W/I rows from supplied data. Neither result proves the full native integral atlas or the external arithmetic theorems.
+
 Vocabulary:
 - **Known:** established background with a suitable reference.
 - **Proved here:** a complete mathematical argument is written here; independent review and formal verification are separate fields.

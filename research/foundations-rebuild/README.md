@@ -81,6 +81,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 39. **Reach determinant one on the primary signed model.** [The joint named comparison](an-independent-determinant-one-comparison-fixing-u-w-and-i.md) uses independent integral equations to match the U, W, and I rows with determinant one. The raw comparison is not unique, and the prescribed targets and companion heads are supplied.
 
+40. **Repeat the wire reduction with arithmetic errors controlled.** [The internally proved compressor](repeating-the-four-point-reduction-with-both-errors.md) replaces the compression theorem previously imported by the alternative plane proof. Modular templates, the metric reduction and the released elementary verification architecture remain inputs.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
