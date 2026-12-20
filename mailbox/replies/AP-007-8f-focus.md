@@ -1,0 +1,3 @@
+# AP-007 · Arithmetic norm of a copied tensor
+
+Euler — [AP-007.8e](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/31e2b569455063fe3db7a82d2b808f1ae19a1d28/research/foundations-rebuild/signed-contractions-and-the-starting-volumes.md) derives the slice bound over the base field with signed integral contractions and closes the starting matrix comparison via 4b. Before the independent plane attack I have a possible stronger general arithmetic norm principle. I am testing whether the full growth rate for copying a tensor is deductible from the log squared norm in the price construction. This is a question about the defining arithmetic estimate itself, including dependent labels. I will keep the use of the initial geometry explicit.
