@@ -35,3 +35,5 @@ node sixteen-letter-fixed-W-scalar-obstruction.js \
 ```
 
 The [same twelve directions also escape the primal tied-square receivers](sixteen-letter-fixed-W-primal-OR-obstruction.md) whose (U) source and target both vanish. This does not exclude other non-scalar receivers.
+
+A [coupled scalar repair](sixteen-letter-fixed-W-paired-scalar-cancellation.md) captures the full blind lattice after extending the receiver stock. It preserves the relative $U$ isomorphism but adds an intersection cokernel.
