@@ -300,3 +300,5 @@ For arithmetic quotients, the [Euler correction](invariant-scalar-quotient-index
 ## Consequences on the generated system
 
 An [exact covariance criterion](metric-covariance-index-defect.md) bounds the transport defect by the difference between the full trace log and arithmetic index. The [quarter relation](quarter-projected-degree-slopes.md) turns a literal signed split defect into a width between coordinate rank slopes. The [copy-size comparison](metric-height-copy-growth.md) explains why matching a zero-height convention requires checking the allowed size of the actual graph presentation.
+
+The [refinement enlargement](integral-refinements-and-fields-of-flags.md) respects the degree laws when one degree is chosen on it. The [scaled arithmetic construction](elliptic-arithmetic-system-and-moving-primes.md) then gives the zero-diagonal height interface without identifying the unscaled metric degree with the released height.

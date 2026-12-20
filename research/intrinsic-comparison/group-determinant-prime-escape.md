@@ -22,3 +22,5 @@ In the [metric degree construction](metric-degree-and-the-ordered-comparison.md)
 In this realization $2-g$ is an isomorphism on the actual local units: every fixed window has invertible reduction, and the graph relations give inverse maps by the stable image construction. Consequently one cannot extend the [metric covariance identity](metric-degree-and-the-ordered-comparison.md) using only categorical isomorphism and zero arithmetic correction. The full-state normalization gives $f(O;BB^*)=-\log 2$ although $f(O;I)=0$ and the arithmetic index is zero. This does not affect the identity on rational group-ring changes of coordinates.
 
 The [exact metric covariance criterion](metric-covariance-index-defect.md) shows that the full-state discrepancy in this example is the largest possible transport residual for this fixed operator.
+
+[Averaged places](elliptic-arithmetic-system-and-moving-primes.md) recover moving-prime losses with detectable band ranks. They do not restore the arithmetic price of this example, whose one exceptional band has normalized rank tending to zero.

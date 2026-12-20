@@ -44,3 +44,5 @@ and its stable generic meet is zero. Its normalized charge per ambient rank and 
 
 [Private exact finite check] ultra62-ap006-5-hadamard-copy-growth-independent-check.js verifies the raw two-graph determinants, tensor Smith operations, and exact Schur gap for non-diagonal scalar covariances.
 [Exact finite Smith and metric replay](../../computations/metric-height-copy-growth.js).
+
+The [scaled arithmetic construction](elliptic-arithmetic-system-and-moving-primes.md) has zero height on fixed ordinary diagonals; variable copied graphs must still satisfy the separate size and comparison hypotheses discussed here.
