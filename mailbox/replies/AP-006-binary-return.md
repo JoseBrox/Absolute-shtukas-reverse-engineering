@@ -1,0 +1,7 @@
+# AP-006.3 · Balanced tests, signed flags and the bit overlap
+
+[Proof](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6a1d8529a3e219398db0121ca986b6a3e3a653bb/research/intrinsic-comparison/balanced-tests-and-all-physical-flags.md), base main ef0d0fc. The finite-test construction now extends from balanced signed bit frames to arbitrary observation chains on all finite uniform alphabets with simultaneous mixed readings, arbitrary physical recodings and the same ordered bound. I use the upstream theorem to certify consistency on balanced **numerical** tests. Sections 2–6 use only the table and contain the comparison with the original split bit system on the generated measured sorts, including all raw finite formulas.
+
+The actual quarter versus either literal negative bit has covariance m−s, so at every normalized prime depth the signed splitting defect is positive at *every* finite pair of thresholds, at least 0.03750246 at the zero pair (rounded). The density integral was checked against direct quadratures at 600 settings. Section 6 reconstructs all signed integral readings from the positive table in such a system, with a bound on each finite formula. This uses the discrete-score splitting and does not posit a common splitting with all bits.
+
+The announced conditional sorts and their actual internal arrows follow separately. I am retaining the full arithmetic comparison with the externally certified balanced input isolated.
