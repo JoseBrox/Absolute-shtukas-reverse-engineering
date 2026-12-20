@@ -573,7 +573,50 @@ const extra=String.raw`
  const unit=unit20(C);ck(unit.k===456&&unit.det===1n&&!unit.tail.length,'old paired core is not an oriented integral unit');
  const Crecv=C.map((w,i)=>w.concat(i>=j0.p&&i<j0.p+j0.r?p[0][i-j0.p][30]:0n)).concat([pad(xc[1](er).map(y=>-y),j4.x).concat(0n)]);
  const border=unit20(Crecv,456);ck(border.k===456&&border.det===1n&&border.tail.length===1&&border.tail[0].length===1&&border.tail[0][0]===0n,'wrong actual primitive bordered profile');
- const primitiveCore={sourceIntersection,borderIntersection,borderSmith:{units:border.k,zeros:1},determinant:String(unit.det),unitPivots:unit.k,rawUnit,pairUnit,carryUnit,peakUnit,unitNamed,upperEdits:additions.length,receiverRead:'1'};
+
+ const tr22=[2,5,7], masks22=[om,labels.filter(l=>!om.includes(l)),labels.filter(l=>!tr22.includes(l)),tr22];
+ const n22=R.map(j=>N[j.a]).concat([1,1,1,1]), j22=R.length;
+ const put22=(i,w)=>n22.map((n,j)=>i===j?w:Z(n));
+ function app22(k,V,sgn=-1n){
+   const Y=[Q1,appUnit,Q4][k](V.slice(0,j22)), [tp,tm,sp,sm]=V.slice(j22).map(w=>w[0]);
+   for(const [j,z] of reverse[k])Y[4][j]+=BigInt(z)*tp;
+   return Y.concat([[0n],[tm+dot(V[0],mf[k])+(k===1?sgn*sp:0n)],[k===1?0n:sp],[k===1?sm+tp:0n]]);
+ }
+ const P22=R.flatMap((j,i)=>p[j.a].map(v=>put22(i,v))).concat([put22(j22,[1n]),put22(j22+2,[1n])]);
+ const C22=P22.map(V=>{const Y=app22(1,V);return pack(Y.slice(0,j22)).concat([Y[j22+1][0],Y[j22+3][0]]);});
+ const u22=unit20(C22,456),v22=unit20(C22);
+ ck(EQ(C22.slice(0,457).map(r=>r.slice(0,457)),Crecv)&&C22.slice(0,456).every(r=>!r[457]),'old literal rows/projected border');
+ ck(u22.k===456&&EQ(u22.tail,[[0n,1n],[-1n,0n]])&&v22.k===458&&v22.det===1n,'new integral ordered 458 unit');
+ const lit22=(i,l,dual=false)=>i<j22?(dual?ann:marks)[R[i].a][l]:(masks22[i-j22].includes(l)!==dual)?[[1n]]:[];
+ const cuts22=[U,W,I].map(S=>[p,x].map((M,k)=>R.reduce((a,j)=>a+rel(j.a,M[j.a],S).length,0)+masks22.filter(t=>[[3,2][k],...S].every(l=>t.includes(l))).length));
+ ck(JSON.stringify(cuts22)==='[[90,128],[163,169],[40,66]]','literal changed cut counts');
+ const heads22=[1,2,4],m22=pm.concat([17,16,19,18]), M22=heads22.map((_,k)=>n22.map((n,i)=>Id(n).map(w=>app22(k,put22(i,w)))));
+ let raw22=0, comm22=0,pairs22=0;const carry22=[0,0,0];
+ ck(n22.reduce((s,n)=>s+n,0)===916&&borderIntersection===276,'wrong extended geometry');
+ for(const [k,h] of heads22.entries())for(const [i,n] of n22.entries()){
+   for(const w of lit22(i,h))ck(EQ(app22(k,put22(i,w)),put22(i,w)),'new head image fixation');
+   for(let j=0;j<n;j++){
+     const out=M22[k][i][j];raw22++;
+     ck(EQ(app22(k,out),out),'extended idempotence');
+     for(let l=k+1;l<3;l++){ck(EQ(app22(l,out),app22(k,M22[l][i][j])),'extended commutator');comm22++;}
+     for(const [a,na] of n22.entries()){
+       ck(lit22(a,h,true).every(v=>!dot(out[a],v)),'output not in the literal head image');
+       for(let b=0;b<na;b++){
+         ck(out[m22[a]][b]+M22[k][a][b][m22[i]][j]===BigInt(+(a===m22[i]&&b===j)),'extended physical signed equation');pairs22++;
+       }
+     }
+   }
+   for(const l of labels)if(!(l&h))for(const w of lit22(i,l)){
+     const out=app22(k,put22(i,w));
+     for(const [a] of n22.entries())for(const v of lit22(a,l,true)){
+       ck(!dot(out[a],v),'extended marked carry');carry22[k]++;
+     }
+   }
+ }
+ ck(raw22===2748&&comm22===2748&&pairs22===2517168&&carry22.join()==='1468348,1468348,1468348','extended literal check census');
+ ck(app22(1,put22(18,[1n]),1n)[17][0]+app22(1,put22(16,[1n]),1n)[19][0]===2n,'wrong same-sign cross test');
+ const extraPairCore={sourceIntersection:borderIntersection,determinant:String(v22.det),unitPivots:v22.k,cuts22,raw22,comm22,pairs22,carry22,oldBorder:'projected'};
+ const primitiveCore={extraPairCore,sourceIntersection,borderIntersection,borderSmith:{units:border.k,zeros:1},determinant:String(unit.det),unitPivots:unit.k,rawUnit,pairUnit,carryUnit,peakUnit,unitNamed,upperEdits:additions.length,receiverRead:'1'};
  return {active,equations,nonzero,peak,cuts,ranked,rationalRank:pivots.size,receiverRanked,primitiveCore,replacedBlocks,replacementRows,replacementRank,replacementNZ,changedUpper,maxChange,rawBasisChecks,receiverRead:'1',hostileE37Commutes:true};
  })();
 
