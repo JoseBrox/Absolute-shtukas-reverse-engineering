@@ -127,3 +127,24 @@ Use the constant Gram matrices at scale 1, multiplied by 5 at both ends (the fac
  \frac{t_k}{D t_{k-1}}\le\|C\|^2\le\frac{\lceil t_k^{1/k}\rceil}{D}.
 \]
 At \(k=96\) the exact bounds for the old and repaired blocks yield the reported ratio. As a separate hostile check, an old-block Rayleigh row obtained from raw target row 236 and the repaired Hilbert–Schmidt upper bound already imply a strict ratio below \(13/16\). The four transported quarters are isometric, so their operator norms yield the same comparison on the original marked direct sum. The pinned `--paired-witness-step` replay checks both the exact cone statements and the moments.
+
+## Uniform improvement on the entire large-scale ray
+
+Together with the certified closed interval above, the same two marked maps now satisfy
+\[
+ \kappa(F_1;a)<0.99\,\kappa(F;a)\quad(a\ge9/20),\qquad
+ \kappa(F_1;a)<0.96\,\kappa(F;a)\quad(a\ge4).
+\]
+This joins the finite interval to the large-scale regime. It is not a statement on every scale below \(9/20\), nor an optimum over all marked maps.
+
+**Forward ray.** The function \(t\mapsto\log\|F_1(e^t)\|-t/2\) is convex by the block-weight argument above and has a finite limit at \(+\infty\) by the exact leading forward block. It is therefore nonincreasing: any positive secant slope would force growth beyond its finite limit. At \(a=2\) the existing upper anchor is 45.4 and at \(a=4\) a new exact anchor is 58.6. They give respective forward bounds \(45.4\sqrt{a/2}\) and \(58.6\sqrt{a/4}\) on their entire rays.
+
+**Closed bridge.** On \([2,4]\) use the first forward bound and the repaired inverse Hilbert–Schmidt polynomial, with old norm lower bounds from exact Gram evaluations on two integer test rows per cell. In the notation above the squared comparison reduces to
+\[
+ 2\cdot99^2 L a N_F(a)N_I(a)>4540^2 H(a)D_F(a)D_I(a).
+\]
+The six cells with endpoints \(2,2.25,2.5,2.75,3,3.5,4\) pass 3,072 exact closed mixed-endpoint comparisons. Independently all 54 full-cell Bernstein coefficients of the polynomial differences are positive. Positivity is thus certified throughout the bridge, not merely at anchors.
+
+**Entire tail.** Write \(h_k\) for the nonnegative coefficients of the repaired inverse Hilbert–Schmidt square, \(k=-2,\ldots,2\). For a block-orthogonal sum the operator norm is at most the Frobenius norm of the matrix of individual block operator norms. Hence all terms below \(a^2\) can still use their Hilbert–Schmidt upper bound, while the top coefficient admits the sharper spectral upper \(\widehat h_2=3211000000\). Put \(E(a)=\sum_{k=-2}^1h_k a^{k-1}\), a nonincreasing function. Exact modal lower tests give \(\|F\|>27.5\sqrt a\), and old inverse lower bounds with squares \(\ell_1a\) and \(\ell_2 a^2\), for \(\ell_1=(4\cdot10^{22})^2\) and \(\ell_2=93000^2\). Comparing to the first inverse lower bound on \([4,M]\) gives squared inverse ratio at most \((E(4)+\widehat h_2M)/\ell_1\). On \([M,\infty)\), bounding the low terms using the first lower bound and the high term using the second gives \(E(M)/\ell_1+\widehat h_2/\ell_2\). Multiplying by the squared forward ratio upper \((58.6/(2\cdot27.5))^2\) yields strict squared bounds below \((24/25)^2\) in both ranges for \(M=10^6\). The exact replay also verifies a second cutoff \(M=1000\); neither cutoff presumes where any dominant inverse term crosses.
+
+The same pinned `--paired-witness-step` replay checks all inequalities, with floating-point proposals restricted to the witnesses and dyadic factors, and all certification done by exact integers.

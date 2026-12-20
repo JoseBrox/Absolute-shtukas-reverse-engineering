@@ -167,6 +167,82 @@ function forwardCertificate(M,S,T,upper,lower,rat=null){
  return {testScale:[String(p),String(q)],proofThreshold:String(upper),operatorInterval:[String(lower),String(upper+1n),"denominator 100"],rayleighAtTestScale:Q(y,x),certificate:{gramResidual:Q(delta,den*Z2),inverseResidualSq:Q(kerr,Z4),approxInverseHSSq:Q(inv,Z2)}};
 }
 
+function extendLargeScale(F,F1,I,S,T,g1,large,mid){
+ const pick=(G,k)=>G.filter(z=>z.eps===k),ix=G=>G.flatMap(z=>z.ix);
+ const lt=([a,b],[c,d])=>a*d<b*c, eq=([a,b],[c,d])=>a*d===b*c;
+ const n=F.length, H=g1.HS;
+ const apply=(v,M)=>M[0].map((_,j)=>sum(v.map((u,k)=>u*M[k][j])));
+ const gram=(v,G)=>{const a=Array(n).fill(0n);for(const z of G)for(const [i,t]of z.ix.entries())a[t]=sum(z.ix.map((s,j)=>v[s]*z.H[j][i]));return a;};
+ function modalLower(M,U,V,r){
+  ok(ix(U).includes(r),'bad modal seed');
+  const D=U.reduce((d,z)=>d*z.d/gcd(d,z.d),1n), x=Array(n).fill(0n);x[r]=1n;
+  for(let t=0;t<8;t++){
+   const h=gram(apply(x,M),V), y=M.map(u=>dot(u,h));
+   for(const z of U)for(const [j,i] of z.ix.entries())x[i]=sum(z.ix.map((k,h)=>y[k]*z.adj[h][j]))*(D/z.d);
+   const c=x.reduce((s,v)=>gcd(s,v<0n?-v:v),0n);ok(c>0n,'zero modal iterand');
+   for(let j=0;j<n;j++)x[j]/=c;
+  }
+  const v=apply(x,M);return Q(dot(v,gram(v,V)),dot(x,gram(x,U)));
+ }
+ const lf=modalLower(F,pick(S,-1),pick(T,0),158), li=modalLower(I,pick(T,-1),pick(S,0),234);
+ const ell1=(4n*10n**22n)**2n,ell2=93000n**2n, h2=3211000000n;
+ ok(large.forward.blocks[0].rank===0&&lt([275n**2n,100n],lf)&&lt([ell1,1n],li)
+   &&lt([ell2,1n],large.old.lower)&&lt(large.repaired.upper,[h2,1n]),'tail modal tests failed');
+ const at2=mid.anchorCertificate.find(s=>eq(s.scale,[2n,1n]));
+ ok(at2&&eq(at2.upper,[227n,5n]),'a=2 upper not established');
+ const at4=forwardCertificate(F1,S,T,5860n,0n,[4n,1n]);
+ ok(eq(at4.scale,[4n,1n])&&eq(at4.upper,[293n,5n]),'a=4 upper not established');
+ const fac=(x,k)=>k>=0?[x**BigInt(k),1n]:[1n,x**BigInt(-k)];
+ const part=x=>H.slice(0,4).reduce((a,v,i)=>add(a,mul(v,fac(x,i-3))),[0n,1n]);
+ const forward=[293n**2n,5n**2n*55n**2n];
+ function tail(M){
+  const first=mul(add(part(4n),[h2*M,1n]),[1n,ell1]), second=add(mul(part(M),[1n,ell1]),[h2,ell2]);
+  const a=mul(forward,first),b=mul(forward,second);
+  ok(lt(a,[576n,625n])&&lt(b,[576n,625n]),'all-large-scale bound failed');
+  return {split:M,inverseRatioSq:[first,second],conditionRatioSq:[a,b]};
+ }
+ const analytic=tail(1000000n), hostileTail=tail(1000n);
+ const opRows=(M,d)=>M.map(u=>u.flatMap((v,j)=>v?[[j,Number(v)/d]]:[]));
+ const tr=M=>M[0].map((_,j)=>M.map(u=>u[j]));
+ function sample(M,U,V,p,d){
+  const rows=opRows(M,d), cols=opRows(tr(M),d), a=p/100;
+  const prep=G=>G.map(z=>({...z,B:z.H.map(r=>r.map(v=>Number(v)*a**z.eps/5)),Bi:z.adj.map(r=>r.map(v=>Number(v)*a**(-z.eps)*5/Number(z.d)))}));
+  const cg=(v,G,i)=>{const w=Array(n).fill(0);for(const z of G)for(const [j,t] of z.ix.entries())
+      for(const [k,s] of z.ix.entries())w[s]+=v[t]*z[i?"Bi":"B"][j][k];return w;};
+  const sv=(v,M)=>{const w=Array(n).fill(0);for(let j=0;j<n;j++)if(v[j])for(const [k,c] of M[j])w[k]+=v[j]*c;return w;};
+  const A=prep(U),B=prep(V);let z=Array.from({length:n},(_,i)=>(i*31+17)%103-51);
+  for(let i=0;i<180;i++){z=cg(sv(cg(sv(z,rows),B,false),cols),A,true);const d=Math.max(...z.map(Math.abs));z=z.map(v=>v/d);}
+  return z.map(v=>BigInt(Math.round(v*20000)));
+ }
+ function form(v,G){const a=[0n,0n,0n];for(const z of G){const q=z.ix.map(i=>v[i]);const k=sum(q.map((w,j)=>w*dot(z.H[j],q)));ok(k>=0n,'negative Gram block');a[z.eps+1]+=k;}return a;}
+ function times(a,b){const r=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j];return r;}
+ const L=H.reduce((a,[v,b])=>{ok(v>=0n&&b>0n,'wrong HS polynomial');return a*b/gcd(a,b);},1n);
+ const H0=H.map(([v,b])=>v*(L/b)), sub=512n, D=100n*sub;
+ const ev8=(A,x)=>sum(A.map((v,k)=>v*x**BigInt(k)*D**BigInt(8-k)));
+ const lcm=(a,b)=>a*b/gcd(a,b), choose=(n,k)=>{if(k<0||k>n)return 0n;let p=1n;for(let i=1;i<=k;i++)p=p*BigInt(n+1-i)/BigInt(i);return p;};
+ function bern(A,B,L,U){
+  const n=8,d=100n,dc=Array(9).fill(0n),M=Array.from({length:9},(_,i)=>choose(n,i)).reduce(lcm,1n);
+  for(let j=0;j<=n;j++)for(let m=j;m<=n;m++)
+    dc[j]+=((A[m]??0n)-(B[m]??0n))*choose(m,j)*L**BigInt(m-j)*(U-L)**BigInt(j)*d**BigInt(n-m);
+  return dc.map((_,i)=>sum(dc.slice(0,i+1).map((v,j)=>v*choose(i,j)*(M/choose(n,j)))));
+ }
+ const bridge=[];
+ for(let [l,h,a] of [[200,225,212],[225,250,238],[250,275,262],[275,300,288],[300,350,325],[350,400,375]]){
+  const z=sample(F,S,T,a,1),y=sample(I,T,S,a,1e22);
+  const nF=form(apply(z,F),T),dF=form(z,S),nI=form(apply(y,I),S),dI=form(y,T);
+  const A=[0n,...times(nF,nI).map(v=>2n*99n**2n*L*v)],B=times(times(dF,dI),H0).map(v=>4540n**2n*v);
+  let worst=[1n,0n];
+  for(let j=0n;j<sub;j++){
+    const s=BigInt(l)*sub+j*BigInt(h-l),t=s+BigInt(h-l),v=ev8(A,s),w=ev8(B,t);
+    ok(v>w,'bridge mixed endpoint failed');if(w*worst[0]>v*worst[1])worst=[v,w];
+  }
+  ok(bern(A,B,BigInt(l),BigInt(h)).every(v=>v>0n),'independent Bernstein bridge failed');
+  bridge.push({l,h,a,worst:Q(worst[1],worst[0])});
+ }
+ return {anchor4:at4,modalRayleighSq:[lf,li],analytic,hostileTail,bridge,subcells:3072,bernsteinChecks:54,
+  certifiedInterval:['9/20','Infinity'],ratioUpper:'99/100',tailStart:4,tailRatioUpper:'24/25'};
+}
+
 function largeScaleLimit(F,F1,I,I1,S,T,hs0,hs1){
  const pick=(G,k)=>G.filter(z=>z.eps===k), ix=G=>G.flatMap(z=>z.ix);
  const pp=pick(S,1),pm=pick(S,-1),p0=pick(S,0), xp=pick(T,1),xm=pick(T,-1),x0=pick(T,0);
@@ -378,6 +454,7 @@ function main(files,modified=false){
   };
   out.modified.metricInterval=metricInterval(F,R1.F,I,S,T,g1,x,form);
   out.modified.largeScale=largeScaleLimit(F,R1.F,I,I1,S,T,g.HS[4],g1.HS[4]);
+  out.modified.largeTail=extendLargeScale(F,R1.F,I,S,T,g1,out.modified.largeScale,out.modified.metricInterval);
   out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];
  }
  return out;

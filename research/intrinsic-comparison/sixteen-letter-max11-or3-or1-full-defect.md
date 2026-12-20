@@ -1,0 +1,12 @@
+# Exact rank ten on the full fixed normal-1 and normal-3 defect
+
+**Result (F0.7a).** Keep the [one direct cross-template arrow and its signed mate](sixteen-letter-max11-or3-or1-direct-unit-return.md), together with all the frozen old arrows. On the full natural defect of the three charged normal-1 pairs and the named normal-3 donor, the form has exactly ten unit Smith factors and 122 zeros per quarter. Including all six charged normal-3 pairs gives the same ten unit factors and 287 zeros. The conclusion survives all base changes; other complement families and other arrows are outside this result. No arrow or stock is added here.
+
+Each normal-1 negative and normal-3 positive natural kernel is a rank-33 integral module, paired with the opposite natural cokernel under the true adjoint. The corresponding natural images have primitive ranks 15 and 16 in the two signs. On the six original normal-3 inputs to solved slots \(4,5,6,7,10,11\), the old raw input factors through
+\[
+ f_3=-e_{12}^{*}-e_{20}^{*}+e_{28}^{*},\qquad
+ t_3=e_1+e_5+e_9+e_{13}
+\]
+in the appropriate old target bases. In the actual normalized natural kernel the representative \(u_3=-e_{24}+e_{28}+e_{29}+e_{30}+e_{31}\) has \(f_3(u_3)=1\), so every old input from each donor is an integral multiple of one representative input. The [exact replay](sixteen-letter-max11-or3-or1-full-defect.js) solves the old comparison on the 99 literal normal-1 generators and the six representative inputs, then verifies that its entire integer residual after the frozen rank-eight pivot is zero. This proves an upper rank bound on the full natural defect, not merely on the selected test axes.
+
+The direct added term is the alternating product of the two literal functionals on the named normal-3 and normal-1 sources. On the rows \(x,w\) from the direct construction these two functionals give the identity matrix and both rows have zero old input. Consequently their plane splits integrally from the intersection of the two kernels of the functionals. The old mediated form is zero on this plane and has exactly its existing eight unit directions on the complementary summand; the direct term is exactly the unit alternating form on the plane and zero off it. This proves a sharp rank of ten, with \(4\cdot33-10=122\) or \(9\cdot33-10=287\) zeros. The four physical quarter transports give the same conclusion. Run the linked checker with Node from this directory.
