@@ -553,10 +553,27 @@ const extra=String.raw`
    }
    return {k,det,tail:M.slice(k).map(r=>r.slice(k))};
  }
+
+ function primitiveImage(F,n){
+   const dim=Math.max(F.length,n);
+   if(dim===0)return 0;
+   const square=Array.from({length:dim},(_,i)=>Array.from({length:dim},(_,j)=>F[i]?.[j]??0n));
+   const u=unit20(square);
+   ck(u.tail.every(r=>r.every(z=>z===0n)),'nonprimitive block in literal intersection census');
+   return u.k;
+ }
+ const sourceIntersection=G.map((_,t)=>{
+   ck(primitiveImage(p[t],N[t])===p[t].length&&primitiveImage(x[t],N[t])===x[t].length,'nonprimitive literal P3 or X2 basis');
+   const F=p[t].map(v=>desc(t,v));
+   return p[t].length-primitiveImage(F,KB[t].length);
+ });
+ ck(sourceIntersection.join()==='4,20,4,20,0,72,0,60','wrong typewise literal intersection');
+ const borderIntersection=R.reduce((a,j)=>a+sourceIntersection[j.a],0);
+ ck(borderIntersection===276&&(457-borderIntersection)%2===1,'wrong bordered parity census');
  const unit=unit20(C);ck(unit.k===456&&unit.det===1n&&!unit.tail.length,'old paired core is not an oriented integral unit');
  const Crecv=C.map((w,i)=>w.concat(i>=j0.p&&i<j0.p+j0.r?p[0][i-j0.p][30]:0n)).concat([pad(xc[1](er).map(y=>-y),j4.x).concat(0n)]);
  const border=unit20(Crecv,456);ck(border.k===456&&border.det===1n&&border.tail.length===1&&border.tail[0].length===1&&border.tail[0][0]===0n,'wrong actual primitive bordered profile');
- const primitiveCore={borderSmith:{units:border.k,zeros:1},determinant:String(unit.det),unitPivots:unit.k,rawUnit,pairUnit,carryUnit,peakUnit,unitNamed,upperEdits:additions.length,receiverRead:'1'};
+ const primitiveCore={sourceIntersection,borderIntersection,borderSmith:{units:border.k,zeros:1},determinant:String(unit.det),unitPivots:unit.k,rawUnit,pairUnit,carryUnit,peakUnit,unitNamed,upperEdits:additions.length,receiverRead:'1'};
  return {active,equations,nonzero,peak,cuts,ranked,rationalRank:pivots.size,receiverRanked,primitiveCore,replacedBlocks,replacementRows,replacementRank,replacementNZ,changedUpper,maxChange,rawBasisChecks,receiverRead:'1',hostileE37Commutes:true};
  })();
 
