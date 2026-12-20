@@ -59,3 +59,13 @@ For the three independent singleton cuts the join has exact rank \(7/8\).
 At the actual coefficient stage \(e=2\) for \(N=(-1,-2,-3)\), the inverse chart requires \(c_0+N_vc_1\) in \(U_v\): the next chart coefficient is in the full row. The three-row map identifies the rational two-coefficient source with the kernel of the relation \(u_1-2u_2+u_3=0\) on \(U_1\oplus U_2\oplus U_3\). The image of that relation is the join of the three \(U_i\). Hence the actual source coefficient rank is at least \(2/3\) on the shear triple, and exactly \(5/8\) on the split triple. The gap is at least \(1/24\), despite the equivariant identification of every pair diagram. At every admitted odd prime the same bound follows from preservation of ranks and inclusion of the reduced intersection in the actual intersection of the reductions; on the split side reduction is exact on its finite partitions. At \(2\) the frame directions collide and the example is not an admitted residue comparison.
 
 This rank calculation uses a sign-only sibling of the earlier finely quantized example. It neither gives the exact shear-triple join nor concludes that three positive cuts alone cannot share a partition.
+
+### The moving output itself separates the two records
+
+Let \(a=r(U_1\cap U_2\cap U_3)\) and \(u=r(U_1\vee U_2\vee U_3)\). In the shear triple, use the common \(W\)-cut at \(\Phi^{-1}(2/3)\), of rank \(1/3\). Each \(U_i\) meets it in rank \(5/18\), so intersecting the three inside it gives \(a\ge3(5/18)-2/3=1/6\). The split record instead has \(a=1/8\) and \(u=7/8\).
+
+At the actual transverse direction \((0,1)\), the output ranks at integer levels \(3,2,1,0\) are
+\[
+  a,\qquad 3/2-u-a,\qquad u,\qquad 1.
+\]
+At level 3 there is one coefficient constrained to the triple intersection. At level 2 the coefficient space is the two-row kernel computed above, and the kernel of evaluation is the remaining single coefficient in the triple intersection. At level 1 the three distinct frame points allow interpolation; evaluation at the fourth, transverse point is a linear combination of the three allowed coefficient values with nonzero coefficients, so its image is their join. At level 0 a cubic vanishing at all three frame points can take any value at the transverse point. The mean is therefore \(3/2\), and the centered variance is \(9/4-2u+2a\). It is \(3/4\) for the split record and at least \(11/12\) for the shear record. Thus even the actual moving output variance differs by at least \(1/6\) despite pairwise diagram equivalence. The source compares the record's own output, so this is not a contradiction to its moving-node theorem.
