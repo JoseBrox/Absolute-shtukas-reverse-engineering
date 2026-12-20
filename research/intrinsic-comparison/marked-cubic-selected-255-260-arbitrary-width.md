@@ -47,3 +47,5 @@ Indeed the sharp supremum of \(C(s)^{t+1}/B(s)\) on the designated short band is
 Each chosen place supplies exactly two units before clipping, since \(u\) has order one and \(b,c,2\) are units there. Thus \(R_{\rm clip}\ge(2/3)\log(pq)>h-\delta h_y\). This verifies both conclusions **without invoking** either source theorem on this witness.
 
 The [exact hostile replay](../../computations/check_marked_cubic_all_frame_selector.py) checks the finite/all-frame optimization on the old small cubic fixture, and is not an evaluation of either released cutoff. The existence argument, not the toy arithmetic input, gives the proof-selected witness above.
+
+[Quantitative refinement: three split places of one auxiliary prime](marked-cubic-three-sibling-auxiliary-prime.md).
