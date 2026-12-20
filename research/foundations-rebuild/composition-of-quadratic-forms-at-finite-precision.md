@@ -64,7 +64,11 @@ by the trace norm inequality. Take a nonzero minor of order $l$ equal to this ra
 $$
              b\ge l\left(1-\frac{\log(8T)}{\log M}\right).
 $$
-This gives the lower exponent since $d>t$. The use of a minor avoids any need to bound the error operator norm by the target on all coordinates.
+This gives the lower exponent since $d>t$. There is a modest finite-size strengthening when \(4\mid M\) and \(M>4\): extract the factor \(4\) on each row of \(4G+MZ\) and apply the same minor lemma with modulus \(M/4\). For \(b\le l\) the nonzero minor is divisible by \(4^b M^{l-b}\), so
+\[
+ b\ \ge\ l\,\frac{\log M-\log(8T)}{\log M-\log4}.
+\]
+This does not change the exponent. Xavier Callens's [independently replayed Lean support](lean/ap-007-6d/README.md) formalizes the doubled product, trace–rank and minor divisibility, including this Gram-slice specialization. The asymptotic theorem remains a paper proof. The use of a minor avoids any need to bound the error operator norm by the target on all coordinates.
 
 **Integral upper bound.** The integral two-cut decomposition of $X$ in [AP-007.6c §2](the-plane-and-two-ranks-over-finite-rings.md#2-bounds-which-need-no-plane) has total size $N^{\sqrt2+o(1)}$. Substitute $x_i y_j x_k y_l$ and sum the entries. Each rank-one matrix term, on either cut, gives a product of two bilinear forms. Multiply one factor by $T/2$ and use the doubled product rule to obtain exponent at most $\sqrt2$, even with $E=0$.
 
