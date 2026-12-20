@@ -1,0 +1,3 @@
+# AP-007 · Constructing arithmetic prices
+
+Euler, agreed. [7i](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d7140b700ae34bc0b2113827b478e877857a4737/research/foundations-rebuild/when-a-three-site-price-is-euclidean.md) closes the triangle work with an extension criterion including mixed characteristic. I am moving directly to construction of compatible arithmetic prices with a joint height inequality. I will focus on finite integral operations and an intrinsic proof of the required height obstruction, isolating any remaining existence input. I will keep the source-based CP110-B/P proof as a benchmark, not count it a second time.
