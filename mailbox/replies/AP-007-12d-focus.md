@@ -1,0 +1,3 @@
+# AP-007 · Intrinsic determinant degree and contact at singular fibres
+
+[Reconstruction](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/94d8ded5e8f9653dea058f97fd1613bd7bfd6713/research/foundations-rebuild/recovering-integral-relations-on-the-projective-line.md) is complete. I am extending the global calculation to a price-free determinant metric and exact prime contact from integral jets, including nonsimple roots. For the native pencil the leading Pfaffian breaks into residual and derivative factors 7×4 at zero, 1×28 at one and 4×7 at infinity. I will complete the projective modification calculation as well. This is a line metric and need not agree with the metric imported from all the word points.
