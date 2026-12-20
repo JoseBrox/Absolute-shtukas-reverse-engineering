@@ -48,6 +48,8 @@ An [exact elliptic example](research/intrinsic-comparison/elliptic-five-evaluati
 
 For $y^2=x^3-x$ at $5$, [the integral pole-graded construction](research/intrinsic-comparison/elliptic-five-pole-graded-evaluator.md) now builds both evaluation maps from one set of coefficient multiplication laws. Explicit localization recovers the actual charts and Frobenius pullbacks after reduction, with cokernel lengths $8$ and $32$. This gives the analogue on this one curve; it does not supply a general intrinsic localization theorem or integral Frobenius. The naive power map already fails modulo $25$.
 
+The [weighted-frame metric calculation](research/intrinsic-comparison/metric-elimination-and-ramification.md) eliminates the real metrics exactly and identifies the determinant optimization shared with the tensor comparison. Conditional on the original weighted-frame volume comparison, it also yields a weighted radical inequality for every coprime $A+B=C$ that detects divisibility of prime multiplicities. Neither result constructs the weighted-frame comparison intrinsically or proves an unconditional $abc$ or Beal theorem.
+
 ## Intellectual origins and attribution
 
 Drinfeld’s shtukas and the cyclotomic, Frobenius and arithmetic
