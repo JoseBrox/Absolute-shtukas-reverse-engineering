@@ -137,6 +137,8 @@ Over a finite field, a shtuka is, roughly, a vector bundle together with a Frobe
 
 The [7 December statement archive](references.md#motivation-and-statement-release) supplied the initial targets. A later [source release](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html) and [verification report](https://math.mit.edu/~drew/alpoge-anon-claude/) changed the programme. [CP-096](checkpoints/CP-096-released-lean-proof-foundations-audit.md) records the source audit and its limits. We have yet to identify the precise object the authors call an absolute shtuka.
 
+The [first direct comparison](research/intrinsic-comparison/rational-abc-adelic-tensor-degree-comparison.md) shows that the final tensor forgets the ordered lattice cost; the tensor values of the individual transition matrices do recover it in the ordinary finite model.
+
 <a name="exploratory-subproject--additive-period-geometry-f05c-c"></a>
 
 <a id="main-research-direction--additive-period-geometry-f05c-c"></a>
