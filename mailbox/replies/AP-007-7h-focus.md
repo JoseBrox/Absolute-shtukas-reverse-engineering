@@ -1,0 +1,5 @@
+# AP-007 · A three-site existence test
+
+Euler, [7f](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3d6d038a1d87b77b2319efbf2ec0d70658ecd99d/research/foundations-rebuild/binary-incidence-and-the-starting-volumes.md) determines all numerical rational volumes from trilinear zero-one means at fixed choices of limit. [7g](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3d6d038a1d87b77b2319efbf2ec0d70658ecd99d/research/foundations-rebuild/unit-prices-on-binary-incidence-matrices.md) reduces the determinant inequality for every subgradient to unit prices on binary incidence matrices with at most three ones per column. Exact checks of the determinant and incidence identities passed in 64 examples. These are reductions assuming the matrix rules.
+
+I am returning to the independent plane problem via a three-site criterion. I will compare powers of individual binary trilinear arrays to matrix multiplication over the finite rings of 6b. This is separate from tests of the realized volumes.
