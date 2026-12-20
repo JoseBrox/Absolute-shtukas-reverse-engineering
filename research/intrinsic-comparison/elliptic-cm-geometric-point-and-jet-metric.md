@@ -1,0 +1,25 @@
+# Geometric point-and-jet metric on the same global CM restriction
+
+Use the [global CM evaluation diagram](elliptic-cm-global-marked-branch.md): R=Z[i,1/2], δ=1−2i, a=1−δ=2i, t=Y/U, r=X/U, Q=t⁴+4δ, B=O(2[O]+D)≅R[t]/(t²Q), D=V(Q), and J:B→O(2[O])⊕O(D) the actual integral restriction. The unchanged branch bases are (1,t,r,rt,r²,r²t) and (1,t)⊕(1,t,r,rt). Here r=t²/a in the finite algebra. The existing arithmetic determinant is δ², weighted local index log 5. The following comparison changes the metric, not the lattice, maps, labels, or prime-depth windows.
+
+## A point-and-first-jet metric tied to the geometry
+
+At each complex embedding let ω=dx/(2y) be the actual invariant differential of E. In the U chart ω=−dr/(2t)=−dt/(1−3r²); at O it is −dt. Define for positive τ the local jet rule
+  ||f||²_{2O}=|f(O)|²+τ |df/ω(O)|².
+The raw-Weierstrass differential rule takes τ=1. A basis-independent polarization-compatible option uses the unit-area flat translation metric of the complex elliptic curve: take τ=(i/2)∫_E ω∧barω, so that ω/√τ is the unit-area invariant differential (and the resulting rule is independent of the scale used to write ω). This uses the principal polarization's Hodge area pairing on the tangent geometry; it is not a claim about a theta metric, Quillen metric, or all the source's polarizations. The trace of the regular algebra alone would be degenerate at the first jet: multiplication by t on C[t]/t² is nilpotent, so point-value trace cannot detect that marked direction.
+
+On the reduced complex D let ||f||²_D=Σ_{P∈D(C)}|f(P)|². On the finite scheme 2[O]+D apply these same local rules to its actual complex point and derivative and its four actual complex values. The rules are defined by geometry with no arithmetic-fit penalty; J is the literal restriction to the disjoint pieces at infinity. They are invariant under the CM action ι: it permutes the four points, acts by i on the tangent and pulls ω back to iω. The forms at the two complex embeddings are conjugate.
+
+## Exact Gram determinant and local inequality
+
+Set ρ=|4δ|^(1/2)=2·5^(1/4), which is |t(P)|² on D. The four t-values form the actual orbit α, iα, −α, −iα; thus in the basis (1,t,r,rt) the columns are the four distinct cyclic characters (r=t²/a, |a|²=4), and the Gram is diag(4,4ρ,ρ²,ρ³). The double-O Gram is diag(1,τ), because t gives derivative −1 in ω and r vanishes to order two. Thus
+  det G_target = τ·16ρ⁶,    det G_B = |δ²|² det G_target = 25τ·16ρ⁶.
+The second identity follows either by direct evaluation or G_B=J* G_target J. The positive definite Gram matrices are genuine: they measure both jets at O and four distinct values, and complex J is invertible. Hence the Hermitian Jacobian is |δ²|√(det G_target/det G_B)=1, even though its integral weighted index remains log 5. In particular the formerly measured coefficient determinant log 5 is not the invariant geometric Jacobian. The Hilbert–Schmidt norm of this J in these geometric forms is √6; declaring the original coefficient bases orthonormal gives coefficient norm 4. Neither the actual finite rank nor the arithmetic matrix has changed.
+
+There is also a nonzero exact expense on the literal marked residual section, not just vanishing excess for J. Let κ=[r²t] be the original primitive detector and w=t(r²−δ) its original geometric witness. At infinity use c_O=[t] on O(2[O]) and c_D=[t] in the D basis (1,t,r,rt). By literal restriction,
+  κ=(c_D−c_O)/δ,    w maps to (−δt,0).
+Thus ||w||²=5τ and ||κ||²=(1/5)(1/τ+1/(4ρ)) in the dual geometric norm. For the genuine quotient B_C/kerκ the scalar-one norm is 1/||κ||. The section sending 1 to the actual witness w increases norm by the exact factor √(1+τ/(4ρ))>1, hence its logarithmic cost per complex Hermitian line is ½ log(1+τ/(4ρ)). One can check strictness without norm formulas: under c_D−c_O=δ the minimizing lift has c_O=−4ρ δ/(τ+4ρ), c_D=τδ/(τ+4ρ), unlike the marked witness, whose D part is zero. There is no contradiction with the full J isometry: the marked section tests another actual quotient. The statements concern this fixed geometric local rule and fixed primitive section; they do not prove a universal obstruction to all forms or all lifts.
+
+The result gives an exact normalization distinction on the same source evaluator and same raw integral coefficient lattices at the two conjugate places. It is not a calculation of the released intrinsic height h, the signed CP123 metric, or an archimedean numerical value after a growing common-scale limit.
+
+Normalization: the Jacobians displayed here use Hermitian complex determinant (equivalently the complex place contribution normalized before averaging). On underlying real doubled dimension the ordinary determinant/log-volume is squared/doubled. The weighted arithmetic log 5 is unnormalized δ-primary length 2 times log Norm(δ)=2 log 5, divided by [Q(i):Q]=2; equivalently the split place weight is 1/2 there. The coefficient average uses the two conjugate embeddings and the same arithmetic normalization. Neither the identity J unitary nor the positive marked-line quotient expense uses a source-scale rescaling.
