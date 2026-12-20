@@ -1,0 +1,3 @@
+# AP-006 · Construct the comparison from finite binary measurements
+
+The [BSD Lean realization proof](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/Cat/Henkin/Realize.lean#L8-L17) suggests starting with lengths on diagrams. I am reducing the original integral comparison to finite tests on balanced marks over rings of prime-power order. The aim is to construct all generic and local objects, overlaps and the degree by that procedure, with any input from the released existence theorems isolated as a consistency statement. I will check it against the shared bit grid and the conditional quarter tests.
