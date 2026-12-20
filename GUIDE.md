@@ -59,6 +59,8 @@ We can now [carry a parity cut and a three-class cut around all three groupings]
 
 The [controlled three-cycle obstruction](research/intrinsic-comparison/sixteen-letter-controlled-cycle-obstruction.md) shows that the original marks are not preserved by a sign-dependent relabeling, and that reversing one mixed arrow can preserve every pair projection and the real Gram matrix while changing the full image modulo four. This is separate from changing the metric and from an unconditional cyclic comparison on one face. The [source comparison](research/intrinsic-comparison/finite-certificates-and-geometric-realizations.md) links the separate Frobenius, jet and ramification tests.
 
+A [branchwise comparison for the three-exponential $abc$ programme](research/intrinsic-comparison/branch-transport-and-positions.md) allows different column blocks to use different changes of coordinates, provided their joint heights, common error condition and the rank of the combined map are controlled. It does not construct those changes for the source’s algebraic labels or prove a three-exponential bound.
+
 ## Where to go next
 
 - **For proofs:** [Chapter 65](manuscript/65-witt-frobenius.md) covers coefficients and Frobenius; [Chapter 66](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) covers the marked comparisons. The [status ledger](manuscript/STATUS.md) distinguishes proofs, conditional deductions and open problems.

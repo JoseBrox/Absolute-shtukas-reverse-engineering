@@ -61,6 +61,8 @@ The [controlled three-cycle obstruction](./sixteen-letter-controlled-cycle-obstr
 
 Three exact tests of the geometric and analytic interfaces are [a labelled nonabelian Frobenius comparison](./labelled-frobenius-and-inertia.md), [a quaternion example of the two-band jet comparison](./quaternion-three-band-jets.md), and [finite-depth normalization under ramification](./ramified-frobenius-reductions.md). They keep the specified maps and expose what the invariants forget. They do not prove the uniform analytic bound or general descent.
 
+A [branchwise comparison for the three-exponential $abc$ programme](branch-transport-and-positions.md) allows different column blocks to use different changes of coordinates, provided their joint heights, common error condition and the rank of the combined map are controlled. It does not construct those changes for the source’s algebraic labels or prove a three-exponential bound.
+
 ## Effect on the research plan
 
 Do not move the original sixteen-letter comparison from first place. Extend its acceptance tests rather than reducing its domain. On each proposed comparison, record separately:
