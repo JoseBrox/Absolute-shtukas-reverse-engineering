@@ -1,6 +1,6 @@
-# A six-donor lower bound for the original signed comparison
+# A seven-donor lower bound for the original signed comparison
 
-With the original fourth projection fixed, a full marked second comparison for all 24 exceptional matched-sign pairs requires at least six matched-sign pairs from the 46 approved clean classes. Five suffice for a weaker collection of rank tests, but both five-donor choices that pass those tests fail a projected intersection test. The result does not construct an isomorphism with six donors or rule out other original inventories, unmatched signs, or changes to the earlier projections.
+With the original fourth projection fixed, a full marked second comparison for all 24 exceptional matched-sign pairs requires at least seven matched-sign pairs from the 46 approved clean classes. Five suffice for the unprojected rank tests, but the projected sums eliminate both such choices, and an intersection with the kernel of the fourth projection eliminates the last six-donor choices. The result does not construct an isomorphism with seven donors or rule out other original inventories, unmatched signs, or changes to the earlier projections.
 
 ## 1. Objects, original inventory, and carries
 
@@ -100,6 +100,38 @@ A4 and W values below are paired signed source rank minus target rank. The certi
 | 1,2,12,4 | 24 | 0 | 5 | 90 |
 | 1,2,12,6 | 24 | 0 | 1 | 18 |
 
+## The exact six-donor census and genuine fourth-head image tests
+
+Let P=A3, X=A2. Keep the notation and score of the five-donor analysis above. The mandatory A4 balance and score excess are exact integer tests. On six slots, the excess above six minimum scores is bounded by 6·168−24·32=240. Enforcing this with the exact class capacities and A4 equality leaves 91 multisets. Checking all 8,256 relative two-meet sums leaves 11.
+
+For a marked relative subspace S_P and its counterpart S_X, fourth-head commutation makes an actual second-head unit inject q4(S_P) into q4(S_X). Apply this to these two words (replace P by X on the target):
+
+- S_P=(P∩A1∩A12)+(P∩A4∩A5∩A12).
+- S′_P=(P∩A1∩A9∩A12)+(P∩A4∩A5∩A9∩A12).
+
+The actual image ranks use q4 in the primal and I−q4ᵗ in the genuine dual. The first test alone leaves five menus including one with charges −2,+6 in the two tests. Both tests together leave precisely the following four physical multisets, with zero charge in both tests:
+  
+- Four A=[1,7,2,8], and any two types from J=[3,15,5,1], J′=[3,15,5,7] (three multisets);
+- Three A, one A′=[1,7,2,15], and two J.
+
+The actual capacities are four cosets each of A,A′,J,J′, so these four candidates are not artifacts of unlimited duplicate weights. All 46 classes were included (660 original clean cosets per sign, pairwise disjoint and avoiding the 96 original exceptional graph frames). Omitting a previously reserved clean slot cannot undo this lower bound.
+
+## The terminal kernel test, and why it is not a complementary-image calculation
+
+Put U_P=(P∩A1∩A4)+(P∩A12), and similarly U_X. The desired unit must inject U_P∩ker(q4) into U_X∩ker(q4). This follows by forward carry on all named K₂ marks and commutation with fixed q4. It does not require U_P or U_X to be q4-invariant. In particular use the **true intersection with ker(q4)**, not (I−q4)(U_P), which is generally a different space.
+
+The two exact kernel ranks in each sign, found from the raw equations, are:
+
+| Packet | Primal source→target | True dual source→target | Paired charge |
+|---|---:|---:|---:|
+| each of the 24 accepted E gauges | 1→0 | 6→8 | −1 |
+| A or A′ | 0→0 | 24→24 | 0 |
+| J or J′ | 0→0 | 24→0 | +24 |
+
+For each row, use the actual word basis obtained from root-difference lines or component indicators in the true dual. The independent computation finds the kernel twice. First, over F2, it forms the synchronized row reduction on pairs (u,q4u), starting with an actual basis of U; every row with zero second coordinate yields an explicit independent kernel vector in U, which is tested against the actual q4. Second, over the integers, the sum generator matrix is primitively reduced to an integer basis of U by unit row operations. These operations are tracked. Apply actual q4 to this basis, and do unit-pivot row elimination on the image matrix while carrying the same integral operations on the basis of U. The zero-image residual vectors in U are the exact kernel basis; all are checked to be annihilated by q4 and to generate a primitive lattice. The nonzero Smith invariants of the image are all 1, with zero integer Schur block. This holds not only on the four final menus, but for all three tested word operations on each E raw gauge and all 12 participating clean types, in both signs.
+
+For each positive chart, the relative intersections are zero, an edge line, or the whole block. A spanning forest proves primitivity of sums of edge lines. On the true dual, the relative intersections have bases of component indicators, omitting the component containing the base vertex. For a sum from two partitions, negate the second set of indicator columns. Each row has at most one +1 and one −1, so a square minor is 0 or ±1: expand along a row of support at most one, or use the zero row sums when all rows have both entries. This proves primitivity, and the same partition equations describe the actual relative intersections after reduction. Thus the original U basis reduces to the actual sum of the reduced relative cuts. Since q4(U) is primitive and the tracked unit elimination exhibits U→q4(U) as an identity block and zeros, the kernel of this restriction also commutes with reduction at every prime and every depth. Its capped length is h times the displayed rank. The same applies to the two earlier image tests, by their own exact integral certificates. Thus all eliminations of the six-donor menus hold over Q, over every residue field, and on literal finite-length marked comparisons at every prime and depth h>0. The final strict charge on each of the four menus is 24·(−1)+2·24=24, or excess source length 24h at depth h. Consequently **at least seven** whole paired approved clean donors are necessary for the fixed 24 E pairs. No positive comparison on seven is inferred.
+
 ## Replay
 
 Run the [exact replay](sixteen-letter-clean-donor-lower-bound.js) from this directory with Node 18 or later. It reconstructs the raw rank tables and projected sums from the three existing source replays, rather than reading the table printed above.
@@ -110,3 +142,5 @@ node sixteen-letter-clean-donor-lower-bound.js \
   sixteen-letter-degree-one-clean-orbit-fourth-head-unit.js \
   sixteen-letter-degree-one-joint-first-fourth-conjugation.js
 ```
+
+The [independent integral replay](sixteen-letter-clean-donor-lower-bound-independent.js) additionally checks primitive image and kernel bases in the original coordinates. It takes the same inputs, with `sixteen-letter-degree-one-clean-orbit-sharp-boundary.js` inserted before the joint-conjugation script. It verifies the projected discrepancies (4h) and (24h) at every prime-power depth (h) through integral unit pivots and zero residual matrices.

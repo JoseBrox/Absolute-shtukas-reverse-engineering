@@ -96,6 +96,41 @@ assert([a,b,b2].every(i=>H[i].actualQ4),"actual frozen map not loaded");
 const WQ=[[1,12],[4,5,12]], Eproj=E.map(B=>Qcut(WQ,B)), ABproj=[H[a],H[b],H[b2]].map(B=>Qcut(WQ,B));
 assert(Eproj.every(v=>v.join()==="9,4,10,13")&&ABproj.map(x=>x.join()).join(";")==="0,0,24,48;0,0,52,0;0,0,52,0","frozen q4 obstruction");
 assert(ABproj.slice(1).every(x=>24*minus(Eproj[0])+4*minus(ABproj[0])+minus(x)===4),"five-donor failure");
+
+// Seven-donor lower bound: extend the same exhaustive tests to six.
+let sixFirst=0; const sixCut=[];
+function seek6(k,L,y,s){
+ const n=6-L.length;
+ if(y-24*n>-48||y+48*n< -48)return;
+ if(!n){if(y!==-48)return;sixFirst++;
+  for(let u=0;u<128;u++)for(let v=u;v<128;v++)
+   if(L.reduce((q,i)=>q+cut(D[i+1],u,v),24*cut(D[0],u,v))>0)return;
+  sixCut.push(L);return;
+ }
+ for(let i=k;i<H.length;i++){
+  const c=col[i];
+  if(s+c.certificate+168<=240&&L.filter(j=>i===j).length<c.count)
+   seek6(i,[...L,i],y+c.A4,s+c.certificate+168);
+ }
+}
+seek6(0,[],0,0);
+assert(sixFirst===91&&sixCut.length===11,"all six-donor unprojected tests");
+const witnesses=[[[1,12],[4,5,12]],[[1,9,12],[4,5,9,12]],[[1,4],[12]]];
+const wsIndex=[[33,38],[49,54],[3,32]];
+const PE=witnesses.map(W=>E.map(B=>minus(Qcut(W,B))));
+assert(PE.every((v,i)=>v.every(n=>n===[2,3,0][i])),"all original E q4 witness ranks");
+const q1s=new Map();
+for(const i of new Set(sixCut.flat())){
+ assert(H[i].actualQ4,"unknown q4 in six-donor survivor");
+ q1s.set(i,witnesses.map(W=>minus(Qcut(W,H[i]))));
+}
+const sixPost=sixCut.filter(L=>[0,1].every(j=>L.reduce((s,i)=>s+q1s.get(i)[j],24*PE[j][0])<=0));
+assert(sixPost.length===4,"two projected cuts leave four six-donor candidates");
+let sixKernel=sixPost.map(L=>{
+ const [u,v]=wsIndex[2], val=(r,z)=>cut(r,u,v)-z;
+ return L.reduce((s,i)=>s+val(D[i+1],q1s.get(i)[2]),24*val(D[0],PE[2][0]));
+});
+assert(sixKernel.every(x=>x===24),"all remaining six-donor menus fail actual kernel cut");
 const cmp=(a,b)=>{for(let i=0;i<4;i++)if(a[i]!=b[i])return a[i]-b[i];return 0;};
 const xor=(f,l)=>f.reduce((z,x,i)=>z^((l>>i)&1?x:0),0),comp=(f,g)=>g.map(v=>xor(f,v));
 const perm=a=>!a.length?[[]]:a.flatMap((x,i)=>perm(a.filter((_,j)=>i!==j)).map(s=>[x,...s]));
@@ -113,5 +148,5 @@ for(let i=0;i<physical.length;i++){
  for(const Y of [...res,...physical.filter((_,j)=>i!==j)])assert(flat(Y).every(r=>!F.has(r)),"forbidden physical overlap");
 }
 return {cleanClasses:H.length,cleanCosets:H.reduce((q,z)=>q+z.count,0),col,ecert,physical:physical.map(a=>a.map(o=>o[0])),
- fiveBeforeAllCuts:first,fiveAfter:feasible.map(L=>L.map(i=>H[i].rep)),weakN,weakMax,weakEq,Eproj:Eproj[0],ABproj};
+ fiveBeforeAllCuts:first,fiveAfter:feasible.map(L=>L.map(i=>H[i].rep)),weakN,weakMax,weakEq,Eproj:Eproj[0],ABproj,sixFirst,sixUnprojected:sixCut.length,sixPost:sixPost.map(U=>U.map(i=>H[i].rep)),sixKernel};
 }
