@@ -208,3 +208,23 @@ The ratios of total operator norms satisfy
   \frac{\|F_1^{-1}\|}{\|F^{-1}\|}<0.936+\frac{6.2\cdot10^{22}}{L\sqrt K},
 \]
 where \(L=90000\), or \(2\cdot10^{21}\) if the inverse extreme is not the indicated exception. The products are below \(0.963\) at \(K=10^{40}\) and below \(0.960\) at \(K=10^8\) in the nonexceptional case. On strict power rays \(K\) tends to infinity. After dividing by their largest supported amplitude, the forward and inverse representations converge to their nonzero leading block or blocks, since amplitude quotients are powers of the ray parameter times constants. Thus the condition ratio itself has a limit, at most \(0.95472\), including ties between the two forward fallback blocks. Exact dyadic positive-definite certificates at two precisions and independently seeded integer Rayleigh rows check the modal cuts. Numerical searches near weight ties were exploratory only.
+
+## One tied endpoint, with whole two-block operators
+
+**Substantial exact tie extension.** Along an independent power ray where exactly one endpoint has an adjacent tie of exponents and the other endpoint's exponents are strictly ordered, the limiting repaired-to-old condition ratio is strictly below \(1989/2000=0.9945\). The two equal exponents can have arbitrary positive prefactors. Finite near-ties and simultaneous endpoint ties are not covered by this statement.
+
+At a source-minimum or target-maximum tie, the forward leading operator has two blocks with a common domain or a common range, and the inverse leader is a singleton. A source-maximum or target-minimum tie reverses these roles. The only possible missing extreme is the identically zero forward \(-\to+\) block. In that case the forward fallback is either the usual two orthogonal contenders or a common two-block operator and a singleton on disjoint domain and range. The lower-output/higher-input cross term cannot have the same leading exponent. All of these fallback blocks are unchanged, so their entire leading operator is unchanged, including when competitors tie. A genuinely shared domain or range is **not** estimated by the maximum of individual block norms.
+
+For a shared-domain operator the squared numerator is the sum of output-Gram squares, with the input Gram as denominator. For a shared-range operator use its adjoint: its squared numerator uses the inverse input Grams, with the inverse shared-output Gram as denominator. After harmless block normalization, either case has a common positive Gram \(G\) and an affine numerator \(Q(\theta)\), where the closed interval \(0\le\theta\le1\) covers all relative positive prefactors and the pure-block endpoints.
+
+On each certified cell choose an integer vector \(x\) and write \(\ell(\theta)=x^{\mathsf T}Q_{\mathrm{old}}(\theta)x/(x^{\mathsf T}Gx)\). Check the strict matrix inequality
+\[
+ c^2\ell(\theta)G-Q_{\mathrm{new}}(\theta)\succ0
+\]
+at both endpoints by exact integer residual bounds on dyadic factors. The matrix is affine for this fixed \(x\), so positivity on the whole cell follows from convexity. Any excluded directions are entire orthogonal Gram components on which both old and new positive semidefinite forms vanish; they cannot change either norm. Floating-point candidates supply no proof inequalities.
+
+The exact replay covers all 18 forward two-block operators (8 literal identities, 10 strict certificates with \(c=17/16\)) and all 18 inverse two-block operators (with \(c=39/40\)). Strict certificates include both pure-block endpoints; unchanged operators already have ratio one. The preceding singleton bounds give
+\[
+  (17/16)\cdot0.936=(39/40)\cdot1.02=1989/2000 .
+\]
+This covers all actual leading cases with exactly one tied endpoint and establishes the claimed limit via convergence after leading-amplitude normalization.

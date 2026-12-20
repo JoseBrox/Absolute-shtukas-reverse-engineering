@@ -195,6 +195,115 @@ function verifySeparatedCones(F,F1,I,I1,S,T,f1,g1){
   exceptionalInverseLeaderExcluded:{gap:'1e8',bound:other}};
 }
 
+
+function certifyTiedStars(F,F1,I,I1,S,T,hostile=false){
+ const pick=(G,k)=>G.filter(z=>z.eps===k), ix=G=>G.flatMap(z=>z.ix),abs=x=>x<0n?-x:x;
+ const lcm=(a,b)=>a*b/gcd(a,b),tr=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+ const scale=(M,c)=>M.map(r=>r.map(x=>x*c)),sq=(x)=>x*x;
+ function gram(G,inv){
+  const J=ix(G),D=inv?G.reduce((d,z)=>lcm(d,z.d),1n):1n,K=new Map(J.map((i,j)=>[i,j]));
+  const H=Array.from({length:J.length},()=>Array(J.length).fill(0n));
+  for(const z of G)for(const [i,t]of z.ix.entries())for(const [j,s]of z.ix.entries())
+    H[K.get(t)][K.get(s)]=inv?z.adj[i][j]*(D/z.d):z.H[i][j];
+  return {H,D,J};
+ }
+ const years=[{kind:'F',M:F,M1:F1,U:S,V:T,c:[17n,16n],nor:[31,28,1,25,32,21,19,22,24].map(BigInt)},
+              {kind:'I',M:I,M1:I1,U:T,V:S,c:[39n,40n],nor:[7n*10n**21n,4n*10n**22n,10n**5n,4n*10n**22n,5n*10n**22n,16n*10n**21n,5n*10n**21n,7n*10n**21n,2n*10n**21n]}];
+ const out=[];
+ function numericChol(A,n){
+  const L=Array.from({length:n},(_,i)=>new Float64Array(i+1));
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
+   let v=A[i][j];for(let k=0;k<j;k++)v-=L[i][k]*L[j][k];
+   if(i===j){if(!(v>0&&Number.isFinite(v)))return null;L[i][i]=Math.sqrt(v);}
+   else L[i][j]=v/L[j][j];
+  }return L;
+ }
+ function solve(L,v){
+  const n=v.length,y=new Float64Array(n),x=new Float64Array(n);
+  for(let i=0;i<n;i++){let z=v[i];for(let j=0;j<i;j++)z-=L[i][j]*y[j];y[i]=z/L[i][i];}
+  for(let i=n-1;i>=0;i--){let z=y[i];for(let j=i+1;j<n;j++)z-=L[j][i]*x[j];x[i]=z/L[i][i];}return x;
+ }
+ function pd(A){
+  const n=A.length,D=A.reduce((d,r,i)=>r[i]>d?r[i]:d,0n);
+  if(D<=0n)return null;
+  const L=numericChol(A.map(r=>r.map(x=>Number(x)/Number(D))),n);if(!L)return null;
+  const W=Array.from({length:n},(_,i)=>new Float64Array(i+1));
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let v=+(i===j);for(let k=j;k<i;k++)v-=L[i][k]*W[k][j];W[i][j]=v/L[i][i];}
+  const Z=2n**(hostile?24n:30n), Z2=Z*Z, Z4=Z2*Z2, round=r=>Array.from(r,x=>BigInt(Math.round(x*Number(Z))));
+  const u=L.map(round),v=W.map(round), E=Array(n).fill(0n);let inv=0n,kerr=0n;
+  for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
+   let f=0n,g=0n;for(let k=0;k<=j;k++)f+=u[i][k]*u[j][k];for(let k=j;k<=i;k++)g+=v[i][k]*u[k][j];
+   const err=abs(A[i][j]*Z2-D*f),e=g-BigInt(i===j)*Z2;
+   E[i]+=err;if(i!==j)E[j]+=err;kerr+=e*e;inv+=v[i][j]*v[i][j];
+  }
+  const r=E.reduce((v,w)=>v>w?v:w,0n);
+  if(!(10000n*kerr<Z4&&10000n*r*inv<9801n*D*Z4))return null;
+  return {gramResidual:Q(r,D*Z2), inverseResidualSq:Q(kerr,Z4)};
+ }
+
+ for(const sys of years){
+  const G=Array.from({length:3},(_,k)=>[pick(sys.U,k-1),pick(sys.V,k-1)]),cache=new Map();
+  function single(i,j,side){
+   const key=[i,j,side].join();if(cache.has(key))return cache.get(key);
+   const U=G[i+1][0],V=G[j+1][1],ui=ix(U),vi=ix(V),base=sys.nor[(i+1)*3+j+1];
+   const B=ui.map(k=>vi.map(l=>sys.M[k][l])),B1=ui.map(k=>vi.map(l=>sys.M1[k][l])),same=B.every((r,i)=>r.every((x,j)=>x===B1[i][j]));
+   let A,A1,fixed,other;
+   if(side==='source'){A=B;A1=B1;fixed=U;other=gram(V,false);}
+   else{A=tr(B);A1=tr(B1);fixed=V;other=gram(U,true);}
+   const hrows=other.H.map(r=>r.flatMap((v,k)=>v?[[k,v]]:[]));
+   function square(A){
+    const P=A.map(r=>{const v=Array(r.length).fill(0n);for(let i=0;i<r.length;i++)if(r[i])for(const [j,x]of hrows[i])v[j]+=r[i]*x;return v;});
+    return P.map(r=>A.map(s=>dot(r,s)));
+   }
+   const z={a:square(A),b:same?null:square(A1),D:other.D*base*base,fixed,same};
+   cache.set(key,z);return z;
+  }
+  for(const side of ['source','target'])for(const u of [-1,0,1])for(const [v,w]of [[-1,0],[-1,1],[0,1]]){
+   const pair=side==='source'?[[u,v],[u,w]]:[[v,u],[w,u]];
+   const s0=single(...pair[0],side),s1=single(...pair[1],side);
+   if(s0.same&&s1.same){out.push({kind:sys.kind,side,u,v,w,identity:true});continue;}
+   const q=[s0.a,s1.a,s0.b??s0.a,s1.b??s1.a], fixed=s0.fixed, G0=gram(fixed,side==='target');
+   let sites=[], off=0;
+   for(const z of fixed){
+    const a=Array.from({length:z.ix.length},(_,i)=>off+i);off+=a.length;
+    if(a.some(i=>q.some(M=>M[i][i]!==0n)))sites.push(...a);
+   }
+   const D=[s0.D,s1.D,G0.D].reduce(lcm,1n),n=sites.length, cut=M=>sites.map(i=>sites.map(j=>M[i][j]));
+   const G1=scale(cut(G0.H),D/G0.D),A=scale(cut(s0.a),D/s0.D),B=scale(cut(s1.a),D/s1.D),
+     C=scale(cut(s0.b??s0.a),D/s0.D),E=scale(cut(s1.b??s1.a),D/s1.D);
+   const base=Number(G1.reduce((v,r,i)=>r[i]>v?r[i]:v,0n));
+   const L=numericChol(G1.map(r=>r.map(t=>Number(t)/base)),n);ok(!!L,'shared Gram proposal failed');
+   const Af=A.map(r=>r.map(x=>Number(x)/base)), Bf=B.map(r=>r.map(x=>Number(x)/base));
+   function propose(t){
+    const C=Af.map((r,i)=>r.map((v,j)=>(1-t)*v+t*Bf[i][j]));
+    let x=Float64Array.from(Array.from({length:n},(_,i)=>hostile?(19*i+37)%101-50:(31*i+17)%103-51));
+    for(let k=0;k<120;k++){
+     const y=new Float64Array(n);for(let i=0;i<n;i++)for(let j=0;j<n;j++)y[i]+=C[i][j]*x[j];
+     x=solve(L,y);let d=Math.max(...x.map(Math.abs));for(let i=0;i<n;i++)x[i]/=d;
+    }
+    return Array.from(x,t=>BigInt(Math.round(t*20000)));
+   }
+   const quad=(x,G)=>sum(x.map((v,i)=>v*dot(G[i],x))), leaves=[];
+   function verify(lo,hi,d,depth){
+    const x=propose(Number(lo+hi)/Number(2n*d)), aa=quad(x,A),bb=quad(x,B),gg=quad(x,G1);
+    const s=sq(sys.c[0]),t=sq(sys.c[1]);
+    function endpoint(p){
+     const u=((d-p)*aa+p*bb)*s, v=gg*t;
+     const Q=G1.map((r,i)=>r.slice(0,i+1).map((w,j)=>u*w-v*((d-p)*C[i][j]+p*E[i][j])));
+     return pd(Q);
+    }
+    const a0=endpoint(lo),a1=a0?endpoint(hi):null;
+    if(a0&&a1){leaves.push({lo:Q(lo,d),hi:Q(hi,d),a0,a1});return;}
+    ok(depth<7,'uncertified tied star '+[sys.kind,side,u,v,w,lo,hi,d].join());
+    verify(2n*lo,lo+hi,2n*d,depth+1);verify(lo+hi,2n*hi,2n*d,depth+1);
+   }
+   verify(0n,1n,1n,0);
+   out.push({kind:sys.kind,side,u,v,w,n,leaves});
+  }
+ }
+ return out;
+}
+
 const mod=(x,p)=>(x%=p)<0?x+p:x;
 function invP(x,p){let r=1;for(let e=p-2;e;e>>=1,x=x*x%p)if(e&1)r=r*x%p;return r;}
 function exactInverse(F){
@@ -631,6 +740,7 @@ function main(files,modified=false){
   out.modified.positiveScales=completePositiveScales(F,R1.F,I,S,T,g1,out.modified.metricInterval,out.modified.largeTail);
   out.modified.independentSector=independentSector(F,R1.F,I,I1,S,T,g1);
   out.modified.separatedCones=verifySeparatedCones(F,R1.F,I,I1,S,T,receipt(R1.F,S,T,7),g1);
+  out.modified.tiedModes=certifyTiedStars(F,R1.F,I,I1,S,T);
   out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];
  }
  return out;
