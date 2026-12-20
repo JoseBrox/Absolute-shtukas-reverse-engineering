@@ -55,3 +55,7 @@ $
 This forces $p\le2/5$, contrary to the actual parameter. Hence retaining the old coefficient/line terms and merely retuning a symmetric residual Gram matrix cannot supply the needed repair. The local signatures, arithmetic, and naturality of a replacement remain to be constructed.
 
 **Status and provenance.** The inputs are the native single-frame covariance from CP121-X §2 and CP112-X §4; the unrestricted convolution inequality in CP112-X §1; and the mixed comparable-path and physical restriction requirements from the operative master plan. CP113-Q §§1–4 gave earlier obstructions for specific coefficient/scalar recipes, including the merged-singleton calibration and a crossed-product example. This test instead applies the convolution inequality directly to the merged-by-merged product class and therefore does not assume those recipes. The two sixteen-letter tables and both relabelings have been checked by [exhaustive enumeration](../../computations/check_quarter_product_obstruction.py); the proof itself is analytic and combinatorial, not a Lean certificate.
+
+## Comparison on all powers
+
+The [information bound](information-and-the-quarter-pairing.md) rules out both frozen values separately when the domain contains all independent powers and physical recodings. The finite obstruction here requires fewer hypotheses; it still applies to its stated smaller diagram.
