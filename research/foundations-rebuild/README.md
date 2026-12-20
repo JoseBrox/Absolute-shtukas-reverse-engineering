@@ -52,3 +52,5 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 22. **Rule out group-table witnesses.** [The fixed-table bound](group-tables-at-the-tree-trace-exponent.md) proves exponent one-half for every finite-group multiplication table, over the standard finite rings at each fixed precision and with all slices kept. It narrows the search for an independent plane construction without proving or disproving that construction.
 
 23. **Recover the starting volumes using signed maps.** [The signed slice estimate](signed-contractions-and-the-starting-volumes.md) uses integral signs rather than roots of unity and the same count projection at every prime. It obtains the rational matrix comparison from the supplied geometric plane and constructed laws, not an independent plane.
+
+24. **Test actual nonsemisimple tables.** [The coefficient-extraction proof](nonsemisimple-tables-at-the-tree-trace-exponent.md) rules out finite monomial and directed-matrix algebras at fixed precision, with all table coordinates retained. It includes a noncommutative example that cannot be obtained by a minimal-rank diagonal degeneration.
