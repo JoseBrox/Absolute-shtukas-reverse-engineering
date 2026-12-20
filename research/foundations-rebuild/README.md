@@ -134,6 +134,9 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 79. **Find which binary digit motions survive across frames.** [The exterior symmetry test](common-exterior-digit-translations-and-copy-charge43.md) gives an explicit binary linear system and an integral lift at 2. A square example shows why copying the endpoints first cannot always pay the full second charge.
 
+
+80. **Test every ordering of the binary taps.** [The segment theorem](arbitrarily-interleaved-binary-taps44.md) gives a sharp deficit for three distinct sideways projections, even if taps are interleaved. If two projections tie, the localized method can attain the full gain. The tensor itself has no such geometric loss.
+
 48. **Recover the sharp two-cut rates.** [The finite-ideal region](the-sharp-arithmetic-region-for-two-matrix-cuts.md) gives the full unequal-alphabet region and homogeneous sum costs, including the equal-size exponent √2. Its lower bound allows arbitrarily large moduli under the stated precision conditions.
 
 49. **Move one physical chart and preserve its marked return.** [The rebuilt two-chart overlap](a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) compares all 181 stable readers and both dyadic probes integrally for the physical swap, relative to the old core boundary.

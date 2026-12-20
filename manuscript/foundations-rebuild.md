@@ -66,6 +66,9 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 [Common exterior digit motions](../research/foundations-rebuild/common-exterior-digit-translations-and-copy-charge43.md) are the intersection of the unit groups of the active frames; the degree-two parts give a binary linear test. A fixed per-letter integral lift realizes those motions with the whole signed matrix. Its transfer at 2 does not transfer geometric prices, and a binary square obstructs paying the second full width by taps after both endpoints have been copied.
 
+
+[The all-order binary tap dual](../research/foundations-rebuild/arbitrarily-interleaved-binary-taps44.md) separates the full geometric value from every localized whole-leg tap certificate on a segment with three distinct transverse projections. A diagonal segment gives the exact deficit, still present for infinitesimal copies. If two projections coincide, the certificates attain both widths. The proof does not rule out a different operation on the full parity relation.
+
 ## Interface with the native theory
 
 [The moved OR3/K overlap](../research/foundations-rebuild/a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) independently rebuilds the two local charts for the physical swap of axes 1 and 2, and compares their full 181-reader matrices over the integers. The old 85-reader boundary and short repair weights are fixed. The stale detectors and released-head raw addresses fail in the new chart, so the fixed-template obstruction remains distinct.
