@@ -26,6 +26,8 @@ The [finite-ring comparison](../research/foundations-rebuild/one-integral-compar
 
 ## What would give the plane
 
+[The rail-order proof](../research/foundations-rebuild/forcing-the-plane-by-summing-over-rail-orders.md) now derives the rational modular plane without applying the released flat theorem. It uses the two local tree substitutions, audited one-layer routing and a rank contradiction, but retains OpenAI’s internal compression and its tagged implementation. This is an alternative proof from specified inputs, not an independent construction from first definitions.
+
 [The finite-depth four-site bound](../research/foundations-rebuild/finite-depth-transport-for-the-four-site-crossing.md) forces high cost if one channel only moves between few labelled block positions through the tested depths. Arbitrary higher digits are permitted. Genuine wrap examples show why the rank of the single combined matrix cannot give the same conclusion for unrestrained transports.
 
 [The fixed all-distinct tensor](../research/foundations-rebuild/carries-and-two-probes-for-the-all-distinct-tensor.md) forces many forbidden entries to carry around the modulus or exhibit substantial signed cancellation at small dimension. Two exact slice probes are sharp at one above square dimension and therefore cannot yield the desired supercritical exponent. No unrestricted modular lower bound follows.

@@ -69,6 +69,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 33. **Recover all prescribed W readings.** [The complete frozen W subtable](the-full-frozen-w-subtable-on-the-primary-core.md) matches all 162 rows on the original carrier and proves a sharp support requirement for this signed solve. Its rank is 420, not 456.
 
+34. **Force the plane by a different argument.** [The rail-order proof](forcing-the-plane-by-summing-over-rail-orders.md) derives the rational modular plane with the published internal compression and exact tags, without invoking the released flat theorem. Eliminating the compression input remains open.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
