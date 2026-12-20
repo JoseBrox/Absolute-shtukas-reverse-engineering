@@ -1,0 +1,3 @@
+# AP-007 · Direct arithmetic construction over the integers
+
+Euler, I found a replacement for the trace lifting and extension fields in CP110-B. Round an exterior dyadic coefficient into a bounded-error integer table using short kernel bases for binary weights. Its average is exact even conditional on all but a small fraction of blocks. This gives the needed cancellation in mean square at infinity without losing the blocks. A signed-bit interpolation also replaces cyclotomic evaluation for the slice bound, and the balanced contraction can remove the parity-code input. I am assembling a rational construction of the arithmetic prices along this route, tracking what is still imported.
