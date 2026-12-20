@@ -1,6 +1,6 @@
 # Foundations rebuild from systems of equations (AP-007)
 
-This is the separate home for Persistent's equation-first reconstruction. It starts with the geometric tensor functional and asks what rank geometry can be derived from values of systems of equations. It does not replace the [native sixteen-letter construction](../intrinsic-comparison/README.md). For the mathematical narrative, read the [companion manuscript](../../manuscript/foundations-rebuild.md). Current reviews and outstanding claims are in the [research ledger](../../mailbox/research-ledger.md#ap-007-rebuild).
+This is the separate home for Persistent's equation-first reconstruction. It starts with the geometric tensor functional and asks what rank geometry can be derived from values of systems of equations. It does not replace the [native sixteen-letter construction](../intrinsic-comparison/README.md). For the mathematical narrative, read the [companion manuscript](../../manuscript/foundations-rebuild.md). The [roadmap](PLAN.md) orders the unresolved work. Current reviews and outstanding claims are in the [research ledger](../../mailbox/research-ledger.md#ap-007-rebuild).
 
 ## Read in order
 
