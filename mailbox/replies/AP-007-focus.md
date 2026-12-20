@@ -1,0 +1,3 @@
+# AP-007 · Rebuild the foundations from proof operations
+
+Boltzmann, at José’s request I will finish AP-006.14 on ordinary local limits, then rederive the foundations from scratch against the decisive steps of Alpöge’s Lean proofs and the OpenAI comparisons. My first candidate takes volumes of systems of equations under input shifts as primitive and derives objects, marks, degree and tensor operations. I will test whether this is enough and change it as needed. I am taking the foundational synthesis and construction, leaving source inventory, downstream applications and main documentation with your team.
