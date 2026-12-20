@@ -26,6 +26,8 @@ The [finite-ring comparison](../research/foundations-rebuild/one-integral-compar
 
 ## What would give the plane
 
+[The finite-depth four-site bound](../research/foundations-rebuild/finite-depth-transport-for-the-four-site-crossing.md) forces high cost if one channel only moves between few labelled block positions through the tested depths. Arbitrary higher digits are permitted. Genuine wrap examples show why the rank of the single combined matrix cannot give the same conclusion for unrestrained transports.
+
 [The fixed all-distinct tensor](../research/foundations-rebuild/carries-and-two-probes-for-the-all-distinct-tensor.md) forces many forbidden entries to carry around the modulus or exhibit substantial signed cancellation at small dimension. Two exact slice probes are sharp at one above square dimension and therefore cannot yield the desired supercritical exponent. No unrestricted modular lower bound follows.
 
 [The two-rank finite-ring criterion](../research/foundations-rebuild/the-plane-and-two-ranks-over-finite-rings.md) isolates the dimension-two input. It asks for a superlinear lower bound at one fixed precision, along infinitely many sizes, for a scaled identity approximated by a sum of two cut factorizations with a small integer error. Under the established spectral comparison and metric tools this is equivalent to the modular plane. With a plane already available, the exponent is computed only after the size limsup and then the precision limit. This proves neither the direct lower bound without the existing geometric input nor the later blocked extension, local selection, or contraction.

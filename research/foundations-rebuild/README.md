@@ -65,6 +65,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 31. **Route tagged words through one layer.** [The unequal-width shortening step](routing-tagged-words-with-two-tree-rules.md) uses the tree substitutions with variable addresses, checked tags, and both arithmetic errors. It keeps the released subdivision and sort lifting; it is not the final plane proof.
 
+32. **Test localized transport at true finite precision.** [The two-cut depth bound](finite-depth-transport-for-the-four-site-crossing.md) forces superlinear growth for sufficiently localized block graphs in one channel, even with arbitrary higher digits. Dense transport is not ruled out.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
