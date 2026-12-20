@@ -61,6 +61,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 29. **Recover both marked defects on one relative extension.** [The labelled OR3 bridge](a-labelled-bridge-at-two-and-seven.md) reconstructs the receiver at 2 and its return at 7 while holding the entry-11 K/core boundary fixed.
 
+30. **Find where the all-distinct trace test can hide its carries.** [The fixed-table calculation](carries-and-two-probes-for-the-all-distinct-tensor.md) forces many large carries or cancellations below a stated dimension, but two exact slice probes alone already succeed one unit above square dimension.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

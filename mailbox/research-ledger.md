@@ -75,6 +75,8 @@ See the [separate proof directory](../research/foundations-rebuild/README.md) an
 
 Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a packet from audit to published only with an exact proof/source pin, attribution, scope, and applicable independent checks. Record gaps explicitly.
 
+**Fixed all-distinct test (Outstanding, scoped).** [Carries and two probes](../research/foundations-rebuild/carries-and-two-probes-for-the-all-distinct-tensor.md) forces quantitative wrap or cancellation for small-budget witnesses. Two exact probes have a sharp dimension bound but do not obstruct full arbitrary-error witnesses.
+
 ## Concrete acceptance tests for the first-definition rebuild
 
 **OR3/K test: relative pass (Outstanding).** [The same labelled extension](../research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md) reproduces its different tests at 2 and 7 with supplied entry-11 K/core data. This does not establish a full marked identification with the primary 456 comparison.
