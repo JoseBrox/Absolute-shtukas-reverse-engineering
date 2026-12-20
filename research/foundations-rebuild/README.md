@@ -26,3 +26,5 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 9. **Rule out rank-only approaches.** [The Clifford-matrix obstruction](clifford-matrices-and-the-limit-of-rank-tests.md) shows why the standard rank-per-square method cannot give the needed superlinear growth. Target-definite determinant products also fail the required multiplicity; more general polynomial tests remain open.
 
 10. **Derive ordinary contraction duality.** [The least extension and moving-index formula](ordinary-contractions-and-moving-indices.md) recover an ordinary spectral extension from exact finite contractions, and convert linear charges on segment positions into two-wire experiments. The segment limit still uses the supplied ordinary spectral metric geometry.
+
+11. **Price constrained elimination directly.** [The compact-set certificate](the-price-of-a-constrained-contraction.md) characterizes a whole-word graph contraction by finite linear-table experiments. It assumes the ordinary mean-width, copy and placement laws; one tuple of sets controls all powers and tables. Ordinary linear elimination reduces to a minimum over points.
