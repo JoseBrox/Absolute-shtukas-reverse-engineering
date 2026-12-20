@@ -1,0 +1,49 @@
+# A quaternion example of the two-band jet comparison
+
+**Result.** An exact rank-72 integral common carrier with three bands and one coherent quaternion action gives the analog of the family-386 two-band, one-old-cell saturated-cokernel saving. It realizes both phases of the test with h=i, trace 0 and −2 at powers 1 and 2, both positive sign choices, and actual image lengths at every depth. A matched control keeps every phase marker and correlation but has zero saving at p=2, so the quaternion correlation and generic independence alone do not imply the saving. No actual elliptic Frobenius, uniform-prime estimate, scalar rectangle estimate, or continuation conclusion is proved by this fixture.
+
+## Carrier and literal markers
+
+Let G=Q8 with uniform measure and A=⊕_{g∈G} Z[X]_{<9}. Use one common source A for all three bands r=0,1,2. A subband label g at the original band is the label gi^r in band r. For each subset S⊂G use the actual coordinate projection onto polynomial blocks with gi^r∈S. These are simultaneous projections on A, and the band r→s relabeling is right multiplication by i^(s−r), an integral permutation on the label module. The coordinates of the quaternion g, and in particular the real coordinate u(g), are fixed marks. Equivalently a very short log band I at 0 is read in I+r log 2, with length strictly below log 2. The model records these three finite placements, not a continuum of physical real frequencies.
+
+Read the first a Hasse jets of block f_g at node x_r in band r, through the actual monic remainder f_g mod (X−x_r)^a. The nodes are (x_0,x_1,x_2)=(0,2,6). The p=2 valuations of their differences are (v_2(x_1−x_0),v_2(x_2−x_0),v_2(x_2−x_1))=(1,1,2). Thus a time scale with initial collision rate one has exactly the earlier-band rate for each of the three directed pairings. Jets up to order 3 coexist on the same integral source; any three of these read combinations have total jet count at most 9 in each block. Marks and powers do not change the jet map or the source. For each comparison r=0 to r=j, set a(g)=2+u(g) and b_±(gi^j)=2±u(gi^j). Both positive signs use the same graph and the same three nodes. Heights are precisely 1, 2, or 3.
+
+The exact finite covariance is E_G u(g)u(gi^j)=(1/4)Re(i^j): for j=1 the supports of the two nonzero readings are disjoint, and for j=2 the second reading is −u(g). More generally the identity follows from the uniform Q8 coordinate covariance I_4/4. The complex two-dimensional fundamental trace is 2Re(i^j), so the recovered traces are 0 and −2. Independent per-lag relabeling is not allowed: for example substituting an identity at j=2 would preserve the entire marginal phase distribution and change the trace to +2.
+
+## Actual saturated quotient and joint image
+
+For one row g with old depth a and new depth b, write x=x_0, y=x_j and c=y−x. The joint map is
+    Z[X]_{<9} → Z[X]/(X−x)^a ⊕ Z[X]/(X−y)^b.
+Its actual integral kernel is the intersection of the two monic ideals, cut at degree 9, hence the multiples of their monic product: over Q the factors are coprime, and division by a monic polynomial is integral. It is saturated because the target is torsion-free; the quotient is the actual integral remainder of rank a+b, not the enlarged rationally identified target. Each separate source→site map is onto. In the quotient, write f=A+(X−x)^a B, with deg A<a and deg B<b. The early jet map is A. Subtract the known late value of A, put Y=X−y, and use the integral translated B basis. The remaining matrix is multiplication by (Y+c)^a modulo Y^b. Its determinant is c^(ab), so
+    length_{Z_p} coker = v_p(c) a b.
+This equals, rather than only bounds, the discrete one-old-cell saving (paper (9.41)–(9.43) with row mass 1 and integer collision rate η=v_p(c)). With normalized quaternion mass the cost is divided by 8. This is a joint image computation; the two individual onto jet maps each have zero cokernel. The same proof allows three simultaneous nodes by successively subtracting remainders and passing to the residual multiple: the determinant is the product over r<s of (x_s−x_r)^(a_r a_s). This is only this finite model.
+
+The model has a genuine crossed increase rather than a bare change of names. For two nodes at distance of p-valuation η>0 over Z/p^d, if a polynomial has zero jets up to thickness t+ceil(d/η)−1 at y, its first t jets at x are zero. Expand at y; for each retained jet of order k<t, every remaining term contains (x−y)^(t+ceil(d/η)−1−k), of p-valuation ≥d. Thicknesses above the polynomial rank are interpreted as the full one-site read. The dual formulation is inclusion of the actual old packet into the increased-thickness new packet. Single-site image packets are free direct summands by the centered monomial basis and hence have strict depth cutting. This supplies the elementary finite counterpart of the input crossing in §9, not all its real and uniform approximation properties.
+
+## All-depth certificate and the matched failure
+
+For each a,b∈{1,2,3}, degree-d image length is (a+b)d minus the sum of min(d,e) over the actual Smith exponents e. With q=v_p(c)>0 the positive exponents, padded with zeroes to a+b, are as follows for a≤b:
+- a=1: b q.
+- a=b=2: m, 4q−m with m=min(2q,q+v_p(2)).
+- a=2,b=3: 2q+1_(p=3), 4q−1_(p=3).
+- a=b=3: q+1_(p=3), 3q+1_(p=2), 5q−1_(p=2)−1_(p=3).
+
+This follows directly by taking gcds of the minors of the at-most-three-dimensional multiplication matrix. Interchanging sites is an integral change of the source and a swap of the target factors, so the exponents are symmetric in a,b. At q=0 all are zero. In particular full length need not be visible at a shorter depth; eventually it is, and generally the inverse series of (Y+c)^a shows stabilization by d=q(a+b−1). The companion Node replay starts with raw Hasse jets, then compares this formula against 144 exact local Smith cases and 162 images enumerated directly over modular rings.
+
+Aggregate over all eight rows. The target has rank 32 in all four tests. The p=2 full losses are 32,32 for j=1 and 30,34 for j=2, ordered plus/minus. The trace is (loss_+−loss_−)/2. At depths 1,2,3,4 the actual truncated p=2 losses are (14,28,30,32) for both j=1 signs; (14,28,30,30) and (16,30,32,34) for the two j=2 signs. At p=3 there is a literal extra arithmetic loss from x_2−x_0=6: zero for j=1, and 30,34 for j=2 with truncated lists (14,22,30,30) and (16,25,33,34). All other primes contribute zero for the two anchored comparisons. Thus the literal unsigned weighted arithmetic loss for j=2 is 30 log 6 or 34 log 6. The p=3 factor must be kept in the actual lattice ledger, but it does not purport to represent the elliptic prime-3 trace.
+
+**Matched failure:** keep the identical carrier, right action, two signs, thicknesses, and intrinsic quotient construction, but use nodes (0,1,3). Both anchored joint maps are isomorphisms after reduction at p=2 and have zero p=2 loss at every depth, while the markers and trace values are unchanged. The missing premise is the actual crossed packet inclusion with the p-adic rate, not the covariance, choice of complement, or generic rank: for y odd, (X−y)^s has vanishing y-jets but has unit value at x=0 mod 2 for every s≤8, disproving the required containment of the early dual line in the thicker late packet. This remains a prescribed-comparison counterexample, not a refutation of family 386, which proves stronger coherence and crossing assumptions.
+
+## The weighted analytic target and its scalar input
+
+For true Euler factors the centered overlap is
+    B_h(d)=Σ_{p,j≥1} log(p) p^(−j/2) (b_m(p^j)−e_m) (h−|d−j log p|)_+.
+For the geometric angular precursor use actual near-pair correlations, replacing the trace coefficient by the Haar integral of u(g) v(gh_p^j), at the same local evaluation. The p^(−j/2) arises from the two e^(−t/2) profile normalizations against e^t at the earlier frequency; log p comes from the actual prime collision length normalization. The factor (h−|d−j log p|)_+ is the real overlap of the two retained intervals under that transfer, not an arbitrary scalar weighting of an integral matrix. For the trace use the full mean-zero unitary matrix coefficients after removing invariants. Formula in the companion audit: if for every ε>0, ∫₀ˣ |B_h(d)| dd = O_ε(e^((θ+ε)X)), the genuine Euler logarithmic derivative is holomorphic on Re s>1/2+θ; this uses the actual analytic transform, not the finite fixture.
+
+Both sign comparisons carry the same scalar term based on f=2(1_I+1_J). With w_{p,j}=log(p)p^(−j/2), the scalar cushion is the bounded rectangle form of
+    K_0(dt)=cosh(t/2)dt−(1/2)Σ_{p,j}w_{p,j}(δ_{jlog p}+δ_{−jlog p}),
+or its version with justified finite omitted-place corrections. It controls the difference between the global mass/comass term and the unsigned prime sum before extracting the signed angular part. Removing the phase mean is not a substitute for this scalar estimate. For a finite bad-place set S restore the actual local Weil–Deligne traces (monodromy kernel and inertia invariants); they are not set to zero by definition. Under |b_m(p^j)|≤m+1 their additional contribution is bounded uniformly in d by h(m+1+e_m) Σ_{p∈S}log(p)/(sqrt(p)−1), hence adds at most O(X) to the integrated target. The analogous finite-prime scalar correction is bounded by the same geometric-series argument without the trace factor. No finite Q8 model supplies uniform positive global degree, the scalar ζ rectangle theorem, any actual elliptic h_p, or control as d moves through arbitrarily many prime windows.
+
+Source: [family 386, Propositions 9.20–9.21 and Lemmas 11.4–11.5](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L45546); see also the [source audit](finite-certificates-and-geometric-realizations.md)
+
+[Exact replay](../../computations/quaternion-three-band-jets.js).

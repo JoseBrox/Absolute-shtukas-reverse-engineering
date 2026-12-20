@@ -52,6 +52,10 @@ The [release comparison](../research/intrinsic-comparison/finite-certificates-an
 
 A [cyclic comparison on one original positive face](../research/intrinsic-comparison/sixteen-letter-cyclic-marked-face.md) carries an actual parity cut, a non-bit three-class cut and their mixed row around all three pairings. It gives exact Smith lengths on the fixed finite face, not the original fine-grid alignment, the other sign cells, or the real normalization. A [metric-independent obstruction for the marked gauge](../research/intrinsic-comparison/marked-gauge-height-obstruction.md) shows that the original bad gauges have divergent normalized height gaps for every choice of positive ambient metrics. This rules out those gauges as a route to the required uniform bound, not all comparisons on the original marks.
 
+The [controlled three-cycle obstruction](../research/intrinsic-comparison/sixteen-letter-controlled-cycle-obstruction.md) shows that the original marks are not preserved by a sign-dependent relabeling, and that reversing one mixed arrow can preserve every pair projection and the real Gram matrix while changing the full image modulo four. This is separate from changing the metric and from an unconditional cyclic comparison on one face.
+
+Three exact tests of the geometric and analytic interfaces are [a labelled nonabelian Frobenius comparison](../research/intrinsic-comparison/labelled-frobenius-and-inertia.md), [a quaternion example of the two-band jet comparison](../research/intrinsic-comparison/quaternion-three-band-jets.md), and [finite-depth normalization under ramification](../research/intrinsic-comparison/ramified-frobenius-reductions.md). They keep the specified maps and expose what the invariants forget. They do not prove the uniform analytic bound or general descent.
+
 ## Conventions
 
 For a number field $K$, write $`d=[K:\mathbb Q]`$. At a finite prime $v$, use $`|x|_v=(Nv)^{-\mathop{\mathrm{ord}}_v(x)}`$. At a complex place use the ordinary complex absolute value with weight two, and weight one at real places. Thus the product formula holds. Arithmetic degrees and absolute logarithmic heights divide the sum by $d$.

@@ -40,6 +40,8 @@ The [source audit of finite arithmetic and geometric applications](research/intr
 
 A [cyclic comparison on one original positive face](research/intrinsic-comparison/sixteen-letter-cyclic-marked-face.md) carries an actual parity cut, a non-bit three-class cut and their mixed row around all three pairings. It gives exact Smith lengths on the fixed finite face, not the original fine-grid alignment, the other sign cells, or the real normalization. A [metric-independent obstruction for the marked gauge](research/intrinsic-comparison/marked-gauge-height-obstruction.md) shows that the original bad gauges have divergent normalized height gaps for every choice of positive ambient metrics. This rules out those gauges as a route to the required uniform bound, not all comparisons on the original marks.
 
+The [controlled three-cycle obstruction](research/intrinsic-comparison/sixteen-letter-controlled-cycle-obstruction.md) shows that the original marks are not preserved by a sign-dependent relabeling, and that reversing one mixed arrow can preserve every pair projection and the real Gram matrix while changing the full image modulo four. This is separate from changing the metric and from an unconditional cyclic comparison on one face. The [source comparison](research/intrinsic-comparison/finite-certificates-and-geometric-realizations.md) links the separate Frobenius, jet and ramification tests.
+
 ## Intellectual origins and attribution
 
 Drinfeld’s shtukas and the cyclotomic, Frobenius and arithmetic

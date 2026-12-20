@@ -57,6 +57,10 @@ Empty sums are zero. This supplies a same-object control for [the elliptic manus
 
 **Nonabelian and wild local tests should be distinct.** For the standard two-dimensional representation of the splitting field of $x^3-2$, the unramified local denominators are $1-z^2$ at $5$, $1+z+z^2$ at $7$, and $(1-z)^2$ at $31$. Indeed the corresponding factorization types are $1+2$, $3$, and $1+1+1$. The invariants under inertia at $2$ and $3$ are both zero: at $2$ the local cubic is totally ramified and the quadratic root-of-unity extension is unramified; at $3$ the translated cubic and the quadratic root-of-unity extension are both totally ramified of coprime degrees. The polynomial denominator at $7$ does not itself distinguish the two inverse three-cycles. A test of marked maps must therefore record their action on an actual root or orientation, not only the invariant denominator. This is a finite test for the Artin interface; it gives no prime-sum estimate.
 
+The [controlled three-cycle obstruction](./sixteen-letter-controlled-cycle-obstruction.md) shows that the original marks are not preserved by a sign-dependent relabeling, and that reversing one mixed arrow can preserve every pair projection and the real Gram matrix while changing the full image modulo four. This is separate from changing the metric and from an unconditional cyclic comparison on one face.
+
+Three exact tests of the geometric and analytic interfaces are [a labelled nonabelian Frobenius comparison](./labelled-frobenius-and-inertia.md), [a quaternion example of the two-band jet comparison](./quaternion-three-band-jets.md), and [finite-depth normalization under ramification](./ramified-frobenius-reductions.md). They keep the specified maps and expose what the invariants forget. They do not prove the uniform analytic bound or general descent.
+
 ## Effect on the research plan
 
 Do not move the original sixteen-letter comparison from first place. Extend its acceptance tests rather than reducing its domain. On each proposed comparison, record separately:
