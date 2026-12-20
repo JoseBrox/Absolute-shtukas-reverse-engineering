@@ -60,3 +60,5 @@ At such T one has (J)=(t−r_T,w^m). The entire local matrix coker is R[[t]]/(t)
 
 [Exact supplementary replay](../../computations/elliptic-three-marking-cocycle.js). It rechecks the good-model relation, the actual reciprocal of the other isogeny kernel, the first exact frame cocycle, and the intersection of the three named geometric tangent planes. The reverse frame equality follows from the actual divisor and polar-coefficient calculation; the relative flatness criterion and cap statement use the exact local argument above.
 The [ramified descent test](elliptic-three-ramified-descent.md) distinguishes this base-change compatibility from descent to the original base.
+
+Identifying the coefficient columns without transporting the even projective frame gives an [exact torsion counterexample](elliptic-three-bare-coordinate-torsion.md). It preserves the residue dimension, but is outside the already matched class of the flatness criterion.
