@@ -32,6 +32,8 @@ The [controlled three-cycle obstruction](research/intrinsic-comparison/sixteen-l
 
 Three exact tests of the geometric and analytic interfaces are [a labelled nonabelian Frobenius comparison](research/intrinsic-comparison/labelled-frobenius-and-inertia.md), [a quaternion example of the two-band jet comparison](research/intrinsic-comparison/quaternion-three-band-jets.md), and [finite-depth normalization under ramification](research/intrinsic-comparison/ramified-frobenius-reductions.md). They keep the specified maps and expose what the invariants forget. They do not prove the uniform analytic bound or general descent.
 
+A [second original two-direction square](research/intrinsic-comparison/sixteen-letter-second-direction-square.md) forces quotient rank 21 in the same primitive bad-kernel class, already for its full native cuts. Use this alongside the adjacent-hull obstruction when testing extensions from the first face.
+
 ### 2. Generalization and independent foundational obligations
 
 - **From sixteen letters to arbitrary finite alphabets.** Prove compatibility with arbitrary finite marked partitions and changes of product description, tensor products of any finite number of factors, and restrictions and refinement. A theorem about modified flags, two factors, one norm, bounded depth or a fixed grid remains a theorem on that domain until a bridge is proved.
