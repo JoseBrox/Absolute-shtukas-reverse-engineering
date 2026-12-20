@@ -66,3 +66,5 @@ node sixteen-letter-adjoint-compatible-full-boundary.js \
   sixteen-letter-integral-incoming-U-and-W.json \
   sixteen-letter-adjoint-compatible-full-boundary-scalars.json
 ```
+
+The [uncut fourth-head sector census](sixteen-letter-max11-complement-q4-sector-obstruction.md) excludes a whole-complement unit on this fixed stock. This does not affect the boundary maps above.

@@ -56,3 +56,5 @@ The [exact replay](../../computations/check_saha_marked_defect_index.js) checks 
 The formula gives the common middle row for all odd primes other than 7. At 7, 50 pairs go from passing both tests to failing the first, 15 go from passing both to acquiring a depth-two defect, and 128 go from failing the first to passing both. An example in the second group releases every coordinate in one profile and only the four source coordinates in the other. It passes at depth one; at depth two the mod-7 reduction can run along the one-dimensional kernel of $M$ at 7, and the defect persists. This example does not fail at odd primes other than 7.
 
 An independent check used direct valuation-pattern counts over the truncated rings rather than the determinant formula. These finite checks support the rank and length calculations; the arguments above prove the arbitrary-cap formula. No Lean verification is claimed.
+
+For actual residue requests rather than lengths of homogeneous kernels, the [marked coset gluing decoder](cp410-marked-coset-gluing.md) gives a common lift or an exact obstruction over any DVR, without dividing by 2.
