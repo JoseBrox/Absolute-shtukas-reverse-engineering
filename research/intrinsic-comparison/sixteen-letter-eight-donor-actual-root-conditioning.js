@@ -22,6 +22,68 @@ function quarter(C,S,E,D,W){
  `;
  return Function("S","E","D","W",s.replace(anchor,hook)+"\nreturn check(S,E,D,JSON.parse(W));")(S,E,D,W);
 }
+
+function completePositiveScales(F,F1,I,S,T,g1,mid,largeTail){
+ const eq=([a,b],[c,d])=>a*d===b*c;
+ ok(largeTail.certifiedInterval.join()==='9/20,Infinity'&&largeTail.ratioUpper==='99/100','missing verified upper ray');
+ const n=F.length,H=g1.HS, anchors=[[40,47600],[50,38293],[70,27704],[90,21834],[120,16718],[160,12909],[220,9841],[300,7726],[375,6619],[450,5920]];
+ const a45=mid.anchorCertificate.find(s=>eq(s.scale,[9n,20n]));ok(a45&&eq(a45.upper,[296n,5n]),'a=.45 anchor missing');
+ const cert=anchors.slice(0,-1).map(([p,U])=>forwardCertificate(F1,S,T,BigInt(U),0n,[BigInt(p),1000n])).concat([a45]);
+ const pick=(G,k)=>G.filter(z=>z.eps===k),ix=G=>G.flatMap(z=>z.ix), opRows=(M,d)=>M.map(u=>u.flatMap((v,j)=>v?[[j,Number(v)/d]]:[]));
+ const tr=M=>M[0].map((_,j)=>M.map(u=>u[j]));
+ function sample(M,U,V,p,d,it=180){
+  const rows=opRows(M,d), cols=opRows(tr(M),d), a=p/1000;
+  const prep=G=>G.map(z=>({...z,B:z.H.map(r=>r.map(v=>Number(v)*a**z.eps/5)),Bi:z.adj.map(r=>r.map(v=>Number(v)*a**(-z.eps)*5/Number(z.d)))}));
+  const cg=(v,G,i)=>{const w=Array(n).fill(0);for(const z of G)for(const [j,t] of z.ix.entries())
+      for(const [k,s] of z.ix.entries())w[s]+=v[t]*z[i?"Bi":"B"][j][k];return w;};
+  const sv=(v,M)=>{const w=Array(n).fill(0);for(let j=0;j<n;j++)if(v[j])for(const [k,c] of M[j])w[k]+=v[j]*c;return w;};
+  const A=prep(U),B=prep(V),isU=new Set(ix(U));let z=Array.from({length:n},(_,i)=>isU.has(i)?(i*31+17)%103-51:0);
+  for(let i=0;i<it;i++){z=cg(sv(cg(sv(z,rows),B,false),cols),A,true);const d=Math.max(...z.map(Math.abs));z=z.map(v=>v/d);}
+  return z.map(v=>BigInt(Math.round(v*20000)));
+ }
+ const apply=(v,M)=>M[0].map((_,j)=>sum(v.map((u,k)=>u*M[k][j])));
+ const gram=(v,G)=>{const a=Array(n).fill(0n);for(const z of G)for(const [i,t]of z.ix.entries())a[t]=sum(z.ix.map((s,j)=>v[s]*z.H[j][i]));return a;};
+ function form(v,G){const a=[0n,0n,0n];for(const z of G){const q=z.ix.map(i=>v[i]);const k=sum(q.map((w,j)=>w*dot(z.H[j],q)));ok(k>=0n,'negative Gram block');a[z.eps+1]+=k;}return a;}
+ function times(a,b){const r=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j];return r;}
+ const lcm=(a,b)=>a*b/gcd(a,b), LC=A=>A.reduce((d,[v,b])=>{ok(v>=0n&&b>0n,'wrong positive polynomial');return lcm(d,b);},1n);
+ const choose=(n,k)=>{if(k<0||k>n)return 0n;let p=1n;for(let i=1;i<=k;i++)p=p*BigInt(n+1-i)/BigInt(i);return p;};
+ function certify(A,B,L,U,d,n){
+  const sub=512n,D=d*sub, ev=(A,x)=>sum(A.map((v,k)=>v*x**BigInt(k)*D**BigInt(n-k)));
+  let worst=[1n,0n];
+  for(let j=0n;j<sub;j++){const l=L*sub+j*(U-L),h=l+U-L,lo=ev(A,l),hi=ev(B,h);ok(lo>hi,'closed mixed endpoint failed');if(hi*worst[0]>lo*worst[1])worst=[lo,hi];}
+  const dc=Array(n+1).fill(0n),C=Array.from({length:n+1},(_,i)=>choose(n,i)).reduce(lcm,1n);
+  for(let j=0;j<=n;j++)for(let m=j;m<=n;m++)
+    dc[j]+=((A[m]??0n)-(B[m]??0n))*choose(m,j)*L**BigInt(m-j)*(U-L)**BigInt(j)*d**BigInt(n-m);
+  ok(dc.every((_,i)=>sum(dc.slice(0,i+1).map((v,j)=>v*choose(i,j)*(C/choose(n,j))))>0n),'independent Bernstein failed');
+  return Q(worst[1],worst[0]);
+ }
+ const pp=pick(S,1),pm=pick(S,-1),xm=pick(T,-1),uSet=new Set(ix(pp)),vSet=new Set(ix(xm));
+ const C=F.map((row,i)=>row.map((v,j)=>uSet.has(i)&&vSet.has(j)?v:0n));
+ const x=sample(C,pp,xm,1000,1,220),xC=apply(x,C),loF=Q(dot(xC,gram(xC,xm)),dot(x,gram(x,pp)));
+ ok(loF[0]*10000n>loF[1]*1855n**2n,'small-scale forward lower failed');
+ function dualAdjoint(r){
+  const g=gram(I[r],pm),d=dot(I[r],g),u=I.map(row=>dot(row,g)),M=Array.from({length:3},()=>[0n,1n]);
+  ok(d>0n,'zero dual test direction');
+  for(const z of T){const v=z.ix.map(i=>u[i]),q=sum(v.map((x,j)=>x*dot(z.adj[j],v)));M[1-z.eps]=add(M[1-z.eps],Q(q,z.d*d));}
+  return M;
+ }
+ const tiny=[376,360].map(seed=>{
+  const M=dualAdjoint(seed),L=LC(H.concat(M));
+  return {seed,lowerSq:M,worst:certify(M.map(([a,b])=>576n*a*(L/b)),H.map(([a,b])=>625n*a*(L/b)),0n,1n,25n,4)};
+ });
+ ok(476n*20n*24n*100n<99n*25n*371n*25n,'small-scale product failed');
+ const L=LC(H),H0=H.map(([v,b])=>v*(L/b)),bridge=[];
+ for(let i=1;i<anchors.length;i++){
+  const l=anchors[i-1][0],h=anchors[i][0],a=Math.floor((l+h)/2),u=anchors[i][1];
+  const z=sample(F,S,T,a,1),y=sample(I,T,S,a,1e22);
+  const nF=form(apply(z,F),T),dF=form(z,S),nI=form(apply(y,I),S),dI=form(y,T);
+  const A=[0n,0n,0n,0n,...times(nF,nI).map(v=>1000000n*99n**2n*L*v)],B=times(times(dF,dI),H0).map(v=>(BigInt(h)*BigInt(u))**2n*v);
+  bridge.push({l,h,a,worst:certify(A,B,BigInt(l),BigInt(h),1000n,8)});
+ }
+ return {intervalOpen:['0','Infinity'],ratioUpper:'99/100',smallTail:['0','1/25'],
+  anchorCertificate:cert,smallForwardLowerSq:loF,smallAdjoint:tiny,bridge,bridgeMixedSubcells:4608,bridgeBernstein:81};
+}
+
 const mod=(x,p)=>(x%=p)<0?x+p:x;
 function invP(x,p){let r=1;for(let e=p-2;e;e>>=1,x=x*x%p)if(e&1)r=r*x%p;return r;}
 function exactInverse(F){
@@ -455,6 +517,7 @@ function main(files,modified=false){
   out.modified.metricInterval=metricInterval(F,R1.F,I,S,T,g1,x,form);
   out.modified.largeScale=largeScaleLimit(F,R1.F,I,I1,S,T,g.HS[4],g1.HS[4]);
   out.modified.largeTail=extendLargeScale(F,R1.F,I,S,T,g1,out.modified.largeScale,out.modified.metricInterval);
+  out.modified.positiveScales=completePositiveScales(F,R1.F,I,S,T,g1,out.modified.metricInterval,out.modified.largeTail);
   out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];
  }
  return out;

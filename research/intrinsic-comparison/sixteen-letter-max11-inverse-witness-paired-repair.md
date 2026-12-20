@@ -148,3 +148,28 @@ The six cells with endpoints \(2,2.25,2.5,2.75,3,3.5,4\) pass 3,072 exact closed
 **Entire tail.** Write \(h_k\) for the nonnegative coefficients of the repaired inverse Hilbert–Schmidt square, \(k=-2,\ldots,2\). For a block-orthogonal sum the operator norm is at most the Frobenius norm of the matrix of individual block operator norms. Hence all terms below \(a^2\) can still use their Hilbert–Schmidt upper bound, while the top coefficient admits the sharper spectral upper \(\widehat h_2=3211000000\). Put \(E(a)=\sum_{k=-2}^1h_k a^{k-1}\), a nonincreasing function. Exact modal lower tests give \(\|F\|>27.5\sqrt a\), and old inverse lower bounds with squares \(\ell_1a\) and \(\ell_2 a^2\), for \(\ell_1=(4\cdot10^{22})^2\) and \(\ell_2=93000^2\). Comparing to the first inverse lower bound on \([4,M]\) gives squared inverse ratio at most \((E(4)+\widehat h_2M)/\ell_1\). On \([M,\infty)\), bounding the low terms using the first lower bound and the high term using the second gives \(E(M)/\ell_1+\widehat h_2/\ell_2\). Multiplying by the squared forward ratio upper \((58.6/(2\cdot27.5))^2\) yields strict squared bounds below \((24/25)^2\) in both ranges for \(M=10^6\). The exact replay also verifies a second cutoff \(M=1000\); neither cutoff presumes where any dominant inverse term crosses.
 
 The same pinned `--paired-witness-step` replay checks all inequalities, with floating-point proposals restricted to the witnesses and dyadic factors, and all certification done by exact integers.
+
+
+## Uniform improvement for every positive scale
+
+The two **same** literal maps now satisfy
+\[
+  \boxed{\quad \kappa(F_1;a)<\frac{99}{100}\,\kappa(F;a)\quad\text{for every }a>0.\quad}
+\]
+The remaining gap below \(9/20\) is closed by two exact certificates. The sharper large-ray bound above still applies. These are condition-number comparisons, not a forward-norm improvement at every scale or an optimality statement.
+
+**Small ray.** By block-weight log convexity, \(\log(a\|F_1(a)\|)\) is convex in \(\log a\). Its finite limit at \(-\infty\) follows from the same nonzero leading block as for \(F\); hence it is nondecreasing. At \(a=1/25\) the exact forward upper cut is 476. The old forward projection from exponent \(+1\) to exponent \(-1\) gives \(a\|F(a)\|>18.55\) on the whole ray. For the inverse take a fixed output test \(w\) in the \(-1\) sector of the primal-dual receiver, obtained by projecting an actual row of \(F^{-1}\). If \(H=5G\) denotes the unscaled Gram, the adjoint Rayleigh test gives the polynomial lower bound
+\[
+ a^2\|F^{-1}(a)\|^2
+ \ \ge\ M(a)
+ :=\sum_{\epsilon=-1}^1 a^{1-\epsilon}
+ \frac{u_\epsilon H_{X,\epsilon}^{-1}u_\epsilon^{\mathsf T}}{wH_Pw^{\mathsf T}},
+ \qquad u=wH_P(F^{-1})^{\mathsf T}.
+\]
+The exact replay uses two independent output rows, 376 and 360, and for each checks \(a^2\|F_1^{-1}(a)\|_{\rm HS}^2 < (24/25)^2M(a)\) on the entire interval, using mixed endpoints and Bernstein coefficients. Therefore the condition-number ratio on \(0<a\le1/25\) is less than \((476/25)(24/25)/18.55<0.98536\). The polynomial boundary at zero is used for certification only, not as a metric.
+
+**Closed bridge.** Use right anchors \(.05,.07,.09,.12,.16,.22,.30,.375,.45\). If a right anchor \(p/1000\) has verified forward upper \(u/100\), monotonicity of \(a\|F_1(a)\|\) bounds the repaired forward norm by \(pu/(10^5a)\) on the whole preceding cell. The old forward and inverse test rows have their squared Gram quotients \(N_F/D_F,N_I/D_I\) with nonnegative quadratic numerator and denominator polynomials. Write \(H_0=L a^2\|F_1^{-1}(a)\|_{\rm HS}^2\), using a positive common denominator \(L\). The sufficient cleared inequality is
+\[
+ 10^6\,99^2 L\,a^4N_F(a)N_I(a)>(pu)^2H_0(a)D_F(a)D_I(a).
+\]
+There are 4,608 exact mixed-endpoint comparisons and 81 independent positive Bernstein coefficients, with all closed endpoints included. The upper endpoint \(9/20\) joins the certified ray without a gap. As in earlier replays, floating approximations only propose integer test rows; all comparisons are exact.
