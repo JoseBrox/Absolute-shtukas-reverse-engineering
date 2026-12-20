@@ -365,6 +365,33 @@ const lFactor=altSM(restriction(oldNoOR3)).map(String);
 assert0(lFactor.join()==='1,7','wrong fixed OR1/ K restriction');
 const oldReads=stable[1].D.map(r=>dot0(r,f3));
 assert0(oldReads.some(x=>x===1n||x===-1n)&&stable[1].D.every(r=>dot0(r,phi)===0n),'old OR3 stable read is not split or has surviving phi');
+
+const js=[8,28,34,59,79,95,111,127,143,159];
+const LF=oldNoOR3.map(i=>js.map(j=>stableForm[i][j]));
+assert0(signedDetAdj([8,28,34,53,58,59,75,76].map(i=>LF[i].slice(0,8))).det===-65256345840n,'frozen minor');
+for(const [h,m,t] of [
+ [[-428098,415455,-93474,2094510,-48468,-218106,896658,-411978,169638,-2011422],24234,[172,32,-97,-20,214,26,295,-56]],
+ [[-636840,458208,20772,3115800,-3727997,1478274,1260168,-294847,1252090,-3748192],4039,[-932,-395,1046,-292,-1174,-625,1864,-146]]]){
+ const w=LF.map(r=>dot0(r,h.map(BigInt)));
+ assert0(w.slice(0,77).every(x=>!x)&&w.slice(77).join()===t.map(x=>m*x).join(),'frozen kernel');
+}
+const DL=stable[1].D, fL=DL.map(r=>dot0(r,f3));
+assert0(fL[4]===1n&&fL[0]===0n&&stableForm.every(r=>Array.from({length:6},(_,j)=>DL.every((_,i)=>r[75+16*j+i]===r[79+16*j]*fL[i])).every(Boolean)),'old six reads');
+assert0(stableForm.slice(75,171).every(r=>r.slice(75,171).every(x=>!x)),'old R-R');
+const e82=vec(96,[82],[]), e83=vec(96,[83],[]);
+assert0(stable[2].D[0].join()===e83.join()&&stable[2].D[1].join()===vec(96,[67],[]).join(),'literal K axes');
+assert0(DL.every(r=>r.reduce((n,x)=>n+(x<0n?-x:x),0n)<=12n),'raw reader l1');
+const cL=[[3,-1],[8,-2],[10,2],[11,1],[12,2],[13,2],[19,-1],[27,-1],[33,1]];
+const tL=Sd.ann[13][3].map((x,i)=>BigInt(x)-2n*BigInt(Sd.ann[13][11][i]));
+assert0(tL.every((x,i)=>x===cL.reduce((z,[j,m])=>z+BigInt(m)*BigInt(Sd.ann[12][j][i]),0n)),'common carry');
+const vL=DL[0].map((x,i)=>x+2n*DL[4][i]), qL=vec(64,[3],[]);qL[24]=-2n;
+assert0(vL.every((x,i)=>x===tL[i]-qL[i])&&no0(bmm(Sd.Q[0],tr([qL])))&&vp(e83,kg[0].Q[0]).join()===e83.join()&&big(kg[0].marks[12])[12].join()===e82.join()&&big(kg[0].marks[13])[14].join()===e83.map((x,i)=>x-e82[i]).join(),'literal witness');
+const uL=[172n,-97n,214n,295n],wL=[-466n,523n,-587n,932n],minorsL=uL.flatMap((u,i)=>wL.slice(i+1).map((w,j)=>u*w-uL[i+1+j]*wL[i]));
+const gL=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a;};
+assert0(minorsL.reduce(gL,0n)===1n&&minorsL.at(-1)===372613n&&509n*294n<372613n,'lattice saturation and shortest lower bound');
+assert0(12*24<295&&295<=12*25,'raw integer peak lower bound');
+receipts.push({label:'raw-height-obstruction',frozenRank:8,shortest:295,arbitraryFourKCorrectionPeakLower:25,ABShapesPeakSharp:590});
+
 const deletion=[];
 for(let mask=0;mask<32;mask++){
  const ix=Array.from({length:181},(_,i)=>i).filter(i=>i<171||!(mask&(1<<Math.floor((i-171)/2))));

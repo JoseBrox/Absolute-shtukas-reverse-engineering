@@ -56,3 +56,5 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 3. State where absolute volume, local scalar inputs and disjoint product laws come from. The AP-006.14 series recovers conditional consequences; AP-007 need not assume those existence inputs forever, but a new definition must specify which it has actually derived.
  
 The [native dyadic reader calibration](../research/intrinsic-comparison/sixteen-letter-max11-k-prime-seven-four-copy-repair.md#hidden-variable-observations-on-a-native-dyadic-receiver) gives two hidden bits per rank-16 return fibre, distinguishes direct reduction from equation pullback, and tests shared versus genuinely disjoint receivers without asserting an arbitrary local product.
+
+The [four-copy correction-height obstruction](../research/intrinsic-comparison/sixteen-letter-max11-k-prime-seven-four-copy-repair.md#a-correction-height-obstruction-in-the-same-direct-arrow-family) requires raw correction peak at least 25 in the stated arbitrary direct-cross family, and sharply 590 within the published block shapes. It is not a normalized final-map bound.
