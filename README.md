@@ -38,6 +38,8 @@ The open task is to put the marked operations, Frobenius and real size compariso
 
 The [source audit of finite arithmetic and geometric applications](research/intrinsic-comparison/finite-certificates-and-geometric-realizations.md) explains what Glazer’s finite proofs propose and what OpenAI’s BSD, elliptic RH and Tate release formalizes. It gives exact tests for the proposed geometry, not new absolute-shtuka proofs of those theorems.
 
+A [cyclic comparison on one original positive face](research/intrinsic-comparison/sixteen-letter-cyclic-marked-face.md) carries an actual parity cut, a non-bit three-class cut and their mixed row around all three pairings. It gives exact Smith lengths on the fixed finite face, not the original fine-grid alignment, the other sign cells, or the real normalization. A [metric-independent obstruction for the marked gauge](research/intrinsic-comparison/marked-gauge-height-obstruction.md) shows that the original bad gauges have divergent normalized height gaps for every choice of positive ambient metrics. This rules out those gauges as a route to the required uniform bound, not all comparisons on the original marks.
+
 ## Intellectual origins and attribution
 
 Drinfeld’s shtukas and the cyclotomic, Frobenius and arithmetic

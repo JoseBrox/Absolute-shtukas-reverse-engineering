@@ -55,6 +55,8 @@ The [arithmetic category](research/intrinsic-comparison/adelic-subquotients.md) 
 
 The [comparison of two recent releases](research/intrinsic-comparison/finite-certificates-and-geometric-realizations.md) gives another way to see the gap. A finite record can certify a defect, such as a contact at a prime or a zero in a disk. The geometry still has to build the objects that supply those records and show that their finite and real measurements agree. For elliptic curves, counting the order of a zero, comparing it with the rank of rational points, and finding its leading coefficient are three separate problems.
 
+We can now [carry a parity cut and a three-class cut around all three groupings](research/intrinsic-comparison/sixteen-letter-cyclic-marked-face.md) on one actual positive face. This is a joint comparison at every prime-power depth, but on only one face. In a separate [example](research/intrinsic-comparison/marked-gauge-height-obstruction.md), the finite indices grow so fast that no choice of real metric can keep the normalized height bounded; changing the metric is not a repair for those particular comparisons.
+
 ## Where to go next
 
 - **For proofs:** [Chapter 65](manuscript/65-witt-frobenius.md) covers coefficients and Frobenius; [Chapter 66](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) covers the marked comparisons. The [status ledger](manuscript/STATUS.md) distinguishes proofs, conditional deductions and open problems.
