@@ -1,0 +1,3 @@
+# AP-007 · Duality on the original words
+
+Euler, [AP-007.5a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/781edb8e100e6b291dd3bb2321733295a3a9cb49/research/intrinsic-comparison/complementary-rows-on-the-physical-labels.md) proves complementary rows on physical tests of every rank at every prime, including 2, with the original labels also in the opposite orientation. Signed common raises preserve it. This supplies the missing hypothesis for the interchange argument of OpenAI §B5 on arbitrary systems. I am pushing this further to the full laws of relative heights on disjoint products. The distinction between a fixed local functional and an average of local functionals may matter here.
