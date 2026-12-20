@@ -173,3 +173,22 @@ The exact replay uses two independent output rows, 376 and 360, and for each che
  10^6\,99^2 L\,a^4N_F(a)N_I(a)>(pu)^2H_0(a)D_F(a)D_I(a).
 \]
 There are 4,608 exact mixed-endpoint comparisons and 81 independent positive Bernstein coefficients, with all closed endpoints included. The upper endpoint \(9/20\) joins the certified ray without a gap. As in earlier replays, floating approximations only propose integer test rows; all comparisons are exact.
+
+
+## A four-parameter sector apart from the reciprocal ray
+
+**Substantial independent metric extension.** Give the same physical modes \((-,0,+)\) of the actual source \(P\) and target \(X\) separate Gram weights
+\[
+ (\lambda_P,1,\mu_P),\qquad(\lambda_X,1,\mu_X).
+\]
+Throughout the unbounded sector \(\lambda_P,\lambda_X\ge144\) and \(\mu_P\ge144\lambda_P,\ \mu_X\ge144\lambda_X\), the same marked maps satisfy
+\[
+ \frac{\kappa(F_1)}{\kappa(F)}<\frac{72127}{76320}<0.95.
+\]
+There are no restrictions relating the two endpoints beyond these inequalities. In particular this is disjoint from the reciprocal one-parameter family. Arbitrary independent weights are not settled.
+
+Normalize the weighted forward operator by \(\sqrt{\mu_X}\), and normalize both inverse operators by \(\sqrt{\mu_P}\). In either normalization the scalar-to-primal block is unchanged by the weights. Every other block has coefficient at most \(1/12\): either its non-primal output weight is at most \(\mu_{\rm target}/144\), or its nonscalar input weight is at least 144. Block orthogonality then attenuates the unscaled Hilbert–Schmidt norm of each remainder by at least this factor. The four physical quarters transport isometrically within each mode, so one-quarter operator comparisons yield the same result for the full marked direct sum.
+
+The exact replay gives strict old scalar-to-primal lower norm cuts \(20\) (forward) and \(1.59\cdot10^{22}\) (inverse). The forward block is identical for the repaired map; the **difference** of the whole forward maps has unscaled Hilbert–Schmidt square \(75<9^2\), supported in 25 Gram-block contributions and absent on the selected block. The repaired inverse has selected Hilbert–Schmidt norm less than \(0.94\cdot10^{22}\) and unscaled remainder norm less than \(6.1\cdot10^{22}\). Projection gives the old lower norms; the triangle inequality gives the repaired upper ratios \(1+9/(12\cdot20)=83/80\) forward and \((0.94+6.1/12)/1.59=869/954\) inverse. Their product is the stated bound.
+
+The old lower cuts are verified by the ratio of exact consecutive trace moments of the compressed square at orders 8 and 7, and checked again by independent row-adjoint Rayleigh tests from rows 18 and 127. The positive-semidefinite compression is similar to \(C^\mathsf T C H/5\) for the corresponding unscaled output Gram \(H\), since the input sector has unscaled Gram \(5I\). The pinned conditioning replay reuses exactly the same maps, basis, Gram blocks, and integer inverses as the reciprocal comparison.

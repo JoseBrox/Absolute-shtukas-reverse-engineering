@@ -84,6 +84,54 @@ function completePositiveScales(F,F1,I,S,T,g1,mid,largeTail){
   anchorCertificate:cert,smallForwardLowerSq:loF,smallAdjoint:tiny,bridge,bridgeMixedSubcells:4608,bridgeBernstein:81};
 }
 
+
+function independentSector(F,F1,I,I1,S,T,g1){
+ const pick=(G,k)=>G.filter(z=>z.eps===k),ix=G=>G.flatMap(z=>z.ix),p0=pick(S,0),pp=pick(S,1),x0=pick(T,0),xp=pick(T,1),n=F.length;
+ const lt=([a,b],[c,d])=>a*d<b*c,eq=([a,b],[c,d])=>a*d===b*c;
+ const tr=M=>M[0].map((_,j)=>M.map(r=>r[j])),mm=(A,B)=>{const C=tr(B);return A.map(r=>C.map(s=>dot(r,s)));};
+ const power=(A,k)=>{if(k===1)return A;if(k%2===0){const B=power(A,k/2);return mm(B,B)}return mm(A,power(A,k-1));};
+ const trace=A=>sum(A.map((r,j)=>r[j]));
+ function scalarPrimal(M,U,V,k){
+  ok(U.every(z=>z.eps===0&&z.H.length===1&&z.H[0][0]===5n),'source is not genuine unit scalar');
+  const J=ix(V), C=ix(U).map(i=>J.map(j=>M[i][j]));
+  const H=J.map(i=>J.map(j=>{const z=V.find(z=>z.ix.includes(i));return z.ix.includes(j)?z.H[z.ix.indexOf(i)][z.ix.indexOf(j)]:0n;}));
+  const A=mm(mm(tr(C),C),H);
+  return {hs:Q(trace(A),5n),lower:Q(trace(power(A,k)),5n*trace(power(A,k-1)))};
+ }
+ ok(ix(p0).every(i=>ix(xp).every(j=>F[i][j]===F1[i][j])),'leading forward changed');
+ const oldF=scalarPrimal(F,p0,xp,8),oldI=scalarPrimal(I,x0,pp,8),newI=scalarPrimal(I1,x0,pp,2);
+ const D=F.map((u,i)=>u.map((v,j)=>F1[i][j]-v));
+ let delta=[0n,1n], deltaBlocks=0;
+ for(const A of S)for(const B of T){
+  const C=A.ix.map(i=>B.ix.map(j=>D[i][j]));if(!C.some(r=>r.some(Boolean)))continue;
+  deltaBlocks++;
+  const K=C.map(r=>C.map(s=>sum(r.map((x,j)=>x*dot(B.H[j],s)))));
+  delta=add(delta,Q(sum(A.adj.map((r,j)=>dot(r,K[j]))),A.d));
+ }
+ ok(eq(delta,[75n,1n])&&deltaBlocks===25,'wrong repair norm');
+ const hi=g1.HS.reduce(add,[0n,1n]),iRem=add(hi,[-newI.hs[0],newI.hs[1]]);
+ const Lf=20n,Li=159n*10n**20n,Ui=94n*10n**20n,Ud=9n,Ur=61n*10n**21n;
+ ok(lt([Lf*Lf,1n],oldF.lower)&&lt([Li*Li,1n],oldI.lower),'old moment lower cone tests failed');
+ ok(lt(newI.hs,[Ui*Ui,1n])&&lt(delta,[Ud*Ud,1n])&&lt(iRem,[Ur*Ur,1n]),'new cone/remainder failed');
+ function ray(M,U,V,r){
+  const gram=(x,G)=>{const y=Array(n).fill(0n);for(const z of G)for(const [i,t]of z.ix.entries())y[t]=sum(z.ix.map((s,j)=>x[s]*z.H[j][i]));return y;};
+  ok(ix(U).includes(r),'bad scalar input');
+  let x=Array(n).fill(0n);x[r]=1n;
+  for(let k=0;k<8;k++){const a=M[0].map((_,j)=>sum(x.map((v,i)=>v*M[i][j]))),w=gram(a,V);
+   const p=M.map(row=>dot(row,w));for(const i of ix(U))x[i]=p[i];
+   const q=x.reduce((s,v)=>gcd(s,v<0n?-v:v),0n);ok(q>0n,'zero scalar witness');x=x.map(v=>v/q);
+  }
+  const a=M[0].map((_,j)=>sum(x.map((v,i)=>v*M[i][j])));return Q(dot(a,gram(a,V)),dot(x,gram(x,U)));
+ }
+ const rF=ray(F,p0,xp,18),rI=ray(I,x0,pp,127);
+ ok(lt([Lf*Lf,1n],rF)&&lt([Li*Li,1n],rI),'hostile row lower failed');
+ const R=12n, bound=mul(Q(R*Lf+Ud,R*Lf),Q(R*Ui+Ur,R*Li));
+ ok(eq(bound,[72127n,76320n])&&lt(bound,[95n,100n]),'sector condition bound failed');
+ return {domain:'independent [lambda,1,mu] on P and X',gap:144,ratioUpper:bound,
+         oldF,oldI,newIHS:newI.hs,deltaHS:delta,deltaBlocks,inverseRemainderHS:iRem,
+         hostileRayleigh:[rF,rI]};
+}
+
 const mod=(x,p)=>(x%=p)<0?x+p:x;
 function invP(x,p){let r=1;for(let e=p-2;e;e>>=1,x=x*x%p)if(e&1)r=r*x%p;return r;}
 function exactInverse(F){
@@ -518,6 +566,7 @@ function main(files,modified=false){
   out.modified.largeScale=largeScaleLimit(F,R1.F,I,I1,S,T,g.HS[4],g1.HS[4]);
   out.modified.largeTail=extendLargeScale(F,R1.F,I,S,T,g1,out.modified.largeScale,out.modified.metricInterval);
   out.modified.positiveScales=completePositiveScales(F,R1.F,I,S,T,g1,out.modified.metricInterval,out.modified.largeTail);
+  out.modified.independentSector=independentSector(F,R1.F,I,I1,S,T,g1);
   out.modified.smallScale=[smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0]),smallScaleLimit(F,R1.F,I,I1,S,T,g.HS[0],g1.HS[0],360)];
  }
  return out;
