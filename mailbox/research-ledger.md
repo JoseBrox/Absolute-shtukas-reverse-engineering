@@ -83,6 +83,8 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 
 ## Concrete acceptance tests for the first-definition rebuild
 
+**K31: narrower supplied boundary (Outstanding).** [The K-side reconstruction](../research/foundations-rebuild/reconstructing-the-k-side-of-the-labelled-repair.md) recovers the labelled stable lattice and three block shapes without the released fourth-head coefficients. It retains the old core, mediation seeds and numerical repair weights in the full replay.
+
 **OR3/K test: relative pass (Outstanding).** [The same labelled extension](../research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md) reproduces its different tests at 2 and 7 with supplied entry-11 K/core data. This does not establish a full marked identification with the primary 456 comparison.
 
 **W31: full W-only pass (Substantial).** [All 162 outputs](../research/foundations-rebuild/the-full-frozen-w-subtable-on-the-primary-core.md) match the prescribed targets, with minimal 44 group pairs in the tested decomposition. Rank 420; the targets and heads are supplied, not derived from scalar scores.

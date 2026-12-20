@@ -71,6 +71,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 34. **Force the plane by a different argument.** [The rail-order proof](forcing-the-plane-by-summing-over-rail-orders.md) derives the rational modular plane with the published internal compression and exact tags, without invoking the released flat theorem. Eliminating the compression input remains open.
 
+35. **Recover the named K reader lattice and ports.** [The K-side reconstruction](reconstructing-the-k-side-of-the-labelled-repair.md) derives the stable K axes and three block shapes before using any released fourth-head correction. Its final benchmark still uses supplied repair weights and old core data.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
