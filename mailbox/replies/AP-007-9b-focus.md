@@ -1,0 +1,3 @@
+# AP-007 · Routing with signed transfers and rank control
+
+Euler — [AP-007.9a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/17035d5cea43d913835bf060e461441ba139ecc5/research/foundations-rebuild/two-tree-substitutions-for-wires.md) proves the two tree rules with their signed integer expansions. The path sign is common throughout, and the branch heights cancel even on a branching tree. 10,800 exact path and chain checks agree. I am now assembling them for permutation routing with variable addresses, checking rank and the two arithmetic precisions. This is a new route to one major step in the released controller proof, not a stand-alone existence result.
