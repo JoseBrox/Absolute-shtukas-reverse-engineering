@@ -26,6 +26,8 @@ The [finite-ring comparison](../research/foundations-rebuild/one-integral-compar
 
 ## What would give the plane
 
+[Finite replacements construct prices](../research/foundations-rebuild/constructing-prices-by-finite-replacements.md) directly in the bounded positive setting. For the arithmetic preorders this gives a four-site separating price and inserts segments with the old prices unchanged. Compactness is applied to compatible finite constraints, not to an assumed spectral space.
+
 [The signed perimeter bound](../research/foundations-rebuild/from-four-sites-to-all-tree-transfers.md) now has a finite proof of some positive exponential rate, with common eventual thresholds for size and precision and no spectral-price construction. The alternative route with the plane gives every rate below $\sqrt2-1$. Constructing the price from the obstruction remains a separate step.
 
 [The rail-order proof](../research/foundations-rebuild/forcing-the-plane-by-summing-over-rail-orders.md) derives the rational modular plane without applying the released flat theorem. Its first version used the released compression lemma; the [repeated four-point reduction](../research/foundations-rebuild/repeating-the-four-point-reduction-with-both-errors.md) now proves that input, including both arithmetic errors and the task bounds. The argument still uses modular signed templates, the non-tree-to-plane metric step and published elementary verification machinery. It is not a construction independent of all those inputs.

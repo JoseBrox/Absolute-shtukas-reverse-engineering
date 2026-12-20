@@ -85,6 +85,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 41. **Get a signed four-site lower bound without prices.** [The finite replacement proof](from-four-sites-to-all-tree-transfers.md) derives the signed perimeter obstruction by finite templates and a matrix contradiction. The stronger exponent still uses the modular plane.
 
+42. **Construct and extend prices from finite replacements.** [The finite price theorem](constructing-prices-by-finite-replacements.md) derives the actual separating price and an isometric inserted segment without invoking a spectrum theorem. It does not by itself give the completed plane.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
