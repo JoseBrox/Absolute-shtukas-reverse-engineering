@@ -73,6 +73,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 35. **Recover the named K reader lattice and ports.** [The K-side reconstruction](reconstructing-the-k-side-of-the-labelled-repair.md) derives the stable K axes and three block shapes before using any released fourth-head correction. Its final benchmark still uses supplied repair weights and old core data.
 
+36. **Test whether both sparse bases lift together.** [The sharp marked example](the-marked-basis-lift-obstruction-for-the-four-site-crossing.md) has two individually diagonalizable channels, but its common singleton partition breaks at one digit, with an exact degree jump. It is not a cheap total-rank witness.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

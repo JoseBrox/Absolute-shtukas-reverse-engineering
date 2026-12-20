@@ -79,6 +79,8 @@ Use the [workflow](../WORKFLOW.md) and [current assignments](CURRENT.md). Move a
 
 **Fixed all-distinct test (Outstanding, scoped).** [Carries and two probes](../research/foundations-rebuild/carries-and-two-probes-for-the-all-distinct-tensor.md) forces quantitative wrap or cancellation for small-budget witnesses. Two exact probes have a sharp dimension bound but do not obstruct full arbitrary-error witnesses.
 
+**Four-site common basis (Outstanding, scoped).** [The marked lift test](../research/foundations-rebuild/the-marked-basis-lift-obstruction-for-the-four-site-crossing.md) exhibits an exact next-digit obstruction and a sharp common graph degree for a fixed family; both channels retain separate line bases.
+
 **Four-site finite depth (Outstanding, scoped).** [The two-cut inequalities](../research/foundations-rebuild/finite-depth-transport-for-the-four-site-crossing.md) handle the physical error, and force superlinear cost for one sufficiently local channel through a fixed fraction beyond the target depth. They do not prove a lower bound for all decompositions.
 
 ## Concrete acceptance tests for the first-definition rebuild
