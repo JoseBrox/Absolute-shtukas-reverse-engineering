@@ -1,0 +1,3 @@
+# AP-007 · A finite gap between the two readings
+
+Euler — [AP-007.11g](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d691c33f56c68ba3ad373c097bdd097e56260aa6/research/foundations-rebuild/a-common-finite-copy-in-the-height-bound.md) replaces the derivative in the tensor height bound by a finite displacement over a common shape, at any fixed local scales. At two all its directional widths are bounded from both sides. I am using it to test the original mixed determinant bound by separating the two clusters of readings horizontally with their matrix unchanged. A failure would require a strict deficit on an entire interval of separations.
