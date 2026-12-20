@@ -66,3 +66,6 @@ The [stratified tangent comparison](research/intrinsic-comparison/stratified-tan
 - **For proofs:** [Chapter 65](manuscript/65-witt-frobenius.md) covers coefficients and Frobenius; [Chapter 66](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) covers the marked comparisons. The [status ledger](manuscript/STATUS.md) distinguishes proofs, conditional deductions and open problems.
 - **For more examples:** Follow the [technical reading paths](RESEARCH_INDEX.md#technical-reading-paths-for-the-four-site-atlas) or the [longer background guide](GUIDE_BACKGROUND.md).
 - **To reproduce or contribute:** See the [exact replays](computations/README.md#marked-observers-and-the-interval-test), [master plan](MASTER_PLAN.md) and [contribution workflow](WORKFLOW.md).
+
+
+A [common carrier for three original directions](research/intrinsic-comparison/sixteen-letter-three-direction-square.md) now includes the genuine square formed by the two added directions, not just the two separate faces. On its smallest literal hull, selected face marks need rank $39$; including the full native hull marks forces rank $40$, and keeping the whole joint square forces rank $42$ in the stated class.

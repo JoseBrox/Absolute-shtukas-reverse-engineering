@@ -72,6 +72,8 @@ The [absolute logarithmic differential comparison](../research/intrinsic-compari
 
 The [stratified tangent comparison](../research/intrinsic-comparison/stratified-tangent-tensors.md) gives one finite partition for every tensor degree, conditional on the source’s effective tangent theorem. The [simultaneous Leibniz calculation](../research/intrinsic-comparison/simultaneous-integral-leibniz.md) determines the exact lattice and the contribution of a prime in a moving quotient. Its short integral bases and logarithmic bounds use the same external input; they concern relative, not raw, prime coefficients.
 
+A [common carrier for three original directions](../research/intrinsic-comparison/sixteen-letter-three-direction-square.md) now includes the genuine square formed by the two added directions, not just the two separate faces. On its smallest literal hull, selected face marks need rank $39$; including the full native hull marks forces rank $40$, and keeping the whole joint square forces rank $42$ in the stated class.
+
 ## Conventions
 
 For a number field $K$, write $`d=[K:\mathbb Q]`$. At a finite prime $v$, use $`|x|_v=(Nv)^{-\mathop{\mathrm{ord}}_v(x)}`$. At a complex place use the ordinary complex absolute value with weight two, and weight one at real places. Thus the product formula holds. Arithmetic degrees and absolute logarithmic heights divide the sum by $d$.
