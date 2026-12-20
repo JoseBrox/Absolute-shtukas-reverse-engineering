@@ -45,3 +45,5 @@ For a small exact structural control, the checker uses $u=30471190+85378376\thet
 [Exact controls](../../computations/check_marked_cubic_selected_255.py).
 
 [Lean covering arithmetic](../../computations/formal/cp409/CubicCoveringArithmetic.lean) and [endpoint height budget](../../computations/formal/cp409/EndpointHeightBudget.lean) verify the numerical and logarithmic steps under the displayed assumptions. They do not prove the lattice or CRT construction.
+
+For a different ordering of the selected primes, see the [simultaneous 255/260 selector at arbitrary short widths](marked-cubic-selected-255-260-arbitrary-width.md). It chooses the auxiliary prime after the widths are supplied, without a height bound in the first prime alone.
