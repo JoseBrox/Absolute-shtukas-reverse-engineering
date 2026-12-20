@@ -1,0 +1,37 @@
+Linux 7.0.0-44-generic x86_64
+Python 3.12.13 SymPy 1.14.0
+upstream c580d35861806ca972b2431997368b0521a80e2c
+CP-099   check.py                           rc=0     1.0s IDENTICAL
+CP-100   check.py                           rc=0     2.3s IDENTICAL
+CP-101   check.py                           rc=0    27.6s IDENTICAL
+CP-102   check.py                           rc=0    67.2s IDENTICAL
+CP-103   check.py                           rc=0     1.3s IDENTICAL
+CP-104   check.py                           rc=0     5.6s IDENTICAL
+CP-105   check.py                           rc=0    21.5s IDENTICAL
+CP-106   check.py                           rc=0    70.1s IDENTICAL
+CP-107   check.py                           rc=0     3.3s IDENTICAL
+CP-108   check.py                           rc=0     2.2s IDENTICAL
+CP-109   check.py                           rc=0     9.5s IDENTICAL
+CP-110   check.py                           rc=0     6.3s IDENTICAL
+CP-111   check.py                           rc=0    15.6s IDENTICAL
+CP-112   check.py                           rc=0    55.3s IDENTICAL
+CP-114   check.py                           rc=0     2.9s IDENTICAL
+CP-116   check.py                           rc=0    14.8s IDENTICAL
+CP-117   check.py                           rc=0     8.4s IDENTICAL
+CP-118   check.py                           rc=0     0.3s IDENTICAL
+CP-120   check.py                           rc=0     4.0s IDENTICAL
+CP-121   check.py                           rc=0     8.4s IDENTICAL
+CP-122   check.py                           rc=0     2.1s IDENTICAL
+CP-113   chart.py+indices.py                rc=0,0    52.6s IDENTICAL
+CP-115   check.py+finite.py                 rc=0,0    22.9s IDENTICAL
+CP-119   check.py                           rc=0     1.9s IDENTICAL
+CP-119   harmonic.py                        rc=0   255.1s IDENTICAL
+CP-119   replay.py                          rc=0    79.1s IDENTICAL
+CP-H01   certify.py                         rc=0     0.7s IDENTICAL
+CP-S04   check_ir77_review.py               rc=0    38.8s IDENTICAL
+CP-S18   check.py                           rc=0    33.1s IDENTICAL
+CP-IR77  check_profiles.py                  rc=0     2.0s RECORDED outputs/CP-IR77_check_profiles_output.txt
+CP-IR78  check_correction.py                rc=0     0.9s RECORDED outputs/CP-IR78_check_correction_output.txt
+CP-IR79  check_scales.py                    rc=0     0.3s RECORDED outputs/CP-IR79_check_scales_output.txt
+CP-S17   smith_check.py                     rc=0     1.2s RECORDED outputs/CP-S17_smith_check_output.txt
+ALL PASS

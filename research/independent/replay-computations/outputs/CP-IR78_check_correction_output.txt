@@ -1,0 +1,4 @@
+Witt W2 character with two denominators: 56 jets, 56 nonzero, 56 fail if denominator powers omitted
+Vanishing base equation and two independent correction rows: 324
+Every omitted pair and nonprimitive content: 9
+Denominator, degree and two Taylor cutoffs: 1080000

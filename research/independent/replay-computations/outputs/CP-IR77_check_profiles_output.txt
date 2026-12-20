@@ -1,0 +1,3 @@
+73349 cyclic factorizations, 205659 offset bounds
+108 stacked rank patterns over F_17, 99 nontrivial bounds
+100 certified distance and midpoint comparisons
