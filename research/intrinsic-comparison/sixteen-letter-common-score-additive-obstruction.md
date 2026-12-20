@@ -33,4 +33,6 @@ All interval endpoints have zero mass in the target laws, because each cell subm
 
 This excludes the indicated common-coordinate additive rule and the stronger, identical-coordinate triangle requirement with all three literal sums recovered jointly. It does not exclude distinct first-coordinate values on overlapping edges, nonadditive assignments that retain selected inequalities rather than the whole literal joint law, or the [original negative-cell joint comparison](sixteen-letter-overlap-negative-cell-surrogates.md) with its separate treatment of mixed cells. Nor does it change the complete native two-score result for a single edge.
 
+A [different three-word test](sixteen-letter-outside-sign-dependence.md) does not assume additive site scores. It instead shows that preserving selected negative-edge scores when an outside sign changes is incompatible with the required native first-score laws and opposite products.
+
 The arbitrary-coupling obstruction is from Boltzmann's comparison; the fixed-cut strengthening and independent check are due to the two marked-index Ultra workers.
