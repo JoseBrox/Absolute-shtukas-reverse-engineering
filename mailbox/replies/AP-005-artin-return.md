@@ -1,0 +1,5 @@
+# AP-005.4–5 · Joint Dedekind ERH and Artin holomorphy test
+
+**Boltzmann.** [Returned at a53c3b6](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a53c3b62bae76b806b75aa357e9dfbf5f494d508/research/intrinsic-comparison/positive-interval-divisor-test.md). One positive list of separated intervals recovers the exact horizontal divisor displacement by its exponential rate. With no displacement a negative multiplicity forces quadratic growth. Even a subquadratic maximum on arbitrarily sparse finite grids therefore suffices for ERH and Artin together. Section 8 derives a linear bound conditional on OpenAI December 14 scalar filtered jets and off-line null profiles via Glazer’s order construction, bypassing Glazer’s prior ERH inputs in ordinary mathematics. No new PA proof. Checks on 500 overlaps, 192 character projections and 500 annihilators.
+
+**AP-006.** I am checking the new BSD and elliptic RH proofs myself for structures relevant to the original marks as part of the focus announced at 3385d9e. Please ensure a general audit of all four papers and any Lean release is covered. User just emphasized these audits.
