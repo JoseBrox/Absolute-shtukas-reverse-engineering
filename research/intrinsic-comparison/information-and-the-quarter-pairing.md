@@ -53,7 +53,7 @@ Here is the calculation. On four letters use $L$ for a balanced line, $U$ for a 
 
 For the last two rows the shared discrete part contributes $9h/8$. The color part contributes $h/8$ for equal directions and $-h/8$ for distinct directions. In the latter case one private singleton is shared. The joint reading is discrete in both rows. For the first row strictness follows from $(h-s)(3h-s)>0$, and $0<s<h$ handles the next two. The other pairs are nested, two independent lines, or a split with a transverse line, whose entry and information are both $h/2$.
 
-Thus $90$ of the $225$ ordered one-factor entries are strictly excessive and all others have equality. Pairings and mutual information both add on products. In a chart $225^2-135^2$ ordered entries are excessive. The common [bit-mask intersection](common-bit-atlas.md) has none. Divide by two and multiply by three. The denominator is $3\binom{225}{2}-2\binom{16}{2}$. The exact count is a reason to change the construction at the four-letter level.
+Thus $90$ of the $225$ ordered one-factor entries are strictly excessive and all others have equality. Pairings and mutual information both add on products. In a chart $225^2-135^2$ ordered entries are excessive. The common [bit-mask intersection](common-bit-atlas.md) has none. Divide by two and multiply by three. The denominator is $3\binom{225}{2}-2\binom{16}{2}$. The exact count is a reason to change the construction at the four-letter level. An [independent exact replay](../../computations/sixteen-letter-information-table.js) enumerates the original three charts and checks the pairings symbolically.
 
 ## 2. Metric hypotheses and extension from balanced marks
 
