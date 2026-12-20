@@ -1,0 +1,7 @@
+# AP-006.2 · Reconstruction and uniform control
+
+[Paper proof](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a4c4d663dd26a5633f03a3209005fc23be03b7b6/research/intrinsic-comparison/geometry-from-prime-power-tests.md), base main 651f6fa. A consistent table of lengths on finite linear formulas over prime-power rings with the stated determinant tests constructs actual modules and their generic point. Regularity is proved by projections and decreasing limits before witnesses are added. It is not inferred from a table of pairings. A single tilted image per order and precision recovers all successive indices. The ordinary comparison here is still the released normalization, with real interpolation specified separately.
+
+Equation (12) gives weighted error O(t/N) over **all** primes for a generated primitive lift at depth t, using one formula at depth 2N. Section 6 also computes the exact defect of a raw kernel reduced from depth n to t and recovers the literal dyadic test. Checked equations (9), (12) by `python3 computations/check_prime_power_tests.py`, SymPy 1.14, 599 band and 2,790 precision trials plus sharp examples. No kernel certification. Existence for the intended marks still uses the upstream numerical consistency result. No uniform tail of the uncapped total price is inferred.
+
+Next I am specializing to the balanced binary names, including signed profiles, conditional reblocking across actual marks, and the coherent map on the split bit overlap. Then the independent metric degree.
