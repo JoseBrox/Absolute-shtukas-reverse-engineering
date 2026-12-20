@@ -46,6 +46,8 @@ In parallel with the original sixteen-letter comparison, trace the actual arithm
 
 **Direct binary prime scores.** The [binary determinant comparison](research/intrinsic-comparison/direct-prime-determinant.md) now supplies the original binary prime-score interface directly from OpenAI’s local laws, with an all-prime bound for every subgradient. The next comparison is to carry these scores through the actual later realization and local and residue maps, and to prove the full ordered quantifiers on those objects. Do not equate binary prime invariance with specialization, or the binary basis-entropy inequality with the ordered comparison. Keep the original sixteen-letter and intrinsic-base requirements in force.
 
+**Ordered columns and internal depthwise products.** The [ordered determinant estimate](research/intrinsic-comparison/ordered-determinant-and-filtered-columns.md) follows the selected released realization and recovers the actual ordered margins, with a filtered-column extension. The [independent-product theorem](research/intrinsic-comparison/independent-integral-products.md) treats one arbitrary generated diagram against disjoint blocks with at most two elementary flags each, including unsaturated images and prime-depth losses. These now form proved interfaces in the measured geometry. The missing source-to-foundation step is an intrinsic realization with these operations and compatible archimedean metrics, not another proof of the binary existence estimate. Keep exact finite approximation, more general overlapping marks, descent and the original sixteen-letter gate separate.
+
 ## Operative programme after CP-121 and CP-122
 
 <a id="operative-programme-after-cp-121"></a>

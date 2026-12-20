@@ -154,3 +154,5 @@ Expand the determinant by Cauchy–Binet and apply this identity to basis indica
 The [near-basis estimate](binary-determinant-near-basis-stability.md) gives the exact first-order exchange-entropy term, with a sharp bound on the quadratic remainder.
 
 For actual binary scores, [basis-dependent prime bounds](binary-basis-prime-rigidity.md) give a gcd criterion for exact agreement, and [composition laws](binary-prime-composition.md) distinguish the budget from the score under parallel or triangular operations.
+
+The [ordered determinant comparison](ordered-determinant-and-filtered-columns.md) carries this binary estimate through the actual selected realization. It is not a claim that the binary interface itself already contains the later ordered laws.
