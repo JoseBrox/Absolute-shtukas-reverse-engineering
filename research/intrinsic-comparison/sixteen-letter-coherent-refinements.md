@@ -60,3 +60,6 @@ for(let m of [2,3,4,5,8,9,16,25,27,32,49,81,125]){
 text({finiteDepthCases:n});
 
 ```
+
+
+A [real-metric test on those same marked faces](sixteen-letter-coherent-face-metrics.md) shows why integral compatibility is insufficient: one common positive metric can make every rank-$40$ section incur a positive volume cost. This is a declared test metric, not a native metric supplied by the existing CP123 comparison.
