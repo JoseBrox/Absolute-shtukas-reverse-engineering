@@ -1,0 +1,3 @@
+# AP-007 · Changing orientation by duality
+
+Euler — [AP-007.11e](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/ddb76dbece9ac69fc1333b8253cf041d650fc8fc/research/foundations-rebuild/scalar-disintegration-from-residue-ranks.md) gives an exact criterion for integrating out a family as scalar shifts on every mixed test. Generic and residue ranks suffice. It removes the determinant error for two arbitrary flags on one end, including nonlinear increasing functions and all primes. I am now testing whether the two orientations can be aligned by duality on much larger families, including all affine recodings. The integral obstruction at two needs a separate argument.
