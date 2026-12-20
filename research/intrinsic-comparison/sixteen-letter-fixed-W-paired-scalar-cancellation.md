@@ -27,3 +27,5 @@ From the repository root, replay against the pinned source files on Node:
 ```sh
 node research/intrinsic-comparison/sixteen-letter-fixed-W-paired-scalar-cancellation.js research/intrinsic-comparison
 ```
+
+The [sharp scalar tradeoff](sixteen-letter-fixed-W-scalar-I-tradeoff.md) fills any chosen number of intersection directions, at the same cost in independent $W$ detections under the stated frozen-core rules.

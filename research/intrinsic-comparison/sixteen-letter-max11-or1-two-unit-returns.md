@@ -31,3 +31,5 @@ node sixteen-letter-max11-or1-two-unit-returns.js .
 ```
 
 The script verifies the four input blobs against the max-11 source certificate and reconstructs the raw arrows and their action with exact integer arithmetic.
+
+The [third allocated normal-1 pair](sixteen-letter-max11-or1-four-unit-returns.md) extends this return to four split directions without altering the two displayed arrows.

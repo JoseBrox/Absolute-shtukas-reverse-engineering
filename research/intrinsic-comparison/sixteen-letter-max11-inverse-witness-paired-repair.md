@@ -50,3 +50,21 @@ For the original lower bound let \(I=F^{-1}\) on one quarter. In the row convent
  x=e_{127} I H_P(1) I^{\mathsf T} H_X(1)^{-1}.
 \]
 Scale away denominators. The metric at \(1\) is used only to *choose* this row; evaluate the quotient \(\|xI\|_{P,a}^2/\|x\|_{X,a}^2\) in the actual metric. Exact block Gram evaluation and the same rational bracket bound the quotient below by \((7.4\cdot10^{22})^2\). As a separate check, a test row on sixteen scalar coordinates, recorded verbatim in the replay, gives an original norm lower bound \(6.88\cdot10^{22}\), also above the repaired upper bound. The replay's marked checks, determinant, and endpoint-basis checks are unchanged.
+
+## The condition number decreases even though the forward norm increases
+
+At the balanced root scale the actual forward norms satisfy
+\[
+ 49.91<\|F\|<49.93<49.97<\|F_1\|<49.99.
+\]
+Together with the inverse separation above this gives
+\[
+ \frac{\kappa(F_1)}{\kappa(F)}
+  <\frac{4999\cdot668}{4991\cdot740}
+  =\frac{3339332}{3693340}<\frac{181}{200}.
+\]
+Thus the condition number decreases by more than 9.5% for this particular repair. This compares the two literal marked maps, not an optimal comparison over all marked maps.
+
+For the forward certificate put \(p=630957344\), \(q=10^9\), and test at \(a_0=p/q\). Exact fifth powers place the true balanced scale between \(p/q\) and \((p+1)/q\). In both endpoint metrics the fixed Gram blocks scale by powers \(-1,0,1\) of the parameter. Each endpoint quadratic form changes by at most the factor \(\eta=(p+1)/p\) in either direction, so the induced norm changes by at most \(\eta\), not \(\eta^2\).
+
+For an upper threshold \(m\) at \(a_0\) form the exact symmetric matrix \(Q=m^2G_P-FG_XF^{\mathsf T}\), with the appropriate old or repaired \(F\). The replay proposes dyadic matrices \(L,R\) and verifies two inequalities over the rationals. With \(\delta\) the maximum row sum of \(|Q-LL^{\mathsf T}|\), they are \(\|RL-1\|_{\rm HS}<1/100\) and \(\delta\|R\|_{\rm HS}^2<9801/10000\). They imply \(\sigma_{\min}(L)\ge (1-\|RL-1\|_{\rm HS})/\|R\|_{\rm HS}\) and hence \(Q>0\). The thresholds at \(a_0\) are 49.92 and 49.98. Integral Rayleigh vectors certify the strict lower bounds after transfer to the true scale. Floating point proposes matrices and vectors only; BigInt residual and quadratic-form inequalities decide every assertion. The same marked replay certifies the four orthogonally transported quarters.

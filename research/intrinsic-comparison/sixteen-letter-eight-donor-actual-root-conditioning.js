@@ -95,6 +95,77 @@ function receipt(M,S,T,w){
 }
 const l=6309n,h=6310n,d=10000n;
 function posPow(a,b,k){return k>=0?[a**BigInt(k),b**BigInt(k)]:[b**BigInt(-k),a**BigInt(-k)];}
+function forwardCertificate(M,S,T,upper,lower){
+ const n=M.length, p=630957344n,q=1000000000n,p1=p+1n, f100=100n;
+ ok(10n*p**5n<q**5n&&q**5n<10n*p1**5n,"bad fine scale enclosure");
+ const B=M.map(r=>r.map(BigInt));
+ const rows=B.map(r=>r.flatMap((x,j)=>x?[[j,x]]:[]));
+ const cols=B[0].map((_,j)=>B.flatMap((r,i)=>r[j]?[[i,r[j]]]:[]));
+ function metric(G){
+  let row=Array.from({length:n},()=>[]), C=Array.from({length:n},()=>Array(n).fill(0n));
+  for(const z of G){
+   const f=z.eps===1?p*p:z.eps===-1?q*q:p*q;
+   for(const [i,t] of z.ix.entries()){
+    for(const [j,s] of z.ix.entries())if(z.H[i][j]){
+     let x=f*z.H[i][j]; C[t][s]=x; row[t].push([s,x]);
+    }
+   }
+  }
+  return {row,C};
+ }
+ const S0=metric(S),T0=metric(T), den=5n*p*q*f100*f100;
+ const BCT=rows.map(r=>{
+  let w=Array(n).fill(0n);
+  for(const [k,v] of r)for(const [i,x] of T0.row[k])w[i]+=v*x;
+  return w;
+ });
+ const Qn=Array.from({length:n},(_,i)=>Array.from({length:i+1},(_,j)=>
+    upper*upper*S0.C[i][j]-f100*f100*sum(rows[j].map(([k,x])=>x*BCT[i][k]))));
+ // Floating point constructs a candidate only; the two residuals below are exact.
+ const L=Array.from({length:n},(_,i)=>new Float64Array(i+1));
+ for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
+  let v=Number(Qn[i][j])/Number(den);
+  for(let k=0;k<j;k++)v-=L[i][k]*L[j][k];
+  if(i===j){ok(v>0&&Number.isFinite(v),"candidate Cholesky failed");L[i][i]=Math.sqrt(v);}
+  else L[i][j]=v/L[j][j];
+ }
+ const W=Array.from({length:n},(_,i)=>new Float64Array(i+1));
+ for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
+   let v=+(i===j);for(let k=j;k<i;k++)v-=L[i][k]*W[k][j];
+   W[i][j]=v/L[i][i];
+ }
+ const Z=2n**30n, Z2=Z*Z, Z4=Z2*Z2, round=(r)=>Array.from(r,x=>BigInt(Math.round(x*Number(Z))));
+ const U=L.map(round), V=W.map(round), abs=x=>x<0n?-x:x;
+ const err=Array(n).fill(0n);let inv=0n,kerr=0n;
+ for(let i=0;i<n;i++)for(let j=0;j<=i;j++){
+   let prod=0n,rev=0n;
+   for(let k=0;k<=j;k++)prod+=U[i][k]*U[j][k];
+   for(let k=j;k<=i;k++)rev+=V[i][k]*U[k][j];
+   const e=abs(Qn[i][j]*Z2-den*prod), r=rev-BigInt(i===j)*Z2;
+   err[i]+=e;if(i!==j)err[j]+=e;
+   kerr+=r*r; inv+=V[i][j]*V[i][j];
+ }
+ const delta=err.reduce((a,b)=>a>b?a:b,0n);
+ ok(10000n*kerr<Z4,"inverse residual exceeds 1/100 in Frobenius norm");
+ ok(10000n*delta*inv<9801n*den*Z4,"strict positivity not certified");
+ // Guess a near-extremal vector; the final quotient is exact.
+ const sv=(v,M)=>{let r=Array(n).fill(0);for(let j=0;j<n;j++)if(v[j])for(const [i,x] of M[j])r[i]+=v[j]*Number(x);return r;};
+ const ga=(v,G,i)=>{const a=Array(n).fill(0);for(const z of G)for(const [j,t] of z.ix.entries())for(const [k,u] of z.ix.entries())
+     a[u]+=v[t]*Number(i?z.adj[j][k]:z.H[j][k])*Math.pow(Number(p)/Number(q),i?-z.eps:z.eps)/(i?Number(z.d):1);
+     return a;};
+ let v=Array.from({length:n},(_,i)=>(17*i+31)%97-48);
+ for(let k=0;k<160;k++){
+  v=ga(sv(ga(sv(v,rows),T,false),cols),S,true);
+  const a=Math.max(...v.map(Math.abs));v=v.map(x=>x/a);
+ }
+ const vx=v.map(x=>BigInt(Math.round(20000*x))), wx=B[0].map((_,j)=>sum(cols[j].map(([k,x])=>vx[k]*x)));
+ const quad=(r,G)=>sum(r.map((x,j)=>x*sum(G.row[j].map(([k,y])=>y*r[k]))));
+ const x=quad(vx,S0),y=quad(wx,T0);
+ ok(x>0n&&10000n*p*p*y>lower*lower*p1*p1*x,"strict lower norm not certified");
+ ok(upper*p1<(upper+1n)*p,"upper transfer bracket");
+ return {testScale:[String(p),String(q)],proofThreshold:String(upper),operatorInterval:[String(lower),String(upper+1n),"denominator 100"],rayleighAtTestScale:Q(y,x),certificate:{gramResidual:Q(delta,den*Z2),inverseResidualSq:Q(kerr,Z4),approxInverseHSSq:Q(inv,Z2)}};
+}
+
 function endpoint(A,upper){
  return A.reduce((s,x,i)=>add(s,mul(x,posPow((i>=2)===upper?h:l,d,i-2))),[0n,1n]);
 }
@@ -159,6 +230,7 @@ function main(files,modified=false){
   const [j,k]=endpoint(form(inverseImage(sparse),S),false);
   const [l,m]=endpoint(form(sparse,T),true);
   ok(l>0n&&j*m>(688n*10n**20n)**2n*k*l,'sparse witness separation failed');
+  out.modified.forwardNorms=[forwardCertificate(F,S,T,4992n,4991n),forwardCertificate(R1.F,S,T,4998n,4997n)];
   out.modified.operatorSeparation={
     oldInverseLower:'7.4e22',newInverseUpper:'6.68e22',
     oldQuotientLower:Q(p*s,q*r),newHSSqUpper:[u,v],sparseQuotientLower:Q(j*m,k*l)
