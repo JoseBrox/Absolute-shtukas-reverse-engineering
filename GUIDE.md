@@ -61,6 +61,8 @@ Returning to the sixteen words, the [adjacent-face example](research/intrinsic-c
 
 The [stratified tangent comparison](research/intrinsic-comparison/stratified-tangent-tensors.md) gives one finite partition for every tensor degree, conditional on the source’s effective tangent theorem. The [simultaneous Leibniz calculation](research/intrinsic-comparison/simultaneous-integral-leibniz.md) determines the exact lattice and the contribution of a prime in a moving quotient. Its short integral bases and logarithmic bounds use the same external input; they concern relative, not raw, prime coefficients.
 
+A [joint positive-interval test for ERH and Artin holomorphy](research/intrinsic-comparison/positive-interval-divisor-test.md) detects both off-line divisor support and negative multiplicities on the line. The proof of the required interval bound uses the released scalar filtered-jet comparison and its off-line null profiles; it is not an intrinsic proof of that arithmetic bound or a new PA formalization.
+
 ## Where to go next
 
 - **For proofs:** [Chapter 65](manuscript/65-witt-frobenius.md) covers coefficients and Frobenius; [Chapter 66](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor) covers the marked comparisons. The [status ledger](manuscript/STATUS.md) distinguishes proofs, conditional deductions and open problems.

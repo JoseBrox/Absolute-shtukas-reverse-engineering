@@ -73,6 +73,8 @@ The [absolute logarithmic differential comparison](absolute-logarithmic-transpor
 
 The [stratified tangent comparison](stratified-tangent-tensors.md) gives one finite partition for every tensor degree, conditional on the source’s effective tangent theorem. The [simultaneous Leibniz calculation](simultaneous-integral-leibniz.md) determines the exact lattice and the contribution of a prime in a moving quotient. Its short integral bases and logarithmic bounds use the same external input; they concern relative, not raw, prime coefficients.
 
+A [joint positive-interval test for ERH and Artin holomorphy](positive-interval-divisor-test.md) detects both off-line divisor support and negative multiplicities on the line. The proof of the required interval bound uses the released scalar filtered-jet comparison and its off-line null profiles; it is not an intrinsic proof of that arithmetic bound or a new PA formalization.
+
 ## Effect on the research plan
 
 Do not move the original sixteen-letter comparison from first place. Extend its acceptance tests rather than reducing its domain. On each proposed comparison, record separately:
