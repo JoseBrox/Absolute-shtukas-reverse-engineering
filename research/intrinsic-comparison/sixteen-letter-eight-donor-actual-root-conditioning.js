@@ -95,9 +95,9 @@ function receipt(M,S,T,w){
 }
 const l=6309n,h=6310n,d=10000n;
 function posPow(a,b,k){return k>=0?[a**BigInt(k),b**BigInt(k)]:[b**BigInt(-k),a**BigInt(-k)];}
-function forwardCertificate(M,S,T,upper,lower){
- const n=M.length, p=630957344n,q=1000000000n,p1=p+1n, f100=100n;
- ok(10n*p**5n<q**5n&&q**5n<10n*p1**5n,"bad fine scale enclosure");
+function forwardCertificate(M,S,T,upper,lower,rat=null){
+ const n=M.length,[p,q]=rat??[630957344n,1000000000n],p1=p+1n,f100=100n;
+ if(!rat)ok(10n*p**5n<q**5n&&q**5n<10n*p1**5n,"bad fine scale enclosure");
  const B=M.map(r=>r.map(BigInt));
  const rows=B.map(r=>r.flatMap((x,j)=>x?[[j,x]]:[]));
  const cols=B[0].map((_,j)=>B.flatMap((r,i)=>r[j]?[[i,r[j]]]:[]));
@@ -148,6 +148,7 @@ function forwardCertificate(M,S,T,upper,lower){
  const delta=err.reduce((a,b)=>a>b?a:b,0n);
  ok(10000n*kerr<Z4,"inverse residual exceeds 1/100 in Frobenius norm");
  ok(10000n*delta*inv<9801n*den*Z4,"strict positivity not certified");
+ if(rat)return {scale:Q(p,q),upper:Q(upper,100n),gramResidual:Q(delta,den*Z2),inverseResidualSq:Q(kerr,Z4),approxInverseHSSq:Q(inv,Z2)};
  // Guess a near-extremal vector; the final quotient is exact.
  const sv=(v,M)=>{let r=Array(n).fill(0);for(let j=0;j<n;j++)if(v[j])for(const [i,x] of M[j])r[i]+=v[j]*Number(x);return r;};
  const ga=(v,G,i)=>{const a=Array(n).fill(0);for(const z of G)for(const [j,t] of z.ix.entries())for(const [k,u] of z.ix.entries())
@@ -164,6 +165,45 @@ function forwardCertificate(M,S,T,upper,lower){
  ok(x>0n&&10000n*p*p*y>lower*lower*p1*p1*x,"strict lower norm not certified");
  ok(upper*p1<(upper+1n)*p,"upper transfer bracket");
  return {testScale:[String(p),String(q)],proofThreshold:String(upper),operatorInterval:[String(lower),String(upper+1n),"denominator 100"],rayleighAtTestScale:Q(y,x),certificate:{gramResidual:Q(delta,den*Z2),inverseResidualSq:Q(kerr,Z4),approxInverseHSSq:Q(inv,Z2)}};
+}
+
+function metricInterval(F,F1,I,S,T,g1,x,form){
+ const anchors=[[45,5920],[50,5590],[60,5120],[70,4810],[90,4440],[180,4430],[200,4540]];
+ const witness=[45,55,60,90,140,190];
+ const cert=anchors.map(([p,U])=>forwardCertificate(F1,S,T,BigInt(U),0n,[BigInt(p),100n]));
+ const opRows=M=>M.map(u=>u.flatMap((v,j)=>v?[[j,Number(v)]]:[]));
+ const Frows=opRows(F), FtRows=opRows(F[0].map((_,j)=>F.map(u=>u[j])));
+ const n=F.length;
+ const prep=(G,a)=>G.map(z=>({...z,
+  B:z.H.map(r=>r.map(v=>Number(v)*a**z.eps/5)),
+  Bi:z.adj.map(r=>r.map(v=>Number(v)*a**(-z.eps)*5/Number(z.d)))}));
+ const cg=(v,G,i)=>{const w=Array(n).fill(0);for(const z of G)for(const [j,t] of z.ix.entries())
+     for(const [k,s] of z.ix.entries())w[s]+=v[t]*z[i?"Bi":"B"][j][k];return w;};
+ const sv=(v,M)=>{const w=Array(n).fill(0);for(let j=0;j<n;j++)if(v[j])for(const [k,c] of M[j])w[k]+=v[j]*c;return w;};
+ function sample(p){
+  const A=prep(S,p/100),B=prep(T,p/100);let z=Array.from({length:n},(_,i)=>(i*31+17)%103-51);
+  for(let i=0;i<220;i++){z=cg(sv(cg(sv(z,Frows),B,false),FtRows),A,true);const d=Math.max(...z.map(Math.abs));z=z.map(v=>v/d);}
+  return z.map(v=>BigInt(Math.round(v*20000)));
+ }
+ const apply=(v,M)=>M[0].map((_,j)=>sum(v.map((u,k)=>u*M[k][j])));
+ const coefficients=(v,G)=>form(v,G).slice(1,4).map(([z,d])=>{ok(d===1n&&z>=0n,"wrong positive norm polynomial");return z;});
+ const nI=coefficients(apply(x,I),S),dI=coefficients(x,T);
+ function times(a,b){const r=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)r[i+j]+=a[i]*b[j];return r;}
+ const L=g1.HS.reduce((a,[v,b])=>{ok(v>=0n&&b>0n,"wrong HS polynomial");return a*b/gcd(a,b);},1n);
+ const H=g1.HS.map(([v,b])=>v*(L/b)), sub=512n, D=100n*sub;
+ const eval8=(A,x)=>sum(A.map((v,k)=>v*x**BigInt(k)*D**BigInt(8-k)));
+ let least=null;
+ for(let i=0;i<witness.length;i++){
+  const [a,u]=anchors[i],[b,v]=anchors[i+1],U=BigInt(Math.max(u,v)),z=sample(witness[i]);
+  const nF=coefficients(apply(z,F),T),dF=coefficients(z,S);
+  const A=[0n,0n,...times(nF,nI).map(v=>99n**2n*L*v)],B=times(times(dF,dI),H).map(v=>U**2n*v);
+  for(let j=0n;j<sub;j++){
+    const l=BigInt(a)*sub+j*BigInt(b-a),r=l+BigInt(b-a),lo=eval8(A,l),hi=eval8(B,r);
+    ok(lo>hi,"closed mixed endpoint failure");
+    if(!least||hi*least[0]>least[1]*lo)least=[lo,hi];
+  }
+ }
+ return {interval:["9/20","2"],ratioUpper:"99/100",anchorCertificate:cert,forwardWitnessScales:witness.map(p=>Q(BigInt(p),100n)),subcells:3072,worstMixedEndpointRatio:Q(least[1],least[0])};
 }
 
 function endpoint(A,upper){
@@ -235,6 +275,7 @@ function main(files,modified=false){
     oldInverseLower:'7.4e22',newInverseUpper:'6.68e22',
     oldQuotientLower:Q(p*s,q*r),newHSSqUpper:[u,v],sparseQuotientLower:Q(j*m,k*l)
   };
+  out.modified.metricInterval=metricInterval(F,R1.F,I,S,T,g1,x,form);
  }
  return out;
 }

@@ -68,3 +68,27 @@ Thus the condition number decreases by more than 9.5% for this particular repair
 For the forward certificate put \(p=630957344\), \(q=10^9\), and test at \(a_0=p/q\). Exact fifth powers place the true balanced scale between \(p/q\) and \((p+1)/q\). In both endpoint metrics the fixed Gram blocks scale by powers \(-1,0,1\) of the parameter. Each endpoint quadratic form changes by at most the factor \(\eta=(p+1)/p\) in either direction, so the induced norm changes by at most \(\eta\), not \(\eta^2\).
 
 For an upper threshold \(m\) at \(a_0\) form the exact symmetric matrix \(Q=m^2G_P-FG_XF^{\mathsf T}\), with the appropriate old or repaired \(F\). The replay proposes dyadic matrices \(L,R\) and verifies two inequalities over the rationals. With \(\delta\) the maximum row sum of \(|Q-LL^{\mathsf T}|\), they are \(\|RL-1\|_{\rm HS}<1/100\) and \(\delta\|R\|_{\rm HS}^2<9801/10000\). They imply \(\sigma_{\min}(L)\ge (1-\|RL-1\|_{\rm HS})/\|R\|_{\rm HS}\) and hence \(Q>0\). The thresholds at \(a_0\) are 49.92 and 49.98. Integral Rayleigh vectors certify the strict lower bounds after transfer to the true scale. Floating point proposes matrices and vectors only; BigInt residual and quadratic-form inequalities decide every assertion. The same marked replay certifies the four orthogonally transported quarters.
+
+## The condition number improves on a closed interval of scales
+
+For the same two marked maps and reciprocal root metrics, at **every** scale \(9/20\le ale2\) the repaired condition number is strictly less than \(99/100\) of the original. This is a uniform statement about the two maps, not a claim about a crossing, optimality, or any scale outside this interval.
+
+The seven rational anchors below have strict upper bounds for the repaired forward norm, certified by the integer residual argument above at the exact given scales.
+
+| Scale \(a\) | Upper bound |
+| ---: | ---: |
+| 0.45 | 59.20 |
+| 0.50 | 55.90 |
+| 0.60 | 51.20 |
+| 0.70 | 48.10 |
+| 0.90 | 44.40 |
+| 1.80 | 44.30 |
+| 2.00 | 45.40 |
+
+In fixed orthonormal frames for the unscaled blocks, introducing \(a=e^t\) amounts to left and right multiplication of the matrix by diagonal powers of \(e^t\), with exponents equal to half the respective Gram exponents. At imaginary offsets the diagonal factors are unitary. Applying the three-lines theorem to scalar pairings with fixed unit vectors and taking the supremum proves log-convexity of the operator norm in \(t\). Thus on each closed cell between adjacent anchors, the larger adjacent upper bound is an upper bound throughout, including the cell interiors.
+
+For any cell let \(U/100\) be that forward upper bound. Choose an original-forward integral test row for the cell, and use the fixed original-inverse test row from the balanced-scale certificate. Let \(N_F,D_F,N_I,D_I\) be their squared image and input norms, multiplied by \(5a\). The four polynomials have nonnegative integer coefficients and degree at most two. If \(L\) clears the denominators of the repaired squared inverse Hilbert–Schmidt Laurent polynomial, let \(H=L a^2\|F_1^{-1}\|_{\rm HS}^2\). It has nonnegative integer coefficients and degree at most four. The squared condition comparison follows on the cell from
+\[
+ 99^2 L a^2 N_F(a)N_I(a) > U^2 D_F(a)D_I(a) H(a).
+\]
+Both polynomial sides are nondecreasing on the positive axis. On each of 512 closed equal subdivisions of each of the six cells, the replay evaluates the left polynomial at the left endpoint and the right polynomial at the right endpoint after clearing denominators to degree eight. All 3,072 strict comparisons pass. This controls all scales and both endpoints, not just sampled signs. The certificate uses the original forward rows proposed near \(0.45,0.55,0.60,0.90,1.40,1.90\), with exact Gram computations thereafter. The same pinned replay with `--paired-witness-step` checks the seven anchor certificates and the full interval.
