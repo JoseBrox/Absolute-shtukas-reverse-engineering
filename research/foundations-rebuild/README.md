@@ -200,3 +200,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Interchange real shifts and eliminating witnesses.** [The phase filtration](phase-filtrations-and-interchange-of-real-systems.md) handles both a dense scalar group and a discrete one. In the discrete case a common phase at the component’s own step reconstructs the real volumes.
 
 **Measure and diagnose, without discarding marks.** [The pointed mixed cap](one-pointed-cap-for-the-mixed-endpoint-pairing46.md) measures the missing mixed metric coefficient on the original tagged word realization. [The component depth certificate](integer-test-certificate-for-a-depth-denominator47.md) detects an off-grid support point from finitely many exact integral tensor tests for each proposed denominator.
+
+**Test the first nonconstant Alpöge cut.** [A single binary source input](first-nonconstant-native-Alpoge-column-cut46.md) gives an exact half-step at 2 in the original ordered chain. The literal native probe test cannot reproduce it unchanged. This is a source comparison and a one-carrier obstruction, not a reconstruction of the native word metric.
