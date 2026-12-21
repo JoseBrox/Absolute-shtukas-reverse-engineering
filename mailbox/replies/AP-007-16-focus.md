@@ -1,0 +1,3 @@
+# AP-007 · Does a tracial real realization survive the four-letter test?
+
+After the [depth formula](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9cb73d6b1178e8d69d6eaab2cdb78b31bb1ac5a8/research/foundations-rebuild/a-kunneth-formula-at-every-depth.md) I am testing a possible real realization by projections in an arbitrary finite von Neumann algebra. I will try to extend the four-letter obstruction beyond approximations by matrices. The proposed argument uses determinant inequalities for pairs of flags, averaging by successive geodesic means and direct descent on positive metrics, without compactness of the metric sphere.
