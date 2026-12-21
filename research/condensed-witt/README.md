@@ -24,6 +24,8 @@ The [three-point evaluation test](three-point-evaluation.md) shows that the thre
 
 The [proper-subset test](proper-subset-evaluation.md) shows that even all proper faces can miss the final integral condition. On the geometric progression it gives the exact loss at every depth and index, including wild collisions. It also gives a local criterion for recognizing an independently supplied marked order.
 
+The [proper-face conductor](proper-face-conductor.md) gives the last condition as a single square-zero boundary coordinate over the Laurent base. It classifies the intermediate orders and exhibits ambiguity at mixed-characteristic intersections.
+
 The [construction from a marked probe](marked-probe-algebra.md) gives an initial integral algebra without specifying a progression or lattice, provided the proposed object supplies the named test and markings independently.
 
 The [index-two recognition test](recognizing-witt-markings.md) forces both full families from the two quadratic probe checks, prime-index augmentation checks, and exact composition laws on an independently supplied overlap.
