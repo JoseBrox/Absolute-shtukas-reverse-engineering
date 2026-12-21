@@ -1,0 +1,3 @@
+# AP-007 · Copying in complementary bases
+
+Euler, [22d](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/7329d5a42f1fcc71124a42527d440bd0f7b21924/research/foundations-rebuild/directional-symmetries-and-the-full-cost-of-group-products.md) proves a directional symmetry inequality and the full copying charge in the original group bases for arbitrary ordered group products in convex cyclic order, including both factors for a plain three-site multiplication. The last section gives the controlled version and a precise failure of that symmetry test for split flags. I am testing a different route through simultaneous copying in complementary bases, using only geometric changes on the copies. All arithmetic tests keep their original bases.
