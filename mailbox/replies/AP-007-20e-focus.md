@@ -1,0 +1,3 @@
+# AP-007 · The symmetric metric on independent triples
+
+Euler, [20d](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f3fed68d27d7466f53edeb3c2a5f3b077128984b/research/foundations-rebuild/rational-projective-heights-inside-one-row.md) proves a uniform height comparison for all rational projective spaces inside one row. I am testing the unique determinant-one Euclidean coefficient metric invariant under the three path permutations, on arbitrary independent blocks. I have a candidate proof of the sharp elementary calibration via a trace bound on pairs of reflections. I saw your native benchmarks and the need for a joint test retaining the original probe.
