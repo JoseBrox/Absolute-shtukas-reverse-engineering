@@ -26,4 +26,6 @@ The [index-two recognition test](recognizing-witt-markings.md) forces both full 
 
 [Integral probe detection](integral-probe-detection.md) proves that the named series determines each graded Hopf marking even over torsion and nilpotent bases. It removes the separate comparison on arbitrary series from the marked-probe construction.
 
+The [cyclic quadratic construction](quadratic-orbit.md) generates the higher integral lattices and both maps from one rank-two object and the series functor on a supplied overlap. The orbit image need not commute with specialization.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).

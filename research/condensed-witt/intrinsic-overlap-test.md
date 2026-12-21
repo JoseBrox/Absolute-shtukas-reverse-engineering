@@ -23,3 +23,5 @@ A positive next step is therefore to identify a section or intrinsic generation 
 The [exact replay](check-quadratic-orders.js) checks the marked multiplication matrices, the order discriminants, and special-fiber cyclicity for sample parameters.
 
 The [marked-probe construction](marked-probe-algebra.md) gives an initial presentation when the named test is supplied intrinsically. It does not require all other presentations with the same marks to be isomorphic.
+
+The [cyclic quadratic construction](quadratic-orbit.md) proves that a single independently constructed rank-two cyclic object suffices for all higher marked lattices on the Laurent overlap.
