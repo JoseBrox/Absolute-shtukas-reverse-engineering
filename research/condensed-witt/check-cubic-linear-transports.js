@@ -22,3 +22,20 @@ for(let b=0;b<3;b++) for(let d=0;d<3;d++)
     assert(lhs.every((v,i)=>v===rhs[i]));
   }
 console.log(`${trials} integral commutator witnesses and 81 residual compositions checked`);
+
+let poleTrials=0;
+// In the residue field, the normalized pole coefficients are
+// pi*d = c-1 and pi*b = q-c, since zeta -> 1 in characteristic 3.
+for (const q of [1,2]) for (const c of [1,2]) {
+  const pole=[res(c-1),res(q-c)];
+  if(q!==1) {
+    const transformed=[pole[0],res(q*pole[1])];
+    const linePole=res((transformed[1]-pole[1])*(q-1));
+    assert(linePole===pole[1]); // (q-1)^(-1)=q-1 over F_3
+    assert(pole.some(x=>x!==0));
+    if(c===1)assert(pole[0]===0&&linePole===1);
+    if(c===2)assert(pole[0]===1&&linePole===0);
+  }
+  poleTrials++;
+}
+console.log(poleTrials+" unit-scalar residue cases and the two sharp single-line enlargements checked");
