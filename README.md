@@ -21,6 +21,8 @@ We are developing an arithmetic geometry in which the same object can be studied
 - **The rebuild has a sharp mixed bound on new classes.** The [endpoint entropy theorem](research/foundations-rebuild/paying-for-the-information-at-each-end.md) covers any rank when one endpoint leaves enough uncertainty about the chosen column. [The general problem](research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md) is now a bound on one joint raw image: what the original inputs actually produce, before adjoining extra vectors. That bound remains open.
 - **Equal numbers need not mean equal maps.** For example, [two marked projections](research/foundations-rebuild/typed-reversal-in-a-zero-index-gauge.md) can still disagree when the finite index test detects no loss. The common geometry must account for such distinctions.
 
+The [three-site permutation reduction](research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md) gives another sufficient test for the unrestricted rebuild bound. The upper bound is proved for independent orbit lines and remains open in general.
+
 See the [master plan](MASTER_PLAN.md#sixteen-letter-foundation) for acceptance criteria, the [proof status](manuscript/STATUS.md) and [live ledger](mailbox/research-ledger.md) for scopes and attribution, and the [technical research tour](RESEARCH_PROGRESS.md) for a fuller inventory.
 
 The [cross-foundations research agenda](research/foundations-bridge-agenda.md) ranks the proposed bridge experiments and records which team would test each one.

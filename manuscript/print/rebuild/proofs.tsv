@@ -106,7 +106,7 @@ research/foundations-rebuild/two-competitors-at-a-moving-score.md	The two-compet
 research/foundations-rebuild/the-individual-column-response-of-three-scores.md	Individual supporting prices for three scores
 research/foundations-rebuild/the-three-score-determinant-at-individual-prices.md	The sharp three-score determinant at individual prices
 research/foundations-rebuild/a-four-score-obstruction-to-pairwise-kernel-payment.md	An actual obstruction to pairwise kernel payment
-# part: Current mixed determinant reductions and theorem
+# part: Mixed determinant reductions and proved cases
 research/foundations-rebuild/a-projected-band-for-any-number-of-scores.md	A single projected band for all competitors
 research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md	One raw image for the full mixed determinant
 research/foundations-rebuild/rectangular-cuts-at-one-supporting-direction.md	The simultaneous paired-cut reduction
@@ -124,6 +124,9 @@ research/foundations-rebuild/transitive-actions-on-arbitrary-matrix-blocks.md	Th
 research/foundations-rebuild/a-transitive-form-of-the-general-determinant.md	The general problem in a transitive rectangular form
 research/foundations-rebuild/attaching-a-tensor-to-the-row-space.md	Exact substitution at the row output
 research/foundations-rebuild/a-determinant-and-a-copying-cost-at-one-end.md	The determinant and a copying cost at one end
+research/foundations-rebuild/an-entropy-formula-for-finite-copies.md	The entropy of finite copies under linear cuts
+research/foundations-rebuild/a-cut-formula-for-finite-group-relations.md	The cut formula for relations in finite groups
+research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md	A reduction using permutations of tensor factors
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

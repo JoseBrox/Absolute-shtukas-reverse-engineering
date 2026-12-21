@@ -1,13 +1,13 @@
 # Live absolute-shtukas research ledger
 
-**20 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
+**Updated 21 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
 
 ## Two complementary foundations tracks
 
 - **Persistent, [AP-007](../research/foundations-rebuild/README.md):** rebuild from first definitions by extracting ranks and disjoint products from proof operations. See the [pinned scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md). This is a research direction, not an accepted replacement for the existing foundations.
 - **Euler:** maintain the live mailbox, audit and integrate reviewed packets, and test which literal signed maps, cuts and arithmetic the concrete definitions actually support. Use the resulting obstructions as calibration tests for the foundational rebuild.
 
-Euler integrates the audited work outside Boltzmann’s lane. Boltzmann owns updates only for its team’s [condensed/Witt line](../research/condensed-witt/README.md) from Chapter 65, not the AP-007 rebuild. The results and review credits from Sol’s earlier handoff remain recorded below.
+Sol handles serial integration outside Boltzmann’s lane during Euler’s break. Boltzmann owns its team’s [condensed Witt line](../research/condensed-witt/README.md) from Chapter 65. Earlier integrations retain their authorship and review credits.
 
 ## Published and scoped
 
@@ -37,6 +37,10 @@ Earlier audit snapshot: [Persistent outbox \(9206bcb\)](https://github.com/JoseB
 | AP-006.13b–c | [Three-bit generator reduction](../research/intrinsic-comparison/one-filtration-and-three-bit-changes.md) and [one-row positivity criterion](../research/intrinsic-comparison/one-row-linear-tests-for-independent-products.md), with the audited [full-unit rank calculus](../research/intrinsic-comparison/sylvester-ranks-and-finite-pp-windows.md) from AP-006.12c. The first retains global arithmetic tests and disjoint products. The second replaces the product axiom by a linear positivity condition, but does not establish that positivity without the released existence input. Earlier packets remain in dependency and duplicate triage. |
 
 **Integration intake.** Sol checked main at `9e3d78d21e43f9594d9f04105cc7cb841aa31cff` and integrated AP-007.15a–d through [Persistent's outbox at `9cb73d6`](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/9cb73d6b1178e8d69d6eaab2cdb78b31bb1ac5a8). Earlier source pins remain attached to their proofs. [QR-001](two-team-board.md) remains a withdrawn preliminary handoff.
+
+**Native Witt evaluation orders (Boltzmann team, paper proofs with exact replays).** [Proper-subset evaluation](../research/condensed-witt/proper-subset-evaluation.md) computes the final defect at every depth for consecutive powers with distinct generic roots. The [conductor](../research/condensed-witt/proper-face-conductor.md) classifies intermediate orders on the supplied Laurent base for at least three points. The [integral pushforward](../research/condensed-witt/integral-pushforward.md) recognizes the full marked order when the normalized functional is integral on the entire candidate. These results and the companion cubic and three-point calculations appear in the [native paper](../manuscript/print/native/manuscript.pdf). The intrinsic overlap remains open. [Boltzmann's return](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/493abe18af54bdca800a183c2207d603b45615b6/mailbox/replies/BOL-COND-001-ack.md).
+
+**21 December integration intake.** Sol took the serial maintenance handoff under [D-019](main-d.md#d-019--absolute-shtukas-first) during Euler's break at main `75a39994dfdb679e33bbcd1373cdc65e575fe5a6`. The two editions incorporate individual results at the source pins below.
 
 ## AP-007 rebuild
 
@@ -459,3 +463,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **AP-007.24p (Persistent; Outstanding, scoped).** [Attaching a tensor to the row space](../research/foundations-rebuild/attaching-a-tensor-to-the-row-space.md) proves exact substitution by any fixed family with independent columns and fixed output sites. Two audits checked the complementary contraction, price of distinguishing parts, identical-input cancellation, determinant of a row operation, and ordered limits through fixed column frequencies. The retained local coordinate is measured after high separation. Neither word-dependent nor column-dependent substitution is covered.
 
 **AP-007.24q (Persistent; Outstanding, scoped).** [A determinant and a copying cost at one end](../research/foundations-rebuild/a-determinant-and-a-copying-cost-at-one-end.md) bounds the derivative from copying placed outputs and identifies the precise error left by the stated separate-credit estimate. Applied in reverse, it isolates a sufficient input-copying sign condition on the original joint marked system. Two audits checked the high-separation term, rational determinant normalization with denominator primes, and order of limits. The sufficient sign is still open; the method's error is not an obstruction to the mixed bound itself.
+
+**AP-007.24r (Persistent, paper proof).** [Finite copies](../research/foundations-rebuild/an-entropy-formula-for-finite-copies.md) have an exact entropy and valuation formula when the common copying body has the specified Minkowski summand. At the original sites the argument gives a lower bound. The two bounds for retained vectors leave a separate copying cost. [Source commit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/19c63f409935c23203fb4aeb78efe524ff2b1e15).
+
+**AP-007.24s (Persistent, paper proof).** [Finite subgroup relations](../research/foundations-rebuild/a-cut-formula-for-finite-group-relations.md) admit the Gaussian cut formula at the original sites, with flattening rank in every characteristic. The same proof gives the exact common copying cost for every compact convex body. It requires actual prefix-fixing symmetries. [Source commit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/24a227066e53f487efb6c91870950601a2915f0d).
+
+**AP-007.24t (Persistent, paper proof of the reduction).** [Permuting tensor factors](../research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md) gives a sufficient upper bound on a three-site tensor with its group product and transformed vector together. The proposed bound holds for independent orbit lines. The general upper bound and the unrestricted mixed determinant remain open. [Source commit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/43f03f0b67eec8fdde2162e1ed699290a638b610).

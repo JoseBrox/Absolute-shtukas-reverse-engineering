@@ -4,24 +4,24 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 12857,
+      "bytes": 13579,
       "kind": "proofs-manifest",
       "path": "manuscript/print/native/proofs.tsv",
       "scope": "repository",
-      "sha256": "7f46abfac1c6ceee65d3818fbdfc642276af72659161c00fdf855bd5bdfbc160"
+      "sha256": "e9c7864c83abdd39503f1c9077f1799e668206d24722c2e007cb92d8b929472c"
     },
     {
-      "bytes": 11700,
+      "bytes": 12523,
       "kind": "intro",
       "path": "manuscript/print/native/intro.md",
       "scope": "repository",
-      "sha256": "bf3f0990a357b7a4e706b402fe6651d35469e46941bdb1691aadd86691979e8e"
+      "sha256": "01115af6e11c289d434b55783ce3c1cbbbe4837a46f7abc206ca5ba8763e1ba7"
     },
     {
       "bytes": 32865,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/00-framework.md",
       "scope": "repository",
       "sha256": "7de48f0d3d574770b4c6b2bfe76957e0f6a018304d2d0251c812f7136d6c86d5"
@@ -30,7 +30,7 @@
       "bytes": 9658,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/01-cyclotomic.md",
       "scope": "repository",
       "sha256": "a2f5fe6778d2c9ac39d33aff6a0ebd3d9e05b59f9b582bbd7f65ac5d68d968cc"
@@ -39,7 +39,7 @@
       "bytes": 5271,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/02-logarithmic.md",
       "scope": "repository",
       "sha256": "f6e8783e51e070d6aa780b350b9f3fe15587e4814fba14b29b651b541277d33a"
@@ -48,7 +48,7 @@
       "bytes": 7645,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/03-global-comparison.md",
       "scope": "repository",
       "sha256": "dd623873acad5c408eb2db0dc092a273c1b858eceff97d876e0652dcfede7647"
@@ -57,7 +57,7 @@
       "bytes": 10559,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/26-intrinsic-finite-etale.md",
       "scope": "repository",
       "sha256": "e20d5ae4b7462798a2639130108487119888c969712e3925c452567b480c2169"
@@ -66,25 +66,25 @@
       "bytes": 7251,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/27-formal-habiro-etale.md",
       "scope": "repository",
       "sha256": "fd309cc4f3d0fdef87f956d40579b645e2204461cf89fcf7e79f06ea7ff2a0e1"
     },
     {
-      "bytes": 26919,
+      "bytes": 27553,
       "kind": "proof",
       "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/65-witt-frobenius.md",
       "scope": "repository",
-      "sha256": "a32a88c778bf3a5d574383994f77b6adac7e056dce8167a893b842ad3f2cf8ec"
+      "sha256": "2132ceb0795f66fd525c201eb4cf16d5b9912a255f9dde0f1562821bd646bca9"
     },
     {
       "bytes": 17186,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/cyclotomic-jets-and-seven-flags.md",
       "scope": "repository",
       "sha256": "133c4a84561f61c3b2a8c97b73a751d95c0958b60a9d03feea7410540fff4803"
@@ -93,7 +93,7 @@
       "bytes": 7064,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/augmentation-face.md",
       "scope": "repository",
       "sha256": "3dbcecdef9c051e46ef5911cdba0b2e0eb9e4c7f8a0511c32d62c3cfe173c4d1"
@@ -102,7 +102,7 @@
       "bytes": 14459,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/residue-reconstruction.md",
       "scope": "repository",
       "sha256": "224c49ddc45cd45767b135180406de9938942907c4b1483dca4b4936d9b9d409"
@@ -111,7 +111,7 @@
       "bytes": 19677,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/witt-placed-loss.md",
       "scope": "repository",
       "sha256": "ebd6ba9b28e432ffa5ecbcb89d2cbcb927ff456aa2675dd8158bc09d7732f7d6"
@@ -120,7 +120,7 @@
       "bytes": 9901,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/witt-length-grades.md",
       "scope": "repository",
       "sha256": "f2bf19d50d9781707803f76cb29e9074d630c87eb9b5eea05cd3bf528161156c"
@@ -129,7 +129,7 @@
       "bytes": 16871,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/witt-natural-retractions.md",
       "scope": "repository",
       "sha256": "621d03aa146ce02bdc1b6c974c5593a7bfafd32f59c73d2e4ab8b7898d44ed67"
@@ -138,7 +138,7 @@
       "bytes": 15922,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/labelled-frobenius-and-inertia.md",
       "scope": "repository",
       "sha256": "8e4716528966b65e256e88c314727d626d31f6527e9e4eef49018be133e58603"
@@ -147,7 +147,7 @@
       "bytes": 7957,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/41-ramified-frobenius-graph.md",
       "scope": "repository",
       "sha256": "02a8b115c8ffcc157a52d71320fdfe688ae752bf30695fedddf8372502be4edc"
@@ -156,7 +156,7 @@
       "bytes": 9022,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/47-higher-ramified-qwitt.md",
       "scope": "repository",
       "sha256": "052b22c41a67a3389b3ef524cbf056fb341d8fb5ecc9435341908a8eceb68669"
@@ -165,7 +165,7 @@
       "bytes": 15389,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/54-qwitt-refinement-and-limit.md",
       "scope": "repository",
       "sha256": "9f78fef2e4b3370b723b804555aa549326f7b52e6113b066d39fbaf6c7f1aaec"
@@ -174,7 +174,7 @@
       "bytes": 9281,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/56-frobenius-cofiber-realization.md",
       "scope": "repository",
       "sha256": "2ad9bc829737e2ffeca66260b4a5e34814d2b8bf39e79cd203ffa791e94bb455"
@@ -183,7 +183,7 @@
       "bytes": 5071,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "manuscript/63-cofiber-continuous-inertia.md",
       "scope": "repository",
       "sha256": "36eb6140a50b4c2a498f87a8f8b85211d62f54465587f885207dcc71ea7faa21"
@@ -192,7 +192,7 @@
       "bytes": 29638,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/parity-powers-and-entropy.md",
       "scope": "repository",
       "sha256": "ac5133f925b0d96bf2fb9e20e570f25224e73089b628e02a57a503990f740411"
@@ -201,7 +201,7 @@
       "bytes": 22863,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/tree-adelic-comparison.md",
       "scope": "repository",
       "sha256": "8652002991fa77be4fa0cbe13536ff524c870301c6010bf4fdc50cb1b983dac7"
@@ -210,7 +210,7 @@
       "bytes": 18500,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/anchored-flags.md",
       "scope": "repository",
       "sha256": "5f847a049a5b58f8802158a1e5619459991a3d9bac0beb46644b53c118f04450"
@@ -218,8 +218,8 @@
     {
       "bytes": 19776,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/filtered-bodies.md",
       "scope": "repository",
       "sha256": "6878e6075d7c86d264e6636bd1f5a04974969bb3afd11370913005ae4daa71ed"
@@ -228,7 +228,7 @@
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/volumes-of-linear-systems.md",
       "scope": "repository",
       "sha256": "fe966b5416e2ee5f5d5242224d30cba9cc24344324aecddb6db1c7317baa0fe5"
@@ -237,7 +237,7 @@
       "bytes": 26028,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/adelic-subquotients.md",
       "scope": "repository",
       "sha256": "96054da0e0aa1853f17496c2389b4610cce27d578925fde6da2dcfdedf437f53"
@@ -246,7 +246,7 @@
       "bytes": 14161,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/ordered-determinant-and-filtered-columns.md",
       "scope": "repository",
       "sha256": "ce8caa11461049b910a12a70a35c7ecf137c60654d9b4ea5c9d6819d762a0e3d"
@@ -254,8 +254,8 @@
     {
       "bytes": 31019,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/balanced-tests-and-all-physical-flags.md",
       "scope": "repository",
       "sha256": "566f51cb5ac3a0e5c6a52cce179cb815bcb9bed5aebec5f5aa34bc0d0219e1e3"
@@ -263,8 +263,8 @@
     {
       "bytes": 31831,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/geometry-from-prime-power-tests.md",
       "scope": "repository",
       "sha256": "1124adecf95c0a12ae8169cbb0d2052b461e8459393e395ff693d2ce9f670bc9"
@@ -272,8 +272,8 @@
     {
       "bytes": 17297,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/permutation-arrows-and-arithmetic-volume.md",
       "scope": "repository",
       "sha256": "69cdc44660092ee1210aa0a145ca9288f0d5b86da1fc55e111ef909cdbf9451c"
@@ -282,7 +282,7 @@
       "bytes": 30270,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/metric-degree-and-the-ordered-comparison.md",
       "scope": "repository",
       "sha256": "0a6538c25a024576fce8e0e5d189308c4f37d41c740ff3258738b6a5375421f4"
@@ -291,7 +291,7 @@
       "bytes": 14268,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/shift-flags.md",
       "scope": "repository",
       "sha256": "c685e39fbecf12af5d08f69dff5f739728971e558f4151f9058f8982a43799e0"
@@ -300,7 +300,7 @@
       "bytes": 9792,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/alphabet-obstruction.md",
       "scope": "repository",
       "sha256": "6b9c8cf46999e2471c1a083cc5cec5252b2062e357e77be0a639dc93dfed8bcb"
@@ -309,7 +309,7 @@
       "bytes": 16877,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/completion-boundary.md",
       "scope": "repository",
       "sha256": "2ae37211d45679d8cb8ef90a4d31e35fd53ed15267fe332866526bc9037662b8"
@@ -318,7 +318,7 @@
       "bytes": 11318,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/product-universality.md",
       "scope": "repository",
       "sha256": "77fbe452f1b5afa67b7d260e68ba6c8fbc061b3c9b67ae1ece99bc0391c81b24"
@@ -327,7 +327,7 @@
       "bytes": 22076,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/product-prices.md",
       "scope": "repository",
       "sha256": "d585ee252f5ec71fe46b5b75bdec92c60a4c9ddf4ff7f7815eede3772348577e"
@@ -336,7 +336,7 @@
       "bytes": 24941,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/alphabet-descent.md",
       "scope": "repository",
       "sha256": "38ff6a081ad1736f60a2d70f0021e675a5bf4670b2cb111e1c7e0c108b448f25"
@@ -345,7 +345,7 @@
       "bytes": 7938,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/common-bit-atlas.md",
       "scope": "repository",
       "sha256": "5b5a95171ff3dfe5b4733deac9f153b98f171844a0b1e5d70ac4d2e7d98140ff"
@@ -354,7 +354,7 @@
       "bytes": 3996,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/mixed-bit-chains.md",
       "scope": "repository",
       "sha256": "f8e2fefe8c3550266582a9f9cc1d89f520caddc2bb7893bad1b4df84028b645a"
@@ -363,7 +363,7 @@
       "bytes": 7412,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/disjoint-parity-sheets.md",
       "scope": "repository",
       "sha256": "08f63e7749688f21356542c9e9167b8cebeae36465e71d04c76347917a71af5e"
@@ -372,7 +372,7 @@
       "bytes": 8515,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/mixed-price-gauge.md",
       "scope": "repository",
       "sha256": "013aa225df123e00f51341fc7056c1a1794148177ddd252546da387417aea3e9"
@@ -381,7 +381,7 @@
       "bytes": 5823,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-character-basis.md",
       "scope": "repository",
       "sha256": "d0d578066de16afb0e5c6fc25c868634c7933c7732422d52745447cbc3c30c43"
@@ -390,7 +390,7 @@
       "bytes": 8375,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-balanced-product.md",
       "scope": "repository",
       "sha256": "2ec327ea8c200565ecc7f225abb71f8f2b78505dbec6ba2a8df0c1f755ce5cea"
@@ -399,7 +399,7 @@
       "bytes": 5536,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-discrete-refinement.md",
       "scope": "repository",
       "sha256": "ae5fff109e7b30dd6f6cb61f3c103e5055a207a456f1cc465c4363a7ad65ae87"
@@ -408,7 +408,7 @@
       "bytes": 8093,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-ten-label-signed-product.md",
       "scope": "repository",
       "sha256": "e722159cb4d8f3f684479f742d57a6ddfb828fb3bdba544c54950b3177ef4a0a"
@@ -416,8 +416,8 @@
     {
       "bytes": 10454,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-parity-relabeling.md",
       "scope": "repository",
       "sha256": "cb4825a2addc1bcdf5a99c6b6fb9ab31fd46557b3389e34fee72c0f9092a5789"
@@ -425,8 +425,8 @@
     {
       "bytes": 16162,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-four-cell-native-complete.md",
       "scope": "repository",
       "sha256": "1f1ce5cefcb16eb7e5c4fc79c964b72e65290666fe41c4e547d4b9f56c00c973"
@@ -435,7 +435,7 @@
       "bytes": 3744,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-fixed-W-integral-signed-second-head.md",
       "scope": "repository",
       "sha256": "7634acd79f8479eeac1480f0d3c8e68f52dede26eb87682d88b22cd8cb44eb43"
@@ -444,7 +444,7 @@
       "bytes": 10814,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-fixed-UW-integral-signed-second-head.md",
       "scope": "repository",
       "sha256": "245d761a49aa8942c60b6734d296cfd15fc71bb5ea5b7c4cd1b8af5d3ffd98ee"
@@ -453,7 +453,7 @@
       "bytes": 5226,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-w5-historical-scalar-read-unit.md",
       "scope": "repository",
       "sha256": "1f27011faecbf21975e8d9e188963522a43eb97fa31306325183626857193620"
@@ -462,7 +462,7 @@
       "bytes": 4598,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-or3-or1-signed-unit.md",
       "scope": "repository",
       "sha256": "ef90d88ec254eb95be6b1d9fad238a07137b141e1d52d0e00199661a6e0c6384"
@@ -471,7 +471,7 @@
       "bytes": 4314,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-or3-legacy-receiver-on-the-signed-unit.md",
       "scope": "repository",
       "sha256": "a2d2773fc0874f461938c0e5938d78df029edf8ed7b50f5ae8d957feebdbaf53"
@@ -479,8 +479,8 @@
     {
       "bytes": 14593,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-max11-k-prime-seven-four-copy-repair.md",
       "scope": "repository",
       "sha256": "ed3ffa1eefeb8a45f0106045b0b364b23f1227c6c8e522b3a16c68ca4fafb8fb"
@@ -489,7 +489,7 @@
       "bytes": 4466,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-fixed-carrier-mark-permutation-rigidity.md",
       "scope": "repository",
       "sha256": "91fff9cd9b107a9917e2b5e3a3314c6ce296c30025eedf6d9f084b72ad885af0"
@@ -498,7 +498,7 @@
       "bytes": 4784,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-spare-K-rank16-return-parity.md",
       "scope": "repository",
       "sha256": "0e32f2d1932a9a7308500ca3a63621e9fb1fd221a8e74a5dac97a8bccd93e6ca"
@@ -506,8 +506,8 @@
     {
       "bytes": 4967,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-spare-K-primitive-return-repair.md",
       "scope": "repository",
       "sha256": "8b0b18ac8ffadfbd3f41b8a332f337157c389f624a7b6df575d017fd3e04aa31"
@@ -515,8 +515,8 @@
     {
       "bytes": 4854,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-spare-K-align-receiver-zero.md",
       "scope": "repository",
       "sha256": "35dd59fa4035f5e90abb1436912a953191ef6a91f4c0a1935702c5f1ae607d3b"
@@ -524,8 +524,8 @@
     {
       "bytes": 13704,
       "kind": "proof",
-      "matches_navigation_revision": null,
-      "navigation_revision": null,
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md",
       "scope": "repository",
       "sha256": "1c683b4d0cf5da4cb69f5c630e8a6212163c2a7091995c1ed4fb8e253f5fcb6f"
@@ -533,8 +533,8 @@
     {
       "bytes": 15540,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/marked-gauge-height-obstruction.md",
       "scope": "repository",
       "sha256": "3a88ce776acbcf461ace1ac47687b22620cf93a73a60c350b6b51f1243a34969"
@@ -543,7 +543,7 @@
       "bytes": 3019,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/typed-reversal-in-a-zero-index-gauge.md",
       "scope": "repository",
       "sha256": "261fe6c24bb13e59540ad9a118ed6878d1a7d3c324947ccd8cb23c085acb2701"
@@ -552,7 +552,7 @@
       "bytes": 20814,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/integral-relations-and-their-determinant-lines.md",
       "scope": "repository",
       "sha256": "653c7d4ac9fa030a728c0af6f9467719805feecc6f80931234584616d343eae7"
@@ -561,7 +561,7 @@
       "bytes": 5533,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md",
       "scope": "repository",
       "sha256": "cad9c2d5fde713559064a4c576abf3343b561e8890d994dc5e6679425cf339fd"
@@ -570,7 +570,7 @@
       "bytes": 5068,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/reconstructing-the-k-side-of-the-labelled-repair.md",
       "scope": "repository",
       "sha256": "85f1feacf3bc4c1e746e1a9e8839a3b8b3824a800b1b91b97f7b259058a0938d"
@@ -579,7 +579,7 @@
       "bytes": 15766,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/the-integral-pencil-of-the-181-readers.md",
       "scope": "repository",
       "sha256": "a390278f9b80a4be9251bc1267872491320ec15892d495a85df15b95943dafde"
@@ -588,7 +588,7 @@
       "bytes": 14002,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/two-orders-and-a-projective-modification.md",
       "scope": "repository",
       "sha256": "a965b48ef410e2dd499fb526fa4555abf0abcf1a222043376ff7864cd03471e2"
@@ -597,7 +597,7 @@
       "bytes": 17134,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/recovering-the-word-metric-from-the-marks.md",
       "scope": "repository",
       "sha256": "21a791e028a34bb0a76325cfe615db1a02b73652c1651df89aae50a2abdd9cb4"
@@ -606,7 +606,7 @@
       "bytes": 11571,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/one-mixed-pairing-missing-from-the-native-pencil45.md",
       "scope": "repository",
       "sha256": "4d40232983e640c22d25c896ae2ab344b45f3b6d29f00c0d0b095b3316e62290"
@@ -614,8 +614,8 @@
     {
       "bytes": 13998,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/a-native-column-chain-for-the-Alpoge-comparison45.md",
       "scope": "repository",
       "sha256": "2cc770eeeba2057570da75212d776b9caa5bdcf61f7e4967dca7a43817376b2e"
@@ -623,8 +623,8 @@
     {
       "bytes": 14569,
       "kind": "proof",
-      "matches_navigation_revision": false,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/first-nonconstant-native-Alpoge-column-cut46.md",
       "scope": "repository",
       "sha256": "6dc12c8d90708c7f288573d3b40d1d4d5203dae5aef119c58318bcd18030c6fb"
@@ -633,7 +633,7 @@
       "bytes": 4896,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/one-original-row-detects-the-missing-real-correlation.md",
       "scope": "repository",
       "sha256": "983fe5e36a5cead1923b55234e16e7ee9ec777d55fa7c2d733ca9ce7d6d38b71"
@@ -642,7 +642,7 @@
       "bytes": 11012,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/reading-the-joint-price-on-the-original-probe-modulo-four.md",
       "scope": "repository",
       "sha256": "2f57aeae3a5f3053b72ac7d93ed9f1e0e8004757777c88f7f46d58167540a02e"
@@ -651,7 +651,7 @@
       "bytes": 14617,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/a-reading-on-the-original-word-powers.md",
       "scope": "repository",
       "sha256": "93fba61400c636b06e4a4f9b18e33516a7723ae4866ae9159553fdfaa56daa22"
@@ -659,8 +659,8 @@
     {
       "bytes": 8999,
       "kind": "proof",
-      "matches_navigation_revision": null,
-      "navigation_revision": null,
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/pointed-padding-native-cut.md",
       "scope": "repository",
       "sha256": "e467f8212e94d95e366c9174aba34a1b6e1784180810a2240b02a36cf10fa3c5"
@@ -669,7 +669,7 @@
       "bytes": 5475,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-rebuild/paid-columns-bound-leakage-on-bad-word-slots.md",
       "scope": "repository",
       "sha256": "fc7b97bbaf97955ca3f0867169575e3a31cf504c7323cf7aaacaa3b390801595"
@@ -678,7 +678,7 @@
       "bytes": 21726,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/common-active-filtered-comparison.md",
       "scope": "repository",
       "sha256": "6120975f1854d94af61d8a548510539eb4013fe2c2a2de1adc45a332b737702a"
@@ -687,7 +687,7 @@
       "bytes": 6271,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/astra63/B-001-tagged-compensation-triple.md",
       "scope": "repository",
       "sha256": "f614c8ea2367925207b4ef330c38d813dd984b93e43b70ea8b0ce4a8f61a4a24"
@@ -696,7 +696,7 @@
       "bytes": 8050,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/astra63/B-002-carried-frozen-G003.md",
       "scope": "repository",
       "sha256": "18bd3723d66251cf4367cd4b9ac3daf579ef2f7b055beced87c0d1e4e9505fd6"
@@ -705,7 +705,7 @@
       "bytes": 6406,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/saha-marked-interval-G004.md",
       "scope": "repository",
       "sha256": "fdcce4f8822856acba405ba1f29021c2fe6fb92c09afe05eaf2ba249de0ed5d0"
@@ -714,7 +714,7 @@
       "bytes": 6575,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/saha-marked-interval-defect-index.md",
       "scope": "repository",
       "sha256": "2c02dbd6e2a275b779b729a788f783a9d2940d5782f32f6b613d973a20f43f23"
@@ -723,7 +723,7 @@
       "bytes": 5990,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/packet-torsion-mass-exactness.md",
       "scope": "repository",
       "sha256": "c6e36a8e854ffe3809dbb17c3f36d462fb00e061f733c23b910d5af2e2dcf7f0"
@@ -732,7 +732,7 @@
       "bytes": 9577,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/packet-product-size-tensor.md",
       "scope": "repository",
       "sha256": "4f407b49bdac597938ee8c449fe3f51731fea1bfc7c554c7258eafcc933e5b3a"
@@ -741,7 +741,7 @@
       "bytes": 6972,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/packet-tensor-torsion-tails.md",
       "scope": "repository",
       "sha256": "42a700a7925925c12d86c25389fc61f0dbb2a4c2adeb6d7565ab68f8c48b8559"
@@ -750,7 +750,7 @@
       "bytes": 9244,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/carried-matched-product-receiver.md",
       "scope": "repository",
       "sha256": "13e818d937c61fdac415470f9692b426f7e449d3b54403be26c1d916e09dbc33"
@@ -759,7 +759,7 @@
       "bytes": 6076,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/all-setwise-marked-compression.md",
       "scope": "repository",
       "sha256": "7b7f200c818094e544f996dcd060d727b6e3360fce988516329f338bfdaef184"
@@ -768,7 +768,7 @@
       "bytes": 7374,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md",
       "scope": "repository",
       "sha256": "3a74383dbe8314c46f782be97612b2ba0b23f9b807ad9a4d5a1637e26d54fb88"
@@ -777,7 +777,7 @@
       "bytes": 9584,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/intrinsic-comparison/slot-product-and-marked-pasting.md",
       "scope": "repository",
       "sha256": "1645104f53c236cf823e683d68d451c6bfef694486ef09f5d3f44574cd9a5004"
@@ -786,7 +786,7 @@
       "bytes": 7935,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/finite-weight-comparison.md",
       "scope": "repository",
       "sha256": "3e1b8eb443b66beea8f679bcdb0bf4df95b042dd7c71997b2ee9da4df6bd87a5"
@@ -795,7 +795,7 @@
       "bytes": 5822,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/all-weight-smith.md",
       "scope": "repository",
       "sha256": "e6adc2b1e7f59c5a2b76e4638d8ee1fcd7a18ca22774d010d2a98d0a8fe23845"
@@ -804,7 +804,7 @@
       "bytes": 6572,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/varying-parameter.md",
       "scope": "repository",
       "sha256": "0bbd2c53bd8d75fea43032a8a491309d5d18a42a965e677b80c259d0d4afae99"
@@ -813,7 +813,7 @@
       "bytes": 5996,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/coherent-marked-comparison.md",
       "scope": "repository",
       "sha256": "bd40dd9f1433e42ed452cbcfbd6b522a84a6ebeaf599d3916fb0e426bafa1253"
@@ -822,7 +822,7 @@
       "bytes": 3256,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/dyadic-formal-disc.md",
       "scope": "repository",
       "sha256": "56e6870a4418712e58ba937209a8cdf19fb98ed7d915f690865f560e1d41d69f"
@@ -831,7 +831,7 @@
       "bytes": 4844,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/collision-window.md",
       "scope": "repository",
       "sha256": "0756f4e7c5fe88c3bf3feb9ffc8d3f7411d2f4a2f74e7cd0656d9f8993453b74"
@@ -840,7 +840,7 @@
       "bytes": 4652,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/trace-norm-overlap.md",
       "scope": "repository",
       "sha256": "09d303e569b5bc61f71dc1b932ad492c5c8cbbb66c400ba0eddc550ac813e7cf"
@@ -849,7 +849,7 @@
       "bytes": 4356,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/algebra-composition.md",
       "scope": "repository",
       "sha256": "efef8dc0f4b1cf9020009b1fde502da5cc137fe8b67c4cf6d6504b0f18b0b58b"
@@ -857,8 +857,8 @@
     {
       "bytes": 17902,
       "kind": "proof",
-      "matches_navigation_revision": null,
-      "navigation_revision": null,
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-bridges/witt-marked-composition.md",
       "scope": "repository",
       "sha256": "5b02a03049c09574ac44ec8a6a15c5a1ebce8b56b4e5bbff2d6324e2f1a7788c"
@@ -866,8 +866,8 @@
     {
       "bytes": 8129,
       "kind": "proof",
-      "matches_navigation_revision": null,
-      "navigation_revision": null,
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/foundations-bridges/witt-varying-middle-kernels.md",
       "scope": "repository",
       "sha256": "bc54ba41b33ebc9e4d7a052876a0b5ea57d4bd881f6f5030be959f647eae5208"
@@ -876,7 +876,7 @@
       "bytes": 5050,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/marked-probe-algebra.md",
       "scope": "repository",
       "sha256": "d46c4b490fdbe702f6c66cabb1f7e298b8e52145630ce57e04f8b1ba52c054b0"
@@ -885,7 +885,7 @@
       "bytes": 4177,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/integral-probe-detection.md",
       "scope": "repository",
       "sha256": "55107c1c7944c23324442b7f91cb01bce84bd5e5bf9ce0ff6f36203f9e76ac35"
@@ -894,7 +894,7 @@
       "bytes": 4977,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/recognizing-witt-markings.md",
       "scope": "repository",
       "sha256": "be2e324db762830669a8c9880ef5f0fcc7b934d6aa4980939827d8e9f4634426"
@@ -903,25 +903,25 @@
       "bytes": 4669,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/quadratic-orbit.md",
       "scope": "repository",
       "sha256": "0fbd5c1433b0f38b443b454914ffbfa2de48d247b4a25cf69a734dc2da21baf4"
     },
     {
-      "bytes": 4776,
+      "bytes": 5022,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/projective-k-theory.md",
       "scope": "repository",
-      "sha256": "e345447aa11b910ae734100ef31378b5659edc94aa97aae71148d0154060dc9b"
+      "sha256": "1c93d3ba385cb504aa1340b5e67156ed3d2c53f75d10b4ba594858f89ad8e036"
     },
     {
       "bytes": 4901,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/torsion-discs.md",
       "scope": "repository",
       "sha256": "03c1b79a790b4987f1080dc9ba61ca765f4cf410e7199fb4492bc8d00cebf82e"
@@ -930,7 +930,7 @@
       "bytes": 4109,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/cyclic-restrictions.md",
       "scope": "repository",
       "sha256": "628a2cb67c9c74158fa494cdec499f1df24c06b6679b3779ebe9fa01ab34a215"
@@ -939,7 +939,7 @@
       "bytes": 5074,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/cyclic-descent.md",
       "scope": "repository",
       "sha256": "bb8a7a9cf94c8d956f10ffeb26b086b4513bef41d86d960deb16c433b743cf2e"
@@ -948,7 +948,7 @@
       "bytes": 3606,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/cyclic-energy.md",
       "scope": "repository",
       "sha256": "a132eaf6225e0d235d20633f76ec6363670bd0f2de7f5a87599052584b369248"
@@ -957,7 +957,7 @@
       "bytes": 4955,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/line-element-marks.md",
       "scope": "repository",
       "sha256": "e145ee60a09b4f8178ef85a8cd619431058862a1258ced9a2b321ec31803271f"
@@ -966,7 +966,7 @@
       "bytes": 4533,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/reciprocal-parameter.md",
       "scope": "repository",
       "sha256": "1df6e625cf3f0af685c84c6e5ad74fe6af322a92264e7e054eda3ecbf08aae1f"
@@ -975,16 +975,25 @@
       "bytes": 4727,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/companion-jets.md",
       "scope": "repository",
       "sha256": "ff38fd234996e5a7135a995731fb1a9f9964d17a29f9b42dc0415e469a524ee0"
     },
     {
+      "bytes": 3721,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
+      "path": "research/condensed-witt/semilinear-return.md",
+      "scope": "repository",
+      "sha256": "7d3d996ff99ded18ca463180afc25b253d1fddcd126d1009825a427af65fabe2"
+    },
+    {
       "bytes": 4416,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/parallel-transports.md",
       "scope": "repository",
       "sha256": "1a2034732f81be34ce077c316708e3ba0f16f9ccc8cf8af720c75f02d778df33"
@@ -993,7 +1002,7 @@
       "bytes": 3753,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/cubic-coefficient-line.md",
       "scope": "repository",
       "sha256": "0d785ab8fdf73b8d177142b0e65d5cd4a920d101322a85e6be508d983a25ba61"
@@ -1002,7 +1011,7 @@
       "bytes": 4536,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/kummer-towers.md",
       "scope": "repository",
       "sha256": "695db0106e9953a055ea9a6ff11411d30969f689ed1b96de788613d7ace225ec"
@@ -1011,7 +1020,7 @@
       "bytes": 4645,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/induced-torus.md",
       "scope": "repository",
       "sha256": "045c201fe4374f00981e6d7849323a426555420ca39703d6e016f663a612a44a"
@@ -1020,7 +1029,7 @@
       "bytes": 4122,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/cubic-prime-two.md",
       "scope": "repository",
       "sha256": "3d7b1c962c2605e79bcffe82486088fae5968d1939ae9b179cba82a276adeca5"
@@ -1029,7 +1038,7 @@
       "bytes": 3709,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/varying-cubic-multiplication.md",
       "scope": "repository",
       "sha256": "fe6272698c4b81514763e80cf2af2971e833165b903e631c70c69f8638fd2748"
@@ -1038,16 +1047,70 @@
       "bytes": 9167,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/cubic-prime-three.md",
       "scope": "repository",
       "sha256": "d24e87cc8a90b77c660ea35d1efff2024b79f2b976f7d062a5e88e99249e065c"
     },
     {
+      "bytes": 6263,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
+      "path": "research/condensed-witt/cubic-marked-linear-transports.md",
+      "scope": "repository",
+      "sha256": "fcc9ae982df183314c2c0c9ffbaea383694fc1b8dd2035a053a7d98327e4925c"
+    },
+    {
+      "bytes": 6034,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
+      "path": "research/condensed-witt/witt-composition-middle-digit.md",
+      "scope": "repository",
+      "sha256": "17558ff864d094f62bc37d127ff32f5e47beba618d7c0e6109204c32bb329b66"
+    },
+    {
+      "bytes": 4749,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
+      "path": "research/condensed-witt/three-point-evaluation.md",
+      "scope": "repository",
+      "sha256": "47e88e5931dd17a699977ae4316e5daaa1a886331be4d50b96e2967975a02057"
+    },
+    {
+      "bytes": 17798,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
+      "path": "research/condensed-witt/proper-subset-evaluation.md",
+      "scope": "repository",
+      "sha256": "f38d56cd0dea8b0ceae2f0743c86c6326aa7773ea0d0b4a16be54dde638bddb0"
+    },
+    {
+      "bytes": 4433,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
+      "path": "research/condensed-witt/integral-pushforward.md",
+      "scope": "repository",
+      "sha256": "c84b60bfd7a7505cf18cc4f19c1ec48172413c427f807b76634d5df0df37dbe3"
+    },
+    {
+      "bytes": 4612,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
+      "path": "research/condensed-witt/proper-face-conductor.md",
+      "scope": "repository",
+      "sha256": "c76a9ce67b31e5fb4106af603706a28dab25efb3a0a02167432ff1b5813ae456"
+    },
+    {
       "bytes": 4110,
       "kind": "proof",
       "matches_navigation_revision": true,
-      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "navigation_revision": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
       "path": "research/condensed-witt/intrinsic-overlap-test.md",
       "scope": "repository",
       "sha256": "f592e8cd63cc198914e5449140e47dd4dff586e2488b632f922f2886684eadb3"
@@ -1060,21 +1123,16 @@
       "sha256": "4e465a1fbba897d98a4cec165c1563365b321ba038c393eb083623e6f4b1f357"
     }
   ],
-  "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+  "navigation_baseline": "75a39994dfdb679e33bbcd1373cdc65e575fe5a6",
   "outputs": {
-    "combined.md": "57f368e8c5843e3a2019ab29a05f057212298b0e607a748c2bcaf8486446d48a",
-    "manuscript.pdf": "6defffdaf1b9c31492fcf18a46572d1c056147dcadead8ca73a76498a9ddde2a",
-    "manuscript.tex": "0a2780d2db75ce376e565eee5b5b90fa11964bf98d63e4ac43537fbe20393586"
+    "combined.md": "6ff606f33ffec098085d317da0a7b66e094bb2e554bedcb7ded3514bc06fabc1",
+    "manuscript.pdf": "19627141ee9f05e5a8d5e07a4a7befe630cc3d6b546848c3233f9551d61f55f9",
+    "manuscript.tex": "2efcf8c57ec266be783805d3e0e2c4b947b073309da67c101d0c2dbbf1287410"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
-  "source_date_epoch": 1797865493,
-  "source_digest": "10a2fa1a2758329651771a8444adab4eee5b5a2657af8e085cfd2646f96fcf62",
+  "source_date_epoch": 1797886553,
+  "source_digest": "d40eebbedb157c4aa139072d49d7cd0f04263f5f0e19c17805e14c7addbcc1d0",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
-  "unresolved": [
-    "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
-    "No immutable GitHub source for research/foundations-bridges/witt-varying-middle-kernels.md; the current bytes are recorded in sources.json.",
-    "No immutable GitHub source for research/foundations-rebuild/pointed-padding-native-cut.md; the current bytes are recorded in sources.json.",
-    "No immutable GitHub source for research/intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md; the current bytes are recorded in sources.json."
-  ]
+  "unresolved": []
 }

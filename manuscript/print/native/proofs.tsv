@@ -110,6 +110,7 @@ research/condensed-witt/cyclic-energy.md	A support bound from cyclic energy
 research/condensed-witt/line-element-marks.md	Recovering the parameter from a line element
 research/condensed-witt/reciprocal-parameter.md	Why the unmarked operations do not choose a Laurent orientation
 research/condensed-witt/companion-jets.md	Rank and descent tests for finite-jet companions
+research/condensed-witt/semilinear-return.md	The scalar lost by an unframed semilinear return
 research/condensed-witt/parallel-transports.md	Two ordered transports on one marked line
 research/condensed-witt/cubic-coefficient-line.md	The ordered native cubic coefficient line
 research/condensed-witt/kummer-towers.md	Retaining the line in a Kummer family
@@ -117,4 +118,10 @@ research/condensed-witt/induced-torus.md	An induced-torus model with named restr
 research/condensed-witt/cubic-prime-two.md	The fixed-endpoint obstruction at 2
 research/condensed-witt/varying-cubic-multiplication.md	Varying multiplication through the prime 2
 research/condensed-witt/cubic-prime-three.md	The maximal lattice and actual transports at 3
+research/condensed-witt/cubic-marked-linear-transports.md	The linear centralizer and the two marked cubic lines
+research/condensed-witt/witt-composition-middle-digit.md	The marked middle lattice in Witt composition
+research/condensed-witt/three-point-evaluation.md	The integral condition missed by pairwise evaluation
+research/condensed-witt/proper-subset-evaluation.md	Proper-subset evaluation and recognition at Laurent divisors
+research/condensed-witt/integral-pushforward.md	Recognition by the integral coefficient functional
+research/condensed-witt/proper-face-conductor.md	The conductor and intermediate evaluation orders
 research/condensed-witt/intrinsic-overlap-test.md	The remaining intrinsic overlap and lattice test

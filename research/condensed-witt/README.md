@@ -2,6 +2,8 @@
 
 The original [Witt tower](../../manuscript/65-witt-frobenius.md) has two different marked maps. This workstream asks which integral data a condensed reconstruction must retain. It is separate from the first-definitions foundations program.
 
+For the integral order, read [proper-subset evaluation](proper-subset-evaluation.md), the [conductor and intermediate orders](proper-face-conductor.md), and [recognition by an integral coefficient functional](integral-pushforward.md). The [native paper](../../manuscript/print/native/manuscript.pdf) includes the proofs. These tests use a supplied overlap or marked algebra. The intrinsic construction is still open.
+
 Start with the [finite-weight comparison](finite-weight-comparison.md). It fixes the site and topology, keeps the two original maps and the parameter pullbacks, and computes the full Smith factors up to the first Witt carry. The [exact replay](check-native-smith.js) verifies the low-weight examples in the original complete-symmetric-function basis. Run `node research/condensed-witt/check-native-smith.js` from the repository root.
 
 The [all-weight Smith formula](all-weight-smith.md) now gives the complete local lists for every forward index at the stated roots of unity, including zero factors when the parameter changes. It reduces the integral Witt map to Evseev’s theorem on the modified Hall pairing and checks 360 native matrices.
