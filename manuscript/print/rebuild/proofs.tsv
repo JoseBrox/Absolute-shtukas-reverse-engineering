@@ -120,6 +120,8 @@ research/foundations-rebuild/testing-the-volume-on-one-integral-section.md	One i
 research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md	Exact loss retained under primitive row projection
 research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md	Short vector lists with logarithmic geometric excess
 research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md	Tight column groups and the cost of a selected subsequence
+research/foundations-rebuild/transitive-actions-on-arbitrary-matrix-blocks.md	The sharp bound for simultaneous transitive actions
+research/foundations-rebuild/a-transitive-form-of-the-general-determinant.md	The general problem in a transitive rectangular form
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

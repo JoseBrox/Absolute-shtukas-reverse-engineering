@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 14525,
+      "bytes": 14785,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "eb0ec6e719f0cf3d42278e9c6a9aafd80b74c81aec87eab325c2e16ab50600f3"
+      "sha256": "55627dca14374465c24e6fdfb42f0d919dce4169f922a9d1eb726400ce1df19d"
     },
     {
       "bytes": 16985,
@@ -1044,6 +1044,24 @@
       "sha256": "fc2fc4af52f6a686abe47e0dceba363fdd6006e379296ea5dde83742adf17dd0"
     },
     {
+      "bytes": 15289,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/transitive-actions-on-arbitrary-matrix-blocks.md",
+      "scope": "repository",
+      "sha256": "98265286aa53f672bb3186429a80215fb6d1c465a0c570a27fec61a1df50b0c4"
+    },
+    {
+      "bytes": 11950,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-transitive-form-of-the-general-determinant.md",
+      "scope": "repository",
+      "sha256": "15f9cd2a48ca108fe2f51d61a4086ee7a439bd192aeb5bdeda8d28b8847d467a"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1098,20 +1116,21 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "c95d9187b6908371aefc097d3a7bbbaef91ece82fd42d8ec34b9b9876ddec2b8",
-    "manuscript.pdf": "1efc0fe3a22c4e50c8e47571db6e89fd85da6b5206e76f48ff8e1199972b184a",
-    "manuscript.tex": "89c5eb9e6a3bc1615f2ef3ed75745ec3a2a358d4fc37e168a17aab970bf38368"
+    "combined.md": "b83cf3785e4c2b51705047e0f1d9d3fa23d6d607f986a788a1c3dc332d83146b",
+    "manuscript.pdf": "c71ff68db086e150c2c00fdb7ab0fb35422f02625a71d5bd7a7c5931c2bd4e7b",
+    "manuscript.tex": "5a061010cde413c4e6a6dc005a95c466fa79d423141089c8b6de10170757e4ef"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "b7d2b72b064cbf774aa423d0dd7f44301f251740e9f3999961fa547a3ab9b3b4",
+  "source_digest": "4129a86b71f9b5d13256b3fe17bd927e019435c8356f14722e0b3fe87da72db0",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-bridges/witt-varying-middle-kernels.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-fourier-test-for-the-common-derivative.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/a-transitive-form-of-the-general-determinant.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-seven-exact-count.md; the current bytes are recorded in sources.json.",
@@ -1119,6 +1138,7 @@
     "No immutable GitHub source for research/foundations-rebuild/testing-the-volume-on-one-integral-section.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md; the current bytes are recorded in sources.json.",
-    "No immutable GitHub source for research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md; the current bytes are recorded in sources.json."
+    "No immutable GitHub source for research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/transitive-actions-on-arbitrary-matrix-blocks.md; the current bytes are recorded in sources.json."
   ]
 }
