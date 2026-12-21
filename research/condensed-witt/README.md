@@ -44,4 +44,6 @@ The [line-element construction](line-element-marks.md) recovers the parameter in
 
 The [finite-jet companion test](companion-jets.md) gives a sharp rank bound for fullness at each cutoff and identifies when a finite flat splitting cover cannot be replaced by a profinite cover with fixed coefficients.
 
+The [semilinear return test](semilinear-return.md) shows that an unframed Frobenius-semilinear line need not retain the one-step scalar required by the literal markings.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
