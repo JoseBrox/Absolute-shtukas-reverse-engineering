@@ -224,3 +224,5 @@ The native team's [fixed-group obstruction](../research/foundations-rebuild/grou
 ### Source-side comparison of real and finite charges
 
 [The pinned Alpöge audit](../research/foundations-rebuild/alpoge-real-finite-compatibility-source-audit.md) finds a shared integral column-addition chain, with local filtration maps realized on the same generating steps and a supplied whole-presentation inequality bounding the prime-weighted length increments. The native 7-primary stable index and the separate raw 2-primary probes must both be retained in any transfer. The argument does not infer a full positive word metric from the finite modules.
+
+[Tracial flag balancing](../research/foundations-rebuild/balancing-flags-in-finite-von-neumann-algebras.md) extends the four-letter obstruction without matrix approximation. Spectral truncation replaces a global bounded splitting of two flags, and descent on the positive metrics gives an infimum, not necessarily an attained balanced metric. A faithful normal tracial projection lattice cannot represent all the required cut ranks, even in a limit. This does not exclude using a trace in the coefficient cost.

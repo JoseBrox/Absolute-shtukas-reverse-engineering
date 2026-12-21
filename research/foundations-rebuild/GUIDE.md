@@ -66,3 +66,5 @@ The new foundation is therefore a way to derive much of the geometry from fewer 
 **Next read:** [the original sixteen-word guide](../../GUIDE.md) for what the model must preserve; [the slope theorem](differentiating-homogeneous-volumes.md) for the proof; [the companion manuscript](../../manuscript/foundations-rebuild.md) for the mathematical story; [the roadmap](PLAN.md) for the remaining work.
 
 **What the source comparison can tell us.** [Alpöge’s proof](alpoge-real-finite-compatibility-source-audit.md) bounds the total finite loss using a real charge for the same sequence of equations. That is not the same as recovering angles or lengths on the original word space. The native tests at 2 and 7 show why both kinds of information matter.
+
+**One proposed real model is ruled out.** [The four-letter test](balancing-flags-in-finite-von-neumann-algebras.md) fails even if the cuts are projections in a finite operator algebra and their sizes are measured by a trace. Using a trace to measure coefficients is a different idea and is not ruled out.

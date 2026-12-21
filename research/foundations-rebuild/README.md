@@ -184,3 +184,5 @@ The interface is an explicit comparison preserving the words, named cuts and map
 File new AP-007 proofs here. Keep results about the original marked carrier in the native track; give a cross-track theorem an explicit source, target and proof of compatibility rather than identifying the two constructions by notation.
 
 For the current source comparison, see [how the Alpöge proof relates real and finite data](alpoge-real-finite-compatibility-source-audit.md). This is an audit of what is supplied and what is derived, not a completed transfer.
+
+**Real comparison beyond matrix subspaces.** [Tracial projection lattices](balancing-flags-in-finite-von-neumann-algebras.md) still fail the four-letter test, even without matrix approximability. The proof uses an infimum over positive metrics; the minimizing metric need not exist.
