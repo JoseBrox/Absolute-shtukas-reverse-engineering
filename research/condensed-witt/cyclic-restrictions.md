@@ -22,3 +22,5 @@ The endomorphism of each cyclic group given by the \(m\)-th power induces \(q\ma
 For example, \(p=3,d=2\) recovers both centers \(q=1\) and \(q=-1\), with all their depths, already using genuine equivariance for finite cyclic groups. The index-three marks give different weight-one values at the two centers. Thus a candidate need not start with circle equivariance to reproduce these local models: a compatible genuine finite cyclic restriction system with the named character would suffice. A Borel identity completion alone does not supply that system. Nor does the existence of these completed models prove their occurrence or their gluing on the independently defined absolute-shtuka overlap.
 
 The [exact replay](check-cyclic-completions.js) tests both cofinality inclusions for sample prime powers, including mixed characteristic.
+
+The [global descent test](cyclic-descent.md) explains why all finite restrictions together still require an additional condition to recover Laurent algebraicity.
