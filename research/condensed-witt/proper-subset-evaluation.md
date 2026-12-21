@@ -35,3 +35,25 @@ Over the fraction field all these orders are the same split algebra, with the sa
 This does not cover the small-residue-characteristic case where the rescaled roots still collide. It is not a construction of the intrinsic overlap. It sharpens the test: a proposal cannot recover the lattice merely by checking all proper restrictions separately; it must produce the common interpolation condition for the entire set.
 
 Run the [raw finite replay](check-proper-subsets.js) from the repository root. It compares the proposed lattices on the named evaluation rows against independent polynomial interpolation on each subset.
+
+## Four points in residue characteristic two
+
+Now take \(D=\mathbb Z_2\), \(q\in\mathbb Z_2^\times\setminus\{1,-1\}\), and the ordered roots \(1,q,q^2,q^3\). Put \(a=v_2(q-1)\) and \(b=v_2(q+1)\). A difference across the parity of the exponents has valuation \(a\); a difference within one parity has valuation \(a+b\). The rescaled roots therefore still collide.
+
+The four-point evaluation has Smith valuations \((0,a,2a+b,3a+b)\); each triple has \((0,a,2a+b)\), and a pair has \((0,v_2(z_i-z_j))\). In the four-point Newton matrix, use the displayed order of nodes: each pivot divides the lower entries in its column, since the valuation of such an entry is the sum of the corresponding root-difference valuations. Clearing these columns gives the list without changing the domain. For a triple, start with a pair of valuation \(a\); the last node shares parity with exactly one of these two roots, giving the last pivot \(2a+b\).
+
+In the window modulo \(2^h\), a tuple passing all triples has an actual polynomial lift on its first three entries. Subtract that polynomial; let \(w\) be the residual value at the last root. For a subset \(S\) not containing that root \(x\), write \(L_h(S)\) for the length of the ambient evaluation cokernel on \(S\). Projection of the actual image on \(S\cup\{x\}\) onto the image on \(S\) is surjective, so its one-coordinate kernel is the ideal of order \(L_h(S\cup\{x\})-L_h(S)\) in \(\mathbb Z/2^h\). Here each \(L_h\) is the sum of the clipped Smith valuations. Using all pairs from the first three roots, the most restrictive ideal for \(w\) has order \(\min(h,2a+b)\); a pair of valuation \(a\) attains it. The true common lift requires order \(\min(h,3a+b)\). Thus the quotient of the fresh triple-constrained image by the true image has length
+\[
+  \min(h,3a+b)-\min(h,2a+b),
+\]
+and the first detecting depth is \(2a+b+1\).
+
+Integrally the same subtraction and ordinary monic division show that the extra direction is the last-coordinate ideal of order \(2a+b\) rather than \(3a+b\). With the first three Newton columns this gives a basis of the proper-face lattice. Its ambient reduced image agrees with the fresh solution by the calculation above. The marks still agree after specialization, but \(y^3=(z-1)^3\) vanishes in this proper-face lattice modulo 2. Indeed the constant coefficient in the first three Newton columns is zero, the next two coefficients are \((q-1)^2\) and \((q-1)+(q^2-1)\), both even, and the final native column has the extra factor of order \(a\). The native abstract special fiber retains \(y^3\).
+
+For \(q=3\) the named residual \((0,0,0,16)\) modulo 32 passes all triples but not the common test; all ambient tests through depth four agree. A triple containing 27 and two other roots \(u,v\) uses \((X-u)(X-v)\) times a constant: the values at 27 are 624, 468, and 432, for the pairs \((1,3),(1,9),(3,9)\), respectively. The constants 1, 4, and 1 give 16 in each case. The [dyadic replay](check-dyadic-proper-subsets.js) checks 40 finite windows by enumerating the actual polynomial evaluation images on the original roots and independently testing the fresh triple conditions.
+
+## A local recognition test for a proposed marked order
+
+Let \(D\) be a discrete valuation ring and \(C\) a unital finite free \(D\)-algebra of rank \(n\), with a marked element \(z\). Suppose the generic characteristic polynomial \(Q(X)\) of multiplication by \(z\) has the prescribed roots in \(D\), all reducing to the same value \(c\bmod\varpi\). Then the marked map \(D[X]/Q\to C\) is an isomorphism if and only if \((z-c)^{n-1}\ne0\) in \(C/\varpi C\).
+
+Indeed the characteristic polynomial over \(D\) agrees with \(Q\), by injection into the fraction field. Cayley–Hamilton, evaluated on the unit, gives \(Q(z)=0\), and the centered element \(\bar y\) in the special fiber satisfies \(\bar y^n=0\). A nontrivial relation on \(1,\bar y,\ldots,\bar y^{n-1}\) would, after multiplication by the power complementary to its lowest nonzero term, contradict \(\bar y^{n-1}\ne0\). These powers are therefore a residue basis. Nakayama gives surjectivity of the marked map and equal free rank gives injectivity. The converse follows directly from the monic model. This criterion does not construct \(C\): the candidate overlap must itself supply its lattice, its marked element, and the nonvanishing.
