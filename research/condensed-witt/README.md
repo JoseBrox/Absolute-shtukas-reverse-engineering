@@ -20,4 +20,6 @@ The [composition comparison](algebra-composition.md) is associative on the finit
 
 **Priority: [construct the overlap and its integral lattice intrinsically](intrinsic-overlap-test.md).** Recover both markings and distinguish the split and nonsplit specializations without supplying the progression or the lattice. The quadratic test explains why the two operations alone cannot select the lattice.
 
+The [construction from a marked probe](marked-probe-algebra.md) gives an initial integral algebra without specifying a progression or lattice, provided the proposed object supplies the named test and markings independently.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).

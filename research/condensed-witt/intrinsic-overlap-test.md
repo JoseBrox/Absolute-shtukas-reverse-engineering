@@ -21,3 +21,5 @@ Within this specified generic overlap, recovering the property that \(x\) **gene
 A positive next step is therefore to identify a section or intrinsic generation condition on the **proposed object** and prove that it transports to this cyclicity condition. The obstruction above rules out using only the two induced operations as the input; it does not rule out a richer condensed object, a construction in larger rank, or the foundational target itself.
 
 The [exact replay](check-quadratic-orders.js) checks the marked multiplication matrices, the order discriminants, and special-fiber cyclicity for sample parameters.
+
+The [marked-probe construction](marked-probe-algebra.md) gives an initial presentation when the named test is supplied intrinsically. It does not require all other presentations with the same marks to be isomorphic.
