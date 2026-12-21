@@ -1,6 +1,6 @@
 # 66. Arithmetic comparison on filtered Witt labels
 
-15–16 December 2026 · Updated through CP-122 · F0.7a / F0.7b · [Integral objects](65-witt-frobenius.md) · [CP-109](../checkpoints/CP-109-adelic-bodies.md) · [Source guide](../references.md#cp-109)
+Historical baseline: 15–16 December 2026, CP-122 · Later work in §§18–19 · F0.7a / F0.7b · [Integral objects](65-witt-frobenius.md) · [CP-109](../checkpoints/CP-109-adelic-bodies.md) · [Source guide](../references.md#cp-109)
 
 **Reader orientation.** Sections 1–3 give the common subtheory of CP-109. Sections 5–16 record the successive tests and the replacement by integral shift packets. Section 17 states the CP-122 boundary and records later case studies. [Section 18](#18-three-finite-comparisons-and-an-external-packet-tensor) brings together the tagged overlap, marked interval, and external packet results. [Section 19](#19-from-equation-scores-to-marked-checks) separates the equation-first reconstruction from the current marked tests. A result available on filtered labels is not automatically a theorem of a fully realized absolute-shtuka category. The [status ledger](STATUS.md) distinguishes proved scopes, conditional transfers and independent review.
 
@@ -1074,6 +1074,8 @@ For the [three two-arm observations under relabeling](../research/astra63/B-004-
 ## 19. From equation scores to marked checks
 
 This section records conditional comparison tools and tests on the original labels. The separate equation-first reconstruction is presented in the [AP-007 companion manuscript](foundations-rebuild.md). Its results are used here only through a stated comparison. The [research ledger](../mailbox/research-ledger.md) records dependencies and reviews.
+
+**Current boundary.** AP-007 has a starting plane under its stated inputs and [sharp mixed bounds in explicit classes](foundations-rebuild.md#sharp-mixed-determinants-and-the-general-bound). These do not identify the native filtered Witt labels. The original signed core and its bordered comparisons live on specified native carriers; agreement of scores or valuations is not enough to transport their marked maps. See the [original guide](../GUIDE.md) and the [separate equation-first guide](../research/foundations-rebuild/GUIDE.md).
 
 ### Conditional comparison tools
 

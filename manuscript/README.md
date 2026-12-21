@@ -1,12 +1,13 @@
 # Manuscript — working research edition
 
-This modular manuscript is the main technical record. It is not a completed theory. Each chapter states what is known, proved here, or conjectural. The [status ledger](STATUS.md) is authoritative for the local proof status; [references](../references.md) gives public sources. The [intellectual origins and attribution](../README.md#intellectual-origins-and-attribution) section identifies the major antecedents. Chapter-level notes and citations identify direct inputs versus related literature; an argument marked proved here is not a claim of priority.
+This modular Markdown manuscript is the main technical record. It is not a completed theory. Each chapter states what is known, proved here, or conjectural. The [status ledger](STATUS.md) is authoritative for the local proof status; [references](../references.md) gives public sources. The [intellectual origins and attribution](../README.md#intellectual-origins-and-attribution) section identifies the major antecedents. Chapter-level notes and citations identify direct inputs versus related literature; an argument marked proved here is not a claim of priority.
 
 **Start with the problem you want to understand.**
 
 - **How do named local readings fit together?** See the [three-frame and marked-square results](66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor).
+- **Where is each foundations track now?** Use the [original guide](../GUIDE.md) for the named word atlas and the [mixed determinant frontier](foundations-rebuild.md#sharp-mixed-determinants-and-the-general-bound) for AP-007.
 - **What can be multiplied?** The same section separates the external packet tensor from multiplication in a full marked theory.
-- **What can be rebuilt from equation volumes?** Read the separate [AP-007 companion](foundations-rebuild.md); it is not part of the native integral proof chain.
+- **What can be rebuilt from equation volumes?** Start with the [equation-first guide](../research/foundations-rebuild/GUIDE.md), then read the separate [AP-007 companion](foundations-rebuild.md); it is not part of the native integral proof chain.
 - **How can finite modifications determine a real norm?** The [companion's determinant-line construction](foundations-rebuild.md#products-signed-residue-flags-and-determinant-degree) explains the role of reversal and the correction for shared integral witnesses.
 - **What does the 181-reader curve preserve?** The [return pencil](foundations-rebuild.md#the-return-pencil-its-sheaf-and-its-degrees) records the integral forms and their determinant degrees, with an explicit obstruction to recovering the original word metric from the trace metric.
 - **When do pairwise word charts glue?** The [marked-word reconstruction](foundations-rebuild.md#word-metric-and-gluing-from-labelled-marks) gives exact tests on the raw OR words and identifies the remaining dyadic ambiguity.

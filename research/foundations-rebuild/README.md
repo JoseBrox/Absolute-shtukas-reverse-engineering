@@ -2,9 +2,13 @@
 
 This is the separate home for Persistent's equation-first reconstruction. It starts with the geometric tensor functional and asks what rank geometry can be derived from values of systems of equations. It does not replace the [native sixteen-letter construction](../intrinsic-comparison/README.md). For the mathematical narrative, read the [companion manuscript](../../manuscript/foundations-rebuild.md). The [roadmap](PLAN.md) orders the unresolved work. Current reviews and outstanding claims are in the [research ledger](../../mailbox/research-ledger.md#ap-007-rebuild).
 
-**New here?** Start with [the short guide](GUIDE.md). The list below is a proof index.
+**Choose a reading level.** [Short guide](GUIDE.md) for intuition, [companion manuscript](../../manuscript/foundations-rebuild.md) for proof statements, or [roadmap](PLAN.md) for the open steps.
 
-## Read in order
+**Current frontier.** The starting plane is constructed under its stated inputs. The sharp mixed bound holds for three underlying scores and for the broader [endpoint-entropy class](paying-for-the-information-at-each-end.md). The [unrestricted paired-cut bound](rectangular-cuts-at-one-supporting-direction.md) and the identification with the original named atlas remain open.
+
+<a id="read-in-order"></a>
+
+## Proof index by topic
 
 1. **Recover ranks from scalar volumes.** [Homogeneous volumes and windows](differentiating-homogeneous-volumes.md) and [independence from concentration and duality](independence-by-concentration-and-duality.md) give conditional reconstruction and product criteria.
 2. **Build a rational wire model.** [Two clouds](two-clouds-and-the-dilute-exterior-power.md) computes a geometric wire value and a Poisson limit for exterior degrees. [Complementary wire volumes](complementary-volumes-of-wire-presentations.md) furnish the oriented rational model and products on disjoint registers.
