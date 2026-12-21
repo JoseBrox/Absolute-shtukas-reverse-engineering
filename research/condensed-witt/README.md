@@ -42,4 +42,6 @@ The [reciprocal parameter test](reciprocal-parameter.md) shows that the two abst
 
 The [line-element construction](line-element-marks.md) recovers the parameter internally in a big Witt special lambda-ring and generates both markings from a single line element. An independently defined object must still supply an integral comparison with enough line elements.
 
+The [finite-jet companion test](companion-jets.md) gives a sharp rank bound for fullness at each cutoff and identifies when a finite flat splitting cover cannot be replaced by a profinite cover with fixed coefficients.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
