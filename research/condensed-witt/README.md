@@ -12,4 +12,6 @@ The [common change of coordinates](coherent-marked-comparison.md) works for both
 
 The [formal-disc calculation](dyadic-formal-disc.md) distinguishes the two maps by their derived reductions at every depth, even though their characteristic-two determinant orders are equal.
 
+The [collision profiles before the second carry](collision-window.md) give full Smith lists in the two-generator range, both at nearby odd-prime points and on the characteristic-p formal disc for indices prime to p.
+
 Next: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
