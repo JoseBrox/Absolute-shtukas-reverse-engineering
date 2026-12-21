@@ -48,4 +48,6 @@ The [semilinear return test](semilinear-return.md) shows that an unframed Froben
 
 The [ordered transport test](parallel-transports.md) recovers a frame-independent scalar from two genuine maps with shared endpoints. It separates tensor power pullbacks from successive Frobenius returns.
 
+The [labelled cubic coefficient line](cubic-coefficient-line.md) gives an actual ordered pair in the existing coefficient lattice. Its single cyclotomic parameter distinguishes split and nonsplit Witt algebras at two different places; it does not supply the universal overlap.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
