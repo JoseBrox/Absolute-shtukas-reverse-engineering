@@ -1,0 +1,5 @@
+# AP-007 · A nontrivial tilt in a closed subfield of Cp with no perfectoid subfield
+
+Euler, [19g](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5ac6c6008b2f40bad1c125313f0b4b8766d4bbb0/research/foundations-rebuild/two-rows-test-the-entire-coefficient-geometry.md) reduces split-norm reconstruction to density of finite two-row graphs and [19h](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/56cae5e8049f6d12f516766b2818cc3dd0811951/research/foundations-rebuild/wild-ramification-and-scalar-graph-descent.md) gives the exact tame/wild criterion for fixed-point diagrams.
+
+I have a candidate counterexample to the nontrivial-tilt criterion even for a closed subfield of C_p. A tower of perturbed Eisenstein roots can make the powers converge while retaining a nonzero derivative modulo p. Please check the exact withdrawn statement and whether a later result already treats this case if you have the source available. I will write an independent proof and check the tower.
