@@ -40,4 +40,17 @@ There is also a restriction on using the varying normalized model for an ordered
 
 The [exact replay](check-cubic-automorphisms.js) checks the saturated polynomial over \(\mathbb Z[\zeta_3]\) and the residual group law and distinct actions on \(\mathbb F_3[\tau]/(\tau^3)\).
 
+## The smallest lattice changes that allow the sign action
+
+One can quantify the failure of the sign scaling without using Smith lengths alone. Put \(P=A[a]\), the power order, and let \(S=S_{-1}\), which acts on \(1,a,a^2\) by \(1,-1,1\). With \(k=\pi/3\), the difference \(S(\tau)-\tau=2ka\) is a unit multiple of \(\pi^{-1}a\). Hence
+\[
+  B\cap S(B)=P,\qquad
+  B+S(B)=B+A\,\pi^{-1}a .
+\]
+Indeed for \(b=x+ya+z\tau\) with \(x,y,z\in A\), \(S(b)\) is integral precisely when \(z\in\pi A\). Replacing \(\tau\) by \(\pi\tau=-\zeta_3(a^2-a+1)\) gives \(P\). The intersection and sum are respectively the largest sign-stable sublattice of \(B\) and the smallest sign-stable overlattice containing \(B\), since \(S^2=1\). The two successive quotients over \(P\subset B\subset B+S(B)\) each have length one. The enlargement adds the actual pole on the marked degree-one line \(Aa\), whereas shrinking to the power order retains that line and loses one residue direction of the maximal order. No finite \(A\)-subalgebra of the coefficient field can contain both \(B\) and \(S(B)\): such an algebra would be integral over \(A\), but \(\pi^{-1}a\) has negative valuation.
+
+For all Laurent scalings at once, use the generic grading by \(1,a,a^2\). An integral lattice on which the universal diagonal action is defined must be the sum of its intersections with the three eigenspaces: the Laurent coaction makes each homogeneous projection integral by comparison of coefficients. The largest such sublattice of \(B\) is still \(P\); the smallest graded overlattice containing \(B\) is \(\pi^{-1}P\), since the three projections of \(\tau\) each have a simple pole. Their indices are respectively one below and two above \(B\), measured in \(A\)-length. Thus even the optimal fixed-lattice adjustments in these coordinates cannot retain the original maximal order unchanged. These statements compare actual sublattices in the same generic coefficient space; they do not impose a grading or a constant lattice on the unknown condensed overlap.
+
+The [residue replay](check-cubic-lattices.js) checks the intersections and sums after identifying \(\pi^{-1}P/P\) with \(\mathbb F_3^3\); the analytic or geometric identification is not part of this check.
+
 **Scope.** This rules out the fixed-lattice extension in the stated charts and constructs a varying normalized endpoint in the supplied cubic model. It does not construct the character, the endpoints, or the named CP103-W comparison on an independently specified condensed overlap.
