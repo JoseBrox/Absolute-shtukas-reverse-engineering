@@ -14,4 +14,6 @@ The [formal-disc calculation](dyadic-formal-disc.md) distinguishes the two maps 
 
 The [collision profiles before the second carry](collision-window.md) give full Smith lists in the two-generator range, both at nearby odd-prime points and on the characteristic-p formal disc for indices prime to p.
 
+The [trace-and-norm construction](trace-norm-overlap.md) recovers both maps from one finite free algebra and computes the integral defect of its split presentation. It requires the original geometric progression as input.
+
 Next: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
