@@ -24,4 +24,6 @@ The [construction from a marked probe](marked-probe-algebra.md) gives an initial
 
 The [index-two recognition test](recognizing-witt-markings.md) forces both full families from the two quadratic probe checks, prime-index augmentation checks, and exact composition laws on an independently supplied overlap.
 
+[Integral probe detection](integral-probe-detection.md) proves that the named series determines each graded Hopf marking even over torsion and nilpotent bases. It removes the separate comparison on arbitrary series from the marked-probe construction.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).

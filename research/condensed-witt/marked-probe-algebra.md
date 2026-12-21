@@ -20,12 +20,12 @@ The same formulas work on local sections of a sheaf of base rings on the profini
 
 ## Checking both markings and the specialization
 
-For a general marked input the single test does not prove that the marks agree on all series. The remaining check is the pair of identities
+The remaining identities on the series functor are
 \[
  B_n(H)=\operatorname{Nm}_{C/S}(H(zt)),\qquad
  D_n(H)=H(\operatorname{Tr}_{C/S}(z)t).
 \]
-The initial algebra determines what the right-hand sides must be, including on nilpotent thickenings. One can check these identities on the universal series at each finite cutoff, which implies them for all series by substitution.
+The initial algebra determines what the right-hand sides must be, including on nilpotent thickenings. When the candidate markings are graded group homomorphisms, [integral probe detection](integral-probe-detection.md) reduces both identities to their values on the named series. The first probe identity is automatic from the construction; the dilation probe must still be checked.
 
 On the original Witt model the test reads \(Q(t)=\prod_{i<n}(1-q^it)\). Thus the algorithm returns the previously computed [trace-and-norm algebra](trace-norm-overlap.md), even though the algorithm was not given \(q\) or its progression as input. The two identities hold there on the entire polynomial lattice by the trace-and-norm comparison. When \(P\) splits with distinct roots over a specialization field, the algebra is a product of copies of the field. If the roots are in that field with multiplicities \(d_i\), the factors instead have the form \(\kappa[\epsilon]/(\epsilon^{d_i})\). For \(n=2,q=-1\) this gives a split product over \(\mathbb Q_2\) and dual numbers over \(\mathbb F_2\), without reducing or discarding multiplicities. More generally, over an arbitrary field the quotient is a product indexed by the distinct monic irreducible factors of \(P\), each raised to its actual multiplicity.
 
