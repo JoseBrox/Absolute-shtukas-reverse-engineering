@@ -68,4 +68,6 @@ The [marked linear centralizer](cubic-marked-linear-transports.md) shows that th
 
 The [marked middle lattice in Witt composition](witt-composition-middle-digit.md) locates the new 3-primary digit on the original cubic source power in both bracketings at \(q=1\). It gives a fixed-fiber input for the cross-foundations pilot, not its AP-007 realization.
 
+An [integral pushforward](integral-pushforward.md) offers a second recognition test: the normalized highest-coefficient functional pairs the native order perfectly with itself and detects every larger order. The projective model supplies it; the original overlap still must.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
