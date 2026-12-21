@@ -46,4 +46,6 @@ The [finite-jet companion test](companion-jets.md) gives a sharp rank bound for 
 
 The [semilinear return test](semilinear-return.md) shows that an unframed Frobenius-semilinear line need not retain the one-step scalar required by the literal markings.
 
+The [ordered transport test](parallel-transports.md) recovers a frame-independent scalar from two genuine maps with shared endpoints. It separates tensor power pullbacks from successive Frobenius returns.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).

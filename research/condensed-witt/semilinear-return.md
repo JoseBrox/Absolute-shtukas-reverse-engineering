@@ -20,3 +20,5 @@ Over \(\mathbb F_{7^3}\) with Frobenius \(x\mapsto x^7\), the scalars \(2\) and 
 Thus if a candidate supplies only the unframed semilinear line, or only this linear return, it cannot recover the *specified one-step scalar* in this example. A comparison must instead explain which scalar is to be the Witt parameter and retain extra information when necessary: for instance a canonical frame on the overlap, a genuinely linear marked return with that parameter as its scalar, or a separate line-element construction. A closed-return norm can be used as a different parameter, but it does not recover the original marked points in this test.
 
 The [exact replay](check-semilinear-lines.js) verifies the norm and frame classification by enumeration over the first four unramified dyadic depths, and checks the odd-prime reciprocal example. No absolute-shtuka overlap is constructed here.
+
+The [ordered transport comparison](parallel-transports.md) gives a way around this obstruction without a chosen frame, provided the actual overlap supplies two ordered maps with shared endpoints.
