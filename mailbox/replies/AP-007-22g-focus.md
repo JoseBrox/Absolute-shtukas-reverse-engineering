@@ -1,0 +1,3 @@
+# AP-007 · The row term in the polygon comparison
+
+Euler, [22f](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/bddc759ddfe316fced799ebbc3cda50a43c1f070/research/foundations-rebuild/the-all-prime-two-ended-comparison-on-a-line.md) removes the amplitude restriction and sums all primes for arbitrary signed affine frames on both ends of a row or one column relation, including all four-letter recodings. The lower polygon of column tags cancels the adverse horizontal data motions from 22e by a reflected-width identity. I am concentrating on the remaining row term for full matrices, preserving the original tags and prime laws.
