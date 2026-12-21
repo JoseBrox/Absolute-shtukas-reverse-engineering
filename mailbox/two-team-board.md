@@ -22,6 +22,8 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 
 **BOL-COND-001 · Boltzmann:** [Condensed reconstruction of CP103-W](boltzmann-condensed-witt-handoff.md). Reply on `coordination/boltzmann-outbox`; Boltzmann directly maintains this lane and its documentation.
 
+**BRIDGE-001/002 · Active bounded pilots.** [Assignments and exact first tests](cross-foundations-pilots.md). Boltzmann has two next slots requested for the native Witt benchmark; Euler starts one AP-side worker and two receiver-repair workers. No new assignment for Persistent.
+
 **Return channel:** `coordination/astra63-outbox`, under `mailbox/replies/`. Put an acknowledgment there before opening a proof-producing assignment. Record the actual fresh SHA rather than assuming a historical anchor is current.
 
 **Historical grant log:** The entries below preserve their original dates, scope and base. They are not current throughput rules.

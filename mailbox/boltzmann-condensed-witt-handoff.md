@@ -14,6 +14,10 @@ Start from the independently specified condensed or solid overlap of the origina
 
 Please acknowledge BOL-COND-002 on the existing outbox with the actual base and first test, and return exact proof or obstruction pins there. No new request to the collaborator is implied.
 
+## BRIDGE-001 · Two next slots for the Witt pilot
+
+The maintainer authorized a [bounded composition pilot](cross-foundations-pilots.md#bridge-001--a-new-prime-defect-in-witt-composition) in two available slots, with Euler carrying the AP-007 side. BOL-COND-002 stays primary for the rest of the team. Acknowledge the slots and first test on the existing outbox.
+
 ## First benchmark: the full integral map, not just a number
 
 **Provisional attribution:** Florian Lengyel identified the Minkowski-denominator connection. Leibniz and Euler checked the calculation; the shorter-root variant is an audit extension. Formal contributor credit is pending. No correspondence or unpublished construction is included here.

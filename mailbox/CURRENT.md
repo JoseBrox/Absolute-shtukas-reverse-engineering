@@ -25,6 +25,8 @@ The [live research ledger](research-ledger.md) records accepted results, audit q
 
 This supersedes every older launch list. T-009, H-017, C-052, E-050 and A-052 are paused. B, F and I stay paused. Their results, topic branches and briefs are preserved. No specialist chat is started by this file. Continue an old brief only after explicit reactivation. The manual mailbox has no scheduling function.
 
+**Authorized bridge pilots.** [BRIDGE-001/002](cross-foundations-pilots.md) opens only the marked Witt composition test and the joint receiver repair, with current priorities preserved.
+
 ## Research priorities
 
 Construct absolute shtukas as a common foundation for Alpöge, Anonymous and Claude, OpenAI and Ulam.ai, with stronger consequences wherever provable. [CP-121](../checkpoints/CP-121-interacting-packets-and-completion.md) proves a [common arithmetic comparison](../research/intrinsic-comparison/product-prices.md) on two independently unrestricted packets, including sums before thresholding. [Rational and infinite-depth ranks](../research/intrinsic-comparison/product-universality.md) agree on every finite product of the new flags. [Physical changes of alphabet](../research/intrinsic-comparison/alphabet-descent.md) preserve the calculations between product descriptions. The isolated sixteen-letter crossing admits a joint model. Gluing the full frames is open. The [audit of Ulam.ai and Support/S](../research/intrinsic-comparison/ulam-second-audit.md) identifies an obstruction to Problem 12.2 as printed and gives a [corrected category](../research/intrinsic-comparison/completion-boundary.md) with a different torsion axiom.
