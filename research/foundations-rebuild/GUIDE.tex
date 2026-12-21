@@ -166,8 +166,9 @@ There are three distinct uses of the word.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Geometry of subspaces.} We have subspaces (or the abstract
-  objects specified in §2), their sums and intersections, and their
+  \textbf{Geometry of subspaces.} We have subspaces (or the
+  \hyperref[how-can-a-number-encode-the-rank-of-a-system]{abstract
+  objects constructed below}), their sums and intersections, and their
   images and inverse images under linear maps. We can assign ranks and
   ask whether construction and comparison preserve these operations.
 \item
@@ -244,9 +245,10 @@ the filtration comes from a function on a basis.
 The required laws include additivity for block sums, invariance under
 invertible rational changes of rows, monotonicity for column
 combinations of the specified kind, and homogeneity under simultaneous
-dilation of the labels and shifts. Adding a common shift \(s\) to \(m\)
-rows increases \(J\) by \(ms\). There are also moment and constant-speed
-assumptions on the one-label families of values; these are stated in the
+dilation of the labels and shifts. Adding the same real number \(s\) to
+every column shift increases \(J\) by \(ms\), where \(m\) is the number
+of rows. There are also moment and constant-speed assumptions on the
+one-label families of values; these are stated in the
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/differentiating-homogeneous-volumes.md\#1-data-and-theorem}{reconstruction
 theorem}. A table of arbitrary real numbers is not enough.
 
@@ -278,10 +280,14 @@ the dimension of a finite-dimensional vector space.
 \textbf{What is reconstructed?} The generated subobjects of finite
 direct sums of that underlying object have sums, intersections, products
 in separate coordinates, and images and inverse images under rational
-matrices. Their rank satisfies rank-nullity. The theorem identifies
-objects at rank distance zero and allows completion; uniqueness is up to
-a rank-preserving identification of the generated theory. It does not
-identify a separately given coordinate lattice.
+matrices. Their rank satisfies rank-nullity. For subobjects \(S,T\) of
+the same ambient object, the \textbf{rank distance} is
+\(r(S+T)-r(S\cap T)\). It measures the rank added by taking the sum
+rather than the intersection. The theorem identifies subobjects at
+distance zero and adds limits of sequences whose terms eventually become
+arbitrarily close to one another in this distance. The resulting
+completed theory is unique up to rank-preserving identification. It does
+not identify a separately given coordinate lattice.
 
 \textbf{Why the proof works.} Work in a fixed bounded range of levels.
 Dilate each difference from the threshold until it is effectively at the
@@ -405,9 +411,10 @@ space of words of length \(N\). A word is a sequence of letters in the
 fixed alphabet; distinct, prescribed recodings of a letter use the same
 positions, possibly with a change of basis. Bit weights and changes of
 basis are chosen before forming the repeated arrays. The centered,
-normalized scalar labels for the reconstruction of §2 are then obtained
-from these arrays, rather than assigned to a solution of a matrix
-equation.
+normalized scalar labels for the
+\hyperref[how-can-a-number-encode-the-rank-of-a-system]{rank
+reconstruction} are then obtained from these arrays, rather than
+assigned to a solution of a matrix equation.
 
 \textbf{Gaussian pair law.} For the specified recodings repeated at each
 position, the single readings and each pair have centered normal laws in
@@ -639,6 +646,25 @@ at \(a\). It is a supremum, not a claim that some finite shift attains
 it. The comparison uses the appropriate local optimization on each
 sample before averaging. A prime loss on the unshifted subgroup and a
 loss after optimizing shifts are different questions.
+
+\textbf{The target inequality.} With the matrix and column labels fixed,
+write \(J(\beta)\) for the real volume and \(\phi_p(\beta)\) for the
+local volume in one sample at \(p\). The star denotes the convex
+conjugate just defined, and \(\mathbb E\) is the average over the local
+samples. For a nonempty finite set \(S\) of primes containing the
+denominator primes of \(B\), the desired bound is
+
+\[2\sum_{p\in S}\log p\,\left(\mathbb E[\phi_p^\star(a)]-J^\star(a)\right)
+\le C_B(a).\]
+
+The left side measures the total optimized prime loss, in squared-volume
+units. The right side uses only the real weighted row volumes. Computing
+the conjugate of the average local volume instead would change the left
+side: the shifts are optimized separately in each local sample. The
+inequality as written is open in general. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-bound-independent-of-the-number-of-columns.md\#1-statement}{general
+bound} allows an additive error; the cases below explain when that error
+can be removed.
 
 \textbf{Example: a prime can matter even if the unshifted image is
 full.} Take \(B=(1,7)\) and equal frequencies \(1/2,1/2\). The first
