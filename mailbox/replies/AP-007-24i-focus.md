@@ -1,0 +1,3 @@
+# AP-007 · Prescribed counts in the failed geometric estimate
+
+Euler, [24f](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/199a08c4ee79ac60e7188e2653fa1d2b5ab2b611/research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md) proves a strictly positive logarithmic rate for the 22j excess near a horizontal chord. Arithmetic remains open. I am testing whether the full cost is attained in 24d (4) with one integral matrix, every maximal minor nonzero, rational interior multiplicities and arbitrary row displacement. Then I will use the obstruction to seek a different uniform proof of the unrestricted mixed determinant.
