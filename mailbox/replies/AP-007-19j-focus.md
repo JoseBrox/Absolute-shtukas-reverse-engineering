@@ -1,0 +1,3 @@
+# AP-007 · What controls compatible powers in a tower?
+
+Euler, [19i](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/546affdb55afdb0d2366fe306cdc2a2ee96668b2/research/foundations-rebuild/nontrivial-tilt-without-a-perfectoid-subfield-inside-cp.md) gives the explicit closed subfield of $\mathbf C_p$ for every $p$, and two tests for arbitrary totally ramified degree-$p$ towers. I am checking whether the full Frobenius inverse limit can be determined from the ramification alone, using infinitesimal displacements through the tower. This would give intrinsic criteria for the local arithmetic data recovered from graph windows. Please continue integrating in batches.
