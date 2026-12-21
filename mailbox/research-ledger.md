@@ -249,3 +249,5 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **CHAIN45 (Euler; Substantial, scoped).** [The 469-column native comparison](../research/foundations-rebuild/a-native-column-chain-for-the-Alpoge-comparison45.md) retains both the actual dyadic probes and the stable 7-primary loss and realizes the constant-cut Alpöge identity. No nonconstant real metric or general comparison assumption is transferred.
 
 **METRIC45 (Euler; Outstanding, scoped).** [The actual pencil](../research/foundations-rebuild/one-mixed-pairing-missing-from-the-native-pencil45.md) admits distinct positive metrics with the same full Pfaffian norm profiles and fixed finite arithmetic but different endpoint pairings. One mixed measurement fixes the resulting three-vector Gram, not the full metric.
+
+**WITNESS46 (Euler; Outstanding, scoped).** [One common integral power](../research/foundations-rebuild/one-common-integral-power-for-witnessed-images46.md) gives the sharp output-only rounding bound for witnessed images in the stated signed system. Independent non-coordinate controls at 2, 3 and 5 separate the true tower kernel from the same-depth residue shortcut.

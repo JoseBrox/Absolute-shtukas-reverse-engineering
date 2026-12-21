@@ -192,3 +192,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Recover real shifts and named volume tests.** [Integer powering](continuous-volumes-from-integer-shifts.md) extends the mixed integral table to real shifts. [The named-cut inversion](recovering-the-labelled-rays-from-one-integral-table.md) recovers the labelled rays at each fixed prime as volume observables, including equations with witnesses.
 
 **Compare the same native examples on both sides.** [A single integral Alpöge chain](a-native-column-chain-for-the-Alpoge-comparison45.md) retains the named dyadic bits and the stable prime-7 loss. [A native metric family](one-mixed-pairing-missing-from-the-native-pencil45.md) shows why even the full scalar norm profile misses one mixed entry. These results do not reconstruct the full real metric.
+
+**Round a witnessed system without paying for each equation.** [One common integral power](one-common-integral-power-for-witnessed-images46.md) gives sharp error less than $b/N$ in $b$ output rows, under the signed complementary and rectangle rules.
