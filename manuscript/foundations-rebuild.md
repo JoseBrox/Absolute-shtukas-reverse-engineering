@@ -259,4 +259,14 @@ The starting integral diagrams and their operations are still inputs. These are 
 
 [AP-007.18c](../research/foundations-rebuild/scalar-sections-from-integral-comparisons.md) characterizes the uniformly approximable scalar sections on a compact component set by continuity and pointwise membership in the attainable group. The mean-distance characterization is relative to the chosen component measure.
 
-[AP-007.18d](../research/foundations-rebuild/integral-relations-over-the-space-of-components.md) forms a sheaf of metric lattices using auxiliary tests whose fresh-copy errors vanish in the limit. One auxiliary test per tolerance glues local data uniformly on compact sets. This does not yet identify a coefficient field or give exact realizations on the unamplified original registers.
+[AP-007.18d](../research/foundations-rebuild/integral-relations-over-the-space-of-components.md) forms a sheaf of metric lattices using auxiliary tests whose fresh-copy errors vanish in the limit. One auxiliary test per tolerance glues local data uniformly on compact sets. The gluing theorem alone does not identify a coefficient field or give exact realizations on the unamplified original registers.
+
+### Coefficients and precision on one component
+
+[AP-007.19a](../research/foundations-rebuild/the-valued-field-of-scalar-graphs.md) recovers a complete valued field at a fixed component from compatible scalar graphs at every depth, using the full integral diagram and exact disjoint product.
+
+[AP-007.19b](../research/foundations-rebuild/lifting-frobenius-by-cyclically-invariant-relations.md) constructs a multiplicative power lift from depth $t$ to $\min(pt,t+1)$ without a chosen higher lift. This is not an additive ring Frobenius or a Witt marking.
+
+[AP-007.19c](../research/foundations-rebuild/the-exact-precision-of-polynomial-maps-on-graphs.md) gives a coefficient test for the exact universal precision of polynomial substitution, and proves composition even when finite coefficients need not lift.
+
+The full integral equation and tensor operations are hypotheses. The field’s values need not exhaust the shift group on present evidence, and no global field or native comparison follows.
