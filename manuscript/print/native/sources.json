@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 12755,
+      "bytes": 12857,
       "kind": "proofs-manifest",
       "path": "manuscript/print/native/proofs.tsv",
       "scope": "repository",
-      "sha256": "a4ff65cc110895662d85c8a0dceda44835924604404cb286de948f6599cb0516"
+      "sha256": "7f46abfac1c6ceee65d3818fbdfc642276af72659161c00fdf855bd5bdfbc160"
     },
     {
       "bytes": 11700,
@@ -72,13 +72,13 @@
       "sha256": "fd309cc4f3d0fdef87f956d40579b645e2204461cf89fcf7e79f06ea7ff2a0e1"
     },
     {
-      "bytes": 26490,
+      "bytes": 26919,
       "kind": "proof",
-      "matches_navigation_revision": true,
+      "matches_navigation_revision": false,
       "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
       "path": "manuscript/65-witt-frobenius.md",
       "scope": "repository",
-      "sha256": "89f8b558b6d9d6afefd16a1468298a859c4380b4c5f7e9ea6199c7e5ca91c3d1"
+      "sha256": "a32a88c778bf3a5d574383994f77b6adac7e056dce8167a893b842ad3f2cf8ec"
     },
     {
       "bytes": 17186,
@@ -864,6 +864,15 @@
       "sha256": "5b02a03049c09574ac44ec8a6a15c5a1ebce8b56b4e5bbff2d6324e2f1a7788c"
     },
     {
+      "bytes": 8129,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-bridges/witt-varying-middle-kernels.md",
+      "scope": "repository",
+      "sha256": "bc54ba41b33ebc9e4d7a052876a0b5ea57d4bd881f6f5030be959f647eae5208"
+    },
+    {
       "bytes": 5050,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1053,17 +1062,18 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "58fe9b2d4137272cbcddd8a6d3544beb01815484a9ec8dba9a2c4567bcd1f0c9",
-    "manuscript.pdf": "bc49d193f7eca7dc3098b0dbd5895a61e59b8a8514b78cda2ba575bf3d344f42",
-    "manuscript.tex": "9db98b88c5a064e6c88e0e68a2a08671da4d34a63d5762e6bc92422636cd6df8"
+    "combined.md": "57f368e8c5843e3a2019ab29a05f057212298b0e607a748c2bcaf8486446d48a",
+    "manuscript.pdf": "6defffdaf1b9c31492fcf18a46572d1c056147dcadead8ca73a76498a9ddde2a",
+    "manuscript.tex": "0a2780d2db75ce376e565eee5b5b90fa11964bf98d63e4ac43537fbe20393586"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "662303ee2effa1f8d1db87ca972708310277673f2454cfb0119514fce92d53af",
+  "source_digest": "10a2fa1a2758329651771a8444adab4eee5b5a2657af8e085cfd2646f96fcf62",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-bridges/witt-varying-middle-kernels.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/pointed-padding-native-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md; the current bytes are recorded in sources.json."
   ]

@@ -97,6 +97,7 @@ research/condensed-witt/collision-window.md	Exact collision windows before the s
 research/condensed-witt/trace-norm-overlap.md	Recovering the two markings by trace and norm
 research/condensed-witt/algebra-composition.md	Associative composition on the finite free coefficient algebras
 research/foundations-bridges/witt-marked-composition.md	Marked Witt composition and its divided read in AP-007
+research/foundations-bridges/witt-varying-middle-kernels.md	When the two Witt middle kernels separate
 research/condensed-witt/marked-probe-algebra.md	The initial algebra from a supplied marked probe
 research/condensed-witt/integral-probe-detection.md	Detecting the full marking on integral and nonreduced bases
 research/condensed-witt/recognizing-witt-markings.md	Recognizing both families from quadratic tests

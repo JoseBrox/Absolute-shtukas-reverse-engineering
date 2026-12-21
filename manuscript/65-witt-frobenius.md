@@ -61,6 +61,8 @@ This gives two routes to the same category, one by Adams operations and one by t
 
 For the condensed realization of these same marked maps, the fixed-point cokernel, the first integral Witt carry, and a common change of coordinates preserving both composition laws, see the [condensed Witt guide](../research/condensed-witt/README.md). The [trace-and-norm construction](../research/condensed-witt/trace-norm-overlap.md) presents both maps from one finite free algebra and computes where its split presentation fails integrally.
 
+The [marked composition comparison](../research/foundations-bridges/witt-marked-composition.md) identifies the first images on the literal $q=1$ fiber. Its [varying-parameter test](../research/foundations-bridges/witt-varying-middle-kernels.md) gives different first kernels at $q=1+e$ in characteristic $3$ at $e$-depth five. The completed composition is unaltered: the actual common terminal arrow kills the named difference.
+
 ## The local sectors and the earlier Hasse tests
 
 Over $\mathbb Z_{(p)}$ use $Y_{k,j}=A_k X_{p^j}$ for $p\nmid k$ and $j\ge0$. Since

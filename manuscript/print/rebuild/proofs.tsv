@@ -39,6 +39,7 @@ research/foundations-rebuild/primitive-products-at-every-depth.md	Primitive prod
 research/foundations-rebuild/the-product-of-arbitrary-integral-modifications.md	External products of integral towers
 research/foundations-rebuild/derived-products-of-integral-relations.md	Derived graph products and the Tor correction
 research/foundations-bridges/witt-marked-composition.md	Marked Witt composition on exact coefficient rows
+research/foundations-bridges/witt-varying-middle-kernels.md	When the two Witt middle kernels separate
 research/foundations-rebuild/lengths-and-indices-of-integral-products.md	Exact lengths and isogeny indices
 research/foundations-rebuild/recovering-the-local-laws-from-integral-products.md	Local laws from integer-window tests
 research/foundations-rebuild/depth-profiles-of-integral-quotients.md	Depth profiles of integral quotients
@@ -114,6 +115,7 @@ research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md	Column
 research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md	A geometric obstruction to arbitrary-vector copying
 research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md	The same cost with exact counts
 research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md	Exact finite cancellation and the real entropy of the equality graph
+research/foundations-rebuild/a-fourier-test-for-the-common-derivative.md	A Fourier bound on the common copying shape
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

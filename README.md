@@ -7,7 +7,7 @@ We are developing an arithmetic geometry in which the same object can be studied
 | If you want to understand... | Start with... |
 | --- | --- |
 | The sixteen words, their three groupings, and why the same labels matter | [Original foundations guide](GUIDE.md) |
-| How values of equations can determine ranks and arithmetic | [Equation-first foundations guide](research/foundations-rebuild/GUIDE.md) |
+| How values of equations can determine ranks and arithmetic | [Equation-first foundations guide](research/foundations-rebuild/GUIDE.md) · [PDF](research/foundations-rebuild/GUIDE.pdf) |
 | The proofs and their hypotheses | [Two PDF and LaTeX editions](manuscript/print/README.md), [Markdown manuscript index](manuscript/README.md), and [proof status](manuscript/STATUS.md) |
 
 ## Two routes toward the foundation

@@ -2,7 +2,7 @@
 
 This is the separate home for Persistent's equation-first reconstruction. It starts with the geometric tensor functional and asks what rank geometry can be derived from values of systems of equations. It does not replace the [native sixteen-letter construction](../intrinsic-comparison/README.md). For the mathematical narrative, read the [companion manuscript](../../manuscript/foundations-rebuild.md). The [roadmap](PLAN.md) orders the unresolved work. Current reviews and outstanding claims are in the [research ledger](../../mailbox/research-ledger.md#ap-007-rebuild).
 
-**Choose a reading level.** [Short guide](GUIDE.md) for intuition, [companion manuscript](../../manuscript/foundations-rebuild.md) for proof statements, or [roadmap](PLAN.md) for the open steps.
+**Start here.** The [equation-first guide](GUIDE.md) ([PDF](GUIDE.pdf)) introduces the definitions, examples and main proof ideas. For the proofs, use the [companion manuscript](../../manuscript/foundations-rebuild.md) or the [full PDF manuscript](../../manuscript/print/rebuild/manuscript.pdf). The [roadmap](PLAN.md) lists the remaining steps. Regenerate the guide PDF after editing the Markdown by running `python3 research/foundations-rebuild/build-guide.py` from the repository root (Pandoc and XeLaTeX).
 
 **Current frontier.** The starting plane is constructed under its stated inputs. The sharp mixed bound holds for three underlying scores and for the broader [endpoint-entropy class](paying-for-the-information-at-each-end.md). The [unrestricted paired-cut bound](rectangular-cuts-at-one-supporting-direction.md) and the identification with the original named atlas remain open.
 
@@ -330,3 +330,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **A limit of the geometric copying method.** [The arbitrary-vector obstruction](a-strict-cost-for-transferring-arbitrary-vectors.md) shows that sending vectors can cost strictly more than sending basis symbols. [The prescribed-count construction](the-full-vector-cost-at-prescribed-counts.md) keeps this extra cost even with equal column counts and balanced row counts. This concerns an upper bound used by one proof strategy, not the original arithmetic comparison.
 
 **A limit of auxiliary elimination.** [The equality-graph calculation](the-exact-cost-of-the-auxiliary-equalities.md) cancels the auxiliary equations at every prime-power depth, but its ordinary real determinant can overpay by an exponentially growing amount per original row. This is specific to the stated rectangular powers and coordinate graph; the unrestricted arithmetic bound is still open.
+
+**A smaller error from the same copying shape.** [The Fourier arc test](a-fourier-test-for-the-common-derivative.md) constrains the one shape shared by all primes. It improves the logarithmic error in the mixed comparison, but does not remove it.
