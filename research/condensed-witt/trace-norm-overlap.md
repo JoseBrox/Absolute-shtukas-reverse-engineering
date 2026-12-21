@@ -32,3 +32,5 @@ This equivalence survives arbitrary base change, including zero divisors. Over a
 For example, at \(n=2,q=-1\) over \(\mathbb Z_2\), evaluation has factors \(1,2\). After reduction modulo \(2\), the monogenic algebra is the dual numbers, not a product of two copies of the field. Nevertheless the trace and norm give the same two integral marked maps there, and in weight two the dilation is zero but the forward map has a unit factor. Thus agreement of the marked operations does not require an integral splitting of the auxiliary algebra. Conversely, the construction does not identify the auxiliary algebra from the marked operations alone, construct an arithmetic square, or recover the real metric.
 
 The [exact replay](check-trace-norm.js) computes norms by determinants in the monomial basis, checks traces and weight dilation, and independently verifies the evaluation factors after reduction. It includes parameters at which evaluation fails to be invertible.
+
+The [intrinsic-overlap test](intrinsic-overlap-test.md) exhibits distinct integral orders with the same trace and norm operations, and a cyclicity criterion that distinguishes the intended order in rank two.

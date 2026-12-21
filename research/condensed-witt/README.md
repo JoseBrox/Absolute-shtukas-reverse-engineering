@@ -18,4 +18,6 @@ The [trace-and-norm construction](trace-norm-overlap.md) recovers both maps from
 
 The [composition comparison](algebra-composition.md) is associative on the finite algebras themselves. It gives the determinant of the comparison and its full cokernel at \(q=1\), where composition need not be an isomorphism.
 
-Next: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
+**Priority: [construct the overlap and its integral lattice intrinsically](intrinsic-overlap-test.md).** Recover both markings and distinguish the split and nonsplit specializations without supplying the progression or the lattice. The quadratic test explains why the two operations alone cannot select the lattice.
+
+Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
