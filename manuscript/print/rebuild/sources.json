@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 14009,
+      "bytes": 14266,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "315b4cf41d5926bc84a4a8038f3347bb1329c0617ade01599f068d87bb06ff6f"
+      "sha256": "f62644f03cedb4d89cd96f6ecf184f5a496fae5de41c245b4b6ef28746769d27"
     },
     {
       "bytes": 16985,
@@ -1008,6 +1008,24 @@
       "sha256": "4e9c4238f34068bb9acb416945dd3d0923666609829d9bc0e5ee0100b7e1c28b"
     },
     {
+      "bytes": 15662,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/testing-the-volume-on-one-integral-section.md",
+      "scope": "repository",
+      "sha256": "ae2aa7cf272ffc9e5e81c5c4a59c017280d9be3b4e64f0d4b1c79361becd553b"
+    },
+    {
+      "bytes": 21554,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md",
+      "scope": "repository",
+      "sha256": "5af2fbb0616d13013dff56fbb3bd8ac73db83c193c5eba081a943b35d7736633"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1062,22 +1080,24 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "81bfa4d9b28241608fd156a6d0b56839ef73a6a0a2d51a37e0c158ea9733af76",
-    "manuscript.pdf": "0c9ba99344b8974a778a2d774adb13f93b1bfbc7a08099fe9f86a9b07f9c0bf0",
-    "manuscript.tex": "b6aa5258af960548a7dab2ecb04dfb3f6b6bed36eb36e9dbb8566d34296f0253"
+    "combined.md": "c9ecfa0099080a98871e1c702e57279a0f29407687beeae90d7e61ea2f5c4d60",
+    "manuscript.pdf": "e25eb00bac9eb08963e1f96ca2d3522f68b38b0fd43834cbec5b9d0dbbd5a09c",
+    "manuscript.tex": "07dc0c6a132dc9e621efcb1563c3b1be4e79ce552cdf06cda50382fa368637a6"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "9e2feaf645c97fb2f103b26851ca745fa76c2a584bf63eebae80fa3713453db9",
+  "source_digest": "11f838a2ff75fc2f4936107434f51e72f8cbe7caf7ab9c9635bc86faeb9e8d9b",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-bridges/witt-varying-middle-kernels.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-fourier-test-for-the-common-derivative.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-seven-exact-count.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/testing-the-volume-on-one-integral-section.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md; the current bytes are recorded in sources.json."
   ]

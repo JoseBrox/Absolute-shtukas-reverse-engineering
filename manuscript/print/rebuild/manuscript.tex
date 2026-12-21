@@ -40465,6 +40465,918 @@ change alone. The extra copying gain is on the same tensor, so the
 argument gives no counterexample to the sharp mixed determinant
 inequality. Paper proof.
 
+\section{One integral section bounds all the prime
+losses}\label{proof-testing-the-volume-on-one-integral-section-77a37e30ce}
+
+Source:
+\texttt{research/foundations-rebuild/testing-the-volume-on-one-integral-section.md}
+
+\subsection{Testing the volume on one integral
+section}\label{proof-testing-the-volume-on-one-integral-section-77a37e30ce--testing-the-volume-on-one-integral-section}
+
+Persistent.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d1f9cb5bdb8e1acfa259e49e59f4bbe5da6861a3/research/foundations-rebuild/testing-the-volume-on-one-integral-section.md}{Original
+proof and provenance}.
+
+\textbf{AP-007.24j.} We can test a whole matrix of scores on
+\textbf{any} one subobject of its input that maps isomorphically to the
+output at the generic point. At each prime the price paid is at most the
+single index on this section. No sum of indices along the flag is
+required. If the section splits by columns we get an affine minorant at
+\textbf{all shifts} with the same local error. The chosen subobjects
+need not be upper cuts of the scores.
+
+\subsubsection{1.
+Statement}\label{proof-testing-the-volume-on-one-integral-section-77a37e30ce--1-statement}
+
+Use the signed two-ended comparison of
+\hyperref[proof-two-sided-prime-volumes-and-the-ordered-estimate-c65103bbc4--5-the-two-geometries-on-a-word]{11d
+§5} on the original words. Write \(M\) for the unit generic row, \(r\)
+for rank, \(O\) for the unit lattice at a prime and \(\Lambda_p\) for
+the primitive lift. Use scalar value \(-v_p\). Take an integer matrix
+\(B\) of size \(m\) by \(l\), of full row rank, and elementary scores
+\(X_i\) including shifts. Put
+
+\[
+          F_X(t)=\bigoplus_i\{X_i\ge t\}\subseteq M^l .
+\]
+
+Suppose \(E\subseteq M^l\) is a subobject of rank \(m\) with \(BE=M^m\).
+Define
+
+\[
+ \begin{split}
+       a(E,X)&=\int_{\mathbf R}
+          \big[r(E\cap F_X(t))-m\,\mathbf 1_{t<0}\big]\,dt,\\
+       d_{p,n}(B,E)&=nm-w_{p,n}\big(B(\Lambda_p E)_n\big),\qquad
+       d_p(B,E)=\lim_{n\to\infty}d_{p,n}(B,E).
+ \end{split}\tag{1}
+\]
+
+This uses the raw reduced image. The integral is finite by the two input
+tail bounds, using codimensions at the negative end. Finite systems of
+rational equations and cut conditions with witnesses suffice throughout.
+One can use the rank completion with the primitive towers of
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801]{5c},
+allowing infinite index. The limit in (1) is the saturation index,
+finite with summable log weights for the finite systems.
+
+\textbf{Section inequality.} For the total geometric volume \(J\),
+individual local volumes \(\phi_p\) and their means \(f_p\) there are
+nonnegative random variables \(d_p^\omega(B,E)\) of means \(d_p(B,E)\)
+such that
+
+\[
+ \boxed{\quad
+       J(B;X)\ge a(E,X),\qquad
+       \phi_p^\omega(B;X)\ge a(E,X)-d_p^\omega(B,E).
+ \quad}\tag{2}
+\]
+
+The second bound holds almost surely, simultaneously for arbitrary
+shifts of all columns, using the \textbf{same} random variable. With a
+section in the completion this is an extended-valued bound, vacuous at a
+sample where its index is infinite. In this assertion the joint sample
+may include the auxiliary measurements defining the index. In particular
+\(f_p(B;X)\ge a(E,X)-d_p(B,E)\). The bound also holds simultaneously on
+any given countable family of score lists for this section.
+
+If \(E=\bigoplus_i E_i\), put \(d_i=r(E_i)\). Then
+\(a(E,X+\beta)=a(E,X)+d\cdot\beta\). The profile \(d\) is in the column
+basis polytope, since the rank in any subset of columns cannot exceed
+the dimension of their span. Taking conjugates in \(\beta\) at fixed
+\(X\) gives
+
+\[
+           \mathbf E\phi_p^\star(d)\le d_p(B,E)-a(E,X).\tag{3}
+\]
+
+If the geometric volume agrees with this affine function at even one
+shift then \(J^\star(d)=-a(E,X)\), so
+
+\[
+         \mathbf E\phi_p^\star(d)-J^\star(d)\le d_p(B,E).
+\tag{4}
+\]
+
+For such a section, a bound on \(2\sum_p\log p\,d_p(B,E)\) by the
+determinant price at \(d\) proves the mixed comparison there, including
+the optimization inside the expectation. For a section that does not
+split, equality \(J(B;X)=a(E,X)\) still gives the ordinary bound at the
+specified scores.
+
+The geometric inequality in (2) follows by mapping the intersection into
+\(BF_X(t)\) and integrating. Section equality in it just says that the
+images have equal rank at almost every threshold. We prove the
+arithmetic inequality next.
+
+\subsubsection{2. One kernel for all
+levels}\label{proof-testing-the-volume-on-one-integral-section-77a37e30ce--2-one-kernel-for-all-levels}
+
+Work over one prime. First suppose the columns generate \(\mathbf Z^m\).
+Use the individual measurements of
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--2-at-a-single-local-functional]{5c
+§§2--4} with the two-ended rules of 11d. We keep a single countable
+joint record of the scalar score volumes for the fixed list (and any
+specified countable family of lists), all rational shifts, its clipped
+scores and ramps, and the length measurements at the required finite
+depths for the section and all the renamed powers. Enlarge the window
+record in
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--3-conditional-distributions-in-a-bounded-window]{5c
+§3} with those coordinates before the common raising and passage to the
+joint limit; the original scalar measurements keep their joint marginal.
+Use the componentwise product identities of
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--2-at-a-single-local-functional]{5c
+§§2--3} at that stage and close the length identities on this record.
+The signed grids and continuity in
+\hyperref[proof-isometry-on-the-geodesic-hull-of-the-scores-1118656080]{23h
+§6} permit a countable approximation by clips and ramps with summable
+errors. No identification of separate samples with merely equal expected
+values is used.
+
+The following facts hold on this record.
+
+\begin{itemize}
+\tightlist
+\item
+  A finite length is the mean of its component lengths. Inclusions, sums
+  and kernel length identities on a countable list hold simultaneously
+  up to length zero. This applies also to the completed finite sorts by
+  choosing approximations with summable distance errors and using the
+  component distance bounds. In particular a length-zero error in the
+  mean has length zero on almost every component.
+\item
+  A primitive generic object \(V\) has length \(n r(V)\) at depth \(n\)
+  on almost every component, also for intersections taken
+  \textbf{before} lifting. This is the deterministic assertion of 5c §4,
+  using a second disjoint copy. We need no such determinism for the
+  image of the section.
+\item
+  The elementary scores use the ordinary scalar calculation in their own
+  frame. For a single score and constants the join and meet calculations
+  can be used componentwise. Indeed the integral two-input upper bound
+  by the geometric value on a pair with unit coefficients is an equality
+  in expectation by 11d §5, hence an equality almost surely. Include all
+  shifts needed for each pair. The resulting two-point metrics in that
+  frame are the scalar ones. For the one-variable operations below one
+  can also use the mean one-frame identities directly, since every
+  required inclusion then has zero mean error.
+\end{itemize}
+
+Write \(w^\omega_n\) for component length. Put
+
+\[
+     d^\omega_{p,n}=nm-w^\omega_n\big(B(\Lambda_p E)_n\big).
+\]
+
+This is the kernel length of the map on \((\Lambda_p E)_n\). It is
+increasing in \(n\) by embedding a window in the next by multiplication
+by \(p\) and using compatibility of the primitive lifts. Its limit gives
+\(d_p^\omega\) by monotone convergence.
+
+Fix an integer \(h>0\), set \(n=2h\), and for \(-h<j\le h\) integral use
+
+\[
+               V_j=E\cap F_X(j),\qquad
+               R_n=\sum_{j=-h+1}^h p^{h-j}(\Lambda_p V_j)_n
+                          \ \subseteq\ (\Lambda_p E)_n .
+\]
+
+We have
+
+\[
+           w^\omega_n(R_n)=\sum_{j=-h+1}^h r(V_j),\qquad
+           w^\omega_n(B R_n)\ge\sum_{j=-h+1}^h r(V_j)-d^\omega_{p,n}.
+\tag{5}
+\]
+
+For the first equality add the terms in increasing \(j\). All earlier
+terms are contained in \(p^{h-j+1}(O/p^n O)^l\), and their sum contains
+\(p^{h-j+1}(\Lambda_p V_j)_n\) by nesting, with zero used at the first
+step. Its intersection with the current term is just that deeper
+multiple, by purity and the exponents on the earlier terms. This gives
+the stated increments. The second assertion follows by taking a
+subobject of the \textbf{one} kernel defining \(d^\omega_{p,n}\). It
+avoids charging any direction twice.
+
+\subsubsection{3. From windows to the scored
+image}\label{proof-testing-the-volume-on-one-integral-section-77a37e30ce--3-from-windows-to-the-scored-image}
+
+The floor \(O[-h]=p^h O\) and ceiling \(O[h]=p^{-h}O\) give a window
+identified with depth \(n\) by multiplication by \(p^h\). For each input
+use the lattice of the score clipped to \([-h,h]\). Its reduction in
+this window contains
+
+\[
+                p^{h-j}\big(\Lambda_p\{X_i\ge j\}\big)_n
+                            \quad(-h<j\le h).
+\]
+
+Indeed the ramp
+
+\[
+              \max(-h,\min(j,D(X_i-j)+j)),\qquad D\ge1 ,
+\]
+
+is bounded above by the clipped score. In the limit \(D\to\infty\) it
+gives exactly this multiple of the primitive upper cut, by the
+\hyperref[proof-the-prime-loss-of-a-whole-flag-2ff9a0eaa2--2-a-finite-list-with-integer-gaps]{window
+calculation}. At a constant on the threshold the upper event is
+included. This calculation needs only the one-variable comparison. The
+subobject \(E\) may have arbitrary incidences with the inputs.
+
+The reduction of the input tuple therefore contains \(R_n\) by (5) and
+monotonicity of primitive lift. Its image contains \(B R_n\). Since the
+output on the clipped inputs contains the full floor by integral
+surjectivity, its volume is at least
+
+\[
+                    -hm+\sum_{j=-h+1}^h r(E\cap F_X(j))
+                                                -d^\omega_{p,n}.\tag{6}
+\]
+
+Now \(h\to\infty\). Clipping converges in volume by the one-row distance
+estimate of
+\hyperref[proof-volumes-of-linear-systems-a8c0340da4--3-equations-and-witnesses]{AP-006.14c
+§3}, with the sum of input tail errors tending to zero. This also
+follows on a common subsequence by summable mean errors. The result is a
+lower bound with the integral in (1) replaced by its lower integer sum.
+
+In particular
+
+\[
+          \phi_p^\omega(B;X)\ge a(E,X)-d_p^\omega-m .\tag{7}
+\]
+
+Indeed on every interval \((j-1,j]\) the integrand's rank term is
+nonincreasing, so the loss in using the right endpoint is at most the
+rank drop on that interval. These losses telescope to at most \(m\). The
+step term has the same integral as the subtraction in (6).
+
+\subsubsection{4. Removing the rounding
+error}\label{proof-testing-the-volume-on-one-integral-section-77a37e30ce--4-removing-the-rounding-error}
+
+Use \(k\) disjoint copies of the entire system. Put
+
+\[
+        B_k=B^{\otimes k},\qquad E_k=E^{\boxtimes k},\qquad
+        X^{(k)}_{\mathbf i}=X_{i_1}\oplus\cdots\oplus X_{i_k}.
+\]
+
+The section remains an isomorphism by primitive products on the generic
+fibre. We need
+
+\[
+ \begin{split}
+        a(E_k,X^{(k)}) &\ge k m^{k-1}a(E,X),\\
+        d_p^\omega(B_k,E_k)&\le k m^{k-1} d_p^\omega(B,E).
+ \end{split}\tag{8}
+\]
+
+For the first line put \(A(t)=E\cap F_X(t)\). The product of \(A(t_j)\)
+on the separate factors is contained in
+\(E_k\cap F_{X^{(k)}}(\sum_j t_j)\), by the one-frame sum rule on each
+tuple of columns. Take joins at each threshold. For finite chains the
+product flag has rank distribution equal to the convolution of the rank
+distributions of \(A\). This is the rectangle rule, taking successive
+differences in each coordinate of a downward closed collection of index
+tuples. In more detail, for two chains take horizontal strips one at a
+time in decreasing subspace size of the second factor and increasing
+size of the first. The intersection with the earlier sum is the
+preceding first subspace times the present second subspace, by nesting
+and the rectangle intersection rule. This gives the claimed differences
+and one can iterate with the resulting sum flag. For the unbounded flag
+use lower rounding on finite intervals, omitting the lower tail and
+capping the upper tail. The omissions have mass tending to zero. At each
+continuity threshold the rank lower bound follows by passage to the
+limit. The laws have finite first moment by the input bounds in §1.
+Integrate the resulting tail inequality between laws of the same mass
+\(m^k\) to get the first line.
+
+For the second line, work first at fixed depth \(n\). Apply \(B\) one
+factor at a time. At each step the image so far lies in the product of
+the full processed rows and the primitive unprocessed factors. The
+kernel on that larger source has component length
+\(m^{k-1}d^\omega_{p,n}(B,E)\) by the primitive-factor rule of
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--4-why-a-primitive-lift-has-deterministic-depth-law]{5c
+§§3--5}. Indeed tensoring the one-factor kernel by each remaining
+primitive object multiplies its length by the deterministic rank of that
+object. The rule holds on the components by the two coincident bounds on
+the depth measures there. Equivalently, compute the image on the larger
+source using that same rule and subtract its length from \(nm^k\).
+Summing these \(k\) upper bounds on successive losses and taking the
+limit in \(n\) proves (8).
+
+The individual product law gives
+
+\[
+       \phi_p^\omega(B_k;X^{(k)})=k m^{k-1}\phi_p^\omega(B;X)
+\]
+
+on the single joint record above, by the componentwise products of
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--2-at-a-single-local-functional]{5c
+§§2--3};
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--3-a-one-sided-inclusion-at-the-primes]{24b
+§3} uses the corresponding averaged identity. Apply (7) to the power,
+divide by \(k m^{k-1}\) and let \(k\to\infty\). The rounding loss is at
+most \(m/k\). This proves (2) for the surjective case.
+
+In general write \(B=P B_0\) with \(P\) integral nonsingular and \(B_0\)
+generating the full lattice. The section has full generic image for
+\(B_0\) as well. Left multiplication adds \(v_p(\det P)\) to the index
+and subtracts it from local volume. For the limiting index use the
+intermediate lattice \(P O^m\) and Smith reduction. This correction is
+not an identity at a fixed finite depth. On the components one can use
+the variable for \(B_0\) plus this fixed correction. This proves (2) for
+general \(B\). Use countably many rational shifts simultaneously and
+pass to all shifts by continuity. A change of at most \(\epsilon\) in
+each individual shift is bounded by the two common shifts
+\(\pm\epsilon\). Monotonicity and the common-shift identity give an
+error at most \(m\epsilon\) for both the sample volume and the
+intersection integral. Thus the same almost-sure bound extends to all
+shifts of the fixed score list, but no universal exceptional set across
+uncountably many lists is claimed.
+
+\subsubsection{5. A basis of products of
+cuts}\label{proof-testing-the-volume-on-one-integral-section-77a37e30ce--5-a-basis-of-products-of-cuts}
+
+Here is a useful application in which the chosen basis need not be
+visible at a single level of any of the original scores. Start with an
+integer matrix \(C\) of rank \(m\) and scores \(Y_i\) for which the
+upper zero cuts \(U_i\) form a basis as in
+\hyperref[proof-the-entire-prime-loss-of-a-basis-of-cuts-f3c09922ef--1-statement]{23c
+(1)}. Assume they have the same positive rank \(a\) and each conditional
+mean on its upper cut is \(\mu\), so \(J(C;Y)=m\mu\). The last condition
+holds for equal nonconstant centered Gaussian marginals.
+
+In \(N\) disjoint copies use the matrix \(C^{\otimes N}\) and the sum
+scores \(Y^{(N)}\). After any integral projection \(P\) to \(r\) rows,
+suppose there is a subset \(\mathcal I\) of column tuples for which the
+section
+
+\[
+     E_{\mathbf i}=
+       \begin{cases}
+          U_{i_1}\boxtimes\cdots\boxtimes U_{i_N},&
+                               \mathbf i\in\mathcal I,\\
+          0,&\mathbf i\notin\mathcal I
+       \end{cases}
+\]
+
+maps isomorphically to the \(r\) rows generically. Write
+\(E=\bigoplus E_{\mathbf i}\) and \(B=P C^{\otimes N}\). Then for all
+\(T\ge0\)
+
+\[
+           f_p(B;T Y^{(N)})\ge rNT\mu-d_p(B,E).\tag{9}
+\]
+
+Indeed \(a^N |\mathcal I|=r\), and within each selected tuple the rank
+pairing in (1) is the integral of the sum of the \(N\) scores over their
+product of upper cuts. This uses just the one-frame joint rule for that
+tuple, with no simultaneous splitting across tuples. The conditional
+mean is \(N\mu\). Formula (3) gives the affine version with weight
+\(a^N\) on every selected tuple. Even if the projected output has
+geometric volume larger than \(rNT\mu\), (9) remains valid at this
+reference value.
+
+\textbf{Boundary.} The proof does not give a section of controlled index
+in general. Even the existence of a section attaining the geometric
+expression is an additional condition here. The result isolates a
+sufficient comparison on a single integral image and allows bases
+adapted to the coefficient map rather than to one common threshold.
+Paper proof.
+
+\section{Exact loss retained under primitive row
+projection}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0}
+
+Source:
+\texttt{research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md}
+
+\subsection{How much of a mixed index survives row
+projection}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0--how-much-of-a-mixed-index-survives-row-projection}
+
+Persistent.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b2a5e166c925667acb9ee670cbfb59592a6a0876/research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md}{Original
+proof and provenance}.
+
+\textbf{AP-007.24k.} On an explicit two-row array, no primitive scalar
+projection of \textbf{any} disjoint power detects any of the index on
+its basis of cuts. This includes alternating row combinations when the
+resulting projection is primitive. More generally, projecting \(N\)
+copies to \(2^k\) rows retains at most \(k/N\) of the \textbf{uncapped}
+loss per row, and this fraction is sharp. The capped loss at a fixed
+depth is given separately below. There is an exact answer at each
+intermediate rank and depth. The bound also controls the scored volumes
+on the original words, with the full power's mean as reference.
+
+The underlying calculation works over every discrete valuation ring with
+a single elementary divisor of positive valuation. It measures the
+matrix rank of the missing equation after reduction, independently of
+the size of that elementary divisor.
+
+\subsubsection{1. The array and the exact
+answer}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0--1-the-array-and-the-exact-answer}
+
+Use the three contrasts \(D_1,D_2,D_3\) on four letters from
+\hyperref[proof-a-mixed-prime-invisible-to-every-scalar-minor-25a0381554--1-a-six-column-test-on-the-original-word]{23d
+§1}. Thus on the bits \(x,y\) take \(x,y,x+y\) over \(\mathbf F_2\) in
+turn as the first bit and any of the other two as the second, with
+weights \((1,-1)\). Put \(S_i=(D_i,D_i)\) using both ends of the same
+word. A common raise by one suffices. Use
+
+\[
+       C=[e_1,\ e_2,\ e_1+e_2,\ e_1+q e_2],\qquad
+       Y=(S_1,S_2,S_3,S_1),\qquad q\ge2\text{ integral}.\tag{1}
+\]
+
+In particular one can take \(q=14\), or specify \(v_2(q)\) and
+\(v_7(q)\) separately. Put \(U_i=\{Y_i\ge0\}\). Every \(U_i\) has rank
+\(1/2\). Let \(\mu\) be the common conditional mean on the positive half
+of the score, so \(\mu=2\sqrt{\log 2}\sqrt{2/\pi}\).
+
+Use \(C_N=C^{\otimes N}\) with the sums \(Y^{(N)}_{\mathbf i}\) on \(N\)
+disjoint copies of the original marked input. Put
+
+\[
+               V_{\mathbf i}=U_{i_1}\boxtimes\cdots\boxtimes U_{i_N}.
+\]
+
+For an integer \(r\) by \(2^N\) matrix \(P\) of full row rank, primitive
+at \(p\) (onto over \(\mathbf Z_p\)), define the loss at depth \(n\) on
+these products by
+
+\[
+        D_{p,n}(P)=nr-w_{p,n}\left(
+             \sum_{\mathbf i}(PC_N)_{\mathbf i}(\Lambda_p V_{\mathbf i})_n
+                                      \right),\qquad
+        D_p(P)=\sup_n D_{p,n}(P).
+\]
+
+All these images are full generically. Write \(s(j)\) for the number of
+ones in the binary expansion of \(j\), let \(Z_b\) have distribution
+\(\operatorname{Bin}(b,1/2)\) and put \(\alpha=v_p(q)\).
+
+\textbf{Theorem.} For every \(1\le r\le 2^N\) and every \(n\ge1\),
+
+\[
+ \boxed{\begin{split}
+        \max_P D_{p,n}(P)&=\sum_{j=0}^{r-1}\mathbf E\min(n,\alpha Z_{s(j)}),\\
+        \max_P D_p(P)&=\frac{\alpha}{2}\sum_{j=0}^{r-1}s(j)
+                                   \le \frac{\alpha r}{4}\log_2 r.
+ \end{split}}\tag{2}
+\]
+
+One integer projection attains both maxima simultaneously for
+\textbf{every} prime and depth. Take the first \(r\) rows, in binary
+order starting at zero, of
+
+\[
+             \begin{pmatrix}1&0\\1&-1\end{pmatrix}^{\otimes N}.
+\tag{3}
+\]
+
+In the second line the last inequality is an equality at every power of
+two. In particular the unprojected loss is \(\alpha N/4\) per row. Any
+sequence retaining all but \(o(N)\) of this loss per row at a prime
+dividing \(q\) needs at least \(2^{N-o(N)}\) rows.
+
+Here are two connections to the sharp comparison. Use total volumes
+\(J,f_p\) and preserve the original scores. For \(T\ge0\),
+
+\[
+ \begin{split}
+       J(PC_N;Y^{(N)})&\ge rN\mu,\\
+       rNT\mu-f_p(PC_N;T Y^{(N)})&\le D_p(P).
+ \end{split}
+\tag{4}
+\]
+
+For (3) the first is equality and the second tends to equality as
+\(T\to\infty\). Thus at fixed rank the second maximum in (2) is also the
+exact supremum over \(P,T\) of this deficit relative to \(rNT\mu\). The
+same projection simultaneously realizes the limit at all primes. A
+general projection can change the geometric mean. We do not replace the
+reference in (4) by that new mean.
+
+On the single elementary cuts of
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--1-statement]{24b
+(2)} for this power, put
+
+\[
+       W_{\mathbf i}=\{Y^{(N)}_{\mathbf i}\ge N\mu-N^{3/4}\},\qquad
+       n_N=\lceil N^{5/4}\rceil .
+\]
+
+Then, uniformly for \(1\le r\le2^N\),
+
+\[
+          \max_P e_{p,n_N}(PC_N,W)
+             =\frac{\alpha}{2}\sum_{j=0}^{r-1}s(j)+o(Nr).\tag{5}
+\]
+
+Here \(e_{p,n}\) is \(n\) times the actual geometric image rank minus
+the raw reduced image length. Formula (5) concerns a single \textbf{sum
+threshold} on each column, even though (2) uses products. We prove
+(4)--(5) in §§6--7.
+
+\subsubsection{2. A single missing
+equation}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0--2-a-single-missing-equation}
+
+For \(p\nmid q\) the lattice in (6) below is full, so every primitive
+projection has zero deficit. In the subsequent layer calculation assume
+\(p\mid q\).
+
+The three upper half cuts of \(S_1,S_2,S_3\) are pairwise complementary
+at the generic point and on all primitive reductions. This follows by
+the common frame on each pair, as in
+\hyperref[proof-a-mixed-prime-invisible-to-every-scalar-minor-25a0381554--2-computing-the-integral-determinant]{23d
+§2}. Use the graph coordinates of
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14--1-integral-coordinates-from-three-physical-paths]{20d
+§§1--2}. The three directions are \(f_1,f_2,f_1+f_2\) on two copies of a
+common object of rank \(1/2\). Consequently the image on the four inputs
+in (1) is represented by the ordinary integral lattice spanned by
+
+\[
+     e_1 f_1,\quad e_2 f_2,\quad
+          (e_1+e_2)(f_1+f_2),\quad (e_1+q e_2) f_1 ,
+\]
+
+where juxtaposition denotes tensor product. In matrix coordinates it is
+precisely
+
+\[
+                  L=\{x:x_{12}-x_{21}\in q\mathbf Z\}.\tag{6}
+\]
+
+In particular the four cuts form a basis generically. On \(N\) disjoint
+copies use
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801]{5c}. Each
+coordinate now counts \(2^{-N}\), and \(D_{p,n}(P)\) is \(2^{-N}\) times
+the sum of the Smith valuations of \((P\otimes I)L^{\otimes N}\) capped
+individually at \(n\). The factor \(P\) acts on the \(e\) indices only.
+In this calculation everything is on the given integral reductions,
+including at two.
+
+We prove a general estimate. Let \(\mathcal O\) be a discrete valuation
+ring with uniformizer \(\pi\), residue field \(k\), and put
+\(A=\mathcal O^m\), \(V=\mathcal O^D\). Let \(L\subset A\otimes V\) be
+full, with quotient \(\mathcal O/(\pi^\alpha)\), \(\alpha>0\). Write
+\(d\) for the matrix rank of the functional defining \(L\) after
+reduction modulo \(\pi\). Equivalently, the image of \(L\) over \(k\) is
+the kernel of this nonzero bilinear form. Take an arbitrary surjection
+\(P:A^{\otimes N}\to\mathcal O^r\). If \(\lambda_j\) are the \(rD^N\)
+Smith valuations of the projected lattice, then for \(d\ge2\)
+
+\[
+    \boxed{\quad \frac1{rD^N}\sum_j\lambda_j
+               \le\frac{\alpha}{dD}\log_d r .\quad}\tag{7}
+\]
+
+For \(d=2\) we have also, for every \(n\),
+
+\[
+     D^{-N}\sum_j\min(n,\lambda_j)
+          \le\sum_{j=0}^{r-1}\mathbf E\min(n,\alpha Z'_{s(j)}),
+                  \qquad Z'_b\sim\operatorname{Bin}(b,1/D).\tag{8}
+\]
+
+For example (7) is sharp for \(m=d\), the trace equation on the first
+\(d\) coordinates of \(V\) and \(r=d^a\), \(0\le a\le N\). Keep all rows
+on \(a\) slots and take the first coordinate in each remaining slot.
+Each of the latter projections is onto the whole \(V\) on \(L\), by
+compensation at another diagonal entry. The Smith valuations add on
+tensor products. In contrast a rank-one equation can keep its full
+one-coordinate charge under a scalar projection in every factor.
+
+\subsubsection{3. Reduction to coordinate
+subsets}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0--3-reduction-to-coordinate-subsets}
+
+Work in the residue spaces and write \(H\) for the hyperplane obtained
+from \(L\). In \((k^m\otimes k^D)^{\otimes N}\) let \(G_t\) be spanned
+by products with at most \(t\) arbitrary factors and all others in
+\(H\). Use \(G_t=0\) for \(t<0\). These subspaces describe the layers of
+\(L^{\otimes N}\). Indeed choose an integral basis in which \(L\) is
+spanned by all basis elements except the last together with
+\(\pi^\alpha\) times the last. For an integer \(b\ge0\), divide the
+elements of \(L^{\otimes N}\) divisible in the ambient by \(\pi^b\) by
+this scalar and reduce. The result is \(G_{\lfloor b/\alpha\rfloor}\).
+
+Projecting first can only enlarge the result of this operation. Counting
+the remaining codimensions in the target gives
+
+\[
+    \sum_j\min(n,\lambda_j)\le
+      \sum_{b=0}^{n-1}\operatorname{codim}
+             (\overline P\otimes I)G_{\lfloor b/\alpha\rfloor}.\tag{9}
+\]
+
+This inequality allows arbitrary cancellations introduced by the
+projection. The codimension at layer \(b\) for the actual projected
+lattice equals \(\#\{j:\lambda_j>b\}\) by Smith reduction.
+
+Use bases in which the missing equation is \(\sum_{i=1}^d x_{ii}=0\).
+Every diagonal rescaling of the row factors separately in each slot
+preserves each \(G_t\) when accompanied by inverse rescaling of the
+matched \(V\) coordinates. Hence the dimensions in (9) are unchanged on
+multiplying the columns of \(\overline P\) by the corresponding products
+of scalars. The compensating operation is invertible on the retained
+\(V\) factors.
+
+Take these multipliers to be powers of an indeterminate \(z\) with
+distinct total exponents for all row words, for example their base-\(m\)
+numbers. In increasing order of these exponents take reduced row echelon
+form of \(\overline P\) \textbf{before} scaling. After scaling divide
+each row by its pivot multiplier. The entries are polynomials in \(z\)
+and the specialization at zero just selects the \(r\) pivot coordinates
+\(J\). Passing to \(k(z)\) loses no rank, and specialization can only
+decrease the ranks in (9). Thus for upper bounds we may use the
+\textbf{same coordinate projection} \(\operatorname{pr}_J\) for every
+layer, in every residue characteristic.
+
+\subsubsection{4. Counting the
+layers}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0--4-counting-the-layers}
+
+Write
+
+\[
+      c_J(t)=D^{-N}\operatorname{codim}
+                     (\operatorname{pr}_J\otimes I)G_t .
+\]
+
+For \(t<0\) this is \(|J|\). Split \(J\) by the first row symbol into
+subsets \(J_i\) of length \(N-1\). Among the first \(d\) choose a symbol
+\(a\) with \(r_a=|J_a|\) smallest. For \(t\ge0\),
+
+\[
+ c_J(t)\ \le\ \sum_{i\ne a} c_{J_i}(t)
+          +(1-1/D)c_{J_a}(t)+D^{-1}c_{J_a}(t-1).\tag{10}
+\]
+
+In the first slot every coordinate other than the first \(d\) diagonal
+positions is available freely in \(H\). For diagonal \(i\le d\),
+\(i\ne a\), use \(e_i f_i-e_a f_a\) and for the remaining diagonal use
+\(e_a f_a\) at cost one unrestricted factor. Pair the free choices with
+lifts of bases of the corresponding projections of \(G_t\) on the
+suffix, and the last choice with lifts for \(G_{t-1}\). These vectors
+are independent after projection. Every free choice has its own output
+position, with possible additional terms only in position \((a,a)\),
+where the last choices are independent. This proves (10).
+
+Sum (10) over \(t\ge0\). The right side telescopes to the sum of the
+corresponding suffix totals plus \(r_a/D\). In length zero all totals
+are zero. With \(r_i=|J_i|\) and \(p_i=r_i/r\),
+
+\[
+         -\sum_i p_i\log p_i\ge d p_a\log d ,
+\]
+
+since the law contains mass \(d p_a\) times the uniform law on the first
+\(d\) letters. Entropy concavity proves the inequality, including zero
+and unit masses. Induction therefore gives
+
+\[
+          \sum_{t\ge0}c_J(t)\le\frac{r\log_d r}{dD}
+\]
+
+with zero for an empty set. In (9) each layer is used at most \(\alpha\)
+times, proving (7).
+
+For \(d=2\) we claim the stronger pointwise estimate
+
+\[
+                  c_J(t)\le \sum_{0\le j<r}\Pr(Z'_{s(j)}>t).
+\tag{11}
+\]
+
+The following binary count is useful. On any integer interval
+\([x,x+y)\) with \(x,y\ge0\), the multiset of bit counts dominates the
+multiset on \([0,y)\) after both are sorted in increasing order. If
+\(x\ge y\) it even dominates the latter counts increased by one.
+
+Here is a proof of both facts by induction inside \([0,2^k)\), starting
+with \(k=0\) and allowing empty intervals. Let \(c=2^{k-1}\). An
+interval in the first half uses induction, and one in the second half
+uses the first assertion there with one added bit. For \(y>c\) only the
+weak assertion is possible. Cancel the common interval \([x,y)\) and
+compare \([y,y+x)\) in the second half to \([0,x)\). Otherwise, in the
+crossing case put \(u=c-x\), \(v=y-u\). The upper piece already has the
+counts on \([0,v)\) increased by one. Compare \([c-u,c)\) with \([v,y)\)
+by reflecting the first half via \(j\mapsto c-1-j\). Counts become their
+complements in \(k-1\). Thus it suffices to compare \([c-y,c-v)\) to
+\([0,u)\) in the same sense required in the claim. In the strong case
+\(x\ge y\) gives \(c-y\ge u\), so both follow by induction.
+
+In (10) the last two terms on the right replace \(Z'_b\) in the
+induction bound for \(J_a\) by \(Z'_{b+1}\). Merge this list with the
+other of the first two lists using the strong binary count, with
+\(y=r_a\) and \(x\) the larger size. Then merge any remaining lists by
+the weak count. The tail probability is increasing in \(b\), so this
+proves (11) from the length-zero case. Summing over \(b\) in (9) proves
+(8). Letting the cap tend to infinity gives the first expression for the
+upper bound in the second line of (2). The bound on the digit sum also
+follows directly by splitting the initial interval in two at its largest
+power of two below \(r\), using the entropy inequality above with
+\(d=2\).
+
+\subsubsection{5. Equality at every
+depth}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0--5-equality-at-every-depth}
+
+Return to (6), and index the two row and two word coordinates by
+\(0,1\). Applying the unimodular matrix in (3) to \textbf{both}
+coordinates of a factor preserves (6), since the alternating functional
+is multiplied by the determinant. The change on the word coordinate does
+not affect the index. We may therefore compute the image of the first
+\(r\) ordinary rows of the power.
+
+Let \(J\) be this initial interval of binary words. Its two suffix sets
+satisfy \(J_1\subseteq J_0\). Write \(L_i\) for the image of the suffix
+lattice under the row projection to \(J_i\), and \(\rho:L_0\to L_1\) for
+restriction. In the first slot order the positions as \(00,11,01,10\).
+The projected lattice is the direct sum in the first two positions of
+\(L_0,L_1\) and in the last two positions the lattice
+
+\[
+                   \{(x,\rho(x)+q y):x\in L_0,\ y\in L_1\}.
+\]
+
+Indeed use \(e_0 f_0,e_1 f_1,e_0 f_1+e_1 f_0,q e_1 f_0\) in (6). The map
+\(\rho\) is also defined on the whole ambient module by restriction. An
+integral shear thus leaves the four blocks \(L_0,L_1,L_0,qL_1\). This
+argument includes an empty suffix set.
+
+In the Smith list each initial zero bit therefore duplicates the suffix
+list. An initial one bit makes two copies of that list with \(\alpha\)
+added to just one. Starting at the empty word proves the binomial
+formula in (2), simultaneously at all depths and primes. The mean is
+\(\alpha s(j)/2\) on the \(2^N\) entries associated in this recursion
+with index \(j\). For \(r=2^k\) the bit counts sum to \(k\,2^{k-1}\),
+with zero used at \(k=0\).
+
+\subsubsection{6. The original
+scores}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0--6-the-original-scores}
+
+At fixed \(P,p\), the \(4^N\) products \(V_{\mathbf i}\) each supply a
+primitive input of rank \(2^{-N}\) in the source of the calculation in
+§2. They are not asserted to remain distinct coordinates after
+projection. Choose \(r2^N\) of the projected columns which form an
+integral basis of the \textbf{actual image} over \(\mathbf Z_p\). Such a
+subset exists by selecting a basis modulo \(p\) in that image as a free
+module, then using Nakayama's lemma. Equivalently select a minor of
+least valuation. The corresponding products map isomorphically to the
+output at the generic point. Their section index at \(p\) equals
+\(D_p(P)\).
+
+Apply
+\hyperref[proof-testing-the-volume-on-one-integral-section-77a37e30ce--5-a-basis-of-products-of-cuts]{24j
+§5} to this subset. This proves (4). In particular all these projected
+images have at least the original mean, with a possible downward local
+correction of at most the single projected index. The subset may depend
+on the prime, as (4) has no subset on either side.
+
+For equality use the rows in (3). Each of the two one-row projections
+\((1,0),(1,-1)\) of \(C\) has volume \(T\mu\) both generically and at
+every prime with scores \(TY\). Indeed the first uses \(S_1,S_3\), the
+second \(S_1,S_2\), a complementary opposite pair in each case with unit
+coefficients available on both. Repeated terms with integral multipliers
+can be erased. The one-frame maximum has mean \(T\mu\).
+
+Here we can say more at \textbf{finite} \(T\). For a subset \(J\) of
+rows of (3) write \(P_J\) for their projection and use
+
+\[
+     b_T(J)=|J| NT\mu-f_p(P_J C_N;T Y^{(N)}),\qquad
+     c_p(T)=T\mu-\tfrac12 f_p(C;TY).
+\]
+
+For any downward closed subset \(J\) in the bitwise partial order,
+
+\[
+      b_T(J)=2c_p(T)\sum_{j\in J}s(j),\qquad
+                   D_p(P_J)=\frac{\alpha}{2}\sum_{j\in J}s(j).\tag{12}
+\]
+
+The second claim follows from §5 since the suffix sets are nested at
+every step. The corresponding geometric volume is \(|J|NT\mu\).
+
+To prove the first claim split the rows as
+
+\[
+          (\{0\}\times J_0)\ \cup\ (\{0,1\}\times J_1),
+                       \qquad J_1\subseteq J_0 .
+\]
+
+By the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/foundations-rebuild/duality-on-one-factor-suffices-for-interchange.md\#2-two-strips}{two-strip
+identity, 22o (2)}, the volume of this union is the sum of the rectangle
+volumes minus that of their intersection. Indeed complete the
+independent row sets in each factor to invertible rational matrices.
+Apply the identity with \(\{0\}\) and \(J_1\) as the selected rows, then
+delete all unwanted rows outside the intersection \(\{0\}\times J_1\).
+This preserves equality by submodularity, as in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/foundations-rebuild/scalar-factors-with-vertical-observations.md\#2-interchange-on-the-indicated-factors}{22n
+§2}. The cost of the first row alone is \(T\mu\) and of both rows
+\(2T\mu-2c_p(T)\), since the change in (3) is unimodular. The product
+law on rectangles thus gives
+
+\[
+         b_T(J)=b_T(J_0)+b_T(J_1)+2 c_p(T)|J_1|,
+\]
+
+with the two terms on the right computed on the suffix power. This
+proves (12) by induction. Use the same calculation with \(c=0\) for the
+geometric value, since \(J(C;TY)=2T\mu\) by the cut basis.
+
+Finally \(c_p(T)\to\alpha/4\) by
+\hyperref[proof-the-entire-prime-loss-of-a-basis-of-cuts-f3c09922ef--1-statement]{23c
+(3)} and (6). Thus (4) tends to equality on every downset, in particular
+on the first \(r\) rows.
+
+\subsubsection{7. A single elementary cut per
+input}\label{proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0--7-a-single-elementary-cut-per-input}
+
+Choose the basis of \(r2^N\) products from §6. On each selected product
+the conditional score is a sum of \(N\) independent positive half
+normals. Its mean is \(N\mu\), and its variance is \(O(N)\). This
+calculation concerns just one column tuple in its own frame. Hence
+
+\[
+     r(V_{\mathbf i})-r(V_{\mathbf i}\cap W_{\mathbf i})
+                       \le 2^{-N} O(N^{-1/2})
+\]
+
+by Chebyshev, writing \(r(\ )\) for rank. Using these intersections on
+the selected tuples loses at most \(O(r N^{-1/2})\) of the total rank.
+On the primitive reductions it loses at most \(O(n_N r N^{-1/2})\) of
+the available image length, since each inclusion of primitive lifts has
+exactly \(n_N\) times the generic rank difference. In particular
+
+\[
+ \begin{split}
+       r(PC_N,W)&\ge r(1-O(N^{-1/2})),\\
+       n_N r-w_{p,n_N}(PC_N,W)&\le D_p(P)+O(rN^{3/4}),
+ \end{split}
+\tag{13}
+\]
+
+where \(w_{p,n_N}(PC_N,W)\) denotes the raw image length. This proves
+the upper bound in (5), even when there are exponentially more original
+tuples than selected ones.
+
+For the lower bound take the first \(r\) rows \(J\) in (3). Fix \(T>0\).
+Write \(Z\) for the relative local output height with scores
+\(T Y^{(N)}\), measured per row and averaged over the samples. We have
+
+\[
+           \mathbf E Z=NT\mu-\frac{2 c_p(T)}{r}\sum_{j<r}s(j),
+                 \qquad \|Z\|_2=O_T(N).
+\]
+
+The mean is (12). For the norm, the matrix \(P_J C_N\) is integral and
+has an integral right inverse, by using the first two columns of \(C\)
+in each factor and the unimodular row change. Consequently for \(x\ge0\)
+the two expectations of \((\pm Z-x)_+\) are each at most the sum of the
+corresponding input expectations. For the upper tail augment the output
+by the unit shifted by \(x\) and bound its gain by the sum of the gains
+on the inputs. For the lower tail add the floor at \(-x\) to every
+input. Its image adds exactly the output floor by integral surjectivity,
+and the gain is bounded by the sum of the input gains by
+\hyperref[proof-volumes-of-linear-systems-a8c0340da4--3-equations-and-witnesses]{the
+volume change estimate}. Each input has centered normal law of variance
+\(O_T(N)\). Thus the probabilities of \(|Z|>x+1\) are at most
+\(\min(1,C_T 4^N\sqrt N\exp(-c_T x^2/N))\) with suitable positive
+constants, proving the norm bound.
+
+With \(s_N=N\mu-N^{3/4}\), we have
+
+\[
+  n_N-r^{-1}w_{p,n_N}(PC_N,W)
+       \ \ge\ \mathbf E\min(n_N,(T s_N-Z)_+)
+       \ \ge\ \frac{2c_p(T)}r\sum_{j<r}s(j)-O_T(N^{3/4}).\tag{14}
+\]
+
+The first step is the same inclusion as in
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--3-a-one-sided-inclusion-at-the-primes]{24b
+(8)}. Each primitive input at the threshold lies in the clip of its
+shifted scaled score to \([-n_N,0]\), so the raw image lies in the clip
+of the shifted output. For the second step use
+\(\min(n,z_+)\ge z-z^2/n\). No independence between prime samples has
+entered.
+
+Remove the missing directions by (13) and use \(c_p(T)\to\alpha/4\). The
+shortfall in (5) divided by \(Nr\) has upper limit at most
+\(\alpha/4-c_p(T)\) for each fixed \(T\), by (2). Send \(T\) to
+infinity. All estimates are uniform in \(r\).
+
+\textbf{Scope.} The obstruction concerns keeping the original per-row
+loss by projection to substantially fewer coefficient rows. It persists
+for primitive alternating forms on the rows, even when the primitive
+form involves all slots. It does not rule out using kernels together
+with quotient images, or moving the marked inputs. The example itself
+satisfies the sharp comparison at its half multiplicities by
+\hyperref[proof-a-mixed-prime-invisible-to-every-scalar-minor-25a0381554--3-the-real-determinant-in-arbitrary-rank]{23d
+§3}. Paper proof.
+
 \chapter{Shared presentation and integral-comparison
 prerequisites}\label{part-shared-presentation-and-integral-comparison-prerequisites-183dafb1}
 

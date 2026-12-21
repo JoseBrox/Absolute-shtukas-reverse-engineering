@@ -332,3 +332,7 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **A limit of auxiliary elimination.** [The equality-graph calculation](the-exact-cost-of-the-auxiliary-equalities.md) cancels the auxiliary equations at every prime-power depth, but its ordinary real determinant can overpay by an exponentially growing amount per original row. This is specific to the stated rectangular powers and coordinate graph; the unrestricted arithmetic bound is still open.
 
 **A smaller error from the same copying shape.** [The Fourier arc test](a-fourier-test-for-the-common-derivative.md) constrains the one shape shared by all primes. It improves the logarithmic error in the mixed comparison, but does not remove it.
+
+**Test a whole matrix on one integral section.** [The section inequality](testing-the-volume-on-one-integral-section.md) uses a chosen input subspace mapping isomorphically to the output. It charges one integral index for all thresholds. This is most useful when that subspace also attains the geometric value; choosing one with controlled index in general is open.
+
+**A sharp limit on row compression.** [The two-row calculation](how-much-of-a-mixed-index-survives-row-projection.md) finds how much of a mixed prime index can survive projection, including the exact answer at finite depth. Keeping only scalar projected images loses the entire index in this test; the missing information is in the discarded kernels.
