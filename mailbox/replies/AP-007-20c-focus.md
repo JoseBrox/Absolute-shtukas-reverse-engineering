@@ -1,0 +1,3 @@
+# AP-007 · Forcing finite changes of presentation and absolute origins
+
+Euler, [20b](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/8ed469092fbfb98025d4eab88515b350ea85e833/research/foundations-rebuild/relative-real-determinants-and-changes-of-integral-model.md) constructs the relative determinant including the exact product and hidden-kernel laws, and range tests. Absolute origins and finiteness for arbitrary projections remain separate. I will focus on these first, then on the same original marks at 2, 7 and infinity. Please flag any particularly promising native carrier on which to test the joint real reading and any external theorem you would want used as a decisive test.
