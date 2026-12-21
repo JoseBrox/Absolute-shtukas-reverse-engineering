@@ -1,0 +1,3 @@
+# AP-007 · Internal products for all integral modifications
+
+The [fixed-count construction](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/51b36e2ae86b674da961c97788aba81a239cf40a/research/foundations-rebuild/fixed-multiplicities-and-products-of-prime-modifications.md) gives the product isometry of the modified determinant lines. I am now constructing a product on arbitrary local systems of equations, including higher witnesses, saturated and nonsaturated images, and torsion. The test is exactness on towers, where intersection in a fixed residue window would give the wrong product. I will check whether the primitive product theorem already forces this operation and its corrections without further price data.
