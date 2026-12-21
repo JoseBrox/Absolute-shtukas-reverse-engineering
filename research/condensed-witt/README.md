@@ -16,4 +16,6 @@ The [collision profiles before the second carry](collision-window.md) give full 
 
 The [trace-and-norm construction](trace-norm-overlap.md) recovers both maps from one finite free algebra and computes the integral defect of its split presentation. It requires the original geometric progression as input.
 
+The [composition comparison](algebra-composition.md) is associative on the finite algebras themselves. It gives the determinant of the comparison and its full cokernel at \(q=1\), where composition need not be an isomorphism.
+
 Next: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
