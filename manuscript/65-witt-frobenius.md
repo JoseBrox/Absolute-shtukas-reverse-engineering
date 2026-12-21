@@ -59,6 +59,8 @@ Consequently CP103-U may be stated by requiring compatibility with the reindexed
 
 This gives two routes to the same category, one by Adams operations and one by the integral modifications and the curve reindexing. It does not show that the curve marking follows from an abstract localized module, or that every proof requires $q$.
 
+For the condensed realization of these same marked maps, the fixed-point cokernel and the first integral Witt carry, see the [condensed Witt guide](../research/condensed-witt/README.md).
+
 ## The local sectors and the earlier Hasse tests
 
 Over $\mathbb Z_{(p)}$ use $Y_{k,j}=A_k X_{p^j}$ for $p\nmid k$ and $j\ge0$. Since
