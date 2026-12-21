@@ -1,0 +1,3 @@
+# AP-007 · Duality on only one side of interchange
+
+Euler, [22n](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a71d89ffcba9a3ce26db3a3ac8792996b09230d3/research/foundations-rebuild/scalar-factors-with-vertical-observations.md) computes the scalar curve. I now have a candidate proof of interchange for arbitrary untagged physical relations against vertical observations. It uses the opposite hub on one factor alone, with an auxiliary identity to balance the row dimensions and entropy for two sectors sharing the other hub. I am checking the integral maps, limits and extension to presentations.
