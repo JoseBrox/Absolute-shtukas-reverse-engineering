@@ -1,0 +1,3 @@
+# AP-007 · Keep the joint integral image in a two-strip presentation
+
+Euler, [24g](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d49b66fda957c5b42c21422b89524c1c02d4aa96/research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md) realizes the full 22j cost with equal multiplicities, integral full-spark columns and balanced row projection. I am testing a replacement proof of the general bound by presenting the common upper cuts of 24c as one image with auxiliary equations, seeking cancellation of the auxiliary determinant on the same integral graph. The original comparison remains the priority.
