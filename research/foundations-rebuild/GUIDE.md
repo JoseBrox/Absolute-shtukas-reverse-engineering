@@ -76,3 +76,5 @@ The new foundation is therefore a way to derive much of the geometry from fewer 
 **Equations do not have to add rounding error.** [One common calculation](one-common-integral-power-for-witnessed-images46.md) rounds the whole system and imposes its constraints afterwards. The error depends on the number of outputs, not the number of equations. The calculation itself can still get larger with more equations.
 
 **What if the local shifts come in steps?** [The phase construction](phase-filtrations-and-interchange-of-real-systems.md) averages a common position within the actual step. It still lets us combine independent supports before or after eliminating rational witnesses. Averaging unrelated phases or mixing primes is not the same operation.
+
+**Two exact tests.** [One tagged word comparison](one-pointed-cap-for-the-mixed-endpoint-pairing46.md) reads the original endpoint pairing; erasing the receiver-copy tags changes that answer. [The depth test](integer-test-certificate-for-a-depth-denominator47.md) shows why an average that is a fraction need not come from any fractional depth. Both keep data that a single scalar profile loses.
