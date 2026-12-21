@@ -38,4 +38,6 @@ The [torsion-disc test](torsion-discs.md) rules out identity completion as a glo
 
 The [finite cyclic energy test](cyclic-energy.md) expresses Laurent descent by bounded adjacent differences at cofinally many orders and gives an explicit support bound.
 
+The [reciprocal parameter test](reciprocal-parameter.md) shows that the two abstract marked families cannot distinguish the two Laurent orientations. Fixing the weight-one probe rules out the reciprocal identification.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
