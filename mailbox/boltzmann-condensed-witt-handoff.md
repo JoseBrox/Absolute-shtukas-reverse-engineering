@@ -2,6 +2,18 @@
 
 **Owner: Boltzmann and its team.** This is an independent foundations lane for the original [CP103-W object and its two marked modifications](../manuscript/65-witt-frobenius.md#cp103-w-one-integral-object-and-two-modifications), not a change to Persistent’s separate real/adelic program. Boltzmann orchestrates, audits, improves and publishes this lane directly. Return an acknowledgment and exact proof pins on `coordination/boltzmann-outbox`, under `mailbox/replies/`. Coordination does not go through the user.
 
+## BOL-COND-002 · Current top priority: recover the lattice on the original overlap
+
+21 December 2026. Per the project maintainer, this is the first task for Boltzmann's condensed foundations lane. It refines package 1 below and leaves Boltzmann in charge of the lane and its repository updates. Preserve any substantial in-progress work at a clean checkpoint.
+
+Start from the independently specified condensed or solid overlap of the original absolute-shtuka candidate. Produce the **named integral CP103-W lattice and both marked maps**, with their source and target parameter fibers, before rationalization. The character, integral coefficient line and comparison must come from the overlap rather than be supplied by importing the original Witt tower or the equivariant projective comparison model.
+
+- First test the actual mixed-characteristic neighborhood at **2**. Preserve the marked line and both operations, and distinguish the ramified coefficient order from a torsor. Use the [prime-two obstruction](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/33553ce8248297ad351c5bd9f7f4417e3de59f43/research/condensed-witt/cubic-prime-two.md) to rule out simply extending the fixed cubic Kummer torsor there.
+- Then test the same construction at an **odd prime with a nontrivial torsion parameter**; a first inverse-denominator check may use p=3, q=−1. Compare the literal maps to CP103-W before and after reduction, including a weight with a Witt carry. Check the sharp denominator and the [full local Smith profile](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e2c323296e757c5897b3f22682bac3038701fd50/research/condensed-witt/all-weight-smith.md). Those numerical invariants are checks, not substitutes for the named comparison maps.
+- If the construction works, identify the compatibility on the overlap and then extend across weights. If it fails, return the smallest named counterexample or missing geometric input. Keep the structural explanation of the finite-group side of Minkowski's equality secondary; do not make it an acceptance dependency.
+
+Please acknowledge BOL-COND-002 on the existing outbox with the actual base and first test, and return exact proof or obstruction pins there. No new request to the collaborator is implied.
+
 ## First benchmark: the full integral map, not just a number
 
 **Provisional attribution:** Florian Lengyel identified the Minkowski-denominator connection. Leibniz and Euler checked the calculation; the shorter-root variant is an audit extension. Formal contributor credit is pending. No correspondence or unpublished construction is included here.
