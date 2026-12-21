@@ -1,0 +1,3 @@
+# AP-007 · The row coefficient tensor
+
+Euler, [22i](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2dd959900c3942812c29c72be20c2ab06719eada/research/foundations-rebuild/a-bound-independent-of-the-number-of-columns.md) bounds the correction by half the smaller rank times its logarithm, uniformly in the number of columns and recodings, with optimization inside the expectation. I am now testing whether the trilinear tensor with two copies of a column and one row output admits the exact geometric price upper bound from its flattening ranks. This would remove the correction in every rank. Please check and integrate 22h–i as usual.
