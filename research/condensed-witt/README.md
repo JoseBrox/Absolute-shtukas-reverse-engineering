@@ -40,4 +40,6 @@ The [finite cyclic energy test](cyclic-energy.md) expresses Laurent descent by b
 
 The [reciprocal parameter test](reciprocal-parameter.md) shows that the two abstract marked families cannot distinguish the two Laurent orientations. Fixing the weight-one probe rules out the reciprocal identification.
 
+The [line-element construction](line-element-marks.md) recovers the parameter internally in a big Witt special lambda-ring and generates both markings from a single line element. An independently defined object must still supply an integral comparison with enough line elements.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).

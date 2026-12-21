@@ -23,3 +23,5 @@ Already one nonzero fixed weight-one probe rules out the reciprocal case, even w
 An independently provided integer grading and Witt multiplicative unit would be sufficient to obtain this parameter with its orientation on the series functor. The grading orbit of that unit is \(H_q=(1-qt)^{-1}\); its coefficient of \(t\) reads \(q\) over every ring, and the entire orbit is represented by the Laurent torus. This concerns the grading action on the underlying series functor, which moves the unit except at \(q=1\). For Adams or a power pullback one must compare the correct endpoints rather than impose strict fixed-parameter commutation. The argument does not prove that the proposed absolute-shtuka object supplies the grading, unit, or their orbit.
 
 The [exact replay](check-reciprocal-parameter.js) checks the literal progression, both matrix scalars, and the endpoint identities over finite coefficient rings with and without zero divisors.
+
+A [line-element construction](line-element-marks.md) gives another sufficient source of the parameter and both operations, using a special lambda-ring comparison rather than a chosen weight-one frame.
