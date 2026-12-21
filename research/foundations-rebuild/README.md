@@ -186,3 +186,5 @@ File new AP-007 proofs here. Keep results about the original marked carrier in t
 For the current source comparison, see [how the Alpöge proof relates real and finite data](alpoge-real-finite-compatibility-source-audit.md). This is an audit of what is supplied and what is derived, not a completed transfer.
 
 **Real comparison beyond matrix subspaces.** [Tracial projection lattices](balancing-flags-in-finite-von-neumann-algebras.md) still fail the four-letter test, even without matrix approximability. The proof uses an infimum over positive metrics; the minimizing metric need not exist.
+
+**Test the metric and the repair separately.** [The native energy test](word-metric-reverses-the-fixed-short-orientation43.md) finds that minimizing the raw correction ties orientations while minimizing the full stable return prefers the reverse at the smallest cap. [The universal target form](a-single-marked-target-form43.md) is unchanged up to an integral shear for valid retunings, even though named receivers differ.
