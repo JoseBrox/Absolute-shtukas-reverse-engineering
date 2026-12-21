@@ -28,6 +28,8 @@ The [full labelled raw marks](research/foundations-rebuild/recovering-the-word-m
 
 A [finite chart criterion](research/foundations-rebuild/one-pairing-and-one-edge-at-a-time.md) extends the raw OR comparisons to arbitrary families of pairings. Separately, [fixed column counts define a primitive determinant line](research/foundations-rebuild/the-determinant-line-at-fixed-column-multiplicities.md). Its height bounds the expected norm changes from the chosen prime prices, and [independent products preserve the modified norms](research/foundations-rebuild/fixed-multiplicities-and-products-of-prime-modifications.md).
 
+The [integral graph product](research/foundations-rebuild/derived-products-of-integral-relations.md) now treats arbitrary modifications and torsion on disjoint supports in the signed word realization. First Tor accounts for the gap between a cylinder intersection and the product image, and gives the [correction to the ordinary isogeny index](research/foundations-rebuild/lengths-and-indices-of-integral-products.md).
+
 Neither route is a completed foundation. The [research ledger](mailbox/research-ledger.md) records what's proved within each track and what has actually been transferred.
 
 ## What works, and where it stops

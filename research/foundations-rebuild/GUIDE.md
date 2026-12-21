@@ -55,6 +55,8 @@ In the rebuild, the same labelled arrays used on the geometric side also supply 
 
 **What the determinant measures.** Fix how often each column of a matrix may appear when selecting bases from many copies. [The resulting determinant line](the-determinant-line-at-fixed-column-multiplicities.md) has a primitive lattice at every prime and a limiting real norm. Its height [bounds the extra cost](prime-modifications-of-the-weighted-determinant-line.md) when the columns carry the stated geometric and prime measurements.
 
+**Why the product needs a torsion term.** Modulo $p^2$ the multiples of $p$ meet in one digit and multiply to zero. The [derived product](derived-products-of-integral-relations.md) records the missing digit as first Tor of the quotient objects. This lets the geometry [track changes of integral model](lengths-and-indices-of-integral-products.md) on disjoint word positions.
+
 **What the finite comparison now builds.** [The four coordinate poles](a-common-marked-or3-k-comparison-on-all-four-poles.md) share one signed comparison when the original boundary is supplied. [Six eligible links into that boundary](the-six-graph-landings-of-a-marked-or3-port.md) can now be solved from the marked equations and the prescribed graph-only support, without their coefficient table. We still need to derive which links to use, the rest of the boundary, and how the resulting marked maps follow from the rebuilt scores.
 
 The new foundation is therefore a way to derive much of the geometry from fewer starting descriptions. It is not yet a replacement for the original construction or a proof of the project’s global number-theory goals.

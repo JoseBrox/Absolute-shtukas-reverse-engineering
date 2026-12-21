@@ -165,6 +165,12 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 - [The primitive determinant line](the-determinant-line-at-fixed-column-multiplicities.md) comes from specified column multiplicities and determines a height over a number field. [Prime modifications](prime-modifications-of-the-weighted-determinant-line.md) are nonnegative after removing content and fit within that height.
 - [Unweighted arrays at fixed counts](fixed-multiplicities-and-products-of-prime-modifications.md) compute the same modifications from the chosen prices. Independent products give exact isometries of the changed norms.
 
+### Integral products and torsion on disjoint supports
+
+- [External products of arbitrary towers](the-product-of-arbitrary-integral-modifications.md) extend the primitive rule and recover kernels using higher residue windows.
+- [Derived products of integral relations](derived-products-of-integral-relations.md) apply to graph morphisms and torsion subquotients. First Tor measures the difference between a cylinder intersection and the product image.
+- [Lengths and indices of integral products](lengths-and-indices-of-integral-products.md) give the pure-hull length law, the rank-weighted derived index and the correction for the ordinary index.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

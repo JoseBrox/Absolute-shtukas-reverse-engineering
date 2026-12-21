@@ -101,6 +101,14 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 [AP-007.13b](../research/foundations-rebuild/prime-modifications-of-the-weighted-determinant-line.md) uses the geometric and prime-price laws to optimize shifts separately in each local sample. After subtracting primitive content, the local modifications are nonnegative and their expected adelic cost is bounded by the height of the line, including on boundary faces. [AP-007.13c](../research/foundations-rebuild/fixed-multiplicities-and-products-of-prime-modifications.md) computes the same differences from unweighted arrays restricted to prescribed column counts. Independent products give exact isometries of the modified lines even with arbitrary correlated shifts allowed in the product optimization. The unweighted evaluations still use the chosen price laws.
 
+## External products of integral graphs
+
+[AP-007.14a](../research/foundations-rebuild/the-product-of-arbitrary-integral-modifications.md) extends the primitive product of AP-007.5c to arbitrary integral towers on disjoint supports. At finite depth the operation computes the ambient image of the product. A uniform error bound controls the use of deeper windows in recovering kernels on towers, where the image product transports finite witness diagrams.
+
+[AP-007.14b](../research/foundations-rebuild/derived-products-of-integral-relations.md) extends the product to subquotients and full graph morphisms. Two-term resolutions give the ordinary product in degree zero and first Tor in degree one. The latter measures the difference between cylinder intersection and the product image. Flatness is equivalent to torsion-freeness. This supplies the integral and torsion product in the signed word realization of [AP-004.1 §6](../research/intrinsic-comparison/adelic-subquotients.md#6-intrinsic-tensor-operations).
+
+[AP-007.14c](../research/foundations-rebuild/lengths-and-indices-of-integral-products.md) proves that tensoring with a tower acts on lengths through its pure hull. The index of a derived product of isogenies is rank-weighted additive. The ordinary product adds the change in first-Tor lengths between the two pairs. The logarithmically weighted totals are finite on the generated global domain. The full graph supports must be disjoint, and the construction supplies finite-place arithmetic.
+
 ## Interface with the native theory
 
 [The moved OR3/K overlap](../research/foundations-rebuild/a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) independently rebuilds the two local charts for the physical swap of axes 1 and 2, and compares their full 181-reader matrices over the integers. The old 85-reader boundary and short repair weights are fixed. The stale detectors and released-head raw addresses fail in the new chart, so the fixed-template obstruction remains distinct.
