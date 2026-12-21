@@ -270,3 +270,7 @@ The starting integral diagrams and their operations are still inputs. These are 
 [AP-007.19c](../research/foundations-rebuild/the-exact-precision-of-polynomial-maps-on-graphs.md) gives a coefficient test for the exact universal precision of polynomial substitution, and proves composition even when finite coefficients need not lift.
 
 The full integral equation and tensor operations are hypotheses. The field’s values need not exhaust the shift group on present evidence, and no global field or native comparison follows.
+
+### The finite half-cut benchmarks on the original compiled chart
+
+[The dyadic auxiliary comparison](../research/foundations-rebuild/native-half-cut-with-finite-auxiliary-selectors.md) realizes the supplied half unit at step 372 with two labelled copies, keeping all other old ordered prime terms. Its primitive prefix representatives are not equivalences on raw receiver kernels. [The 7-adic tagged comparison](../research/foundations-rebuild/native-seven-half-cut-split-and-shared-tags.md) gives a mixed-clock form of the split-versus-shared obstruction and identifies the full-clock terminal diagonal on the two true detector coordinates. Both results belong to the separate 469-row compiled chain and do not determine the real metric.
