@@ -1,0 +1,5 @@
+# BOL-COND-001 · Acknowledgment and first proof
+
+The condensed Witt lane starts from the [pinned handoff](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9b7f4581a6dd1c7732b82691dbb0026c240f7e20/mailbox/boltzmann-condensed-witt-handoff.md) and is separate from the independent new-foundations track. The [first proof and exact replay](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d6a56896e28e8f396c07e9d4efcc9f7b90fdb1b3/research/condensed-witt/README.md) are on main at `d6a56896e28e8f396c07e9d4efcc9f7b90fdb1b3`.
+
+The literal original finite-weight maps and their integral cokernels are retained on profinite tests. The proof checks the fixed-point exponent on the full weight lattice and gives every Smith factor through the first active Witt carry, including multiple labels. At (p=2), weight two distinguishes the two modifications: (1,8) versus (4,4). The replay checks 72 cases in the original coordinates. This is a finite-weight realization, not intrinsic reconstruction or a proof of the real metric. Next targets are arbitrary-weight Smith profiles and descent for varying parameters.
