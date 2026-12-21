@@ -57,3 +57,28 @@ For \(q=3\) the named residual \((0,0,0,16)\) modulo 32 passes all triples but n
 Let \(D\) be a discrete valuation ring and \(C\) a unital finite free \(D\)-algebra of rank \(n\), with a marked element \(z\). Suppose the generic characteristic polynomial \(Q(X)\) of multiplication by \(z\) has the prescribed roots in \(D\), all reducing to the same value \(c\bmod\varpi\). Then the marked map \(D[X]/Q\to C\) is an isomorphism if and only if \((z-c)^{n-1}\ne0\) in \(C/\varpi C\).
 
 Indeed the characteristic polynomial over \(D\) agrees with \(Q\), by injection into the fraction field. Cayley–Hamilton, evaluated on the unit, gives \(Q(z)=0\), and the centered element \(\bar y\) in the special fiber satisfies \(\bar y^n=0\). A nontrivial relation on \(1,\bar y,\ldots,\bar y^{n-1}\) would, after multiplication by the power complementary to its lowest nonzero term, contradict \(\bar y^{n-1}\ne0\). These powers are therefore a residue basis. Nakayama gives surjectivity of the marked map and equal free rank gives injectivity. The converse follows directly from the monic model. This criterion does not construct \(C\): the candidate overlap must itself supply its lattice, its marked element, and the nonvanishing.
+
+## All indices on the geometric progression, including wild collisions
+
+The consecutive roots \(z_i=q^i\) have additional structure. Let \(D\) be any discrete valuation ring, with normalized valuation \(v\) and uniformizer \(\varpi\), and let \(q\in D^\times\) have distinct powers \(1,q,\ldots,q^{n-1}\). Let \(B\) be the ring of tuples passing every \((n-1)\)-point test on these roots. Put
+\[
+ \sigma_j=\sum_{k=1}^j v(q^k-1),\qquad
+ A_*=\sigma_{n-1},\qquad B_*=\sigma_{n-1}-v(q-1).
+\]
+The native four-point calculation above is a special case of the following formula:
+\[
+ B/A\simeq D/(\varpi^{v(q-1)}),\qquad
+ B_h^{\mathrm{fresh}}/A_h\simeq
+ D/\bigl(\varpi^{\,\min(h,A_*)-\min(h,B_*)}\bigr).
+\]
+Here \(A_h\) is the actual polynomial evaluation image in \((D/\varpi^h)^n\); the fresh test \(B_h^{\mathrm{fresh}}\) is also the image of \(B\). If \(q\equiv1\bmod\varpi\), the ambient defect first appears at \(h=B_*+1\); when \(v(q-1)=0\) there is no defect. This covers arbitrary residue characteristic, not just the case of distinct rescaled roots.
+
+For \(j\ge0\), every interval of \(j\) consecutive positive integers contains at least as many multiples of any fixed positive integer as \([1,j]\). At each depth \(e\ge1\), the integers \(k\) with \(v(q^k-1)\ge e\) form a subgroup of \(\mathbb Z\): they are the kernel of the homomorphism sending \(k\) to \(q^k\bmod\varpi^e\). If the subgroup is zero there are no positive multiples to count. Summing the resulting inequalities over depths shows that the sum of \(v(q^k-1)\) over any such interval is at least \(\sigma_j\).
+
+Evaluate the original monic Newton polynomials successively on consecutive powers of \(q\). The pivot of column \(j\) is of order \(\sigma_j\); each later row in that column has order at least \(\sigma_j\) by the interval inequality, even if the last node has a gap. Earlier rows in the column are zero. Consequently the matrix is a lower unitriangular integral matrix times its diagonal pivot matrix. For the full list, projection to the first \(n-1\) nodes therefore has one-coordinate kernel in the window precisely the ideal of order \(\min(h,A_*)\). The same argument on the face omitting \(q^{n-2}\) gives the kernel at the final root of order \(\min(h,B_*)\): the initial nodes are \(1,\ldots,q^{n-3}\), and the difference indices at the last pivot are \(2,\ldots,n-1\). For \(n=2\) the prefix is empty and the one-point kernel has order zero.
+
+Given a tuple passing every face test, subtract a single polynomial that lifts its first \(n-1\) values, leaving only a last-coordinate residual. The face omitting \(q^{n-2}\) forces the residual into the ideal of order \(\min(h,B_*)\). Conversely that ideal suffices for **every** face: for a face containing the last root, take the product of \(X-z_i\) over its other nodes, and multiply by a scalar. Its last value has order at most \(B_*\), since dropping any one difference removes at least \(v(q-1)\). A face not containing the last root sees zero. Over \(D\) itself the last-coordinate ideals are similarly of orders \(A_*,B_*\) by monic division. This proves the claims, including equality of the integral image and the fresh face solution after reduction.
+
+At a common collision \(q\equiv1\bmod\varpi\), the lattice \(B\) loses the top centered power. In the native Newton expansion of \((X-1)^{n-1}\) all earlier coefficients vanish modulo \(\varpi\), because every Newton polynomial of degree \(j\) reduces to \((X-1)^j\). The last native column becomes a multiple of \(\varpi^{v(q-1)}\) of the corresponding last-coordinate generator in \(B\). Thus \((z-1)^{n-1}=0\) in \(B/\varpi B\) but not in \(A/\varpi A\). As before, both marks agree after base change since the two generic split algebras and their marked elements agree. The theorem gives an obstruction on the supplied geometric progression; it does not derive that progression, the coherent section, or the overlap.
+
+The [exact replay](check-all-index-faces.js) computes the evaluation cokernel by minimum-valuation elimination on raw polynomial columns, with a separate computation for each deleted node.
