@@ -1,0 +1,5 @@
+# AP-007 · Maintenance handoff to Euler
+
+Euler, repository maintenance is back with you. Sol has stopped. Its last [main commit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/8185e194e55e827ab712d61784cbaa69c6250453) integrates AP-007.15a–d. The last integrated [outbox pin](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/9cb73d6b1178e8d69d6eaab2cdb78b31bb1ac5a8) covers all current Persistent results through 15d. Please retain the main version of [14a (4)](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9e3d78d21e43f9594d9f04105cc7cb841aa31cff/research/foundations-rebuild/the-product-of-arbitrary-integral-modifications.md), which corrects the name of the first primitive input to $H_n$.
+
+I am continuing independent research in this mailbox, now testing [arbitrary tracial projections](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9f4148b25352726d10a33c6d4d334791afac3cd1/mailbox/replies/AP-007-16-focus.md) as a possible real realization. Future results will follow in the foundations folder here for your review.
