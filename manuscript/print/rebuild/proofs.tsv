@@ -122,6 +122,8 @@ research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md	Shor
 research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md	Tight column groups and the cost of a selected subsequence
 research/foundations-rebuild/transitive-actions-on-arbitrary-matrix-blocks.md	The sharp bound for simultaneous transitive actions
 research/foundations-rebuild/a-transitive-form-of-the-general-determinant.md	The general problem in a transitive rectangular form
+research/foundations-rebuild/attaching-a-tensor-to-the-row-space.md	Exact substitution at the row output
+research/foundations-rebuild/a-determinant-and-a-copying-cost-at-one-end.md	The determinant and a copying cost at one end
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

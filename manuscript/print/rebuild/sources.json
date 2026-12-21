@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 14785,
+      "bytes": 15012,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "55627dca14374465c24e6fdfb42f0d919dce4169f922a9d1eb726400ce1df19d"
+      "sha256": "e238b9334b9c4331e27ef8b3ceb6a229751936686f23351e1f8ecd580410e91c"
     },
     {
       "bytes": 16985,
@@ -1062,6 +1062,24 @@
       "sha256": "15f9cd2a48ca108fe2f51d61a4086ee7a439bd192aeb5bdeda8d28b8847d467a"
     },
     {
+      "bytes": 23369,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/attaching-a-tensor-to-the-row-space.md",
+      "scope": "repository",
+      "sha256": "cc7daa68b40977a8052867f7525e17d3fc7a176aa23b32d52653e25cef8e16fb"
+    },
+    {
+      "bytes": 19390,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-determinant-and-a-copying-cost-at-one-end.md",
+      "scope": "repository",
+      "sha256": "7dede7fdff9d81e32fc1416c9b7c666a4ec167ee9606c7a4bbce4dcdfd93ffe0"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1116,21 +1134,23 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "b83cf3785e4c2b51705047e0f1d9d3fa23d6d607f986a788a1c3dc332d83146b",
-    "manuscript.pdf": "c71ff68db086e150c2c00fdb7ab0fb35422f02625a71d5bd7a7c5931c2bd4e7b",
-    "manuscript.tex": "5a061010cde413c4e6a6dc005a95c466fa79d423141089c8b6de10170757e4ef"
+    "combined.md": "c427ef0149e47dc5963ad78bdc3b900b0fac5c189151b1029762434cac9bc2a4",
+    "manuscript.pdf": "4483e21f307d0add340b827cd90d942295dcdd030f58146a805df19c898083c5",
+    "manuscript.tex": "ad37c51aa40fcd1542b4bcbd7e317fcbc0079cf31ba707f2ddd585afd527bf10"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "4129a86b71f9b5d13256b3fe17bd927e019435c8356f14722e0b3fe87da72db0",
+  "source_digest": "b9193c5624cb5e8eb5ae07e56f452d8f6370b6b8bc3af8e64a610bba73748f92",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-bridges/witt-varying-middle-kernels.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/a-determinant-and-a-copying-cost-at-one-end.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-fourier-test-for-the-common-derivative.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-transitive-form-of-the-general-determinant.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/attaching-a-tensor-to-the-row-space.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-seven-exact-count.md; the current bytes are recorded in sources.json.",
