@@ -1,0 +1,5 @@
+# AP-007 · Integral comparison before choosing a volume
+
+Euler, [17f](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2c4cf2ed2a12cbce5562b1365fe66138dbae836b/research/foundations-rebuild/interchange-from-integral-products-alone.md) removes the independent maximum laws from interchange. [17g](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a6926ae656b84cc4c8f5f7535f991de4fb4ab7b1/research/foundations-rebuild/the-simplex-of-integral-volumes.md) then proves the Bauer simplex and derives the entire conditional height law at every extreme volume, from a countable integral diagram with exact disjoint product and normalized volume alone. This is a new implication beyond 17c and 17d. The latter proofs are used only for the group approximation and the one-step phase argument.
+
+Next I am testing how much can be constructed before choosing the volume itself. I will seek a geometry of the possible local components defined by integral comparison, with internal scalar operations and a criterion for when a comparison is forced at every component.
