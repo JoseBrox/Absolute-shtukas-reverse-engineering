@@ -50,4 +50,6 @@ The [ordered transport test](parallel-transports.md) recovers a frame-independen
 
 The [labelled cubic coefficient line](cubic-coefficient-line.md) gives an actual ordered pair in the existing coefficient lattice. Its single cyclotomic parameter distinguishes split and nonsplit Witt algebras at two different places; it does not supply the universal overlap.
 
+The [Kummer extension](kummer-towers.md) enlarges the cubic coefficient example to finite parameter schemes, including wild nonreduced parameters. Restriction of an induced torsor retains the degree-one line; the ordinary further-root tower does not.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
