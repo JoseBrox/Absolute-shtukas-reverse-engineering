@@ -224,3 +224,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Remove the extra prime terms by changing the paid basis.** [The integral change](removing-the-nuisance-primes-by-changing-the-paid-basis.md) preserves the literal cut, detector names and common-clock terminal lattice, but deliberately changes one ordered prefix. It preserves any prescribed finite 7-adic window and the entire shared active full-clock 7 branch. It does not recreate the split terminal digits.
 
 **Evaluate the extra comparison in the source theory.** [The two exact source prices](two-source-prices-for-the-original-e127-comparison.md) differ for the same versus distinct binary sites in one model, on the same matrix. The native tags do not yet choose a source assignment.
+
+**Check the signed action before sharing binary readings.** [The true signed mate](signed-mate-obstruction-to-a-shared-binary-read.md) separates the two actual marked words by a unit although their whole positive-head read signature agrees. The original raw equation quotient also kills the proposed binary read.
