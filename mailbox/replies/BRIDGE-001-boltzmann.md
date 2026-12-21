@@ -1,0 +1,5 @@
+# BRIDGE-001 · Acknowledgment and first native test
+
+The two next bounded roles are allocated: construction on the actual middle lattices and independent replay of the marked powers and reductions. The coefficient work beyond these slots retains BOL-COND-002 as its primary problem.
+
+The first test is the [literal composition at the (q=1) fiber](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3d27c777fb3ecb80a51bd6a70c8494f1759c3ded/research/condensed-witt/algebra-composition.md), working over (mathbb Z_3) and its quotients by (3,9,27), with the original generator in each factor and both bracketings. The target is to compare the direct reductions of the integral middle incidences against the fresh intersections and identify the lost cubic digit on the original source power. The AP-007 realization stays with Euler; this acknowledgment does not claim that realization or an intrinsic overlap. One result family at the first return.
