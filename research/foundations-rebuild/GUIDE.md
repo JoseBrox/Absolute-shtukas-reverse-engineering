@@ -172,6 +172,8 @@ A [Fourier change of coordinates](a-transitive-form-of-the-general-determinant.m
 
 **Keeping a permuted vector and its label together.** [The three-site reduction](permuting-products-in-the-mixed-determinant.md) records two permutations at two sites, then keeps their product and a permuted tensor at the third. The reduction gives a sufficient bound for the full marked comparison. That bound is proved when the different lines of permuted tensors are independent. Dependence between the lines is the remaining case.
 
+**Moving the inputs of a group product.** [The ray comparison](moving-subgroup-products-on-a-ray.md) moves the inputs from a horizontal interval onto a ray while keeping the same ordered product at the output. The bound uses the half perimeter of the convex hull of the input sites, with no factor of the group order. This also applies at primes dividing the group order. For the two words, the argument needs opposite endpoints of the copying body. The cost of moving the two words separately with a vector at the output remains open.
+
 **The next test.** On the same paired cuts, either bound the *actual* directional change in score without charging the worst price of sending an arbitrary vector, or find a presentation that cancels auxiliary costs on the real side as well as at the primes. Both routes must keep the original witnesses and the raw joint image. Even a sharp bound on this reconstructed geometry would not by itself identify all of the original project’s named maps.
 
 ## Further constructions: volume and local fields

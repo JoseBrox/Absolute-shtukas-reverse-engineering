@@ -65,6 +65,8 @@ The [marked composition comparison](../research/foundations-bridges/witt-marked-
 
 On the supplied Laurent model, [proper-subset evaluation](../research/condensed-witt/proper-subset-evaluation.md) computes the last interpolation condition lost at each depth. The [conductor](../research/condensed-witt/proper-face-conductor.md) identifies the same condition over the Laurent ring and classifies the intermediate orders. A [normalized integral pushforward](../research/condensed-witt/integral-pushforward.md) recognizes the full order if it is defined on the entire candidate algebra. Its projective realization is an independent example. Recovery of this functional on an intrinsically defined overlap remains open.
 
+The [integral adjoint of marked composition](../research/condensed-witt/composition-adjoint.md) uses the normalized functionals on the supplied finite algebras. In rank four modulo two, the adjoint remains nonzero even though its composite with the forward map vanishes.
+
 ## The local sectors and the earlier Hasse tests
 
 Over $\mathbb Z_{(p)}$ use $Y_{k,j}=A_k X_{p^j}$ for $p\nmid k$ and $j\ge0$. Since

@@ -34,6 +34,8 @@ The native route uses a **lattice**, an integer span of independent vectors, as 
 
 Even when a polynomial can fit the values on every proper subset of the marked points, one polynomial over the integral ring may fail to fit them all. [The proper-subset test](research/condensed-witt/proper-subset-evaluation.md) computes the missing condition. The [coefficient functional](research/condensed-witt/integral-pushforward.md) detects it by checking whether the leading coefficient of the interpolating polynomial is integral. An independent projective model supplies this functional. Finding it on the intrinsic overlap remains open.
 
+The same functional also gives a [map back from a composition](research/condensed-witt/composition-adjoint.md) of the supplied algebras. Modulo two, the simplest example has a nonzero return map whose outputs are all killed by the original forward map.
+
 ### Rebuild from systems of equations
 
 [AP-007](research/foundations-rebuild/GUIDE.md) starts with scores of equations and recovers ranks and arithmetic from them. It supplies a starting plane under stated inputs and makes progress on comparing prime losses to real volume. It has not yet been identified with the full native geometry.

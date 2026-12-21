@@ -20,6 +20,8 @@ The [trace-and-norm construction](trace-norm-overlap.md) recovers both maps from
 
 The [composition comparison](algebra-composition.md) is associative on the finite algebras themselves. It gives the determinant of the comparison and its full cokernel at \(q=1\), where composition need not be an isomorphism.
 
+The [adjoint of composition](composition-adjoint.md) is defined by the normalized integral functionals on the supplied algebras and commutes with specialization. In the rank-four example modulo two, its image is the two-dimensional kernel of the forward map and the forward composite is zero.
+
 **Priority: [construct the overlap and its integral lattice intrinsically](intrinsic-overlap-test.md).** Recover both markings and distinguish the split and nonsplit specializations without supplying the progression or the lattice. The quadratic test explains why the two operations alone cannot select the lattice.
 
 The [three-point evaluation test](three-point-evaluation.md) shows that the three actual pair rings and both markings still miss the common integral lattice. It isolates the second divided difference and the first detecting prime-power window.

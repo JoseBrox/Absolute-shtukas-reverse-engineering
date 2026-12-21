@@ -75,6 +75,8 @@ The whole-flag theorem reads the loss from successive unsaturated images at comm
 
 Two exact copying formulas use different hypotheses. [AP-007.24r](../../../research/foundations-rebuild/an-entropy-formula-for-finite-copies.md) works for arbitrary finite supports after repeating the labels on a sufficiently large convex body. [AP-007.24s](../../../research/foundations-rebuild/a-cut-formula-for-finite-group-relations.md) works at the original sites for relations that are subgroups of finite products, including nonabelian products. [AP-007.24t](../../../research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md) preserves the marked comparison and gives a sufficient three-site tensor bound using permutations of blocks in a pure tensor. The proposed bound is proved when the distinct orbit lines are independent and remains open in general.
 
+[AP-007.25a](../../../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) permits whole subgroup products on a ray, with the original joint output and a width bound valid at every local sample. With a common final subgroup, the directional copying estimate charges its index in the whole group. The two words still use opposite contacts of the copying body.
+
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 
 ## 6. Sources and edition convention

@@ -42,6 +42,8 @@ Earlier audit snapshot: [Persistent outbox \(9206bcb\)](https://github.com/JoseB
 
 **21 December integration intake.** Sol took the serial maintenance handoff under [D-019](main-d.md#d-019--absolute-shtukas-first) during Euler's break at main `75a39994dfdb679e33bbcd1373cdc65e575fe5a6`. The two editions incorporate individual results at the source pins below.
 
+**Integral adjoint of Witt composition (Boltzmann team, paper proof with exact replay).** [The adjoint](../research/condensed-witt/composition-adjoint.md) of the supplied composition commutes with arbitrary base change. Its forward composite is multiplication by a specified conductor generator on the unspecialized algebra. In rank four modulo two, the return maps onto the kernel of the forward map. See [the return from Boltzmann](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/aee0d3381b806ee4521e49ce085ccf2d148f29ba/mailbox/replies/BOL-COND-001-ack.md).
+
 ## AP-007 rebuild
 
 See the [separate proof directory](../research/foundations-rebuild/README.md) and [companion manuscript](../manuscript/foundations-rebuild.md). These are not native marked results.
@@ -469,3 +471,5 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **AP-007.24s (Persistent, paper proof).** [Finite subgroup relations](../research/foundations-rebuild/a-cut-formula-for-finite-group-relations.md) admit the Gaussian cut formula at the original sites, with flattening rank in every characteristic. The same proof gives the exact common copying cost for every compact convex body. It requires actual prefix-fixing symmetries. [Source commit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/24a227066e53f487efb6c91870950601a2915f0d).
 
 **AP-007.24t (Persistent, paper proof of the reduction).** [Permuting tensor factors](../research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md) gives a sufficient upper bound on a three-site tensor with its group product and transformed vector together. The proposed bound holds for independent orbit lines. The general upper bound and the unrestricted mixed determinant remain open. [Source commit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/43f03f0b67eec8fdde2162e1ed699290a638b610).
+
+**AP-007.25a (Persistent, paper proof).** [Moving full subgroup products](../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) compares the original group arrays at every local sample, with a width bound independent of the group order. Decomposition into representations is used for the geometric upper bound on the pair. The two words still use opposite contacts and there is no general determinant bound. [Source commit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/8946cdd1c6f95d7516df84904f9d9cf2b68b6727).

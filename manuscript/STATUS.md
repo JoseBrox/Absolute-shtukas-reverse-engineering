@@ -10,7 +10,11 @@
 
 **Latest equation-first comparisons.** [Finite copies](../research/foundations-rebuild/an-entropy-formula-for-finite-copies.md) and [finite subgroup relations](../research/foundations-rebuild/a-cut-formula-for-finite-group-relations.md) have exact formulas under the respective hypotheses. [The three-site reduction](../research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md) gives a sufficient estimate for the general determinant. Its proposed upper bound is proved for independent orbit lines and remains open for general orbits.
 
+**AP-007.25a.** [Moving subgroup products](../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) gives a width bound at every local sample and a directional copying estimate with a common last subgroup. Estimating the cost between the two contacts and proving the unrestricted determinant remain open.
+
 **Current native Witt comparison.** On the supplied Laurent overlap, [proper-subset evaluations](../research/condensed-witt/proper-subset-evaluation.md) can miss the final integral condition. The [conductor](../research/condensed-witt/proper-face-conductor.md) and [integral pushforward](../research/condensed-witt/integral-pushforward.md) detect the defect in the stated models. The intrinsic construction of the marked overlap remains open.
+
+The [integral composition adjoint](../research/condensed-witt/composition-adjoint.md) exists on the supplied algebras and commutes with arbitrary base change. At the rank-four dyadic collision, the return maps onto the kernel of the forward map. Its composite with the forward map is zero.
 
 **Local AP-007 developments.** [Continuous reconstruction](../research/foundations-rebuild/continuous-volumes-from-integer-shifts.md) starts from one supplied mixed integral table. At a fixed prime and component, [phase filtrations](../research/foundations-rebuild/phase-filtrations-and-interchange-of-real-systems.md) give real witness interchange under the compatible integral height laws, without assuming the scalar group is dense. [One common witnessed power](../research/foundations-rebuild/one-common-integral-power-for-witnessed-images46.md) gives an output-only error bound in its signed model. The full native comparison and a canonical coupling across primes remain open.
 
