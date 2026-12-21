@@ -56,4 +56,6 @@ The [induced torus model](induced-torus.md) produces an actual algebraic Laurent
 
 The [ramified prime-two test](cubic-prime-two.md) proves that the cubic torsor cannot extend over the original base at 2, although its line, both marks, and the split Witt fiber survive.
 
+The [varying cubic multiplication](varying-cubic-multiplication.md) extends the Laurent family through 2 by allowing the cubic multiplication at one endpoint to vary. It gives actual algebra maps, not fixed-endpoint automorphisms.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
