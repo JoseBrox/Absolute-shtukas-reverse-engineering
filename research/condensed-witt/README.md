@@ -62,4 +62,6 @@ The [maximal lattice at 3](cubic-prime-three.md) rules out fixed power-coordinat
 
 The [marked linear centralizer](cubic-marked-linear-transports.md) shows that the sign obstruction survives after forgetting multiplication if the maps still retain the cubic action on the fixed maximal order.
 
+The [marked middle lattice in Witt composition](witt-composition-middle-digit.md) locates the new 3-primary digit on the original cubic source power in both bracketings at \(q=1\). It gives a fixed-fiber input for the cross-foundations pilot, not its AP-007 realization.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
