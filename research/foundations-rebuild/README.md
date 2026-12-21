@@ -196,3 +196,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Round a witnessed system without paying for each equation.** [One common integral power](one-common-integral-power-for-witnessed-images46.md) gives sharp error less than $b/N$ in $b$ output rows, under the signed complementary and rectangle rules.
 
 **Recognize integral realizations of scalar shifts.** [The value-group test](the-value-group-of-integral-relations.md) identifies attainable shifts on one component from the full mixed integral table. It gives interchange on that group, but does not assert that the group is dense.
+
+**Interchange real shifts and eliminating witnesses.** [The phase filtration](phase-filtrations-and-interchange-of-real-systems.md) handles both a dense scalar group and a discrete one. In the discrete case a common phase at the component’s own step reconstructs the real volumes.
