@@ -60,4 +60,6 @@ The [varying cubic multiplication](varying-cubic-multiplication.md) extends the 
 
 The [maximal lattice at 3](cubic-prime-three.md) rules out fixed power-coordinate scaling at \(q=-1\), and obtains a varying maximal endpoint by normalizing the explicit cubic family. On fixed endpoints the algebra transports reduce to three distinct actions on the maximal order, although the two residue Witt maps agree. The largest sign-stable sublattice is the power order, and the smallest stable enlargement introduces a pole on the marked line. This is a coefficient-model comparison, not the original condensed overlap.
 
+The [marked linear centralizer](cubic-marked-linear-transports.md) shows that the sign obstruction survives after forgetting multiplication if the maps still retain the cubic action on the fixed maximal order.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
