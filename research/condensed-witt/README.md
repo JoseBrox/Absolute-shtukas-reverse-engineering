@@ -22,6 +22,8 @@ The [composition comparison](algebra-composition.md) is associative on the finit
 
 The [three-point evaluation test](three-point-evaluation.md) shows that the three actual pair rings and both markings still miss the common integral lattice. It isolates the second divided difference and the first detecting prime-power window.
 
+The [proper-subset test](proper-subset-evaluation.md) extends this obstruction on disks with distinct rescaled roots: even all proper faces can miss the highest divided difference. It gives the exact loss at every depth.
+
 The [construction from a marked probe](marked-probe-algebra.md) gives an initial integral algebra without specifying a progression or lattice, provided the proposed object supplies the named test and markings independently.
 
 The [index-two recognition test](recognizing-witt-markings.md) forces both full families from the two quadratic probe checks, prime-index augmentation checks, and exact composition laws on an independently supplied overlap.
