@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a reader's PDF from the equation-first guide's Markdown."""
+"""Build the reader's TeX and PDF from the equation-first guide's Markdown."""
 import argparse
 import json
 import os
@@ -24,11 +24,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cloud-tex-tree", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--tex-output", type=Path, help="LaTeX source (default: GUIDE.tex)")
     args = parser.parse_args()
     directory = Path(__file__).resolve().parent
     root = directory.parents[1]
     source = directory / "GUIDE.md"
     output = args.output.resolve() if args.output else directory / "GUIDE.pdf"
+    tex_output = args.tex_output.resolve() if args.tex_output else directory / "GUIDE.tex"
     ast = json.loads(run(["pandoc", "-f", READER, "-t", "json", str(source)], directory))
     if ast["blocks"][0]["t"] != "Header" or ast["blocks"][0]["c"][0] != 1:
         raise SystemExit("Expected the guide title as the first heading")
@@ -77,7 +79,7 @@ def main():
         tex = run(["pandoc", "-f", "json", "-t", "latex", "--standalone",
                    "--toc", "--toc-depth=1", "--number-sections", "--fail-if-warnings",
                    "--include-in-header=header.tex", "--pdf-engine=xelatex", "-M", "title=" + TITLE,
-                   "-V", "documentclass=article", "-V", "fontsize=12pt", "-V", "geometry=a4paper,margin=29mm",
+                   "-V", "documentclass=article", "-V", "fontsize=12pt", "-V", "geometry=a4paper,margin=28mm",
                    "-V", "mainfont=DejaVu Serif", "-V", "mathfont=Latin Modern Math",
                    "-V", "monofont=DejaVu Sans Mono", "-V", "colorlinks=true",
                    "-V", "urlcolor=MidnightBlue", "-V", "linkcolor=MidnightBlue"],
@@ -98,6 +100,7 @@ def main():
         else:
             raise SystemExit("Guide cross-references did not stabilize")
         output.write_bytes((stage / "guide.pdf").read_bytes())
+        tex_output.write_bytes(tex)
 
 
 if __name__ == "__main__":

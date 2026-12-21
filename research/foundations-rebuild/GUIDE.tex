@@ -1,0 +1,1201 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  12pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=28mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.6em}}
+\makeatother
+\let\guideTOC\tableofcontents
+\renewcommand*\tableofcontents{\guideTOC\clearpage}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A guide to the equation-first foundations},
+  colorlinks=true,
+  linkcolor={MidnightBlue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={MidnightBlue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{A guide to the equation-first foundations}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+Start with two maps, \(x\mapsto x\) and \(x\mapsto 2x\). They have the
+same image over \(\mathbb Q\). Over \(\mathbb Z\), the second misses all
+odd integers. To tell these maps apart we need to remember not only a
+rational dimension but also the integer lattices and the map between
+them. To compare either map with a real volume, we need one more piece
+of data: a choice of real metric. The problem of this guide is to retain
+all three kinds of information for the \textbf{same} systems of
+equations.
+
+The project has two approaches. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/GUIDE.md}{original
+construction} specifies diagrams built from sixteen four-bit words and
+asks for compatible comparisons of those diagrams. The
+\textbf{equation-first construction} (AP-007 in the proof files) starts
+instead from laws for numerical values of tensors and systems of
+equations. It recovers ranks and, under additional hypotheses, integral
+data and real volumes. The two approaches meet in several explicit
+comparisons, not in a general equivalence.
+
+The guide assumes elementary linear algebra. It gives the main results
+and the idea of each proof; the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/README.md}{proof
+index} and
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/manuscript/foundations-rebuild.md}{companion
+manuscript} give precise hypotheses and complete arguments. Throughout,
+a result on an explicitly given system is distinguished from a
+construction of that system. Section headings give a reading path: first
+the objects, then ranks, the real plane and prime reductions, the
+determinant inequality, and finally the comparison with the original
+construction.
+
+\section{What are the objects we are trying to
+compare?}\label{what-are-the-objects-we-are-trying-to-compare}
+
+\subsection{A word, a grouping, and a specified
+map}\label{a-word-a-grouping-and-a-specified-map}
+
+Let \(W=\{0,1\}^{4}\). An element \(w=(w_1,w_2,w_3,w_4)\) is a word, and
+\(e_w\) denotes its basis vector in \(\mathbb Q^{W}\) or
+\(\mathbb Z^{W}\). The original construction uses the three pairings
+\(12|34\), \(13|24\), and \(14|23\). They give three ways to write the
+same basis as a product of two bases. For instance, \(0101\) is
+\(01|01\) for the first pairing and \(00|11\) for the second. Its first
+bit has not changed; the pair \(12\) is no longer one of the two factors
+after regrouping.
+
+A \emph{frame} in the original construction means one such grouping,
+together with the functions of the bits and the maps specified for it.
+Here we refer to those functions and maps individually rather than
+treating a frame as just a change of basis. A function of the bits can
+take values in a finite set (for example, return the ordered pair
+\((w_1,w_2)\)), or in the real numbers (for example, return
+\(w_1+2w_2\)). A finite-valued function \(r:W\to E\) defines a linear
+map by \(e_w\mapsto e_{r(w)}\). This is an example of a map on basis
+vectors; it is not the definition of all maps in the original
+construction.
+
+Some of the original diagrams also specify other selected subspaces,
+signs on basis vectors, and maps between them. The proof files call
+these data \emph{marks}. That word does not mean that a direction or map
+can be assigned a label after the comparison. It means the comparison
+has an extra condition: a specified vector goes to its specified
+counterpart, a specified subspace goes to its counterpart, or a diagram
+with a specified map commutes. For example, if the maps are
+\(f:V\to W'\) and \(f':V'\to W''\), the comparison maps \(u:V\to V'\)
+and \(v:W'\to W''\) must satisfy \(v\circ f=f'\circ u\). We will state
+which of these conditions is required each time.
+
+A change of sign is visible even if it leaves ranks unchanged. On named
+basis vectors \(e,f\), the maps \(e\mapsto f\) and \(e\mapsto-f\) agree
+modulo \(2\) but not modulo \(4\). Asking that the resulting diagram
+commute is stronger than asking that the two maps have the same rank,
+Smith factors, or real determinant in absolute value. This is the point
+of the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/intrinsic-comparison/signed-graph-discrete-score-grading.md\#1-what-the-additional-predicate-fixes}{signed
+word comparison}.
+
+\subsection{What ``geometry'' will mean
+here}\label{what-geometry-will-mean-here}
+
+There are three distinct uses of the word.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Geometry of subspaces.} We have subspaces (or the abstract
+  objects specified in §2), their sums and intersections, and their
+  images and inverse images under linear maps. We can assign ranks and
+  ask whether construction and comparison preserve these operations.
+\item
+  \textbf{Geometry of placed tensors.} We have points of a metric space,
+  a rule assigning tensor factors to points, and numerical values of the
+  resulting arrays that respect specified operations at those points.
+  Positions and distances are data of this construction; they are not
+  coordinates of the vectors in a tensor factor.
+\item
+  \textbf{Integral comparison across places.} A place here is the real
+  place or a prime \(p\) of \(\mathbb Q\), unless a number field is
+  specified. We retain the integral subgroups and maps underlying the
+  rational diagrams, their reductions modulo \(p^h\), and real
+  measurements on corresponding diagrams. Agreement at each place must
+  be checked on the actual specified maps.
+\end{enumerate}
+
+The phrase ``one geometry'' describes a goal: to relate these
+constructions by maps preserving their specified data. It does not
+assert that every tensor, every subspace, or every word diagram already
+has all three descriptions. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/intrinsic-comparison/common-bit-atlas.md}{original
+common model for the four bits} illustrates the distinction: the
+single-bit observations can be matched across the three groupings
+without yet matching every observation involving several bits at once.
+
+\section{How can a number encode the rank of a
+system?}\label{how-can-a-number-encode-the-rank-of-a-system}
+
+\subsection{Equations, selected directions, and
+projection}\label{equations-selected-directions-and-projection}
+
+Let \(A\) and \(B\) be matrices on the same variables \(\xi\). The
+equations are \(A\xi=0\); the recorded value is \(B\xi\). For a
+specified linear subspace \(D\) of allowed variables, the recorded
+subspace is \[
+B(D\cap\ker A).
+\] A variable that is required to exist but is not recorded will be
+called an \textbf{auxiliary variable}. For \(x+y=0\), recording \(x\)
+gives the whole line; if the same \(y\) is also required to be zero, the
+recorded subspace is zero. This single difference between keeping one
+auxiliary variable and introducing two independent variables will recur
+in both the integer and the tensor examples.
+
+To understand a real-valued reading, start in a finite word model.
+Specify a function \(s:W\to\mathbb R\) \textbf{before forming the
+equations}. The subspace selected at level \(a\) is the span of the
+\(e_w\) for which \(s(w)\ge a\). For \(s(w)=w_1+2w_2\), the level \(2\)
+selects exactly those \(w\) with \(w_2=1\); level \(3\) requires both
+bits to be \(1\). This is an \textbf{upper cut}. A nested family of such
+subspaces is a filtration; throughout the guide larger levels give
+smaller subspaces. We are not assigning a second coordinate to an
+arbitrary vector, or evaluating the function on a sum of basis vectors.
+We are selecting a subspace by a condition on its basis. Different
+columns of a matrix can be given different filtrations, including
+different functions on the same word space.
+
+The abstract reconstruction does \textbf{not} begin with those subspaces
+already constructed. Its initial data are full-row-rank rational
+matrices \(B=(B_1,\ldots,B_\ell)\), a label \(X_i\) and a real shift
+\(\beta_i\) for each column, and numerical values \(J(B;X,\beta)\) for
+these lists. A label specifies which family of measurements is used for
+that column; at this stage it is not a real-valued function on a
+pre-existing space. There is a zero label and a rule for multiplying
+labels by a positive real number. Shifts are part of the list supplied
+to \(J\), not values assigned to a solution afterwards. The theorem
+constructs a filtration \(F_X(a)\) for each label from these numerical
+data. The shift \(\beta_i\) then selects \(F_{X_i}(a-\beta_i)\) at level
+\(a\). The finite word example explains what that conclusion means when
+the filtration comes from a function on a basis.
+
+The required laws include additivity for block sums, invariance under
+invertible rational changes of rows, monotonicity for column
+combinations of the specified kind, and homogeneity under simultaneous
+dilation of the labels and shifts. Adding a common shift \(s\) to \(m\)
+rows increases \(J\) by \(ms\). There are also moment and constant-speed
+assumptions on the one-label families of values; these are stated in the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/differentiating-homogeneous-volumes.md\#1-data-and-theorem}{reconstruction
+theorem}. A table of arbitrary real numbers is not enough.
+
+\subsection{Recovering rank from a moving
+reference}\label{recovering-rank-from-a-moving-reference}
+
+First consider one direction already present at level \(t\). Adjoin a
+second copy of the direction at level \(s\). The value becomes
+\(\max(t,s)\). If \(s>t\), increasing the reference level increases the
+value at rate one. If \(s<t\), it has no effect yet. At \(s=t\) the
+slope from the left is zero, so subtracting the left slope from one
+includes the boundary in the upper cut.
+
+The reconstruction theorem applies this observation to all \(m\)
+recorded coordinates at once. Append the columns of the identity
+\(I_m\), with zero labels shifted to the common level \(s\), and call
+the resulting value \(g_B(s)\). If
+\(S_B(s)=\sum_i B_iF_{X_i}(s-\beta_i)\), the theorem gives \[
+r(S_B(s))=m-g'_{B,-}(s).
+\] The left derivative \(g'_{B,-}\) measures the rate as the level
+approaches \(s\) from below. In the model \(g(s)=\max(3,s)+\max(0,s)\),
+the rank at level \(1\) is \(2-1=1\). The reconstructed rank is
+normalized so the single underlying object has rank one; a subobject can
+have fractional rank in a limiting realization. It is not necessarily
+the dimension of a finite-dimensional vector space.
+
+\textbf{What is reconstructed?} The generated subobjects of finite
+direct sums of that underlying object have sums, intersections, products
+in separate coordinates, and images and inverse images under rational
+matrices. Their rank satisfies rank-nullity. The theorem identifies
+objects at rank distance zero and allows completion; uniqueness is up to
+a rank-preserving identification of the generated theory. It does not
+identify a separately given coordinate lattice.
+
+\textbf{Why the proof works.} Work in a fixed bounded range of levels.
+Dilate each difference from the threshold until it is effectively at the
+bottom or the top of that range; the left limit implements the closed
+upper cut. Exact homogeneity and the laws for linear images make the
+resulting rank independent of the range. Integrating the ranks, after
+subtracting the reference rank \(m\,1_{s<0}\), recovers \(J\). Thus the
+theorem proves more than a derivative identity for one function.
+
+One can also keep specified linear equations while taking a recorded
+image. When the rows of the stacked matrix \([A;B]\) are independent,
+its value minus the value of \(A\), with identical labels and shifts, is
+the value of the recorded subspace. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/intrinsic-comparison/volumes-of-linear-systems.md\#3-equations-and-witnesses}{presentation
+theorem} proves that changing an equivalent presentation does not change
+this value. The subtraction is justified by that theorem; it is not an
+assumption that all systems can be compared just by subtracting two
+numbers.
+
+\section{From a tensor functional to a
+plane}\label{from-a-tensor-functional-to-a-plane}
+
+\subsection{What is placed at a point?}\label{what-is-placed-at-a-point}
+
+A tensor is a multidimensional array of coefficients written relative to
+bases. For example, \(T=\sum_{a,b} T_{ab}\,e_a\otimes f_b\) is a
+two-factor tensor, the same data as a matrix with those two bases.
+Assign the first factor to a point \(P\) and the second to \(Q\).
+Applying a linear map at \(P\) acts on \(e_a\) only. If two factors lie
+at the same point, the permitted operations may treat their tensor
+product as a single factor. For more points the definition is the same.
+A \emph{placed tensor} is the array together with these assignments. In
+particular, changing the places of the factors is not the same operation
+as changing the bases.
+
+A geometric tensor functional assigns a logarithmic value to placed
+tensors. In the normalization here independent tensor products add their
+values, permitted local operations cannot increase the value, and the
+zero tensor has value \(-\infty\). The precise permitted operations come
+from the specified comparison rules, not from arbitrary linear
+transformations between distinct points. For the two-term diagonal
+tensor \(e_0\otimes f_0+e_1\otimes f_1\), the common index \(0\) or
+\(1\) is shared at the two points. Normalize the geometric value of
+sharing that index to be the distance \(d(P,Q)\) (logs in base two for
+this normalization). Two independent copies have twice the value. On a
+plane satisfying the project's geometric laws, the value per shared
+binary index on several points is half the perimeter of their convex
+hull; a segment has half-perimeter equal to its length. This specifies
+the value for this particular array, not for all arrays on those points.
+
+For example, one can share the same index along \(P\!-\!Q\) and
+\(Q\!-\!R\), then identify the two middle indices and omit the middle
+factor. This is a linear contraction: in coordinates it sums products
+over a common index. Thus the triangle inequality here comes from a
+permitted construction of the diagonal on \(P,R\), not from an extra
+interpretation of the entries as distances.
+
+\subsection{Constructing a compatible
+plane}\label{constructing-a-compatible-plane}
+
+\textbf{A line first.} On a fixed ordered line, the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/an-intrinsic-price-on-the-whole-line.md}{line
+theorem} compares factorizations across consecutive gaps with
+contractions leaving two sites. The proof bounds the value in one
+direction by the factorizations and in the other by the contractions. It
+is not a construction for arrays on points that can turn a corner.
+
+\textbf{A functional before a plane.} The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/constructing-prices-by-finite-replacements.md}{finite
+replacement theorem} starts with a preorder of permitted comparisons,
+products and a direct sum using a common summand index. A preorder is a
+reflexive and transitive comparison, not necessarily an antisymmetric
+one. In the relevant bounded positive setting it gives a logarithmic
+value additive on products. The key is to compare many copies at once:
+if the number of summands is \(\exp(o(N))\) for \(N\) copies, its
+logarithm divided by \(N\) tends to zero. Grouping by multiplicities
+turns this into finite inequalities; separation and compactness give one
+choice of values that respects them. This is not a license to choose new
+values separately at each stage of the proof.
+
+\textbf{From four points to disks.} In a tree with path-length distance,
+the two largest of the three sums obtained by pairing four vertices are
+equal. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/from-four-sites-to-all-tree-transfers.md}{four-point
+obstruction} produces a strict gap for a compatible functional. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-disk-from-four-arithmetic-prices.md}{disk
+theorem} extends the same values through midpoint insertions and metric
+completion and uses two integral factorizations of a symmetric
+polynomial to get disks with small relative error in their distances.
+Rescaling and passing to a limit on all finite configurations yields a
+Euclidean plane equipped with compatible tensor values. The proof uses
+the stated arithmetic comparison rules, the integral symmetric-function
+identity and metric estimates. It does not invoke an external
+plane-existence theorem, and does not prove that the resulting plane is
+unique or that it is the real measurement on the original words.
+
+\textbf{Comparing the starting rules.} The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/one-integral-comparison-in-three-presentations.md}{finite-ring
+comparison} identifies two previously used arithmetic comparisons on
+fixed integral tensors under their stated eventual-size and precision
+hypotheses. One expresses the comparison by signed contractions; the
+other allows two controlled dyadic errors. A further presentation uses
+congruences with a small box of allowed integer errors, including at
+suitable odd-prime powers. The proof converts the two kinds of witnesses
+for the same coefficient equations. It does not construct a value from
+the order or show that the thresholds in different constructions
+converge at the same rate. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/one-arithmetic-order-with-or-without-blocks.md}{block-equivalence
+theorem} supplies a separate equivalence of rates for a fixed finite set
+of tensors over a number field: fixed-size grouping retains the given
+finite patterns, while the obstruction is checked before letting the
+modulus grow.
+
+\subsection{Returning from the plane to word
+readings}\label{returning-from-the-plane-to-word-readings}
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/gaussian-physical-registers.md}{word
+realization} applies these geometric values to tensors on the entire
+space of words of length \(N\). A word is a sequence of letters in the
+fixed alphabet; distinct, prescribed recodings of a letter use the same
+positions, possibly with a change of basis. Bit weights and changes of
+basis are chosen before forming the repeated arrays. The centered,
+normalized scalar labels for the reconstruction of §2 are then obtained
+from these arrays, rather than assigned to a solution of a matrix
+equation.
+
+\textbf{Gaussian pair law.} For the specified recodings repeated at each
+position, the single readings and each pair have centered normal laws in
+the reconstructed ranks; a pair can be degenerate. A normal law of
+variance \(\sigma^2\) has density proportional to
+\(\exp(-x^2/(2\sigma^2))\) when \(\sigma>0\); variance zero gives the
+value zero. Cut rank gives the probability of being at or above the
+specified level for a reading. In the proof the rank formulas for
+independent blocks reduce the long-word comparison to sums of centered
+quantities at scale \(N^{1/2}\); tail bounds justify the limiting law.
+Fixing letter counts before forming the word space would change the
+argument.
+
+\textbf{Independent products.} Two systems use disjoint positions if
+every word coordinate used by one, including coordinates used by
+auxiliary variables, is separate from those of the other. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/independence-by-concentration-and-duality.md}{independent
+product criterion} proves multiplicativity of rank for such systems when
+the requisite tail bounds hold for their volumes and those of their
+annihilators (the linear forms vanishing on the subspaces).
+Concentration controls the exceptional portions of repeated products;
+duality and rank-nullity control the loss after a projection. This is
+not independence for arbitrary readings of the same word.
+
+Pair laws cannot settle a simultaneous comparison. If \(X,Y\) are
+independent fair bits and \(Z=X+Y\bmod2\), each pair has the same
+distribution as a pair among three independent fair bits, but
+\(X+Y+Z=0\bmod2\) always. One should therefore not read the Gaussian
+pair theorem as a single probability distribution reproducing every
+joint equation on unrelated recodings.
+
+\section{Integral data and reduction at
+primes}\label{integral-data-and-reduction-at-primes}
+
+\subsection{Keep the actual subgroup}\label{keep-the-actual-subgroup}
+
+A lattice in a rational vector space is the integer span of a basis. For
+a subgroup \(I\) of an ambient lattice \(L\), the saturation is
+\(L\cap(I\otimes\mathbb Q)\). If \(I\) equals its saturation it is
+called primitive. For the map \(x\mapsto(2x,2x)\), the image is
+generated by \((2,2)\); its saturation is generated by \((1,1)\). Both
+have rank one, but the inclusion has index two. An index \([S:I]\) of
+full-rank subgroups in the same rational subspace is the size of
+\(S/I\). Passing straight to the saturation discards the very
+divisibility being measured.
+
+At a prime \(p\), working at \emph{depth} \(h\) means working in
+\(\mathbb Z/p^h\mathbb Z\). The length of a finite group of order
+\(p^b\) is \(b\). Multiplication by \(2\) modulo \(2^h\) has image of
+length \(h-1\) for every \(h\ge1\); at odd primes it has length \(h\).
+More generally elementary integer row and column operations put an
+integral matrix in diagonal form (Smith normal form). A diagonal entry
+divisible by \(p^a\) but not \(p^{a+1}\) contributes \(\max(0,h-a)\) to
+the length of the image. A rational direction missing altogether is not
+a divisibility loss within the rational image.
+
+\subsection{Solve first or reduce
+first?}\label{solve-first-or-reduce-first}
+
+The equation \(2x=0\) modulo \(4\) has solutions \(0,2\), and both
+reduce to zero modulo \(2\). The equation modulo \(2\) instead has two
+solutions. A sequence of compatible reductions consists of objects
+\textbf{and} maps between successive depths. One may take the image of
+the solutions at a higher depth, or solve anew at the lower depth. The
+two operations are not interchangeable. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/intrinsic-comparison/geometry-from-prime-power-tests.md\#3-from-finite-lengths-to-compatible-levels}{finite-test
+reconstruction} keeps the solutions at each depth and the subgroups
+obtained from higher depths; their intersection records the lower
+classes that persist. Its proof uses the finite equations with the
+correct error in each constraint, rather than adding an error only to
+the recorded value.
+
+\subsection{Real and prime measurements on the same
+arrays}\label{real-and-prime-measurements-on-the-same-arrays}
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/prime-volumes-on-the-full-word-space.md}{full-word
+comparison} uses the \textbf{same arrays}, shifts and normalized
+word-length procedure for the real value \(J\) and the prime values
+\(f_p\). At a prime the normalization gives the scalar \(p\) value
+\(-1\). Under an invertible rational row change \(A\), the local value
+changes by \(-v_p(\det A)\), where \(v_p\) counts the exponent of \(p\)
+in a nonzero rational number. This records a genuine change of the
+integral lattice; rational row invariance of \(J\) is not integral row
+invariance.
+
+\textbf{Why the proof works.} The estimate for copying the labels is
+applied to the full word array before taking the limit; the arithmetic
+comparison then uses that array rather than replacing it by a separate
+local model. The first proof invokes the simultaneous adelic comparison
+and the stated contraction results. The later
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/construction-of-the-joint-prime-prices.md}{construction
+of joint prime measurements} and
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/signed-contractions-and-the-starting-volumes.md}{signed
+contraction theorem} prove the corresponding prerequisites in their
+stated setting from a supplied compatible plane and arithmetic rules.
+This yields measurements for the constructed systems. It does not
+identify their rational or integral maps with the separately specified
+signed maps on the original words.
+
+\textbf{Complementary rows use the same word labels.} For a full-rank
+row space, take the rows of a matrix spanning its annihilator under the
+coordinate pairing \((u,v)\mapsto u\cdot v\). The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/complementary-rows-on-the-physical-labels.md}{duality
+theorem} relates the two opposite placements of these rows, with shifts
+negated rather than words permuted. It keeps the determinant correction
+at every fixed prime; at \(2\) it uses an odd-sized auxiliary Fourier
+calculation so the normalization is a unit. The limit restores the
+original word space. This is a duality of the resulting measurements on
+the stated systems, not a pairing of every finite word calculation.
+
+A probability law on prime measurements means a law on entire functions
+assigning local values to the diagrams, so correlated calculations at
+one prime use the \textbf{same} sample. In the joint theorem one choice
+of such laws works for all tensors and scales in its domain. Evaluating
+a product by multiplying separately averaged measurements can give a
+different answer. For number fields, the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/lifting-prescribed-prime-laws-with-their-height-bound.md}{extension
+theorem} lifts a prescribed law once a geometric extension is fixed;
+averaging the upper places with local degree weights recovers the
+original law. It does not require each upper place to give that original
+law on its own.
+
+\section{Exact relations and
+composition}\label{exact-relations-and-composition}
+
+A linear relation between \(V\) and \(W\) is a subspace or subgroup of
+\(V\oplus W\); its pairs need not form the graph of a function.
+Projection can eliminate auxiliary variables. To compose the relation
+\(y=2x\) with \(y=3z\), impose both equalities on the \textbf{same}
+\(y\) and project to \((x,z)\). The result is \(2x=3z\). Two independent
+middle variables would admit every pair. In reduction modulo \(p^h\),
+the same rule applies to the actual residue classes and to any specified
+modulus in the constraints.
+
+A subquotient is \(X/U\) for a subgroup \(U\subseteq X\), where \(X\)
+may itself be a subgroup of a larger group. An exact sequence records
+that the image of each map equals the kernel of the next. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/intrinsic-comparison/adelic-subquotients.md\#4-the-integral-category-and-maximality}{integral
+category construction} constructs these operations for its supplied
+compatible lattice systems, and recovers the rational construction after
+forgetting integral information. The test for extending a rational map
+integrally uses its actual graph at the primes. The proof transports
+composition through the common middle variable and retains the defining
+subgroups in the quotient. It does not construct the supplied lattices.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-product-of-arbitrary-integral-modifications.md\#1-statement}{product
+theorem for integral relations} applies to systems on disjoint
+positions. It builds the product of the actual integral subgroups using
+matrix presentations and proves the corresponding compatibility for
+projections and images. A product rule for independent positions cannot
+be applied to two conditions sharing a position just because their
+recorded coordinate lists are distinct.
+
+\textbf{Why quotients require a correction.} Tensor over \(\mathbb Z\)
+the presentation
+\(0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0\) with
+\(\mathbb Z/2\). The first map becomes zero; its new kernel is
+\(\mathbb Z/2\). That group is
+\(\operatorname{Tor}_1^{\mathbb Z}(\mathbb Z/2,\mathbb Z/2)\). The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/derived-products-of-integral-relations.md\#5-the-intersection-correction}{derived
+product theorem} retains the analogous kernel rather than assuming
+exactness after tensoring. Another way to see the issue: the conditions
+``multiple of two in the first factor'' and ``multiple of two in the
+second'' both give \(2\mathbb Z\) in the common one-dimensional target.
+Their intersection is \(2\mathbb Z\), whereas multiplying the two
+constrained subgroups gives \(4\mathbb Z\). The operations differ by an
+entire binary digit.
+
+\section{Real volume and the mixed
+determinant}\label{real-volume-and-the-mixed-determinant}
+
+The preceding construction measures a specified subgroup at a prime. We
+now ask whether a single real volume pays for the losses at all primes,
+even when the column variables satisfy overlapping conditions. The order
+of operations matters: form the joint image first, calculate its index
+or length, and only then optimize or average.
+
+\subsection{The real quantity being
+compared}\label{the-real-quantity-being-compared}
+
+Let \(B\) have \(m\) linearly independent rows, and write \(b_i\) for
+its columns. For positive real weights \(z_i\), the Gram matrix of the
+weighted rows is \[
+B\operatorname{diag}(z)B^{\mathsf T}=\sum_i z_i b_i b_i^{\mathsf T}.
+\] A Gram matrix is a matrix of inner products. Its determinant is the
+\textbf{square} of the volume of the parallelepiped spanned by the rows,
+using the usual real inner product on the weighted coordinate space.
+Expanding by Cauchy--Binet makes this a sum of squared minors, each
+multiplied by the product of the weights of the selected columns.
+
+Choose a probability distribution on the sets of \(m\) columns forming a
+basis. Write \(a_i\) for the probability that column \(i\) belongs to
+that basis. These inclusion frequencies satisfy \(0\le a_i\le1\) and
+\(\sum_i a_i=m\); in general those numerical constraints alone are not
+sufficient. The relevant real expression is the optimized squared-volume
+quantity \[
+C_B(a)=\inf_{z_i>0}
+\left\{\log\det\!\left(B\operatorname{diag}(z)B^{\mathsf T}\right)
+                 -\sum_i a_i\log z_i\right\}.
+\] The subtraction holds the prescribed frequencies fixed during the
+optimization. From here on logarithms are natural. A weight \(z_i\) here
+is a trial real number in a determinant, not a reading on a word or a
+threshold for selecting a subspace.
+
+\subsection{What the prime calculation
+measures}\label{what-the-prime-calculation-measures}
+
+For an integral matrix and given cuts \(U_i\), keep the actual integral
+restrictions representing those cuts at depth \(h\) and take their image
+under \(B\) modulo \(p^h\). If its generic rank is \(r\), subtract the
+length of the image from \(hr\), the length of a full subgroup of rank
+\(r\) at that precision. In the reconstructed geometry the same formula
+uses normalized ranks and lengths. For a rational matrix one first
+handles denominators and includes the resulting prime contributions as
+in the comparison theorem. A loss of one digit at \(p\) represents
+\(\log p\); the squared real volume accounts for the factor two in the
+comparison.
+
+To compare at prescribed frequencies, one also varies the shifts of the
+columns. For a real function \(F(\beta)\) of the shift vector, the
+quantity \(\sup_{\beta}(a\cdot\beta-F(\beta))\) is its convex conjugate
+at \(a\). It is a supremum, not a claim that some finite shift attains
+it. The comparison uses the appropriate local optimization on each
+sample before averaging. A prime loss on the unshifted subgroup and a
+loss after optimizing shifts are different questions.
+
+\textbf{Example: a prime can matter even if the unshifted image is
+full.} Take \(B=(1,7)\) and equal frequencies \(1/2,1/2\). The first
+column alone fills the integral line. Move the second column by a shift
+\(t\), leaving the first fixed. The geometric value on this one row is
+\(\max(0,t)\); the local value at \(7\) is \(\max(0,t-1)\) since that
+column loses one digit. The suprema of \(t/2\) minus these two values
+are \(0\) and \(1/2\), respectively. The difference contributes
+\(\log 7\) in the squared-volume comparison. The real expression is
+\(\log14\) since \(z_1+49z_2\ge14\sqrt{z_1z_2}\), with equality when
+\(z_1=49z_2\). The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-prime-loss-of-a-whole-flag.md\#5-conjugates-and-ties}{one-row
+computation} explains why a tie in the real values can reveal a prime
+loss.
+
+\subsection{Why separate measurements cannot
+suffice}\label{why-separate-measurements-cannot-suffice}
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-mixed-prime-invisible-to-every-scalar-minor.md}{six-column
+example at \(7\)} uses three cuts represented by the two coordinate axes
+and the diagonal in one integral chart. Denote the two independent axis
+variables by \(x,y\), and the common variable for the diagonal by \(r\).
+For the three pairs of coefficient columns \(P,Q,R\), the actual map is
+\[
+(x,y,r)\longmapsto(Px+Rr,\;Qy+Rr).
+\] Its determinant has absolute value \(14\), although every ordinary
+maximal minor of \([P\ Q\ R]\) is a unit at \(7\). Splitting the two
+occurrences of \(r\) into separate variables makes each recorded block
+surjective modulo powers of \(7\) and removes the loss. This example
+satisfies the intended inequality. It disproves a proposed method that
+charges only the separate minors and therefore misses the simultaneous
+integral map.
+
+\section{What the strongest tests now
+say}\label{what-the-strongest-tests-now-say}
+
+The general question is whether the sharp real bound controls all the
+joint prime losses for arbitrary overlapping readings at the two ends of
+the same coefficient map. Here ``two ends'' means that conditions are
+imposed using two specified recodings of the same column variables; it
+does not give permission to use independent variables for those
+recodings. The following results are organized by what they do for that
+question.
+
+\subsection{Reductions that preserve the joint
+image}\label{reductions-that-preserve-the-joint-image}
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md}{single-cut
+theorem} repeats the whole list \(N\) times on disjoint positions,
+leaving every overlap intact within each copy. Cut the sum of the \(N\)
+readings just below the mean, at \(N\mu-N^{3/4}\) with \(\mu=J/m\), and
+work at depth \(\lceil N^{5/4}\rceil\). For the stated integral systems,
+the prime deficit divided by \(Nm^{N-1}\) tends to the loss obtained by
+dilating all original readings and shifts together without bound. The
+factor \(m^{N-1}\) accounts for the size of the repeated row space.
+\textbf{Proof idea:} the selected cut contains almost all the generic
+rank, and the discarded tails are small at the normalization used for
+the deficit. The same choice works at every prime. The result is not a
+statement about one cut at the original scale.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/rectangular-cuts-at-one-supporting-direction.md}{two-threshold
+reduction} uses one inequality from each end on each column, at scales
+where the relevant directional derivative exists. Slightly relaxing both
+thresholds preserves almost all rank and the asymptotic loss. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-projected-band-for-any-number-of-scores.md}{projected
+interval construction} treats more than two readings by imposing all the
+equations and eliminating auxiliary variables together. The reason is
+the one seen already for \(y=2x=3z\): projection after imposing all
+constraints can differ from intersecting the separate projections. These
+results reduce the range of finite tests that need a uniform estimate;
+they do not prove that estimate.
+
+\subsection{Cases where the sharp inequality is
+proved}\label{cases-where-the-sharp-inequality-is-proved}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{One row, one relation, and three readings.} The
+  \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/raising-the-endpoints-of-arbitrary-word-frames.md}{one-row
+  and one-relation theorems} and the
+  \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-sharp-determinant-for-three-column-spaces.md}{three-reading
+  theorem} prove sharp comparisons for the specified classes. In one
+  row, transitions between active summands are visible in the upper
+  envelope of the shifted values. With three common readings the proof
+  can compare the actual relative cuts simultaneously rather than merely
+  compare three lists of marginals.
+\item
+  \textbf{Uncertainty about a selected column.} Select a random column
+  basis with the given frequencies, then one of its \(m\) columns
+  uniformly. The resulting probabilities are \(a_i/m\). The entropy of
+  probabilities \(p_i\) is \(-\sum_i p_i\log p_i\); conditional entropy
+  given a label averages the remaining entropy over the possible values
+  of that label. In the
+  \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/paying-for-the-information-at-each-end.md}{conditional
+  entropy theorem}, if either of the two full endpoint labels leaves at
+  least \(\log m\) of uncertainty about the selected column, the sharp
+  bound holds. The proof separates what both ends already know from what
+  each must still distinguish and charges the shared information only
+  once. If both labels almost determine the column, this sufficient
+  condition need not apply.
+\item
+  \textbf{A common transitive symmetry.} In the
+  \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/transitive-actions-on-arbitrary-matrix-blocks.md}{square-block
+  theorem}, each block of columns has one reading and a common group of
+  signed permutations acts compatibly on all rows and on each block.
+  Transitive means any row can be carried to any other and likewise
+  within each block. The equality between the transformed coefficient
+  maps is part of the hypothesis, not a separate symmetry for each end.
+  Averaging over this single action keeps the same coefficients and
+  prime sample throughout, which proves the sharp square-block result.
+  The
+  \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-transitive-form-of-the-general-determinant.md}{reduction
+  to blocks from a general matrix} instead produces rectangular blocks:
+  its determinant correction cancels in the optimized comparison, but
+  the square-block theorem still leaves a rectangular error.
+\end{itemize}
+
+\subsection{Why several plausible shortcuts
+fail}\label{why-several-plausible-shortcuts-fail}
+
+\textbf{The cost of sharing a vector is not the cost of sharing its
+basis index.} One can move an index to more points while keeping one
+common value; the additional logarithmic tensor value measures that
+operation. For arbitrary vectors, the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md}{alternating
+form construction} pairs complementary directions in the kernel of a
+column and saves part of the cost. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md}{lower
+examples}, including
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md}{examples
+at prescribed counts}, show that the geometric loss can nevertheless
+exceed the basis-index cost by a logarithmic amount in the rank.
+Prescribing uniform counts or deleting singular basis choices does not
+remove that obstacle. These are bounds on a proposed geometric proof
+mechanism, not violations of the arithmetic inequality.
+
+\textbf{An exact integral presentation can be too expensive over the
+reals.} Introducing two variables \(x,y\) and the equation \(x=y\) can
+be convenient. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md}{auxiliary-equation
+theorem} proves that eliminating the equality recovers the actual common
+subgroup at all finite depths. The real Gram matrix, however, has
+additional rows; optimizing the weights need not remove their
+contribution. In the repeated examples the real calculation counts
+choices of which end is retained when a column is omitted, and the
+corresponding entropy survives. Exact elimination at the primes does not
+authorize deleting this real cost.
+
+\textbf{Projection can erase the entire measured loss.} A linear section
+of a surjection is a map back to its domain whose composite with the
+surjection is the identity. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/testing-the-volume-on-one-integral-section.md}{single-section
+estimate} bounds many cut deficits by the integral index of one chosen
+section. The proof controls all cuts by the same kernel. It does not
+construct a section of small index. Conversely the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md}{one-row
+projection example} shows that each primitive scalar projection can
+erase a nonzero loss of a two-row system. A proof that projects must
+therefore control the discarded kernels.
+
+\textbf{A quantitative improvement is not a zero-error theorem.} A
+compact convex set can prescribe the displacements of the destinations
+that receive copies of an index. Shrink the displacements by a factor
+\(t>0\); the increase in geometric value divided by \(t\) gives the
+limiting rate as \(t\downarrow0\), whenever that limit exists. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-fourier-test-for-the-common-derivative.md}{Fourier
+test} applies a two-bit array with entries \((-1)^{ij}\) and compares
+its real variation with a dyadic test. It bounds every width of the same
+common convex set (width means distance between two parallel supporting
+lines). In its stated normalization it reduces a general error to about
+\(0.4163\log m\) per row; the bound is not zero. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-determinant-and-a-copying-cost-at-one-end.md}{rectangular
+copying estimates} isolate a sufficient sign condition for the original
+simultaneous system, still open.
+
+\subsection{Current tests on group
+relations}\label{current-tests-on-group-relations}
+
+A finite subgroup relation is a subgroup of a product of specified
+finite groups. Its array has entry \(1\) on tuples in the subgroup and
+\(0\) elsewhere. When the hypotheses give symmetries fixing the required
+initial coordinates, the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-cut-formula-for-finite-group-relations.md}{subgroup
+relation theorem} computes the cuts by means of ranks of the
+corresponding matrices at all characteristics. The proof partitions the
+relation into compatible fibers under those symmetries. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/an-entropy-formula-for-finite-copies.md}{finite
+multiplicity formula} then explains the exact entropy and valuation
+terms under its stated hypothesis on the convex set of displacements.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/attaching-a-tensor-to-the-row-space.md}{fixed
+output substitution theorem} also tells us exactly what happens when
+each row vector of the coordinate basis is replaced by a specified
+independent tensor that does not depend on the column or word label. The
+proof uses the same coefficients on the two sides, and the extra
+equations used to separate the parts have a cost tending to zero in its
+normalization. This does not allow the replacing tensors to depend on a
+solved variable.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md}{three-position
+permutation reduction} packages the product in the group together with
+the transformed vector on the original positions. It gives a sufficient
+bound and proves it when the orbit lines, the one-dimensional spans of
+the vectors in the orbit, are independent. In the general case those
+lines can have relations. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/moving-subgroup-products-on-a-ray.md}{subgroup
+comparison along a ray} controls one word's subgroup products at every
+prime, but comparing the two words at opposite ends still requires a
+common real estimate. The unrestricted determinant inequality remains
+open. None of these reductions should be read as a proof of it.
+
+\section{Further constructions: volume and local
+fields}\label{further-constructions-volume-and-local-fields}
+
+\subsection{Determinant lines carry a metric as well as a
+lattice}\label{determinant-lines-carry-a-metric-as-well-as-a-lattice}
+
+For a vector space \(V\) of dimension \(r\), its determinant line is
+\(\bigwedge^r V\): it has one dimension, and an ordered basis determines
+a nonzero vector in it. A lattice in \(V\) determines the integer span
+of the wedge of an integer basis. A real inner product determines a norm
+on this line by the volume of a parallelepiped. Neither structure
+determines the other. Even on \(\mathbb Z\subset\mathbb R\), giving
+\(1\) norm one or norm two keeps the lattice but changes the logarithmic
+volume.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/integral-relations-and-their-determinant-lines.md}{degree
+of a specified word relation} constructs and compares determinant lines
+for the stated integral systems with a prescribed duality, that is, a
+pairing identifying the appropriate space with linear forms on the
+other. Reversing the relation supplies the complementary calculations;
+the rational line and its integral normalizations are related by actual
+maps. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-determinant-line-at-fixed-column-multiplicities.md}{fixed
+column multiplicity construction} instead chooses bases in many copies
+of the coefficient matrix with prescribed counts for each column. Their
+wedge products use the actual minors. The proof takes the primitive
+local lattice and the limiting real norm on this same determinant line.
+For independent systems these lines
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/fixed-multiplicities-and-products-of-prime-modifications.md}{multiply
+exactly}. This does not assign an absolute degree to overlapping systems
+or identify a real metric on the original words.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/relative-real-determinants-and-changes-of-integral-model.md}{relative
+comparison} compares different lattices and real metrics on the same
+generated relation: a change in real Gram determinant gives the real
+term, and the two indices in a common lattice give the prime terms. An
+absolute degree compatible with all the required products would have to
+make the relative formulas coherent for all objects. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-tensor-product-degree-from-asymptotic-column-tests.md}{asymptotic
+criterion} shows that testing finite lists of full columns with
+sublinear error per unit of rank would suffice. The proof uses repeated
+products to remove such errors; it does not supply the required
+estimate. The real metric is a separate issue even if a particular
+determinant bound has been proved.
+
+\subsection{Recovering scalars from
+graphs}\label{recovering-scalars-from-graphs}
+
+At a fixed prime the local axioms can permit more than one assignment of
+lengths to all systems. In the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-simplex-of-integral-volumes.md}{local
+decomposition theorem}, for the specified countable systems, the
+assignments form a convex set and every assignment in it is a unique
+probability mixture of the extreme ones, provided the set is nonempty.
+An extreme assignment cannot be a nontrivial average of two others. The
+proof uses the product and volume laws on common local tests;
+independent products hold on each extreme component. This gives another
+reason to form a joint calculation on a component before averaging.
+
+On one such component, a prospective scalar is represented by a relation
+on two copies of the unit object. A graph of multiplication has full
+first projection and no nonzero vector over zero. Addition adds the two
+recorded values for the same first coordinate; multiplication composes
+the graphs through a common middle coordinate. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-valued-field-of-scalar-graphs.md}{scalar
+graph theorem} reconstructs a complete valued field under its hypotheses
+by keeping compatible graphs at all precisions. A valuation measures
+divisibility, with \(v_p(p)=1\) in the usual normalization; completeness
+means that a sequence whose terms eventually agree to any prescribed
+precision converges in the field. The proof builds the field operations
+on the graphs and obtains a limit from compatible finite stages. A graph
+at a single depth need not be the reduction of a field element. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/separability-and-the-failure-of-graph-lifting.md}{comparison
+of the three finite rings} distinguishes graphs available at a depth,
+graphs extending further, and graphs coming from actual field elements.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/lifting-frobenius-by-cyclically-invariant-relations.md}{power
+operation theorem} constructs a graph for the \(p\)-th power with the
+specified precision gain, from \(t\) to \(\min(pt,t+1)\), without
+choosing a higher lift of the given graph. It gives a multiplicative
+operation, not addition-preserving Frobenius in characteristic zero and
+not either of the original Witt operations below. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/when-a-ramified-tower-has-nontrivial-tilt.md}{inverse-limit
+construction} concerns sequences of residues in which each entry is the
+\(p\)-th power of the next. Taking the field of fractions of the
+resulting domain, when the stated hypotheses hold, gives the
+characteristic-\(p\) field called the tilt of that system. The proof
+identifies when the transition equations admit nonzero sequences of
+positive valuation. It does not show that the coefficient fields of the
+original word diagrams satisfy those hypotheses. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/two-rows-test-the-entire-coefficient-geometry.md}{two-row
+criterion} is a separate local result: it reduces recognition of the
+coefficient lattice norms with no prescribed word positions to a
+two-coordinate test, not to an arbitrary signed word comparison.
+
+\section{How the original geometry is
+compared}\label{how-the-original-geometry-is-compared}
+
+The original collection of descriptions specifies, for each pairing
+\(12|34,13|24,14|23\), subspaces and maps on word bases. For the
+integral comparisons it also specifies lattices, signs, and the maps
+used to record the chosen coefficients. ``Gluing'' these descriptions
+means finding one diagram that restricts to them, with comparison maps
+respecting the specified common observations and satisfying the
+composition identities on every intersection. When one says ``the
+original atlas,'' it is this collection of descriptions and intended
+comparisons, not an already proved common space.
+
+The distinction between two and three descriptions can be seen with
+three variables and the equations \(x=y,\ y=z,\ x\ne z\): any two
+conditions can be satisfied, but not all three. For linear equations one
+can use \(x=y,\ y=z,\ x-z=1\), also pairwise consistent. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/intrinsic-comparison/common-bit-atlas.md}{original
+three-way word examples} are finer: their common single-bit maps do not
+prescribe how to transport all readings involving several bits.
+
+\textbf{An integral comparison in rank \(456\).} On the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md}{specified
+signed subdiagram}, an integral comparison preserves the three sets of
+designated rows and the specified signed maps. After imposing those map
+equations, the proof reduces invertibility to a pairing on \(180\)
+directions and gets determinant \(+1\) on the full comparison. Thus it
+is an integral isomorphism on this subdiagram and remains so modulo all
+prime powers. Its companion maps are specified hypotheses, not
+reconstructed from the numerical values of the equation-first theory.
+
+\textbf{A different calculation at \(2\) and \(7\).} The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md}{comparison
+preserving word labels} regenerates one side of a particular diagram
+from the four-bit words with the other side and the permitted
+corrections fixed. At \(7\) the new map reaches two prescribed
+directions primitively; previously it reached only their multiples by
+\(7\). At \(2\) two specified bits are detected by solving with the full
+common equations, not by the return map alone. The proof tracks the
+signed word formulas down to the actual residue classes. It is not the
+rank-\(456\) theorem and does not apply to an arbitrary enlargement.
+
+\textbf{A limit on one repair.} One can
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/intrinsic-comparison/sixteen-letter-spare-K-align-receiver-zero.md}{change
+the map at one specified output} to align two selected readings while
+keeping all sixteen primitive directions. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md}{same
+correction pattern} does not suffice at the other five: it moves two
+readings in a common direction where the two required changes are
+already independent modulo \(2\) and \(7\). This rules out that pattern,
+not a simultaneous correction using other directions.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-integral-pencil-of-the-181-readers.md}{parameterized
+return maps} illustrate a further distinction between preserving maps
+and reconstructing a metric. A matrix pencil is a family \(sA+tB\)
+linear in two parameters; treating \([s:t]\) as homogeneous coordinates
+puts the family on the projective line, whose points correspond to
+one-dimensional subspaces of the two-parameter space. For the specified
+181-coordinate word system this family distinguishes several crossings
+at \(2\) and \(7\). Its
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/recovering-integral-relations-on-the-projective-line.md}{reconstruction
+from local algebraic data} uses the quotient of the matrix image with
+its alternating linking pairing and compatibility under restriction to
+the two affine charts. A sheaf here is such a compatible assignment of
+modules to open sets, with a unique glued section when local sections
+agree. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/recovering-the-word-metric-from-the-marks.md}{word
+inner product}, by contrast, uses the labelled word observations, their
+copies, and the specified duality. In particular a rational
+decomposition of the parameterized maps into independent blocks does not
+show that those blocks are orthogonal for the word inner product.
+
+These comparisons show why the native goal remains the same: construct
+one common diagram on the original sixteen letters, retain all the
+specified directions and maps under reduction and change of charts, and
+compare the real metrics on that diagram.
+
+\section{Witt operations and their comparison on coefficient
+algebras}\label{witt-operations-and-their-comparison-on-coefficient-algebras}
+
+A formal power series \(H(t)=1+h_1t+h_2t^2+\cdots\) is a sequence of
+coefficients; multiplication is defined by convolution, with no
+numerical convergence required. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/manuscript/65-witt-frobenius.md\#cp103-w-one-integral-object-and-two-modifications}{original
+Witt construction} has two different operations. For an invertible
+parameter \(q\) and a positive integer \(n\), on series they are \[
+H(t)\longmapsto H((1+q+\cdots+q^{n-1})t),\qquad
+H(t)\longmapsto \prod_{i=0}^{n-1}H(q^it).
+\] Here \(q\) is a parameter, not the prime \(p\). On the algebras
+representing the coefficients, the arrows go from parameter \(q^n\) to
+parameter \(q\); substitution on the series described by those algebras
+is contravariant. At \(q=1,n=2\), the second operation sends
+\(1+at+bt^2+\cdots\) to \(1+2at+(2b+a^2)t^2+\cdots\). Modulo \(2\) the
+linear coefficient vanishes, but the quadratic coefficient still reads
+\(a^2\). The dilation, \(H(t)\mapsto H(2t)\), instead gives zero in both
+degrees modulo \(2\).
+
+The two rules can be presented on the same algebra with scalars
+\(\mathbb Z[q,q^{-1}]\): \[
+ A_n=\mathbb Z[q,q^{-1}][z]\big/\left(\prod_{i=0}^{n-1}(z-q^i)\right).
+\] It is free on \(1,z,\ldots,z^{n-1}\), by monic division. The trace of
+an element is the trace of its multiplication matrix, and its norm is
+the determinant of that matrix. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/condensed-witt/trace-norm-overlap.md}{trace-and-norm
+calculation} uses the trace of \(z\) for the first operation and the
+norm of \(H(zt)\) for the second. On a base where differences of the
+roots are invertible, evaluation at the roots splits the algebra into
+one copy of the scalar ring per root. There the formulas follow
+immediately from diagonal matrices. Equality extends as a polynomial
+identity, including to specializations where roots collide and the
+evaluation algebra does not split into distinct root factors. This
+proves the operations on the supplied algebra, not the occurrence of
+that algebra on an independently constructed common domain.
+
+\textbf{A genuine comparison on supplied coefficient rows.} For \(q=1\),
+let \(w=z-1\); the distinguished element is \(1+w\). Comparing the
+rank-eight algebra first with a tensor product of ranks \(4\) and \(2\),
+then comparing the rank-four factor with two factors of rank \(2\),
+sends the distinguished element to the product of the three quotient
+generators. With centered terminal variables \(u,v,t\) satisfying
+\(u^2=v^2=t^2=0\), the composite on \(w^3\) is \(6uvt\). Over
+\(\mathbb Z_3\) each intermediate map has primitive image, but the
+composite has one nonunit Smith factor at \(3\). Thus \(3^{h-1}w^3\) is
+killed modulo \(3^h\) without being the reduction of an integral kernel
+element. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-bridges/witt-marked-composition.md}{equation-first
+realization} represents each intermediate map by actual equations with
+one common middle variable and retains the divided value in the terminal
+quotient. The two middle images are identified by their common source at
+this parameter; the full middle algebras need not be interchangeable.
+
+\textbf{Why the parameter cannot be ignored.} Over
+\(\mathbb F_3[e]/(e^5)\) with \(q=1+e\), the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-bridges/witt-varying-middle-kernels.md}{varying-parameter
+calculation} finds a polynomial in the same source variable that lies in
+one first kernel and not the other. The terminal maps are still equal.
+The proof expands the actual polynomials in the two intermediate
+quotient rings, whose quadratic relations differ. Here \(e\) is a
+nilpotent parameter, not the prime \(3\); this is not reduction modulo
+\(3^5\). The example rules out extending the fixed-parameter
+middle-image identification by terminal equality alone.
+
+\textbf{What an intrinsic construction must do.} An overlap is a domain
+on which two proposed descriptions are both defined and must be
+compared. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/condensed-witt/proper-subset-evaluation.md}{evaluation
+obstruction} shows why even agreement on every proper subset of the
+roots can miss the requirement of one integral interpolating polynomial
+on the whole set. At a collision it can lose the highest centered power.
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/condensed-witt/integral-pushforward.md}{integral
+pushforward criterion} explains what would recognize the full order once
+a finite torsion-free marked algebra exists: an integral linear
+functional on \textbf{all} its sections, taking \(1,z,\ldots,z^{n-2}\)
+to zero and \(z^{n-1}\) to one. Its multiplication pairing has unit
+antidiagonal on the monic basis, so a larger order cannot keep that
+pairing integral. A projective model supplies this functional as a
+twisted Euler characteristic. The independently constructed
+absolute-shtuka overlap has not yet supplied it or the marked lattice.
+The supplied algebra comparison above also does not identify its
+coefficient rows with physical words.
+
+\section{Connections to outside work}\label{connections-to-outside-work}
+
+\textbf{Arithmetic tensor geometry.} OpenAI's
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{arithmetic
+tensor geometry} compares real tensor values and prime divisibility. The
+early full-word theorem invokes the simultaneous comparison. A
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/simultaneous-comparison-at-fixed-polynomial-multiplicities.md}{later
+internal comparison} proves the stated placed-tensor result with the
+rebuild's geometric and arithmetic hypotheses: it handles finite systems
+of requirements simultaneously and takes a common limit, including
+prescribed variable multiplicities for polynomial tensors. This is a
+replacement of a particular comparison on a stated domain, not an
+identification of all original maps or a transfer of an entire
+arithmetic proof.
+
+\textbf{Alpöge and collaborators.} In arithmetic estimates one often
+studies how much a new column adds after the preceding columns. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/first-nonconstant-native-Alpoge-column-cut46.md}{first
+nonconstant comparison of cuts} identifies a sharp obstacle on one fixed
+diagram: the source calculation contributes half a unit of relative loss
+at \(2\), whereas the corresponding single finite quotient on that
+native lattice has integer length. The proof matches the order of the
+columns and tests the actual finite quotient. Normalized limits of
+several copies are not excluded. Matching the column labels alone does
+not transfer the source arithmetic.
+
+\textbf{Glazer's determinant calculation.} A quotient metric measures a
+class by the least length of any representative, allowing movement along
+the directions being quotiented out.
+\href{https://github.com/elliotglazer/peano-proofs/blob/5409cb500fb799c4cde7221d4a2931ec33024d25/releases/bsd-rank-v1.0.0/vol15.tex\#L6012-L6088}{Glazer's
+calculation} relates the real volume of such a quotient to the kernel
+volume and the index of the actual integral map. On the
+determinant-\(14\) example it keeps the factor \(7\) missed by separate
+tests. This uses the coordinate metric of that example; equality with
+the original word metric would be an additional theorem. These examples
+give comparisons or obstructions on stated models, not proofs in AP-007
+of the Birch and Swinnerton-Dyer conjecture or the other conjectures
+studied by these authors.
+
+\section{What remains open and where to read
+next}\label{what-remains-open-and-where-to-read-next}
+
+The dependencies are separate:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Sharp comparison for arbitrary simultaneous cuts.} Bound the
+  prime losses of the actual common subgroup without enlarging it by
+  saturation or splitting its auxiliary variables. The single-cut and
+  rectangular reductions give tests; the entropy and symmetry theorems
+  give proved cases.
+\item
+  \textbf{An absolute degree with the required product law.} Determine
+  one real normalization that is compatible with the prime calculations
+  across different presentations and products. Relative determinant
+  formulas do not choose it.
+\item
+  \textbf{The original diagrams on one integral model.} Reproduce the
+  specified maps for all three groupings of the sixteen words, including
+  signs, common variables and reductions at different depths. The
+  explicit rank-\(456\) theorem and the comparisons at \(2\) and \(7\)
+  are benchmarks with different hypotheses, not a general
+  identification.
+\item
+  \textbf{The Witt overlap.} Produce the parameter, integral lattice and
+  both maps from the proposed overlap itself. Distinguish split and
+  colliding specializations on the resulting algebra. Supplying the
+  progression of roots and then verifying the maps is a useful test but
+  not this construction.
+\end{enumerate}
+
+Read the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/README.md}{proof
+index} for full statements and credits, the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/GUIDE_DETAILS.md}{extended
+examples} for more calculations, and the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/PLAN.md}{roadmap}
+for dependencies. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/manuscript/foundations-rebuild.md}{companion
+manuscript} also has a
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/manuscript/print/rebuild/manuscript.pdf}{PDF
+edition}. For the other construction, see the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/GUIDE.md}{original
+guide} and the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-bridges/README.md}{comparison
+index}.
+
+\end{document}
