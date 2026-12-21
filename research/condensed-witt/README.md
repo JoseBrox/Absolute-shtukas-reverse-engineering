@@ -54,4 +54,6 @@ The [Kummer extension](kummer-towers.md) enlarges the cubic coefficient example 
 
 The [induced torus model](induced-torus.md) produces an actual algebraic Laurent parameter from extension of one fixed torsor. It recovers the finite restriction systems and both literal markings in that model; identification with the proposed condensed overlap remains open.
 
+The [ramified prime-two test](cubic-prime-two.md) proves that the cubic torsor cannot extend over the original base at 2, although its line, both marks, and the split Witt fiber survive.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
