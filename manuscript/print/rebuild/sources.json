@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 13407,
+      "bytes": 13646,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "d37428ec352417e73b442b30c6cf01e2c1b38a3c0b83c0614927449c8f7ccb1a"
+      "sha256": "b0f16c393bf36c8e768ea8bd77d2c88dc847ddbf4e22eff4c44e2694846935a2"
     },
     {
       "bytes": 16985,
@@ -963,6 +963,24 @@
       "sha256": "9270e1c6eb8e55c00470338392bfde46ebcdf0cb9f9fd9e274b6c48aafb75c75"
     },
     {
+      "bytes": 12995,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md",
+      "scope": "repository",
+      "sha256": "df8711edcde9990b886b598fa8110aa2b8b2e884bc3122ff2c36a37ebc162107"
+    },
+    {
+      "bytes": 13194,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md",
+      "scope": "repository",
+      "sha256": "e38fbf947072c9ef0e33446fbdfaf8f49c8817f9a5d3fc34dd0c7bb232536771"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1008,27 +1026,29 @@
       "sha256": "9b7408f13e317387ddccaee98676fd650486b394d1772f79263847beabd33722"
     },
     {
-      "bytes": 16882,
+      "bytes": 17343,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
       "scope": "repository",
-      "sha256": "cef7bacb22f3eac04181e26c85cbff1941fbf63dc4cc18c697b28278d0ad0711"
+      "sha256": "f8f40ddba7a70cba00fe6f7c16aa09b9eb29c160950b93d7df8f226b80231496"
     }
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "0463bd4e1fbed9f7c50fb1ca2548979c4af9d8115f6cfb3385ff856ff61c10c2",
-    "manuscript.pdf": "2286a45b60e8606ce6e2b5147a473b30e76a1139830f5eb8b2821754a89e01b8",
-    "manuscript.tex": "fb1f1a4530bf3c67feb60bfcdb1fdf010a9c69dad5f3de99df657077f9b1c6d7"
+    "combined.md": "77869906244bcdb338d7f8a09afbb386fca9fae82f350c2f6f52bca8c9adcd89",
+    "manuscript.pdf": "d46da3d085091236d544ea4ac5c0bbc3ef54a801b09c7839815620d72a920f9e",
+    "manuscript.tex": "02733e96a8316fdc61497660474f9af6f179f0e482a7f1a9ea6da74dfaad1cd0"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "3d153ebb11f7577dbbeac6457f5ac656140c3070a68daddea3d12ce09181c015",
+  "source_digest": "46304312eaf38fda76b61660ef14767a6b205a2dac97d8691a7661eb8db1b56f",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-seven-exact-count.md; the current bytes are recorded in sources.json.",
-    "No immutable GitHub source for research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md; the current bytes are recorded in sources.json."
+    "No immutable GitHub source for research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md; the current bytes are recorded in sources.json."
   ]
 }

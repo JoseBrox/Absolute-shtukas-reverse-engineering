@@ -111,6 +111,8 @@ research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md	O
 research/foundations-rebuild/rectangular-cuts-at-one-supporting-direction.md	The simultaneous paired-cut reduction
 research/foundations-rebuild/paying-for-the-information-at-each-end.md	The sharp endpoint conditional-entropy class
 research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md	Column selection by complementary exterior degrees
+research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md	A geometric obstruction to arbitrary-vector copying
+research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md	The same cost with exact counts
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests
