@@ -350,3 +350,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Permuting tensor factors.** [AP-007.24t](permuting-products-in-the-mixed-determinant.md) reduces the unrestricted determinant comparison to a sufficient three-site estimate. The group product and the transformed vector stay at the same site. The proposed upper bound is attained for independent orbit lines and is open for general orbits.
 
 **Moving full subgroup products.** [AP-007.25a](moving-subgroup-products-on-a-ray.md) puts the original group inputs on a ray and retains the ordered product at the common output. The width bound is valid sample by sample at every prime and is independent of the group order. The two words still use opposite contacts of the copying body.
+
+**Prescribing intermediate rows.** [AP-007.25b](passing-row-indices-along-a-chain.md) stacks copies of the marked matrix and fixes each interior row as a function of the next column. This leaves only the last row free in the squared Frobenius norm bound. The sufficient estimate for copying the column labels in equation (10) remains open.

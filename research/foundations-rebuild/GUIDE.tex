@@ -883,6 +883,20 @@ prime, but comparing the two words at opposite ends still requires a
 common real estimate. The unrestricted determinant inequality remains
 open. None of these reductions should be read as a proof of it.
 
+\subsection{Prescribing the intermediate
+rows}\label{prescribing-the-intermediate-rows}
+
+In the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/passing-row-indices-along-a-chain.md}{chain
+of matrix copies}, the output row of each copy except the last is fixed
+by the column of the next copy. At a joining point both indices are
+available, so keeping only entries that obey this rule is an integral
+coordinate projection. In the squared norm estimate one can sum over the
+columns in order and sum freely over the row only at the last copy. The
+sharp determinant comparison would follow from a further bound on how
+the geometric value changes when the column labels are copied. This is
+equation (10) of the proof and remains open.
+
 \section{Further constructions: volume and local
 fields}\label{further-constructions-volume-and-local-fields}
 

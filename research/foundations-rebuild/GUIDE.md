@@ -211,6 +211,10 @@ The [fixed output substitution theorem](attaching-a-tensor-to-the-row-space.md) 
 
 The [three-position permutation reduction](permuting-products-in-the-mixed-determinant.md) packages the product in the group together with the transformed vector on the original positions. It gives a sufficient bound and proves it when the orbit lines, the one-dimensional spans of the vectors in the orbit, are independent. In the general case those lines can have relations. The [subgroup comparison along a ray](moving-subgroup-products-on-a-ray.md) controls one word’s subgroup products at every prime, but comparing the two words at opposite ends still requires a common real estimate. The unrestricted determinant inequality remains open. None of these reductions should be read as a proof of it.
 
+### Prescribing the intermediate rows
+
+In the [chain of matrix copies](passing-row-indices-along-a-chain.md), the output row of each copy except the last is fixed by the column of the next copy. At a joining point both indices are available, so keeping only entries that obey this rule is an integral coordinate projection. In the squared norm estimate one can sum over the columns in order and sum freely over the row only at the last copy. The sharp determinant comparison would follow from a further bound on how the geometric value changes when the column labels are copied. This is equation (10) of the proof and remains open.
+
 ## Further constructions: volume and local fields
 
 ### Determinant lines carry a metric as well as a lattice

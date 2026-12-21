@@ -12,6 +12,8 @@
 
 **AP-007.25a.** [Moving subgroup products](../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) gives a width bound at every local sample and a directional copying estimate with a common last subgroup. Estimating the cost between the two contacts and proving the unrestricted determinant remain open.
 
+**AP-007.25b.** [Prescribing rows along a chain](../research/foundations-rebuild/passing-row-indices-along-a-chain.md) eliminates all but the last free row from the squared Frobenius norm bound by integral coordinate restrictions. The derivative estimate in equation (10) remains open.
+
 **Current native Witt comparison.** On the supplied Laurent overlap, [proper-subset evaluations](../research/condensed-witt/proper-subset-evaluation.md) can miss the final integral condition. The [conductor](../research/condensed-witt/proper-face-conductor.md) and [integral pushforward](../research/condensed-witt/integral-pushforward.md) detect the defect in the stated models. The intrinsic construction of the marked overlap remains open.
 
 The [integral composition adjoint](../research/condensed-witt/composition-adjoint.md) exists on the supplied algebras and commutes with arbitrary base change. At the rank-four dyadic collision, the return maps onto the kernel of the forward map. Its composite with the forward map is zero.

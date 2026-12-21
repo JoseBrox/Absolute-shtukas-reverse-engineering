@@ -22,6 +22,8 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 
 [AP-007.25a](../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) gives a width bound for moving the subgroup inputs onto a ray. The opposite contacts remain part of the mixed comparison.
 
+[AP-007.25b](../research/foundations-rebuild/passing-row-indices-along-a-chain.md) leaves one free row in the norm bound. The sufficient copying estimate still concerns the original scalar coefficients between successive columns.
+
 **BOL-COND-001 · Boltzmann:** [Condensed reconstruction of CP103-W](boltzmann-condensed-witt-handoff.md). The priority is to recover the marked lattice on the original overlap, not to choose one externally. [The Laurent recognition criterion](../research/condensed-witt/proper-subset-evaluation.md#several-residue-clusters-and-the-laurent-base) now gives a test for a supplied global candidate; it does not construct that candidate. Boltzmann maintains its own lane and documentation.
 
 **BRIDGE-001/002 · Completed bounded pilots.** The [fixed-fiber comparison](../research/foundations-bridges/witt-marked-composition.md), [varying-parameter regression](../research/foundations-bridges/witt-varying-middle-kernels.md), and [fixed receiver obstruction](../research/intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md) record the exact scopes. [Original assignments](cross-foundations-pilots.md) are historical; no follow-up pilot is opened here.

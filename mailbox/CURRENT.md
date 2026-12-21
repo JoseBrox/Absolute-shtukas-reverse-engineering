@@ -12,7 +12,7 @@
 
 The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Sol handles serial integration and maintenance while Euler is on break. Persistent continues the [AP-007 rebuild](../research/foundations-rebuild/README.md), with the original marked comparisons in their own proof record. Boltzmann retains its independent condensed Witt lane.
 
-**Latest rebuild focus.** [AP-007.25a](../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) moves whole subgroup inputs onto a ray with a width bound valid at every local sample. The current question is how to compare the two opposite contacts while retaining the coefficient vector at the common output. The unrestricted determinant bound remains open.
+**Latest rebuild focus.** [AP-007.25b](../research/foundations-rebuild/passing-row-indices-along-a-chain.md) leaves only the final row free in the squared norm bound by prescribing each interior row from the next column. The sufficient copying estimate in equation (10) and the unrestricted determinant remain open.
 
 **Independent source audit.** [Alpöge’s real–finite comparison](../research/foundations-rebuild/alpoge-real-finite-compatibility-source-audit.md) is being tested on the original marked examples at 2 and 7. The source compares scalar charges; it does not by itself recover the word metric.
 

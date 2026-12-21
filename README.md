@@ -25,6 +25,8 @@ The [three-site permutation reduction](research/foundations-rebuild/permuting-pr
 
 The [subgroup product comparison](research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) moves one word’s group inputs onto a ray at every prime. Comparing the two words still requires opposite contacts of the copying body.
 
+The [chain of matrix copies](research/foundations-rebuild/passing-row-indices-along-a-chain.md) leaves only the final row free in the squared norm bound. The resulting estimate for copying the column labels is still open.
+
 See the [master plan](MASTER_PLAN.md#sixteen-letter-foundation) for acceptance criteria, the [proof status](manuscript/STATUS.md) and [live ledger](mailbox/research-ledger.md) for scopes and attribution, and the [technical research tour](RESEARCH_PROGRESS.md) for a fuller inventory.
 
 The [cross-foundations research agenda](research/foundations-bridge-agenda.md) ranks the proposed bridge experiments and records which team would test each one.

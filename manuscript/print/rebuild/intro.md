@@ -77,6 +77,8 @@ Two exact copying formulas use different hypotheses. [AP-007.24r](../../../resea
 
 [AP-007.25a](../../../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) permits whole subgroup products on a ray, with the original joint output and a width bound valid at every local sample. With a common final subgroup, the directional copying estimate charges its index in the whole group. The two words still use opposite contacts of the copying body.
 
+[AP-007.25b](../../../research/foundations-rebuild/passing-row-indices-along-a-chain.md) prescribes each interior row of a chain from the next column by integral restrictions. The squared Frobenius norm bound has only one free row. The same row function is available at both copies of the next column. The general estimate still requires the derivative bound in equation (10).
+
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 
 ## 6. Sources and edition convention

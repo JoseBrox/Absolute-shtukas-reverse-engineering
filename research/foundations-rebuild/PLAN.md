@@ -170,6 +170,8 @@ For the ideas and terminology before the technical steps, see the [short guide](
 
 **Compare the two contact points.** [AP-007.25a](moving-subgroup-products-on-a-ray.md) moves the full subgroup inputs onto a ray in the original group basis and bounds the copying loss with a common last subgroup. It leaves the two words at opposite contacts of the copying body. The next bound must account for the difference between those contacts while retaining the coefficient vector at the output.
 
+**Estimate copying along the chain.** [AP-007.25b](passing-row-indices-along-a-chain.md) prescribes interior rows from the next columns, leaving one free row in the squared Frobenius norm bound. Prove the sufficient derivative estimate in equation (10), keeping the actual scalar coefficients where successive columns meet. The elementary width estimate alone can still leave a nonzero term.
+
 **Use paid substitutions only where certified.** [The bounded binary native example](paid-columns-bound-leakage-on-bad-word-slots.md) eliminates the depth factor from an exceptional-slot estimate via exact substitution in original always-paid columns. Seek an analogous common marked raw-image certificate in the general paired-cut setting; the fixed native conductor does not give it.
 
 **Foundation test at the scalar unit.** [The raw-port gate](zero-isolation-for-marked-scalar-graphs.md) distinguishes one liftable global scalar graph from a weak product of a real limit and local limits. Ask what native word operations force bounded raw first-port index or an equally strong no-escape condition. Do not assume it from local completions or from the sharp mixed determinant.
