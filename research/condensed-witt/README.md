@@ -22,4 +22,6 @@ The [composition comparison](algebra-composition.md) is associative on the finit
 
 The [construction from a marked probe](marked-probe-algebra.md) gives an initial integral algebra without specifying a progression or lattice, provided the proposed object supplies the named test and markings independently.
 
+The [index-two recognition test](recognizing-witt-markings.md) forces both full families from the two quadratic probe checks, prime-index augmentation checks, and exact composition laws on an independently supplied overlap.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).

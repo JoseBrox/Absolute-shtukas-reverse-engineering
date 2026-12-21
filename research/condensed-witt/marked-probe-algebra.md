@@ -32,3 +32,5 @@ On the original Witt model the test reads \(Q(t)=\prod_{i<n}(1-q^it)\). Thus the
 The [exact replay](check-marked-probe.js) assembles the forward image of the test series by truncated multiplication, reconstructs the monic polynomial by reciprocal inversion, and checks the characteristic polynomial of its multiplication matrix by determinants. It includes repeated roots and coefficient rings with nilpotents.
 
 The outstanding foundational step is to obtain the named test and both operations on an actual overlap of a condensed object defined independently of the original Witt presentation, and prove the two checks there. The construction removes the need to prescribe a progression or a lattice **after** the marked input is available; it does not itself supply that input.
+
+The [recognition theorem](recognizing-witt-markings.md) reduces verification of both full families on a supplied Laurent overlap to the index-two probes, prime-index augmentation and composition laws.
