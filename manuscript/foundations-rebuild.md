@@ -256,3 +256,7 @@ The native team's [fixed-group obstruction](../research/foundations-rebuild/grou
 [AP-007.18b](../research/foundations-rebuild/multiplication-of-integral-indices-and-the-space-of-components.md) constructs multiplication on the completed comparison space from integral quotient tests. At each component the uniform error is at most $ab/(4n^2)$ for intervals in $a,b$ rows. The resulting algebra consists of the continuous real functions of the local component.
 
 The starting integral diagrams and their operations are still inputs. These are local results: they do not choose a volume, couple different primes, or build the marked real geometry.
+
+[AP-007.18c](../research/foundations-rebuild/scalar-sections-from-integral-comparisons.md) characterizes the uniformly approximable scalar sections on a compact component set by continuity and pointwise membership in the attainable group. The mean-distance characterization is relative to the chosen component measure.
+
+[AP-007.18d](../research/foundations-rebuild/integral-relations-over-the-space-of-components.md) forms a sheaf of metric lattices using auxiliary tests whose fresh-copy errors vanish in the limit. One auxiliary test per tolerance glues local data uniformly on compact sets. This does not yet identify a coefficient field or give exact realizations on the unamplified original registers.
