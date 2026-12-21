@@ -38,3 +38,5 @@ are integers: by orthogonality they are exactly the coefficient of \(q^{j\bmod N
 Thus a continuous complex realization of the **matrix entries** in common frames would supply a different descent input from rational Laurent regularity, and invertible matrices descend if the inverse entries also meet the criterion. This does not show that the native condensed overlap carries that complex realization, nor does it recover a real metric from it.
 
 The [exact replay](check-cyclic-descent.js) verifies the compatible noninteger character, the separation of finite support, and denominator detection on finite sample stages. The continuity criterion uses Fourier orthogonality and uniform approximation, not the sampling.
+
+The [finite energy criterion](cyclic-energy.md) gives a quantitative version that tests finite stages directly, without assuming a continuous extension has already been constructed.

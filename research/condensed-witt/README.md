@@ -36,4 +36,6 @@ The [torsion-disc test](torsion-discs.md) rules out identity completion as a glo
 
 [Laurent descent](cyclic-descent.md) separates compatible finite cyclic data from an algebraic overlap and gives two sufficient descent tests: rational Laurent regularity or continuity on the complex circle.
 
+The [finite cyclic energy test](cyclic-energy.md) expresses Laurent descent by bounded adjacent differences at cofinally many orders and gives an explicit support bound.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
