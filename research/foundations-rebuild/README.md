@@ -226,3 +226,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Evaluate the extra comparison in the source theory.** [The two exact source prices](two-source-prices-for-the-original-e127-comparison.md) differ for the same versus distinct binary sites in one model, on the same matrix. The native tags do not yet choose a source assignment.
 
 **Check the signed action before sharing binary readings.** [The true signed mate](signed-mate-obstruction-to-a-shared-binary-read.md) separates the two actual marked words by a unit although their whole positive-head read signature agrees. The original raw equation quotient also kills the proposed binary read.
+
+**Transport the first scalar action to the actual internal probes.** [The signed split maps](internal-faithful-action-on-the-named-first-probe.md) and divided depth transition preserve the named internal probes at 2 and 7. A ramified model still prevents a faithful action on the old literal $p$-point subset.
