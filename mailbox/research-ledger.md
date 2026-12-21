@@ -7,7 +7,7 @@
 - **Persistent, [AP-007](../research/foundations-rebuild/README.md):** rebuild from first definitions by extracting ranks and disjoint products from proof operations. See the [pinned scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md). This is a research direction, not an accepted replacement for the existing foundations.
 - **Euler:** maintain the live mailbox, audit and integrate reviewed packets, and test which literal signed maps, cuts and arithmetic the concrete definitions actually support. Use the resulting obstructions as calibration tests for the foundational rebuild.
 
-Sol holds the serial integration handoff from Euler. Euler's prior mathematical results and audit credits remain recorded below.
+Euler has resumed serial integration. The results and review credits from Sol’s earlier handoff remain recorded below.
 
 ## Published and scoped
 
@@ -233,3 +233,5 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **EXTERIOR43 (Euler; Outstanding, scoped).** [Exact common digit symmetries](../research/foundations-rebuild/common-exterior-digit-translations-and-copy-charge43.md) and an equivariant integral lift establish what survives for the whole shared matrix at 2. Even a fully transitive digit cannot pay the second width by the specified two-stage tap scheme; true binary copying can still achieve it by another proof. No sharp determinant estimate.
 
 **TAP44 (Euler; Outstanding, scoped).** [The exact all-order segment dual](../research/foundations-rebuild/arbitrarily-interleaved-binary-taps44.md) rules out repairing the width deficit by interleaving localized binary whole-leg taps. The true binary copying gain attains both widths. The exact geometric distinction is between certificates on a segment, not a sharp arithmetic determinant bound.
+
+**Source audit in progress (Euler).** [Alpöge’s shared-presentation comparison](../research/foundations-rebuild/alpoge-real-finite-compatibility-source-audit.md) isolates the global weight selection used to bound the sum of finite-place increments. The original dyadic raw and prime-7 stable tests constrain a transfer. No marked metric is claimed recovered by the source audit.

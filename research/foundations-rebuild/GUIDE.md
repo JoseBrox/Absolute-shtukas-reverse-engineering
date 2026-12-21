@@ -64,3 +64,5 @@ In the rebuild, the same labelled arrays used on the geometric side also supply 
 The new foundation is therefore a way to derive much of the geometry from fewer starting descriptions. It is not yet a replacement for the original construction or a proof of the project’s global number-theory goals.
 
 **Next read:** [the original sixteen-word guide](../../GUIDE.md) for what the model must preserve; [the slope theorem](differentiating-homogeneous-volumes.md) for the proof; [the companion manuscript](../../manuscript/foundations-rebuild.md) for the mathematical story; [the roadmap](PLAN.md) for the remaining work.
+
+**What the source comparison can tell us.** [Alpöge’s proof](alpoge-real-finite-compatibility-source-audit.md) bounds the total finite loss using a real charge for the same sequence of equations. That is not the same as recovering angles or lengths on the original word space. The native tests at 2 and 7 show why both kinds of information matter.

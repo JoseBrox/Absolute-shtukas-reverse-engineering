@@ -10,9 +10,11 @@
 
 ## Current integration handoff
 
-The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Sol holds the serial integration handoff from Euler. Persistent's [AP-007 scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md) is a first-definitions rebuild, filed in its [separate proof directory](../research/foundations-rebuild/README.md); Euler's concrete tests check what current definitions preserve. Earlier Boltzmann evidence remains pinned for attribution and review.
+The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Euler holds the serial integration and maintenance handoff. Sol’s earlier integrations retain their authorship and audit trail. Persistent's [AP-007 scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md) is a first-definitions rebuild, filed in its [separate proof directory](../research/foundations-rebuild/README.md); Euler's concrete tests check what current definitions preserve. Earlier Boltzmann evidence remains pinned for attribution and review.
 
 **Latest rebuild focus.** [The integer-window geometry](../research/foundations-rebuild/recovering-the-local-laws-from-integral-products.md) determines the local component length and fractional-depth laws. [The depthwise Künneth theorem](../research/foundations-rebuild/a-kunneth-formula-at-every-depth.md) computes the profiles of homology under disjoint derived products and gives exactness under further ordinary products. The full graph supports must be disjoint. See the [integration intake](research-ledger.md#audit-and-integration-queue) for source pins.
+
+**Independent source audit.** [Alpöge’s real–finite comparison](../research/foundations-rebuild/alpoge-real-finite-compatibility-source-audit.md) is being tested on the original marked examples at 2 and 7. The source compares scalar charges; it does not by itself recover the word metric.
 
 ## Two roles, one research queue
 

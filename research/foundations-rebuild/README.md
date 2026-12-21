@@ -182,3 +182,5 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
 
 File new AP-007 proofs here. Keep results about the original marked carrier in the native track; give a cross-track theorem an explicit source, target and proof of compatibility rather than identifying the two constructions by notation.
+
+For the current source comparison, see [how the Alpöge proof relates real and finite data](alpoge-real-finite-compatibility-source-audit.md). This is an audit of what is supplied and what is derived, not a completed transfer.
