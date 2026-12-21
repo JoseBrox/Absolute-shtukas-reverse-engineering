@@ -109,6 +109,14 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 [AP-007.14c](../research/foundations-rebuild/lengths-and-indices-of-integral-products.md) proves that tensoring with a tower acts on lengths through its pure hull. The index of a derived product of isogenies is rank-weighted additive. The ordinary product adds the change in first-Tor lengths between the two pairs. The logarithmically weighted totals are finite on the generated global domain. The full graph supports must be disjoint, and the construction supplies finite-place arithmetic.
 
+## Component lengths and continuous depth profiles
+
+[AP-007.15a](../research/foundations-rebuild/recovering-the-local-laws-from-integral-products.md) uses powers of the tower image product to recover the joint component length law from the integer-window table at one prime. Powers of ordinary quotients then recover fractional depth by moments of a decreasing tail. The tests use the shared component across the disjoint copies.
+
+[AP-007.15b](../research/foundations-rebuild/depth-profiles-of-integral-quotients.md) assigns each integral graph quotient a decreasing depth profile. Ordinary products multiply profiles, reduction cuts them off, and kernels of prime powers retain the truncated torsion part. [AP-007.15c](../research/foundations-rebuild/the-depth-of-the-torsion-correction.md) gives first Tor as the product of those torsion profiles at every depth. Its expected integral computes the index correction.
+
+[AP-007.15d](../research/foundations-rebuild/a-kunneth-formula-at-every-depth.md) recovers the full homology profiles of a bounded derived product. The Künneth sequence remains exact after ordinary tensoring with a third object whose full graph support is disjoint from both. The componentwise formulas are averaged only after multiplication. These laws use the integral data of the signed word realization at each prime.
+
 ## Interface with the native theory
 
 [The moved OR3/K overlap](../research/foundations-rebuild/a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) independently rebuilds the two local charts for the physical swap of axes 1 and 2, and compares their full 181-reader matrices over the integers. The old 85-reader boundary and short repair weights are fixed. The stale detectors and released-head raw addresses fail in the new chart, so the fixed-template obstruction remains distinct.

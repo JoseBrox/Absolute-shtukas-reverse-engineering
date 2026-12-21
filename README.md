@@ -30,6 +30,8 @@ A [finite chart criterion](research/foundations-rebuild/one-pairing-and-one-edge
 
 The [integral graph product](research/foundations-rebuild/derived-products-of-integral-relations.md) now treats arbitrary modifications and torsion on disjoint supports in the signed word realization. First Tor accounts for the gap between a cylinder intersection and the product image, and gives the [correction to the ordinary isogeny index](research/foundations-rebuild/lengths-and-indices-of-integral-products.md).
 
+The [integer-window length table](research/foundations-rebuild/recovering-the-local-laws-from-integral-products.md) now determines conditional depth laws at a fixed prime in that realization. The [depthwise Künneth theorem](research/foundations-rebuild/a-kunneth-formula-at-every-depth.md) tracks which directions survive in a derived product and shows that its sequence stays exact under further ordinary products on disjoint supports.
+
 Neither route is a completed foundation. The [research ledger](mailbox/research-ledger.md) records what's proved within each track and what has actually been transferred.
 
 ## What works, and where it stops

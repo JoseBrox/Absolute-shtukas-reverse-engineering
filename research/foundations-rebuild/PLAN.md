@@ -26,6 +26,8 @@ For the ideas and terminology before the technical steps, see the [short guide](
 
 **Integral product on the signed word realization.** [The tower product](the-product-of-arbitrary-integral-modifications.md) and [graph resolutions](derived-products-of-integral-relations.md) handle arbitrary disjoint integral modifications and torsion. [The length theorem](lengths-and-indices-of-integral-products.md) gives the isogeny-index correction from first Tor. Check any future extension on full graph supports and retain the distinction between the finite image and abstract tensor product.
 
+**Component depth test.** [Integer-window recovery](recovering-the-local-laws-from-integral-products.md) fixes the conditional laws at each prime. [Depthwise Künneth](a-kunneth-formula-at-every-depth.md) fixes the derived homology profiles for disjoint supports. Compare these with any proposed construction on shared marked supports, retaining the common component in the length calculations.
+
 **When to change a definition.** A failed construction or missing proof is not an obstruction to the axioms. If the proposed axioms force a false identity on a required example, document the smallest proved conflict, preserve independent lemmas, and replace the specific primitive responsible. Recheck both the failed example and earlier successful tests.
 
 **Native acceptance test.** [The six-slot routing test](which-or3-receiver-gets-which-graph-landing41.md) now forces two assignments on the fixed short repair and distinguishes the passive permutations with three named depth-two reads. Next derive more of those readings or the repair from the first definitions rather than supplying them. The 85-dimensional old boundary is not reconstructed.

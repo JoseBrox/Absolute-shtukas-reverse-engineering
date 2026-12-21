@@ -171,6 +171,12 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 - [Derived products of integral relations](derived-products-of-integral-relations.md) apply to graph morphisms and torsion subquotients. First Tor measures the difference between a cylinder intersection and the product image.
 - [Lengths and indices of integral products](lengths-and-indices-of-integral-products.md) give the pure-hull length law, the rank-weighted derived index and the correction for the ordinary index.
 
+### Local laws and a Künneth formula at every depth
+
+- [Integer-window recovery](recovering-the-local-laws-from-integral-products.md) determines the joint conditional length law and the fractional depths at one prime.
+- [Depth profiles of quotients](depth-profiles-of-integral-quotients.md) multiply on ordinary products. [The torsion correction](the-depth-of-the-torsion-correction.md) uses the product of the rank-subtracted profiles.
+- [Depthwise Künneth](a-kunneth-formula-at-every-depth.md) computes the profiles of all homology objects of a derived product and preserves its sequence under further disjoint ordinary tensor products.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

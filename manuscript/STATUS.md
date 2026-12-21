@@ -6,7 +6,7 @@
 
 **Separate AP-007 proof record.** The [companion manuscript](foundations-rebuild.md) and its [track ledger](../mailbox/research-ledger.md#ap-007-rebuild) record the geometric rebuild without changing the status of the native marked and arithmetic claims below.
 
-**Latest finite AP-007 results.** The [external integral product](foundations-rebuild.md#external-products-of-integral-graphs) treats arbitrary towers and subquotients in the signed word realization on disjoint graph supports. It gives the first-Tor correction and the derived index law. Products on overlapping supports and archimedean norms on general graph objects remain open.
+**Latest finite AP-007 results.** [Component depth profiles](foundations-rebuild.md#component-lengths-and-continuous-depth-profiles) recover conditional length and fractional-depth laws at one prime. The product, Tor and Künneth formulas apply to the stated signed word realization on disjoint graph supports. The full native comparison and a canonical coupling across primes remain open.
 
 **Current AP-007 checkpoints.** The [alternative plane derivation](../research/foundations-rebuild/repeating-the-four-point-reduction-with-both-errors.md) includes its own repeated compression step; the [four-price disk construction](../research/foundations-rebuild/a-disk-from-four-arithmetic-prices.md) supplies the starting plane from the finite obstruction, with stated arithmetic, integral coefficient, metric and verification inputs. The [primary determinant-one benchmark](../research/foundations-rebuild/an-independent-determinant-one-comparison-fixing-u-w-and-i.md) preserves all named U/W/I rows from supplied data. Neither result proves the full native integral atlas or the external arithmetic theorems.
 
