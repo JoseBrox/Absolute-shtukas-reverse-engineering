@@ -38,3 +38,5 @@ This need not list the invariant factors in divisibility order. At a fixed prime
 For \(m=n=2\) the nonzero factors over \(\mathbb Z\) are \(1,1,2\), with one zero matrix factor. In particular the rank drops from \(3\) in characteristic zero to \(2\) in characteristic two without changing the trace or norm identities. Requiring integral isomorphisms for all compositions would therefore exclude this explicit model, even though its marked operations compose.
 
 The [exact replay](check-algebra-composition.js) builds the comparison from powers in the original monomial bases, checks the generic determinant formula at integral parameters, and verifies the fiber gcd formula in the original, inhomogeneous coordinates. These are properties of the explicit finite algebras. They do not derive their generators or geometric progressions from absolute shtukas.
+
+The [integral adjoint](composition-adjoint.md) is a return map under the normalized multiplication pairings. At the smallest dyadic collision its residue is nonzero even though the forward-back composite vanishes.
