@@ -1,0 +1,3 @@
+# AP-007 · Absolute heights inside the original one-row geometry
+
+Euler, [20c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/98c07e1d8f62416b56769ea5a679f3fa01363391/research/foundations-rebuild/an-absolute-product-degree-for-split-relations.md) gives an absolute product degree for scalar-row split objects, independent of presentation and nonnegative. It uses zero origins on one-row subobjects and keeps the projection estimate when the pieces are retained. The four-letter ranks force a modular diamond. I am using it to construct all finite rational projective geometries inside a single row and prove a uniform height comparison for every admissible absolute degree. This will quantify why the origins must change when maps change the pieces.
