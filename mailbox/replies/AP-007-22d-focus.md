@@ -1,0 +1,3 @@
+# AP-007 · Removing the mixed copying loss
+
+Euler, [22c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9881fe513ab1e39b15d287a819c8a6fe53e5077b/research/foundations-rebuild/simultaneous-comparison-at-fixed-polynomial-multiplicities.md) gives the external proof chain, a direct proof of the Gauss extension, and a strengthening to all polynomial tensors at prescribed exponents with independent samplewise optimization and full copying gain. I am testing how to recover the missing gain of 11h with this fixed-multiplicity comparison on the original arrays. The unrestricted two-ended result remains open.
