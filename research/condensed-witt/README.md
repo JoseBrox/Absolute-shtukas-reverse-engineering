@@ -28,4 +28,6 @@ The [index-two recognition test](recognizing-witt-markings.md) forces both full 
 
 The [cyclic quadratic construction](quadratic-orbit.md) generates the higher integral lattices and both maps from one rank-two object and the series functor on a supplied overlap. The orbit image need not commute with specialization.
 
+The [projective-geometric model](projective-k-theory.md) obtains the integral lattice from equivariant K-theory, with both markings and the composition pullback. It is an independent geometric benchmark, not an identification with an absolute-shtuka overlap.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
