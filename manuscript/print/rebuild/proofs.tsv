@@ -118,6 +118,8 @@ research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md	Exact
 research/foundations-rebuild/a-fourier-test-for-the-common-derivative.md	A Fourier bound on the common copying shape
 research/foundations-rebuild/testing-the-volume-on-one-integral-section.md	One integral section bounds all the prime losses
 research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md	Exact loss retained under primitive row projection
+research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md	Short vector lists with logarithmic geometric excess
+research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md	Tight column groups and the cost of a selected subsequence
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

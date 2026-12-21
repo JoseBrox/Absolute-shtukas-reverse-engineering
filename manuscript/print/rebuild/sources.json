@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 14266,
+      "bytes": 14525,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "f62644f03cedb4d89cd96f6ecf184f5a496fae5de41c245b4b6ef28746769d27"
+      "sha256": "eb0ec6e719f0cf3d42278e9c6a9aafd80b74c81aec87eab325c2e16ab50600f3"
     },
     {
       "bytes": 16985,
@@ -1026,6 +1026,24 @@
       "sha256": "5af2fbb0616d13013dff56fbb3bd8ac73db83c193c5eba081a943b35d7736633"
     },
     {
+      "bytes": 14570,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md",
+      "scope": "repository",
+      "sha256": "460f251fea73ca3b81805f7e65ea918e3f99bceaf1e6872d5197cfb90385a732"
+    },
+    {
+      "bytes": 18007,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md",
+      "scope": "repository",
+      "sha256": "fc2fc4af52f6a686abe47e0dceba363fdd6006e379296ea5dde83742adf17dd0"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1080,25 +1098,27 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "c9ecfa0099080a98871e1c702e57279a0f29407687beeae90d7e61ea2f5c4d60",
-    "manuscript.pdf": "e25eb00bac9eb08963e1f96ca2d3522f68b38b0fd43834cbec5b9d0dbbd5a09c",
-    "manuscript.tex": "07dc0c6a132dc9e621efcb1563c3b1be4e79ce552cdf06cda50382fa368637a6"
+    "combined.md": "c95d9187b6908371aefc097d3a7bbbaef91ece82fd42d8ec34b9b9876ddec2b8",
+    "manuscript.pdf": "1efc0fe3a22c4e50c8e47571db6e89fd85da6b5206e76f48ff8e1199972b184a",
+    "manuscript.tex": "89c5eb9e6a3bc1615f2ef3ed75745ec3a2a358d4fc37e168a17aab970bf38368"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "11f838a2ff75fc2f4936107434f51e72f8cbe7caf7ab9c9635bc86faeb9e8d9b",
+  "source_digest": "b7d2b72b064cbf774aa423d0dd7f44301f251740e9f3999961fa547a3ab9b3b4",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-bridges/witt-varying-middle-kernels.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-fourier-test-for-the-common-derivative.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/how-much-of-a-mixed-index-survives-row-projection.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-seven-exact-count.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/testing-the-volume-on-one-integral-section.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md; the current bytes are recorded in sources.json.",
-    "No immutable GitHub source for research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md; the current bytes are recorded in sources.json."
+    "No immutable GitHub source for research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md; the current bytes are recorded in sources.json."
   ]
 }

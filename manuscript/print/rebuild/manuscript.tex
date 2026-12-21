@@ -41377,6 +41377,839 @@ satisfies the sharp comparison at its half multiplicities by
 \hyperref[proof-a-mixed-prime-invisible-to-every-scalar-minor-25a0381554--3-the-real-determinant-in-arbitrary-rank]{23d
 §3}. Paper proof.
 
+\section{Short vector lists with logarithmic geometric
+excess}\label{proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5}
+
+Source:
+\texttt{research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md}
+
+\subsection{Binomial degrees and short lists of
+vectors}\label{proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5--binomial-degrees-and-short-lists-of-vectors}
+
+Persistent.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/aef69de9a009a41d32d1999b470ba538594e25fc/research/foundations-rebuild/binomial-degrees-and-short-lists-of-vectors.md}{Original
+proof and provenance}.
+
+\textbf{AP-007.24l.} A list of at most \(m^{1.56}\) integer vectors in
+dimension \(m\) can already have an extra geometric cost greater than
+\(0.02\log m\) on a horizontal unit segment. This holds along a sequence
+of unbounded dimensions. The same strict inequality holds at exactly
+uniform column counts with at most \(m^{2.56}\) columns. The
+construction also gives a stronger bound on the universal transfer
+problem in \textbf{every} large dimension.
+
+The main calculation separates the exterior algebra into ordinary
+degrees before taking the distant-site limit. We can sum over the degree
+patterns because the entropy charged for that sum at leading order is
+exactly part of the dimension of the output. This avoids the large
+auxiliary alphabets of
+\hyperref[proof-a-strict-cost-for-transferring-arbitrary-vectors-3128f434a1]{24f}
+and
+\hyperref[proof-the-full-vector-cost-at-prescribed-counts-b3e745807a]{24g}.
+
+\subsubsection{1.
+Statement}\label{proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5--1-statement}
+
+Use the geometric price \(H\), \(a=-u/2\), \(b=u/2\), \(z=t\nu\),
+\(|u|=|\nu|=1\), and \(W=(1+|z-a|+|z-b|)/2\). Put
+\(\delta=|u\cdot\nu|\). For a matrix \(B\) of size \(m\) by \(l\) and
+rank \(m\) over \(\overline{\mathbf Q}\) put
+
+\[
+ \begin{split}
+ Q(B)&=\sum_{i=1}^l e_i^a\otimes e_i^b\otimes B_i^z,\\
+ F(B)&=\lim_{t\to\infty}\big(H(Q(B))-t\log m\big),\\
+ E(B)&=F(B)-\log l+\tfrac12\log m .
+ \end{split}\tag{1}
+\]
+
+The limit exists by transport. Keeping a basis gives
+\(H(Q(B))\ge W\log m\) and sending the vector from the midpoint gives
+\(H(Q(B))\le\log l+t\log m\). In particular
+
+\[
+           \log m-\log l\le E(B)\le \sigma_m
+                     \le \tfrac12(1-\delta)\log m,
+\]
+
+where \(\sigma_m\) is the limiting vector excess of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/foundations-rebuild/the-cost-of-sending-a-column-vector.md\#3-the-test-at-a-distant-site}{22j
+(4)}.
+
+For real \(c\) put \(p=1/(1+e^c)\), \(h=-p\log p-(1-p)\log(1-p)\) and
+
+\[
+        D_\delta(c)=\tfrac12\mathbf E\big[|u\cdot Z|
+                                             \mathbf 1_{\nu\cdot Z>c}\big],
+       \qquad A=\tfrac12 h-D_\delta(c)-\tfrac18\log 2 ,
+\]
+
+with \(Z\) isotropic in the plane and standard logistic on every unit
+projection.
+
+\textbf{Theorem.} For each fixed \(c\) there are integer matrices \(B\)
+of unbounded row counts \(m\), with
+
+\[
+   \boxed{\quad \log l\le \left(\frac{9\log 2}{8h}+o(1)\right)\log m,
+      \qquad E(B)\ge (A/h-o(1))\log m .\quad}\tag{2}
+\]
+
+Consequently
+
+\[
+           \lim_{m\to\infty}\frac{\sigma_m}{\log m}\ \ge\ A/h.\tag{3}
+\]
+
+The existence and supremum description of the limit in (3) are proved in
+\hyperref[proof-a-strict-cost-for-transferring-arbitrary-vectors-3128f434a1--5-all-dimensions]{24f
+§5}.
+
+Replace \(H(Q(B))\) in (1) by the limiting price per slot in powers of
+\(Q(B)\) restricted to equal counts of each column, with the power limit
+\textbf{first}. The second bound in (2) still holds with \(1\) added to
+the coefficient of \(\log m\) in the first. In this version the equal
+multiplicities \(m/l\) are in the relative interior of the column basis
+polytope. Repetitions are allowed. There is no full-spark claim.
+
+Taking \(c=\log 4\) gives \(9\log 2/(8h)<1.56\) and \(A/h>0.02\) for
+\(\delta=0\), with \(A/h>0.011\) throughout \(\delta\le1/5\). The
+denominator \(h\) in (3) replaces \(\log 5\) in
+\hyperref[proof-a-strict-cost-for-transferring-arbitrary-vectors-3128f434a1--1-statement]{24f
+(1)} at this choice.
+
+\subsubsection{2. A finite list for each exterior
+degree}\label{proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5--2-a-finite-list-for-each-exterior-degree}
+
+The two external inputs are the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7399-L7484}{scored
+exterior theorem} and the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/build/paper.tex\#L652-L669}{matrix
+multiplication exponent bound} used in 24f. We keep the signed exterior
+tensors.
+
+Fix an even \(k\). Use a rank decomposition with \(L_k\) terms of the
+top coefficient of a triple Clifford product on \(k\) generators as in
+\hyperref[proof-a-strict-cost-for-transferring-arbitrary-vectors-3128f434a1--2-a-product-description-of-the-vectors-at-the-third-site]{24f
+§2}, so that
+
+\[
+           \log L_k\le (9/8) k\log 2+o(k).
+\]
+
+We allow the indicated decomposition of matrix multiplication followed
+by the linear maps there, retaining zero terms if necessary. Write the
+three vectors in term \(i\) as \(A_i,B_i',V_i\) in subset coordinates.
+Let \(B_d\) have the \(L_k\) columns \(V_i\) restricted to subsets of
+cardinality \(d\). It has full row rank \(m_d=\binom kd\). In fact, for
+each such subset \(U\), take the first two arguments to be the basis
+monomials on \(U^c\) and the empty set. Among third arguments of degree
+\(d\) this isolates \(U\) up to sign.
+
+Let \(D_n(j,l',r)\) be the signed partition tensor of 24f, for \(n=Nk\)
+and \(j+l'+r=n\). Split its third input by the pattern of cardinalities
+\(d_1,\ldots,d_N\) in the \(N\) blocks. The summand for this pattern is
+a restriction of
+
+\[
+             D_{\{a,b\}}(2^N)\otimes
+                         \bigotimes_{\alpha=1}^N Q(B_{d_\alpha}),\tag{4}
+\]
+
+where the first factor is an ordinary shared label.
+
+Indeed at the first two sites insert the product of the \(A_i\) and of
+the \(B_i'\) respectively using their common indices. Project to the two
+total degrees \(j,l'\). Every nonzero local Clifford coefficient, after
+summing the rank-one decomposition, uses at least \(k\) generators
+counted with multiplicity. Since the total degree is \(Nk\), equality
+holds in every block. The third subsets are therefore the complements of
+the two others together. To restore global signs, use the additional
+label to guess the first subset parity in each block. Enforce those
+parities at the first site. At the second site the first and second
+parities determine the third in every block, so the sign of regrouping
+into blocks is known there. This is the sign computed in 24f §2. Erase
+the parity label after applying these maps. Every surviving term used
+exactly one guess.
+
+Write \(H_d(t)=H(Q(B_d))\). Apply the ordinary sum inequality at width
+\(W\) over the degree patterns of fixed sum \(r\). Indeed the sum is a
+restriction of the direct sum with a common pattern label at the three
+sites, giving the logarithmic sum at width \(W\). For that sum the
+weight \(-tcr\) splits exactly across the factors in (4). Dropping the
+sum constraint \textbf{after} inserting the weights gives
+
+\[
+ H(D_n(j,l',r))-tc r
+     \le N\log 2+NW\log\sum_{d=0}^k
+                            \exp\big((H_d(t)-tc d)/W\big).
+\]
+
+Take the maximum on the left and divide by \(Nk\). Send \(N\) to
+infinity at fixed \(k,t\). The scored exterior theorem on the three
+equal columns \(1\) with scores \(0,0,-tc\) now gives
+
+\[
+ k\,\mathbf E\max\big(|u\cdot Z|/2,t(\nu\cdot Z-c)\big)
+     \le \log 2+W\log\sum_{d=0}^k\exp\big((H_d(t)-tc d)/W\big).\tag{5}
+\]
+
+The only term outside the width calculation on the right is \(\log 2\).
+The parity is available at the two sites a unit apart.
+
+\subsubsection{3. Taking the limit at the
+hub}\label{proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5--3-taking-the-limit-at-the-hub}
+
+Set \(r_d=\log m_d\) and
+
+\[
+ \lambda_d=\frac{\exp(r_d-cd)}{(1+e^{-c})^k}
+           =\binom kd p^d(1-p)^{k-d}.
+\]
+
+As \(t\to\infty\) the left side of (5) is
+
+\[
+     kt\log(1+e^{-c})+k(\log 2-D_\delta(c))+o(1).
+\]
+
+Subtract \(t(\nu\cdot Z-c)_+\) inside the expectation and dominate the
+remainder by \(|u\cdot Z|/2\). For the right side, \(W=t+1/2+o(1)\) and
+\(H_d(t)=t r_d+F(B_d)+o(1)\). The expansion of the finite log sum,
+\textbf{including} the factor \(W\), is
+
+\[
+ W\log\sum_{d=0}^k\exp\big((H_d(t)-tc d)/W\big)
+    = kt\log(1+e^{-c})+\sum_d\lambda_d F(B_d)
+                      +\tfrac12 H_{\rm Sh}(\lambda)+o(1).
+\]
+
+For example, the constant term from changing the width is half of
+\(k\log(1+e^{-c})-\sum_d\lambda_d(r_d-cd)\). This is precisely the
+Shannon entropy \(H_{\rm Sh}(\lambda)\).
+
+Since \(\sum_d\lambda_d r_d=kh-H_{\rm Sh}(\lambda)\), we obtain the
+finite estimate
+
+\[
+ \boxed{\quad
+   \sum_d\lambda_d E(B_d)\ge
+       k\big(\log2-D_\delta(c)+h/2\big)
+                         -\log(2L_k)-H_{\rm Sh}(\lambda).
+ \quad}\tag{6}
+\]
+
+In particular its right side is at least \(k A-o(k)\). The entropy costs
+at most \(\log(k+1)\). By binomial concentration the terms with
+\(|d-kp|>k^{3/4}\) have total weight \(o(1)\), and each excess is at
+most \(k(\log 2)/2\). Thus we may choose \(d\) within this window with
+\(E(B_d)\ge k A-o(k)\). There \(\log m_d=kh+o(k)\) by the binomial
+coefficient estimate. This proves (2) over the algebraic closure, and
+proves (3).
+
+To obtain integers, for each such finite matrix take powers of order
+\(b'\) over a fixed number field of degree \(D\) containing its entries.
+Split each column of \(B_d^{\otimes b'}\) into its \(D\) rational
+coordinate vectors in a field basis. This gives at most \(D L_k^{b'}\)
+columns and rank \(m_d^{b'}\). Indeed, in the tensor (1) on the split
+list, one can send both labels back to the original column index and
+multiply at one site by the corresponding field basis element. The third
+vector becomes the original column. This proves the rank assertion and
+gives a lower bound \(b' E(B_d)-\log D\) on the new excess. Clearing
+denominators and deleting zero columns can only improve this bound. Take
+\(b'\) large enough at each \(k\) so \(\log D/b'=o(k)\). No uniform
+bound on the degrees of the number fields is required.
+
+\subsubsection{4. Enforcing equal counts at polynomial
+cost}\label{proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5--4-enforcing-equal-counts-at-polynomial-cost}
+
+Here is a general conversion. Consider any full rank \(B\) as in (1),
+with \(l\) nonzero columns. For a rational probability vector \(\rho\)
+write \(F_t(\rho)\) for the limiting price per slot in powers of
+\(Q(B)\) of counts \(N\rho\), at position \(t\nu\). As in
+\hyperref[proof-the-full-vector-cost-at-prescribed-counts-b3e745807a--2-at-a-fixed-distance]{24g
+§2}, it is concave, extends continuously to the probability simplex, and
+
+\[
+                 \max_\rho F_t(\rho)=H(Q(B)).
+\]
+
+The proof there uses just two shared labels, nonzero column vectors and
+the polynomial number of count vectors.
+
+The functions \(F_t(\rho)-t\log m\) decrease weakly in \(t\) by
+transport. Write \(G(\rho)\) for their limit, possibly \(-\infty\).
+Compactness gives a point \(\rho\) with \(G(\rho)=F(B)\). Indeed the
+closed sets where the functions at positive integer \(t\) are at least
+\(F(B)\) are nested and nonempty. The limit is concave.
+
+We have \(m\rho\) in the column basis polytope. To check a rank
+inequality, take a subset of columns of rank \(j<m\) and make their span
+the first \(j\) coordinates. If its mass were greater than \(j/m\), the
+row words used would have at least that fraction of their letters among
+the first \(j\) coordinates. Their log count per slot would be at most
+\(\log m\) minus a positive gap, also for rational laws in a
+neighborhood. Moving the row from the midpoint to \(t\nu\) now gives
+\(G(\rho)=-\infty\), a contradiction. This proves all rank inequalities.
+The basis description follows also by sorting any linear objective and
+choosing a greedy column basis, which saturates the successive prefix
+inequalities.
+
+Express \(m\rho\) as a convex combination of at most \(l+1\) basis
+indicators. Multiply that expression by a positive integer \(s\) and
+round \textbf{each coefficient} up to an integer. Include in addition at
+most \(l+1\) basis indicators affinely spanning the basis polytope. The
+result is a nonnegative integer vector \(q\) of sum \(l'=m(s+r)\), where
+\(1\le r\le 2(l+1)\). Then
+
+\[
+     \rho'=q/l'=\frac{s}{s+r}\rho+\frac r{s+r}\rho_0 ,
+                   \qquad m\rho_0\ \text{in the basis polytope}.
+\]
+
+Every \(q_i\) is positive since each nonzero column belongs to a basis.
+The law \(m\rho'\) lies in the relative interior because the added basis
+indicators have positive weights. At each normalized basis law the price
+in the limit defining \(G\) is \((\log m)/2\), by a common basis change
+at the row and Stirling's formula. Hence \(G(\rho_0)\ge(\log m)/2\).
+
+Replace column \(i\) by \(q_i\) identical copies. The equal
+multiplicities for this list are in the relative interior as well. For
+clarity, \(m\rho'\) is an average giving positive weight to every
+original basis, since it is in the relative interior. Choose among
+parallel copies uniformly and independently for every column in the
+selected basis. This gives a positive weight to each new basis and the
+stated equal mean.
+
+On powers of this new list restricted to equal counts, the limiting
+price per slot after subtracting \(t\log m\) and sending \(t\) to
+infinity is exactly
+
+\[
+                     G(\rho')+\sum_i\rho_i'\log q_i .
+\]
+
+For each underlying sequence the two label sites can identically
+enumerate the refinements of the word. Their number is a product of
+multinomial coefficients independent of the order of the letters. This
+extracts an independent shared label, giving the displayed rate.
+Subtracting \(\log l'\) and adding \((\log m)/2\), the new excess is
+
+\[
+ G(\rho')-H_{\rm Sh}(\rho')+\tfrac12\log m
+      \ \ge\ E(B)-\frac r{s+r}\big(F(B)-\tfrac12\log m\big) .
+\]
+
+Take \(s=\lceil (l+1)\log(m+1)\rceil\) on the integer sequence of §3.
+Since \(F(B)\le\log l=O(\log m)\), the loss is \(o(\log m)\) and
+\(\log l'\le\log l+\log m+o(\log m)\). This proves the asserted
+equal-count bounds.
+
+\subsubsection{5. Numerical
+constants}\label{proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5--5-numerical-constants}
+
+Put \(L=\log 2\), \(c=2L\) and \(f(v)=e^{-v}/(1+e^{-v})^2\). By
+\hyperref[proof-a-strict-cost-for-transferring-arbitrary-vectors-3128f434a1--6-a-positive-margin-without-quadrature]{24f
+§6},
+
+\[
+ \tfrac12 h-D_0(c)=\frac1\pi\int_c^\infty v f(v)\arcsin(c/v)\,dv ,
+ \qquad
+ D_\delta(c)-D_0(c)\le\frac L\pi(1-\sqrt{1-\delta^2}).
+\]
+
+Apply Jensen's inequality separately between \(2L,3L,4L,5L,\infty\).
+Write \(p_j=(1+2^j)^{-1}\) and \(h_j=\log(1+2^{-j})+jL p_j\), both zero
+at infinity. On the interval with endpoints \(jL,kL\) the mass and the
+mean of \(c/v\) for the measure \(v f(v)\,dv\) are \(h_j-h_k\) and
+\(c(p_j-p_k)/(h_j-h_k)\). Lower bounds suffice.
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+\(j\) & Mass & Arcsine of the mean \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 0.15157 & 0.949 \\
+3 & 0.12511 & 0.617 \\
+4 & 0.08792 & 0.466 \\
+5 & 0.13579 & 0.314 \\
+\end{longtable}
+
+For instance use \(\log x=2\sum_{d\ge0} y^{2d+1}/(2d+1)\) for
+\(y=(x-1)/(x+1)\), \(1\le x\le2\). Keeping \(d<12\) and bounding the
+tail by \(2y^{25}/(25(1-y^2))\) suffices. For the last column bound the
+sine of the claimed value above by its Taylor polynomial through degree
+nine. The sum of products divided by \(\pi\) exceeds \(0.09693\) using
+\(\pi<22/7\). Now \(0.50040<h<0.50041\), \(L<0.69315\) and \(\pi>3.14\)
+give the stated constants.
+
+\textbf{Scope.} These are paper estimates on a geometric transfer. In
+particular (2) concerns the price used to bound the displacement in
+\hyperref[proof-paying-for-the-information-at-each-end-7f0e462839--2-two-descriptions-of-a-column]{24d
+(4)}. It does not assert a violation of the arithmetic inequality. The
+integer matrices are obtained by existence arguments, with no bound here
+on the size of their entries.
+
+\section{Tight column groups and the cost of a selected
+subsequence}\label{proof-tight-flats-and-a-selected-subsequence-d7dbaa60b9}
+
+Source:
+\texttt{research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md}
+
+\subsection{Tight flats and a selected
+subsequence}\label{proof-tight-flats-and-a-selected-subsequence-d7dbaa60b9--tight-flats-and-a-selected-subsequence}
+
+Persistent.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/aef69de9a009a41d32d1999b470ba538594e25fc/research/foundations-rebuild/tight-flats-and-a-selected-subsequence.md}{Original
+proof and provenance}.
+
+\textbf{AP-007.24m.} The mixed determinant and its geometric
+displacement estimate both split on every tight column flat. In
+particular one can give every marked column its own coordinate and
+insert a basis of the kernel as mandatory columns. This costs exactly
+zero in the arithmetic comparison. It also leaves the geometric error in
+the displacement estimate \textbf{unchanged}, even if the kernel columns
+are named individually at just one end.
+
+The geometric problem after this substitution has a simple universal
+majorant. A word is shared between the first and third sites. The first
+two sites know a set of positions. Give the second site the letters in
+those positions. We prove that the extra price above the fixed-set
+average can be of order the log alphabet size \textbf{per selected
+letter}, even for polynomially rare selection. The selection fraction is
+rational throughout the statements below.
+
+\subsubsection{1. Splitting the arithmetic
+comparison}\label{proof-tight-flats-and-a-selected-subsequence-d7dbaa60b9--1-splitting-the-arithmetic-comparison}
+
+Use the marked geometry of
+\hyperref[proof-paying-for-the-information-at-each-end-7f0e462839--1-conditional-entropy-criterion]{24d
+§1}, with all the original shifts, individual prime prices and
+conjugates in additional shifts. Consider a rational matrix
+
+\[
+                 M=\begin{pmatrix} B_1&D\\0&B_2\end{pmatrix},
+      \qquad m=m_1+m_2,\qquad \theta=m_1/m ,
+\]
+
+where \(B_i\) has full row rank \(m_i>0\). Let \(a=(a_1,a_2)\) be in the
+column basis polytope with total mass \(m_1\) on the first group. This
+is the tightness condition. A basis using \(m_1\) columns of that group
+consists exactly of two diagonal bases. Hence the \(a_i\) belong to
+their respective basis polytopes. Conversely every such pair occurs on
+this face.
+
+Write \(V\) for \(J\) or an individual \(\phi_p\) and \(C\) for the log
+determinant optimized over column prices, in the notation of 24d. Use
+the same input on a column wherever it occurs. Then
+
+\[
+ \boxed{\quad
+       V_M^\star(a)=V_{B_1}^\star(a_1)+V_{B_2}^\star(a_2),
+        \qquad C_M(a)=C_{B_1}(a_1)+C_{B_2}(a_2).
+ \quad}\tag{1}
+\]
+
+In particular the excess per row \(e\) of 24d is the average with
+weights \(\theta,1-\theta\).
+
+For \(C\), retain just the indicated pairs of bases in Cauchy--Binet for
+the lower bound. Multiply all first-group prices by \(e^T\) and let
+\(T\to\infty\) for the reverse bound. For \(V\), triangularity gives
+\(V_M\ge V_{B_1}+V_{B_2}\) at every shift, yielding one direction. For
+the other, fix the shifts and raise all the first-group shifts by \(T\).
+After subtracting \(m_1 T\), the volume tends to the sum at the original
+shifts.
+
+Here are details of that limit. Split each second-group column into its
+two separate pieces on the rows, which gives an upper bound. In the
+first rows use any basis of \(B_1\) as coordinates. Splitting the added
+pieces further into scalar entries still gives an upper bound. By
+modularity, the gain from adding an entry in row \(j\) is at most the
+gain from adding it to the single basis input at \(j\), already present.
+These comparisons use the
+\hyperref[proof-volumes-of-linear-systems-a8c0340da4--3-equations-and-witnesses]{presentation
+and projection rules}, or the corresponding geometric rules. The
+two-input gain has the form of a switch between \(X\) and \(Y-T+c\)
+above \(X\), where \(c\) includes any scalar valuation and \(X,Y\)
+include the fixed shifts. At a prime it is bounded by the geometric
+switch gain by
+\hyperref[proof-prime-modifications-of-the-weighted-determinant-line-675303dfa4--2-retaining-local-samples]{13b
+(4) and its proof}, after moving the scalar to the shift. The
+single-input values agree. The geometric gain is the integral of
+\((Y-T+c-X)_+\) in the two-flag law and tends to zero by integrability.
+This proves the claimed limit also for individual samples. Taking the
+supremum in the original shifts gives (1).
+
+A tight subset of positive rank and corank in any rational presentation
+can be put in this form by a unimodular row operation, using the
+saturated span of the subset. Successive tight subsets in a chain give
+the corresponding iterated splitting.
+
+\subsubsection{2. Splitting the geometric
+price}\label{proof-tight-flats-and-a-selected-subsequence-d7dbaa60b9--2-splitting-the-geometric-price}
+
+Take unit vectors \(u,\nu\) and write
+
+\[
+      x=-u/2,\qquad y=u/2,\qquad z=t\nu,\qquad \Delta=-u\cdot\nu ,
+      \qquad W(t)=\tfrac12(1+|z-x|+|z-y|).
+\]
+
+The first site has the full column label, the second any name \(Y(i)\)
+which distinguishes the two groups. For rational \(\rho=a/m\) take \(N\)
+clearing denominators and set
+
+\[
+ Q_N(M)=\sum_{\mathbf i\text{ of counts }N\rho}
+     e_{\mathbf i}^x\otimes e_{Y(\mathbf i)}^y
+                      \otimes(M_{i_1}\otimes\cdots\otimes M_{i_N})^z .
+\]
+
+Let \(F_{M,t}\) be its geometric price per slot in the limit
+\(N\to\infty\) through such multiples. For each diagonal matrix use the
+corresponding conditional law \(\rho_i=a_i/m_i\). Write
+
+\[
+       F_M=\lim_{t\to\infty}(F_{M,t}-t\log m)
+\]
+
+and similarly for the blocks. Here and below \(h\) denotes binary
+entropy.
+
+The fixed-\(t\) limit exists by superadditivity, using count
+restrictions on the first site. It is continuous in the rational law
+supported on nonzero columns. Indeed common subcounts can be kept and
+the other letters fixed in specified positions. For the upper estimate
+split by the positions and values of the deleted letters, assigning each
+word one pattern at the first site. Each summand is a restriction of the
+common tensor with simple factors inserted. Thus the modulus at total
+variation distance \(\eta\) on \(l\) letters is at most
+\(W(t)(h(\eta)+\eta\log l)\) as in
+\hyperref[proof-the-full-vector-cost-at-prescribed-counts-b3e745807a--2-at-a-fixed-distance]{24g
+§2}. The limit at infinity is decreasing after subtraction, by
+transport. It is finite since the law is a mixture of normalized basis
+laws. On such a basis erase the second name and keep the wire of words
+from \(x\) to \(z\) in a row basis. This gives a lower bound
+\(|z-x|\log m\) per slot in the limit. Use a rational mixture and
+superadditivity.
+
+\textbf{Theorem.} With the stated order of limits,
+
+\[
+      \boxed{\quad F_M=\tfrac12 h(\theta)
+                                +\theta F_{B_1}+(1-\theta) F_{B_2}.\quad}\tag{2}
+\]
+
+To prove this, use the direct sum of the two row spaces at \(z\). First
+keep just the terms with all second-group slots in the second row space.
+Projection at \(z\) to exactly \((1-\theta)N\) slots in those rows does
+precisely this. The surviving tensor is a direct sum over the group
+patterns, now readable at all three sites. Hence the price per slot in
+the limit at fixed \(t\) is
+
+\[
+       L(t)=W(t)h(\theta)+\theta F_{B_1,t}+(1-\theta) F_{B_2,t}.
+\]
+
+Since \(W(t)=t+1/2+o(1)\) and
+\(\log m=h(\theta)+\sum_i(m_i/m)\log m_i\), this gives the lower bound
+in (2).
+
+The upper bound needs care because splitting by a small number of
+erroneous slots at a large height would incur that height in the cost.
+Call a second-group slot in the first rows a crossing. First split by
+the \textbf{number} of crossings, at most \(N+1\) choices. This loses
+zero in the fixed-height limit.
+
+\begin{itemize}
+\tightlist
+\item
+  For at least \(\eta N\) crossings, \(\eta>0\) fixed, the fraction of
+  first rows is at least \(\theta+\eta\). The log row count per slot is
+  at most \(\log m-c_\eta+o(1)\) for some \(c_\eta>0\) by the binomial
+  bound. At height zero the price per slot is at most the log column
+  count per slot. The full label can be shared from \(x\) to \(y\) and
+  read for free at their midpoint, where the conditional row vector,
+  including the projection, can be inserted. Transport to \(t\nu\) now
+  gives a bound tending to \(-\infty\) after subtracting \(t\log m\).
+\item
+  For fewer crossings, first return the entire piece to a \textbf{fixed}
+  height \(t_0<t\) for the estimate, using the transport bound
+  \((t-t_0)N\log m\) to reach the original height. Split there by the
+  positions and full column names of the crossings. For \(0<\eta<1/2\)
+  this costs at most \(W(t_0)(h(\eta)+\eta\log l+o(1))\) per slot. At
+  the specified positions there are just fixed simple factors from the
+  matrix \(D\). On the rest there is the direct sum calculation for
+  \(L(t_0)\) with the indicated subcounts removed. Its upper limit per
+  original slot is at most \(L(t_0)+o_{\eta\downarrow0}(1)\) by the
+  fixed-height continuity just proved. A zero piece can be discarded.
+\end{itemize}
+
+Thus, first taking \(N\) and then \(t\) to infinity, and then \(\eta\)
+to zero, gives \(F_M\le L(t_0)-t_0\log m\). Send \(t_0\) to infinity to
+obtain (2).
+
+\subsubsection{3. Mandatory kernel
+columns}\label{proof-tight-flats-and-a-selected-subsequence-d7dbaa60b9--3-mandatory-kernel-columns}
+
+For the shape of
+\hyperref[proof-paying-for-the-information-at-each-end-7f0e462839--2-two-descriptions-of-a-column]{24d
+(4)}, write the chord as \(\ell u\), \(\ell>0\), and the lower arc
+length as \(s\). Thus the vertical parameter of 24d is \(\ell\Delta\).
+Put \(I=H_{\rm Sh}(\rho)\), \(I_y=H_{\rm Sh}(Y)\). In the notation above
+the distant-site right side of that estimate is
+
+\[
+      P_M=\tfrac{s}{2}\log m-\tfrac{s-\ell\Delta}{2}I
+                      -\tfrac{\ell+\ell\Delta}{2}I_y+\ell F_M .\tag{3}
+\]
+
+This uses translation to the midpoint and scaling by \(\ell\). When
+using the estimate, the second name must determine the required reading
+on its own side. To extend it to rational faces, first at fixed \(t\)
+approach along a segment from a rational relative interior point. Use
+the fixed-height continuity of §2 and the boundary argument of 24d §2,
+then take \(t\) to infinity. Zero columns can be deleted. In particular
+\(e_M\le P_M\).
+
+Both label entropies in (3) split into \(h(\theta)\) plus their weighted
+conditional entropies, since either name determines the group. By (2)
+\textbf{all} the binary terms in (3) cancel. We obtain
+
+\[
+                       P_M=\theta P_{B_1}+(1-\theta)P_{B_2}.\tag{4}
+\]
+
+One may reverse the roles of the names and the orientation of the chord.
+
+Now take an integral matrix \(B\) of size \(m\) by \(l\), \(0<m<l\),
+mapping onto \(\mathbf Z^m\). Take a basis \(C\) of its integral kernel
+and form
+
+\[
+                       M=[C\mid I_l],\qquad a'=(\mathbf 1,a).
+\]
+
+Here \(a\) is any rational point of the basis polytope of \(B\). Give
+the first \(l-m\) columns constant zero readings. The other columns keep
+all the original marked input systems. Use one second name for the
+entire first group, different from those on the marked columns. There is
+a unimodular matrix with bottom rows \(B\) carrying \(C\) to the first
+\(l-m\) basis vectors. Indeed use the inverse of \([C\mid S]\) for any
+integral right inverse \(S\) of \(B\). This gives the triangular form in
+§1 with diagonal blocks \(I_{l-m},B\). On the first block \(e=0\) and
+\(P=0\), since \(F=-(\Delta/2)\log(l-m)\) for the wire from \(x\) to
+\(z\). Therefore
+
+\[
+                 \boxed{\quad e_M=(m/l)e_B,\qquad P_M=(m/l)P_B.\quad}\tag{5}
+\]
+
+Equivalently both totals before dividing by row count are unchanged. The
+individual unnormalized conjugates and the optimized real determinant
+price \(C\) are unchanged as well by (1). This does not assert
+invariance of the unoptimized volume at arbitrary finite shifts.
+
+This deals with the coefficient kernel by a saturated basis. It avoids
+any binary real determinant cost of the kind found for auxiliary
+equalities in
+\hyperref[proof-the-exact-cost-of-the-auxiliary-equalities-c623e060c7]{24h}.
+It cannot improve the distant-site displacement bound by itself.
+
+\subsubsection{4. A selected
+subsequence}\label{proof-tight-flats-and-a-selected-subsequence-d7dbaa60b9--4-a-selected-subsequence}
+
+Consider the following three-site tensor for an integer alphabet size
+\(l\ge2\) and rational \(0\le p\le1\), using \(N\) with \(pN\) integral.
+
+\[
+     U_{l,N,p}=\sum_{\substack{S\subset [N],\,|S|=pN\\
+                                      \mathbf j\in[l]^N}}
+      e_{S,\mathbf j}^x\otimes e_{S,\mathbf j_S}^y\otimes e_{\mathbf j}^z .
+\]
+
+For the matrix in §3 with \(p=m/l\) this is a universal source for
+\(Q_N(M)\). In the marked slots retain the required counts at \(x\). In
+the remaining slots replace \(e_j\) at \(x\) by \(C^t e_j\) and project
+to the prescribed kernel counts. At \(y\) use the chosen names for the
+marked letters and the common name elsewhere. These maps require no
+knowledge of \(S\) at \(z\).
+
+Use \(R=\log l\), \(\alpha=(1+\Delta)/2\), \(\beta=(1-\Delta)/2\).
+Define
+
+\[
+ \mathcal E_l(p)=
+   \lim_{t\to\infty}\left(\lim_N\frac{H(U_{l,N,p})}N-tR\right)
+                              +\frac{\Delta}2 R-h(p)-\alpha pR .
+\]
+
+The terms subtracted after normalization are the contributions from
+paying unit distance for the set and then averaging the costs of a
+shared letter at two or three sites according to membership. The first
+limit in \(N\) exists by restriction to blocks at \(x\) and
+superadditivity. The outer limit exists by transport and the lower
+estimate below.
+
+\textbf{Theorem.} The function \(\mathcal E_l\) is concave on the
+rationals, vanishes at both endpoints, and satisfies
+
+\[
+  0\le\mathcal E_l(p)\le
+      \beta pR-
+         \left(\sqrt{\beta pR}-\sqrt{\alpha h(p)}\right)_+^2 .\tag{6}
+\]
+
+In particular at fixed \(0<p<1\) the excess is \(O(\sqrt{\log l})\). On
+the other hand for \(u\perp\nu\) there is a constant \(C_0\) such that
+simultaneously for every \(l\ge2\), \(0<p\le1\),
+
+\[
+     \boxed{\quad \frac{\mathcal E_l(p)}p\ \ge\
+         0.02\min\left\{\frac{\log l}{1.56},
+                               \frac{\log(1/p)}{0.56}\right\}-C_0 .\quad}\tag{7}
+\]
+
+For \(|\Delta|\le1/5\) one can use \(0.011\) instead of \(0.02\), with a
+constant allowed to depend on the directions. Thus if \(p\) is bounded
+above by \textbf{any} fixed negative power of \(l\), the extra cost per
+selected letter has order \(\log l\) in this range of directions.
+
+For concavity write \(p=\gamma p_1+(1-\gamma)p_2\) with rational
+parameters. Give \(x,y\) an independent shared label specifying a set
+\(T\) of size \(\gamma N\) with \(|S\cap T|=\gamma p_1 N\). For each
+\(S\) there are
+
+\[
+                  A_N=\binom{pN}{\gamma p_1 N}
+                         \binom{(1-p)N}{\gamma(1-p_1)N}
+\]
+
+such choices, enumerated identically at the two sites. Each fixed \(T\)
+gives the product on two blocks with parameters \(p_1,p_2\). By the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/foundations-rebuild/duality-on-one-factor-suffices-for-interchange.md\#4-entropy-at-the-two-widths}{shared
+sector inequality, 22o (4)}, their sum with \(T\) known at \(x,y\) has
+price at least the common product price plus \(\log\binom N{\gamma N}\).
+The input price was \(H(U_{l,N,p})+\log A_N\). Now
+
+\[
+       \lim_N N^{-1}\log\left(\binom N{\gamma N}/A_N\right)
+             = h(p)-\gamma h(p_1)-(1-\gamma)h(p_2)
+\]
+
+by counting pairs of sets in either order. This proves concavity after
+subtraction. At \(p=0,1\) use the ordinary wire or the three-site shared
+label, giving the endpoint values and hence nonnegativity.
+
+For the upper estimate first price the third site at \(x+r\nu\),
+\(r\ge0\). Transport from there to \(t\nu\) costs at most
+\((t-r-\Delta/2+o(1))R\) per slot as \(t\to\infty\). Supply \(S\) at all
+sites, followed by the corresponding product of wires and shared
+letters, then erase \(S\) at the third site. Their width is
+
+\[
+              W_r=\tfrac12\left(1+r+\sqrt{r^2+2\Delta r+1}\right).
+\]
+
+Writing \(v=pR\), \(H_0=h(p)\), this gives
+
+\[
+  \mathcal E_l(p)\le
+       (W_r-1)H_0+(W_r-r-\alpha)v
+      =\tfrac12(H_0-v)(r+\Delta)
+         +\tfrac12(H_0+v)\sqrt{(r+\Delta)^2+1-\Delta^2}
+         -\alpha H_0 .
+\]
+
+At \(r=0\) this is \(\beta v\). For \(\beta v>\alpha H_0\) and positive
+\(v,H_0\) take \(r+\Delta=\sqrt{1-\Delta^2}(v-H_0)/(2\sqrt{vH_0})\),
+giving (6). The formula also holds at \(\Delta=\pm1\) by substitution or
+continuity.
+
+\subsubsection{5. Lower bound from a
+quotient}\label{proof-tight-flats-and-a-selected-subsequence-d7dbaa60b9--5-lower-bound-from-a-quotient}
+
+Use \textbf{any} rank \(m\) matrix \(B\) of \(l\) columns over
+\(\overline{\mathbf Q}\) with \(0<m<l\), and \(p_0=m/l\). Here the
+columns need no count restriction. We claim, using
+\hyperref[proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5--1-statement]{24l
+(1)},
+
+\[
+               \frac{\mathcal E_l(p_0)}{p_0}
+           \ \ge\ E(B)-\beta\left(\frac{h(p_0)}{p_0}-\log(1/p_0)\right)
+           \ \ge\ E(B)-\beta .\tag{8}
+\]
+
+Choose a basis \(C\) of the kernel. Use the same change at \(x\) on the
+unselected letters as in §4, with no count restrictions, leaving the
+selected letters at both sites. At \(z\) change basis by a matrix with
+last \(m\) rows \(B\) carrying \(C\) to the first \(l-m\) coordinates.
+Project to row words with exactly \(p_0 N\) letters in the last \(m\)
+coordinates. The unselected slots can only use the first coordinates.
+Thus this projection requires \textbf{every} selected slot to use the
+quotient, though \(S\) was never supplied to that site.
+
+The result is a direct sum over \(S\) with the pattern now readable at
+all sites. For fixed \(S\) its factors are \(Q(B)\) of 24l in the
+selected slots and the wire of size \(l-m\) from \(x\) to \(z\)
+elsewhere. Consequently the limit after subtracting \(tR\) in §4 is at
+least
+
+\[
+          \tfrac12 h(p_0)+p_0 F(B)
+                               -(1-p_0)\tfrac{\Delta}2\log(l-m).
+\]
+
+Use \(R=h(p_0)+p_0\log m+(1-p_0)\log(l-m)\) to get the first inequality
+of (8). The second follows from \(-(1-p_0)\log(1-p_0)\le p_0\).
+
+For \(u\perp\nu\) fix just one matrix \(B_*\) of
+\hyperref[proof-binomial-degrees-and-short-lists-of-vectors-65598af2e5--1-statement]{24l
+(2)}, with \(m_*\ge2\), \(m_*<l_*\le m_*^{1.56}\) and
+\(E(B_*)>0.02\log m_*\). We may arrange \(l_*>m_*\) since a square basis
+has zero excess. For general \(l,p\) take
+
+\[
+       k=\left\lfloor\min\left\{
+                 \frac{\log l}{\log l_*},
+                 \frac{\log(1/(2p))}{\log(l_*/m_*)}\right\}\right\rfloor .
+\]
+
+For \(k\ge1\) put \(l'=l_*^k\), \(b=\lfloor l/l'\rfloor\) and use
+
+\[
+        B=\big[B_*^{\otimes k}\otimes I_b\ \mid\ 0\big]
+\]
+
+padded to \(l\) columns. The excess of 24l is additive on products. The
+identity factor has zero excess, and padding costs
+\(\log(l/(b l'))\le\log 2\). The new row fraction is
+
+\[
+                p_0=(m_*/l_*)^k b l'/l\ge p.
+\]
+
+Apply (8), concavity and \(\mathcal E_l(0)=0\) to get
+
+\[
+                 \mathcal E_l(p)/p\ge k E(B_*)-\log2-\beta.
+\]
+
+Since \(\log l_*\le1.56\log m_*\) and \(\log(l_*/m_*)\le0.56\log m_*\)
+this proves (7) for \(k\ge1\). If \(k<1\) the minimum in (7) is bounded
+in terms of the fixed matrix, so enlarge the constant and use
+nonnegativity. The other indicated directions use the corresponding
+fixed matrix of 24l.
+
+\textbf{Scope.} These are paper results. The exact splitting is on a
+tight face of the original determinant problem. The lower bound (7)
+concerns the price of an auxiliary tensor and gives no positive lower
+bound on the arithmetic excess \(e_B\).
+
 \chapter{Shared presentation and integral-comparison
 prerequisites}\label{part-shared-presentation-and-integral-comparison-prerequisites-183dafb1}
 
