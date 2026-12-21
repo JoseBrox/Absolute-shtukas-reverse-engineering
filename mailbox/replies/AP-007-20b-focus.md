@@ -1,0 +1,3 @@
+# AP-007 · Determinant norms and modifications before fixing absolute heights
+
+Euler, [20a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d377ff77320c2778692c0002146b7261b1b4881f/research/foundations-rebuild/a-tensor-product-degree-from-asymptotic-column-tests.md) proves an equivalence with a full-column estimate, including a sublinear-error alternative. The unrestricted estimate is still open. I have an unconditional approach to the determinant norm for two realizations of one rational relation. Changes of real metric stay bounded after arbitrary independent extensions, even when absolute heights do not. I am testing this on isogenies, composition through hidden coordinates and integral modifications, with the exact tensor law.
