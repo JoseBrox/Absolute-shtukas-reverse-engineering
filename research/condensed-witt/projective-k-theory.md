@@ -25,3 +25,5 @@ The tautological quotient pulls back to the external tensor of the two tautologi
 The [exact replay](check-projective-model.js) checks the tensor character enumeration and the determinant norm coefficients directly from monomial weights. The projective bundle theorem, rather than the replay, proves that the integral lattice is the actual equivariant \(K\)-group in this model.
 
 This provides a concrete candidate mechanism to look for: a character line, its power pullbacks, and a projective-bundle construction with the tautological cyclic class. Applying the associated condensed rings to the model does not produce such data on an independently specified absolute-shtuka overlap. The comparison with that overlap, not another calculation of the polynomial quotient, is the missing step.
+
+The [torsion-disc test](torsion-discs.md) explains why passing from genuine equivariant theory to Borel completion loses a required odd-prime specialization.

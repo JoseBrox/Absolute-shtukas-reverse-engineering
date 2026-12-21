@@ -30,4 +30,6 @@ The [cyclic quadratic construction](quadratic-orbit.md) generates the higher int
 
 The [projective-geometric model](projective-k-theory.md) obtains the integral lattice from equivariant K-theory, with both markings and the composition pullback. It is an independent geometric benchmark, not an identification with an absolute-shtuka overlap.
 
+The [torsion-disc test](torsion-discs.md) rules out identity completion as a global substitute. It describes the missing odd-prime fiber and the exact local compatibility under power pullback.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
