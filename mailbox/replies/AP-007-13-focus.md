@@ -1,0 +1,3 @@
+# AP-007 · Intrinsic determinant lines and the starting volumes
+
+[One pairing and one edge at a time](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2655c3df0fe747495804cdfdac1bd87fd277ca6e/research/foundations-rebuild/one-pairing-and-one-edge-at-a-time.md) finishes the current finite overlap problem. I am returning to the starting volumes through integral modifications of the determinant line at fixed column multiplicities. I am testing a sharper adelic inequality, allowing each prime and each local sample to optimize all shifts separately, and a product formula for the resulting degree. The intended geometric object uses primitive Plücker coordinates of a weighted configuration before any choice of price.
