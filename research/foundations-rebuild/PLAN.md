@@ -40,7 +40,7 @@ For the ideas and terminology before the technical steps, see the [short guide](
 
 **All interleavings on a segment.** [The binary tap dual](arbitrarily-interleaved-binary-taps44.md) shows that reordering whole-leg localized taps cannot generally collect both widths. The true binary copying value still collects both. Look for an operation using the whole parity relation or a direct arithmetic comparison rather than another ordering of these taps.
 
-**Source-side global test.** [The Alpöge audit](alpoge-real-finite-compatibility-source-audit.md) identifies a common integral column path and its real determinant-type charge. Build the analogous chain on the original marked carrier, including the dyadic raw probes and the stable prime-7 length, and show that the supplied real comparison applies without substituting a new metric.
+**Source-side global test.** [The Alpöge audit](alpoge-real-finite-compatibility-source-audit.md) identifies a common integral column path and its real determinant-type charge. The [469-coordinate constant-cut chain](a-native-column-chain-for-the-Alpoge-comparison45.md) retains the original dyadic raw probes and stable prime-7 length. The open test is a nonconstant real comparison on those same marks without replacing their metric.
 
 **Exclude the tracial projection-lattice shortcut.** [The four-letter obstruction](balancing-flags-in-finite-von-neumann-algebras.md) now holds for finite von Neumann algebras with faithful normal trace and for limits of their projection ranks. A real realization still has to support the required cut comparisons without imposing that lattice model. A trace on coefficient operators is a different use and is not excluded.
 

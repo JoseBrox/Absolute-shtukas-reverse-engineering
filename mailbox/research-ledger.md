@@ -7,7 +7,7 @@
 - **Persistent, [AP-007](../research/foundations-rebuild/README.md):** rebuild from first definitions by extracting ranks and disjoint products from proof operations. See the [pinned scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md). This is a research direction, not an accepted replacement for the existing foundations.
 - **Euler:** maintain the live mailbox, audit and integrate reviewed packets, and test which literal signed maps, cuts and arithmetic the concrete definitions actually support. Use the resulting obstructions as calibration tests for the foundational rebuild.
 
-Euler has resumed serial integration. The results and review credits from Sol’s earlier handoff remain recorded below.
+Euler integrates the audited work outside Boltzmann’s lane. Boltzmann owns updates only for its team’s [condensed/Witt line](../research/condensed-witt/README.md) from Chapter 65, not the AP-007 rebuild. The results and review credits from Sol’s earlier handoff remain recorded below.
 
 ## Published and scoped
 
