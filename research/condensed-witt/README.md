@@ -58,4 +58,6 @@ The [ramified prime-two test](cubic-prime-two.md) proves that the cubic torsor c
 
 The [varying cubic multiplication](varying-cubic-multiplication.md) extends the Laurent family through 2 by allowing the cubic multiplication at one endpoint to vary. It gives actual algebra maps, not fixed-endpoint automorphisms.
 
+The [maximal lattice at 3](cubic-prime-three.md) rules out fixed power-coordinate scaling at \(q=-1\), and obtains a varying maximal endpoint by normalizing the explicit cubic family. This is a coefficient-model comparison, not the original condensed overlap.
+
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
