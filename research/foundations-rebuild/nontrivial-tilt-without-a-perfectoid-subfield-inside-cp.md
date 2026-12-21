@@ -65,7 +65,7 @@ This follows by the binomial theorem and iteration, since for a fixed number of 
 
 The compatible residues give an element of tilt value $1/e_0$. Sending $t$ to it and using the copy of the perfect residue field $k$ gives the asserted isometric embedding by perfection and completeness. The tilt value group lies in that of $K$ by taking sharps and now contains $e_0^{-1}\mathbf Z[1/p]$, the entire group of the union, unchanged by completion. The residue field embeds into $k$ by the initial residue projection and contains $k$.
 
-## 4. Explicit equations from Cais–Davis–Lubin
+## 4. Explicit equations
 
 This recurrence is that of [Cais–Davis–Lubin, *A characterization of strictly APF extensions*, Example 4.2, p. 428](https://www.numdam.org/article/JTNB_2016__28_2_417_0.pdf#page=13), with indices shifted by one. The choice below $a_n=n+1$ is exactly their example (1), with $s_j=j$ and $j=n+1$. They prove bounded upper breaks and failure of the APF property. We use the derivative criterion and the compatible-power argument above, not an implication from non-APF alone.
 

@@ -230,3 +230,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Transport the first scalar action to the actual internal probes.** [The signed split maps](internal-faithful-action-on-the-named-first-probe.md) and divided depth transition preserve the named internal probes at 2 and 7. A ramified model still prevents a faithful action on the old literal $p$-point subset.
 
 **Separate nontrivial tilt from a Fontaine relation even inside the completed algebraic closure.** [The tower test](nontrivial-tilt-without-a-perfectoid-subfield-inside-cp.md) uses the Cais–Davis–Lubin Eisenstein tower and proves its completion has nontrivial tilt but no perfectoid subfield. It is an ordinary field control, not a native component.
+
+**Recognize when a degree-$p$ tower has nontrivial tilt.** [The tower criterion](when-a-ramified-tower-has-nontrivial-tilt.md) uses the truncated derivative orders alone to decide the mathematical condition. The reconstruction then uses the transition polynomials to recover the field. This is not a finite algorithm or a classification of fields by their numerical ramification data.
