@@ -24,4 +24,20 @@ Its comparison to the constant target is integral, with basis matrix \(\operator
 
 The two marked Witt maps in this explicit model still use the same relative scalar \(q\) on the coefficient line, by the [trace and norm formulas](trace-norm-overlap.md). At \(q=-1\) over \(\mathbb F_3\), the index-two Witt algebra has polynomial \((T-1)(T+1)\) and is split, whereas at \(q=1\) it has polynomial \((T-1)^2\) and is not reduced. The normalized cubic coefficient endpoint has nonreduced special fiber in both cases. The splitting test concerns the Witt algebra, not the coefficient order.
 
+## Fixed endpoints retain only the original three transports
+
+The linear transformations \(S_{1+\pi s}\) need not respect the multiplication. Over any flat \(A\)-algebra, \(S_q\) is a ring automorphism of the fixed maximal order exactly when \(q^3=1\) and \(q=1+\pi s\). Necessity of \(q^3=1\) follows by applying \(S_q\) to \(a^3=2\), since 2 is a unit. Conversely, on the generic power basis this condition makes \(S_q\) an algebra map, and the lattice calculation extends it and its inverse integrally. Because the lattice is finite free, equality of the products after inverting \(\pi\) implies equality before inverting it.
+
+The ring equation in the regular coordinate \(s\) must first be divided by \(\pi^3\) on flat bases. Its flat closure in that coordinate has equation
+\[
+  \frac{(1+\pi s)^3-1}{\pi^3}
+  =s^3-\pi\zeta_3^{-1}s^2-\zeta_3^{-1}s
+  =s(s-1)(s-1-\zeta_3).
+\]
+The three factors are pairwise comaximal over \(A\): their differences are units. Thus the closure is the constant cyclic group of order three, with the original transports \(1,r,r^2\) read by \(q=1,\zeta_3,\zeta_3^2\), respectively. In the special fiber the equation is \(s^3-s=0\). Reducing the undivided equation first would instead admit every \(s\) and lose the liftability condition. The three closed points have distinct actions \(\tau\mapsto\tau+s\tau^2\) on the coefficient order even though all three give \(q=1\) in the two residue Witt maps. This is a calculation of the flat closure of the prescribed diagonal transports, not a classification of all special-fiber automorphisms.
+
+There is also a restriction on using the varying normalized model for an ordered pair. If two algebra isomorphisms have the same endpoints and take the source marked generator to \(v_1a\) and \(v_2a\) for units \(v_1,v_2\), then both cubes are its one prescribed cube in the source. Since \(a^3=2\), the relative scalar \(v_2/v_1\) has cube one. In particular \(-1\) cannot be such a relative scalar at 3. The displayed normalization compares different presentations via one map; it is not a construction of two common-endpoint algebra transports with arbitrary Laurent ratio. A comparison that recovers the full ratio must supply a different geometry or explain why its two maps need preserve only the marked line and not this cubic multiplication.
+
+The [exact replay](check-cubic-automorphisms.js) checks the saturated polynomial over \(\mathbb Z[\zeta_3]\) and the residual group law and distinct actions on \(\mathbb F_3[\tau]/(\tau^3)\).
+
 **Scope.** This rules out the fixed-lattice extension in the stated charts and constructs a varying normalized endpoint in the supplied cubic model. It does not construct the character, the endpoints, or the named CP103-W comparison on an independently specified condensed overlap.
