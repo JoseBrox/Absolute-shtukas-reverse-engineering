@@ -96,6 +96,7 @@ research/foundations-rebuild/a-mixed-determinant-with-four-vector-columns.md	An 
 research/foundations-rebuild/one-distribution-of-minors-for-all-primes-in-rank-two.md	A common rank-two minor distribution
 research/foundations-rebuild/the-entire-prime-loss-of-a-basis-of-cuts.md	The combined cut-map index
 research/foundations-rebuild/a-mixed-prime-invisible-to-every-scalar-minor.md	A prime missed by every scalar minor
+research/foundations-rebuild/prime-seven-exact-count.md	Exact counts and preservation of one shared witness at 7
 research/foundations-rebuild/the-prime-loss-of-a-whole-flag.md	The whole-flag reduction
 research/foundations-rebuild/the-sharp-determinant-for-three-column-spaces.md	Sharp comparison for three shared score spaces
 research/foundations-rebuild/isometry-on-the-geodesic-hull-of-the-scores.md	The interpolation hull at each place
@@ -108,6 +109,7 @@ research/foundations-rebuild/a-projected-band-for-any-number-of-scores.md	A sing
 research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md	One raw image for the full mixed determinant
 research/foundations-rebuild/rectangular-cuts-at-one-supporting-direction.md	The simultaneous paired-cut reduction
 research/foundations-rebuild/paying-for-the-information-at-each-end.md	The sharp endpoint conditional-entropy class
+research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md	Column selection by complementary exterior degrees
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

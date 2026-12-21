@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 12391,
+      "bytes": 12511,
       "kind": "proofs-manifest",
       "path": "manuscript/print/native/proofs.tsv",
       "scope": "repository",
-      "sha256": "7f786ad20c2f8be9da91b9bce71b5957e1ad2026e79b176567111332c11f3b17"
+      "sha256": "7e7d78f2886945c46b0f78e79a6603406df2408a70da9146f9234469a224e08b"
     },
     {
       "bytes": 11700,
@@ -648,6 +648,15 @@
       "sha256": "93fba61400c636b06e4a4f9b18e33516a7723ae4866ae9159553fdfaa56daa22"
     },
     {
+      "bytes": 8999,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/pointed-padding-native-cut.md",
+      "scope": "repository",
+      "sha256": "e467f8212e94d95e366c9174aba34a1b6e1784180810a2240b02a36cf10fa3c5"
+    },
+    {
       "bytes": 5475,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1026,14 +1035,16 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "2b70679779af27611b114ab1c3e02adc4e0686b5f86051337fbf25c12dbbf167",
-    "manuscript.pdf": "6e2c0e9f68804366b6e91d13c32b5991b6368f712a17fd8fec949833298e1d5b",
-    "manuscript.tex": "8e2f83f71a49c9cb4bce5ce4f3463e348cd049abf60fc4b55d8d1037aafd9874"
+    "combined.md": "7b4ae79db4de93196c1dbd3bb4f21cc0bcdd3f3ac40b097d65eed6d850c14ba8",
+    "manuscript.pdf": "2c51686b015e581a2344884d9360a878c8f650999b549e1082d1297a0615d90a",
+    "manuscript.tex": "2eca333604188ac78d16600ff6a774d08c3f6927b9cdabaf07d591761f9ba5eb"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "75fc4c7b81323972894bb4bd2a3c4d501335c823039ca8225082f23242e85a21",
+  "source_digest": "45d089c25965aafdeee08deab2185c686f087da343b489edb7b610013486644b",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
-  "unresolved": []
+  "unresolved": [
+    "No immutable GitHub source for research/foundations-rebuild/pointed-padding-native-cut.md; the current bytes are recorded in sources.json."
+  ]
 }

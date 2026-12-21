@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 13063,
+      "bytes": 13301,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "d080fa24df5bd7994af38cfd76d8b178f44b44414b5af9d1fbbb3bfbc5cc9873"
+      "sha256": "f00a0b3ea0c7c0e7495755d666e114df17cebc6d8f6bd2d6f40cd3728bb37e6c"
     },
     {
       "bytes": 16985,
@@ -837,6 +837,15 @@
       "sha256": "61ea80b366613297a1b86b292ae880b5387fa687b3c4977da51ac8a6c55ff099"
     },
     {
+      "bytes": 12095,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/prime-seven-exact-count.md",
+      "scope": "repository",
+      "sha256": "2949ec06cde0a24e678994a544a5c1e3b6cab6ab0bd61f0632d0ce4d6572a619"
+    },
+    {
       "bytes": 15598,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -936,6 +945,15 @@
       "sha256": "044b2857afbbd812c88951fa6f97a1581fe04386e1ab9050235fe1816937b526"
     },
     {
+      "bytes": 12565,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md",
+      "scope": "repository",
+      "sha256": "9270e1c6eb8e55c00470338392bfde46ebcdf0cb9f9fd9e274b6c48aafb75c75"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -990,14 +1008,17 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "048c4849657c8aa1a06e15cd175e3bd2d887f9c742e659b146d47c9c4022fcf9",
-    "manuscript.pdf": "9f289814c4a9967a4712fbc3b657403ce1254139ce3f00449a566b481bd3d0a2",
-    "manuscript.tex": "eb63b0aa69842a0d430ca3673936940b1cf8f5da8f74fb3774f0403bdd04e0d7"
+    "combined.md": "4c1f29e800efa717afecb25aabfc1a149f8b12e6703dc75ba08307504dce6d11",
+    "manuscript.pdf": "7381ab488b009d290e5d02d7e2f0989629386b4639e5bd8fa7a583d5dee36c05",
+    "manuscript.tex": "f5db99b183289a02c16e06713a1f4b1f7afed4fafac79cf72e7e7cf8fdd8c03e"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "8768bfec46d2470295f065d53a0397e6b99e6198a3266ef9dbf72c44e6ac9447",
+  "source_digest": "1668ab1a650c44010392e16d249e349996992207814786a9250c0b69651e1991",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
-  "unresolved": []
+  "unresolved": [
+    "No immutable GitHub source for research/foundations-rebuild/prime-seven-exact-count.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md; the current bytes are recorded in sources.json."
+  ]
 }
