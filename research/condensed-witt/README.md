@@ -8,4 +8,6 @@ The [all-weight Smith formula](all-weight-smith.md) now gives the complete local
 
 The [varying-parameter comparison](varying-parameter.md) gives a continuous integral normal form over each stated residue class. Away from the cyclotomic collision, the finite-weight cokernel is a constant condensed family. At collision it records the actual varying ghost factors and the rank drop.
 
-Next: the full integral profile near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
+The [common change of coordinates](coherent-marked-comparison.md) works for both markings and all compositions, including the missing dyadic residue class. It computes the first integral collision block and exhibits the distinct rank behavior of the two maps at −1.
+
+Next: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).

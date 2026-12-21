@@ -107,3 +107,49 @@ for(const [p0,qs] of [[3,[2,5,8]],[5,[2,3,4,9]],[7,[2,3,4,6,10]]])
   }
  }
 console.log(collisions+" exact colliding-sector unit congruences");
+
+function val(p,x){if(!x)return 48;let a=0;while(x%p===0n){x/=p;a++;}return a;}
+function series(x,n){let s=0n;for(let i=0;i<n;i++)s=1n+s*x;return s;}
+function order(p,q){const u=(q%p+p)%p;let a=u,e=1;while(a!==1n){a=a*u%p;e++;}return e;}
+function model(p,q,k,j,n){
+ const N=BigInt(n);
+ if(p===2n){
+  if(j || (q%4n+4n)%4n===1n)return [N,1n];
+  return n%2 ? [N,series(-q,n)] : [N*(q+1n)/2n,1n];
+ }
+ const e=order(p,q),ep=e/gcd(e,n),z=q**BigInt(e);
+ if(k%e===0)return [N,1n];
+ if(k%ep===0)return [N*(z-1n)*p**BigInt(j),1n];
+ return [N,series(z,n*ep/e)];
+}
+let overlap=0;
+for(const [p,qs] of [[2n,[-1,3,7,5]],[3n,[-1,2,4,8]],[5n,[-1,2,4,7]],[7n,[2,3,6,8]]])
+ for(const q0 of qs)for(const k of [1,2,3,4,5,6,7])if(BigInt(k)%p)
+ for(let m=1;m<=6;m++)for(let n=1;n<=6;n++)for(let j=0;j<=2;j++){
+  const q=BigInt(q0);
+  const [a,b]=model(p,q,k,j,m),[c,d]=model(p,q**BigInt(m),k,j,n),[u,v]=model(p,q,k,j,m*n);
+  if(!b||!d||!v||a*c*v!==b*d*u)throw Error("model cocycle");
+  if(val(p,u)-val(p,v)!==val(p,series(q**(BigInt(k)*p**BigInt(j)),m*n)))throw Error("model valuation");
+  overlap++;
+ }
+console.log(overlap+" exact cocycle and native ghost valuation checks");
+let native=0;
+for(const q of [-1,3,7,15,23,-5,31])for(let n=2;n<=12;n+=2){
+ const r=val(2n,BigInt(n)),w=val(2n,BigInt(q+1));
+ const target=[r-1,q===-1?48:2*w+2*r-1], got=profile(2,1,2,r,n,q);
+ if(got.join()!==target.join())throw Error(JSON.stringify({q,n,got,target}));native++;
+}
+for(const [p,qs] of [[3,[-1,2,5,8,26]],[5,[-1,2,3,4,9,24]],[7,[-1,2,3,6,8,48]]])
+ for(const q0 of qs)for(let n=2;n<=21;n++){
+  const q=BigInt(q0),P=BigInt(p),e=order(P,q);
+  if(e===1||n%e)continue;
+  const r=val(P,BigInt(n)),a=val(P,BigInt(n)*(q**BigInt(e)-1n));
+  const target=partitions(p).map(parts=>parts.reduce((s,k)=>s+(k%e===0?r:a),0));
+  if(target[0]!==p*a||target.at(-1)!==a)throw Error("test basis");
+  target[0]=a;target[target.length-1]=a===48?48:p*a+1;
+  for(let i=0;i<target.length;i++)target[i]=Math.min(48,target[i]);
+  target.sort((x,y)=>x-y);
+  const got=profile(p,e,p,r,n,q0);
+  if(got.join()!==target.join())throw Error(JSON.stringify({p,q0,n,got,target}));native++;
+ }
+console.log(native+" new native complete weight profiles");
