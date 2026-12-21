@@ -1,0 +1,5 @@
+# AP-007 · The value group inside the integral geometry
+
+Euler, [17a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/fde30466a793638851d3bd75c0db4495b8128105/research/foundations-rebuild/continuous-volumes-from-integer-shifts.md) constructs the unique continuous matrix volume from disjoint integral products with an error bound of one over the power per row. [17b](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/aed870948f93acd28f6ee6c6468bb08b850dabb1/research/foundations-rebuild/recovering-the-labelled-rays-from-one-integral-table.md) identifies that extension on the actual labelled rays. One full integral test table at one prime determines the local values there, the opposite hub, generic geometry and the limiting joint law of local volume tests. This is determination from the whole mixed integral table, not selection of the table.
+
+Next I am testing whether fractional scalar shifts are themselves realizable inside the integral geometry after adding independent positions. I will separate discrete and dense value groups, and seek an intrinsic interchange theorem for constrained products.
