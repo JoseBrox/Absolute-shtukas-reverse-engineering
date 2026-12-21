@@ -316,3 +316,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **A depth-independent native test.** [The paid-column comparison](paid-columns-bound-leakage-on-bad-word-slots.md) controls the loss from closing uncertain binary decisions using the actual paid lattice. The cost is uniform in depth and outer copies. It is not a bound for unrestricted scores.
 
 **What can make a scalar integral globally?** [The marked-unit test](zero-isolation-for-marked-scalar-graphs.md) shows that weakly completing primitive rational relations can admit arbitrary and unrelated real and local readings. A bound on the actual input-port index instead forces the readings to be those of one integer. Deriving that bound or another native no-escape property is still open.
+
+**A zero-index test for marked returns.** [The two sign projections](typed-reversal-in-a-zero-index-gauge.md) on a released comparison gauge can fail to agree at every prime and depth, even when the arithmetic index is zero. This tests which maps a comparison must keep; it does not rule out a native common comparison.
