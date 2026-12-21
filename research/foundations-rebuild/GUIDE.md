@@ -124,7 +124,7 @@ A subquotient is $`X/U`$ for a subgroup $`U\subseteq X`$, where $`X`$ may itself
 
 The [product theorem for integral relations](the-product-of-arbitrary-integral-modifications.md#1-statement) applies to systems on disjoint positions. It builds the product of the actual integral subgroups using matrix presentations and proves the corresponding compatibility for projections and images. A product rule for independent positions cannot be applied to two conditions sharing a position just because their recorded coordinate lists are distinct.
 
-**Why quotients require a correction.** Tensor over $`\mathbb Z`$ the presentation $`0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0`$ with $`\mathbb Z/2`$. The first map becomes zero; its new kernel is $`\mathbb Z/2`$. That group is $`\operatorname{Tor}_1^{\mathbb Z}(\mathbb Z/2,\mathbb Z/2)`$. The [derived product theorem](derived-products-of-integral-relations.md#5-the-intersection-correction) retains the analogous kernel rather than assuming exactness after tensoring. Another way to see the issue: the conditions “multiple of two in the first factor” and “multiple of two in the second” both give $`2\mathbb Z`$ in the common one-dimensional target. Their intersection is $`2\mathbb Z`$, whereas multiplying the two constrained subgroups gives $`4\mathbb Z`$. The operations differ by an entire binary digit.
+**Why quotients require a correction.** Tensor over $`\mathbb Z`$ the presentation $`0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0`$ with $`\mathbb Z/2`$. The first map becomes zero; its new kernel is $`\mathbb Z/2`$. That group is $`\mathrm{Tor}_1^{\mathbb Z}(\mathbb Z/2,\mathbb Z/2)`$. The [derived product theorem](derived-products-of-integral-relations.md#5-the-intersection-correction) retains the analogous kernel rather than assuming exactness after tensoring. Another way to see the issue: the conditions “multiple of two in the first factor” and “multiple of two in the second” both give $`2\mathbb Z`$ in the common one-dimensional target. Their intersection is $`2\mathbb Z`$, whereas multiplying the two constrained subgroups gives $`4\mathbb Z`$. The operations differ by an entire binary digit.
 
 ## Real volume and the mixed determinant
 
@@ -135,7 +135,7 @@ The preceding construction measures a specified subgroup at a prime. We now ask 
 Let $`B`$ have $`m`$ linearly independent rows, and write $`b_i`$ for its columns. For positive real weights $`z_i`$, the Gram matrix of the weighted rows is
 
 ```math
-B\operatorname{diag}(z)B^{\mathsf T}=\sum_i z_i b_i b_i^{\mathsf T}.
+B\mathrm{diag}(z)B^{\mathsf T}=\sum_i z_i b_i b_i^{\mathsf T}.
 ```
 
 A Gram matrix is a matrix of inner products. Its determinant is the **square** of the volume of the parallelepiped spanned by the rows, using the usual real inner product on the weighted coordinate space. Expanding by Cauchy–Binet makes this a sum of squared minors, each multiplied by the product of the weights of the selected columns.
@@ -144,7 +144,7 @@ Choose a probability distribution on the sets of $`m`$ columns forming a basis. 
 
 ```math
 C_B(a)=\inf_{z_i>0}
-\left\{\log\det\!\left(B\operatorname{diag}(z)B^{\mathsf T}\right)
+\left\{\log\det\!\left(B\mathrm{diag}(z)B^{\mathsf T}\right)
                  -\sum_i a_i\log z_i\right\}.
 ```
 
@@ -160,7 +160,7 @@ To compare at prescribed frequencies, one also varies the shifts of the columns.
 
 ### Why separate measurements cannot suffice
 
-The [six-column example at $`7`$](a-mixed-prime-invisible-to-every-scalar-minor.md) uses three cuts represented by the two coordinate axes and the diagonal in one integral chart. Denote the two independent axis variables by $`x,y`$, and the common variable for the diagonal by $`r`$. For the three pairs of coefficient columns $`P,Q,R`$, the actual map is
+The [six-column example at 7](a-mixed-prime-invisible-to-every-scalar-minor.md) uses three cuts represented by the two coordinate axes and the diagonal in one integral chart. Denote the two independent axis variables by $`x,y`$, and the common variable for the diagonal by $`r`$. For the three pairs of coefficient columns $`P,Q,R`$, the actual map is
 
 ```math
 (x,y,r)\longmapsto(Px+Rr,\;Qy+Rr).
