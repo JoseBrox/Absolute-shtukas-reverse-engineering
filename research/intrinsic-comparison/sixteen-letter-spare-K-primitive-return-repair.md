@@ -16,9 +16,11 @@ Use the previously unused physical K transform \([8,2,1,4]\), representative \([
        +e_{67}\otimes u+e_{79}\otimes(u-d),
 \]
 \[
- z=e_{64}+e_{66}+e_{80}+e_{82}-e_{27}-e_{88}-e_{90},\quad
- d=e_{50}+e_{51}-e_{52}+e_{58}+e_{59}-e_{60},\quad
- r=-e_7+e_{18}+e_{74}+e_{88},\quad u=e_{50}+e_{51}.
+\begin{aligned}
+ z&=e_{64}+e_{66}+e_{80}+e_{82}-e_{27}-e_{88}-e_{90},\\
+ d&=e_{50}+e_{51}-e_{52}+e_{58}+e_{59}-e_{60},\\
+ r&=-e_7+e_{18}+e_{74}+e_{88},\qquad u=e_{50}+e_{51}.
+\end{aligned}
 \]
 Include every true negative transpose. The exact strict blocks kill the original second image at the source and land in the original second image at the target. Thus cross-products between these strict updates vanish, including their products with the previously installed strict supported blocks. The actual carry calculations check both signs.
 
@@ -30,9 +32,10 @@ For stable row indices \(171,172,175,176\) and every one of the six receivers, t
 
 The alternating elimination gives eight unit pairs and exact zero residual. Independently the principal 16-Pfaffians on sorted index lists
 \[
- (8,28,34,53,58,59,79,95,111,127,143,159,172,174,175,176),
- \quad
+\begin{gathered}
+ (8,28,34,53,58,59,79,95,111,127,143,159,172,174,175,176),\\
  (8,28,34,53,58,79,81,95,111,127,143,159,171,172,173,174)
+\end{gathered}
 \]
 are \(33901\) and \(352688872640\), with gcd one. This certifies primitivity at every prime once rank sixteen is known. Removing the \(f_3\)-only retuning gives \(J^8\oplus689416J\); removing the spare mediation instead gives \(J^8\oplus28J\), with the remaining zero blocks understood. Both simplifications raise the rank to eighteen.
 

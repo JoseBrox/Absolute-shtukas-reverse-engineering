@@ -1,0 +1,116 @@
+# part: Integral coefficient objects and Witt operations
+manuscript/00-framework.md	The native coefficient and comparison problem
+manuscript/01-cyclotomic.md	Cyclotomic models and integral descent
+manuscript/02-logarithmic.md	Logarithmic modifications and the different
+manuscript/03-global-comparison.md	The global comparison gate and native obstructions
+manuscript/26-intrinsic-finite-etale.md	Intrinsic finite Galois descent in the coefficient model
+manuscript/27-formal-habiro-etale.md	Power-compatible finite étale objects over the formal Habiro ring
+manuscript/65-witt-frobenius.md	The Witt tower, two modifications, and the coefficient metric
+research/intrinsic-comparison/cyclotomic-jets-and-seven-flags.md	Cyclotomic jets and the original seven residue flags
+research/intrinsic-comparison/augmentation-face.md	Augmentation and the coefficient face
+research/intrinsic-comparison/residue-reconstruction.md	The residue category and coefficient subobjects
+research/intrinsic-comparison/witt-placed-loss.md	Placed cut losses on the original Witt tower
+research/intrinsic-comparison/witt-length-grades.md	Growth grades, normalized Frobenius, and Smith factors
+research/intrinsic-comparison/witt-natural-retractions.md	The ungraded retraction problem
+research/intrinsic-comparison/labelled-frobenius-and-inertia.md	Labelled Frobenius and inertia on the actual local charts
+manuscript/41-ramified-frobenius-graph.md	Ramified Frobenius graphs and derived specialization
+manuscript/47-higher-ramified-qwitt.md	Higher ramified q-Witt stages
+manuscript/54-qwitt-refinement-and-limit.md	Nonadjacent specializations and the unramified-limit defect
+manuscript/56-frobenius-cofiber-realization.md	A ramification-preserving Frobenius cofiber
+manuscript/63-cofiber-continuous-inertia.md	Recovering continuous inertia from the cofiber
+# part: Filtered lattices and the sixteen-letter atlas
+research/intrinsic-comparison/parity-powers-and-entropy.md	Parity powers and the entropy input for filtered labels
+research/intrinsic-comparison/tree-adelic-comparison.md	The integral comparison on the tree domain
+research/intrinsic-comparison/anchored-flags.md	Anchored flags and independent replication
+research/intrinsic-comparison/filtered-bodies.md	Filtered lattices at all real shifts and finite primes
+research/intrinsic-comparison/volumes-of-linear-systems.md	Presented volumes, witnesses, and exactness
+research/intrinsic-comparison/adelic-subquotients.md	The integral category of subquotients
+research/intrinsic-comparison/ordered-determinant-and-filtered-columns.md	The ordered determinant and its filtered-column objective
+research/intrinsic-comparison/balanced-tests-and-all-physical-flags.md	From balanced tests to the signed physical flags
+research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry reconstructed from prime-power tests
+research/intrinsic-comparison/permutation-arrows-and-arithmetic-volume.md	Actual integral permutation arrows and arithmetic volume
+research/intrinsic-comparison/metric-degree-and-the-ordered-comparison.md	An ordered comparison and its metric degree
+research/intrinsic-comparison/shift-flags.md	Integral shift packets and their rank calculations
+research/intrinsic-comparison/alphabet-obstruction.md	Why the old harmonic chart does not support all relabelings
+research/intrinsic-comparison/completion-boundary.md	Completion and the two-direction splitting boundary
+research/intrinsic-comparison/product-universality.md	Two-packet product universality with the common allocation
+research/intrinsic-comparison/product-prices.md	Prices for the nonorthogonal product in the stated packets
+research/intrinsic-comparison/alphabet-descent.md	Chartable alphabet descent and its boundary
+research/intrinsic-comparison/common-bit-atlas.md	The integral overlap of the three sixteen-letter frames
+research/intrinsic-comparison/mixed-bit-chains.md	Mixed comparable chains through that overlap
+research/intrinsic-comparison/disjoint-parity-sheets.md	Arithmetic on mixed-frame rows with disjoint parity edges
+research/intrinsic-comparison/mixed-price-gauge.md	The mixed gauge and an escaping total prime charge
+research/intrinsic-comparison/sixteen-letter-character-basis.md	The finite integral character basis for the selected flags
+research/intrinsic-comparison/sixteen-letter-balanced-product.md	The balanced integral product on all fifteen binary observations
+research/intrinsic-comparison/sixteen-letter-discrete-refinement.md	Discrete refinements on the original marked flags
+research/intrinsic-comparison/sixteen-letter-ten-label-signed-product.md	Simultaneous signed products on ten graph observations
+research/intrinsic-comparison/sixteen-letter-parity-relabeling.md	A physical obstruction from stars, triangles, and carried complements
+research/intrinsic-comparison/sixteen-letter-four-cell-native-complete.md	The scoped native four-cell quarter comparison
+# part: Native signed comparisons and the real metric
+research/intrinsic-comparison/sixteen-letter-fixed-W-integral-signed-second-head.md	Integral signed second heads on the literal core
+research/intrinsic-comparison/sixteen-letter-fixed-UW-integral-signed-second-head.md	The 456-dimensional unit, the 457 border, and the 458 extension
+research/intrinsic-comparison/sixteen-letter-w5-historical-scalar-read-unit.md	The historical W5 attachment and the 558-dimensional unit
+research/intrinsic-comparison/sixteen-letter-or3-or1-signed-unit.md	The independent signed OR attachment and the 686-dimensional unit
+research/intrinsic-comparison/sixteen-letter-or3-legacy-receiver-on-the-signed-unit.md	The legacy OR3 receiver on the larger signed carrier
+research/intrinsic-comparison/sixteen-letter-max11-k-prime-seven-four-copy-repair.md	A native repair at 7 and its typed alphabet boundary
+research/intrinsic-comparison/sixteen-letter-fixed-carrier-mark-permutation-rigidity.md	What the named marks determine on a fixed carrier
+research/intrinsic-comparison/sixteen-letter-spare-K-rank16-return-parity.md	Spare-K coupling and the fixed-row parity obstruction
+research/intrinsic-comparison/sixteen-letter-spare-K-primitive-return-repair.md	A primitive retuning of the selected return
+research/intrinsic-comparison/sixteen-letter-spare-K-align-receiver-zero.md	Alignment at the actual receiver zero and the remaining receivers
+research/intrinsic-comparison/marked-gauge-height-obstruction.md	Real covolume and the finite-price obstruction on one gauge
+research/foundations-rebuild/typed-reversal-in-a-zero-index-gauge.md	A native test: typed reversal can fail even at zero index
+research/foundations-rebuild/integral-relations-and-their-determinant-lines.md	An AP-007 transfer tool: determinant lines on reversible native presentations
+research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md	The labelled bridge at 2 and 7
+research/foundations-rebuild/reconstructing-the-k-side-of-the-labelled-repair.md	The original K-side repair and its witnesses
+research/foundations-rebuild/the-integral-pencil-of-the-181-readers.md	A native two-endpoint comparison on 181 readers
+research/foundations-rebuild/two-orders-and-a-projective-modification.md	The two orders and the projective comparison
+research/foundations-rebuild/recovering-the-word-metric-from-the-marks.md	The real word metric from the labelled raw blocks
+research/foundations-rebuild/one-mixed-pairing-missing-from-the-native-pencil45.md	The mixed pairing invisible to finite defects and scalar norms
+research/foundations-rebuild/a-native-column-chain-for-the-Alpoge-comparison45.md	One native column chain with distinguished defects at 2 and 7
+research/foundations-rebuild/first-nonconstant-native-Alpoge-column-cut46.md	The first nonconstant cut on the actual native column chain
+research/foundations-rebuild/one-original-row-detects-the-missing-real-correlation.md	An original row detects the missing joint real reading
+research/foundations-rebuild/reading-the-joint-price-on-the-original-probe-modulo-four.md	One original probe reads a joint cut modulo four
+research/foundations-rebuild/a-reading-on-the-original-word-powers.md	An AP-007 transfer on the literal tagged receiver words
+research/foundations-rebuild/paid-columns-bound-leakage-on-bad-word-slots.md	A bounded leakage experiment using the actual paid columns
+# part: Marked overlaps, prime-power depth and products
+research/intrinsic-comparison/common-active-filtered-comparison.md	The common active filtered source of the marked reports
+research/astra63/B-001-tagged-compensation-triple.md	Tagged compensation and failure of pairwise-to-triple lifting
+research/astra63/B-002-carried-frozen-G003.md	The carried and fixed named observations
+research/intrinsic-comparison/saha-marked-interval-G004.md	One marked interval between actual finite equations
+research/intrinsic-comparison/saha-marked-interval-defect-index.md	The exact depth-dependent marked interval defect
+research/intrinsic-comparison/packet-torsion-mass-exactness.md	Mass exactness and prime torsion in the packet category
+research/intrinsic-comparison/packet-product-size-tensor.md	The external tensor at the product packet size
+research/intrinsic-comparison/packet-tensor-torsion-tails.md	Torsion tails that survive the external tensor
+research/intrinsic-comparison/carried-matched-product-receiver.md	A carried product with its actual local receiver
+research/intrinsic-comparison/all-setwise-marked-compression.md	Setwise marked compression and its retained overlaps
+research/intrinsic-comparison/literal-bit-pasting-on-setwise-cover.md	Literal bit pasting on the marked cover
+research/intrinsic-comparison/slot-product-and-marked-pasting.md	Slot multiplication does not commute with marked pasting
+# part: Condensed coefficient models and descent
+research/condensed-witt/finite-weight-comparison.md	The finite-weight condensed model and the Minkowski exponent
+research/condensed-witt/all-weight-smith.md	Full Smith factors at fixed-point roots
+research/condensed-witt/varying-parameter.md	Varying parameters, normal forms, and collision
+research/condensed-witt/coherent-marked-comparison.md	Common coordinates for both marked maps
+research/condensed-witt/dyadic-formal-disc.md	Derived reductions on the dyadic formal disc
+research/condensed-witt/collision-window.md	Exact collision windows before the second carry
+research/condensed-witt/trace-norm-overlap.md	Recovering the two markings by trace and norm
+research/condensed-witt/algebra-composition.md	Associative composition on the finite free coefficient algebras
+research/condensed-witt/marked-probe-algebra.md	The initial algebra from a supplied marked probe
+research/condensed-witt/integral-probe-detection.md	Detecting the full marking on integral and nonreduced bases
+research/condensed-witt/recognizing-witt-markings.md	Recognizing both families from quadratic tests
+research/condensed-witt/quadratic-orbit.md	The cyclic lattice generated by the marked rank-two model
+research/condensed-witt/projective-k-theory.md	The independent projective-geometric integral model
+research/condensed-witt/torsion-discs.md	Torsion discs and the identity-completion obstruction
+research/condensed-witt/cyclic-restrictions.md	The actual cyclic restrictions and mixed depth
+research/condensed-witt/cyclic-descent.md	Laurent descent and finite-stage counterexamples
+research/condensed-witt/cyclic-energy.md	A support bound from cyclic energy
+research/condensed-witt/line-element-marks.md	Recovering the parameter from a line element
+research/condensed-witt/reciprocal-parameter.md	Why the unmarked operations do not choose a Laurent orientation
+research/condensed-witt/companion-jets.md	Rank and descent tests for finite-jet companions
+research/condensed-witt/parallel-transports.md	Two ordered transports on one marked line
+research/condensed-witt/cubic-coefficient-line.md	The ordered native cubic coefficient line
+research/condensed-witt/kummer-towers.md	Retaining the line in a Kummer family
+research/condensed-witt/induced-torus.md	An induced-torus model with named restrictions
+research/condensed-witt/cubic-prime-two.md	The fixed-endpoint obstruction at 2
+research/condensed-witt/varying-cubic-multiplication.md	Varying multiplication through the prime 2
+research/condensed-witt/cubic-prime-three.md	The maximal lattice and actual transports at 3
+research/condensed-witt/intrinsic-overlap-test.md	The remaining intrinsic overlap and lattice test

@@ -2,6 +2,8 @@
 
 This modular Markdown manuscript is the main technical record. It is not a completed theory. Each chapter states what is known, proved here, or conjectural. The [status ledger](STATUS.md) is authoritative for the local proof status; [references](../references.md) gives public sources. The [intellectual origins and attribution](../README.md#intellectual-origins-and-attribution) section identifies the major antecedents. Chapter-level notes and citations identify direct inputs versus related literature; an argument marked proved here is not a claim of priority.
 
+**Current paper editions.** Read the [original foundations PDF](print/native/manuscript.pdf) or the separate [AP-007 foundations PDF](print/rebuild/manuscript.pdf). The [print index](print/README.md) provides the LaTeX, editable Markdown sources and build instructions for both. The chapters below remain the modular research record.
+
 **Start with the problem you want to understand.**
 
 - **How do named local readings fit together?** See the [three-frame and marked-square results](66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor).

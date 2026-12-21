@@ -199,9 +199,9 @@ The estimate treats the two errors separately. Computing a kernel at the request
 ### Raw finite kernels and the original dyadic test
 
 More generally take any matrix $g$ on the primitive lift $J=\Lambda_p S$ and form the literal kernel $W_n$ on $J_n$. Put $f(n)=f_{gJ}(n)$. The excess over the reduction of the true kernel has length $f(n)$ by rank-nullity. Upon reducing the raw kernel **from $n$ to $t$** the remaining excess is precisely
-$
+$$
                         f(n)-f(n-t).
-$
+$$
 Indeed the kernel of that reduction on $W_n$ is $p^t W_{n-t}$ by purity of $J$. This proves the formula and bounds its sum with weights $\log p$ by $(t/n) C([A;gB])$ in the notation of (11). The stable image in (6) is the true reduced kernel.
 
 On a copied bit cell of rank $a$ take $g(x,y)=2(x-y)$. At two one has $f(n)=a$ for all $n\ge1$ and $f(0)=0$. Thus the full raw kernel at depth $t$ has length $(t+1)a$, yet the image from $t+1$ has length $ta$ and is precisely the diagonal. At odd primes $f=0$. This recovers the [dyadic kernel calculation](finite-realization-and-dyadic-quarter-kernels.md) with its actual wires. Both the raw kernel and the stable image are required by the construction. They are different objects.

@@ -33,13 +33,13 @@ $$
 For finite thresholds, the sum of the conditional ranks increases from zero to three. Choose $u$ where it equals one. This gives exactly the preceding integral as an **upper bound**, even without the CP120-S joint flag realization. At zero, $u=1/3$ and the upper bound is $5/6$. Thus changing only the joint triple law cannot make the triangle behave like the star while retaining these three comparable pair laws on one common $D$. This statement assumes those pair laws; it is not a no-go result for all redesigned local data.
 
 The same quotient estimate gives a criterion for attaining the upper bound. At the optimizing cut, equality requires both the missing part $Z/(Z\cap\sum_i A_i)$ and the kernel of $\bigoplus_i(A_i+Z)/Z\to (\sum_i A_i+Z)/Z$ to have normalized rank zero. The dual elementary estimate inside a high discrete cut gives
-$
+$$
 r(A_1\cap A_2\cap A_3)\ \ge\ \int_0^1\left(\sum_i f_i(v)-2\right)_+\,dv.
-$
+$$
 Indeed, bound the codimension of the intersection inside $Z$ by the sum of the three individual codimensions there, then choose $u$ where $\sum_i f_i(u)=2$. At zero the lower bound is $1/6$. Together with the pair ranks and the upper bound $5/6$, it gives a normalized distributivity defect
-$
+$$
 r\bigl(A_1\cap(A_2+A_3)\bigr)-r\bigl((A_1\cap A_2)+(A_1\cap A_3)\bigr)\ \ge\ 1/12.
-$
+$$
 For the independent star the corresponding defect is zero. None of these inequalities introduces an independently chosen copy of the discrete quotient.
 
 The upper bound need not be an equality from those pair laws alone. For example, on a rank-two block indexed by $x$ uniformly in $(0,1/2)$, put the three top lines at the two axes and the diagonal. A flag at mass $v$ has zero, its top line or the entire block according as it has passed neither, one or both of the levels $x,1-x$. Each pair splits integrally in opposite orders, so its overlap has the prescribed value $(v+w-1)_+$. With a common independent $G$ and $v=\Phi(G)$, all three comparable pair laws with $D$ are retained, but the sum of the three flags has block-averaged rank $\min(1,2v)$ and total rank $3/4$. This is a local example separating an upper bound from an exact prescribed triple law; it is not a full alphabet model.

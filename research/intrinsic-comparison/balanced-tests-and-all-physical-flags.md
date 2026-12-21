@@ -28,7 +28,7 @@ There are countably many tests, all on finite expressions. The Gaussian constant
 
 ### Why there is a table
 
-Use the realization in [AP-003.1](ordered-determinant-and-filtered-columns.md), including [M67195](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M67195.lean#L11-L40), and restrict to the bit coordinates. Equation (9) of AP-006.2 gives the numerical determinant tests. The rational product is [M17294](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M17294.lean#L14-L41). The elementary primitive join in M67195 gives (1). The actions, chain and convolution rules are in [M35644](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M35644.lean#L22-L41) and [M32461](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M32461.lean#L26-L54). For equality of the **integral** tables under copies use [AP-004.2, Section 4](reconstruction-from-local-lattices.md#4-arbitrary-weights-and-countably-many-copies), which lifts the simultaneous score identity [M02596](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M02596.lean#L16-L25).
+Use the realization in [AP-003.1](ordered-determinant-and-filtered-columns.md), including [M67195](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M67195.lean#L11-L40), and restrict to the bit coordinates. Equation (9) of AP-006.2 gives the numerical determinant tests. The rational product is [M17294](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M17294.lean#L14-L41). The elementary primitive join in M67195 gives (1). The actions, chain and convolution rules are in [M35644](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M35644.lean#L22-L41) and [M32461](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M32461.lean#L26-L54). For equality of the **integral** tables under copies use [AP-004.2, Section 4](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/70a9f641171d42b4c68804b95e87bdae4c1b2eb4/research/intrinsic-comparison/reconstruction-from-local-lattices.md#4-arbitrary-weights-and-countably-many-copies), which lifts the simultaneous score identity [M02596](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M02596.lean#L16-L25).
 
 For the first test, grid the two signs of the one-bit flag on each of the disjoint bit supports. The opposite cuts are complementary at corresponding thresholds by the chain law, continuity and (1). [AP-003.2](independent-integral-products.md) applies with two flags per block. Every pp calculation on their steps has the scalar answer averaged over the independent grid. The signed sum in a frame is the disjoint convolution, so finite lower and upper grids compute its cuts up to a boundary strip and tails. In passing to a local level, a generic approximation by cell subobjects has distance at most $n$ times its rank error on primitive lift. The grid subobjects themselves reduce to the corresponding sums of cells by the same scalar calculation and the inclusions. A nonconstant linear combination has no atom at its threshold. A zero score is handled literally. The contraction estimates for pp formulas then give the first test. Thus the use of the existence input concerns numerical tests on balanced frames alone.
 
@@ -131,15 +131,15 @@ $$
  -\Pr(U_{\rm sc}\ge t,\,i^-_{\rm sc}\ge -a).
 $$
 Here $t$ is the level of $V$. The last two probabilities use the two separate Gaussian pair laws with covariances $m,m-s$ and variances $s,h$. This is the ordinary kernel computation for complementary summands using (3). Boundary choices have zero mass. The defect is strictly positive at **every** finite pair $(t,a)$. Indeed replacing $m-s$ in the last probability by $-m$ gives zero defect by actual reflection of a bivariate Gaussian. If $\phi_z$ is the bivariate Gaussian density with variances $s,h$ and covariance $z$, the exact defect and a uniform lower bound are
-$
+$$
              \int_{m-s}^{-m}\phi_z(t,-a)\,dz
                   \ \ge\ \int_{-h/2}^{h/2-s}\phi_z(t,-a)\,dz>0.
-$
+$$
 This uses the derivative of a Gaussian quadrant probability with respect to covariance and $m\le s-h/2$. At $(0,0)$ the lower bound is
-$
+$$
  \frac{\arcsin((h/2)/\sqrt{sh})-\arcsin((s-h/2)/\sqrt{sh})}{2\pi}
                     \simeq 0.03750246 .
-$
+$$
 
 The [exact rational certificate](../../computations/signed-quarter-zero-cut-bound.js) encloses this universal lower endpoint between $0.03750246243122$ and $0.03750246243123$. It is a lower bound, not a determination of the zero-cut defect for the unknown value of $m$. Both Gaussian pair laws and pair saturation are used here.
 
@@ -154,16 +154,16 @@ In fact one can reconstruct **all** the signed pp weights from the nonnegative o
 Pad the entire list to the same physical support. In this paragraph $D$ denotes its full discrete flag. Choose a common rational $\rho>0$ large enough that adding $\rho$ to the weights of each path $X_i$ leaves only nonnegative weights. Denote the resulting paths by $Y_i$. Handle zero scores as scalar predicates. The positive table includes the $Y_i$ and $D$. In particular this remains a statement on balanced frames if one starts with those frames.
 
 Take a partition of $[-R,R]$ into intervals $[a,b)$ of mesh at most $\eta$, with rational endpoints. At level $n$ restrict the equation diagram on each interval to the subquotient
-$
+$$
    (\Lambda_p D_{\ge a})_n/(\Lambda_p D_{\ge b})_n.
-$
+$$
 For each input cut $X_i\ge t_i$ use the induced predicate of $Y_i\ge t_i+\rho a$ there. It is the image of the intersection with the numerator. The entire pp formula in that quotient can be computed by the original positive formulas, requiring variables in the numerator, using equations and memberships modulo the denominator, then subtracting the weight of the denominator in the free rows.
 
 Add these answers. If the output has $d$ rows and input $i$ occurs $k_i$ times in a fixed formula, the difference from its true signed weight is at most
-$
+$$
      n\left[d\Pr(|D|>R)+
        \sum_i k_i\Pr\big(|X_i-t_i|\le\rho\eta\big)\right].            \tag{8}
-$
+$$
 Indeed the common discrete-score decomposition of Section 5 splits **every** input, hence the whole pp calculation. On each cell the numerical comparison of $X_i$ with $Y_i$ uses only that individual chain's split with $D$. An incorrect predicate requires $|X_i-t_i|\le\rho\eta$. The input error is computed on that split, and errors add by the pp contraction estimates. The omitted tails cost at most their full output mass. No simultaneous split of the different chains was used.
 
 Let $R$ tend to infinity and the mesh decrease to zero. This proves determination. Rational thresholds suffice by continuity for nonconstant scores. Reconstruction through AP-006.2 now preserves signed operations, primitive lifts and total indices. In particular two signed realizations agreeing on the positive tests cannot choose different signed integral prices. This determines an entire class of arithmetic comparisons from nonnegative measurements among systems satisfying the hypotheses. It is not a feasibility theorem for an arbitrary positive-only table. It also does not identify a physical orientation from numerical weights: a specified carried arrow can require an actual [additional primitive cut](signed-cell-graph-predicate.md).

@@ -42,6 +42,6 @@ The goal is to **derive** arithmetic comparisons in a common language. Sharing n
 
 ## Where to go next
 
-- [Main manuscript](manuscript/README.md) and [proof status](manuscript/STATUS.md) for precise statements.
+- [Original foundations PDF](manuscript/print/native/manuscript.pdf), [editable manuscript sources](manuscript/print/README.md), and [proof status](manuscript/STATUS.md).
 - [Longer examples](GUIDE_NATIVE_DETAILS.md), [background](GUIDE_BACKGROUND.md), and [technical reading paths](RESEARCH_INDEX.md#technical-reading-paths-for-the-four-site-atlas).
 - [Master plan](MASTER_PLAN.md#sixteen-letter-foundation) for the next structural tests; [exact replays](computations/README.md) for the finite checks.

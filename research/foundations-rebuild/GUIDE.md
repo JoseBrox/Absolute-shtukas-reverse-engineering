@@ -35,4 +35,4 @@ At depth $h$ at prime $p$, reduce modulo $p^h$. Unlike rational rank, this sees 
 
 **The next design question.** What must the definition keep, even when it forgets the presentation? The current examples point to the named input and the actual witnesses that pass from one operation to the next. [Two projections can disagree at every depth despite zero index loss](typed-reversal-in-a-zero-index-gauge.md). These are tests of a possible definition, not an assertion that the final definition is known.
 
-Read the [companion manuscript](../../manuscript/foundations-rebuild.md) for proof statements, the [longer guided examples](GUIDE_DETAILS.md) for extra intuition, or the [roadmap](PLAN.md) and [proof index](README.md) for dependencies and open steps.
+Read the [AP-007 foundations PDF](../../manuscript/print/rebuild/manuscript.pdf) for full proofs, the [Markdown companion](../../manuscript/foundations-rebuild.md) for the modular research record, the [longer guided examples](GUIDE_DETAILS.md) for extra intuition, or the [roadmap](PLAN.md) and [proof index](README.md) for dependencies and open steps.

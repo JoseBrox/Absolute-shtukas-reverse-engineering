@@ -1,0 +1,116 @@
+# part: Equation scores, windows and rank recovery
+research/foundations-rebuild/differentiating-homogeneous-volumes.md	Ranks by differentiation of homogeneous volumes
+research/foundations-rebuild/independence-by-concentration-and-duality.md	Concentration and complementary volumes
+# part: The construction of a starting plane
+research/foundations-rebuild/one-integral-comparison-in-three-presentations.md	Signed, dyadic and finite-ring comparison
+research/foundations-rebuild/the-plane-and-two-ranks-over-finite-rings.md	The finite-ring plane criterion and its scope
+research/foundations-rebuild/two-tree-substitutions-for-wires.md	Signed substitutions on tree paths
+research/foundations-rebuild/routing-tagged-words-with-two-tree-rules.md	Routing tagged words with both tree rules
+research/foundations-rebuild/compressing-wires-by-a-four-point-transfer.md	The four-point width transfer
+research/foundations-rebuild/repeating-the-four-point-reduction-with-both-errors.md	Repeated compression with both arithmetic errors
+research/foundations-rebuild/forcing-the-plane-by-summing-over-rail-orders.md	Rank cuts and the rail-order determinant argument
+research/foundations-rebuild/from-four-sites-to-all-tree-transfers.md	The finite signed perimeter obstruction
+research/foundations-rebuild/constructing-prices-by-finite-replacements.md	Finite replacement, separation and segment insertion
+research/foundations-rebuild/when-a-three-site-price-is-euclidean.md	Three-site price recognition and the half-perimeter deduction
+research/foundations-rebuild/a-disk-from-four-arithmetic-prices.md	The arithmetic disk and the starting plane
+# part: Full-word realization and same-array prime data
+research/foundations-rebuild/two-clouds-and-the-dilute-exterior-power.md	Wire values and dilute exterior powers
+research/foundations-rebuild/complementary-volumes-of-wire-presentations.md	Complementary wire volumes and the rational model
+research/foundations-rebuild/copied-registers-inside-wire-geometry.md	Copied registers in the wire geometry
+research/foundations-rebuild/gaussian-physical-registers.md	Gaussian observations on full physical words
+research/foundations-rebuild/ordinary-contractions-and-moving-indices.md	Ordinary contraction duality and moving indices
+research/foundations-rebuild/the-price-of-a-constrained-contraction.md	Finite certificates for constrained contraction
+research/foundations-rebuild/balanced-contractions-and-adelic-loss.md	The balanced arithmetic grid and its loss estimate
+research/foundations-rebuild/integral-contractions-in-euclidean-space.md	Finite-place integral contraction
+research/foundations-rebuild/conditional-rounding-of-integral-maps.md	Conditional integral rounding
+research/foundations-rebuild/three-retained-sites-for-the-height-comparison.md	The three retained geometric sites
+research/foundations-rebuild/a-three-site-height-obstruction-over-the-base-field.md	The height obstruction over the base field
+research/foundations-rebuild/construction-of-the-joint-prime-prices.md	The joint construction of prime prices
+research/foundations-rebuild/signed-contractions-and-the-starting-volumes.md	Signed contractions and rational starting volumes
+research/foundations-rebuild/copying-from-the-hub-derivative.md	The copying estimate at the hub
+research/foundations-rebuild/prime-volumes-on-the-full-word-space.md	Same-array arithmetic on the full word space
+research/foundations-rebuild/complementary-rows-on-the-physical-labels.md	Duality on the same physical word labels
+research/foundations-rebuild/scalar-extension-and-the-galois-orbit-of-a-price.md	Individual price prolongations
+research/foundations-rebuild/lifting-prescribed-prime-laws-with-their-height-bound.md	Prescribed prime laws under field extension
+research/foundations-rebuild/one-arithmetic-order-with-or-without-blocks.md	The blocked and unrestricted arithmetic rates
+# part: Integral and derived products
+research/foundations-rebuild/convolution-for-arbitrary-linear-systems.md	Convolution and systems with witnesses
+research/foundations-rebuild/primitive-products-at-every-depth.md	Primitive products and indices at every depth
+research/foundations-rebuild/the-product-of-arbitrary-integral-modifications.md	External products of integral towers
+research/foundations-rebuild/derived-products-of-integral-relations.md	Derived graph products and the Tor correction
+research/foundations-rebuild/lengths-and-indices-of-integral-products.md	Exact lengths and isogeny indices
+research/foundations-rebuild/recovering-the-local-laws-from-integral-products.md	Local laws from integer-window tests
+research/foundations-rebuild/depth-profiles-of-integral-quotients.md	Depth profiles of integral quotients
+research/foundations-rebuild/the-depth-of-the-torsion-correction.md	Depth of the torsion correction
+research/foundations-rebuild/a-kunneth-formula-at-every-depth.md	The depthwise Künneth formula
+research/foundations-rebuild/multiplication-of-integral-indices-and-the-space-of-components.md	Integral quotient multiplication on local components
+research/foundations-rebuild/integral-relations-over-the-space-of-components.md	Exact relations over local components
+research/foundations-rebuild/the-valued-field-of-scalar-graphs.md	The local field of compatible scalar graphs
+research/foundations-rebuild/lifting-frobenius-by-cyclically-invariant-relations.md	Cyclic graph relations and Frobenius lifts
+research/foundations-rebuild/the-exact-precision-of-polynomial-maps-on-graphs.md	Exact polynomial precision on scalar graphs
+research/foundations-rebuild/witt-operations-and-the-tilt-of-the-coefficient-field.md	Witt operations on local graph windows
+research/foundations-rebuild/zero-isolation-for-marked-scalar-graphs.md	The marked scalar no-escape test
+# part: Determinant degree and comparisons on a line
+research/foundations-rebuild/integral-relations-and-their-determinant-lines.md	Determinant lines from finite reversal
+research/foundations-rebuild/the-determinant-line-at-fixed-column-multiplicities.md	The primitive line at fixed column multiplicities
+research/foundations-rebuild/prime-modifications-of-the-weighted-determinant-line.md	Finite-place modifications of that line
+research/foundations-rebuild/fixed-multiplicities-and-products-of-prime-modifications.md	Products of fixed-multiplicity modifications
+research/foundations-rebuild/relative-real-determinants-and-changes-of-integral-model.md	Relative real degree and changes of model
+research/foundations-rebuild/an-absolute-product-degree-for-split-relations.md	Absolute degree on split relations
+research/foundations-rebuild/rational-projective-heights-inside-one-row.md	Marked projective heights inside one row
+research/foundations-rebuild/a-product-degree-on-independent-four-letter-blocks.md	Absolute degree on independent four-letter blocks
+research/foundations-rebuild/the-overlap-of-different-pairings-of-the-same-bits.md	Degree on the overlap of specified bit pairings
+research/foundations-rebuild/a-tensor-product-degree-from-asymptotic-column-tests.md	The mixed-column criterion for a general degree
+research/foundations-rebuild/three-collinear-sites-from-determinants.md	Determinant certificates at three collinear sites
+research/foundations-rebuild/an-intrinsic-price-on-the-whole-line.md	The exact determinant price on a line
+research/foundations-rebuild/an-adelic-determinant-on-the-line.md	The adelic chain determinant
+research/foundations-rebuild/the-real-product-and-the-canonical-hilbert-norms.md	The real product and its canonical finite-gap norms
+# part: Marked tests against the original objects
+research/foundations-rebuild/a-reading-on-the-original-word-powers.md	A marked bridge on the original word powers
+research/foundations-rebuild/canonical-and-stable-norms-on-every-cut.md	Canonical finite-place norms on the chain
+research/foundations-rebuild/a-second-filtration-at-real-nonattainment.md	The secondary filtration at real nonattainment
+research/foundations-rebuild/monodromy-from-the-real-determinant.md	Weight filtrations from the real determinant
+research/foundations-rebuild/one-shear-for-real-and-integral-images.md	One named map for real and unsaturated images
+research/foundations-rebuild/the-coefficient-filtration-on-the-original-word-powers.md	The coefficient filtration and marked losses at 2 and 7
+research/foundations-rebuild/one-original-row-detects-the-missing-real-correlation.md	A marked row exposing missing real coupling
+research/foundations-rebuild/arithmetic-loss-from-separate-labels.md	The loss optimized over separate word labels
+# part: The two-ended determinant comparison
+research/foundations-rebuild/the-full-copying-gain-in-the-height-bound.md	The common shape and full copying gain
+research/foundations-rebuild/separating-opposite-readings-of-the-same-word.md	Value-preserving separation of opposite word readings
+research/foundations-rebuild/the-hub-and-word-limits-commute.md	Exchange of the hub and word limits
+research/foundations-rebuild/copying-two-chains-with-a-shared-matrix.md	Two-chain copying with one shared matrix
+research/foundations-rebuild/two-sided-prime-volumes-and-the-ordered-estimate.md	Two-ended prime volumes and the ordered estimate
+research/foundations-rebuild/scalar-disintegration-from-residue-ranks.md	The scope of scalar disintegration
+research/foundations-rebuild/reversing-coset-flags-by-group-multiplication.md	Reversal by group multiplication on coset flags
+research/foundations-rebuild/arbitrary-recodings-by-permutations-of-positions.md	Recodings by permutations of actual positions
+research/foundations-rebuild/separation-on-one-word-before-raising.md	One-word separation before raising
+research/foundations-rebuild/sharp-dyadic-comparison-for-opposite-gaussian-directions.md	An exact primewise opposite-direction comparison
+research/foundations-rebuild/a-uniform-radius-for-the-sharp-mixed-determinant.md	The uniform mixed radius and one-cut comparison
+research/foundations-rebuild/simultaneous-comparison-at-fixed-polynomial-multiplicities.md	Simultaneous comparison at prescribed polynomial multiplicities
+research/foundations-rebuild/a-vertical-tag-for-split-group-digits.md	The removable vertical tag for split group digits
+research/foundations-rebuild/the-all-prime-two-ended-comparison-on-a-line.md	The sharp all-prime line comparison
+research/foundations-rebuild/raising-the-endpoints-of-arbitrary-word-frames.md	Sharp line comparison for arbitrary bit recodings
+research/foundations-rebuild/conditional-entropy-and-a-single-word-class.md	One word class and its conditional entropy
+research/foundations-rebuild/a-bound-independent-of-the-number-of-columns.md	The general-rank bound with a rank correction
+research/foundations-rebuild/a-mixed-determinant-with-four-vector-columns.md	An actual four-vector mixed determinant
+research/foundations-rebuild/one-distribution-of-minors-for-all-primes-in-rank-two.md	A common rank-two minor distribution
+research/foundations-rebuild/the-entire-prime-loss-of-a-basis-of-cuts.md	The combined cut-map index
+research/foundations-rebuild/a-mixed-prime-invisible-to-every-scalar-minor.md	A prime missed by every scalar minor
+research/foundations-rebuild/the-prime-loss-of-a-whole-flag.md	The whole-flag reduction
+research/foundations-rebuild/the-sharp-determinant-for-three-column-spaces.md	Sharp comparison for three shared score spaces
+research/foundations-rebuild/isometry-on-the-geodesic-hull-of-the-scores.md	The interpolation hull at each place
+research/foundations-rebuild/two-competitors-at-a-moving-score.md	The two-competitor response
+research/foundations-rebuild/the-individual-column-response-of-three-scores.md	Individual supporting prices for three scores
+research/foundations-rebuild/the-three-score-determinant-at-individual-prices.md	The sharp three-score determinant at individual prices
+research/foundations-rebuild/a-four-score-obstruction-to-pairwise-kernel-payment.md	An actual obstruction to pairwise kernel payment
+# part: Current mixed determinant reductions and theorem
+research/foundations-rebuild/a-projected-band-for-any-number-of-scores.md	A single projected band for all competitors
+research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md	One raw image for the full mixed determinant
+research/foundations-rebuild/rectangular-cuts-at-one-supporting-direction.md	The simultaneous paired-cut reduction
+research/foundations-rebuild/paying-for-the-information-at-each-end.md	The sharp endpoint conditional-entropy class
+# part: Shared presentation and integral-comparison prerequisites
+research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
+research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests
+research/intrinsic-comparison/ordinary-reductions-from-positive-volumes.md	Ordinary prime-power reductions
+research/intrinsic-comparison/cube-rigidity-for-the-local-volumes.md	Rigidity of the stated local volume laws
+research/intrinsic-comparison/signed-grading-and-the-raised-volume.md	Signed grading and raised volumes

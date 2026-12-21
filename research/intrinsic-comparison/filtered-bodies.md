@@ -34,9 +34,11 @@ Interpolation on the finite set of values gives the same conclusion for every re
 
 Take a nonzero integral matrix $M$ of rank $N$ between free labels. Give each column $i$ its own variable $X_i$ and reward $a_i$. Write $\nu_p(I)$ for the minimum ordinary $p$-order of nonzero row minors on an independent set of columns $I$ of size $k$, and $\nu_0(I)=0$. Set $G_0=0$ (prefix zero), and at prime $p$ put
 $$
- G_k=\max_{|I|=k}\left(\sum_{i\in I}a_i-\lambda\log p\,\nu_p(I)\right),
- \quad d_k=G_k-G_{k-1},\qquad
- P_{p,\lambda}(x,a)=w\log\sum_{k=1}^N e^{d_k/w},\quad w=|x_1-x_2|.
+ \begin{aligned}
+ G_k&=\max_{|I|=k}\left(\sum_{i\in I}a_i-\lambda\log p\,\nu_p(I)\right),\\
+ d_k&=G_k-G_{k-1},\\
+ P_{p,\lambda}(x,a)&=w\log\sum_{k=1}^N e^{d_k/w},\qquad w=|x_1-x_2|.
+ \end{aligned}
  \tag{3}
 $$
 At $w=0$ use the maximum. Use zero penalty for $H$. This is precisely elimination on $M\operatorname{diag}(X_i)$ over the weighted Gauss field. The same pivots in valuation units are obtained at $\lambda=1/\log p$ by substituting $T^{-a_i}$ in (1), because each minor has a single column monomial. Arbitrary polynomial substitutions could have cancellations.

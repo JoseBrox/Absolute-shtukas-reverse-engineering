@@ -6,6 +6,12 @@ This is a public mathematical research repository. Correctness, reproducibility 
 
 File the equation-first AP-007 reconstruction in [the foundations rebuild](research/foundations-rebuild/README.md), with its own [manuscript companion](manuscript/foundations-rebuild.md). Keep native marked geometry and the earlier conditional AP-006 reductions in their existing locations. A cross-track result must identify both carriers, state the preserved data, and prove the comparison before carrying over a claim or proof-status label.
 
+## Synchronized foundations manuscripts
+
+Maintain two distinct [paper editions](manuscript/print/README.md): the original marked/Witt construction and the equation-first AP-007 rebuild. Manuscript Markdown and the ordered proof manifests are the editable sources; the checked-in TeX and compiled PDF are generated editions of those same sources. Each paper includes an introduction, the full active proofs, dependencies, and a bibliography. Place a new or revised theorem in the edition whose hypotheses it uses. Keep a required lemma or comparison proof in the paper rather than replacing it with a checkpoint summary; cite imported theorems as dependencies. Preserve retired attempts in the research record but remove them from the active proof order when superseded.
+
+Before publication, compile the affected edition or editions and verify the source digest, links, TeX log and representative PDF pages. Commit the changed research proof, manuscript Markdown, ordering manifest and the corresponding TeX and PDF in the same update. Do not separately hand-edit generated output or substitute a new scope/status in just one format. A cross-track result that changes both papers triggers a build of both; local work outside the stated foundations scopes may stay in its own research note.
+
 ## Claim lifecycle
 
 1. Choose a master-plan ID and state a precise question. Search existing notes, issues and open PRs for overlap.

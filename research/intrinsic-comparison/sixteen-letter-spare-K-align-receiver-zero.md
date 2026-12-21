@@ -12,9 +12,11 @@ To check the assertion let \(P\) be the actual 32-row \(P_3^+\) table and \(M_0=
 
 Use the zero-based integral mode bases of the pinned checkers, with the old strict and carried-mark rows unchanged. Write \(K_j\) for the \(K\to K\) modes in the 1,808-variable, 1,504-row system, and \(L_j\) for the \(K\to\mathrm{OR3}\) modes in the 1,290-variable system with the extra exact dyadic rows (1,586 rows in total). Set
 \[
- R=K_{49}-K_{50},\qquad S'=S+R-R^t,\qquad
- T'=-2K_{371}+2K_{389}-K_{396},\qquad
- L'=L_{74}-L_{104}+L_{299}+L_{315}-L_{319}.
+\begin{aligned}
+ R&=K_{49}-K_{50},\qquad S'=S+R-R^t,\\
+ T'&=-2K_{371}+2K_{389}-K_{396},\\
+ L'&=L_{74}-L_{104}+L_{299}+L_{315}-L_{319}.
+\end{aligned}
 \]
 The three old inverse section rows numbered \(8,13,29\) are unchanged modulo literal \(P_3^-\). The new \(PS'P^t\) has twelve unit Smith factors and differs from \(M_0\) modulo two. For the new incoming \(e_{83}\) row the actual positive inverse section is \(P_{14}-P_{26}+P_{28}\). For the outgoing \(f_3\) functional take the signed section from \(P_5-P_{20}+P_{22}-P_{28}\); its dual coordinate is \(-e_{26}-e_{30}+e_{31}\). The paired section reads a unit. The residuals solve the literal opposite image equations and the tested old cross-pairings remain zero. These are actual sections, not a reconstruction from a residue or an equal-rank surrogate.
 

@@ -8,7 +8,7 @@ We are developing an arithmetic geometry in which the same object can be studied
 | --- | --- |
 | The sixteen words, their three groupings, and why the same labels matter | [Original foundations guide](GUIDE.md) |
 | How values of equations can determine ranks and arithmetic | [Equation-first foundations guide](research/foundations-rebuild/GUIDE.md) |
-| The proofs and their hypotheses | [Main manuscript](manuscript/README.md), [native synthesis](manuscript/66-adelic-bodies.md#18-three-finite-comparisons-and-an-external-packet-tensor), and [separate AP-007 companion](manuscript/foundations-rebuild.md) |
+| The proofs and their hypotheses | [Two PDF and LaTeX editions](manuscript/print/README.md), [Markdown manuscript index](manuscript/README.md), and [proof status](manuscript/STATUS.md) |
 
 ## Two routes toward the foundation
 

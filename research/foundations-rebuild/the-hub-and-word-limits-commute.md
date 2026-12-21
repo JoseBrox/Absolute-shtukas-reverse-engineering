@@ -30,10 +30,10 @@ $$
 The same conclusions hold for the numerical sequence of sample expectations $\mathbb E[U_n(h)]$, with the word ultralimit taken after expectation. Uniformity also permits expectation through the ordinary fixed-word hub limit by bounded convergence. No interchange of expectation and a word ultralimit is claimed. The result holds before the common raise for signed input, hence applies at each fixed raise in the ordinary limit of AP-007.11a (2). No uniformity for unbounded weights is asserted.
 
 For $H$, fix $n$ and place the hub at unit distance. Let $F_n(t)$ be the scored value when **all** horizontal positions and scores, including the centering terms, are multiplied by $t$. At $t=0$ the two-site rank is $mD$ since the full word and column occur together, so $F_n(0)=\log(mD)$. By homogeneity and convexity,
-$
+$$
             U_n(\infty)=m\lim_{t\downarrow0}\frac{F_n(t)-F_n(0)}{t}
                         =m F'_{n,+}(0).
-$
+$$
 Thus (2) uses finite directional derivatives before any word-length limit.
 
 ## 2. Two heights on wires

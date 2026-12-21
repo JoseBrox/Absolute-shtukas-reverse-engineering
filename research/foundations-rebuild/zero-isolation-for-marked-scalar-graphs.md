@@ -25,7 +25,7 @@ with positive integers \(B,D\) and \(D>1\). Each displayed row is primitive, but
          y\in p^{\min(s,h)}R_h,\qquad
          x\equiv Dy\pmod {p^{(h-s)_+}}.
 \]
-At \(h\le s\) this is the full zero graph, although the reduction of the exact integral port image is the **zero submodule**, with zero input too. Taking \(B=n!\) makes each fixed local menu see the zero graph eventually while the real slope stays nonzero. This is a fixed-prime witness-loss mechanism, distinct from the primitive equation with an escaping denominator prime. It does not contradict a fixed-presentation Smith estimate such as [AP-006.2](../intrinsic-comparison/geometry-from-prime-power-tests.md#5-the-rational-object-and-its-bounded-windows): the witness bound grows with the presentation here.
+At \(h\le s\) this is the full zero graph, although the reduction of the exact integral port image is the **zero submodule**, with zero input too. Taking \(B=n!\) makes each fixed local menu see the zero graph eventually while the real slope stays nonzero. This is a fixed-prime witness-loss mechanism, distinct from the primitive equation with an escaping denominator prime. It does not contradict a fixed-presentation Smith estimate such as [AP-006.2](../intrinsic-comparison/geometry-from-prime-power-tests.md#6-a-uniform-approximation-to-the-primitive-lift): the witness bound grows with the presentation here.
 
 ## A sufficient native gate
 

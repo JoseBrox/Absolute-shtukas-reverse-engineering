@@ -1,0 +1,1003 @@
+{
+  "builder_sha256": "93f728deedb6945d73be7e1bdad68baa44e9460e6e2e5758a6a43a57d06522e9",
+  "edition": "rebuild",
+  "format": 1,
+  "inputs": [
+    {
+      "bytes": 13063,
+      "kind": "proofs-manifest",
+      "path": "manuscript/print/rebuild/proofs.tsv",
+      "scope": "repository",
+      "sha256": "d080fa24df5bd7994af38cfd76d8b178f44b44414b5af9d1fbbb3bfbc5cc9873"
+    },
+    {
+      "bytes": 16985,
+      "kind": "intro",
+      "path": "manuscript/print/rebuild/intro.md",
+      "scope": "repository",
+      "sha256": "5f9b7472eb9a18038dfe35f9894f0d11ea3e24582f085f356fb70d688d431704"
+    },
+    {
+      "bytes": 14364,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/differentiating-homogeneous-volumes.md",
+      "scope": "repository",
+      "sha256": "5274d6c357bbeb3fb8c5fcb584c12794a9998bae41b66cb619b4f27c4be03fa7"
+    },
+    {
+      "bytes": 13175,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/independence-by-concentration-and-duality.md",
+      "scope": "repository",
+      "sha256": "b3ef92b9f8ec50bb1a7078a44cc0c6d678f1ff0d01b1f4157217fb81d00f9f3c"
+    },
+    {
+      "bytes": 9010,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/one-integral-comparison-in-three-presentations.md",
+      "scope": "repository",
+      "sha256": "a232617968aa35fe4855cc3193d1074399ab25cf75e0c51fa39b14cec9096e1a"
+    },
+    {
+      "bytes": 16917,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-plane-and-two-ranks-over-finite-rings.md",
+      "scope": "repository",
+      "sha256": "bfcbef1240085bacad4bcf93dc798fd4e9b7f32c7699e6a815b09d308cce5ebb"
+    },
+    {
+      "bytes": 14595,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/two-tree-substitutions-for-wires.md",
+      "scope": "repository",
+      "sha256": "72234a9da7659c93ba9a12c7cf701b4f51e973b04687da7c60d6192a9836537e"
+    },
+    {
+      "bytes": 26366,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/routing-tagged-words-with-two-tree-rules.md",
+      "scope": "repository",
+      "sha256": "7d3e638be62ac4877b6c93e6f0b0ff933b8ebe3d3d198b1e50aa50b9e0b26be4"
+    },
+    {
+      "bytes": 29807,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/compressing-wires-by-a-four-point-transfer.md",
+      "scope": "repository",
+      "sha256": "02f5380a8e118a9e5ad7a0717f1819e995362fe3803fad51752cde0977dcb280"
+    },
+    {
+      "bytes": 32022,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/repeating-the-four-point-reduction-with-both-errors.md",
+      "scope": "repository",
+      "sha256": "365476c20b8c428add875a330ce050caea00829c29d1986bdeb9e9a43d5068c7"
+    },
+    {
+      "bytes": 33663,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/forcing-the-plane-by-summing-over-rail-orders.md",
+      "scope": "repository",
+      "sha256": "ac542dd57cf7c34bc931fabb54db14ebc1a29695830ed868ca7053cf7f6931dd"
+    },
+    {
+      "bytes": 18772,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/from-four-sites-to-all-tree-transfers.md",
+      "scope": "repository",
+      "sha256": "aad5363eac8d74cdf2882839dcae6d0bb16e597975b03c42fd036011d5715dd8"
+    },
+    {
+      "bytes": 23229,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/constructing-prices-by-finite-replacements.md",
+      "scope": "repository",
+      "sha256": "a86e9c2fef278ea4595e40c5d9af0da394f8f4cbd67b235bfc1ab08abbbbfcaa"
+    },
+    {
+      "bytes": 23105,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/when-a-three-site-price-is-euclidean.md",
+      "scope": "repository",
+      "sha256": "d54f2918a918037e2231885e9271fb0077e275bbfae45791b72a1cd4194714c0"
+    },
+    {
+      "bytes": 23420,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-disk-from-four-arithmetic-prices.md",
+      "scope": "repository",
+      "sha256": "4b5fa1421c5124e56ec1db572a4f67acd7f91241dc696f48923b606bc03a5eeb"
+    },
+    {
+      "bytes": 14656,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/two-clouds-and-the-dilute-exterior-power.md",
+      "scope": "repository",
+      "sha256": "fafeb7050c3ee9f10a0aec16950e8b3e0d0e3cdbcefad67ea58813f75ea61b84"
+    },
+    {
+      "bytes": 14732,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/complementary-volumes-of-wire-presentations.md",
+      "scope": "repository",
+      "sha256": "1d2f84c8075903f498b52a12561fd43ecc255ff320e6fc33b49c6eafee1ce5b1"
+    },
+    {
+      "bytes": 18734,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/copied-registers-inside-wire-geometry.md",
+      "scope": "repository",
+      "sha256": "cb669d30bb13609603d0db932c10236e8edbfb3a90a2f19a79898bf8c7bb16b8"
+    },
+    {
+      "bytes": 10729,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/gaussian-physical-registers.md",
+      "scope": "repository",
+      "sha256": "89e5175fdab268e1924dd8cf3ba761e2d41accbee3c6807d400fabfb2350b59f"
+    },
+    {
+      "bytes": 12421,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/ordinary-contractions-and-moving-indices.md",
+      "scope": "repository",
+      "sha256": "41118dce78740a7b1b1f6e33290998b85cfb30e2218bd2fa442a49e7eebffb48"
+    },
+    {
+      "bytes": 24776,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-price-of-a-constrained-contraction.md",
+      "scope": "repository",
+      "sha256": "d6b98356922c62d3e094ed804b8066f8eb88d71f06f7191e531b8747c53f2341"
+    },
+    {
+      "bytes": 15944,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/balanced-contractions-and-adelic-loss.md",
+      "scope": "repository",
+      "sha256": "f8dd409e5afff80f7bfe9de4f4277d9c27c4e6016880cbf8c8d9fec0929d8f80"
+    },
+    {
+      "bytes": 17522,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/integral-contractions-in-euclidean-space.md",
+      "scope": "repository",
+      "sha256": "50fae5f923eba6eae83cf57e0c620b57294d470f2268ad29a5033a225a3cfb04"
+    },
+    {
+      "bytes": 11815,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/conditional-rounding-of-integral-maps.md",
+      "scope": "repository",
+      "sha256": "744be2b7a045f5703bf4b5c0dd83eee955c594dc56119e22c469a40a49f51a5c"
+    },
+    {
+      "bytes": 20008,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/three-retained-sites-for-the-height-comparison.md",
+      "scope": "repository",
+      "sha256": "bcbdd8feaef76dfc4a99d9e966173a95db1a851312f656690749f0a8784cafe6"
+    },
+    {
+      "bytes": 22050,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-three-site-height-obstruction-over-the-base-field.md",
+      "scope": "repository",
+      "sha256": "22a17bca56814ae3e5690dfb8b9a19eaa3c98b9c477a65b8dc2cbb6f9346bbad"
+    },
+    {
+      "bytes": 21916,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/construction-of-the-joint-prime-prices.md",
+      "scope": "repository",
+      "sha256": "0f492789a68fc08748e2c272820023a0580a1fc327a326e6bd4e5ebcb5476c02"
+    },
+    {
+      "bytes": 13657,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/signed-contractions-and-the-starting-volumes.md",
+      "scope": "repository",
+      "sha256": "db38f9ff8969314822294ed0cd298ecf521ee2bbc780e5cd3328415ca7aa9a42"
+    },
+    {
+      "bytes": 12372,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/copying-from-the-hub-derivative.md",
+      "scope": "repository",
+      "sha256": "50fe5f220ac8d5d743b7e73a85cc91c04e1244fe74f4a2b067a471e321aafc7a"
+    },
+    {
+      "bytes": 15680,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/prime-volumes-on-the-full-word-space.md",
+      "scope": "repository",
+      "sha256": "39cd44c5c9073c905b6b048e153a54ec3247b1d391aa819e6cdf73d53c0ecccc"
+    },
+    {
+      "bytes": 21743,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/complementary-rows-on-the-physical-labels.md",
+      "scope": "repository",
+      "sha256": "f5e9fc525b656f4801fa0a6f4587156766d65b910cd2234129dafdd577ac576c"
+    },
+    {
+      "bytes": 18088,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/scalar-extension-and-the-galois-orbit-of-a-price.md",
+      "scope": "repository",
+      "sha256": "a120a6978d77e6fd04aff6dcd58283bcfd78bda07a96bb8fdba7203d4dde646f"
+    },
+    {
+      "bytes": 17748,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/lifting-prescribed-prime-laws-with-their-height-bound.md",
+      "scope": "repository",
+      "sha256": "8ff39be68277ed27c643cdcfa157efb5728a340aba393fb0473a172518166422"
+    },
+    {
+      "bytes": 19584,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/one-arithmetic-order-with-or-without-blocks.md",
+      "scope": "repository",
+      "sha256": "7e53bde87d171a1db69438fd2b42de132616e2b31e7e2f0d52aa1935b926237c"
+    },
+    {
+      "bytes": 17304,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/convolution-for-arbitrary-linear-systems.md",
+      "scope": "repository",
+      "sha256": "f8953020af88dc97415a5d88a56aa425fd96eea32927c8b146d3d178ebc35440"
+    },
+    {
+      "bytes": 18455,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/primitive-products-at-every-depth.md",
+      "scope": "repository",
+      "sha256": "b6a28f67d3c2f52e0b19cfce84d93a64f9973fd0e1c71fd4d83e3cef8671a6d5"
+    },
+    {
+      "bytes": 14554,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-product-of-arbitrary-integral-modifications.md",
+      "scope": "repository",
+      "sha256": "7618ef8641cfe1d577ed6e1564275dc2977b78e3a67c12691f0ad4c1308415bd"
+    },
+    {
+      "bytes": 13859,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/derived-products-of-integral-relations.md",
+      "scope": "repository",
+      "sha256": "695a9824b263df7a82b5a3af77ac7a7f2f2148190325c666849e2ffcd025e88f"
+    },
+    {
+      "bytes": 10258,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/lengths-and-indices-of-integral-products.md",
+      "scope": "repository",
+      "sha256": "60867d2328d8feec01e70448efbe2fe7ee62dea733d07093196caf1b696294f2"
+    },
+    {
+      "bytes": 13037,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/recovering-the-local-laws-from-integral-products.md",
+      "scope": "repository",
+      "sha256": "3d5ec79b3862bb49be3d55dd706cd5cc22a8f5abd3202d570a48c0f6bfce3be6"
+    },
+    {
+      "bytes": 16150,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/depth-profiles-of-integral-quotients.md",
+      "scope": "repository",
+      "sha256": "c41fbc4d3a3c3bc57d2639791b2c0802ce458b7ad419e8b06ed167981cbf770a"
+    },
+    {
+      "bytes": 7039,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-depth-of-the-torsion-correction.md",
+      "scope": "repository",
+      "sha256": "cb7125a9bab0a2d095019f2ab803f1c5ebc2fe2dc935d2a6a4ce534af293571e"
+    },
+    {
+      "bytes": 9651,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-kunneth-formula-at-every-depth.md",
+      "scope": "repository",
+      "sha256": "c5fbfd9df31cf3008d4c3bdf110bffa0f2065a7a593c30b223db1b4d42921254"
+    },
+    {
+      "bytes": 8179,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/multiplication-of-integral-indices-and-the-space-of-components.md",
+      "scope": "repository",
+      "sha256": "bbdb806db533e0403e1b95feefd2dfa61350ac7730ae96f5e50d14920b86f018"
+    },
+    {
+      "bytes": 12089,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/integral-relations-over-the-space-of-components.md",
+      "scope": "repository",
+      "sha256": "e833c3bb48a87e2b8ed825be3b864688ce52f4f51e17dbd0e3dc99a12b3c2f35"
+    },
+    {
+      "bytes": 9321,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-valued-field-of-scalar-graphs.md",
+      "scope": "repository",
+      "sha256": "179f88a4f2a8ed26958b6a7d60f55257afba6927049ece7e0c730cdee2796b9f"
+    },
+    {
+      "bytes": 9444,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/lifting-frobenius-by-cyclically-invariant-relations.md",
+      "scope": "repository",
+      "sha256": "68c08eaf1cd5e4e856602cc9691b5778662136056a3147e6c562af558200f920"
+    },
+    {
+      "bytes": 9630,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-exact-precision-of-polynomial-maps-on-graphs.md",
+      "scope": "repository",
+      "sha256": "17184511bbae62e6d6a2812fdd57d2e8e53cac74de74e313863c7eeca4a8c7e6"
+    },
+    {
+      "bytes": 7390,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/witt-operations-and-the-tilt-of-the-coefficient-field.md",
+      "scope": "repository",
+      "sha256": "db22b03ed7e6c6fb56888cf36c17d907b1a172064925097c65233b70de63018e"
+    },
+    {
+      "bytes": 6039,
+      "kind": "proof",
+      "matches_navigation_revision": false,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/zero-isolation-for-marked-scalar-graphs.md",
+      "scope": "repository",
+      "sha256": "f85fdb19da9589f4a6795ea3206d7d53d0feec10e3d0989c395d1d40f5cde7ba"
+    },
+    {
+      "bytes": 20814,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/integral-relations-and-their-determinant-lines.md",
+      "scope": "repository",
+      "sha256": "653c7d4ac9fa030a728c0af6f9467719805feecc6f80931234584616d343eae7"
+    },
+    {
+      "bytes": 18997,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-determinant-line-at-fixed-column-multiplicities.md",
+      "scope": "repository",
+      "sha256": "9c5a8e818536df3982a6db743594072c5ea3519fc75e07dca124bbba3184668d"
+    },
+    {
+      "bytes": 17762,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/prime-modifications-of-the-weighted-determinant-line.md",
+      "scope": "repository",
+      "sha256": "c36366f2b9f775dccaa137cdf5783dc08c69e665ae876d33b2caabedee49393f"
+    },
+    {
+      "bytes": 17079,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/fixed-multiplicities-and-products-of-prime-modifications.md",
+      "scope": "repository",
+      "sha256": "918e241c6a06667a139d86ca7be06b60ed7c6844131753caa82a33a348d21fb0"
+    },
+    {
+      "bytes": 16700,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/relative-real-determinants-and-changes-of-integral-model.md",
+      "scope": "repository",
+      "sha256": "ceb0d68973d66ee2546175c4f9cb50819d3ce4e9d8769211d984f7722bf6d92c"
+    },
+    {
+      "bytes": 12022,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/an-absolute-product-degree-for-split-relations.md",
+      "scope": "repository",
+      "sha256": "85e325b1afc058cfab47e850ed97224ab6c766cdb6eacf063ecc0af421a9e315"
+    },
+    {
+      "bytes": 10874,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/rational-projective-heights-inside-one-row.md",
+      "scope": "repository",
+      "sha256": "650ffce5722c536e2d9bf92d320db5e5c7ce629554ace212845b7e786ebc0f68"
+    },
+    {
+      "bytes": 12830,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-product-degree-on-independent-four-letter-blocks.md",
+      "scope": "repository",
+      "sha256": "76335e2c747cca5e1e953966fad49eff6d2b0fc9141d81789813d156ae407bdf"
+    },
+    {
+      "bytes": 15574,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-overlap-of-different-pairings-of-the-same-bits.md",
+      "scope": "repository",
+      "sha256": "13d0730da01d3285cbf7dde79c66e8299bf13aaf5027c24a561035776f06a012"
+    },
+    {
+      "bytes": 19029,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-tensor-product-degree-from-asymptotic-column-tests.md",
+      "scope": "repository",
+      "sha256": "4e9c2b00fee8be44ff61fedf3dc1386a8974a9e9d27e5f1fcfa422c8527e34cc"
+    },
+    {
+      "bytes": 26935,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/three-collinear-sites-from-determinants.md",
+      "scope": "repository",
+      "sha256": "9a3ab26a4305d91b25bab3da0afc06eb28d7f7e157f0e51a6d1c08466d19deff"
+    },
+    {
+      "bytes": 25125,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/an-intrinsic-price-on-the-whole-line.md",
+      "scope": "repository",
+      "sha256": "3948c10240c15b7fec41e73693efba89901e62ea7529e0810446626c39c4b604"
+    },
+    {
+      "bytes": 22104,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/an-adelic-determinant-on-the-line.md",
+      "scope": "repository",
+      "sha256": "341658b1585306db5fc876e70c68f963055764bcf9fc694a609389467c6e659a"
+    },
+    {
+      "bytes": 15802,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-real-product-and-the-canonical-hilbert-norms.md",
+      "scope": "repository",
+      "sha256": "97616a74d5607a8114a7949ba5d9537ad5d6220a94c46ab99d32099d4f87a24f"
+    },
+    {
+      "bytes": 14617,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-reading-on-the-original-word-powers.md",
+      "scope": "repository",
+      "sha256": "93fba61400c636b06e4a4f9b18e33516a7723ae4866ae9159553fdfaa56daa22"
+    },
+    {
+      "bytes": 14346,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/canonical-and-stable-norms-on-every-cut.md",
+      "scope": "repository",
+      "sha256": "cb34ddeb4e6e65fc3f479b5d69c4945f76d3e05f0552abae0f298ea2d8b73514"
+    },
+    {
+      "bytes": 21434,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-second-filtration-at-real-nonattainment.md",
+      "scope": "repository",
+      "sha256": "3c4c34a1bd514cf5e3a65282ecd11972517c12c34ac4c642e11b9820a682248b"
+    },
+    {
+      "bytes": 21501,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/monodromy-from-the-real-determinant.md",
+      "scope": "repository",
+      "sha256": "69c384701a66781acfb7d545cf6039af9ec570d80a4a27fef0ad7ad06b2d8bb0"
+    },
+    {
+      "bytes": 14262,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/one-shear-for-real-and-integral-images.md",
+      "scope": "repository",
+      "sha256": "841614725a2219095a0f8207b052ee6fed214c54fc0a95600ad756f0b1035280"
+    },
+    {
+      "bytes": 18122,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-coefficient-filtration-on-the-original-word-powers.md",
+      "scope": "repository",
+      "sha256": "05b0e0319443d93fea99215564b0c5bbb2e3787a4a1f0b8da51991c7fa1da492"
+    },
+    {
+      "bytes": 4896,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/one-original-row-detects-the-missing-real-correlation.md",
+      "scope": "repository",
+      "sha256": "983fe5e36a5cead1923b55234e16e7ee9ec777d55fa7c2d733ca9ce7d6d38b71"
+    },
+    {
+      "bytes": 8804,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/arithmetic-loss-from-separate-labels.md",
+      "scope": "repository",
+      "sha256": "59704f52eb0d46b6266cd49362ccc0064be917c6d30375628f37acc850c89ab9"
+    },
+    {
+      "bytes": 11372,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-full-copying-gain-in-the-height-bound.md",
+      "scope": "repository",
+      "sha256": "1e24793deac73bf67ff4a8f81bf3b3d3e4bca553a8fbdd77f35492ffeb891a33"
+    },
+    {
+      "bytes": 20708,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/separating-opposite-readings-of-the-same-word.md",
+      "scope": "repository",
+      "sha256": "8b82d90e37a077338f20efc6144810eb050b7da8ed1c47f1f0ed43840073eb14"
+    },
+    {
+      "bytes": 18403,
+      "kind": "proof",
+      "matches_navigation_revision": false,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-hub-and-word-limits-commute.md",
+      "scope": "repository",
+      "sha256": "74cb88d07df92bb2c661af0b19c94b2dc148af4540ef6d6d302c4d91375940c5"
+    },
+    {
+      "bytes": 13638,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/copying-two-chains-with-a-shared-matrix.md",
+      "scope": "repository",
+      "sha256": "b500bd07bf3706a205fa0ebe351f78d5a19adabe1457199c51a5bcf827ac163b"
+    },
+    {
+      "bytes": 19046,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/two-sided-prime-volumes-and-the-ordered-estimate.md",
+      "scope": "repository",
+      "sha256": "73924ea7f5a31d5d5617c83fc688f915701d63be1ab172519bee0466d00b14e5"
+    },
+    {
+      "bytes": 18957,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/scalar-disintegration-from-residue-ranks.md",
+      "scope": "repository",
+      "sha256": "1fe71487c7c95cc7fc1f2e111ecf1845de7b6badd0d52ab6d9139c3efaba0718"
+    },
+    {
+      "bytes": 17342,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/reversing-coset-flags-by-group-multiplication.md",
+      "scope": "repository",
+      "sha256": "460615e269ea85405805110575c1dfa8d710b3340acdec1e84dce36453365143"
+    },
+    {
+      "bytes": 10746,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/arbitrary-recodings-by-permutations-of-positions.md",
+      "scope": "repository",
+      "sha256": "21cd48d055b06e895b0ea986c4d5830f2ecb4f6003f0dd1a5ffa8a254dea7598"
+    },
+    {
+      "bytes": 9306,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/separation-on-one-word-before-raising.md",
+      "scope": "repository",
+      "sha256": "0a9e2e5b66447cf441e7ce366fd39a7b318ca1c52c2ce75804d4a34b9da2d2db"
+    },
+    {
+      "bytes": 14999,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/sharp-dyadic-comparison-for-opposite-gaussian-directions.md",
+      "scope": "repository",
+      "sha256": "834a78a493aeb3dd2448650ab55e94ba0ded68f2d47b54741aae0259c473d9b7"
+    },
+    {
+      "bytes": 11104,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-uniform-radius-for-the-sharp-mixed-determinant.md",
+      "scope": "repository",
+      "sha256": "cde23a25078ab2e489cde7e43bba4caf14b68ad8e1166e1a9c67482a0a2523c7"
+    },
+    {
+      "bytes": 22308,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/simultaneous-comparison-at-fixed-polynomial-multiplicities.md",
+      "scope": "repository",
+      "sha256": "247542f8cf243b85597b953689be8f93ae5fa825702ff43760ccbb0991a7ee88"
+    },
+    {
+      "bytes": 17857,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-vertical-tag-for-split-group-digits.md",
+      "scope": "repository",
+      "sha256": "c3a27c4897e538d17af6a90a6f7c525b2748675476aa945c21f18ecd5e990534"
+    },
+    {
+      "bytes": 18706,
+      "kind": "proof",
+      "matches_navigation_revision": false,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-all-prime-two-ended-comparison-on-a-line.md",
+      "scope": "repository",
+      "sha256": "1267873218d29d55bd03a4929769cbc7cf1c556d605ed62bf91e6b847cd7e3e2"
+    },
+    {
+      "bytes": 19178,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/raising-the-endpoints-of-arbitrary-word-frames.md",
+      "scope": "repository",
+      "sha256": "a5226c65f3e6afc1bcefb9794db8629c7a8b3452dbb69d770e475fc6e3a51bc8"
+    },
+    {
+      "bytes": 23487,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/conditional-entropy-and-a-single-word-class.md",
+      "scope": "repository",
+      "sha256": "9fae78d30ca7ef0c78e22568b48507905d9458648efca7106584c7c1b100e6ab"
+    },
+    {
+      "bytes": 15262,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-bound-independent-of-the-number-of-columns.md",
+      "scope": "repository",
+      "sha256": "8d53d3432e7a3e3d80f4cb1fbd2c13b7e35543a48f17dc911231582a3d3fe4ba"
+    },
+    {
+      "bytes": 14426,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-mixed-determinant-with-four-vector-columns.md",
+      "scope": "repository",
+      "sha256": "c903ef4cc3e5fd33da3b000649d47cf1aaf766c6b7bb21a1c776daa6917c2293"
+    },
+    {
+      "bytes": 12399,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/one-distribution-of-minors-for-all-primes-in-rank-two.md",
+      "scope": "repository",
+      "sha256": "ba0b2c5e6e409e22a8f26d8773d368792cf26234385879774324918fac2a2fc8"
+    },
+    {
+      "bytes": 12914,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-entire-prime-loss-of-a-basis-of-cuts.md",
+      "scope": "repository",
+      "sha256": "eeff0177abab99b8ca5d39b964a365750fec1675ac6dcda4ce07e1c4930b1eeb"
+    },
+    {
+      "bytes": 8398,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-mixed-prime-invisible-to-every-scalar-minor.md",
+      "scope": "repository",
+      "sha256": "61ea80b366613297a1b86b292ae880b5387fa687b3c4977da51ac8a6c55ff099"
+    },
+    {
+      "bytes": 15598,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-prime-loss-of-a-whole-flag.md",
+      "scope": "repository",
+      "sha256": "6bfb396732ee995da5d988dd3711cf22a0ef9a13a9a945dcea6651d61e9eda52"
+    },
+    {
+      "bytes": 12844,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-sharp-determinant-for-three-column-spaces.md",
+      "scope": "repository",
+      "sha256": "ce7bf49fc0a24aabc7662e43fb8e71075d9a7d2b521cf94e034d681a1abbb8d1"
+    },
+    {
+      "bytes": 12353,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/isometry-on-the-geodesic-hull-of-the-scores.md",
+      "scope": "repository",
+      "sha256": "a26d814914402065821417cb0f7ffa43eb1cba09a94183bf83c5e335a78eb4e5"
+    },
+    {
+      "bytes": 8687,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/two-competitors-at-a-moving-score.md",
+      "scope": "repository",
+      "sha256": "fe105f6606e96b27b64777b06c24a187cc133f51c2855e9f9f69aa4292b7470f"
+    },
+    {
+      "bytes": 14663,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-individual-column-response-of-three-scores.md",
+      "scope": "repository",
+      "sha256": "98d076621ae4bc5633540a2c31ff5fcbe956b082fe3325377b954c80287c4cd7"
+    },
+    {
+      "bytes": 11119,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/the-three-score-determinant-at-individual-prices.md",
+      "scope": "repository",
+      "sha256": "f3a7aa8fcc645ce7d8c085a5a9eee0da2ec9829d2a59dcededfed958462d002b"
+    },
+    {
+      "bytes": 4948,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-four-score-obstruction-to-pairwise-kernel-payment.md",
+      "scope": "repository",
+      "sha256": "a0c189c5542a3ced886a17da8d49cc253eec185710f6818427708f6140e16a46"
+    },
+    {
+      "bytes": 12111,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/a-projected-band-for-any-number-of-scores.md",
+      "scope": "repository",
+      "sha256": "31625bd6cef554ada618b87555e78628613fe773a10a858be276dcbeb2f77c42"
+    },
+    {
+      "bytes": 12974,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md",
+      "scope": "repository",
+      "sha256": "97bf80174efe67220254e52367a67222f2ccf18a3a8cc5062c75ecdf74ef4e08"
+    },
+    {
+      "bytes": 10616,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/rectangular-cuts-at-one-supporting-direction.md",
+      "scope": "repository",
+      "sha256": "1ccf237d55064299b23685983f45d85320ef833c3f9fbb6135cf6d3cf3e01601"
+    },
+    {
+      "bytes": 19075,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/foundations-rebuild/paying-for-the-information-at-each-end.md",
+      "scope": "repository",
+      "sha256": "044b2857afbbd812c88951fa6f97a1581fe04386e1ab9050235fe1816937b526"
+    },
+    {
+      "bytes": 16172,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/intrinsic-comparison/volumes-of-linear-systems.md",
+      "scope": "repository",
+      "sha256": "fe966b5416e2ee5f5d5242224d30cba9cc24344324aecddb6db1c7317baa0fe5"
+    },
+    {
+      "bytes": 31831,
+      "kind": "proof",
+      "matches_navigation_revision": false,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/intrinsic-comparison/geometry-from-prime-power-tests.md",
+      "scope": "repository",
+      "sha256": "1124adecf95c0a12ae8169cbb0d2052b461e8459393e395ff693d2ce9f670bc9"
+    },
+    {
+      "bytes": 22232,
+      "kind": "proof",
+      "matches_navigation_revision": false,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/intrinsic-comparison/ordinary-reductions-from-positive-volumes.md",
+      "scope": "repository",
+      "sha256": "cd2a0b8cd67c398b494a71ae92929fecf885e9906325c9c4736979ad3b4fd6c9"
+    },
+    {
+      "bytes": 16890,
+      "kind": "proof",
+      "matches_navigation_revision": true,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/intrinsic-comparison/cube-rigidity-for-the-local-volumes.md",
+      "scope": "repository",
+      "sha256": "859f94ad1b5ecead1809920f09efbda3800f77f68334993dbce669e9935d62d0"
+    },
+    {
+      "bytes": 23281,
+      "kind": "proof",
+      "matches_navigation_revision": false,
+      "navigation_revision": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+      "path": "research/intrinsic-comparison/signed-grading-and-the-raised-volume.md",
+      "scope": "repository",
+      "sha256": "9b7408f13e317387ddccaee98676fd650486b394d1772f79263847beabd33722"
+    },
+    {
+      "bytes": 16882,
+      "kind": "bibliography",
+      "path": "manuscript/print/rebuild/bibliography.md",
+      "scope": "repository",
+      "sha256": "cef7bacb22f3eac04181e26c85cbff1941fbf63dc4cc18c697b28278d0ad0711"
+    }
+  ],
+  "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
+  "outputs": {
+    "combined.md": "048c4849657c8aa1a06e15cd175e3bd2d887f9c742e659b146d47c9c4022fcf9",
+    "manuscript.pdf": "9f289814c4a9967a4712fbc3b657403ce1254139ce3f00449a566b481bd3d0a2",
+    "manuscript.tex": "eb63b0aa69842a0d430ca3673936940b1cf8f5da8f74fb3774f0403bdd04e0d7"
+  },
+  "pandoc": "pandoc 3.1.11.1",
+  "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
+  "source_date_epoch": 1797865493,
+  "source_digest": "8768bfec46d2470295f065d53a0397e6b99e6198a3266ef9dbf72c44e6ac9447",
+  "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
+  "unresolved": []
+}

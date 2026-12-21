@@ -6,7 +6,10 @@ Number the five \(K\) groups and six OR3 receivers from zero in their actual phy
 \[
 \begin{array}{c|l}
  A_{83}&e_{10}-e_{12}+e_{14}+e_{18}-e_{20}+e_{22}-e_{26}+e_{28}-e_{30}\\
- A_{91}&2e_8+2e_9+e_{10}+e_{12}+e_{14}+2e_{16}+2e_{17}+e_{18}+e_{20}+e_{22}-2e_{24}-2e_{25}-e_{26}-e_{28}-e_{30}\\
+ A_{91}&\begin{aligned}[t]
+ &2e_8+2e_9+e_{10}+e_{12}+e_{14}+2e_{16}+2e_{17}+e_{18}\\
+ &{}+e_{20}+e_{22}-2e_{24}-2e_{25}-e_{26}-e_{28}-e_{30}
+ \end{aligned}\\
  A_{95}&2e_{12}+2e_{20}-2e_{28}
 \end{array}
 \]

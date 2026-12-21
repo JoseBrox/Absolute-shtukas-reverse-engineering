@@ -71,7 +71,12 @@ At each height the other active \(v_i\) give the specified full line masses in t
 
 ## Replay
 
-The wrapper uses the exact published CHAIN45 checker (blob 79fe6dd44bd95446fdd2ab689bd83a3f70f4c369, SHA-256 16e98a7fb71fc767f8671518f37f790e3073266e1f40648d1fc12a4526b8f9dc), whose ROBUST42, ASSIGN41 and native stock pins are unchanged. Run:
+The wrapper uses the exact published CHAIN45 checker whose ROBUST42, ASSIGN41 and native stock pins are unchanged.
+
+- Blob: `79fe6dd44bd95446fdd2ab689bd83a3f70f4c369`
+- SHA-256: `16e98a7fb71fc767f8671518f37f790e3073266e1f40648d1fc12a4526b8f9dc`
+
+Run:
 
     node check-or3-nonconstant-source-cut46.js check-or3-source-column-chain45.js rebuild-or3-repair-robustness42.js rebuild-or3-routing41.js ../intrinsic-comparison
 

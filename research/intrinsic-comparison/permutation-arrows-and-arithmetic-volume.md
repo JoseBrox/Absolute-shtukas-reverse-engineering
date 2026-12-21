@@ -99,10 +99,10 @@ Choose $D\in M_m(\mathbb Z\Gamma)$ with $DB=BD=dI$ for a positive integer $d$. T
 ## 6. A calculation on a stabilized unbalanced cut
 
 Let $X$ be an elementary cut fixed by a finite subgroup $K\le\Gamma$, in the sense of the limiting action on names. For a rectangular matrix $A$ over $\mathbb Z K$ write $d_1,\ldots,d_r$ for the nonzero Smith entries of its ordinary right regular block of size $|K|$ per row and column. Write $a$ for the rank of $X$. On the corresponding input power of $X$ the generic image rank and the actual depth-$n$ image length are respectively
-$
+$$
           \frac{ar}{|K|},\qquad
           \frac{a}{|K|}\sum_{\nu=1}^r (n-v_p(d_\nu))_+ .              \tag{8}
-$
+$$
 In particular the total primitive defect is $a\sum_\nu\log|d_\nu|/|K|$.
 
 Indeed representatives of the finitely many elements of $K$ form an isomorphic subgroup of $H_j$ on a member of $\mathcal U$, by the finite multiplication table and inequalities of distinct elements. Decompose the coordinate set into $uK$. Within each such coset replace $(uk)X$ by $uX$. The normalized error at depth $n$ tends to zero by (5), bounded for one input by $n\max_{k\in K}d_{\rm rk}(k_jX,X)$. The regular matrix now acts on repeated copies of one and the same subobject on each coset. Integer Smith operations are invertible on these copies. This gives the length formula and the rank by (7) of AP-006.2. Subtract the length from $n$ times the generic rank and increase $n$ to get the defect.

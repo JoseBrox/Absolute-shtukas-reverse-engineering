@@ -36,11 +36,20 @@ At any strict clocks \(1\le k<h\), direct reduction of the two-adic high top bit
 
 ## 3. Exact specialization of M52081
 
-The Lean sources below are in Deicyde/alpoge-dec14, commit e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92, under \(\texttt{Arithmetic/project-zeros/src/P/}\). The native source-to-price dependency is explained separately in [the source audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b8323b5d2635821dbb7266760c6e83d78ccf372b/research/foundations-rebuild/alpoge-real-finite-compatibility-source-audit.md) (blob 844e97205b662562b25a09436493d7b9d0cb3344).
+The Lean sources are from [Deicyde/alpoge-dec14 at e4d4ff2f](https://github.com/Deicyde/alpoge-dec14/tree/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92).
+
+The files are under `Arithmetic/project-zeros/src/P/`.
+
+The native source-to-price dependency is explained separately in [the source audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b8323b5d2635821dbb7266760c6e83d78ccf372b/research/foundations-rebuild/alpoge-real-finite-compatibility-source-audit.md) (blob 844e97205b662562b25a09436493d7b9d0cb3344).
 
 Use any supplied source model \(Z:\texttt{v359527}\) and its local maps \(D_p:\texttt{Z.v349236}\) (M53721.w391324). Set \(\rho\) to the original 469 old/word coordinates and \(n=469\); use the single integral \(v\) above. **All** \(U_j\) are the specified threshold \(b_j=1\) of the source zero score \(x=\texttt{v665726}\), in every row and at every prime. Its admissibility is \(\texttt{w982588.zero}\); \(\texttt{Z.rep.zero}\) and M44585.w767154 identify that threshold with bottom. M53721.w820058 matches the identical cut locally. This is an actual source input, not a threshold redesigned for prime 2 or 7. Let \(S_i\) be the join of the full rational images of the first \(i\) columns, and extend constantly after \(n\). Then \(S_0\) is the identity block applied to the bottom cuts, \(S_{i+1}\) follows by the exact given column, and \(S_n=\top\) because the complete rational matrix is invertible. Every rank increment is 1 with the source mass normalization.
 
-The local relative summands in [M52081.w909562](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M52081.lean#L17-L40) (blob bc1e7a01994b136135905dfa98fae989a8902b15) are exactly the valuations of the displayed scales, as follows:
+Use the local relative summands in [M52081.w909562](https://github.com/Deicyde/alpoge-dec14/blob/e4d4ff2f8631c051f6ddfc27bb8e47996bd4ff92/Arithmetic/project-zeros/src/P/M52081.lean#L17-L40).
+
+The pinned source blob is `bc1e7a01994b136135905dfa98fae989a8902b15`.
+
+The summands are exactly the valuations of the displayed scales:
+
 - M12628.w557385/w422231 send top to the local unit power and bottom to bottom. Its \(\texttt{w530411}\) sends direct sums to direct sums, and its \(\texttt{map}\) in both directions for an integral unimodular matrix gives equality under the single auxiliary basis change. Hence the local maps send these rational prefixes to the pure coordinate copies of the unit.
 - The next actual column has scale \(d\) times a primitive frame vector. Applying the scalar prime rule M53721.w391798 (equivalently the packaged M32461 lines 31–32) converts \(d\,o_p\) to \(\texttt{w857491}(\nu_p d)o_p\). Already adjoined coordinates are identical in the two subobjects in the relative term. M87874.w729207, applied to projection onto the next coordinate, discards them because the kernel on the future object is contained in the old summand.
 - M35296.w695196 on the one-row unit is \(\operatorname{rel}(o_p,\texttt{w857491}(t)o_p)=\operatorname{ofReal}(t)\) for \(t\ge0\). Thus each local term is \(\nu_p d\), independently of any choices of \(D_p\) satisfying the source. There are exactly twelve 1s at 2 and two 1s at 7, all other lengths zero. In particular the left side is \(12\log2+2\log7\).
