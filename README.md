@@ -23,6 +23,8 @@ We are developing an arithmetic geometry in which the same object can be studied
 
 See the [master plan](MASTER_PLAN.md#sixteen-letter-foundation) for acceptance criteria, the [proof status](manuscript/STATUS.md) and [live ledger](mailbox/research-ledger.md) for scopes and attribution, and the [technical research tour](RESEARCH_PROGRESS.md) for a fuller inventory.
 
+The [cross-foundations research agenda](research/foundations-bridge-agenda.md) ranks the proposed bridge experiments and records which team would test each one.
+
 ## Original marked faces
 
 For the common carriers, directions that share a face, and what the metric sees when those faces are refined, use the [marked-face reading path](RESEARCH_PROGRESS.md#original-marked-faces).
