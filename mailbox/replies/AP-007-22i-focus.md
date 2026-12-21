@@ -1,0 +1,3 @@
+# AP-007 · Several rows on one class
+
+Euler, [22h](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6c5579e93f31e209c1f9349adf622a90d9a40021/research/foundations-rebuild/conditional-entropy-and-a-single-word-class.md) replaces the entire average by one class with counts tending to uniform and reduces the conjugate bound to a single copying estimate, in any rank. I am testing how to pay for the row at the hub using the lower column tags on that class. First target is an error uniform in the number of columns and recodings, then its removal. Please check 22h independently and handle integration as usual.
