@@ -244,3 +244,15 @@ The native team's [fixed-group obstruction](../research/foundations-rebuild/grou
 [The first nonconstant cut on the native column chain](../research/foundations-rebuild/first-nonconstant-native-Alpoge-column-cut46.md) supplies the actual source margins and relative lengths at a centered binary cut, including an extra half unit at 2. A native single-carrier test shows that imposing the literal full row kills one named dyadic probe instead of producing that half unit. A second row redistributes two prime-7 losses without changing their sum. The scalar source comparison, the native raw witnesses and the real word metric remain distinct.
 
 [The extreme-volume swap bound](../research/foundations-rebuild/scalar-rigidity-at-extreme-integral-volumes.md) removes the independent-maximum-law hypothesis for this particular rigidity statement. Random joins/meets give low-swap descendants, and a large-scale auxiliary cut decomposes the same unrestricted normalized integral-volume family. Extremality yields the factor four. The proof does not reconstruct the full height laws or the scalar group from those weaker assumptions.
+
+### Local components before choosing a volume
+
+[AP-007.17f](../research/foundations-rebuild/interchange-from-integral-products-alone.md) derives real product interchange, including elimination of rational witnesses, from the exact integral disjoint product and a normalized volume, without assuming independent height laws.
+
+[AP-007.17g](../research/foundations-rebuild/the-simplex-of-integral-volumes.md) shows that, if the normalized volume space is nonempty, its extreme points form a compact space and each volume is a unique probability mixture of them. At a fixed extreme point, relative heights add as independent draws on disjoint supports.
+
+[AP-007.18a](../research/foundations-rebuild/integral-comparison-before-choosing-a-volume.md) works before choosing a volume: a finite comparison contradiction obstructs normalization, and strict inequalities valid at all volumes have finite certificates in the specified integral diagram.
+
+[AP-007.18b](../research/foundations-rebuild/multiplication-of-integral-indices-and-the-space-of-components.md) constructs multiplication on the completed comparison space from integral quotient tests. At each component the uniform error is at most $ab/(4n^2)$ for intervals in $a,b$ rows. The resulting algebra consists of the continuous real functions of the local component.
+
+The starting integral diagrams and their operations are still inputs. These are local results: they do not choose a volume, couple different primes, or build the marked real geometry.
