@@ -9,7 +9,8 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 REMOTE = "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/"
-READER = "markdown+gfm_auto_identifiers+tex_math_single_backslash+tex_math_dollars"
+# Pandoc’s GFM reader recognizes GitHub’s protected inline math and math fences.
+READER = "gfm+smart"
 TITLE = "A guide to the equation-first foundations"
 
 
@@ -79,7 +80,7 @@ def main():
         tex = run(["pandoc", "-f", "json", "-t", "latex", "--standalone",
                    "--toc", "--toc-depth=1", "--number-sections", "--fail-if-warnings",
                    "--include-in-header=header.tex", "--pdf-engine=xelatex", "-M", "title=" + TITLE,
-                   "-V", "documentclass=article", "-V", "fontsize=12pt", "-V", "geometry=a4paper,margin=28mm",
+                   "-V", "documentclass=article", "-V", "fontsize=12pt", "-V", "geometry=a4paper,hmargin=28mm,vmargin=26.5mm",
                    "-V", "mainfont=DejaVu Serif", "-V", "mathfont=Latin Modern Math",
                    "-V", "monofont=DejaVu Sans Mono", "-V", "colorlinks=true",
                    "-V", "urlcolor=MidnightBlue", "-V", "linkcolor=MidnightBlue"],

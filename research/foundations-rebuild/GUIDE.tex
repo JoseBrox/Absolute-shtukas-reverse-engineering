@@ -41,7 +41,7 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{xcolor}
-\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[a4paper,hmargin=28mm,vmargin=26.5mm]{geometry}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -203,14 +203,16 @@ projection}\label{equations-selected-directions-and-projection}
 Let \(A\) and \(B\) be matrices on the same variables \(\xi\). The
 equations are \(A\xi=0\); the recorded value is \(B\xi\). For a
 specified linear subspace \(D\) of allowed variables, the recorded
-subspace is \[
-B(D\cap\ker A).
-\] A variable that is required to exist but is not recorded will be
-called an \textbf{auxiliary variable}. For \(x+y=0\), recording \(x\)
-gives the whole line; if the same \(y\) is also required to be zero, the
-recorded subspace is zero. This single difference between keeping one
-auxiliary variable and introducing two independent variables will recur
-in both the integer and the tensor examples.
+subspace is
+
+\[B(D\cap\ker A).\]
+
+A variable that is required to exist but is not recorded will be called
+an \textbf{auxiliary variable}. For \(x+y=0\), recording \(x\) gives the
+whole line; if the same \(y\) is also required to be zero, the recorded
+subspace is zero. This single difference between keeping one auxiliary
+variable and introducing two independent variables will recur in both
+the integer and the tensor examples.
 
 To understand a real-valued reading, start in a finite word model.
 Specify a function \(s:W\to\mathbb R\) \textbf{before forming the
@@ -262,9 +264,11 @@ The reconstruction theorem applies this observation to all \(m\)
 recorded coordinates at once. Append the columns of the identity
 \(I_m\), with zero labels shifted to the common level \(s\), and call
 the resulting value \(g_B(s)\). If
-\(S_B(s)=\sum_i B_iF_{X_i}(s-\beta_i)\), the theorem gives \[
-r(S_B(s))=m-g'_{B,-}(s).
-\] The left derivative \(g'_{B,-}\) measures the rate as the level
+\(S_B(s)=\sum_i B_iF_{X_i}(s-\beta_i)\), the theorem gives
+
+\[r(S_B(s))=m-g'_{B,-}(s).\]
+
+The left derivative \(g'_{B,-}\) measures the rate as the level
 approaches \(s\) from below. In the model \(g(s)=\max(3,s)+\max(0,s)\),
 the rank at level \(1\) is \(2-1=1\). The reconstructed rank is
 normalized so the single underlying object has rank one; a subobject can
@@ -588,9 +592,11 @@ compared}\label{the-real-quantity-being-compared}
 
 Let \(B\) have \(m\) linearly independent rows, and write \(b_i\) for
 its columns. For positive real weights \(z_i\), the Gram matrix of the
-weighted rows is \[
-B\operatorname{diag}(z)B^{\mathsf T}=\sum_i z_i b_i b_i^{\mathsf T}.
-\] A Gram matrix is a matrix of inner products. Its determinant is the
+weighted rows is
+
+\[B\operatorname{diag}(z)B^{\mathsf T}=\sum_i z_i b_i b_i^{\mathsf T}.\]
+
+A Gram matrix is a matrix of inner products. Its determinant is the
 \textbf{square} of the volume of the parallelepiped spanned by the rows,
 using the usual real inner product on the weighted coordinate space.
 Expanding by Cauchy--Binet makes this a sum of squared minors, each
@@ -601,11 +607,13 @@ basis. Write \(a_i\) for the probability that column \(i\) belongs to
 that basis. These inclusion frequencies satisfy \(0\le a_i\le1\) and
 \(\sum_i a_i=m\); in general those numerical constraints alone are not
 sufficient. The relevant real expression is the optimized squared-volume
-quantity \[
-C_B(a)=\inf_{z_i>0}
+quantity
+
+\[C_B(a)=\inf_{z_i>0}
 \left\{\log\det\!\left(B\operatorname{diag}(z)B^{\mathsf T}\right)
-                 -\sum_i a_i\log z_i\right\}.
-\] The subtraction holds the prescribed frequencies fixed during the
+                 -\sum_i a_i\log z_i\right\}.\]
+
+The subtraction holds the prescribed frequencies fixed during the
 optimization. From here on logarithms are natural. A weight \(z_i\) here
 is a trial real number in a determinant, not a reading on a word or a
 threshold for selecting a subspace.
@@ -655,9 +663,10 @@ example at \(7\)} uses three cuts represented by the two coordinate axes
 and the diagonal in one integral chart. Denote the two independent axis
 variables by \(x,y\), and the common variable for the diagonal by \(r\).
 For the three pairs of coefficient columns \(P,Q,R\), the actual map is
-\[
-(x,y,r)\longmapsto(Px+Rr,\;Qy+Rr).
-\] Its determinant has absolute value \(14\), although every ordinary
+
+\[(x,y,r)\longmapsto(Px+Rr,\;Qy+Rr).\]
+
+Its determinant has absolute value \(14\), although every ordinary
 maximal minor of \([P\ Q\ R]\) is a unit at \(7\). Splitting the two
 occurrences of \(r\) into separate variables makes each recorded block
 surjective modulo powers of \(7\) and removes the loss. This example
@@ -1032,10 +1041,12 @@ coefficients; multiplication is defined by convolution, with no
 numerical convergence required. The
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/manuscript/65-witt-frobenius.md\#cp103-w-one-integral-object-and-two-modifications}{original
 Witt construction} has two different operations. For an invertible
-parameter \(q\) and a positive integer \(n\), on series they are \[
-H(t)\longmapsto H((1+q+\cdots+q^{n-1})t),\qquad
-H(t)\longmapsto \prod_{i=0}^{n-1}H(q^it).
-\] Here \(q\) is a parameter, not the prime \(p\). On the algebras
+parameter \(q\) and a positive integer \(n\), on series they are
+
+\[H(t)\longmapsto H((1+q+\cdots+q^{n-1})t),\qquad
+H(t)\longmapsto \prod_{i=0}^{n-1}H(q^it).\]
+
+Here \(q\) is a parameter, not the prime \(p\). On the algebras
 representing the coefficients, the arrows go from parameter \(q^n\) to
 parameter \(q\); substitution on the series described by those algebras
 is contravariant. At \(q=1,n=2\), the second operation sends
@@ -1045,11 +1056,13 @@ linear coefficient vanishes, but the quadratic coefficient still reads
 degrees modulo \(2\).
 
 The two rules can be presented on the same algebra with scalars
-\(\mathbb Z[q,q^{-1}]\): \[
- A_n=\mathbb Z[q,q^{-1}][z]\big/\left(\prod_{i=0}^{n-1}(z-q^i)\right).
-\] It is free on \(1,z,\ldots,z^{n-1}\), by monic division. The trace of
-an element is the trace of its multiplication matrix, and its norm is
-the determinant of that matrix. The
+\(\mathbb Z[q,q^{-1}]\):
+
+\[ A_n=\mathbb Z[q,q^{-1}][z]\big/\left(\prod_{i=0}^{n-1}(z-q^i)\right).\]
+
+It is free on \(1,z,\ldots,z^{n-1}\), by monic division. The trace of an
+element is the trace of its multiplication matrix, and its norm is the
+determinant of that matrix. The
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/condensed-witt/trace-norm-overlap.md}{trace-and-norm
 calculation} uses the trace of \(z\) for the first operation and the
 norm of \(H(zt)\) for the second. On a base where differences of the
