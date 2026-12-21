@@ -16591,6 +16591,304 @@ both alternating profiles. Pass the
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/bc76ce6580b9b49522a1d9519c4d458edbcdf2eb/research/intrinsic-comparison/sixteen-letter-spare-K-primitive-return-repair.js}{pinned
 primitive-return checker} first, followed by its unchanged inputs.
 
+\section{Exact reach and obstruction of the fixed receiver
+fan}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611}
+
+Source:
+\texttt{research/intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md}
+
+\subsection{Can the paid spare-K fan align the other five
+receivers?}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611--can-the-paid-spare-k-fan-align-the-other-five-receivers}
+
+\textbf{BRIDGE-002 · Substantial, scoped.} No, even modulo 2 or 7. The
+actual remaining read discrepancy has two independent directions. For
+the installed fan we compute its entire reachable rank-sixteen report,
+including the distinction between an actual reduction and a fresh
+solution of the finite equations. Even releasing the fan, but varying
+only the outgoing true sections, cannot close two odd read gaps if the
+incoming \(e_{67}\) section and the other original contributions are
+held fixed.
+
+\subsubsection{1. The original component and the lawful
+fan}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611--1-the-original-component-and-the-lawful-fan}
+
+Use the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d153ec562f053e1fe6cf3ce89ad98cfd278bdfb2/research/intrinsic-comparison/sixteen-letter-spare-K-align-receiver-zero.md}{aligned
+spare-K comparison}, with the original 181-coordinate alternating return
+\(H_0={\tt good28}\), paid spare skew \(S'=S28\), and the installed
+incoming section \(41649\,T28\). All coordinate indices below are
+zero-based. The first K stable pair is \(171,172\); the second is
+\(175,176\), for the \(e_{83},e_{67}\) axes in that order. Receiver
+\(j\) has the sixteen rows \(75+16j+d\), with \(D_4\) at \(79+16j\).
+Receiver zero is already aligned, with both pairs \((23715,2345)\).
+
+Let \(n=(1,4,-3,3,-7,-3)\) be the installed amplitudes. Keep the spare
+skew, all incoming corrections, both old wedges, prior arrows, true
+mates and receiver zero. On receiver \(j\), add the actual outgoing
+arrow \(-z_jN28a\) and actual direct arrow \(3573 z_j BB\) with their
+true negative mates; \(z_0=0\). This is the one fixed fan in the
+following theorem. The comparison at \(n+z\) uses the source's actual
+sections, not a numerically matching retraction.
+
+The allowable block equations are homogeneous in an added block: it
+kills the original second image at the source, lands in it at the
+target, intertwines both companions and obeys the named carry and dyadic
+tests. Products of composable strict increments therefore vanish. The
+published raw checks, replayed independently, also verify zero pairings
+in both directions between the new and old inverse sections, and among
+the new outgoing sections. They give 160,704 raw carry tests on the same
+integral modes and their true mates. Hence rescaling one outgoing
+section at each receiver introduces no new hidden return term. It
+changes the effective alternating form exactly by
+
+\[
+ H(z)=H_0+x\wedge Y(z),\qquad
+ x=41649\,e_{175}^*+7146\,e_{176}^*,\qquad
+ Y(z)=\sum_{j=0}^5 z_j y_j,                                           \tag{1}
+\]
+
+where \(x\wedge Y\) has entries \(x_iY_k-Y_ix_k\). The report \(y_j\) is
+the original \(f_3\) functional in receiver \(j\): on the \(D_d\) it has
+entries \(1,1,-2,1\) at \(d=4,10,11,14\), respectively, and zero at the
+other positions. In particular it has value 1 at the original \(D_4\).
+The two coefficients in \(x\) come from the literal unit mediation and
+the even direct \(BB\) pairing, not from fitting the report. All the
+named typed kernels are retained.
+
+\subsubsection{2. Rank and the full reachable
+report}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611--2-rank-and-the-full-reachable-report}
+
+Let \(h=(-91623,26088,68966,-24863,37392,-176834)\). For the family (1),
+the alternating integral form stays \(J^8\oplus0_{165}\) precisely when
+\(h\cdot z=0\). If it does not, it is
+\(J^8\oplus 42|h\cdot z|J\oplus0_{163}\), where
+\(J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\).
+Consequently the simultaneous corrections of the ten remaining named
+reads in this rank-sixteen family are exactly
+
+\[
+ \left\{ \bigl((41649,7146)z_j\bigr)_{j=1}^5:
+                    z\in\mathbb Z^6,\ z_0=0,\ h\cdot z=0\right\}.       \tag{2}
+\]
+
+Here is the integral proof. Restrict \(H_0\) to the unchanged 179
+coordinates, omitting 175 and 176. Its alternating elimination has eight
+unit pairs with signed pivots \((1,1,-1,1,1,1,-1,-1)\) and zero
+residual. The elementary simultaneous row and column operations give a
+primitive rank-sixteen block \(U\) supported on actual unchanged rows;
+no unit \emph{principal} minor is assumed. The covector \(x\) is zero on
+\(U\), so the marked block is fixed in (1). The restricted form has a
+163-dimensional radical inside those 179 coordinates.
+
+Write \(D=H_0|_U\). Extend the basis of \(U\), and make each other row
+\(k\) orthogonal to \(U\) by subtracting \((kH_0U^t)D^{-1}U\). This is
+integral since \(D\) is unimodular, and gives a basis \(K\) of the
+actual 165-dimensional radical of the full 181-coordinate \(H_0\); it
+now includes the two initially omitted axes after this orthogonalizing
+correction. Marked intersections are still read by their original maps,
+transported through this one basis change. In \(U\oplus K\) the
+off-diagonal change in (1) is rank at most one, with common
+\(K\)-covector \(x|_K\). Its quadratic Schur term is zero: the inverse
+\(D^{-1}\) is alternating, so a row pairs to zero with itself. This is
+an identity of alternating forms over the integers and under every
+reduction, not a first-order approximation. The residual is exactly
+
+\[
+               x|_K\wedge Y(z)|_K=(h\cdot z)\,A .                      \tag{3}
+\]
+
+On the original integral row data, the six residual matrices
+\(x|_K\wedge y_j|_K\) are \(h_j A\), and the alternating Smith list of
+\(A\) is the single entry 42. The exact verification is given below.
+Once (3) is formed, the integral alternating elimination proves (2) and
+the form in both cases.
+
+For the hostile control, leaving just the published receiver-zero
+correction corresponds to \(n+z=(1,0,0,0,0,0)\), so \(z_0=0\) still.
+Since \(h\cdot n=0\), this has \(h\cdot z=-91623\). Formula (3) gives
+the extra plane \(42\cdot91623=3848166\), agreeing with the
+independently replayed full rank-eighteen form. Merely having the
+required receiver-zero read cannot certify the rank.
+
+\paragraph{Actual versus fresh finite rank
+conditions}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611--actual-versus-fresh-finite-rank-conditions}
+
+Let \(R_k=\mathbb Z/p^k\) for \(p=2\) or \(7\). The last five entries of
+\(h\) have gcd 1 (for example \((-448,433,731,0,0)\) pairs to 1). The
+actual reduction of (2) is therefore the same formula over \(R_k\) with
+\(h\cdot z=0\) in \(R_k\): any such \(z\) lifts integrally by adjusting
+an integer lift along a Bézout vector. A fresh finite solve of the
+zero-Schur condition gives \(42(h\cdot z)=0\) in \(R_k\), or
+\(h\cdot z\in p^{k-1}R_k\). The report image of the fresh solve is
+exactly one factor \(p\) larger, because the first coefficient 41649 of
+the reported pair is a unit at both 2 and 7. For example, take
+\(p^{k-1}\) times the unit amplitude at receiver 3: its \(h_3=-24863\)
+is a unit, so this is fresh but not actual. Reducing \emph{any} fresh
+solution from depth \(>k\) gives the actual equation at depth \(k\). No
+such distinction is claimed for arbitrary other native repair classes.
+
+\subsubsection{3. Two exact
+obstructions}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611--3-two-exact-obstructions}
+
+\paragraph{No fixed coupling direction reaches all five
+gaps}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611--no-fixed-coupling-direction-reaches-all-five-gaps}
+
+The required corrections, ordered by \((e_{83},e_{67})\), are read as
+the first pair minus the second pair of K rows, at each literal \(D_4\).
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Receiver
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Required correction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(7146\,\Delta_{83}-41649\,\Delta_{67}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \((-542372,-93017)\) & \(-1725279\) \\
+2 & \((147313,25270)\) & \(228468\) \\
+3 & \((335024,57434)\) & \(2012838\) \\
+4 & \((431245,73974)\) & \(733644\) \\
+5 & \((-443015,-75955)\) & \(-2335395\) \\
+\end{longtable}
+
+The last column is a marked separating functional for the actual fan and
+vanishes on (2), even without its rank condition. Its first entry is a
+unit modulo 2 and modulo 7. More intrinsically, the two required vectors
+at receivers 1 and 2 have determinant \(-3127119\), odd and congruent to
+5 modulo 7. So no choice of a \emph{single} common direction for visible
+shifts can succeed, even at depth one at either prime, while the two
+reference K0 reports are fixed. This does not rule out more general
+changes supplying multiple directions.
+
+\paragraph{Outgoing changes alone cannot change the necessary
+parity}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611--outgoing-changes-alone-cannot-change-the-necessary-parity}
+
+The independent raw audit of the actual paid incoming \(e_{67}\) row
+gives
+
+\[
+ T28[67]=2(e_{21}+e_{22}+e_{26}-e_{37}-e_{38}-e_{74}+e_{78})
+          \in P_3^- .
+\]
+
+This is a literal image membership certified by the old
+\({\tt lift28}(0,T28[67])\) test. The actual \(P_3^+,P_3^-\) tables pair
+to zero in all \(32\cdot64=2048\) entries; this is also checked
+independently at the raw rows. The incoming coefficients for this K pair
+in the preceding \(W27\) are zero. With the new incoming row and the
+other old contributions kept fixed, write any true incoming and outgoing
+section of the spare as \(w_i=p_iS'+r_i\) and \(w_o=p_oS'+r_o\) with
+\(p_i,p_o\in P_3^+\), \(r_i,r_o\in P_3^-\). The reverse pairing
+\(p_o\cdot w_i\) is zero because the fixed \(w_i\) is in \(P_3^-\);
+skewness and the same orthogonality then give \(p_i\cdot w_o=0\). This
+holds for any choice of true sections and even if the internal skew is
+retuned, as long as \(w_i\) is the same and all those literal section
+conditions are retained.
+
+For direct K-to-OR updates in the same raw carry class, the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d153ec562f053e1fe6cf3ce89ad98cfd278bdfb2/research/intrinsic-comparison/sixteen-letter-spare-K-rank16-return-parity.md\#why-the-stable-integral-bridge-cannot-keep-rank-sixteen}{original
+parity certificate} makes the \(e_{67}\) read at the same \(D_4\) even.
+The desired changes at receivers 1 and 5 are odd. Thus even abandoning
+the fixed ratio of the two fan modes does not help within this frozen
+true-section outgoing lane.
+
+\textbf{Smallest next gate, not investigated here.} Move the actual
+incoming row or another previously fixed contribution. An initial test
+is an odd pairing of a newly permissible incoming \(e_{67}\) row with
+one genuine integral positive outgoing section, preserving the original
+carries and the already aligned receiver-zero data. The rank and
+five-pair compatibility must then be checked separately. Neither that
+odd witness nor a global repair follows from this obstruction.
+
+\subsubsection{4. Reproducing the exact
+checks}\label{proof-sixteen-letter-receiver-fixed-fan-obstruction-8f32005611--4-reproducing-the-exact-checks}
+
+All checks use the original named rows at
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/tree/d153ec562f053e1fe6cf3ce89ad98cfd278bdfb2}{repository
+commit d153ec56}.
+
+In \texttt{research/intrinsic-comparison}, the nested input files and
+Git blob hashes are:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sixteen{-}letter{-}spare{-}K{-}align{-}receiver{-}zero.js}
+\NormalTok{  blob a7edcf0e967d0b3cf22b930e4fd4c3b09df3639e}
+\NormalTok{sixteen{-}letter{-}spare{-}K{-}primitive{-}return{-}repair.js}
+\NormalTok{  blob 62959c21bf4a355a36f49a91182eb09fbe0d5446}
+\NormalTok{sixteen{-}letter{-}spare{-}K{-}rank16{-}return{-}parity.js}
+\NormalTok{  blob c03611725e943341b4f4d3a15c6d8544c785f137}
+\NormalTok{sixteen{-}letter{-}max11{-}k{-}prime{-}seven{-}four{-}copy{-}repair.js}
+\NormalTok{  blob 984bad3db25c0fa9158bcd861f72a9f73ff74a09}
+\end{Highlighting}
+\end{Shaded}
+
+Run the first checker with the other three file paths in order, followed
+by that same directory as the original input directory. The lower
+checker verifies the seven extra input blobs itself. The unmodified
+nested run checks 486 and 400 exact modes, 160,704 top-level carry
+products, old and new exact section pairings, the primitive full return
+and the hostile profile. Independent replays checked the actual
+\(T28[67]\) support, its literal section, both P3 tables and the direct
+evenness in the original binary carry system (1,290 variables, rank
+795).
+
+For the new integral calculation, instrument the first checker's
+inserted body after it defines \({\tt good28}\) and \({\tt hostile28}\).
+The following describes the exact replay used; all arithmetic is on the
+integer arrays:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{extract good28; compare its four rows at each column 79+16j}
+\NormalTok{x[175]=41649; x[176]=7146; other x[i]=0}
+\NormalTok{y[j][75+16j+d]=fL[d], and zero off that receiver}
+\NormalTok{give the unchanged row list I = 0..180 except 175,176}
+\NormalTok{run the original altSM congruence on good28[I,I], recording each}
+\NormalTok{  swap and row addition on its copy of the ambient coordinate rows}
+\NormalTok{  (take first minimum{-}absolute nonzero upper entry in lexicographic}
+\NormalTok{  order; stop searching immediately at a unit, as in altSM)}
+\NormalTok{take first 16 recorded rows as U, and remaining rows plus e175,e176 as K0}
+\NormalTok{for k in K0 let K[k] = k {-} (k good28 U\^{}t)(U good28 U\^{}t)\^{}({-}1) U}
+\NormalTok{check K good28=0, U*x=0 and eight signed unit pivots}
+\NormalTok{Q[j]=(K*x) wedge (K*y[j]); A=Q[0]/h[0] entrywise}
+\NormalTok{check A integral, Q[j] = h[j]*A for all six j, and altSM(A)=[42]}
+\NormalTok{for each j compare every entry of form28(n28+e[j]) to}
+\NormalTok{  good28 + x wedge y[j], then check its alternating Smith list}
+\NormalTok{check hostile28 = good28 + x wedge Y(e[0]{-}n28)}
+\NormalTok{check the two named parity assertions from the literal source:}
+\NormalTok{  T28[67] is the displayed seven{-}term vector, and lies in P3minus}
+\NormalTok{  dot product of every row of P26 with every row of Pm26 is zero}
+\end{Highlighting}
+\end{Shaded}
+
+For an independent check of proportionality over the rationals, use the
+fixed principal rows
+\((8,28,34,53,58,79,81,95,111,127,143,159,171,172,173,174)\), with
+Pfaffian absolute value \(352688872640\), rather than the integral
+anchor. Their reflected Schur block vanishes on \(H_0\). The only new
+Schur entries up to alternating mates run from rows \(59,61,71\) to
+\(175,176\); they are respectively
+\((-1,-1,1)(7/1156630)(h\cdot z)(41649,7146)\). This rational check
+gives the rank locus but \textbf{not} by itself the local index; the
+primitive integral anchor is needed for (3).
+
+The transfer used here is the shared-witness projection discipline of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d153ec562f053e1fe6cf3ce89ad98cfd278bdfb2/research/foundations-rebuild/a-projected-band-for-any-number-of-scores.md\#1-one-system-for-every-competitor}{AP-007.24a
+§1}, not an application of its asymptotic determinant theorem. It keeps
+both required reports, the old directions and the complementary
+equations in one system. The conclusion concerns the paid spare-K
+carrier and its stated mode and section classes, not the original
+sixteen-letter atlas in general.
+
 \section{Real covolume and the finite-price obstruction on one
 gauge}\label{proof-marked-gauge-height-obstruction-67f9cd8f94}
 
@@ -23666,6 +23964,408 @@ and verifies the fiber gcd formula in the original, inhomogeneous
 coordinates. These are properties of the explicit finite algebras. They
 do not derive their generators or geometric progressions from absolute
 shtukas.
+
+\section{Marked Witt composition and its divided read in
+AP-007}\label{proof-witt-marked-composition-9ef981f377}
+
+Source: \texttt{research/foundations-bridges/witt-marked-composition.md}
+
+\subsection{\texorpdfstring{BRIDGE-001: Marked composition at the
+\(q=1\) Witt
+collision}{BRIDGE-001: Marked composition at the q=1 Witt collision}}\label{proof-witt-marked-composition-9ef981f377--bridge-001-marked-composition-at-the-q1-witt-collision}
+
+\textbf{Substantial, scoped result.} At \(q=1\), the native three-factor
+composition of the finite algebras for the Witt maps is an exact system
+of marked coefficient rows in AP-007. The two legs in either
+parenthesization have no finite \(3\)-index individually. Their
+composite has one factor of \(3\). The extra solution at depth \(h\) is
+visible on the actual named input \(3^{h-1}w^3\), and its divided output
+reads the same named torsion class in both parenthesizations. The two
+middle images are canonically isomorphic on the common source, not
+interchangeable as whole middle algebras over the fixed target.
+
+This calculation supplies a finite, non-split composition benchmark for
+the rebuild. The marked native coefficient charts are inputs. It does
+not construct those charts on the original physical words or on the
+conjectural condensed absolute-shtuka overlap.
+
+\subsubsection{1. The native maps on the named
+rows}\label{proof-witt-marked-composition-9ef981f377--1-the-native-maps-on-the-named-rows}
+
+We use the existing
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/condensed-witt/algebra-composition.md\#L5-L13}{marked
+algebra homomorphism and its \(q=1\) fiber},
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/condensed-witt/algebra-composition.md\#L29-L40}{including
+its full collision-fiber computation}. Use the integral fiber
+\(A_n=\mathbb Z[w]/(w^n)\), where the distinguished original generator
+is \(1+w\). Let \(S=A_8\) and fix the terminal ring once and for all: \[
+ T=\mathbb Z[u,v,t]/(u^2,v^2,t^2).
+\] The marks on the three factors are \(1+u,1+v,1+t\), respectively. The
+two middle rings and maps are \[
+\begin{array}{ll}
+ M_L=\mathbb Z[s,t]/(s^4,t^2),&
+ \alpha_L(w)=s+t+st,\quad \beta_L(s)=u+v+uv,\quad\beta_L(t)=t,\\
+ M_R=\mathbb Z[u,s']/(u^2,{s'}^4),&
+ \alpha_R(w)=u+s'+us',\quad\beta_R(s')=v+t+vt,\quad\beta_R(u)=u.
+\end{array}
+\] Thus \(\gamma=\beta_L\alpha_L=\beta_R\alpha_R\) sends \(1+w\) to
+\((1+u)(1+v)(1+t)\) in the \emph{same} terminal ring. Each column of
+each map below is the image of its named monomial. In particular these
+are the actual matrices, not coordinate changes made to homogenize the
+formulas.
+
+For the left bracket the \(\alpha\)-columns are: \[
+\begin{array}{c|l}
+1&1\\
+w&s+t+st\\
+w^2&s^2+2st+2s^2t\\
+w^3&s^3+3s^2t+3s^3t\\
+w^4&4s^3t\\
+w^5,w^6,w^7&0.
+\end{array}
+\] The \(\beta\)-columns on \(1,s,s^2,s^3\) are respectively
+\(1,\ u+v+uv,\ 2uv,\ 0\); the four columns on \(t,st,s^2t,s^3t\) are
+those same columns multiplied by \(t\). The right-bracket columns are
+obtained by substituting \(s\mapsto s'\), middle \(t\mapsto u\), and
+terminal \((u,v,t)\mapsto(v,t,u)\) in these lists. This device writes
+the right-hand formulas; it is not the identification between the two
+middle images. Both composite matrices have columns \[
+\begin{array}{c|l}
+1&1\\
+w&u+v+t+uv+ut+vt+uvt\\
+w^2&2(uv+ut+vt)+6uvt\\
+w^3&6uvt\\
+w^4,w^5,w^6,w^7&0.
+\end{array}
+\] All lists follow by taking powers in the indicated truncated rings.
+They retain the three names \(w,w^2,w^3\) including their terms above
+lowest degree.
+
+The integer Smith factors for \(\alpha,\beta,\gamma\), valid on both
+brackets, are respectively \[
+ (1,1,1,1,4,0,0,0),\quad (1,1,1,1,2,2,0,0),\quad
+ (1,1,2,6,0,0,0,0).
+\] For \(\alpha\) use the unit pivots on \(1,s,s^2,s^3\) and then
+\(4s^3t\). For \(\beta\) the two \(t\)-blocks each have two unit pivots
+and a \(2uv\)-column. For \(\gamma\) use \(1,u\) as unit pivots; after
+clearing the \(u\)-column, \(uv\) reads \(2\) in the \(w^2\)-column and
+\(uvt\) reads \(6\) in the last nonzero column. The \(6uvt\)-term in the
+\(w^2\)-column is cleared by an integral row operation using the
+\(2uv\)-coefficient. The other degree-two rows clear by subtracting that
+pivot row. All of these operations only certify the Smith lists; the
+columns above, not the Smith forms, define the comparison.
+
+\subsubsection{2. The actual middle and the two depth
+operations}\label{proof-witt-marked-composition-9ef981f377--2-the-actual-middle-and-the-two-depth-operations}
+
+Write \(I=\operatorname{im}\alpha_L\), \(K=\ker\beta_L\). For
+\(R_h=\mathbb Z/p^h\), a subscript on a map denotes its reduction, and
+let \(I_h=\operatorname{im}\alpha_{L,h}\), \(K_h=\ker\beta_{L,h}\). The
+image in \(M_L/p^hM_L\) of an \emph{integrally solved} submodule \(D\)
+is denoted \(\overline D_h\); this means the indicated image, not the
+abstract module \(D/p^h D\). A \emph{fresh} submodule is instead solved
+using the depth-\(h\) matrix, without first solving over \(\mathbb Z\).
+
+One has \(K=\mathbb Zs^3+\mathbb Zs^3t\) and \[
+ I\cap K=4\mathbb Zs^3t,\qquad
+ I+K\ \text{has nonzero Smith factors }1,1,1,1,1,3.
+\] Indeed, meeting \(K\) kills the first three pivot coordinates of
+\(\alpha\); the only possible remaining contribution outside \(K\) is
+then \(3s^2t\) from \(w^3\). Over \(\mathbb Z\), vanishing there forces
+its coefficient to be zero. In the sum with \(K\), the two named unit
+directions \(s^3,s^3t\), the first three pivots of \(\alpha\), and this
+residual \(3s^2t\) give the asserted six factors. In particular the
+\(3\) in the composite comes from the actual projected image through the
+second leg's kernel, not from either leg separately. Saturating \(I+K\)
+would erase it.
+
+Over \(\mathbb Z\), \(\ker\alpha=\langle w^5,w^6,w^7\rangle\) and
+\(\ker\gamma=\langle w^4,\ldots,w^7\rangle\). At \(p=3\) the fresh
+kernels of \(\alpha,\beta\) agree with the reduced integral kernels, but
+\(\ker\gamma_h\) adds the named line \(3^{h-1}R_hw^3\). In the actual
+middle, \[
+ \overline{I\cap K}_h=R_hs^3t,\qquad
+ I_h\cap K_h=R_hs^3t+3^{h-1}R_hs^3 .
+\] This follows either by reducing the columns or by
+\(\alpha_h(\ker\gamma_h)=I_h\cap K_h\). The fresh extra generator
+reduces to zero at every smaller depth, even though a new generator is
+present when solving there.
+
+At \(p=2\), let \(d=(h-2)_+=\max(h-2,0)\). The fresh kernels of the
+first leg, of the second leg, and of the composite add the following
+terms to their respective reduced integral kernels: \[
+ 2^dR_hw^4,\qquad 2^{h-1}R_h\langle s^2,s^2t\rangle,\qquad
+ 2^{h-1}R_h\langle w^2,w^3\rangle.
+\] These descriptions use the actual columns, since each named added
+term has exactly the indicated annihilator and the Smith list gives the
+combined length. The marked intersection is \[
+\begin{split}
+ \overline{I\cap K}_h&=4R_hs^3t,\\
+ I_h\cap K_h&=4R_hs^3t+
+   2^{h-1}R_hs^2+
+   2^{h-1}R_h(s^3+3s^2t+3s^3t).
+\end{split}
+\] The expression comes by applying \(\alpha_h\) to the fresh composite
+kernel; the two added cyclic submodules are independent modulo
+\(4R_hs^3t\) by their different unit pivot rows. The last two summands
+reduce to zero at a smaller depth. At depth \(3\) in characteristic
+\(2\), the named input \(4w^2\) maps to \(4s^2\) and is newly killed by
+the second leg modulo \(8\). The old intersection there contains
+\(4s^3t\), not \(4s^2\). Thus the first two depths, where that older
+summand vanishes, do not suffice to test the marked distinction.
+
+Use length \(\log_p\#\) for the finite arithmetic model. The same
+results apply in the right bracket with the indicated middle marks
+replaced: \[
+\begin{array}{c|c|rrrrr}
+p & h & I_h & K_h & \overline{I\cap K}_h & I_h\cap K_h & \operatorname{im}\gamma_h\\ \hline
+2&1&4&4&0&2&2\\
+2&2&8&6&0&2&6\\
+2&3&13&8&1&3&10\\
+3&1&5&2&1&2&3\\
+3&2&10&4&2&3&7\\
+3&3&15&6&3&4&11
+\end{array}
+\] For every \(h\ge1\) the five lengths at \(2\) are
+\((5h-\min(h,2),\,2h+2,\,h-\min(h,2),\,h+2-\min(h,2),\,4h-2)\), and at
+\(3\) they are \((5h,\,2h,\,h,\,h+1,\,4h-1)\). The image and kernel
+lengths follow from the Smith factors and the intersection lengths from
+the actual descriptions; equivalently the fresh intersection has length
+\(\ell(I_h)-\ell(\operatorname{im}\gamma_h)\). This latter identity is
+for the fresh, not the reduced integral, intersection.
+
+The graph \[
+ \{(\alpha_Lx,\alpha_Rx):x\in S\}\ \subset M_L\oplus M_R
+\] is the graph of an isomorphism between the images: both maps have
+equal kernels. This isomorphism also holds after fresh solution in every
+window, by equality of the two kernels at each prime and depth, with the
+displayed prime-\(2\) clause accounting for all possible nonunit
+first-leg factors. It carries the named image of each \(w^j\) to its
+counterpart, and it intertwines the restrictions of \(\beta_L,\beta_R\)
+over the fixed \(T\). The graph preserves the raw and fresh
+intersections just computed. It does \textbf{not} give a whole-middle
+isomorphism commuting with the two arrows to \(T\): \(t\) belongs to
+\(\operatorname{im}\beta_L\) and does not belong to
+\(\operatorname{im}\beta_R\). To see the latter, set \(u=0\) in \(T\);
+every element of the remaining image has equal coefficients on \(v\) and
+\(t\). This test holds also in each finite window.
+
+\subsubsection{3. The marked divided
+read}\label{proof-witt-marked-composition-9ef981f377--3-the-marked-divided-read}
+
+Put \(C_s=T_s/\gamma_s(S_s)\) for \(s\ge1\), where \(S_s=S/p^sS\),
+\(T_s=T/p^sT\). For \(\bar x\in\ker\gamma_h\), take any integral lift
+\(x\) and define \[
+ \delta_{h,s}(\bar x)=[\,p^{-h}\gamma(x)\,]\in C_s .
+\] Here \(p^{-h}\gamma(x)\) is integral by definition of the kernel. A
+change of lift by \(p^hz\) changes the divided value by \(\gamma(z)\),
+so the output is unambiguous in \(C_s\). In finite equations, use the
+common window \(h+s\): a witness \(X\) reducing to \(\bar x\) satisfies
+\(\gamma X=p^hY\) there; recover \(Y\) to depth \(s\) and take its
+class. No lift of a fractional operator is required. This read is
+identical for the two brackets because their actual \(\gamma\)-columns
+coincide in \(T\).
+
+At \(3\) the new input \(3^{h-1}w^3\) reads the class of \(2uvt\), a
+nonzero order-three class. At \(2\) the two new inputs
+\(2^{h-1}w^2,2^{h-1}w^3\) respectively read the classes of
+\(uv+ut+vt+3uvt\) and \(3uvt\). These have order two and are
+independent: doubling gives the corresponding composite columns, and
+their reductions in \(T_1/\operatorname{im}\gamma_1\) are independent
+since the two image pivots are in \(1,u\) while the two displayed
+vectors have independent \(uv,uvt\) reads. The same check using the
+pivots \(1,u,uv\) works at \(3\), where \(2uvt\) survives at depth one.
+The reduced integral kernel reads zero at every depth.
+
+For \(h'\ge h\), the same integral lift gives the exact compatibility \[
+ \delta_{h,s}(\operatorname{red}_{h'\to h}\bar x)
+     =p^{h'-h}\,\delta_{h',s}(\bar x).
+\] Depth in the output instead has ordinary quotient compatibility
+\(C_{s'}\to C_s\) for \(s'\ge s\). In particular the input-depth law is
+not a claim that the divided values stay unchanged. These are marked
+reads, not just counts of torsion generators.
+
+\subsubsection{4. Realization by AP-007 exact systems and
+scope}\label{proof-witt-marked-composition-9ef981f377--4-realization-by-ap-007-exact-systems-and-scope}
+
+Take the supplied monomials as the coordinates of finite powers of the
+AP unit row (on empty original support; the separate factor rows may be
+grouped as disjoint products). Multiplication by a generator minus one
+is a named integer shift matrix on these rows. On a disjoint product the
+corresponding maps commute, and multiplication by the product of the two
+distinguished generators minus one is \[
+ (1+N_1)(1+N_2)-1
+\] for the padded shift matrices \(N_1,N_2\). On the row of the product
+unit, the first \(n\) powers give exactly the columns for the map from
+the size-\(n\) source. This only uses fixed integer-coefficient linear
+maps: it never multiplies two free witness variables in an equation. The
+legitimate graph operations are the matrix graphs, floor-aware
+composition by a common witness, and projection in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/foundations-rebuild/the-valued-field-of-scalar-graphs.md\#L7-L26}{AP-007.19a
+§§1--2}, and the disjoint graph-product and interchange in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/foundations-rebuild/derived-products-of-integral-relations.md\#L38-L48}{AP-007.14b
+§2}.
+
+In each bracket use \(y=\alpha x,\ z=\beta y\) with \textbf{one} middle
+variable \(y\). Keeping or projecting that same witness realizes the
+marked middle and terminal comparison. The raw middle image and its
+intersection with the second kernel are the indicated images of integral
+subobjects in the window. Using the window equations without the
+integral constraint gives the fresh intersections and kernels
+separately. No primitive join, independent witness split, or saturation
+is part of the construction. The floor in a window is the usual adjoined
+floor, not saturation. The finite equation \(\gamma X=p^hY\) uses the
+actual shift identification \(U_s\simeq P_h/P_{h+s}\) in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4024b4fe8affb45c074384377824ac0efbd6c50/research/foundations-rebuild/the-valued-field-of-scalar-graphs.md\#L37-L50}{AP-007.19a
+§3}, and its quotient is the actual composite image. Thus the exact
+system derives the finite-depth distinction and the divided read on the
+supplied rows without postulating an extra arrow.
+
+This realization is \textbf{at the marked, free coefficient-row level}.
+It does not identify any such row with a physical sixteen-letter word,
+derive a Witt chart from an AP scalar law, or construct the original
+condensed overlap. The next comparison would have to provide an
+independently marked physical/overlap chart carrying the unit and the
+actual shift graphs, with compatibility of the middle witness and
+divided output. Equality of scalar laws or Smith lengths would not
+furnish those marks.
+
+\subsubsection{5. Exact
+replay}\label{proof-witt-marked-composition-9ef981f377--5-exact-replay}
+
+The following Python 3 code uses no external packages. It builds each
+matrix by multiplication in its original truncated ring, tests literal
+equality of the composites, and computes lengths by unit-normalized
+minimum-valuation elimination modulo \(p^h\). For the fresh and
+integral-solved intersections it also tests the lengths of the explicit
+generators above and verifies that the fresh generators are killed by
+the indicated \(\beta_h\). Finally it evaluates the exact divided named
+inputs for both brackets.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ itertools }\ImportTok{import}\NormalTok{ product}
+
+\KeywordTok{def}\NormalTok{ basis(bounds):}
+    \ControlFlowTok{return} \BuiltInTok{list}\NormalTok{(product(}\OperatorTok{*}\BuiltInTok{map}\NormalTok{(}\BuiltInTok{range}\NormalTok{, bounds)))}
+
+\KeywordTok{def}\NormalTok{ add(}\OperatorTok{*}\NormalTok{polys):}
+\NormalTok{    r }\OperatorTok{=}\NormalTok{ \{\}}
+    \ControlFlowTok{for}\NormalTok{ g }\KeywordTok{in}\NormalTok{ polys:}
+        \ControlFlowTok{for}\NormalTok{ i, a }\KeywordTok{in}\NormalTok{ g.items():}
+\NormalTok{            r[i] }\OperatorTok{=}\NormalTok{ r.get(i, }\DecValTok{0}\NormalTok{) }\OperatorTok{+}\NormalTok{ a}
+    \ControlFlowTok{return}\NormalTok{ \{i:a }\ControlFlowTok{for}\NormalTok{ i,a }\KeywordTok{in}\NormalTok{ r.items() }\ControlFlowTok{if}\NormalTok{ a\}}
+
+\KeywordTok{def}\NormalTok{ mul(f, g, bounds):}
+\NormalTok{    r }\OperatorTok{=}\NormalTok{ \{\}}
+    \ControlFlowTok{for}\NormalTok{ i, a }\KeywordTok{in}\NormalTok{ f.items():}
+        \ControlFlowTok{for}\NormalTok{ j, b }\KeywordTok{in}\NormalTok{ g.items():}
+\NormalTok{            k }\OperatorTok{=} \BuiltInTok{tuple}\NormalTok{(x}\OperatorTok{+}\NormalTok{y }\ControlFlowTok{for}\NormalTok{ x,y }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(i,j))}
+            \ControlFlowTok{if} \BuiltInTok{all}\NormalTok{(x}\OperatorTok{\textless{}}\NormalTok{B }\ControlFlowTok{for}\NormalTok{ x,B }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(k,bounds)):}
+\NormalTok{                r[k] }\OperatorTok{=}\NormalTok{ r.get(k, }\DecValTok{0}\NormalTok{) }\OperatorTok{+}\NormalTok{ a}\OperatorTok{*}\NormalTok{b}
+    \ControlFlowTok{return}\NormalTok{ \{i:a }\ControlFlowTok{for}\NormalTok{ i,a }\KeywordTok{in}\NormalTok{ r.items() }\ControlFlowTok{if}\NormalTok{ a\}}
+
+\KeywordTok{def}\NormalTok{ col(polynomial, bounds):}
+    \ControlFlowTok{return}\NormalTok{ [polynomial.get(e,}\DecValTok{0}\NormalTok{) }\ControlFlowTok{for}\NormalTok{ e }\KeywordTok{in}\NormalTok{ basis(bounds)]}
+
+\KeywordTok{def}\NormalTok{ matrix(src, dst, images):}
+\NormalTok{    out }\OperatorTok{=}\NormalTok{ []}
+    \ControlFlowTok{for}\NormalTok{ exps }\KeywordTok{in}\NormalTok{ basis(src):}
+\NormalTok{        f }\OperatorTok{=}\NormalTok{ \{(}\DecValTok{0}\NormalTok{,)}\OperatorTok{*}\BuiltInTok{len}\NormalTok{(dst):}\DecValTok{1}\NormalTok{\}}
+        \ControlFlowTok{for}\NormalTok{ e, g }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(exps, images):}
+            \ControlFlowTok{for}\NormalTok{ \_ }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(e):}
+\NormalTok{                f }\OperatorTok{=}\NormalTok{ mul(f,g,dst)}
+\NormalTok{        out.append(col(f,dst))}
+    \ControlFlowTok{return}\NormalTok{ out}
+
+\KeywordTok{def} \BuiltInTok{apply}\NormalTok{(A, x):}
+    \ControlFlowTok{return}\NormalTok{ [}\BuiltInTok{sum}\NormalTok{(c}\OperatorTok{*}\NormalTok{a }\ControlFlowTok{for}\NormalTok{ c,a }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(x,row)) }\ControlFlowTok{for}\NormalTok{ row }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(}\OperatorTok{*}\NormalTok{A)]}
+
+\KeywordTok{def}\NormalTok{ imlength(A, p, h):}
+\NormalTok{    q }\OperatorTok{=}\NormalTok{ p}\OperatorTok{**}\NormalTok{h}
+\NormalTok{    rows }\OperatorTok{=}\NormalTok{ [[x}\OperatorTok{\%}\NormalTok{q }\ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in}\NormalTok{ row] }\ControlFlowTok{for}\NormalTok{ row }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(}\OperatorTok{*}\NormalTok{A)]}
+    \KeywordTok{def}\NormalTok{ val(x):}
+        \ControlFlowTok{if} \KeywordTok{not}\NormalTok{ x:}
+            \ControlFlowTok{return}\NormalTok{ h}
+\NormalTok{        n }\OperatorTok{=} \DecValTok{0}
+        \ControlFlowTok{while}\NormalTok{ x}\OperatorTok{\%}\NormalTok{p }\OperatorTok{==} \DecValTok{0}\NormalTok{:}
+\NormalTok{            x }\OperatorTok{//=}\NormalTok{ p}
+\NormalTok{            n }\OperatorTok{+=} \DecValTok{1}
+        \ControlFlowTok{return}\NormalTok{ n}
+\NormalTok{    ans }\OperatorTok{=} \DecValTok{0}
+    \ControlFlowTok{for}\NormalTok{ i }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(}\BuiltInTok{min}\NormalTok{(}\BuiltInTok{len}\NormalTok{(rows), }\BuiltInTok{len}\NormalTok{(A))):}
+\NormalTok{        e,r,c }\OperatorTok{=} \BuiltInTok{min}\NormalTok{((val(rows[r][c]),r,c)}
+                    \ControlFlowTok{for}\NormalTok{ r }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(i,}\BuiltInTok{len}\NormalTok{(rows))}
+                    \ControlFlowTok{for}\NormalTok{ c }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(i,}\BuiltInTok{len}\NormalTok{(A)))}
+        \ControlFlowTok{if}\NormalTok{ e }\OperatorTok{==}\NormalTok{ h:}
+            \ControlFlowTok{break}
+\NormalTok{        rows[i],rows[r] }\OperatorTok{=}\NormalTok{ rows[r],rows[i]}
+        \ControlFlowTok{for}\NormalTok{ row }\KeywordTok{in}\NormalTok{ rows:}
+\NormalTok{            row[i],row[c] }\OperatorTok{=}\NormalTok{ row[c],row[i]}
+\NormalTok{        d }\OperatorTok{=}\NormalTok{ p}\OperatorTok{**}\NormalTok{e}
+\NormalTok{        unit }\OperatorTok{=} \BuiltInTok{pow}\NormalTok{(rows[i][i]}\OperatorTok{//}\NormalTok{d,}\OperatorTok{{-}}\DecValTok{1}\NormalTok{,q)}
+\NormalTok{        rows[i] }\OperatorTok{=}\NormalTok{ [unit}\OperatorTok{*}\NormalTok{x}\OperatorTok{\%}\NormalTok{q }\ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in}\NormalTok{ rows[i]]}
+        \ControlFlowTok{for}\NormalTok{ j }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(i}\OperatorTok{+}\DecValTok{1}\NormalTok{,}\BuiltInTok{len}\NormalTok{(rows)):}
+\NormalTok{            b }\OperatorTok{=}\NormalTok{ rows[j][i]}\OperatorTok{//}\NormalTok{d}
+\NormalTok{            rows[j] }\OperatorTok{=}\NormalTok{ [(x}\OperatorTok{{-}}\NormalTok{b}\OperatorTok{*}\NormalTok{y)}\OperatorTok{\%}\NormalTok{q }\ControlFlowTok{for}\NormalTok{ x,y }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(rows[j],rows[i])]}
+        \ControlFlowTok{for}\NormalTok{ j }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(i}\OperatorTok{+}\DecValTok{1}\NormalTok{,}\BuiltInTok{len}\NormalTok{(A)):}
+\NormalTok{            b }\OperatorTok{=}\NormalTok{ rows[i][j]}\OperatorTok{//}\NormalTok{d}
+            \ControlFlowTok{for}\NormalTok{ row }\KeywordTok{in}\NormalTok{ rows:}
+\NormalTok{                row[j] }\OperatorTok{=}\NormalTok{ (row[j]}\OperatorTok{{-}}\NormalTok{b}\OperatorTok{*}\NormalTok{row[i])}\OperatorTok{\%}\NormalTok{q}
+\NormalTok{        ans }\OperatorTok{+=}\NormalTok{ h}\OperatorTok{{-}}\NormalTok{e}
+    \ControlFlowTok{return}\NormalTok{ ans}
+
+\NormalTok{S,T,L,R }\OperatorTok{=}\NormalTok{ (}\DecValTok{8}\NormalTok{,), (}\DecValTok{2}\NormalTok{,}\DecValTok{2}\NormalTok{,}\DecValTok{2}\NormalTok{), (}\DecValTok{4}\NormalTok{,}\DecValTok{2}\NormalTok{), (}\DecValTok{2}\NormalTok{,}\DecValTok{4}\NormalTok{)}
+\NormalTok{u,v,t }\OperatorTok{=}\NormalTok{ [\{e:}\DecValTok{1}\NormalTok{\} }\ControlFlowTok{for}\NormalTok{ e }\KeywordTok{in}\NormalTok{ [(}\DecValTok{1}\NormalTok{,}\DecValTok{0}\NormalTok{,}\DecValTok{0}\NormalTok{),(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{,}\DecValTok{0}\NormalTok{),(}\DecValTok{0}\NormalTok{,}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{)]]}
+\NormalTok{sL,tL }\OperatorTok{=}\NormalTok{ \{(}\DecValTok{1}\NormalTok{,}\DecValTok{0}\NormalTok{):}\DecValTok{1}\NormalTok{\},\{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{):}\DecValTok{1}\NormalTok{\}}
+\NormalTok{uR,sR }\OperatorTok{=}\NormalTok{ \{(}\DecValTok{1}\NormalTok{,}\DecValTok{0}\NormalTok{):}\DecValTok{1}\NormalTok{\},\{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{):}\DecValTok{1}\NormalTok{\}}
+\KeywordTok{def}\NormalTok{ plus(f,g,B):}
+    \ControlFlowTok{return}\NormalTok{ add(f,g,mul(f,g,B))}
+
+\NormalTok{alphaL }\OperatorTok{=}\NormalTok{ matrix(S,L,[plus(sL,tL,L)])}
+\NormalTok{alphaR }\OperatorTok{=}\NormalTok{ matrix(S,R,[plus(uR,sR,R)])}
+\NormalTok{betaL }\OperatorTok{=}\NormalTok{ matrix(L,T,[plus(u,v,T),t])}
+\NormalTok{betaR }\OperatorTok{=}\NormalTok{ matrix(R,T,[u,plus(v,t,T)])}
+\NormalTok{gamma }\OperatorTok{=}\NormalTok{ matrix(S,T,[plus(plus(u,v,T),t,T)])}
+\NormalTok{checks }\OperatorTok{=} \DecValTok{0}
+\ControlFlowTok{for}\NormalTok{ alpha,beta,mid,k }\KeywordTok{in}\NormalTok{ [(alphaL,betaL,L,(}\DecValTok{3}\NormalTok{,}\DecValTok{0}\NormalTok{)),}
+\NormalTok{                         (alphaR,betaR,R,(}\DecValTok{0}\NormalTok{,}\DecValTok{3}\NormalTok{))]:}
+    \ControlFlowTok{assert}\NormalTok{ [}\BuiltInTok{apply}\NormalTok{(beta,c) }\ControlFlowTok{for}\NormalTok{ c }\KeywordTok{in}\NormalTok{ alpha] }\OperatorTok{==}\NormalTok{ gamma}
+    \CommentTok{\# The two original integral kernel rows of beta.}
+\NormalTok{    kt }\OperatorTok{=}\NormalTok{ (}\DecValTok{3}\NormalTok{,}\DecValTok{1}\NormalTok{) }\ControlFlowTok{if}\NormalTok{ mid}\OperatorTok{==}\NormalTok{L }\ControlFlowTok{else}\NormalTok{ (}\DecValTok{1}\NormalTok{,}\DecValTok{3}\NormalTok{)}
+\NormalTok{    K }\OperatorTok{=}\NormalTok{ [col(\{k:}\DecValTok{1}\NormalTok{\},mid),col(\{kt:}\DecValTok{1}\NormalTok{\},mid)]}
+    \ControlFlowTok{assert} \BuiltInTok{all}\NormalTok{(}\KeywordTok{not} \BuiltInTok{any}\NormalTok{(}\BuiltInTok{apply}\NormalTok{(beta,c)) }\ControlFlowTok{for}\NormalTok{ c }\KeywordTok{in}\NormalTok{ K)}
+    \ControlFlowTok{for}\NormalTok{ p }\KeywordTok{in}\NormalTok{ (}\DecValTok{2}\NormalTok{,}\DecValTok{3}\NormalTok{):}
+\NormalTok{        deltas }\OperatorTok{=}\NormalTok{ []}
+        \ControlFlowTok{for}\NormalTok{ j }\KeywordTok{in}\NormalTok{ ((}\DecValTok{2}\NormalTok{,}\DecValTok{3}\NormalTok{) }\ControlFlowTok{if}\NormalTok{ p}\OperatorTok{==}\DecValTok{2} \ControlFlowTok{else}\NormalTok{ (}\DecValTok{3}\NormalTok{,)):}
+\NormalTok{            c }\OperatorTok{=} \BuiltInTok{apply}\NormalTok{(beta,alpha[j])}
+            \ControlFlowTok{assert} \BuiltInTok{all}\NormalTok{(x}\OperatorTok{\%}\NormalTok{p }\OperatorTok{==} \DecValTok{0} \ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in}\NormalTok{ c)}
+\NormalTok{            deltas.append([x}\OperatorTok{//}\NormalTok{p }\ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in}\NormalTok{ c])}
+        \ControlFlowTok{assert}\NormalTok{ imlength(gamma}\OperatorTok{+}\NormalTok{deltas,p,}\DecValTok{1}\NormalTok{)}\OperatorTok{{-}}\NormalTok{imlength(gamma,p,}\DecValTok{1}\NormalTok{)}\OperatorTok{==}\BuiltInTok{len}\NormalTok{(deltas)}
+        \ControlFlowTok{for}\NormalTok{ h }\KeywordTok{in}\NormalTok{ (}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{,}\DecValTok{3}\NormalTok{):}
+\NormalTok{            q }\OperatorTok{=}\NormalTok{ p}\OperatorTok{**}\NormalTok{h}
+\NormalTok{            old }\OperatorTok{=}\NormalTok{ [alpha[}\DecValTok{4}\NormalTok{]]}
+\NormalTok{            jlist }\OperatorTok{=}\NormalTok{ (}\DecValTok{2}\NormalTok{,}\DecValTok{3}\NormalTok{) }\ControlFlowTok{if}\NormalTok{ p}\OperatorTok{==}\DecValTok{2} \ControlFlowTok{else}\NormalTok{ (}\DecValTok{3}\NormalTok{,)}
+\NormalTok{            fresh }\OperatorTok{=}\NormalTok{ old}\OperatorTok{+}\NormalTok{[[p}\OperatorTok{**}\NormalTok{(h}\OperatorTok{{-}}\DecValTok{1}\NormalTok{)}\OperatorTok{*}\NormalTok{x }\ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in}\NormalTok{ alpha[j]] }\ControlFlowTok{for}\NormalTok{ j }\KeywordTok{in}\NormalTok{ jlist]}
+            \ControlFlowTok{assert} \BuiltInTok{all}\NormalTok{(}\BuiltInTok{all}\NormalTok{(x}\OperatorTok{\%}\NormalTok{q}\OperatorTok{==}\DecValTok{0} \ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in} \BuiltInTok{apply}\NormalTok{(beta,c)) }\ControlFlowTok{for}\NormalTok{ c }\KeywordTok{in}\NormalTok{ fresh)}
+\NormalTok{            lens }\OperatorTok{=}\NormalTok{ (imlength(alpha,p,h),}\DecValTok{8}\OperatorTok{*}\NormalTok{h}\OperatorTok{{-}}\NormalTok{imlength(beta,p,h),}
+\NormalTok{                    imlength(old,p,h),imlength(fresh,p,h),}
+\NormalTok{                    imlength(gamma,p,h))}
+            \ControlFlowTok{if}\NormalTok{ p}\OperatorTok{==}\DecValTok{2}\NormalTok{:}
+\NormalTok{                m }\OperatorTok{=} \BuiltInTok{min}\NormalTok{(h,}\DecValTok{2}\NormalTok{)}
+\NormalTok{                expected }\OperatorTok{=}\NormalTok{ (}\DecValTok{5}\OperatorTok{*}\NormalTok{h}\OperatorTok{{-}}\NormalTok{m,}\DecValTok{2}\OperatorTok{*}\NormalTok{h}\OperatorTok{+}\DecValTok{2}\NormalTok{,h}\OperatorTok{{-}}\NormalTok{m,h}\OperatorTok{+}\DecValTok{2}\OperatorTok{{-}}\NormalTok{m,}\DecValTok{4}\OperatorTok{*}\NormalTok{h}\OperatorTok{{-}}\DecValTok{2}\NormalTok{)}
+            \ControlFlowTok{else}\NormalTok{:}
+\NormalTok{                expected }\OperatorTok{=}\NormalTok{ (}\DecValTok{5}\OperatorTok{*}\NormalTok{h,}\DecValTok{2}\OperatorTok{*}\NormalTok{h,h,h}\OperatorTok{+}\DecValTok{1}\NormalTok{,}\DecValTok{4}\OperatorTok{*}\NormalTok{h}\OperatorTok{{-}}\DecValTok{1}\NormalTok{)}
+            \ControlFlowTok{assert}\NormalTok{ lens}\OperatorTok{==}\NormalTok{expected }\KeywordTok{and}\NormalTok{ lens[}\DecValTok{3}\NormalTok{]}\OperatorTok{==}\NormalTok{lens[}\DecValTok{0}\NormalTok{]}\OperatorTok{{-}}\NormalTok{lens[}\DecValTok{4}\NormalTok{]}
+            \ControlFlowTok{assert}\NormalTok{ imlength(alpha}\OperatorTok{+}\NormalTok{K,p,h)}\OperatorTok{==}\DecValTok{6}\OperatorTok{*}\NormalTok{h}\OperatorTok{{-}}\NormalTok{(p}\OperatorTok{==}\DecValTok{3}\NormalTok{)}
+            \ControlFlowTok{for}\NormalTok{ d,j }\KeywordTok{in} \BuiltInTok{zip}\NormalTok{(deltas,jlist):}
+                \ControlFlowTok{assert}\NormalTok{ [p}\OperatorTok{**}\NormalTok{h}\OperatorTok{*}\NormalTok{x }\ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in}\NormalTok{ d] }\OperatorTok{==}\NormalTok{ [}
+\NormalTok{                    p}\OperatorTok{**}\NormalTok{(h}\OperatorTok{{-}}\DecValTok{1}\NormalTok{)}\OperatorTok{*}\NormalTok{x }\ControlFlowTok{for}\NormalTok{ x }\KeywordTok{in} \BuiltInTok{apply}\NormalTok{(beta,alpha[j])]}
+\NormalTok{            checks }\OperatorTok{+=} \DecValTok{1}
+\ControlFlowTok{assert}\NormalTok{ checks}\OperatorTok{==}\DecValTok{12}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"OK: 12 bracket/prime/depth fixtures, marked divided reads and middle checks"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
 
 \section{The initial algebra from a supplied marked
 probe}\label{proof-marked-probe-algebra-fc0911a64f}

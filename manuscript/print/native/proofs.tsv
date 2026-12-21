@@ -57,6 +57,7 @@ research/intrinsic-comparison/sixteen-letter-fixed-carrier-mark-permutation-rigi
 research/intrinsic-comparison/sixteen-letter-spare-K-rank16-return-parity.md	Spare-K coupling and the fixed-row parity obstruction
 research/intrinsic-comparison/sixteen-letter-spare-K-primitive-return-repair.md	A primitive retuning of the selected return
 research/intrinsic-comparison/sixteen-letter-spare-K-align-receiver-zero.md	Alignment at the actual receiver zero and the remaining receivers
+research/intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md	Exact reach and obstruction of the fixed receiver fan
 research/intrinsic-comparison/marked-gauge-height-obstruction.md	Real covolume and the finite-price obstruction on one gauge
 research/foundations-rebuild/typed-reversal-in-a-zero-index-gauge.md	A native test: typed reversal can fail even at zero index
 research/foundations-rebuild/integral-relations-and-their-determinant-lines.md	An AP-007 transfer tool: determinant lines on reversible native presentations
@@ -95,6 +96,7 @@ research/condensed-witt/dyadic-formal-disc.md	Derived reductions on the dyadic f
 research/condensed-witt/collision-window.md	Exact collision windows before the second carry
 research/condensed-witt/trace-norm-overlap.md	Recovering the two markings by trace and norm
 research/condensed-witt/algebra-composition.md	Associative composition on the finite free coefficient algebras
+research/foundations-bridges/witt-marked-composition.md	Marked Witt composition and its divided read in AP-007
 research/condensed-witt/marked-probe-algebra.md	The initial algebra from a supplied marked probe
 research/condensed-witt/integral-probe-detection.md	Detecting the full marking on integral and nonreduced bases
 research/condensed-witt/recognizing-witt-markings.md	Recognizing both families from quadratic tests

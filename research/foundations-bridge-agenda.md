@@ -1,6 +1,6 @@
 # Cross-foundations research agenda
 
-**Status: proposed, not assigned.** The original marked/Witt theory and the equation-first AP-007 rebuild remain separate. This list contains tests that could change a definition, supply a missing proof operation, or produce a new native construction. Matching existing ranks or scalar prices is not success. The unrestricted mixed determinant problem remains Persistent's primary assignment.
+**Status: pilots 1 and 2 authorized; 3–6 queued.** See the [pilot assignments](../mailbox/cross-foundations-pilots.md). First scoped results: [marked Witt composition](foundations-bridges/witt-marked-composition.md) and [the fixed receiver fan obstruction](intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md). These do not settle the broader bridge questions. The original marked/Witt theory and the equation-first AP-007 rebuild remain separate. This list contains tests that could change a definition, supply a missing proof operation, or produce a new native construction. Matching existing ranks or scalar prices is not success. The unrestricted mixed determinant problem remains Persistent's primary assignment.
 
 ## Priority and suggested ownership
 

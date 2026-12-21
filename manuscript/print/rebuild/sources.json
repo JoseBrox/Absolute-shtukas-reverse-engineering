@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 13301,
+      "bytes": 13407,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "f00a0b3ea0c7c0e7495755d666e114df17cebc6d8f6bd2d6f40cd3728bb37e6c"
+      "sha256": "d37428ec352417e73b442b30c6cf01e2c1b38a3c0b83c0614927449c8f7ccb1a"
     },
     {
       "bytes": 16985,
@@ -340,6 +340,15 @@
       "path": "research/foundations-rebuild/derived-products-of-integral-relations.md",
       "scope": "repository",
       "sha256": "695a9824b263df7a82b5a3af77ac7a7f2f2148190325c666849e2ffcd025e88f"
+    },
+    {
+      "bytes": 17902,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-bridges/witt-marked-composition.md",
+      "scope": "repository",
+      "sha256": "5b02a03049c09574ac44ec8a6a15c5a1ebce8b56b4e5bbff2d6324e2f1a7788c"
     },
     {
       "bytes": 10258,
@@ -1008,16 +1017,17 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "4c1f29e800efa717afecb25aabfc1a149f8b12e6703dc75ba08307504dce6d11",
-    "manuscript.pdf": "7381ab488b009d290e5d02d7e2f0989629386b4639e5bd8fa7a583d5dee36c05",
-    "manuscript.tex": "f5db99b183289a02c16e06713a1f4b1f7afed4fafac79cf72e7e7cf8fdd8c03e"
+    "combined.md": "0463bd4e1fbed9f7c50fb1ca2548979c4af9d8115f6cfb3385ff856ff61c10c2",
+    "manuscript.pdf": "2286a45b60e8606ce6e2b5147a473b30e76a1139830f5eb8b2821754a89e01b8",
+    "manuscript.tex": "fb1f1a4530bf3c67feb60bfcdb1fdf010a9c69dad5f3de99df657077f9b1c6d7"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "1668ab1a650c44010392e16d249e349996992207814786a9250c0b69651e1991",
+  "source_digest": "3d153ebb11f7577dbbeac6457f5ac656140c3070a68daddea3d12ce09181c015",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
+    "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-seven-exact-count.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md; the current bytes are recorded in sources.json."
   ]
