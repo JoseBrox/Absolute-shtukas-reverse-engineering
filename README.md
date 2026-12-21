@@ -26,6 +26,8 @@ On the [181-reader benchmark](research/foundations-rebuild/the-integral-pencil-o
 
 The [full labelled raw marks](research/foundations-rebuild/recovering-the-word-metric-from-the-marks.md) now recover the 181-reader word metric. On a four-slot raw OR model, [exact tests decide whether three pairwise charts glue](research/foundations-rebuild/the-three-pairings-and-the-dyadic-obstruction.md). This comparison uses 4096 raw word vectors. The Gaussian filtrations on the original alphabet remain open.
 
+A [finite chart criterion](research/foundations-rebuild/one-pairing-and-one-edge-at-a-time.md) extends the raw OR comparisons to arbitrary families of pairings. Separately, [fixed column counts define a primitive determinant line](research/foundations-rebuild/the-determinant-line-at-fixed-column-multiplicities.md). Its height bounds the expected norm changes from the chosen prime prices, and [independent products preserve the modified norms](research/foundations-rebuild/fixed-multiplicities-and-products-of-prime-modifications.md).
+
 Neither route is a completed foundation. The [research ledger](mailbox/research-ledger.md) records what's proved within each track and what has actually been transferred.
 
 ## What works, and where it stops

@@ -93,6 +93,14 @@ Under the hypothesis that the spectral metrics are trees, [two local substitutio
 
 [AP-007.12g](../research/foundations-rebuild/the-local-and-global-ambiguity-of-paired-marks.md) classifies global integral forms for separately labelled pairs with the same prime-power marked models. Three pairs already permit a nonstandard integral self-dual lattice with even $E_8$ blocks and matching proper eigenfaces. With a common rational chart for several matchings, the relative integral ambiguity comes only from edges common to them all.
 
+[AP-007.12j](../research/foundations-rebuild/one-pairing-and-one-edge-at-a-time.md) tests an arbitrary family of raw OR pairings one edge at a time against a reference pairing. Rational carry equations, reduction modulo 4 and selected odd-prime reductions decide the local chart hypotheses. Low-cut intersections give the relative endpoint choices. Only untouched reference pairs retain the integral form ambiguity. A common chart transports the marked equations and their witnesses on this raw module.
+
+## The weighted determinant line and its local modifications
+
+[AP-007.13a](../research/foundations-rebuild/the-determinant-line-at-fixed-column-multiplicities.md) constructs a primitive adelic determinant line from a full-rank matrix over a number field and rational column multiplicities in its basis polytope. Integral modifications make those multiplicities feasible on the reduced bases at every prime. The coefficient norm at infinity approaches the capacity norm with an explicit finite error. The line and its height have exact product and field-extension laws.
+
+[AP-007.13b](../research/foundations-rebuild/prime-modifications-of-the-weighted-determinant-line.md) uses the geometric and prime-price laws to optimize shifts separately in each local sample. After subtracting primitive content, the local modifications are nonnegative and their expected adelic cost is bounded by the height of the line, including on boundary faces. [AP-007.13c](../research/foundations-rebuild/fixed-multiplicities-and-products-of-prime-modifications.md) computes the same differences from unweighted arrays restricted to prescribed column counts. Independent products give exact isometries of the modified lines even with arbitrary correlated shifts allowed in the product optimization. The unweighted evaluations still use the chosen price laws.
+
 ## Interface with the native theory
 
 [The moved OR3/K overlap](../research/foundations-rebuild/a-moved-labelled-overlap-of-the-or3-k-receiver-charts.md) independently rebuilds the two local charts for the physical swap of axes 1 and 2, and compares their full 181-reader matrices over the integers. The old 85-reader boundary and short repair weights are fixed. The stale detectors and released-head raw addresses fail in the new chart, so the fixed-template obstruction remains distinct.

@@ -53,6 +53,8 @@ In the rebuild, the same labelled arrays used on the geometric side also supply 
 
 **Which labels recover the metric.** The [raw block marks](recovering-the-word-metric-from-the-marks.md) recover the 181-reader word metric and its nonzero endpoint pairing. A larger [four-slot model](the-three-pairings-and-the-dyadic-obstruction.md) has 4096 raw word vectors. Its three pairwise charts glue only when the edge order agrees and the relevant bits at 2 vanish.
 
+**What the determinant measures.** Fix how often each column of a matrix may appear when selecting bases from many copies. [The resulting determinant line](the-determinant-line-at-fixed-column-multiplicities.md) has a primitive lattice at every prime and a limiting real norm. Its height [bounds the extra cost](prime-modifications-of-the-weighted-determinant-line.md) when the columns carry the stated geometric and prime measurements.
+
 **What the finite comparison now builds.** [The four coordinate poles](a-common-marked-or3-k-comparison-on-all-four-poles.md) share one signed comparison when the original boundary is supplied. [Six eligible links into that boundary](the-six-graph-landings-of-a-marked-or3-port.md) can now be solved from the marked equations and the prescribed graph-only support, without their coefficient table. We still need to derive which links to use, the rest of the boundary, and how the resulting marked maps follow from the rebuilt scores.
 
 The new foundation is therefore a way to derive much of the geometry from fewer starting descriptions. It is not yet a replacement for the original construction or a proof of the project’s global number-theory goals.

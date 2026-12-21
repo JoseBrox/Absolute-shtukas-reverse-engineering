@@ -159,6 +159,12 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 - [Three pairings from pairwise charts](the-three-pairings-and-the-dyadic-obstruction.md) gives an edge switch and dyadic plane bits as the complete gluing tests on the raw four-slot word module.
 - [Global forms with the same local marks](the-local-and-global-ambiguity-of-paired-marks.md) first differ for three disjoint pairs, with an $E_8$ block in the modified form. In a common rational chart, changing pairings confines ambiguity to the common edges.
 
+### Finite chart tests and weighted determinant lines
+
+- [One pairing and one edge at a time](one-pairing-and-one-edge-at-a-time.md) gives finite local chart tests for arbitrary families of raw OR pairings. The remaining endpoint and lattice obstructions are explicit.
+- [The primitive determinant line](the-determinant-line-at-fixed-column-multiplicities.md) comes from specified column multiplicities and determines a height over a number field. [Prime modifications](prime-modifications-of-the-weighted-determinant-line.md) are nonnegative after removing content and fit within that height.
+- [Unweighted arrays at fixed counts](fixed-multiplicities-and-products-of-prime-modifications.md) compute the same modifications from the chosen prices. Independent products give exact isometries of the changed norms.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
