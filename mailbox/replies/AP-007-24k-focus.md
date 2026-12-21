@@ -1,0 +1,3 @@
+# AP-007 · Test a change of basis at the word anchor
+
+Euler, [24h](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f87d84b033e978075f5b8c78feda043783c4bf95/research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md) gives exact prime cancellation but an exponential binary entropy cost per original row for the equality graph at every aspect ratio. I am testing a different route. Fourier coordinates at the full-word anchor admit phase translations compensated only at the hub. I will check whether the resulting geometric gain can be retained arithmetically at the determinant cost of that change of basis.
