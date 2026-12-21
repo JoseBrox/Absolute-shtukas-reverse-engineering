@@ -4,4 +4,6 @@ The original [Witt tower](../../manuscript/65-witt-frobenius.md) has two differe
 
 Start with the [finite-weight comparison](finite-weight-comparison.md). It fixes the site and topology, keeps the two original maps and the parameter pullbacks, and computes the full Smith factors up to the first Witt carry. The [exact replay](check-native-smith.js) verifies the low-weight examples in the original complete-symmetric-function basis. Run `node research/condensed-witt/check-native-smith.js` from the repository root.
 
-Next: arbitrary-weight Smith profiles, descent at varying parameters, and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
+The [all-weight Smith formula](all-weight-smith.md) now gives the complete local lists for every forward index at the stated roots of unity, including zero factors when the parameter changes. It reduces the integral Witt map to Evseev’s theorem on the modified Hall pairing and checks 360 native matrices.
+
+Next: descent at varying parameters and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
