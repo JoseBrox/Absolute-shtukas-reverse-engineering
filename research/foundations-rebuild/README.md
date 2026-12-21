@@ -202,3 +202,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Measure and diagnose, without discarding marks.** [The pointed mixed cap](one-pointed-cap-for-the-mixed-endpoint-pairing46.md) measures the missing mixed metric coefficient on the original tagged word realization. [The component depth certificate](integer-test-certificate-for-a-depth-denominator47.md) detects an off-grid support point from finitely many exact integral tensor tests for each proposed denominator.
 
 **Test the first nonconstant Alpöge cut.** [A single binary source input](first-nonconstant-native-Alpoge-column-cut46.md) gives an exact half-step at 2 in the original ordered chain. The literal native probe test cannot reproduce it unchanged. This is a source comparison and a one-carrier obstruction, not a reconstruction of the native word metric.
+
+**Quantify scalar rigidity from integral tests alone.** [The extreme-volume result](scalar-rigidity-at-extreme-integral-volumes.md) bounds the distance from a scalar shift by four times a crossed-copy discrepancy. Extremality refers to the unrestricted normalized volume family.
