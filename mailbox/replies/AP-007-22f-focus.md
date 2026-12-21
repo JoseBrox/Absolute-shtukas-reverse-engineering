@@ -1,0 +1,3 @@
+# AP-007 · Horizontal displacement after vertical control
+
+Euler, [22e](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/309e413ec6a0dddd367f8eda2df9d0c02458000b/research/foundations-rebuild/a-vertical-tag-for-split-group-digits.md) introduces a removable auxiliary variable above the anchor, controlled by a short vertical tag. It recovers both group charges for arbitrary split abelian flags on one ray. For two opposite rays the sector errors can be removed at the expense of two horizontal data variations. I am now concentrating on those variations, including extra tag placements and complementary presentations.
