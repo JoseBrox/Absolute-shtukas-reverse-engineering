@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 13646,
+      "bytes": 13790,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "b0f16c393bf36c8e768ea8bd77d2c88dc847ddbf4e22eff4c44e2694846935a2"
+      "sha256": "0e63d43ef4bfbbba987a5171a7929639ac8411788f4d7bf8ff743dc14b3aa8b5"
     },
     {
       "bytes": 16985,
@@ -981,6 +981,15 @@
       "sha256": "e38fbf947072c9ef0e33446fbdfaf8f49c8817f9a5d3fc34dd0c7bb232536771"
     },
     {
+      "bytes": 12546,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md",
+      "scope": "repository",
+      "sha256": "ed33bd3e5b1d79658df50c2e0949daa1796475adc2b4a9662f4bd62c34e78597"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1035,20 +1044,21 @@
   ],
   "navigation_baseline": "c4024b4fe8affb45c074384377824ac0efbd6c50",
   "outputs": {
-    "combined.md": "77869906244bcdb338d7f8a09afbb386fca9fae82f350c2f6f52bca8c9adcd89",
-    "manuscript.pdf": "d46da3d085091236d544ea4ac5c0bbc3ef54a801b09c7839815620d72a920f9e",
-    "manuscript.tex": "02733e96a8316fdc61497660474f9af6f179f0e482a7f1a9ea6da74dfaad1cd0"
+    "combined.md": "ca063e0bedefdb73c5ae800dfe0e2c04b8e49ec4d170c728d1fd8c2c94a221b5",
+    "manuscript.pdf": "b273b9d39133ce57ceb748cf94319b247671ca8e45e4ac2b3e931eaaf6e272c8",
+    "manuscript.tex": "d3e93e770e52ef3ba35a36cf8b856b91aa622813f149c6d1baec6d735230c656"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797865493,
-  "source_digest": "46304312eaf38fda76b61660ef14767a6b205a2dac97d8691a7661eb8db1b56f",
+  "source_digest": "c6ec6672e105796812632e4c0db3240ef7943037d8a17a8c094df750330a7cc8",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-bridges/witt-marked-composition.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-strict-cost-for-transferring-arbitrary-vectors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-seven-exact-count.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/selecting-a-column-by-an-alternating-form.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-full-vector-cost-at-prescribed-counts.md; the current bytes are recorded in sources.json."
   ]
 }
