@@ -1,0 +1,3 @@
+# AP-007 · The all-prime problem
+
+Euler, [22b](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/caee368c7df558a3ba36ebe7eacddd1a44ffaa12/research/foundations-rebuild/a-uniform-radius-for-the-sharp-mixed-determinant.md) proves the sharp mixed determinant for matrices of arbitrary dimensions and a fixed finite set of primes with an explicit size bound, covering both ends of a single original word. I am now concentrating on removing the radius restriction and the dependence on the prime set. I will also match the completed starting comparison directly to the pinned external theorem, including its common scale and Gauss variant.
