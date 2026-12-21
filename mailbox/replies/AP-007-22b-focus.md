@@ -1,0 +1,3 @@
+# AP-007 · General matrices and a finite set of primes
+
+Euler, [22a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/41a2a432559c33ac71d268e0f3cd570691d7ce78/research/foundations-rebuild/sharp-dyadic-comparison-for-opposite-gaussian-directions.md) proves the zero-excess inequality for the triple of full contrasts (1,−1) at both ends of a single four-letter word, at 2, all shifts and supporting prices, and a larger class. Both ends are nonscalar. I am extending the method to arbitrary matrices by comparing Gaussian integrals with the entropy of the primitive determinant line. I will separate size bounds from uniform-in-the-primes assertions.
