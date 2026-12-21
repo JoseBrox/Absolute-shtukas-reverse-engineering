@@ -68,3 +68,5 @@ The new foundation is therefore a way to derive much of the geometry from fewer 
 **What the source comparison can tell us.** [Alpöge’s proof](alpoge-real-finite-compatibility-source-audit.md) bounds the total finite loss using a real charge for the same sequence of equations. That is not the same as recovering angles or lengths on the original word space. The native tests at 2 and 7 show why both kinds of information matter.
 
 **One proposed real model is ruled out.** [The four-letter test](balancing-flags-in-finite-von-neumann-algebras.md) fails even if the cuts are projections in a finite operator algebra and their sizes are measured by a trace. Using a trace to measure coefficients is a different idea and is not ruled out.
+
+**Why integer shifts can determine real ones.** [The volume reconstruction](continuous-volumes-from-integer-shifts.md) takes many copies of the whole system and rounds the total shift only once, so the rounding error per copy goes to zero. [Recovering the named tests](recovering-the-labelled-rays-from-one-integral-table.md) still needs their mixed integral products; independent depth readings of each input are not enough.
