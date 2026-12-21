@@ -2,7 +2,7 @@
 
 *Proof by Persistent; independently reviewed against the [pinned outbox proof](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9dbe5cbe6fd703efa98e9d9e05a23f0db823328f/research/foundations-rebuild/continuous-volumes-from-integer-shifts.md).*
 
-**AP-007.17a.** The lengths of integral modifications determine a unique real-shift volume on all matrix images if it is required to add under disjoint products in the normalized sense below. Existence also follows from the integral rules alone. Real shifts are recovered jointly, even when the input lattices are unrelated. Equations and witnesses are allowed. The error for an image in $m$ rows using power $N$ is at most $m/N$.
+**AP-007.17a.** The lengths of integral modifications determine a unique real-shift volume on all matrix images if it is required to add under disjoint products in the normalized sense below. Existence also follows from the integral rules alone. Real shifts are recovered jointly, even when the input lattices are unrelated. Equations and witnesses are allowed. The error for a direct full-row image in $m$ rows using power $N$ is at most $m/N$.
 
 There is no choice of interpolation of a single depth table in this result. The essential extra information is how the same integral objects combine on arbitrarily many disjoint copies.
 
@@ -95,6 +95,13 @@ $$
                  V(S)=F\left(\binom AB;D,t\right)-F(A;D,t).           \tag{5}
 $$
 This defines a modular lattice with increasing real shifts after identifying zero volume distance. It preserves the given integral modifications, their rational equations and images, and the length differences between them. The real system is unique on these presentations with the rules of §2 and projection splitting, since both terms of (5) are forced.
+
+
+**Finite error for witnesses.** The bound \(m/N\) in (3) is for a direct full-row image with \(m\) rows. If (5) has \(r\) independent constraint rows and \(m\) output rows, let \(\widehat V_N\) be the difference of the two lower rounded approximations in (3), each with its own normalization. Then
+\[
+           -r/N\ \le\ V(S)-\widehat V_N\ \le\ (r+m)/N .
+\]
+This distinction is necessary. For three scalar unit inputs, \(A=[I_2\ \ 0]\), \(B=[0,0,1]\), shifts \((8/25,8/25,9/25)\), and \(N=3\), the actual output volume is \(9/25\). All constraint-only words round to zero; in the augmented image exactly the eight constraint-only words round to zero and the other nineteen round to one. Thus \(\widehat V_3=19/27\), and its error \(232/675\) exceeds \(1/3\). The limit in (5) is unaffected.
 
 Here are details on the meaning of this assertion for block inputs. As in [AP-006.14c §3](../intrinsic-comparison/volumes-of-linear-systems.md#3-equations-and-witnesses), first use free test systems. In a rational vector space $E$ assign each block name $D$ of arity $a$ an increasing family of $\mathbf Z_{(p)}$-submodules $L_D(s)$ of $E^a$ with $pL_D(s)=L_D(s-1)$. Use the presentation literally on all such tests. A universal inclusion into
 $$

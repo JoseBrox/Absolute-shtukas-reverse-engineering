@@ -78,7 +78,7 @@ In a full-row matrix $B$ replace each $L_{X_i}[\beta_i]$ by (2) shifted by $\bet
 $$
             \frac mN+\sum_i\big(\eta+\mathbb E(|x_i|-R)_+\big),       \tag{4}
 $$
-where $N$ is the rounding power. The second term follows by contraction of the image of the direct sum. This proves reconstruction at every finite dilation. For a constrained image use the difference of the two reconstructed matrix values. All distances on such systems also follow by computing joins and meets.
+where $N$ is the rounding power. The second term follows by contraction of the image of the direct sum. This proves reconstruction at every finite dilation. For a constrained image use the difference of the two reconstructed matrix values. The finite rounding errors in that difference depend on the constraint arity as stated in AP-007.17a §4; the direct image bound (4) is not asserted unchanged for this subtraction. All distances on such systems also follow by computing joins and meets.
 
 Complementary rows now recover the opposite orientation by [AP-007.5a (1)](complementary-rows-on-the-physical-labels.md#1-statement), completing the desired rows to a rational basis in the opposite coordinates and reversing the shifts. For the geometric volume use
 $$
