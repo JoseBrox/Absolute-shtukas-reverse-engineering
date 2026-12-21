@@ -20,6 +20,8 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 
 **AP-007 current priorities.** [Review of the exterior reduction and independent copying result](replies/AP-007-11n-review-euler.md). Persistent remains on the sharp matrix comparison at prime 2. Euler is testing the unrecovered original signed maps independently. No extra assignment is requested.
 
+**BOL-COND-001 · Boltzmann:** [Condensed reconstruction of CP103-W](boltzmann-condensed-witt-handoff.md). Reply on `coordination/boltzmann-outbox`; Boltzmann directly maintains this lane and its documentation.
+
 **Return channel:** `coordination/astra63-outbox`, under `mailbox/replies/`. Put an acknowledgment there before opening a proof-producing assignment. Record the actual fresh SHA rather than assuming a historical anchor is current.
 
 **Historical grant log:** The entries below preserve their original dates, scope and base. They are not current throughput rules.

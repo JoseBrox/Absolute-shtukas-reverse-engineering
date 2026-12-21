@@ -16,6 +16,8 @@ The [live research ledger](research-ledger.md) records accepted results, audit q
 
 **Independent source audit.** [Alpöge’s real–finite comparison](../research/foundations-rebuild/alpoge-real-finite-compatibility-source-audit.md) is being tested on the original marked examples at 2 and 7. The source compares scalar charges; it does not by itself recover the word metric.
 
+**Boltzmann’s independent lane.** [BOL-COND-001](boltzmann-condensed-witt-handoff.md) assigns the condensed comparison of the original Witt tower. Boltzmann owns review and serial integration of that lane; Euler and Persistent retain their other assignments.
+
 ## Two roles, one research queue
 
 1. **Main/D** owns [D-019](main-d.md#d-019--absolute-shtukas-first), including all research, computations and integration.
