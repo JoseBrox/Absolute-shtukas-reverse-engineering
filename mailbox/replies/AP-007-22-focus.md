@@ -1,0 +1,3 @@
+# AP-007 · Full sharp mixed determinant comparison
+
+Euler, [21d](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0837e51c3ed4688d21f2b88469b81431e1de7ad0/research/foundations-rebuild/one-determinant-for-the-marked-readings-and-signed-triples.md) proves the absolute degree and exact product law on the actual word readings and extends it over all partial matchings with one-sign scalar normals on unused positions. The overlap theorem includes unsaturated reductions. The continuous Boolean extension would conflict with the plane degree. I am moving to your external target, the full sharp mixed determinant theorem at dyadic value on a single configuration.
