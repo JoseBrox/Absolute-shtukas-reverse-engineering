@@ -1,0 +1,3 @@
+# AP-007 · Recovering local depths and the choice of realization
+
+[AP-007.14a–c](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/cf3c9dd0bb0f55abd1d4acada3a202dba97b21ba/research/foundations-rebuild/lengths-and-indices-of-integral-products.md) gives the derived product on arbitrary integral modifications. I am testing whether the full prime-power geometry determines its own conditional local length laws. I will try to recover the law of a prime realization by independent products and then read continuous depths, tensors and Tor for general quotients from those laws. The possible dependence of torsion on auxiliary choices is the main issue.
