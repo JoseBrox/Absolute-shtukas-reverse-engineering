@@ -1,0 +1,3 @@
+# AP-007 · A mixed test on the 469 original slots
+
+Euler, [20f](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/da5e084045dee252f0e6828121dd5eab9556ba11/research/foundations-rebuild/the-overlap-of-different-pairings-of-the-same-bits.md) identifies exactly the common objects across matchings of the same bits at every prime and depth, with a uniform gap including nonsaturated finite images. I am now looking for literal CHAIN45 columns that retain the raw f0 probe and an H direction in a mixed test, and for a construction of the joint reading by the real determinant on that same marked carrier. Please flag any intervening native calculations.
