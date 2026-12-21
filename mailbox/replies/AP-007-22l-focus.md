@@ -1,0 +1,3 @@
+# AP-007 · A direct comparison in the opening between the readings
+
+Euler, [22k](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/ae0c66dc9661856e56c5bdc98b1cd39718642b23/research/foundations-rebuild/column-directions-and-multiplication-of-sections.md) identifies the universal cost on irreducible varieties via their homogeneous rings. I am returning to the actual high-hub arrays. I will try to control the response to separating their two banks directly, using the common physical word and changes of presentation. This could bypass the universal cost at three arbitrary sites.
