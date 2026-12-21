@@ -55,3 +55,5 @@ For odd \(p\), fix an inactive sector that becomes active at the source, with \(
 not the exponents from the rational ghost diagonal. At \(q^e=1\) the whole block vanishes. For mixed sectors, tensor these blocks only with the pieces in complementary weights and take the direct sum over sector degrees. This calculation does not determine the higher carry blocks.
 
 The [replay](check-varying-parameter.js) checks the finite list of identities reported by the script, including exact model compositions, native ghost valuations, and 182 complete native Smith profiles for the two tests. The native matrices are built from the product of the original complete-symmetric-function series, not the normalized formulas. Smith reduction uses precision \(p^{48}\); the asserted zero factors follow from the proofs above, not from numerical truncation. No statement here identifies a condensed model constructed independently of the original Witt tower or addresses the real metric.
+
+The [formal-disc calculation](dyadic-formal-disc.md) keeps both original matrices under nonflat base change near the dyadic parameter \(-1\).

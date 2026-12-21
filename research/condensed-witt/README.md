@@ -10,4 +10,6 @@ The [varying-parameter comparison](varying-parameter.md) gives a continuous inte
 
 The [common change of coordinates](coherent-marked-comparison.md) works for both markings and all compositions, including the missing dyadic residue class. It computes the first integral collision block and exhibits the distinct rank behavior of the two maps at −1.
 
+The [formal-disc calculation](dyadic-formal-disc.md) distinguishes the two maps by their derived reductions at every depth, even though their characteristic-two determinant orders are equal.
+
 Next: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
