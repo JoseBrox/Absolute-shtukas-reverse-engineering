@@ -2326,6 +2326,40 @@ Bézout identity. The real determinant bound also covers the exact cost
 of normalizing those lines. The result is for this labelled
 configuration, not for arbitrary sets of tied columns.
 
+\subsection{How much prime precision is
+enough?}\label{how-much-prime-precision-is-enough}
+
+A prime-power modulus determines how many digits of an integral image we
+can see. For tensor words of increasing length, it is not enough to know
+that every fixed lattice is eventually recovered. We need to know how
+fast the required precision grows. An
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/cofinal-depth-from-an-almost-complete-section.md}{almost
+complete original section} gives a linear bound: if nearly all columns
+of a fixed tensor basis survive the cuts, its denominator clears those
+columns at once. The proof bounds the total extra index, including any
+new primes, in a quotient whose dimension is at most the number of
+omitted columns.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/cofinal-depth-on-the-two-cut-carry.md}{carry
+example} shows why that hypothesis matters. Two ordinary score cuts
+leave a fixed fraction of the coordinates, and a carry connects
+successive surviving parts. All prime losses are known before reduction,
+yet polynomial depths miss the full limiting loss on this map. The proof
+counts complete blocks for a lower bound and counts the arrows crossing
+block boundaries for the upper bound. Both estimates use the same raw
+map.
+
+For
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md}{two
+tied score bands sharing a column}, the full integral image attains the
+best index at each prime, but no one section built separately in the two
+bands attains them all. The proof compares which coordinate is lost at
+each of the primes 2 and 7, and uses the determinant of the two shared
+high columns at 3 and 5. A single real determinant bound still covers
+the sharp extra index. We have not ruled out sections that genuinely mix
+the two bands.
+
 \subsection{A finite check from the Witt
 comparison}\label{a-finite-check-from-the-witt-comparison}
 

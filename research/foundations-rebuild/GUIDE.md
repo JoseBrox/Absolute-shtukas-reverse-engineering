@@ -793,6 +793,14 @@ The [finite overlap formula](overlap-correction-for-nonsplit-integral-images.md)
 
 In one [four-column example](one-integral-tied-witness-and-its-determinant.md), choosing two columns with the smallest index at one prime does not give the right choice at all primes. Adjoining an original marked plane on which the scores are zero leaves the cuts unchanged. In the enlarged presentation, one primitive line for each of the four labels gives a single integral section that is optimal at all fixed primes. Expansion of the determinant reduces the choice of lines to an integer Bézout identity. The real determinant bound also covers the exact cost of normalizing those lines. The result is for this labelled configuration, not for arbitrary sets of tied columns.
 
+### How much prime precision is enough?
+
+A prime-power modulus determines how many digits of an integral image we can see. For tensor words of increasing length, it is not enough to know that every fixed lattice is eventually recovered. We need to know how fast the required precision grows. An [almost complete original section](cofinal-depth-from-an-almost-complete-section.md) gives a linear bound: if nearly all columns of a fixed tensor basis survive the cuts, its denominator clears those columns at once. The proof bounds the total extra index, including any new primes, in a quotient whose dimension is at most the number of omitted columns.
+
+The [carry example](cofinal-depth-on-the-two-cut-carry.md) shows why that hypothesis matters. Two ordinary score cuts leave a fixed fraction of the coordinates, and a carry connects successive surviving parts. All prime losses are known before reduction, yet polynomial depths miss the full limiting loss on this map. The proof counts complete blocks for a lower bound and counts the arrows crossing block boundaries for the upper bound. Both estimates use the same raw map.
+
+For [two tied score bands sharing a column](one-real-budget-for-two-shared-tied-bands.md), the full integral image attains the best index at each prime, but no one section built separately in the two bands attains them all. The proof compares which coordinate is lost at each of the primes 2 and 7, and uses the determinant of the two shared high columns at 3 and 5. A single real determinant bound still covers the sharp extra index. We have not ruled out sections that genuinely mix the two bands.
+
 ### A finite check from the Witt comparison
 
 In [one carry test](a-native-test-for-the-leblanc-carry.md), two arrays agree to the stated depth at their digit prime but give different readings at a second prime. The original signed receiver and the supplied Witt operations recover the exact integer carry before reduction and its next digit afterward. This reproduces a coefficient in Le Blanc’s construction, not the tensor estimates used for his prime-excess assertion.

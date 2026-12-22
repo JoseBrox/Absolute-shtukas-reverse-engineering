@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 22144,
+      "bytes": 22493,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "27eac233cd4970e8c6242187763e4a1991bc35a873e3e21fa6113922bbc3b0d0"
+      "sha256": "d24a3c6a5aea8893432ca2eafbdba0ed50b3b56adef10c6b51eb910cf009e49d"
     },
     {
-      "bytes": 25185,
+      "bytes": 25751,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "af5709c3cfb076c47479519aa187ff838358d7bba9758a52c9a29b3f9ec5b8b6"
+      "sha256": "ba71fc79fd6dcb1bac108c9cbdbe6b7c655223fe28ca8a147572ebac3dfd0d91"
     },
     {
       "bytes": 14364,
@@ -1629,6 +1629,33 @@
       "sha256": "86b5fd439865a81358e8eece2f9bf3e822288af535587d7d5c491fef5e5fee41"
     },
     {
+      "bytes": 16346,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/cofinal-depth-from-an-almost-complete-section.md",
+      "scope": "repository",
+      "sha256": "aed42ed574b11b4161393ac0c8f876569c55bd9b14caf320e3e4dce85f484892"
+    },
+    {
+      "bytes": 14966,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/cofinal-depth-on-the-two-cut-carry.md",
+      "scope": "repository",
+      "sha256": "9f4290ba7c6ad0d069d61fec26036256a367be4ba376b9de4e6864ef0f4c4b71"
+    },
+    {
+      "bytes": 21736,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md",
+      "scope": "repository",
+      "sha256": "4d7660287e9373e78d60c05620bde99deefe3e7f496a5c04dd094592d6fc0fde"
+    },
+    {
       "bytes": 19378,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1638,20 +1665,22 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "52f92a3090f1011c108b16c078b26a71ef1c439b2e2175a93612cb92d3ff4ab0",
-    "manuscript.pdf": "733a17e31c210ced3bff6816300be858f3de9fa0b5b97614184085b87a6a1521",
-    "manuscript.tex": "a628ab1602f151c0a0112beb54d502519134d2f3e910998cb8038e4cd4bfab5d"
+    "combined.md": "fc78fb9585f622b21d5666ebda36c42b70df785871731bd4dad53210132cd931",
+    "manuscript.pdf": "c2e1f6a56e48b332ed22607d937a3d9f8e2a4ca1ba1e5f6786143ebce4a95ea6",
+    "manuscript.tex": "940ef41651eb68e69ee2352a69a9d40b42143d0a5dab86ff0f5fb6040de413e3"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "de81e282cb751956ceb9c126db3870106770485842eda41729fd072a4c748076",
+  "source_digest": "984e23eeed0d7af34ac98eec4e61f224c1f151ed724fd28315c271fc2d991098",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/an-absolute-calibration-for-one-marked-clipped-quotient.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/cofinal-depth-from-an-almost-complete-section.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/cofinal-depth-on-the-two-cut-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/coherent-marked-minors-in-the-row-blocks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md; the current bytes are recorded in sources.json.",
@@ -1671,6 +1700,7 @@
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-native-reading-for-joint-cycle-lifts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/original-chart-lines-and-score-refinement.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/overlap-correction-for-nonsplit-integral-images.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/partial-bump-on-a-cyclic-marked-section.md; the current bytes are recorded in sources.json.",

@@ -565,3 +565,7 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **A common tied witness (Euler’s team; Outstanding, scoped).** [The integral section](../research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md) attains the full fixed-prime limits on one marked example after adjoining a score-zero plane. The real determinant bound pays its exact normalization cost.
 
 **Minimum receiver depths (Euler’s team; Substantial, scoped).** [The carry-depth calculation](../research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md) isolates one original residue and separates fresh finite solutions from actual reductions.
+
+**A common cofinal depth (Euler’s team; Outstanding, scoped).** [The section criterion](../research/foundations-rebuild/cofinal-depth-from-an-almost-complete-section.md) controls the full prime tail from omitted original columns. [The carry comparison](../research/foundations-rebuild/cofinal-depth-on-the-two-cut-carry.md) locates the larger scale in a marked example lacking that section.
+
+**A sharp two-band compatibility cost (Euler’s team; Outstanding, scoped).** [The shared-source comparison](../research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md) separates the full primewise minima from one filtered labelled section; one real determinant bound pays the sharp excess.
