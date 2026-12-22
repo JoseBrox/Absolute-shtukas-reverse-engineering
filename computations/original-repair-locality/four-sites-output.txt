@@ -1,0 +1,27 @@
+{
+  n: 4,
+  balancedNames: 19,
+  lineRank: 14,
+  extremeNames: 6,
+  signedLifts: 3,
+  projectedDimension: 2,
+  wholeLineKernelProjected: 2
+}
+{
+  n: 6,
+  balancedNames: 141,
+  lineRank: 61,
+  extremeNames: 20,
+  signedLifts: 90,
+  projectedDimension: 14,
+  wholeLineKernelProjected: 14
+}
+{
+  n: 8,
+  balancedNames: 1107,
+  lineRank: 252,
+  extremeNames: 70,
+  signedLifts: 1260,
+  projectedDimension: 62,
+  wholeLineKernelProjected: 62
+}

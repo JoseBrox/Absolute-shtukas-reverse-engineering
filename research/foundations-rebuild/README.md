@@ -463,3 +463,19 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 [An exact native crossover between price and integral index](native-index-price-crossover.md) computes the all-lattice optimum in rank three and constructs exact tensor lifts for structured prices.
 
 [Keeping one original site projector at every prime](one-site-projector-at-all-primes.md) upgrades the five-prime comparison to integral equality with the same original Gram budget and preserves the exact minimum projection release.
+
+### Mixed-weight repairs and price profiles
+
+[Bounded integral repairs in the opposed summed-score window](opposed-window-integral-repairs.md) repairs all common-coordinate summands by actual three-site equalities and leaves a subleading same-metric correction.
+
+[Four-site relations on the original opposed windows](opposed-window-four-site-projection.md) proves a sharp four-site requirement on the original unbuffered projection, not on the full kernel.
+
+[Primitive priced prefixes through one common boundary](primitive-priced-prefixes-through-a-common-boundary.md) localizes the arithmetic surcharge and keeps the original real cost controlled on a growing marked graph chart.
+
+[Scalar averaging at an exact pointwise index cap](scalar-averaging-and-exact-pointwise-index.md) proves a sharp fractional price bound by actual primitive splitting, while saturated index costs cannot be averaged away.
+
+[Minimal mixed support and stronger original projectors](sparse-all-prime-projector.md) gives a sharp eight-name repair in adjacent blocks and a strict original named-projector refinement, with a separate rank-one obstruction to any four-way partition.
+
+[Bounded repairs for two actual balanced score-weight classes](balanced-weight-classes-repair.md) gives bounded original repairs and a subleading real and prime residual for genuine opposed windows with weights one and two.
+
+[Sharp locality for charge exchange in original weighted windows](two-weight-charge-locality-obstruction.md) proves a sharp support lower bound for larger coprime weights on a primitive raw summand, with explicit original lifts.

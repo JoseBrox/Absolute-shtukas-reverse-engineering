@@ -1,0 +1,32 @@
+{
+  "out": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "normalizedDet": "1",
+      "actualTargetDet": "1",
+      "expenseRatioFloorBillion": 1,
+      "expenseRatioCeilingBillion": 2,
+      "mixed": 8
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "normalizedDet": "1",
+      "actualTargetDet": "1",
+      "expenseRatioFloorBillion": 59,
+      "expenseRatioCeilingBillion": 60,
+      "mixed": 8
+    }
+  ],
+  "adjacentUnionRanks": [
+    12,
+    12,
+    12,
+    12
+  ]
+}
