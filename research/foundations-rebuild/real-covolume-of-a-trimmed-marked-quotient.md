@@ -4,7 +4,7 @@ One can keep the real metric and the primitive arithmetic on the same marked quo
 
 ## 1. Covolume after scalar refinement
 
-Take a right support with a certified scalar cut law \(\mu\), independent of a native finite chart on the other support. Write \(D\) for the physical dimension of that chart, and equip its coefficient lattice with one fixed positive definite metric. Each physical coordinate has normalized rank \(1/D\). The right gates are actual primitive upper cuts, and the left factors and coefficient maps retain their original marks.
+Take a right support with a certified scalar cut law \(\mu\), independent of a fixed complementary-cut chart from the equation-first construction on the other support. Write \(D\) for the physical dimension of that chart, and equip its coefficient lattice with one fixed positive definite metric. Each physical coordinate has normalized rank \(1/D\). The right gates are actual primitive upper cuts, and the left factors and coefficient maps retain their original marks.
 
 For a finite right grid, the primitive event calculus gives each cell a quotient of the right support of rank equal to its \(\mu\)-mass. On this quotient use precisely the original columns whose gates pass. This works integrally: [the raw grade formula](raw-images-on-a-primitive-cut-grid.md) identifies the grade with the raw image of those columns, and identifies the preceding primitive lift with the saturated preceding coefficient span on that same cell. The independent primitive product with the left chart preserves the formula at each depth. One does not solve membership afresh after reduction.
 
@@ -36,7 +36,7 @@ Use the original left [complementary triple](rational-projective-heights-inside-
  0&0&1&-1&2&-2
  \end{pmatrix}.
 \]
-Thus the left images are \(P\) in the first physical coordinate, \(Q_0\) in the second, and \(\Delta R\) with \(\Delta v=(v,v)\). Keep the canonical physical metric
+Thus the left images are \(P\) in the first physical coordinate, \(Q_0\) in the second, and \(\Delta R\) with \(\Delta v=(v,v)\). Keep the specified symmetric physical metric
 \[
  Q_{\mathrm{phys}}=\frac1{\sqrt3}
                     \begin{pmatrix}2&-1\\-1&2\end{pmatrix}

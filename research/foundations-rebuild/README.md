@@ -203,6 +203,9 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 [Sublinear assembly on the original power cuts](assembling-the-blocks-of-an-actual-power-cut.md) now holds without a common frame. The proof uses the cap where each conditional prime sample has exponentially short raw image, and its actual row projections. The missing term is a determinant estimate **within** the chosen blocks at the required profiles.
 
+[Sharp transport in a three-pair cycle](sharp-score-transport-in-a-three-pair-cycle.md) identifies a real score threshold and a boundary where a different set of witnesses pays less at $7$. [Signed cycles and connected incidence](signed-cycles-and-connected-incidence.md) show that the real determinant needs information not fixed by finite arithmetic tests or all three-label real tests. Separately, [mixed-depth reductions](stable-grades-without-uniform-lifting.md) give exact examples where the visible grade stabilizes before the actual return lifts do. These are scoped theorems, not a solution of the general mixed determinant.
+
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

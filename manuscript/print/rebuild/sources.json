@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 19263,
+      "bytes": 19666,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "a3f399c6c21b40e6619023bebb53b842be6572ab0e0fc9cd788dca40c7fef913"
+      "sha256": "32ea0ed914fe6e1c67f85d058a0db6b654e1161123edaae7d9dbe3c905bcd19d"
     },
     {
-      "bytes": 18770,
+      "bytes": 19817,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "9017d7f5ab2d13feee5fe742b3d95933a886a714e9424e07d2b6a756fdd16382"
+      "sha256": "a2cc940e63e5cda992f221f105d28fdbaa31b6d71bd397c876dc3f5cc599330b"
     },
     {
       "bytes": 14364,
@@ -1422,13 +1422,40 @@
       "sha256": "8225d9fe3011af0b0deb4ec93378060a749749dd1f6e87329d5b7909a3d19ab5"
     },
     {
-      "bytes": 9169,
+      "bytes": 9226,
       "kind": "proof",
       "matches_navigation_revision": null,
       "navigation_revision": null,
       "path": "research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md",
       "scope": "repository",
-      "sha256": "10b26af9bc5cd8fa9f16cd4942f23bdcd32004f104c8a26a7494b28d0b56f1b9"
+      "sha256": "6c43116bf6cfbf3483f4a16a2b31073a4abcf9e0c072cd659a3c127a86748aae"
+    },
+    {
+      "bytes": 19067,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md",
+      "scope": "repository",
+      "sha256": "2973181f9aa3f4b556bd7744c9dfaf503eb7d6eddf7e57c52672059293156635"
+    },
+    {
+      "bytes": 13479,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/signed-cycles-and-connected-incidence.md",
+      "scope": "repository",
+      "sha256": "6d54c94a637a3a57eea43328ff318d8a3a1740b0bbcd0cb54c98e0ed3d164e61"
+    },
+    {
+      "bytes": 8349,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/stable-grades-without-uniform-lifting.md",
+      "scope": "repository",
+      "sha256": "8a14dd8719a3c81a84de6defa91d083a56dea2c1801ae066060f9661347a2360"
     },
     {
       "bytes": 18626,
@@ -1440,14 +1467,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "87bb3857829d8e76969a9971a03cb3942007c8f7e1332b0238ade621fe6bccdd",
-    "manuscript.pdf": "240f93fc46e197ca3510d85b08ca768a2e75353f7ffe9db041bd78577c89281f",
-    "manuscript.tex": "a0f8ef5c921083986e932f50f0891e9e253688df3d1738da3de5de0e600f8d56"
+    "combined.md": "ba00dd964cae98bc9f7671ce625ca77d48543b6fc0e1ead45c9119b39526a7d5",
+    "manuscript.pdf": "c96bac919e06fbadce1f2ff1c7dddbc6c66cbde7014412d60c51b4602238c322",
+    "manuscript.tex": "7dbcd429d6a9ed55eec2995ee4e1286fd8a581d8b62953adc1900927b773e970"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "4a17bb87a1cefa342a28d671c673b151ac9041e82a6a96ecc79c37c0ae128f0a",
+  "source_digest": "f0609c04e7e8bfede6d273b44e26da221f83596547c9fd0fbe009bc39170d27b",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
@@ -1470,8 +1497,11 @@
     "No immutable GitHub source for research/foundations-rebuild/raw-images-on-a-primitive-cut-grid.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/selecting-a-small-menu-of-row-bases.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/signed-cycles-and-connected-incidence.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/stable-grades-without-uniform-lifting.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-coefficients-needed-at-the-joins.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-gram-cost-of-selected-marked-columns.md; the current bytes are recorded in sources.json.",

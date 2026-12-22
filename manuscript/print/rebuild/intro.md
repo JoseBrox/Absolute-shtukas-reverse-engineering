@@ -62,6 +62,8 @@ There are several degree results, and their domains are not interchangeable. On 
 
 The marked comparison modules retain their precise boundary. On the specified 469-coordinate word powers the coefficient filtration is recovered from the integral polynomial action, and a single shear reads the real Jacobian and the distinct unsaturated effects at 2 and 7. These theorems use the original equality marks and the corresponding finite presentations. They do not derive those marks from the scalar volume or recover the unrestricted mixed real pairing. The native determinant-one 456-core comparison is a separate benchmark: an eventual cross-track identification must carry those very labels, heads and returns, not labels chosen afterward to reproduce its rank. The proof of the original comparison remains outside this edition.
 
+The [three-pole grade](../../../research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md) and its [growing mixed-clock extension](../../../research/foundations-rebuild/stable-grades-without-uniform-lifting.md) concern the supplied physical charts. They distinguish stabilization of the grade from uniform lifting of literal matching returns. They do not reconstruct an arbitrary native return system.
+
 ## 5. The mixed determinant and the current frontier
 
 For positive column prices $z_i$ and a supporting multiplicity $a$ in the column basis polytope, the determinant budget is
@@ -78,6 +80,8 @@ Two exact copying formulas use different hypotheses. [AP-007.24r](../../../resea
 [AP-007.25a](../../../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) permits whole subgroup products on a ray, with the original joint output and a width bound valid at every local sample. With a common final subgroup, the directional copying estimate charges its index in the whole group. The two words still use opposite contacts of the copying body.
 
 [AP-007.25b](../../../research/foundations-rebuild/passing-row-indices-along-a-chain.md) prescribes each interior row of a chain from the next column, so the squared Frobenius norm bound has only one free row. [AP-007.25c](../../../research/foundations-rebuild/the-coefficients-needed-at-the-joins.md) disproves the proposed copying estimate even for connected tight frames. Its replacement keeps the same scalar coefficients at two placements and gives an open derivative criterion. A separate theorem characterizes when conditional row entropy vanishes under tensor powers and computes it for one relation among the columns.
+
+The [fixed trimmed quotient](../../../research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md) and [signed-cycle comparison](../../../research/foundations-rebuild/signed-cycles-and-connected-incidence.md) separate real data from prime losses in the stated charts. The [three-pair transport example](../../../research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md) finds an exact relative score threshold and a boundary at which preserving the generic span is not sufficient to read the prime loss. These examples delimit the needed within-block step; none supplies a general real degree.
 
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 

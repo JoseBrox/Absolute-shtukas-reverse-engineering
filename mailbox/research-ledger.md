@@ -521,3 +521,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **Partial bump in a cyclic marked section (Euler’s team; Outstanding, scoped).** [The cyclic test](../research/foundations-rebuild/partial-bump-on-a-cyclic-marked-section.md) has unequal rational companions and exact prime rates after a proportional score improvement, although the full improvement changes the spanned outputs. This is not a classification of arbitrary cycles.
 
 **Real covolume of a trimmed marked quotient (Euler’s team; Outstanding, scoped).** [The varying cut](../research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md) preserves the actual ranks, score marginals and capped prime losses while changing the real quotient covolume in one fixed metric. The proof retains the right-hand incidence of the preceding columns, not just their ranks. Arbitrary incompatible refinements are not covered.
+
+**Three-pair relative transport (Euler’s team; Outstanding, scoped).** [The exact band test and example](../research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md) have a sharp score-gain threshold. At a critical point the geometric section can be correct while an exact-score replacement lowers its 7-index.
+
+**Signed cycle and connected incidence (Euler’s team; Outstanding, scoped).** [The fixed-word comparison](../research/foundations-rebuild/signed-cycles-and-connected-incidence.md) separates the exact real determinant from finite prime readings and from lower-order real data. The separate tree gating calculation needs joint incidence even without a cycle sign.
+
+**Stable grade and mixed-clock lifting (Euler’s team; Substantial, scoped).** [The exact reduction image](../research/foundations-rebuild/stable-grades-without-uniform-lifting.md) retains the fixed native marks and gives an unbounded waiting time across moving lower levels, while the grade itself stabilizes.

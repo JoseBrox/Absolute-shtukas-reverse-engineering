@@ -1940,6 +1940,17 @@ and still gives enough room to estimate losses in large powers. In this
 example the left flags are genuinely unequal, and the proof gives the
 exact rates at 2 and 7. There is no construction yet for general cycles.
 
+A
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md}{three-pair
+extension} gives an exact test for the permitted fraction, using the
+images of actual score bands rather than only their ranks. At the sharp
+boundary the original section still gives the correct spans, but a small
+change in one score makes an additional band contribute. The same
+geometry also admits a choice of coefficients for which exchanging two
+selected column pieces keeps their scores unchanged and lowers the index
+at \(7\). This is an upper bound at that prime, not a simultaneous
+improvement at all primes.
+
 One can also
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/conditional-heights-of-original-column-images.md}{order
 the original columns} and, for each, retain only the quotient of its
@@ -1966,12 +1977,26 @@ The
 quotient example} shows that the real covolume cannot be recovered from
 prime losses and ranks alone. Keep the left readings and the real inner
 product fixed, and tilt just one cut on the right. Every individual
-score has the same distribution as before; the ranks and all
-finite-depth prime losses also stay fixed. However, the portion where a
-particular preceding column is present changes, and its real volume is
-different. The proof computes the quotients on the same right score
-regions at the real place and at the primes. It does not require the
-incompatible left readings to share a scalar model.
+score has the same distribution as before; the displayed input and
+quotient ranks and capped losses at every prime and depth also stay
+fixed. However, the portion where an earlier two-column block lies in
+the current right-hand cut changes, and its real volume is different.
+The proof computes the quotients on the same right score regions at the
+real place and at the primes. It does not require the incompatible left
+readings to share a scalar model.
+
+There are
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/signed-cycles-and-connected-incidence.md}{two
+different ways the real determinant can depend on joint data}. First,
+signs of individual generators can be changed without affecting their
+Gram determinant, but the product of their mutual inner products around
+a cycle is invariant under those sign changes. In a fixed sixteen-letter
+chart a four-cycle sign changes the optimal real budget even though all
+determinants on at most three named lines and any prescribed finite
+collection of prime-power observations agree. Second, when columns are
+selected by cut conditions, the real average depends on how often the
+conditions hold together. A three-column example arranged as a path
+needs this three-way frequency even though the path has no cycle.
 
 \clearpage
 
@@ -2000,44 +2025,6 @@ marks leaves just four integral automorphisms, the identity and the
 interchange of factors, each with either sign. All preserve the inner
 product in which the word basis is orthonormal.
 
-The
-\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/effective-clocks-for-overlapping-receiver-flags.md}{fixed
-OR3/K receiver example} shows why even a shared receiver may not suffice
-to combine two sets of readings. A common shift of the integral kernel
-changes a receiver's reading by a fixed integer multiple of the shift.
-Thus each reading determines the shift to its stated depth minus the
-exponent of the chosen prime in that multiple, stopping at zero. The
-separate tests suffice for every pair precisely when the shared readings
-determine the shift to the shorter of the two resulting depths. At 7,
-receivers 1 and 2 each see one more digit of the shift than their common
-receiver 4. A single missing digit obstructs gluing at every depth from
-two onward, but it does not persist as an independent coordinate when
-the depths are taken together.
-
-There is a different
-\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md}{finite-depth
-effect} when a new set of allowed outputs is compared with a preceding
-one. The new part is the quotient by outputs already counted at the
-preceding stage. Solving the old equations at the chosen modulus is not
-the same as taking the integral points in the rational span of the
-integral solutions, then reducing. Hold the current equations fixed in
-both calculations. In one example at 7, the second calculation sees an
-extra digit modulo \(7^2\), while solving afresh first sees it modulo
-\(7^6\). The older finite-depth solutions account for that digit in the
-intervening quotients. The two calculations agree at 2.
-
-A deeper ambient modulus need not help if one receiver is always read to
-a
-\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md}{fixed
-shallow precision}. In the marked pair, this can make the extra digit at
-2 survive every direct reduction, although testing all receivers at the
-common ambient depth removes it. With
-\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md}{three
-linked charts}, the shortest effective edge controls how many depths are
-needed to see the new part. Removing any one edge erases this
-discrepancy. The proof uses the actual signed receiver maps and does not
-infer a new obstruction for all cycles.
-
 \subsection{A comparison in rank 456}\label{a-comparison-in-rank-456}
 
 An
@@ -2063,14 +2050,79 @@ system}\label{two-distinct-defects-in-another-system}
 
 On a
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-labelled-bridge-at-two-and-seven.md}{specified
-64-coordinate system} the equations have \(46\) unit Smith factors and
-two factors of two. Each factor of two gives one extra binary choice of
-solution modulo any power of two. On an associated rank-\(181\) lattice
-of linear forms an alternating matrix \(A\) has a block \(7J_0\), where
-\(J_0(x,y)=(y,-x)\). A correction gives a matrix \(B\) with \(J_0\) in
-its place. The defect at seven occurs in this second map.
+64-coordinate system}, the equations have \(46\) unit Smith factors and
+two factors of two. Each factor of two gives one extra binary choice
+when solving directly modulo \(2^h\). It is a choice of top digit: in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/mixed-depth-sharing-between-rebuilt-or3-charts.md}{a
+fixed probe example}, a probe can read \(4\) modulo \(8\) and reduce to
+zero modulo \(4\), although a fresh solution modulo \(4\) can read
+\(2\).
 
-Their
+The associated signed return uses a rank-\(181\) lattice of linear
+forms. Its original alternating matrix \(A\) has a block \(7J_0\), where
+\(J_0(x,y)=(y,-x)\), and drops from rank \(16\) to \(14\) modulo \(7\).
+The repaired matrix \(B\) has \(J_0\) in its place and retains rank
+\(16\). This is a separate comparison from the rank-\(456\) one above.
+
+In these comparisons, a \textbf{receiver} is a named block of
+coordinates, a \textbf{return} is the output of the specified signed
+linear map, and a \textbf{probe} is a specified linear reading of the
+input. Sharing a receiver means the whole block agrees at the stated
+modulus, not just one reading. The positions in each chart are carried
+by the specified maps, rather than taken as absolute word labels.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/effective-clocks-for-overlapping-receiver-flags.md}{fixed
+receiver example} shows why even a shared receiver may not suffice to
+combine two sets of readings. A common shift of the integral kernel
+changes a receiver's reading by a fixed integer multiple of the shift.
+Thus each reading determines the shift to its stated depth minus the
+exponent of the chosen prime in that multiple, stopping at zero. The
+separate tests suffice for every pair precisely when the shared readings
+determine the shift to the shorter of the two resulting depths. At 7,
+receivers 1 and 2 each see one more digit of the shift than their common
+receiver 4. A single missing digit obstructs gluing at every depth from
+two onward, but it does not persist as an independent coordinate when
+the depths are taken together.
+
+There is a different
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md}{finite-depth
+effect} when a new set of allowed outputs is compared with a preceding
+one. The new part is the quotient of the current matching values by both
+the outputs already produced at the current stage and those accounted
+for at the preceding stage. To find the preceding subgroup, either solve
+the matching equations at the chosen modulus, or take all integer points
+in the rational span of the matching integral values and then reduce.
+Keep both current subgroups fixed. In one example at 7, the second
+calculation sees an extra digit modulo \(7^2\), while solving afresh
+first sees it modulo \(7^6\). The older finite-depth solutions account
+for that digit in the intervening quotients. The two calculations agree
+at 2.
+
+A deeper ambient modulus need not help if one receiver is always read to
+a
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md}{fixed
+shallow precision}. In the marked pair, this can make the extra digit at
+2 survive every direct reduction, although testing all receivers at the
+common ambient depth removes it. With
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md}{three
+linked charts}, the shortest effective edge determines how many digits
+of the closing sum must vanish. The delay also depends on the
+divisibility of that sum along the preceding line. Removing any one edge
+erases this discrepancy. The proof uses the actual signed receiver maps
+and does not infer a new obstruction for all cycles.
+
+There is a
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/stable-grades-without-uniform-lifting.md}{different
+effect when all three observed depths grow}. The first new digit in the
+quotient stabilizes. Nevertheless, if two chart depths grow
+quadratically while the third shared depth grows only linearly, more and
+more of the fresh matching returns fail to lift to higher levels. One
+can adjust the closing sum above the shortest chart depth, but not below
+it. Each fixed lower level does eventually have the correct reduction
+image; the time needed is not uniform across levels.
+
+The two signed matrices give a
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-integral-pencil-of-the-181-readers.md}{matrix
 pencil}, the family \(sA+t(B-A)\), has a common kernel of rank \(163\).
 One integral basis confines the change to six coordinates. At \(s=1\)
