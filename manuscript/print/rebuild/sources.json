@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 24137,
+      "bytes": 25226,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "ee63c72f0dc4199ca82efd08ce30570375bd2b3577bc3e7edef6e6518ce576f6"
+      "sha256": "af917af70fec46fd73f61c21278c8bcb01a2ef16e4da7bdd0b6fedfc5ecfeffc"
     },
     {
-      "bytes": 28331,
+      "bytes": 30949,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "96c643c215cfd637737f2daccfb7915e7a3c2f31290ca7ab7fb3d36b0ad42e90"
+      "sha256": "1281fbb34fc7a188614016be0adde08573996eda3e5b70e179dea8998e051a11"
     },
     {
       "bytes": 14364,
@@ -1773,6 +1773,87 @@
       "sha256": "c8e175e4094cc17c6ffa459adbde9089fa657f8b00d741eba47ac174e7e2d858"
     },
     {
+      "bytes": 15052,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-supporting-lattice-for-actual-summed-windows.md",
+      "scope": "repository",
+      "sha256": "94c477858c3bef1d87da01b1859aff9134821353732ff63a8be396ff86bd2e0c"
+    },
+    {
+      "bytes": 15277,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/an-all-prime-section-and-a-source-projection-obstruction.md",
+      "scope": "repository",
+      "sha256": "18b1994bdd73220165fe038d89a4390abdc1b79059c92211805da83d5b58c161"
+    },
+    {
+      "bytes": 15813,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/three-cut-actual-relations.md",
+      "scope": "repository",
+      "sha256": "178e485d4822382be3e0f09dc02d95a6914d189101a340a83c684c916d29012f"
+    },
+    {
+      "bytes": 24278,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/unequal-supported-sums-and-removed-patterns.md",
+      "scope": "repository",
+      "sha256": "476fe466906cbfda180ab1520ab8c5c0878847a8be54b03801a62c2baa8c6e25"
+    },
+    {
+      "bytes": 12640,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/source-projection-primes.md",
+      "scope": "repository",
+      "sha256": "d7d1156e08b634f2d8e02d383f6ebfc724aa062258ff0437ac5814fae3a2e4eb"
+    },
+    {
+      "bytes": 16278,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/uniform-multi-cut-relation-loss.md",
+      "scope": "repository",
+      "sha256": "e20e8aed69764ca72da84d56202fbd49c9c6e06f19dba127678a7ad9e91a8208"
+    },
+    {
+      "bytes": 8601,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/three-factor-projector-obstruction.md",
+      "scope": "repository",
+      "sha256": "3fa1bdb97e6660a69627ba925810579658c6c08d07e9a42ff4a3327a90522012"
+    },
+    {
+      "bytes": 16707,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/uniform-original-offer-windows.md",
+      "scope": "repository",
+      "sha256": "4df0ccdab19720bac7bac45df7fbe5878bd70430c39d871daac521f1fa05b7b1"
+    },
+    {
+      "bytes": 22842,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/literal-overlap-and-dual-volume.md",
+      "scope": "repository",
+      "sha256": "30f2bcb441b5bdc191f287ea334cb252a728f5673ad8ac22a831a58bab0d2e90"
+    },
+    {
       "bytes": 19378,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1782,14 +1863,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "1d2b9b7e9441e7df6bf6258a7035a37dba7bc4bcba26c0d99179f24a40b37fc0",
-    "manuscript.pdf": "005c917404abb83c46785c281cf92de7766d2b69adb17bf63f81fd06d22fbfd2",
-    "manuscript.tex": "c85d0bb1883c0504f9755a5b9c1414a26396118ae8602a8fc72c47d6bae9dec7"
+    "combined.md": "0a571a6b5e5dbc59c509b4477c8ef2fe23a58b0fcb5bf1341ef704b58db75221",
+    "manuscript.pdf": "12854905844fdc9b43319e83f1bf9f68c60cc56f1e20bd26813090c8f267e65f",
+    "manuscript.tex": "484002b9f3b6653f79f378b7f7990a94a8526aabef8743e2106e9fb5433249bb"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "87f6e6fd5345a0ad166577cf780f97bb1dcdd412c4e739da322e1bbca20ede3c",
+  "source_digest": "e316a45b4819e7c2b1d4af31c0128123a94c787b8e2117568e54ab0fbde00a56",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-common-output-for-two-different-native-images.md; the current bytes are recorded in sources.json.",
@@ -1797,9 +1878,11 @@
     "No immutable GitHub source for research/foundations-rebuild/a-mixed-determinant-for-nonadapted-original-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/a-supporting-lattice-for-actual-summed-windows.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-vertex-mark-detects-joint-receiver-loss.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/an-absolute-calibration-for-one-marked-clipped-quotient.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/an-all-prime-section-and-a-source-projection-obstruction.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/centered-smith-comparison-for-nonsplit-bands.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/cofinal-depth-from-an-almost-complete-section.md; the current bytes are recorded in sources.json.",
@@ -1823,6 +1906,7 @@
     "No immutable GitHub source for research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/integral-lifts-through-two-original-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/literal-overlap-and-dual-volume.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
@@ -1844,6 +1928,7 @@
     "No immutable GitHub source for research/foundations-rebuild/signed-cycles-and-connected-incidence.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/source-projection-primes.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/stable-grades-without-uniform-lifting.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-coefficients-needed-at-the-joins.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md; the current bytes are recorded in sources.json.",
@@ -1853,9 +1938,14 @@
     "No immutable GitHub source for research/foundations-rebuild/the-prime-seven-rate-at-a-critical-endpoint-slope.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-prime-three-rate-on-the-critical-face.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/three-cut-actual-relations.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/three-factor-projector-obstruction.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-filtrations-and-block-determinants.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-native-clusters-patch-at-a-shared-mark.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/unequal-supported-sums-and-removed-patterns.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/uniform-multi-cut-relation-loss.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/uniform-original-offer-windows.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/when-repeated-word-equations-recover-an-integral-graph.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/when-two-actual-refinements-give-the-same-calibration.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md; the current bytes are recorded in sources.json."

@@ -2,6 +2,19 @@
 
 **Updated 22 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
 
+
+### Same-witness comparison beyond two cuts
+
+- **AP-007.26b.1:** [A supporting lattice for actual summed windows](../research/foundations-rebuild/a-supporting-lattice-for-actual-summed-windows.md) transfers the supporting raw lattice to actual sums at every prime and depth, with a matching example where the winning lattice has one additional digit.
+- **AP-007.26b.2:** [An all-prime section and a source projection obstruction](../research/foundations-rebuild/an-all-prime-section-and-a-source-projection-obstruction.md) constructs an exact common primitive section and determines the distinct loss caused by making the original source band projections act.
+- **AP-007.26c.1:** [Three original cuts and their integral relations](../research/foundations-rebuild/three-cut-actual-relations.md) uses the actual common relation lattice and primitive output to extend the determinant to three cuts; even identical full raw real Gram data and separately identical pairs can miss the triple index.
+- **AP-007.26c.2:** [Keeping actual columns under two different score sums](../research/foundations-rebuild/unequal-supported-sums-and-removed-patterns.md) prunes physical patterns and original names together to control the actual raw image and its real covolume on supported windows in a fixed metric.
+- **AP-007.26c.3:** [The exact primes of the source projection obstruction](../research/foundations-rebuild/source-projection-primes.md) determines exactly which three primes are unavoidable in the original projection problem, and shows that minimizing their individual charges need not minimize total index.
+- **AP-007.26d.1:** [Uniform relation loss for many original cuts](../research/foundations-rebuild/uniform-multi-cut-relation-loss.md) bounds accumulated relation losses uniformly in the number of cuts in a common chart with few sites using all three directions; a fixed projected template shows why the chart hypothesis matters.
+- **AP-007.26d.2:** [Three tensor factors do not attain the separate prime bounds](../research/foundations-rebuild/three-factor-projector-obstruction.md) gives a three-factor obstruction to attaining the separate projection-prime lower bounds simultaneously, at every scalar rank.
+- **AP-007.26d.3:** [One retained section for many actual score windows](../research/foundations-rebuild/uniform-original-offer-windows.md) gives one all-prime and real comparison when many scored windows admit the same original offers, with an explicit directional complexity bound.
+- **AP-007.26d.4:** [Literal common images and their real and prime costs](../research/foundations-rebuild/literal-overlap-and-dual-volume.md) separates the literal common lattice from common offers and fresh modular overlap, and gives exact arithmetic and real comparison terms.
+
 ## Two complementary foundations tracks
 
 - **Persistent, [AP-007](../research/foundations-rebuild/README.md):** rebuild from first definitions by extracting ranks and disjoint products from proof operations. See the [pinned scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md). This is a research direction, not an accepted replacement for the existing foundations.

@@ -131,3 +131,21 @@ The AP-007 modules include the one-cut bound of AP-007.22b, §2, the polynomial 
 The BSD-inspired tests borrow a proof operation from Glazer's work; they make no claim to transfer a BSD proof.
 
 The sections below contain the selected full proofs, not a second summary. Source notes retain the AP identifiers. Finite-ring routes that are not the active proof, native constructions cited only for calibration, and supporting lemmas outside the selected proof spine remain identified by their source links.
+
+[A supporting lattice for actual summed windows](../../../research/foundations-rebuild/a-supporting-lattice-for-actual-summed-windows.md) transfers the supporting raw lattice to actual sums at every prime and depth, with a matching example where the winning lattice has one additional digit.
+
+[An all-prime section and a source projection obstruction](../../../research/foundations-rebuild/an-all-prime-section-and-a-source-projection-obstruction.md) constructs an exact common primitive section and determines the distinct loss caused by making the original source band projections act.
+
+[Three original cuts and their integral relations](../../../research/foundations-rebuild/three-cut-actual-relations.md) uses the actual common relation lattice and primitive output to extend the determinant to three cuts; even identical full raw real Gram data and separately identical pairs can miss the triple index.
+
+[Keeping actual columns under two different score sums](../../../research/foundations-rebuild/unequal-supported-sums-and-removed-patterns.md) prunes physical patterns and original names together to control the actual raw image and its real covolume on supported windows in a fixed metric.
+
+[The exact primes of the source projection obstruction](../../../research/foundations-rebuild/source-projection-primes.md) determines exactly which three primes are unavoidable in the original projection problem, and shows that minimizing their individual charges need not minimize total index.
+
+[Uniform relation loss for many original cuts](../../../research/foundations-rebuild/uniform-multi-cut-relation-loss.md) bounds accumulated relation losses uniformly in the number of cuts in a common chart with few sites using all three directions; a fixed projected template shows why the chart hypothesis matters.
+
+[Three tensor factors do not attain the separate prime bounds](../../../research/foundations-rebuild/three-factor-projector-obstruction.md) gives a three-factor obstruction to attaining the separate projection-prime lower bounds simultaneously, at every scalar rank.
+
+[One retained section for many actual score windows](../../../research/foundations-rebuild/uniform-original-offer-windows.md) gives one all-prime and real comparison when many scored windows admit the same original offers, with an explicit directional complexity bound.
+
+[Literal common images and their real and prime costs](../../../research/foundations-rebuild/literal-overlap-and-dual-volume.md) separates the literal common lattice from common offers and fresh modular overlap, and gives exact arithmetic and real comparison terms.
