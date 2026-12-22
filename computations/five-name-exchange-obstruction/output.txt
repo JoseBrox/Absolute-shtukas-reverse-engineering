@@ -1,0 +1,12 @@
+long complete {"incoming nonprimitive": 360, "long enumerated": 76104, "long row candidates": 361, "raw fails at 7": 1}
+pair complete {"incoming nonprimitive": 3545, "long enumerated": 76104, "long row candidates": 361, "pair projected mask enumerated": 3709, "pair row candidates": 3188, "raw fails at 7": 4}
+primitive obstruction gcds {2: 700, 4: 77, 7: 1771, 14: 537, 28: 32, 49: 364, 98: 32, 196: 32}
+raw annihilator {"form": [[54, 6], [55, 3], [61, 4], [62, 2], [63, 1]], "in": [310, 359, 423, 428, 510], "out": [366, 375, 420, 430, 439], "p": 7, "ranks": [64, 63], "sheet": 3}
+raw annihilator {"form": [[30, 6], [31, 3], [61, 4], [62, 2], [63, 1]], "in": [308, 319, 444, 446, 487], "out": [316, 375, 430, 436, 447], "p": 7, "ranks": [63, 64], "sheet": 1}
+raw annihilator {"form": [[54, 6], [55, 3], [61, 4], [62, 2], [63, 1]], "in": [311, 359, 422, 428, 510], "out": [366, 375, 420, 430, 439], "p": 7, "ranks": [64, 63], "sheet": 3}
+raw annihilator {"form": [[54, 6], [55, 3], [61, 4], [62, 2], [63, 1]], "in": [319, 422, 423, 428, 503], "out": [375, 420, 430, 431, 439], "p": 7, "ranks": [64, 63], "sheet": 3}
+independent row-anchored enumeration agrees on all 3549 row-screen survivors
+additional mod-7 matching certificate (366, 375, 420, 430, 439) (310, 359, 423, 428, 510) ('011101', [359, 373], [[False, True], [False, True]])
+additional mod-7 matching certificate (316, 375, 430, 436, 447) (308, 319, 444, 446, 487) ('010111', [319, 431], [[True, False], [True, False]])
+additional mod-7 matching certificate (366, 375, 420, 430, 439) (311, 359, 422, 428, 510) ('011101', [359, 373], [[False, True], [False, True]])
+additional mod-7 matching certificate (375, 420, 430, 431, 439) (319, 422, 423, 428, 503) ('011111', [423, 437], [[False, True], [False, True]])

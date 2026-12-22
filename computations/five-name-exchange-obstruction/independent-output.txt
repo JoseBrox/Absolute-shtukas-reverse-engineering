@@ -1,0 +1,10 @@
+Independent least multipliers: 1024 literal exact rational checks agree with the AP26B grade table.
+Address 421: (49, 14) common divisor 7
+(366, 375, 420, 430, 439) -> (310, 359, 423, 428, 510) p 7 sheet 3 ranks [64, 63] form {54: 6, 55: 3, 61: 4, 62: 2, 63: 1}
+ normalized mod-7 matching obstruction ('011101', [359, 373], [[False, True], [False, True]])
+(316, 375, 430, 436, 447) -> (308, 319, 444, 446, 487) p 7 sheet 1 ranks [63, 64] form {30: 6, 31: 3, 61: 4, 62: 2, 63: 1}
+ normalized mod-7 matching obstruction ('010111', [319, 431], [[True, False], [True, False]])
+(366, 375, 420, 430, 439) -> (311, 359, 422, 428, 510) p 7 sheet 3 ranks [64, 63] form {54: 6, 55: 3, 61: 4, 62: 2, 63: 1}
+ normalized mod-7 matching obstruction ('011101', [359, 373], [[False, True], [False, True]])
+(375, 420, 430, 431, 439) -> (319, 422, 423, 428, 503) p 7 sheet 3 ranks [64, 63] form {54: 6, 55: 3, 61: 4, 62: 2, 63: 1}
+ normalized mod-7 matching obstruction ('011111', [423, 437], [[False, True], [False, True]])
