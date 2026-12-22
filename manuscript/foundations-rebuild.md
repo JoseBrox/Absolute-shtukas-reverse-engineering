@@ -519,3 +519,7 @@ For a supported family of score windows, [one common set of original offers](../
 [Moving labelled quotient charts](../research/foundations-rebuild/moving-labelled-quotient-comparison.md) align the original columns by a signed integral map and compute the visible-boundary obstruction. A low-rank factorization and actual short lifts control the prime and real losses through each fixed price order.
 
 [Uniform repair for weights one and two](../research/foundations-rebuild/uniform-repair-at-weights-one-and-two.md) gives at most four-site repairs with exponentially small residual per output rank for every assignment of the two weights. The rare weight-one argument uses the even-parity presentation and the original common coordinates at weight-two sites.
+
+[Three whole original pattern blocks](../research/foundations-rebuild/three-whole-original-pattern-blocks.md) gives the sharp maximum in the fixed rank-one three-factor array. The same original section is exact at every prime and every block pays for itself at all original prices.
+
+[Rooted discrepancies on original overlaps](../research/foundations-rebuild/rooted-marked-overlap-discrepancies.md) determine the literal simultaneous congruences. Identical single and pair Smith data, vanishing cycle remainders and equal optimized prices need not determine the common integral index. [A native tied-band test](../research/foundations-rebuild/minimal-separators-in-moving-tied-bands.md) shows the least separator can have nearly full rank while the actual relative index cost per rank is exponentially small.

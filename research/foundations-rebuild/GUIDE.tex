@@ -2711,6 +2711,20 @@ corrected by short original lifts. The resulting lattice works through
 all prefixes of one price order; a different order can require a
 different lattice.
 
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/rooted-marked-overlap-discrepancies.md}{Why
+keep the original paths?} When two paths to the same quotient vector
+differ, their difference is a closed path, whose boundary value can be
+checked. Even if every such difference is zero, the value along an open
+path can still differ between two windows. The open paths determine
+which quotient vectors lift to the same actual integral vector in all
+windows. Two families can have the same indices on every pair and the
+same optimized real determinant price, yet very different indices when
+all windows are combined. Conversely,
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/minimal-separators-in-moving-tied-bands.md}{a
+tied-band example} has a large space of disagreement but little relative
+index cost per output dimension. These examples say which information a
+uniform theorem must retain.
+
 Primitive price conditions can also be
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/scalar-averaging-and-exact-pointwise-index.md}{averaged
 over original scalar pieces}. The necessary count is the average, for
@@ -2728,9 +2742,15 @@ For the all-prime repair,
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/sparse-all-prime-projector.md}{eight
 mixed names in each original adjacent two-site block} are necessary at
 rank one and sufficient. This preserves more individual named
-projections, not more uniform site projections. The same calculation
-also excludes every four-block partition of the three-site patterns at
-rank one; the three-block question remains open.
+projections, not more uniform site projections. At three sites and rank
+one,
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/three-whole-original-pattern-blocks.md}{the
+sharp maximum is three whole groups of physical patterns}. Four groups
+would need more names to shift between patterns than the original two
+prime constraints allow. Three groups work: explicit integral lifts give
+determinant one in each actual target lattice, and one original minor in
+each group pays for the length of those lifts. The comparison uses the
+same original names at arbitrary prices.
 
 \subsection{A finite check from the Witt
 comparison}\label{a-finite-check-from-the-witt-comparison}
