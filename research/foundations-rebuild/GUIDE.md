@@ -676,6 +676,14 @@ Another [reduction](permuting-products-in-the-mixed-determinant.md) gives permut
 
 Two other shortcuts have precise limits. [Introducing an equality](the-exact-cost-of-the-auxiliary-equalities.md) between two copies of a variable preserves the prime deficit, yet its extra row can increase the real determinant. Conversely, [projecting onto a line](how-much-of-a-mixed-index-survives-row-projection.md) can erase an entire two-row index even in repeated products.
 
+### What can the two ends decide together?
+
+A **filtration** here is a nested family of subspaces, one for each threshold. A basis is adapted to it if each subspace is spanned by some of the basis vectors. Two separate endpoint filtrations can each have all the integral witnesses they need, while their common cut misses multiples at a prime. In [one exact example](joint-prime-loss-in-two-endpoint-cuts.md), each endpoint alone supplies an integral basis, but the columns usable at both ends generate only the multiples of an integer in the second coordinate. In many copies, every slot that cannot use an exceptional column still contributes this factor. With [nonconstant scores](joint-prime-loss-in-two-endpoint-cuts.md#a-fluctuating-signed-chart) the loss can be nearly the entire real determinant budget even when each end alone pays nothing.
+
+There is a [positive result on one four-letter block](one-determinant-for-finite-half-cut-flags.md) with the three permitted lines spanned by the two coordinate vectors and their sum. Add independent basis vectors as rank appears at each threshold. The determinant of the selected vectors is a product of the determinants on the successive quotients. It pays the losses at every prime, and the three-line real comparison bounds the same product. Arbitrary primitive lines do not obey this estimate.
+
+On the real side, suppose both filtrations are spanned by subsets of the same rational basis. After taking tensor powers, group words with the same letter counts. The two total levels are constant on each group. A [block determinant estimate](two-filtrations-and-block-determinants.md) shows that the extra real cost per row grows slower than the number of copies. But exact orthogonalization within a group can introduce denominators, and retaining the level of every slot can bring back a cost proportional to the number of copies. The open problem is to use the same witnesses for both the prime losses and the real determinant.
+
 ## Returning to the sixteen letters
 
 A bit lies in $`\mathbb F_2=\mathbb Z/2\mathbb Z`$. Fix one of the four bits of a letter. The others run through $`D=\mathbb F_2^3`$. On $`V=\mathbb Z^D`$ put, for a linear form $`a:D\to\mathbb F_2`$,

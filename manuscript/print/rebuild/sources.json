@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 16255,
+      "bytes": 16919,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "aecbf3e8fe109fda492f5e6f6fb8c4bdd61e62663b68dbd0528540319e3dac33"
+      "sha256": "8092733dfedc04feffa4112c76b2933db8abdcbb65305fe650c4ca379ead26ea"
     },
     {
       "bytes": 18770,
@@ -1170,6 +1170,51 @@
       "sha256": "5e694cdd0a76a401e238a187cb6fa943d47ed23f9bb5a7bd7c39fcf0d6f64b15"
     },
     {
+      "bytes": 7749,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md",
+      "scope": "repository",
+      "sha256": "4de456f3d651afaaaf95862254aa6c157647b6aef90f331a6c0c09a8d5f41fa5"
+    },
+    {
+      "bytes": 7873,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md",
+      "scope": "repository",
+      "sha256": "8fa11d1c29ad2708582817a555d56c8ced334958d9db94fcef803d529f8c52ae"
+    },
+    {
+      "bytes": 5043,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/two-filtrations-and-block-determinants.md",
+      "scope": "repository",
+      "sha256": "dd41c2dcd0b44a21de431075c14f1a7e18780150f863f02f8ffe2179ac3d9252"
+    },
+    {
+      "bytes": 6288,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md",
+      "scope": "repository",
+      "sha256": "d765b8fcc9bb0a5cb6317a87ab1ea7a855644aace04d0d8a0df3f9c86c637771"
+    },
+    {
+      "bytes": 4691,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/selecting-a-small-menu-of-row-bases.md",
+      "scope": "repository",
+      "sha256": "66cf76cb80f08579ab878efa74a0c1149c2f310198ceffdef72f86db273f726f"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1224,20 +1269,25 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "921d50f0214a817d5dd183ff26631a8384d2fd799a6efd6d28478401d841179e",
-    "manuscript.pdf": "92e8bf54f271b0bd6f2d1e30e3abc23d487a3e89e91939a8cc2fc1c3dc6a037a",
-    "manuscript.tex": "2ebc4f64ae1f598b1057f3b0b6d729792cbe7de491eaa3d6f5ff8cdfbeffa66a"
+    "combined.md": "da159bb5974e639fb68c62e817490f9ec1031ff1cc66e454cec9093673f2bd55",
+    "manuscript.pdf": "892b535dbafb0e453bff259d047d09ddf5a7828e59ec55ebd7217183ba2db3ba",
+    "manuscript.tex": "d94fc23b04d2d75c12f547c95862e39fe18b92c7b84708e21fc75bce27de0c7a"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "d2fd831b04a57de2415acacf4756fd0ce5151560bb644ed3414f5a20f38b477f",
+  "source_digest": "349bceb5f8d210e2a6f2007eeea04b0044db93a79ef86150e78597c6616d72f0",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/rational-flags-from-finite-equation-windows.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/selecting-a-small-menu-of-row-bases.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-coefficients-needed-at-the-joins.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/two-filtrations-and-block-determinants.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/when-repeated-word-equations-recover-an-integral-graph.md; the current bytes are recorded in sources.json."
   ]
 }

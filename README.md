@@ -73,6 +73,8 @@ The open task is to put the marked operations, Frobenius and real size compariso
 
 - **An integral arithmetic category.** The [measured-lattice construction](research/intrinsic-comparison/adelic-subquotients.md) gives kernels, quotients, torsion, finite-depth reductions and a generic rational category from the released local systems. The rational tensor is exact on disjoint generated diagrams; the integral tensor law given there is restricted to the specified primitive models. No intrinsic reconstruction or archimedean metric is asserted.
 
+The [two-filtration comparisons](research/foundations-rebuild/README.md#selecting-common-witnesses-for-two-filtrations) sharpen the benchmarks for the current route. Two separate endpoint tests can miss a loss that uses the whole real determinant budget. On a common four-letter block with three named cuts, one adapted basis does pay both the prime and real bounds for finite flags. Extending that common-witness argument to general flags is still open.
+
 ## Original marked faces
 
 The [one-face comparison](research/intrinsic-comparison/sixteen-letter-cyclic-marked-face.md) carries parity and a three-class cut around all three pairings. A [split of the positive root](research/intrinsic-comparison/sixteen-letter-two-endpoint-fine-cut.md) now carries a fixed fine cut at both endpoints. With [two cutoffs at both endpoints](research/intrinsic-comparison/sixteen-letter-two-endpoint-fine-cuts.md), rank nine is sufficient and minimal in the stated class; rank eight can still preserve both root cuts alone.

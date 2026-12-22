@@ -49188,6 +49188,773 @@ restriction on witnesses or on order. An unbounded number of changing
 internal tests, independent real labels, and the unrestricted marked,
 mixed and tensor comparisons are outside the theorems.
 
+\chapter{Selecting common witnesses for two
+filtrations}\label{part-selecting-common-witnesses-for-two-filtrations-8c54fc3d}
+
+\section{Joint prime losses not seen by the separate endpoint
+cuts}\label{proof-joint-prime-loss-in-two-endpoint-cuts-b58835afcd}
+
+Source:
+\texttt{research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md}
+
+\subsection{Joint prime loss in two endpoint
+cuts}\label{proof-joint-prime-loss-in-two-endpoint-cuts-b58835afcd--joint-prime-loss-in-two-endpoint-cuts}
+
+\textbf{AP-007, two-flag comparison · Euler's team.} Two endpoint tests
+can each have zero prime loss, while their joint test uses the entire
+available determinant cost. Below are an exact tensor-power calculation
+for constant scores and a ratio arbitrarily close to one for a genuinely
+fluctuating signed two-ended chart. They rule out charging the joint
+loss from the two marginal \emph{losses} alone, not from the full marked
+flags. They are consistent with the sharp mixed determinant inequality.
+
+\subsubsection{Constant rectangular
+cuts}\label{proof-joint-prime-loss-in-two-endpoint-cuts-b58835afcd--constant-rectangular-cuts}
+
+In the
+\hyperref[proof-rectangular-cuts-at-one-supporting-direction-5793f31731]{AP-007.24c
+rectangular test}, take the integral coefficient matrix
+
+\[
+ B=(e_1,e_1+A e_2,e_2,e_1+e_2),\qquad A\in\mathbf Z,\quad A\ge2.
+\]
+
+The constant right and left scores are \((1,1,1,0)\) and \((1,1,0,1)\),
+respectively. All columns are primitive, and every two-column minor is
+nonzero. On the right, columns \(1,3\) give an integral basis at the
+high score. On the left, columns \(1,4\) do so. The common high columns
+\(1,2\) give exactly \(\mathbf Z e_1+A\mathbf Z e_2\).
+
+Let \(k\) be the number of copies; allow at most \(a\) misses on the
+right and \(b\) on the left, where \(0\le a,b\le k\). The column words
+are then restricted by \(\#4\le a\) and \(\#3\le b\). On an output
+coordinate with \(s\) occurrences of \(e_2\), the common integer image
+is the direct sum of the coordinate ideals
+
+\[
+                         A^{(s-a-b)_+}\mathbf Z .                     \tag{1}
+\]
+
+Indeed, a restricted column word has at most \(a+b\) exceptional slots.
+At each of the other \(e_2\) slots only the second column can
+contribute, and it contributes a multiple of \(A\). Conversely use
+\(e_2=B_3\) at up to \(b\) slots and \(e_2=B_4-B_1\) at up to \(a\)
+other slots, using as many of these slots as possible. Use
+\(A e_2=B_2-B_1\) at the remaining \(e_2\) slots and \(e_1=B_1\)
+elsewhere. In the expansion of this tensor every word obeys both bounds.
+This gives each coordinate ideal independently with one integral signed
+combination.
+
+It follows that the exact finite-depth loss at \(p\) is
+
+\[
+  e_{p,n}=\sum_{s=0}^k {k\choose s}\min\{n,v_p(A)(s-a-b)_+\}.           \tag{2}
+\]
+
+Each endpoint alone has zero loss at every depth, by tensoring its high
+unimodular basis. In the two-scale geometric function, columns 1 and 2
+have the highest total score \(u_R+u_L\) for every \(u_R,u_L>0\) and
+span the whole rational output. Thus the normalized value is \(u_R+u_L\)
+and its derivative is \((1,1)\). The prescribed windows of 24c can
+consequently use \(\eta_k=2k^{-1/8}\) and
+\(a=b=\min(k,\lfloor k\eta_k\rfloor)\). At its depths
+\(n_k=\lceil k^{5/4}\rceil\), the cap in (2) is eventually inactive at
+each fixed prime. The sum without the cap lies between
+\(v_p(A)(k2^{k-1}-(a+b)2^k)\) and \(v_p(A)k2^{k-1}\). Its quotient by
+\(k2^{k-1}\) tends to \(v_p(A)\).
+
+For the combined scores \((2,2,1,1)\), the unique top basis gives shift
+gradient \(d=(1,1,0,0)\). In the
+\hyperref[proof-the-prime-loss-of-a-whole-flag-2ff9a0eaa2--1-statement]{real
+determinant price}, the term of columns \(1,2\) in Cauchy--Binet gives
+\(C_B(d)\ge 2\log A\); sending the prices of columns 3 and 4 to zero
+gives equality. Thus the limiting twice-weighted all-prime loss is
+exactly the real price.
+
+The same calculation applies to a block-diagonal sum of these charts,
+with the same four scores on corresponding columns. On a tensor block
+with parameters \(A_t\) in the different slots and \(e_2\)-support
+\(S\), the generator is
+
+\[
+             \gcd_{\substack{W\subseteq S\\|W|\le a+b}}
+                         \prod_{t\in S\setminus W}A_t,                \tag{3}
+\]
+
+Here \(W=S\) is allowed exactly when \(|S|\le a+b\), and the empty
+product is one. Every coordinate term is divisible by this gcd.
+Conversely the expansion above realizes each product as a pure witness,
+and Bézout's identity realizes the gcd using the same allowed domain. In
+a block with \(A_1=2,A_2=3\), \(S=\{1,2\}\) and one allowed miss, the
+paid products can be \(2\) or \(3\), so no single such assignment is a
+unit at every prime, but their difference is a unit. One common integral
+witness need not come from one common choice of pivots.
+
+\subsubsection{A fluctuating signed
+chart}\label{proof-joint-prime-loss-in-two-endpoint-cuts-b58835afcd--a-fluctuating-signed-chart}
+
+Choose relatively prime positive integers \(u,v\) and the coefficient
+columns
+
+\[
+               B=(e_1,(u,v)^t,e_2,(v,-u)^t).
+\]
+
+Take one nonconstant centered signed score \(X\) on one end and another
+\(Y\) on the other end. Use the independent two-end scalar law on these
+two fixed frames, as in
+\hyperref[proof-separating-opposite-readings-of-the-same-word-702f43359f]{AP-007.11a}
+and
+\hyperref[proof-scalar-disintegration-from-residue-ranks-94ad171b6f]{AP-007.11e}.
+On each end the positive and negative readings are named scores in a
+single frame. Disintegration can therefore be applied twice, using
+positive rescalings of the indicated signed readings. For
+\(0<\epsilon<1\) put the four combined scores in order
+
+\[
+                  X+\epsilon Y,\quad \epsilon X+Y,\quad
+                  -X+\epsilon Y,\quad \epsilon X-Y.
+\]
+
+On one end alone the two scores of smaller absolute magnitude are tied
+between the outer scores. Each threshold image is primitive. For the
+\(X\) end this uses that one axis together with the two tilted columns
+spans \(\mathbf Z^2\): their off-axis coordinates have gcd one. For the
+\(Y\) end both axes accompany one tilted column as soon as the middle
+scores enter. A lone top column on either end is primitive.
+
+With both ends present, the top pair almost surely consists of the axis
+chosen by the sign of \(X\) and the tilted column chosen by the sign of
+\(Y\). The cross comparisons use \(|X|+|Y|>\epsilon|X-Y|\). All four
+sign pairs have probability \(1/4\). Two top bases have determinant of
+absolute value \(u\), and two have determinant of absolute value \(v\).
+Each determinant is the second Smith factor, since the first selected
+column is primitive. For scalar scores \(z_i\) at one point of this
+probability law, the unshifted geometric and prime values at scale \(T\)
+are the respective maxima over two-element bases \(I\):
+
+\[
+ \max_I T\sum_{i\in I}z_i,\qquad
+ \max_I\left(T\sum_{i\in I}z_i-v_p(\det B_I)\right).
+\]
+
+For a direct proof, choose a maximizing basis \(I\) in the prime
+formula. If the \(i\)-th coordinate of \(B_j\) in this basis is nonzero,
+Cramer's rule and comparison with \(I-i+j\) give
+\(Tz_j-v_p((B_I^{-1}B_j)_i)\le Tz_i\). Thus every shifted column is
+contained in the direct sum of the shifted chosen lines, which is
+already present among the inputs. The volume is the displayed maximum.
+With valuations omitted the same argument gives the geometric identity.
+Disintegration gives the expectations. Their difference lies between
+zero and the valuation for the top pair, since all coefficients are
+integral. At each point off the ties it eventually equals this valuation
+as \(T\to\infty\) because the top pair has a strict positive score gap.
+Bounded convergence gives
+
+\[
+                \Delta_p=\tfrac12\bigl(v_p(u)+v_p(v)\bigr).
+\]
+
+The
+\hyperref[proof-the-prime-loss-of-a-whole-flag-2ff9a0eaa2--1-statement]{whole-flag
+formula} identifies this with the supremal ordered loss of the actual
+flags. No separate disintegration of raw joint flag samples is needed.
+
+The shift gradient is \((1/2,1/2,1/2,1/2)\) from the unique top pair off
+the null set of ties and the equal sign probabilities. Prices
+\(1,(u^2+v^2)^{-1},1,(u^2+v^2)^{-1}\) give Gram \(2I\) and all leverages
+\(1/2\). The gradient condition in log prices is sufficient for
+optimality because the log determinant is a log sum of exponentials by
+Cauchy--Binet. Consequently
+
+\[
+ 2\sum_p\log p\,\Delta_p=\log(uv),\qquad
+ C_B(d)=\log\bigl(4(u^2+v^2)\bigr).
+\]
+
+With \(v=u+1\) the difference tends to \(\log 8\) and the ratio tends to
+one, even though the two individual losses are zero. The test is
+therefore genuinely joint even in rank two. It neither disproves a
+common allocation using the actual joint flags nor constructs one.
+
+\section{One determinant for a finite flag of named
+half-cuts}\label{proof-one-determinant-for-finite-half-cut-flags-7745eaf226}
+
+Source:
+\texttt{research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md}
+
+\subsection{One determinant for a finite flag of
+half-cuts}\label{proof-one-determinant-for-finite-half-cut-flags-7745eaf226--one-determinant-for-a-finite-flag-of-half-cuts}
+
+\textbf{AP-007, two-flag comparison · Euler's team.} On one common
+four-letter block, the three named half-cuts suffice for a sharp
+estimate through an entire finite flag. The result extends the
+\hyperref[proof-a-mixed-prime-invisible-to-every-scalar-minor-25a0381554--3-the-real-determinant-in-arbitrary-rank]{square
+half-cut estimate} to arbitrary numbers of columns and arbitrary finite
+entry levels within this three-line model. It does not extend to
+independently chosen primitive lines or to arbitrary Gaussian
+thresholds.
+
+\subsubsection{The finite
+chart}\label{proof-one-determinant-for-finite-half-cut-flags-7745eaf226--the-finite-chart}
+
+Use the integral coordinates of
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14--1-integral-coordinates-from-three-physical-paths]{AP-007.20d}:
+the common row splits as two copies of a row of rank \(1/2\). The three
+available cuts are represented by \(e_1,e_2,e_1+e_2\) with their
+primitive reductions at every depth. Suppose \(B\) has \(m\) rows and
+\(\ell\) integral columns generating \(\mathbf Z^m\). On column \(i\),
+the finite increasing chain takes values \(0\), a single one of the
+three named lines, and the full two-coordinate space, in that order.
+Levels may be skipped or tied. Complete the chain to the full space. The
+statement concerns these step flags, even when the named middle cuts
+come from two-ended scores. It does not presume all other cuts of those
+scores are in the chart.
+
+On each column choose a basis \((u_i,v_i)\) among the three named
+vectors, with \(u_i\) spanning the intermediate line if specified. Such
+bases are unimodular. The two generators
+\(B_i\otimes u_i,B_i\otimes v_i\) enter at the actual levels of the
+indicated names. Let \(R_j\) be the raw lattice generated by the columns
+present through level \(j\), let \(V_j\) be its saturation in
+\(\mathbf Z^{2m}\), and write \(V_0=0\) before all generators. Put
+
+\[
+          I_j=[V_j:V_{j-1}+R_j].
+\]
+
+The index is one if the rational rank does not increase. The
+\hyperref[proof-the-prime-loss-of-a-whole-flag-2ff9a0eaa2--1-statement]{graded
+prime-power charge} at depth \(n\) obeys
+
+\[
+                  2e_{p,j,n}\le v_p(I_j),                            \tag{1}
+\]
+
+with equality eventually in \(n\) for each \(p,j\). In fact the
+primitive quotient \(V_j/V_{j-1}\) shows that the left side is the sum
+of the invariant exponents of its raw sublattice, each clipped at \(n\).
+The factor two removes the rank-\(1/2\) normalization. This takes the
+raw image before saturation.
+
+\subsubsection{Select a basis at the levels where rank is
+gained}\label{proof-one-determinant-for-finite-half-cut-flags-7745eaf226--select-a-basis-at-the-levels-where-rank-is-gained}
+
+Choose a rank-greedy basis \(\mathcal B\) of the \(2m\)-row matrix of
+all typed generators. At each level choose enough new columns to make a
+rational basis of the quotient \(V_j/V_{j-1}\); keep all earlier
+choices. Write \(D_{\mathcal B}\) for the absolute determinant of the
+resulting square matrix. It factors as the product of the determinants
+of these quotient bases: use an integral basis compatible with the chain
+of saturated \(V_j\) to see block triangularity. The image of the
+selected new generators lies in the actual quotient image. Consequently
+
+\[
+             \prod_j I_j\mid D_{\mathcal B} .                          \tag{2}
+\]
+
+The same chosen integer thus pays all the primes and all the levels at
+once.
+
+More exactly, \(\prod_j I_j\) is the gcd of \(D_{\mathcal B}\) over all
+such bases. At level \(j\) the older generators vanish in
+\(V_j/V_{j-1}\). The rank-sized minors of the remaining generator matrix
+in that quotient have gcd \(I_j\). Choices at different levels combine
+independently into an adapted basis, so the gcd of all products is the
+product of those gcds. There need not be a basis realizing this gcd.
+With \(m=1\), \(B=(2,3)\), and both columns full immediately with
+standard axes, the determinants have absolute values \(4,6,9\), with gcd
+one. If a level list stops short, adjoining the full level adds no raw
+index because the columns of \(B\) generate the full lattice.
+
+Let \(k_i\in\{0,1,2\}\) count how many of the basis columns came from
+label \(i\), and put \(d_i^{\mathcal B}=k_i/2\). Then for every positive
+price vector \(z\),
+
+\[
+ \log D_{\mathcal B}
+ \le
+ \log\det(B\operatorname{diag}(z)B^t)
+ -\sum_i d_i^{\mathcal B}\log z_i
+ -\frac{\log 2}{2}\#\{i:k_i=1\}.                                     \tag{3}
+\]
+
+To prove it apply the
+\hyperref[proof-a-mixed-prime-invisible-to-every-scalar-minor-25a0381554--3-the-real-determinant-in-arbitrary-rank]{real
+half-cut estimate}, with just one common block, to the selected \(2m\)
+coefficient columns and their selected half-lines. That estimate allows
+repeated columns. Assign each selected copy of column \(i\) price
+\(z_i/k_i\). Its Gram sum is bounded by the original Gram in positive
+semidefinite order. Its weighted logarithmic price term is
+
+\[
+     -\tfrac12\sum_{k_i>0} k_i\log z_i
+          +\tfrac12\sum_{k_i>0} k_i\log k_i.
+\]
+
+The estimate also subtracts \(m\log2\). Because \(\sum k_i=2m\), the
+last term together with this subtraction gives the saving in (3). The
+determinant on its left is exactly \(D_{\mathcal B}\), with
+normalization \(2/D=1\) for \(D=2\). No identification of unspecified
+cuts is used.
+
+For the finite-step geometric flag the shift function is half the
+maximum weighted basis weight of the typed matrix. To see it, the finite
+rank integral is the sum of entry weights of a rank-greedy basis, with
+the factor \(1/2\). Indeed, express the basis weight as a common
+terminal term plus the sum of the counts in successive prefixes
+multiplied by the positive gaps between distinct levels. Every prefix
+count is at most its rank; a greedy basis attains equality in all of
+them. Every maximizing basis must therefore attain those same ranks at
+all the distinct levels. Common translations allow negative entry
+weights. Shifting label \(i\) shifts both generators there, so every
+subgradient \(d\) is a convex combination of the \(d^{\mathcal B}\) of
+maximizing bases. Average (3) at \textbf{fixed} \(z\) over any such
+combination, apply (1)--(2) to each of the bases, and then infimize over
+\(z\). With
+\(C_B(d)=\inf_{z>0}(\log\det(B\operatorname{diag}(z)B^t)-d\cdot\log z)\),
+this gives
+
+\[
+ 2\sum_p\log p\sum_j e_{p,j,n}
+ \le C_B(d)-\frac{\log2}{2}\,
+          \mathbf E_{\mathcal B}\#\{i:k_i=1\}.                       \tag{4}
+\]
+
+The same inequality holds after sending depth to infinity, or with any
+fixed finite set of primes. The saving is attained for \(B=(1,1)\) with
+the two coordinate lines entering at one level and both columns becoming
+full at a lower level. The joint index is one, while
+\(C_B(1/2,1/2)=\log 2\) and both selected labels are singletons.
+
+\subsubsection{Two useful
+boundaries}\label{proof-one-determinant-for-finite-half-cut-flags-7745eaf226--two-useful-boundaries}
+
+For three such directions in a single finite ring, let
+\(V=(\mathbf Z/p^n)^m\) and let \(P_n,Q_n,R_n\subset V\) be the actual
+images of the three coefficient blocks. Use the difference map on two
+output rows. There is an exact sequence
+
+\[
+ 0\longrightarrow V/(R_n+(P_n\cap Q_n))
+ \longrightarrow V^2/((P_n\oplus Q_n)+\Delta R_n)
+ \longrightarrow V/(P_n+Q_n)\longrightarrow 0 .
+\]
+
+Here \(\Delta\) is the diagonal, the first arrow sends \(v\) to
+\((v,v)\), and the last uses the difference. If the difference of a
+representative lies in \(P_n+Q_n\), subtract an element of
+\(P_n\oplus Q_n\) to bring it to the diagonal. A diagonal representative
+is zero in the middle precisely when its coordinate lies in
+\(R_n+(P_n\cap Q_n)\). The intersection is formed \textbf{after
+reduction}; replacing it by a reduced integral intersection can add a
+spurious defect. For example take integral lines generated by \(e_1\)
+and \(e_1+p e_2\), with no diagonal terms, and reduce modulo \(p\).
+
+Allowing arbitrary primitive lines in place of the named ones
+invalidates (4). In the rank-one coefficient example \(B=(1,1)\) use
+lines \(e_1\) and \(e_1+3e_2\) at the first level, both full at the
+next. The first joint index is \(3\), so the twice-weighted normalized
+charge is \(\log 3\), greater than even the uncorrected real budget
+\(\log 2\). The two primitive lines do not form one of the complementary
+pairs used in the real calibration. This example is not an allowed
+deformation of the named triple.
+
+\section{Block determinant cost for two total
+filtrations}\label{proof-two-filtrations-and-block-determinants-1358de8383}
+
+Source:
+\texttt{research/foundations-rebuild/two-filtrations-and-block-determinants.md}
+
+\subsection{Two filtrations and block
+determinants}\label{proof-two-filtrations-and-block-determinants-1358de8383--two-filtrations-and-block-determinants}
+
+\textbf{AP-007, two-flag comparison · Euler's team.} This is a
+real-metric estimate for the row choices in the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/ace4db7faef55b7d3a58dc94a94032ac052d9d64/mailbox/replies/AP-007-25g-focus.md}{two-flag
+approach}. It retains two additive filtration levels at sublinear real
+cost per row, when they have a common splitting basis. It does not
+construct an integral splitting or bound the losses at the primes.
+
+\subsubsection{A partition estimate for a tensor
+power}\label{proof-two-filtrations-and-block-determinants-1358de8383--a-partition-estimate-for-a-tensor-power}
+
+Let \(G\) be a fixed real symmetric positive definite \(m\) by \(m\)
+Gram matrix, and let \(\kappa\) be the ratio of its largest to its
+smallest eigenvalue. Write \(A=G^{\otimes n}\), \(D=m^n\). Partition all
+\(D\) row labels into \(L\) nonempty sets \(I_t\). With natural
+logarithms put
+
+\[
+ \delta_n=\frac1D\log\frac{\prod_{t=1}^L\det A[I_t,I_t]}{\det A}.
+\]
+
+Then
+
+\[
+             0\le \delta_n\le \log\kappa\sqrt{n\log L/2}.                 \tag{1}
+\]
+
+In particular \(\delta_n/n\to0\) for fixed \(G\) whenever
+\(\log L=o(n)\).
+
+To prove this, let \(C\) be the block-diagonal matrix with blocks
+\(A[I_t,I_t]\). Block Hadamard--Fischer gives \(\det C\ge\det A\). By
+the min--max characterization of eigenvalues, the \(j\)-th largest
+eigenvalue of any block is at most the \(j\)-th largest eigenvalue of
+\(A\). Thus \(\operatorname{tr}(C^s)\le L\operatorname{tr}(A^s)\) for
+every \(s>0\). The arithmetic-geometric mean inequality for the \(D\)
+eigenvalues of \(C^s\) gives
+
+\[
+ \delta_n\le
+ \frac{\log L}{s}+\frac ns
+  \log\left(\frac1m\sum_{j=1}^m e^{s(\log\lambda_j-\mu)}\right),
+ \qquad
+ \mu=\frac1m\sum_{j=1}^m\log\lambda_j,
+\]
+
+where the \(\lambda_j\) are the eigenvalues of \(G\). Here
+\(D^{-1}\log\det A=n\mu\), and the eigenvalues of \(A\) are products of
+\(n\) eigenvalues of \(G\). The logarithm on the right and its first
+derivative vanish at zero. Its second derivative is the variance of
+\(\log\lambda_j\) under the tilted distribution with weights
+proportional to \(\lambda_j^s\). The variance is at most
+\((\log\kappa)^2/4\), since the distance from the midpoint of the range
+is at most \(\log\kappa/2\). Integrate twice and minimize
+\(\log L/s+ns(\log\kappa)^2/8\) to get (1). When \(L=1\) or \(G\) is
+scalar, the ratio is one.
+
+\subsubsection{Retaining two filtration
+levels}\label{proof-two-filtrations-and-block-determinants-1358de8383--retaining-two-filtration-levels}
+
+Fix a basis that splits both rational filtrations: each level of either
+filtration is spanned by a subset of this basis. Give each basis vector
+its two levels. In the tensor power, the sum of each type of level is
+constant on every set of words with the same letter counts. There are at
+most \(\binom{n+m-1}{m-1}\) such sets. Applying (1) shows that the
+product of their exterior squared volumes costs \(O(\sqrt{n\log(n+1)})\)
+in log determinant per row, rather than a cost proportional to \(n\).
+
+Each principal block is the Gram matrix of the listed vectors from the
+chosen splitting basis's word list. If the prescribed native rows are
+not that list, the result gives no comparison with those native rows. A
+row change within the sets multiplies the numerator and the denominator
+by the same product of squared determinants. In particular unnormalized
+Gram--Schmidt for rational \(G\) uses rational unipotent row changes in
+each set: it realizes the numerator as a product of squared row lengths
+while preserving their two total rational filtrations and each cell's
+exterior volume, not its literal vectors. A change mixing sets need not
+preserve the ratio. Moreover this argument gives neither a bound uniform
+in \(G\) nor a new integral witness.
+
+\subsubsection{Both qualifications
+matter}\label{proof-two-filtrations-and-block-determinants-1358de8383--both-qualifications-matter}
+
+Let \(B=(e_1,e_2,e_1+e_2)\), with all three prices one. Its Gram is
+
+\[
+                      G=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+
+Each column has leverage \(2/3\), so the prices are optimal for this
+profile: the gradient of the convex log determinant in log prices equals
+that profile. If the two coordinate lines are marked in \emph{every
+individual slot}, the words are distinguished by the marked lines and
+the partition consists of singletons. Its discrepancy is
+
+\[
+                      \delta_n=\frac n2\log(4/3),
+\]
+
+since every diagonal entry is \(2^n\) and \(\det A=3^{n2^{n-1}}\). The
+cost per slot no longer vanishes.
+
+Even with total levels, the cell comprising \(01\) and \(10\) at \(n=2\)
+has Gram \(\begin{pmatrix}4&1\\1&4\end{pmatrix}\) and determinant
+\(15\). This form is nonsingular and alternating modulo \(2\): the
+self-pairing of every vector is even. A diagonal Gram in a
+\(\mathbf Z_2\) basis would have both diagonal entries even,
+contradicting the unit determinant. Rational Gram--Schmidt instead uses
+a coefficient \(1/4\). Thus even this small cell does not admit exact
+integral diagonalization at \(2\). This does not exclude a small
+\emph{asymptotic} integral cost by another method.
+
+The remaining problem is to charge the prime defects to the \textbf{same
+block exterior witnesses}, without resolving exponentially many word
+lines or using a nonintegral orthogonalization. The estimate does not
+give the sign in
+\hyperref[proof-the-coefficients-needed-at-the-joins-9984d3f449--3-a-comparison-on-the-same-chain]{AP-007.25c
+(6)}.
+
+\section{The exact chain norm with its joint survival
+factor}\label{proof-the-exact-norm-of-a-restricted-chain-d0e1dfe640}
+
+Source:
+\texttt{research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md}
+
+\subsection{The exact norm of a restricted
+chain}\label{proof-the-exact-norm-of-a-restricted-chain-d0e1dfe640--the-exact-norm-of-a-restricted-chain}
+
+\textbf{AP-007, coefficient comparison · Euler's team.} The
+\hyperref[proof-passing-row-indices-along-a-chain-bb537e328d--3-application-to-a-matrix]{chain
+norm bound} discards both the fixed column counts and the condition at
+each join. The discarded factor can be computed without changing any of
+the marked coefficients or local tests. This gives a stronger sufficient
+criterion for
+\hyperref[proof-the-coefficients-needed-at-the-joins-9984d3f449--3-a-comparison-on-the-same-chain]{AP-007.25c
+(6)}, but not its required sign.
+
+\subsubsection{Keep the column counts and the
+joins}\label{proof-the-exact-norm-of-a-restricted-chain-d0e1dfe640--keep-the-column-counts-and-the-joins}
+
+Use exactly the arrays of AP-007.25b §§1, 3. Let \(z_i>0\),
+\(M=B\operatorname{diag}(z)B^t\), and set
+
+\[
+                        Q_j(i)=z_i B_{ji}^2/M_{jj}.
+\]
+
+Each \(Q_j\) is a probability distribution. In each block of \(N\) slots
+the row type is \(u\) and the column type is \(\rho\). For a fixed row
+word of this type, sample column symbols independently with laws
+\(Q_{j_s}\). Let \(b_N\) be the probability of getting the prescribed
+column type. Simultaneous permutations of slots show that \(b_N\) is
+independent of the order of the row word. It is positive on the nonzero
+arrays being considered.
+
+On the \(k\)-layer, \(d\)-block chain, choose the last row uniformly
+among the given row words in all \(d\) blocks. Read the chain backwards.
+In each layer and block draw the column word from the product law just
+defined, conditioned on its column type. Then apply the actual partial
+function of the chain to obtain the previous row. If it is undefined, or
+does not yield the prescribed row blocks, the trial fails. Write \(P_f\)
+for the probability of success. All applications use the same path, not
+independently resampled flags. On a nonzero graph set
+
+\[
+                      \delta_f=-\frac{\log b_N}{N}
+                                 -\frac{\log P_f}{kdN}.
+\]
+
+It is nonnegative. With \(L\) the sum of the log word-class sizes in
+25b, and \(NR_N\) the log number of row words of the fixed type, the
+exact identity is
+
+\[
+ \frac{\log\|E_tG_f\|_F^2}{kdN}
+     =L+\sum_j u_j\log M_{jj}
+            -\rho\cdot\log z+\frac{R_N}{k}-\delta_f.                  \tag{1}
+\]
+
+Indeed, the visible columns and final row determine each surviving path.
+Its squared scalar coefficient is the product of the \(B_{ji}^2\) along
+it. Turning these into probabilities extracts the same row factors and
+the same column price factors on every path. Conditioning contributes
+\(b_N\) once per block per layer. The final row contributes its number
+of choices. The word choices contribute \(\exp(kdNL)\) independently, as
+the joins involve only the row and column labels. Exact extra copies do
+not change the norm. This is a calculation with the original signed
+scalar entries in the array, even though its norm squares them.
+
+The correction is uniformly bounded for fixed \(B,z\). Indeed there is
+at least one path with all scalar factors nonzero. Its size, with the
+independent word choices restored, gives the lower bound
+\(L+2\log \min_{B_{ji}\ne0}|B_{ji}|\) for the normalized log norm in
+(1). The terms depending on \(u,\rho\) lie in fixed bounded intervals
+and \(R_N\le\log m\).
+
+\subsubsection{The same-chain sufficient
+criterion}\label{proof-the-exact-norm-of-a-restricted-chain-d0e1dfe640--the-same-chain-sufficient-criterion}
+
+Use \(A_f(t),c_s(f)\) and the order of limits in
+\hyperref[proof-the-coefficients-needed-at-the-joins-9984d3f449--3-a-comparison-on-the-same-chain]{AP-007.25c
+§3}. Replace its finite envelope by
+
+\[
+ \widetilde B_{k,s}(t)=
+      \sup_{d,f}\bigl(A_f(t)-t c_s(f)+t\delta_f\bigr).
+\]
+
+It is convex, is at least the old envelope, and has the same value at
+zero. The uniform bound on \(\delta_f\) gives the same compactness
+argument for locally uniform cluster curves, with \(s\) fixed and
+\(k\to\infty\) last. Along a coupled subsequence the new limit curve
+dominates the corresponding old one; hence its right derivative at zero
+is no smaller. Let \(\widetilde{\mathcal B}_s\) be any resulting curve.
+Then
+
+\[
+       \Lambda\le
+          \frac1m\sum_j\log M_{jj}
+               -\rho\cdot\log z
+               -\widetilde{\mathcal B}_{s,+}'(0).                    \tag{2}
+\]
+
+To see this at fixed \(t>0\), in the AP-007.25c proof choose a nonzero
+graph within \(\varepsilon\) of the modified envelope. Its geometric
+derivative estimate uses \(A_f(t)/t-c_s(f)\), and (1) subtracts
+\(\delta_f\) in the squared norm contribution, giving
+\(-\widetilde B_{k,s}(t)/t+\varepsilon/t\). The prime term depending on
+\(A_f(t)\) uses
+\(A_f(t)\ge\widetilde B_{k,s}(t)-\varepsilon-t\sup_f\delta_f\), because
+\(c_s(f)\ge0\). Relative to the old argument the resulting extra cost in
+that term is at most \(D_{\mathcal P}(\varepsilon+t\sup_f\delta_f)\) for
+the fixed set of primes. Send \(\varepsilon\) to zero and take the
+original ordered limits. As \(t\downarrow0\), this extra term, the old
+local term of order \(t\), and the terminal \(R/k\) vanish in the same
+order as in 25c. This proves (2). There is no interchange of an
+optimizing graph with differentiation, and the loss of paths is not
+subtracted from the local images. The theorem does not show that the
+improved slope is nonnegative. A positive credit can help only if
+available on the appropriate near-maximizing graphs.
+
+\subsubsection{Equality of norms is not equality of
+images}\label{proof-the-exact-norm-of-a-restricted-chain-d0e1dfe640--equality-of-norms-is-not-equality-of-images}
+
+Every total selector has \(P_f=1\). So choosing a more correlated
+\emph{total} selector cannot improve the exact real norm for this model.
+For partial selectors, joint survival cannot in general be calculated by
+multiplying marginal probabilities.
+
+An exact coefficient test illustrates the limitation. Take
+\(B=\begin{pmatrix}1&1\\1&2\end{pmatrix}\) and \(N=2\), with both types
+one copy of each symbol. The restricted signed coefficient matrix in the
+two word orders is \(\begin{pmatrix}2&1\\1&2\end{pmatrix}\). With
+\(k=2,d=1\), omit the word factors and flatten along the first column
+label. For the constant join to the first row and for the join matching
+the next column to its corresponding row, the two flattenings are
+respectively
+
+\[
+  \begin{pmatrix}4&2&2&4\\2&1&1&2\end{pmatrix},
+  \qquad
+  \begin{pmatrix}4&2&1&2\\2&1&2&4\end{pmatrix}.
+\]
+
+Both squared norms are \(50\). The first image has rank one and is
+primitive. The second has rank two, its entry gcd is one, and its
+maximal-minor gcd is three. Even among total selectors, identical real
+norms do not identify the prime image at a join. This is a statement
+about the specified coefficient flattening, not two competing values of
+the full mixed determinant.
+
+\section{Selecting an economical row-basis
+allocation}\label{proof-selecting-a-small-menu-of-row-bases-6c07bdd804}
+
+Source:
+\texttt{research/foundations-rebuild/selecting-a-small-menu-of-row-bases.md}
+
+\subsection{Selecting a small menu of row
+bases}\label{proof-selecting-a-small-menu-of-row-bases-6c07bdd804--selecting-a-small-menu-of-row-bases}
+
+\textbf{AP-007, two-flag comparison · Euler's team.} A feasible
+allocation of actual row bases admits a sparse realization with the same
+linear budgets. The statement starts \textbf{after} feasibility has been
+proved; it does not supply the two-flag feasibility or preserve a
+nonlinear determinant.
+
+\subsubsection{Support
+bound}\label{proof-selecting-a-small-menu-of-row-bases-6c07bdd804--support-bound}
+
+In the notation of
+\hyperref[proof-the-coefficients-needed-at-the-joins-9984d3f449--allocating-a-row-basis]{AP-007.25c's
+row allocation}, let the first factor have rank \(M\) and the second
+rank \(n\). There are \(Mn\) physical rows. The prescribed column
+weights are \(0\le\alpha_i\le1\) with \(\sum_i\alpha_i=M\); let
+\(\rho_i=\alpha_i/M\). For every active \(i\) there is a finite menu of
+actual admissible \(n\)-row bases. A menu item may record extra witness
+data along with its basis. Write \(\lambda_{i,s}\) for the conditional
+probabilities on its items, and assume feasibility of the constraints
+
+\[
+ \sum_s\lambda_{i,s}=1,\qquad
+ \sum_i\alpha_i\sum_s\lambda_{i,s}\mathbf 1_{j\in s}=1
+                     \quad(1\le j\le Mn).
+\]
+
+One may impose an additional \(b\) linear scalar budget equations as
+long as the enlarged system is feasible. A vertex of this bounded
+polytope uses at most
+
+\[
+                     \#\{\text{active }i\}+Mn-1+b                   \tag{1}
+\]
+
+positive probabilities. Indeed a linear dependence among the
+corresponding constraint columns permits a perturbation in both
+directions, contradicting extremality. One row equation is redundant
+modulo the column normalization equations, since each basis has \(n\)
+rows. Inequality budgets can also be handled by including the active
+equations at the chosen vertex.
+
+Let \(k_i\) be the number of items used for \(i\) at this vertex and let
+\(S\) be the random item conditioned on \(i\). The finite entropy bound
+and concavity of the logarithm give
+
+\[
+ H_{\rm Sh}(S\mid i)
+   \le \sum_i\rho_i\log k_i
+   \le \log\bigl(1+(Mn-1+b)\max_i\rho_i\bigr)
+   \le \log(1+n+b/M).                                                 \tag{2}
+\]
+
+At rational data there is a rational vertex. One can optimize a single
+real affine objective by choosing a vertex of the optimal face without
+adding a budget equation. The ordinary unrestricted menus in 25c are
+feasible by its proof, but that proof does not give feasibility for
+menus constrained by both flags or by additional prime-witness
+conditions.
+
+\subsubsection{Exact realization of the chosen
+type}\label{proof-selecting-a-small-menu-of-row-bases-6c07bdd804--exact-realization-of-the-chosen-type}
+
+For rational data choose an outer word length \(q\) so that every
+\(q\rho_i\lambda_{i,s}\) is integral. A fixed column word of type
+\(\rho\) has exactly
+
+\[
+               \prod_i \frac{(q\rho_i)!}
+                                   {\prod_s(q\rho_i\lambda_{i,s})!}
+\]
+
+assignments with the specified type of decorations, by counting the
+positions of each label independently. Its log divided by \(q\) tends to
+the left side in (2) by Stirling's formula. Every chosen basis is an
+actual menu item. The total incidence of every physical row is \(q/M\)
+by the allocation equations. By choosing \(q\) so the item counts are
+also multiples of \(n\), each member of each basis may be read equally
+often; the resulting row frequency is \(1/(Mn)\). Concatenating words of
+the same type keeps the type exactly. Restriction retains the chosen
+items on the retained slots but need not keep their frequencies unless
+those counts are retained.
+
+When the first factor is itself an \(a\)-fold power, (2) is a bound of
+\(\log(1+n+b/M)/a\) per original slot, after the outer type limit at
+each fixed \(a\). It tends to zero if the numerator is sublinear in
+\(a\). This is an upper bound for \textbf{one selected allocation}. It
+is not an upper bound for the maximal conditional entropy in 25c.
+
+\subsubsection{A determinant not preserved by
+sparsification}\label{proof-selecting-a-small-menu-of-row-bases-6c07bdd804--a-determinant-not-preserved-by-sparsification}
+
+Take first-factor columns \(e_1+e_2,e_1-e_2\) and a second factor of
+rank two with dual basis \(f_1,f_2\). In the product basis the four
+contracted rows at each column are \(f_1,f_2,\pm f_1,\pm f_2\). The four
+available bases \(12,14,32,34\) have determinants of absolute value one.
+Their uniform mixture and the half-and-half mixture of just \(12,34\)
+have identical row incidences. At \(\alpha=(1,1)\) they also satisfy the
+allocation equations. They agree on the mean log absolute minors and on
+every mean prime valuation.
+
+At either fixed first-factor column, the four contracted rows have Gram
+determinant \((t_1+t_3)(t_2+t_4)\) at positive row prices \(t_j\). In
+its Cauchy--Binet expansion the two selected bases contribute only
+\(t_1t_2+t_3t_4\). At \(t_j=1\) the full sum is four and the shortened
+sum is two. Thus selected menus with unchanged additive budgets cannot
+replace the original determinant sum just by discarding unused bases.
+More is needed to preserve the joint raw image or the real comparison.
+
 \chapter{Shared presentation and integral-comparison
 prerequisites}\label{part-shared-presentation-and-integral-comparison-prerequisites-183dafb1}
 

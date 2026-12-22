@@ -134,6 +134,12 @@ research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.m
 research/foundations-rebuild/rational-flags-from-finite-equation-windows.md	Recovering rational flags from finite equation windows
 research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md	When the signed cut projectors descend
 research/foundations-rebuild/when-repeated-word-equations-recover-an-integral-graph.md	Integral graphs from repeated equations and fixed endpoint observations
+# part: Selecting common witnesses for two filtrations
+research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md	Joint prime losses not seen by the separate endpoint cuts
+research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md	One determinant for a finite flag of named half-cuts
+research/foundations-rebuild/two-filtrations-and-block-determinants.md	Block determinant cost for two total filtrations
+research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md	The exact chain norm with its joint survival factor
+research/foundations-rebuild/selecting-a-small-menu-of-row-bases.md	Selecting an economical row-basis allocation
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

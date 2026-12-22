@@ -189,6 +189,12 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 **Repeating one system of equations.** [Artuskg's repeated-equation comparison](when-repeated-word-equations-recover-an-integral-graph.md) separates reductions of actual witnesses from fresh modular solutions. Under its full-graph hypotheses it gives an exact integral-agreement criterion, depth bounds and whole-chain index losses. It assumes fixed operations and endpoints; it does not identify the original marked graphs.
 
+### Selecting common witnesses for two filtrations
+
+- [Joint endpoint tests](joint-prime-loss-in-two-endpoint-cuts.md) can pay all or nearly all of the real determinant budget when both separate endpoint losses vanish.
+- [One common four-letter block](one-determinant-for-finite-half-cut-flags.md) permits a sharp estimate for every finite flag formed using its three named half-cuts. A single adapted basis simultaneously bounds every prime at every depth.
+- [Block determinants](two-filtrations-and-block-determinants.md) control the real cost of keeping two total levels in a common rational basis. [Exact chain norms](the-exact-norm-of-a-restricted-chain.md) keep the actual survival probability at the joins. [Sparse basis allocations](selecting-a-small-menu-of-row-bases.md) keep linear budgets, but not the full determinant or prime images by themselves.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
