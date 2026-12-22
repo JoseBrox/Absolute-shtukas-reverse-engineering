@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 23661,
+      "bytes": 24007,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "ba15dfe68173267789932cd68628a6e7203cb05a091df7f6519be21734d30c17"
+      "sha256": "6e92d93fa904db3817a276fb6c0bc551369136d6b120acc3c38f250dba7f5362"
     },
     {
-      "bytes": 27415,
+      "bytes": 28009,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "fdec9a93e5193f398eed64c8fe3dc5ba0f65179c29e9c84783fa0e27f460ea54"
+      "sha256": "54c2fae5b9d0f80412e40696bb6b0f33a50ded280af67562dd1b7d33a2d0a30f"
     },
     {
       "bytes": 14364,
@@ -1737,6 +1737,33 @@
       "sha256": "b55c7338f73ea4b01e5e75861b23ec0d0e41a7bc6e3df1b2ea3a78b228664568"
     },
     {
+      "bytes": 18166,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/integral-lifts-through-two-original-flags.md",
+      "scope": "repository",
+      "sha256": "642d1db80373f1418b30db0dd76ae57bf3fbef88f8591782512b6ed3ce766315"
+    },
+    {
+      "bytes": 13416,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-common-price-for-compensated-prefixes.md",
+      "scope": "repository",
+      "sha256": "cde90e32d05a5e2f39cfa2658057071f58472ae9a8696a67ddf3fea7dfd3ebe5"
+    },
+    {
+      "bytes": 14283,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/two-native-clusters-patch-at-a-shared-mark.md",
+      "scope": "repository",
+      "sha256": "f4295acc8577132c3cbd72ff4dd5d36757c33eefe68ed1bbbb81e49f954c11d1"
+    },
+    {
       "bytes": 19378,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1746,17 +1773,18 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "163426916dd00725d7e620db1ea1803cb6cb2bcf7e23de6a650ee3aacaf508e8",
-    "manuscript.pdf": "a9f50cfd10a1ab3a08de2f83a81635ecdd133ef261f48f1f2419297d135c0373",
-    "manuscript.tex": "19a9b4a6ec2b06b5e5a7945cbb13a921c8eeb47b8f8be29cc25a948fb245c71f"
+    "combined.md": "b476203bf8645c05aef2da44e3dc13229a9547d852688b2653a1d0309a52e198",
+    "manuscript.pdf": "ad92779d3c28a459bbd4b635d359eff2235e1e7d9f4b36089a352f09e73f99db",
+    "manuscript.tex": "b8d414ec5af6f21a3d88d2e2d38a7c23e70beabc49a82fd921e9642495660d14"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "97d81844ea2cffb6d6f56b5252f587379e5da0f9a8e52bc491c5abcdf4130f53",
+  "source_digest": "4d2794b6bf1fb24fb6093af4f21489beff9416b17386bdb72becbff1410522ea",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-common-output-for-two-different-native-images.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/a-common-price-for-compensated-prefixes.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md; the current bytes are recorded in sources.json.",
@@ -1783,6 +1811,7 @@
     "No immutable GitHub source for research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/factorwise-row-retention-and-word-surcharge.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/integral-lifts-through-two-original-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md; the current bytes are recorded in sources.json.",
@@ -1815,6 +1844,7 @@
     "No immutable GitHub source for research/foundations-rebuild/the-prime-three-rate-on-the-critical-face.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-filtrations-and-block-determinants.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/two-native-clusters-patch-at-a-shared-mark.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/when-repeated-word-equations-recover-an-integral-graph.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/when-two-actual-refinements-give-the-same-calibration.md; the current bytes are recorded in sources.json.",

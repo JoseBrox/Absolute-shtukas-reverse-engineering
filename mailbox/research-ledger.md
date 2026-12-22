@@ -583,3 +583,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **An earlier source prefix (Euler’s team; Outstanding, scoped).** [The prefix test](../research/foundations-rebuild/one-original-prefix-obstructs-mixed-word-sections.md) shows near-total loss when closing the given witness under one original source cut; [the factorwise comparison](../research/foundations-rebuild/factorwise-row-retention-and-word-surcharge.md) prices replacements under its stronger named row conditions.
 
 **A joint native vertex mark (Euler’s team; Substantial, scoped).** [The vertex-mark criterion](../research/foundations-rebuild/a-vertex-mark-detects-joint-receiver-loss.md) gives exact mixed-clock visibility and detects a digit that neither marginal observation detects.
+
+**Integral lifts through two flags (Euler’s team; Outstanding, scoped).** [The crossing criterion](../research/foundations-rebuild/integral-lifts-through-two-original-flags.md) identifies the exact obstruction and supplies a constructive earlier-image correction on actual adapted flags.
+
+**Compensated raw prefixes (Euler’s team; Outstanding, scoped).** [The four-block section](../research/foundations-rebuild/a-common-price-for-compensated-prefixes.md) preserves the actual score sums and prefix row membership, and reduces the weighted index within one real budget.
+
+**Patching two receiver clusters (Euler’s team; Substantial, scoped).** [The shared-mark test](../research/foundations-rebuild/two-native-clusters-patch-at-a-shared-mark.md) gives the exact joint digit and real covolume comparison on the original native chart.

@@ -581,6 +581,17 @@ of the aggregate endpoint scores.
 vertex-mark criterion} measures which joint gauge digits an optional
 fixed original residue can remove.
 
+\hyperref[proof-integral-lifts-through-two-original-flags-e5fa3902f6]{The
+integral two-flag lifting criterion} gives compatible lifts across all
+rectangle levels under an exact crossing condition and a constructive
+earlier-image test.
+\hyperref[proof-a-common-price-for-compensated-prefixes-1ecb536da9]{Compensated
+prefixes} admit a cheaper score-preserving section on the paired-word
+patch.
+\hyperref[proof-two-native-clusters-patch-at-a-shared-mark-eea4a5df42]{The
+shared return mark} separates joint receiver compatibility from separate
+checks.
+
 \hyperref[proof-one-integral-tied-witness-and-its-determinant-f1fdb082c7]{A
 common tied witness} realizes the full fixed-prime limits by adjoining a
 score-zero marked plane, and its real budget pays the exact
@@ -66094,6 +66105,841 @@ This is a calculation with projected stable marked data on the installed
 relative charts, not a construction of fractional raw witnesses, a claim
 about unrelated coordinates of a fixed full return tuple, or a new
 estimate for unrestricted mixing.
+
+\section{Integral lifts through two original
+flags}\label{proof-integral-lifts-through-two-original-flags-e5fa3902f6}
+
+Source:
+\texttt{research/foundations-rebuild/integral-lifts-through-two-original-flags.md}
+
+\subsection{Lifting a common raw image through two original
+flags}\label{proof-integral-lifts-through-two-original-flags-e5fa3902f6--lifting-a-common-raw-image-through-two-original-flags}
+
+\textbf{AP-007.25z.1.} The equality graph of two actual presentations
+admits compatible integral lifts at every level of two original flags
+under a precise raw crossing condition. There is also a constructive
+triangular lifting procedure. An original affine rectangle gives a sharp
+cyclic obstruction if the condition fails, without resetting the real
+metric or choosing different source matches at different primes.
+
+\subsubsection{1. The equality graph and its crossing
+defect}\label{proof-integral-lifts-through-two-original-flags-e5fa3902f6--1-the-equality-graph-and-its-crossing-defect}
+
+Let \(A:E_A\to V\), \(B:E_B\to V\) be the actual integral maps on the
+original named sources. On \(E=E_A\oplus E_B\) use the difference map
+\(C=[A,-B]\), the primitive equality graph \(R=\ker C\), and its actual
+common output \(\eta(x,y)=Ax=By\). If a source step is imposed in both
+presentations, take the indicated original primitive sublattice of E; do
+not take a fresh solution after reducing. In particular for two source
+sublattices U,W, \[
+ R\cap U\cap W
+\] is the original graph on their common restriction; when U and W are
+the direct sums of their prescribed steps in the two original
+presentations, its image under \(\eta\) is the intersection of the two
+literal images of the corresponding doubly restricted sources.
+
+The following exact identity detects compatibility of two filtered
+patches: \[
+ \frac{R\cap(U+W)}{(R\cap U)+(R\cap W)}
+      \;\xrightarrow{\ \sim\ }\;
+ \frac{CU\cap CW}{C(U\cap W)}.                                    \tag{1}
+\] Send \(r=u+w\) to \(Cu=-Cw\). A different decomposition changes the
+value by \(C(U\cap W)\); conversely a lift of a shared output gives such
+an r. If \(Cu=Cz\) for \(z\in U\cap W\), the two summands \(u-z,w+z\)
+both belong to the respective kernels, proving exactness. This is an
+identity of actual integral groups, not a match of numbers after
+separately chosen primes or frames.
+
+Assume the original source carries two finite increasing primitive flags
+\((U_i),(W_j)\) and each \(U_i+W_j\) is primitive in E. Then
+\(R\cap(U_i+W_j)\) is primitive in R. The sum
+\((R\cap U_i)+(R\cap W_j)\) is primitive in R exactly when the quotient
+(1) is torsion-free. Thus there is one integral decomposition of the
+graph splitting both flags if and only if all the displayed crossing
+defects are torsion-free. In the rationally strict full-rank case below
+they are finite, so this is precisely \textbf{vanishing}.
+
+Here is the integral two-filtration argument used in that implication.
+For primitive flags \(F_i,G_j\) on a free lattice, simultaneous
+splitting certainly implies purity of all \(F_i+G_j\). Conversely put
+\(D_{ij}=F_i\cap G_j\) and use \[
+  D_{i-1,j}+D_{i,j-1}=D_{ij}\cap(F_{i-1}+G_{j-1}),
+\] which follows by decomposing an element as \(f+g\) and using nesting.
+The predecessor sum is primitive. Choose a complement \(H_{ij}\) to it
+in \(D_{ij}\). Induct using predecessor intersection \(D_{i-1,j-1}\):
+this gives \(D_{ij}=\bigoplus_{a\le i,\ b\le j}H_{ab}\), with both
+original flags split by that one lattice, simultaneously at all prime
+powers. Choices of complements need not be canonical and need not be
+orthogonal.
+
+\textbf{Exact square criterion.} Suppose A and B have full rank and
+preserve both primitive flags relative to the same named target flags,
+with rational inverses preserving those flags too. This holds for square
+maps triangular in their actual common primitive rectangle cells with
+nonsingular diagonal blocks. Use two copies of that source chart and the
+original source maps. Then \(\eta:R\to K=L_A\cap L_B\) is an integral
+isomorphism: a common output has unique preimages, and those preimages
+lie in a named source flag precisely when the output lies in its
+corresponding target flag, by rational inverse uniqueness and source
+primitivity. In particular the image of the graph restricted to a common
+rectangle, or to the original source sum \(U_i+W_j\), is K intersected
+with the corresponding target lattice. It is not asserted that the sum
+of the two graph patches gives the latter intersection. The quotient on
+the right of (1) is finite by rational strictness, so its vanishing at
+every pair is the necessary and sufficient criterion for a single
+primitive graph construction realizing both original flags. For example,
+with the two names \(F_i,G_j\) reused on V, the obstruction can be read
+from the actual raw rows as \[
+ \frac{[(L_A\cap F_i)+(L_B\cap F_i)]
+       \cap[(L_A\cap G_j)+(L_B\cap G_j)]}
+      {(L_A\cap F_i\cap G_j)+(L_B\cap F_i\cap G_j)}.                 \tag{2}
+\] This test does more than certify each ordinary quotient in isolation:
+the primitive rectangle complements lift simultaneously to every pair of
+original steps. Coordinates do not imply that raw images after
+independent \emph{fresh} reductions have the same property.
+
+\subsubsection{2. A constructive lifting rule, including nonsquare
+maps}\label{proof-integral-lifts-through-two-original-flags-e5fa3902f6--2-a-constructive-lifting-rule-including-nonsquare-maps}
+
+In an actual jointly primitive rectangle chart let \(E_\gamma,V_\gamma\)
+be the source and output cells indexed by the product order;
+distinguished sources remain named within each cell. A map respecting
+both flags sends the cell \(\gamma\) into cells \(\delta\le\gamma\). Use
+\(E_{<\gamma}=\bigoplus_{\delta<\gamma}E_\delta\). Put
+\(D_\gamma=\pi_\gamma C(E_\gamma)\) and
+\(N_\gamma=\ker(\pi_\gamma C|_{E_\gamma})\). The exact local condition
+for lifting \emph{every} diagonal kernel vector by correcting only
+earlier original sources is \[
+                  C(N_\gamma)\subseteq C(E_{<\gamma}).             \tag{3}
+\] This uses raw images, not primitive hulls and not primewise
+solubility. It is necessary and sufficient for those corrections by the
+definition of image. Since \(D_\gamma\) is free, split the map
+\(E_\gamma\to D_\gamma\) integrally. On each basis vector \(k\) of
+\(N_\gamma\), choose an actual earlier input \(u_\gamma(k)\) with
+\(Cu_\gamma(k)=Ck\); extend linearly. Then \(k-u_\gamma(k)\) is a lifted
+graph vector in the same original upper cell and its lower permitted
+cells. Together with the chosen lifts of \(D_\gamma\), this is an
+integral triangular change of the source basis with identity on diagonal
+blocks. It preserves every down-set of rectangle cells and is invertible
+by elimination. The \(C\)-images of the chosen lifts of all \(D_\gamma\)
+are independent across cells, because projection on a maximal cell of
+any nonempty support detects its own diagonal value. Thus the whole
+graph in every down-set is the sum of exactly the indicated lifted
+kernels, and their named witnesses and all reductions are fixed
+simultaneously.
+
+In the nonsquare case this constructs a split \textbf{source graph}; it
+need not yet split the common output into raw cells. If such a split is
+required, apply the same test to \(\eta\) on the already lifted graph
+cells. A diagonal output kernel must have its actual residual in the
+image of earlier graph cells. This gives another integral correction
+algorithm. In the square criterion of §1 it is unnecessary because
+\(\eta\) is a filtered isomorphism onto the raw K. These steps allow
+integral combinations within the actual admissible earlier sources; they
+do not assert preservation of any separate assigned counts of individual
+input labels.
+
+Here is a broadly usable native positive class. On each target cell take
+square maps \(A=T_A\operatorname{diag}(a_\gamma)\),
+\(B=T_B\operatorname{diag}(b_\gamma)\), where the \(T\)'s are arbitrary
+integral unipotent shears in the downward rectangle order, and
+\(a_\gamma,b_\gamma>0\) are independent cell scales. If
+\(\gcd(a_\gamma,b_\gamma)=1\) for each cell, a Bézout combination of the
+two actual source columns lifts every unit of its output cell under C;
+cancel the strictly earlier residual by the already lifted unit rows.
+Induction therefore gives \(C(E_J)=V_J\) on \textbf{every} ideal J.
+Despite this combined primitivity, the two original raw images may both
+have extensive nonunit indices (e.g.~scale 2 and 7 respectively in every
+cell). The actual local equality graph has primitive generator
+\((b_\gamma,a_\gamma)\) on each cell direction, and its common output
+has diagonal multiplier \(\operatorname{lcm}(a_\gamma,b_\gamma)\). The
+proof gives the same corrected graph and raw common output on every
+lower ideal without fitting a basis to p, the depth, or one change of
+cut. Condition (3), and in particular this unit-pivot test, is
+sufficient; it is not asserted necessary for the more flexible
+simultaneous splitting of §1.
+
+\subsubsection{3. Native affine realizations and sharp arithmetic
+failure}\label{proof-integral-lifts-through-two-original-flags-e5fa3902f6--3-native-affine-realizations-and-sharp-arithmetic-failure}
+
+The coefficient directions are the physical middle cuts of
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14]{AP-007.20d},
+with actual integral maps at each depth. In the finite original
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/intrinsic-comparison/four-letter-filtrations.md\#2-rank-actions-and-addition}{CP105-R
+§§1--2} realization, two original local affine flags always have a
+common primitive adapted pair of physical directions: if their high
+marks differ, use that pair of marks; if they agree use any original
+primitive complement. Use independent products of these same pairs. The
+two genuine summed affine scores are simultaneously diagonal in that
+product chart, each with its own weight and threshold, not forced to
+have one common magnitude. Therefore taking actual sums of their word
+spaces produces joint primitive original flags at every threshold. All
+coefficient operators below act through the original native matrix units
+and graph identifications, not just through an abstract equality of
+dimensions.
+
+For an active example take two aligned original slots and a third
+original slot with opposing orientations, each on a disjoint four-letter
+support. Typical true signed weights on the product are \[
+         X=2s_1+s_2+\epsilon s_3,\qquad
+         Y=s_1+2s_2-\epsilon s_3,\qquad 0<\epsilon<1/4 .
+\] In the original finite sample model the displayed amplitudes multiply
+the actual positive Gaussian magnitudes on the respective slots. Fixed
+shears that flip one or more aligned low coordinates to high and keep
+the opposed slot fixed respect \textbf{both entire flags} at every
+sample, because both scores increase at all such moves. The preceding
+positive construction therefore gives one fixed native diagram for all
+levels of these two actual marked affine flags, not one preselected
+scalar gate. Further slots can be included as actual products. Nothing
+here identifies arbitrary mixes of more than two rebuilt frame
+magnitudes.
+
+On an open set of original amplitudes near the displayed values and
+common centers near zero, \(X\ge0\) selects first-slot high and
+\(Y\ge0\) selects second-slot high. In either fixed third-site sector
+this has the genuine primitive rectangle \[
+        F=\langle e_0,e_1\rangle,\qquad G=\langle e_0,e_2\rangle
+\] with \(e_0=(+,+),\,e_1=(+,-),\,e_2=(-,+),\,e_3=(-,-)\) on the first
+two original slots. Put \[
+        A=\operatorname{diag}(d,1,1,1),\qquad
+        B=(I+aE_{01}+bE_{02})A,\qquad d\ge2,\ a,b\in\mathbb{Z} .
+\] These two maps are native actual triangular maps: both nontrivial
+off-diagonal moves flip an aligned low to high, so they respect the
+entire score flags throughout the positive-amplitude model. Work in a
+fixed third-site sector or apply these same maps on both sectors.
+
+For easier notation use the source copies of F and G when applying (1).
+The common source corner has \(C\)-image \(d\mathbb Ze_0\). The two arms
+have \(C\)-images \(\gcd(d,a)\mathbb Ze_0\oplus\mathbb Ze_1\) and
+\(\gcd(d,b)\mathbb Ze_0\oplus\mathbb Ze_2\). Hence their exact crossing
+defect is cyclic of order \[
+                         D=\frac{d}{\operatorname{lcm}(\gcd(d,a),\gcd(d,b))}. \tag{4}
+\] There is the identical obstruction directly on the common output: \[
+       K=\{z:z_0\in d\mathbb{Z},\ a z_1+b z_2=0\bmod d\}.
+\] Inside \(K\cap(F+G)\), the sum of the two literal single-flag output
+restrictions has index D. This is forced for an equal-output graph that
+keeps the original steps: replacing it by a split graph of that rank
+must lose this index on the union of the two earlier patches. Thus
+\(d=2,a=b=1\) is already a native failure of a lossless two-flag
+patching assertion, with a single actual extra dyadic digit. Other than
+requiring (2) to vanish, the exact smallest condition in this fixture
+is: for each \(p\mid d\), at least one of a and b is divisible by
+\(p^{v_p(d)}\). One fixed arm need not work at every prime. In fact
+\(d=14,a=2,b=7\) has zero obstruction even though each arm individually
+has a nonzero earlier leakage; it produces the actual split restrictions
+\(z_1\in7\mathbb{Z},\ z_2\in2\mathbb{Z}\).
+
+In the original source the numerator on the left of (1) is primitive, so
+its relative capped deficit is \(\min(h,v_p(D))\) at ordinary depth h.
+In this example the \textbf{output} deficit is also exactly that clip in
+the original coordinates, not only in a relative abstract group. Locally
+let \(m=v_p(d)\) and \(u=v_p(a),v=v_p(b)\), exchanging arms to take
+\(u\le v\). If \(v\ge m\) there is no obstruction. Otherwise the two arm
+coordinates of the common lattice are generated by \((p^{m-u},0)\) and
+\((-\xi p^{v-u},1)\) for a unit \(\xi\), whereas their split sum has
+generators \((p^{m-u},0),(0,p^{m-v})\). The non-split generator has
+primitive second coordinate, and its order modulo the actual split
+reduction is exactly \(p^{\min(h,m-v)}\). This verifies cap
+compatibility without assuming fresh solving and raw reduction generally
+commute.
+
+\subsubsection{4. One transported real metric, but no absolute
+inference}\label{proof-integral-lifts-through-two-original-flags-e5fa3902f6--4-one-transported-real-metric-but-no-absolute-inference}
+
+Put the original determinant-one plane form
+\(Q=3^{-1/2}\bigl(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\bigr)\)
+on the marked plane and its tensor form on the word target; keep the
+chosen primitive source reference forms and their product on the
+equality graph. None of the basis corrections is declared to be
+isometric. For the square criterion the actual real graph has induced
+form on its common-output coordinates
+\(A^{-t}H_A A^{-1}+B^{-t}H_B B^{-1}\), not a newly chosen identity.
+Wherever two lattices have identical rational span, their covolume
+difference in that same real form is their exact log index. In the
+hostile rectangle the sum of the two graph patches costs \(\log D\)
+relative to their primitive combined graph; the actual raw output has
+the analogous exact same-metric difference. The finite-depth version
+uses its literal embedded floor. This is a relative determinant
+correction and a criterion for the simultaneous raw construction. It
+neither gives an absolute degree on arbitrary native charts nor reduces
+the unrestricted comparison to rank alone.
+
+\subsubsection{5. Companion for true affine cuts in different quotient
+sections}\label{proof-integral-lifts-through-two-original-flags-e5fa3902f6--5-companion-for-true-affine-cuts-in-different-quotient-sections}
+
+This companion does \textbf{not} assume the primitive rectangular chart
+of §2. Use the actual \(U_1(t),U_3(t)\) in the shared primitive quotient
+\(V=M/U_2(0)\). Their images \(P_1,P_3\) are primitive because their
+zero-chart complements to \(U_2(0)\) are literal. The equality relation
+retains both original preimages and imposes \(x-z\in U_2(0)\). In the
+normalized-copy setting of
+\hyperref[proof-why-original-magnitude-cuts-do-not-align-3e55e4d556]{AP25P},
+there are levels t at which the two quotient pieces have positive
+one-sided rank discrepancy; in particular this holds at the sufficiently
+large levels covered there. This is the mismatch of actual magnitudes,
+not a simultaneous scalar law for three labels.
+
+Here is the exact relation between original and freshly imposed finite
+constraints for this comparison. On the same target use literal p-floors
+\(I_i=\Lambda P_i+p^N V\), and their pre-reduction common output
+\(K_N=I_1\cap I_3\). Put
+\(J=\operatorname{im}(\Lambda P_1\to V/\Lambda P_3)\). Write \(w_h(J)\)
+for its raw capped length and \(e_h(J)=h\,r(J)-w_h(J)\). At an
+observation depth \(h\le N\), the actual debit of the first image over
+\(K_N\) is \[
+  w_N(J)-w_{N-h}(J).
+\] Indeed the quotient by the reduced \(K_N\) identifies with
+\(J_N/p^hJ_N\); a cap at N is applied to its actual quotient
+\(\Lambda P_1/( \Lambda P_1\cap\pi^{-1} p^NV)\), where
+\(\pi:V\to V/\Lambda P_3\). The fresh h-level debit would instead be
+\(w_h(J)\). Their difference is \(e_h(J)+e_{N-h}(J)-e_N(J)\),
+nonnegative and at most the total local index of J, by clipping each
+exponent. At h at least N the debit is exactly \(w_N(J)=N r(J)-e_N(J)\).
+The original three-cut sum \(U_1(t)+U_3(t)+U_2(0)\) bounds the total
+prime loss of J by the ordinary one-row sum estimate: the earlier
+primitive lattice \(U_3(t)+U_2(0)\) has already been quotiented, so the
+remaining raw index is the one of that same sum. In particular at the
+fixed positive-mismatch levels this gives a linear cofinal debit, with
+bounded total uncapped correction, for a comparison preserving the true
+output names and supplied quotient metric.
+
+A positive family in the same comparison is obtained with N true
+independent summed slots, changing the original graph and score
+presentations on only k of them, but retaining their actual primitive
+equal-output relation. Compare each side to the \emph{actual} cut of the
+shared \(N-k\) slots, with all changed slots unrestricted. Within each
+side's own valid scalar law, the shared sum is independent of the
+changed sum. Conditional on the latter, the discrepancy is contained in
+an interval of its absolute length. The centered Gaussian density bound
+and first absolute moment give symmetric rank discrepancy from the
+shared cut at most \(\pi^{-1}\sqrt{k/(N-k)}\) on each side, uniformly in
+the level. With equal marginal ranks the resulting one-sided rank
+discrepancy of the two cuts is at most that same bound. The literal
+\(14^N\) levels therefore give weighted equal-output debit
+\(O(\sqrt{Nk})\) when \(k=o(N)\). This is an approximate rank-and-index
+comparison of actual affine cuts, not an assertion that the two
+primitive flags now admit a common splitting or that all their
+magnitudes match.
+
+\textbf{Checks and scope.} Independently checked 540 ideal identities by
+constructing primitive Bézout lifts in 90 distinct integral triangular
+squares, and 7,920 actual reduced congruence counts for the native
+obstruction. The comparison is on the original flagged source graph and
+its actual common output. It does not assert arbitrary replacement of
+source labels, integral splitting for more than two arbitrary original
+filters, or ambient saturation of the common raw image.
+
+\section{A common price for compensated
+prefixes}\label{proof-a-common-price-for-compensated-prefixes-1ecb536da9}
+
+Source:
+\texttt{research/foundations-rebuild/a-common-price-for-compensated-prefixes.md}
+
+\subsection{A common price for a compensated prefix
+filtration}\label{proof-a-common-price-for-compensated-prefixes-1ecb536da9--a-common-price-for-a-compensated-prefix-filtration}
+
+\textbf{AP-007.25z.2.} On the original crossed-word patch, factorwise
+retention of the earlier raw row lattices has a positive surcharge. A
+weaker and literal prefix filtration requires each named prefix to land
+in the actual earlier raw image, and it permits a strictly cheaper
+common section. The construction below preserves the \textbf{whole
+original right and left score distributions in each exact ordered source
+name}. It uses no identification of the two bands merely because their
+ranks match.
+
+\subsubsection{1. The original targets, columns and
+profiles}\label{proof-a-common-price-for-compensated-prefixes-1ecb536da9--1-the-original-targets-columns-and-profiles}
+
+Use the paired chart of
+\hyperref[proof-a-two-word-section-across-opposite-tied-bands-d7e6450b98]{the
+section across opposite tied bands}. Its two actual physical patterns
+are \(AB\) and \(BA\), identified on their scalar domains by the literal
+site permutation. Denote the patterns here by \(A_0,B_0\) to distinguish
+them from the individual bands. The true two-slot word coefficients, in
+the common transported charts, are \[
+ c_{A_0}(ij)=q^{k_{ij}}v_i^A\otimes v_j^B,\qquad
+ c_{B_0}(ij)=q^{k_{ij}}v_j^A\otimes v_i^B,\qquad
+ k_{ij}=\mathbf1_{i\in\{L,M\}}+\mathbf1_{j\in\{L,M\}},
+\] where \(q=14\), the normalized low vectors are \(L=e_1,M=e_2\), the
+high vector is \(H=(7,2)^t\) in both bands, and \(K=(2,7)^t,(2,-7)^t\)
+in \(A,B\), respectively. The eight exact original names are
+\(LL,LK,MM,MH,HL,HK,KM,KH\). The raw row lattices that are to be held at
+each earlier stage are \[
+ \begin{split}
+ P_A&=\mathbb Zu+(q\mathbb{Z}\oplus q\mathbb{Z}\oplus q\mathbb{Z}\oplus q^2\mathbb{Z}),\\
+ P_B&=\mathbb Zu+(q^2\mathbb{Z}\oplus q\mathbb{Z}\oplus q\mathbb{Z}\oplus q\mathbb{Z}),
+ \qquad u=(14,4,49,14)^t.
+ \end{split}                                                           \tag{1}
+\] They are the two literal raw outputs of the original paired witness,
+with index \(q^4\) each. Use their actual presented row filtrations and
+the same original scalar residual object \(E\). In particular all later
+tests of membership in tensor products of \(P_A,P_B\) mean membership in
+those raw images, not in their saturations.
+
+For reference, the factorwise-retained literal section is \[
+                A_0:(LL,LK,HL,KH),\qquad B_0:(MM,MH,HK,KM).             \tag{2}
+\] Its determinants have magnitudes \(196q^4\) in each band pattern. It
+is the minimizing factorwise section in the AP25Y retention class; its
+weighted uncapped excess above \(P_A\oplus P_B\) is \(2\log196\) per
+unit residual rank. The source rank convention is \textbf{one full
+residual copy for each exact original word name}. Tensor tuples below
+retain that convention, not merely aggregate counts of the four letters.
+
+\subsubsection{2. A shared prefix row test that does not reset at every
+factor}\label{proof-a-common-price-for-compensated-prefixes-1ecb536da9--2-a-shared-prefix-row-test-that-does-not-reset-at-every-factor}
+
+For an ordered tuple of genuine input words
+\(\mathbf w=(w_1,\ldots,w_n)\), and a retained actual physical pattern
+\(\varepsilon=(\varepsilon_1,\ldots,\varepsilon_n)\), require at each
+marked prefix \(j\) that \[
+           c_{\varepsilon_1}(w_1)\otimes\cdots\otimes c_{\varepsilon_j}(w_j)
+                         \in P_{\varepsilon_1}\otimes\cdots\otimes P_{\varepsilon_j}.
+                                                                          \tag{3}
+\] Here \(P_{A_0}=P_A,\ P_{B_0}=P_B\). This is a prefix test on each
+\emph{retained named source path}, with its later names still recorded.
+It does not assert that forgetting those later names leaves an
+independently full section on the prefix. It is part of the shared
+filtration in addition to the actual physical source band projectors and
+the two exact original score cuts.
+
+For each prime, the condition (3) has a literal row-coordinate test. In
+the actual integral bases of (1), let \(\delta_p(w,\varepsilon)\) be the
+smallest valuation of the rational coordinates of its true column
+\(c_\varepsilon(w)\) with respect to the displayed raw lattice. A
+product column has a nonzero entry attaining the sum of the individual
+minima: choose a minimizing nonzero factor entry in every position.
+Conversely every entry has valuation at least that sum. Thus (3) is
+\textbf{equivalent} to every prefix sum of the corresponding
+\(\delta_p\)'s being nonnegative, at every prime. There is no claim of
+independence of prime lengths of arbitrary marked diagrams here; this is
+the valuation test on an actual tensor coefficient column. Coefficients
+integral in these bases provide the same witness in the original raw row
+generators at ordinary reductions, and the disjoint primitive scalar
+factor can be restricted by its actual cut. The test does not equate
+separately clipped local presentations with the retained whole or
+commonly restricted raw row (1).
+
+In particular earlier surplus can be retained. Resetting the test at
+each isolated factor would instead require each individual
+\(\delta_p\ge0\), which is the stronger AP25Y factorwise condition.
+
+\subsubsection{3. Exact four-block exchange in the original physical
+bands}\label{proof-a-common-price-for-compensated-prefixes-1ecb536da9--3-exact-four-block-exchange-in-the-original-physical-bands}
+
+Take four disjoint copies of the paired chart. Begin with the tensor
+powers of (2), a generically full section preserving the original source
+band projectors. For each of the four \textbf{ordered} choices
+\(a,b\in\{LL,MM\}\), let \(\varepsilon_a,\varepsilon_b\) be their bands
+in (2). Exchange the following two exact original tuple names between
+their original patterns: \[
+ \begin{array}{c|c|c}
+ \text{named tuple}&\text{old pattern}&\text{new pattern}\\ \hline
+ (a,b,LK,MH)&(\varepsilon_a,\varepsilon_b,A_0,B_0)&(\varepsilon_a,\varepsilon_b,B_0,A_0)\\
+ (a,b,MH,LK)&(\varepsilon_a,\varepsilon_b,B_0,A_0)&(\varepsilon_a,\varepsilon_b,A_0,B_0).
+ \end{array}                                                            \tag{4}
+\] All other assignments stay fixed. These four exchanges remove one
+column from and insert one into each of eight distinct patterns. Every
+name stays in exactly one pure physical pattern, so all source band
+projectors act and every exact original name retains its occupation. No
+mixing or identification of source names is involved.
+
+In each exchange the two physical domains are identified by an actual
+permutation of the last two paired blocks, retaining the internal site
+positions within each block. This permutation preserves the multiset of
+actual \(A,B\) bands, and the entire unshifted right and left score
+sums. For each retained original labelled tuple the label-dependent
+offsets are sums of its original delays and do not change. By the exact
+two-site score formulas of the paired chart, the two aggregate endpoint
+functions agree identically under the physical swap. Thus every pair of
+original aggregate endpoint threshold conditions cuts the exchanged
+source on the same transported scalar domain. Individual block-local
+band occupancies may change; the band projector, the ordered word label,
+and the actual total score restrictions do not. In particular this
+exchange is not a coefficient move between patterns with different
+inventories of physical score bands.
+
+Here are exact certificates for the newly used row columns. With
+ordinary coordinate order in the paired chart, one choice of integral
+basis matrix for each lattice in (1) is \[
+ H_A=\begin{pmatrix}14&0&0&0\\0&14&0&4\\0&0&14&7\\0&0&0&14\end{pmatrix},\qquad
+ H_B=\begin{pmatrix}196&56&98&0\\0&2&0&0\\0&0&7&0\\0&0&0&14\end{pmatrix}.
+\] The two helper coordinates are \(H_A^{-1}c_{A_0}(LL)=(14,0,0,0)^t\)
+and \(H_B^{-1}c_{B_0}(MM)=(0,0,0,14)^t\). The two locally forbidden
+coordinates are \[
+ H_A^{-1}c_{A_0}(MH)=(0,-4/7,6,2)^t,\qquad
+ H_B^{-1}c_{B_0}(LK)=(-48/7,0,14,0)^t .
+\] Thus at primes \(2,7\) the successive local valuation pairs of either
+moved tuple in its \textbf{new} pattern are
+\((1,1),(1,1),(1,-1),(1,-1)\). The retained prefix sums are respectively
+\((1,1),(2,2),(3,1),(4,0)\), and all other prime valuations are
+nonnegative. Every moved tuple satisfies (3) at every prefix. It fails
+the isolated row test in both exchanged positions at \(7\). The
+unchanged tuples satisfy (3) by their factorwise membership. This proves
+ordinary integral membership in the actual earlier raw rows and the
+whole product row lattice.
+
+\subsubsection{4. Determinants and the positive arithmetic
+saving}\label{proof-a-common-price-for-compensated-prefixes-1ecb536da9--4-determinants-and-the-positive-arithmetic-saving}
+
+In the two bases (2), replacing \(LK\) in \(A_0\) by the true original
+\(MH\) changes the signed determinant from \(-196q^4\) to \(-16q^4\).
+Replacing \(MH\) in \(B_0\) by \(LK\) changes it from \(196q^4\) to
+\(-16q^4\). Thus the requisite two replacement coordinates are \(4/49\)
+and \(-4/49\). These rational numbers are only used to compute
+determinants in the retained reference bases. The actual moved columns
+were already proved to be integral in the \textbf{global} retained row
+lattice; no local division by 7 is used as a witness.
+
+In each affected four-block pattern its one replaced column has
+replacement-coordinate magnitude \((4/49)^2\) by tensor multiplication
+of the two changed coordinates and the two unchanged helper coordinates.
+A two-column exchange across the two patterns has absolute determinant
+ratio \((4/49)^4\). The four exchanges have disjoint affected patterns,
+so their joint determinant ratio is \[
+                            (4/49)^{16}=(2/7)^{32}.
+\] The section is generically invertible on every pattern. In ordinary
+coefficient normalization its dimension is \(8^4\), and its absolute
+integral determinant is \[
+                D_Z=(196^2q^8)^{\,4\,8^3}(2/7)^{32}.                   \tag{5}
+\] Thus the new excess indices relative to the original product lattice
+add 32 at 2 and remove 32 at 7 compared with the minimizing factorwise
+section; at other primes no change occurs. The weighted uncapped excess
+is strictly smaller by \(32\log(7/2)\) per unit scalar residual rank.
+This is a constructive improvement, not a claim that the resulting raw
+image equals the entire product lattice.
+
+\subsubsection{5. Growing words and one common real
+budget}\label{proof-a-common-price-for-compensated-prefixes-1ecb536da9--5-growing-words-and-one-common-real-budget}
+
+Repeat the four-block construction in \(r\) disjoint copies, and write
+\(n=4r\), \(R=r(E^{\boxtimes n})\), \(D=8^4\). The primitive scalar
+factor is the same under every physical swap. Prefix membership across
+the repeated blocks follows by adding the nonnegative ledger totals from
+the completed four-block pieces to the internal prefix sums of the
+current piece. Every original ordered tuple has exactly one assigned
+pure band pattern, and its two score laws are transported by the product
+of the actual permutations of the exchanged pairs. The source transport
+and prefix membership hold after restricting by the actual aggregate
+score cuts. The displayed determinant and common price bound are for the
+whole paired patch or a common scalar restriction, not for arbitrary
+separate word-dependent clips. No fullness is asserted for a raw image
+independently recomputed on a shorter prefix.
+
+The exact saving relative to the factorwise optimum is
+\(32rD^{r-1}R\log(7/2)\) by the determinant formula for products. The
+scalar rank \(R\) multiplies the ordinary coefficient-lattice
+calculations. One can read the entire index of this \textbf{fixed
+repeated construction} once depth exceeds a constant times \(r\) at each
+prime, since the four-block matrices are fixed integral matrices and
+their Smith exponents add under tensoring. This is not a uniform claim
+about arbitrary sections or independently clipped triangular grades. No
+clipped lower bound for full unrestricted windows is used.
+
+There is one common real budget at arbitrary positive prices of original
+tuples. The alternative literal allocation on a single paired block,
+\(MM\) in \(A_0\) and \(LL\) in \(B_0\), with the forced other words
+unchanged, has integral determinant magnitude \(5649809q^8\); the
+relative determinant factors in the two raw lattices are \(2189,2581\).
+This alternative respects the original names and the stronger factorwise
+filter. Its tensor power uses each ordered tuple exactly once in the
+same common transported coefficient chart. The Cauchy--Binet monomial
+for that particular matrix therefore gives \[
+ \log\det G(z)-\sum_{\mathbf w}\log z_{\mathbf w}
+       \ \ge\ 2n\,8^{n-1}\log(5649809q^8)
+\] for arbitrary positive original tuple prices. On the marked patch
+both sides are multiplied by \(R\). This is one shared upper allowance
+for the real log-squared determinant cost of the new section, not a
+separate choice of prices for the two primes or for each band. Comparing
+(5) with this monomial gives a margin \[
+ R\left[2n\,8^{n-1}\log(5649809/38416)
+                  +64rD^{r-1}\log(7/2)\right].
+\] The coefficient metric is transported once; the pure band assignments
+introduce no additional source graph length. Thus the useful prefix
+filtration admits and pays for a strictly better common arithmetic
+section than the factorwise reset did.
+
+\textbf{Scope and verification.} The factor equations (1), the raw
+chart, and the equality of the two aggregate score functions under the
+physical permutation are the original
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/fc9e49d9206021fbfcb6b1e2ba29697fd39abb61/research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md}{AP25X
+paired section, commit fc9e49d9}. The two signed replacement
+determinants, the actual Hermite basis coordinates, and all four
+helper-case pattern assignments were independently checked in exact
+arithmetic. The comparison uses the same actual raw targets and retained
+original tuple names. It is a positive construction under the stated
+prefix test on the genuine paired patch; it is not an all-prime
+zero-residue result or a lower bound for full unrestricted endpoint
+windows.
+
+\section{Two native clusters patch at a shared
+mark}\label{proof-two-native-clusters-patch-at-a-shared-mark-eea4a5df42}
+
+Source:
+\texttt{research/foundations-rebuild/two-native-clusters-patch-at-a-shared-mark.md}
+
+\subsection{Two raw receiver clusters which must use the same return
+mark}\label{proof-two-native-clusters-patch-at-a-shared-mark-eea4a5df42--two-raw-receiver-clusters-which-must-use-the-same-return-mark}
+
+\textbf{AP-007.25z.3.} Two original OR3/K overlaps can pass their
+literal raw tests separately and still have no common witness for the
+shared return. On the fixed chart below the missing condition is exactly
+one digit of the original shared return mark \(a_B\bmod7\). Keeping this
+mark makes the two clusters patch; forgetting it costs one digit only
+when both clusters expose it. The joint calculation also has a genuinely
+mixed real metric: multiplying the separate real prices gives neither of
+the correct joint volumes described below.
+
+\subsubsection{1. The actual shared stable
+chart}\label{proof-two-native-clusters-patch-at-a-shared-mark-eea4a5df42--1-the-actual-shared-stable-chart}
+
+Use the original transported \(A,B,C\) charts with poles \(8,1,2\), from
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/a-common-marked-or3-k-comparison-on-all-four-poles.md}{the
+four-pole comparison}, §§1--2 (blob 6976924c), and
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/rebuild-labelled-four-pole-diagram39.js}{its
+coordinate replay} (blob fcf70503). The frames are
+\((8,9,4,2),(1,9,2,4),(2,3,4,8)\); the actual axis images on \(AB\) and
+\(BC\) are \((8,4,2,1)\) and \((2,4,8,1)\), with \(CB\) using the
+inverse of \(BC\). All original probes are fixed to zero, so the stable
+integral marked kernel and the transported supported sections of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/gluing-overlapping-marked-receivers.md}{the
+native overlap theorem}, §§1--3 (blob 44492ef8), apply. These are
+matches of the actual positive raw words with their given signed return
+geometry.
+
+On each chart let \[
+  \eta=f_0-4a,\qquad \lambda_j=f_j-2y_ja\ (j>0),\qquad \theta=a\bmod7,
+  \qquad y=(2,9,-37,17,-7,83).
+\] Here \(a=A_{83}/2\) is the original integral stable half-port, not
+division in a residue ring. A genuine zero-return gauge changes \(a\) by
+\(7t\) and \(f_j\) by \(14y_jt\), and independently changes
+\(b=A_{91}/2\). Thus \(\eta,\lambda_j,\theta\) are readings of the
+actual return. Put \(\eta=0\) on all three charts. Freeze
+\(\theta_A=\theta_C=0\), but initially forget \(\theta_B\) from the
+observed output. Use the fixed real equations and outputs \[
+\begin{array}{c|c|c}
+&\text{fixed equation(s)}&\text{observed original readings}\\ \hline
+ A &\lambda_4=0 &x=\lambda_1\\
+ B &\lambda_1=\lambda_2=0 &y=\lambda_4,\quad y'=-\lambda_3\\
+ C &\lambda_3=0 &x'=-\lambda_2 .
+\end{array}
+\] The ambient observation lattice \(W=\mathbf{Z}^4\) in order
+\((x,y,x',y')\) is primitive. The original supported unit \(D_4\)-row on
+each relevant receiver gives a section of the indicated coordinate (use
+its negative for a reading with a minus sign). The sections keep all the
+other listed equations and \(\theta\)'s fixed. Representatives with any
+allowed \(a\) can be supplied literally: use \(a\) times the transport
+of \(T_0=D_2-D_6+4(D_4-D_2)\) at receiver 0, with \((f_0,a,b)=(4,1,0)\),
+and a coefficient \(\lambda_j+2y_ja\) of the transported unit
+\(D_4\)-row at each receiver \(j>0\). This allows a mixture of the
+stated outputs and a prescribed \(\theta_B\) without changing the other
+specified readings. It is not a claim that one can change \(\theta_B\)
+while keeping a full return fixed.
+
+The first cluster compares \(A\) and \(B\) at original receivers
+\(1,4\). The second compares \(C\) and \(B\) at original receivers
+\(2,3\). Both use the same stable chart \(B\) and the same original
+return mark \(\theta_B\), but their sets of raw coordinates at \(B\) are
+disjoint. Put \(d_1=a_B-a_A,\ d_2=a_B-a_C\) for any joint
+representatives. The exact raw cluster equations are respectively \[
+        (x,y)=(18,14)d_1,\qquad (x',y')=(74,34)d_2.                  \tag{1}
+\] For example, \(f_1(A)=x+18a_A,\ f_1(B)=18a_B\), and
+\(f_4(A)=-14a_A,\ f_4(B)=y-14a_B\). For the second cluster
+\(f_2(C)=-x'-74a_C,\ f_2(B)=-74a_B\), and
+\(f_3(C)=34a_C,\ f_3(B)=-y'+34a_B\). The unchanged native probes agree;
+the supported unit rows just described have equal transported raw values
+when these marks agree. With other already fixed full return coordinates
+one uses the usual supported mark-zero radical adjustments instead,
+which do not alter any return.
+
+\subsubsection{2. Patching, exact finite reductions, and the sharp
+obstruction}\label{proof-two-native-clusters-patch-at-a-shared-mark-eea4a5df42--2-patching-exact-finite-reductions-and-the-sharp-obstruction}
+
+Each separately feasible cluster gives a forced value \(d_i\bmod7\) of
+\(\theta_B\). The two clusters patch \textbf{if and only if} these
+values are equal. Necessity follows from \(\theta_A=\theta_C=0\). For
+sufficiency, choose a single \(a_B\) of the required residue and set
+\(a_A=a_B-d_1,\ a_C=a_B-d_2\). The literal supported representatives
+above then match. If a single exact \(B\) return with the common
+\(\theta_B\) is already given, choose a representative of it with the
+suitable \(a_B\) by its actual gauge, and adjust \(A,C\) independently;
+the supported radical corrections on disjoint \(B\) slots do not
+conflict. Thus no extra compatibility is needed after retaining the one
+\textbf{actual} shared mark; asking two copies to match the same unseen
+return is stronger than asking their unmarked projections to pass
+independently.
+
+The separate exact lattice in \(W\) has parameters \(\mathbf{Z}^2\) in
+(1); the actual joint exact lattice has \(d_1\equiv d_2\pmod7\). On the
+primitive real plane lattice with generators \(v=(9,7,0,0)\),
+\(w=(0,0,37,17)\), the separate lattice is
+\(2\mathbf{Z} v\oplus 2\mathbf{Z} w\), of index \(4\); the joint lattice
+is generated by \(2(v+w),14w\), with Smith factors \(2,14\), hence index
+\(28\). There is precisely one added \(7\)-adic digit in the joint
+matching and no added digit at any other prime. The original two dyadic
+digits in the primitive carrier do not come from patching.
+
+For exact-match reductions at \(7\), let \(r_x,r_y,r_{x'},r_{y'}\) be
+independent observed coordinate depths. The first parameter becomes
+visible modulo \(7^{\beta_1}\) and the second modulo \(7^{\beta_2}\),
+where \[
+     \beta_1=\max(r_x,(r_y-1)_+),\qquad
+     \beta_2=\max(r_{x'},r_{y'}).
+\] Each computed residue uses the fixed integral generator of the
+coordinate's image before reducing; no nonunit is divided inside the
+residue ring. If both lengths are positive, the separate reductions are
+\(R_{\beta_1}\oplus R_{\beta_2}\) with \(R_j=\mathbf{Z}/7^j\), and the
+actual joint reduction is the kernel of \(d_1-d_2\bmod7\) on this group.
+Its invariant factors are
+\(R_{\max(\beta_1,\beta_2)}\oplus R_{\min(\beta_1,\beta_2)-1}\). The
+quotient \(R_1\) splits off the separate group exactly when
+\(\min(\beta_1,\beta_2)=1\): a coordinate of length one gives a section,
+while if both lengths exceed one every element annihilated by \(7\) maps
+to zero. If either length is zero, every separate observation is a
+reduction of a joint match, by choosing the fresh unseen residue to
+agree with the seen one. These statements concern reductions of the
+fixed exact matches; the next paragraph describes the different finite
+sharing operation.
+
+\subsubsection{3. Mixed literal sharing and later
+projections}\label{proof-two-native-clusters-patch-at-a-shared-mark-eea4a5df42--3-mixed-literal-sharing-and-later-projections}
+
+Now impose only the stated original raw equations and fixed marks, with
+free other return coordinates, and allow distinct sharing clocks
+\(\ell_x,\ell_y,\ell_{x'},\ell_{y'}\) on the four slots in (1). Each
+clock is at most the horizons of both endpoints of that raw edge; each
+retained observation depth \(r_i\) is at most the horizon of its output
+chart. Use only zero-probe stable witnesses. An upper raw match means
+each equality of (1) at its own clock. Project these upper witnesses
+onto the retained observations of depths \(r_i\); there is no condition
+on the unobserved higher coordinate digits except being lifts of the
+fixed stage. Set \(k_i=\min(\ell_i,r_i)\). The exact finite
+characterization is as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  For each coordinate with coefficient \(c_i\in(18,14,74,34)\), require
+  the observed coordinate to be divisible modulo \(p^{k_i}\) by
+  \(p^{\min(k_i,v_p(c_i))}\). When the resulting effective length
+  \((k_i-v_p(c_i))_+\) is positive, read \(d_1\) or \(d_2\) to that
+  length via the fixed integral generator \(c_i\). The two determined
+  readings within each cluster must agree to their shorter effective
+  length.
+\item
+  At \(p=7\) additionally impose agreement of the two cluster residues
+  modulo \(7\) exactly when both effective lengths \[
+      \beta_1=\max(k_x,(k_y-1)_+),\qquad
+      \beta_2=\max(k_{x'},k_{y'})
+  \] are positive. If \(\theta_B\) is retained, impose agreement with
+  its recorded value on each cluster that determines a residue. At other
+  primes the integral \(\theta\) constraints do not couple the local
+  readings.
+\end{itemize}
+
+The fixed primitive \(D_4\) sections prove the sufficiency of using
+\(k_i\): once compatible \(d_1,d_2\) and a common \(a_B\) are chosen,
+each coordinate can be lifted to its sharing clock while preserving the
+finitely observed digits and all the stated exact conditions, including
+the other observed marks on the same \(B\). For example, lift the
+coordinate to satisfy its one residue condition modulo \(p^{\ell_i}\),
+then use the corresponding supported unit section. There is no
+assumption that arbitrary \textbf{additional fixed full return
+coordinates} can be held through such a higher lift.
+\(\theta_A=\theta_C=0\) constrains relative \(a\) differences modulo
+\(7\); at primes other than \(7\) a chosen local representative can also
+meet those integral residue constraints by the Chinese remainder
+theorem. The marked quotient of separate upper-image observations by the
+joint image is again exactly one \(7\)-digit if both effective lengths
+are positive. All other retained high digits are unconstrained by this
+last test; splitting those extra fiber coordinates is not needed for the
+quotient calculation.
+
+The use of upper sharing clocks rather than fresh lower sharing clocks
+is substantive. At \(7\) let all endpoints have horizon at least two;
+retain \(y=\lambda_4(B)\bmod49\) at zero and \(x'=-\lambda_2(C)\bmod7\)
+at \(74\). With \(AB\) clocks \((1,1)\) at receivers \(1,4\), and both
+\(CB\) clocks at least one, there is a literal lower fresh match: take
+\(d_1=d_2=1\), \(a_B=1,a_A=a_C=0\), and \((x,y,x',y')=(18,0,74,34)\).
+Receiver 1 matches exactly, the discrepancy at receiver 4 is \(-14\) and
+vanishes at its clock, and receivers 2 and 3 match exactly. The
+supported representatives in §1 realize these with zero probes. Raising
+\textbf{only} the upper \(AB\#4\) clock to two prohibits any common lift
+descending to the specified two observations---even with unobserved
+coordinates free---because they force \(d_1=0\bmod7\) and
+\(d_2=1\bmod7\), respectively. Each upper cluster still admits its own
+witness. Thus the same retained observations can pass a fresh lower
+check and fail actual descent. This is not a change of threshold on a
+single isolated graph gauge: the conflict is between different raw
+reading pairs on one actual shared return.
+
+\subsubsection{4. The exact shared real
+price}\label{proof-two-native-clusters-patch-at-a-shared-mark-eea4a5df42--4-the-exact-shared-real-price}
+
+Use the original stable counting word metric, take its quotient by the
+native signed return kernel, restrict by the listed real equations, then
+push to the four observed coordinates \(W\). All these real readouts
+annihilate the original return kernel. The fixed residues
+\(\theta_A,\theta_C\), and the separately tested or common \(\theta_B\),
+do not change the real spaces. Let \(s=124/315\) and
+\(A_0=341/14976=2387/104832\). From
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/word-metric-reverses-the-fixed-short-orientation43.md}{the
+original word metric calculation}, §2 (blob 54b7e1bd),
+\(\|f_3\|^2=s,\ \langle f_3,2a\rangle=s,\ \|2a\|^2=509/315\). The Schur
+complement at \(\eta=0\) yields \(\|a|_{\ker\eta}\|^2=A_0\). The native
+\(f_j\) on separate slots are orthogonal. Conditioning on the remaining
+fixed readouts gives cotangent variances on \(A,C\) \[
+ M_A=s+18^2\frac{sA_0}{s+14^2A_0},\qquad
+ M_C=s+74^2\frac{sA_0}{s+34^2A_0}.
+\] On the shared \(B\), the joint Gram matrix of \((y,y')\) is not
+diagonal: \[
+      \Sigma_B=sI+A_B bb^{\mathsf T},\qquad
+      b=(14,34)^{\mathsf T},\qquad
+      A_B=\frac{sA_0}{s+(18^2+74^2)A_0}.
+\] Indeed \(y=f_4+14a,\ y'=-f_3+34a\) at their distinct receivers, and
+both see the same \(a\) after imposing \(\lambda_1=\lambda_2=0\). The
+inverse Gram is the fixed observation metric. In the exact \((d_1,d_2)\)
+coordinates of (1), the common plane therefore has metric matrix \[
+   H=\operatorname{diag}(18^2/M_A,\,74^2/M_C)
+           +\operatorname{diag}(b)\,\Sigma_B^{-1}\operatorname{diag}(b).
+\] Here \(H_{12}=-1717375275/21391364\), and \[
+        \det H=\frac{1213797451230198548555625}{304825790540542102}.
+\] The exact separate covolume is \(\sqrt{\det H}\). The actual patched
+covolume is \(7\sqrt{\det H}\); equivalently the primitive plane
+\(\mathbf{Z} v+\mathbf{Z} w\) has covolume \(\sqrt{\det H}/4\). This
+gives a joint real price and the extra \(7\)-adic cost on the same
+witnesses and metric.
+
+Two natural separate real procedures fail in opposite directions.
+Multiplying individually \textbf{restricted} line lengths in the common
+\(H\) gives \(\sqrt{H_{11}H_{22}}>\sqrt{\det H}\). Multiplying
+individually \textbf{projected} line lengths, first discarding the other
+cluster's \(B\)-coordinate, gives \[
+  \sqrt{\bigl(18^2/M_A+14^2/\Sigma_{B,11}\bigr)
+         \bigl(74^2/M_C+34^2/\Sigma_{B,22}\bigr)}
+         <\sqrt{\det H}.
+\] For the latter strict inequality expand \(\det H\) in the two
+positive terminal terms: the inverse diagonal entries of the genuinely
+mixed \(\Sigma_B\) are larger than the reciprocals of its diagonal
+entries, and its inverse determinant is larger than the reciprocal of
+their product. The price comparison cannot be derived by using two
+independent \(B\) word metrics.
+
+An independent modular replay at \(2,3,7,37\) checked 600
+sharing/observation profiles and 12,000 candidate retained tuples by
+directly enumerating \(a_A,a_B,a_C\), with the same \(a_B\) in both
+clusters. It found 11,038 separately feasible and 10,352 jointly
+feasible observations (686 false positives when the marker was hidden),
+and 883 lower-fresh but non-descending controls, with all allowed common
+marker values checked. For a finite replay, enumerate those three
+\(a\)-values modulo \(p^H\), with \(H\) at least all tracked clocks and
+\(a_A,a_C\) divisible by \(7\) at \(p=7\). Test the four congruences and
+record possible \(\theta_B\)'s. An independent native derivation and a
+rational Gram calculation confirmed the phase tests and real constants.
+
+This result applies to the fixed split native stage and the stated
+literal receiver maps. It compares genuine raw compatibility, not
+saturation, reconstruction of unstated hidden return coordinates, or a
+general metric mixing theorem.
 
 \chapter{Bibliography and references}\label{bibliography}
 

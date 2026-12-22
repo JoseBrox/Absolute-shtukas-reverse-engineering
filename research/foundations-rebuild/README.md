@@ -227,6 +227,8 @@ The [prime-three proof](the-prime-three-rate-on-the-critical-face.md) completes 
 
 [A common output](a-common-output-for-two-different-native-images.md) transfers real and prime comparisons between specified different integral presentations. [An earlier prefix test](one-original-prefix-obstructs-mixed-word-sections.md) shows that preserving aggregate scores does not ensure the source restrictions agree. [A native vertex residue](a-vertex-mark-detects-joint-receiver-loss.md) can detect a joint prime loss that neither retained reading sees alone.
 
+[Integral two-flag lifts](integral-lifts-through-two-original-flags.md) identify the exact crossing obstruction when actual adapted charts are supplied. [A compensated prefix section](a-common-price-for-compensated-prefixes.md) reduces the index while retaining a sequence of original raw tests, and [the shared receiver mark](two-native-clusters-patch-at-a-shared-mark.md) gives exact joint compatibility on one native chart.
+
 [One common tied witness](one-integral-tied-witness-and-its-determinant.md) gives exact simultaneous prime rates and a real budget in a marked example with an added score-zero plane. The [carry-depth calculation](native-clock-depths-for-the-marked-carry.md) shows which original congruences must be kept to recover the exact finite graph.
 
 
