@@ -759,10 +759,14 @@ Take decreasing flags $`F`$ starting full and ending at zero, with finitely many
 
 Over $`\mathbb Z/p^h\mathbb Z`$, prescribe these levels and ranks. There is only one such filtration by direct summands, submodules admitting a complement. Substitution of $`z=1`$ alone can lose uniqueness already modulo two.
 
+A separate [result of artuskg](rational-flags-from-finite-equation-windows.md) works with one fixed equation presentation and assumes the existing scalar comparison. For each rank, measure the largest intersection with a direct summand modulo an integer. Divide each measurement by the logarithm of that integer, plot the resulting heights against rank, and take the smallest concave polygon above the points. The errors tend to zero. At each strict bend there is one rational subspace, even when several finite summands tie. The proof uses the ordinary lattice of integer solutions to the congruences to control the error. This recovers a rational flag, not the named integral maps.
+
 ### A degree and its limit of validity
 
 Finitely many thresholds divide the words into classes. In each class solve the equations and use the primitive output lattice. For an actual sublattice of finite index add the log index to the log covolume. Taking the negative mean gives [a degree](one-determinant-for-the-marked-readings-and-signed-triples.md) with the exact product law on independent positions. Refinement preserves it because the classes are orthogonal and split integrally.
 
 A rank-continuous extension fails. Divide two independent normal scores into $`n`$ intervals of equal probability each. Comparing interval indices misses probability $`1/(2n)`$, half the probability that the indices agree. At unit metric these finite unions of rectangles have degree zero. The cut where the first score is larger has degree $`-\tfrac14\log(2/\sqrt3)`$ in the [four-letter model](#a-degree-from-a-lattice-and-an-inner-product).
+
+[Artuskg's split projection test](the-projection-test-for-scalar-and-paired-metrics.md) finds a separate obstruction even if one asks only for the *change* under a new inner product. On two bits, the addition map for the indicated inclusion has an integral section. The two chart formulas nonetheless give real changes inconsistent with the projection inequality. The proof computes both changes on a finite interval partition, so changing the additive constant of either formula does not help. It rules out that combination of metric formulas, not the sharp mixed bound.
 
 We still need the sharp mixed bound and a common degree on general presentations. On the original letters we must derive the marked maps and metric together, agreeing wherever two descriptions apply. The [proof index](README.md), [companion manuscript](../../manuscript/foundations-rebuild.md) and [roadmap](PLAN.md) give the full statements, credits and open questions.

@@ -130,6 +130,8 @@ research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md	A re
 research/foundations-rebuild/moving-subgroup-products-on-a-ray.md	Moving subgroup products on a ray
 research/foundations-rebuild/passing-row-indices-along-a-chain.md	Prescribing rows in successive copies of a matrix
 research/foundations-rebuild/the-coefficients-needed-at-the-joins.md	The chain comparison with the original scalar coefficients
+research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md	A split projection incompatible with two chart responses
+research/foundations-rebuild/rational-flags-from-finite-equation-windows.md	Recovering rational flags from finite equation windows
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

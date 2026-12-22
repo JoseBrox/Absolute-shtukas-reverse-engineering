@@ -181,6 +181,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 - [Depth profiles of quotients](depth-profiles-of-integral-quotients.md) multiply on ordinary products. [The torsion correction](the-depth-of-the-torsion-correction.md) uses the product of the rank-subtracted profiles.
 - [Depthwise Künneth](a-kunneth-formula-at-every-depth.md) computes the profiles of all homology objects of a derived product and preserves its sequence under further disjoint ordinary tensor products.
 
+**Two contributor results with separate scopes.** [The mixed projection test](the-projection-test-for-scalar-and-paired-metrics.md) shows that the two specified chart formulas cannot be extended together with the stated split projection rule. [The rational flag theorem](rational-flags-from-finite-equation-windows.md) recovers rational subspaces from fixed finite equation measurements under the scalar comparison, not the native integral lattice. Both proofs are by [@artuskg](https://github.com/artuskg).
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
