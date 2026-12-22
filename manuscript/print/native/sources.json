@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 13922,
+      "bytes": 14045,
       "kind": "proofs-manifest",
       "path": "manuscript/print/native/proofs.tsv",
       "scope": "repository",
-      "sha256": "5205891bf31c3b85aab005576f585d62ef7e8a2c2d1525191fa1563c8301d2de"
+      "sha256": "c2277afbb97557b21be3edc38b444c2dc339266f5730dc9097441cf8e15fed77"
     },
     {
       "bytes": 13434,
@@ -72,13 +72,13 @@
       "sha256": "fd309cc4f3d0fdef87f956d40579b645e2204461cf89fcf7e79f06ea7ff2a0e1"
     },
     {
-      "bytes": 27825,
+      "bytes": 28288,
       "kind": "proof",
       "matches_navigation_revision": false,
       "navigation_revision": "ab8b05766dcd9f8fc0983a4cf46c8134edb44127",
       "path": "manuscript/65-witt-frobenius.md",
       "scope": "repository",
-      "sha256": "7c06d27df75e2db4c7096efb41c400cc9b9e0eb8dc38f06ec20ee797d273cc12"
+      "sha256": "853046f82cf422f61572a9192dfed68ea1171c2473c5aadd99d75be47a831e2d"
     },
     {
       "bytes": 17186,
@@ -1143,25 +1143,35 @@
       "sha256": "f592e8cd63cc198914e5449140e47dd4dff586e2488b632f922f2886684eadb3"
     },
     {
-      "bytes": 19718,
+      "bytes": 5176,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/condensed-witt/one-letter-endpoint-content.md",
+      "scope": "repository",
+      "sha256": "cbd5a0df824f795394725cf52acaa0681f5427fd8766c83af0dbacd829d709a0"
+    },
+    {
+      "bytes": 20329,
       "kind": "bibliography",
       "path": "manuscript/print/native/bibliography.md",
       "scope": "repository",
-      "sha256": "753baed89fc6cc7d856ab1bcc1664b107ff8164543ef244cb4564c157332cff2"
+      "sha256": "ef22d45b5613ade0971c17960aee2866a276668384673483e1a2f8b63cb32151"
     }
   ],
   "navigation_baseline": "ab8b05766dcd9f8fc0983a4cf46c8134edb44127",
   "outputs": {
-    "combined.md": "3f7508fe55bb3f11d4daab2ed275c16cb53dbf83b092960b3bcc974046505256",
-    "manuscript.pdf": "6ed4c6f5378fa31c0969aede08de2e03ff09f97656986f758d41d0e4a8246a5d",
-    "manuscript.tex": "6614e62625c5ec0d2d28de90db439517d79bf16557374ecc62e6cde011023695"
+    "combined.md": "f6805a7fd4fb4570000c3d33a896f19d59c93fda33818b3bbe7eb787b0c1b4d8",
+    "manuscript.pdf": "e66574e1087eda0d2df777dba650aa0dcbe201db7bd51a3d31649d6427208f6c",
+    "manuscript.tex": "879f57a085f2ba2ce752e1855dba31ddfe9c0f8132f7e8ac30c874234638388e"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797887452,
-  "source_digest": "7600f304048f7b2eac0e76a34841df1a39ac83c045e1bcf18114937e31242318",
+  "source_digest": "d7061606adb3f4cbda662a9340cf9c57f55470c5454ae0bbec666d71658c8b85",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
+    "No immutable GitHub source for research/condensed-witt/one-letter-endpoint-content.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/intrinsic-comparison/sixteen-letter-quarter-mixed-all-upper-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/intrinsic-comparison/sixteen-letter-quarter-two-mixed-upper-cuts.md; the current bytes are recorded in sources.json."
   ]

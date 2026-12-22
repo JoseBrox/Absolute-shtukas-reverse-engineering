@@ -1,5 +1,7 @@
 # Condensed Witt tower
 
+[External endpoint-content comparison](one-letter-endpoint-content.md): a published coefficient gcd formula on the supplied one-letter input, a different invariant from the inverse denominator and the native Smith list.
+
 The original [Witt tower](../../manuscript/65-witt-frobenius.md) has two different marked maps. This workstream asks which integral data a condensed reconstruction must retain. It is separate from the first-definitions foundations program.
 
 For the integral order, read [proper-subset evaluation](proper-subset-evaluation.md), the [conductor and intermediate orders](proper-face-conductor.md), and [recognition by an integral coefficient functional](integral-pushforward.md). The [native paper](../../manuscript/print/native/manuscript.pdf) includes the proofs. These tests use a supplied overlap or marked algebra. The intrinsic construction is still open.
