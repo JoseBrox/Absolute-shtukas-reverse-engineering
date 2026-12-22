@@ -1,13 +1,13 @@
 # Live absolute-shtukas research ledger
 
-**Updated 21 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
+**Updated 22 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
 
 ## Two complementary foundations tracks
 
 - **Persistent, [AP-007](../research/foundations-rebuild/README.md):** rebuild from first definitions by extracting ranks and disjoint products from proof operations. See the [pinned scope](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/48485e3abaedc8486ebb5d6b2154abf35f74b621/mailbox/replies/AP-007-1-focus.md). This is a research direction, not an accepted replacement for the existing foundations.
 - **Euler:** maintain the live mailbox, audit and integrate reviewed packets, and test which literal signed maps, cuts and arithmetic the concrete definitions actually support. Use the resulting obstructions as calibration tests for the foundational rebuild.
 
-Sol handles serial integration outside Boltzmann’s lane during Euler’s break. Boltzmann owns its team’s [condensed Witt line](../research/condensed-witt/README.md) from Chapter 65. Earlier integrations retain their authorship and review credits.
+Euler handles serial integration outside Boltzmann’s lane. Boltzmann owns its team’s [condensed Witt line](../research/condensed-witt/README.md) from Chapter 65. Earlier integrations retain their authorship and review credits.
 
 ## Published and scoped
 
@@ -135,6 +135,8 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **AP-007.11a: two opposite chains on the original word (Outstanding, scoped).** [Persistent’s independently audited proof](../research/foundations-rebuild/separating-opposite-readings-of-the-same-word.md) preserves all signed matrix values at the geometric place and each prime when one side is replaced by an independent word. The old finite marked carrier and same-side comparisons are not recovered.
 
 **OVERLAP33: exact gluing on the repaired OR3/K carrier (Outstanding, scoped).** [The joint return tag](../research/foundations-rebuild/gluing-overlapping-marked-receivers.md) works with the original probe bits, at every prime and depth. At 2 and 5 separate receiver agreements can fail to combine. No theorem for arbitrary carriers or overlaps across different chart types is inferred.
+
+**Effective depths of overlapping OR3/K flags (Euler’s team; Substantial, scoped).** [The exact comparison](../research/foundations-rebuild/effective-clocks-for-overlapping-receiver-flags.md) counts the missed index using the common kernel parameter at the actual named depths. One digit is missed at 7 for the overlap through receiver 4, with no extra digit at 2. The defect group does not split off or survive as an independent inverse-limit coordinate. No new carrier or determinant jet is claimed.
 
 **CYCLIC35: higher consistency on the fixed OR3/K carrier (Outstanding, scoped).** [The weighted cycle test](../research/foundations-rebuild/different-receiver-overlaps-and-the-cycle-obstruction.md) is exact for varying receiver overlaps; pairwise agreement can miss a genuine all-cover obstruction. No new claim on moving charts.
 
@@ -497,3 +499,5 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **General actual power-cut assembly (Euler’s team; Outstanding, scoped).** [Sublinear assembly](../research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md) holds at each fixed prime for AP-007.24b and the standard AP-007.24c rectangular windows on prescribed subexponentially many row blocks. All-cap raw containment, conditional convolution and component-dependent depth give the projected deficiency comparison. No common input frame is assumed. The within-block determinant/profile comparison is still open. The additional pure-scalar moment controls are not separate counted results.
 
 **External source comparison (Le Blanc, SHTUKA I v2 Theorem 11.4 and II v2 §44).** [Endpoint coefficient content](../research/condensed-witt/one-letter-endpoint-content.md) imports the published content formula only for the existing Adams-fixed one-letter unit. It distinguishes ordinary gcd, ghost-order conductor, inverse denominator, and the original weight-two Smith profile; the full lower-union dyadic check retains the nilpotent marker. No native overlap is reconstructed. Recorded as an externally sourced benchmark, separately from original project results.
+
+**Coherent marked minors within row blocks (Euler’s team; Outstanding, scoped).** [One column allocation](../research/foundations-rebuild/coherent-marked-minors-in-the-row-blocks.md) controls the actual finite prime losses while preserving the original profile on certified scalar cells and the prescribed four-letter products. The universal subset bound fails in any determinant-one metric; control of the selected subsets is open for general mixed cuts.

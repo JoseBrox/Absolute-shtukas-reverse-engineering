@@ -53413,6 +53413,294 @@ stated properties. No local lengths or determinant estimate are built
 into this grading. Those must be supplied by a compatible arithmetic
 construction.
 
+\section{Effective precision for overlapping marked receiver
+flags}\label{proof-effective-clocks-for-overlapping-receiver-flags-1885951912}
+
+Source:
+\texttt{research/foundations-rebuild/effective-clocks-for-overlapping-receiver-flags.md}
+
+\subsection{Which common receiver readings suffice to glue two
+flags?}\label{proof-effective-clocks-for-overlapping-receiver-flags-1885951912--which-common-receiver-readings-suffice-to-glue-two-flags}
+
+On the fixed repaired OR3/K carrier, specifying the precision separately
+at each marked receiver gives an exact criterion for combining two
+overlapping sets of readings. The decisive precision is not the literal
+depth of the shared receiver: it is how much that reading determines of
+the common return-kernel parameter.
+
+\subsubsection{1. Mixed-depth return
+tags}\label{proof-effective-clocks-for-overlapping-receiver-flags-1885951912--1-mixed-depth-return-tags}
+
+Fix a prime \(p\) and an ambient depth \(d\), and set
+\(R_h=\mathbf Z/p^h\mathbf Z\), with \(R_0=0\). A profile \(S\) gives a
+depth \(\ell_{S,j}\le d\) at each receiver \(j=0,\ldots,5\); depth zero
+means no reading. Use the actual signed return \(H_{\rm fix}\) and
+stable integral marks of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/gluing-overlapping-marked-receivers.md}{the
+overlap theorem}, §§1--3. The projection of its integral kernel to the
+mark group is exactly \[
+  \left\langle e_b,\; 7\left(e_a+2\sum_{j=0}^5y_j e_{f_j}\right)\right\rangle,
+  \qquad y=(2,9,-37,17,-7,83).
+\] Use the coordinates \(a,c=f_0-4a\) at receiver 0; this is an integral
+unimodular change of value coordinates. The independent kernel generator
+\(e_b\) removes the mark \(b\). Thus the remaining value group \(V_S\)
+has one \(R_{\ell_{S,j}}\) for each \(j>0\), and two such coordinates
+for \(j=0\). Write \(g_S(t)\) for the residual kernel value: it has
+coordinates \(w_jt\bmod p^{\ell_{S,j}}\) at \(f_j\) or \(a\), and zero
+at \(c\), where \(w_0=7\) and \(w_j=14y_j\) for \(j>0\). The return tag
+is \(Q_S=V_S/g_S(R_d)\). This uses the native marks, not a division by a
+nonunit in a finite ring.
+
+The actual return group maps onto \(Q_S\) by the stable integral
+readers. The overlap criterion applies at each specified depth: after
+imposing equality of the separately named probe values at those depths,
+equality of tags is equivalent to finding actual witnesses that agree on
+all those raw receiver coordinates. Indeed, the joint gauge value lifts
+to an integral return-kernel witness, and the remaining difference at
+each receiver is removed by a supported mark-zero radical. This is the
+fixed-carrier instance of the adjustment in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/mixed-depth-sharing-between-rebuilt-or3-charts.md}{the
+mixed-depth comparison}, with identity comparison on the physical
+readers. At 2, this statement keeps the original probes and the
+distinction between reducing an ambient witness and solving afresh at a
+smaller depth.
+
+\subsubsection{2. Exactly when the two tag conditions
+suffice}\label{proof-effective-clocks-for-overlapping-receiver-flags-1885951912--2-exactly-when-the-two-tag-conditions-suffice}
+
+For profiles \(A,B\), put \(U=A\vee B\) and \(C=A\wedge B\) using
+coordinatewise maximum and minimum. Define the effective parameter depth
+of a profile by \[
+             L_S=\max_j (\ell_{S,j}-v_p(w_j))_+ .
+\] Then with \(l=\min(L_A,L_B)\) there is a canonical exact sequence \[
+ 0\longrightarrow p^{L_C}R_l\longrightarrow Q_U
+  \longrightarrow Q_A\times_{Q_C}Q_B\longrightarrow 0 .
+\] In particular, testing the two tags separately misses a factor
+\(p^{l-L_C}\) in the index of the actual simultaneous matching
+condition. The two tests suffice exactly when their common readings
+determine the kernel parameter to the smaller of the two effective
+depths.
+
+To prove this, the literal coordinates identify
+\(V_U=V_A\times_{V_C}V_B\), since for each coordinate the larger depth
+reduces to the smaller. The cyclic group \(g_S(R_d)\) is identified with
+\(R_{L_S}\) by its parameter: the kernel of \(g_S\) is \(p^{L_S}R_d\).
+Given compatible quotient classes for \(A,B\), choose representatives.
+Their difference over \(C\) is a gauge value. Lift its parameter to
+\(R_d\) and adjust one representative, then glue them in \(V_U\). This
+proves surjectivity. A kernel class restricts to gauge parameters
+\(t_A,t_B\), which agree modulo \(p^{L_C}\). Its image under the inverse
+of the asserted kernel identification is \(t_A-t_B\bmod p^l\). Changing
+the \(U\)-representative shifts both by the same parameter, so the
+difference is well defined. Every such difference is obtained by using
+the parameters \((\delta,0)\), and difference zero means the two
+parameters lift to one modulo \(p^{L_U}\). These are precisely the
+classes that vanish in \(Q_U\). All statements compare tags with the
+probe conditions held fixed.
+
+\subsubsection{3. A shared receiver that misses one digit at every
+depth}\label{proof-effective-clocks-for-overlapping-receiver-flags-1885951912--3-a-shared-receiver-that-misses-one-digit-at-every-depth}
+
+Take \(A=\{1,4\}\), \(B=\{2,4\}\), each with constant depth \(h\) on its
+support. Their nonempty intersection is receiver 4. At 7, the two
+effective depths are \((h-1)_+\), but the common depth is \((h-2)_+\),
+since \(w_1=126,\ w_2=-518,\ w_4=-98\). The index is exactly 7 for
+\(h\ge2\). At 2 the three effective depths are all \((h-1)_+\), so there
+is no extra index.
+
+For a literal witness at 7 use the supported stable reader \(D_4\) at
+receiver 1 from
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/different-receiver-overlaps-and-the-cycle-obstruction.md}{the
+cycle comparison}, §3, multiplied by \(126\cdot 7^{h-2}\), and compare
+its return with zero. It has all probes zero. The differences on \(A,B\)
+can be covered by parameters \(7^{h-2},0\), respectively: the induced
+value at receiver 4 is zero modulo \(7^h\) in both cases. Their
+parameter difference is nonzero modulo \(7^{h-1}\), so the return does
+not match on the union. This distinguishes failure of joint matching
+from failure at the common receiver itself.
+
+The order-seven kernel in this example is not a direct summand: its
+generator is the class of \(126\cdot7^{h-2}e_{f_1}\), which lies in
+\(7Q_U\). An order-seven direct summand could not lie there. Under
+reduction from depth \(h+1\) to \(h\), the corresponding generator maps
+to zero. The missing digit is therefore visible at every finite depth
+but does not give a new compatible \(7\)-adic coordinate. In this
+example the maps on inverse limits are isomorphisms: for each \(h\),
+lift a compatible target at depth \(h+1\) and reduce to \(h\),
+independently of the lift since its ambiguity is killed. These
+prescribed lifts commute with reduction.
+
+The comparison is exact on this named fixed carrier and does not assume
+extra restrictions on raw witnesses. It neither supplies normalized
+determinant jets nor constructs a new carrier.
+
+\section{Coherent marked minors within the prescribed row
+blocks}\label{proof-coherent-marked-minors-in-the-row-blocks-ac32b843f5}
+
+Source:
+\texttt{research/foundations-rebuild/coherent-marked-minors-in-the-row-blocks.md}
+
+\subsection{A single marked basis for the real and prime comparisons in
+row
+blocks}\label{proof-coherent-marked-minors-in-the-row-blocks-ac32b843f5--a-single-marked-basis-for-the-real-and-prime-comparisons-in-row-blocks}
+
+The
+\hyperref[proof-assembling-the-blocks-of-an-actual-power-cut-816b7924c6]{assembly
+theorem} bounds the cost of joining the actual projected images. It does
+not choose the columns that pay the determinant \emph{inside} each
+block. This note gives one such allocation on certified scalar cells and
+on the independent four-letter half-cut charts of
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14]{AP-007.20d}.
+It does not realize a common scalar law for arbitrary incompatible cuts.
+
+\subsubsection{1. One basis, before
+projection}\label{proof-coherent-marked-minors-in-the-row-blocks-ac32b843f5--1-one-basis-before-projection}
+
+Let \(C\) be an integral coefficient matrix of height \(M\), and let
+\(L\) be the lattice spanned by the actual active columns on one scalar
+cell. Partition the original rows into sets \(T\). Starting from a
+preferred independent set of active columns, extend it to an active
+basis of \(L_{\mathbf Q}\), then complete to an \(M\)-element basis by
+\(k=M-\operatorname{rank}L\) coordinate unit vectors. Expand its nonzero
+determinant along the row sets \(T\). A nonzero summand assigns each
+chosen column to exactly one row set; the projected lists are
+independent and span those row sets. In each block retain the assigned
+active columns, enlarge to the rank of \(L_T=\pi_T L\) using actual
+projected active columns, then complete using a subset of the padding
+axes assigned to that block. This is possible because the original
+active list and assigned axes already spanned it. In total at most \(k\)
+actual columns were inserted locally and at most \(k\) padding axes
+survive. In particular no block chooses its entire profile
+independently.
+
+Let \(K_T\) be the resulting square integer matrix, with \(k_T\) of the
+axes surviving and \(A_T\) its multiset of actual column labels. For
+\(h\ge1\) set \(e_{p,h}(L_T)=h\operatorname{rank}L_T-
+\operatorname{length}((L_T)_h)\), using the raw reduced image. The
+integer \([\operatorname{sat} L_T:L_T]\) divides \(\det K_T\): take an
+ambient unimodular basis adapted to the saturated lattice, then put the
+actual active columns before the remaining axes. The resulting block
+triangular determinant has the selected active sublattice index as a
+factor. Thus the same determinant bounds the clipped Smith loss at every
+\(p,h\). No change of basis is used in the real computation.
+
+Give each original column a positive price \(z_i\), and put
+\(G=C\operatorname{diag}(z_i)C^{\mathsf T}\). Applying Cauchy--Binet
+after adding the axes with price \(\varepsilon\) gives, for any finite
+set of primes \(S\), \[
+ 2\sum_{p\in S}\log p\, e_{p,h}(L_T)
+   + \sum_{i\in A_T}\log z_i
+ \le \log\det(G[T,T]+\varepsilon I)+k_T\log(1/\varepsilon).
+\] Indeed the Cauchy--Binet sum contains the single term
+\((\det K_T)^2\prod_{i\in A_T}z_i\,\varepsilon^{k_T}\). At this finite
+stage the sum may include all primes, because they are supported on the
+integer determinant being used.
+
+For powers of a certified scalar cut, the actual raw images are the
+cellwise reductions of these same named lists, as in
+\hyperref[proof-raw-images-on-a-primitive-cut-grid-d98eee1eef]{the
+primitive-grid comparison}. A reference basis comes by taking one
+score-maximizing basis at each independent slot and multiplying the
+choices. At a differentiable supporting direction the expected incidence
+and endpoint scores of a uniformly drawn chosen column are the stated
+derivatives of the normalized rank volume: differentiate the maximum of
+the finitely many basis scores, with difference quotients dominated by
+their integrable coordinate maxima. The resulting product basis has
+\(M=m^N\) elements and contains on average all but \(O(M/\sqrt N)\) that
+pass the actual rectangular thresholds and, if imposed, their frequency
+windows. For the thresholds in
+\hyperref[proof-rectangular-cuts-at-one-supporting-direction-5793f31731]{AP-007.24c},
+this follows by the variance bound for the independent scores and
+finite-alphabet counts. Use the passing columns as the preferred
+independent set. The total change of price from deletions and insertions
+is \(O(N)\) per changed column. With product prices and
+\(\varepsilon=e^{-cN}\) smaller than the minimum eigenvalue of the
+product Gram matrix by an exponential factor, padding and the real
+perturbation therefore cost \(o(NM)\) in expectation. Summing the finite
+estimate over the prescribed blocks gives the same aggregate profile as
+the original basis up to \(o(NM)\) in price, not a simultaneous
+realization of the optimizer of every block. The real block estimate and
+the fixed-prime assembly theorem then apply in their existing regimes.
+This passage uses a certified joint scalar law on the actual marks (for
+example the two-frame laws on independent ends); no such law is asserted
+for three unrelated flags on one support.
+
+\subsubsection{2. A finite comparison without a common scalar
+cell}\label{proof-coherent-marked-minors-in-the-row-blocks-ac32b843f5--2-a-finite-comparison-without-a-common-scalar-cell}
+
+Take \(k\) independent AP-007.20d factors and set \(D=2^k\). In each
+factor a given label uses a named half-line, the whole factor, or zero.
+The literal half-line generators are \(e_1,e_2,e_1+e_2\), and for a
+whole factor use \(e_1,e_2\). A square nonsingular typed list has
+columns \(b_i\otimes u\), where \(b_i\) is the original coefficient
+column and \(u\) is a chosen product generator of its marked input.
+Split the rows by coefficient coordinates only; keep all \(D\) physical
+coordinates in each block. A nonzero block Laplace term assigns the
+\emph{same} typed columns to these blocks. Let \(B_T\) be the original
+coefficient matrix projected to block \(T\), let \(m_T\) be its number
+of rows and let \(k_{Ti}\) be the multiplicity of label \(i\) in the
+allocated square minor \(L_T\). Put \(d_{Ti}=k_{Ti}/D\); then
+\(\sum_i d_{Ti}=m_T\) and summing over \(T\) preserves the original
+typed multiplicities exactly.
+
+For positive prices, put
+\(G_T=B_T\operatorname{diag}(z_i)B_T^{\mathsf T}\). Whitening the
+coefficient factor by \(G_T^{-1/2}\) gives leverage
+\(\lambda_i=z_i b_{Ti}^{\mathsf T}G_T^{-1}b_{Ti}\), with
+\(\sum_i\lambda_i=m_T\). In the Euclidean physical coordinates the
+square norm of the whitened column is \(w_i\lambda_i/z_i\), with
+\(w_i\le 2^{s_i}\) if \(s_i\) factors are half-lines. There are at most
+\(D/2^{s_i}\) available typed columns of label \(i\). Hadamard and the
+weighted inequality
+\(\sum_{i:k_{Ti}>0}d_{Ti}\log(\lambda_i/d_{Ti})\le0\) give \[
+ \frac{2}{D}\log|\det L_T|
+ \le \log\det G_T-\sum_i d_{Ti}\log z_i
+       -\sum_{i:k_{Ti}>0}d_{Ti}\log\frac{D}{k_{Ti}w_i}.
+\] The last sum is a nonnegative saving. The primitive AP-007.20d
+coordinates identify the raw prime loss of the selected square minor
+with its clipped Smith loss divided by \(D\). Adding the other original
+projected columns cannot increase this deficit, since the selected
+square already has full rational rank. Thus the same numerical bound
+pays the fixed rectangular losses, not just abstract minors of a
+substitute coefficient matrix.
+
+For a marked test with two independent four-letter factors, number the
+vectors \(e_1,e_2,e_1+e_2\) by \(0,1,2\). Use eight columns described by
+triples (coefficient, first half-line, second half-line): \[
+ (021,\ 111,\ 201,\ 012,\ 000,\ 122,\ 110,\ 220).
+\] The expanded \(8\times 8\) array has determinant \(-2\). With the
+same two marked half-lines and the first coefficient changed to
+\((a,b)^{\mathsf T}\), its determinant is \(b-2a\). The other seven
+columns have a unit minor, so for any odd prime \(p\) choosing
+\((a,b)=(1,2+p^j)\) gives raw loss \(\min(h,j)/4\). The separate
+endpoints have unit minors using columns \(2345\) and \(2346\),
+respectively, and the nonzero ordinary coefficient minors remain units
+at \(p\). This exhibits a mixed loss invisible to each marginal; it does
+not assert that this rectangle itself is a Gaussian supporting cut.
+
+\subsubsection{3. The limitation on the physical wedge
+estimate}\label{proof-coherent-marked-minors-in-the-row-blocks-ac32b843f5--3-the-limitation-on-the-physical-wedge-estimate}
+
+The same real proof works with a common determinant-one physical metric
+\(H\) if the selected \(k_{Ti}\)-column matrix \(V_{Ti}\) for each label
+satisfies \(\det(V_{Ti}^{\mathsf T}HV_{Ti})\le (D/k_{Ti})^{k_{Ti}}\):
+apply Hadamard--Fischer by labels, then the same leverage estimate. It
+is not possible to impose this on every subset of every named product
+basis in large powers. In one factor the covectors
+\(e_1^*,e_2^*,e_1^*-e_2^*\) are omitted axes of inverses of named-pair
+bases, up to signs. The covariance of the uniform law on these three
+covectors is \(Q_0=\tfrac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\). In
+\(k\) factors the mean squared dual norm of their products is
+\(\operatorname{tr}(H^{-1} Q_0^{\otimes k})\ge(2/\sqrt3)^k\) by the
+arithmetic--geometric mean inequality for eigenvalues. Each such norm
+squared is the \((D-1)\)-column Gram determinant obtained by omitting
+the corresponding axis of a unimodular product basis, by the
+complementary minor identity. For \(k\ge7\) some such determinant
+exceeds \(e\), whereas \((D/(D-1))^{D-1}<e\). Thus the next estimate
+must use \emph{which} subsets the actual selection gives, not impose the
+inequality on all possible ones. This does not disprove the general
+mixed determinant inequality.
+
 \chapter{Bibliography and references}\label{bibliography}
 
 \section{Bibliography and provenance · AP-007 rebuild
