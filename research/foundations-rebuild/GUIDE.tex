@@ -1920,6 +1920,47 @@ of the four sign regions, not on one product rectangle. The proof still
 needs suitable reference lists of actual marked generators, which are
 not known for all cuts.
 
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/directed-transport-between-companion-flags.md}{directed
+comparison} weakens the requirement that the left output flags agree.
+Take a right input below its cutoff and express it in the chosen right
+summands. In a summand whose right score is higher, there is room to
+lower the threshold required of the left input. In the coupled example
+the right score allowance must be at least as large as the left
+threshold difference. Just below that value an original input
+contributes strictly more rank than the proposed section sees.
+
+A
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/partial-bump-on-a-cyclic-marked-section.md}{cyclic
+example} distinguishes two ways to justify retaining the original
+section. Raising every negative score to zero introduces an extra
+direction, so the full change is not valid. Raising each negative score
+only part of the way preserves the actual output span at each threshold
+and still gives enough room to estimate losses in large powers. In this
+example the left flags are genuinely unequal, and the proof gives the
+exact rates at 2 and 7. There is no construction yet for general cycles.
+
+One can also
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/conditional-heights-of-original-column-images.md}{order
+the original columns} and, for each, retain only the quotient of its
+input that contributes something not spanned by earlier columns. This
+removes redundant directions without making separate choices at each
+prime. The target lattice volumes telescope. The remaining quantity is
+the covolume of each surviving source quotient, the volume of a
+fundamental region for its lattice. Bounding those still requires
+genuine information about the original integral generators.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/original-chart-lines-and-score-refinement.md}{original-chart
+obstruction} gives a reason this information is hard to find. In one
+actual Gaussian example, each original chart line contains points with
+scores below the required threshold. No nonzero whole line lies in the
+cut. In the fixed symmetric metric even the shortest underlying chart
+vector is too long for the proposed bound. Refining the right sign
+regions by additional score bands repairs the whole-line difficulty on
+that side. It does not construct short generators for arbitrary
+incompatible cuts.
+
 \clearpage
 
 \section{Returning to the sixteen
@@ -1972,6 +2013,18 @@ both calculations. In one example at 7, the second calculation sees an
 extra digit modulo \(7^2\), while solving afresh first sees it modulo
 \(7^6\). The older finite-depth solutions account for that digit in the
 intervening quotients. The two calculations agree at 2.
+
+A deeper ambient modulus need not help if one receiver is always read to
+a
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md}{fixed
+shallow precision}. In the marked pair, this can make the extra digit at
+2 survive every direct reduction, although testing all receivers at the
+common ambient depth removes it. With
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md}{three
+linked charts}, the shortest effective edge controls how many depths are
+needed to see the new part. Removing any one edge erases this
+discrepancy. The proof uses the actual signed receiver maps and does not
+infer a new obstruction for all cycles.
 
 \subsection{A comparison in rank 456}\label{a-comparison-in-rank-456}
 

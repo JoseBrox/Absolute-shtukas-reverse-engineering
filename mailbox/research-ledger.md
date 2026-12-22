@@ -507,3 +507,15 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **Gram cost of selected marked columns (Euler’s team; Outstanding, scoped).** [The averaged estimate](../research/foundations-rebuild/the-gram-cost-of-selected-marked-columns.md) pays for actual selected subsets on the supplied reference frames, including a sixteen-letter case with nonrectangular supports. Arbitrary reference-frame coverage is open.
 
 **Fresh and saturated marked predecessors (Euler’s team; Substantial, scoped).** [The reduction formula](../research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md) gives exact finite predecessors and a sharp delay with the current raw stage fixed. This is separate from the comparison of two overlap profiles and does not replace the current literal gluing by saturation.
+
+**Directed transport (Euler’s team; Outstanding, scoped).** [Score allowance between unequal companions](../research/foundations-rebuild/directed-transport-between-companion-flags.md) is exact for the specified transport criterion and sharp on the coupled terminal example. It does not give transport on arbitrary moved flags.
+
+**Quotient heights of the original columns (Euler’s team; Substantial, scoped).** [Ordered projections of the actual witnesses](../research/foundations-rebuild/conditional-heights-of-original-column-images.md) avoid reference overcoverage and separate real quotient heights from finite prime losses. The bound required for arbitrary original short spans remains open.
+
+**Literal receiver depths and grades (Euler’s team; Substantial, scoped).** [The unequal-clock comparison](../research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md) shows a dyadic digit persisting along a genuine mixed-clock path, even though it vanishes at common depth.
+
+**Three-pole consecutive grades (Euler’s team; Substantial, scoped).** [The exact cycle transition](../research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md) retains the pinned named receivers and fixed raw stage. No discrepancy remains after removing any edge of this cycle.
+
+**Whole chart lines versus actual score cuts (Euler’s team; Substantial, scoped).** [The obstruction and right-hand refinement](../research/foundations-rebuild/original-chart-lines-and-score-refinement.md) bound what the original chart supplies in one Gaussian family. This does not exclude retaining primitive intersections of the original labelled generators.
+
+**Partial bump in a cyclic marked section (Euler’s team; Outstanding, scoped).** [The cyclic test](../research/foundations-rebuild/partial-bump-on-a-cyclic-marked-section.md) has unequal rational companions and exact prime rates after a proportional score improvement, although the full improvement changes the spanned outputs. This is not a classification of arbitrary cycles.
