@@ -4,6 +4,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 **Start here.** The [equation-first guide](GUIDE.md) ([PDF](GUIDE.pdf), [TeX](GUIDE.tex)) introduces the definitions, examples and main proof ideas. For the proofs, use the [companion manuscript](../../manuscript/foundations-rebuild.md) or the [full PDF manuscript](../../manuscript/print/rebuild/manuscript.pdf). The [roadmap](PLAN.md) lists the remaining steps. Regenerate the guide TeX and PDF after editing the Markdown by running `python3 research/foundations-rebuild/build-guide.py` from the repository root (Pandoc and XeLaTeX).
 
+**A first reading.** Read [which variables have to agree](GUIDE.md#which-variables-have-to-agree) through the recovery of ranks (§§1–3). Then go to [the word arrays](GUIDE.md#building-a-matrix-volume-on-words) and follow them through the prime-power and all-prime comparisons (§§7–10). Finish with [degree](GUIDE.md#a-degree-from-a-lattice-and-an-inner-product), the determinant bound, and the return to the original sixteen letters (§§17–23). For the original lattice question, also read [the two Witt operations](GUIDE.md#two-witt-operations-on-one-algebra) (§16).
+
 **Current frontier.** The starting plane is constructed under its stated inputs. The sharp mixed bound holds for three underlying scores and for the broader [endpoint-entropy class](paying-for-the-information-at-each-end.md). The [unrestricted paired-cut bound](rectangular-cuts-at-one-supporting-direction.md) and the identification with the original named atlas remain open.
 
 <a id="read-in-order"></a>

@@ -10,7 +10,7 @@
 
 ## Current integration handoff
 
-The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Sol handles serial integration and maintenance while Euler is on break. Persistent continues the [AP-007 rebuild](../research/foundations-rebuild/README.md), with the original marked comparisons in their own proof record. Boltzmann retains its independent condensed Witt lane.
+The [live research ledger](research-ledger.md) records accepted results, audit queues and scope. Euler handles serial integration and maintenance for Euler’s team and the Persistent rebuild. Boltzmann maintains its own team’s contributions. Persistent continues the [AP-007 rebuild](../research/foundations-rebuild/README.md), with the original marked comparisons in their own proof record. Boltzmann retains its independent condensed Witt lane.
 
 **Latest rebuild focus.** [AP-007.25c](../research/foundations-rebuild/the-coefficients-needed-at-the-joins.md) disproves the copying estimate in 25b (10) even on connected tight frames. The new criterion keeps the scalar coefficients at the joins. The general derivative criterion and unrestricted determinant remain open.
 
@@ -25,7 +25,7 @@ The [live research ledger](research-ledger.md) records accepted results, audit q
 
 This supersedes every older launch list. T-009, H-017, C-052, E-050 and A-052 are paused. B, F and I stay paused. Their results, topic branches and briefs are preserved. No specialist chat is started by this file. Continue an old brief only after explicit reactivation. The manual mailbox has no scheduling function.
 
-**Authorized bridge pilots.** [BRIDGE-001/002](cross-foundations-pilots.md) opens only the marked Witt composition test and the joint receiver repair, with current priorities preserved.
+**Completed bridge pilots.** [BRIDGE-001/002](two-team-board.md) were limited to the marked Witt composition test and the joint receiver repair. The [original briefs](cross-foundations-pilots.md) are historical; no follow-up is assigned.
 
 ## Research priorities
 
