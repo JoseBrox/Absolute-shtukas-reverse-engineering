@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 19145,
+      "bytes": 19263,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "9c2cef92531f202c08ba8a0dff5c6ceb78ce3a35c2126e0d64cff68b56d8d198"
+      "sha256": "a3f399c6c21b40e6619023bebb53b842be6572ab0e0fc9cd788dca40c7fef913"
     },
     {
       "bytes": 18770,
@@ -1422,6 +1422,15 @@
       "sha256": "8225d9fe3011af0b0deb4ec93378060a749749dd1f6e87329d5b7909a3d19ab5"
     },
     {
+      "bytes": 9169,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md",
+      "scope": "repository",
+      "sha256": "10b26af9bc5cd8fa9f16cd4942f23bdcd32004f104c8a26a7494b28d0b56f1b9"
+    },
+    {
       "bytes": 18626,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1431,14 +1440,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "d0445a4c58119312f7bc8d493b3c7ef2b7a0c45905ec8b85887e780615b233f9",
-    "manuscript.pdf": "f81aadb0b331506ca8049adecc4649fd20418f1d35bb2cf947e851e358ab6710",
-    "manuscript.tex": "9cb6cfa338af985b84573f979828254fdda001a768b2ec8f7ea9709cac23aa6c"
+    "combined.md": "87bb3857829d8e76969a9971a03cb3942007c8f7e1332b0238ade621fe6bccdd",
+    "manuscript.pdf": "240f93fc46e197ca3510d85b08ca768a2e75353f7ffe9db041bd78577c89281f",
+    "manuscript.tex": "a0f8ef5c921083986e932f50f0891e9e253688df3d1738da3de5de0e600f8d56"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "f3a72079190431080f6815e00f4b128cf458638785f663fb4f9c7a1d1496823f",
+  "source_digest": "4a17bb87a1cefa342a28d671c673b151ac9041e82a6a96ecc79c37c0ae128f0a",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
@@ -1459,6 +1468,7 @@
     "No immutable GitHub source for research/foundations-rebuild/prime-by-prime-pivots-need-not-balance-together.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/rational-flags-from-finite-equation-windows.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/raw-images-on-a-primitive-cut-grid.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/selecting-a-small-menu-of-row-bases.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md; the current bytes are recorded in sources.json.",

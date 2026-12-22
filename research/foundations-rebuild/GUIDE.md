@@ -704,6 +704,8 @@ One can also [order the original columns](conditional-heights-of-original-column
 
 The [original-chart obstruction](original-chart-lines-and-score-refinement.md) gives a reason this information is hard to find. In one actual Gaussian example, each original chart line contains points with scores below the required threshold. No nonzero whole line lies in the cut. In the fixed symmetric metric even the shortest underlying chart vector is too long for the proposed bound. Refining the right sign regions by additional score bands repairs the whole-line difficulty on that side. It does not construct short generators for arbitrary incompatible cuts.
 
+The [trimmed quotient example](real-covolume-of-a-trimmed-marked-quotient.md) shows that the real covolume cannot be recovered from prime losses and ranks alone. Keep the left readings and the real inner product fixed, and tilt just one cut on the right. Every individual score has the same distribution as before; the ranks and all finite-depth prime losses also stay fixed. However, the portion where a particular preceding column is present changes, and its real volume is different. The proof computes the quotients on the same right score regions at the real place and at the primes. It does not require the incompatible left readings to share a scalar model.
+
 ## Returning to the sixteen letters
 
 A bit lies in $`\mathbb F_2=\mathbb Z/2\mathbb Z`$. Fix one of the four bits of a letter. The others run through $`D=\mathbb F_2^3`$. On $`V=\mathbb Z^D`$ put, for a linear form $`a:D\to\mathbb F_2`$,
