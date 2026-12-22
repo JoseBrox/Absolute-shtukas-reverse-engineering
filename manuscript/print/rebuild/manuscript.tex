@@ -53701,6 +53701,579 @@ must use \emph{which} subsets the actual selection gives, not impose the
 inequality on all possible ones. This does not disprove the general
 mixed determinant inequality.
 
+\section{Exact prime rates for asymmetric marked
+cuts}\label{proof-exact-prime-rates-for-asymmetric-marked-cuts-38e466b54f}
+
+Source:
+\texttt{research/foundations-rebuild/exact-prime-rates-for-asymmetric-marked-cuts.md}
+
+\subsection{Asymmetric shifts in two marked half-cut
+systems}\label{proof-exact-prime-rates-for-asymmetric-marked-cuts-38e466b54f--asymmetric-shifts-in-two-marked-half-cut-systems}
+
+The original labels admit a replacement section at genuinely shifted
+thresholds. Both endpoint triples are incompatible, and the left
+lattices may have different losses at the same prime.
+
+\subsubsection{1. One shifted
+section}\label{proof-exact-prime-rates-for-asymmetric-marked-cuts-38e466b54f--1-one-shifted-section}
+
+Use the three scores \(S_1,S_2,S_3\) from
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14--1-integral-coordinates-from-three-physical-paths]{AP-007.20d,
+§§1--2}. The marginal law is centered normal of standard deviation
+\(\sigma\); each pair is opposite in its common frame. No joint scalar
+law of the triple is used. On the four columns \[
+ C(q)=(e_1,e_2,e_1+e_2,e_1+qe_2),\qquad 0\ne q\in\mathbb Z,
+\] put the scores \((S_1+u,S_2-u,S_3-v,S_1+v)\), where \(u>v>0\). Set \[
+ \begin{aligned}
+ P'&=\{S_1\ge-v\}, & P&=\{S_1\ge-u\}, & Q&=\{S_2\ge u\},\\
+ R&=\{S_3\ge v\}, & R_0&=\{S_3\ge u\}, & H&=P\cap R .
+ \end{aligned}
+\] The opposite-pair rule gives \(P'\oplus R=P\oplus Q=P\oplus R_0=M\)
+generically and at every primitive depth. Restricting the first and
+third splittings gives \(P=P'\oplus H\), \(R=H\oplus R_0\) on those same
+towers. In \(P'\oplus H\oplus Q\), \(R_0\) is the original graph
+\(Q\to P'\oplus H\).
+
+Write \(a_w=\Phi(w/\sigma)\), with \(\Phi\) the standard normal
+distribution function. The strict section on the four labels is
+triangular:
+
+\begin{longtable}[]{@{}lrlr@{}}
+\toprule\noalign{}
+Physical piece & Rank & Labels & Absolute coefficient determinant \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(P'\) & \(a_v\) & \(1,4\) & \(|q|\) \\
+\(H\) & \(a_u-a_v\) & \(1,3\) & \(1\) \\
+\(Q\) & \(1-a_u\) & \(2,3\) & \(1\) \\
+\end{longtable}
+
+An integral target shear clears the \(R_0\) graph using the unit
+\(Q\)-block. The actual strict loss at depth \(n\) is
+\(a_v\min(n,v_p(q))\), before saturation. The generic section is an
+isomorphism. By
+\hyperref[proof-the-entire-prime-loss-of-a-basis-of-cuts-f3c09922ef]{AP-007.23c},
+the individual shift profile is \(d=(a_u,1-a_u,1-a_v,a_v)\). The mean
+score per coefficient row is \((\mathbb E|S+u|+\mathbb E|S+v|)/2\), for
+\(S\sim N(0,\sigma^2)\).
+
+\subsubsection{2. Two ends and their actual supporting
+thresholds}\label{proof-exact-prime-rates-for-asymmetric-marked-cuts-38e466b54f--2-two-ends-and-their-actual-supporting-thresholds}
+
+Use this construction on disjoint right and left supports, with
+independent choices of \(u_h>v_h>0\) for \(h=R,L\). On left arrays
+indexed by the right label \(r\), allow different nonzero integers
+\(q_r\). The original columns are \(b_{ri}=C(q_R)_r\otimes C(q_r)_i\),
+with the corresponding right and left scores. All left arrays give the
+same \emph{generic} output flag at every threshold: left label 4 has
+score \(S_1+v_L\le S_1+u_L\), the score on label 1 in the same frame.
+Consequently \[
+ c_4(q')=(q'/q)c_4(q)+(1-q'/q)c_1
+\] is an allowable rational change in both directions inside the nested
+named cuts. This need not be an integral change at \(p\).
+
+The section is a generic isomorphism by applying the left maps then the
+right map. Let \(F_\beta(t)\subset A_\beta(t)\) be its restricted flag
+inside the full flag at individual shifts \(\beta\), with
+\(\epsilon=\|\beta\|_\infty\). For \(t<-\epsilon\) it fills. Otherwise a
+term with right score below \(-2\epsilon\) has left score at least
+\(t+\epsilon\): expand right through its positive section and retain the
+left threshold by equality of the left flags. A term with left score
+below \(-2\epsilon\) is replaced through the positive left section at
+the same right label. Apply these steps on per-column rectangle grids
+and pass to ranks. The remaining off-section contributions are in the
+images \(K\) of endpoint bands \([-2\epsilon,0)\), of rank
+\(O(\epsilon)\). At zero shift this gives \(A_0=F_0\), hence \[
+ F_\beta(t)\subset A_\beta(t)\subset
+ (F_\beta(t)+K)\cap F_\beta(t-2\epsilon).
+\] Modularity bounds the integrated excess by
+\(2\epsilon r(K)=O(\epsilon^2)\), uniformly near the chosen scales. The
+section gives joint supporting data (\(m=4\)) \[
+ \rho_{ri}=d^R_r d^L_i/m,\qquad
+ \alpha_h=\big(\mathbb E|S_h+u_h|+\mathbb E|S_h+v_h|\big)/2 .
+\] Here \(\rho\) is the normalized individual column profile, and
+\(\alpha\) is the derivative in the two endpoint scales.
+
+\subsubsection{3. Paying the projected blocks on one
+profile}\label{proof-exact-prime-rates-for-asymmetric-marked-cuts-38e466b54f--3-paying-the-projected-blocks-on-one-profile}
+
+A product sector \(\omega\) has rank \(\theta_\omega\) and square
+nonsingular coefficient matrix \(C_\omega\): in each slot take the
+indicated right pair and the left pair for each of those right labels. A
+nonzero generalized Laplace term assigns its distinct original columns
+to prescribed row blocks, giving nonsingular minors \(C_{\omega,t}\).
+Hence
+\(d_{t,\mathbf i}=\sum_{\omega:\mathbf i\ {\rm assigned\ to}\ t}\theta_\omega\)
+sums across blocks to the stipulated product profile.
+
+Successive projections of the triangular raw map give length at least
+the sum of its diagonal lengths. The common-depth defect is at most
+\(\sum_\omega\theta_\omega v_p(\det C_{\omega,t})\); this does not
+assert equality with separately clipped indices.
+
+For one endpoint set \(b=r(H)\) and use capacities \(\lambda_H=b\),
+\(\lambda_{P'}=\lambda_Q=1-b\). Each original label belongs to sectors
+whose capacities sum to at most one by the table. Use products of these
+capacities over the endpoints and slots. For positive word prices
+\(z_{\mathbf i}\), let \(G_{\omega,t}\) be the Gram matrix of the
+allocated sector columns at those prices, and \(G_t\) the full block
+Gram. Then \(G_t\succeq\sum_\omega\lambda_\omega G_{\omega,t}\).
+Concavity of \(\log\det\), applied to
+\((\lambda_\omega/\theta_\omega)G_{\omega,t}\), yields, for any fixed
+finite prime set \(\mathcal S\), \[
+ 2\sum_{p\in\mathcal S}\log p\, e^{\rm strict}_{p,n,t}
+ \le \log\det G_t-\sum_{\mathbf i}d_{t,\mathbf i}\log z_{\mathbf i}
+       -m_t\sum_\omega\theta_\omega\log(\lambda_\omega/\theta_\omega).
+\] The saving per endpoint and slot is \((1-b)h(a_v/(1-b))>0\), where
+\(h\) is binary entropy. It is not the full sector entropy, since some
+labels occur twice.
+
+For the
+\hyperref[proof-rectangular-cuts-at-one-supporting-direction-5793f31731]{actual
+rectangular windows}, intersect each allocated primitive piece with its
+original word cut before applying the map. The one-label laws are
+truncated normals: on label 1 the pieces are the upper part and band
+\([-u,-v]\); on label 3 they are the band \([v,u]\) and upper part, by
+the pair law. Choose a sector with weight \(\theta_\omega\), then a
+uniform active label; this gives the exact profile, with products across
+slots. The centered score and frequency laws have moment bounds
+\(e^{Cs^2}\) near zero. The total discarded rank across the disjoint
+allocation is \(O(M_N e^{-cN\eta_N^2})\), so at \(\eta_N\ge2N^{-1/8}\),
+\(n_N=\lceil N^{5/4}\rceil\) the length error is \(o(NM_N)\). This
+bounds the rank-correct defect from above for a fixed finite prime set.
+The padded orbit's limiting rate uses AP24c §4; no finite-depth equality
+under padding is asserted.
+
+\subsubsection{4. Exact limiting prime rate with unequal left
+indices}\label{proof-exact-prime-rates-for-asymmetric-marked-cuts-38e466b54f--4-exact-limiting-prime-rate-with-unequal-left-indices}
+
+For a fixed prime \(p\), let \(I_0\) be the base strict raw image and
+\(I_\tau\) the widened raw image obtained by allowing each endpoint
+score to be at least \(-\tau\). For all depths \(I_0\) contains
+\(p^{H_p}\) times the full target, where one may take
+\(H_p=v_p(q_R)+\max_r v_p(q_r)\) by the two successive section maps. In
+a product write \(I_\tau^{[N]}\) for the \emph{raw image of the tensor
+map on product primitive source cuts}, not the finite-level intersection
+product of nonprimitive output images.
+
+Bumping each endpoint score to its positive part leaves the generic
+output flag unchanged. At positive thresholds replace a term on the
+negative right by its positive right section while retaining the left
+threshold, or replace a term on the negative left in its own right
+label. At nonpositive thresholds the strict section fills. The
+disjoint-grid convolution proof of
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--2-geometric-concentration-and-the-upper-estimate]{AP-007.24b
+§2} therefore gives the same output law for the bumped sums; upper-cut
+atoms are kept. For fixed \(\tau>0\), put
+\(K_N=\lceil(2N\eta_N+N^{3/4})/\tau\rceil=o(N)\). An admitted input with
+more than \(K_N\) slots having an endpoint below \(-\tau\) lies in a
+single bumped sum tail at \(N(\alpha_R+\alpha_L)+N^{3/4}\). The output
+rank of that exceptional list is \(O(M_N N^{-1/2})\) by the output
+variance bound. All other admitted inputs lie in the join of products of
+the widened cuts with at most \(K_N\) relaxed slots.
+
+Multiplying these latter images by \(p^{H_pK_N}\) puts them in
+\(I_\tau^{[N]}\). Replace one relaxed slot at a time, applying the
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--1-statement]{primitive-factor
+image rule} with the other primitive \textbf{source} slots; the
+replacement witnesses remain sums of products of those cuts. This also
+proves \(p^{NH_p}\mathrm{full}\subset I_\tau^{[N]}\). At depth
+\(n_N>NH_p\) the product index formula thus gives an uncapped deficit
+\(Nm^{N-1}\delta_p(I_\tau)\). The multiplication costs at most
+\(H_pK_N M_N\) in length. The exceptional list and the missing generic
+rank each cost \(O(n_N M_NN^{-1/2})\). After division by \(Nm^{N-1}\)
+all three costs vanish. This proves the lower limit
+\(\ge\delta_p(I_\tau)\). At the single base depth \(H_p\) the widened
+strips have \(O(\tau)\) rank, so \(\delta_p(I_\tau)\to\delta_p(I_0)\) as
+\(\tau\downarrow0\). The strict-section upper bound from §3 proves
+equality.
+
+By the two successive product section maps, \[
+ \boxed{\Delta_p=2a^R_v\,v_p(q_R)
+       +a^L_v\sum_r d_r^R\,v_p(q_r).}
+\] Taking the primewise limits gives a finite-support all-prime sum.
+This does not imply uniform summability of moving-prime errors at finite
+depth.
+
+\subsubsection{5. Exact example and
+boundary}\label{proof-exact-prime-rates-for-asymmetric-marked-cuts-38e466b54f--5-exact-example-and-boundary}
+
+For \((a^R_u,a^R_v)=(7/8,3/4)\), \((a^L_u,a^L_v)=(5/6,2/3)\), \(q_R=2\),
+and \(q_r=(2,7,2,7)\), the right profile is \((7/8,1/8,1/4,3/4)\). Thus
+\(\Delta_2=9/4,\ \Delta_7=7/12\), with zero at all other primes. The
+intermediate bands have positive rank and the left losses differ at the
+same prime.
+
+The old zero-half section has endpoint mean \(\mathbb E|S|\) because its
+shifts average to zero, strictly below
+\((\mathbb E|S+u|+\mathbb E|S+v|)/2\). Chernoff bounds its retained rank
+in the true windows by an exponentially small fraction.
+
+In the reverse left order, normal tail ratios make the label 4 cut
+larger than the sum of the other cuts at high thresholds. Quotienting by
+that sum leaves a positive-rank contribution on \(e_1+qe_2\), which
+depends on \(q\). Thus equality of the generic flags is not implied by
+the zero-threshold section alone.
+
+\section{The Gram cost of the selected marked
+columns}\label{proof-the-gram-cost-of-selected-marked-columns-8a7ef5d563}
+
+Source:
+\texttt{research/foundations-rebuild/the-gram-cost-of-selected-marked-columns.md}
+
+\subsection{The Gram cost of the selected column
+subsets}\label{proof-the-gram-cost-of-selected-marked-columns-8a7ef5d563--the-gram-cost-of-the-selected-column-subsets}
+
+One marked determinant supplies all row-block minors at the inherited
+column profile. Its aggregate price can be sublinear even when an
+individual subset exceeds its budget. The example uses original power
+cuts with nonrectangular marked sections.
+
+\subsubsection{1. One selection and its weighted
+determinant}\label{proof-the-gram-cost-of-selected-marked-columns-8a7ef5d563--1-one-selection-and-its-weighted-determinant}
+
+Work in a physical space of dimension \(D\) with a fixed positive
+definite metric \(H\) of determinant one. Suppose an actual integral
+section is given by a square nonsingular matrix in \(mD\) rows. Its
+selected columns have the form \(b_i\otimes u\), where \(b_i\) is the
+original coefficient column of label \(i\), and \(u\) belongs to an
+integral reference frame of rank \(r_i\) with physical Gram matrix
+\(K_i\). Write \(q_i\le r_i\) for the number selected at label \(i\).
+
+Partition the unchanged coefficient coordinates into blocks \(t\), of
+sizes \(m_t\), each retaining every physical coordinate. A nonzero block
+Laplace term allocates the selected columns to nonsingular minors
+\(L_t\). Write \(A_{ti}\) for the subset assigned to block \(t\) from
+label \(i\), and \(k_{ti}=|A_{ti}|\). Thus \(\sum_t k_{ti}=q_i\) and
+\(\sum_i k_{ti}=m_tD\).
+
+At positive column prices \(z_i\), put
+\(G_t=\sum_i z_i b_{ti}b_{ti}^{\,t}\), where \(b_{ti}\) is the
+projection onto block \(t\). Then \[
+ \frac2D\sum_t\log|\det L_t|
+ \le \sum_t\log\det G_t-\frac1D\sum_i q_i\log z_i+\frac{\mathcal E}{D},
+ \tag{1}
+\] where \[
+ \mathcal E=\sum_{t,i}
+ \left(\log\det K_i[A_{ti}]-k_{ti}\log\frac{D}{k_{ti}}\right).
+\] Empty subsets contribute zero. To prove this, whiten the coefficient
+factor by \(G_t^{-1/2}\) and put
+\(\ell_{ti}=z_i b_{ti}^{\,t}G_t^{-1}b_{ti}\). The Gram block of one
+label in the whitened matrix is \((\ell_{ti}/z_i)K_i[A_{ti}]\).
+Hadamard--Fischer bounds the full Gram determinant by the product of
+those block determinants. Since \(\sum_i\ell_{ti}=m_t\), Jensen's
+inequality gives \[
+ \sum_{i:k_{ti}>0}\frac{k_{ti}}D
+       \log\frac{\ell_{ti}}{k_{ti}/D}\le 0.
+\] Undoing the whitening gives (1). In the marked integral chart, the
+actual image of the selected block has clipped Smith loss bounded by
+\(D^{-1}v_p(\det L_t)\) at every depth. The same determinant pays at all
+primes, without saturating the image.
+
+\subsubsection{2. Pay for the subsets that were
+selected}\label{proof-the-gram-cost-of-selected-marked-columns-8a7ef5d563--2-pay-for-the-subsets-that-were-selected}
+
+Write \(\mu_i=r_i^{-1}\log\det K_i\). For any subset \(A\) of size
+\(k>0\) and any \(s>0\), interlacing and the arithmetic-geometric mean
+inequality give \[
+ \frac1k\log\det K_i[A]
+ \le \mu_i+\frac{\log(r_i/k)+
+             \log\mathbf E\exp(s(\log\lambda_i-\mu_i))}{s},
+ \tag{2}
+\] Here \(\lambda_i\) is a uniform eigenvalue of \(K_i\), and
+interlacing gives
+\(\operatorname{tr}(K_i[A]^s)\le\operatorname{tr}(K_i^s)\). For a
+product of \(N\) frames with log-spectrum range at most \(R\) per
+factor, the centered log moment is at most \(NR^2s^2/8\): the factor log
+moments add and each has second derivative at most \(R^2/4\) by the
+tilted variance bound.
+
+Put \(W=\sum_i q_i=mD\), \(\delta_i=\log(D/r_i)-\mu_i\), and \[
+ E=\frac1W\sum_{i:q_i>0}q_i\left(
+            \log\frac{r_i}{q_i}+H_{\rm Sh}((k_{ti}/q_i)_t)\right).
+\] Here \(H_{\rm Sh}((a_t)_t)=-\sum_t a_t\log a_t\). The two terms in
+\(E\) measure thinning of the reference frame and division of a label's
+selected columns among blocks. Subtract the label budget in (1) from (2)
+and sum: \[
+ \frac{\mathcal E}{W}\le (s^{-1}-1)E+\frac{NR^2s}{8}
+                             -\frac1W\sum_i q_i\delta_i.
+ \tag{3}
+\] If \(\delta_i\ge0\) and \(E=o(N)\), minimize in \(s\) to get \(o(N)\)
+excess per selected column. Jensen bounds the average thinning by
+\(\log(\sum_i r_i/W)\). Full frames divided among subexponentially many
+blocks therefore suffice; no termwise bound is required.
+
+\subsubsection{3. Compare with the original power
+cut}\label{proof-the-gram-cost-of-selected-marked-columns-8a7ef5d563--3-compare-with-the-original-power-cut}
+
+Suppose the full base section has profile \(d\) and a uniformly chosen
+typed atom has the original-label conditional score law. Require
+disjoint product laws, finite variances, mean combined score \(J/m\),
+and endpoint means equal to the supporting derivatives in
+\hyperref[proof-rectangular-cuts-at-one-supporting-direction-5793f31731]{the
+rectangular test}.
+
+In the power, take the full tensor section and make one block
+allocation. Intersect each allocated atom with the actual cut on its
+original label before applying the coefficient map. A uniformly chosen
+original section atom in the power has sums of \(N\) independent scores
+and label counts. The omitted rank is \(O(MN^{-1/2})\) for
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9]{the
+one-cut window}, and \(O(MN^{-3/4})\) for the rectangular windows with
+tolerance at least \(2N^{-1/8}\), including the frequency tests when
+used. Here \(M=m^N\). At depth \(h_N=\lceil N^{5/4}\rceil\), omission of
+primitive rank \(a\) costs at most \(h_Na\) in image length, since the
+image quotient is a quotient of the domain quotient. Sum over the one
+allocation: the retained pieces lie in the raw input and the accumulated
+error is \(o(NM)\) at each fixed prime. The full-ambient deficiency
+upper bounds the rank-corrected charge.
+
+Product prices give the exact aggregate profile \(Nm^{N-1}d\). For
+subexponentially many blocks use (3),
+\hyperref[proof-two-filtrations-and-block-determinants-1358de8383]{real
+pinching}, and
+\hyperref[proof-assembling-the-blocks-of-an-actual-power-cut-816b7924c6]{raw
+assembly}. Approximation errors are for fixed finite prime sets.
+
+For the padded orbit use one block. Choose one completion per extendible
+prefix and restrict to the common primitive tail event, losing at most
+\(M\exp(-cL)\) more rank. Nonextendible prefixes already fail frequency.
+In the \textbf{real majorant only}, give them price \(e^{-c'N}\), for
+\(c'\) making their Gram contribution at most \(e^{-N}I\). Price chosen
+completions at one. The majorant is at most
+\((\|C'\|_{\mathrm{op}}^2+e^{-N})I\), and the extra price term is
+\(O(N)\) times \(o(M)\) mass. No fictitious column enters the raw image.
+
+\subsubsection{4. A nonrectangular section on the actual
+marks}\label{proof-the-gram-cost-of-selected-marked-columns-8a7ef5d563--4-a-nonrectangular-section-on-the-actual-marks}
+
+Let \(X,Y\) be independent right and left contrasts, with sign cuts the
+named axes of
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14]{the
+triple chart}. For \(q\ge2\) take columns and scores \[
+ (e_1,e_2,e_3,e_2,e_1+e_2+q e_3),\qquad
+ (-X,0,-X-Y,X,-Y)
+\] In cells \((--),(-+),(+-),(++)\) the unique maximizing bases
+\(135,123,345,145\) simultaneously maximize both signed coordinates.
+Their absolute determinants are \(1,1,1,q\). The corresponding square
+section has profile \[
+ d_{\mathrm{a}}=(3/4,1/4,3/4,1/2,3/4),
+\] and its right and left means are
+\(2\mathbf E X_+/3,\mathbf E Y_+/3\). Labels \(1,3,5\) each select
+\textbf{three quadrants}, not a product rectangle. Labels \(2,4\) select
+one quadrant and one half, respectively.
+
+Set
+\(Q=3^{-1/2}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)\)
+and \(c=2/\sqrt3\). In the determinant-one metric \(Q\otimes Q\), every
+three-axis Gram minor is \(c^2\) by the complementary principal minor
+identity. The mean log eigenvalue is therefore
+\(\log(c^2)/3\le\log(4/3)\). The single quadrant and half have the same
+calibration \(\mu_i\le\log(4/r_i)\) by tensoring the named axes. Scalar
+evaluation with the unique top basis gives
+\(\Delta_{p,\mathrm{a}}=v_p(q)/4\).
+
+Tensor this array with the
+\hyperref[proof-how-much-of-a-mixed-index-survives-row-projection-a38f083db0]{four-column
+half-section} \(C(q')=(e_1,e_2,e_1+e_2,e_1+q'e_2)\), \(q'\ge2\), using
+its three complementary \textbf{one-sided} contrasts on a separate left
+factor and repetitions \(D_1,D_2,D_3,D_1\). The resulting array has
+sixteen letters on the left, four on the right, six rows and twenty
+columns. The three extra half-cuts cannot share a scalar grid. Their
+square positive section has determinant \(q'\), and its Gram calibration
+multiplies with that of the three-quadrant sections.
+
+The full product profile is a genuine supporting profile, including
+individual shifts. For the half-section alone, let \(\epsilon\) bound
+the shifts. Its restricted output flag \(F_\beta(t)\) and full flag
+\(A_\beta(t)\) agree at zero shifts: above zero the actual cuts lie in
+the positive section, and below zero that section fills the output. With
+shifts, all additional terms have scores in a fixed band
+\([-2\epsilon,0)\), whose output join \(K\) has rank \(O(\epsilon)\).
+Thus \[
+ F_\beta(t)\subset A_\beta(t)\subset
+ F_\beta(t-2\epsilon)\cap(F_\beta(t)+K).
+\] Modularity bounds the rank excess by
+\(r(F_\beta(t-2\epsilon)\cap K)-r(F_\beta(t)\cap K)\). Its integral is
+at most \(2\epsilon r(K)=O(\epsilon^2)\); hence the individual gradient
+is \((1/2,1/2,1/2,1/2)\). The bound is uniform for endpoint scales near
+one.
+
+For the product, condition only on \(X,Y\). Outside an event of
+probability \(O(\epsilon)\), distinct scores of the five-column array
+differ by more than \(2\epsilon\); each difference is a nondegenerate
+Gaussian linear form. A column omitted by its greedy basis expands in
+selected columns of strictly higher score, so it remains redundant after
+any individual shifts of size \(\epsilon\), replacing its first label
+but leaving its original \(C(q')\) label unchanged. The conditional
+shifted volume is then a sum of the half-section volumes at the selected
+first labels, with their score translations. The exceptional event
+contributes \(O(\epsilon^2)\) to the shift error by Lipschitz
+continuity. Thus the joint shift gradient is
+\(d_{\mathrm{a}}\otimes(1/2,1/2,1/2,1/2)\). At zero shifts the endpoint
+derivatives per row add by the product law.
+
+Each atom uses its own original sign cell and half-cut on independent
+factors. These conditional laws have the supporting means and finite
+variances, so §3 applies to the actual windows. The
+\hyperref[proof-the-entire-prime-loss-of-a-basis-of-cuts-f3c09922ef]{basis-of-cuts
+formula} gives \(\Delta_{p,C}=v_p(q')/2\), hence the full base loss is
+\((v_p(q)+3v_p(q'))/2\) by the product volume law. In particular
+\(q=2,q'=7\) gives distinct losses at two and seven on the same marked
+section.
+
+For arbitrary original cuts, the remaining problem is to find reference
+frames with controlled redundancy and calibrated Gram means, without
+assuming joint scalar disintegration.
+
+\section{Fresh and saturated preceding stages of marked
+returns}\label{proof-fresh-and-saturated-marked-predecessors-8d8af6ad72}
+
+Source:
+\texttt{research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md}
+
+\subsection{Fresh and saturated predecessors in a marked OR3
+return}\label{proof-fresh-and-saturated-marked-predecessors-8d8af6ad72--fresh-and-saturated-predecessors-in-a-marked-or3-return}
+
+We work on the fixed repaired OR3/K carrier with the actual signed
+return \(H_{\rm fix}\) and the literal receiver labels of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/gluing-overlapping-marked-receivers.md}{the
+integral overlap calculation}, §§1--3. The two endpoint copies have the
+same depth; the shared receiver subset \(I\) is fixed. Keep the
+separately named probes zero. All further restrictions are on the actual
+returns, not on their raw witnesses. In particular the adjustments by
+return-kernel elements and by the supported radicals in the overlap
+theorem remain available.
+
+Fix \(p\) and put \(R_h=\mathbf Z/p^h\mathbf Z\), \(R_0=0\). Let \(F\)
+be the integral free return module, completed over \(\mathbf Z_p\). The
+difference of the two literal tag maps is a map \[
+  \delta:F\oplus F\longrightarrow Q,\qquad
+  Q=Q_I\otimes\mathbf Z_p\simeq V'\oplus R_e
+\] with \(V'\) free. The numerical decomposition of \(Q\) is used only
+to compute with this specified map. Its reduction has target \(Q/p^hQ\),
+the actual common-depth tag. Equality of tags, with the probe condition
+above, is exactly literal sharing of the chosen raw receivers. If
+\(V'\ne0\), then \(e\le1\) for these native tags: when receiver 0 is
+retained the torsion factor is 7, and otherwise a tag with free part
+retains at least two of receivers 1--5, whose five coefficients
+\(9,-37,17,-7,83\) are pairwise coprime, giving torsion factor 14. We do
+not assume \(e\le1\) for tags with zero free part.
+
+\subsubsection{1. The preceding solutions and their
+reductions}\label{proof-fresh-and-saturated-marked-predecessors-8d8af6ad72--1-the-preceding-solutions-and-their-reductions}
+
+Let \(H\subseteq F\oplus F\) be a primitive module of preceding return
+values. Subscripts \(h\) on integral submodules mean their actual images
+after reduction modulo \(p^h\). Write \(\delta|_H=(D,\alpha)\) using the
+free and torsion components of \(Q\). Put \[
+ P=\ker D,\qquad G_{H,h}=\ker(H_h\longrightarrow Q/p^hQ).
+\] Here \(P\) is the saturation of the integral glued predecessor
+\(\ker(\delta|_H)\): its quotient by that kernel embeds in \(R_e\), and
+\(H/P\) is torsion-free. Thus \(P_h\) is the reduction of the saturated
+predecessor, whereas \(G_{H,h}\) is obtained by solving afresh. Neither
+is assumed contained in the other.
+
+Choose a splitting \(H=P\oplus U\), with a Smith basis \(u_i\) for the
+injective map \(D|_U\) and exponents \(b_i\). Put \(\alpha(P)=p^aR_e\),
+\(0\le a\le e\), and write \(q_h=\min(a,h)\). Projection to \(U_h\)
+identifies the transient extra preceding solutions with \[
+ E_h:=G_{H,h}/(P_h\cap G_{H,h})
+ \ \simeq\
+ \ker\!\left[\bigoplus_i p^{(h-b_i)_+}R_h
+          \xrightarrow{\ \alpha\ } R_{q_h}\right].
+ \tag{1}
+\] Indeed, vanishing of the free tag is exactly the displayed set of
+coordinate divisibilities. The torsion tag of such a vector can then be
+canceled by a vector in \(P_h\) precisely when it belongs to the image
+of \(\alpha(P)\) modulo \(p^{\min(e,h)}\). This is the displayed test
+modulo \(p^{q_h}\); two choices differ by an element of
+\(P_h\cap G_{H,h}\). In the other direction, \[
+ \operatorname{length}_p\bigl(P_h/(P_h\cap G_{H,h})\bigr)
+   =(\min(e,h)-a)_+,
+ \tag{2}
+\] since this quotient is just the reduction of \(p^aR_e\). This missing
+part stabilizes and is different from the transient group in (1). When
+\(V'=0\), there is no \(U\) and no transient group.
+
+For a native tag with \(V'\ne0\), the image of the direct reduction
+\(E_{h+s}\to E_h\), \(h\ge1,s\ge0\), is the same \(\alpha\)-test as in
+(1) on the coordinate subgroups \[
+          \bigoplus_i p^{\min(h,(h+s-b_i)_+)}R_h .
+ \tag{3}
+\] Indeed, these are exactly the reductions of the corresponding
+coordinate subgroups at depth \(h+s\). The test in (1) is either empty
+or modulo \(p\) since \(e\le1\); it is unchanged by any lift to the
+larger depth. When a coordinate reduces to zero it can be lifted by
+zero. Thus every vector satisfying the test on (3) lifts. In particular,
+reduction by \(B=\max_i b_i\) depths kills the transient group (and
+\(B=0\) when the list is empty). Equivalently, the image length is the
+sum of \((h-(h+s-b_i)_+)_+\) over \(i\), minus one precisely when
+\(a=1\) and some \(b_i\ge h+s\) has \(\alpha(u_i)\ne0\bmod p\).
+
+\subsubsection{2. Comparing the grades with the same current
+numerator}\label{proof-fresh-and-saturated-marked-predecessors-8d8af6ad72--2-comparing-the-grades-with-the-same-current-numerator}
+
+Let \(Y\) be the current integral return module containing \(H\), and
+\(A\subseteq Y\) its current raw stage. Set \(J_h=\ker(Y_h\to Q/p^hQ)\)
+and \(T_h=J_h\cap A_h\). The current numerator is \(J_h\) in both
+comparisons. The quotient using the reduced saturated predecessor is \[
+        J_h/((T_h+P_h)\cap J_h),
+\] and it maps onto the quotient using the fresh predecessor, \[
+        J_h/(T_h+G_{H,h}).
+\] The intersection in the first formula is essential: a saturated
+preceding value is not admitted if it violates the current equations.
+Because \(T_h\subseteq J_h\) and \(H_h\subseteq Y_h\), that intersection
+equals \(T_h+(P_h\cap G_{H,h})\). The kernel of the displayed comparison
+is consequently \[
+        E_h/\operatorname{im}(T_h\cap G_{H,h}\longrightarrow E_h).
+ \tag{4}
+\] This gives the exact difference in lengths. In particular, equality
+holds precisely when the current raw witnesses already supply the
+classes in (1). Reductions carry these raw classes to raw classes, so
+the same \(B\)-level bound applies to the kernel in (4). This comparison
+changes the preceding stage only. It does not replace the current
+numerator by a saturation or identify these finite grades with an
+abstract primitive-stage charge.
+
+\subsubsection{3. A fixed current stage with arbitrarily delayed
+visibility}\label{proof-fresh-and-saturated-marked-predecessors-8d8af6ad72--3-a-fixed-current-stage-with-arbitrarily-delayed-visibility}
+
+Take \(I=\{1,4\}\). Use the actual supported stable unit readers on
+receiver 1 in the first copy and receiver 4 in the second, giving
+returns \(X,Y_0\) with zero probe readings. These are primitive
+directions: the integer readings \(f_j-2y_ja\) vanish on the full return
+kernel and take value one on the corresponding supported unit reader. In
+the plane with basis \(X,Y_0\) the difference tag is the class of
+\((x,-y)\) in \(R_h^2/R_h(126,-98)\). Hence the actual current glued
+group is exactly \(R_h(126,98)\), without dividing either coefficient at
+shallow depth.
+
+Fix the current raw stage \(A=196\mathbf ZX\oplus\mathbf ZY_0\). Vary
+only the preceding primitive line \(H=\mathbf Z(X+sY_0)\), with
+preceding raw values \(196H\subseteq A\). Choose \(s\) even with
+\(v_7(7-9s)=n\ge1\); such choices exist for every \(n\), by imposing
+\(9s\equiv 7+7^n\bmod 7^{n+1}\) and the parity independently. The
+rational glued direction is distinct from \(H\), so \(P=0\).
+
+At 7, the parameter \(t\) of \((126t,98t)\) ranges over \(R_{(h-1)_+}\).
+The raw restriction is \(7\mid t\) when \(h\ge2\). The preceding line
+requires \[
+       14(7-9s)t=0\bmod 7^h,
+       \qquad\text{equivalently}\qquad
+       t\in 7^{(h-1-n)_+}R_{h-1}\quad(h\ge1).
+\] Thus the reduced-predecessor grade has one digit from depth 2 onward.
+The fresh predecessor absorbs it at depths \(2,\ldots,n+1\), and the
+fresh-predecessor grade first has it at depth \(n+2\). The kernel in (4)
+reduces by the identity on the common parameter modulo 7 throughout the
+interval \(2,\ldots,n+1\), and is zero outside it. Thus the vanishing
+lag is exactly \(n\). At 2, \(7-9s\) is odd, so there is no discrepancy.
+For instance \(s=-266\) gives \(7-9s=2401=7^4\): the digit first appears
+modulo \(7^6\) in the fresh-predecessor calculation, rather than modulo
+\(7^2\).
+
 \chapter{Bibliography and references}\label{bibliography}
 
 \section{Bibliography and provenance · AP-007 rebuild

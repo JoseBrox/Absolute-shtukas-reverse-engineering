@@ -1895,6 +1895,31 @@ The general problem still requires proving that the actual mixed cuts
 provide such a choice with the required real bound. Requiring that bound
 for every subset of every named basis is already false.
 
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/exact-prime-rates-for-asymmetric-marked-cuts.md}{asymmetric
+cut calculation} goes beyond cutting at the midpoint. It splits the
+actual inputs into three pieces, one of which is a band between two
+thresholds. The coefficient map is triangular in these pieces, so the
+diagonal maps give the exact prime loss. To pass to large powers, one
+bounds how often a word needs contributions outside a slightly widened
+band. The crucial hypothesis is that, at each real threshold, replacing
+negative contributions by zero does not change the span of the named
+output. The example works even when the integral indices of the left
+maps differ at the same prime. It does not show that this hypothesis
+holds for arbitrary cuts.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-gram-cost-of-selected-marked-columns.md}{cost
+of selected columns} gives another way to use one determinant. A Gram
+matrix records inner products of a list of vectors. Passing to selected
+sublists changes its determinant; the estimate controls the
+\emph{average} change in terms of how much each list is shortened and
+split between blocks. This works even when an individual sublist is
+expensive. In the sixteen-letter example a column is supported on three
+of the four sign regions, not on one product rectangle. The proof still
+needs suitable reference lists of actual marked generators, which are
+not known for all cuts.
+
 \clearpage
 
 \section{Returning to the sixteen
@@ -1935,6 +1960,18 @@ receivers 1 and 2 each see one more digit of the shift than their common
 receiver 4. A single missing digit obstructs gluing at every depth from
 two onward, but it does not persist as an independent coordinate when
 the depths are taken together.
+
+There is a different
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md}{finite-depth
+effect} when a new set of allowed outputs is compared with a preceding
+one. The new part is the quotient by outputs already counted at the
+preceding stage. Solving the old equations at the chosen modulus is not
+the same as taking the integral points in the rational span of the
+integral solutions, then reducing. Hold the current equations fixed in
+both calculations. In one example at 7, the second calculation sees an
+extra digit modulo \(7^2\), while solving afresh first sees it modulo
+\(7^6\). The older finite-depth solutions account for that digit in the
+intervening quotients. The two calculations agree at 2.
 
 \subsection{A comparison in rank 456}\label{a-comparison-in-rank-456}
 

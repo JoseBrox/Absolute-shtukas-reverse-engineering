@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 18040,
+      "bytes": 18407,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "74c91269612adf5c0cb49b39d8dc290f99b21a13e95cca51dc671765ae0487ef"
+      "sha256": "1a0ab5f91eb6deafd7e9c9d663704c6df3392786362aff330066f829ca4fa172"
     },
     {
       "bytes": 18770,
@@ -1341,6 +1341,33 @@
       "sha256": "0a50ac79746dd4635e4937149158f0ad73168dcdb081e6e9b23d5be7c3d8ec26"
     },
     {
+      "bytes": 10337,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/exact-prime-rates-for-asymmetric-marked-cuts.md",
+      "scope": "repository",
+      "sha256": "19687ee48c71ad17593a5a8e8a4a9206582d494f1ecce1e378eedce2853b86bc"
+    },
+    {
+      "bytes": 10041,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/the-gram-cost-of-selected-marked-columns.md",
+      "scope": "repository",
+      "sha256": "f784188176bd315cc47146c32788e2d8c98dd1c5f6101da133072ba303f0dd99"
+    },
+    {
+      "bytes": 7294,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md",
+      "scope": "repository",
+      "sha256": "0d737291ecb58de837f346ada9b1b0fc7df4571984b34bbc0e5685026a96031e"
+    },
+    {
       "bytes": 18626,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1350,14 +1377,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "b7af4fa72fb27c14f80809c5edb4c49537f849cd823f780759bf9638879df5b5",
-    "manuscript.pdf": "bea303f784e82fb06e0c3d063efd8529b9bd47b5437db9e6a2814fe96353d387",
-    "manuscript.tex": "71fa728199196bf46200205ee4ac4d5ec450359ae2b05917e29735df5a5a2130"
+    "combined.md": "59774d293d1c0debde619393549cc2dda36d1cdae42493ef03f9aac3d8248e92",
+    "manuscript.pdf": "26a366c53a5d9a0cfd557c231d659d8389a1fd0fc1cf88b61745fe6a1fcbbda4",
+    "manuscript.tex": "c6c9e75c2bce3c6f2ab832a95631e1b7fa90bc35a848c11b755cd095fb1e0a27"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "d03379b1c2e9abb432dcafa3a6714f46f107f15cb021257751f9cf6066c5b4ea",
+  "source_digest": "66847989785ea5802632b1d2db2338156d6f235e06af9259556a1dafdc9325e9",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
@@ -1365,6 +1392,8 @@
     "No immutable GitHub source for research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/effective-clocks-for-overlapping-receiver-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/error-terms-for-a-nonprimitive-cut-grid.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/exact-prime-rates-for-asymmetric-marked-cuts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-and-real-costs-on-the-same-blocks.md; the current bytes are recorded in sources.json.",
@@ -1376,6 +1405,7 @@
     "No immutable GitHub source for research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-coefficients-needed-at-the-joins.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/the-gram-cost-of-selected-marked-columns.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-filtrations-and-block-determinants.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/when-repeated-word-equations-recover-an-integral-graph.md; the current bytes are recorded in sources.json."
