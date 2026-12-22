@@ -185,6 +185,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 **A signed descent test.** [Artuskg's quotient theorem](cut-descent-on-the-signed-word-quotients.md) separates taking images of a filtration from making its projection operators descend. The stated additional condition costs information on the named signed chart. The unresolved fixed-frame branch and the original $1/4$ reading are kept separate.
 
+**Repeating one system of equations.** [Artuskg's repeated-equation comparison](when-repeated-word-equations-recover-an-integral-graph.md) separates reductions of actual witnesses from fresh modular solutions. Under its full-graph hypotheses it gives an exact integral-agreement criterion, depth bounds and whole-chain index losses. It assumes fixed operations and endpoints; it does not identify the original marked graphs.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

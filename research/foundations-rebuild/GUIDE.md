@@ -425,6 +425,8 @@ Let $`L/K`$ be a finite Galois extension of finite extensions of $`\mathbb Q_p`$
 
 [Two rows suffice](two-rows-test-the-entire-coefficient-geometry.md) to test whether scalar graphs at every allowed depth lift. Elimination then expresses the coefficient systems in any dimension by coordinatewise valuation bounds in suitable bases. This tests coefficients alone.
 
+**What changes if the same equations are repeated?** [Artuskg's comparison](when-repeated-word-equations-recover-an-integral-graph.md) repeats one fixed integral relation with a separate witness at each step and uses the same equations to read the two ends. If reductions of actual integral solutions eventually give a compatible full graph at every prime and depth, the integral graphs eventually equal one integer graph. Solving afresh modulo a prime power can behave differently. For the same conclusion to hold for every fixed choice of end equations, the reversible rational part must carry an integral lattice bijectively to itself. For instance, a rational rotation can preserve inner products while the same end equations give different signs over the reals and modulo powers of five. This is a result for the specified repeated systems, not a way to make arbitrary marked word equations repeat.
+
 ## Powers, precision and the tilt
 
 In a valuation ring $`R=\{x:v(x)\ge0\}`$ with $`v(p)=1`$, if $`v(a-b)\ge h>0`$ for $`a,b\in R`$, what precision is guaranteed for $`a^p-b^p`$? In the binomial expansion of $`(b+(a-b))^p`$ the intermediate coefficients are divisible by $`p`$. Thus the guaranteed precision is at least $`\min(ph,h+1)`$.
