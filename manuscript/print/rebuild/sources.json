@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 16919,
+      "bytes": 17649,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "8092733dfedc04feffa4112c76b2933db8abdcbb65305fe650c4ca379ead26ea"
+      "sha256": "7342fa9e5220fe672ed05ec36f448e61110f764310b4f0081833daa027cc06de"
     },
     {
       "bytes": 18770,
@@ -1215,6 +1215,60 @@
       "sha256": "66cf76cb80f08579ab878efa74a0c1149c2f310198ceffdef72f86db273f726f"
     },
     {
+      "bytes": 7330,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/raw-images-on-a-primitive-cut-grid.md",
+      "scope": "repository",
+      "sha256": "135cd93cab852ed2570ab10d9cd0180a780dd8663b846eb9377527d926475e42"
+    },
+    {
+      "bytes": 7034,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/prime-and-real-costs-on-the-same-blocks.md",
+      "scope": "repository",
+      "sha256": "d327f5d9d8b298a648016c6da9e6565437a83f5e9ef9ecd4544c2eff4e7a69b3"
+    },
+    {
+      "bytes": 2968,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/prime-by-prime-pivots-need-not-balance-together.md",
+      "scope": "repository",
+      "sha256": "39c76d2560e7b8b4a7928ab74c684d4577f91d9b7739fbccce0ec1ca2d20442d"
+    },
+    {
+      "bytes": 5095,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/error-terms-for-a-nonprimitive-cut-grid.md",
+      "scope": "repository",
+      "sha256": "48334fe36713e20f16b2a7427a953b6fcb971d7d9c46e699bd937fc6e30a51b3"
+    },
+    {
+      "bytes": 7823,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md",
+      "scope": "repository",
+      "sha256": "708456a21f8bdf66a32a2593f81db961b4333ac5c5e6d41e11a2617f1e817b63"
+    },
+    {
+      "bytes": 6850,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md",
+      "scope": "repository",
+      "sha256": "056dbe94debc7c7d259086ddfb6ca22eb5b174a19eb5d20dcd7a7e6473c92589"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1269,21 +1323,27 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "da159bb5974e639fb68c62e817490f9ec1031ff1cc66e454cec9093673f2bd55",
-    "manuscript.pdf": "892b535dbafb0e453bff259d047d09ddf5a7828e59ec55ebd7217183ba2db3ba",
-    "manuscript.tex": "d94fc23b04d2d75c12f547c95862e39fe18b92c7b84708e21fc75bce27de0c7a"
+    "combined.md": "2d240c1a05a74a8be1b4048d36d2b9b91e6879ffbbf57488385419e25e71c9f9",
+    "manuscript.pdf": "8ba3ede27c8b556c98835f02d76ed26cbf65add745b3dc139f263038bcf1a68a",
+    "manuscript.tex": "a6481f6072fd06a0db3308c6187a421b6740cd557484e8a066c0f5546fdb85e8"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "349bceb5f8d210e2a6f2007eeea04b0044db93a79ef86150e78597c6616d72f0",
+  "source_digest": "245ebd1c5f910f8dc8d4ba14ad9de9369e1be8b6fc2dc33eb7076c9c18bfcc67",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/error-terms-for-a-nonprimitive-cut-grid.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/prime-and-real-costs-on-the-same-blocks.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/prime-by-prime-pivots-need-not-balance-together.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/rational-flags-from-finite-equation-windows.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/raw-images-on-a-primitive-cut-grid.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/selecting-a-small-menu-of-row-bases.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-coefficients-needed-at-the-joins.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md; the current bytes are recorded in sources.json.",

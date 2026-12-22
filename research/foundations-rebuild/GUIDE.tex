@@ -1850,6 +1850,30 @@ can bring back a cost proportional to the number of copies. The open
 problem is to use the same witnesses for both the prime losses and the
 real determinant.
 
+When a group of rows has been replaced by its projection, joining the
+projected images back together can create extra vectors that the
+original equations never produced.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/prime-and-real-costs-on-the-same-blocks.md}{For
+tensor powers of a fixed integral image}, that extra index has a
+sublinear logarithmic cost per row if there are not too many groups. The
+proof uses the Smith exponents: projecting cannot increase the number of
+available generators visible at a fixed depth. The actual one-cut image
+need not be a full tensor power. In
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md}{one
+common frame}, a column that avoids a prime factor by entering too low
+must use up part of the score allowed by the cut. This bounds the number
+of unusually small exponents, enough to control the assembly cost.
+Frames that do not commute in this way remain a separate problem.
+
+A related
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/prime-by-prime-pivots-need-not-balance-together.md}{basis
+example} has a balanced choice of integral unit pivots at each prime
+separately but none that works at every prime.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md}{Subtracting
+two witnesses} gives a unit only after forgetting which column saw which
+row. This is why the distinction between an actual signed witness and
+its unmarked scalar output matters.
+
 \clearpage
 
 \section{Returning to the sixteen

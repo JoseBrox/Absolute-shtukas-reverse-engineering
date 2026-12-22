@@ -195,6 +195,12 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 - [One common four-letter block](one-determinant-for-finite-half-cut-flags.md) permits a sharp estimate for every finite flag formed using its three named half-cuts. A single adapted basis simultaneously bounds every prime at every depth.
 - [Block determinants](two-filtrations-and-block-determinants.md) control the real cost of keeping two total levels in a common rational basis. [Exact chain norms](the-exact-norm-of-a-restricted-chain.md) keep the actual survival probability at the joins. [Sparse basis allocations](selecting-a-small-menu-of-row-bases.md) keep linear budgets, but not the full determinant or prime images by themselves.
 
+### Raw grades, Smith tails and signed joins
+
+- [Primitive cut grids](raw-images-on-a-primitive-cut-grid.md) give the raw graded images on the same input labels. [Nonprimitive grids](error-terms-for-a-nonprimitive-cut-grid.md) require finite corrections for missing joins and extra intersections.
+- [The same blocks at the primes and over the reals](prime-and-real-costs-on-the-same-blocks.md) cost sublinearly on literal full powers. [Actual one-cut images in one common frame](smith-tails-for-a-cut-in-one-common-frame.md) still have sufficiently few small Smith exponents after cutting, without assuming prime-unit greedy bases.
+- [Balanced pivots at individual primes](prime-by-prime-pivots-need-not-balance-together.md) can fail to balance together. [Signed combination after forgetting an incidence](signed-repair-and-the-row-incidence-marks.md) can remove the divisor, but a signed chain table needs its own real norm estimate.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.
