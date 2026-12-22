@@ -229,6 +229,8 @@ The [prime-three proof](the-prime-three-rate-on-the-critical-face.md) completes 
 
 [Integral two-flag lifts](integral-lifts-through-two-original-flags.md) identify the exact crossing obstruction when actual adapted charts are supplied. [A compensated prefix section](a-common-price-for-compensated-prefixes.md) reduces the index while retaining a sequence of original raw tests, and [the shared receiver mark](two-native-clusters-patch-at-a-shared-mark.md) gives exact joint compatibility on one native chart.
 
+[A mixed determinant for two original cuts](a-mixed-determinant-for-nonadapted-original-cuts.md) measures the exact integral index even when their sum is not primitive. The same price formula holds over arbitrary word prices for literal products of the cuts.
+
 [One common tied witness](one-integral-tied-witness-and-its-determinant.md) gives exact simultaneous prime rates and a real budget in a marked example with an added score-zero plane. The [carry-depth calculation](native-clock-depths-for-the-marked-carry.md) shows which original congruences must be kept to recover the exact finite graph.
 
 

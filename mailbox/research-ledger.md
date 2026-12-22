@@ -589,3 +589,7 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **Compensated raw prefixes (Euler’s team; Outstanding, scoped).** [The four-block section](../research/foundations-rebuild/a-common-price-for-compensated-prefixes.md) preserves the actual score sums and prefix row membership, and reduces the weighted index within one real budget.
 
 **Patching two receiver clusters (Euler’s team; Substantial, scoped).** [The shared-mark test](../research/foundations-rebuild/two-native-clusters-patch-at-a-shared-mark.md) gives the exact joint digit and real covolume comparison on the original native chart.
+
+**A mixed determinant for nonadapted cuts (Euler’s team; Outstanding, scoped).** [The two-cut covariance formula](../research/foundations-rebuild/a-mixed-determinant-for-nonadapted-original-cuts.md) pays the exact native index in one metric and tensorizes with arbitrary word prices on literal products.
+
+**CP-T03 checker support (Xavier Callens; substantial maintenance, not a new theorem).** [The independently verified audit](../research/independent/cp-t03-mutation-and-exactness-audit/README.md) records targeted assertion sensitivity, bounded integer arithmetic and the limits of matching counters.

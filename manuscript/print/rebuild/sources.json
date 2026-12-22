@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 24007,
+      "bytes": 24137,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "6e92d93fa904db3817a276fb6c0bc551369136d6b120acc3c38f250dba7f5362"
+      "sha256": "ee63c72f0dc4199ca82efd08ce30570375bd2b3577bc3e7edef6e6518ce576f6"
     },
     {
-      "bytes": 28009,
+      "bytes": 28331,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "54c2fae5b9d0f80412e40696bb6b0f33a50ded280af67562dd1b7d33a2d0a30f"
+      "sha256": "96c643c215cfd637737f2daccfb7915e7a3c2f31290ca7ab7fb3d36b0ad42e90"
     },
     {
       "bytes": 14364,
@@ -1764,6 +1764,15 @@
       "sha256": "f4295acc8577132c3cbd72ff4dd5d36757c33eefe68ed1bbbb81e49f954c11d1"
     },
     {
+      "bytes": 17364,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-mixed-determinant-for-nonadapted-original-cuts.md",
+      "scope": "repository",
+      "sha256": "c8e175e4094cc17c6ffa459adbde9089fa657f8b00d741eba47ac174e7e2d858"
+    },
+    {
       "bytes": 19378,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1773,18 +1782,19 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "b476203bf8645c05aef2da44e3dc13229a9547d852688b2653a1d0309a52e198",
-    "manuscript.pdf": "ad92779d3c28a459bbd4b635d359eff2235e1e7d9f4b36089a352f09e73f99db",
-    "manuscript.tex": "b8d414ec5af6f21a3d88d2e2d38a7c23e70beabc49a82fd921e9642495660d14"
+    "combined.md": "1d2b9b7e9441e7df6bf6258a7035a37dba7bc4bcba26c0d99179f24a40b37fc0",
+    "manuscript.pdf": "005c917404abb83c46785c281cf92de7766d2b69adb17bf63f81fd06d22fbfd2",
+    "manuscript.tex": "c85d0bb1883c0504f9755a5b9c1414a26396118ae8602a8fc72c47d6bae9dec7"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "4d2794b6bf1fb24fb6093af4f21489beff9416b17386bdb72becbff1410522ea",
+  "source_digest": "87f6e6fd5345a0ad166577cf780f97bb1dcdd412c4e739da322e1bbca20ede3c",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-common-output-for-two-different-native-images.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-common-price-for-compensated-prefixes.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/a-mixed-determinant-for-nonadapted-original-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md; the current bytes are recorded in sources.json.",

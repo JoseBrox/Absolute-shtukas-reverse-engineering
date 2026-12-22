@@ -827,6 +827,12 @@ The [compensated prefix section](a-common-price-for-compensated-prefixes.md) pre
 
 In [two receiver clusters that share a return](two-native-clusters-patch-at-a-shared-mark.md), each cluster can separately admit a witness that the other cannot use. Keeping one named residue modulo $7$ makes them patch exactly on the stated chart. The real metric couples the two clusters, so multiplying separately measured line lengths does not give the right joint volume.
 
+### A common determinant for two original cuts
+
+A [two-cut determinant formula](a-mixed-determinant-for-nonadapted-original-cuts.md) works even when the sum of the two integral cut lattices is not primitive in the target. Start with one copy of each original cut and identify their common part: this quotient of the direct sum maps onto the actual integral sum. On the real side, the determinant separates the common part from the two parts outside it. The angles between those outside parts, together with the covolumes in the same metric, give the exact index of the actual integral sum.
+
+In the original finite example, that index is $4$. The price formula also holds for literal products of these two cuts, even with an independent real price for each word. Its proof starts from positive prices for the two cuts at one site and shows that their products minimize the full convex expression over *all* word prices. Selecting words by a new sum of scores is a different operation and needs another argument.
+
 ### A finite check from the Witt comparison
 
 In [one carry test](a-native-test-for-the-leblanc-carry.md), two arrays agree to the stated depth at their digit prime but give different readings at a second prime. The original signed receiver and the supplied Witt operations recover the exact integer carry before reduction and its next digit afterward. This reproduces a coefficient in Le Blanc’s construction, not the tensor estimates used for his prime-excess assertion.
