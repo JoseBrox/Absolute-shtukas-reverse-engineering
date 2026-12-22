@@ -479,3 +479,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 [Bounded repairs for two actual balanced score-weight classes](balanced-weight-classes-repair.md) gives bounded original repairs and a subleading real and prime residual for genuine opposed windows with weights one and two.
 
 [Sharp locality for charge exchange in original weighted windows](two-weight-charge-locality-obstruction.md) proves a sharp support lower bound for larger coprime weights on a primitive raw summand, with explicit original lifts.
+
+[Moving labelled quotient charts](moving-labelled-quotient-comparison.md) align the original columns by a signed integral map and compute the visible-boundary obstruction. A low-rank factorization and actual short lifts control the prime and real losses through each fixed price order.

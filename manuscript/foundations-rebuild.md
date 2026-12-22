@@ -515,3 +515,5 @@ For a supported family of score windows, [one common set of original offers](../
 [Bounded repairs for two actual balanced score-weight classes](../research/foundations-rebuild/balanced-weight-classes-repair.md) gives bounded original repairs and a subleading real and prime residual for genuine opposed windows with weights one and two.
 
 [Sharp locality for charge exchange in original weighted windows](../research/foundations-rebuild/two-weight-charge-locality-obstruction.md) proves a sharp support lower bound for larger coprime weights on a primitive raw summand, with explicit original lifts.
+
+[Moving labelled quotient charts](../research/foundations-rebuild/moving-labelled-quotient-comparison.md) align the original columns by a signed integral map and compute the visible-boundary obstruction. A low-rank factorization and actual short lifts control the prime and real losses through each fixed price order.

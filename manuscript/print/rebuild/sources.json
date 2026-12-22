@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 27678,
+      "bytes": 27801,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "dc63cf442d9f79a3d20ec89eb130ed696c550b76c1a5bbf106e9b0ca1b14ad61"
+      "sha256": "ffd15782277bfbafc05258b30b32e5c3b28c4127354d67178fa7397e93f07772"
     },
     {
-      "bytes": 36683,
+      "bytes": 37008,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "6179f880a3c16f9113eaefad4a9e26a2b153ce828d999f913491e9069067048f"
+      "sha256": "1f9e9a6079bcebe473e7bcc686d12c11d12619e99cad4e1c30487414866c39c7"
     },
     {
       "bytes": 14364,
@@ -2034,6 +2034,15 @@
       "sha256": "bea0667a498d9776cbf2d450649703f7d8f0ce8dfd2ad20065cf1db3dd8415d3"
     },
     {
+      "bytes": 23784,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/moving-labelled-quotient-comparison.md",
+      "scope": "repository",
+      "sha256": "67a8b6c1c1bdb84745088ca09ac07ec43a7d632fe788319de7a1175c2dd5a7b8"
+    },
+    {
       "bytes": 19636,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -2043,14 +2052,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "b5eb45969e48dbbfee3c84b17c20d01066011b862c4abcc37ca16e288c578d36",
-    "manuscript.pdf": "aa290f3e4488301d6fbd6f3080f6cc221a090fb88a81211e041bb55964f1dcbd",
-    "manuscript.tex": "76a59c0a32f8861328268d72deb9dff27ef0e0f79b931293a8cc8d028f22836e"
+    "combined.md": "99c86615c2e0463950f92834bc8c4b0509db42cf3324fe6080b1890dc4504a3d",
+    "manuscript.pdf": "c9f436b492b796a8bf9af1a79ffaa32eb5419b773bc0cafc04a9ba57ad022d2f",
+    "manuscript.tex": "7837a2dfa69eea0870139de7e035cd6f6c2ccaa8d238162aa654edf4268c0e2b"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "d8ebbcb2e0cb4873b237ed96793cc82b91c6c2f9c004fbf04de0f7f31419a473",
+  "source_digest": "37c03730bc368bd3e1ea25119ca76871ef44df24671aed694476bc680b157afa",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-common-output-for-two-different-native-images.md; the current bytes are recorded in sources.json.",
@@ -2090,6 +2099,7 @@
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/literal-overlap-and-dual-volume.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/moving-labelled-quotient-comparison.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/native-address-cycle-repair.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/native-affine-face-repair.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md; the current bytes are recorded in sources.json.",
