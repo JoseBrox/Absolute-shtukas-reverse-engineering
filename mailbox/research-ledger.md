@@ -553,3 +553,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **Conditional two-site calibration (Euler’s team; Outstanding, scoped).** [The original affine fixture](../research/foundations-rebuild/conditional-calibration-on-two-original-sites.md) has exact conditional calibration and raw losses on its refined pieces, but does not split globally. The separate native map obstruction tests the admissibility of zero one-row origins.
 
 **Finite carry comparison (Euler’s team; Substantial, scoped).** [The exact carry coefficient](../research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md) reproduces a marked coefficient of Le Blanc’s Part III using the supplied Witt operations. The quantified same-array upper and lower tensor costs are not transferred.
+
+**Overlap of incompatible marked refinements (Euler’s team; Outstanding, scoped).** [The calibration comparison](../research/foundations-rebuild/when-two-actual-refinements-give-the-same-calibration.md) proves exact agreement when both decompositions split the same marked raw diagram and transport the same metric. Counterexamples separate resetting the metric, failing to split the raw map, and demanding a single label matching at all primes.
+
+**Two overlapping tied replacements (Euler’s team; Outstanding, scoped).** [The exact raw price](../research/foundations-rebuild/the-prime-price-of-two-overlapping-ties.md) has a dyadic corner in the actual endpoint windows. The two replacements act on the same marked cell and their savings need not add.
+
+**The marked carry quotient (Euler’s team; Substantial, scoped).** [The native cost comparison](../research/foundations-rebuild/the-marked-carry-quotient-and-its-cost.md) keeps the original measured real norm and the raw prime index on the same restricted receiver chart. It identifies exactly what a replacement by the primitive hull loses.

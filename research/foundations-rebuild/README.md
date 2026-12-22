@@ -215,6 +215,9 @@ On the [critical two-endpoint windows](exact-two-prime-tradeoff-on-original-rect
 
 The [prime-three proof](the-prime-three-rate-on-the-critical-face.md) completes the fixed-prime rates on the original critical segment. [Two-site conditional calibration](conditional-calibration-on-two-original-sites.md) shows where a primitive refinement works and where a global split fails. The [native carry test](a-native-test-for-the-leblanc-carry.md) compares one of Le Blanc’s finite coefficients on an original marked receiver, without asserting a transfer of the prime-excess theorem.
 
+[Exact overlap of two refinements](when-two-actual-refinements-give-the-same-calibration.md) gives a positive gluing test with the same marked raw graph and transported metric. [Overlapping tied replacements](the-prime-price-of-two-overlapping-ties.md) give a nonlinear raw price at $2$. A [marked carry quotient](the-marked-carry-quotient-and-its-cost.md) has exact real and arithmetic costs; digit-prime observations alone do not determine the latter.
+
+
 
 
 
