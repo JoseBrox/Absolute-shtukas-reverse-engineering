@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 15984,
+      "bytes": 16096,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "a52aa850352263f5b32d93e557321a2572cabc463275bd7914724ee1195d3a45"
+      "sha256": "f803b216d5d1f7b274928d2f3d4e688b5da25078bb15364befe873c95ee435c7"
     },
     {
       "bytes": 18770,
@@ -1152,6 +1152,15 @@
       "sha256": "59a3ac250b3343c40ae0c8e8edf703711895471402c1518b71521eb52ceb245e"
     },
     {
+      "bytes": 24803,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md",
+      "scope": "repository",
+      "sha256": "adf68b479ab69260ffbc15466a9cec65af83b978a9264217ba503dd31041a347"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1197,25 +1206,26 @@
       "sha256": "9b7408f13e317387ddccaee98676fd650486b394d1772f79263847beabd33722"
     },
     {
-      "bytes": 17863,
+      "bytes": 18240,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
       "scope": "repository",
-      "sha256": "bc159f42e82ab4eb15ac3e141de8acb6c245906cfe384e39f7a4d2cc4f141d06"
+      "sha256": "9c2b008f854ce8f5c9cd6c66d4a769c70a7b6f0602509b9a2d701923fa4a4717"
     }
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "675b44ef40e1e298b9425a44f2343988f0dc32342db1714a32c3717580e58ed5",
-    "manuscript.pdf": "e93c059da6dc3594abf445f2c9b63335681ac8e347a309dfedd36706ca2a130d",
-    "manuscript.tex": "d4bfff8700d4bef5b2916cf95073c17db5556745510450d29938098f52f9e073"
+    "combined.md": "38dec041e7d2afefa52938a99f8b5efc326bba2d872ddbf4dcfdc782d8ea8dd0",
+    "manuscript.pdf": "560a1175df206ea48a01d3422b2c05720fff4b1e0f3a358b4dea8cae92526c3e",
+    "manuscript.tex": "a5b025c7478b8fd11f76d6e8564d1b8b1a6cbb85fbf77f8a1b5ecf9e70878356"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "0e7edb51e4292cb0cd9394dda57f80327df29f22fa445c6f857b346858cad6d8",
+  "source_digest": "885bb4bc66fab48bfbb27c549084acaad72b4291ce35d2354955e5f13c804062",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
+    "No immutable GitHub source for research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/rational-flags-from-finite-equation-windows.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-coefficients-needed-at-the-joins.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md; the current bytes are recorded in sources.json."

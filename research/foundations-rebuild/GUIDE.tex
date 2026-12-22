@@ -2010,6 +2010,16 @@ subspace, even when several finite summands tie. The proof uses the
 ordinary lattice of integer solutions to the congruences to control the
 error. This recovers a rational flag, not the named integral maps.
 
+\textbf{Images versus projection maps.} After a quotient, the image of a
+cut is still a subgroup. The projection onto the cut need not be a
+well-defined map: changing a representative by something killed in the
+quotient can change its projected value.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md}{Artuskg's
+descent test} adds precisely the relations needed to prevent that, by
+projecting each killed vector onto all the marked pieces. In the signed
+example the added condition changes the reading, and the case at one
+stopping count still needs a check on the original frame.
+
 \subsection{A degree and its limit of
 validity}\label{a-degree-and-its-limit-of-validity}
 

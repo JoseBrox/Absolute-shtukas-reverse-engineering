@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 13674,
+      "bytes": 13922,
       "kind": "proofs-manifest",
       "path": "manuscript/print/native/proofs.tsv",
       "scope": "repository",
-      "sha256": "b1d5d5c4077a5e6ebeeda1ecb33f95ce8e2a12cc597cdd3b1b5f9b497903b3e0"
+      "sha256": "5205891bf31c3b85aab005576f585d62ef7e8a2c2d1525191fa1563c8301d2de"
     },
     {
-      "bytes": 12838,
+      "bytes": 13434,
       "kind": "intro",
       "path": "manuscript/print/native/intro.md",
       "scope": "repository",
-      "sha256": "f857b5ad12477b2244e8024851cdb2f4e5056a29539ca2f9e2046deebfb6a0e5"
+      "sha256": "84500b7f75da551eb94a8e94fb53f1075fbf4414c3dcc8a7194ea31b084d0f2a"
     },
     {
       "bytes": 32865,
@@ -430,6 +430,24 @@
       "path": "research/intrinsic-comparison/sixteen-letter-four-cell-native-complete.md",
       "scope": "repository",
       "sha256": "1f1ce5cefcb16eb7e5c4fc79c964b72e65290666fe41c4e547d4b9f56c00c973"
+    },
+    {
+      "bytes": 40060,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/intrinsic-comparison/sixteen-letter-quarter-mixed-all-upper-cuts.md",
+      "scope": "repository",
+      "sha256": "c4bd66f208c5ec17035e171d856c9acea1ddf082b4a08cb0145aa6c5c292f4d6"
+    },
+    {
+      "bytes": 30127,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/intrinsic-comparison/sixteen-letter-quarter-two-mixed-upper-cuts.md",
+      "scope": "repository",
+      "sha256": "de6364013e1c9dd2ff950c213e0c939464217b4f29c23772661888b783711acf"
     },
     {
       "bytes": 3744,
@@ -1125,23 +1143,26 @@
       "sha256": "f592e8cd63cc198914e5449140e47dd4dff586e2488b632f922f2886684eadb3"
     },
     {
-      "bytes": 19377,
+      "bytes": 19718,
       "kind": "bibliography",
       "path": "manuscript/print/native/bibliography.md",
       "scope": "repository",
-      "sha256": "4e465a1fbba897d98a4cec165c1563365b321ba038c393eb083623e6f4b1f357"
+      "sha256": "753baed89fc6cc7d856ab1bcc1664b107ff8164543ef244cb4564c157332cff2"
     }
   ],
   "navigation_baseline": "ab8b05766dcd9f8fc0983a4cf46c8134edb44127",
   "outputs": {
-    "combined.md": "7ac1c3dc8c0398d8b404086719661d9d08623edb99124a8ffbe3d7329e0ef396",
-    "manuscript.pdf": "e1afd4bd202de838927c039e9e882a916dea829f598b80d7113a6a6e9b28f1af",
-    "manuscript.tex": "0b70e6473b0855282678b3828a822147bcfaa947a1f2d65f7c150cd15b5913e6"
+    "combined.md": "3f7508fe55bb3f11d4daab2ed275c16cb53dbf83b092960b3bcc974046505256",
+    "manuscript.pdf": "6ed4c6f5378fa31c0969aede08de2e03ff09f97656986f758d41d0e4a8246a5d",
+    "manuscript.tex": "6614e62625c5ec0d2d28de90db439517d79bf16557374ecc62e6cde011023695"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797887452,
-  "source_digest": "d11815d163b72315835df5a63b9cb04c8ce0782e2107da92120c37db6258adde",
+  "source_digest": "7600f304048f7b2eac0e76a34841df1a39ac83c045e1bcf18114937e31242318",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
-  "unresolved": []
+  "unresolved": [
+    "No immutable GitHub source for research/intrinsic-comparison/sixteen-letter-quarter-mixed-all-upper-cuts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/intrinsic-comparison/sixteen-letter-quarter-two-mixed-upper-cuts.md; the current bytes are recorded in sources.json."
+  ]
 }
