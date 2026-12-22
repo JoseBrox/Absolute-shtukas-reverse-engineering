@@ -1,6 +1,6 @@
 # Cross-foundations research agenda
 
-**Status: pilots 1 and 2 authorized; 3–6 queued.** See the [pilot assignments](../mailbox/cross-foundations-pilots.md). First scoped results: [marked Witt composition](foundations-bridges/witt-marked-composition.md) and [the fixed receiver fan obstruction](intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md). These do not settle the broader bridge questions. The original marked/Witt theory and the equation-first AP-007 rebuild remain separate. This list contains tests that could change a definition, supply a missing proof operation, or produce a new native construction. Matching existing ranks or scalar prices is not success. The unrestricted mixed determinant problem remains Persistent's primary assignment.
+**Status: historical agenda.** The [coordination board](../mailbox/two-team-board.md) records pilots 1 and 2 as completed within their stated scopes. The [original briefs](../mailbox/cross-foundations-pilots.md) and leads 3–6 are kept for reference, not assigned work. First scoped results: [marked Witt composition](foundations-bridges/witt-marked-composition.md) and [the fixed receiver fan obstruction](intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md). These do not settle the broader bridge questions. The original marked/Witt theory and the equation-first AP-007 rebuild remain separate. This list contains tests that could change a definition, supply a missing proof operation, or produce a new native construction. Matching existing ranks or scalar prices is not success. The unrestricted mixed determinant problem remains Persistent's primary assignment.
 
 ## Priority and suggested ownership
 
@@ -13,7 +13,7 @@
 | 5 | [Derive the Hall pairing from the same words](#5-derive-the-hall-pairing-from-the-same-words) | Boltzmann's 6.2 coefficient team after item 1; Euler checks the word graph | Recover the signed mixed entry and its Smith read from one actual adjunction. |
 | 6 | [Keep integral content in exterior selection](#6-keep-integral-content-in-exterior-selection) | Euler's 6.2 integral team, with Boltzmann for coefficient lattices if needed | Pass one exact common-witness test before even proposing a uniform estimate. |
 
-Start **1 and 2 in parallel**. Queue **3** next for its relevance to the live determinant work; give 4–6 their own advances and stop conditions rather than splitting the same workers across all six. Ownership here is a recommendation, not a staffing instruction.
+The original recommendation was to run **1 and 2** in parallel, then consider **3** for its relevance to the determinant question. No follow-up is active. If any of leads 3–6 is reopened, give it a separate goal and stopping point.
 
 ## 1. Detect arithmetic created by composition
 
