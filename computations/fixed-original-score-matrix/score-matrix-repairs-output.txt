@@ -1,0 +1,3 @@
+Off-center upper strip: 168 rank checks (63 at width 2), 3419 circuit instances.
+Native d=2: 65 distinct admitted names, 780 actual active-site arm preimages, exact tensor zero.
+Native d=14: 65 distinct admitted names, 780 actual active-site arm preimages, exact tensor zero.

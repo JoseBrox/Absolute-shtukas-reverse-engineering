@@ -1,0 +1,2 @@
+d=2: 65 admissible names, 11 variable sites, two common sites/class, 715 original preimages, integer tensor identity.
+d=14: 65 admissible names, 11 variable sites, two common sites/class, 715 original preimages, integer tensor identity.

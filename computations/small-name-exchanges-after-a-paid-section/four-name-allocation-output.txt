@@ -1,0 +1,6 @@
+simple8 21584 pair4 242178 pair4 (some decomposition shares vertices) 12108 overlap 0 union 263762
+row census {"allocations": 263762, "row fails at 2": 260629, "row fails at 4441": 25, "row fails at 7": 2949, "survivor": 95, "target rank <2": 64}
+raw census {"uncut independently legal offers fail at 2": 1, "uncut independently legal offers fail at 7": 94}
+independent enumeration agrees; pair decomposition multiplicities {"1": 241854, "2": 324}
+exceptional mod-2 certificate {"form": [[41, 1], [42, 1], [43, 1], [45, 1], [46, 1], [47, 1], [57, 1], [58, 1], [59, 1], [61, 1], [62, 1], [63, 1]], "in": [294, 445, 446, 494], "out": [366, 430, 436, 447], "p": 2, "sheet": 3}
+distinct sparse forms 9

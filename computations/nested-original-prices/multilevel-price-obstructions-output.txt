@@ -1,0 +1,2 @@
+literal pairs: d=2,14; 2187 literal pads: [(0, 1944), (1, 162), (2, 81)] ; exact three-axis groups: 23 frontier: [(1, 3), (2, 2)] ; six multiplicities: [((0, 0), 13824), ((0, 1), 1152), ((0, 2), 24), ((1, 0), 576), ((1, 1), 48), ((1, 2), 1)]
+n=100: bad proportion < 10^-12; gap in sum of depthwise gains > 6/100000 of ambient rank

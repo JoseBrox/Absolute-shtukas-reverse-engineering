@@ -1,0 +1,11 @@
+small lattice/depth cases 41 actual generator tuples across cases 1787
+chart v=1 relative h 1 baseline 45025 gain 26 residual 44999
+chart v=1 ambient h 1 baseline 58849 gain 26 residual 58823
+chart v=1 relative h 2 baseline 46850 gain 51 residual 46799
+chart v=1 ambient h 2 baseline 62402 gain 51 residual 62351
+chart v=1 relative h 3 baseline 46875 gain 76 residual 46799
+chart v=1 ambient h 3 baseline 62499 gain 75 residual 62424
+chart v=1 relative h 4 baseline 46875 gain 76 residual 46799
+chart v=1 ambient h 4 baseline 62500 gain 76 residual 62424
+full 25^4 output-axes, three-tier valuation/depth checks 100
+genuine multiplication-block CRT test: 2 primes, 2 embeddings, depths 1..4; r=3, D=9, coefficient checksum 125
