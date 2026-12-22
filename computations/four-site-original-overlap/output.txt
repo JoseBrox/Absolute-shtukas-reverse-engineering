@@ -1,0 +1,10 @@
+d= 2 (native 2,14; composite abstract control 4): H ambient {1: 498, 2: 43} H in I {1: 525, 2: 16} I d exponent= 74 missing rank 84
+physical A sectors (axes 0..3, A-component count, I exponents, H Smith ambient, relative): [((), 0, 0, {1: 1}, {1: 1}), ((0,), 1, 0, {1: 3}, {1: 3}), ((1,), 1, 0, {1: 3}, {1: 3}), ((0, 1), 1, 1, {1: 8, 2: 1}, {1: 9}), ((2,), 1, 0, {1: 3}, {1: 3}), ((0, 2), 2, 0, {1: 8, 2: 1}, {1: 8, 2: 1}), ((1, 2), 1, 1, {1: 8, 2: 1}, {1: 9}), ((0, 1, 2), 1, 6, {1: 19, 2: 2}, {1: 21}), ((3,), 1, 0, {1: 3}, {1: 3}), ((0, 3), 2, 0, {1: 8, 2: 1}, {1: 8, 2: 1}), ((1, 3), 2, 0, {1: 8, 2: 1}, {1: 8, 2: 1}), ((0, 1, 3), 2, 3, {1: 19, 2: 2}, {1: 20, 2: 1}), ((2, 3), 1, 1, {1: 8, 2: 1}, {1: 9}), ((0, 2, 3), 2, 3, {1: 19, 2: 2}, {1: 20, 2: 1}), ((1, 2, 3), 1, 6, {1: 19, 2: 2}, {1: 21}), ((0, 1, 2, 3), 1, 26, {1: 42, 2: 3}, {1: 45})]
+d= 14 (native 2,14; composite abstract control 4): H ambient {1: 498, 14: 43} H in I {1: 525, 14: 16} I d exponent= 74 missing rank 84
+d= 4 (native 2,14; composite abstract control 4): H ambient {1: 498, 4: 43} H in I {1: 525, 4: 16} I d exponent= 74 missing rank 84
+all 64 simple four-site graph congruence counts agree
+common square row is primitive: exact 74-row ordinary Smith units
+original padding checks unrestricted / three single tests / all joint: [88452, 29484, 29484, 29484, 3276]
+outer predicates, d= 2 joint in ambient: {1: 576, 2: 48, 4: 1} meet d axes: 49 joint in meet: {1: 624, 2: 1}
+outer predicates, d= 14 joint in ambient: {1: 576, 14: 48, 196: 1} meet d axes: 49 joint in meet: {1: 624, 14: 1}
+outer predicates, d= 4 joint in ambient: {1: 576, 4: 48, 16: 1} meet d axes: 49 joint in meet: {1: 624, 4: 1}

@@ -1,0 +1,5 @@
+# Exact replay: four overlapping original name tests
+
+Run `python3 computations/four-site-original-overlap/verify.py` from the repository root with SymPy installed. Compare its output with `output.txt`. The inputs are the literal three native arms in their integral \((c,x,z)\) frame, the physical \(C/A\) masks, and the original equal-name predicates. Each group is checked by ordinary integer Smith form before any finite-depth reading. Modulus scale 4 is an abstract nonsquarefree control, not a third native chart.
+
+The checker builds the component-root frame for each separate-image meet, computes the actual jointly restricted image in that frame and in the ambient frame, tests the square's shared receiver row, and checks the disjoint outer pair's extra \(d\) factor. It separately verifies original padding charges and all 64 simple physical graphs on four designated sites. The [mathematical proof](../../research/foundations-rebuild/four-site-original-overlap-raw-frame.md) proves the ordinary indices and specifies where the original padding applies.

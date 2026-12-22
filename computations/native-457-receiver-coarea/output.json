@@ -1,0 +1,104 @@
+{
+  "perSlotSquaredSingularMultiplicityOrder": [
+    "0",
+    "3/4",
+    "1"
+  ],
+  "perSlotSquaredSingularMultiplicities": [
+    [
+      4,
+      2,
+      14
+    ],
+    [
+      4,
+      2,
+      14
+    ],
+    [
+      4,
+      2,
+      14
+    ],
+    [
+      4,
+      2,
+      14
+    ],
+    [
+      20,
+      2,
+      2
+    ],
+    [
+      20,
+      2,
+      2
+    ],
+    [
+      20,
+      2,
+      2
+    ],
+    [
+      20,
+      2,
+      2
+    ],
+    [
+      4,
+      2,
+      14
+    ],
+    [
+      4,
+      2,
+      14
+    ],
+    [
+      20,
+      2,
+      2
+    ],
+    [
+      20,
+      2,
+      2
+    ],
+    [
+      0,
+      0,
+      24
+    ],
+    [
+      72,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      12
+    ],
+    [
+      60,
+      0,
+      24
+    ]
+  ],
+  "squaredSingularMultiplicities": {
+    "0": 276,
+    "1": 156,
+    "3/4": 24
+  },
+  "receiver": {
+    "sourceVectorSquaredNorm": "12186894132867873498826196532170271561/5",
+    "sourceQuotientSquaredNorm": "1854893033769800128127394564684229626",
+    "targetCovectorSquaredNorm": "3709763400442921512177616221858711623/2"
+  },
+  "known456SquaredJacobian": "1/1000000000000",
+  "conditional457Border": {
+    "normalization": "orthogonal unit added scalar lines",
+    "rank456VolumeSquared": "180841975276743246879414897498596465858203968999128780691223883036524619/40000000000"
+  }
+}

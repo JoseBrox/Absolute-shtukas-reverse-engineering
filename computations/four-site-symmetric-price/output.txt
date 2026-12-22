@@ -1,0 +1,4 @@
+d=2: pivot columns (49, 52, 70, 71, 76, 77); Smith counts {1: 69, 2: 6}; (prime, saturation rank, image rank)=[(2, 22, 16)]; witness square row=-2
+d=14: pivot columns (49, 52, 70, 71, 76, 77); Smith counts {1: 69, 14: 6}; (prime, saturation rank, image rank)=[(2, 22, 16), (7, 22, 16)]; witness square row=-14
+Opposite-order cap checks: 25263
+Outer-square cap checks: 2184; raw depth 2 and 3 minimizing (q,a): (1, 0), (0, 2)

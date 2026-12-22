@@ -1,0 +1,325 @@
+{
+  "report": {
+    "P": {
+      "U": {
+        "rank": 90,
+        "unitPivots": 90,
+        "constraintRank": 366
+      },
+      "W": {
+        "rank": 162,
+        "unitPivots": 162,
+        "constraintRank": 294
+      },
+      "I": {
+        "rank": 40,
+        "unitPivots": 40,
+        "constraintRank": 416
+      }
+    },
+    "X": {
+      "U": {
+        "rank": 128,
+        "unitPivots": 128,
+        "constraintRank": 328
+      },
+      "W": {
+        "rank": 168,
+        "unitPivots": 168,
+        "constraintRank": 288
+      },
+      "I": {
+        "rank": 66,
+        "unitPivots": 66,
+        "constraintRank": 390
+      }
+    },
+    "U": {
+      "sourceImageRank": 90,
+      "targetCutRank": 128,
+      "freeCokernel": 38
+    },
+    "W": {
+      "sourceImageRank": 162,
+      "targetCutRank": 168,
+      "freeCokernel": 6
+    },
+    "I": {
+      "sourceImageRank": 40,
+      "targetCutRank": 66,
+      "freeCokernel": 26,
+      "witness": {
+        "raw": [
+          [
+            [
+              0,
+              21
+            ],
+            "-2200"
+          ],
+          [
+            [
+              1,
+              21
+            ],
+            "-161"
+          ]
+        ],
+        "liftedXICutCoordinates": [
+          [
+            0,
+            "-2200"
+          ],
+          [
+            2,
+            "-161"
+          ]
+        ],
+        "detectorInCheckerXICutCoordinates": [
+          [
+            0,
+            "486"
+          ],
+          [
+            2,
+            "-6641"
+          ],
+          [
+            4,
+            "2519"
+          ],
+          [
+            6,
+            "-842"
+          ],
+          [
+            9,
+            "2721"
+          ],
+          [
+            10,
+            "573"
+          ],
+          [
+            13,
+            "-681"
+          ],
+          [
+            14,
+            "-5"
+          ],
+          [
+            17,
+            "142"
+          ],
+          [
+            18,
+            "-119"
+          ],
+          [
+            21,
+            "3466"
+          ],
+          [
+            22,
+            "-1773"
+          ],
+          [
+            24,
+            "926"
+          ],
+          [
+            26,
+            "2112"
+          ],
+          [
+            29,
+            "3762"
+          ],
+          [
+            30,
+            "-413"
+          ],
+          [
+            33,
+            "-849"
+          ]
+        ]
+      }
+    }
+  },
+  "frozenRowChecks": {
+    "U": 90,
+    "W": 162,
+    "I": 40
+  },
+  "endpointSums": {
+    "P": {
+      "rank": 212,
+      "unitPivots": 212
+    },
+    "X": {
+      "rank": 230,
+      "unitPivots": 230
+    }
+  },
+  "slotCutRanks": {
+    "P": {
+      "U": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        4,
+        4,
+        0,
+        12,
+        0,
+        36
+      ],
+      "W": [
+        9,
+        9,
+        9,
+        9,
+        10,
+        10,
+        10,
+        10,
+        9,
+        9,
+        10,
+        10,
+        0,
+        24,
+        0,
+        24
+      ],
+      "I": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        0,
+        6,
+        0,
+        4
+      ]
+    },
+    "X": {
+      "U": [
+        2,
+        2,
+        2,
+        2,
+        9,
+        9,
+        9,
+        9,
+        2,
+        2,
+        9,
+        9,
+        0,
+        36,
+        0,
+        26
+      ],
+      "W": [
+        4,
+        4,
+        4,
+        4,
+        13,
+        13,
+        13,
+        13,
+        4,
+        4,
+        13,
+        13,
+        0,
+        48,
+        0,
+        18
+      ],
+      "I": [
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        4,
+        4,
+        0,
+        30,
+        0,
+        0
+      ]
+    }
+  },
+  "mixed": {
+    "UsourceImageMeetWtargetCut": {
+      "rank": 40,
+      "freeOverJ_I": 0,
+      "primitiveMixedSum": true,
+      "commonMinorDivisor": "1",
+      "minors": [
+        {
+          "p": 2,
+          "rank": 50,
+          "det": "-3"
+        },
+        {
+          "p": 3,
+          "rank": 50,
+          "det": "-4"
+        }
+      ],
+      "modulo": []
+    },
+    "WsourceImageMeetUtargetCut": {
+      "rank": 66,
+      "freeOverJ_I": 26,
+      "primitiveMixedSum": true,
+      "commonMinorDivisor": "1",
+      "minors": [
+        {
+          "p": 2,
+          "rank": 96,
+          "det": "-25"
+        },
+        {
+          "p": 3,
+          "rank": 96,
+          "det": "25"
+        },
+        {
+          "p": 5,
+          "rank": 96,
+          "det": "4"
+        }
+      ],
+      "modulo": []
+    }
+  }
+}
