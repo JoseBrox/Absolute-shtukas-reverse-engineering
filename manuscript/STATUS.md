@@ -12,7 +12,7 @@
 
 **AP-007.25a.** [Moving subgroup products](../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) gives a width bound at every local sample and a directional copying estimate with a common last subgroup. Estimating the cost between the two contacts and proving the unrestricted determinant remain open.
 
-**AP-007.25b.** [Prescribing rows along a chain](../research/foundations-rebuild/passing-row-indices-along-a-chain.md) eliminates all but the last free row from the squared Frobenius norm bound by integral coordinate restrictions. The derivative estimate in equation (10) remains open.
+**AP-007.25b–c.** [Prescribing rows along a chain](../research/foundations-rebuild/passing-row-indices-along-a-chain.md) leaves one free row in the squared Frobenius norm bound. [AP-007.25c](../research/foundations-rebuild/the-coefficients-needed-at-the-joins.md#2-failure-of-the-separate-estimate) disproves 25b (10), including on connected tight frames. Its equation (6) keeps the scalar coefficients and gives an open derivative criterion. The vanishing characterization and the one-relation tensor product entropy formula are proved.
 
 **Current native Witt comparison.** On the supplied Laurent overlap, [proper-subset evaluations](../research/condensed-witt/proper-subset-evaluation.md) can miss the final integral condition. The [conductor](../research/condensed-witt/proper-face-conductor.md) and [integral pushforward](../research/condensed-witt/integral-pushforward.md) detect the defect in the stated models. The intrinsic construction of the marked overlap remains open.
 

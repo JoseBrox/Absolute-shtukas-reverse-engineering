@@ -22,7 +22,7 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 
 [AP-007.25a](../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) gives a width bound for moving the subgroup inputs onto a ray. The opposite contacts remain part of the mixed comparison.
 
-[AP-007.25b](../research/foundations-rebuild/passing-row-indices-along-a-chain.md) leaves one free row in the norm bound. The sufficient copying estimate still concerns the original scalar coefficients between successive columns.
+[AP-007.25b](../research/foundations-rebuild/passing-row-indices-along-a-chain.md) leaves one free row in the norm bound. [AP-007.25c](../research/foundations-rebuild/the-coefficients-needed-at-the-joins.md) disproves the proposed derivative estimate and gives a replacement retaining the scalar coefficients between consecutive columns.
 
 **BOL-COND-001 · Boltzmann:** [Condensed reconstruction of CP103-W](boltzmann-condensed-witt-handoff.md). The priority is to recover the marked lattice on the original overlap, not to choose one externally. [The Laurent recognition criterion](../research/condensed-witt/proper-subset-evaluation.md#several-residue-clusters-and-the-laurent-base) now gives a test for a supplied global candidate; it does not construct that candidate. Boltzmann maintains its own lane and documentation.
 

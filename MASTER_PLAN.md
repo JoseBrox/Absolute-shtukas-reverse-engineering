@@ -12,7 +12,7 @@ The [three-site permutation reduction](research/foundations-rebuild/permuting-pr
 
 The [subgroup product comparison](research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) controls the move onto a ray in the original group basis. The joint estimate still needs a bound for the cost between the two opposite contacts when the output retains the column vector.
 
-The [chain of matrix copies](research/foundations-rebuild/passing-row-indices-along-a-chain.md) fixes every interior row from the next column. The remaining requirement is equation (10), a sufficient estimate on the copying derivative with the original scalar coefficients between successive columns.
+The [chain of matrix copies](research/foundations-rebuild/passing-row-indices-along-a-chain.md) fixes every interior row from the next column. [The counterexamples in AP-007.25c](research/foundations-rebuild/the-coefficients-needed-at-the-joins.md#2-failure-of-the-separate-estimate) rule out the proposed estimate in 25b (10). The current chain test is [equation (6)](research/foundations-rebuild/the-coefficients-needed-at-the-joins.md#3-a-comparison-on-the-same-chain), which compares the same scalar coefficients at two placements. Its required slope bound remains open.
 
 ## Foundational priorities and acceptance criteria
 

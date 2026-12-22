@@ -14,6 +14,8 @@ remaining inequality is stated in §5. In particular removing the free
 rows from the norm calculation does not on its own prove the sharp
 bound.
 
+**Correction in AP-007.25c.** [Equation (10) fails](the-coefficients-needed-at-the-joins.md#2-failure-of-the-separate-estimate) even for the identity matrix and for connected tight frames at their optimal prices. The finite chain comparison, norm bound, and sufficient implication below are retained. The [replacement criterion](the-coefficients-needed-at-the-joins.md#3-a-comparison-on-the-same-chain) keeps the actual scalar coefficients at both placements.
+
 ## 1. Joining two consecutive copies
 
 Use the geometric price $H$ and the ordinary prime prices of
@@ -388,5 +390,5 @@ For example when $q$ is horizontal and $s_0=\ell$, this argument
 after $k\to\infty$ leaves $\ell R/2$ in (10). The finite lemma
 therefore removes all but one free row in (4), while the effect of
 the scalar coefficients linking consecutive columns still matters
-in (10). This is a paper reduction. The last derivative bound in
-the general case is open.
+in (10). This is a paper reduction. [AP-007.25c](the-coefficients-needed-at-the-joins.md#2-failure-of-the-separate-estimate)
+shows that (10) is false in general and gives a replacement in its equation (6).
