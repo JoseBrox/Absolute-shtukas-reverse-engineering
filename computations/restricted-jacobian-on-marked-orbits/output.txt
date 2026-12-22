@@ -1,0 +1,6 @@
+actual orbit: 9 exact base/product price balances; kappa*pi=43/114
+kappa=0.120064255315; entropy=1.139957795085; optimized coefficient slack=1.314373843007
+finite marked k=2: 4 unimodular typed duals, 12 raw axis lift controls
+finite marked k=3: 8 unimodular typed duals, 56 raw axis lift controls
+finite marked k=7: 128 unimodular typed duals, 20 raw axis lift controls
+k=7 Gram excess per output coordinate=0.000085068630

@@ -1,0 +1,7 @@
+q_L,q_H= 2 2 actual low/high integral image diagonals exact; meet nonunit Smith= (2, 2, 2) sum index= 2
+q_L,q_H= 2 7 actual low/high integral image diagonals exact; meet nonunit Smith= (14, 14) sum index= 1
+q_L,q_H= 7 7 actual low/high integral image diagonals exact; meet nonunit Smith= (7, 7, 7) sum index= 7
+q_L,q_H= 14 14 actual low/high integral image diagonals exact; meet nonunit Smith= (14, 14, 14) sum index= 14
+q_L,q_H= 6 14 actual low/high integral image diagonals exact; meet nonunit Smith= (2, 42, 42) sum index= 2
+q_L,q_H= 4 2 actual low/high integral image diagonals exact; meet nonunit Smith= (2, 4, 4) sum index= 2
+ordinary sum/meet caps match the simultaneous Smith factors in 96 prime-depth fixtures
