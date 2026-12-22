@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 22493,
+      "bytes": 22623,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "d24a3c6a5aea8893432ca2eafbdba0ed50b3b56adef10c6b51eb910cf009e49d"
+      "sha256": "761f7b4ad713f62ebdb66f8e328dcd0ca5905f9e4f592f0b379f65e60394040f"
     },
     {
-      "bytes": 25751,
+      "bytes": 25994,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "ba71fc79fd6dcb1bac108c9cbdbe6b7c655223fe28ca8a147572ebac3dfd0d91"
+      "sha256": "36958de1184cb115ac0d06a8656403baa5a5d50051ba250ca48febaae76ae8b7"
     },
     {
       "bytes": 14364,
@@ -1656,6 +1656,15 @@
       "sha256": "4d7660287e9373e78d60c05620bde99deefe3e7f496a5c04dd094592d6fc0fde"
     },
     {
+      "bytes": 10512,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/cofinal-depth-through-two-receiver-quotients.md",
+      "scope": "repository",
+      "sha256": "3cafbbf106d3bcb200b4ee90092b746f645d2b27966a91f991a2809c111b52b3"
+    },
+    {
       "bytes": 19378,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1665,14 +1674,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "fc78fb9585f622b21d5666ebda36c42b70df785871731bd4dad53210132cd931",
-    "manuscript.pdf": "c2e1f6a56e48b332ed22607d937a3d9f8e2a4ca1ba1e5f6786143ebce4a95ea6",
-    "manuscript.tex": "940ef41651eb68e69ee2352a69a9d40b42143d0a5dab86ff0f5fb6040de413e3"
+    "combined.md": "5816b5a3d80cfde2426b047faf8706f30005cb1c017a9890f64d070b0fc4629d",
+    "manuscript.pdf": "b8565640aec2b72b56b11858ae3ec39ba0e0a8b67bcb5076ccc9518150c86a21",
+    "manuscript.tex": "564585ac6261102ace2483648b900b2ad1e7e6b7afce34fffea7df16005a6ecf"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "984e23eeed0d7af34ac98eec4e61f224c1f151ed724fd28315c271fc2d991098",
+  "source_digest": "41165344eaa9d499a24ba2f56148d097c04ac3c43f67ec67597137ee2ee76525",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md; the current bytes are recorded in sources.json.",
@@ -1681,6 +1690,7 @@
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/cofinal-depth-from-an-almost-complete-section.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/cofinal-depth-on-the-two-cut-carry.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/cofinal-depth-through-two-receiver-quotients.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/coherent-marked-minors-in-the-row-blocks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md; the current bytes are recorded in sources.json.",

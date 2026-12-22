@@ -103,6 +103,8 @@ The [prime-three completion](../../../research/foundations-rebuild/the-prime-thr
 
 [The cofinal comparison](../../../research/foundations-rebuild/cofinal-depth-from-an-almost-complete-section.md) bounds the contribution beyond one common modulus using the omitted-column quotient. [The native carry](../../../research/foundations-rebuild/cofinal-depth-on-the-two-cut-carry.md) gives a different depth scale on a marked affine rectangle. [Two tied bands](../../../research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md) give a sharp obstruction to a common section retaining the band filtration, even after neutral stabilization.
 
+[The successive receiver comparison](../../../research/foundations-rebuild/cofinal-depth-through-two-receiver-quotients.md) proves cofinal control after two actual restrictions and isolates the exact obstruction from saturation between them.
+
 [A common tied witness](../../../research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md) realizes the full fixed-prime limits by adjoining a score-zero marked plane, and its real budget pays the exact normalization cost. [The carry-depth calculation](../../../research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md) separates the congruence depths needed for the original graph from the precisions of its observations.
 
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.

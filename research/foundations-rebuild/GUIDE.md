@@ -801,6 +801,8 @@ The [carry example](cofinal-depth-on-the-two-cut-carry.md) shows why that hypoth
 
 For [two tied score bands sharing a column](one-real-budget-for-two-shared-tied-bands.md), the full integral image attains the best index at each prime, but no one section built separately in the two bands attains them all. The proof compares which coordinate is lost at each of the primes 2 and 7, and uses the determinant of the two shared high columns at 3 and 5. A single real determinant bound still covers the sharp extra index. We have not ruled out sections that genuinely mix the two bands.
 
+On [one two-plane tensor section](cofinal-depth-through-two-receiver-quotients.md), first take the quotient by a named line in the left plane, then take the quotient by a named line in the right plane. Both maps use the same original integer witnesses. The common precision estimate at 2 and 7 survives because almost all of the smaller reference section still has those witnesses. If we replace the intermediate image by all integer vectors in its rational span, both prime losses disappear, although the final rational space and induced metric are exactly the same. This is why the integral image must be carried through the whole composition.
+
 ### A finite check from the Witt comparison
 
 In [one carry test](a-native-test-for-the-leblanc-carry.md), two arrays agree to the stated depth at their digit prime but give different readings at a second prime. The original signed receiver and the supplied Witt operations recover the exact integer carry before reduction and its next digit afterward. This reproduces a coefficient in Le Blanc’s construction, not the tensor estimates used for his prime-excess assertion.

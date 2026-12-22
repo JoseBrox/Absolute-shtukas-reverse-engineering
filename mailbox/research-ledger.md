@@ -569,3 +569,5 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **A common cofinal depth (Euler’s team; Outstanding, scoped).** [The section criterion](../research/foundations-rebuild/cofinal-depth-from-an-almost-complete-section.md) controls the full prime tail from omitted original columns. [The carry comparison](../research/foundations-rebuild/cofinal-depth-on-the-two-cut-carry.md) locates the larger scale in a marked example lacking that section.
 
 **A sharp two-band compatibility cost (Euler’s team; Outstanding, scoped).** [The shared-source comparison](../research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md) separates the full primewise minima from one filtered labelled section; one real determinant bound pays the sharp excess.
+
+**Two successive native restrictions (Euler’s team; Substantial, scoped).** [The receiver comparison](../research/foundations-rebuild/cofinal-depth-through-two-receiver-quotients.md) preserves the common cofinal bound with the same actual witnesses. Saturating between the restrictions erases both prime curves.
