@@ -223,6 +223,8 @@ The [prime-three proof](the-prime-three-rate-on-the-critical-face.md) completes 
 
 [Two successive receiver quotients](cofinal-depth-through-two-receiver-quotients.md) preserve a common depth on the same integral witnesses; replacing the intermediate image by its primitive hull can erase the arithmetic information.
 
+[The centered comparison](centered-smith-comparison-for-nonsplit-bands.md) controls some nonsplit changes of decomposition even when all sites are recoded. [The single-slot obstruction](exact-endpoint-means-and-single-slot-surcharge.md) and [paired-word section](a-two-word-section-across-opposite-tied-bands.md) distinguish a fixed-slot surcharge from transport allowed by equal aggregate scores. [The forest formula](minimum-forest-cost-for-deleting-native-readings.md) measures exactly what original receiver deletions hide at unequal prime depths.
+
 [One common tied witness](one-integral-tied-witness-and-its-determinant.md) gives exact simultaneous prime rates and a real budget in a marked example with an added score-zero plane. The [carry-depth calculation](native-clock-depths-for-the-marked-carry.md) shows which original congruences must be kept to recover the exact finite graph.
 
 

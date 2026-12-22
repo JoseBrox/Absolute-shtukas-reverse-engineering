@@ -2372,6 +2372,43 @@ prime losses disappear, although the final rational space and induced
 metric are exactly the same. This is why the integral image must be
 carried through the whole composition.
 
+\subsection{Many directions can change without a large prime
+correction}\label{many-directions-can-change-without-a-large-prime-correction}
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/centered-smith-comparison-for-nonsplit-bands.md}{centered
+comparison} looks at how far the valuations of the Smith factors lie
+from their center, not just at the largest valuation. A scalar multiple
+of the entire lattice is preserved by both integral projections.
+Comparing the actual lattice to this scalar multiple measures how much
+the projections can disagree. In an original example both decompositions
+fail to split the raw lattice and half the projector rank changes, but
+the error per retained direction grows like a square root of the number
+of sites, not linearly.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/exact-endpoint-means-and-single-slot-surcharge.md}{single-slot
+bound} shows that exact endpoint means force a sharp surcharge even when
+the selected labelled subspaces can mix the score bands. The proof
+compares their rank distributions on intervals of the total score.
+Equality leaves no room for substantial mixing at a fixed separator. A
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md}{two-word
+construction} shows why the same argument cannot simply be repeated on
+individual site scores: swapping the physical sites preserves the two
+sums, yet changes which band each site occupies. This example is local
+to the two specified product bands.
+
+For
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md}{deleting
+receiver readings}, place an edge between each pair of charts that share
+a reading, with weight equal to the prime exponent of its original gauge
+coefficient. A minimum spanning forest is a cheapest collection of edges
+that connects each component without cycles. Its weight counts the
+available fractional gauge adjustments. Lowering the edge weights by the
+observed depths gives the exact remaining discrepancy, including unequal
+depths on different edges. This is a calculation with the original
+stable gauges, not new shallow solutions.
+
 \subsection{A finite check from the Witt
 comparison}\label{a-finite-check-from-the-witt-comparison}
 

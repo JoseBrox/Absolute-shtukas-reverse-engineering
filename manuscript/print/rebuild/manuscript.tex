@@ -558,6 +558,17 @@ successive receiver comparison} proves cofinal control after two actual
 restrictions and isolates the exact obstruction from saturation between
 them.
 
+\hyperref[proof-centered-smith-comparison-for-nonsplit-bands-e002dfbe13]{The
+centered Smith comparison} controls overlap on a common integral target
+even for all-site recoding.
+\hyperref[proof-exact-endpoint-means-and-single-slot-surcharge-5992007675]{The
+exact one-slot obstruction} and
+\hyperref[proof-a-two-word-section-across-opposite-tied-bands-d7e6450b98]{paired-word
+companion} delimit the role of preserving the two score sums.
+\hyperref[proof-minimum-forest-cost-for-deleting-native-readings-14645c938b]{The
+minimum forest formula} measures which intermediate gauge defects
+survive actual receiver deletions.
+
 \hyperref[proof-one-integral-tied-witness-and-its-determinant-f1fdb082c7]{A
 common tied witness} realizes the full fixed-prime limits by adjoining a
 score-zero marked plane, and its real budget pays the exact
@@ -63867,6 +63878,1137 @@ determinant-\(14\) finite word template. It neither supplies an integral
 section for arbitrary rebuilt lists nor asserts that raw cofinal data
 are invariant under a procedure which changes the raw intermediate
 lattice.
+
+\section{Centered Smith comparison for nonsplit band
+decompositions}\label{proof-centered-smith-comparison-for-nonsplit-bands-e002dfbe13}
+
+Source:
+\texttt{research/foundations-rebuild/centered-smith-comparison-for-nonsplit-bands.md}
+
+\subsection{Comparing two integral band decompositions with the raw
+image held
+fixed}\label{proof-centered-smith-comparison-for-nonsplit-bands-e002dfbe13--comparing-two-integral-band-decompositions-with-the-raw-image-held-fixed}
+
+\textbf{AP-007.25x.1.} A common integral target admits a depth-uniform
+comparison of two band decompositions whose proof uses the
+\emph{centered} Smith spectrum, not its largest exponent. This gives
+sublinear prime-weighted error even when every site changes native
+complementary chart. There is also a complementary small-rank comparison
+using only a near-full literal checked section. A rank-one native change
+with a long carry chain shows why some control of the spectrum is
+essential.
+
+\subsubsection{1. Two decompositions, one
+image}\label{proof-centered-smith-comparison-for-nonsplit-bands-e002dfbe13--1-two-decompositions-one-image}
+
+Let V be a finite free integer lattice, L a full-rank sublattice, and
+P,Q the integral projectors onto the first bands of two primitive
+decompositions of V. The second projectors are 1−P,1−Q. These are actual
+maps on the same V and L, not new choices of local images. Put
+V\_h=V/p\^{}hV, let L\_h be the image of L, and put G\_h=V\_h/L\_h.
+Write ℓ for p-length. The two-band inner and outer defects of
+\hyperref[proof-overlap-correction-for-nonsplit-integral-images-0475146d66]{AP25U}
+coincide: \[
+ {\cal O}_{p,h}(P)=\ell((L_h+PL_h)/L_h).
+\] Indeed the outer envelope is \(PL_h+(1-P)L_h=L_h+PL_h\), and the
+quotient of L\_h by its inner split image is identified with the
+displayed quotient by \(l\mapsto Pl\bmod L_h\).
+
+Let \(r=\operatorname{rk}_{\mathbf{Q}}(P-Q)\), and let
+\(a_1,\ldots,a_D\) be the uncapped p-Smith exponents of V/L, with zero
+factors included. For a finite vector x define \[
+ F_r(x)=\sum_{\text{largest }r}(x_i)_++\sum_{\text{largest }r}(-x_i)_+
+\] (the value is zero for r=0, and adding zero entries has no effect).
+For any integer \(b\ge0\), without assuming either raw image splits, \[
+ |{\cal O}_{p,h}(P)-{\cal O}_{p,h}(Q)|
+ \le F_r\big((\min(h,a_i)-\min(h,b))_i\big).                    \tag{1}
+\] To prove this, the difference of the lengths of the two images is at
+most \(\ell(A)\), where A is the image of \((P-Q)L_h\) in G\_h: each
+image lies in the sum of the other with A. This is the elementary rank
+screen, used here rather than asserted as a new result. The lattice
+\((P-Q)L\) has rank at most r, so A is at most r-generated. In V\_h take
+the \textbf{same scalar lattice} \(S=p^bV_h\), preserved by every
+integral projector. Filter A by its intersection with \((L_h+S)/L_h\).
+The lower term embeds in this last group; the upper term is a quotient
+of \(L_h/(L_h\cap S)\), because \((P-Q)(L_h\cap S)\subset S\). The two
+ambient Smith lists are respectively \((\min(h,a_i)-\min(h,b))_+\) and
+its negative positive part, by diagonalizing L\_h; no commutation of a
+raw intersection with reduction is used. A subgroup or quotient of an at
+most r-generated finite p-group is at most r-generated. Invariant
+exponents are individually bounded by those of a group containing, or
+mapping onto, it; for an injection compare \(p^{u-1}G[p]\), meaning the
+p-torsion of \(p^{u-1}G\), and for a surjection compare
+\(p^{u-1}G/p^uG\). This proves (1).
+
+Clipping decreases both signed deviations for the same choice of \(b\).
+Also \(F_r\) is 1-Lipschitz in the sum norm: write it as the maximum of
+\(\sum_{i\in I}x_i-\sum_{j\in J}x_j\) over disjoint I,J of sizes at most
+r. These observations let us use a single center before or after
+changing the observation depth.
+
+\subsubsection{2. A fixed local menu and omitted
+columns}\label{proof-centered-smith-comparison-for-nonsplit-bands-e002dfbe13--2-a-fixed-local-menu-and-omitted-columns}
+
+Suppose \(M=\mathbb{Z}^{D_N}\), \(T=T_1\otimes\cdots\otimes T_N\), where
+the \(T_j\) are square invertible integral matrices from a fixed finite
+menu. Put \(W=TM\). Fix \(d\) such that all \(dT_j^{-1}\) are integral.
+The raw L is generated by actual columns of Euclidean norm at most
+\(B^N\) and contains all but \(q\) of the literal columns of \(T\). Let
+\(V=\operatorname{Sat}_M L\). Both projectors under comparison must
+preserve \textbf{this actual V} integrally, and we take r on V. Let
+\(W_F\) be the span over the integers of those retained chassis columns,
+\(F=\operatorname{Sat}_M W_F\). Then \(F\subset V\),
+\(d^NF\subset W_F\subset L\). The map obtained by applying \(d^NT^{-1}\)
+and retaining only omitted coordinates is integral with kernel F. It
+injects V/F into \(\mathbb{Z}^q\), and actual projected generators have
+norm at most \(C^N\), where \(C=\max(1,B\max_j\|dT_j^{-1}\|)\). Taking
+an independent list of at most q of those actual generators and applying
+Hadamard gives \[
+ \log[(V/F):\bar L]\le Nq\log C,                               \tag{2}
+\] because the covolume of the image of V/F in its rational span is at
+least one. Here \(\bar L\) is the projected raw lattice.
+
+Put \(G_p=(V/L)_p\), \(G'_p=((V/F)/\bar L)_p\), \(\beta_p=Nv_p(d)\). By
+the exact primitive quotient sequence and \(d^NF\subset L\),
+multiplication by \(p^{\beta_p}\) induces a surjection from \(G'_p\)
+onto \(p^{\beta_p}G_p\). Thus \(\ell(p^{\beta_p}G_p)\le\ell(G'_p)\). For
+the image A in Section 1 we have, uniformly in h, \[
+ \ell(A)\le r\min(h,\beta_p)+\ell(G'_p).
+\] Split its length at \(p^{\beta_p}A\), whose length is bounded by the
+displayed quotient, while \(A/p^{\beta_p}A\) is at most r-generated.
+This proves the \textbf{small-rank, all-prime} bound \[
+ \sum_p(\log p)\sup_h|{\cal O}_{p,h}(P)-{\cal O}_{p,h}(Q)|
+ \le Nr\log d+Nq\log C.                                       \tag{3}
+\] The bound does not restrict to primes dividing d.~It needs no reverse
+inclusion of L in the checked section.
+
+For a \textbf{centered} extension, additionally assume
+\(d^sL\subset W\), with nonnegative integer s. Put \(W^V=W\cap V\). The
+quotient \(W^V/W_F\) embeds in the free rank-q group \(W/W_F\). Thus
+\((L+W^V)/L\) is at most q-generated, and its p-length is at most
+\(q\beta_p+\ell(G'_p)\), by the same splitting at \(\beta_p\). The
+reverse quotient \((L+W^V)/W^V\) is killed by \(p^{s v_p(d)}\) and is at
+most \(D_N\)-generated. For two lattices in one V, the capped Smith
+lists in increasing order are therefore at sum distance at most \[
+ (qN+sD_N)v_p(d)+\ell(G'_p).
+\] In fact the two lists dominate the list for their sum coordinatewise,
+and the sums of the uncapped differences are the two quotient lengths;
+clipping contracts.
+
+The list for V/W\^{}V, padded with zeros to \(D_N\), is coordinatewise
+dominated by that for M/W, because V/W\^{}V injects into M/W. The total
+difference is the p-length of M/(V+W), at most \(q\beta_p\); it is a
+quotient of M/V of rank at most q and is killed by \(p^{\beta_p}\)
+locally. Consequently the centered statistic in (1) can be bounded using
+the chassis list for M/W, with additional weighted error at most \[
+ (2qN+sD_N)\log d+Nq\log C.                                    \tag{4}
+\] Padding cannot decrease the bound for the actual V, since it only
+adds nonnegative summands to a largest-r statistic. No projector is
+implicitly extended to M here; the proof uses the two actual
+restrictions on V.
+
+\subsubsection{3. Affine threshold bands on native
+planes}\label{proof-centered-smith-comparison-for-nonsplit-bands-e002dfbe13--3-affine-threshold-bands-on-native-planes}
+
+In the marked chart of
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14--1-integral-coordinates-from-three-physical-paths]{AP-007.20d
+§§1--2}, the three actual middle cuts have primitive coordinate
+directions \(e_1,e_2,e_1+e_2\), with the latter supplied by the actual
+graph on the same row. The three pairs are unimodular at every prime and
+depth, including 2. Products of N marked planes on disjoint supports
+give the same coefficient maps on \(A_N^{2^N}\); all normalized lengths
+in this scalar chart are ordinary coefficient lengths divided by
+\(D=2^N\). The original finite four-letter model
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/intrinsic-comparison/four-letter-filtrations.md\#1-the-coefficient-and-the-readings}{CP105-R
+§§1--2} has these literal integer planes and its convolution cuts use
+true summed affine weights. One can group pairs of disjoint four-letter
+planes into original sixteen-letter blocks. Below the coefficient
+computations apply to the AP20d primitive sign-word bands, and to the
+specified true affine bands in the finite CP105 model. They do
+\textbf{not} identify the full rebuilt continuous magnitude cuts with
+those sign-word bands.
+
+Let \(\Delta=e_1+e_2\). Use the old basis \((e_1,e_2)\) and change
+selected sites to \((e_1,-\Delta)\); the signs do not change spans. The
+high basis direction on every site is \(e_1\). Each first band is the
+span of its own words above a threshold in the actual summed sign score;
+the second band is its literal complementary word span. This yields
+genuine primitive projectors on the same coefficient target. The
+triangular basis change preserves the first band if all amplitudes are
+positive and the scores are the same in their own adapted bases. It does
+not generally preserve the complement. One and the same metric is \[
+ H=3^{-N/2}\begin{pmatrix}2&-1\\-1&2\end{pmatrix}^{\otimes N}.
+\] Each of these signed local basis changes is an integral isometry of
+the local factor, so the two whole reference metrics and the angles
+between the two primitive bands are matched by the actual transports. No
+metric is fitted to a prime or to a depth.
+
+\textbf{Few changed sites.} Set all absolute amplitudes equal, so a
+threshold says ``at least t high letters''. For each unchanged word with
+J high letters, the two projections act on its \(2^k\)-dimensional
+changed-slot fibre. Both have the same high span inside this fibre, as
+the triangular change replaces low by low plus high. Hence the
+restriction of their difference has rank at most the smaller of the low
+and high ranks. Let \(Y\sim\operatorname{Bin}(k,1/2)\),
+\(J\sim\operatorname{Bin}(N-k,1/2)\). The total difference rank divided
+by D is at most \[
+ \mathbb{E}_J\min\{\Pr(Y\ge t-J),\Pr(Y<t-J)\}
+ \le \max_j\Pr(J=j)\,\mathbb{E}|Y-\lfloor k/2\rfloor|
+ \le \max_j\Pr(J=j)\frac{\sqrt{k+1}}{2}.                         \tag{5}
+\] For the middle inequality sum the tail minima over all integer
+thresholds, using the left tail up to \(\lfloor k/2\rfloor\) and the
+right tail afterward; the sum is bounded by the indicated first absolute
+moment. The central binomial bound gives
+\(r/D=O(\sqrt{(k+1)/(N-k+1)})\). Thus even \(k\to\infty\), \(k=o(N)\),
+gives \(o(ND)\) after (3) if \(q=o(D)\). The restriction of both maps to
+V cannot enlarge difference rank. Equal-amplitude bands can also be
+taken on any finite original sample with strict inequalities
+sufficiently close to those of the equal-amplitude count.
+
+\textbf{All sites changed.} Suppose the local scalar Smith exponents at
+p of the chassis are \(\alpha_{j,p},\gamma_{j,p}\), with uniformly
+bounded local menu and fixed support in p.~A uniform chassis exponent X
+is the sum of independent, equally weighted choices of the two local
+exponents; no assertion of probabilistic independence of flag values
+across incompatible frames is needed. With \[
+ \mu_p=\mathbb{E} X,\quad v_p^*=\tfrac14\sum_j(\alpha_{j,p}-\gamma_{j,p})^2,\quad
+ b_p=\text{an integer nearest }\mu_p ,
+\] the elementary inequality \(\cosh u\le\exp(u^2/2)\) gives
+\(\mathbb{E}\exp(\lambda(X-\mu_p))\le\exp(\lambda^2v_p^*/2)\). Jensen on
+any r selected exponents, padded by zeros if needed for positive parts,
+then gives \[
+ F_r((a_i-b_p)_i)\le 2r\sqrt{2v_p^*\log(2D/r)}+r.                \tag{6}
+\] In detail
+\(\mathbb{E} e^{\lambda(X-\mu_p)_+}\le 2e^{\lambda^2v_p^*/2}\) and the
+selected mean is at most
+\(\lambda^{-1}\log(D/r\,\mathbb{E} e^{\lambda(X-\mu_p)_+})\). Optimize
+in \(\lambda>0\), repeat for the negative part, and charge rounding by
+at most r. When \(v_p^*=0\) the assertion follows directly. Thus even
+when r is proportional to D, the full weighted difference at arbitrarily
+varying depths is \(O(D\sqrt N)\), plus (4) if needed. If \(q=o(D)\) and
+\(s=o(N)\), the total remains \(o(ND)\), including all moving primes.
+Equivalently, on the coefficient-normalized row the error divided by N
+tends to zero.
+
+Here is a non-split, two-prime test with the whole raw log index of
+order ND. In each slot retain the literal two indicated marked lifts
+with their scales; the original labelled raw map is their product, not
+the saturation: \[
+ \begin{array}{c|c|c}
+ \text{nonempty slot group}&\text{raw local columns}&\text{unit line modulo }2,7\\ \hline
+ A &(14e_1,e_2)&e_2\\
+ B &(14e_1,\Delta)&\Delta\\
+ C &(e_1,14e_2)&e_1 .
+ \end{array}
+\] Choose \(|C|=t-1\), \(1\le t\le N-1\); one can take
+\(t=\lceil N/2\rceil\). Compare the old and new controllers on
+\textbf{all N sites}, counting high letters at t. Modulo 2 and 7 the raw
+image is one coefficient line, the tensor of the last column of the
+table (or this line on the original residual copy in AP20d). In each
+controller the expansion has a nonzero component with precisely \(t-1\)
+high letters. It also has a nonzero component with at least t because B
+supplies a high branch in the old chart and A in the new chart. All
+coefficients in question are units and the distinct words cannot cancel.
+The first-band projection therefore does not preserve the raw line in
+either controller, so both raw splits really fail at both primes. At
+finite CP105 samples take balanced score amplitudes in a sufficiently
+small open neighborhood of 1 in every slot, and take threshold
+\(2t-N-1\) for the actual sum of signed amplitudes. Both cuts have the
+indicated count boundary by a strict margin. This is an open event with
+genuine original affine values. More generally the estimate applies at
+every sample to the two primitive selected complements, irrespective of
+how those score thresholds group the words. Each local raw determinant
+is 14 and each prime-\(2,7\) valuation is 0 or 1 on each local position,
+so \(v_p^*=N/4\). The uncapped index is \((ND/2)\log14\); (6) controls
+differences at every depth without changing any of those raw maps.
+
+One can also make the small-rank test itself nonsplit: take A and B
+nonempty among the k changed sites and choose the other raw unit
+directions so that in the unchanged word they select \(t-1\) highs. Then
+the same argument applies, with all changed low directions contributing
+a low word and at least one high branch on each side.
+
+\textbf{The full recoding changes half the projector rank.} For odd N
+and \(t=(N+1)/2\), the actual central projectors in the preceding
+fixture satisfy \(\operatorname{rk}(P-Q)=D/2\), so the small error here
+is not explained by a low-rank change. To see this, order words by their
+number of high letters. Let \(E\) raise one low letter at a time and
+sum, and let \(F=E^t\) for the ordinary Euclidean coordinate basis in
+this auxiliary calculation. On grade j, \(FE-EF=N-2j\) (the changes at
+distinct slots cancel). These operators split the rational graded word
+space into strings occupying grades \(j,j+1,\ldots,N-j\): take a
+lowest-grade vector \(u\) killed by F, use \[
+ FE^a u=a(N-2j-a+1)E^{a-1}u,
+\] and take the orthogonal complement of this string, which is invariant
+under both operators and remains graded. The formula for squared norms
+proves all indicated rungs exist, and the next rung is zero, so the
+process terminates in such strings.
+
+Ignoring the harmless signs of the new low generators, the chart change
+is \(T=\exp E\) because the distinct slot-raising operators commute and
+square to zero. It preserves the high span, and in the low/high block
+matrix of T, the rank of \(Q-P\) is the rank of the low-to-high block of
+T: the two differ there by right multiplication by an invertible low
+triangular matrix and a sign. On each string central low and high have
+equal size s. In the string basis \(u,Eu,\ldots\), the crossing block
+has entries \(1/(i-j)!\) for \(i=s,\ldots,2s-1,\ j=0,\ldots,s-1\).
+Multiplying rows by \(i!\) gives evaluation of the falling factorial
+polynomials of successive degrees at distinct integers, hence an
+invertible Vandermonde change of basis. Thus one gets half the dimension
+of each string in the difference rank, as claimed. The Euclidean
+coordinate adjoint in this proof only calculates rank; the actual real
+covolumes throughout use H.
+
+\subsubsection{4. A rank-one phase
+obstruction}\label{proof-centered-smith-comparison-for-nonsplit-bands-e002dfbe13--4-a-rank-one-phase-obstruction}
+
+There is no uniform \(o(ND)\) assertion from small projector rank alone
+at cofinal observation depths. Work on the actual AP20d coefficient
+words \(e_0,\ldots,e_{D-1}\), \(D=2^N\), in the native two-axis chart,
+and put \(q_0=14^N\). The raw map is \[
+     q_0 I-S,\qquad S e_j=e_{j+1}\ (j<D-1),\quad S e_{D-1}=0 .
+\] This is a fixed local menu of actual original matrix units: binary
+increment is the sum of its N carry words, using identity on untouched
+higher bits, the unit matrix taking 0 to 1 at the first non-carry bit,
+and the unit matrix taking 1 to 0 at each lower carry bit. These maps
+are present on the same primitive product chart by AP20d; no input is
+separately saturated. For each of 2 and 7 the coker is cyclic with
+generator \(e_0\), and \(e_j=q_0^j e_0\); its exponent is ND.
+
+Let \(s_0=D/2\). The first controller P projects onto the high
+leading-bit block. The second Q keeps the entire low block and all high
+directions except the high direction on the all-zero lower spectator,
+changed from \(e_{s_0}\) to \(e_0+e_{s_0}\) in that actual primitive
+two-coordinate spectator fibre. This is the native diagonal and gives a
+primitive chart over every prime. Thus \(Q-P\) is integral of rank one.
+On old P only the boundary raw column contributes to the image in G\_h
+up to pure raw columns, with class \(-q_0^{s_0} e_0\); on Q that same
+column gives \(-(1+q_0^{s_0})e_0\), a unit. Therefore for p=2,7 exactly
+\[
+ {\cal O}_{p,h}(Q)-{\cal O}_{p,h}(P)=\min(h,Ns_0).
+\] Each fixed-depth value divided by ND tends to zero; along depths at
+least \(Ns_0\) the ratio is \(1/2\). The raw map and the ordinary full
+real determinant \(14^{ND}\) are identical in the two readings, with the
+same H. The rank comparison thus needs an index budget such as (3) or
+actual centered spectrum control such as (6). The hostile spectrum has a
+single escaped large exponent and violates the fixed-menu bounded-spread
+ancestry of (6); a sum of carry terms is not the fixed tensor chassis of
+Section 2.
+
+\subsubsection{5. Real comparison and
+scope}\label{proof-centered-smith-comparison-for-nonsplit-bands-e002dfbe13--5-real-comparison-and-scope}
+
+With a supplied common finite real H and a finite modulus M, use the
+same raw preimage lattice \(L+MV\) in both decompositions. The AP25U
+determinant identities express each weighted sum of inner or outer
+lengths by the corresponding floored covolumes and the primitive angle
+term. Equations (1)--(6) compare these \textbf{corrected} same-metric
+values, not the uncorrected volumes after two independent reference
+resets. In the native signed-isometric fixture the primitive angle terms
+also agree. The result is a common-chart transfer of an available real
+bound. It neither furnishes the initial real bound on every diagram nor
+constructs a common integral chart for arbitrary incompatible rebuilt
+cuts. When actual projectors do not preserve V, or the number of
+ungrouped bands grows, the stated two-band theorem is not a substitute
+for that missing input.
+
+\textbf{Exact checks.} Checked 4,320 centered inequalities for integral
+projector pairs and finite p-groups with coordinate Smith generators
+(948 tests have a nonzero overlap difference in the chosen cases), 2,684
+binomial packing bounds in (5), and 168 checks of the two-chart
+mod-prime straddling witness. The general claims rely on the
+subgroup/quotient arguments and the fixed-menu computation, not on
+enumeration.
+
+\section{Exact endpoint means and the single-slot
+surcharge}\label{proof-exact-endpoint-means-and-single-slot-surcharge-5992007675}
+
+Source:
+\texttt{research/foundations-rebuild/exact-endpoint-means-and-single-slot-surcharge.md}
+
+\subsection{Exact endpoint means obstruct mixed primitive sections in
+the two-band
+chart}\label{proof-exact-endpoint-means-and-single-slot-surcharge-5992007675--exact-endpoint-means-obstruct-mixed-primitive-sections-in-the-two-band-chart}
+
+\textbf{AP-007.25x.2.} On the original AP25V chart, the compatibility
+surcharge persists for a single-slot label-wise primitive section even
+if it is allowed to mix the two physical bands. The section need not
+preserve the primitive band projectors or have a triangular
+presentation. Exactness of its two original endpoint means is essential.
+The proof does not give a lower bound for arbitrary sections on many
+tensor slots with only their summed endpoint conditions.
+
+\subsubsection{1.
+Statement}\label{proof-exact-endpoint-means-and-single-slot-surcharge-5992007675--1-statement}
+
+Use the original chart of
+\hyperref[proof-one-real-budget-for-two-shared-tied-bands-395d4af04a]{the
+two shared tied bands}. There are four right pairs with
+\(t_1<t_2<t_3=t_4=t\), plus columns \[
+ b_3=e_3+e_1,\quad b_4=e_4+e_2,\quad
+ b_1=e_1+7b_3+2b_4,\quad b_2=e_2+2b_3+7b_4,
+\] and the minus axes. The two early left delays are \(d_i=t-t_i\). The
+two original tied bands on the physical supports are
+\(\mathcal B_1=H_{12}\boxtimes P'_L\) and
+\(\mathcal B_2=H_{2t}\boxtimes P'_L\), each of rank \(C\). In the two
+tied coefficient lanes their original labelled offers are \[
+ \mathcal B_1:\ q e_1,q e_2,h_1=(7,2)^t,\qquad
+ \mathcal B_2:\ q e_1,q e_2,h_1=(7,2)^t,h_2=(2,7)^t.
+\] Use the original aggregate profile that gains rank \(C\) in each
+\(h_1,h_2\), loses \(C\) in each original low fourth label, and retains
+every other count. The two normalized means displace from nominal by
+\((-(d_1+d_2)C/8,(d_1+d_2)C/8)\).
+
+An eligible section is specified by one primitive subobject \(U_i\) of
+each original labelled source, with these generic ranks and with a
+generically bijective map \(\bigoplus_i U_i\to M^8\) induced by the
+original coefficient array. It may use any internal mixtures of the
+source regions. Its endpoint means are the integrals of the actual
+induced right and left upper-cut ranks on these \(U_i\), summed by
+labels. Require both means to be the displayed supporting means. A
+score-inert original spectator may be included: the same arguments then
+use the original score cuts tensored with its full primitive factor of
+rank one. No band-neutrality or triangularity is assumed of \(U_i\).
+
+The weighted sum of the uncapped prime indices of any such section is at
+least the sum of the AP25V fixed-prime \textbf{full raw window} rates
+weighted by \(\log p\), plus \(2C\log2\). The excess is sharp. The
+original band-neutral section selecting \(h_1\) and low 3 on
+\(\mathcal B_1\), and \(h_2\) and low 4 on \(\mathcal B_2\), attains it.
+The comparison with a common real budget at this profile is therefore
+unchanged from AP25V.
+
+\subsubsection{2. A height inequality for arbitrary labelled
+subobjects}\label{proof-exact-endpoint-means-and-single-slot-surcharge-5992007675--2-a-height-inequality-for-arbitrary-labelled-subobjects}
+
+In one original label let \(X,Y\) be the original component scores, and
+\(Z=X+Y\). These cuts have a common one-frame calculation in that
+source, even though no common scalar law across all the labels is
+presumed. If \(U\) is a subobject, write \(J_U(X)\) for the integral of
+the induced height flag \(U\cap\{X\ge x\}\). The signed rank integral
+uses the usual subtraction of \(r(U)\) on levels below zero. The
+Gaussian tails of the ambient source dominate these integrals and make
+them finite.
+
+Partition the exact \(Z\)-axis into bounded intervals of width at most
+\(\delta\) covering \([-T,T]\), together with the two tails. For an
+interval \(I_k=[z_k,z_{k-1})\), let \(W_k\) be the generic projection of
+\(U\cap\{Z\ge z_k\}\) to the ambient \(Z\)-band \(I_k\). Use the same
+definition for the two end pieces of the filtration. The projection is
+the actual complementary band projection in the original frame. These
+ranks sum to \(r(U)\). For any threshold \(a\), filtering
+\(U\cap\{X\ge a\}\) by this same list gives successive subobjects that
+project into \(W_k\cap\{X\ge a\}\). Summing their ranks, then
+integrating at equal total rank, gives \[
+ J_U(X)\le \sum_k J_{W_k}(X),\qquad J_U(Y)\le \sum_k J_{W_k}(Y).
+ \tag{1}
+\] On a bounded interval \(I_k\) of midpoint \(z_k^\ast\), the actual
+scalar scores satisfy \(|Y-(z_k^\ast-X)|\le\delta\). It follows by
+threshold inclusions that \[
+ J_{W_k}(X)+J_{W_k}(Y)\le
+ z_k^\ast r(W_k)+\delta r(W_k)
+ -\int_{\mathbb{R}}
+    [r(W_k)-r(W_k\cap\{X\ge a\})-r(W_k\cap\{X<a\})]\,da .
+ \tag{2}
+\] The integrand is nonnegative by modularity for the two complementary
+cuts, and the identity with \(J_{W_k}(X)+J_{W_k}(-X)\) follows from the
+signed rank integral. Null thresholds make the endpoint convention
+immaterial. The same calculation holds with \(X,Y\) interchanged.
+
+The midpoint sum differs from the original \(Z\)-height integral on the
+bounded intervals by at most \(\delta r(U)\): the graded ranks are the
+increments of that very flag. The end errors in \(X,Y,Z\) are bounded by
+the corresponding ambient first moments on \(\{|Z|>T\}\), tending to
+zero. This uses the joint law just within this one label and the
+inclusions of the two tail projections into its actual ambient tail
+bands. Therefore \(J_U(Z)\ge J_U(X)+J_U(Y)\).
+
+More precisely, if equality holds, then the sum of the bracket integrals
+in (2) over bounded grades is \(O(\delta)+o_T(1)\). For any fixed
+separator \(a_0\) in the original \(X\)-frame, the sum of those brackets
+at \(a_0\) is at most that integral divided by \(2\eta\), plus twice the
+rank of the ambient strip \(|X-a_0|<\eta\). Indeed modularity for nested
+cuts bounds the change of each bracket between \(a_0\) and a nearby
+\(a\) by twice its ambient \(Z\)-band's \(X\)-strip rank, and these
+ambient bands are disjoint. The Gaussian strip term is \(O(\eta)\).
+Sending first the interval and tail errors to zero and then choosing
+\(\eta\downarrow0\) makes that unsplit rank tend to zero. The same is
+true at any finitely many original \(Y\)-separators. Thus the graded
+\(W_k\) can be replaced, with total rank loss tending to zero, by the
+sums of their intersections with any fixed finite partition by such
+cuts. To check several cuts successively: after restricting a subobject
+by rank loss \(e\), its next split defect increases by at most \(e\), by
+the two intersection rank inequalities. The number of cuts is fixed.
+These replacements are generic subobjects; for arithmetic always use
+their primitive lifts, not separate finite intersections.
+
+For the whole chosen section, the original output flag on the restricted
+sources is contained in the full geometric flag \(F(Z)\). Its rank
+integral is \(\sum_i J_{U_i}(Z_i)\) by generic injectivity. Its
+prescribed endpoint means, summed together, equal the full support mean,
+and hence \[
+ J(F)\ \ge\ \sum_i J_{U_i}(Z_i)\
+ \ge\ \sum_i\bigl(J_{U_i}(X_i)+J_{U_i}(Y_i)\bigr)=J(F).
+ \tag{3}
+\] All the individual height gaps vanish, and the chosen total flag
+equals \(F(Z)\) by containment and equality of rank integrals. These
+flags are rank-continuous at every finite level by the ambient
+non-atomic total score ranks. Equations (1)--(3) allow us to split the
+\textbf{graded} sources at the original right and left separators, with
+arbitrarily small rank loss. They do not assert that the original
+\(U_i\) split as ungraded subobjects.
+
+\subsubsection{3. Comparing the primitive grades at a fixed
+depth}\label{proof-exact-endpoint-means-and-single-slot-surcharge-5992007675--3-comparing-the-primitive-grades-at-a-fixed-depth}
+
+Let \(S_k=\Lambda_p F(z_k)\), and let \(L_k\) be the direct sum of the
+primitive \(U_i\cap\{Z_i\ge z_k\}\). The exact image of \(L_k\)
+intersects \(S_{k-1}\) in the image of \(L_{k-1}\), by the selected
+section's generic injectivity and the primitive source constraint. This
+is a pre-reduction identity. Thus the uncapped index of the selected
+section bounds the sum of the clipped defects of its genuine graded maps
+at any fixed depth \(H\), even if the whole selected section has no
+previously specified conductor.
+
+The actual projected source of a grade in label \(i\) is contained in
+the primitive lift of its \(W_{i,k}\) from §2. To see the map to the
+target grade, subtract the original upper-band source component of a
+lift; its image lies in the preceding primitive target. The remaining
+band lies in the same original source at the current threshold, so the
+actual coefficient map sends it into the current primitive target.
+Enlarging the input to the primitive \(W_{i,k}\) can only decrease the
+grade defect. After splitting by the finitely many original band cuts,
+removal of a rank \(e\) part changes its image length modulo \(p^H\) by
+at most \(He\); the comparison of primitive source quantities is at this
+fixed depth.
+
+Here the grade projections can be made in actual integral coordinates.
+The right unit graph shear of AP25V separates the right sectors. For
+each receiving left group, clearing the outer left graph uses the fixed
+unit pair of columns 2 and 3. The other left bands already have unit
+nominal pairs, except the band with columns 1 and 4. In that band the
+first column \(e_1\) occurs strictly before the fourth column
+\(e_1+q_re_2\) on the same input, so the \textbf{primitive generic}
+target flag there is the direct sum of the first-lane cut and the
+second-lane fourth cut, also when \(q_r\) is nonunit. These are
+projections of the same original target and its primitive levels, not
+metric resets or approximated scalar models.
+
+Split the source grades by their own finitely many right and left
+separators: the original positive domains, the two middle receiving
+physical bands where relevant, and the prospective low left fourth cut;
+also separate the fixed small bad strips of AP25V. On any active nominal
+source these sectors are cuts in its own score frame. For example, the
+outer left part of label 3 is cut in its original \(S_3\) flag, and
+label 2 is already in its own \(Q\) domain. The designated tying labels
+use \(S_1\) on both supports. There is no need to identify the three
+transported magnitude flags.
+
+Outside the bad strips, take the total score mesh smaller than the
+positive \textbf{transport} margins recorded in AP25V. Its right basis
+expansions and the nonzero \(R_t\) graph residues then put every extra
+non-tied contribution into the preceding primitive target grade. In the
+remaining grade, a fixed nominal lane receives only its own original
+source, and each tie-cell lane receives just the offers stated in §1.
+The source of a tied offer, on the good common band, has exactly the
+same total score as the concurrent receiving low offer. In the generic
+right expansion its other components are strictly earlier, together with
+the receiving first left coefficient on that same left input. Thus the
+two actual paired-lane matrices in §1 describe the projected
+\textbf{raw} grade, not its saturation. For every omitted bad strip use
+only its actual primitive rank bound.
+
+Because the original graded map was generically an isomorphism, the
+errors from removing the bad strips, splitting the coarse sources, and
+discarding the two tails are bounded in total rank by a quantity tending
+to zero. After these removals, fixed sources can fill only their own
+lanes and tie sources only their particular tie cells. There can be no
+positive-rank extra good source mapping to zero, by graded injectivity.
+Hence the original fixed nominal ranks and the prescribed aggregate tie
+counts are recovered up to the summed rank error. In particular the
+\(h_2\) rank in the later cell tends to \(C\), its full available rank.
+No requirement about preserving the two band projections by the original
+ungraded section was used.
+
+\subsubsection{4. Keep the low-column index at finite
+depth}\label{proof-exact-endpoint-means-and-single-slot-surcharge-5992007675--4-keep-the-low-column-index-at-finite-depth}
+
+One cannot discard a rank-small source at arbitrary increasing depth and
+infer a small index error. We instead choose a common fixed depth in
+each prime and prove the needed lower bounds there.
+
+In one split grade, factor \(q\) from each prescribed low fourth source
+after passing to its actual coefficient lane. Let \(B_0\) be the
+resulting integral map on the primitive domain \(W\) into the primitive
+ambient grade of rank \(r_T\). Let \(r_{\rm low}\) be the selected low
+rank. For \(p\) put \(b=v_p(q)\); units do not affect the length. At
+depth \(H\ge b\), the domain of the priced version is of length
+\(H r(W)-b r_{\rm low}\). Multiplication by \(p^b\) injects the kernel
+of \(B_0\) modulo \(p^{H-b}\) into the kernel on this scaled source
+modulo \(p^H\). This is an actual finite-depth inclusion on primitive
+source towers. Writing \(E^{\rm amb}_h\) for the deficit relative to the
+\textbf{full ambient} grade rank gives \[
+ E^{\rm amb}_{p,H}(B_q W)
+    \ge b\,r_{\rm low}+E^{\rm amb}_{p,H-b}(B_0 W)
+                         +b[r_T-r(W)] .
+ \tag{4}
+\] The last term is nonnegative. This maintains the low index even when
+the remaining raw image has a finite-depth tail or the splits lost a
+small rank. Fixed non-tie lanes merely contribute this baseline, since
+only their own original columns remain at that grade. On the two tied
+cells apply (4) before using the normalized matrices of §1. Take
+\(H\ge b+2\) so the necessary normalized finite tests follow. Only after
+making the summed splitting errors small at this fixed \(H\) do we infer
+an uncapped lower bound.
+
+\subsubsection{5. Arithmetic calculation and
+sharpness}\label{proof-exact-endpoint-means-and-single-slot-surcharge-5992007675--5-arithmetic-calculation-and-sharpness}
+
+Let \(u\) be the total \(h_1\) rank appearing in the later split tie
+grades, so its earlier gain is \(C-u\), up to a vanishing rank error.
+Let \(r_3,r_4\) be the low ranks retained in the earlier grades. They
+sum to \(C+u\), and the later low ranks are \(C-r_3,C-r_4\), up to the
+same error. These equations follow from the ranks of the complete tie
+grades and the prescribed original label profile. In particular
+\(r_3,r_4\ge u\) in the limit.
+
+At \(2\), in the normalized images, the first high vector lies on axis 3
+and the second on axis 4. In the earlier cell the mod-\(2\) rank on axis
+4 is at most \(r_4\), giving lower deficiency \(C-r_4=r_3-u\) after
+summing the grades. In the later cell rank on axis 3 is at most
+\(u+C-r_3\), giving a second \(r_3-u\). At \(7\) the alignments reverse,
+giving two contributions of at least \(r_4-u\). These are actual
+mod-prime rank inequalities on the split grade maps; the full normalized
+deficit at depth \(H-b\ge1\) is at least its mod-prime deficit by
+reduction.
+
+At \(3\) and \(5\) enlarge the normalized later raw grade by the full
+primitive \(h_2=(2,7)^t\) lane and quotient by it. This enlargement can
+only lower the deficit. Its primitive quotient functional \((7,-2)\)
+maps \(h_1\) to \(45\). If the selected \(h_2\) misses rank \(\Delta\)
+in that grade, the total remaining source rank in the quotient is at
+most its target rank plus \(\Delta\): before adding the full \(h_2\),
+the entire split source had rank no larger than the original two-lane
+target. At depth \(H-b\) the high 1 source thus loses at least
+\(v_p(45)\) times its rank in the quotient length bound, up to
+\((H-b)\Delta\). Summing and taking the fixed-depth rank errors to zero
+yields \(2u\) at \(3\) and \(u\) at \(5\). This argument deliberately
+does not require the projected raw quotient of a partly present \(h_2\)
+to be its saturation.
+
+The baseline from (4) is the original full-window rate at each \(p\):
+the retained low ranks have lost exactly \(2C\) from the nominal low
+rank \(2a_ta_V\). The weighted excess obtained from these four primes is
+at least \[
+ 2(r_3-u)\log2+2(r_4-u)\log7+u\log45
+     \ \ge\ 2(C-u)\log2+u\log45
+     \ \ge\ 2C\log2 .
+\] This handles every candidate section; the finitely many \(q\)-primes
+outside those four supply their baseline by (4). The explicit
+nominal-band choice with \(u=0\) has normalized determinant \(2\) on
+each cell and attains the bound. The common real capacity reserve in
+AP25V thus remains sufficient for the now sharp optimum over this larger
+single-slot class.
+
+\subsubsection{6. Scope and source
+pins}\label{proof-exact-endpoint-means-and-single-slot-surcharge-5992007675--6-scope-and-source-pins}
+
+A single-slot exact-section obstruction is not an obstruction for an
+arbitrary simultaneous collection on \(N\) disjoint word slots. In the
+latter, two distinct site-band patterns can have the same
+\textbf{aggregate} right and left scores; the single-slot separator
+argument would then only split by aggregate scores, not by each site's
+band. Nothing here rules out nontriangular score-preserving mixing of
+those paired patterns. No paired-word construction is used in the proof.
+
+The original band geometry, coefficient array, full-window rates, and
+real budget are in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b2b545e665be365017ad71dc17ab41489e38a9b2/research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md}{AP25V
+at b2b545e6}. The primitive products and the whole-flag grade calculus
+are AP-007.5c and AP-007.23e. They are used respectively for the neutral
+original spectator and for exact filtered indices before reduction. All
+fixed-depth comparisons here use the same original marked source and
+target towers.
+
+\section{A two-word section across opposite tied
+bands}\label{proof-a-two-word-section-across-opposite-tied-bands-d7e6450b98}
+
+Source:
+\texttt{research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md}
+
+\subsection{A two-word section across two different tied
+bands}\label{proof-a-two-word-section-across-opposite-tied-bands-d7e6450b98--a-two-word-section-across-two-different-tied-bands}
+
+\textbf{AP-007.25x.2, companion.} This is the auxiliary-switch instance
+of the single AP25X result family. It uses two literal tied band
+quotients in an auxiliary variant of the AP25V setup, not a basis change
+identifying the quotients. The common raw section attains the forced
+arithmetic minimum at every prime, keeps each isolated band projection's
+expected Smith charges, and preserves both aggregate endpoint score
+distributions with the sitewise original-label profile. It is not a
+theorem about the original unrestricted determinant inequality or
+arbitrary local restrictions of this section.
+
+\subsubsection{1. The original bands and their simultaneous
+score}\label{proof-a-two-word-section-across-opposite-tied-bands-d7e6450b98--1-the-original-bands-and-their-simultaneous-score}
+
+In this auxiliary-switch variant, take \(s<u<t\), right switch times
+\((s,s,t,t,u)\), ordinary right plus and minus scores \(\pm(X+t_j)\),
+and let \(X\) be the actual scalar score in one signed frame. The five
+minus coefficient columns are the standard coordinate vectors. Write the
+two low plus columns as \[
+ b_L=e_3+e_1,\qquad b_M=e_4+e_2,
+\] the two high offers as \[
+ b_H=e_1+7b_L+2b_M,\qquad b_K=e_2+2b_L-7b_M+e_5,
+\] and the auxiliary plus column as \(b_*=e_5-14b_M\). The right band
+\(A\) lies in \(-u<X<-s\), and \(B\) lies in \(-t<X<-u\). Restrict to
+actual interior scalar bands if strict positive margins are desired, and
+on the left use the same positive \(Y\)-band in each. The two delays are
+attached to the original names: \(t_L=t_M=t\), \(t_H=t_K=s\).
+
+Here we use the marked second-coordinate tie of this AP25V chart. The
+first-coordinate lanes are already pure at the previous score cut and
+are removed by their actual unit witnesses. The contributing left score
+on a plus row is \(Y+t-t_j\); its raw coefficient in the second
+coordinate is \(q=14\) on the low rows and \(1\) on high and auxiliary
+rows. The common sum score is \(X+Y+t\). The two high minus witnesses in
+the second coordinate enter strictly earlier on both bands, since their
+gain is \(-2(X+s)>0\); these are the unit \(e_1,e_2\) lanes. In band
+\(A\), the actual retained same-score auxiliary plus mark is
+\(e_5-qb_M\). In band \(B\), the auxiliary minus mark \(e_5\) enters
+strictly earlier, while the possible auxiliary plus remainder \(-qb_M\)
+duplicates the actual low witness up to sign. Thus the relevant pure
+quotients have row coordinates \(b_L,b_M\) and actual marked columns \[
+\begin{array}{c|cccc}
+ &L&M&H&K\\ \hline
+ A&q e_1&q e_2&(7,2)&(2,7)\\
+ B&q e_1&q e_2&(7,2)&(2,-7).
+\end{array}
+\] Indeed in \(A\), the unit auxiliary lane replaces \(e_5\) by
+\(qb_M\), and in \(B\) it replaces \(e_5\) by zero. The active right
+bases \((e_1,e_2,b_L,b_M,e_5-qb_M)\) and \((e_1,e_2,b_L,b_M,e_5)\) are
+unimodular. No nonunit division enters these eliminations. These are
+quotients by the existing pure earlier lanes and, on \(A\), the fixed
+same-score auxiliary lane. They are not quotients by saturated proxies
+for a new raw image. Use the actual AP25V primitive scalar support and
+the disjoint-product laws of
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801]{AP5c} and
+\hyperref[proof-scalar-disintegration-from-residue-ranks-94ad171b6f]{AP11e}.
+
+\subsubsection{2. Literal word graph and both endpoint
+cuts}\label{proof-a-two-word-section-across-opposite-tied-bands-d7e6450b98--2-literal-word-graph-and-both-endpoint-cuts}
+
+Take two disjoint identical copies of the original physical system. Use
+product bands \(A\boxtimes B\) and \(B\boxtimes A\), and identify their
+physical scalar domains by the literal permutation \(\sigma\) of the two
+sites. After transporting the second band to the first scalar domain
+\(E=A\boxtimes B\), keep the original ordered source name \(ij\). In its
+two copies take the primitive source graph \[
+ w\longmapsto(a_{ij}w,\ b_{ij}\sigma w).
+\] Here the pairs are explicitly listed below and each pair is coprime.
+A Bézout retraction makes each graph a direct summand on the same
+integral equations and at every ordinary prime-power reduction, without
+a division by either entry. The right and left endpoint sums for each
+such named word are, respectively, \[
+ X_1+X_2+t_i+t_j,\qquad Y_1+Y_2+2t-t_i-t_j.
+\] Both are preserved identically by the site permutation used on the
+physical scalar inputs; the original ordered name \(ij\) has not been
+permuted. In particular any joint rectangle in these two totals
+restricts the graph to the actual primitive scalar cut on \(E\). Their
+sum has no label-dependent shift. The tensor of the split original
+earlier-lane quotients is the paired \textbf{product} tie quotient: all
+eliminated rows are from the named pure common summands, with ordinary
+reductions of the same split charts. This keeps both original local
+cuts; it does not identify this quotient with a grade computed from
+every possible global two-site offer using only their summed score. No
+fresh solution, saturation of a projected offer, or change of source
+label is needed.
+
+After writing \(v_i^A,v_i^B\) for the normalized columns in the above
+table (divide the displayed low columns by \(q\) \textbf{only for
+computing the matrix}, not as a lattice operation), the output columns
+on the transported pair of raw quotients are \[
+ \bigl(a_{ij}q^{k_{ij}}v_i^A\otimes v_j^B,\quad
+ b_{ij}q^{k_{ij}}v_j^A\otimes v_i^B\bigr),
+ \qquad k_{ij}=\mathbf1_{i\in\{L,M\}}+\mathbf1_{j\in\{L,M\}}.
+\] The reversal of the coefficient factors in the second summand is
+essential; it is the effect of transporting the output axes into the
+first site order, not a relabeling of the source.
+
+In the order \(LL,LK,MM,MH,HL,HK,KM,KH\), take \[
+(a,b)=(3,-1),(13,8813),(5,-9),(0,1),(1,0),(0,1),(0,1),(1,0).
+\] Each name occurs exactly twice at each site and exactly once paired
+with each of the two delays at the other site. Thus each delay pair
+occurs twice. At each site this retains the sitewise originally labelled
+profile and both entire \textbf{two-site aggregate endpoint} rank curves
+with that label (even jointly as two endpoint totals), relative to the
+symmetric profile in which all 16 words are given equal rank: word
+counts grouped by that label and the other delay agree, and the
+unshifted joint law on the two physical bands is the same under
+\(\sigma\). It does not assert preservation of the 16 individual ordered
+word multiplicities, or of each physical site's separate unmixed score
+law. It preserves any tested joint rectangle for each particular graph
+used.
+
+\subsubsection{3. Exact raw arithmetic, including both projected band
+charges}\label{proof-a-two-word-section-across-opposite-tied-bands-d7e6450b98--3-exact-raw-arithmetic-including-both-projected-band-charges}
+
+With output axes in lexicographic tensor order, the normalized matrix is
+the following array of columns written as rows: \[
+N=\begin{pmatrix}
+3&0&0&0&-1&0&0&0\\
+26&-91&0&0&17626&0&61691&0\\
+0&0&0&5&0&0&0&-9\\
+0&0&0&0&0&7&0&2\\
+7&0&2&0&0&0&0&0\\
+0&0&0&0&14&4&49&14\\
+0&0&0&0&0&2&-7\\
+14&4&49&14&0&0&0&0
+\end{pmatrix}.
+\] Writing \((a_i,b_i)\) for the three mixed entries in order, the
+determinant is \[
+ -5649809\,b_1a_2a_3-2880\,a_1b_2a_3-38416\,a_1a_2b_3.
+\] Indeed exactly one mixed word must supply a second-summand
+coefficient because the fixed second summand has three columns and
+dimension four; expansion on each complementary pair of \(4\times4\)
+minors gives the three displayed integers. The selected primitive pairs
+give determinant \(1\). The true integral matrix multiplies each row by
+\(14^{k_{ij}}\), with \(k_{ij}=(2,1,2,1,1,0,1,0)\). Hence its Smith list
+is \(1,1,14,14,14,14,196,196\). The forced low-column divisor is
+attained with no new prime.
+
+The \textbf{literal} isolated raw projection lattices of this selected
+image can be read off without Smith software. Put \(u=(14,4,49,14)\) and
+\(q=14\). Define the two named-coordinate lattices \[
+ P_A=\mathbb Zu+(q\mathbb{Z}\oplus q\mathbb{Z}\oplus q\mathbb{Z}\oplus q^2\mathbb{Z}),\qquad
+ P_B=\mathbb Zu+(q^2\mathbb{Z}\oplus q\mathbb{Z}\oplus q\mathbb{Z}\oplus q\mathbb{Z}).
+\] In each half of the same matrix the only unscaled nonzero high--high
+column is \(u\). Every other true scaled row has its last coordinate in
+\(q^2\mathbb{Z}\) on the first half, or its first coordinate in
+\(q^2\mathbb{Z}\) on the second half (here use
+\(2\cdot8813=14\cdot1259\)); its other coordinates are in
+\(q\mathbb{Z}\). Thus the raw coupled image is contained in
+\(P_A\oplus P_B\). Each displayed diagonal subgroup has index \(q^5\),
+and the class of \(u\) there has exact order \(q\), as its distinguished
+coordinate is \(q\bmod q^2\) and its other coordinates are measured
+modulo \(q\). Therefore the index of \(P_A\oplus P_B\) is \(q^8\). The
+computed determinant is already \(q^8\), giving equality of these
+\textbf{literal} raw lattices, not equality after saturation. These
+integer-span identities give the same image identities on ordinary
+reductions.
+
+Each \(P_A,P_B\) contains \(q^2\mathbb{Z}^4\), and its image modulo
+either \(2\) or \(7\) has exactly rank one, the nonzero line of \(u\).
+Its index at either prime has valuation four, so the four Smith
+exponents are \(0,1,1,2\); other primes are units. Thus each named band
+charge is \(2\min(h,v_p(q))+\min(h,2v_p(q))\) per unit scalar rank, and
+the joint charge is twice this. This refers to the whole paired cell or
+a common restriction, including any common summed score cut. Clipping
+the two endpoints can restrict the \emph{individual} word domains
+differently; the same graph witnesses remain correct there, and the
+integral inverse of \(N\) gives the exact raw charge in the selected
+primitive rational image, \(\sum_{ij}r(E_{ij})\min(h,k_{ij}v_p(q))\). It
+does not identify the two isolated projections under arbitrary different
+clips with their whole-cell images.
+
+The selected source map itself is not block triangular in either
+ordering of the \(4+4\) bands while preserving its original ordered word
+names: only two columns are purely \(A\boxtimes B\), only three are
+purely \(B\boxtimes A\), and each of the other three has both nonzero
+components. Every original selected name occurs in exactly one graph
+rank, so cancelling a cross component would require mixing distinct
+names. The split raw image at the target is therefore compatible with a
+genuinely nontriangular named witness, rather than a contradiction.
+
+\subsubsection{4. One common real determinant budget, with arbitrary
+word
+prices}\label{proof-a-two-word-section-across-opposite-tied-bands-d7e6450b98--4-one-common-real-determinant-budget-with-arbitrary-word-prices}
+
+Use Euclidean volume on the two score-equivariant copies of the scalar
+residual domain in their common transported normalization. The squared
+product of the selected source graph covolumes is \[
+ (3^2+(-1)^2)(13^2+8813^2)(5^2+(-9)^2)=82329286280.
+\] There is one metric here, not separately optimized metrics for the
+two bands.
+
+Give every ordered word \(ij\) an arbitrary positive price \(z_{ij}\),
+the same for its actual offers in the two paired patterns. The Gram
+determinant of all true offers is the determinant of their block
+diagonal Gram operator \(G_A(z)\oplus G_B(z)\) on the paired output.
+Take the Cauchy--Binet term assigning \(LL\) to \(BA\), the other two
+mixed words to \(AB\), and each of the five remaining selected names to
+its specified pure band. Its coefficient, after the true low-column
+scales, is \(5649809^2q^{16}\): this is exactly the first of the three
+complementary minor products in the determinant calculation, squared.
+The term's price monomial is the product of the eight selected original
+word prices, and every other term is nonnegative. It follows that \[
+ \frac{\det(G_A(z)\oplus G_B(z))}{\prod_{ij\text{ selected}}z_{ij}}
+ \ \ge\ 31920341736481\,q^{16}
+ \ >\ 82329286280\,q^{16}.
+\] The rightmost expression pays the square \(q^{16}\) of the real
+absolute integral determinant \textbf{and} the entire Euclidean
+source-volume factor. This is a common real budget for the actual paired
+patch with arbitrary word prices, not just prices factored over the two
+sites. It is not the unrestricted mixed-list estimate and does not claim
+that the metric realizes both independent one-band optima.
+
+The equal-score physical swap is the decisive additional ingredient
+beyond the one-slot obstruction: it lets original word labels use both
+bands while keeping both whole endpoint sums, and the exact fixed
+integral determinant certifies one shared witness at all primes. The
+result is only on this actual paired opposite-band patch, not a proof of
+a global transfer across other AP25V bands or different row allocations.
+
+\section{Minimum forest cost for deleting native receiver
+readings}\label{proof-minimum-forest-cost-for-deleting-native-readings-14645c938b}
+
+Source:
+\texttt{research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md}
+
+\subsection{When deleting native receiver readings erases an
+intermediate integral
+defect}\label{proof-minimum-forest-cost-for-deleting-native-readings-14645c938b--when-deleting-native-receiver-readings-erases-an-intermediate-integral-defect}
+
+\textbf{AP-007.25x.3.} On the installed OR3/K charts, fixing the actual
+marks but replacing an intermediate gauge image by its saturation can
+give a false raw agreement after a second deletion. The cost at each
+observed depth is a difference of minimum spanning forest weights. A
+discarded defect can be completely harmless even when the intermediate
+lattice is not primitive. In the example below, the same intermediate
+lattice loses no final digit at \(2\) or \(37\), but loses exactly one
+at \(7\), where another necessary digit survives.
+
+\subsubsection{1. The fixed marked diagram and what is being
+saturated}\label{proof-minimum-forest-cost-for-deleting-native-readings-14645c938b--1-the-fixed-marked-diagram-and-what-is-being-saturated}
+
+Use the four independently rebuilt charts \(A,B,C,D\) with poles
+\(8,1,2,4\), the actual edge maps, and the common old boundary of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/a-common-marked-or3-k-comparison-on-all-four-poles.md}{the
+four-pole comparison}, §§1--2 (blob 6976924c), and its
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/rebuild-labelled-four-pole-diagram39.js}{exact
+replay} (blob fcf70503). The charts have frames
+\((8,9,4,2),(1,9,2,4),(2,3,4,8),(4,6,8,1)\). The edge maps
+\(AB,BC,AC,BD\) have axis images
+\((8,4,2,1),(2,4,8,1),(1,8,4,2),(4,8,1,2)\); \(CA\) uses the inverse of
+\(AC\). The compositions compare the actual raw word maps, not just
+numerical return bases.
+
+Fix the two independently named probes to zero at every receiver. On the
+resulting integral stable readers, the marked return kernel is exactly
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/gluing-overlapping-marked-receivers.md}{the
+native overlap theorem}, §§1--3 (blob 44492ef8): its mark adjustments
+consist of an independent change of \(b\) at receiver 0 and \[
+  a\longmapsto a+7t,\qquad
+  f_j\longmapsto f_j+14y_jt,\qquad
+  y=(2,9,-37,17,-7,83),\quad t\in\mathbf{Z} .
+\] Here \(a=A_{83}/2\) and \(b=A_{91}/2\) are integral readings of the
+stable lattice, not divisions in a residue ring. This leaves
+\(\eta=f_0-4a\) unchanged. The four-pole raw maps transport
+\(f_3,A_{83},A_{91}\) themselves: their tensor-coordinate formulas are
+in the replay (lines 109--153 and 452--483), with corresponding K axes
+and actual equation maps. Comparing all three transported covectors
+independently on the six pairs checked the \(6\cdot3\cdot64=1152\)
+constituent integer coefficients. Thus \(a,b,\eta\) transport on the
+given stable lattices. We set \(\eta=b=0\) at receiver 0 for the
+explicit marked data and use the exact same named raw maps throughout.
+The independent \(b\)-adjustment has no effect on the scalar gauge
+lattice discussed below.
+
+For an oriented edge \(e=(v,u)\) at receiver \(j>0\), take the
+target-minus-source difference of \(f_j\); at receiver 0 take the
+difference of \(a\), retaining equality of \(\eta\) separately. Write
+\(w_e=14y_j\) or \(7\), respectively. If \(G\) specifies a set of these
+edges, the actual image of the independent vertex return kernels on the
+scalar differences is \[
+    \Gamma_G=\{(w_e(t_u-t_v))_{e\in G}:t_v\in\mathbf{Z}\}.
+\] This follows from the actual kernel adjustment and its independent
+attainment at every chart. Agreement of the other imposed readings and
+membership of the difference vector in \(\Gamma_G\) are equivalent to
+literal simultaneous agreement of the original shared raw rows: choose
+the gauges, then replace each row by the common transported split
+section of its final \(f_j\), or \((f_0,a,b)\). The difference from that
+section is a supported mark-zero radical, so neither the return nor
+probes change. See
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/raw-receiver-gluing-around-three-poles-at-unequal-depths.md}{the
+raw cycle criterion}, §§1--2, and
+\hyperref[proof-separate-cycle-lifts-need-not-glue-45ec837570]{the
+four-chart two-cycle calculation}, §1. The argument works modulo
+separate edge clocks, with each clock at most both endpoint depths; it
+concerns stable representatives with the fixed zero probes, not the
+additional fresh shallow probe bits.
+
+For a graph with repeated uses of one receiver, the unweighted
+differences of that receiver necessarily sum to zero around its
+same-receiver cycles. Their integral difference image is nevertheless
+primitive: prescribe the differences along a spanning forest and
+integrate them, checking the other edges by cycle sums. The product of
+these primitive groups is the actual scalar marked-difference group. It
+contains \(\Gamma_G\), and its intersection with the rational span of
+\(\Gamma_G\) is the same as the saturation calculated in the free edge
+group. In the concrete diagram below every same-receiver subgraph is a
+forest, so every displayed scalar edge array is independently attainable
+by actual stable marks with \(\eta=b=0\) and probes zero.
+
+Now delete specified original edge readings from a graph \(G_0\) to
+\(G\), and then to \(F\subseteq G\), keeping the same vertex witnesses.
+Both deletions are coordinate projections, and the exact composite raw
+image is \(\Gamma_F\). The alternative is to saturate \(\Gamma_G\) in
+its rational span between the two deletions, then project. Denote the
+latter image by \(J_F\). Saturation is the hypothetical replacement; no
+new native kernel witnesses have been introduced. We compare these two
+gauge images and thereby test which additional actual marked return data
+would be accepted by the replacement.
+
+\subsubsection{2. Formula at each prime and each observation
+depth}\label{proof-minimum-forest-cost-for-deleting-native-readings-14645c938b--2-formula-at-each-prime-and-each-observation-depth}
+
+Fix \(p\); write \(R=\mathbf Z_p\) and \(a_e=v_p(w_e)\), and let
+\(W_p(G)\) be the sum of the \(a_e\)'s over a minimum spanning forest.
+This is a minimum, with components of the original graph respected and
+loops ignored. Given retained literal depths \(\ell_e\ge0\), \(e\in F\),
+let \(G[\ell]\) have the same edges as \(G\), lowering the budget on
+each retained edge to \((a_e-\ell_e)_+\) and leaving all others
+unchanged. Then \[
+ \log_p\left|\frac{\operatorname{im}(J_F\to\prod_{e\in F}R/p^{\ell_e}R)}
+                       {\operatorname{im}(\Gamma_F\to\prod_{e\in F}R/p^{\ell_e}R)}
+       \right|
+       = W_p(G)-W_p(G[\ell]).                                      \tag{1}
+\] For a common depth \(h\) this equals the difference of the capped
+Smith losses of \(\Gamma_F\) and \(J_F\) in their common primitive
+carrier \(V_F=\operatorname{sat}\Gamma_F\). Indeed \(V_F\) is primitive
+in the edge lattice, so \(p^hV_F=V_F\cap p^hR^F\). Under homogeneous
+depth this also identifies which deficit first appears, not just its
+eventual length.
+
+To prove (1), normalize a potential by setting one root per component of
+\(G\) to zero. Let \(P_0\) be the integral potential lattice and
+\(P(G)\) the rational potentials with \(\Delta_e t\in p^{-a_e}R\) for
+every edge of \(G\). A minimum spanning forest determines \(P(G)\)
+exactly: for a nonforest edge, every edge on its forest path has budget
+at most that of the nonforest edge; otherwise exchanging one edge
+decreases the weight. On the forest the gradients are independent
+coordinates and have exactly the indicated denominators. Thus
+\(\ell_R(P(G)/P_0)=W_p(G)\). The saturated weighted gauge lattice is the
+image of \(P(G)\), since weighted gradients are integral exactly by
+those constraints. This argument also applies to altered budgets.
+
+For \(t\in P(G)\) to reduce on \(F\) to the image of an integral
+original gauge, there must exist one integral potential \(s\) with \[
+      \Delta_e(t-s)\in p^{\ell_e-a_e}R\quad(e\in F).
+\] Necessarily \(t\in P(G[\ell])\). Conversely, on the subgraph of edges
+with \(\ell_e>a_e\), such a \(t\) has all differences integral. On each
+component subtract its value at one selected vertex: this gives an
+integral \(s\) with \(\Delta_e(t-s)=0\) for every edge of this subgraph.
+At other retained edges the allowed subgroup \(p^{\ell_e-a_e}R\)
+contains \(R\), so subtracting the same integral \(s\) does not spoil
+those conditions. This proves that the kernel of the map from \(P(G)\)
+to the quotient of reduced images is exactly \(P(G[\ell])\). Taking
+lengths gives (1). In particular this is a computation with reductions
+of the two integer lattices, not a saturation operation in a finite
+residue ring.
+
+At all sufficiently large retained depths, \[
+ \ell_R(J_F/\Gamma_F)=W_p(G)-W_p(G/F),                               \tag{2}
+\] where \(G/F\) contracts the components of the retained-edge graph,
+preserving the original budgets on the surviving edges. To see the
+contraction directly, the kernel of the rational projection consists of
+potentials constant on \(F\)-components; its allowed gradients are
+exactly those of \(G/F\). Equivalently, set every retained budget to
+zero, include a spanning forest of \(F\) first among the zero-budget
+edges, and compute the remaining minimum in \(G/F\). This gives
+\(W_p(G[\ell])=W_p(G/F)\) after the clocks have reached all retained
+\(a_e\).
+
+More generally the finite loss is zero exactly when every retained
+edge's endpoints are already connected in \(G\) using edges of budget at
+most its new budget \((a_e-\ell_e)_+\). Necessity and sufficiency follow
+by applying the forest path exchange criterion to each lowered edge, or
+by observing that the two potential lattices are then equal. If no such
+path exists for an edge from \(v\) to \(u\) at new budget \(b\), put
+\(p^{-b-1}\) on \(u\)'s component in the subgraph of original budgets
+\(\le b\), and zero elsewhere, then normalize component roots. This
+satisfies the original constraints and violates the new one. Thus
+\(J_F=\Gamma_F\) exactly when every retained edge's endpoints are joined
+in \(G\) by edges with \(p\)-unit gauge weights. If \(b_G(e)\) is the
+least possible largest budget on a \(G\)-path between the endpoints of
+\(e\), the first common depth showing a loss is
+\(1+\min_{e\in F,\ b_G(e)>0}(a_e-b_G(e))\), when that set is nonempty.
+The formulas use only actual projected maps and primitive intersections,
+not separate decisions by each receiver. The real spans and projected
+real linear maps are identical before and after the hypothetical
+saturation; the inherited Euclidean metric is therefore the same. The
+covolumes of the two raw lattices in that metric differ by their lattice
+index.
+
+\subsubsection{3. Sharp example with two actual
+deletions}\label{proof-minimum-forest-cost-for-deleting-native-readings-14645c938b--3-sharp-example-with-two-actual-deletions}
+
+Use \[
+ G_0=(AB\#0,\ BC\#0,\ CA\#4,\ BD\#2,\ BD\#0).
+\] First forget only \(BD\#0\), giving \(G\). Then retain only
+\(CA\#4\), giving \(F\). The entry \(\#j\) indicates the original
+receiver at each endpoint. Each step literally discards the stated edge
+readings. For \(G_0\), the three receiver-0 edges form a tree; removing
+the last gives its two-edge path. The other receiver slots are distinct.
+Orient as named. On \(G\) the weights are \(7,7,-98,-518\). Set the
+\(A\)-potential to zero. The first, second, and last \emph{unweighted}
+differences are independent integral potential coordinates; the \(CA\)
+gradient is the negative sum of the first two unweighted gradients.
+Since \(7\) divides \(98\), an integral row elimination leaves the
+intermediate Smith factors \(7,7,518\). The same calculation in \(G_0\),
+taking its receiver-0 tree first, gives \(7,7,7\).
+
+The native final raw image is \(98\mathbf{Z}\). The integral saturation
+of \(\Gamma_G\) requires \(7(t_C-t_A)\) to be integral because of the
+receiver-0 path. Conversely any \(t_C-t_A\) in \(\tfrac17\mathbf{Z}\) is
+allowed, by taking \(t_A=t_B=t_D=0\). Thus \(J_F=14\mathbf{Z}\). At
+\(2\) and \(37\) the intermediate lattice is nonprimitive but the second
+deletion erases the entire effect; the withheld defect lives on the
+discarded \(BD\#2\) side. At \(7\) the final raw image still has
+order-two valuation, while \(J_F\) has valuation one. They agree modulo
+\(7\) and differ first modulo \(49\).
+
+An actual false-positive marked reading is provided by the integer edge
+array \((0,1,14,0)\), arising from \(t_C=1/7\) with the other potentials
+zero. Seven times the array is an actual kernel adjustment, but the
+array itself is not. Realize its second coordinate by the original
+supported receiver-0 row at \(C\) with \((f_0,a,b)=(4,1,0)\), namely the
+transport of \(D_2-D_6+4(D_4-D_2)\); realize its third by \(14\) times
+the unit \(f_4\)-row at \(A\). All original probes are zero. On the
+final retained comparison, the difference \(14\bmod49\) cannot be
+removed by any actual native gauge at \(7\), which would have difference
+a multiple of \(98\). This is a failure of literal raw agreement, not a
+hypothetical integer eigenvalue or an alternative numerical basis. With
+the same first deletion, keeping \(BD\#2\) instead gives
+\(\Gamma_F=518\mathbf{Z},\ J_F=\mathbf{Z}\), because the \(D\) vertex
+meets only that edge in \(G\). Thus the selection of the second reading
+can erase the defect, delay part of it, or expose it across all three
+primes.
+
+For reproducible finite controls, choose \(A_p=\max a_e\), enumerate
+rooted fractional potential numerators modulo \(p^{A_p}\), and keep
+those for which every \(w_e\Delta_e t\) is divisible by \(p^{A_p}\).
+Independently enumerate integral potentials modulo \(p^{\max\ell_e}\)
+and store their retained modular edge arrays. The fraction of the
+allowed numerators whose divided arrays are absent from this store is
+measured by \(1-p^{-(W_p(G)-W_p(G[\ell]))}\). An exact independent
+replay used 1,500 small profiles at \(2,3,7\), including 527
+unequal-clock profiles, and compared 11,768 allowed fractional potential
+residues, of which 4,294 were outside the raw reduced images. It also
+checked the actual final choices at \(2,7,37\) by direct enumeration: at
+\(7\), for the \(CA\) choice all 343 fractional root residues passed at
+depth 1, and exactly 49 passed at depth 2; for \(BD\) precisely 49
+passed already at depth 1. Another independent proof checked the
+minimum-forest and contraction steps and the cancellation on the entire
+subgraph \(\ell_e>a_e\). The port-transport check above separately
+checks the actual named coordinates, not only this finite graph model.
+
+This is a fixed-carrier projection result: it does not identify a fresh
+solve with a projection after removing equations, extend the native
+atlas, or estimate an unrestricted mixed tensor determinant. Its new
+information relative to a quotient comparison of the two lattices is the
+graph-by-graph test and sharp loss at every finite clock, including
+disappearance of an intermediate defect on an original restriction.
 
 \chapter{Bibliography and references}\label{bibliography}
 

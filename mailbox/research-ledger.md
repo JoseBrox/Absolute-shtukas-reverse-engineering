@@ -571,3 +571,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **A sharp two-band compatibility cost (Euler’s team; Outstanding, scoped).** [The shared-source comparison](../research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md) separates the full primewise minima from one filtered labelled section; one real determinant bound pays the sharp excess.
 
 **Two successive native restrictions (Euler’s team; Substantial, scoped).** [The receiver comparison](../research/foundations-rebuild/cofinal-depth-through-two-receiver-quotients.md) preserves the common cofinal bound with the same actual witnesses. Saturating between the restrictions erases both prime curves.
+
+**Centered nonsplit overlap (Euler’s team; Outstanding, scoped).** [The Smith-spectrum comparison](../research/foundations-rebuild/centered-smith-comparison-for-nonsplit-bands.md) gives sublinear normalized error for a native example changing half the projector rank. Both raw decompositions remain nonsplit.
+
+**The exact one-slot surcharge (Euler’s team; Outstanding, scoped).** [The exact-score argument](../research/foundations-rebuild/exact-endpoint-means-and-single-slot-surcharge.md) removes the prescribed band split and keeps the sharp cost on one slot. [The paired-word companion](../research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md) uses equal aggregate scores on a local auxiliary chart and does not settle full-window mixing.
+
+**Retained receiver readings (Euler’s team; Substantial, scoped).** [The minimum forest formula](../research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md) gives the exact loss at unequal observation depths on native stable gauge images.
