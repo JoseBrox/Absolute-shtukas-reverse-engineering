@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 21749,
+      "bytes": 22144,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "fec45630862307ea3d1267e9426aa4c60cf0643cad5c664e110e81dd3daa531e"
+      "sha256": "27eac233cd4970e8c6242187763e4a1991bc35a873e3e21fa6113922bbc3b0d0"
     },
     {
-      "bytes": 24305,
+      "bytes": 25185,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "53eeba1c09141713ab82b6e5e9cde1ad3034a47c9e0b52cdf6aff32943bf67e6"
+      "sha256": "af5709c3cfb076c47479519aa187ff838358d7bba9758a52c9a29b3f9ec5b8b6"
     },
     {
       "bytes": 14364,
@@ -1602,6 +1602,33 @@
       "sha256": "1a072bf9df1dbb80eaa14cc26346f31b5a9d6e428133b2400949078fea034511"
     },
     {
+      "bytes": 18119,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/overlap-correction-for-nonsplit-integral-images.md",
+      "scope": "repository",
+      "sha256": "c9e30ca0ed93d4a8ac22a7bb39d8f3dfec06499c5abe350af8a3d49fda2be932"
+    },
+    {
+      "bytes": 23086,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md",
+      "scope": "repository",
+      "sha256": "1cb1529bd14cc460c353f3a7c9512601ecec55cad8e4d72ea1fd80371ea3da97"
+    },
+    {
+      "bytes": 10899,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md",
+      "scope": "repository",
+      "sha256": "86b5fd439865a81358e8eece2f9bf3e822288af535587d7d5c491fef5e5fee41"
+    },
+    {
       "bytes": 19378,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1611,14 +1638,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "7422ecad31553aa4ec7fe71900c8009ef1797bc08845174aa50024e290b314d7",
-    "manuscript.pdf": "39c0b1acc989d3d9a3c7b615de8f6271133400dbaf1fa1943670d7980291e0fe",
-    "manuscript.tex": "2c507347d0fa86ed385029797bbb5f3f0f7090d511abc9dd3e62cadd92e646d6"
+    "combined.md": "52f92a3090f1011c108b16c078b26a71ef1c439b2e2175a93612cb92d3ff4ab0",
+    "manuscript.pdf": "733a17e31c210ced3bff6816300be858f3de9fa0b5b97614184085b87a6a1521",
+    "manuscript.tex": "a628ab1602f151c0a0112beb54d502519134d2f3e910998cb8038e4cd4bfab5d"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "a56121138d15d5d9f9ed3b3052f8878a66580d9d8c81c5fc40ef94d74f71c615",
+  "source_digest": "de81e282cb751956ceb9c126db3870106770485842eda41729fd072a4c748076",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md; the current bytes are recorded in sources.json.",
@@ -1640,9 +1667,12 @@
     "No immutable GitHub source for research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-native-reading-for-joint-cycle-lifts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/original-chart-lines-and-score-refinement.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/overlap-correction-for-nonsplit-integral-images.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/partial-bump-on-a-cyclic-marked-section.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-and-real-costs-on-the-same-blocks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-by-prime-pivots-need-not-balance-together.md; the current bytes are recorded in sources.json.",

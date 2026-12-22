@@ -783,11 +783,25 @@ The two signed matrices give a [matrix pencil](the-integral-pencil-of-the-181-re
 
 On the rank-$`18`$ quotient put $`H=A+u(B-A)`$. Retain $`\mathbb Z[u]^{18}/\operatorname{im}H`$ with pairing $`x^{\mathsf T}H^{-1}y`$ modulo $`\mathbb Z[u]`$. Do the same for $`vA+(B-A)`$ in variable $`v`$. Matching the classes where $`uv=1`$ [recovers both matrices](recovering-integral-relations-on-the-projective-line.md) up to one integral basis change. The two maps come from multiplication by the original parameters $`s,t`$. The metric needs more data. Even $`J_0`$ admits all shears taking $`(1,0)`$ to $`(1,n)`$. No positive inner product gives them equal length.
 
+### Comparing decompositions that do not split the integral image
+
+Let $V$ be the target lattice and $L$ the image of the original integral witnesses inside $V$. At modulus $M$, $L+MV$ consists of all integral vectors whose residues occur in that image. A direct sum decomposition of $V$ need not decompose $L+MV$. We can either intersect that lattice with each summand, discarding mixed vectors, or project it onto each summand, allowing coordinates to vary independently.
+
+The [finite overlap formula](overlap-correction-for-nonsplit-integral-images.md) computes both errors exactly. Their logarithmic indices are differences of real log covolumes in one metric, after subtracting the contribution of the angles between summands. The proof takes these indices on $L+MV$ and then separates the prime powers in $M$ by the Chinese remainder theorem. Full covolumes without this reduction cannot tell at which depth a discrepancy first appears.
+
+### When one section works at every prime
+
+In one [four-column example](one-integral-tied-witness-and-its-determinant.md), choosing two columns with the smallest index at one prime does not give the right choice at all primes. Adjoining an original marked plane on which the scores are zero leaves the cuts unchanged. In the enlarged presentation, one primitive line for each of the four labels gives a single integral section that is optimal at all fixed primes. Expansion of the determinant reduces the choice of lines to an integer Bézout identity. The real determinant bound also covers the exact cost of normalizing those lines. The result is for this labelled configuration, not for arbitrary sets of tied columns.
+
 ### A finite check from the Witt comparison
 
 In [one carry test](a-native-test-for-the-leblanc-carry.md), two arrays agree to the stated depth at their digit prime but give different readings at a second prime. The original signed receiver and the supplied Witt operations recover the exact integer carry before reduction and its next digit afterward. This reproduces a coefficient in Le Blanc’s construction, not the tensor estimates used for his prime-excess assertion.
 
-On a [specified two-copy receiver quotient](the-marked-carry-quotient-and-its-cost.md), the carry has an exact real norm and exact prime index on the same map. Taking the primitive hull in place of the raw shared lattice leaves the digit-prime observations unchanged, but loses a digit at $2$ or $7$ when it is a separate test prime. This is a fixed marked comparison, not a transfer of the full tensor price.
+On a [specified two-copy receiver quotient](the-marked-carry-quotient-and-its-cost.md), the carry has an exact real norm and exact prime index on the same map. Taking the primitive hull in place of the raw shared lattice leaves the digit-prime observations unchanged, but erases a divisibility condition at $2$ or $7$ when it is a separate test prime. This is a fixed marked comparison, not a transfer of the full tensor price.
+
+The [minimum-depth calculation](native-clock-depths-for-the-marked-carry.md) distinguishes three choices. The digit prime $q$ sets the exact division $C=x/q^N$ that defines the carry. The test prime $p$ and a power of $p$ tell us where two receiver blocks must agree. We can then record the carry and the companion reading at separately chosen precisions.
+
+For example, at the digit prime $7$, leave the first block untested and compare the fourth modulo $49$. If we forget a named residue modulo $7$ in receiver 0, a fresh solution can have companion reading $7$ modulo $49$. The companion reading includes the receiver-0 contribution; it is not the fourth block alone. The extra value cannot come from a solution that also matches the first block modulo $7$. Keeping the original zero residue or adding that first comparison removes it. The proof solves the two congruences with their different moduli.
 
 ## Reading a joint real volume modulo four
 

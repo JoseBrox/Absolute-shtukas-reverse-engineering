@@ -559,3 +559,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **Two overlapping tied replacements (Euler’s team; Outstanding, scoped).** [The exact raw price](../research/foundations-rebuild/the-prime-price-of-two-overlapping-ties.md) has a dyadic corner in the actual endpoint windows. The two replacements act on the same marked cell and their savings need not add.
 
 **The marked carry quotient (Euler’s team; Substantial, scoped).** [The native cost comparison](../research/foundations-rebuild/the-marked-carry-quotient-and-its-cost.md) keeps the original measured real norm and the raw prime index on the same restricted receiver chart. It identifies exactly what a replacement by the primitive hull loses.
+
+**Finite correction for nonsplit images (Euler’s team; Outstanding, scoped).** [The finite overlap formula](../research/foundations-rebuild/overlap-correction-for-nonsplit-integral-images.md) compares real covolumes and prime losses on one given integral lattice, at any common collection of prime depths. The embedding of the finite quotient matters; the uncapped determinant does not identify the depth at which the loss occurs.
+
+**A common tied witness (Euler’s team; Outstanding, scoped).** [The integral section](../research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md) attains the full fixed-prime limits on one marked example after adjoining a score-zero plane. The real determinant bound pays its exact normalization cost.
+
+**Minimum receiver depths (Euler’s team; Substantial, scoped).** [The carry-depth calculation](../research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md) isolates one original residue and separates fresh finite solutions from actual reductions.

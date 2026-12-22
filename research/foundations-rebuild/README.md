@@ -217,6 +217,10 @@ The [prime-three proof](the-prime-three-rate-on-the-critical-face.md) completes 
 
 [Exact overlap of two refinements](when-two-actual-refinements-give-the-same-calibration.md) gives a positive gluing test with the same marked raw graph and transported metric. [Overlapping tied replacements](the-prime-price-of-two-overlapping-ties.md) give a nonlinear raw price at $2$. A [marked carry quotient](the-marked-carry-quotient-and-its-cost.md) has exact real and arithmetic costs; digit-prime observations alone do not determine the latter.
 
+[The finite overlap formula](overlap-correction-for-nonsplit-integral-images.md) compares several decompositions even when the integral image does not split. The comparison uses the same lattice and the same metric at any prescribed collection of prime depths.
+
+[One common tied witness](one-integral-tied-witness-and-its-determinant.md) gives exact simultaneous prime rates and a real budget in a marked example with an added score-zero plane. The [carry-depth calculation](native-clock-depths-for-the-marked-carry.md) shows which original congruences must be kept to recover the exact finite graph.
+
 
 
 

@@ -99,6 +99,10 @@ The [prime-three completion](../../../research/foundations-rebuild/the-prime-thr
 
 [Two compatible split decompositions](../../../research/foundations-rebuild/when-two-actual-refinements-give-the-same-calibration.md) of a single actual marked diagram give the same conditional calibration when the raw data split and the metric is transported. The [two overlapping ties](../../../research/foundations-rebuild/the-prime-price-of-two-overlapping-ties.md) exhibit a nonlinear dyadic price in true endpoint windows. [The anchored carry quotient](../../../research/foundations-rebuild/the-marked-carry-quotient-and-its-cost.md) identifies an exact raw-versus-saturation distinction on the same measured map. None of these comparisons asserts universal splitting or a common minimizer at every prime.
 
+[The finite overlap correction](../../../research/foundations-rebuild/overlap-correction-for-nonsplit-integral-images.md) extends the comparison to a given common integral image that does not split. The preimage of its reduction modulo one integer supplies the actual lattices whose real covolumes measure the prime-depth errors. This is a relative finite comparison, not a construction of a depth-independent degree.
+
+[A common tied witness](../../../research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md) realizes the full fixed-prime limits by adjoining a score-zero marked plane, and its real budget pays the exact normalization cost. [The carry-depth calculation](../../../research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md) separates the congruence depths needed for the original graph from the precisions of its observations.
+
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 
 ## 6. Sources and edition convention
