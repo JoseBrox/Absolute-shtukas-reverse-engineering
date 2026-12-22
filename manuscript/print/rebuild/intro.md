@@ -201,3 +201,5 @@ The sections below contain the selected full proofs, not a second summary. Sourc
 [Sharp locality for charge exchange in original weighted windows](../../../research/foundations-rebuild/two-weight-charge-locality-obstruction.md) proves a sharp support lower bound for larger coprime weights on a primitive raw summand, with explicit original lifts.
 
 [Moving labelled quotient charts](../../../research/foundations-rebuild/moving-labelled-quotient-comparison.md) align the original columns by a signed integral map and compute the visible-boundary obstruction. A low-rank factorization and actual short lifts control the prime and real losses through each fixed price order.
+
+[Uniform repair for weights one and two](../../../research/foundations-rebuild/uniform-repair-at-weights-one-and-two.md) gives at most four-site repairs with exponentially small residual per output rank for every assignment of the two weights. The rare weight-one argument uses the even-parity presentation and the original common coordinates at weight-two sites.

@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 27801,
+      "bytes": 27922,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "ffd15782277bfbafc05258b30b32e5c3b28c4127354d67178fa7397e93f07772"
+      "sha256": "1fcc47313967ae7d9ed4987cb448ba963c5b785af6400b44780ac7f8bca3853b"
     },
     {
-      "bytes": 37008,
+      "bytes": 37373,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "1f9e9a6079bcebe473e7bcc686d12c11d12619e99cad4e1c30487414866c39c7"
+      "sha256": "db9b758591f224d9f3ba77a84b81b774385844cba6a2a8a78481c76dafad2af3"
     },
     {
       "bytes": 14364,
@@ -2043,6 +2043,15 @@
       "sha256": "67a8b6c1c1bdb84745088ca09ac07ec43a7d632fe788319de7a1175c2dd5a7b8"
     },
     {
+      "bytes": 15508,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/uniform-repair-at-weights-one-and-two.md",
+      "scope": "repository",
+      "sha256": "80d935b1b14443f03664fac718afacbc3544bb709a0c22760c6188d3a3062cca"
+    },
+    {
       "bytes": 19636,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -2052,14 +2061,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "99c86615c2e0463950f92834bc8c4b0509db42cf3324fe6080b1890dc4504a3d",
-    "manuscript.pdf": "c9f436b492b796a8bf9af1a79ffaa32eb5419b773bc0cafc04a9ba57ad022d2f",
-    "manuscript.tex": "7837a2dfa69eea0870139de7e035cd6f6c2ccaa8d238162aa654edf4268c0e2b"
+    "combined.md": "b5ead48dcf70dfb756abe5cb5c72213fb0600808f12f4a1ccaedc0a8eb106c29",
+    "manuscript.pdf": "9b941740c005f70d1be63fc5927365206a7797826482f07143dd0b2912ee4226",
+    "manuscript.tex": "066b4c40c8e66001ab52df82575434a459b7dfe0ceeb12272e7461cd4790df18"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "37c03730bc368bd3e1ea25119ca76871ef44df24671aed694476bc680b157afa",
+  "source_digest": "ba438c0606a784c7aaf7a72373b9469888f44f8f682ae0b29f5a6ec7f314a121",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-common-output-for-two-different-native-images.md; the current bytes are recorded in sources.json.",
@@ -2156,6 +2165,7 @@
     "No immutable GitHub source for research/foundations-rebuild/unequal-supported-sums-and-removed-patterns.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/uniform-multi-cut-relation-loss.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/uniform-original-offer-windows.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/uniform-repair-at-weights-one-and-two.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/when-repeated-word-equations-recover-an-integral-graph.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/when-two-actual-refinements-give-the-same-calibration.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md; the current bytes are recorded in sources.json."
