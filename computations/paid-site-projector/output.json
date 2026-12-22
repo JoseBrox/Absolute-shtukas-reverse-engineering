@@ -1,0 +1,32 @@
+[
+  {
+    "pair": [
+      0,
+      1
+    ],
+    "residues": [
+      1,
+      2,
+      514,
+      4228,
+      673
+    ],
+    "sourceVolumeSquared": "24625000",
+    "ratioFloorMillion": 833
+  },
+  {
+    "pair": [
+      2,
+      3
+    ],
+    "residues": [
+      1,
+      5,
+      1466,
+      2438,
+      3151
+    ],
+    "sourceVolumeSquared": "38226865000",
+    "ratioFloorMillion": 553635
+  }
+]

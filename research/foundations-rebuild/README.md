@@ -429,3 +429,13 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 **Moving full subgroup products.** [AP-007.25a](moving-subgroup-products-on-a-ray.md) puts the original group inputs on a ray and retains the ordered product at the common output. The width bound is valid sample by sample at every prime and is independent of the group order. The two words still use opposite contacts of the copying body.
 
 **Prescribing intermediate rows.** [AP-007.25b](passing-row-indices-along-a-chain.md) leaves only the last row free in the squared Frobenius norm bound. [AP-007.25c](the-coefficients-needed-at-the-joins.md#2-failure-of-the-separate-estimate) disproves the proposed derivative estimate in 25b (10), including on connected tight frames. The replacement compares the same scalar coefficients at two placements. It also characterizes when the conditional row entropy can vanish in arbitrary row bases of tensor powers.
+
+### Shared interfaces, graph windows, and projection release
+
+[Repairing original cuts across bounded integral separators](bounded-integral-separators.md) derives a uniform bound when original equality witnesses span narrow interfaces with bounded integer coordinates, even with linearly many incompatible sites.
+
+[One common vertex scaling for graph window intersections](one-gauge-for-graph-window-meets.md) uses one consistent scaling for the actual original signed columns to bound the literal intersection in one real metric and at all primes and depths.
+
+[Quadratic real cost at the same full supporting profile](quadratic-real-meet-at-full-support.md) shows that window-specific scalings do not suffice, even when original columns are short and every ordinary and fresh prime defect vanishes.
+
+[Keeping one original site projector at five primes](one-site-projector-at-five-primes.md) proves the exact site-projector release needed for all depths at five specified primes, with the original name counts and a single real budget.

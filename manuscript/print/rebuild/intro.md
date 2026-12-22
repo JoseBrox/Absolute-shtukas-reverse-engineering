@@ -149,3 +149,13 @@ The sections below contain the selected full proofs, not a second summary. Sourc
 [One retained section for many actual score windows](../../../research/foundations-rebuild/uniform-original-offer-windows.md) gives one all-prime and real comparison when many scored windows admit the same original offers, with an explicit directional complexity bound.
 
 [Literal common images and their real and prime costs](../../../research/foundations-rebuild/literal-overlap-and-dual-volume.md) separates the literal common lattice from common offers and fresh modular overlap, and gives exact arithmetic and real comparison terms.
+
+**Shared interfaces and literal intersections.**
+
+[Repairing original cuts across bounded integral separators](../../../research/foundations-rebuild/bounded-integral-separators.md) derives a uniform bound when original equality witnesses span narrow interfaces with bounded integer coordinates, even with linearly many incompatible sites.
+
+[One common vertex scaling for graph window intersections](../../../research/foundations-rebuild/one-gauge-for-graph-window-meets.md) uses one consistent scaling for the actual original signed columns to bound the literal intersection in one real metric and at all primes and depths.
+
+[Quadratic real cost at the same full supporting profile](../../../research/foundations-rebuild/quadratic-real-meet-at-full-support.md) shows that window-specific scalings do not suffice, even when original columns are short and every ordinary and fresh prime defect vanishes.
+
+[Keeping one original site projector at five primes](../../../research/foundations-rebuild/one-site-projector-at-five-primes.md) proves the exact site-projector release needed for all depths at five specified primes, with the original name counts and a single real budget.

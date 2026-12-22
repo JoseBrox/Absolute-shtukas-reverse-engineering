@@ -606,3 +606,13 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **A mixed determinant for nonadapted cuts (Euler’s team; Outstanding, scoped).** [The two-cut covariance formula](../research/foundations-rebuild/a-mixed-determinant-for-nonadapted-original-cuts.md) pays the exact native index in one metric and tensorizes with arbitrary word prices on literal products.
 
 **CP-T03 checker support (Xavier Callens; substantial maintenance, not a new theorem).** [The independently verified audit](../research/independent/cp-t03-mutation-and-exactness-audit/README.md) records targeted assertion sensitivity, bounded integer arithmetic and the limits of matching counters.
+
+### Common integral separators and graph windows
+
+[Repairing original cuts across bounded integral separators](../research/foundations-rebuild/bounded-integral-separators.md) derives a uniform bound when original equality witnesses span narrow interfaces with bounded integer coordinates, even with linearly many incompatible sites.
+
+[One common vertex scaling for graph window intersections](../research/foundations-rebuild/one-gauge-for-graph-window-meets.md) uses one consistent scaling for the actual original signed columns to bound the literal intersection in one real metric and at all primes and depths.
+
+[Quadratic real cost at the same full supporting profile](../research/foundations-rebuild/quadratic-real-meet-at-full-support.md) shows that window-specific scalings do not suffice, even when original columns are short and every ordinary and fresh prime defect vanishes.
+
+[Keeping one original site projector at five primes](../research/foundations-rebuild/one-site-projector-at-five-primes.md) proves the exact site-projector release needed for all depths at five specified primes, with the original name counts and a single real budget.
