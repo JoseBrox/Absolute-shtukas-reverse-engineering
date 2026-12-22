@@ -1,0 +1,5 @@
+m=2, original rows=4, determinant=-15
+m=3, original rows=8, determinant=-255
+m=4, original rows=16, determinant=-65535
+m=5, original rows=32, determinant=-4294967295
+m=6, original rows=64, determinant=-18446744073709551615

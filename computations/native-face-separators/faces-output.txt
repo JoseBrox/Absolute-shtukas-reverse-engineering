@@ -1,0 +1,3 @@
+q=2: raw logs base 2 31 -> 31; all 30 omissions; actual nonzero order-two source relation checked
+q=4: raw logs base 2 61 -> 62; all 30 omissions; actual nonzero order-two source relation checked
+31 vertices, 60 oriented edges, 30 named faces; all 30 unit minors; full minor -2; 8 twisted non-tree edges; q=2 literal equality for all 120 omitted generators

@@ -1,0 +1,3 @@
+# Exact replay: original-name subsets and price-ray ideals
+
+Run `node computations/native-weighted-price/check.js` from the repository root and compare the result with `output.txt`. The built-in BigInt calculation constructs the annihilators of the actual retained tensor-coordinate bases and compares their common ranks with the character-count formula for every original label subset through three sites. It separately checks the actual coordinate ideals when labels with at least a given number of distinguished letters are kept. These finite checks complement the integral proof in the equation-first manuscript; they do not prove the all-length result.

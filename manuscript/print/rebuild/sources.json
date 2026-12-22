@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 25708,
+      "bytes": 26207,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "0a860bbecb4cdef7dc1b0bd073c70868a0747feb7be82fd05996407c67f1ce89"
+      "sha256": "429e8db83fa2b55420e072518b503ae1f3543021943bee3c66b37a1ccebd1207"
     },
     {
-      "bytes": 32126,
+      "bytes": 33417,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "069b7e42d81fd0e3e3f86dbd0fc8edd320a1989e41ecd09d78fec1e4ee44fbdc"
+      "sha256": "5a9e3ab513416f081105f0aeb93375ac0e6d744493fe2d919b80f1b3ccdda146"
     },
     {
       "bytes": 14364,
@@ -1890,6 +1890,42 @@
       "sha256": "8986db0cc8f97224e0adf380e965ece85f2d3b681c0835ba60161aee696a9678"
     },
     {
+      "bytes": 16443,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/native-address-cycle-repair.md",
+      "scope": "repository",
+      "sha256": "47848e1d7537516aac3a46ee76b9ed6aeba7c7898a3760e164d1a7e88bf5aa5a"
+    },
+    {
+      "bytes": 16197,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/native-affine-face-repair.md",
+      "scope": "repository",
+      "sha256": "710565403c683e233a6ce4772cdaa59011b2fbae4ebffab7ff53d48a951253d1"
+    },
+    {
+      "bytes": 22748,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/original-price-gates-and-tensor-index.md",
+      "scope": "repository",
+      "sha256": "d392e381f0a84dbd34bcfcf05dcb3637df998bcab4c36dec23cf295701b2b213"
+    },
+    {
+      "bytes": 19609,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/original-word-prices-on-a-native-meet.md",
+      "scope": "repository",
+      "sha256": "ded7b2b55aac54ee0e4de1ce98cb23651d90162a153b72f0e6e927a1388626a5"
+    },
+    {
       "bytes": 19636,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1899,14 +1935,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "360d00136af1560bc88d97ddd36e504bb6782d1d205a4142970922641da8cb2b",
-    "manuscript.pdf": "6603d17a4954206caf8631a4087e073718febccada2562d3f9dc0d6150b55aea",
-    "manuscript.tex": "6310f6013a28cf0a9323a51e6bdd21202df02a2784664ccaaba77295f1fdfa50"
+    "combined.md": "9d3cf1b9912d301b520c335857eb93e5c94009cd0e1ffab9185c496632ce2c8f",
+    "manuscript.pdf": "f3dacd336f01154dd7ca0cf8037f119c9c866b70cbe9a1b0d04f36481c778889",
+    "manuscript.tex": "24f2a5896d1a66e9ba0b9b4ee6706993a4f91546fca047393cbddc63d23ca8c4"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "a241500e0f4800a1bee19fe98f62b3d4284f83464314b2e150e66ef8d2cd39dc",
+  "source_digest": "6ff8320a9419b45005884e5fd159e4ba77552b0e4d5dad4ffb2bacc2d508ac35",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-common-output-for-two-different-native-images.md; the current bytes are recorded in sources.json.",
@@ -1945,6 +1981,8 @@
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/literal-overlap-and-dual-volume.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/native-address-cycle-repair.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/native-affine-face-repair.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-gauge-for-graph-window-meets.md; the current bytes are recorded in sources.json.",
@@ -1954,6 +1992,8 @@
     "No immutable GitHub source for research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-site-projector-at-five-primes.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/original-chart-lines-and-score-refinement.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/original-price-gates-and-tensor-index.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/original-word-prices-on-a-native-meet.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/overlap-correction-for-nonsplit-integral-images.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/partial-bump-on-a-cyclic-marked-section.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-and-real-costs-on-the-same-blocks.md; the current bytes are recorded in sources.json.",

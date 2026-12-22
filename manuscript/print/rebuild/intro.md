@@ -159,3 +159,15 @@ The sections below contain the selected full proofs, not a second summary. Sourc
 [Quadratic real cost at the same full supporting profile](../../../research/foundations-rebuild/quadratic-real-meet-at-full-support.md) shows that window-specific scalings do not suffice, even when original columns are short and every ordinary and fresh prime defect vanishes.
 
 [Keeping one original site projector at five primes](../../../research/foundations-rebuild/one-site-projector-at-five-primes.md) proves the exact site-projector release needed for all depths at five specified primes, with the original name counts and a single real budget.
+
+**Extracting actual overlap data from the original marks.**
+
+[Integral separators and cycle repair from original addresses](../../../research/foundations-rebuild/native-address-cycle-repair.md) extracts actual separators and exact cycle relations from original marked affine cuts, with a separate bounded-width raw-index obstruction.
+
+[Exact locality and higher relations for original affine faces](../../../research/foundations-rebuild/native-affine-face-repair.md) gives precise all-prime and same-metric losses from omitting local relations or one original face, even when the full raw output is preserved.
+
+**Price profiles on a common raw image.**
+
+[Original-price tests for a literal meet and a sharp tensor index](../../../research/foundations-rebuild/original-price-gates-and-tensor-index.md) distinguishes real common lifts, price-order-adapted exact integral lifts, and one fixed integral section; a fixed array forces the sharp index even with primitive raw windows.
+
+[Independent word prices on an exact original overlap](../../../research/foundations-rebuild/original-word-prices-on-a-native-meet.md) preserves a full common supporting profile and literal raw overlap on genuine thin original charts, allowing independent arbitrary prices while paying the actual source lifts.

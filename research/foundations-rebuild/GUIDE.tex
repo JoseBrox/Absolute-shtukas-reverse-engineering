@@ -2609,6 +2609,46 @@ Keeping any two is impossible. The constructive proof chooses small
 integer mixtures of allowed copies of the same original name, and pays
 for the chosen mixtures using one original determinant term.
 
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/native-address-cycle-repair.md}{An
+original address construction} does not assume the overlap graph in
+advance: each affine cut pins most original bits and keeps the two
+endpoint columns on one varying bit. The equalities along a forest
+suffice. When the edges close a cycle, one further relation is needed.
+On the full cube, the proof builds all of these relations out of
+four-edge squares on the original bits.
+
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/native-affine-face-repair.md}{Higher
+faces} show that the size of the necessary repair depends on which
+directions are selected. Three sites suffice for all square directions,
+but selected direction pairs can require four. There is also a finite
+example in which removing a square preserves the entire integral output
+but removes a relation detected modulo 2. Thus even the full raw output
+alone need not tell us how to compare the original sources.
+
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/original-price-gates-and-tensor-index.md}{Paying
+for a simultaneous lift} asks more than measuring the output. A common
+output vector needs an original input in every window, and each original
+label carries its own positive price. For a set of labels, keep just
+those input columns in every window and take their common output. Its
+rational rank controls how many cheap directions real lifts can use.
+Exact integer lifts need that many primitive directions too: directions
+that extend to an integral basis of the common output. One fixed choice
+of lifts is stronger still and requires an integral decomposition by
+labels.
+
+The distinction persists under repeated products. On one fixed
+three-dimensional array, all windows and their common output are
+primitive. Yet achieving the prescribed profile for arbitrary word
+prices requires an exact extra index of \(q^{N3^{N-1}}\) after \(N\)
+copies. The proof makes labels with many occurrences of one
+distinguished letter cheap and counts the independent original lifts
+that must be divisible by powers of \(q\); another lattice attains that
+count. In
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/original-word-prices-on-a-native-meet.md}{a
+positive comparison}, actual integral common lifts with the same profile
+exist. One explicit determinant built from those lifts pays for
+independent word prices, including the cost of the lifts themselves.
+
 \subsection{A finite check from the Witt
 comparison}\label{a-finite-check-from-the-witt-comparison}
 
