@@ -1,0 +1,50 @@
+{
+  "raysChecked": 1681,
+  "steps": 22960,
+  "paddingChecks": 76264,
+  "maskChecks": 5308416,
+  "accepted": [
+    [
+      -1,
+      -1,
+      1,
+      0
+    ],
+    [
+      -1,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      -1,
+      0,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1,
+      0
+    ]
+  ],
+  "cornerControl": {
+    "originalNames": 17,
+    "varyingSites": 8,
+    "exactIntegerPreimages": 612,
+    "rationalScaled": [
+      [
+        1,
+        1
+      ]
+    ],
+    "literalPoints": []
+  }
+}

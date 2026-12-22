@@ -1,0 +1,143 @@
+{
+  "chart": [
+    {
+      "p": "2",
+      "band": 0,
+      "plus": [
+        "LK",
+        "HK",
+        "MM",
+        "KM"
+      ],
+      "badZero": [
+        "HL",
+        "KH"
+      ],
+      "originalExponents": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "commonExponents": [
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "p": "2",
+      "band": 1,
+      "plus": [
+        "LL",
+        "HL",
+        "MH",
+        "KH"
+      ],
+      "badZero": [
+        "HK",
+        "KM"
+      ],
+      "originalExponents": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "commonExponents": [
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "p": "7",
+      "band": 0,
+      "plus": [
+        "HL",
+        "HK",
+        "MH",
+        "MM"
+      ],
+      "badZero": [
+        "LK",
+        "KH"
+      ],
+      "originalExponents": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "commonExponents": [
+        1,
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "p": "7",
+      "band": 1,
+      "plus": [
+        "LL",
+        "LK",
+        "KH",
+        "KM"
+      ],
+      "badZero": [
+        "HK",
+        "MH"
+      ],
+      "originalExponents": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "commonExponents": [
+        1,
+        1,
+        2,
+        2
+      ]
+    }
+  ],
+  "distinctN3RankTests": 48,
+  "allN3RelativeUnionRanks": 32,
+  "n3OrdinaryDepths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "logLossAtEachPrimePerPattern": [
+    1,
+    6,
+    16,
+    26,
+    31,
+    32
+  ],
+  "literalWitness": {
+    "nameAddress": 27,
+    "pattern": 1,
+    "coeff": 1,
+    "coordinate": 4,
+    "originalName": [
+      "HK",
+      "HK",
+      "LL"
+    ],
+    "changedReading": [
+      "KH",
+      "HK",
+      "LL"
+    ],
+    "reletteredRawValue": "-86975541675/14"
+  }
+}

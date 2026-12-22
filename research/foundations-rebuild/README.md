@@ -489,3 +489,9 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 [Rooted discrepancies on original overlaps](rooted-marked-overlap-discrepancies.md) determine the literal simultaneous congruences. Identical single and pair Smith data, vanishing cycle remainders and equal optimized prices need not determine the common integral index. [A native tied-band test](minimal-separators-in-moving-tied-bands.md) shows the least separator can have nearly full rank while the actual relative index cost per rank is exponentially small.
 
 [Two overlapping original score equations](two-overlapping-original-score-equations.md) admit six-site repairs with exponentially small residual per output rank when each of three classes has a positive proportion. [Rare classes](rare-class-raw-loss-in-two-score-windows.md) can force a positive limiting raw loss even when three-site repairs make the relation loss small.
+
+[Four classes of original scores](four-class-original-charge-polygon.md) admit bounded simultaneous integral repairs in a stated near-balanced range. [Rare corners](rare-corners-of-original-charge-polygon.md) distinguish persistent raw loss from a higher-depth source relation that four-site repairs remove.
+
+[Exact original rare-block prices](exact-native-price-and-eigenspace-gluing.md) retain the single raw surcharge even when the real determinant splits. [One two-level original price](exact-index-for-a-two-level-original-price.md) forces a growing additional index without losing geometric support, with exact simultaneous ordinary caps.
+
+[An additional delay-preserving reading](additional-delay-preserving-original-reading.md) gives a sharp simultaneous ordinary cap even before selecting a named section. [An original score cut and marked row](a-score-cut-and-marked-row-after-a-paid-section.md) give an exact same-rank index gap on the fixed paid allocation. Neither contradicts the full-window or separately transported comparison.

@@ -1,0 +1,90 @@
+# Gluing across the original four-class integral charge polygon
+
+**AP-007.26m.1a.** In the actual two-score CP105 opposed window with score vectors \((1,0),(0,1),(1,1),(1,-1)\), integral polygon moves give explicit bounded repairs and a uniform subleading correction in a stated near-balanced range, without any genuine common reserve as a hypothesis. Determinant-two diagonal exchanges are taken as literal integer motions; rational nonemptiness alone does not identify a retained word. A rare-class companion gives an independent leading boundary, so the positive range is not claimed for arbitrary class proportions.
+
+## 1. Four independent original tests, one shared name per slot
+
+Take four physical score controls, namely the right and left original CP105 readings for EACH of the two equations, on independent original factors as in AP26L. The first right reading carries the three true original high-arm names of the AP26C/D projection. The other three controls use their fixed actual primitive high lines shared by the names; the right original projection spectators remain whole. These fixed-line factors can be retained as original factors of the source and output with their physical metrics. All controls share the SAME original arm name \(i=-,0,+\) at a site. In class \(g\) with score vector \(v_g\), right control number \(k\) adds \((v_g)_k a_i\), left subtracts it, for \(a_i=-1,0,1\). In particular the fourth class \((1,-1)\) has opposite signs in the two different right tests. The left remains genuinely independent at each end. No test independently chooses a name and no product of two independently chosen label words is taken.
+
+Use the same finite original high chamber as AP26L: with \(\delta_N=1/(100N^2)\) each original amplitude is at least \(\delta_N\); in each of the four physical controls the unshifted all-high total \(H_e\) is within \(\delta_N/8\) of its own mean \(T_e\); apply threshold \(T_e-\delta_N/4\). Adding the two actual inequalities in each opposed pair cancels its named shifts and rules out any low sign. On the high branch the integer shifts in each pair must therefore vanish, and conversely zero passes the two tests. The resulting literal label constraints are
+\[
+ q_1+q_3+q_4=0,\qquad q_2+q_3-q_4=0,\qquad
+ q_g=\sum_{j\in G_g}a_{\omega_j}.
+\]
+All four tests are scoped to this original chamber, of probability at least \(cN^{-10}\) by the independent original AP26L control estimate. This is not a law of simultaneous magnitudes in the rebuilt route.
+
+Orient classes 1 and 2 negatively and write
+\[
+      (r_1,r_2,r_3,r_4)=(u+v,u-v,u,v),\qquad (u,v)\in\mathbb Z^2 .
+\]
+In each negatively oriented class exchange the extreme symbolic line outputs and take the negative of its actual middle vector so it still obeys \(z=x+y\) integrally: this is \(x=z-y\) in its original physical coordinates. It chooses actual coefficient signs, not a new metric or a relabeling of physical cuts.
+
+## 2. Actual source, depth exponent, and line/common degrees
+
+Use the original projections with \(C=\langle w_2,w_3\rangle\), \(A=\langle u_0,x,y\rangle\), original extreme lines \(x,z=x+y\), and local arms \(C+(u_0,x), C+(u_0,y), C+(u_0+d y,z)\). The unit-entry case is \(d=2\), and the actual AP26C \(d=14\) case preserves the same ordinary prime-2/7 calculations. The integral pair intersections are literally \(C+(u_0), C+(u_0-dx), C+(u_0+d y)\); word intersections tensor in their two-actual-arm adapted bases. They are formed over \(\mathbb Z\), not by independently solving finite equations. On every resulting retained list, its true kernel \(K\), literal pair lattice \(P\), and raw output \(L\) satisfy \(d^N K\subset P\), \(d^N\operatorname{Sat}L\subset L\), by the occupied-coordinate argument in the proof coframe of dual forms \((y^*,x^*,y^*-x^*-d u_0^*)\), exactly as AP26L. On the original metric this coframe is only an arithmetic proof device.
+
+At \(p\mid d\) the actually reduced pair-source quotient splits by its common coordinates \(C\oplus \mathbb F_p u_0\) (dimension three per common slot) and its colored line labels (three options per colored slot). A degree has \(m_g\) common positions in class \(g\) and colored oriented charge \(s_g\). Actual pairs identify copies with the same colored names while keeping the common degree axes. Such a colored word is present exactly when its INTEGRAL charge polygon is nonempty:
+\[
+ (u,v)\in\mathbb Z^2,\quad
+ u+v\in[s_1-m_1,s_1+m_1],\quad u-v\in[s_2-m_2,s_2+m_2],\quad
+ u\in[s_3-m_3,s_3+m_3],\quad v\in[s_4-m_4,s_4+m_4].
+                                                                    \tag{1}
+\]
+The reason is literal: in each class the \(m_g\) uncolored original names can achieve every integer compensating shift in \([-m_g,m_g]\). This is not a statement that all occurrences of \(u_0\) have a common integral lift in all three labels.
+
+An adjacent-name common vector for \(u_0\) uses the SAME vector \(u_0\) in names −/0 or the SAME vector \(u_0+d y\) in names 0/+; both represent the common residue at \(p\mid d\). A genuine \(C\) vector can use either pair. Reverse the appropriate adjacent order in the two sign-oriented classes. If required shift values lie in \([-m,m]\) with spread ≤1, fix \(m-1\) common original names and use one adjacent-name common vector at the adjustable site. If spread ≤2 and \(m\ge2\), use two adjacent-name common vectors, one at each adjustable site, fixing \(m-2\) others: the two adjustable pairs can attain \([-2,0],[-1,1],[0,2]\), and the fixed sum ranges over \([-m+2,m-2]\). These cover any required interval of width at most 2 inside \([-m,m]\), as proved in AP26L. Which actual integral \(u\)-vector is used is fixed for the entire repair, and all held names have their own original preimages. Nothing is re-solved in a residue ring.
+
+## 3. Conformal lattice moves and true signed repairs
+
+The rays
+\[
+ (1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1),(0,-1),(1,-1)
+\]
+give an integral fan in \(\mathbb Z^2\) for the sign walls of \(u+v,u-v,u,v\). Adjacent rays have determinant one. In the first sector \(u\ge v\ge0\), for example, \((u,v)=(u-v)(1,0)+v(1,1)\); the other sectors follow by symmetries of the four walls. Thus every integer displacement toward a chosen integer center decomposes into steps conformal in ALL FOUR charge coordinates. No division by two is used to infer an allowed charge move. An axis step changes three coordinates by units. A diagonal step changes one diagonal charge by 2 and two axis charges by units; the other diagonal charge stays fixed.
+
+Consider an original degree word with actual feasible \(r=(u+v,u-v,u,v)\) and an intended integer center \(r^*\). Suppose every class to be changed is good (\(m_i\ge2\)), and \(|r_i^*|\le m_i\) in those classes; all other charge coordinates and names necessary for the constraint are held fixed. Choose one conformal ray subtracting from \(r-r^*\); call the target step \(r'\). In a moved class with decreasing charge \(r'_i=r_i-j\), \(j=1\) or 2, the new charge may lie below its current colored interval. Take
+\[
+ D=\max(0,s_i-m_i-r_i')\le j .
+\]
+If \(D>0\), choose \(D\) distinct actual majority \(z\) colored positions and expand each \(z=x+y\). They exist because \(s_i=m_i+r'_i+D\ge D\), by monotonic approach to the centered \(r_i^*\). In each resulting term the score decreases by \(\Delta\in[D,2D]\). Thus its new interval contains \(r'_i\): the lower constraint is automatic and \(s_i+m_i-\Delta\ge r'_i+2m_i-D\ge r'_i\). For \(D=0\) do nothing. For increasing charge reflect \(x=z-y\); the argument is identical. In the class the common shifts before and after differ by \(-j+\Delta\) in a decreasing step. Their spread including the old shift is ≤1 for \(j=1\), ≤2 for \(j=2\), and negative steps have the mirrored spread. Terms in stationary classes need no change of common names at all.
+
+Perform these expansions in all affected classes simultaneously. Use the exact adjacent-name common vectors above for their bounded actual padding changes, keeping all other original names and vectors fixed. This is an actual signed integer tensor relation in the original window: the old term has charge \(r\), every expanded term has charge \(r'\), and both originate from integer \((u,v)\). The support bound is at most six original sites for an axis step (three colors, three buffers) and at most eight for a diagonal step (four colors, two buffers in the double class and one each in its other two moved classes). There are at most \(2^4+1=17\) actual word names. Each repeated step decreases the integer conformal displacement to the target \((u^*,v^*)\). It suffices that every term has acquired this closer feasible charge; no confluence of the whole multivariate expansion is needed.
+
+At such a center, any good class with its charge between its two padding limits admits the unit asymmetric strip \([r_i^*-m_i,r_i^*+m_i]\) containing zero. The actual one-class strip repairs of AP26I/J use distance to the interval and local padding spread at most two, and give the full two-letter line tensor. Lift these with two actual adjacent-name common vectors; the other classes stay at their fixed charge. These one-class repairs use at most four original sites. All selected integer generators and their fixed actual lifts are the same at each prime.
+
+## 4. Good degrees, one-bad-class centers, and rates
+
+A good degree has every \(m_g\ge2\). Use center \(r^*=0\). The preceding construction repairs all its field line relations after actual pairs, because it reduces to charge zero, then presents the full line tensor in every class. Its actual raw field image is full of dimension \(2^k\) for its \(k\) colored slots: already at charge zero the central strips span each line tensor, and their compensating names are actually present. Distinct good degrees occupy distinct target coordinate sectors. Therefore the ACTUAL raw rank is at least \(5^N-D_0\), where
+\[
+ D_0=5^N\sum_g (1+3n_g/2)(2/5)^{n_g}.
+\]
+Here \(D_0\) simply counts the at-most-one-common target degrees using three common and two colored axis dimensions. At each relevant prime the number of nonunit ACTUAL raw Smith factors is at most \(D_0\); its raw capped loss is at most \(\min(h,Nv_p(d))D_0\). No raw saturation is substituted into the observed diagram.
+
+For ONE bad class \(b\) (\(m_b\le1\)), fix its colored names and, if its one common slot occurs, fix that actual common label and output lift as well. This gives at most three possible fixed bad charges \(c\), each with \(|c|\le|s_b|+1\). Counting them separately is only a spanning bound for the quotient, not an independence assertion. The remaining charge locus is an affine integer line:
+* If \(r_3=c\) or \(r_4=c\), fix the other parameter to zero at the reference center.
+* If \(r_1=c\), take \(u^*=\lfloor c/2\rfloor,\ v^*=c-u^*\); if \(r_2=c\), take \(u^*=\lfloor c/2\rfloor,\ v^*=u^*-c\).
+These choices are literal integers for both signs of \(c\). For a diagonal fixed row the other diagonal charge is \(2\lfloor c/2\rfloor-c\in\{0,-1\}\); in particular an odd \(c\) is not recentered to a nonexistent half-integral vertex. The displacement between ANY two integral points on that fixed diagonal is an integer multiple of \((1,-1)\) or \((1,1)\) in the \((u,v)\)-plane, and similarly an axis direction if an axis is fixed. Each unit step moves both parameters monotonically toward the reference and decreases their integer \(\ell^1\) distance, while the actual held bad charge and its fixed names never change. Hence every resulting word moves to that reference if every good class satisfies \(|r_g^*|\le m_g\), via the exact bounded moves, including at a tight diagonal line. At the reference, the good line factors then reduce to actual two-letter tensors, using only the good common coordinates. No little or hypothetical reserve is required in the bad class. If the reference is offcenter in some good class, we leave this block unrepaired for the count; it is not assumed that the original raw window is empty there.
+
+Let \(P^+\) be the actual pair lattice plus the circuits just proved. The remaining bad-degree field source quotient dimension is at most an absolute polynomial in \(N\) times
+\[
+ \mathcal B=
+   \sum_b 3^{n_b}5^{N-n_b}
+ + \sum_{b\ne g}(7/2)^{n_b}(9/2)^{n_g}6^{N-n_b-n_g}
+ + \sum_{b<c}3^{n_b+n_c}6^{N-n_b-n_c}.                           \tag{2}
+\]
+Here the first term counts one bad class with centered reference: colored names in that class cost at most \(3^{n_b}\) times a polynomial for the at-most-one common site and its fixed charge, while each compressed good class has two line coordinates and three common coordinates, costing \(5^{n_g}\). For the second, an offcenter good class \(g\) has \(m_g<|r_g^*|\le |s_b|+2\) (the rounded diagonal reference satisfies this bound too). Weight its admissibility indicator by \(2^{|s_b|+2-m_g}\), splitting the absolute value into its two signs. Each bad colored slot costs at most \(1+2+1/2=7/2\), and its at-most-one common site only a polynomial factor. Each offender costs \(3+3/2=9/2\) (three colored choices or three common choices, penalized by \(1/2\) each). Other groups are conservatively left at 6. The third term is the uncompressed count for at least two bad classes with at most one common site each. This is an upper bound on the actual repaired source quotient, not a proposed alternative raw rank.
+
+Subtract the raw-rank lower bound from the repaired source dimension: on good degrees the already-full field line output cancels their repaired source bound. The ordinary quotient to the actual raw lattice splits as abelian groups because that lattice is free. Hence the remaining K/P^+ has at most poly(N) \(\mathcal B\) generators in each relevant prime reduction, and is killed by \(d^N\). At all depths and primes the relation correction is bounded by poly(N) \(\min(h,Nv_p(d))\mathcal B\). In the SAME inherited real source metric at any common positive source prices the exact difference in kernel log covolumes is \(\log[K:P^+]\), at most poly(N) \(N\mathcal B\log d\); no raw cap or fresh modular kernel is being substituted into that price.
+
+For equal proportions, the offcenter term divided by \(5^N\) has rate \((567/625)^{N/4}\) and the two-bad term has rate \((324/625)^{N/4}\), times polynomials. More generally the explicit bounds are exponentially subleading per actual rank whenever all four sizes are at least \(0.23N\). For the worst one-bad-offcenter terms the exact rate is at most \((6/5)(7/16)^{23/100}<1\), verified equivalently by \(6^{100}7^{23}<5^{100}16^{23}\). For the two-bad terms the rate is at most \((6/5)2^{-46/100}<1\), equivalently \(6^{100}<5^{100}2^{46}\). The centered one-bad term has rate at most \((3/5)^{23/100}<1\). These prove the asserted numerical range; the explicit sum (2), rather than a blanket proportion assertion, governs any other range. The raw rank lower bound is \(5^N-D_0=(1-o(1))5^N\). The result is a scoped positive answer; it does not prove a subleading residual for arbitrarily lopsided class proportions.
+
+## 5. Native parity corner, exact check, and leading rare boundary
+
+Take a degree with no common positions in the first two classes and fix one colored name in each to give \(r_1=1,r_2=0\), and one common position in each of classes 3 and 4 (no other colored positions). Its rational charge polygon is the singleton \(u=v=1/2\), inside both remaining intervals \([-1,1]\). Its actual integral degree has NO retained configuration: \(u+v=1,u-v=0\) cannot hold for integers. These are literal original color labels and common coordinates on the small four-control chart. A rational intersection or determinant-two substitution without congruence would falsely admit this marked degree. This example does not by itself claim leading raw loss.
+
+A nontrivial actual integer corner uses \(m_g=2\) in every group, oriented colored scores \((4,0,3,3)\), and initial charge \(r=(2,0,1,1)\) (so \(u=v=1\)). The conformal diagonal move to zero expands two original \(z\)'s in class 1 and one each in classes 3 and 4. In class 1 both adjacent-name common vectors vary in \([-1,0]\) to give the new shifts in \([-2,0]\); in classes 3 and 4 keep one original at \(-1\), and vary the other in \([-1,0]\) to give the new shifts \(-2,-1\). Class 2 is held fixed. This is a true integral relation on exactly eight original sites with 17 word names; the original target tensor is equal termwise by the displayed substitutions. Where a class orientation is reversed, use the actual opposite adjacent pair in its physical chart. Any lattice ray algorithm must retain the diagonal option rather than divide after changing to the two diagonal coordinates.
+
+The independent companion in this same AP26M family, [AP26M charge corner: ordinary exponents and raw loss](rare-corners-of-original-charge-polygon.md), gives the genuine rare-class boundary. With both shared classes genuinely buffered, its corner raw output is primitive, but after ALL three-site repairs its ordinary relative relation group on each shared factor has invariant factors \(\gcd(2,d)\) and \(d^2/\gcd(2,d)\); four-site lifts repair it. For \(d=14\) this contains an actual exponent-two primary factor at 7. A separate rare profile gives a leading RAW loss. The two measured groups are not conflated. These do not contradict (2), and explain why the class-size scope cannot simply be dropped.
+
+**Independent checks.** Exact calibrated affine tests for one slot per score class examined 5,308,416 named sign assignments, admitting precisely the five simultaneous-balance all-high words. The lattice fan was tested from 1,681 integer starts (22,960 conformal steps), plus 76,264 distinct one-class step and compensation checks. The eight-site integer corner was replayed under the actual P_d,Q_d,R_d inverse maps at d=2,14: 612 exact original preimages, full integer tensor identity, both original score equalities in every named term, and the fractional-corner parity rejection. These are checks on the proved construction, not a substitute for (1)–(2).
+
