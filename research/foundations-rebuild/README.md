@@ -207,6 +207,9 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 [Collective volumes on the three original cuts](collective-volumes-on-incompatible-original-downsets.md) bound a real determinant with an error tending to zero per factor and coordinate on the same integral maps that give exact prime losses. The [critical rectangular calculation](critical-rectangles-and-the-summed-prime-loss.md) separates the arithmetic of two endpoint cuts from one summed cut. In the native comparison, [individual cycle lifts](separate-cycle-lifts-need-not-glue.md) do not certify a single upper lift for a fixed marked four-chart return family.
 
+The [critical slope calculation](the-prime-seven-rate-at-a-critical-endpoint-slope.md) isolates an exact jump at $7$. The [original magnitude obstruction](why-original-magnitude-cuts-do-not-align.md) excludes a tempting route from the Boolean result to all affine scores. On the fixed native receiver comparison, [artuskg’s partition test](a-partition-test-for-changing-receiver-networks.md) determines when the cost of correcting congruences stays bounded as the number of copies grows.
+
+
 
 
 ## How it meets the native project

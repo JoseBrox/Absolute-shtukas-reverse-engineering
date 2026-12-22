@@ -385,6 +385,17 @@ extension} gives the upper lift condition for a fixed raw stage coupling
 two return coordinates. All simple-cycle tests can pass separately while
 one digit is missing from the simultaneous image.
 
+The
+\hyperref[proof-one-native-reading-for-joint-cycle-lifts-b2d6063bac]{extra
+marked reading} repairs the diamond test at an adaptive precision. For a
+different question,
+\hyperref[proof-a-partition-test-for-changing-receiver-networks-288bef57a0]{artuskg's
+partition theorem} classifies growing networks on one fixed carrier and
+fixed local menu. It bounds congruence correction uniformly exactly in
+the passing class, and gives prescribed real and local limits in the
+failing class. The unequal-depth consequence concerns direct reductions
+below the minimum tested depth minus a fixed correction cost.
+
 \subsection{5. The mixed determinant and the current
 frontier}\label{introduction--5-the-mixed-determinant-and-the-current-frontier}
 
@@ -471,6 +482,16 @@ rectangular test} shows a strict arithmetic distinction between actual
 separate endpoint windows and the unperturbed summed cut at the frozen
 means. These cases retain the original carriers but do not cover
 unrestricted score cuts.
+
+The
+\hyperref[proof-the-prime-seven-rate-at-a-critical-endpoint-slope-adb60f4908]{exact
+slope comparison} and
+\hyperref[proof-why-original-magnitude-cuts-do-not-align-3e55e4d556]{elementary
+magnitude obstruction} delimit two natural transfers: from summed cuts
+to separate windows, and from collective Boolean cuts to the original
+affine score flags. The latter rules out using the original zero-cut
+graphs to align all positive magnitudes. It does not rule out a
+comparison using different marked constructions.
 
 In particular, the reconstruction does not at present imply a general
 sharp mixed determinant theorem, a presentation-independent absolute
@@ -57225,6 +57246,1700 @@ on the installed four-pole relative object and the specified raw stage,
 not a reconstruction of other chart maps or a conclusion about arbitrary
 overlapping geometries.
 
+\section{The prime-seven rate at a critical endpoint
+slope}\label{proof-the-prime-seven-rate-at-a-critical-endpoint-slope-adb60f4908}
+
+Source:
+\texttt{research/foundations-rebuild/the-prime-seven-rate-at-a-critical-endpoint-slope.md}
+
+\subsection{\texorpdfstring{The \(7\)-adic phase of the summed cut near
+the critical
+slope}{The 7-adic phase of the summed cut near the critical slope}}\label{proof-the-prime-seven-rate-at-a-critical-endpoint-slope-adb60f4908--the-7-adic-phase-of-the-summed-cut-near-the-critical-slope}
+
+Keep the marked three-pair example and the boundary arithmetic variant
+of
+\hyperref[proof-sharp-score-transport-in-a-three-pair-cycle-2fef5d2c6d--6-at-the-boundary-the-geometric-section-can-overstate-the-prime-loss]{the
+preceding three-pair calculation}. Thus \(0<t_1<t_2<t_3\),
+\(d=t_2-t_1\), the minus right columns are \(e_1,e_2,e_3\), and the plus
+right columns are \[
+ b_1=(1,2,0)^t,\qquad b_2=(1,1,1)^t,\qquad b_3=(1,0,3)^t .
+\] On each right pair the plus score is \(S_1+t_j\); the minus score is
+\(S_3-t_j\) for \(j=1,2\), and \(S_2-t_3\) for \(j=3\). On the left the
+low score list is \((S_1+U,S_2-U,S_3-V,S_1+V)\). The companions of both
+labels in pair \(1\) have the high additions \((d/2,d/2,0,d)\) and left
+center \(d/2\). Take \(U>V+d/2\) and \(V>0\). Only receiver \(2+\) has
+\(q=7\) in its left matrix \(C(q)=(e_1,e_2,e_1+e_2,e_1+qe_2)\); all
+other companions have \(q=2\). Let \(P'_L=\{S_1\ge -V\}\) on the left
+and \(a_V=r(P'_L)\).
+
+Write the summed score as \(wX+Y\), normalizing the left scale to one.
+The rate \(\Delta_7(w)\) is for the original \textbf{summed} cutoff in
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--1-statement]{AP-007.24b}.
+Put \[
+ w_0=\max\{1/2,\ d/(t_3-t_1)\},\qquad
+ b(w)=\frac{d(1-w)}{2w}.
+\] In the fixed interval \(w_0<w<1\) one has \[
+ \Delta_7(w)=a_V\,r\{S_1+t_1\ge b(w)\}.
+ \tag{1}
+\] At \(w=1\) this equals \(a_Vr(P_1)\), and on the right of \(1\) the
+strict comparison gives \(a_Vr(P_2)\), where \(P_j=\{S_1\ge-t_j\}\). The
+jump is \(a_Vr(H_{12})\), \(H_{12}=P_2\cap R_1\),
+\(R_j=\{S_3\ge t_j\}\). The bound \(w_0\) is a \textbf{sufficient}
+neighborhood condition for the following list of repairs to be
+exhaustive; it is not asserted to be the next actual breakpoint. Within
+that neighborhood, the positive-advantage intervals below are determined
+by exact score comparisons, not by \(w_0\) as a necessity claim.
+
+\paragraph{Which source is selected, and on which actual
+region}\label{proof-the-prime-seven-rate-at-a-critical-endpoint-slope-adb60f4908--which-source-is-selected-and-on-which-actual-region}
+
+Use the primitive right sectors \(P_1,H_{12},H_{23},Q_3\) from the
+three-pair calculation. Their active bases have determinants
+\(-1,3,3,1\), so the strict right change of coordinates and its inverse
+are integral at \(7\). The high negative source \(1+\) has three pieces:
+* On \(H_{12}\), the actual expansion is \(b_1=-e_1/3+2b_2-2b_3/3\). In
+receiver \(2+\) the right advantage is exactly \(d\), so the high left
+column \(4\) gains \(\delta_0=d(1-w)\) in summed score. * On \(H_{23}\)
+and \(R_3\), the actual expansion is \(b_1=e_1+2e_2\). Its low receiver
+is \(2-\). On \(H_{23}\), writing \(z=X_{2-}\in[0,t_3-t_2]\), the right
+advantage is \(d+2z\), so the summed advantage of high left column \(4\)
+is \(\delta_0-2wz\). On \(R_3\) this advantage is nonpositive under the
+stipulated bound on \(w\). * The high negative source \(1-\) lies in
+\(P_1\); there \(e_1=-3b_1+6b_2-2b_3\). Its receiver \(2+\) has right
+advantage \(d+2z\), now with \(z=X_{1+}=S_1+t_1\ge0\), so again the gain
+is \(\delta_0-2wz\).
+
+There is no other enlargement of the generic flag in this interval.
+Low-to-high transfers require no positive left delay. Transfers within
+either profile do not require a delay either. The other high left
+columns have advantage at most \(d/2\), less than \(wd\). Transfers to
+\(3+\) have right advantage at least \(t_3-t_1\), whose weighted value
+is greater than \(d\). In particular all comparisons here are on the
+actual right bands or on a stated bound, not on a simultaneous scalar
+representation of all right frame names. The second and third cases
+above repair exactly the positive-advantage bands \(0\le z<b(w)\); their
+endpoints have rank zero.
+
+Here is the actual primitive selection in any of these three repair
+regions, with positive gain \(\delta\). In the receiver's left array,
+\(P'_L\) is the old label-\(4\) cut, and \(H_L\) is the actual
+intermediate left band \(S_1\in[-U,-V)\), using the \(S_1,S_3\) frame.
+Remove the receiver's left label \(4\) on \(P'_L\) and select the
+incoming high source left label \(4\) on that same rectangle. Also
+remove the receiver's label \(3\) on \[
+ B_\delta=\{-V-\delta/2<S_1<-V\}\ \subset H_L
+\] and select the same incoming source there. Leave the receiver's left
+label \(1\) in place. These are selections of the original labels: when
+\(\delta\) is affine in a right score, use the actual right/left
+half-plane cut, obtained by rectangle grids on the disjoint supports.
+The high source domains so added are disjoint from their own
+right-positive domains. The \(1+\) additions on \(H_{12}\) and
+\(H_{23}\) are on different literal right bands.
+
+To see why these selections realize exactly the geometric output flag,
+on \(P'_L\) the incoming left label \(4\) has score \(S_1+V+\delta\),
+higher than the receiver's \(S_1+V\). In the left \(H_L\) coordinates
+its vector is \(e_1+2e_2=-e_1+2(e_1+e_2)\). The label \(1\) component
+can be subtracted at the same score, since \(U-V>\delta\). In the label
+\(3\) direction the incoming score beats \(-S_1-V\) precisely on
+\(B_\delta\). Elsewhere keep the old direction. The other target-left
+pieces are unchanged. More explicitly, above the old left center, the
+only possible addition outside \(P'_L\) is in this same \(S_1,S_3\)
+band, and the two candidate level cuts in the label \(3\) direction are
+nested scalar cuts there. Below the center the selected map already
+spans the whole receiver. Thus this comparison is at the same grade, not
+only a comparison of total means.
+
+The incoming column can be made pure in its designated right receiver
+using actual strict witnesses in its other projected coordinates. Its
+other high receiver has the same \(q=2\) and enough score, and the
+selected tiny left strip lies inside that receiver's high label-\(4\)
+cut. Its other low \(3+\) component has \(q=2\), with a right advantage
+of at least \(t_3-t_1\). On \(P'_L\) use that receiver's actual label
+\(4\); on the added left \(H_L\) strip use its actual labels \(1,3\)
+with the identity \(e_1+2e_2=-e_1+2(e_1+e_2)\). Both scores suffice by
+the strict bound \(w(t_3-t_1)>d\) and \(U>V\). For the \(H_{23}\)
+transfer only the other high coordinate needs removal. These witnesses
+are in unchanged receiving subspaces. This proves that the replaced
+source columns encode genuine independent directions on all selected
+regions, and that discarded offers do not enlarge the flag beyond those
+directions.
+
+Thus there is an exact formula for the real gain as well. If \(\mu\) is
+the one-score Gaussian law on the left, put \[
+ A(\delta)=a_V\delta+
+       \int_{-V-\delta/2}^{-V}(2(s+V)+\delta)\,d\mu(s).
+\] The gain over the nominal strict section is \[
+ r(H_{12}) A(\delta_0)
+ +\int_{P_1,\ 0\le z<b(w)}A(\delta_0-2wz)\,d\mu_R
+ +\int_{H_{23},\ 0\le z<b(w)}A(\delta_0-2wz)\,d\mu_R ,
+ \tag{2}
+\] where the second variable is \(z=X_{1+}\), the third is \(z=X_{2-}\),
+and \(\mu_R\) is the corresponding primitive right score measure, with
+the indicated band restrictions. The two latter contributions are
+\(O((1-w)^2)\). In particular the left first-order change in the real
+volume is from the whole \(H_{12}\) tie, not from either thin edge band.
+Formula (2) follows by integrating the exact same-grade selection just
+described; it does not presume independent derivatives in all column
+shifts.
+
+\paragraph{Upper bound from the selected raw
+section}\label{proof-the-prime-seven-rate-at-a-critical-endpoint-slope-adb60f4908--upper-bound-from-the-selected-raw-section}
+
+In the designated receiver the moved direction is a \(7\)-unit times
+\(e_1+2e_2\). The right coefficients of these three moves are,
+respectively, \(2,6,2\), all units at \(7\); the corrections just
+described are integral at \(7\) on the actual primitive sources. On
+\(P'_L\) the retained \(e_1\) and moved direction give a
+\(7\)-unimodular pair. On \(B_\delta\) the selected pair \(1,4\) is also
+\(7\)-unimodular; it replaces the previous unimodular pair \(1,3\). Thus
+the modified strict section has no \(7\)-loss on the three repaired
+regions. Every other receiver was \(7\)-unimodular already. The only
+remaining index is the old label-\(4\) loss on \(P'_L\) in receiver
+\(2+\) over \[
+ J_0=\{S_1+t_1\ge b(w)\}\subset P_1 .
+\] The raw uncapped index is \(r(J_0)a_V\). This exact cell calculation
+is also valid at each positive depth, with the sole remaining elementary
+exponent equal to one, measured on the indicated primitive part.
+
+In disjoint powers the selected score distribution is the true summed
+output distribution by the same-grade decomposition. Each selected
+domain is an actual cut or a rank-completed same-label grid sum of such
+cuts, and the one-slot score mixture has finite variance. Intersect the
+actual products of selected domains with the true summed cut at
+\(N\mu_w-N^{3/4}\), where \(\mu_w\) is the output mean divided by six.
+The omitted rank is \(O(MN^{-1/2})\), \(M=6^N\), by the conditional
+score laws and independence of the slots. At
+\(n_N=\lceil N^{5/4}\rceil\) it costs \(O(n_NMN^{-1/2})\) in raw length.
+The tensor-map index is \(N6^{N-1}r(J_0)a_V\); its cap is inactive since
+the one-slot exponent is at most one. After the normalization of
+AP-007.24b the error in this upper estimate is \(O(N^{-1/4})\). Hence
+\(\Delta_7(w)\le r(J_0)a_V\).
+
+\paragraph{Reverse bound from the survivor's actual graded
+images}\label{proof-the-prime-seven-rate-at-a-critical-endpoint-slope-adb60f4908--reverse-bound-from-the-survivors-actual-graded-images}
+
+Fix \(\eta>0\) and take the primitive band
+\(J_\eta=\{S_1+t_1\ge b(w)+\eta\}\subset P_1\) in receiver \(2+\).
+Project to it by the integral right inverse at \(7\) and the original
+same-frame band projection. Any incoming negative-right term other than
+the own label now has a \textbf{uniform positive} compensated score
+margin \(\sigma>0\) on every nonzero projection to \(J_\eta\). For low
+incoming terms there is no left delay and the receiving right score is
+bounded below by \(d+b(w)+\eta\). The only high negative source that can
+project here is \(1-\): source \(1+\) on \(H_{12},H_{23},R_3\) projects
+into those bands, not into \(P_1\). For \(1-\) the margin is at least
+\(2w\eta\), from \(w(d+2z)-d\). Thus the generic flag on \(J_\eta\) is
+precisely the own left array \(C(7)\), scored with its original right
+shift.
+
+Apply the finite grades of
+\hyperref[proof-the-prime-loss-of-a-whole-flag-2ff9a0eaa2--1-statement]{AP-007.23e},
+using a decreasing list of levels \(t_j\) with consecutive gap less than
+\(\sigma\). For each \(j\ge2\), after projection every raw incoming
+off-right term at \(t_j\) belongs to the \textbf{primitive preceding}
+own grade on \(J_\eta\), since its generic inclusion lands at level
+\(t_j+\sigma\) and the projecting maps are integral at \(7\). The own
+terms project to the literal raw own cut. The full ambient primitive
+grade at \(t_j\) projects onto the own primitive grade: the pure
+receiver subobject is present in the strict section on \(J_\eta\), and
+its band projection has the indicated integral split. The same applies
+to the preceding level. Hence the full graded quotient maps onto the own
+graded quotient for \(j\ge2\).
+
+For completeness, its limiting charge on \(J_\eta\) is \[
+ r(J_\eta)a_V .
+\] To see this conditionally at finite depth, divide the scalar right
+score on \(J_\eta\) into literal bands. On each primitive band, lower
+and upper scalar offsets give the corresponding translated left cuts.
+Passing to fine bands gives the integral of the left finite-grade
+lengths at thresholds \(t_j-wX_{2+}\), with the same translated
+preceding thresholds. The strip errors tend to zero at fixed depth
+\(n\), since a bounded threshold displacement changes a Gaussian cut by
+a rank tending to zero, hence its raw image or primitive grade by at
+most \(n\) times that rank. This is the one-frame product/disintegration
+rule of
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--1-statement]{AP-007.5c}
+and
+\hyperref[proof-scalar-disintegration-from-residue-ranks-94ad171b6f--3-cutting-an-arbitrary-presentation-by-one-event]{AP-007.11e
+§§3--5} on these finite grade grids. Then take the depth limit and
+refine the global level lists with nested grids dense in \(\mathbb R\)
+and gap below \(\sigma\). For every right score value, the translated
+grids are cofinal in the left grade supremum by finite-depth continuity.
+Monotone convergence and the left strict-section formula
+\hyperref[proof-the-entire-prime-loss-of-a-basis-of-cuts-f3c09922ef--1-statement]{AP-007.23c}
+give the displayed charge. The first grade need not be compared; its own
+charge is at most the rank of the own cut at its top level, tending to
+zero as that level goes to \(+\infty\). For this estimate, at every left
+threshold the raw own image contains \(7\) times its primitive image:
+positive thresholds restrict the strict left section of exponent one,
+and nonpositive thresholds include that strict raw image. The same
+inclusion holds on the primitive right bands.
+
+It follows from AP-007.23e and then \(\eta\downarrow0\) that
+\(\Delta_7(w)\ge r(J_0)a_V\), proving (1). At \(w=1\) the identical
+survivor argument with \(b=0\) gives the lower bound \(r(P_1)a_V\); the
+critical exact-score rectangle replacement supplies the matching upper
+bound. For \(w>1\) the relative transport has positive margin and the
+original strict section gives the rate \(r(P_2)a_V\).
+
+This prime phase concerns the summed-cut limit. It does not change the
+\hyperref[proof-critical-rectangles-and-the-summed-prime-loss-99f25c878e]{frozen
+critical rectangular windows}, whose two original endpoint requirements
+retain the nominal strict \(7\)-index. Rescaling those requirements
+separately just rescales their thresholds. No formula is asserted for
+other primes, for all \(w\), or for arbitrary recentered rectangular
+windows beyond the hypotheses of AP-007.24c.
+
+\section{Why the original positive magnitudes do not
+align}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556}
+
+Source:
+\texttt{research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md}
+
+\subsection{The original positive magnitudes do not align under the
+zero-cut
+graphs}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556--the-original-positive-magnitudes-do-not-align-under-the-zero-cut-graphs}
+
+\textbf{AP-007.25p.} The three original complementary cuts of AP-007.20d
+agree at zero with the two coordinate axes and the diagonal. Their
+positive magnitudes cannot all be transported along those same graphs.
+In the signed reconstruction with synchronous-copy normalization, two
+elementary positive levels \(s<t<\sqrt3\,s\) already give a quantitative
+obstruction. The proof uses a true linear sum of two marked copies, not
+a replacement by sign scores or by conditional quantile flags.
+
+\subsubsection{1. Statement and
+normalization}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556--1-statement-and-normalization}
+
+On the original four-letter block take the three bits
+\(x_1=x,x_2=y,x_3=x+y\) over \(\mathbb F_2\). For each \(i\), let
+\(U_i(v)\) be the original cut at level \(v\) of the physical path with
+weights \((1,-1)\) in \((x_i,x_j)\), for either \(j\ne i\). The path and
+thus all its cuts are independent of this choice, by
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14--1-integral-coordinates-from-three-physical-paths]{AP-007.20d
+§1}. In each pair's own frame the two scores are opposite centered
+Gaussians of variance \(\sigma^2=2\log 2\). The same block can be
+included in the original sixteen-letter stock by adding the two unused
+bits with weight zero.
+
+Write \(\nu=r\) for generic rank, or \(\nu=w_{p,h}/h\) at one fixed
+prime \(p\) and depth \(h\ge1\). These are separate calculations; no
+equality of raw finite lengths with generic ranks is being assumed. The
+ambient one-row dimension in either calculation is \(1\).
+
+The three cuts \(U_i(0)\) are pairwise complementary. In particular the
+graph obtained by requiring \(u_i+u_j\in U_k(0)\) for the other label
+\(k\) defines an isomorphism \(U_i(0)\to U_j(0)\), generically and at
+every depth. Its sign convention does not affect a subobject. For
+\(v>0\), its rank or normalized length defect on \(U_i(v)\) with target
+\(U_j(v)\) is \[
+ \delta_{\nu,ij}(v)
+ =\nu(U_i(v))-\nu\big(U_i(v)\cap(U_k(0)+U_j(v))\big).
+ \tag{1}
+\] The meet and sum at finite depth here are the actual subobject
+operations at that depth. The six label orders give the same number: the
+actual permutations of the four letters induced by
+\(\mathrm{GL}_2(\mathbb F_2)\) permute the three forms and their entire
+paths, and preserve the weights of the full equation tests. Denote the
+common number by \(\delta_\nu(v)\).
+
+For every \(0<s<t<\sqrt3\,s\), \[
+ \boxed{\quad
+   \max\{\delta_\nu(s),\delta_\nu(t)\}
+   \ \ge\ \frac{[\Phi(t/\sigma)-\Phi(s/\sigma)]^2}{69}.
+ \quad}                                                               \tag{2}
+\] Here \(\Phi\) is the standard normal distribution function. In
+particular the zero set on positive levels has multiplicative spacing at
+least \(\sqrt3\). Except at a discrete, at most countable set of
+positive levels, none of the three zero-cut graphs transports the two
+corresponding magnitude cuts exactly. In §5 we also give a single-level
+lower bound for every \(s\ge4\sigma\).
+
+\paragraph{The synchronous-copy identity used in the
+proof}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556--the-synchronous-copy-identity-used-in-the-proof}
+
+Work in the signed reconstruction \textbf{with}
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/intrinsic-comparison/balanced-tests-and-all-physical-flags.md\#1-binary-input}{AP-006.3
+§1, Test 2}. It preserves the whole table, not merely the one- or
+two-score marginals: duplicating a physical block synchronously in every
+mark and dividing its weights by the square root of the copy number
+preserves the weights of the same linear equations, memberships and
+witness projections. The signed proof is
+\hyperref[proof-ordinary-reductions-from-positive-volumes-e239e183a9--6-recovery-of-the-balanced-comparison]{AP-006.14d
+§6}, where the harmonic arrangement and its common table subsequence are
+used.
+\hyperref[proof-two-sided-prime-volumes-and-the-ordered-estimate-c65103bbc4--6-ordered-additions-primitive-products-and-the-boundary-of-the-result]{AP-007.11d
+§6} allows this normalization for the rebuilt route. We do not assert
+that every unnormalized word ultrafilter already has it.
+
+For the proof use two actual disjoint marked copies with weights \[
+                       \lambda=\sqrt3/2,\qquad \mu=1/2.
+\] Their signed sums are elementary scores in the product of the
+original frames. Repeating the first block three times divides its
+weight by \(\sqrt3\), giving four equal copies, each of weight \(1/2\).
+Repeating the original single block four times gives the very same list.
+Test 2 in these two directions identifies all the corresponding tests of
+(1). In particular the defect computed on the true synchronization
+\(\lambda X_i^{(1)}+\mu X_i^{(2)}\) equals the original defect at the
+same level. This argument transports the graph formula with its literal
+addition and projections. The auxiliary radial bands below are
+constructed on these \textbf{same two actual blocks}; they need not
+themselves be images of individual one-block tests under synchronous
+copying.
+
+\subsubsection{2. Compare the three radial bands without assuming
+alignment}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556--2-compare-the-three-radial-bands-without-assuming-alignment}
+
+Use the original zero-cut graph to write the one-block chart as \(A^2\),
+with the three labelled directions
+\(\ell_1=e_1,\ell_2=e_2,\ell_3=e_1+e_2\). Put \(U_i(v)=\ell_i A_i(v)\)
+in that chart. Each \(A_i(v)\) has normalized size
+\(q(v)=1-\Phi(v/\sigma)\), at the generic point and at every fixed
+depth. The chart and its inverse are given by the actual complementary
+projections. At finite depth they are isomorphisms by the exact pairwise
+complements, and they take primitive towers to primitive towers. For
+example, the transported tower of \(A_1(v)\) is compatible by the graph
+formula; its length is \(h q(v)\) at each depth, which gives the
+primitive lift of its transported generic object by
+\hyperref[proof-geometry-from-prime-power-tests-0929e542d7--3-from-finite-lengths-to-compatible-levels]{AP-006.2
+§§3--4}.
+
+Put \(\epsilon=\max\{\delta_\nu(s),\delta_\nu(t)\}\), and use the
+normalized distance \(d(X,Y)=\nu(X+Y)-\nu(X\cap Y)\). Formula (1) gives
+\(d(A_i(v),A_j(v))\le2\epsilon\) at each of the two indicated levels.
+Define the actual pair-radial cuts and a comparison cut by \[
+ R_{1j}(v)=U_1(v)+U_j(v)\quad(j=2,3),\qquad R_*(v)=A_1(v)^2 .
+\] In each \(1,j\) chart \(R_{1j}(v)\) is precisely the event
+\(|X_1|\ge v\) in its own opposite pair, including at the finite levels.
+Also \(R_*(v)=\ell_1A_1(v)+\ell_j A_1(v)\), so \[
+                       d(R_{1j}(v),R_*(v))\le2\epsilon.                 \tag{3}
+\] All these radial cuts are primitive: the actual ones split over their
+common frame, and the comparison one is the two copies of the
+transported primitive tower. For \(R=R_{12},R_{13},R_*\) define \[
+ T_R=R(s)\boxtimes R(s),\qquad
+ P_R=R(t)\boxtimes R(s)+R(s)\boxtimes R(t).
+\] The two symbols in every product denote the separate marked copies.
+Use the subscripts \(12,13,*\) on \(T,P\) accordingly. By (3), \[
+ \begin{split}
+ d(T_{1j},T_*)&\le4\epsilon,\qquad d(P_{1j},P_*)\le8\epsilon,\\
+ d(T_{13},T_{12})&\le8\epsilon,\qquad d(P_{13},P_{12})\le16\epsilon .
+ \end{split}                                                          \tag{4}
+\] Here sums and intersections are contractions in each argument of the
+modular distance. A product with one fixed primitive factor multiplies
+distances by its normalized rank, at most \(1\). At depth \(h\) this
+uses both the length and the intersection assertions in
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--1-statement]{AP-007.5c
+(1)--(2)}, so it applies even if the \textbf{intersection of the two
+varying factors} is not a primitive reduction.
+
+The comparison band \(T_*/P_*\) has normalized size \[
+ \gamma=4\,[q(s)-q(t)]^2.
+ \tag{5}
+\] In fact it has four coefficient slots, all with the same two-fold
+product of the \(A_1\) band. This follows by distributing the actual
+graph basis over both factors. In one slot the size is the product of
+the two sizes of \(A_1(s)/A_1(t)\); the subtractions in that quotient
+can equivalently be made by modularity from the four nested primitive
+products. This gives (5) for both forms of \(\nu\).
+
+\subsubsection{3. Exact cuts on each actual pair
+band}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556--3-exact-cuts-on-each-actual-pair-band}
+
+In the two-copy system let \(Z_i\) be the actual elementary sum cut at
+zero and \(H_i\) that at \(s\). In the \(1,j\) pair band, both radii lie
+in \([s,t)\). The sign of the sum is its first sign, since
+\(\lambda s>\mu t\). The sum reaches \(s\) precisely on the \(++\)
+sector: its \(+-\) value is at most \(\lambda t-\mu s<s\), and its
+\(++\) value is at least \((\lambda+\mu)s>s\). These inequalities are
+strict for \(t<\sqrt3\,s\). The original signed scores have no mass at
+the boundaries.
+
+Consequently, for label \(i\) in this pair, \[
+ \begin{split}
+ (Z_i\cap T_{1j})+P_{1j}
+        &=U_i(s)\boxtimes R_{1j}(s)+P_{1j},\\
+ (H_i\cap T_{1j})+P_{1j}
+        &=U_i(s)\boxtimes U_i(s)+P_{1j}.
+ \end{split}                                                          \tag{6}
+\] Both identities are identities of subobjects in the same actual pair
+frame, generically and modulo \(p^h\). One may first split that frame
+into the finite sign and radius cells; on a cell of the band the
+displayed inequalities decide the cut, and the excluded upper-radius
+cells lie in \(P_{1j}\). This uses only the one-frame rule of AP-006.3
+on the two disjoint copies of a pair, not a joint law of three
+incompatible frames. The same rule on the \textbf{full} \(T_{12}\) shows
+that its decomposition into the two zero-cut projections \(Z_1,Z_2\) is
+exact. Each projected size is \(\nu(T_{12})/2\), by sign reversal on
+both coordinates. Similarly \(\nu(Z_3\cap T_{13})=\nu(T_{13})/2\); the
+latter equals \(\nu(T_{12})/2\).
+
+Measure the desired degree of transport on the actual pair-\(12\) band
+using \[
+ B_1=(H_1\cap T_{12})+P_{12},\quad
+ B_2=(H_2\cap T_{12})+P_{12},\quad
+ B_3=(Z_3\cap T_{12})+P_{12}.
+\] In particular the third lift here uses the \textbf{zero} cut, as in
+the actual graph relation (1), not the third positive cut. Use hats for
+the following reference lifts on \(T_*/P_*\): \[
+ \begin{aligned}
+ \widehat B_i&=\ell_i A_1(s)\boxtimes\ell_i A_1(s)+P_*
+                                    &&(i=1,2),\\
+ \widehat B_3&=\ell_3 A_1(s)\boxtimes R_*(s)+P_* .
+ \end{aligned}
+\] By (6) on \(12\), replacing its literal original factors by the
+corresponding comparison factors costs at most \(4\epsilon\) and moving
+the boundary costs at most \(8\epsilon\). This gives
+\(d(B_i,\widehat B_i)\le12\epsilon\) for \(i=1,2\). For the third label
+first replace \(T_{12},P_{12}\) by \(T_{13},P_{13}\) in its intersection
+and lift. By (4) this costs at most \(8\epsilon+16\epsilon\). Now apply
+(6) on \(13\) and compare the factors and boundary to those in
+\(\widehat B_3\), at cost at most \(4\epsilon+8\epsilon\). Thus \[
+             d(B_1,\widehat B_1),d(B_2,\widehat B_2)\le12\epsilon,
+                     \qquad d(B_3,\widehat B_3)\le36\epsilon .          \tag{7}
+\]
+
+For three subobjects set \(D(X,Y,W)=\nu(X)-\nu(X\cap(Y+W))\). It is
+\(1\)-Lipschitz in each argument: for an inclusion the change in either
+direction is at most its added dimension, by modularity, and the general
+case passes through the intersection. In the comparison quotient the
+three arguments \(\widehat B_1,\widehat B_3,\widehat B_2\) in that order
+have coefficient positions \[
+ e_1\otimes e_1,\qquad (e_1+e_2)\otimes\mathbb Z^2,\qquad e_2\otimes e_2 .
+\] The first meets the sum of the others in zero. Indeed the diagonal
+forces equal coefficients in the first physical coordinate pair, and
+cancellation by the last argument would require a vector on the
+second-factor \(e_1\) axis to lie on the distinct \(e_2\) axis. These
+are unit-coordinate equations, so this also proves the same statement
+over every finite ring. Taking account of the common predecessor \(P_*\)
+gives \(D(\widehat B_1,\widehat B_3,\widehat B_2)=\gamma/4\). By (7), \[
+                     D(B_1,B_3,B_2)\ge\gamma/4-60\epsilon.             \tag{8}
+\]
+
+\subsubsection{4. Localizing the actual two-copy
+graph}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556--4-localizing-the-actual-two-copy-graph}
+
+Use the genuine global \(Z_1\oplus Z_2\) splitting and the third global
+zero graph \(Z_3\); this graph exists by the exact pairwise complement
+rule for the elementary synchronized labels. Let \(K\) be the image of
+\(Z_3\cap T_{12}\) in its first zero coordinate. The exact splitting of
+\(T_{12}\) under the two projections shows
+\(K\subseteq Z_1\cap T_{12}\), and this projection is injective on the
+third graph. Therefore \[
+ \begin{aligned}
+ \nu(Z_1\cap T_{12})-\nu(K)
+     &=\nu(Z_3\cap T_{13})-\nu(Z_3\cap T_{12})\\
+     &\le d(T_{13},T_{12})\le8\epsilon .
+ \end{aligned}                                                        \tag{9}
+\] In particular it is not assumed that the global third projection
+preserves the radial band everywhere.
+
+Take an element of \(H_1\cap T_{12}\) that lies in \(K\) and in the
+successful domain \(Z_3+H_2\) of the global positive graph comparison.
+Its \textbf{unique actual} completion \(x_3=x_1+x_2\) has
+\(x_3\in Z_3\cap T_{12}\) by \(K\), and hence \(x_2\in H_2\cap T_{12}\).
+Passing to the band, this gives a relation in \(B_3+B_2\). Restricting
+to \(K\) loses at most \(8\epsilon\) by (9). Restricting to the
+successful global comparisons loses at most \(\delta_\nu(s)\le\epsilon\)
+by the full synchronous-copy identity for (1). Passing to the grade
+cannot increase this codimension: adjoining the same \(P_{12}\) to
+nested subobjects can only shrink their dimension difference. Thus \[
+                     D(B_1,B_3,B_2)\le9\epsilon.                      \tag{10}
+\] Combine (8) and (10) to obtain \(\epsilon\ge\gamma/276\), which is
+(2). The proof at depth \(h\) used graph isomorphisms and lengths
+directly in that finite sort. It does not derive (10) there from generic
+rank or from commuting a nonprimitive intersection with reduction.
+
+\subsubsection{5. A single level at large positive
+magnitudes}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556--5-a-single-level-at-large-positive-magnitudes}
+
+Take \(t=17s/10\), still \(t<\sqrt3\,s\). Put \(u=s/\sigma\). For
+\(u\ge4\), the ordinary Gaussian Mills inequalities give \[
+ \frac{q(t)}{q(s)^2}
+ \le \frac{\sqrt{2\pi}(u^2+1)^2}{(17/10)u^3}
+             \exp(-0.445u^2)< \frac1{100}.
+\] Indeed \(Q(u)=1-\Phi(u)\) is between \(\phi(u)u/(u^2+1)\) and
+\(\phi(u)/u\), by one integration by parts. The log derivative of the
+displayed upper bound is at most \(1/u-0.89u<0\) on this range. At
+\(u=4\) its prefactor is less than \(7\) and the exponential is less
+than \(1/900\); here \(e^7>900\) follows already from \(e^2>7\) and
+\(e>2.7\). As \(q(s)\le1/2\), this gives \(q(t)<0.005q(s)\) and hence
+\(q(t)<[q(s)-q(t)]^2/69\). The trivial bound \(\delta_\nu(t)\le q(t)\)
+cannot attain (2). We conclude, for every \(s\ge4\sigma\), that \[
+              \delta_\nu(s)\ \ge\
+              \frac{[q(s)-q(17s/10)]^2}{69}>0.                         \tag{11}
+\] This is a fixed-level lower bound at every prime and depth, with the
+same normalized constant, as well as a generic rank lower bound.
+
+\subsubsection{6. Exact controls and
+scope}\label{proof-why-original-magnitude-cuts-do-not-align-3e55e4d556--6-exact-controls-and-scope}
+
+As separate controls, two finite radial values on each copied slot can
+be placed on the three native integral lines. Use two residual
+coordinate axes, and allow their high positions to be swapped
+independently in the three arms. For each low branch choose a coordinate
+complement if the other two high axes coincide, and their sum if they
+differ; this makes all three pairwise opposite filtrations integrally on
+the finite test. Successive intersections at depth \(h\) can be computed
+without saturation by taking the preimage lattices containing
+\(p^h\mathbb Z^D\), using Hermite form for joins and the dual-of-a-sum
+formula for meets. For the bands with both, one, or neither endpoint cut
+removing a radial value, the original finite lifts (6), the leakage
+inequality (10) with its exact whole-graph defect and leakage term, and
+the nominal quarter calculation were checked exactly. This gave 1,200
+finite lift and leakage checks at \((p,h)=(2,1),(2,3),(3,2),(7,1)\),
+including 12 checks of the exact nominal quarter. These finite controls
+check the proof algebra; the synchronous-copy identity and Gaussian band
+masses come from the original rebuilt signed system, not from these
+controls.
+
+The conclusion rules out a common radial disintegration that identifies
+the elementary positive cuts by the original zero-cut graphs. In
+particular, transferring the collective Boolean determinant comparison
+by assuming those graph identifications preserve the original magnitudes
+cannot work. It does not rule out a different comparison for true linear
+sums, or the separately constructed Gaussian flags obtained by changing
+the magnitude assignment. No finite carrier is identified with a
+different word length beyond the normalized equality of the stated
+marked tests.
+
+\section{The smallest extra reading for the four-chart lift
+defect}\label{proof-one-native-reading-for-joint-cycle-lifts-b2d6063bac}
+
+Source:
+\texttt{research/foundations-rebuild/one-native-reading-for-joint-cycle-lifts.md}
+
+\subsection{The smallest extra reading for the four-chart lift
+defect}\label{proof-one-native-reading-for-joint-cycle-lifts-b2d6063bac--the-smallest-extra-reading-for-the-four-chart-lift-defect}
+
+The
+\hyperref[proof-separate-cycle-lifts-need-not-glue-45ec837570]{interacting-cycle
+example} uses two original OR3/K triangles \(ABC,ABD\) with the same
+edge \(AB\). On its fixed raw stage, separate upper lift tests on all
+simple cycles can miss one digit. One extra digit of a named return
+reading repairs that example. The same marked comparison works for
+arbitrary nested profiles on the fixed diagram, but the precision
+required depends on the profile.
+
+\subsubsection{1. The original marks and the two lift
+subgroups}\label{proof-one-native-reading-for-joint-cycle-lifts-b2d6063bac--1-the-original-marks-and-the-two-lift-subgroups}
+
+Use the primitive five-axis family of the interacting-cycle example, on
+the four independently rebuilt charts of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/a-common-marked-or3-k-comparison-on-all-four-poles.md}{the
+original relative atlas}, §§1--2. The oriented edges \(AB,BC,CA,BD,DA\)
+read receivers \(4,1,2,3,5\) with weights \((-98,126,-518,238,1162)\).
+The coordinates \(a,b,c,d,e\) are the respective return coefficients at
+\(B,C,A,D,A\); the unshared unit filler positions at those charts are
+\(2,3,1,1,3\), respectively. The original physical maps, stable sections
+and zero-probe conditions are those of the cited example. Nothing below
+changes a raw witness condition. Keep the same raw stage \(T\), namely
+\(d-3b\in14^4\mathbf Z\).
+
+Fix \(p=2\) or \(7\), write \(R_j=\mathbf Z_p/p^j\mathbf Z_p\), and put
+\(\epsilon=v_p(2)\). We work over \(\mathbf Z_p\), where
+\(d-3b\in p^4\mathbf Z_p\). Let \(h_A,h_B,h_C,h_D\ge1\) be the lower
+endpoint horizons. The lower and upper profiles are nested: both
+endpoint horizons and each literal shared receiver clock are
+nondecreasing. Compute the upper effective edge depths by subtracting
+\(v_p(w_i)\) from the respective literal depths and stopping at zero.
+Let \(m_0\) be the effective depth of \(AB\), and \(m_1,m_2\) the
+shorter effective depths on \(BCA,BDA\), respectively. Put \[
+ \alpha=\min(m_0,m_1),\qquad \beta=\min(m_0,m_2),\qquad
+ \gamma=\min(m_1,m_2).
+\] For a representative \(x=(a,b,c,d,e)\) of the lower observation in
+\(T\), its closing vector is \(C(x)=(a+b+c,a+d+e)\). Upper gluing asks
+that its adjusted closings lie in \[
+ W=\{(X,Y):X\in p^\alpha\mathbf Z_p,\quad
+ Y\in p^\beta\mathbf Z_p,\quad Y-X\in p^\gamma\mathbf Z_p\}.
+\] The exact changes allowed by an upper lift of the same lower tuple
+give \[
+ J=p^{h_B}\mathbf Z_p(1,1)+p^{h_A}\mathbf Z_p^2+
+ \{(u,v)\in p^{h_C}\mathbf Z_p\oplus p^{h_D}\mathbf Z_p:\;
+                                      v-3u\in p^4\mathbf Z_p\}.
+\] Thus joint liftability is \(C(x)\in H=W+J\).
+
+Let \(S\) be the subgroup defined by testing independently whether
+\(X,Y,Y-X\) belong to their respective projection ideals of \(H\). These
+are exactly the separate upper tests on the two triangles and the outer
+cycle, each with the raw stage retained. In particular the projections
+of \(W\) are precisely the three indicated upper cycle ideals: after
+prescribing the readings on two \(A\)-to-\(B\) paths in agreement to
+their shorter precision, choose a common terminal parameter and extend
+it to the third path. This observation is needed to identify the three
+independent tests with projection ideals, rather than with ordinary
+coordinate diagrams without a common named parameter.
+
+\subsubsection{2. A fixed marked reading with an adaptive
+precision}\label{proof-one-native-reading-for-joint-cycle-lifts-b2d6063bac--2-a-fixed-marked-reading-with-an-adaptive-precision}
+
+The subgroup \(W\) is generated by \[
+ p^{\max(\alpha,\gamma)}(1,0),\qquad
+ p^{\max(\beta,\gamma)}(0,1),\qquad
+ p^{\max(\alpha,\beta)}(1,1).
+\] For instance, if \(\alpha\le\beta\), subtract \((Y,Y)\) to reduce to
+the first generator; if \(\beta\le\alpha\), use \((X,X)\) instead. The
+last summand of \(J\), when \(h_D\le4\), is generated by \(p^g(1,3)\)
+and \(p^4(0,1)\), with \(g=\max(h_C,h_D)\). When \(h_D>4\), it is
+generated instead by \(p^{\max(h_C,4)}(1,0)\) and \(p^{h_D}(0,1)\).
+These descriptions use that \(3\) is a unit.
+
+Consequently \(H\) is generated by scaled vectors on the three
+directions \((1,0),(0,1),(1,1)\), and, only in the first case, a scaled
+vector on \((1,3)\). Of its generator pairs with nonzero determinant,
+choose one of smallest determinant valuation. That pair generates \(H\):
+every other generator has integral coefficients in that pair by Cramer's
+rule. The two determinant tests for membership in this pair are among
+the four readings \[
+          X,\qquad Y,\qquad Y-X,\qquad \Phi(X,Y)=Y-3X .
+\] This proves \[
+             H=S\cap\{\Phi\in p^q\mathbf Z_p\},\qquad
+                         p^q\mathbf Z_p=\Phi(H).
+\] If there is no fourth direction the three existing tests are already
+sufficient. In general the exact exponent, obtained by applying \(\Phi\)
+to the displayed generators, is \[
+ \begin{split}
+ q=\min\{\, &h_A,\ h_B+\epsilon,\ \max(4,\min(h_C,h_D)),\\
+           &\max(\alpha,\gamma),\ \max(\beta,\gamma),\
+                                      \max(\alpha,\beta)+\epsilon\,\}.
+ \end{split}
+\]
+
+Whenever the additional test is needed, \(h_D\le4\), so \(q\le4\). The
+raw relation then makes the test literally \[
+                 \Phi(C(x))=e-3c-2a \pmod {p^q}.
+\] This uses just the original marked return functionals at \(A,B\).
+More explicitly, on chart \(V\) write
+\(\varphi_{V,j}=f_{V,j}-2y_j a_{0,V}\) for the integral return
+functional associated to filler receiver \(j\), with \(a_{0,V}\) the
+receiver-0 half-reading on the original stable lattice. The added
+reading is \[
+                  \varphi_{A,3}-3\varphi_{A,1}-2\varphi_{B,2}.
+\] It is well defined at the lower precision because \(q\le h_A\) and
+\(q\le h_B+\epsilon\). In particular at \(2\) the factor \(2\) makes the
+last term usable one digit beyond the \(B\)-horizon. The upper test is
+at the exponent \(q\) appropriate to the profile, not always at exponent
+four. Requiring zero modulo \(7^4\) in the original profile would reject
+the genuinely liftable closing residual \((0,7^3)\).
+
+\subsubsection{3. Exact size and minimal literal
+precision}\label{proof-one-native-reading-for-joint-cycle-lifts-b2d6063bac--3-exact-size-and-minimal-literal-precision}
+
+In the case \(h_D\le4\), collect the powers of the three known
+directions in \(H\) as exponents \(s_1,s_2,s_0\) on
+\((1,0),(0,1),(1,1)\), respectively. The fourth generator is
+\(p^g(1,3)\) and \(q=\min(s_1,s_2,s_0+\epsilon)\). The separate tests
+imply \[
+ \begin{split}
+  Y-X&\in p^{\min(s_1,s_2,g+\epsilon)}\mathbf Z_p,\\
+  2X&\in p^{\min(s_1,s_0,g)+\epsilon}\mathbf Z_p.
+ \end{split}
+\] Hence \(\Phi(S)\subseteq p^{\min(q,g+\epsilon)}\mathbf Z_p\). This is
+equality: if \(q\le g+\epsilon\), use \(H\subseteq S\); if
+\(q>g+\epsilon\), then \(p^g(1,1)\) passes the separate tests and its
+new reading is \(-2p^g\). It follows that \[
+             S/H \simeq p^{\min(q,g+\epsilon)}R_q,
+ \qquad
+             \operatorname{length}(S/H)=(q-g-\epsilon)_+.
+\] Every such residual class occurs on the lower raw stage. The two
+coordinates \(c,e\) at \(A\) independently realize all closing values on
+\(T\); changes beyond their horizons already belong to \(J\). The
+separate tests imply fresh lower gluing: \(W\) for the upper profile and
+\(J\) are contained in the lower closing subgroup, and that lower
+subgroup is the intersection of its three projection tests. Thus the
+quotient is the exact excess of separately liftable lower observations,
+not a larger quotient of unobserved values.
+
+When there is a defect, one can repair it either by using the extra
+scalar to precision \(q\), or by refining a single primitive return
+coefficient: record only \(b=\varphi_{C,3}\) or \(d=\varphi_{D,1}\) to
+depth \(q-\epsilon\) instead of its previous depth. The latter raises
+\(g\) to \(q-\epsilon\) without changing \(q\) or any literal sharing
+clock. That precision is available at either upper branch:
+\(q\le\max(\alpha,\gamma)\le m_1\) and
+\(q\le\max(\beta,\gamma)\le m_2\). Choosing the branch already read to
+depth \(g\) uses \((q-g-\epsilon)_+\) new digits, and a smaller
+refinement on one branch leaves a defect. The same number of extra
+digits is minimal for a linear marked reading: an extra base-\(p\) digit
+can remove at most an index \(p\) from a finite module. These minimum
+statements concern literal precision and linear readings, not an
+unrestricted yes-or-no predicate. On forgetting the extra observation,
+the refined separately liftable tuples give exactly the original jointly
+liftable image. One direction forgets a genuine common lift; in the
+other, a genuine common upper lift supplies the extra digit.
+
+One may therefore use \(4\) at \(7\) or \(3\) at \(2\) as a uniform
+ceiling for additional branch precision, truncated to the available
+upper endpoint depth. Both ceilings are sharp. In the original example
+\((h_A,h_B,h_C,h_D)=(4,3,2,2)\) with every upper effective edge depth
+four, \((q,g,\epsilon)\) is \((3,2,0)\) at \(7\) and \((4,2,1)\) at
+\(2\). The tuple with closing residual \((p^2,p^2)\) gives the nonzero
+class. At \(7\), making only the lower \(B\)-horizon four, while keeping
+the lower literal edge clocks and all upper readings fixed, raises the
+defect from one digit to two. At \(2\) the original profile already
+forces branch depth three. In the original lower profile every literal
+edge clock already equals the smaller of its endpoint depths, so those
+clocks cannot simply be raised without gaining a new observation.
+
+\subsubsection{4. Cofinality and
+reduction}\label{proof-one-native-reading-for-joint-cycle-lifts-b2d6063bac--4-cofinality-and-reduction}
+
+The extra precision is not a waiting time. For the original lower
+horizons, the fixed subgroup \(J\) has Smith exponents \((2,3)\) at
+\(7\) and \((2,4)\) at \(2\). Indeed its generating directions are
+\(p^2(1,3),p^3(1,1)\) together with \(p^4\) times the two axes; the two
+low directions have determinant a unit times \(7^5\) at \(7\), while at
+\(2\) the second is absorbed modulo \(2^4\). Thus once all upper
+effective clocks reach three or four, respectively, the joint lift image
+has already stabilized to the image of the integral glued raw stage. The
+separate tests still miss the digit at every later depth. This gives a
+sharp distinction between Smith stabilization of the true image and
+acquiring the information required to test it.
+
+For two legitimately nested comparisons in this same diagram, both their
+lower observation profiles and their upper source profiles must be
+nested. Then \(J_{\mathrm{hi}}\subseteq J_{\mathrm{lo}}\) and
+\(W_{\mathrm{hi}}\subseteq W_{\mathrm{lo}}\); the joint and separate
+subgroups shrink and \(q_{\mathrm{hi}}\ge q_{\mathrm{lo}}\). On the
+ambiguity quotients the same marked scalar reduces modulo
+\(p^{q_{\mathrm{lo}}}\). If the higher skew direction is present, the
+image has length \((q_{\mathrm{lo}}-g_{\mathrm{hi}}-\epsilon)_+\); if
+absent, it is zero. No monotonicity is asserted for arbitrarily
+reordered or incomparable lower or upper profiles.
+
+As an exact check, enumeration of the joint group and its scalar
+projections in \(4{,}404\) finite profile configurations tested
+\(1{,}215{,}500\) separately passing residuals, including twenty strict
+profiles. It verified that refining one branch to \(q-\epsilon\) removes
+the defect and, in each strict case, refining to one digit less leaves
+exactly one digit. The proof and scope here concern only the installed
+four-pole chart family with its fixed raw stage at \(2,7\).
+
+\section{A partition test for changing receiver networks
+(artuskg)}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0}
+
+Source:
+\texttt{research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md}
+
+\subsection{A partition test for changing receiver
+networks}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--a-partition-test-for-changing-receiver-networks}
+
+\textbf{F0.7a / F0.7b. By \href{https://github.com/artuskg}{artuskg},
+AI-assisted research.} Adapted and independently reviewed for this
+edition from
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/75}{PR
+\#75},
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/5308982cfa2798131ae7276863cbb0f3d8b484f5}{submission
+5308982c}.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/091ed1441f69e57d5cc9edb9990906d3ccf07a8b}{Proof
+base 091ed144}. The relative source links below refer to that revision
+except for two later comparisons explicitly pinned in §2.
+
+When can a growing number of hidden copies change the arithmetic seen at
+a fixed number of returns? On one repaired OR3/K carrier there is a
+finite test. It uses only rational images of the allowed \textbf{local}
+equations. Passing gives finitely many integral and finite boundary
+behaviours together, even for networks of unbounded size. Failure
+permits arbitrary real and local scalar limits. It also permits a
+prescribed \textbf{stationary rational} slope with arbitrary fresh local
+graphs, at a raw input index within a fixed factor of the necessary
+minimum.
+
+The unrestricted return and the zero return together pass. Adding just
+the choice to impose
+
+\[
+                    f_1-18a=f_4+14a
+\]
+
+on a copy suffices for failure. Both sides are integer readings of its
+return. This example works even with only pairwise sharing. The
+coefficient 14 in the resulting finite equation matters (§6).
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/different-receiver-overlaps-and-the-cycle-obstruction.md}{weighted
+cycle test} decides a given pattern with all returns prescribed.
+\hyperref[proof-effective-clocks-for-overlapping-receiver-flags-1885951912]{Effective
+clocks} and
+\hyperref[proof-fresh-and-saturated-marked-predecessors-8d8af6ad72]{fresh
+predecessors §3} treat flag restrictions, including an unbounded lag
+when a preceding line varies.
+\hyperref[proof-when-repeated-word-equations-recover-an-integral-graph-693ec69f22]{Repeated
+word equations §§1,7--8} treat one relation repeated, and a recurrence
+condition for changing invertible words. Here the local menu stays
+fixed, intermediate returns are existential and the pattern can change
+arbitrarily. No ordering, repetition or recurrence is imposed. This
+answers the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/PLAN.md}{scalar-unit
+test} for the following specified class.
+
+\subsubsection{1. Exact objects and
+test}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--1-exact-objects-and-test}
+
+\paragraph{Marks}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--marks}
+
+Use the fixed entry-11
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/intrinsic-comparison/sixteen-letter-max11-k-prime-seven-four-copy-repair.md}{signed
+repair} with the actual opposite arrows \(-N^{\mathsf T}\). The
+following inputs are
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/gluing-overlapping-marked-receivers.md}{overlap
+§§1--3} and
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/different-receiver-overlaps-and-the-cycle-obstruction.md}{varying
+overlaps §§1,3}. In particular the latter gives a literal kernel lift.
+We use their integer and finite marked identities. The submission's
+finite checker starts \textbf{after} these inputs.
+
+\begin{itemize}
+\item
+  The stable reader lattice \(L\) has rank
+  \(3\cdot25+6\cdot16+5\cdot2=181\) in physical order. Write
+  \(H_{\rm fix}:L\to F\) for its return onto the primitive free image of
+  rank 16. All nonzero Smith factors are one. Use both original probes
+  at every receiver and prescribe zero throughout. This leaves precisely
+  the reduction of the stable readers at every prime power. The only
+  additional finite reader directions occur at two, paired by \(-I_2\)
+  with the probes.
+\item
+  At receiver \(i=0,\dots,5\) use the signed \(f_i\) of the overlap
+  proof. At 0 also use the integral stable readings \(a,b\). The
+  installed rows remain \(2a,2b\). These readings use no division modulo
+  two. Set
+
+  \[
+     y=(2,9,-37,17,-7,83),\quad w_0=7,\quad w_i=14y_i\quad(1\le i\le5),
+     \qquad c=f_0-4a.
+  \]
+
+  The changes of marks by a kernel witness are exactly an arbitrary
+  change of \(b\) and, independently,
+
+  \[
+       \delta a=7g,\qquad \delta c=0,\qquad \delta f_i=w_i g\quad(i>0).
+       \tag{1}
+  \]
+
+  Both changes are attained integrally. Thus \(c\) and
+  \(x_i=f_i-2y_i a\) for \(i>0\) descend to integer forms on \(F\). A
+  supported \(D_4\) at \(i>0\) has return \(X_i\) with
+  \(x_j(X_i)=\delta_{ij}\) and \(a=b=f_0=0\) on that witness.
+\item
+  Sharing label \(i\) means equality of the \textbf{same raw
+  64-coordinate positive reader} there. Each label has its own
+  equivalence classes of copies. After (1), it suffices to match
+  \((a,c)\) for label 0 and \(f_i\) for the other labels. Adjust \(b\)
+  to equality in each 0-class by its independent kernel lift. At each
+  label a difference supported there with vanishing marks is radical.
+  Replace all readers of that class by one representative, without
+  changing any return. The physical receiver groups are disjoint. The
+  stable local reader lattices are saturated, being kernels of integer
+  equations, so congruence of stable raw readers implies congruence of
+  their integral stable marks.
+\end{itemize}
+
+In particular, fix an integral section of the return. One may use its
+marks at \(z\in F\) together with \textbf{one existential \(g\) per
+copy} in (1) and match just the indicated marks. This is exact over
+\(\mathbf Z,\mathbf Q,\mathbf R,\mathbf Z_p\) and \(E_h=\mathbf Z/p^h\).
+Unit Smith factors give the kernel reduction, and the preceding
+adjustments prove the converse. The gauge parameter need not be unique
+at finite depth.
+
+\paragraph{Networks and
+reports}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--networks-and-reports}
+
+Fix a finite menu of local types \(S\). Each uses one copy, its return
+\(z=H_{\rm fix}r\) and a fixed finite system of homogeneous integral
+linear equations in \(z\) and private auxiliary variables. Include the
+zero-return type \(z=0\). No further equations may constrain the raw
+reader \(r\). All copies use the same ring and depth. Across copies the
+only operation inside a network is the sharing above. The \textbf{stable
+system} has variables \((r,z,\text{auxiliaries})\) at every vertex in
+integral bases, the local equations including the return equation, and
+raw equality rows within classes. A tree of equalities per class
+suffices.
+
+Allow arbitrary finite networks. Optionally cap the size of a class at
+receiver 0 by \(r_0\ge1\). Use \(r_0=\infty\) for no cap. At each other
+receiver allow arbitrary classes or impose any fixed cap at least two.
+Keep the returns at a fixed number \(m\) of distinct distinguished
+vertices. A fixed observation may impose any fixed finite homogeneous
+integral linear system on these ordered returns, further variables and
+external coordinates \((x,y)\) of fixed positive dimensions. Everything
+outside the network is fixed as the stage varies.
+
+The \textbf{raw} reading reduces the actual integral report \(L_n\) at
+stage \(n\). The \textbf{fresh} reading solves the full equations anew
+over \(E_h\). It contains the raw reading. Clearing denominators in
+entire witnesses gives the rational report \(L_n\otimes\mathbf Q\) and
+its scalar extension gives the real report. As in
+\hyperref[proof-when-repeated-word-equations-recover-an-integral-graph-693ec69f22]{repeated
+word equations (2)}, in either convention assume when specified that
+
+\[
+ \forall p\ \exists F_p\text{ over }\mathbf Z_p\ \forall h\ge1\
+ \forall n\text{ sufficiently large for }p,h,\qquad
+ \text{reading}=\operatorname{graph}(F_p\bmod p^h)
+ \tag{2}
+\]
+
+on the \textbf{whole} input. A finite observation menu \(N\) specifies
+the readings at \(p^h\parallel N\). Our examples attain the specified
+graphs also at all smaller depths.
+
+\paragraph{A rational
+calculation}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--a-rational-calculation}
+
+A partition subspace on a finite set of positions consists of all
+vectors constant on each block of some partition, with the block values
+independent. Equivalently its dimension equals the number of distinct
+coordinate forms on it. Indeed the subspace lies in the equality space
+of those forms.
+
+For each type take the image \(W_S\) of the rational local solutions in
+
+\[
+       (t_0,t_1,\ldots,t_5,c)=(a/7,f_1/w_1,\ldots,f_5/w_5,c).
+\]
+
+It contains the common translation line \((1,\ldots,1,0)\) by (1). These
+divided coordinates are used \textbf{only over characteristic zero}.
+Apply the following test.
+
+\begin{itemize}
+\item
+  If \(r_0=1\), simply require that the projection to \(t_1,\ldots,t_5\)
+  of each \(W_S\) be a partition subspace.
+\item
+  If \(r_0\ge2\), take any set of at most \(r_0\) types. Require two
+  distinct rationals \(d,e\), common to this set, such that for each of
+  these types its space in the coordinates
+
+  \[
+              t_0+d c,\quad t_0+e c,\quad t_1,\ldots,t_5       \tag{3}
+  \]
+
+  is a partition subspace. The first two positions together retain
+  exactly the rational sharing at 0.
+\end{itemize}
+
+Here is a finite implementation for \(r_0\ge2\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At \(c=0\) require a partition on the six labels. Write \(B(i)\) for
+  the block of \(i\).
+\item
+  In a type allowing \(c\ne0\), choose a point \((s,1)\) with \(s_0=0\)
+  by translation. Then \(t_i=h_{B(i)}+s_i c\) with all \(h_B,c\)
+  independent. Require the \(s_i\) to be constant in every block away
+  from \(B(0)\). Such a constant can be absorbed in \(h_B\).
+\item
+  For each such type collect \(s_i\) at \(i>0\) in \(B(0)\). In any
+  permitted set of types the union must have size at most two. Types
+  forcing \(c=0\) contribute nothing.
+\end{enumerate}
+
+Indeed the two virtual positions in (3) coincide when \(c=0\). For free
+\(c\) their blocks must be distinct. Setting them equal merges just
+those blocks and leaves every other block independent. This gives all
+three requirements, with slopes on the merged block equal to \(d\) or
+\(e\) at the nonzero labels. Conversely use the collected slopes for
+\(d,e\) and fill unused slots by distinct rationals. A type forcing
+\(c=0\) just duplicates position 0. This proves equivalence and
+independence of the choices. Three types suffice to witness any failure,
+so caps of three and higher give the same test.
+
+For example the unrestricted type passes by the unit marks, and the zero
+type passes by (1). Three types with \(t_1=t_0+s c\) for \(s=0,1,2\)
+separately, other \(t_i\) free, pass every pair but fail together. These
+are the integral return restrictions \(x_1=126s c\) by the same unit
+marks. On \(c=0\) and a line of returns \(\sum_{i>0}u_i X_i\) with
+variable multiplier, the six-label test just says that all nonzero
+\(u_i/w_i\) coincide.
+
+\subsubsection{2. The dichotomy and the positive
+direction}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--2-the-dichotomy-and-the-positive-direction}
+
+\textbf{Theorem.} For the menu and caps of §1 the following are
+equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The partition test passes.
+\item
+  There is a positive integer divisible by every nonzero Smith factor of
+  every stable system. It may depend on the menu. Even a bound on the
+  valuations at \textbf{one} prime, uniform over networks, suffices for
+  the converse.
+\item
+  For each fixed \(m\) only finitely many boundary profiles occur. A
+  profile consists of the actual integral lattice on the \(m\) returns
+  together with \textbf{all} their fresh images at all primes and
+  depths.
+\item
+  For every changing sequence and fixed observation, (2) forces, on a
+  tail, \(L_n\) to be the full graph of \textbf{one integer matrix}
+  \(F\) with \(F=F_p\) over each \(\mathbf Z_p\). Either the raw or the
+  fresh convention alone gives an equivalent test.
+\end{enumerate}
+
+There is no real convergence assumption in 4. On scalar ports the actual
+first-port index \(c_n\) is then eventually one, giving both bounds of
+\hyperref[proof-rational-flags-from-finite-equation-windows-702bf8918e]{rational
+flags §5 (9)} on menus eventually containing each prime power.
+
+\paragraph{A depth bound independent of the
+graph}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--a-depth-bound-independent-of-the-graph}
+
+Assume 1. For each receiver-0 class choose the same pair (3) throughout
+the class, from a fixed finite list indexed by the \textbf{set} of types
+present. If \(r_0=1\), omit both virtual positions throughout. At each
+vertex replace identical forms by one block value. Equalities at shared
+labels connect these blocks, using both corresponding positions for each
+0-edge when present. Rationally the only restrictions are equality on
+connected components. Indeed each local image is a full partition
+subspace, and matching the actual readers follows by the last adjustment
+in §1.
+
+Fix \(p\). In integral coordinates let
+
+\begin{itemize}
+\tightlist
+\item
+  \(\sigma_p\) be the largest valuation of a nonzero local Smith entry,
+  including the return equation,
+\item
+  \(\tau_p\) the largest denominator exponent in the rational block
+  readings on the local variables, using the indicated forms for all
+  positions,
+\item
+  \(\rho_p\) the largest denominator exponent in chosen rational
+  sections from the block values to \textbf{entire local solutions}.
+\end{itemize}
+
+Use zero for empty maxima, and nonnegative denominator exponents
+throughout. Set \(d_p=\sigma_p+\tau_p+\rho_p\). These constants have
+finite prime support since the choices are finite.
+
+Take any solution modulo \(p^H\), \(H\ge d_p\). Lift representatives to
+\(\mathbf Z_p\) and solve the local equations exactly by Smith
+reduction. Setting constrained Smith coordinates to zero changes each
+local vector by a multiple of \(p^{H-\sigma_p}\). Before this
+correction, shared raw differences were divisible by \(p^H\), hence so
+were their differences in integral stable coordinates by saturation.
+Across each edge the corresponding rational forms now agree modulo
+\(p^{H-\sigma_p-\tau_p}\mathbf Z_p\). They agree exactly within each
+local block. Along a component the same precision holds by addition of
+differences, regardless of length.
+
+Select one of these values per component. The values themselves can have
+denominators. Apply the local sections only to the \textbf{changes}
+needed to reach the chosen values. This costs at most \(\rho_p\) digits,
+giving exact integral local solutions congruent to the initial lifts
+modulo \(p^{H-d_p}\). At a shared 0 the two rational equalities imply
+equality of \(a,c\) exactly. Now equalize \(b\) and replace raw class
+representatives as in §1. Use the independent integral \(b\)-kernel lift
+multiplied by the already \(p^{H-d_p}\)-divisible change of \(b\).
+Supported reader differences remain divisible by the same power in
+stable coordinates, because the stable reader lattice is saturated in
+the raw word coordinates. The representative replacements preserve that
+congruence. This gives an exact \(\mathbf Z_p\) solution of the full
+stable system.
+
+A nonzero Smith factor of valuation greater than \(d_p\) would allow
+value one in its constrained coordinate at depth \(d_p+1\), impossible
+for an exact solution even modulo \(p\). Thus 2 holds with the product
+of \(p^{d_p}\).
+
+\paragraph{Finitely many
+profiles}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--finitely-many-profiles}
+
+At fixed \(m\) the rational boundary has generators of two forms. Assign
+one to a component meeting an observed block and zero to the others,
+then use the sections. Or take a basis vector of a local solution kernel
+over zero block values at one distinguished vertex. Each choice extends
+by the adjustments of §1, which preserve returns. These span because the
+hidden local kernels and the components missing all distinguished
+vertices have zero report. Only finitely many lists of projected
+generators can occur. They use the types and section choices at the
+distinguished vertices and the partition induced on at most \(7m\)
+positions.
+
+A single common denominator for the sections and the chosen local kernel
+bases realizes multiples of all these generators integrally, including
+at every hidden vertex. One can clear it before the integral
+adjustments. For each list the actual boundary lattice therefore lies
+between that integral span and its saturation, a finite-index interval.
+There are finitely many such lattices.
+
+Let \(L_\partial\) be one actual integral boundary lattice, \(B_H\) the
+fresh boundary at this prime, and \(B_0=0\). The lifting argument gives,
+for \(H\ge d_p\),
+
+\[
+        B_H=(L_\partial\bmod p^H)+p^{H-d_p}B_{d_p}.             \tag{4}
+\]
+
+Here multiplication sends residues of depth \(d_p\) to depth \(H\).
+Subtract an exact lift agreeing to depth \(H-d_p\) on \textbf{all}
+variables and divide the remainder by \(p^{H-d_p}\). The converse
+follows by scaling any witness. Reduction of an exact \(\mathbf Z_p\)
+report equals reduction of the integral report by Smith form. Thus the
+finitely many low-depth tables at finitely many primes, together with
+\(L_\partial\), suffice. This proves 3 from 1.
+
+The Smith bound also persists after any fixed observation, with a
+possibly larger constant. First correct the network as above. Write its
+exact boundary in a fixed integral basis of \(L_\partial\) extended to
+\(\mathbf Z_p\). The observation in these basis coefficients and its
+other variables is satisfied to depth \(H-d_p\). There are only finitely
+many such observation matrices. Pay their maximum Smith exponent once to
+correct them exactly at this prime, taking \(H\) at least the sum of the
+two losses. Lift the changes in coefficients by exact network witnesses
+for the basis vectors. This loses no further digits.
+
+\paragraph{From profiles to full
+graphs}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--from-profiles-to-full-graphs}
+
+A fixed observation sends each profile to a single integral report and a
+single family of finite reports, by existential elimination over the
+corresponding rings. Discard profiles occurring only finitely often. By
+(2) a recurring profile gives the required graph at \textbf{every} prime
+and depth in the chosen convention.
+
+Fix a stage with that profile. For a prescribed \(p\)-adic input, the
+sets of witnesses satisfying the full equations modulo \(p^h\) with that
+input are nonempty, nested and compact in a fixed power of
+\(\mathbf Z_p\). This holds also with raw (2) by reduction of actual
+witnesses. Their intersection gives an exact witness. Every exact output
+agrees with \(F_p\) by reduction, using Smith form for raw readings.
+Thus \(L_n\otimes\mathbf Z_p\) is the full graph of \(F_p\). One prime
+gives a rational graph by ranks. The integral input projection has
+finite index divisible by no prime, hence index one. The integer matrix
+is the same for all recurring profiles by equality at a single prime.
+This proves 4 from 3.
+
+\paragraph{An implication for unequal
+depths}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--an-implication-for-unequal-depths}
+
+Compare the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9a7332ef9198feb759929c5b0bf082de2e759692/research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md}{two-clock
+example} and the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9a7332ef9198feb759929c5b0bf082de2e759692/research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md}{three-pole
+cycle} at the later revision \texttt{9a7332ef}. Here we retain a single
+fixed carrier. Suppose all local and observation equations are solved at
+ambient depth \(H\), with literal raw equalities allowed at depths
+between \(\ell\) and \(H\). For a passing menu, let \(d'_p\) include the
+fixed observation loss above. At every depth \(1\le h\le \ell-d'_p\) the
+\textbf{direct reduction} of this mixed report is exactly the raw
+report. Reduce first to common depth \(\ell\) and use the full Smith
+bound. The reverse inclusion uses integral witnesses. Thus if \(\ell\)
+tends to infinity at each prime and these direct reductions satisfy (2),
+conclusion 4 holds. The relevant lower bound is on the minimum tested
+depth, independent of the number of edges.
+
+One persistently shallow edge can spoil the conclusion even for the
+passing unrestricted and zero types. Fix a prime \(p\) and \(k\ge1\).
+Share 1 and 4 between these two copies. On the unrestricted copy
+prescribe \(z=p^k(x-p t)X_1\) by the observation, with \(t\)
+existential, and set \(y=x\). Integrally the receiver-4 equality forces
+equality of the gauges since \(-98\) is nonzero. Receiver 1 then forces
+\(x=p t\). At \(p\) keep only receiver 1 at depth \(k\) as \(H\ge k\)
+grows. Equal zero gauges work for every input, using the supported
+reader itself. At all other primes take \(t=x/p\) at full depth. Every
+mixed reading is the full identity graph while the integer input domain
+is \(p\mathbf Z\).
+
+\subsubsection{3. What a failure can
+express}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--3-what-a-failure-can-express}
+
+\paragraph{A three-terminal
+relation}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--a-three-terminal-relation}
+
+A zero-return copy serves as a terminal. In the integral gauge
+presentation of §1 take the zero section value there. Over \(\mathbf Q\)
+its \(t_i\) are all the same signal and \(c=0\). At finite depth we
+always use its gauge in (1), even if distinct gauges give identical
+marks. First describe a construction with one such copy per signal. We
+give the pairwise implementation below.
+
+Any failure produces a fixed arrangement with terminal signals \(U,V,H\)
+whose rational image is \textbf{exactly}
+
+\[
+                       V=H+q(U-H),\qquad q>1.                 \tag{5}
+\]
+
+Only \(q\) is a rational constant here. All the actual equations are
+integral. Attaching a position to a terminal always means sharing that
+very label with a zero-return copy.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Dependent distinct coordinate forms.} For \(r_0=1\) use the
+  projection on five positions. For \(r_0\ge2\) use the slice \(c=0\) on
+  six. The distinct coordinate forms have a minimal linear dependence
+  with nonzero coefficients \(\alpha_i\) summing to zero, by common
+  translation. There are at least three forms since distinct forms
+  taking value one on the translation cannot be proportional. Choose one
+  label per form in the dependence. Projection to those labels is the
+  entire hyperplane of the dependence, by minimality. Choose two indices
+  \(i,j\) of the same sign and assign them \(V,H\) respectively. Assign
+  every remaining circuit label \(U\). This gives (5) with
+  \(q=(\alpha_i+\alpha_j)/\alpha_i\). In the slice test, sharing label 0
+  with a terminal enforces \(c=0\). If that label is unused, attach it
+  to a private free zero-return copy. In the five-position test leave 0
+  untouched.
+\item
+  \textbf{Unequal slopes in a block away from 0.} Take two copies of
+  that type sharing 0. Their \(t_0,c\) are common. For two positions
+  \(j,k\) of the block with \(s_j\ne s_k\), use values \((H,U)\) on one
+  copy and \((U,V)\) on the other. The differences are both
+  \((s_k-s_j)c\), giving \(q=2\). Conversely solve for \(c\) and choose
+  the two independent block values.
+\item
+  \textbf{Three slopes in the blocks of 0.} Choose \(d_1<d_2<d_3\)
+  exposed by a permitted set of types. Take one copy of each needed type
+  sharing 0, using at most three copies in this class. Expose \(H,U,V\)
+  respectively at nonzero labels with those slopes. Two or three
+  exposures can be in the same copy. They read \(t_0+d_i c\), giving
+  \(q=(d_3-d_1)/(d_2-d_1)\). Conversely \(H,U\) determine \(t_0,c\) and
+  the remaining blocks are free.
+\end{itemize}
+
+In each case there is an \textbf{integer reading on a fixed number of
+returns} equalling \(M(U-H)\) rationally for some positive \(M\). Indeed
+within one copy or copies sharing 0 we can subtract the displayed
+positions relative to the same \(t_0\). Use \(M(t_i-t_0)=M x_i/w_i\) for
+\(i>0\) and zero for position 0, taking a common multiple of the needed
+\(|w_i|\). This works also in the five-position case because both
+positions are in one copy.
+
+\paragraph{Addition with a uniform integral
+cost}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--addition-with-a-uniform-integral-cost}
+
+Choose a reference terminal \(O\). Work relative to it by subtracting
+its gauge from \textbf{every} gauge, a translation preserving the
+reduced equations in §1 over every ring. This sets \(O=0\) without
+prescribing a raw witness. Let \(A(U,V,H)\) denote (5). Three instances
+
+\[
+            A(P,X,O),\qquad A(O,Y,Q),\qquad A(P,Z,Q)
+\]
+
+express precisely \(Z=X+Y\) rationally. Indeed \(P=X/q,\ Q=Y/(1-q)\). A
+further instance \(A(S,V,O)\) with \(V\) free measures \(u=M S\).
+Realizing linear expressions by existential addition is classical.
+Compare \href{https://arxiv.org/pdf/1210.0420\#page=6}{Bodirsky, Jonsson
+and von Oertzen, Lemma 2.11} for rational affine equations over the
+reals with addition and a named constant. Here the issue is the integral
+and finite cost of deriving the operations from the allowed sharings.
+
+There are positive integers \(D,\Delta_0\) for these two fixed
+arrangements.
+
+\begin{itemize}
+\item
+  Assigning \(DX,DY,D(X+Y)\) at addition terminals, or \(DS\) at a
+  measurement with output \(MDS\), works over the integers for arbitrary
+  integer arguments. Clear denominators of rational solution sections
+  for the two arrangements with reference zero.
+\item
+  Every solution over any of our rings satisfies
+
+  \[
+             \Delta_0(Z-X-Y)=0,\qquad \Delta_0(u-MS)=0
+  \]
+
+  in the respective arrangements. In the integral gauge systems with
+  reference zero these linear forms vanish on the rational kernels.
+  Clear denominators in their expressions in the rational row spaces.
+\end{itemize}
+
+A circuit uses fresh copies for each instance. A sum with output \(O\)
+implements negation. Repeated doubling and addition suffice for any
+integer multiple. The same \(D\) works \textbf{once} for the entire
+circuit by assigning all signals their intended values times \(D\)
+before filling in the private witnesses. Likewise the same \(\Delta_0\)
+kills all errors in sums of signals. These errors add, even through
+repeated doublings. No successive cancellation of nonunits occurs.
+
+\paragraph{Keeping each wire
+pairwise}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--keeping-each-wire-pairwise}
+
+For each use of a logical terminal at a label, use a separate
+zero-return copy. Join the copies of that signal along a path. Choose
+each link label in \(1,\ldots,5\) avoiding the two endpoint attachment
+labels and the preceding link label. At least two choices remain. Every
+label on each of these copies is then used at most once. The only larger
+class needed anywhere is the explicit sharing at 0 in the three-slope
+case. Rationally the path identifies the signals. All scaled integer
+witnesses above work unchanged by copying the gauge. This also works for
+a modular witness if the intended gauges already coincide modulo the
+modulus.
+
+For an arbitrary fresh solution, on a link of label \(j\) the gauge
+difference is killed by \(w_j\). Thus
+\(W=\operatorname{lcm}_{j>0}|w_j|\) kills differences along a whole
+path. After multiplying a solution in the gauge presentation by \(W\),
+the terminal gauges coincide exactly along each path and we have a
+solution for the single-copy-per-signal description. Set
+\(\Delta=W\Delta_0\) with paths, or \(\Delta=\Delta_0\) if using one
+zero copy per signal without caps. Use one implementation throughout.
+
+Consequently, with \(C=MD\) and \(G=C\Delta\), given any integers
+\(A,B\) we can measure \(u,v\) on signals \(At,Bt\) from one free signal
+\(t\). Rationally these are \(MAt,MBt\). Integrally they include
+\((CA,CB)\) and over every ring we have
+
+\[
+       \Delta(u-MAt)=\Delta(v-MBt)=0,\qquad
+       \Delta(Av-Bu)=0.                                        \tag{6}
+\]
+
+The integers \(D,M,\Delta\) are fixed for the failed test and
+implementation. The integers \(A,B\) enter \textbf{only through the
+pattern}. All measurements are on a bounded number of distinguished
+returns.
+
+\paragraph{Unbounded depth loss at every
+prime}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--unbounded-depth-loss-at-every-prime}
+
+Build the signal \(p^n t\) and use the same terminal for its output and
+\(O\). Measure the input. Rationally \(t=0\), so the reading is zero.
+Modulo \(p^n\) the scaled witnesses with \(t=D\) still work after the
+identification, giving reading \(C\). At \(n>v_p(C)\) this is nonzero
+even at depth \(v_p(C)+1\). These are boundary readings before any extra
+equations from an observer. Thus the largest Smith valuation of the
+stable system is at least \(n-v_p(C)\), since a smaller bound would lift
+this many initial digits to an exact \(p\)-adic solution by Smith
+reduction. This refutes 2 at every prime.
+
+\subsubsection{4. Arbitrary compatible
+graphs}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--4-arbitrary-compatible-graphs}
+
+Fix any \(\tau\in\mathbf R\) and any family \(\beta_p\in\mathbf Z_p\).
+With \(G\) from §3 choose \(0\le k<G\) satisfying
+\(k\equiv\beta_p\bmod p^{v_p(G)}\) at the primes dividing \(G\). Then
+\(\gamma_p=(\beta_p-k)/G\) is integral at every prime. Put
+\(\rho=(\tau-k)/G\).
+
+For \(N_n=n!\) choose strictly increasing primes \(A_n>n^2N_n G\). Use
+the Chinese remainder theorem to choose
+\(B_n\equiv A_n\gamma_p\bmod p^h\) for \(p^h\parallel N_n\), with
+
+\[
+                  |B_n-\rho A_n|\le N_n,\qquad A_n\nmid B_n.
+\]
+
+Take two consecutive points of the progression bracketing the target,
+including one neighbour if equality holds. They differ by \(N_n\), so at
+most one is excluded.
+
+Use (6) and the \textbf{fixed} observation
+
+\[
+                         Cx=u,\qquad y=kx+\Delta v.              \tag{7}
+\]
+
+The rational graph has slope \(k+G B_n/A_n\) tending to \(\tau\). The
+actual report contains \((A_n,k A_n+G B_n)\), a primitive pair, so is
+the entire integer line generated by that pair. At every displayed prime
+power \(A_n\) is a unit. In the ring at a displayed depth,
+\(A_n(y-kx)=A_n\Delta v=B_n\Delta u=G B_n x\). Since only \(A_n\) is
+canceled and it is a unit, this forces the claimed slope \(\beta_p\),
+and raw reductions already supply every input. Both readings are
+therefore the same full graph, also at each smaller depth.
+
+This disproves 4, for example with \(\tau=0,\ \beta_p=1\) everywhere. It
+also disproves 3, since finitely many profiles would give only finitely
+many integral reports under the fixed observation. This completes the
+theorem. For each failed menu the observations here come from a fixed
+finite list indexed by \(k\). The local digits in
+\hyperref[proof-rational-flags-from-finite-equation-windows-702bf8918e]{the
+consecutive-port test} are all visible since \(c_n=A_n\) is coprime to
+\(N_n\). The overlap ratio is \(A_nA_{n+1}/N_n\) and tends to infinity.
+
+The
+\hyperref[proof-zero-isolation-for-marked-scalar-graphs-ee6fb48bd6]{weak
+product construction} already obtains arbitrary limits with varying
+primitive equations. The point here is to obtain them inside
+\textbf{every failing menu} from the same sharing operation and fixed
+external equations. For fixed matrix sizes one may also run these scalar
+systems independently for each entry, share the corresponding inputs and
+add outputs by a fixed observation. At a stage the product of the
+finitely many \(A_n\) for its entries, coprime to \(N_n\), times each
+input basis vector lifts integrally. This gives the same full-domain
+conclusion.
+
+\subsubsection{5. The arithmetic cost with a stationary rational
+slope}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--5-the-arithmetic-cost-with-a-stationary-rational-slope}
+
+There is an independent obstruction to visible depth, even when the real
+slope never changes. We give a sharp divisibility bound up to a
+\textbf{fixed factor}, including at primes dividing \(G\).
+
+Fix coprime integers \(a_\star,b_\star\) with \(b_\star>0\) and rational
+slope \(a_\star/b_\star\). Fix local scalars \(\beta_p\in\mathbf Z_p\).
+For a menu \(N\ge1\) let \(\beta^{(N)}\) be their common residue by the
+Chinese remainder theorem. Write
+
+\[
+       Q_N=\gcd(N,b_\star\beta^{(N)}-a_\star),\qquad e(N)=N/Q_N .
+\]
+
+For any integral presentation with this rational graph whose fresh graph
+on \(N\) is the specified one, the actual report is
+\(\mathbf Z\,s(b_\star,a_\star)\), \(s>0\). Hence its first-port index
+\(c_N=b_{\star}s\) satisfies
+
+\[
+                          b_\star e(N)\mid c_N .
+\]
+
+Indeed reduction of the raw generator gives
+\(N\mid s(b_\star\beta^{(N)}-a_\star)\). This lower bound uses only
+containment of the raw report in the prescribed graph.
+
+\textbf{Cost theorem.} For every failed test there is one fixed
+observation for these targets and networks for \textbf{every} \(N\) with
+this stationary rational graph, the full prescribed fresh graphs on
+\(N\), and
+
+\[
+                      b_\star e(N)\mid c_N\mid b_\star G e(N) .           \tag{8}
+\]
+
+Use \(k,\gamma_p\) from §4. Choose \(B\equiv\gamma_p\bmod p^h\) on the
+menu. Take (6) with \(A=1\). Add two independent circuits of §3 with the
+following observed ideals over a ring \(R\).
+
+\begin{itemize}
+\tightlist
+\item
+  Measure \(v_N\) on the signal \(Nt\) and let \(J\) consist of the
+  values \(\Delta v_N\). Then \(GN R\subseteq J\subseteq N R\) by the
+  scaled witnesses and (6).
+\item
+  Identify the output of \(Nt\) with the reference and measure \(u_0\)
+  at its input. Use the fixed equation \(Gz=\Delta u_0\) and call the
+  possible \(z\) the ideal \(K\). Over \(\mathbf Q\) and \(\mathbf Z\)
+  the closure forces \(Nt=0\), hence \(t=u_0=0\) and \(K=0\). Over any
+  finite ring it contains \(\operatorname{ann}(N)\), since for \(Nz=0\)
+  one may use the scaled input \(Dz\) with output \(DNz=0\) and
+  \(u_0=Cz\).
+\end{itemize}
+
+Use the observation
+
+\[
+             Cx=u,\qquad y-kx-\Delta v\in J,\qquad
+             b_{\star}y-a_{\star}x\in K .                                   \tag{9}
+\]
+
+Membership means the indicated equations on the independent
+measurements. On every displayed ring \(J=0,\ K=R\). Formula (6) gives
+\(y=(k+GB)x\), and scaled witnesses give every input. No cancellation of
+\(G\) in a finite ring occurs. Rationally \(K=0,\ J=\mathbf Q\), giving
+exactly the required slope. Integrally put
+\((x,y)=G e(N)(b_\star,a_\star)\) and use the scaled input \(Dx\) in the
+first circuit. Then
+
+\[
+          y-kx-\Delta v=G e(N)(a_\star-b_\star(k+GB))\in GN\mathbf Z,
+\]
+
+since the parenthesis is a multiple of \(Q_N\). This proves the upper
+divisibility in (8).
+
+In particular for \(p^h\parallel N\) set
+\(s_p=v_p(b_\star\beta_p-a_\star)\), allowing infinity. In (8) the
+number \(h-v_p(c_N)\) is between
+
+\[
+     \min(h,s_p)-v_p(b_{\star}G)\quad\text{and}\quad
+     \min(h,s_p)-v_p(b_\star).
+\]
+
+For menus eventually divisible by every fixed prime power, the visible
+depth in (8) tends to infinity at \(p\) exactly when
+\(b_\star\beta_p=a_\star\). A mismatch has a finite ceiling, attained
+within bounded loss. This also explains why these fresh graphs need not
+be full raw graphs.
+
+\paragraph{Exactly when bounded consecutive overlap is
+possible}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--exactly-when-bounded-consecutive-overlap-is-possible}
+
+Consider sequences \(N_n\) eventually divisible by every fixed prime
+power. For the stationary rational target and the given local slopes,
+the bound
+
+\[
+        \sup_n\frac{\operatorname{lcm}(c_{N_n},c_{N_{n+1}})}
+                         {\gcd(N_n,N_{n+1})}<\infty              \tag{10}
+\]
+
+is possible for \textbf{some such sequence} with fresh graphs in any
+failed local menu \textbf{if and only if} \(Q_N\) is unbounded over
+\(N\). Equivalently, either some \(s_p=\infty\) or infinitely many
+\(s_p\ge1\), by \(v_p(Q_N)=\min(v_p(N),s_p)\). For a \textbf{prescribed}
+sequence, (8) says exactly that the same bound must hold with \(e(N_n)\)
+in place of \(c_{N_n}\), and conversely that bound suffices.
+
+For necessity suppose \(Q_N\le Q\) everywhere. Write \(c_n=c_{N_n}\).
+The lower bound and (10) give
+
+\[
+           c_{n+1}/\gcd(c_n,c_{n+1})\le \mathrm{const}\, N_n/c_n
+                                      \le \mathrm{const}\,Q/b_\star .
+\]
+
+Thus only finitely many primes could ever divide the \(c_n\), whereas
+\(e(N_n)\) must eventually be divisible by each fixed prime. This
+argument applies to \textbf{any} presentations with the specified
+reductions.
+
+For sufficiency choose a divisibility chain \(T_n\ge n^2\) with
+\(Q_{T_n}=T_n\). Such divisors are closed under least common multiple
+and unbounded by hypothesis. Take \(N_n=n! T_n\). Then \(e(N_n)\)
+divides \(n!\) and (8) bounds the ratio by \(b_{\star}G(n+1)/T_n\),
+tending to zero. For example \(a_\star=-1,\ b_\star=1,\ \beta_p=p-1\)
+gives bounded overlap although \textbf{no} local graph agrees with the
+rational one and each \(s_p=1\). Every prime loses visible precision.
+Conversely taking all \(\beta_p=1\) with this same rational slope forces
+unbounded overlap, since \(Q_N\le2\).
+
+\subsubsection{6. One equation on the actual
+returns}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--6-one-equation-on-the-actual-returns}
+
+Permit the zero type and the type \(x_1=x_4\) with all other return data
+free. On \(c=0\) this is exactly \(9t_1+7t_4=16t_0\) with the other
+\(t_i\) free, by the unit marks. Hence the test fails as soon as two
+copies can share 0. With 0 unshared the projection onto the other labels
+is full rationally, so the very same menu passes. This example needs
+only one extra return equation in addition to zero and unrestricted
+types.
+
+Attach 1, 4 and 0 of the equality type to terminals \(U,V,H\),
+respectively. The exact condition in every ring is
+
+\[
+           B(U,V,H):\quad 14(9U+7V-16H)=0.                    \tag{11}
+\]
+
+Indeed \(a=7H,\ c=0\), and the common return read must be
+\(126(U-H)=-98(V-H)\). Conversely take that common value times
+\(X_1+X_4\) and apply the kernel shift \(H\). Adjustment of \(b\) and
+supported radicals completes the sharing. This keeps the full factor 14
+even at 2 and 7.
+
+For the implementation with one zero copy per signal, use
+
+\[
+             B(P,O,X),\qquad B(O,Q,Y),\qquad B(P,Q,Z).
+\]
+
+Adding the first two rows and subtracting the third kills the addition
+error by 224. For \(X=63x,\ Y=63y\) take
+\(P=112x,\ Q=144y,\ Z=63(x+y)\). The measurement \(B(S,V,O)\) reads
+\(x_1=126S\), with \(S=63s,\ V=-81s\) sufficient integrally. Thus
+
+\[
+            D=63,\quad M=126,\quad \Delta=224,\quad
+            C=7938,\quad G=1778112
+\]
+
+work without caps. For the pairwise implementation §3 gives the extra
+fixed factor \(W\) in \(\Delta\).
+
+\paragraph{A path with an exact
+index}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--a-path-with-an-exact-index}
+
+Here is also a direct example without caps. Take \(n+1\) copies of the
+equality type, \(n\ge1\), all sharing 0 with a common zero-return
+anchor. At each consecutive pair share 4 on the first and 1 on the
+second with the corresponding labels of a new interposed zero-return
+copy. Translate the anchor gauge to zero. On the common reads of
+successive copies the exact relation is
+
+\[
+                       (-98t,126t),\qquad t\in R.
+\]
+
+Indeed \(a=c=0\) at each copy and the two exposed reads are the
+respective marks. Conversely equal reads within a copy are realized by
+that multiple of \(X_1+X_4\).
+
+The endpoint relation after \(n\) steps is exactly
+
+\[
+                      14\big((-7)^n,9^n\big)R .                 \tag{12}
+\]
+
+Work first on \(R/\operatorname{ann}(14)\), identified with \(14R\) as a
+module by multiplication by 14. With \(u=-7,v=9\) each step gives
+\(v x=u y\), hence \(v^n x=u^n y\) at the ends. Write \(A u^n+B v^n=1\).
+Then \(t=Ax+By\) gives \((x,y)=(u^nt,v^nt)\) and the intermediate states
+\(u^{n-i}v^i t\) work. Returning to \(14R\) proves (12) even when it
+vanishes.
+
+Let \(J_n\) be the terminal image and \(K_n\) the initial inputs
+reaching zero. Over \(\mathbf Z\) and the finite prime-power rings,
+
+\[
+       \{z:14z\in J_n\}=9^n R,\qquad K_n=\operatorname{ann}(9^n).
+\]
+
+For the first identity use coprimality of \(14\) and \(9^n\) to absorb
+\(\operatorname{ann}(14)\) into \(9^nR\). For the second, (12) gives the
+inclusion in the annihilator. Multiplication by \(14(-7)^n\) is
+invertible on that annihilator by Bézout, giving the reverse inclusion.
+
+On two independent paths impose \(14(y-x)\in J_n,\ y+x\in K_n\). This is
+the two-sign observation of
+\hyperref[proof-when-repeated-word-equations-recover-an-integral-graph-693ec69f22]{repeated
+word equations §2} with both ideals obtained here from sharing. The
+integer report is \(9^n\mathbf Z(1,-1)\). Freshly one has \(y=-x\) off 3
+and \(y=x\) at 3 for \(h\le2n\). For \(h>2n\) at 3 the requirements are
+\(y-x\in 3^{2n}E_h,\ y+x\in3^{h-2n}E_h\), so the domain is proper. With
+\(N_n=9^n(n!)_{3'}\), where the subscript removes powers of 3, the
+overlap ratio is \(9/(n!)_{3'}\) while \(h_{n,3}-v_3(c_n)=0\).
+
+\subsubsection{7. Verification and
+scope}\label{proof-a-partition-test-for-changing-receiver-networks-288bef57a0--7-verification-and-scope}
+
+The published proof includes the unsaturated native factors; in
+particular, the factor 14 in §6 cannot be canceled over a residue ring.
+The sufficiency in the cost-controlled overlap test is existential: it
+constructs one realization at the stated cost, not an upper bound on the
+cost of all realizations. The signed difference between the precision
+and the first-port valuation measures visibility before clipping
+negative values to zero.
+
+The submission's original replay and its declared results are available
+from
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/75}{the
+pinned submission}. Independent review checked the exact
+partition-coordinate correction, the integral receiver-0 lifts with zero
+dyadic probes, the pairwise terminal wiring, the two distinct scales in
+the stationary-slope cost, and the factor-14 cell. These are checks on
+this fixed-carrier theorem, not Lean verification or a classification of
+arbitrary native changes of chart. The minimum-depth corollary applies
+to direct reductions at the stated smaller depths only.
+
+The separately written
+\texttt{check-changing-receiver-networks-independent.js} starts with the
+published weighted cell and does not reconstruct the 181-coordinate
+carrier. It checks 1,668,337 cell cases, 63,737 attainable addition
+outputs, 21,765 scaled witness pairs, 2,346 path endpoint fibres and
+130,590 two-sign tests. The stationary-slope cost was reviewed
+algebraically, not tested over all networks or all menus by this replay.
+
 \chapter{Bibliography and references}\label{bibliography}
 
 \section{Bibliography and provenance · AP-007 rebuild
@@ -57479,6 +59194,13 @@ repeated word equations recover an integral graph}}, head
 readings, and determines depth and whole-chain costs under its
 repeated-presentation hypotheses. It is not a result about arbitrary
 changes of marked presentation.
+
+\textbf{{[}R26{]}} @artuskg,
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/75}{\emph{A
+partition test for changing receiver networks}}, submission
+\texttt{5308982c}. F0.7a/b concern a fixed marked carrier and a fixed
+menu of local equations; the proof and its attribution are retained in
+this edition after independent review.
 
 \subsection{External arithmetic transfers and limits of
 provenance}\label{bibliography--external-arithmetic-transfers-and-limits-of-provenance}

@@ -533,3 +533,11 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **Collective volumes on incompatible cuts (Euler’s team; Outstanding, scoped).** [The native Boolean comparison](../research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md) gives exact prime losses and vanishing normalized real error using the same three marked integral subspaces; its estimates are not based on short individual generators.
 
 **Separate cycle lifts (Euler’s team; Outstanding, scoped).** [The four-chart criterion](../research/foundations-rebuild/separate-cycle-lifts-need-not-glue.md) identifies a fixed literal raw stage in which passing all simple-cycle tests separately misses one digit of joint liftability at 2 and 7.
+
+**Prime-seven slope transition (Euler’s team; Outstanding, scoped).** [The exact phase calculation](../research/foundations-rebuild/the-prime-seven-rate-at-a-critical-endpoint-slope.md) identifies which original bands account for the critical jump in the summed cut, and finds the real gain on the same chart. It does not change the separately prescribed windows.
+
+**Original magnitude obstruction (Euler’s team; Outstanding, scoped).** [The normalized-copy test](../research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md) proves that the original zero-cut graphs do not align the elementary positive magnitudes. Its quantitative mismatch is visible in the generic comparison and in normalized finite lengths under the stated realization.
+
+**One added marked diamond reading (Euler’s team; Substantial, scoped).** [The adaptive precision test](../research/foundations-rebuild/one-native-reading-for-joint-cycle-lifts.md) recovers the simultaneous lift subgroup of the fixed four-chart family without changing its marks.
+
+**Changing receiver networks (artuskg, PR #75; Outstanding, scoped).** [The partition theorem](../research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md) classifies uniform congruence recovery on the fixed repaired carrier with a finite local menu. Independently reviewed by Euler’s team. This is the new equation-first route’s interface with the original marked chart, not an unrestricted atlas or a real determinant theorem.

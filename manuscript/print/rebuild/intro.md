@@ -66,6 +66,8 @@ The [three-pole grade](../../../research/foundations-rebuild/consecutive-grades-
 
 A [four-chart extension](../../../research/foundations-rebuild/separate-cycle-lifts-need-not-glue.md) gives the upper lift condition for a fixed raw stage coupling two return coordinates. All simple-cycle tests can pass separately while one digit is missing from the simultaneous image.
 
+The [extra marked reading](../../../research/foundations-rebuild/one-native-reading-for-joint-cycle-lifts.md) repairs the diamond test at an adaptive precision. For a different question, [artuskg’s partition theorem](../../../research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md) classifies growing networks on one fixed carrier and fixed local menu. It bounds congruence correction uniformly exactly in the passing class, and gives prescribed real and local limits in the failing class. The unequal-depth consequence concerns direct reductions below the minimum tested depth minus a fixed correction cost.
+
 ## 5. The mixed determinant and the current frontier
 
 For positive column prices $z_i$ and a supporting multiplicity $a$ in the column basis polytope, the determinant budget is
@@ -86,6 +88,8 @@ Two exact copying formulas use different hypotheses. [AP-007.24r](../../../resea
 The [fixed trimmed quotient](../../../research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md) and [signed-cycle comparison](../../../research/foundations-rebuild/signed-cycles-and-connected-incidence.md) separate real data from prime losses in the stated charts. The [three-pair transport example](../../../research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md) finds an exact relative score threshold and a boundary at which preserving the generic span is not sufficient to read the prime loss. These examples delimit the needed within-block step; none supplies a general real degree.
 
 For the original three half-line directions the [collective volume theorem](../../../research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md) gives a common real and prime comparison for self-dual Boolean cuts. The [critical rectangular test](../../../research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md) shows a strict arithmetic distinction between actual separate endpoint windows and the unperturbed summed cut at the frozen means. These cases retain the original carriers but do not cover unrestricted score cuts.
+
+The [exact slope comparison](../../../research/foundations-rebuild/the-prime-seven-rate-at-a-critical-endpoint-slope.md) and [elementary magnitude obstruction](../../../research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md) delimit two natural transfers: from summed cuts to separate windows, and from collective Boolean cuts to the original affine score flags. The latter rules out using the original zero-cut graphs to align all positive magnitudes. It does not rule out a comparison using different marked constructions.
 
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 

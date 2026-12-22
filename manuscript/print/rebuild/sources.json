@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 20035,
+      "bytes": 20559,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "bb2d64e6c2bddffcc31c528e9195689da0d1b2db9ac81a8470de96ecf650ce73"
+      "sha256": "8a06bfd8c3da14af3f339794fc932aec10ed9b9b2029354b506c67b6abfeabb5"
     },
     {
-      "bytes": 20680,
+      "bytes": 21861,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "e91f99ba70c57b45f8bc863e34163884238e0007d6ef0d5290b08d7ff55586b6"
+      "sha256": "cdf334a6be5f4bb0e35ad50bc335bd2de16f1eb004135951293e3f0780a6562a"
     },
     {
       "bytes": 14364,
@@ -1485,25 +1485,62 @@
       "sha256": "3ab7a2f43916204aedd0f12fb02a066ab4b8ef060d33e7f5b7c4b64c9affa831"
     },
     {
-      "bytes": 18626,
+      "bytes": 13377,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/the-prime-seven-rate-at-a-critical-endpoint-slope.md",
+      "scope": "repository",
+      "sha256": "5fa72a53f345660c4061e992ee55d94ffdfa15e583f0357c775f85fe02c9f80c"
+    },
+    {
+      "bytes": 16386,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md",
+      "scope": "repository",
+      "sha256": "b57b8558cf61fd42f7599727ebfbdc7e0ada9e7a616313e8a8bf44c68256a2ac"
+    },
+    {
+      "bytes": 10961,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/one-native-reading-for-joint-cycle-lifts.md",
+      "scope": "repository",
+      "sha256": "2be97db022158974cd93e4711955e6545cb6681b6c50d7be6d47f9a76a1de127"
+    },
+    {
+      "bytes": 38888,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md",
+      "scope": "repository",
+      "sha256": "6c40b4b00ffcfb0f8bf9d995c7a21442b37a016c7f783da4df10f34522da8dbd"
+    },
+    {
+      "bytes": 18958,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
       "scope": "repository",
-      "sha256": "fb3cb500411d553918619cc45791cfe91b36586c2fa4e81ff2d34a133c6bb834"
+      "sha256": "3a201834faba785ef31d10a171d504ccfb7d57c7023d3e9b09a34bcefa26c30d"
     }
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "eb275b6e0a704449a85668003f26542b7d636590dbe41ad1386e221036c89203",
-    "manuscript.pdf": "e957b59799c7940e8d6d2c4902dfc8a252ac528b75c433541354b87c432d7cf3",
-    "manuscript.tex": "2d87c58256399d447cdc6f770f33417e92a1f6572d1b546ce1c10ca5b52fbf49"
+    "combined.md": "5abf0fe4dc0aa66458ac31b2d1ed3d06f45ee37917e95486e5835da612c45ccd",
+    "manuscript.pdf": "c42c0765d54052476c82256bbbae4c3111629fab0d26251dc5a89ace684fc080",
+    "manuscript.tex": "53d0a1406a7301ee07d65d697226d8be930a967c5577277f56b5461997bd25cc"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "b7bc0b5e2b77c3674726fe3a6d84af2f2f26bf9f57d04425856fbc2ba6172b33",
+  "source_digest": "33f2ef1b362edaf8e4f1b0dfa452ec1ab1b7cd731e341af439e47cd048cb2a24",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
+    "No immutable GitHub source for research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/coherent-marked-minors-in-the-row-blocks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md; the current bytes are recorded in sources.json.",
@@ -1518,6 +1555,7 @@
     "No immutable GitHub source for research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/one-native-reading-for-joint-cycle-lifts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/original-chart-lines-and-score-refinement.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/partial-bump-on-a-cyclic-marked-section.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/prime-and-real-costs-on-the-same-blocks.md; the current bytes are recorded in sources.json.",
@@ -1535,9 +1573,11 @@
     "No immutable GitHub source for research/foundations-rebuild/the-coefficients-needed-at-the-joins.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-gram-cost-of-selected-marked-columns.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/the-prime-seven-rate-at-a-critical-endpoint-slope.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-filtrations-and-block-determinants.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md; the current bytes are recorded in sources.json.",
-    "No immutable GitHub source for research/foundations-rebuild/when-repeated-word-equations-recover-an-integral-graph.md; the current bytes are recorded in sources.json."
+    "No immutable GitHub source for research/foundations-rebuild/when-repeated-word-equations-recover-an-integral-graph.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md; the current bytes are recorded in sources.json."
   ]
 }
