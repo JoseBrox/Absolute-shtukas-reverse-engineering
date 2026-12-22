@@ -811,6 +811,14 @@ The [single-slot bound](exact-endpoint-means-and-single-slot-surcharge.md) shows
 
 For [deleting receiver readings](minimum-forest-cost-for-deleting-native-readings.md), place an edge between each pair of charts that share a reading, with weight equal to the prime exponent of its original gauge coefficient. A minimum spanning forest is a cheapest collection of edges that connects each component without cycles. Its weight counts the available fractional gauge adjustments. Lowering the edge weights by the observed depths gives the exact remaining discrepancy, including unequal depths on different edges. This is a calculation with the original stable gauges, not new shallow solutions.
 
+### Comparing two different integral images
+
+A [common-output comparison](a-common-output-for-two-different-native-images.md) starts with two different raw images in the same target. Keep a witness from each source and impose equality of their outputs. The image of this new equation is the actual intersection of the integral images. Intersecting *after* reduction can give a larger answer; those extra residues need not have common integral witnesses. On the specified native affine examples, comparing with the actual intersection costs order $\sqrt{N}$ per direction and one fixed real metric measures the same index.
+
+The [original prefix test](one-original-prefix-obstructs-mixed-word-sections.md) shows why retaining both endpoint sums is not the same as retaining the earlier source cuts. In one repeated two-word section, the two aggregate cuts, arithmetic and real comparison all work. One earlier affine cut still detects both sides of almost every chosen source. Keeping the sections and making that cut act nearly doubles the source rank. [The replacement estimate](factorwise-row-retention-and-word-surcharge.md) gives a separate arithmetic cost when each original row condition must also hold before taking products.
+
+On [a marked triangle](a-vertex-mark-detects-joint-receiver-loss.md), one named residue modulo $7$ is invisible to either retained reading alone. Observing both at sufficient depth detects and removes one spurious digit. The proof identifies which pairs of marked vertices can be joined by the actual receiver-0 readings; no new native edge is needed.
+
 ### A finite check from the Witt comparison
 
 In [one carry test](a-native-test-for-the-leblanc-carry.md), two arrays agree to the stated depth at their digit prime but give different readings at a second prime. The original signed receiver and the supplied Witt operations recover the exact integer carry before reduction and its next digit afterward. This reproduces a coefficient in Le Blanc’s construction, not the tensor estimates used for his prime-excess assertion.

@@ -577,3 +577,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **The exact one-slot surcharge (Euler’s team; Outstanding, scoped).** [The exact-score argument](../research/foundations-rebuild/exact-endpoint-means-and-single-slot-surcharge.md) removes the prescribed band split and keeps the sharp cost on one slot. [The paired-word companion](../research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md) uses equal aggregate scores on a local auxiliary chart and does not settle full-window mixing.
 
 **Retained receiver readings (Euler’s team; Substantial, scoped).** [The minimum forest formula](../research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md) gives the exact loss at unequal observation depths on native stable gauge images.
+
+**Two different raw images (Euler’s team; Outstanding, scoped).** [The common-output comparison](../research/foundations-rebuild/a-common-output-for-two-different-native-images.md) gives a sharp square-root cost on actual native examples, using the same transported real metric.
+
+**An earlier source prefix (Euler’s team; Outstanding, scoped).** [The prefix test](../research/foundations-rebuild/one-original-prefix-obstructs-mixed-word-sections.md) shows near-total loss when closing the given witness under one original source cut; [the factorwise comparison](../research/foundations-rebuild/factorwise-row-retention-and-word-surcharge.md) prices replacements under its stronger named row conditions.
+
+**A joint native vertex mark (Euler’s team; Substantial, scoped).** [The vertex-mark criterion](../research/foundations-rebuild/a-vertex-mark-detects-joint-receiver-loss.md) gives exact mixed-clock visibility and detects a digit that neither marginal observation detects.

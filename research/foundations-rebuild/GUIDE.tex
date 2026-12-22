@@ -2409,6 +2409,40 @@ observed depths gives the exact remaining discrepancy, including unequal
 depths on different edges. This is a calculation with the original
 stable gauges, not new shallow solutions.
 
+\subsection{Comparing two different integral
+images}\label{comparing-two-different-integral-images}
+
+A
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-common-output-for-two-different-native-images.md}{common-output
+comparison} starts with two different raw images in the same target.
+Keep a witness from each source and impose equality of their outputs.
+The image of this new equation is the actual intersection of the
+integral images. Intersecting \emph{after} reduction can give a larger
+answer; those extra residues need not have common integral witnesses. On
+the specified native affine examples, comparing with the actual
+intersection costs order \(\sqrt{N}\) per direction and one fixed real
+metric measures the same index.
+
+The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/one-original-prefix-obstructs-mixed-word-sections.md}{original
+prefix test} shows why retaining both endpoint sums is not the same as
+retaining the earlier source cuts. In one repeated two-word section, the
+two aggregate cuts, arithmetic and real comparison all work. One earlier
+affine cut still detects both sides of almost every chosen source.
+Keeping the sections and making that cut act nearly doubles the source
+rank.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/factorwise-row-retention-and-word-surcharge.md}{The
+replacement estimate} gives a separate arithmetic cost when each
+original row condition must also hold before taking products.
+
+On
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-vertex-mark-detects-joint-receiver-loss.md}{a
+marked triangle}, one named residue modulo \(7\) is invisible to either
+retained reading alone. Observing both at sufficient depth detects and
+removes one spurious digit. The proof identifies which pairs of marked
+vertices can be joined by the actual receiver-0 readings; no new native
+edge is needed.
+
 \subsection{A finite check from the Witt
 comparison}\label{a-finite-check-from-the-witt-comparison}
 

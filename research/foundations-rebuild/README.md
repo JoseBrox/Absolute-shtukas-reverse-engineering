@@ -225,6 +225,8 @@ The [prime-three proof](the-prime-three-rate-on-the-critical-face.md) completes 
 
 [The centered comparison](centered-smith-comparison-for-nonsplit-bands.md) controls some nonsplit changes of decomposition even when all sites are recoded. [The single-slot obstruction](exact-endpoint-means-and-single-slot-surcharge.md) and [paired-word section](a-two-word-section-across-opposite-tied-bands.md) distinguish a fixed-slot surcharge from transport allowed by equal aggregate scores. [The forest formula](minimum-forest-cost-for-deleting-native-readings.md) measures exactly what original receiver deletions hide at unequal prime depths.
 
+[A common output](a-common-output-for-two-different-native-images.md) transfers real and prime comparisons between specified different integral presentations. [An earlier prefix test](one-original-prefix-obstructs-mixed-word-sections.md) shows that preserving aggregate scores does not ensure the source restrictions agree. [A native vertex residue](a-vertex-mark-detects-joint-receiver-loss.md) can detect a joint prime loss that neither retained reading sees alone.
+
 [One common tied witness](one-integral-tied-witness-and-its-determinant.md) gives exact simultaneous prime rates and a real budget in a marked example with an added score-zero plane. The [carry-depth calculation](native-clock-depths-for-the-marked-carry.md) shows which original congruences must be kept to recover the exact finite graph.
 
 

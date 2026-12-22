@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 23152,
+      "bytes": 23661,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "3d786b299972093d6f843dddc7b72d9573a92acf2c91f6f57e03af1274664e08"
+      "sha256": "ba15dfe68173267789932cd68628a6e7203cb05a091df7f6519be21734d30c17"
     },
     {
-      "bytes": 26673,
+      "bytes": 27415,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "3fe189113321e05cea39e0b296fbfa6b6f48fbad11829d8bf181e138fdceb3af"
+      "sha256": "fdec9a93e5193f398eed64c8fe3dc5ba0f65179c29e9c84783fa0e27f460ea54"
     },
     {
       "bytes": 14364,
@@ -1701,6 +1701,42 @@
       "sha256": "9aba1fc47a4d1184aaaf603c0b598c44e4db899102543b15b0af66696154b2d8"
     },
     {
+      "bytes": 16269,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-common-output-for-two-different-native-images.md",
+      "scope": "repository",
+      "sha256": "5338528e9d046a9dd0be1033427cd9999059ac70d1dfcef2106c25a5b6f0b40a"
+    },
+    {
+      "bytes": 12216,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/one-original-prefix-obstructs-mixed-word-sections.md",
+      "scope": "repository",
+      "sha256": "3b75e1c3b9cc3caa39c42060b9e502d547e87f495918dd4114006caa639cbea5"
+    },
+    {
+      "bytes": 13167,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/factorwise-row-retention-and-word-surcharge.md",
+      "scope": "repository",
+      "sha256": "60a823b1f65c2c064e669db72f62ea31cbe0e86868e7e821799833fd4203b7ab"
+    },
+    {
+      "bytes": 16239,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-vertex-mark-detects-joint-receiver-loss.md",
+      "scope": "repository",
+      "sha256": "b55c7338f73ea4b01e5e75861b23ec0d0e41a7bc6e3df1b2ea3a78b228664568"
+    },
+    {
       "bytes": 19378,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1710,19 +1746,21 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "0fc432d2c8f368cee69522c4d6ebb53c9476f0eb45ff1b9e8cc3f62a1cdb00c4",
-    "manuscript.pdf": "53497d503f40165534f9e88c3ade76fc8be580cda45872eaebbece06988b26b2",
-    "manuscript.tex": "67cdb9f2c9fc371aa3e74af4c43eee95ec647d6d574d39d696b8970e7bb733b9"
+    "combined.md": "163426916dd00725d7e620db1ea1803cb6cb2bcf7e23de6a650ee3aacaf508e8",
+    "manuscript.pdf": "a9f50cfd10a1ab3a08de2f83a81635ecdd133ef261f48f1f2419297d135c0373",
+    "manuscript.tex": "19a9b4a6ec2b06b5e5a7945cbb13a921c8eeb47b8f8be29cc25a948fb245c71f"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "5278d3e3aea1a102b5f389aea85c77ea0d61f48694957e621e53b12efd491cad",
+  "source_digest": "97d81844ea2cffb6d6f56b5252f587379e5da0f9a8e52bc491c5abcdf4130f53",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
+    "No immutable GitHub source for research/foundations-rebuild/a-common-output-for-two-different-native-images.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-two-word-section-across-opposite-tied-bands.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/a-vertex-mark-detects-joint-receiver-loss.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/an-absolute-calibration-for-one-marked-clipped-quotient.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/centered-smith-comparison-for-nonsplit-bands.md; the current bytes are recorded in sources.json.",
@@ -1743,6 +1781,7 @@
     "No immutable GitHub source for research/foundations-rebuild/exact-endpoint-means-and-single-slot-surcharge.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/exact-prime-rates-for-asymmetric-marked-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/factorwise-row-retention-and-word-surcharge.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/minimum-forest-cost-for-deleting-native-readings.md; the current bytes are recorded in sources.json.",
@@ -1750,6 +1789,7 @@
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-native-reading-for-joint-cycle-lifts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/one-original-prefix-obstructs-mixed-word-sections.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-real-budget-for-two-shared-tied-bands.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/original-chart-lines-and-score-refinement.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/overlap-correction-for-nonsplit-integral-images.md; the current bytes are recorded in sources.json.",
