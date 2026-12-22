@@ -213,6 +213,9 @@ On the [critical two-endpoint windows](exact-two-prime-tradeoff-on-original-rect
 
 [One clipped marked quotient](an-absolute-calibration-for-one-marked-clipped-quotient.md) has both an absolute reference in a selected split degree and exact raw prime-depth scaling on the same named inputs. The construction is particular to its nested sign-split pieces.
 
+The [prime-three proof](the-prime-three-rate-on-the-critical-face.md) completes the fixed-prime rates on the original critical segment. [Two-site conditional calibration](conditional-calibration-on-two-original-sites.md) shows where a primitive refinement works and where a global split fails. The [native carry test](a-native-test-for-the-leblanc-carry.md) compares one of Le Blanc’s finite coefficients on an original marked receiver, without asserting a transfer of the prime-excess theorem.
+
+
 
 
 

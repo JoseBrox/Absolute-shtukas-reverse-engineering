@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 20983,
+      "bytes": 21345,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "4c2e52abf9452238199fe25c42fff5b3f1ec9fdedf6567f6865e80741f43939a"
+      "sha256": "98bf5082d9477083c7cc75e074e90b59dee04676c2bb1e16e188498699056431"
     },
     {
-      "bytes": 22934,
+      "bytes": 23592,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "ebf6282e71133ca3b75386a9888526178a71beb225dcd6a3b52add91942f7da3"
+      "sha256": "aff676eaeab1a53e92855756d8f54f78e4774c706f11bcae2200867b3caf2f31"
     },
     {
       "bytes": 14364,
@@ -1548,31 +1548,60 @@
       "sha256": "3dfe5fe4b49a92222b1436cb40c007186c000add907600370862d4a880592df8"
     },
     {
-      "bytes": 18958,
+      "bytes": 21497,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/the-prime-three-rate-on-the-critical-face.md",
+      "scope": "repository",
+      "sha256": "de0371fa89aa72dd56f7b8346f7a9145d020a4a8e0298e87d1cc6c5b2258a7f1"
+    },
+    {
+      "bytes": 18539,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/conditional-calibration-on-two-original-sites.md",
+      "scope": "repository",
+      "sha256": "f1cc5aa4a1396a2cf0a130dcbdded35aef88f4983e3d3c462576a5d5f0cb3e52"
+    },
+    {
+      "bytes": 8563,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md",
+      "scope": "repository",
+      "sha256": "ae841405ca58943d64b9c8b68c342dbb50bbaa23002cbdba75cb557b5f2b6856"
+    },
+    {
+      "bytes": 19378,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
       "scope": "repository",
-      "sha256": "3a201834faba785ef31d10a171d504ccfb7d57c7023d3e9b09a34bcefa26c30d"
+      "sha256": "39f83710e2fc05452f4a94587988da802cc794982199e2f311b30309afe1051e"
     }
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "7d457d407577640f80bad49a89696367a0f68598e02ed63215e863dfe5880d1b",
-    "manuscript.pdf": "32798448713a8a20d97f2f0062d352f4caefcf4dda4a553cc23cb211702c6f14",
-    "manuscript.tex": "37f3ebacfeabc986beabb1e226493444f1c950d5e82c9e9b9b0fb859ec417387"
+    "combined.md": "5d7f559b0535d17b2a037c372af9a455ef8a834453c15b90e37f93515665302b",
+    "manuscript.pdf": "2c00f0f685e7a675d6148a2d647bad1be2ba96b674b5b6a1c8808fafa77f3d4f",
+    "manuscript.tex": "2586ce50726eba4718b77c1b16ba6f85df641a5fc0eea93163f3f2d356b3aaeb"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "afabac00645a2c07ec8c0c66bc8420eed3f50608b82bc76deb8efae505ddcd1f",
+  "source_digest": "80cb7b885f3d3e7d20bf4b1b37b33226dccef222951a9f9837f598aa6037c385",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
+    "No immutable GitHub source for research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/an-absolute-calibration-for-one-marked-clipped-quotient.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/coherent-marked-minors-in-the-row-blocks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/conditional-calibration-on-two-original-sites.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/conditional-heights-of-original-column-images.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md; the current bytes are recorded in sources.json.",
@@ -1604,6 +1633,7 @@
     "No immutable GitHub source for research/foundations-rebuild/the-exact-norm-of-a-restricted-chain.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-gram-cost-of-selected-marked-columns.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-prime-seven-rate-at-a-critical-endpoint-slope.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/the-prime-three-rate-on-the-critical-face.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/the-projection-test-for-scalar-and-paired-metrics.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-filtrations-and-block-determinants.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md; the current bytes are recorded in sources.json.",

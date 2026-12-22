@@ -95,6 +95,8 @@ On the critical supporting segment, the [two-prime comparison](../../../research
 
 For [one original clipped quotient](../../../research/foundations-rebuild/an-absolute-calibration-for-one-marked-clipped-quotient.md), a nested presentation of the actual sign-split predecessor and the third mark gives an absolute reference in the selected split degree. The relative covariance comparison and the literal capped prime formula use that same target. This does not identify the selected split normalizations with a general admissible degree.
 
+The [prime-three completion](../../../research/foundations-rebuild/the-prime-three-rate-on-the-critical-face.md) evaluates the nonunit sector without a rational inversion at $3$. A [conditional two-site construction](../../../research/foundations-rebuild/conditional-calibration-on-two-original-sites.md) calibrates primitive refined pieces despite failure of an unsplit formula and gives a raw obstruction to universal zero one-row origins. The [finite carry comparison](../../../research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md) matches one coefficient of Le Blanc’s Part III with the supplied Witt functor, not its global estimates.
+
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 
 ## 6. Sources and edition convention

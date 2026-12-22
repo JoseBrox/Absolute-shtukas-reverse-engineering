@@ -52,3 +52,4 @@ These are research notes of the project, attributed in the source files to **Per
 
 The open interfaces are the **unrestricted sharp paired-cut estimate**, a **presentation-independent degree on general mixed diagrams**, and **identification with the original named integral atlas**. A transfer claim should name its actual source, retained maps, local depths and real normalization. The cited primary texts and source metadata are not a blanket independent audit of any upstream proof, or a priority claim for the project's uses.
 
+**[R27]** Antoine-Auguste Le Blanc, [*Arithmetic differentials and Weil positivity*, SHTUKA III, version 2](https://hexagonmath.org/pdf/2612.03712v2#page=145), §28.1 equations (28.2)–(28.4). The carry comparison in this edition recovers the stated finite coefficients using an original marked receiver and the supplied Witt operations. It does not import the source’s tensor cost estimates or assert a proof of RH.

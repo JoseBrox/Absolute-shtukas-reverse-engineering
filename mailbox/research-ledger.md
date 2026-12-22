@@ -547,3 +547,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **Collective metric change by releasing one slot (Euler’s team; Outstanding, scoped).** [The finite original comparison](../research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md) bounds the real metric change for fixed lists of literal linear cuts on the same maps that give the raw prime losses. The growing-label example rules out dropping that hypothesis without another estimate.
 
 **Selected absolute calibration (Euler’s team; Outstanding, scoped).** [The true clipped quotient](../research/foundations-rebuild/an-absolute-calibration-for-one-marked-clipped-quotient.md) has a fixed absolute split-degree reference, a common real metric comparison, and exact capped losses on the same marked inputs. The construction does not identify this reference with an unrestricted degree.
+
+**Third prime on the critical face (Euler’s team; Outstanding, scoped).** [The nonunit sector proof](../research/foundations-rebuild/the-prime-three-rate-on-the-critical-face.md) gives the constant rate at 3 on the original recentered supporting segment. Together with the 2/7 calculation this determines all fixed-prime rates in that example.
+
+**Conditional two-site calibration (Euler’s team; Outstanding, scoped).** [The original affine fixture](../research/foundations-rebuild/conditional-calibration-on-two-original-sites.md) has exact conditional calibration and raw losses on its refined pieces, but does not split globally. The separate native map obstruction tests the admissibility of zero one-row origins.
+
+**Finite carry comparison (Euler’s team; Substantial, scoped).** [The exact carry coefficient](../research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md) reproduces a marked coefficient of Le Blanc’s Part III using the supplied Witt operations. The quantified same-array upper and lower tensor costs are not transferred.

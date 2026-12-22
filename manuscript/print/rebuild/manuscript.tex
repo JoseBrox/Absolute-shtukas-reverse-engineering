@@ -512,6 +512,18 @@ literal capped prime formula use that same target. This does not
 identify the selected split normalizations with a general admissible
 degree.
 
+The
+\hyperref[proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04]{prime-three
+completion} evaluates the nonunit sector without a rational inversion at
+\(3\). A
+\hyperref[proof-conditional-calibration-on-two-original-sites-4a1eef18f6]{conditional
+two-site construction} calibrates primitive refined pieces despite
+failure of an unsplit formula and gives a raw obstruction to universal
+zero one-row origins. The
+\hyperref[proof-a-native-test-for-the-leblanc-carry-d56c500a67]{finite
+carry comparison} matches one coefficient of Le Blanc's Part III with
+the supplied Witt functor, not its global estimates.
+
 In particular, the reconstruction does not at present imply a general
 sharp mixed determinant theorem, a presentation-independent absolute
 real degree, the integral sixteen-letter comparison with all original
@@ -51043,8 +51055,8 @@ be paid for by the corresponding real Gram volume at the required column
 profile. That is a distinct step in the general two-flag determinant
 problem.
 
-\chapter{Shared presentation and integral-comparison
-prerequisites}\label{part-shared-presentation-and-integral-comparison-prerequisites-183dafb1}
+\chapter{Shared presentations and integral
+comparisons}\label{part-shared-presentations-and-integral-comparisons-183dafb1}
 
 \section{Well-defined volumes of presented
 systems}\label{proof-volumes-of-linear-systems-a8c0340da4}
@@ -59924,6 +59936,890 @@ absolute height of an arbitrary rebuilt clipped object, removes the need
 for joint raw incidences, or proves the unrestricted exponentially
 labelled determinant comparison of AP-007.24c.
 
+\section{The third prime on the critical rectangular
+face}\label{proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04}
+
+Source:
+\texttt{research/foundations-rebuild/the-prime-three-rate-on-the-critical-face.md}
+
+\subsection{The third prime on the critical rectangular
+face}\label{proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04--the-third-prime-on-the-critical-rectangular-face}
+
+At the critical three-pair chart, the actual rectangular loss at \(3\)
+is constant along the supporting segment on which the losses at \(2\)
+and \(7\) trade off. The strict right section has nonunit determinant
+\(3\) in two sectors, so the proof does not apply its rational inverse
+to the raw \(3\)-adic images. Instead it separates the two actual
+sectors by an integral shear and compares charges in their primitive
+graded quotients.
+
+\subsubsection{1.
+Statement}\label{proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04--1-statement}
+
+Use the
+\hyperref[proof-sharp-score-transport-in-a-three-pair-cycle-2fef5d2c6d--6-at-the-boundary-the-geometric-section-can-overstate-the-prime-loss]{critical
+arithmetic variant} and retain the notation of
+\hyperref[proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773]{the
+exact two-prime tradeoff}. Thus \(0<t_1<t_2<t_3\), \(d=t_2-t_1\), the
+plus right columns are \[
+ b_1^+=(1,2,0)^t,\qquad b_2^+=(1,1,1)^t,\qquad b_3^+=(1,0,3)^t,
+\] and the minus columns are \(b_j^-=e_j\). The right plus scores are
+\(S_1+t_j\), and the minus scores are \(S_3-t_j\) for \(j=1,2\), and
+\(S_2-t_3\) for \(j=3\). The low left score list is
+\((S_1+U,S_2-U,S_3-V,S_1+V)\); on both high left companions of the first
+right pair, add \((d/2,d/2,0,d)\). Require \(U>V+d/2\) and \(V>0\).
+There are \(m=6\) coefficient rows. Originally \(q_{2+}=7\), all other
+\(q_r=2\), in the left array \(C(q_r)=(e_1,e_2,e_1+e_2,e_1+q_re_2)\).
+
+Write \(a_j=\Phi(t_j/\sigma_R)\), \(a_V=\Phi(V/\sigma_L)\),
+\(a_H=\Phi((V+d/2)/\sigma_L)\), \(C=(a_2-a_1)a_V\), and use the original
+recentered windows for any \(0\le\theta\le C\). In detail their centers
+are \[
+ \alpha_R^\theta=\alpha_R^0-d\theta/6,\qquad
+ \alpha_L^\theta=\alpha_L^0+d\theta/6,
+\] and, when individual frequencies are imposed, the profile is
+\(\rho^\theta=\rho^0+\theta(e_h-e_\ell)/6\), where \(h=(1+,4)\),
+\(\ell=(2+,4)\). The original actual endpoint inequalities have
+tolerance \(N\eta_N\) with \(\eta_N\to0\), \(\eta_N\ge2N^{-1/8}\); use
+common depth \(n_N=\lceil N^{5/4}\rceil\).
+
+The rank-correct raw \(3\)-defect of these whole windows satisfies \[
+                  \lim_N\frac{e_{3,n_N}}{N6^{N-1}}=2(a_3-a_1).            \tag{1}
+\] Together with the two-prime tradeoff this gives the fixed-prime
+limits for every prime: \[
+ \boxed{\begin{aligned}
+ D_2(\theta)&=a_H+(2-a_2)a_V+2\theta,&
+ D_3(\theta)&=2(a_3-a_1),\\
+ D_7(\theta)&=a_2a_V-\theta,&
+ D_p(\theta)&=0\quad(p\ne2,3,7).
+ \end{aligned}}                                             \tag{2}
+\] These statements hold with or without the individual frequency tests,
+and with the genuine exact-type padding of the two-prime theorem. The
+limiting rates have finite support. No uniform assertion about summing
+finite-depth errors over moving primes is needed or made.
+
+\subsubsection{2. The integral separation of the two right
+sectors}\label{proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04--2-the-integral-separation-of-the-two-right-sectors}
+
+Write \(P_j=\{S_1\ge-t_j\}\), \(R_j=\{S_3\ge t_j\}\) for all three
+\(j\), \(Q_3=\{S_2\ge t_3\}\), \(H_{12}=P_2\cap R_1\) and
+\(H_{23}=P_3\cap R_2\). The original pair laws give the primitive
+splittings \(M=P_3\oplus Q_3=P_3\oplus R_3\), and
+\(R_1=H_{12}\oplus H_{23}\oplus R_3\), \(R_2=H_{23}\oplus R_3\). In
+\(P_3\oplus Q_3\) the original \(R_3\) is the graph
+\(q\mapsto q+\varphi(q)\), with \(\varphi:Q_3\to P_3\) given by the
+actual integral complementary projections. All these maps respect the
+primitive towers at every depth.
+
+In right coefficient coordinates, on \(M^3=(P_3\oplus Q_3)^3\), subtract
+\(\varphi\) of the \(Q_3\)-coordinate from the \(P_3\)-coordinate on
+axes \(e_1,e_2\), and leave the third axis alone. This is an integral
+shear, with the opposite shear as inverse. It puts the strict minus-1
+and minus-2 copies on \(R_3\) into literal \(Q_3\)-coordinates. Minus 3
+was already on \(Q_3\), and all strict plus inputs are in \(P_3\) and
+unchanged. In the actual sectors \(P_1,H_{12},H_{23},Q_3\) the strict
+coordinate matrices then have respective determinants \(-1,3,3,1\).
+
+The right flag on the strictly positive selected domains splits across
+these sectors: the relevant \(S_1/S_3\) score cuts commute with those
+decompositions, and the third strict minus input has no image in
+\(P_3\). Thus after the integral shear the primitive projection to the
+two middle sectors is the direct sum prediction of the nominal strict
+flags there. No division by \(3\) is used for this projection.
+
+Trim each middle sector to where its active receiving right scores are
+at least \(\varepsilon>0\). On \(H_{12}\) it suffices to trim \(X_{1-}\)
+and \(X_{2+}\); on \(H_{23}\) trim \(X_{2-}\) and \(X_{3+}\). The other
+active score is automatically at least \(\varepsilon\) on each resulting
+band. Denote the two primitive trimmed bands by
+\(H_{12}^\varepsilon,H_{23}^\varepsilon\). These trims are made in the
+original \(S_1/S_3\) frame.
+
+\subsubsection{3. Every non-tied extra contribution goes into an earlier
+primitive
+grade}\label{proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04--3-every-non-tied-extra-contribution-goes-into-an-earlier-primitive-grade}
+
+Use the total score \(Z=X+Y\) at the critical parameter. Its generic
+flag \(F(t)\) is the nominal strict flag, by the zero-bump transport in
+AP-007.25m. On a trimmed middle sector a negative-right source in the
+low class has a right gain at least \(\varepsilon\), and its left
+comparison lag to any receiver is nonpositive. This is true also for
+contributions caused by the graph shear. Explicitly, on its negative
+domain \(Q_3\) the \(3+\) column may leave \(-e_1\varphi(q)\) in
+\(P_3\); on the \(R_3\) portion of the \(2+\) negative domain the
+residue is \(e_3\varphi(q)\). These residues are integral in the
+projected image. Their generic left comparisons use the same low flags,
+or the larger high flags, so no integral inverse of a middle-sector
+matrix is required.
+
+The high \(1-\) source on its negative right domain lies in \(P_1\) and
+has no projected contribution to either middle sector. The high \(1+\)
+source on \(R_3\) also has none: its coefficient \(e_1+2e_2\) loses its
+entire graph residue under the shear. On \(H_{23}\) this same column
+uses the active minus directions \(e_1,e_2\); the only low delivery has
+right advantage \(d+2X_{2-}\ge d+2\varepsilon\). This exceeds the
+maximum left lag \(d\). On \(H_{12}\) the expansion \[
+ b_1^+=-\tfrac13e_1+2b_2^+-\tfrac23 b_3^+
+\] gives right gain \(d\) at \(2+\), and a strictly larger gain at
+\(3+\) than the maximum left lag, since \(t_3-t_1>d\). The delivery into
+the high \(1-\) has right gain at least \(2\varepsilon\) and no left
+lag. On the delivery into \(2+\), left labels other than 4 lag by at
+most \(d/2\). Positive-right source contributions stay in their own
+receiving group; in the projected calculation take the full left
+companion there.
+
+Thus the only genuine tie is \(h=(1+,4)\) into \(\ell=(2+,4)\) on
+\(H_{12}^\varepsilon\). For the same original left \(S_1\) input put
+\(x=(1,0)^t\), \(y=(1,2)^t\), \(z=(1,7)^t\). The difference \[
+ b_1^+\otimes y-\tfrac47 b_2^+\otimes z
+\] is integral at \(3\). In the generic right expansion its \(2+\)
+component is a multiple of \(x\), whose receiving left score is strictly
+larger by \(U-V\). Its other two components lie in the \(1-\) and \(3+\)
+parts with the strict positive margins just checked. This difference is
+therefore in the \textbf{preceding primitive} grade when the threshold
+mesh is sufficiently fine. The \(\ell\)-column in the subtraction is an
+actual input at the same score, and \(4/7\) is a \(3\)-adic unit. One
+may clear the denominator \(7\) at every depth; the separate
+coefficients \(1/3\) in the \emph{generic} expansion are never applied
+to a raw image. This is the essential difference from projecting by the
+nonunit right inverse.
+
+The inclusions just stated use actual source rectangles in each label's
+own frame. For a finite score list they may first be checked on
+same-frame finite grids, leaving a fixed part of the positive margin,
+and then passed to ranks and primitive reductions. The tied subtraction
+itself uses the exact equality of the two scores on the original
+\(H_{12}\) and left \(S_1\) band, so it requires no approximation at
+equality.
+
+\subsubsection{4. Conditional charges and the scalar lower
+bound}\label{proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04--4-conditional-charges-and-the-scalar-lower-bound}
+
+Use the whole-flag charge of
+\hyperref[proof-the-prime-loss-of-a-whole-flag-2ff9a0eaa2--1-statement]{AP-007.23e}
+on a common decreasing level list. The integral shear and trimmed
+projection send the primitive flag onto the sum of the two pure
+middle-sector flags; the same holds for the preceding primitive levels.
+Section 3 puts projected extras either in the preceding primitive level
+or in the own raw cuts at the same level. Thus, for all but the first
+grade, the whole charged quotient surjects onto the two nominal charged
+quotients on the trimmed sectors.
+
+For fixed right score in one such sector the nominal integral source is
+the direct sum of the full left flags at the corresponding translated
+thresholds. At \(3\) all left \(q_r\) are units. Their strict left maps
+are primitive isomorphisms; at a level at or above the left center the
+restricted source is an actual primitive direct subsum, and below the
+center the strict section already fills. Hence each left flag is raw and
+primitive at every threshold. The physical right score bands in each
+sector are all in the same \(S_1/S_3\) frame. At fixed depth the
+conditional left lengths can therefore be computed on actual primitive
+right subdivisions by
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--1-statement]{AP-007.5c},
+and refined using continuity of the ranks of strips. This does not
+identify the three incompatible right scores with a simultaneous scalar
+law outside that sector.
+
+In either middle sector the nominal coefficient matrix on the three
+right rows has determinant of valuation one, hence on the two left
+coefficient rows its index is two per unit of right rank. For nested
+primitive conditional source cuts \(E_j\), the fixed matrix
+\(B_{\rm mid}\) is generically injective, so \[
+ B_{\rm mid}\Lambda E_j\cap \Lambda(B_{\rm mid} E_{j-1})
+       = B_{\rm mid}\Lambda E_{j-1}.
+\] This is an identity of exact lattices, not an asserted commutation of
+an intersection with reduction. It makes the conditional ordered charges
+telescope to the strict index as the list expands. The first grade may
+be discarded: the same matrix contains \(3\) times the full target, and
+on every restricted generic output this annihilator still bounds the
+quotient by inverse uniqueness. The top-grade charge is consequently
+bounded by the top-cut rank, and tends to zero as the top level tends to
+infinity. The bottom tail similarly tends to zero. Refining common lists
+with expanding ends gives the integral left charge under AP-007.23e;
+generic band ranks and bounds hold at the chosen fixed depth before the
+refinements.
+
+It follows that
+\(\Delta_3(B;Z)\ge 2[r(H_{12}^\varepsilon)+r(H_{23}^\varepsilon)]\). As
+\(\varepsilon\downarrow0\) the right-hand side tends to \(2(a_3-a_1)\).
+The opposite inequality comes from the unmodified strict section by the
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--1-statement]{one-cut
+formula} and section concentration. Thus \[
+                  \Delta_3(B;Z)=2(a_3-a_1).                            \tag{3}
+\]
+
+\subsubsection{5. From the scalar bound to every recentered
+rectangle}\label{proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04--5-from-the-scalar-bound-to-every-recentered-rectangle}
+
+In the recentered windows the two center sums still equal the scalar
+support mean \(\mu=J(Z)/6\), since their displacement is opposite at the
+two ends. Their raw images are contained in the actual scalar cut at
+\(N(\mu-2\eta_N)\), on each same marked column and at the same depth.
+The actual fractionally exchanged section from the two-prime theorem
+gives geometric rank \(6^N(1-O(N^{-1/2}))\) even after the optional
+frequencies. The fixed-dilation bound of
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--3-a-one-sided-inclusion-at-the-primes]{AP-007.24b
+§3} at the relaxed scalar threshold therefore supplies the lower rate
+(3) after the missing-rank correction \(o(N6^N)\). At fixed dilation the
+threshold change costs only \(O_T(\eta_N)\) after normalization.
+
+For the other direction, the exact exchanged primitive cell replaces
+determinant \(252\) by \(144\). Both have \(3\)-valuation two. Thus the
+same fractionally exchanged section gives the matching upper rate by
+conditioning on the actual endpoint windows and optional count tests.
+The section is a unit at every fixed prime other than \(2,3,7\), and the
+same shrinking-length bound proves zero rate there. The exact-type
+padding follows from the same typed-prefix lower containment and relaxed
+untyped-prefix upper containment as in the two-prime theorem.
+
+\textbf{Pins.} The original chart and arithmetic exchange are in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9a49fbe1306dc467634756a87520ac0a5f75d3d8/research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md\#6-at-the-boundary-the-geometric-section-can-overstate-the-prime-loss}{AP-007.25m
+§6, commit 9a49fbe1}. The recentered windows, supporting profiles and
+padding are in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/42e76a651987ca28275f166c11bc2d2eebcf84fe/research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md}{the
+two-prime theorem, commit 42e76a65}. AP-007.5c, 23e, 24b and 24c were
+checked against this revision.
+
+\subsubsection{Appendix. Arbitrary nonzero integral left parameters on
+the same critical
+chart}\label{proof-the-prime-three-rate-on-the-critical-face-7f01ee4f04--appendix-arbitrary-nonzero-integral-left-parameters-on-the-same-critical-chart}
+
+The same critical chart admits any nonzero integers \(q_r\) in its six
+left companions, with the scores and sections kept unchanged. This
+variation makes clear why the third-prime argument does not depend on
+accidentally having a unit left array. This appendix concerns the limits
+at each fixed prime, and the uncapped one-slot indices used to obtain
+them. It does not assert an arbitrary capped Smith formula.
+
+Write \(d_{j,+}=a_j,\ d_{j,-}=1-a_j\), \(A_r=a_H\) for the first right
+pair and \(A_r=a_V\) for the other two. Then \[
+ \delta_p^0=2(a_3-a_1)v_p(3)+\sum_r d_r A_r\,v_p(q_r),\qquad
+ \kappa_p=v_p(2q_{1+}/q_{2+}).
+\] Here \(\delta_p^0\) is the original strict index by the two
+successive section maps. The exact rate at the same recentered windows
+is \[
+                         D_p(\theta)=\delta_p^0+\theta\kappa_p           \tag{4}
+\] for every fixed prime, with or without the actual frequencies, and
+with the same padding.
+
+The selected-section upper bound is unchanged. On the exchanged
+primitive cell the two exact scalar determinants are
+\(9q_{1-}q_{2+}q_{3+}\) and \(18q_{1-}q_{1+}q_{3+}\): in the generic
+nominal right basis the \(2+\) coefficient of \(b_1^+\) is \(2\). The
+other source terms belong to their actual selected left \(1,4\) domains
+on that rectangle; the high fourth cut contains \(P'_L\), and the other
+low fourth cut is exactly \(P'_L\). Equivalently, relative to the
+nominal primitive domain the replacement is a triangular rational change
+whose only new diagonal factor on this rank-\(\theta\) rectangle is
+\(2q_{1+}/q_{2+}\). The uncapped index therefore changes by
+\(\theta\kappa_p\); no equality of finite-depth intersections is used.
+The section-conditioned actual upper bound in §5 of the two-prime proof
+applies.
+
+For a matching lower bound, fix \(p\). If \(\kappa_p\ge0\), price only
+\(\ell=(2+,4)\) by multiplying its integral column by \(p^{\kappa_p}\).
+If \(\kappa_p<0\), price both high fourth columns
+\(\mathcal H=\{(1+,4),(1-,4)\}\) by \(p^{-\kappa_p}\). Write
+\(b_h,b_\ell\) for the nonnegative exponents actually assigned to the
+tied source and receiver, and keep \(Z=X+Y\). The priced nominal strict
+index adds the chosen price times the nominal rank of its label set. We
+first show that the priced scalar loss equals this priced nominal index,
+for arbitrary \(p\), without an integral right inverse.
+
+Use \(F(t)\) for the generic nominal strict flag, which is also the full
+generic flag. This flag is independent of the nonzero \(q_r\): the
+rational change of a left fourth column is a combination of the
+receiving fourth and first columns on the same \(S_1\) cut, and the
+latter score is higher. For \(\varepsilon>0\) small, declare the
+following bands bad: all sources with \(-\varepsilon<X_r<0\); high
+\(1+\) on \(H_{23}\) within \(X_{2-}<\varepsilon\) of the boundary; a
+left score in \([c_r-\varepsilon,c_r)\) just below its own strict
+center; and the tied \(h\) left score for which the prospective
+receiving left score \(Y_\ell=Y_h-d\) lies in \([-\varepsilon,0)\). Make
+each band primitive in the source's own frame and take the other
+endpoint full. Let \(K\) be the sum of their generic coefficient images.
+The finite list of Gaussian bands gives \(r(K)=O(\varepsilon)\),
+independently of the threshold list.
+
+Outside these bands the following check is pointwise in the scalar
+inequalities of each source frame, or on its primitive rectangle grids.
+A positive-right source is in the nominal selected domains, or fills
+through its own left center at gain at least \(\varepsilon\). A
+negative-right source in a direction of nonpositive lag gains at least
+\(\varepsilon\) using any receiving positive right direction. For a high
+negative source into a low receiver, the \(1-\) delivery on \(P_1\)
+gains \(d+2(S_1+t_1)\) into \(2+\), and at least \(t_3-t_1\) into
+\(3+\). The \(1+\) delivery on \(H_{12}\) gains \(d\) into \(2+\) and
+\(t_3-t_1\) into \(3+\); on \(H_{23}\) it gains \(d+2X_{2-}\) into
+\(2-\). On \(R_3\) the source depth is at least \(t_3-t_1\) and its two
+minus directions use that same \(R_3\). Other left labels than 4 lag by
+at most \(d/2\). These cases give a positive margin away from the listed
+bad strips except the exact tied fourth label on \(H_{12}\). If its
+receiving left score is at most \(-\varepsilon\), its low left section
+already fills at zero, gaining at least \(\varepsilon\). If that score
+is nonnegative, the actual receiving fourth column is in the nominal
+section at the same score, and the priced receiving coefficient ratio is
+the unit \[
+                         u=\frac{2 p^{b_h}q_{1+}}{p^{b_\ell}q_{2+}}
+                                \in\mathbb Z_p^\times .
+\] On that same left input the difference between the \(2+\) projected
+vectors is \[
+ 2p^{b_h}(1,q_{1+})-u\,p^{b_\ell}(1,q_{2+})
+                          =(2p^{b_h}-u p^{b_\ell})e_1 .
+\] The right band is the original \(H_{12}\) for both witnesses, and the
+receiving left \(e_1\) score is earlier by \(U-V\). The two other
+generic receiving components, \(1-\) and \(3+\), also have the strictly
+positive margins above. The difference of the \textbf{whole} two priced
+integral vectors is integral at \(p\) and lies in the preceding
+primitive grade. This does not claim that its generic components are
+separately integral. If desired multiply first by the unit part of the
+denominator of \(u\) and then invert that unit at the prime. The
+comparison is independent of the values of other \(q_r\).
+
+Here are the exact grade bookkeeping details. Let
+\(L_j=\Lambda_p F(t_j)\) and let \(J_j\) be the nominal selected raw
+image there. The whole fixed nominal strict map contains \(p^H\) times
+the ambient for a finite \(H\); for instance the right-section
+annihilator and the largest priced left annihilator exponents add to
+such an \(H\). On each level one has \(p^H L_j\subset J_j\) by generic
+uniqueness of the inverse and the primitive source domains. Likewise
+\(J_j\cap L_{j-1}=J_{j-1}\) as a statement before reduction. Take a
+sufficiently fine common level list. Except at its first grade, the good
+raw contributions lie in \(J_j+L_{j-1}\), by the margins and tied
+subtraction. The bad raw contributions lie in
+\(\Lambda_p(K\cap F(t_j))\) by the primitive image inclusion, since
+their actual generic images lie in this intersection. This step does not
+reduce an intersection of two finite-level images. In the quotient
+already containing \(L_{j-1}\) and \(J_j\), their added length is
+bounded by \[
+           H\bigl[r(K\cap F(t_j))-r(K\cap F(t_{j-1}))\bigr].
+\] Indeed this quotient is killed by \(p^H\), and the displayed rank
+difference is the rank of the primitive bad quotient after discarding
+its preceding primitive part. Summing costs at most \(H r(K)\). The
+nominal grades telescope by the exact pre-reduction intersection
+equality. The uppermost charge is bounded by \(H r(F(t_1))\), and the
+loss below the bottom level is bounded by \(H[m-r(F(t_{\rm last}))]\).
+Let the lists expand and then \(\varepsilon\) decrease to zero.
+AP-007.23e gives a lower bound equal to the priced nominal index. The
+priced nominal section and AP-007.24b give the opposite bound.
+
+To finish, the two count tilts of the two-prime theorem depend only on
+the generic flags and the scores, so remain valid for these \(q_r\).
+When the priced group is \(\{\ell\}\), use \(Y+d1_\ell\); when it is
+\(\mathcal H\), use \(X+d1_{\mathcal H}\). Thus words exceeding the
+chosen \(\rho^\theta\) group frequency by any fixed \(\chi>0\) lie in
+one tilted output tail of negligible raw length. On the others multiply
+the entire unpriced good raw image by
+\(p^{\lceil |\kappa_p|N(\rho_G^\theta+\chi)\rceil}\) to put it into the
+priced raw image. This is the literal word-by-word integral inclusion,
+with exponent given by the original label count. The priced scalar lower
+bound and the rank correction transfer as in the two-prime theorem.
+Subtract the price times the recentered group rank, and send
+\(\chi\downarrow0\). The nominal ranks of the two priced groups are
+\(a_2a_V\) and \(a_H\); their recentered ranks are respectively
+\(a_2a_V-\theta\) and \(a_H+\theta\). In both cases the remaining rate
+is (4). The case \(\kappa_p=0\) needs no price or count tilt. The same
+padding argument applies because the typed and untyped rates agree. The
+limiting rates have finite support, without a uniform bound on sums of
+finite-depth errors.
+
+\section{Conditional calibration on two original
+sites}\label{proof-conditional-calibration-on-two-original-sites-4a1eef18f6}
+
+Source:
+\texttt{research/foundations-rebuild/conditional-calibration-on-two-original-sites.md}
+
+\subsection{A selected degree on conditional two-site cuts, and the
+obstruction to zero
+origins}\label{proof-conditional-calibration-on-two-original-sites-4a1eef18f6--a-selected-degree-on-conditional-two-site-cuts-and-the-obstruction-to-zero-origins}
+
+\textbf{AP-007.25s.} The selected split degree of AP-007.20c can be used
+on a genuine two-site affine cut after a specified primitive separation.
+The unreduced terminal object need not itself split. On the retained
+nonproduct cut, a further separation by original scalar bands makes the
+actual map preserve its labels on every cell. This yields an exact
+collective metric and prime-depth comparison. A second calculation on
+the same original kind of two-site chart shows that the zero one-row
+origins cannot be required to satisfy the full scalar map inequality.
+The two calculations distinguish a permissible conditional extension
+from an impermissible global normalization.
+
+\subsubsection{1. An actual two-site affine cut and its marked
+predecessor}\label{proof-conditional-calibration-on-two-original-sites-4a1eef18f6--1-an-actual-two-site-affine-cut-and-its-marked-predecessor}
+
+Use two independent original three-line blocks of
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14--1-integral-coordinates-from-three-physical-paths]{AP-007.20d
+§1}. On each block write \(d=U_3(0)\), \(e=U_1(0)\) for its named
+coefficient axes, so the remaining original line \(U_2(0)\) is \(d-e\).
+All statements about the axes mean the actual integral chart and its
+inverse from the zero-cut graph, not separate representatives of equal
+rank. The products of these graphs are the marked chart \(\mathbb A^4\),
+where \(\mathbb A\) is the product of the two residual one-row objects.
+Write \(a=r(\mathbb A)\), \(x=de\), \(y=ed\), \(\delta=x+y\), and
+\(W=dd\,\mathbb A\oplus ee\,\mathbb A\). Adjoin an independent
+controller with its original primitive complementary cuts \(R,R^c\), of
+ranks \(\theta,1-\theta\), respectively. A named zero half gives
+\(\theta=1/2\).
+
+Use as predecessor, with the original integral inclusions, \[
+   P=(W\boxtimes M_{\rm ctrl})
+     +\big((d-e)(d-e)\mathbb A\big)\boxtimes R .
+\] This is a fixed marked predecessor made from the original three
+lines. The last vector is \(dd+ee-\delta\); modulo \(W\) its direction
+is the primitive line \(\delta\). Thus \(P\) is primitive: on \(R^c\) it
+is \(W\), and on \(R\) it is \(W+\delta\mathbb A\), with the latter a
+direct summand in the literal integral chart.
+
+Let \(Z\) be the true elementary affine cut \[
+                        S_3^{(1)}+S_3^{(2)}\ge t                       \tag{1}
+\] on the two sites, with full controller and \(t>0\). In the actual
+pair frame \(d,e\), the sign-\(d\) magnitudes are denoted \(a_d\ge0\),
+and the sign-\(e\) magnitudes \(a_e\ge0\); the latter enter \(S_3\) with
+a minus sign. These notations specify the actual one-frame bands on
+their respective sign objects, pulled back by the zero graph. They do
+\textbf{not} assert a common scalar value of \(a_d,a_e\) on the
+residual. Modulo \(W\), the cut (1) is \(xX+yY\), with the original
+residual labels \[
+ X:\ a_d^{(1)}-a_e^{(2)}\ge t,\qquad
+ Y:\ -a_e^{(1)}+a_d^{(2)}\ge t .
+ \tag{2}
+\] Indeed the \(ee\) sector is empty and the \(dd\) sector is already in
+\(W\). In each sector the expression is an ordinary affine cut in its
+own original pair frame. This use of the split signs is valid at every
+depth by
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/intrinsic-comparison/balanced-tests-and-all-physical-flags.md\#1-binary-input}{AP-006.3
+§1} and the primitive product rule
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--1-statement]{AP-007.5c
+(1)--(2)}.
+
+Put \(C=X+Y\) generically. On \(R^c\) the terminal primitive object
+\(E=P+Z\) has quotient by \(W\) equal to \(xX\oplus yY\). On \(R\) it is
+\[
+                 \delta\mathbb A\ \oplus\ xC                          \tag{3}
+\] in the fixed integral basis \((\delta,x)\). This follows by
+eliminating \(y=\delta-x\), not by identifying \(X\) with \(Y\). In the
+raw integral image the second summand of (3) uses
+\(\Lambda X+\Lambda Y\), which need not be \(\Lambda C\). The
+conditional splitting leaves this distinction in place.
+
+\subsubsection{2. Why the global terminal is not covered by the split
+theorem}\label{proof-conditional-calibration-on-two-original-sites-4a1eef18f6--2-why-the-global-terminal-is-not-covered-by-the-split-theorem}
+
+Choose \(t\) large enough that the marginal half-normal probability of
+exceeding \(t\) is less than \(1/2\). Then \(r(X),r(Y)<a/2\): in each
+respective frame a first positive term must exceed \(t\). Hence \(C\) is
+proper. There is also a positive actual subobject of \(X\) disjoint from
+\(Y\). On site \(1\) take the original \(d\)-magnitude band \(a_d>2t\).
+On site \(2\) take the intersection of the actual pulled-back low bands
+\(a_d<t\) and \(a_e<t\). Both low bands have rank greater than half of
+the same residual object, so this intersection has positive rank by
+modularity. The primitive product \(L\) of these two indicated
+subobjects satisfies \(L\subseteq X\), since \(2t-t=t\), and
+\(L\cap Y=0\), since the second positive term in \(Y\) is strictly less
+than \(t\). Swapping the two sites gives a nonzero \(L'\subseteq Y\)
+disjoint from \(X\). These comparisons use each elementary inequality in
+its own actual sign frame, not a simultaneous magnitude law.
+
+Let \(J=E/W\) with the controller retained. For any nonzero actual
+residual subobject \(B\) define the coefficient fibre test \[
+                F_J(B)=\{v\in\mathbb Q^2:vB\subseteq J\}.              \tag{4}
+\] If \(J\) had a split presentation in two coefficient rows, \(F_J(B)\)
+would be the span of precisely those independent presentation columns
+whose labels contain \(B\). This follows by applying a rational scalar
+left inverse to the columns: a nonzero rational coefficient acts
+bijectively on the residual subobject. It is an inclusion test on actual
+subobjects, not a pointwise assignment of simultaneous Gaussian values.
+
+On \(B=L\boxtimes R^c\) the fibre is \(\mathbb Qx\), and on
+\(B=L'\boxtimes R^c\) it is \(\mathbb Qy\). On
+\(B=\mathbb A\boxtimes R\) it is \(\mathbb Q\delta\): by (3), a
+component transverse to \(\delta\) would require a nonzero rational
+multiple of \(\mathbb A\) to lie in the proper \(C\). These are three
+distinct compulsory lines in dimension two. Thus \(J\) is nonsplit. The
+full terminal \(E\) cannot be split either. In any putative split
+presentation, the full residual coefficient fibre contains \(W\) and is
+spanned by the columns having full labels. By changing the basis among
+those full columns one can put \(W\) first. The quotient by \(W\) would
+then split, a contradiction.
+
+There is nevertheless a \textbf{controller-conditional} use of the
+selected degree \(f^\circ\) of
+\hyperref[proof-an-absolute-product-degree-for-split-relations-6bdc17e7ef--1-formula-and-scope]{AP-007.20c}.
+Use its split value on each of \(R,R^c\) after removing the independent
+controller, and weight by the controller ranks. These restrictions are
+actual primitive constraints, and (3) makes the active cell nested.
+Split presentation independence holds separately on each retained cell.
+This conditional choice gives no AP-007.20c split presentation of the
+unsliced \(E\).
+
+\subsubsection{3. Absolute conditional values and exact raw
+losses}\label{proof-conditional-calibration-on-two-original-sites-4a1eef18f6--3-absolute-conditional-values-and-exact-raw-losses}
+
+In the orthonormal reference metric \textbf{of the stated \(d,e\)
+coefficient chart}, \(W,x,y\) are orthogonal, and \(\|\delta\|^2=2\). On
+\(R^c\) both the predecessor and terminal have coordinate labels, so the
+selected quotient value is zero. On \(R\) the predecessor is
+\(W+\delta\mathbb A\), and the terminal is (3) together with \(W\). By
+AP-007.20c's exact nested formula, the difference of the two absolute
+split values is \[
+                         -\tfrac12 r(C)\log2.                         \tag{5}
+\] Here and below the quotient value means the difference of the two
+selected absolute values on the primitive pair, not a new selected
+one-row origin for the quotient.
+
+In the canonical symmetric physical metric \(Q\otimes Q\),
+\(Q=(1/\sqrt3)\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)\)
+in the original \((U_1(0),U_2(0))\) axes, use its \textbf{transport} to
+the \(d,e\) axes. The off-diagonal entry then has the opposite sign. The
+quotient metric after removing the full \(W\) has matrix \[
+                 M=\begin{pmatrix}4/5&-1/5\\-1/5&4/5\end{pmatrix}
+                          \quad\text{in }(x,y).                       \tag{6}
+\] This is the Schur complement of the \(dd,ee\) block. One can perform
+the elimination on the split objects by the fixed rational shear into
+the full \(W\). Its signed index is zero: after clearing denominators
+the projection to the unchanged complementary labels and the kernel on
+\(W\) account for exactly the scalar denominator index. In the active
+cell \(\|\delta\|_M^2=6/5\), and the squared quotient norm of \(x\)
+modulo \(\delta\) is \(\det M/(6/5)=1/2\). Thus the active selected
+value is again (5), now in the \textbf{one common physical metric}, not
+in a separate orthogonal normalization for the active cell. On the
+passive cell, \((3/5)I\preceq M\preceq I\) gives the bound between
+\(\tfrac12(r(X)+r(Y))\log(3/5)\) and zero for its selected quotient
+value. No joint absolute height for the unsplit terminal has been used.
+
+The primitive quotient has rank \[
+                  \rho=(1-\theta)(r(X)+r(Y))+\theta r(C).
+\] Its unscaled raw defect at depth \(h\) is exactly \(\theta\) times
+the defect of \(\Lambda X+\Lambda Y\) in \(\Lambda C\) at that depth.
+Indeed the passive axes give a primitive image, and in the active
+quotient \(y=-x\). The same actual preimage directions give this sum
+with its raw witnesses; it is not replaced by a fresh finite-depth
+solution. If the current input is multiplied by a nonzero integer \(b\),
+write \(v=v_p(b)\). Its raw capped loss in this primitive quotient is \[
+           e_{p,h}(b)=\rho\min(h,v)+e_{p,(h-v)_+}(1),\qquad e_{p,0}=0.
+ \tag{7}
+\] This follows from the actual multiplication window in the primitive
+quotient, as in AP-007.25r. It does not assert that the background
+unscaled defect vanishes.
+
+\paragraph{A nonproduct retained part where the map comparison is
+exact}\label{proof-conditional-calibration-on-two-original-sites-4a1eef18f6--a-nonproduct-retained-part-where-the-map-comparison-is-exact}
+
+Use the original \(d\)-magnitude bands \(H_d=\{a_d\ge t/2\}\) and
+\(L_d=\{a_d<t/2\}\) in each actual common residual. Retain the primitive
+lifts of \[
+ X'=X\cap(H_d^{(1)}\boxtimes L_d^{(2)}),\qquad
+ Y'=Y\cap(L_d^{(1)}\boxtimes H_d^{(2)}).                                 \tag{8}
+\] One retains the primitive lift of the generic constrained subobject
+in (8), not a newly solved intersection after reduction. These are parts
+of the true affine cut (1). The two primitive cells are disjoint, so
+\(X'+Y'\) is a primitive direct sum under the two inclusions, including
+at the finite levels. By physical interchange of the two equal blocks
+the common rank \(u=r(X')=r(Y')\) is the same.
+
+For sufficiently large \(t\), the retained \(X'\) is positive and is
+\textbf{not} a product of two residual conditions. Choose fixed
+\(0<b_0<b_1<b_2\) such that each of the marginal \(e\)-bands
+\(a_e\le b_0\) and \(b_1\le a_e\le b_2\) has positive mass. With \(t\)
+large, both masses exceed the mass of \(H_d\), so each band meets
+\(L_d\) positively by modularity on the actual residual. On site \(1\)
+the \(d\)-bands \(t+b_0<a_d<t+b_1\) and \(a_d>t+b_2\) both have positive
+rank in \(H_d\). The first with the low second band is admitted; the
+second with the high second band is admitted; the first with the high
+second band is excluded. A product containing the two admitted boxes
+would contain the missing cross, by the primitive product rank rule.
+This proves nonproductness on the actual two-site chart without a joint
+radial assumption. It also supplies the positive and separated fibre
+witnesses from §2 for the trimmed version, with \(X'+Y'\) proper since
+it lies in two of the four radial cells.
+
+Keep the controller and these four actual radial cells as part of the
+comparison. In each cell there is at most one retained current label.
+After the \(W\) quotient, the next map is either the inclusion of that
+label or its scalar-coordinate projection off \(\delta\). Its one-row
+label persists on the image and the kernel is zero in both cases. This
+is precisely the multiset-preserving map case of
+\hyperref[proof-an-absolute-product-degree-for-split-relations-6bdc17e7ef--5-maps-and-other-origins]{AP-007.20c
+§5}, applied \textbf{inside each marked cell}. Refining a cell in a way
+that retains the same label and map preserves the calculation by rank
+additivity.
+
+The actual trimmed prime-depth loss for a coefficient \(b\) is now
+exactly \[
+                          2u\min(h,v_p(b))                            \tag{9}
+\] at every prime and depth, since the background sum is pure also on
+the active controller. For \(b=14\) this gives \(2u\) at both \(2\) and
+\(7\), and zero at other primes, at every positive depth. In the common
+metric (6), the selected conditional grade value is \[
+               (1-\theta)u\log(4/5)-\theta u\log2 .                    \tag{10}
+\] On a passive radial cell the norm squared of the one admitted axis is
+\(4/5\); on an active radial cell it is \(1/2\) after the primitive
+quotient, giving these two terms. The source of this \textbf{post-\(W\)
+map} has selected conditional value \(u\log(4/5)\) with the induced
+metric (6). Thus its collective log Jacobian, with the same actual
+\(b\)-scaled raw index, is exactly \[
+                   2u\log|b|+\theta u\log(5/8).                        \tag{11}
+\] This is the conditional value with the source metric \emph{after}
+removing \(W\), not the value obtained by measuring the source in the
+unprojected four-coefficient metric. The latter would also include the
+first projection's contribution \(u\log(3/5)\). Equations (9)--(11)
+certify the same actual retained labels and raw primitive quotient; the
+controller and radial separations do not give a new AP-007.20c degree on
+the unsplit terminal.
+
+\subsubsection{4. A unit-entry two-site obstruction to full one-row zero
+origins}\label{proof-conditional-calibration-on-two-original-sites-4a1eef18f6--4-a-unit-entry-two-site-obstruction-to-full-one-row-zero-origins}
+
+There is a separate necessary map condition on any proposed extension of
+this selected normalization. It already fails on primitive pieces
+clipped from two \textbf{original true affine sums}, using no scalar
+amplification in the preliminary coefficient map.
+
+For this calculation on both sites take the original
+\(e_0=U_1(0),e_1=U_2(0)\) axes, with \(U_3(0)=e_0+e_1\). In the residual
+chart on a site let \(A_1(s),A_3(s)\) be the actual positive original
+level-\(s\) cuts pulled back under the zero graphs. Choose
+\(s=\sigma/4\), where \(\sigma^2=2\log2\). Their intersection \(D_j\) is
+positive: both have rank \(Q(1/4)=1-\Phi(1/4)>2/5\) while the entire
+one-site residual has rank \(1/2\). This normal tail bound follows by
+\(\phi(x)\le 1/\sqrt{2\pi}<2/5\). No equality of the cuts is used. On
+two distinct sites take the actual primitive common product
+\(D=D_1\boxtimes D_2\), of rank \(d_0>0\). The pieces \[
+        e_{00}D,\qquad
+        (e_0+e_1)\otimes(e_0+e_1)\,D
+\] are primitive parts of the two original true affine cuts
+\(S_i^{(1)}+S_i^{(2)}\ge2s\) for \(i=1,3\): each local transported high
+cut lies above \(s\) on the appropriate original axis.
+
+In the \textbf{actual} four-coordinate chart of
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14--2-a-full-family-of-scalar-tests]{AP-007.20d
+§2}, apply the fixed named scalar matrix \[
+ \pi(e_{00})=e_{00},\qquad
+ \pi(e_{01})=\pi(e_{10})=\pi(e_{11})=e_{01}.
+\] It is a literal integral coefficient map in that chart, so inside the
+original one physical row it is given by the zero-graph witness maps,
+the indicated three-term addition, and the return chart; its primitive
+kernel consists of the two coefficient differences
+\(e_{01}-e_{10},e_{01}-e_{11}\). In particular no entry \(3\) was
+supplied as a row scaling. The original two clipped pieces have images
+\(aD\) and \((a+3b)D\), where \(a=e_{00}\), \(b=e_{01}\). Each
+coefficient vector extends to a unimodular basis and \(D\) has a
+primitive compatible lift. Thus both images are primitive in the same
+original one-row object; the primitiveness also follows by applying the
+chart inverse and the unit-coordinate witness. The primitive sum is
+\(aD\oplus bD\). The \textbf{raw} addition has the two-coordinate block
+\(\left(\begin{smallmatrix}1&1\\0&3\end{smallmatrix}\right)\) on \(D\).
+Its exact finite-place charge is \(d_0\log3\), with capped length
+\(d_0\) at \(3\) for every \(h\ge1\) and zero at the other primes.
+
+If one requires the AP-007.20c one-row zero origins to satisfy the
+\textbf{full AP-006.5 (5) map inequality} on these actual objects, apply
+that inequality to their ordinary scalar addition \([1\ 1]\) at the unit
+metrics on the original rows. The preliminary coefficient map \(\pi\) is
+not the map whose real norm is being tested. The input height is zero by
+additivity of the two assumed one-row origins, the output primitive sum
+is also one row and of height zero, and the kernel is zero. The top
+\(2d_0\) fractional singular-value contribution of addition is
+\(2d_0\log\sqrt2=d_0\log2\). Thus this requirement would give
+\(d_0\log3\le d_0\log2\), a strict failure by \(d_0\log(3/2)\). This
+tests admissibility of the one-row origins for additional maps; it is
+\textbf{not} a contradiction to AP-007.20c, which makes the map claim
+only if the multiset of one-row labels is preserved. Here two positive
+labels become one.
+
+\subsubsection{5. Exact controls and
+scope}\label{proof-conditional-calibration-on-two-original-sites-4a1eef18f6--5-exact-controls-and-scope}
+
+The unit-entry collapse gives Smith factors \(1,3\) directly. Exact Gram
+calculations give (6), its primitive quotient norm \(1/2\), and the
+ratio \(5/8\) in (11). The positive comparison does not imply a pure
+untrimmed sum. As a finite original-word check, make the two effective
+sites from triples of the original planes with weights \((3,2,2)\) and
+\((4,3,2)\). In the zero pair chart their positive magnitude lists are
+\((7,1,3,3)\) and \((9,1,3,5)\); in both cases the remaining native zero
+graph matrix in the complementary sign word bases is \[
+       F=\begin{pmatrix}2&1&1&1\\-1&0&-1&-1\\-1&-1&0&-1\\-1&-1&-1&0\end{pmatrix}.
+\] For true summed cutoff \(2\), generate \(X\) by
+\(f_i\otimes F^{-1}f_j\) when the first magnitude minus the second is at
+least \(2\), and \(Y\) by \(F^{-1}f_i\otimes f_j\) under the reverse
+inequality. The respective ranks are \(5,8\), the sum has rank \(12\),
+and the raw sum has Smith factors \(1^{11},4\). Thus the active
+untrimmed controller can genuinely retain extra dyadic depth in an
+original finite plane-word example. This exact integer test and 109
+mixed finite chart controls check the proof algebra; the case of
+continuous original scores uses the actual primitive bands and one-frame
+laws above, not a replacement by the finite example.
+
+The positive result is conditional on the specified marked separation,
+and the arithmetic concerns the same predecessor quotient and raw
+witnesses throughout. It neither aligns the original magnitudes globally
+nor supplies the missing unrestricted absolute degree. The obstruction
+identifies a necessary change to the selected one-row origins or to the
+proposed map class, rather than a failure of the original split theorem.
+
+\section{The exact carry coefficient on an original marked
+receiver}\label{proof-a-native-test-for-the-leblanc-carry-d56c500a67}
+
+Source:
+\texttt{research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md}
+
+\subsection{The exact carry coefficient on an original marked
+receiver}\label{proof-a-native-test-for-the-leblanc-carry-d56c500a67--the-exact-carry-coefficient-on-an-original-marked-receiver}
+
+This checks one finite normalization in Le Blanc's
+\href{https://hexagonmath.org/pdf/2612.03712v2\#page=145}{SHTUKA III,
+version 2, §28.1}, equations (28.2)--(28.4), using the PDF with SHA-256
+prefix \texttt{bdf93601bbb4}. It does not import Proposition 8.1, the
+tensor cost estimates, or a conclusion about RH. On a supplied
+chapter-65 curve and one original integer receiver lane, it recovers the
+exact integer carry and its reduction at the first contact coefficient,
+using the same array of integer returns.
+
+\subsubsection{1. The source datum and its original marked
+lane}\label{proof-a-native-test-for-the-leblanc-carry-d56c500a67--1-the-source-datum-and-its-original-marked-lane}
+
+The pertinent source step starts with the actual integers
+\(w,U_1,U_2,U_3\) and their congruence \(w=\sum_i U_i\bmod q^N\), where
+\(q\) is the digit prime. It retains the integer \[
+             C_{\rm int}=(w-U_1-U_2-U_3)/q^N
+\] before reducing a sharing identity at a different test prime \(p\).
+In (28.4) it reads this integer from the linear coefficient of the
+pulled-back framed graph equation, divided by \(q^{N+1}\). The datum is
+not the class of \(w-\sum_iU_i\) modulo \(q^N\), which is already zero.
+
+Use the actual repaired OR3/K carrier of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/gluing-overlapping-marked-receivers.md}{the
+integral overlap calculation}, §§1--3, blob
+44492ef842b47e5fdaaaeabf69c32f60d2f75934. Denote its primitive free
+integral return module by \(F_{\rm ret}\). Its projected kernel moves
+\(a_0\) at receiver 0 by \(7g\), \(f_1\) at receiver 1 by \(126g\), and
+the independent \(b\)-reading freely. Thus \[
+                      \lambda=f_1-18a_0:F_{\rm ret}\longrightarrow\mathbf Z
+\] is an integral functional of the return. The half-port \(a_0\) is an
+integral stable-lattice reading, not division in a residue ring. This
+functional combines two named receivers; it is not a single raw receiver
+globally. Let \(X_1\) be the actual return of the supported stable
+\(D_4\) row at receiver 1, with \(f_1=1\) and probes zero, as recorded
+in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/different-receiver-overlaps-and-the-cycle-obstruction.md}{the
+marked cycle proof}, §3, blob 1ef45d2bd90def6142dd174dc1e9191a8501db21.
+The other receiver slots of this witness are zero. In particular
+\(\lambda(X_1)=1\).
+
+Write the four fixed integer array entries \(w,U_1,U_2,U_3\) on this
+same primitive lane: the entry \(u\) is \(uX_1\), represented by
+\(uD_4\) in its supported slot. Apply the integral row \([1,-1,-1,-1]\)
+to the returns. Its output is \(x=aX_1\), where \(a=w-\sum_iU_i\). On
+this lane the condition \(q^N\mid a\) is exactly a literal native raw
+sharing test: require the copy with return \(x\) to share receivers 0
+and 1 with a zero-return copy at depth \(q^N\), with all probes zero.
+Such sharing preserves both readings forming \(\lambda\), so forces
+\(\lambda(x)=0\bmod q^N\). Conversely, if \(q^N\mid a\), the actual
+supported row \(aD_4\) at receiver 1 reduces to zero, receiver 0 is
+already zero, and it matches the literal zero witness. This converse is
+specific to the stated primitive lane; divisibility of one functional on
+all of \(F_{\rm ret}\) need not imply raw sharing.
+
+\subsubsection{2. The exact coefficient with the supplied Witt
+operations}\label{proof-a-native-test-for-the-leblanc-carry-d56c500a67--2-the-exact-coefficient-with-the-supplied-witt-operations}
+
+Apply the covariant coefficient-algebra functor \(\Gamma(\lambda)\) of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/manuscript/65-witt-frobenius.md\#cp103-w-one-integral-object-and-two-modifications}{CP103-W},
+chapter blob e8dd37b8bd0fb376465ddcfb0ebfdaa105bb8188, to the native
+free return lattice, not to a quotient tag with torsion. Its
+power-series generator sends \(H_x\) to \(H^{\lambda(x)}\). For a single
+common specialization choose the original Witt unit \(H(T)=(1-T)^{-1}\),
+which is defined integrally at every prime. Put \(H_a=H^{\lambda(x)}\),
+where \(a=\lambda(x)\). Write \(F_a=H_a^{-1}\) in the reciprocal,
+determinant convention of the source.
+
+At Laurent parameter \(1\), the original marked power operation of
+chapter 65 is \(B_q(1)H_a=H_a^q\); its marked substitution is
+\(V_q^*H_a=H_a(T^q)\). Consequently the quotient of these two supplied
+operations has the framed-graph form on this curve: \[
+          \frac{B_q(1)H_a}{V_q^*H_a}
+               =\frac{F_a(T^q)}{F_a(T)^q}.
+\] The substitution has constant term one and no linear term. Since
+\([T]H_a=a\), it follows over \(\mathbf Z\) that \[
+        [T]\frac{B_q(1)H_a}{V_q^*H_a}=qa .
+\] On the native matched sublattice \(q^N\mid a\), its exact quotient by
+\(q^{N+1}\) is \(a/q^N=C_{\rm int}\). This recovers (28.4) at the level
+of the selected coefficient and integer normalization, independently of
+Artin--Hasse or a cost identity. The division is an integer operation on
+the matched sublattice before reduction; it is not cancellation in a
+ring modulo \(q^h\).
+
+The same curve recovers the first residue digit. If
+\(a=q^N C_{\rm int}\), Frobenius in \(\mathbf F_q[[T]]\) gives \[
+        \overline{F_a}=(1-T^{q^N})^{C_{\rm int}},
+       \qquad [T^{q^N}](1-\overline{F_a})=\overline{C_{\rm int}} .
+\] All lower nonconstant coefficients vanish. Negative integers are
+allowed, since inverses of series with constant term one commute with
+reduction. Thus the original one coefficient before reduction recovers
+the entire integer, and the first contact coefficient after reduction
+gives just its first digit. They come from the same labelled integer
+array. Reducing the exact linear coefficient modulo \(q^{N+1}\) erases
+it; reduction modulo \(q^{N+1+r}\) gives the carry modulo \(q^r\). For a
+finite carry alphabet, the latter determines the integer exactly if
+reduction modulo \(q^r\) is injective on that alphabet, for example if
+\(q^r\) exceeds its diameter.
+
+This calculation does not identify our full curve with the source's
+Artin--Hasse frame. At weight one the dilation modification also has
+multiplier \(q\) at parameter \(1\), so the coefficient does not, by
+itself, distinguish the two chapter-65 modifications. The result is a
+marked implementation of one coefficient using the chosen operations.
+
+\subsubsection{3. A literal two-prime hostile
+control}\label{proof-a-native-test-for-the-leblanc-carry-d56c500a67--3-a-literal-two-prime-hostile-control}
+
+Take \(q=7,N=2\), test prime \(p=2\), and use centered representatives
+\((U_1,U_2,U_3)=(1,1,0)\). Use \(w=51\) in one original array and
+\(w=100\) in another. All the named raw integer rows reduce to the same
+rows at depth \(7^2\), since the change in \(w\) is \(49D_4\). Both
+arrays meet the literal receiver-\(0,1\) sharing test. The signed
+differences are \(49X_1,98X_1\); the exact linear coefficients are
+\(343,686\); the carries are \(1,2\). The reduced graph truncations
+below \(T^{49}\) also agree. Nevertheless the two integer carries give
+different residues at the test prime \(2\). Reducing the identity
+\(w=U_1+U_2+U_3+49C_{\rm int}\) at \(2\) cannot be replaced by omitting
+the carry.
+
+More generally changing the raw entry \(wX_1\) by \(q^{N+r}X_1\) on this
+same lane preserves the raw \(q^{N+r}\) observation and the reduced
+graph below order \(q^{N+r}\), but changes the carry by \(q^r\), nonzero
+modulo any distinct test prime. This is a failure of recovering the
+test-prime label from a fixed amount of digit-prime data, not a
+contradiction to the coefficient that the source kept. The small-prime
+fixture tests only the finite normalization and makes no assertion about
+the source's requirement of a sufficiently large digit prime in its
+priced estimates.
+
+The exact replay tested 584 literal scalar membership residues by the
+two actual weighted receiver changes \(7g,126g\), 11,096 reduced
+binomial coefficients (including negative exponents), 1,045 coefficient
+reductions at successive depths, and 44 distinct-prime hostile controls.
+These are bounded checks of the stated lane formulas, not a
+recomputation of the full signed return matrix.
+
+\subsubsection{4. What is still
+missing}\label{proof-a-native-test-for-the-leblanc-carry-d56c500a67--4-what-is-still-missing}
+
+The bridge uses the supplied chapter-65 Witt functor and a named return
+functional already available on the fixed carrier. It does not construct
+an intrinsic placement of the carry at \(D\) in either foundation. The
+source uses its full central tuple to determine the copy of the exact
+carry. Its \(H\)-bound charges that copy on the original array; its
+\(J\)-bound first forgets the exact carry, clips the copy carrying
+\(y\), and then uses the equality of costs for the two different shared
+values \(w,w'\) in the common independent context of §28.2. That cost
+equality is not a local bijection preserving the original share tuple.
+Our coefficient calculation does not supply that independence, the
+normalized cost identity or the same marked \(H,J\) estimates. These, as
+well as a genuinely intrinsic placement of the integer reading before
+reduction, would be required for any further transfer. No analytic
+consequence of Proposition 8.1 is asserted.
+
 \chapter{Bibliography and references}\label{bibliography}
 
 \section{Bibliography and provenance · AP-007 rebuild
@@ -60243,6 +61139,14 @@ atlas}. A transfer claim should name its actual source, retained maps,
 local depths and real normalization. The cited primary texts and source
 metadata are not a blanket independent audit of any upstream proof, or a
 priority claim for the project's uses.
+
+\textbf{{[}R27{]}} Antoine-Auguste Le Blanc,
+\href{https://hexagonmath.org/pdf/2612.03712v2\#page=145}{\emph{Arithmetic
+differentials and Weil positivity}, SHTUKA III, version 2}, §28.1
+equations (28.2)--(28.4). The carry comparison in this edition recovers
+the stated finite coefficients using an original marked receiver and the
+supplied Witt operations. It does not import the source's tensor cost
+estimates or assert a proof of RH.
 
 \backmatter
 \end{document}

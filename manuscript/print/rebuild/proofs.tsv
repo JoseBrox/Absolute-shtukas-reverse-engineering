@@ -147,7 +147,7 @@ research/foundations-rebuild/error-terms-for-a-nonprimitive-cut-grid.md	Exact fi
 research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md	Lower Smith tails for the actual cut in a common frame
 research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md	Signed repair, incidence marks and the chain norm
 research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md	Sublinear assembly of actual marked power cuts
-# part: Shared presentation and integral-comparison prerequisites
+# part: Shared presentations and integral comparisons
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests
 research/intrinsic-comparison/ordinary-reductions-from-positive-volumes.md	Ordinary prime-power reductions
@@ -178,3 +178,6 @@ research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md	
 research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md	An exact two-prime tradeoff in the critical rectangular cuts
 research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md	Collective determinants by releasing one original word slot
 research/foundations-rebuild/an-absolute-calibration-for-one-marked-clipped-quotient.md	An absolute calibration for one marked clipped quotient
+research/foundations-rebuild/the-prime-three-rate-on-the-critical-face.md	The third prime on the critical rectangular face
+research/foundations-rebuild/conditional-calibration-on-two-original-sites.md	Conditional calibration on two original sites
+research/foundations-rebuild/a-native-test-for-the-leblanc-carry.md	The exact carry coefficient on an original marked receiver
