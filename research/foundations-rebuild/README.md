@@ -211,6 +211,9 @@ The [critical slope calculation](the-prime-seven-rate-at-a-critical-endpoint-slo
 
 On the [critical two-endpoint windows](exact-two-prime-tradeoff-on-original-rectangles.md), shifting the supported profile trades an exact unit of loss at $7$ for two at $2$. A [collective metric comparison](collective-metric-change-by-releasing-one-slot.md) retains the original prime images and controls the real change for fixed lists of literal linear cuts. No unrestricted mixed determinant follows.
 
+[One clipped marked quotient](an-absolute-calibration-for-one-marked-clipped-quotient.md) has both an absolute reference in a selected split degree and exact raw prime-depth scaling on the same named inputs. The construction is particular to its nested sign-split pieces.
+
+
 
 
 

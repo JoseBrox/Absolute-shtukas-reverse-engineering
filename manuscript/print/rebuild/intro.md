@@ -93,6 +93,8 @@ The [exact slope comparison](../../../research/foundations-rebuild/the-prime-sev
 
 On the critical supporting segment, the [two-prime comparison](../../../research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md) computes the opposite changes at $2$ and $7$ on the full original endpoint rectangles. The [slot-release estimate](../../../research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md) bounds real metric change for fixed lists of literal finite original cuts, including quotients with a primitive predecessor. Its fixed-label hypothesis cannot simply be dropped, and the result does not specify a common absolute degree for the rebuilt chart.
 
+For [one original clipped quotient](../../../research/foundations-rebuild/an-absolute-calibration-for-one-marked-clipped-quotient.md), a nested presentation of the actual sign-split predecessor and the third mark gives an absolute reference in the selected split degree. The relative covariance comparison and the literal capped prime formula use that same target. This does not identify the selected split normalizations with a general admissible degree.
+
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 
 ## 6. Sources and edition convention
