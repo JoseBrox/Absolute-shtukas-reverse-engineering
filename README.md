@@ -77,6 +77,8 @@ The [two-filtration comparisons](research/foundations-rebuild/README.md#selectin
 
 For [one common frame](research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md), the actual cut now has enough control of its prime-power indices to compare groups of rows without a linear loss per copy. This does not yet extend to independently recoded frames. The [literal pivot example](research/foundations-rebuild/prime-by-prime-pivots-need-not-balance-together.md) explains why solving the matching problem separately at each prime is not a substitute.
 
+For the [actual marked power cuts](research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md), the loss from assembling subexponentially many prescribed row groups is now negligible even when the input frames differ. Comparing the losses **within** those same groups with their real determinants remains open.
+
 ## Original marked faces
 
 The [one-face comparison](research/intrinsic-comparison/sixteen-letter-cyclic-marked-face.md) carries parity and a three-class cut around all three pairings. A [split of the positive root](research/intrinsic-comparison/sixteen-letter-two-endpoint-fine-cut.md) now carries a fixed fine cut at both endpoints. With [two cutoffs at both endpoints](research/intrinsic-comparison/sixteen-letter-two-endpoint-fine-cuts.md), rank nine is sufficient and minimal in the stated class; rank eight can still preserve both root cuts alone.

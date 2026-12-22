@@ -201,6 +201,8 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 - [The same blocks at the primes and over the reals](prime-and-real-costs-on-the-same-blocks.md) cost sublinearly on literal full powers. [Actual one-cut images in one common frame](smith-tails-for-a-cut-in-one-common-frame.md) still have sufficiently few small Smith exponents after cutting, without assuming prime-unit greedy bases.
 - [Balanced pivots at individual primes](prime-by-prime-pivots-need-not-balance-together.md) can fail to balance together. [Signed combination after forgetting an incidence](signed-repair-and-the-row-incidence-marks.md) can remove the divisor, but a signed chain table needs its own real norm estimate.
 
+[Sublinear assembly on the original power cuts](assembling-the-blocks-of-an-actual-power-cut.md) now holds without a common frame. The proof uses the cap where each conditional prime sample has exponentially short raw image, and its actual row projections. The missing term is a determinant estimate **within** the chosen blocks at the required profiles.
+
 ## How it meets the native project
 
 The interface is an explicit comparison preserving the words, named cuts and maps, their integral lattices and real readings. Agreement of a scalar, a pair law, or a numerical rank is not a map preserving those data. Use the [native calibration tests](../../mailbox/research-ledger.md#concrete-acceptance-tests-for-the-first-definition-rebuild) to check a proposed transfer. The earlier conditional source-comparison results, including AP-006, remain in [intrinsic comparison](../intrinsic-comparison/README.md); the rebuild uses some of them as dependencies, not as conclusions it has already proved.

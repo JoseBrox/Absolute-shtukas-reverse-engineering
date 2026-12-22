@@ -146,6 +146,7 @@ research/foundations-rebuild/prime-by-prime-pivots-need-not-balance-together.md	
 research/foundations-rebuild/error-terms-for-a-nonprimitive-cut-grid.md	Exact finite errors in a nonprimitive cut grid
 research/foundations-rebuild/smith-tails-for-a-cut-in-one-common-frame.md	Lower Smith tails for the actual cut in a common frame
 research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md	Signed repair, incidence marks and the chain norm
+research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md	Sublinear assembly of actual marked power cuts
 # part: Shared presentation and integral-comparison prerequisites
 research/intrinsic-comparison/volumes-of-linear-systems.md	Well-defined volumes of presented systems
 research/intrinsic-comparison/geometry-from-prime-power-tests.md	Additive geometry from prime-power tests

@@ -688,6 +688,8 @@ When a group of rows has been replaced by its projection, joining the projected 
 
 A related [basis example](prime-by-prime-pivots-need-not-balance-together.md) has a balanced choice of integral unit pivots at each prime separately but none that works at every prime. [Subtracting two witnesses](signed-repair-and-the-row-incidence-marks.md) gives a unit only after forgetting which column saw which row. This is why the distinction between an actual signed witness and its unmarked scalar output matters.
 
+[The assembly estimate](assembling-the-blocks-of-an-actual-power-cut.md) also holds when the actual power cut has incompatible input frames. At a fixed prime, the proof chooses a reduction depth separately for each local sample. Just below its predicted deficit, the cut has exponentially little image to project. Adding the lengths of subexponentially many original projections then costs negligibly in the large power. This removes the cost of joining the row groups; bounding the prime losses already inside each group by its own real determinant is still open.
+
 ## Returning to the sixteen letters
 
 A bit lies in $`\mathbb F_2=\mathbb Z/2\mathbb Z`$. Fix one of the four bits of a letter. The others run through $`D=\mathbb F_2^3`$. On $`V=\mathbb Z^D`$ put, for a linear form $`a:D\to\mathbb F_2`$,

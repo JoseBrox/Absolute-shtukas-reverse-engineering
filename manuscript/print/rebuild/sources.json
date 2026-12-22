@@ -4,11 +4,11 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 17649,
+      "bytes": 17773,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "7342fa9e5220fe672ed05ec36f448e61110f764310b4f0081833daa027cc06de"
+      "sha256": "9a7d064b5207fdb766d6a1f48f14bded44293677f5d17301e7db4abc0bc7f7c0"
     },
     {
       "bytes": 18770,
@@ -1269,6 +1269,15 @@
       "sha256": "056dbe94debc7c7d259086ddfb6ca22eb5b174a19eb5d20dcd7a7e6473c92589"
     },
     {
+      "bytes": 8103,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md",
+      "scope": "repository",
+      "sha256": "09264393805a0fd3086a44cd2d7538ea4df1b724bbd764d68db824e9838061f9"
+    },
+    {
       "bytes": 16172,
       "kind": "proof",
       "matches_navigation_revision": true,
@@ -1323,16 +1332,17 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "2d240c1a05a74a8be1b4048d36d2b9b91e6879ffbbf57488385419e25e71c9f9",
-    "manuscript.pdf": "8ba3ede27c8b556c98835f02d76ed26cbf65add745b3dc139f263038bcf1a68a",
-    "manuscript.tex": "a6481f6072fd06a0db3308c6187a421b6740cd557484e8a066c0f5546fdb85e8"
+    "combined.md": "5897835d895283d94daa92125940a3c4cf3b04e7f8836ab8453a8d8ce16db36b",
+    "manuscript.pdf": "447d24040c722b4fb6adddfa52f4c6b35788d722dbcac7a36c58bfa2460eedb6",
+    "manuscript.tex": "387344279b0dead06cd07a1df3457b690b26544c5a0e7d434b61b2c2f8f0e0bd"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "245ebd1c5f910f8dc8d4ba14ad9de9369e1be8b6fc2dc33eb7076c9c18bfcc67",
+  "source_digest": "13b011c60a780a6a8f4c26ccf48372e6e7770329148145312603cd6ff8eb37c6",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
+    "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/error-terms-for-a-nonprimitive-cut-grid.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
