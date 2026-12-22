@@ -91,6 +91,8 @@ For the original three half-line directions the [collective volume theorem](../.
 
 The [exact slope comparison](../../../research/foundations-rebuild/the-prime-seven-rate-at-a-critical-endpoint-slope.md) and [elementary magnitude obstruction](../../../research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md) delimit two natural transfers: from summed cuts to separate windows, and from collective Boolean cuts to the original affine score flags. The latter rules out using the original zero-cut graphs to align all positive magnitudes. It does not rule out a comparison using different marked constructions.
 
+On the critical supporting segment, the [two-prime comparison](../../../research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md) computes the opposite changes at $2$ and $7$ on the full original endpoint rectangles. The [slot-release estimate](../../../research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md) bounds real metric change for fixed lists of literal finite original cuts, including quotients with a primitive predecessor. Its fixed-label hypothesis cannot simply be dropped, and the result does not specify a common absolute degree for the rebuilt chart.
+
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 
 ## 6. Sources and edition convention

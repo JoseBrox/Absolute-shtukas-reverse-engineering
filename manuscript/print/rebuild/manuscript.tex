@@ -493,6 +493,16 @@ affine score flags. The latter rules out using the original zero-cut
 graphs to align all positive magnitudes. It does not rule out a
 comparison using different marked constructions.
 
+On the critical supporting segment, the
+\hyperref[proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773]{two-prime
+comparison} computes the opposite changes at \(2\) and \(7\) on the full
+original endpoint rectangles. The
+\hyperref[proof-collective-metric-change-by-releasing-one-slot-ebee803676]{slot-release
+estimate} bounds real metric change for fixed lists of literal finite
+original cuts, including quotients with a primitive predecessor. Its
+fixed-label hypothesis cannot simply be dropped, and the result does not
+specify a common absolute degree for the rebuilt chart.
+
 In particular, the reconstruction does not at present imply a general
 sharp mixed determinant theorem, a presentation-independent absolute
 real degree, the integral sixteen-letter comparison with all original
@@ -58939,6 +58949,606 @@ carrier. It checks 1,668,337 cell cases, 63,737 attainable addition
 outputs, 21,765 scaled witness pairs, 2,346 path endpoint fibres and
 130,590 two-sign tests. The stationary-slope cost was reviewed
 algebraically, not tested over all networks or all menus by this replay.
+
+\section{An exact two-prime tradeoff in the critical rectangular
+cuts}\label{proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773}
+
+Source:
+\texttt{research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md}
+
+\subsection{An exact two-prime tradeoff in the critical rectangular
+cuts}\label{proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773--an-exact-two-prime-tradeoff-in-the-critical-rectangular-cuts}
+
+On the critical three-pair chart, there is a one-parameter family of
+supporting profiles. Moving along it decreases the loss at \(7\) and
+increases the loss at \(2\). The formulas below concern the full raw
+images of the original endpoint windows, not just the indices of
+selected independent witnesses. They hold even without testing label
+frequencies.
+
+\subsubsection{1. The chart and the
+statement}\label{proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773--1-the-chart-and-the-statement}
+
+Use the
+\hyperref[proof-sharp-score-transport-in-a-three-pair-cycle-2fef5d2c6d--6-at-the-boundary-the-geometric-section-can-overstate-the-prime-loss]{critical
+arithmetic variant} of AP-007.25m. On the right, take \(0<t_1<t_2<t_3\),
+\(d=t_2-t_1\), \(b_j^-=e_j\), and \[
+ b_1^+=(1,2,0)^t,\qquad b_2^+=(1,1,1)^t,\qquad b_3^+=(1,0,3)^t .
+\] The right scores are \(S_1+t_j\) on the plus columns, \(S_3-t_j\) on
+the first two minus columns, and \(S_2-t_3\) on the third. The right
+directions \(S_1,S_2,S_3\) are the original pairwise opposite scores of
+AP-007.20d. Write \(P_j=\{S_1\ge-t_j\}\), \(R_j=\{S_3\ge t_j\}\), and
+\(H_{12}=P_2\cap R_1,\ H_{23}=P_3\cap R_2\).
+
+The left scores are \((S_1+U,S_2-U,S_3-V,S_1+V)\) on the four columns of
+\(C(q_r)=(e_1,e_2,e_1+e_2,e_1+q_re_2)\), with \(V>0\) and \(U>V+d/2\).
+On both left companions of the first right pair, add \((d/2,d/2,0,d)\).
+Those two companions are called high; the other four are called low. The
+high center is \(d/2\); the low center is zero. Set \(q_{2+}=7\) and
+\(q_r=2\) otherwise. Write \(X,Y\) for the right and left scores of an
+original label, including their specified shifts. The right and left
+copies of a score use separate supports. Their Gaussian standard
+deviations are \(\sigma_R,\sigma_L\), respectively. Put \[
+ a_j=\Phi(t_j/\sigma_R),\qquad a_V=\Phi(V/\sigma_L),\qquad
+ a_H=\Phi((V+d/2)/\sigma_L),\qquad C=(a_2-a_1)a_V .
+\] Here \(\Phi\) is the standard normal distribution function, and
+\(m=6\) is the number of coefficient rows.
+
+Let \(\alpha_R^0,\alpha_L^0,\rho^0\) be the original strict section's
+normalized endpoint means and individual profile. These are obtained by
+weighting its primitive source pieces by rank divided by \(m\). Write
+\(h=(1+,4)\), \(\ell=(2+,4)\). For \(0\le\theta\le C\) put \[
+ \alpha_R^\theta=\alpha_R^0-d\theta/m,\qquad
+ \alpha_L^\theta=\alpha_L^0+d\theta/m,\qquad
+ \rho^\theta=\rho^0+\theta(e_h-e_\ell)/m.
+\] Use the original coefficient words in \(N\) disjoint copies. In each
+word take the two actual marked cuts requiring the right and left score
+sums to be at least \(N(\alpha_R^\theta-\eta_N)\) and
+\(N(\alpha_L^\theta-\eta_N)\), respectively, with
+\(\eta_N\to0,\ \eta_N\ge2N^{-1/8}\). Optionally require each original
+label frequency to be within \(\eta_N\) of \(\rho^\theta\). Let
+\(e_{p,n_N}\) be the depth times the actual geometric image rank minus
+the length of its raw image, as in
+\hyperref[proof-rectangular-cuts-at-one-supporting-direction-5793f31731--1-statement]{AP-007.24c
+§1} at \(n_N=\lceil N^{5/4}\rceil\). Then \[
+ \boxed{\quad
+ \lim_N\frac{e_{2,n_N}}{N6^{N-1}}=a_H+(2-a_2)a_V+2\theta,\qquad
+ \lim_N\frac{e_{7,n_N}}{N6^{N-1}}=a_2a_V-\theta.
+ \quad}                                                               \tag{1}
+\] The same result holds in the padded exact-type orbit specified in §6
+below. The profile \((\alpha_R^\theta,\alpha_L^\theta,\rho^\theta)\) is
+a supporting profile for the normalized geometric volume at the critical
+score.
+
+\subsubsection{2. A section realizing the selected
+profile}\label{proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773--2-a-section-realizing-the-selected-profile}
+
+Choose an interval subband of \(H_{12}\) in its \(S_1/S_3\) frame of
+rank \(\theta/a_V\); normal continuity gives every such rank. On its
+product with \(P'_L=\{S_1\ge -V\}\), transfer the selected primitive
+source cut from \(\ell\) to \(h\) as in AP-007.25m §6. The removed and
+inserted total scores coincide there. Their separate endpoint difference
+is \((-d,+d)\), and exactly the displayed individual label weights
+change. The new section remains generically invertible. It gives an
+affine lower bound on geometric volume under endpoint scaling and
+individual shift perturbations, by integrating its own cuts. Equality at
+the critical score proves the supporting assertion.
+
+For the determinant calculation write
+\(x=(1,0)^t,\ y=(1,2)^t,\ z=(1,7)^t\). On the cell the three right
+directions are \(e_1,b_{2+},b_{3+}\); their strict left pairs are
+\((x,y),(x,z),(x,y)\). Replace only \(b_{2+}\otimes z\) by
+\(b_{1+}\otimes y\). In the actual right basis \[
+ b_{1+}=-e_1/3+2b_{2+}-2b_{3+}/3 .
+\] The determinants are \(252=2^2 3^2 7\) and \(144=2^4 3^2\),
+respectively. At \(2\) and \(7\) the right inverse is integral and the
+other original witnesses on the cell give the indicated elementary
+subtractions. The uncapped indices of the nominal section are \[
+ \delta_2=a_H+(2-a_2)a_V,\qquad \delta_7=a_2a_V ,
+\] using the
+\hyperref[proof-exact-prime-rates-for-asymmetric-marked-cuts-38e466b54f--1-one-shifted-section]{one-end
+asymmetric section} and the right unit determinants at these two primes.
+The new section has respective indices
+\(\delta_2+2\theta,\delta_7-\theta\).
+
+In disjoint powers, use this section and intersect each primitive source
+word with the original rectangles and any prescribed frequency
+conditions before applying its coefficient. The rank-weighted one-slot
+score and label mixture gives the claimed means and profile. It is a
+finite mixture of conditional Gaussian laws with finite second moments,
+including the selected interval. The slots are disjoint, so the omitted
+rank under these tests is \(O(MN^{-1/2})\), \(M=6^N\), by the variance
+bound. Shrinking the source costs at most \(n_N\) times the omitted rank
+in image length. The section before shrinking has its full rank \(M\),
+and its uncapped tensor-map index is \(N6^{N-1}\) times its one-slot
+index by
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--1-statement]{AP-007.5c}.
+The admitted part is contained in the full original image. This proves
+the upper limits of (1) and the near-full geometric rank.
+
+\subsubsection{3. Calibrating two scalar prices at the
+tie}\label{proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773--3-calibrating-two-scalar-prices-at-the-tie}
+
+Write the original total score as \(Z=X+Y\). At \(7\) multiply
+\textbf{both} original columns in \(\mathcal H=\{(1+,4),(1-,4)\}\) by
+\(7\); at \(2\) multiply \textbf{only} \(\ell\) by \(4\). Denote the two
+integral arrays by \(B'_7,B'_2\). The scores and geometric flags do not
+change; the generating standard columns \(b_j^-\otimes e_i\) for
+\(i=1,2\) are unscaled. The scalar large-dilation losses are \[
+ \Delta_7(B'_7;Z)=\delta_7+a_H,\qquad
+ \Delta_2(B'_2;Z)=\delta_2+2a_2a_V .                                  \tag{2}
+\] The nominal section on the priced columns supplies the upper bounds
+by applying the
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--1-statement]{one-cut
+formula} and the same section concentration.
+
+For the lower bounds, project the charge in
+\hyperref[proof-the-prime-loss-of-a-whole-flag-2ff9a0eaa2--1-statement]{AP-007.23e}
+simultaneously into the receiving right groups. Use their actual strict
+right inverse, integral at these two primes. Trim each receiver to its
+score \(X_s\ge\varepsilon\), and in receiver \(2+\) remove the strip
+\(P_1\cap\{0\le S_1+t_1<\varepsilon\}\) from it. This leaves the
+\(H_{12}\) tie present. These are primitive bands commuting with the
+receiver's right score cuts.
+
+All off-right incoming projections have a positive compensated score
+margin on the trimmed receivers, except for \(h\to 2+\) on \(H_{12}\).
+Within a class and from low to high the left lag is nonpositive, and a
+negative right source into a trimmed receiver has right gain at least
+\(\varepsilon\). From high to low, labels other than 4 lag by at most
+\(d/2\). The only critical left-four deliveries outside \(H_{12}\) have
+right gains \(d+2(S_1+t_1)\) on \(P_1\) into \(2+\), and
+\(d+2(-S_1-t_2)\) on \(H_{23}\) into \(2-\). The gained amount into
+\(3+\) from these high sources is at least \(t_3-t_1>d\). On the
+original \(R_3\) graph, \(b_{1+}=e_1+2e_2\) uses only the actual minus
+witnesses 1 and 2, and the source depth is at least \(t_3-t_1\). These
+are the sector projections of AP-007.25m §6. A uniform positive margin
+on the trimmed receivers puts each such term in the \textbf{preceding
+primitive} receiver grade for sufficiently fine meshes.
+
+At the exact tie the projected priced source is already in the receiving
+\textbf{raw} image at the same score. The right projection coefficient
+is \(2\); the left identities are \[
+ 14y=4z+10x\quad\text{over }\mathbf Z_7,\qquad
+ 2y=(4z)/7+(10/7)x\quad\text{over }\mathbf Z_2 .
+\] On that same left \(S_1\) input, the receiving left column 1 has
+score higher than receiving left column 4 by \(U-V>0\). Thus the
+identities apply at every depth on the full left input cuts, not only
+their positive sections.
+
+For precision, in a finite decreasing threshold list, the projected
+primitive flags are precisely the receivers' own primitive flags: the
+nominal positive-right section gives the generic direct sum, and the
+receiver coordinates and band projections are integral at the prime in
+question. The preceding primitive term projects onto the preceding
+receiver grades. For every grade except the first, the incoming-term
+inclusions give a surjection from the whole charged quotient onto the
+direct sum of the trimmed receiver quotients. Conditional left graded
+lengths are calculated at finite depth by subdividing each receiving
+right band into primitive score bands, applying AP-007.5c, and refining
+by rank-strip continuity. The left levels under this integral are the
+common list translated by the receiving right score. Use nested finer
+lists with expanding ends, taking the depth limit for each list. By
+AP-007.23e and monotone convergence the corresponding left charge
+integrals recover the one-end scalar losses. The omitted top grade tends
+to zero: each left strict section has an inverse after multiplication by
+a fixed prime power. At levels above its center the strict source cuts
+are a direct subsum, so the same power kills the quotient for the graded
+output at that upper cut; below the center the full strict section
+already suffices. The resulting uniform bound by a constant times the
+top-cut rank tends to zero under the right integral. Finally remove the
+trims. By
+\hyperref[proof-the-entire-prime-loss-of-a-basis-of-cuts-f3c09922ef--1-statement]{AP-007.23c}
+the one-end losses equal the strict indices. At \(7\) the price adds one
+unit per high-left-four rank, with total \(a_H\); at \(2\) it adds two
+units per low tied rank, \(a_2a_V\). This proves (2).
+
+\subsubsection{4. The endpoint windows force the needed count
+bounds}\label{proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773--4-the-endpoint-windows-force-the-needed-count-bounds}
+
+No separate frequency assumptions are needed for the following
+leading-order estimates. At \(7\) set \(D=X+d1_{\mathcal H}\),
+\(A=\alpha_R^\theta\), \(G=\mathcal H\); at \(2\) set \(D=Y+d1_\ell\),
+\(A=\alpha_L^\theta\), \(G=\{\ell\}\). In either case \[
+ \frac{J(Z+sD)}m=\mu+s(A+d\rho_G^\theta)+O(s^2)
+ \quad(s\downarrow0),\qquad \mu=J(Z)/m.                               \tag{3}
+\] The displayed linear term is independent of \(\theta\).
+
+For the first direction, \(Z+sD=(1+s)X+Y+sd1_{\mathcal H}\). Both high
+companions receive the same fourth-label increase, so their lag to the
+low companions is at most \((1+s)d\), exactly the minimum adjusted
+high-to-low right gain. For sufficiently small \(s\) the fourth left
+score remains below left score 1 in the same frame; hence the nested
+rational column change remains valid. The old strict right domains with
+the full left flags suffice by the AP-007.25m transport test. Within a
+high left flag the shifted fourth label outside its old section can
+enter only within a score interval of length \(sd\) above the old
+center, on a band of rank \(O(s)\). Below that interval the old section
+already fills; above it all admitting inputs lie in the old section.
+Thus the volume exceeds that of the affine section by \(O(s^2)\).
+
+For the second direction divide by \(1+s\) and write the score as
+\(wX+Y+\beta1_\ell\), \(w=1/(1+s)\), \(\beta=d(1-w)\). Let
+\(\widetilde F(t)\) use the old strict right domains with full left
+companions. Its excess over the affine section is \(O(\beta^2)\) by the
+same fourth-label strip calculation. The high-to-\(2+\) delivery from
+\(P_1\) is safe and the one on \(H_{12}\) ties: the adjusted left lag is
+at most \(d-\beta=wd\). Transfers to \(3+\) and through \(R_3\) keep a
+fixed spare margin for \(w\) near one. The only possible excesses are
+the \(H_{23}\) high delivery into \(2-\) on
+\(0\le -S_1-t_2<\beta/(2w)\), and the boosted \(2+\) delivery into
+another low group on \(-\beta/w<X_{2+}<0\). Their original source bands
+have total rank \(O(\beta)\), and the score penetration is at most
+\(\beta\). Their images are in a fixed subspace \(K\) of rank
+\(O(\beta)\), so the full flag lies inside
+\((\widetilde F(t)+K)\cap\widetilde F(t-\beta)\). Modularity and
+integration bound its excess over \(\widetilde F\) by \(\beta r(K)\).
+This proves (3).
+
+Fix \(\chi>0\). In an original word admitted to the two endpoint cuts
+with more than \(N(\rho_G^\theta+\chi)\) occurrences of \(G\), the
+tilted score sum is at least \[
+ N\bigl(\mu+s(A+d\rho_G^\theta)+sd\chi-(2+s)\eta_N\bigr).
+\] Choose fixed small \(s>0\) using (3). Eventually this threshold is
+above the tilted output mean by \(cN\) with \(c>0\). The actual
+primitive input inclusion holds in the score frame of each word. By the
+disjoint output convolution of AP-007.24b and the variance bound, the
+exceptional output rank is \(O(M/N)\), and its length at depth \(n_N\)
+is \(o(NM)\). This is one output tail, not a sum of probability bounds
+over the original columns.
+
+\subsubsection{5. Lower bounds on the full raw
+images}\label{proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773--5-lower-bounds-on-the-full-raw-images}
+
+For the good words, let \(K_N=\lceil bN(\rho_G^\theta+\chi)\rceil\),
+with \(b=1\) at \(7\) and \(b=2\) at \(2\). Multiplying \(p^{K_N}\)
+times the \textbf{whole unpriced good raw image} puts it inside the
+priced good raw image at the same depth: word by word its respective
+coefficient was multiplied by \(p^{b\#G}\) and \(b\#G\le K_N\). This is
+an integral inclusion of the sums of original images, not a comparison
+of saturated indices. Multiplication costs at most \(K_N M\) in length.
+
+The priced good image is contained in the priced scalar cut at
+\(N(\mu-2\eta_N)\). Apply the fixed-dilation lower estimate of
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--3-a-one-sided-inclusion-at-the-primes]{AP-007.24b
+§3} to that container, using the common depth \(n_N\); moving the
+threshold costs \(O_T(\eta_N)\) after normalization at each fixed \(T\).
+The near-full rank from §2 absorbs the missing-rank correction of the
+original windows. Subtract the \(o(NM)\) exceptional length of §4 and
+let \(\chi\downarrow0\). The lower limit is at least
+\(\Delta_p(B'_p;Z)-b m\rho_G^\theta\). By (2),
+\(m\rho^\theta_{\mathcal H}=a_H+\theta\), and
+\(m\rho^\theta_\ell=a_2a_V-\theta\), these are exactly (1).
+
+\subsubsection{6. Exact type by
+padding}\label{proof-exact-two-prime-tradeoff-on-original-rectangles-441c3a9773--6-exact-type-by-padding}
+
+The same rates hold with the padding convention of
+\hyperref[proof-critical-rectangles-and-the-summed-prime-loss-99f25c878e--exact-type-with-genuine-extra-slots]{the
+critical rectangle comparison}. Use
+\(k_i=\lceil N(\rho_i^\theta+\eta_N)\rceil\), \(L=\sum_i k_i-N=o(N)\).
+Keep words of length \(N+L\) with these exact counts; the coefficient is
+that of the first \(N\) slots. In each of the two original endpoint sums
+the cutoff is \(N(\alpha_j^\theta-\eta_N)-KL\), for a sufficiently large
+fixed \(K\). The last \(L\) slots are genuine original marked inputs,
+not replacements of the prefix witnesses.
+
+Indeed each frequency-tested prefix extends to these counts. There is a
+common primitive tail event on which all possible tail sums in both
+endpoints exceed \(-KL\), of rank at least \(1-e^{-cL}\) by the Gaussian
+bound and the finite union over tail words. The padded image contains
+the raw typed prefix image times this tail event. Conversely, outside
+the union of tail upper events \(>KL\), both padded conditions imply the
+untyped prefix conditions with tolerance \(\eta_N+2KL/N\). Sum the
+exceptional rank only over tails, as in the cited proof, obtaining a
+length error \(O(n_N M e^{-cL})\) after enlarging \(K\) if necessary.
+The two prefix rates are the same by (1). The depth, missing-rank
+correction and normalization \(N6^{N-1}\) are unchanged.
+
+The conclusion describes this specific supporting segment and the primes
+\(2\) and \(7\); no equality at \(3\), arbitrary simultaneous pricing,
+or uniform all-prime sum of finite-depth errors is asserted.
+
+\textbf{Source pins.} The marked right/left chart, the exact tied
+exchange, and the \(252\) and \(144\) certificates are in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9a49fbe1306dc467634756a87520ac0a5f75d3d8/research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md\#6-at-the-boundary-the-geometric-section-can-overstate-the-prime-loss}{AP-007.25m
+§6 at 9a49fbe1}. AP-007.5c, 23c, 23e, 24b and 24c were checked on the
+same revision. The padding comparison is pinned at
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4a81b0eaf8098092ab1ed4fd312935cfca68cd1b/research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md\#exact-type-with-genuine-extra-slots}{4a81b0ea}.
+The two prices in (2) are part of this proof: scaling only one of the
+high fourth labels would not give the first count-tilt argument in its
+stated form.
+
+\section{Collective determinants by releasing one original word
+slot}\label{proof-collective-metric-change-by-releasing-one-slot-ebee803676}
+
+Source:
+\texttt{research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md}
+
+\subsection{Collective determinants by releasing one original word
+slot}\label{proof-collective-metric-change-by-releasing-one-slot-ebee803676--collective-determinants-by-releasing-one-original-word-slot}
+
+\textbf{AP-007.25q.} The obstruction to transporting positive magnitudes
+along the original zero-cut graphs does not prevent a collective metric
+comparison. On the finite original plane words, a comparison of
+determinant-one slot metrics costs at most \(O(\sqrt N)\) per word
+coordinate (after dividing by the word dimension) when the number of
+named labels is fixed. Each auxiliary comparison releases one slot's
+score without changing the others. The final determinants and every
+prime loss are evaluated on the original raw labelled map, not on the
+released comparator.
+
+\subsubsection{1. The finite setting and
+result}\label{proof-collective-metric-change-by-releasing-one-slot-ebee803676--1-the-finite-setting-and-result}
+
+Use the original signed plane words of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/intrinsic-comparison/reflected-cuts.md}{CP114-R}
+and
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/intrinsic-comparison/strict-tail.md\#1-statement}{CP115-D
+§§1--3}. Each physical slot has a literal \(\mathbb Z^2\) chart. The
+named high lines are \(e_1,e_2,e_1+e_2\), and any two give a unimodular
+basis. In a particular label's own split basis, an elementary signed
+score on slot \(j\) is \(w_{ij}\varepsilon_j\), \(w_{ij}\ge0\),
+\(\varepsilon_j\in\{-1,1\}\). A sign change can be included by choosing
+which line is high. The original upper cut \(U_i\) is generated by the
+actual integral words for which \(\sum_j w_{ij}\varepsilon_j\) reaches
+the labelled threshold. An intersection of such tests on disjoint
+supports is also permitted. No simultaneous basis for different labels
+is assumed. The ambient word lattice is \(E=(\mathbb Z^2)^{\otimes N}\),
+of dimension \(D=2^N\).
+
+On some labels use integral scalar row columns to form an earlier
+primitive image \(P\subset E^m\): saturate the sum of those columns on
+their actual original inputs. On disjoint labels use an integral scalar
+row map \(B\) on the current domain \(\mathcal D=\bigoplus_i U_i\), and
+write \(S\) for the primitive hull of \(P+B\mathcal D\). The actual map
+\(T:\mathcal D\to S/P\) does not saturate its image in this quotient.
+Its primitive kernel is \(K=\{u\in\mathcal D:Bu\in P\}\). All subspaces
+are taken in the one given finite word realization; integral subobjects
+in the subsequent covolume formulas mean the indicated primitive
+lattices. Ordinary scalar row maps act on the row labels and leave the
+physical word slots alone.
+
+On the word coordinates use two product metrics \(H=\bigotimes_j H_j\),
+\(H'=\bigotimes_j H'_j\), with \(\det H'_j=\det H_j\) and \[
+        e^{-\kappa_j}H_j\preceq H'_j\preceq e^{\kappa_j}H_j .
+\] An arbitrary common fixed real row metric may be used on the target.
+For every choice of prices \(z_i>0\), give the labelled current source
+metric \(\bigoplus_i z_i^{-1}H|_{U_i}\), and use the induced quotient
+metric on \(S/P\). Write \(J_H\) for the absolute determinant of \(T\)
+on the quotient by its kernel, and \(\det_+(TT^*)=J_H^2\) for the
+product of the positive eigenvalues, with the empty product one. The
+same definition with \(H'\) keeps the actual map, labels, and prices
+fixed. If \(\ell\) counts all the earlier and current labelled cuts and
+\(\kappa=\max_j\kappa_j\), then \[
+ \boxed{\quad
+   \left|\log\det_+(TT^*)_{H'}-\log\det_+(TT^*)_{H}\right|
+                   \le \kappa\,\ell\,D\sqrt N .
+ \quad}                                                               \tag{1}
+\] This is a finite comparison, uniform in the thresholds, the weights,
+the scalar row matrix, the input prices and the quotient rank. After
+division by \(ND\), the difference is at most \(\kappa\ell/\sqrt N\). In
+particular uniformity lets one optimize over the same prices, with the
+same prescribed price correction if one is imposed. No assertion about
+two independently chosen profiles is needed.
+
+\subsubsection{2. A metric switch detects only the part not preserved by
+releasing the
+slot}\label{proof-collective-metric-change-by-releasing-one-slot-ebee803676--2-a-metric-switch-detects-only-the-part-not-preserved-by-releasing-the-slot}
+
+Change only the metric at physical slot \(j\), putting
+\(\eta=\kappa_j\). Write \(\Delta(V)\) for the change in log covolume of
+a fixed subspace \(V\) in its supplied row ambient. This relative
+quantity does not depend on the choice of a lattice in \(V\). For any
+other subspace \(V'\) of that ambient, \[
+                 |\Delta(V)-\Delta(V')|\le \frac{\eta}{2}d(V,V'),
+ \qquad d(V,V')=\dim V+\dim V'-2\dim(V\cap V').                        \tag{2}
+\] To see this, remove the common intersection from both via the induced
+quotient metrics. Log covolumes add across that common intersection, by
+an adapted basis and a Schur complement. The Loewner bounds pass to
+quotient metrics, since the norm in a quotient is the minimum over its
+representatives. Therefore the change on each remaining quotient is
+bounded in absolute value by \(\eta/2\) times its dimension. This gives
+(2). The same proof applies to the source metric with its fixed
+blockwise price factors.
+
+Release slot \(j\) in every input by setting its score contribution to
+zero and allowing the full original word slot. This retains the
+threshold and all other scores. Denote the auxiliary configurations by
+primes, for example \(\mathcal D',P',S',K'\). Every released subspace is
+the product of the \textbf{whole} slot with a subspace on the other
+slots. For \(P',S'\) and \(K'\) this follows by factoring that full slot
+out of the same scalar row maps, sums, and constraints; the maps have no
+entries acting on the physical slot. The metric switch hence changes
+none of their log covolumes: the determinant ratio on a full-slot
+product is a power of \(\det H'_j/\det H_j=1\). This comparison requires
+neither replacing the original inputs by these auxiliary ones nor
+comparing their arithmetic indices.
+
+Taking coarea on the fixed map \(T\) and subtracting the two metric
+values gives \[
+ \log\det_+(TT^*)_{H'}-\log\det_+(TT^*)_{H}
+       =2\{\Delta(S)-\Delta(P)-\Delta(\mathcal D)+\Delta(K)\}.          \tag{3}
+\] Here the induced metric on a primitive quotient has the covolume
+ratio of its two terms. Let \(P_0=P\cap P'\),
+\(\mathcal D_0=\mathcal D\cap\mathcal D'\), \(K_0=K\cap K'\) and
+\(S_0=P_0+B\mathcal D_0\subset S\cap S'\). Then
+\(K_0=\mathcal D_0\cap B^{-1}P_0\). Rank-nullity on each of the three
+diagrams gives \[
+\begin{aligned}
+ \dim S&=\dim P+\dim\mathcal D-\dim K,\\
+ \dim S'&=\dim P'+\dim\mathcal D'-\dim K',\\
+ \dim S_0&=\dim P_0+\dim\mathcal D_0-\dim K_0.
+\end{aligned}
+\] It follows that \[
+                   d(S,S')+d(K,K')\le d(P,P')+d(\mathcal D,\mathcal D'). \tag{4}
+\] Using (2) against each released subspace in (3) and applying (4)
+bounds the change for this slot by \[
+                    2\eta\,[d(P,P')+d(\mathcal D,\mathcal D')].
+ \tag{5}
+\] The right side is at most \(2\eta\sum_i d(U_i,U_i')\) over all the
+earlier and current labels, by contraction of dimension distance under
+linear images and sums and its additivity on separate source rows. No
+lower bound on the positive eigenvalues of \(TT^*\) entered this
+argument.
+
+In one label's own word basis, let \(f\) be the indicator of its upper
+cut on the uniform sign cube, and let \(f_-,f_+\) be its values with
+\(\varepsilon_j=-1,+1\). The value after deleting this term lies between
+\(f_-\) and \(f_+\). Thus the number of word coordinates that change is
+exactly \[
+                  d(U_i,U_i')=\tfrac D2\, I_j(f),\qquad
+                  I_j(f)=\Pr(f_-\ne f_+).
+\] This remains exact at equality of a word score and its threshold,
+since both comparisons use the same closed-cut convention. For
+rectangular tests on disjoint supports a slot affects just its own test,
+so the same monotonicity and comparison apply. With independent uniform
+signs the sum of influences satisfies \[
+ \sum_j I_j(f)
+   =2\mathbb E\left[f\sum_j\varepsilon_j\right]
+   \le 2\sqrt{\operatorname{Var}(f)N}\le\sqrt N .
+\] Both the original and released input of one label are spans of
+subsets of \textbf{that same} integral basis. The corresponding
+normalized raw finite-depth distance is therefore also \(D I_j(f)/2\),
+after division by depth, at every prime. Summing (5) over successive
+slot metric switches proves (1).
+
+\subsubsection{3. The prime loss belongs to the original
+map}\label{proof-collective-metric-change-by-releasing-one-slot-ebee803676--3-the-prime-loss-belongs-to-the-original-map}
+
+Let \(L=T(\mathcal D_{\mathbb Z})\) be the original integral image and
+\(V_{\mathbb Z}=(S/P)_{\mathbb Z}\) the primitive target. Denote by
+\(e_{p,h}(L)\) the length lost relative to \(V_{\mathbb Z}\) at depth
+\(h\) by this raw image, equivalently the sum of the capped Smith
+valuations. The kernel \(K_{\mathbb Z}\) is primitive in
+\(\mathcal D_{\mathbb Z}\), because the target lattice is free. The
+quotient lattice \(\mathcal D_{\mathbb Z}/K_{\mathbb Z}\) maps exactly
+onto \(L\). Thus the exact identity at any of the fixed metrics is \[
+ \begin{split}
+ \log\det_+(TT^*)_{H}
+   &=2\log[V_{\mathbb Z}:L]
+       +2\{h_H(S)-h_H(P)-h_{H,z}(\mathcal D)+h_{H,z}(K)\},\\
+ \sum_p e_{p,h}(L)\log p&\le \log[V_{\mathbb Z}:L].
+ \end{split}                                                         \tag{6}
+\] Here \(h\) denotes the ordinary log covolume of the indicated actual
+finite lattice, with source prices only on the two source terms.
+Equality in the second line holds without clipping. Formula (6) is the
+joint real/prime witness on the same primitive quotient. No metric
+switch changes the capped prime loss, and \textbf{no release} has been
+made in (6). In particular the proof has not multiplied a release error
+by a large prime depth and silently discarded it.
+
+In the abstract rebuilt system, the corresponding input-deletion
+estimate itself can also be proved directly on original affine Gaussian
+cuts. For a label write the original sum as \(X_j+Y\) with the deleted
+contribution \(X_j\) centered and independent of the other-slot sum
+\(Y\) in its own frame. Retain the affine constant in the threshold.
+With variance contributions \(\sigma_j^2,\sigma_Y^2\), the rank error
+for deleting \(X_j\) is at most \(\min(1,\sigma_j/(\pi\sigma_Y))\) for
+\(\sigma_Y>0\): condition on \(X_j\), use the maximum density of \(Y\),
+and average \(|X_j|\). For \(\sigma_Y=0\) the elementary probability
+bound suffices. If at least one variance is nonzero, at most one slot
+uses more than half of the total variance, and the sum of the other
+bounds is at most \(\sqrt{2N}/\pi\) by Cauchy--Schwarz. This is a true
+linear-cut estimate at every shift, not a conditioning assertion about
+the three magnitudes. Its lift to finite-depth rank distances uses the
+same primitive one-frame witnesses; see
+\hyperref[proof-scalar-disintegration-from-residue-ranks-94ad171b6f]{scalar
+disintegration, §§1--2}. The determinant argument above is for a
+supplied finite real realization; it is \textbf{not} an equality
+assertion for the abstract degree of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/intrinsic-comparison/metric-degree-and-the-ordered-comparison.md}{AP-006.5},
+whose projection rule is an inequality.
+
+\subsubsection{\texorpdfstring{4. A genuinely nonproduct positive cut
+with a real calculation and losses at
+\(2,7\)}{4. A genuinely nonproduct positive cut with a real calculation and losses at 2,7}}\label{proof-collective-metric-change-by-releasing-one-slot-ebee803676--4-a-genuinely-nonproduct-positive-cut-with-a-real-calculation-and-losses-at-27}
+
+Take three original sites with weights \((3,2,2)\). Use \(Z_1\), the
+actual label-one zero cut, as predecessor. It is the coordinate majority
+span and is primitive. Its complementary coordinate quotient has basis
+\(f_0=e_2^{\otimes3}\) and \(f_j\) with \(e_1\) at site \(j\) and
+\(e_2\) on the other two. For both current labels \(2,3\) take the
+\textbf{true threshold \(2\)}. In each label's own basis the allowed
+low-site masks are \(\varnothing,\{2\},\{3\}\), not a product. In
+\(E/Z_1\) the named current columns are \[
+ \begin{array}{ll}
+ H_2:\ &f_0,\ f_2,\ f_3,\\
+ H_3:\ &f_0+f_1+f_2+f_3,\ f_2,\ f_3 .
+ \end{array}
+\] The two three-dimensional subobjects differ under comparison with the
+same zero graph and meet in rank two; none of their marks has been
+realigned. With coefficients \(2,7\), their actual raw grade has Smith
+factors \(1,1,1,14\). Indeed \(f_2,f_3\) are supplied with coprime
+coefficients, and on \(f_0,f_1\) the remaining two columns are \(2f_0\)
+and \(7(f_0+f_1)\). Hence the capped prime loss is one digit at each of
+\(2,7\) and zero at the other primes for every \(h\ge1\).
+
+Use \(c=2/\sqrt3\),
+\(Q=\frac1{\sqrt3}\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)\),
+and \(H=Q^{\otimes3}\) with unit prices. The predecessor has log
+covolume \(3\log c\), and each of the two indicated original current
+bases has log covolume \((5/2)\log c\); these follow by the triangular
+tensor restriction to their downsets. As the ambient has determinant
+one, the target quotient has log covolume \(-3\log c\). If \(h_{i,j}\)
+denotes the original current column with its low position \(j=2,3\), the
+actual primitive kernel is generated by \((7h_{2,j},-2h_{3,j})\). Its
+Gram matrix is \[
+        53c^3\begin{pmatrix}1&1/4\\1/4&1\end{pmatrix}.
+\] Thus (6) gives \[
+ \det_+(TT^*)_{Q^{\otimes3}}
+       =(14\cdot53)^2(15/16)(3/4)^5
+       =501701445/4096 .
+\] In the fixed orthonormal \(e_1,e_2\) word chart the source Gram
+determinant is \(32\), the kernel determinant \(65^2-8^2=4161\), and the
+quotient has determinant one. Hence
+\(\det_+(TT^*)_{I}=14^2(4161/32)=203889/8\). Both real calculations
+retain the same raw \(2/7\) image.
+
+For independent finite controls, form the primitive predecessor using
+the indicated coordinate basis and form the remaining original tensor
+columns before projecting them. If \(A\) is their matrix in quotient
+coordinates, \(G_D\) their source Gram, and \(G_{S/P}\) the
+Schur-complement quotient Gram, the direct check is
+\(\det G_{S/P}\det(A G_D^{-1}A^\mathsf T)\). This reproduces the two
+rational values and the Smith tuple above. Further exact tests on native
+two- through four-site slots, with unequal weights, ties, different
+thresholds and rational prices, verified 153 release/coarea determinant
+controls, 34 diagram-rank controls and 51 influence counts. These tests
+are checks of the finite formulas, not evidence for a new common real
+realization of the abstract continuum.
+
+\subsubsection{5. Boundaries of the
+comparison}\label{proof-collective-metric-change-by-releasing-one-slot-ebee803676--5-boundaries-of-the-comparison}
+
+The order \(\sqrt N\) cannot be improved uniformly even for a fixed
+two-label list. For the two original opposite central-majority cuts on
+odd \(N\) their addition is a unimodular splitting. It is isometric in
+the orthonormal pair basis. In \(Q^{\otimes N}\) its log squared
+Jacobian is \(-4H_N\), where
+\(H_N=\tfrac12\log c\,N\binom{N-1}{(N-1)/2}\) is the collective log
+covolume of either cut. Thus its absolute change is of order
+\(D\sqrt N\), with zero prime loss.
+
+The counted-label hypothesis cannot simply be dropped. In one native
+pair frame take \(D=2^N\) labels, one for each word of signs. Give each
+label the actual signed sum that gives \(+1\) on each matching original
+sign and \(-1\) on the other one, and cut at \(N-1/2\). The retained
+inputs are the \(D\) original integral word lines, one per label. Their
+sum is a unimodular basis, so all prime losses vanish. Their source log
+covolumes in \(Q^{\otimes N}\) are each \(N\log c/2\), while the target
+determinant is one. The log squared Jacobian changes from \(0\) to
+\(-ND\log c\). This is a finite original-cut obstruction to a uniform
+\(o(ND)\) metric comparison for exponentially many labels; it is not
+asserted to be a Gaussian supporting-window example.
+
+In particular, (1) does not assign an absolute dephased height to the
+abstract rebuilt geometry and does not settle the exponential labelled
+lists in AP-007.24c. It gives an actual collective comparison for the
+original finite linear cuts, including primitive grades with nontrivial
+local loss, without aligning their magnitudes. A transfer to the larger
+lists would require control on how many labelled score-deletion
+influences the actual selected source still carries.
 
 \chapter{Bibliography and references}\label{bibliography}
 

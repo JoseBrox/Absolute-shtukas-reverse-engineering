@@ -209,6 +209,9 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 The [critical slope calculation](the-prime-seven-rate-at-a-critical-endpoint-slope.md) isolates an exact jump at $7$. The [original magnitude obstruction](why-original-magnitude-cuts-do-not-align.md) excludes a tempting route from the Boolean result to all affine scores. On the fixed native receiver comparison, [artuskg’s partition test](a-partition-test-for-changing-receiver-networks.md) determines when the cost of correcting congruences stays bounded as the number of copies grows.
 
+On the [critical two-endpoint windows](exact-two-prime-tradeoff-on-original-rectangles.md), shifting the supported profile trades an exact unit of loss at $7$ for two at $2$. A [collective metric comparison](collective-metric-change-by-releasing-one-slot.md) retains the original prime images and controls the real change for fixed lists of literal linear cuts. No unrestricted mixed determinant follows.
+
+
 
 
 

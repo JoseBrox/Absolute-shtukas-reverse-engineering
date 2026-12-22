@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 20559,
+      "bytes": 20839,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "8a06bfd8c3da14af3f339794fc932aec10ed9b9b2029354b506c67b6abfeabb5"
+      "sha256": "faadee9827940569be2bdac2e754f77bf02ab6f46daab34fa4acc0751074352c"
     },
     {
-      "bytes": 21861,
+      "bytes": 22477,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "cdf334a6be5f4bb0e35ad50bc335bd2de16f1eb004135951293e3f0780a6562a"
+      "sha256": "20136a14f64f6bbc1ba9cb29da739f04f0bce30bd2a11f1d51463bc5b7b8f7ca"
     },
     {
       "bytes": 14364,
@@ -1521,6 +1521,24 @@
       "sha256": "6c40b4b00ffcfb0f8bf9d995c7a21442b37a016c7f783da4df10f34522da8dbd"
     },
     {
+      "bytes": 17109,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md",
+      "scope": "repository",
+      "sha256": "9e93e948b797f26bc24742c567a41162873ac4c8323222062b360b4162caf971"
+    },
+    {
+      "bytes": 15328,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md",
+      "scope": "repository",
+      "sha256": "f306f5e496b262ff75fb139698484ee80a7cd5c2f2b18dfa7c0a5ddf61edcca6"
+    },
+    {
       "bytes": 18958,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1530,19 +1548,20 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "5abf0fe4dc0aa66458ac31b2d1ed3d06f45ee37917e95486e5835da612c45ccd",
-    "manuscript.pdf": "c42c0765d54052476c82256bbbae4c3111629fab0d26251dc5a89ace684fc080",
-    "manuscript.tex": "53d0a1406a7301ee07d65d697226d8be930a967c5577277f56b5461997bd25cc"
+    "combined.md": "02ed9a3daf0aac9ccf86b4f3a3cd0fa3bebcc1791064cde6ae29be0f3686909d",
+    "manuscript.pdf": "dd1e053aea1387950126245f32fb614d5b54b1ed13aca709f3c9babf5109339b",
+    "manuscript.tex": "143f300bb1cb98aa5f231f537cada31b6389da65287b140473b900cddee3e76e"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "33f2ef1b362edaf8e4f1b0dfa452ec1ab1b7cd731e341af439e47cd048cb2a24",
+  "source_digest": "e73e531abcb7129a8b0085a394b8cac47f28308c7da309feff32232b2717e65c",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-partition-test-for-changing-receiver-networks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/coherent-marked-minors-in-the-row-blocks.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/collective-metric-change-by-releasing-one-slot.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/conditional-heights-of-original-column-images.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md; the current bytes are recorded in sources.json.",
@@ -1552,6 +1571,7 @@
     "No immutable GitHub source for research/foundations-rebuild/effective-clocks-for-overlapping-receiver-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/error-terms-for-a-nonprimitive-cut-grid.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/exact-prime-rates-for-asymmetric-marked-cuts.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/exact-two-prime-tradeoff-on-original-rectangles.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/fresh-and-saturated-marked-predecessors.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/joint-prime-loss-in-two-endpoint-cuts.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/one-determinant-for-finite-half-cut-flags.md; the current bytes are recorded in sources.json.",
