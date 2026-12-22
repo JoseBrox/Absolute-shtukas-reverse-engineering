@@ -11,7 +11,6 @@ from urllib.parse import quote, urlsplit
 REMOTE = "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/"
 # Pandoc’s GFM reader recognizes GitHub’s protected inline math and math fences.
 READER = "gfm+smart"
-TITLE = "A guide to the equation-first foundations"
 
 
 def run(args, cwd, env=None, data=None):
@@ -32,10 +31,13 @@ def main():
     source = directory / "GUIDE.md"
     output = args.output.resolve() if args.output else directory / "GUIDE.pdf"
     tex_output = args.tex_output.resolve() if args.tex_output else directory / "GUIDE.tex"
-    ast = json.loads(run(["pandoc", "-f", READER, "-t", "json", str(source)], directory))
+    ast = json.loads(run(["pandoc", "-f", READER, "-t", "json", "--fail-if-warnings",
+                          str(source)], directory))
     if ast["blocks"][0]["t"] != "Header" or ast["blocks"][0]["c"][0] != 1:
         raise SystemExit("Expected the guide title as the first heading")
-    ast["blocks"].pop(0)
+    title = ast["blocks"].pop(0)["c"][2]
+    ast["meta"]["title"] = {"t": "MetaInlines", "c": title}
+    headings = {b["c"][1][0] for b in ast["blocks"] if b["t"] == "Header"}
 
     def visit(node):
         if isinstance(node, dict):
@@ -44,6 +46,8 @@ def main():
             if node.get("t") == "Link":
                 target = node["c"][2]
                 url = urlsplit(target[0])
+                if target[0].startswith("#") and url.fragment not in headings:
+                    raise SystemExit(f"Broken guide reference: {target[0]}")
                 if not url.scheme and not url.netloc and url.path:
                     p = (directory / url.path).resolve()
                     if not p.is_file():
@@ -58,9 +62,21 @@ def main():
                 visit(value)
 
     visit(ast["blocks"])
+    # Keep the opening example above the contents. Each section starts a new
+    # page, so a reader can open the PDF at the argument they want to check.
+    body = []
+    first = True
+    for block in ast["blocks"]:
+        if block["t"] == "Header" and block["c"][0] == 1:
+            if first:
+                body.append({"t": "RawBlock", "c": ["latex", r"\tableofcontents"]})
+                first = False
+            body.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
+        body.append(block)
+    ast["blocks"] = body
     with tempfile.TemporaryDirectory(prefix="shtuka-guide-") as path:
         stage = Path(path)
-        # Match the manuscript's Unicode-safe fonts; no mutable user font cache.
+        # Use Unicode fonts and isolated caches, as in the manuscript build.
         env = dict(os.environ, SOURCE_DATE_EPOCH="1797811200", FORCE_SOURCE_DATE="1", TZ="UTC",
                    LC_ALL="C.UTF-8", openin_any="p", openout_any="p")
         for var in ("TEXMFVAR", "TEXMFCONFIG", "TEXMFCACHE", "XDG_CACHE_HOME"):
@@ -70,20 +86,53 @@ def main():
         if args.cloud_tex_tree:
             env["TEXMF"] = "{/usr/share/texlive/texmf-dist,/usr/share/texmf," + env["TEXMFVAR"] + "}"
         (stage / "header.tex").write_text(r"""
+\usepackage{fancyhdr,titlesec}
+\definecolor{ink}{HTML}{172E45}
+\definecolor{accent}{HTML}{066A70}
+\definecolor{quiet}{HTML}{516375}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{quiet}Absolute shtukas}
+\fancyhead[R]{\sffamily\small\color{quiet}Systems of equations}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\fancyfoot[L]{\sffamily\small\color{accent}\hyperlink{contents}{Contents}}
+\renewcommand{\headrule}{\color{quiet}\hrule height .35pt}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}%
+  {\color{accent}\thesection}{.75em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{}{}{}
+\titlespacing*{\section}{0pt}{0pt}{.65em}
+\titlespacing*{\subsection}{0pt}{.62em}{.14em}
 \setlength{\emergencystretch}{3em}
+\setlength{\parskip}{5.3pt plus 1pt minus .5pt}
+\setlength{\parindent}{0pt}
+\setlength{\topsep}{3pt}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 \makeatletter
-\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.6em}}
+\renewcommand{\maketitle}{%
+  \thispagestyle{empty}\hypertarget{contents}{}%
+  {\sffamily\bfseries\color{accent}\small A GUIDE TO THE NEW FOUNDATIONS\par}
+  \vspace{.3em}%
+  {\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}\@title\par}%
+  \vspace{.35em}{\color{accent}\hrule height 1pt}\vspace{.9em}}
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.25em}}
+\renewcommand{\tableofcontents}{%
+  \vspace{.65em}{\sffamily\large\bfseries\color{ink}Contents\par}
+  \vspace{.3em}{\setlength{\parskip}{2pt}\@starttoc{toc}}}
 \makeatother
-\let\guideTOC\tableofcontents
-\renewcommand*\tableofcontents{\guideTOC\clearpage}
 """)
         tex = run(["pandoc", "-f", "json", "-t", "latex", "--standalone",
-                   "--toc", "--toc-depth=1", "--number-sections", "--fail-if-warnings",
-                   "--include-in-header=header.tex", "--pdf-engine=xelatex", "-M", "title=" + TITLE,
-                   "-V", "documentclass=article", "-V", "fontsize=12pt", "-V", "geometry=a4paper,hmargin=28mm,vmargin=26.5mm",
-                   "-V", "mainfont=DejaVu Serif", "-V", "mathfont=Latin Modern Math",
+                   "--number-sections", "--fail-if-warnings",
+                   "--include-in-header=header.tex", "--pdf-engine=xelatex",
+                   "-V", "documentclass=article", "-V", "fontsize=12pt",
+                   "-V", "geometry=a4paper,hmargin=27mm,top=24mm,bottom=25mm",
+                   "-V", "mainfont=Latin Modern Roman", "-V", "mathfont=Latin Modern Math",
+                   "-V", "sansfont=Latin Modern Sans",
                    "-V", "monofont=DejaVu Sans Mono", "-V", "colorlinks=true",
-                   "-V", "urlcolor=MidnightBlue", "-V", "linkcolor=MidnightBlue"],
+                   "-V", "urlcolor=accent", "-V", "linkcolor=ink"],
                   stage, env, json.dumps(ast).encode())
         (stage / "guide.tex").write_bytes(tex)
         prev = None
@@ -100,6 +149,9 @@ def main():
             prev = state
         else:
             raise SystemExit("Guide cross-references did not stabilize")
+        for line in log.splitlines():
+            if "Overfull " in line or "LaTeX Warning:" in line or "Package hyperref Warning" in line:
+                raise SystemExit("Guide typesetting issue: " + line)
         output.write_bytes((stage / "guide.pdf").read_bytes())
         tex_output.write_bytes(tex)
 

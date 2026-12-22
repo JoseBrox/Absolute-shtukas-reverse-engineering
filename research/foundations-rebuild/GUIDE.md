@@ -1,294 +1,768 @@
-# A guide to the equation-first foundations
+# Absolute shtukas from systems of equations
 
-Start with two maps, $`x\mapsto x`$ and $`x\mapsto 2x`$. They have the same image over $`\mathbb Q`$. Over $`\mathbb Z`$, the second misses all odd integers. To tell these maps apart we need to remember not only a rational dimension but also the integer lattices and the map between them. To compare either map with a real volume, we need one more piece of data: a choice of real metric. The problem of this guide is to retain all three kinds of information for the **same** systems of equations.
+The map $`(x,y)\mapsto x+7y`$ sends $`\mathbb Z^2`$ onto $`\mathbb Z`$. Where has the factor $`7`$ gone? Set $`x=0`$ and the image becomes $`7\mathbb Z`$. Varying the allowed inputs reveals arithmetic that the whole image conceals.
 
-The project has two approaches. The [original construction](../../GUIDE.md) specifies diagrams built from sixteen four-bit words and asks for compatible comparisons of those diagrams. The **equation-first construction** (AP-007 in the proof files) starts instead from laws for numerical values of tensors and systems of equations. It recovers ranks and, under additional hypotheses, integral data and real volumes. The two approaches meet in several explicit comparisons, not in a general equivalence.
+A classical shtuka over a finite field compares a family of vector bundles on a curve with its transform by Frobenius, allowing changes at specified points. A vector bundle is a family of vector spaces admitting local bases. Over the field $`\mathbb F_p`$ of $`p`$ elements, $`p`$ prime, the Frobenius map on parameters raises them to the $`p`$th power. The project of **absolute shtukas** seeks a comparable structure for the integers that relates real volumes to divisibility at every prime.
 
-The guide assumes elementary linear algebra. It gives the main results and the idea of each proof; the [proof index](README.md) and [companion manuscript](../../manuscript/foundations-rebuild.md) give precise hypotheses and complete arguments. Throughout, a result on an explicitly given system is distinguished from a construction of that system. Section headings give a reading path: first the objects, then ranks, the real plane and prime reductions, the determinant inequality, and finally the comparison with the original construction.
+The approach in this guide is called AP-007 in the proofs. We first [recover ranks from volumes](#recovering-the-ranks-from-the-volumes), then [construct the volumes](#building-a-matrix-volume-on-words) on words. Two questions lead back to the [original construction](../../GUIDE.md). Does [one determinant](#the-mixed-determinant-inequality) bound all the losses at primes? Can we recover the [specified maps on sixteen letters](#returning-to-the-sixteen-letters)? Both questions remain open in general.
 
-## What are the objects we are trying to compare?
+Only elementary linear algebra is assumed. Logarithms are natural.
 
-### A word, a grouping, and a specified map
+## Which variables have to agree?
 
-Let $`W=\{0,1\}^{4}`$. An element $`w=(w_1,w_2,w_3,w_4)`$ is a word, and $`e_w`$ denotes its basis vector in $`\mathbb Q^{W}`$ or $`\mathbb Z^{W}`$. The original construction uses the three pairings $`12|34`$, $`13|24`$, and $`14|23`$. They give three ways to write the same basis as a product of two bases. For instance, $`0101`$ is $`01|01`$ for the first pairing and $`00|11`$ for the second. Its first bit has not changed; the pair $`12`$ is no longer one of the two factors after regrouping.
+Let $`R`$ be a commutative ring with identity, for example $`\mathbb Z`$ or $`\mathbb Q`$. An $`R`$-**module** is an abelian group with scalar multiplication satisfying the vector space laws over $`R`$. Nonzero scalars need not have inverses. A **submodule** contains zero and is closed under differences and scalar multiplication. For modules $`U,V`$ write $`U\oplus V`$ for the pairs with componentwise operations. A **linear relation** from $`U`$ to $`V`$ is a submodule of $`U\oplus V`$. The graph $`\{(x,f(x)):x\in U\}`$ of a linear map $`f:U\to V`$ is one example.
 
-A *frame* in the original construction means one such grouping, together with the functions of the bits and the maps specified for it. Here we refer to those functions and maps individually rather than treating a frame as just a change of basis. A function of the bits can take values in a finite set (for example, return the ordered pair $`(w_1,w_2)`$), or in the real numbers (for example, return $`w_1+2w_2`$). A finite-valued function $`r:W\to E`$ defines a linear map by $`e_w\mapsto e_{r(w)}`$. This is an example of a map on basis vectors; it is not the definition of all maps in the original construction.
+To **compose** relations $`S\subseteq U\oplus V`$ and $`T\subseteq V\oplus W`$ take all pairs $`(x,z)`$ for which there exists a single $`y\in V`$ with $`(x,y)\in S`$ and $`(y,z)\in T`$.
 
-Some of the original diagrams also specify other selected subspaces, signs on basis vectors, and maps between them. The proof files call these data *marks*. That word does not mean that a direction or map can be assigned a label after the comparison. It means the comparison has an extra condition: a specified vector goes to its specified counterpart, a specified subspace goes to its counterpart, or a diagram with a specified map commutes. For example, if the maps are $`f:V\to W'`$ and $`f':V'\to W''`$, the comparison maps $`u:V\to V'`$ and $`v:W'\to W''`$ must satisfy $`v\circ f=f'\circ u`$. We will state which of these conditions is required each time.
+For example, let $`x,y,z\in\mathbb Z`$ and require $`y=2x`$ and $`y=3z`$. Thus $`2x=3z`$, or $`(x,z)=(3t,2t)`$ for some integer $`t`$. Eliminating $`y`$ separately from each equation would admit every pair. In particular it would admit $`(1,1)`$, which requires $`y`$ to equal both $`2`$ and $`3`$.
 
-A change of sign is visible even if it leaves ranks unchanged. On named basis vectors $`e,f`$, the maps $`e\mapsto f`$ and $`e\mapsto-f`$ agree modulo $`2`$ but not modulo $`4`$. Asking that the resulting diagram commute is stronger than asking that the two maps have the same rank, Smith factors, or real determinant in absolute value. This is the point of the [signed word comparison](../intrinsic-comparison/signed-graph-discrete-score-grading.md#1-what-the-additional-predicate-fixes).
+### Keeping the inputs and recording the output
 
-### What “geometry” will mean here
-
-There are three distinct uses of the word.
-
-1. **Geometry of subspaces.** We have subspaces (or the [abstract objects constructed below](#how-can-a-number-encode-the-rank-of-a-system)), their sums and intersections, and their images and inverse images under linear maps. We can assign ranks and ask whether construction and comparison preserve these operations.
-2. **Geometry of placed tensors.** We have points of a metric space, a rule assigning tensor factors to points, and numerical values of the resulting arrays that respect specified operations at those points. Positions and distances are data of this construction; they are not coordinates of the vectors in a tensor factor.
-3. **Integral comparison across places.** A place here is the real place or a prime $`p`$ of $`\mathbb Q`$, unless a number field is specified. We retain the integral subgroups and maps underlying the rational diagrams, their reductions modulo $`p^h`$, and real measurements on corresponding diagrams. Agreement at each place must be checked on the actual specified maps.
-
-The phrase “one geometry” describes a goal: to relate these constructions by maps preserving their specified data. It does not assert that every tensor, every subspace, or every word diagram already has all three descriptions. The [original common model for the four bits](../intrinsic-comparison/common-bit-atlas.md) illustrates the distinction: the single-bit observations can be matched across the three groupings without yet matching every observation involving several bits at once.
-
-## How can a number encode the rank of a system?
-
-### Equations, selected directions, and projection
-
-Let $`A`$ and $`B`$ be matrices on the same variables $`\xi`$. The equations are $`A\xi=0`$; the recorded value is $`B\xi`$. For a specified linear subspace $`D`$ of allowed variables, the recorded subspace is
+For matrices $`A:R^\ell\to R^k`$ and $`B:R^\ell\to R^m`$ and a submodule of allowed inputs $`D\subseteq R^\ell`$, the **recorded image** is
 
 ```math
-B(D\cap\ker A).
+S=\{B\xi:\xi\in D,\ A\xi=0\}=B(D\cap\ker A).
 ```
 
-A variable that is required to exist but is not recorded will be called an **auxiliary variable**. For $`x+y=0`$, recording $`x`$ gives the whole line; if the same $`y`$ is also required to be zero, the recorded subspace is zero. This single difference between keeping one auxiliary variable and introducing two independent variables will recur in both the integer and the tensor examples.
+A variable in the equations whose value is only required to exist is an **auxiliary variable**, also called a witness. In the example take $`D=\mathbb Z^3`$, $`\xi=(x,y,z)`$, $`A\xi=(y-2x,y-3z)`$ and $`B\xi=(x,z)`$. Then $`y`$ is the witness. The kernel $`\ker A`$ consists of inputs sent to zero. The same notation allows vector inputs. If $`E`$ is an $`R`$-module, the matrix $`B`$ acts from $`E^\ell`$ to $`E^m`$ by $`(B\xi)_j=\sum_i B_{ji}\xi_i`$.
 
-To understand a real-valued reading, start in a finite word model. Specify a function $`s:W\to\mathbb R`$ **before forming the equations**. The subspace selected at level $`a`$ is the span of the $`e_w`$ for which $`s(w)\ge a`$. For $`s(w)=w_1+2w_2`$, the level $`2`$ selects exactly those $`w`$ with $`w_2=1`$; level $`3`$ requires both bits to be $`1`$. This is an **upper cut**. A nested family of such subspaces is a filtration; throughout the guide larger levels give smaller subspaces. We are not assigning a second coordinate to an arbitrary vector, or evaluating the function on a sum of basis vectors. We are selecting a subspace by a condition on its basis. Different columns of a matrix can be given different filtrations, including different functions on the same word space.
+### Why the original words matter
 
-The abstract reconstruction does **not** begin with those subspaces already constructed. Its initial data are full-row-rank rational matrices $`B=(B_1,\ldots,B_\ell)`$, a label $`X_i`$ and a real shift $`\beta_i`$ for each column, and numerical values $`J(B;X,\beta)`$ for these lists. A label specifies which family of measurements is used for that column; at this stage it is not a real-valued function on a pre-existing space. There is a zero label and a rule for multiplying labels by a positive real number. Shifts are part of the list supplied to $`J`$, not values assigned to a solution afterwards. The theorem constructs a filtration $`F_X(a)`$ for each label from these numerical data. The shift $`\beta_i`$ then selects $`F_{X_i}(a-\beta_i)`$ at level $`a`$. The finite word example explains what that conclusion means when the filtration comes from a function on a basis.
+The [original model](../intrinsic-comparison/common-bit-atlas.md) starts with the alphabet $`W=\{0,1\}^4`$. For a finite set $`C`$, write $`R^C`$ for the functions $`C\to R`$, with basis vectors $`e_c`$ supported at $`c`$ and equal to one there. An observation $`r:W\to C`$ induces the map $`R^W\to R^C`$ sending $`e_w`$ to $`e_{r(w)}`$.
 
-The required laws include additivity for block sums, invariance under invertible rational changes of rows, monotonicity for column combinations of the specified kind, and homogeneity under simultaneous dilation of the labels and shifts. Adding the same real number $`s`$ to every column shift increases $`J`$ by $`ms`$, where $`m`$ is the number of rows. There are also moment and constant-speed assumptions on the one-label families of values; these are stated in the [reconstruction theorem](differentiating-homogeneous-volumes.md#1-data-and-theorem). A table of arbitrary real numbers is not enough.
+The notation $`13|24`$ means to group the first and third bits, then the second and fourth. The pairings $`12|34`$, $`13|24`$ and $`14|23`$ read one letter in three ways. For example, $`0101`$ gives $`01|01`$ and $`00|11`$ in the first two. Each grouping supplies observations, such as reading just the first pair. If two observations occur in one equation, both act on the same input in $`R^W`$. This is the role of the common $`y`$ above.
 
-### Recovering rank from a moving reference
+### What must a comparison preserve?
 
-First consider one direction already present at level $`t`$. Adjoin a second copy of the direction at level $`s`$. The value becomes $`\max(t,s)`$. If $`s>t`$, increasing the reference level increases the value at rate one. If $`s<t`$, it has no effect yet. At $`s=t`$ the slope from the left is zero, so subtracting the left slope from one includes the boundary in the upper cut.
+A **diagram** lists objects and maps between them. A **mark** singles out a vector, subgroup or map that must be carried to its designated counterpart. For marked maps $`f:U\to V`$ and $`f':U'\to V'`$ the comparisons $`a:U\to U'`$ and $`b:V\to V'`$ must satisfy $`b\circ f=f'\circ a`$, so both paths from $`U`$ to $`V'`$ agree. For instance, $`e\mapsto e`$ and $`e\mapsto-e`$ on a named generator have equal ranks and agree modulo two. They disagree modulo four. Keeping the map is a stronger requirement than keeping its rank. If descriptions share an input or a map, their **overlap** consists of this common data. Comparisons must agree there.
 
-The reconstruction theorem applies this observation to all $`m`$ recorded coordinates at once. Append the columns of the identity $`I_m`$, with zero labels shifted to the common level $`s`$, and call the resulting value $`g_B(s)`$. If $`S_B(s)=\sum_i B_iF_{X_i}(s-\beta_i)`$, the theorem gives
+## A volume obtained by adding ranks
+
+Let $`E`$ be a rational vector space of finite dimension $`d>0`$. For $`U\subseteq E^m`$ a subspace, write $`r(U)=\dim_{\mathbb Q}(U)/d`$. This **normalized rank** gives $`r(E)=1`$ and $`r(E^m)=m`$. A **filtration** here assigns to each $`s\in\mathbb R`$ a subspace $`F(s)\subseteq E`$, with $`F(t)\subseteq F(s)`$ for $`s<t`$. We include the boundary at a jump, so $`F(s)=\bigcap_{t<s} F(t)`$.
+
+A **score** is a function $`X:C\to\mathbb R`$ on a finite basis index set $`C`$. It gives a filtration on $`E=\mathbb Q^C`$. Its **upper cut** at level $`s`$ is
 
 ```math
-r(S_B(s))=m-g'_{B,-}(s).
+F_X(s)=\operatorname{span}_{\mathbb Q}\{e_c:X(c)\ge s\}.
 ```
 
-The left derivative $`g'_{B,-}`$ measures the rate as the level approaches $`s`$ from below. In the model $`g(s)=\max(3,s)+\max(0,s)`$, the rank at level $`1`$ is $`2-1=1`$. The reconstructed rank is normalized so the single underlying object has rank one; a subobject can have fractional rank in a limiting realization. It is not necessarily the dimension of a finite-dimensional vector space.
+Thus $`X(w)=w_1+2w_2`$ on the sixteen letters selects eight directions at level two and four at level three. The cut contains all linear combinations of the selected elements. Membership in the cut needs no extension of $`X`$ to arbitrary vectors. Different filtrations may use different bases of the same space.
 
-**What is reconstructed?** The generated subobjects of finite direct sums of that underlying object have sums, intersections, products in separate coordinates, and images and inverse images under rational matrices. Their rank satisfies rank-nullity. For subobjects $`S,T`$ of the same ambient object, the **rank distance** is $`r(S+T)-r(S\cap T)`$. It measures the rank added by taking the sum rather than the intersection. The theorem identifies subobjects at distance zero and adds limits of sequences whose terms eventually become arbitrarily close to one another in this distance. The resulting completed theory is unique up to rank-preserving identification. It does not identify a separately given coordinate lattice.
+### How long does each direction survive?
 
-**Why the proof works.** Work in a fixed bounded range of levels. Dilate each difference from the threshold until it is effectively at the bottom or the top of that range; the left limit implements the closed upper cut. Exact homogeneity and the laws for linear images make the resulting rank independent of the range. Integrating the ranks, after subtracting the reference rank $`m\,1_{s<0}`$, recovers $`J`$. Thus the theorem proves more than a derivative identity for one function.
-
-One can also keep specified linear equations while taking a recorded image. When the rows of the stacked matrix $`[A;B]`$ are independent, its value minus the value of $`A`$, with identical labels and shifts, is the value of the recorded subspace. The [presentation theorem](../intrinsic-comparison/volumes-of-linear-systems.md#3-equations-and-witnesses) proves that changing an equivalent presentation does not change this value. The subtraction is justified by that theorem; it is not an assumption that all systems can be compared just by subtracting two numbers.
-
-## From a tensor functional to a plane
-
-### What is placed at a point?
-
-A tensor is a multidimensional array of coefficients written relative to bases. For example, $`T=\sum_{a,b} T_{ab}\,e_a\otimes f_b`$ is a two-factor tensor, the same data as a matrix with those two bases. Assign the first factor to a point $`P`$ and the second to $`Q`$. Applying a linear map at $`P`$ acts on $`e_a`$ only. If two factors lie at the same point, the permitted operations may treat their tensor product as a single factor. For more points the definition is the same. A *placed tensor* is the array together with these assignments. In particular, changing the places of the factors is not the same operation as changing the bases.
-
-A geometric tensor functional assigns a logarithmic value to placed tensors. In the normalization here independent tensor products add their values, permitted local operations cannot increase the value, and the zero tensor has value $`-\infty`$. The precise permitted operations come from the specified comparison rules, not from arbitrary linear transformations between distinct points. For the two-term diagonal tensor $`e_0\otimes f_0+e_1\otimes f_1`$, the common index $`0`$ or $`1`$ is shared at the two points. Normalize the geometric value of sharing that index to be the distance $`d(P,Q)`$ (logs in base two for this normalization). Two independent copies have twice the value. On a plane satisfying the project’s geometric laws, the value per shared binary index on several points is half the perimeter of their convex hull; a segment has half-perimeter equal to its length. This specifies the value for this particular array, not for all arrays on those points.
-
-For example, one can share the same index along $`P\!-\!Q`$ and $`Q\!-\!R`$, then identify the two middle indices and omit the middle factor. This is a linear contraction: in coordinates it sums products over a common index. Thus the triangle inequality here comes from a permitted construction of the diagonal on $`P,R`$, not from an extra interpretation of the entries as distances.
-
-### Constructing a compatible plane
-
-**A line first.** On a fixed ordered line, the [line theorem](an-intrinsic-price-on-the-whole-line.md) compares factorizations across consecutive gaps with contractions leaving two sites. The proof bounds the value in one direction by the factorizations and in the other by the contractions. It is not a construction for arrays on points that can turn a corner.
-
-**A functional before a plane.** The [finite replacement theorem](constructing-prices-by-finite-replacements.md) starts with a preorder of permitted comparisons, products and a direct sum using a common summand index. A preorder is a reflexive and transitive comparison, not necessarily an antisymmetric one. In the relevant bounded positive setting it gives a logarithmic value additive on products. The key is to compare many copies at once: if the number of summands is $`\exp(o(N))`$ for $`N`$ copies, its logarithm divided by $`N`$ tends to zero. Grouping by multiplicities turns this into finite inequalities; separation and compactness give one choice of values that respects them. This is not a license to choose new values separately at each stage of the proof.
-
-**From four points to disks.** In a tree with path-length distance, the two largest of the three sums obtained by pairing four vertices are equal. The [four-point obstruction](from-four-sites-to-all-tree-transfers.md) produces a strict gap for a compatible functional. The [disk theorem](a-disk-from-four-arithmetic-prices.md) extends the same values through midpoint insertions and metric completion and uses two integral factorizations of a symmetric polynomial to get disks with small relative error in their distances. Rescaling and passing to a limit on all finite configurations yields a Euclidean plane equipped with compatible tensor values. The proof uses the stated arithmetic comparison rules, the integral symmetric-function identity and metric estimates. It does not invoke an external plane-existence theorem, and does not prove that the resulting plane is unique or that it is the real measurement on the original words.
-
-**Comparing the starting rules.** The [finite-ring comparison](one-integral-comparison-in-three-presentations.md) identifies two previously used arithmetic comparisons on fixed integral tensors under their stated eventual-size and precision hypotheses. One expresses the comparison by signed contractions; the other allows two controlled dyadic errors. A further presentation uses congruences with a small box of allowed integer errors, including at suitable odd-prime powers. The proof converts the two kinds of witnesses for the same coefficient equations. It does not construct a value from the order or show that the thresholds in different constructions converge at the same rate. The [block-equivalence theorem](one-arithmetic-order-with-or-without-blocks.md) supplies a separate equivalence of rates for a fixed finite set of tensors over a number field: fixed-size grouping retains the given finite patterns, while the obstruction is checked before letting the modulus grow.
-
-### Returning from the plane to word readings
-
-The [word realization](gaussian-physical-registers.md) applies these geometric values to tensors on the entire space of words of length $`N`$. A word is a sequence of letters in the fixed alphabet; distinct, prescribed recodings of a letter use the same positions, possibly with a change of basis. Bit weights and changes of basis are chosen before forming the repeated arrays. The centered, normalized scalar labels for the [rank reconstruction](#how-can-a-number-encode-the-rank-of-a-system) are then obtained from these arrays, rather than assigned to a solution of a matrix equation.
-
-**Gaussian pair law.** For the specified recodings repeated at each position, the single readings and each pair have centered normal laws in the reconstructed ranks; a pair can be degenerate. A normal law of variance $`\sigma^2`$ has density proportional to $`\exp(-x^2/(2\sigma^2))`$ when $`\sigma>0`$; variance zero gives the value zero. Cut rank gives the probability of being at or above the specified level for a reading. In the proof the rank formulas for independent blocks reduce the long-word comparison to sums of centered quantities at scale $`N^{1/2}`$; tail bounds justify the limiting law. Fixing letter counts before forming the word space would change the argument.
-
-**Independent products.** Two systems use disjoint positions if every word coordinate used by one, including coordinates used by auxiliary variables, is separate from those of the other. The [independent product criterion](independence-by-concentration-and-duality.md) proves multiplicativity of rank for such systems when the requisite tail bounds hold for their volumes and those of their annihilators (the linear forms vanishing on the subspaces). Concentration controls the exceptional portions of repeated products; duality and rank-nullity control the loss after a projection. This is not independence for arbitrary readings of the same word.
-
-Pair laws cannot settle a simultaneous comparison. If $`X,Y`$ are independent fair bits and $`Z=X+Y\bmod2`$, each pair has the same distribution as a pair among three independent fair bits, but $`X+Y+Z=0\bmod2`$ always. One should therefore not read the Gaussian pair theorem as a single probability distribution reproducing every joint equation on unrelated recodings.
-
-## Integral data and reduction at primes
-
-### Keep the actual subgroup
-
-A lattice in a rational vector space is the integer span of a basis. For a subgroup $`I`$ of an ambient lattice $`L`$, the saturation is $`L\cap(I\otimes\mathbb Q)`$. If $`I`$ equals its saturation it is called primitive. For the map $`x\mapsto(2x,2x)`$, the image is generated by $`(2,2)`$; its saturation is generated by $`(1,1)`$. Both have rank one, but the inclusion has index two. An index $`[S:I]`$ of full-rank subgroups in the same rational subspace is the size of $`S/I`$. Passing straight to the saturation discards the very divisibility being measured.
-
-At a prime $`p`$, working at *depth* $`h`$ means working in $`\mathbb Z/p^h\mathbb Z`$. The length of a finite group of order $`p^b`$ is $`b`$. Multiplication by $`2`$ modulo $`2^h`$ has image of length $`h-1`$ for every $`h\ge1`$; at odd primes it has length $`h`$. More generally elementary integer row and column operations put an integral matrix in diagonal form (Smith normal form). A diagonal entry divisible by $`p^a`$ but not $`p^{a+1}`$ contributes $`\max(0,h-a)`$ to the length of the image. A rational direction missing altogether is not a divisibility loss within the rational image.
-
-### Solve first or reduce first?
-
-The equation $`2x=0`$ modulo $`4`$ has solutions $`0,2`$, and both reduce to zero modulo $`2`$. The equation modulo $`2`$ instead has two solutions. A sequence of compatible reductions consists of objects **and** maps between successive depths. One may take the image of the solutions at a higher depth, or solve anew at the lower depth. The two operations are not interchangeable. The [finite-test reconstruction](../intrinsic-comparison/geometry-from-prime-power-tests.md#3-from-finite-lengths-to-compatible-levels) keeps the solutions at each depth and the subgroups obtained from higher depths; their intersection records the lower classes that persist. Its proof uses the finite equations with the correct error in each constraint, rather than adding an error only to the recorded value.
-
-### Real and prime measurements on the same arrays
-
-The [full-word comparison](prime-volumes-on-the-full-word-space.md) uses the **same arrays**, shifts and normalized word-length procedure for the real value $`J`$ and the prime values $`f_p`$. At a prime the normalization gives the scalar $`p`$ value $`-1`$. Under an invertible rational row change $`A`$, the local value changes by $`-v_p(\det A)`$, where $`v_p`$ counts the exponent of $`p`$ in a nonzero rational number. This records a genuine change of the integral lattice; rational row invariance of $`J`$ is not integral row invariance.
-
-**Why the proof works.** The estimate for copying the labels is applied to the full word array before taking the limit; the arithmetic comparison then uses that array rather than replacing it by a separate local model. The first proof invokes the simultaneous adelic comparison and the stated contraction results. The later [construction of joint prime measurements](construction-of-the-joint-prime-prices.md) and [signed contraction theorem](signed-contractions-and-the-starting-volumes.md) prove the corresponding prerequisites in their stated setting from a supplied compatible plane and arithmetic rules. This yields measurements for the constructed systems. It does not identify their rational or integral maps with the separately specified signed maps on the original words.
-
-**Complementary rows use the same word labels.** For a full-rank row space, take the rows of a matrix spanning its annihilator under the coordinate pairing $`(u,v)\mapsto u\cdot v`$. The [duality theorem](complementary-rows-on-the-physical-labels.md) relates the two opposite placements of these rows, with shifts negated rather than words permuted. It keeps the determinant correction at every fixed prime; at $`2`$ it uses an odd-sized auxiliary Fourier calculation so the normalization is a unit. The limit restores the original word space. This is a duality of the resulting measurements on the stated systems, not a pairing of every finite word calculation.
-
-A probability law on prime measurements means a law on entire functions assigning local values to the diagrams, so correlated calculations at one prime use the **same** sample. In the joint theorem one choice of such laws works for all tensors and scales in its domain. Evaluating a product by multiplying separately averaged measurements can give a different answer. For number fields, the [extension theorem](lifting-prescribed-prime-laws-with-their-height-bound.md) lifts a prescribed law once a geometric extension is fixed; averaging the upper places with local degree weights recovers the original law. It does not require each upper place to give that original law on its own.
-
-## Exact relations and composition
-
-A linear relation between $`V`$ and $`W`$ is a subspace or subgroup of $`V\oplus W`$; its pairs need not form the graph of a function. Projection can eliminate auxiliary variables. To compose the relation $`y=2x`$ with $`y=3z`$, impose both equalities on the **same** $`y`$ and project to $`(x,z)`$. The result is $`2x=3z`$. Two independent middle variables would admit every pair. In reduction modulo $`p^h`$, the same rule applies to the actual residue classes and to any specified modulus in the constraints.
-
-A subquotient is $`X/U`$ for a subgroup $`U\subseteq X`$, where $`X`$ may itself be a subgroup of a larger group. An exact sequence records that the image of each map equals the kernel of the next. The [integral category construction](../intrinsic-comparison/adelic-subquotients.md#4-the-integral-category-and-maximality) constructs these operations for its supplied compatible lattice systems, and recovers the rational construction after forgetting integral information. The test for extending a rational map integrally uses its actual graph at the primes. The proof transports composition through the common middle variable and retains the defining subgroups in the quotient. It does not construct the supplied lattices.
-
-The [product theorem for integral relations](the-product-of-arbitrary-integral-modifications.md#1-statement) applies to systems on disjoint positions. It builds the product of the actual integral subgroups using matrix presentations and proves the corresponding compatibility for projections and images. A product rule for independent positions cannot be applied to two conditions sharing a position just because their recorded coordinate lists are distinct.
-
-**Why quotients require a correction.** Tensor over $`\mathbb Z`$ the presentation $`0\to\mathbb Z\xrightarrow{2}\mathbb Z\to\mathbb Z/2\to0`$ with $`\mathbb Z/2`$. The first map becomes zero; its new kernel is $`\mathbb Z/2`$. That group is $`\mathrm{Tor}_1^{\mathbb Z}(\mathbb Z/2,\mathbb Z/2)`$. The [derived product theorem](derived-products-of-integral-relations.md#5-the-intersection-correction) retains the analogous kernel rather than assuming exactness after tensoring. Another way to see the issue: the conditions “multiple of two in the first factor” and “multiple of two in the second” both give $`2\mathbb Z`$ in the common one-dimensional target. Their intersection is $`2\mathbb Z`$, whereas multiplying the two constrained subgroups gives $`4\mathbb Z`$. The operations differ by an entire binary digit.
-
-## Real volume and the mixed determinant
-
-The preceding construction measures a specified subgroup at a prime. We now ask whether a single real volume pays for the losses at all primes, even when the column variables satisfy overlapping conditions. The order of operations matters: form the joint image first, calculate its index or length, and only then optimize or average.
-
-### The real quantity being compared
-
-Let $`B`$ have $`m`$ linearly independent rows, and write $`b_i`$ for its columns. For positive real weights $`z_i`$, the Gram matrix of the weighted rows is
+Let $`B=(b_1,\ldots,b_\ell)`$ be a rational $`m\times\ell`$ matrix of **full row rank**, meaning that the columns span $`\mathbb Q^m`$. A column acts by $`b_i:E\to E^m`$, $`u\mapsto (B_{ji}u)_{j=1}^m`$. Give column $`i`$ a filtration $`F_{X_i}`$ and a real shift $`\beta_i`$. A positive shift raises its scores. At threshold $`s`$ we see
 
 ```math
-B\mathrm{diag}(z)B^{\mathsf T}=\sum_i z_i b_i b_i^{\mathsf T}.
+S_B(s)=\sum_{i=1}^{\ell} b_i F_{X_i}(s-\beta_i),\qquad
+J(B;X,\beta)=\int_{\mathbb R}
+\bigl(r(S_B(s))-m\,\mathbf 1_{\{s<0\}}\bigr)\,ds .
 ```
 
-A Gram matrix is a matrix of inner products. Its determinant is the **square** of the volume of the parallelepiped spanned by the rows, using the usual real inner product on the weighted coordinate space. Expanding by Cauchy–Binet makes this a sum of squared minors, each multiplied by the product of the weights of the selected columns.
+Here $`X=(X_i)_i`$ and $`\beta=(\beta_i)_i`$. The sum of subspaces consists of all sums formed by taking one vector from each. Thus $`S_B(s)`$ is the image with the cuts as allowed inputs. The indicator $`\mathbf 1`$ equals one when its condition holds and zero otherwise. For finite scores the full row rank makes the integrand zero far to the left. It is also zero far to the right. We call $`J`$ a **volume**. It is a signed area measured relative to the step at zero. In the one-column case it is the average score plus the shift. We can therefore move the average into the shift and work with scores of mean zero. A direction lost at level $`-2`$ contributes $`-2`$ times its rank.
 
-Choose a probability distribution on the sets of $`m`$ columns forming a basis. Write $`a_i`$ for the probability that column $`i`$ belongs to that basis. These inclusion frequencies satisfy $`0\le a_i\le1`$ and $`\sum_i a_i=m`$; in general those numerical constraints alone are not sufficient. The relevant real expression is the optimized squared-volume quantity
+### Two small calculations
+
+Take $`E=\mathbb Q`$ and every score zero. For $`B=(1,7)`$ and $`\beta=(0,t)`$ the line survives until $`\max(0,t)`$, so $`J=\max(0,t)`$. The second column could be any nonzero rational number. This measurement sees dependence over $`\mathbb Q`$. At threshold one and $`t=2`$ only the second input remains. Multiplication by seven still maps the rational line onto itself.
+
+For two independent columns in two rows with shifts $`3`$ and $`-1`$ the rank drops from two to one at $`-1`$ and from one to zero at $`3`$. The signed areas give $`J=3-1=2`$. In general with zero scores one obtains the largest sum of shifts on a column basis, a subset of columns forming a basis of $`\mathbb Q^m`$. Indeed, scanning columns from highest to lowest shift and retaining each new independent direction gives a basis with the maximum possible rank above every threshold.
+
+## Recovering the ranks from the volumes
+
+Now suppose we know only the numbers $`J(B;X,\beta)`$. Column $`i`$ carries a **label** $`X_i`$ in a set $`\mathcal X`$. Equal labels prescribe the same family of allowed inputs wherever they occur. We are given no underlying vector space. The labels have a zero and dilations $`X\mapsto cX`$ for $`c>0`$ satisfying $`1X=X`$, $`c(dX)=(cd)X`$ and $`c0=0`$. Set $`0X=0`$.
+
+### What the numbers must satisfy
+
+For each full row rank $`B`$ and label list $`X`$ the function $`\beta\mapsto J(B;X,\beta)`$ takes $`\mathbb R^\ell`$ to $`\mathbb R`$. The [reconstruction theorem](differentiating-homogeneous-volumes.md) assumes the following laws.
+
+* **Addition.** Putting two systems in separate sets of rows and columns, with zeros elsewhere, adds their values. The empty system has value zero. An identity matrix has value $`\sum_i\beta_i`$. Adding $`s`$ to every shift adds $`ms`$.
+* **Linear maps.** Invertible rational row operations preserve the value. Replacing the list by rational column combinations cannot increase it if each new column uses only columns of its own label with shifts at least its own. On $`\left(\begin{smallmatrix}B_1& *\\0&B_2\end{smallmatrix}\right)`$ the value is at least the sum for $`B_1,B_2`$ with their respective labels and shifts. All matrices tested must have full row rank.
+* **Scaling.** Simultaneous dilation gives $`J(B;cX,c\beta)=cJ(B;X,\beta)`$.
+
+There is also a regularity assumption. For each pair of labels $`X,Y`$ we use the probability distribution defined by the two-column values
+
+```math
+J((1,1);(X,Y),(0,-s))=\mathbb E[(Z-s)_+],\qquad s\in\mathbb R .
+```
+
+Here $`u_+=\max(u,0)`$ and $`\mathbb E`$ is the mean with respect to the given probabilities. The variable $`Z`$ has mean zero and depends on the ordered pair $`X,Y`$. For two scores of mean zero on one common basis, $`Z`$ is $`Y-X`$ on a uniformly chosen basis element. Indeed, $`\max(X,Y-s)=X+(Y-X-s)_+`$. The negative slope from the left gives $`\Pr(Z\ge s)`$, the probability of $`Z\ge s`$. Write $`d(X,Y)=(\mathbb E Z^2)^{1/2}`$. Require $`d(0,X)<\infty`$ and $`d(uX,vX)=|u-v|d(0,X)`$ for $`u,v\ge0`$. This says that dilations of one label move at constant speed.
+
+### A reference column for every output
+
+Append the identity $`I_m`$ with zero labels and common shift $`s`$. With $`\mathbf 1_m`$ the vector of ones, the theorem gives
+
+```math
+g_B(s)=J([B\ I_m];(X,0),(\beta,s\mathbf 1_m)),
+\qquad r(S_B(s))=m-g'_{B,-}(s).
+```
+
+For a line of height $`t`$ we get $`g(s)=\max(t,s)`$. The reference adds length at rate one exactly where the old line has disappeared. At $`s=t`$ its **left derivative**, the limiting slope from below, is zero. This counts the boundary line. For example, the two independent columns of heights $`3,-1`$ give $`g(s)=\max(3,s)+\max(-1,s)`$. At $`s=1`$ the slope is one, so exactly one direction survives.
+
+The reconstructed cuts satisfy $`r(F_X(s))=\Pr(Z\ge s)`$ for the pair of labels $`0,X`$ and $`F_{cX}(s)=F_X(s/c)`$ for $`c>0`$. These separate distributions still leave a question. Why do the slopes for different matrices describe subspaces of the same object?
+
+## Which changes of equations preserve volume?
+
+A **presentation** lists variables, allowed inputs, equations and an output map.
+
+### First compare all possible inputs
+
+In a **test**, choose a rational vector space $`E`$ and give each label subspaces $`L_X(t)\subseteq E`$ that increase with $`t\in\mathbb R`$. In the finite example one can take $`L_X(t)=F_X(-t)`$. Two presentations with the same output coordinates are **equivalent** if their images agree in every test. We write $`S\subseteq T`$ when every test gives this inclusion. Put $`D=\bigoplus_i L_{X_i}(\beta_i)`$. If the stack of $`A`$ above $`B`$ has independent rows, the [presentation theorem](../intrinsic-comparison/volumes-of-linear-systems.md) assigns
+
+```math
+v\bigl(B(D\cap\ker A)\bigr)
+=J\left(\begin{bmatrix}A\\ B\end{bmatrix};X,\beta\right)-J(A;X,\beta).
+```
+
+To see why this value respects inclusion, take the input variables as basis symbols and impose just the first system’s equations. In this test, witnesses for the second system give linear combinations valid in every test. Row operations and the triangular bound give the inequality of values. Applying it both ways gives equality. Imposing equal outputs on two sets of witnesses also gives $`v(S+T)+v(S\cap T)=v(S)+v(T)`$.
+
+### Then isolate a single level
+
+Write $`O(t)=L_0(t)`$. For $`l<h`$ work in the quotient $`O(h)/O(l)`$, where vectors differing by an element of $`O(l)`$ are identified. The length of an intermediate subspace $`S`$ is $`v(S)-l`$. In one row, intersect $`L_{TX}(-Ta)`$ with $`O(h)`$ and add $`O(l)`$. By constant speed its value is the mean of $`\min(h,\max(l,T(Z-a)))`$ for the pair $`0,X`$. As $`T\to\infty`$ only the two endpoints survive away from $`Z=a`$. At a point of positive probability take levels increasing to $`a`$ from below.
+
+The limiting length divided by $`h-l`$ gives the rank of $`F_X(a)`$. Translation and dilation make this rank independent of the interval, also for images of several cuts. Split the interval in two. Projection to the upper quotient has kernel containing the lower image. Both lengths equal the corresponding widths times the same rank. By subtraction there is no room in the kernel for any more positive length. Summing over thin intervals gives the integral in the preceding construction and proves the slope formula.
+
+### Why this suffices for witnesses
+
+Write $`M`$ for the object of rank one. Its subspaces obey rank-nullity with real ranks. Domain rank equals kernel rank plus image rank. Take rational matrices $`P:M^a\to M^b`$ and $`Q:M^d\to M^b`$ and a direct sum of cuts $`D\subseteq M^d`$. The condition on $`x`$ that $`Px+Qy=0`$ for some $`y\in D`$ has rank
+
+```math
+a-r(PM^a+QD)+r(QD).
+```
+
+Indeed the rank lost is that of the map $`x\mapsto Px`$ modulo $`QD`$. Both image ranks come from the slope formula. This recovers sums, intersections, images and inverse images. The **rank distance** of $`S,T`$ is $`r(S+T)-r(S\cap T)`$. Identify subspaces at distance zero and include limits of sequences whose terms become arbitrarily close. The resulting system is unique up to isomorphism preserving operations and ranks.
+
+## Why put a tensor at several points?
+
+Where can we find volumes satisfying all these laws at once? The problem is to let different columns carry different observations while making them contribute to the same output. A tensor allows us to specify which indices a map may read together.
+
+A **tensor** in $`V_1\otimes\cdots\otimes V_d`$, with bases chosen in the finite-dimensional rational spaces $`V_j`$, is an array $`T_{i_1,\ldots,i_d}`$. The tensor product of two arrays has entries given by multiplying entries, one from each array. A **placement** assigns each factor to a point, also called a site. At a site $`P`$ we group its factors into one space $`V_P`$. Products group factors at coincident sites. We can insert a trivial factor $`\mathbb Q`$ carrying $`1`$ at any unused site. A **restriction** applies one linear map $`A_P:V_P\to V'_P`$ per site, giving $`(\bigotimes_P A_P)T`$.
+
+### The value of sharing an index
+
+Write $`\mathcal T`$ for all such finite arrays with their placements. We seek a function $`H:\mathcal T\to\mathbb R\cup\{-\infty\}`$, finite except for $`H(0)=-\infty`$. It must satisfy $`H(T\otimes U)=H(T)+H(U)`$ and must never increase under restrictions. At points $`P,Q`$ the diagonal tensor
+
+```math
+\Delta_r(P,Q)=\sum_{j=1}^r e_j\otimes e_j
+\qquad\text{has value}\qquad d(P,Q)\log r .
+```
+
+Thus $`d(P,Q)=H(\Delta_2(P,Q))/\log 2`$. It is nonnegative since a projection at each end can select the scalar $`1`$, of value zero. To see the triangle inequality, tensor the diagonals on $`P,Q`$ and $`Q,R`$. At $`Q`$ apply the linear form taking $`e_i\otimes e_j`$ to one for $`i=j`$ and zero otherwise. The result is $`\Delta_r(P,R)`$. After identifying points at zero distance we have a metric. With two sites any rank $`r>0`$ matrix is equivalent to $`\Delta_r`$ by changes of basis and removal of zero rows and columns.
+
+### A sum with a common choice
+
+In a **direct sum** of arrays $`T_j`$ on the same set $`S`$ of sites, each site receives the summand index $`j`$, and entries with inconsistent indices vanish. In the plane constructed below, put $`w(S)`$ equal to half the perimeter of the convex hull of $`S`$, the smallest convex set containing it. Use the length for a segment and zero for a point. Then
+
+```math
+H\left(\bigoplus_j T_j\right)
+=w(S)\log\sum_j \exp\bigl(H(T_j)/w(S)\bigr)
+```
+
+for $`w(S)>0`$. At $`w(S)=0`$ use $`\max_j H(T_j)`$ instead. Taking $`r`$ copies of a scalar one gives $`w(S)\log r`$. For three vertices of a unit equilateral triangle this gives $`\frac32\log r`$. The formula requires the index at **every** site of the direct sum. In our matrix construction the output will deliberately lack the column index.
+
+On a [line](an-intrinsic-price-on-the-whole-line.md), the product, restriction and direct sum laws on all subsets already determine the value. To see the two bounds, write each entry as a product of matrices, one per site, beginning and ending in dimension one. Each matrix depends only on the index at its site. Minimizing over the intermediate spaces gives an upper bound. Contracting against auxiliary matrices gives lower bounds from two points. The key is to preserve the same directions across every gap, so that the bounds meet.
+
+## From integral comparisons to a Euclidean plane
+
+Take **integral** arrays $`X,Y`$ (integer entries) on the same list of at least two sites. Write $`X\preceq Y`$ if for each $`\varepsilon>0`$, each sufficiently large integer $`c`$ and then all sufficiently large $`n`$ we have, with $`q=2^{cn}`$,
+
+```math
+q^2 X^{\otimes n}=\sum_{j=1}^{r_n} P_j+E\pmod{q^3},
+\qquad r_n\le e^{\varepsilon n},\qquad |E_i|\le q
+```
+
+at every entry $`i`$. Each $`P_j`$ is a restriction of $`Y^{\otimes n}`$ over $`\mathbb Z/q^3\mathbb Z`$, the integers modulo $`q^3`$. Group corresponding factors at each site.
+
+This [finite ring test](one-integral-comparison-in-three-presentations.md) connects the matrices with entries $`0,\pm1`$ used by Alpöge and collaborators to those with power-of-two denominators in OpenAI’s arithmetic tensor geometry. Splitting a matrix into binary digits costs polynomially many terms at a fixed number of sites. Dividing the congruence by $`q^2`$ separates a small real error from an integer multiple of $`q`$. This proves equivalence for eventual existence, without rates of convergence. [Grouping factors into blocks](one-arithmetic-order-with-or-without-blocks.md) also preserves the optimal exponential rate.
+
+### Why the geometry has two dimensions
+
+**Separate four points.** At sites $`1,2,3,4`$ write $`13|24`$ for $`\Delta_2(1,3)\otimes\Delta_2(2,4)`$ and similarly for the other pairings. Even allowing each term any product of $`n`$ choices from the two other pairings, $`13|24`$ cannot be obtained at arbitrarily small exponential cost. The [proof](from-four-sites-to-all-tree-transfers.md) iterates a hypothetical construction until a nonzero integer determinant would have a divisor larger than its absolute value.
+
+**Recover distances.** The [separation theorem](constructing-prices-by-finite-replacements.md) gives a function $`H`$ satisfying $`X\preceq Y\Rightarrow H(X)\le H(Y)`$ for which that product has strictly larger value than either alternative. Grouping powers by multiplicities gives solutions on finite lists. Compactness makes them simultaneous. Each product has value $`\log 2`$ times the sum of its two distances. Here one sum is strictly largest. On a tree with distance along paths, the two largest sums coincide.
+
+**Find disks.** This strict inequality alone would not ensure a plane. The [disk theorem](a-disk-from-four-arithmetic-prices.md) inserts intermediate points preserving the comparison laws. Two integral factorizations of [the same coefficients](../intrinsic-comparison/hall-crossing-obstruction.md#2-a-two-insertion-calculation-over-the-integers), based on Bulgaru’s identity, control squared distances. They yield disks on which all distance errors are at most $`\varepsilon`$ times the radius. Rescaling and taking a common limit gives a Euclidean plane with the stated direct sum rule. One may choose $`H`$ homogeneous (scaling positions by $`t>0`$ scales the value by $`t`$) and minimal in the pointwise order. No compatible choice is everywhere as small and somewhere smaller.
+
+**An exact calculation.** Take one finite group per site. Let $`T`$ equal one on a [subgroup of their product](a-cut-formula-for-finite-group-relations.md) and zero elsewhere. Project the sites onto a line of uniformly random direction. At each threshold $`t`$ make a matrix with the indices on one side as rows and the rest as columns. Then $`H(T)`$ is $`\pi/2`$ times the mean integral of its log rank over $`t`$. Translation matches the continuations of any two allowed initial tuples. With two sites at distance $`d`$, the mean projected length is $`2d/\pi`$, recovering $`d\log r`$ for a diagonal of size $`r`$.
+
+## Building a matrix volume on words
+
+Fix positive integers $`b,n`$ and an alphabet $`\Omega`$ of $`2^b`$ letters. A word of length $`n`$ is an ordered list of $`n`$ letters. A **recoding** is a bijection $`\Omega\to\{0,1\}^b`$. Applying it letter by letter to $`u\in\Omega^n`$ gives $`b`$ binary strings of length $`n`$. For example, on four letters one can read the pair $`(x,y)`$ or $`(x,x+y\bmod 2)`$. Either recoding recovers the original letter.
+
+Let $`B`$ be a rational $`m\times\ell`$ matrix of rank $`m`$. For each column $`i`$ choose a recoding and nonnegative bit weights $`x_{ij}`$ on the right, and another recoding with weights $`y_{ij}`$ on the left. Together these choices form $`X_i`$. Dilating a label multiplies its weights. All choices with zero weights give the zero label. Use $`D=2^{bn}`$ words. Put $`c=\log 2`$ and choose $`h>0`$.
+
+### The array, one entry at a time
+
+For each column $`i`$, row $`k`$ and word $`u`$, put the coefficient $`B_{ki}`$ at the following simultaneous indices in a tensor $`T_{n,h}`$. Every other entry is zero.
+
+* At the origin put $`(i,u)`$. At the output point $`(0,h)`$ put $`(k,u)`$.
+* For every distinct positive weight $`s`$ on the right, put a site at $`(\sqrt{2/n}\,s,0)`$. Record $`i`$ and the strings for which $`x_{ij}\ge s`$. Use the same list of sites for all columns. If the list of strings is empty, record just $`i`$.
+* On the left do the same at $`(-\sqrt{2/n}\,s,0)`$ using the left weights.
+
+For instance, take $`n=2`$ and the word $`(01,11)`$. With the original bit order and weights $`(3,1)`$, level one records the strings $`01`$ and $`11`$. Level three records just $`01`$. A second column could use the recoding above. Its second string would then be $`10`$. At the output both columns still use the original word.
+
+### Attaching the shifts
+
+Give the origin index a score $`t_i=\beta_i-c\sqrt{n/2}\sum_j(x_{ij}+y_{ij})`$. To evaluate a scored array, take its $`N`$th power and keep only entries in which index $`i`$ occurs $`N_i`$ times at the origin, for integers $`N_i\ge0`$ with $`\sum_i N_i=N`$. Add $`\sum_i N_i t_i`$ to $`H`$ of this restricted tensor, maximize over the counts and divide by $`N`$. Call the limit as $`N\to\infty`$ the value $`\widehat H`$ of the scored tensor. The number of possible lists is at most $`(N+1)^\ell`$, so the logarithm of this number divided by $`N`$ tends to zero.
+
+### Removing the common contribution
+
+The [word formula](gaussian-physical-registers.md) and its [two-sided version](separating-opposite-readings-of-the-same-word.md) give, for $`m>0`$,
+
+```math
+J(B;X,\beta)=m\lim_{h\to\infty}\lim_{n\to\mathcal U}
+\left(\widehat H(T_{n,h})-h\log(mD)\right).
+```
+
+Without the extra sites or shifts, the matrix between origin and output has rank $`mD`$, hence value $`h\log(mD)`$. A single copied string has $`2^n`$ choices. Half the distance to the site of weight $`s`$ times $`\log(2^n)`$ is $`c\sqrt{n/2}\,s`$, exactly the centering term for that bit. The common limiting convention $`\mathcal U`$ is explained next. To [evaluate two groups of sites](two-clouds-and-the-dilute-exterior-power.md), the proof orders rows and columns by a normal variable and eliminates in that order. [Copying a string](copied-registers-inside-wire-geometry.md) at several sites reduces to this calculation after adding an unused string. The resulting $`J`$ satisfies the reconstruction laws.
+
+## The laws of the cuts on words
+
+A **free ultrafilter** $`\mathcal U`$ on the positive integers is closed under supersets and finite intersections. It contains no finite set and contains exactly one of each set and its complement. Writing $`\lim_{n\to\mathcal U}a_n=a`$ means that $`\{n:|a_n-a|<\varepsilon\}\in\mathcal U`$ for every $`\varepsilon>0`$. For example, $`(-1)^n`$ has limit one or minus one according as the even or odd integers belong to $`\mathcal U`$. Every bounded real sequence has such a limit and ordinary limits are preserved. The same choice is used for all the tests. The subsequent limit as $`h\to\infty`$ is ordinary. Independence of all joint ranks from that choice is not assumed.
+
+### What two recodings can measure
+
+To say that $`G_X`$ gives the **distribution** of a filtration means that $`r(F_X(s))=\Pr(G_X\ge s)`$. Two filtrations have the **joint distribution** of $`(G_X,G_Y)`$ if, for every $`s,t`$,
+
+```math
+r(F_X(s)\cap F_Y(t))=\Pr(G_X\ge s,\ G_Y\ge t).
+```
+
+In a single recoding on one side, bit weights $`a_j`$ give the law of $`\sum_j a_j G_j`$ with independent centered normal variables $`G_j`$ of variance $`c=\log 2`$. Centered means of mean zero. The variance is then the mean square. A centered normal of variance $`v>0`$ has density $`e^{-t^2/(2v)}/\sqrt{2\pi v}`$, and variance zero gives a constant zero.
+
+For instance, $`G_1-G_2`$ has variance $`2c`$. Its cut at zero has rank $`1/2`$ by symmetry.
+
+The [Gaussian theorem](gaussian-physical-registers.md) gives a joint normal law even for two different fixed recodings with nonnegative weights on the right. Every linear combination of the pair is normal. The proof splits the word into blocks. Disjoint blocks contribute independently. Bounds on large values allow the central limit theorem, which gives a normal limit for the sum divided by the square root of the block count.
+
+### Two sides of the same word
+
+[Opposite sides separate](separation-on-one-word-before-raising.md) in the limiting matrix values. One can give the entire left family a second independent word while retaining the same column index. The proof compares words with prescribed letter counts. Permutations within those classes align the retained strings, with a normalized error tending to zero. A **signed word score** allows real weights of either sign. To evaluate it, add a common constant on the right and another on the left, enough to make all weights nonnegative. The resulting volume is independent of these constants when each is applied to *every* bit of *every* column on its side. All columns on a given side still use the same word. In this way the [rank construction](two-sided-prime-volumes-and-the-ordered-estimate.md) applies to both sides, with the variances adding for a sum of the two scores.
+
+### Three cuts that cannot be three events
+
+On four letters use the bits $`x_1=x`$, $`x_2=y`$ and $`x_3=x+y\bmod 2`$. Let $`U_i`$ be the zero cut for weights $`(1,-1)`$ in coordinates $`(x_i,x_j)`$, $`j\ne i`$. After adding one to both weights, they become $`(2,0)`$. The only positive level in the construction keeps just $`x_i`$, so either choice of $`j`$ works. For a pair, choose the common coordinates $`(x_i,x_j)`$. The two scores then give opposite normal variables. Hence $`r(U_i)=1/2`$ and $`U_i\oplus U_j=M`$. Three pairwise disjoint events of probability $`1/2`$ are impossible. [Three lines in a plane](rational-projective-heights-inside-one-row.md) have exactly the required intersections. Later these same cuts will give coordinates in which both the integral and the real determinants can be computed.
+
+## What survives modulo a prime power?
+
+A **lattice** in a rational vector space is the integer span of a basis. For a subgroup $`I`$ of a lattice $`L`$, its **saturation** is $`I^{\mathrm{sat}}=L\cap\operatorname{span}_{\mathbb Q} I`$. We call $`I`$ primitive if $`I=I^{\mathrm{sat}}`$. The **index** $`[I^{\mathrm{sat}}:I]`$ counts the distinct translates $`x+I`$ for $`x\in I^{\mathrm{sat}}`$. For instance, $`x\mapsto(2x,2x)`$ from $`\mathbb Z`$ to $`\mathbb Z^2`$ has image of index two in the diagonal.
+
+Fix a prime $`p`$. Write $`v_p(a)`$ for the exponent of $`p`$ in the numerator of a nonzero rational $`a`$ minus its exponent in the denominator, so $`v_p(1/p)=-1`$. At integer **depth** $`h\ge1`$ work over $`D_h=\mathbb Z/p^h\mathbb Z`$. A group of $`p^b`$ elements has **length** $`b`$. Thus $`D_h`$ has length $`h`$. Quotients divide orders and subtract lengths.
+
+### Counting lost digits
+
+An integral matrix $`B:\mathbb Z^\ell\to\mathbb Z^m`$ of rational rank $`r`$ can be diagonalized by invertible integer row and column operations. Its nonzero diagonal entries in Smith normal form are positive integers $`d_1\mid\cdots\mid d_r`$. Write $`I_h`$ for the image of the reduced map $`D_h^\ell\to D_h^m`$. Coordinate $`j`$ loses $`v_p(d_j)`$ digits, up to the available depth. Thus
+
+```math
+hr-\operatorname{length}(I_h)
+=\sum_{j=1}^r\min\{h,v_p(d_j)\}
+\ \longrightarrow\ v_p([I^{\mathrm{sat}}:I]),
+\qquad I=B\mathbb Z^\ell .
+```
+
+For $`x+7y`$ at $`p=7`$ the loss is zero. Restrict to $`x=0`$ and the image is $`7D_h`$, of length $`h-1`$. This gives one lost digit at every depth. In normalized calculations on a space of dimension $`d`$, divide ranks and lengths alike by $`d`$.
+
+### Reducing solutions and solving again
+
+The solutions of $`2x=0`$ modulo four are $`0,2`$. Both give zero modulo two, where solving afresh also permits one. Reducing the kernel can lose solutions.
+
+A **tower** in $`m`$ rows is a family of subgroups $`S_h\subseteq D_h^m`$ for which reduction from $`h+1`$ maps $`S_{h+1}`$ onto $`S_h`$. To compute its kernel under a matrix, solve at each higher level and intersect the images at level $`h`$. The [finite equations](../intrinsic-comparison/geometry-from-prime-power-tests.md) keep both calculations. A congruence in an auxiliary equation affects the allowed witnesses even when no error appears in the output.
+
+### Which image is being measured?
+
+The maps $`x\mapsto(x,0)`$ and $`x\mapsto(0,x)`$ have identical Smith factors but different images. Adjoin a column $`(1,0)`$. At depth $`h`$ this adds zero length in the first case and $`h`$ in the second. More generally, a vector belongs to a finite image exactly when appending it adds zero length.
+
+The [matrix test](one-shear-for-real-and-integral-images.md) uses the three maps $`(y,x)\mapsto(y+\varepsilon Bx,x)`$ on target plus source, $`\varepsilon=0,\pm1`$. Smith bases at a prime and orthonormal bases over the reals reduce the calculation to coordinate pairs. Varying the scale of $`B`$ recovers both the finite lengths and the real volume factor on the orthogonal complement of $`\ker B`$. More generally, on a [line](#why-put-a-tensor-at-several-points) fix which indices label operators, inputs and outputs. The [real optimization](the-real-product-and-the-canonical-hilbert-norms.md) selects a normalized pair of inner products per gap in a factorization of smallest intermediate dimensions. Their norms multiply under independent products.
+
+## Measuring the same arrays at all primes
+
+For $`a\in\mathbb Q^\times=\mathbb Q\setminus\{0\}`$ write $`|a|_p=p^{-v_p(a)}`$ and set $`|0|_p=0`$. A map is integral at $`p`$ if each entry has absolute value at most one there. A **place** of $`\mathbb Q`$ here is a prime with this absolute value or the real place with the ordinary absolute value.
+
+For the minimal plane constructed above, the [simultaneous comparison](construction-of-the-joint-prime-prices.md) gives, at each $`p`$, a probability distribution on functions $`P:\mathcal T\to\mathbb R\cup\{-\infty\}`$ of placed rational tensors, with $`P(0)=-\infty`$. Each sample satisfies the product and direct sum laws of $`H`$ and cannot increase under maps integral at $`p`$. On nonzero scalars $`P(a)=\log|a|_p`$. All calculations at a given prime use one sample before averaging. A nonlinear identity such as the direct sum rule need not survive averaging.
+
+### A bound from the size of the entries
+
+For a list $`y`$ of positions of the tensor factors and $`\lambda>0`$ put $`P_\lambda(T;y)=\lambda P(T;y/\lambda)`$, scaling every position. For nonzero integral $`T`$ put $`\|T\|_2=(\sum_i |T_i|^2)^{1/2}`$, summing over all entries. One form of the comparison is
+
+```math
+\sum_{p\in S}\mathbb E_p
+\frac{H(T;y)-P_{\lambda_p}(T;y)}{\lambda_p}
+\ \le\ \log\|T\|_2 .
+```
+
+Here $`S`$ is any finite set of primes and $`\mathbb E_p`$ averages over the law at $`p`$. Each term is nonnegative. One may also take the limit $`\lambda_p\downarrow 0`$ in each term. For the scalar $`T=14`$ the contributions are $`\log 2`$ and $`\log 7`$, exactly exhausting $`\log 14`$. The [proof](a-three-site-height-obstruction-over-the-base-field.md) excludes simultaneous approximations of a tensor power by tensors of strictly smaller value per copy when the product of the error bounds is less than one. Separating the resulting finite inequalities and passing to a limit gives one family of laws for all tests.
+
+### Back to columns
+
+Use $`P_{1/\log p}`$ in the scored word formula, so the scalar $`p`$ has value $`-1`$. Take expectation **before** the limits in $`n,h`$ to obtain $`f_p(B;X,\beta)`$. For integral $`B`$ the [comparison on words](signed-contractions-and-the-starting-volumes.md) gives $`f_p\le J`$. For an invertible rational $`m\times m`$ matrix $`A`$,
+
+```math
+f_p(AB;X,\beta)=f_p(B;X,\beta)-v_p(\det A).
+```
+
+Indeed, integer changes of determinant $`\pm1`$ are reversible and diagonal factors have their scalar costs. [Clearing denominators](../intrinsic-comparison/volumes-of-linear-systems.md) extends the rule. For $`B=(1,7)`$ with zero labels and shifts $`(0,t)`$, multiplication of the second column by seven lowers its effective shift by one at seven. Thus $`f_7=\max(0,t-1)`$, whereas $`J=\max(0,t)`$.
+
+The [full argument](simultaneous-comparison-at-fixed-polynomial-multiplicities.md) recovers [OpenAI’s simultaneous comparison theorem](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) using the preceding construction. Finite interpolation extracts the same coefficients at all primes, giving a version for polynomial entries with a prescribed average exponent of the selected monomials. Over a [number field](lifting-prescribed-prime-laws-with-their-height-bound.md), a finite extension of $`\mathbb Q`$, one can lift a prescribed prime law once the extension of $`H`$ is fixed. To recover the original law, average over the places above $`p`$, the absolute values extending $`|\cdot|_p`$. Weight a place by the dimension of the completed field over $`\mathbb Q_p`$, the field obtained by completing $`\mathbb Q`$ for $`|\cdot|_p`$. Normalize the weights to sum to one.
+
+## From volumes to subgroups and back
+
+Fix $`p`$. In each [test of a presentation](#which-changes-of-equations-preserve-volume) take increasing families $`L_X(t)`$ of submodules over $`\mathbb Z_{(p)}`$, the rationals with denominator prime to $`p`$. Require $`pL_X(t)=L_X(t-1)`$, and write $`O=L_0(0)`$. In the presentation formula replace $`J`$ by $`f_p`$. Denote the resulting volume by $`V_p`$.
+
+### A cut at a fixed depth
+
+How can a real threshold $`a`$ on label $`X`$ select a subgroup modulo $`p^h`$? For a dilation $`T>0`$ use
+
+```math
+\frac{\bigl(L_{TX}(-Ta)\cap O\bigr)+p^hO}{p^hO}
+\quad\text{inside}\quad O/p^hO .
+```
+
+Let $`S\subseteq O^m`$ be the inverse image of the solution subgroup at this depth. Its image modulo $`p^h`$ has length $`V_p(S)+mh`$, subtracting the volume $`-mh`$ of $`p^hO^m`$. Apply the rule to **all** constraints, including those on witnesses.
+
+The [reduction theorem](../intrinsic-comparison/ordinary-reductions-from-positive-volumes.md) and its [two-sided extension](two-sided-prime-volumes-and-the-ordered-estimate.md) take an ordinary limit of these lengths as $`T\to\infty`$. Convexity controls the difference between the local volume and its leading linear term. In a bounded interval the leading terms cancel. Identify subgroups whose sum and intersection have equal length. This gives towers as before, with real lengths in $`O^m/p^hO^m`$. For one column with zero label the cut at $`a>0`$ eventually vanishes, since $`L_0(-Ta)\subseteq p^hO`$ once $`Ta\ge h`$. For $`a\le0`$ the cut is full.
+
+### How much information is in one prime?
+
+Keep all depths, all named cuts and equations, and products on disjoint copies. In the signed word construction these lengths [recover](recovering-the-labelled-rays-from-one-integral-table.md) the real-shift local values at that prime, the geometric $`J`$ and the rational ranks.
+
+The first step is [rounding after addition](continuous-volumes-from-integer-shifts.md). An integer shift $`j`$ replaces a lattice $`L`$ by $`p^{-j}L`$. To realize a shift $`-1/2`$ on $`N`$ copies of one line, use $`p^{\lceil N/2\rceil}O`$. Its volume divided by $`N`$ tends to $`-1/2`$. Rounding each copy first would give $`-1`$. In $`m`$ rows the error for a full image is at most $`m/N`$. Next approximate each label by its cuts on a finite grid. The error is bounded by the largest grid spacing plus the mean distance of the score from the grid interval. Refining the grid recovers the label before dilation. Joint tests are essential. This reconstruction does not select a unique starting set of lengths.
+
+### Reversing the output
+
+Take an invertible $`\ell\times\ell`$ rational matrix $`A`$. Take $`B`$ from its first $`m`$ rows and $`C`$ from the last $`\ell-m`$ rows of $`(A^{-1})^{\mathsf T}`$. The rows of $`C`$ span $`\ker B`$ since $`BC^{\mathsf T}=0`$ and their number equals its dimension. With $`+`$ and $`-`$ denoting output at $`(0,h)`$ and $`(0,-h)`$ in the [word formula](#building-a-matrix-volume-on-words), [duality](complementary-rows-on-the-physical-labels.md) gives
+
+```math
+f_p^+(B;X,\beta)=\sum_i\beta_i+f_p^-(C;X,-\beta)-v_p(\det A).
+```
+
+The minors of $`B`$ and $`C`$ on complementary sets of columns differ by the factor $`\det A`$ up to sign. This explains the correction, which vanishes for $`J`$.
+
+## Products, quotients and lost exactness
+
+The **support** of a word system lists all bit positions used by its equations, including its witnesses. Supports are disjoint if they share no position. A product then uses a rectangular array, imposing the first system in the columns and the second in the rows. For the rational systems [the ranks multiply](independence-by-concentration-and-duality.md). In large powers almost all the rank lies near the mean score. Applying this bound also to annihilators, the forms vanishing on the subspaces, controls losses when eliminating witnesses.
+
+For two full row rank matrices the [corresponding volume formula](prime-volumes-on-the-full-word-space.md) is
+
+```math
+V(B\otimes C)=kV(B)+mV(C),
+\qquad V=J\ \text{or}\ f_p ,
+```
+
+where $`B,C`$ have $`m,k`$ rows respectively. The matrix $`B\otimes C`$ has entries $`B_{ij}C_{ab}`$ indexed by row pairs $`(i,a)`$ and column pairs $`(j,b)`$. Add the two input scores and shifts. The scored word arrays factor and their values per row add.
+
+### Products of integral subgroups
+
+In an ordinary lattice the **primitive lift** of a rational subspace is its intersection with that lattice. In the reconstruction a tower $`S\subseteq O^a`$ is **primitive** if $`S\cap p^jO^a=p^jS`$ for every integer $`j\ge0`$. Thus division by $`p`$ within the ambient lattice never takes us out of $`S`$. Each recovered rational subspace $`U`$ has a unique [primitive lift](../intrinsic-comparison/geometry-from-prime-power-tests.md) $`\Lambda_p U`$. It has length $`h\,r(U)`$ at depth $`h`$.
+
+Write $`S\diamond T`$ for the product of subgroups in the ambient product. For ordinary lattices this is the span of $`s\otimes t`$ with $`s\in S,t\in T`$. In the [tower construction](the-product-of-arbitrary-integral-modifications.md) the corresponding operation is determined by matrix images and the case with a primitive factor. It preserves kernels in either variable on towers. The proof presents each factor by an image, then controls the error in a finite kernel by lifting to higher precision.
+
+When one factor is the primitive lift of a rational subspace, the product equals the intersection of the row and column conditions. To see why primitivity matters, take $`S=T=2\mathbb Z`$ inside $`\mathbb Z`$. Both separate conditions give $`2\mathbb Z`$ in the product line, whereas $`S\diamond T=4\mathbb Z`$.
+
+### The correction for quotients
+
+A **subquotient** is $`X/U`$ for subgroups $`U\subseteq X`$ of one object. A map on subquotients can be specified by the inverse image of its graph in the two numerator groups. To compose such maps, use one intermediate class and allow its representatives to differ by the subgroup being divided out.
+
+For $`M=X/U`$ and $`N=Y/V`$ on disjoint supports, $`M\otimes N`$ is $`X\diamond Y`$ modulo $`U\diamond Y+X\diamond V`$. The [correction](derived-products-of-integral-relations.md) is
+
+```math
+\operatorname{Tor}_1(M,N)=
+\frac{(U\diamond Y)\cap(X\diamond V)}{U\diamond V}.
+```
+
+It measures the kernel missed when tensoring an exact sequence, one in which each image equals the next kernel. For $`X=Y=\mathbb Z`$ and $`U=V=2\mathbb Z`$ it is $`2\mathbb Z/4\mathbb Z`$. Equivalently, tensoring multiplication by two with $`\mathbb Z/2\mathbb Z`$ turns an injection into zero.
+
+## When should we average?
+
+Suppose we are given the integral objects and their operations, with lengths still to be assigned. A **modification** in $`a`$ rows is a subgroup between $`p^cO^a`$ and $`p^{-c}O^a`$ for some integer $`c\ge0`$. For $`B\subseteq A`$ two such groups, a normalized volume assigns the quotient $`A/B`$ the nonnegative length $`V(A)-V(B)`$, with $`V(O)=0`$ and $`O/pO`$ of length one.
+
+The rules split lengths along intermediate subgroups and under projection into image and kernel. Invertible rational changes of coordinates applied to both groups preserve length. Multiplying both by a disjoint modification in $`b`$ rows multiplies length by $`b`$. Use the rules in either direction. We can delete zero quotients, rename or reorder positions and add unused ones. By the [integral comparison theorem](integral-comparison-before-choosing-a-volume.md), any inconsistency has a finite witness. A finite list of quotients must never be equivalent by the moves to itself plus $`O/pO`$ and possibly further quotients. If no such list exists, a linear functional nonnegative on quotients gives a normalized volume.
+
+### One choice for the entire calculation
+
+An **extreme** volume cannot be written as a weighted average of two different volumes with both weights positive. On a countable system closed under the integral operations, every normalized volume has a [unique probability distribution](the-simplex-of-integral-volumes.md) on extreme volumes with that average. Call a sampled extreme volume a **component**. The proof first forces independence on disjoint products by extremality. Products of copies give every moment, the mean of a product of powers of lengths.
+
+For example, suppose a quantity has values zero and one with equal probabilities. Its square has mean $`1/2`$, whereas the product of two independently sampled copies has mean $`1/4`$. To calculate with several subgroups we use one component for all of them.
+
+### A measurement at every depth
+
+Fix a countable diagram in the signed word model. On almost every component each quotient $`M`$ of towers in $`a`$ rows has a [decreasing profile](depth-profiles-of-integral-quotients.md) $`d_M:[0,\infty)\to[0,a]`$, continuous from the right, characterized by
+
+```math
+\operatorname{length}(M^{\otimes q}/p^h M^{\otimes q})
+=\int_0^h d_M(t)^q\,dt,\qquad q,h=1,2,\ldots .
+```
+
+Each power uses disjoint copies. For $`\mathbb Z/p^j\mathbb Z`$ the profile is one up to $`j`$ and zero from $`j`$ onward. In general the integral to infinity is the length, possibly infinite. The limit at infinity is the rank $`r_M`$. For disjoint factors the profiles satisfy
+
+```math
+d_{M\otimes N}=d_Md_N,\qquad
+d_{\operatorname{Tor}_1(M,N)}=(d_M-r_M)(d_N-r_N).
+```
+
+For two cyclic quotients take the smaller exponent. Moments recover the function even between integer depths. The [correction formula](the-depth-of-the-torsion-correction.md) and [Künneth theorem](a-kunneth-formula-at-every-depth.md) extend this to finite sequences of maps with consecutive composites zero. Before tensoring, replace $`X/U`$ by the map $`U\hookrightarrow X`$. In degree $`i`$, add tensor terms from degrees summing to $`i`$ and corrections from degrees summing to $`i-1`$. This gives the profile of homology, the kernel modulo the preceding image. Tensoring with a third object tests exactness at each depth.
+
+## How two rows give a field of scalars
+
+Fix one component. Which scalars act on $`U_h=O/p^hO`$ without using fixed bit positions? Allow [limits with auxiliary positions](integral-relations-over-the-space-of-components.md). A test in $`a`$ rows uses a reference modification $`H`$ in $`b`$ rows and a modification $`D`$ in $`ab`$ rows. Compare $`(H,D)`$ with $`(K,E)`$ by the difference in volume between the sum and the intersection of $`D\diamond K`$ and $`E\diamond H`$, divided by the row count. Use fresh positions, even for two copies of one test. Keep sequences for which these distances tend to zero. This removes dependence on the particular auxiliary positions.
+
+A subgroup of $`U_h\oplus U_h`$ is the graph of an endomorphism (a linear map $`U_h\to U_h`$) precisely when its first projection is onto and its only pair above zero is $`(0,0)`$. These graphs form a ring $`R_h`$. Addition uses one common input and adds the outputs. Multiplication composes graphs. For $`\mathbb Z/p^h\mathbb Z`$ these maps multiply by residues.
+
+### Why composition commutes here
+
+In the [graph construction](the-valued-field-of-scalar-graphs.md) two copies without fixed positions count as disjoint. The product of two graphs gives a square with the two maps on opposite edges. Every input occurs. Both paths reach the same last coordinate, so the two composites agree.
+
+Write $`R=\varprojlim_h R_h`$ for the ring of sequences of graphs compatible under reduction. Inverting $`p`$ gives a field $`K=R[1/p]`$. It has a valuation $`v:K\to\mathbb R\cup\{+\infty\}`$ satisfying
+
+```math
+v(a)=+\infty\iff a=0,\quad v(p)=1,\quad
+v(ab)=v(a)+v(b),\quad v(a+b)\ge\min\{v(a),v(b)\}.
+```
+
+For an integral graph, $`v`$ measures how far it agrees with zero. Division loses precision equal to the divisor’s valuation, giving $`R=\{a\in K:v(a)\ge0\}`$. If pairwise distances tend to zero, graphs stabilize at each fixed depth, giving the limit. Thus $`K`$ contains $`\mathbb Q_p`$ and is complete for the distance $`p^{-v(a-b)}`$.
+
+### A graph at one depth may fail to lift
+
+At depth $`t`$, possibly fractional, two scalars agree if their difference has valuation at least $`t`$. Take $`L=\mathbb Q_2(\sqrt2)`$ with $`v(2)=1`$ and retain lattices invariant under conjugation. Multiplication by $`\sqrt2`$ is invariant at depth $`3/2`$ because its conjugate differs by $`2\sqrt2`$. No scalar in $`\mathbb Q_2`$ has valuation $`1/2`$. Hence no such scalar gives this graph, even approximately to the required precision.
+
+Let $`L/K`$ be a finite Galois extension of finite extensions of $`\mathbb Q_p`$, so the elements fixed by all $`K`$-automorphisms of $`L`$ are precisely $`K`$. Use [lattices invariant](wild-ramification-and-scalar-graph-descent.md) under these automorphisms. Every such graph lifts to a base scalar precisely for **tame ramification**, when the index of $`v(K^\times)`$ in $`v(L^\times)`$ is prime to $`p`$. Then an integral weighted average of conjugates gives a lift. Otherwise, in the wild case, an invariant residue may have valuation outside the base group.
+
+[Two rows suffice](two-rows-test-the-entire-coefficient-geometry.md) to test whether scalar graphs at every allowed depth lift. Elimination then expresses the coefficient systems in any dimension by coordinatewise valuation bounds in suitable bases. This tests coefficients alone.
+
+## Powers, precision and the tilt
+
+In a valuation ring $`R=\{x:v(x)\ge0\}`$ with $`v(p)=1`$, if $`v(a-b)\ge h>0`$ for $`a,b\in R`$, what precision is guaranteed for $`a^p-b^p`$? In the binomial expansion of $`(b+(a-b))^p`$ the intermediate coefficients are divisible by $`p`$. Thus the guaranteed precision is at least $`\min(ph,h+1)`$.
+
+The [power operation](lifting-frobenius-by-cyclically-invariant-relations.md) defines $`\Phi_h:R_h\to R_{\min(ph,h+1)}`$ on the graph rings above, even when the input graph lacks a higher lift. Take $`p`$ copies of its defining relation and impose cyclic symmetry. Mixed terms lie in orbits of size $`p`$, giving the extra digit. The operation is multiplicative. At depth one, reducing back to depth one gives **Frobenius**, the ring endomorphism $`z\mapsto z^p`$ in characteristic $`p`$, where $`p\cdot1=0`$.
+
+### Compatible roots
+
+Put $`S=\{(z_i)_{i\ge0}:z_i\in R_1,\ z_{i+1}^p=z_i\}`$, with coordinatewise ring operations. Deleting the first coordinate inverts Frobenius. The [inverse limit theorem](witt-operations-and-the-tilt-of-the-coefficient-field.md) gives the same $`S`$ if $`R_1`$ is replaced by the image $`R/pR`$ of the compatible graphs. Iterated powers of later terms supply arbitrarily accurate lifts of earlier ones. Products of nonzero elements in $`S`$ are nonzero. Its field of fractions $`K^\flat`$, the **tilt**, is complete of characteristic $`p`$, with bijective Frobenius. The valuation of $`z\ne0`$ is $`p^iv(\widetilde z_i)`$ at any nonzero coordinate $`z_i`$, for any lift $`\widetilde z_i\in R`$. The root condition makes the expression independent of $`i`$.
+
+### Evaluating Witt vectors
+
+The $`p`$-typical **Witt ring** $`W(S)`$ consists of sequences $`(a_0,a_1,\ldots)`$ in $`S`$. Its addition and multiplication are given by the universal integer polynomials that make each function
+
+```math
+w_r(a_0,\ldots,a_r)=\sum_{j=0}^r p^j a_j^{p^{r-j}}
+```
+
+additive and multiplicative before specialization. One solves for the sum and product successively in $`r`$ with formal variables and only then evaluates in $`S`$. This matters because division by $`p`$ in $`S`$ is impossible. For $`z\in S`$ put $`z^\sharp=\lim_i\widetilde z_i^{\,p^i}`$ using any lifts of its residues to $`R`$. There is a ring map $`\theta:W(S)\to R`$ sending $`(z,0,\ldots)`$ to $`z^\sharp`$.
+
+### When does the map have a nonzero kernel?
+
+The complete field $`K`$ is **perfectoid** if its positive valuations can be arbitrarily small and Frobenius on $`R/pR`$ is onto. With surjectivity, it suffices to find a nonzero element of $`R/pR`$ some power of which is zero. Such a residue has a lift of valuation strictly between zero and one. Each successive root divides that valuation by $`p`$.
+
+The [one-relation theorem](one-witt-relation-and-the-largest-perfectoid-subfield.md) says $`\ker\theta\ne0`$ exactly when $`K`$ contains a perfectoid subfield. Then the fraction field of the image is the largest one. Rescaling any nonzero relation and successively improving its precision gives a generator of the kernel.
+
+Can we detect this by finding a positive finite valuation in the tilt? A [counterexample](nontrivial-tilt-without-a-perfectoid-subfield-inside-cp.md) starts with $`\pi_0=p`$. Successively adjoin a root $`\pi_{n+1}`$ of $`X^p+\pi_n^{n+1}X-\pi_n`$ to $`\mathbb Q_p`$ and complete the union. This tilt has positive finite valuations. Yet a fixed residue fails to acquire a $`p`$th root at any later stage. The proof uses this failure for elements of a hypothetical perfectoid subfield.
+
+## Two Witt operations on one algebra
+
+The [original construction](../../GUIDE.md) asks for two operations to come from one integral algebra. Let $`A=\mathbb Z[q,q^{-1}]`$, the ring of finite sums of integer multiples of powers of $`q`$, allowing negative exponents. Let $`S`$ be a commutative ring with a specified homomorphism $`A\to S`$ and write $`1+tS[[t]]`$ for formal power series with coefficients in $`S`$ and constant term one. In a product the coefficient of $`t^k`$ is the sum of products of coefficients whose indices add to $`k`$. For $`n\ge1`$ the two [original Witt operations](../../manuscript/65-witt-frobenius.md) on this group are
+
+```math
+F(t)\longmapsto F((1+q+\cdots+q^{n-1})t),\qquad
+F(t)\longmapsto \prod_{i=0}^{n-1} F(q^it).
+```
+
+For $`q=1,n=2`$ and $`F=1+at+bt^2+\cdots`$ the quadratic coefficients are $`4b`$ and $`2b+a^2`$. Modulo two the second still reads $`a^2`$. These operations on series have a different domain from the power operation on graphs.
+
+### Trace and norm when roots coincide
+
+Put $`A_n=A[z]/(\prod_{i=0}^{n-1}(z-q^i))`$. Division by a monic polynomial gives the basis $`1,z,\ldots,z^{n-1}`$. The trace and norm of an element are the trace and determinant of its multiplication matrix. The first rule uses the trace of $`z`$, the second the norm of $`F(zt)`$ after extending scalars to $`S[[t]]`$. [Diagonalizing by evaluation](../condensed-witt/trace-norm-overlap.md) proves both formulas where root differences are invertible. Polynomial identities then extend them to coincident roots.
+
+### Why composition needs its middle object
+
+At $`q=1`$ write $`w=z-1`$. Map $`\mathbb Z[w]/(w^8)`$ to $`\mathbb Z[u,v,x]/(u^2,v^2,x^2)`$ by $`1+w\mapsto(1+u)(1+v)(1+x)`$. For an intermediate step use $`\mathbb Z[s,x]/(s^4,x^2)`$. First send $`1+w`$ to $`(1+s)(1+x)`$, then $`1+s`$ to $`(1+u)(1+v)`$ and keep $`x`$. Thus $`w^3`$ goes to $`6uvx`$, since the nonzero terms must use all three variables once. The [two successive maps](../foundations-bridges/witt-marked-composition.md) separately have primitive image at three. Their composite loses one digit, since $`3^{h-1}w^3`$ maps to zero modulo $`3^h`$ without being the reduction of an integral kernel element. Grouping $`u,v`$ first or $`v,x`$ first gives the same kernel for the first map here. Powers from $`w^5`$ on vanish in either middle ring, while the first five columns are independent.
+
+For general $`q`$ let $`A_{n,d}`$ denote $`A_n`$ with $`q`$ replaced by $`q^d`$. The map $`A_{ab,d}\to A_{a,d}\otimes_A A_{b,ad}`$ sends the generator to the product of the two generators, since the exponents are $`d(i+aj)`$. For $`8=4\cdot2=2\cdot4`$ at $`q=1+e`$ over $`\mathbb F_3[e]/(e^5)`$ the first [kernels differ](../foundations-bridges/witt-varying-middle-kernels.md) even though the final maps agree.
+
+### Which lattice belongs to the geometry?
+
+To construct the algebra intrinsically, we need a common domain on which both geometric descriptions supply the same parameter and lattice. One [recognition test](../condensed-witt/integral-pushforward.md) asks whether extraction of the coefficient of $`z^{n-1}`$ stays integral on the entire proposed algebra. Indeed, if $`\lambda`$ extracts that coefficient, the matrix of $`(x,y)\mapsto\lambda(xy)`$ has ones on its antidiagonal and zeros above it in the power basis. Its determinant is $`\pm1`$. Thus the numbers $`\lambda(xz^i)`$ for $`0\le i<n`$ recover the coefficients of $`x`$ by an integral inverse, excluding any larger algebra inside $`A_n`$ with fractions allowed in its coefficients.
+
+## A degree from a lattice and an inner product
+
+Let $`L`$ be a lattice with basis matrix $`P`$ (its columns are the basis vectors) and real inner product $`\langle x,y\rangle=x^{\mathsf T}Gy`$, where $`G`$ is symmetric and $`x^{\mathsf T}Gx>0`$ for nonzero $`x`$. The **covolume** of $`L`$ in its span is $`\sqrt{\det(P^{\mathsf T}GP)}`$. The **Gram matrix** $`P^{\mathsf T}GP`$ lists the pairwise inner products of the columns. The covolume measures the parallelepiped spanned by the basis. It is also the norm of the wedge of that basis on the **determinant line**, the top exterior power of the span. This line has dimension one. The wedge is multilinear and changes sign when two vectors are interchanged. Changing the lattice basis multiplies the wedge by $`\pm1`$.
+
+Here the **degree** is minus the logarithm of the covolume, divided by the same dimension used to normalize rank. Passing to a sublattice of index $`q`$ increases the unnormalized log covolume by $`\log q`$. Changing only the metric changes it by half the logarithm of the ratio of the two Gram determinants. The [relative theorem](relative-real-determinants-and-changes-of-integral-model.md) extends these differences to generated relations by comparing the two integral models inside a common one. An absolute degree must also fix the value at one model.
+
+### The three cuts supply their own coordinates
+
+Return to $`U_1,U_2,U_3`$ on four letters. Because each pair is complementary, $`U_3`$ is the graph of an isomorphism $`f:U_1\to U_2`$. Under $`(x,y)\mapsto x+f(y)`$ from $`U_1^2`$ onto $`M`$, the three directions are $`e_1,e_2,e_1+e_2`$, including at the finite depths. Requiring permutations of these lines induced by the letter symmetries to act by isometries makes the three vectors equally long. If the common squared length is $`c`$, the cross term is $`-c/2`$. Determinant one now forces
+
+```math
+Q=\frac1{\sqrt3}\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+```
+
+With $`k`$ disjoint pairs of bits, put $`D=2^k`$. Each relation in $`m`$ rows generated by these cuts has the form of a rational subspace of $`\mathbb Q^m\otimes\mathbb Q^D`$ with each coordinate of rank $`1/D`$. Take its primitive lattice and the metric $`G\otimes Q^{\otimes k}`$. Here $`G`$ is the row metric, the inverse of the covariance matrix in the proofs. In the unit row metric each of the three cuts has degree $`-\tfrac14\log(2/\sqrt3)`$. The [resulting degree](a-product-degree-on-independent-four-letter-blocks.md) satisfies
+
+```math
+\deg(S\otimes T)=r(T)\deg S+r(S)\deg T
+```
+
+on disjoint positions, by the determinant formula for a tensor product. [Changing the pairing](the-overlap-of-different-pairings-of-the-same-bits.md) preserves the degree on common relations. Projections obtained from signs of sums of bit scores show that a common relation uses only pairs shared by both groupings. Thus distinct pairings of four bits share just row subspaces tensored with the full coefficient space.
+
+There is also a degree for [split relations](an-absolute-product-degree-for-split-relations.md), those that become direct sums of one-row subspaces after a rational row change. That normalization assigns degree zero to every one-row subspace at unit metric. A common degree would have to reconcile these different choices. A [general criterion](a-tensor-product-degree-from-asymptotic-column-tests.md) reduces existence with the product law and bounds on [successive column images](#reducing-the-question-to-one-cut-per-column) to estimates for finite families of products. Errors per unit rank growing sublinearly in the number of copies disappear on division by that number.
+
+## What should the real determinant bound?
+
+Let $`B`$ be a rational $`m\times\ell`$ matrix of rank $`m>0`$. For $`z=(z_i)\in(0,\infty)^\ell`$ multiply column $`i`$ by $`\sqrt{z_i}`$. The Gram matrix of the resulting rows is $`B\operatorname{diag}(z)B^{\mathsf T}`$. By the Cauchy–Binet formula its determinant, the squared row volume, is
+
+```math
+\det(B\operatorname{diag}(z)B^{\mathsf T})
+=\sum_{I\in\mathcal B} d_I^2\prod_{i\in I} z_i .
+```
+
+Here $`\mathcal B`$ consists of the $`m`$-element sets of column indices forming a basis and $`d_I`$ is the determinant of those columns in increasing order. In the multilinear expansion, terms using any column twice vanish. Grouping the other terms by their set of columns gives the two matching determinants.
+
+### Prescribing frequencies
+
+Choose a probability distribution $`\pi`$ on $`\mathcal B`$. Its **inclusion frequencies** are $`a_i=\sum_{I\ni i}\pi_I`$. The **basis polytope** $`P_B\subseteq\mathbb R^\ell`$ consists of all such $`a`$. Thus $`\sum_i a_i=m`$ and $`0\le a_i\le1`$. If two columns are proportional their frequencies sum to at most one, a constraint that the total alone misses.
+
+Fix $`a`$ and vary the trial weights $`z_i`$. Define $`C_B:P_B\to\mathbb R`$ by
 
 ```math
 C_B(a)=\inf_{z_i>0}
-\left\{\log\det\!\left(B\mathrm{diag}(z)B^{\mathsf T}\right)
-                 -\sum_i a_i\log z_i\right\}.
+\left(\log\det(B\operatorname{diag}(z)B^{\mathsf T})
+             -\sum_i a_i\log z_i\right).
 ```
 
-The subtraction holds the prescribed frequencies fixed during the optimization. From here on logarithms are natural. A weight $`z_i`$ here is a trial real number in a determinant, not a reading on a word or a threshold for selecting a subspace.
+Why subtract that linear term? In the $`N`$th power of the displayed polynomial, every product of bases using column $`i`$ exactly $`Na_i`$ times carries the same weight $`\prod_i z_i^{Na_i}`$. Dividing by that weight isolates an upper bound for the chosen coefficient. Optimizing and taking limits gives its exact exponential rate along feasible multiples for rational $`a`$. The proof groups choices by their counts, of which there are only polynomially many in $`N`$. Feasible means that some list of $`N`$ bases realizes all the counts.
 
-### What the prime calculation measures
+### A determinant line before choosing any cuts
 
-For an integral matrix and given cuts $`U_i`$, keep the actual integral restrictions representing those cuts at depth $`h`$ and take their image under $`B`$ modulo $`p^h`$. If its generic rank is $`r`$, subtract the length of the image from $`hr`$, the length of a full subgroup of rank $`r`$ at that precision. In the reconstructed geometry the same formula uses normalized ranks and lengths. For a rational matrix one first handles denominators and includes the resulting prime contributions as in the comparison theorem. A loss of one digit at $`p`$ represents $`\log p`$; the squared real volume accounts for the factor two in the comparison.
-
-To compare at prescribed frequencies, one also varies the shifts of the columns. For a real function $`F(\beta)`$ of the shift vector, the quantity $`\sup_{\beta}(a\cdot\beta-F(\beta))`$ is its convex conjugate at $`a`$. It is a supremum, not a claim that some finite shift attains it. The comparison uses the appropriate local optimization on each sample before averaging. A prime loss on the unshifted subgroup and a loss after optimizing shifts are different questions.
-
-**The target inequality.** With the matrix and column labels fixed, write $`J(\beta)`$ for the real volume and $`\phi_p(\beta)`$ for the local volume in one sample at $`p`$. The star denotes the convex conjugate just defined, and $`\mathbb E`$ is the average over the local samples. For a nonempty finite set $`S`$ of primes containing the denominator primes of $`B`$, the desired bound is
+At each prime put $`c_p(a)=\min_\pi \sum_I\pi_I v_p(d_I)`$, using distributions with the specified frequencies. For rational frequencies the [fixed-count construction](the-determinant-line-at-fixed-column-multiplicities.md) puts the real and prime data on one determinant line. At a feasible $`N`$ take a vector indexed by ordered lists $`I_1,\ldots,I_N`$ of bases with counts $`Na_i`$. Give it entries $`\prod_j d_{I_j}`$. Its rational span meets the integer lattice in a line generated by a vector with relatively prime integer coordinates. The **height** over $`\mathbb Q`$ is the limiting log norm of this generator per copy. Removing the common factors gives
 
 ```math
-2\sum_{p\in S}\log p\,\left(\mathbb E[\phi_p^\star(a)]-J^\star(a)\right)
-\le C_B(a).
+\frac12 C_B(a)-\sum_p c_p(a)\log p .
 ```
 
-The left side measures the total optimized prime loss, in squared-volume units. The right side uses only the real weighted row volumes. Computing the conjugate of the average local volume instead would change the left side: the shifts are optimized separately in each local sample. The inequality as written is open in general. The [general bound](a-bound-independent-of-the-number-of-columns.md#1-statement) allows an additive error; the cases below explain when that error can be removed.
+An invertible rational row change multiplies all minors by the same determinant. Its real and finite contributions cancel because $`\log|q|=\sum_p v_p(q)\log p`$ for $`q\in\mathbb Q^\times`$. This is the product formula. For [independent products](fixed-multiplicities-and-products-of-prime-modifications.md) the height obeys the same rank-weighted law as the degree.
 
-**Example: a prime can matter even if the unshifted image is full.** Take $`B=(1,7)`$ and equal frequencies $`1/2,1/2`$. The first column alone fills the integral line. Move the second column by a shift $`t`$, leaving the first fixed. The geometric value on this one row is $`\max(0,t)`$; the local value at $`7`$ is $`\max(0,t-1)`$ since that column loses one digit. The suprema of $`t/2`$ minus these two values are $`0`$ and $`1/2`$, respectively. The difference contributes $`\log 7`$ in the squared-volume comparison. The real expression is $`\log14`$ since $`z_1+49z_2\ge14\sqrt{z_1z_2}`$, with equality when $`z_1=49z_2`$. The [one-row computation](the-prime-loss-of-a-whole-flag.md#5-conjugates-and-ties) explains why a tie in the real values can reveal a prime loss.
+## The mixed determinant inequality
 
-### Why separate measurements cannot suffice
+A **mixed** test lets each column of $`B`$ use its own recodings and weights on both sides of the same word. Write $`J(\beta)`$ for the geometric value as a function of the shifts $`\beta\in\mathbb R^\ell`$. Write $`\phi_p(\beta)`$ for one limiting local function, with mean $`f_p(\beta)`$. These functions $`\mathbb R^\ell\to\mathbb R`$ are convex, so their graphs lie below their chords. The law of $`\phi_p`$ comes from [joint limits](recovering-the-labelled-rays-from-one-integral-table.md) on finite lists of tests. All shifts use the same sample. Continuity extends this construction from rational shifts to real ones.
 
-The [six-column example at 7](a-mixed-prime-invisible-to-every-scalar-minor.md) uses three cuts represented by the two coordinate axes and the diagonal in one integral chart. Denote the two independent axis variables by $`x,y`$, and the common variable for the diagonal by $`r`$. For the three pairs of coefficient columns $`P,Q,R`$, the actual map is
+Why vary shifts? At prescribed frequencies $`a`$, a shift $`\beta`$ would contribute $`a\cdot\beta`$ if those frequencies stayed fixed. To compare this with the volume, use the **convex conjugate** of $`F:\mathbb R^\ell\to\mathbb R`$,
 
 ```math
-(x,y,r)\longmapsto(Px+Rr,\;Qy+Rr).
+F^\star(a)=\sup_{\beta\in\mathbb R^\ell}
+\bigl(a\cdot\beta-F(\beta)\bigr),\qquad
+a\cdot\beta=\sum_i a_i\beta_i .
 ```
 
-Its determinant has absolute value $`14`$, although every ordinary maximal minor of $`[P\ Q\ R]`$ is a unit at $`7`$. Splitting the two occurrences of $`r`$ into separate variables makes each recorded block surjective modulo powers of $`7`$ and removes the loss. This example satisfies the intended inequality. It disproves a proposed method that charges only the separate minors and therefore misses the simultaneous integral map.
+The conjugate may be infinite but is finite here on $`P_B`$. A **subgradient** of $`J`$ at $`\beta`$ is a vector $`a\in\mathbb R^\ell`$ such that $`J(\gamma)\ge J(\beta)+a\cdot(\gamma-\beta)`$ for every $`\gamma`$. Equivalently, $`\beta`$ attains the supremum for $`J^\star(a)`$. This includes ties. For $`J(t)=\max(0,t)`$, every number in $`[0,1]`$ is a subgradient at zero. In the matrix problem the possible supporting frequencies belong to $`P_B`$.
 
-## What the strongest tests now say
+### The open bound
 
-The general question is whether the sharp real bound controls all the joint prime losses for arbitrary overlapping readings at the two ends of the same coefficient map. Here “two ends” means that conditions are imposed using two specified recodings of the same column variables; it does not give permission to use independent variables for those recodings. The following results are organized by what they do for that question.
-
-### Reductions that preserve the joint image
-
-The [single-cut theorem](one-cut-formula-for-the-full-mixed-determinant.md) repeats the whole list $`N`$ times on disjoint positions, leaving every overlap intact within each copy. Cut the sum of the $`N`$ readings just below the mean, at $`N\mu-N^{3/4}`$ with $`\mu=J/m`$, and work at depth $`\lceil N^{5/4}\rceil`$. For the stated integral systems, the prime deficit divided by $`Nm^{N-1}`$ tends to the loss obtained by dilating all original readings and shifts together without bound. The factor $`m^{N-1}`$ accounts for the size of the repeated row space. **Proof idea:** the selected cut contains almost all the generic rank, and the discarded tails are small at the normalization used for the deficit. The same choice works at every prime. The result is not a statement about one cut at the original scale.
-
-The [two-threshold reduction](rectangular-cuts-at-one-supporting-direction.md) uses one inequality from each end on each column, at scales where the relevant directional derivative exists. Slightly relaxing both thresholds preserves almost all rank and the asymptotic loss. The [projected interval construction](a-projected-band-for-any-number-of-scores.md) treats more than two readings by imposing all the equations and eliminating auxiliary variables together. The reason is the one seen already for $`y=2x=3z`$: projection after imposing all constraints can differ from intersecting the separate projections. These results reduce the range of finite tests that need a uniform estimate; they do not prove that estimate.
-
-### Cases where the sharp inequality is proved
-
-- **One row, one relation, and three readings.** The [one-row and one-relation theorems](raising-the-endpoints-of-arbitrary-word-frames.md) and the [three-reading theorem](the-sharp-determinant-for-three-column-spaces.md) prove sharp comparisons for the specified classes. In one row, transitions between active summands are visible in the upper envelope of the shifted values. With three common readings the proof can compare the actual relative cuts simultaneously rather than merely compare three lists of marginals.
-- **Uncertainty about a selected column.** Select a random column basis with the given frequencies, then one of its $`m`$ columns uniformly. The resulting probabilities are $`a_i/m`$. The entropy of probabilities $`p_i`$ is $`-\sum_i p_i\log p_i`$; conditional entropy given a label averages the remaining entropy over the possible values of that label. In the [conditional entropy theorem](paying-for-the-information-at-each-end.md), if either of the two full endpoint labels leaves at least $`\log m`$ of uncertainty about the selected column, the sharp bound holds. The proof separates what both ends already know from what each must still distinguish and charges the shared information only once. If both labels almost determine the column, this sufficient condition need not apply.
-- **A common transitive symmetry.** In the [square-block theorem](transitive-actions-on-arbitrary-matrix-blocks.md), each block of columns has one reading and a common group of signed permutations acts compatibly on all rows and on each block. Transitive means any row can be carried to any other and likewise within each block. The equality between the transformed coefficient maps is part of the hypothesis, not a separate symmetry for each end. Averaging over this single action keeps the same coefficients and prime sample throughout, which proves the sharp square-block result. The [reduction to blocks from a general matrix](a-transitive-form-of-the-general-determinant.md) instead produces rectangular blocks: its determinant correction cancels in the optimized comparison, but the square-block theorem still leaves a rectangular error.
-
-### Why several plausible shortcuts fail
-
-**The cost of sharing a vector is not the cost of sharing its basis index.** One can move an index to more points while keeping one common value; the additional logarithmic tensor value measures that operation. For arbitrary vectors, the [alternating form construction](selecting-a-column-by-an-alternating-form.md) pairs complementary directions in the kernel of a column and saves part of the cost. The [lower examples](a-strict-cost-for-transferring-arbitrary-vectors.md), including [examples at prescribed counts](the-full-vector-cost-at-prescribed-counts.md), show that the geometric loss can nevertheless exceed the basis-index cost by a logarithmic amount in the rank. Prescribing uniform counts or deleting singular basis choices does not remove that obstacle. These are bounds on a proposed geometric proof mechanism, not violations of the arithmetic inequality.
-
-**An exact integral presentation can be too expensive over the reals.** Introducing two variables $`x,y`$ and the equation $`x=y`$ can be convenient. The [auxiliary-equation theorem](the-exact-cost-of-the-auxiliary-equalities.md) proves that eliminating the equality recovers the actual common subgroup at all finite depths. The real Gram matrix, however, has additional rows; optimizing the weights need not remove their contribution. In the repeated examples the real calculation counts choices of which end is retained when a column is omitted, and the corresponding entropy survives. Exact elimination at the primes does not authorize deleting this real cost.
-
-**Projection can erase the entire measured loss.** A linear section of a surjection is a map back to its domain whose composite with the surjection is the identity. The [single-section estimate](testing-the-volume-on-one-integral-section.md) bounds many cut deficits by the integral index of one chosen section. The proof controls all cuts by the same kernel. It does not construct a section of small index. Conversely the [one-row projection example](how-much-of-a-mixed-index-survives-row-projection.md) shows that each primitive scalar projection can erase a nonzero loss of a two-row system. A proof that projects must therefore control the discarded kernels.
-
-**A quantitative improvement is not a zero-error theorem.** A compact convex set can prescribe the displacements of the destinations that receive copies of an index. Shrink the displacements by a factor $`t>0`$; the increase in geometric value divided by $`t`$ gives the limiting rate as $`t\downarrow0`$, whenever that limit exists. The [Fourier test](a-fourier-test-for-the-common-derivative.md) applies a two-bit array with entries $`(-1)^{ij}`$ and compares its real variation with a dyadic test. It bounds every width of the same common convex set (width means distance between two parallel supporting lines). In its stated normalization it reduces a general error to about $`0.4163\log m`$ per row; the bound is not zero. The [rectangular copying estimates](a-determinant-and-a-copying-cost-at-one-end.md) isolate a sufficient sign condition for the original simultaneous system, still open.
-
-### Current tests on group relations
-
-A finite subgroup relation is a subgroup of a product of specified finite groups. Its array has entry $`1`$ on tuples in the subgroup and $`0`$ elsewhere. When the hypotheses give symmetries fixing the required initial coordinates, the [subgroup relation theorem](a-cut-formula-for-finite-group-relations.md) computes the cuts by means of ranks of the corresponding matrices at all characteristics. The proof partitions the relation into compatible fibers under those symmetries. The [finite multiplicity formula](an-entropy-formula-for-finite-copies.md) then explains the exact entropy and valuation terms under its stated hypothesis on the convex set of displacements.
-
-The [fixed output substitution theorem](attaching-a-tensor-to-the-row-space.md) also tells us exactly what happens when each row vector of the coordinate basis is replaced by a specified independent tensor that does not depend on the column or word label. The proof uses the same coefficients on the two sides, and the extra equations used to separate the parts have a cost tending to zero in its normalization. This does not allow the replacing tensors to depend on a solved variable.
-
-The [three-position permutation reduction](permuting-products-in-the-mixed-determinant.md) packages the product in the group together with the transformed vector on the original positions. It gives a sufficient bound and proves it when the orbit lines, the one-dimensional spans of the vectors in the orbit, are independent. In the general case those lines can have relations. The [subgroup comparison along a ray](moving-subgroup-products-on-a-ray.md) controls one word’s subgroup products at every prime, but comparing the two words at opposite ends still requires a common real estimate. The unrestricted determinant inequality remains open. None of these reductions should be read as a proof of it.
-
-### Prescribing the intermediate rows
-
-In the [chain of matrix copies](passing-row-indices-along-a-chain.md), the output row of each copy except the last is fixed by the column of the next copy. At a joining point both indices are available, so keeping only entries that obey this rule is an integral coordinate projection. In the squared norm estimate one can sum over the columns in order and sum freely over the row only at the last copy. The sharp determinant comparison would follow from a further bound on how the geometric value changes when the column labels are copied. This is equation (10) of the proof and remains open.
-
-## Further constructions: volume and local fields
-
-### Determinant lines carry a metric as well as a lattice
-
-For a vector space $`V`$ of dimension $`r`$, its determinant line is $`\bigwedge^r V`$: it has one dimension, and an ordered basis determines a nonzero vector in it. A lattice in $`V`$ determines the integer span of the wedge of an integer basis. A real inner product determines a norm on this line by the volume of a parallelepiped. Neither structure determines the other. Even on $`\mathbb Z\subset\mathbb R`$, giving $`1`$ norm one or norm two keeps the lattice but changes the logarithmic volume.
-
-The [degree of a specified word relation](integral-relations-and-their-determinant-lines.md) constructs and compares determinant lines for the stated integral systems with a prescribed duality, that is, a pairing identifying the appropriate space with linear forms on the other. Reversing the relation supplies the complementary calculations; the rational line and its integral normalizations are related by actual maps. The [fixed column multiplicity construction](the-determinant-line-at-fixed-column-multiplicities.md) instead chooses bases in many copies of the coefficient matrix with prescribed counts for each column. Their wedge products use the actual minors. The proof takes the primitive local lattice and the limiting real norm on this same determinant line. For independent systems these lines [multiply exactly](fixed-multiplicities-and-products-of-prime-modifications.md). This does not assign an absolute degree to overlapping systems or identify a real metric on the original words.
-
-The [relative comparison](relative-real-determinants-and-changes-of-integral-model.md) compares different lattices and real metrics on the same generated relation: a change in real Gram determinant gives the real term, and the two indices in a common lattice give the prime terms. An absolute degree compatible with all the required products would have to make the relative formulas coherent for all objects. The [asymptotic criterion](a-tensor-product-degree-from-asymptotic-column-tests.md) shows that testing finite lists of full columns with sublinear error per unit of rank would suffice. The proof uses repeated products to remove such errors; it does not supply the required estimate. The real metric is a separate issue even if a particular determinant bound has been proved.
-
-### Recovering scalars from graphs
-
-At a fixed prime the local axioms can permit more than one assignment of lengths to all systems. In the [local decomposition theorem](the-simplex-of-integral-volumes.md), for the specified countable systems, the assignments form a convex set and every assignment in it is a unique probability mixture of the extreme ones, provided the set is nonempty. An extreme assignment cannot be a nontrivial average of two others. The proof uses the product and volume laws on common local tests; independent products hold on each extreme component. This gives another reason to form a joint calculation on a component before averaging.
-
-On one such component, a prospective scalar is represented by a relation on two copies of the unit object. A graph of multiplication has full first projection and no nonzero vector over zero. Addition adds the two recorded values for the same first coordinate; multiplication composes the graphs through a common middle coordinate. The [scalar graph theorem](the-valued-field-of-scalar-graphs.md) reconstructs a complete valued field under its hypotheses by keeping compatible graphs at all precisions. A valuation measures divisibility, with $`v_p(p)=1`$ in the usual normalization; completeness means that a sequence whose terms eventually agree to any prescribed precision converges in the field. The proof builds the field operations on the graphs and obtains a limit from compatible finite stages. A graph at a single depth need not be the reduction of a field element. The [comparison of the three finite rings](separability-and-the-failure-of-graph-lifting.md) distinguishes graphs available at a depth, graphs extending further, and graphs coming from actual field elements.
-
-The [power operation theorem](lifting-frobenius-by-cyclically-invariant-relations.md) constructs a graph for the $`p`$-th power with the specified precision gain, from $`t`$ to $`\min(pt,t+1)`$, without choosing a higher lift of the given graph. It gives a multiplicative operation, not addition-preserving Frobenius in characteristic zero and not either of the original Witt operations below. The [inverse-limit construction](when-a-ramified-tower-has-nontrivial-tilt.md) concerns sequences of residues in which each entry is the $`p`$-th power of the next. Taking the field of fractions of the resulting domain, when the stated hypotheses hold, gives the characteristic-$`p`$ field called the tilt of that system. The proof identifies when the transition equations admit nonzero sequences of positive valuation. It does not show that the coefficient fields of the original word diagrams satisfy those hypotheses. The [two-row criterion](two-rows-test-the-entire-coefficient-geometry.md) is a separate local result: it reduces recognition of the coefficient lattice norms with no prescribed word positions to a two-coordinate test, not to an arbitrary signed word comparison.
-
-## How the original geometry is compared
-
-The original collection of descriptions specifies, for each pairing $`12|34,13|24,14|23`$, subspaces and maps on word bases. For the integral comparisons it also specifies lattices, signs, and the maps used to record the chosen coefficients. “Gluing” these descriptions means finding one diagram that restricts to them, with comparison maps respecting the specified common observations and satisfying the composition identities on every intersection. When one says “the original atlas,” it is this collection of descriptions and intended comparisons, not an already proved common space.
-
-The distinction between two and three descriptions can be seen with three variables and the equations $`x=y,\ y=z,\ x\ne z`$: any two conditions can be satisfied, but not all three. For linear equations one can use $`x=y,\ y=z,\ x-z=1`$, also pairwise consistent. The [original three-way word examples](../intrinsic-comparison/common-bit-atlas.md) are finer: their common single-bit maps do not prescribe how to transport all readings involving several bits.
-
-**An integral comparison in rank $`456`$.** On the [specified signed subdiagram](an-independent-determinant-one-comparison-fixing-u-w-and-i.md), an integral comparison preserves the three sets of designated rows and the specified signed maps. After imposing those map equations, the proof reduces invertibility to a pairing on $`180`$ directions and gets determinant $`+1`$ on the full comparison. Thus it is an integral isomorphism on this subdiagram and remains so modulo all prime powers. Its companion maps are specified hypotheses, not reconstructed from the numerical values of the equation-first theory.
-
-**A different calculation at $`2`$ and $`7`$.** The [comparison preserving word labels](a-labelled-bridge-at-two-and-seven.md) regenerates one side of a particular diagram from the four-bit words with the other side and the permitted corrections fixed. At $`7`$ the new map reaches two prescribed directions primitively; previously it reached only their multiples by $`7`$. At $`2`$ two specified bits are detected by solving with the full common equations, not by the return map alone. The proof tracks the signed word formulas down to the actual residue classes. It is not the rank-$`456`$ theorem and does not apply to an arbitrary enlargement.
-
-**A limit on one repair.** One can [change the map at one specified output](../intrinsic-comparison/sixteen-letter-spare-K-align-receiver-zero.md) to align two selected readings while keeping all sixteen primitive directions. The [same correction pattern](../intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md) does not suffice at the other five: it moves two readings in a common direction where the two required changes are already independent modulo $`2`$ and $`7`$. This rules out that pattern, not a simultaneous correction using other directions.
-
-The [parameterized return maps](the-integral-pencil-of-the-181-readers.md) illustrate a further distinction between preserving maps and reconstructing a metric. A matrix pencil is a family $`sA+tB`$ linear in two parameters; treating $`[s:t]`$ as homogeneous coordinates puts the family on the projective line, whose points correspond to one-dimensional subspaces of the two-parameter space. For the specified 181-coordinate word system this family distinguishes several crossings at $`2`$ and $`7`$. Its [reconstruction from local algebraic data](recovering-integral-relations-on-the-projective-line.md) uses the quotient of the matrix image with its alternating linking pairing and compatibility under restriction to the two affine charts. A sheaf here is such a compatible assignment of modules to open sets, with a unique glued section when local sections agree. The [word inner product](recovering-the-word-metric-from-the-marks.md), by contrast, uses the labelled word observations, their copies, and the specified duality. In particular a rational decomposition of the parameterized maps into independent blocks does not show that those blocks are orthogonal for the word inner product.
-
-These comparisons show why the native goal remains the same: construct one common diagram on the original sixteen letters, retain all the specified directions and maps under reduction and change of charts, and compare the real metrics on that diagram.
-
-## Witt operations and their comparison on coefficient algebras
-
-A formal power series $`H(t)=1+h_1t+h_2t^2+\cdots`$ is a sequence of coefficients; multiplication is defined by convolution, with no numerical convergence required. The [original Witt construction](../../manuscript/65-witt-frobenius.md#cp103-w-one-integral-object-and-two-modifications) has two different operations. For an invertible parameter $`q`$ and a positive integer $`n`$, on series they are
+For every rational $`m\times\ell`$ matrix $`B`$ of rank $`m>0`$, every choice of word scores, every $`a\in P_B`$ and every finite set $`S`$ of primes containing all primes dividing any denominator of $`B`$, the proposed [inequality](the-prime-loss-of-a-whole-flag.md) is
 
 ```math
-H(t)\longmapsto H((1+q+\cdots+q^{n-1})t),\qquad
-H(t)\longmapsto \prod_{i=0}^{n-1}H(q^it).
+2\sum_{p\in S}\log p\,
+\left(\mathbb E_p[\phi_p^\star(a)]-J^\star(a)\right)
+\ \le\ C_B(a).
 ```
 
-Here $`q`$ is a parameter, not the prime $`p`$. On the algebras representing the coefficients, the arrows go from parameter $`q^n`$ to parameter $`q`$; substitution on the series described by those algebras is contravariant. At $`q=1,n=2`$, the second operation sends $`1+at+bt^2+\cdots`$ to $`1+2at+(2b+a^2)t^2+\cdots`$. Modulo $`2`$ the linear coefficient vanishes, but the quadratic coefficient still reads $`a^2`$. The dilation, $`H(t)\mapsto H(2t)`$, instead gives zero in both degrees modulo $`2`$.
+Each lost digit contributes $`\log p`$. The factor two comes from the squared volume. Optimizing separately in each sample gives at least the conjugate of the mean. At a subgradient the local difference in parentheses is at least $`J(\beta)-f_p(\beta)`$, by testing that same $`\beta`$ in the local supremum.
 
-The two rules can be presented on the same algebra with scalars $`\mathbb Z[q,q^{-1}]`$:
+### The missing seven
+
+Take zero labels. For $`B=(1,7)`$ and $`a=(1/2,1/2)`$, subtract the first shift from both. The objective is unchanged because the frequencies sum to one. With $`t`$ the difference of the shifts, the geometric and local suprema at seven are
 
 ```math
- A_n=\mathbb Z[q,q^{-1}][z]\big/\left(\prod_{i=0}^{n-1}(z-q^i)\right).
+\sup_t\bigl(t/2-\max(0,t)\bigr)=0,\qquad
+\sup_t\bigl(t/2-\max(0,t-1)\bigr)=1/2 .
 ```
 
-It is free on $`1,z,\ldots,z^{n-1}`$, by monic division. The trace of an element is the trace of its multiplication matrix, and its norm is the determinant of that matrix. The [trace-and-norm calculation](../condensed-witt/trace-norm-overlap.md) uses the trace of $`z`$ for the first operation and the norm of $`H(zt)`$ for the second. On a base where differences of the roots are invertible, evaluation at the roots splits the algebra into one copy of the scalar ring per root. There the formulas follow immediately from diagonal matrices. Equality extends as a polynomial identity, including to specializations where roots collide and the evaluation algebra does not split into distinct root factors. This proves the operations on the supplied algebra, not the occurrence of that algebra on an independently constructed common domain.
+They occur at $`t=0`$ and $`t=1`$. The left side for $`S=\{7\}`$ is $`\log 7`$. The right side is $`\log 14`$ because $`z_1+49z_2\ge14\sqrt{z_1z_2}`$ with equality at $`z_1=49z_2`$. At $`t=0`$ both original volumes were zero. Varying the shifts exposed the loss at seven. A square invertible matrix has just one basis, so $`C_B=2\log|\det B|`$ at the unique frequency vector and the full prime sum gives equality by the product formula.
 
-**A genuine comparison on supplied coefficient rows.** For $`q=1`$, let $`w=z-1`$; the distinguished element is $`1+w`$. Comparing the rank-eight algebra first with a tensor product of ranks $`4`$ and $`2`$, then comparing the rank-four factor with two factors of rank $`2`$, sends the distinguished element to the product of the three quotient generators. With centered terminal variables $`u,v,t`$ satisfying $`u^2=v^2=t^2=0`$, the composite on $`w^3`$ is $`6uvt`$. Over $`\mathbb Z_3`$ each intermediate map has primitive image, but the composite has one nonunit Smith factor at $`3`$. Thus $`3^{h-1}w^3`$ is killed modulo $`3^h`$ without being the reduction of an integral kernel element. The [equation-first realization](../foundations-bridges/witt-marked-composition.md) represents each intermediate map by actual equations with one common middle variable and retains the divided value in the terminal quotient. The two middle images are identified by their common source at this parameter; the full middle algebras need not be interchangeable.
+## A prime missed by all maximal minors
 
-**Why the parameter cannot be ignored.** Over $`\mathbb F_3[e]/(e^5)`$ with $`q=1+e`$, the [varying-parameter calculation](../foundations-bridges/witt-varying-middle-kernels.md) finds a polynomial in the same source variable that lies in one first kernel and not the other. The terminal maps are still equal. The proof expands the actual polynomials in the two intermediate quotient rings, whose quadratic relations differ. Here $`e`$ is a nilpotent parameter, not the prime $`3`$; this is not reduction modulo $`3^5`$. The example rules out extending the fixed-parameter middle-image identification by terminal equality alone.
+It is tempting to estimate the local loss by choosing suitable bases of $`B`$. Here is a case where **no** distribution on those bases accounts for the prime seven. Take
 
-**What an intrinsic construction must do.** An overlap is a domain on which two proposed descriptions are both defined and must be compared. The [evaluation obstruction](../condensed-witt/proper-subset-evaluation.md) shows why even agreement on every proper subset of the roots can miss the requirement of one integral interpolating polynomial on the whole set. At a collision it can lose the highest centered power. The [integral pushforward criterion](../condensed-witt/integral-pushforward.md) explains what would recognize the full order once a finite torsion-free marked algebra exists: an integral linear functional on **all** its sections, taking $`1,z,\ldots,z^{n-2}`$ to zero and $`z^{n-1}`$ to one. Its multiplication pairing has unit antidiagonal on the monic basis, so a larger order cannot keep that pairing integral. A projective model supplies this functional as a twisted Euler characteristic. The independently constructed absolute-shtuka overlap has not yet supplied it or the marked lattice. The supplied algebra comparison above also does not identify its coefficient rows with physical words.
+```math
+B=[P\ Q\ R]=
+\begin{pmatrix}
+1&0&0&1&-1&-2\\
+0&1&0&2& 2&-1\\
+0&0&1&-1&2&-2
+\end{pmatrix},
+```
 
-## Connections to outside work
+where each block has two columns. The **maximal minors** are the twenty determinants of three columns. Each is a unit at seven, meaning an integer prime to seven. The possible absolute values are $`1,2,3,4,5,6,19`$.
 
-**Arithmetic tensor geometry.** OpenAI’s [arithmetic tensor geometry](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) compares real tensor values and prime divisibility. The early full-word theorem invokes the simultaneous comparison. A [later internal comparison](simultaneous-comparison-at-fixed-polynomial-multiplicities.md) proves the stated placed-tensor result with the rebuild’s geometric and arithmetic hypotheses: it handles finite systems of requirements simultaneously and takes a common limit, including prescribed variable multiplicities for polynomial tensors. This is a replacement of a particular comparison on a stated domain, not an identification of all original maps or a transfer of an entire arithmetic proof.
+### The same variable occurs twice
 
-**Alpöge and collaborators.** In arithmetic estimates one often studies how much a new column adds after the preceding columns. The [first nonconstant comparison of cuts](first-nonconstant-native-Alpoge-column-cut46.md) identifies a sharp obstacle on one fixed diagram: the source calculation contributes half a unit of relative loss at $`2`$, whereas the corresponding single finite quotient on that native lattice has integer length. The proof matches the order of the columns and tests the actual finite quotient. Normalized limits of several copies are not excluded. Matching the column labels alone does not transfer the source arithmetic.
+Use the four-letter scores with weights $`(1,-1)`$, one for each of $`x,y,x+y\bmod 2`$. For each, add the scores on the two sides of the same word and cut at zero. Each pair still gives opposite scores, so once again these cuts are two axes and the diagonal, with each axis of normalized rank $`1/2`$. Give $`P,Q,R`$ inputs in the first axis, second axis and diagonal respectively.
 
-**Glazer’s determinant calculation.** A quotient metric measures a class by the least length of any representative, allowing movement along the directions being quotiented out. [Glazer’s calculation](https://github.com/elliotglazer/peano-proofs/blob/5409cb500fb799c4cde7221d4a2931ec33024d25/releases/bsd-rank-v1.0.0/vol15.tex#L6012-L6088) relates the real volume of such a quotient to the kernel volume and the index of the actual integral map. On the determinant-$`14`$ example it keeps the factor $`7`$ missed by separate tests. This uses the coordinate metric of that example; equality with the original word metric would be an additional theorem. These examples give comparisons or obstructions on stated models, not proofs in AP-007 of the Birch and Swinnerton-Dyer conjecture or the other conjectures studied by these authors.
+Write $`F`$ for the first axis. In the resulting coordinates, the actual map $`F^2\oplus F^2\oplus F^2\to F^3\oplus F^3`$ is
 
-## What remains open and where to read next
+```math
+(x,y,r)\longmapsto(Px+Rr,\ Qy+Rr),\qquad
+L=\begin{pmatrix}P&0&R\\0&Q&R\end{pmatrix}.
+```
 
-The dependencies are separate:
+Now $`\det L=14`$. One way to check the factor seven is to take the cross product of the two columns in each block. This gives $`(0,0,1)`$, $`(-2,1,0)`$ and $`(-2,-6,5)`$. Their determinant has absolute value $`14`$ by expansion. Equivalently, the first two planes meet on $`(1,2,0)`$, and the third normal takes value $`-14`$ there.
 
-1. **Sharp comparison for arbitrary simultaneous cuts.** Bound the prime losses of the actual common subgroup without enlarging it by saturation or splitting its auxiliary variables. The single-cut and rectangular reductions give tests; the entropy and symmetry theorems give proved cases.
-2. **An absolute degree with the required product law.** Determine one real normalization that is compatible with the prime calculations across different presentations and products. Relative determinant formulas do not choose it.
-3. **The original diagrams on one integral model.** Reproduce the specified maps for all three groupings of the sixteen words, including signs, common variables and reductions at different depths. The explicit rank-$`456`$ theorem and the comparisons at $`2`$ and $`7`$ are benchmarks with different hypotheses, not a general identification.
-4. **The Witt overlap.** Produce the parameter, integral lattice and both maps from the proposed overlap itself. Distinguish split and colliding specializations on the resulting algebra. Supplying the progression of roots and then verifying the maps is a useful test but not this construction.
+Since $`14=2\cdot7`$ is square-free, the Smith factors of $`L`$ are $`1,1,1,1,1,14`$. Hence the loss is half a digit at each of two and seven, at every positive depth. If we replace $`r`$ by unrelated $`r_1,r_2`$, the matrices $`[P\ R]`$ and $`[Q\ R]`$ separately fill the output modulo every power of seven. The lost digit disappears.
 
-Read the [proof index](README.md) for full statements and credits, the [extended examples](GUIDE_DETAILS.md) for more calculations, and the [roadmap](PLAN.md) for dependencies. The [companion manuscript](../../manuscript/foundations-rebuild.md) also has a [PDF edition](../../manuscript/print/rebuild/manuscript.pdf). For the other construction, see the [original guide](../../GUIDE.md) and the [comparison index](../foundations-bridges/README.md).
+In the [six-column calculation](a-mixed-prime-invisible-to-every-scalar-minor.md) use the positive multiples $`1,2`$ of the first score, $`3,4`$ of the second and $`5,6`$ of the third. The zero cuts are unchanged. At $`a_i=1/2`$ the left side of the [mixed inequality](#the-mixed-determinant-inequality) for $`\{2,7\}`$ tends to $`\log14`$ as all scores are dilated together. Here $`C_B(a)\ge\log14+3\log2`$. The inequality holds. The maximal minors of $`B`$ alone miss the loss.
+
+### An independent volume check
+
+For $`A:\mathbb Z^n\to\mathbb Z^m`$ of rank $`m`$, the quotient formula used in [Glazer’s proof](https://github.com/elliotglazer/peano-proofs/blob/5409cb500fb799c4cde7221d4a2931ec33024d25/releases/bsd-rank-v1.0.0/vol15.tex#L6012-L6088) gives
+
+```math
+\sqrt{\det(AA^{\mathsf T})}
+=[\mathbb Z^m:A\mathbb Z^n]\,
+\operatorname{covol}(\ker A)
+```
+
+in the standard Euclidean metric, with $`\ker A`$ taken over $`\mathbb Z`$. Project off the real kernel. The projected lattice has covolume $`1/\operatorname{covol}(\ker A)`$ by extending a kernel basis to an integer basis. For $`L`$ the kernel is zero and the index alone gives $`14`$.
+
+## Reducing the question to one cut per column
+
+Take any integral $`m\times\ell`$ matrix $`B`$ of full row rank. Give column $`i`$ an upper cut $`U_i`$ of a signed word score, allowing also the full and zero subspaces. Put $`S=\sum_i b_iU_i`$. Write $`(\Lambda_p U)_h`$ for the reduction of the primitive lift of $`U`$ to depth $`h`$. Define the deficit
+
+```math
+e_{p,h}(B,U)=h\,r(S)-
+\operatorname{length}_{p,h}
+\left(\sum_i b_i(\Lambda_p U_i)_h\right),
+```
+
+using the normalized length. The sum inside the length is the image actually obtained. Replacing it by $`(\Lambda_p S)_h`$ would make every deficit zero.
+
+The [single-cut theorem](one-cut-formula-for-the-full-mixed-determinant.md) reduces the entire mixed inequality to one **open** estimate. Equivalently, for all such $`B,U`$, finite sets of primes $`\mathcal P`$ and integers $`h\ge1`$ we need
+
+```math
+\sum_{p\in\mathcal P}\log p\, e_{p,h}(B,U)
+\ \le\ \tfrac12\log\det(BB^{\mathsf T}).
+```
+
+This test uses no variable real weights or optimized shifts. For square invertible $`B`$ with full cuts it follows by the Smith calculation and the product formula. Even for a single prime the image must respect sharing. If two columns use a common auxiliary variable, [one projection](a-projected-band-for-any-number-of-scores.md) after imposing all their equations keeps the common value. Two separate projections may admit extra outputs, as for $`2x=y=3z`$.
+
+### Why one level can remember all the others
+
+First suppose the columns generate $`\mathbb Z^m`$. As the threshold decreases, the images form a **flag**, a nested list $`S_0=0\subseteq S_1\subseteq\cdots`$. Write $`L_j=\Lambda_p S_j`$ and $`I_j`$ for the image of the sum of the lifted input cuts at step $`j`$. The [flag formula](the-prime-loss-of-a-whole-flag.md) adds the lengths of $`L_j/(L_{j-1}+I_j)`$. The previous primitive part is already available. Counting the same finite image by powers of $`p`$ and by successive additions proves that the supremum of these sums over finite flags is the loss under unbounded dilation of all scores and shifts.
+
+To capture that loss let $`Z`$ denote all the scores including their shifts. Write $`J=J(B;Z)`$ and scale both weights and shifts in $`TZ`$. Use $`B^{\otimes N}`$ on disjoint copies of the entire system. On each product column take the cut $`U^{(N)}`$ of its summed score at $`NJ/m-N^{3/4}`$, and set $`h_N=\lceil N^{5/4}\rceil`$. Then
+
+```math
+\lim_{T\to\infty}\bigl(TJ-f_p(B;TZ)\bigr)
+=\lim_{N\to\infty}\frac{e_{p,h_N}(B^{\otimes N},U^{(N)})}{Nm^{N-1}} .
+```
+
+Concentration makes the discarded rank negligible at this precision. The factor $`m^{N-1}`$ comes from the product law. Perturbing ties and rescaling columns recovers the conjugates and the real weights. A [refinement](rectangular-cuts-at-one-supporting-direction.md) permits one simultaneous threshold on each side when the volume is differentiable in the two scale factors.
+
+How accurate must the estimate be? In the single-cut estimate even an additive error $`o(m\log m)`$, meaning that its ratio to $`m\log m`$ tends to zero, would suffice for each fixed prime set. On powers, the error divided by $`Nm^{N-1}`$ then vanishes.
+
+## Where the sharp bound holds and why
+
+The [general bound](a-bound-independent-of-the-number-of-columns.md) allows an additive error on the right of the mixed inequality. The [Fourier test](a-fourier-test-for-the-common-derivative.md) reduces it to at most $`\tfrac12\sqrt{\log 2}\,m\log m`$. It uses the matrix $`((-1)^{ij})_{i,j=0,1}`$ to bound the change when indices are copied to nearby points. Duality permits replacing $`m`$ by $`\ell-m`$ if $`\ell>m`$. In the following cases the error is zero.
+
+**One side, one row or one extra column.** The [one-sided proof](prime-volumes-on-the-full-word-space.md) uses the nested bit observations and the same column counts at every prime. [Fixed multiplicities](prime-modifications-of-the-weighted-determinant-line.md) permit the local optimization inside the expectation. With two arbitrary sides, [one row](raising-the-endpoints-of-arbitrary-word-frames.md) works because the coefficient left after choosing a column is a scalar. Complementary rows reduce the case $`\ell=m+1`$ to one row, using the minors obtained by omitting each column in turn.
+
+**Three scores.** First use only three groups, one score, shift and trial weight per group. The frequencies now count columns by group. The [three-space proof](the-sharp-determinant-for-three-column-spaces.md) reduces their rational images to lines and planes with three distinguished directions. It uses one ordered filtration to control the integer changes of basis and the real determinant together. The [individual-column theorem](the-three-score-determinant-at-individual-prices.md) treats all individual subgradients at these scores when the resulting line and plane volumes are differentiable in the group shifts.
+
+**Many scores.** Pick column $`i`$ with probability $`a_i/m`$. The **entropy** of probabilities $`\rho_i`$ is $`-\sum_i\rho_i\log\rho_i`$, with $`0\log0=0`$. Conditional entropy given a label averages the entropies within its classes. If the recoding and weights at either end leave conditional entropy at least $`\log m`$ about $`i`$, the [sharp estimate](paying-for-the-information-at-each-end.md) holds. The proof counts information common to the ends only once. For uniform column probabilities, class sizes at least $`m`$ suffice.
+
+**Symmetry.** Give each block $`B_i`$ a common score. Let $`n_i`$ be its column count and $`p_i`$ the probability of choosing the block. A finite group acts by matrices permuting the coordinates with possible changes of sign. Assume $`R(g)B_i=B_i S_i(g)`$ with the same row action $`R`$ for all blocks. If any row can be sent to any other and likewise for the columns in each block, [averaging](transitive-actions-on-arbitrary-matrix-blocks.md) proves the bound for frequencies constant within blocks when $`\prod_i n_i^{p_i}\ge m`$. Convexity allows averaging shifts without increasing volume.
+
+### Why copying one row at a time fails
+
+In a [chain of copies](passing-row-indices-along-a-chain.md), let the next column determine the preceding row. For $`B=I_m`$, $`m>1`$, nonzero entries force row and column to coincide. The last row determines the entire chain. Thus the entropy per copy for a chain of length $`k`$ is at most $`(\log m)/k`$. The proposed positive lower bound for copying fails, while the matrix inequality holds with equality. The [corrected test](the-coefficients-needed-at-the-joins.md) keeps the same coefficients with and without the word observations. Its bound is open.
+
+Another [reduction](permuting-products-in-the-mixed-determinant.md) gives permutations $`u,g`$ to two sites. A third receives $`gu`$ and a vector with factors permuted by $`g`$. The estimate holds if the distinct lines spanned by these vectors are independent. In general [moving subgroup inputs](moving-subgroup-products-on-a-ray.md) controls one side. The two sides still require a joint bound.
+
+Two other shortcuts have precise limits. [Introducing an equality](the-exact-cost-of-the-auxiliary-equalities.md) between two copies of a variable preserves the prime deficit, yet its extra row can increase the real determinant. Conversely, [projecting onto a line](how-much-of-a-mixed-index-survives-row-projection.md) can erase an entire two-row index even in repeated products.
+
+## Returning to the sixteen letters
+
+A bit lies in $`\mathbb F_2=\mathbb Z/2\mathbb Z`$. Fix one of the four bits of a letter. The others run through $`D=\mathbb F_2^3`$. On $`V=\mathbb Z^D`$ put, for a linear form $`a:D\to\mathbb F_2`$,
+
+```math
+P_a=\operatorname{span}_{\mathbb Z}\{e_i:a(i)=1\},\qquad
+q_a=e_0-\sum_{a(i)=1}e_i .
+```
+
+Mark $`P_a`$ for $`a\ne0`$ and the line $`\mathbb Zq_a`$ for every $`a`$, keeping $`q_0=e_0`$ distinguished. On two letters the mark for either subgroup $`N`$ is $`N\otimes V+V\otimes N`$. Its dual mark consists of the linear forms vanishing on this sum. The minus signs and the common $`e_0`$ matter.
+
+The [metric theorem](recovering-the-word-metric-from-the-marks.md) starts with a lattice with these labelled subgroups. Isomorphism to this model modulo every prime power implies an integral isomorphism. Why is the transported metric unique? Intersecting the marks leaves just four integral automorphisms, the identity and the interchange of factors, each with either sign. All preserve the inner product in which the word basis is orthonormal.
+
+### A comparison in rank 456
+
+An [original comparison](../intrinsic-comparison/sixteen-letter-fixed-UW-integral-signed-second-head.md) uses two lattices of rank $`456`$ in a common lattice and fixes their intersection of rank $`276`$. Intersect the source with each of two triples of marked subspaces. This gives $`90`$ and $`162`$ prescribed vectors. Their common part gives $`40`$ further checks.
+
+Given the incidence equations, the two accompanying maps and the target vectors, [solving the equations](an-independent-determinant-one-comparison-fixing-u-w-and-i.md) gives a comparison of determinant $`+1`$. On the quotient of rank $`180`$ one must make a bilinear form $`b`$ invertible over $`\mathbb Z`$. It is alternating, meaning $`b(x,x)=0`$ for every $`x`$. Its Pfaffian is a signed sum of products over pairings of the coordinates, with square equal to the determinant. A final adjustment of rank two changes the Pfaffian from three to one. The preceding map was already invertible over $`\mathbb Q`$ but had index nine.
+
+### Two distinct defects in another system
+
+On a [specified 64-coordinate system](a-labelled-bridge-at-two-and-seven.md) the equations have $`46`$ unit Smith factors and two factors of two. Each factor of two gives one extra binary choice of solution modulo any power of two. On an associated rank-$`181`$ lattice of linear forms an alternating matrix $`A`$ has a block $`7J_0`$, where $`J_0(x,y)=(y,-x)`$. A correction gives a matrix $`B`$ with $`J_0`$ in its place. The defect at seven occurs in this second map.
+
+Their [matrix pencil](the-integral-pencil-of-the-181-readers.md), the family $`sA+t(B-A)`$, has a common kernel of rank $`163`$. One integral basis confines the change to six coordinates. At $`s=1`$ the last two alternating blocks have factors $`d=\gcd(7,t)`$ and $`|28t(t-1)|/d`$ for integer $`t`$. Substitution of $`0,1`$ gives the two cases above.
+
+On the rank-$`18`$ quotient put $`H=A+u(B-A)`$. Retain $`\mathbb Z[u]^{18}/\operatorname{im}H`$ with pairing $`x^{\mathsf T}H^{-1}y`$ modulo $`\mathbb Z[u]`$. Do the same for $`vA+(B-A)`$ in variable $`v`$. Matching the classes where $`uv=1`$ [recovers both matrices](recovering-integral-relations-on-the-projective-line.md) up to one integral basis change. The two maps come from multiplication by the original parameters $`s,t`$. The metric needs more data. Even $`J_0`$ admits all shears taking $`(1,0)`$ to $`(1,n)`$. No positive inner product gives them equal length.
+
+## Reading a joint real volume modulo four
+
+Consider an original array on $`469`$ coordinates numbered from zero. Restrict $`e_{132}`$ and $`e_{319}`$ to upper cuts $`U_s,V_t`$ of scores $`X,Y`$ at levels $`s,t`$. Can the integral equations detect how often **both** scores fall below threshold?
+
+### The quotient that records the answer
+
+Write the given columns as $`v_i=d_i f_i`$ in an integral basis $`f_i`$. Divide out by $`e_{112},e_{128}`$ and all $`v_i`$ except $`v_{303}`$, then by the two restricted images. Eliminating unit entries in the [original matrix](reading-the-joint-price-on-the-original-probe-modulo-four.md) reduces the calculation to four generators. Write $`(x,x',y,z)=(f_0,f_1,f_{302},f_{303})`$. The relations are
+
+```math
+2x=2x'=7y=0,\qquad x=-x',\quad x'=az .
+```
+
+The restricted columns become $`az,cz`$ with $`v_2(a)=1`$, $`v_2(c)=0`$ and $`v_7(a)=v_7(c)=1`$. At seven, $`y,z`$ therefore give two independent copies of $`O/7O`$ at every depth.
+
+At two put $`Q_h=O/2^hO`$ and reduce the primitive lifts to $`U_{s,h},V_{t,h}`$. The image of $`x`$ has normalized length $`q_{2,h}(s,t)`$, that of the image of $`2Q_h`$ in
+
+```math
+Q_h/(4Q_h+2U_{s,h}+V_{t,h}).
+```
+
+At depth one it vanishes. At depth two primitivity gives $`2Q_2\cap V_{t,2}=2V_{t,2}`$. Dividing by two gives $`Q_1/(U_{s,1}+V_{t,1})`$. The sum has its rational rank modulo two, so
+
+```math
+q_{2,h}(s,t)=1-r(U_s+V_t)=\Pr(X<s,\ Y<t)\qquad(h\ge2).
+```
+
+### Selecting the pair law
+
+Each column has its own set of $`64`$ coordinates with a balanced bit, zero on half. The sets are disjoint. In consecutive pairs of a common word, use a pair when both coordinates belong to the given set. Score agreement of their bits by $`+1`$ and disagreement by $`-1`$. Sum the first $`n`$ usable signs, padding with zeros, and multiply by $`\sigma/\sqrt n`$, where $`\sigma^2=\log 2`$. Fix the first letter to $`132`$ or $`319`$ respectively. Count every suffix (the remaining letters) equally for both columns.
+
+Conditional on set membership, the signs are independent and fair. With $`1+\lceil4n(469/64)^2\rceil`$ pairs each set gets at least $`4n`$ usable pairs on average. The chance of fewer than $`n`$ tends to zero. The [normal limit](a-reading-on-the-original-word-powers.md) gives $`q_{2,2}(s,t)=\Phi(s/\sigma)\Phi(t/\sigma)`$, where $`\Phi(u)=\Pr(G\le u)`$ for $`G`$ normal of mean zero and variance one. At zero this gives $`1/4`$. The [uniqueness proof](a-determinant-test-for-two-marked-word-readings.md) assumes invariance under signed permutations outside each set and under adding unused coordinates.
+
+To compute the $`e_{127}`$ volume, shift $`e_{112},e_{128}`$ and the $`v_i`$ by one except for $`v_0,v_1,v_{303}`$ at zero. Between zero and one the fixed columns fill $`468`$ rows. The two cuts share the last direction, adding $`1-q_{2,2}(t,t)`$. Above one they act independently. Thus
+
+```math
+J_{127}=469-\int_0^1 q_{2,2}(t,t)\,dt+
+2\int_1^\infty\bigl(1-\Phi(t/\sigma)\bigr)\,dt
+\approx468.569903 .
+```
+
+## What the original equations now explain
+
+The preceding calculation starts with integer columns, two marked sets and the information that two bits agree or disagree. How much does that determine?
+
+### Half a digit in an ordered list
+
+In a comparison with [Alpöge and collaborators](first-nonconstant-native-Alpoge-column-cut46.md), insert columns in the prescribed order, measuring each image modulo the preceding primitive part. The cut on $`e_{132}`$ at zero contributes an extra half a digit at two in step $`372`$. A single finite quotient cannot do that. Its order is an integral power of two.
+
+On the [common word powers](a-reading-on-the-original-word-powers.md) the cut is active on half the suffixes in the limit. On each suffix the additional length is zero or one, so the normalized increment tends to $`1/2`$. In the separate test with $`e_{319}`$ the lengths at seven in steps $`301,302,303`$ are $`1/2,1,1/2`$. The integer maps remain fixed.
+
+### Is the filtration forced?
+
+In a retained pair the equal and unequal basis pairs span two complementary subgroups. Let $`N`$ send one unequal basis pair to one equal pair and all other basis elements to zero. Apply $`I+zN`$ simultaneously at every retained pair, with $`z`$ an indeterminate. The coefficient $`D_j`$ of $`z^j`$ changes $`j`$ unequal pairs into equal ones. Thus the unscaled sum of signs increases by $`2j`$ in every surviving term.
+
+Take decreasing flags $`F`$ starting full and ending at zero, with finitely many levels. Require $`D_jF(s)\subseteq F(s+2j)`$ for every such $`N`$ and $`j\ge1`$. Over a field the [coefficient theorem](the-coefficient-filtration-on-the-original-word-powers.md) recovers the agreement filtration as the unique minimizer of the sum of squared levels, each counted with its dimension. Indeed, split two competing filtrations in a common basis. The coefficient conditions force the mixed term in the difference of the squared sums to be nonnegative. Only identical levels can give equality.
+
+Over $`\mathbb Z/p^h\mathbb Z`$, prescribe these levels and ranks. There is only one such filtration by direct summands, submodules admitting a complement. Substitution of $`z=1`$ alone can lose uniqueness already modulo two.
+
+### A degree and its limit of validity
+
+Finitely many thresholds divide the words into classes. In each class solve the equations and use the primitive output lattice. For an actual sublattice of finite index add the log index to the log covolume. Taking the negative mean gives [a degree](one-determinant-for-the-marked-readings-and-signed-triples.md) with the exact product law on independent positions. Refinement preserves it because the classes are orthogonal and split integrally.
+
+A rank-continuous extension fails. Divide two independent normal scores into $`n`$ intervals of equal probability each. Comparing interval indices misses probability $`1/(2n)`$, half the probability that the indices agree. At unit metric these finite unions of rectangles have degree zero. The cut where the first score is larger has degree $`-\tfrac14\log(2/\sqrt3)`$ in the [four-letter model](#a-degree-from-a-lattice-and-an-inner-product).
+
+We still need the sharp mixed bound and a common degree on general presentations. On the original letters we must derive the marked maps and metric together, agreeing wherever two descriptions apply. The [proof index](README.md), [companion manuscript](../../manuscript/foundations-rebuild.md) and [roadmap](PLAN.md) give the full statements, credits and open questions.
