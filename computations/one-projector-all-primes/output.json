@@ -1,0 +1,22 @@
+[
+  {
+    "pair": [
+      0,
+      1
+    ],
+    "normalizedDet": "1",
+    "actualTargetDet": "1",
+    "expenseRatioFloorBillion": 31,
+    "expenseRatioCeilingMillion": 1
+  },
+  {
+    "pair": [
+      2,
+      3
+    ],
+    "normalizedDet": "1",
+    "actualTargetDet": "1",
+    "expenseRatioFloorBillion": 612638775,
+    "expenseRatioCeilingMillion": 612639
+  }
+]

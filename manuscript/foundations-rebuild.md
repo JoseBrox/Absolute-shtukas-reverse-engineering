@@ -487,3 +487,15 @@ For a supported family of score windows, [one common set of original offers](../
 [Original-price tests for a literal meet and a sharp tensor index](../research/foundations-rebuild/original-price-gates-and-tensor-index.md) distinguishes real common lifts, price-order-adapted exact integral lifts, and one fixed integral section; a fixed array forces the sharp index even with primitive raw windows.
 
 [Independent word prices on an exact original overlap](../research/foundations-rebuild/original-word-prices-on-a-native-meet.md) preserves a full common supporting profile and literal raw overlap on genuine thin original charts, allowing independent arbitrary prices while paying the actual source lifts.
+
+### Repair after true summed cuts and the cost of original prices
+
+[Ternary repair under original summed-score windows](../research/foundations-rebuild/ternary-repair-under-original-windows.md) proves an exact primitive-prefix repair on genuine nonproduct upper windows, and identifies the failure of carrying forward a single old template.
+
+[Large relation loss on two actual balanced windows](../research/foundations-rebuild/opposed-balanced-window-relation-loss.md) keeps exact original opposed endpoint cuts and separates exponentially large true relation loss from at most quadratic cumulative raw loss.
+
+[Sharp tradeoff for bounded original word prices](../research/foundations-rebuild/sharp-arbitrary-word-price-spread.md) gives the exact worst price-growth slope under an index budget, even for independently priced original words.
+
+[An exact native crossover between price and integral index](../research/foundations-rebuild/native-index-price-crossover.md) computes the all-lattice optimum in rank three and constructs exact tensor lifts for structured prices.
+
+[Keeping one original site projector at every prime](../research/foundations-rebuild/one-site-projector-at-all-primes.md) upgrades the five-prime comparison to integral equality with the same original Gram budget and preserves the exact minimum projection release.
