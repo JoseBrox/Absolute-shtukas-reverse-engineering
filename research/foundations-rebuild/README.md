@@ -205,6 +205,9 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 [Sharp transport in a three-pair cycle](sharp-score-transport-in-a-three-pair-cycle.md) identifies a real score threshold and a boundary where a different set of witnesses pays less at $7$. [Signed cycles and connected incidence](signed-cycles-and-connected-incidence.md) show that the real determinant needs information not fixed by finite arithmetic tests or all three-label real tests. Separately, [mixed-depth reductions](stable-grades-without-uniform-lifting.md) give exact examples where the visible grade stabilizes before the actual return lifts do. These are scoped theorems, not a solution of the general mixed determinant.
 
+[Collective volumes on the three original cuts](collective-volumes-on-incompatible-original-downsets.md) bound a real determinant with an error tending to zero per factor and coordinate on the same integral maps that give exact prime losses. The [critical rectangular calculation](critical-rectangles-and-the-summed-prime-loss.md) separates the arithmetic of two endpoint cuts from one summed cut. In the native comparison, [individual cycle lifts](separate-cycle-lifts-need-not-glue.md) do not certify a single upper lift for a fixed marked four-chart return family.
+
+
 
 ## How it meets the native project
 

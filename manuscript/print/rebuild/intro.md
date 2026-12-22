@@ -64,6 +64,8 @@ The marked comparison modules retain their precise boundary. On the specified 46
 
 The [three-pole grade](../../../research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md) and its [growing mixed-clock extension](../../../research/foundations-rebuild/stable-grades-without-uniform-lifting.md) concern the supplied physical charts. They distinguish stabilization of the grade from uniform lifting of literal matching returns. They do not reconstruct an arbitrary native return system.
 
+A [four-chart extension](../../../research/foundations-rebuild/separate-cycle-lifts-need-not-glue.md) gives the upper lift condition for a fixed raw stage coupling two return coordinates. All simple-cycle tests can pass separately while one digit is missing from the simultaneous image.
+
 ## 5. The mixed determinant and the current frontier
 
 For positive column prices $z_i$ and a supporting multiplicity $a$ in the column basis polytope, the determinant budget is
@@ -82,6 +84,8 @@ Two exact copying formulas use different hypotheses. [AP-007.24r](../../../resea
 [AP-007.25b](../../../research/foundations-rebuild/passing-row-indices-along-a-chain.md) prescribes each interior row of a chain from the next column, so the squared Frobenius norm bound has only one free row. [AP-007.25c](../../../research/foundations-rebuild/the-coefficients-needed-at-the-joins.md) disproves the proposed copying estimate even for connected tight frames. Its replacement keeps the same scalar coefficients at two placements and gives an open derivative criterion. A separate theorem characterizes when conditional row entropy vanishes under tensor powers and computes it for one relation among the columns.
 
 The [fixed trimmed quotient](../../../research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md) and [signed-cycle comparison](../../../research/foundations-rebuild/signed-cycles-and-connected-incidence.md) separate real data from prime losses in the stated charts. The [three-pair transport example](../../../research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md) finds an exact relative score threshold and a boundary at which preserving the generic span is not sufficient to read the prime loss. These examples delimit the needed within-block step; none supplies a general real degree.
+
+For the original three half-line directions the [collective volume theorem](../../../research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md) gives a common real and prime comparison for self-dual Boolean cuts. The [critical rectangular test](../../../research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md) shows a strict arithmetic distinction between actual separate endpoint windows and the unperturbed summed cut at the frozen means. These cases retain the original carriers but do not cover unrestricted score cuts.
 
 In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
 

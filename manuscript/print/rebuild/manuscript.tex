@@ -379,6 +379,12 @@ distinguish stabilization of the grade from uniform lifting of literal
 matching returns. They do not reconstruct an arbitrary native return
 system.
 
+A
+\hyperref[proof-separate-cycle-lifts-need-not-glue-45ec837570]{four-chart
+extension} gives the upper lift condition for a fixed raw stage coupling
+two return coordinates. All simple-cycle tests can pass separately while
+one digit is missing from the simultaneous image.
+
 \subsection{5. The mixed determinant and the current
 frontier}\label{introduction--5-the-mixed-determinant-and-the-current-frontier}
 
@@ -455,6 +461,16 @@ transport example} finds an exact relative score threshold and a
 boundary at which preserving the generic span is not sufficient to read
 the prime loss. These examples delimit the needed within-block step;
 none supplies a general real degree.
+
+For the original three half-line directions the
+\hyperref[proof-collective-volumes-on-incompatible-original-downsets-52e49e4aa3]{collective
+volume theorem} gives a common real and prime comparison for self-dual
+Boolean cuts. The
+\hyperref[proof-critical-rectangles-and-the-summed-prime-loss-99f25c878e]{critical
+rectangular test} shows a strict arithmetic distinction between actual
+separate endpoint windows and the unperturbed summed cut at the frozen
+means. These cases retain the original carriers but do not cover
+unrestricted score cuts.
 
 In particular, the reconstruction does not at present imply a general
 sharp mixed determinant theorem, a presentation-independent absolute
@@ -56481,6 +56497,733 @@ profile-and-stage cases and 1,151,050 marked tuples, including
 absent-edge and unequal-clock controls. The prime \(3\) was used only in
 those auxiliary hostile tests of the finite congruences, not in the
 theorem.
+
+\section{Critical rectangles and the summed prime
+loss}\label{proof-critical-rectangles-and-the-summed-prime-loss-99f25c878e}
+
+Source:
+\texttt{research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md}
+
+\subsection{At the critical delay the two rectangular windows retain the
+strict
+index}\label{proof-critical-rectangles-and-the-summed-prime-loss-99f25c878e--at-the-critical-delay-the-two-rectangular-windows-retain-the-strict-index}
+
+In the
+\hyperref[proof-sharp-score-transport-in-a-three-pair-cycle-2fef5d2c6d--6-at-the-boundary-the-geometric-section-can-overstate-the-prime-loss]{three-switch
+marked section}, use the critical parameter \(a=d=t_2-t_1\) and the left
+shifts of its boundary arithmetic example. Let \(F_R,F_{L,r}\) be the
+original strict maps, and let \(I_0\) be their full raw composite image.
+Write \(\delta_p\) for its uncapped \(p\)-index. There are \(m=6\)
+coefficient rows. For an original column \(i\) (abbreviating the pair
+\((r,i)\)), let \(E_i=V_r\boxtimes U_{r,i}\) be its strict input, with
+\(V_r=\{X_r\ge0\}\) and \(U_{r,i}=\{Y_{r,i}\ge c_r\}\) at its named left
+center \(c_r\). The raw left score \(Y\) here includes the additive
+shifts; it is not recentered in the windows.
+
+Let \(\rho_i=r(E_i)/m\). Define \(\alpha_R,\alpha_L\) to be the
+component means obtained by choosing \(i\) with probability \(\rho_i\)
+and using the score laws conditioned on \(E_i\). These specify the
+windows; they are not asserted to be derivatives at the unperturbed
+critical parameter. Choose \(\eta_N\downarrow0\) with
+\(\eta_N\ge 2N^{-1/8}\), put \(n_N=\lceil N^{5/4}\rceil\), and use the
+actual pair of cuts in each original column word \(\mathbf i\): \[
+ U_{\mathbf i}=\left\{\sum_j X_{\mathbf i_j}\ge N(\alpha_R-\eta_N),\
+                    \sum_j Y_{\mathbf i_j}\ge N(\alpha_L-\eta_N)\right\}.       \tag{1}
+\] One may additionally require every original label frequency to be
+within \(\eta_N\) of \(\rho_i\). In either case, \[
+ \lim_{N\to\infty}
+      \frac{e_{p,n_N}(B^{\otimes N},U)}{Nm^{N-1}}=\delta_p
+      \qquad\text{for each fixed prime }p.                                     \tag{2}
+\] Here \(e_{p,n}\) is \(n\) times the actual geometric image rank minus
+the length of the raw image modulo \(p^n\), as in
+\hyperref[proof-rectangular-cuts-at-one-supporting-direction-5793f31731--1-statement]{AP-007.24c}.
+The statement concerns the whole raw image of (1), not a restriction to
+selected independent generators or a particular integral basis.
+
+\subsubsection{A tilted comparison for the literal
+windows}\label{proof-critical-rectangles-and-the-summed-prime-loss-99f25c878e--a-tilted-comparison-for-the-literal-windows}
+
+Fix \(\lambda_R>\lambda_L>0\). The same strict section now has a
+positive relative margin: the left delay is \(\lambda_L a\), whereas the
+relevant high-to-low right allowance is \(\lambda_R d\). Choose
+\(0<\gamma<1\) with \[
+ \lambda_L a<(1-\gamma)\lambda_R d.
+\] Use the auxiliary one-slot score \[
+ Z_i^*=\lambda_R\bigl(X_i+\gamma(-X_i)_+\bigr)
+           +\lambda_L\max(Y_i,c_r).
+\] The right projections and the left flag comparison of the
+three-switch section show that the geometric output flag for \(Z_i^*\)
+is exactly the strict flag with score \(\lambda_R X_i+\lambda_LY_i\).
+Indeed, each high-to-low transfer uses left delay at most \(\lambda_La\)
+and has receiving right gain at least \((1-\gamma)\lambda_Rd\); the
+other directions require no positive left delay. Replacing a left score
+below \(c_r\) by that center uses the complete strict left section on
+its own \(r\). See the
+\hyperref[proof-partial-bump-on-a-cyclic-marked-section-dcaa8cea87--2-a-relative-transport-criterion]{relative
+transport test}. Thus the output mean is
+\(\mu_\lambda=\lambda_R\alpha_R+\lambda_L\alpha_L\). Its variance is
+finite: the output law is the finite rank-weighted mixture of the
+conditional laws on the strict rectangles. Its disjoint powers have the
+usual convolution law by the same-label rectangle-grid argument of
+\hyperref[proof-one-cut-formula-for-the-full-mixed-determinant-094a813cb9--2-geometric-concentration-and-the-upper-estimate]{AP-007.24b
+§2}. The bumped score is used only through such grids on the original
+frames; it is not being declared a new elementary score.
+
+For fixed \(\tau>0\), let \(I_\tau\supseteq I_0\) be the actual one-slot
+image when the right cut is lowered to \(-\tau\) and each left cut to
+its own \(c_r-\tau\). Fix an exponent \(H_p\ge0\) with \(p^{H_p}\) times
+the full ambient lattice inside \(I_0\). From the two successive strict
+maps one can take the sum of their right and maximal left annihilator
+exponents. Put \(c=\min(\lambda_R\gamma,\lambda_L)>0\) and \[
+ u_N=\left\lceil
+       \frac{(\lambda_R+\lambda_L)N\eta_N+N^{3/4}}{c\tau}
+       \right\rceil=o(N).
+\] A slot is bad if one of its two scores is below the corresponding
+widened level. Each bad slot gains at least \(c\tau\) under \(Z_i^*\).
+Therefore any point in (1) with more than \(u_N\) bad slots belongs to
+the single upper cut of the bumped \textbf{tilted} sum at
+\(N\mu_\lambda+N^{3/4}\). This is a containment in each label's own
+score frame, so it remains a containment for the primitive reductions.
+By the convolution law and Chebyshev, the image of this exceptional list
+has rank \(O(MN^{-1/2})\), \(M=m^N\), and length \(O(n_NMN^{-1/2})\).
+This estimate is on one output, not on a sum of input probabilities over
+all labels.
+
+The remaining part lies in the sum of products with widened actual
+primitive inputs in all but at most \(u_N\) slots. Multiplying its raw
+image by \(p^{H_pu_N}\) puts it in the raw image of the tensor map from
+the widened primitive domains: replace each relaxed slot by its actual
+one-slot witnesses for \(p^{H_p}\) times the ambient output, keeping the
+other source factors primitive one slot at a time. This uses
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--1-statement]{AP-007.5c
+§1}; no product of two unsaturated finite output lattices is substituted
+for the raw tensor-map image. Consequently the raw image in (1) has
+length at most that of the widened tensor map plus \[
+ H_pu_NM+O(n_NMN^{-1/2})=o(NM).
+\] The widened tensor map has uncapped index
+\(Nm^{N-1}\delta_p(I_\tau)\) by AP-007.5c (3), and its cap is eventually
+inactive at \(n_N\), since it contains \(p^{NH_p}\) times the full
+ambient lattice.
+
+For the other direction, the strict section in disjoint powers is
+generically full. In its rank-weighted mixture, the two original score
+sums and the counts of each original label are sums over independent
+slots. Their omitted rank under (1), even with the stated frequency
+tests, is \(O(MN^{-1/2})\) by the variance bounds at the chosen
+tolerance. Shrinking the strict primitive domains costs at most
+\(O(n_NMN^{-1/2})=o(NM)\) in raw length. This proves that the image rank
+is within \(O(MN^{-1/2})\) of \(M\), and gives the upper limit
+\(\delta_p\) in (2). The preceding lower estimate, with this
+missing-rank correction, gives the lower limit \(\delta_p(I_\tau)\). Let
+\(\tau\downarrow0\): both base images contain \(p^{H_p}\) times the
+ambient, and the added primitive strips have rank \(O(\tau)\); at depth
+\(H_p\) their added length is \(O(H_p\tau)\). This proves (2). In the
+case \(H_p=0\) the lower bound is automatic and the same upper estimate
+gives rate zero.
+
+\subsubsection{Exact type with genuine extra
+slots}\label{proof-critical-rectangles-and-the-summed-prime-loss-99f25c878e--exact-type-with-genuine-extra-slots}
+
+This form of the exact-type transfer does \textbf{not} use
+differentiability of the unperturbed total volume at the critical
+parameter and does not invoke its summed-cut limit. Fix the same
+\(\eta_N\), put \(k_i=\lceil N(\rho_i+\eta_N)\rceil\), and let
+\(L=\sum_i k_i-N=o(N)\). In particular \(L\ge N\eta_N\). Keep all words
+of length \(N+L\) with exactly \(k_i\) occurrences of each original
+label. Write a word as prefix \(\mathbf i\) and tail \(\mathbf j\). Its
+coefficient is the original tensor coefficient on the first \(N\) slots
+only. In both endpoints impose the actual padded conditions \[
+ Y^{\mathrm{pref}}_{\mathbf i,h}+Y^{\mathrm{tail}}_{\mathbf j,h}
+     \ge N(\alpha_h-\eta_N)-K L,\qquad h=R,L.                              \tag{3}
+\] All added positions are genuine marked supports. The input conditions
+are simultaneous permutations of one pair of cuts: the label counts are
+fixed, so the total constant shifts in each endpoint score are fixed as
+well. Choose the fixed \(K\) large enough for the following tail
+estimates.
+
+Every prefix passing its frequency tests extends to these \(k_i\). On
+the tail let \(E\) be the common cut requiring both component scores to
+be at least \(-K L\) for \textbf{every} possible tail label word. Each
+individual sum is Gaussian or constant with mean \(O(L)\) and variance
+\(O(L)\), uniformly over all tail words; there are at most \(2\ell^L\)
+tests for \(\ell\) base labels. The Gaussian tail bound and
+subadditivity of codimension give \(r(E)\ge1-e^{-c_0L}\) for some
+\(c_0>0\). Choosing one extension for each admitted prefix, the raw
+image of the typed prefix rectangle times the primitive tail \(E\) is
+contained in the padded image. By AP-007.5c (1) its raw length is
+multiplied by \(r(E)\), with no saturation of the prefix. This supplies
+the padded rank estimate and the upper bound on its deficit.
+
+Conversely, except for a tail upper event
+\(Y^{\mathrm{tail}}_{\mathbf j,h}>K L\), (3) implies \textbf{both}
+relaxed prefix conditions \[
+ Y^{\mathrm{pref}}_{\mathbf i,h}
+       \ge N(\alpha_h-\eta_N)-2 K L,\qquad h=R,L .
+\] This is a same-frame inclusion, valid on the primitive reductions.
+For each fixed tail \(\mathbf j\), all the exceptional images are
+contained in the full \(M\)-row prefix output times the union of its two
+exceptional tail cuts. Summing their lengths only over tails gives at
+most \(n_NM e^{-c_0L}\), by the same tail estimates. The remaining image
+is contained in the raw relaxed prefix rectangle image times the full
+tail factor, whose primitive rank is one. The relaxed tolerance
+\(\eta_N+2KL/N\) still tends to zero, so (2) applies to it, without a
+frequency restriction. These two containments prove the padded image's
+limiting rate \(\delta_p\) at the same normalization \(Nm^{N-1}\) and
+depth \(n_N\).
+
+In the boundary arithmetic example this gives rate
+\(\delta_7=r(P_2)r(P'_L)\) in the actual separate windows, with or
+without the individual type conditions, and in the padded orbit (3). The
+original \textbf{unperturbed summed cut} has rate
+\(\Delta_7\le r(P_1)r(P'_L)<\delta_7\) by the exact-score primitive
+replacement. Thus the repair available to the summed test cannot reduce
+the leading raw charge in these two separate windows, even if one allows
+arbitrary ways of choosing witnesses within their full raw image. This
+is a distinction at the fixed strict centers/profile at a
+nondifferentiable parameter, not a contradiction to AP-007.24c at
+differentiable scores. It does not assert equality with the summed limit
+after an arbitrary change of centers, nor an index statement about
+arbitrary non-split sections outside the windows.
+
+\section{Collective volumes on incompatible original
+cuts}\label{proof-collective-volumes-on-incompatible-original-downsets-52e49e4aa3}
+
+Source:
+\texttt{research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md}
+
+\subsection{Collective determinants for three incompatible original
+cuts}\label{proof-collective-volumes-on-incompatible-original-downsets-52e49e4aa3--collective-determinants-for-three-incompatible-original-cuts}
+
+\textbf{AP-007.25o.} A list of short vectors is not needed to control
+the volume of a large primitive cut. In the repeated chart of the
+original three complementary half-cuts, a single self-dual family of
+Boolean cuts works in all three coordinate systems. The three resulting
+subspaces cannot be disintegrated together as scalar events.
+Nevertheless their collective determinants, and the prime losses of
+their actual integral maps, admit a common comparison. The error in the
+real log squared determinant is at most \((\log(2/\sqrt3))/\sqrt N\) per
+packed coordinate and per factor on the lower side. This concerns the
+fixed symmetric chart metric, not an arbitrary absolute degree.
+
+\subsubsection{1. Three original cuts and a common Boolean
+rule}\label{proof-collective-volumes-on-incompatible-original-downsets-52e49e4aa3--1-three-original-cuts-and-a-common-boolean-rule}
+
+In the
+\hyperref[proof-rational-projective-heights-inside-one-row-990c873b14--1-integral-coordinates-from-three-physical-paths]{original
+complementary triple}, the three physical cuts have directions
+\(e_1,e_2,e_1+e_2\) in one integral chart. This identifies the maps
+themselves: the third cut is the graph of the map obtained from its two
+complementary projections. On \(N\ge1\) disjoint copies use the product
+of those marked maps. Their independent products and inverse identities
+are valid at every depth by
+\hyperref[proof-primitive-products-at-every-depth-b99d44e801--1-statement]{the
+primitive product formula}. Denote the finite coefficient lattice by
+\(E=(\mathbb Z^2)^{\otimes N}\), its ordinary rank by \(D=2^N\), and the
+half-rank by \(r=D/2\). These ordinary ranks and lengths give the values
+in one packed physical row upon multiplication by \(D^{-1}\).
+
+Let \(\mathcal D\) be a downset of subsets of \([N]\): it contains every
+subset of each element it contains. The indices in \(S\in\mathcal D\)
+are the sites left free. For each of the three native directions \(i\),
+let \(V_i(\mathcal D)\) be the sum, over \(S\in\mathcal D\), of the
+primitive products with the whole site lattice on \(S\) and its original
+\(i\)-th half-cut on the other sites. In the integral tensor basis using
+the \(i\)-th line and either of its original complementary lines at each
+site, this is \textbf{exactly} the span of the basis words with
+free-site masks in \(\mathcal D\): expanding a whole site only
+introduces subsets of the indicated mask. This description is valid
+integrally and at each prime-power depth. In particular these are
+primitive subobjects retaining the original marks, not independently
+selected representatives of equal rank. They are finite expressions of
+joins and products of the given half-cuts, of the type allowed by
+\hyperref[proof-scalar-disintegration-from-residue-ranks-94ad171b6f--5-matrices-equations-and-nonlinear-scores]{the
+lattice-expression calculus}.
+
+Assume that \(\mathcal D\) is self-dual, in the sense that exactly one
+of \(S,S^c\) belongs to \(\mathcal D\), for each \(S\subseteq[N]\). For
+example take odd \(N\) and allow at most \((N-1)/2\) free sites. Write
+\(V_i=V_i(\mathcal D)\). In the common tensor basis of the original
+directions \(i,j\), the coordinate sets of \(V_i,V_j\) are
+\(\mathcal D\) and \(\{S^c:S\in\mathcal D\}\). Thus \[
+ V_i\oplus V_j=E\qquad(i\ne j),
+ \tag{1}
+\] as a primitive sum with the actual inclusion maps. All three are
+nonzero and of half-rank. They are genuinely incompatible as a
+simultaneous scalar calculation: scalar events of mass \(1/2\) with
+pairwise intersection mass zero cannot occur in a probability space of
+mass one. No joint scalar law of the three cuts is used below.
+
+\subsubsection{2. One fixed real metric and its collective
+covolumes}\label{proof-collective-volumes-on-incompatible-original-downsets-52e49e4aa3--2-one-fixed-real-metric-and-its-collective-covolumes}
+
+Put \[
+ c=2/\sqrt3,\qquad
+ Q=\frac1{\sqrt3}\begin{pmatrix}2&-1\\-1&2\end{pmatrix},
+ \qquad H=Q^{\otimes N}.
+\] The three native directions have squared norm \(c\); every pair is an
+integral basis whose Gram determinant is one. In either such basis the
+Gram factorization has an upper unitriangular factor and diagonal
+entries \(c,c^{-1}\), in that order. In the tensor product the column of
+that triangular factor indexed by \(S\) is supported on subsets of
+\(S\). Its restriction to a downset still has determinant one, so \[
+ h(V_i(\mathcal D)):=\log\operatorname{covol}_H V_i(\mathcal D)
+     =\frac{\log c}{2}\sum_{S\in\mathcal D}(N-2|S|)
+     =:H_{\mathcal D}.
+ \tag{2}
+\] This uses the original integral word basis of each cut; it does not
+assert that any one of its vectors is short. Both factors in the
+computation matter: the first site weight is \(c\), the other is
+\(c^{-1}\), and all factors refer to the same metric \(H\).
+
+The sum in (2) is the edge boundary of the downset in the Boolean cube:
+an edge in direction \(j\) with both endpoints in the downset
+contributes \(+1\) and \(-1\), and a boundary edge contributes \(+1\) at
+its lower endpoint. As the sum over all masks is zero, the sum of all
+positive contributions is
+\(\tfrac D2\mathbb E|\varepsilon_1+\cdots+\varepsilon_N|\) for
+independent uniform signs. Hence \[
+ 0\le 4H_{\mathcal D}\le D\sqrt N\,\log c .
+ \tag{3}
+\] For odd \(N\) and the central majority cut \(k=(N-1)/2\), the exact
+value is \[
+ H_{\mathcal D}=\frac{\log c}{2}\,N\binom{N-1}{k}.
+ \tag{4}
+\] In fact \((N-2j)\binom Nj=N(\binom{N-1}j-\binom{N-1}{j-1})\), so
+summing \(0\le j\le k\) telescopes. This central cut maximizes (2) among
+half-size downsets for odd \(N\), since it takes the \(D/2\) largest
+summands.
+
+For comparison only, every nonzero vector of the full integral lattice
+has squared norm at least \(c^N\). At the next site split it into
+\(u,v\); its squared norm is \(c(\|u\|^2+\|v\|^2+\|u-v\|^2)/2\), and at
+least two of the three integral vectors are nonzero. This proves the
+bound by induction and a product line attains it. Thus the sum of the
+individual log norms of any \(r\) nonzero integral generators is at
+least \(rN\log c/2\), whereas their collective covolume in (3) is only
+\(O(D\sqrt N)\).
+
+There is also an exact height for a \textbf{primitive quotient} within
+any of the three frames. For downsets
+\(\mathcal D_0\subseteq\mathcal D_1\) put
+\(F=\mathcal D_1\setminus\mathcal D_0\), \(\alpha=|F|/D>0\). The log
+covolume of \(V_i(\mathcal D_1)/V_i(\mathcal D_0)\) in the induced
+quotient metric is \[
+ \frac{\log c}{2}\sum_{S\in F}(N-2|S|).
+ \tag{5}
+\] The quotient is primitive and the covolume identity follows by
+projecting an adapted integral basis orthogonally from the predecessor.
+Dividing by \(|F|\), the absolute value of (5) is at most \[
+ \frac{\log c}{2}\sqrt{2N\log(1/\alpha)}.
+ \tag{6}
+\] Indeed, writing \(W=\sum_j\varepsilon_j\), Jensen's inequality gives
+\(t\,\mathbb E[W\mid F]\le \log(1/\alpha)+Nt^2/2\) for \(t>0\), since
+\((\cosh t)^N\le \exp(Nt^2/2)\); similarly for \(-W\). Optimize in
+\(t\), with the full band treated directly. Thus every such band of
+relative rank \(\exp(-o(N))\) has quotient log covolume \(o(N)\) per
+retained rank. In particular this estimate does not require the quotient
+generators themselves to be short.
+
+\subsubsection{3. Exact arithmetic on all three original
+inputs}\label{proof-collective-volumes-on-incompatible-original-downsets-52e49e4aa3--3-exact-arithmetic-on-all-three-original-inputs}
+
+For nonzero integers \(a_1,a_2,a_3\), keep the raw image \[
+ L=a_1 V_1+a_2 V_2+a_3 V_3\ \subseteq E
+\] without taking its saturation. In the actual splitting
+\(E=V_1\oplus V_2\), each projection of \(V_3\) is an integral
+isomorphism by (1). Thus \(V_3\) is the graph of an integral isomorphism
+\(V_1\to V_2\), specified by the original inclusion and these two
+projections. Using it to identify the two coordinate lattices, the raw
+map has the \(2\)-row block \[
+ \begin{pmatrix}a_1&0&a_3\\0&a_2&a_3\end{pmatrix}
+\] on \(r\) copies. This is one integral presentation for all primes,
+not a basis selected separately at each prime. The Smith factors are
+\(g_1\) and \(g_2\), each repeated \(r\) times, where \[
+ g_1=\gcd(a_1,a_2,a_3),\qquad
+ g_2=\gcd(a_1a_2,a_1a_3,a_2a_3)/g_1.
+\] At a prime \(p\), write \(u_p\le v_p\le w_p\) for the ordered three
+valuations of \(|a_i|\). The capped loss of the same raw map at depth
+\(h\) is exactly \[
+ e_{p,h}(L)=r\big(\min(h,u_p)+\min(h,v_p)\big).
+ \tag{7}
+\] For \(a=(2,7,14)\) it is \(r\) at both \(2\) and \(7\) and zero
+elsewhere, at every positive depth. In one packed row these losses are
+each \(1/2\).
+
+\subsubsection{4. The real determinant uses the same three
+subspaces}\label{proof-collective-volumes-on-incompatible-original-downsets-52e49e4aa3--4-the-real-determinant-uses-the-same-three-subspaces}
+
+Let \(P_i\) be the \(H\)-orthogonal projection to
+\(V_i\otimes\mathbb R\). For \(x_i>0\) put \(F(x)=\sum_i x_i P_i\). For
+a pair \(i,j\), \[
+ \log\det(x_iP_i+x_jP_j)
+        =r\log(x_ix_j)-4H_{\mathcal D}.
+ \tag{8}
+\] Indeed the map from the orthogonal direct sum of the two source
+spaces to \(E\otimes\mathbb R\) given by addition has Jacobian
+\(\operatorname{covol}_H(E)/(\operatorname{covol}_H(V_i)\operatorname{covol}_H(V_j))
+=\exp(-2H_{\mathcal D})\), by the integral identity (1) and
+\(\det H=1\). Take its square and insert the two scalar weights, each of
+multiplicity \(r\).
+
+If \(x_i\ge x_j\ge x_k\), monotonicity of the determinant gives the
+lower bound from this pair. For the upper bound use
+\(F(x)\preceq x_i P_i+(x_j+x_k)I\). It follows that \[
+ r\log(x_ix_j)-4H_{\mathcal D}
+   \ \le\ \log\det F(x)\
+   \le\ r\log(x_ix_j)+r\log 6 .
+ \tag{9}
+\] This is uniform in all positive prices, including ties and
+exponentially disparate weights. The exact lower expression is
+approached when the third weight tends to zero with the other two fixed.
+
+For the price optimization, the supporting group profiles \(d\) are
+precisely \[
+ 0\le d_i\le r,\qquad d_1+d_2+d_3=2r.
+ \tag{10}
+\] Here these profiles are the convex hull of counts in actual full
+bases selected from the three labelled groups, not counts in three
+separately optimized bases. Every actual full basis satisfies (10), and
+the three vertices \((r,r,0),(r,0,r),(0,r,r)\) are realized by the
+original pair bases (1), proving equality of the convex hull. In fact
+every integer profile in (10) is realized: hold any \(d_1\) distinct
+original group-one basis columns fixed and pass to their quotient. The
+other two groups remain individually independent of rank \(r\) and
+jointly span rank \(2r-d_1\). Extending each whole group to a basis
+gives the two endpoint counts in group two, and basis exchanges between
+these bases attain every intermediate integer count. The support
+polytope is the same when computing \(P_i\) using an orthonormal basis
+of the labelled space, since a spanning change within one group does not
+change the feasible group counts.
+
+For the actual scaled generators set \(x_i=z_i a_i^2\) and define \[
+ \mathcal B(d;a)=\inf_{z_i>0}
+ \left(\log\det\big(\sum_i z_i a_i^2P_i\big)-\sum_i d_i\log z_i\right).
+\] Average (8) at fixed \(z\) in a mixture of the three pair profiles
+with mean \(d\), then take the infimum. For the other direction take
+\(z_i=a_i^{-2}\) and use the arithmetic--geometric mean on the
+eigenvalues of \(\sum P_i\), whose trace is \(3r\). Thus \[
+ 2\sum_i d_i\log|a_i|-4H_{\mathcal D}
+       \ \le\ \mathcal B(d;a)\
+       \le\ 2\sum_i d_i\log|a_i|+D\log(3/2).
+ \tag{11}
+\] The lower bound is exact at each pair profile, by setting the
+excluded price to tend to zero in (8). Finally \([E:L]\) divides the
+index of the actual scaled pair \(a_iV_i+a_jV_j\) for each pair, because
+that pair is contained in the raw image using all three groups.
+Equivalently this follows directly from (7). Average the three bounds at
+a profile (10). For every common depth \(h\) and every finite set of
+primes \(\mathcal P\) the resulting real--prime comparison is \[
+ 2\sum_{p\in\mathcal P}e_{p,h}(L)\log p
+          \le \mathcal B(d;a)+4H_{\mathcal D}.
+ \tag{12}
+\] All ranks and costs above are in coefficient-lattice normalization.
+Divide by \(D\) for one physical row, and by \(ND\) for a rate per
+factor in that row. In this last normalization the remainder in (12) is
+at most \(\log c/\sqrt N\), uniformly in the prices, the allowed
+profile, the nonzero integer scalings, the caps, and the finite prime
+set. Log covolume rather than log squared determinant uses half that
+normalization.
+
+A related direct quotient comparison explains where the saving occurs.
+Keep \(V_1\) as primitive predecessor, and let
+\(T_j:V_j\otimes\mathbb R\to(E/V_1)\otimes\mathbb R\) be the original
+quotient restriction for \(j=2,3\) with the induced metric. Both maps
+are integral isomorphisms on the primitive quotients and real
+contractions. Each has log Jacobian \(-2H_{\mathcal D}\), since
+\(h(E/V_1)=-H_{\mathcal D}\) while \(h(V_j)=H_{\mathcal D}\). Therefore
+for \(s=x_2+x_3>0\), \[
+ r\log s-4H_{\mathcal D}
+ \ \le\ \log\det(x_2 T_2T_2^*+x_3 T_3T_3^*)\ \le\ r\log s .
+\] The lower bound uses concavity of \(\log\det\) after dividing by
+\(s\), and is exact in a one-label limit. In this grade the actual
+scaled raw images have index \(\gcd(a_2,a_3)^r\). This is a joint
+collective calculation in the same primitive quotient, not a choice of
+two separate metrics.
+
+\subsubsection{5. Why self-duality matters, and a stability
+estimate}\label{proof-collective-volumes-on-incompatible-original-downsets-52e49e4aa3--5-why-self-duality-matters-and-a-stability-estimate}
+
+Balanced rank alone does not give (1). With \(N=4\), take the downset \[
+ \mathcal D=\{\varnothing,1,2,3,4,12,34,13\},
+\] writing for example \(12\) for \(\{1,2\}\). It has eight elements,
+but admits both \(12,34\) and excludes both \(14,23\). In the actual
+basis of every pair of original directions, the two cuts therefore
+overlap in two coordinates and both miss another two. All three pairs
+have rank \(14\), not \(16\). This fails without changing any of the
+individual ranks or replacing any native direction.
+
+The failure of self-duality also gives a quantitative estimate. For a
+balanced downset define \(\bar{\mathcal D}=\{S^c:S\in\mathcal D\}\) and
+\(\delta=|\mathcal D\cap\bar{\mathcal D}|\). There is a self-dual
+downset \(\mathcal D'\) at symmetric difference exactly \(\delta\), and
+no closer one. To construct it, keep \(\mathcal D\cap\mathcal D^*\) and
+discard the complement of \(\mathcal D\cup\mathcal D^*\), where
+\(\mathcal D^*=\{S:S^c\notin\mathcal D\}\). Both the kept set and the
+union are downsets. The undecided masks form a set closed under
+complementation. Repeatedly keep a minimal remaining mask and discard
+its complementary mask, which is maximal among the remaining masks. This
+preserves the downset property. Exactly one flip is necessary and made
+in each complementary pair that was originally either admitted twice or
+excluded twice. There are \(\delta\) such pairs by balance, so
+\(\delta/2\) masks are added and \(\delta/2\) removed.
+
+The common downset \(\mathcal D\cap\mathcal D'\) supplies literal common
+inputs in each of the three native frames. Each input changes by
+\(\delta/2\) primitive coordinates in either direction from this common
+part. At fixed \(p,h\), the length of the raw image of the whole list
+thus changes by at most \(3h\delta/2\), comparing each image to the
+common raw image. The generic rank deficit of the unrepaired full image
+is also at most \(3\delta/2\). The length bound measures loss relative
+to the \textbf{full target}; it does not identify a deficient target
+with the saturated image. For the real calculation, retain
+\(\epsilon I\) in the covariance for \(\epsilon>0\). Orthogonal
+projection to the common subspace is contained as an orthogonal summand
+in either input projection. The difference from the common covariance is
+a positive update of rank at most \(3\delta/2\) and norm at most
+\(\sum x_i\) for each list. Comparing both determinant logs to the
+common one gives \[
+ \big|\log\det(\epsilon I+F_{\mathcal D}(x))
+        -\log\det(\epsilon I+F_{\mathcal D'}(x))\big|
+       \le \tfrac32\delta\,\log(1+(\sum_i x_i)/\epsilon).
+\] This is a fixed-metric stability statement. It does not remove a
+regularization from a rank-deficient list.
+
+The finite checks used the actual product columns and the integer Gram
+form \((\sqrt3 Q)^{\otimes N}\). For eight weighted self-dual rules
+through \(N=5\), they checked 24 height identities, 80 pair/weighted
+determinant identities or bounds, and 2,352 finite prime-depth Smith
+identities. Across all 197 downsets in dimensions \(1\) through \(4\)
+the edge-boundary count agreed with (2); the rank-\(14\) failure above
+was checked in each of the three original pairs. For direct
+reproduction, enumerate the masks of a rule, form their columns by
+tensoring the indicated native line and a native complementary line, and
+apply Gram determinants and Smith normal form to those same columns. No
+nonprimitive input has been replaced by its saturation in the arithmetic
+tests.
+
+\textbf{Scope.} These are real and integral comparisons on native
+Boolean cut expressions in a supplied symmetric coefficient metric. In
+particular, majority is an upper cut of a sum of the indicators of the
+original half-cuts. It is not asserted to be an elementary linear sum of
+their Gaussian magnitudes. Nor is it asserted that general rectangular
+cuts in
+\hyperref[proof-rectangular-cuts-at-one-supporting-direction-5793f31731]{AP-007.24c}
+admit a same-witness approximation by near-self-dual Boolean downsets.
+The theorem supplies a collective substitute for a short-vector bound on
+an incompatible class, and the stability estimate specifies how good
+such an approximation would have to be for this method to transfer.
+
+\section{Separate lifts of every cycle need not
+glue}\label{proof-separate-cycle-lifts-need-not-glue-45ec837570}
+
+Source:
+\texttt{research/foundations-rebuild/separate-cycle-lifts-need-not-glue.md}
+
+\subsection{Separate lifts of every cycle need not have a common raw
+lift}\label{proof-separate-cycle-lifts-need-not-glue-45ec837570--separate-lifts-of-every-cycle-need-not-have-a-common-raw-lift}
+
+On four original OR3/K charts, take two triangles that share one
+physical edge. For one fixed raw stage, a lower return tuple can lift on
+each of the three simple cycles separately while having no simultaneous
+upper lift. The discrepancy is exactly one digit at \(2\) and at \(7\).
+The shared edge makes an actual contribution to the joint lift
+condition.
+
+\subsubsection{1. The original diamond and its primitive return
+family}\label{proof-separate-cycle-lifts-need-not-glue-45ec837570--1-the-original-diamond-and-its-primitive-return-family}
+
+Use
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/a-common-marked-or3-k-comparison-on-all-four-poles.md}{the
+four independently rebuilt pole charts}, §§1--2 (blob
+\texttt{6976924c}), and
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/rebuild-labelled-four-pole-diagram39.js}{their
+exact replay} (blob \texttt{fcf70503}). The poles of \(A,B,C,D\) are
+\(8,1,2,4\), respectively. The physical frames and maps are as follows:
+\[
+\begin{array}{c|c@{\qquad}c|c}
+\text{chart}&\text{frame}&\text{edge}&\text{axis images}\\ \hline
+A&(8,9,4,2)& AB&(8,4,2,1)\\
+B&(1,9,2,4)& BC&(2,4,8,1)\\
+C&(2,3,4,8)& CA&(1,8,4,2)\\
+D&(4,6,8,1)& BD&(4,8,1,2)
+\end{array}
+\] For \(DA\) use the inverse of the installed \(AD\) map with axis
+images \((2,1,8,4)\). These maps are verified on the original raw
+equation spans and probe rows; their compositions around the installed
+triangles agree. The two triangles \(ABC\) and \(ABD\) share \(AB\). The
+third simple cycle is the outer quadrilateral; there are no parallel
+edges.
+
+Use the indicated receiver and gauge coefficient on each edge: \[
+ \begin{array}{c|ccccc}
+ \text{edge}&AB&BC&CA&BD&DA\\ \hline
+ \text{receiver}&4&1&2&3&5\\
+ w&-98&126&-518&238&1162 .
+ \end{array}
+\] As in
+\hyperref[proof-consecutive-grades-on-a-three-pole-cycle-6d5e5eb163]{the
+three-pole grade example}, take at each target the transported stable
+unit \(f\)-reader with coefficient \(w\) on the shared receiver and a
+separate unit reading on a locally unused receiver. In the edge order
+above the target charts are \(B,C,A,D,A\) and the unused receiver
+numbers are \(2,3,1,1,3\), respectively. Both unused positions at \(A\)
+are distinct and neither is read on any edge incident to \(A\). The
+other three fillers are also unshared at their respective charts. The
+supported stable unit row in \(A\) and its physical transports have
+\(f=1\) and both probes zero. The integral functionals \(f_j-2y_j a_0\)
+on the full return, where \(a_0\) is the original receiver-0
+half-reading on the stable integral lattice, annihilate the projected
+return kernel and read these unused supported directions as units. This
+gives five independent split return axes with coordinates
+\((a,b,c,d,e)\) in edge order. The marked differences, target minus
+source, are exactly \(w\) times the corresponding coordinates. This uses
+the named transported marks, not the numerical coordinates of a fixed
+chart in the other charts.
+
+The zero-probe restriction is literal. In every checked four-pole chart
+the local unstable dyadic directions are detected independently by the
+two original probe rows; prescribing both readings zero leaves just the
+reductions of the integral stable rows. At odd primes the raw solutions
+already reduce from those rows. The supported zero-mark adjustment and
+split mark section in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/9d431aaca7ee095982adfcd97c5b71b042790187/research/foundations-rebuild/raw-receiver-gluing-around-three-poles-at-unequal-depths.md}{the
+raw cycle criterion}, §§1--2, therefore apply on the four charts: use a
+section in \(A\) and transport it by the directly verified raw word
+maps. They compose on all triangles, hence also around the
+quadrilateral. This supplies literal raw agreement at each stated clock
+whenever the marked gauge congruences are solvable. It does not impose
+equality on differently named or unused receivers.
+
+\subsubsection{2. A joint criterion for mixed upper
+lifts}\label{proof-separate-cycle-lifts-need-not-glue-45ec837570--2-a-joint-criterion-for-mixed-upper-lifts}
+
+Fix \(p=2\) or \(7\). Use one fixed raw stage \(T\) given by \[
+             d-3b\in14^4\mathbf Z .
+\] Equivalently this is the integer return equation \(d-3b=14^4 z\) with
+auxiliary integer \(z\). It restricts only return coefficients and does
+not change the raw witnesses at a prescribed return. We can calculate
+over \(\mathbf Z_p\), where the condition is \(d-3b\in p^4\mathbf Z_p\).
+Its finite observed values are its actual reductions at the individually
+stated endpoint depths.
+
+Give an edge literal clock \(\ell_i\), and set
+\(L_i=(\ell_i-v_p(w_i))_+\). All weighted divisibility conditions
+already hold on the five-axis family. Thus each edge asks for a
+source-minus-target vertex parameter difference equal to the
+corresponding coordinate at effective depth \(L_i\). The three paths
+\(A\to B\) have readings \(a,-(b+c),-(d+e)\) and effective depths \[
+ m_0=L_{AB},\qquad m_1=\min(L_{BC},L_{CA}),\qquad m_2=\min(L_{BD},L_{DA}).
+\] Choose a single terminal parameter difference for \(A,B\). On either
+two-edge path, the internal vertex parameter exists if and only if the
+terminal difference agrees with the path reading at its effective depth;
+this follows by solving the longer congruence and checking the shorter.
+Hence all raw edge conditions at the upper profile are equivalent to the
+closing vector \[
+  C(x)=(a+b+c,\ a+d+e)
+\] belonging to \(W\subseteq\mathbf Z_p^2\), defined by the three
+conditions \[
+ C_1\in p^{\min(m_0,m_1)}\mathbf Z_p,\quad
+ C_2\in p^{\min(m_0,m_2)}\mathbf Z_p,\quad
+ C_1-C_2\in p^{\min(m_1,m_2)}\mathbf Z_p .
+\]
+
+Now fix a lower raw tuple at lower endpoint depths \(h_A,h_B,h_C,h_D\),
+and choose any representative \(x\) of it in \(T\). The possible changes
+of its upper closing vector form exactly the image of the raw lift
+differences: \[
+ J=p^{h_B}\mathbf Z_p(1,1)+p^{h_A}\mathbf Z_p^2+
+ \{(u,v):u\in p^{h_C}\mathbf Z_p,\ v\in p^{h_D}\mathbf Z_p,\
+                       v-3u\in p^4\mathbf Z_p\}.
+\] Indeed \(a\) is observed at \(B\), where its change contributes
+\textbf{the same} number to both closings, not two independent numbers.
+The two coordinates \(c,e\) are observed at \(A\); the changes of
+\(b,d\) at \(C,D\) satisfy the fixed raw congruence. These give the
+three summands, with no other restrictions on upper representatives. If
+\(h_D\le4\), the last summand is generated by \((p^g,3p^g),(0,p^4)\) for
+\(g=\max(h_C,h_D)\). If \(h_D>4\), it is generated by
+\((p^{\max(h_C,4)},0),(0,p^{h_D})\). Both descriptions follow by solving
+the raw congruence for the allowed first coordinate.
+
+Consequently there is a simultaneous upper lift if and only if \[
+                              C(x)\in W+J .
+\] The condition is independent of the chosen representative. The
+derivation allows arbitrary nested endpoint depths and literal edge
+clocks on this fixed raw family. In particular it does not replace the
+images from one upper raw stage by the intersection of several
+separately lifted images.
+
+\subsubsection{\texorpdfstring{3. The exact false-positive quotient at
+\(2\) and
+\(7\)}{3. The exact false-positive quotient at 2 and 7}}\label{proof-separate-cycle-lifts-need-not-glue-45ec837570--3-the-exact-false-positive-quotient-at-2-and-7}
+
+Take lower chart depths \((h_A,h_B,h_C,h_D)=(4,3,2,2)\), with literal
+clock \(3\) on \(AB\) and \(2\) on each other edge. Take upper chart
+depth \(6\) in each chart and upper literal clock \(4+v_p(w_i)\) on each
+edge. At \(7\), \(v_7(w_{AB})=2\) and the other four valuations are
+\(1\), so the upper clocks are \(6,5,5,5,5\). At \(2\), all valuations
+are \(1\), so all five upper clocks are \(5\). Thus every upper
+effective depth is \(4\), while each lower cycle has effective depth
+\(1\). These inequalities are within the actual endpoint horizons. The
+lower raw condition is \(d=3b\bmod p^2\), and such tuples have
+representatives in \(T\).
+
+Write \(R_j=\mathbf Z/p^j\mathbf Z\). Working in \(R_4^2\), the upper
+closing conditions require both entries zero, and \[
+                J=p^2R_4(1,3)+p^3R_4(1,1).
+\] Fresh lower matching requires the residual to lie in \(pR_4^2\).
+Every such residual is realized on the actual lower raw stage by taking
+\(a=b=d=0\) and using the two independent \(A\)-coordinates \(c,e\) at
+depth \(4\). Thus the exact fresh-over-joint obstruction is
+\(pR_4^2/J\). Its invariant factors are \(R_1\oplus R_2\) at \(7\) and
+\(R_1\oplus R_3\) at \(2\): after scaling by \(p\), the two generators
+have determinant of valuation \(3\) at \(7\) and content \(p\); at
+\(2\), the second generator of \(J\) is already in the cyclic first
+summand.
+
+Testing each upper simple cycle separately keeps only the three scalar
+projections of \(J\). On the two triangles these images are \(p^2R_4\);
+on the outer quadrilateral the difference image is \(2p^2R_4\), since
+the common change of \(a\) cancels. Denote by \(K\) the resulting
+allowable residuals. At \(7\) this gives \(K=p^2R_4^2\). At \(2\) it
+gives \(K=p^2R_4^2\cap\{C_1-C_2\in p^3R_4\}\). The quotient \(K/J\) has
+order \(p\) at both primes. At \(7\) this is the determinant of the
+scaled generators \((1,3),p(1,1)\) up to a unit. At \(2\) the scaled
+\(K\) has eight pairs agreeing modulo two, and the scaled \(J\) is the
+four-element line generated by \((1,3)\).
+
+Concretely the lower tuple \((0,0,p^2,0,p^2)\) has residual
+\((p^2,p^2)\), in \(K\) but not in \(J\) at either prime. It lifts on
+\(ABC\) by choosing \(b=-p^2,\ d=-3p^2\), and on \(ABD\) by choosing
+\(d=3b=-p^2\bmod p^4\); it lifts on the outer quadrilateral by leaving
+the displayed tuple unchanged. These are lifts in the same fixed raw
+\(T\), and each is literally matchable on the indicated cycle by the
+supported gauge criterion. Any proper edge subset is contained in one of
+these cycle systems with at most a tree appended, and the unprescribed
+tree potentials can be chosen without changing the tuple. Thus the
+failure requires imposing both triangles together, and is not the
+previously detected failure of the outer cycle by itself.
+
+The shared edge actively affects the quotient. At \(7\) the residual
+\((0,p^3)\) has a joint lift: after scaling by \(p^2\), choose a common
+adjustment \(p(1,1)/2\) with the appropriate sign and the compensating
+multiple of \((1,3)\). It has no joint lift if the upper reading of
+\(a\) is held fixed, because vanishing of the first component would then
+force the branch adjustment to vanish. At \(2\) the same common
+generator is absorbed in the branch line; this is the reason for the
+different invariant factors above.
+
+For a finite check, enumerate the actual permitted corrections
+\(a\bmod p^4\) in \(p^3R_4\) and \(b,d\bmod p^4\) in \(p^2R_4\) with
+\(d=3b\), and record their two closings and the three scalar
+projections. Over all \(64\) fresh residuals at \(2\) this gives \(4\)
+jointly liftable and \(8\) passing all separate tests. Over all
+\(117649\) fresh residuals at \(7\) it gives \(343\) jointly liftable
+and \(2401\) passing all separate tests. An independent bounded replay
+enumerated native weighted potentials and raw branch corrections for
+\(72\) mixed profile cases and \(30276\) closing pairs. This is a result
+on the installed four-pole relative object and the specified raw stage,
+not a reconstruction of other chart maps or a conclusion about arbitrary
+overlapping geometries.
 
 \chapter{Bibliography and references}\label{bibliography}
 

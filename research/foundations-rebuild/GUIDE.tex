@@ -1951,6 +1951,15 @@ selected column pieces keeps their scores unchanged and lowers the index
 at \(7\). This is an upper bound at that prime, not a simultaneous
 improvement at all primes.
 
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md}{Separate
+endpoint cuts behave differently from a summed cut} at the boundary of
+that example. The summed cut lets a higher score at one end pay for a
+lower score at the other; the two separate cuts do not. To prove the
+difference, weight one endpoint slightly more in the proof without
+changing either of the actual cut conditions. This recovers the original
+prime-loss rate for the full image of the separate cuts, while the
+summed cut has strictly smaller loss at \(7\).
+
 One can also
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/conditional-heights-of-original-column-images.md}{order
 the original columns} and, for each, retain only the quotient of its
@@ -1971,6 +1980,18 @@ vector is too long for the proposed bound. Refining the right sign
 regions by additional score bands repairs the whole-line difficulty on
 that side. It does not construct short generators for arbitrary
 incompatible cuts.
+
+There is a
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md}{collective
+volume comparison} using the three original half-line directions. Take
+an odd number of sites and require each selected tensor to be in its
+named half-line on a majority of them. Any two of the three resulting
+subspaces are complementary, but the three do not come from one common
+coordinate partition. A triangular basis calculation gives the entire
+lattice volume, not a bound for one vector at a time. With the same
+subspaces the actual prime losses are exact and the normalized error in
+the real determinant tends to zero. This works for the specified Boolean
+rules; it is not a bound for every mixed score cut.
 
 The
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md}{trimmed
@@ -2121,6 +2142,14 @@ more of the fresh matching returns fail to lift to higher levels. One
 can adjust the closing sum above the shortest chart depth, but not below
 it. Each fixed lower level does eventually have the correct reduction
 image; the time needed is not uniform across levels.
+
+Checking every cycle separately may still miss a joint constraint. In a
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/separate-cycle-lifts-need-not-glue.md}{fixed
+four-chart example}, two triangles share an edge and the third simple
+cycle follows the outer boundary. Each cycle admits a lift, but all
+three lifts cannot be realized at once: two coordinates must change
+together in the fixed set of allowed returns. The joint test detects one
+extra digit at each of \(2\) and \(7\).
 
 The two signed matrices give a
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-integral-pencil-of-the-181-readers.md}{matrix

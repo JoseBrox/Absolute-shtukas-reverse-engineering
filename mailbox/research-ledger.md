@@ -527,3 +527,9 @@ The [four-copy correction-height obstruction](../research/intrinsic-comparison/s
 **Signed cycle and connected incidence (Euler’s team; Outstanding, scoped).** [The fixed-word comparison](../research/foundations-rebuild/signed-cycles-and-connected-incidence.md) separates the exact real determinant from finite prime readings and from lower-order real data. The separate tree gating calculation needs joint incidence even without a cycle sign.
 
 **Stable grade and mixed-clock lifting (Euler’s team; Substantial, scoped).** [The exact reduction image](../research/foundations-rebuild/stable-grades-without-uniform-lifting.md) retains the fixed native marks and gives an unbounded waiting time across moving lower levels, while the grade itself stabilizes.
+
+**Critical rectangular prime loss (Euler’s team; Outstanding, scoped).** [The two-endpoint calculation](../research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md) recovers the strict section’s prime rates in the actual separate windows, although the unperturbed summed cut has strictly smaller loss at 7.
+
+**Collective volumes on incompatible cuts (Euler’s team; Outstanding, scoped).** [The native Boolean comparison](../research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md) gives exact prime losses and vanishing normalized real error using the same three marked integral subspaces; its estimates are not based on short individual generators.
+
+**Separate cycle lifts (Euler’s team; Outstanding, scoped).** [The four-chart criterion](../research/foundations-rebuild/separate-cycle-lifts-need-not-glue.md) identifies a fixed literal raw stage in which passing all simple-cycle tests separately misses one digit of joint liftability at 2 and 7.

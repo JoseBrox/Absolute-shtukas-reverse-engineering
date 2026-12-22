@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 19666,
+      "bytes": 20035,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "32ea0ed914fe6e1c67f85d058a0db6b654e1161123edaae7d9dbe3c905bcd19d"
+      "sha256": "bb2d64e6c2bddffcc31c528e9195689da0d1b2db9ac81a8470de96ecf650ce73"
     },
     {
-      "bytes": 19817,
+      "bytes": 20680,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "a2cc940e63e5cda992f221f105d28fdbaa31b6d71bd397c876dc3f5cc599330b"
+      "sha256": "e91f99ba70c57b45f8bc863e34163884238e0007d6ef0d5290b08d7ff55586b6"
     },
     {
       "bytes": 14364,
@@ -1458,6 +1458,33 @@
       "sha256": "8a14dd8719a3c81a84de6defa91d083a56dea2c1801ae066060f9661347a2360"
     },
     {
+      "bytes": 10336,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md",
+      "scope": "repository",
+      "sha256": "3d466d6ee041fdcca257aaea21bd9290477886c895a43e0c8bec591afa58e129"
+    },
+    {
+      "bytes": 16898,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md",
+      "scope": "repository",
+      "sha256": "039f673ae24460bb064acb6fe8aea6d8a5a7faaf485ecd60ef8a20d18e65cddf"
+    },
+    {
+      "bytes": 10735,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/separate-cycle-lifts-need-not-glue.md",
+      "scope": "repository",
+      "sha256": "3ab7a2f43916204aedd0f12fb02a066ab4b8ef060d33e7f5b7c4b64c9affa831"
+    },
+    {
       "bytes": 18626,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -1467,20 +1494,22 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "ba00dd964cae98bc9f7671ce625ca77d48543b6fc0e1ead45c9119b39526a7d5",
-    "manuscript.pdf": "c96bac919e06fbadce1f2ff1c7dddbc6c66cbde7014412d60c51b4602238c322",
-    "manuscript.tex": "7dbcd429d6a9ed55eec2995ee4e1286fd8a581d8b62953adc1900927b773e970"
+    "combined.md": "eb275b6e0a704449a85668003f26542b7d636590dbe41ad1386e221036c89203",
+    "manuscript.pdf": "e957b59799c7940e8d6d2c4902dfc8a252ac528b75c433541354b87c432d7cf3",
+    "manuscript.tex": "2d87c58256399d447cdc6f770f33417e92a1f6572d1b546ce1c10ca5b52fbf49"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "f0609c04e7e8bfede6d273b44e26da221f83596547c9fd0fbe009bc39170d27b",
+  "source_digest": "b7bc0b5e2b77c3674726fe3a6d84af2f2f26bf9f57d04425856fbc2ba6172b33",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/assembling-the-blocks-of-an-actual-power-cut.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/coherent-marked-minors-in-the-row-blocks.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/collective-volumes-on-incompatible-original-downsets.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/conditional-heights-of-original-column-images.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/consecutive-grades-on-a-three-pole-cycle.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/critical-rectangles-and-the-summed-prime-loss.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/cut-descent-on-the-signed-word-quotients.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/directed-transport-between-companion-flags.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/effective-clocks-for-overlapping-receiver-flags.md; the current bytes are recorded in sources.json.",
@@ -1497,6 +1526,7 @@
     "No immutable GitHub source for research/foundations-rebuild/raw-images-on-a-primitive-cut-grid.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/selecting-a-small-menu-of-row-bases.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/separate-cycle-lifts-need-not-glue.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/sharp-score-transport-in-a-three-pair-cycle.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/signed-cycles-and-connected-incidence.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/signed-repair-and-the-row-incidence-marks.md; the current bytes are recorded in sources.json.",
