@@ -859,6 +859,14 @@ native tied-band test} shows the least separator can have nearly full
 rank while the actual relative index cost per rank is exponentially
 small.
 
+\hyperref[proof-two-overlapping-original-score-equations-f9c6bc6484]{Two
+overlapping original score equations} admit six-site repairs with
+exponentially small residual per output rank when each of three classes
+has a positive proportion.
+\hyperref[proof-rare-class-raw-loss-in-two-score-windows-6fc04ba3ba]{Rare
+classes} can force a positive limiting raw loss even when three-site
+repairs make the relation loss small.
+
 \chapter{Equation scores, windows and rank
 recovery}\label{part-equation-scores-windows-and-rank-recovery-405a8175}
 
@@ -77582,6 +77590,573 @@ The exact rank and sign checker is in
 
 The source arrays used by this check are exactly the actual \(q\)-scaled
 columns, not normalized rational replacements.
+
+\section{Gluing across two overlapping original score
+balances}\label{proof-two-overlapping-original-score-equations-f9c6bc6484}
+
+Source:
+\texttt{research/foundations-rebuild/two-overlapping-original-score-equations.md}
+
+\subsection{Gluing across two overlapping original score
+balances}\label{proof-two-overlapping-original-score-equations-f9c6bc6484--gluing-across-two-overlapping-original-score-balances}
+
+\textbf{AP-007.26l.1a.} We prove bounded literal repairs and
+exponentially subleading real and all-prime ordinary-depth loss for
+three score classes of fixed positive proportions, even in the absence
+of a common integral spectator reserve. The independent rare-class
+obstruction in the companion note bounds how far this conclusion can
+extend. The proof does not identify any reconstructed joint scalar law.
+
+\subsubsection{1. Four independent original tests; two equations on the
+SAME
+labels}\label{proof-two-overlapping-original-score-equations-f9c6bc6484--1-four-independent-original-tests-two-equations-on-the-same-labels}
+
+Partition the original sites into \(G_1,G_2,G_3\), of sizes
+\(n_1,n_2,n_3\), with score vectors \((1,0),(0,1),(1,1)\). Each site has
+one original arm name \(i=-,0,+\), with shift \(a_i=-1,0,1\). There are
+four independent original CP105 score controls: a right and left
+original register for each of the two equations. The first right control
+uses the actual three incompatible original high lines of the AP26C/D
+projection; the other three use independent original planes with a fixed
+primitive high line shared by the names. The two original right
+spectator planes of the projection are retained whole. Thus the target
+factor after the high tests is the same original projected \(V\),
+tensored with the three harmless fixed physical high lines, with their
+inherited metrics. The four control factors are physically disjoint, but
+all four tests in a site read the SAME retained original name: there is
+no product of two independently chosen label words.
+
+In the right/left control for the first equation add/subtract \(a_i\) on
+\(G_1\cup G_3\), and add zero on \(G_2\). For the second add/subtract
+\(a_i\) on \(G_2\cup G_3\), and zero on \(G_1\). These are literal
+affine shifts in the original readings, leaving their high lines and
+maps untouched. For each of the FOUR controls use its own unshifted
+nominal total \(T_e=N\mathbb E A_e\), actual all-high total
+\(H_e=\sum(C_{e,j}+A_{e,j})\), chamber \(|H_e-T_e|<\delta_N/8\),
+\(\min_j A_{e,j}\ge\delta_N\), and threshold \(T_e-\delta_N/4\), where
+\(\delta_N=1/(100N^2)\). The original balanced CP105 amplitudes and
+centers have the same finite shared sampling across the three directions
+on the first right plane as in AP26H; the other physical planes are
+independent from it and from each other. In each pair the name shifts
+cancel after adding the actual two inequalities, so any low sign loses
+at least \(2\delta_N\) and cannot pass both tests. In the actual high
+branch each pair then forces its integer sum to be zero. Conversely a
+named word satisfying both zeros passes all four true tests. Thus the
+retained words satisfy exactly \[
+ q_1+q_3=0,\qquad q_2+q_3=0,\qquad q_g=\sum_{j\in G_g}a_{\omega_j}.
+\] The two equalities share the \(G_3\) sites. The proof uses the stated
+four-control chamber as a hypothesis. If a finite probability is wanted,
+the AP26H one-control estimate (independent Gaussian center after the
+amplitude window) gives at least \(cN^{-5/2}\) in each control, hence at
+least \(c'N^{-10}\) jointly with the independent controls. No
+unconditioned growing carrier assertion is made.
+
+Orient the third class negatively so that the two constraints are
+\(q_1=q_2=-q_3=t\). At the line-coordinate level, in the third class
+exchange the extreme letters and take the negative of the middle output
+vector. Then the oriented letters again obey \(z=x+y\) exactly, since in
+the original notation \(x=z-y\). This only chooses signs of actual
+integer source vectors and reverses the order of local names in proof
+coordinates; it is not a relabeling of physical cuts or a real metric
+reset.
+
+\subsubsection{2. Source, raw output, and literal adjacent-name
+adjustments}\label{proof-two-overlapping-original-score-equations-f9c6bc6484--2-source-raw-output-and-literal-adjacent-name-adjustments}
+
+Keep the original projected local lattices \(U_i=C\oplus A_i\), with
+\(C=\langle w_2,w_3\rangle\), \(A=\langle u,x,y\rangle\), \(z=x+y\), and
+\(A_-=(u,x),A_0=(u,y),A_+=(u+d y,z)\). The unit-entry case is \(d=2\);
+the same actual fixed AP26C version works with \(d=14\) at 2 and 7. Let
+\(E\) be the actual labeled source of the retained words, \(L\) its
+actual raw output, \(K\) its ordinary kernel, and \(P\) the sum of
+literal pair equalities of the retained words. Extra repairs below are
+adjoined only to \(P\); neither \(E,L,K\), existing original maps, nor
+the inherited real source metric are replaced.
+
+The true local pair intersections in \(A\) are \((u),(u-dx),(u+d y)\);
+each has the same reduced common axis at any \(p\mid d\). Local pairs
+admit actual common integral adapted bases, and their exact product
+intersections supply the literal pair maps, before any reduction. As in
+AP26H, the simultaneous proof-coordinate coframe of linear forms
+\((y^*,x^*,y^*-x^*-d u^*)\) has determinant \(\pm d\). Clearing its
+denominators in actual original source atoms or in actual
+pair-intersection atoms gives respectively
+\(d^N\operatorname{Sat}L\subset L\) and \(d^N K\subset P\). Use this
+only to bound the actual integral exponents. At other primes both
+quotients vanish. The proof coframe does not reset the metric.
+
+At \(p\mid d\), in the pair-source quotient fix a degree pattern: each
+site is either one of three common output coordinates
+\(C\oplus\mathbb F_pu\), or a colored line and its own retained name.
+Common-vector copies with the same colored names are exactly identified
+by the actual reduced pair equations. The actual field target decomposes
+over those same patterns, each line position contributing a
+two-dimensional complement spanned by \(x,y\), and no field tensor
+degree is mixed by a repair of the chosen type. No fresh solution at any
+prime is used.
+
+A common degree site supplies a bounded ORIGINAL two-label adjustment
+even when its degree is \(u\) and there is no genuine \(C\). In the
+original order: \[
+ u\in A_-\cap A_0,\qquad u+d y\in A_0\cap A_+.
+\] Use either one SAME actual vector in both allowed adjacent labels
+throughout a particular repair. Both choices reduce to the prescribed
+common coordinate \(u\) at \(p\mid d\). For a genuine \(C\) coordinate
+its actual vector is common to all arms. The reversed third class simply
+interchanges the types of adjacent pairs. The preimages are always under
+the original integral embedding of the chosen arm; as in the actual
+table of AP26I, a common vector can have different signed preimages in
+those original arms. The weak original right spectators are kept whole,
+so these changes do not discard any needed input.
+
+Here are two elementary exact padding facts, in a class with \(m\)
+common sites. * If the needed shifts of all terms lie in \([-m,m]\) with
+spread at most 1, use one adjustable adjacent-label site and keep the
+other \(m-1\) common names fixed. The needed pair lies in some
+\([\ell,\ell+1]\) with \(-m\le \ell\le m-1\); write \(\ell=f+a\) with
+\(f\in[-m+1,m-1]\) and \(a=-1\) or \(0\). Select those fixed-name shifts
+and the one actual adjacent pair. * If \(m\ge2\) and the spread is at
+most 2, use two adjustable adjacent-label sites. The required shifts fit
+within an interval centered at some integer in \([-m+1,m-1]\) of radius
+one. Write this center as \(f+\epsilon\), where \(f\in[-m+2,m-2]\) and
+\(\epsilon=-1,0,1\). Two adjacent pairs sum to
+\([\epsilon-1,\epsilon+1]\), by using lower/lower, lower/upper, or
+upper/upper. All other common names are fixed. In either case picked
+buffers use fixed original actual vectors, not only equal residues, and
+nonadjustable common slots also hold the same actual vector at their
+fixed original label across the relation.
+
+\subsubsection{3. Simultaneous recentering without separate score
+products}\label{proof-two-overlapping-original-score-equations-f9c6bc6484--3-simultaneous-recentering-without-separate-score-products}
+
+In the chosen degree let \(m_g\) be the number of common coordinates,
+and \(s_g\) the oriented score of colored positions, in class \(g\). The
+name tuple is present in the pair-source quotient exactly when \[
+ I=\bigcap_{g=1}^3[s_g-m_g,s_g+m_g]\cap\mathbb Z\ne\varnothing.
+\] Indeed arbitrary original common labels realize every integer shift
+in \([-m_g,m_g]\). Define a class in this degree as good when
+\(m_g\ge2\), otherwise bad. Hold all colored names of bad classes fixed,
+and let \(t_0\) be the integer closest to zero in the intersection of
+their intervals (if there are none, take 0). If their intervals do not
+intersect, there are no retained words in this block.
+
+If \(I\) does not contain \(t_0\), move toward it by the following
+simultaneous operation. Suppose \(t=\min I>t_0\). It follows that
+\(t>0\): if the bad-class intersection is wholly negative, every
+feasible \(t\) is at most its nearest-to-zero element; otherwise
+\(t_0\ge0\). In every class with \(s_g-m_g=t\), choose one actual
+colored \(z\), since \(s_g>0\), and expand \(z=x+y\). No such tight
+class can be bad, because its interval contains \(t_0\). Perform these
+selected expansions simultaneously and subtract the resulting signed
+outputs from the original one. In each resulting term the score of an
+active class decreases by 1 or 2; its stretched interval still contains
+\(t-1\) because \(m_g\ge1\). Every inactive class contains \(t-1\),
+since its lower endpoint is an integer less than \(t\) and its upper
+endpoint was at least \(t\). If a class has zero common slots with a
+point interval, that class is bad and would already have forced
+\(I=\{t_0\}\); hence it does not arise during a move. The required
+actual common-label padding before and after has spread at most 1 in
+each class: the after shift changes by the decrement minus 1 in an
+active class, and by \(-1\) in an inactive one. The first padding fact
+therefore realizes this entire integer tensor identity with one
+adjustable original common site per class, at most three changed colored
+sites, and outside actual words fixed. All terms satisfy the original
+two balances. For \(\max I<t_0\) use the reflected \(x=z-y\) operation
+on all tight upper classes; now the score is negative and the required
+shifts have the same adjacent bound.
+
+Thus the integer distance from \(I\) to \(t_0\) strictly decreases in
+every branch. In the repaired field quotient, all words reduce to
+combinations admitting \(t_0\); no confluence assertion about the
+simultaneous reductions is required. Each repair has at most six
+original sites and at most nine original names, preserves the actual
+target tensor over \(\mathbb Z\), and uses a single common charge \(t\)
+(different for different terms), not independently fitted group outputs.
+
+At \(t_0\), a good class with \(|t_0|\le m_g\) has colored strip
+\([t_0-m_g,t_0+m_g]\) containing 0 and of width at least four. Use the
+actual unit-weight asymmetric strip circuits proved in AP26I/J: outside
+above the strip replace \(z\) by \(x+y\), below replace \(x\) by
+\(z-y\), using distance to the interval even if it has endpoint 0. The
+inside ternaries and two-position boundary identities present exactly
+the full two-letter tensor on the colored positions. Each has padding
+spread at most 2 in this class, so the second padding fact lifts it with
+TWO adjacent original common buffers and allows all other classes to
+remain at their fixed actual labels and common charge \(t_0\). This step
+therefore uses at most four original sites. A good class with
+\(|t_0|>m_g\) is left unrepaired by this step.
+
+Let \(P^+\) denote \(P\) with these actual signed integer relations
+added, for the finite list of all degree choices and prescribed
+controls. The construction is the same at all \(p\mid d\): a choice of
+two actual vectors \(u,u+d y\) does not depend on which prime is being
+measured. The field arguments only certify the span of these given
+integral witnesses. No claim is made about exactly repairing every
+individual integral \(C/A\) summand.
+
+\subsubsection{4. Separate counting bounds for kernel and raw
+output}\label{proof-two-overlapping-original-score-equations-f9c6bc6484--4-separate-counting-bounds-for-kernel-and-raw-output}
+
+When all three classes are good in a degree, \(t_0=0\) and all colored
+groups reduce to their full two-letter tensors. Thus the repaired field
+source quotient in that degree has dimension at most \(2^k\) for its
+\(k\) colored positions. Its actual raw field image has that full
+dimension too: the \(t=0\) words are allowed, and for each class its
+central unit strip spans its full field two-letter tensor, with labels
+in the original window. These independent raw degrees imply generic
+actual output rank at least \(5^N-D\), where \[
+ D=5^N\sum_{g=1}^3 (1+3 n_g/2)(2/5)^{n_g}.
+\] Indeed the total target degree count uses dimension three per common
+slot and dimension two per colored slot; a bad class has at most one
+common slot. The bound also applies to the count of nonunit raw Smith
+factors at each \(p\mid d\). Thus the separate ACTUAL RAW capped loss
+satisfies \(e^{\rm raw}_{p,h}\le\min(h,Nv_p(d))D\). It is only an upper
+bound on the deficit, not a replacement of the actual raw image.
+
+For the remaining degrees fix the nonempty bad-class set and their
+colored names. Among good classes call the as-yet unrepaired ones
+offenders (\(|t_0|>m_g\)); the other good classes contribute dimension
+at most \(2^{k_g}\) after their exact strip presentation. Summing common
+versus color choices for each such compressed group costs at most
+\(5^{n_g}\). A bad class with no more than one common site costs at most
+\((1+n_g)3^{n_g}\) before any weighting. If there are no offenders, this
+gives the desired small count immediately.
+
+If some good classes offend, at most two do. There is a bad class \(b\)
+with \(|s_b|\ge |t_0|>m_g\) for EVERY offender \(g\): choose one
+attaining the bad interval endpoint closest to zero. Write \(j\le2\) for
+the number of offenders. The weighted count bound \[
+ 1_{\{|s_b|>m_g\ \forall g\}}\le
+   \exp\big(\lambda(j|s_b|-\sum_g m_g)\big),\qquad \lambda=\log(8/5),
+\] allows us to ignore all other admission restrictions in the upper
+bound. Bound the absolute-value factor by the sum of the two signs. In
+the distinguished bad class the factor for each colored slot is at most
+\(1+(8/5)^2+(5/8)^2=3.950625\); choosing its at most one common slot
+costs a factor no larger than \(1+n_b\), since replacing one colored
+factor \(3.950625\) by the three common choices multiplies that term by
+at most one. Each offender costs \(3+3(5/8)=39/8<5\) per slot (three
+possible line names, or three common coordinates weighted by the
+penalty). Other bad classes cost \((1+n_g)3^{n_g}\); other good classes
+stay at their compressed \(5^{n_g}\). Summing the bounded number of
+class patterns, choices of \(b\) and signs yields \[
+ B\le C(1+N)^3\,5^N\,\theta^{\min_g n_g},\qquad
+          \theta=3.950625/5=0.790125 ,
+\] for the residual SOURCE quotient contribution of bad degrees. All
+counted partial repairs are legitimate rows in the original
+weight-balanced diagram, not separate independent reductions by score
+equations.
+
+The ordinary exact sequence from \(E/P^+\) to the free lattice \(L\)
+splits as abelian groups. Its residual relation dimension modulo \(p\)
+is therefore the source quotient dimension minus the actual same
+\(L\)-rank. Good-degree source dimensions are canceled by the lower
+bound on actual raw field image rank of those very degrees. Consequently
+the relation residual, supported only at \(p\mid d\) and killed by
+\(d^N\), satisfies \(e_{p,h}(K/P^+)\le\min(h,Nv_p(d))B\); here this is
+the cap of the ORDINARY finite relation quotient, never a fresh kernel.
+In the one unchanged inherited real source metric at any common positive
+prices, the kernel log-covolume difference is exactly
+\(\log[K:P^+]\le N B\log d\). The raw cap is separate and neither is
+added to the other without a coarea calculation. This gives
+per-actual-rank exponential decay for all fixed positive class
+proportions, and an explicit estimate whenever \(\min_g n_g\gg\log N\).
+No genuine \(C\) reserve is assumed anywhere in the proof, including the
+wholly all-\(A\) integral summand; there the adjacent-name common
+vectors occur in the corresponding degrees. The same proof does not
+assert such decay for arbitrary rare classes.
+
+The companion in this family,
+\hyperref[proof-rare-class-raw-loss-in-two-score-windows-6fc04ba3ba]{the
+rare-class calculation}, gives the genuine rare \(1+1+n\) boundary. It
+retains the same native projections and uses overlapping rank-two name
+conditions. It shows a leading raw loss in that regime, and a leading
+relation correction if repairs use only two sites, even after isolating
+the literal slice kernels. This is compatible with the positive
+proportional regime and rules out silently dropping the class-size
+qualifications. All claims remain about the original finite chamber, not
+a simultaneous limit law for the rebuilt framework.
+
+\textbf{A simultaneous three-class signed control.} Take three colored
+positions and two common positions in each class, all in the all-(A)
+integral summand. In oriented colors take (zzz) in all three classes, so
+(s\_g=3,m\_g=2), and the smallest allowed charge is (t=1) (original
+charges ((1,1,-1))). Give both common names oriented shift −1. Expand
+the first colored (z=x+y) SIMULTANEOUSLY in all three classes (eight
+terms). Fix one common name per class at −1, using the other as
+adjustable: every (y) term keeps its adjustable −1 and every (x) term
+changes it to 0. Each term then has actual common charge 0. In classes 1
+and 2 the adjustable original vector is (u) at −/0; in class 3 it is
+(u+d y) at original +/0 (because the third orientation reverses labels).
+The class-3 displayed identity is really (x=z-y) in the original chart.
+This is a true integral relation on exactly six variable positions with
+at most nine source-word names. The same original target tensor is
+emitted, so its real equality does not assume a special metric or an
+isometry of the coordinate sign proof.
+
+\textbf{Independent exact controls.} Four-control enumeration on a
+3-site (1+1+1) finite sample with nonidentical positive amplitudes
+checked 110,592 original name/sign assignments; precisely the three
+simultaneously balanced all-high words survived. On nine degree fixtures
+(including missing and zero common coordinates) direct original-map
+replay at d=2,14 checked 11,496 integer inverse buffer labels, including
+reversed G3 axes. Formed 1,374 exact signed output identities, of which
+18 used joint recentering; their field spans passed 27 checks at
+p=2,3,7. In the good k=(3,1,1),m=(2,2,2) degree the pair-source
+dimension 243 becomes 32; in the offcenter k=(3,2,0),m=(0,1,2) it stays
+139, which the proof deliberately does not claim repaired. The proof of
+the global estimates is integral and does not infer general exactness
+from any finite control.
+
+The standalone replay in
+\texttt{computations/two-overlapping-score-equations} also verifies the
+case of three simultaneous expansions directly: nine admitted original
+names, exactly six varying sites, 270 additional original preimage
+checks, and exact signed tensor cancellation over the integers. This
+finite test is separate from the proof of the bound.
+
+\section{Leading raw loss and sharp repair locality for rare score
+classes}\label{proof-rare-class-raw-loss-in-two-score-windows-6fc04ba3ba}
+
+Source:
+\texttt{research/foundations-rebuild/rare-class-raw-loss-in-two-score-windows.md}
+
+\subsection{Leading raw loss and sharp repair locality for rare score
+classes}\label{proof-rare-class-raw-loss-in-two-score-windows-6fc04ba3ba--leading-raw-loss-and-sharp-repair-locality-for-rare-score-classes}
+
+\textbf{AP-007.26l.1b.} On the fixed native chamber of the original
+three-arm tensor with score vectors \((1,0),(0,1),(1,1)\), put one site
+in each of the first two classes and \(n\) in the shared class. The
+\textbf{actual raw image} retains a leading capped arithmetic loss: at
+each \(p\mid d\) it tends to \(\min(h,v_p(d))/25\) per output rank,
+uniformly in ordinary depth \(h\) (\(d=2\) is the original signed unit
+template). Independently, repairs on at most two sites leave relative
+relation loss at least \(\min(h,v_p(d))/5+o(1)\) per output rank,
+whereas actual three-site repairs leave exponentially small normalized
+relation loss. No algebraic redefinition of the raw image or of a
+retained name is used.
+
+\subsubsection{1. Two independent original score constraints on the same
+names}\label{proof-rare-class-raw-loss-in-two-score-windows-6fc04ba3ba--1-two-independent-original-score-constraints-on-the-same-names}
+
+Use the original signed AP26D right first-plane chart for each site; its
+local outputs in the native target \(V=C\oplus A\),
+\(A=\mathbb Z\langle u,x,y\rangle\),
+\(C=\mathbb Zw_2\oplus\mathbb Zw_3\), are \[
+  U_-=C\oplus\langle u,x\rangle,\qquad
+  U_0=C\oplus\langle u,y\rangle,\qquad
+  U_+=C\oplus\langle u+d y,z\rangle,\quad z=x+y .
+\] Keep the original two right spectator planes whole. Here \(d=2\) for
+the actual unit-entry map or \(d=14\) in the fixed AP26J generalization.
+For each of two constraints use an opposed pair of actual native affine
+summed upper tests. For the first constraint's right end use the
+labelled original AP26D plane; the other three endpoint-coordinate
+carriers use independent original strong CP105 planes with the same
+fixed high line common to all names. Thus all four sums are genuine
+original score readings. The three extra selected high lines are actual
+common rank-one factors, retained in the same fixed source and target
+metrics, with no arithmetic change. The two constraints share
+\textbf{each original site name}, not two independently selected lists.
+
+For a site of vector weight \(v_j\in\{(1,0),(0,1),(1,1)\}\), give its
+name \(i=-,0,+\) shift \(v_j a_i\), \(a=(-1,0,1)\), in the right two
+scores and the negatives in the left two. With \(N=n+2\) choose
+\(\delta_N=1/(100N^2)\), and a threshold at each end of each component
+equal to its nominal all-high mean minus \(\delta_N/4\). On the common
+region where amplitudes in all four copies exceed \(\delta_N\) and each
+all-high sum is within \(\delta_N/8\) of its own mean, adding a
+corresponding opposed pair rules out any low and its integer name
+offsets must sum to zero. Conversely zero passes all four tests. The
+four independent slab argument of AP26H gives this common region
+probability at least \(cN^{-10}\): conditional on the typical amplitude
+sum within \(O(\sqrt N)\), the independent Gaussian center sum puts a
+slab of width \(O(\delta_N)\) at the fixed threshold with probability
+\(\gg\delta_N/\sqrt N\) per carrier. The minimum-amplitude exclusion is
+\(O(N\delta_N)\) per carrier. This does not posit a common scalar model
+for incompatible three-arm flags beyond the already supplied native
+coordinates.
+
+Take one site of type \((1,0)\), one of type \((0,1)\), and \(n\ge1\) of
+type \((1,1)\). The original actual constraints read \[
+       a_i+s=0,\qquad a_j+s=0,
+\] where \(s\) is the sum of the \(n\) shared-class name shifts. Thus
+the two rare original names must be literally equal, \(i=j\), and the
+shared-class word must have unit score \(-a_i\). A product list is
+neither assumed nor substituted; this is the exact name set derived from
+the two coupled original tests.
+
+\subsubsection{2. Primitive shifted shared-class slices and the leading
+raw
+arithmetic}\label{proof-rare-class-raw-loss-in-two-score-windows-6fc04ba3ba--2-primitive-shifted-shared-class-slices-and-the-leading-raw-arithmetic}
+
+Use the genuine direct sum decomposition by sites in \(C\) and \(A\),
+respected by all named lattices, their true pairs, and the raw map. In
+any shared-class summand with \(r\ge1\) true \(C\) sites, the sliced
+class with exact original score \(b\in\{-1,0,1\}\) maps integrally onto
+the full target \(M\) of that summand. Indeed expand arbitrary \(A\)
+tensors in the extreme arms, which integrally span \(A\). When the
+resulting score is outside the actual padding interval \([b-r,b+r]\),
+express a majority arm vector using the other two actual arms, which
+also integrally span \(A\). Scores move towards the interval without
+jumping across it, because it contains zero and has width at least two.
+This finite expansion yields core scores within the interval, filled by
+the genuine \(C\) labels to exactly \(b\).
+
+Thus on this summand the actual raw image, with all original names
+retained, is precisely \[
+     L_\Delta\otimes M,\qquad
+     L_\Delta=\sum_{i=-,0,+}U_i\otimes U_i\subset V^{\otimes2}.
+\] The product here is an \textbf{equality of actual integral images}
+from the proven slice surjectivity; it is not an equality of admitted
+name sets. Its ordinary index is explicit. In \(A^{\otimes2}\) the two
+arms \((u,x)^{\otimes2}\) and \((u,y)^{\otimes2}\) span all standard
+axes except \(x\otimes y,y\otimes x\). The third arm hits those two
+coordinates with \((d,0),(0,d),(1,1)\). All \(C\)-containing sectors are
+integrally full, since the total local arm sum is \(V\). Hence
+\(L_\Delta\) has rank 25 and actual Smith factors \(1^{24},d\).
+
+The summed dimension of shared-class masks having some genuine \(C\) is
+\(G_n=5^n-3^n\); their raw rank is \(25G_n\). The remaining target has
+dimension \(25\cdot3^n\). All original raw quotients inside their
+saturation, for any retained name set, are killed by \(d^{n+2}\): in the
+dual coordinate forms \((y^*,x^*,y^*-x^*-d u^*)\) and fixed \(C\) axes,
+each occupied coordinate has an original witness after multiplying by
+\(d\) at each site. This is AP26H/AP26J's actual coframe argument, not
+an actual change of the physical metric. Therefore, for every prime and
+ordinary depth, \[
+ \begin{split}
+ r(L)&=25\cdot5^n+O(3^n),\\
+ e_{p,h}(\operatorname{Sat}L/L)&=G_n\min(h,v_p(d))+
+       O\big(25\cdot3^n\min(h,(n+2)v_p(d))\big).
+ \end{split}
+\] For \(p\mid d\) the relative limit is \(\min(h,v_p(d))/25\), with
+error \(O_d((n+2)(3/5)^n)\) uniformly over all depths; other primes
+vanish. It is an actual raw loss and cannot be changed by adding genuine
+source relations. In particular any proposed extension of AP26K
+asserting both that raw loss is exponentially small and that relation
+loss is repairable is false for these overlapping equations, even with
+no missing generic rank on the main summands.
+
+\subsubsection{3. Two-site repairs leave a leading actual kernel
+correction}\label{proof-rare-class-raw-loss-in-two-score-windows-6fc04ba3ba--3-two-site-repairs-leave-a-leading-actual-kernel-correction}
+
+Let \(P\) be the original literal pair relation lattice, \(K\) the true
+integral kernel, and \(P_{\le2}\) the sum of \(P\) with all genuine
+repairs in slices of at most two physical sites (fixed outside original
+names, arbitrary permitted coefficients). Any repair of at most two
+sites lies within one fixed rare label \(i=j\). Changing the label
+requires changing both rare sites, and then one shared-class name at
+least is required to balance both original equations.
+
+On each shared-class mask with \(r\ge1\), quotient the source for proof
+by all true shared-class slice kernels, allowing whatever locality there
+for this \textbf{proof quotient}. By actual integral surjectivity the
+quotient is \(\bigoplus_i U_i^{\otimes2}\otimes M\) with the actual rare
+diagonal addition. Every repair of at most two sites maps to zero. Every
+literal original pair relation maps to a rare diagonal pair relation
+tensored with \(M\). Indeed original word intersections tensor in their
+integral pair chart; a pair across distinct rare labels uses their
+actual rare-factor tensor intersection, and the shared-class output
+value is the same on both sides. A pair within one rare label maps to
+zero. Consequently \[
+ K/P_{\le2}\ \twoheadrightarrow\ 
+   (K_\Delta/P_\Delta)\otimes M
+\] on each of these masks. The surjection uses actual kernels: the
+discarded slice modules are subgroups of \(K\), and the quotient source
+identifies its actual image via each genuine onto map.
+
+The rare diagonal relative relation group is exactly
+\((\mathbb Z/d)^5\). For each of the four mixed one-\(A\) blocks the
+local three planes contribute one \(\mathbb Z/d\): their actual pair
+intersections are generated by \(u,u-dx,u+d y\), and their three signed
+equality columns have a difference divisible by \(d\) and a \(3\times3\)
+minor of size \(d\) with a unit \(2\)-minor. The \(C\otimes C\) block is
+primitive. In the two-\(A\) block the pair generators are the squares of
+the same three actual vectors, placed in their true opposing arms. Their
+same signed sum is divisible by \(d\), their \(2\)-minor is a unit, and
+the rows arm 1 \(u^2\), arm 2 \(u^2\), arm 1 \(u\otimes x\) have matrix
+\[
+    \begin{pmatrix}1&1&0\\-1&0&1\\0&-d&0\end{pmatrix}
+\] of determinant \(d\). Thus the sole nonunit relative factor in that
+block is \(d\). These pair lattices already have the full rational
+kernel rank (or use the common coframe over \(\mathbb Z[1/d]\)), so
+their ordinary source torsion equals the true relative relation
+correction.
+
+The decompositions respect all proposed repairs as well, so these lower
+bounds may be added over masks. In particular \[
+ {e_{p,h}(K/P_{\le2})\over r(L)}
+       \ \ge\ {1\over 5}(1-(3/5)^n)\min(h,v_p(d)).
+\] There are no fresh finite-depth kernel computations here. If \(n=1\)
+and a shared-class \(C\) coordinate is fixed, the three admitted
+original names differ in all three sites, so no nonzero two-site repair
+is possible; this is the smallest actual three-class occurrence. The
+separate relation and raw quotients there have orders \(d^5\) and \(d\),
+respectively.
+
+\subsubsection{4. Three-site repairs suffice with exponentially small
+residual relation
+loss}\label{proof-rare-class-raw-loss-in-two-score-windows-6fc04ba3ba--4-three-site-repairs-suffice-with-exponentially-small-residual-relation-loss}
+
+On a shared-class mask with \(r\ge2\) true \(C\) sites, the actual
+shifted unit slices are repaired by their literal pairs and genuine
+at-most-three-site repairs using AP26I/AP26J's (possibly asymmetric)
+unit-strip proof. Its colored strip is \([b-m,b+m]\) with \(m\ge r\)
+(genuine \(C\) or reduced common \(u\) positions), contains zero, and
+enough room for every true side circuit of spread at most two. To lift a
+side circuit, hold one outside complement of genuine labels fixed and
+use one actual \(C\) to pad the spread. Integral surjectivity of the
+shifted raw slice, already proved, ensures generating reductions repairs
+the true finite \(d\)-primary relative group. Thus discarding the slice
+kernels in the argument corresponds to actual at-most-three-site repairs
+and literal old pairs.
+
+Every genuine rare-diagonal pair relation tensored with \(M\) is the
+image of actual original pairs: expand an arbitrary common target in
+genuine shared-class core words of absolute score at most one by
+majority replacement; attach the corresponding genuine \(C\) labels
+separately for the two rare words. Required shifts \(b-s\) are in
+\([-2,2]\) and possible with two genuine \(C\) positions. The chosen
+core vectors and actual outputs are the same in both pair terms.
+
+Any true rare-diagonal integral relation, with arbitrary original
+coefficients, varies at most its two rare sites. Tensor it with an
+arbitrary one of those genuine common core words of score \(s\), and
+lift by making just \textbf{one} genuine \(C\) site vary: the required
+scores \(-a_i-s\) across its rare terms lie in \([-r,r]\) and have
+spread at most two. Hence choose one fixed sum for the other \(r-1\)
+genuine \(C\) slots by interval intersection; the last site's \(-1,0,1\)
+choice repairs all terms. These are genuine integral relations on at
+most three sites. The core words generate the full shared target
+integrally, so after this lift no relation remains in the good mask.
+
+For the bad shared-class masks \(r\le1\), the corrected relation
+quotient is a quotient of the old finite one, killed by \(d^{n+2}\). Its
+dimension modulo \(p\mid d\) is no larger than the corresponding
+original pair-source quotient. Each rare site contributes at most six
+options (two actual \(C\), common \(u\), three original colored lines).
+A shared \(A\) site has at most four, and each true \(C\) site two. Thus
+the residual mod-\(p\) dimension is at most \(36(4^n+2n4^{n-1})\), and
+at all depths the cap is bounded by that times \(\min(h,(n+2)v_p(d))\).
+This tends to zero per retained rank exponentially, while the
+independent raw capped loss above stays positive. The corresponding
+kernel log covolume difference in the one unchanged real metric is its
+actual log index, namely \(O_d((n+2)^2 4^n)\) for these three-site
+repairs. In contrast all two-site repairs leave a leading kernel
+correction. Nothing here changes the real Gram or discards the raw
+saturation term.
+
+\textbf{Independent checks.} Assembled all 48 original signed
+rare-diagonal output columns and all 27 original pair columns using the
+actual local tensor-intersection bases. Verified each signed pair column
+maps to zero before reduction. Exact prime-power elimination at
+\(p=2,3,7\) and depths 1,2,3 for \(d=2,14\) gave raw cap 1 and relative
+pair cap 5 exactly at the primes dividing \(d\), and zero at all tested
+other primes. The ordinary lattice proof treats every prime and depth,
+separately from these checks.
+
+The self-contained exact verifier for the rare two-site diagram is in
+\texttt{computations/two-overlapping-score-equations}. Its field and
+depth checks are not used in the ordinary lattice proof.
 
 \chapter{Bibliography and references}\label{bibliography}
 

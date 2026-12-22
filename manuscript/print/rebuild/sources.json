@@ -4,18 +4,18 @@
   "format": 1,
   "inputs": [
     {
-      "bytes": 28330,
+      "bytes": 28596,
       "kind": "proofs-manifest",
       "path": "manuscript/print/rebuild/proofs.tsv",
       "scope": "repository",
-      "sha256": "d5a4b0dc5b0a9e0c444b4462d792849e493d86d4e4c3640fc7c5fcc6aea617a3"
+      "sha256": "61e872276e09e510214cec071e2678817cac88ed5c5cedaf62ba70b1a9ef1fc4"
     },
     {
-      "bytes": 38201,
+      "bytes": 38651,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "a6f7143abd7382ebd5409d341a097d2435ca572f68865d388bce0376e59bb61f"
+      "sha256": "17c689a7727118978cc3eb3292c41b9b8351de98b7a7e83f77b66056f2b00f02"
     },
     {
       "bytes": 14364,
@@ -2079,6 +2079,24 @@
       "sha256": "5c74600bfb776f15b1dd70cb7600ef33b6044ce7d948e59ad07935f4fee47966"
     },
     {
+      "bytes": 18627,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/two-overlapping-original-score-equations.md",
+      "scope": "repository",
+      "sha256": "54a92dab4eba25a5d94d3a59051064666cb4f759950f30eae72aa5fe3c854d4d"
+    },
+    {
+      "bytes": 13198,
+      "kind": "proof",
+      "matches_navigation_revision": null,
+      "navigation_revision": null,
+      "path": "research/foundations-rebuild/rare-class-raw-loss-in-two-score-windows.md",
+      "scope": "repository",
+      "sha256": "52e31d24274e0babe2beeb6dd9584b3316dea7654fa3d0ab0f440fa5936734c3"
+    },
+    {
       "bytes": 19636,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
@@ -2088,14 +2106,14 @@
   ],
   "navigation_baseline": "9d431aaca7ee095982adfcd97c5b71b042790187",
   "outputs": {
-    "combined.md": "be102e9163cc43fe928e7836ed2e43c9eba3104eb8e050c269c661e217d3d2fb",
-    "manuscript.pdf": "739224e5bcc12efdf81de003f981d918d2a266fc90153291d400744597f1e621",
-    "manuscript.tex": "98fd94b547c926253828b059e8291ac15be47e34a9cc6bed44fafce313d91243"
+    "combined.md": "ae503ac395ae280486d9470c8b97aaddd805da76c9d99d5dac4846a7bb3dd9b8",
+    "manuscript.pdf": "b7a2becd5a38cf1dc4ebaa65a467b0990480b2a96210ee194a70a6165443b521",
+    "manuscript.tex": "0d233009084b7ca4296c50b74063fdef359707fd7216510e40a58fef2dd13ba2"
   },
   "pandoc": "pandoc 3.1.11.1",
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1797896678,
-  "source_digest": "ac4d089325e7715f94541f2dcb891acc183d59f245b4d16260e6388142de487d",
+  "source_digest": "d22196de7927ddbb871b20959e573a98df25b9001d7c118f530fc1bdb6ab3131",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": [
     "No immutable GitHub source for research/foundations-rebuild/a-common-output-for-two-different-native-images.md; the current bytes are recorded in sources.json.",
@@ -2161,6 +2179,7 @@
     "No immutable GitHub source for research/foundations-rebuild/prime-by-prime-pivots-need-not-balance-together.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/primitive-priced-prefixes-through-a-common-boundary.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/quadratic-real-meet-at-full-support.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/rare-class-raw-loss-in-two-score-windows.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/rational-flags-from-finite-equation-windows.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/raw-images-on-a-primitive-cut-grid.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/real-covolume-of-a-trimmed-marked-quotient.md; the current bytes are recorded in sources.json.",
@@ -2190,6 +2209,7 @@
     "No immutable GitHub source for research/foundations-rebuild/three-whole-original-pattern-blocks.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-filtrations-and-block-determinants.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-native-clusters-patch-at-a-shared-mark.md; the current bytes are recorded in sources.json.",
+    "No immutable GitHub source for research/foundations-rebuild/two-overlapping-original-score-equations.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/two-weight-charge-locality-obstruction.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/unequal-receiver-depths-and-grade-reductions.md; the current bytes are recorded in sources.json.",
     "No immutable GitHub source for research/foundations-rebuild/unequal-supported-sums-and-removed-patterns.md; the current bytes are recorded in sources.json.",

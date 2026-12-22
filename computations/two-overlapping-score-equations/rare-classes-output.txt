@@ -1,0 +1,6 @@
+d=2 p=2 raw=1,1,1 pair=5,5,5
+d=2 p=3 raw=0,0,0 pair=0,0,0
+d=2 p=7 raw=0,0,0 pair=0,0,0
+d=14 p=2 raw=1,1,1 pair=5,5,5
+d=14 p=3 raw=0,0,0 pair=0,0,0
+d=14 p=7 raw=1,1,1 pair=5,5,5

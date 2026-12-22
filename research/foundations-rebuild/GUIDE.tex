@@ -2695,8 +2695,22 @@ sum of the weight-one shifts is even. When weight-one sites are scarce,
 this parity condition lets us first resolve their relations and then use
 an available common weight-two coordinate to balance the terms. This
 estimates the full error without claiming exact repair in every summand.
-Larger coprime weights can require many sites in a genuine exchange,
-even when the tested raw output is primitive.
+
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/two-overlapping-original-score-equations.md}{There
+can be two overlapping score equations}. Some sites contribute to both
+equations, so one cannot repair the two lists independently. The proof
+advances the same integer sum in all tight classes at once, using the
+same actual output vector at two adjacent labels to keep each term in
+the original window. With all three classes present in positive
+proportions, changing at most six sites makes both errors exponentially
+small per output dimension.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/rare-class-raw-loss-in-two-score-windows.md}{When
+two classes each contain just one site}, the original cuts force those
+two labels to agree. The common output then has a positive limiting
+prime loss even though three-site repairs make the remaining relation
+loss small. This is why the two losses must be stated separately. Larger
+coprime weights can require many sites in a genuine exchange, even when
+the tested raw output is primitive.
 
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/moving-labelled-quotient-comparison.md}{The
 quotient coordinates may change} without changing the original names.

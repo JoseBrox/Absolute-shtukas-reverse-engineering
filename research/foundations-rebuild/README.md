@@ -487,3 +487,5 @@ For the current source comparison, see [how the Alpöge proof relates real and f
 [Three whole original pattern blocks](three-whole-original-pattern-blocks.md) gives the sharp maximum in the fixed rank-one three-factor array. The same original section is exact at every prime and every block pays for itself at all original prices.
 
 [Rooted discrepancies on original overlaps](rooted-marked-overlap-discrepancies.md) determine the literal simultaneous congruences. Identical single and pair Smith data, vanishing cycle remainders and equal optimized prices need not determine the common integral index. [A native tied-band test](minimal-separators-in-moving-tied-bands.md) shows the least separator can have nearly full rank while the actual relative index cost per rank is exponentially small.
+
+[Two overlapping original score equations](two-overlapping-original-score-equations.md) admit six-site repairs with exponentially small residual per output rank when each of three classes has a positive proportion. [Rare classes](rare-class-raw-loss-in-two-score-windows.md) can force a positive limiting raw loss even when three-site repairs make the relation loss small.
