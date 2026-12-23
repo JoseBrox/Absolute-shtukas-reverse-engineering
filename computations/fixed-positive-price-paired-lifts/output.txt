@@ -1,0 +1,4 @@
+tau=1/2: exchanged declared-route determinants 4020, 31760, 59700; ratio 1588/201
+tau=3/4: exchanged declared-route determinants 178900/81, 377600/243, 5448500/729; ratio 3776/5367
+Original coefficient Gram: trace at unit prices 414, determinant 271217948 + 44380341*tau**2.
+Full two-slot declared-route determinant ratio u^4/16.

@@ -1,0 +1,4 @@
+common syndrome: 88 source HNFs; 60 native sum HNFs; 720 prime-depth groups
+independent crossed square: 12 source HNFs; 144 projected ordinary caps
+p=2: full signs 29/86400 each; projected marginal drift 1/2880
+p=7: full signs 13/21600 each; projected marginal drift 1/960

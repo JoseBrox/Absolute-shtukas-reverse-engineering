@@ -1,0 +1,2 @@
+q=2: strict q-exponent 6; four-route determinant 30528; exchange determinant 276
+q=7: strict q-exponent 6; four-route determinant 3542688; exchange determinant 2976
