@@ -1,0 +1,6 @@
+p=2, slots=1, rows=3: own layers=[1], index=1
+p=2, slots=2, rows=9: own layers=[4, 1], index=5
+p=2, slots=3, rows=27: own layers=[13, 5, 1], index=19
+p=7, slots=1, rows=3: own layers=[1], index=1
+p=7, slots=2, rows=9: own layers=[4, 1], index=5
+p=7, slots=3, rows=27: own layers=[13, 5, 1], index=19

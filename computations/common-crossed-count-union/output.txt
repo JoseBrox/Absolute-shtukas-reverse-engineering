@@ -1,0 +1,4 @@
+theta=2/3: crossed reserve 715365919/34560000000 > 1/50 (in units of sigma)
+theta=501/1000: crossed reserve 2906479/34560000000 > 1/12000 (in units of sigma)
+p=2: original right blocks are units; top 1/4 vanish in the second coefficient, literal middle label 2 does not.
+p=7: original right blocks are units; top 1/4 vanish in the second coefficient, literal middle label 2 does not.
