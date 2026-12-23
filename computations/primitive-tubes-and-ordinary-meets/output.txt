@@ -1,0 +1,12 @@
+All four marked lattices occur on the same mass strip (69/100,71/100).
+Relative Smith exponents against A0: [(-1, 1), (-2, 2), (-2, 2)]
+Individual tensor lengths, N=1..4: (2, 8, 24, 64)
+Ordinary meet (0, 1), N=1..4: (3, 10, 30, 76)
+Ordinary meet (0, 2), N=1..4: (4, 12, 36, 88)
+Ordinary meet (0, 2, 3), N=1..4: (4, 14, 38, 98)
+Ordinary meet (0, 1, 2, 3), N=1..4: (4, 14, 39, 99)
+literal right × fixed top: Smith (1,1,3,3,3,9), caps (4,5)
+literal moving upper HNFs verified; right × moving upper relative (-2, -1, 0, 0, 1, 2)
+actual normalized slot mean 7/18; relative masses {-2: Fraction(1, 3456000), -1: Fraction(3659, 864000), 0: Fraction(571121, 576000), 1: Fraction(3659, 864000), 2: Fraction(1, 3456000)}
+all 16384 words have a fully charged reading; 200704 equal-index histories
+each separate two-slot normalized index 1; common normalized index 2
