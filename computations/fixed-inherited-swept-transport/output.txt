@@ -1,0 +1,9 @@
+$ python verify.py
+16 actual-mark transport matrix checks: split quotient, common exact kernel and fixed source range
+32 weighted relative-Gram controls: common quadratic restriction and fixed ≤2m support
+exact full-cube band normalization and uniform forward/inverse norm constants
+$ python verify-opposite.py
+literal primitive ten-axis original zero-graph control; 50 general inverse and 14 exact common 3D conductor tests
+5 exact fixed-determinant upper-ratio and 4 sharp one-sided metric controls; true filler score slack
+$ python verify-opposite-spectral.py
+5 fixed-covolume metrics preserving the genuine terminal spectral split

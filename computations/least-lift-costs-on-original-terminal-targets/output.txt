@@ -1,0 +1,7 @@
+$ python3 verify.py
+exact Gaussian quantile, tight-filler, and swept-kernel rank margins passed
+2,950 exact marked finite target/modular conductor cases passed
+127 exact common-form polarization cases and 4 original-tag collapse norms passed
+$ python3 verify-opposite.py
+all 24 original columns; Frobenius squared 424; exact unrestricted Gram inverse and two rational costs
+exact two-score high-filler margin; 288 prime/depth primitive coefficient and determinant-bound controls
