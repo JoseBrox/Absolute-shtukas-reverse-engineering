@@ -1,0 +1,2 @@
+1712 weighted original left q=3 versus unit phase cases; 80 positive projection terms in controls
+0 overlap confirmations among upper halves in these finite controls (zero allowed).

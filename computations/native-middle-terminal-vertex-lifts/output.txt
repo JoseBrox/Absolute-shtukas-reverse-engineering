@@ -1,0 +1,6 @@
+648 literal original inverse/one-upper-vertex integral basis cases
+18 zero mixed differences across genuine finite marker rectangles
+108 exact signed splitting-volume monotonicity checks; hostile wrong-frame 3−
+9 intact mixed native-template maps: explicit inverse, zero mixed difference, one-upper-vertex literal lanes
+same-basis exact squared real volumes, angle endpoint control, and positive-rank orthogonality tradeoff
+exact quantile-mass sparse control of a shear-free corner's inadmissible 2-minus (cancelled in final sum)
