@@ -1,0 +1,9 @@
+$ python3 verify.py
+7595 exact genuine overlap/crossing checks and 10608 arriving-cut certificates passed
+1944 exact original switch, split recovery and inherited kernel-norm cases passed
+9 exact full relation / fresh scalar kernel prime-depth controls passed
+486 exact two-cell total absolute squared-volume variation controls passed
+$ python3 verify-opposite.py
+27 exact coarse-edge failures with adjacent common lifts and nearby primitive recovery controls
+exact original zero-graph kernel tuple, primitive original 1-minus readout
+48 exact finite-depth terminal-kernel readout capacities, including invisible first 3-digit

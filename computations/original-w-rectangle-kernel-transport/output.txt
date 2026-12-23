@@ -1,0 +1,9 @@
+$ python3 verify.py
+270 exact two-parameter compensation and actual relay/exclusion margin controls passed
+6318 exact full original faces, primitive transported recovery and inherited kernel-norm controls passed
+9 exact unit/3 transport and unit/3/unit output conductor depth controls passed
+$ python3 verify-opposite.py
+exact true two-parameter balance bracket and top/bottom score margins
+9 exact first-projector sweep controls with a genuine distinct Q/R spill
+literal det 3 / det -1 top fibers, original first-tag primitive switch, exact inherited unit energy 50
+44 exact prime/depth residual and 880 fresh modular local-route target controls

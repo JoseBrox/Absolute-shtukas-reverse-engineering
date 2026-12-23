@@ -1,0 +1,9 @@
+$ python3 verify.py
+exact Gaussian quantile, common original cutoff, and rank margins passed
+204 rational residual and detector-order controls passed
+24 original coefficient columns and both exact full uncut quotient factors passed
+992 exact marked counting/section controls and 2870 reduced conductor residues passed
+$ python3 verify-opposite.py
+exact balance derivative and three true cutoff/gap margins
+625 exact literal low inverse vector identities; original six right and 24 left projections
+48 exact prime/depth readout length controls (first 3-depth invisible)

@@ -1,0 +1,9 @@
+$ python3 verify.py
+exact full-band, filler, root derivative and rank margins passed
+18 rational balance controls, 270 finite meshes, 7608 exact interval cells, 91296 coefficient/depth controls passed
+three unrestricted original full coefficient quotients passed
+10125 exact original marked integral section and fixed-counting norm controls passed
+$ python3 verify-opposite.py
+exact balance slope, effective all-negative cutoff, full-band earlier 2+ exclusion and left bounds
+2727 exact literal terminal-gate / unit-vs-3 split controls, including crossed endpoints
+six/24 original word projections and 48 exact ordinary meet-vs-common-source depth controls
