@@ -1,0 +1,11 @@
+All four compensated corners
+404 0 [Decimal('0.00030374833'), Decimal('0.0047616643'), Decimal('0.0054761938'), Decimal('0.0066232745')]
+404 1 [Decimal('0.00030014283'), Decimal('0.0047667984'), Decimal('0.0054799763'), Decimal('0.0066289764')]
+406 0 [Decimal('0.0021352372'), Decimal('0.0044304587'), Decimal('0.0064174357'), Decimal('0.0069232498')]
+406 1 [Decimal('0.0021318362'), Decimal('0.0044352095'), Decimal('0.0064205978'), Decimal('0.0069286206')]
+All four corners: collapse at 1/5; generic survival at 3/8; p2 unit survival at 7/10; p7 unit survival at 13/20.
+The two specified crossed endpoints
+s collapse at theta=1/5 margin certified >1/4000; safe primitive phase at theta=3/8 certified >1/250 0.002135245540858476 0.0044304727411659745
+s unit at p2 theta=7/10, p7 theta=13/20: 0.006417464476246584 0.006923275906571557
+t collapse at theta=1/5 margin certified >1/4000; safe primitive phase at theta=3/8 certified >1/250 0.0003001492197595684 0.00476681231642829
+t unit at p2 theta=7/10, p7 theta=13/20: 0.005480000704151682 0.006629000195564835
