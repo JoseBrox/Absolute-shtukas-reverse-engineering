@@ -1,0 +1,5 @@
+exact mean-gap certificate: A>19/20, V<1/2, gap>1/40 (standard units)
+p=2, (a,v)=(4080,3200), bounded-left-band witness axis i=1600, prime-unit filler q=7
+p=7, (a,v)=(4060,3200), bounded-left-band witness axis i=1600, prime-unit filler q=2
+p=2, (a,v)=(4080,3207), bounded-left-band witness axis i=1593, prime-unit filler q=7
+p=7, (a,v)=(4040,3198), bounded-left-band witness axis i=1602, prime-unit filler q=2

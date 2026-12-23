@@ -1,0 +1,6 @@
+2 9 full HNFs and 108 projected ordinary caps
+7 9 full HNFs and 108 projected ordinary caps
+14 9 full HNFs and 108 projected ordinary caps
+2 pi_U 1/2880 pi_V 7/21600 positive corner-witness ranks 7/86400 1/115200
+7 pi_U 1/960 pi_V 7/43200 positive corner-witness ranks 7/172800 1/38400
+Nonzero upper/crossed spill verified: -1 1 -1
