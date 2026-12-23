@@ -1,0 +1,8 @@
+$ python verify-local.py
+exact balance bracket, original effective-cutoff margins, and genuine common terminal/left slack
+original early triple det -1, middle triple det 3, genuine filler/left projected names
+99 exact original-zero graph/sign controls and 16128 local ordinary prime/depth congruence controls
+$ python verify-global.py
+672 exact full-right original inverse/conductor columns, with genuine terminal graph controls
+tag-neutral full left1/3 graph and literal original left projection
+exact same-source curvature coefficients, conditional Gaussian proxy and conductor scope

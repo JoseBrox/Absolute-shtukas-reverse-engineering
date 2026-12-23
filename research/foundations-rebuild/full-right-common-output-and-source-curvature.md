@@ -1,0 +1,80 @@
+# Full-right common output and source curvature
+
+Keep all three original right coordinates of W and project only the original first left coefficient on each slot. On a near-full left event, a common original left graph identifies the projection of the ordinary output meet with the ordinary meet of the separately projected outputs. At W's allowed tolerance, the projected ordinary meet contains \(3^N\) times a primitive near-full subcarrier. At 3 this witness gives no positive filling lower at depths \(h\le N\). Nonetheless, on two genuine readings at sufficiently small tolerance, the sum of the **same original word** source overlaps has exponentially small rank in this quotient.
+
+The difference comes from the actual full-right folded score law and strict curvature of its mean: different original preimages can produce the same output, while a word shared across the two readings pays both shifted score cutoffs. The [local spill comparison](spill-corrected-original-three-row-overlap.md) measures a different ordinary three-row quotient. Neither statement fixes a physical metric or a lift price.
+
+## 1. Full actual right flag, all thresholds
+
+Use the original [W array, supports and own means](ordinary-clocks-on-a-nonfactorized-prime-aperture.md). The right coefficients in literal sign-pair order are \((b_1,e_1,b_2,e_2,b_3,e_3)\), where \(b_1=(1,2,0),b_2=(1,1,1),b_3=(1,0,3)\). The scores are \(S_1+t_j\) on original plus, \(S_3-t_j\) on original minus 1,2, and the actual \(S_2-t_3\) on original minus 3. Fix a reading and put \(P_i=\{S_1\ge-t_i\}\), \(R_i=\{S_3\ge t_i\}\), \(Q_3=\{S_2\ge t_3\}\). The original pair frames give \(H=P_i\oplus R_i=P_3\oplus Q_3\) with the appropriate \(i\) on the first split. \(P_i\) increase and \(R_i\) decrease, and \(Q_3\) is the distinct true terminal complement. Let \(\pi_i\) project to \(P_i\) along the original \(R_i\) for \(i=1,2\), and \(\rho_3\) to \(P_3\) along the original \(Q_3\).
+
+The right strict source is the actual external sum of the six nonnegative-score domains \((P_1,R_1,P_2,R_2,P_3,Q_3)\). Call its ordinary synthesis \(F_R\). For target \((y_1,y_2,y_3)\) its unique generic inverse has components
+\[
+ \begin{split}
+ a&=-3\pi_1 y_1+2\pi_1 y_2+\pi_1\rho_3 y_3,\quad
+ c=\pi_2y_2-2a,\quad d=(1-\pi_2)y_2,\\
+ e&=(\rho_3y_3-c)/3,\quad f=(1-\rho_3)y_3,\quad b=y_1-a-c-e .
+ \end{split}                                                         \tag{1}
+\]
+Indeed \(y_1=a+b+c+e,\ y_2=2a+c+d,\ y_3=c+3e+f\). The formula for \(a\) solves \(\pi_1 b=0\) using \(\pi_1\pi_2=\pi_1\), which holds because \(R_2\subset R_1\). Each component lies in the literal indicated original domain. The only possible division is by 3. Consequently \(F_R\) is generically an isomorphism, ordinarily injective before finite-depth reduction, and its actual ordinary image contains \(3H^3\) with original marked preimages. For \(N\) genuine primitive products the conductor \(3^N\) follows using the actual tensor inverse, not by using fresh products of finite-level intersections. Formula (1) retains the terminal \(Q_3\) arrow and its earlier physical spill.
+
+There is an **exact** full generic right-only one-slot law at all thresholds. At \(s\ge0\), every actual original upper input cut \(\{\mathrm{score}_r\ge s\}\) is contained in its own strict domain. The full original output at \(s\) is thus exactly \(F_R\) of the external sum of these cuts and has their sum of ranks by generic injectivity. At \(s<0\), the actual output contains the whole generic strict output and hence is full. For each original pair \(j\), the sum of the two rank tails at \(s\ge0\) is the tail of \(|Z+t_j|\) for the actual centered Gaussian marginal \(Z\). This only uses the two true marginals, and minus3 still reads its actual \(S_2\). Thus with right row normalization the law is the uniform three-class mixture of \(|Z+t_1|,|Z+t_2|,|Z+t_3|\), of mean exactly \(\alpha_R\) of W. No supporting derivative alone is used to infer this distribution.
+
+For the full \(3^N\) right target, disjoint summed flags are the convolution of those actual output flags: apply [AP24b §2](one-cut-formula-for-the-full-mixed-determinant.md#2-geometric-concentration-and-the-upper-estimate). For clarity, for each fixed original word use its genuine disjoint input score factors to sandwich the sum cut by lower/upper finite grids of products of upper cuts. Their boundary length tends to zero at fixed parameters by the atomless sum laws. Taking generic images commutes with the finite joins over words and rectangles, and disjoint primitive products distribute over generic joins/images by [AP5c](primitive-products-at-every-depth.md). Substitute the exact one-slot output flag, whose direct strict grades have independent tensor ranks. This gives the claimed convolution, not an independence assertion for different right names in one slot or an ordinary saturated image formula. The independent left scalar full carrier is just a spectator of normalized rank one in a right-only upper.
+
+On the shared positive band \(P_{\min t_1}\) in the original \(S_1\) frame every actual plus has nonnegative score and each genuine minus nonpositive on its own opposite frame. Hence restricting the **sources first** there gives the exact ordinary plus-unit filtered span, since the original three plus columns have determinant \(-1\) and realize receiving scores no lower than the nonplus sources. Tensorize on this restricted band as usual. This assertion makes no equality with the full image intersected or projected onto it: outside terminal \(Q_3\) spill may enter that band (the independent localized calculation tracks this).
+
+## 2. Exponential obstruction for pooled common named-source overlaps
+
+Choose two true W readings varying only the middle mass \(a_2=3/4\pm b\), \(b=1/48000\), with other right mass coordinates at the real center. Keep their true left compensation, not a held left score. Let \(s=(t_2^-+t_2^+)/2\) be the arithmetic midpoint of the two physical levels; the W quantile interval contains \(s\), so this is itself a true third reading with its own left parameters. For ONE fixed full original word its right score on its fixed physical factors is affine in \(t_2\); other right scores are unchanged. If that literal word's input passes both readings' full actual cuts, then in particular its two actual right conditions imply the midpoint right score is at least
+\[
+ N\bigl(\alpha_R(s)-\sigma\eta_N+\Delta\bigr),\quad
+ \Delta=\frac{g(t_2^-)+g(t_2^+)-2g(s)}6,\quad g(t)=\mathbb E|Z+t| .
+\]
+This inference is on the same origin source cut for that word: its right residual paths are identical in the two readings, with only affine numerical shifts. It does not assert anything about distinct words producing the same output. At each ordinary depth the two right tests of a single word are nested shifts in its true scalar sum, so using the stricter threshold is valid before and after the primitive lift.
+
+On the actual middle range \(g''>.6/\sigma\) (use \(\varphi(.75)>.3\) and \(t_2/\sigma<.68\)), and the half width exceeds \((5/2)b\sigma\) by \(\sup\varphi<.4\). Thus \(\Delta> (5/8)b^2\sigma\). If \(\eta_N\le (5/16)b^2\), eventually possible for any asymptotically vanishing allowed tolerance, this lies above the original midpoint mean by \(5b^2\sigma N/16\). The full right-only output upper then has fraction at most \(e^{-Nb^4/32}\). Indeed each folded class is Gaussian 1-Lipschitz and the range of its three conditional means is \(<.55\sigma\) by the true t-brackets and \(g\) 1-Lipschitz. The centered mixture has moment generating function bounded by \(e^{(9/8)\sigma^2s^2/2}\) (conditional Gaussian concentration followed by bounded-mean Hoeffding); Chernoff at the displayed excess gives the slightly stronger exponent \(25 b^4N/576\). At every integer depth \(h\ge1\), ordinary image length divided by \(3^N\) is at most \(h e^{-Nb^4/32}\), since the projected ordinary word images are contained in the primitive lift of this actual generic right full flag times the full left spectator.
+
+Thus the sum over all original words of images of their **common original source intersections**, projected by \(\pi_L\), is exponentially small in normalized rank and cap. This does not bound \(\pi_L\) of the meet of the two actual output images (sums may realize the same output through different words). It rules out extending the fixed original-word source section of AX to a near-full full-right carrier across these two readings, despite AY's terminal quotient coupon. It leaves open global numerical real norms. The tiny fixed exponent and tolerance requirement are asymptotic, not a practical finite-\(N\) threshold claim.
+
+## 3. Exact common left graph and the actual output meet
+
+Let \(\mathcal R_\theta[G]\) be the ordinary full right-only actual pooled image with independent primitive left spectator \(G\). Precisely form it as the sum of original right word maps on their actual right admitted source domains, each tensored with \(G\) by primitive product, before reduction. Write \(\mathcal R_\theta\) for the right-only image without the spectator. This notation does not request a product of modular images.
+
+Use the [fixed original left selector](common-first-row-section-and-mixed-folded-transition.md#a-fixed-simultaneous-left-selector): in the left true \(S_1,S_3\) frame with \(Y=S_1\), pick literal label1 if \(Y+A_3\ge-Y-\sigma/2\), otherwise label3. On every actual right tag, these selected actual left scores dominate \(L_*(Y)=\max(Y+A_3,-Y-\sigma/2)\). Its elementary margin is \(\mathbb E L_*-\sup_\theta\alpha_L^\theta>(89/1500)\sigma\). Hence the one genuine primitive left event \(L_N=\{\sum L_*(Y_s)\ge N\sup_\theta\alpha_L^\theta\}\), using the original selector cells and affine cuts of its original same frame, has rank \(\ge1-e^{-7921N/4500000}\). This holds already at zero tolerance, and is disjoint from the actual right physical factors.
+
+On this fixed left selector partition there is one literal common ordinary graph
+\[
+ \iota_N:\ (H_R^{3})^{\boxtimes N}\boxtimes L_N
+             \ \longrightarrow\text{full original six-row target}.
+\]
+It inserts the original **full** left coefficient vector \(e_1\) for label1 or \(e_1+e_2\) for label3 in each left slot. Crucially these are independent of the actual right tag and \(q_r\), even before projection. The original right coefficients are unchanged and all three are retained. The primitive left split cells give actual maps before reduction; \(\pi_L\iota_N=\mathrm{id}\) on this left summand. No \(S_2\) right tag is removed or evaluated in a false common triple frame.
+
+For each reading \(\theta\), every generator of \(\mathcal R_\theta[L_N]\) has an original right word passing the actual own right cutoff; attach these same actual left labels on its \(L_N\) cells, passing the own left cutoff by the universal lower score. This proves \(\iota_N(\mathcal R_\theta[L_N])\subset I_\theta\) **ordinarily** and with the exact original right/left labels, independent of how the right generator is represented. Conversely \(\pi_L I_\theta\subset \mathcal R_\theta[H_L^{\boxtimes N}]\) by dropping the left test. The common primitive split \(L_N\oplus L_N^c\) splits each of these right-only product uppers; it also splits their ordinary intersection. No stability assertion for an arbitrary actual output intersection is used. As a result, for any finite family \(\Theta\), on the literal left summand \(K=H_R^{3,\boxtimes N}\boxtimes L_N\),
+\[
+ \pi_L\!\left(\bigcap_{\theta\in\Theta}I_\theta\right)\cap K
+ =\left(\bigcap_{\theta\in\Theta}\pi_L I_\theta\right)\cap K
+ =\bigcap_{\theta\in\Theta}\mathcal R_\theta[L_N].                       \tag{2}
+\]
+The lower for the first intersection is the same \(\iota_N\) applied to any vector in the right-hand ordinary meet; its possibly different literal right preimages across readings yield the exact same full output. This is not a general interchange of projection and meet. The difference of the two projected ordinary meets is confined to the primitive left complement. Both contain the common summand in (2), which need not be primitive, and before reduction the split right-only upper places both inside that same summand plus the full left complement. Each therefore splits as the common ordinary summand plus its own piece in the complement, before taking any finite-depth images. Taking the ambient reductions of these two fixed ordinary images, their length difference at depth \(h\) is at most \(h3^N e^{-7921N/4500000}\), independent of arity. This is not a bound for a fresh intersection of mod-\(p^h\) images. It need not survive projecting the right side further to separate AX/AY rows; their missing right coordinates cannot be reconstructed by this left graph.
+
+## 4. A near-full common output lattice with genuine conductor
+
+Cover the original cube by cells of width \(1/N\), with \(O((1+N)^3)\) genuine representatives. On each representative \(c\), restrict its true original right strict tensor source further by the original own right threshold tightened by \(12\sigma\):
+\[
+            N(\alpha_R^c-\sigma\eta_N)+12\sigma .
+\]
+This is a primitive restriction on the actual named right sources. In its exact folded mixture strict distribution the retained rational rank is \(3^N(1-O(e^{-c_0N\eta_N^2}))\) once \(\eta_N-12/N\ge\eta_N/2\); the latter holds eventually for W's allowed lower bound on \(\eta_N\). Here and below \(c_0>0\) is an absolute normalized constant; the normal conditional mgf argument as in §2 proves the lower tail too. A fixed named word in that retained domain passes the actual own right test of every neighbor: all original signed score shifts move by at most \(6\sigma/N\) per slot, and the original full W mean by at most \(6\sigma/N\). Even a strict source of the representative need not be strict in the neighbor; only actual score admission is required.
+
+Let \(V_N\) be the common rational intersection of the retained right outputs of all representatives. Then
+\[
+ r(V_N)\ge 3^N(1-\varepsilon_N),\quad
+              \varepsilon_N\le C(1+N)^3e^{-c_0N\eta_N^2}.
+\]
+On each representative strict ordinary graph (1), \(3^N\) times the primitive lift of \(V_N\) has an ordinary strict preimage. Its generic preimage lies in the representative's retained primitive source by injectivity; hence the ordinary preimage is retained as well (purity, not saturation of the image). This gives \(3^N\Lambda V_N\subset\bigcap_\theta\mathcal R_\theta\) through literal original words admitted for the respective neighborhood. Tensor each representative’s own actual marked right preimage graph with the primitive left-selector cells of \(L_N\), and insert their tag-neutral original left coefficient vectors as in §3. These graphs have the same output, without any exchange of tensor product and arbitrary meet. The projection of the true full ordinary output meet across all requested readings contains
+\[
+              3^N(\Lambda V_N\boxtimes\Lambda L_N).
+\]
+Its generic rank, normalized by \(3^N\), is at least \(1-\varepsilon_N-e^{-7921N/4500000}\). Off 3 the same bound holds for normalized ordinary length divided by \(h3^N\). At 3 the stated conductor witness gives only \((h-N)_+3^N(1-\varepsilon_N-e^{-7921N/4500000})\) as a lower ordinary length, no filling claim when \(h\le N\). All decompositions use literal primitive products and the actual old marks in (1). This separates a near-full common **output** (with differing admissible preimages) from the exponentially small common **named-source** result of §2 on the same family. The graph and ordinary conductor do not entail any numerical physical lift cost.
+
+The [exact replay](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/computations/original-w-three-row-overlap/README.md) checks the finite original inverse and conductor, the tag-neutral left graph, and the curvature constants. Its finite graph controls do not furnish a physical metric or replace the true opposite-frame rank calculation.

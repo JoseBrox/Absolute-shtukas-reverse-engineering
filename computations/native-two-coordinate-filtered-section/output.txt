@@ -1,0 +1,9 @@
+$ python verify.py
+33600 ordinary tensor coefficient/grade upper controls
+360 exact unit canonical inverse lists using only admitted original words
+one-word canonical e2 lift fails on an actual plus-low type; integer subtraction works
+exact common-section exponents and all-low obstruction margin
+$ python verify-opposite.py
+exact full-profile frequency exclusion, explicit curvature box radius, and common-graph mean slack
+3905 integral low-to-high expansion supports
+6 exact rational proxy enumerations of the actual-name two-word box, with margins to both faces

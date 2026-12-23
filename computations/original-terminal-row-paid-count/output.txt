@@ -1,0 +1,7 @@
+40 deterministic fibers; 2330 exact two-cut literal-word screens
+828 screens where the left cut changes the paid minimum or makes it absent
+42120 finite p/depth scalar layer checks; 1165 paired projected meet checks
+observed all exact paid counts 0,1,2,3,4 and absent
+Normal margins and original terminal/left coefficients verified; 8160 exact coupon optima
+97920 exact ordinary prime-depth caps; 6048 saturated word controls; t-coordinate worst signs certified
+Rational scalar controls do not replace the original primitive Gaussian carrier.
