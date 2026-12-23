@@ -1,0 +1,7 @@
+64 rational cube corners, 1712 original six-column determinant sectors
+64 inherited Gram residual and 1536 original capacity entries
+Exact independent prime maxima: (Fraction(704022001, 6912000000), Fraction(1280028001, 6912000000), Fraction(704022001, 6912000000)) and no common corner maximizer.
+15 ordinary graph-tail checks, prime-specific worst original finite readings [1, 0, 1]
+Outside-box original Gram failure cert: det G = 1764377007083688519295358468483446047983/1000000000000000000000000000000000000
+64 exact W nonbalanced source-box corners, 56 different prime profiles
+exact native six-row price guard: det G1=1764377007083688519295358468483446047983/1000000000000000000000000000000000000, log losses < 13499989/31250000000

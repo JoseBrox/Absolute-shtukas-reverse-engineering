@@ -1,0 +1,7 @@
+16 literal two-pivot finite determinant cases; 16 have noncontained earlier spill
+9 exact opposite-score identities; strict rational coefficient-sign and gap bounds.
+illustrative Gaussian κ: 0.6395053897554271 0.2658946336180318 0.9054000233734589
+illustrative Gaussian κ: 0.6395081604245751 0.26589463347270076 0.905402793897276
+Literal second minus-3 source projects to e3 r15 with earlier spill -e3 r12.
+Its earlier e1-pivot component is not in the first marked raw image mod 3.
+The second diagonal pivot has the original charged 7 times that source.
