@@ -1,0 +1,6 @@
+4016 literal original score/gcd cases; paired empty pieces 560
+45648 ordinary crossed lcm/valuation/cap comparisons
+Strict ordering (8,10) reverses to (8,6) after actual admission.
+Taylor coefficient identities and exact 6^18 > 97^5 verified.
+10544 exact trim/gcd cases; 203112 ordinary capped checks
+19704 crossed threshold cases; 212 nonzero meets without a common word
