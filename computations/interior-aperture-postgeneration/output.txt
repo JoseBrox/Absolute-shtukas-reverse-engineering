@@ -1,0 +1,4 @@
+1440 exact original-source left HNF comparisons
+right Smith: 1^34,3^2, so integral local inverse only at p not 3
+p 2 two-slot mean relative deficit 1/66355200
+p 7 two-slot mean relative deficit 1/7372800
