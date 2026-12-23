@@ -1,0 +1,3 @@
+224 exact affine moments;  21322 covered paired lists; 770604 old-test threshold implications
+6 native strict buffer conductor axes; 16 transverse primitive×raw conductor lifts; 12 incorrect saturated-complement cases rejected
+intrinsic-versus-ambient paid-axis check passed

@@ -1,0 +1,4 @@
+Three exact earlier raw mod-3 detectors, original e3 coefficients 1 and 3.
+780 exact local induced-quotient coarea controls
+Exact rank factors b, 13/20 and b/40; fixed left op square bound 54.
+fixed-coefficient finite control: 4 unit-covolume metrics, forced inverse coordinate in six coefficient rows, restricted-inverse distinction
