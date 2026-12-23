@@ -1,0 +1,5 @@
+14 literal native right-graph edge checks (12 moving 3-adic)
+72 ordinary relative cap/tensor-floor checks
+9 primal tree telescopes with true original source envelopes
+W native H23: exponent-4 product axis disappears mod 27; factor cylinders retain one digit
+distinct logical control: shared component has N/2 tail despite zero integrated drift
