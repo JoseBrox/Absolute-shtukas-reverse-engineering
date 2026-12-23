@@ -1,0 +1,3 @@
+one-slot original right Smith 1^34,3^2; two-slot exponent counts {0: 1156, 1: 136, 2: 4}
+strict raw caps at p=3: h=1 gives 140, h=2 gives 144 (before physical normalization)
+literal H12 1+ offer has y-z=2 mod 3; primitive P1 filler preserves this in tensor slot.

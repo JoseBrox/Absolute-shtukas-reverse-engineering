@@ -1,0 +1,5 @@
+2 [Fraction(2783599, 3456000), Fraction(401, 3456000), Fraction(401, 3456000), Fraction(671599, 3456000)] each sign 401/3456000
+3 [Fraction(1511, 1600), Fraction(1, 14400), Fraction(1, 14400), Fraction(799, 14400)] each sign 1/14400
+7 [Fraction(2975839, 3456000), Fraction(161, 3456000), Fraction(161, 3456000), Fraction(479839, 3456000)] each sign 161/3456000
+40 literal signed block pairs: det=+1 CRT charts, both original HNFs, and the scaled-dual intersection HNF
+8 complete 48-row original right graph HNFs; common bottom shear exact
