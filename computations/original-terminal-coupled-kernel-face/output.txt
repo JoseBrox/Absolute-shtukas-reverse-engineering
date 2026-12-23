@@ -1,0 +1,8 @@
+$ python3 verify.py
+exact marked AV source/receiver separation, independent-sort seed constants and relay margins passed
+289 exact native terminal-face/Gram controls and 3468 raw/paid depth controls passed
+496 exact integral graph determinant/conditional singular-lower controls passed
+$ python3 verify-opposite.py
+exact BK terminal-only score margins passed
+729 literal integer lift/kernel identities; 1331 fixed reader and metric checks
+21 prime-depth profiles and 1928 ordinary/fresh scalar residues passed

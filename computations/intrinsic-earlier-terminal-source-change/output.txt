@@ -1,0 +1,8 @@
+$ python3 verify.py
+48 exact length-dependent compensation, positive residual, and primitive trim margins passed
+243 depth-one primitive-subsource rank-contraction controls passed
+121 exact native forced-change / corrected hybrid controls and 54692 fresh depth cases passed
+$ python3 verify-opposite.py
+exact positive original balance/collar/separation margins passed
+2197 literal hybrid identities and 2401 two-channel reader checks
+19 prime-depth profiles and 8225 ordinary/fresh scalar residue checks passed
