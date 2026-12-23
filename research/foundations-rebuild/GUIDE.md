@@ -991,4 +991,6 @@ A [joint section](joint-section-on-an-original-fixed-count-row-union.md) works o
 
 The [chart-free theorem](ordinary-tensor-meets-from-synchronized-primitive-tubes.md) permits bounded higher prime powers in the conductor. It needs a small common region of change for a whole parameter ball, not just small pairwise changes. Actual score windows and real price payment require separate hypotheses.
 
+The [original rectangle with both scores](actual-depth-two-score-windows-on-the-original-cyclic-rectangle.md) has two independent strict (3)-adic clocks, one from each side. Their joint leading ceiling (7N/18) survives both actual score tests. A [moving terminal cut](ordinary-source-envelopes-with-a-moving-terminal-aperture.md) needs the earlier spill as well as its receiving strip. Keeping the genuine common source and multiplying the remaining source by the conductor gives a uniform ordinary bound without assuming a shared terminal chart.
+
 We still need the sharp mixed bound and a common degree on general presentations. On the original letters we must derive the marked maps and metric together, agreeing wherever two descriptions apply. The [proof index](README.md), [companion manuscript](../../manuscript/foundations-rebuild.md) and [roadmap](PLAN.md) give the full statements, credits and open questions.

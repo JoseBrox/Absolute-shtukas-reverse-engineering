@@ -1,0 +1,4 @@
+Strict one-slot probabilities at exponents 0,1,2: 17/27 19/54 1/54
+Strict normalized one-slot caps at depths 1,2: 10/27 7/18
+568 exact finite depth/ordinary-colon clock comparisons
+Mesh tightening 24 sigma; label incidence 101/144; jump masses 1/7200 and 1/120.

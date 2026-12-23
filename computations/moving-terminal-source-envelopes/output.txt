@@ -1,0 +1,6 @@
+24 actual 54-row original source cases, conductor and common envelope inclusions
+216 exact two-step ordinary quotient bounds
+moved minus3 e15 admitted at 7; replacing it by r15 fails, with genuine e3 spill into r12
+readings 34 right/left bands 11 31
+exact signed sectors 11594 original label masses/caps 816 priced Gram identities 34
+tight labels zero-based right/left: [(1, 0), (4, 0)]
