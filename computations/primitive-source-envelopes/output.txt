@@ -1,0 +1,8 @@
+N=1: 8 original readings, 4 full rows, exact common p^2 floor, relative index 2
+N=2: 8 original readings, 16 full rows, exact common p^4 floor, relative index 16
+N=3: 8 original readings, 64 full rows, exact common p^6 floor, relative index 96
+literal common source codim 1; target projections cannot synchronize off rank < m-1
+primitive marked columns, N=1: exact ordinary relative index 2
+primitive marked columns, N=2: exact ordinary relative index 20
+fixed (4,9) columns: exact nested strict means and meets at 2,3 through N=4
+fixed unit-price Gram obstruction: 6^18 > 97^5
