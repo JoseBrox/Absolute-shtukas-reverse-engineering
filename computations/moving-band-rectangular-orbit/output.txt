@@ -1,0 +1,4 @@
+27 sectors; 24921 signed minors; 203 row partitions
+674 assigned group instances; 18198 nonzero sector/group minors
+exact finite Gram residuals on the original labels: passed
+H23 hostile row: entries 1 and 4; same signed cofactor 18; determinants 18 and 72

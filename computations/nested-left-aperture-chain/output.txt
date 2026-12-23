@@ -1,0 +1,1 @@
+34 opposite-frame and tail checks; 91 principal-interval lifts; 476 literal source HNFs; 168 literal sum HNFs; 84 all-prime relative index identities; 2352 prime-depth cases
