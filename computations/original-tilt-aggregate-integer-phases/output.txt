@@ -1,0 +1,2 @@
+Gaussian quantile and density bounds verified by alternating rational series.
+One-slot [1,2] sufficient coefficient > 0.908; actual AB witness kappa_b < 0.906.

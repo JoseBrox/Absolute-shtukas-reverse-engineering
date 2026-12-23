@@ -1,0 +1,11 @@
+$ python verify.py
+6 integral S3 lifts / exact physical bit-form permutations / invariant A2 metric
+aligned zero/positive rank and all-depth pair grids pass; positive triple dimensions (2, 2)
+twisted zero/positive rank and all-depth pair grids pass; positive triple dimensions (1, 3)
+348 exact positive-step action, grid and quotient checks
+24 fixed-stabilizer gauge/rotated-penalty exact quotient checks
+10 literal coefficient blocks; center normalized physical lower factor = 119/480
+$ python verify-opposite.py
+zero tight actual-graph controls, same finite unitary action not forcing equality
+12 finite positive pair complement/angle checks; twisted versus aligned
+single invariant-complement gauge; exact native center signed coarea coefficient

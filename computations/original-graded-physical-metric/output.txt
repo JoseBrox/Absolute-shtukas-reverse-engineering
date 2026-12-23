@@ -1,0 +1,8 @@
+verify.py
+24 determinant-one graded scale and nontransport controls
+28 literal older-tail splitter identities with crossed earlier spill
+Pinned-old normalization control and exact native top-sector exterior benchmark passed
+
+verify-opposite.py
+exact W terminal-mass native-template trace and grade gauge/nontransport checks
+same-word metric ratio pinned; normalized-copy bounded log envelope with diverging graph control
