@@ -1,0 +1,16 @@
+baseline 406 0 0.00354523390541
+baseline 404 1 0.00221394773404
+Certified fixed common cutoff 3/4 first row fraction 887/1000 margin > 1/500
+improvement 406 0 0.00228398466925
+improvement 404 1 0.000608157824120
+Certified fixed common cutoff 3/4 first row fraction 859/1000 margin > 3/5000
+refined improvement 406 0 0.00170579067374
+refined improvement 404 1 0.00000941075449097
+Certified fixed common cutoff 763/1000 first row fraction 17173/20000 margin > 9/1000000
+Native two-slot count-one blocks: baseline identity, improved unit with within-count off-diagonal.
+Hostile θ=8586/10000: even optimized fixed split in this two-piece family loses >8/100000 of left mean in t.
+Robust improvement at 0.86 406 0 0.00419386813239
+Robust improvement at 0.86 404 1 0.00248926470485
+s theta 17173/20000 T 76323/100000 common-count unit surplus certified >1/125000 0.0017062951920948045 0.001706363009054698
+t theta 17173/20000 T 76323/100000 common-count unit surplus certified >1/125000 9.512811189357793e-06 9.580614260368293e-06
+t, theta=85864/100000, exact optimum common T bracket 0.7632314642445418 0.7632314825982174 surplus upper -8.77692704188525e-06

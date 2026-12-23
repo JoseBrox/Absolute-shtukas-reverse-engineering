@@ -1,0 +1,7 @@
+physical rank in finite graph replay: 48 dynamic levels: 14 7
+exact original raw HNFs: 44 nonzero upper T, central K, terminal spill verified
+exact earlier-plus-transverse changed-axis counts: 484
+support price replay: genuine parameter points 18 signed sectors 2898 original label masses/caps 432 priced Gram identities 18
+tight labels, zero-based right/left: [(1, 0), (4, 0)]
+independent literal tube bounds: 153 at 18 4D points; all prime means agree
+moved-upper hostile: three distinct original dyadic planes through the 1- line
