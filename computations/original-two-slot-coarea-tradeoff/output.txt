@@ -1,0 +1,9 @@
+$ python verify.py
+6 original ordered primitive pairs; quotient singular 3/4 in product metric
+domain/dual projector balance; primitive symmetric triple, real Sym/Alt split has index 2
+30 mixed multiplicity determinant and hostile individual-singular checks
+6 unequal prescribed-product quotient identities
+$ python verify-opposite.py
+6 original primitive ordered complements; original three-square image primitive, including at 2
+48 exact matched squares, 8 exact addition determinants, 12 weighted stationarity coefficients
+4 equivariance and 6 hostile multiplicity-mixing characteristic-polynomial tests

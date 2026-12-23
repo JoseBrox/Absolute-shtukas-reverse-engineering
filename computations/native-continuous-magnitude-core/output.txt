@@ -1,0 +1,8 @@
+$ python verify.py
+216 original typed pair grid checks; all six ordinary split determinants are units
+47508 equally spaced quantile rank checks; exact common-core lower/attainment
+exact Gaussian constants: cone band mass <1/2; W center t2 certificate >51/400
+$ python verify-opposite.py
+4 exact normal quantile brackets over the full W parameter cube
+actual right mean lower certificate 1773858725657/1800000000000 ; gap > 1/200; full residual cutoff > N sigma / 400 for eta <= 1/400
+exact finite stochastic-order control; no equality of restricted reflection is required

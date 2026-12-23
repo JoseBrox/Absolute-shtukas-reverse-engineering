@@ -1,0 +1,4 @@
+Actual W baseline optimizer ratio in (2.40510, 2.40512).
+Actual selected-witness gain kappa_b-kappa_0 in (2.7705e-6, 2.7706e-6).
+Canonical-projection/residual allowance in (3.68e-7, 3.69e-7) on both the optimizer ratio and rational 481/200.
+AM weighted phase/readout error budget below 1.84e-7 at kappa=10^6 and J=10^5; no spectral value evaluated.
