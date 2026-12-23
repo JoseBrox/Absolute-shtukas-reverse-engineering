@@ -1,0 +1,9 @@
+$ python verify.py
+literal unit/killed right and left names; full-profile killed-name lower bound > 1/30
+1200 exact balanced-rounding checks; Gaussian margins, concentration exponents and omitted band
+13455 exact same-original-word score transport checks (finite rational controls)
+$ python verify-opposite.py
+6 full-cube Gaussian quantile brackets; strict all-e2 gap >49/10000; mixed gate in (3/200,3/20)
+fixed common left selector slack >89/1500 over every actual tag and reading
+3208 exact original right-envelope and selected-unit fixtures
+6416 exact original left-selector domination fixtures

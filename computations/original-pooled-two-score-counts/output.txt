@@ -1,0 +1,11 @@
+$ python verify.py
+six true W rational quantile brackets; strict right slope gap
+same-box e1 primitive, e2 empty, both separate e2 scores feasible: exact margins
+three original receiver coefficient lists and all six literal left tag lists
+5182 exact pooled integer-count and ordinary dyadic minimization controls
+two-score filler steering: integer range, actual score margins, and switch bounds
+$ python verify-opposite.py
+actual six right and 24 tagged left coefficients; distinguished S2 names killed
+exact full-cube score margins: perturbation 6759/20000 < 3/8; minimum p2 count rate 1563/4000
+9 surviving original label pairs, 44 word-count upper-bound fixtures, 288 one-cut scalar-depth witness pairs
+120 exact strict endpoint/first-nonzero-dyadic-depth fixtures
