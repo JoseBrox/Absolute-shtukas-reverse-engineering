@@ -1,0 +1,7 @@
+27 rational readings; 732 signed six-column sectors; 648 original capacity and incidence checks; exact ordinary determinant rates (Fraction(11, 18), Fraction(10, 9), Fraction(11, 18))
+27 exact one-slot Gram residual identities; 2 nonfactorized two-slot Gram residual identities
+fixed means but 3-depth-two mass moves on the original terminal-only pair: 41/2160 -> 3615749692667/190467840000000
+27 literal left raw Hermite forms and 9 paid-axis unions
+16 complete right raw Hermite forms with moving, nonzero terminal spill
+96 one-block prime Smith lists; conductor 126, not 42; 16 signed relative cases
+10 genuine compensated quantile points, exact depth-1 gap, p3 relative clock variance
