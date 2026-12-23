@@ -1,0 +1,6 @@
+4 exact full-physical inverse concatenations and integral 3E^3 lifts
+64 exact triangular grade, full endpoint Hadamard, and strict volume checks
+16 rational metrics on the same finite marked model; no numeric Gaussian claim
+exact: interval/tail log-volume telescopes; 3 right and 18 left determinant cases
+same physical 3E^3 lift splice with original earlier spill; nonorthogonal lifted blocks
+oblique suffix angle and spectrum-vs-operator symmetry checks

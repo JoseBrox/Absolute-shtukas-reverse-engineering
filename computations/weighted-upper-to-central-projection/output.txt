@@ -1,0 +1,10 @@
+0 1/8 77 77
+1/8 1/4 77 76
+1/4 3/4 75 75
+3/4 7/8 73 73
+7/8 1 77 77
+30 hinge phase integrals; strict original index 3 and identical generic score volume
+leading smooth rank-mixture multiplier = 1/24
+k=0: own indices 8,8, full upper offer saves 1, strip projection coefficient 0, paid-strip raw gain 0
+k=1: own indices 8,8, full upper offer saves 1, strip projection coefficient -1, paid-strip raw gain 1
+k=3: own indices 8,8, full upper offer saves 1, strip projection coefficient -3, paid-strip raw gain 0
