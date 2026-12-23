@@ -1,0 +1,9 @@
+verify.py
+808 held common phases of exact old pivot pullback; 122 positive-strip repairs; 136 phases with physical-negative old level-zero tag4 inputs
+486 filtered pure-support quotient checks; 486 nontrivial overlaps bounded by the product support
+disjoint-source warning: one common extra digit when the proposed projector fails
+
+verify-right.py
+432 exact ordinary native right-only phase checks; nonzero true terminal spill in both directions
+held common label-2 and central paid two-pivot controls; unnormalized summed phase gains {'Q': Fraction(16, 3), 'P': Fraction(34, 1)}
+372 additional exact phases including both true t2 collars, near-t3 spill, ratios 1 and 3

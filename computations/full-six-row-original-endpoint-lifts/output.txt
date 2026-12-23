@@ -1,0 +1,8 @@
+verify.py
+1296 exact original left basis inverses and genuine upper splice images
+12 pair/corner checks (both signs share); derivative margin verified
+Full rectangle coefficient Frobenius square 424; conductor product 126
+
+verify-opposite.py
+12 exact left inverse/tag volume cases; full original q mixed six-row determinant and 126 membership; strict versus corrected priced residual identity
+W exact rational compensation derivatives and named [0,b]^2 corner extrema; forward constant sqrt(424)
