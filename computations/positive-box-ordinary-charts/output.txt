@@ -1,0 +1,5 @@
+5 positive readings; 96 original block CRT/HNF and ordinary meets; all marginal means equal
+8 positive readings; 225 original block CRT/HNF and ordinary meets; all marginal means equal
+2 signed physical configuration: incompatible common-line planes; ordinary meet capped loss 2
+7 signed physical configuration: incompatible common-line planes; ordinary meet capped loss 2
+positive one-slot four-corner interior obstruction: rank b²/192
