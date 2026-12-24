@@ -1,0 +1,9 @@
+$ python3 verify.py
+exact BN collar/trim and independent AV half-net margins passed
+19383 exact finite terminal-collar clipping/cover controls passed
+14580 exact ordered tail/run and Cartesian rank controls passed
+625 exact literal mixed strict inverses and 12 paid-depth controls passed
+$ python3 verify-opposite.py
+exact BP positive margins, rank-trim constants, and both actual fixture spacings passed
+6156 ordinary two-pair/readout and literal synthesis controls passed
+10640 fresh two-pair/explicit modulo-depth witness controls passed
