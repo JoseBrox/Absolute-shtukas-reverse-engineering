@@ -11,14 +11,14 @@ the Number probe states what it does not instrument; and a diversity control is 
 
 ## Result
 
-`assertion_audit.py` replays the unmodified checker and applies 17 single edits. Counters are compared with `output.json` by name,
+`assertion_audit.py` replays the unmodified checker and applies 18 single edits. Counters are compared with `output.json` by name,
 JavaScript type and value: the temporary copy logs each counter with its `typeof`, and three control edits of the logged object only
 (a fractional counter, a `BigInt` counter, an extra key) are each reported as a difference.
 Every `ok()` in CP-T01 throws the same message, so the failing site is read from the stack frame, not from the text.
 
 | Outcome | Edits |
 |---|---|
-| fails at the expected `ok()` (lines 15, 20, 26, 36, 40, 49, 55) | 12 |
+| fails at the expected `ok()` (lines 15, 20, 26, 36, 37, 40, 49, 55: all eight call sites) | 13 |
 | caught by the logged counters only | 2 (modulus 25 dropped; all units set to 1, which changes how many are skipped) |
 | **survives** | 3 |
 
@@ -34,7 +34,9 @@ The three survivors are the useful part.
 3. **Diversity control**: replacing the units `[1, 2, 1+p, 1+p*p, 2*p+1]` by `[1, 2, 1, 1, 1]` (same skip pattern for `p = 2`)
    leaves everything unchanged. As for CP-T03, the transcript records how many cases ran, not that they were distinct.
 
-Line 37 (`ok(!first && rn*N >= rd)`) was not reached by any edit here; nothing is claimed about it.
+Line 37 (`ok(!first && rn*N >= rd)`): its second half follows from line 36. Each update there sets `rn = v` after `ok(v >= 1)` and
+`rd = N - i` with `1 <= N - i <= N`, so `rn*N >= N >= rd` whenever `first` is false. On this input the line can therefore fail only
+through `!first` (no nonzero coefficient); it does fail when the bound is made strict (`rn*N > rd`), so equality occurs.
 
 ## Number arithmetic, on this input only
 
@@ -67,10 +69,10 @@ REPO=. python3 -I research/independent/cp-t01-assertion-audit/number_probe.py   
 
 ## Limits
 
-The 17 edits were chosen by reading the file and are not exhaustive. A quantity wrong in the same way in the checker and in the
+The 18 edits were chosen by reading the file and are not exhaustive. A quantity wrong in the same way in the checker and in the
 statement it samples would pass. The survivors show what the checker does not test; they do not show that anything is wrong.
 No claim is made about any other checker.
 
 Produced with AI assistance (Claude, Anthropic). A model of a second family (Gemini, Google) re-ran both scripts and reimplemented
-the 17 edits; the comparison controls, the wider probe and the quotient check answer the defects it found. No human review.
+17 of the edits; the comparison controls, the wider probe, the quotient check and the remark on line 37 answer what it found. No human review.
 Offered as optional support material.

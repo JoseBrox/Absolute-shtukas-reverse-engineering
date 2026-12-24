@@ -14,7 +14,7 @@ Classification of a run:
 The script exits 1 if an anchor does not occur exactly once (a skipped edit), if any run is a PROCESS ERROR, or if an edit
 whose declared expectation is "caught" survives. Only applied edits are counted. No CPU affinity is set.
 Three further edits (CONTROLS) change only the logged object (a fractional counter, a BigInt counter, an extra key): they test
-the comparison itself and must be classified COUNTERS; they are not counted among the 17 edits of the checker.
+the comparison itself and must be classified COUNTERS; they are not counted among the 18 edits of the checker.
 Usage: REPO=<repository root> python3 -I assertion_audit.py        (Python standard library, node on PATH)"""
 import json, os, pathlib, re, subprocess, sys, tempfile
 
@@ -70,6 +70,7 @@ EDITS = [
     # valuations, and the bound follows from the valuations of the b_i alone, whatever unit or integer multiplies each term.
     ("coefficients: recursion sign",           "lam.push(-b.reduce(", "lam.push(b.reduce(", "survive"),
     ("coefficients: every term scaled by 5",   "v+bi*lam[s-N+i]", "v+5n*bi*lam[s-N+i]", "survive"),
+    ("coefficients: line-37 bound made strict",  "rn*N>=rd", "rn*N>rd", "caught"),
     ("coefficients: bound shifted s-N+2",      "v*rd>=rn*(s-N+1)", "v*rd>=rn*(s-N+2)", "caught"),
     ("fourier: reduction adds instead",        "hist[k-phi+z*N/p]-=h", "hist[k-phi+z*N/p]+=h", "caught"),
     ("fourier: sign of the c term",            "-a*i-b*j+c*mod(i+j,N)", "-a*i-b*j-c*mod(i+j,N)", "caught"),
