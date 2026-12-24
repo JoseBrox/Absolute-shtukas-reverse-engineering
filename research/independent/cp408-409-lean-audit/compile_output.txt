@@ -66,4 +66,5 @@ rc=0 seconds=20
 'CP409Witness.endpoint_budget_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CP409Witness.two_prime_budget_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CP409Witness.endpoint_budget_primes_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
-rc=0 seconds=51
+'CP409Witness.endpoint_budget_t2_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=40

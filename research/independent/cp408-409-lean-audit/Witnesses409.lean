@@ -1,4 +1,5 @@
--- Append to the concatenation of computations/formal/cp409/CubicCoveringArithmetic.lean and EndpointHeightBudget.lean (see README.md).
+-- Assembled after computations/formal/cp409/CubicCoveringArithmetic.lean and EndpointHeightBudget.lean, with their imports
+-- hoisted, by assemble.sh (see README.md). A plain concatenation does not compile: imports must come first.
 
 /-! Non-vacuity witnesses (independent addition, not part of the upstream file): each main theorem is applied to
 explicit values, so its hypotheses are jointly satisfiable. -/
@@ -78,6 +79,22 @@ theorem endpoint_budget_primes_instance :
       (by norm_num) (by norm_num) one_pos one_pos one_pos (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) hexp (by linarith)
 
+/-- A witness of `endpoint_height_budget` with t > 1, primes and h > 0 (supplied by a second review run by the same second family):
+t = 2, p = 2, q = 83, K = c = W = 1, v = 10, h = (log 2000)/3, R = log 166.
+(80)^2 = 6400 < 83^2 = 6889; 10 < 2*83*2 = 332; exp(3h) = 2000 = 20*10^2. -/
+theorem endpoint_budget_t2_instance : ((2:ℝ) / ((2:ℝ) + 1)) * (Real.log 2000 / 3) < Real.log 166 := by
+  have h166 : Real.log 2 + Real.log 83 = Real.log 166 := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]; norm_num
+  have hexp : Real.exp (3 * (Real.log 2000 / 3)) ≤ 20 * (10 : ℝ) ^ 2 := by
+    have hmul : (3 : ℝ) * (Real.log 2000 / 3) = Real.log 2000 := by ring
+    rw [hmul, Real.exp_log (by norm_num)]
+    norm_num
+  have := endpoint_height_budget 2 (by norm_num) (p := 2) (q := 83) (c := 1) (W := 1) (K := 1) (v := 10)
+    (h := Real.log 2000 / 3) (R := Real.log 166) (by norm_num) (by norm_num) one_pos one_pos one_pos (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) hexp
+    (by rw [h166]; nlinarith [Real.log_nonneg (show (1:ℝ) ≤ 166 by norm_num)])
+  simpa using this
+
 end CP409Witness
 #print axioms CP409Witness.cube_root_two
 #print axioms CP409Witness.cube_root_lower_instance
@@ -88,3 +105,4 @@ end CP409Witness
 #print axioms CP409Witness.endpoint_budget_instance
 #print axioms CP409Witness.two_prime_budget_instance
 #print axioms CP409Witness.endpoint_budget_primes_instance
+#print axioms CP409Witness.endpoint_budget_t2_instance

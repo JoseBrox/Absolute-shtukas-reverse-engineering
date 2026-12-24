@@ -13,13 +13,14 @@ Contributed under CC BY 4.0. Status: **reproducibility support**, not new mathem
    - `sum_cubed_lt_480` is applied with (a, b, d) = (1, 1.259, 5).
    - `endpoint_height_budget` and `two_prime_log_budget` are applied with t = 1, p = 1, q = 9, K = 1, v = 1, h = 0, R = log 9 (and c = W = 1 for the first).
    - `endpoint_height_budget` is applied a second time with the primes p = 2 and q = 11: t = 1, K = c = W = 1, v = 15, h = (log 4500)/3, R = (2/3)(log 2 + log 11). Here R < h, so the factor t/(t+1) of the conclusion is needed. This witness was supplied by the second-family review.
-   All nine witnesses are named theorems and depend on standard axioms only.
+   - `endpoint_height_budget` is applied a third time with t = 2, p = 2, q = 83, K = c = W = 1, v = 10, h = (log 2000)/3, R = log 166 (t > 1, primes, h > 0); also supplied by that review.
+   All ten witnesses are named theorems and depend on standard axioms only.
 
 ## Reproduce
 - Toolchain: Lean `v4.34.0-rc2` with Mathlib `85e3a25e` (and its pinned dependencies). There is no lakefile for `computations/formal`; each file is compiled standalone with `lean -DautoImplicit=false <file>`, with the Mathlib build directories on `LEAN_PATH`.
-- `bash research/independent/cp408-409-lean-audit/assemble.sh > W409.lean`, then `lean -DautoImplicit=false W409.lean` (about 50 s on one core) gives rc 0 and the nine witness axiom lines. `assemble.sh` removes the `import` and `#print axioms` lines of the two upstream files and changes nothing else in them.
+- `bash research/independent/cp408-409-lean-audit/assemble.sh > W409.lean`, then `lean -DautoImplicit=false W409.lean` (about 40 s on one core) gives rc 0 and the ten witness axiom lines. The script can be run from the repository root or from its own directory. It removes the `import` and `#print axioms` lines of the two upstream files and changes nothing else in them.
 
 ## Limits (stated, not hidden)
-- The witnesses for the two budget theorems are small (t = 1; h = 0 except in the last one, and p = 1, q = 9 are not primes in the first two); they show satisfiability, not that the regime of CP-409 (large t, the actual primes) is reached. Whether the hypotheses hold for the objects of the written CP-409 argument is not checked here.
+- The witnesses for the two budget theorems are small (t = 1 or 2; in the first two, h = 0 and p = 1, q = 9 are not primes); they show satisfiability, not that the regime of CP-409 (large t, the actual primes) is reached. Whether the hypotheses hold for the objects of the written CP-409 argument is not checked here.
 - The CP-408 files were replayed (kernel and axioms) but not tested for vacuity. `halfSum_obstruction` concludes `False`, so its non-vacuity question is different: it is about whether the hypotheses model the intended configuration, and that is a mathematical question for review.
-- Produced with AI assistance (Claude, Anthropic). A model of a second family (Gemini, Google) recompiled the six files and the witnesses with the same toolchain and wrote four mutants; one of them (a contradictory hypothesis added to `cube_root_lower_rational`) passed the first version of the witnesses and is rejected by this one. No human has replayed this. The submitter has read every file before opening the PR.
+- Produced with AI assistance (Claude, Anthropic). A model of a second family (Gemini, Google) recompiled the six files and the witnesses with the same toolchain and wrote mutants; one of them (a contradictory hypothesis added to `cube_root_lower_rational`) passed the first version of the witnesses and is rejected by this one. No human has replayed this. The submitter has read every file before opening the PR.
