@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "interpolation": 86832,
+    "carryOrbit": 28500,
+    "familyDerived": 280,
+    "referenceExample": 1,
+    "coherentPolynomial": 0
+  },
+  "total": 115613,
+  "T23exactRatio": [
+    "9235539",
+    "28513100"
+  ],
+  "conductorPrimes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    23
+  ]
+}
