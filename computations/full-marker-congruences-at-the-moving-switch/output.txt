@@ -1,0 +1,4 @@
+exact X cutoff carry: bad sign gaps d/16 and 17d/16; P(v)/Q(v) strictly verified
+primitive marker triples=73; ordinary coefficient checks=730
+prime-depth cases=1168; target residues=272290; minus=269010; plus=268690; common=27510
+exact endpoint and common full-marker congruences: PASS

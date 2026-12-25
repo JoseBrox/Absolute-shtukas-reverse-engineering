@@ -1,0 +1,11 @@
+$ python3 verify.py
+exact Machin/Taylor certificates for original normal quantile brackets passed
+15360 exact visible full-marker original nuisance/threshold controls passed
+4941 exact uniform true-left-roster margin cases passed
+24543 exact weighted global lower, full-marker upper and arity coarea controls passed
+42 exact primitive whole-marker original lift and raw-depth controls passed
+
+$ python3 verify-opposite.py
+exact W quantile, true cutoff, and literal-left-only margins passed
+32 actual two-sign/full-marker right margin controls passed
+560 exact row-relaxation energy controls; full primitive synthesis and wedge bracket passed

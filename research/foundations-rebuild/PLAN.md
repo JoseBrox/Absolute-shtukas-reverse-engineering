@@ -323,4 +323,8 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [Switch volume under added cuts](real-volume-of-native-switch-lifts-under-added-cuts.md) bounds the absolute drift of prescribed integral lifts in one inherited form, subject to the actual reflection bound. The [least real lift](least-real-lifts-in-the-original-switch-quotient.md) is exact on a smaller target in the stipulated form and spectator quotient. Its unchanged raw images come from literal integral witnesses, not from using real minimizers integrally.
 
+[Keeping all original rows](least-real-cost-with-all-original-coefficient-rows-retained.md) preserves the full unprojected primitive target at every prime and depth, while its least real volume rises in one fixed counting form. The [weighted comparison](weighted-original-words-and-least-cost-on-a-whole-marker.md) keeps the whole X marker but reads scalar coefficients at other spectators on different fixed supports. Neither result supplies a canonical W metric.
+
+[Full-marker congruences](full-marker-congruences-at-the-original-moving-switch.md) distinguish the endpoint divisibility tests $w_3u\in3F$ and $(w_3-w_2)u\in3F$ from the ordinary common-source condition, which also requires $w_2u=0$. They give exact fresh and ambient-reduced tests on that target, without interchanging intersection and reduction in general.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.
