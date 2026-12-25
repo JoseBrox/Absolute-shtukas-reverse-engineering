@@ -1,0 +1,4 @@
+Actual marker/CE forests k=3..7: raw axes [27, 81, 243, 729, 2187] unused admitted g-suffix blocks [5, 19, 65, 211, 665]
+Full k=3 operator and sharp off-minimum witness: (R,n)=(27,5),(54,10)
+Fractional own-triple tests: 729 ; arbitrary mixed full-matrix row tests: 300
+Verified exact Gram, kernel orthogonality, CE optimum, strict gap, attaining second cost, and hostile unit-entry control.

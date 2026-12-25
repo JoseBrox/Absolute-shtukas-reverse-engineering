@@ -1,0 +1,4 @@
+49 exact native-coefficient fixture/modulus pairs; 98 independently eliminated pure-terminal preimage lattices.
+980 literal ambient membership tests; 49 actual target-image quotient orders, including killed mod-3 shears.
+14 positive-form shear-defect rank checks on the determinant-one shear; Gaussian leakage comes from AP27AV, not these fixtures.
+30 exact product-form radial block-identity checks, across all three native pairs of directions.

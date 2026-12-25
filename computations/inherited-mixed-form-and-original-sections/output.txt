@@ -1,0 +1,8 @@
+$ python3 verify.py
+CH: 923 exact native Smith minors; original full raw sections and primitive kernel
+CH: inherited nonorthogonal Grams 6784 and 5788/3; exact fixed-basis least ratio 183701/395168
+CH: 11,448 strict same-controller margin checks; 384 direct cell prime-depth controls
+$ python3 verify-opposite.py
+CH: exact original coefficient map, orthogonal kernel 23, quotient squared determinant 1/23
+CH: 49 true CE forest row identities; 9329 explicitly unused actual j-suffix g rows
+CH: exact 23-first-digit integral locus; ordinary same-target section has no such charge

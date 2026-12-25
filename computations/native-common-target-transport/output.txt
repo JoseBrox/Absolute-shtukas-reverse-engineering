@@ -1,0 +1,10 @@
+=== Exact transported optima ===
+1776 original strict singleton-mask inequalities passed
+84753 true coefficient lifts and integral inverse checks passed
+18 exact pair/full Gram optima and 70 principal-minor sums passed
+8 arbitrary-mixing original-role integer competitors satisfied the same exact Gram floor
+=== Unit-diagonal coupling and placement ===
+actual CD joint sign-mask checks: 45040
+literal always-rejected boxes: native cap and count pass
+independent full-word weighted Gram determinant checks: 9
+unit-diagonal nonorthogonal compression and same-spectrum zero control: PASS
