@@ -1,0 +1,3 @@
+AP28K: 576 exact closed direction/inverse-length boxes; the whole native stationary curvature is >177/1000.
+AP28K: triangle/ray slope guards and the two genuine positive earlier-strip deletion margins pass.
+Replay checks original scalar inequalities; primitive rank is proved on the native disjoint physical factors, not inferred from sampling.

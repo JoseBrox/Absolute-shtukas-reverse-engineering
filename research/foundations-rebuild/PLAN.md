@@ -521,4 +521,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [Higher-depth recovery](full-carried-quotient-depth-recovery-and-adjacent-source-corrections.md) bounds the missed prime weight after increasing depth. [The actual four-strip comparison](equivalent-four-strip-saturation-test.md) transfers the still-open magnitude question up to a fixed allowance.
 
+[Two genuine regular endpoints](two-regular-endpoints-after-the-genuine-high-special.md) suffice when the true high special is live, and on one actual stock each is needed even for the full synthesized image modulo nine. [The tagged-source companion](two-regular-native-source-endpoints-and-physical-necessity.md) verifies the separate native word witnesses.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.

@@ -1220,3 +1220,5 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 [The innovation ledger](exact-innovation-cost-of-the-original-terminal-read.md) gives three exact refinement costs. [Capped continuity](capped-original-late-angle-under-coherent-active-refinement.md) controls finite changes in the original marks by their ranks, while [literal recoding](literal-recoding-logarithmic-tail-transfer.md) gives a sufficient measured logarithmic-tail condition for the uncapped comparison.
 
 [Higher-depth recovery](full-carried-quotient-depth-recovery-and-adjacent-source-corrections.md) bounds the missed prime weight after increasing depth. [The actual four-strip comparison](equivalent-four-strip-saturation-test.md) transfers the still-open magnitude question up to a fixed allowance.
+
+[Two genuine regular endpoints](two-regular-endpoints-after-the-genuine-high-special.md) suffice when the true high special is live, and on one actual stock each is needed even for the full synthesized image modulo nine. [The tagged-source companion](two-regular-native-source-endpoints-and-physical-necessity.md) verifies the separate native word witnesses.

@@ -1,0 +1,4 @@
+512 exact closed inverse-length/slope boxes: stationary curvature > 167/1000.
+Exact native triangle, ray and slope controls: 270
+Primitive score-capacity, paid-layer injection and literal original row checks: 2744
+Native image failure is from the true primitive band capacities, not a synthetic rank fixture.
