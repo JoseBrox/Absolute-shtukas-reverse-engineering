@@ -22,6 +22,23 @@ python3 manuscript/print/build.py --edition all --engine xelatex --strict-links 
 
 Use Pandoc 3.1.11.1 and XeLaTeX (TeX Live 2025) to reproduce this edition. The check regenerates the outputs in a temporary directory, validates the canonical source digests, and does not change the tracked copies. See each edition’s `sources.json` for exact tool versions and source inputs.
 
+### AP28N header links
+
+For AP28N only, apply the [header-link correction](repair-ap28n-header-links.py)
+before packing when the manifest records `pdf_header_link_cleanup`. The
+script checks the exact stock .60in PDF and manifest and the exact verified
+.70in comparison of the same AP28N source build, not an earlier release.
+It removes eleven unintended running-header click targets. It leaves the
+TeX, printed page content, and authored body links unchanged.
+
+```sh
+python3 manuscript/print/repair-ap28n-header-links.py   --input "$stock60/manuscript.pdf" --manifest "$stock60/sources.json"   --reference "$verified70/manuscript.pdf" --output "$tmp/ap28n-header-clean"
+```
+
+Use PyMuPDF 1.26.6 (MuPDF 1.26.11), retain the AP28N .60in TeX, and run the
+ordinary packing steps on the corrected scratch PDF and its new manifest
+together. The correction does not apply to other releases.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the
@@ -78,6 +95,11 @@ python3 manuscript/print/compact-rebuild-pdf-structural-extra.py \
   --expected-manifest-sha "$(sha256sum "$tmp/verified/sources.json" | cut -d' ' -f1)" \
   --outdir "$tmp/verified-extra"
 ```
+
+If the manifest records `zopfli18` in the fifth pass, add
+`--zopfli-rounds 18` to reproduce that verified packing. The default still
+uses six iterations. The optional pass keeps the smaller exact encoding
+for each structural stream.
 
 As with the previous pass, adopt both outputs together only after verification.
 

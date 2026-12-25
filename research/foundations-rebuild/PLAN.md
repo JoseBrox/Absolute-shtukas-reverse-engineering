@@ -525,4 +525,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [The original recoding bill](native-top-r-recoding-bill-and-unit-basis-obstruction.md) forces positive cost but cannot be capped from old counts alone. [The harmonic product comparison](harmonic-occurrence-products-and-the-held-recoding-tail.md) rules out its natural tensor-extension route without claiming a counterexample to every faithful active refinement.
 
+[Outer agreement and the forward excess](real-special-outer-agreement-obstruction-and-fixed-signed-excess.md) show a genuine generic-rank loss despite agreement on both whole earlier collars, and separately bound the positive forward arithmetic excess after subtracting that rank. [Four last-minus fibers and a protected graph](four-last-minus-fibers-and-nonsilent-protected-section.md) give an exact common-register test and zero extra prime loss on a native primitive sector with nonzero central and right paid reads.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.

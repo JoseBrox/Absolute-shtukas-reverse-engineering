@@ -3,7 +3,7 @@ title: "Absolute Shtukas: Equation-First Foundations"
 subtitle: "Reconstruction from equation scores and the mixed determinant"
 author: "Absolute Shtukas project"
 lang: en
-geometry: "hmargin=1in,vmargin=0.70in"
+geometry: "hmargin=1in,vmargin=0.60in"
 toc-depth: 2
 ---
 
@@ -514,3 +514,5 @@ The [linear separated-grid bound](../../../research/foundations-rebuild/a-linear
 [Two genuine regular endpoints](../../../research/foundations-rebuild/two-regular-endpoints-after-the-genuine-high-special.md) suffice when the true high special is live, and on one actual stock each is needed even for the full synthesized image modulo nine. [The tagged-source companion](../../../research/foundations-rebuild/two-regular-native-source-endpoints-and-physical-necessity.md) verifies the separate native word witnesses.
 
 [The original recoding bill](../../../research/foundations-rebuild/native-top-r-recoding-bill-and-unit-basis-obstruction.md) forces positive cost but cannot be capped from old counts alone. [The harmonic product comparison](../../../research/foundations-rebuild/harmonic-occurrence-products-and-the-held-recoding-tail.md) rules out its natural tensor-extension route without claiming a counterexample to every faithful active refinement.
+
+[Outer agreement and the forward excess](../../../research/foundations-rebuild/real-special-outer-agreement-obstruction-and-fixed-signed-excess.md) show a genuine generic-rank loss despite agreement on both whole earlier collars, and separately bound the positive forward arithmetic excess after subtracting that rank. [Four last-minus fibers and a protected graph](../../../research/foundations-rebuild/four-last-minus-fibers-and-nonsilent-protected-section.md) give an exact common-register test and zero extra prime loss on a native primitive sector with nonzero central and right paid reads.

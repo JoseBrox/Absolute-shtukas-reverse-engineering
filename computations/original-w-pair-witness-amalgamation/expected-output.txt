@@ -1,0 +1,4 @@
+Exact EH gap/width and budget checks; original endpoint/collar instances: 15996
+Actual claimed literal regular and empty-head leaf signed rows checked.
+Exact held-guard stacked Gram determinants: 13
+Replay checks constants and coefficients; original all-prime loss is a native rank theorem, not simulated torsion.

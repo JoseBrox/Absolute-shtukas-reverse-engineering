@@ -1,0 +1,4 @@
+Original outer-strip endpoint inequalities and 3125 signed section identities checked.
+Synthetic aperture clamp: 80 exact modular fiber comparisons, including both special-presence patterns.
+Abstract hostile controls: agreeing overlap misses a common witness at four moduli; paid-zero layer passes.
+Native nonzero central and B_R reads come from the proof, not these controls.

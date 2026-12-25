@@ -109,7 +109,7 @@ class Options(ctypes.Structure):
     _fields_ = [(k, ctypes.c_int) for k in ("verbose", "verbose_more", "numiterations",
                  "blocksplitting", "blocksplittinglast", "blocksplittingmax")]
 
-def zopfli_encoder(ordinary):
+def zopfli_encoder(ordinary, rounds):
     lib = ctypes.CDLL(str(ZOPFLI))
     init = lib.ZopfliInitOptions
     init.argtypes = [ctypes.POINTER(Options)]
@@ -122,18 +122,21 @@ def zopfli_encoder(ordinary):
     free.argtypes = [ctypes.c_void_p]
     free.restype = None
     def encode_z(data):
-        stock = ordinary(data)
-        buf, n, options = ctypes.c_void_p(), ctypes.c_size_t(), Options()
-        init(ctypes.byref(options))
-        options.numiterations = 6
-        f(ctypes.byref(options), 1, data, len(data), ctypes.byref(buf), ctypes.byref(n))
-        try:
-            need(buf.value is not None and n.value > 0, "Zopfli output is empty")
-            got = ctypes.string_at(buf, n.value)
-        finally:
-            free(buf)
-        need(zlib.decompress(got) == data, "Zopfli changed an original decoded sequence")
-        return got if len(got) < len(stock) else stock
+        best = ordinary(data)
+        for it in rounds:
+            buf, n, options = ctypes.c_void_p(), ctypes.c_size_t(), Options()
+            init(ctypes.byref(options))
+            options.numiterations = it
+            f(ctypes.byref(options), 1, data, len(data), ctypes.byref(buf), ctypes.byref(n))
+            try:
+                need(buf.value is not None and n.value > 0, "Zopfli output is empty")
+                got = ctypes.string_at(buf, n.value)
+            finally:
+                free(buf)
+            need(zlib.decompress(got) == data, "Zopfli changed an original decoded sequence")
+            if len(got) < len(best):
+                best = got
+        return best
     return encode_z
 
 def adaptive_rows(data, cols):
@@ -161,7 +164,7 @@ def adaptive_rows(data, cols):
         prior = row
     return bytes(output)
 
-def select(data, orders, objs, qr, build, z):
+def select(data, orders, objs, qr, build, z, rounds):
     # Prefer the stable inherited keys on ties. A candidate may reorder only
     # compressed object bodies, never IDs or their underlying literal bytes.
     fine = sorted(objs, key=lambda n: (qr(objs[n])[:2], n, qr(objs[n])))
@@ -172,9 +175,9 @@ def select(data, orders, objs, qr, build, z):
             blob, packed, xr = build(seq, pred=pred)
             measured.append((len(blob), order, pred, blob, packed, xr))
     _, order, pred, blob, packed, xr = min(measured, key=lambda x: x[0])
-    alt, apacked, axr = build(choices[order], compression=zopfli_encoder(z), pred=pred)
+    alt, apacked, axr = build(choices[order], compression=zopfli_encoder(z, rounds), pred=pred)
     if len(alt) < len(blob):
-        blob, packed, xr, method = alt, apacked, axr, "min(libdeflate12,zopfli6)"
+        blob, packed, xr, method = alt, apacked, axr, "min(libdeflate12,"+",".join(f"zopfli{it}" for it in rounds)+")"
     else:
         method = "libdeflate12"
     need(len(blob) < len(data), "No strictly smaller fifth-pass result; keep stock v2")
@@ -214,10 +217,10 @@ def adapt_core(core):
     # to this wrapper, which checks the ancestor receipt before writing a pair.
     return s
 
-def run_core(core, pdf, v2):
+def run_core(core, pdf, v2, rounds):
     deps = {"SOURCE_BYTES": pdf, "DEFLATE_PATH": str(DEFLATE),
             "INPUT_PRED": v2["config"]["xref_predictor"],
-            "ADAPTIVE": adaptive_rows, "SELECT": select, "__name__": "__main__"}
+            "ADAPTIVE": adaptive_rows, "SELECT": lambda *args: select(*args, rounds=rounds), "__name__": "__main__"}
     saved = sys.argv
     out = io.StringIO()
     try:
@@ -269,6 +272,8 @@ def main():
     p.add_argument("--expected-source-sha", required=True)
     p.add_argument("--expected-manifest-sha", required=True)
     p.add_argument("--outdir", type=Path, help="optional fresh approved scratch directory outside source/checkout")
+    p.add_argument("--zopfli-rounds", type=int, choices=(6, 18), default=6,
+                   help="optionally try 18 iterations in addition to the verified default 6")
     a = p.parse_args()
     repo = a.repo.resolve(strict=True)
     need((repo/V2_PATH).is_file(), "Supply the checkout with the byte-pinned normal v2 writer")
@@ -295,7 +300,7 @@ def main():
              (a.source_dir is None or not target.is_relative_to(a.source_dir.resolve(strict=True))),
              "Use new scratch output outside the checkout/input bundle")
     dependencies()
-    packed, info, verification = run_core(core,data,v2)
+    packed, info, verification = run_core(core,data,v2, (6,) if a.zopfli_rounds == 6 else (6, 18))
     rider = {"format": 1, "method": V2_METHOD, "script": SELF_PATH,
              "script_sha256": sha(Path(__file__).read_bytes()), "base_v2_script": V2_PATH,
              "base_v2_script_sha256": V2_SHA, "input_sha256": sha(data), "input_bytes": len(data),
