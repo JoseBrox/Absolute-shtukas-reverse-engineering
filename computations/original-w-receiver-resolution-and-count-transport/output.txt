@@ -1,0 +1,2 @@
+52690 exact moderate detector thresholds and 729 disjoint receiver-array checks; 728 certified nonzero minors.
+Matched integer shears have determinant one, with exact characteristic polynomial and unit-crossing equality control.

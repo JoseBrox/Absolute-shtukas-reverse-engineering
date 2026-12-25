@@ -625,3 +625,23 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 [Overlapping active-total grades](active-total-windows-on-the-actual-w-middle-receiver.md) give positive marked prime-depth signals on actual overlap and both differences. [Active-total transport](active-total-window-transport-and-graph-quotient.md) compares their graph quotients in a supplied fixed form. [Variable middle corridors](variable-middle-corridors-on-original-active-total-grades.md) use one literal anchored source for survivors, while the [middle-detector capacity](middle-detector-capacity-on-actual-graded-w-words.md) shows that two successful unanchored pairs need not pass jointly.
 
 [Overlapping paid quotients](overlapping-quotients-on-the-actual-paid-marker-face.md) can charge different real costs on the same raw target. The [469-row graph and bridge quotients](graph-and-bridge-quotient-on-one-original-469-word-grade.md) exhibit the nonzero inherited cross term on a different explicit carrier. The [six-channel test](fixed-reference-and-six-channel-loss-on-original-three-rows.md) and [full-row reference star](reference-star-and-native-terminal-coupling.md) retain the original three-row output and distinguish the corrected native joint test from an uncorrected inverse. These are fixed-carrier comparisons, not a general all-prime or real gluing theorem.
+
+[Full-word lift cost and endpoint locality](least-full-word-lift-cost-and-endpoint-locality-on-three-original-w-rows.md) and [Rank-sensitive least volumes](rank-sensitive-least-volumes-on-the-full-original-w-anchor.md) keep the true three-row survivor and one supplied real form. The estimate charges affected ranks, not the number of cuts by itself.
+
+[Two-parameter receiver resolution](two-parameter-counted-resolution-on-actual-w-receiver.md) and [Orthogonal count transport](three-literal-word-norms-obstruct-orthogonal-count-transport.md) separate a rank lower bound for disjoint cell detectors from a norm obstruction under orthogonality. They do not rule out a growing or oblique model.
+
+[Local reference transitions](local-reference-transitions-on-the-full-original-w-three-rows.md) and [A disconnected live gap](a-regional-pair-chain-with-a-disconnected-live-gap.md) show why connectivity is a test on each actual active-total cell, not a condition on an aggregate pair graph.
+
+[Source-first integer lift](source-first-integral-lift-of-a-native-w-depth-chart.md) and [Finite native output closure](finite-native-closure-of-the-full-w-output-test.md) distinguish a chosen-precision integer diagram from the all-depth test in the selected completed native carrier.
+
+[Two original active totals](two-original-active-totals-and-a-coupled-compensation-gate.md) and [A singleton total and a paid gate](an-overlapping-singleton-total-and-a-paid-word-gate-failure.md) separate positive-residual common-source analysis from a genuine new singleton restriction.
+
+[Exact paid buffers](exact-paid-buffers-and-forced-unscaled-leakage-on-the-original-singleton-total-grade.md) and [Remaining full-row loss](an-early-singleton-total-buffer-and-the-remaining-full-row-loss.md) distinguish the sharp local repair calculation from the obstruction that survives on all rows.
+
+[Correlated summed-score meshes](correlated-summed-score-mesh-on-full-original-w-sources.md) and [Exact two-clock loss](exact-two-clock-loss-from-a-joint-w-score-margin.md) bound finite-depth comparison on the same marked output by the whole-score mesh and keep the two exact margin clocks distinct.
+
+[A third physical receiver](independent-third-receiver-on-the-unchanged-469-grade.md) and [The e127 overlap alias](the-actual-e127-third-lift-and-bridge-obstruction.md) distinguish independent physical reading from a third lift on the fixed 469 grade. The [single-identity exhaustion](single-identity-independent-receiver-exhaustion.md) records the separately checked obstruction.
+
+[Hidden original word kernels](hidden-original-word-kernels-and-the-full-least-lift-gap.md) and [The hidden least-lift interface](the-hidden-interface-in-the-original-w-least-lift-problem.md) make the distinction between the cropped problem and the full least problem in a supplied form.
+
+[Pooled original receivers](two-original-receivers-as-one-pooled-source-on-the-469-grade.md) and [The integral lift gap](fixed-word-record-pool-integer-least-gap.md) preserve the distinction between the ordinary pooled target, its real quotient, and the least integral lift of the same generator.

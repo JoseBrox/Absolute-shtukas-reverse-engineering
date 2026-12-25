@@ -1,0 +1,2 @@
+Actual rational support margins and 375 full-row coefficient controls PASS; weighted roster sums exact.
+100 exact nested Hilbert kernel tests: least-form difference positive and rank at most one.

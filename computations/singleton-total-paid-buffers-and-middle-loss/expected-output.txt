@@ -1,0 +1,3 @@
+432 asymmetric paid cases; exact shared off-band minima in both slots
+241 native-column full-row controls; unpaid middle forcing preserved
+16 nonsaturated colon layers and 4374 exact nested endpoint counts

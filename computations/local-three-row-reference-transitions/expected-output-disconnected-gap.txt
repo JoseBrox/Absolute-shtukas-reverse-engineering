@@ -1,0 +1,2 @@
+Five regional D cells, one disconnected live gap, 144 exact original-column grade/depth controls.
+48 actual two-slot repair identities; 96 nonzero forced terminal mismatches; 3/9 hostile controls passed.

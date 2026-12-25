@@ -1,0 +1,5 @@
+actual restricted arrows, unit clock at 3: 8 depths
+literal three-row synthesis: 729 controls; fully independent triple: 1029
+fixed margins/extra neck; exact positive gram: 351 controls
+separate orthogonal norm residual: 1296 controls; shear blocks: 37
+signed normalized/native existence and supplied word metric intentionally not simulated

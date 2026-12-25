@@ -1,0 +1,2 @@
+108 exact finite Gram difference/determinant-rank controls (105 strict differences).
+Literal complete-word collapse weights and ordinary scaled strict inverse synthesis PASS.

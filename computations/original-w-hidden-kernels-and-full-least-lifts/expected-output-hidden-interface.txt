@@ -1,0 +1,3 @@
+literal coefficient relation, both unimodular bases and genuine normalized margins exact
+two-factor Schur minima: 2400; oblique omission-adjoint tests: 19
+no native W rank or inherited physical norm simulated

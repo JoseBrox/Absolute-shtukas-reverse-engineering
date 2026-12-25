@@ -1,0 +1,3 @@
+8232 exact paid-retraction order tests; 1176 corridor/transition projections.
+6 admissible nonzero last-digit reference changes at 3; 18 detectable paid-output differences away from 3.
+Controls use exact integral coefficient and split-frame fixtures, not a reconstruction of actual W rank.

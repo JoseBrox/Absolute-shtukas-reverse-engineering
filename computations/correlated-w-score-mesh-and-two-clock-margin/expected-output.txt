@@ -1,0 +1,3 @@
+Exact correlated-cut floor/ceiling controls: 1920; inclusive endpoints.
+Full W coefficient and oblique-frame arithmetic controls: 1120; independent fresh elimination.
+Unit and paid strips separated at mod 3/9; no finite word/metric claim.

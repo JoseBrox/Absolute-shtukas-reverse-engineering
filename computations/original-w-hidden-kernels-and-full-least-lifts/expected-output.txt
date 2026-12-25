@@ -1,0 +1,3 @@
+Exact original coefficient, right-basis and tensor null identities; 14 margin boxes.
+25 exact fixed-form strict-gap controls; 1625 distinct hidden lost-word indices.
+Native score supports, one supplied norm and full realization were not simulated.

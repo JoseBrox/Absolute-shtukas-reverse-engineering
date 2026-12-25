@@ -1,0 +1,4 @@
+Rows 112,128,132,319,191,192,447,448,255; 469 physical dual pairings on 14 actual axes.
+b=5332400d17e2ba7aa1fbcc87526f73d1d4fb3b52d290b96bd37eb6b87f67ea33 g=e1d6cef49e98f4e07f794dc1fcfb8ad260e557b374b891e0045765edbe166b44 w=f2bd48990885e495f86817107431c0eb99f1c40cee6c22b5bbc57281be907dea
+Actual f49/f241 spectators independent; gcd(191,447 slopes)=7, gcd(255,447 slopes)=175.
+4 exact native Bezout/coarea variants; 640 prime-depth identities; 76 direct finite pooled graph counts; 12 four-way shared suffix tests.

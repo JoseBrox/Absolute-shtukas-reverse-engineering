@@ -1,0 +1,2 @@
+72 exact native-coordinate congruence controls through H; 24 ordinary-vs-fresh trim controls.
+363 exact separate-slot tensor-boundary area controls; actual word incidence/normalized counts not simulated.

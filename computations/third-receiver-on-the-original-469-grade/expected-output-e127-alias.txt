@@ -1,0 +1,4 @@
+Rows 112,128,132,319,127; original 469 dual checks on axes 0,1,303.
+a=6749094ec0dc21d152c7cdaf5bd77739ed3fe7e30458af07bc1cdc25868fbd75 c=c26d8f59723efd067a07fe7a7202e7cf5101a9b830910dd67ddbdc25ab67d6fc C=1dd2ce483a0e6245b0afbcafba612265a3b42d319768d141c85186449e118224 w=f2bd48990885e495f86817107431c0eb99f1c40cee6c22b5bbc57281be907dea
+e127=L+f1 modulo paid axes; true receiver0 word 42 vs E receiver0 word 47.
+72 actual triple common images; 24 dyadic/seven output, fresh-kernel and third-bridge checks.

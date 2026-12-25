@@ -1,0 +1,3 @@
+171 exact full-row modular membership tests; 18 restored last-layer repairs
+8 witnesses needing the earlier correction to the dropped component
+32 rational shelf margin corners; literal (2x,3x,w) target unchanged

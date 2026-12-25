@@ -1,0 +1,8 @@
+Original paired alternatives: e191/e192 carry the same g and f49 only on e192; e447/e448 the same j and f241 only on e448.
+g=5332400d17e2ba7aa1fbcc87526f73d1d4fb3b52d290b96bd37eb6b87f67ea33 j=e1d6cef49e98f4e07f794dc1fcfb8ad260e557b374b891e0045765edbe166b44 L=25ab414df070db5e0dc21d4003c665b5f41f961bad7c4e2be88b320b614e242e
+Pool gcds (receivers 1,2,4,5): 7,49,7,7,175,7. Clean and corresponding dirty (1,5) retain L in all 72 depth checks.
+Generator least clean amplitudes both odd; dirty both even; both integer minima exceed the real least.
+clean u,v=38b1764437b0123033b1f6dcd35cecf89ec603843e9d4f31bef9805350c7fec9,6303336d32fff970d512acac2eb1e6ad409a7aa9c9cf05d42b3f52943dc9b397
+dirty u,v=05d54a781bf0fba2579896d9f2f73fe204a00bd78c29e08af37cb65f25d2c595,024e28fa1df5199eb0f3790a3977f311d1cf800a557274921f3eeb9b929c4a55
+strict squared gap=a5864caf1bfb5744ed579e5cff12ffd9cd7b85758759b3f2ca9f1b84cdabdfc2 (2818 digits, mod 10000 3026).
+Ratios vs CW literal squared lift: real pooled <5e-2070; floor(1e17*clean pooled/CW)=28525465; floor(1e17*gap/CW)=83332959.

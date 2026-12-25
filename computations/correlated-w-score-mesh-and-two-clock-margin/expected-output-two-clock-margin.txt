@@ -1,0 +1,4 @@
+original coefficient and mixed detector synthesis: 59049
+ordinary-to-fresh two-clock comparisons: 25000 across 8 depths at 3; 10 unit comparisons away from 3
+extremal correlated width controls: 8000; strict genuine margins exact
+native raw crossing and physical metric not simulated

@@ -1,0 +1,3 @@
+two-flag nilpotent orbit controls: 40; original forced three-row identities: 520
+exact paid membership comparisons in ordinary reduced split grades: 22140
+native 3x2 bin-pair counting bounds: 5; no word metric or native rank simulated

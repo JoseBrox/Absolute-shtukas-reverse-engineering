@@ -1,0 +1,5 @@
+receiver 1: 64 physical identities; visible 191,192,193,194; exact ordinary preservation none; both 2/7 none; SHA256 0f7fd197a600f4b576d8fa19a02ec1419665277c556164c49b5d73637280597a
+receiver 2: 64 physical identities; visible 255,256,257,258; exact ordinary preservation none; both 2/7 255,256,257,258; SHA256 c079c9d7c7e33101e4769aa18e21c745fb039109a50282568b5c48bfef3bb2cf
+receiver 4: 64 physical identities; visible 383,384,385,386; exact ordinary preservation none; both 2/7 none; SHA256 3f6a1dc1bd4e32926462f9acc97e4574a08e4e8438294b730d69b452a6b71f15
+receiver 5: 64 physical identities; visible 447,448,449,450; exact ordinary preservation none; both 2/7 447,448,449,450; SHA256 51754f8e87d8e0dd3abd33679c9834072be9c9c14f1d8d24430b75fa174976cf
+256 literal candidates; 16 visible; 0 exact ordinary retentions; 8 all-depth 2/7 retentions.

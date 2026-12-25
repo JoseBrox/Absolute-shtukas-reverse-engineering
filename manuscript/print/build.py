@@ -681,7 +681,11 @@ class Edition:
             env["TEXMF"] = "{/usr/share/texlive/texmf-dist,/usr/share/texmf," + env["TEXMFVAR"] + "}"
         engine = self.args.engine
         header = stage / "print-header.tex"
-        header.write_text(TEX_HEADER, encoding="utf-8")
+        print_header = TEX_HEADER
+        if self.edition.name == "rebuild":
+            # Keep full literal provenance identifiers visible in the equation-first edition.
+            print_header += r"\AtBeginDocument{\emergencystretch=9em\relax\tolerance=2500\relax}" + "\n"
+        header.write_text(print_header, encoding="utf-8")
         md = run([self.args.pandoc, "--from=json", "--to", WRITER_MD, "--standalone", "--wrap=none", "--fail-if-warnings"], data=ast, cwd=stage, env=env)
         (stage / "combined.md").write_bytes(md.stdout)
         article = rich_text(self.intro_meta.get("documentclass", {})).strip() in {"article", "scrartcl"}
