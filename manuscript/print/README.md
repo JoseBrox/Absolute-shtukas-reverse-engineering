@@ -39,6 +39,28 @@ Use PyMuPDF 1.26.6 (MuPDF 1.26.11), retain the AP28N .60in TeX, and run the
 ordinary packing steps on the corrected scratch PDF and its new manifest
 together. The correction does not apply to other releases.
 
+### AP28O fixed-width A4 PDF
+
+The equation-first AP28O edition uses A4 while retaining the stock 6.5in
+text measure and 1in right margin. The original foundations edition is
+unchanged. To recover the checked AP28O navigation, apply its
+[link correction](repair-ap28o-a4-navigation-links.py) before packing when
+the source manifest names that script. It accepts only the exact unpacked
+A4 PDF and its original build manifest. The seven removed rectangles cover
+only running headers or the printed footer, with both pieces of each authored
+body link retained. The source, TeX, printed content, and logical destinations
+are unchanged by the correction.
+
+```sh
+python3 manuscript/print/repair-ap28o-a4-navigation-links.py \
+  --input "$stock/manuscript.pdf" --manifest "$stock/sources.json" \
+  --output "$tmp/ap28o-a4-links-clean"
+```
+
+Use PyMuPDF 1.26.6 (MuPDF 1.26.11), then pack the corrected PDF and its
+manifest together. Do not apply a revision-specific link correction to a
+different build or geometry.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

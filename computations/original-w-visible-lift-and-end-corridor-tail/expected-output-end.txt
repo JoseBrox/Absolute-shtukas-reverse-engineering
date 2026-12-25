@@ -1,0 +1,5 @@
+Exact original W, EX, DJ and AP28B/E/H pins
+81 literal end-carrier, common terminal and earlier-strip controls
+243 unchanged signed row and retained last-minus controls
+Exact reduced scalar-row eigenvalue certificate
+32 rational least neutral preimage and correction rank controls

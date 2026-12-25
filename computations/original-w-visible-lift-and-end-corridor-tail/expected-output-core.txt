@@ -1,0 +1,7 @@
+W and accepted AP28B/E/H (including earlier observation): exact pins
+162 original common corridor and terminal margin controls
+729 signed complete target and correction norm controls
+2187 invisible carried/fresh scalar row controls
+85 exact quotient Gram and invisible determinant cancellation controls
+50 exact visible ordinary quotient volume controls
+finite controls only; no native visible singular floor inferred
