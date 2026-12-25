@@ -1,0 +1,3 @@
+Original right-head, nested terminal and full B_R controls: 2400
+Exact shared-head Gram determinants and strict polynomial coefficients: 88 7
+The replay computes actual signed certificate costs, not native rank or positivity.

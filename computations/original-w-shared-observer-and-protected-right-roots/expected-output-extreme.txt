@@ -1,0 +1,4 @@
+Full-observer extreme-roof rooted quotient controls: 168
+Three-step exact middle-port profiles: 14 ; strict uncovered synthetic classes: 38 ; strict protected synthetic classes: 12
+Exact protected-map kernels: 168 ; nonzero synthetic middle torsion kernels: 26
+Scope: exact coefficient controls on synthetic lattices only; no native W loss measured.
