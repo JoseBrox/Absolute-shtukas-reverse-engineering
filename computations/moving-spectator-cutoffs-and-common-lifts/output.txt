@@ -1,0 +1,11 @@
+$ python3 verify.py
+exact true-cut derivative, positive-reference, spectator and separated-projector margins passed
+18600 exact finite common-literal sign-envelope tests passed
+366 exact coupled two-restriction family/overlap controls passed
+289 exact same-target individual-versus-common score-gap cells passed
+13122 exact division-free original full-row and raw depth controls passed
+exact opposite-complement separation and first-3 digit control passed
+
+$ python3 verify-opposite.py
+exact W derivative, opposite-marker rosters, and moving rail thresholds passed
+2015 signed-pair and raw-pair-plus-individual finite output controls passed

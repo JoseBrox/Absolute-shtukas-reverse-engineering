@@ -1,0 +1,10 @@
+$ python3 verify.py
+exact original overlap, two endpoint scores and true switch-level margins passed
+864 exact monotone native switch/unchanged-target controls passed
+15000 exact integral swap, primitive graph and raw-depth controls passed
+849 exact nonorthogonal native Gram, rank-volume and restricted least controls passed
+
+$ python3 verify-opposite.py
+32 exact actual right margin and nuisance endpoints passed
+6840 exact finite left-word threshold-cell controls passed
+600 exact Hilbert least-splitting and fixed-target volume controls passed

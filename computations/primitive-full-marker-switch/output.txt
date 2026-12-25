@@ -1,0 +1,3 @@
+exact cutoff margins in units d: individual 5/32, common exclusion 1/16, nuisance required 5/16
+full-marker variants=13; prime-depth cases=260; tested residues=257842; retained residues=774
+exact primitive target and all-depth ambient/fresh squeeze: PASS
