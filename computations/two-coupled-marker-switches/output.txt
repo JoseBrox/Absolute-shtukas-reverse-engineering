@@ -1,0 +1,10 @@
+=== Centered full-array window ===
+exact curve and coupled signs: mixed slack >= d/16, wrong equal-sign gap >= d
+literal full-row lattice indices minus/plus/common: 3 3 9
+independent first-three reachable sizes minus/plus/common: 6561 6561 2187
+explicit modular membership/representative checks: 2400
+exact two coupled full-marker clocks: PASS
+=== Two endpoints, fixed marker line ===
+exact cutoff margins in units d: mixed exclusion 47/256, winning slack 191/256
+marker pairs=10; prime-depth cases=160; residues=37300; retained=1028
+exact no-common-sign additive divisor clock: PASS

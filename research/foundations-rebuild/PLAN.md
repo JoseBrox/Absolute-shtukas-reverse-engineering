@@ -327,4 +327,8 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [Full-marker congruences](full-marker-congruences-at-the-original-moving-switch.md) distinguish the endpoint divisibility tests $w_3u\in3F$ and $(w_3-w_2)u\in3F$ from the ordinary common-source condition, which also requires $w_2u=0$. They give exact fresh and ambient-reduced tests on that target, without interchanging intersection and reduction in general.
 
+[Integral repair on full original switch strips](integral-repair-on-full-original-switch-strips.md) works on the true first-deletion supports and preserves the whole primitive target. [Integral and congruence least volumes](integral-and-congruence-least-volumes-on-the-full-marker.md) distinguish the unchanged ordinary integral optimum from a strict real increase in the stipulated form and from the smaller fresh first-depth representative cost at 3.
+
+[Two coupled original marker switches](two-coupled-original-marker-switches.md) give seven unit factors and two separate factors of 3 on one centered nine-row target. A [different two-endpoint reading](a-two-digit-clock-on-a-coupled-original-marker-line.md) gives a two-digit residue clock on its fixed primitive line, not a factor of 9 on the centered full array.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.

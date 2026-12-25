@@ -1,0 +1,10 @@
+$ python3 verify.py
+exact signed true-cut, positive full-target and overlapping-strip margins passed
+30240 exact actual signed-maximum / first-deletion mesh controls passed
+2772 exact primitive integer full-marker repair and paid/fresh depth controls passed
+exact boxed four-word real least and prescribed-repair constant passed
+3969 exact mixed-basis shell rank, primitive overlap and coarea controls passed
+
+$ python3 verify-opposite.py
+BY: exact stable block primal/dual/determinant checks; 6945 mixed integral section checks
+BY: full marker, first 3-depth and Frobenius 424; 150 oriented primitive-basis controls
