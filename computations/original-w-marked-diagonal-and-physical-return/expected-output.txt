@@ -1,0 +1,4 @@
+Exact two-row relative p^j-root and image-floor cases: 2940 ; strict false floors: 51
+One-root carried three-row flags: 3000 ; strictly larger separately rooted strips: 259
+Primitive-roof determinantal divisor checks: 1512
+Scope: exact finite coefficient/floor controls only; no native W valuations evaluated.

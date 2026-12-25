@@ -1,0 +1,5 @@
+Literal DC/W readers and the three unit reattachment coefficients passed.
+Actual coefficient squared row sum: 11*6^(N-2)*3^N; 4 direct products and 109 exact factor controls passed.
+32 exact controls of the literal (retained) right dominant-score inequalities passed.
+Exact weighted row norm witness on the literal coefficient products passed.
+Exact nondegenerate unscored DJ first-active calibration passed; not a scored covariance or physical angle measurement.

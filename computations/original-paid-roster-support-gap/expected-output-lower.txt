@@ -1,0 +1,15 @@
+FU raw relative safe ranks 39/42/40; sheet-2 hull rank 63; critical coloops ([240, 467], [39, 231, 280, 295])
+FU ambient normalized safe ranks 39/42/40; sheet-2 hull rank 63; critical coloops ([240, 467], [39, 231, 280, 295])
+FU middle >=72 from exact 2/7/2221; first >=42 and last >=51; arithmetic total >=165.
+FU at terminal=51, prime 3 forces at least one of (36, 220, 292, 476) to change among the seven E losses.
+FU at middle=71 screen, primes 3/5 similarly force a change in (93, 101, 349, 357) (the 2221 obstruction supersedes this case).
+FU middle=72: all 32 compulsory pair choices screened, 26 below cap 120, four further annihilated, seven split certificates including six winner donors.
+FU split middle-72-alternative-295 offers 322 ranks 16 53 sum 69 target 72
+FU split middle-72-winner-extra-240 offers 322 ranks 35 34 sum 69 target 72
+FU split middle-72-winner-extra-467 offers 322 ranks 35 34 sum 69 target 72
+FU split middle-72-winner-extra-39 offers 322 ranks 16 53 sum 69 target 72
+FU split middle-72-winner-extra-231 offers 322 ranks 16 53 sum 69 target 72
+FU split middle-72-winner-extra-280 offers 322 ranks 16 53 sum 69 target 72
+FU split middle-72-winner-extra-295 offers 322 ranks 16 53 sum 69 target 72
+FU split terminal-51 offers 286 ranks 56 6 sum 62 target 67
+FU true arithmetic lower 42+73+52=167 at 2/7/2221, regardless of real price.

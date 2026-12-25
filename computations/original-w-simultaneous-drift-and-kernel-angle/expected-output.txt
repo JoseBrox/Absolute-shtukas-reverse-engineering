@@ -1,0 +1,7 @@
+N=20 L: 11521 signed occupancies, +6174/-5347; |Fprime| > 2636/1000000
+N=20 R: 11521 signed occupancies, +6176/-5345; |Fprime| > 1090/1000000
+N=32 L: 45825 signed occupancies, +24572/-21253; |Fprime| > 68004/1000000
+N=32 R: 45825 signed occupancies, +24577/-21248; |Fprime| > 8048/1000000
+N=64 L: 357889 signed occupancies, +191936/-165953; |Fprime| > 1725/1000000
+N=64 R: 357889 signed occupancies, +192031/-165858; |Fprime| > 4147/1000000
+Regular endpoint/pure occupancy controls passed; no joint physical frame simulated.

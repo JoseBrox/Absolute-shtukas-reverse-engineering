@@ -1,0 +1,7 @@
+FU new block (0, 1) signed relative determinant 1 outside names 46 digits of (V,allowed same-name reserve) (1828, 1357)
+FU new block (2, 3, 4) signed relative determinant 1 outside names 76 digits of (V,allowed same-name reserve) (1621, 2093)
+FU new block (5, 6, 7) signed relative determinant 1 outside names 57 digits of (V,allowed same-name reserve) (1828, 2168)
+FU changed permissions: remove 265,442 and add 305 in pair only; both triple coefficient blocks unchanged.
+FU total 179; global digits (5277, 5617) strict reserve/volume exponents (340, 341)
+FU literal marked clip at q^5 ((0, 2), (14, 0), (0, -31087)) own axes (14, 1) relative minor gcd=1.
+FU new 512-row literal bytes and SHA-256: 16392 acce9940dc628e7279e311399adf952fe7bf6d1096417c11fd1f2bffb57cf0a8

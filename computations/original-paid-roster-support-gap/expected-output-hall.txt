@@ -1,0 +1,5 @@
+FU block (0, 1) permissions 47 obstruction counts [(0, 13), (2, 20), (3, 2), (11, 2), (2221, 10)] Hall-set sizes 1 127
+FU block (2, 3, 4) permissions 76 obstruction counts [(2, 36), (7, 8), (2221, 32)] Hall-set sizes 1 167
+FU block (5, 6, 7) permissions 57 obstruction counts [(0, 17), (2, 25), (2221, 15)] Hall-set sizes 1 123
+FU span certificate: total named-set incidences 2783 checked genuine offer spans 4252
+FU all 180 current permissions are indispensable within the literal masks, even for an ordinary integral graph.
