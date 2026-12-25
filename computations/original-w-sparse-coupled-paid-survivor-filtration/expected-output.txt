@@ -1,0 +1,4 @@
+10 exact compensated threshold, cube and actual coupling-path guards.
+2560 exact literal terminal projection and paid drift identities.
+160 exact coupled image, admissible-projection and filtration controls.
+No finite control asserts a native AV image or unrestricted gluing.

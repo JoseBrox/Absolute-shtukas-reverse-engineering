@@ -1,0 +1,3 @@
+Exact original W quantile boxes and true c_minus/B-prime threshold pass.
+Necessary earlier k cutoff for DZ five-word test strictly exceeds 1.44465 sigma.
+Literal five-word tensor identity: all nine original entries pass.

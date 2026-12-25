@@ -1,0 +1,3 @@
+exact native score bounds: helper and left releases, disjoint earlier k strips
+two original row readers, exact signed recipe and 613 finite label controls
+patched marked full-output test, last dyadic layer: 607 exact residue controls

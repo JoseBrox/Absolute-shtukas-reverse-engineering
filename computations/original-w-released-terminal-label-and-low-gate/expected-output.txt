@@ -1,0 +1,3 @@
+exact quantile brackets, narrow high/low score gap, and fixed-depth spectator constants
+original released-label left budgets and incoming loss estimates: 66 finite ledger controls
+literal same-output five-word identity and coefficient-2 layer: 607 residue controls

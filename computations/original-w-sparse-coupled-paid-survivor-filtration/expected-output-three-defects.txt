@@ -1,0 +1,4 @@
+6144 exact genuine-cube/path endpoint corners; 49152 adjacent overlap guards
+Literal original six-column lifts, ambient paid row and retained head cancellation verified
+30 primitive paid-layer and unit-depth controls
+No finite control asserts a physical W realization or evaluates a native mixed rank.

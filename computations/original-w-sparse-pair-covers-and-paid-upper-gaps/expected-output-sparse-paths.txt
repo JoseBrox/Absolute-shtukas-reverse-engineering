@@ -1,0 +1,4 @@
+96 occupied-terminal-pair endpoint corners; 96 simultaneous-hole endpoint corners
+2 literal six-column syntheses and first-3 whole-family source verified
+30 primitive paid/unit depth controls
+No native mixed rank or finite W realization inferred.

@@ -1,0 +1,4 @@
+resource credit margins and all genuine DI guards: exact
+actual left resource counts under every helper class: exact
+original compensated Gaussian estimates: exact rational lower bounds
+original mixed helper row and dyadic replacement: 607 exact residue controls

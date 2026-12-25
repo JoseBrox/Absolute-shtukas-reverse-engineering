@@ -1,0 +1,3 @@
+literal minus gate, true third-complement cutoff, and exact 1.44465 bound
+actual witness-row integer determinant and normalized-depth cost constants
+original named cylinder equation controls: 607 exact residue cases

@@ -1,0 +1,4 @@
+384 covered positive-T guards; 48 uncovered sharp endpoint guards
+Literal original six-column source identity verified without division
+30 primitive paid layer/unit controls
+No finite control is used as a realization of W or a native mixed rank.

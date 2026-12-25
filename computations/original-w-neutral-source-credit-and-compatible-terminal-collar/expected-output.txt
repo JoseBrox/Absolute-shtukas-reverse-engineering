@@ -1,0 +1,4 @@
+20 exact compensated and actual same-T/end-anchor endpoint guards.
+160 exact anchor quotient, carried ambiguity and strict-credit formula controls.
+120 exact finite same-source two-patch algebra controls.
+No finite control estimates a physical W kernel sum or a native AV image.

@@ -389,3 +389,29 @@ The [linear separated-grid bound](../../../research/foundations-rebuild/a-linear
 [The original head return and two routes to a common class](../../../research/foundations-rebuild/the-native-head-return-and-two-routes-to-a-common-class.md); [The exact six-grade return on the two original horns](../../../research/foundations-rebuild/the-exact-six-grade-return-on-the-two-original-horns.md).
 
 [The passive zero projection fixes the late output, not its scored fibers](../../../research/foundations-rebuild/passive-zero-projection-and-full-late-fiber-obstruction.md); [Passive kernel escape and an ordinary repair on selected late words](../../../research/foundations-rebuild/passive-kernel-escape-and-integral-repair-on-the-fixed-late-words.md); [Exact dyadic repair when all other original word labels are frozen](../../../research/foundations-rebuild/exact-two-clock-for-frozen-other-word-repair.md).
+
+[Three signed readouts on the original two-horn receiver](../../../research/foundations-rebuild/three-signed-readouts-on-the-original-two-horn-receiver.md).
+
+[Two disjoint native strips give exact dyadic repair with variable original words](../../../research/foundations-rebuild/two-disjoint-native-strips-and-variable-original-word-dyadic-repair.md); [Two ordered readers give the exact dyadic repair gate](../../../research/foundations-rebuild/two-ordered-readers-give-the-exact-dyadic-repair-gate.md).
+
+[Sparse passing pair covers and the two paid upper gaps](../../../research/foundations-rebuild/sparse-vertex-covers-and-the-two-paid-upper-gaps.md); [Two live sparse paths miss original upper ranges with no earlier hole](../../../research/foundations-rebuild/two-live-paths-miss-native-upper-ranges-with-no-early-hole.md).
+
+[Ordered helper cuts preserve the exact dyadic marked repair gate](../../../research/foundations-rebuild/ordered-helper-and-exact-dyadic-marked-repair.md); [Class budgets control helper credit on the original terminal repair](../../../research/foundations-rebuild/helper-credit-resource-gate-on-the-original-terminal-repair.md).
+
+[The paid uncovered head and sparse source compatibility](../../../research/foundations-rebuild/the-paid-uncovered-head-and-sparse-source-compatibility.md); [Covered original heads with no common paid terminal lift](../../../research/foundations-rebuild/covered-original-heads-with-no-common-paid-terminal-lift.md).
+
+[Releasing the original terminal label still leaves a measured low-grade obstruction](../../../research/foundations-rebuild/released-terminal-label-and-the-original-low-repair-obstruction.md); [The original zero graph detects a low repair obstruction](../../../research/foundations-rebuild/the-original-zero-graph-detects-a-low-repair-obstruction.md).
+
+[The coupled paid survivor filtration on the original sparse head](../../../research/foundations-rebuild/the-coupled-paid-survivor-filtration-on-the-original-head.md); [Three paid defects on one original full output](../../../research/foundations-rebuild/three-paid-defects-on-one-original-full-output.md).
+
+[A stricter full least lift on a common early path9 block](../../../research/foundations-rebuild/common-early-endpoint-and-strict-full-least-lift-on-path9.md); [A post-head index-three comparison with a conditional counted correction](../../../research/foundations-rebuild/actual-post-head-index-and-counted-endpoint-correction.md).
+
+[Neutral common-source credit on one original endpoint](../../../research/foundations-rebuild/the-neutral-common-source-credit-on-one-original-endpoint.md); [Nested original terminal retractions and the remaining collar](../../../research/foundations-rebuild/nested-original-terminal-retractions-and-the-remaining-collar.md).
+
+[A single summed cut and native certificate for the original high repair](../../../research/foundations-rebuild/a-single-summed-cut-and-native-certificate-for-the-original-high-repair.md); [Ordinary rank of the original marked summed repair](../../../research/foundations-rebuild/ordinary-rank-of-the-original-marked-summed-repair.md).
+
+[A joint source cap with the same four original selectors](../../../research/foundations-rebuild/a-joint-source-cap-with-the-same-four-original-selectors.md); [Physical overlap credit and the moving same-terminal obstruction](../../../research/foundations-rebuild/physical-overlap-credit-and-the-moving-same-terminal-obstruction.md).
+
+[One fixed original path with uniform prime-depth neutral credit](../../../research/foundations-rebuild/one-fixed-original-path-with-uniform-prime-depth-neutral-credit.md); [One fixed nested original geometry with all-prime collar loss](../../../research/foundations-rebuild/one-fixed-nested-original-geometry-with-all-prime-collar-loss.md).
+
+[One terminal crop controls the full least lift on a covered W head](../../../research/foundations-rebuild/one-terminal-crop-controls-the-full-least-lift-on-a-covered-w-head.md); [Terminal preimage coarea on one original neutral graph](../../../research/foundations-rebuild/terminal-preimage-coarea-on-one-original-neutral-graph.md).

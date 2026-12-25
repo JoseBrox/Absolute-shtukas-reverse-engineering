@@ -1,0 +1,3 @@
+EG OK: 15 reflected endpoint cases, original guarded score and roster constants.
+EG OK: full literal six-slot synthesis, unit anchor, actual q=7 to q=3 transfer, exact two-column Gram.
+Native crossing and the common real transport norm are not evaluated by these exact controls.

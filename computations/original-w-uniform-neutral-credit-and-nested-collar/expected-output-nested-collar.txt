@@ -1,0 +1,5 @@
+EF carried-collar controls
+exact affine geometry: 3 boundary/center controls, six pairs each
+literal full output: 1024 six-slot controls
+paid effective depth: 216 image-quotient controls at p=2,3,5,7
+same geometry for all depth sorts; native witnesses selected locally

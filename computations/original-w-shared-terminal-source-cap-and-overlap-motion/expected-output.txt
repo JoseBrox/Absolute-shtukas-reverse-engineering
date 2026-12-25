@@ -1,0 +1,4 @@
+EE actual same-selector shifted-X rational guards: 45
+EE true width upper 9/64; capacity 9/160 < (23/100)/4
+EE common native overlap seed: 1/45 <= lambda <= 2/3; standardized argument <= 10
+EE independent paid/kernel-sum algebra controls: 32

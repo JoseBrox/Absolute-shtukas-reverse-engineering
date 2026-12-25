@@ -1,0 +1,4 @@
+5 exact original-cube, covered-head and two-terminal-configuration phase controls.
+5120 exact literal paid-head row identities.
+128 exact sparse paid-image, split-quotient and one-edge capacity controls.
+No finite control asserts a native AV image or unrestricted gluing.

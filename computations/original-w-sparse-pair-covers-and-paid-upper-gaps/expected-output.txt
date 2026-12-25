@@ -1,0 +1,5 @@
+5 exact phase guards, mass-cube bracket, derivative and chord bounds.
+20979 exact original six-column lift controls over native residue clocks.
+75003 exact sparse-gap nesting controls; 3684 left splices, 4173 right splices, 486 paid middle-strip controls.
+117 exact uncovered path-collar controls.
+No finite control is used as a realization of W or an unrestricted mixed-head theorem.

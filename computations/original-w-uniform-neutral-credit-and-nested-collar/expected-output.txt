@@ -1,0 +1,4 @@
+252 exact grid kernel/inset corner controls; 3 held spectator endpoint controls
+Uniform normalized two-read and neck bounds checked with rational arithmetic
+980 regular paid-layer residue comparisons, including every tested depth at 2 and 7
+These controls do not evaluate native W image ranks or select a global lift.

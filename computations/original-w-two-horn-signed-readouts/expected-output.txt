@@ -1,0 +1,4 @@
+90 exact affine name checks; 3240 directed soft-clipping checks
+21 common-grade denominator controls; 324 graph-query image and explicit horizontal controls
+504 one-denominator identities (16 positive, 70 negative); 504 directed enclosures
+Signed spectral values not evaluated; no native W common class inferred.
