@@ -1,0 +1,3 @@
+Exact literal early rows/square completions, scalar controls: 1521 6
+Exact algebra-only determinant, strict and tensor-repeat cases: 160 160 24
+Native nonzero observer is from the actual AP28B paid-J witness, not these fixtures.

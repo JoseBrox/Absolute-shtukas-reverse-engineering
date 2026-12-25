@@ -3,7 +3,7 @@ title: "Absolute Shtukas: Equation-First Foundations"
 subtitle: "Reconstruction from equation scores and the mixed determinant"
 author: "Absolute Shtukas project"
 lang: en
-geometry: "hmargin=1in,vmargin=0.80in"
+geometry: "hmargin=1in,vmargin=0.70in"
 toc-depth: 2
 ---
 
@@ -504,3 +504,5 @@ The [linear separated-grid bound](../../../research/foundations-rebuild/a-linear
 [Name charges](../../../research/foundations-rebuild/name-charges-and-one-exchange-lower-177.md) give the first lower bound of 177 on the original roster. [Two-exchange capacity](../../../research/foundations-rebuild/two-exchange-capacity-exact-fixed-roster-178.md) rules out 44 on the first pair block. The unchanged paid graph gives 45, 76 and 57, so 178 is exact on this roster.
 
 [Four regular endpoints](../../../research/foundations-rebuild/actual-endpoint-compression-over-the-full-regular-w-drift.md) and any live special readings preserve the full simultaneous source over the original drift. [The distinct right-hull criterion](../../../research/foundations-rebuild/nearest-breakpoints-and-the-full-right-hull-criterion.md) tests what selected carried windows capture and what may still be missing. Neither glues independent pair witnesses.
+
+[Fixed active transport](../../../research/foundations-rebuild/fixed-active-transport-for-the-original-late-angle.md) makes the protected angle cost per target dimension independent of length in one supplied family. [The earlier observation](../../../research/foundations-rebuild/native-observer-credit-on-the-full-late-angle.md) improves the bound on the same full target. Neither theorem controls arbitrary active refinements.

@@ -1214,3 +1214,5 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 [Name charges](name-charges-and-one-exchange-lower-177.md) give the first lower bound of 177 on the original roster. [Two-exchange capacity](two-exchange-capacity-exact-fixed-roster-178.md) rules out 44 on the first pair block. The unchanged paid graph gives 45, 76 and 57, so 178 is exact on this roster.
 
 [Four regular endpoints](actual-endpoint-compression-over-the-full-regular-w-drift.md) and any live special readings preserve the full simultaneous source over the original drift. [The distinct right-hull criterion](nearest-breakpoints-and-the-full-right-hull-criterion.md) tests what selected carried windows capture and what may still be missing. Neither glues independent pair witnesses.
+
+[Fixed active transport](fixed-active-transport-for-the-original-late-angle.md) makes the protected angle cost per target dimension independent of length in one supplied family. [The earlier observation](native-observer-credit-on-the-full-late-angle.md) improves the bound on the same full target. Neither theorem controls arbitrary active refinements.

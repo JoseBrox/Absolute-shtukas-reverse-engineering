@@ -1,0 +1,4 @@
+AP28H immutable inputs and 324 fixed native corridor bound checks; debit < 33/8000 of mu.
+AP28H unchanged six rows, literal section and first-3 digit: 1458 finite arithmetic controls.
+AP28H 45 fixed-graph Schur identities, subspace monotonicity and 45 exact tensor determinant checks.
+AP28H projected log-tail localization control: discarded graph spill is not charged.

@@ -515,4 +515,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [Four regular endpoints](actual-endpoint-compression-over-the-full-regular-w-drift.md) and any live special readings preserve the full simultaneous source over the original drift. [The distinct right-hull criterion](nearest-breakpoints-and-the-full-right-hull-criterion.md) tests what selected carried windows capture and what may still be missing. Neither glues independent pair witnesses.
 
+[Fixed active transport](fixed-active-transport-for-the-original-late-angle.md) makes the protected angle cost per target dimension independent of length in one supplied family. [The earlier observation](native-observer-credit-on-the-full-late-angle.md) improves the bound on the same full target. Neither theorem controls arbitrary active refinements.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.
