@@ -1,0 +1,2 @@
+269 exact one-axis depth/normalized-ideal controls and 793 external-axis restriction controls PASS.
+Actual named Q-plane normalization and original strict W width bounds PASS; no finite W metric presumed.

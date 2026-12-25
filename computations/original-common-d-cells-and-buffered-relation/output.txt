@@ -1,0 +1,2 @@
+780 balanced covariances, 189 exact affine area inequalities, and 400 shared-grade interval/strict-buffer checks PASS.
+Original CM strict right margins follow with exact rational brackets; positive Gaussian ranks are proved analytically.

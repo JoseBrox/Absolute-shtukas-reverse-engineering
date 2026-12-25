@@ -1,0 +1,2 @@
+4750 exact anchored W coefficient corrections; 300 previous-kernel/effective-clock controls; 1820 gap-width tests PASS.
+Original strict neck inclusion holds with rational bounds; native total support is proved, not simulated.

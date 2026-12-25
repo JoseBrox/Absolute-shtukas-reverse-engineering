@@ -1,0 +1,2 @@
+3072 component-gap tests; 1536 exact kernel-capacity identities (30 strict).
+Genuine unit detectors on a single source line repeat h−1 digits, not independently.

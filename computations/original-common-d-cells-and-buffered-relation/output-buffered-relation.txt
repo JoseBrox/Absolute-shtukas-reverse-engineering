@@ -1,0 +1,2 @@
+CS controls: 78 exact core/outer buffers on two cells; original margin bounds PASS.
+7522 literal-row residue controls at 8 depths; fresh zero lift exists pre-grade, raw image unchanged.

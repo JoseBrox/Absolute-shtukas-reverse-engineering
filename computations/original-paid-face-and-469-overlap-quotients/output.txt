@@ -1,0 +1,4 @@
+32 exact pure score-mask tests; 13 admitted full columns on the actual named face.
+120 roster/prime/depth identities with the same unimodular paid-base witness.
+Covariance determinants base/first/second/joined/complete: 1,316,23,2484,29624
+Independent relative determinant product 7268; exact joined/complete volume-square ratios 79/27,79/322.

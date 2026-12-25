@@ -1,0 +1,2 @@
+72 exact joint-graph Tor/cokernel and marked-grade controls.
+Unsaturated D differs from ambient residue; fixed spectator quotient norm cancels in coefficient ratio.

@@ -1,0 +1,2 @@
+252 exact synchronized common-total window bins and primitive-tail endpoint controls.
+432 exact coupled-vs-independent inherited real norm controls (80 equality cases).

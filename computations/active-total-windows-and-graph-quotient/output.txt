@@ -1,0 +1,2 @@
+1372 exact paid/unpaid depths and discarded-cokernel controls; 455 interval-family union/intersection controls PASS.
+Native raw quantile argument has distinct positive components; rational staircase bookkeeping only.

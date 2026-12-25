@@ -1,0 +1,2 @@
+13747 exact anchored three-row raw tests, including 360 nonzero same-slot repairs.
+81 actual BN coefficient-tuple controls, reference-unique paid observables and nonzero mod-9 A shift algebra PASS.
