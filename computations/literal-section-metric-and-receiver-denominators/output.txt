@@ -1,0 +1,2 @@
+counting-pullback: 102 integral matrices, 3 paired shear controls; exact primal/adjoint radicals and Jacobians PASS
+sharp partial identity, mod-3-zero real leakage, weighted failure, global quotient scaling PASS

@@ -1,0 +1,2 @@
+Finite integral controls: 412 exact CRT, nearest-entry and Cauchy--Binet volume tests.
+Nonzero mod-3 leakage precludes agreement at all depths of any other prime on the same integral map.

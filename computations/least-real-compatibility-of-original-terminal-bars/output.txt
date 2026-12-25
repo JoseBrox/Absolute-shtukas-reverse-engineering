@@ -1,0 +1,3 @@
+Exact paid coefficient and weighted Cauchy cases: 5
+Full constrained Gram block tests with mixed target coordinates: 24
+One-way projector hostile positive-form checks: 40

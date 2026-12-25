@@ -1,0 +1,2 @@
+15 index-two obstructions; 35 index-four subgroups, 15 triple-visible sectors (6 singleton triples); 240 Walsh minors PASS.
+36 literal forward fiber tests; exact raw tap quotient, mod-3 crossing, common real metric, and obstruction to preserving all readouts PASS.

@@ -1,0 +1,3 @@
+24 integral marked fixtures; 144 exact source Gram and quotient checks.
+1008 exact ambient prime-depth quotient sizes; 144 paid projected index controls.
+7 exact near-parallel sharpness controls; no finite fixture models the original Gaussian rank law.

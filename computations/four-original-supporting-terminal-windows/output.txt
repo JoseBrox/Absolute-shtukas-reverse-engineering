@@ -1,0 +1,3 @@
+Independent full-image/pure-carrier exact residue tests: 180
+Deletion/paid-depth membership controls: 24
+True late column versus common zero-carried comparison: checked mod 2,3,4,7,9,27

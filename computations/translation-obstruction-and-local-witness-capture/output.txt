@@ -1,0 +1,2 @@
+8208 exact original tap translations; 84 integral Walsh rows remain a basis mod 3.
+Single-character zero-triple obstruction and sharp repeated-character crossing at ranks 1, 2, 3: PASS.

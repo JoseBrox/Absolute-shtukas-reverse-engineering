@@ -1,0 +1,2 @@
+Finite controls only: 80 exact rank-two captures in native-form flags, all paid/late residues checked.
+1600 alternating projection-word strict-filtration nilpotence controls PASS.

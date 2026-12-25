@@ -1,0 +1,4 @@
+Exact overlap-selector/composition tests: 112
+Actual paid-lattice spill and corrected selector controls: 112
+Ordered products checked against first lost late-axis formula: 112
+Exact 2+2 pairwise-feasible/joint-infeasible tolerance inequalities: OK

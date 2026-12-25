@@ -1,0 +1,1 @@
+{"characterCosets":12783,"nontrivialTriplesByN":[0,15,273],"literalCoordinateControls":60,"actualMerge":"[[2,0,2],[1,1,-1]]","rawModulo2Complement":false,"retainedThreeTapArrows":false}

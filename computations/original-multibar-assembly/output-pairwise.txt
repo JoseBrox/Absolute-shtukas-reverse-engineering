@@ -1,0 +1,2 @@
+64 exact simultaneous first-3 witness controls; 72 complete full-matrix pairwise tolerance certificates.
+Shared three-axis obstruction, candidate constants and perturbation margins certified exactly.
