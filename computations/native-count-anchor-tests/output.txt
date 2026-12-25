@@ -1,0 +1,9 @@
+$ python3 verify.py
+CF: 1,988 exact rational native residual and nuisance guards
+CF: 67,756 named-word sorting checks; 360 count families; 7,560 fixed affine-cap checks
+CF: 4 essential true square readings retain a common literal anchor; one-count opposite example has none
+CF: 1,296 exact integer tensor terms, one pure anchor per full line expansion
+$ python3 verify-opposite.py
+CF: 99 true integer spectator and overlap bounds; 16 pure score headroom controls
+CF: 14 proper common families, 28 full coefficient expansions; all four have no pure anchor
+CF: exact omitted primitive multiple 9, 20 independent prime/depth annihilator controls

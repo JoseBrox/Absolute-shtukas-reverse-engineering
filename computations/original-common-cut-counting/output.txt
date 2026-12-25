@@ -1,0 +1,11 @@
+=== Original common-target forest ===
+7 actual mask fixtures and 129 exact native coefficient sections passed
+109629 ordinary basis lifts, 41 independent Bareiss unit determinants
+2580 absolute prime/depth caps and 176 literal forbidden-unit controls
+80 exact prescribed pair changes, 375 primitive changed source directions
+=== Counting cost on the primitive line ===
+true narrow-left and strict right margin bounds: PASS
+three original k=2 CD pair masks and exact full-word repair costs: 24 29 24
+common line cost squared 37; literal whole-target forest remains unimodular
+distinct row-choice integer-minor tests: 60
+exact counting-line replay: PASS

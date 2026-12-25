@@ -1,0 +1,14 @@
+=== Native summed-score masks ===
+exact physical cutoff and no-spill margin bounds: 15 arities, k up to 10000
+literal joint endpoint sign tests: 16392
+centered common mask: balanced at even k, empty at odd k
+noncentered k=3 masks: 5 minus / 4 plus / one common (+,-,+)
+direct primitive-line residue clock checks: 270
+exact original many-switch masks: PASS
+=== Cubical coefficient lattice ===
+exact parity cutoff and support margins: 9 tested k
+noncentered 3-marker native singleton mask: exact
+literal untransformed full coefficient edge checks: 128
+independent finite span comparisons: 41193; explicit tree checks: 2160
+primitive empty-mask line clocks: 72
+exact cubical marker replay: PASS

@@ -1,0 +1,8 @@
+$ python3 verify.py
+CC true boxed optional tags L (False, True) (True, True) (False, True)
+CC true boxed optional tags R (True, True) (True, False) (True, False)
+CC true boxed optional tags H (False, True) (True, False) (False, False)
+72 exact overlap score-corner controls passed
+exact full literal ordinary sections, h repairs and pair energy constants passed
+1536 exact mixed-section parity determinant/actual pair-bound controls passed
+105 exact same full target raw and hostile first/deep tests passed

@@ -1,0 +1,8 @@
+== Anchored gluing: verify-anchored.js ==
+{"k4":[[1,11,76,5],[2,5,70,11],[3,3,68,13],[4,11,76,5],[5,6,71,10],[6,3,68,13],[7,1,66,15]],"liftChecks":567,"capChecks":210,"growingChecks":45052}
+
+== Three-window obstruction: verify-obstruction.py ==
+Actual-mask arithmetic: 16380 vertices (k=1..12); all three pairs anchored, no triple corner.
+Whole coefficient synthesis: 15 original-word pair expansions (k=1..5); primitive line and scalar exact.
+Finite scalar controls: 79068 residues enumerated at 2, 3, 7; exact 3^(k+1)-annihilator.
+Rational terminal-bracket, margins, active high-input threshold, and three no-spill inequalities checked.
