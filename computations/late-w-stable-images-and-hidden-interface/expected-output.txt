@@ -1,0 +1,3 @@
+Exact three-frame arithmetic controls: 1440 fresh, 416 rejected, 224 alternate kept witnesses.
+100 ordinary 3Z³ controls; original two-channel recovery determinant 1.
+No original word model, leakage positivity, or real Gram simulated.

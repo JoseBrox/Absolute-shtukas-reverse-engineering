@@ -1,0 +1,4 @@
+literal W all-row wedge: exact over Z
+branch gains: exact shared 2(x-X) and unchanged pair multiset
+sparse original-word transport and equivariant denominators: exact
+selected sum quotient: exact all 16 small prime-depth/location checks

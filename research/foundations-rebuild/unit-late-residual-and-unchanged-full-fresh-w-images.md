@@ -1,0 +1,111 @@
+# The unchanged prime image and a unit readout of the late W residual
+
+**AP27DI.**
+
+**Abstract.** On the same original full late three-row target, sufficiently small genuine whole-right-score raises preserve both the ordinary image and the directly fresh image at every prime depth. Only the first \(3\)-residue of the actual mixed earlier projection of the second row restricts the directly fresh image at \(3\); its size is not asserted positive. A third physical opposite-pair projection recovers both earlier output rows from the high residual by a determinant-one integral readout. Neither the unit recovery nor the arithmetic stability determines whether the hidden part of the late real least lift changes.
+
+On the exact fixed late CY three-row W target, sufficiently small genuine whole-right-score raises preserve both the ordinary common image and the directly fresh image at every prime depth. The entire directly fresh test at 3 is the first digit of the single mixed earlier projection \((\pi_{u_0}-\pi_{a_0})y_2\). That stability does **not** make the remaining two real directions disappear after subtracting the forced low literal patches. A third, genuine original opposite-pair projection reads back those two late rows from the high residual **by a unit integral map**. In particular the high residual has the entire two-row rank, not just a possible small spill rank. This is native arithmetic and output recovery, not a proof of a nonzero least-gain change: the companion gives the exact remaining real adjoint test in the one supplied source form.
+
+## 1. Actual fixed late target and the ordinary kept frame
+
+Use CY §1's exact genuine four CM W readings, unchanged original right \(2+\) filler band \(F\), recalibrated true left1 band \(L\), and primitive product \(G=F^{\boxtimes(N-1)}\boxtimes L^{\boxtimes N}\). All original complete competing words, their original six right and four left coefficient names, both original summed tests, and the full synthesis \(\Phi\) are present. The right compensation keeps the same original filler-dependent \(\tau\in[3s/4,5s/4]\), \(s=\delta_0/100\), with CY's true mark displacement \(\delta_0<\Delta/100000,\ \Delta=\sigma/48000\). Nothing is changed on the left. At each reading allow a genuine raise \(0\le \epsilon_\theta\le\delta_0/2\) of its **whole original right sum** threshold, not a change of its score, an independent slot test, or a new W compensation. We compare these guards to zero on the same live family. If different live windows in common active \(D_{\rm act}\) are used, work on each genuine disjoint total cell and retain the same globally live reference \(\theta_*\); all statements respect the resulting primitive direct sums (CU §2). No independence of mixed-frame leakage from the total is used.
+
+Keep the exact CY true terminal band
+\[
+  I_0=\{t_0+11\Delta/20\le S_2\le t_0+23\Delta/40\}
+\]
+in its original \(S_1,S_2\) frame. On the active-times-\(G\) carrier let \(M\) be the actual kept **earlier** primitive interval object: keep \(\lvert S_1\rvert\le8\sigma\) in the \(S_1,S_3\) frame and omit the actual radius-\(2\delta_0\) collars at \(\ell=-S_1=a_0,u_0\), with the same \(G\). All its defining cuts lie in that same earlier frame and commute there. Thus \(M\) and each split by a further earlier cutoff are sums of genuine primitive same-frame interval pieces. Put \(Z=(I_0\boxtimes G)\cap M\) **ordinarily**, before reducing. This is CY's exact primitive ordinary trim, not a fresh intersection of the two opposite frames. Its positive native rank and the strict literal positive support of \(3Z^3\) are as in CY. Write \(Z_h,M_h\) for the corresponding ordinary ambient reductions at the current \(p,h\), not independently selected modular inputs. The architecture permits recording the original total cell on all these objects by the same native split. The marked full output target is \(Y=\mathcal T(Z^3)\), where the independent three active coefficients are read literally, and all passive coefficient factors are the original \(b_2\) and \(e_1\) insertions. These passive coefficient insertions are primitive and are read back by the actual \(e_2^*,e_1^*\); all three rows stay marked.
+
+Let \(\pi=\pi_{a_0},\lambda=\pi_{u_0}\) be the actual earlier \(P/R\) projectors on the same ordinary carrier, with \(\pi\lambda=\lambda\pi=\pi\), and \(J=\lambda-\pi\). They preserve \(M\), its exact ordinary reductions, and the actual total split. They need not preserve \(I_0\) or \(Z\). These same earlier operators on \(M\) equal those at the corresponding reference levels when restricted to the kept splits, by the omitted collars. All support statements below follow from the true named path with those margins. The earlier or middle grades of an allowed kept amplitude have slack at least \(\delta_0\) before the residual \(\tau+\epsilon_\theta\le(1/80+1/2)\delta_0\); the true terminal later band and the earlier inclusion for \(3+\) have more slack. The original left1 score passes in its own unchanged calibrated physical band.
+
+## 2. Exact full competitor images before and after each guard
+
+In every actual word after the fixed tag-preserving original collapse of BQ §1, the necessary active right residual at a live reading is at least \(\tau+\epsilon_\theta>0\): the retained right \(e_2^*\) coefficient names \(1+,2+,2-\) have maximum score at literal \(2+\) in true \(F\); left \(e_1^*,L\) is unchanged. The actual active \(3-\) still uses \(S_2\); the proof applies the genuine wordwise projection and subsequently the original unshifted strict reference maps. These termwise necessities hold for **all** competing complete words and after reducing each actual source; we do not assert strict injectivity over a fresh module. Conversely, every admissible six-tuple below re-expands with the unchanged literal passive words, which attain the stated right residual and pass left1. The source constraints are the strongest actual guard tests on each common word, not independent intersections of separately synthesized images.
+
+In the original three rows the tag-preserving collapsed synthesis is
+\[
+ y_1=A+B+C+E,\qquad y_2=2A+C+D,\qquad y_3=C+3E+F'.
+ \tag{1}
+\]
+The true terminal reference readout on \(y_3\) returns \(W=\rho_{t_*}y_3=0\), because \(Z\subset I_0\) in its own genuine terminal frame and \(I_0\) lies strictly late. BQ (3) forces the following entries even directly fresh, without division:
+\[
+ A=\pi(-3y_1+2y_2),\quad C=\lambda y_2-2A,\quad
+ D=y_2-\lambda y_2,\quad F'=y_3,\quad x=y_1-A-C .
+ \tag{2}
+\]
+Indeed their actual unshifted earlier maps can be evaluated at the centers on these marked inputs by the omitted collars. The remaining exact equations are
+\[
+        3E=-C,\qquad B+E=x,\qquad 3\pi x+\pi C=0 .
+ \tag{3}
+\]
+The last equation is an identity of (2) using nesting: \(\pi C=\pi y_2-2A\), so \(3\pi x+\pi C=3\pi y_1+A-2\pi y_2=0\). Both \(C\) and \(x\) lie in \(M\) (or \(M_h\)), and \(C\in\lambda M\). In the torsion-free ordinary sort, (3) necessarily has unique \(E=-C/3\), \(B=x-E\) on the already admitted slice. This expression does not divide arbitrary target residues by \(3\).
+
+For necessity in a directly fresh slice, (1)–(3) give \(C\) in the actual ambient multiple \(3X_h\) of the physical active-times-\(G\) carrier. Since \(M_h\) is a genuine split summand in its own original earlier frame, there is an ordinary idempotent onto \(M\) whose reduction fixes \(C\). Applying it to an ambient preimage under \(3\) gives \(C\in3M_h\), not merely divisibility after a quotient. The ordinary primitive split gives the same implication before reduction. Conversely assume \(C\in 3M_h\). Take a preimage \(E_0\in M_h\) of \(-C\) under \(3\), and project by \(\lambda\); this preserves \(3E_0=-C\) and places \(E_0\) in the actual reduction of \(\lambda M\). Set
+\[
+               e=\pi x-\pi E_0,\qquad E=E_0+e,\qquad B=x-E .
+ \tag{4}
+\]
+Then \(3e=0\) by (3), \(e\in\pi M_h\subset\lambda M_h\), and \(B\in(1-\pi)M_h\). These are actual reductions of the two stated ordinary kept subobjects, because the splits in \(M\) are genuine same-frame primitive splits; this step does not form a fresh kernel of an oblique intersection. The kept \(\lambda M\) lies sufficiently early to admit the actual \(3+\) cut at every guard, and the kept \((1-\pi)M\) passes the actual \(1-\) cut at each guard by its radius-\(2\delta_0\) collar. The other four forced entries in (2) are kept in their genuine margin-bearing slots, and \(F'\) is actually terminal late. Every entry therefore has an ordinary representative in its actual guarded source slot. Attach literal \(2+\) fillers and left1 to each such entry, using the original primitive factors. This gives one directly fresh full lift, as reduction of a tuple of ordinary **admitted sources**. The resulting ordinary output need not be the chosen ordinary representative of \(y\); its residue is exactly the required marked \(y\). Ordinarily when \(C\in3M\), the same argument works without the torsion correction (it vanishes); all entries give the actual chosen ordinary \(y\). This proves the equivalence in both sorts against all original competitors.
+
+Now \(C=6\pi y_1+(\lambda-4\pi)y_2\) gives
+\[
+             C \bmod 3=(\lambda-\pi)y_2\bmod3=J y_2\bmod3 .
+ \tag{5}
+\]
+At \(p\ne3\) multiplication by \(3\) is a unit, so there is no restriction on the directly fresh full \(Z_h^3\). At \(p=3\), \(3M_h\) is exactly the kernel of ordinary level-one reduction of the **primitive** \(M_h\); this follows from its true split in the original carrier and the ordinary multiplication rule, not from a model of random scores. Thus the directly fresh test for **every** \(h\ge1\) is \(J(y_2\bmod3)=0\) in the actual \(J M\) receiver. All reductions of \(Z_h\) onto \(Z_{3,1}\) are surjective because they are ambient reductions of the same ordinary \(Z\). In particular the missing length inside \(Z_h^3\) is exactly
+\[
+              w_{3,1}\bigl(J Z_{3,1}\bigr) ,
+ \tag{6}
+\]
+the first-depth length of the actual image, with no saturation; it is independent of \(h\), the source guards, and the number of cuts. It is not asserted positive. At other primes the missing length is zero. On total cells it is the direct sum of the corresponding actual images by CU, not a probability assertion about \(J Z\).
+
+For the separate test "ordinary common-target slice and then reduce", the ordinary local condition is \(C\in3M\), and once admitted the unique strict tuple works at every guard. In the native ordinary \(3\)-local tower that condition is exactly the stated ambient first-residue condition in \(M\), since \(M\) is a primitive split. Given any directly fresh admitted \(y_h\), take ordinary representatives in the original \(Z^3\); the condition (5) depends only on their same first residue, so they already pass the ordinary condition. Away from 3 use the literal ordinary \(3Z^3\) lower source: multiplication by \(3\) on the marked \(p^h\) residue is a unit, so that one unchanged ordinary lattice already covers all target residues, without asserting a global division operator. Consequently on **this fixed target** the directly fresh image does agree with the ambient reduction of the ordinary slice, for the explicit reason just proved; this is not a general interchange of intersection and reduction, or equality of the ordinary-reduced and direct fresh sets of source lifts. The possible torsion correction in (4) remains a source ambiguity.
+
+## 3. Third opposite-pair readout: the high residual keeps both earlier rows
+
+Define an actual projector on the same physical active factor by
+\[
+           \Omega:Q(t_*)\oplus R(-t_*)\longrightarrow Q(t_*) .
+ \tag{7}
+\]
+Here \(Q(t)=U_2(t),R(t)=U_3(t)\) are the original individual physical paths. This complementary split is not extrapolated from separate Gaussian sign statements in the first two frames. On the actual original four-letter pair take \(x_2=y,\ x_3=x+y\) over \(\mathbf F_2\), which is itself one balanced independent-bit frame (with any unused original bits padded by zero weights). In this **third** frame the original two literal paths with weights \((1,-1)\) are opposite. Their identification as those very \(U_2,U_3\) at all levels follows from the companion-independent physical path in AP-007.20d §1 and AP-007.25p §1 (same actual intermediate partition, including the raised path). The true AP-006.14d §6 nonconstant opposite-cut rule at \(t_*\) and \(-t_*\) gives (7) by addition in the ordinary geometry and after each ordinary reduction. This is exactly the two named original subobjects on the carrier BQ uses, not another same-rank model. Keep \(\Omega\boxtimes1_G\) on the actual passive factors, denoted again by \(\Omega\); the graph and its inverse split retain their exact primitive disjoint product as in AP-007.5c. Any common total restrictions use the same common bit total in the third frame, by the same sum-of-two-bit path (or simply act on the unrestricted carrier and read the stated images). We never replace the earlier \(\pi,\lambda\) or the terminal \(\rho\) by \(\Omega\) as support projectors.
+
+Use the actual companion low literal cutoff at score at most \(\sigma/5\) for each active tag, with each tag in its own original frame, on the six explicit literal words with the same \(G\). Call its ordinary endomorphism \(P_{\rm lit}\); on the admitted tuple all cap conditions of that companion are already present. The complement denotes the true remaining high part, not some chosen metric normal. Write \(A_{\rm hi}\) for the high part of \(A\). The following facts use only genuine support inclusions and true earlier primitive projections.
+
+- The low \(1+\) part of \(A\) has \(S_1\le \sigma/5-a_*\) and is inside the **same-frame** \(R(a_*-\sigma/5)\), hence inside \(R(-t_*)\). The low \(2+\) part of \(C\) is likewise inside \(R(u_*-\sigma/5)\subset R(-t_*)\). Boundaries have zero native lengths as in the actual opposite rule. The entire \(B,D\) lie in \(R(a_0),R(u_0)\), respectively, hence their low parts, taken in the same frame, are also in \(R(-t_*)\).
+- The entire \(3+\) amplitude \(E\) is in \(P(u_0)\); its genuine active score is at least \(t_*-u_0>.25\sigma>\sigma/5\) by the true \(u,t\) brackets. It is entirely **high**, also for the fresh kept choices in (4). The entire \(F'=y_3\) is **low** in its genuine terminal frame, since \(S_2-t_*\le23\Delta/40+\delta_0<\sigma/5\), and is fixed by \(\Omega\).
+- \(\Omega\) fixes each \(y_j\) on \(Z\); and on the whole active carrier
+\(\Omega\pi=\Omega\lambda=\Omega\), because each discarded part is in its named \(R(a_0)\) or \(R(u_0)\) contained in the actual kernel \(R(-t_*)\). These are ordered absorption identities, not commutation or simultaneous orthogonality.
+
+It follows directly from (2) and \(B+E=x\), **without** dividing any modulus, that
+\[
+ \begin{split}
+       \Omega A_{\rm hi}&=-3y_1+2y_2,\\
+       \Omega C&=y_2-2(-3y_1+2y_2),\\
+       \Omega E&=\Omega x=-2y_1+y_2 .
+ \end{split}
+ \tag{8}
+\]
+The \(2\times2\) matrix in the first and last lines has determinant \(1\): the inverse gives \(y_1=\Omega A_{\rm hi}-2\Omega E,\ y_2=2\Omega A_{\rm hi}-3\Omega E\). These two original high word **readouts** therefore recover the two marked late rows integrally, at every ordinary depth and directly fresh whenever the kept literal witness (4) is chosen. Although that witness need not be unique, the two readings (8) are forced for it by \(\Omega B=0\) and need no division by \(3\). In the ordinary reference lift \(U\) of CY (and its reductions) the tuple itself is fixed, so the high residual map is a specified linear map. We do not assign an ordinary reference division to arbitrary unadmitted fresh residues. All graphs are on the same original padded words, common fixed \(G\), and literal passive coefficients, not on independent generic and residue representatives.
+
+There is also a full-synthesis version, which does not confuse the persistence of source tags with correctness of the remaining output. On all these literal tuples \(P_{\rm lit}\) contributes only the low five earlier amplitudes killed by \(\Omega\), plus the whole true \(F'=y_3\) in the original third active row. Consequently apply \(\Omega\) rowwise after actual full synthesis, with the original passive coefficient readout (identity on the prescribed tensor coefficients), to obtain
+\[
+           \Omega^{\oplus3}\,\Phi(1-P_{\rm lit})U(y)
+                        =(y_1,y_2,0) .
+ \tag{9}
+\]
+The same result is read from any kept freshly reconstructed literal lift of an admitted \(y_h\), with the physical high partitions on its actual ordinary reductions. Formula (9) is a literal inverse on the high residual's marked output directions. In any faithful finite common realization of the named diagram, the high residual on the real span of the ordinary \(3Z^3\) therefore has image **exactly** \(2\dim Z\): it depends only on the two earlier rows, and its actual rowwise recovery is injective on their full independent span. The square of a norm, a change rank, and the native generic rank of a scalar score have not been identified. No assertion of ambient primitivity of the paid target is made merely from this recovery.
+
+## 4. Consequence for the real endpoint test and its remaining missing input
+
+The genuine low patch of the companion is forced on all competing full real lifts. When the single supplied CY form is also orthogonal on those literal own-frame patches, subtracting it gives an exact additive terminal lane and reduces least variation to the **actual** high residual. Equation (9) shows that the remaining residual is not intrinsically lower-rank on this late three-row chart: it represents every one of the two earlier rows, with exact ordinary and modular marks. In any stipulated same-form metric test those two rows may be used as the integral coordinates on that residual without a further conductor. The raw images (6) remain exactly fixed under the guard, so cannot report whether the real Schur gain changes.
+
+Neither the presence of the injection (8), nor a nonzero hidden kernel witness on a different earlier CM target, proves that any actual hidden removed direction has nonzero pairing with the late target's true least lift. Conversely the actual third-pair output map \(\Omega\), or the vanishing of a hidden readout after it, does not make that hidden direction orthogonal in the source norm. Its adjoint in the supplied form is additional data. The remaining real test is precisely the companion's \(T^*L_1\) on the **full** \((y_1,y_2,0)\) residual, using actual old/strict word synthesis, the hidden omitted source normal, and the actual tighter full image. If the literal patches are oblique, ordinary (8)–(9) still hold but their real norm decomposition requires the extra hypothesis identified there. No unconditional sign or quantitative positive lower bound for this hidden least gain, no true finite original full-word realization, and no new canonical metric are claimed.
+
+**Exact replay and sources.** Pinned CY 7b9a5d320fa934d978f7ec1be70e29cc71674c961cb2aa68ce0329925abe5888 §1 (fixed actual late target, collars and bands); CM staged 282e8356d546c69a0127f134130d1088f5b5e361b25bec8c293c50f585473168; BQ nonpublic exact c6c387a9b9be070213b53901f7e74502bec67cd7c0ac62030e2dbe55323a1688 §§1–2 and (3) (true collapse against all complete words); CU exact 4d078df01e7e20441ea34572bb8711ddf999164882be4dba09660ec11e1d55ea §2, common active total; exact companion 01ec14aff1ccea31af8262fdfa87ca5306e0142071bb07f8e1804d92e963ba4e (small guards, forced low patches and genuine hidden adjoint); original AP-007.20d §1 and AP-007.25p §1 (all thresholds of the same three actual physical paths), AP-006.14d §6 (true opposite one-frame rule), AP-007.5c (actual primitive products). The checker verifies the exact coefficient identities, original redirection equations, fresh support choices and unit matrix under an oblique three-frame arithmetic control, not a faithful original word model, a positive leakage of \(JZ\), or a physical norm. 
+
+## Publication navigation and replay
+
+- Immutable original inputs: [W §1](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a15c06d1d6b1f96e61b7942ed9d9d34381403875/research/foundations-rebuild/ordinary-clocks-on-a-nonfactorized-prime-aperture.md#1-three-moving-original-marks-and-the-compensating-profiles), [AP-007.20d §1](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d743baabc9bc9ad42b7d261fa29a8ff34f6f3d8e/research/foundations-rebuild/rational-projective-heights-inside-one-row.md#1-integral-coordinates-from-three-physical-paths), [AP-007.25p §1](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d743baabc9bc9ad42b7d261fa29a8ff34f6f3d8e/research/foundations-rebuild/why-original-magnitude-cuts-do-not-align.md#1-statement-and-normalization), [AP-006.14d §6](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d743baabc9bc9ad42b7d261fa29a8ff34f6f3d8e/research/intrinsic-comparison/ordinary-reductions-from-positive-volumes.md#6-recovery-of-the-balanced-comparison) and [AP-007.5c §1](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d743baabc9bc9ad42b7d261fa29a8ff34f6f3d8e/research/foundations-rebuild/primitive-products-at-every-depth.md#1-statement). The physical path identification works in either companion frame at all levels; the opposite split and the primitive spectator product are the original ones.
+- The accepted CY, CM, BQ and CU sources pinned above remain staged provenance. No public main citation is inferred for those texts. The measured candidate concerns CY's actual fixed late chart, not DG's distinct earlier target.
+- The [forced-patch companion](forced-low-score-patches-and-the-late-hidden-adjoint.md) gives the additional orthogonality hypothesis and the full-synthesis adjoint test for the actual hidden omissions. The [same-landing replay bundle](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/computations/late-w-stable-images-and-hidden-interface/README.md) checks the unit identities and finite marked coefficient control; it does not simulate the native image rank, prove it positive, or supply a physical norm.

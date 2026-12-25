@@ -1,0 +1,3 @@
+Literal row and passive coefficients; 19200 exact joint old/strict score corners.
+37 surviving left-budget two-port patterns: only double terminal ports can reach the old decoder.
+Native joint-strip ranks and inherited finite forms were not simulated.

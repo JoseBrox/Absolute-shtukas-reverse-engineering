@@ -1,0 +1,3 @@
+literal passive and active duals; exact normalized left/right margins verified
+five oblique complementary-frame controls; 8 rational incoming-tail checks
+native AV positivity, true metric and finite realization not simulated

@@ -1,0 +1,2 @@
+same signed strict source: both marked differences and primitive 6-error exact
+identical ordinary correction verified on 607 raw scalar controls

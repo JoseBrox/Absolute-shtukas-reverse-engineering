@@ -1,0 +1,3 @@
+1152 exact direct modular-image comparisons; 820 full literal reconstructions
+48 homogeneous kernel-length controls, all four original test primes
+Fixed full-row phase fixture: positive first-3 only; intermediate partly restored; far negative admits

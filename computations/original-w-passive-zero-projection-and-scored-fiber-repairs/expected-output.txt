@@ -1,0 +1,3 @@
+exact score budgets: five-word low admission, uniform P(0) exclusion, four-word high admission
+same-grade positivity bounds and two independent unit kernel readouts
+original coefficient and labelwise terminal obstruction: 25715 pair controls, 319 individual residues

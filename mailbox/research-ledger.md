@@ -822,3 +822,27 @@ The [linear separated-grid bound](../research/foundations-rebuild/a-linear-separ
 [Hidden original word kernels](../research/foundations-rebuild/hidden-original-word-kernels-and-the-full-least-lift-gap.md) and [The hidden least-lift interface](../research/foundations-rebuild/the-hidden-interface-in-the-original-w-least-lift-problem.md) make the distinction between the cropped problem and the full least problem in a supplied form.
 
 [Pooled original receivers](../research/foundations-rebuild/two-original-receivers-as-one-pooled-source-on-the-469-grade.md) and [The integral lift gap](../research/foundations-rebuild/fixed-word-record-pool-integer-least-gap.md) preserve the distinction between the ordinary pooled target, its real quotient, and the least integral lift of the same generator.
+
+[The unchanged prime image and a unit readout of the late W residual](../research/foundations-rebuild/unit-late-residual-and-unchanged-full-fresh-w-images.md); [Forced low-score literal patches in the original late W fiber](../research/foundations-rebuild/forced-low-score-patches-and-the-late-hidden-adjoint.md).
+
+[Full original three-row admission through zero residual](../research/foundations-rebuild/full-native-three-row-admission-through-zero-residual.md); [Negative residual changes the forced unscaled slots of one fixed full W output](../research/foundations-rebuild/negative-residual-full-row-unscaled-ambiguity.md).
+
+[A tail-safe native crossing gives static hidden least-lift gain on the true late W target](../research/foundations-rebuild/tail-safe-crossing-and-hidden-static-gain-on-true-late-w.md); [The actual terminal-filler escape on a marked late W row](../research/foundations-rebuild/terminal-filler-escape-for-the-original-late-w-row.md).
+
+[All three native pairs pass, but the original common output need not glue](../research/foundations-rebuild/all-original-pairs-pass-locally-but-the-full-source-does-not-glue.md); [Three genuine negative-residual readings defeat all pair tests on one full W output](../research/foundations-rebuild/all-three-original-pairs-pass-but-the-joint-source-fails.md).
+
+[A full-output separator for selected omitted terminal tails in the late W fiber](../research/foundations-rebuild/full-output-separator-for-omitted-late-w-escapes.md); [Where a tighter correction must move the original terminal filler](../research/foundations-rebuild/port-relocation-for-an-actual-discarded-w-word.md).
+
+[An exact native two-terminal-port decoder on the original first W row](../research/foundations-rebuild/joint-two-terminal-port-decoder-on-original-first-w-row.md); [Exact paid full-image tests on two original terminal-filler patches](../research/foundations-rebuild/paid-full-image-tests-for-two-compensated-terminal-word-patches.md).
+
+[A split-kernel test for four genuine compensated readings](../research/foundations-rebuild/split-kernel-obstruction-at-four-original-selectors.md); [The exact two-sided overlap obstruction after all native triple tests](../research/foundations-rebuild/the-two-sided-paid-overlap-quotient-after-all-triples.md).
+
+[Actual mixed-location compensation on the fixed late W fiber](../research/foundations-rebuild/actual-mixed-location-compensation-and-the-late-fiber.md); [Uniform integral transport of actual mixed-location contrasts](../research/foundations-rebuild/uniform-integral-transport-of-actual-mixed-location-contrasts.md); [One unchanged ordinary correction for all prime depths](../research/foundations-rebuild/one-ordinary-correction-for-all-prime-depths.md).
+
+[No scalar score-and-total mask separates the two original terminal horns](../research/foundations-rebuild/linear-physical-rectangle-rank-and-no-borel-horn-separator.md); [A true terminal support projector and the failure of finite earlier-score masks](../research/foundations-rebuild/a-native-tail-projector-with-no-finite-score-mask-descent.md).
+
+[A native passive Gram obstruction on the fixed late W marks](../research/foundations-rebuild/native-passive-gram-obstruction-on-the-fixed-dp-late-marks.md); [Three literal insertions obstruct isometric transport into the full output](../research/foundations-rebuild/three-literal-insertions-obstruct-output-count-transport.md).
+
+[The original head return and two routes to a common class](../research/foundations-rebuild/the-native-head-return-and-two-routes-to-a-common-class.md); [The exact six-grade return on the two original horns](../research/foundations-rebuild/the-exact-six-grade-return-on-the-two-original-horns.md).
+
+[The passive zero projection fixes the late output, not its scored fibers](../research/foundations-rebuild/passive-zero-projection-and-full-late-fiber-obstruction.md); [Passive kernel escape and an ordinary repair on selected late words](../research/foundations-rebuild/passive-kernel-escape-and-integral-repair-on-the-fixed-late-words.md); [Exact dyadic repair when all other original word labels are frozen](../research/foundations-rebuild/exact-two-clock-for-frozen-other-word-repair.md).

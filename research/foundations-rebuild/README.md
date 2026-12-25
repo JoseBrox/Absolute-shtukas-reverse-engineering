@@ -645,3 +645,27 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 [Hidden original word kernels](hidden-original-word-kernels-and-the-full-least-lift-gap.md) and [The hidden least-lift interface](the-hidden-interface-in-the-original-w-least-lift-problem.md) make the distinction between the cropped problem and the full least problem in a supplied form.
 
 [Pooled original receivers](two-original-receivers-as-one-pooled-source-on-the-469-grade.md) and [The integral lift gap](fixed-word-record-pool-integer-least-gap.md) preserve the distinction between the ordinary pooled target, its real quotient, and the least integral lift of the same generator.
+
+[The unchanged prime image and a unit readout of the late W residual](unit-late-residual-and-unchanged-full-fresh-w-images.md); [Forced low-score literal patches in the original late W fiber](forced-low-score-patches-and-the-late-hidden-adjoint.md).
+
+[Full original three-row admission through zero residual](full-native-three-row-admission-through-zero-residual.md); [Negative residual changes the forced unscaled slots of one fixed full W output](negative-residual-full-row-unscaled-ambiguity.md).
+
+[A tail-safe native crossing gives static hidden least-lift gain on the true late W target](tail-safe-crossing-and-hidden-static-gain-on-true-late-w.md); [The actual terminal-filler escape on a marked late W row](terminal-filler-escape-for-the-original-late-w-row.md).
+
+[All three native pairs pass, but the original common output need not glue](all-original-pairs-pass-locally-but-the-full-source-does-not-glue.md); [Three genuine negative-residual readings defeat all pair tests on one full W output](all-three-original-pairs-pass-but-the-joint-source-fails.md).
+
+[A full-output separator for selected omitted terminal tails in the late W fiber](full-output-separator-for-omitted-late-w-escapes.md); [Where a tighter correction must move the original terminal filler](port-relocation-for-an-actual-discarded-w-word.md).
+
+[An exact native two-terminal-port decoder on the original first W row](joint-two-terminal-port-decoder-on-original-first-w-row.md); [Exact paid full-image tests on two original terminal-filler patches](paid-full-image-tests-for-two-compensated-terminal-word-patches.md).
+
+[A split-kernel test for four genuine compensated readings](split-kernel-obstruction-at-four-original-selectors.md); [The exact two-sided overlap obstruction after all native triple tests](the-two-sided-paid-overlap-quotient-after-all-triples.md).
+
+[Actual mixed-location compensation on the fixed late W fiber](actual-mixed-location-compensation-and-the-late-fiber.md); [Uniform integral transport of actual mixed-location contrasts](uniform-integral-transport-of-actual-mixed-location-contrasts.md); [One unchanged ordinary correction for all prime depths](one-ordinary-correction-for-all-prime-depths.md).
+
+[No scalar score-and-total mask separates the two original terminal horns](linear-physical-rectangle-rank-and-no-borel-horn-separator.md); [A true terminal support projector and the failure of finite earlier-score masks](a-native-tail-projector-with-no-finite-score-mask-descent.md).
+
+[A native passive Gram obstruction on the fixed late W marks](native-passive-gram-obstruction-on-the-fixed-dp-late-marks.md); [Three literal insertions obstruct isometric transport into the full output](three-literal-insertions-obstruct-output-count-transport.md).
+
+[The original head return and two routes to a common class](the-native-head-return-and-two-routes-to-a-common-class.md); [The exact six-grade return on the two original horns](the-exact-six-grade-return-on-the-two-original-horns.md).
+
+[The passive zero projection fixes the late output, not its scored fibers](passive-zero-projection-and-full-late-fiber-obstruction.md); [Passive kernel escape and an ordinary repair on selected late words](passive-kernel-escape-and-integral-repair-on-the-fixed-late-words.md); [Exact dyadic repair when all other original word labels are frozen](exact-two-clock-for-frozen-other-word-repair.md).

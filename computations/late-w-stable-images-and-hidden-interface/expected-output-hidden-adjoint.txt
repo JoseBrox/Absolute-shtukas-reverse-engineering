@@ -1,0 +1,3 @@
+actual guarded inequalities and literal three-row synthesis: 2187 controls
+true-image-conditioned omitted-normal adjoint identity: 2187 exact controls
+native W ranks and the supplied physical norm are not simulated

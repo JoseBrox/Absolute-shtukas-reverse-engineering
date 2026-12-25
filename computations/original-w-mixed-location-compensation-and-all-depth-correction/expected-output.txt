@@ -1,0 +1,3 @@
+Literal full tensor identity, five original score bounds, and one 6-divisible anchor map: exact.
+7200 prime-depth anchor/aggregate checks; 81 simultaneous swap/physical parity checks.
+Native score geometry and a supplied original least-lift form were not simulated.

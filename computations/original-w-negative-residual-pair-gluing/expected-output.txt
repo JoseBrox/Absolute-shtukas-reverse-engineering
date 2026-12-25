@@ -1,0 +1,4 @@
+20854 exact three-pair versus joint receiver-quotient cases; literal full-row gates at 2,3,7
+1500 genuine-interval splicing controls; 1226 earlier-extreme zero-overlap controls
+8 rational original endpoint-margin corners; both horns and full terminal overlap positive
+40 general full-row direct membership controls, with joint paid terminal-shift verification

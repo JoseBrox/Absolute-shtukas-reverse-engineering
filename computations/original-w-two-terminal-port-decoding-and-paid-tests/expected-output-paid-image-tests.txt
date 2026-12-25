@@ -1,0 +1,3 @@
+original active and passive coefficients and two literal tensor corrections: exact
+Gaussian left budget and right bounds; 24 exact box margin cases
+3730 exact prime-depth conductor controls; native supports and metric not simulated

@@ -1,0 +1,3 @@
+split kernels, one-band lift adjustment, and paid-depth shift: 80 controls
+ordinary-to-fresh exact sequence: 252 integral controls; 76 with fresh-only coincidences
+No W common-image computation or sharp four-way claim.

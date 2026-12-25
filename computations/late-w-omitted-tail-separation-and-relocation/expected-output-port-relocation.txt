@@ -1,0 +1,3 @@
+literal unit output mark and whole-right discarded strip: exact
+3267 right patterns checked against established support cases; 9 incoming-tail balances
+native tighter full-image membership and real pairing not simulated

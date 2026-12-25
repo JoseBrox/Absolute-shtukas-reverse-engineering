@@ -1,0 +1,3 @@
+Literal contrast coefficient probe and all three original marked projection identities: exact.
+16 conditional 2D Gram/norm checks; 624 integral unit-count obstructions.
+No original counting form, leakage rank, or whole-word realization simulated.

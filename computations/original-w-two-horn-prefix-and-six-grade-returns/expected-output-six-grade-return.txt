@@ -1,0 +1,4 @@
+24 exact compensated endpoint corner controls
+50 integral triangular inverses and exact signed prefix returns
+500 direct fresh common and paid image checks; 348 nonzero common controls
+500 single-gap error bounds; 105 strict gap effects; ordinary/fresh distinction and complete signed cancellation

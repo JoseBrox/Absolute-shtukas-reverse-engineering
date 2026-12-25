@@ -1,0 +1,3 @@
+131 direct literal all-pair graph controls; 15 triple survivors and 116 strict failures.
+All-pair ordinary sections use separate original source amplitudes; triple earlier gate detected at depth 9.
+18 exact rational compensated-residual and extrema-pattern controls.

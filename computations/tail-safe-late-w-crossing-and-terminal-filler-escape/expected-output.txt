@@ -1,0 +1,3 @@
+Exact conservative tail budgets and 200 bounded synchronized alignment controls.
+Exact original complete-word relation and 75 same-form hidden-gain controls.
+Native first-depth and generic ranks are proved from genuine cuts, not simulated.

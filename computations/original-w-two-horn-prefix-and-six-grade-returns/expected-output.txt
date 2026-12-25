@@ -1,0 +1,4 @@
+14 formal prefix, noncommutation, and reciprocal Schur identities passed.
+120 finite exact-sequence and primitive paid-layer identity controls.
+15 exact held-phase and physical-gap relay endpoint controls.
+No genuine common class, strict deficiency, or native rank evaluated.

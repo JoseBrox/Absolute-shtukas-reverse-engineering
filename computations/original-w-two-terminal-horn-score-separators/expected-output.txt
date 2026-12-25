@@ -1,0 +1,4 @@
+physical four-selector and exact two-dimensional center controls: 864
+same-source, same-total, and receiver containment corner tests: 86400
+exact same-frame complement/density-loss controls: 189
+No W common-image computation or arbitrary separator claim.

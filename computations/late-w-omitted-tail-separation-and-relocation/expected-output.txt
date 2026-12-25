@@ -1,0 +1,3 @@
+Exact original row weights and 4800 old/strict score corner checks.
+Ordered oblique reader control: terminal tail killed first, retained box fixed.
+No native score ranks, full word realization, or physical norm simulated.
