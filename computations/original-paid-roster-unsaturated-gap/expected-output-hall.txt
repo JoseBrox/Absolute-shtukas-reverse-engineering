@@ -1,0 +1,3 @@
+AP28A new FU pair permissions 46, obstruction counts [(0, 13), (2, 20), (3, 1), (11, 1), (2221, 11)] Hall-set sizes 1 126
+AP28A exact narrow Hall certificate: 563 named-set incidences; 675 genuine offer-span checks.
+AP28A unchanged triples use the exact prior FU-certified permission masks. No proper nested restriction of the 179 masks is ordinary feasible.

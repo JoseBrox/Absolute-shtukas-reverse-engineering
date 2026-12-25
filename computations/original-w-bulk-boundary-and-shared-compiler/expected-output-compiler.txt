@@ -1,0 +1,3 @@
+Exact integer coefficient-Gram constants: 96
+Exact ordinary guarded compiler profiles: 36 ; off-grade reversal controls: 18 ; unguarded leakage cases: 18
+Scope: exact coefficient and finite-guard controls, not native W rank measurements.

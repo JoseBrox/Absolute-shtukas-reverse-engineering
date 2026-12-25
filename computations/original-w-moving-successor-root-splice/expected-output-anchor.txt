@@ -1,0 +1,3 @@
+Anchored integral coefficient cases: 729 ; same-b representative changes: 2187 ; narrow but not common-source examples: 270
+Exact coupled observation/diagram quotients: 18 ; strict credit vs split observation: 4
+Scope: exact coefficient controls only; no native conditional rank or moving all-prime sum measured.

@@ -1,0 +1,4 @@
+exact rational EX role/interval cases: 660
+F3 fiber checks, strict fixtures, internal, terminal: 3000 22 20 2
+literal row computations modulo 9: 13122
+native positivity: existing AV/EN/EX separated original probe, not the fixtures

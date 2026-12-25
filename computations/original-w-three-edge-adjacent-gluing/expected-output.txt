@@ -1,0 +1,4 @@
+Exact root-bracket, one-sided monotone bounds and positive full middle-overlap margin.
+720 exact actual endpoint controls; all three heads and both adjacent overlaps positive.
+20790 exact full original-column row substitutions; no native projection rank simulated.
+Strict residual-capacity budget and injective first-to-paid-third layer passed.

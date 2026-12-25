@@ -1,0 +1,3 @@
+Synthetic exact source-specific masks: 24 ; bulk-boundary capped checks: 192
+Positive thin residual: 40 ; strict whole-nuisance credit: 16 ; nonzero bulk credit: 2
+Scope: exact finite coefficient controls, not native W weighted loss.

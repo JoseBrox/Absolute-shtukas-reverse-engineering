@@ -1,0 +1,3 @@
+Nested interval/overlap splice controls: 38 ; common capped-root telescopes: 304
+Strict nuisance-lift obstructions: 4 ; witnesses with nontrivial outer read: 4
+Scope: exact synthetic integer controls, not native W root obstructions.

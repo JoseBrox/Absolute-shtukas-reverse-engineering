@@ -1,0 +1,7 @@
+AP28A new block (0, 1) signed relative determinant 1 outside names 45 digits of (V,allowed same-name reserve) (1825, 1347)
+AP28A new block (2, 3, 4) signed relative determinant 1 outside names 76 digits of (V,allowed same-name reserve) (1621, 2093)
+AP28A new block (5, 6, 7) signed relative determinant 1 outside names 57 digits of (V,allowed same-name reserve) (1828, 2168)
+AP28A changed permissions: remove 73,111 and add 75 in pair only; both triple blocks unchanged; new pair reserve.
+AP28A total 178; global digits (5273, 5607) strict reserve/volume exponents (333, 334)
+AP28A literal marked clip at q^5 ((0, 2), (14, 0), (0, -31087)) own axes (14, 1) relative minor gcd=1.
+AP28A new 512-row literal bytes and SHA-256: 16385 a227cc248be54bc63243cbb7917ad3899eca958023b131057b7ac9a01f602c91

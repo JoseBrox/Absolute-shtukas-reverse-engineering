@@ -1,0 +1,3 @@
+bridge: 28 shapes, 2094 pair-passing full faces; depth-two synthetic quotient sizes [3, 1, 3, 1]
+adjacent carrier: 24 shapes, 978 pair-passing full faces; depth-two synthetic quotient sizes [3, 1, 3, 1]
+6132 exact nested original endpoint controls; no native quotient rank simulated.

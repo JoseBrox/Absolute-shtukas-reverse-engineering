@@ -1,0 +1,7 @@
+AP28A middle: all 32 exact two-prime pair choices, 31 explicit split bounds and one capacity-only.
+AP28A middle d counts [(71, 1), (72, 5), (73, 10), (74, 10), (75, 5), (76, 1)] certified lower count distribution [(75, 4), (76, 13), (77, 12), (78, 3)]
+AP28A at middle 75 only these pair choices survive: [(3, 41, 42, 269, 295), (3, 41, 42, 269, 302), (17, 41, 42, 269, 295), (17, 41, 42, 269, 302)]
+AP28A terminal: the same fixed quotient has dimension 67; old split gives 56+6=62.
+AP28A terminal first part uses 38 compulsory names, all 16 other D names, all 86 cylinder offers; second part rank 6.
+AP28A terminal 56 forces zero other-D changes and all excess E deletions to be coloops; exact p=3 relation (36, 84, 220, 292, 428, 476)
+AP28A exact fixed-roster arithmetic lower 42+75+56=173 at 2,7,2221; no price hypothesis.
