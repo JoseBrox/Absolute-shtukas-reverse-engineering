@@ -1,0 +1,2 @@
+14 exact native presentation determinant controls; 945 higher-depth subgroup checks, including 105 sharp conductor examples
+88 ordinary-vs-fresh quotient checks; no native W sign or conductor evaluated

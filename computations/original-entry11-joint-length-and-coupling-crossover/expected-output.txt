@@ -1,0 +1,6 @@
+p=2: crossover ratio in (5438885/10^6,5438886/10^6)
+p=2, r=3: C_n below at n=345; above at n=346
+p=7: crossover ratio in (4830128/10^6,4830129/10^6)
+p=7, r=3: C_n below at n=568256; above at n=568257
+ES 18 exact original-row finite/periodic Schur comparisons, including t=0 algebraic extension.
+Exact certificates on the inherited stiffnesses; the uniform asymptotics are analytic.

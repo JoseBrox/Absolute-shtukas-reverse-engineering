@@ -1,0 +1,3 @@
+EH native fixed-receiver constants: 6144 exact grid-pair guards
+EH linear debit denominator: 8*675*6144; strict improvement on the actual width range
+EH full-cut split algebra controls: 405; paid coefficient-two controls: 160

@@ -1,0 +1,3 @@
+EO OK: 72 exact native-type packet and endpoint Jacobian identities on separate algebra modules.
+107 surplus dimensions and 106 nonisometric diagonal controls; literal six-slot and linked-left formulas checked.
+No finite control constructs a W physical realization or evaluates a native angle.

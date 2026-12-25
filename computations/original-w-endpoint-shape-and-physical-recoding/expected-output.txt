@@ -1,0 +1,3 @@
+ER OK: 42 exact original dyadic guards and 112 projector/leakage identities on algebra controls.
+16 zero-pinch, 51 small-leakage, and 448 leading visibility controls; line ratios verified.
+No finite control constructs a native physical model or evaluates a W endpoint metric.

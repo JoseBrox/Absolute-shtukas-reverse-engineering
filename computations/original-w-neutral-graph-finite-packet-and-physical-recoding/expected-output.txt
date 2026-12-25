@@ -1,0 +1,3 @@
+EK OK: 27 exact original mesh/endpoint checks and 10 primitive packet determinant checks.
+EK OK: 500 graph positive-index checks; 12 harmonic weight/count controls.
+Only algebraic controls: native cut comparisons are proved separately; no physical realization or spectrum evaluated.

@@ -1,0 +1,3 @@
+ER companion: exact whole-EM cut guards and four physical letters
+300 exact graph checks; 144 exact shape-trace controls
+Actual recoding and neutral marks unchanged; no native metric measured

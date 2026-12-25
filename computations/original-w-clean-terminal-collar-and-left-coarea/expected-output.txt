@@ -1,0 +1,3 @@
+EI OK: 81 exact guards; clean corridor and genuine far right-word slack.
+EI OK: 25 exact four-block Schur tests and 625 unit-minor volume controls.
+Algebra controls only: no signed physical model or native spectrum evaluated.

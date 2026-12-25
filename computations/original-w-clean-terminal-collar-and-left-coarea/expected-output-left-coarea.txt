@@ -1,0 +1,3 @@
+3 exact linked substitutions/spectral constants; 36 left score-order guards; 756 full left/right coefficient checks
+75 exact tensor-quotient checks; 64 kernel-excess and relative-spectrum checks
+No numerical finite W form or actual W spectrum is asserted.

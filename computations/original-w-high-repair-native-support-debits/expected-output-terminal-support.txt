@@ -1,0 +1,3 @@
+actual Q/P-to-Q/R arm relabeling and normalized Mills seed verified
+exact near-lip kernel constants and epsilon squared over epsilon-plus-gap bound
+same-site earlier-cap loss; ordinary weighted debit remains input-dependent

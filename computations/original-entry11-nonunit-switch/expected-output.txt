@@ -1,0 +1,4 @@
+EJ switched primes 2 and 7: 18 integer witnesses; 117 finite projections; 36 other-prime projections
+EJ original signed 64-coordinate switch occurrences evaluated on carried witnesses: 5040
+EJ first fresh failure: 2 at r+2, 7 at r+3; raw index p at every positive p-depth
+Controls start with the actual signed gauge generator and do not infer general recovery.

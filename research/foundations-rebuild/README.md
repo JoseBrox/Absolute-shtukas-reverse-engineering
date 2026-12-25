@@ -695,3 +695,27 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 [One fixed original path with uniform prime-depth neutral credit](one-fixed-original-path-with-uniform-prime-depth-neutral-credit.md); [One fixed nested original geometry with all-prime collar loss](one-fixed-nested-original-geometry-with-all-prime-collar-loss.md).
 
 [One terminal crop controls the full least lift on a covered W head](one-terminal-crop-controls-the-full-least-lift-on-a-covered-w-head.md); [Terminal preimage coarea on one original neutral graph](terminal-preimage-coarea-on-one-original-neutral-graph.md).
+
+[A linear native debit on the high repair and the unchanged original probe](linear-native-debit-on-the-high-repair-and-the-original-probe.md); [Quantified earlier support loss on the unchanged terminal band](quantified-earlier-support-loss-on-the-held-terminal-band.md).
+
+[A counted Schur test after the original clean terminal collar](counted-schur-test-after-the-original-clean-terminal-collar.md); [Removing the left quotient from the original terminal coarea](removing-the-left-count-from-the-original-terminal-coarea.md).
+
+[The first nonunit switch failure on the original entry-11 receivers](first-nonunit-switch-failure-on-the-original-entry11-receivers.md); [The hidden marked delay when the switch prime is a nonunit prime](the-hidden-marked-delay-at-the-nonunit-switch-primes.md).
+
+[A synchronized finite packet for the original neutral graph](a-synchronized-finite-packet-for-the-original-neutral-graph.md); [The original physical recoding versus a unit word realization](the-original-physical-recoding-versus-a-unit-word-realization.md).
+
+[Exact word-Euclidean lift cost of the marked entry-11 switch](exact-word-euclidean-lift-cost-of-the-marked-entry11-switch.md); [A stable real least cost along the genuinely delayed entry-11 measurement](stable-real-cost-along-the-original-delayed-entry11-measurement.md); [The word-only free-origin correction is of order 1/n](word-only-free-origin-rate-addendum.md).
+
+[Exact prefix and insertion loss for many original W heads on one common terminal band](exact-prefix-and-insertion-loss-on-one-original-terminal-band.md); [Arbitrarily many genuine earlier heads on one fixed terminal product](genuine-many-head-cover-on-one-fixed-terminal-product.md).
+
+[Actual feasible overlaps and one original terminal collar](actual-feasible-overlaps-and-one-original-terminal-collar.md); [Strict native insertion with arbitrarily many moving terminal bands](strict-native-insertion-with-arbitrarily-many-moving-terminal-bands.md).
+
+[Terminal coarea along the genuine EM prefix chain](terminal-coarea-along-the-original-many-head-prefix.md); [Exact full-source normal and target tilt on the original marked prefix](exact-full-source-normal-and-target-tilt-on-the-marked-prefix.md).
+
+[The exact free-origin coefficient on the original entry-11 word count](exact-free-origin-coefficient-on-the-original-entry11-word-count.md); [The boundary coefficient and the summable optional-slack change on the original entry-11 switch](boundary-coefficient-and-summable-optional-slacks-on-original-entry11.md).
+
+[Physical strip leakage and a native captured-line test for the EO endpoint](ordered-strip-leakage-and-the-native-captured-neutral-line.md); [The genuine endpoint shape charges a localized physical recoding defect](actual-recoding-and-the-localized-endpoint-shape-debit.md).
+
+[No terminal score mask splits the same-source overlap kernel](no-terminal-score-mask-splits-the-original-same-source-kernel.md); [The exact overlap carry for the original same-terminal test](exact-overlap-carry-for-the-original-same-terminal-quotient.md).
+
+[The joint length-and-coupling crossover on the original entry-11 word count](joint-length-and-coupling-crossover-on-the-original-entry11-word-count.md); [The uniform charged-slack crossover on the original entry-11 switch](uniform-charged-slack-crossover-on-the-original-entry11-switch.md).

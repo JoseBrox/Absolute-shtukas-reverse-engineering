@@ -1,0 +1,3 @@
+ES 18 exact native-row jet and finite plateau comparisons; 108 literal 64-coordinate switch uses.
+ES exact two original charged differences, parity and fixed weighted optional slack checks passed.
+ES fixed weights: the positive observer slack changes volume only; EJ measurement and prime clocks are unchanged.

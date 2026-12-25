@@ -1,0 +1,6 @@
+EP p=2 r=1: word-only leading coefficient in (3289674535/10^6,3289674536/10^6).
+EP p=2 r=3: word-only leading coefficient in (3064497313/10^6,3064497314/10^6).
+EP p=7 r=1: word-only leading coefficient in (3068218529/10^6,3068218530/10^6).
+EP p=7 r=3: word-only leading coefficient in (3048755904/10^6,3048755905/10^6).
+EP 18 exact native boundary/physical Gram comparisons; 736 literal switch occurrences.
+EP weighted-row telescoping, m=0 origin upper/lower Schur tests and retained EJ clocks passed.

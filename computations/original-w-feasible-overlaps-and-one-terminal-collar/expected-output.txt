@@ -1,0 +1,3 @@
+EN actual envelope/margin guards: 90; finite prefix steps: 96; collar controls: 48
+EN finite literal paid shift/pure splice controls: 4050
+Algebra controls only; no evaluation of the remaining native quotient.

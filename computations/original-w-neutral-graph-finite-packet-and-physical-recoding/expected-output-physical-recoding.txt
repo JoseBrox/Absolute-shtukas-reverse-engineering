@@ -1,0 +1,3 @@
+4 literal two-bit changes; 16 physical partition checks; 108 fixed-score margins
+112 all-depth coordinate mismatch controls; 224 finite named-repair checks
+1215 exact recoding wedge and calibrated-minor controls; no native finite EG model or Gram evaluated

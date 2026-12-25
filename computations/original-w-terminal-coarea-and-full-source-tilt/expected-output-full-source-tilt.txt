@@ -1,0 +1,3 @@
+literal DJ full-output face and paid coefficient-three identities pass
+same-form normal and target tilt arithmetic passes; no supplied Gram evaluated
+three same-residue probes detect exactly the scalar proportionality condition

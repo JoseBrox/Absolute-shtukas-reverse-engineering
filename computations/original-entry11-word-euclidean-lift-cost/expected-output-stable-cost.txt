@@ -1,0 +1,3 @@
+EL stock word/slack quotients: 36 exact joint and origin checks; 16 arithmetic delay checks.
+EL (2,1,1) word-only grounded coefficient in (1149,1150), free coefficient in (603,604), exact.
+EL counts use the exact signed stock; numerical convergence is not inferred from these finite cases.

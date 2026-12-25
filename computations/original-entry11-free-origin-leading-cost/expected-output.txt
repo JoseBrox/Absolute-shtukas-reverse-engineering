@@ -1,0 +1,10 @@
+p=2, r=1: leading coefficient in (1644837/500, 131587/40)
+  limit origin vector signs at m>0: ('-', '+')
+p=2, r=3: leading coefficient in (3064497/1000, 1532249/500)
+  limit origin vector signs at m>0: ('-', '+')
+p=7, r=1: leading coefficient in (1534109/500, 3068219/1000)
+  limit origin vector signs at m>0: ('-', '+')
+p=7, r=3: leading coefficient in (609751/200, 762189/250)
+  limit origin vector signs at m>0: ('-', '+')
+EP exact original-row finite Schur and gradient comparisons: 12; periodic reductions: 4
+Intervals use rational endpoints of sqrt; limits follow from the analytic boundary argument, not extrapolation.

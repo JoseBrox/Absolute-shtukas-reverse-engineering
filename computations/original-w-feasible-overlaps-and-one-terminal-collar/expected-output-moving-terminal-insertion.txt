@@ -1,0 +1,2 @@
+3375 strict nested-path and same-live insertion geometry checks; 192 literal whole-row prime-depth controls
+216 exact one-collar image quotient controls; no native W model evaluated

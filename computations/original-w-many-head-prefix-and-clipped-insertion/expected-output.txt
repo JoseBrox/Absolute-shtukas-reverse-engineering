@@ -1,0 +1,3 @@
+EM OK: 45 exact many-reading geometry guards; 84 finite paid prefix checks.
+EM OK: 1260 exact restriction/insertion cases on the same modular stock, including empty/touch/containment.
+Finite algebra controls only: no native W kernel-sum sign or physical model evaluated.
