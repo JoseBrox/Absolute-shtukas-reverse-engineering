@@ -1,0 +1,6 @@
+W, AP-006.13b, AP28H, physical recoding and AP28I: exact pins
+4 literal bit actions and the actual signed zero-chart involution
+65 harmonic coefficient and exact copied-norm controls
+36 conditional two-total tensor rank controls
+84 original relative marked interval incompatibility controls
+finite controls only; no faithful refining Gaussian count constructed

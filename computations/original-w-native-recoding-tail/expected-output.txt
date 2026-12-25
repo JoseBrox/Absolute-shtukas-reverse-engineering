@@ -1,0 +1,4 @@
+W, GC, EX, literal recoding and AP28B/H/I: exact pins
+4 original bit actions and directed original cutoff separation
+24 native-chart algebra controls: rank, unit frames, congruence, inertia
+24 involutive skew identities and 8 exact reciprocal threshold controls

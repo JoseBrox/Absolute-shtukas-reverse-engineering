@@ -59,4 +59,26 @@ them together; do not adopt a packed PDF with the old manifest. The new
 manifest records the precise input and script digests, packing options, and
 independent output checks.
 
+If the verified structural edition still needs a smaller file, an optional
+[fifth lossless pass](compact-rebuild-pdf-structural-extra.py) accepts only
+an exact verified structural PDF and its source manifest. It keeps the normal
+build and structural verifier unchanged, and checks all page resources, fonts,
+layout text, links, named destinations, and bookmarks before writing a separate
+PDF and manifest. It is not a general PDF converter. Use the same tool versions
+as above with the pinned libdeflate and Zopfli builds checked by the script.
+
+From the repository root, copy the exact generated `manuscript.tex` into the
+verified temporary directory from the preceding example. Run the supplement:
+
+```sh
+cp manuscript/print/rebuild/manuscript.tex "$tmp/verified/"
+python3 manuscript/print/compact-rebuild-pdf-structural-extra.py \
+  --repo . --source-dir "$tmp/verified" \
+  --expected-source-sha "$(sha256sum "$tmp/verified/manuscript.pdf" | cut -d' ' -f1)" \
+  --expected-manifest-sha "$(sha256sum "$tmp/verified/sources.json" | cut -d' ' -f1)" \
+  --outdir "$tmp/verified-extra"
+```
+
+As with the previous pass, adopt both outputs together only after verification.
+
 For introductory examples without the proofs, use the [original guide](../../GUIDE.md) and [equation-first guide](../../research/foundations-rebuild/GUIDE.md). See the [manuscript index](../README.md) for historical chapters and the [claim and proof ledger](../STATUS.md) for the limits of each claim.

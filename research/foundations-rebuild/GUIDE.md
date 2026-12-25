@@ -1222,3 +1222,5 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 [Higher-depth recovery](full-carried-quotient-depth-recovery-and-adjacent-source-corrections.md) bounds the missed prime weight after increasing depth. [The actual four-strip comparison](equivalent-four-strip-saturation-test.md) transfers the still-open magnitude question up to a fixed allowance.
 
 [Two genuine regular endpoints](two-regular-endpoints-after-the-genuine-high-special.md) suffice when the true high special is live, and on one actual stock each is needed even for the full synthesized image modulo nine. [The tagged-source companion](two-regular-native-source-endpoints-and-physical-necessity.md) verifies the separate native word witnesses.
+
+[The original recoding bill](native-top-r-recoding-bill-and-unit-basis-obstruction.md) forces positive cost but cannot be capped from old counts alone. [The harmonic product comparison](harmonic-occurrence-products-and-the-held-recoding-tail.md) rules out its natural tensor-extension route without claiming a counterexample to every faithful active refinement.
