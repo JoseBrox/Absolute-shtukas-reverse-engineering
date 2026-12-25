@@ -1,0 +1,4 @@
+Exact envelope and clipping-root identities: 256
+Protected later roots: 30 ; exterior residues: 5 ; both: 3
+Strict exterior overestimates from full clipping carry: 35 ; nonzero nuisance-root controls: 30
+Scope: exact coefficient controls only; no native W valuations measured.

@@ -505,4 +505,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [One graded neutral budget](one-filtration-for-the-narrow-zigzag-neutral.md) controls the consecutive narrow regular zigzag on the same marked lattice and records the raw overlap credit. [The section on two silent corridors](section-with-two-silent-earlier-corridors.md) gives a common source on a protected sector while retaining a nonzero paid read at modulus nine. It does not settle the strict sign on the full regular target.
 
+[Two actual successor roofs](exact-mixed-root-credit-for-two-actual-successor-roofs.md) move the mixed root debit onto one later strip without replacing the original readings. [The protected later root](protected-later-roots-and-the-wide-envelope-clipping-carry.md) separates relative torsion from a bounded clipping term; the paper does not establish a uniform all-prime bound for arbitrarily many cuts.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.

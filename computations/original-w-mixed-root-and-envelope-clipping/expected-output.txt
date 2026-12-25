@@ -1,0 +1,4 @@
+Synthetic full-overlap pairs: 32 ; exact capped mixed/intersection checks: 256
+Strict synthetic mixed residue: 6 ; protected later-root cases: 250 ; explicit hostile powers: 2
+Three-step common-observer checks: 144 ; 288 exact consecutive grades; 2 double-strict synthetic powers.
+Scope: exact integer controls only; no native W weighted loss or root purity measured.
