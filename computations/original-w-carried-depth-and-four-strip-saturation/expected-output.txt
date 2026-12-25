@@ -1,0 +1,4 @@
+Source corridor: 96 exact kernels, 22 nontrivial and 29 stricter than independent edges.
+Depth lag: 384 exact connecting maps, 22 strict carried-at-depth gaps.
+Eighteen sharp delayed carries; the next depth clears each exact obstruction.
+A full outer read removes a false apparent root after clipping (abstract control).
