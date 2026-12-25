@@ -1,0 +1,4 @@
+W, GC, AP28H and literal physical recoding: exact pins
+4 original bit actions preserve x and swap y with x+y
+24 orthogonal recoding controls: observer Gram and volume
+144 exact capped-tail products and 9 quadratic bound controls

@@ -22,4 +22,41 @@ python3 manuscript/print/build.py --edition all --engine xelatex --strict-links 
 
 Use Pandoc 3.1.11.1 and XeLaTeX (TeX Live 2025) to reproduce this edition. The check regenerates the outputs in a temporary directory, validates the canonical source digests, and does not change the tracked copies. See each edition’s `sources.json` for exact tool versions and source inputs.
 
+## Optional lossless PDF packing
+
+For the equation-first PDF only, the three existing packing passes retain the
+same page layout. If a smaller single PDF is needed after those passes, the
+[structural packer](compact-rebuild-pdf-structural.py) rewrites only PDF object
+streams and the cross-reference table. It retains the original object IDs and
+content streams. It refuses documents outside its supported unsigned,
+unencrypted layout and verifies the result before creating any output. It does
+not change an edition’s TeX, source proofs, layout, fonts, or bookmarks.
+
+Run these commands from the repository root after building the rebuild edition.
+The structural check uses Python without optimization, PyMuPDF, libdeflate,
+and Poppler’s `pdfinfo` and `pdftotext`. The checked release toolchain
+uses PyMuPDF 1.26.6, libdeflate 1.23, `pdfinfo` 26.05.0 and
+`pdftotext` 25.03.0.
+
+```sh
+python3 manuscript/print/compact-rebuild-pdf.py
+python3 manuscript/print/compact-rebuild-pdf-strong.py
+python3 manuscript/print/compact-rebuild-pdf-dedup.py
+pdf=manuscript/print/rebuild/manuscript.pdf
+manifest=manuscript/print/rebuild/sources.json
+tmp="$(mktemp -d)"
+python3 manuscript/print/record-rebuild-pdf-structural.py \
+  --repo . --compactor manuscript/print/compact-rebuild-pdf-structural.py \
+  --source "$pdf" --source-manifest "$manifest" \
+  --expected-source-sha "$(sha256sum "$pdf" | cut -d' ' -f1)" \
+  --expected-manifest-sha "$(sha256sum "$manifest" | cut -d' ' -f1)" \
+  --outdir "$tmp/verified"
+```
+
+This last command leaves the edition alone. It writes the verified PDF and
+matching manifest to the new scratch directory. After checking both, adopt
+them together; do not adopt a packed PDF with the old manifest. The new
+manifest records the precise input and script digests, packing options, and
+independent output checks.
+
 For introductory examples without the proofs, use the [original guide](../../GUIDE.md) and [equation-first guide](../../research/foundations-rebuild/GUIDE.md). See the [manuscript index](../README.md) for historical chapters and the [claim and proof ledger](../STATUS.md) for the limits of each claim.

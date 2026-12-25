@@ -1,0 +1,5 @@
+original W, AP28B, AP28H x2, GC: exact source pins
+24 nested lattices: three-factor grade-volume increments
+48 observer blocks: only new invisible-to-quotient leak charged
+GC ordinal template: two actual cutoff bins and early guards
+8 determinant-one forms: unit rays, growing same-tag spill

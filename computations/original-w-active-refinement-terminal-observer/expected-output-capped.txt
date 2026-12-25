@@ -1,0 +1,7 @@
+pin W AP28B AP28H GC: exact bytes
+original protected endpoint margin controls: 81
+original six-column held-output controls: 243
+rank-strip kernel controls: 80
+two-sided exact principal-angle threshold controls: 640
+rank-normalization controls: 1944
+finite controls only; no native Hilbert form or uncapped tail inferred

@@ -517,4 +517,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [Fixed active transport](fixed-active-transport-for-the-original-late-angle.md) makes the protected angle cost per target dimension independent of length in one supplied family. [The earlier observation](native-observer-credit-on-the-full-late-angle.md) improves the bound on the same full target. Neither theorem controls arbitrary active refinements.
 
+[The innovation ledger](exact-innovation-cost-of-the-original-terminal-read.md) gives three exact refinement costs. [Capped continuity](capped-original-late-angle-under-coherent-active-refinement.md) controls finite changes in the original marks by their ranks, while [literal recoding](literal-recoding-logarithmic-tail-transfer.md) gives a sufficient measured logarithmic-tail condition for the uncapped comparison.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.
