@@ -1,0 +1,5 @@
+Exact regular original endpoint/terminal containment checks: 10908
+Two-corridor first-3 rank-loss fraction: 13/1600
+Exact marked three-row identities and literal terminal observations: 80248
+Injective first-to-paid layer checks: 9
+Positive native rank uses the existing EX/EN probe and ordinary trim, not these fixtures.
