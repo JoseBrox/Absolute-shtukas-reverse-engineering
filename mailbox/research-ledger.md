@@ -918,3 +918,27 @@ The [linear separated-grid bound](../research/foundations-rebuild/a-linear-separ
 [A joint primitive diagonal trace on the original moving-terminal path](../research/foundations-rebuild/primitive-joint-diagonal-trace-and-separate-flag-amplification.md); [A native single-box deficit and the exact opposite floor](../research/foundations-rebuild/native-single-box-deficit-and-the-exact-opposite-floor.md).
 
 [Opposite-prime pivots exclude every repair of the original clipped two-sheet block](../research/foundations-rebuild/opposite-prime-pivots-exclude-every-original-clipped-reallocation.md); [The six-exchange census and joint uncut seats on the original marked block](../research/foundations-rebuild/six-exchange-census-and-joint-uncut-seats.md).
+
+[Four original scored tests with two fixed signed recovery costs](../research/foundations-rebuild/four-original-tests-and-two-fixed-signed-recovery-costs.md); [A fixed five-edge comparator on both original EX collars](../research/foundations-rebuild/bilateral-five-edge-comparator-and-directional-native-debits.md).
+
+[Six marked sheet pairs and the global pure allocation](../research/foundations-rebuild/six-marked-sheet-pairs-and-the-global-pure-roster.md); [Complete original graph rosters for the even and odd permitted clipped pairs](../research/foundations-rebuild/two-complete-original-graph-rosters-for-permitted-clipped-pairs.md).
+
+[Sharp 2221 ranks and one content-one original triple](../research/foundations-rebuild/sharp-2221-ranks-and-one-content-one-original-triple.md); [Exact all-depth even CRT loss on the original word cylinder](../research/foundations-rebuild/exact-all-depth-even-crt-loss-on-the-original-word-cylinder.md).
+
+[Genuine 512-name reallocation at 2, 7 and 2221](../research/foundations-rebuild/original-512-name-reallocation-at-two-seven-and-2221.md); [Parity capacity and mixed lines on the original physical sheets](../research/foundations-rebuild/parity-capacity-and-mixed-lines-on-the-original-physical-sheets.md).
+
+[The exact fixed-role price and native mixed-line lower](../research/foundations-rebuild/exact-fixed-role-price-and-native-mixed-lower.md); [Two-prime cycle pricing and a cheaper genuine twenty-digit graph](../research/foundations-rebuild/unrestricted-native-cycle-pricing-and-a-cheaper-twenty-digit-graph.md).
+
+[One integral basis on the frozen original reallocation](../research/foundations-rebuild/one-integral-basis-on-the-frozen-original-reallocation.md); [Three primitive relative determinant tensors with the FJ clip fixed](../research/foundations-rebuild/three-primitive-relative-tensors-with-fj-clip-fixed.md).
+
+[An explicit paid integral basis on the frozen original reallocation](../research/foundations-rebuild/explicit-paid-integral-basis-on-the-frozen-original-roster.md); [Exact original Gram reserves on the frozen FJ reallocation](../research/foundations-rebuild/exact-original-gram-reserves-on-the-frozen-roster.md).
+
+[The two actual prefix flags behind the bilateral EX comparison](../research/foundations-rebuild/two-original-prefix-flags-for-the-bilateral-ex-comparison.md); [Uniform signed ordinary excess into the fixed original EX comparator](../research/foundations-rebuild/uniform-signed-ordinary-excess-on-the-full-original-ex-comparator.md); [Fixed-prime recovery through a cofinal reference on the actual moving EX roster](../research/foundations-rebuild/cofinal-reference-with-actual-delayed-ex-strip-debits.md).
+
+[One inherited anchor quotient for the original moving-terminal comparison](../research/foundations-rebuild/inherited-anchor-quotients-on-the-original-nonnested-moving-w-comparison.md); [Identical right source and the angle of a simultaneous original lift](../research/foundations-rebuild/identical-right-source-and-the-simultaneous-full-lift-angle.md).
+
+[The marked old-support rank debit on the new paid roster](../research/foundations-rebuild/the-marked-old-support-rank-debit-on-the-new-paid-roster.md); [An ordinary overlap certificate on the two original paid name rosters](../research/foundations-rebuild/ordinary-overlap-certificate-on-the-two-paid-rosters.md).
+
+[A common integral section on the full moving comparison, and the confined reverse arithmetic remainder](../research/foundations-rebuild/common-integral-section-and-confined-reverse-arithmetic.md).
+
+[A paid ordinary unit using at most 180 changed original names](../research/foundations-rebuild/independent-literal-paid-unit-on-the-180-original-permissions.md); [Original offer reserves on the frozen 180-permission masks](../research/foundations-rebuild/original-offer-reserves-applied-to-the-independent-paid-unit.md).

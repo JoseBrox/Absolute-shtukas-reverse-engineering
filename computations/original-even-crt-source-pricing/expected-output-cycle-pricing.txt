@@ -1,0 +1,6 @@
+FK twenty native alternating cycles: eight length 4, twelve length 8; exact unrestricted 2/7 product minimum 342787017884704
+FK all 128 minimizing support patterns: native overloaded blocks project to total rank at most 73; global cap 97, not 108.
+FK necessary native mixed quota 12 inside plus 4 outside; exact quota-cycle relaxation 43876738289242112
+FK literal 53-row splice, 103 pure plus 25 mixed, both exact relative prime ranks and actual ambient/raw 2221^2 profile (108,20).
+FK unchanged 4 clipped rows, both untouched triple blocks, squared source-volume product 18346654646865335022705681456865280
+FK entire 128-row original coefficient digest a98eadb7ffaaa3228ed43ac93671863d0172894d7df18062dc258727b7ff6cd3

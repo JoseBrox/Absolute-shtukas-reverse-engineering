@@ -1,0 +1,6 @@
+FR block (0, 1) permissions 47 selector outside 31 unscaled squared reserve digits 1357 full/mask unit-price Gram digits 1704 1518
+FR block (2, 3, 4) permissions 76 selector outside 51 unscaled squared reserve digits 2093 full/mask unit-price Gram digits 2997 2550
+FR block (5, 6, 7) permissions 57 selector outside 39 unscaled squared reserve digits 2168 full/mask unit-price Gram digits 2822 2583
+FR unchanged three clipped rows, true independent axis gcd (14,1); all 512 names exactly once.
+FR global one-name unscaled reserve strictly between 10^5616 and 10^5617; full/mask unit-price Gram ratio between 10^871 and 10^872.
+FR global exact reserve SHA-256 7f18aa145cfddeda29d96915363a6490e80b02ab780d021c6b9a3917fe1f2458

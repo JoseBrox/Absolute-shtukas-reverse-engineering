@@ -1,0 +1,3 @@
+FG: 54 exact original band/width controls; 36 bilateral finite neutral-quotient controls.
+60 nonnested ambient floor and paid-injection controls.
+No native directional discrepancy or real metric evaluated.

@@ -1,0 +1,9 @@
+FR new block (0, 1) signed relative determinant 1 actual outside names 47 digits of (V,first reserve,strong reserve) (1796, 1347, 1357)
+  pair at unit normalized prices: full Gram digits 1704 graph strictly more costly
+  pair at unit normalized prices: mask Gram digits 1518 graph strictly more costly
+FR new block (2, 3, 4) signed relative determinant 1 actual outside names 76 digits of (V,first reserve,strong reserve) (1621, 2028, 2093)
+FR new block (5, 6, 7) signed relative determinant 1 actual outside names 57 digits of (V,first reserve,strong reserve) (1828, 2067, 2168)
+FR global volume and reserve digits (5244, 5440) strict reserve/volume exponents (196, 197)
+FR global volume and reserve digits (5244, 5617) strict reserve/volume exponents (373, 374)
+FR literal marked clip at q^5 ((0, 2), (14, 0), (0, -31087)) own axes (14, 1) relative minor gcd=1.
+FR independent 512-row literal bytes and SHA-256: 16350 b2ac58f05e987c4a2b5952bf2b8ebe19d427046cbe2a083ba042d3956b9e2f6d

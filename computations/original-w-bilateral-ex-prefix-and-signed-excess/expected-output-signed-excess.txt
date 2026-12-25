@@ -1,0 +1,3 @@
+FN fixed signed pp checks: exact detector read determinants 10 and full three-row Gram bounds 10
+FN finite actual arithmetic identities: projected ordinary primitive-hull debit 162 signed directional slopes 24
+FN coupled low neutral and nonnested floors distinguished; no full-prime high-to-low inference.

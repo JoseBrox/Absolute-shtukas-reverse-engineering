@@ -1,0 +1,4 @@
+Actual chord endpoint arithmetic: 1104 cases; asymmetric right inclusion verified.
+Fixed signed equation constants: 20 exact determinants.
+Independent carried-floor controls: 768; neutral not wholly available in 458; neutral nonsplit in 576.
+No native signed stock weight or ordinary/fresh equality assumed.

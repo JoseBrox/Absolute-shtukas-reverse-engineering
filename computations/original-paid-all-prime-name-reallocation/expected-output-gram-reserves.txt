@@ -1,0 +1,13 @@
+FM block (0, 1) grade 384 signed old normalized/relative d digits 913 sign 1 SHA 1d07e67ea80efc743041e16d936bfa58654ecb723fad4c4e1fdf5ff60d42206d v5 3
+FM block (0, 1) old squared source V digits 503 SHA c0c5831e94578a9d40a1ff0e7599b028f2d8b8b553b8762e0bb1d978cc12ae30 selected pure reserve squared digits 1411 absolute D SHA a9ec56ae0a3977156022b6ccfa64fd7a45d302dea7e2b4bb8f8a2427a73a227a
+FM block (0, 1) six distinct pure terms lower digits 1411 SHA aa01fb75d8796743b3bfc5f102fff517bf720d6c02e75cb291f377f9bf89075a assigned Gram upper digits 1704 SHA 2b1b100425e753251f8698d0fdfafa2ee0d6b271d99c4ea1c6b6ac0f3b1bb1fb
+FM block (0, 1) extended old determinant-times-volume excess over all-name Gram > 10^ 40 all-name Gram upper digits 2287
+FM block (2, 3, 4) grade 576 signed old normalized/relative d digits 1680 sign 0 SHA d65d03531c87b2e81fba75ebb3a2b71242c805d6d58516b6116211d1db3552ff v5 2
+FM block (2, 3, 4) old squared source V digits 1269 SHA 0b8da3de5b4006d2fb9aba02bac43233dbff396e83d0d78a5cd9fc57e59853d6 selected pure reserve squared digits 2304 absolute D SHA b993b93193fd67fb3424720b9716629a98a930cfc637dffa976e6b95e57e733d
+FM block (2, 3, 4) six distinct pure terms lower digits 2304 SHA 5e73407b876f3dd9abf4b6ef2f16e76a47e2aa3c8fcc1ce3d134370967a30578 assigned Gram upper digits 2997 SHA 96fe0225a9a1b85212a8123ba73b167b0c5954c3b7e3a9a1908cfc9ccaa8cb98
+FM block (2, 3, 4) extended old determinant-times-volume excess over all-name Gram > 10^ 1152 all-name Gram upper digits 3475
+FM block (5, 6, 7) grade 576 signed old normalized/relative d digits 1704 sign 0 SHA 646bead5e4664c711b82d5c176250003e579480e1441013caba34bbd9d4e7eee v5 1
+FM block (5, 6, 7) old squared source V digits 1398 SHA 6f10ec1111758c224586e9d31827ff93840e395d803eacba66da5cf49100003d selected pure reserve squared digits 2200 absolute D SHA 45c3f0a809692672ff5b5cd8f1a3343fdeff4bb35cae85d555822e01eb7b6f8b
+FM block (5, 6, 7) six distinct pure terms lower digits 2200 SHA 573e10640c0d737ba36439159aab96b7b28bf4c61bdfebf54960e59ffdf9471b assigned Gram upper digits 2822 SHA e9fb436e7918b6088d7a5801a563a6ed20da0a49b4398aa4c2c7efe99459bffc
+FM block (5, 6, 7) extended old determinant-times-volume excess over all-name Gram > 10^ 1277 all-name Gram upper digits 3528
+FM whole roster: six-term product reserve digits 5914 SHA a63305083916a3d3415c79d4162df46d4c8e65fed2ed728339c9a1a3ab03546b extended old determinant-times-volume excess over even all names > 10^ 2471

@@ -1,0 +1,9 @@
+FJ original name moves from FI: 138 [[85, 17, 26], [21, 147, 24], [22, 28, 142]]
+FJ literal original role SHA-256: 03434502c3f1438bf552ee2be4ecf42ce5b6f86e71783bc220c85f45e1136f30 c41649203df23d059c85c4bff1281b423e66c37bbc79236fd0f05f4a716b67cc 2fa1feaf0368efc9ca867f30fdb666e7ea899797d0645cc143689755f72f32a7
+FJ actual relative graph rows= 128 K= 384 B= (0, 1) det at (2,7,2221)= [1, 1, 878]
+FJ actual relative graph rows= 192 K= 576 B= (2, 3, 4) det at (2,7,2221)= [1, 1, 780]
+FJ actual relative graph rows= 192 K= 576 B= (5, 6, 7) det at (2,7,2221)= [1, 1, 1877]
+FJ mixed original graph rows: 334
+FJ all literal coefficients SHA-256: ce8ed15a8c57fc73c51d67399c4f5d02d8f1f291ac40d08a01e54f1c4f17db27
+FJ literal k>=5/all-M clipped active [436, 438, 439] rows [(0, 2), (14, 0), (0, -31087)] independent axis gcds [14, 1] relative minor gcd=1.
+FJ three-prime uncut and integral clipped only; no all-prime or real assertion.

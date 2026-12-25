@@ -1,0 +1,15 @@
+FI 0 (1, 2) blocker / dimension / quotient / enlarged / sharp: 100 42 80 120 108
+FI 0 (0, 3, 4) blocker / dimension / quotient / enlarged / sharp: 173 57 171 192 190
+FI 0 (5, 6, 7) blocker / dimension / quotient / enlarged / sharp: 142 45 135 192 185
+FI 1 (0, 1) blocker / dimension / quotient / enlarged / sharp: 85 36 69 128 112
+FI 1 (2, 3, 4) blocker / dimension / quotient / enlarged / sharp: 0 0 0 192 192
+FI 1 (5, 6, 7) blocker / dimension / quotient / enlarged / sharp: 147 45 135 192 180
+FI actual relative determinant coefficient 2 1003 ab3fb4e0014c781cceb41d578ab11f7386b4713925bdb7d10875ccc3701a253a
+FI actual relative determinant coefficient 7 888 8da29ea0e1e6e9906f7edc0a8d911f93b897141abd33f5e8cee2ed610abf8032
+FI actual relative determinant coefficient 2221 908 7fb7a4a17c0aeec971026b13e1ea2e0f66897db2a82edd2a6613d70b39989ba9
+FI actual relative determinant coefficient 4409 919 1eee249cfd9f6ef1a8c7eb535d158b40ea3dbcbfafd49fbdc74b33df7af68261
+FI actual relative determinant coefficient 4441 871 6b7845cc46cdb9e069abf691e81e41c726d4bc81919102810fcca84ca83e89f4
+FI actual relative determinant coefficient 3 941 92dfb7af6a2185e8baa71e7db8638dfdc76c48453004c50757ab7618fbd74684
+FI actual relative determinant coefficient 11 874 97c56c822fa8d4d9569567c99ce56ae707da31df9115ce47a4e190edf4336869
+FI triple {2,3,4} exact successive gcd digit counts: [1003, 519, 95, 80, 76, 59, 1] final gcd 1
+FI simultaneous ordinary all-prime completion on that precise triple only; both complete FH allocations fail at 2221.

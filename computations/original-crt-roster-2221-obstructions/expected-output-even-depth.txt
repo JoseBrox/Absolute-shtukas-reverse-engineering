@@ -1,0 +1,5 @@
+FI original p=2221 local A/B spans: 3,3; common intersection 2; signed dual table exact.
+FI literal observed block (1, 2) type counts (0, 52, 52, 0, 8, 0, 0, 16) joint cylinder 104 capacity 84 rank cap 108
+FI literal observed block (0, 1) type counts (48, 40, 8, 6, 8, 6, 4, 8) joint cylinder 88 capacity 72 rank cap 112
+FI original fixed-clipped even graph: ranks 128,128 at 2,7; ambient and true raw p^2 pivots 108 units, 20 exactly once.
+FI exact optimum on the even observed allocation at 2221: 20 ambient raw length units at every depth h>=1.

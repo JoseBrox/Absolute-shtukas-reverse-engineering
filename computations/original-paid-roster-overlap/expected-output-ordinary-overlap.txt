@@ -1,0 +1,20 @@
+FO exact old and new paid allocation table (new x old) [[54, 13, 61], [57, 67, 68], [17, 112, 63]] fixed rows stay in overlap.
+FO actual paid FM outside-address counts (75, 147, 103) total 325
+FO block (0, 1) eight exact joint two-prime minima [5, 8, 2, 4, 2, 4, 4, 4] mandatory rows 33 minimum-mask count 1
+FO block (2, 3, 4) eight exact joint two-prime minima [4, 10, 6, 5, 1, 6, 6, 6] mandatory rows 39 minimum-mask count 32
+FO block (5, 6, 7) eight exact joint two-prime minima [6, 7, 5, 5, 1, 5, 7, 6] mandatory rows 42 minimum-mask count 1
+FO opposite two-prime seat witness lower 119
+FO ordinary support block (0, 1) outside permissions 47 signed coefficients digits [674, 556, 580, 599]
+  literal coefficient SHA-256: f4f7c27a77cca54f35aaf65733cb3c4a4e3b0f016e11c13b512299ce7506a1d7 0181ec0801763f7dc56149dfa4bb4e1c803611413f3ab057aa267c62eeeead28 47bdb8c79583a0fe4721f173eeffaf467ded85055b7f1fd5b6172f7bf773dce9 fa692080d8eecb172a9915eea4177088ff540a1789507ec45b775bd366d3e6a3
+  successive exact gcd digits: [674, 25, 17, 1] final 1
+  GCD-chain SHA-256: 8f9431d3beaee49bce7538809dc9c85c5c5a5642f05b640f205364ffbaf49adf
+FO ordinary support block (2, 3, 4) outside permissions 76 signed coefficients digits [1024, 919, 892, 949, 839]
+  literal coefficient SHA-256: 2f74064301aa752fb12ebb0610161c78a6c60a440ce1cb5243b8ae7b1deef402 97ed5779a036c04c2863714b23037359aeb165ebb44886541a008f48fa116c83 58655a7c3a25a75a8263672316c6028381e5c226d0ba5d48471d4dba008dcfb8 2ff4dd910eeb7d6fabd56709f298e0e056af26f7f5d093e2ed563b95be862df6 0d560d9f066fcfe5dbd659eb12ad723a9bd927248fa1e7e4fff443a2c4a0ccce
+  successive exact gcd digits: [1024, 610, 68, 49, 1] final 1
+  GCD-chain SHA-256: 8cc2732db94c0dde5bfb7c93ffecd3bcdd5853967cf2d2ce145bdd8221137f71
+FO ordinary support block (5, 6, 7) outside permissions 57 signed coefficients digits [1051, 821, 833, 922, 916, 894]
+  literal coefficient SHA-256: b0248c393c211cb2f1a4a8c7804585b6d1c5b89db7a41dc52daf22729b36a6b0 96511cee9c7f0916e678199545afc43a24cf0b8d9971f91a6a08799959a40584 5dc240fa2df4d494e1d0bd4e39478b033e230704c5088d75b20837c9e3f08194 4eb25703b02d07775edeedda1cd39c4f226fa44b09842129fde246353e8f020e 42b93f9e6b2c723a690765c5e9ef9d9666042edf3920ceb10cacc2a6f9b7f104 4487b2526f386a8515f8101ed1fc7ad1db3aa9990cb223b829550db29566bb2d
+  successive exact gcd digits: [1051, 561, 54, 39, 38, 1] final 1
+  GCD-chain SHA-256: 1b8c9126d9847c9a18849a757a93ae7637b08907eb7d78d20d193d70107ac086
+FO exact ordinary support upper 180 all blocks determinant content one; not a new real-price claim.
+FO actual frozen integral clip ((0, 2), (14, 0), (0, -31087)) own axis factors (14, 1) relative minor gcd=1.

@@ -1,0 +1,4 @@
+FP exact EX/FG original endpoints: 1914 families/grades; 132 t=1 coincident guarded cases.
+FP exact marked coefficient control: 81 original word lengths; excluded 1+ contraction 3^(N-2).
+FP exact rational algebra controls: 72 coupled-anchor models, 216 directional/joint Schur and Jacobi comparisons; 198 strict, 18 zero.
+FP exact full-output double-quotient controls: 72; no supplied native real metric inferred.

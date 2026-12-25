@@ -1,0 +1,4 @@
+FP native balance slopes: regular u motion (317/4800,151/544); special terminal comparison 253/256.
+FP true live-vertex subset checked: all four ordinary cohort endpoints and special extrema; t=1 exact.
+FP original right thresholds equal wordwise; only native left collar, width <233*d_s per-site.
+FP exact least-Gram/angle determinant on 39 literal DJ coefficient subcontrols, without assigning W cut ranks or norms.

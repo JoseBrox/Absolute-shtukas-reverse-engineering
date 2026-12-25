@@ -1,0 +1,11 @@
+FM exact frozen 512-name assignment and original FJ input hash.
+FM actual whole block (0, 1) signed relative determinant 1 volume, reserve-square digits (1466, 1411) large-row address 407 maximum coefficient digits 697 individually paid False
+  actual volume and absolute unscaled pure determinant SHA-256: 11c564e6a206addbf7fe7c26c00c9060f7980263cc113a8bc94f996df5388cfe a9ec56ae0a3977156022b6ccfa64fd7a45d302dea7e2b4bb8f8a2427a73a227a
+FM actual whole block (2, 3, 4) signed relative determinant 1 volume, reserve-square digits (1389, 2304) large-row address 101 maximum coefficient digits 577 individually paid True
+  actual volume and absolute unscaled pure determinant SHA-256: c34d8d502898656561f12d9cb72248c14b106afabd071da0f3b1d067e9da7056 b993b93193fd67fb3424720b9716629a98a930cfc637dffa976e6b95e57e733d
+FM actual whole block (5, 6, 7) signed relative determinant 1 volume, reserve-square digits (1324, 2200) large-row address 80 maximum coefficient digits 552 individually paid True
+  actual volume and absolute unscaled pure determinant SHA-256: 45bd76c3fa7f00257a645c30e0954a49c07ed9c11512c7ef8c10ef8fc02cce94 45c3f0a809692672ff5b5cd8f1a3343fdeff4bb35cae85d555822e01eb7b6f8b
+FM total volume, reserve-square digits (4179, 5914) full reserve / full volume lies strictly above 10^1735 and at most 10^1736
+  total volume and total square reserve SHA-256: 002bb42a19568834b7a756f37d231bf6a5732fae1afbd570a0a25bf76cbf38e4 644572bc5bd484819b7d2ae88dd33533a2866b0ef27b2eb77d6c08672e5c78e1
+FM actual clipped scaled rows ((0, 2), (14, 0), (0, -31087)) own independent axes (14, 1) relative minor gcd=1.
+FM literal paid unit coefficient file bytes and SHA-256: 15115 ef16d32ed4aff7b7bc73b7025740701ad1e3395364fa4f26c955ef629ab123c4

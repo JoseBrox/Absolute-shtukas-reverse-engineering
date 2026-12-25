@@ -1,0 +1,4 @@
+FH: 512 actual names, 8192 indexed ambient residue reads, 56 whole clipped raw multiplier checks.
+16 true sheet rank controls; 28 observed pairs, 56 forced seat tests, 60 complete triple partitions on the six successful pairs.
+Rank-zero/one-special-0/one-special-singleton/success classes: [6, 4, 12, 6]; odd/even successes: 3/3.
+The clipped integral equality is literal; no all-prime UNCUT or real assertion.

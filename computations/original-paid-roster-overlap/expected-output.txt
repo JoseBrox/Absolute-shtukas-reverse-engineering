@@ -1,0 +1,8 @@
+FO exact old pay-address roster SHA d3f979ede0241aa983b54d1d9483e671c06f70806b9875e99b269a25c72a456a
+FO exact new roster SHA 0118a9a491819eef71b4385112c546b74785cda08ae649551fae11f0a3cbfa2a
+FO new block (0, 1) old bins (54, 13, 61) empty 13 forced at 2/7 (33, 33) forced union in old bins (6, 13, 14) safe raw ranks (41, 45) safe cap 86 FM actual paid changes 75
+FO new block (2, 3, 4) old bins (57, 67, 68) empty 0 forced at 2/7 (33, 33) forced union in old bins (10, 15, 14) safe raw ranks (39, 42, 40) safe cap 121 FM actual paid changes 147
+FO terminal exact named cylinder counts 42/44, ranks 42/42, safe bin cap 100; literal isolated 57+43 certificate.
+FO new block (5, 6, 7) old bins (17, 112, 63) empty 17 forced at 2/7 (42, 42) forced union in old bins (17, 10, 15) safe raw ranks (57, 57, 41) safe cap 141 FM actual paid changes 103
+FO middle five simultaneous two-prime pairs ((3, 17), (41, 185), (42, 98), (269, 413), (295, 302)) true 2221 safe-cap distribution [(116, 1), (117, 5), (118, 10), (119, 10), (120, 5), (121, 1)] equality five (17, 41, 42, 269, 302)
+FO exact support lower by new block 42,71,51; global 164. Actual paid FM graph upper 325.

@@ -1,0 +1,20 @@
+FL exact frozen input: 512 original lines; both true clip axes (14,1) in q^5 units; fixed active original columns verified.
+FL marked determinant coefficient 2 674 f4f7c27a77cca54f35aaf65733cb3c4a4e3b0f016e11c13b512299ce7506a1d7
+FL marked determinant coefficient 2221 569 42be67148841c08ddec29157d2483d4fc500c45ba4d04fdc42456e7031453b00
+FL marked determinant coefficient 4409 595 7c121503e804b4cc5ff1a902aac3e19e756bb5cb4498947f6bebab8cbe3edf11
+FL marked determinant coefficient 3 590 745957d11d394fae63cabf8b6b872a3016a9096236710b9a8128b475cabb735d
+FL marked determinant coefficient 11 582 89625111b34828942c9c309d130acec9b6fa1dc477b0ff93977125db3aea8fcd
+FL exact marked coefficient gcd chain digit lengths [674, 26, 24, 17, 1] final gcd 1
+FL independent triple determinant coefficient (2, 3, 4) 2 1035 97ae9cfba50158b4ec24f56ef22e1a54e1f95ff78101fed8441edb7f38c5bf97
+FL independent triple determinant coefficient (2, 3, 4) 7 909 ca71be447be728e5817cad592e183a69d21cd4a9ba3443b97d6603c1b406e4a6
+FL independent triple determinant coefficient (2, 3, 4) 2221 917 f47ced68ad359889dac83c5d5d37d9d19e2393d9823c51d0cbbfbfab7407f043
+FL independent triple determinant coefficient (2, 3, 4) 3 948 538ef3bfbd6703f81b56de8139d4e43629a2fddb07a8a026e2cfc0483aab6f3f
+FL independent triple determinant coefficient (2, 3, 4) 11 867 203cc7b9d60660399a5681c7113a2a350b15af75c8354a3d0d5f7eee98b05bb8
+FL exact triple (2, 3, 4) gcd chain digit lengths [1035, 519, 80, 65, 1] final gcd 1
+FL independent triple determinant coefficient (5, 6, 7) 2 1039 c946652a7da946d0a788f4bde28b19681bfba2cd5cb64ec263fd02d59b83edbc
+FL independent triple determinant coefficient (5, 6, 7) 7 873 5168be2ad09327ac80a768bb57f8c9bee177fd7b9721c03b86f951c218908f17
+FL independent triple determinant coefficient (5, 6, 7) 2221 815 ab00057eeb62a5f4d71b5f2fa3d0a9412dc0f0a876562dc13c55f1eadeabc269
+FL independent triple determinant coefficient (5, 6, 7) 3 891 815a3e91a664ea30065e3945b89b9be721376356436304625ceaac3d93439455
+FL independent triple determinant coefficient (5, 6, 7) 11 760 71fb51e80aa2b5e8a2d1784e8ec0adca90a28463b3621ac85f58461d450df370
+FL exact triple (5, 6, 7) gcd chain digit lengths [1039, 509, 59, 38, 1] final gcd 1
+FL complete three-block all-prime ordinary existence with frozen literal marked rows. No explicit assembled coefficients or matched real price.

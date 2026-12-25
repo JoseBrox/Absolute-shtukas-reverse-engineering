@@ -1,0 +1,8 @@
+FK original true relative ranks 2,7: 128,128; true ambient/named raw 2221^2 pivots 108 units + 20 once.
+FK minimum true relative ranks 2,7: 128,128; true ambient/named raw 2221^2 pivots 108 units + 20 once.
+FK unrestricted necessary native pure ranks 36,36 on the 104-name cylinder, hence at least 12 mixed there.
+FK four further forced mixed names/multipliers: [(209, (4, 49)), (280, (49, 1)), (472, (4, 1)), (494, (1, 4))]
+FK independent unrestricted squared-volume lower 21938369144621056 = 64 times the paired two-prime-only optimum.
+FK unchanged four original clipped rows and 128 primitive named coefficient vectors.
+FK old squared volume 113^44 2465^10; exact fixed-role minimum 113^2 53^29 65^13 2405^9 2417.
+FK 5*10^12 times the minimum < old squared volume < 6*10^12 times the minimum.

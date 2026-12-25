@@ -1,0 +1,6 @@
+Literal six-column signed admissions: 1200 whole-output tests; 617 passed; 19 directionally distinct fixtures.
+Ordinary saturation and projected common-hull identities: 6480 fixtures.
+Positive true/floor/incidence terms: 1560 2280 179 ; all three positive: 0 ; common-hull debit positive: 1663
+Independent sheared ordinary/effective and high-to-low floor controls: 192 ; 64 strict fresh gaps.
+Joint common-image stacked-matrix row, column and Hadamard checks: 7 guard counts.
+Scope: exact coefficient and finite-floor controls only; no physical W rank, reverse all-prime sum or real metric computed.

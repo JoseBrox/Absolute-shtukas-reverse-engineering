@@ -1,0 +1,3 @@
+Actual half-cut ordering controls: 732; independent finite two-flag prefix layers: 300.
+Anchor observation floors: 1728; carried prefix floors: 60; coupled credits: 243.
+These controls do not evaluate native strip ranks or a uniform weighted EX price.

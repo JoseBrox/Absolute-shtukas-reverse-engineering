@@ -1172,3 +1172,27 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 [A joint primitive diagonal trace on the original moving-terminal path](primitive-joint-diagonal-trace-and-separate-flag-amplification.md); [A native single-box deficit and the exact opposite floor](native-single-box-deficit-and-the-exact-opposite-floor.md).
 
 [Opposite-prime pivots exclude every repair of the original clipped two-sheet block](opposite-prime-pivots-exclude-every-original-clipped-reallocation.md); [The six-exchange census and joint uncut seats on the original marked block](six-exchange-census-and-joint-uncut-seats.md).
+
+[Four original scored tests with two fixed signed recovery costs](four-original-tests-and-two-fixed-signed-recovery-costs.md); [A fixed five-edge comparator on both original EX collars](bilateral-five-edge-comparator-and-directional-native-debits.md).
+
+[Six marked sheet pairs and the global pure allocation](six-marked-sheet-pairs-and-the-global-pure-roster.md); [Complete original graph rosters for the even and odd permitted clipped pairs](two-complete-original-graph-rosters-for-permitted-clipped-pairs.md).
+
+[Sharp 2221 ranks and one content-one original triple](sharp-2221-ranks-and-one-content-one-original-triple.md); [Exact all-depth even CRT loss on the original word cylinder](exact-all-depth-even-crt-loss-on-the-original-word-cylinder.md).
+
+[Genuine 512-name reallocation at 2, 7 and 2221](original-512-name-reallocation-at-two-seven-and-2221.md); [Parity capacity and mixed lines on the original physical sheets](parity-capacity-and-mixed-lines-on-the-original-physical-sheets.md).
+
+[The exact fixed-role price and native mixed-line lower](exact-fixed-role-price-and-native-mixed-lower.md); [Two-prime cycle pricing and a cheaper genuine twenty-digit graph](unrestricted-native-cycle-pricing-and-a-cheaper-twenty-digit-graph.md).
+
+[One integral basis on the frozen original reallocation](one-integral-basis-on-the-frozen-original-reallocation.md); [Three primitive relative determinant tensors with the FJ clip fixed](three-primitive-relative-tensors-with-fj-clip-fixed.md).
+
+[An explicit paid integral basis on the frozen original reallocation](explicit-paid-integral-basis-on-the-frozen-original-roster.md); [Exact original Gram reserves on the frozen FJ reallocation](exact-original-gram-reserves-on-the-frozen-roster.md).
+
+[The two actual prefix flags behind the bilateral EX comparison](two-original-prefix-flags-for-the-bilateral-ex-comparison.md); [Uniform signed ordinary excess into the fixed original EX comparator](uniform-signed-ordinary-excess-on-the-full-original-ex-comparator.md); [Fixed-prime recovery through a cofinal reference on the actual moving EX roster](cofinal-reference-with-actual-delayed-ex-strip-debits.md).
+
+[One inherited anchor quotient for the original moving-terminal comparison](inherited-anchor-quotients-on-the-original-nonnested-moving-w-comparison.md); [Identical right source and the angle of a simultaneous original lift](identical-right-source-and-the-simultaneous-full-lift-angle.md).
+
+[The marked old-support rank debit on the new paid roster](the-marked-old-support-rank-debit-on-the-new-paid-roster.md); [An ordinary overlap certificate on the two original paid name rosters](ordinary-overlap-certificate-on-the-two-paid-rosters.md).
+
+[A common integral section on the full moving comparison, and the confined reverse arithmetic remainder](common-integral-section-and-confined-reverse-arithmetic.md).
+
+[A paid ordinary unit using at most 180 changed original names](independent-literal-paid-unit-on-the-180-original-permissions.md); [Original offer reserves on the frozen 180-permission masks](original-offer-reserves-applied-to-the-independent-paid-unit.md).

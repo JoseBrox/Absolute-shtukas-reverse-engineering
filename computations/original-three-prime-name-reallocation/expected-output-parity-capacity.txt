@@ -1,0 +1,5 @@
+Stock, 512 literal chambers, 8192 signed Hamming seat tests passed.
+Eight true sheets: 112 double-zero offers, rank 51; both parity spans rank 60.
+32 exact parity-subset cylinders: ranks 0,27,42,53,60; at least 13 mixed lines per direction.
+Odd-pair preferred margins per sheet: >=28 own-code, <=16 each other same-parity code.
+Actual letter and factor recoding checked only for uncut 2,7,2221.

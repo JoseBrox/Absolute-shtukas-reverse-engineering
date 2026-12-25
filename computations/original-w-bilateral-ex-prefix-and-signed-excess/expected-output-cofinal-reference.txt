@@ -1,0 +1,3 @@
+FN rational actual EX reference band controls: 1635 rosters; 3234 distinct charged supports
+FN exact delayed subgroup quotient/ambient multiplication controls: 64 cases; strict low-floor credits 14
+FN genuine cofinal rank profile is not numerically evaluated; no unrestricted weighted fresh sum.
