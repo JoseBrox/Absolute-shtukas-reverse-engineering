@@ -1,0 +1,5 @@
+AP28E immutable inputs and 972 rational own-frame endpoint controls passed.
+AP28E 390 forced row controls: C=0, E=-x, F=4x with the original first-3 digit.
+AP28E original 24-column unit Gram: determinant 116871536; 36 exact inverse cofactor checks.
+AP28E formal 1+ read: beta-alpha=-1488455/29217884; terminal and filler factors positive.
+AP28E exact split-discrepancy identity on 5650 formal scalar controls; no metric realization inferred.

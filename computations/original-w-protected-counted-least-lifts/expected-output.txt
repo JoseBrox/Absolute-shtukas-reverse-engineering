@@ -1,0 +1,4 @@
+Literal signed relaxed Gram, exact inverse, and actual spectator coefficient norms.
+Exact benchmark ratios 1246/3, 1513/122, (519+9 sqrt(3009))/8, 89/15.
+448416 literal signed row checks and 3125 exact protected counting-energy checks.
+Strict native capacity margin for nonzero allowed late selection; exact Schur angle controls.

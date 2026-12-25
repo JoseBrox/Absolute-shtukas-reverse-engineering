@@ -509,4 +509,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [One actual anchored observer](one-shared-anchored-observer-for-three-right-windows.md) lowers the shared prime allowance for three genuine windows on their unchanged output. [The extreme-source certificate](one-extreme-source-certificate-for-protected-right-roots.md) bounds a different protected carried residue and identifies exactly what is left out. It does not bound the full residue for arbitrarily many cuts.
 
+[A counted protected-sector bound](counted-same-output-bound-on-the-protected-original-sector.md) compares actual same-output pair and simultaneous lifts in one supplied form. [The forced read](protected-last-minus-observation-and-formal-least-lift-obstruction.md) shows why the unscored reference misses an actual constraint, and [the tensor comparison](full-held-coefficient-tensor-comparison-addendum.md) sharpens the bound under its stronger copy convention.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.

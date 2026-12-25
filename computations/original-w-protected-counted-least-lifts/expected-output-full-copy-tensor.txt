@@ -1,0 +1,2 @@
+Exact original 6×24 coefficient Gram and held outer tensor factors.
+Protected block bounds, rank split, and full-late lower Gram certificate passed.
