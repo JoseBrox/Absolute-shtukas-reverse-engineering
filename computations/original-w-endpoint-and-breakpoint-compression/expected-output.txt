@@ -1,0 +1,3 @@
+L: 64 exact closed inverse-length boxes; normalized stationary second derivative > 329/1000.
+R: 64 exact closed inverse-length boxes; normalized stationary second derivative > 357/1000.
+Exceptional right occupancy: u'_R > 1/8 for integers 20..27, < 1/8 for N>=28.

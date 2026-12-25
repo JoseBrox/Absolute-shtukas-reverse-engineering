@@ -1,0 +1,3 @@
+Nearest true later-window grade identities on synthetic coefficient profiles: 48
+Exact full-floor/hull controls: 192 ; strict hull over exact selected: 1 ; whole bound despite different roof: 118
+Scope: exact coefficient controls only; no native W finite-breakpoint cover verified.
