@@ -1,0 +1,5 @@
+AP28F pair 44 two-arrow cover: 1214 paths/hidden-label profiles in both exact coordinate systems.
+Five literal Hall sets remove 1148; forced-name safe ranks remove 41; whole-menu 11 cuts remove 10.
+All 15 conditional menus close: 77 forced moves, 12 weighted contradictions, and 3 smaller tight menus with Hall contradictions.
+AP28F exact fixed-roster arithmetic lower 178 = 45 + 76 + 57 at 2,3,7,11,2221 in the original coordinates.
+Pair 44 is impossible; the already verified AP28A paid witness supplies the matching original upper.

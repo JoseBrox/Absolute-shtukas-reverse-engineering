@@ -1,0 +1,8 @@
+AP28F pair covers 1 levels (0,) potential 0 ranks ((41,), (45,)) lower 42 local marked selector checked.
+AP28F middle covers 32 levels (-2, -1, 0) potential 252 ranks ((27, 36, 62), (27, 36, 64), (0, 54, 62)) lower 76 local marked selector checked.
+AP28F terminal covers 1 levels (-3, -2, -1, 0) potential 338 ranks ((0, 45, 45, 64), (0, 45, 45, 64), (27, 27, 47, 64)) lower 57 local marked selector checked.
+The checked selectors meet the isolated 2221 relaxation only, not a simultaneous all-prime graph.
+AP28F pair equality: tight 2221 exterior menu 38+12; same 28 names at 3 have sheet ranks 13+14.
+AP28F pair budget 43: 54 exact path menus, 48 cut at 3 and 5 at 11; sole extra pair (122, 297).
+Additional compulsory (103, 188, 408); final conditioned 2221 safe ranks (39, 44), requiring 45.
+AP28F arithmetic fixed-roster lower 177 = 44 + 76 + 57; two exact coordinate checks; no price assumption.

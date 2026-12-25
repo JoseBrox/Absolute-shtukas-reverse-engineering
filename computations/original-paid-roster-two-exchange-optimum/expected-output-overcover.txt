@@ -1,0 +1,4 @@
+AP28F exact lower extension: 1,370 relaxed profiles from original 2221 exchange arrows.
+Same native marks: 1,301 Hall, 61 compelled-name capacity, 3 further Hall; five profiles remain.
+Five private computational closure certificates: {'FORCE': 26, 'HALL': 2, 'TIGHT': 2, 'WEIGHT': 3}
+Pair lower 45; fixed original arithmetic lower 178 = 45 + 76 + 57.

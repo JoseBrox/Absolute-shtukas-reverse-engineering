@@ -511,4 +511,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [A counted protected-sector bound](counted-same-output-bound-on-the-protected-original-sector.md) compares actual same-output pair and simultaneous lifts in one supplied form. [The forced read](protected-last-minus-observation-and-formal-least-lift-obstruction.md) shows why the unscored reference misses an actual constraint, and [the tensor comparison](full-held-coefficient-tensor-comparison-addendum.md) sharpens the bound under its stronger copy convention.
 
+[Name charges](name-charges-and-one-exchange-lower-177.md) give the first lower bound of 177 on the original roster. [Two-exchange capacity](two-exchange-capacity-exact-fixed-roster-178.md) rules out 44 on the first pair block. The unchanged paid graph gives 45, 76 and 57, so 178 is exact on this roster.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.
