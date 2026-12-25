@@ -1,0 +1,3 @@
+FD companion: 48 exact original band/width controls; 3072 joint-prefix algebra tests.
+180 exact two-collar image and paid-injection controls (107 nonzero relative defects).
+No native active spill sign or ordinary/fresh equality computed.

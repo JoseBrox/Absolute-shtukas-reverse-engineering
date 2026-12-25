@@ -1,0 +1,3 @@
+FC 54 exact original cross/head/terminal guards, including t=1.
+FC 48 finite conditional stencil controls (6 positive, 16 negative discrepancies), exact paid injections.
+FC finite incidence controls are not native W signs or source realizations.

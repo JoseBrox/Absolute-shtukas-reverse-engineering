@@ -1,0 +1,26 @@
+census SHA-256 70fe87c06ab508fc5a015695324cb0cce0b7063d1c3fa45258281b0b9e208e83
+actual physical local lattices; 1024 exact least multipliers / 2048 residue seats; 216 eligible outside
+candidate cycle decomposition types {'4+4+4': 167, '4+8': 170, '6+6': 2}
+bilateral zero coordinates in actual normalized mod-7 target {2: 183, 3: 156}
+common 1:62 and 3:59 versus exceptional matched pairs {'core': 335, 'exception': 4}
+old physical residue cycles {4: 2, 8: 4, 12: 2, 16: 4}
+old exact local source squared minimum factor powers: [] residual 1
+old supplied all-prime source squared volume and paying pure square digits 1397 1407
+old exact local minimum digits 1
+old exact local optimum coefficient SHA-256 b99746ccaca92d060bd7a6aa86ea6b6658196b3004b8ff99ab8ccf04ec45f518
+actual literal pure determinant hashes 998d0d91182b17f3707f066ed9ed341e2204872d5c53d7a0bccb4f02d4c12733 08832c8875a4193b661c081e724e26bad7b834b050d71c32569ee9f73a523b76
+number of names without a two-prime zero-surplus seat {2: 90, 3: 163, 4: 80, 5: 6}
+outside prime 2221 preferred sheet deficiencies and least weighted spanning complements [(13, [(1, 13)]), (13, [(1, 13)])] price lower 67108864
+outside prime 4409 preferred sheet deficiencies and least weighted spanning complements [(4, [(1, 4)]), (1, [(1, 1)])] price lower 32
+outside prime 4801 preferred sheet deficiencies and least weighted spanning complements [(1, [(1, 1)]), (0, [])] price lower 2
+outside prime 4441 preferred sheet deficiencies and least weighted spanning complements [(0, []), (0, [])] price lower 1
+all zero-surplus offers modulo 2221 [51, 51] universal source cost lower 67108864
+active address word k (r,c) multipliers clipped-row surplus-s1,s3
+310 MMMMMH 5 (31, 63) (1, 1) (2, 2) ((2, 0), (3, 1))
+422 MMMHMM 5 (55, 63) (1, 1) (2, 2) ((2, 0), (1, 1))
+436 MHMMMM 5 (61, 63) (1, 1) (2, 2) ((0, 0), (1, 1))
+438 MMMMMM 6 (63, 63) (1, 1) (14, 14) ((1, 1), (2, 2))
+439 KMMMMM 5 (63, 62) (1, 1) (-31087, -31087) ((0, 0), (1, 1))
+446 MMKMMM 5 (63, 59) (1, 1) (7, -31087) ((0, 2), (1, 1))
+502 MMMMKM 5 (63, 47) (1, 1) (7, 7) ((0, 2), (1, 3))
+only 436 and 439 are possible; when both present clipped index >= 62174

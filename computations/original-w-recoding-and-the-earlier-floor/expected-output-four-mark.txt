@@ -1,0 +1,3 @@
+48 fixed original separator guards; 4 literal recodings; 270 finite triangular closure checks
+108 exact primitive vs ambient reduction controls; 243 four-mark Gram checks; 108 literal paid row checks
+No simultaneous native ambient W Gram asserted.

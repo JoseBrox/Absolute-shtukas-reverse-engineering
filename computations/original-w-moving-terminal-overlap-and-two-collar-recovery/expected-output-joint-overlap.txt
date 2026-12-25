@@ -1,0 +1,3 @@
+EX companion: 18 exact signed incidence determinants and 49 earlier support guards.
+36 ambient floor/overlap-tail checks (2 strict algebra carries), 36 shared collar checks.
+No native index, conductor, or gluing sign measured.

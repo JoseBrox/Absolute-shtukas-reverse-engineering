@@ -1,0 +1,3 @@
+EW: 1800 original crossed-head/true-collar guards; 9 nested cofinal guards.
+EW: 930 exact joint-depth bound checks; 96 independent integer/fresh floor controls (5 strict), 96 two-collar splittings, 456 paid corrections.
+No W rank, torsion conductor, or unaugmented-path estimate inferred.

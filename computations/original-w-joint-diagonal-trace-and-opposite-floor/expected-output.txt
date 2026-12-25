@@ -1,0 +1,3 @@
+FE 18846 exact cross-pair primitivity rank comparisons; 180 nested flag checks.
+FE 744 depth-control cases with one inherited toll and an m-coordinate diagonal carry.
+FE finite literal-incidence diagnostic only, not a realized W or weighted AP table.

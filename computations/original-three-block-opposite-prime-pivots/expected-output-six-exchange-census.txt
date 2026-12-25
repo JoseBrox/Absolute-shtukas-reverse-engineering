@@ -1,0 +1,10 @@
+FF immutable stock: 1024 independent literal triangular multiplier checks; 216 eligible incoming names.
+FF simple eligible cycles d=2,3,4,5,6: 181 424 781 977 572
+FF distinct charge and new clipped rank-two candidates (12,4+8,6+6,4+4+4): 0 170 2 167
+FF second physical row anchor and unbucketed cover agree on all 339 candidates.
+FF normalized mod-7 joint seats fail on both sheets in all 339; 335 have seats (1,62),(3,59), four have the alternate certificate.
+FF separate true triangular mod-7 pure span ranks: [((63, 63), 24), ((63, 64), 6), ((64, 62), 30), ((64, 63), 262), ((64, 64), 17)]
+FF 17 both-sheet pure spans full mod 7; 14 full separately at all six tested primes; mod-7-pass projected pairs: [((310, 436), 8), ((422, 436), 8), ((439, 446), 1)]
+FF complete sorted seat-certificate SHA-256: 6cc01bcb460b9042b7056df8af9b5c85fb656dbd505bde11be3b3e6ad5306dab
+FF independent zero-surplus parity: 512 names checked; only clipped 436 and 439 eligible; both prefer sheet 1.
+FF six-census names lacking a coherent zero seat: [(2, 90), (3, 163), (4, 80), (5, 6)]

@@ -1,0 +1,4 @@
+45 exact original nested/crossed terminal interval guards
+160 simultaneous coareas, 76/70/14 standalone interaction signs, 80 positive balance terms
+160 affine least comparisons, 135 captured full-read uniqueness checks
+Algebra controls only; no native whole-source Gram block or spectrum evaluated.

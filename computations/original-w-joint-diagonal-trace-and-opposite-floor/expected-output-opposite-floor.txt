@@ -1,0 +1,3 @@
+FE: 25 primitive zero-arm controls; 25 exact two-row shears, 25 matched box deficits.
+72 finite polarity/ambient-injection controls.
+Native weighted summed recovery and finite-word pairing are not inferred.

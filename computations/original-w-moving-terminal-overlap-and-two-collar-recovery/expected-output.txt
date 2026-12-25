@@ -1,0 +1,4 @@
+original derivative/cube guards and exact nested moving-head tests: 594
+literal DJ row checks: 243 ; exact guarded pp determinants: 30
+finite ambient-kernel carry and coordinate-contraction controls: 504
+no replacement W stock or inherited real form is asserted

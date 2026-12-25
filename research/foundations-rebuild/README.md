@@ -719,3 +719,25 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 [No terminal score mask splits the same-source overlap kernel](no-terminal-score-mask-splits-the-original-same-source-kernel.md); [The exact overlap carry for the original same-terminal test](exact-overlap-carry-for-the-original-same-terminal-quotient.md).
 
 [The joint length-and-coupling crossover on the original entry-11 word count](joint-length-and-coupling-crossover-on-the-original-entry11-word-count.md); [The uniform charged-slack crossover on the original entry-11 switch](uniform-charged-slack-crossover-on-the-original-entry11-switch.md).
+
+[An original earlier floor must carry physical recoding between two strips](recoding-between-actual-earlier-strips-charges-the-lower-floor.md); [A native four-mark form extension and a saturated capture of the neutral witness](native-four-mark-extension-and-saturated-neutral-capture.md).
+
+[The exact marked cost of diagonalizing the original terminal exchange](the-exact-marked-cost-of-diagonalizing-the-original-terminal-exchange.md); [The native parity-and-relay test for the proper/proper same-terminal obstruction](the-native-parity-and-relay-test-on-the-whole-original-terminal-source.md).
+
+[Cut-count-independent ordinary recovery on the original fixed-terminal EM path](cut-count-independent-ordinary-recovery-on-the-original-em-path.md); [One exact endpoint carry and its actual anchor floor on the original many-head path](relative-torsion-and-actual-anchor-floor-on-the-original-em-endpoint.md).
+
+[Normalized depth recovery and the measured ordinary meet on the original cofinal path](normalized-depth-recovery-and-the-measured-cofinal-ordinary-meet.md); [One crossed pair makes joint depth recovery uniform on the original fixed-terminal readings](one-crossed-original-pair-and-uniform-paid-depth-recovery.md).
+
+[A fixed original lower-floor word must escape under tight isometric recoding](fixed-original-floor-word-escape-under-tight-isometric-recoding.md); [An inherited-quotient near-isometry test on the genuine earlier recoding arrow](inherited-quotient-near-isometry-test-on-the-native-earlier-arrow.md).
+
+[One crossed original pair compresses a genuinely moving-terminal W family](one-crossed-pair-compresses-the-actual-moving-terminal-family.md); [Exact joint overlap carry on the original unequal-terminal two-collar chain](exact-joint-overlap-carry-and-signed-two-collar-index.md).
+
+[The two terminal-collar coarea on the same surviving original output](two-terminal-collar-coarea-on-the-same-original-output.md); [A strict whole-word least-lift gap beyond the thin-terminal spill](a-full-word-least-gap-beyond-the-actual-thin-terminal-spill.md).
+
+[The internal earlier strip missing from the last right test](the-actual-internal-strip-obstruction-to-last-right-pruning.md); [Two actual crossed stencils for the right collar, with one terminal-strip debit](crossed-stencils-and-a-single-terminal-collar-for-the-original-right-edge.md).
+
+[Exact active thin-spill depth profiles on the same full W output](exact-active-thin-spill-depth-profiles-on-the-same-full-output.md); [A uniform physical-mask debit on the whole crossed thin-source kernel](joint-physical-mask-debit-on-the-whole-crossed-thin-kernel.md).
+
+[A joint primitive diagonal trace on the original moving-terminal path](primitive-joint-diagonal-trace-and-separate-flag-amplification.md); [A native single-box deficit and the exact opposite floor](native-single-box-deficit-and-the-exact-opposite-floor.md).
+
+[Opposite-prime pivots exclude every repair of the original clipped two-sheet block](opposite-prime-pivots-exclude-every-original-clipped-reallocation.md); [The six-exchange census and joint uncut seats on the original marked block](six-exchange-census-and-joint-uncut-seats.md).

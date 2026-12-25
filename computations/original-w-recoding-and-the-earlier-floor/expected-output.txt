@@ -1,0 +1,4 @@
+original bit involution: 4 letters; exact same-product inset guards: 72
+exact parity pairing controls: 50 ; mixed-block and quotient defect checks: 1875 1875
+one-sided normalized rank debit controls: 2500
+algebra verification only; no supplied finite native Gram or spectral value

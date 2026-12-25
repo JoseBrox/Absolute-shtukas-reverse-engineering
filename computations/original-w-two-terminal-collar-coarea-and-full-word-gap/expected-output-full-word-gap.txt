@@ -1,0 +1,3 @@
+FA companion: 36 exact original band/neck and slack controls; 607 literal residue checks.
+Original same-left-pair coefficient transfer and exact norm polynomial checked.
+No faithful counted model or native real Gram constructed.

@@ -1,0 +1,4 @@
+Signed head/two-read determinants: 20 augmented exact matrices.
+Literal three-row paid-amplitude reconstruction: six moduli.
+Finite arithmetic controls: 144 exact joint/head profiles; 432 high-depth observation floors.
+No native signed stock rank or ordinary/fresh spill sign evaluated.

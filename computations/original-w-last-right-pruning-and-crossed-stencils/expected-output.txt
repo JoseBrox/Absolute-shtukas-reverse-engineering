@@ -1,0 +1,4 @@
+original right-strip/collar guards: 1692 ; certified Gaussian density comparison
+joint residual controls: 60 ; single-pair credits: 120 ; ambient floors: 84
+strict joint controls: 40 ; absorbed degree controls: 51
+finite controls only; no native W obstruction sign measured

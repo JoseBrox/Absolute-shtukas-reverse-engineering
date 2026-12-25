@@ -1,0 +1,3 @@
+EY 4 original bit letters, 10 exact captured parity norm tests.
+EY 30 rational flag/near-orthogonality controls, including inherited-angle degeneration.
+EY operator magnitudes are form-dependent; fixtures are not a native W norm or Gaussian energy estimate.
