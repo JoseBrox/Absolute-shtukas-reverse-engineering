@@ -1,0 +1,3 @@
+Full-head finite gates: 9216 ; eligible relative steps: 4059 ; shifted successor classes: 2033
+Finite conditional torsion cap identities: 10104 ; 2006 strict contractions.
+Scope: exact finite controls only; no native W weighted sum or native obstruction established.

@@ -497,4 +497,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [A paid ordinary unit using at most 180 changed original names](independent-literal-paid-unit-on-the-180-original-permissions.md); [Original offer reserves on the frozen 180-permission masks](original-offer-reserves-applied-to-the-independent-paid-unit.md).
 
+[Conditional single-strip factors of the genuine reverse arithmetic remainder](conditional-single-strip-factors-of-the-original-reverse-remainder.md) retain the full original overlap and the common floor, including the last right carrier. The remaining reverse loss is bounded by the conditional torsion on individual strips; uniform joint payment across primes is open. [A two-frame obstruction to bounding the confining diagonal by a fixed list of cuts](abstract-two-frame-diagonal-reverse-obstruction.md) shows why the shared upper and threshold order do not imply that bound on their own. Its chosen transition is abstract, not a counterexample on the original words.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.
