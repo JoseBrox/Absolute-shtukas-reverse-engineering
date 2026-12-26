@@ -1,0 +1,5 @@
+six exact source pins; actual q=2,7 signed substitutions
+same-word score upgrade >=1/10; hostile 1/25 > 3/125
+84 exact drift/dense-edit row bounds; 192 receiving word controls
+125 exact conditioned quotients; high read alone does not imply a held gap
+native fixed-mesh residual scope: h=sigma/(10000N), no new prime section

@@ -541,4 +541,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [Two relative scored-left quotients for the original special cross](relative-scored-left-reduction-on-the-original-special-cross.md) remove word length and cut count from the constants of a two-sided reduction, leaving only the actual held left magnitudes. [A native confined source surplus](confined-left-source-surplus-without-held-least-ratio.md) is strict on a different original coefficient row, not on the held least-ratio row. Both results retain the complete original arithmetic output.
 
+[Bounded original p repair](bounded-original-p-repair-and-coupled-neutral-residual.md) controls the upgradable part at moderate inverse-length drift and isolates the conditioned neutral residual on the complete same target. A nonzero residual channel does not prove a strict least-ratio gap. [The primitive weighted F quotient](primitive-weighted-f-quotient-and-common-retraction-obstruction.md) has the same projected pair and full image. It leaves a measured high-degree angle and shows that the specified common retraction can force more than 56 percent of labels to change on an actual competitor over the identical target.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.

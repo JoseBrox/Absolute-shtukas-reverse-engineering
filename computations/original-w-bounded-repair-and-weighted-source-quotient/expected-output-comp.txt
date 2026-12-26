@@ -1,0 +1,4 @@
+7 exact source pins; 16 full directed original F derivative boxes
+2 unimodular coefficient bases; 16384 exact weighted support checks
+Exact unrestricted least-form Schur control; original same-target kernel and edit bounds
+No fixed-count high-degree angle or strict whole-target least gap inferred

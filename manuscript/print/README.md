@@ -270,6 +270,40 @@ The navigation correction is specific to the three verified header-only
 hitboxes in the exact AP28W 10pt artifact. It keeps both genuine body
 fragments, their authored actions, and all page contents.
 
+### AP28V fixed-width A4 PDF
+
+AP28V retains the AP28W 10pt A4 placement and the ten witnessed provenance
+break sites in their unchanged original source contexts. The canonical
+TeX-only build verifies the exact sources and navigation baseline. The
+placement step renders the PDF with the same XeLaTeX engine recorded by
+AP28W and verifies that the generated TeX differs only by the class option
+and those guarded breaks. The original foundations edition and Guide keep
+their own layouts.
+
+Reproduce this edition from the AP28V release commit using AP28T's local-only
+historical archive through the `pack4` function definition. Set
+`q=6041dcdfdc32936fd792d0635bbf20ce09d9eebe`, with parent tree
+`c71813a19b62007c7f835bfcce9a7c1e3f077fae`. Add `--tex-only` to the strict
+canonical build command. Skip AP28T's edition-specific render and packing
+commands. With that exact TeX-only source manifest, run:
+
+```bash
+python3 -I -B "$p/render-ap28v-10pt-inherited-placement.py" \
+  --repo "$repo" --output "$tmp/ap28v-10pt"
+python3 -I -B "$p/repair-ap28v-10pt-navigation-links.py" \
+  --input "$tmp/ap28v-10pt/manuscript.pdf" \
+  --manifest "$tmp/ap28v-10pt/sources.json" --output "$tmp/ap28v-clean"
+pack4 "$tmp/ap28v-clean" "$tmp/ap28v-fourth" "$tmp/ap28v-ordinary"
+cmp "$tmp/ap28v-10pt/manuscript.tex" <(git show "$release:manuscript/print/rebuild/manuscript.tex")
+for f in manuscript.pdf sources.json; do
+  cmp "$tmp/ap28v-fourth/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
+The navigation correction is specific to the three verified header-only
+hitboxes in the exact AP28V 10pt artifact. It keeps both genuine body
+fragments, their authored actions, and all page contents.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the
