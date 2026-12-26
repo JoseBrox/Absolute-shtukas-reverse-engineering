@@ -1,0 +1,3 @@
+48 exact derivative boxes for the true signed left occupancy
+checked original held crossing and positive signed left replacement margins
+scope: confined source/covariance support only, not a held least-ratio obstruction

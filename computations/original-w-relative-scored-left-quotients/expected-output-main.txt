@@ -1,0 +1,3 @@
+9 linked substitutions preserve every coefficient row; W monotonicity bound exact
+exact two-sided right 12155/784 and 603/2; no word-length factor
+841 confined covariance controls; source-loss-only false strict case rejected

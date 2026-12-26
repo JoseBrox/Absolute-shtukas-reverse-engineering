@@ -539,4 +539,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [One whole-left read on the original special cross](whole-left-row-read-on-the-original-special-cross.md) lowers the unit-count exterior factor while retaining the same non-silent original all-prime protected output. [The right-crop calibration and separate word-price bound](triangular-right-crop-calibration-on-the-original-special-cross.md) isolate the counted right contribution and distinguish nonunit word prices from unit-count control. [The strict score saving](strict-score-saving-on-the-same-nonsilent-special-cross.md) improves the normalized unit-count estimate in a compatible specified left count.
 
+[Two relative scored-left quotients for the original special cross](relative-scored-left-reduction-on-the-original-special-cross.md) remove word length and cut count from the constants of a two-sided reduction, leaving only the actual held left magnitudes. [A native confined source surplus](confined-left-source-surplus-without-held-least-ratio.md) is strict on a different original coefficient row, not on the held least-ratio row. Both results retain the complete original arithmetic output.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.
