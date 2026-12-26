@@ -167,6 +167,41 @@ for f in manuscript.pdf sources.json; do
 done
 ```
 
+### AP28S fixed-width A4 PDF
+
+AP28S uses the standard 10pt book placement already published in AP28T.
+The canonical 11pt rebuild remains the check for the source and navigation
+baseline; it is not the selected print layout. AP28S rebinds the ten previous
+zero-width digest break sites to the unchanged original source lines and
+their exact local TeX contexts. No break is added to a new proof or formula.
+The original foundations edition and Guide keep their own layout.
+
+Reproduce this edition from the AP28S release commit using the local-only
+historical archive recipe in the AP28T section. In that recipe, use
+`q=abf40365cf5a411584e4bb207e07c36df5b489e4`, exact parent tree
+`660877f2ecfb97808592feb22c49c07292c2519c`, and the same public citation
+URL, XeLaTeX build options and `pack4` function. Use the same full history;
+the local archive never updates public refs. With the exact AP28S stock
+build in the isolated checkout, skip the AP28T-specific stock comparison,
+plain 10pt control, and repair scripts. Run only:
+
+```bash
+python3 -I -B "$p/render-ap28s-10pt-inherited-placement.py" \
+  --repo "$repo" --output "$tmp/ap28s-10pt"
+python3 -I -B "$p/repair-ap28s-10pt-navigation-links.py" \
+  --input "$tmp/ap28s-10pt/manuscript.pdf" \
+  --manifest "$tmp/ap28s-10pt/sources.json" --output "$tmp/ap28s-clean"
+pack4 "$tmp/ap28s-clean" "$tmp/ap28s-fourth" "$tmp/ap28s-ordinary"
+cmp "$tmp/ap28s-10pt/manuscript.tex" <(git show "$release:manuscript/print/rebuild/manuscript.tex")
+for f in manuscript.pdf sources.json; do
+  cmp "$tmp/ap28s-fourth/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
+The navigation correction is specific to the three verified header-only
+hitboxes in the exact AP28S 10pt artifact. It keeps both genuine body
+fragments, their authored actions, and all page contents.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

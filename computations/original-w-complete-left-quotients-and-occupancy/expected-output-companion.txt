@@ -1,0 +1,5 @@
+7 exact original and accepted source pins
+Directed Gaussian, positive mixed trim and genuine left-score guards: exact
+9 exact symmetric Gram compressions and 271 occupancy mass controls
+3 exact absolute row/column signed-edit controls
+Finite algebra only; no unrestricted full least-ratio or crop equality inferred

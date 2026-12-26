@@ -1,0 +1,4 @@
+6 exact pins: original W/EN/EX/FV, AP28H and final AP28Q
+24 directed root boxes: N-scaled signed occupancy derivative and actual pair/full gap
+36 exact native rounding and cutoff-straddle algebra controls; full e1 identities
+Finite algebra checks only; no native joint count or strict least ratio inferred

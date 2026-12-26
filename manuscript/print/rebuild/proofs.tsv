@@ -603,3 +603,6 @@ research/foundations-rebuild/right-exterior-cancellation-on-native-late-and-neut
 research/foundations-rebuild/scored-exterior-reader-sharpness-and-polynomial-paid-row.md	Sharpness of the original scored-source reader and the paid row's polynomial right cost
 research/foundations-rebuild/angle-free-least-lift-on-the-actual-protected-whole-output.md	Angle-free least-lift bounds with all-prime preservation on the same protected whole output
 research/foundations-rebuild/special-cross-least-lift-on-the-nonsilent-growing-ex-graph.md	A counted special-cross least-lift estimate on the non-silent growing EX graph
+research/foundations-rebuild/narrow-drifting-original-left-least-volume.md	A genuine exponentially narrow drifting pair gives uniformly small normalized left least-volume loss
+research/foundations-rebuild/actual-q7-left-quotients-and-held-trim-repair.md	Actual q=7 scored left quotients and bounded repair on a genuine jointly held trim
+research/foundations-rebuild/negative-signed-occupancy-tail-at-the-original-end-carrier.md	Only the negative signed-occupancy tail can change at the original end carrier

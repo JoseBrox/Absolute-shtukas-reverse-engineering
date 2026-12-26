@@ -1,0 +1,3 @@
+Exact AP28S primary bytes and six-source replay
+48 directed cohort/reciprocal-length controls: nonexceptional word cutoffs exact
+Exact signed left occupancy and Chernoff constant 9/625
