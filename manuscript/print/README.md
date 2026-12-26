@@ -85,6 +85,88 @@ pointing `--fourth` and `--ordinary-fifth` at those exact artifact directories.
 This final step changes only structural object-stream ordering and compression,
 not the rendered or authored contents.
 
+### AP28T fixed-width A4 PDF
+
+AP28T uses standard 10pt book type and leading for the rebuilt edition, with
+the same A4 text width and margins as AP28Q. The stock 11pt build exceeds the
+single-PDF release size budget after verified lossless packing. The 10pt layout
+keeps all source text intact; only ten pinned literal digests get zero-width
+break opportunities. The original foundations edition and the Guide do not
+use this alternate print layout. Apply the
+[wrapped AP28T navigation correction](repair-ap28t-10pt-wrapped-navigation-links.py)
+before packing. It removes exactly three witnessed running-header hitboxes,
+not their corresponding authored body links.
+
+To reproduce the release, use its AP28T commit (not a later edition) and the
+tool versions below. The disposable **local** archive is necessary because the
+guarded renderers read the exact AP28Q baseline from their origin's main ref.
+It neither consults nor updates the live main branch. The published GitHub
+URL used for citation targets is specified separately. From a full checkout
+of AP28T, run in Bash:
+
+```bash
+set -euo pipefail
+export LC_ALL=C.UTF-8 TZ=UTC
+release=$(git rev-parse HEAD)
+q=6ae95adc19e0a76d038f3dac640a7ef2c4f09616
+test "$(git show -s --format=%P "$release")" = "$q"
+test "$(git show -s --format=%T "$q")" = c3f6ad13f3f29a6d7bbaaa7505469449337b7379
+url=https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering
+clone=$(git rev-parse --show-toplevel)
+tmp=$(mktemp -d)
+git init -q --bare "$tmp/origin.git"
+git -C "$tmp/origin.git" fetch "$clone" \
+  "$q:refs/heads/main" "$release:refs/heads/ap28t-release"
+git clone -q --branch main "$tmp/origin.git" "$tmp/repo"
+repo="$tmp/repo"
+git -C "$repo" switch -q --detach "$release"
+cd "$repo"
+p="$repo/manuscript/print"
+python3 "$p/build.py" --root "$repo" --repository-url "$url" \
+  --revision "$q" --edition rebuild --engine xelatex --cloud-tex-tree --strict-links --no-combined
+
+sha() { sha256sum "$1" | cut -d' ' -f1; }
+pack4() {
+  local src="$1" fourth="$2" work="$3" f
+  mkdir -p "$work/rebuild"
+  cp "$src"/{manuscript.pdf,sources.json} "$work/rebuild/"
+  for f in compact-rebuild-pdf.py compact-rebuild-pdf-strong.py compact-rebuild-pdf-dedup.py; do
+    cp "$p/$f" "$work/"
+    python3 -I -B "$work/$f"
+  done
+  local pdf="$work/rebuild/manuscript.pdf" m="$work/rebuild/sources.json"
+  python3 -I -B "$p/record-rebuild-pdf-structural.py" \
+    --repo "$repo" --compactor "$p/compact-rebuild-pdf-structural.py" \
+    --source "$pdf" --source-manifest "$m" --expected-source-sha "$(sha "$pdf")" \
+    --expected-manifest-sha "$(sha "$m")" --outdir "$fourth"
+}
+python3 -I -B "$p/repair-ap28t-a4-vertical-navigation-links.py" \
+  --input "$p/rebuild/manuscript.pdf" --manifest "$p/rebuild/sources.json" \
+  --output "$tmp/stock-clean"
+pack4 "$tmp/stock-clean" "$tmp/stock-fourth" "$tmp/stock-ordinary"
+cp "$p/rebuild/manuscript.tex" "$tmp/stock-fourth/"
+f="$tmp/stock-fourth"
+python3 -I -B "$p/compact-rebuild-pdf-structural-extra.py" \
+  --repo "$repo" --source-dir "$f" --zopfli-rounds 18 \
+  --expected-source-sha "$(sha "$f/manuscript.pdf")" \
+  --expected-manifest-sha "$(sha "$f/sources.json")" --outdir "$tmp/stock-fifth"
+f="$tmp/stock-fifth"
+printf '%s\t%s\t%s\t%s\n' "$f" "$(wc -c < "$f/manuscript.pdf")" \
+  "$(sha "$f/manuscript.pdf")" "$(sha "$f/sources.json")" > "$tmp/stock-measurement.tsv"
+python3 -I -B "$p/render-ap28t-10pt-control.py" --repo "$repo" \
+  --stock-measurement "$tmp/stock-measurement.tsv" --output "$tmp/tex-10pt-control"
+python3 -I -B "$p/render-ap28t-10pt-identifier-wrap-control.py" --repo "$repo" \
+  --stock-measurement "$tmp/stock-measurement.tsv" --output "$tmp/wrapped"
+python3 -I -B "$p/repair-ap28t-10pt-wrapped-navigation-links.py" \
+  --input "$tmp/wrapped/manuscript.pdf" --manifest "$tmp/wrapped/sources.json" \
+  --output "$tmp/wrapped-clean"
+pack4 "$tmp/wrapped-clean" "$tmp/wrapped-fourth" "$tmp/wrapped-ordinary"
+cmp "$tmp/wrapped/manuscript.tex" <(git show "$release:manuscript/print/rebuild/manuscript.tex")
+for f in manuscript.pdf sources.json; do
+  cmp "$tmp/wrapped-fourth/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

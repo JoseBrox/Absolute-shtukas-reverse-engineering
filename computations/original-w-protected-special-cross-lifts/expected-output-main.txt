@@ -1,0 +1,4 @@
+checked 24 literal paired W columns and exact 6x6 inverse
+checked protected signed lift and whole-output inverse tensor factors
+verified scalar blocks and 2187 exact rational count controls
+scope: controls are arithmetic only; no native real realization inferred

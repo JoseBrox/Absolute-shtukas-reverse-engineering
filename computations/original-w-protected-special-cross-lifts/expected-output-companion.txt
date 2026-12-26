@@ -1,0 +1,4 @@
+Original directed quantile brackets, six right-read margins, and common-thin/right-band insets checked.
+Exact signed same-output tuples: 3125 ; both nonsilent defect signs and the terminal-plus read checked.
+Eighteen exact ambient orthogonal-block Grams; no orthogonality assumed after least-lift restriction.
+No measured native singular floor, canonical count, or word-length-uniform full ratio is claimed.
