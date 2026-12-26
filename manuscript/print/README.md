@@ -370,6 +370,53 @@ The navigation correction is specific to the three verified header-only
 hitboxes in the exact AP28Y 10pt artifact. It keeps both genuine
 body fragments, their authored actions, and all page contents.
 
+### AP28Z fixed-width A4 PDF
+
+AP28Z retains AP28Y's fixed-width 10pt A4 placement and eleven inherited
+provenance break sites. The renderer adds two zero-width opportunities at
+one newly clipped primary-proof identifier only; the mathematical-font
+occurrence of the same identifier is unchanged. The renderer also removes
+one exact run of 22 trailing ASCII spaces left by the canonical builder
+after it has moved the print tag outside its split environment. No Markdown
+or equation label changes. To invert, restore the pinned trailing spaces
+before undoing all 24 break opportunities and the book-class option.
+The original foundations edition and Guide keep their own layouts.
+
+Reproduce this edition from the AP28Z release commit using AP28T's local-only
+historical archive through the `pack4` function definition. Set
+`q=1bfaaca46400e965ae446b852f4d7050b0497fc2`, with parent tree
+`73c8ec38e7f013a371e370c55afd415e422e7c0c`. Add `--tex-only` to the strict
+canonical build command. Skip AP28T's edition-specific render and packing
+commands. With that exact TeX-only source manifest, run:
+
+```bash
+python3 -I -B "$p/render-ap28z-10pt-inherited-placement.py" \
+  --repo "$repo" --output "$tmp/ap28z-10pt"
+python3 -I -B "$p/repair-ap28z-10pt-navigation-links.py" \
+  --input "$tmp/ap28z-10pt/manuscript.pdf" \
+  --manifest "$tmp/ap28z-10pt/sources.json" --output "$tmp/ap28z-clean"
+pack4 "$tmp/ap28z-clean" "$tmp/ap28z-fourth" "$tmp/ap28z-ordinary"
+cp "$tmp/ap28z-10pt/manuscript.tex" "$tmp/ap28z-fourth/"
+fourth="$tmp/ap28z-fourth"
+python3 -I -B "$p/compact-rebuild-pdf-structural-extra.py" \
+  --repo "$repo" --source-dir "$fourth" \
+  --expected-source-sha f0dd2ee965d46fc0cd1b523930623d4633bd09a47363241fdb124c8441f59fbe \
+  --expected-manifest-sha 1be1e07d3db8a08d9e6a6f3d58dea8b841398caaa985bcdca9f9540f91343547 \
+  --zopfli-rounds 18 --outdir "$tmp/ap28z-fifth"
+cmp "$tmp/ap28z-10pt/manuscript.tex" <(git show "$release:manuscript/print/rebuild/manuscript.tex")
+for f in manuscript.pdf sources.json; do
+  cmp "$tmp/ap28z-fifth/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
+The navigation correction is specific to the three verified header-only
+hitboxes in the exact AP28Z 10pt artifact. It keeps both genuine
+body fragments, their authored actions, and all page contents.
+
+The fourth lossless packing pass exceeds the transport limit for this
+exact edition. The fifth pass changes only structural stream encoding;
+it leaves the selected TeX, page contents, and all authored actions intact.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

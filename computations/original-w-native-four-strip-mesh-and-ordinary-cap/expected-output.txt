@@ -1,0 +1,3 @@
+exact fixed-special native endpoint and nested-grid controls 9720
+exact bounded-density two-variable telescope controls 36
+native bounds measure rank and fresh finite width, not a weighted prime sum

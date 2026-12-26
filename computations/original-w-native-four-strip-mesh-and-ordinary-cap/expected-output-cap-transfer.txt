@@ -1,0 +1,3 @@
+literal nested mesh and fixed special addresses checked
+27 exact cap-rounding tests; n+1 coincident sources retained
+630 exact finite higher-to-lower kernel controls; no native index fixture
