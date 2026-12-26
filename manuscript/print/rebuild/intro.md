@@ -3,7 +3,7 @@ title: "Absolute Shtukas: Equation-First Foundations"
 subtitle: "Reconstruction from equation scores and the mixed determinant"
 author: "Absolute Shtukas project"
 lang: en
-geometry: "a4paper,textwidth=6.5in,right=1in,vmargin=0.60in"
+geometry: "a4paper,textwidth=6.5in,right=1in,vmargin=0.50in"
 toc-depth: 2
 ---
 
@@ -520,3 +520,5 @@ The [linear separated-grid bound](../../../research/foundations-rebuild/a-linear
 [Invisible angles in the actual least-lift comparison](../../../research/foundations-rebuild/invisible-angle-cancellation-on-the-complete-original-lift.md) remove the invisible part of the AP28H comparison cost on the same complete protected target by using the existing earlier-frame count and the two genuine late minus tags. [The actual end carrier and corridor tail](../../../research/foundations-rebuild/matched-end-carrier-and-original-corridor-least-lift-tail.md) share the terminal source and confine the additional least-lift cost to the earlier corridors; the uncapped remainder is an actual measured neutral-preimage tail. Neither result removes the independent word-length factor.
 
 [Reverse arithmetic on the original growing zigzag](../../../research/foundations-rebuild/reverse-signed-passage-on-the-original-zigzag-and-four-strip-deficit.md) isolates one actual four-strip deficit up to uniform finite allowances, retains the whole right observer, and leaves the size of that deficit open. [Fixed reverse allowances for genuine pair graphs](../../../research/foundations-rebuild/fixed-reverse-allowances-for-original-pair-graphs.md) apply to four decisive pairs, to the actual augmented zigzag at fixed outer index, and separately to a growing fixed-fraction right graph with two or three decisive paid predicates.
+
+[Right exterior cancellation on the original late and neutral sectors](../../../research/foundations-rebuild/right-exterior-cancellation-on-native-late-and-neutral-sectors.md) removes the right factor from the actual neutral defect read and from specified positive pure-late quotients under the stated physical crop bounds. The true two-score left quotient remains. [The scored-source reader and the paid row](../../../research/foundations-rebuild/scored-exterior-reader-sharpness-and-polynomial-paid-row.md) separate near sharpness on a genuine high band from the paid row's polynomial right cost and a conditional real left relaxation. Neither establishes saturation on the held preimage or removes the independent full-target length cost.

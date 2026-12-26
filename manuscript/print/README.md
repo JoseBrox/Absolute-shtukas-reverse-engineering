@@ -70,6 +70,21 @@ seven verified running-header or footer continuation rectangles.
 Then use the ordinary and structural packing steps below, followed by
 the extra pass with `--zopfli-rounds 18` for the published AP28P artifact.
 
+### AP28Q fixed-width A4 PDF
+
+AP28Q keeps the A4 text width and right measure used in AP28P. A smaller
+vertical margin reduces the page count without changing the manuscript
+text or its Guide. For the exact unpacked AP28Q PDF and source manifest, use
+[the AP28Q navigation correction](repair-ap28q-a4-vertical-navigation-links.py)
+before packing. It preserves all authored links and removes seven verified
+running-header continuation rectangles. Then run the ordinary and structural
+packing steps below. Keep the unmodified structural output as the fourth
+pass and the usual extra pass with `--zopfli-rounds 18` as the comparison
+artifact. Finish with the [AP28Q structural ordering search](compact-ap28q-verified-structural-ordering.py),
+pointing `--fourth` and `--ordinary-fifth` at those exact artifact directories.
+This final step changes only structural object-stream ordering and compression,
+not the rendered or authored contents.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

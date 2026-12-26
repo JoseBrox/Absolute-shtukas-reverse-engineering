@@ -1,0 +1,6 @@
+Exact W/DC/DJ/EX and accepted AP28E/H/O pins
+Directed Gaussian, genuine right margins and left admission gap: exact
+510 original filler high-corner quotient controls
+10 visible right-deficit polynomial controls
+121 forced paid-row controls and exact original left-dual Grams
+Finite algebra only; no held-target saturation or uniform full ratio inferred
