@@ -1,0 +1,3 @@
+original exterior dual 89/51; active p 3/2; joint unit caps 1282/75
+3,125 whole-row cancellations; hostile separate active duals rejected
+35 rational crop pairs; 3,125 signed sections; quadratic majorant exact

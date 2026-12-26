@@ -1,0 +1,3 @@
+W guard brackets: A1/A2/A3 and all V verified with rational Gaussian bounds
+same whole-left q=7 operator weights; left cutoff >1.02; Chernoff saving >1/40000
+three active q controls and both finite nonfiller weights verified

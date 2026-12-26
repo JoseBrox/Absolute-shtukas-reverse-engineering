@@ -1,0 +1,4 @@
+exact joint dual and calibrated constant 1282/75 89/51 76279/60
+checked 2187 rational triangular crop controls
+verified 255 coherent weighted exterior prefixes; analytic uniform cap is e
+scope: controls do not assert an unprovided physical realization
