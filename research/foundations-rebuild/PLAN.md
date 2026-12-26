@@ -553,4 +553,6 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [The actual shrinking exterior](all-prime-moments-for-the-actual-primitive-hull-exterior.md) has a weak square bound and strong higher moments on all primes at each fixed cap, not a weighted first-moment bound. [The genuine diagonal joins](native-diagonal-join-primes-and-disappearing-retained-node.md) locate relative four-strip prime contributions, and the uncapped all-prime grade allowance tends to zero at every fixed retained real node. The total over moving nodes and an actual escaping-prime example remain unresolved.
 
+[One deterministic original alternating target](original-alternating-ray-rate-and-held-spectral-concentration.md) measures the normalized held growth rate in the same fixed-count pure-late comparison, with concentration away from rare held shapes and no change to the original arithmetic. [Rectangular rate and four-column certificates](rectangular-native-rate-and-certified-four-column-criteria.md) give sufficient finite sign tests from supplied factor data and show both absolute squared least rates are negative in a bounded factor; the full-versus-pair excess sign still requires a successful test.
+
 The remaining task is to combine the full original marked lattices with loss controlled as cuts are added, and to bound the real cost on those same lifts.

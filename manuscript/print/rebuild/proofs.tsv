@@ -625,3 +625,5 @@ research/foundations-rebuild/fixed-count-orbit-certificate-and-native-off-line-k
 research/foundations-rebuild/all-held-schur-blocks-in-the-same-fixed-count.md	All entangled originally held rows in exact fixed-count Schur blocks
 research/foundations-rebuild/all-prime-moments-for-the-actual-primitive-hull-exterior.md	All-prime moment bounds for the actual shrinking primitive-hull exterior
 research/foundations-rebuild/native-diagonal-join-primes-and-disappearing-retained-node.md	Native diagonal joins and disappearing uncapped torsion at each fixed retained node
+research/foundations-rebuild/original-alternating-ray-rate-and-held-spectral-concentration.md	The actual held real rate from one deterministic original alternating target
+research/foundations-rebuild/rectangular-native-rate-and-certified-four-column-criteria.md	Rectangular held rates and four-column sign certificates on the original w target

@@ -518,6 +518,60 @@ link fragments of this exact A4 artifact. It keeps both genuine body
 fragments, their authored actions, and all page contents. No old proof or
 Guide link target is removed.
 
+### AP28AC fixed-width A4 PDF
+
+This edition preserves the equation-first 10pt A4 page width, 6.5in
+text block, 1in right margin, 0.45in vertical margins, and inherited
+paragraph skip and guarded provenance breaks. The ordinary above- and
+below-display skips each shorten by 1.5pt; the short display skips are
+unchanged. Normal line leading uses a 0.97 factor, with the original
+10pt font sizes. Two exact preamble additions invert in reverse order
+to the verified inherited placement. The scientific sources, original
+foundations edition, and Guide keep their independent formats.
+
+Reproduce from the AC release using AP28T's local-only historical archive
+through the `pack4` function. Set `q=91096d5285384c68cbfc1f42e9fd3db9b35a58bd`,
+parent tree `9071a638c3f7d3ab2d175717e8e7b25b68c2bbdd`. Add `--tex-only` to
+the strict canonical build command. Skip AP28T's edition-specific render
+and packing commands. With the verified XeLaTeX engine and the AC
+TeX-only manifest, run:
+
+```bash
+stock="$tmp/ac-stock"
+glue="$tmp/ac-display"
+leading="$tmp/ac-leading"
+clean="$tmp/ac-clean"
+fourth="$tmp/ac-fourth"
+structure="$tmp/ac-structure"
+selected="$tmp/ac-selected"
+python3 -I -B "$p/render-ap28ac-10pt-fixed-width-parskip-15.py" \
+  --repo "$repo" --output "$stock"
+python3 -I -B "$p/render-ap28ac-display-glue-control.py" \
+  --repo "$repo" --stock "$stock" --output "$glue"
+python3 -I -B "$p/render-ap28ac-97-leading-control.py" \
+  --repo "$repo" --stock "$glue" --output "$leading"
+python3 -I -B "$p/repair-ap28ac-10pt-97-leading-navigation-links.py" \
+  --input "$leading/manuscript.pdf" --manifest "$leading/sources.json" \
+  --output "$clean"
+pack4 "$clean" "$fourth" "$tmp/ac-ordinary"
+cp "$leading/manuscript.tex" "$fourth/"
+python3 -I -B "$p/compact-ap28ac-leading-97-verified-structural.py" \
+  --repo "$repo" --fourth "$fourth" --out "$structure"
+python3 -I -B "$p/compact-ap28ac-97-page-streams-exact.py" \
+  --repo "$repo" --source "$structure" --output "$selected"
+for f in manuscript.pdf manuscript.tex sources.json; do
+  cmp "$selected/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
+The navigation repair removes only two verified running-header link
+fragments, retaining each pair of genuine neighboring body fragments.
+The structural order pass changes no direct object. The final pass
+uses smaller exact Flate encodings for 2,163 page streams, changes
+only their direct length entries and the offsets in the cross-reference
+stream, and preserves every decoded page stream and all other literal
+object definitions. The selected PDF is 12,570,298 bytes.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

@@ -1,0 +1,4 @@
+7 exact source pins; 516 rectangle/dual dimension controls, padded unit coevaluation
+222 exact upper-ideal controls under nonorthogonal flag re-splitting
+actual q7 all-column section, 2-row inverse and complete signed entangled repair
+scalar rectangle volume criterion; no supplied-model rate sign certified

@@ -1,0 +1,5 @@
+three exact native proof pins
+105 held tensor dimensions; 2738 shapes; 210 exact exceptional-count envelopes
+160 exact determinant-complement projections in actual tensor coordinates
+140 exact two-form finite shape bounds; original q7 reader
+no native sign inferred from finite algebra controls
