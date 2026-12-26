@@ -1,0 +1,4 @@
+Independently witnessed full-output reference Gram determinants: 20
+Shared paid detector Gram determinants: 24
+Actual augmented-zigzag and right-star endpoint/bridge checks: 816
+Scope: exact coefficient/endpoint checks; no native rank, strict torsion, or full unaugmented bound.

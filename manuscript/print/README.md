@@ -61,6 +61,15 @@ Use PyMuPDF 1.26.6 (MuPDF 1.26.11), then pack the corrected PDF and its
 manifest together. Do not apply a revision-specific link correction to a
 different build or geometry.
 
+### AP28P fixed-width A4 PDF
+
+For the exact unpacked AP28P PDF and source manifest, use the
+[AP28P link correction](repair-ap28p-a4-navigation-links.py) before
+packing. The correction retains every authored action and removes only
+seven verified running-header or footer continuation rectangles.
+Then use the ordinary and structural packing steps below, followed by
+the extra pass with `--zopfli-rounds 18` for the published AP28P artifact.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the
