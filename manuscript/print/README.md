@@ -465,6 +465,59 @@ The fourth lossless packing pass exceeds the transport limit for this edition.
 The fifth changes only structural stream encoding and leaves the selected TeX,
 all page contents, and all authored actions intact.
 
+### AP28AB fixed-width A4 PDF
+
+This release keeps the equation-first 10pt A4 page width, 6.5in text block,
+1in right margin, standard line leading, and all twelve inherited provenance
+break sites. It uses 0.45in vertical margins and a 1.5pt normal paragraph
+skip with 2pt stretch. The two reversible formatting tokens leave the proof
+text, exact sources, and the original edition and Guide layouts unchanged.
+The manifest records the exact inverse order (paragraph token, geometry,
+and the earlier 22-space trim) and pins the renderer with the 24 break
+opportunity positions and inverse class option.
+
+Reproduce this edition from the AP28AB release commit using AP28T's
+local-only historical archive through the `pack4` function definition.
+Set `q=f44a0d757cd30b9b92acadb8079e4c01ddb887a7`, with parent tree
+`a1480488b0f9130266da79f33f6e8ec2005a6e11`. Add `--tex-only` to the strict
+canonical build command. Skip AP28T's edition-specific render and packing
+commands. With that exact TeX-only source manifest, run:
+
+```bash
+python3 -I -B "$p/render-ap28ab-10pt-fixed-width-parskip-15.py" \
+  --repo "$repo" --output "$tmp/ap28ab-10pt"
+python3 -I -B "$p/repair-ap28ab-10pt-parskip-15-navigation-links.py" \
+  --input "$tmp/ap28ab-10pt/manuscript.pdf" \
+  --manifest "$tmp/ap28ab-10pt/sources.json" --output "$tmp/ap28ab-clean"
+pack4 "$tmp/ap28ab-clean" "$tmp/ap28ab-fourth" "$tmp/ap28ab-ordinary"
+cp "$tmp/ap28ab-10pt/manuscript.tex" "$tmp/ap28ab-fourth/"
+fourth="$tmp/ap28ab-fourth"
+fifth="$tmp/ap28ab-fifth"
+python3 -I -B "$p/compact-rebuild-pdf-structural-extra.py" \
+  --repo "$repo" --source-dir "$fourth" \
+  --expected-source-sha b0f7aab7e7d7971565bf3de2c3ee8698fa4869104aa6ac780056b38a5d365eb6 \
+  --expected-manifest-sha 65ef4bc4aa76c882edf80d3621436440ef9ca07f0f4ef7c3c98a7dfeda94d343 \
+  --zopfli-rounds 18 --outdir "$fifth"
+selected="$tmp/ap28ab-structural-search"
+python3 -I -B "$p/compact-ap28ab-verified-structural-ordering.py" \
+  --repo "$repo" --fourth "$fourth" \
+  --ordinary-fifth "$fifth" --out "$selected"
+cmp "$tmp/ap28ab-10pt/manuscript.tex" <(git show "$release:manuscript/print/rebuild/manuscript.tex")
+for f in manuscript.pdf sources.json; do
+  cmp "$selected/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
+The ordinary fifth-pass control is 12,581,460 bytes. The exact
+structural search chooses `type-keys1-id` with predictor 15, yielding
+12,571,967 bytes without changing any decoded page or direct chunk.
+Both controls and the packing choices are pinned in the manifest.
+
+The navigation correction is specific to seven measured header-only
+link fragments of this exact A4 artifact. It keeps both genuine body
+fragments, their authored actions, and all page contents. No old proof or
+Guide link target is removed.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

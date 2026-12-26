@@ -1,0 +1,3 @@
+720 algebraic filtered-cap controls; support inclusion not reversed
+fixed real-node addresses and narrowing genuine grade widths checked
+uncapped retained-node domination uses fixed actual PP torsion, not a finite-word model

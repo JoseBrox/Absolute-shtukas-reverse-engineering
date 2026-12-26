@@ -1,0 +1,3 @@
+exact shared signed Gram determinants 36
+exact cofinal threshold arithmetic controls 1360
+scope: moments of normalized capped deficits, not native prime evaluations or a weighted L1 bound
