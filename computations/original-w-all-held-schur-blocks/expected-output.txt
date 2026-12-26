@@ -1,0 +1,5 @@
+three exact native proof pins
+361 direct Young images = products of column minors; five exact dimensions
+full entangled relative determinant = Specht-weighted block product
+ordered active admission and nonorthogonal factor Gram both retained
+no native strictness or asymptotic sign inferred

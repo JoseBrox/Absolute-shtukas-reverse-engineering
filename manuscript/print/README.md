@@ -417,6 +417,54 @@ The fourth lossless packing pass exceeds the transport limit for this
 exact edition. The fifth pass changes only structural stream encoding;
 it leaves the selected TeX, page contents, and all authored actions intact.
 
+### AP28AA fixed-width A4 PDF
+
+This release keeps the equation-first 10pt A4 page width, 6.5in text block,
+1in right margin, standard line leading, and all twelve inherited provenance
+break sites. It uses 0.45in vertical margins and a 4pt normal paragraph
+skip with 2pt stretch. The two reversible formatting tokens leave the proof
+text, exact sources, and the original edition and Guide layouts unchanged.
+The manifest records the exact inverse order (paragraph token, geometry,
+and the earlier 22-space trim) and pins the renderer with the 24 break
+opportunity positions and inverse class option.
+
+Reproduce this edition from the AP28AA release commit using AP28T's
+local-only historical archive through the `pack4` function definition.
+Set `q=95e4d228457cb35fe107d34d21d6bc78dfa602fa`, with parent tree
+`1d128e1ee200a3f0273917e5f7c489acca0f409b`. Add `--tex-only` to the strict
+canonical build command. Skip AP28T's edition-specific render and packing
+commands. With that exact TeX-only source manifest, run:
+
+```bash
+python3 -I -B "$p/render-ap28aa-10pt-fixed-width-parskip.py" \
+  --repo "$repo" --output "$tmp/ap28aa-10pt"
+python3 -I -B "$p/repair-ap28aa-10pt-parskip-4-navigation-links.py" \
+  --input "$tmp/ap28aa-10pt/manuscript.pdf" \
+  --manifest "$tmp/ap28aa-10pt/sources.json" --output "$tmp/ap28aa-clean"
+pack4 "$tmp/ap28aa-clean" "$tmp/ap28aa-fourth" "$tmp/ap28aa-ordinary"
+cp "$tmp/ap28aa-10pt/manuscript.tex" "$tmp/ap28aa-fourth/"
+fourth="$tmp/ap28aa-fourth"
+selected="$tmp/ap28aa-fifth"
+python3 -I -B "$p/compact-rebuild-pdf-structural-extra.py" \
+  --repo "$repo" --source-dir "$fourth" \
+  --expected-source-sha bbaf39e41bc38fbf8cf4b38aede1b434f7899858be38e10f94fc852fc8ecf1a6 \
+  --expected-manifest-sha 5ff0c9a5e6f3941e107d1fa3363bb9974f1cb06708a0714cef6ca5490854e513 \
+  --zopfli-rounds 18 --outdir "$selected"
+cmp "$tmp/ap28aa-10pt/manuscript.tex" <(git show "$release:manuscript/print/rebuild/manuscript.tex")
+for f in manuscript.pdf sources.json; do
+  cmp "$selected/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
+The navigation correction is specific to six measured header-only
+link fragments of this exact A4 artifact. It keeps both genuine body
+fragments, their authored actions, and all page contents. No old proof or
+Guide link target is removed.
+
+The fourth lossless packing pass exceeds the transport limit for this edition.
+The fifth changes only structural stream encoding and leaves the selected TeX,
+all page contents, and all authored actions intact.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

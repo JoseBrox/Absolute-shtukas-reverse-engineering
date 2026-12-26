@@ -1,0 +1,5 @@
+eight exact original/accepted source pins
+15760 exact contingency Gram entries; 164 complete orbit row-sum controls
+two unrestricted-versus-invariant exact KKT comparisons
+actual q7 kernel identity; unit off-line fraction >= 1-d^(-k)
+no unbounded fixed-count nonvanishing inferred

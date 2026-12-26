@@ -1,0 +1,5 @@
+7 exact source pins; true root motion and 2700r centered-score budget
+fixed-drift worst cutoff is L0 minus Lh at all filler left3: .702h < delta < .703h
+original dual 89/51 and two-active squared fan-in 9; strict .076 rate coefficient
+45 exact padding budgets; exact tensor determinant normalization
+unrestricted fixed-factor length rate only; no strict lower or length-uniform ratio
