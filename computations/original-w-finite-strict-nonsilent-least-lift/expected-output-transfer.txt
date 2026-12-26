@@ -1,0 +1,3 @@
+actual thin held band lower >3e-18; true terminal tail upper <1e-18
+full q7 Frobenius squared 54; high 1/4 inverse squared 51/49
+50 original slots; 147 symmetric states; exact gap denominator bound

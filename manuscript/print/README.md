@@ -304,6 +304,40 @@ The navigation correction is specific to the three verified header-only
 hitboxes in the exact AP28V 10pt artifact. It keeps both genuine body
 fragments, their authored actions, and all page contents.
 
+### AP28X fixed-width A4 PDF
+
+AP28X retains AP28V's 10pt A4 placement and the ten witnessed provenance
+break sites in their unchanged original source contexts. A single additional
+primary-proof identifier clipped in the unwrapped X edition. The renderer
+adds two zero-width break opportunities at that exact occurrence only; the
+two other occurrences of the same identifier and all source Markdown remain
+unchanged. The full selected TeX reverses to the canonical TeX-only build.
+The original foundations edition and Guide keep their own layouts.
+
+Reproduce this edition from the AP28X release commit using AP28T's local-only
+historical archive through the `pack4` function definition. Set
+`q=a66807ad2ade20d4086ed27236d977f64b6a1418`, with parent tree
+`cbb6dbc0084f639c4b62e32fc763adb1890fbe59`. Add `--tex-only` to the strict
+canonical build command. Skip AP28T's edition-specific render and packing
+commands. With that exact TeX-only source manifest, run:
+
+```bash
+python3 -I -B "$p/render-ap28x-10pt-inherited-placement.py" \
+  --repo "$repo" --output "$tmp/ap28x-10pt"
+python3 -I -B "$p/repair-ap28x-10pt-navigation-links.py" \
+  --input "$tmp/ap28x-10pt/manuscript.pdf" \
+  --manifest "$tmp/ap28x-10pt/sources.json" --output "$tmp/ap28x-clean"
+pack4 "$tmp/ap28x-clean" "$tmp/ap28x-fourth" "$tmp/ap28x-ordinary"
+cmp "$tmp/ap28x-10pt/manuscript.tex" <(git show "$release:manuscript/print/rebuild/manuscript.tex")
+for f in manuscript.pdf sources.json; do
+  cmp "$tmp/ap28x-fourth/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
+The navigation correction is specific to the three verified header-only
+hitboxes in the exact corrected AP28X 10pt artifact. It keeps both genuine
+body fragments, their authored actions, and all page contents.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

@@ -1,0 +1,5 @@
+exact N50 closed ranges identified, base/events/groups = 37690 24942 22651
+group size counts [(1, 20360), (2, 2291)]
+checked primitive physical line positivity by actual Gaussian rank bounds
+checked off-column held dual nonvanishing in 27234 exact modular states
+symmetric exact Gram includes every original left label; realization remains supplied
