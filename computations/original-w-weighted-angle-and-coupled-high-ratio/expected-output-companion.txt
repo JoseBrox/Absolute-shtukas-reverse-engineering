@@ -1,0 +1,4 @@
+three exact proof pins; original q7 and forbidden-weight guards
+125 exact conditioned quotients and relative determinant controls
+same-output high-only error <= -0.5*log(1-epsilon_N)
+nonzero conditioned channel is not a held least-norm gap

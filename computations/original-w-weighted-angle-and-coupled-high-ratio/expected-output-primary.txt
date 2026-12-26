@@ -1,0 +1,5 @@
+six exact source pins; true high q7 score and signed synthesis guards
+27 exact native high-row projected minima by two rational routes
+damped complement <=9*(123/592)^(N-2) on every held direction
+half and optional two-thirds degree upper bounds; fixed-width native strip guards
+no unprojected pair/full least gap inferred

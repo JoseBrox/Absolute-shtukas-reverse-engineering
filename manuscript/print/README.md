@@ -338,6 +338,38 @@ The navigation correction is specific to the three verified header-only
 hitboxes in the exact corrected AP28X 10pt artifact. It keeps both genuine
 body fragments, their authored actions, and all page contents.
 
+### AP28Y fixed-width A4 PDF
+
+AP28Y retains AP28X's fixed-width 10pt A4 placement and all eleven
+context-pinned provenance break sites, including the AP28X primary-proof
+identifier. No new line break is applied to any of the three AP28Y proofs.
+The full selected TeX reverses to the canonical TeX-only build. The original
+foundations edition and Guide keep their own layouts.
+
+Reproduce this edition from the AP28Y release commit using AP28T's local-only
+historical archive through the `pack4` function definition. Set
+`q=3d50c0cf09d5bdc8284df729a714aaf45d453d99`, with parent tree
+`84f492e20af8a1f603f551b3e5a26eacc61e16ab`. Add `--tex-only` to the strict
+canonical build command. Skip AP28T's edition-specific render and packing
+commands. With that exact TeX-only source manifest, run:
+
+```bash
+python3 -I -B "$p/render-ap28y-10pt-inherited-placement.py" \
+  --repo "$repo" --output "$tmp/ap28y-10pt"
+python3 -I -B "$p/repair-ap28y-10pt-navigation-links.py" \
+  --input "$tmp/ap28y-10pt/manuscript.pdf" \
+  --manifest "$tmp/ap28y-10pt/sources.json" --output "$tmp/ap28y-clean"
+pack4 "$tmp/ap28y-clean" "$tmp/ap28y-fourth" "$tmp/ap28y-ordinary"
+cmp "$tmp/ap28y-10pt/manuscript.tex" <(git show "$release:manuscript/print/rebuild/manuscript.tex")
+for f in manuscript.pdf sources.json; do
+  cmp "$tmp/ap28y-fourth/$f" <(git show "$release:manuscript/print/rebuild/$f")
+done
+```
+
+The navigation correction is specific to the three verified header-only
+hitboxes in the exact AP28Y 10pt artifact. It keeps both genuine
+body fragments, their authored actions, and all page contents.
+
 ## Optional lossless PDF packing
 
 For the equation-first PDF only, the three existing packing passes retain the

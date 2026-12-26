@@ -1,0 +1,7 @@
+8 exact original and accepted source pins
+2 directed N66 regular derivative bounds; primitive weighted common projection and pure right guards
+exact N66 closed ranges identified, base/events/groups = 87141 57602 52200
+group size counts [(1, 46798), (2, 5402)]
+checked primitive physical line positivity by actual Gaussian rank bounds
+checked off-column held dual nonvanishing in 63005 exact modular states
+symmetric exact Gram includes every original left label; realization remains supplied
