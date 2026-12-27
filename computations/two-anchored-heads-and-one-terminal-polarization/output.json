@@ -1,0 +1,11 @@
+{
+  "trials": 4320,
+  "matricesChecked": 12960,
+  "boundary": 77,
+  "gridChecked": 6210,
+  "low_free": 301,
+  "low_strict": 1160,
+  "high_free": 1974,
+  "high_strict": 885,
+  "scope": "synthetic exact rational tests; no native Gram or whole-carrier conclusion"
+}

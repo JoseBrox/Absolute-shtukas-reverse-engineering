@@ -1,0 +1,104 @@
+{
+  "frozen_inputs": 5,
+  "native_D4_nonzero_coordinates": [
+    [
+      19,
+      -1
+    ],
+    [
+      26,
+      1
+    ],
+    [
+      28,
+      1
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      35,
+      -1
+    ],
+    [
+      42,
+      1
+    ],
+    [
+      46,
+      1
+    ],
+    [
+      47,
+      1
+    ]
+  ],
+  "old_probe_values_on_D4": [
+    0,
+    0
+  ],
+  "gauge_coefficients": [
+    28,
+    126,
+    -518,
+    238,
+    -98,
+    1162
+  ],
+  "witness": [
+    0,
+    44,
+    37,
+    7
+  ],
+  "edge_order": [
+    "AB#1",
+    "BC#2",
+    "DA#2",
+    "CA#4",
+    "BD#4"
+  ],
+  "exact_edge_f": [
+    5544,
+    3626,
+    3626,
+    3626,
+    3626
+  ],
+  "retained_rows_zero_modulus": 1813,
+  "AB_residues": [
+    7,
+    31,
+    105
+  ],
+  "width43_solutions": 0,
+  "width44_solutions": [
+    [
+      0,
+      44,
+      37,
+      7
+    ],
+    [
+      7,
+      37,
+      44,
+      0
+    ],
+    [
+      37,
+      7,
+      0,
+      44
+    ],
+    [
+      44,
+      0,
+      7,
+      37
+    ]
+  ],
+  "centered_minimum_max_abs": 22,
+  "upstream_native_matrix_rebuild_run": false
+}
