@@ -1,0 +1,9 @@
+{
+  "profiles": 15435,
+  "caps": 370440,
+  "strict": 26401,
+  "grids": 9,
+  "edges": 29514,
+  "bracket": 59028,
+  "scope": "exact polynomial/address and synthetic lattice cap controls; no native diagonal value evaluated"
+}
