@@ -47,6 +47,10 @@ The pre-frozen actual raw input is \(e+L_0+H_0+2H_3\), in \(G_0\), with \(t=(1,0
 \[
       B(y)=\tfrac1{13}(12,-1,-1,10,10,23)
 \]
-in the displayed ordered coordinates; its observed tuple \((F,h)\) is \((2,-11,-11,10,10,23)/13\). The residual remains 1, while the actual \(H_3\) coefficient shifts by \(-3/13\). The squared displacement is \(10/13\), versus \(7/10\) for the unrestricted optimum; the extra \(9/130\) is exact. The unrestricted formula still fails at 5 on this input. The bridge restores the **fibrewise** metric and arithmetic comparison, not the original unconstrained orthogonal projector.
+in the displayed ordered coordinates. Its observed tuple is
+\[
+  (F,h)=\tfrac1{13}(2,-11,-11,10,10,23).
+\]
+The residual remains 1, while the actual \(H_3\) coefficient shifts by \(-3/13\). The squared displacement is \(10/13\), versus \(7/10\) for the unrestricted optimum; the extra \(9/130\) is exact. The unrestricted formula still fails at 5 on this input. The bridge restores the **fibrewise** metric and arithmetic comparison, not the original unconstrained orthogonal projector.
 
 The [exact replay](../../computations/support/cp391-retained-third-residual-bridge.js) retains the published raw rotation and grade check, verifies the same constrained metric and ordinary mark equations, and checks the held actual output modulo \(5,25,125\). The [receipt](../../computations/support/cp391-retained-third-residual-bridge-output.txt) records the bounded integer and raw finite-cap tests. This is one fixed physical comparison with the [paired CP-397 bridge test](cp397-carried-arm-bridge.md), not a universal metric or an abstract model identification.
