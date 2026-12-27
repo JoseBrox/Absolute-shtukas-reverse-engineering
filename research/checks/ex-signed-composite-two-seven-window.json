@@ -1,0 +1,9 @@
+{
+  "crtWindows": 24,
+  "crtTransitions": 300,
+  "paidCoefficients": 600,
+  "guards": 9,
+  "nativeEdges": 70785,
+  "wholeRight": 75,
+  "gramChecks": 34
+}
