@@ -24,9 +24,11 @@ Since both \(L\) and \(U\) have the same intertwiner on the actual \(y=0\) face,
 
 Keep the actual untouched \(z\) bit with \(N_z\) commuting independently. Following the [supplied \(q=1\) coefficient benchmark](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/ee98d22169a6ca197b3682e6e99574c4cf129976/research/condensed-witt/witt-composition-middle-digit.md), let
 \[
-  A_8=D[t]/t^8,\qquad M=D[a,b]/(a^4,b^2),\qquad
-  f(t)=a+b+ab,\quad
-  g(a)=u+v+uv,\quad g(b)=w.
+  A_8=D[t]/t^8,\qquad M=D[a,b]/(a^4,b^2).
+\]
+The maps on the named generators are
+\[
+  f(t)=a+b+ab,\qquad g(a)=u+v+uv,\qquad g(b)=w.
 \]
 Write \(\Theta\) for the integral labelled identification of the endpoint coefficient module with \(B_3\): \(u,v,w\) are the commuting square-zero raises on named \(x,y,z\), evaluated on \(\mathbf1\). The eight resulting distinct multilinear bit monomials form a unit-triangular basis. Define \(\Psi_S(P)=P(S,N_z)\mathbf1\). Then exactly, on the full supplied middle and its first image,
 \[
