@@ -1,0 +1,5 @@
+Primitive coefficient maxima ordered/symmetric/axis: 9,9,9.
+Squared norms full/axis: 100,82; ratio 50/41; degree-two GS squares 100,1/2,1/100.
+Formal fresh pullback: 29523 residues at depths 1..9; last layer of length one.
+432 marked coefficient controls: ordered 3 times, symmetric 6 times, axis zero.
+Controls only: no active Gram, native rank, or fresh EX solution computed.
