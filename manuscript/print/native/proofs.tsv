@@ -82,6 +82,8 @@ research/astra63/B-001-tagged-compensation-triple.md	Tagged compensation and fai
 research/astra63/B-002-carried-frozen-G003.md	The carried and fixed named observations
 research/intrinsic-comparison/saha-marked-interval-G004.md	One marked interval between actual finite equations
 research/intrinsic-comparison/saha-marked-interval-defect-index.md	The exact depth-dependent marked interval defect
+research/intrinsic-comparison/cp391-retained-third-residual-bridge.md	The retained third residual on the CP-391 overlap
+research/intrinsic-comparison/cp397-carried-arm-bridge.md	The carried-arm repair and its real cost on CP-397
 research/intrinsic-comparison/packet-torsion-mass-exactness.md	Mass exactness and prime torsion in the packet category
 research/intrinsic-comparison/packet-product-size-tensor.md	The external tensor at the product packet size
 research/intrinsic-comparison/packet-tensor-torsion-tails.md	Torsion tails that survive the external tensor
@@ -127,6 +129,8 @@ research/condensed-witt/cubic-middle-native-operator.md	The ordered word success
 research/condensed-witt/two-raw-cubic-legs-on-the-sixteen-letter-register.md	Two raw cubic legs on one named sixteen-letter register
 research/condensed-witt/cubic-fourth-bit-scored-deletion.md	The score lost by fourth-bit deletion
 research/condensed-witt/cubic-marked-read-with-retained-fourth-bit-score.md	The marked cubic read with the fourth-bit score retained
+research/condensed-witt/cubic-marked-suffix-two-row-scored-test.md	The coupled two-row scored test on the marked cubic suffix
+research/condensed-witt/cubic-multirow-prime-interface.md	The finite 3-primary route for the two-row cubic observer
 research/condensed-witt/three-point-evaluation.md	The integral condition missed by pairwise evaluation
 research/condensed-witt/proper-subset-evaluation.md	Proper-subset evaluation and recognition at Laurent divisors
 research/condensed-witt/integral-pushforward.md	Recognition by the integral coefficient functional
