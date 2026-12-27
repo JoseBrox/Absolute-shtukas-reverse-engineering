@@ -1,0 +1,4 @@
+literal suffix length 1: routed ranks 24/14, lost 10
+literal suffix length 2: routed ranks 296/92, lost 204
+actual head marks, fixed old tag, both sharp depth ambiguities: h=1..18 and k=0..6
+each two-column basis is an exact 3-local route; fresh and ordinary remain distinct
