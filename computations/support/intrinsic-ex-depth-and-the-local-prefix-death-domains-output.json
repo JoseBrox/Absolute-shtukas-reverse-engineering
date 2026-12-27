@@ -1,0 +1,40 @@
+{
+  "mesh_sizes": [
+    9,
+    27,
+    81,
+    243,
+    729,
+    2187,
+    6561,
+    19683,
+    59049
+  ],
+  "physical_true_edges": 442845,
+  "adjacent_shifted_brackets": 442845,
+  "lower_exact_endpoints": 442845,
+  "shifted_reference_legal_states": 885690,
+  "nominal_cross_cut_regressions": 442800,
+  "held_complete_right_anchors": 45,
+  "same_theta_regular_coarse_fine_crossings": 5,
+  "difference_in_units_of_omega": [
+    "0",
+    "0",
+    "4/27",
+    "0",
+    "-1/432",
+    "-1/432",
+    "0",
+    "-1/27"
+  ],
+  "orientation": [
+    0,
+    0,
+    1,
+    0,
+    -1,
+    -1,
+    0,
+    -1
+  ]
+}
