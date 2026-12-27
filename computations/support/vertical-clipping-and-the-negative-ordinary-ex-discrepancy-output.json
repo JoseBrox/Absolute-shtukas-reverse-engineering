@@ -1,0 +1,80 @@
+{
+  "matrices": {
+    "equation": [
+      1,
+      5,
+      11
+    ],
+    "full": [
+      1,
+      12,
+      39
+    ]
+  },
+  "actual_meshes": [
+    {
+      "n": 9,
+      "cases": 72,
+      "phys": 5,
+      "anchor": 5,
+      "equationSameAcrossMesh": 72
+    },
+    {
+      "n": 27,
+      "cases": 216,
+      "phys": 6,
+      "anchor": 6,
+      "equationSameAcrossMesh": 216
+    },
+    {
+      "n": 81,
+      "cases": 648,
+      "phys": 6,
+      "anchor": 6,
+      "equationSameAcrossMesh": 648
+    },
+    {
+      "n": 243,
+      "cases": 1944,
+      "phys": 6,
+      "anchor": 6,
+      "equationSameAcrossMesh": 1944
+    },
+    {
+      "n": 729,
+      "cases": 5832,
+      "phys": 6,
+      "anchor": 6,
+      "equationSameAcrossMesh": 5832
+    },
+    {
+      "n": 2187,
+      "cases": 17496,
+      "phys": 6,
+      "anchor": 6,
+      "equationSameAcrossMesh": 17496
+    },
+    {
+      "n": 6561,
+      "cases": 52488,
+      "phys": 16,
+      "anchor": 16,
+      "equationSameAcrossMesh": 52488
+    },
+    {
+      "n": 19683,
+      "cases": 157464,
+      "phys": 46,
+      "anchor": 46,
+      "equationSameAcrossMesh": 157464
+    },
+    {
+      "n": 59049,
+      "cases": 472392,
+      "phys": 146,
+      "anchor": 146,
+      "equationSameAcrossMesh": 472392
+    }
+  ],
+  "scope": "Exact scalar coefficient and native address checks only. No local measured clipping or global obstruction is numerically evaluated."
+}
