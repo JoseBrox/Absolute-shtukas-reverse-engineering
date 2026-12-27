@@ -1,0 +1,15 @@
+{
+  "cofinalBaseMeshes": 7,
+  "manyScaleBatches": 28,
+  "nativeParentAndNeighborAddresses": 336,
+  "physicalGuardChecks": 16128,
+  "parentNeighborPhaseComparisons": 48552,
+  "compatibleForcedPhases": 3976,
+  "postForceAntichainChecks": 5733,
+  "lowerPhaseGridComparisons": 31080,
+  "lowerPhaseCrossings": 13328,
+  "adjacentRatioThreeComparisons": 168,
+  "holeIntervals": 1792,
+  "holeDisjointnessChecks": 1764,
+  "strictNativeHoleMembershipChecks": 8960
+}
