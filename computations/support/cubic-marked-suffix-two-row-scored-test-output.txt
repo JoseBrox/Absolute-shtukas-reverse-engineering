@@ -1,0 +1,5 @@
+16 active sets, all six minors and winning bases; 6561 exact rank-integral/score/split controls
+same actual divided head normalizes all four branch copies to 1 through depths 1..18
+retained two-row value: (1.938015296472, 1.938015296473)
+full r deletion / best fixed two-switch split: (1.878874557399, 1.878874557400)
+strict two-row excess: (0.059140739072, 0.059140739073)
