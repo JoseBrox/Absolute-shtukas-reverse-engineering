@@ -1,0 +1,60 @@
+{
+  "depths": [
+    {
+      "h": 1,
+      "firstIntersection": 4,
+      "zeroTerminalIntersection": 1,
+      "wholeIntersection": 5
+    },
+    {
+      "h": 2,
+      "firstIntersection": 8,
+      "zeroTerminalIntersection": 2,
+      "wholeIntersection": 10
+    },
+    {
+      "h": 3,
+      "firstIntersection": 12,
+      "zeroTerminalIntersection": 3,
+      "wholeIntersection": 15
+    },
+    {
+      "h": 4,
+      "firstIntersection": 16,
+      "zeroTerminalIntersection": 4,
+      "wholeIntersection": 20
+    },
+    {
+      "h": 5,
+      "firstIntersection": 20,
+      "zeroTerminalIntersection": 5,
+      "wholeIntersection": 25
+    },
+    {
+      "h": 6,
+      "firstIntersection": 24,
+      "zeroTerminalIntersection": 6,
+      "wholeIntersection": 30
+    },
+    {
+      "h": 7,
+      "firstIntersection": 28,
+      "zeroTerminalIntersection": 7,
+      "wholeIntersection": 35
+    },
+    {
+      "h": 8,
+      "firstIntersection": 32,
+      "zeroTerminalIntersection": 8,
+      "wholeIntersection": 40
+    }
+  ],
+  "suffixAvailable": [
+    [
+      1
+    ],
+    []
+  ],
+  "exhaustive": 60,
+  "heldDifference": "8(1-2r)(xy-yz)"
+}
