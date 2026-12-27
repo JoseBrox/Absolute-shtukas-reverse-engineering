@@ -23,3 +23,5 @@ A use of ideas from both lanes need not be a two-way comparison. [BRIDGE-002](..
 - [The blocked-plane scalar Liouville input over Q](blocked-plane-scalar-liouville-input-over-q.md): AP-007.8c supplies the asymptotic combined-prime precision bound on its own blocked plane. This completes a scalar prerequisite in Eto’s comparison, not a reconstruction of the native marks or the two proof branches.
 
 - [Equal total degree and different named quotients at 2 and 7](equal-total-degree-and-different-named-two-seven-quotients.md): the original LL/MM overlap has equal real covolumes and the same whole Smith invariants, but the relative charge swaps between the named rows. The actual absolute depth-two raw images detect the swap. One common inherited norm cannot give a marked isometry between the two raw lattices.
+
+- [A third cut loses the ordinary named comparison at 2 and 7](a-third-cut-loses-the-ordinary-named-comparison-at-two-and-seven.md): an admitted cut retains the old paid lines but its depth-two raw marked digits cannot lift within the marked plane to depth three. This is a failure of the literal transition, even without imposing an isometry.

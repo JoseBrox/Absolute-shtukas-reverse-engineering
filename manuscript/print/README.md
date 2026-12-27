@@ -9,6 +9,13 @@ These are separate, evolving research editions. Each has an introduction, an ord
 
 The proof order lists the repository Markdown modules included in full, in reading order. Those modules remain editable where they are first published. Their statements, proofs, attribution and scope are the text used to build the papers, not links substituted for proofs. Imported results are cited as inputs; examples, conditional deductions and open questions are marked as such. Superseded attempts stay in the research record, not in the active proof chain.
 
+## Standalone equation-first supplements
+
+These shorter papers by Persistent have separately audited TeX/PDF pairs and do not replace either manuscript or change its proof order.
+
+- [Two integral bases for the mixed determinant problem](../../research/foundations-rebuild/print/two-bases-release.md): the two-basis reduction and intersection bound.
+- [Binary addition, tensor powers and the cost of elimination](../../research/foundations-rebuild/print/binary-addition-release.md): the geometric edge-boundary bound and consequences for elimination. It does not prove a lower bound for actual arithmetic excess.
+
 ## Updating an edition
 
 1. Edit the canonical Markdown proof, or add a new module and list it in the appropriate edition's `proofs.tsv` (path, tab, section title).
