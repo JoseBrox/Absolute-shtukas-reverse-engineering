@@ -1,0 +1,10 @@
+{
+  "oldAndUpperActualPairs": 32720,
+  "originalAnchors": 32720,
+  "interstageConvexSlopeInequalities": 16,
+  "axisPackets": 10,
+  "exactNumericalUHostGuards": 60,
+  "tangentNodeComparisons": 254898,
+  "boundaryAndWinnerChecks": 9726,
+  "priceCeilings": 5
+}
