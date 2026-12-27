@@ -1,0 +1,11 @@
+{
+  "gramChecks": 42,
+  "unitChecks": 21,
+  "physicalEdges": 5430,
+  "consecutiveCrossings": 5400,
+  "terminalCollars": 10860,
+  "affineRows": 4290,
+  "telescopeCases": 1225,
+  "subdivisionDepthCases": 6125,
+  "scope": "exact endpoint and synthetic ordinary arithmetic controls only; no native nonzero charge measured"
+}
