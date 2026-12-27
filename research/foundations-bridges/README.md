@@ -6,6 +6,8 @@ This directory holds a single canonical copy of each proved two-way comparison. 
 
 - [BRIDGE-001: varying-parameter regression](witt-varying-middle-kernels.md) finds different middle kernels at parameter depth five, despite identical terminal maps and equal middle image dimensions. It limits the fixed-fiber comparison without changing it.
 
+- [A common raw Witt receiver](a-common-witt-receiver-from-the-actual-head-transposition.md) preserves the two named reads through the original head-only orbit and keeps the composed terminal, but does not retain every independent terminal label or the original real norm. The [ramified log-chart test](a-ramified-log-chart-and-the-marked-witt-cap.md) separates scalar compatibility in the actual untilt from adding a second Witt digit after reducing the chart. Neither calculation supplies an intrinsic overlap or a common real metric.
+
 A use of ideas from both lanes need not be a two-way comparison. [BRIDGE-002](../intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md) uses AP-007’s shared-witness discipline to prove a result in the original carrier and is filed with that carrier.
 
 ## Local comparison and obstruction
