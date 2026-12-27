@@ -1,0 +1,114 @@
+{
+  "matrix": [
+    [
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      -1,
+      -1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  ],
+  "gram": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      3,
+      1
+    ],
+    [
+      1,
+      1,
+      3
+    ]
+  ],
+  "unit_minor": 1,
+  "det_gram": 12,
+  "det_regularized": 39,
+  "actual_address_controls": [
+    {
+      "n": 9,
+      "endpoint_cases": 72,
+      "physical_grade_cases": 5,
+      "consecutive_physical_pairs": 0,
+      "right_anchor_checks": 5
+    },
+    {
+      "n": 27,
+      "endpoint_cases": 216,
+      "physical_grade_cases": 6,
+      "consecutive_physical_pairs": 0,
+      "right_anchor_checks": 6
+    },
+    {
+      "n": 81,
+      "endpoint_cases": 648,
+      "physical_grade_cases": 6,
+      "consecutive_physical_pairs": 0,
+      "right_anchor_checks": 6
+    },
+    {
+      "n": 243,
+      "endpoint_cases": 1944,
+      "physical_grade_cases": 6,
+      "consecutive_physical_pairs": 0,
+      "right_anchor_checks": 6
+    },
+    {
+      "n": 729,
+      "endpoint_cases": 5832,
+      "physical_grade_cases": 6,
+      "consecutive_physical_pairs": 0,
+      "right_anchor_checks": 6
+    },
+    {
+      "n": 2187,
+      "endpoint_cases": 17496,
+      "physical_grade_cases": 6,
+      "consecutive_physical_pairs": 0,
+      "right_anchor_checks": 6
+    },
+    {
+      "n": 6561,
+      "endpoint_cases": 52488,
+      "physical_grade_cases": 16,
+      "consecutive_physical_pairs": 9,
+      "right_anchor_checks": 16
+    },
+    {
+      "n": 19683,
+      "endpoint_cases": 157464,
+      "physical_grade_cases": 46,
+      "consecutive_physical_pairs": 39,
+      "right_anchor_checks": 46
+    },
+    {
+      "n": 59049,
+      "endpoint_cases": 472392,
+      "physical_grade_cases": 146,
+      "consecutive_physical_pairs": 139,
+      "right_anchor_checks": 146
+    }
+  ],
+  "scope": "Exact coefficient and native address bookkeeping only; no local measured torsion evaluated."
+}
