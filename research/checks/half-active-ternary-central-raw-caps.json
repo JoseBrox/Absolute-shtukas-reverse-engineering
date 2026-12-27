@@ -1,0 +1,96 @@
+{
+  "rankChecks": 338,
+  "caps": 4056,
+  "rowChecks": 59714,
+  "strict": 272,
+  "hitN4": [
+    [
+      2,
+      1,
+      20,
+      16
+    ],
+    [
+      2,
+      2,
+      20,
+      20
+    ],
+    [
+      2,
+      3,
+      20,
+      20
+    ],
+    [
+      3,
+      1,
+      20,
+      0
+    ],
+    [
+      3,
+      2,
+      20,
+      0
+    ],
+    [
+      3,
+      3,
+      20,
+      0
+    ],
+    [
+      7,
+      1,
+      20,
+      16
+    ],
+    [
+      7,
+      2,
+      20,
+      20
+    ],
+    [
+      7,
+      3,
+      20,
+      20
+    ]
+  ],
+  "exactCounts": [
+    {
+      "r": 400,
+      "t": 1067,
+      "h": 1,
+      "retainedPpm": 503323,
+      "relativeGenericPpm": 693378,
+      "rawLowerDivDhPpm": 188389
+    },
+    {
+      "r": 400,
+      "t": 987,
+      "h": 1,
+      "retainedPpm": 503323,
+      "relativeGenericPpm": 996732,
+      "rawLowerDivDhPpm": 18515
+    },
+    {
+      "r": 1600,
+      "t": 4267,
+      "h": 2,
+      "retainedPpm": 501662,
+      "relativeGenericPpm": 692774,
+      "rawLowerDivDhPpm": 185813
+    },
+    {
+      "r": 1600,
+      "t": 4107,
+      "h": 2,
+      "retainedPpm": 501662,
+      "relativeGenericPpm": 996851,
+      "rawLowerDivDhPpm": 17937
+    }
+  ]
+}
