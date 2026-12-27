@@ -1,0 +1,22 @@
+# Native comparison proof updates · 27 December 2026
+
+Reading map for nine independently checked proof notes on the equation-first route. The links are to repository proofs and exact bounded checks, not a new TeX/PDF release. Keep the two foundation routes distinct.
+
+## Ordinary prime comparisons on the original held chart
+
+- [Uniform rate at individual primes](depth-rate-for-the-native-ordinary-mesh.md): the ordinary relative discrepancy vanishes uniformly over individual primes when the depth grows slower than log mesh size. This is not a weighted sum.
+- [Finite-stage rank criterion](original-mesh-rank-gap-and-weighted-relative-index.md): the unshifted weighted sum is finite at a stage exactly when the generic rank gap at that stage is zero. The actual finite-stage gap is not evaluated.
+- [Weighted moments after rank subtraction](weighted-moments-of-the-rank-subtracted-ordinary-mesh.md): after subtracting the generic rank gap, the signed discrepancy has a mesh-uniform weighted square bound. Removing an old fixed core gives first-moment decay for that core only, not for the remaining complement.
+- [Uniform depth decay at one fixed retained cut](fixed-retained-left-raw-projection-correction.md): the weighted raw correction at one fixed retained left cut vanishes uniformly in intrinsic depth. This does not control the sum over moving cuts.
+
+## Marked comparisons on the original carriers
+
+- [Equal-count stopping rosters](equal-count-stopping-rosters-marked-cut-descent.md): on the [published CHAIN45 frame with branch bit zero](cut-descent-published-frame-bit.md), equal stopping-count averages can conceal disagreement on the literal same suffixes. The difference tends to 4/469 in the canonical odd-count test; this does not exclude relabeling.
+- [Sharp gauge range on the original diamond](original-diamond-simultaneous-gauge-range.md): the sharp gauge range is 44 for realizing some two nonzero fresh residues at moduli 49 and 37 after releasing the indicated row, with the other four complete rows retained at those moduli. No ordinary discrepancy or arbitrary prescribed pair is asserted.
+
+## Conditional real comparisons
+
+- [Three-observer minimax on an invariant slice](two-anchored-heads-and-one-terminal-polarization.md) and [One fixed triangular calibration](fixed-calibration-of-the-anchored-three-observer-slice.md): the freely varied cross block and the stipulated fixed triangular count are distinct problems. The same marked slice and the full paid right-anchor read are retained; neither statement numerically measures a native Gram or gives a whole-carrier conclusion.
+- [Exact sparse lift cost on the unchanged target](sparse-left-tags-on-the-same-marked-target.md): the exact sparse minimum gives a strict upper bound on the all-word minimum in the stipulated shared orthogonal count, not the exact unrestricted cost. Its arithmetic addendum assumes a 3-local rooted least lift.
+
+The native weighted first moment on the moving complement and a common measured physical metric are still open. These notes do not settle the unrestricted mixed determinant.
