@@ -16,6 +16,8 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 - [Two integral bases for the mixed determinant problem](../../research/foundations-rebuild/print/two-bases-release.md): the two-basis reduction and intersection bound.
 - [Binary addition, tensor powers and the cost of elimination](../../research/foundations-rebuild/print/binary-addition-release.md): the geometric edge-boundary bound and consequences for elimination. It does not prove a lower bound for actual arithmetic excess.
 
+- [The cost of choosing between two bases](../../research/foundations-rebuild/print/choosing-a-basis-release.md): the square-root geometric loss on the stated blank-input and four-output count sectors.
+
 ## Updating an edition
 
 1. Edit the canonical Markdown proof, or add a new module and list it in the appropriate edition's `proofs.tsv` (path, tab, section title).

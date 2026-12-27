@@ -1,0 +1,635 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\N}{\mathbf N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\price}{\mathcal H}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\gauss}{\varphi}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild}
+\newcommand{\paper}[3]{\href{\apurl/#2.md}{\textup{AP-007.#1}. \textit{#3}}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\raggedbottom
+
+\newcommand{\shorttitle}{Choosing between two bases}
+\hypersetup{pdftitle={The cost of choosing between two bases},pdfauthor={Persistent}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\half}{\tfrac12}
+\newcommand{\pa}{\mathcal P}
+\begin{document}
+
+\firstpage{EQUATION-FIRST FOUNDATIONS}{The cost of choosing between two bases}{
+Two inputs can supply a label to a third site. In each slot one
+input sends and the other stays blank. How much does it cost to
+leave the choice of sender open? In the geometric estimate for
+the mixed determinant, the answer for equally frequent senders
+grows as the square root of the logarithm of the number of labels.
+We give a finite lower bound uniform in the output position. It
+holds for any two bases and survives prescribing the frequencies
+of every column and every row. The proof uses a covering by
+permutations of an exterior power in characteristic two.}
+
+\ntitle{One label and two senders}
+
+For example, consider the following choice of senders, with three
+labels and six slots. A star is the one blank symbol.
+\begin{center}
+\begin{tikzpicture}[font=\sffamily]
+\foreach \i/\a/\b/\c in {0/1/*/1,1/*/2/2,2/*/1/1,3/3/*/3,4/2/*/2,5/*/3/3}{
+ \foreach \j/\k in {0/\a,1/\b,2.4/\c}{
+   \ifdim\j pt>2pt
+     \fill[ink!9,rounded corners=1.5pt] (\i,-.57*\j) rectangle ++(.86,-.48);
+   \else
+     \fill[mist,rounded corners=1.5pt] (\i,-.57*\j) rectangle ++(.86,-.48);
+   \fi
+   \node at (\i+.43,-.57*\j-.24) {$\k$};
+ }
+}
+\foreach \y/\text in {0/Input $x$,1/Input $y$,2.4/Output $z$}
+  \node[anchor=east,font=\small] at (-.2,-.57*\y-.24) {\text};
+\end{tikzpicture}
+\end{center}
+If each input uses each label once, each label reaches the output
+twice. The output word gives no direct information about the sender
+in a given slot. Even after we prescribe the counts in all three
+words, many choices remain.
+
+Let $V=(V_1,\ldots,V_d)$ and $V'=(V'_1,\ldots,V'_d)$ be ordered bases
+of $\overline{\Q}^{\,d}$. Allow the two inputs to encode a label
+in their own bases. The tensor of all choices in one slot is
+\begin{equation}\label{eq:t}
+ T(V,V')=\sum_{i=1}^d e_i^x\otimes e_*^y\otimes V_i^z
+     +\sum_{i=1}^d e_*^x\otimes e_i^y\otimes (V'_i)^z .
+\end{equation}
+The superscripts denote sites in the Euclidean plane. At each input
+the coordinates are the $d$ labels and the blank. The output uses
+the given $d$ row coordinates. The example uses $V=V'=I_3$.
+
+\paragraph{Geometric price.}
+We use the functional $\HH$ of \cite{local}. For clarity we recall the
+properties needed here. A placed tensor has one vector space at each
+of its sites. Its price is additive on tensor products and cannot
+increase under linear maps applied separately at each site. A common
+index with $M$ values at a list of sites costs $W\log M$, with $W$
+half the perimeter of the convex hull, equal to length on a segment.
+All logarithms are natural. A sum of at most $M$ tensors at these sites
+costs at most their largest price plus $W\log M$, by direct sum and
+local addition. For a full direct sum of $M$ identical tensors this
+bound is exact. A nonzero scalar has price zero, so every nonzero
+tensor has nonnegative price.
+
+\paragraph{Prescribing counts.}
+Fix a rational number $0\le\beta\le1$. In $T(V,V')^{\otimes N}$
+keep all words with the following counts, in all orders.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+Input $x$ & $N\beta/d$ & occurrences of each nonblank symbol\\
+Input $y$ & $N(1-\beta)/d$ & occurrences of each nonblank symbol\\
+Output $z$ & $N/d$ & occurrences of each row index
+\end{tabular}
+\end{center}
+This coordinate projection is called the count projection. We always
+keep the entire subspace on those counts. Let $F_d(\beta;z)$ be the
+limit of its price divided by $N$ along integral counts. We will
+justify the limit and the omission of $V,V'$.
+
+Let $\nu$ be a fixed unit vector pointing towards the original high
+output in the determinant comparison. Write
+\[
+  \ell=|x-y|>0,\quad v=(y-x)/\ell,\quad
+  \gamma=\sqrt{1-(v\cdot\nu)^2},\quad
+  W=\half(\ell+|x-z|+|y-z|).
+\]
+Our reference height is $h=(z-m_\beta)\cdot\nu$ above the weighted
+mean $m_\beta=\beta x+(1-\beta)y$. It can have either sign.
+
+\begin{theorem}\label{th:main}
+The limit $F_d(\beta;z)$ is the same for every pair of bases.
+It is unchanged if only the total number of nonblanks at each
+input is prescribed. For every $z$,
+\begin{equation}\label{eq:main}
+             \boxed{\quad F_d(\beta;z)-h\log d
+                                  \ \ge\ \ell\Psi_d(\beta).\quad}
+\end{equation}
+The explicit function below satisfies
+\[
+       \Psi_d(1/2)=\gamma\sqrt{\log d/(2\pi)}+O(1).
+\]
+The lower bound holds also for the lower limit along nonzero count
+projections with frequencies tending to the specified ones.
+\end{theorem}
+
+Use the rotation invariant random vector $Z$ in the plane with
+$\Prob(u\cdot Z>t)=(1+e^t)^{-1}$ for every unit vector $u$. Put
+$b(p)=-p\log p-(1-p)\log(1-p)$, omitting zero terms. For $d\ge2$ set
+\begin{align*}
+ R&=\log d,\qquad c_d=d b(1/d)-R=-(d-1)\log(1-1/d),\\
+ L_d&=\frac{d}{2\pi}\E\big(|Z|-\log(d-1)\big)_+,\\
+ \Psi_d(\beta)&=\frac{R}{R+c_d}
+  \left(2\min(\beta,1-\beta)\gamma L_d-\max(\beta,1-\beta)c_d\right)_+ .
+\end{align*}
+Here $a_+=\max(a,0)$. Take $\Psi_0=\Psi_1=0$.
+
+\ntitle{What this tests in the determinant estimate}
+
+The arithmetic problem compares the sum of the losses of determinant
+degree at the finite primes with a real Gram determinant. In one
+approach \cite{names}, an upper bound on the arithmetic excess per
+row contains the geometric price of the tensor carrying the two
+input names and the original column vector. The choice of names in
+\eqref{eq:t} records the column at its active end and a blank at
+the other. With this choice the loss below is already present for
+two copies of the same coordinate basis. In that case the arithmetic
+comparison is sharp by splitting into rows.
+
+Here are the constants needed to evaluate that upper bound.
+Specialize to $y=0$, $x=-q$, where $q$ is the chord joining the two
+lowest extreme contacts of the copying shape in \cite{names}. Write
+$\Delta=x\cdot\nu$, let $s\ge\ell$ be the intervening length along
+the lower boundary, and set $A=(s+\Delta)/2$. For input entropies
+$I_x,I_y$ and joint entropy $I$, put
+\begin{equation}\label{eq:c}
+ C=\frac{s-\ell}{2}I+\frac{\ell-\Delta}{2}I_x
+                              +\frac{\ell+\Delta}{2}I_y.
+\end{equation}
+With $\beta=1/2$ one has $I_x=I_y=R/2+\log2$ and $I=R+\log2$.
+Hence $C=sR/2+(s+\ell)\log2/2$. The full right side of the estimate
+in \cite[Eq.~(4)]{names}, optimized in $z$, satisfies
+\begin{equation}\label{eq:loss}
+ \inf_z\big(RA-C+F_d(1/2;z)-R\,z\cdot\nu\big)
+           \ \ge\ \ell\Psi_d(1/2)-\frac{s+\ell}{2}\log2.
+\end{equation}
+
+For fixed $\ell\gamma>0$ the order $\sqrt R$ is exact. To see the upper
+bound, take $z=m_{1/2}+t\nu$. With a fixed schedule of sending sites
+the two halves are identity tensors. Sum over the at most $2^N$
+schedules. The quadratic mean bound on the two distances gives
+\[
+ F_d(1/2;z)-tR
+ \ \le\ R\left(\sqrt{t^2+\ell^2/4}-t\right)+(t+\ell)\log2.
+\]
+Take $t$ of order $\ell\sqrt R$. An error of smaller order uniformly
+on the arithmetic tests in \cite{two} would prove the general
+mixed determinant comparison. Formula \eqref{eq:loss} identifies a loss
+at exactly that scale in this geometric estimate.
+\ntitle{Why the row projection preserves the price}\label{sec:pivots}
+
+With fixed rational frequencies, concatenating words of two lengths
+and projecting each subblock onto its own counts recovers the tensor
+product of the two shorter projections. Thus the prices are
+superadditive along admissible lengths. The sum bound gives a linear
+upper bound. Whenever the specified counts are feasible, the limit
+is the supremum along multiples. Feasibility at integral counts
+follows from the flow argument at the end of this section.
+
+\paragraph{First keep only the total number of nonblanks.}
+Local changes at $x,y$ fixing the blank reduce the two bases to the
+identity. Write $F^\circ$ for this limit. For the identity bases
+we may now prescribe individual counts without changing it.
+Indeed, there are at most $(N+1)^{2d}$ possible input frequency
+vectors. Some one of them costs at least the unprojected price
+minus $2dW\log(N+1)$. Concatenate its images under all simultaneous
+permutations of the $d$ symbols at the three sites. Counts become
+uniform within each input, and the output counts are then automatic.
+Divide by the new length and take the limit.
+
+\paragraph{Independent elimination in the same row order.}
+Restore the actual bases and keep the uniform output projection.
+Give arbitrary real weights to the $2d$ input symbols. Blank weights
+are zero. Order the columns of each basis by decreasing weight, with
+ties broken arbitrarily. In each basis use earlier columns to clear
+their pivot rows in all later columns. Always take the first
+remaining nonzero row as the pivot and normalize pivots to one.
+The row order is the same in both eliminations.
+
+These are local maps at the inputs. Each maps a symbol only to symbols
+of equal or smaller weight, since an earlier column contributes to a
+later one. After the operations impose the desired uniform column
+counts. Each basis uses every row once as a pivot, so the sum of
+the pivot row numbers over the slots is exactly the sum required
+by the row projection. Every nonpivot contribution would strictly
+increase this sum. Only pivots survive, giving the identity example
+up to relabeling the inputs.
+
+\paragraph{Returning to the given counts.}
+Let $p_*$ be the desired probability vector on the $2d$ columns.
+Write $H_N(p)$ for the price at input frequencies $p$ with the
+uniform output projection, when nonzero, and $D_N$ for the price of
+the projected identity example. For each weight vector $w$ the
+construction uses only types satisfying $w\cdot p\ge w\cdot p_*$.
+One of these must satisfy
+\begin{equation}\label{eq:threshold}
+                   H_N(p)\ge D_N-2dW\log(N+1).
+\end{equation}
+The threshold is independent of $w$. By separation $p_*$ lies in the
+convex hull of the types satisfying \eqref{eq:threshold}. The
+coefficients can be taken rational by linear programming over the
+rationals. Concatenate blocks in those proportions. The limiting
+price at $p_*$ is at least $F^\circ$, and projection gives the
+reverse inequality.
+
+\paragraph{Nearby frequencies.}
+For a matrix $B$ of columns, the feasible pairs of column and row
+distributions form the convex hull of $(e_i,e_j)$ for $B_{ji}\ne0$.
+At integral margins feasibility gives an integral table on these
+entries by the integral flow theorem. The table produces a nonzero
+coefficient since the two input words determine the column word.
+For two bases at the prescribed counts, a permutation of nonzero
+entries in each basis shows feasibility.
+
+Suppose feasible pairs $p_N$ tend to a rational pair $p_0$. Fix an
+admissible block length $M$ for $p_0$ and $0<\epsilon<1$. Set
+$n=M\lfloor(1-\epsilon)N/M\rfloor$. For large $N$ the residual
+margins $Np_N-np_0$ are feasible at length $N-n$. In fact each
+affine inequality for the polytope tight at $p_0$ still holds
+after this subtraction and normalization. Strict inequalities
+persist by convergence. Use the integral table for the residual
+and $n/M$ blocks at $p_0$. The limiting lower price per slot
+is at least $(1-\epsilon)H_M(p_0)/M$, using $H_M$ here with
+both margins. Take the supremum over $M$ and let $\epsilon$ decrease
+to zero.
+
+\ntitle{One missing position in each block}
+
+We may now use the identity bases and just the total numbers of
+nonblanks. Pass to the residue plane over $\overline{\FF}_2$
+as in \cite[\S2]{residue}. The characteristic zero price dominates
+the residue price $\HH_2$ on the displayed integral tensors. This
+residue has the advantage that all determinant signs disappear.
+
+For $a+b+k=M$ let $D_M(a,b,k)$ be the sum of
+$e_A^x\otimes e_B^y\otimes e_C^z$ over ordered partitions of $[M]$
+of the indicated sizes. For any rational probability triple $p$,
+the price per position at sizes $Mp$ has a limit $D(p)$ along
+multiples, by superadditivity. It is concave on rational points by
+concatenation and lies between $0$ and $W\log 3$.
+
+\begin{lemma}\label{lem:events}
+Suppose $(E_x,E_y,E_z)$ is a measurable partition on the probability
+space of $Z$ with probabilities $p$ rational and positive. Then
+\begin{equation}\label{eq:events}
+        D(p)\ge \E\sum_{u=x,y,z} \one_{E_u}\,u\cdot Z .
+\end{equation}
+Here the sites are indexed by their roles even if positions coincide.
+\end{lemma}
+
+\begin{proof}
+Apply the scored exterior powers theorem of \cite{atg} to three copies
+of the rank-one column $1$. A nonzero determinant requires that each
+position occur in exactly one of the three sets. Each such coefficient
+is one in the residue field. For every real triple of scores $t$ the
+theorem therefore gives
+\[
+  \sup_{q\ \mathrm{rational}}\big(D(q)+t\cdot q\big)
+           =\E\max_{u=x,y,z}(u\cdot Z+t_u).
+\]
+For one direction test each fixed rational triple along its multiples.
+For the other, each finite sector price per position is at most its
+own limit.
+
+The bounded concave function extends continuously in the relative
+interior by local slope bounds on line segments. At $p$ choose $-t$
+to be a supergradient. The support inequality also holds at rational
+boundary points by concavity on the segment from $p$. This makes $p$
+a maximizer. Assigning the three events in the expectation and
+subtracting $t\cdot p$ gives \eqref{eq:events}. The same proof allows
+an extra independent random variable in the choice of events.
+\end{proof}
+
+\paragraph{The three events.}
+Take $0<\beta<1$, $d\ge2$ and set
+\[
+ L=\log(d-1),\qquad Y=\nu\cdot Z,\qquad
+ p=(\beta/d,(1-\beta)/d,1-1/d).
+\]
+Choose the perpendicular coordinate $X$ so that
+$v\cdot Z=(v\cdot\nu)Y+\gamma X$.
+Assign $Y>-L$ to the output. Its longitudinal first moment is
+$b(1/d)$ by the logistic law. On $Y\le-L$, first consider splitting
+by the sign of $X$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\fill[mist] (-2.2,-.68) rectangle (2.2,1.48);
+\fill[ink!12] (-2.2,-1.62) rectangle (0,-.68);
+\fill[sea!20] (0,-1.62) rectangle (2.2,-.68);
+\draw[ink,->] (-2.3,0)--(2.42,0) node[right] {$X$};
+\draw[ink,->] (0,-1.7)--(0,1.72) node[above] {$Y$};
+\draw[densely dashed,ink] (-2.2,-.68)--(2.2,-.68) node[right] {$-L$};
+\node at (1.1,.78) {$E_z$};
+\node at (-1.1,-1.14) {$E_x$};
+\node at (1.1,-1.14) {$E_y$};
+\node[anchor=west,text width=7.1cm,align=left] at (3.4,0)
+ {For equally frequent senders, the two tails below the line
+ have the same mass and the same mean height. Their horizontal
+ contributions add because the two inputs lie on opposite sides
+ of the midpoint.};
+\end{tikzpicture}
+\end{center}
+Use this symmetric split with probability $2\min(\beta,1-\beta)$.
+Otherwise assign the whole lower tail to the more frequent input.
+The longitudinal contribution in \eqref{eq:events} is $h b(1/d)$
+by reflection. For the symmetric split the transverse gain is
+$\ell\gamma\E(|X|\one_{Y\le-L})/2$. At radius $r>L$ integration in
+the uniform angle gives
+\[
+       \E(|X|\one_{Y\le-L}\mid |Z|=r)=(r-L)/\pi .
+\]
+For smaller radii it is zero. We conclude that
+\begin{equation}\label{eq:sector}
+       dD(p)\ge h(R+c_d)+2\min(\beta,1-\beta)\ell\gamma L_d .
+\end{equation}
+\paragraph{Covering the possible output words.}
+Use $M=dN$ and split $[M]$ into $N$ blocks of $d$ positions.
+Restrict $C$ to those words missing one position in every block.
+Either $A$ or $B$ contains that position. Recording its number in
+the block and using a blank at the other input gives exactly the
+identity example with $N\beta$ nonblanks at $x$. This is a local
+relabeling at all three sites. The output records just the missing
+position.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,x=.52cm,y=.56cm]
+\foreach \i/\a/\b in {0/1/1,1/2/0,2/1/0,3/3/1,4/2/1,5/3/0}{
+  \foreach \j in {1,2,3}{
+    \ifnum\j=\a
+      \ifnum\b=1
+        \fill[sea,rounded corners=.5pt] (3.4*\i+\j,0) rectangle ++(.88,.9);
+        \node[white] at (3.4*\i+\j+.44,.45) {$A$};
+      \else
+        \fill[ink,rounded corners=.5pt] (3.4*\i+\j,0) rectangle ++(.88,.9);
+        \node[white] at (3.4*\i+\j+.44,.45) {$B$};
+      \fi
+    \else
+      \fill[ink!8] (3.4*\i+\j,0) rectangle ++(.88,.9);
+      \node[ink!80] at (3.4*\i+\j+.44,.45) {$C$};
+    \fi
+  }
+  \node at (3.4*\i+2.44,-.68) {$\a$};
+}
+\node[anchor=east,font=\small] at (.6,.45) {Partition};
+\node[anchor=east,font=\small] at (.6,-.68) {Output};
+\end{tikzpicture}
+\end{center}
+
+There are $d^N$ allowed outputs among $P=\binom{dN}{N}$.
+Permutations of all $dN$ positions act transitively on the outputs.
+A cover by at most $\lceil(1+\log P)P/d^N\rceil$ translates exists,
+since that many independent uniform translates leave fewer than
+one uncovered output in expectation. Permute the three factors
+simultaneously in each copy. In their direct sum, the output keeps
+just one summand for each $C$. Erase the summand labels. This
+recovers every split of the complement of $C$ with the required
+sizes, each with coefficient one. Neither input needs to know $C$.
+
+At least $P/d^N$ copies are necessary, so the logarithm of the number
+used divided by $N$ tends to $c_d$ by Stirling's formula. Divide the
+price inequality by $N$ and use \eqref{eq:sector} to get
+\begin{equation}\label{eq:cover}
+ F_d(\beta;z)-hR\ge 2\min(\beta,1-\beta)\ell\gamma L_d-c_d(W-h).
+\end{equation}
+
+\paragraph{Removing the dependence on the output position.}
+Fixing the schedule in the identity example gives the two pairwise
+identities. Thus
+\begin{equation}\label{eq:direct}
+  F_d(\beta;z)-hR\ge R b_z,\qquad
+  b_z=\beta|x-z|+(1-\beta)|y-z|-h\ge0.
+\end{equation}
+The triangle inequality gives $W-h\le b_z+\ell\max(\beta,1-\beta)$.
+Average \eqref{eq:cover} and \eqref{eq:direct} with weights $R/(R+c_d)$
+and $c_d/(R+c_d)$. The terms containing $b_z$ cancel. Combining this
+with nonnegativity in \eqref{eq:direct} proves \eqref{eq:main}. For
+$\beta=0,1$ use \eqref{eq:direct} alone. For $d=1$ the price is
+nonnegative.
+
+\paragraph{Size of the radial term.}
+The logistic density $f(t)=e^{-t}/(1+e^{-t})^2$ satisfies
+\[
+  f(t)=\frac1\pi\E\left[
+             \frac{\one_{|Z|>t}}{\sqrt{|Z|^2-t^2}}\right]
+\]
+for almost all $t>0$, from the uniform angle. Take the integrand as
+zero off the indicated set. Thus, for $u>0$,
+\begin{align*}
+ \Prob(|Z|>u)
+   &=\int_u^\infty\frac{2t f(t)}{\sqrt{t^2-u^2}}\,\dd t\\
+   &=e^{-u}\sqrt{2\pi u}\,(1+O(1/u))\qquad(u\to\infty).
+\end{align*}
+The first equality follows from Tonelli's theorem and the beta integral
+with variable $(t^2-u^2)/(|Z|^2-u^2)$. For the estimate write $t=u+s$.
+After extracting $e^{-u}\sqrt{2u}$ the integrand is $e^{-s}s^{-1/2}$
+times
+\[
+       (1+s/u)(1+s/(2u))^{-1/2}(1+O(e^{-u})).
+\]
+The product of the first two factors lies between $1$ and $1+s/u$.
+Integrating the tail once more preserves the same asymptotic including
+the relative error. Taking $u=\log(d-1)$ yields
+$L_d=\sqrt{\log d/(2\pi)}+O(1/\sqrt{\log d})$.
+This completes the proof of Theorem~\ref{th:main}.
+
+\ntitle{Separating four parts of the output}
+
+Keep $x=-q$, $y=0$ and $\Delta=x\cdot\nu$ as in
+\eqref{eq:loss}. Let $B$ have rank $d$ and $d$ rows. Partition its
+columns into two lists $X,Y$, each linearly independent on its own.
+Let $U,V$ be the respective spans. Use coordinates adapted as
+in \cite{intersection}. The rows have three groups $+,-,0$ of sizes
+$d_+,d_-,k$, with the common space $U\cap V$ in the last $k$
+coordinates. Thus $U$ is on $+,0$ and $V$ on $-,0$. Set
+\[
+   (\rho_+,\rho_-,\kappa)=(d_+,d_-,k)/d,\qquad
+   H_f=-\rho_+\log\rho_+-\rho_-\log\rho_--\kappa\log\kappa .
+\]
+Terms for empty groups are zero throughout.
+
+Choose a subset $P_+$ of $X$ giving a basis modulo the common space,
+and $P_-$ of $Y$ likewise. For a fixed rational $0\le\beta\le1$ let
+$a$ be any rational vector in the convex hull of
+\begin{equation}\label{eq:convex}
+        \beta\,\one_{X\cup P_-}+(1-\beta)\,\one_{P_+\cup Y}
+\end{equation}
+over these choices. Both sets in the indicators are bases. The
+total input frequency at $x$ is $\alpha=\rho_++\kappa\beta$.
+
+Prescribe column frequencies $a/d$ and uniform row frequencies.
+In each slot record the active column at its own input, a blank at
+the other, and the column vector at the output, as in \eqref{eq:t}.
+After projection separate the row word into its word of group names
+and three ordered lists of indices in the respective groups. Place
+these parts at arbitrary positions $z_f,z_+,z_-,z_0$. With $F$
+denoting the limiting price per slot, put
+\[
+ P=H_f z_f\cdot\nu+\rho_+\log d_+\,z_+\cdot\nu
+      +\rho_-\log d_-\,z_-\cdot\nu+\kappa\log k\,z_0\cdot\nu .
+\]
+
+\begin{theorem}\label{th:split}
+At every choice of the four positions one has
+\begin{equation}\label{eq:split}
+        F-P+\alpha\Delta R\ \ge\ \ell\big(\kappa\Psi_k(\beta)-H_f\big).
+\end{equation}
+The same bound holds for the lower limit along nonzero count
+projections with frequencies tending to the specified ones.
+The full expression $RA-C+F-P$ of \cite{intersection} is at least
+\begin{equation}\label{eq:rest}
+            \ell\big(\kappa\Psi_k(\beta)-H_f\big)
+                               -\half(s+\ell)b(\alpha).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix arbitrary column weights. Use the elimination of
+\S\ref{sec:pivots} in the row order $+,-,0$. In the first list the
+pivots fill $+,0$ and in the second they fill $-,0$. The columns
+pivoting in $+$ form a maximum weight $P_+$, because in every prefix
+in weight order their number is the rank of the prefix modulo the
+common space. The same holds for $P_-$. The profile in
+\eqref{eq:convex} so obtained has at least the weight of $a$.
+
+Project after elimination to this new profile and the prescribed rows.
+Each pure pivot has $N/d$ occurrences. For each common pivot there
+are $N\beta/d$ from $x$ and $N(1-\beta)/d$ from $y$. Thus the row
+number argument again leaves only pivots. The projections on row counts
+are local on the three ordered lists. The convex hull argument of
+\eqref{eq:threshold} applies with the price of this pivot example,
+independent of the chosen $P_+,P_-$ up to input relabeling. Indeed
+every original frequency vector used to obtain this example has weight
+at least that of $a/d$. Each sum bound has the fixed half perimeter
+for all six sites, so its logarithmic cost divided by $N$ tends to zero.
+
+Concatenation is local because the list lengths are fixed in each
+block. One projects the group word onto the group counts in each
+block, then uses those lengths to split the three lists. This also
+gives the residual margin argument of \S\ref{sec:pivots} for nearby
+frequencies.
+
+It remains to lower bound the pivot example. Supply an extra common
+index at $x,y$ guessing the entire group word. Its cost per slot
+tends to $\ell H_f$. Each input checks the guess on its nonblank
+slots. Together these checks force the exact group word. The inputs
+can now permute their slots into the three ordered lists, retaining
+the group word. The result is a tensor product.
+\begin{itemize}
+\item The common group word at $x,y,z_f$ costs $W_f H_f$ per slot
+in the limit, where $W_f=(\ell+|x-z_f|+|y-z_f|)/2$.
+\item The two pure lists are pairwise identities on uniform types.
+They cost $\rho_+\log d_+\,|x-z_+|$ and $\rho_-\log d_-\,|y-z_-|$.
+\item The common list costs $\kappa F_k(\beta;z_0)$
+by \eqref{eq:t}.
+\end{itemize}
+Subtract the guess cost and $P$. Use \eqref{eq:main},
+$W_f-z_f\cdot\nu\ge(\ell-\Delta)/2$ and
+$|x-z_+|-z_+\cdot\nu\ge-\Delta$. After adding $\alpha\Delta R$
+we have at least
+\[
+ \ell\kappa\Psi_k(\beta)-\ell H_f+\frac{\ell-\Delta}{2}H_f
+         +\Delta\left(\rho_+\log(1/\rho_+)
+                          +\kappa\beta\log(1/\kappa)\right).
+\]
+The term multiplying $\Delta$ in parentheses lies between $0$ and $H_f$.
+Since $|\Delta|\le\ell$, the last two terms together are nonnegative,
+giving \eqref{eq:split}.
+
+Finally the joint input entropy is at most $R+b(\alpha)$, since each
+list has at most $d$ symbols. The two individual entropies are at
+most $\alpha R+b(\alpha)$ and $(1-\alpha)R+b(\alpha)$. Inserting these
+bounds into \eqref{eq:c} gives
+$C\le (A-\alpha\Delta)R+(s+\ell)b(\alpha)/2$, hence \eqref{eq:rest}.
+\end{proof}
+
+\newpage
+\ntitle{Two arithmetic examples}
+
+\paragraph{Equal bases.}
+Suppose $B=[I_d\mid I_d]$, with any two marked scores in each
+coordinate. For the raw cut comparison of \cite{cut} the image is
+a direct sum of $d$ one-row images, one for each pair of scores.
+The same is true after reduction modulo each prime power, before
+any saturation. Ranks and lengths therefore add. On the real side,
+\[
+ \log\det(B\diag(z_1,\ldots,z_d,z'_1,\ldots,z'_d)B\tp)
+                      =\sum_{j=1}^d\log(z_j+z'_j).
+\]
+The real minimization at prescribed counts splits coordinate by
+coordinate as well. The one-row estimate in \cite{line} proves
+the sharp comparison in every dimension in this example.
+Thus a true arithmetic inequality coexists with the growing
+lower bound in \eqref{eq:loss} for the geometric expression.
+
+\paragraph{The incidence in the two-basis reduction.}
+The active lists in \cite[\S2]{two} are $(e_i,B_i)$ and $(e_i,0)$
+for $1\le i\le l$, where $B$ has $m$ rows and rank $m$.
+Here $d=l+m$, $d_+=d_-=m$ and $k=l-m$. For $P_+,P_-$ one may use
+any column bases of $B$ in the two lists. If $k/d$ stays bounded
+away from zero and $\ell\gamma$ is fixed and positive, the square root
+order persists at any fixed $0<\beta<1$. These are specified profiles.
+The argument leaves open both the location of a possible arithmetic
+violation and the effect of giving the inactive input more information.
+
+\begin{thebibliography}{9}\small
+\bibitem{atg} OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7399-L7484}{\textit{Arithmetic tensor geometry}. Scored exterior powers}.
+\bibitem{local}\paper{8d}{construction-of-the-joint-prime-prices}{Construction of the joint prime prices}.
+\bibitem{line}\paper{22g}{raising-the-endpoints-of-arbitrary-word-frames}{Raising the endpoints of arbitrary word frames}.
+\bibitem{cut}\paper{24b}{one-cut-formula-for-the-full-mixed-determinant}{One cut for the full mixed determinant}.
+\bibitem{names}\paper{24d}{paying-for-the-information-at-each-end}{Paying for the information at each end}.
+\bibitem{two}\paper{30q}{two-integral-bases-for-the-mixed-determinant}{Two integral bases for the mixed determinant}.
+\bibitem{residue}\paper{31o}{elimination-and-lower-bounds-for-tensor-powers}{Elimination and lower bounds for tensor powers}.
+\bibitem{intersection}\paper{32i}{the-intersection-of-the-two-column-spans}{The intersection of the two column spans}.
+\bibitem{original}\paper{32t}{the-cost-of-choosing-between-two-bases}{The cost of choosing between two bases}.
+\href{\apurl/check-choosing-between-bases.py}{Finite checks for the elimination and covering}.
+\end{thebibliography}
+\end{document}
