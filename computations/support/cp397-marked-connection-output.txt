@@ -1,0 +1,1 @@
+{"triangle":[{"mask":7,"first":243,"passed":81,"allLiftChecks":729,"rawGenerators":18,"norms":[[4,3],[4,3],[4,3]]}],"square":[{"mask":11,"first":32,"passed":32,"allLiftChecks":128,"rawGenerators":24,"norms":[[3,2],[4,3],[4,3],[4,3]]},{"mask":15,"first":128,"passed":64,"allLiftChecks":256,"rawGenerators":24,"norms":[[3,2],[4,3],[4,3],[4,3]]}]}
