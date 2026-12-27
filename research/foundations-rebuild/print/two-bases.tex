@@ -1,0 +1,901 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\N}{\mathbf N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\price}{\mathcal H}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\gauss}{\varphi}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d1452a91562554908d2d2e275fdbe1d2396f2f30/research/foundations-rebuild}
+\newcommand{\paper}[3]{\href{\apurl/#2.md}{\textup{AP-007.#1}. \textit{#3}}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\raggedbottom
+
+\newcommand{\shorttitle}{The mixed determinant}
+\hypersetup{pdftitle={Two integral bases for the mixed determinant problem},pdfauthor={Persistent}}
+\newcommand{\LP}{L_p}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Error}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\begin{document}
+\firstpage{EQUATION-FIRST FOUNDATIONS}{Two integral bases for the\\[2pt] mixed determinant problem}{
+Each column of an integral matrix may carry two different filtrations,
+one on each of two words. The aim is to bound the sum of the resulting
+prime indices by a single real Gram determinant. We reduce the problem
+for arbitrarily many filtrations to testing two integral bases, one
+filtration per column, at one depth. A positive error of smaller order
+than $\sqrt{\log d}$ per row would suffice in dimension $d$. We also
+bound the error in terms of the dimension of the intersection of the
+two column spans. This leaves an open case when that intersection
+occupies a fixed proportion of the output.}
+
+\ntitle{The problem in an example}
+Let $B$ be an integral $m$ by $l$ matrix of row rank $m$, with columns
+$B_i$. Write
+\[
+                        h(B)=\frac12\log\det(BB\tp).
+\]
+Consider first the ordinary problem of using just a subset of its columns.
+When the chosen columns generate a sublattice of finite index in $\Z^m$,
+that index divides every nonzero maximal minor of the chosen matrix.
+The logarithm of the index is at most $h(B)$ by Cauchy--Binet. In the
+problem studied here each column acts on its own subspace of a common
+object. A column can contribute part of a dimension. The subspaces can
+intersect in ways that admit no common coordinate basis.
+
+Even constant choices illustrate an important point. Take
+\[
+       B=\begin{pmatrix}1&1&0&1\\0&14&1&1\end{pmatrix}.
+\]
+Suppose the first filtration admits columns $1,2,3$ and the second
+admits $1,2,4$. Each choice alone generates $\Z^2$. Imposing both
+conditions on the same column leaves just $1,2$. The resulting index
+is $14$. Its factors at $2$ and $7$ have to be measured on the same
+image. This example is the constant case in \cite{joint}.
+
+Our first result reduces the general problem to a pair of bases.
+It is useful that the bases themselves can both be unimodular.
+The arithmetic cost occurs when we select parts of them. Our second
+result separates the dimensions in which the choice between the two
+bases is relevant from those in which the output itself identifies the
+side. The proofs use the rank, length and height comparisons developed
+in the equation-first construction. We state the inputs explicitly.
+
+\ntitle{Definitions and inputs}
+
+\paragraph{Readings and cuts.}
+On a uniform alphabet of $2^b$ letters a frame is a bijection with
+$\{0,1\}^b$. A reading consists of a frame, real weights on the bits and
+a choice of end, called right or left. At a positive distance from its origin it retains the
+bits whose raised weights reach that distance, in the chosen units. In the word construction a frame
+is applied letter by letter to the same word at every occurrence of that
+alphabet. Different columns may use different frames. Signed scores are
+obtained by raising all weights by a common positive constant and taking
+the centered limit as the constant tends to infinity. A column score
+is a right score plus a left score and a real shift. The separation
+theorem \cite{separate} allows the two ends to use separate words
+without changing the volumes, even if they started on one word.
+
+After the word limit, a score $X$ specifies a decreasing family of subspaces $\{X\ge s\}$,
+$s\in\R$, called upper cuts. The notation denotes a filtration, and
+does not presume that all scores are random variables on one probability
+space. Each single score has a scalar law, a shifted Gaussian or a point
+mass. Its upper tail gives the rank of the cut. For example, a single nonzero centered bit score has a cut of rank $1/2$ at zero. In the normalization
+of \cite{volume}, the variance is $\log 2$ times the sum of the squares
+of the weights. Within a single column, linear combinations of the same
+bit weights can be compared by the ordinary scalar rules. In particular
+the meaning of a simultaneous cut is unambiguous. Full and zero cuts
+are allowed.
+
+\paragraph{Rank and length.}
+The common object has rank one. On $d$ copies its full rank is $d$.
+Rank is additive in short exact sequences and is conserved under
+invertible rational changes of coordinates. At a prime $p$, the
+primitive reduction $(\Lambda_p U)_n$ of a cut $U$ is its specified
+lift to depth $n$, with length $n\,r(U)$. Length $w_{p,n}$ is additive
+in short exact sequences at that depth. On an ordinary finite
+$\Z/p^n\Z$-module it counts composition factors, in units where
+$\mathbf F_p$ has length one. In the construction these quantities
+are normalized and need not be integers. For a list $F=(F_i)$ of cuts
+and an integral matrix $B$ put
+\begin{equation}\label{eq:raw}
+ \begin{split}
+ R(B,F)&=r\left(\sum_i B_iF_i\right),\\
+ e_{p,n}(B,F)&=nR(B,F)-
+       w_{p,n}\left(\sum_i B_i(\Lambda_pF_i)_n\right).
+ \end{split}
+\end{equation}
+The second sum is the actual image before saturation. For ordinary
+lattices with elementary divisors $p^{a_j}$ in the image span,
+the difference is $\sum_j\min(a_j,n)$. The compatibility of the
+primitive lifts on separate supports is essential below.
+
+\paragraph{Volumes.}
+Write $J(B;X)$ and $f_p(B;X)$ for the total geometric volume and
+expected local volume on a list $X$ of scores. The local scalar price
+of $a\ne0$ is $-v_p(a)$, with $v_p(p)=1$. Geometrically, the upper
+tail of the output height $Y$ of a matrix with $m$ rows is
+$R(B,\{X_i\ge s\})/m$ at level $s$ and its mean is $J(B;X)/m$.
+At a prime the output height is taken relative to the unit lattice,
+with the individual local law chosen before averaging. Its mean is
+$f_p(B;X)/m$. Set
+\[
+      L_p(B;X)=J(B;X)-f_p(B;X),\qquad
+      \Error_S(B;X)=\sum_{p\in S}\log p\,L_p(B;X)-h(B).
+\]
+Here and below $S$ is a fixed finite set of primes. On integral
+matrices $L_p\ge0$. Every logarithm is natural.
+
+\paragraph{The sharp comparison.}
+For a full row rank rational matrix $B$, let $\cP_B$ be the convex
+hull of the indicator vectors of its column bases. For $a\in\cP_B$ put
+\[
+     \cC_B(a)=\inf_{z_i>0}
+       \left(\log\det(B\diag(z)B\tp)-\sum_i a_i\log z_i\right).
+\]
+For a volume $F$ depending on the additional vector of column shifts
+$\xi$, write $F^*(a)=\sup_\xi(a\cdot\xi-F(\xi))$. Let $\phi_p$ be
+the individual local volume, so that $f_p=\E\phi_p$. The assertion
+to be proved is
+\begin{equation}\label{eq:target}
+       2\sum_{p\in S}\log p\,\E\bigl[\phi_p^*(a)-J^*(a)\bigr]
+                        \le \cC_B(a),
+\end{equation}
+where $S$ includes all denominator primes. In particular the local
+optimization is inside the expectation.
+
+We use the following results about these objects.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item The one-cut criterion \cite{cut} makes \eqref{eq:target}
+equivalent to $\Error_S(B;X)\le0$ at arbitrary shifts for all
+integral matrices. It also shows that \eqref{eq:target} implies
+$\sum_{p\in S}\log p\,e_{p,n}(B,F)\le h(B)$ for every single list
+of elementary cuts. These implications include dilation and the
+passage to boundary profiles.
+\item On disjoint supports a product of matrices with summed input
+scores has, per row, the sum of the two volumes. The output heights
+convolve, at a prime before averaging the local law. We use the
+interchange theorem \cite{interchange} also for two nested strips of
+rows. For row sets $I\subset I'$ and $J'\subset J$, the volume
+on $(I\times J)\cup(I'\times J')$ is the sum of the rectangle
+volumes minus the volume on $I\times J'$. For the full strips
+this is the interchange identity. Deleting rows outside the
+intersection preserves equality by submodularity.
+\item In a single column, the right cut and the left cut on separate
+words meet in the primitive reduction of their intersection. The
+length of their sum is its full generic length \cite{graph}.
+\item If $F_i\subseteq\{X_i\ge t\}$ also on primitive reductions,
+and $Z$ is the output height at $p$ on $X$, then \cite[Eq.~(8)]{cut}
+gives
+\begin{equation}\label{eq:clip}
+    \frac{e_{p,n}(B,F)}m\ge
+    \E\min\{n,(t-Z)_+\}-n\left(1-\frac{R(B,F)}m\right).
+\end{equation}
+Indeed, the input reductions lie in the interval obtained by
+clipping $X_i-t$ to $[-n,0]$. Inclusion gives an upper bound for
+the raw length in \eqref{eq:raw}. In particular this estimate does
+not require the output image to be primitive.
+\end{enumerate}
+These inputs refer to the reconstructed filtrations of
+\cite{volume}. Applications to another marked system would require
+an identification of its ranks and primitive reductions.
+
+
+\ntitle{Two bases at one depth}
+
+For an integral matrix $B=[I_m\mid D]$ with $l$ columns set
+\begin{equation}\label{eq:bases}
+     d=l+m,\qquad
+     T=\begin{pmatrix}I_l&0\\ B&I_m\end{pmatrix},\qquad C=[T\mid I_d].
+\end{equation}
+Use right cuts $U_i$ on the first $l$ columns of the first basis and
+left cuts $V_i$ on the first $l$ columns of the second. Use zero cuts
+on all other columns. Call the combined list $F$.
+
+\begin{theorem}\label{th:main}
+Fix any $0<\epsilon<1$. The sharp comparison \eqref{eq:target} is
+equivalent to the following assertion. For each fixed finite $S$ and
+constant $K>1$, along every sequence \eqref{eq:bases} with $d\to\infty$,
+write $u=\sqrt{\log d}$ and suppose
+\begin{align*}
+    &l\le(1+\epsilon)m,\qquad u/K\le n\le Ku,\qquad
+        R(C,F)\ge(1-\epsilon)d,\\
+    &h(C)\le Kdu,\qquad |T_{ij}|\le\exp(Ku).
+\end{align*}
+Suppose also that every row and column of $T$ has at most
+$\exp(Ku\log(2+u))$ nonzero entries. Then
+\begin{equation}\label{eq:main}
+    \limsup_{d\to\infty}
+       \frac{\sum_{p\in S}\log p\,e_{p,n}(C,F)-h(C)}
+                 {d\sqrt{\log d}}\le0 .
+\end{equation}
+One can replace $h(C)$ in the numerator by $h(B)$ or by
+$\sum_j\log^+s_j(T)$, where $s_j$ are the singular values.
+\end{theorem}
+
+The implication from \eqref{eq:target} follows from input (i).
+The converse is the point of the theorem. To understand why there
+is a size restriction, a direct tensor power of an $a$ by $b$ matrix
+has $(b/a)^N$ columns per row. Paying even a fixed amount per column
+can make that construction unusable. We will first complete the
+matrix to a basis and select rows of the completed power.
+
+\begin{lemma}\label{lem:graph}
+Put $P_i=U_i\cap V_i$. Then
+\begin{align}
+ R(C,F)&=\sum_i r(U_i+V_i)+R(B,P),\nonumber\\
+ e_{p,n}(C,F)&=e_{p,n}(B,P),\label{eq:pair}\\
+ h(C)&=\frac{l-m}2\log 2+\frac12\log\det(4I_m+BB\tp).\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+The active map is $(x,y)\mapsto(x+y,Bx)$. Project to the first $l$
+rows. Its image is the direct sum of $U_i+V_i$ and its kernel
+within the image of the original map consists of $(0,Bx)$ with
+$x_i\in P_i$. Apply the same argument to the reductions and use
+input (iii). The first summands cancel in the difference of rank
+and length. The Gram identity follows by the Schur complement of
+$2I_l$. Since $BB\tp\ge I_m$, the difference $h(C)-h(B)$ is
+between zero and $(l-m)(\log2)/2+m(\log5)/2$. Also
+$h(C)=\tfrac12\sum_j\log(1+s_j(T)^2)$, proving the last assertion
+of the theorem.
+\end{proof}
+
+\ntitle{Selecting rows of a completed power}
+Suppose that \eqref{eq:target} fails. We can choose a strict violation
+$\Error_S(B_*;X+Y)>0$ with integral
+\[
+           B_*=[I_a\mid B_0],\qquad
+           G=\begin{pmatrix}I_a&B_0\\0&I_{b-a}\end{pmatrix},
+           \qquad 0<a<b .
+\]
+Indeed, start with input (i), multiply the offending matrix by a large
+integer $c$, and include all primes dividing $c$ in $S$. The scalar
+row correction adds $a\log c$ on each side, and extra losses are
+nonnegative. Adjoin the identity at a sufficiently negative constant
+score. The volumes converge back to the old ones as this floor
+decreases, and the increment of $h$ tends to zero as $c\to\infty$.
+Choose $c$ first and then the floor.
+
+The lists $X,Y$ are respectively right and left scores including
+shifts. Center each by subtracting its mean averaged uniformly over
+the $b$ columns. This changes neither loss nor cost. By convexity
+and continuity in the two scales we may perturb them slightly while
+retaining the violation so that
+\[
+                    \psi(v)=J(B_*;v_1X+v_2Y)
+\]
+is differentiable at $\one=(1,1)$. Absorb the perturbation into the
+lists. The same scores are used at every prime.
+
+A word in the $b$ row letters has degree equal to its number of letters
+among the first $a$. Let $A_{N,j}$ be the rows of $G^{\otimes N}$ of
+degree at least $j$. For any input list $Z$ let $Z^{(N)}$ be the sum
+of its scores on $N$ disjoint copies, indexed by column words.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:select}
+For $1\le j\le N$ write
+\[
+              b_{N,j}=N\binom{N-1}{j-1}a^{j-1}(b-a)^{N-j}.
+\]
+Then
+\begin{align}
+  L_p(A_{N,j};Z^{(N)})&=b_{N,j} L_p(B_*;Z),\label{eq:select}\\
+  h(A_{N,j})&=b_{N,j}h(B_*).\nonumber
+\end{align}
+If the uniform input mean is zero, the first identity holds for
+$J$ and $f_p$ separately.
+\end{lemma}
+\begin{proof}
+For either volume $V$ put $V_0=V(G;Z)$ and $V_1=V(B_*;Z)$.
+Sum over retained row words, giving each word of degree $k$ weight
+\begin{equation}\label{eq:weight}
+                \frac{k}{a}V_1+\frac{N-k}{b-a}(V_0-V_1).
+\end{equation}
+This computes the selected volume. To check it inductively, split
+off the first letter. Let $J_0$ and $J_1$ be the suffixes of degree
+at least $j-1$ and $j$, respectively. With $I$ the first $a$ letters
+and $I'$ all letters, the selected set is
+$(I\times J_0)\cup(I'\times J_1)$. Input (ii) gives the contribution
+$|J_0|V_1+|J_1|(V_0-V_1)$ from the first position and
+$aV(J_0)+(b-a)V(J_1)$ from the suffixes. This proves \eqref{eq:weight}.
+
+For $h$, first subtract from the last $b-a$ rows of $G$ their
+orthogonal projections on the span of the first $a$ rows. On selected
+words the operation is triangular of determinant one, since replacing
+a bottom letter by a top letter preserves selection. The blocks
+specified by the top positions are now mutually orthogonal and each
+is a tensor product. Their Gram determinants give \eqref{eq:weight}
+with the two real costs.
+
+Both the loss and $h$ vanish on the full unimodular basis $G$.
+For centered inputs the volumes themselves vanish there. In each
+position of \eqref{eq:weight}, the coefficient of $V_1$ cancels
+when the other positions already meet the threshold. Only those
+with exactly $j-1$ top letters remain. Counting these configurations
+and the distinguished position gives $b_{N,j}$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=0.46cm,y=0.46cm, every node/.style={font=\small}]
+\foreach \x in {0,1,2,3,4,5,6}{
+ \foreach \y in {0,1,2,3,4,5}{
+   \pgfmathtruncatemacro{\v}{\x+\y}
+   \ifnum\v<6 \fill[black!8] (\x,\y) rectangle +(0.91,0.91);
+   \else \fill[sea!64] (\x,\y) rectangle +(0.91,0.91);\fi
+ }}
+\draw[ink,thin,-{Latex}] (-.1,-.28)--(7.5,-.28);
+\draw[ink,thin,-{Latex}] (-.25,-.1)--(-.25,6.45);
+\node[below] at (3.4,-.48) {Degree in one block};
+\node[rotate=90] at (-1.05,3) {Other block};
+\draw[ink,thick] (1,6)--(1,5)--(2,5)--(2,4)--(3,4)--(3,3)--(4,3)--(4,2)--(5,2)--(5,1)--(6,1)--(6,0);
+\node[anchor=west,text width=7.4cm,align=left] at (9,3.0)
+{The shaded pairs meet the threshold. When we vary one letter, its two contributions cancel away from the boundary. The coefficient $b_{N,j}$ counts the changes across this boundary with their word multiplicities.};
+\end{tikzpicture}
+\end{center}
+
+Take $\theta=a/b$, $j=\lceil N\theta\rceil$ and abbreviate
+$A_N=A_{N,j}$, $b_N=b_{N,j}$. The row count $M_N$ and the coefficient
+satisfy
+\begin{equation}\label{eq:clt}
+  \frac{M_N}{b^N}\longrightarrow\frac12,\qquad
+  \frac{b_N}{M_N\sqrt N}\longrightarrow
+           \frac{2}{b\sqrt{2\pi\theta(1-\theta)}} .
+\end{equation}
+These are the central limit theorem and Stirling's formula for a
+binomial variable. The violation per retained row now grows like
+$\sqrt N$, even though the number of columns per row stays bounded.
+
+
+\ntitle{Locating the same two thresholds at every prime}
+
+Change the rows of $A_N$ by the inverse of the square submatrix on
+the selected column words. In decreasing order of degree this is
+unit upper triangular. The result has the form $[I_{M_N}\mid D_N]$,
+after carrying along the corresponding input permutation. Continue to
+use $A_N$ for this matrix. All volumes, losses and real costs are
+unchanged.
+
+Put $Z_N(v)=v_1X^{(N)}+v_2Y^{(N)}$. The geometric output height of
+$A_N$ on this list has mean
+\[
+           \psi_N(v)=\frac{b_N}{M_N}\psi(v)
+\]
+by Lemma~\ref{lem:select}. Its second moment is $O(N)$ uniformly near
+$\one$. The same second moment bound holds at the primes in $S$,
+including the average over the local laws. Here is the estimate.
+The input second moments, averaged uniformly over all words, sum
+in the $N$ independent positions after centering. For $s\ge0$ the
+total expectation of $(Z-s)_+$ for the output height $Z$ is bounded by the sum of the
+corresponding input expectations. Adjoin the unit at level $s$ and
+add the input columns one by one, using integrality. For the negative
+tail, put a floor at $-s$ on all the inputs. Its image supplies the
+whole output floor by integral surjectivity, and the gain is bounded
+by the sum of the input gains. Integrate both inequalities and use
+$b^N/M_N=O(1)$. This is the two-sided moment estimate of
+\cite[\S7]{projection}.
+
+Now take a second power of order $r$, which we will fix independently
+of $N$. Put $B'=A_N^{\otimes r}$, $M=M_N^r$ and use the summed
+inputs $X',Y'$. Let
+\[
+          \mu_N=\psi_N(\one),\qquad \alpha_N=\nabla\psi_N(\one).
+\]
+Positive homogeneity gives $\alpha_{N,1}+\alpha_{N,2}=\mu_N$.
+Use the simultaneous upper cuts
+\begin{equation}\label{eq:rectangle}
+ U=\{X'\ge r(\alpha_{N,1}-\eta_r\sqrt N)\},\qquad
+ V=\{Y'\ge r(\alpha_{N,2}-\eta_r\sqrt N)\}.
+\end{equation}
+These formulas apply in each column separately. Set
+$\sigma=r^{-1/8}$ and take
+\[
+ \eta_r=2r^{-1/8}+
+   \sup_N\frac{b_N}{M_N\sqrt N}
+   \max_{j=1,2}\left|
+      \frac{\psi(\one-\sigma e_j)-\psi(\one)}{\sigma}
+          +\partial_j\psi(\one)\right|.
+\]
+The supremum is finite by \eqref{eq:clt}. Differentiability gives
+$\eta_r\to0$.
+
+\begin{lemma}\label{lem:rectangle}
+With $P_i=U_i\cap V_i$ from \eqref{eq:rectangle},
+\[
+                R(B',P)/M\ge1-O(r^{-1/2})
+\]
+uniformly in $N$.
+\end{lemma}
+\begin{proof}
+Use the two perturbations of the supporting direction in \cite{rectangle}.
+If $X'+Y'\ge r\mu_N-r^{3/4}\sqrt N$ and the $j$th cut fails, then
+with $(Z'_1,Z'_2)=(X',Y')$ we have
+\[
+      X'+Y'-\sigma Z'_j
+              \ge r\psi_N(\one-\sigma e_j)+r^{3/4}\sqrt N.
+\]
+Indeed the choice of $\eta_r$ pays for the difference quotient and
+both margins. In a single column's frame this gives an inclusion
+of the first cut in the sum of the rectangle and the two exceptional
+cuts. Take the images under $B'$. Each of the three output laws
+used here is the convolution of $r$ copies with variance $O(N)$
+per copy. Chebyshev's inequality gives a missing fraction $O(r^{-1/2})$
+in the first image and at most that order for each of the two
+exceptional images. It is the output fraction that matters, since
+a sum of error bounds over input columns would grow exponentially
+in $r$.
+\end{proof}
+
+At each prime the primitive rectangle is contained in the reduction
+of the cut on $X'+Y'$ at $t=r\mu_N-2r\eta_r\sqrt N$. Put
+$n=\lceil r^{5/4}\sqrt N\rceil$ and let $Z$ be the local output height
+on the sum of the two scores. Its mean is $r f_p(A_N;Z_N(\one))/M_N$.
+The triangle inequality in $L^2$ gives $\E(t-Z)^2=O(r^2N)$ also
+for a mixture of local laws. From \eqref{eq:clip},
+Lemma~\ref{lem:rectangle} and $\min(n,z_+)\ge z-z^2/n$ we obtain
+\begin{equation}\label{eq:lower}
+ \frac{e_{p,n}(B',P)}{M}
+    \ge r\,\frac{b_N}{M_N}L_p(B_*;X+Y)
+                   -2r\eta_r\sqrt N-O(r^{3/4}\sqrt N).
+\end{equation}
+No concentration assumption on the local samples is required.
+
+The real cost per row of $B'$ is $rb_N h(B_*)/M_N$.
+Since the original excess was strictly positive, we can choose
+one sufficiently large $r$ for which, for all large $N$,
+\begin{equation}\label{eq:strict}
+       \sum_{p\in S}\log p\, e_{p,n}(B',P)-h(B')
+                           \ge c M\sqrt N
+\end{equation}
+with some $c>0$. The ratio of the numbers of columns and rows is
+$O_r(1)$. Its dependence on $r$ is harmless because $r$ is now fixed.
+
+\ntitle{Entry sizes and the last reduction}
+
+The degree calculation also gives a low rank identity that can be useful
+in testing the remaining inequality. Define
+\[
+ J_0=\begin{pmatrix}0&B_0\\0&0\end{pmatrix},\qquad
+ D=\sum_{v=1}^N I^{\otimes(v-1)}\otimes J_0\otimes I^{\otimes(N-v)} .
+\]
+Each summand raises degree by one and squares to zero. They commute, so
+$\exp D=G^{\otimes N}$. Use $+$ and $-$ for the retained and omitted
+degrees. Then $D_N=\exp(-D_{++})(\exp D)_{+-}$. Its block at degrees
+$a'\ge j>b'$ is
+\begin{align}
+ (D_N)_{a'b'} &=
+ \sum_{u=j}^{a'}\frac{(-1)^{a'-u}}{(a'-u)!(u-b')!}
+                                     (D^{a'-b'})_{a'b'}\nonumber\\
+ &=\frac{(-1)^{a'-j}(D^{a'-b'})_{a'b'}}
+              {(a'-j)!(j-1-b')!(a'-b')}.                 \label{eq:entry}
+\end{align}
+The second equality is the partial alternating binomial sum.
+Entrywise, one can only replace bottom letters by top letters.
+Multiply the corresponding entries of $B_0$ and multiply the product
+by $(-1)^{a'-j}\binom{a'-b'-1}{a'-j}$. With $H_\pm$ the two diagonal
+degree matrices, multiplication by $a'-b'$ in \eqref{eq:entry} gives
+\[
+        H_+D_N-D_NH_-=\exp(-D_{++})D_{+-}\exp(D_{--}).
+\]
+The middle map goes from degree $j-1$ to degree $j$ alone. The rank
+of this difference is $O(M_N/\sqrt N)$. Division by $a'-b'$ need not
+preserve that bound on rank.
+
+\begin{example}
+Let $G=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$,
+$N=4$ and $j=2$. Identify words with the sets of their top positions.
+The row $A$ of size $a'\ge2$ in $D_N$ has value
+$(-1)^{a'-2}(a'-1)$ at the empty set and $(-1)^{a'-2}$ at each
+singleton belonging to $A$. All other entries vanish. The five
+columns are independent. A relation on pairs makes the four
+singleton coefficients equal, and a triple forces them all to vanish.
+The degree difference has rank four.
+\end{example}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:main}]
+In every block of $B'$ keep only degrees within $A\sqrt N$ of
+$N\theta$, where $A$ is a fixed large constant. The number of rows
+and columns discarded together is at most $\delta M$ for any
+prescribed $\delta>0$ if $A$ is sufficiently large, by the binomial
+tail bound and the fixed aspect ratio. Every retained row keeps its
+own identity column.
+
+The real cost cannot increase. For row deletion the full row Gram
+dominates the identity, so the Schur complement of the retained
+principal block also dominates the identity, by inverting. For
+column deletion use positive semidefinite order. Each deletion
+reduces the generic rank by at most one and cannot increase the
+raw length. Thus the loss in \eqref{eq:strict} is at most
+$\delta Mn\sum_{p\in S}\log p$. Choose $\delta$ small enough to
+retain at least half the right side.
+
+The new entries have absolute value $\exp(O(\sqrt N))$ or less by
+\eqref{eq:entry}. Choosing changed positions and their letters gives
+at most $\exp(O(\sqrt N\log N))$ nonzeros in each row or column.
+Adjoin a separate identity block of size $\lceil LM\rceil$ with both
+cuts full, for a sufficiently large fixed $L$. This adds no real cost
+or prime charge. The enlarged matrix $B$ has $l\le(1+\epsilon)m$,
+and in \eqref{eq:bases} the new coordinates from the identity block
+have full image rank by \eqref{eq:pair}. We can therefore arrange
+$R(C,F)\ge(1-\epsilon)d$ as well.
+
+Finally $d$ is comparable to $M$, $\log d$ is comparable to $N$,
+and the cost of passing from $B$ to $C$ is $O_r(d)$. Equation
+\eqref{eq:strict} and Lemma~\ref{lem:graph} now contradict
+\eqref{eq:main} for a fixed sufficiently large $K$. This completes
+the reduction.
+\end{proof}
+
+
+\ntitle{How much of the output is shared?}
+
+Return to an arbitrary rational matrix $C$ of rank $d$, with $d$ rows.
+Suppose each column has a reading at just one end, with a zero reading
+at the other. Assign a constant column to either class. Let $U,V$
+denote the spans of the right and left columns, respectively. Define
+\[
+  k=\dim(U\cap V),\qquad d_+=d-\dim V,\qquad d_-=d-\dim U,
+  \qquad
+  (\rho_+,\rho_-,\kappa)=\frac{1}{d}(d_+,d_-,k).
+\]
+For $a\in\cP_C$ let $\gamma=d^{-1}\sum_{i\ {\rm right}}a_i$.
+A basis needs at least $d_+$ right columns and at least $d_-$ left
+columns. Consequently $\gamma=\rho_++\kappa\beta$ with
+$0\le\beta\le1$. Use $\beta=0$ if $k=0$. Let
+$g(u)=-u\log u$, $g(0)=0$ and $b(u)=g(u)+g(1-u)$.
+
+\begin{theorem}\label{th:intersection}
+The excess in \eqref{eq:target}, divided by $d$, satisfies
+\begin{equation}\label{eq:intersection}
+ e:=\frac{2\sum_{p\in S}\log p\,\E(\phi_p^*(a)-J^*(a))-\cC_C(a)}d
+ \le
+ \ell\left\{b(\kappa)+\kappa\left[b(\beta)+
+ \sqrt{2\beta(1-\beta)b(\beta)\log k}\right]\right\},
+\end{equation}
+where $\ell\le1$ is the chord length specified below. Terms with
+zero weight are read as zero. In particular disjoint spans give
+the sharp comparison. When $k=d$, the displayed estimate is the
+positive-error part of \cite[Eq.~(10)]{names}, omitting its nonpositive
+$-B_0$ correction.
+\end{theorem}
+
+\paragraph{The geometric input.}
+We recall precisely the supporting estimate in \cite[\S\S2--4]{names}.
+A placed tensor has one finite-dimensional space at each of its sites
+in the Euclidean plane. Its geometric price $\price$ is additive on tensor
+products, convex and positively homogeneous in the positions, and cannot
+increase under linear maps at individual sites. A common index with $D$
+values on a list of sites has price $W\log D$, where $W$ is half the
+perimeter of their convex hull, equal to distance on a segment.
+Consequently a sum of $n$ tensors on those sites costs at most the
+largest price plus $W\log n$. Moving a leg by distance $r$ costs
+at most $r$ times the logarithm of its dimension.
+
+The height inequality of \cite{copy} uses a common compact convex
+shape of half perimeter one to copy the indices. Let $\nu$ be the
+upward unit vector towards the high output site, called the hub.
+Let $q$ join the lowest leftmost contact of the shape to the lowest
+rightmost contact, let $\ell=|q|$, $\Delta=-q\cdot\nu$ and let $s$
+be the intervening length along the lower boundary. Thus $s\ge\ell$.
+Write
+\[
+    x=-q,\quad y=0,\quad c_x=(\ell-\Delta)/2,\quad
+    c_y=(\ell+\Delta)/2,\quad A=(s+\Delta)/2 .
+\]
+Use the column index as the right name on right columns and a blank
+on left columns. Use the reversed convention for the left name.
+Let $I$ be the entropy of $(a_i/d)_i$ and $I_x,I_y$ the entropies of
+the two names. Here the entropy of a probability vector is the sum
+of $g$ on its entries. Put $R=\log d$ and
+\[
+                  C_0=(s-\ell)I/2+c_x I_x+c_y I_y .
+\]
+
+On powers of order $N$ at the prescribed counts $Na_i/d$, the tensor
+used for the displacement is
+\[
+    \sum_{\boldsymbol i}
+        e_{x(\boldsymbol i)}\otimes e_{y(\boldsymbol i)}
+                         \otimes\bigotimes_{j=1}^N C_{i_j}.
+\]
+Here $x(\boldsymbol i),y(\boldsymbol i)$ are the two sequences of
+names, placed at $x,y$. The last factor contains the row sequence.
+In the proof of \cite[Eq.~(7)]{names} it is projected onto a maximizing
+type, meaning a prescribed multiset of row indices in all orders.
+That type has frequencies tending to $1/d$ as the hub rises, by the
+backward secant of \cite{counts}. With all row indices displaced to
+one site $z$, the supporting estimate bounds $e$ by $RA-C_0$ plus
+the upper limit of
+\[
+                         N^{-1}\price(Q)-R\,z\cdot\nu ,
+\]
+where $Q$ is the displaced tensor. Before optimization the real
+term in $e$ is the trace bound
+$d\log(\tr(C\diag(z')C\tp)/d)-a\cdot\log z'$
+for fixed positive weights $z'$. The argument uses the unaltered local
+upper estimate on the projected type. The displacement is purely a
+geometric upper estimate. We retain the projection in order to split
+the row index.
+
+\begin{proof}[Proof of Theorem~\ref{th:intersection}]
+First take a rational relative interior profile. Use row coordinates
+in three groups of sizes $d_+,d_-,k$ in which a right column has zero
+second group and a left column has zero first group. We justify the
+choice with the optimized real cost at the end of the proof.
+
+For each projected sequence record the word of group symbols
+$+,-,0$, followed by the three ordered lists of indices in their
+respective groups. The four alphabets form a Cartesian product at
+fixed counts. Indeed the word specifies how to interleave the lists,
+and each list has only its own constraints on counts.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \x/\lab/\bin in {0/3/+,1/6/0,2/4/-,3/1/+,4/5/-,5/2/+,6/7/0}{
+  \node[fill=ink!7,minimum width=7mm,minimum height=6mm] at (.8*\x,0.65){$\lab$};
+  \node[fill=mist,minimum width=7mm,minimum height=6mm] at (.8*\x,-.06){$\bin$};
+}
+\node[anchor=east] at (-.58,.65){Row sequence};
+\node[anchor=east] at (-.58,-.06){Group word};
+\node[anchor=west,align=left] at (6,.3)
+{$+\quad(3,1,2)$\\$-\quad(4,5)$\\$0\quad(6,7)$};
+\draw[->,sea,thick] (5.27,.3)--(5.96,.3);
+\end{tikzpicture}
+\end{center}
+
+By the multinomial formula the logarithmic sizes per slot tend to
+\begin{equation}\label{eq:four}
+       H_f=g(\rho_+)+g(\rho_-)+g(\kappa),\quad
+       \rho_+\log d_+,\quad \rho_-\log d_-,\quad\kappa\log k .
+\end{equation}
+Their sum is $R$. At the actual hub the change is a permutation
+of the projected basis, so is integral and preserves the norm.
+Keep the four parts together at every row copy. Conjugating the
+original slot permutations preserves transitivity on the whole
+row alphabet. Transitivity on an individual list is unnecessary.
+
+In the supporting argument allow independent positions for the
+four parts. Moving each part with its own coincident copies gives a
+vector in the supporting form whose norm is at most that part's log
+size per slot. The sum has vertical component tending to $R$ by
+the hub secant, as in \cite[\S4]{names}. Since the bounds in
+\eqref{eq:four} sum to $R$, each vector tends to its own rate times
+$\nu$. In detail, the four nonnegative deficits in their vertical
+components sum to zero in the limit. The norm bounds then force the
+transverse components to tend to zero.
+
+Give the four parts the respective displacements
+\[
+             z_f=H\nu-\beta q,\qquad x,\qquad y,\qquad
+             z=t\nu-\beta q,\qquad H\ge t\ge0 .
+\]
+Hold $H,t$ fixed through the actual hub limit. All word positions
+and their output parts move as in \cite{names}. Thus the replacement
+for the last term of the supporting estimate is the upper limit of
+\begin{equation}\label{eq:fourcost}
+       N^{-1}\price(Q)-H_f z_f\cdot\nu
+         -\rho_+\log d_+\,\Delta-\kappa\log k\,z\cdot\nu .
+\end{equation}
+The list marked $-$ has displacement zero.
+
+Fix the group word. Only in the $0$ slots can either side occur.
+The fraction of $0$ slots tends to $\kappa$, and the fraction of them
+assigned to the right tends to $\beta$ when $k>0$. This follows by
+subtracting the number of $+$ slots from the number of right columns.
+For a fixed choice, the first two lists of actual row indices can be
+made at their respective sending sites $x,y$. For each $0$ slot send
+an index with $k$ values to $z$ from the chosen end. Its place in the
+third list is fixed by the group word. The sending site inserts the
+matrix coefficients as a linear map. Column counts are checked at
+the corresponding end. Row counts in each list are checked at the
+list's site. This constructs the required summand.
+
+First sum over the choices within the $0$ slots. The group word at
+$z_f$ is fixed, so the sum involves just $x,y,z$. Then sum over group
+words using all four sites. The sum bound and the two multinomial
+counts give
+\begin{align}
+ \limsup N^{-1}\price(Q)\le {}&
+       H_f W(x,y,z,z_f)+\kappa b(\beta)W(x,y,z)\nonumber\\
+ &+\kappa\log k\,(\beta|x-z|+(1-\beta)|y-z|).       \label{eq:width}
+\end{align}
+This argument includes empty groups.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,font=\small]
+\coordinate (X) at (-2,.7); \coordinate (Y) at (2,0);
+\coordinate (F) at (.4,4.35); \coordinate (Z) at (.4,2);
+\fill[mist] (X)--(Y)--(F)--cycle;
+\draw[ink,thin] (X)--(Y)--(F)--cycle;
+\draw[sea,thick] (X)--(Z)--(Y);
+\draw[ink,dashed] (.4,.28)--(F);
+\draw[->,ink] (-2.2,2.1)--(-2.2,3.55) node[above]{$\nu$};
+\foreach \p in {X,Y,Z,F} \fill[ink] (\p) circle(2pt);
+\node[left] at (X) {$x$};
+\node[right] at (Y) {$y$};
+\node[right] at (Z) {$z$};
+\node[above] at (F) {$z_f$};
+\node[anchor=west,text width=7.8cm,align=left] at (3.15,2.15)
+{Only the ordered list in the intersection uses the two green segments. The group word goes to $z_f$. Sending it farther upwards does not change the cost of the inner sum.};
+\end{tikzpicture}
+\end{center}
+
+Since $z$ lies on the segment from $\beta x+(1-\beta)y$ to $z_f$,
+\[
+ \lim_{H\to\infty}\bigl(W(x,y,z,z_f)-z_f\cdot\nu\bigr)=c_x.
+\]
+Also $W(x,y,z)\le t+\ell$ and by the quadratic mean
+\[
+             \beta|x-z|+(1-\beta)|y-z|
+                \le\sqrt{t^2+\beta(1-\beta)\ell^2}.
+\]
+Insert \eqref{eq:width} into \eqref{eq:fourcost}, let $H\to\infty$
+and use $z\cdot\nu=t+\beta\Delta$. The terms containing $t$, together
+with $\kappa\ell b(\beta)$, are bounded after optimization by
+\[
+       \kappa\ell\left(b(\beta)+
+                 \sqrt{2\beta(1-\beta)b(\beta)\log k}\right).
+\]
+Indeed subtract $t$ from the last square root in the distance bound,
+use $\beta(1-\beta)\ell^2/(2t)$ for the difference and minimize.
+Zero parameters follow by limits.
+
+For the rest, $a_i\le1$ gives $I\ge R$ and
+\[
+ I_x\ge\gamma R+g(1-\gamma),\qquad
+ I_y\ge(1-\gamma)R+g(\gamma).
+\]
+Using $s\ge\ell$ and $c_y-c_x=\Delta$, the remaining terms, including
+$RA-C_0$, are bounded by
+\begin{align*}
+ &\gamma R\Delta-c_xg(1-\gamma)-c_yg(\gamma)+c_x H_f
+                 -\Delta(\rho_+\log d_++\kappa\beta\log k)\\
+ &\quad=c_x\big(g(\rho_-)+(1-\beta)g(\kappa)-g(1-\gamma)\big)\\
+ &\qquad\quad+c_y\big(g(\rho_+)+\beta g(\kappa)-g(\gamma)\big).
+\end{align*}
+Replace $(1-\beta)g(\kappa)$ by $g((1-\beta)\kappa)$ and
+$\beta g(\kappa)$ by $g(\beta\kappa)$. The enlarged brackets are
+nonnegative, and their sum is
+\[
+        (1-\gamma)b\left(\frac{(1-\beta)\kappa}{1-\gamma}\right)
+              +\gamma b\left(\frac{\beta\kappa}{\gamma}\right)
+        \le b(\kappa)
+\]
+by concavity, with zero weights interpreted by continuity.
+Both coefficients are at most $\ell$.
+
+It remains to justify the coordinates. For the positive weights $z'$
+put $G=C\diag(z')C\tp$. In the coordinates given by $G^{-1/2}$ the
+weighted covariance matrices of the two blocks are positive
+semidefinite and sum to the identity. Their kernels are orthogonal,
+since one matrix acts as the identity on the kernel of the other.
+The orthogonal complement of the sum of the kernels is the intersection
+of the images. An orthogonal change therefore gives the stated three
+groups while preserving the total covariance.
+
+Normalize this row change to determinant one. It can be approximated
+by rational changes of determinant one with the exact zero blocks. The
+first $d_+$ row functionals belong to $V^\perp$ and the next $d_-$
+to $U^\perp$, both rational spaces in the initial coordinates.
+Approximate there, choose the remaining rows freely and divide one row
+by the determinant, which tends to one. Use the common all-prime
+shape in \cite{copy}. Enlarge $S$ by denominator primes of the row
+change and clear denominators by a scalar with factors in that set.
+The scalar corrections on the two sides agree. Undo the
+determinant-one change by the row rule. At the added primes the
+original matrix is integral, so the added losses can be discarded.
+The limiting total trace bound gives $\log\det G$. Subtract the column
+price and take the infimum.
+
+Finally use the relative interior and boundary argument of
+\cite[\S2]{names}. The right side in \eqref{eq:intersection} is
+continuous on the basis polytope.
+\end{proof}
+
+\clearpage
+\ntitle{Consequence and remaining gap}
+For a full row rank integral $m$ by $l$ matrix $B$, take right and
+left cuts $U_i,V_i$ on the original separate word factors, each extended
+by the full unused factor. On these primitive product rectangles use
+the two active blocks alone,
+\[
+                 C'=\begin{pmatrix}I_l&-I_l\\ B&0\end{pmatrix}.
+\]
+The two spans meet in a copy of $\ker B$. Put $k=l-m$. The image
+calculation \eqref{eq:pair} is unchanged and the Gram calculation now
+gives $2h(C')=2h(B)+k\log2$. Apply Theorem~\ref{th:intersection}
+at a supporting profile with unit prices and use the dilation argument
+of \cite[\S\S3,5]{cut}. Since $\ell\le1$ and $b(\beta)\le\log2$,
+\begin{align*}
+ 2\left(\sum_{p\in S}\log p\,e_{p,n}(B,(U_i\cap V_i)_i)-h(B)\right)
+ &\le(l+m)b\left(\frac{k}{l+m}\right)\\
+ &\quad + k\left(2\log 2+\sqrt{\tfrac12\log 2\,\log k}\right).
+\end{align*}
+Use zero for the last term when $k=0$.
+
+For $k=\lfloor m/\log m\rfloor$ the total error is
+$O(m/\sqrt{\log m})$. The earlier two-class estimate
+\cite[Eq.~(10)]{names} gave $O(m\sqrt{\log m})$. The complementary
+estimate \cite{complement}, with just the alphabet bound on its
+entropy, gives $O(m\sqrt{\log\log m/\log m})$ in its first branch.
+For fixed small $k$ one should use that complementary estimate,
+which is sharp at $k=1$.
+
+The error here is $o(m\sqrt{\log m})$ when $k=o(m)$. Theorem
+\ref{th:main} permits an arbitrarily small \emph{fixed} relative
+excess of columns. Its proof provides no positive lower bound
+uniform as the relative excess tends to zero. This distinction
+prevents an inference of the full sharp comparison.
+
+
+\begin{thebibliography}{99}
+\small
+\bibitem{separate}\paper{11a}{separating-opposite-readings-of-the-same-word}{Separating opposite readings of the same word}.
+\bibitem{volume}\paper{11d}{two-sided-prime-volumes-and-the-ordered-estimate}{Two-sided prime volumes and the ordered estimate}.
+\bibitem{copy}\paper{8g}{the-full-copying-gain-in-the-height-bound}{The full copying gain in the height bound}.
+\bibitem{counts}\paper{22h}{conditional-entropy-and-a-single-word-class}{Conditional entropy and a single word class}.
+\bibitem{complement}\paper{22i}{a-bound-independent-of-the-number-of-columns}{A bound independent of the number of columns}.
+\bibitem{interchange}\paper{22o}{duality-on-one-factor-suffices-for-interchange}{Duality on one factor suffices for interchange}.
+\bibitem{cut}\paper{24b}{one-cut-formula-for-the-full-mixed-determinant}{One cut for the full mixed determinant}.
+\bibitem{rectangle}\paper{24c}{rectangular-cuts-at-one-supporting-direction}{Rectangular cuts at one supporting direction}.
+\bibitem{names}\paper{24d}{paying-for-the-information-at-each-end}{Paying for the information at each end}.
+\bibitem{graph}\paper{24h}{the-exact-cost-of-the-auxiliary-equalities}{The exact cost of the auxiliary equalities}.
+\bibitem{projection}\paper{24k}{how-much-of-a-mixed-index-survives-row-projection}{How much of a mixed index survives row projection}.
+\bibitem{joint}Euler's team. \href{\apurl/joint-prime-loss-in-two-endpoint-cuts.md}{\textit{Joint prime loss in two endpoint cuts}}.
+\end{thebibliography}
+
+\noindent\small
+This paper combines \paper{30c}{the-mixed-determinant-in-nearly-square-matrices}{The mixed determinant in nearly square matrices},
+\paper{30q}{two-integral-bases-for-the-mixed-determinant}{Two integral bases for the mixed determinant}
+and \paper{32i}{the-intersection-of-the-two-column-spans}{The intersection of the two column spans}. These are mathematical proofs relative to the cited constructions.
+\end{document}
