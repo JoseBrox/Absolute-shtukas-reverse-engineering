@@ -1,0 +1,7 @@
+literal successor: unimodular cyclic unit; one zero face; defect norm^2 4
+literal positive tap: kernel defect rank 1, norm 1
+depths 1--18: independent fresh/ordinary signals and sharp finite gates checked
+mixed singleton: retained raw cubic is the wrong marked column
+2-by-2 exhaust mod 3: 81 tried, 9 fourth-zero, 0 nonzero cubics
+2-by-2 exhaust mod 9: 6561 tried, 729 fourth-zero, 432 nonzero cubics
+2-by-2 exhaust mod 27: 531441 tried, 24057 fourth-zero, 11664 nonzero cubics
