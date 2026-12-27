@@ -11,3 +11,5 @@ A use of ideas from both lanes need not be a two-way comparison. [BRIDGE-002](..
 ## Local comparison and obstruction
 
 - [Labelled Frobenius and fixed Witt coequalizers](labelled-frobenius-and-fixed-witt-coequalizers.md): on the full labelled algebra at an unramified prime, forcing two maps to agree recovers the exact Frobenius coefficient. On the fixed native cubic Witt target, the same algebra quotient erases the marked 3-primary digit. This gives neither a prime-sum bound nor a global height transfer.
+
+- [Endpoint scores and the marked stopping quotient](endpoint-score-quotient-and-marked-stopping.md): on the original CHAIN45 suffixes, equality of all terminal scores is insufficient. Adding one existing count-two observation still fails an independent marked test. This rules out the two specified class-first comparisons, not the full upstream flag.
