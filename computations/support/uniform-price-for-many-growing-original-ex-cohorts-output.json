@@ -1,0 +1,18 @@
+{
+  "cases": 48,
+  "stages": 448,
+  "withinBaseGaps": 320,
+  "crossBaseGaps": 80,
+  "convexBreaks": 1600,
+  "endpointEnvelopeTests": 33600,
+  "sampledGridEnvelopeTests": 2751720,
+  "winnerIntervalTests": 2136,
+  "rawActualPairs": 425360,
+  "sameDenominatorChecks": 425360,
+  "rightAnchorChecks": 425360,
+  "numericGuardChecks": 1792,
+  "rawBracketCoverChecks": 127608,
+  "priceChecks": 48,
+  "sameMeshCrossBaseMarks": 74,
+  "meshCardinalityChecks": 491
+}
