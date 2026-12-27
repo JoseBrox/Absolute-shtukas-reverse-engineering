@@ -1,0 +1,48 @@
+{
+  "raw": {
+    "axes": 168,
+    "source": 24,
+    "tied": 66,
+    "free": 48,
+    "killed": 30
+  },
+  "metric": {
+    "oppositeShort": [
+      "2/15",
+      "1/8"
+    ],
+    "rawHorizontalIndex": 1440,
+    "observerHorizontalIndex": 40
+  },
+  "bockstein": 1,
+  "report": [
+    {
+      "q": 7,
+      "oppositeShort": 49,
+      "hiddenJoint": 7,
+      "hiddenMarginals": [
+        7,
+        7
+      ],
+      "fullOrdinary": 343,
+      "sectionChecks": 196,
+      "adjacentShort": 49,
+      "adjacentHorizontalAdmittedBaseClasses": 7,
+      "adjacentHiddenDifference": 1
+    },
+    {
+      "q": 49,
+      "oppositeShort": 2401,
+      "hiddenJoint": 343,
+      "hiddenMarginals": [
+        49,
+        49
+      ],
+      "fullOrdinary": 823543,
+      "sectionChecks": 9604,
+      "adjacentShort": 2401,
+      "adjacentHorizontalAdmittedBaseClasses": 343,
+      "adjacentHiddenDifference": 7
+    }
+  ]
+}
