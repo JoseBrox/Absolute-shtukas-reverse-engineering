@@ -38,6 +38,8 @@ Even when a polynomial can fit the values on every proper subset of the marked p
 
 The same functional also gives a [map back from a composition](research/condensed-witt/composition-adjoint.md) of the supplied algebras. Modulo two, the simplest example has a nonzero return map whose outputs are all killed by the original forward map.
 
+On a fixed raw bit register, an [ordered word move](research/condensed-witt/cubic-middle-native-operator.md) preserves the two marked cubic middle signals on one literal face. Requiring the second face or a named label loses the fresh signal. A [separate associated-graded test](research/condensed-witt/cubic-marked-face-two-physical-interfaces.md) recovers the final cubic coefficient without recovering the middle. Neither test constructs the intrinsic overlap.
+
 There is an [external arithmetic check on the simplest Witt series](research/condensed-witt/one-letter-endpoint-content.md). Take the quotient of its two forward outputs, one at the center and one at a primitive root. Le Blanc's formula says exactly when the greatest common divisor of the coefficients drops as we read more terms. That divisor measures this one series comparison, not the integral change of basis or the inverse map.
 
 ### Rebuild from systems of equations
