@@ -1,0 +1,17 @@
+{
+  "tests": 73,
+  "gradingBoundaries": 1032,
+  "leadComparisons": 6228,
+  "strict": 69,
+  "bench": {
+    "N": 4,
+    "ambient": 81,
+    "rank": 33,
+    "delta": 1,
+    "naivePassiveIntersections": 32,
+    "gradedRank": 33,
+    "nominalWeight": 24,
+    "gradedWeight": 24
+  },
+  "normalTailUpperPpm": 19949
+}
