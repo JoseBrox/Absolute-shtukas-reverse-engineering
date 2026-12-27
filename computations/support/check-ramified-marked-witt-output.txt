@@ -1,0 +1,4 @@
+literal probes modulo 9: (6,0) and (0,6); both divided reads 1; ordinary coefficient order 9
+raw cap pi^5..pi^10 common normalized residues: [243, 81, 27, 9, 3, 1]
+19683 exhaustive nilpotent-head two-Witt-digit cases; no fifth root of 3
+fixed-first-digit additive gate: 729 triple-sum checks; 27/243 normalized coefficients erased
