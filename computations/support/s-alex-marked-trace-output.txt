@@ -1,0 +1,1 @@
+{"marked_quadratic_case":"Q_2(sqrt(2))/Q_2","gridTests":1156,"records":[{"j":0,"finite":15,"retractions":0},{"j":1,"finite":45,"retractions":9},{"j":2,"finite":153,"retractions":17},{"j":3,"finite":289,"retractions":17}]}
