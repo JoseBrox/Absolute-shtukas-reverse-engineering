@@ -1,0 +1,9 @@
+{
+  "detGram": 12,
+  "detRegularized": 39,
+  "containment": 45,
+  "endpointRows": 270,
+  "syntheticTorsionChecks": 1080,
+  "freshVerticalMismatches": 9,
+  "scope": "exact endpoint and synthetic ordinary arithmetic only; no native strictness or valuation measured"
+}
