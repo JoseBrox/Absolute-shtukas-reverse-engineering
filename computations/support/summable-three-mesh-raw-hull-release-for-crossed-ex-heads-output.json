@@ -1,0 +1,16 @@
+{
+  "baseMeshes": 8,
+  "middleParents": 108,
+  "regularNodeChecks": 432,
+  "actualPhysicalTriples": 540,
+  "exactThreeImageUnions": 540,
+  "tupleCrossChecks": 540,
+  "genuineSuccessorsIncluded": 540,
+  "sameLowerDenominators": 540,
+  "affineUpperBrackets": 540,
+  "alphaEndpointEqualities": 540,
+  "commonRightAnchorMarks": 540,
+  "referenceHostChecks": 648,
+  "disjointFlagIntervals": 100,
+  "coefficientChecks": 3
+}
