@@ -1,0 +1,4 @@
+125 substitutions in the three rooted signed rows matched
+14 independent full-Gram/orbit/formula controls matched
+N=20 m=18 k=2: 649 exterior words; orbit Gram [[649, 5040, 9792], [280, 2838, 6800], [64, 800, 2500]]; minimum=625/58297
+172 full coefficient rows, exact norm, original collapse, mod-9 paid-read checks; no native Gram measured
