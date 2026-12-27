@@ -1,0 +1,5 @@
+spectator order (0, 1, 2, 3) squared dual ratios 267729161551/83488314465 8415159151135661/3135851697898993
+spectator order (0, 1, 3, 2) squared dual ratios 3191299971127/1035105637069 375186598272611441/139531532368727961
+spectator order (0, 3, 1, 2) squared dual ratios 351777776796927262563/109529709083058680582 1259884606447829517/462905746298716838
+three physical Gram patterns, two literal common rows, exact coefficient/enumeration match
+same-site-transpose ratios agree; no scalar normalization of the joint metric
