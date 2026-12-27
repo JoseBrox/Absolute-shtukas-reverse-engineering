@@ -1,0 +1,6 @@
+EX(27,12): earlier envelope (2/5,1/2], terminal inside (24/25,49/50), collar width 4*omega/9
+Gaussian envelopes: 1/25 and 821/7077888000000; simple chart-excess coefficient 21/50
+DJ literal six-tag synthesis (-x,0,0); last-minus amplitude 3z
+Finite algebra controls: two cells, 16 chart tests; mod9 last-layer distances 1,2,5
+Paid-coordinate projection nonexpansive: 44944 ordered finite relation pairs
+Controls only: no native rank, measured Gram, or finite realization simulated
