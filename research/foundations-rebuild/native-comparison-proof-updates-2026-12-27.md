@@ -1,6 +1,6 @@
 # Native comparison proof updates · 27 December 2026
 
-Reading map for nine independently checked proof notes on the equation-first route. The links are to repository proofs and exact bounded checks, not a new TeX/PDF release. Keep the two foundation routes distinct.
+Reading map for independently checked proof notes on the equation-first route. The links are to repository proofs and exact bounded checks, not a new TeX/PDF release. Keep the two foundation routes distinct.
 
 ## Ordinary prime comparisons on the original held chart
 
@@ -9,10 +9,16 @@ Reading map for nine independently checked proof notes on the equation-first rou
 - [Weighted moments after rank subtraction](weighted-moments-of-the-rank-subtracted-ordinary-mesh.md): after subtracting the generic rank gap, the signed discrepancy has a mesh-uniform weighted square bound. Removing an old fixed core gives first-moment decay for that core only, not for the remaining complement.
 - [Uniform depth decay at one fixed retained cut](fixed-retained-left-raw-projection-correction.md): the weighted raw correction at one fixed retained left cut vanishes uniformly in intrinsic depth. This does not control the sum over moving cuts.
 
+- [One moving child, full projected depth](full-projected-depth-of-a-moving-ex-descendant.md): the [first comparison](ancestor-visible-depth-of-a-moving-ex-descendant.md) bounded the part visible outside one fixed ancestor. The follow-up bounds the previously hidden kernel and the whole internal projection in full weighted length, with the entire right observation kept. This does not justify discarding that observation early or control the sum over moving cuts.
+- [A limit-tail transfer test](two-slopes-exclude-the-literal-delayed-depth-chain.md): the native opposite cut slopes rule out transferring the literal delayed-depth chain under the stated static disjoint-block assumptions. No general native decomposition is assumed.
+
 ## Marked comparisons on the original carriers
 
 - [Equal-count stopping rosters](equal-count-stopping-rosters-marked-cut-descent.md): on the [published CHAIN45 frame with branch bit zero](cut-descent-published-frame-bit.md), equal stopping-count averages can conceal disagreement on the literal same suffixes. The difference tends to 4/469 in the canonical odd-count test; this does not exclude relabeling.
 - [Sharp gauge range on the original diamond](original-diamond-simultaneous-gauge-range.md): the sharp gauge range is 44 for realizing some two nonzero fresh residues at moduli 49 and 37 after releasing the indicated row, with the other four complete rows retained at those moduli. No ordinary discrepancy or arbitrary prescribed pair is asserted.
+
+- [Connecting read at the second cap](../intrinsic-comparison/cp397-marked-connection-read.md): the original maps give a basis-independent finite lifting test on the triangle and on an independent square. Its [abstract adelic counterpart](../intrinsic-comparison/cp397-marked-adelic-ray.md) measures one marked image increment on the fixed triangle, without identifying a signed physical element or its real norm.
+- [Two metric reversals](../intrinsic-comparison/cp397-metric-compatible-marked-lift.md): the original square's forced real split has denominator 19 but works at dyadic caps. On the [separate triangle](../intrinsic-comparison/cp397-metric-triangle-depth-two.md), the forced real split fails at the second cap at 3. Both original forward maps remain arithmetic-natural and coisometric for their actual quotient forms.
 
 ## Conditional real comparisons
 
@@ -21,6 +27,6 @@ Reading map for nine independently checked proof notes on the equation-first rou
 
 ## Separate contributor example: a limit can still have infinite charge
 
-[Artuskg’s audited abstract example (#86)](one-prime-infinite-charge-in-a-common-mesh-limit.md) has agreeing ordinary caps and no limit-hull exterior, yet the common limit has infinite full charge at 2 alone. It rules out deducing a bound for the absolute uncapped charge from those relative facts alone. It does not evaluate native physical (W) torsion or the actual finite rank gap. This contributor example is separate from the nine own-lane proof notes above.
+[Artuskg’s audited abstract example (#86)](one-prime-infinite-charge-in-a-common-mesh-limit.md) has agreeing ordinary caps and no limit-hull exterior, yet the common limit has infinite full charge at 2 alone. It rules out deducing a bound for the absolute uncapped charge from those relative facts alone. It does not evaluate native physical (W) torsion or the actual finite rank gap. This contributor example is separate from the local proof notes above.
 
 The native weighted first moment on the moving complement and a common measured physical metric are still open. These notes do not settle the unrestricted mixed determinant.
