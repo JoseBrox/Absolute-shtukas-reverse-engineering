@@ -1,0 +1,4 @@
+24 raw Gram generators, two original bit-4 slices, 14 intrinsic basis responses exact
+729 k=2 residue classes: 27 integrality classes; quotient order 27, 3-torsion size 9
+same old unit targets have exact local denominators 9 in k=2 and 3 in k=3
+both slices: quotient Z/9 ^ 2 plus Z/3 ^ 4; exact dyadic local compatibility
