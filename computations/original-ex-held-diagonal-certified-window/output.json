@@ -1,0 +1,10 @@
+{
+  "matrixDeterminants": 4,
+  "unitChecks": 2,
+  "thresholdChecks": 3,
+  "endpoints": 3,
+  "oneSidedBrackets": 692224,
+  "adaptiveCapCases": 108900,
+  "adaptiveLayerChecks": 217800,
+  "scope": "exact scalar, aperture and synthetic error controls only; no native finite weight observed"
+}
