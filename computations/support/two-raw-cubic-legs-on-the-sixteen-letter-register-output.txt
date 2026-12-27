@@ -1,0 +1,7 @@
+pair cyclic minors: anchored +1, both-pair-faces −32
+anchored pair 01: complete first/second legs, true depth 1–18 classes
+anchored pair 12: complete first/second legs, true depth 1–18 classes
+both-pair-faces pair 01: complete first/second legs, true depth 1–18 classes
+both-pair-faces pair 12: complete first/second legs, true depth 1–18 classes
+both bracketings: shared ordinary four columns, distinct marked fresh columns
+literal x/z relabeling commutes; all three common supported mod-3 residues lose both mixed marks
