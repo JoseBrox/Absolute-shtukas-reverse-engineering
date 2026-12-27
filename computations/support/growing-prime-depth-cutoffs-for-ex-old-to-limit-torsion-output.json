@@ -1,0 +1,8 @@
+{
+  "exactArrows": 3110,
+  "distinctSubgroups": 311,
+  "strictUpperBounds": 2556,
+  "mandatoryCor": 200,
+  "maxGroup": 729,
+  "scope": "Finite algebra consistency only; no native measured EX value."
+}
