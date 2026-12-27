@@ -1,0 +1,6 @@
+outside restriction 12 words 7747 sigma2 fixed 51 paired 3848
+outside restriction 34 words 7747 sigma2 fixed 51 paired 3848
+outside restriction joint words 2397 sigma2 fixed 51 paired 1173
+same primitive rare x witness, all-w2 and reduced-involution controls pass
+joint sigma3 fixed 21 fixed with both designated labels 0 3 sibling witness orbit 6
+scalar ray cap arithmetic checked at six depths; no minimum denominator claimed
