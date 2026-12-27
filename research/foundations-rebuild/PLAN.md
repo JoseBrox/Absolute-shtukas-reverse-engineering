@@ -497,6 +497,8 @@ The [linear separated-grid bound](a-linear-separated-grid-bound-for-original-pro
 
 [The two actual prefix flags behind the bilateral EX comparison](two-original-prefix-flags-for-the-bilateral-ex-comparison.md); [Uniform signed ordinary excess into the fixed original EX comparator](uniform-signed-ordinary-excess-on-the-full-original-ex-comparator.md); [Fixed-prime recovery through a cofinal reference on the actual moving EX roster](cofinal-reference-with-actual-delayed-ex-strip-debits.md).
 
+The [six composite image lengths](six-composite-image-lengths-test-the-full-weighted-ex-residual.md) give an exact test of the remaining weighted EX residual, without supplying the six values. On the fixed 9→27 mesh, [one actual high-root insertion](one-exact-high-root-read-on-the-original-ex-mesh.md) has two same-stock conditioned reads. The [shifted version](the-exact-shifted-floor-of-the-original-ex-insertion-at-head-13.md) keeps the whole same-root anchor, expresses its floor as a joint high/low read, and bounds that site's cost by the true low depth rather than the high cap. The joint value, global decay, and unrestricted sign are still open.
+
 [One inherited anchor quotient for the original moving-terminal comparison](inherited-anchor-quotients-on-the-original-nonnested-moving-w-comparison.md); [Identical right source and the angle of a simultaneous original lift](identical-right-source-and-the-simultaneous-full-lift-angle.md).
 
 [The marked old-support rank debit on the new paid roster](the-marked-old-support-rank-debit-on-the-new-paid-roster.md); [An ordinary overlap certificate on the two original paid name rosters](ordinary-overlap-certificate-on-the-two-paid-rosters.md).
