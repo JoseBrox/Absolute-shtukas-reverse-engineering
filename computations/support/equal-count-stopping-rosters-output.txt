@@ -1,0 +1,1 @@
+{"rosterComparisons":9905,"pairComparisons":27461,"evenZeroControls":70,"canonicalPrefixStates":225,"shortNumerator":"4503599627370496","canonicalInterval":["0.008522934447165","0.008522934447166"]}

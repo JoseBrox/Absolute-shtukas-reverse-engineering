@@ -1,0 +1,21 @@
+{
+  "scope": "Synthetic finite arithmetic only; no native rank, valuation, or W-torsion evaluation.",
+  "nested": [
+    {
+      "prime": 2,
+      "subgroups": 8,
+      "pairs": 26,
+      "capChecks": 130,
+      "ambientNotOwn": 4
+    },
+    {
+      "prime": 3,
+      "subgroups": 10,
+      "pairs": 34,
+      "capChecks": 170,
+      "ambientNotOwn": 5
+    }
+  ],
+  "positiveRankChecks": 24,
+  "outsideSupportChecks": 12
+}
