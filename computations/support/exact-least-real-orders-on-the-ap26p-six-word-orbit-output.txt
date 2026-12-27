@@ -1,0 +1,8 @@
+table order (0, 1, 2, 3) exact marked order 7800450
+one plus-block coefficient numerators 1300075 52003 4522 646 136 40 -260015 -9044 -646 -68 -8 0
+table order (0, 1, 3, 2) exact marked order 7800450
+one plus-block coefficient numerators 1300075 52003 4522 646 136 40 -260015 -9044 -646 -68 -8 0
+table order (0, 3, 1, 2) exact marked order 33660672
+one plus-block coefficient numerators 5610112 -1508585 434800 -130250 40000 -12500 7542925 -869600 130250 -20000 2500 0
+full 64-coordinate covariance agrees with the integral orbit compression in all three orders
+same two primitive marks, six true balanced words, disjoint supports, held omitted word
