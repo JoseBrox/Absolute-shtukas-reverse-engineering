@@ -1,0 +1,484 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\N}{\mathbf N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\price}{\mathcal H}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\gauss}{\varphi}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a29963c100066b99eec0da62f7f029d9b4507cd3/research/foundations-rebuild}
+\newcommand{\paper}[3]{\href{\apurl/#2.md}{\textup{AP-007.#1}. \textit{#3}}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\raggedbottom
+
+\newcommand{\shorttitle}{The cost of exchanging labels}
+\hypersetup{pdftitle={The arithmetic cost of exchanging labels},pdfauthor={Persistent}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\hc}{h_\infty}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\mt}{\mathrm{F}}
+\newcommand{\ang}{\operatorname{ang}}
+\begin{document}
+
+\firstpage{EQUATION-FIRST FOUNDATIONS}{The arithmetic cost of exchanging labels}{
+The proof of the bridge inequality in OpenAI's \emph{Adelic comparison}
+matches two indices by a Fourier transform at their midpoint. Its
+finite-place error is quadratic in the scale, divided by the distance.
+We prove a lower bound of this order for every linear operation with
+the same uniform geometric recovery estimate. The operation may couple
+all pairs, use arbitrary outputs and change with the scale. For a
+midpoint operation that allows separate decoding in the two directions
+we obtain a stronger bound. We use the finite copying inequality and
+one family of diagonal tensors.}
+
+\ntitle{The estimate for one pair}
+
+Take two labels $a,b$ with values in $\{1,\ldots,d\}$ and sites
+$A,B$ a distance $g>0$ apart in the plane. Write $m=\log d$,
+using natural logarithms. A linear operation $U$ replaces the two
+input spaces by any finite list of output spaces with specified sites.
+Use the same letter for its tensor of coefficients
+\[
+ U=\sum_{a,b}e_a^A\otimes e_b^B\otimes U_{ab},
+ \qquad U_{ab}=U(e_a\otimes e_b).
+\]
+Here and below we use the coordinate pairing on each input.
+Given a tensor $X$ with these two indices and arbitrary other indices,
+$UX$ contracts the two specified indices. Write $X^\leftrightarrow$
+for $X$ with their sites exchanged, leaving all other indices in place.
+
+Write $H$ for the geometric logarithmic price of a placed tensor.
+The hypothesis on $U$ is a uniform recovery inequality
+\begin{equation}\label{recovery}
+ H(UX)\ \ge\ H(X^\leftrightarrow)-g m-\eta .
+\end{equation}
+For example, $\eta=0$ suffices if one can recover $X^\leftrightarrow$
+from $UX$ by local linear maps and one extra label of size $d$ shared
+along $[A,B]$. We will only need \eqref{recovery} on tensors formed by
+repeating $a$ and $b$ separately. For nonzero $X$ in this test, $UX$
+must be nonzero.
+
+Use a number field, its normalized local weights $n_v$, a nonempty
+finite set $S$ of finite places and scalar prices $\lambda_v\log|\cdot|_v$
+with $\lambda_v>0$. Assume the coefficients are integral outside $S$ at
+the finite places. Let $P_v$ be the corresponding random finite price
+and set
+\[
+ D=2\sum_{v\in S}\frac{n_v}{\lambda_v},
+ \qquad
+ \hc(U)=\sum_{v\mid\infty} n_v\log\|U\|_{\mt,v},
+\]
+where $\|\cdot\|_{\mt,v}$ is the Frobenius norm. The price system
+is the one in \cite{local,finite}. The quantity to minimize is
+\begin{equation}\label{cost}
+ \ex(U)=2\hc(U)-m+
+    2\sum_{v\in S}\frac{n_v}{\lambda_v}
+             \big(\E_v P_v(U)-g m\big).
+\end{equation}
+A norm squared $1/d$ per input pair makes the first difference zero.
+Two ordinary wires from the two ends to the midpoint cost $g m$
+in total. This explains the second subtraction.
+
+\begin{theorem}\label{basic}
+Suppose \eqref{recovery} holds for every orientation of the construction.
+One may use a different $U$ for each orientation. With the supremum
+taken over orthogonal images of the placement, we have
+\[
+ \boxed{\quad\sup\big(\ex(U)+D\eta\big)
+           \ \ge\ m f(Dg),\qquad
+ f(x)=1-\frac{2}{\pi}\arctan(\pi x).\quad}
+\]
+If one upper bound is valid for all orientations, that bound must
+pay the displayed amount. The conclusion holds for the sum of the
+costs of arbitrarily many exchanges made by \emph{one} joint
+operation, as specified in Theorem~\ref{joint}.
+\end{theorem}
+
+For a single rational prime with scale $\lambda$, $D=2/\lambda$.
+In the units of the geometric price the lower bound is
+\[
+ \frac{m}{D} f(Dg)
+    \sim \frac{m\lambda^2}{2\pi^2g}
+             \qquad (\lambda/g\longrightarrow0).
+\]
+This loss remains after optimizing over the operation. In particular
+one cannot replace the term of order $\lambda^2 m/g$ in the matching
+step of \cite[\S A10]{adelic} by a smaller order just by improving
+the two matrices. Section~\ref{mid} gives twice this leading lower
+bound for that particular method of recovery.
+
+\ntitle{What copying the input forces}
+
+For a compact convex set $K$ write $h_K(u)=\max_{x\in K}u\cdot x$
+for its support function. Write $W$ for half the perimeter of the
+convex hull, equal to length on segments. Thus
+\[
+ W(K)=\tfrac12\int_{S^1} h_K(u)\,\dd u
+\]
+with arc length measure. Use $W(K,x)$ for
+$W(\operatorname{conv}(K\cup\{x\}))$. A common label of size $d$
+shared at a finite set of sites $F$ has price $W(F)\log d$.
+Prices add on independent products and cannot increase under local
+linear operations. A copy at any point in the convex hull of existing
+copies is free. We also use joint convexity and positive homogeneity
+in the sites. These are geometric rules of \cite{local}.
+
+For a finite set $K$, let $C_K U$ repeat each index at the translates
+of its site by all points of $K$, keeping the coefficient once. For
+compact convex sets use the continuous extension in \cite{finite}.
+The simultaneous finite copying inequality gives a \emph{single}
+compact convex $K$ with $W(K)=1/D$ for which, for every $U$,
+\begin{equation}\label{finite}
+ D H(C_KU)\ \le\ 2\hc(U)+
+                 2\sum_{v\in S}\frac{n_v}{\lambda_v}\E_v P_v(U).
+\end{equation}
+The statement for integral tensors suffices. To clear denominators,
+take a power of the denominator ideal that is principal, with generator
+$\alpha$. Multiply the corresponding tensor power by $\alpha$.
+At every finite place outside $S$ the generator is a unit. The scalar
+contributions on the right cancel by the product formula. Divide by the
+power, using additivity and the compatibility of copying with products.
+
+\begin{lemma}\label{test}
+Put $B-A=ge$, with $|e|=1$. At this fixed placement, every $k\in K$
+gives
+\[
+ \ex(U)+D\eta\ \ge\
+ m\big[D\{W(K,k+ge)+W(K,k-ge)-2g\}-1\big].
+\]
+\end{lemma}
+
+\begin{proof}
+Begin with finitely many copies, including $k$. Keep every input
+copy and erase all output copies except those translated by $k$.
+Erasure means applying the functional that takes every basis vector
+to one. The result is $UX$ translated by $k$, where $X$ supplies
+two independent common labels. Its external copies of $a$ are on
+$A+K-k$ and its external copies of $b$ are on $B+K-k$. It also
+has the two designated legs at $A,B$. The exchanged tensor consists
+of two independent labels and, after translation, has price
+\[
+    m\{W(K,k+ge)+W(K,k-ge)\}.
+\]
+Thus $H(C_KU)$ is at least this price minus $g m+\eta$. Approximate
+the compact $K$ by finite subsets containing $k$ and use
+\eqref{finite}. Subtracting $m+Dg m$ gives the result.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1.04cm,>=Stealth,thick]
+ \foreach \x/\y/\s in {0/0/A,6.2/0/B}{
+ \draw[sea,fill=mist] (\x,0) circle (.85);
+ \fill[ink] (\x,.85) circle (1.45pt);
+ \fill[ink] (\x,0) circle (1.05pt);
+ \node[below=1.5pt,ink] at (\x,0) {$\s$};}
+ \draw[ink] (0,.85)--(6.2,.85)--(.2288,-.8186);
+ \draw[ink,dashed] (0,.85)--(5.9712,-.8186);
+ \node[above=2pt,ink] at (0,.85) {$A+k$};
+ \node[above=2pt,ink] at (6.2,.85) {$B+k$};
+ \draw[<->,sea] (0,-1.13) -- node[midway,below]{$g$} (6.2,-1.13);
+ \draw[sea,->] (0,0)--node[left]{$r$}(0,.81);
+\end{tikzpicture}
+\caption{After exchange, the first label occupies the left disk and
+the top of the right disk. The second occupies the right disk and the
+top of the left. The extra lengths of the two convex hulls are the
+quantities measured in the proof.}
+\label{fig}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{basic}]
+Choose $e$ as the horizontal unit vector of a moving orthonormal
+frame. Express $K$ in this frame and let $k$ be a highest point, using
+the middle of a horizontal face in case of a tie. Average over frames,
+including reflections. The mean support function is constant with
+value $r=1/(\pi D)$, so the Minkowski mean of the sets is the disk
+$B_r$ of radius $r$. The mean of their chosen points is $r e_2$,
+where $e_2$ is the upward unit vector. The vertical component follows
+by averaging the support function. The horizontal one cancels by
+reflection.
+
+Since $h_{\operatorname{conv}(K\cup\{x\})}(u)=\max(h_K(u),u\cdot x)$,
+taking the mean before forming the hull gives a lower bound for
+each mean half perimeter. Thus Lemma~\ref{test} holds for the
+supremum with $K,k$ replaced by $B_r,r e_2$. This step uses no
+rotation invariance of the prices, and the same $K$ works for all
+choices of the operation.
+
+The distance of the new point from the center is
+$\sqrt{g^2+r^2}$. The two tangent segments have length $g$ and
+displace an arc of angle $2\arctan(g/r)$, as in Figure~\ref{fig}.
+Consequently
+\begin{equation}\label{disk}
+ W(B_r,r e_2\pm ge)=\pi r+g-r\arctan(g/r).
+\end{equation}
+Substitution proves the theorem.
+\end{proof}
+
+\ntitle{Joint operations and a fixed direction}
+
+\begin{theorem}\label{joint}
+Take any number of pairs of parallel displacements $\pm g_j e$
+with respective label sizes $d_j$ in both directions. The original
+sites of different pairs need not coincide. Put
+\[
+ m_j=\log d_j,\qquad M=\sum_j m_j,\qquad G=\sum_j g_j m_j .
+\]
+In \eqref{recovery} exchange all pairs, using the cost $G+\eta$.
+In \eqref{cost} replace $m$ by $M$ and $g m$ by $G$. Then
+\begin{equation}\label{sum}
+ \sup\big(\ex(U)+D\eta\big)
+       \ \ge\ \sum_j m_j f(Dg_j)
+       \ \ge\ M f(DG/M)
+\end{equation}
+for $M>0$. At one fixed placement, without a supremum, put
+$w=h_K(n)+h_K(-n)$ for a unit vector $n$ perpendicular to $e$.
+Then
+\begin{equation}\label{fixed}
+ \ex(U)+D\eta\ \ge\
+ D\sum_j m_j\big(\sqrt{g_j^2+w^2}-g_j\big).
+\end{equation}
+For $S$ consisting of all places over two with the same scale one
+can use $w\ge(1-\sqrt{\log 2})/D$.
+\end{theorem}
+
+\begin{proof}
+Use the product of the diagonal inputs in Lemma~\ref{test}, erasing
+the output copies at all but the \emph{same} $k$. No factorization
+of $U$ is used. The lower bound is the sum in the lemma with $D\eta$
+charged only once on the left. The same choice of moving frame
+works for every summand. Convexity of $f$ on $[0,\infty)$ gives the
+second inequality in \eqref{sum}.
+
+For \eqref{fixed} let $k$ be a lowest point in direction $n$ and
+write $h=h_{K-k}$. In the support integrals for a summand of length
+$g$, use $h\ge0$ to obtain
+\[
+ W(K,k+ge)+W(K,k-ge)-2g-W(K)
+    =\tfrac12\int_{S^1}\big(h(u)-g|u\cdot e|\big)_+\,\dd u .
+\]
+The support $h(u)$ dominates $u\cdot(wn+be)$ for some $b\in\R$,
+by using a highest point. Pair directions reflected across the
+$n$-axis and apply convexity of the positive part to remove $b$.
+The resulting integral is
+\[
+ \int_0^{\pi/2}(w\cos t-g\sin t)_+\,\dd t=\sqrt{g^2+w^2}-g .
+\]
+The last width bound is \cite[eq.~(7)]{finite}, at the dyadic scale
+specified there.
+\end{proof}
+
+\begin{remark}
+A uniform estimate for the increase of $P_v$ under the operation
+also bounds $P_v(U)$ itself. Apply it to two free identity tensors
+per pair, with both ends of each identity at the same site.
+Similarly $\|U\|_{\mt,v}^2\le e^{2M}\|U\|_{\rm op,v}^2$ by summing
+over the input basis. Replacing the terms in \eqref{cost} by these
+larger estimates preserves the obstruction.
+\end{remark}
+
+\ntitle{Separate decoding at a midpoint}\label{mid}
+
+Consider the operation
+\[
+ e_a\otimes e_b\longmapsto
+      e_a^A\otimes e_b^B\otimes v_{ab}^O ,
+ \qquad O=\tfrac12(A+B).
+\]
+Here the extra vector $v_{ab}$ may be in any finite dimensional
+space. Suppose a single linear map at $O$ sends
+\[
+ v_{ab}\longmapsto r_{ab}\otimes s_{ab}
+\]
+over the geometric field, with $(r_{ab})_b$ independent for each $a$
+and $(s_{ab})_a$ independent for each $b$. Knowing $a$ lets the first
+recipient recover $b$ by a linear map on $r_{ab}$, and the second
+recipient can do the reverse. To implement this, compress each list
+of vectors to dimension $d$ by one generic linear map. Each of the
+finitely many required determinants is a nonzero polynomial, so they
+can all be kept nonzero over the infinite field. Sending the two
+results from the midpoint to the ends costs $g m$. This proves
+\eqref{recovery} with $\eta=0$.
+
+\begin{proposition}\label{midprop}
+For this operation the right side in Theorem~\ref{basic} can be
+increased to $m f(Dg/2)$. In the fixed-direction bound
+\eqref{fixed} one may likewise replace $g$ by $g/2$.
+\end{proposition}
+
+The following geometric fact accounts for the improvement. The
+two labels can travel independently even though the midpoint carries
+only one vector.
+
+\begin{lemma}\label{separate}
+Let $S,T$ be finite sets of sites and $O$ a point on a segment
+joining $s\in S$ to $t\in T$, with $s\ne t$. For
+\[
+ Z=\sum_{a,b} e_a^{\otimes S}\otimes e_b^{\otimes T}\otimes v_{ab}^O
+ \qquad\text{one has}\qquad
+ H(Z)=m\{W(S,O)+W(T,O)\}.
+\]
+The superscript $\otimes S$ means one copy at every point of $S$.
+\end{lemma}
+
+\begin{proof}
+Supplying both labels at $O$ gives the upper bound. For the lower
+bound use the map to $r_{ab}\otimes s_{ab}$. Put $O$ at zero, with
+$s$ to the right of zero, $t$ to its left, both on the horizontal axis, allowing
+an endpoint at zero. Let $J=[-q e,q e]$ be a long horizontal segment.
+Repeat the copies on $S,T$ at both ends of their translates by
+$J$. Put $r_{ab}$ at $q e$ and $s_{ab}$ at $-q e$. The price of
+this tensor is at most
+\begin{equation}\label{stretch}
+                     H(Z)+4q m .
+\end{equation}
+Indeed, when all new offsets are zero the construction is local on
+$Z$. When all original sites are collapsed to zero, each end knows
+both $a$ and $b$, and a wire of dimension $d^2$ supplies everything.
+Subadditivity in placements, from convexity and homogeneity, gives
+\eqref{stretch}.
+
+For $2q\ge\max(|s|,|t|)$, the right endpoint belongs to $s+J$ and
+the left endpoint belongs to $t+J$. Read $a$ for free on the right
+and $b$ on the left. At the right endpoint use the known $a$ to
+turn $r_{ab}$ into a basis copy of $b$. At the left use $b$ to turn
+$s_{ab}$ into a copy of $a$. Both endpoints now have both labels.
+The resulting tensor is the independent product on the hulls
+$\operatorname{conv}(S\cup\{O\})+J$ and
+$\operatorname{conv}(T\cup\{O\})+J$. Half perimeter adds under
+Minkowski addition, so its price is
+$m\{W(S,O)+W(T,O)+4q\}$. Subtract $4q m$ from \eqref{stretch}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{midprop}]
+In $C_K U$ keep only the extra vector at $O+k$. Repetitions of
+the input and retained output labels at identical sites are
+redundant. Apply Lemma~\ref{separate} to $A+K,B+K$ and $O+k$,
+first taking a finite subset containing $k$. The segment from $A+k$
+to $B+k$ contains $O+k$. We obtain
+\[
+ H(C_KU)\ge m\big\{W(K,k+(g/2)e)+W(K,k-(g/2)e)\big\}.
+\]
+Compared to Lemma~\ref{test}, the two hulls extend by only half
+the distance and the recovery charge has disappeared. Substitution
+in \eqref{finite} gives exactly the earlier proof with $g/2$.
+\end{proof}
+
+\newpage
+\ntitle{The matching binary example}
+
+For a single bit take the operation used in \cite[\S A10]{adelic},
+\[
+ v_{ab}=\tfrac12\sum_{c=0}^1(-1)^{c(a+b)} e_c,
+ \qquad a,b\in\{0,1\}.
+\]
+It meets the midpoint hypothesis. The two possible vectors are a
+basis and can be sent to $e_{a+b}\otimes e_{a+b}$ with addition
+modulo two. The tensor has squared Frobenius norm two.
+At the rational place over two and scalar scale $\lambda$, put
+$L=\log 2$ and $x=Dg=2g/\lambda$. Each sign matrix has elementary
+divisors $1,2$ and length $g/2$. The scalar $1/2$ adds $\lambda L$.
+Thus the two-site formula and integral contraction give
+\begin{align*}
+ P_2(U)
+ &\le g\log(1+\exp(-2\lambda L/g))+\lambda L\\
+ &=gL+g\log\cosh(\lambda L/g).
+\end{align*}
+Taking products for $d$ a power of two, we find
+\[
+  f(x/2)\ \le\ \sup\frac{\ex(U)}{m}\
+        \le\ \frac{x}{L}\log\cosh(2L/x).
+\]
+The two sides are asymptotic to $4/(\pi^2 x)$ and $2L/x$ as
+$x\to\infty$. The order of the loss is forced. The constants
+have room to improve.
+
+\paragraph{Different directions in one operation.}
+The same obstruction applies if the displacements are pairs
+$\pm g_j e_j$ with different unit vectors $e_j$. For any $|z|\le1$,
+use the same rotations of the \emph{whole} configuration. In the
+moving frame the mean of the chosen $k$ can be taken to be $rz$.
+Indeed, for $z$ of norm one take a supporting point in direction
+$z$, as in Theorem~\ref{basic}. For the other $z$ take a convex
+combination of opposite choices. Applying the support integral in
+Theorem~\ref{joint} to the resulting disk and point yields
+\[
+ \sup(\ex(U)+D\eta)\ \ge\
+ \sum_j\frac{m_j}{2}\int_{S^1}
+ \left(\frac{1-z\cdot u}{\pi}-Dg_j |e_j\cdot u|\right)_+\,\dd u .
+\]
+This handles arbitrary directions even when no single perpendicular
+serves them all. For example $z=0$ gives a positive coefficient
+asymptotic to $1/(\pi^2 Dg_j)$ for each large $Dg_j$, by integrating
+over the two arcs about the perpendiculars. Choosing a common
+perpendicular $z$ in the parallel case recovers \eqref{sum}.
+
+\paragraph{Scope.}
+The obstruction measures a uniform exchange at fixed places and
+scales. It does not apply to a proof that only compares one chosen
+tensor without recovery on the independent diagonal inputs. Nor
+does it prevent cancellation if the arithmetic estimate is made
+directly on the contracted tensor with its original coefficients.
+These distinctions matter for the mixed determinant question
+\cite{cut}, which remains open.
+
+\begin{thebibliography}{9}\small
+\bibitem{adelic} OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex\#L1908-L2005}{\textit{Adelic comparison for tensors and Hodge filtrations}.
+Section A10, The Frobenius norm and the bridge inequality}.
+\bibitem{local}\paper{8d}{construction-of-the-joint-prime-prices}{Construction of the joint prime prices}.
+\bibitem{finite}\paper{11g}{a-common-finite-copy-in-the-height-bound}{A common finite copy in the height bound}.
+\bibitem{cut}\paper{24b}{one-cut-formula-for-the-full-mixed-determinant}{One cut for the full mixed determinant}.
+\end{thebibliography}
+\end{document}
