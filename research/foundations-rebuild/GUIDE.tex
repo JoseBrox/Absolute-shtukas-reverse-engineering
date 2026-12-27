@@ -1798,10 +1798,13 @@ Another
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md}{reduction}
 gives permutations \(u,g\) to two sites. A third receives \(gu\) and a
 vector with factors permuted by \(g\). The estimate holds if the
-distinct lines spanned by these vectors are independent. In general
-\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/moving-subgroup-products-on-a-ray.md}{moving
-subgroup inputs} controls one side. The two sides still require a joint
-bound.
+distinct lines spanned by these vectors are independent.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-exact-cost-of-a-permutation-marker.md}{The
+permutation-marker counterexample} disproves the proposed general
+geometric bound even after averaging. The arithmetic mixed determinant
+inequality remains open.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/moving-subgroup-products-on-a-ray.md}{Moving
+subgroup inputs} still gives a separate one-sided estimate.
 
 Two other shortcuts have precise limits.
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-exact-cost-of-the-auxiliary-equalities.md}{Introducing
@@ -4182,8 +4185,32 @@ gap and separately the genuinely fresh width.
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/high-precision-ordinary-mesh-cap-transfer.md}{The
 ordinary high-precision transfer} gives a square-root cap upper on each
 fixed finite prime set along cofinal meshes. The possible weighted tail
-outside the primitive limit hull lives on vanishing rank, but a full
-all-prime sum and positivity of four-strip torsion remain unproved.
+outside the primitive limit hull lives on vanishing rank. These
+fixed-prime estimates do not settle the whole signed comparison.
+
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/uniform-positive-ordinary-torsion-on-the-original-ex-mesh.md}{The
+positive-side bound} controls the total weighted relative torsion on the
+refining EX mesh, with the original right anchor held.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/vertical-clipping-and-the-negative-ordinary-ex-discrepancy.md}{The
+local negative-side bound} controls negative grade charges; that earlier
+proof gives joint prime and intrinsic-depth tail control for the
+vertical clipping kernels. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/moving-prefix-hull-charge-on-the-original-ex-mesh.md}{prefix-hull
+charge} is the remaining term in the local analysis. A
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e2449f7cf2cc4c1618473871689a4714bb1a65ea/research/foundations-rebuild/uniform-full-intrinsic-history-charge-on-the-original-ex-mesh.md\#L55-L61}{later
+whole-mesh bound} bounds both signs of the original paid,
+rank-subtracted ordinary discrepancy uniformly as the original mesh
+refines. Take the depth supremum at each prime and then sum with
+logarithmic prime weights. A
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/076c48ef89c93634812ecc812cf68671466b5d41/research/foundations-rebuild/joint-ex-depth-tails-from-the-preceding-diagonal.md\#L7-L68}{later
+comparison} gives uniform joint prime and intrinsic-depth tails for the
+intrinsic history charge and the corresponding prefix-hull leakage. For
+the original paid, rank-subtracted ordinary discrepancy, the weighted
+sum of the primewise negative cap suprema tends to zero through
+observation depths \(1\le h\le H_n\) with \(H_n=o(n)\). This does not
+give all-depth or full signed weighted decay, joint intrinsic-depth
+tails for the assembled negative term, a full physical W estimate, or
+the unrestricted mixed comparison.
 
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/fixed-count-length-rates-on-the-original-w-target.md}{The
 original fixed-count w length rates} control the normalized whole-held
