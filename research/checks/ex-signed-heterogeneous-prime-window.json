@@ -1,0 +1,11 @@
+{
+  "cases": 3048,
+  "crtIdempotentChecks": 10752,
+  "layerChecks": 10752,
+  "balancingChecks": 10752,
+  "naiveCannotPay": 1605,
+  "partialCompensations": 837,
+  "rankReadOnlyAtThree": 4,
+  "absoluteHigherThanHighAtThree": 416,
+  "nonuniformHigh": 2800
+}
