@@ -1,0 +1,6 @@
+original relative determinant pairs: (-870436, -9792389), (-10663021, 196)
+p=2 A-axis cardinalities (LL, MM): [(1, 1), (2, 1), (4, 2), (8, 4), (16, 8)]; B reversed
+p=7 A-axis cardinalities (LL, MM): [(1, 1), (7, 1), (49, 7), (343, 49)]; B reversed
+ambient cap p^2: A sees only q*LL; B only q*MM; q^2 offers vanish
+relative LL fresh excess (A,B)=(1,0) digits; MM reverses
+whole relative Smith invariants (1,14); total real covolume multipliers q^3,q^3
