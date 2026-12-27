@@ -47,7 +47,7 @@ $$
                 \qquad B\in\mathbf Z^{m\times l},\quad
                 \operatorname{rank} B=m .
 $$
-Their intersection is the copy of $\ker B$ in the first $l$ rows. For $l=m+1$ the error in the **total** comparison is at most $\log(2m+1)+1+\log 2$, even with a different cut on every column of each block. The previous uniform estimate from the two classes was of order $m\sqrt{\log m}$. Section 4 gives the raw comparison on the original $m$ rows for arbitrary $l$.
+Their intersection is the copy of $\ker B$ in the first $l$ rows. Take $l=m+\lfloor m/\log m\rfloor$ with $m$ large. Then the error in the **total** comparison is $O(m/\sqrt{\log m})$, uniformly in both lists. The direct two-class estimate was of order $m\sqrt{\log m}$. Even applying [22i (1)–(2)](a-bound-independent-of-the-number-of-columns.md) to the complementary rows with just the alphabet bound on their entropy gives an estimate of order $m\sqrt{\log\log m/\log m}$ from its first branch. Specific profiles or shapes can improve that estimate. For fixed small corank the complementary bound is preferable and it is sharp at corank one. Section 4 gives the raw comparison on the original $m$ rows for arbitrary $l$.
 
 ## 2. Separating the output indices
 
@@ -165,6 +165,6 @@ $$
                      \sqrt{\tfrac12\log 2\,\log(l-m)}\right).
  \end{split}                                                         \tag{7}
 $$
-The second term is zero at $l=m$. To see this, [24h (1), (3)](the-exact-cost-of-the-auxiliary-equalities.md) identify the raw charges for $C$ and $B$, and give $2h(C)=2h(B)+(l-m)\log2$. Apply (1) at a supporting profile on $C$ with unit prices, and use [24b (6)](one-cut-formula-for-the-full-mixed-determinant.md#3-one-sided-inclusion-at-the-primes) and its dilation argument. Use $\ell\le1$, $b(\beta)\le\log 2$ and $\beta(1-\beta)\le1/4$. For $l=m+1$ the first term in (7) is at most $\log(2m+1)+1$.
+The second term is zero at $l=m$. To see this, [24h (1), (3)](the-exact-cost-of-the-auxiliary-equalities.md) identify the raw charges for $C$ and $B$, and give $2h(C)=2h(B)+(l-m)\log2$. Apply (1) at a supporting profile on $C$ with unit prices, and use [24b (6)](one-cut-formula-for-the-full-mixed-determinant.md#3-one-sided-inclusion-at-the-primes) and its dilation argument. Use $\ell\le1$, $b(\beta)\le\log 2$ and $\beta(1-\beta)\le1/4$. The complementary estimate also applies to the two blocks here. One can take the smaller of the two bounds.
 
-The estimate is uniform over the actual pairs of cuts. It gives a vanishing error per row in units of $\sqrt{\log m}$ as $m\to\infty$ whenever $l-m=o(m)$. The reduction [30q](two-integral-bases-for-the-mixed-determinant.md) permits a small **fixed** relative excess of columns. Its proof does not give a lower bound uniform as that excess goes to zero. Consequently (7) alone does not settle the unrestricted determinant comparison.
+The estimate is uniform over the actual pairs of cuts. Like the complementary estimate, it gives a vanishing error per row in units of $\sqrt{\log m}$ as $m\to\infty$ whenever $l-m=o(m)$. The reduction [30q](two-integral-bases-for-the-mixed-determinant.md) permits a small **fixed** relative excess of columns. Its proof does not give a lower bound uniform as that excess goes to zero. Consequently (7) alone does not settle the unrestricted determinant comparison.
