@@ -15,3 +15,5 @@ A use of ideas from both lanes need not be a two-way comparison. [BRIDGE-002](..
 - [Endpoint scores and the marked stopping quotient](endpoint-score-quotient-and-marked-stopping.md): on the original CHAIN45 suffixes, equality of all terminal scores is insufficient. Adding one existing count-two observation still fails an independent marked test. This rules out the two specified class-first comparisons, not the full upstream flag.
 
 - [Equal absolute heights and the native mixed row](native-mixed-row-versus-coordinate-square.md): on one unchanged original column, the full symmetric square and coordinate square have equal absolute height but different real coefficient norms. The original mixed paid row survives modulo 9 and is erased by the coordinate-axis square. This compares one fixed mark, not either upstream global theorem.
+
+- [The blocked-plane scalar Liouville input over Q](blocked-plane-scalar-liouville-input-over-q.md): AP-007.8c supplies the asymptotic combined-prime precision bound on its own blocked plane. This completes a scalar prerequisite in Eto’s comparison, not a reconstruction of the native marks or the two proof branches.
