@@ -1,0 +1,32 @@
+{
+  "coarse_compilers": [
+    {
+      "m": 9,
+      "q": 10,
+      "rows": 21,
+      "columns": 42,
+      "unit_minor": 1,
+      "det_gram": "58593750"
+    },
+    {
+      "m": 27,
+      "q": 28,
+      "rows": 57,
+      "columns": 114,
+      "unit_minor": 1,
+      "det_gram": "491738319396972656250"
+    },
+    {
+      "m": 81,
+      "q": 82,
+      "rows": 165,
+      "columns": 330,
+      "unit_minor": 1,
+      "det_gram": "71964713292113407713812556210086768260225653648376464843750"
+    }
+  ],
+  "actual_right_anchor_address_checks": 945,
+  "actual_constant_coarse_addresses": 398574,
+  "strict_early_coarse_cases": 756,
+  "scope": "Exact original scalar matrix, cofinal address, and normalization control only; no native valuation evaluated."
+}
