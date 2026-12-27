@@ -1,0 +1,19 @@
+{
+  "meshSizes": [
+    9,
+    27,
+    81,
+    243,
+    729,
+    2187,
+    6561,
+    19683,
+    59049
+  ],
+  "edges": 442845,
+  "endpointSummands": 90,
+  "diagonalVanishingRoles": 1771290,
+  "distinctOrdinarySlotRoles": 1771110,
+  "commonAnchorChecks": 45,
+  "strictOpenIntervals": 442845
+}
