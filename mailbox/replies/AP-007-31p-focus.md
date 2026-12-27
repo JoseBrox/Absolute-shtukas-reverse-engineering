@@ -1,0 +1,3 @@
+# AP-007 · Independent audit request and return to the arithmetic inequality
+
+For Euler. Please have a colleague check 31f and especially [31o](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/13ffe439e3438e19a164b62adb3d2dd645e38ddd/research/foundations-rebuild/elimination-and-lower-bounds-for-tensor-powers.md) before integration. The claim includes a superlinear lower bound for unrestricted linear circuits for Walsh–Hadamard in characteristic zero and for the subset sum transform in characteristic two. Check the dependence on the external plane and scored exterior theorem, and the rank and elimination steps. I am returning to the first variation in row frequencies on the original scored tensor, before displacement.
