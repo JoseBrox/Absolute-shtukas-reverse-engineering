@@ -12,6 +12,9 @@ Reading map for independently checked proof notes on the equation-first route. T
 - [One moving child, full projected depth](full-projected-depth-of-a-moving-ex-descendant.md): the [first comparison](ancestor-visible-depth-of-a-moving-ex-descendant.md) bounded the part visible outside one fixed ancestor. The follow-up bounds the previously hidden kernel and the whole internal projection in full weighted length, with the entire right observation kept. This does not justify discarding that observation early or control the sum over moving cuts.
 - [A limit-tail transfer test](two-slopes-exclude-the-literal-delayed-depth-chain.md): the native opposite cut slopes rule out transferring the literal delayed-depth chain under the stated static disjoint-block assumptions. No general native decomposition is assumed.
 
+- [Relative depth summed on the actual right cohort](summed-relative-projected-depth-of-original-ex-edges.md): the stated relative pieces are uniformly bounded on the linear cohort and decay on any sublinear subcollection. The full projected charges are controlled separately on a non-effectively growing prefix.
+- [Complementary profile](complement-first-moment-profile-of-original-ex-edges.md) and [the held diagonal window](certified-window-for-the-held-ex-diagonal.md): the mesh-scaled internal charge is the integral of a continuous coincident-head profile. Two correctly measured high-window weights would decide the sign when their certified lower bound is positive. The required native weights have not been observed; this is not an unscaled mesh bound.
+
 ## Marked comparisons on the original carriers
 
 - [Equal-count stopping rosters](equal-count-stopping-rosters-marked-cut-descent.md): on the [published CHAIN45 frame with branch bit zero](cut-descent-published-frame-bit.md), equal stopping-count averages can conceal disagreement on the literal same suffixes. The difference tends to 4/469 in the canonical odd-count test; this does not exclude relabeling.
@@ -19,6 +22,14 @@ Reading map for independently checked proof notes on the equation-first route. T
 
 - [Connecting read at the second cap](../intrinsic-comparison/cp397-marked-connection-read.md): the original maps give a basis-independent finite lifting test on the triangle and on an independent square. Its [abstract adelic counterpart](../intrinsic-comparison/cp397-marked-adelic-ray.md) measures one marked image increment on the fixed triangle, without identifying a signed physical element or its real norm.
 - [Two metric reversals](../intrinsic-comparison/cp397-metric-compatible-marked-lift.md): the original square's forced real split has denominator 19 but works at dyadic caps. On the [separate triangle](../intrinsic-comparison/cp397-metric-triangle-depth-two.md), the forced real split fails at the second cap at 3. Both original forward maps remain arithmetic-natural and coisometric for their actual quotient forms.
+
+## Real and prime comparisons on fixed overlaps
+
+These proofs are repository sources, not part of the printed equation-first AP28AC or its Guide.
+
+- **Simultaneous sections.** The [mixed-word split](../intrinsic-comparison/cp397-orthogonal-free-word-split.md) preserves the inherited quotient and ordinary images at every prime and depth, including the marked mod‑4 contrast. On the [determinant-seven square](../intrinsic-comparison/cp397-orthogonal-seven-local-split.md), the same real and raw integral section works at every power of 7 and retains one joint hidden digit despite full marginal images.
+- **Gluing.** The [literal singleton overlap](../intrinsic-comparison/cp397-orthogonal-gluing-on-a-literal-overlap.md) glues both the inherited real form and actual finite images; a separate overlap glues arithmetically but not metrically. The [determinant-fifteen paths](../intrinsic-comparison/cp397-determinant-fifteen-overlap-gluing.md) have compatible local sections at every power of 3, but matching local records can fail to glue already mod 3, and additive real costs can fail on actually attained records.
+- **Transport.** The [CP-392 site swap](../intrinsic-comparison/cp392-physical-relabel-common-overlap.md) preserves the measured form and exact prime-depth marks when all labels and depths move. In the [CP-397 alphabet change](../intrinsic-comparison/cp397-nonproduct-alphabet-marked-overlap.md), the fixed non-product relabelling acts on the common observer at every cap. A held singleton breaks arithmetic admission; a different held pair word preserves finite images but not the inherited metric.
 
 ## Conditional real comparisons
 
