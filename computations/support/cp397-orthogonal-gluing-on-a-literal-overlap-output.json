@@ -1,0 +1,81 @@
+{
+  "axisCounts": [
+    24,
+    66,
+    48,
+    30
+  ],
+  "positive": [
+    {
+      "q": 2,
+      "left": 2,
+      "right": 4,
+      "common": 2,
+      "joint": 4
+    },
+    {
+      "q": 4,
+      "left": 8,
+      "right": 16,
+      "common": 4,
+      "joint": 32
+    },
+    {
+      "q": 8,
+      "left": 32,
+      "right": 64,
+      "common": 8,
+      "joint": 256
+    },
+    {
+      "q": 7,
+      "left": 49,
+      "right": 49,
+      "common": 7,
+      "joint": 343
+    }
+  ],
+  "hostile": [
+    {
+      "q": 7,
+      "leftThree": 343,
+      "rightThree": 343,
+      "unionForShared01": 343,
+      "unionForShared01And23": 343,
+      "fibreForShared01And23": 2401,
+      "sourceStates": 2401
+    },
+    {
+      "q": 49,
+      "leftThree": 117649,
+      "rightThree": 117649,
+      "unionForShared01": 117649,
+      "unionForShared01And23": 823543,
+      "fibreForShared01And23": 5764801,
+      "sourceStates": 5764801
+    }
+  ],
+  "positiveClearedGram": [
+    [
+      3,
+      3,
+      6
+    ],
+    [
+      3,
+      15,
+      6
+    ],
+    [
+      6,
+      6,
+      15
+    ]
+  ],
+  "offDiagonalSingleCommon": "1/3",
+  "offDiagonalDoubleCommon": "-13/40",
+  "jointMinusSideUnitMarks": [
+    "-65/207",
+    "52/207"
+  ]
+}
