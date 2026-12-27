@@ -1,0 +1,3 @@
+exact integer event orders 174 source states 1612 Smith determinantal checks 399
+exact native affine endpoint and timing window cells 578
+scope: controls of the literal chain transfer only; no computation of the native common-limit charge

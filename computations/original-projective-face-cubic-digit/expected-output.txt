@@ -1,0 +1,5 @@
+both original bracketings and all 24 marked face squares verified
+h=1: boundary/full quotient order 1; degree-three carry order 3; face relative class 0
+h=2: boundary/full quotient order 3; degree-three carry order 3; face relative class 0
+h=3: boundary/full quotient order 9; degree-three carry order 3; face relative class 0
+39 exact cubic residues and 27 two-digit Witt sum/product checks; no physical overlap or Lean execution
