@@ -1,0 +1,3 @@
+480 blocks; six slot13 absent source graphs [(5, 34), (7, 33), (9, 30), (11, 31), (21, 32), (23, 35)]
+four exceptional slot15 charts with pure P_I incidence [(4, [1, 1, 1, 0]), (12, [1, 1, 1, 0]), (15, [1, 0, 1, 1]), (20, [1, 0, 1, 1])]
+held source-orthogonal, target-dual nonzero controls [('W', 4, 0, '1/2'), ('U', 15, 2, '3/2')]
