@@ -1,0 +1,10 @@
+{
+  "paidLayers": 7128,
+  "capContractions": 612,
+  "strictOwnToAmbient": 574,
+  "fixedHullTails": 612,
+  "rawFreshErrors": 81000,
+  "signedCancellation": 81000,
+  "nativeEdges": 70785,
+  "wholeRightChecks": 75
+}
