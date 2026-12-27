@@ -1,0 +1,4 @@
+head branch check: fresh mod 3, divided mark mod 9, ordinary mod 3^h (depths 1–8)
+literal marked head pairing = 1, preserved across unchanged suffix labels (depths 1–18)
+ambient divided row detected on the actual 111,r=0 delta: not 3-integral
+actual hinge at s=sigma vs centered two-sign relay: (0.069364679218, 0.069364679219)
