@@ -1,0 +1,5 @@
+Literal word Walsh basis: 1364 exact Gram and inverse-mod9 checks.
+Synchronized flips: 9 regular-orbit multiplicity controls.
+Off-character averaging: 4 exact HS-square identities; 3-local size guard checked.
+Third-frame two-vector control: squared quotient 4 and factor-six mod9 survives all six units.
+Controls only: no active Gram, faithful EX realization, or native rank computed.
