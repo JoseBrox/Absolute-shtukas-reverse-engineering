@@ -1,0 +1,1 @@
+{"orders":41024,"lengths":14400,"parityStates":65536,"rawMembershipStates":256,"conductorParityStates":1}
