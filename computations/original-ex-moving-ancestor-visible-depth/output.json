@@ -1,0 +1,8 @@
+{
+  "scope": "Synthetic raw integer lattice tests only; no native strictness, hidden-kernel decay or W result.",
+  "lines": 258,
+  "directSums": 200,
+  "capChecks": 2290,
+  "hiddenCases": 282,
+  "nuisanceCases": 138
+}
