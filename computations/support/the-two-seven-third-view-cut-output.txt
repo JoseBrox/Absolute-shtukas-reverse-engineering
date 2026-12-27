@@ -1,0 +1,4 @@
+actual cut R>=-3: A LL MM LK HL B LL MM MH KM no other active offers
+p= 2 : clipped marked cap transitions h3->h2 zero; target size 4 ; every full lift of marked q has forced spill v_p=2
+p= 7 : clipped marked cap transitions h3->h2 zero; target size 49 ; every full lift of marked q has forced spill v_p=2
+exact distinct checks: ordinary marked D, fresh absolute depth two, old cap reductions onto
