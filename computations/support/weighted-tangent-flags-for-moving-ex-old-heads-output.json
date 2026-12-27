@@ -1,0 +1,10 @@
+{
+  "nominalStages": 13,
+  "edges": 130,
+  "uniformNumericalLegality": 156,
+  "tangentNodeComparisons": 819,
+  "boundaryNodeComparisons": 104,
+  "winnerIntervalChecks": 78,
+  "weightChecks": 13,
+  "pricedGramCeiling": "85/2"
+}
