@@ -19,4 +19,8 @@ Reading map for nine independently checked proof notes on the equation-first rou
 - [Three-observer minimax on an invariant slice](two-anchored-heads-and-one-terminal-polarization.md) and [One fixed triangular calibration](fixed-calibration-of-the-anchored-three-observer-slice.md): the freely varied cross block and the stipulated fixed triangular count are distinct problems. The same marked slice and the full paid right-anchor read are retained; neither statement numerically measures a native Gram or gives a whole-carrier conclusion.
 - [Exact sparse lift cost on the unchanged target](sparse-left-tags-on-the-same-marked-target.md): the exact sparse minimum gives a strict upper bound on the all-word minimum in the stipulated shared orthogonal count, not the exact unrestricted cost. Its arithmetic addendum assumes a 3-local rooted least lift.
 
+## Separate contributor example: a limit can still have infinite charge
+
+[Artuskg’s audited abstract example (#86)](one-prime-infinite-charge-in-a-common-mesh-limit.md) has agreeing ordinary caps and no limit-hull exterior, yet the common limit has infinite full charge at 2 alone. It rules out deducing a bound for the absolute uncapped charge from those relative facts alone. It does not evaluate native physical (W) torsion or the actual finite rank gap. This contributor example is separate from the nine own-lane proof notes above.
+
 The native weighted first moment on the moving complement and a common measured physical metric are still open. These notes do not settle the unrestricted mixed determinant.
