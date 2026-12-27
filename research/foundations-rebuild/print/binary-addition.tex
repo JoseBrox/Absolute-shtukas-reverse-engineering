@@ -1,0 +1,934 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\N}{\mathbf N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\price}{\mathcal H}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\gauss}{\varphi}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d1452a91562554908d2d2e275fdbe1d2396f2f30/research/foundations-rebuild}
+\newcommand{\paper}[3]{\href{\apurl/#2.md}{\textup{AP-007.#1}. \textit{#3}}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\raggedbottom
+
+\newcommand{\shorttitle}{Binary addition and linear systems}
+\hypersetup{pdftitle={Binary addition, tensor powers and the cost of elimination},pdfauthor={Persistent}}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\KK}{\overline K}
+\newcommand{\bo}{\mathcal B}
+\newcommand{\ud}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\gm}{\sqrt{1-(v\cdot\nu)^2}}
+\newcommand{\setA}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\firstpage{EQUATION-FIRST FOUNDATIONS}{Binary addition, tensor powers\\[2pt] and the cost of elimination}{
+Restrict the output of addition on the binary cube to a Hamming
+ball. A geometric estimate suggested by the mixed determinant problem
+would make a certain excess at the middle layer $o(\sqrt n)$ per
+output dimension. We prove that it has order $\sqrt n$. The proof
+uses the scored exterior power theorem in characteristic two. A covering by permuted copies gives a finite lower bound in
+terms of the edge boundary of every downward-closed family on the cube. We apply the estimate to tensor products of invertible
+matrices. In characteristics zero and two we obtain lower bounds
+for sparsity, for linear circuits with unrestricted coefficients and
+for linear systems with auxiliary variables. We specify the external
+existence and comparison results used in the proof.}
+
+\ntitle{Two questions about the same matrix}
+Index the rows and columns of a matrix by subsets of $[n]=\{1,\ldots,n\}$.
+Consider the linear transformation
+\[
+           y_S=\sum_{T\subseteq S}x_T,\qquad
+           B=\begin{pmatrix}1&0\\1&1\end{pmatrix}^{\otimes n}.
+\]
+It takes $n2^{n-1}$ additions by processing the $n$ coordinates in
+order. We can ask how much can be saved by simultaneous elimination.
+We can also ask how many entries can be made zero by subtracting a
+matrix of small rank. These are different questions. Our proof gives
+a common obstruction to both.
+
+In the following theorem the support of an equation is the set of
+variables with a nonzero coefficient in it. A linear circuit has
+input variables, gates computing linear combinations of at most two
+earlier values and a list of output values. A value can be used any
+number of times. We count gates, with no restriction on coefficients.
+The graph of $C$ means the linear space of pairs $(x,Cx)$.
+
+\begin{theorem}\label{th:circuits}
+Fix $L\ge2$ and let $K$ be any field of characteristic zero or two.
+Let $B_1,\ldots,B_n$ be invertible $L$ by $L$ matrices over $K$, each
+having a row with at least two nonzero entries. Put
+\[
+                 B=B_1\otimes\cdots\otimes B_n,\qquad d=L^n .
+\]
+There are constants $c,\eta>0$ depending only on $L$ such that, for
+all sufficiently large $n$, every $d$ by $d$ matrix $C$ with
+$\rank(C-B)\le\eta d$ has the following properties.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item The number of nonzero entries of $C$ is at least
+$d\exp(c\sqrt n)$.
+\item Suppose the graph of $C$ is a coordinate projection of the
+solution space of a homogeneous linear system. If its nonzero
+equations have support sizes $s_i$, then
+\[
+                         \sum_i\log s_i\ge c d\sqrt n .
+\]
+\item Every linear circuit computing $x\mapsto Cx$ has at least
+$(cd\sqrt n-d\log2)/\log3$ gates.
+\end{enumerate}
+For $L=2$ one can take $\eta=1/10$ and $c=0.015$.
+\end{theorem}
+
+The system in (b) can have cycles and any finite number of auxiliary
+variables. Each visible solution only needs to admit some extension.
+For the subset sum transform this proves a lower bound of order
+$d\sqrt{\log d}$ for the number of gates. In characteristic zero
+another example is the Walsh--Hadamard matrix
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)^{\otimes n}$.
+The error allowed in the theorem is measured by rank.
+
+\paragraph{Which rows to keep.}
+Choose a row having at least two nonzero entries in each factor.
+Keep all product rows in which at least $\lceil n/L\rceil$ of
+these choices occur. In the subset sum example, select the second
+row in each factor. The resulting row space consists of the
+evaluations on the cube of multilinear polynomials of degree at most
+$\lfloor n/2\rfloor$. Indeed the vector $(1,1)$ is the constant
+function on one bit and $(1,0)$ is its zero indicator. The products
+with at most $\lfloor n/2\rfloor$ zero indicators span the stated
+space. This single space is enough to detect the cost in
+Theorem~\ref{th:circuits}.
+
+The proof assigns a nonnegative real number $F(U)$ to a subspace
+$U$ in given coordinates. It decreases when we impose zero in some
+coordinates or project onto other coordinates. Sparse equations give
+an upper bound for it. To get a lower bound we begin with the
+binary polynomial spaces and count the edges leaving their sets
+of monomials. Finally we show why this calculation also
+matters for the mixed determinant problem. All logarithms are natural.
+\ntitle{A function of row spaces}
+
+\paragraph{Geometric input.}
+We start over the algebraic closures of the prime fields. A placed
+tensor has its vector spaces assigned to points of a Euclidean plane.
+Factors at the same point may be grouped. Use an ordinary spectral
+system on the plane, with value $\price$ in natural logarithms. We
+call this value a price. We use the following rules.
+\begin{itemize}
+\item Applying a linear map at a point cannot increase price.
+Tensor products add prices, also when the factors have different
+placements. A nonzero scalar has price zero.
+\item A diagonal tensor with a common index of size $r$ at the sites
+in $S$ has price $W(S)\log r$, where $W(S)$ is half the perimeter
+of the convex hull of $S$. Use the length for a segment and zero
+for a single point.
+\item A direct sum labels the summand separately at every site in
+$S$. At $W=W(S)>0$ it has price
+\[
+           \price\Big(\bigoplus_i T_i\Big)
+                         =W\log\sum_i\exp(\price(T_i)/W).
+\]
+Thus an ordinary sum of $k$ tensors costs at most the largest
+summand price plus $W\log k$, by erasing the labels.
+\end{itemize}
+For example, an index of dimension $r$ can be sent between two
+sites at distance $a$ for price at most $a\log r$. Take the product
+with a diagonal tensor on the two sites, then pair the old index
+with its local end. We use this operation also for a copy of an index
+in a given basis.
+
+For characteristic zero we use the system of \cite{local}, which has
+compatible prices at the finite places. The existence input is the
+modular plane of \cite{atg} and extension to the order in \cite{adelic},
+as specified in \cite[\S2]{exist}. In characteristic two we use its
+residue system. The other input is the scored exterior power theorem
+of \cite{atg}, stated in the precise case we need in
+Section~\ref{sec:sector}. The determinant conjecture plays no part
+in these inputs.
+
+Here is the passage to the residue field. Fix a place over $2$ of
+$\overline{\Q}$ and a local price $P$ supplied together by
+\cite[\S1]{local}. The residue field is $\overline{\FF}_2$.
+For any nonzero residue tensor choose a lift $D$ integral at this
+place and take the simultaneous limits
+\[
+    \price_2(\overline D;(x_i)_i)
+           =\lim_{\lambda\to\infty}
+                \lambda P(D;(x_i/\lambda)_i)
+\]
+along one free ultrafilter on a sequence of positive scales tending
+to infinity. An entry which is a unit gives a lower bound of zero
+by projection. The upper bound in \cite{local} is $\price(D;(x_i)_i)$.
+Two such lifts have difference either zero or of maximum entry norm
+less than one. In the latter case its scaled price is bounded above
+by a fixed geometric value plus $\lambda$ times the logarithm of
+that norm, so tends to $-\infty$. Use the sum inequality in both
+directions in its logarithmic form, at the fixed rescaled width.
+Thus the limit is independent of the lift. The product and direct
+sum laws pass to the limit. Lifting residue matrices yields
+monotonicity under all local linear maps. This gives an ordinary
+spectral system on the full plane with
+\begin{equation}\label{eq:reduction}
+                 \price_2(\overline D)\le \price(D).
+\end{equation}
+Use $\price$ for the system in the field under consideration.
+
+\paragraph{Placement and normalization.}
+Let $v,\nu$ be two unit vectors, and write
+\[
+  x=-v/2,\qquad y=v/2,\qquad z=h\nu,\qquad
+  W_h=\frac{1+|z-x|+|z-y|}{2},\qquad \gamma=\gm .
+\]
+The two inputs stay a unit distance apart. The output recedes in
+direction $\nu$. For a space $U\subset K^d$ of dimension $r>0$,
+take a matrix of basis rows and write $u_i$ for its columns. Set
+\begin{equation}\label{eq:F}
+  Q_U=\sum_{i=1}^d e_i^x\otimes e_i^y\otimes u_i^z,\qquad
+  F(U)=r\lim_{h\to\infty}\big(\price(Q_U)-W_h\log r\big),
+  \qquad F(0)=0 .
+\end{equation}
+The superscripts indicate sites. Changing rows by an invertible
+matrix is an invertible operation at $z$. Hence the definition is
+independent of the row basis. Permuting coordinates or multiplying
+them by nonzero scalars also preserves $F$, by operations at $x,y$.
+
+\begin{lemma}\label{lem:relay}
+The limit exists. For $\alpha=r/d$ and $d>1$,
+\begin{align}
+ 0\le \frac{F(U)}r
+ &\le \frac{\log(1/\alpha)}2+
+                    \sqrt{\frac{\log d\,\log(1/\alpha)}2},\nonumber\\
+ \frac{F(U)}{d\sqrt{\log d}}&\le 2\alpha\sqrt{\log(1/\alpha)} .
+                                                       \label{eq:relay}
+\end{align}
+In particular coordinate spaces have value zero. For spaces on
+disjoint coordinates, $F(U\oplus V)=F(U)+F(V)$.
+\end{lemma}
+\begin{proof}
+Transport of the last index makes $\price(Q_U)-h\log r$
+nonincreasing. Restrict to independent columns to get a diagonal
+of price $W_h\log r$. Now $W_h-h\to1/2$. For the upper bound send
+the index $i$ to $t\nu$ and from there send $u_i$ to $z$. For
+$0<t<h$,
+\[
+ \price(Q_U)\le W_t\log d+(h-t)\log r,\qquad
+ W_t\le \tfrac12+\sqrt{t^2+1/4}\le \tfrac12+t+\frac1{8t}.
+\]
+The middle inequality is the quadratic mean bound on the two
+distances. Let $h$ tend to infinity and minimize
+$t\log(d/r)+(\log d)/(8t)$. This gives the estimates.
+Zero coordinates can be appended or deleted freely. A coordinate
+space is diagonal after deleting these coordinates.
+
+Finally a direct sum of spaces on disjoint coordinates gives a
+direct sum at all three sites. Use
+\[
+        \exp(\price(Q_U)/W_h)=r+F(U)/W_h+o(W_h^{-1})
+\]
+in the direct sum rule and compare coefficients.
+\end{proof}
+
+\paragraph{Specialization.}
+For a polynomial family of tensors of degree at most $D$, the price
+at zero is bounded by the supremum at nonzero parameter values.
+In a tensor power of order $m$ extract the constant term by interpolation
+at $mD+1$ nonzero points. This is possible over either infinite
+field. At fixed sites the extra price $W\log(mD+1)$ divided by $m$
+tends to zero. This argument precedes the limit $h\to\infty$.
+It applies in particular to basis matrices which stay of full row
+rank at zero and are obtained away from zero by row operations and
+nonzero coordinate scalings.
+
+\begin{lemma}\label{lem:split}
+For a coordinate set $S$, let $\pi_S$ project onto these coordinates
+and let $K^{S^c}$ be the subspace supported on the others. Then
+\begin{equation}\label{eq:split}
+                  F(\pi_S U)+F(U\cap K^{S^c})\le F(U).
+\end{equation}
+If nonzero rows of support sizes $s_i$ span $U$, then
+\begin{equation}\label{eq:generator}
+                          F(U)\le\sum_i\log s_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put the columns in $S$ first. Choose rows lifting a basis of
+$\pi_S U$ followed by a basis of $U\cap K^{S^c}$. Multiply the
+complementary columns by $t$ and the second set of rows by $t^{-1}$.
+The basis matrix changes as follows.
+\[
+      \begin{pmatrix}P&Q\\0&R\end{pmatrix}
+              \longmapsto
+      \begin{pmatrix}P&tQ\\0&R\end{pmatrix}
+              \longrightarrow
+      \begin{pmatrix}P&0\\0&R\end{pmatrix}.
+\]
+Specialize to zero and use additivity on disjoint coordinates.
+This proves \eqref{eq:split}.
+
+For \eqref{eq:generator} discard redundant rows. For each basis
+row take the diagonal matrix of its nonzero coefficients at $x,y$
+and a scalar at $z$. Its price is $\log s_i$. Take the direct sum
+with the row index at all three sites. At $x,y$ send each entry
+to its column index, retaining the row index only at $z$. This
+produces $Q_U$, so
+\[
+            \price(Q_U)\le W_h\log\sum_i s_i^{1/W_h}.
+\]
+Expansion as $h\to\infty$ gives \eqref{eq:generator}.
+\end{proof}
+
+\ntitle{Binary addition and the edge boundary}\label{sec:sector}
+
+Let $G_n=\FF_2^n$. Identify a binary word with the subset of its one
+positions and write $|a|$ for its cardinality. Put
+\[
+  \bo_{n,j}=\{a\in G_n:|a|\le j\},\qquad
+  U_{n,j}=\Span\{( \ind_{C\subseteq I})_{I\subseteq[n]}:
+                                    |C|\le j\},\qquad
+  F_{n,j}=F(U_{n,j}).
+\]
+The space $U_{n,j}$ consists of the evaluations of multilinear
+polynomials of degree at most $j$ on the cube. Its dimension is
+$r_{n,j}=|\bo_{n,j}|$, since the full inclusion matrix is triangular
+with ones on the diagonal.
+
+In characteristic zero the same space is spanned by the characters
+$\chi_C(I)=(-1)^{|C\cap I|}$ for $|C|\le j$. Indeed the change
+between the two lists is triangular in inclusion order with nonzero
+diagonal. Applying the character matrix at $x,y$ and dividing by
+$2^n$ gives a tensor equivalent to $Q_{U_{n,j}}$,
+\begin{equation}\label{eq:xor}
+            \sum_{\substack{a,b\in G_n\\ a+b\in\bo_{n,j}}}
+                   e_a^x\otimes e_b^y\otimes e_{a+b}^z.
+\end{equation}
+This explains the connection with addition restricted at its output.
+
+
+More generally, for a family $\setA$ of subsets of $[n]$ write
+$U_{\setA}$ for the space spanned by the monomial rows with $C\in\setA$.
+A down-set is a family containing all subsets of each of its members.
+Its edge boundary $\partial\setA$ consists of the undirected cube
+edges joining a member to a nonmember. Write $\partial_i\setA$ for
+those in direction $i$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.48cm,y=.95cm,font=\small]
+\foreach \p/\x/\y in {o/0/0,a/1/1,b/-1/1,c/0/1,d/0/2,e/1/2,f/-1/2,g/0/3}{
+   \coordinate (\p) at (\x,\y);}
+\foreach \p in {a,b,c}{\draw[ink,thin] (o)--(\p);}
+\foreach \p in {d,e,f}{\draw[black!45,thin] (\p)--(g);}
+\foreach \from/\dest in {a/d,a/e,b/d,b/f,c/e,c/f}{
+   \draw[sea,very thick] (\from)--(\dest);}
+\foreach \p/\lab in {o/000,a/100,b/010,c/001,d/110,e/101,f/011,g/111}{
+   \node[fill=white,inner sep=1.4pt] at (\p) {$\lab$};}
+\node[anchor=west,text width=8cm,align=left] at (1.65,1.5)
+{The degree-one ball on three bits has four members. Toggling a bit can take a singleton out of the ball in two ways. The six resulting boundary edges are shown in green. Each direction occurs twice.};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}\label{th:edge}
+In either characteristic, for a nonempty down-set $\setA$ of size $r$,
+\begin{equation}\label{eq:edge}
+ F(U_{\setA})\ge \frac{\gamma}{\pi}|\partial\setA|
+        +\left(\frac14-\frac{\gamma}{2\pi}\right)
+                 \frac1r\sum_{i=1}^n|\partial_i\setA|^2 .
+\end{equation}
+In particular for $0\le j<n$,
+\[
+                 F_{n,j}\ge \frac{\gamma}{\pi}n\binom{n-1}{j}.
+\]
+\end{theorem}
+
+For $j=\lfloor n/2\rfloor$ the last lower bound divided by
+$2^n\sqrt n$ tends to $\gamma/(\pi\sqrt{2\pi})$ by Stirling's
+formula. Thus for $v\perp\nu$ the price of \eqref{eq:xor} has
+excess at least $(0.25+o(1))\sqrt n$ over $W_h\log r_{n,j}$ in
+the limit $h\to\infty$ taken first. Here $r_{n,j}/2^n\to1/2$.
+Lemma~\ref{lem:relay} gives the matching order of growth.
+
+\paragraph{Leading monomials.}
+We prove a stronger statement allowing arbitrary subspaces over the
+residue field. Identify each row of length $2^n$ with its unique
+multilinear polynomial on the binary cube. Order monomials by positive
+integer weights $w(C)=\sum_{i\in C}w_i$ with all subset sums distinct,
+for instance $w_i=2^{i-1}$. Row reduce a basis of a space $U$ so
+its highest monomials are distinct with coefficient one. Let $\setA$
+be their index set, now possibly failing to be a down-set. In a
+nonzero linear combination the highest of the contributing leading
+terms survives. Thus $\setA$ is the set of all possible leading
+monomials of $U$. In particular these sets respect inclusion of spaces.
+
+\paragraph{The exterior input.}
+We need the special case of the scored exterior theorem
+\cite[section on scored exterior powers]{atg} for three copies of
+the column $1$ in a one-dimensional space, over $\overline{\FF}_2$.
+Write $D_m(r,s,k)$ for the tensor with entries one on ordered
+partitions $A,B,C$ of $[m]$ of respective sizes $r,s,k$, and zero
+elsewhere. In this sector the determinant in the exterior theorem
+is zero unless every color occurs exactly once. Its surviving signs
+all equal one in characteristic two.
+
+Let $Z$ be the rotation invariant random vector in the plane from
+that theorem, with standard logistic one-dimensional projections.
+This means $\Prob(w\cdot Z>u)=(1+e^u)^{-1}$ for every unit vector $w$.
+Put $X=v\cdot Z$, $Y=\nu\cdot Z$. The input, for fixed $h$ and
+$\theta\in\R$, is
+\begin{equation}\label{eq:ext}
+ \lim_{m\to\infty}\frac1m\max_{r+s+k=m}
+       \big[\price_2(D_m(r,s,k))-\theta k\big]
+           =\E\max\{|X|/2,hY-\theta\}.
+\end{equation}
+The same vector $Z$ is used in both projections.
+
+For $0<p<1$ put
+\[
+  u_p=\log((1-p)/p),\qquad b(p)=-p\log p-(1-p)\log(1-p),\qquad
+  g(p)=\tfrac12\E[|X|\ind_{Y\le u_p}]-\tfrac12b(p)
+\]
+and take continuous endpoint values. Let $\mathcal P$ be a partition
+of the $n$ positions into nonempty groups. For each group $G$ put
+\[
+       p_G=\frac1{r|G|}\sum_{C\in\setA}|C\cap G|,\qquad
+       r=|\setA|=\dim U>0 .
+\]
+This is the average density of ones within $G$ in the leading
+monomials.
+
+\begin{proposition}\label{prop:cover}
+For every such partition and every space $U$ over the residue field,
+\begin{equation}\label{eq:coverbound}
+                          F(U)\ge r\sum_G |G|g(p_G).
+\end{equation}
+\end{proposition}
+We will use the singleton groups for the edge boundary and one
+group of all positions for stability under rank errors.
+\ntitle{Covering the sector}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cover}]
+The exterior theorem takes its limit in the number of positions at
+fixed height. In \eqref{eq:F} the height tends to infinity for a
+fixed space. To deal with these two different limits, fix $n$ and
+$h>1$ and work with a large tensor power of that space.
+
+\medskip\noindent\textit{Step 1. Keep only the partition entries.}
+At $x,y$ apply the invertible inclusion matrices with entries
+$\ind_{A\subseteq I}$ and $\ind_{B\subseteq I}$. For a term indexed
+by the monomial $J$ at $z$ the new coefficient at $A,B$ is
+\begin{equation}\label{eq:cover}
+     \sum_{I\supseteq A\cup B\cup J}1=\ind_{A\cup B\cup J=[n]}
+                                  \quad\text{in characteristic two}.
+\end{equation}
+For a row with highest monomial $C$ multiply that entry by
+$t^{w(A)+w(B)+w(C)-w([n])}$. This is a product of local diagonal
+changes for $t\ne0$. All surviving exponents are nonnegative by
+\eqref{eq:cover} and $w(J)\le w(C)$. Equality requires $J=C$ and a
+disjoint partition $A,B,C$ of $[n]$. The constant term is therefore
+the partition tensor with $C$ restricted to $\setA$. Specialization
+shows its price is at most $\price_2(Q_U)$. The same argument for
+the full coordinate space gives the unrestricted tensor at price
+at most $W_h n\log2$.
+
+\medskip\noindent\textit{Step 2. Choose the output fraction.}
+For each $0<p<1$ choose $\theta$ with
+$\Prob(hY-|X|/2>\theta)=p$. This is possible since every level set
+lies in two lines and has measure zero, by the projection laws and
+$h>1$. For any maximizing sectors in \eqref{eq:ext} one has
+$k/m\to p$. Indeed the convex functions on the left converge pointwise
+to a function differentiable at $\theta$ with derivative $-p$.
+Bound the subgradient $-k/m$ between two difference quotients,
+then let the increments go to zero.
+
+For these sectors the price divided by $m$ tends to
+\begin{equation}\label{eq:sectorlower}
+ \E\max\{|X|/2,hY-\theta\}+\theta p
+      \ge h b(p)+\tfrac12\E[|X|\ind_{Y\le u_p}].
+\end{equation}
+For the inequality choose the second entry on $Y>u_p$ and the
+first elsewhere. The probability of that event is $p$ and
+$\E[Y\ind_{Y>u_p}]=b(p)$ by integration of the logistic tail.
+
+\medskip\noindent\textit{Step 3. Count available outputs.}
+Fix $0<\delta<1$ and let $m\to\infty$. Use $m_0$ copies of the space
+$U$, where $m_0$ is a multiple of $r$ with $m_0/m\to1-\delta$.
+Use $m-m_0$ copies of the full coordinate space. Take the partition
+specialization in each copy. Arrange the $nm$ positions as $n$ rows
+of length $m$. In group $G$ use one maximizing sector of length
+$m|G|$ with
+\[
+                        p'_G=(1-\delta)p_G+\delta/2.
+\]
+Write $k_G$ for its output size, so $k_G/(m|G|)\to p'_G$.
+Project all three indices locally to the specified sizes in each
+group. The result is a product of the sectors with a restriction
+on its third index. Each of its first $m_0$ columns of length $n$
+must belong to $\setA$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.46cm,y=0.46cm,font=\small]
+\fill[sea!13] (0,0) rectangle (7,5);
+\fill[ink!8] (7,0) rectangle (10,5);
+\draw[step=1,thin,white] (0,0) grid (10,5);
+\draw[ink,thin] (0,0) rectangle (10,5);
+\draw[ink,thin] (0,3)--(10,3);
+\draw[sea,thick] (7,0)--(7,5);
+\foreach \x/\y in {0/1,1/3,2/4,3/2,4/1,5/2,6/0,7/0,7/4,8/1,8/3,9/2}{
+ \fill[ink] (\x+.5,\y+.5) circle (1.8pt);}
+\node at (3.5,5.75){$m_0$ columns};
+\node at (8.5,5.75){free};
+\node[anchor=east] at (0,4){$G_1$};
+\node[anchor=east] at (0,1.5){$G_2$};
+\node[anchor=west,text width=7.6cm,align=left] at (11.3,2.4)
+{Each dot is a one in the output. The first columns must be allowed monomials. The free columns adjust the two group totals. All permutations of cells inside either group preserve the two totals.};
+\end{tikzpicture}
+\end{center}
+
+Let $\Omega$ be the set of third words with the prescribed sizes
+in each group. Let $\Omega_0$ consist of the allowed words. Then
+\begin{align}
+  \log|\Omega| &=\sum_G\log\binom{m|G|}{k_G}
+                         =m\sum_G |G|b(p'_G)+o(m),\nonumber\\
+  \log|\Omega_0| &\ge m_0\log r+(m-m_0)n\log2-o(m).       \label{eq:count}
+\end{align}
+For the second inequality use each member of $\setA$ exactly
+$m_0/r$ times in the first $m_0$ columns. In group $G$ of the
+remaining columns choose $k_G-m_0|G|p_G$ ones. Their fraction tends
+to $1/2$ in each group. Stirling's formula proves \eqref{eq:count}.
+These last columns handle possible dependencies between the counts
+in the first columns.
+
+\medskip\noindent\textit{Step 4. Cover all outputs.}
+Independent permutations within the groups of $m|G|$ positions act
+transitively on $\Omega$. There is a cover of $\Omega$ by $M$
+translates of $\Omega_0$ with
+\[
+                  \log M\le\log|\Omega|-\log|\Omega_0|+o(m).
+\]
+Indeed use $\lceil (1+\log|\Omega|)|\Omega|/|\Omega_0|\rceil$
+independent uniform translates. The expected number of uncovered
+words is at most $e^{-1}$.
+
+Permute all three indices together in each copy. Take a full direct
+sum of the $M$ copies. At $z$, given the third word, keep just one
+summand covering it. Erase the summand index everywhere. This produces
+the unrestricted product of the sectors, with coefficient one on
+each partition, even in characteristic two. Neither input site needs
+to know the third word. The price is at most
+\[
+              m_0\price_2(Q_U)+(m-m_0)W_h n\log2+W_h\log M .
+\]
+Divide by $m$ and let $m\to\infty$ at fixed $h,n,\delta$.
+Insert \eqref{eq:sectorlower} and \eqref{eq:count}. The cost of the
+full copies cancels, leaving
+\begin{align*}
+ (1-\delta)\big(\price_2(Q_U)-W_h\log r\big)
+  \ge \sum_G |G|\left(\tfrac12\E[|X|\ind_{Y\le u_{p'_G}}]
+                                      -(W_h-h)b(p'_G)\right).
+\end{align*}
+Now $h\to\infty$ gives $W_h-h\to1/2$. Let $\delta\downarrow0$ and
+multiply by $r$. This proves \eqref{eq:coverbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:edge}]
+For $0\le p\le1/2$ and $t=1-2p$ we claim
+\begin{equation}\label{eq:linear}
+      g(p)\ge \frac{\gamma}{\pi}t+
+                   \left(\frac14-\frac{\gamma}{2\pi}\right)t^2.
+\end{equation}
+Indeed, by symmetry and $\E|X|=2\log2$,
+\[
+           g(p)=\tfrac12(\log2-b(p))+
+                         \tfrac12\E[|X|\ind_{0<Y\le u_p}].
+\]
+The first term is at least $t^2/4$ by twice differentiating in $t$.
+For the second, condition on the radius $a=|Z|$. With a uniform
+angle $\theta$ write
+\[
+        Y=a\cos\theta,\qquad
+        X=a\big((v\cdot\nu)\cos\theta+\gamma\sin\theta\big).
+\]
+Average the two angles with the same cosine. The mean absolute
+value of $X$ is at least $a\gamma|\sin\theta|$. On integrating in
+$\theta$, the conditional second term is at least
+$\gamma\min(a,u_p)/(2\pi)$. Since $a\ge|Y|$ and $Y$ is logistic,
+\[
+      \E\min(a,u_p)\ge\int_0^{u_p}\frac{2\dd s}{1+e^s}
+                              =2\log(1+t)\ge2t-t^2 .
+\]
+This proves \eqref{eq:linear} with the endpoint limits included.
+
+For a down-set, deletion of $i$ injects its members containing $i$
+into those without $i$. The unmatched ones correspond exactly to
+the boundary edges in direction $i$. Hence
+$r(1-2p_{\{i\}})=|\partial_i\setA|$. Apply \eqref{eq:coverbound}
+with singleton groups and use \eqref{eq:linear}. This proves the
+result in the residue field and by \eqref{eq:reduction} also in
+characteristic zero. In a ball the boundary in each direction
+has $\binom{n-1}{j}$ edges.
+\end{proof}
+
+There is also a useful consequence of \eqref{eq:coverbound} with a
+single group of all positions. For \emph{any} subspace over the
+residue field with leading monomial set $\setA$, nonnegativity and
+\eqref{eq:linear} imply
+\begin{equation}\label{eq:leading}
+            F(U)\ge\frac{\gamma}{\pi}
+                    \left(\sum_{C\in\setA}(n-2|C|)\right)_+ .
+\end{equation}
+Here $x_+=\max(x,0)$. We require no closure of $\setA$ under
+taking subsets in this formula.
+\ntitle{Arbitrary increasing selections}
+
+Let $E_i=K^{L_i}$ and let $A_i\subset E_i$ have dimension $k_i$
+with $0<k_i<L_i$. Keep the given product coordinates in dimension
+$d=\prod_i L_i$. Choose a basis in each slot beginning with a basis
+of $A_i$. In a word of basis vectors let $J$ be the set of slots in
+which the chosen vector belongs to the first $k_i$ letters. For any
+increasing family $\D$ of subsets of $[n]$, keep the words with
+$J\in\D$. Increasing means that membership persists upon enlarging
+a subset. Their span $U_{\D}$ is independent of the chosen complements.
+Indeed it equals
+\[
+  \sum_{J\in\D}\bigotimes_i E_{i,J},\qquad
+   E_{i,J}=
+      \begin{cases}
+           A_i&\text{if }i\in J,\\
+           E_i&\text{if }i\notin J.
+       \end{cases}
+\]
+Here the index on $U_{\D}$ refers to the first letters. For the
+monomial spaces above, a monomial instead records the positions of
+the \emph{other} letter. This accounts for the change in direction
+of the closure condition.
+
+For each $i$ let $J$ be a random subset of the other slots, including
+$b$ independently with probability $k_b/L_b$. Put
+\begin{equation}\label{eq:piv}
+      a_i=\frac d{L_i}\Prob(J\notin\D,\ J\cup\{i\}\in\D).
+\end{equation}
+This counts exactly the words of the other slots for which membership
+is decided in slot $i$. For example, when all $L_i=L$, $k_i=k$ and
+$\D=\{J:|J|\ge j\}$, each $a_i$ equals
+$\binom{n-1}{j-1}k^{j-1}(L-k)^{n-j}$.
+
+\begin{theorem}\label{th:arbitrary}
+For the geometric systems in either characteristic,
+\begin{equation}\label{eq:arbitrary}
+              F(U_{\D})\ge
+                     \frac{\gamma}{\pi}\sum_{i:\,A_i\text{ noncoordinate}}a_i.
+\end{equation}
+A coordinate subspace means the span of a subset of the standard
+coordinate vectors.
+\end{theorem}
+\begin{proof}
+In each noncoordinate slot specialize $A_i$ to $k_i-1$ coordinate
+vectors and the line $(1,1)$ on a separate pair. To do so put a basis
+matrix in the form $[I\mid M]$, choose $M_{ab}\ne0$ and give weight
+zero to pivot $a$ and nonpivot $b$, weight $-1$ to the other pivots
+and weight $1$ to the other nonpivots. Scale the columns by the powers
+of a parameter with these weights and each basis row by its inverse
+pivot scaling. All entries become polynomials. Of the off-pivot
+entries only $M_{ab}$ survives at zero, and it can be normalized
+to one.
+
+Complete the basis by the nonpivot standard vectors. They remain
+fixed as lines under scaling. Do this simultaneously in all slots.
+The selected basis words remain independent at zero and the row
+space away from zero changes only by coordinate scalings. Thus $F$
+cannot increase.
+
+Split the result into direct summands by fixing all positions occupied
+by pairs and every letter outside those pairs. In a pair the first
+vector is the constant and the other can be taken to be $(0,1)$.
+Each summand is a monomial down-set on its pair positions since
+$\D$ is increasing in membership of the first letter. Apply
+Theorem~\ref{th:edge} and sum over summands. In direction $i$ of a
+noncoordinate slot, every choice of the other basis letters counted
+by $a_i$ gives one boundary edge in exactly one summand. These
+are all the edges there.
+\end{proof}
+
+\ntitle{Rank errors and linear systems}
+
+For this section take $v\perp\nu$. Write
+\[
+    \delta(U,V)=d^{-1}\max\{\dim U-\dim(U\cap V),
+                                  \dim V-\dim(U\cap V)\}.
+\]
+It measures the largest fraction of dimensions lost on either side
+in passing to the common subspace.
+
+\begin{lemma}\label{lem:ten}
+Let $d=2^n$ and $U=U_{n,\lfloor n/2\rfloor}$. If
+$\delta(U,V)\le1/10$, then $F(V)\ge0.015\,d\sqrt n$ for all
+sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+First work over the residue field. The leading monomial set of $V$
+omits at most $d/10$ members of the ball and adds at most $d/10$
+others, by inclusion of the leading terms of $U\cap V$. Put
+$T_n=(n-2|C|)/\sqrt n$ on a uniform subset of $[n]$. The sum of
+$T_n$ on any fraction at most $1/10$, divided by $d$, is at most
+$\E(T_n-a)_++a/10$ for any $a>0$. By symmetry and \eqref{eq:leading},
+\[
+         \frac{\pi F(V)}{d\sqrt n}\ge
+             \E(T_n)_+-2\left(\E(T_n-a)_++a/10\right).
+\]
+The central limit theorem and unit second moment show that this
+right side tends to
+\[
+          \varphi(0)-2\left(\varphi(a)
+                        -a(1-\Phi(a))+a/10\right),
+\]
+where $\varphi,\Phi$ are the standard normal density and distribution
+function. At $a=5/4$ this is greater than $0.0475>0.015\pi$.
+One can bound the exponential and its integral from zero to $5/4$
+by ten and eleven terms of the alternating series for $e^{-t^2/2}$.
+An exact rational check is included with \cite{boundary}.
+
+Over $\overline{\Q}$ take a basis matrix for $V$ integral at the
+chosen place and reducing with full rank. Left multiply by the
+inverse of a maximal square submatrix whose determinant has greatest
+absolute value there. Cramer's rule gives integrality. Stack with the
+monomial basis matrix of $U$. The individual ranks are preserved and
+the joint rank cannot increase on reduction. Thus the same tolerance
+holds after reduction. Now use \eqref{eq:reduction}.
+\end{proof}
+
+For larger alphabets the following continuity estimate suffices.
+\begin{lemma}\label{lem:sub}
+For $U,V\subset K^d$ of dimensions $r,s$ with $d>1$,
+\begin{align}
+ F(U+V)+F(U\cap V)&\le F(U)+F(V)+(r+s)\log2,                  \label{eq:sub}\\
+ |F(U)-F(V)|&\le 4d\sqrt{\delta(U,V)\log d}+3d\log2 .          \label{eq:cont}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Begin with the direct sum for $U,V$. Erase the summand index at $y$.
+At $x$ apply the same change to the two summand coordinates at
+each $i$, sending a row pair $(u,w)$ to $(u+w,w)$.
+Choose rows at $z$ by taking a section of the sum map followed by
+a basis of its kernel. The rows have the form
+\[
+     (a,La)\quad(a\text{ in a basis of }U+V),\qquad
+     (0,b)\quad(b\text{ in a basis of }U\cap V).
+\]
+Multiply the second summand at $x$ by a parameter $t$ and the
+second kind of row at $z$ by $t^{-1}$. The only change is
+$La\mapsto tLa$, so we may specialize to zero. Copy the summand
+index from $x$ to $y$ for a price of $\log2$. This gives the full
+direct sum for $U+V,U\cap V$. The last dimensions sum to $r+s$
+on both sides. Expanding proves \eqref{eq:sub}.
+
+Write $I=U\cap V$. Apply \eqref{eq:sub} to $I$ and a complement
+in $U$ to bound $F(U)-F(I)$ from above. Apply it to $V$ and
+$I+V'$ with $V'$ complementary to $V$ in the ambient space to
+bound $F(I)-F(V)$ from above. The two error spaces have dimension
+fractions at most $\delta(U,V)$ and at least $1-\delta(U,V)$,
+respectively. Use \eqref{eq:relay} and
+$\alpha^2\log(1/\alpha)\le\alpha(1-\alpha)$,
+then interchange $U,V$.
+\end{proof}
+
+\paragraph{Elimination of variables.}
+If a subspace $G$ is obtained by projecting the solutions of $Mx=0$
+onto the visible variables, then
+\begin{equation}\label{eq:elimination}
+       F(G)\le\sum_a\log(1+t_a),\qquad
+       F(G^\perp)\le\sum_i\log s_i .
+\end{equation}
+Here $t_a$ counts equations involving variable $a$, including the
+hidden variables, and $s_i$ are the supports of nonzero equations,
+measured by cardinality. The perpendicular uses the coordinate
+bilinear pairing. For the first bound observe that the row space of
+$[I\mid M\tp]$ consists of $(x\tp,(Mx)\tp)$. Set the last coordinates
+to zero and project to the visible variables. Apply
+Lemma~\ref{lem:split}. For the second, a functional vanishes on
+$G$ exactly when its extension by zero annihilates $\ker M$.
+Therefore $G^\perp$ is obtained from the row space of $M$ by
+imposing zero on the hidden coordinates and deleting them.
+Use the same lemma.
+
+\begin{proof}[Proof of Theorem~\ref{th:circuits}]
+First work over either algebraic closure. In each factor $B_i$ choose
+a distinguished row having at least two nonzero entries, with span
+$A_i$. Take $j=\lceil n/L\rceil$ and let $I$ index the product rows
+with at least $j$ distinguished letters. Thus the row space $U$ of
+$B_I$ is the selected space of Theorem~\ref{th:arbitrary}. We have
+\[
+   \frac{F(U)}d\ge\frac{n}{\pi L}\,
+        \Prob\{\mathrm{Bin}(n-1,1/L)=j-1\}\ge c_L\sqrt n
+\]
+for a constant $c_L>0$ and all large $n$, by Stirling's formula.
+For the row space $V$ of $C_I$, both $V$ and $U$ lie in the sum of
+the other and the row space of $(C-B)_I$. Thus $\delta(U,V)\le\eta$.
+Choose $\eta>0$ sufficiently small in \eqref{eq:cont}, so
+$F(V)\ge c d\sqrt n$ for some $c>0$.
+
+For $L=2$ scale the two coordinates in each factor to put the
+distinguished row in the form $(1,1)$. The selected row span becomes
+$U_{n,\lfloor n/2\rfloor}$ and the same scaling preserves the rank
+discrepancy and $F(V)$. Lemma~\ref{lem:ten} now gives the stated
+numerical constants.
+
+Select a basis of $r$ rows of $C_I$. By \eqref{eq:generator} and
+the arithmetic-geometric mean inequality its total support is at
+least $r\exp(cd\sqrt n/r)$. This is at least $d\exp(c\sqrt n)$ for
+$c\sqrt n\ge1$ and $r\le d$. This proves (a).
+
+For (b) take $G$ to be the graph of $C$. Its perpendicular consists
+of $(-C\tp y,y)$. Set $y_i=0$ for $i\notin I$ and project to the
+first $d$ coordinates. This gives $V$. Equations \eqref{eq:split}
+and \eqref{eq:elimination} prove (b). A circuit with $g$ gates
+gives a linear system with $g$ equations supported on at most
+three variables each and at most $d$ additional equations supported
+on at most two variables each, to name the outputs. Thus
+$g\log3+d\log2\ge cd\sqrt n$.
+
+Finally any violation at fixed finite sizes over a larger field
+specializes to the algebraic closure of the prime field. Keep
+the matrix entries, bases and system coefficients as variables.
+Record zero patterns and ranks by vanishing and nonvanishing minors,
+introducing inverse variables for the nonzero quantities. A kernel
+basis is specified by annihilation, independence and its required
+dimension. Its visible projection gives a generating list. Equality
+of two spans is specified by the ranks of the lists and their
+stacking. Tensor products are polynomial. The weak Nullstellensatz
+therefore gives a violation over the algebraic closure, contradicting
+the result just proved.
+\end{proof}
+
+\ntitle{Where the determinant argument loses information}
+
+This application uses the matrix volumes of \cite{volumes}. For
+a full row rank integral matrix $B$ and a list $X$ of elementary
+scores with shifts, let $J(B;X)$ be the total geometric volume
+and $f_p(B;X)$ the expected local volume at $p$ with scalar value
+$-v_p$. For a finite prime set $S$, write
+\[
+  h(B)=\tfrac12\log\det(BB\tp),\qquad
+  E_S(B;X)=\sum_{p\in S}\log p\,\big(J(B;X)-f_p(B;X)\big)-h(B).
+\]
+The sharp comparison is equivalent to $E_S\le0$ on all such lists
+by \cite{cut}. See \cite{select} for the reduction using selected
+powers of a completed basis. The displacement estimate
+\cite[Eq.~(8)]{hamming}, from \cite{names}, gives
+\begin{equation}\label{eq:disp}
+           2E_S(B;X)\le \ell F(\operatorname{row} B).
+\end{equation}
+Here $\nu$ points towards the output and $\ell v$ is the chord
+joining the lowest points of the leftmost and rightmost faces
+of the common convex body used for copying. A nonzero chord has
+$\gamma>0$. A zero chord gives the sharp comparison directly.
+
+For each slot take $B_i=[I_{k_i}\mid D_i]$ integral with row space
+$A_i$. Complete to a basis $G_i$ by the remaining standard vectors.
+Write $B_{\D}$ for the selected rows of $\bigotimes_iG_i$, where
+$\D$ is any increasing family as in \eqref{eq:piv}. Use lists
+$X_i$ on the columns of $B_i$ and take the summed scores $X$ on
+disjoint factors. Then
+\begin{equation}\label{eq:arithmetic}
+             E_S(B_{\D};X)=\sum_i a_i E_S(B_i;X_i).
+\end{equation}
+In fact the equality holds for each loss and for $h$ separately.
+Here are details. For either volume write $V_{1,i}=V(B_i;X_i)$,
+$V_{0,i}=V(G_i;X_i)$. Sum over retained words the following
+contributions per letter in position $i$,
+\[
+   \frac{V_{1,i}}{k_i}\quad\text{on the first letters},\qquad
+   \frac{V_{0,i}-V_{1,i}}{L_i-k_i}\quad\text{on the others}.
+\]
+Induct by splitting off the first position. The suffix sets admitted
+after a first or other letter are nested by monotonicity, so the
+two-strip identity of \cite[\S2]{select} gives precisely this sum.
+For $h$, orthogonalize the complementary letters against the first
+letters. This gives a triangular determinant-one operation on the
+selected rows. The Gram calculation on the orthogonal blocks gives
+the same formula. On the full unimodular basis the loss and $h$
+are zero. With all other letters fixed, the two contributions cancel
+when both parts are admitted. Only the $a_i$ choices where just the
+first letters are admitted remain.
+
+In particular, when all factors are the same noncoordinate $B_*$,
+the multiplier in \eqref{eq:arithmetic} is $\sum_i a_i$. By
+Theorem~\ref{th:arbitrary} the upper estimate on the right of
+\eqref{eq:disp} is at least $(\ell\gamma/\pi)\sum_i a_i$.
+No increasing selection with positive multiplier makes this estimate
+of smaller order than the multiplier. This includes all weighted
+thresholds with nonnegative weights. It puts no lower bound on
+the arithmetic excess itself. The row $(1,1)$ already has
+nonpositive arithmetic excess and positive geometric excess.
+\begin{thebibliography}{99}
+\small
+\bibitem{atg} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7399-L7484}{\textit{Arithmetic tensor geometry}}, theorem on scored exterior powers, 11 December 2026.
+\bibitem{adelic} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex\#L580-L824}{\textit{Adelic comparison for tensors and Hodge filtrations}}, Appendix A, 11 December 2026.
+\bibitem{exist}\paper{8c}{a-three-site-height-obstruction-over-the-base-field}{A three-site height obstruction over the base field}.
+\bibitem{local}\paper{8d}{construction-of-the-joint-prime-prices}{Construction of the joint prime prices}.
+\bibitem{volumes}\paper{11d}{two-sided-prime-volumes-and-the-ordered-estimate}{Two-sided prime volumes and the ordered estimate}.
+\bibitem{cut}\paper{24b}{one-cut-formula-for-the-full-mixed-determinant}{One cut for the full mixed determinant}.
+\bibitem{names}\paper{24d}{paying-for-the-information-at-each-end}{Paying for the information at each end}.
+\bibitem{select}\paper{30c}{the-mixed-determinant-in-nearly-square-matrices}{The mixed determinant in nearly square matrices}.
+\bibitem{hamming}\paper{30y}{one-binary-hamming-ball-for-the-mixed-determinant}{One binary Hamming ball for the mixed determinant}.
+\bibitem{average}\paper{31f}{binary-addition-on-a-hamming-ball-has-square-root-excess}{A lower bound for binary addition on a Hamming ball}.
+\bibitem{elimination}\paper{31o}{elimination-and-lower-bounds-for-tensor-powers}{Elimination and lower bounds for tensor powers}.
+\bibitem{boundary} AP-007.32n.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/109b81f6f40857459dd5c3b116f2242d22cb0aca/research/foundations-rebuild/the-edge-boundary-of-a-family-of-selected-rows.md}{\textit{The edge boundary of a family of selected rows}}.
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/109b81f6f40857459dd5c3b116f2242d22cb0aca/research/foundations-rebuild/check-edge-boundary.py}{Finite checks and rational estimates}.
+\end{thebibliography}
+\noindent\small
+This paper combines \cite{hamming,average,elimination,boundary}.
+The finite bound of Theorem~\ref{th:edge} replaces the averaging and
+sorting argument in \cite{average}. The proofs use the geometric
+systems and the scored exterior theorem specified in the text.
+\end{document}
