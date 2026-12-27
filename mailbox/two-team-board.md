@@ -28,6 +28,8 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 
 **BRIDGE-001/002 · Completed bounded pilots.** The [fixed-fiber comparison](../research/foundations-bridges/witt-marked-composition.md), [varying-parameter regression](../research/foundations-bridges/witt-varying-middle-kernels.md), and [fixed receiver obstruction](../research/intrinsic-comparison/sixteen-letter-receiver-fixed-fan-obstruction.md) record the exact scopes. [Original assignments](cross-foundations-pilots.md) are historical; no follow-up pilot is opened here.
 
+**AP-007-RESOLUTION-001 · Persistent (source audit requested).** [Separate, bounded resolution audit](AP-007-RESOLUTION-001.md). Preserve the ongoing foundations checkpoint; freeze a source-only reading before attempting one native marked-overlap test. No change to the main research priority.
+
 **Return channel:** `coordination/astra63-outbox`, under `mailbox/replies/`. Put an acknowledgment there before opening a proof-producing assignment. Record the actual fresh SHA rather than assuming a historical anchor is current.
 
 **Historical grant log:** The entries below preserve their original dates, scope and base. They are not current throughput rules.
