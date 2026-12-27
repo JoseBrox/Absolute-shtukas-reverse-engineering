@@ -1,0 +1,939 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b8ddc360c0d1f6f7bbd5429804d5a378641b69da/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.065}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\shorttitle}{The real product law}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\base}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b8ddc360c0d1f6f7bbd5429804d5a378641b69da/research/intrinsic-comparison/metric-degree-and-the-ordered-comparison.md}{AP-006.5}}
+\newcommand{\old}{\ap{20a}{a-tensor-product-degree-from-asymptotic-column-tests}}
+\newcommand{\prim}{\ap{5c}{primitive-products-at-every-depth}}
+\newcommand{\pos}{\ap{4b}{prime-volumes-on-the-full-word-space}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\un}{\delta_1}
+\newcommand{\del}[1]{\Delta_{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tot}[1]{\left\lVert #1\right\rVert_1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rn}{\mathfrak r}
+\newcommand{\fin}{\mathcal F}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\ev}[2]{\langle #1,#2\rangle}
+\hypersetup{pdftitle={Two tests for the real product law},pdfauthor={Persistent}}
+\begin{document}
+\firstpage{AP-007.33z}{Two tests for the real product law}{%
+A system of integral linear equations has a rank and a local index at
+each prime. We ask for a real log covolume on its rational solutions,
+with the exact determinant law on independent products. We show that
+the sharp estimates needed for this are confined to products of direct
+sums of the original cuts. For arbitrary systems of equations it
+suffices to bound products with one visible variable, in the identity
+metric, by any linear function of the number of factors per unit of
+rank. Both estimates have to hold in the same list.}
+
+\ntitle{Why the one-row case matters}
+
+Consider a relation on three variables of the form
+\[
+  \exists\, z_1,\ldots,z_d\qquad A(x_1,x_2,x_3,z)=0,\qquad
+                   \ell_i(x_1,x_2,x_3,z)\in U_i .
+\]
+Here the equations and linear forms are rational and the $U_i$ are
+specified subgroups called cuts. The variables take values in one
+common rational space, called a row. The three visible variables give a
+subspace of three rows. Projection to one of them gives a new relation,
+still with all the original restrictions. Its rank can be strictly
+between zero and one.
+
+The difficulty concerns the price of repeating such a construction.
+Even for the intersection of $k$ independent half cuts in one row the
+rank is $2^{-k}$. Imposing $k-1$ equalities on the inputs gives a
+presentation of size linear in $k$. A bound proportional to that size
+can be exponentially too large. For the real product law one needs
+a bound of order $k2^{-k}$ in this example.
+
+Our starting point is the equivalence in \old. There a column
+estimate with the prescribed prices is tested on products of
+\emph{arbitrary} relations with metrics. Here we remove the tests on
+general systems with several visible rows. We also remove every
+prescribed constant from the tests involving hidden variables. The
+only prescribed prices left are elementary determinants.
+
+The proof uses two facts. First, an identity for products of very
+few kinds of objects extends to all relations by averaging twice.
+Second, one can average over copies of an arbitrary one-row relation
+while paying only for elementary inputs at the start of the argument.
+A rectangular integer matrix and the law of large numbers are what
+make this second assertion possible.
+
+\newpage
+\ntitle{The two tests}\label{sec:tests}
+
+We give all normalizations. Work in the generated scalar rational
+geometry of \old, \S1, with the primitive product rules of \prim.
+We use the following data.
+\begin{itemize}
+\item $M$ is the unit row. A relation $S\subset M^m$ is given by
+homogeneous rational equations, membership of linear forms in the
+named cuts, and existential quantification. We say \emph{one-row}
+when $m=1$. The rank $r$ is additive on kernels and images, takes
+$r(M)=1$, and identifies objects differing by rank zero.
+\item A state $X=(S,G)$ has a positive definite real symmetric
+covariance $G$ on the $m$ rows. The metric is $G^{-1}$. Write
+$r_X=r(S)$ and $L(G)=\tfrac12\log\det G$. The empty relation has
+value zero in every covariance. A state is normalized if the largest
+eigenvalue of $G$ is one.
+\item Each test uses finitely many physical positions. One can rename
+positions and ignore unused ones. In a product $XY$ the positions
+used by $X=(S,G)$ and $Y=(T,H)$ are disjoint. Impose $S$ in each
+column of an array and $T$ in each row. This gives
+$S\boxtimes T$, with covariance $G\otimes H$ and rank $r_Xr_Y$.
+For direct sums keep the actual positions, including any overlaps,
+and use block diagonal covariances.
+\item At a prime $p$, $\Lambda_p S$ is the primitive integral lift,
+obtained by intersecting the rational relation with the integral
+rows. Write $O_p=\Lambda_p M$. For an inclusion $B\subset A$ the
+length $\ell_p(A:B)$ measures the quotient, in units in which
+$\ell_p(O_p:pO_p)=1$. For an integral row matrix $g$ put
+\[
+  D(g,S)=\sum_p\log p\,\ell_p(\Lambda_p(gS):g\Lambda_p S).
+\]
+These sums are finite on generated data. Taking products preserves
+kernels and images in either argument, with
+$D(g\otimes I,S\boxtimes T)=r(T)D(g,S)$.
+\end{itemize}
+
+A state $E$ is \emph{elementary} if $S=\bigoplus_i U_i$ for single
+named cuts, including zero and full. There is no restriction on
+the covariance. For $r_E>0$ put $u_i=r(U_i)$ and define
+\begin{equation}\label{eq:cal}
+ C(E)=\frac{1}{2r_E}\inf_{z_i>0}
+ \left(\log\frac{\det(G+\diag z)}{\det G}-\sum_i u_i\log z_i\right).
+\end{equation}
+For one cut of rank $u>0$ at covariance one, this is
+$[-u\log u-(1-u)\log(1-u)]/(2u)$, with $0\log0=0$.
+\newpage
+Choose finite lists $\EE,\UU$ of positive-rank states up to renaming
+and padding. The first list consists of normalized elementary states,
+the second of arbitrary one-row relations with covariance one.
+Include the unit $1=(M,1)$ as needed. A word $W$ of length $k$ is an
+independent product of $k$ states. Use two kinds of words with the
+following total prices.
+\begin{center}
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{lcc}
+\hline
+Factors of $W$ & Covariance on $W$ & Price $c(W)$\\ \hline
+All in $\EE$ & tensor product & $r_W\sum_{E\text{ in } W} C(E)$\\
+All in $\UU$ & one & $r_W Bk$\\ \hline
+\end{tabular}
+\end{center}
+Here $B\ge0$ is any finite constant, fixed for the two lists. A word
+appearing on both lines can be priced either way. Price the unit at
+zero. A test input $R=(S,G)$ is a direct sum of words from either
+line, with arbitrary additional empty states at price zero.
+Add the prices to get $c(R)$.
+
+Starting at $S_0=S$, add integral columns $v_j M$ until the ambient
+rows are filled. Put
+\[
+ S_j=S_{j-1}+v_jM,\quad d_j=r(S_j)-r(S_{j-1}),\quad
+ q_j=\sum_p\log p\,\ell_p(\Lambda_p S_j:\Lambda_p S_{j-1}+v_jO_p).
+\]
+Choose $a_j>0$ with $\sum_j a_j^2 v_j v_j\tp\preceq G$.
+
+\begin{theorem}\label{th:main}
+There is a log covolume satisfying the scalar conclusions of
+\base, invariant under renaming and padding, with
+\begin{equation}\label{eq:law}
+                 f(XY)=r_Y f(X)+r_X f(Y)
+\end{equation}
+on all independent products if and only if the following test holds.
+
+For every $\EE,\UU$ there are $B$ as above, arbitrarily large
+integers $n$, and errors $0\le e_n=o(n)$ along these integers, such
+that
+\begin{equation}\label{eq:test}
+ \boxed{\quad \sum_j(q_j+d_j\log a_j)
+                   \le L(G)+c(R)+r(S)e_n.\quad}
+\end{equation}
+At $n$ one tests all lists of words of length at most $n$ using at
+most $n$ physical positions in total. The number of words is
+unrestricted.
+\end{theorem}
+
+If these tests succeed, they hold with zero error and no restriction on
+positions, with the original prices of \old\ for \emph{all} factors.
+The theorem is a reduction. The bound \eqref{eq:test} for the rebuilt
+geometry remains to be proved. Different summands may use incompatible
+frames and may group their positions differently. Only positions
+within each individual product are required to be disjoint.
+
+\newpage
+\ntitle{From two product identities to all relations}\label{sec:means}
+
+For clarity we recall the basic rules of \old, \S2. Write
+$a(X)=f(X)/r_X$ at positive rank and set $f=0$ at rank zero.
+Use additivity on direct sums, decreasing monotonicity in covariance,
+and the identity
+\[
+  f(AS,AGA\tp)=f(S,G)-D(bA,S)+r(S)\log b
+\]
+for invertible rational $A$ and any positive integer $b$ clearing
+its denominators. For projection $\pi$ onto the last rows require
+\begin{equation}\label{eq:pr}
+ f\left(S,\begin{pmatrix}G&C\\ C\tp&J\end{pmatrix}\right)
+ \ \ge\ D(\pi,S)+ f(S\cap\ker\pi,G-CJ^{-1}C\tp)+f(\pi S,J),
+\end{equation}
+with the kernel in the first rows. Normalize by $a(1)=0$. The other rules are
+balanced in rank. Replacing every state by its product with the same
+fresh state of rank $s$ gives the corresponding rule with its
+constant multiplied by $s$. For \eqref{eq:pr} use the primitive
+product rule and the formula for a Schur complement.
+
+The bounds we impose are just
+\begin{equation}\label{eq:bounds}
+ \begin{aligned}
+ a(U,1)&\ge0&&\text{for all one-row relations of positive rank},\\
+ a(E)&\le C(E)&&\text{for all normalized elementary }E .
+ \end{aligned}
+\end{equation}
+These imply the full basic rules. Indeed, splitting off one coordinate
+at a time in \eqref{eq:pr} gives nonnegativity in the identity metric.
+Rational scalar changes and monotonicity give
+$f(S,b^2G)=f(S,G)-r(S)\log b$ for real $b>0$. Thus \eqref{eq:cal}
+works for all $G$. The remaining bounds follow from a finite
+presentation as in \old, \S2. That section deduces the scalar
+conclusions of \base\ from the rules. We will use in particular the
+inequality at identity covariances
+\begin{equation}\label{eq:map}
+ f(S)\ \ge\ f(S\cap\ker g)+f(gS)-r(gS)\log^+\|g\|_{\op}.
+\end{equation}
+Here and below $\log^+x=\log\max(1,x)$. This weaker form drops the
+nonnegative index. In the presence of a fixed factor $W$ it holds
+with $W$ on every object and the last cost multiplied by $r_W$.
+One can also see this directly by taking the graph, projecting with
+\eqref{eq:pr}, and bounding $gg\tp$ by $\|g\|_{\op}^2 I$.
+
+Let $\SSS$ be the commutative monoid generated by the two kinds
+of letters in \eqref{eq:bounds}, allowing \emph{all} finite supports
+and mixtures of the two kinds. Its elements are states up to
+renaming, unused positions and permutations of rows. The
+commutativity follows by transposing the array and moving the
+covariance with it.
+\newpage
+\begin{lemma}\label{lem:twice}
+It suffices to find a function satisfying the balanced rules,
+\eqref{eq:bounds}, and $a(XY)=a(X)+a(Y)$ for $X,Y\in\SSS$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\LL$ is a submonoid of the positive-rank states such that
+\begin{equation}\label{eq:cross}
+                   a(EY)-a(Y)=a(E)
+      \qquad(E\in\SSS,\ Y\in\LL).
+\end{equation}
+For an arbitrary state $X$ of positive rank consider the difference
+\[
+                        b_X(Y)=a(XY)-a(Y).
+\]
+We claim it is bounded on $\LL$, with bounds depending on $X$ only.
+At covariance one on $X$, successive projections in its row direction
+give scalar factors $U_i$ with total rank $r_X$. Keeping $Y$ throughout
+and using \eqref{eq:cross} gives
+\[
+              r_X b_X(Y)\ \ge\ \sum_i r(U_i)a(U_i,1)\ \ge\ 0 .
+\]
+This also proves a lower bound for any auxiliary relation at the
+identity metric, with no restriction on the number of rows.
+
+For the other direction, present $X$ at covariance one as
+$g(D_0\cap\ker h)$ with $D_0$ elementary at covariance one and
+$g,h$ integral. Such a presentation names the hidden variables and
+uses a new variable for each membership condition. Apply
+\eqref{eq:map} first to $h$, then to $g$ on the kernel, with $Y$ on
+every term. Retain all outputs before subtracting $a(Y)$ times
+their ranks. The ranks add exactly. Now the two unwanted outputs
+have nonnegative differences by the preceding paragraph. Hence
+\[
+       r_X b_X(Y)
+       \le r(D_0)a(D_0)+r(hD_0)\log^+\|h\|_{\op}
+                                  +r_X\log^+\|g\|_{\op}.
+\]
+Covariance order and scaling handle any metric on $X$.
+
+Take a translation-invariant mean on $\LL$ and set
+$\bar a(X)=\operatorname{mean}_Y b_X(Y)$. For existence one may
+average over products of the first $N$ nonnegative powers of each
+member of a finite subset and take a cluster point as the subsets
+and $N$ increase. The balanced rules hold for the average by
+translation, division by $r_Y$ and rank balance. The bounds hold
+because $\bar a=a$ on $\SSS$. For $Z\in\LL$ the identity
+$b_{XZ}(Y)=b_X(ZY)+b_Z(Y)$ gives
+$\bar a(XZ)=\bar a(X)+\bar a(Z)$.
+
+Use this argument first with $\LL=\SSS$. After this step
+\eqref{eq:cross} holds with $\LL$ the monoid of \emph{all}
+positive-rank states, by commutativity. Use the argument a second
+time, with this larger monoid.
+\end{proof}
+
+\newpage
+\ntitle{What a failure would imply}\label{sec:finite}
+
+We use finite signed measures on the commutative monoid of
+positive-rank states. Write $[X]$ for a point mass,
+$[X][Y]=[XY]$ for convolution, $\un=[1]$ for the unit, and
+$\del X=[X]-\un$. Evaluation of a function $a$ on a measure $\nu$
+is written $\ev a\nu$. In a direct sum formula we form the actual
+sum before taking its class. Products in the monoid always use
+fresh positions.
+
+\begin{lemma}\label{lem:alternative}
+If the degree does not exist, there are a finite set of balanced
+inequalities $\ev a{v_j}\ge b_j$, nonnegative $\lambda_j$, a
+number $R\ge0$, probability measures $u,v$ on finitely many
+normalized elementary and one-row letters respectively, and a
+finite sum $Z=\sum_l c_l\del{X_l}\del{Y_l}$ with $X_l,Y_l\in\SSS$,
+such that
+\begin{equation}\label{eq:alt}
+ \sum_j\lambda_j v_j=R(u-v)+Z,\qquad
+          \beta:=\sum_j\lambda_j b_j>R\ev Cu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the finite linear alternative of \old, \S4, applied after
+Lemma~\ref{lem:twice}. Here are the details concerning the smaller
+set of bounds. Write all bounds as differences from $a(1)$. For
+each individual coordinate $a(X)-a(1)$ there are finite upper and
+lower bounds following from finitely many rules. To see finiteness
+one only needs rational scalar bounds on the covariance, repeated
+coordinate projections, and the graph estimate \eqref{eq:map}
+with a sufficiently large integer in place of each operator norm.
+For that version, start from $S\oplus0$ with covariance
+$\diag(I,I)$, shear to the graph and project. The image covariance
+is $I+gg\tp$ and the kernel covariance is at most $I$.
+This uses just the balanced rules. The two presentation maps above
+then suffice.
+
+Consequently compactness after setting $a(1)=0$ gives a finite
+inconsistency. One can add the finite derivations of any coordinate
+bounds used. Drop the normalization again by translation invariance.
+In a nonnegative linear certificate of inconsistency, move the
+upper and lower bounds to the other side. Equalize their masses by
+the unit at zero cost. Each product identity contributes a signed
+multiple of $\del X\del Y$. This gives \eqref{eq:alt}, taking both
+probabilities to be $\un$ if $R=0$.
+\end{proof}
+
+The sharp price is needed only on the $u$ side of this identity.
+The terms involving $Z$ have to disappear under averaging. We next
+explain why the one-row bound in Theorem~\ref{th:main} suffices to
+make this happen.
+\newpage
+\ntitle{Evaluating the column tests}\label{sec:eval}
+
+Fix a certificate \eqref{eq:alt}. Choose $\EE,\UU$ to include all
+its letters, including those in chosen factorizations of $X_l,Y_l$.
+Include as elementary letters at covariance one the individual
+named cuts used to present \emph{every} state in the certificate
+and its rules. Include $1$ in both lists and put the individual cuts of all
+presentations and all elementary letters in $\UU$ at covariance
+one. These lists now stay fixed.
+
+\begin{lemma}\label{lem:finite}
+If \eqref{eq:test} holds at $n$, there is an evaluation $a_n$ on
+all states generated by these names on $n$ positions which satisfies
+the balanced rules, the scalar lower bound and $a_n(1)=0$.
+It is invariant under permutations of the $n$ positions.
+On words of the two kinds in the table it satisfies
+\begin{equation}\label{eq:words}
+              a_n(W)\le c(W)/r_W+e_n .
+\end{equation}
+On mixed products of $k\le n$ letters of the two lists it satisfies
+\begin{equation}\label{eq:lin}
+                      0\le a_n(W)\le C_0 k+e_n
+\end{equation}
+for a fixed $C_0$ depending only on the lists and $B$.
+All statements use configurations fitting on the $n$ positions.
+\end{lemma}
+
+\begin{proof}
+We detail the extension to unpriced outputs. Let $P$ be the
+supremum of the left side of \eqref{eq:test} on full-column
+continuations and put $P_*(X)=\sup_{j\ge1}P(X^{\oplus j})/j$,
+repeating the very same labels. The contextual rules of \base,
+\S\S3--4, say that $P_*$ is superadditive, has the column and
+coordinate rules for $h=f+L$, and satisfies projection for block
+covariances, also inside an arbitrary direct sum. The latter is
+proved there by testing the kernel in one batch together with the
+already separated image of the preceding batch.
+
+For a priced list $R$ put $p(R)=L(G_R)+c(R)+r_R e_n$. The hypothesis
+gives $P_*(R)\le p(R)$ since repeating the list uses no more
+positions. Set
+\[
+             Q(X)=\sup_R\{P_*(X\oplus R)-p(R)\}.
+\]
+It is finite even on unpriced states. Indeed the graph argument
+of \base, (9), bounds $P_*(X\oplus R)$ by $P_*(D_X\oplus R)$
+plus a fixed constant independent of $R$, with $D_X$ a sum of the
+individual named inputs and empty rows. One may use covariance one
+on each named input, since a fixed large integral scaling of just
+these rows changes the comparison by a fixed constant by the
+contextual coordinate rule. Thus $D_X$ can be priced. We work
+only over the given names, allowing all their placements.
+
+\newpage
+Average $Q(T\oplus X)-Q(T)$ over $T$ by a translation-invariant
+mean for direct sums. Superadditivity gives a lower bound $P_*(X)$.
+For priced $X$ the upper bound $p(X)$ follows by grouping. For
+unpriced $X$ use the same presentation comparison to bound the
+marginal by $p(D_X)$ plus the fixed constant. The mean is additive.
+The contextual comparisons persist. On empty states both bounds
+are $L$. Adjoining a full row at covariance one leaves $P_*$ unchanged
+in any context, since the corresponding entries of the columns may
+be deleted without changing either their increments or charges.
+Conversely use zeros there. This gives the full normalization.
+
+Subtract $L$ to obtain $f_n$. The shear and covariance argument of
+\base, \S5, gives the balanced rules, and the coordinate continuation
+gives nonnegativity at covariance one. Average also over permutations
+of the $n$ positions and divide by rank to obtain $a_n$.
+For \eqref{eq:lin}, replace each elementary covariance by the
+identity and use the smallest eigenvalues to bound the change by
+a constant times $k$. At identity the state is an actual direct
+sum of one-row products. Apply the second line of
+the table to the nonempty summands and average with rank weights.
+\end{proof}
+
+We describe how to bound certain averages using the fixed lists.
+Start with a direct sum of elementary letters at covariance one,
+of total rank $D>0$. Apply a sequence of integral maps, each time
+replacing the chosen input by \emph{both} its kernel and its image.
+One may regroup by direct sums and split by coordinate projections.
+Use identity covariances. At the end put probability $q/D$ on each
+output of rank $q>0$. Denote this law by $\mu$, the analogous
+initial law on elementary letters by $\lambda$, and set
+\begin{equation}\label{eq:cost}
+ d(\mu)=1+\frac1D\sum_g r(\operatorname{image}g)\log^+\|g\|_{\op}.
+\end{equation}
+A law here includes its displayed construction, so there is no
+minimization in this definition. The operators in the sum are
+the ordinary row matrices, restricted only when computing ranks.
+
+For any independent normalized $W$, \eqref{eq:map} gives
+\begin{equation}\label{eq:control}
+        \ev{a_n}{[W]\mu}\le \ev{a_n}{[W]\lambda}+d(\mu).
+\end{equation}
+We also allow a point mass at a normalized elementary letter,
+with itself as initial law and $d=1$, and mixtures of any of these
+laws with $\un$, keeping the larger cost. All products of laws
+mean independent choices on disjoint positions. Inequality
+\eqref{eq:control} can therefore replace any number of factors,
+paying the sum of their costs. In particular it applies when the
+other factors include arbitrary outputs of such constructions.
+\newpage
+\ntitle{Compressing independent copies}\label{sec:compress}
+
+For a signed measure $\sigma$ of mass zero and a probability $\mu$
+of finite support containing its support, write
+\[
+           \|\sigma\|_{\mu,2}^2
+               =\sum_{x\in\supp\mu}\frac{\sigma(x)^2}{\mu(x)} .
+\]
+Combining equal outcomes can only decrease this quantity, by
+Cauchy--Schwarz. The following lemma is the main step. In it the
+calculations take place on arbitrarily many positions before
+choosing the size $n$ of a column test.
+
+\begin{lemma}\label{lem:decomp}
+Let $X$ be one of the one-row letters. For every $\eta>0$ the
+difference $\del X$ can be written as the sum of
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item two fixed multiples of measures $\mu-\un$,
+\item at most two signed measures $\sigma$ of mass zero, each with
+\begin{equation}\label{eq:small}
+              \sqrt{d(\mu)}\,\|\sigma\|_{\mu,2}\le\eta
+\end{equation}
+for a law $\mu$ of \S\ref{sec:eval},
+\item a finite linear combination of $[A]\del Y\del Y$.
+\end{enumerate}
+All the laws in \textup{(i)} are also of \S\ref{sec:eval}. Every
+$Y$ in \textup{(iii)} has positive mass in one such law and $A$
+is a fixed power of $Y$. The initial letters used in all these
+constructions belong to the fixed list $\EE$.
+\end{lemma}
+
+The reason for the last term is elementary. If a relation $Y$ has
+rank very close to one, then many independent copies still have
+joint rank bounded away from zero. The first difference for their
+product represents many times the first difference for $Y$, up
+to terms of order two. This gains the factor needed in
+\eqref{eq:small}.
+
+\begin{proof}
+Put $t=r_X$. We can omit $t=1$. Realize $X$ as an output of a
+fixed presentation by taking the kernel of its equation matrix,
+then the visible image, keeping the other outputs. Denote the
+initial total rank by $D$ and the law on the outputs by $\mu_0$.
+
+Take $N$ disjoint copies of this calculation. Regroup the $N$
+chosen copies of $X$ and map them by an integer matrix $P$ of
+size $m$ by $N$, with $m=\lfloor tN\rfloor$. We may arrange
+\begin{equation}\label{eq:comp}
+ \|P\|_{\op}\le N^3,\qquad
+       r(\ker P|_{\oplus X_i})=O(\sqrt N),\qquad
+       m-r(P(\bigoplus X_i))=O(\sqrt N).
+\end{equation}
+
+\newpage
+To prove this, the rank of the image is the expected ordinary rank
+of $P$ on a random set of columns chosen independently with
+probability $t$. Indeed, keep the last column $v$ and call the
+image of the others $F$. For $v\ne0$, its increment is
+\[
+       t-r(X_N\cap v^{-1}F)=t(1-r(v^{-1}F)).
+\]
+This is $t$ times the increment with a full input. It uses
+independence for an arbitrary generated inverse image. Induct,
+allowing constant full columns throughout. Zero columns cause
+no change. No simultaneous splitting of unrelated marks is used.
+
+For each fixed subset of size $j$ choose a minor of size
+$\min(j,m)$. Give the entries independent uniform values in
+$\{1,\ldots,N^2\}$. The determinant of the minor is a nonzero
+polynomial of degree at most $N$, hence vanishes with probability
+at most $1/N$ by the polynomial zero bound. The mean rank loss
+against $\min(j,m)$ is at most one. Since the binomial count
+has mean $tN$ and variance $Nt(1-t)$, averaging over matrices
+gives \eqref{eq:comp} for a fixed choice of $P$.
+
+Split the kernel and image into one-row outputs by successive
+coordinate projections. Write the new law as $\mu_1$, including
+the other outputs of $\mu_0$. Among the new pieces put in a list
+$\BB$ all kernel pieces and the image pieces of rank less than
+$1-N^{-1/4}$. Put the remaining image pieces in $\RR$. Write
+$q_j$ for the rank of a piece $Y_j$ and omit zero ranks.
+By \eqref{eq:comp},
+\begin{equation}\label{eq:bad}
+             \sum_{j\in\BB}q_j=O(N^{3/4}),\qquad
+             \sum_{j\in\RR}q_j\le N.
+\end{equation}
+In fact each excluded image coordinate uses up at least
+$N^{-1/4}$ of the total deficiency. Use all $m$ projections
+including those of rank zero in counting this deficiency.
+Only one matrix of polynomial size has been added to the cost, so
+$d(\mu_1)=O(1+\log N)$. Subtracting the laws before and after the
+map gives the exact equality
+\begin{equation}\label{eq:update}
+ \del X=\frac{D}{t}(\mu_0-\mu_1)
+       +\sum_{j\in\BB}\frac{q_j}{Nt}\del{Y_j}
+       +\sum_{j\in\RR}\frac{q_j}{Nt}\del{Y_j}.
+\end{equation}
+The first term has the form \textup{(i)}. For the second, use
+$\mu=(\mu_1+\un)/2$. The positive summands use atoms of mass
+at least $q_j/(2ND)$ before combining equal outcomes.
+The squared norm of the second term is
+$O(N^{-1}\sum_{j\in\BB}q_j)=O(N^{-1/4})$, including its
+subtraction at $1$. Thus \eqref{eq:small} follows for large $N$.
+\newpage
+Take $L=\lfloor N^{1/4}\rfloor$ independent copies of the whole
+calculation for $\mu_1$. For each $j\in\RR$ take the kernel of the
+successive differences on the $L$ copies of $Y_j$. Projection of
+that kernel onto the first coordinate gives the one-row product
+$Y_j^L$. Keep all complementary outputs. The standard difference
+matrix has norm at most two. In the new law $\mu_2$,
+\begin{equation}\label{eq:powers}
+ d(\mu_2)=O(1+\log N),\qquad
+ \text{the occurrence of }Y_j^L\text{ has mass }\frac{q_j^L}{LND}.
+\end{equation}
+The powers $q_j^L$ are bounded below by an absolute positive
+constant for large $N$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+   box/.style={draw=ink,rounded corners=2pt,align=center,inner sep=6pt,font=\small},
+   arrow/.style={->,ink,line width=.65pt}]
+\node[box] (A) at (0,0) {$N$ copies of $X$\\rank $Nt$};
+\node[box,fill=mist] (B) at (4.4,.85) {kernel and small coordinates\\total rank $O(N^{3/4})$};
+\node[box] (C) at (4.4,-.85) {large coordinates $Y_j$\\rank $q_j\ge1-N^{-1/4}$};
+\node[box,fill=mist] (D) at (9.6,-.85) {one product $Y_j^L$\\for each $j$};
+\draw[arrow] (A.east) -- ++(.34,0) |- (B.west);
+\draw[arrow] (A.east) -- ++(.34,0) |- (C.west);
+\draw[arrow] (C.east) -- node[midway,above,font=\scriptsize] {$L$ copies} (D.west);
+\node[anchor=south,align=center,font=\footnotesize,text=sea] at (9.6,.38)
+{$q_j^L$ stays positive\\uniformly in $N$};
+\end{tikzpicture}
+\end{center}
+
+Replace the last term of \eqref{eq:update} by
+\[
+                        \sigma=\sum_{j\in\RR}
+                         \frac{q_j}{NtL}\del{Y_j^L}.
+\]
+It satisfies, for $\mu=(\mu_2+\un)/2$,
+\[
+ \|\sigma\|_{\mu,2}^2
+       \le 2\sum_{j\in\RR}\left(\frac{q_j}{NtL}\right)^2
+                  \frac{LND}{q_j^L}
+              +2\left(\sum_{j\in\RR}\frac{q_j}{NtL}\right)^2
+       =O(1/L).
+\]
+This proves \eqref{eq:small} for the replacement. Its error has
+the required form \textup{(iii)} by the polynomial identity
+\[
+           z^L-1-L(z-1)=(z-1)^2\sum_{i=0}^{L-2}(L-1-i)z^i .
+\]
+Each $Y_j$ has positive mass in $\mu_1$. This proves the lemma.
+\end{proof}
+
+All copies in this proof were independent copies of \emph{whole
+presentations}. Inside each copy, a repeated variable or cut stays
+the same. In particular \eqref{eq:powers} does not follow from a
+rule multiplying marginal probabilities within one presentation.
+
+For a normalized elementary letter $E$ the analogous decomposition
+is immediate, since $[E]$ itself is an allowed law. The need for
+the second step of the proof arises only for arbitrary one-row
+relations.
+\newpage
+\ntitle{Smoothing a signed difference}\label{sec:smooth}
+
+The next estimate concerns convolution of measures on any
+commutative monoid. It is important to dominate the error
+\emph{as a measure}. A bound on its total mass alone could require
+a bound for a word made of many auxiliary outputs, for which the
+tests have supplied no price.
+
+\begin{lemma}\label{lem:sigma}
+Let $\mu$ be a probability of finite support and $\sigma$ a signed
+measure of mass zero supported there. Given $0<\delta<1$, for
+all sufficiently large $k$ there is a positive measure $T_k$ with
+\[
+  0\le T_k\le\mu^k,\qquad
+  \|T_k\|_1\ge1-\delta,\qquad
+  |\sigma T_k|\le
+       \frac{C_\delta\|\sigma\|_{\mu,2}}{\sqrt k}\,\mu^{k+1}.
+\]
+The constant $C_\delta$ depends only on $\delta$. The starting
+value of $k$ can depend on the law.
+\end{lemma}
+
+\begin{proof}
+Normalize $\|\sigma\|_{\mu,2}=1$, omitting the trivial zero case.
+Under $\mu$, the density $s=\sigma/\mu$ has mean zero and second
+moment one. Take independent samples with scores $s_i$. For a
+sample of size $k$ give its product the weight
+\[
+             \psi\left(\frac{\sum s_i}{\sqrt k}\right)
+                    \chi\left(\frac{\sum s_i^2}{k}\right).
+\]
+Here $0\le\psi,\chi\le1$ are Lipschitz. Choose $\psi=1$ on
+$[-M,M]$, zero outside $[-M-1,M+1]$, with $M$ so large that
+$1/M^2<\delta/2$. Choose $\chi=1$ on $[0,2]$, zero above three.
+Use linear transitions. This gives $T_k$. Its mass bound follows
+from Chebyshev's inequality and the law of large numbers.
+
+On $k+1$ samples let $F_i$ be this weight with sample $i$
+omitted. By symmetry $\sigma T_k$ is the pushforward by product
+of the signed density $\sum_i s_i F_i/(k+1)$ against the ordinary
+product probability. Let $F$ use all samples with the same
+denominators $\sqrt k,k$. The term $F\sum_i s_i/(k+1)$ is at most
+$(M+1)/\sqrt k$ in absolute value. If any weight is nonzero,
+$\sum_i s_i^2\le3k+\max |s|^2\le4k$ for large $k$. Consequently
+\[
+ \frac{\sum_i |s_i|\,|F_i-F|}{k+1}
+ \le \frac{1}{k+1}\left(\frac{\sum_i s_i^2}{\sqrt k}
+                       +\frac{\sum_i |s_i|^3}{k}\right)
+ \le \frac8{\sqrt k}
+\]
+once $\max |s|\le\sqrt k$. If every weight vanishes the estimate is immediate. This
+proves the claimed pointwise domination after pushforward.
+\end{proof}
+
+\newpage
+For a difference of the form $\mu-\un$ one can do better.
+The probability
+\[
+              V_k=\frac1k\sum_{j=0}^{k-1}\mu^j
+        \quad\text{satisfies}\quad
+              |(\mu-\un)V_k|\le(\mu^k+\un)/k .
+\]
+This is the telescoping average. We will apply it to the first
+terms in Lemma~\ref{lem:decomp}.
+
+\paragraph{Accounting convention.}
+A product of $k$ laws from \S\ref{sec:eval} has cost the sum
+of their $d$'s. A probability mixture of such products can use
+the maximum cost of its terms. In particular $V_k$ has cost at
+most $k d(\mu)$. These are upper bounds for use in
+\eqref{eq:control}. A product of cost $b$ uses at most $b$ initial
+letters after replacement and adds at most $b$ to the answer.
+A fixed atom having positive mass in one such law can be dominated
+by a constant times that law.
+
+\begin{lemma}\label{lem:res}
+Fix the certificate and the two lists. For any $\epsilon>0$
+and $0<\delta<1$, for all sufficiently large $s$ there is a
+positive measure $T$ of mass at least $1-\delta$, dominated by a
+probability of cost at most $\delta s$, such that
+\begin{equation}\label{eq:Z}
+          |ZT|\le \frac{\epsilon}{s}\,\nu
+\end{equation}
+for a probability $\nu$ of cost at most $\delta s$. All the
+probabilities used in these dominations are mixtures of products
+of a \emph{fixed finite} collection of laws as above. In particular
+the physical positions required for a term of any calculation,
+including its replacements, are at most $C_*s$ for a fixed $C_*$.
+\end{lemma}
+
+\begin{proof}
+Expand each $\del{X_l}$ in \eqref{eq:alt} into differences for its
+letters by using $\del{AB}=\del A+[A]\del B$, and likewise for
+$\del{Y_l}$. Thus $Z$ is a fixed finite sum of terms
+$c[W]\del X\del Y$ where $W$ is a word in the chosen lists and
+$X,Y$ are individual letters. Give each occurrence of a difference
+its own averaging factors, even if the letters coincide. It
+suffices to explain the construction for one occurrence $\del X$.
+
+Reserve a positive fraction $\alpha$ of $s$ for each of the
+following five operations, choosing $\alpha$ sufficiently small
+in terms of $\delta$ and the \emph{original} number of occurrences.
+These operations are the two telescoping averages, the two
+averages for small signed measures, and a final group of averages
+for all the quadratic terms. Give each of the first four a mass
+loss allowance at most $\alpha$ and the last group the same total
+allowance. Take the decomposition of Lemma~\ref{lem:decomp} at
+$\eta>0$, to be set below.
+\newpage
+Use $k=\lfloor\alpha s/d(\mu)\rfloor$ copies of the corresponding
+law for each of the first four operations. For the first two use
+$V_k$. For the other two use Lemma~\ref{lem:sigma} at mass loss
+$\alpha$. Upon multiplication by the appropriate signed measure,
+the first two operations have a dominating probability times
+$O(1/s)$, including their fixed coefficients. Each of the next
+two has a dominating probability times at most
+\[
+        C_\alpha\sqrt{\frac{2d(\mu)}{\alpha s}}\,\|\sigma\|_{\mu,2}
+           \le C_\alpha\sqrt{\frac2\alpha}\,\frac{\eta}{\sqrt s}.
+\]
+The coefficient of $\eta/\sqrt s$ is independent of the chosen
+decomposition.
+
+Now divide the remaining cost and mass allowances of this
+occurrence among the finitely many quadratic terms. Give each
+$\del Y$ in each such term its own factor from
+Lemma~\ref{lem:sigma}. Use a law having positive mass at both $Y$
+and $1$, with the number of copies proportional to $s$ within its
+allowance. This gives a bound $O(1/\sqrt s)$ per difference, hence
+$O(1/s)$ for the pair. The fixed power $[A]$ in the term can be
+dominated by a fixed multiple of a product of the same laws.
+Here the constants are allowed to depend on the decomposition.
+All extra costs from adding a copy of a law in a domination or
+from fixed shifts are $O(1)$ as $s$ increases.
+
+Multiply the positive averaging factors for this occurrence.
+When distributing $\del X$ over its decomposition in the group
+of signed measures, use the appropriate bound just proved for the
+term under consideration. Dominate all unused factors by their
+original probabilities. Thus the product with $\del X$ is bounded
+in absolute measure by a probability times
+\begin{equation}\label{eq:first}
+               C'_\alpha\,\eta/\sqrt s+O_\eta(1/s).
+\end{equation}
+One takes a probability mixture with weights proportional to
+the separate bounds. The constants in the second term may also
+depend on $\alpha$ and the fixed data.
+
+Take $T$ to be the product over occurrences. Mass losses add as
+upper bounds. In each term of $ZT$ use \eqref{eq:first} twice,
+and bound the fixed shift $[W]$ by a constant times a product of
+laws. The constant here is independent of $\eta$, since every
+original letter has a fixed presentation. We thus get a probability
+times $C''_\alpha\eta^2/s+O_\eta(s^{-3/2})$. First choose
+$\alpha$ so the costs and mass losses use at most half the
+respective budgets before the $O(1)$ extra costs. Then choose
+$\eta$ small, then $s$ large. This proves \eqref{eq:Z}.
+For these choices all the presentations are fixed. There are only
+$O(s)$ samples and shifts in a product, which proves the position
+bound as well.
+\end{proof}
+
+\newpage
+\ntitle{The conclusion}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Given a degree, take $B$ at least the maximum of $a(U)$ on $\UU$.
+The product law and the elementary calibration bound $f(R)$ by
+$c(R)$. Iterating the column inequality for $h=f+L$ with a vanishing
+extra covariance gives \eqref{eq:test} with $e_n=0$, as in \old.
+
+Conversely, suppose the tests hold but the degree does not exist.
+Use \eqref{eq:alt} and fix $C_0$ from Lemma~\ref{lem:finite}.
+Choose $0<\delta<1/2$ and $\epsilon>0$. Use
+Lemma~\ref{lem:res}, with $s=\lfloor n/C_1\rfloor$ for a sufficiently
+large fixed $C_1$. We take $n$ along the given lengths. Increase
+$C_1$ if necessary so that all terms, including the $s$ additional
+letters below, the fixed rules, and every cost replacement, fit on
+$n$ positions with at most $n$ initial letters. This is possible
+by the last assertion of the lemma. We still have $e_n=o(s)$.
+
+Every balanced inequality in the certificate survives translation
+by a fresh $W$ and evaluation at $a_n$. Indeed apply the same rule
+with this common factor on every state, keeping the original overlaps,
+then divide by $r_W$. In the resulting inequality the coefficients
+are exactly those in $v_j$. The permutation invariance in
+Lemma~\ref{lem:finite} makes it independent of the choices of
+fresh positions. Multiply the measure identity of \eqref{eq:alt}
+by the positive measure
+\[
+                   T\sum_{k=0}^{s-1}u^k v^{s-1-k}
+\]
+and evaluate. The first term telescopes, giving
+\begin{equation}\label{eq:finish}
+ s\|T\|_1\beta\le R\ev{a_n}{T(u^s-v^s)}
+         +\sum_{k=0}^{s-1}\ev{a_n}{ZT u^k v^{s-1-k}}.
+\end{equation}
+All the products used in bounding the right side have normalized
+covariance. Their $a_n$ are nonnegative by covariance order
+and the identity-metric lower bound.
+
+In the first term discard the subtraction and dominate $T$ by
+its probability from Lemma~\ref{lem:res}. Apply \eqref{eq:control}
+to its factors. What remains with $u^s$ is a mixture of purely
+elementary words. With $C_2=1+\max_{E\in\EE} C(E)$, the first
+line of the table gives
+\[
+             \ev{a_n}{T u^s}
+                 \le s\ev Cu+C_2\delta s+e_n .
+\]
+This is the only use of a sharp upper price on long words.
+\newpage
+In each summand of the last term of \eqref{eq:finish} first use
+\eqref{eq:Z}, then \eqref{eq:control}. The words left over may
+contain arbitrary one-row letters from the fixed lists. Use
+\eqref{eq:lin} to obtain
+\[
+  \left|\ev{a_n}{ZT u^k v^{s-1-k}}\right|
+       \le \frac{\epsilon}{s}
+           \left(C_0(s+\delta s)+\delta s+e_n\right).
+\]
+In particular $C_0$ is independent of every auxiliary relation
+introduced in the proof. This is the reason for the measure
+domination in Lemma~\ref{lem:sigma}.
+
+Divide \eqref{eq:finish} by $s$ and let $n$ increase. As
+$\beta>0$ the result is
+\[
+        (1-\delta)\beta\le R(\ev Cu+C_2\delta)
+                        +\epsilon\big(C_0(1+\delta)+\delta\big).
+\]
+The two small parameters were arbitrary. This contradicts
+\eqref{eq:alt}, proving existence. Applying the resulting degree
+and the presentation bounds of \old\ proves the final assertion
+about all words.
+\end{proof}
+
+\ntitle{A criterion using partial evaluations}
+
+For a proposed family of real log covolumes, the proof gives a
+version that does not use continuation columns. Suppose that on
+each finite list of names one has evaluations satisfying the balanced
+rules and positivity on one-row relations. Allow any fixed finite
+list of covariances on elementary letters and of generated one-row
+relations. It suffices that, on arbitrarily large finite sets of
+$n$ positions with permutation invariance, the following hold
+simultaneously up to length $n$.
+\begin{enumerate}
+\item On products of elementary letters the excess of $a_n$ above
+the sum of \eqref{eq:cal} is at most $o(n)$.
+\item On products of one-row relations at the identity one has
+$a_n(W)\le B\,\operatorname{length}(W)+o(n)$, with $B$ fixed for the
+lists.
+\end{enumerate}
+Here each evaluation must cover all generated states over the
+chosen names on those positions. The proof starts with
+Lemma~\ref{lem:alternative}, uses the direct sum argument for
+\eqref{eq:lin}, and continues from \eqref{eq:cost}. In particular
+one can use different evaluations at different lengths. No
+compatibility with products is assumed for the evaluations
+themselves.
+
+\paragraph{Example.}
+Take any two cuts $U,V$ on the same positions and let $X$ consist
+of those $z$ for which $z=x-y$ with $x\in U$, $y\in V$ and
+$2x+3y\in W$ for a third cut $W$. The second test permits
+\emph{any} bound $Bk$ per unit of rank on products of $k$ such
+relations, with $B$ uniform over the chosen finite list. It does
+not require finding an optimal real metric on the witness
+variables. In contrast the first test uses the specific value
+\eqref{eq:cal} even when the real covariance couples different
+cuts.
+
+\paragraph{Limits of the result.}
+There is no assertion that a large constant $B$ can be obtained
+merely by writing down a finite presentation of each factor.
+For small rank, one needs control proportional to the rank of the
+\emph{product}. The two rows of the price table are used in a
+common comparison. Separate estimates made in unrelated contexts
+would not give the common $a_n$ in \eqref{eq:finish}.
+\end{document}
