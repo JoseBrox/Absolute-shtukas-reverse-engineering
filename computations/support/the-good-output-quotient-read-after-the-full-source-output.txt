@@ -1,0 +1,5 @@
+balanced added whole-source words 5350 weighted tally 1100627968 norm-gap lower bound 35700612057/17179869184
+spectator order (0, 1, 2, 3) holdout comparisons 11/13 -1 normalized energy sum 159383552/531441 pre/post gap lower bound 4782969/420872192
+spectator order (0, 1, 3, 2) holdout comparisons 5/7 -1 normalized energy sum 109051904/531441 pre/post gap lower bound 4782969/333971456
+spectator order (0, 3, 1, 2) holdout comparisons 8/13 -3/4 normalized energy sum 109051904/531441 pre/post gap lower bound 2678994081/294876348416
+ordinary preimages verified on all local factors; both real gaps strict
