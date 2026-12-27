@@ -2,6 +2,8 @@
 
 **AP-007.24t.** Paper proof. We reduce the unrestricted comparison on the original marks to an upper bound for a family of three-site tensors. The coefficients in the new test are specified by **one vector and the multiplication table of a symmetric group**. The vector can always be taken to be a pure tensor. At the third site the product of two group elements and the transformed vector are kept together.
 
+**Status after [AP-007.29s](the-exact-cost-of-a-permutation-marker.md).** The proposed geometric upper bound (3), including its averaged form with both error allowances, is false on the symmetric-group reduction below. The reduction and its already-proved comparison statements remain useful; this does not refute the arithmetic determinant inequality.
+
 ## 1. Statement
 
 Use the notation of [24d §1](paying-for-the-information-at-each-end.md#1-conditional-entropy-criterion). Thus $B$ has $m$ rows and full row rank, $a$ is a mean of column basis indicators, $\rho_i=a_i/m$, $I=H_{\rm Sh}(\rho)$, $R=\log m$, $D=I-R\ge0$. Use signed readings, arbitrary recodings, the common price laws and any finite prime set containing the denominator primes. In the notation there the excess per row is
