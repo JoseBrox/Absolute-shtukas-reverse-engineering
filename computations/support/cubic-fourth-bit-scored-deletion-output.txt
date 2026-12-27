@@ -1,0 +1,5 @@
+same sixteen-letter middle: true fresh and ordinary signals; divided terminal read = 1 at depths 1..18
+same uniform word count: retained squared norm 9/2, odd squared norm 11/8
+one-sided rank discrepancy: (0.044728093755, 0.044728093756)
+minimum full retained-score event disagreement: (0.089456187511, 0.089456187512)
+actual switch excess at the equal shift: (0.332141235133, 0.332141235134)
