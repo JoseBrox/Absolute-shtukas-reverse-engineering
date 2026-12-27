@@ -44,7 +44,7 @@ The first two conditions alone are exactly the weaker additive criterion. This p
 
 ## 4. Immutable sources and reading scope
 
-- Official Louis Sernau release, repository lsernau/abc-lean, commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16:
+- Luke Sernau’s readable rewrite of the Lean proofs of Alpöge et al., repository `lsernau/abc-lean`, commit `6b1a33c1a32933e35fb9584b09ac00f74f4eea16`; see the [source’s attribution](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/README.md#L5-L6):
   - https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/LFunction/Artin/Frobenius.lean#L40-L79 — c6f67aa08098cb6d3e106d07b611043d71f2232c, convention, fixed-place arithmetic Frobenius and inertia; same file #L121-L126, exact log-norm coefficient.
   - https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/LFunction/Artin/PrimeSums.lean#L67-L84 — 58d3cef559011734d0a34611ef541efe11808717, actual prime-side estimate uses the named coefficient and powers. No such inequality is imported for the new native diagram.
   - https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Padic/Ring/WittVector.lean#L39-L64 — 9411fc4724065ab9728b2904ae723c406b6b75f2, compatible ring maps, arithmetic Frobenius lift, Teichmüller map uniqueness.
