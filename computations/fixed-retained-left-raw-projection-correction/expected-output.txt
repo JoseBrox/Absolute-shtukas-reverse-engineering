@@ -1,0 +1,4 @@
+signed CQ matrix Gram determinant 8; negative unit-column determinant 1
+retained actual address and one-column direction controls 21
+exact projected-kernel/rank-subtraction/intrinsic-tail controls 672
+scope: algebra and address checks only; no native normalized prime values or moving summed bound
