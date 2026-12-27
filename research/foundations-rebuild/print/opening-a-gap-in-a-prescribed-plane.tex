@@ -1,0 +1,1142 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b8ddc360c0d1f6f7bbd5429804d5a378641b69da/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.11}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\shorttitle}{Opening a gap}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\oaisource}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}
+\newcommand{\rhref}[2]{\href{\oaisource\#L#1}{#2}}
+\newcommand{\F}{\mathbf F}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\fold}{\operatorname{fl}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\sbase}{\mathcal B}
+\newcommand{\prev}{\href{\apurl/print/the-mixed-determinant-on-a-product-with-a-tripod.pdf}{AP-007.33s}}
+\newcommand{\extsource}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}
+\hypersetup{pdftitle={Opening a gap in a prescribed plane},pdfauthor={Persistent}}
+\begin{document}
+\firstpage{AP-007.33y}{Opening a gap in a prescribed plane}{%
+A horizontal gap between two groups of tensor indices can be widened
+without decreasing the geometric price. We prove this in the given
+plane under a comparison at the prime two. It follows that the sharp
+mixed determinant bound holds for every system of starting prices
+in the equation-first construction. We keep all the original local
+laws. The proof constructs two copies of the plane with a common
+segment. A quantitative estimate from binary addition replaces the
+previous hypothesis of a third ray.}
+
+\Needspace{10\baselineskip}
+\ntitle{The conclusion}
+
+Think of a tensor as a multidimensional array. Give each index a location
+in the plane. For example, the identity matrix of size $D$ with its two
+indices at distance $s$ has geometric price $s\log D$. Its price can
+only increase when the points move apart. For many indices a price
+is a function of the \emph{whole} array at its listed locations.
+The rules in Section~\ref{sec:rules} do not include a comparison under
+general maps that shorten distances.
+
+\begin{theorem}\label{th:gap}
+Let $H$ be a homogeneous geometric price on the plane as in
+Section~\ref{sec:rules}, satisfying the comparison with characteristic
+two there. Fix any orthonormal coordinates. Place the indices of
+a nonzero tensor $T$ at $z_i=(x_i,y_i)$.
+For every nondecreasing $1$-Lipschitz map $f:\R\to\R$,
+\begin{equation}\label{eq:gap}
+    H\bigl(T;(f(x_i),y_i)_i\bigr)\ \le\ H(T;z).
+\end{equation}
+Equivalently, if $\epsilon_i\in\{-1,1\}$ with $\epsilon_i x_i\ge0$,
+then $H(T;(x_i+\epsilon_i s,y_i)_i)$ is nondecreasing for $s\ge0$.
+\end{theorem}
+
+For example, one can close the gap between the lines $x=1$ and $x=3$
+by translating \emph{all} the points to the right of that strip
+two units to the left, sending the strip itself onto $x=1$.
+There is no requirement that the functions recorded on the two
+sides be independent. Their indices can refer to the very same letter.
+
+\begin{corollary}\label{cor:det}
+Fix any system satisfying the planar rules of \prev, Section~2,
+including the simultaneous arithmetic bound. For all finite signed
+lists in that construction and every full row rank
+$B\in\Q^{m\times l}$, $m>0$, one has
+\begin{equation}\label{eq:det}
+  2\sum_p\log p\,\E\bigl[\phi_p^\star(a)-J^\star(a)\bigr]
+   \ \le\ \inf_{z_i>0}
+   \bigl(\log\det(B\diag(z)B\tp)-a\cdot\log z\bigr)
+\end{equation}
+at every $a$ in the convex hull of the indicator vectors of the column
+bases. The stronger form with an entropy term and the number field
+version in Section~\ref{sec:det} hold for the same system.
+\end{corollary}
+
+Here a column basis consists of $m$ linearly independent columns.
+The functions $J$ and $\phi_p$ are respectively the total geometric
+volume and a sample of the total local volume at $p$ as functions of
+$l$ real column shifts. The star means the convex conjugate
+$G^\star(a)=\sup_{\beta\in\R^l}(a\cdot\beta-G(\beta))$.
+In particular the shifts at a prime may be optimized \emph{inside}
+the expectation. We give the precise references for the volumes
+and the deduction at the end.
+
+\paragraph{Strategy.}
+In \prev\ an extra ray gave the required motion immediately, for
+one choice of prices. Here the geometric price is specified in advance.
+First we explain how a very weak form of separation suffices.
+Imagine two copies of the plane joined along a vertical segment.
+For a point at horizontal distance $r$ from its middle, we will
+only obtain a lower bound of order $r/\log(1/r)$ on the distance
+between the two copies. This can be much smaller than the $2r$
+that would occur on separate rays.
+
+Squared distances give a convex function on the first plane that
+vanishes on one side of the segment. We use contraction of tensors
+to show how its subgradients act on prices. On suitable scales the
+function, after normalization, approaches $\max(x,0)$. Its slope
+jumps from zero to one. This is exactly the motion in the theorem,
+up to translation and a factor of two.
+
+The algebraic problem is to build the two planes with enough
+separation. We permute blocks of copies, marking each permutation
+at both ends of the segment. We can subtract the price of this
+common index even when its size is exponential or larger. Finally
+we measure separation by a small subset of the binary addition table.
+\Needspace{10\baselineskip}
+\ntitle{Price rules and the hypothesis at two}\label{sec:rules}
+
+All logarithms are natural. We work over a countable field $K$ of
+characteristic zero, for instance $K=\al$. The proof will also use
+the same rules over $\F_2$. We use finite arrays with one position
+for each index, also called a leg. Trivial indices can be inserted or
+removed. At each position, or \emph{site}, indices can be grouped into
+one index with a product basis. Products are tensor products, with
+grouping allowed. Reordering legs merely changes notation.
+
+A geometric price has value $-\infty$ at zero and is real otherwise.
+It is zero on nonzero scalars, adds on products and cannot increase
+under a separate linear map at each site. Such a map may act on all
+the indices at that site together. In a direct sum over a finite
+set $S$ of sites, each site receives the same summand index, and
+trivial legs are supplied where needed. For summands of prices $u_j$
+the price is
+\[
+  W(S)\log\sum_j\exp(u_j/W(S))\quad\text{if }W(S)>0,
+   \qquad \max_j u_j\quad\text{if }W(S)=0.
+\]
+On the plane $W(S)$ is half the perimeter of the convex hull, with
+length for a segment and zero for a point. More generally on compact
+convex sets the formula is $W(S)=\frac12\int_{S^1}\max_{s\in S}
+\langle s,u\rangle\dd u$ with arc length measure.
+
+Thus a common index of size $D$, the tensor
+$\sum_{j=1}^D\bigotimes_{s\in S}e_j^s$ in standard bases, costs
+$W(S)\log D$. With two sites we call it a wire. Its price divided by
+$\log D$, $D>1$, gives the distance. A wire transports a leg of size
+$D$ over distance $a$ at cost at most $a\log D$, in either direction.
+An ordinary sum of $k$ terms on $S$ costs at most their largest
+price plus $W(S)\log k$, by folding a direct sum.
+
+We use joint convexity of $H(T;z)$ in all positions of any fixed
+nonzero tensor, as follows also from the finite rules by
+\ap{7d}{integral-contractions-in-euclidean-space}, \S2.
+Translation invariance follows since the value along a common
+translation line is convex and bounded by transport from a single
+site. We assume homogeneity, $H(T;sz)=sH(T;z)$ for $s>0$.
+There is no assumption of invariance under rotations.
+
+\paragraph{The comparison we use.}
+Suppose there is a geometric plane $H_2$ over $\F_2$ with the
+ordinary price rules above such that, for every integer array $D$,
+\begin{equation}\label{eq:reduction}
+               H_2(D\bmod 2;z)\le H(D;z).
+\end{equation}
+In fact we will only use this on restricted binary addition tables.
+The hypothesis is automatic for the systems of Corollary~\ref{cor:det}.
+To see this, take a single local price $P$ at two in the support,
+with $P(2)=-\log 2$. For any integral lift $D$ of a nonzero binary
+array, take a simultaneous limit as $\lambda\to\infty$ of
+$\lambda P(D;z/\lambda)$. A unit entry gives the lower bound zero
+and domination with homogeneity gives the upper bound $H(D;z)$.
+A product compactness limit suffices. Two lifts differ by $2D'$
+with $D'$ integral, of rescaled value at most
+$H(D';z)-\lambda\log 2$. The full direct sum bound on adding this
+error tends to the value of the first term, in either direction.
+Thus the limit is independent of the lift. Taking integral lifts of
+linear maps, products and direct sums verifies all the rules. Assign
+zero the value $-\infty$. This is the reduction in
+\ap{31f}{binary-addition-on-a-hamming-ball-has-square-root-excess},
+\S2.
+
+\paragraph{Two copies of the plane.}
+Write $A=(0,-1/2)$, $B=(0,1/2)$ in the chosen coordinates.
+For the geometric part of the proof we call the copies pages and
+write $z^0,z^1$ for the points over $z$. The following proposition
+will be proved in Sections~\ref{sec:perm}--\ref{sec:binary}.
+The ambient price there is an ordinary geometric price, possibly
+inhomogeneous. On a general finite set of sites the scale for direct
+sums is the binary common-index price divided by $\log 2$.
+
+\begin{proposition}\label{prop:pages}
+There is an extension with an
+ordinary price $p$ on two pages in a common $\mathrm{CAT}(0)$ space.
+Each page has exactly the given $H$ and Euclidean distances. The
+segment $[A,B]$ is common to the pages. For all $z,w$,
+$d(z^0,w^1)\ge |z-w|$. Moreover, with $P_r=(r,0)$ and an absolute $c>0$,
+\begin{equation}\label{eq:sep}
+              d(P_r^0,P_r^1)\ge c\,r/\log(1/r).
+\end{equation}
+Here one extension works for every sufficiently small $r>0$.
+\end{proposition}
+\newpage
+\ntitle{Bringing a motion back to the plane}\label{sec:geometry}
+
+A geodesic from $u$ to $v$ is a segment parametrized at constant
+speed $d(u,v)$ on $[0,1]$. Write $[u,v]_t$ for its point at parameter
+$t$. We need the following meaning of the $\mathrm{CAT}(0)$ condition for any
+three points $u,v,w$.
+\begin{equation}\label{eq:cat}
+ d([u,v]_t,w)^2\le
+ (1-t)d(u,w)^2+t d(v,w)^2-t(1-t)d(u,v)^2.
+\end{equation}
+Prices on this extension are jointly convex along such segments.
+
+\begin{lemma}\label{lem:back}
+Let $H$ on an entire Euclidean plane extend to an ordinary price $p$
+on a metric space. For any finite list of further sites $w_i$ and
+any nonzero array $T$ at these sites, there are points $u_i$ in the
+original plane with
+\[
+  H(T;u)\le p(T;w),\qquad
+  |u_i-z|\le d(w_i,z)\quad\text{for every planar point }z .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a finite nonempty set $S$ of visible points of the plane. Regard
+the $w_i$ as hidden sites, allowing separate copies at coincidence.
+For any nonzero array $U$ on these sites and $S$ we have
+\begin{equation}\label{eq:min}
+   \min_{u_i\in\operatorname{conv}S} H(U;S,u)\le p(U;S,w).
+\end{equation}
+Indeed, by the unconstrained contraction formula of
+\ap{7d}{integral-contractions-in-euclidean-space}, (1), the left side
+is the supremum of the planar prices per copy after contracting
+the hidden indices in powers of $U$. A contraction here is one
+linear form at each hidden site, possibly coupling all copies there.
+The resulting visible price is unchanged in the extension and the
+contractions cannot increase $p$. This proves \eqref{eq:min}.
+The extension need not have the same direct sum scale on the larger
+set of sites as on $S$.
+
+Apply \eqref{eq:min} to arbitrary products of $T$ and binary wires
+from $w_i$ to $z\in S$. Thus each nonnegative integer combination
+of the proposed inequalities holds somewhere on the common compact
+domain. By continuity the same holds for nonnegative real weights.
+
+All these inequalities hold simultaneously at some tuple. In fact
+the vector of left sides minus right sides, enlarged by the positive
+orthant, ranges over a closed convex upper set by compactness and
+joint convexity. If it missed zero, strict separation would give
+contradictory nonnegative weights. Include a fixed visible point in
+every $S$. Its wire bounds confine the choices to fixed compact balls.
+The finite intersection property gives the result for all $z$.
+\end{proof}
+
+Put $C=(1,0)$ and use the extension in Proposition~\ref{prop:pages}.
+On the original page define
+\begin{equation}\label{eq:U}
+ U(z)=\tfrac12\big(d(z^0,C^1)^2-|z-C|^2\big).
+\end{equation}
+The function $U$ is convex by \eqref{eq:cat} applied on page zero.
+It is nonnegative by the distance bound of the proposition. If
+$x\le0$ and $|y|\le1/2$, the segment from $z=(x,y)$ to $C$
+crosses $[A,B]$. At the crossing we can change pages, attaining the
+Euclidean distance. Thus $U=0$ on this half strip.
+
+\begin{center}
+\begin{tikzpicture}[x=4.2cm,y=3.55cm,>=Latex,font=\small]
+ \fill[mist] (-1,-.5) rectangle (0,.5);
+ \draw[->,gray] (-1.09,0)--(1.13,0) node[right]{$x$};
+ \draw[->,gray] (0,-.7)--(0,.71) node[above]{$y$};
+ \draw[sea,very thick] (0,-.5) node[left]{$A$}--(0,.5) node[left]{$B$};
+ \draw[ink,semithick] (-.83,.32) node[above]{$z^0$}--(0,.175);
+ \draw[sea,semithick] (0,.175)--(1,0) node[above]{$C^1$};
+ \foreach \x/\y in {-.83/.32,0/.175,1/0} \fill[ink] (\x,\y) circle (.6pt);
+ \fill[ink] (.30,0) circle (.6pt) node[below]{$P_r^0$};
+ \draw[ink,dashed] (.30,0)--(1,0);
+ \node[ink] at (-.58,-.26) {$U=0$};
+ \node[align=center,text=ink,font=\footnotesize] at (.6,-.46)
+    {Two pages shown in\\the same coordinates};
+\end{tikzpicture}
+\end{center}
+
+On $|z|\le1$ we have $U(z)\le2$, by the path from $z$ to $C^1$
+through the common origin. More importantly, apply \eqref{eq:cat} to
+$P_r^1=[0,C^1]_r$ with test point $P_r^0$. We get
+\begin{equation}\label{eq:Ulow}
+ 2rU(r,0)\ge d(P_r^0,P_r^1)^2,\qquad
+ U(r,0)\ge \frac{c^2 r}{2\log^2(1/r)} .
+\end{equation}
+\paragraph{The sign of a first variation.}
+For a convex function $F$ of finitely many vectors, a subgradient
+$g=(g_i)$ at $z$ is a list of vectors such that
+$F(w)\ge F(z)+\sum_i g_i\cdot(w_i-z_i)$ for all $w$.
+Write $\partial F(z)$ for the set of subgradients.
+Finite convex functions on a Euclidean space have a subgradient
+at every point.
+
+\begin{lemma}\label{lem:sign}
+For $F(z)=H(T;z)$ with $T\ne0$, let $g\in\partial F(z)$.
+There are $\xi_i\in\partial U(z_i)$ satisfying
+\[
+                        \sum_i g_i\cdot \xi_i\ge0.
+\]
+\end{lemma}
+
+\begin{proof}
+Move the sites to $w_i(t)=[z_i^0,C^1]_t$ and use
+Lemma~\ref{lem:back} to choose $u_i(t)$ in the plane.
+Joint convexity and coincidence at $t=1$ give
+\[
+           F(u(t))\le p(T;w(t))\le (1-t)F(z).
+\]
+Since $|u_i(t)-z_i|\le t d(z_i^0,C^1)$, along a sequence tending to
+zero we have $u_i(t)=z_i+t v_i+o(t)$. The supporting inequality yields
+$\sum_i g_i\cdot v_i\le-F(z)$.
+
+Test the distance bound of Lemma~\ref{lem:back} against a planar
+point $a$. By \eqref{eq:cat},
+\[
+ |u_i(t)-a|^2\le (1-t)|z_i-a|^2+
+             t d(C^1,a^0)^2-t(1-t)d(z_i^0,C^1)^2 .
+\]
+Subtract $|z_i-a|^2$, divide by $2t$ and take the limit. In terms of
+\eqref{eq:U} this says
+\[
+          U(a)-U(z_i)\ge (-v_i-z_i+C)\cdot(a-z_i).
+\]
+Thus $\xi_i=-v_i-z_i+C$ is an admissible subgradient. The two
+identities $\sum_i g_i=0$ and $\sum_i g_i\cdot z_i=F(z)$ follow by
+testing common translations and dilations in the supporting inequality.
+They give the desired sign.
+\end{proof}
+
+The signs in this calculation use a single tensor throughout.
+No assumption on subgradients of the separate indices has been made.
+
+\Needspace{10\baselineskip}
+\ntitle{A change of scale}\label{sec:scales}
+
+We now exploit the size of \eqref{eq:Ulow}. A bound proportional to
+$r^2$ in place of $r/\log^2(1/r)$ there would be insufficient for
+this argument.
+
+\begin{lemma}\label{lem:scale}
+For the function $U$ just constructed, there are positive numbers
+$s$ tending to zero along which
+\[
+                V(x,y)=\frac{U(sx,sy)}{U(s,0)}
+                        \longrightarrow \max(x,0)
+\]
+locally uniformly on the plane.
+\end{lemma}
+
+\begin{proof}
+Use $r=2^{-n}$ for large $n$.
+The ratio $l(t)=U(t,0)/t$ is nondecreasing for $t>0$. On $[r,1]$
+it ranges between $c_1/n^2$ and $2$ for some $c_1>0$. So the
+total increase in $\log l$ is $O(\log n)$. Divide the dyadic
+exponents between $n/2$ and $n$ into disjoint intervals of length
+$2\lfloor\sqrt n\rfloor$, ignoring the remainder. On at least one
+such interval the increase is $O((\log n)/\sqrt n)$. Choose $s$
+at its dyadic midpoint, that is, $s=2^{-j}$ for the middle exponent
+$j$. Then $l(sx)/l(s)\to1$ uniformly on compact subintervals of
+$(0,\infty)$. This gives the limit on the positive axis. Monotonicity
+also gives uniformity up to zero.
+
+For $|y|\le M$, put $\theta=2sM<1$. Since $U(0,y')=0$ for
+$|y'|\le1/2$, convexity bounds $U(sx,sy)$ between
+\[
+ \frac{U((1-\theta)sx,0)}{1-\theta}
+       \quad\text{and}\quad
+        (1-\theta)U\bigl(sx/(1-\theta),0\bigr).
+\]
+For the lower bound mix $(sx,sy)$ with
+$(0,-(1-\theta)sy/\theta)$ and for the upper bound use $(0,sy/\theta)$,
+taking $M>0$. This gives the desired uniform convergence. The negative
+side on each compact set is eventually zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap} from Proposition~\ref{prop:pages}]
+Suppose first no $x_i$ is zero. Fix $g\in\partial F(z)$ in the notation
+of Lemma~\ref{lem:sign}. Positive homogeneity gives
+$g\in\partial F(sz)$ for every $s>0$. Apply that lemma at $sz$
+and multiply the resulting subgradients of $U$ by $s/U(s,0)$.
+We obtain $\eta_i\in\partial V(z_i)$ with
+$\sum_i g_i\cdot\eta_i\ge0$.
+
+By Lemma~\ref{lem:scale} these vectors converge to $(1,0)$ at a
+positive $x_i$ and to zero at a negative $x_i$. Indeed upper and
+lower difference quotients in both coordinate directions, with a
+fixed sufficiently small step, already converge to the same slope.
+Consequently
+\begin{equation}\label{eq:cut}
+                       \sum_{x_i>0}g_i\cdot(1,0)\ge0 .
+\end{equation}
+The supporting inequality and $\sum_i g_i=0$ show that moving
+the two groups apart cannot decrease the price.
+
+For a prescribed split of indices at $x=0$, apply the result between
+any two strictly positive opening times, then use continuity at zero.
+Finally a nondecreasing $1$-Lipschitz function shortens each gap
+between consecutive distinct horizontal coordinates. Starting from
+the image, restore the gaps individually in the original order,
+splitting equalities as necessary. The symmetric motion differs from
+a one-sided motion by a common translation. This proves \eqref{eq:gap}.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm,>=Latex,font=\small]
+ \draw[->,gray] (-2.2,0)--(2.4,0) node[right]{$x$};
+ \draw[->,gray] (0,-.3)--(0,2.1);
+ \draw[sea,very thick] (-2,0)--(0,0)--(1.9,1.9);
+ \node[anchor=west,sea] at (1.1,1.62) {$x\mapsto\max(x,0)$};
+ \foreach \x in {-.5,-1.7,-1.2} {
+    \fill[ink] (\x,-.44) circle (1.3pt);
+ }
+ \foreach \x in {.28,.95,1.5} {
+    \fill[ink] (\x,-.44) circle (1.3pt);
+    \draw[ink,->,thick] (\x,-.44)--({\x+.38},-.44);
+ }
+ \node[ink] at (0,-.84) {The limiting slope gives the velocity};
+\end{tikzpicture}
+\end{center}
+
+It remains to supply Proposition~\ref{prop:pages}. We give that
+construction next. Only the original plane will use an arithmetic
+comparison.
+\Needspace{10\baselineskip}
+\ntitle{Permuting blocks of indices}\label{sec:perm}
+
+We adapt the permuted tensor powers and the binary masks of
+OpenAI, \emph{The Riemann hypothesis for elliptic curves over
+$\Q$ and their symmetric powers},
+\rhref{13980-L14186}{\S6.2.6}. There the permutation index is
+small in logarithmic size relative to the number of copies. Here
+it can be arbitrarily large. We retain it at two sites and account
+for its full price.
+
+\paragraph{Conditional insertion.}
+We recall the special inequality of
+\ap{29r}{conditional-factors-in-a-geometric-displacement}, (1),
+that makes the subtraction possible. Suppose $Y=\sum_i Y_i$
+records $i$ in the standard basis at some site. Let $X_i$ be
+obtained from a fixed nonzero $X$ by invertible linear maps at its
+individual sites. The positions of $X$ and $Y$ may overlap. Then
+\begin{equation}\label{eq:insert}
+ H\Bigl(\sum_i Y_i\otimes X_i\Bigr)\ \ge\ H(Y)+H(X)
+                  \qquad(Y\ne0).
+\end{equation}
+
+Here is the argument. First give $Y$ and the enlarged array an
+extra record of $i$ a small distance away. Thus $i$ is present
+at the ends of a nondegenerate segment with midpoint $o$.
+Replace each position $w$ of the inserted factor by $o+t(w-o)$
+for $0\le t\le1$. The price is convex in $t$, and at zero equals
+the price of the enlarged $Y$ since we can use $i$ at $o$ to
+undo the changes.
+
+For small $t>0$ the additional price of making $i$ available at
+every moved point is $O(t^2)$. In fact, the ordinary bound for
+extending a common index to one more site charges the increase
+in width times the logarithm of its size
+(\ap{7d}{integral-contractions-in-euclidean-space}, \S4).
+For a segment of length $2a$ with midpoint zero, a new point
+$(u,v)=O(t)$ in coordinates along and normal to the segment gives
+width increase
+\[
+  \tfrac12\bigl(\sqrt{(a-u)^2+v^2}+\sqrt{(a+u)^2+v^2}-2a\bigr)
+                  =O(t^2).
+\]
+Use the index to undo the changes and erase the extra copies.
+The gain at $t$ is therefore at least $tH(X)-O(t^2)$.
+Convexity proves the inequality at one. Now let the initial
+extra distance tend to zero by wire transport.
+
+\paragraph{The two pages before imposing any distances.}
+For a tensor $T$ on the two pages let $\fold T$ be the same tensor
+placed on the original plane by forgetting page numbers. A list
+$\sbase$ consists of positive block lengths $L_b$, of sum $m$.
+Think of $m$ copies of $T$, grouped into these blocks. Let $G$
+be any subgroup of permutations of the blocks preserving their
+lengths. At every site of the second page permute the blocks by
+$g\in G$, preserving order within each block. Leave the first page
+unchanged. Denote the folded result by $T_g$. In the original plane set
+\begin{equation}\label{eq:twist}
+ \Tt_G(T)=\sum_{g\in G}e_g^A\otimes e_g^B\otimes T_g,\qquad
+ \hh_{\sbase,G}(T)=H(\Tt_G(T))-\log |G|.
+\end{equation}
+The subtraction uses $|A-B|=1$. We also use the same definition
+for a nonempty finite list of permutations, possibly repeated,
+with one label for each occurrence.
+
+\begin{lemma}\label{lem:blocks}
+For a fixed list of lengths and a group $G$,
+\begin{align}
+ mH(\fold T)&\le \hh_{\sbase,G}(T)
+        \le m\sum_i |z_i-A|\log d_i,                         \label{eq:bounds}\\
+ \hh_{\sbase,G}(T)+mH(\fold X)&\le \hh_{\sbase,G}(TX)
+        \le \hh_{\sbase,G}(T)+\hh_{\sbase,G}(X),             \label{eq:sandwich}
+\end{align}
+where $z_i,d_i$ are the positions and leg dimensions of $T$ and
+$TX$ denotes the tensor product. Replacing $G$ by any nonempty
+list from $G$ cannot increase the subtracted value.
+\end{lemma}
+
+\begin{proof}
+For the lower bounds use \eqref{eq:insert}, with the control
+index $g$ already present. Conditional on $g$ the inserted factor
+is a product of copies with permutations at individual sites.
+For the upper bound in \eqref{eq:bounds} prepare $T_g$ at $A$
+using $g$ and transport all its legs. Both bounds also hold with
+a list. For an array on a single page the permutation has no
+effect, so the value equals $mH(\fold T)$.
+
+For the upper bound in \eqref{eq:sandwich}, start with two
+independent indices in $\Tt_G(T)\Tt_G(X)$. Write them as $g,hg$
+and make this change of labels at $A,B$. With $h$ held fixed
+the remaining tensor is $\Tt_G(TX)$ with an extra permutation
+by $h$ on the second-page legs of $X$. By \eqref{eq:insert}
+the product has price at least $\log|G|+H(\Tt_G(TX))$.
+Subtract $2\log|G|$.
+
+For a list $(g_j)_{j\in J}$ put labels $(h,j)$ at $A,B$ and
+use $T_{hg_j}$ for the array. Changing $(h,j)$ to $(hg_j,j)$
+gives price $H(\Tt_G(T))+\log |J|$. Conditional insertion with
+the common label $h$ gives the lower bound
+$\log|G|+H(\Tt_J(T))$. This proves the last assertion even if the
+map $j\mapsto g_j$ is far from injective.
+\end{proof}
+
+\paragraph{Taking large blocks.}
+For $T\ne0$ take $t(T)$ to be the supremum of subsequential limits
+of $\hh_{\sbase,G}(T)/m$ over all sequences with
+\begin{equation}\label{eq:large}
+             m\longrightarrow\infty,\qquad
+             \sum_b\log(1+L_b)=o(m).
+\end{equation}
+This is finite by \eqref{eq:bounds}. We set $t(0)=-\infty$.
+By the list assertion we can use the full permutation group of
+equal-length blocks for upper bounds and arbitrary lists for
+lower bounds. There is no condition on $\log|G|$ in \eqref{eq:large}.
+
+Local linear maps on either page commute with the permutations
+of copies. Thus $t$ respects restrictions, including projection
+to a nonzero entry, and the conventions on grouping.
+It obeys
+\begin{equation}\label{eq:t}
+        t(T)+H(\fold X)\ \le\ t(TX)\ \le\ t(T)+t(X).
+\end{equation}
+It is exact on powers, $t(T^q)=qt(T)$ for positive integers $q$.
+Indeed a list for $T^q$ is a list for $T$ with lengths multiplied
+by $q$. Conversely round every length up to a multiple of $q$.
+This adds $o(m)$ copies by \eqref{eq:large}. Keep the same group
+and restrict the extra copies to a nonzero entry. This is possible
+on both pages since the permutations preserve the old lengths.
+Now regroup into copies of $T^q$. Both modifications preserve
+\eqref{eq:large}.
+\Needspace{10\baselineskip}
+\ntitle{An additive price on the two pages}\label{sec:price}
+
+The next bound is for an ordinary sum, with no summand indices.
+It is essential that the constant is independent of the additional
+factor $X$. Write $C_Y=(\log 2)\sum_i|z_i-A|$, using the common
+format of $Y,Z$ on the two pages.
+
+\begin{lemma}\label{lem:ordinary}
+For the function defined by \eqref{eq:large},
+\[
+          t(X(Y+Z))\le\max\{t(XY),t(XZ)\}+C_Y .
+\]
+\end{lemma}
+
+\begin{proof}
+Assume the factors are nonzero. Expand each of the $m$ choices of
+$Y$ or $Z$ before permuting. Group the terms by the counts $k_b$
+of $Y$ in each block and by the resulting counts in the permuted
+blocks. The number of groups is at most $\prod_b(1+L_b)^2$.
+All the tensors are evaluated on a fixed set of folded sites
+including $A,B$. The ordinary sum bound thus adds $o(m)$ to
+the maximum price. Keep the two common labels in this expansion.
+
+In a nonempty group the permutations form a coset of the subgroup
+$G_0\subset G$ preserving the counts $k_b$. Undo one fixed permutation
+on the second page and relabel at $A,B$. The remaining permutations
+are precisely $G_0$. In an upper bound we may subtract $\log|G_0|$
+in place of $\log|G|$ since the former is smaller.
+
+First put all the $XY$ copies before the $XZ$ copies in each block.
+For lengths $k_b$ and $L_b-k_b$ we have two lists, omitting lengths
+zero in each. The same group acts on both lists. A group element
+may act trivially on one list but its label is retained. The proof
+of the upper bound in \eqref{eq:sandwich} applies unchanged to these
+two actions, since $hg$ still acts by $h$ after $g$. Thus the price
+of the ordered product with common labels, less $\log|G_0|$, is at
+most the sum of the two subtracted values. On either list one can
+use the image group for its own value. Indeed all the fibres of the
+homomorphism have equal size, and relabelling separates off a
+common index of precisely that size. The empty list has subtracted
+value zero.
+
+To sum over the interleavings within each block, generate the allowed
+binary patterns at $A$, using the available group element to permute
+the patterns for the second page. Send the resulting $m$ bits to each
+folded position of a leg of $Y$ on its page. The wires cost at most
+$m C_Y$. Each site interleaves its factors as specified and sums
+out the pattern. The copies of $X$ occupy identical slots in both
+alternatives, so at each of its legs the ordered copies can be
+regarded as already in slot order. More explicitly, on each block
+the product before interleaving factors as the permuted power of $X$
+times the ordered copies of $Y$ and $Z$, since all positions of $X$
+are used and the whole block moves together.
+
+Pass to a subsequence on which $\sum_b k_b/m\to f$.
+For either list of positive limiting fraction,
+\eqref{eq:large} still holds, even if some individual lengths are
+small. A vanishing fraction contributes $o(m)$ by \eqref{eq:bounds}.
+After division by $m$ we obtain the upper bound
+$f\,t(XY)+(1-f)t(XZ)+C_Y$. Taking subsequences realizing the
+largest group proves the lemma.
+\end{proof}
+
+\paragraph{Retaining a specified value.}
+We include the linearization argument of
+\rhref{14262-L14317}{OpenAI, \S6.2.7} to keep track of the
+\emph{lower} inequality in \eqref{eq:t}. Work first on countably
+many sites, including both copies of $A,B,P_r,C$ and a dense
+subset of each page. Start with $b=t$. For a chosen nonzero
+array $Y$ replace $b$ by
+\[
+           b^Y(X)=\lim_{n\to\infty}
+                         \bigl(b(Y^n X)-n b(Y)\bigr).
+\]
+On nonzero $X$ the expression decreases by subadditivity and is
+bounded below by $H(\fold X)$ by \eqref{eq:t} and exactness on
+powers. In particular $b^Y\le b$. Monotonicity and the lower
+inequality of \eqref{eq:t} pass to the limit. The upper one follows
+by using $2n$ powers and assigning $n$ to each factor. Taking
+multiples of an exponent in the defining limit gives exactness on
+powers for the new function. Lemma~\ref{lem:ordinary} passes to
+the limit by adjoining $Y^n$ to its common factor.
+
+The identity $b^Y(YX)=b(Y)+b^Y(X)$ follows by shifting $n$.
+Every previously additive factor remains additive, with its value
+unchanged. Enumerate the nonzero tensors on the countable set of
+sites, beginning with a specified tensor $E$. Use every tensor
+in turn in this construction. The decreasing limit $p$ is additive
+on products, satisfies the same ordinary sum estimate, and has
+\begin{equation}\label{eq:p}
+              H(\fold T)\ \le\ p(T)\ \le\ t(T),\qquad p(E)=t(E).
+\end{equation}
+In particular it agrees exactly with $H$ on each page.
+
+\paragraph{Direct sums.}
+For clarity, repeated binary splitting of an ordinary sum of $M$
+terms costs at most $C_Y\lceil\log_2 M\rceil$, with the constant
+independent of the dimensions in that format of sites.
+Let $D_S$ be $p$ of the common binary index on $S$, divided by
+$\log 2$. Comparing powers gives $D_S\log k$ for a common index
+of size $k$. Expand the $n$th power of a direct sum over $S$ by
+summand counts. At each count the choices give a common multinomial
+index on $S$ times the tensor product of the summands in those
+multiplicities. This term is a restriction of the power. The reverse
+bound by the largest term loses $O(\log n)$ since there are only
+polynomially many counts. Dividing by $n$ gives exactly the
+direct sum rule of Section~\ref{sec:rules} at scale $D_S$, including
+zero scale. Thus these are ordinary spectral prices on every finite
+list of positive diameter, after normalization by its scale.
+Indeed a common index supplies a wire on any pair, and a tree of
+wires supplies the common index, so the scale lies between the
+diameter and the length of a spanning tree.
+
+\paragraph{Distances.}
+Wire transport and completion give both pages in full. On $[A,B]$
+the price of the binary wire joining the two copies of a point is
+zero. In \eqref{eq:twist} one may copy the control index to that point
+at zero additional cost, and then make all the permuted wires there
+locally. This gives the upper bound zero after subtraction, and
+\eqref{eq:p} gives the lower bound. On every other pair,
+\eqref{eq:p} implies $d(z^0,w^1)\ge|z-w|$.
+We use the ordinary geodesic extension and curvature results.
+In detail, one can insert midpoints in a finite priced list by
+\ap{9g}{constructing-prices-by-finite-replacements}, \S7, with
+ordinary restriction. This retains all old prices. To insert a
+midpoint for an infinite list, impose the old prices and the
+two half distances in the product of the intervals of possible
+prices. Distances to every old point are bounded by the path
+through one endpoint. Transport then gives finite bounds for each
+new tensor. The finite constraints are feasible by the finite
+insertion. Including the two endpoints when necessary ensures
+positive diameter. Compactness gives a simultaneous insertion.
+
+Insert midpoints on countably many dense points in successive
+rounds, including earlier midpoints. By
+\ap{9h}{a-disk-from-four-arithmetic-prices}, \S\S2--4,
+completion gives geodesics with \eqref{eq:cat} and joint convexity
+of prices. These steps use only ordinary price rules after the finite
+insertions. In particular no extension of a local arithmetic law
+to the new points is needed.
+
+\Needspace{10\baselineskip}
+\ntitle{Sending vectors by permuting wires}\label{sec:send}
+
+Let $E_P$ denote a binary wire between the copies of one point $P$.
+On the original plane define
+\begin{equation}\label{eq:kappa}
+ \kappa(P)=\sup_{d,I,v}\frac{H(V)-\log |I|}{\log d},
+ \qquad
+ V=\sum_{i\in I} e_i^A\otimes e_i^B\otimes v_i^P .
+\end{equation}
+Use $d\ge2$, finite nonempty $I$ and any nonzero vectors $v_i\in K^d$.
+The two first legs identify a vector. It need not be a basis vector,
+nor need different labels identify different vectors.
+The numerator is the extra price for giving the vector at $P$ when
+its name is already shared at $A,B$. By transport $\kappa$ is
+$1$-Lipschitz. It lies between zero and $\operatorname{dist}(P,[A,B])$,
+since the name can be supplied on the segment for free.
+
+\begin{theorem}\label{lem:send}
+On any plane as in Section~\ref{sec:rules}, even without
+\eqref{eq:reduction}, one may choose the extension of
+Section~\ref{sec:price} so that simultaneously for every $P$,
+\begin{equation}\label{eq:vector}
+           d(P^0,P^1)=\frac{t(E_P)}{\log 2}=2\kappa(P).
+\end{equation}
+Every price obtained by the linearization of that section has
+$d(P^0,P^1)\le 2\kappa(P)$.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows directly from \eqref{eq:twist}.
+The two ends of each permuted wire are at $P$ after folding.
+For a given permutation they give a single vector in dimension
+$4^m$. Thus \eqref{eq:kappa} gives
+$\hh_{\sbase,G}(E_P)\le 2m(\log 2)\kappa(P)$.
+Use \eqref{eq:p}.
+
+\paragraph{Programming both ends.}
+We prove equality first on any fixed finite list of distinct points
+$P_1,\ldots,P_a$. For each $\nu$ fix a list $V_\nu$ in
+\eqref{eq:kappa} at that point, with alphabet $I_\nu$ and dimension
+$d_\nu$. For a large block length $L$ put
+\[
+ q_\nu=\left\lfloor\frac{(L-1)\log 2}{\log d_\nu}\right\rfloor,\quad
+ D_\nu=d_\nu^{q_\nu},\qquad
+ U=\prod_{\nu=1}^a V_\nu^{2q_\nu},\qquad
+ \mathcal A=\prod_{\nu=1}^a (I_\nu^{q_\nu}\times I_\nu^{q_\nu}).
+\]
+Thus $2D_\nu\le 2^L$. A letter $i\in\mathcal A$ selects two vectors
+$u_{\nu i},v_{\nu i}$ of length $D_\nu$ at each $P_\nu$, each a tensor
+product of $q_\nu$ vectors. These are precisely the factors of $U$
+away from the common index, with trivial grouping understood.
+
+For each large $J$ take a class $\mathcal D$ of length-$J$ words on
+$\mathcal A$ with prescribed letter counts. We can choose it so that
+the restriction $U_{\mathcal D}$ of $U^J$ to these words has
+\[
+         H(U_{\mathcal D})\ge JH(U)-O_L(\log(J+1)).
+\]
+Indeed the sum over at most $(J+1)^{|\mathcal A|}$ classes recovers
+the power after padding the indices at $A,B$.
+
+For each binary vector $Q\in\{0,1\}^{\mathcal A}$ use $J$ blocks of
+length $L$, indexed by $(Q,j)$, $1\le j\le J$. A control label chooses
+a word $w_Q\in\mathcal D$ independently for each $Q$.
+If $i=w_Q(j)$, let $Q'$ be $Q$ with bit $i$ reversed. Send
+$(Q,j)$ to $(Q',j')$, where $j'$ is the position of the same
+occurrence of $i$ in $w_{Q'}$, counting occurrences from the
+beginning. The counts agree so this is an involution.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.94cm,>=Latex,font=\small]
+ \node[anchor=east,ink] at (0,1) {$Q$};
+ \node[anchor=east,ink] at (0,-1) {$Q'$};
+ \foreach \x/\a/\b in {1/a/i,2/i/a,3/i/b,4/b/a,5/a/i} {
+   \draw[fill=mist,draw=sea!65] (\x-.37,1-.34) rectangle (\x+.37,1+.34);
+   \draw[fill=mist,draw=sea!65] (\x-.37,-1-.34) rectangle (\x+.37,-1+.34);
+   \node at (\x,1) {$\a$};
+   \node at (\x,-1) {$\b$};
+ }
+ \draw[<->,ink,thick] (2,.62)--(1,-.62);
+ \draw[<->,ink,thick] (3,.62)--(5,-.62);
+ \node[anchor=west,text width=4.2cm,font=\footnotesize] at (5.8,0)
+ {The two occurrences of $i$ at $Q$ match those at $Q'$ in order.
+  Other letters use other pairs of binary vectors.};
+\end{tikzpicture}
+\end{center}
+
+Apply this list of permutations to $E=\prod_\nu E_{P_\nu}$. At $P_\nu$
+put $M_\nu(Q)=\sum_i Q_i u_{\nu i}v_{\nu i}\tp$.
+On the wire from $(Q,j)$ to $(Q',j')$ use the two maps
+$[M_\nu(Q),I_{D_\nu}]$ and $[I_{D_\nu},-M_\nu(Q')\tp]$, extended
+by zeros on unused coordinates. The wire has $2^L$ coordinates
+before these maps. Its image is
+\[
+ [M_\nu(Q),I_{D_\nu}]\begin{bmatrix}I_{D_\nu}\\-M_\nu(Q')\end{bmatrix}
+        = M_\nu(Q)-M_\nu(Q')=\pm u_{\nu i}v_{\nu i}\tp .
+\]
+Each map uses only its own block address. Every address has both
+an outgoing wire and an incoming wire, for the \emph{same} letter.
+It therefore receives both of its required vectors at each $P_\nu$.
+The product of the signs is known from the control label, so it
+can be corrected at $A$.
+
+With $M=2^{|\mathcal A|}$ the twisted wire array for this list
+supplies $U_{\mathcal D}^M$. There are $|\mathcal D|^M$ labels,
+each present at both $A$ and $B$. By Lemma~\ref{lem:blocks}, using
+the full permutation group of the $MJ$ blocks gives
+\[
+ \frac{\hh_{\sbase,G}(E)}{MJL}\ \ge\
+    \frac{H(U_{\mathcal D})-\log|\mathcal D|}{JL}
+ \ \ge\ \frac{H(U)-\log|\mathcal A|-O_L(\log(J+1)/J)}{L}.
+\]
+For each $L$ take $J$ large enough to make the error in the last
+numerator at most one. Let $L\to\infty$. The ratio in
+\eqref{eq:large} is $\log(1+L)/L\to0$, regardless of the number
+of labels. It follows that
+\[
+    t(E)\ge 2(\log 2)\sum_{\nu=1}^a
+          \frac{H(V_\nu)-\log|I_\nu|}{\log d_\nu}.
+\]
+Take the suprema separately. The upper bound and subadditivity now
+give equality with $2(\log 2)\sum_\nu\kappa(P_\nu)$.
+
+\paragraph{Simultaneous equality.}
+Start the enumeration with $E$. Additivity of $p$ and the individual
+upper bounds force equality at all the indicated points. Exhaust a
+countable dense set and take a pointwise cluster point of the resulting
+prices on the two countable pages. The ordinary rules and
+\eqref{eq:p} without the last equality are closed. Transport bounds
+each fixed price, so the limit exists along a subsequence. Continuity
+of $\kappa$ and transport give \eqref{eq:vector} everywhere. Now take
+the geodesic extension as above.
+\end{proof}
+
+For the basis vectors alone the right side of \eqref{eq:vector} at $P_r$
+would be $2(W(\{A,B,P_r\})-1)=2\sqrt{1/4+r^2}-1$, of order $r^2$.
+We need less restrictive vectors.
+\Needspace{10\baselineskip}
+\ntitle{A small part of binary addition}\label{sec:binary}
+
+We need a bound near the \emph{middle} of the common segment.
+We use the same reduction as \ap{31f}{binary-addition-on-a-hamming-ball-has-square-root-excess},
+but the distance to the segment now goes to zero and we use a
+single weight. Write $\ell=\log 2$ and let $P=P_r$.
+
+\begin{lemma}\label{lem:binary}
+For all sufficiently small $r>0$ there is a list $V$ as in
+\eqref{eq:kappa} with
+\[
+           H(V)-\log|I|\ge c_2 n r^2,\qquad
+           0<\log d\le c_3 n r\log(1/r)
+\]
+for some integer $n$ and absolute positive constants $c_2,c_3$.
+The vectors have entries in $\{-1,1\}$.
+\end{lemma}
+
+\begin{proof}
+Over $\F_2$, let $D_n(i,j,k)$ be the array on $A,B,P$ whose
+entries are one on ordered partitions of $\{1,\ldots,n\}$ into
+three sets of sizes $i,j,k$, and zero otherwise. For $i+j+k=n$
+it is the exterior degree sector for the three equal columns
+$1,1,1$. Indeed the condition for a nonzero determinant is to use
+each color exactly once, and the signs disappear in this field.
+
+Use \href{\extsource\#L7399-L7483}{OpenAI's scored exterior theorem
+in \emph{Arithmetic tensor geometry}} on the whole plane $H_2$.
+Let $X,Y$ be the vertical and horizontal coordinates of its
+rotationally invariant random vector. Each projection onto a unit
+vector has tail $1/(1+e^u)$ at $u$.
+For any real $t$ the theorem gives
+\begin{equation}\label{eq:ext}
+ \lim_{n\to\infty}\frac1n
+       \max_{i+j+k=n}\big(H_2(D_n(i,j,k))+tk\big)
+           =F_r(t):=\E\max\{|X|/2,rY+t\}.
+\end{equation}
+This cited theorem holds over arbitrary fields. Both uses here have
+rank one and only the third column has a possible nonzero score.
+
+The unscored excess over $\ell$ is exactly
+\begin{equation}\label{eq:excess}
+            F_r(0)-\ell=\ell\big(\sqrt{1/4+r^2}-1/2\big).
+\end{equation}
+Indeed, for three numbers their range is half the sum of their
+pairwise absolute differences. By central symmetry the expected
+maximum here is half the expected range, and
+$\E|X|=2\int_0^\infty(1+e^u)^{-1}\dd u=2\ell$.
+This proves \eqref{eq:excess} from the three side lengths.
+
+A small positive score controls the size of the third set. In fact
+\[
+  0\le F_r(r)-F_r(0)
+    \le r\,\Prob\{|X|\le2r(|Y|+1)\}=O(r^2).
+\]
+The event is contained in the union of $|X|\le4r$ and
+$|X|\le4r|Y|$. The first has probability $O(r)$ by the bounded
+logistic density and the second by rotational invariance.
+
+Fix $r$ small. Take $n$ sufficiently large and a maximizing sector
+at score zero. Using this \emph{same} sector at score $r$ in
+\eqref{eq:ext}, and taking the convergence errors smaller than a
+fixed sufficiently small multiple of $r^2$, gives
+\[
+            H_2(D_n(i,j,k))\ge n(\ell+c_2 r^2),
+                      \qquad k\le Cnr .
+\]
+In particular $k>0$, since the sector $k=0$ is a matrix of rank
+at most $2^n$ between $A$ and $B$. We can take $Cr<1/2$.
+Thus $d=\binom nk$ satisfies the required upper bound, by
+$\log\binom nk\le k\log(en/k)$.
+
+Let $G=\F_2^n$ and let $S$ consist of the vectors with exactly
+$k$ coordinates equal to one. Use the integer tensor
+\[
+             T=\sum_{\substack{a,b\in G\\a+b\in S}}
+                    e_a^A\otimes e_b^B\otimes e_{a+b}^P .
+\]
+Complement the second input vector by adding the all-ones vector
+to its name. The three resulting names have an odd number of ones
+at each coordinate. Keeping weights $i,j,k$ forces exactly one
+at each coordinate. Consequently $D_n(i,j,k)$ is a restriction
+of $T\bmod 2$ and \eqref{eq:reduction} gives
+$H(T)\ge n(\ell+c_2r^2)$.
+
+Return to characteristic zero. Invertible character changes in the
+two input spaces identify $T$, up to a nonzero scalar, with
+\[
+ V=\sum_{\chi\in\widehat G} e_\chi^A\otimes e_\chi^B
+                        \otimes(\chi(s))_{s\in S}^{P}.
+\]
+Indeed, for fixed $s$ the input matrix acts by the translation
+$a\mapsto a+s$ and has eigenvalue $\chi(s)$ on the character
+$\chi$. All characters of this group take values $\pm1$.
+Now $H(V)=H(T)$ and $\log|I|=n\ell$ with $I=\widehat G$.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:pages}]
+Use the extension of Theorem~\ref{lem:send} and apply
+Lemma~\ref{lem:binary}. The distance
+over $P_r$ is at least
+\[
+        \frac{2c_2 n r^2}{c_3 n r\log(1/r)}
+                          =\frac{2c_2}{c_3}\frac{r}{\log(1/r)} .
+\]
+All the other assertions follow from Section~\ref{sec:price}.
+This also completes the proof of Theorem~\ref{th:gap}.
+\end{proof}
+
+\paragraph{An independent consequence for vector transfer.}
+In the notation of \ap{22j}{the-cost-of-sending-a-column-vector},
+let $c_d(A,B;P)$ be the supremum of the price increase when
+a vector of dimension $d$ is attached at $P$ as a function of
+an index already recorded at $A$ and $B$. Other registers are
+allowed. Lemma~\ref{lem:binary} uses just the two copies of that
+index as the original tensor. We obtain
+\[
+  c\,\frac r{\log(1/r)}
+      \le \sup_{d\ge2}\frac{c_d(A,B;P_r)}{\log d}
+      \le r.
+\]
+For the upper bound supply the index at the midpoint for free and
+send the vector by a wire. The lower bound near the segment is
+strictly larger in order than the cost for basis symbols. The proof
+only needs the comparison \eqref{eq:reduction} on these integer
+tables. The character changes occur solely in the characteristic-zero
+geometric calculation.
+\Needspace{10\baselineskip}
+\ntitle{The mixed determinant for the given system}\label{sec:det}
+
+We specify how Corollary~\ref{cor:det} follows. Use the planar rules
+of \prev, Section~2, with a price on $\al$ and laws of local prices
+at all rational primes. The local scalar rule is $\log|\cdot|_v$,
+$|p|_v=1/p$ for $v$ over $p$. At scale $\lambda$ replace a local
+price $P(T;z)$ by $\lambda P(T;z/\lambda)$. We require geometric
+domination on integral tensors and the simultaneous bound for the
+sum of the expected losses by the mean logarithmic Frobenius norm
+over embeddings. These are precisely the arithmetic hypotheses
+used there.
+
+\paragraph{Which volumes.}
+Use the signed lists of
+\ap{11a}{separating-opposite-readings-of-the-same-word}
+and the definitions in \prev, Section~4. On a common alphabet of
+$2^k$ letters, each column has two bijections to $k$ bits, with
+arbitrary real weights, one list at each end. Either list may be
+trivial. The readings are made letter by letter on the same word.
+There is one matrix column, with its given vector, for each such
+pair. To recall the normalization, at word length $n$ and height
+$h$ use the array with coefficient $B_{ji}$, column $i$ and full
+word at the origin, row $j$ and full word at $(0,h)$, and the
+corresponding observations with the column at their signed horizontal
+sites. After a sufficient common raise, a bit of weight $s$ is placed
+at distance $\sqrt{2/n}\,s$ on its side. The additive column score
+is the shift $\beta_i$ less $\sqrt{n/2}\log 2$ times the sum of its
+raised weights.
+
+The scored price is the supremum, over powers and prescribed column
+counts, of the projected price plus the total score, divided by the
+power. Subtract $h\log(m2^{kn})$ and multiply by $m$. Take the
+joint word limits and then the height limit as in that section.
+This defines $J$ at $H$ and $\phi_p$ at local scale $1/\log p$.
+The earlier proofs of separation and invariance under the raise
+apply to the whole matrix. In particular there is no replacement
+of the finite coefficient array by separately chosen tensors at
+different primes.
+
+\begin{proof}[Proof of Corollary~\ref{cor:det}]
+Section~\ref{sec:rules} gives \eqref{eq:reduction} for this very $H$.
+Theorem~\ref{th:gap} now gives exactly the hypothesis on horizontal
+motions in \prev, Proposition~3. The other steps of that proof use
+only planar data. In particular the common compact convex set
+$K_*$ of width one for the copying estimate comes from
+\ap{8g}{the-full-copying-gain-in-the-height-bound} for the given
+system. No change of that set is made.
+
+For clarity, the movement in Proposition~3 is at fixed word
+format after the two ends have been separated by the limiting
+volume identity. The two groups are shifted horizontally towards
+opposite support lines of $K_*$. Theorem~\ref{th:gap} applies to
+the entire array with its earlier copies. The remaining vertical
+displacement factors through a single copy of the active column
+sequence. Thus the same proof gives the lower bound for copying
+and the determinant deduction of \prev, Section~6.
+
+In detail, let $q_+,q_-$ be the lowest points of the rightmost and
+leftmost faces of $K_*$. Translate so their lesser height is zero,
+and put $A_*=\frac12\int_{u_y<0} h_{K_*}(u)\dd u$, with $h_{K_*}$
+the support function. Then $0\le A_*\le1$. The upper bound in
+\eqref{eq:det} can be reduced by
+\[
+           m A_*\bigl(\Ent(a/m)-\log m\bigr),
+             \qquad \Ent(\rho)=-\sum_i\rho_i\log\rho_i .
+\]
+This is nonnegative since $a_i\le1$ and $\sum_i a_i=m$, with
+$0\log 0=0$. One may restrict to any prime set containing the
+denominator primes. The argument includes all boundary points of
+the basis polytope.
+\end{proof}
+
+For $B$ defined over a number field $F$, keep the same system and use
+the conditional laws at places $v$ above $p_v$. The proof of
+\prev, Section~7, gives
+\[
+\begin{aligned}
+ 2\sum_{v\ {\rm finite}}\frac{[F_v:\Q_{p_v}]}{[F:\Q]}\log p_v\,
+     \E_v[\phi_v^\star(a)-J^\star(a)]
+ &\le \frac{1}{[F:\Q]}\sum_{\sigma:F\hookrightarrow\mathbf C} C_\sigma(a)\\
+ &\quad{}-m A_*\bigl(\Ent(a/m)-\log m\bigr),
+\end{aligned}
+\]
+where $C_\sigma(a)=\inf_{z_i>0}\bigl(\log\det(\sigma B\diag(z)
+(\sigma B)^*)-a\cdot\log z\bigr)$ uses the conjugate transpose.
+\Needspace{10\baselineskip}
+\ntitle{Scope and sources}
+
+\paragraph{Starting from finite comparisons.}
+The plane built in \ap{9h}{a-disk-from-four-arithmetic-prices}
+and extended with the laws in
+\ap{8d}{construction-of-the-joint-prime-prices}
+therefore suffices, using the arithmetic deductions of
+\ap{8e}{signed-contractions-and-the-starting-volumes} and
+\ap{8g}{the-full-copying-gain-in-the-height-bound}.
+One can equally retain an already specified system satisfying
+the same hypotheses. The geometric argument requires neither
+uniqueness among such systems nor extension of a prime law
+off its given plane.
+
+\paragraph{What has changed.}
+The construction of a product of stars in the elliptic-curve
+paper provided a sufficient choice of prices for \prev.
+The result here removes that existence theorem from the determinant
+argument. The lower bound on distances in
+Proposition~\ref{prop:pages} is much weaker than the distance on
+a tripod. Its logarithmic loss is small enough to obtain the exact
+cut inequality \eqref{eq:cut}. The construction does not identify
+the two pages with a Euclidean building.
+
+The condition at two in \eqref{eq:reduction} is an actual hypothesis
+of the geometric theorem. Its use is confined to the binary addition
+table. In particular this argument by itself makes no claim for a
+geometric price for which no such comparison is known. The conclusion
+concerns the volumes of the specified word construction. Identification
+with separately supplied marked integral lattices is a further problem.
+
+\paragraph{External inputs and adaptations.}
+\begin{itemize}
+\item OpenAI, \href{\extsource\#L7399-L7483}{\emph{Arithmetic tensor
+geometry}, scored exterior powers}. We use the formula in
+characteristic two with two choices of the third score.
+\item OpenAI, \rhref{13980-L14317}{\emph{The Riemann hypothesis for
+elliptic curves over $\Q$ and their symmetric powers}, \S\S6.2.6--7}.
+We use the ideas of permuted powers, binary masks and successive
+linearization. The two equal labels, subtraction, arbitrary list
+comparison and preservation of the specified plane are essential
+here.
+\item The linked project proofs supply the contraction, curvature,
+conditional insertion and determinant results stated in the text.
+The \href{\apurl/audit-of-the-mixed-determinant-on-a-product-with-a-tripod.md}{audit of AP-007.33s}
+concerns the earlier determinant deduction. This extension is a
+separate paper proof.
+\end{itemize}
+
+\end{document}
