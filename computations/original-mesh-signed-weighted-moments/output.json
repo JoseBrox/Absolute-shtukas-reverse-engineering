@@ -1,0 +1,8 @@
+{
+  "scope": "Synthetic exact arithmetic only; no native weighted first moment, valuations, rank sign, or physical W.",
+  "scalarChecks": 10500,
+  "inadmissibleScalarCases": 5745,
+  "projectionChecks": 216,
+  "gapPreservedChecks": 36,
+  "nonzeroConfined": 88
+}
