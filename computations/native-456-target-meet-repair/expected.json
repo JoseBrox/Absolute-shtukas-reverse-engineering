@@ -1,0 +1,80 @@
+{
+  "literalOldMeet": 66,
+  "oldTransportedMeet": 40,
+  "originalIPlus8": 60,
+  "tailGcdPivots": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "completionUnitPivots": 66,
+  "stock": [
+    {
+      "denseOmits": [
+        2,
+        8
+      ],
+      "pairsPerQuarter": 10,
+      "fourQuarterDebitPerSign": 40,
+      "reserve": 8,
+      "total": 48,
+      "stockMarginNumerator": "26832"
+    },
+    {
+      "denseOmits": [
+        2,
+        11
+      ],
+      "pairsPerQuarter": 10,
+      "fourQuarterDebitPerSign": 40,
+      "reserve": 0,
+      "total": 40,
+      "stockMarginNumerator": "255160"
+    },
+    {
+      "denseOmits": [
+        2,
+        14
+      ],
+      "pairsPerQuarter": 6,
+      "fourQuarterDebitPerSign": 24,
+      "reserve": 0,
+      "total": 24,
+      "stockMarginNumerator": "711816"
+    }
+  ],
+  "oldCarryAnnihilatorChecks": 82992,
+  "oldCarrySignedPairChecks": 82992,
+  "companionFixedRows": 52,
+  "oldReceiverCoordinatesPreserved": 26,
+  "pairedKernelZeroChecks": 676,
+  "oldHeldComplementNonzeroCoordinates": 26,
+  "targetRawSHA256": "ce0485a7b15dcb503118122f66fe32b9fc2c0eccfe7fcda952a30c0cba039d9a",
+  "preimageRawSHA256": "990a62090f5c444205e11db78d6a9d6a7a0350f0471e98a6b988de8f56aa582f",
+  "full": {
+    "sourceRank": 482,
+    "targetRank": 482,
+    "rawUnitFactors": 456,
+    "rawZeroFactors": 26
+  },
+  "U": {
+    "sourceRank": 116,
+    "targetRank": 128,
+    "imageRank": 116
+  },
+  "W": {
+    "sourceRank": 188,
+    "targetRank": 168,
+    "imageRank": 162,
+    "kernelRank": 26
+  },
+  "I": {
+    "sourceRank": 66,
+    "targetRank": 66,
+    "imageRank": 66,
+    "unitFactors": 66
+  }
+}
