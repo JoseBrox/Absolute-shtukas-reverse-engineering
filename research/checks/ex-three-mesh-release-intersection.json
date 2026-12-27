@@ -1,0 +1,12 @@
+{
+  "groups": 360,
+  "nativeOuter": 72,
+  "coefficients": 360,
+  "currentStripe": 360,
+  "oldWide": 360,
+  "fineSuccessor": 360,
+  "terminalCaps": 360,
+  "anchor": 360,
+  "shearControls": 5,
+  "scope": "Original EX endpoint widths and algebraic scalar shear only, no measured native valuation."
+}
