@@ -1,0 +1,19 @@
+{
+  "detGram": 8,
+  "detReg": 30,
+  "minor": 1,
+  "meshes": [
+    27,
+    81,
+    243,
+    729,
+    2187,
+    6561,
+    19683,
+    59049
+  ],
+  "edges": 80,
+  "adjacentFlag": 70,
+  "endpointChecks": 80,
+  "wholeRightHost": 40
+}
