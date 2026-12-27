@@ -1,0 +1,5 @@
+Hopf mod d^2: 18 primitive counit-zero lifts, all x² retain -d e² mod d²
+Hopf mod d^3: 162 primitive counit-zero lifts, all x² retain -d e² mod d²
+residue: 64 marked monomial products and 24 actual counit-face checks
+physical bit cube: unit zeta determinant, 64 centered Gram entries, third-face differences 0,0,0,6,2
+full-grade endpoint T³=6·111; three true faces; 18 fresh and ordinary middle-depth controls
