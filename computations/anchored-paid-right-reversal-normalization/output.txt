@@ -1,0 +1,4 @@
+Literal b2 word powers: m=1..6; 42 one-filler tests; reverse-square 3^m.
+Exact rank-one squared norms and C_3 signs: N=20,27,64.
+702 depth/order controls; first surviving caps 3^2 (native), 3^N (unnormalized reverse).
+Controls only: no active Gram, scored competitor realization, or native rank evaluated.
