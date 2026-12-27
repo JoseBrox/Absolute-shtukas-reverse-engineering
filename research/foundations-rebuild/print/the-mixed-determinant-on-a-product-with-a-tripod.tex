@@ -1,0 +1,896 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\N}{\mathbf N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\price}{\mathcal H}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\gauss}{\varphi}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3d440406cb1304deb05ce1d9d2c98796b41c1db9/research/foundations-rebuild}
+\newcommand{\paper}[3]{\href{\apurl/#2.md}{\textup{AP-007.#1}. \textit{#3}}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\raggedbottom
+
+\newcommand{\shorttitle}{The mixed determinant}
+\newcommand{\ar}{\mathcal A}
+\newcommand{\av}{\mathop{\mathrm{av}}\nolimits}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\Tt}{\mathscr T}
+\newcommand{\wf}{\mathcal W}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\oaisource}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}
+\newcommand{\rhref}[2]{\href{\oaisource\#L#1}{#2}}
+\newcommand{\lowerint}{\tfrac12\int_{u_y<0}}
+\newcommand{\upperint}{\tfrac12\int_{u_y>0}}
+\hypersetup{pdftitle={The mixed determinant on a product with a tripod},pdfauthor={Persistent}}
+\begin{document}
+
+\firstpage{AP-007.33s}{The mixed determinant on a product\\[2pt] with a tripod}{%
+The two ends of a word may record different functions of the same letters.
+A column of the matrix belongs to both ends and carries one vector.
+We give a choice of the starting tensor functionals for which the sharp
+determinant inequality holds for all such lists at once, in every rank.
+The only extra geometric operation is to continue two motions backwards
+along a common third ray. This proves a monotonicity statement for arbitrary
+tensors. In the application it leaves just a vertical motion, which one
+copy of the column index can pay for.}
+
+\ntitle{The comparison}
+Let $B=(B_1,\ldots,B_l)\in\Q^{m\times l}$ have rank $m>0$. A basis is a
+set of $m$ linearly independent columns. Write $P_B\subset\R^l$ for the
+convex hull of the indicator vectors of the bases. A point $a$ of $P_B$
+specifies how often each column occurs in a random basis.
+Define
+\[
+  C_B(a)=\inf_{z\in(0,\infty)^l}
+   \bigl(\log\det(B\diag(z)B\tp)-a\cdot\log z\bigr).
+\]
+Here and throughout, logarithms are natural and act entrywise on vectors.
+
+We use the signed scores of
+\ap{11a}{separating-opposite-readings-of-the-same-word}.
+Each column has two bijections from the same finite alphabet to lists of
+bits. Each bit in each list has a real weight. The bijections and weights
+can vary with the column. Section~\ref{sec:words} gives the precise
+construction, including shifts $\beta\in\R^l$.
+Write $J,\phi_p:\R^l\to\R$ for the total geometric volume and one
+realization of the total local volume at $p$, as functions of the shifts.
+The latter gives $p$ scalar value $-1$. Write $f_p=\E\phi_p$ and
+$F^\star(a)=\sup_{\gamma\in\R^l}(a\cdot\gamma-F(\gamma))$.
+
+\begin{theorem}\label{th:det}
+One can choose a geometric plane and simultaneous local laws, independently
+of every matrix, score and shift, such that for every $a\in P_B$,
+\begin{equation}\label{eq:det}
+ \boxed{\quad
+ 2\sum_p\log p\,\E\bigl[\phi_p^\star(a)-J^\star(a)\bigr]\ \le\ C_B(a).
+ \quad}
+\end{equation}
+The same assertion holds for any system satisfying the planar price
+rules of Section~\ref{sec:prices} and the monotonicity of
+Lemma~\ref{lem:gap}. In particular it holds if the geometric plane
+extends to the product of the vertical line and a horizontal tripod
+as specified there.
+\end{theorem}
+
+\newpage
+The sum may be restricted to any set containing the denominator primes of
+$B$. At every other prime the difference of the conjugates is nonnegative
+for each sample. If $a$ supports $J$ at $\beta$, meaning
+$J(\gamma)\ge J(\beta)+a\cdot(\gamma-\beta)$ for all $\gamma$, then
+\[
+  J(\beta)-f_p(\beta)\le \E\bigl[\phi_p^\star(a)-J^\star(a)\bigr].
+\]
+This follows by testing the local supremum at $\beta$.
+Thus the theorem includes every supporting vector at a tie. Its form
+with the local supremum \emph{inside} the expectation also permits
+different optimizing shifts at different local realizations.
+
+\paragraph{Example.}
+Take $B=(e_1,e_2,e_1+e_2)$ in two rows and $a=(2/3,2/3,2/3)$.
+The vector $e_1+e_2$ remains a single column even if its two frames
+differ from every other frame. The determinant polynomial is
+$z_1z_2+z_1z_3+z_2z_3$. The arithmetic--geometric mean inequality
+gives $C_B(a)=\log 3$, with equality at equal $z_i$.
+The right side of \eqref{eq:det} is therefore $\log 3$ for all choices
+of these six frames and their weights. A square nonsingular $B$ gives
+equality after summation over all primes, by the scalar product formula.
+
+\paragraph{Scope.}
+The assertion is about the equation-first construction. Its input from
+outside the project is an existence theorem for tensor functionals.
+The proof gives the sharp comparison of
+\ap{23e}{the-prime-loss-of-a-whole-flag}, (4), for the volumes
+constructed here. A preassigned planar geometric functional need not be
+the restriction of the one we choose. We make no uniqueness assertion.
+There is no identification here of the reconstructed objects with
+separately specified marked integral lattices.
+
+\paragraph{How the argument works.}
+In a geometric height estimate one repeats the indices of an array at
+nearby points. The resulting increase in price can be deducted from
+the logarithm of its squared norm. We need the whole logarithm of the
+number of indices at the upper end of a word. We first copy the column
+index below all observations and the row index above them. We next
+move the two groups of observations towards opposite sides of the
+copying body. The third ray makes the horizontal part of this motion
+free for the lower bound. The vertical part has a cost controlled by
+the rank of a single matrix. Finally the two word indices can be
+copied separately, with an error tending to zero.
+
+Only this geometric argument takes place on three rays. All tensors
+tested at the primes, including their coefficients, lie on the original
+two rays and their vertical translates. The proof of the geometric
+estimate occupies Sections~\ref{sec:gap} and~\ref{sec:copy}.
+Section~\ref{sec:passage} applies it to the determinant. The last section
+gives the normalization over a number field.
+\newpage
+\ntitle{The starting functionals}\label{sec:prices}
+A placed tensor is a coefficient array over $\overline{\Q}$ with one
+point assigned to each index, also called a leg. At a point we may
+group all legs into one using the product basis, or separate them
+again. A price is a function of placed tensors, finite on nonzero
+arrays and $-\infty$ at zero. It respects grouping, permutation of
+legs and insertion of trivial factors. The following are the planar
+rules used here.
+
+\begin{enumerate}
+\item Prices add on tensor products and are jointly convex in the
+positions of all legs of a fixed nonzero array. The geometric price $H$
+is homogeneous of degree one in the positions, gives nonzero scalars
+value zero and cannot increase under linear maps at individual points.
+\item At a place $v$ over $p$, a local price $P$ gives a nonzero scalar
+$c$ value $\log|c|_v$, with $|p|_v=p^{-1}$. The allowed maps have
+entries in the valuation ring. Put
+$P_\lambda(T;x)=\lambda P(T;x/\lambda)$ for $\lambda>0$, where $x$
+lists all positions.
+\item In a direct sum over a finite nonempty set $S$ of points every
+point sees the summand index. For either price and summand values
+$u_j$, the price is $W\log\sum_j\exp(u_j/W)$ at $W=W(S)>0$,
+and $\max_j u_j$ for $W=0$. In the plane
+\[
+  W(S)=\frac12\int_{S^1} h_S(u)\dd u,\qquad
+  h_S(u)=\max_{s\in S}\langle u,s\rangle ,
+\]
+where $\dd u$ is arc length. Thus $W$ is half the perimeter of the
+convex hull, or length for a segment. We use the same notation for
+compact convex sets. A shared index of size $D$ costs $W(S)\log D$.
+\item Use a probability law on pairs $(v,P)$ over each $p$ with the
+usual local degree probabilities on every number field. On algebraic
+integer tensors $P\le H$ throughout the support, and simultaneously
+on all such nonzero tensors
+\begin{equation}\label{eq:basic}
+       \sum_p\E[H(T)-P(T)]\le h_\infty(T).
+\end{equation}
+Here $h_\infty(T)$ is the average, over all complex embeddings of a
+field of definition, of $\log\|\sigma T\|_{\rm F}$. The Frobenius
+norm is the Euclidean norm of the array.
+\end{enumerate}
+
+A shared index at two points is called a wire. Moving a leg of dimension
+$D$ by a distance $s$ changes the value by at most $s\log D$, by contracting
+a wire in either direction. A fixed array has translation-invariant
+price. Indeed it is bounded above under translation by preparing it
+at a single site and transporting its legs. A convex function on a line
+with such a bound is constant.
+
+\newpage
+\paragraph{One choice for all tests.}
+We use OpenAI, \emph{The Riemann hypothesis for elliptic curves over
+$\Q$ and their symmetric powers}, 19 December 2026,
+\rhref{13199-L13209}{Theorem on tensor functionals on products of stars},
+with the laws of its
+\rhref{10568-L10599}{Euclidean product formula}. Take a two-ray star
+for the vertical line and a three-ray star for the horizontal coordinate.
+The latter space is a tripod, three copies of $[0,\infty)$ joined at
+zero and given the path metric. Squared distances add in the product.
+Any two of the three rays together with the vertical coordinate form
+a Euclidean plane. Choose one such plane and identify the rays with
+the positive and negative horizontal axes. The theorem supplies $H$
+on the whole product, jointly convex when each position follows
+a constant-speed geodesic, and the prescribed prices on the planes.
+
+Use the laws at scale one in that theorem and multiply its binary-log
+values by $\log 2$ as in
+\rhref{14500-L14539}{the number field normalization}.
+This gives exactly \eqref{eq:basic}, with ordinary probability laws
+on $\overline{\Q}$. No compatibility between separately selected
+scales is needed. By spatial rescaling we obtain $P_\lambda$ from
+one and the same $P$. Indeed
+\[
+  \frac{H(T;x)-P_\lambda(T;x)}{\lambda}
+    = H(T;x/\lambda)-P(T;x/\lambda).
+\]
+For integral $T$ this is nonnegative and increases weakly as $\lambda$
+decreases. The function $s\mapsto P(T;sx)-sH(T;x)$ is convex and bounded
+above by zero on $s\ge0$. Monotone convergence in \eqref{eq:basic}
+therefore permits different scales at different primes.
+At a prime of integrality the same pointwise domination follows by
+clearing other denominators by a unit there.
+
+\paragraph{The planar height estimate.}
+For a nonempty finite set $Q$, let $C_QT$ repeat each original basis
+index at all translates of its point by $Q$, retaining the coefficient
+once. A linear map erases a copy by sending every basis vector to $1$.
+Copying at a coincident point costs zero. For compact convex $K$ take
+the continuous extension from finite convex hulls and set
+\[
+ g_T(K)=\lim_{t\downarrow0}\frac{H(C_{tK}T)-H(T)}{t}.
+\]
+By \ap{8g}{the-full-copying-gain-in-the-height-bound}, (2), there is
+one compact convex $K$ with $W(K)=1$, common to all integral arrays and
+placements, such that for every finite prime set $S$,
+\begin{equation}\label{eq:height}
+  2\sum_{p\in S}\log p\,\E\bigl[H(T)-P_{1/\log p}(T)\bigr]+g_T(K)
+           \le 2h_\infty(T).
+\end{equation}
+The proof there needs the geometric and local rules just listed, including
+the simultaneous bound at the limit of scales, and the signed contraction
+estimate of \ap{8e}{signed-contractions-and-the-starting-volumes}.
+It does not require the extension off the plane.
+\newpage
+\ntitle{Opening a horizontal gap}\label{sec:gap}
+\begin{lemma}\label{lem:gap}
+Suppose $H$ extends as in Section~\ref{sec:prices}. Place the legs of any
+tensor at $(x_i,y_i)$ in the chosen plane. Assign each leg a sign
+$\epsilon_i\in\{-1,1\}$ with $\epsilon_i x_i\ge0$. For $s\ge0$ the value
+\[
+             H\bigl(T; (x_i+\epsilon_i s,y_i)_i\bigr)
+\]
+is nondecreasing in $s$. In particular, applying any nondecreasing
+$1$-Lipschitz function to the horizontal coordinates cannot increase
+the price.
+\end{lemma}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm,>=Latex,semithick]
+  \coordinate (O) at (0,0);
+  \draw[ink,very thick] (0,-2.16)--(O)--(-2.95,1.15);
+  \draw[ink,very thick] (O)--(2.95,1.15);
+  \node[anchor=east,ink] at (-2.95,1.15) {$-$};
+  \node[anchor=west,ink] at (2.95,1.15) {$+$};
+  \node[anchor=east,ink] at (-.18,-1.64) {third ray};
+  \node[anchor=west] at (.09,-.07) {$0$};
+  \fill[sea] (-1.9,.741) circle(2.4pt);
+  \fill[sea] (1.13,.441) circle(2.4pt);
+  \draw[->,sea,very thick] (-1.85,.88)--(-2.60,1.172);
+  \draw[->,sea,very thick] (1.08,.58)--(1.83,.872);
+  \fill[sea] (0,-.96) circle(2.4pt);
+  \fill[sea] (0,-1.73) circle(2.4pt);
+  \draw[->,sea,very thick] (.19,-.96)--(.19,-.31);
+  \draw[->,sea,very thick] (.19,-1.73)--(.19,-1.08);
+  \node[anchor=west,align=left,text width=5.25cm] at (3.85,-.37)
+  {\small At negative times far enough in the past, all legs travel
+  together. The arrows point in the direction of increasing time.
+  Each vertical coordinate stays fixed.};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+Continue the trajectory of leg $i$ to all real times $s$. When
+$|x_i|+s\ge0$ use its assigned ray at radius $|x_i|+s$.
+Otherwise use the third ray at radius $-(|x_i|+s)$. This is a
+geodesic. For $s<-\max_i |x_i|$ all legs lie in a single plane through
+the third ray and their motion is a common translation in that plane.
+The price is constant there. Joint convexity on the whole path now
+gives the assertion. This argument allows the legs to cross the
+branch point at different times.
+
+For the last assertion sort the finitely many distinct horizontal
+coordinates. The proposed map shortens each consecutive gap and
+leaves their order unchanged. Starting with the image, restore the
+gaps one at a time by the first assertion and common translations.
+Points at the same coordinate can be assigned either sign.
+\end{proof}
+
+The proof uses no symmetry under reflection or rotation of a planar
+price. In particular it never compares the values of a fixed tensor on
+two arbitrarily chosen planes. Only joint convexity on the intervening
+configurations is needed.
+\newpage
+\ntitle{The word arrays}\label{sec:words}
+
+Here are the definitions and the precise earlier results we use to pass
+to finite arrays. Fix an alphabet $\Omega$ of $2^k$ letters, $k\ge1$.
+For each sign $\epsilon$ and column $i$, take a bijection
+$\Omega\to\{0,1\}^k$ and real weights $s_{i\epsilon j}$ for the $k$
+bits. In the signed construction add a common constant large enough
+to make all weights strictly positive. In the following description
+$s$ denotes the weights after this addition.
+
+For each $w\in\Omega^n$, apply the bijections letter by letter.
+For each $i,w$ and row $j$ the tensor has coefficient $B_{ji}$ at
+the entry which records
+\begin{itemize}
+\item the column $i$ and full word $w$ at the origin,
+\item the row $j$ and full word $w$ at the point $(0,h)$, called the hub,
+\item the column at every observation point, together with the bit
+strings for that column at their respective positions
+$(\epsilon\sqrt{2/n}\,s_{i\epsilon j'},0)$.
+\end{itemize}
+Unused entries are zero. At a point with no bit for a given column a
+fixed blank symbol suffices. Copies of the same bit on intervening
+segments can be inserted or erased freely. Give column $i$ the score
+\[
+           \alpha_i=\beta_i-\sqrt{n/2}\,\log 2\sum_{\epsilon,j'}s_{i\epsilon j'} .
+\]
+For a price $\Pi$ and this unscored tensor $U$, its scored value is
+\[
+   \Pi^{\rm sc}(U;\alpha)
+   =\sup_{N,c}\left(\frac1N\Pi(U_{N,c})+\frac{c\cdot\alpha}{N}\right),
+\]
+where $N\ge1$, the nonnegative integers $c_i$ sum to $N$, and $U_{N,c}$
+keeps just the entries of $U^{\otimes N}$ with these column counts.
+This is the count formula for the Gauss extension
+(\ap{4b}{prime-volumes-on-the-full-word-space}, \S3).
+With $D=|\Omega|^n$, the total volume is the limiting value of
+\begin{equation}\label{eq:vol}
+              m\bigl(\Pi^{\rm sc}(U;\alpha)-h\log(mD)\bigr).
+\end{equation}
+Use one free ultrafilter for the word lengths and then let $h$ tend to
+infinity. For $J$ take $\Pi=H$. At $p$ take $\Pi=P_{1/\log p}$.
+Keep the joint weak limits on finite lists of tests and shifts before
+taking the hub limit, as in
+\ap{13b}{prime-modifications-of-the-weighted-determinant-line}, \S2.
+The resulting sample function is $\phi_p$. Its expectation is the
+corresponding limit of expectations. All changes below preserve these
+joint limits. The additive raise can be any sufficient one by
+\ap{11l}{separation-on-one-word-before-raising}.
+
+\newpage
+\paragraph{The four reductions.}
+We record the hypotheses and order since conditioning on the wrong
+finite word would change the tensor in the proof.
+
+\begin{enumerate}
+\item By \ap{11l}{separation-on-one-word-before-raising} and
+\ap{11b}{the-hub-and-word-limits-commute}, we may compute the limiting
+volumes on separate words $w_+,w_-$ with a common column, taking
+$h\to\infty$ at fixed $n$ first. The word count in \eqref{eq:vol}
+changes to the product. This is an equality of limiting matrix
+volumes, including the joint local tables. The two original finite
+readings of $w$ can be completely dependent.
+\item Fix $b>0$. Choose $r=r_n=C/\sqrt n>0$ bounding all absolute
+horizontal positions. Replace each endpoint $(x,0)$ by $(x,c|x|)$
+where $c=b/r$, and keep the origin and the hub. A bit positioned at
+$(x,y)$ now contributes
+\[
+          -\frac{n\log 2}{2}\bigl(\sqrt{x^2+y^2}-y\bigr)
+\]
+to its column score. The change in the infinite-height total volume is
+$O_{m,l}(b+r)$, uniformly in the shifts, by
+\ap{22g}{raising-the-endpoints-of-arbitrary-word-frames}, (4).
+The centering compensates exactly for the change of the half perimeter
+of the triangle of one bit in the hub limit.
+\item Restrict each word to a single nonempty class $\wf_\epsilon$ of
+prescribed letter counts tending in proportion to the uniform law.
+Balanced counts will do. In \eqref{eq:vol} use the new
+$D=|\wf_+||\wf_-|$, keeping the scores of the previous step. The extra
+error tends to zero at fixed $b$ by
+\ap{22h}{conditional-entropy-and-a-single-word-class}, \S3.
+Indeed a full uniform word can be coupled to the class by changing
+$o(n)$ letters on average. Their locations and old and new letters can
+be described with entropy $o(n)$. This description can be supplied
+from the origin and hub at cost $O(1/(nb))$ per unit of entropy on
+each nonzero raised endpoint, for fixed positive weights.
+\item Add one copy of the column at $(0,-b)$. This costs at most
+$b\log l$ per slot before multiplication by $m$, since the column is
+already at the origin. Erasure gives the reverse comparison.
+All these errors disappear by taking the word limit at fixed $b$ and
+then $b\downarrow0$.
+\end{enumerate}
+
+At fixed class and positions take a power of order $N$, impose column
+counts and then row counts, and call the resulting nonzero unscored array
+$T$. Put
+\[
+  L_\epsilon=\log|\wf_\epsilon|,\quad L=L_++L_-,\quad
+  I_N=N^{-1}\log|\mathcal I|,\quad R_N=N^{-1}\log|\mathcal R|,
+\]
+where $\mathcal I,\mathcal R$ are the active column and row sequences.
+The sequences of either prescribed type all occur by slot permutations.
+\newpage
+\ntitle{The geometric estimate}\label{sec:copy}
+
+For a compact convex $K$ with $W(K)=1$, let $q_+$ be its lowest
+rightmost point and $q_-$ its lowest leftmost point.
+Horizontal extremes are taken first. Translate $K$ so that
+\[
+  q_\epsilon=(\epsilon d/2,y_\epsilon),\quad
+  d=\max_K x-\min_K x,\quad
+  \min(y_+,y_-)=0,\quad\max(y_+,y_-)=\Delta.
+\]
+Only the contact heights have been normalized. $K$ may extend below
+both contacts. Let $u=(u_x,u_y)$ be a unit vector and set
+\[
+ A=\lowerint h_K(u)\dd u,\qquad
+ e_\epsilon(c)=
+ \frac12\int_{\substack{\epsilon u_x>0,\ u_y<0\\ c|u_y|\le |u_x|}}
+                         h_{K-q_\epsilon}(u)\dd u .
+\]
+The lower and upper semicircle integrals of $h_{K-q_\epsilon}$ with
+the factor $1/2$ are $A+y_\epsilon$ and $1-A-y_\epsilon$, respectively.
+Both are nonnegative since $q_\epsilon\in K$. Thus $0\le A\le1-\Delta$.
+
+\begin{proposition}\label{prop:gain}
+Suppose opening a gap does not decrease $H$, as in Lemma~\ref{lem:gap}.
+For every projection $T$ of Section~\ref{sec:words} at $h>b$,
+\begin{equation}\label{eq:copy}
+\begin{split}
+ \frac{g_T(K)}N \ \ge\ &
+   L+ A I_N+(1-A)R_N-\sum_{\epsilon}L_\epsilon e_\epsilon(c)\\
+  &{}-O\left(I_N\,\frac rb+(R_N+L)\frac r{h-b}\right).
+\end{split}
+\end{equation}
+The implied constant is absolute. For each fixed $K$,
+$e_\epsilon(c)=o(c^{-2})$ as $c\to\infty$.
+\end{proposition}
+
+We will use the following fact about copying a single index. Suppose a
+finite group preserves an array by permutations of the basis indices and
+acts transitively on the $D_0$ values of an equivariant index already
+readable at a point. Adding another copy at $z$ increases $H$ by at
+least
+\begin{equation}\label{eq:trans}
+       \bigl(W(S\cup\{z\})-W(S)\bigr)\log D_0 .
+\end{equation}
+Here $S$ can consist of the sites of the action, the reading point and
+previous copies. This is the localized transitive estimate of
+\ap{11c}{copying-two-chains-with-a-shared-matrix}, (5), using
+\ap{4a}{copying-from-the-hub-derivative}, \S2.
+The latter gives a proof of the estimate from the price rules and
+identifies the earlier argument of Alp\"oge, Anonymous and Claude.
+Successive copies telescope with this choice of $S$.
+
+\newpage
+\begin{proof}[Proof of Proposition~\ref{prop:gain}]
+First use a polygon $K$, allowing a segment. We allow $W(K)=k_0\le1$
+during the argument, replacing the first $L$ on the right of
+\eqref{eq:copy} by $k_0L$ and the coefficient $1-A$ by $k_0-A$.
+The diameter is at most one.
+
+\paragraph{Separating the positions.}
+Group every observation with its side, including the corresponding
+full word at both the origin and the hub. Put a copy of the column
+index in each group at the origin. At coincidence this is free.
+Assign the single bottom column index to the side with $y_\epsilon=\Delta$
+and the single row index to the other side. Break a tie arbitrarily.
+All legs are now assigned. Temporarily shift every leg of side $\epsilon$
+by $(\epsilon\eta,0)$ and raise just the row index by $\sqrt\eta$,
+where $\eta>0$. Denote this placement of $T$ by $T^\eta$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=.9cm,>=Latex,semithick,font=\small]
+  \draw[gray!65,dashed] (0,-1.47)--(0,4.35);
+  \draw[ink,thin] (-.52,0)--(-2.20,1.57);
+  \draw[sea,thin] (.52,0)--(2.20,1.57);
+  \foreach \s/\co/\na in {-1/ink/-,1/sea/+} {
+    \fill[\co] (\s*.52,0) circle (2.1pt);
+    \fill[\co] (\s*1.35,.776) circle (2pt);
+    \fill[\co] (\s*2.2,1.57) circle (2pt);
+    \fill[\co] (\s*.52,3.2) circle (2.1pt);
+    \draw[\co,dotted] (\s*.52,.18)--(\s*.52,3.04);
+    \draw[->,very thick,\co] (\s*.62,2.38)--(\s*1.58,2.38);
+    \node[anchor=center,\co] at (\s*1.19,3.2) {$w_{\na}$};
+    \node[anchor=center,\co] at (\s*1.40,-.12) {$(i,w_{\na})$};
+  }
+  \fill[sea] (.52,-1.22) circle (2.7pt);
+  \fill[ink] (-.52,4.02) circle (2.7pt);
+  \node[anchor=west,sea] at (.7,-1.22) {column $i$};
+  \node[anchor=east,ink] at (-.73,4.02) {row $j$};
+  \node[align=left,text width=6.9cm,anchor=west] at (3.15,1.35)
+   {Here $y_+\ge y_-$. The bottom index belongs to the right group.
+    The row belongs to the left. The two full words at height $h$
+    are separate legs.\\[7pt]
+    The horizontal separation is temporary. Raising the row by
+    $\sqrt\eta$ makes it extreme in nearly every upper direction
+    even in the presence of the other word at height $h$.};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Two indices.}
+For a small $t>0$ first make copies only of the bottom column and
+the top row. Use offsets $t(K-q_\epsilon)$ on the side to which the
+index is assigned, retaining offset zero. For polygons take all vertices.
+Slot permutations act transitively on the column sequences and on the
+row sequences, even after copying either index. They preserve the
+coefficient $\prod_{s=1}^N B_{j_s i_s}$ and both count restrictions.
+Use \eqref{eq:trans} with all sites.
+\newpage
+In lower directions with $b|u_y|>(r+2\eta)|u_x|$ the bottom point is
+extreme. Hence copying there gains exactly $t h_{K-q_\epsilon}(u)$
+in the support function. In the upper half the row is strictly extreme
+whenever
+\[
+  (h-b)u_y>(r+2\eta)|u_x|,\qquad
+           \sqrt\eta\,u_y>2\eta |u_x|.
+\]
+For each such direction this remains true after the bottom copies
+for all sufficiently small $t$. All omitted increments are nonnegative,
+and each desired support gain divided by $t$ is at most one.
+The excluded arcs have lengths bounded by constant multiples of the
+corresponding ratios of horizontal to vertical distances. Thus in
+the lower limit as $t\downarrow0$ the gain divided by $Nt$ is at least
+\begin{equation}\label{eq:tags}
+ I_N(A+\Delta)+R_N(k_0-A)
+ -O\left(I_N\,\frac{r+2\eta}{b}
+     +R_N\left(\frac{r+2\eta}{h-b}+\sqrt\eta\right)\right).
+\end{equation}
+This use of the support integral follows also by Fatou's lemma.
+Write $T^0_t$ for the array with these copies.
+
+\paragraph{The motion.}
+Move \emph{all} legs of each group, including the new copies, by
+$tq_\epsilon$. First perform the horizontal motions. Since $t<\eta$
+and $\operatorname{diam}K\le1$, every copy of each group starts on
+its own side of the vertical axis. This is precisely where
+Lemma~\ref{lem:gap} applies. The price cannot decrease.
+
+The remaining motion raises one group by $t\Delta$.
+Its cost in the lower bound is at most
+\begin{equation}\label{eq:rank}
+                         Nt\Delta I_N .
+\end{equation}
+To verify this, for any fixed coefficient array the geometric price
+as a function of positions is subadditive by homogeneity and convexity.
+Hence a decrease is at most the price of the array placed at the
+\emph{negatives} of the displacement vectors. These give just two
+points at distance $t\Delta$. At these points the array factors through
+one copy of the column sequence. With the row assigned to the second
+group, its expression there is
+\[
+  \sum_{\mathbf i\in\mathcal I}
+     u_{\mathbf i}\ \otimes\
+     \left(v_{\mathbf i}\otimes
+       \sum_{\mathbf j\in\mathcal R}
+        \left(\prod_{s=1}^N B_{j_s i_s}\right)e_{\mathbf j}^{\otimes k'}\right).
+\]
+Here $k'$ counts the row copies. The vectors $u_{\mathbf i},v_{\mathbf i}$
+include the prescribed copies of $\mathbf i$ and the sums over the
+respective words with all their observations. These sums separate
+conditional on $\mathbf i$. The row sum implements the actual row
+projection. The displayed tensor is obtained from a wire of dimension
+$|\mathcal I|$ by two linear maps. This proves \eqref{eq:rank}, including
+the case $\Delta=0$. No rank bound for two independently applied
+matrices has entered.
+
+\newpage
+Subtracting \eqref{eq:rank} from the gain in \eqref{eq:tags} cancels
+the entire term $\Delta I_N$. Both special indices now have offsets
+$tK$, since $t(K-q_\epsilon)+tq_\epsilon=tK$. All other legs have one
+offset $tq_\epsilon$ among the required copies.
+
+\paragraph{The words.}
+On each side independently, permute the $n$ positions in every slot.
+This acts transitively on $\wf_\epsilon^N$ and acts on every recorded
+bit string by the same permutation within the slot. Neither tags nor
+the other word have to move under this action. Extend the full word
+at the anchor and at the hub to all offsets $tK$. The sites in the
+localized version of \eqref{eq:trans} are just those for that word.
+Removing their common translation, the initial sites are
+\[
+  (0,0),\quad (0,h),\quad (x,c|x|)\quad
+                (0\le \epsilon x\le r).
+\]
+The two full readings extend by $t(K-q_\epsilon)$.
+In the lower half the anchor is extreme except possibly in the sector
+defining $e_\epsilon(c)$. In the upper half the hub is extreme except
+possibly when $(h-b)u_y\le r|u_x|$. In each retained direction the
+support increases by $t h_{K-q_\epsilon}(u)$. The gain divided by $Nt$
+is therefore at least
+\[
+             L_\epsilon\bigl(k_0-e_\epsilon(c)-O(r/(h-b))\bigr).
+\]
+All indices used so far can be obtained by erasure from $C_{tK}T^\eta$.
+This proves the required lower bound at positive $\eta$ with the
+errors of \eqref{eq:tags}.
+
+\paragraph{Removing the auxiliary choices.}
+For a fixed polygon the derivative $g_T(K)$ is upper semicontinuous
+in the positions. It is the infimum over $t>0$ of the continuous
+secant slopes, by convexity and wire transport. Consequently the lower
+bound passes to $\eta=0$ at the fixed finite test. Coincident copies
+of the column at the origin are free before and after copying.
+For general $K$ take inner polygons containing both contacts and
+converging in Hausdorff distance. Their width and $A$ converge, and their
+sector errors are bounded by those for $K$. At fixed format the
+derivative is continuous in the body by \ap{8g}{the-full-copying-gain-in-the-height-bound},
+\S4. This proves \eqref{eq:copy}.
+
+Finally on $K-q_+$ every point $(x,y)$ has $x\le0$, and $x=0$ implies
+$y\ge0$. Therefore $\max(x-\tau y)=o(\tau)$ as $\tau\downarrow0$.
+Indeed a maximizing point has $x\to0$, and every limit has $y\ge0$,
+while the maximum is nonnegative. Integrating with
+$\tau=|u_y/u_x|\le1/c$ gives $e_+(c)=o(c^{-2})$.
+Reflect the body to obtain the other estimate.
+\end{proof}
+\newpage
+\ntitle{From the copying estimate to the determinant}\label{sec:passage}
+
+We give the passage for rational matrices, keeping the small extra
+term in \eqref{eq:copy}. Let $\Ent(\rho)=-\sum_i\rho_i\log\rho_i$
+with $0\log0=0$.
+
+\begin{proof}[Proof of Theorem~\ref{th:det}]
+Use the common $K$ of \eqref{eq:height} and its $A$ as above. We prove
+the stronger bound
+\begin{equation}\label{eq:improved}
+ 2\sum_{p\in S}\log p\,\E\bigl[\phi_p^\star(a)-J^\star(a)\bigr]
+ \ \le\ C_B(a)-mA\bigl(\Ent(a/m)-\log m\bigr)
+\end{equation}
+for nonempty finite $S$ containing the denominator primes.
+The last term can be dropped because $a_i\le1$, $\sum a_i=m$.
+First let $B$ be integral and $a$ rational in the relative interior
+of $P_B$. Write $\rho=a/m$ and $R=\log m$.
+
+\paragraph{One common projection.}
+Work on the class test of Section~\ref{sec:words}. Use orders $N$
+with $N\rho$ integral. Let $T_N$ be the unscored power projected to
+these column counts. Use $T$ for its further projection to a row
+type maximizing $H$. There are at most $(N+1)^m$ such types.
+The ordinary sum bound, obtained by folding a direct sum, gives
+\[
+  0\le H(T_N)-H(T)\le W_0 m\log(N+1),
+  \qquad P_{1/\log p}(T)\le P_{1/\log p}(T_N)
+\]
+for the width $W_0$ of the fixed placement. Thus we lose $o(N)$
+geometrically and have a lower bound for each local price.
+
+For precision, let $G_{\Pi,h}$ be the function of shifts given by
+\eqref{eq:vol} divided by $m$ on this finite test, and let $\alpha^0$
+be its centering scores at zero shifts. By
+\ap{22h}{conditional-entropy-and-a-single-word-class}, (6),
+\begin{equation}\label{eq:fixed}
+ -G_{\Pi,h}^\star(\rho)=\lim_{N\to\infty}
+   \left(\frac{\Pi(T_N)}{N}+\rho\cdot\alpha^0-h(L+R)\right).
+\end{equation}
+In this formula the supremum defining the conjugate is taken separately
+for each price. The reason is that a finite optimizing mixture of counts
+at a rational mean can be concatenated at a common multiple of its
+denominators. The separate block counts can be imposed at the anchor
+by restriction, so the resulting single count test dominates the
+mixture. Products give superadditivity on admissible multiples.
+The count formula gives the reverse bound. At fixed format the prices
+divided by $N$ are bounded uniformly in each prime sample, by extracting
+one nonzero entry and by transport. Hence the limit passes to expectation.
+
+\newpage
+\paragraph{The two rates.}
+The normalized functions $G_{\Pi,h}$ decrease to their infinite-height
+values by hub transport. The conjugates increase to those of the limit,
+by taking the two suprema in either order. The pivot lower bounds
+for each basis and the bound at zero keep these conjugates bounded
+for fixed class, also uniformly at a fixed prime. In particular
+\eqref{eq:fixed} at $h$ and at $h/2$, using the very same row
+projection at both heights and its optimality only at $h$, imply
+\[
+ H(T;h)-H(T;h/2)\ \ge\
+           N\bigl((h/2)(L+R)-O(1)\bigr)
+\]
+for large $h$ and then sufficiently large $N$ depending on $h$.
+The constant may depend on the class test and $\rho$.
+The matrix obtained by grouping the hub legs against all others
+has rank at most $D^N\min(|\mathcal I|,|\mathcal R|)$,
+since the remaining indices are determined by the words and column
+sequence. Compressing the hub to its rank and transporting it bounds
+the difference above by $(Nh/2)(L+\min(I_N,R_N))$. Consequently, as
+$N$ and then $h$ tend to infinity,
+\[
+           R_N\to R,\qquad I_N\to\Ent(\rho),
+\]
+the latter by the multinomial formula for the column sequences.
+
+\paragraph{Cancellation and limits.}
+Let $z_i>0$, $Z=\diag(z)$ and $M=BZB\tp$.
+Each entry of $T$ is specified by the two words, the column sequence
+and the row sequence. Insert the exact weight $\prod_i z_i^{N\rho_i}$
+and drop the restrictions on both counts in the squared norm. This gives
+\[
+        \frac1N\log\|T\|_{\rm F}^2\le L+\log\tr M-\rho\cdot\log z.
+\]
+Use \eqref{eq:height} on this one array and subtract the lower bound
+\eqref{eq:copy}. Substitution of \eqref{eq:fixed} cancels both the
+centering and the hub term in each difference. Take $N\to\infty$ and
+then $h\to\infty$. The $L$ in the norm cancels exactly, and the two
+rates deduct
+\[
+                    R+A(\Ent(\rho)-R).
+\]
+Take the word limit at fixed $b$. Since $L=O(n)$ and
+$c=b\sqrt n/C$, the sector errors vanish for the \emph{fixed} $K$.
+The remaining angular error is $O(\log l\,r/b)$. Finally take
+$b\downarrow0$, still for the finite set $S$. Multiplying by $m$ gives
+\eqref{eq:improved} with $C_B(a)$ temporarily replaced by
+\begin{equation}\label{eq:trace}
+                m\log\!\left(\frac{\tr M}{m}\right)-a\cdot\log z .
+\end{equation}
+\newpage
+Here are details on the conjugates in this last passage.
+The estimates in Section~\ref{sec:words} at infinite height are uniform
+in all shifts, so they bound the changes of the conjugates as well.
+After returning to full horizontal words one uses the compact optimization
+of \ap{22h}{conditional-entropy-and-a-single-word-class}, \S4.
+In the linear span of the differences of basis indicators,
+$\max_I(e_I-a)\cdot\beta$ is strictly positive on the unit sphere
+when this span is nonzero. Here $e_I$ is the indicator of basis $I$.
+The pivot bounds and the bound at zero therefore confine the optimizing
+shifts to a common compact set. In orthogonal directions the shift is
+affine with slope $a$, by splitting into blocks after normalizing a
+basis. The uniform Lipschitz bound in shifts then reduces convergence
+to joint weak convergence on finite nets. In particular no exchange
+of a sample integral with a word ultralimit is required. The relation
+between the normalizations is $(mG)^\star(a)=mG^\star(a/m)$.
+
+\paragraph{Optimizing the row basis.}
+Multiplying $B$ by a common denominator with all its prime factors in
+$S$ changes the left side and \eqref{eq:trace} by the same amount, by
+the scalar rule. Thus the estimate holds for every $B$ integral outside
+$S$. Fix $p_0\in S$. Left multiplication by
+$U\in{\rm SL}_m(\Z[1/p_0])$ preserves both conjugates by the row rule
+of \ap{13b}{prime-modifications-of-the-weighted-determinant-line}, (4),
+and preserves $P_B$. These matrices are dense in $\mathrm{SL}_m(\R)$ by
+elementary shears. For $m=1$ the following equality already holds.
+Approach $U=(\det M)^{1/(2m)}M^{-1/2}$ to obtain
+\[
+                 m\log(\tr(UMU\tp)/m)=\log\det M .
+\]
+Taking the infimum over $z$ proves \eqref{eq:improved}.
+
+\paragraph{Faces and primes.}
+The volume functions differ from the support function of $P_B$ by
+bounded amounts, uniformly in the realization at a fixed prime,
+as in \ap{13b}{prime-modifications-of-the-weighted-determinant-line},
+\S2. The finite conjugates are continuous in the relative interior.
+Along a segment from the relative interior to any boundary point they
+converge to the boundary value by convexity and lower semicontinuity.
+Bounded convergence applies at each prime. The finite concave
+$C_B$ has the corresponding property by upper semicontinuity.
+This proves the claim on all of $P_B$. At places of integrality,
+$\phi_p\le J$ by domination on each count projection. Exhaust the
+primes, using nonnegativity away from the finite denominator set.
+For an empty set of primes with integral $B$, add one prime and
+then drop its nonnegative term.
+\end{proof}
+\newpage
+\ntitle{Number fields and the determinant line}
+
+Let $F$ be any number field of degree $d_F$ in $\overline{\Q}$ and let
+$B$ have entries in $F$. For $v\mid p$ write
+$n_v=[F_v:\Q_p]/d_F$ and $\nu_v=-\log|\cdot|_v/\log p$.
+Take conditional laws at $v$ and scalar price $-\nu_v$.
+At an embedding $\sigma:F\hookrightarrow\mathbf C$ write
+$B_\sigma=\sigma B$ and set
+\[
+ C_\sigma(a)=\inf_{z_i>0}
+   \bigl(\log\det(B_\sigma\diag(z)B_\sigma^*)-a\cdot\log z\bigr).
+\]
+Here the matrix star denotes conjugate transpose. Count both members
+of each conjugate pair. The same choice of prices gives
+\begin{equation}\label{eq:fields}
+\begin{split}
+ 2\sum_{v\ {\rm finite}} n_v\log p_v\,
+     \E_v[\phi_v^\star(a)-J^\star(a)]
+  \ \le\ &\frac{1}{d_F}\sum_\sigma C_\sigma(a)\\
+       &{}-mA\bigl(\Ent(a/m)-\log m\bigr),
+\end{split}
+\end{equation}
+where $p_v$ is the prime below $v$. The sum may again be restricted
+to any set containing the denominator places.
+
+\paragraph{Field checks for the word limits.}
+The operations on word coordinates in Sections~\ref{sec:words}
+and~\ref{sec:copy} are permutations, erasures, projections and copies,
+all integral. The same scalar and row rules hold over $F$ by
+\ap{13b}{prime-modifications-of-the-weighted-determinant-line}, \S2.
+We detail the field issue in commuting the limits, since a global
+unimodular completion need not exist over the ring of integers.
+
+The proof of \ap{11b}{the-hub-and-word-limits-commute}, \S2,
+can be made separately for each price. At $v$ select a nonzero maximal
+minor $B_I$ of minimum valuation and move it to the first positions.
+Then $B_I^{-1}B=[I_m\ C]$ with $C$ integral at $v$ by the minor
+formula. Complete by the rows $[0\ I_{l-m}]$. The matrix and its
+inverse are integral at $v$. This is all that the complementary-row
+contractions need. Geometrically any pivot suffices. Undo $B_I$ by
+the diagonal row calculation over the valuation ring in $F$. A near
+optimum has row proportions tending to $1/m$ by the hub transport
+estimate. Thus the row correction is $-\nu_v(\det B_I)$ in either
+order of limits. Constants are uniform across samples at fixed $v$.
+
+\newpage
+The remaining steps of that proof use the alphabet of odd order prime
+to $p_v$, Fourier maps and their inverses integral there over
+$\overline{\Q}$, and the lattice rules for finite lists. The rules
+use linear equations over the coefficient field with the scalar valuation
+and integral elementary maps at the chosen place. The valuation on $F$
+is fixed throughout the conditional law. The choice of alphabet, the
+bounded errors on deleted sets and the interpolation by copies of
+intervals are unchanged. Likewise the letter permutations and auxiliary
+independent registers in \ap{11l}{separation-on-one-word-before-raising}
+act on the words alone, with the coefficient matrix retained throughout.
+Pivot and inverse-pivot bounds only involve finitely many elements of
+$F$. These observations give the same four reductions and fixed-count
+passage over $F$.
+
+\paragraph{The norm and the row basis.}
+For integral $B$ replace the right side of the squared norm estimate in
+Section~\ref{sec:passage} by its average over embeddings, with separate
+vectors $z_\sigma$ equal on conjugate embeddings. Conditional expectation
+gives exactly the finite weights in \eqref{eq:fields}. To optimize
+the resulting trace terms include all places over one prime $p_0$ in
+the finite set, and initially all denominator places and their conjugate
+prime fibres. A rational common denominator then clears $B$ with
+corrections cancelling by the product formula. The group
+$\mathrm{SL}_m(\mathcal O_F[1/p_0])$ is dense in the product of the
+archimedean special linear groups with conjugacy imposed. Indeed
+$\mathcal O_F[1/p_0]$ is dense in $F\otimes_\Q\R$ by an integral basis,
+and elementary matrices generate each group. Thus one may approach
+the determinant-one positive inverse square root at every embedding
+simultaneously. The same calculation as over $\Q$ proves
+\eqref{eq:fields}. Drop extra places of integrality by nonnegativity.
+
+\paragraph{The intrinsic bound.}
+Write $c_v(B,a)$ for the minimum of $\sum_I\pi_I\nu_v(\det B_I)$
+over probability laws on bases with mean indicator $a$.
+The proof of \ap{13b}{prime-modifications-of-the-weighted-determinant-line},
+\S3, using only row and column changes and local domination, gives
+$\phi_v^\star(a)-J^\star(a)\ge c_v(B,a)$ pointwise. After subtracting
+the contents, half the first term on the right of \eqref{eq:fields}
+less $\sum_v n_v\log p_v\, c_v(B,a)$ is exactly the height of the
+primitive determinant line of
+\ap{13a}{the-determinant-line-at-fixed-column-multiplicities}, (2).
+It is defined by the original matrix and the multiplicities before
+choosing any word or any starting functional. This gives the same
+determinant line for arbitrary mixtures of the two sets of readings.
+
+\end{document}
