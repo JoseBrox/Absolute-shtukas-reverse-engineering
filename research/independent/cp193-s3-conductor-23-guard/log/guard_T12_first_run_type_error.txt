@@ -1,0 +1,7 @@
+coefficients: K = 330, C_0 = [0.2694988213631611316703259 +/- 2.62e-26], C_1 = [0.04589222954392852921836181 +/- 1.64e-27], series tail <= 1.935e-91, 975 s
+Traceback (most recent call last):
+  File "$WORK/s3_23_guard.py", line 91, in <module>
+    d_pl = max(rel(F(z), Lam(z + acb(1)/2)) for z in pts)
+                                         ^^^^^^^^^^^^^^^^
+  File "flint/types/acb.pyx", line 158, in flint.types.acb.acb.__init__
+TypeError: cannot create arb from type <class 'fractions.Fraction'>

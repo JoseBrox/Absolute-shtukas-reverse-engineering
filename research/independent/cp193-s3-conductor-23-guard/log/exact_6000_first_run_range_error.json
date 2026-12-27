@@ -1,0 +1,135 @@
+{
+ "N": 6000,
+ "primes": 783,
+ "a(23)": 1,
+ "counts_a(p)": {
+  "2": 123,
+  "0": 396,
+  "-1": 263
+ },
+ "a_1_to_30": [
+  1,
+  -1,
+  -1,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  -1,
+  0,
+  0,
+  -1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  -1,
+  1,
+  1,
+  1,
+  0,
+  -1,
+  0
+ ],
+ "main": {
+  "label": "main",
+  "tau_congruence_failures": 0,
+  "cubic_root_count_failures": 0,
+  "splitting_law_failures": 33,
+  "hecke_failures": 0,
+  "first": [
+   [],
+   [],
+   [
+    3613,
+    3847,
+    4027
+   ],
+   []
+  ]
+ },
+ "controls": [
+  {
+   "label": "mutant: a(59) + 23 (congruence blind, exact checks must see it)",
+   "tau_congruence_failures": 0,
+   "cubic_root_count_failures": 1,
+   "splitting_law_failures": 34,
+   "hecke_failures": 73,
+   "first": [
+    [],
+    [
+     59
+    ],
+    [
+     59,
+     3613,
+     3847
+    ],
+    [
+     3481,
+     [
+      2,
+      59
+     ],
+     [
+      3,
+      59
+     ]
+    ]
+   ]
+  },
+  {
+   "label": "mutant: tau(100) + 1",
+   "tau_congruence_failures": 1,
+   "cubic_root_count_failures": 0,
+   "splitting_law_failures": 33,
+   "hecke_failures": 0,
+   "first": [
+    [
+     100
+    ],
+    [],
+    [
+     3613,
+     3847,
+     4027
+    ],
+    []
+   ]
+  },
+  {
+   "label": "mutant: a(2) = 0",
+   "tau_congruence_failures": 1,
+   "cubic_root_count_failures": 1,
+   "splitting_law_failures": 34,
+   "hecke_failures": 77,
+   "first": [
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2,
+     3613,
+     3847
+    ],
+    [
+     4,
+     8,
+     16
+    ]
+   ]
+  }
+ ],
+ "ok": false
+}
