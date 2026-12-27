@@ -1,0 +1,78 @@
+{
+  "wide3row": {
+    "unit_minor": 1,
+    "det_gram": 12,
+    "det_regularized": 39
+  },
+  "wide2row": {
+    "unit_minor": -1,
+    "det_gram": 5,
+    "det_regularized": 11
+  },
+  "actual_meshes": [
+    {
+      "n": 9,
+      "endpoint_cases": 50,
+      "opposed_flag_steps": 45,
+      "wide_fixed_flag_steps": 45,
+      "complete_right_anchor_checks": 5
+    },
+    {
+      "n": 27,
+      "endpoint_cases": 140,
+      "opposed_flag_steps": 135,
+      "wide_fixed_flag_steps": 135,
+      "complete_right_anchor_checks": 5
+    },
+    {
+      "n": 81,
+      "endpoint_cases": 410,
+      "opposed_flag_steps": 405,
+      "wide_fixed_flag_steps": 405,
+      "complete_right_anchor_checks": 5
+    },
+    {
+      "n": 243,
+      "endpoint_cases": 1220,
+      "opposed_flag_steps": 1215,
+      "wide_fixed_flag_steps": 1215,
+      "complete_right_anchor_checks": 5
+    },
+    {
+      "n": 729,
+      "endpoint_cases": 3650,
+      "opposed_flag_steps": 3645,
+      "wide_fixed_flag_steps": 3645,
+      "complete_right_anchor_checks": 5
+    },
+    {
+      "n": 2187,
+      "endpoint_cases": 10940,
+      "opposed_flag_steps": 10935,
+      "wide_fixed_flag_steps": 10935,
+      "complete_right_anchor_checks": 5
+    },
+    {
+      "n": 6561,
+      "endpoint_cases": 32810,
+      "opposed_flag_steps": 32805,
+      "wide_fixed_flag_steps": 32805,
+      "complete_right_anchor_checks": 5
+    },
+    {
+      "n": 19683,
+      "endpoint_cases": 98420,
+      "opposed_flag_steps": 98415,
+      "wide_fixed_flag_steps": 98415,
+      "complete_right_anchor_checks": 5
+    },
+    {
+      "n": 59049,
+      "endpoint_cases": 295250,
+      "opposed_flag_steps": 295245,
+      "wide_fixed_flag_steps": 295245,
+      "complete_right_anchor_checks": 5
+    }
+  ],
+  "scope": "Exact original scalar row and address checks only; no native local valuation evaluated."
+}
