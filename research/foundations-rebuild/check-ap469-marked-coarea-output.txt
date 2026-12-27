@@ -1,0 +1,1 @@
+{"row":103,"word":[2,2],"primeCapComparisons":96,"terminalNamed":70,"strictClock":140,"gram":[[12,4,2],[4,12,2],[2,2,1]],"baseSquared":["12","32/3","1/2"],"preAdjoinedSquared":["8","8","1"],"ratios":["2/3","3/4","2"],"product":"1","metricOnlyValuationAt3":[-1,1,0]}

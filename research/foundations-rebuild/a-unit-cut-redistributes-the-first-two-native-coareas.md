@@ -1,0 +1,47 @@
+# A unit cut redistributes the first two native coareas
+
+**Absolute Shtukas · Original marked lattices.** Proof and replay by the Astra 6.2 Ultra real-polar worker, independently verified by the cut-descent worker.
+
+The original 469-column benchmark has a nonconstant one-row cut that leaves every ordinary prime increment and every terminal named read unchanged, but redistributes the inherited real coarea among its first three ordered steps. The total cost cancels. The calculation does not identify this coarea with the supplied Lean score norm.
+
+## 1. The fixed mark and the two orders
+
+Use [CHAIN45](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild/a-native-column-chain-for-the-Alpoge-comparison45.md) (blob d35399bd884ea19a3ef524bbf4dddf54048a9007), sections 1–3, including the 85 old readers, all six 64-word receivers, and the complete fixed column array. Indices below are zero based. On receiver 0 the horizontal alphabet is 0 through 7, and \(e_{8a+b}\) denotes its original point \((a,b)\). In the pole-8 chart with frame \((8,9,4,2)\), the two named observations and the next actual compiled column are
+\[
+ P_1=e_{10}+e_{18}-e_{26},\quad
+ P_2=e_{17}+e_{18}-e_{19},\quad
+ v_0=2P_1,\quad v_1=2P_2,\quad v_2=e_{18}.
+\]
+Thus \(E=v_2\) is the original identity column at the global row \(85+18=103\), the common support point \((2,2)\). The observation formulas come from [ASSIGN41](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild/rebuild-or3-routing41.js#L73-L82), with the original receiver reconstructed at [its raw equations](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild/rebuild-or3-routing41.js#L339-L350) and [its pole permutation](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild/rebuild-or3-routing41.js#L365-L370) (blob 4005dc3175af88dd566d20477c1164f832d1f42c). That \(E\) is precisely the first chosen unit column of \(K_0\), rather than merely some vector in the primitive envelope, is verified on the complete unmodified [CHAIN45 replay](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild/check-or3-source-column-chain45.js) (blob 79fe6dd44bd95446fdd2ab689bd83a3f70f4c369).
+
+Compare the ordered prefix lattices \(L_i=\sum_{j<i}\mathbf Z v_j\) with \(L_i^+=\mathbf Z E+L_i\). The second order pre-adjoins the actual identity point, then applies the very same \(v_0,v_1,v_2,\ldots\), with step 2 now redundant. It never replaces a labelled equation by a different equation. Indeed the two lattices coincide from \(i=3\) onward. At the terminal stage the extra row is a duplicate of the literal unit column, not a row with an independently chosen depth.
+
+The primitive frame assertion of CHAIN45 applies to every prefix. At the three relevant positions it also follows directly: \(P_1,P_2,E\) have a unit minor on raw coordinates \(26,19,18\), in the displayed order. Thus the enlarged prefixes and the ordinary prefixes are coordinate sublattices with scales \(2\) on exactly those of \(P_1,P_2\) that have entered, and scale \(1\) on \(E\) when present. At every absolute cap \(p^h\), the deficit of the actual image from its primitive saturation's reduction has length
+\[
+ \min(i,2)\min(h,\nu_p(2))
+\]
+in both prefixes for \(0\le i\le3\); the free-kernel ranks can differ before \(i=3\). All later deficits coincide as the actual lattices already agree. Equivalently, the increments of these deficits are the original ones. The full terminal formula retains twelve units of ordinary length at 2 and two at 7. The actual extra row \(E\) evaluates to zero on all twelve original dyadic testers and both original stable 7 vectors, as it is already the unit column at index 2. Thus the tested named marks, shallow versus strict-clock effect, and terminal equations in their original names are not replaced by a Smith-isomorphic abstract receiver. The claim concerns a common modulus on each substituted raw packet, not heterogeneous per-equation clocks.
+
+Use the same canonical binary source score as [CUT46](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild/first-nonconstant-native-Alpoge-column-cut46.md) (blob 1ac41e165844d7e65675d27cc3c8203a5dd35ac8), its sections 1–2, now only on identity row 103. The threshold \(b=0\) gives mass \(c=1/2\); varying \(b\) in the pinned Gaussian law gives every \(0<c<1\). In the CUT46 notation the coordinate expansion is \(e_{103}=f_2=v_2\), so the crossing is \(t=2\), \(d_2=1\), and every tail gcd \(g_i\) for \(i\le2\) is 1. Its source-relative formula gives exactly \(\lambda_{p,i}=\nu_p(d_i)\) for every step and prime, for any such \(c\); the real *rank mass* of appended column 2 is nevertheless \(1-c\). This differs from CUT46's row 132, which produces an additional source-relative half-step at 2; no single ordinary finite-depth relative length equals that half.
+
+## 2. The inherited coarea and its cancellation
+
+The equality pairing on the original raw word points is specified in [AP-007.12b §4](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild/the-integral-pencil-of-the-181-readers.md#4-the-metric-from-the-same-words) (blob 0671cb69ee973f4a0b324b6a769309707be27305), by the reversal and quotient convention of [AP-007.12a §§1–3](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4f6b9a331c0dcfd5a103c68c2cd4b4994f9d6c32/research/foundations-rebuild/integral-relations-and-their-determinant-lines.md#1-what-the-words-supply) (blob d4f863410d58dfd8387c64a0a37dcee2980ea707). We use only the restriction to this very same 64-word block. In particular the old signed alternating return is not an inner product and no metric on the assembled 469-coordinate chart is needed.
+
+At a rank-one step the squared Jacobian of the unit point map into the new quotient line is the squared norm of the new column projected perpendicular to the earlier real span. With a redundant step we use the rank-zero factor 1. The three actual columns have Gram
+\[
+ G=\begin{pmatrix}12&4&2\\4&12&2\\2&2&1\end{pmatrix}.
+\]
+Ordinary prefix Gram determinants are \(1,12,128,64\), so the squared Jacobians are \(12,32/3,1/2\). Starting at \(\mathbf Z E\), whose squared norm is 1, the enlarged determinants are \(1,8,64,64\); the corresponding squared Jacobians are \(8,8,1\). Equivalently, \(v_0-2E\) and \(v_1-2E\) are the original off-point parts, disjoint and each of squared norm 8. The ratios at steps 0,1,2 are
+\[
+             \frac23,\qquad \frac34,\qquad 2 .
+\]
+They multiply to 1; the underlying full three-column volume is 8 in either order. The initial unit line costs no extra volume. Thus neither this block nor the full chain acquires a net coarea cost from this variation, where comparisons beyond step 2 have identical sources.
+
+In the notation of AP-007.12a (4)–(5) the changes in the modification coefficients \(j_p\) are one half of the valuations of these rational squared Jacobian ratios. For example at 3 the changes are \(-1/2,+1/2,0\), although the ordinary prime-3 relative terms are all zero in both paths. These are valuations of the rational coarea factors of the specified word metric, not extra ordinary digits, not measured prime-price charges, and not a disagreement with the scalar inequality of M52081. In particular a stepwise identification of this intrinsic coarea variation with the unchanged ordinary-length variation fails already at step 0. Equality of the total degree cannot certify it step by step.
+
+A bounded nonconstant family can be made without replacing the input geometry. In \(N\) independent copies of this very same physical block, pre-adjoin \(E\) first in exactly \(m\) copies, with \(0<m<N\), and retain the same names in every copy. The external direct sum of the pre-existing word equality pairings makes the normalized change in log Jacobian at the three stages \(\frac{m}{2N}\big(\log(2/3),\log(3/4),\log2\big)\). The original ordinary excess increments per copy and all terminal marked rows are unchanged. This realizes the coarea interpolation for rational fractions \(m/N\); it does not identify the tagged sum with the Lean outer score, or assert coincidence for other intermediate word flags.
+
+## Replay
+
+Run the accompanying [standard-library checker](check-ap469-marked-coarea.js) ([exact output](check-ap469-marked-coarea-output.txt)) with the pinned CHAIN45, ROBUST42 and ASSIGN41 scripts and original intrinsic-comparison stock, as for CHAIN45. The script runs the full source certificate, checks the exact embedded point and probe columns, verifies both determinant and direct projection computations, and checks 96 cap cases without computing any Lean norm. A separate local rational reconstruction of the raw OR matrices gave \(\dim D_0=16\) and verified directly that the common support point vanishes on \(D_0\) and on both original detector vectors.
