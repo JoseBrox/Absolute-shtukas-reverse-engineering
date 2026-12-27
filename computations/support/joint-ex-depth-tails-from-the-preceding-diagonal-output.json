@@ -1,0 +1,27 @@
+{
+  "mesh": [
+    9,
+    27,
+    81,
+    243,
+    729,
+    2187,
+    6561,
+    19683,
+    59049
+  ],
+  "det_gram": 20,
+  "det_regularized": 253,
+  "unit_minor": 1,
+  "nCases": 442800,
+  "exactLower": 442800,
+  "envelope": 442800,
+  "leftRestore": 442800,
+  "slopeChecks": 3542400,
+  "legality": 225,
+  "bands": 45,
+  "firstTrivial": 45,
+  "lastFull": 45,
+  "strictR": 442800,
+  "scope": "Exact original scalar endpoints, same five-row compiler and complete B_R checks only; no native measured torsion computation."
+}
