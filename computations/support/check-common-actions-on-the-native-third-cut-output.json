@@ -1,0 +1,196 @@
+{
+  "exactColumns": 16,
+  "relaxedLiftChecks": 33614,
+  "status": [
+    {
+      "p": 7,
+      "h": 1,
+      "out": [
+        {
+          "size": 1,
+          "kActive": 0,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 0
+        },
+        {
+          "size": 1,
+          "kActive": 0,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 0
+        }
+      ]
+    },
+    {
+      "p": 7,
+      "h": 2,
+      "out": [
+        {
+          "size": 49,
+          "kActive": 0,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 98
+        },
+        {
+          "size": 49,
+          "kActive": 0,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 98
+        }
+      ]
+    },
+    {
+      "p": 7,
+      "h": 3,
+      "out": [
+        {
+          "size": 16807,
+          "kActive": 14406,
+          "order": 14406,
+          "held": 49,
+          "carry": 16807,
+          "projections": 33614
+        },
+        {
+          "size": 16807,
+          "kActive": 14406,
+          "order": 14406,
+          "held": 98,
+          "carry": 16807,
+          "projections": 33614
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "h": 1,
+      "out": [
+        {
+          "size": 1,
+          "kActive": 0,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 0
+        },
+        {
+          "size": 1,
+          "kActive": 0,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 0
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "h": 2,
+      "out": [
+        {
+          "size": 4,
+          "kActive": 0,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 8
+        },
+        {
+          "size": 4,
+          "kActive": 0,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 8
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "h": 3,
+      "out": [
+        {
+          "size": 32,
+          "kActive": 16,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 64
+        },
+        {
+          "size": 32,
+          "kActive": 16,
+          "order": 0,
+          "held": 0,
+          "carry": 0,
+          "projections": 64
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "h": 4,
+      "out": [
+        {
+          "size": 512,
+          "kActive": 384,
+          "order": 256,
+          "held": 8,
+          "carry": 0,
+          "projections": 1024
+        },
+        {
+          "size": 512,
+          "kActive": 384,
+          "order": 256,
+          "held": 8,
+          "carry": 0,
+          "projections": 1024
+        }
+      ]
+    }
+  ],
+  "negative7": {
+    "low": [
+      28,
+      0,
+      0,
+      0
+    ],
+    "shifted": [
+      7,
+      0,
+      0,
+      0
+    ],
+    "forced": [
+      [
+        49
+      ],
+      [
+        98
+      ]
+    ]
+  },
+  "unadapted2": {
+    "x": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "wrong7": [
+      0,
+      2,
+      2,
+      0
+    ]
+  }
+}
