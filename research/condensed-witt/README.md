@@ -78,6 +78,8 @@ The [marked middle lattice in Witt composition](witt-composition-middle-digit.md
 
 The [physical face tests](cubic-marked-face-two-physical-interfaces.md) recover the final cubic coefficient on a specified associated graded but lose the genuine middle there. The [ordered word successor](cubic-middle-native-operator.md) preserves the two middle marks on one literal face of the raw bit register; the second face and the named tap give separate obstructions. These are scoped tests, not a scored AP-007 overlap.
 
+The [raw two-leg lift](two-raw-cubic-legs-on-the-sixteen-letter-register.md) uses the actual fourth bit and the retained label mean to carry the distinct middle signals and divided read. The [score-deletion test](cubic-fourth-bit-scored-deletion.md) shows that the same label mean misses the full score, and the [retained-suffix comparison](cubic-marked-read-with-retained-fourth-bit-score.md) recovers a specified limiting scored observer while keeping the prime normalization on the marked source graph. Neither statement gives an unrestricted scored overlap.
+
 An [integral pushforward](integral-pushforward.md) offers a second recognition test: the normalized highest-coefficient functional pairs the native order perfectly with itself and detects every larger order. The projective model supplies it; the original overlap still must.
 
 Other open questions: the higher integral carry blocks near a collision and an intrinsic account of the marked curves and the real metric. The finite-weight transport does not settle those questions. See the [scope and attribution](../../mailbox/boltzmann-condensed-witt-handoff.md).
