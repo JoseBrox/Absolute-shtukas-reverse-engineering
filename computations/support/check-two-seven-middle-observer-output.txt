@@ -1,0 +1,5 @@
+A, p=2: weak/strong residue rows 4/2; alternate LK coefficient 1 cancels HL for (2,7); strong slope 1
+B, p=2: weak/strong residue rows 4/2; alternate MH coefficient 1 cancels KM for (2,7); strong slope 1
+A, p=7: weak/strong residue rows 294/42; alternate HL coefficient 3 cancels LK for (2,7); strong slope 1
+B, p=7: weak/strong residue rows 294/42; alternate KM coefficient 6 cancels MH for (2,7); strong slope 2
+4834 row residue cases; 12 raw projected images; 33678 full depth-three slope tests; 4 cancellations and 4 invisible raw fibers
