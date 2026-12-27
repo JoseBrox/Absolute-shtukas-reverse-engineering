@@ -1,6 +1,6 @@
 # Proofs that connect the two foundations
 
-This directory holds a single canonical copy of each proved two-way comparison. Its results state which original marks, exact equations and outputs are preserved and where the comparison stops. Both manuscript editions may include the same proof source. Exploratory proposals without a proof belong in the [research agenda](../foundations-bridge-agenda.md). The last item below is a proved local comparison and obstruction, not a two-way bridge.
+This directory holds a single canonical copy of each proved two-way comparison. Its results state which original marks, exact equations and outputs are preserved and where the comparison stops. Both manuscript editions may include the same proof source. Exploratory proposals without a proof belong in the [research agenda](../foundations-bridge-agenda.md). The local comparison section records proved tests and obstructions, not two-way bridges.
 
 - [BRIDGE-001: marked Witt composition](witt-marked-composition.md) realizes the original finite Witt maps inside AP-007 on their supplied coefficient rows. It retains the common middle witnesses and a new prime-3 digit under the two bracketings. The physical words and original condensed overlap are not identified.
 
@@ -13,3 +13,5 @@ A use of ideas from both lanes need not be a two-way comparison. [BRIDGE-002](..
 - [Labelled Frobenius and fixed Witt coequalizers](labelled-frobenius-and-fixed-witt-coequalizers.md): on the full labelled algebra at an unramified prime, forcing two maps to agree recovers the exact Frobenius coefficient. On the fixed native cubic Witt target, the same algebra quotient erases the marked 3-primary digit. This gives neither a prime-sum bound nor a global height transfer.
 
 - [Endpoint scores and the marked stopping quotient](endpoint-score-quotient-and-marked-stopping.md): on the original CHAIN45 suffixes, equality of all terminal scores is insufficient. Adding one existing count-two observation still fails an independent marked test. This rules out the two specified class-first comparisons, not the full upstream flag.
+
+- [Equal absolute heights and the native mixed row](native-mixed-row-versus-coordinate-square.md): on one unchanged original column, the full symmetric square and coordinate square have equal absolute height but different real coefficient norms. The original mixed paid row survives modulo 9 and is erased by the coordinate-axis square. This compares one fixed mark, not either upstream global theorem.
