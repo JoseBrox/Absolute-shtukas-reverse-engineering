@@ -1,0 +1,337 @@
+{
+  "method": "exact cyclic grade and monomial coefficient identities; finite matchings from prior checker, no asymptotic inference",
+  "counts": {
+    "universalPairs": 860622,
+    "gradeLabels": 54485,
+    "retainedLabels": 23201,
+    "actualMixedEntries": 5192207
+  },
+  "total": 6130515,
+  "examples": [
+    {
+      "N": 2,
+      "m": 3,
+      "D": 0,
+      "retained": 16,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 8
+    },
+    {
+      "N": 2,
+      "m": 3,
+      "D": 2,
+      "retained": 16,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 8
+    },
+    {
+      "N": 2,
+      "m": 3,
+      "D": 4,
+      "retained": 16,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 8
+    },
+    {
+      "N": 2,
+      "m": 3,
+      "D": 10,
+      "retained": 16,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 8
+    },
+    {
+      "N": 2,
+      "m": 3,
+      "D": 1,
+      "retained": 4,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 3
+    },
+    {
+      "N": 3,
+      "m": 3,
+      "D": 0,
+      "retained": 81,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 27
+    },
+    {
+      "N": 3,
+      "m": 3,
+      "D": 2,
+      "retained": 9,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 7
+    },
+    {
+      "N": 3,
+      "m": 3,
+      "D": 4,
+      "retained": 9,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 7
+    },
+    {
+      "N": 3,
+      "m": 3,
+      "D": 10,
+      "retained": 9,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 7
+    },
+    {
+      "N": 3,
+      "m": 3,
+      "D": 1,
+      "retained": 9,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 7
+    },
+    {
+      "N": 5,
+      "m": 2,
+      "D": 0,
+      "retained": 50,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 25
+    },
+    {
+      "N": 5,
+      "m": 2,
+      "D": 2,
+      "retained": 2,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 1
+    },
+    {
+      "N": 5,
+      "m": 2,
+      "D": 4,
+      "retained": 2,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 1
+    },
+    {
+      "N": 5,
+      "m": 2,
+      "D": 10,
+      "retained": 50,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 25
+    },
+    {
+      "N": 5,
+      "m": 2,
+      "D": 1,
+      "retained": 2,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 1
+    },
+    {
+      "N": 5,
+      "m": 3,
+      "D": 0,
+      "retained": 750,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 125
+    },
+    {
+      "N": 5,
+      "m": 3,
+      "D": 2,
+      "retained": 70,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 57
+    },
+    {
+      "N": 5,
+      "m": 3,
+      "D": 4,
+      "retained": 70,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 57
+    },
+    {
+      "N": 5,
+      "m": 3,
+      "D": 10,
+      "retained": 750,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 125
+    },
+    {
+      "N": 5,
+      "m": 3,
+      "D": 1,
+      "retained": 70,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 57
+    },
+    {
+      "N": 5,
+      "m": 4,
+      "D": 0,
+      "retained": 10000,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 625
+    },
+    {
+      "N": 5,
+      "m": 4,
+      "D": 2,
+      "retained": 400,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 297
+    },
+    {
+      "N": 5,
+      "m": 4,
+      "D": 4,
+      "retained": 400,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 297
+    },
+    {
+      "N": 5,
+      "m": 4,
+      "D": 10,
+      "retained": 10000,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 625
+    },
+    {
+      "N": 5,
+      "m": 4,
+      "D": 1,
+      "retained": 400,
+      "auxiliary": [
+        0,
+        0,
+        0
+      ],
+      "scalar": "1 (divide by invariant unit if auxiliary wraps)",
+      "topComponents": 297
+    }
+  ]
+}

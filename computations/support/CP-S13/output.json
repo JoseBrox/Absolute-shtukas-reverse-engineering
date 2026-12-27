@@ -1,0 +1,19 @@
+{
+  "method": "exact integer arithmetic: component-generator/carry identities, actual root-depth and sector units, finite cyclic DVR proxies. No syntomic or higher-gauge computation, no kernel replay",
+  "counts": {
+    "extrema": 429813,
+    "fractionalEntries": 40320,
+    "composition": 5040,
+    "tensor": 5040,
+    "grouping": 5040,
+    "refinement": 15120,
+    "crossOrder": 2312,
+    "actualCosts": 952,
+    "mixedJump": 425600,
+    "targetBoundary": 1652,
+    "sectorUnits": 21168,
+    "absoluteTests": 1652,
+    "finiteColon": 80
+  },
+  "total": 953789
+}
