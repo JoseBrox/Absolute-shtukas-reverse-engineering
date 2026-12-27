@@ -1,0 +1,125 @@
+{
+  "formal_prefix_presentations": 8280,
+  "necessary_last_prefix_equations": 1001,
+  "actual_matrix": [
+    [
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      -1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "unit_minor": 1,
+  "det_gram": 20,
+  "det_regularized": 253,
+  "actual_meshes": [
+    {
+      "n": 9,
+      "edgeCases": 45,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    },
+    {
+      "n": 27,
+      "edgeCases": 135,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    },
+    {
+      "n": 81,
+      "edgeCases": 405,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    },
+    {
+      "n": 243,
+      "edgeCases": 1215,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    },
+    {
+      "n": 729,
+      "edgeCases": 3645,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    },
+    {
+      "n": 2187,
+      "edgeCases": 10935,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    },
+    {
+      "n": 6561,
+      "edgeCases": 32805,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    },
+    {
+      "n": 19683,
+      "edgeCases": 98415,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    },
+    {
+      "n": 59049,
+      "edgeCases": 295245,
+      "outsideFinal": 5,
+      "anchor": 5,
+      "globalEndpointControls": 9
+    }
+  ],
+  "scope": "Exact scalar matrix, formal prefix incidence and original endpoint checks. No independent synthetic stock or native measured torsion values."
+}
