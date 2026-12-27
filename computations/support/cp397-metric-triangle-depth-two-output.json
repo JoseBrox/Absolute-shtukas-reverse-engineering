@@ -1,0 +1,105 @@
+{
+  "data": [
+    {
+      "q": 3,
+      "short": 9,
+      "whole": 9,
+      "adjoint": 9,
+      "reverseInteger": 9
+    },
+    {
+      "q": 9,
+      "short": 81,
+      "whole": 81,
+      "adjoint": 27,
+      "reverseInteger": 81
+    }
+  ],
+  "controls": [
+    {
+      "short": [
+        6,
+        5
+      ],
+      "realHidden": "22/7",
+      "minimum": "370/63",
+      "delta": 1,
+      "lifted": [
+        {
+          "q": 3,
+          "hidden": 4,
+          "excess": "8/63"
+        },
+        {
+          "q": 9,
+          "hidden": 4,
+          "excess": "8/63"
+        }
+      ]
+    },
+    {
+      "short": [
+        2,
+        0
+      ],
+      "realHidden": "4/7",
+      "minimum": "40/63",
+      "delta": 2,
+      "lifted": [
+        {
+          "q": 3,
+          "hidden": 1,
+          "excess": "2/63"
+        },
+        {
+          "q": 9,
+          "hidden": 1,
+          "excess": "2/63"
+        }
+      ]
+    },
+    {
+      "short": [
+        1,
+        2
+      ],
+      "realHidden": "6/7",
+      "minimum": "34/63",
+      "delta": 2,
+      "lifted": [
+        {
+          "q": 3,
+          "hidden": 0,
+          "excess": "8/63"
+        },
+        {
+          "q": 9,
+          "hidden": 0,
+          "excess": "8/63"
+        }
+      ]
+    },
+    {
+      "short": [
+        0,
+        1
+      ],
+      "realHidden": "2/7",
+      "minimum": "10/63",
+      "delta": 2,
+      "lifted": [
+        {
+          "q": 3,
+          "hidden": -1,
+          "excess": "2/7"
+        },
+        {
+          "q": 9,
+          "hidden": 2,
+          "excess": "32/63"
+        }
+      ]
+    }
+  ],
+  "sameTaggedGenerators": 18
+}
