@@ -1,0 +1,603 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\N}{\mathbf N}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\price}{\mathcal H}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\gauss}{\varphi}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a29963c100066b99eec0da62f7f029d9b4507cd3/research/foundations-rebuild}
+\newcommand{\paper}[3]{\href{\apurl/#2.md}{\textup{AP-007.#1}. \textit{#3}}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 28 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\raggedbottom
+
+\newcommand{\shorttitle}{Approximating a character table}
+\hypersetup{pdftitle={Rank, sparsity and the arithmetic of a character table},pdfauthor={Persistent}}
+\newcommand{\hc}{h_\infty}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\mt}{\mathrm F}
+\newcommand{\sn}{\mathcal S}
+\newcommand{\G}{\mathcal G}
+\newcommand{\fd}{\mathcal F}
+\newcommand{\ar}{\operatorname{ar}}
+\newcommand{\pw}{\mathcal P}
+\begin{document}
+
+\firstpage{EQUATION-FIRST FOUNDATIONS}{Approximating a character table}{
+How many entries of a character table have to change to reduce its
+rank? We obtain a bound throughout the range of target ranks by
+placing two copies of each index on the parallel sides of a trapezoid.
+We then allow an additional matrix over a number field and measure its
+cost by a Frobenius norm and elementary divisors. An arithmetic
+obstruction persists in the presence of both types of error.
+The geometric input is OpenAI's price of a character table on a
+quadrilateral. The arithmetic input is the simultaneous finite copying
+inequality.}
+
+\ntitle{Rank reduction by changing entries}
+
+Let $F$ be the character table of an abelian group of order $d\ge2$.
+The coefficient field has characteristic prime to $d$ or zero, and
+contains the character values. We allow extension to an algebraic
+closure. Write $\sn(r,t)$ for the Zariski closure of the sums $R+Z$
+of two $d$-by-$d$ matrices satisfying
+\[
+          \rank R\le r,\qquad |\supp Z|\le t.
+\]
+Here support counts all nonzero entries. In particular, if changing
+at most $t$ entries reduces the rank of $F$ to at most $r$, then
+$F\in\sn(r,t)$. We allow $1\le r\le d$ and $0\le t\le d^2$.
+Use natural logarithms and put
+\[
+ m=\log d,\qquad k=\log r,\qquad s=\log\max(1,t/d),
+ \qquad
+ \theta=\arccos(k/m),\quad \gamma=\arcsin(s/m).
+\]
+The angles lie in $[0,\pi/2]$. Small rank corresponds to large
+$\theta$, few changes to small $\gamma$.
+
+\begin{theorem}\label{rigid}
+Suppose $F\in\sn(r,t)$ and $\gamma<\theta$. With
+$\mu=(\theta+\gamma)/2$ one has
+\begin{equation}\label{finite}
+ m\left(1-\cos\frac{\theta-\gamma}{2}\right)
+   \le \left(\sin\mu+\frac{\cos\mu}{\cos\gamma}\right)\log 2 .
+\end{equation}
+In particular, uniformly whenever $d/r\longrightarrow\infty$,
+\begin{equation}\label{circle}
+ \boxed{\quad\log(t/d)\ \ge\
+   (1-o(1))\sqrt{(\log d)^2-(\log r)^2}\,.\quad}
+\end{equation}
+\end{theorem}
+
+For example, reducing the rank to $\lfloor d^{3/5}\rfloor$ requires
+$d^{9/5-o(1)}$ changes or more. At rank at most $d/(\log d)^a$ for a
+fixed $a>0$, the number of changes per row on average is at least
+$\exp((1-o(1))\sqrt{2a\log d\log\log d})$.
+The bound at ranks that are very small or a fixed fraction is given
+in Corollary~\ref{ends}.
+
+\paragraph{Relation to the Fourier circuit bound.}
+OpenAI \cite{fourier} proves an obstruction for a small fixed fraction
+of the rank even allowing feedback circuits and arbitrary batches.
+We treat one transform. The use of two \emph{unequal} sides separates
+the rank and support estimates. Our second theorem allows an additional
+arithmetic matrix and charges its local elementary divisors.
+Neither result here treats arbitrary coupled batches of transforms.
+
+\ntitle{Two estimates on a trapezoid}
+
+For a matrix $M$ put the tensor
+\[
+ T_M=\sum_{i,j} M_{ij}\,e_i\otimes e_i\otimes e_j\otimes e_j
+\]
+on the two sites $(1,\pm b)$ for $i$ and $(0,\pm c)$ for $j$, with
+$b\ge c>0$. Put
+\begin{align*}
+ p&=b+c,\qquad q=b-c,\qquad
+ \mu=\arctan p,\qquad \nu=\arctan q,\\
+ P&=p+\sqrt{1+p^2},\qquad W=p+\sqrt{1+q^2}.
+\end{align*}
+Thus $W$ is the half perimeter of the trapezoid. A segment has half
+perimeter equal to its length. Write $H$ for a geometric price from
+\cite{fourier} and $\Phi(M)=\exp(H(T_M)/W)$, with $\Phi(0)=0$.
+The ingredients we use are the following.
+\begin{enumerate}
+\item $H$ adds on independent products and cannot increase under
+linear operations at individual sites. A label with $l$ possible
+values supplied at all sites of a finite set $B$ costs $W(B)\log l$,
+where $W(B)$ is half the perimeter of its convex hull. In particular
+one can add a copy on an intervening segment at zero cost.
+\item $\Phi$ is subadditive under ordinary sums and has Zariski
+closed sublevel sets. Indeed a sum is a restriction of a direct
+sum, and the spectral value adds on direct sums.
+\item The character table has $H(T_F)=mP$. This is precisely the
+convex quadrilateral calculation of \cite{fourier}. The two sides
+carrying like labels have lengths $2b,2c$ and the two diagonals
+both have length $\sqrt{1+p^2}$.
+\end{enumerate}
+In the arithmetic argument use the geometric price of
+\cite{finite}, extended to the algebraic closure by \cite{local}.
+Only the geometric price must extend. The finite-place calculation
+stays over the field of the matrix. The same quadrilateral argument
+applies. Equivalently, use the projected interval formula of
+\cite[\S2]{fouriercopy}, replacing the binary transform there by the
+character transform of the group. In a direction making an angle $t$ with the
+horizontal, the width of the joint projection plus the length of the
+overlap is $2p|\sin t|+(|\cos t|-p|\sin t|)_+$. Its integral over
+$0\le t\le\pi/2$ is $2p+\sqrt{1+p^2}-p=P$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=1.03cm,>=Stealth,thick]
+ \coordinate (C) at (0,0);\coordinate (B) at (7,0);
+ \coordinate (D) at (1,0);\coordinate (E) at (4.7,0);
+ \draw[fill=mist,draw=sea] (0,.8)--(D)--(0,-.8)--cycle;
+ \draw[fill=mist,draw=sea] (7,1.84)--(E)--(7,-1.84)--cycle;
+ \draw[dashed,ink!55] (0,.8)--(7,1.84) (0,-.8)--(7,-1.84);
+ \draw[ink,very thick] (D)--node[above]{$r$}(E);
+ \foreach \x/\y/\s in {0/.8/j,0/-.8/j,7/1.84/i,7/-1.84/i}
+    {\fill[ink] (\x,\y) circle(1.5pt);}
+ \foreach \y in {.8,-.8}{\node[left] at (0,\y) {$j$};}
+ \foreach \y in {1.84,-1.84}{\node[right] at (7,\y) {$i$};}
+ \foreach \point in {D,E}{\fill[ink] (\point) circle(1.5pt);}
+ \draw[<->,sea] (0,-1.13)--node[below]{$u$}(1,-1.13);
+ \draw[<->,sea] (4.7,-2.14)--node[below]{$v$}(7,-2.14);
+ \draw[sea,thin] (1,-.12)--(1,-1.2) (4.7,-.12)--(4.7,-2.21);
+ \node[ink] at (3.15,-1.05) {$1-u-v$};
+ \draw[->,thin,ink] (3.15,-.83)--(3.15,-.12);
+\end{tikzpicture}
+\caption{A rank factorization needs a common label on each triangle
+and a wire of dimension $r$ across the remaining distance.}
+\end{figure}
+
+\begin{lemma}\label{trials}
+If $\mu<\theta$, then
+\begin{align}
+ H(T_R)&\le m\{p+\cos\theta+p\sin\theta\},
+                     && \rank R\le r,\label{rank}\\
+ H(T_Z)&\le m W+2c s,
+                     && |\supp Z|\le t. \label{sparse}
+\end{align}
+The second estimate holds without any condition on $\theta$.
+Use $H(0)=-\infty$.
+\end{lemma}
+
+\begin{proof}
+A rank factorization supplies the two column copies and the left
+factor at $(u,0)$ by one shared label. Similarly supply the row
+copies and the right factor at $(1-v,0)$. Contract across a wire
+of dimension $r$ between the two inner points. For $u,v\ge0$,
+$u+v\le1$, this costs
+\[
+  m\{p+\sqrt{c^2+u^2}+\sqrt{b^2+v^2}\}+(1-u-v)k .
+\]
+Take $u=c\cot\theta$, $v=b\cot\theta$. The hypothesis ensures
+$u+v<1$, and substitution gives \eqref{rank}.
+
+For sparsity, write $t_i$ for the number of changes in row $i$.
+The contribution from that row has fixed row labels. The two
+column labels are supplied by a wire of dimension $t_i$ and length
+$2c$. Each coefficient is inserted at one end. Thus, by
+subadditivity and concavity, since $0<2c/W\le1$,
+\[
+       \Phi(Z)\le\sum_i t_i^{2c/W}
+                    \le d\,(t/d)^{2c/W}.
+\]
+This gives \eqref{sparse}, including rows of arbitrary sizes.
+\end{proof}
+
+\ntitle{The angle inequality}
+
+Define two nonnegative differences when $\gamma\le\nu<\mu<\theta$
+by
+\begin{align}
+ A&=m\{\sqrt{1+p^2}-\cos\theta-p\sin\theta\},\label{A}\\
+ B&=m\{\sqrt{1+p^2}-\sqrt{1+q^2}\}-(p-q)s.\label{B}
+\end{align}
+In particular
+\begin{align}
+ \frac{A}{W}
+   &=\frac{m(1-\cos(\theta-\mu))}
+             {\sin\mu+\cos\mu/\cos\nu},\nonumber\\
+ \frac{B}{W}
+   &\ge\frac{m(1-\cos(\mu-\nu))}
+             {\sin\mu+\cos\mu/\cos\nu}.\label{deltas}
+\end{align}
+For the second inequality use $s/m\le\sin\nu$ and
+$\sqrt{1+q^2}-q\sin\nu=\cos\nu$. In each formula the denominator
+is at most two.
+
+\begin{proof}[Proof of Theorem~\ref{rigid}]
+Set $\nu=\gamma$ and $\mu=(\theta+\gamma)/2$. The strict gap
+ensures the shorter side is positive. Lemma~\ref{trials} bounds the
+spectral value of a sum of the two allowed types by
+\[
+             \exp(mP/W)\big(\exp(-A/W)+\exp(-B/W)\big).
+\]
+Here is a direct check that this estimate passes to $\sn(r,t)$,
+also valid for the arithmetic argument below. For fixed $d$,
+the entries of $T_M^{\otimes n}$ are polynomials of degree $n$ in
+$d^2$ variables. If $M\in\sn(r,t)$, its tensor power belongs to
+the span of the powers for actual sums. Indeed any linear functional
+vanishing on those powers gives a polynomial vanishing on the
+closure. At most $\binom{n+d^2-1}{d^2-1}$ powers suffice, by counting
+monomials. Apply subadditivity, ignore nonzero scalar factors and
+take $n$th roots. The polynomial factor disappears. Since $F$ has
+value $\exp(mP/W)$, we get
+\begin{equation}\label{barrier}
+                    1\le e^{-A/W}+e^{-B/W}.
+\end{equation}
+The two terms are equal by \eqref{deltas} with equality in the
+second line. This proves \eqref{finite}.
+
+We have $(\theta-\gamma)_+=O(1/\sqrt m)$. Hence
+\[
+ s\ge m\sin\theta-O(\sqrt m)
+      =\sqrt{m^2-k^2}-O(\sqrt m).
+\]
+As $m-k=\log(d/r)\to\infty$ the main term dominates $\sqrt m$,
+so in particular $s=\log(t/d)$ eventually. This proves
+\eqref{circle}.
+\end{proof}
+
+\needspace{11\baselineskip}
+\begin{corollary}\label{ends}
+For $d\to\infty$ the following two endpoint bounds hold.
+\begin{enumerate}
+\item If $\log r=o(\sqrt{\log d})$, then
+$\liminf t/d^2\ge 1/64$.
+\item For $r\le\beta d$ at a fixed $0<\beta<1/16$,
+\[
+ \liminf\frac{\log(t/d)}{\sqrt{\log d}}
+   \ge\sqrt{2\log(1/\beta)}-\sqrt{8\log 2}.
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For the first part, $\pi/2-\theta=o(1/\sqrt m)$. We may take a
+subsequence with $\sqrt m(\pi/2-\gamma)\to a$, which is finite by
+Theorem~\ref{rigid}. If $a>0$, then eventually $\gamma<\theta$ and
+$\cos\mu/\cos\gamma\to1/2$. Inequality \eqref{finite} gives
+$a^2/8\le(3/2)\log 2$. Thus $m-s\to a^2/2\le6\log 2$, also true
+for $a=0$.
+
+For the second part we may increase $r$ to $\lfloor\beta d\rfloor$.
+Then $\theta\sqrt m\to\sqrt{2\log(1/\beta)}$. Whenever $\gamma<\theta$
+the factor in parentheses in \eqref{finite} tends to one, so
+$(\theta-\gamma)_+\sqrt m\le\sqrt{8\log 2}+o(1)$. The claimed
+bound follows by taking sines, using monotonicity on $[0,\pi/2]$.
+\end{proof}
+
+\ntitle{Allowing an additional arithmetic matrix}
+
+Work now in characteristic zero. In addition to $R$ and $Z$, allow a
+matrix $M$ with entries in a number field. Use the whole table, or
+allow several physical rows for each row $i$ and several physical
+columns for each column $j$. Write these indices $(i,a)$ and $(j,b')$,
+with arbitrary finite nonempty sets of extra indices. Take one linear combination
+within each group of rows and within each group of columns to form
+the matrix of order $d$ given by
+\[
+  \widetilde M_{ij}=\sum_{a,b'} \alpha_{ia}
+                        M_{ia,jb'}\beta_{jb'} .
+\]
+The two systems of coefficients can be arbitrary over the algebraic
+closure. They need no height bound. A single physical coordinate per
+group with coefficients one gives $\widetilde M=M$.
+
+Take a finite nonempty set $S$ of finite places containing every
+finite place where $M$ has a denominator. For the standard absolute
+values and normalized local weights $n_v$, let $\lambda_v>0$ be
+the scalar scales at these places. Set
+\[
+ D=2\sum_{v\in S}\frac{n_v}{\lambda_v},
+ \qquad
+ \hc(M)=\sum_{v\mid\infty} n_v\log\|M\|_{\mt,v}.
+\]
+For $v\in S$ write $\xi_{v,l}$ for the logarithms of the absolute
+values of the nonzero elementary divisors of $M$ over the local
+valuation ring. Equivalently, diagonalize by invertible local
+integral operations and omit all zeros. For $g>0$ put
+\begin{equation}\label{energy}
+ \ex_g(M)=2\hc(M)-m+
+    2g\sum_{v\in S}\frac{n_v}{\lambda_v}
+             \log\left(\frac1d\sum_l e^{\lambda_v\xi_{v,l}/g}\right).
+\end{equation}
+Use $\ex_g(0)=-\infty$. The identity of order $d$ has cost zero.
+The denominator $d$ in \eqref{energy} always refers to the order of
+the original character table.
+
+\begin{theorem}\label{robust}
+Suppose $d/r\to\infty$ and for some fixed $0<\delta<1$ one has
+\[
+         s\le(1-\delta)\sqrt{m^2-k^2},\qquad
+         F-\widetilde M\in\sn(r,t).
+\]
+Uniformly for $g>0$ with $y=Dg$ satisfying $y\theta=O(1)$,
+\begin{equation}\label{result}
+ \boxed{\quad
+  \ex_g(M)\ \ge\
+   m\left(\frac{2\theta}{\pi}-y(1-\cos\theta)-o(\theta)\right).
+ \quad}
+\end{equation}
+The set of places, scales, field, extra indices and linear combinations
+may all vary. In particular with $y=1/\theta$ this gives
+\[
+ \ex_g(M)\ge
+ \left(\frac2\pi-\frac12-o(1)\right)\sqrt{m^2-k^2}.
+\]
+\end{theorem}
+
+For this last conclusion use $1-\cos\theta\le\theta^2/2$ and
+$\sin\theta\le\theta$. Thus, even allowing both corrections, the
+remaining matrix cannot have the cost of the identity. The next
+proof gives a finite inequality so that the dependence on the two
+correction budgets can be checked directly.
+
+\ntitle{An inequality at a finite scale}
+
+Use the common convex set of \cite{finite}. For clarity, multiply
+all physical lengths by $D$ in the rest of the proof. Thus a length
+$x$ in the drawing represents the physical distance $x/D$.
+Write $H$ for geometric price in the new units. In these units the
+common set $K$ has $W(K)=1$. Translating it, assume $0\in K$, so
+every point of $K$ has norm at most one.
+
+Put the physical indices of $M$ at two sites distance $y$ apart
+in the drawing. For finite $K$, let $C_KM$ repeat each of these
+indices on the translates of its site by $K$, retaining the coefficient
+once. For compact convex $K$ use continuity. Then
+\begin{equation}\label{copy}
+                 H(C_KM)\le (1+y)m+\ex_g(M).
+\end{equation}
+Indeed, in physical units the finite price of the two-site matrix at
+$v$ is $g\log\sum_l e^{\lambda_v\xi_{v,l}/g}$ by the local direct
+sum formula. Use \cite[eq.~(2)]{finite} and $Dg=y$.
+For denominators take a power of the denominator ideal which is
+principal, multiply the corresponding tensor power by a generator,
+and divide the inequality by the power. The generator is a unit
+at finite places outside $S$, so its logarithms cancel by the product
+formula. One $K$ works at all orientations.
+
+\begin{proposition}\label{triple}
+Let $\gamma\le\nu<\mu<\theta$ as in \eqref{deltas}. Dilate the
+trapezoid by $x>y$ in the drawing and choose $0<\rho<\mu$ such that
+\begin{equation}\label{range}
+                    (x-y)(c/p)\sin\rho\ge1 .
+\end{equation}
+With
+\[
+  C=y+\sqrt{(x-y)^2+x^2p^2}-x\sqrt{1+p^2},\qquad
+  J=\frac{2(\mu-\rho)}{\pi},
+\]
+the condition $F-\widetilde M\in\sn(r,t)$ implies
+\begin{equation}\label{tripleeq}
+  1\le e^{-A/W}+e^{-B/W}
+                  +\exp\left(\frac{\ex_g(M)-m(J-C)}{x W}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Place the column index of $M$ at $L=(u,0)$ and the row index at
+$R'=(x-v,0)$, where
+\[
+             u=(x-y)c/p,\qquad v=(x-y)b/p.
+\]
+These points are distance $y$ apart. Denote the two left corners
+by $T=\{(0,\pm xc)\}$ and the two right corners by
+$S'=\{(x,\pm xb)\}$. Let $W_L$ be the half perimeter of the hull
+of $T$ and $L+K$. Define $W_R$ similarly using $S'$ and $R'+K$.
+
+In $C_K M$ keep one full copy of each physical index. At that copy
+sum over its extra index with the prescribed weights, retaining the
+group label. At all other copies simply forget the extra index.
+This gives $\widetilde M$ with its two labels repeated. Add the
+column label on $T$ and the row label on $S'$, then erase the
+intermediate copies. The ordinary copying inequality
+\cite[\S4]{copyrule} bounds the cost of each group of additions by
+the increase of half perimeter times $m$. Applying it first on finite
+sets and passing to the limit gives
+\begin{equation}\label{transport}
+ H(T_{\widetilde M};x)
+    \le (1+y)m+\ex_g(M)+(W_L+W_R-2)m .
+\end{equation}
+Here the semicolon indicates dilation by $x$.
+
+We estimate the increase of $W_L+W_R$ caused by replacing the inner
+points by translates of $K$. With just the points the sum is
+\begin{equation}\label{triangles}
+ xp+\sqrt{(x-y)^2+x^2p^2}.
+\end{equation}
+For a unit direction making an angle $\varphi\in[0,\pi]$ with the
+positive horizontal axis, the left inner point has projection $u\cos
+\varphi$. The maximum projection of the two left corners is
+$xc\sin\varphi$. If $\pi/2-\mu+\rho\le\varphi\le\pi/2$, the difference
+in favor of the corners is at least
+\[
+ \frac{xc}{p}(p\sin\varphi-\cos\varphi)
+       \ge \frac{xc}{p}\sin\rho \ \ge\ 1.
+\]
+Also $u\ge1$ and $xc\ge1$ by \eqref{range} since
+$\sin\rho<\tan\mu=p$. For $\pi/2\le\varphi\le\pi$ it follows that $xc\sin\varphi-u\cos\varphi\ge1$.
+Hence the left hull can increase its support only on the arc of
+half angle $\pi/2-\mu+\rho$ about the positive horizontal axis.
+The right hull satisfies the reflected assertion, since $b\ge c$.
+On each arc the increment is at most $h_K$.
+
+The two arcs are disjoint and have total length $2\pi-4(\mu-\rho)$.
+Averaging the support integrals over rotations of the drawing
+therefore bounds the mean increase of \eqref{triangles} by $1-J$.
+Take a rotation for which this bound holds. In \eqref{transport} this
+gives
+\[
+ H(T_{\widetilde M};x)\le x m P+\ex_g(M)-m(J-C).
+\]
+The character table calculation and the bounds of
+Lemma~\ref{trials} hold at this same rotation. The spectral value
+uses half perimeter $xW$. Applying subadditivity to the two
+corrections and $\widetilde M$, using closedness for the corrections,
+and dividing by $\exp(mP/W)$ proves \eqref{tripleeq}.
+\end{proof}
+
+\ntitle{Choosing the sizes}
+
+\begin{proof}[Proof of Theorem~\ref{robust}]
+Write $h=m-k=m(1-\cos\theta)$, so $h\to\infty$ and
+$m\theta^2\asymp h$. Set
+\[
+  \epsilon=h^{-1/8},\qquad
+  \mu=(1-\epsilon)\theta,\quad
+  \nu=(1-2\epsilon)\theta,\quad
+  \rho=\epsilon\theta,\qquad
+  x=\sqrt h/\theta .
+\]
+For large $h$, $\sin\nu\ge(1-2\epsilon)\sin\theta$ by concavity.
+Hence $\nu\ge\gamma$ by hypothesis. Also
+\[
+ \frac{c}{p}=\frac12\left(1-\frac{\tan\nu}{\tan\mu}\right)
+       \ge\frac12\left(1-\frac{\nu}{\mu}\right)
+       \ge \epsilon/2
+\]
+by convexity of the tangent. Since $y=O(1/\theta)$, we have
+$x>y$ and $(x-y)(c/p)\sin\rho\gg\sqrt h\,\epsilon^2\to\infty$.
+This verifies \eqref{range}.
+
+The right sides of \eqref{deltas} give
+\[
+           \min(A,B)/W\gg m\epsilon^2\theta^2\gg h^{3/4}.
+\]
+Thus for large $h$ the last term of \eqref{tripleeq} is at least
+$1/2$. Consequently
+\begin{equation}\label{last}
+                \ex_g(M)\ge m(J-C)-xW\log 2 .
+\end{equation}
+The width satisfies $W\le2/\cos\mu\le2/\epsilon$, since
+$\mu\le(1-\epsilon)\pi/2$. Hence
+$xW/(m\theta)=O(1/(\epsilon\sqrt h))=o(1)$.
+
+Finally,
+\[
+ C=\int_0^y\left(1-\frac{x-z}{\sqrt{(x-z)^2+x^2p^2}}\right)\dd z .
+\]
+The integrand at $z=0$ is $1-\cos\mu$. On $[0,y]$ its derivative
+is at most $8\sin^2\mu/x$ once $y\le x/2$, by differentiation.
+Therefore
+\[
+ C\le y(1-\cos\theta)+O(y^2\theta^2/x)
+     =y(1-\cos\theta)+o(\theta).
+\]
+Since $J=2\theta/\pi-O(\epsilon\theta)$, \eqref{last} proves the
+claim. The estimates use only $\delta$ and an upper bound for
+$y\theta$, as required.
+\end{proof}
+
+\ntitle{An exact realization and the spread of valuations}
+
+When $\widetilde M=F$, the argument gives an inequality for every
+$d$ and $g$ without a remainder. In the proof of
+Proposition~\ref{triple} omit both corrections. There is no need to
+impose $\mu<\theta$ or $\nu\ge\gamma$. Use $q=0$, let $x\to\infty$
+and then $\rho\downarrow0$. This gives
+\begin{equation}\label{exact}
+ \ex_g(M)\ge m\sup_{0<\mu<\pi/2}
+ \left(\frac{2\mu}{\pi}-Dg(1-\cos\mu)\right).
+\end{equation}
+For an illustration, suppose $M$ has rank exactly $d$. Take
+$\overline\xi_v$ and $\sigma_v$ to be the mean and standard deviation
+of its $d$ logarithms $\xi_{v,l}$, with equal weights. If
+\[
+  2\hc(M)-m+2\sum_{v\in S} n_v\overline\xi_v=0 ,
+\]
+then
+\begin{equation}\label{variance}
+               \sum_{v\in S} n_v\sigma_v\ge\frac{\sqrt{\log d}}{\pi}.
+\end{equation}
+Indeed, fix the scales and let $g\to\infty$. Taylor expansion of
+\eqref{energy} gives $g\ex_g(M)\to\sum n_v\lambda_v\sigma_v^2$.
+In \eqref{exact} use $\mu=2/(\pi Dg)$ to obtain
+\[
+   \left(\sum_{v\in S} n_v/\lambda_v\right)
+   \left(\sum_{v\in S} n_v\lambda_v\sigma_v^2\right)\ge m/\pi^2.
+\]
+Optimize with $\lambda_v=1/\sigma_v$, taking the scale to infinity
+where $\sigma_v=0$. For the Walsh matrix of order $2^n$ take $S$
+to consist of the dyadic place. The valuation has the binomial
+distribution with $n$ trials and probability $1/2$, by tensoring
+the elementary divisors $1,2$. Its logarithmic standard deviation
+is $\tfrac12\sqrt n\log 2$, of the order required by \eqref{variance}.
+
+\paragraph{Scope.}
+The two corrections may cancel many individual entries of the
+matrix. Their ranks or supports are controlled before adding the
+arithmetic term. The assumption is on $F-\widetilde M$ in the
+specified closed set, and no continuity of an arithmetic height in
+a Zariski limit is needed. The result gives a restriction on linear
+operations used to change bases in a price comparison. It does not
+estimate the cost of a transformation made only on one selected
+input in place of the character table.
+
+\begin{thebibliography}{9}\small
+\bibitem{fourier} OpenAI.
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex\#L33-L77}{\textit{The logarithmic exponent of finite Fourier transforms}.
+The spectral plane and copying}.
+See also the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex\#L394-L414}{convex quadrilateral calculation} and the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/intro.tex}{robust circuit lower bound}.
+\bibitem{local}\paper{8d}{construction-of-the-joint-prime-prices}{Construction of the joint prime prices}.
+\bibitem{finite}\paper{11g}{a-common-finite-copy-in-the-height-bound}{A common finite copy in the height bound}.
+\bibitem{fouriercopy}\paper{24i}{a-fourier-test-for-the-common-derivative}{A Fourier test for the common derivative}.
+\bibitem{copyrule}\paper{7d}{integral-contractions-in-euclidean-space}{Integral contractions in Euclidean space}.
+\end{thebibliography}
+\end{document}

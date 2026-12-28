@@ -27,6 +27,10 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 
 - [Powers of one elementary system](../../research/foundations-rebuild/print/powers-of-one-elementary-system.pdf) ([TeX](../../research/foundations-rebuild/print/powers-of-one-elementary-system.tex), [audit](../../research/foundations-rebuild/audit-of-powers-of-one-elementary-system.md)): a two-length criterion for generated relations and an unconditional lower estimate. The uniform upper price on mixed supports remains open.
 
+### Awaiting independent review
+
+- [Exchanging labels and changing a character table](../../research/foundations-rebuild/print/exchange-and-character-tables.md) gives the two papers, their TeX sources and the author's verification record. They concern a uniform linear exchange and the rank of one transform.
+
 ## Updating an edition
 
 1. Edit the canonical Markdown proof, or add a new module and list it in the appropriate edition's `proofs.tsv` (path, tab, section title).
