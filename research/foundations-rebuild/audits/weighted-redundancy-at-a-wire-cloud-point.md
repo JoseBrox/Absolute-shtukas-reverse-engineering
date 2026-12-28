@@ -114,3 +114,39 @@ Both counterexamples above fail this criterion at 2; only the second
 has a numeric match. The criterion is for the specified common local
 maps at a single grouped point, not for arbitrary rank or arbitrary
 changes of representation.
+
+### Two scores in rank two: the offset condition
+
+Even a primitive basis on each separate graded part need not give a
+common compression. Consider a rational rank-two bundle at one grouped
+point, with precisely two nonzero score levels \(\beta_0<\beta_1\).
+Suppose the lower-score columns span a line \(U\), generate a lattice
+\(L\subset U\), and the upper columns generate \(H\subset\mathbf Q^2\).
+A common two-column presentation with one column at each grade exists
+exactly when
+\[
+  H\cap U\ \subseteq\ M^{-1}L,\qquad
+  M=\prod_{p\le \exp(\beta_1-\beta_0)}
+                  p^{\lfloor(\beta_1-\beta_0)/\log p\rfloor}.
+\]
+Indeed, common rational coefficients cannot send a higher-score column
+to a lower score; at the same score they are integral. From lower to
+higher score they lie in \(M^{-1}\mathbf Z\). Thus the lower singleton
+must generate \(L\), and an upper singleton \(z\) must give equality
+\(H+M^{-1}L=\mathbf Z z+M^{-1}L\). Intersecting with \(U\) gives the
+necessary condition. Conversely, choose \(z\in H\) lifting a generator
+of the rank-one lattice obtained by projecting \(H\) to \(\mathbf Q^2/U\).
+Each upper column differs from an integer multiple of \(z\) by an
+element of \(H\cap U\); the displayed condition gives exactly the
+allowed coefficients to represent this difference by the lower
+singleton. The two score levels themselves cannot be avoided in a
+two-column compression: both map directions preserve rational spans
+at every score threshold, so their two rank jumps must coincide.
+
+For an integral example use \(\beta_1-\beta_0=\log 2\), low column
+\((4,0)\), and high columns \((0,1),(1,1)\). Their upper quotient
+images are the same primitive generator, but their horizontal
+difference \((1,0)\) lies outside \(M^{-1}L=2\mathbf Z(1,0)\).
+No choice of upper lift can fix it. This obstructs one pair of
+common score-dominated maps, not a local basis at an individual
+place or a change to the original marks.
