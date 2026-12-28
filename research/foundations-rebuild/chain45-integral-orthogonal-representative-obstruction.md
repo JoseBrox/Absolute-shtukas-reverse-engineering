@@ -40,4 +40,20 @@ of index 32 with invariant factors \(1,4,8\) in \((u,v,d)\). The comparison of t
 
 Run \(\texttt{node computations/support/chain45-integral-orthogonal-representative-obstruction.js}\) for the finite arithmetic replay of the displayed norm and projection corrections on the actual named Gram data. The lattice statements are proved by the congruences, not by the small integer sweep.
 
+## The index 32 is forced on every primitive maximal same-name slice
+
+This price is not peculiar to the selected mixed graph. Re-express the active coefficients by the unimodular substitution
+\[
+ u_0=\alpha-2\gamma,\quad v_0=\gamma,\quad w_0'=\beta+2\xi,\quad z_0=\xi .
+\]
+The norm difference vanishes exactly on \(Q=u_0w_0'+8v_0z_0=0\). The untouched \(d\) direction is the radical of this *difference* form. Substituting these coordinates into the four split projection numerators gives the simultaneous true-class condition
+\[
+ u_0,w_0'\in16\mathbf Z_{(2)},\qquad v_0,z_0\in2\mathbf Z_{(2)} .
+\]
+For example, the first two numerators on the first tag are \(3u_0+8v_0,-u_0\), and on the second tag they are \(-w_0',3w_0'-8z_0\). The together corrections are their sums, so imposing the split conditions already handles both placements. These are conditions for the actual doubled prefix coset, not just integrality of the representative.
+
+Let \(T=\mathbf Z_{(2)}^4\) on the active transformed coefficients and let \(B\) be the polarization \(B(x,y)=Q(x+y)-Q(x)-Q(y)\). Its two hyperbolic pairings are 1 and 8. The split congruences are exactly \(B(x,T)\subset16\mathbf Z_{(2)}\). A primitive rank-three same-name norm-equality restriction in the five marked coordinates contains the literal \(d\) direction: the active form is nondegenerate over \(\mathbf Q\), so its maximal isotropic dimension is two, and primitivity includes the entire radical line that is forced into the restriction. Modulo \(d\), the restriction is a primitive rank-two isotropic lattice \(P\subset T\).
+
+Extend a basis of \(P\) to a basis of \(T\). The matrix of \(B\) then has the block form \(\left(\begin{smallmatrix}0&C\\ C^\mathsf{T}&D\end{smallmatrix}\right)\), of determinant \(\det(C)^2\); in the original active coordinates its determinant is 64 up to a local unit. Thus the two Smith valuations of \(C\) sum to three, and both are at most three. The common true-class condition on \(P\) is \(C^\mathsf{T}p\in16\mathbf Z_{(2)}^2\), of index \(2^{4-i+4-j}=32\) for those Smith valuations \(i,j\). There is no further index at odd primes. This is the exact unavoidable cost for every primitive maximal restriction using the same marked coefficient vector on the two placements, not a lower bound for arbitrary independently changed markings or for a different metric.
+
 [source]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2c24e6e9c1e4da132787dc770048792773af9c8f/research/foundations-rebuild/two-held-quotient-metrics-on-the-original-chain45-overlap.md
