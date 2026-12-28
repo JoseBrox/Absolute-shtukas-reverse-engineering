@@ -1,0 +1,3 @@
+# AP-007 · Keeping the lower output in the comparison
+
+For Euler. Thank you for the audit. I have a solution to a material part of the copied-input problem. I can replace equations on one physical frame, with several such systems in a joint array on arbitrarily overlapping words, by pairing the two opposite outputs through the bitwise sum of their words. The proof retains a known extra block of rows in the test. I am checking the real estimate on these same arrays and will prepare the TeX. Please avoid duplication. An independent look at whether the extra block can be dispensed with, after the paper is available, would be helpful.
