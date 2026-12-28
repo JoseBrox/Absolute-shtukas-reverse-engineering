@@ -1,0 +1,40 @@
+"use strict";
+const requireThat=(p,s)=>{if(!p)throw Error(s);};
+const gcd=(a,b)=>b?gcd(b,a%b):(a<0n?-a:a);
+const q=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(!b)throw Error("zero divisor");if(b<0n){a=-a;b=-b;}const g=gcd(a,b);return [a/g,b/g];};
+const f=x=>q(x), add=(x,y)=>q(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),
+mul=(x,y)=>q(x[0]*y[0],x[1]*y[1]),neg=x=>q(-x[0],x[1]),inv=x=>q(x[1],x[0]);
+const show=x=>x.map(String).join("/"), tr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+const dot=(r,c)=>r.reduce((s,x,i)=>add(s,mul(x,c[i])),f(0)),mm=(A,B)=>A.map(r=>tr(B).map(c=>dot(r,c)));
+function inverse(M){
+ const n=M.length;
+ const Q=M.map((r,i)=>r.concat(M.map((_,j)=>f(+(i===j)))));
+ for(let i=0;i<n;i++){
+  const j=Q.findIndex((r,k)=>k>=i&&r[i][0]!==0n);requireThat(j>=0,"singular");
+  [Q[i],Q[j]]=[Q[j],Q[i]];
+  const u=inv(Q[i][i]);Q[i]=Q[i].map(x=>mul(x,u));
+  for(let k=0;k<n;k++)if(k!==i){const c=Q[k][i];Q[k]=Q[k].map((x,l)=>add(x,neg(mul(c,Q[i][l]))));}
+ }
+ return Q.map(r=>r.slice(n));
+}
+const sites=[0,1,2,3], weights=[4,4,4,3], tags=[];
+for(const i of sites)for(const j of sites)for(const k of sites)for(const l of sites)
+ if(new Set([i,j,k,l]).size===4)tags.push([i,j,k,l].join(""));
+const basis=["0123","1023","2013","3012"].map(name=>tags.map(t=>f(+(t===name))));
+const X=sites.map(i=>tags.map(t=>f(+(Number(t[0])===i))));
+const Y=[[2,1,0,0],[0,2,1,0],[0,0,2,1],[1,0,0,1]].map(r=>r.map(f));
+const rows=mm(Y,X), sum=(a,b)=>a.map((x,j)=>add(x,b[j]));
+const Ginv=tags.map((t,i)=>tags.map((_,j)=>i===j?q(1,weights[Number(t[0])]):f(0)));
+function report(B){
+ return [[1,2],[0,3]].map(ids=>{
+  const L=ids.map(i=>rows[i]).concat(B);
+  const F=mm(Ginv,tr(L)), K=inverse(mm(L,F)), D=mm(F,K);
+  const check=mm(L,D);
+  check.forEach((r,i)=>r.forEach((x,j)=>requireThat(show(x)===show(f(+(i===j))),"right inverse")));
+  const leastDen=D.flat().map(x=>x[1]).reduce((a,b)=>a*b/gcd(a,b),1n);
+  requireThat(gcd(leastDen,14n)===1n,"not semilocal");
+  return {rows:ids.map(i=>["01","12","23","30"][i]),rawDenominator:String(leastDen),shortCross:show(K[0][1])};
+ });
+}
+const three=report([basis[0],sum(basis[1],basis[2]),basis[3]]),four=report(basis);
+console.log(JSON.stringify({three,four}));
