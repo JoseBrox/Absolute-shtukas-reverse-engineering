@@ -73,3 +73,73 @@ Suppose each vertex has a fixed pool of allowed labels, with average size at mos
 The binomial numerator is a convex decreasing function on integer \(\nu_j\) (use the second difference and extend it linearly). Jensen and \(\sum\nu_j\le Nd\) bound the sum below by \(k\) times the linear interpolation at \(\lambda d\). For fixed \(\lambda,d\) the guaranteed fraction is at least \((1-1/\lambda)^{\lceil\lambda d\rceil}+o(1)\), tending to \(e^{-d}\) as \(\lambda\) grows. In particular a bounded pool cannot work by allowing only sublinear repairs. The labels on the repaired vertices may still be predictable; this is not an entropy lower bound for arbitrary assignments.
 
 These calculations separate the exact ordered benchmark, lower bound for all assignments, and restrictions of particular strategies. They do not prove a fixed-large-\(\lambda\) construction or unrestricted impossibility, and they imply no arithmetic real-cost comparison.
+
+## A Shannon construction at \(\lambda=7/5,\ t=1/2\), without a support gain
+
+Fix \([k]\) as the base vertices, with their permanent labels. For each
+\(K\), retain those labels on \(K\cap[k]\) and label its spare vertices
+in increasing order by the missing base labels in increasing order.
+For a fixed \(I\) with \(b\) base and \(s=c-b\) spare vertices, the
+spare maps are determined by the image set \(T\) of size \(s\) among
+the \(k-b\) labels not already used by \(I\)'s base vertices. Every
+such \(T\) occurs, by taking \(K=([k]\setminus T)\cup(I\setminus[k])\).
+Thus the support at \(I\) is exactly \(\binom{k-b}{s}\). Its average
+equals the increasing-order average: summing
+\(\binom{k}{b}\binom{N-k}{s}\binom{k-b}{s}\) and dividing by
+\(\binom Nc\) gives \(\binom{k}{c}\binom{N-k+c}{c}/\binom Nc\).
+
+The **conditional entropy** is at most the average of the log of this
+support, rather than the log of its average. Since \(b\) is a
+hypergeometric count with \(b/k\to t/\lambda\) in probability, the
+limiting upper rate is
+\[
+  (1-t/\lambda)h\big(t(1-1/\lambda)/(1-t/\lambda)\big).
+\]
+Here the log-binomial divided by \(k\) is bounded by \(\log 2\), so
+concentration justifies averaging. For \(t=1/2,\lambda=7/5\) this
+upper bound is \((9/14)h(2/9)<\tfrac12\log2\), equivalently
+\(9^9<2^9 7^7\). The increasing-order Shannon rate there is strictly
+above \(\tfrac12\log2\): in its gap formula take the geometric
+parameter \(5/14\) and binomial parameter \(5/9\).
+For a finite exact certificate, retain \(0\le g\le20\) and write
+\(p_{gj}=\binom gj5^j4^{g-j}/9^g\). With scale \(10^{15}\), bound
+\(-\log p_{gj}\) from below by \(e\log2-\log(2^e p_{gj})\), where
+\(e\) is minimal with \(2^e p_{gj}\ge1\). Bound each logarithm of
+\(x\in[1,2]\) by the first 20 terms of
+\(2\sum_{m\ge0} t_x^{2m+1}/(2m+1)\), \(t_x=(x-1)/(x+1)\),
+with remainder at most \(2t_x^{41}/(41(1-t_x^2))\). Round terms
+outward on the scaled integer grid. Rounding each weighted
+nonnegative lower-bound contribution down gives sum
+\(694740890011668\); the upper bound for the scaled \(\log2\)
+is \(693147180559958\). Thus the anchored rule meets the requested
+Shannon rate at a fixed ratio where increasing order provably fails.
+It does not meet the support target there, and this calculation
+does not extend the Shannon target to arbitrarily large \(\lambda\).
+
+For a small exact illustration at \(N=5,k=4,c=2\), take the five
+\(K\)'s in lexicographic order and use labels in their internal
+increasing vertex orders
+\[
+ (1234),\ (1234),\ (1234),\ (1324),\ (2314).
+\]
+Counts of positive restriction multiplicities \(1,2,3\) change from
+\((9,6,3)\) in increasing order to \((12,0,6)\); both have total
+support 18. Since each \(I\) has three supersets, the Shannon decrease
+is \((9\log 3-12\log 2)/30>0\). This exact illustration by itself
+does not assert any asymptotic result; the anchored construction
+above provides the separate asymptotic proof.
+
+The anchored construction cannot settle large \(\lambda\). Relative to
+increasing order with the base first, its rank permutation is
+determined by the selected base set \(B=K\cap[k]\): it merges the
+increasing retained labels and increasing missing labels. Hence
+\[
+  H(\mathcal R_{\rm anchor}\mid I)\ge
+  H(\mathcal R_{\rm ord}\mid I)-H(B),\qquad H(B)\le k\,h(k/N)
+\]
+by recovery of the ordered restriction and entropy subadditivity
+over the \(k\) base membership bits. The penalty tends to zero per
+\(k\) as \(\lambda\) grows, so the positive increasing-order Shannon
+gap certified at \(\lambda=2\) transfers to all sufficiently large
+fixed ratios. This is a restriction on the anchored scheme, not
+on other labelings.
