@@ -46,3 +46,8 @@ for(const a of entries)for(const b of entries){
 }
 if(!divisions)throw Error("no surviving test");
 console.log(JSON.stringify({pairNames:D*D,hubPairs:fibres.size,largestFibre:D,retainedDivisionChecks:divisions}));
+
+const choices=[{name:"heavy D output row",radix:138},{name:"light J middle row",radix:74}];
+const Dset=[0],Jset=[1],badBudget=100;
+const test=I=>I.reduce((x,i)=>x*choices[i].radix,1)<=badBudget;
+eq(test(Jset),true);eq(test(Dset),false);
