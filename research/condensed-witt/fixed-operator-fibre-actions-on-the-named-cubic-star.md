@@ -36,6 +36,30 @@ The separate symmetric lift in [§4 of the source][raw] is \(T=U\otimes I+M_0\ot
 
 More generally if a coarse permutation is allowed, the square with \(Q_r\) and commutation with \(T,N_z\) make it commute with \(U,N_z\). On the named deltas \(U\) has one directed diamond per \(z\), with its source and sink fixed within the diamond and its two middle vertices exchangeable. The \(N_z\) arrows fix the orientation of the spectator and force the exchanges to agree. The two coarse possibilities are identity and the simultaneous physical \(x,y\) swap, and both lift without flipping \(r\), because \(M_0\) is symmetric. The trivial fine kernel makes those lifts unique. Holding both inner faces individually by name excludes the swap; transporting them allows it. The unit argument in this paragraph is for the original \(3\)-adic diagram, not for reduction modulo \(2\).
 
+## Linear maps: a signed shear exists, but an isometry does not
+
+The preceding classification is for physical permutations. On the *anchored* \(S\) diagram, there is a nonidentity integral linear self-map preserving both reads up to allowed descended maps, both fixed operators, the constant unit and its generated middle. It is not a real isometry for the literal normalized uniform-word norm.
+
+Indeed, in the two read coordinates \((u,u+v)\) every linear map descending through both reads is block diagonal, say \((A,D)\). In physical coordinates it is
+\[
+ P=\begin{pmatrix}A&0\\D-A&D\end{pmatrix}.
+\]
+Commutation with the fixed \(S,N_z\) becomes commutation of \(A\) with \(L,N_z\) and of \(D\) with \(U,N_z\). Over the reals or over the original \(3\)-adic ring and its caps, fixing the physical constant unit forces \(A\mathbf1=D\mathbf1=\mathbf1\): the \(Q_r\)-read of the unit is \(2\mathbf1\), and \(2\) is invertible. The \(L,N_z\) orbit of the unit spans its original cyclic basis, so \(A=I\).
+
+On the actual \(x,y\) deltas put \(E=\delta_{11}(\delta_{10}^*-\delta_{01}^*)\), tensored with identity on \(z\). The source endpoint \(U\) satisfies \(UE=EU=0\), \(E^2=0\), and \(E\mathbf1=0\). Thus \(D=I+E\) gives the invertible integral shear
+\[
+ P=\begin{pmatrix}I&0\\E&I+E\end{pmatrix},
+\]
+with inverse using \(-E\). It fixes all generated middle marks because it fixes the unit and commutes with the two operators. On either fixed \(z\), the actual delta at \(xy=10,r=0\) acquires an extra unit at \(xy=11,r=1\); its squared normalized uniform-word norm goes from \(1/16\) to \(2/16\). The map does change the terminal descended read map \(D\).
+
+In fact all the unit-preserving invertible linear maps in this diagram over the original \(3\)-adic ring or a \(3^h\)-cap have a simple description. Put \(B=R[s]/s^2\) for the action of \(s=N_z\) on the cyclic \(z\)-unit. In the actual \(x,y\) coordinates let \(w=\mathbf1\), \(d=\delta_{10}-\delta_{01}\). The four columns \(w,Uw,U^2w,d\) have determinant of absolute value \(4\) over the integers and so form a basis over \(B\). They give one length-three \(U\)-chain and one singleton. The map \(D\) fixes the three chain columns and acts on the last by
+\[
+ d\longmapsto \alpha U^2w+\beta d,\qquad \alpha\in B,\quad\beta\in B^\times .
+\]
+This follows from \(Ud=0\) and the displayed basis description of \(\ker U\); conversely every such choice commutes and is invertible. The same description holds over the reals. If the two descended maps must *agree* rather than vary independently, \(A=I\) already forces \(D=I\). If the real map is an isometry, then \(P(u,0)=(u,(D-I)u)\) and orthogonality of the two literal \(r\)-blocks similarly forces \(D=I\). This last argument uses the physical word norm, not an assumption that the read coordinates are orthogonal.
+
+Thus there is linear flexibility on the fixed raw diagram, but it does not supply a nontrivial unit-preserving isometry there. This is a companion to the physical-permutation test, not a result about an inherited score norm, the distinct symmetric lift, or maps that transport rather than fix the operators.
+
 [transport]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6771729eff66d8003436f17075d17a35168b3757/research/intrinsic-comparison/sixteen-letter-controlled-transport.md
 
 [raw]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6771729eff66d8003436f17075d17a35168b3757/research/condensed-witt/two-raw-cubic-legs-on-the-sixteen-letter-register.md
