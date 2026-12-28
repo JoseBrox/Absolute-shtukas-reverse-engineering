@@ -596,17 +596,17 @@ They occur at $`t=0`$ and $`t=1`$. The left side for $`S=\{7\}`$ is $`\log 7`$. 
 
 The Euclidean norm of the vector of minors is the square root of the determinant in the Cauchy–Binet formula. For $`2\le q<\infty`$ put $`D_q(B)=(\sum_I |d_I|^q)^{1/q}`$. Also put $`D_\infty(B)=\max_I|d_I|`$. Increasing $`q`$ decreases the norm, strictly if there are at least two bases.
 
-In the [new comparison](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf) one can replace $`C_B(a)`$ by
+By the [theorem on maximal minors](print/maximal-minors-and-the-mixed-determinant.pdf) and the [sharper estimate on arcs](audits/fourier-arc-improvement-for-the-mixed-determinant.md), one can replace $`C_B(a)`$ by
 
 ```math
 C_q(B,a)=2\inf_{t_i>0}
 \left(\log D_q(B\operatorname{diag}(t))-\sum_i a_i\log t_i\right)
-\quad\text{at }q=80/39.
+\quad\text{at }q=150/73.
 ```
 
-At $`q=2`$ this recovers $`C_B(a)`$ by setting $`t_i^2=z_i`$. The improvement comes from counting how much choice a random basis leaves. The **entropy** of its law $`\pi`$ is $`-\sum_I\pi_I\log\pi_I`$, with zero terms omitted. At fixed frequencies the formula for $`C_q`$ maximizes twice the mean of $`\log|d_I|`$ plus $`2/q`$ times this entropy. The copying argument saves an amount for recording which columns occur. The complementary matrix gives a saving for which columns are omitted. Together the two estimates allow the entropy coefficient to decrease from one to $`39/40`$.
+At $`q=2`$ this recovers $`C_B(a)`$ by setting $`t_i^2=z_i`$. The improvement comes from counting how much choice a random basis leaves. The **entropy** of its law $`\pi`$ is $`-\sum_I\pi_I\log\pi_I`$, with zero terms omitted. At fixed frequencies the formula for $`C_q`$ maximizes twice the mean of $`\log|d_I|`$ plus $`2/q`$ times this entropy. The copying argument saves an amount for recording which columns occur. The complementary matrix gives a saving for which columns are omitted. Together these estimates reduce the entropy coefficient from one to $`39/40`$. The [independent review](audit-of-maximal-minors-and-the-mixed-determinant.md) and its follow-up give $`73/75`$ by bounding the average width in a whole arc of directions.
 
-The largest minor alone is insufficient. In the next example the common column has a visible effect at seven. In a [variant with six columns](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf#page=6), every nonzero minor has absolute value one, yet the joint image loses half a digit at two. There are sixteen bases, so the estimate would require $`\log 2\le (2/q)\log 16`$. In particular no $`q>8`$ works uniformly. The strengthened bound is an author-checked proof awaiting independent review.
+The largest minor alone is insufficient. In the [six-column example](print/maximal-minors-and-the-mixed-determinant.pdf#page=6) every nonzero maximal minor has absolute value one, yet the joint image loses half a digit at two. There are sixteen bases, so the estimate would require $`\log 2\le (2/q)\log 16`$. In particular no $`q>8`$ works uniformly. The best exponent for general systems remains open.
 
 ### What changes in a tensor power?
 
@@ -619,7 +619,7 @@ For $`B=[e_1\ e_2\ e_1+e_2]`$ in two rows, every basis has determinant of absolu
 
 The first five give unit columns. On the three remaining rows the last three columns form the matrix with zeros on the diagonal and ones off it. Its determinant is two. Bases that mix the positions matter.
 
-In general let $`a^{\otimes n}`$ assign frequency $`\prod_j a_{i_j}`$ to word $`i_1\cdots i_n`$. The [product formula](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf#page=7) is
+In general let $`a^{\otimes n}`$ assign frequency $`\prod_j a_{i_j}`$ to word $`i_1\cdots i_n`$. The [product formula](print/maximal-minors-and-the-mixed-determinant.pdf#page=7) is
 
 ```math
 \lim_{n\to\infty}
@@ -628,6 +628,34 @@ In general let $`a^{\otimes n}`$ assign frequency $`\prod_j a_{i_j}`$ to word $`
 ```
 
 This holds also for $`q=\infty`$ with $`2/q=0`$. Hadamard’s determinant inequality bounds each basis using the lengths of its columns in a suitable inner product. The reverse bound chooses a random basis with probability proportional to the squared determinant after rescaling the columns, using limits for boundary frequencies. The resulting error after division is at most $`m/n`$. This computes a value of a matrix with specified frequencies. Two systems of equations can define the same relation without giving the same matrix or frequencies.
+
+## Can one basis realize all the counts?
+
+The eight words above contain three zeros, three ones and two twos in **each** position. We can ask for other counts at one position while prescribing the counts at all the others. The following [finite result](audits/exact-positional-counts-in-tensor-power-bases.md) explains why this works.
+
+Take an $`m`$ by $`\ell`$ complex matrix $`B`$ of rank $`m`$. Put $`N=m^{n-1}`$. A basis of $`B^{\otimes n}`$ consists of $`mN`$ distinct words of length $`n`$ whose columns are linearly independent. In position $`j`$ count how many of the words have letter $`i`$. Write $`c_{j,i}`$ for this integer and $`c_j`$ for the vector of all $`\ell`$ counts. Every vector $`c_j`$ must be a sum of $`N`$ indicator vectors of bases of $`B`$. Here a basis may be used more than once in taking the sum.
+
+**That condition suffices, separately at each position.** To see it, introduce a variable $`x_i`$ for each column of $`B`$ and put
+
+```math
+ Z_B(x)=\sum_{I\ \text{basis}} |d_I|^2 \prod_{i\in I}x_i .
+```
+
+This polynomial is $`\det(B\operatorname{diag}(x)B^*)`$ by Cauchy–Binet, where $`B^*`$ denotes conjugate transpose. Now use a separate set of variables $`x_j`$ in each position. Give the column of word $`w`$ weight $`y_w=\prod_j x_{j,w_j}`$. The matrix inside the determinant for the tensor power is the tensor product of the $`n`$ matrices inside the individual determinants. Taking determinants gives
+
+```math
+               Z_{B^{\otimes n}}(y)=\prod_{j=1}^n Z_B(x_j)^N .
+```
+
+On the left of this identity, before factorization, the coefficient of $`\prod_{j,i}x_{j,i}^{c_{j,i}}`$ is the sum of squared absolute determinants of all bases with those counts. On the right each factor has positive coefficient at its indicated counts exactly when they are a sum of $`N`$ basis indicators. This proves necessity and sufficiency without any cancellation.
+
+### The eight words revisited
+
+Here $`m=2`$, $`n=3`$, $`N=4`$ and $`Z_B=x_0x_1+x_0x_2+x_1x_2`$. To get counts $`(3,3,2)`$ in $`Z_B^4`$, choose the pair $`01`$ twice, $`02`$ once and $`12`$ once. There are $`12`$ orders of these choices. Consequently the sum of squared determinants over all bases with the three required count vectors is $`12^3=1728`$. The displayed basis contributes $`2^2=4`$.
+
+The counts concern letters at each position. They leave the combinations of letters free to vary. Among bases with those counts, choose with probability proportional to the squared absolute determinant. For this distribution the probability of including a given word $`w`$ is $`\prod_j(c_{j,w_j}/N)`$. For instance the probability of including $`000`$ is $`(3/4)^3=27/64`$.
+
+To check the formula, give the variables positive real values. Scale each column by the square root of its weight and project orthogonally onto the row space. The diagonal entry indexed by a word is its inclusion probability by differentiation of the determinant. The projection is a tensor product, so this entry factors. In position $`j`$, multiplying $`Z_B(x_j)^N`$ by the corresponding diagonal entry differentiates it in $`x_{j,w_j}`$ and multiplies by $`x_{j,w_j}/N`$. Taking coefficients gives the formula.
 
 ## A prime missed by all maximal minors
 
