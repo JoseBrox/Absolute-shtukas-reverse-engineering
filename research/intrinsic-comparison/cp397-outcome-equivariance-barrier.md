@@ -12,7 +12,7 @@ An essential test uses **output relabellings**, not merely symmetries that fix e
 \[
  I(U_0)\mathbin{\dot+}I(U_1)=I(U_0,U_1).
 \]
-Ordered digits still matter for the other test: swapping them leaves the joint information unchanged but changes both *individual period* reductions to \(I(U_1)\), at squared distance \(2L\) from \(I(U_0)\). It is not enough to retain an unlabeled two-dimensional span. This ordered swap can be tested without touching any old raw dyadic cap: take \(v\) uniform modulo \(2^h49\), keep it fixed modulo \(2^h\), and swap only the two base-seven digits of its residue modulo 49 using CRT. The actual raw difference is a multiple of \(2^h\) times the fixed old direction, and \(\kappa,\rho,A\) and both holds remain exact. Fixing both hidden reads modulo 49 instead would immobilize \(v\) at that cap, so it would not be a uniform digit test.
+Ordered digits still matter for the other test: swapping them leaves the joint information unchanged but changes both *individual period* reductions to \(I(U_1)\), at squared distance \(2L\) from \(I(U_0)\). It is not enough to retain an unlabeled two-dimensional span. This ordered swap can be tested without touching any old raw dyadic cap: fix one residue modulo \(2^h\) and take \(v\) uniform on the 49 CRT representatives of that residue and the varying residue modulo 49. Swap only the two base-seven digits, leaving the chosen dyadic residue fixed. On this 49-element sample the literal value factors through its own residue modulo 49, which is needed for the real joint-information identity. The same swaps can be run separately in every dyadic fibre, but taking the disjoint union of those samples would not preserve that factorization. The actual raw difference is a multiple of \(2^h\) times the fixed old direction, and \(\kappa,\rho,A\) and both holds remain exact. Fixing both hidden reads modulo 49 instead would immobilize \(v\) at that cap, so it would not be a uniform digit test.
 
 ## A uniform obstruction in the ordinary outcome module
 
@@ -70,6 +70,15 @@ It would be wrong to replace that simultaneous chart condition by mere independe
 
 The fixed native sample therefore gives a real test, and the toy identifies which numerical requirements can be met together. The missing step is a different equivariant carrier or a genuinely nonseparable operation in the actual rank module. Neither a source digit theorem nor a global no-go is claimed.
 
+## Ordered projective digits force branching, not just ordinary moving planes
+
+The same fixed dyadic fibre gives a stronger test against **any Hilbert-flat** calibration, not just the ordinary outcome module. For each of the \(N=p+1\) projective first directions \(L\) of \((U_0,U_1)\), choose a nonzero linear form in that direction and an independent companion \(M\). Recode the 49-element native sample using the first digit \(L(U_0,U_1)\) and second digit \(M(U_0,U_1)\); the actual receiver is reparametrized through the same CRT section. The old dyadic cap and all cited holds are fixed. Every recoding is bijective on the same \(p^2\) outcomes and factors through its own residue. Its two adjacent source periods therefore have sum the **same** \(I(U_0,U_1)\), by the [exact full-period identity][union], and its separate fixed-prime reductions equal the information point of its own first form.
+
+Distinct projective first forms are independent. Hence a period from one pair and a period from a different pair have fixed-prime reduced inner product zero. The [source acuteness theorem][acute] makes their real inner product nonnegative, because the digit point has full norm and the other point is centered and finitely supported on the original sample. Contraction of reduction gives the reverse inequality. The cross inner products are all exactly zero; so are their local pairings by the same lower/upper squeeze. Within each pair orthogonality also holds by full norm. Thus this is a family of \(2N\) pairwise orthogonal positive-norm real points whose \(N\) specified two-point cone sums coincide. The source's operation is not thereby inconsistent: in a branched CAT(0) cone there may be several opposite continuations through the same midpoint.
+
+In a Hilbert space preserving that Gram, the \(N\) ordinary pair sums are mutually orthogonal of squared norm \(2L\). The best common point is their barycenter, and the sum of the \(N\) squared errors is at least \(2L(N-1)\); even the maximum error is at least \(\sqrt{2L(1-1/N)}\). If the common point must also have the actual union norm \(\sqrt{2L}\), the sharp sum of squared errors is the larger \(4L(N-\sqrt N)\), by projecting the nonzero barycenter radially onto that sphere. At \(p=7\) this gives sixteen actual period points in eight such pairs. Any proposed flat real coordinate map that also claims to preserve the joint sum therefore fails by a positive amount, independently of how coordinates or flags move. The construction of these hostile target points uses the source digit theorem on the native sample, not a reconstruction of that theorem.
+
+
 [pencil]: cp397-growing-graph-pairing.md
 [digit]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L364-L475
 [info]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/Family/Info.lean#L75-L121
@@ -77,3 +86,5 @@ The fixed native sample therefore gives a real test, and the toy identifies whic
 [red]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FiltrationCone/LocalPairing.lean#L116-L169
 [separated]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FiltrationCone/CenteredPoints.lean#L130-L164
 [checker]: ../../computations/support/cp397-outcome-equivariance-barrier.js
+[union]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L93-L103
+[acute]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L247-L253
