@@ -78,3 +78,39 @@ These are two different failures: no common numeric singleton in
 the first example and no common pair of the specified maps in the
 second. They do not exclude other presentations, moving sites, or
 changing the test; no original native marks enter either example.
+
+### Exact rank-one criterion for common maps
+
+Let \(\beta_0\) be the minimum score among the nonzero rational
+columns, and let \(w\) generate the fractional \(\mathbf Z\)-lattice
+spanned by the columns at score \(\beta_0\). There is a common
+score-dominated mutual-map compression to one column over all standard
+finite places if and only if every other nonzero column satisfies
+\[
+        \beta_i-\beta_0 \ \ge\ \max_p\log|v_i/w|_p .
+\]
+When it exists the singleton is \((w,\beta_0)\), up to the sign of \(w\).
+The right-hand side is the log of the largest prime-power divisor of
+the positive reduced denominator of \(v_i/w\), or zero if it is an
+integer. Zero columns do not constrain the criterion.
+
+For necessity, a nonzero singleton of score \(\gamma\) must use a
+nonzero original coefficient in the forward map. Away from the finite
+support of that rational coefficient its norm is one, forcing
+\(\gamma\ge\beta_0\). The reverse coefficient to a minimal-score column
+is nonzero, giving \(\gamma\le\beta_0\) the same way. Now the forward map
+can use only minimal-score columns, with coefficients integral at
+every prime, so the singleton lies in \(w\mathbf Z\). The reverse
+coefficients for the minimal-score columns are also integers, so
+their generated lattice lies in that of the singleton. This proves
+equality of the lattices and fixes the singleton up to sign. The
+reverse inequalities on the remaining columns are precisely the
+displayed condition. Conversely, use integral generation of \(w\)
+from the minimal columns and the quotients \(v_i/w\) for the reverse
+map. A zero column is discarded by keeping its selected subset empty,
+and inserted by an identically zero coefficient.
+
+Both counterexamples above fail this criterion at 2; only the second
+has a numeric match. The criterion is for the specified common local
+maps at a single grouped point, not for arbitrary rank or arbitrary
+changes of representation.
