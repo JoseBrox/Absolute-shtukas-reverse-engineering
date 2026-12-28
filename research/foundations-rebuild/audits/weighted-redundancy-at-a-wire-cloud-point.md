@@ -150,3 +150,69 @@ difference \((1,0)\) lies outside \(M^{-1}L=2\mathbf Z(1,0)\).
 No choice of upper lift can fix it. This obstructs one pair of
 common score-dominated maps, not a local basis at an individual
 place or a change to the original marks.
+
+### General score filtration criterion for one grouped rational site
+
+For a finite nonzero rational column list at one grouped point, let
+\(\beta_1<\cdots<\beta_s\) be the distinct scores, \(H_i\) the
+\(\mathbf Z\)-span of the columns of exact score \(\beta_i\), and
+\(V_j=\sum_{i\le j}\mathbf Q H_i\) with \(V_0=0\). Let \(M_{ij}\)
+multiply the maximal prime powers allowed by the gap
+\(\beta_j-\beta_i\) for \(i\le j\), as in the two-score case; in
+particular \(M_{ii}=1\). Define the two lattices
+\[
+ A_j=\sum_{i\le j}M_{ij}^{-1}H_i,\qquad
+ T_j=\sum_{i<j}M_{ij}^{-1}H_i.
+\]
+There is a common score-dominated mutual-map replacement by exactly
+\(\dim V_s\) independent rational columns if and only if
+\[
+                         A_j\cap V_{j-1}=T_j\quad\text{for all }j .
+\]
+This includes levels with no rational rank increase: those levels
+must have \(A_j=T_j\) and receive no basis columns. Here the maps are
+required to be the same rational coefficient maps at all finite places;
+the statement is a lattice criterion once the score-gap denominators
+are specified, not a decision procedure for arbitrary real inputs.
+
+**Proof.** Individual coefficient bounds give \(M_{ij}^{-1}\mathbf Z\)
+from score \(i\) to score \(j\), with no nonzero coefficient downward.
+Also \(M_{ki}M_{ij}\mid M_{kj}\) by the floor inequality at each prime.
+For two lists, mutual maps preserve the rational subspaces below
+each score cutoff, since any particular nonzero rational coefficient
+has norm one at all sufficiently large primes. Thus a replacement
+basis has score multiplicities exactly equal to the rank jumps of
+\(V_j\), and cannot introduce another score level. The same
+divisibility shows that mutual maps preserve every \(A_j\).
+Conversely equality of all \(A_j\) permits each column to be recovered
+as an allowed linear combination of the other list at its own score.
+
+For either list,
+\[
+ T_j=\sum_{i<j}M_{ij}^{-1}A_i.
+\]
+One containment follows from \(H_i\subseteq A_i\); for the other, expand
+\(A_i\) and use the divisibility. This identity shows that whenever
+earlier score lattices agree, the inherited lattice \(T_j\) agrees too.
+For a graded basis the new columns are independent modulo \(V_{j-1}\),
+so its \(A_j\) meets \(V_{j-1}\) exactly in \(T_j\). This proves
+necessity. For sufficiency, project \(A_j\) to \(V_j/V_{j-1}\) and
+choose lifts of a \(\mathbf Z\)-basis of its projected lattice, which
+is finitely generated and torsion-free. The lifts can be chosen in
+\(H_j\), since the inherited terms project to zero. At level \(j\)
+their integer span together with \(T_j\) is \(A_j\), precisely by
+the intersection condition. They are independent modulo the earlier
+rational span; continue inductively and recover the mutual maps.
+The one- and two-score results above are the first cases of this
+criterion. No original label-preservation, Archimedean metric or
+comparison between different cloud sites is inferred.
+
+For a no-rank-jump test take scores \(0,\log(3/2),\log 2\).
+Use \(4e_1\) at the first score and \(e_2\) at the second. Both adjacent
+denominator allowances are one, while the direct first-to-third
+allowance is two. Thus the inherited third lattice is
+\(2\mathbf Z e_1+\mathbf Z e_2\), and adding \(2e_1+e_2\) at that
+level is redundant. Instead adding \(e_1+e_2\) fails the intersection
+test even though the rational ranks do not change. Tracking only the
+adjacent denominator allowances gives the wrong answer in the first
+case.
