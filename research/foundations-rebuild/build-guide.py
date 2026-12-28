@@ -121,7 +121,7 @@ def main():
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.25em}}
 \renewcommand{\tableofcontents}{%
   \vspace{.65em}{\sffamily\large\bfseries\color{ink}Contents\par}
-  \vspace{.3em}{\setlength{\parskip}{2pt}\@starttoc{toc}}}
+  \vspace{.3em}{\small\setlength{\parskip}{1pt}\@starttoc{toc}}}
 \makeatother
 """)
         tex = run(["pandoc", "-f", "json", "-t", "latex", "--standalone",

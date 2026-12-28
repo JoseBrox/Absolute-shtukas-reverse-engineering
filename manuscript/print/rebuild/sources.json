@@ -11,11 +11,11 @@
       "sha256": "8ec7c2a0555fb3211ca58ae1b576d4018463a756293d90477558b0ceea8de83b"
     },
     {
-      "bytes": 141101,
+      "bytes": 146978,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "d2080739a9e81e2c5ac66316c2b684ecd3c22bd11720cb6349ccf5b7db010085"
+      "sha256": "08a9cf7816417bdba0dabb831e47b002971d060f60c4f98e01b0fe5fd6ba69af"
     },
     {
       "bytes": 14364,
@@ -5607,55 +5607,55 @@
       "sha256": "0b5ab469cc917f2c6d728cbf77d1ea309ea6e01ccf795f35fed44fbc4927444b"
     },
     {
-      "bytes": 22863,
+      "bytes": 24648,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
       "scope": "repository",
-      "sha256": "80a442ad780951768953deffbc33753447be7d54968b4a06ec019db11ad12750"
+      "sha256": "0443653666db7f6e6d59b1439c70cea56c8e267bafab09ce1e385b8b11cc0fdc"
     }
   ],
   "navigation_baseline": "076c48ef89c93634812ecc812cf68671466b5d41",
   "outputs": {
-    "combined.md": "99ed47d88ca9a6f00239f62ebf5517038ef72d3d64e8532a1da9ae40c842df43",
-    "manuscript.pdf": "25c668f58033ba2d9d0261c5f5d27b8b85582c391949bd8adcb50ca089d992e9",
-    "manuscript.tex": "977dc88e4062d351afc820171117f9162ea8b4266b3b72f69532d7bb5880769e"
+    "combined.md": "7bc47781498d34ee6cd359be89e230222470634336e72ee95c08652afa7785b0",
+    "manuscript.pdf": "d1a1c728048b0778e8a07706979d659301a19bad580fb25e0ec67b48e163b632",
+    "manuscript.tex": "7dc34f138b2afb6982fd64a683e0608aed1b8d91f67f088dcc4caccd3429402f"
   },
   "pandoc": "pandoc 3.1.11.1",
   "pdf_compaction": {
     "deduplication": {
-      "input_sha256": "5ffc6446057b7984064d0a88eb7e9a3cae877d8b39f16025f0729c5abd4acfc8",
+      "input_sha256": "716e1ed9d370dab2ee59d1d955f7d88335a569f2e9163ad256f766a0c68f3408",
       "pymupdf": "1.26.6",
       "script": "manuscript/print/compact-rebuild-pdf-dedup.py",
       "script_sha256": "dc7c8bfca6ae3c8d4eb13e118c2a00a3ced06b9b4b55da200d4b335ecd82846b"
     },
     "deflate_level": 12,
-    "input_sha256": "352a6f2c5f4ce4ace1f9b71f85cef8baea1f18c144dee9646571df2eb4da5bfd",
+    "input_sha256": "9536423cee481b71ebc7d0cf7df26e13a3f72b477505311db2fe25836b429835",
     "pymupdf": "1.26.6",
     "script": "manuscript/print/compact-rebuild-pdf.py",
     "script_sha256": "63d0558d45c7b9f772a198c7ed60456afc6598156703ffced780a35cd395ce0f",
     "secondary": {
-      "input_sha256": "32018a9c0165c165a1635c68e0182e1355dc7dae0a2eaede6b71999248063ee6",
+      "input_sha256": "3f4a451c0d8c5053e601b66dfa06f777965a849d964e1eec6fdc59c4b358fbee",
       "pymupdf": "1.26.6",
       "script": "manuscript/print/compact-rebuild-pdf-strong.py",
       "script_sha256": "be4d37fea592ab838bd944a78fb771b91b8d8483b482dc0991044e8ee42eae3a",
       "zopfli_iterations": 6
     },
     "structural": {
-      "input_sha256": "75a364d603f291b9ef7e64b1dc72f0ded120825089eaef1411dfd6bd1dc54a68",
+      "input_sha256": "d95104cdfc42e7c8cbf5f81c0f823778fa196e814b0f4a3b815af434fc5ff9d1",
       "script": "manuscript/print/compact-rebuild-pdf-structural.py",
       "script_sha256": "9e6ce685c9db87f197d0f327d30a41ffff0ef3de8cedd0464cc7f3d3318f46db"
     }
   },
   "rebuild_placement_profile": {
-    "canonical_manifest_sha256": "9934e6ce6de41c1354de669ac455eb2a871058ff0d6b44f4094b7d73565a9c05",
-    "canonical_tex_sha256": "63801ef7bd94f22930ad6769edc9549399a8e9e6cdfa3c9ee2b47553ad2fc2c7",
+    "canonical_manifest_sha256": "59aff17ac9b91c7a1efb5041fbf5f446a61ef66eb160c18f3e35e80152fcc517",
+    "canonical_tex_sha256": "57a2669d8433de1e73d49ed760ce11ad763884e9fcc4b62527a4ba06fad20f60",
     "identifier_wraps": 927,
     "leading_factor": 0.97,
     "navigation": {
       "bookmarks": 1268,
-      "external_links": 3056,
+      "external_links": 3071,
       "internal_links": 4817,
-      "pages": 2210
+      "pages": 2211
     },
     "script": "manuscript/print/render-rebuild.py",
     "script_sha256": "6aae15da4b8f9ff86ccffa236e35e468c46b88c18f4406b795f1cb8ac2b7e1d9",
@@ -5664,7 +5664,7 @@
   },
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1798357081,
-  "source_digest": "55cc50ff979dfda0c9b7045b5a271a2f4bfb83ec308afcc63f6a953b6f4670df",
+  "source_digest": "5f782ea00a27aeabdc27757c8b25d025b20ca70f71cf0a58a836fdfc52dcc9f9",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": []
 }
