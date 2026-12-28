@@ -44,6 +44,31 @@ Finally the minors of \(U\) are \(3D,2D,D\), so its Smith factors are \(g,D/g\).
 
 These results concern added held literal coordinates on one original carrier. They do not solve the original unaugmented raw section problem, preserve its original numerical crossed entry, or provide a common metric on arbitrary interacting frames.
 
+## What changes if new holds may be linear measurements?
+
+The obstruction to retaining \(-1/17\) applies to literal coordinate holds. If the two old short names \(a=Y_{12},b=Y_{23}\) stay fixed but the added measurements may be any jointly primitive integral linear functions of the original source tags, the cross alone is not an invariant: **every \(x\in R\) is attainable** with the same hidden lattice and digit.
+
+Use the actual minimal tag values \(P,Q\) from sites 2 and 3, respectively. Expanding their separate costs \(4P^2+3Q^2\) plus the residual Gram \(H\) on \((a-P,b-2P-Q)\) gives the full base Gram in \((a,b,P,Q)\):
+\[
+ \frac1{505}\begin{pmatrix}
+ 80&-30&-20&30\\
+ -30&87&-144&-87\\
+ -20&-144&2328&144\\
+ 30&-87&144&1602
+ \end{pmatrix}.
+\]
+Hold new measurements constant so the varying old pins have slopes \(P=p b,\ Q=c a+q b\); the Gram cross on that slice is
+\[
+ [-30-87c+(-20+144c)p+(30+1602c)q]/505.
+\]
+If \(x\) is even in \(R\), take \(c=p=0,\ q=(505x+30)/30\). If \(x\equiv3\bmod4\), take \(c=1,q=0,p=(505x+117)/124\); if \(x\equiv1\bmod4\), take \(c=3,q=0,p=(505x+291)/412\). In each case the semilocal residue gives the necessary cancellation of the power of two in the denominator, and the denominator is prime to seven. The active rational slope \(d/e\) in lowest terms has \(e\) a unit in \(R\). Use extra holds \(P,eQ-d b\) in the even case or \(eP-d b,Q-c a\) in the odd cases. The new base coordinates are related by an invertible triangular change over \(R\); the genuine raw least section is the existing one composed with its inverse. Restricting to the kernel of \(a,b\), the extra holds vanish exactly when \(P,Q\) do, so the exact hidden lattice and inherited hidden metric remain as above. Conversely an \(R\)-integral raw section necessarily has cross in \(R\).
+
+These pairs of extra holds are jointly primitive even over \(\mathbf Z\). In the even case, the difference between the two site-3 tags (the held one minus another) maps to \((0,e)\); a nonheld site-3 tag maps to \((0,-d)\); and a difference between the two site-2 tags (the held one minus another) maps to \((1,0)\). In the odd case, a site-2 difference and a nonheld site-3 tag give \((e,0)\) and \((-d,0)\), and a site-3 difference gives \((0,1)\). Bézout gives surjectivity of the pair. The *full augmented base* map has image of index \(e\) over the integers since the preceding four-coordinate map is onto over \(\mathbf Z\). It is onto over \(R\), which is the base used for the section and caps.
+
+In particular \(x=-1/17\) is obtained by the two actual new holds \(527P-371Y_{23}\) and \(Q-Y_{12}\). Two holds are minimal for matching this specific old cross even in the linear class. With a single independent hold \(B\), let \(D_0\) be the unaugmented real least lift and \(f=B D_0\) its row of values on the original two short directions. The additional least correction within the orthogonal kernel of the old short map has Gram \(f^{\mathsf T}f/s\) for \(s>0\), the squared norm of the restricted Riesz representative of \(B\). Keeping the old cross forces \(f_1 f_2=0\). The corresponding raw basis lift is then literally the unaugmented one, which is not integral at two for either basis vector (use the [old least aggregates][unaug] and divide by six). A dependent hold cannot change the old lift.
+
+More generally, for any augmented section the difference from \(D_0\) is valued in the old short kernel. Thus its positive semidefinite Gram is exactly the difference of the two short metrics at fixed added holds. Equality of the entire metric would force this correction to vanish, contradicting the original dyadic obstruction. The recovered single entry is therefore adjustable by the choice of held slice, not evidence that the old metric has been recovered.
+
 ## Exact replay
 
 From the repository root run `node computations/support/cp397-sharp-tag-holds.js | diff -u computations/support/cp397-sharp-tag-holds-output.json -`. The replay reconstructs the original 168 axes for the literal example `2013`, `3012`, checks the physical right inverse and orthogonality using integer arithmetic, and checks all 216 positive residual triples and all hidden classes at caps 4 and 49. Of 54 dyadic-good triples, 46 are also seven-good. The combined cap cardinalities are deduced from the exact product, not obtained by enumerating the combined outputs. An independent replay tested the same raw identities and cap lifts for all 36 minimal named choices.
