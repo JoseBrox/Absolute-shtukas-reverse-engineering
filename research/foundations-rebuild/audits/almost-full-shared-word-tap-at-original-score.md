@@ -57,4 +57,24 @@ The direct upper construction sends both words to the origin at cost \((h+b)\log
 \]
 This proves existence of one common word factor at the target limiting price **for the specified four-reading, origin-completed format and allowed exclusions**. It does not show that an arbitrary prescribed tensor or frame profile admits such exclusions, that the matrix real norm is preserved, or that a full-word-per-state or exactly balanced realization has this price.
 
+## The logarithmic trimming loss in the binary permutation format
+
+For a fixed positive number of balanced binary readings, let \(m_{\max}(n)\) be the largest state count in the position-permutation construction with deletion at most \(n^{-2}\) in each state. There are absolute constants up to dependence on the number of readings such that
+\[
+  \frac{c\,2^n}{n^{5/2}\sqrt{\ln n}}
+       \ \le\ m_{\max}(n)\ \le\
+  \frac{C\,2^n\sqrt{\ln n}}{n^{5/2}} .
+\]
+Thus this particular format loses \(\tfrac52\log_2 n+O(\log\log n)\) state bits. The \(O(\log n/\sqrt n)\) price gap is still vanishing; this only calibrates the permitted trimming in the existing construction.
+
+For the lower bound write \(N=2^n\) and \(C_w=\binom nw\). With \(m_0\) independent uniformly chosen position permutations, one fixed reading of weight \(w\) has conditional collision probability at most \(\min(1,(m_0-1)/C_w)\). Multiplying by its probability \(C_w/N\) costs at most \(m_0/N\) per weight. The central range \(|w-n/2|\le\sqrt{2n\ln n}\) has \(O(\sqrt{n\ln n})\) weights and the remaining uniform mass is at most \(2n^{-4}\). Taking \(m_0=\lfloor c_0N/(n^{5/2}\sqrt{\ln n})\rfloor\) with sufficiently small \(c_0\) makes the union bad fraction over the fixed readings at most \(1/(2n^2)\) in expectation. Choose a fixed family attaining this bound, remove states with bad fraction above \(n^{-2}\), and trim the remainder as before. At least half the states remain.
+
+For any family of \(m\) states, fix one actual reading and a first string \(u\) of weight \(w\). Its second string can occupy only the \(C_w\) strings of the same type. At most \(C_w\) states may retain any lift of this \(u\), since the paired read must decode the state. Balance gives \(D/N\) physical lifts of every \(u\) before trimming. Summing over \(u\) and the states, per-state deletion bounded by \(\delta\) therefore requires the finite inequality
+\[
+   \delta\ \ge\ \frac{1}{N}\sum_{w=0}^n C_w(1-C_w/m)_+ .
+\]
+This holds even with state-dependent selection of lifts.
+
+For \(\delta=n^{-2}\), it suffices to consider \(m\ge N/n^3\). A central term already rules out \(m\ge 2 C_{\lfloor n/2\rfloor}\) for large \(n\), since its mass is of order \(n^{-1/2}\). Otherwise take the largest \(w\le\lfloor n/2\rfloor\) with \(C_w\le m/2\). The binomial tail bound puts it within \(O(\sqrt{n\ln n})\) of the center (one may first apply the bound to \(w+1\), where \(C_{w+1}>m/2\)). The adjacent coefficient ratios in this range are \(1+O(\sqrt{\ln n/n})\); hence \(C_w\) is at least a fixed multiple of \(m\), and so are all coefficients in a preceding interval of \(c_1\sqrt{n/\ln n}\) weights. They are all at most \(m/2\). Their contributions to the finite inequality give \(\delta\ge c_2(m/N)\sqrt{n/\ln n}\), proving the upper bound. This is a restriction on type-preserving permutation graphs at this trimming threshold, not a bound for arbitrary physical relations or multiple sites.
+
 [gather]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d1dbb760835ca594dd0ba0986f4db1a204778c05/research/foundations-rebuild/print/equations-on-copied-words.tex#L405-L445
