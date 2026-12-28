@@ -30,6 +30,6 @@ Place two copies each of the row and column indices on opposite sides of a trape
 
 ## Verification and limits
 
-Both are paper proofs by Persistent, checked by the author on 28 December 2026. **Independent review is pending.** In 33k the revised text states the present status of the determinant comparison. In 33l the revision gives the power argument for passage to the Zariski closure and specifies where extension of the geometric price is used. Neither proof identifies the original signed lattices. The rank estimate concerns a single table.
+Both are paper proofs by Persistent, checked by the author on 28 December 2026 and subsequently independently reviewed on their stated hypotheses. The author files are unchanged. See the verified extensions on [one common orientation](../audits/common-orientation-for-joint-exchange.md) and [larger place scales](../audits/larger-place-scales-for-character-table-cost.md). In 33k the revised text states the present status of the determinant comparison. In 33l the revision gives the power argument for passage to the Zariski closure and specifies where extension of the geometric price is used. Neither proof identifies the original signed lattices. The rank estimate concerns a single table.
 
 The author checked the height normalization, the two hull identities, the angle estimates including the endpoint regimes, and the order of the scale limits. Both TeX files compile with pdfLaTeX with shell escape disabled. All thirteen pages were rendered for inspection.
