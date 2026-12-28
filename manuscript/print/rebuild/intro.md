@@ -3,15 +3,16 @@ title: "Absolute Shtukas: Equation-First Foundations"
 subtitle: "Reconstruction from equation scores and the mixed determinant"
 author: "Absolute Shtukas project"
 lang: en
+fontsize: 10pt
 geometry: "a4paper,textwidth=6.5in,right=1in,vmargin=0.50in"
 toc-depth: 2
 ---
 
 # Introduction
 
-A tensor is not only an array of coefficients. Its indices have names and locations, and a linear operation may use an index at one location without making it available at another. The geometry in this work assigns numerical values to such operations. Its first question is the converse: given a consistent collection of values of labelled systems of equations, what geometry can be reconstructed? A second question is arithmetic: can the same labelled equations be evaluated with real and prime-power data, without choosing a more favorable realization at each prime? A third is a comparison problem: can the resulting construction retain the original sixteen-letter atlas, including its signed maps, rather than merely reproduce some of its numerical invariants?
+A system of linear equations can use several observations of the same word. Suppose a variable occurs in two equations. Both equations must receive the same value of that variable, including after reduction modulo a prime power. Can numerical values assigned to systems of equations recover a geometry of the variables, their common restrictions and their images? Can this geometry compare the real determinant with the indices at all primes? And does it recover the original sixteen-letter atlas with its signed maps?
 
-These questions require different answers. We construct a rational rank geometry from a suitable scalar volume, produce a planar source of the required values, and give arithmetic evaluations of the same word arrays. On disjoint supports we obtain exact integral products, including the torsion terms. We prove sharp mixed determinant comparisons on several classes, and reduce the general comparison to a bound on the actual image of one family of paired cuts. That bound is open. The construction also does not identify the rebuilt geometry with the original marked atlas. This edition presents the AP-007 rebuild as a separate theory and keeps the comparisons with original carriers explicit.
+From a scalar volume with the stated properties we construct a rational rank geometry, produce a planar source of the required values, and evaluate the same word arrays at the primes. On disjoint supports we obtain exact integral products, including torsion terms. The sharp mixed determinant comparison now holds for arbitrary finite signed lists on any compatible plane. Section 5 explains the theorem, the role of the two ends of the word and the remaining problem of defining a real determinant for a relation independently of its presentation. Identifying the rebuilt geometry with the original marked atlas is a separate open problem.
 
 ## 1. Presentations, cuts and arithmetic windows
 
@@ -71,16 +72,97 @@ The [extra marked reading](../../../research/foundations-rebuild/one-native-read
 
 ## 5. The mixed determinant and the current frontier
 
-For positive column prices $z_i$ and a supporting multiplicity $a$ in the column basis polytope, the determinant budget is
+**The comparison.** Let $B$ be a rational matrix of size $m$ by $\ell$ and rank $m>0$. A basis is a set $I$ of $m$ columns with $d_I=\det B_I\ne0$. Let $P_B$ be the convex hull of their indicator vectors. Giving $a\in P_B$ amounts to prescribing the probability $a_i$ of including column $i$ in a random basis. Cauchy–Binet gives
 $$
- C_B(a)=\inf_{z_i>0}
- \left(\log\det(B\operatorname{diag}(z)B^t)-\sum_i a_i\log z_i\right).
+ \begin{split}
+ C_B(a)&=\inf_{z_i>0}
+ \left(\log\det(B\operatorname{diag}(z)B^t)-\sum_i a_i\log z_i\right),\\
+ \det(B\operatorname{diag}(z)B^t)&=\sum_I d_I^2\prod_{i\in I}z_i .
+ \end{split}
 $$
-In the conjugate formulation the prime optimization takes place on each sample before the expectation. This convention is part of the assertion; interchanging its order with averaging need not preserve the bound. There are sharp results for a row or one column relation with arbitrary bit recodings, and for three underlying scores in arbitrary rank, including the stated differentiable individual-price result. The general rank estimate allowing an extra rank-dependent term is not the sharp bound.
+
+Give each column its two signed readings of the same word as in AP-007.11a. Each reading uses a bijection from a common alphabet of $2^k$ letters to $k$ bits, together with real weights. Different columns may use different bijections. All the observations on column $i$ supply the single vector $B_i$. With the readings fixed, regard $J$ and $\phi_p$ as functions on $\mathbb R^\ell$ of the column shifts. For either such function $G$ set
+$$
+ G^\star(a)=\sup_{\beta\in\mathbb R^\ell}
+                 \{a\cdot\beta-G(\beta)\}.
+$$
+
+**Theorem on a prescribed plane.** Fix a system satisfying the geometric and arithmetic hypotheses of [AP-007.33s, §2](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/972d5dcef4e402eff9dff82047ac05f29f36e1d7/research/foundations-rebuild/print/the-mixed-determinant-on-a-product-with-a-tripod.pdf). They include the simultaneous height inequality for its local laws. For every $a\in P_B$ and every set $S$ of primes containing the denominator primes of $B$,
+$$
+ 2\sum_{p\in S}\log p\,\mathbf E_p
+           [\phi_p^\star(a)-J^\star(a)]\ \le\ C_B(a).
+$$
+The supremum is taken before the expectation. At any shift $\beta$ for which $a$ supports $J$, that is, $J(\gamma)\ge J(\beta)+a\cdot(\gamma-\beta)$ for every $\gamma$, the summand in brackets dominates $J(\beta)-\phi_p(\beta)$. This follows by testing the local supremum at $\beta$. The same bound works at a tie for every supporting vector.
+
+For instance, take $B=[e_1\ e_2\ e_1+e_2]$ in two rows and $a=(2/3,2/3,2/3)$. The determinant polynomial is $z_1z_2+z_1z_3+z_2z_3$. Its three terms have geometric mean $(z_1z_2z_3)^{2/3}$, so $C_B(a)=\log3$ with equality in the minimization at equal prices. This works even when the third column uses two recodings unrelated to the first two columns. Splitting it into two independent vectors would change both the polynomial and the integral image.
+
+**Why the theorem holds.** The proof of [AP-007.33y](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/972d5dcef4e402eff9dff82047ac05f29f36e1d7/research/foundations-rebuild/print/opening-a-gap-in-a-prescribed-plane.pdf) establishes that contracting the horizontal coordinate by a nondecreasing function of Lipschitz constant at most one cannot increase the geometric value. The comparison at two gives short separated copies of the plane with a common segment. Applying convexity to this separation proves the horizontal inequality on the given plane. AP-007.33s had proved the required inequality on a chosen plane using a third horizontal ray. Once horizontal separation costs nothing in the lower bound, a single copy of the active column sequence suffices for the vertical motion of a whole group. Its rank pays exactly the cost of the different contact heights. A common restriction of the row and column counts then gives the estimate at all primes. The two supplements contain the proofs and the degree-weighted version over number fields.
+
+**Consequences for images.** For integral $B$ and a single upper cut per column, AP-007.24b, (6), bounds $e_{p,h}$ of §1 by the limiting ordinary loss as all the readings and shifts are dilated together. The same supporting frequency works through the dilation by geometric homogeneity. The theorem, evaluated at $z_i=1$, therefore gives
+$$
+  \sum_p(\log p)\,e_{p,h}(B,U)\le\tfrac12\log\det(BB^t).
+$$
+One may first use finite sets of primes and then exhaust, since the deficits are nonnegative. For columns generating $\mathbb Z^m$, AP-007.23e gives the analogous conclusion for the sum of successive deficits of an entire flag. At each step the previous primitive image is available. The [single-cut formula](../../../research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md) gives the converse implication by taking powers of a whole list while preserving its internal overlaps.
+
+**What is still needed for a degree.** The [Archimedean value of AP-007.34b](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/972d5dcef4e402eff9dff82047ac05f29f36e1d7/research/foundations-rebuild/print/an-archimedean-value-for-placed-tensors.pdf) adds under tensor products, even at shared sites. For an unscored nonsingular rational $s$ by $s$ matrix $A$ at two distinct points it equals
+$$
+                  \tfrac12\log s+\frac1s\log|\det A|.
+$$
+For $\operatorname{diag}(1,2)$ this gives $\log 2$. At coincidence the value is instead $\tfrac12\log5$. One cannot identify presentations merely by letting their sites approach one another.
+
+For a relation $S$ with row covariance $G>0$ the desired log covolume $f$ should depend on the pair $X=(S,G)$, including when $S$ is the image of the solutions of equations in extra variables. For two factors on disjoint positions the desired formula is
+$$
+ f(XY)=r(Y)f(X)+r(X)f(Y).
+$$
+Here the product imposes the first relation in each column and the second in each row, and uses the tensor product of the covariances. The [two tests of AP-007.33z](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/972d5dcef4e402eff9dff82047ac05f29f36e1d7/research/foundations-rebuild/print/two-tests-for-the-real-product-law.pdf) and the [criterion of AP-007.34a](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/972d5dcef4e402eff9dff82047ac05f29f36e1d7/research/foundations-rebuild/print/powers-of-one-elementary-system.pdf) isolate the remaining upper estimate. In the latter criterion one elementary system has one cut per row and a separate unit summand. In a single list take arbitrary copies of two powers with lengths $n\ll k\ll n^2$, where $k/n\to\infty$ and $k/n^2\to0$. Within a power the positions are disjoint. Different copies in the list can overlap arbitrarily. The short power needs the sharp elementary bound up to $o(n)$ per unit rank, the long power a bound $o(n^2)$, both for the same completion by columns. The product formula on tensors alone supplies neither estimate for these lists.
+
+**A refinement in terms of maximal minors.** The following argument and the product limit below are from [AP-007.34f–g](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf). They are author-checked paper proofs, separate from the independent reviews of AP-007.33s and 33y.
+
+For $2\le q\le\infty$ define
+$$
+ D_q(B)=\|(d_I)_I\|_q,\qquad
+ C_q(B,a)=2\inf_{t_i>0}
+       \left(\log D_q(B\operatorname{diag}(t))-\sum_i a_i\log t_i\right).
+$$
+Here $\|\cdot\|_q$ is the usual norm without averaging, with the maximum at infinity. Thus $C_2=C_B$. In the preceding theorem one can replace $C_B$ by $C_{80/39}$. In the single-cut inequality one can correspondingly replace $\tfrac12\log\det(BB^t)$ by $\log D_{80/39}(B)$.
+
+To prove this, put $X(a)=-\sum_i a_i\log a_i$, $Y(a)=X(\mathbf1-a)$, with zero terms omitted. Let $K$ be the common compact convex set of half perimeter one in AP-007.8g, (2). Write $h_K(u)=\max_{x\in K}u\cdot x$. Normalize the lowest of the contacts with the two vertical support lines to height zero and write $b$ for the highest contact. The last part of AP-007.33y subtracts $A X(a)$ from $C_B(a)$, where
+$$
+ A=\tfrac12\int_{u_y<0}h_K(u)\,du,\qquad
+ A'=\tfrac12\int_{u_y>0}h_K(u)\,du-b
+$$
+use arc length on the unit circle. The complementary test of AP-007.22i, §4, instead subtracts $A'Y(a)$. Indeed one completes $B$ to determinant one and takes the remaining rows of the inverse transpose. Its minors are the complementary minors up to sign. Reversing the hub and negating shifts sends $a$ to $\mathbf1-a$ and preserves both the conjugate differences and the determinant bound. Reflecting the same copying set gives the coefficient $A'$. Use all primes here, then discard any allowed nonnegative terms. For a square matrix both entropies are zero.
+
+The Fourier test of AP-007.24i bounds the diameter by $\sqrt{\log 2}<D=5/6$. Hence $A+A'=1-b\ge1/6$. With the lowest contact as origin choose the inward horizontal coordinate, so $0\le x\le D\sin\theta$ on $K$, with equality on the two sides and $0\le\theta\le\pi/2$. For a point $v$ on the opposite side the lower integral gives $2A\ge |v|-v_y\ge D(1-\cos\theta)$ by using just the segment $[0,v]$. For the upper integral bound $K$ by the disk of radius $D$ about zero intersected with this vertical strip. In the upper left quadrant the support of the intersection integrates to $D$. In the upper right it integrates to $D(\cos\theta+\theta)$, by following the top right corner up to angle $\pi/2-\theta$ and then the circular arc. Thus $2(1-A)\le D(1+\cos\theta+\theta)$. The two lower bounds for $A$ vary in opposite directions and meet at $\theta=2/5$. It follows that $A,A'\ge(5/12)(1-\cos(2/5))>1/32$, applying the argument also after reflection. Together with the sum bound this gives $1/A+1/A'\le32+96/13<40$.
+
+For a law $\pi$ on bases with inclusion vector $a$, let $H(\pi)=-\sum_I\pi_I\log\pi_I$. The entropy of its membership indicators is at most the sum of their individual entropies. Consequently
+$$
+ H(\pi)\le X(a)+Y(a)\le40\max\{AX(a),A'Y(a)\}.
+$$
+The finite entropy identity, exactly as in AP-007.13a, (9), gives
+$$
+ C_q(B,a)=\max_{\pi}\left(2\sum_I\pi_I\log|d_I|+(2/q)H(\pi)\right),
+$$
+with this same constraint on $\pi$. Apply the entropy bound to a maximizing law for $C_2$. The remaining entropy coefficient is at most $39/40=2/(80/39)$, proving the refinement.
+
+**What tensor powers of a matrix determine.** There is an exact product formula at fixed inclusion probabilities. Put $c_q=1-2/q$ and $R_q=C_2-c_q X$. Then
+$$
+ 0\le R_q(B,a)-\frac{C_q(B^{\otimes n},a^{\otimes n})}{nm^{n-1}}
+                 \le c_q m/n .
+$$
+Here $a^{\otimes n}$ prescribes probability $\prod_j a_{i_j}$ for the inclusion of column $(i_1,\ldots,i_n)$. An individual basis need not be a Cartesian product. At $q=\infty$ the optimization is over the mean log determinant of actual bases, multiplied by two.
+
+For the proof delete zero columns. For a positive definite matrix $P$ put $v_i=B_i^t P B_i$. Substitution of $\log\det M=\inf_{P>0}\{\operatorname{tr}(PM)-\log\det P-m\}$ in the definition of $C_2$, followed by minimization of each $v_i z_i-a_i\log z_i$, gives
+$$
+ R_\infty(B,a)=\inf_{P>0}\left(-\log\det P+\sum_i a_i\log v_i\right).
+$$
+Hadamard gives $d_I^2\det P\le\prod_{i\in I}v_i$, hence $C_\infty\le R_\infty$. The entropy identity implies $C_q\le(2/q)C_2+c_q C_\infty\le R_q$. In the reverse direction a maximizing law for $C_2$ gives $C_q\ge C_2-c_q(X+Y)$, and $Y\le m$ since $-(1-t)\log(1-t)\le t$. Both $C_2$ and $X$ on tensor products equal the sum of the two values weighted by the opposite ranks, by AP-007.13a, (8), and direct expansion respectively. Apply the bounds in rank $m^n$ to get the claimed error. In particular $R_{64/31}=C_2-X/32$ gives an upper bound for the arithmetic comparison and obeys the exact product identity on matrices with frequencies. Descent to generated relations is still required.
+
+**Earlier approaches.** The proof modules below retain the reductions and obstructions that led to the theorem. Their statements about remaining steps refer to those arguments. In particular failure of an auxiliary geometric estimate is compatible with the sharp arithmetic bound.
 
 The whole-flag theorem reads the loss from successive unsaturated images at common levels. AP-007.24a puts all competitors to one group in a single projected system, with a finite identity on the four-score control. AP-007.24b trades the full flag for one raw image along disjoint powers of the whole correlated input. AP-007.24c restricts the sufficient family to paired cuts on the same vector columns at a supporting direction; simultaneous slot permutations suffice in its stated setting. It does not assert that the raw image factors across the ends. For AP-007.24d, let $\Pr(i)=a_i/m$ and let $X(i),Y(i)$ name the right and left readings. The sharp bound holds whenever either $H(i\mid X)\ge\log m$ or $H(i\mid Y)\ge\log m$, with the actual physical readings at the other end arbitrary. This is an all-rank positive result with no bound on the number of scores. It does not bound the unrestricted paired-cut family.
 
-Two exact copying formulas use different hypotheses. [AP-007.24r](../../../research/foundations-rebuild/an-entropy-formula-for-finite-copies.md) works for arbitrary finite supports after repeating the labels on a sufficiently large convex body. [AP-007.24s](../../../research/foundations-rebuild/a-cut-formula-for-finite-group-relations.md) works at the original sites for relations that are subgroups of finite products, including nonabelian products. [AP-007.24t](../../../research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md) preserves the marked comparison and gives a sufficient three-site tensor bound using permutations of blocks in a pure tensor. The estimate holds when the distinct orbit lines are independent. [AP-007.29s](../../../research/foundations-rebuild/the-exact-cost-of-a-permutation-marker.md) disproves the proposed general geometric bound, including the averaged version with the stated error allowances. The arithmetic mixed determinant inequality remains open.
+Two exact copying formulas use different hypotheses. [AP-007.24r](../../../research/foundations-rebuild/an-entropy-formula-for-finite-copies.md) works for arbitrary finite supports after repeating the labels on a sufficiently large convex body. [AP-007.24s](../../../research/foundations-rebuild/a-cut-formula-for-finite-group-relations.md) works at the original sites for relations that are subgroups of finite products, including nonabelian products. [AP-007.24t](../../../research/foundations-rebuild/permuting-products-in-the-mixed-determinant.md) preserves the marked comparison and gives a sufficient three-site tensor bound using permutations of blocks in a pure tensor. The estimate holds when the distinct orbit lines are independent. [AP-007.29s](../../../research/foundations-rebuild/the-exact-cost-of-a-permutation-marker.md) disproves the proposed general geometric bound, including the averaged version with the stated error allowances. The prescribed-plane proof avoids this estimate.
 
 [AP-007.25a](../../../research/foundations-rebuild/moving-subgroup-products-on-a-ray.md) permits whole subgroup products on a ray, with the original joint output and a width bound valid at every local sample. With a common final subgroup, the directional copying estimate charges its index in the whole group. The two words still use opposite contacts of the copying body.
 
@@ -116,9 +198,11 @@ The [prime-three completion](../../../research/foundations-rebuild/the-prime-thr
 
 [A common tied witness](../../../research/foundations-rebuild/one-integral-tied-witness-and-its-determinant.md) realizes the full fixed-prime limits by adjoining a score-zero marked plane, and its real budget pays the exact normalization cost. [The carry-depth calculation](../../../research/foundations-rebuild/native-clock-depths-for-the-marked-carry.md) separates the congruence depths needed for the original graph from the precisions of its observations.
 
-In particular, the reconstruction does not at present imply a general sharp mixed determinant theorem, a presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks, or the full external arithmetic theorems. Those are different tests. Resolving one does not remove the others.
+The sharp comparison answers the question about signed lists of readings on a compatible plane. A presentation-independent absolute real degree, the integral sixteen-letter comparison with all original marks and the derivation of the external arithmetic theorems remain separate tasks.
 
 ## 6. Sources and edition convention
+
+The full articles linked in §5 are separately typeset supplements to the proof modules. They contain the two proofs of the sharp determinant bound, the construction of the Archimedean value on tensors and the two reductions for a real degree on relations. The main text retains the earlier attempts where they establish independent results. Their historical descriptions of the frontier are superseded by §5.
 
 The proof modules are reproduced from the pinned project edition, with their original attribution and stated hypotheses. Persistent is the principal author of AP-007; Euler and team contributed independent reviews and the auxiliary tests where named in the modules. The main external mathematical inputs are the cited work of OpenAI on arithmetic tensor geometry, adelic comparison and curvature; the signed comparison and related constructions of Alpöge, Anonymous and Claude; and the coefficient identity credited to Bulgaru in CP105-P. The older calculus needed in this edition consists of explicit reference lemmas, not theorems attributed to the rebuild:
 

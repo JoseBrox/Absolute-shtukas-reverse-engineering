@@ -11,11 +11,11 @@
       "sha256": "8ec7c2a0555fb3211ca58ae1b576d4018463a756293d90477558b0ceea8de83b"
     },
     {
-      "bytes": 129920,
+      "bytes": 141101,
       "kind": "intro",
       "path": "manuscript/print/rebuild/intro.md",
       "scope": "repository",
-      "sha256": "8796cfcd8f0ff9fff4ba2a09fdcb2fc798eb57ee324a8ab0931d48c15ab1c387"
+      "sha256": "d2080739a9e81e2c5ac66316c2b684ecd3c22bd11720cb6349ccf5b7db010085"
     },
     {
       "bytes": 14364,
@@ -5607,348 +5607,64 @@
       "sha256": "0b5ab469cc917f2c6d728cbf77d1ea309ea6e01ccf795f35fed44fbc4927444b"
     },
     {
-      "bytes": 20147,
+      "bytes": 22863,
       "kind": "bibliography",
       "path": "manuscript/print/rebuild/bibliography.md",
       "scope": "repository",
-      "sha256": "36e27ab982697cc4e087f61b2cba58b46806f1cd6f451aea1360845964603c2b"
+      "sha256": "80a442ad780951768953deffbc33753447be7d54968b4a06ec019db11ad12750"
     }
   ],
   "navigation_baseline": "076c48ef89c93634812ecc812cf68671466b5d41",
   "outputs": {
-    "combined.md": "3301fa0202c3c38dc757af758ec1e2929b6783f19fccab8b8b5268c9166b9bb3",
-    "manuscript.pdf": "73ca615f26675f6030cba73a77da012cf5307748b49320a065a09bf9a88ca525",
-    "manuscript.tex": "7d4af63a93568b1268bcae541a81efec2284d1113e9350cedb9548e5e611e78c"
+    "combined.md": "99ed47d88ca9a6f00239f62ebf5517038ef72d3d64e8532a1da9ae40c842df43",
+    "manuscript.pdf": "25c668f58033ba2d9d0261c5f5d27b8b85582c391949bd8adcb50ca089d992e9",
+    "manuscript.tex": "977dc88e4062d351afc820171117f9162ea8b4266b3b72f69532d7bb5880769e"
   },
   "pandoc": "pandoc 3.1.11.1",
   "pdf_compaction": {
     "deduplication": {
-      "input_sha256": "443016e1909ace93e368724cfb757ddbbdc7dce4f336d12d7f94b846a2fe34f8",
+      "input_sha256": "5ffc6446057b7984064d0a88eb7e9a3cae877d8b39f16025f0729c5abd4acfc8",
       "pymupdf": "1.26.6",
       "script": "manuscript/print/compact-rebuild-pdf-dedup.py",
       "script_sha256": "dc7c8bfca6ae3c8d4eb13e118c2a00a3ced06b9b4b55da200d4b335ecd82846b"
     },
     "deflate_level": 12,
-    "input_sha256": "07837f87a195546bdccbfa2cdfa1e9022780c0d7729b71c7c25de8a1ea949169",
-    "lossless_shared_page_prefix": {
-      "affected_resource_annotation_categories": 31,
-      "all_unrelated_object_definitions_and_encoded_streams_exact": true,
-      "cap_bytes": 12575000,
-      "direct_suffix_byte_saving": 140723,
-      "endpoint_equivalence_receipt_sha256": "d8c4c4277fbaa0cdcaff2377dd6f44656bd21edac81e5e1f4db5a6ff54d4010d",
-      "factorization_receipt_sha256": "f057a95fa0001922b3dbb9e6a49446cd4249c72abf727e5ec1192842aa9e90fd",
-      "factorizer_sha256": "323da4b3993131465b211e8e06fab61f7f24927bd7eb36c620573078cd2d8338",
-      "first_shared_page": 546,
-      "headroom_bytes": 57662,
-      "independent_poppler_pixel_sample_page": 1404,
-      "independent_poppler_pixel_sha256": "d12e27b27ac2f36ff5cd447cfe4dcd95943c56512dedc16a21dad30283653fd2",
-      "input_bytes": 12664334,
-      "input_sha256": "005adb13d405d1fe11838748ac07046eb7aadd52eafa5352bfc453741d9a4a0a",
-      "input_source_manifest_sha256": "fdac6ef86b2fd3e64ff1c4f4a1fffc1ed31be4f4275b8ad430fba2c586f0ad7b",
-      "last_shared_page": 2261,
-      "links": 7770,
-      "ordered_decoded_page_joins_exact": true,
-      "output_bytes": 12517338,
-      "output_sha256": "73ca615f26675f6030cba73a77da012cf5307748b49320a065a09bf9a88ca525",
-      "pages": 2264,
-      "pdfinfo_sha256": "828abcb1eed82098fdd45c49dc5445c3c941683f08c9460d3a656cd354bd033f",
-      "pdftotext_sha256": "f41e0232ad717fa527d27d4cf86301c7e49f0040dbb5f1c664517db89b2b0d9e",
-      "prefix_sha256": "f92357353f27234e6e05bf0aa32e8a5922ba478cf717e5009605524764063e65",
-      "prefix_stream_bytes": 331,
-      "raster_sample_pages": [
-        1,
-        84,
-        167,
-        250,
-        333,
-        416,
-        499,
-        546,
-        548,
-        549,
-        550,
-        556,
-        557,
-        571,
-        572,
-        582,
-        593,
-        594,
-        600,
-        635,
-        665,
-        748,
-        782,
-        783,
-        797,
-        831,
-        861,
-        862,
-        867,
-        875,
-        886,
-        896,
-        914,
-        997,
-        1035,
-        1080,
-        1100,
-        1163,
-        1200,
-        1239,
-        1242,
-        1246,
-        1292,
-        1305,
-        1329,
-        1348,
-        1353,
-        1388,
-        1412,
-        1451,
-        1459,
-        1495,
-        1578,
-        1608,
-        1661,
-        1684,
-        1734,
-        1744,
-        1755,
-        1791,
-        1810,
-        1822,
-        1827,
-        1853,
-        1910,
-        1939,
-        1957,
-        1993,
-        2002,
-        2020,
-        2027,
-        2071,
-        2076,
-        2083,
-        2100,
-        2142,
-        2154,
-        2159,
-        2189,
-        2227,
-        2232,
-        2242,
-        2245,
-        2246,
-        2247,
-        2256,
-        2258,
-        2259,
-        2260,
-        2261,
-        2264
-      ],
-      "reader_separator_bytes": {
-        "b' '": 1716
-      },
-      "saved_bytes": 146996,
-      "scope": "fresh isolated packing proof; not canonical publication",
-      "shared_physical_pages": 1716,
-      "xref_predictor": 15
-    },
+    "input_sha256": "352a6f2c5f4ce4ace1f9b71f85cef8baea1f18c144dee9646571df2eb4da5bfd",
     "pymupdf": "1.26.6",
     "script": "manuscript/print/compact-rebuild-pdf.py",
     "script_sha256": "63d0558d45c7b9f772a198c7ed60456afc6598156703ffced780a35cd395ce0f",
     "secondary": {
-      "input_sha256": "2b4ff74e840567e449d448d75df61fd21a8ad24f093a00afaa4940aa2bf44b90",
+      "input_sha256": "32018a9c0165c165a1635c68e0182e1355dc7dae0a2eaede6b71999248063ee6",
       "pymupdf": "1.26.6",
       "script": "manuscript/print/compact-rebuild-pdf-strong.py",
       "script_sha256": "be4d37fea592ab838bd944a78fb771b91b8d8483b482dc0991044e8ee42eae3a",
       "zopfli_iterations": 6
     },
-    "structural_object_streams": {
-      "compression_level": 12,
-      "config": {
-        "compressed_object_count": 29783,
-        "highest_group_capacity": 256,
-        "object_order": "shape",
-        "object_stream_groups": 117,
-        "xref_predictor": 12,
-        "xref_widths": [
-          1,
-          3,
-          1
-        ]
-      },
-      "format": 1,
-      "input_bytes": 12815948,
-      "input_sha256": "17e696ae839c27d95e09226aa3680856411363cc11997b8c94881384e6218113",
-      "input_source_manifest_sha256": "24109dcf1ed2ddbd1da484b4ca72acfba9f22a351a04f2e4e69d5d3bea55fcc7",
-      "libdeflate_library": "libdeflate.so.0",
-      "method": "original-object-identities-and-body-bytes; structural-object-stream-and-xref-repacking-only",
-      "output_bytes": 12664334,
-      "output_sha256": "005adb13d405d1fe11838748ac07046eb7aadd52eafa5352bfc453741d9a4a0a",
-      "pymupdf": "1.26.6",
+    "structural": {
+      "input_sha256": "75a364d603f291b9ef7e64b1dc72f0ded120825089eaef1411dfd6bd1dc54a68",
       "script": "manuscript/print/compact-rebuild-pdf-structural.py",
-      "script_sha256": "9e6ce685c9db87f197d0f327d30a41ffff0ef3de8cedd0464cc7f3d3318f46db",
-      "verification": {
-        "all_nonstructural_object_definitions_and_encoded_streams_exact": true,
-        "page_count": 2264,
-        "poppler_layout_bytes": 11700788,
-        "poppler_layout_sha256": "f41e0232ad717fa527d27d4cf86301c7e49f0040dbb5f1c664517db89b2b0d9e",
-        "poppler_names_bytes": 507935,
-        "poppler_names_sha256": "828abcb1eed82098fdd45c49dc5445c3c941683f08c9460d3a656cd354bd033f",
-        "strict_xref_trailer_objstm_allowlists_and_no_trust_fields": true
-      }
+      "script_sha256": "9e6ce685c9db87f197d0f327d30a41ffff0ef3de8cedd0464cc7f3d3318f46db"
     }
   },
-  "pdf_header_link_cleanup": {
-    "all_page_streams_resources_body_actions_and_rectangles_exact": true,
-    "all_unrelated_original_definitions_and_encoded_streams_exact": true,
-    "input_audit_sha256": "04ce0190aaf45294274d12fd27c66e001d71b28ac4d2d45d46a3c1acd2a13b4f",
-    "input_bytes": 13762257,
-    "input_sha256": "78dab603dce4d8526f0c4a30714c0cb8d1e9bae5fbb315da8a3aa63184680d06",
-    "links_after": 7770,
-    "links_before": 7773,
-    "metadata_outlines_named_destinations_and_full_poppler_text_exact": true,
-    "output_bytes": 13762982,
-    "output_pdf_sha256": "07837f87a195546bdccbfa2cdfa1e9022780c0d7729b71c7c25de8a1ea949169",
-    "pages": 2264,
-    "removed_links": [
-      {
-        "action_sha256": "984980e73d07076e11210cd8ad3635e674df567d418ba53901650ad3e68d9479",
-        "annotation_array_xref": 31738,
-        "old_array_sha256": "a44afeb54edb24924ce85f4043335830909e27bde1a2e8bfa30d41f52a00c959",
-        "page": 31,
-        "page_xref": 1621,
-        "rect": [
-          55.276,
-          5.152,
-          523.276,
-          16.75
-        ],
-        "removed_link_xref": 1622,
-        "retained_same_action_neighbors": [
-          {
-            "page": 30,
-            "rect": [
-              473.576,
-              795.079,
-              523.276,
-              806.676
-            ],
-            "xref": 1618
-          },
-          {
-            "page": 31,
-            "rect": [
-              55.276,
-              33.115,
-              183.612,
-              44.712
-            ],
-            "xref": 1623
-          }
-        ],
-        "running_text": "CHAPTER 1. INTRODUCTION\n8"
-      },
-      {
-        "action_sha256": "2f86e77735e3382cdb9b52c4cfed70ff726cafe0e7501db17caa877b0bdba1e6",
-        "annotation_array_xref": 32508,
-        "old_array_sha256": "f7aa2345b5e8d01f3c569abe1e5a3131bc01ba0b0c555007ab836106e9391fd2",
-        "page": 561,
-        "page_xref": 5350,
-        "rect": [
-          55.276,
-          5.152,
-          523.276,
-          16.75
-        ],
-        "removed_link_xref": 5351,
-        "retained_same_action_neighbors": [
-          {
-            "page": 560,
-            "rect": [
-              494.862,
-              786.457,
-              523.276,
-              798.054
-            ],
-            "xref": 5347
-          },
-          {
-            "page": 561,
-            "rect": [
-              55.276,
-              33.115,
-              125.33,
-              44.712
-            ],
-            "xref": 5352
-          }
-        ],
-        "running_text": "CHAPTER 11. SHARED PRESENTATIONS AND INTEGRAL COMPARISONS\n538"
-      },
-      {
-        "action_sha256": "66fbf8df7b2085b9e85393fa7dd165bd2d39cf525bd175b6960f3ecee13fc743",
-        "annotation_array_xref": 33641,
-        "old_array_sha256": "5dc8834f7827706fb5adf42810302309ba511542e3f0793b27389d8d40a2ab6d",
-        "page": 1420,
-        "page_xref": 9905,
-        "rect": [
-          55.276,
-          5.152,
-          523.276,
-          16.75
-        ],
-        "removed_link_xref": 9906,
-        "retained_same_action_neighbors": [
-          {
-            "page": 1419,
-            "rect": [
-              356.141,
-              799.181,
-              523.276,
-              810.778
-            ],
-            "xref": 9902
-          },
-          {
-            "page": 1420,
-            "rect": [
-              80.182,
-              33.115,
-              172.54,
-              44.712
-            ],
-            "xref": 9907
-          }
-        ],
-        "running_text": "CHAPTER 11. SHARED PRESENTATIONS AND INTEGRAL COMPARISONS\n1397"
-      }
-    ],
-    "repair_receipt_sha256": "3f1647ea815539c348835dea71abec316edc6260fff1d7dd2abaa0ab14c8078a",
-    "scope": "fresh fixed-width equation-first header repair only; no release",
-    "script_sha256": "4d336e600f9d4cce6a1926fe8337d8db456102dc4f17d7834a0cb7b03c3160e2"
-  },
   "rebuild_placement_profile": {
-    "final_engine_log_sha256": "2bac7771951e76071074ac75093ded27d5db9508ea40697c9ef3c7e2b48d3a64",
-    "format": 1,
-    "fresh_canonical_sources_sha256": "f49d1ead713cbb69b92e1e06064abc00813e88044aba1a1c7361f42991b22219",
-    "fresh_canonical_tex_sha256": "fe895c5d1338fe9d751bd3065734889d3c90736df465b0abe55fc8650ba3b595",
-    "guarded_digest_breaks": 24,
-    "guarded_digest_contexts": 12,
-    "header_audit_sha256": "04ce0190aaf45294274d12fd27c66e001d71b28ac4d2d45d46a3c1acd2a13b4f",
-    "placed_tex_inverse_exact": true,
-    "placement_plan_sha256": "eb95f628fb341bd53a3c2208bf0f5c0e7aeda5208d4892592e8b0ac65d85cf83",
-    "private_fresh_render_only": true,
-    "raw_render_pdf_sha256": "78dab603dce4d8526f0c4a30714c0cb8d1e9bae5fbb315da8a3aa63184680d06",
-    "render_script_sha256": "50e54b2d41ac37d1826c58cc1ccb867be0aaf23a67cb3b12072ed0f0084afee0",
-    "script_sha256": "3035583ece48fe473964d375e89daaf3b8a5fb83b277678ca99fa1a01ed55dad"
+    "canonical_manifest_sha256": "9934e6ce6de41c1354de669ac455eb2a871058ff0d6b44f4094b7d73565a9c05",
+    "canonical_tex_sha256": "63801ef7bd94f22930ad6769edc9549399a8e9e6cdfa3c9ee2b47553ad2fc2c7",
+    "identifier_wraps": 927,
+    "leading_factor": 0.97,
+    "navigation": {
+      "bookmarks": 1268,
+      "external_links": 3056,
+      "internal_links": 4817,
+      "pages": 2210
+    },
+    "script": "manuscript/print/render-rebuild.py",
+    "script_sha256": "6aae15da4b8f9ff86ccffa236e35e468c46b88c18f4406b795f1cb8ac2b7e1d9",
+    "text_width_inches": 6.86,
+    "type_pt": 10
   },
   "repository": "https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering",
   "source_date_epoch": 1798357081,
-  "source_digest": "d1e0a022b624fd7e19466c3c55c35edc3e718ed8fc202600e316433a86f13a12",
+  "source_digest": "55cc50ff979dfda0c9b7045b5a271a2f4bfb83ec308afcc63f6a953b6f4670df",
   "tex_engine": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian)",
   "unresolved": []
 }

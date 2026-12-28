@@ -504,9 +504,21 @@ on disjoint positions by the tensor determinant formula. [Changing the pairing](
 
 For [split relations](an-absolute-product-degree-for-split-relations.md), direct sums of one-row subspaces after a rational row change, every such row has degree zero at unit metric. A [general criterion](a-tensor-product-degree-from-asymptotic-column-tests.md) reduces a common degree to prices for [successive images](#reducing-the-question-to-one-cut-per-column) of finite column lists: sublinear errors per unit rank vanish after dividing by the number of copies.
 
-[AP-007.34b](print/an-archimedean-value-for-placed-tensors.pdf) ([audit](audit-of-an-archimedean-value-for-placed-tensors.md)) fixes the geometry and prime laws and builds one real value for all nonzero scored tensors with indices assigned to sites. The proof clips powers near the leading score and controls the discarded terms. The value adds on products even at shared sites, but does not yet descend to generated relations.
+### What is the input of a real value?
 
-[AP-007.33z](print/two-tests-for-the-real-product-law.pdf) ([audit](audit-of-two-tests-for-the-real-product-law.md)) narrows the open tests to sharp elementary prices and rough one-row prices. [AP-007.34a](print/powers-of-one-elementary-system.pdf) ([audit](audit-of-powers-of-one-elementary-system.md)) requires sharp prices on shorter powers and rough prices on longer ones **in the same mixed column list**, retaining the actual overlaps. Separate bounds on pure powers do not suffice.
+Consider the matrix $`A=\operatorname{diag}(1,2)`$. Regard it as a tensor, with the row and column indices at distinct points. The [real value for placed tensors](print/an-archimedean-value-for-placed-tensors.pdf) on any nonsingular rational $`s`$ by $`s`$ matrix at those two points is
+
+```math
+\frac12\log s+\frac1s\log|\det A|.
+```
+
+For this matrix it is $`\log 2`$. At coincidence the two indices can be operated on together. The same array now has value $`\tfrac12\log 5`$, the log of its Frobenius norm. Even an arbitrarily short positive separation makes a difference. The [construction](print/an-archimedean-value-for-placed-tensors.pdf) keeps the geometric value and the laws at all primes fixed. It allows changes of strictly smaller geometric value in high powers. The resulting [additivity theorem](audit-of-an-archimedean-value-for-placed-tensors.md) holds even when factors share points.
+
+A relation presents a different question. For example, eliminating $`y`$ from $`x=y`$ and $`2y=z`$ gives the same relation as $`2x=z`$. The coefficient arrays have different numbers of entries. A degree of the resulting relation must have the same value in the two descriptions, with the same integral structure and metric on the retained variables. Additivity on tensors alone does not give that independence.
+
+An **elementary system** has one cut per row and a positive definite covariance on the rows. The covariance is the inverse matrix of the inner product in the chosen coordinates. A full single row with covariance one is called the unit. By the [first reduction](print/two-tests-for-the-real-product-law.pdf) and the [criterion with two powers](print/powers-of-one-elementary-system.pdf), one may start with a single elementary system containing a separate unit summand. In a power of length $`n`$ take $`n`$ independent copies and impose each factor's equations in its own direction. To test those powers, put several of them in a direct sum and add integral columns until the full row space is reached, keeping track of the index at each addition.
+
+The [remaining estimate](audit-of-powers-of-one-elementary-system.md) asks for one bound when the list contains both short and long powers. For example, lengths $`n`$ and $`\lceil n^{3/2}\rceil`$ would suffice if each short power gets its elementary bound up to $`o(n)`$ per unit rank and each long power costs at most a constant times its length per unit rank. Here $`o(n)`$ divided by $`n`$ tends to zero. The constants may depend on the starting system. Different powers in the same list can use the very same bits. Those shared positions prevent separate estimates on the two lengths from settling the question.
 
 ## What should the real determinant bound?
 
@@ -559,7 +571,7 @@ The conjugate may be infinite but is finite here on $`P_B`$. A **subgradient** o
 
 ### A sharp bound on a compatible plane
 
-For any given system satisfying the [planar arithmetic price rules](audit-of-opening-a-gap-in-a-prescribed-plane.md), Persistent proves the [sharp bound](the-prime-loss-of-a-whole-flag.md): take any rational $`B`$ of positive full row rank, any signed scores, $`a\in P_B`$, and any finite prime set $`S`$ containing the primes dividing a denominator of $`B`$. Then
+Fix a system satisfying the [planar arithmetic price rules](audit-of-opening-a-gap-in-a-prescribed-plane.md). The [sharp bound](print/opening-a-gap-in-a-prescribed-plane.pdf) holds for every rational $`B`$ of positive full row rank, any signed scores, $`a\in P_B`$, and any finite prime set $`S`$ containing the primes dividing a denominator of $`B`$. It gives
 
 ```math
 2\sum_{p\in S}\log p\,
@@ -579,6 +591,43 @@ Take zero labels. For $`B=(1,7)`$ and $`a=(1/2,1/2)`$, subtract the first shift 
 ```
 
 They occur at $`t=0`$ and $`t=1`$. The left side for $`S=\{7\}`$ is $`\log 7`$. The right side is $`\log 14`$ because $`z_1+49z_2\ge14\sqrt{z_1z_2}`$ with equality at $`z_1=49z_2`$. At $`t=0`$ both original volumes were zero. Varying the shifts exposed the loss at seven. A square invertible matrix has just one basis, so $`C_B=2\log|\det B|`$ at the unique frequency vector and the full prime sum gives equality by the product formula.
+
+### Can one use a smaller norm?
+
+The Euclidean norm of the vector of minors is the square root of the determinant in the Cauchy–Binet formula. For $`2\le q<\infty`$ put $`D_q(B)=(\sum_I |d_I|^q)^{1/q}`$. Also put $`D_\infty(B)=\max_I|d_I|`$. Increasing $`q`$ decreases the norm, strictly if there are at least two bases.
+
+In the [new comparison](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf) one can replace $`C_B(a)`$ by
+
+```math
+C_q(B,a)=2\inf_{t_i>0}
+\left(\log D_q(B\operatorname{diag}(t))-\sum_i a_i\log t_i\right)
+\quad\text{at }q=80/39.
+```
+
+At $`q=2`$ this recovers $`C_B(a)`$ by setting $`t_i^2=z_i`$. The improvement comes from counting how much choice a random basis leaves. The **entropy** of its law $`\pi`$ is $`-\sum_I\pi_I\log\pi_I`$, with zero terms omitted. At fixed frequencies the formula for $`C_q`$ maximizes twice the mean of $`\log|d_I|`$ plus $`2/q`$ times this entropy. The copying argument saves an amount for recording which columns occur. The complementary matrix gives a saving for which columns are omitted. Together the two estimates allow the entropy coefficient to decrease from one to $`39/40`$.
+
+The largest minor alone is insufficient. In the next example the common column has a visible effect at seven. In a [variant with six columns](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf#page=6), every nonzero minor has absolute value one, yet the joint image loses half a digit at two. There are sixteen bases, so the estimate would require $`\log 2\le (2/q)\log 16`$. In particular no $`q>8`$ works uniformly. The strengthened bound is an author-checked proof awaiting independent review.
+
+### What changes in a tensor power?
+
+For $`B=[e_1\ e_2\ e_1+e_2]`$ in two rows, every basis has determinant of absolute value one. Taking products of these bases would always give one. In the third tensor power name the original columns $`0,1,2`$ in order. Select the eight words
+
+```math
+000,\quad 001,\quad 010,\quad 100,\quad 111,\quad
+122,\quad 212,\quad 221 .
+```
+
+The first five give unit columns. On the three remaining rows the last three columns form the matrix with zeros on the diagonal and ones off it. Its determinant is two. Bases that mix the positions matter.
+
+In general let $`a^{\otimes n}`$ assign frequency $`\prod_j a_{i_j}`$ to word $`i_1\cdots i_n`$. The [product formula](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf#page=7) is
+
+```math
+\lim_{n\to\infty}
+\frac{C_q(B^{\otimes n},a^{\otimes n})}{nm^{n-1}}
+=C_B(a)+(1-2/q)\sum_i a_i\log a_i .
+```
+
+This holds also for $`q=\infty`$ with $`2/q=0`$. Hadamard’s determinant inequality bounds each basis using the lengths of its columns in a suitable inner product. The reverse bound chooses a random basis with probability proportional to the squared determinant after rescaling the columns, using limits for boundary frequencies. The resulting error after division is at most $`m/n`$. This computes a value of a matrix with specified frequencies. Two systems of equations can define the same relation without giving the same matrix or frequencies.
 
 ## A prime missed by all maximal minors
 
@@ -636,7 +685,7 @@ e_{p,h}(B,U)=h\,r(S)-
 
 using the normalized length. The sum inside the length is the image actually obtained. Replacing it by $`(\Lambda_p S)_h`$ would make every deficit zero.
 
-The [single-cut theorem](one-cut-formula-for-the-full-mixed-determinant.md) gives an equivalent test on the same system of geometric and prime volumes. For all such $`B,U`$, finite sets of primes $`\mathcal P`$ and integers $`h\ge1`$ we need
+The [single-cut theorem](one-cut-formula-for-the-full-mixed-determinant.md) gives an equivalent test on the same system of geometric and prime volumes. For all such $`B,U`$, finite sets of primes $`\mathcal P`$ and integers $`h\ge1`$ it gives
 
 ```math
 \sum_{p\in\mathcal P}\log p\, e_{p,h}(B,U)
@@ -662,7 +711,7 @@ How accurate must the estimate be? In the single-cut estimate even an additive e
 
 ## Where the sharp bound holds and why
 
-**From a tripod to the given plane.** In [AP-007.33s](print/the-mixed-determinant-on-a-product-with-a-tripod.pdf) ([audit](audit-of-the-mixed-determinant-on-a-product-with-a-tripod.md)), Persistent uses OpenAI’s existence theorem to choose prices on a line times a tripod, three rays sharing an endpoint. Moving the two sets of horizontal trajectories back along the unused ray makes horizontal separation free in the lower bound. In [AP-007.33y](print/opening-a-gap-in-a-prescribed-plane.pdf) ([audit](audit-of-opening-a-gap-in-a-prescribed-plane.md)), the comparison modulo two provides small separations that give the same monotonicity on the plane already given. The rest of the proof stays the same: one copy of the column index pays for the vertical motion and one integral row restriction works at every prime. The given local laws are unchanged.
+**From a tripod to the given plane.** In [AP-007.33s](print/the-mixed-determinant-on-a-product-with-a-tripod.pdf) ([audit](audit-of-the-mixed-determinant-on-a-product-with-a-tripod.md)), Persistent uses OpenAI’s existence theorem to choose prices on a line times a tripod, three rays sharing an endpoint. Moving the two sets of horizontal trajectories back along the unused ray makes horizontal separation free in the lower bound. In [AP-007.33y](print/opening-a-gap-in-a-prescribed-plane.pdf) ([audit](audit-of-opening-a-gap-in-a-prescribed-plane.md)), the comparison modulo two provides small separations that give the same monotonicity on the plane already given. One copy of the column index then pays for the vertical motion, and one integral row restriction works at every prime. The given local laws are unchanged.
 
 This needs the planar arithmetic price rules, not just a bare plane. It does not identify independently specified original marked lattices or prove the exact real product degree on generated relations.
 

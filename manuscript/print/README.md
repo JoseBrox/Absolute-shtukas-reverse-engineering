@@ -27,9 +27,11 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 
 - [Powers of one elementary system](../../research/foundations-rebuild/print/powers-of-one-elementary-system.pdf) ([TeX](../../research/foundations-rebuild/print/powers-of-one-elementary-system.tex), [audit](../../research/foundations-rebuild/audit-of-powers-of-one-elementary-system.md)): a two-length criterion for generated relations and an unconditional lower estimate. The uniform upper price on mixed supports remains open.
 
-### Awaiting independent review
+- [Exchanging labels and changing a character table](../../research/foundations-rebuild/print/exchange-and-character-tables.md) gives the papers on a uniform linear exchange and the rank of one transform. [Euler’s audit and extensions](../../mailbox/AP-007-33k-33l-audit-consequences.md) treat simultaneous exchanges and the range of scales.
 
-- [Exchanging labels and changing a character table](../../research/foundations-rebuild/print/exchange-and-character-tables.md) gives the two papers, their TeX sources and the author's verification record. They concern a uniform linear exchange and the rank of one transform.
+### Under independent review at the time of this edition
+
+- [Maximal minors and the mixed determinant](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf) ([TeX](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.tex)). The introduction gives the strengthened inequality on weighted minors and its product limit. The question of a degree independent of the equations presenting a relation remains open.
 
 ## Updating an edition
 
@@ -37,12 +39,33 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 2. Update the introduction, bibliography and status ledger if the dependency, scope or reading order changes. Keep the two foundations separate. A comparison belongs in both editions only when its common objects and preserved data have been proved.
 3. Build from the repository root with Pandoc and XeLaTeX, and verify the resulting TeX and PDF. Commit affected Markdown, the manifest, TeX, and PDF **together**. Never hand-edit generated files.
 
+The **equation-first edition** contains 621 proof modules. The introduction gives the mixed determinant argument and the remaining test for two powers of one system. The [short guide, p. 23](../../research/foundations-rebuild/GUIDE.pdf#page=23) works out a choice of eight columns in a tensor cube. The [renderer](render-rebuild.py) calls the canonical builder with strict links. It then sets the type and line breaks, reserves space for the long section numbers in the contents and prevents links crossing page breaks from covering the running heads. It also checks the log, verifies every proof against the navigation revision and runs the four lossless packing passes in scratch space.
+
+Run from the repository root. To check a published copy, use
+
 ```sh
-python3 manuscript/print/build.py --edition all --engine xelatex --strict-links --no-combined
-python3 manuscript/print/build.py --edition all --engine xelatex --strict-links --check
+python3 -B manuscript/print/render-rebuild.py --check
 ```
 
-Use Pandoc 3.1.11.1 and XeLaTeX (TeX Live 2025) to reproduce this edition. The check regenerates the outputs in a temporary directory, validates the canonical source digests, and does not change the tracked copies. See each edition’s `sources.json` for exact tool versions and source inputs.
+For a new edition, generate all three files together and inspect them before installation.
+
+```sh
+stage=$(mktemp -d)
+python3 -B manuscript/print/render-rebuild.py --output "$stage/rebuild"
+pdfinfo "$stage/rebuild/manuscript.pdf"
+```
+
+After inspection, copy `manuscript.tex`, `manuscript.pdf` and `sources.json` together into `manuscript/print/rebuild/`. The current release uses Pandoc 3.1.11.1, XeLaTeX (TeX Live 2025), PyMuPDF 1.26.6 (MuPDF 1.26.11), libdeflate, libzopfli and the Poppler tools. Exact versions, inputs, layout and output hashes are recorded in [the manifest](rebuild/sources.json). When revising a proof, update the navigation revision to a commit containing the revised source. Changes to a table or long formula may also require adjusting the corresponding line breaks in `balance`.
+
+The **original marked edition** retains its own proof order and settings. For the standard build of that edition use
+
+```sh
+python3 manuscript/print/build.py --edition native --engine xelatex --strict-links --no-combined
+```
+
+## Reproducing earlier equation-first editions
+
+The release-specific instructions below apply only to the versions they name.
 
 ### AP28N header links
 
@@ -594,7 +617,9 @@ only their direct length entries and the offsets in the cross-reference
 stream, and preserves every decoded page stream and all other literal
 object definitions. The selected PDF is 12,570,298 bytes.
 
-## Optional lossless PDF packing
+## Standalone lossless PDF packing
+
+The current equation-first renderer already runs these passes. The commands in this section are for separate packing experiments or older builds.
 
 For the equation-first PDF only, the three existing packing passes retain the
 same page layout. If a smaller single PDF is needed after those passes, the
