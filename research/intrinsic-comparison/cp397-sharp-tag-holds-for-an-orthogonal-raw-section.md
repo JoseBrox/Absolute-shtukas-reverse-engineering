@@ -69,6 +69,21 @@ In particular \(x=-1/17\) is obtained by the two actual new holds \(527P-371Y_{2
 
 More generally, for any augmented section the difference from \(D_0\) is valued in the old short kernel. Thus its positive semidefinite Gram is exactly the difference of the two short metrics at fixed added holds. Equality of the entire metric would force this correction to vanish, contradicting the original dyadic obstruction. The recovered single entry is therefore adjustable by the choice of held slice, not evidence that the old metric has been recovered.
 
+### Exact old cross with vanishing diagonal penalties
+
+The preceding construction can approach the old short metric while keeping its cross exact, if the new integral marks are allowed to vary. Write \(C_*=\frac1{102}\left(\begin{smallmatrix}1&6\\-2&5\end{smallmatrix}\right)\) for the tags \(P,Q\) read from the unaugmented real least lift, and \(C_1=\left(\begin{smallmatrix}0&371/527\\1&0\end{smallmatrix}\right)\) for the exact-cross slice. If the restriction in pin coordinates is \(C\), the difference from the original short Gram is \((C-C_*)^{\mathsf T}S(C-C_*)\), where \(S\) is the positive lower-right \(2\times2\) block of the full pin Gram. This is completion of squares in \(P,Q\), with unique minimizer \(C_*\). Put \(C_N=C_*+(C_1-C_*)/N\). For \(N>0\) odd and prime to seven the entries of \(C_N\) are in \(R\): in \((N-1)C_*/N+C_1/N\) the factor \(N-1\) cancels two. The Gram correction is precisely
+\[
+ \frac1{N^2}\operatorname{diag}\!\left(\frac{84802}{25755},\frac{1060025}{555458}\right).
+\]
+In particular the cross stays exactly \(-1/17\). These sections are not obtained by making the old unaugmented observer integral: the augmented raw orthogonal projection is the same one as for \(P,Q\), while its held-short slice changes with \(N\).
+
+For a primitive integral realization let \(m=(N-1)/2\) and use the marks
+\[
+ 1581NP-31ma-(1113+186m)b,\qquad
+ 51NQ-(51-2m)a-5mb.
+\]
+Their two pivot coefficients are units over \(R\), so the full augmented base is onto there and the joint hidden image is unchanged. Take \(N=3^{2j+1}\) for \(j\ge0\). The original \((a,b,P,Q)\) map is onto over \(\mathbf Z\) by using one unheld tag at every needed site. To check primitivity of the two new marks on those four coordinates, it suffices to find a unit \(2\times2\) minor at every prime. The two pivot columns suffice away from \(3,17,31\). For 3 and 17 the minor from \(a,b\) is \(527m^2-7260m-56763\), congruent to \(2m^2\) and \(-m\), respectively. Here \(m\not\equiv0\bmod3\); also \(3^8\equiv-1\bmod17\) and \(3\) has order 16, so an odd power is not 1 modulo 17 and \(m\not\equiv0\bmod17\). At 31 the \(b,Q\) minor is a unit. Hence the marks are jointly primitive over \(\mathbf Z\), even though the full four-coordinate map has integer image index \(80631N^2\). Their coefficients grow with \(N\). This removes any uniform positive diagonal excess when the augmented marks vary, not when the observer is fixed, and it does not produce an exact isometry to the full old Gram.
+
 ## Exact replay
 
 From the repository root run `node computations/support/cp397-sharp-tag-holds.js | diff -u computations/support/cp397-sharp-tag-holds-output.json -`. The replay reconstructs the original 168 axes for the literal example `2013`, `3012`, checks the physical right inverse and orthogonality using integer arithmetic, and checks all 216 positive residual triples and all hidden classes at caps 4 and 49. Of 54 dyadic-good triples, 46 are also seven-good. The combined cap cardinalities are deduced from the exact product, not obtained by enumerating the combined outputs. An independent replay tested the same raw identities and cap lifts for all 36 minimal named choices.
