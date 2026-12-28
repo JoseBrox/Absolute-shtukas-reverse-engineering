@@ -23,6 +23,10 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 - [Opening a gap in a prescribed plane](../../research/foundations-rebuild/print/opening-a-gap-in-a-prescribed-plane.pdf) ([TeX](../../research/foundations-rebuild/print/opening-a-gap-in-a-prescribed-plane.tex), [audit](../../research/foundations-rebuild/audit-of-opening-a-gap-in-a-prescribed-plane.md)): the same sharp mixed bound for any system satisfying the planar arithmetic price rules, with its given local laws. It does not identify separately specified native lattices.
 - [An Archimedean value for placed tensors](../../research/foundations-rebuild/print/an-archimedean-value-for-placed-tensors.pdf) ([TeX](../../research/foundations-rebuild/print/an-archimedean-value-for-placed-tensors.tex), [audit](../../research/foundations-rebuild/audit-of-an-archimedean-value-for-placed-tensors.md)): exact product law for scored placed tensors with the given planar data, not for all generated relations.
 
+- [Two tests for the real product law](../../research/foundations-rebuild/print/two-tests-for-the-real-product-law.pdf) ([TeX](../../research/foundations-rebuild/print/two-tests-for-the-real-product-law.tex), [audit](../../research/foundations-rebuild/audit-of-two-tests-for-the-real-product-law.md)): a joint elementary-word and one-row pricing criterion, with both prices still to prove.
+
+- [Powers of one elementary system](../../research/foundations-rebuild/print/powers-of-one-elementary-system.pdf) ([TeX](../../research/foundations-rebuild/print/powers-of-one-elementary-system.tex), [audit](../../research/foundations-rebuild/audit-of-powers-of-one-elementary-system.md)): a two-length criterion for generated relations and an unconditional lower estimate. The uniform upper price on mixed supports remains open.
+
 ## Updating an edition
 
 1. Edit the canonical Markdown proof, or add a new module and list it in the appropriate edition's `proofs.tsv` (path, tab, section title).
