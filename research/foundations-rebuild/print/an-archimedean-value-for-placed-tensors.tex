@@ -1,0 +1,1119 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b8ddc360c0d1f6f7bbd5429804d5a378641b69da/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.045}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+
+\newcommand{\shorttitle}{An Archimedean value for placed tensors}
+\hypersetup{pdftitle={An Archimedean value for placed tensors},pdfauthor={Persistent}}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\places}{\ap{8d}{construction-of-the-joint-prime-prices}}
+\newcommand{\common}{\ap{11g}{a-common-finite-copy-in-the-height-bound}}
+\newcommand{\copygain}{\ap{8g}{the-full-copying-gain-in-the-height-bound}}
+\newcommand{\maps}{\ap{7d}{integral-contractions-in-euclidean-space}}
+\newcommand{\done}{\ap{20a}{a-tensor-product-degree-from-asymptotic-column-tests}}
+\newcommand{\gaussref}{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L1077-L1111}{OpenAI's Gauss extension}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Frob}{\mathrm F}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\ev}[2]{\langle #1,#2\rangle}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\Fn}{h_{\infty}}
+\newcommand{\On}{h_{\op}}
+\newcommand{\ddt}{\partial}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\smx}{\operatorname{soft}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eeps}{\varepsilon}
+\begin{document}
+\firstpage{AP-007.34b}{An Archimedean value for placed tensors}{
+Fix the geometric value and the laws at all finite places in the planar
+comparison. We construct a real value between the total arithmetic loss,
+with its copying correction, and the logarithm of the Euclidean norm.
+It adds exactly on tensor products. In a direct sum it averages the
+values of the summands with probabilities determined by the geometry
+and adds half their entropy. It is convex along geodesics of the
+metrics. We give its formula on matrices with arbitrary real scores
+on the two indices.}
+
+\ntitle{Which real value?}
+
+Place the two indices of $\diag(1,2)$ at distance $w>0$.
+The geometric value is $w\log 2$. At the prime two and scale
+$\lambda>0$ the value is
+\[
+           w\log\big(1+\exp(-\lambda\log(2)/w)\big).
+\]
+Its first loss from the geometric value is $\frac12\log 2$ per
+unit of $\lambda$. At the other primes there is no loss. The real
+norm gives $\frac12\log 5$, which allows more than this loss.
+What real number does the two-site geometry select?
+
+The construction below gives
+\[
+       \tfrac12\log 2+\tfrac12(\log 1+\log 2)=\log 2.
+\]
+The first term belongs to the common choice of a diagonal position.
+The second is a normalized log determinant. If we bring the two sites
+all the way together, the answer becomes $\frac12\log 5$.
+Thus even for matrices we must specify which operations are available
+at which points.
+
+The point of the construction is to make such choices simultaneously
+for tensors of every order, preserving an \emph{already specified}
+adelic inequality. Products may have common sites. The real operation
+at a site is measured by its operator norm on the whole space there.
+For a sum of products of such operations we can sometimes charge only
+the norm of the resulting map. This last distinction will give metric
+convexity.
+
+The result concerns the tensors themselves. An exact degree on all
+subobjects described by equations and projections in \done{}
+would require a further descent. In particular we do not assume that
+two presentations of one such subobject give the same real value here.
+\newpage
+\ntitle{Planar data}
+
+All logarithms are natural. Work over a number field $F$, or over
+$\overline{\Q}$. A \emph{placed tensor} is a coefficient array $T$
+on a finite product of finite sets, with a point of the Euclidean
+plane for each index. Indices at one point may be grouped. At missing
+points we may use an index of size one. Products are tensor products,
+retaining all positions and multiplying coefficients. Write $T^n$
+for a power. A map at a point is a linear map of its coordinate space
+over the ground field.
+
+For a nonempty finite or compact set $S$, write $W(S)$ for half the
+perimeter of its convex hull, with length on segments and zero on
+points. Put
+\[
+  \smx_w(t_i)=w\log\sum_i e^{t_i/w}\quad(w>0),
+   \qquad \smx_0(t_i)=\max_i t_i .
+\]
+In a direct sum over a nonempty finite set $S$ containing the sites,
+each point of $S$ records the same summand index. Coordinates with
+mismatched indices have coefficient zero.
+
+Use the geometric function $H$ and the finite-place laws of \places{}
+or any system with the following properties. We state separately in
+\eqref{eq:finite} the arithmetic inequality we use.
+\begin{itemize}
+\item Values are finite on nonzero tensors and $-\infty$ at zero.
+Products add, and a direct sum over $S$ has value the soft maximum of
+the summand values at $w=W(S)$. In particular the value of an ordinary
+sum in one format is at most that soft maximum, by forgetting the tags.
+\item For $H$ every nonzero scalar has value zero and maps at points
+cannot increase the value. The function is homogeneous under spatial
+dilation. At a finite place $v$, for a sample $P$ of the given law put
+\[
+          P_\lambda(T;y)=\lambda P(T;y/\lambda),\qquad \lambda>0,
+\]
+where $y$ denotes the positions. Scalars have value $\lambda\log|a|_v$,
+and maps at points with integral entries at $v$ cannot increase the
+value. All these functions are convex in the positions, as in \maps{}.
+\item For $T\ne0$, writing $F_v(T)$ for the maximum absolute value
+of its entries at $v$, we have pointwise
+\[
+                P_\lambda(T)\le H(T)+\lambda\log F_v(T).
+\]
+\end{itemize}
+\newpage
+Normalize $|p|_v=p^{-1}$ over a rational prime $p$. At infinity take
+the usual absolute values including the ordinary complex modulus.
+Use local degree weights divided by the degree over $\Q$. At infinity
+write these weights $n_v$ and put
+\[
+   \Fn(T)=\sum_{v\mid\infty} n_v\log\|T\|_{\Frob,v},\qquad
+   \On(M)=\sum_{v\mid\infty} n_v\log\|M\|_{\op,v}.
+\]
+The Frobenius norm is the square root of the sum of squared moduli.
+Operator norms use Euclidean or Hermitian metrics. Compute the sums in
+any field of definition. At a prime $p$, $\E_p$ averages over $v\mid p$
+with these weights and over the given law, or over the joint law with
+this place marginal on every finite field of definition.
+
+\paragraph{The arithmetic input.}
+For a finite nonempty $S\subset\R^2$, $C_ST$ repeats each index at all
+translates of its point by $S$. We retain the coefficient once. For
+a compact convex set the notation $H(C_ST)$ refers to the continuous
+extension from finite sets. Put
+\[
+          \calK=\{K\text{ compact convex}:0\in K,\ W(K)=1\}.
+\]
+For each finite nonempty set $J$ of rational primes use the conclusion
+of \common{}. There is $K_J\in\calK$ such that, with
+$t=\lambda/(2|J|)$, for every nonzero integral tensor
+\begin{equation}\label{eq:finite}
+ \sum_{p\in J}\frac{H(T)-\E_p P_\lambda(T)}{\lambda}
+    +\frac{H(C_{tK_J}T)-H(T)}{2t}\ \le\ \Fn(T)
+        \qquad(\lambda>0).
+\end{equation}
+One takes the set at scale one and rescales positions. The same
+inequality holds if $T$ has denominators only over $J$, by clearing
+them with an integer supported on $J$ and using the product formula.
+
+\paragraph{Scores.}
+Each coordinate of each index may carry a real number called its
+score. The score of a tuple is the sum of its scores. Scores add on
+products and are inherited in direct sums. A repeated index carries
+its score just once. We next define the values with scores. This
+uses only constant tensors over $F$ and real arithmetic.
+\newpage
+\ntitle{Leading values with scores}
+
+For $\Pi=H$ or $P_\lambda$, write $\Pi^0$ for the original function
+without scores. In $T^k$ project at each point onto one total score
+there, using the coordinate projection. Denote the resulting tensor
+by $T^k[\alpha]$ for the vector $\alpha$ of point totals. Use
+$|\alpha|_+=\sum_s\alpha_s$ even for signed entries. Define
+\begin{equation}\label{eq:score}
+     \Pi(T)=\sup_{k\ge1}\frac1k\max_\alpha
+        \big(\Pi^0(T^k[\alpha])+|\alpha|_+\big).
+\end{equation}
+This special case of the coefficient method in \gaussref{} admits
+an elementary proof. The definition may also use one total per
+original index. With zero scores we recover the original value.
+
+\begin{lemma}\label{lem:score}
+The supremum is a limit. The functions with scores satisfy the
+product, scalar and direct sum rules and the ordinary sum bound.
+A product of maps at points, integral in the local case, increases
+the value by at most the largest increase of total score on a
+nonzero matrix entry of the map. The two bounds of \S2 involving
+$F_v$ and $\Fn$ remain valid, with the original coefficient norms.
+\end{lemma}
+
+\begin{proof}
+There are polynomially many vectors of totals in $k$, since the
+coordinate counts determine them. Two maximizing projections in
+independent blocks can be taken from the projection onto their sum,
+by further projections at the points. This proves superadditivity
+of the maxima. The ordinary entry bound obtained by expanding in
+coordinates bounds them above linearly. This proves the limit
+formula. Refining the totals by separate indices or blocks can change
+a maximum by at most $W$ times the logarithm of the number of pieces,
+using projection in one direction and the ordinary sum bound in the
+other. Here $W$ is the width of all sites. Thus any fixed such
+refinement gives the same limit. Separating the two factors gives
+additivity on products. For a product of maps expand a prescribed
+output projection over the input totals. Only the stated shifts are
+possible per copy, and the same polynomial count proves the map
+bound.
+
+For an ordinary sum expand its power into words of summands.
+Project each word to the specified totals. Its value with the total
+added is at most the sum of its letter values by \eqref{eq:score}
+and the product rule. The soft maximum over words gives the upper
+bound after division by $k$.
+For a tagged sum, take all words with fixed counts $k_i$.
+They give a product of the summands times a common label of size
+$\binom{k}{(k_i)}$, by reordering separately at the points according
+to the recorded word. Its value includes $W\log\binom{k}{(k_i)}$.
+Maximizing and taking limits gives the matching lower bound by the
+entropy formula for the soft maximum.
+
+The estimate with $F_v$ follows on each projection. \newpage
+To prove
+\eqref{eq:finite} we need a uniform estimate for copying.
+For finite sets of translates use separate index totals and keep
+one scored copy of each index. The unscored projection with all its copies is the
+copy of the unscored projection. Hence \eqref{eq:score} and the tap
+estimate of \copygain{}, \S4, give
+\begin{equation}\label{eq:tap}
+ |H(C_KT)-H(C_{K'}T)|\le
+           \pi\,d_{\rm H}(K,K')\sum_j\log d_j ,
+\end{equation}
+where $d_{\rm H}$ is Hausdorff distance and $d_j$ the original index
+sizes. Indeed the log sizes grow at most linearly with the power.
+This bound is uniform after division by the power, so one may pass
+to compact sets inside the supremum. As there, only the convex hull
+matters.
+
+Now apply \eqref{eq:finite} without scores to $T^k[\alpha]$, omitting
+zero projections. The geometric terms on the left combine to
+$|J|H^0(C_{tK_J} T^k[\alpha])/\lambda$. Move the local values to
+the right and add $|J|\,|\alpha|_+/\lambda$ on both sides.
+Each local value with its score is bounded by $kP_\lambda(T)$ before
+averaging, and the log norm by $k\Fn(T)$. Divide by $k$ and take
+the supremum for the copied tensor.
+\end{proof}
+
+\paragraph{The derivative of the geometric value.}
+In particular
+\[
+             g_T(K)=\lim_{t\downarrow0}
+                 \frac{H(C_{tK}T)-H(T)}{t}
+\]
+exists, is nonnegative, and is continuous on $\calK$. Convexity
+in $t$ follows on the projected tensors and passes to the supremum.
+Erasure gives the lower bound. Products add in $g_T$ since copying
+commutes with them.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\small]
+\draw[ink,semithick] (0,0)--(2.6,0);
+\fill[sea] (0,0) circle(2.8pt) (2.6,0) circle(2.8pt);
+\node[below=2pt] at (0,0) {$i$};
+\node[below=2pt] at (2.6,0) {$j$};
+\node[above] at (1.3,0) {$a_{ij}$};
+\draw[-{Stealth[length=2.2mm]},semithick,ink] (3.3,0.3)--(4.65,0.3)
+ node[midway,above] {$C_{tK}$};
+\begin{scope}[xshift=5.5cm]
+\fill[mist] (0,0)--(1.05,0)--(3.65,0)--(3.05,1)--(.45,1)--cycle;
+\draw[ink,dashed] (.45,1)--(3.05,1) (1.05,0)--(2.6,0);
+\foreach \x/\z in {0/i,2.6/j}{
+\begin{scope}[shift={(\x,0)}]
+\draw[sea,semithick] (0,0)--(1.05,0)--(.45,1)--cycle;
+\fill[sea] (0,0) circle(2.8pt) (1.05,0) circle(2.8pt) (.45,1) circle(2.8pt);
+\node[below=2pt] at (0,0) {$\z$};
+\node[below=2pt] at (1.05,0) {$\z$};
+\node[above=2pt] at (.45,1) {$\z$};
+\end{scope}}
+\node at (1.86,.47) {$a_{ij}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent\small
+For a matrix and a triangle $tK$, each row symbol is now read at
+three points, and so is each column symbol. The entry $a_{ij}$
+occurs only once. The shaded hull has width equal to the old distance
+plus $t$ when $W(K)=1$. Section~12 computes the first change of
+$H$ for all nonsingular matrices at a common copying set.
+\normalsize
+\newpage
+\ntitle{An Archimedean value}
+
+The perspective formula for $P_\lambda$ gives convexity in $\lambda$
+by convexity in positions, also in \eqref{eq:score}. Its upper limit
+at zero is at most $H$. Thus
+\[
+  \ell_{p,\lambda}(T)=\frac{H(T)-P_\lambda(T)}{\lambda}
+    \quad\text{increases as $\lambda$ decreases},\qquad
+  \calL(T)=\sum_p\E_p\ell_{p,0}(T),
+\]
+where the sample at $p$ includes its place and $\ell_{p,0}$ denotes
+the limit. For integral $T\ne0$ these losses are nonnegative and
+the sum is finite by \eqref{eq:finite}. Clearing denominators
+handles the general case. In particular $\calL$ adds on products.
+
+\begin{theorem}\label{thm:main}
+For the fixed data of \S2 there are one $K\in\calK$ and one real
+function $b$ on all nonzero placed tensors with scores such that
+\begin{equation}\label{eq:sand}
+       \boxed{\quad\calL(T)+\tfrac12 g_T(K)\le b(T)\le\Fn(T).\quad}
+\end{equation}
+They have the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $b(TU)=b(T)+b(U)$ with arbitrary coincidences of sites.
+For a scalar $a\ne0$, $b(a)=\sum_{v\mid\infty} n_v\log|a|_v$.
+\item On a direct sum $A=\bigoplus_i T_i$ over sites of width $w>0$,
+omit zero terms and put $p_i=\exp((H(T_i)-H(A))/w)$. Then
+\begin{equation}\label{eq:direct}
+                  b(A)=\sum_i p_i b(T_i)+\tfrac12\Ent(p),
+           \qquad \Ent(p)=-\sum_i p_i\log p_i .
+\end{equation}
+At one site $b$ is $\Fn$ of the part of largest score present.
+\item If $B=MA$ by maps at the points with no increase of total
+score and $H(B)=H(A)$, then
+\[
+                          b(B)\le b(A)+\On(M).
+\]
+The same conclusion in powers, with errors of strictly lower geometric
+value, is given precisely in \S6.
+\end{enumerate}
+\end{theorem}
+\newpage
+The law \eqref{eq:direct} is the derivative of the soft maximum if
+the summands vary to first order by $b(T_i)$ and the width increases
+at rate $1/2$. This observation predicts the formula. Its proof will
+use the actual common labels in a power. The theorem does not posit
+a family of Archimedean functions at positive scales.
+
+\ntitle{Keeping only the leading part of a power}
+
+Fix a list of nonzero tensors $T_1,\ldots,T_d$. For $x\in\R_+^d$,
+with zero allowed, set
+\[
+           A_n(x)=\prod_i T_i^{\lfloor nx_i\rfloor},\qquad
+           h_n=H(A_n(x)).
+\]
+Write $E_n$ in exactly the same format including scores. We allow
+approximations for all sufficiently large $n$ subject to two conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is $\delta>0$ with $H(A_n(x)-E_n)\le h_n-n\delta$.
+\item Some positive integers $d_n\le e^{Cn}$ supported on one fixed
+finite set of primes make $d_n E_n$ integral.
+\end{enumerate}
+The constants, gap and prime set may depend on the sequence.
+Define
+\[
+            Q(x)=\inf_{(E_n)}\limsup_n \Fn(E_n)/n .
+\]
+In particular the exact sequence $E_n=A_n(x)$ is admissible.
+The geometric gap is measured in the full array. We impose no
+coordinate by coordinate condition on the error at infinity.
+
+\begin{lemma}\label{lem:lower}
+One $K\in\calK$, independent of the list and the sequence, gives
+\begin{equation}\label{eq:bounds}
+      \sum_i x_i\big(\calL(T_i)+g_{T_i}(K)/2\big)
+           \ \le\ Q(x)\ \le\ \sum_i x_i\Fn(T_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose the sets $K_J$ of \eqref{eq:finite} along a fixed increasing
+exhaustion of the primes. They have a subsequence converging to
+$K\in\calK$, by compactness of convex sets in the closed unit disk
+and continuity of width. Fix one sufficiently large $J$ including
+the denominator primes of the list and sequence. Put $R_n=A_n(x)-E_n$.
+Its denominators satisfy (b) as well, increasing $C$ if needed.
+\newpage
+Keep $J$ fixed. The sum of log index sizes in \eqref{eq:tap} is $O(n)$.
+For all small enough $\lambda>0$ and $t=\lambda/(2|J|)$,
+\[
+   H(C_{tK_J}R_n)\le h_n-n\delta/2,\qquad
+   H(C_{tK_J}A_n(x))\ge h_n .
+\]
+In a sum with such a gap, the other summand must have value at
+least the value of the sum minus $o(n)$. Indeed the soft maximum
+costs at most the width times $\log 2$ above the maximum, and here
+the width is bounded. Consequently
+\begin{equation}\label{eq:lowerH}
+   H(C_{tK_J}E_n)\ge
+       h_n+t\sum_i\lfloor nx_i\rfloor g_{T_i}(K_J)-o(n).
+\end{equation}
+
+For $p\in J$ we have $\log F_v(R_n)\le Cn$ when $R_n\ne0$.
+Reduce $\lambda$ once more. By the local entry bound and the
+ordinary sum bound,
+\[
+  P_\lambda(E_n)\le P_\lambda(A_n(x))
+       +\big(\lambda\sum_i\lfloor nx_i\rfloor\ell_{p,\lambda}(T_i)
+                                 -n\delta/2\big)_+ + O(1).
+\]
+Here $a_+=\max(a,0)$. Divided by $n\lambda$, the positive part is at
+most
+\[
+       \left(\sum_i x_i(\ell_{p,0}(T_i))_+
+                       -\frac{\delta}{2\lambda}\right)_+ .
+\]
+Its expectation tends to zero by integrability. This is the step
+that permits different losses at different local samples.
+
+Apply \eqref{eq:finite} to $E_n$ in the form with the two geometric
+terms combined. Use \eqref{eq:lowerH} and the local upper bound,
+divide by $n$, let $n\to\infty$ at fixed $\lambda$, then let
+$\lambda\downarrow0$. This gives
+\[
+   \liminf_n\frac{\Fn(E_n)}n\ \ge\
+        \sum_i x_i\left(\sum_{p\in J}\E_p\ell_{p,0}(T_i)
+                                  +\tfrac12g_{T_i}(K_J)\right).
+\]
+Now take $J$ along the chosen subsequence and use
+\eqref{eq:tap} for the derivative. This proves the lower bound.
+The upper one uses the exact sequence.
+\end{proof}
+\newpage
+\ntitle{Comparing two powers}
+
+A linear map $M_n$ between the coordinate spaces of $A^n$ and
+$B^n$ will be allowed here if
+\begin{itemize}
+\item it is a sum of $\exp(o(n))$ products of maps at the separate
+points, after padding to a common set,
+\item on each nonzero matrix entry the output score minus the input
+score is at most $o(n)$ uniformly,
+\item its entries have denominators as in \S5(b).
+\end{itemize}
+The last two conditions concern the resulting map. For a tensor $Z_n$
+in the source format with any extra factors, on a fixed enlarged
+set of sites, we have
+\begin{equation}\label{eq:maps}
+       H((M_n\otimes I)Z_n)\le H(Z_n)+o(n).
+\end{equation}
+Indeed split the map into blocks by both its input and its output totals
+at each site. This uses polynomially many blocks. Drop the zero
+blocks. Each product summand in a retained block has the same score
+shift. Apply Lemma~\ref{lem:score} and the soft maximum bound, with
+no projection on the extra factors.
+
+\begin{proposition}\label{prop:asym}
+The $b$ in Theorem~\ref{thm:main} can be taken to satisfy all the
+following comparisons. Suppose $H(A)=H(B)$, and for some $\delta>0$
+and all large $n$ there are allowed maps with
+\begin{equation}\label{eq:comparison}
+    H(B^n-M_n A^n)\le n(H(B)-\delta),\qquad
+                  \On(M_n)\le nc+o(n).
+\end{equation}
+Then $b(B)\le b(A)+c$.
+\end{proposition}
+
+\paragraph{The comparison for $Q$.}
+In a list containing both endpoints, denote the associated unit
+vectors by $\ee_A,\ee_B$. We have for $x\ge0$, $s\ge0$,
+\begin{equation}\label{eq:qmap}
+             Q(x+s\ee_B)\le Q(x+s\ee_A)+sc.
+\end{equation}
+To see this take $s>0$ and map the copies of $A$ in an approximation
+of the source, keeping the other factors fixed. There are $sn+O(1)$
+copies to change. Equation \eqref{eq:maps} retains a positive
+linear gap in the input error. Equation \eqref{eq:comparison}
+gives one in the output error.
+\newpage
+Their sum still has such a gap. Rounding can be handled by first
+using the source approximation at $n-k$ for a fixed sufficiently
+large integer $k$, then adjoining the bounded number of missing
+factors exactly. For example to realize the common context with
+$\lfloor nx_i\rfloor$ copies and $\lfloor ns\rfloor$ copies to
+change, this choice covers even a possible carry at the $A$ coordinate.
+Extra copies at the destination are adjoined exactly. At each infinite
+place the norm of the map with the other factors fixed is the same
+operator norm as before. This gives \eqref{eq:qmap}. In particular
+tensor powers of a single map as in Theorem~\ref{thm:main}(iii)
+give this comparison.
+
+\paragraph{Sublinearity.}
+The function $Q$ is positively homogeneous and subadditive on the
+closed positive orthant. For $Q(x+y)$ multiply approximations at the
+same $n$ and supply any rounding deficit with at most one copy of
+each tensor. Write each approximation as the exact product plus
+its error and expand. Every error term has a linear gap, hence so
+does their sum. For $Q(sx)$, $s>0$, use the approximation at
+$\lfloor sn\rfloor$ and fill the bounded deficit. This gives one
+inequality, and $1/s$ gives the other. The value at zero is zero
+by \eqref{eq:bounds}. In particular $Q$ is finite and locally
+Lipschitz in the open orthant.
+
+If $C=AB$ is a product, then
+\begin{equation}\label{eq:qproduct}
+       Q(x+s\ee_C)=Q(x+s\ee_A+s\ee_B).
+\end{equation}
+The same rounding argument applies in both directions. In all
+such arguments a fixed delay in the approximating sequence absorbs
+bounded discrepancies on the positive coordinates. A zero coordinate
+needs no input. The ordered tensor factors may be regrouped by
+isometries at the points preserving the scores.
+
+\ntitle{The entropy of the common index}
+
+For the tagged sum in \eqref{eq:direct}, write $D$ for a uniform
+binary index recorded on the same set of points, with coefficients
+one and scores zero. Include $A,D$ and all $T_i$ in the list. Put
+\[
+           \vv=\sum_i p_i\ee_{T_i}
+                         +\frac{\Ent(p)}{\log 2}\ee_D .
+\]
+\newpage
+\begin{lemma}\label{lem:direct}
+For all $x\ge0$ and $s\ge0$,
+\begin{equation}\label{eq:qdirect}
+                   Q(x+s\ee_A)=Q(x+s\vv).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices by homogeneity to take $s=1$. The case of one summand
+is immediate. In $A^n$ group the summand words by counts
+$a=(a_i)$ of total $n$. As in Lemma~\ref{lem:score}, the part at
+$a$ is isometric by coordinate relabeling to
+\begin{equation}\label{eq:type}
+    \prod_i T_i^{a_i}\cdot D_{m_a},\qquad
+    m_a=\binom n{(a_i)},
+\end{equation}
+where $D_m$ is the common index of size $m$. Its geometric value is
+\begin{equation}\label{eq:kl}
+    \sum_i a_i H(T_i)+w\log m_a
+       =nH(A)-nw\sum_i (a_i/n)\log\frac{a_i/n}{p_i}+O(\log n).
+\end{equation}
+Use $0\log0=0$. The error is uniform by the elementary factorial
+estimate. The expression multiplying $nw$ is nonnegative, vanishing
+only at $a/n=p$. Also
+\[
+             \sum_i p_i H(T_i)+\Ent(p)H(D)/\log2=H(A).
+\]
+Thus the two products in \eqref{eq:qdirect} have geometric values
+differing by $O(1)$ at each $n$.
+
+\paragraph{From a sum to fixed proportions.}
+Choose $a_i=np_i+O(1)$. Project to this part at the points and
+relabel as in \eqref{eq:type}. We may adjoin $O(\log n)$ binary
+indices before restricting their combined alphabet to
+$2^{\lfloor n\Ent(p)/\log 2\rfloor}$, by \eqref{eq:kl}.
+Supply or remove boundedly many $T_i$ to match the required counts.
+To remove one copy, project to a fixed nonzero entry and divide
+by its coefficient. This costs a bounded score shift, log operator
+norm and denominator. Exact additions cost their own log norms.
+Rounding in the context $x$ is bounded as well. All these operations
+on approximations have total cost $o(n)$ and preserve a linear
+gap. This proves $Q(x+\vv)\le Q(x+\ee_A)$.
+\newpage
+\paragraph{From fixed proportions to a sum.}
+Take any one sequence of approximations at $x+\vv$ with gap
+$n\delta$. Only now choose $0<\epsilon<\min_i p_i/2$. Counts with
+$\max_i|a_i/n-p_i|\le\epsilon$ satisfy
+\[
+       a_i\le np_i+n\epsilon,\qquad
+       \log m_a\le n\Ent(p)+C n\epsilon
+\]
+since entropy is Lipschitz near $p$. Adjoin enough exact copies
+of the $T_i$ and $D$ to cover all these counts, at most
+$O(n\epsilon+1)$ copies in total. For each such $a$, restrict the
+common alphabet to $m_a$, contract surplus factors as above and
+relabel to produce the part \eqref{eq:type}. Sum the outputs over
+the polynomially many counts. On the exact input this gives precisely
+the typical part of $A^n$ with its unchanged context.
+
+On the error the geometric value after these operations is at most
+\[
+           H(A_n(x+\ee_A))-n\delta+O(n\epsilon+\log n).
+\]
+Indeed extra factors have bounded geometric value per copy.
+Restricting and relabeling cost no score and each discarded copy
+costs a bounded shift. The sum costs $O(\log n)$. The constants
+here do not depend on $\epsilon$. The remaining counts have a
+linear gap of their own by \eqref{eq:kl} and compactness away from
+$p$, once $\epsilon$ has been fixed. Thus the output is admissible
+for all sufficiently small fixed $\epsilon$.
+
+The norm increases by a factor at most $\exp(O(n\epsilon+\log n))$
+at each infinite place. The same finite list of fixed entries and
+their inverses suffices for every count. A common denominator of
+exponential size is obtained by taking a fixed clearing integer to
+a power $O(n)$, in addition to the one for the original approximation.
+So we may take the upper limit in $n$, then let $\epsilon$ decrease
+to zero, and finally take the infimum over the original sequences.
+This gives the other inequality.
+\end{proof}
+
+Keeping real multiplicities in $Q$ is useful here. A rational
+approximation to $p$ made \emph{before} choosing a nearly optimal
+sequence could incur an error larger than its unknown gap.
+\newpage
+\ntitle{Choosing one additive function}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Proposition~\ref{prop:asym}]
+Write $l_i=\calL(T_i)+g_{T_i}(K)/2$ and $u_i=\Fn(T_i)$ with the
+fixed $K$ of Lemma~\ref{lem:lower}. On a finite list consider the
+closed convex hull $C$ of all gradients of $Q$ at differentiability
+points of the open orthant. These points are dense by local
+Lipschitz continuity. For every such gradient $z$ at $y$,
+\[
+                 z_i\le Q(\ee_i)\le u_i,\qquad z\cdot y=Q(y)
+\]
+by subadditivity and homogeneity. Every $z\in C$ satisfies the linear
+relations obtained by differentiating \eqref{eq:qmap},
+\eqref{eq:qproduct} and \eqref{eq:qdirect} at $s=0$ from the right.
+For instance $z_A=\sum_i p_i z_{T_i}+\Ent(p)z_D/\log 2$
+in \eqref{eq:qdirect}.
+
+We claim that $C$ contains a $z\ge l$. For $x\ge0$, approach $x$
+by differentiability points $y$ with each coordinate strictly larger.
+Their gradients satisfy
+\[
+             z\cdot x=Q(y)-z\cdot(y-x)
+                       \ge l\cdot y-u\cdot(y-x).
+\]
+Thus $\sup_{z\in C} z\cdot x\ge l\cdot x$. The set $C-\R_+^d$
+is closed since $C$ is bounded above coordinatewise. Indeed for
+a convergent sequence of differences the first terms are also
+bounded below and have a convergent subsequence. If $l$ lay
+outside, strict separation would give a contradicting $x\ge0$.
+This proves the claim without requiring a uniform lower bound on
+the individual gradients.
+
+Use compactness of the product of the intervals $[l_i,u_i]$ over
+all tensors. Every finite family of the indicated closed linear
+relations is satisfied on a list containing its endpoints and binary
+indices. Hence one $b$ satisfies them all. For $D$ we have
+$\calL(D)=0$, $g_D(K)=\log 2$ by Minkowski additivity of width,
+and $\Fn(D)=(\log 2)/2$. The coefficient of entropy is therefore
+$1/2$. For scalars the bounds agree by the product formula.
+\nopagebreak
+\paragraph{Symmetries.}
+One may require $b$ to be invariant under common translations
+and common positive dilations of the points, scaling the scores
+by the same factor on dilation. Indeed $H,P_\lambda$ are translation
+invariant since their restrictions to common translations are convex
+and bounded above by the ordinary entry bound. Under dilation by
+$a>0$, $H$ scales by $a$ and $P_\lambda$ becomes $aP_{\lambda/a}$.
+Both bounds in \eqref{eq:sand} and the linear constraints are
+preserved, with the same $K$. Average first over translations and
+then over dilations using invariant means on these abelian groups.
+The second averaging retains translation invariance.
+\newpage
+At one site, project a tensor $T$ onto its nonzero part $V$ of
+largest total score. Both have that score as geometric value.
+For clarity we prove the more general observation used to see
+that the lower part has no effect on $b$.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\begin{lemma}\label{lem:shear}
+Let $M$ act at a single point, increasing no score. Write
+$M=M_0+M_-$ for the score-preserving and strictly decreasing
+parts. If $B=MA$ and $H(B)=H(A)$, then
+\[
+                     b(B)\le b(A)+\On(M_0).
+\]
+In particular a triangular change adding only terms of strictly
+lower score and acting as the identity on the diagonal preserves
+$b$.
+\end{lemma}
+
+\begin{proof}
+A nonzero strictly decreasing part has a fixed minimum drop $\eta>0$.
+In $M^{\otimes n}$ retain only terms using at most $\epsilon n$
+strict factors, with $0<\epsilon<1/2$. The discarded map acts at
+one point and has score drop at least $\eta\epsilon n$ on every
+nonzero entry. This proves the required geometric gap. The retained
+map is still a map at the point, and clearing the denominators of
+the original entries to power $n$ suffices. At place $v$ its
+operator norm is at most
+\[
+     \|M_0\|_{\op,v}^{\,n}
+      \sum_{j\le\epsilon n}\binom nj
+         \big(\|M_-\|_{\op,v}/\|M_0\|_{\op,v}\big)^j .
+\]
+The term $M_0$ cannot be zero by the equality of leading values.
+Apply Proposition~\ref{prop:asym}, then send $\epsilon$ to zero.
+For a triangular change apply this also to its inverse.
+\end{proof}
+
+\paragraph{Conclusion at one site.}
+There is a triangular change of the indicated kind sending $V$ to
+$T$. Use a form on its score space taking $V$ to one, and send
+that scalar to $T-V$. Thus $b(V)=b(T)$. A map sending a one-entry
+array at this score to $V$ has norm $\|V\|_{\Frob,v}$. Left inverses
+of norm arbitrarily close to its reciprocal can be chosen simultaneously
+by weak approximation on the affine space of forms taking $V$ to one.
+The one-entry value is zero by \eqref{eq:sand}. Applying (iii) in
+both directions gives $b(T)=\Fn(V)$, finishing the proof.\hfill$\square$
+\newpage
+\ntitle{Real metrics}
+
+An index space at a point splits into the coordinate subspaces
+of given total score. At each infinite place $v$ give these
+subspaces any positive definite metrics, retaining their mutual
+orthogonality. Represent the metrics by invertible matrices $G_v$
+acting within the subspaces, so that lengths are $\|G_v u\|_2$.
+There is one such map per point. We also use $G_v$ for their
+tensor product. All metrics are specified over a fixed finite
+field of definition with complex conjugate choices paired.
+
+Approximate the maps simultaneously by score-preserving invertibles
+$G^{(k)}$ over that field by weak approximation. Define
+\[
+                        b_G(T)=\lim_k b(G^{(k)}T).
+\]
+This limit exists and depends only on the metrics. Indeed two
+approximations are compared by their quotient and its inverse in
+Theorem~\ref{thm:main}(iii), since the geometric values agree.
+A unitary change at the output has log operator norm zero, as does
+its inverse. Thus the same proof gives continuity, compatibility
+with field extension when the construction is over the closure, and
+\begin{equation}\label{eq:metric}
+   b_{G'}(T)-b_G(T)\le
+             \sum_{v\mid\infty} n_v\log\|G'_v G_v^{-1}\|_{\op}.
+\end{equation}
+
+\begin{theorem}\label{thm:convex}
+For score-preserving $G_v$ as above and positive definite self-adjoint
+maps $P_v$ of the same block form at each point, the function
+\[
+                        s\longmapsto b_{P^sG}(T)
+\]
+is convex on $\R$.
+\end{theorem}
+
+\begin{proof}
+Diagonalize each $P_v$ by block unitaries, absorbing the change of
+basis into $G_v$. It suffices to prove midpoint convexity, by
+continuity. At an arbitrary midpoint approximate the maps there
+and the diagonal factors for a half step by ground-field matrices.
+By inversion the factors for a negative half step converge as well.
+Hence we need only show
+\begin{equation}\label{eq:mid}
+                   2 b(U)\le b(DU)+b(D^{-1}U)
+\end{equation}
+for an invertible diagonal change $D$, a product over points.
+All these tensors have the same $H$.
+\newpage
+We shall map $(DU)^n(D^{-1}U)^n$ exactly to $U^{2n}$. A single
+permutation of the copies would generally require an exponentially
+large norm. We use a short list of permutations.
+
+Given a basis tuple of length $2n$ at each point, call a choice of
+$n$ slots good if, at every point, the counts of each coordinate
+in the two halves differ by at most $n^{3/4}$. For a uniform choice
+the chance of failure is $O(n^{-1/2})$, by the variance bound
+$O(n)$ for sampling without replacement and a union bound over
+the fixed alphabets. In particular a list of $O(n/\log n)$ choices
+suffices to cover all tuples. Indeed the expected number uncovered
+by that many independent choices is at most
+\[
+              e^{C n}(C' n^{-1/2})^{\lceil C'' n/\log n\rceil}<1
+\]
+for a sufficiently large $C''$.
+
+For choice $j$ first permute the two halves into the indicated
+slots. Project to tuples for which this is the \emph{first} good
+choice. Finally divide by the diagonal factor. On those tuples the
+factor at each $v$ has absolute log size $O(n^{3/4})$, since each
+coordinate occurs with opposite signs in the two halves. Thus the
+operator norm of each term is at most $\exp(O(n^{3/4}))$. Its
+denominators are cleared using powers of one integer, from the
+entries of $D$ and its inverse.
+
+Here is why choosing a permutation according to the entire tuple
+is allowed. The projection $Q_j$ onto the tuples good for choice
+$j$ is a product of projections at the separate points. The
+first-choice projection is
+\[
+                             Q_j\prod_{i<j}(I-Q_i).
+\]
+It expands into at most $2^{j-1}$ such products. The permutation
+and diagonal maps are themselves products. Summing over the list
+still uses only $\exp(o(n))$ products. Scores are preserved exactly.
+The norm estimate applies to the actual sum, at cost at most an
+additional factor equal to the list length.
+
+The resulting map has zero error since every tuple is covered
+exactly once. Proposition~\ref{prop:asym} gives \eqref{eq:mid}
+with $c=0$.
+\end{proof}
+\newpage
+\ntitle{Frequencies forced by the geometric value}
+
+Vary the coordinate scores in $T$ by adding a real vector $\theta$,
+one entry per coordinate of each index. Let $J(\theta)$ be the
+resulting $H$. This is a finite convex function by \eqref{eq:score},
+using the finer projections onto coordinate counts. In particular
+\[
+  \calC=\partial J(0)=\{q:J(\theta)\ge J(0)+q\cdot\theta
+                                     \text{ for every }\theta\}
+\]
+is nonempty and compact. Its elements are lists of probability
+vectors, one per index.
+
+\begin{proposition}\label{prop:freq}
+Change the lengths of the basis vectors by positive factors
+$\exp(\eta_{v,i})$ at $v$ and denote this diagonal metric by $D$.
+Then
+\begin{equation}\label{eq:freq}
+  \sum_v n_v\min_{q\in\calC} q\cdot\eta_v
+  \ \le\ b_D(T)-b(T)\ \le\
+  \sum_v n_v\max_{q\in\calC} q\cdot\eta_v ,
+\end{equation}
+where the sums range over the infinite places. In particular a
+unique geometric frequency forces the entire change of $b$.
+\end{proposition}
+
+\begin{proof}
+First take diagonal entries in the field and $\eta_v$ their log
+moduli. For any prescribed coordinate counts in $T^n$ of proportions
+$q$, let $V$ be the corresponding part, with original scores. Then
+\[
+                  H(V)/n+q\cdot\theta\le J(\theta)
+\]
+by projection. For $q$ at distance at least $\epsilon$ from
+$\calC$ this gives $H(V)\le n(J(0)-\delta_\epsilon)$ for some
+$\delta_\epsilon>0$. Indeed each such $q$ violates a defining
+inequality, and the set is compact. Discard these parts after
+applying the diagonal map in the power. The discarded sum has
+a linear gap, since the maps preserve $H$ on parts and there
+are only polynomially many counts. The retained map is a sum
+of polynomially many products of local maps with the required
+denominators. Its log norm divided by $n$ at $v$ is at most the
+maximum of $q\cdot\eta_v$ within $\epsilon$ of $\calC$. Now use
+Proposition~\ref{prop:asym} and send $\epsilon$ to zero. The
+inverse uses the same $J$. Approximation proves the general case.
+\end{proof}
+\newpage
+\ntitle{The formula for a matrix}
+
+Let the two points be at distance $w>0$. Give a matrix $A$ of rank
+$r>0$ real row scores $u_i$ and column scores $z_j$. At an infinite
+place $v$ let $\sigma_{k,v}(s)$ be the decreasing positive singular
+values of
+\[
+             \diag(e^{s u_i})\,A_v\,\diag(e^{s z_j}).
+\]
+Here $A_v$ denotes the real or complex matrix of coefficients.
+We shall use the asymptotics
+\begin{equation}\label{eq:sing}
+      \sigma_{k,v}(s)=\exp(s d_k)\,(c_{k,v}+o(1)),
+             \qquad s\to+\infty .
+\end{equation}
+The numbers $d_1\ge\cdots\ge d_r$ are independent of $v$, and
+all $c_{k,v}$ are positive. Indeed the product of the first $k$
+singular values is the norm of the $k$th exterior power. Its largest
+exponent $d_1+\cdots+d_k$ is the largest sum of the row and
+column scores of a nonzero $k$-minor. Removing that exponential
+leaves a matrix converging to the array of the maximizing minors
+with zeros elsewhere. Successive ratios give \eqref{eq:sing}.
+
+\begin{theorem}\label{thm:mat}
+Put $p_k=e^{d_k/w}/\sum_{j=1}^r e^{d_j/w}$. Then
+\begin{align}
+ H(A)&=w\log\sum_{k=1}^r e^{d_k/w},\\
+ b(A)&=\tfrac12\Ent(p)
+       +\sum_{v\mid\infty} n_v \sum_{k=1}^r p_k\log c_{k,v}.
+                                                        \label{eq:mat}
+\end{align}
+In particular when all scores vanish,
+\[
+       b(A)=\frac{\log r}{2}
+          +\frac1r\sum_{v\mid\infty}n_v
+                      \log\|\textstyle\bigwedge^r A_v\|_{\op}.
+\]
+\end{theorem}
+
+For example, without scores a nonsingular rational square matrix
+has $b(A)=(\log r)/2+\log|\det A|/r$. Its real value depends
+on no other entries. With scores, ties can make the Euclidean
+norms of entire arrays of minors enter the answer.
+\newpage
+\begin{proof}
+Order rows and columns by decreasing score. A change $(L,R)$ acts
+by $A\mapsto LAR^\mathsf T$, with each factor invertible and block
+lower triangular in these orders, using one block per score.
+All such changes over the ground field preserve $H$. By
+Lemma~\ref{lem:shear} their effect on $b$ is that of their diagonal
+blocks alone.
+
+\paragraph{Passage to the infinite places.}
+We explain why these rules may be used over all infinite places
+simultaneously on the orbit of $A$. Approximate a tuple of changes
+by changes over the field. The resulting limit of $b$ exists by
+\S9 applied to the diagonal blocks. If two tuples give the same
+matrix at every place, they differ on the right by a tuple in
+the stabilizer. The field points of this stabilizer are dense
+by weak approximation. In fact in the variables $L$ and
+$V=R^{-\mathsf T}$ the condition is the linear system
+\[
+                  LA=AV,\qquad
+           L\text{ block lower triangular},\quad
+           V\text{ block upper triangular},
+\]
+with invertibility open. Approximate the second tuple of changes
+and the correcting stabilizer simultaneously. Multiplication by the
+latter does not change the matrix. This proves that the value of
+the limit depends only on the tuple of resulting matrices. Work
+over any one finite field of definition when necessary.
+
+\paragraph{Elimination.}
+At each infinite place we can reach a matrix with at most one
+nonzero entry per row and per column, by changes whose diagonal
+blocks are unitary. Take the first nonzero block row and in
+it the first nonzero block. Within these two score spaces use
+unitaries to diagonalize that block by singular value decomposition.
+Clear the entries below its pivots by adding earlier rows to later
+ones, and those to their right by adding earlier columns to later
+ones. No other entries of the same block row to the left, or of
+earlier block rows, need to be cleared. Remove the pivot coordinates
+and continue. All clearing outside the chosen block goes to
+strictly lower scores. Thus the real value is unchanged.
+
+The pattern of pivots, up to permutations within score spaces, is
+the same at every place and can also be reached over the ground field.
+Indeed all ranks of rectangles consisting of initial whole block
+rows and columns are invariant. Their double differences count the
+pivots in each block. Over the field use ordinary elimination within
+a block instead of unitaries.
+\newpage
+\paragraph{Reading the pivots.}
+Scaling the rows by $\diag(e^{su_i})$ conjugates $L$ to a matrix
+converging to its block diagonal part. Similarly for $R$ on the
+other index. In the elimination at infinity those limits are
+unitary. Hence the singular values in \eqref{eq:sing} are each
+changed by factors tending to one, by applying the operator norm
+bound also to the inverses. On the final matrix the exponents
+are the sums of scores at the pivots, and the leading constants
+are their absolute values, sorted within ties. We may use any
+order in a tie for \eqref{eq:mat}.
+
+The ground-field elimination gives $H$ by the direct sum rule.
+For the tuple at infinity first take a fixed matrix of ones on
+the common pivot pattern, zeros elsewhere, reached over the
+ground field. Then approximate the individual nonzero pivot entries
+at all infinite places by diagonal rescaling over that field.
+The direct sum rule \eqref{eq:direct} and the scalar formula now
+give \eqref{eq:mat}. The stabilizer argument makes the result the
+value of the original $A$.
+\end{proof}
+
+\begin{example}
+Take a rational matrix
+\[
+              A=\begin{pmatrix}a&b\\ c&d\end{pmatrix},
+               \qquad a\ne0,\quad ad-bc\ne0 ,
+\]
+with scores $(u,0)$ and $(z,0)$ for $u,z>0$.
+Put $p=(1+e^{-(u+z)/w})^{-1}$. The formula is
+\[
+         b(A)=\tfrac12\Ent(p,1-p)
+                    +p\log|a|+(1-p)\log|d-bc/a|.
+\]
+If $u$ decreases to zero while $z$ remains fixed, this expression
+has a limit. At $u=0$ itself the leading constant in the first
+term involving the entries is $\sqrt{a^2+c^2}$ in place of $|a|$,
+and the other constant is $|ad-bc|/\sqrt{a^2+c^2}$. Thus $b$ can
+jump as a function of primary scores. The continuity in \S9
+concerns the metrics within fixed score spaces.
+\end{example}
+
+This distinction matters when passing to a limit of presentations.
+Equality of the leading geometric values in the limit does not give
+permission to carry a first-order value through that limit.
+\newpage
+\ntitle{One copying set for all nonsingular matrices}
+
+The last formula also gives a consequence purely about the geometric
+function. Give a matrix $A$ the positions and scores of \S11. On
+copying, the coordinates of the two indices are copied in their
+specified bases. Diagonalizing the original matrix need not be
+possible on the copies.
+
+\begin{corollary}\label{cor:g}
+For every $K'\in\calK$, $g_A(K')\ge\Ent(p)$.
+For the single $K$ of Theorem~\ref{thm:main} there is equality
+simultaneously
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every nonsingular square matrix without scores, in which
+case $g_A(K)=\log r$,
+\item for every matrix with distinct scores on each of its two
+indices, in any rank.
+\end{enumerate}
+There is no restriction on the direction of the segment between
+the two points.
+\end{corollary}
+
+\begin{proof}
+In $A^n$ project to separate coordinate counts on rows and columns
+giving a trial within $o(n)$ of $nH(A)$ as in \eqref{eq:score}.
+Let $U_n$ be the unscored projection, $r_n$ its rank and $a_n$ the
+total score. Then
+\[
+     \frac{w\log r_n+a_n}{n}\longrightarrow H(A),\qquad
+                  \frac{\log r_n}n\longrightarrow\Ent(p).
+\]
+Indeed the affine functions of $w$ on the left are minorants
+of the smooth function $w\log\sum_k\exp(d_k/w)$ on $w>0$.
+Their slopes are squeezed by its forward and backward secants.
+
+The simultaneous permutations of the $n$ slots preserve $U_n$ and
+act transitively on its active row symbols and also on its active
+column symbols. Both sets have size at least $r_n$. We use the
+transitive copying estimate of
+\ap{4a}{copying-from-the-hub-derivative}, \S2. Adding a copy of
+such an equivariant index increases $H$ by at least the increase
+in width of the whole set of sites times the log size of the
+index. The action persists when the copies have been made.
+\newpage
+Apply this successively to add copies at translates by $tK'$,
+first for a polygon containing zero. The width increases by $t$.
+Hence
+\[
+  H(C_{tK'}A)\ \ge\ \frac{H^0(C_{tK'}U_n)+a_n}{n}
+       \ \ge\ \frac{(w+t)\log r_n+a_n}{n}.
+\]
+The first inequality uses the same counts after copying. Pass to
+the limit for each $t>0$, then to arbitrary $K'$ by continuity.
+The derivative gives the lower bound.
+
+In case (a) diagonalize at each finite place over its valuation ring,
+clearing a scalar denominator if necessary. If the diagonal entries
+are $s_i$, the local value is
+\[
+                w\log\sum_i \exp(\lambda\log|s_i|_v/w).
+\]
+Its first loss is $-r^{-1}\log|\det A|_v$. Thus
+$\calL(A)=\Fn(\det A)/r$ by the product formula. The upper bound
+$g_A(K)\le\log r$ now follows from \eqref{eq:sand} and
+\eqref{eq:mat}.
+
+In case (b), after ordering the scores use only strictly decreasing
+row and column additions to reach the pivot pattern. Leave each
+nonzero pivot $s_k$ unscaled. Such additions and their inverses
+preserve $P_\lambda$ for all sufficiently small $\lambda$ at each
+fixed place. To see this, a coefficient $a$ going to strictly lower
+score has
+\[
+     \text{output score}-\text{input score}
+                                   +\lambda\log|a|_v\le0
+\]
+for small $\lambda$. In the proof of Lemma~\ref{lem:score}, on
+each block of input and output totals take out an entry of largest
+absolute value. All remaining entries are integral and the scalar
+cost is canceled by the score drop. This proves the claimed invariance.
+
+The local formula is therefore the soft maximum of
+$d_k+\lambda\log|s_k|_v$, for small $\lambda$ at that place.
+On summing the first losses we get $\sum_k p_k\Fn(s_k)$.
+The strict additions have identity diagonal blocks, so the same
+pivots give the constants at infinity up to order within ties.
+Equations \eqref{eq:sand} and \eqref{eq:mat} give
+$g_A(K)\le\Ent(p)$.
+\end{proof}
+\end{document}

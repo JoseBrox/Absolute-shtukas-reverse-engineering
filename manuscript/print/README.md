@@ -21,6 +21,7 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 - [The mixed determinant on a product with a tripod](../../research/foundations-rebuild/print/the-mixed-determinant-on-a-product-with-a-tripod.pdf) ([TeX](../../research/foundations-rebuild/print/the-mixed-determinant-on-a-product-with-a-tripod.tex), [audit](../../research/foundations-rebuild/audit-of-the-mixed-determinant-on-a-product-with-a-tripod.md)): the sharp mixed bound for one system of volumes chosen before the matrix, scores or shifts. It does not identify those volumes with the original marked lattices.
 
 - [Opening a gap in a prescribed plane](../../research/foundations-rebuild/print/opening-a-gap-in-a-prescribed-plane.pdf) ([TeX](../../research/foundations-rebuild/print/opening-a-gap-in-a-prescribed-plane.tex), [audit](../../research/foundations-rebuild/audit-of-opening-a-gap-in-a-prescribed-plane.md)): the same sharp mixed bound for any system satisfying the planar arithmetic price rules, with its given local laws. It does not identify separately specified native lattices.
+- [An Archimedean value for placed tensors](../../research/foundations-rebuild/print/an-archimedean-value-for-placed-tensors.pdf) ([TeX](../../research/foundations-rebuild/print/an-archimedean-value-for-placed-tensors.tex), [audit](../../research/foundations-rebuild/audit-of-an-archimedean-value-for-placed-tensors.md)): exact product law for scored placed tensors with the given planar data, not for all generated relations.
 
 ## Updating an edition
 
