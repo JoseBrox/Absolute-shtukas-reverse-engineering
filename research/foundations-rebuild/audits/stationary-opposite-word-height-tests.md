@@ -66,3 +66,45 @@ capacity. Exact recovery requires at least
 A dormant, known sector can be omitted; merely having low active
 rank inside a live sector does not justify replacing its full quota.
 This is a fixed disjoint model, not overlapped or hidden activation.
+
+## Finite-height budget needed to reach the limiting target
+
+Assume \(0<\alpha,\gamma<1\). Let \(\rho_c=\alpha/\gamma\) and write
+\(\phi_p(t)=\log(1-p+pe^t)\). For fixed positive finite heights the
+exact threshold for \(g_\rho(h,b)\ge -z(1-\alpha)\) is
+\[
+  \rho_{\min}=\max_{0\le\theta<z}
+     \frac{\alpha z-h\phi_\alpha(\theta/h)}
+          {b\phi_\gamma((z-\theta)/b)}.
+\]
+Indeed, every dual term must be at least \(\alpha z\). At
+\(\theta=z\) this condition holds strictly without any budget
+because \(h\phi_\alpha(z/h)>\alpha z\); as \(\theta\uparrow z\) the
+displayed quotient tends to \(-\infty\). It is positive at zero,
+so a maximum exists. The active-rank refusal and the strictly
+positive critical excess above show \(\alpha<\rho_{\min}<\rho_c\).
+For rational budgets, the target is exceeded above this threshold
+and matched exactly at it if it is rational. Otherwise the threshold
+is an infimum of admissible rational budgets.
+
+Let \(\epsilon=z/\min(h,b)\), \(A=\alpha(1-\alpha)\),
+\(B=\alpha(1-\gamma)\). With the previous curvature estimates,
+\[
+ e^{-2\epsilon}D \le \rho_c-\rho_{\min}\le e^\epsilon D,\qquad
+ D=\frac{Bz}{\gamma b\big(1+\sqrt{1+Bh/(Ab)}\big)}.
+\]
+To see this, subtract the displayed maximand from \(\rho_c\).
+Its numerator becomes the sum of the two critical Taylor remainders.
+Writing \(y=z-\theta\), it lies between \(e^{\pm\epsilon}\) times
+\(\tfrac12(A(z-y)^2/h+B y^2/b)\). Its denominator is between
+\(\gamma y\) and \(e^\epsilon\gamma y\), since
+\(\gamma\le\phi_\gamma'(t)\le\gamma e^t\) for \(0\le t\le z/b\).
+Minimizing this quadratic divided by \(\gamma y\) gives
+\(y=z/\sqrt{1+Bh/(Ab)}\) and the displayed \(D\). The bounds are
+uniform as the two heights diverge at arbitrary relative rates.
+
+A small saving relative to the limiting ratio can therefore occur
+at finite height even with the stationary pairings unchanged.
+It vanishes in the large-height limit. It is not evidence that
+the sharp volume ratio or the cost on marked native inputs can be
+lowered.

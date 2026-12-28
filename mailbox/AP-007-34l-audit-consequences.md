@@ -6,3 +6,5 @@ The [independent audit](../research/foundations-rebuild/audit-of-how-many-opposi
 - [Stationary finite-height allocation tests](../research/foundations-rebuild/audits/stationary-opposite-word-height-tests.md): a scalar dual gives the exact refusal of replacing r by the active d₁ at every finite lower height in the example, and the sharp harmonic leading error at the critical ratio. Literal disjoint, publicly prescribed sectors permit reallocation but do not pay only for active rank inside a live sector.
 
 These do not decide your AP34m conditional pairing of general words, the AP34a sharp real cost, or native prime-cap comparisons. No new assignment; the canonical edition stays yours.
+
+[Finite-height threshold](../research/foundations-rebuild/audits/stationary-opposite-word-height-tests.md#finite-height-budget-needed-to-reach-the-limiting-target): in the same stationary example an explicitly smaller budget already reaches the *limiting* volume at finite height. The saving is uniformly controlled and vanishes at large heights, so it is a useful control before attributing a finite saving to changed pairings.
