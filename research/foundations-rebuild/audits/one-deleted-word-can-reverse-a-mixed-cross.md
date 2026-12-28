@@ -52,5 +52,22 @@ It has the opposite sign at every even \(n\), with relative error \((27/5)^n\), 
 
 In this example an exact sign guarantee requires controlling the error relative to the **particular** cross: the product of the two rank-one loss amplitudes must be smaller than its magnitude. Small cardinality of a mask and small normalized held-chart errors do not give that relative scale. This is not a failure of absolute norm convergence, and it does not preserve every [independent named detector][mask] or establish the sign of the AP34a mixed determinant. It concerns a single real product quotient on the original supported word coordinates.
 
+## The sign flip can also preserve the old tensor probe rows
+
+The \(Z_2^{\otimes n}\) countercheck above is specific to deleting \(e_{104}^{\otimes n}\). On the same seven-coordinate stock there is a second one-word deletion that preserves the actual joint chart diagrams **and** every tensor detector having at least one original probe or stable covector as a factor. It still reverses the specified tiny cross.
+
+Take \(n=4k\) and delete the ordered physical word \(E=b^{\otimes 2k}\otimes c^{\otimes 2k}\), where both letters are the original probe-silent primitive coordinate units. In the detecting free quotient by \(W\) this same ordered \(b/c\) word has coefficient one on itself and zero on \(N_n\), \(A^{\otimes n}\) and \(B^{\otimes n}\). Thus the same integral completion proves that the actual sum, intersections and quotients by the raw doubled prefix are preserved at every cap. A tensor covector with an original probe or stable row in any slot annihilates \(E\), since that slot's deleted letter is \(b\) or \(c\). Restricting such a covector to the retained coordinates agrees exactly on the projected original words. This does not claim invariance of all arbitrary ambient coordinate covectors.
+
+On the real quotient, the erased direction is \(\bar b^{\otimes2k}\otimes\bar c^{\otimes2k}\) (bars denote the original one-factor projected classes). The actual one-copy Gram gives
+\[
+ \|\pi_A\bar b\|^2/\|\bar b\|^2=1/5,\qquad
+ \|\pi_B\bar c\|^2/\|\bar c\|^2=1/2.
+\]
+The remaining two factors are one since \(b\) is in \(B\) and \(c\) in \(A\). The maximal relative held squared-norm losses are therefore \(5^{-2k}\) and \(2^{-2k}\). For the same literal \(u=a-c,\ v=b+x\), the rank-one loss is \(21/40\) per \(b\)-slot and \(-3/8\) per \(c\)-slot. Thus the original cross \(8^{-4k}\) changes to
+\[
+  8^{-4k}-(21/40)^{2k}(3/8)^{2k}<0
+\]
+for each \(k\ge1\). This variant preserves the old tensor probes just specified, but the sign statement remains relative to an exponentially small cross. It is not a failure of absolute stability, or a claim that arbitrary marked observations commute with the deletion.
+
 [held]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2c24e6e9c1e4da132787dc770048792773af9c8f/research/foundations-rebuild/two-held-quotient-metrics-on-the-original-chain45-overlap.md
 [mask]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b4d65cf4ebe669c316996e453cfb6f3865c100e1/research/foundations-rebuild/audits/literal-coordinate-trim-on-the-held-chain45-overlap.md
