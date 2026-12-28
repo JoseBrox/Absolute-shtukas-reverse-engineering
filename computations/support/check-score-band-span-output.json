@@ -1,0 +1,9 @@
+{
+  "grid_pairs": 2268,
+  "heat_parameters": 140,
+  "margins": {
+    "AP27AV_box_above": "341/675000",
+    "probability_at_least": "11/10240000",
+    "symmetric_above": "1/480"
+  }
+}
