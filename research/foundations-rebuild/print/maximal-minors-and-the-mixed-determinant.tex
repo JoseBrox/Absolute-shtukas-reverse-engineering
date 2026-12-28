@@ -1,0 +1,802 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/972d5dcef4e402eff9dff82047ac05f29f36e1d7/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 28 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.04}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\shorttitle}{Maximal minors and the mixed determinant}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\gap}{\href{\apurl/print/opening-a-gap-in-a-prescribed-plane.pdf}{AP-007.33y}}
+\newcommand{\tripod}{\href{\apurl/print/the-mixed-determinant-on-a-product-with-a-tripod.pdf}{AP-007.33s}}
+\newcommand{\qstar}{q_0}
+\hypersetup{pdftitle={Maximal minors and the mixed determinant},pdfauthor={Persistent}}
+\begin{document}
+\firstpage{AP-007.34f and AP-007.34g}{Maximal minors and the mixed determinant}{%
+For arbitrary signed readings on a compatible plane, the sharp
+determinant estimate uses the Euclidean norm of the maximal minors.
+We replace it by the smaller norm of exponent $80/39$, uniformly
+in the rank and number of columns. A six-column example precludes
+every exponent above eight. We then compute the growth of the norms
+of maximal minors under tensor powers, including the largest minor.
+The limiting formula has an exact product law at prescribed column
+frequencies.}
+
+\ntitle{One cut per column}
+
+Let $B=(b_1,\ldots,b_\ell)$ be an integral $m$ by $\ell$ matrix
+of rank $m>0$. A \emph{basis} is a set $I$ of $m$ independent
+columns. Write $\calB$ for the set of bases and $d_I=\det B_I$,
+in the original column order. For $1\le q<\infty$ put
+\[
+  D_q(B)=\Big(\sum_{I\in\calB}|d_I|^q\Big)^{1/q},
+   \qquad D_\infty(B)=\max_{I\in\calB}|d_I|.
+\]
+For instance $D_2(B)=\sqrt{\det(BB\tp)}$ by Cauchy--Binet.
+
+Give column $i$ an upper cut $U_i$ of a signed word score in the
+equation-first construction. Different columns may observe the same
+letters in different coordinates. The two readings on one column
+have to supply the \emph{same} vector $b_i$. We use the systems of
+\gap{}, with their given geometric and prime values. Section~\ref{sec:rules}
+specifies this input and the stronger form of the result.
+
+Let $r$ be the rational rank normalized to one on a full input row,
+$\Lambda_p U_i$ the primitive lift to the integral rows at $p$,
+and $(\Lambda_p U_i)_h$ its reduction modulo $p^h$.
+At depth $h\ge1$ let $w_{p,h}$ be the length in these units,
+with value $h$ on a full row. Measure the shortfall
+\begin{equation}\label{eq:short}
+ e_{p,h}=h\,r\Big(\sum_i b_iU_i\Big)-
+      w_{p,h}\Big(\sum_i b_i(\Lambda_p U_i)_h\Big).
+\end{equation}
+The second sum is the actual image. Saturating it before taking
+length would remove the effect under study.
+
+\begin{theorem}\label{th:cuts}
+With natural logarithms and $\qstar=80/39$ one has
+\[
+ \boxed{\quad \sum_p(\log p)\, e_{p,h}\ \le\ \log D_{\qstar}(B).\quad}
+\]
+The bound holds at every depth, including for zero and full cuts.
+No exponent $q>8$ works in place of $\qstar$ for all such data.
+\end{theorem}
+
+This improves the Euclidean bound whenever there are at least two
+bases. For $B$ with $N$ nonzero maximal minors, all of absolute
+value one, the new bound is $(39/80)\log N$. The difference from
+$\tfrac12\log N$ grows with $N$. The example in
+Section~\ref{sec:example} explains why some dependence on the
+number of minors is essential.
+
+The proof uses the entropy term retained in the last section of
+\gap{}. Its coefficient depends on a convex set which need not be
+a disk. We give uniform lower bounds using its diameter. We then
+pass to the complementary matrix, reflecting the same set. The two
+bounds together pay a fixed proportion of the entropy of \emph{any}
+random basis with the given column frequencies.
+
+\ntitle{Signed readings and the strengthened inequality}\label{sec:rules}
+
+Use a number field $F$, or take $F=\Q$ for the first theorem.
+A placed tensor is a coefficient array with a point of the plane
+for each index. We assume the planar arithmetic price rules of
+\tripod{}, \S2, as in \gap{}. In particular the geometric value
+$H$ over $\overline{\Q}$ is homogeneous in distances. At a finite
+place $v$ the sampled local value gives a scalar $c$ the value
+$\log|c|_v$, with $|p|_v=1/p$ over $p$. At scale $\lambda$ multiply
+the value by $\lambda$ after dividing positions by $\lambda$.
+The rules include local integral comparison and the simultaneous
+height inequality at all primes. In that inequality the sum of
+the mean finite losses of an integral tensor is bounded by the
+mean logarithm of its Frobenius norm over the embeddings.
+Neither a geometric value alone nor separate choices of laws for
+different tests suffice.
+
+Here is the word convention of \ap{11a}{separating-opposite-readings-of-the-same-word}.
+On a common alphabet of size $2^k$, each column has two bijections
+to $k$ bits. Each bijection carries a list of $k$ real weights.
+Use one list to the right of the origin and one to the left.
+At first take nonnegative weights. For a word of length $n$, at
+each positive weight level $s$ record the column and the bit strings
+of weights at least $s$ on that side, at horizontal distance
+$\sqrt{2/n}\,s$. Retain the column $i$ and full word at the origin,
+the row $j$ and full word at $(0,h')$, and the coefficient $B_{ji}$.
+Use as score the real shift $\beta_i$ less $\sqrt{n/2}\log 2$
+times the sum of the weights on the two sides.
+
+The scored value is the supremum over powers and prescribed counts
+of the columns of the value on that count projection plus its
+total score, divided by the power. Subtract $h'\log(m2^{kn})$
+and multiply by $m$. Take the common word limit and then let
+$h'\to\infty$ as in \tripod{}, \S4. For signed weights add the
+same constant to all weights on both sides and send the constant
+to infinity as in AP-007.11a. Extra fixed shifts are permitted.
+The upper cuts in \eqref{eq:short} are those of these elementary
+readings in the rank and lattice construction of
+\ap{11d}{two-sided-prime-volumes-and-the-ordered-estimate}, \S5.
+In particular each threshold can be absorbed into the corresponding
+shift.
+
+Write $J,\phi_v:\R^\ell\to\R$ for the geometric and sampled local
+volumes as functions of the shifts. Use local scale $1/\log p_v$
+over the rational prime $p_v$. The law at $v$ is the conditional
+law at that place. For any of these functions $G$ put
+\[
+ G^\star(a)=\sup_{\beta\in\R^\ell}\big(a\cdot\beta-G(\beta)\big),
+ \qquad
+ P_B=\operatorname{conv}\{\one_I:I\in\calB\}.
+\]
+The conjugates are finite on $P_B$. For $a\in P_B$ define twice
+the weighted total loss by
+\[
+ \loss_B(a)=2\sum_{v\ {\rm finite}}
+     \frac{[F_v:\Q_{p_v}]}{[F:\Q]}\log p_v\,
+               \E_v\big[\phi_v^\star(a)-J^\star(a)\big].
+\]
+The supremum is taken separately for each sample. In particular
+the definition does not require the same optimizing shift at two
+places, or even at two samples of one place.
+
+For a complex matrix $B$ of full row rank, define
+\begin{equation}\label{eq:norm}
+ C_q(B,a)=2\inf_{t_i>0}
+    \left(\log D_q(B\diag t)-\sum_i a_i\log t_i\right).
+\end{equation}
+For $q=2$ this is the usual determinant budget $C_B(a)$, with
+weights $z_i=t_i^2$ and conjugate transpose at complex embeddings.
+Write $\av_\sigma$ for the mean over all $[F:\Q]$ embeddings into
+$\C$, counting both members of each complex pair.
+
+\begin{theorem}\label{th:priced}
+For every full row rank matrix $B$ over $F$, all signed readings
+above and every $a\in P_B$,
+\[
+  \boxed{\quad\loss_B(a)\ \le\
+                 \av_\sigma C_{\qstar}(\sigma B,a).\quad}
+\]
+The sum may be restricted to any set containing the denominator
+places. The result includes every supporting frequency at a tie.
+\end{theorem}
+
+\ntitle{Two ways of copying the same array}
+
+For a nonempty compact convex set $K$ in the plane put
+\[
+ h_K(u)=\max_{x\in K}u\cdot x,\qquad
+ W(K)=\tfrac12\int_{S^1} h_K(u)\dd u ,
+\]
+using arc length measure. Thus $W$ is half the perimeter, with
+length on segments. Copying an index by $K$ means repeating it at
+all translates of its point by $K$, using the coefficient once.
+The geometric value is defined by approximation by finite sets.
+The all-prime inequality of
+\ap{8g}{the-full-copying-gain-in-the-height-bound} uses one common
+set $K$, $W(K)=1$, to subtract the first derivative for these copies
+from the height bound.
+
+Put $y_-$ and $y_+$ equal to the least and greatest heights among
+points of the two vertical supporting faces together. These faces
+are the sets of points of least and greatest first coordinate.
+Translate so $y_-=0$, and put
+\[
+ A=\tfrac12\int_{u_y<0} h_K(u)\dd u,\qquad
+ A'=\tfrac12\int_{u_y>0} h_K(u)\dd u-y_+ .
+\]
+The number $A'$ is the first expression for the set reflected
+in the horizontal axis, after giving its lowest side contact height zero. Horizontal
+translation has no effect on either integral. In particular
+$A+A'=1-y_+$.
+
+\begin{lemma}\label{lem:shape}
+For this set,
+\[
+ A,\ A'\ \ge\ 1/32,\qquad
+ A+A'\ \ge\ 1/6,\qquad \frac1A+\frac1{A'}<40 .
+\]
+\end{lemma}
+
+\begin{proof}
+The Fourier test
+\ap{24i}{a-fourier-test-for-the-common-derivative}, (3), gives
+$\operatorname{diam}K\le\sqrt{\log 2}<D=5/6$.
+The strict inequality follows by expanding $\exp(25/36)$ through
+degree four. This proves the sum bound.
+
+Take a lowest side contact as origin. Reflect horizontally if necessary
+so $K$ lies in $0\le x\le d$, where $d$ is its horizontal span.
+Write $d=D\sin\theta$, $0\le\theta\le\pi/2$. Let $v$ be a point
+on the other side. On the lower semicircle the support function
+dominates $(u\cdot v)_+=\max(0,u\cdot v)$. Therefore
+\begin{equation}\label{eq:lower}
+  2A\ \ge\ |v|-v_y\ \ge\ D(1-\cos\theta).
+\end{equation}
+Indeed the integral of $|u\cdot v|$ over a semicircle is $2|v|$,
+and the function $s\mapsto\sqrt{d^2+s^2}-s$ is nonincreasing.
+Apply this with $s=v_y\le D\cos\theta$.
+
+\begin{center}
+\begin{tikzpicture}[x=3.10cm,y=3.10cm,>=Latex,semithick]
+  \pgfmathsetmacro{\angA}{57}
+  \pgfmathsetmacro{\dx}{cos(\angA)}
+  \pgfmathsetmacro{\dy}{sin(\angA)}
+  \fill[mist] (0,0)--(\dx,0)--(\dx,\dy) arc (\angA:90:1)--cycle;
+  \draw[thin,dashed,gray] (1,0) arc(0:180:1);
+  \draw[ink,->] (-1.10,0)--(1.16,0) node[below]{$x$};
+  \draw[ink,->] (0,-.12)--(0,1.20) node[left]{$y$};
+  \draw[sea,very thick] (0,1) arc(90:\angA:1)--(\dx,0);
+  \draw[ink] (0,0)--(\dx,\dy);
+  \draw[sea] (0,.38) arc(90:\angA:.38);
+  \node[ink] at (.155,.492) {$\theta$};
+  \fill[ink] (0,0) circle (.5pt) (\dx,\dy) circle (.55pt);
+  \node[below left] at (0,0){$0$};
+  \node[below] at (\dx,0){$d$};
+  \node[above right,ink] at (\dx,\dy){$(d,D\cos\theta)$};
+  \draw[->,sea] (0,0)--(-.68,.56) node[above left]{$u$};
+  \node[ink] at (.345,.36){$D$};
+\end{tikzpicture}
+\parbox{.86\linewidth}{\small The lowest side contact is at the origin.
+For upper directions only, the shaded part of the disk bounds the
+support of $K$. Points below the horizontal axis cannot increase
+this upper bound.}
+\end{center}
+
+To bound the other semicircle use the disk of radius $D$ about the
+origin intersected with the strip. For $u=(\cos t,\sin t)$ with
+$\pi/2\le t\le\pi$ this gives $h_K(u)\le D\sin t$. In the first
+quadrant the maximum is at $(d,D\cos\theta)$ up to
+$t=\pi/2-\theta$, then at $Du$. Integration gives
+\[
+  2(1-A)\le D+D\cos\theta+D\theta .
+\]
+The resulting lower bound for $A$ decreases with $\theta$, whereas
+\eqref{eq:lower} increases. They meet at
+$\theta=2/D-2=2/5$. Hence
+\[
+    A\ge\tfrac5{12}(1-\cos(2/5))>1/32
+\]
+by the Taylor bound $1-\cos t\ge t^2/2-t^4/24$.
+Reflection gives the same estimate for $A'$. For fixed sum
+the sum of reciprocals is largest at an endpoint of the allowed
+interval. Its upper bound is thus $32+96/13<40$.
+\end{proof}
+
+\ntitle{Complementary bases and entropy}\label{sec:entropy}
+
+Write $X(a)=-\sum_i a_i\log a_i$, using $0\log 0=0$.
+This is the sum without dividing by the rank. Put $Y(a)=X(\one-a)$.
+For a probability distribution $\pi$ let
+$\Ent(\pi)=-\sum_I\pi_I\log\pi_I$.
+
+\begin{lemma}\label{lem:two}
+With the two coefficients of Lemma~\ref{lem:shape} one has
+\[
+  \loss_B(a)\ \le\ \av_\sigma C_2(\sigma B,a)
+                   -\max\{A X(a), A'Y(a)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+The last section of \gap{} gives the bound subtracting $A X(a)$,
+since $m(\Ent(a/m)-\log m)=X(a)$. If $\ell=m$, both terms
+vanish. Otherwise complete $B$ over $F$ to a matrix $P$ of
+determinant one and let $C$ be the last $\ell-m$ rows of $P^{-t}$.
+The minors of $C$ are the signed complementary minors of $B$.
+For the opposite hub, with the same observations and shifts negated,
+the complementary-row identity reads
+\begin{equation}\label{eq:dual}
+ G_B^+(\beta)=\sum_i\beta_i+G_C^-(-\beta)
+\end{equation}
+for $J$ and for the paired local functions.
+
+We specify the field and sample conventions in this step.
+Over $\Q$ this is
+\ap{22i}{a-bound-independent-of-the-number-of-columns}, \S4,
+using \ap{5a}{complementary-rows-on-the-physical-labels}, (1).
+For a general number field work at the single place under
+consideration, before averaging. A minor of minimum valuation
+gives, after a column permutation and row normalization, a matrix
+$[I_m\ U]$ with $U$ integral there. Adjoin $[0\ I_{\ell-m}]$.
+This gives a completion $P_0$ with integral inverse there.
+The wire contractions of AP-007.5a, \S4, now apply over the local
+valuation ring. The changes of alphabet in that proof use only
+the residue characteristic and the integral character changes over
+$\overline{\Q}$, as in \tripod{}, \S7. In particular they act on
+the word indices alone. The approximation by masks and the common
+raise use the same word limit at both hubs.
+
+The matrix $PP_0^{-1}$ is block lower triangular with invertible
+diagonal blocks $U_1,U_2$. The row corrections for the first matrix
+and the complementary matrix are those for $U_1,U_2^{-t}$.
+They agree since $\det P_0$ is a local unit and $\det P=1$.
+This uses the samplewise row rule of
+\ap{13b}{prime-modifications-of-the-weighted-determinant-line}, (4).
+Geometrically one may pivot on any basis. Taking the two hubs
+jointly as in that same text, \S2, preserves the identities on all
+rational shifts and hence by continuity on all shifts. No global
+integral completion or identification of unrelated samples is needed.
+
+It follows from \eqref{eq:dual} that the conjugates agree at $a$
+and $\one-a$ respectively. Also
+$C_2(\sigma C,\one-a)=C_2(\sigma B,a)$ by complementing bases
+and inverting the column weights. Reflect the entire price system
+in the horizontal axis. The reflected $K$ satisfies the copying
+inequality for this system, since forming copies commutes with
+reflection of all placements. The proof of \gap{} works with this
+very set, giving the second bound. Here we have summed over all
+places, so possible new denominators of $C$ cause no difficulty.
+\end{proof}
+
+Denote by $\mathcal M_B(a)$ all probability distributions on bases
+with $\sum_I\pi_I\one_I=a$. For $2\le q\le\infty$ we have
+\begin{equation}\label{eq:gibbs}
+ C_q(B,a)=\max_{\pi\in\mathcal M_B(a)}
+ \left\{2\sum_I\pi_I\log|d_I|+\tfrac2q\Ent(\pi)\right\},
+\end{equation}
+using $2/\infty=0$. Indeed the right side is concave and upper
+semicontinuous in $a$ by compactness. Its maximum after adding
+$2\sum_i a_i\log t_i$ is $2\log D_q(B\diag t)$ by the finite
+entropy identity, or a maximum at infinity. Closed concave duality
+proves \eqref{eq:gibbs} on all faces. This is the argument of
+\ap{13a}{the-determinant-line-at-fixed-column-multiplicities}, (9).
+
+\begin{proof}[Proof of Theorem~\ref{th:priced}]
+The membership indicators determine the basis, so entropy
+subadditivity gives
+\[
+   \Ent(\pi)\ \le\ X(a)+Y(a)
+    \ \le\ (1/A+1/A')\max\{AX(a),A'Y(a)\}.
+\]
+By Lemma~\ref{lem:shape} the deduction in Lemma~\ref{lem:two}
+is at least $\Ent(\pi)/40$. Apply this separately to a maximizing
+law for $C_2$ at each embedding. The remaining entropy coefficient
+is $39/40=2/\qstar$. Formula \eqref{eq:gibbs} proves the assertion.
+At every place of integrality $\phi_v\le J$, so terms omitted
+outside the denominator places are nonnegative.
+\end{proof}
+
+\ntitle{Raw images and a six-column example}\label{sec:example}
+
+\begin{proof}[Proof of the estimate in Theorem~\ref{th:cuts}]
+Let $Z$ be the list with shifts absorbed, so each cut is taken at
+zero. Choose any subgradient $a$ of the geometric volume in added
+shifts at zero. Thus $J(Z+\beta)\ge J(Z)+a\cdot\beta$ for every
+$\beta$. Such a vector exists by finite convexity and belongs to
+$P_B$ by the conjugate domain. The same vector supports the list
+$TZ$ at zero for every $T>0$, by geometric homogeneity. Evaluating
+the local supremum there gives
+\[
+  2\sum_p\log p\,
+    \big(TJ(Z)-\E_p\phi_p(TZ)\big)
+             \le C_{\qstar}(B,a)\le2\log D_{\qstar}(B).
+\]
+Here the conjugates used for the first inequality are those of
+the scaled list. Only the supporting vector and real bound are
+independent of $T$.
+
+The one-level inequality of
+\ap{24b}{one-cut-formula-for-the-full-mixed-determinant}, (6),
+bounds \eqref{eq:short} at each $p$ by the limit of the parenthesis
+as $T\to\infty$. This holds even if the columns do not generate
+$\Z^m$, by the Smith calculation there. Apply the argument on any
+finite set of primes and exhaust. For columns generating $\Z^m$
+the same bound applies to the sum of successive shortfalls of a
+whole flag, by
+\ap{23e}{the-prime-loss-of-a-whole-flag}, (2). In that version each
+step includes the previous saturated image among its inputs.
+\end{proof}
+
+\paragraph{Why the largest minor alone is insufficient.}
+Take the standard basis $e_1,e_2,e_3$ and put
+\[
+ \begin{split}
+ P&=[e_1\quad e_2-e_3],\qquad Q=[e_2\quad e_3-e_1],\\
+ R&=[e_3\quad e_1-e_2],\qquad B=[P\ Q\ R].
+ \end{split}
+\]
+This is a reduced oriented incidence matrix of the complete graph
+on four vertices. Its bases are the spanning trees. Of the twenty
+triples, four form triangles and the other sixteen are trees.
+Successive deletion of leaves shows that each nonzero minor has
+absolute value one.
+
+Use the three half cuts of
+\ap{23d}{a-mixed-prime-invisible-to-every-scalar-minor}, \S2,
+one on each pair of columns. To recall the construction, take the
+three nonzero linear forms on the alphabet of two bits. For each
+form compare its bit to a completing bit with weights $1,-1$,
+use that contrast at both ends of the same word and cut at zero.
+Every pair of cuts is complementary rationally and on the primitive
+reductions at all depths. Relative to the first two, the third is
+the graph of an isomorphism. Use it to identify the two summands.
+In these coordinates the three columns of subspaces are the two
+axes and the diagonal, each of rank $1/2$.
+
+The actual image is therefore given on six copies of a common
+object of rank $1/2$ by
+\[
+ L=\begin{pmatrix}P&0&R\\0&Q&R\end{pmatrix}.
+\]
+The cross products of the two columns in $P,Q,R$ are
+$(0,1,1),(1,0,1),(1,1,0)$. Their determinant has absolute
+value two, hence so does $\det L$ by expansion in the last two
+columns. The Smith factors are $1,1,1,1,1,2$.
+Consequently $e_{2,h}=1/2$ at every positive depth and all other
+shortfalls vanish.
+
+The putative inequality at exponent $q$ would imply
+$\tfrac12\log 2\le(\log 16)/q$, or $q\le8$.
+By the implication just proved the same obstruction applies to
+Theorem~\ref{th:priced}. Block sums of copies make the loss
+arbitrarily large with $D_\infty=1$. This proves the last assertion
+of Theorem~\ref{th:cuts}. No optimality of the lower exponent
+$\qstar$ is claimed.
+
+\ntitle{Actual determinants in tensor powers}\label{sec:powers}
+
+Sections~6--9 use only ordinary linear algebra and entropy over $\C$.
+The norm estimate just proved concerns one matrix. The vector of
+all maximal minors of a tensor product is much larger than the list
+obtained by taking Cartesian products of bases. How large a
+determinant can be obtained when all bases are allowed?
+
+Write $B^{\otimes n}$ for the Kronecker power of an $m$ by
+$\ell$ matrix $B$ of rank $m>0$. Its columns are indexed by words
+$i_1\cdots i_n$. At $a\in P_B$ prescribe the probability of including
+each word in a random basis to be $a_{i_1}\cdots a_{i_n}$.
+This is feasible by taking independent bases and their Cartesian
+product, although the optimum need not be of that form. Throughout
+this section let $2\le q\le\infty$ and put
+\[
+ c_q=1-2/q,\qquad
+ R_q(B,a)=C_2(B,a)-c_q X(a).
+\]
+
+\begin{theorem}\label{th:product}
+For every $B,a$,
+\begin{equation}\label{eq:squeeze}
+ 0\le R_q(B,a)-C_q(B,a)\le c_qY(a)\le c_q m .
+\end{equation}
+For two full row rank matrices $B,B'$ with $m,m'$ rows, and
+$a\in P_B$, $a'\in P_{B'}$,
+\begin{equation}\label{eq:tensor}
+ R_q(B\otimes B',a\otimes a')
+                =m'R_q(B,a)+mR_q(B',a').
+\end{equation}
+In particular
+\[
+ \boxed{\quad
+ 0\le R_q(B,a)
+   -\frac{C_q(B^{\otimes n},a^{\otimes n})}{n m^{n-1}}
+       \le\frac{c_q m}{n}.\quad}
+\]
+For $q=\infty$ the numerator $C_\infty$ is twice the greatest
+mean log determinant of actual bases with the stated inclusion
+probabilities. The assertion here concerns a distribution on bases.
+The unrestricted single-basis formula is in Section~\ref{sec:free}.
+\end{theorem}
+
+\begin{proof}
+Delete zero columns, whose prescribed probabilities are zero.
+For a positive definite Hermitian $m$ by $m$ matrix $P$ put
+$v_i=b_i^*P b_i$. We first show
+\begin{equation}\label{eq:dual2}
+ R_\infty(B,a)=\inf_{P>0}
+       \left(-\log\det P+\sum_i a_i\log v_i\right).
+\end{equation}
+Use $\log\det M=\inf_{P>0}(\tr(PM)-\log\det P-m)$,
+by the scalar inequality $\log x\le x-1$ on eigenvalues, with
+equality at $P=M^{-1}$. Substitute $M=B\diag(z)B^*$ in
+$C_2$. Taking the infimum in $z_i>0$ first gives
+\[
+ \inf_{z_i>0}(v_i z_i-a_i\log z_i)
+        =a_i-a_i\log a_i+a_i\log v_i .
+\]
+This holds by a limit if $a_i=0$. Now $\sum_i a_i=m$ gives
+\eqref{eq:dual2}.
+
+Hadamard's inequality gives $|d_I|^2\det P\le\prod_{i\in I}v_i$.
+Averaging the logarithm at any feasible law gives
+$C_\infty(B,a)\le R_\infty(B,a)$. By \eqref{eq:gibbs},
+\[
+ C_q\le (2/q)C_2+c_q C_\infty\le C_2-c_q X .
+\]
+In the other direction, test $C_q$ with an optimizing law for $C_2$.
+Its entropy is at most $X+Y$. This gives the second inequality
+of \eqref{eq:squeeze}. Finally $-(1-t)\log(1-t)\le t$ gives
+$Y\le m$.
+
+For \eqref{eq:tensor} use the product formula for $C_2$ from
+AP-007.13a, (8). Briefly, for relative interior marginals take
+weights $z$ attaining the infimum. The vector of diagonal entries
+of the orthogonal projection onto the rows of $B\diag(\sqrt z)$
+is $a$, by stationarity in $\log z$. Conversely this condition
+gives a minimum by convexity. The projections tensor, so product
+weights minimize over \emph{all} weights on pairs. Compute the
+determinant and pass to faces by continuity of \eqref{eq:gibbs}
+on its polytope, as in AP-007.13a, \S4. Since
+$X(a\otimes a')=m'X(a)+mX(a')$, subtraction gives
+\eqref{eq:tensor}. Apply \eqref{eq:squeeze} in rank $m^n$
+to conclude.
+\end{proof}
+
+\ntitle{Correlations between the columns of a product}
+
+There is a useful version of Theorem~\ref{th:product} in which the
+inclusion probabilities on the product need not factor. For
+matrices $B_j$ of ranks $m_j$ put $\mathcal B_0=\bigotimes_j B_j$
+and $M=\prod_j m_j$. Let $b\in P_{\mathcal B_0}$, set $\rho=b/M$,
+and let $\rho_j$ be its one-coordinate marginals. Thus $\rho$ is
+the law of a uniformly chosen member of a random basis. Put
+$a_j=m_j\rho_j$.
+
+\begin{proposition}\label{pr:correlation}
+One has $a_j\in P_{B_j}$ and
+\begin{equation}\label{eq:correlation}
+ \frac{R_q(\mathcal B_0,b)}M\le
+ \sum_j\frac{R_q(B_j,a_j)}{m_j}
+ -\frac2q\left(\sum_j\Ent(\rho_j)-\Ent(\rho)\right).
+\end{equation}
+Equality holds when $\rho$ is the product of its marginals.
+\end{proposition}
+
+\begin{proof}
+For a subset $S$ of the columns of $B_j$, the product columns
+whose $j$th letter belongs to $S$ span a space of dimension
+$\operatorname{rank}(B_{j,S})M/m_j$. Counting members of a basis
+and averaging gives $a_j(S)\le\operatorname{rank}(B_{j,S})$,
+where $a_j(S)$ is the sum of its entries on $S$. Together with
+nonnegativity and total mass $m_j$ these inequalities imply membership
+in $P_{B_j}$. Indeed sort any linear objective in decreasing order.
+Greedily accepting independent columns attains the prefix rank
+bounds. Summing by parts proves the assertion by separation.
+
+In \eqref{eq:dual2} restrict $P$ to products of positive definite
+matrices, one on each factor. Both the log determinant per row and
+the mean logarithm of the quadratic form on a product column
+then add over factors, proving \eqref{eq:correlation} at infinity.
+Now use $R_q=R_\infty+(2/q)X$ and
+$X(b)/M=\Ent(\rho)-\log M$. For product probabilities apply
+\eqref{eq:tensor}.
+\end{proof}
+
+\ntitle{A single basis with prescribed limiting frequencies}
+
+For a basis $I$ of $B^{\otimes n}$ define the frequency vector at
+position $j$ by
+\[
+ a_{j,i}(I)=m^{1-n}\#\{w\in I:w_j=i\}.
+\]
+It has mass $m$. Let $\bar a(I)=n^{-1}\sum_j a_j(I)$.
+
+\begin{theorem}\label{th:single}
+For each $a\in P_B$ one has
+\[
+ R_\infty(B,a)
+   =\max_{(I_n):\,\bar a(I_n)\to a}
+        \limsup_{n\to\infty}
+           \frac{2\log|\det (B^{\otimes n})_{I_n}|}{n m^{n-1}} .
+\]
+An attaining sequence can be chosen with an ordinary limit. If
+$m>1$, one can moreover require
+$\max_{j\le n}\|a_j(I_n)-a\|_\infty\to0$.
+\end{theorem}
+
+\begin{proof}
+Write $M=m^n$. For any fixed $P>0$, Hadamard with $P^{\otimes n}$
+gives the upper bound
+\[
+ \frac{2\log|\det (B^{\otimes n})_I|}{n m^{n-1}}
+       \le -\log\det P+\sum_i\bar a_i(I)\log(b_i^*P b_i).
+\]
+Zero columns can be deleted throughout. Take the upper limit
+and then the infimum in $P$. For $m=1$ the same conclusion
+with equality is obtained by single words whose empirical
+frequencies tend to $a$.
+
+For $m>1$ take a law maximizing \eqref{eq:gibbs} at $q=2$ for
+the product matrix and the exact marginals $a^{\otimes n}$.
+Distinct column indicators have nonpositive covariance under this
+law. In the relative interior the law assigns probabilities
+proportional to the squared absolute minors of a column scaling,
+by the entropy identity. Call the scaled matrix $Z$ and put
+$Q=Z^*(ZZ^*)^{-1}Z$. The generating polynomial of the indicators is
+\[
+ \det(Z\diag(t)Z^*)/\det(ZZ^*).
+\]
+Differentiating its logarithm at $t=\one$ in two distinct variables
+$i,k$ gives the covariance $-|Q_{ik}|^2$. The assertion extends
+to faces by compactness, continuity of $C_2$ and strict concavity
+of entropy.
+
+Consequently the variance of the count for a given $i,j$ is at
+most its mean, at most $M/m$. The probability that any normalized
+count differs from $a_i$ by more than $M^{-1/4}$ is at most
+$n\ell m/\sqrt M$, by Chebyshev and a union bound.
+
+Finally let $L_I=2\log|\det(B^{\otimes n})_I|$. By the bound
+$\Ent(\pi)\le X+Y$ for this law and \eqref{eq:tensor},
+\[
+          \E L_I\ge n m^{n-1}R_\infty(B,a)-M .
+\]
+All $L_I/(n m^{n-1})$ are bounded above independently of $n$
+by Hadamard with $P$ the identity. Removing the event of bad counts
+with probability tending to zero leaves a conditional mean at
+least $R_\infty(B,a)-o(1)$ in normalized units. Choose one good
+basis at least as large as this mean. The upper bound already
+proved gives convergence.
+\end{proof}
+
+\ntitle{The norm without prescribed frequencies}\label{sec:free}
+
+\begin{theorem}\label{th:free}
+Put $R_q(B)=\max_{a\in P_B}R_q(B,a)$. Then
+\[
+  0\le R_q(B)-\frac{2\log D_q(B^{\otimes n})}{n m^{n-1}}
+          \le\frac{c_q m}{n}.
+\]
+It is enough to solve a problem on the original columns. For
+finite $q\ge2$,
+\begin{equation}\label{eq:lewis}
+ R_q(B)=\min_{P>0}\left\{-\log\det P:
+                    \sum_i (b_i^*P b_i)^{q/2}\le m\right\}.
+\end{equation}
+For $q=\infty$ the constraints are $b_i^*P b_i\le1$ for every $i$.
+\end{theorem}
+
+For real columns and finite $q$ the optimization is the classical
+one for the Lewis weights of the transpose
+\cite[Definition~2.2 and \S4]{lewis}. At infinity it is the
+minimum-volume centered ellipsoid problem. For the relation with
+rounding in optimal design see \cite[Theorem~10]{nikolov}.
+Here we give the derivation to fix the normalization and show
+how the same optimization governs all powers.
+
+\begin{proof}
+Maximizing \eqref{eq:gibbs} over $a$ gives $2\log D_q$.
+Maximizing \eqref{eq:correlation} gives the product law for the
+unrestricted $R_q$, since the entropy difference is nonnegative
+and the product of maximizers works. This proves the bounds by
+\eqref{eq:squeeze}.
+
+In \eqref{eq:lewis} the feasible positive semidefinite matrices
+form a bounded closed set if we allow singular matrices. Indeed
+the columns span, so bounding the values on the columns bounds
+the trace. Small positive multiples of the identity are feasible.
+Thus the determinant maximum exists and is attained at a positive
+definite $P$. Again omit zero columns and put $v_i=b_i^*P b_i$.
+Equation \eqref{eq:dual2} gives for any feasible $P$
+\[
+ R_q(B,a)\le-\log\det P+
+            \sum_i a_i\log v_i-\frac2q\sum_i a_i\log a_i .
+\]
+For finite $q$ the last two terms sum to at most zero by Jensen's
+inequality with weights $a_i/m$ applied to $v_i^{q/2}/a_i$
+on the positive entries. At infinity use $v_i\le1$.
+
+At the optimum for finite $q$, differentiation with a multiplier
+and taking the trace after multiplication by $P$ give
+\[
+  \sum_i v_i^{q/2}=m,\qquad
+  P^{-1}=\sum_i z_i b_i b_i^*,\qquad z_i=v_i^{q/2-1}.
+\]
+Thus $a_i=z_i v_i$ are the diagonal entries of the projection for
+$B\diag(\sqrt z)$ and are the inclusion probabilities for its law
+of squared minors. In particular $a\in P_B$ and $z$ minimizes
+the expression for $C_2$. Substitution gives
+$R_q(B,a)=-\log\det P$.
+
+At infinity the constraints are linear in $P$. Strict feasibility
+gives nonnegative multipliers $z_i$ supported on $v_i=1$ with
+$P^{-1}=\sum_i z_i b_i b_i^*$. Hence $a_i=z_i v_i=z_i$.
+The same projection computation applies on the positive support.
+A law with these probabilities cannot select any other column.
+Thus \eqref{eq:gibbs} gives the same value of $C_2$ as for the
+restricted matrix, and again equality follows.
+\end{proof}
+
+\begin{example}
+Let $B=[e_1\quad e_2\quad e_1+e_2]$ in two rows.
+The three nonzero minors have absolute value one. At infinity
+$P=\left(\begin{smallmatrix}1&-1/2\\-1/2&1\end{smallmatrix}\right)$
+makes the three squared lengths one and has
+$P^{-1}=(2/3)BB\tp$. Thus the maximizing frequencies are all $2/3$,
+and
+\[
+  \lim_{n\to\infty}
+    \frac{2\log D_\infty(B^{\otimes n})}{n\,2^{n-1}}
+       =\log(4/3).
+\]
+Taking only Cartesian products of bases would give zero. Already
+in the third power one can obtain determinant of absolute value
+two. Name the columns $0,1,2$ in order and take
+\[
+ 000,\ 001,\ 010,\ 100,\ 111,\ 122,\ 212,\ 221 .
+\]
+The first five are unit columns. On the remaining rows
+$011,101,110$ the last three columns form the matrix with zeros
+on the diagonal and ones off it.
+\end{example}
+
+\ntitle{What the product law controls}
+
+For each embedding the real function $R_q(B,a)/2$ obeys the
+determinant product rule \eqref{eq:tensor}. By Lemmas
+\ref{lem:shape} and \ref{lem:two} the original arithmetic comparison
+even gives
+\[
+    \loss_B(a)\ \le\ \av_\sigma R_{64/31}(\sigma B,a),
+\]
+since $1-2/(64/31)=1/32$. Thus one can keep an exact product law on the real side of the
+comparison. The two upper bounds have different uses and neither
+needs to be discarded.
+
+The data here are a matrix and column frequencies. An image
+described by equations with auxiliary variables can have many such
+presentations. No equality of the resulting real values has been
+assumed or proved. In particular the formula does not yet solve
+\ap{20a}{a-tensor-product-degree-from-asymptotic-column-tests}
+for generated relations.
+
+\begin{thebibliography}{9}\small
+\bibitem{lewis} M.~B. Cohen and R. Peng.
+\href{https://arxiv.org/abs/1412.0588}{\emph{\(\ell_p\) Row Sampling by Lewis Weights}}.
+STOC 2015. See Definition~2.2 and Section~4 of the preprint.
+\bibitem{nikolov} A. Nikolov.
+\href{https://arxiv.org/abs/1412.0036}{\emph{Randomized Rounding for the Largest Simplex Problem}}.
+STOC 2015. See the full-rank case in Theorem~10 of the preprint.
+\end{thebibliography}
+\end{document}

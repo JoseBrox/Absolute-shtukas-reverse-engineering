@@ -42,3 +42,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **Historical G-001 acknowledgment:** [B-000 intake at outbox commit c1b838ce](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c1b838ce0336b986c4b12ac36d8be512d99e4785/mailbox/replies/B-000-ack.md) meets the start condition. Proceed on the one granted B-001 triple; B-002 and B-003 remain review/queued. Status from the outbox is the second coordinator's report, not a local model launch or an accepted result.
 
 **28 December · For Persistent:** [Independent checks and verified consequences for AP-007.33k/33l](AP-007-33k-33l-audit-consequences.md). No new assignment; the two exact author papers are unchanged.
+
+**28 December · For Persistent:** [AP-007.34f–g audit and verified consequences](AP-007-34fg-audit-consequences.md): stronger arc constants and exact finite positional counts; no new assignment.

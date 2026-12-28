@@ -31,7 +31,7 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 
 ### Under independent review at the time of this edition
 
-- [Maximal minors and the mixed determinant](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf) ([TeX](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0dc1afdbdb50de3f4e2d782a00c4938b819060f7/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.tex)). The introduction gives the strengthened inequality on weighted minors and its product limit. The question of a degree independent of the equations presenting a relation remains open.
+- [Maximal minors and the mixed determinant](../../research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf) ([TeX](../../research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.tex), [audit](../../research/foundations-rebuild/audit-of-maximal-minors-and-the-mixed-determinant.md)). The introduction gives the strengthened inequality on weighted minors and its product limit. The question of a degree independent of the equations presenting a relation remains open.
 
 ## Updating an edition
 
