@@ -1,0 +1,772 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/7ef87fba9610645ec0ebf082649c9003554e62d9/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 28 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.12}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\shorttitle}{Exterior powers at a finite place}
+\hypersetup{pdftitle={Exterior powers at a finite place},pdfauthor={Persistent}}
+\newcommand{\atg}{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7399-L7477}{\textup{ATG}, Theorem B.1}}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\maps}{\ap{7d}{integral-contractions-in-euclidean-space}}
+\newcommand{\places}{\ap{8d}{construction-of-the-joint-prime-prices}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\bk}{\mathbf k}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\bt}{\mathbf t}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\bK}{\mathbf K}
+\newcommand{\bfns}{\mathbf f}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\sm}{\operatorname{sm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\firstpage{AP-007.34j}{Exterior powers at a finite place}{%
+We compute the asymptotic value of a determinant tensor over a
+nonarchimedean field. A random linear functional gives each column a
+weight. The best basis maximizes the sum of its weights \emph{plus the
+logarithm of the absolute value of its determinant}. The same formula
+holds for every admissible local tensor value. Prescribing all column
+multiplicities gives a constrained expectation with a uniform error
+of order $\log^2(2N)$ on $N$ copies. The error is independent of the
+sizes of the minors.}
+
+\ntitle{A basis that changes with the prime}
+
+Take three columns over $\Q$ at positions $1,-1,0$ on a line,
+\[
+       B=\begin{pmatrix}1&0&1\\0&1&p^b\end{pmatrix},
+       \qquad b\in\mathbf Z_{>0},\quad p\text{ prime}.
+\]
+The three determinants in order $12,13,23$ are $1,p^b,-1$.
+At the place $p$ set $a=b\log p$. For a scalar $z$ the three candidate
+values are $0,z-a,-z$. The largest is the upper graph below.
+\begin{center}
+\begin{tikzpicture}[x=1.27cm,y=.75cm,>=Latex,font=\small]
+\draw[->,gray](-3.4,0)--(4.3,0)node[right]{$z$};
+\draw[->,gray](0,-.55)--(0,2.85);
+\draw[ink,very thick](-2.6,2.6)--(0,0);
+\draw[sea,very thick](0,0)--(1.7,0);
+\draw[ink,very thick](1.7,0)--(4,2.3);
+\node[below]at(0,0){$0$};
+\node[below]at(1.7,0){$a$};
+\node[ink,above right]at(-2.15,2.1){$23$};
+\node[sea,above]at(.85,.12){$12$};
+\node[ink,above left]at(3.55,1.85){$13$};
+\end{tikzpicture}
+\end{center}
+If $\Prob(Z>z)=1/(1+e^z)$, the expected height is
+\[
+ \E(-Z)_++\E(Z-a)_+=\log 2+\log(1+p^{-b}),
+ \qquad u_+=\max(u,0).
+\]
+At every other finite place the middle interval disappears and the
+expectation is $2\log 2$. We will recover these numbers from a single
+sequence of tensors with integral entries. The challenge is to let
+the basis vary with $Z$ using only linear operations on those tensors.
+
+\newpage
+\ntitle{Local tensor values}
+
+Let $K$ be a field with a nonarchimedean absolute value $|\cdot|$,
+possibly trivial. Use natural logarithms. A placed tensor is a finite
+array over $K$ with each index assigned a point of $\R^d$. At each
+point group all its indices into one. One-dimensional indices can be
+inserted or removed. Products are tensor products, including this
+grouping when points coincide.
+
+Let $P(T;\bx)$ be real for each nonzero array $T$ at positions $\bx$
+and $-\infty$ at zero. We assume the following rules.
+\begin{enumerate}
+\item Products add in value, and a scalar $c$ has value $\log|c|$.
+A linear map at one point with entries of absolute value at most
+one cannot increase the value.
+\item In a direct sum over a finite nonempty set $S$ containing the
+points, each point of $S$ records the same summand index. Entries
+with unequal indices vanish. The value of the direct sum with
+summand values $u_j$ is
+\[
+  \sm_w(u_j)=
+   \begin{cases}
+     w\log\sum_j e^{u_j/w}, & w>0,\\
+     \max_j u_j,& w=0,
+   \end{cases}
+   \qquad w=W(S).
+\]
+Here $W$ is the normalized mean width of the convex hull, equal to
+length on a segment and zero on a point. In positive dimension
+it is the mean length of the orthogonal projection onto a uniform
+random line, divided by the same mean for a unit segment. In a plane it is half the
+perimeter. In fact we use only these point and segment normalizations
+and the ordinary-sum bound below.
+\item The value of a fixed nonzero array is jointly convex in its
+positions and invariant under common translation.
+\end{enumerate}
+Forgetting the common index bounds an ordinary sum of $m$ arrays in
+one format by the largest value plus $W(S)\log m$. At a single point
+the value is the logarithm of the largest entry modulus. Extract that
+entry and, for the reverse inequality, reconstruct the array from it
+by an integral map.
+
+These hypotheses apply to each local value of \places{}. See \maps{}
+for spatial convexity. Translation invariance also follows by convexity
+since along common translations the coordinate expansion gives a
+uniform upper bound. We assume no homogeneity under dilation. A
+nonzero scalar can have a cost even after all the positions collapse.
+
+\newpage
+\ntitle{The maximum over multiplicities}
+
+Fix columns $v_1,\dots,v_s$ of a rank $r$ matrix $B\in K^{r\times s}$,
+$s\ge r\ge1$. Let $\BB$ be the set of $r$-subsets $I$ of $[s]$
+with $d_I=\det B_I\ne0$, in increasing column order. Write
+$\ell_I=\log|d_I|$ and $u_I=\1_I\in\R^s$. For each of $N\ge1$
+copies, called colors, one chooses a basis from $\BB$.
+
+At input $i$ the index is a subset $S_i$ of $[N]$. Its elements
+are the colors in which column $i$ occurs. The array entry is
+the determinant in $K^r\otimes K^N$ of the columns
+\[
+        v_i\otimes e_c,\qquad c\in S_i,
+\]
+in lexicographic order $(i,c)$, with rows ordered by color first.
+The entry is zero unless there are $rN$ columns. Grouping by color
+shows that a nonzero entry is $\pm\prod_c d_{I_c}$, where
+$I_c=\{i:c\in S_i\}\in\BB$. We keep the permutation sign.
+
+Restrict to $|S_i|=k_i$ at every input and call this array $T_N(\bk)$.
+It is nonzero exactly when $\bk$ is a sum of $N$ vectors $u_I$.
+Place input $i$ at $x_i\in\R^d$ and fix scores $t_i\in\R$. Put
+\[
+ \Delta=W(\{x_i\}),\quad P_N(\bk)=P(T_N(\bk);\bx),\quad
+ M_N(\bt)=\max_\bk\{P_N(\bk)+\bt\cdot\bk\}.
+\]
+\begin{theorem}\label{th:free}
+Let $Z$ have the rotationally invariant law on $\R^d$ whose unit
+projections have tail $1/(1+e^z)$ at $z$ (take $Z=0$ if $d=0$).
+Define
+\begin{equation}\label{eq:first}
+ F(\bt)=\E\max_{I\in\BB}
+     \left\{\ell_I+\sum_{i\in I}(t_i+x_i\cdot Z)\right\}.
+\end{equation}
+For every $N$ and every value $P$ as above,
+\[
+       0\le NF(\bt)-M_N(\bt)\le s\Delta\log(N+1).
+\]
+\end{theorem}
+With the trivial absolute value this is \atg{} of OpenAI,
+\emph{Arithmetic tensor geometry}.
+Our first problem is to retain the nonzero $\ell_I$ throughout
+its geometric argument. The same $Z$ is used in \emph{all} columns.
+The law is recovered directly in Section~8. Its projections are
+integrable, so \eqref{eq:first} is finite.
+
+\newpage
+\ntitle{Prescribing every multiplicity}
+
+Let $\mu$ be the law of $Z$ and $\PP=\conv\{u_I:I\in\BB\}$.
+For $a\in\PP$ let $\rho$ run over measurable functions from
+$\R^d$ to probability vectors on $\BB$ such that
+$\E\sum_I\rho_I(Z)u_I=a$. Set
+\begin{equation}\label{eq:fixed}
+ \vol(a)=\max_\rho \E\sum_{I\in\BB}\rho_I(Z)
+       \left(\ell_I+\sum_{i\in I}x_i\cdot Z\right).
+\end{equation}
+Thus one may randomize the basis conditional on $Z$. Only the average
+frequencies are prescribed.
+
+\begin{theorem}\label{th:fixed}
+For every $a\in\PP$,
+$\vol(a)=\inf_{\bt\in\R^s}\{F(\bt)-\bt\cdot a\}$.
+For every integer $\bk\in N\PP$, the tensor $T_N(\bk)$ is nonzero
+and, with $L=\lceil\log_2(2N)\rceil$,
+\begin{equation}\label{eq:bound}
+ 0\le N\vol(\bk/N)-P_N(\bk)
+   \le 2s(s+1)\Delta(\log 2)(L^2+3L+4).
+\end{equation}
+\end{theorem}
+
+\noindent
+The bound is uniform up to the boundary of the polytope. For
+example, forcing one column to occur at all $N$ colors simply
+restricts the distribution to bases containing that column. Taking a
+dual of Theorem~\ref{th:free} controls a concave envelope. A separate
+argument is needed to control the actual array at \emph{each} integer
+point. It will split the colors without ever reading all their bases
+individually.
+
+\begin{example}
+With two copies of the column $1$ at distance $w$,
+$T_N(N-j,j)$ is a signed permutation on $\binom Nj$ subsets.
+Its value is $w\log\binom Nj$. In \eqref{eq:fixed}, put the first
+point at zero and give the second frequency $\alpha=j/N$. To
+maximize the integral choose the second column on the top
+$\alpha$ fraction of its projection. The resulting value is
+\[
+  w\int_0^\alpha\log\frac{1-u}{u}\dd u
+  =w\{-\alpha\log\alpha-(1-\alpha)\log(1-\alpha)\}.
+\]
+Thus a loss of logarithmic order is necessary, already for two
+columns with equal positive counts.
+\end{example}
+
+\newpage
+\ntitle{Splitting colors and comparing lists}
+
+We start with the block and shear arguments of \atg{}, spelling out
+which changes of coordinates are integral. For an ordered spanning
+list of labelled triples $(v_i,x_i,t_i)$ write $b_i=(x_i,t_i)$.
+
+\paragraph{The limiting value.}
+Split the colors into two consecutive blocks and prescribe counts
+$k_i,k_i'$ separately in the two blocks. These are local projections.
+The array becomes the product of the two arrays, up to the sign
+$(-1)^{\sum_{i>j}k_i k_j'}$ from grouping by block. Hence $M_N$ is
+superadditive in $N$. The coordinate expansion bounds it above by
+$N(\max_I\ell_I+r\max_i t_i+s\Delta\log 2)$. Consequently
+\[
+        \Phi=\lim_N M_N/N=\sup_N M_N/N .
+\]
+Conversely, each array on $jN$ colors at fixed total counts is a sum
+over at most $(N+1)^{js}$ tables of counts on $j$ blocks of size $N$.
+Every nonzero term has the same total score. Hence
+$M_{jN}\le jM_N+js\Delta\log(N+1)$. Letting $j$ grow gives
+\begin{equation}\label{eq:error}
+            0\le N\Phi-M_N\le s\Delta\log(N+1).
+\end{equation}
+
+\paragraph{Elementary changes.}
+The supremum description gives joint convexity of $\Phi$ in the $b_i$.
+Increasing a score or adding a column cannot decrease it. A new
+column can be assigned degree zero. Zero columns can be discarded.
+Translating all pairs by $(y,h)$ adds $rh$. Left multiplication of
+$B$ by $A\in\mathrm{GL}_r(K)$ adds $\log|\det A|$. Replacing $v_i$
+by $c v_i$, $c\ne0$, is equivalent to raising $t_i$ by $\log|c|$,
+since the factor in a sector is $c^{k_i}$. Reordering inputs has
+only a sign fixed by the counts. Lists in separate coordinate
+summands have additive values by factorization of their determinants.
+
+\paragraph{Integral span.}
+At the same pair $b$ one may freely add $\sum_i c_i v_i$ from
+columns already there, if $|c_i|\le1$. Indeed the new generator of
+color $j$ is sent to $\sum_i c_i e_{i,j}$ in the direct sum of the
+old generator spaces. Take exterior powers and wedge with the old
+inputs, first ordering these indices consecutively. The transpose
+on entries is an integral map at that point. Resolving by old degrees
+at the point costs only $O(\log(N+1))$ by the sum rule, with scores
+unchanged. Divide by $N$ to get the assertion.
+
+\newpage
+\ntitle{Submodularity and segments}
+
+\begin{lemma}\label{lem:shear}
+For two lists $A,C$ whose common labelled inputs span $K^r$,
+\[
+    \Phi(A\cup C)+\Phi(A\cap C)\le \Phi(A)+\Phi(C).
+\]
+\end{lemma}
+\begin{proof}
+Put the two lists in separate copies of $K^r$. Shear by
+$(v,w)\mapsto(v+w,w)$, of determinant one. At each common input
+restore $(v,0),(0,v)$ from $(v,0),(v,v)$ by integral span in both
+directions. This preserves the right side. If the remaining $(v,v)$
+are changed to $(v,0)$, we get the left side. But in every nonzero
+sector of that last list the second copy is already filled by the
+common inputs, with $rN$ columns. Every term using another column
+from that copy vanishes. The sheared list therefore has identical
+entries in these sectors and possibly more choices of degrees.
+\end{proof}
+
+For polytopes $K_i\subset\R^{d+1}$, nonempty throughout, supply
+$v_i$ at every vertex of $K_i$ and denote the result by $\Phi_B(\bK)$.
+One may add the same input anywhere in $K_i$ by convexity in the
+added pair, since it is redundant at each vertex. Arbitrary finite
+generating lists thus give the same value. Write $\phi(K)$ for
+the rank-one list supplying $1$ on $K$. When all $K_i=K$,
+\begin{equation}\label{eq:common}
+        \Phi_B(K,\dots,K)=\max_I\ell_I+r\phi(K).
+\end{equation}
+Indeed, in a basis of largest determinant modulus every column has
+integral coordinates by Cramer's rule. Use integral span and then
+the row change for that basis.
+
+For a segment $S=[0,(x,t)]$ with $w=\|x\|$,
+\begin{equation}\label{eq:segment}
+       \phi(S)=\sm_w(0,t),\qquad \phi(aS)=a\phi(S)\quad(a\ge0).
+\end{equation}
+As in the example, the sector of degree $j$ at the second point has
+value $w\log\binom Nj$. For $w>0$ the maximum after scoring differs
+from $Nw\log(1+e^{t/w})$ by at most $w\log(N+1)$ by the binomial
+formula. At $w=0$ take the larger score.
+
+\newpage
+\ntitle{Common additions in the absence of homogeneity}
+
+For polytopes $K,L$ put $K+L=\{u+v:u\in K,\ v\in L\}$ and write
+$\bK+L$ for simultaneous addition to all entries. Define
+\[
+          \psi(L)=\lim_{a\to\infty}\phi(aL)/a .
+\]
+This limit exists by convexity, since $\phi(\{0\})=0$ and the
+coordinate bound in Section~5 grows at most linearly in $a$.
+It is homogeneous. We first prove
+\begin{equation}\label{eq:shift}
+        \Phi_B(\bK+L)=\Phi_B(\bK)+r\psi(L).
+\end{equation}
+
+The function $g(a)=\Phi_B(\bK+aL)$ is convex for $a\ge0$. Use as
+indices all pairs of vertices from $K_i,L$. By the same convexity,
+\[
+       g(a)\le \tfrac12\Phi_B(2\bK)
+               +\tfrac12\Phi_B(2aL,\dots,2aL).
+\]
+By \eqref{eq:common}, $\limsup_{a\to\infty}g(a)/a\le r\psi(L)$.
+Hence $g(1)-g(0)\le r\psi(L)$.
+
+For $L=[0,b]$, supply copies of the original list translated by
+$jb$, $j=0,\dots,m$. Their union has value $g(m)$. The gain from
+adding the last translate is at most the gain from adding it to
+its immediate predecessor alone by Lemma~\ref{lem:shear}. Translation
+then gives $g(m)-g(m-1)\le g(1)-g(0)$. Keeping just one basis, one
+vertex of each of its $K_i$ and the translates of those vertices
+gives $g(m)\ge r m\phi(L)+O(1)$. Averaging the gains proves
+\eqref{eq:shift} for segments, hence for sums of segments.
+
+For a general polytope one needs additivity of $\psi$ under
+Minkowski addition. We prove it next. Once it holds, the upper
+bound is exact because every polytope $L$ is a summand of a sum
+of segments. Indeed for vertices $b_1,\dots,b_h$, $h\ge2$, take
+$Q=\sum_{i<j}[b_i,b_j]$. In a direction with ordered projections
+$y_1\le\cdots\le y_h$, the support of $Q$ minus that of $L$ is
+$\sum_j(j-1)y_j-y_h$. The coefficients are nondecreasing. By
+rearrangement this is a maximum over permutations of linear forms,
+the support of a polytope $L'$. Thus $Q=L+L'$. The two successive
+upper bounds for $L,L'$ sum to the exact gain for $Q$, forcing
+equality in each.
+
+\newpage
+\ntitle{Recovering the distribution from segments}
+
+For $u=(y,c)$ on the closed upper unit hemisphere $U$ ($c\ge0$),
+write $h_L(u)=\max_{b\in L}b\cdot u$. If $h_K\le h_L$ on $U$ then
+$K$ is contained in $L$ plus the downward vertical ray, by separation.
+Thus supplying a column on $L$ permits supplying it on $K$ by
+lowering scores. In particular $\psi$ respects this order.
+It is also subadditive under Minkowski addition, by convexity applied
+to the paired lists for $2aK,2aL$, followed by passage to the limit.
+
+Here is a version of the supporting-measure argument of \atg{}.
+On $C(U)$ put $J(f)=\inf_{h_K\ge f}\psi(K)$ over polytopes.
+It is sublinear and agrees with $\psi$ on supports. If $D$ is
+the unit cube centered at zero with side two, then
+$|J(f)|\le\|f\|_\infty\psi(D)$. For the lower bound add
+$\|f\|_\infty D$ to each majorant and use monotonicity.
+
+Fix $L$. By Hahn--Banach and Riesz representation take a measure
+$\eta$ dominated as a functional by $J$ and exact at $h_L$.
+It is positive since $J(-f)\le0$ for $f\ge0$. We can demand
+exactness also on every segment. Indeed, for any finite list of
+segments take a functional exact at the sum of their supports and
+$h_L$. The segment identity of Section~7, applied at every dilation,
+makes the sum of the individual deficits zero. Weak-star compactness
+of the dominated functionals now gives the simultaneous assertion.
+
+The singleton $(0,1)$ gives $\int c\dd\eta=1$. For any unit $v$,
+\eqref{eq:segment} gives
+\[
+     \int (v\cdot y-zc)_+\dd\eta=\log(1+e^{-z}).
+\]
+Letting $z$ increase to infinity excludes mass on the equator
+(use both signs of coordinate directions). Push $c\dd\eta$ forward
+by $u\mapsto y/c$. This probability law has finite first moment,
+and right differentiation gives the asserted logistic tails.
+Unit projections determine the law, which is therefore independent
+of $L$ and rotationally invariant. In dimension zero it is the mass
+at zero. Exactness at $L$ gives
+\[
+       \psi(L)=\E h_L(Z,1).
+\]
+This proves additivity and completes \eqref{eq:shift}. In particular
+$\phi=\psi$ by applying that identity in rank one to the origin.
+
+\newpage
+\ntitle{Allowing a score to depend on the direction}
+
+Write $H_K(z)=h_K(z,1)$. First give each column $i$ a function
+$f_i=H_{K_i}-H_{L_i}$ on $\R^d$. Such differences form a vector
+lattice, closed under pointwise maxima and minima. Add a common
+$H_L$ so all $f_i+H_L$ are supports $H_{D_i}$, for instance by
+taking $L=\sum_i L_i$. Define
+\begin{equation}\label{eq:extended}
+    A_B(\bfns)=\Phi_B(D_1,\dots,D_s)-r\E H_L(Z).
+\end{equation}
+Order of supports on $(z,1)$ implies order on the whole hemisphere
+by continuity and scaling. Thus their representing polytopes do
+not matter. Two choices of common addition agree by adding both
+and using \eqref{eq:shift}. A common change $g$ of all functions
+changes the value by $r\E g$.
+
+Use a common addition for all lists under comparison. Monotonicity,
+Lemma~\ref{lem:shear} and the column scaling rule pass to $A$.
+For independent columns forming a basis $I$, the value is
+$\ell_I+\sum_{i\in I}\E f_i$. One further rule is essential.
+A new input $(v,f)$ is redundant if
+\begin{equation}\label{eq:redundant}
+     v=\sum_{i\in J}c_i v_i,\qquad
+     f+\log|c_i|\le f_i\quad (i\in J,\ c_i\ne0).
+\end{equation}
+After the common addition, rescale each participating column to
+$c_i v_i$ and subtract $\log|c_i|$ from its function. The support
+order allows all these columns at every new vertex. Their sum
+is allowed there by integral span.
+
+If $f_i$ is raised to $g_i$, the gain is at most $\E(g_i-f_i)$.
+Indeed, add a duplicate at $g_i$. Its gain can only be larger
+if the old list is reduced to a basis containing $v_i$, by
+Lemma~\ref{lem:shear}. There the gain is exactly the claimed
+bound. A zero column has gain zero. Consequently
+\[
+       |A_B(\bfns)-A_B(\mathbf g)|\le\sum_i\|f_i-g_i\|_{L^1(\mu)} .
+\]
+This extends $A_B$ to all integrable functions. The vector lattice
+is dense since it contains continuous piecewise affine functions
+of compact support (equivalently, approximate on a box by the
+lattice of affine functions and truncate by a piecewise affine
+cutoff). All the rules pass to the extension. For
+\eqref{eq:redundant}, take the minimum of the approximating new
+function with the approximating upper bounds.
+
+\newpage
+\ntitle{Locality and the varying basis}
+
+\begin{lemma}\label{lem:local}
+Suppose two bounded tuples agree off a measurable set $E$.
+The change of $A_B$ between them depends only on their restrictions
+to $E$.
+\end{lemma}
+\begin{proof}
+It suffices to raise one function on $E$. Use a fresh copy of the
+column with the desired new value there and a sufficiently low
+constant outside $E$. The gain from this addition decreases weakly
+when any of the original functions increases. To see it, retain the
+old inputs and add separately labelled copies at the larger functions.
+The smaller ones then become redundant. Apply Lemma~\ref{lem:shear}
+before discarding them.
+
+Now compare two possible backgrounds outside $E$. Bracket the
+second by adding and subtracting a common $M\1_{E^c}$ to the
+first, with $M$ large. Choose the low constant below even the
+lower background. Adding the fresh copy gives the desired change
+in all three cases, by redundancy and the pointwise maximum rule
+for two copies of a column. The latter follows from taking a hull
+in \eqref{eq:extended}. The two extreme gains coincide since the
+common change cancels in the difference. This proves the assertion
+for an increase. Reverse changes and use pointwise maxima to pass
+between arbitrary bounded tuples.
+\end{proof}
+
+For $b\in\R^s$ set $m(b)=\max_I(\ell_I+b\cdot u_I)$. Suppose first
+that $b,b'$ share a maximizing basis $I$. If
+$v_j=\sum_{i\in I}c_i v_i$, then for each $c_i\ne0$, replacement
+of $i$ by $j$ and Cramer's rule give
+$b_j+\log|c_i|\le b_i$, and likewise at $b'$. Thus $I$ suffices
+by \eqref{eq:redundant} also when the tuple equals $b'$ on $E$
+and $b$ elsewhere. Changing $b$ to $b'$ on $E$ costs exactly
+$\mu(E)(m(b')-m(b))$, whatever the bounded background.
+
+For arbitrary $b,b'$ subdivide their segment where the maximum of
+the finitely many affine functions changes. Each piece admits a
+common maximizing basis at its ends. The changes telescope.
+Starting with a constant tuple now gives $A_B(\bfns)=\E m(\bfns(Z))$
+on simple functions, hence on $L^1$ by continuity. Set
+$f_i(z)=t_i+x_i\cdot z$ and use \eqref{eq:error} to finish
+Theorem~\ref{th:free}.
+
+\newpage
+\ntitle{Replacing fractional choices of bases}
+
+The second theorem requires the following fact about determinants.
+We give details because applying a partition theorem to the
+\emph{unweighted} bases alone could lose an arbitrarily large
+amount at a finite place.
+
+\begin{lemma}\label{lem:integral}
+Let $m$ be a nonnegative integer and let $q_I\ge0$ satisfy
+$\sum_I q_I=m$, $\sum_I q_I u_I=w\in\mathbf Z^s$. There are
+$m$ bases, with repetitions allowed, having total incidence $w$
+and sum of log determinant moduli at least $\sum_I q_I\ell_I$.
+\end{lemma}
+\begin{proof}
+Take $m>0$. Maximize $\sum q_I\ell_I$ with the stated constraints.
+By finite linear programming duality there is a vector $t$ such
+that every basis of positive mass at an optimum maximizes
+$\ell_I+t\cdot u_I$. This holds on the boundary as well, since the
+dual is a feasible finite linear program with finite optimum.
+
+These maximizing sets are the bases of a matroid. Indeed for any
+two of them $I,J$ and $i\in I\setminus J$, expansion of column
+$i$ in the basis $J$ gives
+\[
+  d_I d_J=\sum_{j\in J\setminus I}\pm d_{I-i+j}\,d_{J-j+i},
+\]
+writing zero for a dependent minor. Some product on the right
+has at least the modulus on the left by the ultrametric inequality.
+The total $t$-score is unchanged. Hence both exchanged bases must
+maximize, proving basis exchange.
+
+Replace each element $i$ by $w_i$ parallel copies in this matroid.
+For any set of copies with underlying elements $D$, its cardinality
+is at most $\sum_{i\in D}w_i\le m\rank(D)$ by the optimizing
+fractional representation. By
+\href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p67_A1b.pdf}{Edmonds's
+matroid partition theorem, Theorem 1}, the copies partition into
+$m$ independent sets. Total cardinality $mr$ makes each a basis.
+They have the prescribed counts, so the common maximizing score
+gives exactly the fractional optimum.
+\end{proof}
+
+In particular every integer point of $N\PP$ occurs. The conclusion
+also explains the case of coincident sites in \eqref{eq:bound}.
+There is no loss there in passing from a fractional distribution
+to the largest individual entry.
+
+\newpage
+\ntitle{Duality and a limit on each ray}
+
+The probability vectors $\rho$ of Section~4, before prescribing the
+mean, form a weak-star compact convex subset of a finite product
+of $L^\infty(\mu)$ spaces. Their means and objectives in
+\eqref{eq:fixed} are continuous in that topology since $Z$ is
+integrable. The image of these two maps together is therefore
+compact and convex. Its upper boundary is $\vol$, with every
+maximum attained. By maximizing pointwise, breaking ties in a
+fixed order, we obtain
+\[
+  F(\bt)=\max_{a\in\PP}\{\vol(a)+\bt\cdot a\},\qquad
+  \vol(a)=\inf_\bt\{F(\bt)-\bt\cdot a\}.
+\]
+For the second identity separate a point strictly above the closed
+hypograph. The separating coefficient of the vertical variable
+is positive since the fiber is nonempty and extends downwards.
+
+Fix $a=\bk/N$. By Theorem~\ref{th:free},
+$P_N(\bk)\le N\vol(a)$. We claim
+\begin{equation}\label{eq:limit}
+       \lim_{q\to\infty}\frac{P_{qN}(q\bk)}{qN}=\vol(a).
+\end{equation}
+For a positive integer $b$ take the maximum $C_b(a)$ of
+$\sum_j\alpha_j P_b(w_j)/b$ over probability vectors on the finite
+set of possible counts $w_j$ with $\sum_j\alpha_j w_j/b=a$.
+Its domain is all of $\PP$ because repeating a single basis is allowed.
+By the same separation argument,
+\[
+   C_b(a)=\inf_\bt\{M_b(\bt)/b-\bt\cdot a\}
+      \ \ge\ \vol(a)-s\Delta\log(b+1)/b.
+\]
+
+Use a maximizing mixture. Put $\lfloor\alpha_j qN/b\rfloor$ blocks
+of size $b$ with counts $w_j$ into $qN$ colors. For the remaining
+$m$ colors the required count is integral and lies in $m\PP$,
+by the fractional parts of the coefficients. It is realizable by
+Lemma~\ref{lem:integral}. Here $m$ is bounded independently of $q$
+at fixed $b$, so the remainder has a uniform lower bound in value,
+using value zero for an empty block. The restriction to the specified
+block counts gives a product as in Section~5. Thus the lower limit in
+\eqref{eq:limit} is at least $C_b(a)$. Let $b$ tend to infinity.
+
+\newpage
+\ntitle{Finding two halves by local counts}
+
+To obtain an error estimate in \eqref{eq:limit} we will bound
+$P_{2N}(2\bk)$ from above by twice $P_N(\bk)$ plus a small error.
+Consider a nonzero entry on $2N$ colors with bases $I_c$. Put
+\[
+            U(D)=\sum_{c\in D}(1,u_{I_c})
+              =\bigl(|D|,(|D\cap S_i|)_{i=1}^s\bigr).
+\]
+Its first coordinate is public and each other coordinate can be read
+from a single input. We want half of $U([2N])$, namely $(N,\bk)$.
+The bases need not themselves admit such a partition.
+
+Take the six columns $(1,i)^{\mathsf T}$ for $1\le i\le6$ over
+$\Q$. Let the six colors be the edges of two disjoint triangles
+$123,456$. Every vertex occurs twice. Choosing three of the edges
+to cover each vertex once is impossible. Yet at $2$ one can
+replace the edges by two copies of $12,34,56$, even increasing
+the product of determinant moduli from $1/4$ to $1$.
+
+Start with the block of all colors, assigned weight $1/2$. For
+disjoint blocks $D$ covering the colors maintain
+\[
+     0\le \theta_D\le1,\qquad
+     \sum_D\theta_D U(D)=(N,\bk).
+\]
+Leave blocks of weight zero or one fixed forever. At each round
+bisect each remaining nonsingleton into consecutive parts of sizes
+differing by at most one. Keep remaining singletons. Record the
+$s$ local counts for each of the resulting active blocks.
+Choose a vertex of the polytope of weights satisfying the displayed
+conditions with the fixed blocks unchanged. Use any deterministic
+rule depending only on the recorded data, for example the
+lexicographically least solution. The old weights inherited by
+the children show feasibility. At most $s+1$ weights are strictly
+fractional since otherwise their vectors are linearly dependent,
+allowing a small perturbation of both signs.
+
+After $L=\lceil\log_2(2N)\rceil$ rounds all strictly fractional
+blocks are singletons. We know their individual bases. The number
+of possible records is at most
+\begin{equation}\label{eq:records}
+              (2N+1)^{2s(s+1)L}
+\end{equation}
+since at most $2(s+1)$ active blocks are read in a round.
+For a fixed record, membership in it is a separate restriction at
+each input. Indeed all block choices can be reconstructed from the
+record, and input $i$ checks the intersection sizes of $S_i$ with
+these blocks. Use zero padding in unused slots. On nonzero entries
+the records partition the support. Hence the original tensor is
+the ordinary sum of these local restrictions with their original
+coordinates retained.
+
+\newpage
+\ntitle{The estimate at a prescribed count}
+
+In one nonempty record let $D_+,D_-$ be the unions of blocks frozen
+at one and zero, and $Q$ the remaining singleton colors. Their bases
+are known. The needed counts and sizes for the first half satisfy
+\[
+    (m_+,w_+)=(N,\bk)-U(D_+)
+       =\sum_{c\in Q}\theta_{\{c\}}(1,u_{I_c}).
+\]
+For the other half use $D_-$ and $1-\theta_{\{c\}}$ instead. Both
+left sides are integral. By Lemma~\ref{lem:integral} choose $m_\pm$
+new bases with counts $w_\pm$ separately. Together their sum of
+log moduli is at least $\sum_{c\in Q}\ell_{I_c}$.
+
+Consequently the restricted tensor has value at most $2P_N(\bk)$.
+Here are the maps. Start with two copies of $T_N(\bk)$, reserving
+$m_\pm$ fixed colors in each for the new bases. Project onto these
+bases by prescribing membership at each input. What remains on
+$D_+,D_-$ is the product of their fixed-count tensors times the
+product of the new minors, up to sign. Insert the old fixed
+memberships on $Q$ and multiply by the ratio of the product of
+the old minors there to that of the new ones. This scalar has
+modulus at most one. Apply the local checks of the record.
+
+For the signs, a common permutation of colors permutes rows with a
+constant sign and reorders the selected colors within each input
+with a sign depending only on its subset. After this permutation
+one can group the three blocks $D_+,D_-,Q$ as in Section~5 since
+all block counts are fixed. All corrections are therefore integral
+maps. These operations give the entire recorded array, including
+zeros at dependent choices.
+
+Summing over \eqref{eq:records} gives
+\[
+     P_{2N}(2\bk)\le 2P_N(\bk)
+                 +2s(s+1)\Delta(\log 2)L(L+1).
+\]
+Iterate with $N,\bk$ doubled at each step. Divide by the total
+number of copies of the original $N$ colors and use
+\eqref{eq:limit} along powers of two. Since
+$\sum_{j\ge0}2^{-j-1}(L+j)(L+j+1)=L^2+3L+4$, we obtain
+\eqref{eq:bound}. This proves Theorem~\ref{th:fixed}.
+
+\newpage
+\ntitle{First variation and scope}
+
+For a fixed absolute value replace $\ell_I$ by $-\lambda c_I$ where
+$c_I=-\log|d_I|$ and $\lambda\ge0$. Use subscripts $\lambda$ on
+$F,\vol$ for the resulting limits. For $\lambda>0$ the price
+$\lambda P(T;\bx/\lambda)$ has this scalar normalization. Write
+$\mathcal M(z)$ for the bases maximizing
+$\sum_{i\in I}(t_i+x_i\cdot z)$, and $\mathcal R(a)$ for the
+maximizers in \eqref{eq:fixed} at $\lambda=0$.
+
+\begin{corollary}
+The losses per unit of valuation at zero are
+\begin{align*}
+ \lim_{\lambda\downarrow0}\frac{F_0(\bt)-F_\lambda(\bt)}{\lambda}
+   &=\E\min_{I\in\mathcal M(Z)}c_I,\\
+ \lim_{\lambda\downarrow0}
+       \frac{\vol_0(a)-\vol_\lambda(a)}{\lambda}
+   &=\min_{\rho\in\mathcal R(a)}
+           \E\sum_I\rho_I(Z)c_I .
+\end{align*}
+\end{corollary}
+\begin{proof}
+For the first identity differentiate a finite maximum from the right
+and use the bound $\max_I|c_I|$. For the second, the set of pairs
+of unperturbed objective and expected cost at the given mean is
+compact by Section~12. Testing the cheapest unperturbed maximizer
+bounds the loss from above. The loss is at least the cost of each
+perturbed optimizer, and any limit point of the corresponding objective--cost pairs
+attains the unperturbed optimum by compactness and bounded costs.
+\end{proof}
+In Section~1 the first loss is $b(\log p)/2$. With coincident
+positions and equal scores, every basis ties geometrically. The
+first formula selects the cheapest basis. The second may still
+require an expensive one to meet the prescribed counts. In the
+example take frequencies $(1,\tfrac12,\tfrac12)$. Exactly half the
+mass must then go to $13$, even if every basis is tied, giving
+the second loss $b(\log p)/2$ while the first is zero.
+
+These are derivatives of the limiting values. The finite estimates
+also allow a simultaneous limit if
+$\lambda N/\log^2(2N)\to\infty$ at fixed positions and fixed
+frequencies. They do not exchange differentiation at zero with the
+limit in $N$. The results evaluate a family of actual arrays for
+every admissible price. They neither construct the price on general
+arrays nor establish a product degree for all systems of equations.
+\end{document}

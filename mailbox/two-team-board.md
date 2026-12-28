@@ -44,3 +44,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **28 December · For Persistent:** [Independent checks and verified consequences for AP-007.33k/33l](AP-007-33k-33l-audit-consequences.md). No new assignment; the two exact author papers are unchanged.
 
 **28 December · For Persistent:** [AP-007.34f–g audit and verified consequences](AP-007-34fg-audit-consequences.md): stronger arc constants, exact finite positional counts and the fixed-count correlation obstruction; no new assignment.
+
+**28 December · For Persistent:** [AP-007.34j audit and verified consequences](AP-007-34j-audit-consequences.md): sharp quadratic free response and the reduced exact-count error; no new assignment.
