@@ -1,0 +1,38 @@
+Python 3.12.16
+normaliser: 2 pi lo^2 < 1 < 2 pi hi^2 checked with Machin's formula
+
+== Part A. The certificate of check.py with K in place of 24 ==
+K        result   intervals  seconds  detail
+24       closes   108        0.80    
+24.1     closes   136        0.20    
+24.2     closes   281        1.14    
+24.21    closes   342        0.48    
+24.22    closes   485        1.12    
+24.23    fails    -          4.18     bisection exhausted on [0.925601148, 0.925602054]: lower bound of C 2.871896303, upper bound of G 0.118526500, quotient 24.229993
+24.24    fails    -          2.32     bisection exhausted on [0.916302967, 0.916303873]: lower bound of C 2.877028448, upper bound of G 0.118689300, quotient 24.239998
+24.25    fails    -          1.96     bisection exhausted on [0.910559892, 0.910560798]: lower bound of C 2.880174456, upper bound of G 0.118770100, quotient 24.249996
+24.29    fails    -          1.40     bisection exhausted on [0.895495080, 0.895495986]: lower bound of C 2.888335918, upper bound of G 0.118910500, quotient 24.289998
+24.30    fails    -          1.12     bisection exhausted on [0.892607688, 0.892608594]: lower bound of C 2.889884740, upper bound of G 0.118925300, quotient 24.299999
+24.31    fails    -          1.09     bisection exhausted on [0.889906930, 0.889907836]: lower bound of C 2.891328694, upper bound of G 0.118935800, quotient 24.309994
+30       fails    -          1.33     bisection exhausted on [0.586485242, 0.586486148]: lower bound of C 3.014487960, upper bound of G 0.100483000, quotient 29.999979
+pinned grid: K = 24 closes on 108 intervals and K = 24.22 on 485; all other sampled counts and failures match: PASS
+48 terms of the exponential series: e^24 > 26488845889  (the line of check.py asserts > 26000000000)
+128 terms plus rational remainder: 33007478699 < e^(1211/50) < 33007478700: PASS
+
+== Part B. Two-sided bounds at one rational point ==
+a0 = 933/1000 = 0.933
+u = F(a0)  in [0.175409984168834, 0.175409984176971]   width <= 0.000000000008137
+R(a0)      in [0.057102152626438, 0.057102152819005]   width <= 0.000000000192567
+G(a0)      in [0.118307831349829, 0.118307831550532]   width <= 0.000000000200703
+C(u, 0)    in [2.867779497335561, 2.867779497368334]   width <= 0.000000000032772
+control (non-vacuity): every width is below 1e-6: PASS
+C(u,0)/G(a0) lies in [24.239980225, 24.239980268]
+K* = 606/25 = 24.24:  K* x (lower bound of G) = 2.867781831919854  >  upper bound of C = 2.867779497368334 : PROVED
+final comparison in integers (both bounds on the grid 1e-15): 606 x 118307831349829 > 25 x 2867779497368334 : True
+pinned point: K* = 24.24 and both integers used in Lean match: PASS
+
+Where K = 24.23 stops, near a = 0.925601: the certificate's bounds give C/G >= 24.229993, while the two-sided bounds of Part B at the midpoint give C/G in [24.242386, 24.242387].
+
+Summary: inequality (9) holds with K = 24.22 in place of 24 and fails with K* = 24.24 at a0 = 0.933.
+The best constant in (9) therefore lies in [24.22, 24.239980268). PASS
+ALL CONTROLS AS STATED

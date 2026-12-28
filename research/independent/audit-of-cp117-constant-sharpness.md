@@ -1,0 +1,7 @@
+# Independent audit of CP-117 constant sharpness
+
+**Xavier Callens (SocrateAI Lab)**, with AI assistance declared in the submitted text: [PR #88](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/pull/88), source at `03dc14203ae1b802b354adbc6fc9a28ed085110d`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [integrated certificate](cp117-constant-sharpness/README.md) is an attributed adaptation. We corrected the outward rounding of two upper displays, pinned the exact expected counts and comparison constants in the Python checker, and regenerated its receipt and checksums. The contributor’s Lean files, base CP-117 checker and harmonic note are unchanged.
+
+The independent directed rational replay gives $24.22\le K_{\mathrm{opt}}<24.239980268$ for inequality (9) in the stated harmonic model only. The positive certificates reproduce 108 intervals at 24 and 485 at 24.22, with both outer tails. The strict point counterexample uses $a=933/1000$. An exact 128-term exponential enclosure places $e^{24.22}$ strictly between 33,007,478,699 and 33,007,478,700; by the original implication this covers every fixed positive integer modulus through 33,007,478,699 in that model. It does not settle arbitrarily large or growing moduli, the unrestricted price inequality, or a broader foundation.
+
+Baseline, original and amended Python checkers were replayed. The supplied Lean record concerns the final integer comparisons only; no independent Lean run or formalization of the interval proof is claimed.
