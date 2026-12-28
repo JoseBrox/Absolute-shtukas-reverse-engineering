@@ -2,7 +2,7 @@
 
 **Absolute Shtukas · fixed original marked square.** Independent construction search and dyadic audit on the original raw carrier.
 
-Let \(A=(Y_{12},Y_{23})\) and \(C=(Y_{01},Y_{30})\) be the complementary adjacent short observers of the [original CP397 square][square]. Although two extra integral linear measurements suffice for \(A\) alone to retain its old mixed Gram entry \(-1/17\) in an integral orthogonal raw section at 2 and 7, **at least four common extra measurements are needed to do this for \(A\) while giving an integral orthogonal raw section even without a metric-entry requirement for \(C\)**. Restoring both old crossed entries needs at least five. Both lower bounds are already dyadic and allow integral linear measurements of all the original 168 coordinates.
+Let \(A=(Y_{12},Y_{23})\) and \(C=(Y_{01},Y_{30})\) be the complementary adjacent short observers of the [original CP397 square][square]. Although two extra integral linear measurements suffice for \(A\) alone to retain its old mixed Gram entry \(-1/17\) in an integral orthogonal raw section at 2 and 7, **at least four common extra measurements are needed to do this for \(A\) while giving an integral orthogonal raw section even without a metric-entry requirement for \(C\)**. Restoring both old crossed entries needs at least five. Both lower bounds are already dyadic and allow integral linear measurements of all the original 168 coordinates. Eight common holds, using original tags and four original free coordinates, suffice to restore both crosses and the two hidden lattices.
 
 ## A dimension obstruction in the original metric
 
@@ -36,7 +36,7 @@ Continue modulo two. Put \(J=\langle e_0,e_1,e_2\rangle\). Nondegeneracy of \(V_
 
 The two fixed-extra \(C\) columns have \(T\)-parts in \(V_C\), since the projection reduces to \(E_{TT}\) there. They pair with \(C_T=(e_1,e_0)\) by the identity and with \(B_T\) by zero. If \(S_{ij}=b_i\cdot b_j\), they must therefore be \(b_1+\sum_i S_{i1}e_i\) and \(b_0+\sum_i S_{i0}e_i\). Their dot product is \(S_{01}=0\). In the original real rational Gram, the contribution from \(T\) is consequently divisible by eight over \(R_2\), and the \(U\)-contribution by sixteen. But the old \(C\) cross is \(-4/23\), of valuation two. It cannot be the new cross.
 
-Thus no four common holds allow *both* old crossed entries, even if all free-axis linear measurements are allowed and there is no condition on the hidden images. At least five are needed, and this proof does not assert that five suffice.
+Thus no four common holds allow *both* old crossed entries, even if all free-axis linear measurements are allowed and there is no condition on the hidden images. At least five are needed, and the exact minimum is not determined.
 
 ## Control: allowing the mixed entries to change
 
@@ -60,5 +60,36 @@ The least real norm on the constrained raw source over each aggregate \(X\) defi
 These are ten independent linear conditions on the ten symmetric entries. For a reproducible integer test, the columns of \(17D_A\) are \((0,8,1,-2),(0,-3,6,5)\); those of \(23D_C\) are \((8,7,0,-8),(3,-6,0,20)\). Use \(K_A=((1,0,0,0),(0,1,-2,4))\) and \(K_C=((1,-2,0,-1),(0,0,1,0))\). In entry order \(00,11,22,33,01,02,03,12,13,23\), the row for \(u^{\mathsf T}\Delta v\) has entry \(u_i v_i\) for \(ii\) and \(u_i v_j+u_j v_i\) for \(ij\). Stack the four \(A\) section-kernel rows (section column first in the loop), the four \(C\) rows, and the two section cross rows. Its determinant is \(-2711460724560\equiv6\bmod11\). The matrix therefore forces \(\Delta=0\).
 
 Equality of the constrained and unconstrained aggregate least norms forces their raw least lifts to coincide, by strict positivity of the original metric. For the basis directions of \(A\) the original equal-tag least lifts fail dyadic integrality. Thus any simultaneous integral realization preserving the two crosses must change at least one of the old aggregate horizontal sections. This is separate from the four-hold lower bound: it obstructs exact matching of the two targets even with arbitrarily many common measurements, not matching two scalar entries on new slices.
+
+## An eight-hold construction on the actual source, including free axes
+
+If measurements of the original free axes are allowed, eight jointly primitive common holds suffice for both original crossed entries and both original hidden lattices. The exact minimum therefore lies between five and eight in this class. This upper bound does not restrict new measurements to source tags alone.
+
+Write \(a=Y_{12},b=Y_{23},c=Y_{01},d=Y_{30}\), keeping all four names. With the same four literal tags \(P_i\) as in the control above, take the measurements
+\[
+ P_0,\qquad P_2+2P_1,\qquad 5P_1+3P_3,\qquad 85P_1-a.
+\]
+At fixed zero values this sets \(P_i=s_i a\), where \(s=(0,1/85,-2/85,-1/51)\). Over \(R\) this condition is solvable for all \(P_i\) at given holds and aggregates, since the four-by-four pin coefficient determinant is a unit up to sign (\(255\)). The conditional aggregate norm at fixed pin measurements is computed by equal division on the five remaining tags at each site:
+\[
+ \sum_i w_i\left(P_i^2+(X_i-P_i)^2/5\right),\qquad (w_i)=(4,4,4,3).
+\]
+The two short crosses with these four holds alone are \(-1/17\) for \(A\) and \(-9288/46759\) for \(C\). In the \(A\) horizontal \(a\)-direction the aggregate is \((0,8/17,1/17,-2/17)\). In particular \(g=c+4d\) vanishes on that column.
+
+Use four originally free axes \(z_1,z_2,z_3,z_4\), namely \(\texttt{0123/2/0},\texttt{0123/2/1},\texttt{0132/2/0},\texttt{0132/2/1}\) in the original descriptor/edge/depth convention. They have unit metric weights and do not enter any old \(Y\) row. Use the integral unimodular substitution
+\[
+ z'_1=z_3-z_2,\quad z'_2=z_1-93z'_1,\quad
+ z'_3=z_2-110z'_1,\quad z'_4=z_4-117z'_1 .
+\]
+Hold \(46759z'_1-17g,z'_2,z'_3,z'_4\) in addition. At zero held values this makes
+\[
+ z=(1581,1870,1887,1989)\,g/46759.
+\]
+Since \(93^2+110^2+111^2+117^2=46759\), this adds \((289/46759)g^2\) to the conditional aggregate energy. The \(C\) short Gram changes by exactly this quadratic term, since \(g=c+4d\) is fixed on each \(C\) fibre. Its cross becomes \((-9288+4\cdot289)/46759=-4/23\). The extra term does not alter the previous \(A\) \(a\)-column, since that least lift already makes \(g=0\). Its pairing with the new \(b\)-column is unchanged: the latter differs in the old \(A\) kernel and was orthogonal to the old \(a\)-column for the former conditional energy; the new term pairs zero on the \(a\)-column. Thus the \(A\) cross remains \(-1/17\).
+
+The full augmented sections, for arbitrary values of the eight holds, are obtained using the actual diagonal raw metric \(G\) and each literal set of ten rows \(L\) in \(D=G^{-1}L^{\mathsf T}(LG^{-1}L^{\mathsf T})^{-1}\). Exact inversion in the companion replay gives least common denominators \(15716484282225\) and \(3506925\) for \(A\) and \(C\), both units at 2 and 7, and checks every entry of \(LD=I\). It also independently checks the crossed entries. The raw free tags not explicitly used are zero in these least lifts, and original tied axes duplicate the corresponding actual tag values. The inherited orthogonal projection is \(DL\), not a newly imposed real metric.
+
+The eight extra measurements are jointly onto over \(\mathbf Z\). The original four aggregate readings and the four pin values may be set independently by filling the remaining tags. The first four extra measurements are therefore onto: use \(\gcd(5,3)=1\) for \(5P_1+3P_3\) and the coefficient \(-1\) of \(a\) to attain the last one. On their actual kernel, all \(P_i\) may be zero and only \(X_0\) vary, giving \(g=6X_0\). Since \(\gcd(46759,17\cdot6)=1\), this direction and the free \(z'_1\) give the first of the last four measurements surjectively, while the other free variables set the other three. This does not claim that either full ten-row observer is onto over the integers.
+
+Finally at fixed extra readings over \(R\), *every* original aggregate \(X\) remains available. First solve the four pin equations at that \(X\), complete the aggregates through untouched tags, then solve the free equations whose pivots are units in \(R\). Thus at fixed short and extra values both original two-dimensional hidden images survive as literal ordinary images, not merely in cardinality. The semilocal orthogonal sections reduce on the same caps at every depth. Their hidden quadratic norms need not be the old ones, and by the rigidity result the two old aggregate horizontal sections have not both survived.
 
 [square]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/7cad1ce304bcbaa0fe90eafcaf81ff765fae9c9b/research/intrinsic-comparison/cp397-orthogonal-observer-sections-at-two-and-seven.md

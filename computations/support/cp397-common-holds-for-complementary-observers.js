@@ -57,4 +57,26 @@ const pair=[[0,0],[1,1],[2,2],[3,3],[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
 const v=(x,y)=>pair.map(([i,j])=>x[i]*y[j]+(i===j?0:x[j]*y[i]));
 const d1=det(tr(basisA.concat(basisC))), d2=det([...basisA.flatMap(a=>kerA.map(k=>v(a,k))),...basisC.flatMap(c=>kerC.map(k=>v(c,k))),v(...basisA),v(...basisC)]);
 requireThat(d1===8211n&&d2===-2711460724560n,"aggregate rigidity determinants");
-console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2)}));
+
+const Frows=rows.map(r=>r.concat([0,0,0,0].map(f))), P=basis.map(r=>r.concat([0,0,0,0].map(f)));
+const free=Array.from({length:4},(_,j)=>Array.from({length:28},(_,i)=>f(+(i===24+j))));
+const scale=(k,r)=>r.map(x=>mul(f(k),x));
+const negRow=r=>scale(-1,r);
+const provisional=[P[0],sum(P[2],scale(2,P[1])),sum(scale(5,P[1]),scale(3,P[3])),sum(scale(85,P[1]),negRow(Frows[1]))];
+const g=sum(Frows[0],scale(4,Frows[3])), z1=sum(free[2],negRow(free[1])),
+ z2=sum(free[0],scale(-93,z1)), z3=sum(free[1],scale(-110,z1)), z4=sum(free[3],scale(-117,z1));
+const B8=provisional.concat([sum(scale(46759,z1),scale(-17,g)),z2,z3,z4]);
+const Gi=Array.from({length:28},(_,i)=>Array.from({length:28},(_,j)=>i===j?q(1,i<24?weights[Number(tags[i][0])]:1):f(0)));
+function upper(B){
+ return [[1,2],[0,3]].map(ids=>{
+  const L=ids.map(i=>Frows[i]).concat(B);
+  const F=mm(Gi,tr(L)), K=inverse(mm(L,F)), D=mm(F,K);
+  mm(L,D).forEach((r,i)=>r.forEach((v,j)=>requireThat(show(v)===show(f(+(i===j))),"upper right inverse")));
+  const leastDen=D.flat().map(x=>x[1]).reduce((a,b)=>a*b/gcd(a,b),1n);
+  requireThat(gcd(leastDen,14n)===1n,"upper not semilocal");
+  return {rawDenominator:String(leastDen),shortCross:show(K[0][1]),shortDiags:[show(K[0][0]),show(K[1][1])]};
+ });
+}
+const tagsOnly=upper(provisional), upper8=upper(B8);
+requireThat(upper8[0].shortCross==="-1/17"&&upper8[1].shortCross==="-4/23","upper cross");
+console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2),tagsOnly,upper8}));
