@@ -4,7 +4,7 @@ Let \(S\) be the original CP397 raw source, with the original inherited metric, 
 \[
  2^L+2\ \le k_{\min}(L)\ \le 9^L-4^L .
 \]
-At \(L=1\) the [stronger one-square argument][square] gives sharp five; the upper bound here gives five there and is not asserted sharp for \(L\ge2\). At \(L=2\) it gives \(6\le k_{\min}(2)\le65\).
+At \(L=1\) the [stronger one-square argument][square] gives sharp five; the upper bound here gives five there and is not asserted sharp for \(L\ge2\). At \(L=2\) it first gives \(6\le k_{\min}(2)\le65\); the final compression below improves the upper bound to 63.
 
 ## Structural lower bound on the same physical tensor
 
@@ -61,5 +61,21 @@ Each has Smith factors \(1,7\) up to units. Tensor the literal arrays and remove
  \end{split}
 \]
 For \(L=2\), the second line is \(12h-6\min(h,1)-\min(h,2)\). The single-site kernel witnesses \((1,-2,4,-8)\) for \(A\) and \((1,-2,4,-1)\) for \(C\) have full named output supported on one missing row with value \(\pm7\); their two-copy tensors give actual \(49\)-depth directions. Full aggregate surjectivity on \(K_R^{\otimes L}\) preserves those witnesses. This is a fixed CP397 tensor family and not a result on unrelated interacting frames or the unrestricted mixed determinant.
+
+## Removing integral-split invisible directions
+
+One can lower the explicit upper bound (without asserting optimality). Use the true orthogonal complement \(H=D_B^q(R^5)\) of \(K_R\), which is an integral-split summand over \(R\). In its \(B\)-coordinates let \(d=(1530,0,4335,4335,561108)\) and \(w=(0,0,0,0,1)\). The actual four aggregate outputs of the least \(B\)-lift of \(d\) are zero. With the inherited \(H\) metric divided by four, its three pairings \((d^2,d\cdot w,w^2)\) are \((6172650,3,209/56629645)\). The replay verifies this from the same raw B-only section. Thus the rational plane
+\[
+ J=\langle d\otimes w,\ w\otimes d\rangle\ \subset\ H^{\otimes2}
+\]
+is invisible to the actual tensor output. In the tensor metric divided by sixteen its Gram determinant is a unit at both 2 and 7: it is 1 and 5 modulo the respective primes. Its orthogonal projector is therefore integral over \(R\); the Gram inverse has unit denominators there and the scaled metric on \(H^{\otimes2}\) is integral. Hence \(H^{\otimes2}\) splits into this invisible plane and its orthogonal rank-23 complement on the actual semilocal lattice.
+
+For each pattern with \(s\) copies of \(H\) and \(L-s\) copies of \(K_R\), pair the \(H\) positions in increasing order and use this splitting on every pair. In addition to the last \(K_R^{\otimes L}\), leave all blocks with at least one invisible \(J\) unheld. Every such additional block is itself invisible to the actual tensor output, and is orthogonal to the blocks used for the short lift. The number of retained coordinates is
+\[
+ \sum_{s=1}^L \binom Ls\,4^{L-s}23^{\lfloor s/2\rfloor}5^{s\,\bmod\,2}.
+\]
+It is 63 instead of 65 at \(L=2\). The raw lifts and hidden-image conclusion are unchanged because the additional unheld blocks are orthogonally split and observer-invisible.
+
+For a primitive **integer** list of measurements do not identify the true \(H\) with an arbitrary integer section of \(B\). Let \(W_{\mathbf Q}\) be the rational invisible-plus-all-\(K\) subspace just specified, and choose a basis of the free quotient of the integer compressed tensor lattice by \(W_{\mathbf Q}\) intersected with that lattice. This intersection is saturated by definition; it localizes exactly to the semilocal orthogonal kernel because the displayed projectors are \(R\)-integral. The primitive measurement list given by this quotient, pulled back by the actual onto compression, therefore realizes the intended raw orthogonal lifts. No assertion that arbitrary prechosen mixed integer slots already express this quotient is needed.
 
 [square]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3280331ea907a87b5ace743e44f0a97090139f40/research/intrinsic-comparison/cp397-common-holds-for-complementary-observers.md
