@@ -84,4 +84,11 @@ const W=free.map((z,i)=>scale([93,110,111,117][i],z)).reduce(sum);
 const B5=provisional.concat([sum(W,scale(-17,g))]);
 const upper5=upper(B5);
 requireThat(upper5[0].shortCross==="-1/17"&&upper5[1].shortCross==="-4/23","upper 5 cross");
-console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2),tagsOnly,upper8,upper5}));
+
+const contrast=[[184,-184,204,-204,0],[220,-220,220,-220,0],[0,0,0,0,0],[9,-9,0,0,0]];
+const q9=[-153,-18,21,-36], past=[0,0,0,0], pinNames=["0123","1023","2013","3012"];
+const Wsrc=tags.map(name=>{const s=Number(name[0]);return f(q9[s]+(pinNames.includes(name)?0:contrast[s][past[s]++]));}).concat([0,0,0,0].map(f));
+const strict5=upper(provisional.concat([Wsrc]));
+requireThat(strict5[0].shortCross==="-1/17"&&strict5[1].shortCross==="-4/23","strict upper 5 cross");
+console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2),tagsOnly,upper8,upper5,strict5}));
+

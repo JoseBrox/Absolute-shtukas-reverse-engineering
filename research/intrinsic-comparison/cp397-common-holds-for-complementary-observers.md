@@ -2,7 +2,7 @@
 
 **Absolute Shtukas · fixed original marked square.** Independent construction search and dyadic audit on the original raw carrier.
 
-Let \(A=(Y_{12},Y_{23})\) and \(C=(Y_{01},Y_{30})\) be the complementary adjacent short observers of the [original CP397 square][square]. Although two extra integral linear measurements suffice for \(A\) alone to retain its old mixed Gram entry \(-1/17\) in an integral orthogonal raw section at 2 and 7, **at least four common extra measurements are needed to do this for \(A\) while giving an integral orthogonal raw section even without a metric-entry requirement for \(C\)**. Restoring both old crossed entries needs at least five. Both lower bounds are already dyadic and allow integral linear measurements of all the original 168 coordinates. Five common holds attain the lower bound while preserving both original hidden lattices, using one measurement involving original free coordinates.
+Let \(A=(Y_{12},Y_{23})\) and \(C=(Y_{01},Y_{30})\) be the complementary adjacent short observers of the [original CP397 square][square]. Although two extra integral linear measurements suffice for \(A\) alone to retain its old mixed Gram entry \(-1/17\) in an integral orthogonal raw section at 2 and 7, **at least four common extra measurements are needed to do this for \(A\) while giving an integral orthogonal raw section even without a metric-entry requirement for \(C\)**. Restoring both old crossed entries needs at least five. Both lower bounds are already dyadic and allow integral linear measurements of all the original 168 coordinates. Five common holds attain the lower bound while preserving both original hidden lattices, even if the five measurements must use original source tags only.
 
 ## A dimension obstruction in the original metric
 
@@ -62,7 +62,7 @@ These are ten independent linear conditions on the ten symmetric entries. For a 
 Equality of the constrained and unconstrained aggregate least norms forces their raw least lifts to coincide, by strict positivity of the original metric. For the basis directions of \(A\) the original equal-tag least lifts fail dyadic integrality. Thus any simultaneous integral realization preserving the two crosses must change at least one of the old aggregate horizontal sections. This is separate from the four-hold lower bound: it obstructs exact matching of the two targets even with arbitrarily many common measurements, not matching two scalar entries on new slices.
 
 
-## Five jointly primitive holds attain the lower bound
+## A five-hold construction using original free coordinates
 
 If measurements of the original free axes are allowed, exactly five common holds are necessary and sufficient for both original crossed entries and both original hidden lattices. The construction uses four measurements of original tags and one linear measurement involving four originally free axes; it does not give a tag-only upper bound.
 
@@ -90,5 +90,32 @@ The full augmented sections, for arbitrary values of the five holds, use the act
 The first four extra measurements are jointly onto over \(\mathbf Z\): all four pin values and the short word \(a\) can be supplied independently using remaining tags, \(\gcd(5,3)=1\) handles \(5P_1+3P_3\), and the coefficient of \(a\) in \(85P_1-a\) is \(-1\). On their kernel, the four free coordinates vary independently and \(\gcd(93,110,111,117)=1\). Thus the fifth measurement is onto there, and the five together are primitive. This does not claim either full seven-row observer is onto over the integers.
 
 Finally over \(R\) at fixed extra readings, *every* original aggregate \(X\) remains available. First solve the four pin equations at that \(X\), complete the aggregates through untouched tags, then realize the free reading on the original free coordinates. Consequently at fixed short and extra values both original two-dimensional hidden images survive as literal ordinary images, not merely in cardinality. The semilocal orthogonal sections reduce on the same caps at every depth. Their hidden quadratic norms need not be the old ones, and by the rigidity result the two old aggregate horizontal sections have not both survived.
+
+## The sharp five can use source tags alone
+
+The free-axis construction above is not needed to attain the lower bound. Keep the same first four tag measurements. For the fifth use the following integral functional \(W_{\mathrm{tag}}\) of the actual source tags only:
+\[
+ W_{\mathrm{tag}}=-153X_0-18X_1+21X_2-36X_3+\sum_t r_t x_t .
+\]
+Here \(x_t\) is the original source coordinate of descriptor \(t\). The nonzero added coefficients, all on unheld source tags, are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ t&0132&0213&0231&0312&1032&1203&1230&1302&3021&3102\\
+ r_t&184&-184&204&-204&220&-220&220&-220&9&-9 .
+\end{array}
+\]
+They sum to zero at each site. The common integer measurements are jointly primitive: on aggregate- and pin-zero actual directions, \(\mathrm{src}_{0132}-\mathrm{src}_{0321}\) and \(\mathrm{src}_{3021}-\mathrm{src}_{3210}\) give \(184\) and \(9\), respectively. The combination with coefficients \(7,-143\) gives one. These source directions include their actual tied coordinates.
+
+The two true least sections follow by exact rational inversion of \(LG^{-1}L^{\mathsf T}\), now with the four base rows and \(W_{\mathrm{tag}}\), using **only the original source-tag coefficients** and their inherited weights. The replay gives:
+\[
+\begin{array}{c|r|c|c|c}
+ &\text{least raw common denominator}&\text{first diagonal}&\text{second diagonal}&\text{cross}\\
+ A&2370225&145062/790075&3/17&-1/17\\
+ C&179029125&1996/7659&16913/31625&-4/23 .
+\end{array}
+\]
+The replay checks every entry of the right inverse on the full seven-column base (not just the zero-hold slice); both denominators are prime to 14. Ties are duplicated as originally prescribed and all free axes are zero in these least lifts.
+
+For any \(R\)-integral prescribed aggregate vector, solve the first four hold equations on the four \(P_i\) and complete the aggregates through untouched tags as before. Correct the fifth by a multiple of the explicit aggregate-zero unit witness. This proves every original aggregate is still attainable at fixed holds, preserving both exact named joint hidden lattices and their actual ordinary caps as above. The five-hold lower bound allowed an even larger class of original raw measurements, so the minimum is exactly five also with the strict source-tag-only restriction. The old full short and hidden metrics and both old aggregate sections are not asserted to survive.
 
 [square]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/7cad1ce304bcbaa0fe90eafcaf81ff765fae9c9b/research/intrinsic-comparison/cp397-orthogonal-observer-sections-at-two-and-seven.md
