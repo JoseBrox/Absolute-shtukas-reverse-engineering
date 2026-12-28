@@ -90,5 +90,6 @@ const q9=[-153,-18,21,-36], past=[0,0,0,0], pinNames=["0123","1023","2013","3012
 const Wsrc=tags.map(name=>{const s=Number(name[0]);return f(q9[s]+(pinNames.includes(name)?0:contrast[s][past[s]++]));}).concat([0,0,0,0].map(f));
 const strict5=upper(provisional.concat([Wsrc]));
 requireThat(strict5[0].shortCross==="-1/17"&&strict5[1].shortCross==="-4/23","strict upper 5 cross");
-console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2),tagsOnly,upper8,upper5,strict5}));
+if (require.main === module) console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2),tagsOnly,upper8,upper5,strict5}));
+module.exports={f,q,add,mul,neg,gcd,tr,mm,show,inverse,det,Gi,Frows,B5,provisional,Wsrc};
 

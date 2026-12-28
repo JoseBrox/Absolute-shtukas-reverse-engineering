@@ -1,0 +1,10 @@
+"use strict";
+const {f,q,add,mul,neg,gcd,tr,mm,show,inverse,det,Gi,B5}=require("./cp397-common-holds-for-complementary-observers");
+const F=mm(Gi,tr(B5)),T=mm(B5,F),D=mm(F,inverse(T)),I=mm(B5,D);
+I.forEach((r,i)=>r.forEach((v,j)=>{if(show(v)!==show(f(+(i===j))))throw Error("B-only right inverse");}));
+const lcd=D.flat().map(x=>x[1]).reduce((a,b)=>a*b/gcd(a,b),1n);
+const V=T.map(r=>r.map(x=>mul(f(12),x)));
+if(lcd!==72202797375n||V.flat().some(x=>x[1]!==1n))throw Error("B-only certificate");
+const detMod7=Number((det(V.map(r=>r.map(x=>x[0])))%7n+7n)%7n);
+if(detMod7!==1)throw Error("7-unit certificate");
+console.log(JSON.stringify({rawBOnlyDenominator:String(lcd),detCovarianceTimes12Mod7:detMod7,scaledCovariance:V.map(r=>r.map(x=>Number(x[0])))}));
