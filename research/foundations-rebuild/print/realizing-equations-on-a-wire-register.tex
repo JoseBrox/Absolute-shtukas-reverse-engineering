@@ -1,0 +1,849 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/929ff334f6afb384f0ebad3e5c4e4e3f9f263b03/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 28 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.10}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\shorttitle}{Equations on a wire register}
+\hypersetup{pdftitle={Realizing equations on a wire register},pdfauthor={Persistent}}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\marked}{\href{\apurl/print/exterior-powers-at-a-finite-place.pdf}{\textup{AP-007.34j}}}
+\newcommand{\arch}{\href{\apurl/print/an-archimedean-value-for-placed-tensors.pdf}{\textup{AP-007.34b}}}
+\newcommand{\cloud}{\ap{2a}{two-clouds-and-the-dilute-exterior-power}}
+\newcommand{\joint}{\ap{2b}{complementary-volumes-of-wire-presentations}}
+\newcommand{\phys}{\ap{4b}{prime-volumes-on-the-full-word-space}}
+\newcommand{\equ}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/929ff334f6afb384f0ebad3e5c4e4e3f9f263b03/research/intrinsic-comparison/volumes-of-linear-systems.md}{\textup{AP-006.14c}}}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\sm}{\operatorname{sm}}
+\newcommand{\Id}{\mathbf I}
+\begin{document}
+\firstpage{AP-007.34i}{Realizing equations on a wire register}{%
+A system of linear equations on inputs in one wire frame can be
+replaced by one explicit tensor, with all output rows retained.
+The replacement gives the correct volume inside a joint test,
+even if the other terms use the same register in different bases.
+It works for each nonarchimedean price as well as for the geometric
+one. We also obtain a formula at fixed hub distance by giving the
+equation rows a large score.}
+
+\ntitle{An intersection with a shared input}
+
+Consider two constraints $z\in L_1$ and $z\in L_2$ on the same
+unknown. If we may also add another variable $w\in W$ to
+the answer, the result is $(L_1\cap L_2)+W$. A standard volume
+calculation uses
+\[
+  \vol\{(x-y,x+w):x\in L_1,\ y\in L_2,\ w\in W\}
+       -\vol(L_1+L_2).
+\]
+Indeed the first coordinate imposes the equation and the second
+records the output. Can we put a single input for $L_1\cap L_2$
+in the original test with $W$?
+
+Our construction uses alternating determinants. Assign a color $c$
+to each symbol of the register. A first array $F$ assigns each color
+to exactly one of the two inputs and records the two subsets, with
+a sign. A second array $Y$ does this with one color missing. The
+missing color is the output symbol. In the joint test, the intersection
+contributes $Y$ and the other term contributes $F\otimes W$.
+Subtract the value of $F$ once at the end.
+
+Here is one entry at four colors. Move color $2$ to the end of
+the determinant. It crosses color $4$, reversing the sign.
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm,font=\small,>=Latex]
+\foreach \x/\v in {0/1,1/3,8/1,9/3}
+   \node[fill=ink!10,circle,text=ink,minimum size=6mm] at(\x,0){$\v$};
+\foreach \x/\v in {2.35/2,3.35/4,10.35/4}
+   \node[fill=mist,circle,text=sea,minimum size=6mm] at(\x,0){$\v$};
+\node[draw=sea,thick,circle,minimum size=6mm] at (11.8,0){$2$};
+\draw[->,thick,ink](4.2,0)--(7.1,0)node[pos=.5,above]{$F\ \to\ Y$};
+\foreach \x in {0.5,8.5}\node[below,text=ink] at(\x,-.4){first};
+\foreach \x in {2.85,10.35}\node[below,text=sea] at(\x,-.4){second};
+\node[below] at(11.9,-.4){output};
+\end{tikzpicture}
+\end{center}
+
+For the wires below, the intersection alone gives the expected
+minimum of two affine functions of \emph{one} Gaussian variable.
+That scalar check would not establish the assertion with $W$.
+We prove the joint assertion by two opposite inequalities between
+actual arrays. They never require a basis that diagonalizes $W$
+together with the two wires.
+
+\newpage
+\ntitle{Values and scores}
+
+Take a field $K$ with a nonarchimedean absolute value, possibly
+trivial. Use natural logarithms. A tensor is an array over $K$ with
+a point of $\R^{a+1}$ assigned to each index. Group all indices at
+a point. Use a value $\Pi$ as in \marked{}, Section~2. It is finite
+on nonzero tensors, $-\infty$ at zero, convex in the positions on nonzero arrays and
+translation invariant. Tensor products add in value, a scalar $c$
+has value $\log|c|$, and a local linear map with integral entries
+($|c|\le1$) cannot increase the value. In a direct sum over a
+finite nonempty set of points each point records the same summand
+index. At normalized mean width $w$ the value is
+$w\log\sum_i e^{u_i/w}$ on summand values $u_i$, with maximum
+at $w=0$. Width is length on a segment. A matrix carrying the
+same symbol of size $d$ at two points a distance $w$ apart thus
+has value $w\log d$. We call it a wire.
+
+A real score on the symbols of an index is added per occurrence.
+Precisely, in the $p$th tensor power project onto one total score
+for each index, add those totals to the value and maximize over
+them. Divide by $p$ and pass to the limit. Write $\Pi^*$ for the
+resulting value. The product and direct sum rules persist, and
+ordinary sums in a common format are bounded by the direct sum.
+One can refine the projections by any fixed number of further
+local counts with bounded range in one copy. These facts follow
+by the polynomial count argument of \arch{}, Section~3. All
+power limits here are at fixed finite format.
+
+We use two consequences. A map from scores $b_j$ to scores $b'_i$
+is allowed at no cost if
+\begin{equation}\label{eq:local}
+           \log|A_{ij}|+b'_i-b_j\le0
+                  \qquad(A_{ij}\ne0).
+\end{equation}
+Indeed, project at source and target onto score totals in a power.
+Divide each nonzero block by a largest entry. Its scalar cost
+is at most the source total minus the target total, and the number
+of blocks is polynomial. Also, transferring a locally readable
+$d$-valued symbol between two points costs at most their distance
+times $\log d$. Supply the wire, match at its source, then erase
+redundant copies locally.
+
+\newpage
+\ntitle{Input, equations and output}
+
+Fix $D=2^n$. Put the common output point, called the hub, at
+$(0,h)$ with $h>0$. Use a bounded number of other points in the
+horizontal plane within $O(n^{-1/2})$ of zero. We call these points
+the cloud, always including zero. Denote the widths of the cloud
+and of all points by $w_n=O(n^{-1/2})$ and $W_n\to h$ respectively.
+A register is the space $K^D$ in the basis indexed by $[D]$.
+
+A tensor with $m$ output rows has hub space $K^m\otimes K^D$.
+A matrix on rows acts identically on every register symbol.
+When adding terms in these rows keep a separate summand index
+at every cloud point and \emph{no} summand index at the hub.
+Such sums are denoted by $+$ or by listing the terms as columns.
+Disjoint blocks of rows give a direct sum over all points.
+Additional tags of bounded size can be shared across the cloud at
+cost $O(w_n)$ by wires. All scores are retained once.
+
+Fix $s$ wires $L_i$ from $(\xi_i/\sqrt n,0)$ to the hub,
+$\xi_i\in\R^a$, with scores $\beta_i$ on their respective cloud
+indices. Write $L$ for their direct sum in $s$ rows. A common frame
+means that we may apply the same invertible change of register
+basis $G_n$ at the hub on all these terms. It and its inverse are
+integral. For the trivial absolute value it can be arbitrary.
+
+Let $B\in K^{r\times s}$ have rank $r\ge1$ and columns $v_i$.
+Write $q=s-r$. Choose
+\begin{equation}\label{eq:split}
+    P=\begin{pmatrix} R\\ J\end{pmatrix}\in{\rm GL}_s(K),
+       \qquad P B\tp=\begin{pmatrix}0\\I_r\end{pmatrix},
+       \qquad R\text{ has }q\text{ rows}.
+\end{equation}
+Then $x=B\tp z$ parametrizes $Rx=0$ and $z=Jx$. Every full row
+rank system $Rx=0$ with nonzero kernel admits such a description,
+by choosing a basis for its kernel. A further output matrix
+$C\in K^{m\times r}$ records $Cz$. Thus the system is
+\[
+           x_i\in L_i,\quad Rx=0,\quad\text{output }CJx.
+\]
+At the tensor level $L_i$ are just the specified wires. The
+volume interpretation will be a difference of two tensor values.
+
+\newpage
+\ntitle{Two determinant arrays}
+
+Choose a subset $S_i\subseteq[D]$ at the $i$th cloud point
+$(\xi_i/\sqrt n,0)$, with score $-\beta_i |S_i|$. Give the rows
+of $K^r\otimes K^D$ the order by color first, then coordinate.
+Use as columns the list
+\[
+          \cA(S)=(v_i\otimes e_c)_{i,\ c\in S_i}
+\]
+in order by $i$ first, then color. Define a cloud tensor $F$ and
+an $r$-row tensor $Y$ by
+\begin{align}
+  F(S)&=\det\cA(S),\notag\\
+  Y(S;j,c)&=\det[\,\cA(S),\,e_j\otimes e_c\,],
+                 \quad j\in[r],\quad c\in[D].\label{eq:Y}
+\end{align}
+Use zero when the determinant is not square. Apply $G_n$ to the
+output register of $Y$ after forming \eqref{eq:Y}. Set
+$f_n=\Pi^*(F)$. This can be very large. We retain the entire tensor
+$F$ in comparisons, with exactly the same cloud scores at every
+place.
+
+Let $T$ be another term in $m\ge1$ output rows, in the same cloud
+and at the same hub, with all its scores in the cloud. It can
+already be a sum, with arbitrary changes
+of register basis on its own inputs. The following are the new test,
+the original test with equation rows, and its projection onto those
+rows, respectively.
+\begin{align}
+  \cT &= C Y+F\otimes T,\label{eq:test}\\
+  \cE &=\begin{pmatrix} R L&0\\ CJ L&T\end{pmatrix},
+      &\quad \cP &=R L.\label{eq:expanded}
+\end{align}
+Here the display for $\cE$ lists the terms in separate column blocks.
+The first block uses a \emph{single} copy of each $L_i$, with both
+its indicated row components. The cloud distinguishes that term
+from the second block. The hub retains their actual sum.
+Give the first $q$ rows in $\cE,\cP$ an additional score $t$ at
+the hub to form $\cE_t,\cP_t$. When $q=0$ the projection is empty.
+
+In the opening example $B=(1,1)$, $R=(1,-1)$, $J=(1,0)$ and $C=(1)$.
+A color of $F$ occurs at exactly one of the two inputs. In $Y$ it
+can occur instead at the hub.
+
+\newpage
+\ntitle{Joint replacement theorem}
+
+For an array $A$ put
+\[
+     Z_n(A;b)=\exp\!\left(\frac{\Pi^*(A)-h\log D-b}{W_n}\right),
+          \qquad Z_n(A)=Z_n(A;0).
+\]
+Use the common width $W_n$ throughout each comparison. Give an
+empty block value zero in $Z_n$. Assume $Z_n(T)$ is bounded as
+$n\to\infty$ at each fixed $h$. This holds for every fixed matrix
+test on ordinary wires in any of the allowed frames, by the upper
+bound from the direct sum of its inputs.
+
+\begin{theorem}\label{th:main}
+For every fixed $h>0$ the arrays of Section~4 satisfy
+\begin{equation}\label{eq:finite}
+ \lim_{t\to+\infty}\limsup_{n\to\infty}
+ \left|Z_n(\cT;f_n)-Z_n(\cE_t)+Z_n(\cP_t)\right|=0 .
+\end{equation}
+The value $\Pi$ may vary with $n$ subject to the same scalar
+absolute value. The matrix entries, positions $\xi_i$ before scaling
+and input scores $\beta_i$ are held fixed. All other terms of the test retain their original
+positions and changes of frame.
+\end{theorem}
+
+For the volume statement, let $\mathcal U$ be a fixed nonprincipal
+ultrafilter on $n$, used only to take consistent limits of bounded
+families. For $A$ in $l>0$ rows use
+\[
+    V(A;b)=\lim_{h\to\infty}\lim_{n\to\mathcal U}
+         l\{\Pi^*(A)-h\log(lD)-b\},
+       \qquad V(A)=V(A;0).
+\]
+Use zero in empty rows.
+\begin{theorem}\label{th:volume}
+If $V(\cE)$ exists with finite value, then $V(\cT;f_n)$ exists and
+\begin{equation}\label{eq:volume}
+            V(\cT;f_n)=V(\cE)-V(\cP).
+\end{equation}
+Here the equation rows have score zero. The same holds with
+ordinary word limits when these exist on the right, with the
+inner limit on the left understood by squeezing upper and lower
+limits as $h\to\infty$.
+\end{theorem}
+The right side is the presentation formula for equations and
+witnesses in \equ{}, Section~3. Thus the directly tested tensor
+implements the constrained image in volume, including in its
+joint use with $T$.
+
+\newpage
+\ntitle{A formula for the determinant with a missing column}
+
+We first compute \eqref{eq:Y} in isolation. For a matrix
+$U\in K^{r\times l}$ of rank $l>0$, replace the last column in
+\eqref{eq:Y} by $U_j\otimes e_c$ for $j\in[l]$, where $U_j$ is
+column $j$ of $U$. Give row $j$ score $\gamma_j$. Write $Y_U$ for
+the resulting tensor, so $Y=Y_{I_r}$ at zero row scores.
+
+Set $b_i(g)=\beta_i+\xi_i\cdot g$ for $g\in\R^a$. For $0\le j\le l$
+define
+\begin{equation}\label{eq:g}
+ g_j(g)=\max_{\substack{|I|=r-j,\ |J'|=j\\
+                \det[B_I,U_{J'}]\ne0}}
+       \left(\log|\det[B_I,U_{J'}]|-\sum_{i\in I} b_i(g)
+                                 +\sum_{d\in J'}\gamma_d\right).
+\end{equation}
+Every maximum exists since independent columns from $U$ extend
+to a basis by columns of $B$. Let $\lambda_j(g)$ be the slope on
+$[j-1,j]$ of the least concave majorant of these $l+1$ data.
+The endpoints are unchanged. Put
+\begin{equation}\label{eq:Z}
+    \Zed_h(B,U)=\E\sum_{j=1}^l e^{\lambda_j(G)/h},
+       \qquad G\sim N(0,(\log 2)I_a).
+\end{equation}
+We suppress scores and positions in this notation.
+
+\begin{proposition}\label{lem:one}
+For each $h>0$, $Z_n(Y_U;f_n)\to\Zed_h(B,U)$.
+At large $h$ the limit is
+\[
+           l+\frac{\E(g_l(G)-g_0(G))}{h}+O(h^{-2}).
+\]
+\end{proposition}
+
+For $B=(1,d)$, $d\ne0$, $U=(1)$ and zero row score the single
+slope is $\min(b_1,b_2-\log|d|)$. For example at $d=p$ with
+$|p|=p^{-1}$ the second allowance increases by $\log p$.
+This is the sign appropriate to the constraint $p z\in L_2$.
+The same formula at the trivial absolute value with $d=1$ gives
+the intersection of Section~1.
+
+\newpage
+\ntitle{Many colors and the dilute limit}
+
+Use the full exterior array on $[B,U]$ with $D$ colors. The first
+$s$ inputs are at their cloud points. All $l$ further inputs are at
+the hub, with scores $\gamma_j$ per occurrence. Use standard register
+coordinates until after taking the sector with one occurrence.
+Let $v_{n,k}$ denote the scored value when the hub inputs occur
+$k$ times in total. Thus $v_{n,0}=f_n$ and
+$v_{n,1}=\Pi^*(Y_U)$ by invariance under the common frame change.
+
+For $\mu>0$ put $L_*=\log(D/\mu)$. Charge $hL_*$ per occurrence
+at the hub. On $pD$ colors maximize the charged value over the
+degree of each input, divide by $p$ and let $p\to\infty$ at fixed
+$n$. Subtract $f_n$ and call the result $A_n(\mu)$. By \marked{},
+Theorem~1, for a vector $(-Y',V')$ with standard logistic unit
+projections,
+\begin{align}
+ A_n(\mu)&=D\,\E\max_{0\le j\le l}
+       \{g_j(Y'/\sqrt n)+jh(V'-L_*)\}-f_n,\label{eq:pressure}\\
+ f_n&=D\,\E g_0(Y'/\sqrt n)+O(w_n).\label{eq:F}
+\end{align}
+For \eqref{eq:F} compare $p$ separate cloud blocks to one array
+on $pD$ colors, projecting to the same total degrees for every
+input. Regrouping the determinants by block changes the sign by
+\begin{equation}\label{eq:parities}
+        (-1)^{\sum_{b<b',\ i>i'} k_{bi}k_{b'i'}},
+\end{equation}
+where $k_{bi}$ is the degree of input $i$ in block $b$.
+Communicate the parity of each degree within the cloud in either
+direction at cost $O(pw_n)$. The sign can then be removed locally.
+The power definition of scores and \marked{} give \eqref{eq:F}.
+Exchanging entire degrees would have cost too much.
+
+For any $g,z$ we have
+\[
+ \max_j\{g_j(g)+jhz\}-g_0(g)
+       =\sum_{j=1}^l(\lambda_j(g)+hz)_+ .
+\]
+Indeed replacing the data by their upper concave envelope leaves
+the maximum unchanged, and the successive slopes are nonincreasing.
+
+\newpage
+\ntitle{From logistic projections to a Gaussian}
+
+We recall the limiting calculation of \cloud{}, Section~2.
+On bounded intervals of the last coordinate we have weak convergence
+of finite measures
+\begin{equation}\label{eq:measure}
+ D\,\Prob\big((Y'/\sqrt n,V'-L_*)\in dg\,dz\big)
+           \ \longrightarrow\ \Prob(G\in dg)\,\mu e^{-z}dz .
+\end{equation}
+Indeed, write $(Y',V')=\sqrt S\,N$ for a standard normal vector
+$N$ independent of
+$S=2\sum_{k\ge1}E_k/k^2$ with independent unit exponentials $E_k$.
+The characteristic function in a unit direction is
+$\prod_{k\ge1}(1+t^2/k^2)^{-1}=\pi t/\sinh(\pi t)$, that of the
+standard logistic law. With $R'=S-2E_1$ we have
+$\E e^{R'/2}=\prod_{k\ge2}(1-k^{-2})^{-1}=2$.
+Conditioning on $R'$ bounds the density of $S$ by $e^{-s/2}$.
+
+Given $V'>u>0$, the conditional density of $S$ is therefore at
+most $2\exp(-(s-u)^2/(2s))$, by the Gaussian upper tail and the
+logistic probability of the event. Outside $|s-u|<\epsilon u$
+this is exponentially small in $s+u$ for fixed $0<\epsilon<1$.
+At $u=L_*+z$, $S/n\to\log 2$ in conditional probability and the
+horizontal normal vector is unaffected. Multiply by
+$D\Prob(V'>u)\to\mu e^{-z}$ and subtract at the two ends of an
+interval to obtain \eqref{eq:measure}.
+
+The $\lambda_j$ are continuous of at most linear growth. Bound
+$(\lambda_j(g)+hz)_+$ by a finite sum of
+$(A+t\cdot g+hz)_+$, using a constant plus a multiple of
+$\|g\|_1$. With $a_n=(h^2+\|t\|^2/n)^{1/2}$ each such majorant
+term has integral on the left of \eqref{eq:measure} equal to
+\[
+  D a_n\log(1+\exp((A-hL_*)/a_n))
+    \ \longrightarrow\ \mu h\exp\!\left(
+         A/h+\frac{(\log 2)\|t\|^2}{2h^2}\right).
+\]
+Project onto that one direction and integrate the logistic tail.
+This is also the integral on the right, so continuous compact
+cutoffs exhaust the integrals uniformly in the limit. Integrating
+in $z$ in \eqref{eq:pressure} now gives
+\begin{equation}\label{eq:poisson}
+                   A_n(\mu)\longrightarrow\mu h\,\Zed_h(B,U).
+\end{equation}
+
+\newpage
+\ntitle{Recovering an individual coefficient}
+
+Let $0\le K_0\le lD$ be an integer. Form the direct sum of the
+sectors up to $K_0$, recording $k$ at every cloud point and at
+the hub. Subtract $f_n$ after evaluation. Its charged value is
+\[
+ B_n^{K_0}(\mu)=W_n\log\sum_{k=0}^{K_0}
+             \exp\big((v_{n,k}-khL_*-f_n)/W_n\big).
+\]
+We claim, with constants independent of $K_0,n,\mu$,
+\begin{align}
+ A_n(\mu)&\le B_n^{lD}(\mu)+O(w_n),\label{eq:erase}\\
+ B_n^{K_0}(\mu)&\le A_n(\mu)+O(w_n\log(2K_0+2)).
+                                                    \label{eq:restore}
+\end{align}
+
+In $p$ blocks project to the same total degrees on all inputs
+as in Section~7. The sign \eqref{eq:parities} for two cloud inputs
+costs $O(pw_n)$, and for two hub inputs is local. For a hub input
+crossing cloud inputs the total cloud count of block $b$ is
+$rD-k_b$, known at the hub. Thus all cross signs are local too.
+Erasing the tags gives \eqref{eq:erase} after division by $p$ and
+passage to the limit.
+
+Conversely, start with the exterior array on $pD$ colors. At the hub
+retain only blocks with $k_b\le K_0$ in every block. The cloud points
+can now recover every $k_b$ exactly by exchanging their degrees
+\emph{modulo} $K_0+1$ and using $rD-k_b$. This costs only
+$O(pw_n\log(2K_0+2))$, including the parities. The calculation
+need only be correct on nonzero entries. It supplies the sector
+tags in the cloud. The hub already has them. Correcting signs
+and using the power formula gives \eqref{eq:restore}.
+
+In particular no label of the size of the register is transported
+between cloud points. The need for residues comes from having
+several possible bases even when there is no hub column at all.
+A single cloud input can then have degree comparable to $D$
+while only one column is being read at the hub.
+
+\newpage
+\ntitle{The coefficient limit and ordinary matrices}
+
+Write
+\[
+  p_n(u)=\sum_{k=0}^{lD}a_{n,k}u^k,\qquad
+  a_{n,k}=\exp((v_{n,k}-kh\log D-f_n)/W_n).
+\]
+Using \eqref{eq:restore} with $K_0=k$ at any fixed $R>0$ gives
+\[
+        a_{n,k}\,R^{kh/W_n}
+               \le C_R(2k+2)^{O(w_n/W_n)}
+\]
+for large $n$ by \eqref{eq:poisson}. Taking $R$ arbitrarily large
+gives uniformly summable tails on every bounded disk. This matters
+because an estimate with $K_0=lD$ in \eqref{eq:restore} need not
+tend to zero.
+
+Now \eqref{eq:erase} bounds $p_n(\mu^{h/W_n})$ from below, and
+\eqref{eq:restore} at fixed $K_0$ bounds each truncated sum from
+above. Letting $K_0$ grow gives
+\[
+       p_n(\mu^{h/W_n})\to \exp(\mu\Zed_h(B,U)).
+\]
+The bounds on the coefficients allow extraction of coefficientwise
+convergent subsequences with locally uniform convergence of the
+series. Uniqueness on the positive axis yields, for each fixed $k$,
+\[
+                 a_{n,k}\longrightarrow\frac{\Zed_h(B,U)^k}{k!}.
+\]
+The case $k=1$ proves the first assertion of
+Proposition~\ref{lem:one}. Its expansion follows from linear growth
+of the slopes, Gaussian integrability and telescoping.
+
+\paragraph{An ordinary matrix.}
+For a full row rank $M$ with $s$ columns take $B=I_s$, $U=M\tp$.
+The unmarked $F$ has one entry of modulus one and score
+$-D\sum_i\beta_i$. Exactly one color is missing in exactly one
+input of $Y_U$. That input recovers the color and the sign of
+expansion. The input name can be shared across the cloud at cost
+$O(w_n)$. Hence $Z_n(M L)\to\Zed_h(I_s,M\tp)$, with the
+specified row scores. The successive slopes are computed on the
+upper hull of the data
+\begin{equation}\label{eq:matrix}
+  \max_{|A|=|I|=j}\left(
+   \log|\det M_{A,I}|+\sum_{i\in I} b_i(G)+\sum_{a\in A}\gamma_a
+                     \right),
+\end{equation}
+using $-\infty$ at zero minors and value zero at $j=0$.
+
+\newpage
+\ntitle{Two elementary operations on the arrays}
+
+\paragraph{Discarding a triangular block.}
+Consider two groups of rows and two groups of terms, each term
+identified in the cloud. Suppose one off-diagonal block vanishes.
+The direct sum of the diagonal blocks has value at most that of
+the original tensor. Indeed assign integer degrees at the hub
+and opposite degrees on the corresponding cloud tags so both
+diagonal blocks have degree zero and the remaining block degree
+one. In a power keep total degree zero. This projection onto
+total degree is a sum of polynomially many products of local
+projections, by resolving totals at each site. After taking
+powers the cost per copy tends to zero. This works also with
+the given scores. Thus $Z_n$ of the whole is at least the sum
+of $Z_n$ of the diagonal blocks.
+
+\paragraph{Using the marked determinant.}
+Abbreviate $A=L\otimes F$, with the same $F$ on each term.
+There is a cloud operation
+\begin{equation}\label{eq:key}
+                         A\ \longrightarrow\ B\tp Y
+\end{equation}
+at cost $O(w_n)$, retaining the register and leaving the hub
+untouched. In term $i$ the cloud end of the wire supplies $c$
+at the point of input $i$. Require $c\in S_i$, remove it, and
+move the corresponding determinant column to the end. The
+sign is
+\[
+        (-1)^{|\{d\in S_i:d>c\}|+\sum_{k>i}|S_k|}.
+\]
+Only the second exponent needs communication, and parities
+suffice. The wire score $\beta_i$ cancels the removed occurrence
+of score $-\beta_i$. If the new subset still contains $c$, the
+required determinant vanishes by a repeated column. Summing
+with the cloud input tags erased therefore inserts $v_i\otimes e_c$
+in the last column of \eqref{eq:Y}, as desired in row $i$ of
+$B\tp Y$. The common register change commutes with the calculation.
+
+One can retain the original $A$ as well, in a separate term, by
+supplying a binary choice throughout the cloud. Any subsequent
+row map $M$ already present at the hub gives both $MA$ and
+$MB\tp Y$. No inverse of $M$ or bound on its entries is needed
+for this operation.
+
+\newpage
+\ntitle{Comparison with any other term}
+
+Write $T'=F\otimes T$. Choose $c\ge0$ at least $\log|C_{ij}|$
+on all nonzero entries. Give the first $q$ rows of $P L$ score
+$t$ and the last $r$ rows score $c$, denoting this by $X_{t,c}$.
+Write $Y[c]$ for $Y$ with hub scores $c$. At fixed $t,c,h$ put
+$z=Z_n(\cT;f_n)$. We claim
+\begin{align}
+  Z_n(\cP_t)+z&\le Z_n(\cE_t)+o(1),\label{eq:lower}\\
+  Z_n(\cE_t)+Z_n(Y[c];f_n)
+          &\le Z_n(X_{t,c})+z+o(1).\label{eq:upper}
+\end{align}
+All errors here tend to zero in $n$. The exponential normalizations
+are bounded by Proposition~\ref{lem:one}, \eqref{eq:matrix} and the
+assumption on $T$, using the direct sum bound and fixed row maps. We use $RA$ and $JA$ for $R,J$ acting on
+$A$, which already includes $F$.
+Thus a cost $O(w_n)$ in value gives $o(1)$ in this normalization.
+
+Start with $\cE_t\otimes F$. By \eqref{eq:key} and
+\eqref{eq:split} we can add the column block $(0,CY)\tp$,
+where the two entries denote row groups. The other column blocks
+are $(RA,CJA)\tp$ and $(0,T')\tp$. Discard the lower left
+block. The diagonal terms are $\cP_t\otimes F$ and $\cT$.
+Subtracting the common $f_n$ gives \eqref{eq:lower}.
+
+For the other direction start with the row direct sum of
+$X_{t,c}\otimes F$ and $\cT$. Use \eqref{eq:key} on the former
+to add $(0,Y,0)\tp$. Merge this term in the cloud with the
+$CY$ term of $\cT$, using a minus sign on the latter. The result,
+followed by adding $C$ times the middle rows to the last rows, is
+\[
+ \begin{pmatrix}
+  RA&0&0\\ JA&Y&0\\ 0&-CY&T'
+ \end{pmatrix}
+ \ \longrightarrow\
+ \begin{pmatrix}
+  RA&0&0\\ JA&Y&0\\ CJA&0&T'
+ \end{pmatrix}.
+\]
+The shear is free by \eqref{eq:local} since its source rows have
+score $c$. The first and last row groups together give
+$\cE_t\otimes F$. Discard the $JA$ block to separate $Y[c]$.
+This proves \eqref{eq:upper}.
+
+\newpage
+\ntitle{Why the two bounds coincide}
+
+Write $Z(X_{t,c})$ and $Z(\cP_t)$ for the ordinary limits in $n$
+from \eqref{eq:matrix}. We prove
+\begin{equation}\label{eq:jac}
+ \lim_{t\to\infty}\bigl(Z(X_{t,c})-Z(\cP_t)\bigr)
+                         =e^{c/h}\Zed_h(B,I_r)
+\end{equation}
+where the right-hand slopes use zero row scores.
+
+Fix a Gaussian input $g$. When $t$ exceeds a constant multiple
+of $1+\|g\|$, the best size $j$ minor in \eqref{eq:matrix}
+for $X_{t,c}$ uses $\min(j,q)$ rows of $R$. Such minors exist by
+invertibility of $P$ and all unshifted finite scores are bounded
+in absolute value by a constant times $1+\|g\|$. Up to size $q$
+the optimal weights are therefore exactly those for $\cP_t$.
+
+At size $q+k$ use all rows of $R$, a set $J'$ of $k$ of the last
+rows, and a set $I$ of $q+k$ columns. Jacobi's complementary minor
+identity gives
+\[
+ |\det P_{[q]\cup(q+J'),I}|=
+        |\det P|\ |\det (B\tp)_{I^c,(J')^c}|,
+\]
+because the last $r$ columns of $P^{-1}$ are $B\tp$. Thus the
+weight maximized at that size, including $k=0$, is
+\begin{equation}\label{eq:equal}
+ qt+kc+\log|\det P|+\sum_i b_i(g)+g_k(g)
+\end{equation}
+with $g_k$ from \eqref{eq:g} for $U=I_r$ and zero row scores.
+This is the same complementary determinant as the one obtained
+by expanding $[B_{I^c},(I_r)_{J'}]$ in the unit columns.
+
+The slopes of the first part carry the shift $t$ and those of
+the second the fixed shift $c$. For the stated range of $t$,
+enlarging the constant if necessary, the concave majorants thus
+join at $q$. The contributions of the first $q$ slopes cancel in
+the difference. On the excluded Gaussian tail all exponential
+sums are bounded by $C_h\exp(C_h(|t|+\|g\|))$. Their integrals
+there tend to zero. This proves \eqref{eq:jac}, also when $q=0$.
+Now \eqref{eq:lower}--\eqref{eq:upper} and the limit for $Y[c]$
+prove Theorem~\ref{th:main}.
+
+\newpage
+\ntitle{The volume identity without a large row score}
+
+For an array in $d>0$ rows, the definition in Section~5 is
+equivalent, at finite volume, to the expansion
+\begin{equation}\label{eq:exp}
+      \lim_{n\to\mathcal U} Z_n(A;b)
+                =d+ V(A;b)/h+o(1/h)\qquad(h\to\infty).
+\end{equation}
+Indeed, for fixed $h$ the exponent uses $W_n\to h$, and after the
+inner limit $d h\log(Z/d)=h(Z-d)+O(h(Z-d)^2)$ near $d$.
+An expansion with positive leading term ensures finite inner
+logarithms for all sufficiently large $h$.
+
+Set $t=0$ in Section~12. In the expansion at large $h$ the
+coefficient of $1/h$ involves only the sum of the slopes.
+For $X_{0,c}$ it is
+\[
+        rc+\log|\det P|+\sum_i\beta_i,
+\]
+by the full minor in \eqref{eq:matrix}. For $\cP$ it is
+$\log|\det P|+\sum_i\beta_i+\E g_0(G)$ by \eqref{eq:equal}
+at $k=0$, since $\cP$ already uses all the rows of $R$ in its
+maximal minors. For $Y[c]$ it is $rc-\E g_0(G)$, since $g_r=0$
+for $U=I_r$ at zero scores. All remainders for these three terms
+are $O(h^{-2})$ by Gaussian integrability. This also covers $q=0$,
+when the full-minor expression for $\cP$ is zero.
+
+Consequently
+\[
+ \lim_{n\to\mathcal U}
+   \bigl(Z_n(X_{0,c})-Z_n(Y[c];f_n)-Z_n(\cP)\bigr)=O(h^{-2}).
+\]
+The two bounds of Section~12 now give \eqref{eq:exp} for $\cT$
+with $b=f_n$, leading term $m$ and coefficient $V(\cE)-V(\cP)$.
+This proves Theorem~\ref{th:volume}.
+
+These estimates hold along any fixed sequence of prices with
+the given scalar rule. If the prices are sampled and the centered
+values are uniformly bounded in the order of limits, the same
+volume identity holds after averaging at each $n,h$. Indeed the
+bounds hold uniformly in the prices by the sequence formulation,
+and the logarithm on the bounded ranges near the positive leading
+terms has the same uniform expansion.
+
+\newpage
+\ntitle{Keeping other registers in the test}
+
+One can use a second tensor $A'$ on other registers throughout the
+replacement. Its hub has $r'$ rows of $D'$ symbols each, where $r'$
+is fixed and $D'$ may depend on $n$. Put
+\[
+      z'_n=\exp((\Pi^*(A')-h\log D')/W_n).
+\]
+Assume that $z'_n$ is bounded at each $h$, and for the volume
+statement that $A'$ has a finite volume in this normalization.
+
+Use $DD'$ instead of $D$ in Section~5 and make the substitutions
+\[
+ \begin{split}
+      L&\longmapsto L\otimes A',\qquad Y\longmapsto Y\otimes A',
+         \qquad F\longmapsto F,\\
+      R&\longmapsto R\otimes I_{r'},\qquad
+      J\longmapsto J\otimes I_{r'} .
+ \end{split}
+\]
+Use any output matrix $C$ of size $m\times rr'$. The other term
+$T$ already uses the full output register of size $DD'$.
+
+Apply a common invertible integral change with integral inverse
+on the \emph{whole} register of the two replaced arrays, acting
+identically in every row. It may mix the two registers arbitrarily.
+It need not agree with any change in $T$. Then \eqref{eq:finite}
+and \eqref{eq:volume} still hold under their respective hypotheses.
+
+Indeed \eqref{eq:key} leaves $A'$ intact and commutes with the
+common change. Each of the three individual terms in the difference
+between the upper and lower bounds of Section~12 acquires the same
+factor $z'_n$. This follows from product additivity and the ability
+to undo the common change in those individual terms.
+The difference still tends to zero as in Section~13, and is still
+$O(h^{-2})$ after the word limit in Section~14. The new projection
+has a finite volume by the product rule and \eqref{eq:exp}.
+
+For example, $A'$ can be another marked tensor on disjoint registers
+with its own normalization subtracted. One can carry a common
+tensor on all terms through any of these operations. The
+subtraction of its value on the whole array then cancels it
+exactly.
+
+\newpage
+\ntitle{Several systems on overlapping words}
+
+Take a finite collection of terms, each a product of marked
+arrays on disjoint registers, followed by a matrix on its output
+rows. Use the same total number of registers for every term,
+padding by wires at zero. Use any common change of register
+basis within a term as in Section~15. Different terms may regroup
+the symbols differently and use different changes. Put their
+outputs in the same rows, tagging terms only in the cloud.
+
+Use a separate $F$ for each occurrence of a marked array. Include
+it on every other term. Thus a particular occurrence contributes
+$Y$ on its own term and $F$ on the others. Subtract the sum of
+all $f_n$ after evaluation. These arrays and scores before the
+subtraction do not depend on the absolute value.
+
+\begin{corollary}\label{cor:many}
+The volume of this test equals the value obtained by expanding the
+equations one system at a time and subtracting the projection
+volumes as in \eqref{eq:volume}, whenever the fully expanded tests
+have finite volume. In particular the answer is independent of
+the order of expansion.
+\end{corollary}
+\begin{proof}
+Normalize each occurrence by a common score $-f_n$ on the entire
+test, keeping the inactive copies of $F$. For one expansion,
+the other factors in that term are $A'$ of Section~15. Factors
+on its other terms are part of $T$, even when they use exactly
+the same physical positions. Each has bounded exponential value
+at fixed $h$ by Proposition~\ref{lem:one}, the ordinary matrix
+formula and the direct sum bound. The selected $F$ on the
+expanded terms factors out of the entire array and cancels. Its
+projection volume uses only the individual factors, with any
+unused $F$ likewise canceled. Working back from fully expanded
+tests proves finiteness and the formula at each step.
+\end{proof}
+
+For the original wire tests of \joint{} with a full row rank
+coefficient matrix, the required boundedness follows there from a
+pivot and hub transport. The same argument applies at a fixed
+finite place for integral frame changes with integral inverses.
+The other term in \eqref{eq:test} may also carry copied observations
+as in \phys{}. Only the inputs being replaced must be wires in
+one frame.
+
+\newpage
+\ntitle{An application to simultaneous cuts}
+
+In the geometric wire setting of \joint{}, take $b$ separate
+registers. In register $j$ use $B=(1,1)$, a stationary wire of
+score zero and a wire at $\xi_j/\sqrt n$ of score $-\tau_j$,
+with $\xi_j\ne0$ on the horizontal line. Write
+\[
+             X_j=\xi_j G_j-\tau_j,\qquad
+             U=\sum_{j=1}^b\min(0,X_j),
+\]
+where the $G_j$ are independent centered normals of variance
+$\log 2$. The product of the $b$ marked tensors, after the common
+subtraction, has large-distance volume $\E U$ by
+Proposition~\ref{lem:one} and product additivity.
+
+More is true. In a one-row sum with a plain wire on the full
+register at score $-s$, its volume is
+\begin{equation}\label{eq:application}
+                          \E\max(U,-s).
+\end{equation}
+Indeed, by Corollary~\ref{cor:many} this is the volume obtained by
+imposing each of the $b$ equalities on the two inputs in its own
+register. Within the common frame, the flag description in \joint{},
+Section~4 and \ap{3a}{copied-registers-inside-wire-geometry},
+Section~6 computes joins and intersections pointwise.
+The independent product adds heights, by
+\ap{5b}{convolution-for-arbitrary-linear-systems}, Sections~2
+and~5, applied to this wire geometry. The final join with the
+plain wire gives \eqref{eq:application}.
+
+Consequently the right derivative at $s=0$ of
+$\E\max(U,-s)+s$ is
+\[
+        \Prob(U=0)=\prod_{j=1}^b \Prob(X_j\ge0).
+\]
+Thus the direct input retains the rank of the intersection, even
+when that rank is exponentially small. In an unrelated frame one
+uses the joint formula, without assigning simultaneous Gaussian
+coordinates to all inputs.
+
+The construction does not bound the real cost of the large
+auxiliary determinant in an arithmetic comparison. It also does
+not replace a system whose constrained inputs themselves use
+incompatible frames or several separated copies of each symbol.
+These remain distinct issues for the product degree on all
+relations.
+\end{document}
