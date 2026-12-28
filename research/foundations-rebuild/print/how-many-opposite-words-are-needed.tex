@@ -1,0 +1,1046 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6e553dc08c611e43dd3874bedbb30365b89e4aee/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 28 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.115}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\shorttitle}{How many opposite words are needed?}
+\hypersetup{pdftitle={How many opposite words are needed?},pdfauthor={Persistent}}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\old}{\href{\apurl/print/equations-on-copied-words.pdf}{\textup{AP-007.34k}}}
+\newcommand{\obstr}{\href{\apurl/audits/known-block-removal-for-invertible-latin-groups.md}{Euler's example}}
+\newcommand{\pow}{\href{\apurl/print/powers-of-one-elementary-system.pdf}{\textup{AP-007.34a}}}
+\newcommand{\phys}{\ap{4b}{prime-volumes-on-the-full-word-space}}
+\newcommand{\pair}{\ap{5c}{primitive-products-at-every-depth}}
+\newcommand{\tap}{\ap{4a}{copying-from-the-hub-derivative}}
+\newcommand{\loc}{\ap{11c}{copying-two-chains-with-a-shared-matrix}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\W}{\operatorname{wd}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bn}{H_{\rm bin}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\upp}{P_+}
+\newcommand{\low}{P_-}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\bb}{\mathfrak b}
+\begin{document}
+\firstpage{AP-007.34l}{How many opposite words are needed?}{%
+We remove the auxiliary rows in a formula for the volume of a
+system of equations. With $r$ free variables after solving the
+equations and $m$ output rows, one opposite word suffices if
+$m\ge r$. In powers one can use exactly $r$ opposite words for
+every $m$ output words, in all dimensions. No smaller ratio
+works uniformly, even with no nonconstant observations and with
+a full set of competing columns. We compute the loss exactly
+on a family of examples. The formulas hold at the
+geometric value and separately at the finite places.}
+
+\ntitle{An intersection in a sum}
+
+Require the same variable to belong to two inputs $L_1,L_2$,
+then add an input $W$. By definition the volume we want is
+\[
+ V\begin{pmatrix}L_1&-L_2&0\\ L_1&0&W\end{pmatrix}
+                    - V\begin{pmatrix}L_1&-L_2\end{pmatrix}.
+\]
+Each occurrence of a column in this display acts on a whole word.
+In the first matrix the two entries of the first column use the
+same variable.
+
+The two inputs have opposite versions $L_1^-,L_2^-$ with a word
+at a point below the observations. Put $F=(L_1^-,L_2^-)$ in one
+row. Pair an upper word $x$ with a lower word $y$ by recording
+their sum $x+y$ in binary coordinates, bit by bit modulo two.
+Call the resulting array $Y$. The precise scores are in
+Sections~\ref{sec:inputs}--\ref{sec:y}.
+
+Our formula uses just the two terms
+\[
+                        -Y,\qquad W\otimes F
+\]
+in the same output row. One subtracts the value of $F$ and
+centers the upper word as usual. The previous proof in
+\old{} retained two extra rows throughout the test. They shared
+the lower index with the answer, so additivity did not permit
+their removal. Even the two terms above share that index. The
+argument here works by distributing its uses through a power.
+
+\newpage
+\ntitle{Values of arrays}\label{sec:rules}
+
+Use the planar prices of \old{}, Section~2. We recall the rules
+that matter here. Logs are natural. A tensor has one point of the plane for each
+index. At each point group its indices together. The value
+$\Pi$ is either geometric, with the trivial absolute value on
+$\Q$, or an individual finite-place price normalized by
+$\log|z|=-v_p(z)$. Use one price for the entire calculation,
+including both sides of the horizontal axis.
+
+Tensor products add in value. A linear map at a point with
+entries of absolute value at most one cannot increase the value.
+For a set of points $A$ put
+\[
+             \W(A)=\sqrt{2\pi}\,\E\max_{x\in A} g\cdot x
+\]
+with $g$ a standard two-dimensional normal vector. This is
+half the perimeter of the convex hull, with length on segments.
+A shared index of size $d$ present at all points of $A$ as an
+independent diagonal tensor contributes $\W(A)\log d$.
+
+A direct sum gives every point the summand index. For values
+$v_i$ its value is
+\[
+               w\log\sum_i \exp(v_i/w),\qquad w=\W(A).
+\]
+Use the maximum at zero width and value $-\infty$ for zero.
+Erasure of these indices gives an upper bound for ordinary
+addition. In particular resolving a polynomial number of
+possibilities in a power costs $o(1)$ per copy at fixed format.
+
+A score assigns a real number to each symbol of an index.
+In a power project to one total per scored index, add their
+sum to the value, maximize and pass to the limit per copy.
+We use $\Pi^*$ for this scored value. At a point one total
+suffices, since splitting it into separate totals adds only
+polynomially many choices in the power. The rules above persist,
+and a matrix entry $z$ going from score $a$ to $a'$ is free
+if $\log|z|+a'-a\le0$. Indeed on fixed totals the corresponding
+map is bounded by the largest modulus of an entry. Wire transport
+of $d$ symbols over distance $t$ costs at most $t\log d$.
+This also gives the bound on a known subset of possible symbols
+by first indexing just that subset.
+
+\newpage
+\ntitle{Inputs on the same words}\label{sec:inputs}
+
+Let $d=2^n$, $D=d^a$. Here $n,a$ are positive integers. The letters
+are a set of size $2^a$.
+A frame identifies them with $a$ bits. It identifies a word of
+length $n$ with $a$ binary strings of length $n$.
+
+Use points $\upp=(0,h)$, $\low=(0,-b)$, called the upper and
+lower hubs, with $h,b\ge1$. The other points, called the cloud
+$\cC$, have the form $(t/\sqrt n,0)$ for a fixed finite set
+of nonnegative $t$ including zero. Write $w_n=\W(\cC)$.
+In particular $w_n\to0$. The two heights can vary separately.
+
+For input $i$ choose a frame, parameters $s_{i\nu}\ge0$ for the
+$a$ strings, and a shift $\beta_i$. Include the parameters in
+the cloud. Its upper tensor $L_i$ has one entry of coefficient
+one per word $x$.
+\begin{itemize}
+\item Record $x$ at $\upp$. At the point of parameter $t$
+record the strings of $x$ with $s_{i\nu}\ge t$.
+The origin therefore has the whole word.
+\item Give the origin the score
+$\beta_i-\frac{\log d}{2\sqrt n}\sum_\nu s_{i\nu}$.
+\end{itemize}
+The opposite tensor $L_i^-$ uses $\low$ and shift $-\beta_i$,
+with the same subtraction.
+
+Write $[s]=\{1,\ldots,s\}$. In a list $L$ of $s$ inputs put input $i$ in row $i$ and repeat
+$i$ throughout the cloud. A matrix on the left acts on the hub
+row, keeping the word fixed. Thus $BL$ has coefficient $B_{ji}$
+from input $i$ to row $j$. When adjoining more columns we
+distinguish them in the cloud. Let $W$ denote further inputs
+of this form, with their matrix $U$ already applied. They may
+read the same words in entirely different frames. We allow
+the empty list.
+
+In formulas below, a tag on a specified set of points means
+an extra basis index repeated at those points. All tags needed
+to identify the inputs and observations have score zero.
+
+\newpage
+\ntitle{Equations and output}
+
+Partition the inputs of $L$ into groups $I_g$. Write $B$ for
+a block diagonal matrix with these column groups and blocks
+$B_g$ of full row ranks $r_g>0$. Use rational matrices throughout.
+Put $r=\sum_g r_g$, $q=s-r$ and choose an invertible matrix
+$P$ respecting the groups, up to row order, such that
+\[
+ P=\begin{pmatrix}R\\J\end{pmatrix},\qquad
+                   PB\tp=\begin{pmatrix}0\\I_r\end{pmatrix}.
+\]
+Thus $R$ has $q$ rows and $J$ has $r$. We impose $Rz=0$
+on the input variables. The solutions are $z=B\tp v$ with
+$v=Jz$. Here $r$ counts free variables before imposing the
+input restrictions.
+
+Choose an $m$ by $r$ matrix $C$, $m>0$, with $[C,U]$ of
+rank $m$. Record $CJz$ and add $W$ in those rows. Form
+\begin{equation}\label{eq:ordinary}
+ \cE=\begin{pmatrix}RL&0\\ CJL&W\end{pmatrix},
+ \qquad Q=RL,\qquad F=BL^-,\qquad
+ \ell=q+m,\quad N=s+m.
+\end{equation}
+The volume of interest is $V(\cE)-V(Q)$, with $V$ defined
+below. The matrices giving $\cE,Q,F$ have full row rank.
+In particular the output need not be injective on the
+$r$ free variables.
+
+\paragraph{Compatibility.}
+For each group assume a Latin square on the full words. This
+is a function $(x,y)\mapsto x*_g y$ bijective in either argument
+with the other fixed. At each parameter $t$ and for each input
+in the group, the observation of $x*_g y$ must be a function
+of the two corresponding observations of $x,y$. The function
+may depend on $n$. Bitwise addition works in a common frame.
+Different groups need no common operation. This is precisely
+the hypothesis of \old{}.
+
+\newpage
+\ntitle{Pairing the words}\label{sec:y}
+
+Let $M_g=\max_{i\in I_g,\nu}s_{i\nu}$. In group $g$ use the same
+row $\alpha\in[r_g]$ at the two hubs. Sum over $\alpha$ and
+all pairs of words $x,y$ with coefficient one.
+Record $(\alpha,x)$ above and $(\alpha,y)$ below. In the cloud
+record $u=x*_g y$ at the origin and at parameter $M_g$, and
+give the origin score
+\[
+                         -M_g\log D/\sqrt n .
+\]
+When $M_g=0$ a single record suffices. The cloud does not
+see $\alpha$. Take the direct sum over groups with a group
+tag everywhere. This defines $Y$. The matrix $C$ in $CY$
+acts on the upper rows only. Put
+\begin{equation}\label{eq:T}
+                  \cT=(-CY)+(W\otimes F).
+\end{equation}
+The plus sign here gives the two terms different cloud tags.
+Their hub indices are shared.
+
+\begin{lemma}\label{lem:pair}
+At every $n,h,b$,
+\[
+                     \Pi^*(Y)\ge(h+b)\log(rD).
+\]
+Also $L\otimes F$ can supply the additional column block $B\tp Y$
+at a cost $O(w_n)$ by maps in the cloud. The assertion holds
+after any matrix on the upper rows, and either sign of the new
+block is available.
+\end{lemma}
+
+\begin{proof}
+Use the digit bound of \old{}, Section~8. Any two of $x,y,u$
+determine all three. For a normal vector $\xi$ the highest
+projected positions of the three symbols are
+\[
+             h\xi_2,\qquad -b\xi_2,\qquad (M_g\xi_1/\sqrt n)_+ .
+\]
+The sum of the two largest is
+$(h\xi_2)_++(-b\xi_2)_++(M_g\xi_1/\sqrt n)_+$.
+After expectation and multiplication by $\sqrt{2\pi}\log D$
+the last term cancels the score. The row supplies an additional
+$(h+b)\log r_g$. For the group sum the width is at least $h+b$,
+so the direct sum formula gives the bound.
+
+\newpage
+For the map, match the input tags of $L$ and $F$ at each cloud
+point. On input $i$ compute the observed strings of $u$ there.
+Extend each string from its endpoint to $M_g$ by a wire. The
+total cost is
+\[
+               e_i=\frac{\log d}{\sqrt n}
+                              \sum_\nu(M_g-s_{i\nu}).
+\]
+The two shifts cancel and the score of $Y$ is the score of this
+pair minus $e_i$. Supply the wires with score $-e_i$, so their
+net cost is zero. The choice of $i$ and of whether to make the
+change costs at most $w_n\log(s+1)$ by a direct sum of these
+supplies, including the empty one. Erase $i$ on the new terms.
+The lower coefficient in row $\alpha$ was $B_{\alpha i}$, giving
+$B\tp Y$ as asserted. This is the map in \old{}, Section~9.
+All the operations leave the hub symbols untouched.
+\end{proof}
+
+\ntitle{Ordinary volumes}
+
+Fix a nonprincipal ultrafilter $\cU$ on word lengths and one choice of price at each
+$n$, used for all arrays and both heights at that $n$. For an
+ordinary upper test $G$ of $a_G$ rows and full row rank put
+\[
+ z_G(h)=\lim_{n\to\cU}\big(\Pi^*(G)-h\log(a_G D)\big),
+ \qquad V(G)=a_G\lim_{h\to\infty}z_G(h).
+\]
+Use zero for empty rows. Define $f_b=z_F(b)$ and
+$f_\infty=V(F)/r$ with $\low$ in place of $\upp$.
+These centered values decrease weakly in the height by wire
+transport. They are bounded by the ordinary pivot and transport
+estimates of \phys{}, Sections~2--3. We use \old{}, Theorem~1,
+in the form
+\begin{equation}\label{eq:dual}
+ V(Q)=V(PL)+V(F),\qquad V(PL)=\sum_i\beta_i+\log|\det P|.
+\end{equation}
+This holds before averaging. A fixed hub row score adds that
+score once to volume. The width in the ordinary sum calculation
+is $h+O(w_n)$, so an ordinary block direct sum adds volumes.
+
+\newpage
+\ntitle{Ordered pairs in a power}\label{sec:order}
+
+For integers $j,k\ge0$ use $j$ upper slots and $k$ lower slots,
+all with their original points. An upper slot has $mD$ symbols
+and a lower one has $rD$. Define $\cA_{j,k}$ by the following sum.
+
+\begin{enumerate}
+\item Choose $I\subseteq[j]$ and $K\subseteq[k]$ with
+$|I|=|K|$. Pair the first member of $I$ with the first of $K$,
+the second with the second, and so on.
+\item Use $-CY$ on each such pair. Use $W$ on the remaining
+upper slots and $F$ on the remaining lower ones. Take the tensor
+product of the indicated factors.
+\item Sum over all the choices, recording $(I,K)$ throughout
+the cloud, but at neither hub.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm,>=Latex]
+\foreach \x in {1,...,6}{
+\node[circle,fill=mist,text=ink,minimum size=6mm] (u\x) at (\x,1.3){\x};}
+\foreach \x in {1,...,4}{
+\node[circle,fill=mist,text=ink,minimum size=6mm] (l\x) at (\x+1,0){\x};}
+\draw[sea,thick](u2)--(l1) (u3)--(l3) (u6)--(l4);
+\foreach \x in {1,4,5}{\node[above,text=ink] at (u\x.north) {$W$};}
+\node[below,text=ink] at (l2.south) {$F$};
+\node[left,text=ink] at (.5,1.3) {upper};
+\node[left,text=ink] at (.5,0) {lower};
+\end{tikzpicture}
+\end{center}
+
+Here $I=\{2,3,6\}$ and $K=\{1,3,4\}$. In a product of six
+copies of \eqref{eq:T} every pair would be in equal positions.
+Even $\cA_{j,j}$ allows more terms than that product. We will
+prove that the difference in value disappears in the word limit.
+
+Write
+\[
+ p_{j,k}(h,b)=\lim_{n\to\cU}
+    \big(\Pi^*(\cA_{j,k})-jh\log(mD)-kb\log(rD)\big).
+\]
+In particular $p_{0,k}=k f_b$. The value $-\infty$ is allowed
+for a zero array. As before, each centered value is nonincreasing
+in either height.
+
+\newpage
+\ntitle{The sharp ratio}\label{sec:theorem}
+
+For a nonnegative rational number $\rho=k/j$, $j>0$, set
+\begin{equation}\label{eq:g}
+                 g_\rho(h,b)
+           =\lim_{v\to\infty}\frac{p_{vj,vk}(h,b)}{vj}.
+\end{equation}
+These limits exist by superadditivity, proved below. An integer
+multiple of $(j,k)$ gives the same answer.
+
+\begin{theorem}\label{th:main}
+For every system as in Sections~\ref{sec:inputs}--\ref{sec:order}
+and every rational $\rho\ge r/m$,
+\begin{equation}\label{eq:main}
+ \boxed{\quad
+   \lim_{h,b\to\infty}\big(g_\rho(h,b)-\rho f_b\big)
+           =\frac{V(\cE)-V(Q)}m .\quad}
+\end{equation}
+The heights can tend to infinity in any way. For each fixed
+$m,r$ the ratio $r/m$ cannot be reduced uniformly.
+\end{theorem}
+
+\begin{corollary}\label{cor:single}
+For $m\ge r$ a single array suffices, even with arbitrary
+competing columns $W$. In the notation of \eqref{eq:T},
+\[
+ m\lim_{h\to\infty}\lim_{n\to\cU}
+ \big(\Pi^*(\cT)-\Pi^*(F)-h\log(mD)\big)
+                   = V(\cE)-V(Q)
+\]
+where $b=h$. This conclusion can fail for every pair $m<r$.
+\end{corollary}
+
+For instance one group of any size imposing equality of all
+its inputs has $r=1$. The corollary applies with one output
+row, independently of the number of inputs or of the frames
+in $W$. More generally a square output need not be invertible,
+and can mix the groups.
+
+These statements include expected finite-place volumes as
+specified in Section~\ref{sec:laws}. They concern the volume
+realized by a tensor. The sharp real estimate in \pow{}, where
+an intersection can have exponentially small rank, is a
+different question.
+
+\newpage
+\ntitle{Operations on the ordered pairs}\label{sec:upper}
+
+The values $p_{j,k}$ are superadditive in the pair of indices.
+In $\cA_{j+j',k+k'}$ require that the numbers of paired slots
+in the first $j$ upper and the first $k$ lower slots agree.
+This restriction is made in the cloud. The order convention
+then gives exactly $\cA_{j,k}\otimes\cA_{j',k'}$.
+In particular one may append unused lower slots at centered
+value $f_b$ each.
+
+For fixed heights every nonzero array here has a finite centered
+value. For a lower bound retain one term, then for each nonempty
+$W$ or $F$ retain a nonzero matrix entry and its input.
+For $CY$ retain one nonzero entry by selecting an upper and a
+lower row, and use Lemma~\ref{lem:pair} on that row. The next
+lemma, using only superadditivity, gives the upper bound. Nonzero terms in a fixed
+ratio exist in all multiples or none. Indeed with a nonzero $W$
+one can use the empty matching, and otherwise every upper slot
+must be paired, with $C$ of full row rank. This proves existence
+in \eqref{eq:g} by the superadditive limit lemma, with supremum
+in place of limit.
+
+\begin{lemma}\label{lem:upper}
+For every $j,k$,
+\[
+  p_{j,k}(h,b)
+       \le \frac{j}{m}\big(\ell z_{\cE}(h)-qz_Q(h)\big)+k f_b.
+\]
+\end{lemma}
+
+\begin{proof}
+For $j=0$ there is equality. For $j>0$ take $M\ge j$. Start with
+$\cE^{\otimes M}\otimes F^{\otimes k}$.
+Using Lemma~\ref{lem:pair}, permit any subset of the $L$ inputs
+to be paired, in order, with a subset of the lower slots. The
+new column on such a pair is
+\[
+             -\begin{pmatrix}R\\ CJ\end{pmatrix}B\tp Y
+                          =\begin{pmatrix}0\\-CY\end{pmatrix}.
+\]
+It retains a tag in the cloud. The number of choices is fixed
+while $n$ tends to infinity. Supply the direct sum of all the
+wire choices in that lemma with their costs subtracted. Its
+cost is $O_{M,k}(w_n)$.
+
+\newpage
+In the cloud require exactly $M-j$ unchanged $L$ columns.
+Above, project to the same number of rows of $R$. These can
+only come from those columns, so none of their $CJL$ entries
+survive. The $M-j$ positions carry $Q$. The other positions,
+together with all the lower slots, carry $\cA_{j,k}$.
+
+The two upper parts can be sorted at every cloud point and
+at $\upp$, retaining the set of $Q$ positions. Sorting means
+putting the slots of each part in order, by their original
+positions. There is no permutation of the lower slots. The
+result is the product of the two indicated arrays and a shared
+index of size $\binom Mj$ on $\cC\cup\{\upp\}$. Consequently
+\begin{align*}
+ M\Pi^*(\cE)+k\Pi^*(F)
+ \ \ge{}& (M-j)\Pi^*(Q)+\Pi^*(\cA_{j,k})\\
+         &+h\log\binom Mj-O_{M,k}(w_n).
+\end{align*}
+
+Pass to the word limit after canceling the common word
+dimensions. Use large multiples of $j,k$ with $M/j=\ell/m$.
+Superadditivity bounds the value on these multiples below by the
+same multiple of $p_{j,k}$. Stirling's formula gives
+\[
+  \log\binom Mj=M\log\ell-(M-j)\log q-j\log m+o(j).
+\]
+Here and below omit zero terms. This cancels the remaining
+row dimensions and proves the lemma, including $q=0$.
+\end{proof}
+
+\ntitle{How to obtain a lower bound}
+
+Put $e_h=z_{\cE}(h)$. Give the last $r$ rows of $PL$ a common
+score $c\ge0$ at the upper hub, with $c\ge\log|C_{\alpha i}|$
+on all nonzero entries. Call this array $X$ and write $x_h=z_X(h)$.
+We have
+\begin{equation}\label{eq:x}
+            \lim_{h\to\infty}s x_h=V(PL)+rc .
+\end{equation}
+The score allows the shear adding $C$ times those rows to the
+output. Its value will cancel.
+
+\newpage
+Fix a positive integer $a_0$. Use
+\[
+                       M=N a_0,\qquad k=r a_0 .
+\]
+We will use $M$ upper slots but only $k$ lower slots. At each
+upper position allow the $s$ rows of $X$ and the $m$ output
+rows as two disjoint sets.
+
+Form $\cS$ as follows. Choose any $j$ positions for the output.
+In those positions and all $k$ lower ones put $\cA_{j,k}$,
+preserving the order. In the other $M-j$ positions put $X$.
+Record the choice of positions in the cloud. The upper rows
+already distinguish the two sets. There is no separate tag at the
+upper hub, and the lower hub sees no such information. Sum over the choices and over $j$, including $j=0$.
+
+For fixed $j$, sorting as in Section~\ref{sec:upper} separates
+$X^{\otimes(M-j)}$ from $\cA_{j,k}$ and gives a shared index
+of size $\binom Mj$ on the cloud and the upper hub. Write
+\[
+ S_{M,k}=\lim_{n\to\cU}
+    \big(\Pi^*(\cS)-Mh\log(ND)-kb\log(rD)\big).
+\]
+For $0<v<1$ put
+\[
+         \KL(u\Vert v)=u\log(u/v)+(1-u)\log((1-u)/(1-v))
+\]
+with zero terms omitted. From the upper bound for adding
+the $M+1$ choices of $j$ we obtain
+\begin{align}
+ S_{M,k}\le{}& (h+b)\log(M+1)\notag\\
+ &+\max_{0\le j\le M}
+    \big\{p_{j,k}+(M-j)x_h-Mh\,\KL(j/M\Vert m/N)\big\}.
+ \label{eq:fromabove}
+\end{align}
+Indeed $\log\binom Mj\le M\bn(j/M)$, where $\bn$ denotes
+binary entropy in natural units. The other terms in the
+relative entropy are the three upper row dimensions $m,s,N$.
+All the lower dimensions have already been subtracted.
+
+To use this estimate we must obtain enough value from $\cS$
+without reading the choice of positions at the lower hub.
+
+\newpage
+\ntitle{A cancellation in the same positions}
+
+First apply the shear of \eqref{eq:x} in every upper slot.
+A column originally in $X$ now has the three row blocks
+$RL,JL,CJL$ in that order. In addition to leaving
+it unchanged, allow its conversion with any available lower
+$F$. By Lemma~\ref{lem:pair} the new column has blocks
+$0,Y,CY$.
+
+Require that the old pairs of $\cA_{j,k}$ and the new conversions
+together use every lower slot. Require also that the whole
+matching is increasing. Both tests are made in the cloud. The
+auxiliary supplies for all choices still cost $O_M(w_n)$.
+At every cloud point erase the initial placement and the
+distinction between old and new pairs, keeping the final matching
+and the unconverted column data.
+
+\paragraph{Why the coefficients add.}
+Fix the final set $A$ of $k$ paired upper positions. Also fix
+which remaining positions use $W$ and which have unconverted
+$L$. For every subset $B_0\subseteq A$ declared old there is
+exactly one initial placement.
+\begin{itemize}
+\item Its output positions are $B_0$ and the $W$ positions.
+All other upper positions were in $X$.
+\item Its old lower positions are precisely the ranks of
+the members of $B_0$ in the ordered set $A$. The order of
+$\cA_{j,k}$ pairs them correctly. The complementary lower
+positions carry the $F$ used for the new pairs.
+\end{itemize}
+Thus every division occurs once, also when the old pairs were
+separated by many unpaired slots. After the cloud maps all
+these divisions have identical word positions. Summing their
+coefficients is the expansion of a product, with the factor
+\[
+        \begin{pmatrix}0\\Y\\CY\end{pmatrix}
+               +\begin{pmatrix}0\\0\\-CY\end{pmatrix}
+                =\begin{pmatrix}0\\Y\\0\end{pmatrix}
+\]
+on every pair. In particular no multiplicity is divided out
+at a finite place. Ordering the pairs independently in the
+two parts of this sum would not justify the cancellation.
+
+\newpage
+Project now onto exactly $k$ middle rows at $\upp$.
+Every remaining $JL$ entry is excluded. On $A$ there are
+$k$ copies of $Y$, with upper score $c$, in the order of the
+lower slots. The other positions carry $\cE^{\otimes(M-k)}$.
+Sorting again leaves the shared tag for $A$ on the cloud and
+the upper hub alone.
+
+By Lemma~\ref{lem:pair},
+\[
+ \Pi^*(\cS)\ge (M-k)\Pi^*(\cE)
+       +k\big((h+b)\log(rD)+c\big)
+       +h\log\binom Mk-O_M(w_n).
+\]
+Since $k/M=r/N$ and $N-r=\ell$, this implies
+\begin{equation}\label{eq:frombelow}
+       S_{M,k}\ge (M-k)e_h+kc-h\log(M+1).
+\end{equation}
+We used $\log\binom Mk\ge M\bn(k/M)-\log(M+1)$, by the
+binomial probability at its mode.
+
+\ntitle{The proportion forced by the rows}\label{sec:proportion}
+
+Set
+\[
+          \rho_*=\frac rm,\qquad
+          G_*=\frac{V(\cE)-V(PL)}m
+                    =\frac{V(\cE)-V(Q)}m+\rho_* f_\infty .
+\]
+
+\begin{lemma}\label{lem:near}
+Fix $b$. For $h\to\infty$ there are positive integers $j,k$
+depending on $h$ such that
+\[
+            \frac kj\to \rho_*,
+       \qquad \frac{p_{j,k}(h,b)}{j}\ge G_*-o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+For each $h$ take $a_0$ so large that
+$(2h+b)\log(M+1)/M\le1/h$. Use a maximizing $j$
+in \eqref{eq:fromabove}. Combining it with \eqref{eq:frombelow}
+gives
+\[
+ \frac{p_{j,k}}M+(1-j/M)x_h
+       \ge\frac{\ell e_h+rc}{N}
+                  +h\,\KL(j/M\Vert m/N)-1/h .
+\]
+
+\newpage
+The left side is bounded above independently of $h$ by
+Lemma~\ref{lem:upper}. Since $e_h$ is bounded, the relative
+entropy tends to zero. This continuous nonnegative function
+has its unique zero at $m/N$, so $j/M\to m/N$.
+In particular $j>0$ eventually. Drop the relative entropy term,
+multiply by $M/j$ and use \eqref{eq:x}. This proves the claim.
+\end{proof}
+
+The lemma would already suffice at every strictly larger ratio
+by appending copies of $F$. For equality at $\rho_*$ it matters
+which side we approach from. At this step we need to allow
+arbitrary competing columns, including a matrix $U$ of deficient
+rank.
+
+\ntitle{A smaller proportion at finite lower height}
+\label{sec:boundary}
+
+Write $d_0=\rk U$ and $t=m-d_0\le r$.
+For fixed $b$ we claim
+\begin{equation}\label{eq:smaller}
+                 \inf_{h\ge1} g_{t/m}(h,b)>-\infty.
+\end{equation}
+A bound depending on $b$ suffices here.
+
+Choose $d_0$ independent columns of $U$. Complete them by $t$
+columns of $C$. Use these as an upper basis, with the $C$
+columns first. The row change and its inverse cost at most a
+fixed constant per upper slot. At the geometric value the cost
+is zero. At a finite place use the largest entry modulus,
+enlarged to at least one, in each direction.
+
+In $\cA_{mv,tv}$ retain exactly $tv$ pairs, using every lower
+slot. Restrict each lower row to the chosen $t$ columns of $C$.
+The resulting subarray on a pair is $Y$ on those rows,
+up to sign, with the zero-size groups omitted. The remaining
+upper slots use just the chosen columns of $W$. Their rows are
+disjoint from the paired ones at the upper hub. Sort as before
+to obtain a shared tag of size $\binom{mv}{tv}$ there and in
+the cloud. The lower slots keep their order.
+
+\newpage
+For $t>0$ the pairs supply at least
+$tv(h+b)\log(tD)$ by Lemma~\ref{lem:pair}.
+For $d_0>0$ the other columns supply
+$d_0v(h\log(d_0D)+O(1))$ in the centered word calculation by
+the ordinary bound. After division by $mv$ and passage to the
+power limit the binomial term cancels the upper row difference
+exactly. The lower row difference is at worst
+$(t/m)b\log(t/r)$ with the convention of zero for $t=0$.
+This proves \eqref{eq:smaller}.
+
+Suppose first $t<r$. Superadditivity implies concavity of
+$g_\rho$ on rational ratios. For a rational convex combination,
+concatenate proportions of upper slots realizing the two ratios,
+then use arbitrarily many copies of these blocks. The required
+proportions can be realized exactly by clearing denominators.
+
+Apply Lemma~\ref{lem:near}. If $k/j\le\rho_*$, append $F$
+to reach $\rho_*$, taking multiples if necessary. This changes
+the lower estimate per upper slot by $(\rho_*-k/j)f_b=o(1)$.
+If $k/j>\rho_*$, use instead \eqref{eq:smaller} and concavity.
+The weight required at $t/m$ is
+\[
+                        \frac{k/j-\rho_*}{k/j-t/m}\to0 .
+\]
+Thus for every fixed $b$,
+\begin{equation}\label{eq:critical}
+                    \lim_{h\to\infty}g_{\rho_*}(h,b)\ge G_* .
+\end{equation}
+A simultaneous choice $b=h$ in the approximation argument
+would need control of the weight times the cost of the missing
+lower dimensions. Holding $b$ fixed avoids this requirement.
+
+\ntitle{The case of complementary output spaces}\label{sec:complement}
+
+If $t=r$, the two column spaces in the output are complementary.
+Let $U_0$ be a basis matrix selected from $U$ and put
+\[
+                   A=[C,U_0],\qquad W=U_0 W'
+\]
+with $W'$ a full row rank test in $d_0$ rows, possibly empty.
+We first work in the output basis given by $A$.
+
+\newpage
+Use a prime on $p$ and $g$ for this change of coordinates.
+The calculation of \eqref{eq:smaller} now uses all $r$ lower
+rows and all of $W'$. It gives the more precise bound
+\[
+             g'_{\rho_*}(h,b)\ge (d_0/m)z_{W'}(h) .
+\]
+There is no loss from the lower dimension. We next restore
+the determinant of $A$.
+
+\begin{lemma}\label{lem:row}
+For fixed $b$, as $h\to\infty$,
+\[
+           g_{\rho_*}(h,b)
+              \ge g'_{\rho_*}(h,b)+\frac{\log|\det A|}{m}-o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+The geometric assertion is immediate. At a finite place factor
+$A$ into an integral invertible change with integral inverse,
+a diagonal with nonzero entries $a_i$, and another such change.
+Use Smith form after clearing a denominator and put the
+denominator back into the diagonal. The two
+changes preserve the value. Only the diagonal, applied to each
+upper row index, needs attention.
+
+In $mv$ upper slots, just before applying this diagonal,
+resolve the counts $n_i$ of all $m$ upper row names.
+There are at most $(mv+1)^m$ possibilities. For each fixed
+$h,b,v$ choose a projection losing at most
+$(h+b)m\log(mv+1)$ in the word limit. Such counts can be
+chosen on a set in the word ultrafilter since at fixed $v$
+there are finitely many alternatives. Put $\theta_i=n_i/(mv)$.
+
+At upper height $h/2$ the same projection is bounded above
+by the unprojected value there. Transport the upper symbols
+from $h/2$ back to $h$ at a cost at most
+\[
+              \tfrac h2 mv\big(\log D+\Ent(\theta)\big),
+ \qquad       \Ent(\theta)=-\sum_i\theta_i\log\theta_i ,
+\]
+using the multinomial bound. After centering this gives
+\[
+ \frac h2\big(\log m-\Ent(\theta)\big)
+ \le\frac{p'_{mv,rv}(h/2,b)-p'_{mv,rv}(h,b)}{mv}
+                 +\frac{(h+b)\log(mv+1)}{v}.
+\]
+
+\newpage
+For $h\ge2$ the upper estimate at $h/2$ is bounded per slot
+by Lemma~\ref{lem:upper} in the changed basis. The lower
+estimate at $h$ is bounded below in the power limit by the
+calculation preceding the lemma. Thus, first sending $v$ and
+then $h$ to infinity, the frequencies approach the uniform
+vector. The diagonal multiplies the projection by
+$\prod_i a_i^{n_i}$. Keep that projection after the change,
+take the same limits and use
+$\sum_i\theta_i\log|a_i|\to m^{-1}\log|\det A|$.
+\end{proof}
+
+After the output change, the ordinary test $\cE$ is $PL$
+together with $W'$ in disjoint rows. Hence
+\[
+             V(\cE)= V(PL)+V(W')+\log|\det A|.
+\]
+This and Lemma~\ref{lem:row} prove \eqref{eq:critical} also
+for $t=r$, including the case $W$ empty.
+
+\ntitle{Conclusion for the prescribed ratio}
+
+The function $g_{\rho_*}(h,b)$ is nonincreasing separately in
+$h$ and $b$, since we subtracted the log dimensions at both hubs.
+Its joint limit is its infimum. By \eqref{eq:critical} that
+infimum is at least $G_*$. The upper bound of
+Lemma~\ref{lem:upper} gives
+\[
+ \lim_{h,b\to\infty}g_{\rho_*}(h,b)
+       \le \frac{V(\cE)-V(Q)}m+\rho_* f_\infty=G_* .
+\]
+Appending $F$ for a larger ratio gives an increase at least
+$(\rho-\rho_*)f_b$ in the centered value per upper slot.
+Lemma~\ref{lem:upper} then gives the matching upper bound
+in the limit. This proves \eqref{eq:main}.
+
+It remains to relate the power calculation to one copy and
+to show why the ratio in the theorem is needed. The first
+issue arises even for $m=r=1$. The ordered array can pair
+different slots, whereas in a power of \eqref{eq:T} a pair
+always connects two copies in the same position.
+
+\newpage
+\ntitle{Permuting the lower slots}\label{sec:permute}
+
+Let $T$ be \emph{any} array on $\upp,\low,\cC$, with arbitrary
+scores repeated identically in copies. From $T^{\otimes u}$
+form $\mathcal R_u(T)$ by summing over all permutations of its
+$u$ lower slots. Record the permutation throughout the cloud,
+at neither hub.
+
+\begin{lemma}\label{lem:permute}
+At every finite format,
+\[
+        \Pi^*(\mathcal R_u(T))=u\Pi^*(T)+w_n\log(u!).
+\]
+If $C_K$ copies every index to all translates of its point by a
+finite nonempty set $K$, using the coefficient and scores once,
+then
+\[
+  \Pi^*(C_K\mathcal R_u(T))
+      =u\Pi^*(C_KT)+(w_n+\W(K))\log(u!).
+\]
+\end{lemma}
+
+\begin{proof}
+The first identity is the case $K=\{0\}$. In the second one
+permute all upper and cloud slots simultaneously, updating the
+permutation tag. This action preserves the tensor, acts
+transitively on the tag and fixes every lower index. It acts on
+all the indicated copies. At each site score a tuple by its sum over the slots. The action
+preserves that sum, so it works on the projections defining the
+scored value.
+
+Tap the tag on $\low+K$. The ordinary upper bound for
+this operation is
+\[
+  \big(\W((\cC\cup\{\low\})+K)-\W(\cC+K)\big)\log(u!).
+\]
+By the localized transitive tap inequality of \loc{}, Section~2,
+from \tap{}, the lower bound is the same expression with $\upp$
+adjoined to $\cC$ in both terms. Indeed add the new points
+one at a time, retaining all copies of the tag already supplied.
+Its permutation action extends to each new copy. For scores
+apply the bound on powers at fixed score totals using independent
+permutations in each copy of the power.
+
+These two bounds are equal. First $K$ cancels by additivity of
+width under Minkowski addition. Then in every direction in
+which $\low$ raises the support function of $\cC$, the point
+$\upp$ projects below the origin, which belongs to $\cC$.
+
+\newpage
+With the tag at every lower translate, undo the permutation
+there. The result is $(C_KT)^{\otimes u}$ times an independent
+tag of size $u!$ on $(\cC\cup\{\low\})+K$. Subtract the exact
+tap cost to obtain the identity.
+\end{proof}
+
+For $T=\cT$, the array $\cA_{u,u}$ is a restriction of
+$\mathcal R_u(T)$ in the cloud. Indeed, given the upper paired
+set $I$ and the permutation, let $K$ now denote the image of
+$I$ under that permutation. Keep just the permutation matching
+$I$ to $K$ in order and also matching their complements in
+order. Reorder the lower cloud data accordingly and replace
+the permutation tag by $(I,K)$. Each tag in $\cA_{u,u}$
+occurs once. Conversely restricting $\cA_{u,u}$ to $K=I$
+gives $T^{\otimes u}$. Thus
+\[
+ u\Pi^*(\cT)\le\Pi^*(\cA_{u,u})
+               \le u\Pi^*(\cT)+w_n\log(u!).
+\]
+We take the word limit at \emph{fixed} $u$.
+Consequently $g_1=p_{1,1}$, proving Corollary~\ref{cor:single}
+for $m\ge r$.
+
+\ntitle{An exact calculation below the threshold}\label{sec:sharp}
+
+Take one group with $B=I_r$, $R$ empty, $J=I_r$, stationary
+inputs and zero shifts. Here stationary means that every
+observation parameter is zero. Use bitwise addition. Choose
+$1\le d_1\le\min(m,r)$. Take $C$ to identify the first $d_1$
+coordinates and vanish elsewhere. For $W$ take the identity
+on the $m$ outputs with stationary words and common score
+$-z$, $z>0$. Thus
+\[
+           V(F)=0,\qquad
+           \frac{V(\cE)-V(Q)}m=-z(1-d_1/m).
+\]
+Indeed $\cE=[C L\ W]$. Retain the best column in each row.
+Conversely all discarded columns are available by duplicating
+a retained one at the origin and decreasing its score if needed.
+The diagonal formula gives the stated volume at every price.
+
+\newpage
+\begin{proposition}\label{prop:exact}
+Put $\alpha=d_1/m$, $\gamma=d_1/r$. For every rational
+$\rho\ge0$,
+\begin{align*}
+ g_\rho(h,b)
+  =-z+\max_{u,v\in[0,1]} \big\{&
+       z\min(u,\rho v)-h\,\KL(u\Vert\alpha)\\
+       &-\rho b\,\KL(v\Vert\gamma)\big\}.
+\end{align*}
+Require $u=1$ for $\alpha=1$ and $v=1$ for $\gamma=1$, with
+zero relative entropy in these cases. Omit $v$ when $\rho=0$.
+In particular
+\[
+     \lim_{h,b\to\infty} g_\rho(h,b)
+                  =-z\big(1-\min(\alpha,\rho\gamma)\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Call a row at either hub eligible if its index is at most $d_1$.
+In a power used for the scores, resolve the number of eligible
+rows at each hub. There are polynomially many possibilities.
+Let $u,v$ be their fractions. A pair needs an eligible row at
+each end, so the score per copy of $\cA_{j,k}$ is at most
+$-zj+z\min(ju,kv)$. The upper log dimension per copy is at most
+\[
+ j\big(\log D+\bn(u)+u\log d_1+(1-u)\log(m-d_1)\big)
+      =j\big(\log(mD)-\KL(u\Vert\alpha)\big)
+\]
+by the binomial bound. Omit zero terms as usual. The lower log
+dimension satisfies the corresponding bound with $k,v,r,\gamma$.
+Send both hub indices from the origin at these costs times
+the respective distances. At the origin, before adding scores,
+all entries have modulus at most one. This proves the upper
+bound, also for multiples of $(j,k)$.
+
+For the converse take integer counts $a_1=ju$, $a_2=kv$ and
+$t=\min(a_1,a_2)$. Keep every set of $a_1$ eligible upper
+positions and every set of $a_2$ eligible lower positions. Pair
+the first $t$ eligible positions at each end in order. This
+restriction is possible at the origin. Every pair is eligible,
+and for an unpaired position the input tag of $W$ or $F$
+reports its row.
+
+\newpage
+Sort eligible and other positions separately at each hub and
+also at the origin. Each hub needs only its own set to sort.
+The paired slots are now the first $t$ at both ends. The two
+sets give independent tags of values
+\[
+                     h\log\binom{j}{a_1},
+              \qquad b\log\binom{k}{a_2}.
+\]
+The pairs contribute at least $t(h+b)\log(d_1D)$ by
+Lemma~\ref{lem:pair}. The remaining positions are ordinary
+diagonals, with dimensions $d_1D$ on eligible positions
+and $(m-d_1)D$ or $(r-d_1)D$ on the others. Exactly $j-t$
+upper positions pay $z$.
+
+In multiples, approximate any allowed $u,v$ by such counts.
+Stirling's formula for the two tags gives precisely the
+relative entropy terms. This proves equality. The penalties
+force $u\to\alpha$ and, for positive $\rho$, $v\to\gamma$
+as the heights increase. Substitution of these fractions gives
+the matching lower bound for the limit.
+\end{proof}
+
+\paragraph{Consequences.}
+Whenever $\rho<r/m$ the loss per output word is exactly
+\[
+                          z d_1(1/m-\rho/r)>0 .
+\]
+This proves the sharpness assertion of Theorem~\ref{th:main}.
+For $r>m$ it applies at $\rho=1$. The permutation argument
+then gives the failure in Corollary~\ref{cor:single}.
+
+For instance with two free variables, one output, and just
+the first variable passed through, the ordinary answer is
+zero. Using one lower word gives $-z/2$. Every lower row
+occurs through $W\otimes F$, yet only half the lower positions
+can contribute to pairs in the limit. This extends the issue
+in \obstr{}, where there was no competing term.
+
+\newpage
+\ntitle{Expected finite-place volumes}\label{sec:laws}
+
+At a fixed prime the same conclusions hold with expectations
+taken at each word length before passage to limits. We give
+the argument because the choice of near-optimal counts in
+Lemma~\ref{lem:near} may depend on the sampled price.
+
+It suffices to take integer heights. Record all centered values
+used in the proof at each $n$ in a single countable table.
+At each finite coordinate the values are bounded uniformly in
+$n$ and in the support of the law. This follows for the ordinary
+arrays from the pivot bounds. For a fixed number of slots use
+the construction of Lemma~\ref{lem:upper} before amplification
+and the single-term lower bounds of Section~\ref{sec:upper}.
+Omit identically zero arrays. Measurability follows by the
+countable power formula for the scores.
+
+Take the weak limit of the joint laws along $\cU$ in the
+product of the bounded closed intervals. Each point of its
+support can be obtained along an ultrafilter on pairs of word
+lengths and samples projecting to $\cU$. Indeed every neighborhood
+of such a point has positive probability for a set of lengths
+in $\cU$, by testing a continuous nonnegative function supported
+there. This gives the finite intersection property as in
+\pair{}, Section~2. All the preceding proofs work along this
+ultrafilter, with the same sample on every array. Thus the
+identities hold at every support point.
+
+For the passage to powers take $v$ through factorials in
+\eqref{eq:g}. The normalized sequence then increases to the
+supremum by superadditivity. Its first term is bounded below
+for the ratios of the theorem and its upper bound is
+Lemma~\ref{lem:upper}. For heights, the centered functions
+decrease to the displayed finite limits, bounded below uniformly
+by the ordinary volume bounds in \eqref{eq:main} after restoring
+$\rho f_\infty$. These monotone passages therefore commute with
+expectation. The same argument applies to the single array in
+Corollary~\ref{cor:single}.
+
+The normalization by the lower input remains essential.
+No assertion here removes its real cost, or identifies a
+determinant independent of all presentations.
+
+\end{document}
