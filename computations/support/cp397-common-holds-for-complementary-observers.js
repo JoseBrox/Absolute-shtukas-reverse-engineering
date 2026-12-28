@@ -37,4 +37,24 @@ function report(B){
  });
 }
 const three=report([basis[0],sum(basis[1],basis[2]),basis[3]]),four=report(basis);
-console.log(JSON.stringify({three,four}));
+
+const basisA=[[0,8,1,-2],[0,-3,6,5]],basisC=[[8,7,0,-8],[3,-6,0,20]];
+const kerA=[[1,0,0,0],[0,1,-2,4]],kerC=[[1,-2,0,-1],[0,0,1,0]];
+function det(M){
+ const A=M.map(r=>r.map(BigInt));let sign=1n,old=1n,n=A.length;
+ for(let i=0;i<n-1;i++){
+  const k=A.findIndex((r,j)=>j>=i&&r[i]!==0n);if(k<0)return 0n;
+  if(k!==i){[A[k],A[i]]=[A[i],A[k]];sign=-sign;}
+  const a=A[i][i];
+  for(let d=i+1;d<n;d++)for(let e=i+1;e<n;e++){
+   const v=a*A[d][e]-A[d][i]*A[i][e];requireThat(v%old===0n,"Bareiss exact division");A[d][e]=v/old;
+  }
+  old=a;
+ }
+ return sign*A[n-1][n-1];
+}
+const pair=[[0,0],[1,1],[2,2],[3,3],[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const v=(x,y)=>pair.map(([i,j])=>x[i]*y[j]+(i===j?0:x[j]*y[i]));
+const d1=det(tr(basisA.concat(basisC))), d2=det([...basisA.flatMap(a=>kerA.map(k=>v(a,k))),...basisC.flatMap(c=>kerC.map(k=>v(c,k))),v(...basisA),v(...basisC)]);
+requireThat(d1===8211n&&d2===-2711460724560n,"aggregate rigidity determinants");
+console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2)}));

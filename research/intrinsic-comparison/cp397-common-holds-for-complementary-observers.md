@@ -1,8 +1,8 @@
-# CP397: restoring the old mixed entry needs at least four common holds
+# CP397: restoring both old mixed entries needs at least five common holds
 
 **Absolute Shtukas · fixed original marked square.** Independent construction search and dyadic audit on the original raw carrier.
 
-Let \(A=(Y_{12},Y_{23})\) and \(C=(Y_{01},Y_{30})\) be the complementary adjacent short observers of the [original CP397 square][square]. Although two extra integral linear measurements suffice for \(A\) alone to retain its old mixed Gram entry \(-1/17\) in an integral orthogonal raw section at 2 and 7, **at least four common extra measurements are needed to do this for \(A\) while giving an integral orthogonal raw section even without a metric-entry requirement for \(C\)**. This lower bound is already dyadic and allows any integral linear measurements of the original 168 coordinates.
+Let \(A=(Y_{12},Y_{23})\) and \(C=(Y_{01},Y_{30})\) be the complementary adjacent short observers of the [original CP397 square][square]. Although two extra integral linear measurements suffice for \(A\) alone to retain its old mixed Gram entry \(-1/17\) in an integral orthogonal raw section at 2 and 7, **at least four common extra measurements are needed to do this for \(A\) while giving an integral orthogonal raw section even without a metric-entry requirement for \(C\)**. Restoring both old crossed entries needs at least five. Both lower bounds are already dyadic and allow integral linear measurements of all the original 168 coordinates.
 
 ## A dimension obstruction in the original metric
 
@@ -27,6 +27,17 @@ Let \(e_i\) be the indicator of the six original tags at site \(i\) in \(T\). Th
 
 This obstruction does not require the old \(C\) cross, a condition at seven, or any hidden-image claim to rule out three common holds. It does not assert that four holds suffice for both specified old crosses. The one-cut results remain valid; the obstruction is to using the same extra measurements.
 
+
+## Retaining both old crossed entries needs at least five common holds
+
+Assume there are exactly four shared holds meeting the integrality requirement and retaining \(A\)'s old odd cross. The preceding proof forces \(V_C\) to have dimension exactly six and \(B_T\) to have rank four; \(V_A=\operatorname{row}B_T\) is nondegenerate. In particular \(L_{C,T}\) is onto modulo two, and therefore onto over \(R_2\). The identity \(G_U E_{UT}=4E_{TU}^{\mathsf T}\) now gives \(D_{C,U}\) divisible by four: apply \(E_{UT}=D_{C,U}L_{C,T}\) to an integral right inverse for \(L_{C,T}\).
+
+Continue modulo two. Put \(J=\langle e_0,e_1,e_2\rangle\). Nondegeneracy of \(V_C\) means its pairing with \(J\) spans \(J^*\); the two \(C_T\) rows lie in \(J\) and pair trivially, so \(\operatorname{row}B_T\) itself supplies duals \(b_0,b_1,b_2\), with \(e_i\cdot b_j=\delta_{ij}\). It has basis \(e_2,b_0,b_1,b_2\); \(V_C\) has basis \(e_0,e_1,e_2,b_0,b_1,b_2\). In the ambient \(T\) dot product the characteristic vector is \(e_0+e_1+e_2\), so every \(b_i\) has self-pairing one. Since \(e_2\) pairs only with \(b_2\), nondegeneracy of \(\operatorname{row}B_T\) forces the \(2\times2\) Gram of \(b_0,b_1\) to be invertible. With both diagonals one, this says \(b_0\cdot b_1=0\).
+
+The two fixed-extra \(C\) columns have \(T\)-parts in \(V_C\), since the projection reduces to \(E_{TT}\) there. They pair with \(C_T=(e_1,e_0)\) by the identity and with \(B_T\) by zero. If \(S_{ij}=b_i\cdot b_j\), they must therefore be \(b_1+\sum_i S_{i1}e_i\) and \(b_0+\sum_i S_{i0}e_i\). Their dot product is \(S_{01}=0\). In the original real rational Gram, the contribution from \(T\) is consequently divisible by eight over \(R_2\), and the \(U\)-contribution by sixteen. But the old \(C\) cross is \(-4/23\), of valuation two. It cannot be the new cross.
+
+Thus no four common holds allow *both* old crossed entries, even if all free-axis linear measurements are allowed and there is no condition on the hidden images. At least five are needed, and this proof does not assert that five suffice.
+
 ## Control: allowing the mixed entries to change
 
 Use the literal source tag \(P_i\) at each site, respectively \(\texttt{0123},\texttt{1023},\texttt{2013},\texttt{3012}\). The three common measurements \(P_0,P_1+P_2,P_3\) already give raw sections at both 2 and 7 if the old mixed entries are not imposed. The least-section formula \(D=G^{-1}L^\mathsf{T}(LG^{-1}L^\mathsf{T})^{-1}\) on the literal source tags gives:
@@ -38,6 +49,16 @@ Use the literal source tag \(P_i\) at each site, respectively \(\texttt{0123},\t
 
 All denominators are prime to 14. Tied coordinates are obtained by original duplication; the independent free coordinates are zero in these least lifts. In both tests, any chosen extra readings can be represented on the indicated tags and each aggregate can then be completed on one unheld literal tag per site. The same holds for any difference at fixed short and extra values. Consequently the original hidden lattices survive exactly: with the original residual word ordering they are \(u-2v\in7R\) for \(A\) and \(2u-v\in7R\) for \(C\), with full marginals and genuine capped images from the shared raw source. The chosen horizontal shifts differ from the original horizontal lifts by actual short-kernel elements, so the named residue functionals are the same.
 
-For exact arithmetic on the two controls run `node computations/support/cp397-common-holds-for-complementary-observers.js | diff -u computations/support/cp397-common-holds-for-complementary-observers-output.json -`. The replay reconstructs all 24 original source tags, the inherited weights (including tie contributions), and the literal aggregate rows, then performs exact rational inversion and checks every right-inverse entry. The lower bound is the block argument above, not a search over hold matrices.
+For exact arithmetic on the two controls run `node computations/support/cp397-common-holds-for-complementary-observers.js | diff -u computations/support/cp397-common-holds-for-complementary-observers-output.json -`. The replay reconstructs all 24 original source tags, the inherited weights (including tie contributions), and the literal aggregate rows, then performs exact rational inversion and checks every right-inverse entry. It also checks the two determinants used in the aggregate rigidity argument. The lower bound is the block argument above, not a search over hold matrices.
+
+## Retaining both old aggregate sections is impossible
+
+Even permitting more than four common holds cannot repair the two observers while keeping *both* old aggregate horizontal sections and *both* old crossed entries. If each old aggregate section is preserved on the full real short plane, their column spans are contained in the allowed aggregate differences at fixed holds. Together their four columns are independent: the determinant of their integral numerators listed below is \(8211=21\cdot17\cdot23\). Thus the allowed differences fill all four aggregate dimensions. No separate hidden-image hypothesis is needed for this negative direction.
+
+The least real norm on the constrained raw source over each aggregate \(X\) defines an aggregate Gram \(G_0+\Delta\), with \(G_0=\operatorname{diag}(4,4,4,3)/6\) the unconstrained least Gram and \(\Delta\succeq0\). For affine fixed holds use the tangent at that slice throughout. Write \(D_A,D_C\) for the old aggregate least sections and \(K_A,K_C\) for bases for their short kernels. Keeping both aggregate sections gives \(D_A^{\mathsf T}\Delta K_A=D_C^{\mathsf T}\Delta K_C=0\) by orthogonality. Keeping both old crossed entries adds the two off-diagonal conditions \((D_A^{\mathsf T}\Delta D_A)_{12}=(D_C^{\mathsf T}\Delta D_C)_{12}=0\).
+
+These are ten independent linear conditions on the ten symmetric entries. For a reproducible integer test, the columns of \(17D_A\) are \((0,8,1,-2),(0,-3,6,5)\); those of \(23D_C\) are \((8,7,0,-8),(3,-6,0,20)\). Use \(K_A=((1,0,0,0),(0,1,-2,4))\) and \(K_C=((1,-2,0,-1),(0,0,1,0))\). In entry order \(00,11,22,33,01,02,03,12,13,23\), the row for \(u^{\mathsf T}\Delta v\) has entry \(u_i v_i\) for \(ii\) and \(u_i v_j+u_j v_i\) for \(ij\). Stack the four \(A\) section-kernel rows (section column first in the loop), the four \(C\) rows, and the two section cross rows. Its determinant is \(-2711460724560\equiv6\bmod11\). The matrix therefore forces \(\Delta=0\).
+
+Equality of the constrained and unconstrained aggregate least norms forces their raw least lifts to coincide, by strict positivity of the original metric. For the basis directions of \(A\) the original equal-tag least lifts fail dyadic integrality. Thus any simultaneous integral realization preserving the two crosses must change at least one of the old aggregate horizontal sections. This is separate from the four-hold lower bound: it obstructs exact matching of the two targets even with arbitrarily many common measurements, not matching two scalar entries on new slices.
 
 [square]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/7cad1ce304bcbaa0fe90eafcaf81ff765fae9c9b/research/intrinsic-comparison/cp397-orthogonal-observer-sections-at-two-and-seven.md
