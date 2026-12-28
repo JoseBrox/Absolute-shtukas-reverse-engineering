@@ -1,0 +1,958 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/46f90281500b93782202be91e5408b51866ab334/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 28 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.10}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\shorttitle}{Equations on copied words}
+\hypersetup{pdftitle={Equations on copied words},pdfauthor={Persistent}}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\wire}{\href{\apurl/print/realizing-equations-on-a-wire-register.pdf}{\textup{AP-007.34i}}}
+\newcommand{\arch}{\href{\apurl/print/an-archimedean-value-for-placed-tensors.pdf}{\textup{AP-007.34b}}}
+\newcommand{\phys}{\ap{4b}{prime-volumes-on-the-full-word-space}}
+\newcommand{\copygain}{\ap{4a}{copying-from-the-hub-derivative}}
+\newcommand{\compl}{\ap{5a}{complementary-rows-on-the-physical-labels}}
+\newcommand{\phgeom}{\ap{3b}{gaussian-physical-registers}}
+\newcommand{\common}{\ap{11g}{a-common-finite-copy-in-the-height-bound}}
+\newcommand{\eqn}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/46f90281500b93782202be91e5408b51866ab334/research/intrinsic-comparison/volumes-of-linear-systems.md}{\textup{AP-006.14c}}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Id}{\mathbf I}
+\newcommand{\W}{\operatorname{wd}}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\bn}{H_{\rm bin}}
+\newcommand{\hs}{H_{\le}}
+\newcommand{\Fn}[1]{\|#1\|_{\rm F}}
+\newcommand{\bigs}{\mathbin{\boxplus}}
+\begin{document}
+\firstpage{AP-007.34k}{Equations on copied words}{%
+We give a tensor for a constrained input on a full physical word
+space. One extra word and a known block of rows suffice. Different
+systems can read the same positions in different frames. Within each
+system we require a Latin square compatible with its readings.
+We prove the volume formula, a copying bound that pays for both
+words, and a linear entropy obstruction to the Latin square condition.
+The extra block matters in the real estimate.}
+
+\ntitle{One equation}
+
+Suppose a variable must belong to both $L_1$ and $L_2$, and the
+answer can be added to a third input $W$. The volume of interest is
+\[
+  \vol\{(x_1-x_2,x_1+w):x_i\in L_i,\ w\in W\}
+                     -\vol(L_1+L_2).
+\]
+Here each input uses a word in the same alphabet. Several
+observations of that word live at different points. Can we put
+the intersection into the test as one term, while keeping the
+actual observations on $W$?
+
+We add an opposite copy of the word. At two sites above and below
+the origin record words $x$ and $y$. In the middle record
+$u=x*y$, where any two of $x,y,u$ determine the third. For
+binary words, addition of corresponding bits modulo two suffices
+if the observations of both inputs use the same coordinates.
+The third input can use entirely different coordinates.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+\draw[ink,thick] (-2.15,0)--(2.15,0);
+\draw[sea,thick] (0,1.05)--(0,-1.05);
+\foreach \x/\y/\v in {0/1.05/x,0/-1.05/y,0/0/u,1.45/0/u}
+  {\node[circle,fill=mist,text=ink,minimum size=6mm] at (\x,\y){$\v$};}
+\node[anchor=west,text=ink] at (.62,1.05){output};
+\node[anchor=west,text=ink] at (.62,-1.05){opposite word};
+\node[anchor=east,text=ink] at (-2.35,0){observations};
+\end{tikzpicture}
+\end{center}
+
+Our test also retains a block of rows for the original inputs.
+Its volume is subtracted at the end. This differs from the
+alternating construction for ordinary wires in \wire{}.
+There is no determinant with one column for every word.
+The proof uses the opposite input twice, first to impose the
+equation and then to certify the resulting volume.
+
+\newpage
+\ntitle{Values and the ordinary inputs}
+
+We use the planar geometric value $H$ and, separately, any sample
+of the finite-place values used in \phys{}. At the rational prime
+$p$ the value of a scalar is $\log|a|=-v_p(a)$. For $H$ take the
+trivial absolute value. Unless indicated otherwise logs are natural.
+Write $\Pi$ for the value in use. Use one sample on all arrays
+in a finite comparison, including the opposite ones.
+
+An array has rational entries and a point of the plane for each
+index. Group indices at coincident points. Tensor products add in
+value. Linear maps at the individual points with entries of
+absolute value at most one cannot increase it. A direct sum gives
+every point a common summand tag. Its value on nonzero summands
+of values $b_i$ is
+\[
+            w\log\sum_i e^{b_i/w},
+ \qquad w=\W(A)=\sqrt{2\pi}\,\E\max_{a\in A} g\cdot a
+\]
+for the set $A$ of points and a standard normal vector $g$ in
+the plane. This width is length on segments. Use the maximum at
+zero width, and value $-\infty$ at zero. Erasing the tags gives
+the corresponding upper bound for ordinary addition.
+
+A score assigns a real number to each symbol of one index. To
+obtain $\Pi^*$, in a power project onto one score total per
+scored index, add their sum to $\Pi$ of the projection, maximize,
+divide by the power and pass to the limit. The preceding rules
+persist with the scores carried along. Resolving any fixed number
+of local counts with finitely many alternatives per copy is free
+in this calculation. Indeed there are polynomially many count
+vectors in the power. See \arch{}, Section~3. In particular a
+local matrix entry $a\ne0$ from score $b$ to score $b'$ is
+allowed when $\log|a|+b'-b\le0$, by comparing fixed totals
+and scaling each block by a largest entry.
+
+We also use the ordinary tap inequality as in \copygain{},
+Section~1. An index of size $d$ present at every point of $A$
+can be copied to additional points $B$ for a cost at most
+\[
+                      \big(\W(A\cup B)-\W(A)\big)\log d .
+\]
+This holds for any locally readable function by first adjoining
+its values at the points of $A$. The scores are counted once.
+
+\newpage
+\ntitle{Which observations are available?}
+
+Fix $b\ge1$. The physical symbols are words of length $n$ on an
+alphabet of $2^b$ letters. Put $d=2^n$ and $D=d^b$. A frame is a
+bijection of the letters with $\{0,1\}^b$. It gives $b$ binary
+strings of length $n$ for every word. The upper and lower points
+$(0,\pm h)$, $h>0$, will be called hubs. Use a finite set of points
+$(t/\sqrt n,0)$ with $t\ge0$, including zero, called the cloud.
+Its width $w_n$ is $O(n^{-1/2})$. All parameters $t$ below are
+fixed as $n$ varies.
+
+For input $i$ choose a frame, numbers $s_{ij}\ge0$ for
+$1\le j\le b$, and a shift $\beta_i$. Include the $s_{ij}$ in
+the list of cloud parameters. Its upper array $L_i^+$ has one
+entry of coefficient one per word $x$.
+\begin{itemize}
+\item Record $x$ at the upper hub. At parameter $t$ record the
+strings of $x$ in this frame for all $j$ with $s_{ij}\ge t$.
+At zero this is equivalent to recording $x$.
+\item Give the origin the score
+$\beta_i-(\log d)\sum_j s_{ij}/(2\sqrt n)$.
+\end{itemize}
+The opposite array $L_i^-$ uses the lower hub, the same observations
+of a word $y$, and $-\beta_i$ in place of $\beta_i$, with the
+same subtraction. These are precisely the inputs of \phgeom{},
+Section~3, with $s_{ij}=\sqrt2\,a_{ij}$.
+
+A list $L^\pm$ puts its inputs in separate rows, with $i$ also
+recorded throughout the cloud. A matrix $A$ acts on the row
+at that hub identically on every word. Thus for $A L^+$ the
+upper index is $(l,x)$ and the coefficient on input $i$ is
+$A_{li}$. We denote $L^+$ also by $L$. When adding terms in the
+same rows, distinguish them by tags in the cloud only, writing
+a plus sign or listing them as columns. A list $W$ of further
+inputs always includes its coefficient matrix $U$. Its frames
+and readings may be arbitrary, using the same physical words.
+
+\newpage
+\ntitle{Systems and compatible operations}
+
+Partition the $s$ inputs of $L$ into groups $I_g$. We assume for
+each group a Latin square on the set of physical words. This is a
+function
+\[
+           (x,y)\longmapsto x*_g y
+\]
+which is bijective in each argument with the other fixed. It may
+depend on $n$. We require the following compatibility. For every
+$i\in I_g$ and $t$, the observation of $x*_g y$ in input $i$ at
+$t$ is a function of the observations of $x$ and $y$ in that
+input at $t$. If all frames in a group agree, take bitwise addition
+in that frame. This also works for affine changes of binary
+coordinates, since the offset is known. Different groups need
+not have a common Latin square.
+
+Take a block diagonal rational matrix $B$ with column groups
+$I_g$ and blocks $B_g$ of full row ranks $r_g>0$. Put
+$r=\sum_g r_g$ and $q=s-r$. In each group complete the columns
+of $B_g\tp$ to a basis. In the corresponding coordinates take
+the invertible matrix
+\begin{equation}\label{eq:P}
+             P=\begin{pmatrix} R\\J\end{pmatrix},\qquad
+             P B\tp=\begin{pmatrix}0\\I_r\end{pmatrix},
+\end{equation}
+where $R$ has $q$ rows. Thus $R,J$ respect the groups up to row
+order. Equivalently, start with any full row rank equations within
+each group and choose a basis for their kernel. We allow a group
+with no equations.
+
+Write $C$ for a rational $m$ by $r$ matrix, $m>0$. Assume
+$[C,U]$ has full row rank. The system asks for $Rx=0$ on
+inputs in $L$, with output $CJx$ plus the contribution from $W$.
+Here $x$ denotes the list of variables in the linear system.
+The following ordinary arrays will measure its volume.
+\begin{equation}\label{eq:E}
+     \cE=\begin{pmatrix}RL&0\\ CJL&W\end{pmatrix},\qquad
+     F=B L^-,\qquad
+     N=s+m,\qquad l=q+m=N-r .
+\end{equation}
+Indeed, $x=B\tp z$ parametrizes the solutions and $z=Jx$.
+This also gives full row rank $l$ for the matrix of $\cE$.
+We allow $W$ to be empty.
+
+\newpage
+\ntitle{The new array}
+
+For each group put $M_g=\max_{i\in I_g,j} s_{ij}$. Define $Y_g$
+by the following entries of coefficient one. Use the same row
+index $a\in[r_g]$ at both hubs, with any words $x,y$. Put
+$u=x*_g y$ at the origin and at parameter $M_g$. Give the
+origin score $-M_g\log D/\sqrt n$. The row $a$ is \emph{absent}
+from the cloud. Let $Y$ be the direct sum of the $Y_g$ over all
+points, distinguishing the group everywhere. A matrix on $Y$
+acts only on its upper rows.
+
+Write $\bigs$ between arrays in disjoint upper rows, with
+separate cloud tags and a common lower hub carrying no summand
+tag. In all following arrays this hub has $rD$ symbols. Define
+\begin{equation}\label{eq:ST}
+  \cT=(-CY)+(W\otimes F),\qquad
+  \cS_0=(P L\otimes F)\bigs\cT .
+\end{equation}
+Only $\cT$ uses the output rows. The first block will have a
+known volume. The array we will actually copy is
+\begin{equation}\label{eq:S}
+  \boxed{\quad
+  \cS=\begin{pmatrix}
+       R A&0&0\\
+       J A&0&0\\
+       C J A&-C Y&W\otimes F
+    \end{pmatrix},\qquad A=L\otimes F .\quad}
+\end{equation}
+The three column types are distinguished throughout the cloud.
+In $A$ keep both input tags. The first and third row groups
+have zero score at the upper hub. Give the middle rows of
+$\cS$ and $\cS_0$ score $c\ge0$, with $c\ge\log|C_{ij}|$
+on all nonzero entries. One can take $c=0$ for integral $C$.
+The shear adding $C$ times those rows to the last ones and its
+inverse are free. Hence $\Pi^*(\cS)=\Pi^*(\cS_0)$.
+We do not apply this shear after copying.
+
+When $B=(1,1)$ take $R=(1,-1)$, $J=(1,0)$ and $C=(1)$.
+Then $\cT$ uses just the one group of $Y$, and $F$ uses both
+opposite columns in a single row. The problem in Section~1
+is exactly this instance.
+
+\newpage
+\ntitle{Volume formula}
+
+For an ordinary full rank array $G$ at one hub with $a$ rows put
+\[
+  V_{n,h}(G)=a\big(\Pi^*(G)-h\log(aD)\big).
+\]
+Use zero for empty rows. Take $n\to\cU$ in a fixed nonprincipal
+ultrafilter and then $h\to\infty$. Write $V(G)$ for the resulting
+volume, taking expectation first in the finite-place case. For
+the two hubs put
+\begin{equation}\label{eq:two}
+ V_{n,h}(\cS;F)
+       =N\big(\Pi^*(\cS)-\Pi^*(F)-h\log(ND)\big)
+\end{equation}
+and use the same limit convention. The ordinary volumes exist
+by \phys{}, Sections~2--3. The lower hub uses the same price on
+the actual reflected positions.
+
+\begin{theorem}\label{th:main}
+For every system of Section~4,
+\begin{align}
+  V(RL)&=V(PL)+V(F),\label{eq:dual}\\
+  V(\cS;F)-V(PL)-rc&=V(\cE)-V(RL).\label{eq:result}
+\end{align}
+Equivalently, $V(\cS;F)=V(\cE)-V(F)+rc$. Here
+$V(PL)=\sum_i\beta_i+\log|\det P|$. The differences in the
+two identities tend to zero even before averaging, uniformly
+in the samples at each fixed prime, in the sense of first taking
+$\limsup_{n\to\infty}$ of the absolute error and then $h\to\infty$.
+\end{theorem}
+
+The right side of \eqref{eq:result} is the definition of volume
+by imposing equations in \eqn{}. Formula \eqref{eq:dual} was
+known in greater generality after averaging by \compl{}. We
+give a short direct proof under compatibility. In particular
+there is no change to the alphabet at two.
+
+The known block in \eqref{eq:ST} is part of the assertion.
+An ordinary direct sum would allow us simply to remove it
+from the formula. Here both blocks use the very same index at
+the lower hub. The proof does not make that removal.
+
+\newpage
+\ntitle{A sum with a common lower index}
+
+At fixed $n,h$ put $f=\Pi^*(F)$ and write
+\[
+       Z(G;b)=\exp\big((\Pi^*(G)-b-h\log D)/h\big),
+                  \qquad Z(G)=Z(G;0).
+\]
+Then $Z(G\otimes F;f)=Z(G)$. For ordinary inputs with $a$
+rows we have
+\begin{equation}\label{eq:exp}
+          Z(G)=a+V_{n,h}(G)/h+O(h^{-2}).
+\end{equation}
+Indeed $V_{n,h}$ is bounded uniformly for $h\ge1$ by
+\phys{}, Section~2. A pivot gives the lower bound. For the upper
+bound use the full list at height one and transport $aD$ hub
+symbols. An invertible row change $P$ adds $\log|\det P|+o(1)$
+to the volume by the row count argument in Section~3 there.
+A fixed row score adds that score once to volume, by the same
+argument. All such errors vanish uniformly in the stated order
+of limits. On a direct sum of ordinary arrays $Z$ is additive
+up to $o_n(1)$ at fixed $h$, since the width tends to $h$.
+
+\begin{lemma}\label{lem:partial}
+Let $G_1,G_2$ use the same lower index. Then
+\[
+           Z(G_1\bigs G_2;b)\ \ge\ Z(G_1;b)+Z(G_2;b).
+\]
+If one off-diagonal block between the upper rows and the cloud
+tags vanishes, the same lower bound holds with the diagonal
+blocks on the right.
+\end{lemma}
+\begin{proof}
+In a $k$th power retain a type of summand sequences with $j$
+uses of the first term. The sequence is known everywhere except
+at the lower hub. It can be copied there from the origin for
+$h\log\binom{k}{j}$. With the sequence everywhere we have a
+direct sum of permuted products over a width at least $2h$.
+Thus at least $h\log\binom{k}{j}$ remains in addition to the
+values of the factors. Divide by $k$ and optimize the limiting
+proportion. This gives the inequality. For the triangular case
+use opposite degrees on the upper rows and cloud tags so that
+the diagonal has degree zero and the remaining block degree one.
+Keeping total degree zero in powers is free by Section~2.
+\end{proof}
+
+\newpage
+\ntitle{Reading two of three symbols}
+
+For a finite nonempty set $K$ in the plane write $C_K$ for the
+operation that puts a copy of every index at every translate of
+its site by $K$, using the coefficient and scores once. Set
+$w=\W(K)$.
+
+\begin{lemma}\label{lem:Y}
+For all $n,h$ and both kinds of value,
+\[
+           \Pi^*(C_K Y)\ \ge\
+           2h\log(rD)+w(2\log D+\log r).
+\]
+\end{lemma}
+
+We detail the elementary lower bound from the projection-order
+argument in \compl{}, Section~3. Consider an array of $m$ distinct
+tuples with coefficient one. Suppose that in each order of the
+indices we can recover a tuple by reading digits, each digit
+readable from its individual index alone, of sizes $d_i$ with
+$\prod_i d_i=m$. A trivial digit has size one. If $z_i$ are
+the positions, choose the order of decreasing $g\cdot z_i$
+for each standard normal $g$. Then
+\begin{equation}\label{eq:gather}
+       \Pi(T)\ \ge\ \sqrt{2\pi}\,\E\sum_i(g\cdot z_i)\log d_i .
+\end{equation}
+
+Indeed take a polygon $V$ whose vertices have normal cones
+refining the orders, for example a sum of symmetric segments
+in the directions of the differences and two coordinate axes.
+Enlarge it so $h_V(g)=\max_{v\in V}g\cdot v\ge\max_i|g\cdot z_i|$.
+Use its vertices for copying. Joint convexity gives
+\[
+           \Pi(C_{tV}T)\le\Pi(T)+t\W(V)\log m .
+\]
+Interpolate the duplicated format between positions
+$z_i/(1-\epsilon)$ and $tv/\epsilon$ with weights
+$1-\epsilon,\epsilon$. In the second placement every vertex has
+the whole tuple. Send $\epsilon$ to zero.
+
+For every vertex $v$ gather the digits of its order at
+$(t+1)v$. The tap cost of digit $i$ there is at most
+\[
+ \sqrt{2\pi}\,(\log d_i)\,
+ \E\big[t(g\cdot v-h_V(g))+g\cdot v-g\cdot z_i\big]_+ .
+\]
+At each vertex we can now read the tuple, at value
+$(t+1)\W(V)\log m$ after erasures.
+
+\newpage
+The integrand is bounded by an integrable function independent
+of $t$. As $t\to\infty$ only the maximizing vertex contributes
+almost surely. Subtract the copying upper bound. The terms in
+$\W(V)\log m$ cancel, proving \eqref{eq:gather}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:Y}]
+First omit the rows. Among the symbols $x,y,u$ read the first
+two distinct ones met, ignoring repeated copies. The Latin
+property makes these two digits sufficient, each of size $D$.
+The largest projected positions for the three symbols in group
+$g$, with normal vector $\xi=(\xi_1,\xi_2)$, are
+\[
+    h \xi_2+h_K(\xi),\qquad -h \xi_2+h_K(\xi),\qquad
+             (M_g \xi_1/\sqrt n)_+ + h_K(\xi).
+\]
+The sum of the largest two is exactly
+\[
+              h|\xi_2|+(M_g \xi_1/\sqrt n)_+ +2h_K(\xi).
+\]
+The two expectations times $\sqrt{2\pi}$ in the first terms are
+$2h$ and $M_g/\sqrt n$. The second cancels the subtraction in
+the score. The result is at least $(2h+2w)\log D$.
+
+The independent row index in group $g$ contributes
+$(2h+w)\log r_g$, by the width of the sum of the vertical
+segment and $K$. The group tag makes a direct sum over width
+at least $2h+w$. Its logarithmic sum is nondecreasing in the
+width. Using $2h+w$ gives the claimed $\log r$ term.
+\end{proof}
+
+\ntitle{A change at the cloud alone}
+
+For the unreplicated arrays there is an operation at the cloud
+points
+\begin{equation}\label{eq:key}
+                         A=L\otimes F\ \longrightarrow\ B\tp Y
+\end{equation}
+at cost $O(w_n)$, retaining $A$ as well if desired.
+For the $i$th input require the tag of the opposite input to be
+$i$ also. Its lower coefficient in row $a$ is then $B_{ai}$.
+Write $g$ for the group of $i$. At the origin and separately
+at each $s_{ij}$ compute the corresponding strings of $u=x*_g y$.
+These are local functions by compatibility.
+
+\newpage
+To record string $j$ also at $M_g$, supply a shared symbol
+from $s_{ij}$ to $M_g$, match it at the former site and erase
+all unnecessary indices. The value used for the $b$ strings is
+\begin{equation}\label{eq:cost}
+         e_i=\frac{\log d}{\sqrt n}\sum_j(M_g-s_{ij}).
+\end{equation}
+The shifts $\beta_i$ and $-\beta_i$ cancel. The score for $Y$
+is exactly the score on this matched pair minus $e_i$.
+Equivalently, give the supplied symbols total score $-e_i$
+at a dummy origin index. Their net value is zero. Supply the
+direct sum of these alternatives, including the empty alternative
+for retaining $A$. Its cost is at most $w_n\log(s+1)$.
+Match its tag in the cloud.
+
+Erase $i$ in the new terms and retain the group. In upper row
+$i$ and lower row $a$, on any two words, the resulting coefficient
+is $B_{ai}$ as required. The hubs did not participate. In
+particular, after any upper matrix $M$ already present in the
+array, the same computation gives $MB\tp Y$ from $MA$.
+The sum over $i$ takes place on erasing the tags. No estimate on
+$M$ is involved. Other cloud terms can pass through unchanged by
+using the empty alternative.
+
+\ntitle{Complementary rows}
+
+Suppress errors tending to zero in $n$ at each fixed $h$ by writing
+$o_n(1)$. Applying \eqref{eq:key} to $P A$ and retaining $P A$
+gives a second column block $(0,Y)\tp$ by \eqref{eq:P}.
+Lemma~\ref{lem:partial} gives
+\[
+              Z(PL)\ge Z(RL)+Z(Y;f)-o_n(1).
+\]
+All terms are bounded at fixed $h$ uniformly in $n$, by the
+ordinary bounds on the left and the preceding construction.
+This justifies using additive errors for costs $O(w_n)$.
+
+Put $v_F=V_{n,h}(F)$. Lemma~\ref{lem:Y} at $K=\{0\}$ gives
+\[
+          Z(Y;f)\ge r\exp\big(-v_F/(rh)\big)
+                            =r-v_F/h+O(h^{-2}).
+\]
+By \eqref{eq:exp}, $V_{n,h}(RL)$ is therefore at most
+$V_{n,h}(PL)+v_F$ up to vanishing error.
+
+\newpage
+For the reverse inequality exchange hubs. Write
+$P^{-\mathsf T}=(Q\tp,B\tp)\tp$ in row blocks. Use $B$ as
+the new equations and $Q$ as the new output rows. Their
+kernel parametrization is $R\tp$, since $BR\tp=0$ and $QR\tp=I_q$.
+The same Latin square works with the arguments interchanged.
+The ordinary volume of this reordered inverse transpose on
+$L^-$ is $-V(PL)$ by the determinant rule and opposite shifts.
+Consequently $V(F)\le -V(PL)+V(RL)$ with the same uniform
+interpretation. Groups with no equations use the determinant rule
+directly, and ordinary block sums add up to vanishing error.
+This proves \eqref{eq:dual}.
+
+\ntitle{The joint comparison}
+
+Let $X$ denote $PL$ with score $c$ on the $J$ rows. We prove
+\begin{align}
+  Z(\cE)+e^{c/h} Z(Y;f)&\le Z(\cS;f)+o_n(1),\label{eq:down}\\
+  Z(\cS;f)+ Z(RL)&\le Z(X)+Z(\cE)+o_n(1).\label{eq:up}
+\end{align}
+For \eqref{eq:down} start at the actual array \eqref{eq:S}.
+Apply \eqref{eq:key} to the first column block to add
+$(0,Y,CY)\tp$ and merge it in the cloud with $(0,0,-CY)\tp$.
+This leaves
+\[
+         \begin{pmatrix}
+              RA&0&0\\ JA&Y&0\\ CJA&0&W\otimes F
+          \end{pmatrix}.
+\]
+Discard the $JA$ block by Lemma~\ref{lem:partial}, using the
+first and last row groups together. They now give $\cE\otimes F$.
+The other term is $Y$ with upper score $c$.
+
+For \eqref{eq:up} start at $(X\oplus\cE)\otimes F$.
+Apply \eqref{eq:key} on the $\cE$ part to add $(0,-CY)\tp$,
+using the sign at the cloud. Discard the $CJA$ block there.
+What remains is $RL\otimes F$ and $\cS_0$ in disjoint upper
+rows with a common lower index. Apply Lemma~\ref{lem:partial}
+and the reversible shear of Section~5. This proves \eqref{eq:up}
+and bounds all normalized terms at fixed $h$.
+
+\newpage
+Use \eqref{eq:exp} in \eqref{eq:down}--\eqref{eq:up}. The lower
+bound from Section~10 and complementary rows give
+\[
+  Z(\cS;f)=N+
+   \big(V_{n,h}(\cE)-V_{n,h}(F)+rc+\eta_{n,h}\big)/h ,
+ \qquad
+ \lim_{h\to\infty}\limsup_{n\to\infty}|\eta_{n,h}|=0 .
+\]
+Indeed the upper coefficient is
+$V_{n,h}(PL)+rc+V_{n,h}(\cE)-V_{n,h}(RL)$ up to vanishing
+error. Taking $Nh\log(Z/N)$ proves \eqref{eq:result}, including
+the uniform statement. The inner limits of the expected centered
+values are finite for fixed $h$ by the bounds just proved,
+so taking expectations in the indicated order is legitimate.
+This proves Theorem~\ref{th:main}.
+
+\ntitle{Many simultaneous conditions}
+
+Take a group with $B=(1,\ldots,1)$, comprising one stationary
+input of shift zero and $k$ further inputs. In a common frame,
+input $j$ uses just the $j$th string at positive parameter
+$\sqrt2\,a_j$, with $a_j>0$, and has shift $-\tau_j$.
+For the geometric value the constrained input has height
+\[
+       U_*=\min(0,X_1,\ldots,X_k),\qquad
+       X_j=a_j G_j-\tau_j,
+\]
+in the common flag description of \phgeom{}, Section~3.
+The $G_j$ are independent centered normals of variance $\log 2$.
+Indeed $B\tp$ requires a common variable in every input, so at
+each height one takes the intersection of their upper events.
+With $C=(1)$ and $W$ a stationary input of shift $-z$, the
+value in \eqref{eq:result} is $\E\max(U_*,-z)$.
+Adding $z$ and taking the right derivative at zero gives
+\[
+           \Prob(U_*=0)=\prod_j\Prob(X_j\ge0).
+\]
+Thus $k+1$ inputs give a condition of rank $2^{-k}$ at zero
+thresholds. Many such groups can enter one matrix $C$, sharing
+words in different frames. Then one uses \eqref{eq:result},
+without assigning simultaneous Gaussian coordinates to those
+different frames.
+
+\newpage
+\ntitle{The gain on copying the actual array}
+
+Use $\cS$ of \eqref{eq:S} at $c=0$ in the geometric value.
+Put $\rho=r/N$ and use the binary entropy in natural units,
+\[
+   \bn(t)=-t\log t-(1-t)\log(1-t),\qquad
+   \hs(t)=\bn\big(\min(t,1/2)\big)
+\]
+with zero terms omitted. Copying uses the basis in which
+\eqref{eq:S} is written, including both hub indices.
+
+\begin{theorem}\label{th:copy}
+For every nonempty compact convex set $K$ of width $w$,
+\begin{align}
+ H^*(C_K\cS)-H^*(\cS)
+ \ \ge\ w\big[2\log D+\log(Nr)
+              -\rho\log r-\hs(\rho)\big]-\epsilon_{n,h},
+ \label{eq:gain}
+\end{align}
+where the error tends to zero as in Section~11, uniformly for
+bounded widths. Copying a convex body means the continuous
+extension from finite sets.
+\end{theorem}
+
+Both full words occur with coefficient one. We prove this using
+the same matrix cancellation as before. Two points require care.
+After copying, a change of basis at an original site need not act
+at its translates. Also we must agree across the translates on
+which matched pairs to change. The latter is where $\hs(\rho)$
+enters.
+
+For an ordinary array $G$ of $a$ rows, the geometric estimate of
+\phys{}, Section~3 gives for $h\ge2$
+\begin{equation}\label{eq:one}
+   H^*(C_KG)\ \ge\ H^*(G)+w\big(\log(aD)-O(1/h)\big).
+\end{equation}
+In fact take a power projected onto score and row counts with
+value within $1/h$ per copy. At $h/2$ its centered value is
+bounded above independently of the power and $n$. Moving to
+$h$ therefore gives a secant slope per copy at least
+$\log(aD)-O(1/h)$. The cloud observations are nested functions
+of the origin symbol, so \copygain{} applies. Its angular loss
+is $O(1/(nh^2))$ times the slope, hence $O(1/h^2)$ here.
+One can take arbitrarily small trial error. This proves
+\eqref{eq:one} for either orientation.
+
+\newpage
+\ntitle{Selecting the changed slots}
+
+First take $K$ finite. In a $k$th power of $C_K\cS$ with
+$j=k\rho$ integral, supply a tag $Q\subseteq[k]$ with
+$|Q|\le j$ on the whole cloud translated by $K$. Its cost
+per copy is
+\begin{equation}\label{eq:entropy}
+   \frac{w+w_n}{k}\log\sum_{a=0}^j\binom{k}{a}
+                     =(w+w_n)\big(\hs(\rho)+o_k(1)\big).
+\end{equation}
+All these slots must be in the first column block of
+\eqref{eq:S}, with matching input tags $i$ in $A$. Convert them
+as in \eqref{eq:key}, keeping the other slots unconverted.
+Only use choices where these new slots together with the original
+$-CY$ slots number exactly $j$. These tests are readable at all
+cloud translates.
+
+There is no additional entropy cost for the individual input
+names in the converted slots. To see this, fix their aggregate
+counts $k_i$. The actual subsequences of slots are known
+throughout the translated cloud from $Q$ and the original tags.
+For each $i$ and string number $a$ the $k_i$ strings of the new
+word are locally readable at every translate of $s_{ia}/\sqrt n$.
+Tap their joint symbol of size $d^{k_i}$ also at the translates
+of $M_g/\sqrt n$. The width increase is
+$(M_g-s_{ia})/\sqrt n$, by Minkowski additivity. The total
+cost $\sum_i k_i e_i$ from \eqref{eq:cost} cancels against the
+decrease of the scores. Here the tap bound applies before any
+erasures, on each projected input. Resolve score totals also
+if necessary. The number of all such totals and counts is
+polynomial in $k$ at fixed format. One can sum the resulting
+arrays at negligible cost per copy. The assumed tag is used
+just once in the bound \eqref{eq:entropy}.
+
+Erase the input names on converted slots, keep their group and
+merge with the original $-CY$ type. Erase $Q$. For any fixed
+set of $j$ resulting slots, every division into old and new
+occurs exactly once. Hence their coefficients sum by
+multilinearity, separately in each slot. This statement remains
+true on every copied symbol since the two alternatives have
+identical translated indices after the erasures.
+
+\newpage
+In each of the $j$ slots we therefore obtain
+$(0,Y,CY)\tp+(0,0,-CY)\tp=(0,Y,0)\tp$ with indices copied.
+The matrix coefficients occurred only once, so the cancellation
+is unchanged. Now project at an upper translate onto exactly
+$j$ middle rows. This excludes every remaining $JA$ entry.
+The result is the type with $k-j$ copies of $C_K(\cE\otimes F)$
+and $j$ copies of $C_K Y$, summed over all placements in the
+power. Its sequence of types is known on the upper translates
+and on the cloud translates.
+
+\ntitle{Proof of the copying theorem}
+
+The sequence can be copied to all lower translates at cost at
+most $h\log\binom{k}{j}$ by the tap inequality from the
+translated origin. A direct sum on all translates has width
+at least $2h+w$. As in Lemma~\ref{lem:partial}, we are left
+with at least $h+w$ times the entropy. Dividing by $k$ and
+taking the power limit gives
+\begin{align*}
+ H^*(C_K\cS)\ \ge{}&
+  (1-\rho)\big[H^*(C_K\cE)+H^*(C_K F)\big]\\
+ &+\rho H^*(C_KY)+(h+w)\bn(\rho)
+                            -(w+w_n)\hs(\rho).
+\end{align*}
+Use \eqref{eq:one} and Lemma~\ref{lem:Y}. The terms independent
+of $w$, apart from $-w_n\hs(\rho)$, are at least
+\[
+    (1-\rho)\big[H^*(\cE)+H^*(F)\big]
+                    +2h\rho\log(rD)+h\bn(\rho).
+\]
+Since $l=(1-\rho)N$, this equals
+\[
+    h\log(ND)+H^*(F)+
+                \big(V_{n,h}(\cE)-V_{n,h}(F)\big)/N .
+\]
+By Theorem~\ref{th:main} this is $H^*(\cS)$ up to vanishing
+error. The coefficient of $w$ uses
+$(1-\rho)\log l+\bn(\rho)=\log N-\rho\log r$,
+giving \eqref{eq:gain}. All bounds depend on $K$ only through
+$w$. At each finite format use continuity in the Hausdorff
+metric as in \arch{}, Section~3 to obtain the compact case.
+
+\paragraph{A second choice of columns.}
+For $c=0$ replace the middle column of \eqref{eq:S} by
+$(0,Y,0)\tp$, obtaining $\widehat{\cS}$. Before copying, the
+two forms are equivalent up to $O(w_n)$ by \eqref{eq:key}.
+Add or subtract $(0,Y,CY)\tp$ from the first block, merging
+into the middle column. This works at every place. For
+$\widehat{\cS}$ the copying estimate holds \emph{without}
+$\hs(\rho)$. Indeed keep exactly $j$ middle columns and $j$
+middle rows to obtain the same type directly. No subset $Q$
+has to be supplied. The squared norm of the new column may
+of course be different.
+
+\newpage
+\ntitle{An arithmetic consequence}
+
+Write $\Delta_p G=V_H(G)-V_p(G)$, using the expected local
+volume, and $\Fn{A}^2=\sum_{ij}|A_{ij}|^2$ in the usual real
+absolute value. Let
+\[
+  K_0=\big(\Fn{P}^2+\Fn{CJ}^2+\Fn{U}^2\big)\Fn{B}^2+\Fn{C}^2 .
+\]
+
+\begin{corollary}\label{cor:height}
+If all displayed coefficient matrices are integral, then for every
+finite prime set $S$,
+\begin{align*}
+ 2\sum_{p\in S}\log p\,
+    \left(\frac{\Delta_p\cE}{N}
+                 +\left(\frac1r-\frac1N\right)\Delta_p F\right)
+  \ \le\  \log\frac{K_0}{Nr}+\rho\log r+\hs(\rho).
+\end{align*}
+One can also omit $\hs(\rho)$ and replace $K_0$ by
+$K_0-\Fn{C}^2+r$.
+\end{corollary}
+\begin{proof}
+Suppose $S$ nonempty and put $a=2\sum_{p\in S}\log p$.
+The common finite-copy inequality of \common{}, Section~1
+gives a compact convex $K$ of width $1/a$ such that
+\begin{align*}
+ 2\sum_{p\in S}\log p\,\big(H^*(\cS)-\E_p\Pi^*(\cS)\big)
+      +a\big(H^*(C_K\cS)-H^*(\cS)\big)
+                          \le \log\Fn{\cS}^2 .
+\end{align*}
+For the scored version combine the two geometric terms on the
+left and apply the unscored inequality to a projection onto
+score totals in a power. Its norm is bounded by the norm of
+the power. Add the score on both sides, bound each local trial
+by its own optimum and take the supremum for the copied value.
+
+The actual norm squared is $D^2 K_0$. The three column blocks
+are distinguished, every pair of words is allowed, and the
+cloud entries are determined. Use \eqref{eq:gain} to cancel
+$2\log D$. By \eqref{eq:two} and Theorem~\ref{th:main} the
+remaining local difference has precisely the two coefficients
+asserted. For the variant use $\widehat{\cS}$ and the last paragraph
+of Section~15. Both coefficients are nonnegative, so the empty
+case follows too.
+\end{proof}
+
+This is a bound on the joint construction. A direct determinant
+estimate on the ordinary arrays can be stronger. The real cost
+of the known rows is still present, even when the simultaneous
+condition of Section~12 has very small rank.
+
+\newpage
+\ntitle{An obstruction involving four binary readings}
+
+One might hope to choose a Latin square after seeing all the
+frames, or to mix letters throughout a long word. The following
+bound applies even to the latter possibility. In this section
+measure entropy in bits, writing $\Ent$ for Shannon entropy,
+$I$ for mutual information and $h_2$ for binary entropy.
+
+On a three-bit letter take the four binary functions
+\[
+              a,\qquad b,\qquad c,\qquad e=c+ab\pmod2 .
+\]
+Each is balanced and can be the first coordinate in a frame.
+Use each function on all $n$ letters. For independent uniform
+words $X,Y$ put $Z=X*Y$ with an arbitrary Latin square on
+whole words. Define
+\[
+         \delta_f=\Ent\big(f(Z)\mid f(X),f(Y)\big).
+\]
+
+\begin{theorem}\label{th:obst}
+For every $n\ge1$ and every such Latin square,
+\[
+           \delta_a+\delta_b+\delta_c+\delta_e> n/14.
+\]
+\end{theorem}
+
+In particular the four functions cannot be the sole positive
+observations of four inputs in one compatible group. The result
+also rules out correcting all these readings using a total of
+$o(n)$ additional bits. It concerns this Latin square requirement
+only.
+
+\begin{proof}
+Write $X_i,Y_i$ for the three coordinate strings and
+$A,B,C$ for the respective strings of $Z$. Use $\odot$ for
+coordinatewise product. By symmetry take $\delta_a\le\delta_b$.
+Condition on
+\[
+             D_0=(X_2,Y_1,X_3,Y_3,X_1\odot X_2).
+\]
+The three words are pairwise independent uniform by the Latin
+property. Hence $\Ent(X_1\mid A,Y_1)=\delta_a$, by the two
+orders of the chain rule, and
+$\Ent(Y_2\mid B,X_2)=\delta_b$. Only the coordinates of $X_1$
+where $X_2$ is one are revealed by the product. Thus
+\[
+  \Ent(A\mid D_0)
+  \ \ge\ \Ent(X_1\mid D_0)-\Ent(X_1\mid A,D_0)
+  \ \ge\ n/2-\delta_a .
+\]
+
+\newpage
+The string $Y_2$ is independent of $(D_0,X_1)$, so
+$I(A;Y_2\mid D_0)\le\Ent(A\mid D_0,X_1)\le\delta_a$.
+Set $d_0=\delta_a+\delta_b$. We have
+\begin{align*}
+ I(A;Y_2,B\mid D_0)&\le d_0,\\
+ \Ent(B\mid A,D_0)&\ge
+    \Ent(Y_2\mid A,D_0)-\Ent(Y_2\mid B,A,D_0)\ge n-d_0.
+\end{align*}
+For the first line the extra information is at most
+$\Ent(B\mid Y_2,D_0)\le\delta_b$. Given $(D_0,Y_2)$ we know
+the two input readings of both $c$ and $e$. It follows that
+\begin{equation}\label{eq:mask}
+      \Ent(A\odot B\mid D_0,Y_2,B)\le \delta_c+\delta_e
+\end{equation}
+by adding the two output readings modulo two.
+
+Put $D_j'=(D_0,A_{<j})$. At each realized history write $p_j$
+for the conditional probability of $A_j=1$ given $D_j'$.
+Let $L_j$ be minus the base two logarithm of the conditional
+probability of the \emph{actual} bit $A_j$. We claim
+\begin{equation}\label{eq:costmask}
+       \Ent(A\odot B\mid D_0,Y_2,B)
+              \ \ge\ \sum_j\E(B_j L_j)-d_0.
+\end{equation}
+Expand the left by the chain rule, revealing $A_{<j}$ as
+additional information at stage $j$. For $B_j=1$ we read
+$A_j$. The conditional expected difference between $L_j$ and
+the corresponding quantity given also $(Y_2,B)$, at fixed
+history and fixed $(Y_2,B)$, is a relative entropy and hence
+nonnegative. Counting this difference only when $B_j=1$ costs
+at most its full expectation. Summed over $j$ this is precisely
+$I(A;Y_2,B\mid D_0)\le d_0$. This proves \eqref{eq:costmask}.
+
+Let $q_j$ be the conditional probability of $B_j=1$ given
+$(D_j',A_j)$. Then
+\[
+  \sum_j\E\big(1-h_2(q_j)\big)
+      \le n-\Ent(B\mid D_0,A)\le d_0 .
+\]
+For $z\ge0$, minimizing the left over $q\in[0,1]$ gives
+\[
+         qz+1-h_2(q)\ge 1-\log_2(1+2^{-z}).
+\]
+Use $q=q_j,z=L_j$ and take expectations.
+
+\newpage
+Combining this estimate with \eqref{eq:mask} and
+\eqref{eq:costmask} gives
+\[
+ \delta_c+\delta_e+2d_0\ \ge\ \sum_j\E\,F(p_j),\qquad
+ F(p)=1-p\log_2(1+p)-(1-p)\log_2(2-p).
+\]
+Two scalar observations finish the proof. Put $z=4p(1-p)$.
+Then
+\[
+                F(p)\ge z\log_2(4/3),\qquad
+                h_2(p)=\psi(z)
+\]
+for an increasing concave function $\psi$ on $[0,1]$.
+Indeed $F$ and $h_2$ are both a constant minus a sum with
+nonnegative coefficients in positive powers of $(1-2p)^2=1-z$.
+Expand around $p=1/2$. For the first function the relevant
+even derivatives of $p\log(1+p)$ are positive, and for the
+second those of $p\log p$ are positive. Take continuity at
+the endpoints. Thus both functions are increasing and concave
+in $z$. The first lies above its endpoint chord.
+
+If the claimed bound failed, then
+$\delta_a\le d_0/2\le n/28$. Consequently
+\[
+ \frac1n\sum_j\E h_2(p_j)=\frac{\Ent(A\mid D_0)}{n}
+            \ge \frac{13}{28}> h_2(0.098).
+\]
+By concavity the mean of $4p_j(1-p_j)$ is greater than
+$4(0.098)(0.902)$. But then the mean of $F(p_j)$ exceeds
+$4(0.098)(0.902)\log_2(4/3)>1/7$, contradicting
+$\delta_c+\delta_e+2d_0\le n/7$.
+\end{proof}
+
+The proof permits arbitrary dependence across letters. For
+example, adding an unused fourth bit does not change it.
+The condition is genuinely about the observations, even when
+the underlying alphabets have the same size.
+
+\paragraph{Scope.}
+The joint volume identity does not supply a presentation-independent
+real degree with the product law. In particular the copying result
+pays for both word dimensions but leaves a cost at the scale of
+the auxiliary rows. The entropy obstruction rules out a common
+Latin operation for the four readings.
+It does not exclude other ways to impose their equations.
+\end{document}

@@ -48,3 +48,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **28 December · For Persistent:** [AP-007.34j audit and verified consequences](AP-007-34j-audit-consequences.md): sharp quadratic free response and the reduced exact-count error; no new assignment.
 
 **28 December · For Persistent:** [AP-007.34i audit and verified consequences](AP-007-34i-audit-consequences.md): exterior deletion on supplied registers and weighted redundancy within a cloud point; no new assignment.
+
+**28 December · For Persistent:** [AP-007.34k audit and verified consequences](AP-007-34k-audit-consequences.md): restricted known-block removal and sharper four-reading entropy bounds; no new assignment.
