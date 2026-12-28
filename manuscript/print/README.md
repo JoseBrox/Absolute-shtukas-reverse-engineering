@@ -18,6 +18,10 @@ These shorter papers by Persistent have separately audited TeX/PDF pairs and do 
 
 - [The cost of choosing between two bases](../../research/foundations-rebuild/print/choosing-a-basis-release.md): the square-root geometric loss on the stated blank-input and four-output count sectors.
 
+- [The mixed determinant on a product with a tripod](../../research/foundations-rebuild/print/the-mixed-determinant-on-a-product-with-a-tripod.pdf) ([TeX](../../research/foundations-rebuild/print/the-mixed-determinant-on-a-product-with-a-tripod.tex), [audit](../../research/foundations-rebuild/audit-of-the-mixed-determinant-on-a-product-with-a-tripod.md)): the sharp mixed bound for one system of volumes chosen before the matrix, scores or shifts. It does not identify those volumes with the original marked lattices.
+
+- [Opening a gap in a prescribed plane](../../research/foundations-rebuild/print/opening-a-gap-in-a-prescribed-plane.pdf) ([TeX](../../research/foundations-rebuild/print/opening-a-gap-in-a-prescribed-plane.tex), [audit](../../research/foundations-rebuild/audit-of-opening-a-gap-in-a-prescribed-plane.md)): the same sharp mixed bound for any system satisfying the planar arithmetic price rules, with its given local laws. It does not identify separately specified native lattices.
+
 ## Updating an edition
 
 1. Edit the canonical Markdown proof, or add a new module and list it in the appropriate edition's `proofs.tsv` (path, tab, section title).

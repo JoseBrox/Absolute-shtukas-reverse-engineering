@@ -121,15 +121,15 @@ The project of \textbf{absolute shtukas} seeks a comparable structure
 for the integers that relates real volumes to divisibility at every
 prime.
 
-The approach in this guide is called AP-007 in the proofs. We first
-\hyperref[recovering-the-ranks-from-the-volumes]{recover ranks from
-volumes}, then \hyperref[building-a-matrix-volume-on-words]{construct
-the volumes} on words. Two questions lead back to the
-\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/GUIDE.md}{original
-construction}. Does \hyperref[the-mixed-determinant-inequality]{one
-determinant} bound all the losses at primes? Can we recover the
+The equation-first approach is called AP-007. We
+\hyperref[recovering-the-ranks-from-the-volumes]{recover ranks} and
+\hyperref[building-a-matrix-volume-on-words]{build volumes} on words.
+\hyperref[the-mixed-determinant-inequality]{One determinant} bounds
+prime losses on compatible planes. Recovering the
 \hyperref[returning-to-the-sixteen-letters]{specified maps on sixteen
-letters}? Both questions remain open in general.
+letters} from the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/GUIDE.md}{original
+construction} remains open.
 
 Only elementary linear algebra is assumed. Logarithms are natural.
 
@@ -1534,14 +1534,16 @@ includes ties. For \(J(t)=\max(0,t)\), every number in \([0,1]\) is a
 subgradient at zero. In the matrix problem the possible supporting
 frequencies belong to \(P_B\).
 
-\subsection{The open bound}\label{the-open-bound}
+\subsection{A sharp bound on a compatible
+plane}\label{a-sharp-bound-on-a-compatible-plane}
 
-For every rational \(m\times\ell\) matrix \(B\) of rank \(m>0\), every
-choice of word scores, every \(a\in P_B\) and every finite set \(S\) of
-primes containing all primes dividing any denominator of \(B\), the
-proposed
-\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-prime-loss-of-a-whole-flag.md}{inequality}
-is
+For any given system satisfying the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/audit-of-opening-a-gap-in-a-prescribed-plane.md}{planar
+arithmetic price rules}, Persistent proves the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-prime-loss-of-a-whole-flag.md}{sharp
+bound}: take any rational \(B\) of positive full row rank, any signed
+scores, \(a\in P_B\), and any finite prime set \(S\) containing the
+primes dividing a denominator of \(B\). Then
 
 \[2\sum_{p\in S}\log p\,
 \left(\mathbb E_p[\phi_p^\star(a)]-J^\star(a)\right)
@@ -1669,8 +1671,8 @@ deficit zero.
 
 The
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md}{single-cut
-theorem} reduces the entire mixed inequality to one \textbf{open}
-estimate. Equivalently, for all such \(B,U\), finite sets of primes
+theorem} gives an equivalent test on the same system of geometric and
+prime volumes. For all such \(B,U\), finite sets of primes
 \(\mathcal P\) and integers \(h\ge1\) we need
 
 \[\sum_{p\in\mathcal P}\log p\, e_{p,h}(B,U)
@@ -1725,7 +1727,26 @@ error divided by \(Nm^{N-1}\) then vanishes.
 \section{Where the sharp bound holds and
 why}\label{where-the-sharp-bound-holds-and-why}
 
-The
+\textbf{From a tripod to the given plane.} In
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/print/the-mixed-determinant-on-a-product-with-a-tripod.pdf}{AP-007.33s}
+(\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/audit-of-the-mixed-determinant-on-a-product-with-a-tripod.md}{audit}),
+Persistent uses OpenAI's existence theorem to choose prices on a line
+times a tripod, three rays sharing an endpoint. Moving the two sets of
+horizontal trajectories back along the unused ray makes horizontal
+separation free in the lower bound. In
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/print/opening-a-gap-in-a-prescribed-plane.pdf}{AP-007.33y}
+(\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/audit-of-opening-a-gap-in-a-prescribed-plane.md}{audit}),
+the comparison modulo two provides small separations that give the same
+monotonicity on the plane already given. The rest of the proof stays the
+same: one copy of the column index pays for the vertical motion and one
+integral row restriction works at every prime. The given local laws are
+unchanged.
+
+This needs the planar arithmetic price rules, not just a bare plane. It
+does not identify independently specified original marked lattices or
+prove the exact real product degree on generated relations.
+
+\textbf{Earlier estimates.} The
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/a-bound-independent-of-the-number-of-columns.md}{general
 bound} allows an additive error on the right of the mixed inequality.
 The
@@ -1733,7 +1754,8 @@ The
 test} reduces it to at most \(\tfrac12\sqrt{\log 2}\,m\log m\). It uses
 the matrix \(((-1)^{ij})_{i,j=0,1}\) to bound the change when indices
 are copied to nearby points. Duality permits replacing \(m\) by
-\(\ell-m\) if \(\ell>m\). In the following cases the error is zero.
+\(\ell-m\) if \(\ell>m\). In the cases below the earlier arguments give
+zero error.
 
 \textbf{One side, one row or one extra column.} The
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/prime-volumes-on-the-full-word-space.md}{one-sided
@@ -1801,8 +1823,8 @@ vector with factors permuted by \(g\). The estimate holds if the
 distinct lines spanned by these vectors are independent.
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/the-exact-cost-of-a-permutation-marker.md}{The
 permutation-marker counterexample} disproves the proposed general
-geometric bound even after averaging. The arithmetic mixed determinant
-inequality remains open.
+geometric bound even after averaging. This rules out that geometric
+shortcut, not the arithmetic inequality on compatible planes.
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/moving-subgroup-products-on-a-ray.md}{Moving
 subgroup inputs} still gives a separate one-sided estimate.
 
@@ -1849,9 +1871,9 @@ same letter counts. The two total levels are constant on each group. A
 determinant estimate} shows that the extra real cost per row grows
 slower than the number of copies. But exact orthogonalization within a
 group can introduce denominators, and retaining the level of every slot
-can bring back a cost proportional to the number of copies. The open
-problem is to use the same witnesses for both the prime losses and the
-real determinant.
+can bring back a cost proportional to the number of copies. For these
+marked cuts, the remaining problem is to use the same witnesses for both
+the prime losses and the real determinant.
 
 When a group of rows has been replaced by its projection, joining the
 projected images back together can create extra vectors that the
@@ -3213,7 +3235,7 @@ counts} distinguish two native rows.
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/common-first-row-section-and-mixed-folded-transition.md}{Common
 sections} and projected meets give different comparisons. The
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/PLAN.md}{mixed
-bound} is open.
+bound for these original marked lattices} remains open.
 
 On W's
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/main/research/foundations-rebuild/simultaneous-two-coordinate-filtered-section-on-w.md}{two-coordinate
