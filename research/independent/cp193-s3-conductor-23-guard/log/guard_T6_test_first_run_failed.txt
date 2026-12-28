@@ -1,0 +1,15 @@
+coefficients: K = 150, C_0 = [0.2694988213631611316703259 +/- 2.62e-26], C_1 = [0.04589222954392852921836181 +/- 1.64e-27], series tail <= 3.907e-70, 170 s
+PASS K1a power series F equals the incomplete-gamma formula at 7 points of the box : largest relative difference bound 1.54e-66
+FAIL K1b incomplete-gamma formula equals the Dirichlet series at Re s = 2 (3 points; Dirichlet tail included) : 3.51e-02
+PASS K1c the same test rejects the wrong sign of the functional equation : 1.21e+02
+Traceback (most recent call last):
+  File "$WORK/s3_23_guard.py", line 119, in <module>
+    quarter = path_arg(gF, [(A, Q(0)), (A, T)] + ([] if MUT == "skip_top" else [(Q(0), T)]), STEP)   # mutant: top edge left out
+  File "$WORK/s3_23_guard.py", line 116, in path_arg
+    tot += seg_arg(g, (a[0] + (b[0] - a[0])*k/n, a[1] + (b[1] - a[1])*k/n), (a[0] + (b[0] - a[0])*(k + 1)/n, a[1] + (b[1] - a[1])*(k + 1)/n))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORK/s3_23_guard.py", line 108, in seg_arg
+    r = gb/ga; return r.imag.atan2(r.real)
+                      ~~~~~~~~~~~~^^^^^^^^
+  File "flint/types/arb.pyx", line 1107, in flint.types.arb.arb.atan2
+TypeError: atan2() takes exactly 2 positional arguments (1 given)

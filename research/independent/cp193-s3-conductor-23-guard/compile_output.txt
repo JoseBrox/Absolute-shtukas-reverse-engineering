@@ -1,0 +1,11 @@
+TauMod23.lean:68:68: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+TauMod23.lean:106:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+TauMod23.lean:110:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+'TauMod23.deltaT_eq_etaT_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauMod23.tau_congr_eta_mod23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauMod23.coeff_stable_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauMod23.coeff_stable_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauMod23.tau_congr_a23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauMod23.tau_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauMod23.a23_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
