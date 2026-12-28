@@ -57,5 +57,32 @@ The two main terms arise when the positive tap follows the positive hub and prec
 
 The result does not cover nonlinear supports or general supports without a sufficiently large diagonal, nonlinear shared taps, different originating scores, or arbitrary entangled auxiliary contractions. It is not a no-go for a common word tensor without these hypotheses.
 
+## Sharp leading loss for a sublinear missing diagonal
+
+The same argument with two linear images improves the preceding stability constant. Keep \(L,D_0,r_X,v(z)\) as above. Choose \(w\in\mathbf F_2^n\) with \((0,w,0)\in L\) and at most \(k\) zero coordinates. Indeed the allowed subspace for \(w\) has codimension at most \(k\). Projection onto a set of independent coordinate functions of size its dimension is surjective, so those coordinates can all be set to one.
+
+Restrict \(z\) to the subspace \(U\) where
+\[
+ (a(v(z)),0,0)\in L,\qquad
+ (0,0,a(v(z))\odot w)\in L .
+\]
+These impose at most \(2k\) linear conditions. For each such \(z\), take
+\[
+ x_0=(a(v(z)),0,0),\qquad
+ x_1=(a(v(z)),w,a(v(z))\odot w),
+ \qquad y_i=x_i+v(z).
+\]
+Both \(x_i\) lie in \(L\), and both physical pairs are in \(S\). Their \(e(x_i)\) are zero. Since \(a(y_i)=0\), their \(e(y_i)\) are exactly \(c(v(z))\) and \(c(v(z))+a(v(z))\odot w\). These are two linear maps of \(U\). The literal \(e\)-pair decodes the tap coset modulo \(D_0\), which is the section label \(z\), so both maps are injective. A value common to their images must use the same \(z\) and satisfy \(a(v(z))\odot w=0\). That subspace of \(z\)'s has dimension at most \(k\) because \(a\circ v\) is injective and at most \(k\) positions of \(w\) are zero. Adding their image dimensions gives \(2\dim U-k\le n\).
+
+It follows that \(r_X\le\lfloor(n+k)/2\rfloor+2k\). Restoring the lost tap dimension in \(D_0\), and repeating with the two endpoints exchanged, gives
+\[
+ H(m\mid X),\ H(m\mid Y)\ \le\ \lfloor(n+k)/2\rfloor+3k.
+\]
+Use the preceding directional-price estimate. The same source score now loses at least
+\[
+ \left(\tfrac12-o(1)\right)M\sqrt n\,\log 2\qquad(k=o(n))
+\]
+at fixed \(h,b,M\). The \(O_{h,b}(n\epsilon^2)\) width error remains lower order. The full-diagonal two-letter construction belongs to the relaxed class and attains leading coefficient \(1/2\), so this uniform leading bound cannot be strengthened there. This is a stability supplement to the same linear-support obstruction, not a result for nonlinear contractions.
+
 [four]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d1dbb760835ca594dd0ba0986f4db1a204778c05/research/foundations-rebuild/print/equations-on-copied-words.tex#L814-L845
 [projection]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d1dbb760835ca594dd0ba0986f4db1a204778c05/research/foundations-rebuild/complementary-rows-on-the-physical-labels.md#L38-L60
