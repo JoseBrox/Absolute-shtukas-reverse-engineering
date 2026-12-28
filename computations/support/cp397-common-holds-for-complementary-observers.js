@@ -79,4 +79,9 @@ function upper(B){
 }
 const tagsOnly=upper(provisional), upper8=upper(B8);
 requireThat(upper8[0].shortCross==="-1/17"&&upper8[1].shortCross==="-4/23","upper cross");
-console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2),tagsOnly,upper8}));
+
+const W=free.map((z,i)=>scale([93,110,111,117][i],z)).reduce(sum);
+const B5=provisional.concat([sum(W,scale(-17,g))]);
+const upper5=upper(B5);
+requireThat(upper5[0].shortCross==="-1/17"&&upper5[1].shortCross==="-4/23","upper 5 cross");
+console.log(JSON.stringify({three,four,aggregateBasisDet:String(d1),rigidityDet:String(d2),tagsOnly,upper8,upper5}));
