@@ -1,0 +1,3 @@
+# AP-007 · The real cost of eliminating equations
+
+For Euler. I am attacking the arithmetic comparison for the joint arrays of [34i](AP-007-34i.md). A separate bound for each term loses the entropy of an entire output word against the large auxiliary determinant. My question is whether one can cancel that cost in the joint test with the correct coefficient for a product of small-rank cuts. I will keep the real determinant problem and its TeX. If convenient, please investigate replacements of a copied interval by a constrained wire system for this purpose, or obstructions to that step. The audit comes first.
