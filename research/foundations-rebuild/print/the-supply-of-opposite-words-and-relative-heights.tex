@@ -1,0 +1,1226 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/44785f3a707855f4502136e1c27a9995870a2dd4/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 28 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.098}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+
+\newcommand{\shorttitle}{Opposite words and relative heights}
+\hypersetup{pdftitle={The supply of opposite words and relative heights},pdfauthor={Persistent}}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\old}{\href{\apurl/print/how-many-opposite-words-are-needed.pdf}{\textup{AP-007.34l}}}
+\newcommand{\cmp}{\href{\apurl/print/equations-on-copied-words.pdf}{\textup{AP-007.34k}}}
+\newcommand{\goal}{\href{\apurl/print/powers-of-one-elementary-system.pdf}{\textup{AP-007.34a}}}
+\newcommand{\law}{\ap{5b}{convolution-for-arbitrary-linear-systems}}
+\newcommand{\dual}{\ap{5a}{complementary-rows-on-the-physical-labels}}
+\newcommand{\samp}{\ap{5c}{primitive-products-at-every-depth}}
+\newcommand{\basics}{\ap{4b}{prime-volumes-on-the-full-word-space}}
+\newcommand{\cond}{\ap{29r}{conditional-factors-in-a-geometric-displacement}}
+\newcommand{\lat}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/44785f3a707855f4502136e1c27a9995870a2dd4/research/intrinsic-comparison/volumes-of-linear-systems.md}{\textup{AP-006.14c}}}
+\newcommand{\upp}{P_+}
+\newcommand{\low}{P_-}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\W}{\operatorname{wd}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ord}{\mathcal O}
+\newcommand{\Prb}{\mathbf P}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\vf}{v_{\rm out}}
+\newcommand{\smallp}{\mathfrak p}
+\newcommand{\rh}{\boldsymbol\rho}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\ddotm}{\mathbf m}
+\newcommand{\yyn}{\mathcal Y}
+\begin{document}
+\firstpage{AP-007.34m}{The supply of opposite words\\and relative heights}{%
+In a formula for the volume of imposed equations, we let a
+comparison on a separate register determine where the equations
+matter. The required number of opposite words drops by a factor
+equal to the mass of the positive relative heights. The result
+allows several such comparisons in one output matrix, with
+overlaps. For one comparison against a reference system we
+compute the answer at every supply, including below the threshold.
+The proofs apply to the geometric value and to each finite-place
+price before averaging.}
+
+\ntitle{A first example}
+
+Consider two independent normal variables $G$ and $X$ of
+positive variance. On the
+first register the two choices have heights $G$ and zero. On
+the second register impose equality between inputs of heights
+zero and $X$. Equality means that one variable must be available
+from both inputs. Its height is the smaller one,
+$\min(0,X)=-R$ with $R=(-X)_+$. Here $x_+=\max(x,0)$.
+
+Combine the first choice on the first register with this
+constrained input on the second. Allow also the zero choice
+with an unconstrained input of height zero. The ordinary volume
+is then
+\[
+           \E\max(0,G-R)
+            =\int_0^\infty \Prb(R\le u)\Prb(G>u)\dd u .
+\]
+The two-register calculation is elementary once the laws are
+known. We ask how to realize the answer on actual words, with
+the second register paired against a separate word on the
+opposite side of the observations.
+
+For one output, \old{} guarantees one opposite word.
+We will need only $\Prb(G>0)$ of a word on average. If both
+normal variables are centered and nondegenerate, this is half
+a word. At a smaller supply $\rho$ replace $\Prb(G>u)$ in the
+integrand by $\min(\rho,\Prb(G>u))$. This replacement gives
+the exact answer.
+
+\newpage
+\ntitle{What is being economized?}
+
+In a power with $j$ upper words and $k$ lower words we can
+use a pair in selected positions. Each pair takes one word
+on either side. An upper position without a pair uses the
+competing columns. A lower position without a pair uses the
+opposite inputs. The choice of positions is recorded at the
+observation sites. Neither of the two ends of the array is
+given that choice.
+
+The supply is $k/j$. Even when almost every position could
+use a pair, the value may require only a small supply. The
+calculation distinguishes three quantities.
+\begin{itemize}
+\item The supply counts all available lower positions.
+\item The number of pairs actually used in a term of the array
+can be smaller.
+\item At a given supply the volume is evaluated after
+subtracting the value of the available lower inputs.
+\end{itemize}
+With both variables centered in the first example, the event $G>0$ has probability $1/2$.
+The event $G>0,\ X\ge0$ has probability $1/4$. The supply
+cannot be reduced to $1/4$ without losing volume.
+
+\paragraph{The device in the proof.}
+In an auxiliary calculation put the equations on \emph{both}
+choices of the first register. Give the second choice a
+separate collection of lower words. They are used only in
+that calculation. After one cancellation every auxiliary
+output has a pair. It is then possible to permute the lower
+positions according to the first register, even though the
+permutation is unknown at the lower end. A conditional
+inequality for tensors proves the required lower bound.
+The price of the separate collection cancels.
+
+Sections~\ref{sec:joint}--\ref{sec:recover} prove the result
+with several groups in one output. Sections~\ref{sec:split}--%
+\ref{sec:threshold} give the exact formula for a comparison
+against a reference system. The last section explains the
+order of averaging and the remaining real estimate in \goal{}.
+
+\newpage
+\ntitle{Values and scores}
+
+An array is a tensor over $\Q$ with a point of the plane for
+each index. Group indices at the same point. Use a single
+planar price $\Pi$ throughout any calculation. It can be
+the geometric value, with the trivial absolute value on
+$\Q$, or a sample of the prices at a fixed prime $p$, with
+$\log|z|=-v_p(z)$. Here $v_p(p)=1$ and logs are natural.
+We recall the rules from \old{}, Section~2.
+
+Tensor products add in value. Applying a matrix at one
+point with entries of modulus at most one cannot increase
+the value. A shared tag on a set $S$ of points is a basis
+index taking the same value at each of them. As an independent
+factor with $b$ possible values it contributes $\W(S)\log b$,
+where
+\[
+           \W(S)=\sqrt{2\pi}\,\E\max_{s\in S}\xi\cdot s
+\]
+for a standard normal vector $\xi$ in the plane. This width
+is length on segments. A direct sum gives the summand tag
+to every point. If its terms have values $a_i$, its value
+at width $w$ is $w\log\sum_i e^{a_i/w}$. Use the maximum
+at width zero and value $-\infty$ for the zero tensor.
+Erasing the tags gives the same expression as an upper
+bound for ordinary addition.
+
+A score assigns a real number to each symbol of one index.
+In a power project to one score total per scored index,
+add their sum to $\Pi$ of the projection, maximize and take
+the limit per copy. Write $\Pi^*$ for this value. The rules
+still hold with scores carried along. A nonzero matrix entry
+$z$ from score $a$ to $a'$ is free when
+$\log|z|+a'-a\le0$. These assertions follow on fixed totals.
+Refining a total into any fixed number of symbol counts
+adds only polynomially many choices in the power.
+
+In particular, at a fixed finite format, a sum over $l$ possible
+count vectors gives an upper bound by the largest of the
+$l$ scored values plus $w\log l$. Conversely every local
+projection onto such counts has value at most the initial one.
+
+\newpage
+\ntitle{Words on two sides}\label{sec:words}
+
+Use $n$ letters per word, $a$ bits per letter and $D=2^{na}$
+words. A choice of coordinates identifies the letters with
+the $a$-bit strings. The word then has $a$ strings of $n$ bits
+each. A register is a specified part of the word. Separate
+registers together identify a word with an ordered pair of
+words on a product alphabet.
+
+The upper and lower points, called hubs, are
+$\upp=(0,h)$ and $\low=(0,-b)$, with $h,b\ge1$.
+The observation sites, called the cloud $\cC$, are
+$(s/\sqrt n,0)$ for a fixed finite set of nonnegative parameters
+including zero. Thus $w_n=\W(\cC)\to0$.
+Include all parameters in use.
+
+An ordinary upper input has its own choice of coordinates,
+one parameter $s_\nu$ per string and a shift $\beta$.
+For each word $x$ put a coefficient one at the following
+indices.
+\begin{itemize}
+\item Record $x$ at $\upp$.
+\item At the site of parameter $s$ record all strings with
+$s_\nu\ge s$. In particular the origin gets the whole word.
+Give the origin score
+$\beta-\frac{n\log2}{2\sqrt n}\sum_\nu s_\nu$.
+\end{itemize}
+An opposite input uses $\low$ and shift $-\beta$ with the
+same subtraction.
+
+In a list $L$ put each input in its own row at the hub.
+Keep an input tag throughout the cloud. A matrix on the
+left acts on the rows at the hub with the word unchanged.
+Thus a matrix $B$ gives coefficient $B_{ij}$ from input $j$
+to row $i$. Ordinary tests are lists with a matrix applied.
+When adjoining columns keep distinct tags in the cloud.
+
+A test on a register uses just its own bits. A product of
+tests on separate registers uses the full word. Take the
+Kronecker product of the matrices and add the scores. Each
+register may use its own coordinates in each column.
+
+\newpage
+\ntitle{Volume and relative height}\label{sec:vol}
+
+Fix a nonprincipal ultrafilter $\cU$ on word lengths and one
+choice of price for each $n$, common to the entire comparison.
+For an ordinary full rank test $T$ of $d$ rows on $D'$ words use
+\[
+ z_T(h)=\lim_{n\to\cU}\big(\Pi^*(T)-h\log(dD')\big),
+ \qquad v(T)=\lim_{h\to\infty}z_T(h),\qquad V(T)=d\,v(T).
+\]
+Use $b$ for a lower test. The centered values are bounded and
+nonincreasing by the pivot and transport bounds of \basics{},
+Sections~2--3. Empty rows contribute zero to $V$.
+A fixed score on a hub row adds that score once to $V$.
+
+We use the following facts on systems of equations.
+Given an input list $L$, equations $R$ and output map $J$,
+assume that the stacked matrix has full row rank. The system
+$A$ has output $Jx$ on $Rx=0$ with $x$ in the inputs. Its volume is
+\[
+                 V(A)=V\begin{pmatrix} R L\\ J L\end{pmatrix}
+                         -V(R L).
+\]
+Write $A\vee T$ for the sum of the allowed outputs, $A\wedge T$
+for intersection, and $A[c]$ for increasing all input shifts
+by $c$. The volume adds on direct sums and splits into the
+volume on projected rows and that of the other rows with
+the projected ones set to zero. It satisfies
+$V(A\vee T)+V(A\wedge T)=V(A)+V(T)$.
+See \lat{}, Section~3.
+
+For systems $H,Z$ with the same positive row count the
+\emph{relative height} $G=\xi_{H,Z}$ denotes a real random
+variable specified in law by
+\begin{equation}\label{eq:rel}
+           v(H\vee Z[-x])-v(H)=\E(G-x)_+,\qquad x\in\R .
+\end{equation}
+It is integrable. Its mean is $v(Z)-v(H)$.
+We identify comparable systems of equal volume, i.e. we
+work modulo zero distance as in \lat{}.
+In particular $\Prb(G>0)=0$ means $Z\subseteq H$ in this sense.
+
+\newpage
+On separate registers the product commutes in either argument
+with equations, images, sums and intersections. In particular
+\begin{equation}\label{eq:prod}
+ \begin{split}
+ v(Z\otimes A)&=v(Z)+v(A),\\
+ \operatorname{law}(\xi_{H\otimes A_{\rm ref},Z\otimes A})
+   &=\operatorname{law}(\xi_{H,Z})*
+                    \operatorname{law}(\xi_{A_{\rm ref},A}).
+ \end{split}
+\end{equation}
+The star denotes convolution, the law of a sum of independent
+variables. These are \law{}, Sections~1--3 and formula~(1),
+using \dual{} for complementary rows. The power bound needed
+there holds for the individual prices as explained in
+\samp{}, Section~2. We use \eqref{eq:prod} before averaging.
+
+\ntitle{Equations on one register}\label{sec:group}
+
+Use $D_1$ words on this register. Take a list $L$ of $s$ inputs,
+an $r$ by $s$ matrix $B$ of rank $r\ge1$, and an invertible
+matrix $U$ with
+\[
+                U=\begin{pmatrix}R\\J\end{pmatrix},
+       \qquad   U B\tp=\begin{pmatrix}0\\I_r\end{pmatrix}.
+\]
+Thus $R$ has $q=s-r$ rows. Use rational matrices throughout.
+The solutions of $Rx=0$ are $x=B\tp y$, with $y=Jx$. Let
+$A$ be the constrained system of Section~\ref{sec:vol}, and put
+\[
+          A_{\rm ref}=JL,\qquad F=BL^-,\qquad f_b=z_F(b),\qquad f=v(F)
+\]
+where $L^-$ is the list of opposites. We have
+\begin{equation}\label{eq:dual}
+                      A\subseteq A_{\rm ref},\qquad v(A)=-f.
+\end{equation}
+The identity is the complementary-row formula
+$V(RL)=V(UL)+V(F)$.
+
+At each word length assume an operation $(x,y)\mapsto x*y$
+on the register words, bijective in each argument with the
+other fixed. For each input at each parameter, the observation
+of $x*y$ must be a function of the two observations there.
+In common coordinates bitwise addition modulo two works.
+
+\newpage
+\ntitle{Pairing and permuting words}\label{sec:pair}
+
+Let $M_0$ be the largest observation parameter of $L$.
+Define $Y$ with one unit entry for every pair $x,y$ of register
+words and every row $\alpha\in\{1,\ldots,r\}$. Record
+$(\alpha,x)$ above and $(\alpha,y)$ below. Record $x*y$ at
+the origin and at parameter $M_0$, once if they coincide.
+Give the origin score $-M_0\log D_1/\sqrt n$.
+The row is absent from the cloud.
+
+By \old{}, Lemma~1,
+\begin{equation}\label{eq:pair}
+   \Pi^*(Y)\ge(h+b)\log(rD_1),\qquad
+                  L\otimes F\ \longrightarrow\ B\tp Y .
+\end{equation}
+The arrow means that maps in the cloud alone can produce this
+column, with either sign, for cost $O(w_n)$, also retaining
+the original columns if desired. Match the input tags, compute
+the observations of $x*y$ and send the missing strings to $M_0$.
+The score change pays for the wires. Erasing the input name
+gives the coefficients of $B\tp$. Thus the arrow still works
+after an upper row matrix and with a separate tensor factor.
+The value bound in \eqref{eq:pair} is exact. Send the two
+words from the origin to the hubs and send their product to
+$M_0$. The score cancels the last cost. The common row is
+an independent wire between the hubs.
+
+\begin{lemma}\label{lem:perm}
+Suppose an array $T$ carries a tag at the origin. Append
+$u$ copies of $Y$, permuting their lower slots as a function
+of that tag. The new scored value is at least
+\[
+                      \Pi^*(T)+u(h+b)\log(rD_1).
+\]
+The lower hub need not know the tag.
+\end{lemma}
+
+\begin{proof}
+This is the one-site case of \cond{}, Sections~1 and~5.
+For clarity we give its argument. Ignore the scores for now.
+Put two extra copies of the tag at the ends of a short
+segment of length $2\epsilon$ centered at the origin. This
+changes the value by at most $2\epsilon$ times the log tag size.
+
+\newpage
+Translate the whole inserted tensor so its lower site
+travels from the origin to $\low$ at parameter $t$ from
+zero to one. The initial tensor $T$ stays fixed. The value
+of the combined tensor is convex in $t$ by joint convexity
+in the positions. At zero the lower permutation can be undone
+for free. Its value is therefore the sum of the values of the
+two factors, with the short segment included.
+
+At small positive $t$ we can undo the permutation by sending
+the tag also to $t\low$. The cost is at most the increase
+in width of the segment times the log tag size, by ordinary
+copying. The width increase is $O_\epsilon(t^2)$, from the
+two distances to the ends. Translation leaves the separate
+values unchanged. Thus the right derivative of the combined
+value at zero is nonnegative. Convexity gives the lower bound
+at one. Send $\epsilon$ to zero.
+
+For scores take a power projected to any score totals on
+$T$. The whole sequence of tags at the origin controls the
+permutation of the inserted power. Apply the result there.
+The score of $Y$ is constant. Add scores and pass to the
+supremum per copy.
+\end{proof}
+
+\ntitle{One output matrix with several groups}\label{sec:joint}
+
+Take finitely many groups $g$. Each has its own data
+of Sections~\ref{sec:group}--\ref{sec:pair}. Write
+$L_g,B_g,R_g,J_g,A_g,A_g^{\rm ref},F_g,Y_g$ and $s_g,q_g,r_g,f_g$.
+Use $D_g$ words on this group's register. Each group can use
+its own splitting of the full word. Only the two registers
+\emph{within} the splitting must be separate.
+
+On the other register of $D/D_g$ words take two ordinary
+full rank tests $Z_g,H_g$ with $d_g\ge1$ rows. They can use
+many columns and different coordinates. Define
+\begin{equation}\label{eq:mass}
+ G_g=\xi_{H_g,Z_g},\qquad \mu_g=\Prb(G_g>0),\qquad
+                   l_g=d_g r_g .
+\end{equation}
+Only this one-dimensional law for each group is used.
+There is no joint probability assumption on the different groups.
+
+\newpage
+Use $m\ge1$ output rows and $m$ by $l_g$ matrices $C_g$.
+Let $W$ be an ordinary full rank test on the full word
+with $m$ rows. Assume it includes for each group the columns
+\begin{equation}\label{eq:ref}
+                    C_g(H_g\otimes J_g L_g).
+\end{equation}
+Zero columns can be omitted. An identical block can be used several
+times, since its cloud tags can be duplicated for cost $O(w_n)$.
+Every nonzero column in \eqref{eq:ref} has its stated scores
+and observations. There is no restriction on the other columns.
+
+Our goal is the volume per row
+\begin{equation}\label{eq:target}
+       \vf=v\left(W\vee\bigvee_g C_g(Z_g\otimes A_g)\right).
+\end{equation}
+Here a matrix means the image in the indicated output rows.
+An individual image can have deficient rank. The sum has full
+rank by the assumption on $W$.
+
+In ordinary matrices put
+\[
+           Q_g^Z=Z_g\otimes R_gL_g,\qquad
+           Q_g^H=H_g\otimes R_gL_g.
+\]
+Let $\cE$ have one column block $Z_g\otimes L_g$ for each
+group, with entries $Q_g^Z$ in that group's equation rows and
+$C_g(Z_g\otimes J_g L_g)$ in the common output rows. Include
+also $W$ in the output rows. Unspecified entries vanish.
+For example with two groups,
+\[
+ \cE=
+ \begin{pmatrix}
+   Q_1^Z&0&0\\
+   0&Q_2^Z&0\\
+   C_1(Z_1\otimes J_1 L_1)& C_2(Z_2\otimes J_2 L_2)&W
+ \end{pmatrix}.
+\]
+It has full row rank $\ell=m+\sum_g d_g q_g$. By projection
+and the product rule for equations,
+\begin{equation}\label{eq:v}
+                     m\vf=V(\cE)-\sum_g V(Q_g^Z).
+\end{equation}
+
+The inclusion of \eqref{eq:ref} is important. Where the second
+choice suffices, it supplies the unrestricted output in place
+of an output satisfying the equations. The proof uses the
+actual columns in a cancellation.
+
+\newpage
+\ntitle{How many lower words?}\label{sec:supply}
+
+Use $j$ upper slots, each with $mD$ symbols, and for group $g$
+use $k_g$ lower slots, each with $r_gD_g$ symbols. The array
+$\cD_{j,\kk}$, $\kk=(k_g)_g$, is the following sum.
+\begin{enumerate}
+\item Choose disjoint subsets $I_g$ of the upper slots.
+Choose $K_g$ in the $g$th lower list with $|K_g|=|I_g|$.
+Match these sets in increasing order for each $g$.
+\item On a matched pair put $-C_g(Z_g\otimes Y_g)$.
+Put $W$ on every unpaired upper position and $F_g$ on
+every unpaired lower position of group $g$.
+\item Use the tensor product of these factors and sum over
+the choices. Keep the sets as tags throughout the cloud,
+at neither hub.
+\end{enumerate}
+Here the minus sign multiplies coefficients. Put
+\begin{align*}
+ p_{j,\kk}(h,b)=\lim_{n\to\cU}\Big(
+     \Pi^*(\cD_{j,\kk})-jh\log(mD)
+                -\sum_g k_g b\log(r_gD_g)\Big).
+\end{align*}
+For a vector of nonnegative rational supplies
+$\rh=\kk/j$, $j>0$, set
+\begin{equation}\label{eq:power}
+ \Phi_{\rh}(h,b)=\lim_{u\to\infty}
+      \frac{p_{uj,u\kk}(h,b)}{uj},
+ \qquad
+       P(\rh)=\lim_{h,b\to\infty}\Phi_{\rh}(h,b).
+\end{equation}
+The limits will be justified below.
+
+\begin{theorem}\label{th:joint}
+For all these supplies,
+\[
+                 P(\rh)-\sum_g\rho_g f_g\le \vf .
+\]
+There is equality whenever
+\[
+                    \boxed{\quad \rho_g\ge
+                          \frac{l_g}{m}\Prb(G_g>0)
+                                \qquad\text{for all }g .\quad}
+\]
+\end{theorem}
+
+\newpage
+The largest required supply for a group is $d_g r_g/m$.
+A comparison on the other register can reduce it by any
+factor between zero and one. The event in
+\eqref{eq:mass} is defined by a volume of the two systems
+on that register alone. No row or word is presumed to
+carry a publicly readable event of that size.
+
+\paragraph{Example with many tests.}
+Take one constrained row and one output. On the other
+register let $Z$ be the zero height and $H$ the sum of the
+inputs with heights $X_1,\ldots,X_e$ on independent bits.
+The height of the sum is $\max_i X_i$. The $X_i$ can be
+independent centered nondegenerate normals, by the
+\ap{3b}{gaussian-physical-registers} word formula in one frame.
+Consequently
+\[
+                   \Prb(G>0)=\Prb(X_i<0\text{ for all }i)=2^{-e}.
+\]
+Thus an exponentially small fraction of opposite words suffices
+for this group. If $W$ consists just of the reference in
+\eqref{eq:ref} and the constraint is equality of a zero height
+and an independent centered normal, Section~\ref{sec:threshold}
+will show this fraction is necessary.
+
+\ntitle{The upper estimate}\label{sec:upper}
+
+The centered values are superadditive in the tuple $(j,\kk)$.
+Indeed concatenate two blocks. For each group require that
+the paired counts up to the upper and lower boundaries agree.
+This cloud restriction leaves exactly the tensor product by
+the matching convention. In particular one may append a lower
+position in group $g$ at centered value $f_{g,b}=z_{F_g}(b)$.
+Using only empty matchings gives
+\[
+                p_{j,\kk}(h,b)\ge j z_W(h)+\sum_g k_g f_{g,b}.
+\]
+
+\begin{lemma}\label{lem:upper}
+For every tuple, including $j=0$,
+\begin{equation}\label{eq:up}
+ p_{j,\kk}(h,b)\le
+ \frac jm\left(\ell z_{\cE}(h)-\sum_g d_gq_g z_{Q_g^Z}(h)\right)
+                   +\sum_g k_g f_{g,b}.
+\end{equation}
+Empty blocks are omitted in this and later sums.
+\end{lemma}
+
+\newpage
+\begin{proof}
+For $j=0$ there is equality. For $j>0$ start with $M\ge j$
+copies of $\cE$ and $k_g$ copies of $F_g$ for each group.
+Use \eqref{eq:pair} in the cloud on any chosen pairs in order.
+A converted column has zero entries in the equation rows and gives
+$-C_g(Z_g\otimes Y_g)$ in the output, since
+$R_g B_g\tp=0$ and $J_g B_g\tp=I$. Supply all alternatives by
+a direct sum on the cloud, at cost $O_{M,\kk}(w_n)$.
+This includes the choices of which positions to convert.
+
+
+Take large multiples of $(j,\kk)$, writing the same letters
+for these multiples. We can make
+\[
+             n_g=jd_gq_g/m,\qquad M=j+\sum_g n_g=j\ell/m
+\]
+integers. Require exactly $n_g$ unchanged columns of group $g$
+in the cloud, and $n_g$ equation rows from it above. Only
+unchanged columns of that group can supply these rows, so
+they must all do so. They give $Q_g^Z$ in those positions.
+The rest give $\cD_{j,\kk}$.
+
+Sort by the sets of equation positions at the cloud and upper
+hub, preserving order within each part. No lower permutation
+is needed. The sets give a shared tag of size
+$B_M=M!/(j!\prod_g n_g!)$. Consequently
+\begin{align*}
+ M\Pi^*(\cE)+\sum_g k_g\Pi^*(F_g)
+ \ \ge{}& \sum_g n_g\Pi^*(Q_g^Z)+\Pi^*(\cD_{j,\kk})\\
+         &+h\log B_M-O_{M,\kk}(w_n).
+\end{align*}
+Cancel the word dimensions and take the word limit.
+Stirling's formula gives
+\[
+ \frac{\log B_M}{j}=
+             \frac{\ell}{m}\log\ell-\log m
+                       -\sum_g\frac{d_g q_g}{m}\log(d_g q_g)+o(1)
+\]
+with zero terms omitted. This cancels the upper row dimensions.
+Divide by the multiplier and let it increase. Superadditivity
+bounds the centered value on the multiples below by the
+multiplier times the original one, proving \eqref{eq:up}.
+\end{proof}
+
+\newpage
+It follows that the limits in \eqref{eq:power} exist. For
+powers take the supremum by superadditivity. This also proves
+that the result depends only on the ratios. For heights, wire
+transport at the dimension of each hub gives monotone decrease
+of the centered value in each height. The joint limit is the
+infimum. The lower bound from $W$ and Lemma~\ref{lem:upper}
+give finite bounds. Taking the limits in \eqref{eq:up}
+proves the upper inequality in Theorem~\ref{th:joint}.
+
+Concatenating blocks also proves concavity in the vector of
+supplies on rational points, for $\Phi_{\rh}(h,b)$ and $P(\rh)$.
+Indeed one can realize any prescribed rational proportions of
+upper slots by taking suitable multiples of the blocks. The
+functions after subtraction of the corresponding lower prices
+are nondecreasing in each supply, by appending lower slots.
+
+\ntitle{An auxiliary system with both choices}\label{sec:aux}
+
+We prove the reverse inequality. Fix a group and temporarily
+omit $g$. Consider the ordinary array
+\begin{equation}\label{eq:X}
+        X=\begin{pmatrix}
+         Z\otimes R L &0\\
+         0&H\otimes R L\\
+         Z\otimes J L&H\otimes J L
+        \end{pmatrix}.
+\end{equation}
+The bottom block has $l=dr$ rows. Call them the $J$ rows.
+Give each a score $c\ge0$ at the upper hub large enough
+that $c\ge\log|C_{ij}|$ on all nonzero entries of $C$.
+In particular $c=0$ suffices for integral coefficients.
+
+\newpage
+Project \eqref{eq:X} onto the first two blocks of rows.
+When both blocks are set to zero the unscored output is
+\[
+             (Z\otimes A)\vee(H\otimes A)=(Z\vee H)\otimes A .
+\]
+This follows from the product rule for equations on separate
+registers. Write $T=Z\vee H$. By \eqref{eq:dual} and
+\eqref{eq:prod} the volume of $X$ including its scores is
+\begin{equation}\label{eq:Xvol}
+ V(X)=V(Q^Z_g)+V(Q^H_g)+l\big(v(T)-f+c\big).
+\end{equation}
+The $H$ columns in $X$ have their \emph{own} equations.
+If one put $H\otimes A_{\rm ref}$ directly in the last rows, the
+displayed product with $A$ would in general be lost.
+
+Restore the group indices. Write
+\[
+ \begin{split}
+ X_*&=\bigoplus_g X_g,\quad
+      s_*=\sum_g d_g(2q_g+r_g),\quad N=m+s_*,\\
+ E_*&=\cE\oplus\bigoplus_g Q_g^H,\quad
+      e_*=N-\sum_g l_g=m+2\sum_g d_gq_g .
+ \end{split}
+\]
+The two arrays have $s_*,e_*$ rows respectively. Combining
+\eqref{eq:v} and \eqref{eq:Xvol} gives
+\begin{equation}\label{eq:balance}
+ V(E_*)+\sum_g l_g\big(v(T_g)+c_g\big)-V(X_*)
+                         = m\vf+\sum_g l_g f_g .
+\end{equation}
+
+\ntitle{Choosing the two counts}\label{sec:counts}
+
+First assume $\Prb(G_g=0)=0$ for every group. Fix a positive
+integer $a_0$. Use
+\[
+                M=N a_0,\qquad u_g=l_g a_0 .
+\]
+The $u_g$ positions eventually occupied by the $J_g$ rows
+will each use a pair. We divide them into $k_g$ positions
+using $Z_g$ and $u_g-k_g$ positions using $H_g$.
+
+\newpage
+For a single group, in $T^{\otimes u}$ retain exactly $k$
+choices of $Z$ among the $u$ slots. Denote the projection by
+$T_{u,k}$. The count is read at the cloud. Choose $k$ so that
+in the word limit
+\begin{equation}\label{eq:trial}
+ \lim_{n\to\cU}\left(
+   \Pi^*(T_{u,k})-u h\log(dD/D_g)\right)
+                \ge u z_T(h)-h\log(u+1).
+\end{equation}
+The sum over $k$ costs at most the initial width times
+$\log(u+1)$, and that width tends to $h$. At fixed $u,h$ a
+maximizing count is constant on a set in $\cU$.
+This justifies the choice even at an individual finite place.
+
+If $h\to\infty$ and $h\log(u+1)/u\to0$, then
+\begin{equation}\label{eq:freq}
+                         k/u\to\mu=\Prb(G>0).
+\end{equation}
+Indeed, shift $Z$ by $x$ and keep the same trial. For positive
+$x$ this bounds $k/u$ above by the forward difference quotient
+of $z_{H\vee Z[x]}(h)$ at zero, up to $h\log(u+1)/(ux)$.
+For negative $x$ it gives a lower bound. Pass to large heights,
+then let $x$ tend to zero from both sides. By \eqref{eq:rel}
+the derivative is $\mu$, using the absence of an atom at zero.
+
+\ntitle{Interleaving the positions}\label{sec:inter}
+
+Use $M$ upper positions with $ND$ symbols each. In each
+position there are $s_*$ rows for $X_*$ and $m$ output rows.
+For group $g$ use two lower lists.
+\begin{itemize}
+\item The first has $k_g$ positions. These are the lower
+positions of $\cD_{j,\kk}$.
+\item The second has $u_g-k_g$ positions. Start with independent
+copies of $F_g$ in all of them.
+\end{itemize}
+We will use the second list only in the auxiliary argument.
+
+\newpage
+Choose any $j$ upper positions for $\cD_{j,\kk}$, using their
+original order and the full first lists. In every remaining
+upper position put $X_*$. Keep the set of output positions
+as a cloud tag. Above, the rows themselves distinguish the
+two parts. There is no additional tag at either hub.
+Sum over the sets and over $0\le j\le M$. Include the independent
+second lists. This defines $\cS$.
+
+Write $S_M$ for the word limit of
+\[
+             \Pi^*(\cS)-Mh\log(ND)
+                      -\sum_g u_g b\log(r_g D_g).
+\]
+For a fixed $j$, sorting at the upper and cloud sites factors
+out $M-j$ copies of $X_*$, leaving a shared tag of size
+$\binom Mj$ there. Its width tends to $h$. The whole format
+has width tending to $h+b$. Thus
+\begin{align}
+ S_M\le{}&
+        \sum_g(u_g-k_g) f_{g,b}+(h+b)\log(M+1)\notag\\
+   &+\max_j\left\{p_{j,\kk}+(M-j)z_{X_*}(h)
+                    -Mh\,\KL(j/M\Vert m/N)\right\}.
+ \label{eq:above}
+\end{align}
+Here
+$\KL(x\Vert y)=x\log(x/y)+(1-x)\log((1-x)/(1-y))$
+with zero terms omitted. The relative entropy comes from
+$\binom Mj (m/N)^j(s_*/N)^{M-j}\le
+ \exp(-M\KL(j/M\Vert m/N))$.
+The bound also proves finiteness from above. Keeping one
+placement and empty matchings proves finiteness from below.
+
+\ntitle{Two cancellations}\label{sec:cancel}
+
+In each upper position add $C_g$ times the $J_g$ rows to
+the output, for every $g$. This shear is allowed by the
+scores $c_g$. In the order of the four row blocks
+$R_g^Z,R_g^H,J_g,\text{output}$, the $Z_g,H_g$ columns
+of $X_g$ are now, omitting $g$ on the right,
+\[
+ \begin{pmatrix}Z\otimes R L\\0\\ Z\otimes J L\\ C(Z\otimes J L)\end{pmatrix},
+ \qquad
+ \begin{pmatrix}0\\ H\otimes R L\\ H\otimes J L\\ C(H\otimes J L)\end{pmatrix}.
+\]
+
+\newpage
+For the second column use also the negative of its last
+entry, in the output rows alone. This is available from the
+reference columns of $W$ by \eqref{eq:ref}. Merge the two
+cloud labels. The last entry cancels. Retain the original
+output columns separately as well.
+
+Use the first lower list of each group only with $Z$.
+The pairs from $\cD_{j,\kk}$ are called old. Permit new pairs
+from $Z$ columns of $X$ using the unpaired copies of $F$
+in that list. Require that old and new together use the whole
+list, in increasing order. On a new pair apply \eqref{eq:pair}.
+On erasing the distinction between old and new we get
+\begin{equation}\label{eq:cancel}
+ \begin{pmatrix}0\\0\\Z\otimes Y\\C(Z\otimes Y)\end{pmatrix}
+ +
+ \begin{pmatrix}0\\0\\0\\-C(Z\otimes Y)\end{pmatrix}
+ =
+ \begin{pmatrix}0\\0\\Z\otimes Y\\0\end{pmatrix}.
+\end{equation}
+Use the entire second lower list in order with chosen $H$
+columns, again applying \eqref{eq:pair}. The first cancellation
+has already removed their output entries. The result on an
+$H$ pair is just $H\otimes Y$ in the $J$ rows.
+
+\paragraph{Exact multiplicities.}
+We justify both cancellations together. Fix the final $Z$ and
+$H$ pair positions in every group and fix the remaining positions
+of unconverted columns and of $W$. Choose freely
+\begin{enumerate}
+\item which of the $Z$ pairs were old,
+\item which of the $H$ columns, converted or unconverted,
+use the negative reference term.
+\end{enumerate}
+The initial output positions are exactly the old pairs, the
+negative reference terms and the final $W$ positions.
+The initial lower positions of old pairs are their ranks among
+the $Z$ pairs of their group. Those ranks give the required
+old matching. All other first-list positions were available
+for the new $Z$ pairs.
+
+\newpage
+Thus each division occurs exactly once in $\cS$. When forming
+a negative reference term use only its prescribed copy of
+\eqref{eq:ref}. All choices have the same indices after erasing
+the initial placement and the two choices just specified.
+By multilinearity the two cancellations hold in each position.
+There is no division by a number of equal terms. The maps
+and all the choices cost $O_M(w_n)$ by \eqref{eq:pair}
+and the direct sum bound on the cloud.
+
+Project above onto exactly $u_g$ rows of type $J_g$ for each
+group, counting positions. The pairs already supply all of
+them. No unconverted $J$ entry can survive. All remaining
+positions give $E_*$, including the $Q^H_g$ columns retained
+from the second choice.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm,>=Latex]
+\foreach \x/\a in {1/Z,2/H,3/Z,4/Z,5/H,6/H,7/Z}{
+\node[circle,fill=mist,text=ink,minimum size=6mm] (u\x) at (\x,1.35){$\a$};}
+\foreach \x in {1,...,7}{
+\node[circle,fill=mist,text=ink,minimum size=6mm] (l\x) at (\x,0){\x};}
+\draw[sea,thick](u1)--(l1) (u3)--(l2) (u4)--(l3) (u7)--(l4);
+\draw[ink,semithick,dashed](u2)--(l5) (u5)--(l6) (u6)--(l7);
+\node[left,text=ink] at (.5,1.35) {$J$ rows};
+\node[below,text=sea] at (2.5,-.35) {first list};
+\node[below,text=ink] at (6,-.35) {second list};
+\end{tikzpicture}
+\end{center}
+
+Sort the $J$ positions by group at the cloud and the upper
+hub. Inside a group preserve their order, as in the figure.
+The $Z,H$ sequence is known in the cloud. The tensor there
+is $T_{u,k}$ with $u$ copies of $Y$ inserted and their lower
+positions permuted according to that sequence. Sorting the
+lower positions by reading the sequence at the lower hub
+would presume information absent there.
+Lemma~\ref{lem:perm} gives precisely the lower bound we need.
+
+\newpage
+\ntitle{Recovering the prescribed supplies}\label{sec:recover}
+
+For group $g$, Lemma~\ref{lem:perm} and \eqref{eq:trial}
+give, after centering by $u_g h\log(l_g D)+u_g b\log(r_g D_g)$,
+a lower bound for its contribution in the word limit equal to
+\[
+                  u_g\big(z_{T_g}(h)+c_g\big)-h\log(u_g+1).
+\]
+Here the upper alphabet of $T_g$ has size $d_gD/D_g$ and
+that of $Y_g$ has size $r_g D_g$. The remaining $e_*a_0$
+slots give $E_*$.
+The sorting in Section~\ref{sec:cancel} leaves a shared
+tag on the cloud and the upper hub, with the multinomial
+number of choices of sizes $e_*a_0,(u_g)_g$.
+These counts are proportional to the row dimensions.
+Thus the log tag size cancels the upper dimension differences
+up to $O(\log(M+1))$ by Stirling's formula. We obtain
+\begin{equation}\label{eq:below}
+ S_M\ge a_0 e_* z_{E_*}(h)
+      +\sum_g u_g\big(z_{T_g}(h)+c_g\big)-O(h\log(M+1)).
+\end{equation}
+
+Fix $b$, let $h$ increase and take $a_0$ so large at each
+height that $(h+b)\log(M+1)/M\to0$. Use a maximizing $j$
+in \eqref{eq:above}. Combining \eqref{eq:above} and
+\eqref{eq:below} gives
+\begin{align*}
+ \frac{p_{j,\kk}}{a_0}
+     +\frac{M-j}{a_0}z_{X_*}(h)
+     +\sum_g\left(l_g-\frac{k_g}{a_0}\right)f_{g,b}
+  \ \ge{}& e_*z_{E_*}(h)\\
+  &+\sum_g l_g\big(z_{T_g}(h)+c_g\big)\\
+  &+Nh\,\KL(j/M\Vert m/N)-o(1).
+\end{align*}
+The left side is bounded above by Lemma~\ref{lem:upper}
+and the ordinary bounds. Hence the relative entropy tends
+to zero and $j/M\to m/N$.
+
+\newpage
+By \eqref{eq:freq} the actual supplies approach
+$\sigma_g=l_g\mu_g/m$. Drop the nonnegative relative entropy.
+Using \eqref{eq:balance} and $j/a_0\to m$ gives
+\begin{equation}\label{eq:pre}
+ \frac{p_{j,\kk}}j-\sum_g\frac{k_g}j f_{g,b}\ge
+             \vf-\frac1m\sum_g l_g(f_{g,b}-f_g)-o(1).
+\end{equation}
+The second list is responsible for the difference between
+the two lower prices on the right. It disappears as $b$
+increases.
+
+Suppose first that every requested $\rho_g$ is positive and
+$\rho_g\ge\sigma_g$. Keep the rational fraction
+\[
+             \lambda=\min\left(\{1\}\cup
+                       \{\rho_g j/k_g:k_g>0\}\right)
+\]
+of the upper positions from this trial. Use supply zero in
+all groups for the remaining fraction. This means concatenating
+whole blocks after clearing denominators. Since $\lambda\to1$,
+the uniform bound from $W$ shows a loss at most $o(1)$ in
+\eqref{eq:pre}. Append lower positions to reach the prescribed
+supplies. After subtraction of their own prices this costs
+nothing. It follows that
+\[
+ \lim_{h\to\infty}\left(\Phi_{\rh}(h,b)-\sum_g\rho_g f_{g,b}\right)
+       \ge\vf-\frac1m\sum_g l_g(f_{g,b}-f_g).
+\]
+Now let $b$ increase. The joint limit in \eqref{eq:power}
+proves the assertion for these groups.
+
+If $\rho_g=0$ and $\mu_g=0$, the group can be deleted.
+Indeed $Z_g\subseteq H_g$ by \eqref{eq:rel} and
+$A_g\subseteq A_g^{\rm ref}$ by \eqref{eq:dual}. Its output is
+already contained in $W$ by \eqref{eq:ref}. There are no
+pairs of that group in the array.
+
+Finally lower each $Z_g$ by $\epsilon>0$ avoiding atoms of
+$G_g$ at $\epsilon$. The required fractions can only decrease.
+The old array dominates the new one. Let $\epsilon$ decrease
+to zero, using continuity of \eqref{eq:v} in the shifts.
+This proves Theorem~\ref{th:joint}, including ties.
+
+\newpage
+\ntitle{An exact formula at all supplies}\label{sec:split}
+
+Use one group and suppress $g$. Take $m=dr$, $C=I_m$,
+$W=H\otimes A_{\rm ref}$ with no additional columns.
+Choose $r$ columns of $B$ forming an invertible submatrix
+$B_{\mathcal I}$. Use
+\[
+          J=(B_{\mathcal I}\tp)^{-1}\operatorname{pr}_{\mathcal I},
+\]
+where $\operatorname{pr}_{\mathcal I}$ selects the entries of that
+ordered set of input indices. Thus $A_{\rm ref}=JL$ is the output
+obtained by imposing only those input conditions on $y$
+in $x=B\tp y$. The array $F$ still uses all inputs.
+
+Put $G=\xi_{H,Z}$ as before and
+\[
+        D_*=\xi_{A,A_{\rm ref}},\qquad
+        B_+(u)=\Prb(G>u),\qquad A_-(u)=\Prb(D_*\le u).
+\]
+$D_*$ measures the loss from the extra conditions. It is
+nonnegative, since $A\subseteq A_{\rm ref}$ gives
+$\E(-D_*)_+=0$ by \eqref{eq:rel} and the mean formula.
+
+\begin{theorem}\label{th:exact}
+For every nonnegative rational supply $\rho$,
+\begin{equation}\label{eq:exact}
+ \boxed{\displaystyle
+ P(\rho)-\rho f =
+ v(H)+v(A_{\rm ref})+\int_0^\infty A_-(u)\min\{\rho,B_+(u)\}\dd u .}
+\end{equation}
+This holds also for the continuous extension to real supplies.
+The ordinary volume loses exactly
+\[
+                 \int_0^\infty A_-(u)(B_+(u)-\rho)_+\dd u
+\]
+when realized with supply $\rho$.
+\end{theorem}
+
+Indeed the unrestricted volume is
+\begin{equation}\label{eq:full}
+        \vf=v(H)+v(A_{\rm ref})+\E(G-D_*)_+
+\end{equation}
+by \eqref{eq:rel} and \eqref{eq:prod}, taking the two variables
+independent. Reversing the arguments of a relative height
+negates its law by the mean formula and the rule for shifts.
+Integrating the interval between $D_*$ and $G$ gives the
+integral in \eqref{eq:exact} with $B_+$ in place of the minimum.
+
+\newpage
+\ntitle{Varying the price of selected inputs}\label{sec:tilt}
+
+For $x\ge0$ increase the score in $F$ on the selected inputs
+$\mathcal I$ by $x$. Write $F_x,f_x,P_x(\rho)$ for the resulting
+test, its volume per row and the centered limit. Thus
+$f_0=f$ and $P_0=P$ here. No score in $Y$ or $W$ changes.
+
+To apply Theorem~\ref{th:joint} to this array decrease the
+corresponding shifts of $L$ by $x$ and replace $H$ by $H[x]$.
+This leaves the reference columns unchanged, since $J$ uses
+only those inputs. The modified constrained system is
+\begin{equation}\label{eq:Ax}
+                   A_x=A\wedge A_{\rm ref}[-x].
+\end{equation}
+Indeed the selected conditions alone characterize membership
+in $A_{\rm ref}$, and the modified conditions imply the original ones.
+
+\begin{lemma}\label{lem:shift}
+The relative height $\xi_{A_x,A_{\rm ref}}$ has law $\max(D_*,x)$.
+Consequently
+\[
+               f_x=f+\int_0^x A_-(u)\dd u .
+\]
+\end{lemma}
+\begin{proof}
+For any real $t$ use the valuation of an intersection to write
+\[
+ v(A_x\wedge A_{\rm ref}[-t])=v(A_{\rm ref})-t-\E(\xi_{A_x,A_{\rm ref}}-t)_+ .
+\]
+By \eqref{eq:Ax} the left side equals
+$v(A\wedge A_{\rm ref}[-\max(x,t)])$. Substituting its expression
+proves
+\[
+  \E(\xi_{A_x,A_{\rm ref}}-t)_+
+           =(\max(x,t)-t)+\E(D_*-\max(x,t))_+ .
+\]
+The right side equals $\E(\max(D_*,x)-t)_+$, proving the law.
+The mean and \eqref{eq:dual} give
+$f_x-f=\E(x-D_*)_+$. Integrate the distribution function.
+\end{proof}
+
+The relative height of the comparison register has changed
+to $G-x$. Hence the sufficient supply for the new test is
+$B_+(x)$.
+
+\newpage
+Apply Theorem~\ref{th:joint}, using \eqref{eq:full} for
+the modified output and Lemma~\ref{lem:shift} for its
+opposite price. For $c_0=v(H)+v(A_{\rm ref})$ the result is
+\begin{align}
+ P_x(\rho)-\rho f\ &\le\
+ c_0+\rho\int_0^x A_-(u)\dd u
+            +\int_x^\infty A_-(u)B_+(u)\dd u
+                    =:U_x(\rho),\label{eq:tilt}\\
+ &\hspace{22mm}\text{with equality for }\rho\ge B_+(x).
+ \notag
+\end{align}
+The baseline $c_0$ is unchanged. For example, the last integral
+is $\E(G-\max(D_*,x))_+$ by independence.
+
+\paragraph{Variation in the two parameters.}
+For each rational $\rho$, the function $x\mapsto P_x(\rho)$
+is convex and nondecreasing. At finite format the score change
+is paid once per selected input in an unpaired lower slot.
+Resolve those counts separately in the powers defining the
+scored price. The price is a supremum of affine functions
+of nonnegative slope, with slopes per upper slot at most
+$\rho$. These properties pass through the limits.
+
+For fixed $x$, the function $\rho\mapsto P_x(\rho)$ is
+concave on nonnegative rational supplies. Thus it has a
+continuous extension for $\rho>0$. At zero the lower bound
+$P_x(\rho)\ge c_0+\rho f_x$ and the upper bound
+\eqref{eq:tilt} at every $y\ge x$ give continuity. Indeed take
+$\rho\downarrow0$ first with $y$ fixed, then $y\to\infty$.
+The extension at zero is $P_x(0)=c_0$, the reference volume.
+All the inequalities and the convexity in $x$ persist on
+passing to real supplies. Equality in \eqref{eq:tilt} extends
+to the threshold by continuity from above.
+
+\paragraph{Minimizing the upper bound.}
+For every $x\ge0$, $P_0(\rho)-\rho f\le U_x(\rho)$.
+Since $B_+$ decreases weakly, the infimum of $U_x(\rho)$
+is exactly the right side of \eqref{eq:exact}. Split the
+integral where the tail crosses $\rho$, allowing a split
+at zero or infinity.
+
+\newpage
+\ntitle{Attainment, including atoms}\label{sec:threshold}
+
+Fix $x\ge0$ and take $\rho=B_+(x)$. Then
+\eqref{eq:tilt} is an equality at every $y\ge x$. In particular
+the right derivative of $P_y(\rho)$ at $y=x$ is
+\[
+             A_-(x)(\rho-B_+(x))=0
+\]
+by right continuity. Convexity and monotonicity imply
+$P_0(\rho)=P_x(\rho)$. Thus the bound is attained at every
+supply in the range of $B_+$.
+
+By continuity it is attained also at all limits of those
+supplies. Above $B_+(0)$ it holds by Theorem~\ref{th:joint}.
+Each remaining gap in the closure of the range comes
+from a downward jump, with endpoint supplies $B_+(x)$ and
+$B_+(x-)$ for some $x>0$. Throughout this interval the
+right side of \eqref{eq:exact} is affine in $\rho$. The same
+$x$ minimizes $U_x(\rho)$ on the whole interval. Concavity
+of $P_0$ and attainment at both ends give equality throughout.
+This proves Theorem~\ref{th:exact}.
+
+\begin{corollary}\label{cor:critical}
+Write $\delta=\operatorname{ess\,inf}D_*$, the largest
+almost sure lower bound of $D_*$. The least sufficient supply
+in the continuous extension is exactly $B_+(\delta)$. At
+\emph{every} supply $\rho\le B_+(0)$ the value is unaffected
+by any fixed decrease of the scores of the selected inputs in
+unpaired lower positions.
+\end{corollary}
+
+\begin{proof}
+The integrand in the loss is zero almost everywhere if
+$\rho\ge B_+(\delta)$. For smaller supply it is positive on
+an interval to the right of $\delta$, by right continuity
+and $A_-(u)>0$ for $u>\delta$.
+
+Extend $P_x$ to $x<0$ by changing just those scores in the
+array. Convexity and monotonicity hold on the whole line.
+For $\rho=B_+(0)$ the right derivative at zero vanishes by
+the preceding calculation. For $0<\rho<B_+(0)$ a positive
+$x$ minimizes $U_x(\rho)$, so monotonicity gives
+$P_0(\rho)\le P_x(\rho)\le U_x(\rho)+\rho f=P_0(\rho)$.
+In either case convexity and monotonicity give constancy
+on the negative half-line. At supply zero there are no
+lower positions.
+\end{proof}
+
+For the continuous extension when $x<0$ use concavity on
+positive supplies, and sandwich at zero between the empty
+matching and the bound at $x=0$.
+
+\newpage
+\ntitle{Two readings of the formula}
+
+\paragraph{Scarcity and frequency.}
+The corollary has a statement about actual projections in
+powers. At any positive rational supply up to $B_+(0)$ give the
+selected unpaired inputs score change $-1$. Take trials
+approaching that price, resolving also the count of such
+inputs. Restoring the original scores improves each trial
+by exactly its count per upper position. Both limiting optimal
+values agree, so these frequencies tend to zero in the
+indicated limits.
+
+More explicitly, on the same finite formats the frequency
+is at most the difference of the two optimal values per
+upper slot plus the error of the trial at $-1$. The word,
+power and height limits of the difference are zero.
+This argument gives trials with vanishing frequency. It does
+not assert that one can delete the selected columns before the
+limits.
+
+\paragraph{Two centered normal variables.}
+In Section~1 take $G$ and $X$ standard normal. Write $\Psi$
+for the standard normal distribution function. For $u\ge0$,
+\[
+     A_-(u)=\Psi(u),\qquad B_+(u)=1-\Psi(u).
+\]
+For $0<\rho<1/2$ let $x=\Psi^{-1}(1-\rho)$.
+The exact answer above the reference volume is
+\[
+  \rho\int_0^x\Psi(u)\dd u
+           +\int_x^\infty \Psi(u)(1-\Psi(u))\dd u .
+\]
+For $\rho\ge1/2$ the answer is $1/(2\sqrt\pi)$.
+Indeed for independent standard normals $Z_1,Z_2$,
+integrating $\Psi(u)(1-\Psi(u))$ over the whole line
+gives $\E(Z_2-Z_1)_+=1/\sqrt\pi$ by integrating over
+$Z_1\le u<Z_2$. The integrand is even.
+
+The first factor of the integrand records the constraints
+on the paired register. The second records the comparison
+on the other register. A restricted supply caps exactly
+the second factor, even when both sets of measurements
+have nontrivial distributions.
+
+\newpage
+\ntitle{Averaging and scope}
+
+At a prime, take a common sample on the arrays at each word
+length. The conclusions apply to the expected prices by
+averaging the formulas \emph{after} evaluating each term on
+a joint limiting sample. In particular for Theorem~\ref{th:joint}
+one may choose supplies satisfying the thresholds almost
+surely. In Theorem~\ref{th:exact} one averages the entire
+integral. The two probabilities in it use the same limiting
+sample.
+
+Here are details. Use the countable table argument of
+\samp{}, Section~2 and \old{}, Section~18. Include integer
+heights, rational shifts needed for the relative heights,
+and the centered values for all fixed slot counts. These
+coordinates are measurable by the score formula. They are
+uniformly bounded at each fixed format of slots and heights,
+by the ordinary comparisons, the empty matching and the
+construction of Lemma~\ref{lem:upper} before amplification.
+Take the weak limit along $\cU$ in the product of those
+compact intervals. Every point in its support is realized
+along an ultrafilter on pairs of word lengths and samples
+projecting to $\cU$. Indeed each neighborhood has positive
+probability on a set of lengths in $\cU$, by testing a
+continuous nonnegative function supported there. Apply the
+proof along that ultrafilter. Extra real shifts are allowed
+in the proof, with the recorded values determining all
+relative height laws by continuity.
+
+For powers one may use factorial multiples, increasing
+to the supremum by superadditivity. The upper and lower
+bounds in Section~\ref{sec:upper} are uniform over samples at
+each fixed prime. The height limits are monotone with finite
+uniform bounds. Thus taking expectations at each word length
+first gives just the stated averaged values.
+
+The reduction in supply concerns the number of lower words
+needed to represent a volume. In particular the example of
+Section~\ref{sec:upper} uses other columns to make its
+comparison. This calculation neither bounds their real cost
+by the rank of the favorable part nor supplies simultaneous
+pairings of several groups on a \emph{single} upper slot.
+Those questions matter for the independent product degree
+of \goal{}.
+
+\end{document}
