@@ -50,3 +50,31 @@ replacement with integral maps in both directions would generate the
 same ideal over \(O\), contrary to nonprincipality. This is a
 common-presentation obstruction, not an obstruction to a locally free
 ideal or a named map between original receiver bands.
+
+## Unequal scores: two rank-one limitations over \(\mathbf Q\)
+
+At one grouped point the locally minimizing effective score is
+\(\min_i(\beta_i+v_p(v_i)\log p)\) with standard \(p\)-adic norms.
+Choosing a local pivot reduces the list to that effective singleton
+exactly by the weighted local maps above.
+
+1. For \(v=(2,1)\) with \(\beta=(0,\tfrac12\log 2)\), this score
+   is zero away from 2 and \(\tfrac12\log 2\) at 2. A single
+   nonzero rational column with one place-independent score
+   would have global score zero, as all but finitely many of its
+   valuations vanish. The value at 2 would then be an integral
+   multiple of \(\log 2\), a contradiction.
+2. For \(v=(4,1)\) with \(\beta=(0,\log 2)\), the readings can
+   be matched numerically at all finite places by the singleton
+   \(2\) at score zero. But a common forward map to score zero has
+   the form \(w=4a+b\) with \(|a|_p\le1\) and \(|b|_p\le1/2\) for
+   every prime. Thus \(a\in\mathbf Z\) and \(b=0\). The reverse map
+   to the original score-zero column \(4\) would require
+   \(4/w\in\mathbf Z\), leaving only \(w=\pm4\), not the matching
+   singleton \(\pm2\). The numerical equality therefore does not
+   give a common pair of score-dominated rational maps.
+
+These are two different failures: no common numeric singleton in
+the first example and no common pair of the specified maps in the
+second. They do not exclude other presentations, moving sites, or
+changing the test; no original native marks enter either example.

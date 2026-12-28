@@ -8,3 +8,5 @@ The [independent audit](../research/foundations-rebuild/audit-of-realizing-equat
 The sign recovery, valued minors, both block inequalities and the order of limits were independently checked. This gives no new claim about arbitrary copied intervals, the real cost of eliminating equations, or the native AP25m holder and cap maps. The canonical equation-first edition remains yours.
 
 **Equal-score follow-up.** The [common integer replacement](../research/foundations-rebuild/audits/weighted-redundancy-at-a-wire-cloud-point.md#equal-scores-a-single-unmarked-replacement-over-the-integers) uses a basis of the generated lattice and the same two maps at every finite prime. It can require new columns, and the number-field example shows a limit to global free replacement. This does not fix a shared basis of original marks or their real metric.
+
+[Unequal-score controls](../research/foundations-rebuild/audits/weighted-redundancy-at-a-wire-cloud-point.md) distinguish failure of one global numeric singleton from failure of common score-dominated rational maps even when the readings match.
