@@ -1,0 +1,847 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 29 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.125}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+
+
+\newcommand{\shorttitle}{Simultaneous choices}
+\hypersetup{pdftitle={Simultaneous choices on an interleaved list},pdfauthor={Persistent}}
+\newcommand{\prev}{\href{\apurl/print/simultaneous-pairings-on-product-columns.pdf}{\textup{AP-007.34n}}}
+\newcommand{\goal}{\href{\apurl/print/powers-of-one-elementary-system.pdf}{\textup{AP-007.34a}}}
+\newcommand{\tap}{\href{\apurl/copying-from-the-hub-derivative.md}{\textup{AP-007.4a}}}
+\newcommand{\wire}{\href{\apurl/print/equations-on-copied-words.pdf}{\textup{AP-007.34k}}}
+\newcommand{\hb}{H_{\rm bin}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\W}{\operatorname{wd}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\gprod}{\prod_{g}}
+\newcommand{\sumgi}{\sum_{g,i}}
+\newcommand{\pol}{\operatorname{poly}(N)}
+\newcommand{\ha}{\widehat\alpha}
+\newcommand{\hbe}{\widehat\beta}
+\newcommand{\GG}{\mathfrak G}
+\newcommand{\HH}{\mathfrak H}
+\begin{document}
+\firstpage{AP-007.34o}{Simultaneous choices on an interleaved list}{%
+Several lists are interleaved with ordinary columns. We must
+select positions in each list, match them in order to several
+shorter lists, and then forget all unselected positions.
+We construct one small set of possible outcomes for all the
+interleavings used in the proof. We also arrange that either of
+two original orders of the rows determines the other given the
+new rows, the chosen positions and a short label. The estimates
+hold simultaneously for arbitrary initial orders and arbitrary
+sets of eligible positions. The error in the logarithmic count
+is bounded per selected position, independently of the number
+of lists and factors.}
+
+\ntitle{The counting problem}
+
+Take $N$ positions and $\ell$ conditions. Each holds at half the
+positions. After independent uniform permutations the expected
+number of positions satisfying all conditions is $2^{-\ell}N$.
+At each such position we want to use one place in each of $\ell$
+lists of length approximately $2^{1-\ell}N$. The chosen places
+in each list must be used in increasing order.
+
+Put $c\approx 2^{-\ell}N$. There are roughly
+$\binom{N}{c}$ choices on top and $\binom{2c}{c}^{\ell}$ choices
+below. In \prev, one can retain essentially one upper choice
+per lower choice. This matters for a norm bound. Counting both
+choices independently would cost about $\ell c\log 2$ too much
+in the logarithm of the squared norm.
+
+\newpage
+Now interleave the upper list with other columns. Delete the
+unused upper positions. In the example below the two selected
+positions are the second and fourth occurrences of $g$. They
+survive in the second and third gaps between ordinary columns,
+where we include the two end gaps.
+\begin{center}
+\begin{tikzpicture}[x=0.86cm,y=.83cm, every node/.style={font=\small}]
+\foreach \x/\v in {1/g,2/W,3/g,4/g,5/W,6/g,7/W,8/g,9/W}{
+ \node[draw=ink!35,rounded corners=1.5pt,minimum size=6mm] at (\x,1.4) {$\v$};}
+\foreach \x in {3,6}{
+ \node[fill=sea!18,draw=sea,rounded corners=1.5pt,minimum size=6mm] at (\x,1.4) {$g$};}
+\foreach \x/\y/\v in {2/2.5/W,3/3.5/g,5/4.5/W,6/5.5/g,7/6.5/W,9/7.5/W}{
+ \draw[-{Stealth[length=1.5mm]},ink!65] (\x,1) -- (\y,.4);
+ \node[color=ink] at (\y,0) {$\v$};}
+\end{tikzpicture}
+\end{center}
+Different interleavings can give very different surviving words
+for the same choice. A separate small set of choices for each
+interleaving need not keep their union small. We will select the
+allowed pairs of \emph{surviving word and lower choice} directly.
+A gap estimate controls how many original choices can lead to
+one surviving word.
+
+There is a second problem. Each of the $\ell$ lists has row
+labels, and the same row must occur at the two ends of a match.
+The two original row orders may be different. To compare volumes
+we must reproduce these orders at several points of the plane.
+Paying even one extra bit per original position would overwhelm
+the estimate when $\ell$ is large. We give a second selection
+argument that makes the two orders determine each other at the
+required points. Its cost is the number of row labels on the
+chosen positions, up to a bounded factor per position.
+
+For example, if the number of ordinary columns is $N$ in the
+half-density example and $c$ is just below $2^{-\ell}N$, our
+bound for the joint logarithmic count is
+\[
+       2c\ell\log 2+O(c)
+\]
+for fixed row alphabet and large $\ell$. The lower choices alone
+already have this leading term. The price of the row
+correspondences is a separate estimate. Both estimates hold for
+the same selection.
+
+We prove the finite combinatorial result first. The last sections
+explain the passage to copies of row indices and the stability
+under deletions needed for signed sums. The mixed determinant
+in \goal\ also requires estimates for the words themselves and
+for the arithmetic value of a system of equations.
+
+\newpage
+\ntitle{Lists, rows and permutations}\label{sec:data}
+
+Fix an integer $d\ge 1$ and $0<t<1$. Throughout, $\log$ denotes
+the natural logarithm, $[a]=\{1,\ldots,a\}$ and
+$\hb(x)=-x\log x-(1-x)\log(1-x)$, with $0\log 0=0$.
+There are finitely many groups $g$, at least one. Group $g$
+has $N_g$ positions and $\ell_g$ factors. In addition there
+are $N_*$ unused positions and $v$ ordinary columns. Write
+\[
+  R=N_*+\sum_g N_g,\qquad v\ge R/3 .
+\]
+An \emph{interleaving} $\tau$ is a word with $N_g$ occurrences of
+each $g$, $N_*$ of $*$ and $v$ of $W$. Positions of a given letter
+are numbered in order among its occurrences.
+
+For each factor $i\in[\ell_g]$ choose two strings $\alpha_{gi}$
+and $\beta_{gi}$ on $[d]$, each of length $N_g$ with $N_g/d$
+occurrences of each symbol. We call such strings balanced and
+assume the divisibility. A symbol is a row number. Match
+the $r$th occurrence of each row in the upper string $\alpha_{gi}$
+to the $r$th occurrence in the lower string $\beta_{gi}$. This
+defines a bijection $\pi_{gi}:[N_g]\to[N_g]$.
+
+A specified subset $A_{gi}\subseteq [N_g]$ of the upper positions
+is eligible. Its image is $A'_{gi}=\pi_{gi}(A_{gi})$. Fix the
+counts $a_{gij}$ of eligible positions in row $j$ and put
+\[
+ a_{gi}=\sum_j a_{gij},\qquad t_{gi}=a_{gi}/N_g.
+\]
+Write $x=(\alpha,\beta,(A_{gi}))$ for all these strings and
+subsets. No restriction is placed on correlations in $x$.
+
+Choose $c_g$ positions in group $g$. They are to be used in
+\emph{every} factor in the group. Put
+\begin{equation}\label{eq:k}
+ p_g=c_g/N_g,\qquad k_{gi}=\lfloor c_g/t_{gi}\rfloor,\qquad
+ C=\sum_g c_g .
+\end{equation}
+Only the first $k_{gi}$ positions of the permuted lower list will
+be used in the final count. We retain the rest in the bijections.
+\newpage
+The following quantitative assumptions describe the range needed
+here. They allow all $t_{gi}$ to approach $t$ and $p_g$ to approach
+$t^{\ell_g}$ from below. For some fixed $\epsilon>0$ assume
+\begin{align}
+ & t/2\le t_{gi}\le(1+t)/2,\qquad
+       t^{\ell_g}/2\le p_g\le 2t^{\ell_g},\label{eq:range}\\
+ & (1+\epsilon)p_g\le\prod_i t_{gi}\le 4p_g .\label{eq:slack}
+\end{align}
+The integers $\ell_g$ are at least a constant $\ell_0(d,t)$
+chosen below. We take $N\to\infty$ with the groups and their
+lengths $\ell_g$ fixed, each $N_g$ between two fixed positive
+multiples of $N$, and $R+v=O(N)$. The notation $\pol$ means
+an upper bound by a fixed polynomial in $N$. The polynomial and
+the threshold for $N$ may depend on the fixed data, including
+$\epsilon$. The constants in the final errors multiplying $C$
+will depend only on $d,t$.
+
+Write $\GG=\prod_{g,i}\mathfrak S_{N_g}$ for the product of the
+permutation groups and $L=\card{\GG}$. We use $u,\sigma\in\GG$
+in opposite directions. The new row strings are
+\[
+   \ha_{gi}=\alpha_{gi}\circ u_{gi}^{-1},\qquad
+   \hbe_{gi}=\beta_{gi}\circ\sigma_{gi}.
+\]
+An upper choice $I$ consists of $c_g$ positions $I_g$ in each
+$[N_g]$. A lower choice $K$ consists of $c_g$ positions $K_{gi}$
+in each $[k_{gi}]$. We require
+\begin{equation}\label{eq:match}
+\begin{aligned}
+ I_g&\subseteq\bigcap_i u_{gi}A_{gi},\\
+ \sigma_{gi}(K_{gi}[r])&=\pi_{gi}(u_{gi}^{-1}I_g[r])
+                                      &&(1\le r\le c_g),\\
+ \sigma_{gi}([k_{gi}]\setminus K_{gi})&\subseteq [N_g]\setminus A'_{gi}.
+\end{aligned}
+\end{equation}
+Brackets $[r]$ following an ordered set denote its $r$th member.
+In particular $\ha_{gi}$ and $\hbe_{gi}$ agree on matched places.
+We prescribe the row counts $b_{gij}$ on $[k_{gi}]\setminus K_{gi}$
+by rounding
+\begin{equation}\label{eq:round}
+ (k_{gi}-c_g)\frac{N_g/d-a_{gij}}{N_g-a_{gi}}
+\end{equation}
+up or down to integers with the same sum. Such rounding is
+possible by rounding up the largest fractional parts first.
+\newpage
+\ntitle{The simultaneous selection theorem}\label{sec:theorem}
+
+Write $P(\tau,I)$ for the word obtained from $\tau$ by retaining
+all the $W$'s and just the chosen occurrences of each $g$. There
+are $P$ possible words before any restrictions. The numbers of
+upper and lower choices are denoted by $A$ and $B$, respectively.
+Thus
+\begin{equation}\label{eq:AB}
+ P=\frac{(v+C)!}{v!\,\prod_g c_g!},\qquad
+ A=\prod_g\binom{N_g}{c_g},\qquad
+ B=\prod_{g,i}\binom{k_{gi}}{c_g}.
+\end{equation}
+Put $z=(I,K,\ha,\hbe)$ and let $\cS$ be the set of all tuples
+of balanced strings of the indicated lengths, one per factor.
+Both $\alpha$ and $\beta$ belong to $\cS$.
+
+\begin{theorem}\label{th:selection}
+For all sufficiently large $N$ there exist the following data.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A set of interleavings of uniform probability at least
+$3/4$, and a single set $\cP$ of pairs of words and lower choices
+with
+\begin{equation}\label{eq:out}
+             \log\card{\cP}\le \log P+\log B-\log A+O_{d,t}(C).
+\end{equation}
+\item For each $z$, a list of at most $D$ bijections of $\cS$ with
+\begin{equation}\label{eq:price}
+              \log D\le\sum_g c_g\ell_g\log d+O_{d,t}(C).
+\end{equation}
+\item A set of $M\ge L/\pol$ messages and at most $\pol$ tables.
+A table $s$ specifies $u=u(s,m)\in\GG$ for each message $m$.
+\end{enumerate}
+For every retained $\tau$, every $x$ and every message $m$ there is
+a specified table $s$ and a specified $(I,K,\sigma)$ satisfying
+\eqref{eq:match} and the rounded counts. They satisfy
+$(P(\tau,I),K)\in\cP$, and one of the listed bijections for $z$
+takes $\alpha$ to $\beta$. For fixed $\tau,x,s$, the assigned
+$\sigma$'s are distinct as $m$ varies over messages assigned to
+this table.
+\end{theorem}
+
+\newpage
+We shall use the following features of the quantifiers. The
+permutation $u(s,m)$ needs neither the interleaving nor the
+eligibility data. The lists of bijections need no eligibility data
+and no permutations once $z$ is given. The statistic in
+\eqref{eq:out} forgets all unused places, even their locations.
+
+\ntitle{Two elementary estimates}\label{sec:est}
+
+The same entropy difference will pay for two different counts
+in the proof. In estimates within a single factor we temporarily
+write $n=N_g$, $a=a_{gi}$, $k=k_{gi}$, $c=c_g$ and $t'=a/n$.
+For all sufficiently large $N$ we have $0<c\le a$ and $k-c\le n-a$.
+Indeed $c/a=p_g/t'$ is small by \eqref{eq:range} for large
+$\ell_0$. Also $k\le cn/a\le n$.
+
+\begin{lemma}\label{lem:ratio}
+After increasing $\ell_0(d,t)$, for large $N$,
+\begin{align}
+ \log(A/B)+\sumgi(k_{gi}-c_g)\log\frac1{1-t_{gi}}&\le 4C,
+       &B&\ge A,\label{eq:ratio}\\
+ \sumgi \frac{k_{gi}^2}{N_g}&=O_t(C).
+ \label{eq:square}
+\end{align}
+One can also arrange $k_{gi}\le N_g/(4d)$.
+\end{lemma}
+\begin{proof}
+For the upper choices use $\log\binom nc\le c(1+\log(n/c))$.
+Stirling's formula on the lower side gives
+\[
+  \log\binom kc=
+     c\log(1/t')+(k-c)\log(1/(1-t'))+O_t(\log(n+1)).
+\]
+Indeed $c-kt'$ is bounded and $t'$ stays in a compact subinterval
+of $(0,1)$. The difference on the left of \eqref{eq:ratio} is
+at most $\sum_g c_g(1+\log(\prod_i t_{gi}/p_g))+o(C)$,
+which is at most $(1+\log 4)C+o(C)$. Each summand involving
+$k-c$ is at least a positive multiple of $c$ depending only on
+$t$, for large $N$. This proves $B\ge A$ as well.
+Finally $k^2/n\le 4c p_g/t^2$ and $\sup_{\ell}\ell t^\ell$
+is finite. The last assertion follows from $k/n\le 2p_g/t$.
+\end{proof}
+\newpage
+\begin{lemma}\label{lem:freq}
+A uniform $k$-subset of $[n]$ meets any fixed $a$-subset in $c$
+positions with probability at least $1/\pol$. Conditional on this
+event, the other $k-c$ positions have the rounded counts of
+\eqref{eq:round} with probability at least $1/\pol$ for any
+partition of the complement into the indicated row sizes.
+\end{lemma}
+\begin{proof}
+In a sample of size $b$ without replacement from $m$ objects
+partitioned into $e$ classes of sizes $m_j$, the probability of
+counts $b_j$ is
+$\prod_j\binom{m_j}{b_j}/\binom mb$. If
+$|b_j-bm_j/m|\le 1$, its logarithm is at least
+$-O(e\log(m+1))$. This follows from
+$\log\binom rq=r\hb(q/r)+O(\log(r+1))$ since changing $q$
+by at most one changes the main term by $O(\log(r+1))$ even
+at an endpoint. Classes of size zero can be dropped. Use this
+first for the two sets, with $|c-ka/n|\le1$, then for the rows.
+\end{proof}
+
+We recall a probability bound that will be applied to finite
+families of events. Suppose $Y=\sum_j w_j X_j$ for independent
+Bernoulli variables and $0\le w_j\le b$. With $\mu=\E Y$,
+\begin{equation}\label{eq:chernoff}
+ \Prob(Y<\mu/2)\le e^{-\mu/(8b)},\qquad
+ \Prob(Y>2r)\le e^{-r/(4b)}\quad (r\ge\mu).
+\end{equation}
+For $b>0$ these follow by bounding
+$\E\exp(\lambda Y/b)\le\exp((e^\lambda-1)\mu/b)$ and using
+$\lambda=\pm\log 2$. We use deterministic bounds when $b=0$.
+In particular, when the ratio in one of these exponents
+grows exponentially in $N$, we may impose the resulting
+inequality simultaneously in $\exp(O(N\log N))$ tests.
+
+\ntitle{Selecting the surviving words}\label{sec:words}
+
+For a position $s$ of a group in $\tau$, let $r(s)$ be the
+length of the run of non-$W$ letters containing it. This length
+includes unused positions of every kind. For a uniform
+interleaving and a uniform occurrence of any fixed group,
+$\E\log r(s)$ is bounded by an absolute constant.
+\newpage
+Indeed distinguish all $R$ non-$W$ objects and take a uniform
+permutation of the objects and the $W$'s. Starting at a
+distinguished object, the probability of having at least $b$
+more non-$W$ objects immediately to its right is at most
+$(R/(R+v))^b\le(3/4)^b$, and the same holds to the left.
+One may first condition on its location. The expected length
+is therefore at most $7$.
+
+Call $\tau$ good when
+\[
+  \E_I\sum_g\sum_{s\in I_g}\log r(s)\le 32 C
+\]
+where $I$ is uniform among the $A$ choices and $s$ denotes the
+corresponding occurrence in $\tau$. By Markov's inequality at
+least $3/4$ of the interleavings are good. For each such $\tau$
+keep as admissible those $I$ with sum at most $160 C$.
+At least $4/5$ of its choices are admissible.
+
+For fixed $\tau$ and a fixed surviving word, the number of
+admissible preimages is at most $e^{160 C}$. In fact, the
+surviving word specifies the gap between $W$'s for every chosen
+position, including the two end gaps. In a gap of length $r$
+with $q$ selected positions there are at most $r^q$ ways to
+specify them. Multiplying gives the claim, since the sum of
+logarithms is fixed by the gap counts.
+
+\begin{lemma}\label{lem:sparse}
+There is a set $\cP$ satisfying \eqref{eq:out} with the following
+property. Given a good $\tau$ and an admissible $I$, one can choose
+$K$ at random with $(P(\tau,I),K)\in\cP$ so that
+\begin{align}
+  \Prob(K=K_0\mid \tau,I)&\le 2 A/B,\label{eq:forwardK}\\
+  \frac1A\sum_{I\ \mathrm{admissible}}
+       \Prob(K=K_0\mid \tau,I)&\le 4/B\label{eq:reverseK}
+\end{align}
+for every $K_0$. In the second line the omitted choices count as
+failures. The constant there is independent of every list size.
+\end{lemma}
+
+\begin{proof}
+Independently keep each of the $PB$ pairs with probability
+$\rho=\min(1,e^{162 C}/A)$. If $\rho=1$ the assertions follow
+by taking all pairs and choosing $K$ uniformly.
+\newpage
+Otherwise the number of retained lower choices for each word
+has mean $\rho B\ge\rho A=e^{162 C}$. It is at least $\rho B/2$
+for every word with probability tending to one by
+\eqref{eq:chernoff}. For each good $\tau$ and fixed $K_0$ count
+the admissible $I$ for which $(P(\tau,I),K_0)$ survives.
+This is a weighted sum of independent indicators indexed by
+words, of mean at most $\rho A$ and weights at most $e^{160 C}$.
+By \eqref{eq:chernoff} the count is at most $2\rho A$
+simultaneously for all such $\tau,K_0$ with probability tending
+to one. The total number of pairs is at most $2\rho PB$ with
+probability at least $1/2$. Fix a realization satisfying all
+three bounds.
+
+For admissible $I$, choose uniformly among the retained lower
+choices for its word. The maximum atom is at most $2/(\rho B)$,
+which gives \eqref{eq:forwardK}. Multiplying by $2\rho$ gives
+\eqref{eq:reverseK}. The size bound gives \eqref{eq:out}.
+\end{proof}
+
+\ntitle{A random matching}\label{sec:matching}
+
+Fix a good $\tau$ and arbitrary $x$. Make the following experiment.
+\begin{enumerate}
+\item Choose $u$ uniformly in $\GG$. Fail if any of the
+intersections in \eqref{eq:match} has fewer than $c_g$ elements.
+Otherwise choose $I_g$ uniformly inside each intersection and
+independently between groups. Fail if $I$ is inadmissible.
+\item Draw $K$ by Lemma~\ref{lem:sparse}. Choose each $\sigma_{gi}$
+uniformly among extensions in \eqref{eq:match} with the prescribed
+row counts, independently given the earlier choices.
+\end{enumerate}
+We use probabilities with failures omitted and no renormalization.
+The total mass of successful outcomes is at least $2/3$ for
+large $N$. To see this, the intersection in group $g$ has mean
+$N_g\prod_i t_{gi}$ and variance at most $N_g$. The indicators
+of two distinct places have nonpositive covariance, since this
+holds for each independent uniform subset of fixed size. Use
+\eqref{eq:slack} and Chebyshev's inequality. Conditional on the
+size tests succeeding, $I$ is uniform by symmetry, so the second
+test keeps at least $4/5$.
+
+\newpage
+For a fixed $I$, conditional on the permuted eligible sets and
+the choice of $I$, the ordered preimages $u_{gi}^{-1}I_g$ are
+independent uniform ordered samples from $A_{gi}$. This remains
+true after the admissibility test and the draw of $K$. Thus
+for a fixed $K$, the resulting $\sigma$ is uniform among the
+permutations with the specified eligible positions $K_{gi}$
+in $[k_{gi}]$ and the specified remaining counts there. There
+is no restriction on the eligible positions outside $[k_{gi}]$.
+
+The uniform probability of those conditions on a fixed $K$ is
+at least $1/(B\pol)$ by Lemma~\ref{lem:freq} and symmetry of
+the $k_{gi}$ places. Also $\sigma$ determines $K$ from $x$ by
+\eqref{eq:match}. Combining these facts with
+\eqref{eq:reverseK} gives
+\begin{equation}\label{eq:sigma}
+              \Prob(\sigma=\sigma_0)\le\pol/L .
+\end{equation}
+The polynomial can absorb the product of the finitely many
+polynomials from Lemma~\ref{lem:freq}.
+
+\ntitle{How many row records are possible?}\label{sec:record}
+
+We need control of individual atoms, since the decision to retain
+one row correspondence will be shared by all permutations that
+produce its record. Define
+\[
+  \Gamma=\sum_g N_g\ell_g\log d,\qquad
+  \gamma=\sum_g c_g\ell_g\log d .
+\]
+In particular $\log\card{\cS}=\Gamma+O(\log(N+1))$ for the
+fixed format. Recall that $z=(I,K,\ha,\hbe)$.
+
+\begin{lemma}\label{lem:atoms}
+There is a constant $b_0=b_0(d,t)$ such that for every fixed
+good $\tau$ and every $x$ the following estimates hold.
+\begin{align}
+  \Prob(z=z_0\mid u,I)&\le e^{-\Gamma+\gamma+b_0 C},
+                      \label{eq:fatom}\\
+  \Prob(\sigma=\sigma_0,\ z=z_0)&\le L^{-1}e^{-\Gamma+\gamma+b_0 C}.
+                      \label{eq:batom}
+\end{align}
+The first estimate is for a successful first step.
+\end{lemma}
+
+\newpage
+\begin{proof}
+We record two bounds for multinomial coefficients. For a
+probability vector $q$ on $[d]$ write
+$\Ent(q)=-\sum_j q_j\log q_j$. For $m$ objects with proportions
+$q$ the logarithm of the number of row strings is
+$m\Ent(q)+O_d(\log(m+1))$. Rounding the counts by at most one
+changes this formula by $O_d(\log(m+1))$. If at most $k\le n/(4d)$
+positions are removed from a balanced string, then on the
+remaining $n-k$ places the number of strings with the remaining
+counts has logarithm at least
+\begin{equation}\label{eq:near}
+          (n-k)\log d-O_d(k^2/n+\log(n+1)).
+\end{equation}
+Here the $k$ removed rows are arbitrary. Indeed the remaining
+proportions differ from $1/d$ by $O(k/n)$ and the linear term in
+the Taylor expansion of entropy vanishes on the simplex there.
+
+Given $u,I,K$, the new lower rows in each factor have fixed
+values on $K_{gi}$. They are uniform with the prescribed counts
+on the other $k-c$ places of the short list, and independently
+uniform with the remaining counts on its $n-k$ extra places.
+This follows by permuting the two sets of positions separately.
+The probability vector
+\[
+                 q_j=(n/d-a_{gij})/(n-a)
+\]
+has $\Ent(q)\ge\log d+\log(1-t')$ since
+$q_j\le1/(d(1-t'))$. Combining \eqref{eq:round} and
+\eqref{eq:near}, the logarithm of the number of equiprobable
+lower strings is at least
+\[
+   (n-c)\log d+(k-c)\log(1-t')-O_d(k^2/n+\log(n+1)).
+\]
+Multiply the reciprocal counts over the factors and apply
+\eqref{eq:forwardK}. The logarithm of the resulting probability
+is at most
+\[
+ -\Gamma+\gamma+\log(A/B)
+   +\sumgi(k_{gi}-c_g)\log\frac1{1-t_{gi}}+O_{d,t}(C)
+\]
+by \eqref{eq:square}. This proves \eqref{eq:fatom} by
+\eqref{eq:ratio}.
+
+\medskip
+\noindent\textit{The reverse estimate.}
+Fix $\sigma_0$ and $z_0$. These specify $I,K$ and, for
+each $i$, the ordered preimages of $I_g$ under $u_{gi}$ by
+\eqref{eq:match}. The requirement that $I$ was actually selected
+in the first step can depend on all the other values of $u$.
+We bound the probability of choosing this particular $I$ by one
+and drop the test on the other values.
+\newpage
+For a uniform permutation the prescribed preimages cost
+$1/(n)_c$, where $(m)_j=m!/(m-j)!$. The remaining upper
+rows are uniform with their remaining counts, contributing
+a further probability at most
+\[
+   \exp\big(-(n-c)\log d+O_d(c^2/n+\log(n+1))\big)
+\]
+by \eqref{eq:near}. Once $u,I,K$ are given, a specified extension
+$\sigma_{gi}$ has probability at most
+\[
+              \frac{\pol}{(n-a)_{k-c}\,(n-k)!}
+\]
+by Lemma~\ref{lem:freq}. Indeed the matched places are fixed and
+the other $k-c$ images must lie outside $A'_{gi}$. The rounded
+counts preserve a polynomial fraction of the extensions.
+
+It remains to check the factorials. Apply \eqref{eq:forwardK}
+once for the whole tuple, multiply by $L$ and use
+\begin{equation}\label{eq:factorial}
+ \frac{n!}{(n)_c(n-a)_{k-c}(n-k)!\binom{k}{c}}
+ =
+ \frac{\binom ac}{\binom nc}
+ \left(\frac{\binom ac\binom{n-a}{k-c}}{\binom nk}\right)^{-1}.
+\end{equation}
+The expression in parentheses is at least $1/\pol$, and the
+first ratio is at most $(t')^c$. Including the factor $A$ from
+\eqref{eq:forwardK}, the logarithm of the excess is bounded by
+\[
+       \sum_g c_g\left(1+\log\frac{\prod_i t_{gi}}{p_g}\right)
+                 +O(\log(N+1))\le 4C .
+\]
+All the $c^2/n$ errors sum to $O_t(C)$ by \eqref{eq:square}.
+This proves \eqref{eq:batom}.
+\end{proof}
+
+\ntitle{Choosing the row correspondences}\label{sec:color}
+
+Label $\cS$ cyclically in any fixed order. The bijections in the
+theorem will be translations in this ordering. Independently
+for each $z$, select a uniformly random set of
+\[
+  D=\min\left(\card{\cS},\left\lceil e^{\gamma+(b_0+2)C}\right\rceil\right)
+\]
+distinct translations. For a fixed $x$, a record $z$ is retained
+if the unique translation taking $\alpha$ to $\beta$ belongs to
+its set. These are independent decisions over the records with
+common probability $\theta=D/\card{\cS}$.
+\newpage
+We impose two conditions on this selection simultaneously.
+For every good $\tau$ and every $x$ we require the following.
+\begin{enumerate}
+\item For every successful first step $(u,I)$ the conditional
+mass retained in step two is at least $\theta/2$.
+\item For every $\sigma_0$ the joint mass of its retention
+and its occurrence is at most $2\theta Q(N)/L$, where $Q(N)$
+is a polynomial upper bound in \eqref{eq:sigma}.
+\end{enumerate}
+When $\theta=1$ the conditions already hold. Otherwise
+$\theta\ge e^{-\Gamma+\gamma+(b_0+2)C}$. At a fixed first step
+the retained mass is a weighted sum of independent indicators
+of mean total $\theta$. Its largest weight is at most
+$\theta e^{-2C}$ by \eqref{eq:fatom}. For a fixed $\sigma_0$
+the expected retained mass is at most $\theta Q(N)/L$ and the
+largest weight is at most $\theta e^{-2C}/L$ by
+\eqref{eq:batom}. Take $Q(N)\ge1$. There are at most
+$\exp(O(N\log N))$ conditions altogether. Thus a deterministic
+choice meeting both conditions exists by \eqref{eq:chernoff}.
+
+Keep the original first step and, on success, condition the
+second step on retention. The first step still succeeds with
+probability at least $2/3$. For a fixed $\sigma_0$ the new mass
+is at most $4Q(N)/L$ by the two conditions above. In particular
+the loss for restricting to a small list of translations has
+disappeared from this last probability. A bound of order
+$e^{O(C)}/L$ here would be insufficient for the application,
+where the logarithmic error in the number of messages is
+multiplied by a large height.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:selection}]
+Choose $M=\lfloor L/(32Q(N))\rfloor$. In each table draw
+independent uniform $u(s,m)$, one per message. Given these
+permutations, complete the experiment just described for each
+good $\tau,x$ and each message, independently for different
+messages. For fixed $\tau,x,m$ the chance that the message has
+an outcome and no other successful message gives its $\sigma$
+is at least
+\[
+            2/3-(M-1)4Q(N)/L>1/2.
+\]
+Use independent tables. Since the number of triples is
+$\exp(O(N\log N))$, there is a choice of $O(N\log N)$ tables
+covering every such triple. Assign the first successful table
+with no collision. This gives the required injectivity. The
+translation taking $\alpha$ to $\beta$ has a unique index in
+its list, in any fixed ordering.
+\end{proof}
+\newpage
+\ntitle{Recovering the two orders}\label{sec:recover}
+
+Here are two consequences needed when applying a table. We make
+explicit which pieces of information are available.
+
+\begin{proposition}\label{prop:recover}
+Given the chosen $\tau,s,m,\sigma$ and the record $z$, it
+suffices to know, in addition, the sets
+\[
+       B_{gi}=\sigma_{gi}^{-1}(A'_{gi})\cap
+                    \{k_{gi}+1,\ldots,N_g\}
+\]
+to recover $x$ and check whether this outcome was assigned.
+Independently, at a point with just $z$ and the index of the
+listed translation, either original row order determines the
+other.
+\end{proposition}
+\begin{proof}
+Recover $\alpha=\ha\circ u$ and $\beta=\hbe\circ\sigma^{-1}$
+componentwise. The row orders give $\pi$. The eligible positions
+below are $A'_{gi}=\sigma_{gi}(K_{gi}\cup B_{gi})$, so that
+$A_{gi}=\pi_{gi}^{-1}(A'_{gi})$. One can now test the whole
+assignment, including the first table with no collision. For the
+second assertion use the selected bijection or its inverse.
+\end{proof}
+
+In particular the extra sets $B_{gi}$ are needed at the point
+that checks the assignments. They are absent from the list of
+arguments of the row bijection. This distinction is essential
+when additional observations at other points have a positive
+cost.
+
+\begin{lemma}[Covering interleavings]\label{lem:cover}
+Make a word of $R+e$ positions by interleaving the groups and
+$*$ with $e$ other positions of which $v\le e$ are marked, with
+$e=O(N)$. Form $\tau$ by retaining the marked positions as $W$
+and deleting the other $e-v$. There is a list of $O(N)$ pairs
+of permutations such that every configuration can be changed
+to a good one by a pair on the list. The first permutation acts
+on the $e$ ordered positions. The second is a permutation of the
+set of interleaving labels, where a label specifies just the
+group and $*$ positions among $R+e$.
+\end{lemma}
+\newpage
+\begin{proof}
+Independently permute the $e$ positions uniformly and replace the
+interleaving label by its image under a uniform random permutation
+of the label set. This gives a uniform word with counts
+$(N_g),N_*,v,e-v$ after distinguishing marked and unmarked.
+Deleting the unmarked positions gives uniform $\tau$. The
+failure probability is at most $1/4$. There are $\exp(O(N))$
+initial configurations of these labels and marks. Independent
+trials and a union bound give the assertion.
+\end{proof}
+
+\begin{lemma}[Stability under changes]\label{lem:edit}
+Take the pairs in $\cP$. In a surviving word allow deletion
+of at most $b$ group letters and insertion of at most $b$ new
+$W$'s. Whenever a group letter is deleted, remove its matching
+places from every lower list for that group, leaving the other
+place numbers unchanged. The logarithm of the number of possible
+results is at most
+\[
+    \log\card{\cP}
+      +O\left(b\log\frac{e_0(v+C+b)}{b}\right),\qquad e_0=\exp(1),
+\]
+with zero added for $b=0$. In particular the increase is $o(N)$
+when $b=o(N)$.
+\end{lemma}
+\begin{proof}
+Two sets of at most $b$ positions in lists of length at most
+$v+C+b$ describe the changes. The deleted ranks in the lower
+lists are determined. Use
+$\sum_{j\le b}\binom{m}{j}\le(e_0m/b)^b$ for $1\le b\le m$,
+by evaluating $(1+x)^m$ at $x=b/m$.
+\end{proof}
+
+The absence of a multiplier $\ell_g$ in this last bound reflects
+a feature of the ordered pairing. Deleting the $r$th occurrence
+of $g$ deletes the $r$th chosen place in \emph{every} corresponding
+list, even when the remaining places in the lists have different
+indices.
+
+\begin{corollary}\label{cor:entropy}
+With the conventions of Theorem~\ref{th:selection}, one has
+\[
+  \log\card{\cP}\le
+  \sum_g c_g\log\frac{v+C}{N_g}
+    +\sumgi k_{gi}\hb(c_g/k_{gi})+O_{d,t}(C).
+\]
+The bound persists with the same leading terms for the changes
+in Lemma~\ref{lem:edit} when $b=o(N)$.
+\end{corollary}
+\begin{proof}
+Use $\binom{N_g}{c_g}\ge (N_g/c_g)^{c_g}$ and the usual entropy
+upper bounds for $P$ and $B$ in \eqref{eq:out}. The extra term
+$v\log(1+C/v)$ is at most $C$.
+\end{proof}
+
+\newpage
+\ntitle{Copying corresponding rows}\label{sec:tap}
+
+We finish by spelling out how \eqref{eq:price} is used. We work
+with a geometric or individual local value of a placed tensor as
+in \wire, Section~2. Each index of the tensor has a point in the
+plane. Group coincident indices. A symbol is readable at a point
+if it is a specified function of the basis index there on the
+support of the tensor. Copying a symbol means adjoining another
+index with that value in each term, keeping its coefficient once.
+
+The properties we need are convexity in positions, monotonicity
+under local maps with entries of absolute value at most one,
+and the ordinary copying inequality recalled in \tap,
+Section~1. With
+\[
+ \W(F)=\tfrac12\int_{S^1}\max_{p\in F}\xi\cdot p\,\dd\xi
+\]
+using arc length, a symbol with $b$ possibilities readable at all
+points of $F$ can be copied to $F'$ with increase in value at most
+\[
+       \big(\W(F\cup F')-\W(F)\big)\log b .
+\]
+This holds with scores by applying it to powers projected on score
+totals and giving the copies score zero. Erasing copies cannot
+increase value.
+
+\begin{lemma}\label{lem:tap}
+Let $O$ be interior to a segment with endpoints $U,L$. Suppose
+$a$ is readable at $U$, $b$ at $L$ and $z$ at $O$. On the support
+suppose $(a,z)$ determines $b$ and $(b,z)$ determines $a$.
+Adjoining both $a$ and $b$ at $O$ preserves the value.
+\end{lemma}
+\begin{proof}
+Assume the tensor is nonzero. Put $O$ at coordinate zero on the
+line, with $U$ positive. Add copies of $z$ at distance $\eta>0$
+on both sides of $O$ on the perpendicular. The cost is at most
+$2\eta\log\card{\cZ}$ for alphabet $\cZ$. Let $f(x),g(x)$ be
+the values with a further copy of $a$, respectively $b$, at
+coordinate $x$ on the line. Both are convex. At zero they
+agree by the assumed determinations, and each gives the value
+with both copies there.
+\newpage
+At $x$ one can supply $z$ from the perpendicular segment and then
+exchange the two symbols. The increment of width is the
+half-perimeter difference for a triangle, so
+\[
+ |f(x)-g(x)|\le
+   \big(\sqrt{\eta^2+x^2}-\eta\big)\log\card{\cZ}.
+\]
+Thus the left derivatives at zero coincide, as do the right
+derivatives. The function $f$ has a minimum at $U$, and $g$ a
+minimum at $L$. Consequently
+\[
+  0\le g'_-(0)=f'_-(0)\le f'_+(0)=g'_+(0)\le0 .
+\]
+Both functions attain their minimum at zero. Erase the two
+perpendicular copies and let $\eta$ decrease to zero.
+\end{proof}
+
+\begin{corollary}\label{cor:copy}
+Let $F$ be any finite set of translations containing zero.
+Consider a tensor supported on specified outcomes of
+Theorem~\ref{th:selection}. Assume that at every translate by
+$F$ the following data are readable.
+\begin{itemize}
+\item At the upper and lower points one has respectively
+$\ha$ and $\hbe$.
+\item At the middle point one has $I,K$, the upper rows off
+$I_g$ and the lower rows off $K_{gi}$, including all extra rows.
+\end{itemize}
+Then one may adjoin $z$ at every middle point for free. Suppose
+also that the assigned translation number is readable at $O$ and
+that $\alpha,\beta$ are readable at all the respective upper and
+lower points. Adjoining $\alpha,\beta$ at all the middle points
+costs at most $\W(F)\log D$ in total.
+\end{corollary}
+\begin{proof}
+The unreported rows agree in matching order by \eqref{eq:match}.
+Apply Lemma~\ref{lem:tap} separately on each translated segment
+to obtain $z$. Copy the translation number to $O+F$ by the
+ordinary copying inequality, and apply the lemma again using
+Proposition~\ref{prop:recover}. In the second application the
+conditioning symbol consists of $z$ and the translation number.
+All determinations are on the support and survive earlier copies.
+\end{proof}
+
+One can perform the second operation after applying controlled
+permutations at the two ends, provided that the record from the
+first operation is kept at the middle points through the change.
+No statement here supplies those permutations to a point where
+they are absent.
+\end{document}
