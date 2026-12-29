@@ -58,3 +58,5 @@ The copied message refund applies to the actual zero-score lower symbol \((\sigm
 Take the word limit first at fixed format, then large \(N\) and the two high hubs in the order of the companion absolute comparison. The leading paid transfer per slot is \(w\log2/2\), attaining its independent geometric lower bound on this exact fixture. This is a geometric signed transfer, not uncharged phase information, arbitrary unequal reads, a zero-width derivative, or a method for the additional all-name word-name synchronism. Independent checks of the combinatorial coverage, atomic symbol law and physical signed coefficient identity; no Lean compilation.
 
 Exact finite template and sign checks: `node computations/support/sparse-half-signed-template.js`.
+
+The [all-name held-word tape boundary](all-name-held-word-tape-boundary.md) now measures the extra original-name resource exactly to leading order in a literal-block, cut-local implementation. It also gives an actual ordered-rank fallback; neither is a sharp net geometric transfer on the original all-name actor.
