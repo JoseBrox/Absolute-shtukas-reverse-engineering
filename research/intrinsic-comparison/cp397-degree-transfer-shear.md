@@ -55,3 +55,57 @@ An [exact rank replay][replay] checks the projected binomial blocks for distinct
 
 [bounded]: cp397-symmetric-occupation-rees.md
 [shear]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L430-L455
+
+## 4. Nonlinear resets on one common occupation carrier
+
+There is a second, independent cost obstruction which does not assume a linear or constant occupation scale. Work in a common ordinary symmetric carrier with arbitrary degree/copy multiplicities; write \(D\) for the degree and copy, of degree \(N=N(D)\). On it the monomial occupations are uniform compositions conditional on \(D\), hence exchangeable in a primitive basis. Suppose a proposed model of the normalized one-digit period ladder uses monotone jumps \(F_e(D,J)\), \(J\) the occupation of its marked primitive direction, with total squared norm tending to one. The following test assumes:
+
+1. Matched periods have the same reduced marked line in these same degree blocks and their actual local pairing tends to one (as in the [source period ladder][ladder]). Hence the pairing sandwich implies that \(\|F_e-F_0\|_2\to0\) on the shared occupation law for each fixed \(e\).
+2. At the early period, \(k\ge2\) independent primitive input directions have the same conditional laws and their generic pairwise crosses tend to zero; they can be placed in one primitive frame.
+3. The actual Rees lattice of the right probe \(B_e F_e\) is invariant under the literal cap-preserving representative change \(u\mapsto u+7^m v\), with fixed \(m>0\). The source admits unbounded fixed \(B_e\) in this test: for unit-normalized band profiles on the ladder, take \(B_e=7^e\sqrt{\log(8/7)}\) under the one-digit stairs, with the same \(7^4\)-uniform sample and fixed \(m=4\). Assume the relevant largest degree is subexponential in \(h\) (or the weighted rounding error below tends to zero).
+
+These are assertions about one proposed occupation implementation, not deductions from a successful scalar comparison in some other model. By condition 2 and conditional Jensen, \(\mathbb E[(\mathbb E[F_0\mid D])^2]\le1/k+o(1)\), applying Jensen to the mean of the \(k\) actual independent probes. Condition 1 then gives
+\[
+           \mathbb E\operatorname{Cov}(F_0,F_e\mid D)
+                     \ge 1-\frac1k-o(1).
+\]
+For \(i\le j\), expand the transformed monomial of occupation \(j\). The \(i\)-occupation term has coefficient \(7^{m(j-i)}\binom ji\). Literal Rees invariance therefore forces
+\[
+  0\le F_e(D,j)-F_e(D,i)
+      \le \frac{m(j-i)+v_7\binom ji+1}{h B_e}.
+\]
+The extra one is the floor error. By Legendre's formula the binomial valuation is at most \(\lfloor\log_7 N\rfloor\) when \(N\ge1\) (there is no nontrivial inequality at \(N=0\)). Write \(\eta_e(D)=(\lfloor\log_7 \max(N,1)\rfloor+1)/(hB_e)\). For two independent conditional copies of \(J\), the covariance identity as one half the expectation of the product of differences, and monotonicity of \(F_0\), give
+\[
+ \operatorname{Cov}(F_0,F_e\mid D)
+ \le \frac{m}{h B_e}\operatorname{Cov}(F_0,J\mid D)
+      +\eta_e(D)\sqrt{\operatorname{Var}(F_0\mid D)} .
+\]
+Under condition 3 the last term tends to zero after averaging. Thus the **early** occupation charge satisfies
+\[
+   \frac1h\mathbb E\operatorname{Cov}(F_0,J\mid D)
+               \ \ge\ \frac{B_e}{m}\left(1-\frac1k-o(1)\right).
+\]
+Since \(e\) is arbitrary, this charge cannot remain bounded on a common carrier satisfying all three conditions. The estimate allows nonlinear monotone resets and different degree/copy jumps, and does not compare a small error in the transported score to an unbounded occupation by an invalid Cauchy–Schwarz argument.
+
+There is an exact Archimedean meaning as a **relative** metric charge. In the actual adapted base frame change one auxiliary Hermitian norm by multiplying the marked direction length by \(\exp(\sigma)\) and each of the other directions by \(\exp(-\sigma/(r-1))\), leaving the determinant unchanged. The factorial factors in the ordinary symmetric-power monomial norms agree in the two metrics and cancel in their difference. Exchangeability and \(\sum_iJ_i=N\) give the entire measured height difference divided by \(h\) as \(\sigma r/(r-1)\) times the left-hand charge. The two measured costs cannot both stay bounded. This does **not** by itself claim their absolute height in either one fixed metric, cancellation of monomial factorial terms for nonlinear \(F_0\), or equality with the source \(H_\Lambda\). Cross-degree transports without shared residue occupations are outside this bound.
+
+[ladder]: cp397-odd-quotient-flags.md#6-a-coherent-period-ladder-obstructs-a-fixed-euclidean-gram-chart
+
+## 5. Intrinsic integral carry lattices at subexponential degrees
+
+There is a basis-independent integral way to record the characteristic-seven carries, unlike taking the packed monomial subspace in §1. It is also too small a change to alter the normalized pairings in the bounded-degree regime of the earlier construction.
+
+Write \(\Lambda=\operatorname{Sym}^N_R R^r\) over the actual DVR at 7. The ideals \((7,X_1^{7^j},\ldots,X_r^{7^j})\) are stable under integral changes of basis, by the characteristic-seven freshman's dream. In degree \(N\), sufficiently high powers of such an ideal, divided by their common power of 7, give the lattice with monomial exponents
+\[
+  \Gamma_j=\sum_\alpha 7^{-Q_j(\alpha)}R X^\alpha,\qquad
+  Q_j(\alpha)=\sum_i\left\lfloor\frac{\alpha_i}{7^j}\right\rfloor .
+\]
+Indeed, in an ideal power of exponent \(t\ge\lfloor N/7^j\rfloor\), the \(X^\alpha\) coefficient of least valuation uses \(Q_j(\alpha)\) of the nonconstant generators, and \(t-Q_j(\alpha)\) copies of 7. Normalize by the common scalar \(7^{q_j}\), \(q_j=\lfloor N/7^j\rfloor\); the interleaving depth is at most \(r-1\), since \(0\le q_j-Q_j(\alpha)\le r-1\).
+
+One may combine any subset of the levels once each. The combined monomial exponent is \(-\sum_jQ_j(\alpha)\), and normalization by \(7^{\sum_jq_j}\) gives interleaving depth at most \((r-1)\lfloor\log_7 N\rfloor\) for \(N\ge1\). This combined lattice is also stable under integral changes of basis: a multinomial term with nonnegative flow matrix \(A\), row masses \(\alpha\) and column masses \(\beta\), has valuation
+\[
+    \sum_{j\ge1}\big(Q_j(\alpha)-Q_j(A)\big).
+\]
+Here \(Q_j(A)\) sums the floors of the individual entries; at each level it is at most both the row and column floor sums. In particular the valuation covers \(\sum_{j\ {\rm selected}}(Q_j(\alpha)-Q_j(\beta))\), as required for lattice inclusion. Taking all levels gives the ordinary divided-power lattice up to \(7\)-adic units, by Legendre's formula. Arbitrarily repeated weighted levels are not included in this stability assertion.
+
+This is a pairing-level estimate, not just determinant proximity. After undoing the harmless scalar, suppose \(\Lambda\subseteq\Gamma\subseteq7^{-s}\Lambda\). The same inclusions hold after either actual real Rees move, by applying the inclusions on all step intersections and summing their shifts. On the quotient of any nested pair of left flag steps the relative index of the two induced lattices is between zero and \(s\) times the quotient rank, both before and after the move. Thus its change in the signed Rees pairing is at most \(s\) times the rank times the absolute left jump. Common scalars cancel from the moved-versus-unmoved quotient. For a finite direct sum of degree slices with normalized rank, the error after division by \(h\) is bounded by the maximum \(s/h\) times the rank-averaged absolute left jump. At fixed \(r\), subexponential maximum degree, and bounded normalized left norm, this goes to zero. This applies in particular to the \(N\le h^2\) construction; replacing the ordinary lattice by these coherent carry lattices or divided powers does not change its limiting pairing. It does not rule out a genuinely different cross-degree transport or a change of filtration jumps, and does not use a general height bound for those other constructions.
