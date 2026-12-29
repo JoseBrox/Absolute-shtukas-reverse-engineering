@@ -49,6 +49,14 @@ For an exact named example take \(E_2=E_0+E_1\) in the additive depth-two residu
 
 There is also a whole-generic test for complete **boxed** profiles. If the boxed complete concatenated profile had full norm, the [translation absorption bound][absorb] applied to the information of its determining residue tuple would give inner product at least its total profile mass \(3N\) with \(J\). Its putative norm \(\sqrt{3N}\) and \(\|J\|=\sqrt\gamma\) contradict Cauchy–Schwarz. Thus a complete boxed full norm also detects the missing triple uniformity. This argument permits narrower profiles with smaller profile mass and is not a no-go for arbitrary selected sheet supports, enlarged samples or untested comparison problems.
 
+For the literal Latin example, the grouped first-probe obstruction survives **a single selected sheet** of the third slot, as long as that nonzero profile is admissible for the right move. Fold the third right to its low window and replace it by the same-right-pairing box point. Its input is a function of the uniform tuple \((E_0,E_1)\). The [information inner-product rule][mass] gives the generic product with \(U=\mathcal I(E_0,E_1)\) as the exact positive profile mass, so the local pairing is positive by the sandwich. The separate first information probes remain zero by pairwise independence. This assertion concerns the deterministic Latin third variable, not every nonuniform coupling or every choice of first-profile restrictions.
+
+The entropy gap in the full-box argument also admits a finite exact bound. If a fibre has \(m\) atoms and the target count is \(D=p^{12}\), write \(m=bD+r\), \(0<r<D\). Entropy is maximized among integer counts when they are \(b,b+1\), giving
+\[
+  \gamma\le \log m-\frac{(D-r)b\log b+r(b+1)\log(b+1)}m<\log D
+\]
+with \(0\log0=0\). Filling the same three complete boxes on the original finite packet cannot make the grouped first probe arbitrarily exact merely by choosing a different pairwise independent coupling within that fixed sample.
+
 **Provenance.** Native-bridge constructed the reversible mixed-depth packets and heterogeneous full-norm argument; exchange-audit independently checked the full-norm steps, fixed-place sums and the actual information first-sum obstruction. The [replay][replay] checks digit bijections, sign and mixed-depth tables at all four old odd primes and rational score controls. We checked source lemma hypotheses; no new Lean compilation is claimed.
 
 [two]: cp397-joint-two-slot-three-prime-comparison.md
@@ -64,5 +72,6 @@ There is also a whole-generic test for complete **boxed** profiles. If the boxed
 [add]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FiltrationCone/LocalPairing.lean#L263-L269
 [central]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/Central.lean#L273-L291
 [info]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/Family/Info.lean#L139-L149
+[mass]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Basic.lean#L279-L289
 [absorb]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Basic.lean#L270-L286
 [replay]: ../../computations/support/cp397-mixed-depth-slots-and-triple-obstruction.js
