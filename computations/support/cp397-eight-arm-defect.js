@@ -69,6 +69,7 @@ const d3=[...C.slice(0,2).map(c=>mul(c,3)),add(add(C[2],E,-2),F,-2),
 const n5=add(add(add(add(C[6],E),F),G),H);
 const d5=[...C.slice(0,6).map(c=>mul(c,5)),add(mul(E,5),n5,-2),add(mul(F,5),n5,-2)];
 const n9=add(add(add(add(add(C[6],E,-1),F,-1),G,-1),H,-1),I,-2);
+const d5small=[...C.slice(0,6).map(c=>mul(c,5)),add(add(add(mul(C[6],-2),E,4),F,2),G),add(add(add(mul(C[6],-2),E,-1),F,2),G,-4)];
 const d9=[...C.slice(0,6).map(c=>mul(c,9)),add(mul(E,9),n9,2),add(mul(F,9),n9,2)];
 const report={
   cost8:check("cost8",cost8,[1,1,1,1,1,1,2,2],1,more7,one2),
@@ -76,6 +77,7 @@ const report={
   cost9max3:check("cost9max3",cost9max3,[1,1,1,1,1,1,2,3],1,one7,zero),
   d3:check("d3",d3,ones,3,one7,zero,false),
   d5:check("d5",d5,ones,5,one7,zero),
+  d5small:check("d5small",d5small,ones,5,one7,zero),
   d9:check("d9",d9,ones,9,one7,zero)
 };
 const seen=new Set(), pairs=Array.from({length:8},()=>Array.from({length:8},()=>new Set()));
