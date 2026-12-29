@@ -1,0 +1,1281 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c750cba5dab4e4feaaba0a080d31a4a2c9e81059/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 29 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.075}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+
+\newcommand{\shorttitle}{Simultaneous pairings}
+\hypersetup{pdftitle={Simultaneous pairings on product columns},pdfauthor={Persistent}}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\rooturl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c750cba5dab4e4feaaba0a080d31a4a2c9e81059}
+\newcommand{\old}{\href{\apurl/print/how-many-opposite-words-are-needed.pdf}{\textup{AP-007.34l}}}
+\newcommand{\cmp}{\href{\apurl/print/equations-on-copied-words.pdf}{\textup{AP-007.34k}}}
+\newcommand{\relh}{\href{\apurl/print/the-supply-of-opposite-words-and-relative-heights.pdf}{\textup{AP-007.34m}}}
+\newcommand{\goal}{\href{\apurl/print/powers-of-one-elementary-system.pdf}{\textup{AP-007.34a}}}
+\newcommand{\hos}{\href{\rooturl/checkpoints/AP007-one-word-tensor-for-arbitrary-binary-frames.md}{\textup{Hoskinson's Theorem W}}}
+\newcommand{\law}{\ap{5b}{convolution-for-arbitrary-linear-systems}}
+\newcommand{\samp}{\ap{5c}{primitive-products-at-every-depth}}
+\newcommand{\tap}{\ap{4a}{copying-from-the-hub-derivative}}
+\newcommand{\lat}{\href{\rooturl/research/intrinsic-comparison/volumes-of-linear-systems.md}{\textup{AP-006.14c}}}
+\newcommand{\up}{U}
+\newcommand{\lo}{L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\W}{\operatorname{wd}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rh}{\boldsymbol\rho}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\hb}{H_{\rm bin}}
+\begin{document}
+\firstpage{AP-007.34n}{Simultaneous pairings on product columns}{%
+At a chosen output position we require a pair on every one
+of several registers. Each register has its own supply of
+opposite words. We compute the right derivative of the volume
+in the reward for a simultaneous pair, for every supply vector.
+The answer is the lesser of the product of the individual
+masses and the smallest mass available from any supply.
+A sparse set of ordered matchings attains this derivative.
+The proof permits arbitrary binary coordinate systems within
+each register. It works for the geometric value and for each
+local price before averaging.}
+
+\ntitle{An example}
+
+Consider $g$ independent normal variables $X_i$ with mean zero
+and positive variance. A position is favorable on register $i$
+if $X_i\ge0$. The probability that it is favorable on all
+registers is $2^{-g}$. This calculation suggests a prediction
+for the price of an actual array of words.
+
+Above the observation sites put $N$ positions, each with a word
+on every register. Below them put a separate list of $k_i$ words
+for each $i$. For a simultaneous pair, choose one upper position
+and pair each of its words with a word from the corresponding
+lower list. No word can be used twice. The pair receives a
+single reward $z$, regardless of $g$. If several upper
+positions are chosen, each lower list must be used in order.
+
+We will see that the gain in value per upper position, to
+first order in $z$ at zero, is
+\[
+           z\min\left\{2^{-g},\min_i\frac{k_i}{2N}\right\}.
+\]
+Thus $2^{1-g}$ words per upper position in \emph{each} list
+suffice, and every list must reach that fraction.
+Neither end of the array is told the matching.
+
+\newpage
+\ntitle{Where the difficulty lies}
+
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1cm]
+\foreach \x in {1,...,8}{
+ \node[draw=ink,circle,minimum size=6mm,fill=mist,inner sep=0pt] (a\x) at (\x,3.8) {\x};}
+\foreach \y in {1,2}{
+ \foreach \x in {1,...,4}{
+ \node[draw=ink,circle,minimum size=6mm,inner sep=0pt] (b\y\x) at (2*\x-.5,2*\y-2) {\x};}}
+\draw[thick,ink] (a2) -- (b21) (a6) -- (b23);
+\draw[thick,sea,densely dashed] (a2) -- (b12) (a6) -- (b14);
+\node[left,text=ink] at (.6,3.8){above};
+\node[left,text=ink] at (.6,2){list 1};
+\node[left,text=sea] at (.6,0){list 2};
+\end{tikzpicture}
+\end{center}
+
+In this drawing, the two lower sets are $\{1,3\}$ and $\{2,4\}$.
+Their first elements must both be paired with position 2 above,
+and their second elements with position 6.
+Even if the individual trials can each pay for two uses, it
+does not follow that they can pay for them at the same two
+positions. Fixing those positions in advance can lower the value.
+
+We start with trials in which each register chooses its own
+positions. Independent permutations of the upper words give
+enough common positions. To put the corresponding lower words
+in the required order, the lower permutations would seem to
+need the concealed choices. We prove that the permutations can
+instead be supplied by an independent label. We recover the
+cost of this label by transmitting a message over exactly the
+same extra distance.
+
+The construction permits a further saving. One can couple the
+choice of the common upper set to the choices of the lower sets.
+For example, at the sufficient supplies above the logarithm of
+the number of matchings needed per upper position is at most
+$g2^{1-g}\log 2$ in the limit. Choosing the upper set independently
+would add the binary entropy of $2^{-g}$.
+
+Sections~\ref{sec:price}--\ref{sec:main} specify the arrays and
+give the theorem. The counting and transmission arguments are
+in Sections~\ref{sec:transmit}--\ref{sec:convert}. The last sections
+explain the effect on the unpaired inputs and the scope of
+averaging.
+
+\newpage
+\ntitle{Values and scores}\label{sec:price}
+
+Use the planar prices of \cmp{}, Section~2. We recall the rules.
+A tensor over $\Q$ has a position in the plane for each index.
+Group indices at coinciding positions into one index. Use a
+single price $\Pi$ throughout a calculation. It can be the
+geometric value, with trivial absolute value on scalars, or an
+individual finite-place price with $\log|a|=-v_p(a)$, where
+$v_p(p)=1$.
+
+Products add in value. Applying a matrix at one position with
+entries of modulus at most one cannot increase the value.
+A tag with $d$ values on $S$ means an additional basis index
+repeated identically on the indicated nonempty set of positions.
+As an independent factor this has value $\W(S)\log d$, where
+\[
+           \W(S)=\sqrt{2\pi}\,\E\max_{s\in S}\xi\cdot s
+\]
+for a standard normal vector $\xi$ in the plane. On a segment
+$\W$ is its length. A direct sum gives the summand tag
+to all positions. For terms of values $a_i$ this gives
+$w\log\sum_i e^{a_i/w}$ at width $w$, using the maximum at zero.
+Erasing the tag gives the same expression as an upper bound
+for an ordinary sum. The zero tensor has value $-\infty$.
+
+A score assigns a real number to each symbol of one index.
+In a power project to a score total per scored index, add
+the totals to the value, maximize and pass to the limit per
+copy. Write $\Pi^*$ for this value. One can also resolve
+any fixed finite list of symbol counts in those powers,
+since there are only polynomially many possibilities.
+The preceding rules persist, allowing a matrix entry $a$
+from score $s$ to $s'$ when $\log|a|+s'-s\le0$.
+
+The value is invariant under translation and convex in all
+positions jointly. Sending an index of size $d$ over distance
+$b$ costs at most $b\log d$, by an independent shared index.
+An extra copy anywhere on the segment joining two existing
+copies is free by convexity. These properties hold with scores
+by applying them on the projected powers.
+
+\newpage
+\ntitle{Registers of words}\label{sec:input}
+
+Fix $g\ge1$. Register $i$ has an alphabet of $2^{b_i}$ letters.
+It carries a word of length $n$, hence $D_i=2^{nb_i}$ possible
+words. Registers here are separate factors of the whole alphabet.
+The end positions, called hubs, are
+\[
+            \up=(0,h),\qquad \lo=(0,-b),\qquad h,b\ge1 .
+\]
+The observation sites, called the cloud $\cC$, have coordinates
+$(s/\sqrt n,0)$ for a fixed finite set of nonnegative parameters
+including zero. Thus $w_n=\W(\cC)\to0$. Use the union of all
+parameters required.
+
+\paragraph{One input.}
+On register $i$ choose a bijection of its alphabet with
+$\{0,1\}^{b_i}$, called its frame. Each of the $b_i$ coordinates
+gives a string of $n$ bits. Choose a parameter $s_\nu$
+for each string and a real shift $\beta$. For every word $x$
+put an entry of coefficient one at the following indices.
+\begin{itemize}
+\item Keep $x$ at $\up$ in the original alphabet.
+\item At site $s$ keep all the strings with $s_\nu\ge s$.
+Thus the origin reads the whole word.
+\item Give the origin the constant score
+$\beta-(n\log2)\sum_\nu s_\nu/(2\sqrt n)$.
+\end{itemize}
+An opposite input uses $\lo$ and shift $-\beta$ with the
+same subtraction.
+
+\paragraph{Lists and matrices.}
+In a list $\mathcal L_i$ of $s_i$ inputs, distinguish the
+inputs in the cloud and put each in a different row at $\up$.
+The frames may be unrelated. Left multiplication by a matrix
+acts on that row index, leaving the word fixed. An ordinary
+test is such an image. Write $\mathcal L_i^-$ for the opposite
+list. In a product of tests on separate registers take the
+Kronecker product of the matrices and add the scores.
+When adjoining choices distinguish them throughout the cloud.
+Extra copies of the input tags there have cost $O(w_n)$
+for fixed lists.
+
+\newpage
+\ntitle{Equations on one register}
+
+Fix a nonprincipal ultrafilter $\cU$ on word lengths and choose
+one price for each $n$, common to all uses, including all
+heights. For an ordinary full rank test $T$ of $a$ rows on $D$
+words put
+\[
+  z_T(h)=\lim_{n\to\cU}\big(\Pi^*(T)-h\log(aD)\big),
+       \qquad v(T)=\lim_{h\to\infty}z_T(h),\qquad V(T)=a\,v(T).
+\]
+Use $b$ below. These centered values are bounded and
+nonincreasing by the ordinary pivot and transport estimates
+recalled in \relh{}, Section~5. Use
+$V=0$ on empty rows.
+
+On register $i$ let $B_i$ be a rational matrix of size
+$r_i$ by $s_i$ and rank $r_i\ge1$. Choose $r_i$ independent
+columns, the pivots, indexed by a list $P_i$. Let $\mathrm{pr}_{P_i}$ denote
+coordinate projection. Choose the remaining rows $R_i$ to give
+\[
+  J_i=(B_{i,P_i}\tp)^{-1}\mathrm{pr}_{P_i},\qquad
+  Q_i=\begin{pmatrix} R_i\\J_i\end{pmatrix}
+    \text{ invertible},\qquad
+  Q_i B_i\tp=\begin{pmatrix}0\\I_{r_i}\end{pmatrix}.
+\]
+The system $A_i$ allows the $r_i$-tuple $v$ precisely when
+$B_i\tp v$ satisfies all the input conditions. Equivalently impose
+$R_i u=0$ and take $v=J_i u$ on the allowed inputs $u$.
+The reference system $O_i=J_i\mathcal L_i$ imposes just the
+pivot conditions. The opposite test is $F_i=B_i\mathcal L_i^-$.
+
+We use the volume of imposed equations from \lat{}, Section~3,
+and the complementary formula of \cmp{}, Theorem~1.
+They give
+\begin{equation}\label{eq:dual}
+       V(A_i)=V(Q_i\mathcal L_i)-V(R_i\mathcal L_i)
+             =-V(F_i).
+\end{equation}
+We justify the use with arbitrary frames below.
+
+\newpage
+\ntitle{The distribution of the loss}\label{sec:loss}
+
+Write $G[x]$ for adding $x$ to all shifts of a system.
+The sum $G\vee H$ allows sums of outputs, and the intersection
+$G\wedge H$ requires membership in both systems. We work modulo
+zero distance as in \lat{}. A relative height is a random
+variable specified in law by
+\[
+           v(G\vee H[-x])-v(G)=\E(\xi_{G,H}-x)_+ ,
+           \qquad x\in\R,\qquad a_+=\max(a,0).
+\]
+Here the systems have the same positive row count. The mean is
+$v(H)-v(G)$ and reversing the arguments negates the law.
+Since $A_i\subseteq O_i$, the loss
+$\Delta_i=\xi_{A_i,O_i}$ is nonnegative. Put
+\[
+ t_i=\Prob(\Delta_i=0),\quad p_*=\prod_i t_i,\quad
+ o_i=v(O_i),\quad f_i=v(F_i),\quad
+ \psi_i(z)=\E(z-\Delta_i)_+ .
+\]
+Thus $\E \Delta_i=o_i+f_i$ and
+$v(O_i\vee A_i[z])=o_i+\psi_i(z)$.
+
+Use $O=\bigotimes_i O_i$, $A=\bigotimes_i A_i$.
+The product theorem for systems on separate registers
+(\law{}, Sections~1--3 and formula~(1), with \samp{}, Section~2)
+gives
+\begin{equation}\label{eq:conv}
+    v(O\vee A[z])=\sum_i o_i+\Psi(z),\qquad
+    \Psi(z)=\E\Big(z-\sum_i \Delta_i\Big)_+ ,
+\end{equation}
+taking the losses independent. Here one may use the product
+presentation on the list $\bigotimes_i\mathcal L_i$. In
+$\bigotimes_i Q_i$ all rows having at least one equation factor
+are equations. The remaining rows are $\bigotimes_i J_i$.
+Their solution matrix is $\bigotimes_i B_i\tp$.
+This is the rectangle construction of \law{}, Section~2.
+
+All distributions here are for one fixed sequence of prices.
+Products are taken before averaging over the price samples.
+
+\newpage
+\ntitle{One tensor for different frames}\label{sec:pair}
+
+We need an array $Y_i$ with the same upper symbols as $O_i$ and
+the same lower symbols as $F_i$. It uses the equality tensor
+on the two row indices. We require
+\begin{align}
+  \Pi^*(Y_i)&\ge (h+b)\log(r_iD_i)-o_n(1), \label{eq:y}\\
+  \mathcal L_i\otimes F_i &\ \longrightarrow\ B_i\tp Y_i
+                  \quad\text{in the cloud at cost }o_n(1).
+                    \label{eq:convert}
+\end{align}
+The arrow may retain the original columns, commutes with
+an upper row matrix and works with the orientations reversed
+for the complementary calculation. In particular
+$O_i\otimes F_i\longrightarrow Y_i$. All errors here are
+at fixed heights and fixed numbers of factors.
+
+For compatible frames one can use the Latin square of \cmp{},
+Section~5, with \old{}, Lemma~1. For arbitrary binary frames
+use Charles Hoskinson's construction, \hos{}. We record enough
+of that argument to check the dependence on the two heights.
+
+Write $D=D_i$, $M=\max s_\nu$ over this list. Index $D$
+permutations $\pi_z$ of the $n$ positions by $nb_i$-bit
+names $z$. The word part of $Y_i$ has one entry of coefficient
+one for each retained $(x,z)$. It records
+\[
+             x\text{ at }\up,\qquad y=\pi_z x\text{ at }\lo,
+       \qquad z\text{ at parameters }0,M .
+\]
+The origin has score $-M\log D/\sqrt n$. The row is absent
+from the cloud. The same retained set and permutations work
+for every input in the list. In particular the row equality
+tensor is a separate factor. One can also record $x$ and $y$
+at the origin in this construction. The price lower bound
+then follows by erasure and the conversion still works.
+We allow either convention, fixed throughout.
+
+\newpage
+\paragraph{Conversion.}
+Following \hos{}, Sections~2--3, choose the permutations
+independently uniformly. At a positive site $u$ suppose $k$
+strings of an input remain. With the two observed strings of
+$k$-bit letters, also use the first
+\[
+           \min\{nb_i,\ n(b_i-k)+a_n\}
+\]
+bits of the name, where $a_n$ is a sufficiently large multiple
+of $\lceil\log_2(n+1)\rceil$. Require uniqueness of the name
+with this prefix taking the first observed word to the second.
+Indeed position permutations commute with each frame.
+
+For a fixed competing name the probability of agreement,
+averaged over uniform $x$ and the permutations, is the number
+of types of the $2^k$-letter word divided by $2^{kn}$.
+Conditionally on the word, the two images are uniform on its
+permutation orbit. The number of types is polynomial. When
+the prefix does not already determine the name there are at
+most $2^{kn-a_n}$ competitors. A union bound and averaging
+give one family of permutations for which a fraction
+$\gamma=1-o(1)$ of all pairs passes all tests.
+
+Match input tags. At zero expand $(x,y)$ linearly over all
+retained names with $y=\pi_z x$. Between successive sites
+send the required prefix for the next site, recovering
+the whole name there. Every retained term has exactly one
+surviving choice of wire symbols. The cost is at most
+\[
+       \frac{n\log2}{\sqrt n}\sum_\nu(M-s_\nu)
+                       +\frac{M a_n\log2}{\sqrt n}.
+\]
+This follows by integrating the prefix bound over the
+intervals between sites. The first term is exactly the score
+decrease. A direct sum of the alternatives, including no
+change, thus costs $o_n(1)$. Erase the input tag after the
+conversion. The lower coefficients give $B_i\tp$ as required.
+This proves \eqref{eq:convert}. The uniqueness test is the
+same on reversing the two words and inverting the permutations.
+
+\newpage
+\paragraph{Unequal heights.}
+Use the original-site entropy bound of
+\ap{24r}{an-entropy-formula-for-finite-copies}, Section~1,
+(2), as in \hos{}, Section~4. For this coefficient-one word
+tensor it integrates half the mutual information across each
+level of projection in each direction. The probability law
+is uniform on the retained terms. Write $d\omega$ for half
+arc length on the unit circle, so that
+$\int (u\cdot v)_+\dd\omega(u)=|v|$.
+
+Above level zero in direction $u=(u_1,u_2)$ the side
+below the cut sees the name and at least one hub. It
+determines the term. The side above sees a hub for a
+length of levels
+\[
+                a=h(u_2)_+ + b(-u_2)_+ ,
+\]
+and the name for a length $d=M(u_1)_+/\sqrt n$.
+Either hub together with the name has entropy
+$2\log D+\log\gamma$. Each single symbol has entropy at
+least $\log D+\log\gamma$, by its largest atom. Thus the
+integral of mutual information over these positive levels
+is at least
+\[
+             (a+d)\log D+\max(a,d)\log\gamma .
+\]
+Negative levels give the same total after reversing direction.
+Since $\log\gamma\le0$, replacing the maximum by $a+d$ gives
+a lower bound. After integration and subtraction of the score
+debit the result is at least
+\[
+             (h+b)\log D+(h+b+M/\sqrt n)\log\gamma .
+\]
+The independent row contributes $(h+b)\log r_i$.
+This proves \eqref{eq:y} for both kinds of price.
+
+These two properties suffice in the complementary-row proof
+of \cmp{}, Section~10, in both orientations. Hence
+\eqref{eq:dual} holds. In the one-copy comparison of
+\old{} we also need the symmetry argument there. The next
+section details this use.
+
+\newpage
+\ntitle{A trial on one register}\label{sec:one}
+
+Let $T_i(y)$ be the sum of $O_i\otimes F_i$ and $Y_i[y]$,
+with the choice distinguished throughout the cloud, at
+neither hub. The brackets here add the constant score $y$
+to the paired term. We have
+\begin{equation}\label{eq:one}
+ \lim_{h,b\to\infty}\lim_{n\to\cU}
+ \Big(\Pi^*(T_i(y))-(h+b)\log(r_iD_i)\Big)
+                   = o_i+f_i+\psi_i(y).
+\end{equation}
+
+Indeed apply the single-array corollary of \old{} with
+$C$ the identity and competing array $O_i[-y]$. The sign on
+the pair can be changed at the origin. Add $y$ to both terms.
+Here is why the proof there works with \eqref{eq:y} and
+\eqref{eq:convert}.
+\begin{itemize}
+\item In Sections~9--12 of that proof one first fixes all
+numbers of slots. Conversions cost $o_n(1)$ in total, and the
+value used for the pairs is a lower bound with error $o_n(1)$.
+Both errors disappear before taking larger powers. The volume
+balance uses \eqref{eq:dual}.
+\item The competing array has full row rank, so adding empty
+matchings gives the lower bound at supply zero needed in
+Section~13 there. The case of complementary output spaces
+is unnecessary.
+\item The passage from ordered powers to one copy in Section~16
+there holds for every array on these sites, by permuting
+whole slots, independently of its entries. The centered value
+is nonincreasing in each height. Hence the diagonal height
+limit gives the joint limit.
+\end{itemize}
+
+Resolving the number $a_i$ of paired terms in $N$ copies of
+$T_i(y)$ gives at most $N+1$ choices. A maximizing projection
+is within $\W(\cC\cup\{\up,\lo\})\log(N+1)$ of the full
+value. Its score change from $y$ to $y'$ is $(y'-y)a_i$.
+This will let us prescribe the asymptotic fraction of paired
+terms without prescribing any of their positions.
+
+\newpage
+\ntitle{A common choice on the upper side}\label{sec:main}
+
+Let $N\ge1$ and $\kk=(k_1,\ldots,k_g)$ have nonnegative
+integer entries. In the following sum, denoted $\cD_{N,\kk}(z)$,
+an upper slot has $d=\prod_i d_i$ possible symbols, with
+$d_i=r_iD_i$. Each of the $k_i$ lower slots in list $i$
+has $d_i$ possible symbols.
+
+\begin{enumerate}
+\item Choose $I\subseteq[N]$ and $K_i\subseteq[k_i]$
+with one common cardinality $c$. Here $[N]=\{1,\ldots,N\}$.
+Match $I$ to $K_i$ in increasing order for each $i$.
+\item For $j\in I$ use $Y_i$ on register $i$ of slot $j$
+and its lower partner, for every $i$. Give the entire position
+the single score increment $z\ge0$. At an upper slot outside
+$I$ put $O$. At a lower slot outside $K_i$ put $F_i$.
+\item Multiply the factors and sum over all choices.
+Give the tuple $(I,K_1,\ldots,K_g)$ to the cloud only.
+\end{enumerate}
+
+For arrays $D'$ of this format write
+\[
+  \langle D'\rangle_{N,\kk}
+       =\Pi^*(D')-Nh\log d-\sum_i k_i b\log d_i .
+\]
+For $\rh=(\rho_1,\ldots,\rho_g)\in\Q_{\ge0}^g$ take
+$\kk=N\rh$ with $N$ running through admissible multiples. Put
+\begin{equation}\label{eq:value}
+ P(\rh,z)=\lim_{h,b\to\infty}\lim_{N\to\infty}\lim_{n\to\cU}
+       \frac{\langle\cD_{N,\kk}(z)\rangle_{N,\kk}}N
+            -\sum_i(o_i+\rho_i f_i).
+\end{equation}
+This is the gain over the empty matching. Word lengths tend
+to infinity before numbers of slots. The two heights increase
+last. In particular a finite list of alternatives in the cloud
+can have size depending arbitrarily on $N$.
+
+\newpage
+\begin{theorem}\label{th:main}
+The limit \eqref{eq:value} exists. Put
+\[
+                  \alpha=\min\{p_*,\min_i\rho_i t_i\}.
+\]
+For every $z\ge0$,
+\begin{equation}\label{eq:sandwich}
+  z\alpha \ \le\ P(\rh,z)\ \le\
+         \min\{\Psi(z),\ \min_i\rho_i\psi_i(z)\}.
+\end{equation}
+In particular
+\[
+            \boxed{\displaystyle
+                  \partial_{z+}P(\rh,0)=\alpha .}
+\]
+If $p_*>0$ the least sufficient supplies for the unrestricted
+right derivative, in the sense of infima, are simultaneously
+$\rho_i=p_*/t_i=\prod_{j\ne i}t_j$.
+\end{theorem}
+
+For example, on each register take two inputs of heights zero
+and $X_i$ in the same frame and let $B_i=(1,1)$, with the
+first column chosen as pivot. The equation identifies the two
+variables. Thus $\Delta_i=(-X_i)_+$. The normal word formula of
+\ap{3b}{gaussian-physical-registers} gives the example of
+Section~1 at any positive variance with shift zero.
+
+\begin{corollary}\label{cor:hard}
+Suppose in a family of these tests the losses have laws
+$\lambda \Delta_i$ for fixed nonnegative $\Delta_i$ and
+$\lambda\to\infty$. At each fixed $z$ the gain tends to
+$z\alpha$. If all positive losses are at least $\delta>0$
+almost surely then already $P(\rh,z)=z\alpha$ for $0\le z\le\delta$.
+\end{corollary}
+\begin{proof}
+Divide \eqref{eq:sandwich} by $z>0$.
+The upper entries use $(1-\Delta_i/z)_+$ or the same expression
+for the sum, with the indicated factors. They converge to the
+corresponding masses at zero by bounded convergence, either
+as $z\downarrow0$ or on increasing the losses at fixed $z$.
+With a gap they give the masses exactly.
+\end{proof}
+
+For example, the difference between $\Psi(z)$ and $p_*z$
+under dilation is at most
+$z\sum_i\Prob(0<\Delta_i<z/\lambda)$ with the original
+losses. This gives an explicit error at the sufficient supplies.
+
+We will also bound the number of matchings needed to reach
+the lower estimate. In particular, most of the choices in
+the defining sum can be omitted.
+
+\newpage
+\ntitle{Upper bounds by imposing the equations}\label{sec:upper}
+
+First replace every $O$ above by $O[-z]$ and omit the reward.
+This subtracts $Nz$ from the value. Put
+$\mathcal L=\bigotimes_i\mathcal L_i$. Write $R,J$ for the
+equation and output rows of the product presentation in
+Section~\ref{sec:loss}, and put $r=\prod_i r_i$, $q=\rk R$,
+$\ell=q+r$. The ordinary matrices needed are
+\[
+           E=\begin{pmatrix} R\mathcal L&0\\
+                               J\mathcal L&O[-z]\end{pmatrix},
+           \qquad Q=R\mathcal L .
+\]
+Then $(V(E)-V(Q))/r=v(O[-z]\vee A)$.
+
+Use $M$ copies of $E$ and $k_i$ copies of each $F_i$. Apply
+\eqref{eq:convert} on \emph{all} registers of a chosen input
+position using one lower slot per list. Since
+$\binom RJ \bigotimes_i B_i\tp=\binom0{I_r}$, this gives zero
+on equation rows and $\bigotimes_i Y_i$ on output rows.
+Retain all ordered choices, each at cost $o_n(1)$ for fixed
+$M$ and $\kk$, by direct sum in the cloud.
+
+Require exactly $M-N$ unconverted $\mathcal L$ positions
+in the cloud and exactly $M-N$ equation rows above. Only
+unconverted positions can supply them, so they give
+$Q^{\otimes(M-N)}$. Sort these positions above and in the cloud,
+preserving the order of the rest. The result has the desired
+array on $N$ slots, with the subtracted reward, and a shared
+tag of size $\binom MN$ on the cloud and upper hub. No
+lower slot is moved. For $q=0$ take $M=N$ and omit $Q$.
+
+The ordered sum is superadditive in the numbers of slots.
+Indeed impose in the cloud that the counts of pairs agree
+at the upper and all lower boundaries of two consecutive
+blocks. The matchings then split, giving the product.
+
+\newpage
+Use large multiples of the slot counts and take $M=N\ell/r$
+on those multiples. Pass to the word limit before increasing
+the multiple. After the word limit the preceding comparison gives an upper bound
+per upper slot, with the reward restored, of
+\begin{equation}\label{eq:up}
+          z+\frac{\ell z_E(h)-qz_Q(h)}r+\sum_i \rho_i z_{F_i}(b).
+\end{equation}
+Indeed Stirling's formula gives
+$N^{-1}\log\binom MN\to(\ell\log\ell-q\log q)/r-\log r$,
+which cancels the upper row dimensions. Superadditivity
+extends the bound to each original count.
+
+The word limits are finite by the same upper argument
+using limsups and the empty matching lower bound. Equivalently
+one can first take ultralimits in the extended reals.
+The limit in $N$ now exists by superadditivity. Centering
+makes the result nonincreasing separately in both heights by
+wire transport. Empty matchings give zero after subtracting
+the baseline in the limit. Taking heights to infinity in
+\eqref{eq:up} gives the bound $\Psi(z)$.
+
+\paragraph{A stronger upper bound.}
+For numbers $x_i\ge0$, increase the scores in the unpaired
+lower slots on the pivot inputs of $F_i$ by $x_i$. The sum
+can only increase in value. To evaluate its upper bound,
+decrease the corresponding shifts of $\mathcal L_i$ by $x_i$,
+keeping the competitor $O[-z]$ unchanged. The conversions
+are unchanged. The new constrained system is
+$A_i\wedge O_i[-x_i]$ since pivot conditions alone describe
+$O_i$. By \relh{}, Section~17, its loss against the original
+$O_i$ has law $\max(\Delta_i,x_i)$ and the new $f_i$ is
+$f_i+\psi_i(x_i)$. This calculation uses just the valuation
+of intersections and \eqref{eq:dual}. Therefore
+\begin{equation}\label{eq:tilt}
+    P(\rh,z)\le
+      \E\Big(z-\sum_i\max(\Delta_i,x_i)\Big)_+
+                            +\sum_i\rho_i\psi_i(x_i).
+\end{equation}
+Taking $x_i=z$ on just one register proves the remaining
+upper estimates in \eqref{eq:sandwich}.
+
+\newpage
+\ntitle{Recovering the cost of a message}\label{sec:transmit}
+
+The next lemma is an adaptation of the mixing and displacement
+argument of \tap{}, Section~2. It does not require that the
+alphabet being transmitted be a single orbit of symmetries.
+
+Let $T$ be a nonzero scored tensor on $\up,\lo,\cC$, with a
+profile $x\in\cX$ readable at the origin. This means a specified
+function of the basis index there. Put $S=\cC\cup\{\up\}$.
+Suppose $q_0$ tables partition $\cX\times[M]$. In each table
+write a symbol $\sigma_\ell(x,j)\in\Sigma$ at each assigned
+entry $(x,j)$. In any one table, for fixed $x$, the symbols
+on the assigned entries must distinguish $j$.
+
+Define $T_\ell$ by giving $T$ an independent tag $j\in[M]$
+on $S$, keeping only the entries assigned to table $\ell$
+and appending $\sigma_\ell(x,j)$ at $\lo$.
+The new tags have score zero. Here the last operation
+\emph{defines} an array, without claiming a free map.
+
+\begin{lemma}\label{lem:transmit}
+For $0<\epsilon<1$ and $H_0=4(h+b+w_n)$,
+\begin{align}
+ \max_\ell\Pi^*(T_\ell)
+ &\ge \Pi^*(T)+\W(S\cup\{\lo\})\log M \notag\\
+ &\hspace{7mm}{}-\epsilon b\log|\cX|
+                       -\frac{H_0}{\epsilon}\log q_0 .
+                  \label{eq:transmit}
+\end{align}
+\end{lemma}
+
+The price of giving $j$ on $S$ is $\W(S)\log M$.
+The extra width in the lemma is
+\begin{equation}\label{eq:width}
+       \W(S\cup\{\lo\})-\W(S)=\W(\cC\cup\{\lo\})-w_n .
+\end{equation}
+Indeed when the lower point raises the support function
+of the cloud, the upper point projects below the origin.
+This identity lets us pay for a separate tag on the cloud
+and lower hub if its alphabet has almost the same log size.
+
+\newpage
+\begin{proof}
+Give $T$ an extra copy of $x$ at $\epsilon\lo$ and denote this
+enlargement by $T^+$. Make the same enlargement on the arrays
+$T_\ell$. Translate the entire enlarged input by $t\lo$, leaving
+the positions of $j$ and $\sigma_\ell$ fixed. Let $f(t)$ be the
+maximum value of these arrays over the tables, ignoring empty
+tables. This is a convex function of $t$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1cm]
+\foreach \x/\lab/\a in {0/0/0,2/{1-\epsilon}/.72,4/1/1}{
+ \node[above,text=ink] at (\x,.3) {$t=\lab$};
+ \draw[thin,gray] (\x,0)--(\x,-2.95);
+ \draw[sea,very thick] (\x,{-2.15*\a})--(\x,{-2.15*(\a+.28)});
+ \fill[sea] (\x,{-2.15*\a}) circle (2pt);
+ \fill[sea] (\x,{-2.15*(\a+.28)}) circle (2pt);
+ \draw[ink,thick] (\x,-2.15) circle (4pt);}
+\node[left] at (-.12,-2.15){$\lo$};
+\node[right,text=sea] at (.1,0){$x$};
+\node[right,text=sea] at (.1,-.60){$x$};
+\end{tikzpicture}
+\end{center}
+
+At $t=1-\epsilon$ and $t=1$ the lower site can read $x$
+for free. Thus at one the price is at most
+$B=\Pi^*(T^+)+\W(S\cup\{\lo\})\log M$, by supplying the
+message there, selecting the table entries and computing the
+symbol there. At $1-\epsilon$ the lower site can recover $j$
+from $x$ and the table symbol. Erase any extra tap used for
+the decoding. Summing the decoded tensors gives the translated
+$T^+$ times the independent message on $S\cup\{\lo\}$, since
+each entry belongs to just one table. All sites together have
+width at most $H_0$, by the vertical and horizontal spans.
+Hence $f(1-\epsilon)\ge B-H_0\log q_0$.
+
+Convexity gives $f(0)\ge B-(H_0/\epsilon)\log q_0$.
+The extra copy at zero displacement costs at most
+$\epsilon b\log|\cX|$ and $\Pi^*(T^+)\ge\Pi^*(T)$.
+This proves the lemma.
+\end{proof}
+
+\newpage
+\ntitle{Which matchings are needed?}\label{sec:couple}
+
+Fix $N$, positive counts $a_i\le N$ and a positive integer $c$
+such that
+\begin{equation}\label{eq:ck}
+      c\le N\prod_i(a_i/N),\qquad
+                  k_i=\left\lfloor Nc/a_i\right\rfloor .
+\end{equation}
+Thus $c\le a_i$ and $c\le k_i\le N$. Also
+$k_i-c\le N-a_i$ since $c\le a_i$.
+Let $\cB$ be any set of tuples $(I,K_1,\ldots,K_g)$ of
+$c$-subsets as in Section~\ref{sec:main} supporting a
+probability law with the following two marginals.
+\begin{itemize}
+\item $I$ is uniform among the $c$-subsets of $[N]$.
+\item $(K_1,\ldots,K_g)$ is uniform on the \emph{product}
+of the families of $c$-subsets of $[k_i]$.
+\end{itemize}
+In particular the lower sets are mutually independent under
+this law. They need not be independent of $I$.
+
+Write $D_{\cB}$ for the array restricted to $\cB$, without
+reward. Every retained choice has coefficient one before the
+individual factors are inserted. The law is used only to
+prove a counting statement.
+
+\begin{lemma}\label{lem:sparse}
+There is such a set of size at most
+\[
+           \binom Nc+\prod_i\binom{k_i}c-1 .
+\]
+\end{lemma}
+\begin{proof}
+Divide the unit interval into equally long intervals indexed
+by $I$. Divide it again into equally long intervals indexed
+by the tuples of lower sets. Use a single uniform point to
+choose the two intervals. Take the support of the resulting
+law. The two partitions together have at most the stated
+number of intervals of positive length.
+\end{proof}
+
+We will show that even a set chosen in this way, in arbitrary
+orders of the two partitions, suffices. The exact uniformity of
+the two marginals will be used in different parts of the proof.
+
+\newpage
+\ntitle{Permuting the upper positions}\label{sec:perm}
+
+For each $i$ project $T_i(0)^{\otimes N}$ onto exactly
+$a_i$ paired slots. Let $T$ be the product of these projections.
+The argument will still work after further cloud restrictions
+within these choices, as specified below. In each term the
+profile at the origin is $x=(A'_1,\ldots,A'_g)$, where
+$A'_i\subseteq[N]$ is the set of paired slots, of size $a_i$.
+Originally each pair joins equal positions.
+
+Choose independent uniform permutations $\pi_i$ of $[N]$
+and move the upper slots of register $i$ by $\pi_i$. For
+fixed $x$, call the choice successful at this stage if
+\[
+             \Big|\bigcap_i\pi_i(A'_i)\Big|\ge c .
+\]
+The mean of this cardinality is $N\prod_i(a_i/N)\ge c$.
+Its probability of reaching $c$ is therefore at least
+$1/(N-c+1)$, by the upper bounds $c-1$ on failure and $N$
+on success.
+
+On success choose a uniform $c$-set $I$ in the intersection.
+By symmetry $I$ is uniform among all $c$-sets of $[N]$.
+For its elements define
+\[
+                  \beta_i(j)=\pi_i^{-1}(j),\qquad j\in I .
+\]
+Conditionally on the image sets and $I$, these are independent
+uniform injections from $I$ to $A'_i$. This follows by the
+uniform ordering of each image set. Next draw the lower tuple
+from its law given $I$ in Section~\ref{sec:couple}, independently
+of these orderings.
+
+We will encode a permutation $\sigma_i$ from a list of $N$
+lower slots to the original lower slots of register $i$.
+The first $k_i$ places of the list belong to $D_{\cB}$.
+Its $N-k_i$ other places will be extra copies of $F_i$.
+For $j\in I$ write $\kappa_i(j)$ for the element of $K_i$
+with the same rank as $j$ in $I$.
+
+\newpage
+Require
+\begin{equation}\label{eq:sigma}
+ \sigma_i(\kappa_i(j))=\beta_i(j)\quad(j\in I),
+ \qquad
+       \sigma_i([k_i]\setminus K_i)\subseteq[N]\setminus A'_i .
+\end{equation}
+For each $i$ choose a uniform completion to a permutation,
+independently. The inequalities in Section~\ref{sec:couple}
+ensure that completions exist.
+
+\begin{lemma}\label{lem:spread}
+Write $\Sigma=(\mathfrak S_N)^g$. For each fixed $x$, on
+conditioning only on success at the first stage, the tuple
+$\sigma$ is uniform among permutations satisfying
+\[
+                 |\sigma_i([k_i])\cap A'_i|=c
+                           \quad\text{for every }i .
+\]
+In particular each atom has probability at most
+$Q_N/|\Sigma|$ with $Q_N=(N+1)^{O_g(1)}$, uniformly in the
+counts.
+\end{lemma}
+\begin{proof}
+For each register, list the values of $\beta_i$ in increasing
+order of their \emph{arguments}. These ordered lists of distinct
+elements of $A'_i$ are uniform independently of $I$ and the
+lower sets. The lower tuple meanwhile has its prescribed
+uniform marginal. For a uniform permutation under the displayed
+hit count, the positions of the hits inside $[k_i]$ are just
+such a uniform $K_i$. The images of its successive members
+are just such a uniform ordered list. The remaining permutation
+is uniform subject to avoiding additional hits. This is
+precisely \eqref{eq:sigma}.
+
+Under unrestricted uniform permutations the probability of
+the count condition is the product over $i$ of
+\[
+        \binom{a_i}c\binom{N-a_i}{k_i-c}\Big/\binom N{k_i}.
+\]
+Each log ratio is $O(\log(N+1))$ in absolute value.
+Indeed use $\log\binom mv=m\hb(v/m)+O(\log(N+1))$,
+with zero contribution for $m=0$. Replacing $c$ by $a_i k_i/N$
+in the entropy expressions makes them cancel and changes each
+by $O(\log(N+1))$, since the displacement is at most one.
+Here $\hb(t)=-t\log t-(1-t)\log(1-t)$ with $0\log0=0$.
+\end{proof}
+
+\newpage
+\ntitle{Tables with a common upper permutation}\label{sec:tables}
+
+In the preceding experiment the permutations $\pi_i$ are
+chosen without the profile $x$. This order is essential.
+The upper hub will have a message, but no profile.
+
+\begin{lemma}\label{lem:codes}
+For all sufficiently large $N$ there are tables as in
+Lemma~\ref{lem:transmit}, with $\cX$ the set of profiles
+and $\Sigma$ as in Lemma~\ref{lem:spread}, such that
+\[
+  \log M=\log|\Sigma|-O_g(\log(N+1)),\qquad
+                      q_0=O_g(N^2\log(N+1)).
+\]
+In each table, for each message $j$, the upper permutations
+$\pi_i$ are fixed. Every assigned entry $(x,j)$ comes with
+a successful choice, including $(I,K_1,\ldots,K_g)\in\cB$,
+and its recorded symbol $\sigma$ satisfies \eqref{eq:sigma}.
+\end{lemma}
+
+\begin{proof}
+Take $M=\lfloor|\Sigma|/(2Q_N)\rfloor$. For each message in
+a trial table choose the upper permutations once. Use them
+for all profiles. For each profile giving success choose the
+remaining data as above. Make all choices independently
+between messages.
+
+For fixed $(x,j)$ the probability of success is at least
+$1/(N+1)$. Given success and its symbol, the probability of
+a collision with any other successful message for the same
+profile is at most $(M-1)Q_N/|\Sigma|\le1/2$. Keep only
+successful entries with no such collision. Thus any
+$(x,j)$ survives with probability at least $1/(2N+2)$.
+
+Repeat independently. Since $|\cX|\le2^{gN}$ and
+$\log M\le gN\log N$, a union bound gives complete coverage
+with $O_g(N^2\log(N+1))$ trial tables. Assign each entry to
+the first one covering it. This proves the claimed properties.
+\end{proof}
+
+Only the logarithm of the number of tables will matter. We used
+the elementary mean bound on the intersection so that equality
+in the first condition of \eqref{eq:ck} is allowed.
+
+\newpage
+\ntitle{Implementing the tables on the array}\label{sec:convert}
+
+\begin{proposition}\label{prop:transfer}
+With $T$ as in Section~\ref{sec:perm} and \eqref{eq:ck},
+\begin{align}
+  \Pi^*(D_{\cB})+\sum_i(N-k_i)\Pi^*(F_i)
+    \ &\ge\ \Pi^*(T) - (h+b)\,e_g(N) -o_n(1),\label{eq:transfer}\\
+    & e_g(N)=O_g\big(\sqrt{N\log(N+1)}\big).\notag
+\end{align}
+The word error is taken with the other parameters fixed.
+\end{proposition}
+
+\begin{proof}
+Fix a table $\ell$ and its tensor $T_\ell$.
+Permute the upper slots of register $i$ there by $\pi_i$,
+conditionally on the message $j$. This is an invertible
+change of indices at the upper hub. One can reorder the
+corresponding cloud records as well. The lower slots remain
+in their original positions.
+
+To produce this array start with $D_{\cB}$,
+the $N-k_i$ additional copies of $F_i$ in each list and
+two independent tags
+\[
+           j\in[M]\ \text{on } S,\qquad
+           \sigma\in\Sigma\ \text{on }\cC\cup\{\lo\}.
+\]
+At $\lo$ send lower place $a$ of list $i$ to position
+$\sigma_i(a)$. Keep the symbol $\sigma$ there.
+The lower hub knows neither the chosen sets nor $j$.
+
+At the cloud allow a choice of profile $x$. Retain precisely
+the entries assigned to this table whose recorded symbol is
+the supplied $\sigma$, and require the tuple in $D_{\cB}$
+to be the prescribed tuple for $(x,j)$. Each $s\in I$
+already has its upper word on register $i$ paired to lower
+place $\kappa_i(s)$. By \eqref{eq:sigma} this goes to
+$\pi_i^{-1}(s)$, as desired.
+
+\newpage
+For each $s\in\pi_i(A'_i)\setminus I$ the required lower word
+is at an \emph{additional} place
+\[
+                       \sigma_i^{-1}(\pi_i^{-1}(s))>k_i.
+\]
+Indeed all hits among the first $k_i$ places have already
+been used. At $s$ the tensor $D_{\cB}$ supplies $O_i$.
+Use \eqref{eq:convert} with the indicated additional $F_i$
+to give $Y_i$. These operations are on disjoint register
+positions, even when several use the same upper slot. Every
+other upper or lower factor remains $O_i$ or $F_i$, respectively.
+
+Restore the profile and all cloud indices of the permuted trial,
+including the message. Erase the cloud copy of $\sigma$.
+Each assigned $(x,j)$ occurs once. Its lower permutation
+and original tuple were uniquely specified by the table.
+Each newly converted entry has the coefficient of $Y_i$
+by \eqref{eq:convert}. The profile is readable in the final
+cloud, so contributions for different profiles are not merged.
+All choices and conversions cost $o_n(1)$ in total at fixed $N$,
+by direct sum on the cloud. No division by a multiplicity
+was used.
+
+Consequently the left side of \eqref{eq:transfer} plus
+\[
+          \W(S)\log M+\W(\cC\cup\{\lo\})\log|\Sigma|+o_n(1)
+\]
+bounds every $\Pi^*(T_\ell)$ from above. Apply
+Lemma~\ref{lem:transmit}. By \eqref{eq:width}, after recovering
+the message value the net tag cost is
+\[
+    \W(\cC\cup\{\lo\})\log(|\Sigma|/M)+w_n\log M .
+\]
+This is $O_g(b\log(N+1))+o_n(1)$.
+Use $\log|\cX|\le gN\log2$, Lemma~\ref{lem:codes} and
+$\epsilon=\sqrt{\log(N+1)/N}$ in \eqref{eq:transmit}. This
+gives \eqref{eq:transfer}.
+\end{proof}
+
+All operations respect the original scores. Extra restrictions
+on the trial that can be tested on its recovered cloud indices
+are also allowed. A restriction on the source $D_{\cB}$
+requires checking that it leaves every required entry available.
+
+\newpage
+\ntitle{Returning to the volumes}\label{sec:return}
+
+We first give a finite-reward consequence of the proof.
+Choose $y_i>0$ with $\Prob(\Delta_i=y_i)=0$, and put
+\[
+  u_i=\Prob(\Delta_i<y_i),\quad p_y=\prod_i u_i,\qquad
+  l_i=y_i u_i-\psi_i(y_i)=\E[\Delta_i\,\mathbf1_{\{\Delta_i<y_i\}}].
+\]
+Suppose $p_y>0$. Define
+\[
+         \lambda_y=\min\{1,\min_i\rho_i u_i/p_y\}.
+\]
+We claim that
+\begin{equation}\label{eq:finite}
+       P(\rh,z)\ge\lambda_y\Big(zp_y-\sum_i l_i\Big).
+\end{equation}
+
+Take the trials in Section~\ref{sec:one} at rewards $y_i$,
+choosing $a_i$ by maximum projected value for each $i$.
+At fixed $N,h,b$ the maximizing counts can be held fixed
+on a set in $\cU$. Take $h,b\to\infty$ with $N$ sufficiently
+large at each step that
+\[
+               (h+b)\sqrt{\log(N+1)/N}\to0 .
+\]
+Then $a_i/N\to u_i$. Indeed the same projected fraction
+at $y_i\pm\eta$ gives bounds by the two secants of the
+full value about $y_i$, with errors at most
+$(h+b+o_n(1))\log(N+1)/(N\eta)$. Take the word limit,
+use \eqref{eq:one} in the indicated sequence, then let
+$\eta\downarrow0$. At this continuity point
+$\psi_i'(y_i)=u_i$.
+
+Subtracting $y_i a_i$ from each projected price gives the
+tensor $T$ of Section~\ref{sec:perm}. Hence, with $\mathbf N$
+the vector all of whose entries are $N$,
+\[
+       \lim_{n\to\cU}\frac{\langle T\rangle_{N,\mathbf N}}{N}
+              =\sum_i(o_i+f_i-l_i)+o(1)
+\]
+along this sequence. The sum bound and the opposite
+projection bound give the two directions of this equality.
+
+\newpage
+Use $c=\lfloor N\prod_i(a_i/N)\rfloor$ and the $k_i$ of
+\eqref{eq:ck}. Then $c/N\to p_y$ and $k_i/N\to p_y/u_i$.
+Equation \eqref{eq:transfer} gives
+\begin{equation}\label{eq:trial}
+ \lim_{n\to\cU}
+    \frac{\langle D_{\cB}[zc]\rangle_{N,\kk}}N
+ \ \ge\ \sum_i(o_i+(k_i/N)f_i)+zp_y-\sum_i l_i-o(1).
+\end{equation}
+Indeed, after centering, the extra factors in
+\eqref{eq:transfer} cost $(1-k_i/N)z_{F_i}(b)$ per upper
+position, tending to $(1-p_y/u_i)f_i$. The brackets add a
+constant score to the entire restricted trial.
+
+\paragraph{Exact supplies and the order of limits.}
+Use the fraction
+\[
+            \lambda_N=\min\{1,\min_i N\rho_i/k_i\}
+\]
+of upper slots in copies of the trial. Use only $O$ on the
+other upper slots and append $F_i$ until the prescribed
+supplies are reached. Clearing denominators realizes these
+rational proportions with whole copies of the trial.
+This is a restriction of a larger ordered sum by imposing
+the matching boundaries in the cloud. The remaining factors
+give their own centered values at the fixed heights.
+Since $\lambda_N\to\lambda_y$, these values contribute just
+their corresponding baselines in the limit.
+
+At each pair of heights the power limit in \eqref{eq:value}
+is a supremum over admissible multiples. It is therefore
+bounded below by the trial just described at those heights,
+even though we let its block length depend on the heights.
+This proves \eqref{eq:finite} in the stated order of limits.
+
+If $p_*=0$ or any supply is zero, the lower bound in
+Theorem~\ref{th:main} is immediate. Otherwise let $y_i\downarrow0$
+through the specified continuity points. Then $u_i\to t_i$,
+$l_i\to0$ and $\lambda_y p_y\to\alpha$. The lower bound
+in \eqref{eq:sandwich} follows. This completes the proof of
+Theorem~\ref{th:main}.
+
+\newpage
+\ntitle{How many choices to retain}\label{sec:entropy}
+
+Take $t_i>0$ and let $\alpha$ be as in Theorem~\ref{th:main}.
+Along trials giving the lower bound there, one can retain
+matchings with the following rates per upper slot.
+\begin{align}
+  \text{number of pairs} &\ \longrightarrow\ \alpha ,
+                           \label{eq:rates}\\
+  \text{size of lower list used for matching in register }i
+                  &\ \longrightarrow\ \alpha/t_i,\notag\\
+  \limsup\ \text{logarithm of the number of matchings}
+                  &\ \le\ \sum_i\frac{\alpha}{t_i}\hb(t_i).\notag
+\end{align}
+The list sizes in the second line include unpaired positions in
+the trial blocks. Additional lower slots used solely for padding
+are excluded. The last line counts choices of the sets,
+excluding input labels inside individual factors.
+
+Indeed at fixed $y_i$ the logarithm per slot in
+Lemma~\ref{lem:sparse} has upper limit
+\[
+          \max\left\{\hb(p_y),\
+                          \sum_i(p_y/u_i)\hb(u_i)\right\}
+\]
+by Stirling's formula. The second entry dominates. To see
+this put
+\[
+ f(s)=\frac{\hb(e^{-s})}{e^{-s}}
+       =s-(e^s-1)\log(1-e^{-s})\quad(s>0),\qquad f(0)=0.
+\]
+It is concave, since
+$f''(s)=-e^s\log(1-e^{-s})-1/(1-e^{-s})\le0$
+by $-\log(1-x)\le x/(1-x)$. Thus it is subadditive.
+Apply this with $s_i=-\log u_i$ and multiply by $p_y$.
+
+Use the same restricted set independently in the repeated
+blocks, with fixed boundaries. This multiplies the rate by
+$\lambda_N$. Now send $y_i$ to zero as in
+Section~\ref{sec:return}. These choices prove \eqref{eq:rates},
+including the case of zero supply by using no pairs.
+In particular there is no separate charge $\hb(p_*)$ for
+choosing the upper set at full first-order gain.
+
+\newpage
+\ntitle{Inputs in the unpaired positions}\label{sec:pivot}
+
+Take the blocks of \eqref{eq:trial} before padding, without
+the reward, on a diagonal sequence with $y_i\downarrow0$.
+Choose the heights and counts so that the errors in
+\eqref{eq:trial} go to zero, $c/N\to p_*>0$ and
+$k_i/N\to p_*/t_i$. The centered value per slot then tends
+to its empty matching baseline. The upper direction follows
+also by producing every pair from the reference and the
+opposite, at $o_n(1)$ cost for each fixed block.
+
+\begin{proposition}\label{prop:unused}
+On these blocks, in trials approaching the scored value with
+the unpaired input counts resolved, the number of pivot
+inputs used on unpaired lower positions, per upper slot,
+tends to zero.
+\end{proposition}
+
+\begin{proof}
+Increase the scores on the pivot inputs of $F_i$ by $x>0$.
+Write $F_i(x)$ for this opposite array. In the empty matching,
+$O_i$ uses only pivot inputs. Thus the same conversion from
+$O_i\otimes F_i(x)$ supplies $Y_i[x]$, since every matched
+term has obtained exactly $x$ extra score. This gives
+\[
+  \Pi^*(D_{\cB}(x))+cx
+      \le N\Pi^*(O)+k_i\Pi^*(F_i(x))
+             +\sum_{j\ne i} k_j\Pi^*(F_j)+o_n(1),
+\]
+where $D_{\cB}(x)$ changes just the unpaired pivot scores.
+At fixed format in a power, a trial with $m_i$ such uses
+per copy increases by $m_i x$. Consequently the upper limit
+of $m_i/N$ for near-optimal trials at zero is at most
+\[
+                 \frac{p_*}{t_i}\frac{\psi_i(x)}x-p_* .
+\]
+Here we used $v(F_i(x))-f_i=\psi_i(x)$ as in \eqref{eq:tilt}.
+Send $x\downarrow0$. This gives zero.
+\end{proof}
+
+Near-optimal means a price error tending to zero per upper slot.
+One may refine by the counts in arbitrarily high powers at
+each finite format. The order of choosing the outer diagonal
+is as in Section~\ref{sec:return}.
+
+\newpage
+\paragraph{The other inputs.}
+For a nonpivot input $j$ change its score in $F_i$ by $x$,
+and call the resulting volume per row $f_{ij}(x)$. The preceding
+proof still works for either sign of $x$, now without the
+term $cx$. Indeed $O_i$ uses none of this input. If $f_{ij}$
+is differentiable at zero, the number of occurrences divided
+by $k_i$ converges to $f_{ij}'(0)$.
+
+For example, take $r_i$ separate equations on register $i$.
+For row $j$ identify an input of height zero with an input of
+height $X_{ij}$. Take the zero inputs as pivots. If the laws
+are continuous at zero, then
+\[
+        t_i=\frac1{r_i}\sum_{j=1}^{r_i}\Prob(X_{ij}>0),
+      \qquad f_{ij}'(0)=\frac{\Prob(X_{ij}<0)}{r_i}.
+\]
+This follows by direct sum and the scalar maximum formula
+for the opposite of the two inputs. The distinct $X_{ij}$
+within this register need no joint independence. They may
+use different binary frames. The common word tensor of
+Section~\ref{sec:pair} has no row tag in the cloud.
+
+\paragraph{Why the positions must move.}
+For a single register at supply one, fix the entire upper
+paired set $I$ in advance with $|I|=c$. Permute those
+upper slots to the front, preserving the order within both
+parts. The unused upper slots are independent copies of $O_1$.
+For the remaining $c$ upper slots take the upper estimate
+of \old{}, Section~9, with empty competing array and $N$
+lower slots. Its proof uses only \eqref{eq:convert}.
+The centered value without reward, relative to the original
+empty matching baseline and divided by $N$, is at most
+\[
+                   -(c/N)(o_1+f_1)=-(c/N)\E \Delta_1
+\]
+up to errors vanishing as the heights increase after the word
+limit. Thus even allowing every lower set need not recover
+the baseline at the required count. The coupling in
+Section~\ref{sec:couple} keeps both marginals available. For example, at $c/N\to1/2$ with a standard normal
+input, fixing the set loses at least $1/(2\sqrt{2\pi})$ per
+upper slot.
+
+\newpage
+\ntitle{Averaging and scope}
+
+The first variation is pointwise for the geometric value
+and for individual price sequences. At a fixed prime one
+can average on the common sample space of \samp{}, Section~2,
+as in \relh{}, Section~20. For clarity, at any fixed number
+of slots and fixed heights the centered values are bounded
+uniformly in word length and sample. The empty matching
+bounds them below. Above, all choices are available from the
+empty matching by $O_i\otimes F_i\to Y_i$ with the reward
+bounded by $Nz$ and an error tending uniformly to zero.
+The word constructions and all control sets at a given
+format are the same for every sample in the unrestricted sum.
+Take countably many heights, powers, and shifts as needed for
+the limits. Uniform bounds and the common joint law give the
+fixed-format expectations. At the power and height stages the
+same baseline bounds per slot give dominated convergence.
+
+In particular, at fixed supplies the right derivative of the
+mean gain is
+\[
+               \E_{\rm sample}\min\big\{p_*,\min_i\rho_i t_i\big\}.
+\]
+This follows from $0\le P(\rh,z)\le z$. The sparse choices
+proving the lower bound may depend on the price. We have
+not interchanged an expectation with the selection of a
+particular restricted array.
+
+\paragraph{Limits of the result.}
+The two sides of \eqref{eq:sandwich} need not agree away
+from zero. The result computes the first variation and the
+limit of large losses in Corollary~\ref{cor:hard}. It concerns
+the actual simultaneous pairs on a product of registers
+competing with their reference system.
+
+For the determinant problem of \goal{} there is a further
+issue. Many such product columns enter one output matrix
+on overlapping words. The real norm and the geometric gain
+from copying must be controlled on the same array of
+coefficients. The count in \eqref{eq:rates} removes a
+redundant choice in a product column. By itself it gives
+neither this matrix estimate nor a real degree on all
+presentations.
+
+\end{document}
