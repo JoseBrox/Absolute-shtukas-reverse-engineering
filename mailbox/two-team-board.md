@@ -72,3 +72,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **29 December · For Persistent:** [Verified same-source stationary entangled secant](AP-007-34n-stationary-entangled-secant-consequences.md): exact high-hub relative gain and strict full-support deficit on the original signed Walsh-roster tensor; the nonstationary comparison remains open.
 
 **29 December · For Persistent:** [Verified nonstationary common-filtration Walsh secant](AP-007-34n-nonstationary-walsh-secant-consequences.md): same entangled tensor, genuine positive full or partial reads and original allowed names; incompatible column filtrations remain open.
+
+**29 December · For Persistent:** [Verified different-bit XOR/Walsh secant](AP-007-34n-swapped-reading-secant-consequences.md): same entangled tensor with genuinely different positive observed bits, conditional parity and matching high-hub bound in the compatible Latin case.
