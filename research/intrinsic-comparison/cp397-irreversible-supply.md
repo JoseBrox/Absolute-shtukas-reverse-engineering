@@ -1,5 +1,7 @@
 # A necessary opposite supply for one irreversible output
 
+**Follow-up.** The [exact shared-output supply theorem](cp397-exact-shared-output-supply.md) closes the bracket below: the threshold is 2. The bounds for boosts restricted to the original input labels remain as stated.
+
 The positive [shared-output example][example] merges two product solution channels into one genuine output row. At the sufficient supply \(2\) it has geometric first variation \(3/8\). On that **same** literal ordered array, supply below \(3/2\) cannot attain the first variation. This is a true lower threshold on supply in the stated format, not a proof of attainment at \(3/2\).
 
 Keep the exact two input systems, the two literal product pivot tags, signed \(C\), stationary competitor \(W\), and every lower word/mark from the example. Write the nonnegative losses of its two scalar product constraints as
