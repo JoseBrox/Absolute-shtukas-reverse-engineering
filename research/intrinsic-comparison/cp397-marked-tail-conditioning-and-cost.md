@@ -56,3 +56,5 @@ For the last inequality use \(\sqrt{1-\gamma}\ge1-\gamma/2-\gamma^2/4\) on this 
   \frac{c_0}{WN}\ge 1-\frac34\gamma^{3/2}.
 \]
 Thus exact right marking removes linear-in-radius relief from this particular small-radius **lower** bound. It does not show that the bound is attainable or that it exceeds a linear-in-\(H\) budget by an unbounded factor. Exact right class is an additional source mark, not a consequence of merely retaining a native cap or being measurable on its full tape. Both the operator example and the defining-cost bound have independent source audits; no Lean compilation.
+
+The [exact local fibre fold](cp397-exact-local-right-fibre-fold.md) finds a nonconvex segment even on the full original K-dependent cone, computes its exact distance to the marked fibre, and improves the defining-cost bound above to c≥W(N−distance²/2) for exactly marked witnesses. The latter is sharp as an inner-product bound, not an attaining height construction.
