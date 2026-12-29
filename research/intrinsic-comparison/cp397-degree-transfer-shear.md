@@ -109,3 +109,31 @@ One may combine any subset of the levels once each. The combined monomial expone
 Here \(Q_j(A)\) sums the floors of the individual entries; at each level it is at most both the row and column floor sums. In particular the valuation covers \(\sum_{j\ {\rm selected}}(Q_j(\alpha)-Q_j(\beta))\), as required for lattice inclusion. Taking all levels gives the ordinary divided-power lattice up to \(7\)-adic units, by Legendre's formula. Arbitrarily repeated weighted levels are not included in this stability assertion.
 
 This is a pairing-level estimate, not just determinant proximity. After undoing the harmless scalar, suppose \(\Lambda\subseteq\Gamma\subseteq7^{-s}\Lambda\). The same inclusions hold after either actual real Rees move, by applying the inclusions on all step intersections and summing their shifts. On the quotient of any nested pair of left flag steps the relative index of the two induced lattices is between zero and \(s\) times the quotient rank, both before and after the move. Thus its change in the signed Rees pairing is at most \(s\) times the rank times the absolute left jump. Common scalars cancel from the moved-versus-unmoved quotient. For a finite direct sum of degree slices with normalized rank, the error after division by \(h\) is bounded by the maximum \(s/h\) times the rank-averaged absolute left jump. At fixed \(r\), subexponential maximum degree, and bounded normalized left norm, this goes to zero. This applies in particular to the \(N\le h^2\) construction; replacing the ordinary lattice by these coherent carry lattices or divided powers does not change its limiting pairing. It does not rule out a genuinely different cross-degree transport or a change of filtration jumps, and does not use a general height bound for those other constructions.
+
+## 6. Approximate generic shear forces affine occupation scores
+
+The bounded-period degree model uses a linear occupation jump. In the fixed-degree **ordinary** symmetric carrier there is also a rigidity statement for genuinely nonlinear attempts to change that score. Let \(r\ge3\), let \(J,K\) be the first two occupancies in a uniform weak composition of \(N\) into \(r\) slots, and let \(f\) be a monotone jump as a function of one occupation. Give the combined filtration the monomial weight \(f(J)+f(K)\); it is the ordinary cone sum of the two flags in their common frame. Let \(g\) be the actual generic unit shear of the first two variables. Then, in the normalized generic filtration metric for this degree,
+\[
+ d^2(F,gF)\ \ge\ \tfrac14\inf_{\lambda,\eta}\mathbb E[(f(J)-\lambda J-\eta)^2].
+                                                               \tag{2}
+\]
+The bound is uniform in \(N\) and \(r\ge3\). It allows arbitrary degree/copy weights by averaging the right side. It says nothing about a shear that also mixes different degree carriers.
+
+Here is the displacement part. Hold all spectator exponents fixed, so the active total is \(t=J+K\) and the weights \(w_j=f(j)+f(t-j)\), \(0\le j\le t\), are symmetric under \(j\leftrightarrow t-j\). The shear matrix in this stratum is Pascal. Between any two disjoint symmetric row and column sets its rank is at least half the smaller cardinality: choose the lower half of the rows and the upper half of the columns, including the center on whichever set contains it if needed. Pairing these in increasing order gives row indices no larger than their paired column indices; the corresponding Pascal minor is strictly positive in characteristic zero (the binomial path determinant, with a nonintersecting family for this order). The disjoint symmetric sets used below cannot both contain the center.
+
+Let \(m\) be a median of the \(w_j\). In a simultaneous splitting of the moved and original filtrations denote their weights by \(x,y\). The mass \(x>m+s,\ y\le m\) is the projected rank from columns of weight \(>m+s\) to rows of weight \(\le m\), divided by \(t+1\); it is at least half the upper-tail mass since the rows have at least half the total size. The analogous projection for \(x\ge m,\ y<m-s\) is at least half the lower-tail mass. On \(x\ge m\ge y\) the squared distance dominates the sum \((x-m)^2+(y-m)^2\); integrate the two tails. This gives
+\[
+  d^2(F,gF)\ge\tfrac12\,\mathbb E\operatorname{Var}(f(J)+f(K)\mid J+K).
+\]
+The shear acts within each spectator stratum, so this is one rank-weighted average, not two incompatible splittings.
+
+For the conditional variance, put \(T=J+K\), let \(P\) be the self-adjoint operator \(f\mapsto\mathbb E[f(K)\mid J]\), and \(Q\) the conditional operator \(f\mapsto\mathbb E[f(J)\mid T]\). The quadratic form of the residual \(f(J)+f(K)-\mathbb E[f(J)+f(K)\mid T]\) is \(2(I+P)-4Q^*Q\) on functions of \(J\). On the orthogonal polynomial of degree \(j\) in the marginal of \(J\), the two operators have eigenvalues
+\[
+  P:\ (-1)^j\frac{j!}{(r-1)^{\overline j}},\qquad
+  Q^*Q:\ \frac{r-2}{(j+1)(r+j-2)}.
+\]
+To verify them, the falling-factorial moments are
+\(\mathbb E[(K)_{\underline j}\mid J]=(N-J)_{\underline j}j!/(r-1)^{\overline j}\) and
+\(\mathbb E[(J)_{\underline j}\mid T]=(T)_{\underline j}/(j+1)\), by counting compositions. For the leading coefficient of \(Q^*\) on degree \(j\), condition on \(J\): \(K\) has beta-binomial law with \(N-J\) trials and mixing variable \(\operatorname{Beta}(1,r-2)\). The leading coefficient of \(\mathbb E[(J+K)^j\mid J]\) is then the \(j\)-th moment of one minus that variable, \((r-2)/(r+j-2)\). Self-adjointness and preservation of each polynomial degree filtration give the stated diagonalization, including the finite support cases.
+
+The residual eigenvalues vanish on degrees zero and one. For even \(j\ge2\) they are at least \(2-4/3\); for odd \(j\ge3\) the negative \(P\) term has magnitude at most \(1/4\) and the \(Q^*Q\) eigenvalue at most \(1/4\), so the residual is at least \(1/2\). This proves (2). The assumption \(r\ge3\) is real: with two variables the total \(J+K\) is fixed; a nonlinear score antisymmetric about \(N/2\) can leave the pair sum constant. Equation (2) forces approximate generic same-profile shear to make the jump close to affine within this specific occupation class; it does not transfer a generic metric approximation to equality of actual prime Rees lattices.
