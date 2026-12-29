@@ -91,3 +91,30 @@ The theorem does not pay arbitrary incomparable noncomplementary collisions, pro
 [one]: one-defective-cut-filling.md
 [replay]: ../../../computations/support/repeated-complementary-defect-filling.js
 [criterion]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/032b80960d267270d92991f4913d62f539ef9691/research/foundations-rebuild/print/powers-of-one-elementary-system.tex#L134-L223
+
+## 4. Ordered scalar gates on the balanced subcube names
+
+The balanced ordinary controls are stronger than isolated one-site examples: they pass all [AP006.2 ordered scalar gates][ordered-gates] whose column inputs are literal subcubes of this placed geometry. Arbitrary generated non-subcube column names are not covered. The same proof applies to balanced complementary sites with \(\delta_s\le(\log2)/2\) and to any subcube for which \(\sum_{\rm fixed}\delta_s\le-\tfrac12\log u\), with \(u\) its weight.
+
+Indeed, start with no initial coordinate rows and now let \(B_j\) be the actual input subcube of column \(v_j\), \(u_j=\mu(B_j)\), and \(J_j\subset B_j\) the cells where it increases the span. Let \(d_j=\mu(J_j)\). Repeat the relative image comparison with second summand \(\Lambda X_{B_j}\) instead of \(O\). Its kernel uses \(B_j\setminus J_j\), and the telescoped correction is
+\[
+  \sum_j\big[D(B_j)-D(B_j\setminus J_j)\big]
+\]
+after summing primes, with \(D\) now in log-index units. This time one should retain the rejected-cell term. For any subset \(F\subset B_j\), factor off the fixed primitive branches and retain the actual free-site subset \(F'\). Then
+\[
+  D(F)=\mu(F)\sum_{\rm fixed}\delta_s+u_j D_{\rm free}(F').
+\]
+Here \(D_{\rm free}\ge0\), and it vanishes on the full free cube. Thus the \(j\)-th difference is at most \(d_j\sum_{\rm fixed}\delta_s\le-\tfrac12 d_j\log u_j\). Zero inputs and zero increments contribute zero.
+
+In the split reference, the greedy columns in each cell form a basis, since the list ends in a coordinate basis on full names. Let \(P\) be the law of this greedy basis \(I\) and \(V\) the literal ordered matrix. Its accumulated ordinary prime index is \(q'=\mathbb E_P\log|\det V_I|\). To see the real allowance use the law
+\[
+ Q_z(I)=\frac{(\det V_I)^2\prod_{j\in I}z_j}{\det(V\operatorname{diag}(z)V^{\mathsf T})}.
+\]
+It is the determinant law of the projection matrix \(W^{\mathsf T}W\), where \(W=(V\operatorname{diag}(z)V^{\mathsf T})^{-1/2}V\operatorname{diag}(\sqrt z)\). The determinant generating formula gives \(Q_z(I)\le\prod_{j\in I}y_j(z)\), where \(y_j(z)\) are its marginals. Along a sequence minimizing the log-capacity objective of AP006.2, \(y_j(z)\to d_j\) even if the infimum is on a boundary: in \(x=\log z\) the objective is bounded below (apply Jensen to the actual law \(P\)), its gradient is \(y-d\), and its Hessian is the uniformly bounded covariance of a basis indicator. A fixed sufficiently short gradient step would lower the objective by a fixed multiple of the squared gradient; hence the gradients tend to zero. This also handles matroid faces without assuming a finite optimizer. Taking the \(P\)-expectation of \(-\log Q_z(I)\) yields
+\[
+ K_V(d)-q'\ge-\tfrac12\sum_j d_j\log d_j
+             \ge-\tfrac12\sum_j d_j\log u_j .
+\]
+This covers the arithmetic correction already without the extra nonnegative \(L(u_j,d_j)/2\) in the source gate. The source's actual tower squeeze then gives every fixed-depth ordered test for these same column names; there is still no additivity claim for equal-depth reductions. In particular the \(p=2\) ordinary repeated complementary pair in §3 meets the hypotheses by direct evaluation of its one-site index. It supplies a real carry control within these scalar tests, not a proof of all the source axioms or of native identification.
+
+[ordered-gates]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/716c197657db0a48b8c884b4950c34d154f5e5e7/research/intrinsic-comparison/geometry-from-prime-power-tests.md#2-coupling-different-primes
