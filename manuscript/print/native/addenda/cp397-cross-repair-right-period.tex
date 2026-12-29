@@ -267,16 +267,17 @@ This actual permutation \(\tau\) fixes the bits, sign and phase. With
 
 \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6facba095e91b8d52c78917501f200bd54d3c1cc/research/intrinsic-comparison/cp397-depth-three-tape-counterexample.md}{G2770}
 compares these seven actors for the same fixed right profile in either
-of the two allowed orders. Every actor has the same pointwise signed
-split read through \(p^3\) at every tested \(p\), the same fixed
-integral named reads including \((d,\rho)\), and the same original full
-one-record law. Hence each individually remains uniform modulo the
-tested \(p^4\), but the \(p^4\) read is \textbf{not} fixed pointwise:
-the core \(u_0=961\) with high index zero changes \(\kappa_A\) by \(4R\)
-under \(\tau\). The two-digit taps, declared clock and ordered score
-profile in the finite-port test are unchanged. This is the tape of one
-actor and its conjugate, not the joint tape of both Walsh anchors, since
-the block swap in the other anchor exposes the upper old digit blocks.
+of the two allowed orders. At each tested \(p\), the actors agree
+pointwise through \(p^3\) in the signed split read and in the fixed
+integral named reads, including \((d,\rho)\). They have the same
+original full one-record law. Hence each individually remains uniform
+modulo the tested \(p^4\), but the \(p^4\) read is \textbf{not} fixed
+pointwise: the core \(u_0=961\) with high index zero changes
+\(\kappa_A\) by \(4R\) under \(\tau\). The two-digit taps, declared
+clock and ordered score profile in the finite-port test are unchanged.
+This is the tape of one actor and its conjugate, not the joint tape of
+both Walsh anchors, since the block swap in the other anchor exposes the
+upper old digit blocks.
 
 Fix any pair \(j\ne k\) in the seven. On a complete low block the two
 high indices \(i+ja,i+ka\bmod N\) are independent uniform after
@@ -335,13 +336,13 @@ Apply the source
 \href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean\#L385-L400}{full
 norm} and
 \href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean\#L465-L469}{profile
-inner product} to the exactly jointly uniform variable in
-\(\mathbb Z[i]\times\mathbb Z[i]\), with the two usual splitting
-coordinates per factor and the \(31\)-period envelopes for two digits.
-The supports lie in \((1,31]\) and below the envelope. Profiles in
-different product slots are orthogonal, each with squared norm
-\(\|a\|^2\). Thus the two comparison points are at distance
-\(\sqrt 2\|a\|\) and the original pair satisfies \[
+inner product} to the product-ring variable, now exactly jointly uniform
+modulo \(31^2\), with the two usual splitting coordinates per factor and
+the \(31\)-period envelopes for two digits. The supports lie in
+\((1,31]\) and below the envelope. Profiles in different product slots
+are orthogonal, each with squared norm \(\|a\|^2\). Thus the two
+comparison points are at distance \(\sqrt 2\|a\|\) and the original pair
+satisfies \[
    d\bigl(\zeta(a,\mathcal V_j),\zeta(a,\mathcal V_k)\bigr)
        >\sqrt{2(37/32)\log(21/20)}-\frac4{\sqrt{30000}}>0.30 .
 \] This holds for every pair. The
@@ -365,4 +366,23 @@ is a separate supplied-coordinate Laurent face calculation, not a
 premise for this CP397 comparison. In particular no common
 original-marked source map, all-place comparison, or new Lean
 formalization is claimed here.
+
+\textbf{Later scoped checks.}
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/312513213298af333677a3e0ce7e4717aad5d966/research/intrinsic-comparison/cp397-integral-riesz-anchors.md}{G2820}
+computes the Riesz probes of the fixed CP397 receiver. Among the five
+tested primes, integral held metric probes need one extra digit only at
+\(11\); one external anchor releasing just the strict fifth removes that
+delay. For those exact named readouts the canonical dual Gram is the
+unattained semilocal infimum; global no-delay ambient probes leave the
+pinned \(A=0\) setting. Neither is a source-height witness. Separately,
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/49ca8f4f714abce3ea664c87df5343ebab2590b9/research/intrinsic-comparison/gaussian-normalized-mixture.md}{G2850}
+gives two admissible Gaussian log-volume families with equal normalized
+variance and different fourth moments on the same named fair coin. The
+distance from the coin filtration to its truncation at the fixed radius
+\(1/2\) distinguishes the choices in the generic models and in every
+corresponding special fibre over the fixed field. This distinguishes admissible
+interface choices. \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/271ba823dc39e6148cfe9f5f09190c4d71dd8776/research/intrinsic-comparison/gaussian-rank-tail-calibration.md}{G2860} then proves that a suitably
+chosen normalized mixture cannot arise from the unchanged rank
+construction over the fixed field. Neither identifies source heights,
+digit profiles or original CP397 marks.
 \end{document}
