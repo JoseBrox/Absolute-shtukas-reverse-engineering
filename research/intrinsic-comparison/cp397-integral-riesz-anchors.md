@@ -122,3 +122,24 @@ which is divisible by \(17\). Correct it by
 The two corrections keep the site sums, kill the strict defect using the literal contrast difference \(20\), and supply the expanded value \(289=17(17c-28\kappa)\). Both are \(17\)-integral and divisible by \(17\). This gives an *actual held* vector with receiver \((0,1)\), still invisible mod \(17\) to every integral pinned \(A=0\) anchor, regardless of fifth holds. Multiplying by the \(17\)-unit \(465\) gives a whole-integer held witness if desired. Its \(17^{h-1}\) multiple gives the same obstruction at depth \(h\).
 
 Thus the semilocal strict-only repair at \(11\) does not by itself globalize. The explicit ambient probes above do give all-place recovery; their sums can omit the four pinned tags without affecting any pairing on held vectors, but same-depth recovery at \(17\) requires at least one probe leave \(A=0\) in that pinned setting. This uses the named physical corrections, not just the list of prime divisors of the Riesz denominator.
+
+
+## 5. Real price of the strict-only repair
+
+The strict-only enlargement has no positive *infimum* gap above the canonical real dual Gram, even though its integral equality case fails at \(11\). In fact fix \(\ell=(255,-204)^{\mathsf T}\), and put \(n_0=T+R\ell\). By the old strict identity, \(n_0\) is perpendicular to the entire held space. Its squared norm is
+\[
+           \|n_0\|^2=86190-\ell^{\mathsf T}H^{-1}\ell
+                    =\frac{30719459874480}{454403059}>0 .
+\]
+For either named pure covector \(e_i\) take \(b_i(\lambda)=R e_i+\lambda n_0\). These probes still read the exact two original names. For semilocal \(\lambda\equiv3\bmod 11\), they are integral at the five tested primes because the held pieces \(R(e_i+\lambda\ell)\) meet the unique \(11\) congruence, and the added piece \(\lambda T\) is integral there. They release only the strict fifth. The joint Gram is exactly
+\[
+           H^{-1}+\lambda^2\|n_0\|^2
+                         \begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Choosing \(\lambda=3/(1+k\cdot2\cdot7\cdot11\cdot19\cdot23)\) gives the supported arithmetic and approaches zero in the real metric. Thus the canonical dual Gram \(H^{-1}\) is the infimum in the positive-semidefinite order for those exact same-depth named probes. It is not attained: any probes for those covectors have projections \(R e_i\) and a positive-semidefinite Gram addition from the perpendicular components, with equality only if they vanish. The pure Riesz rows themselves are not both integral at \(11\). This is a semilocal real infimum, not a simultaneous bound on absolute coefficient houses.
+
+For comparison, take the global integer ambient probes above with only the five **unpinned** tags in each of the site sums. They read the same two names, since the four pins of each paired held vector vanish. The two ambient anchors have Gram
+\[
+                \begin{pmatrix}167090&92440\\92440&162939\end{pmatrix},
+\]
+using orthogonal site sums of squared norm \(20\) each and strict/expanded vectors of squared norms \(86190,46759\). This is an exact globally integral realization, not a claim of optimal integer real price outside the held space.

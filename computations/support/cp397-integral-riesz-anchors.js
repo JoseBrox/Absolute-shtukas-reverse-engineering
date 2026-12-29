@@ -118,3 +118,22 @@ assert.deepEqual([read(witness,strict),read(witness,B5)],[f(0),f(0)]);
 check(witness.every(x=>x[1]%17n!==0n)&&204n%17n===0n&&289n%17n===0n,'literal p17 held witness');
 check((-136n)%17n===0n&&68n%17n===0n,'mean term vanishes against all pinned A=0 at 17');
 console.log('17 obstruction for pinned A=0 even after both fifths are released checked');
+
+const ell=[255n,-204n];
+const normal=R.map(([a,b],j)=>add(T[j],add(mul(a,f(ell[0])),mul(b,f(ell[1])))));
+const energy=dot(normal,normal,w);
+assert.deepEqual(energy,f(30719459874480n,454403059n));
+assert.deepEqual([dot(normal,rawU,w),dot(normal,rawV,w)],[f(0),f(0)]);
+const Pobs=ps.reduce((a,b)=>a*b,1n);
+for(const k of [0n,1n,5n,13n]){
+ const lam=f(3n,1n+k*Pobs);
+ const a=R.map(([x,y],j)=>add(x,mul(lam,normal[j]))),b=R.map(([x,y],j)=>add(y,mul(lam,normal[j])));
+ check([...a,...b].every(x=>ps.every(p=>x[1]%p!==0n)),'semilocal exact norm repair');
+ const e=mul(mul(lam,lam),energy);
+ assert.deepEqual([dot(a,a,w),dot(a,b,w),dot(b,b,w)],Hinv.map(x=>add(x,e)));
+}
+const kp=K.map((a,j)=>pin.includes(names[j])?f(0):a),cp=C.map((a,j)=>pin.includes(names[j])?f(0):a);
+const ag0=T.map((a,j)=>add(a,sub(mul(f(64),kp[j]),mul(f(51),cp[j]))));
+const ag1=W.map((a,j)=>add(a,sub(mul(f(119),kp[j]),mul(f(72),cp[j]))));
+assert.deepEqual([dot(ag0,ag0,w),dot(ag0,ag1,w),dot(ag1,ag1,w)],[f(167090),f(92440),f(162939)]);
+console.log('strict-only dual Gram infimum and pinned global ambient Gram exact');
