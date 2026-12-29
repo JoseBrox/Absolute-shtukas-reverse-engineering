@@ -70,3 +70,17 @@ The useful remaining gate is a mark-preserving comparison on a single uniform in
 [volume]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/ProductFormula/Defs.lean#L119-L158
 [calibration]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/761f57e4/research/intrinsic-comparison/cp397-literal-image-divisor-correction.md
 [replay]: ../../computations/support/cp397-held-volume-row.js
+
+## 5. A nonzero fixed-prime test on the original raw sampling chart
+
+There is a concrete positive instance of the source fixed-prime theorem on that chart, without using the previous held sample as if it were uniform. Still over \(K=\mathbf Q(i)\), take \(\kappa,c\) independently uniform modulo \(7^4\) and lift their integer representatives to \(\kappa U+cV\) on the original held chart. The sample \(V_0=\kappa+ic\) is then genuinely uniform in \(\mathbf Z[i]/(7)^4\). The identity and conjugation sheets read the literal \(\kappa+ic,\kappa-ic\); inert Frobenius swaps them. For the [separation requirement][frobenius] in \(\mathrm{IsFrobenius}\), \(i\) has distinct residues \(i,-i\), and \((a+bi)^7=a-bi\) on the residue field. On the raw chart sheet swap is \(\kappa U+cV\mapsto\kappa U-cV\).
+
+Set \(n=1,\ \mathrm{top}=8,\ N=2\). Use one unit count on \((1,8/7]\) on the conjugate sheet, and one on \((7,8]\) on the identity sheet. Their count profiles are admissible on periods with lower endpoints \(1\) and \(7\), respectively. The one nonzero prime correlation at \(p=7\) is the identity-sheet term, with interval length \(1/7\) in the integration variable. The two lower points of each participating orbit are \(\mu,7\mu\) with \(1<\mu\le8/7\); its point above top in the target period is \(x=49\mu\), on the conjugate sheet. The two [polygon slopes][polygon] there are \(x/7,x/49\). Thus the first two weights of \(u\) are \(8x/49,x/49\) on \((49,56]\), and the profile mass is \(9/7\) using \(dx/x\). The lower source-profile inner products on the selected two pieces are \(2/7\) and \(8/7\), respectively. The actual fixed-prime lemma supplies, for this same \(V_0\),
+\[
+  \frac17+\frac97=\frac{10}{7}
+    \ \le\ \sum_i\beta\big(\zeta(a_i,V_0),\zeta(u,V_0)\big).
+\]
+These are unweighted fixed-prime quantities. This is a genuine positive test of the source theorem on a uniform sample drawn from the original marked raw chart. It is not an evaluation of \(\beta\) by the charged scalar row in §2: the operands are the source's centered arity-one lifts of that sample. No source-to-native map of their generic labelled filtration rays has been established. Nor is the held \(\kappa=1\) actor test the uniform ensemble. The rational coordinate pair used here remembers both coordinates of \(V_0\) but is not closed under the non-base Witt actor. Replacing it by two independently \(\mathbf Z[i]/(7)^4\)-uniform coordinates would keep \(V_0\) uniform but the map to \(V_0\) would forget a nonzero kernel. Neither substitution identifies the two ensembles. The global cutoff remains unchanged.
+
+[polygon]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/Polygon.lean#L38-L112
+[frobenius]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Frobenius.lean#L36-L55

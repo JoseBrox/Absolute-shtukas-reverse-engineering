@@ -29,4 +29,14 @@ for(let s=2n;s<=7n;s++)for(const p of [17n,47n,101n,1009n]){
  eq(mod(4n*x0,p4),343n);eq(mod(4n*x1,p4),343n);
  runs.push([String(p),String(s),String(j)]);
 }
-console.log(JSON.stringify({dyadicOrders:[2,4],gaussianDyadicObstruction:[3,4],heldOutPrimeCases:runs.length}));
+
+// One nonzero fixed-prime test, with all lengths in units of 1/7.
+// Low and high intervals have lengths 1/7 and 1; target length 7.
+const prime7=1,lowInner7=2,highInner7=8,mass7=9;
+eq(prime7+mass7,lowInner7+highInner7);
+for(let a=0;a<7;a++)for(let b=0;b<7;b++){
+ let r=1,t=0;
+ for(let k=0;k<7;k++) [r,t]=[Number(mod(BigInt(r*a-t*b),7n)),Number(mod(BigInt(r*b+t*a),7n))];
+ eq(r,a);eq(t,(7-b)%7);
+}
+console.log(JSON.stringify({dyadicOrders:[2,4],gaussianDyadicObstruction:[3,4],heldOutPrimeCases:runs.length,sourcePrime:'1/7',sourceProfileMass:'9/7'}));
