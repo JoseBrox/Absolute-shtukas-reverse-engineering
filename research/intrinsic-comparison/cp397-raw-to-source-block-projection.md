@@ -45,6 +45,16 @@ Put \(n=(2H-h)_+\). For \(h<2H\), the actual higher balanced and ordinary blocks
 \]
 Whenever \(s=H\) this gives the exact nearest distance \(\sqrt N\), attained by zero. This includes \(h\le H\), but also some deeper cap regimes: at \(m=n\) with \(H/2\le n<H\), for example, the whole projection is still zero at \(h=2H-n>H\). Relative radius \(o(\sqrt{H\log p})\) on the same actor using only such a cap requires \(h\ge 2H-o(H)\). At \(h=2H\) the complete finite integer tape itself is available, so this is not a failure of the full joint record. No assertion about equality at an intermediate depth, a source-height-zero minimizer, or an exchange of limits is implied.
 
+### The asymptotic whole-cap depth is sufficient as well
+
+For \(H\le h\le2H\), let \(X_\ell,K_\ell\) be the actual low \(h\) balanced and ordinary digits read by this **whole** cap, and set \(\widetilde y=\zeta_b(X_\ell+p^mK_\ell)\) on the same original sample and with the same profile. The difference of the two integers is \(p^h(X_u+p^mK_u)\). For \(n=2H-h\) its entropy is at most \(2n\log p\), because the omitted pair of blocks has just \(p^{2n}\) values. In fact its support has cardinality \(A+(A-1)\min(p^m,A)\) for \(A=p^n\), by the union of \(A\) intervals of length \(A\) starting \(p^m\) apart. The [source error-entropy bound](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Basic.lean#L150-L161) therefore gives
+\[
+ d(y_m,\widetilde y)\le 2\sqrt{2n\log p}.
+\]
+The two integers have the same uniform \(Y_m\bmod p^H\), so the original right-period theorem gives exactly the same right class and moving local contact. This is a finite actual competitor, not a rescaled native metric or a rounded independent sample.
+
+Combining the lower bound above (which has \(s\ge n\)) and this competitor, the infimal relative generic error using that whole cap lies between \(\sqrt{n/H}\) and \(\min(1,2\sqrt{2n/H})\). Thus \(h\ge2H-o(H)\) is both necessary and sufficient for vanishing relative generic error, uniformly in \(m\). The extra generic approximation costs neither an auxiliary prefix nor a change of the originally compared right class. It does not assert an exact intermediate distance, a scalar-only cap, a cofinal point, or a zero-height witness preserving the same right class.
+
 This rules out a natural class of read-dependent, stable source maps even on the now compatible native graph, and distinguishes what a genuinely joint source construction must retain. It does not exclude comparisons that explicitly keep more data and do not intertwine these conditional projections. Exact finite variances and primary source hypotheses reviewed independently; no new Lean compilation.
 
 The companion [augmented prefix comparison](cp397-augmented-source-height.md) constructs a useful joint witness after an explicit extra prefix is kept. The generic projection obstruction is for the unaugmented point discussed here.
