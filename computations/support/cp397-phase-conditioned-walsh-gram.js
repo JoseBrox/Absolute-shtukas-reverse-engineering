@@ -51,3 +51,15 @@ for(let L=1;L<=7;L++){
 }
 check(Q**2n%2n===1n&&4n*Q**2n===M*M/4n,'odd numerator phase mass');
 console.log(JSON.stringify({Q:String(Q),cases,wordTests,selectedScale:[1,7]}));
+
+for(let L=2;L<=7;L++) {
+ for(let ph=0;ph<1<<L;ph++){
+  let selected=0;
+  for(let signs=0;signs<1<<L;signs++){
+   const r=(signs&1)^((signs>>1)&1);
+   const ks=ph^r;
+   selected+=ks.toString(2).split('').filter(a=>a==='1').length%2?-1:1;
+  }
+  check(selected===0,'diagonal-only phase masks one relative sign');
+ }
+}

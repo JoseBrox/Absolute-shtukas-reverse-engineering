@@ -64,6 +64,30 @@ There is an intermediate sharp requirement within the bit-phase class. Require z
 
 These three metric requirements are therefore distinct: one-view marginal/centered Gram, a selected tensor cross, and the full centered two-view word Gram. Reading an unchanged uniform \(V\) and an independent clock establishes the first kind where stated, not the last. The result does not decide whether some different inactive re-completion can satisfy a conditioned whole metric, and does not infer a source right-period construction.
 
+## 5. Exact attainable phase masses, and a near-orthogonal alternative
+
+For the selected full \(c\)-word cross in §3, the admissible unequal masses are exactly the multiples of \(2^{1-L}\) summing to one. Necessity is the parity count there. For sufficiency partition the \(2^L\) equally likely original bit words into pairs of opposite total parity and group those pairs into the desired masses. The selected full product cross cancels in each pair and hence in each group; for every particular bit word the whole scalar word marginals of both views and the full active odd cap are unchanged. This gives no full-metric guarantee for those grouped phases.
+
+On the one-letter specimen a different label can make the cross small without making it zero. Put \(\ell_g=k\oplus l\oplus g(w)\) for any Boolean function \(g\) of the actual original magnitude core \(w\). This phase is sign invariant. Both records' whole scalar marginals remain unchanged: in the active \(\kappa_A\)-fibre one can still flip \(l\) with \(w\) fixed; in the active \(c_A\)-fibre one can flip \(k\); for inactive \(\kappa_B\) use the \(h\) flip with \(w,l,k'\) fixed, and for inactive \(c_B\) the \(k\) flip at fixed inactive sign. It also preserves each record's full odd cap marginal separately. On the active cap fibre the \(k\) flip leaves \(w\) fixed (the other original core \(u\) is determined anew by the same cap); on the inactive cap fibre the \(h\) flip at fixed \(l,k'\) leaves \(w\) fixed (again adjust \(u\) within the same cap). This is not a claim of independence from both full odd tuples jointly.
+
+For each fixed \(u,w\), conditioning on \(\ell_g\) gives the two crosses of §2 with the common sign multiplied by \((-1)^{g(w)}\). The conditional dyadic means are unchanged and \(u,w\) retain their original uniform law under the phase. Thus the two centered crosses are
+\[
+  (-1)^{\ell_g}\,\frac1Q\sum_{w=0}^{Q-1}(-1)^{g(w)}
+  \quad\text{and}\quad
+  \frac54(-1)^{\ell_g}\,\frac1Q\sum_{w=0}^{Q-1}(-1)^{g(w)}.
+\]
+Because \(Q\) is odd, their best magnitudes in this class are \(1/Q\) and \(5/(4Q)\), achieved by balancing the two values of \(g\) to within one. This can be much smaller than the original bit-conditioned crosses, but no amount of balancing attains zero in this class, and the arbitrary phase still faces the independent literal odd numerator obstruction.
+
+## 6. Which stronger and weaker requirements actually separate
+
+A nontrivial word phase can preserve the full old two-view cross if it preserves only the **factorwise** separate marginals, rather than the whole ordered active \(c\) word. Keep the actual relative high bits \(h_i\oplus h_1\) for \(i>1\), giving \(2^{L-1}\) phases independent of all old odd caps. At fixed \(h\) in one factor, the inactive \(\kappa_B\) mean is its original mean, independent of \(h\); the inactive signed \(c_B\) mean is zero. Its cross with the active vector is zero after centering at the conditional means: \(k\) is independent of \(l\) and of \(k\oplus h\oplus l\) separately, the \(cc'\) term averages to zero over \(k\), and the mixed terms vanish by \(s\). Thus the joint moment of the two one-factor raw vectors at fixed \(h\) is the product of their means with the inactive mean independent of \(h\). Tensoring across the word then conditioning on the relative high bits preserves the whole centered raw cross zero. Every single \(h_i\) is still fair in such a phase, so the individual whole scalar laws in each slot are unchanged. But the parity vector of the active \(c\)-word is constrained, so the **whole ordered \(c\)-word law** does change. This does not meet the stronger marginal requirement of §3.
+
+There is also a concrete difference if one requires only a diagonal simultaneous sign. For \(L\ge2\) take the \(L\) phase bits
+\[
+  \varphi_1=k_1\oplus{\bf1}_{s_1\ne s_2},\qquad \varphi_i=k_i\ (i>1).
+\]
+They are invariant under simultaneous sign, independent of the full active odd word cap, and preserve the whole ordered active signed \(c\)-word marginal: in the latter conditioning the signs are fixed and the \(k_i\)'s still fair. Conditional on the phase, the sign factor in the selected \(c\)-word product has the extra \(s_1s_2\) factor, while all amplitudes are independent of these freely varying original signs. It averages to zero. This attains \(2^L\) phases for that selected cross under the weaker diagonal requirement. It does not preserve factorwise sign invariance, the entire word cross Gram, or necessarily the inactive whole marginals. Thus replacing the actual sign action by one simultaneous sign really changes the sharp test.
+
 **Provenance.** Native-bridge and exchange-audit checked the literal parity obstruction, the selected word optimum and the full tensor test. The [exact replay][replay] checks conditional Walsh signs and finite character controls on the published bit system. No new sample is created by the argument and no Lean compilation is claimed.
 
 [phase]: cp397-signed-phase-capacity.md
