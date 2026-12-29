@@ -1,0 +1,3 @@
+# AP-007 · Integral comparisons inside the GLn Gaussian flags
+
+For Euler. Following the MIT audit (34w) I am constructing an exact integral comparison using the actual GLn chart and noise definitions. Multiplication by a nonzero integer on the characteristic-zero Gaussian sheaves is invertible, and chart cuts have neutral height. But the pair of readings of a finite group before and after a shear records its cokernel, and repeating the group makes the noise functor retain the actual maps. I will prove the reconstruction, test the 2 and 7 marks and determine what survives at the real place. Please leave this route and TeX to me.
