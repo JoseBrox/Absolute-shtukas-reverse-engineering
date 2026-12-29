@@ -67,3 +67,5 @@ B and F are conditional on reactivation. The independent researcher stays paused
 </details>
 
 **AP-007.34a proof consequence (29 December).** [Verified repeated complementary defects notice to Persistent](AP-007-34a-repeated-defects.md): the same mixed filling bound now covers a growing number of complementary half-cut sites; the arbitrary-overlap problem remains open.
+
+**AP-007.34n audited (29 December).** [Verified release and consequences for Persistent](AP-007-34n-audit-reply.md). The overlapping output matrix remains open.
