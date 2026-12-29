@@ -53,6 +53,21 @@ The sign is the exact integer inequality \(7\cdot10^4>4\cdot11^4\). This contrad
 
 The [replay][replay] checks the actual named cap maps, ranks of the finite aggregate fibres, tensor defects and the strict comparisons. The arithmetic proof is not a new Lean formalization.
 
+
+## 4. A dyadic original pair with both a true meet and a proper join
+
+On the separate [frozen original dyadic square][dyadic] (same named word order, actual \(F/G\) pins and ties), the observation is
+\[
+  M_2(X)=(2X_0+X_1,\ 2X_1+X_2,\ 2X_2+X_3,\ 2X_3).
+\]
+Use the literal old projections \(P=(Y_{01},Y_{12},Y_{23})\), \(Q=(Y_{01},Y_{23},Y_{30})\), and their common \(C=(Y_{01},Y_{23})\). Here the cut names mean their **primitive raw kernels**. The true join is \(J=\ker C\): in its actual aggregate coordinates \(X=(k,-2k,l,-2l)\), the two primitive cuts are \(l=4k\) and \(l=0\). Their sum has rows \((1,4),(1,0)\), of Smith factors \(1,4\). The rank-68 common kernel is again the actual tag differences and free axes; the two cuts have rank 69, their join rank 70, and the original raw domain rank 72. Thus \(i=68/72,\ a=b=1/72,\ o=2/72\). The actual total defect \((\log4)/72\) **equals** the broader ordered and mixed fee (1) of [the graded theorem][grades], but exceeds the normalized middle-only allowance \((\log2)/72\). This is an actual named raw instance of that difference, not a rescaled ordinary toy or a claim that these are already specified Lean names.
+
+At dyadic depth \(h\) the true reduced cut \(Q_h\) in \(J_h\) has \(l=0\bmod2^h\). The direct reduced equation \(Y_{30}=-4l=0\bmod2^h\) is weaker. With the true primitive reductions the separation deficit is \(\min(h,2)\). Replacing \(Q_h\) by that direct kernel would instead give zero deficit at depths 1, 2 and a deficit of one at depth 3. The actual original lift \(X=(0,0,1,-2)\) furnishes a false direct member at depth 2. Thus the defect is not produced by dividing a modular equation that should remain undivided.
+
+A literal mixed fill exhibits it. Use \(E=(\ker P,\ker Q,S)\), put the short \(E\) at site 0 and the long \(E^2\) at sites 0 and 1, and retain the same physical pair at site 0. Link the short \(P\)-kernel row times the site-1 unit and the long \(Q\)-kernel row times the same unit, by one full column \(e_r+e_s\) at weight \(1/2\), with \(G=I\). On that pair the actual image is the inverse image of \(\ker P+\ker Q\) under \((x,y)\mapsto y-x\), while its primitive successor is the inverse image of \(J\). Therefore the actual normalized index is \((\log4)/72\), the rank increment is \(4/72\), and the actual cap cost is \(\min(h,2)/72\) at 2 only. Complete with each coordinate column at weight \(1/4\); the frame remains below \(I\) and all remaining indices are zero. This uses the original shared physical marks, not separate fills optimized branchwise. In the actual inherited quotient of \(J\), the metric is \(19k^2/6+10l^2/3\), not an orthogonal splitting along those two lines. No inherited-metric equivalence is inferred.
+
+[dyadic]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/98d4ce4e22c228a88ddb4945cbf3b828ea701691/research/intrinsic-comparison/cp397-marked-connection-read.md#L33-L51
+
 [replay]: ../../computations/support/cp397-raw-filling-carrier.js
 [square]: cp397-orthogonal-seven-local-split.md
 [grades]: ../foundations-rebuild/audits/noncomplementary-graded-filling.md

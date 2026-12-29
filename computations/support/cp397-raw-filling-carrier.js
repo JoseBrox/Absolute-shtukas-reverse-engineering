@@ -30,4 +30,14 @@ for(let k=1;k<=5;k++){
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)
   eq(W[i].reduce((z,x,t)=>z+x*W[j][t],0),i===j?n:0);
 }
-console.log(JSON.stringify({cases,rawMixedPrimeExponents:[70,70],rankFourLinearExcessPositive:true}));
+const dyadic=[];
+for(let h=1;h<=5;h++){
+ const q=2**h,truth=new Set(),naive=new Set();
+ for(let k=0;k<q;k++){
+  truth.add(mod(4*k,q));
+  for(let l=0;l<q;l++)if(mod(4*l,q)===0)naive.add(mod(4*k+l,q));
+ }
+ eq(q/truth.size,2**Math.min(h,2));eq(q/naive.size,2**Math.min(2,Math.max(h-2,0)));
+ dyadic.push([h,q/truth.size,q/naive.size]);
+}
+console.log(JSON.stringify({dyadic,cases,rawMixedPrimeExponents:[70,70],rankFourLinearExcessPositive:true}));
