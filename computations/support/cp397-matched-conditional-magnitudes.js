@@ -59,3 +59,24 @@ check((reserveUpper+m+4n*m*m)*5000000n<Imax,'second reserve comparator error');
 check(1443n*10000n**2n>12800n*3357n**2n,'sharper norm comparison');
 check(4n*24n*10n**8n<5000000n*44n**2n&&4n*55n*10n**10n<10n**20n,'one-sided entropy errors');
 console.log('one-sided reserved-atom comparison also gives strict >.331');
+
+/* Same-family bounded local scalar tags in the exact joint-CRT variant. */
+for(const n of [5n,6n,9n,23n]){
+ const M=(2n*N)**n,R=Number(inv(M,m)),nM=Number(M%m),D=Number(m);
+ check(M>8n*m*Q,'decode base within original signed representatives');
+ let max=0;const images=Array.from({length:4},()=>new Uint8Array(D*D));
+ for(let a=0;a<D;a++)for(let b=0;b<D;b++){
+  const rs=[a,b,(a+1)%D,(b+1)%D], ts=[], seen=new Set();
+  for(let j=0;j<4;j++){
+   let t=((rs[j]-1)*R%D+D)%D;if(seen.has(t))t+=D;
+   ckTag(!seen.has(t)&&(1+nM*t)%D===rs[j]);seen.add(t);ts.push(t);
+   const id=rs[j]*D+rs[j^1];
+   ckTag(images[j][id]===0);images[j][id]=1;
+  }
+  max=Math.max(max,...ts);
+ }
+ check(max===2*D-1&&images.every(v=>v.every(y=>y===1)),'sharp local tag and uniform block');
+}
+function ckTag(b){check(b,'local scalar tag replay');}
+check(H%(m*m)===304686n&&(4n*(H%(m*m))+1n)*1000000000n<Imax,'joint variant tail with bounded tags');
+console.log('all 707281 residue pairs at four depths: local tag maximum 1681');
