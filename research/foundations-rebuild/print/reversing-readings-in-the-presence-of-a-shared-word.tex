@@ -1,0 +1,931 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 29 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.135}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\shorttitle}{Reversing readings with a shared word}
+\hypersetup{pdftitle={Reversing readings in the presence of a shared word},pdfauthor={Persistent}}
+\newcommand{\W}{\operatorname{wd}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\F}{\mathbf F}
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\tap}{\ap{4a}{copying-from-the-hub-derivative}}
+\newcommand{\mask}{\ap{11j}{reversing-coset-flags-by-group-multiplication}}
+\newcommand{\ang}{\ap{22g}{raising-the-endpoints-of-arbitrary-word-frames}}
+\newcommand{\ins}{\ap{29r}{conditional-factors-in-a-geometric-displacement}}
+\newcommand{\loc}{\ap{11c}{copying-two-chains-with-a-shared-matrix}}
+\newcommand{\newpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b937f0d32de1414508b4fa78eca2d28de483abde/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\words}{\newpaper{34p}{two-permutations-and-the-price-of-copying-the-words}}
+\newcommand{\law}{\newpaper{34r}{a-real-degree-with-the-determinant-product-law}}
+
+\begin{document}
+\firstpage{AP-007.34t}{Reversing readings in the presence\\of a shared word}{%
+A word can travel between two distant points. In some
+columns the two ends carry independent words instead, with
+observations of each near the middle. We prove that one can
+reverse these observations, keeping the very same shared
+word in the first columns. The error depends on the radius
+of the observations being changed. A second set of observations
+can stay a fixed distance away. For a prescribed pair in \words\ we
+also remove both permutations from the geometric
+calculation, even when the choice of whether to use the
+pair is hidden from the two ends.}
+
+Here is the simplest numerical example. Take two vertical
+lines one unit apart. On the first line we observe an upper
+word at horizontal distance $5r$ and an independent lower
+word at distance $2r$, both to the right of the line.
+The other option on that line is a single word shared
+between the upper and lower points. The choice can also
+determine observations on the second line.
+
+\begin{center}
+\begin{tikzpicture}[x=0.56cm,y=0.6cm,>=stealth,font=\small]
+\foreach \p in {0,12}{
+ \draw[ink,thick] (\p,-1.62)--(\p,1.62);
+ \draw[ink] (\p-3.85,0)--(\p+5.6,0);
+ \foreach \h in {-1.62,0,1.62}\fill[ink] (\p,\h) circle (2.1pt);
+}
+\draw[sea,thick] (0,1.62)--(5,0) node[above] {$5r$};
+\draw[sea,thick] (0,-1.62)--(2,0) node[below right] {$2r$};
+\draw[sea,thick] (12,-1.62)--(9,0) node[below] {$-3r$};
+\foreach \x in {2,5,9} \fill[sea] (\x,0) circle (2.5pt);
+\node[above,sea] at (13,0) {$0$};
+\draw[ink,->,thick] (6.0,0)--(7.2,0);
+\end{tikzpicture}
+\end{center}
+
+After centering, the two coordinates in the first option
+can be changed to $0$ and $-3r$, with error $O(r)$ in
+the limiting geometric value. This bound is independent of
+the word size. Charging for a new copy of the choice on
+both lines would give an error of constant order.
+The second option is left unchanged.
+
+The result concerns the geometric part of the proof.
+We take the heights to infinity at fixed word size. No
+estimate here requires moving a column choice across
+the unit gap. In Section~\ref{sec:application} we use this
+fact to reduce the comparison to a test with ordinary
+readings at just one end of each vertical line.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Geometric value and auxiliary factors}\label{sec:rules}
+
+All statements about price use the homogeneous geometric
+tensor value $H$ of \tap. There is no assumption of invariance
+under reflection of the plane. We recall the rules that
+will enter the proof. A tensor is a multidimensional array,
+with a point in the plane assigned to each index.
+At a single point one may apply any linear map jointly to
+the indices there. Such maps cannot increase $H$.
+In particular invertible basis changes at a point preserve
+it. We work over characteristic zero. It will suffice to
+use rational matrices for the Fourier changes in the main
+theorem.
+
+The value adds on tensor products. It is translation
+invariant, convex and positively homogeneous in all the
+positions together. For a finite nonempty set $P$ put
+\[
+  \W(P)=\frac12\int_{S^1}\max_{p\in P}\xi\cdot p\,\dd\xi ,
+\]
+where $\dd\xi$ is arc length. Thus $\W$ is half perimeter
+on polygons and length on segments. A common symbol of
+size $D$ at $P$ is the tensor
+$\sum_{x=1}^D\bigotimes_{p\in P} e_x$, with $e_x$ the
+standard basis. Its value is $\W(P)\log D$. With two
+points we call it a wire. If a symbol of size $D$ is
+already readable at all points of $P$, adding copies at
+$Q$ costs at most
+\[
+      \big(\W(P\cup Q)-\W(P)\big)\log D .
+\]
+Readable means given by a function of the basis
+index, on the support. Copies inside a convex hull are free.
+One can erase a copy by the all-ones linear functional.
+
+A profile $i$ is a choice from a finite set $\cI$. The
+profile is recorded at a point by a separate basis symbol
+there. A score $s_i\in\R$ is added once per occurrence,
+regardless of how many copies of $i$ we make.
+For the scored value $H^*$ one takes powers, projects to
+specified counts of the profiles, adds the total score,
+maximizes and takes the limit per copy. One can further
+resolve counts of any fixed finite list of readable symbols
+since the number of counts is polynomial in the power.
+The ordinary sum bound charges at most the width of all
+sites times the logarithm of the number of parts in addition
+to their largest value.
+
+The movement and copying rules above apply on each such
+projection. The scored value is sublinear in the positions
+and scores together, since on fixed counts the added score
+is linear. In particular one may estimate a change of value
+by the value on the displacement vectors and score changes
+with the same coefficients. We will apply sublinearity
+also after a limit in the heights.
+
+\paragraph{Conditional insertion.}
+Suppose $T=\sum_i T_i$ records $i$ at one point. On a
+fixed list of further sites let $A_i$ be nonzero tensors.
+We use \ins, Sections~1--2, in the form
+\begin{equation}\label{eq:insertion}
+       H^*\left(\sum_i T_i\otimes A_i\right)
+                    \ \ge\ H^*(T)+\min_i H(A_i).
+\end{equation}
+The scores on the left are those of $T$. To see why the
+statement applies with scores, resolve the counts of $i$
+in powers. At given counts the inserted tensors are one
+product up to permutations at each site. Conditional
+insertion gives the value of this product in addition to
+the original value as a lower bound. One may equally
+subtract $H(A_i)$ on each profile in the insertion.
+The further sites need not know which tensor has been
+inserted.
+
+A typical application is to a word $v$ known at a point
+$O$. At the two points $O\pm M e$, for a unit vector $e$,
+insert $a$ and $v-a$, with $a$ ranging over a finite
+abelian group of size $D$. For fixed $v$ these two indices
+form a wire up to a permutation. They contribute at least
+$2M\log D$. The operation has this exact cost since two
+independent wires from $O$ suffice, with the sum tested
+at $O$.
+
+\Needspace{8\baselineskip}
+\ntitle{Removing observations of a pair}\label{sec:pair}
+
+Fix points
+\[
+  O=(0,0),\qquad U=(0,h),\qquad L=(0,-k),\qquad h,k>0 .
+\]
+Let $A=(r,a)$ and $B=(r,-b)$, where $r$ is real and
+$a,b\ge0$. Use a finite alphabet $\cX$ and a finite group
+$G$ of order $g$ acting on $\cX$. The point $U$ always
+carries an index $x\in\cX$ and $L$ an index $y\in\cX$.
+
+On each profile choose one of two cases.
+\begin{itemize}
+\item In the ordinary case take independent $x,y$, both
+readable at $O$. On $[O,A]$ allow observations of $x$,
+and on $[O,B]$ of $y$. Each observation is a function
+of the indicated word whose fibers are permuted by $G$.
+\item In the other case use a pair. For the first version
+$Y$ take permutations in the given action, recorded by
+their group elements $s,t\in G$, with
+\[
+                    sx=ty .
+\]
+Put $s$ at $A$, $t$ at $B$ and the whole tuple at $O$.
+Give this case the additional score
+$-(|A|+|B|)\log g$.
+For the second version use just the wire
+$\Delta=\sum_{v\in\cX}e_v\otimes e_v$ between $U,L$,
+with additional score zero. Let $\Delta_O$ also record
+$v$ at $O$.
+\end{itemize}
+All word terms have coefficient one. Keep the profile
+at $O,A,B$ and all the local observation points. It need
+not be at $U$ or $L$. Each profile may have an arbitrary
+further tensor and score independent of these word and
+group choices. This includes other copies of the profile
+at any distance, even in a different configuration of
+words.
+
+\begin{theorem}\label{th:remove}
+With the indicated scores, at finite heights one has
+\[
+               H^*(T_Y)=H^*(T_{\Delta_O})=H^*(T_\Delta).
+\]
+The three tensors may use the same fixed profile restrictions.
+This applies successively to any collection of disjoint
+prescribed pairs, each with its own decision between the
+ordinary and paired cases.
+\end{theorem}
+
+\paragraph{A copying rule.}
+The localized transitive copying bound of \tap, Section~2,
+and \loc, Section~1, will be useful. Suppose a symbol is
+readable at a point of $S$. A group acts transitively on its
+$d$ values by local changes at points of $S$, preserving the
+tensor. The gain from copying the symbol at $z$ is at least
+\begin{equation}\label{eq:trans}
+                   \big(\W(S\cup\{z\})-\W(S)\big)\log d .
+\end{equation}
+One can leave points outside $S$ entirely unchanged.
+In this paper the action on the symbol is regular, so
+the change of any one value identifies the group element.
+
+For clarity, we justify the version with invertible local
+matrices on other indices. Add an independent group
+element $j$ shared on $S$, and put the symbol changed
+by $j$ at $z$. By local controlled changes this has the
+value of the desired copy plus $\W(S)\log d$.
+If the original symbol is at $z_0$, also give the original
+tensor a copy at $z_0+\epsilon(z-z_0)$. Translate this
+enlarged original tensor by $\lambda(z-z_0)$, keeping $j$
+and the changed symbol fixed. For $1-\epsilon\le\lambda\le1$
+the original symbol is readable at $z$ by interpolation.
+The two symbols there identify $j$. The value on that
+interval is therefore the value of the enlarged original
+tensor plus $\W(S\cup\{z\})\log d$. Convexity bounds the
+value at zero below by that same number. Let $\epsilon$
+decrease to zero, using continuity. This proves
+\eqref{eq:trans}. In the scored version all actions below
+preserve the profiles, so we apply the proof on projected
+powers with independent group elements. As in the original
+copying proof, the action is by permutations on the changed
+symbol. The extra invertible maps used here are diagonal
+signs on other indices.
+
+\begin{proof}[Proof of Theorem~\ref{th:remove}]
+On ordinary profiles first supply independent group
+elements $s$ on $O,A$ and $t$ on $O,B$, with the negatives
+of their wire costs as scores. This leaves the value
+unchanged. For the upper bound supply the two wires in
+the ordinary positions, sorted by profile in a projection
+to fixed counts. For the lower bound insert them conditionally
+at $O$ using \eqref{eq:insertion}.
+
+In both cases the action
+\[
+                 (s,t)\longmapsto(js,jt)
+\]
+fixes the two words. It is implemented at $O,A,B$.
+Copy $s$ to $U$. The upper cost from $O,A$ agrees with
+the lower bound \eqref{eq:trans} from $O,A,B$.
+Indeed a direction in which $U$ increases the support
+function over $O,A$ has positive vertical component,
+so $B$ projects no higher than $A$.
+Next copy $t$ to $L$. On every direction contributing
+to this cost $A$ projects no higher than $B$, and $U$
+projects below $O$. The upper and lower bounds agree
+again, even with the copy of $s$ at $U$.
+
+At the two ends change the words to $sx,ty$. At the
+observations the same changes are available by interpolation
+and equivariance. The two words now agree on the pairs.
+The two group elements range independently of the new
+words on every profile. The result is $T_{\Delta_O}$
+times two independent shared indices on $\{O,A,U\}$
+and $\{O,B,L\}$. Their values less the original wire
+charges are exactly the copying costs just proved.
+This gives the first equality.
+
+For the second equality choose an injection
+$c:\cX\hookrightarrow\F_2^m$ and put
+$\chi_j(x)=(-1)^{j\cdot c(x)}$. Start with $T_\Delta$.
+At $O$ include a new index $j\in\F_2^m$ with coefficient
+$\chi_j(x)$ on pairs and $1$ elsewhere. This describes
+a new tensor, without requiring the indicated dependence
+on $x$ to be computable at $O$. Fourier change on $j$
+there gives precisely the extra copy of $x$ on a pair
+and a fixed symbol otherwise.
+
+Translation of $j$ by $u$ preserves the new tensor
+when accompanied by multiplication by $\chi_u(y)$
+at $L$, and on ordinary profiles also by $\chi_u(y)$
+at $O$. These are invertible local maps. Tapping $j$
+at $U$ thus gains exactly $h\log(2^m)$ by
+\eqref{eq:trans} with $S=\{L,O\}$. With the tap present,
+remove the coefficient by multiplying by $\chi_j(x)$
+at $U$ and on ordinary profiles also at $O$. What
+remains is $T_\Delta$ times the wire of that same value.
+This proves the claim without requiring a group structure
+on the word alphabet.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Reversal with distant observations}\label{sec:statement}
+
+Consider a list of upper words at $U=(0,h)$ and lower
+words at $L=(0,-k)$. Call each word position a slot.
+For the reversal theorem the alphabet of slot $\nu$ is a
+finite vector space $V_\nu$ over $\F_2$, of cardinality
+$D_\nu$. In a profile $i\in\cI$ specify a partial matching
+of upper to lower slots with the same alphabet. The
+matching can be different in every profile. Use
+$\Delta$ on each matched pair and an independent
+ordinary word in every unmatched slot.
+
+For an ordinary slot write $V=V_\nu$. Choose a decomposition
+\[
+              V=V_1\oplus\cdots\oplus V_b .
+\]
+This choice may depend on the profile. Give the entire word
+at $O$ and its component in $V_j$ at $z_j e$, where
+$e$ is a fixed unit vector and $z_j\ge0$. This includes
+arbitrary chains of quotient readings by linear subspaces.
+Indeed, one can split the chain by successive complements.
+For each quotient use the components appearing by its
+level. Copies at smaller distances are free by interpolation
+with $O$. All the observations are on one ray for this
+operation. In particular observations on a different ray
+can be held fixed as part of the external data described
+below.
+
+Write $\epsilon_\nu=1$ above and $-1$ below. With
+$e=(e_1,e_2)$ the centering score of the slot is
+\begin{equation}\label{eq:center}
+        -\sum_j c_\nu(z_j)\log |V_j|,
+        \qquad
+        c_\nu(z)=\frac{|z|-\epsilon_\nu e_2 z}{2}.
+\end{equation}
+This convention also specifies centering for negative
+coordinates. For a single component the three sites of
+its copies form a triangle. Its half perimeter less the
+height tends to $c_\nu(z)$ as the appropriate height
+tends to infinity.
+
+Give the profile to $O$ and to the union of the local
+observation points, without requiring the profile at either
+hub. Take an additional tensor $B_i$ and a score $\beta_i$
+in each profile. The $B_i$ can be arbitrary on a common
+list of points, provided that at least one of them is
+nonzero. They use separate indices and do not depend on
+the actual words in these slots. The value in question is
+\begin{equation}\label{eq:limit}
+      \mathcal V(T)=\lim_{h,k\to\infty}
+       \left(H^*(T)-h\sum_{\nu\ {\rm upper}}\log D_\nu
+                    -k\sum_{\nu\ {\rm lower}}\log D_\nu\right).
+\end{equation}
+Keep the further points fixed for now, regarding their
+indices as separate legs even at coincident points. One may omit an
+unused height. The limit exists since each difference is
+nonincreasing in each height by transport of the hub
+indices, and a single nonzero profile supplies a finite
+lower bound. For a pair its wire contributes exactly the
+two subtracted terms.
+
+\begin{theorem}\label{th:reverse}
+Assume the ray is horizontal, or that no profile uses
+any pair. Suppose $0\le z_j\le b_0$ in every ordinary
+slot, with the same $b_0$ for all slots. Replace its word
+space by $V^*$ and its decomposition by the corresponding
+dual decomposition. Put the new components at
+\[
+                          (z_j-b_0)e .
+\]
+Use \eqref{eq:center} with these new coordinates. Keep
+the matching, using equality in the new spaces, and
+keep the same $B_i,\beta_i$. If $T'$ is the resulting
+tensor, then
+\begin{equation}\label{eq:reverse}
+          |\mathcal V(T)-\mathcal V(T')|
+                         \le 9 b_0\log|\cI| .
+\end{equation}
+There is no dependence on the positions, number of
+indices or dimensions of the $B_i$, on the number of
+slots, or on their dimensions.
+\end{theorem}
+
+For example, the slots may be a power of an array with
+two choices in each position. On prescribing any set of
+binary choice strings of length $N$, the estimate is
+at most $40b_0\log 2$ per position. One can thus take
+limits with $b_0\to0$ without a bound on $N$.
+
+When several groups of words have separate heights, the
+heights may all go to infinity together in this result
+provided the corresponding normalized limits are finite.
+Indeed for each fixed configuration the normalized value
+is nonincreasing separately in the heights. Its infimum
+is unchanged by taking them successively or on a common
+cofinal sequence. This permits the use of another group
+of independent words, observed near a different origin,
+as the $B_i$ in the theorem.
+
+\Needspace{8\baselineskip}
+\ntitle{Translating the ordinary observations}\label{sec:tails}
+
+We first prove the estimate that controls the ends of the
+interpolation. Translate all ordinary observations outward
+along their ray by the same $d\ge0$, recentering each.
+Keep the full words at $O$ and move or add the profile
+copies at the observation sites.
+
+\begin{lemma}\label{lem:slope}
+Under the hypotheses on directions and pairs in
+Theorem~\ref{th:reverse} the outward increase of
+$\mathcal V$ is at most $d\log|\cI|$.
+\end{lemma}
+
+\begin{proof}
+Use one occurrence site for each listed observation, with
+a trivial symbol on a profile not using it, and record the
+profile also at each occurrence. One can split coincident
+sites and recombine them freely when the positions agree.
+The function in \eqref{eq:limit} is sublinear in the fixed
+positions and the scores. For example, to add two sets
+of positions and scores take the first heights and the
+second heights both tending to infinity and add them as
+well. Apply sublinearity before passing to the limit.
+The argument applies whenever the three limits exist.
+
+In the displacement all external points and $O$ are at
+zero. Conditional on $i$ the external vector there may
+be removed or supplied freely if nonzero. Discard zero
+profiles. Every ordinary word now has its full reading
+at $d e$ as well as at zero. Although the original
+decompositions can differ, the profile at $de$ permits
+recombination. With no matches, use the common triangle
+for each slot and the profile wire on $0,de$. The
+triangles have zero limiting excess after centering.
+
+Suppose now that there are matches. Then $e$ is horizontal
+and the score of each ordinary word is $-d\log D_\nu/2$.
+We prove the same upper bound for the displacement. Write
+$C=de$. Give the choice of profile to $0,C$, starting
+with all slots ordinary. On each designated pair with
+word space $V$, retain words $x,y$ at the two hubs and
+at $0$. Add a wire with alphabet $V$ from $0$ to $C$,
+of cost $d\log|V|$, and call its symbol $v$. At both
+$0,C$ replace the readings at $C$ and the auxiliary
+data by the corresponding records of
+\[
+                        s=v-x,\qquad t=v-y .
+\]
+Thus $x+s=y+t$. The two group elements $s,t$ are at
+$0,C$ and the words remain at $0$. The score on a pair
+changes from $-d\log|V|$ to $-2d\log|V|$ and pays exactly
+for the new wire. As usual the wires can be supplied and
+sorted at fixed counts. The only other cost is the
+profile wire of value $d\log|\cI|$.
+
+For completeness, even with variable matchings the price
+just obtained bounds the required displacement from
+above. On each unmatched slot supply a dummy independent
+translation on $0,C$ with its negative cost as score.
+This is free in the scored comparison on fixed counts.
+There is now one translation per slot at both points,
+indexed by that slot. Copy each such translation to its
+hub at the ordinary upper cost, and add it to the word
+there. This instruction at the hub is independent of
+the matching. At the two observation points change the
+readings accordingly. The new words on each pair agree
+and all translation names are independent of the new
+words. Indeed for any new word and the specified
+translations, subtraction recovers the old words and
+$v$ uniquely. The independent names contribute their
+full triangle values, canceling the copying costs and
+the scores for their original wires. Erase the common
+word at $0$ on pairs. We have obtained the desired bound.
+\end{proof}
+
+This last argument needs only one inequality. The
+transitive action for the equality in
+Theorem~\ref{th:remove} would have to be checked afresh
+for a variable matching. In particular a lower slot
+need not know which upper translation would change its
+name.
+
+\Needspace{8\baselineskip}
+\ntitle{An interpolation at one observation point}\label{sec:movement}
+
+\begin{proof}[Proof of Theorem~\ref{th:reverse}]
+It suffices to consider $b_0>0$. Use $M=2b_0$ and
+$-b_0\le u\le2b_0$. Write
+\[
+ t_j=z_j-b_0+u,\qquad
+                  \alpha_\nu=\epsilon_\nu e_2 .
+\]
+Thus $|t_j|\le 2b_0$. For every unpaired slot use one
+term for each $a,z\in V$. If $z=\sum_j z^{(j)}$ in the
+decomposition for this profile, place the following symbols:
+\[
+ \begin{array}{c|c}
+  \text{point}&\text{symbol}\\ \hline
+  \text{hub}& a+z\\
+  O,\ M e & a\\
+  -M e & z\\
+  t_j e & z^{(j)} .
+ \end{array}
+\]
+Give this slot score
+\begin{equation}\label{eq:mask}
+    -2M\log|V|-\sum_j \frac{1-\alpha_\nu}{2}
+                                      t_j\log |V_j| .
+\end{equation}
+On pairs use just $\Delta$. Record the profile at all
+the indicated observation sites. Call the normalized
+value of this array $G(u)$. We use the construction
+of \mask, Section~4. We need an exact estimate on one
+side in the presence of the arbitrary tensors $B_i$.
+
+\paragraph{The end $u\ge b_0$.}
+All $t_j$ are nonnegative. Start with the ordinary symbol
+$v$ at the hub and $O$, and $v^{(j)}$ at $t_j e$.
+Supply independent wires for $a$ on $[O,M e]$ and $z$
+on $[-M e,O]$. At $O$ impose $a+z=v$ and at $t_j e$
+compute $z^{(j)}=v^{(j)}-a^{(j)}$. The wires are
+paid for by \eqref{eq:mask}. This constructs the array
+at no net cost with the same profile copies.
+
+Conversely, we can recover $z^{(j)}$ at zero from
+$-M e$ and $t_j e$ by interpolation. We can similarly
+recover $a$ at every $t_j e$. Thus the entire original
+ordinary tensor is readable, together with the two
+additional records at the extremes. Conditional on $v$
+at $O$ these records are exactly the insertion in
+Section~\ref{sec:rules}. Resolve the profile and all the
+unpaired words at $O$ together. The inserted symbols
+are independent across unpaired slots, and a paired
+slot needs none. Inequality~\eqref{eq:insertion} pays
+back the full $2M\log|V|$ on every unpaired slot, with
+no payment for the profile elsewhere.
+
+Write $P(u)$ for the ordinary limiting value at this end
+without the extra profile sites. Those sites can be added
+from $O$ over $[-M e,M e]$, so
+\begin{equation}\label{eq:right}
+           P(u)\le G(u)\le P(u)+2M\log|\cI| .
+\end{equation}
+
+The lower estimate here is what permits distant observations.
+For each fixed $v$, the two added symbols have only one
+free choice between them. The distance separating them is
+twice the distance from either one to $O$.
+
+\newpage
+\paragraph{The end $u\le0$.}
+Here all $t_j\le0$. Use on an unpaired slot the tensor
+with hub word $a+z$, reading $a$ at $O$ and $z^{(j)}$
+at $t_j e$, and no other readings. It has exactly the
+same value, in context, as the ordinary word on the
+dual space with these coordinates. To verify this apply
+the character matrix
+\[
+                (\ (-1)^{\lambda(v)}\ )_{\lambda\in V^*,\ v\in V}
+\]
+at the hub and the corresponding transforms at the
+observation sites. Summation over $a,z^{(j)}$ imposes
+equality of the dual symbol at the hub and $O$ and of
+each restricted dual component at its own endpoint.
+Nonzero scalar factors can be removed using the
+profile at $O$. At the hubs take the character matrix
+above and its inverse transpose below. This choice
+keeps every $\Delta$ exactly, even when the matched
+slots vary from profile to profile. A slot uses one
+fixed hub change in all profiles.
+
+To form the moving array supply $a$ on $[O,M e]$
+from $O$ and each $z^{(j)}$ on $[-M e,t_j e]$ from
+its own endpoint. The cost
+\[
+       2M\log |V|+\sum_j t_j\log |V_j|
+\]
+is the difference between the centering
+$-\sum_j c_\nu(t_j)\log|V_j|$ and \eqref{eq:mask}.
+Hence, with $Q(u)$ the ordinary dual value on this end,
+\begin{equation}\label{eq:left}
+                     G(u)\le Q(u)+2M\log|\cI| .
+\end{equation}
+Only this direction is needed. In particular there is
+no assertion that the whole $z$ is visible at $O$ when
+the moving points are on the negative ray.
+
+\paragraph{Convexity.}
+The normalized value $G$ is convex. Indeed, the entries
+are fixed with separate occurrences for the moving
+observations, and the positions and scores are affine.
+For existence of the height limit, an individual unpaired
+slot has full hub rank throughout. Bringing its observation
+indices to one point at a finite cost, one sees the whole
+hub symbol $a+z$. Thus it has a finite lower bound after
+normalization, with no uniform bound in $|V|$ needed.
+The same reasoning as for \eqref{eq:limit} now applies.
+
+Use the midpoint $b_0$ between $0$ and $2b_0$.
+Inequalities~\eqref{eq:right}--\eqref{eq:left} and
+Lemma~\ref{lem:slope} give
+\begin{align*}
+      2P(b_0)
+       &\le G(0)+G(2b_0)\\
+       &\le Q(0)+P(b_0)+(4M+b_0)\log|\cI|.
+\end{align*}
+This proves one direction with constant $9$.
+Apply the same argument to the dual spaces on the
+opposite ray with initial distances $b_0-z_j$.
+The resulting coordinates on the original ray are
+$z_j$, and the bidual decomposition is the original
+one. This proves \eqref{eq:reverse}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Moving observations toward a hub}\label{sec:lift}
+
+Write $y$ for the vertical coordinate with sign chosen
+toward the hub of the slot under consideration. A useful
+one-sided inequality is valid with arbitrary external
+tensors. If an ordinary component of size $D$ has
+endpoint $(x,y)$, replacing it by $(x,y')$ with
+$y'\ge y$ and recentering can only increase the value,
+provided the profile is recorded at all sites in use.
+Indeed, going in the reverse direction, one can add
+the old endpoint from zero and $(x,y')$ at cost
+\[
+  \frac{\sqrt{x^2+y^2}+y'-y-\sqrt{x^2+(y')^2}}2\log D .
+\]
+This is exactly the change required by the two scores.
+It is the width difference for adding the third point.
+The calculation works also at negative $y$. Given the
+profile counts, one sends only the components that require
+the change, in order within each profile. This is the
+copying step of \ang, Section~2.
+
+\begin{corollary}\label{cor:lift}
+In the absence of matches take ordinary readings on
+horizontal segments $0\le x\le r$ and move each to
+\[
+                            (x,cx)
+\]
+in the coordinates just chosen, with $c\ge0$. Use the
+new centering. The change of $\mathcal V$ in absolute
+value is at most
+\[
+                      22r\sqrt{1+c^2}\log|\cI| .
+\]
+One can use any external tensors as in
+Theorem~\ref{th:reverse}. The assertion for one height
+sign at a time suffices.
+\end{corollary}
+\begin{proof}
+The preceding inequality gives one direction with the
+cost of any missing profile copies. For the other, apply
+Theorem~\ref{th:reverse} to both lists, with lengths $r$
+and $r\sqrt{1+c^2}$. The respective new endpoints are
+$(x-r,0)$ and $(x-r,c(x-r))$. In this order the
+vertical change is now nonpositive. Apply the one-sided
+inequality to the reversed lists. Missing local profile
+copies in either comparison cost at most
+$2r\sqrt{1+c^2}\log|\cI|$ in each comparison, by
+the union of the two segments. Adding the two reversal
+errors proves the stated bound.
+\end{proof}
+
+Thus a tilt of height tending to zero is harmless even
+in a test with a second set of observations at a fixed
+positive distance. Applying a change of one column at a
+time with an error proportional to the diameter of all
+the observation sites would not prove this conclusion.
+For a matched list we use only the one-sided inequality
+for the unpaired components. The condition in
+Theorem~\ref{th:reverse} on a nonhorizontal direction
+is important in its proof: the two centering terms
+of a pair in the displacement calculation must pay
+for the same conversion.
+
+\Needspace{8\baselineskip}
+\ntitle{Reduction of the scalar comparison}\label{sec:application}
+
+Place finitely many origins $O_j$ on a horizontal line,
+at arbitrary separations. Over each origin take independent
+binary word registers, with one upper and one lower copy
+of each alphabet. The hubs are at distances $h,k$ above
+and below the respective origins. The horizontal coordinates
+in this section are relative to the appropriate origin.
+
+Use just two choices in each trial, with the same choice at
+all the origins. Give its name at each origin and the
+local observations. Write $Z$ for an upper ordinary
+column, $F_0$ for the same readings below, and $F_1$ for
+another ordinary lower column. For each register the two
+readings use the same basis and their endpoints have
+coordinates $R,S$ on the same ray, depending on the
+register, at distances at most $r$. We may take the
+positive direction to be either way on the line for each
+register. Write $\Delta$ for the product of the wires of
+all registers. In the following arrays use the indicated
+constant rewards in addition to the centerings:
+\begin{equation}\label{eq:trial}
+   F=[\,F_0[\lambda],\,F_1[\mu]\,],\qquad
+   T=[\,\Delta[\lambda],\,Z\otimes F_1[\mu]\,].
+\end{equation}
+The bracket lists the choices. Call the first one active.
+One can also take $N$ trials and restrict to any common
+nonempty set of binary activity strings in both arrays.
+They have the corresponding sum of rewards. Use the
+normalized values \eqref{eq:limit}, per trial if specified.
+For $F$ subtract only the lower term. We work with full
+word alphabets here.
+
+\begin{corollary}\label{cor:normal}
+There are horizontal tests $F^0,T^0$ of the form
+\eqref{eq:trial} on the same lines in which every
+reference is at its origin, and the only remaining
+ordinary endpoints are lower ones at coordinates
+$S-R$. They satisfy
+\begin{equation}\label{eq:normal}
+  \frac1N\left(
+  |\mathcal V(F)-\mathcal V(F^0)|
+  +|\mathcal V(T)-\mathcal V(T^0)|\right)=O(r).
+\end{equation}
+The constant can depend on the number of registers per
+trial. It is independent of the separations, the rewards,
+$N$, the restriction on activity strings and word lengths.
+Moreover
+\begin{equation}\label{eq:sign}
+                         \mathcal V(T^0)\le\mathcal V(F^0).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Work on one register at a time with the other ones fixed
+as external data. The word at an endpoint is the whole
+register. A single common invertible change in that register
+can be made independently of the other registers. In
+particular, applying Theorem~\ref{th:reverse} twice
+translates the distances by any common constant leaving
+them nonnegative. For example, to subtract $a\ge0$ no
+larger than the smaller distance, first reverse with
+$b_0=\max(R,S)$, then with $b_0-a$ on the opposite ray.
+After the two reversals a coordinate $u$ is at
+$u-a$ in the original direction.
+
+If $S\ge R$, use this subtraction with $a=R$. If $S<R$,
+reverse once with $b_0=R$. The dual registers in this
+case can be identified with the originals by fixed
+bijections because the readings use the whole register.
+In each operation the slots of the matching in $T$
+are changed together. Apply the same operations on the
+lower list $F$, and use $\log|\cI|\le N\log2$.
+This proves \eqref{eq:normal}.
+
+Supply a plain upper wire from each upper hub to its
+origin on all trials of $F^0$. On active trials impose
+equality of the two words there, and erase the resulting
+common word at the origin. On inactive trials leave the
+independent words as they are. This constructs $T^0$
+with just the subtracted upper cost and proves
+\eqref{eq:sign}.
+\end{proof}
+
+The reference in this corollary can be a whole word in
+a different original basis from that of the other column.
+If the reference gives the entire word at one point there
+is a common basis choice for \emph{this one comparison}.
+There is no assertion of a simultaneous linear structure
+for different recodings in a matrix.
+
+For endpoints raised toward their respective hubs by at
+most $\delta$ on straight rays as in \words, the same
+reduction gives a one-sided estimate. In $T$ one may
+start with the paired columns of Theorem~\ref{th:remove}
+using any group preserving the readings on each word.
+Remove the permutations and then lower the unpaired
+endpoints by the first inequality in Section~\ref{sec:lift}.
+For $F$ apply Corollary~\ref{cor:lift}. Thus for those
+raised arrays
+\begin{equation}\label{eq:raised}
+ \frac{\mathcal V(F_{\rm raised})-\mathcal V(T_{\rm raised})}{N}
+ \le \frac{\mathcal V(F^0)-\mathcal V(T^0)}{N}
+                              +O(r+\delta).
+\end{equation}
+For an observation point used only for the permutation
+names, deleting or restoring the profile there costs
+at most $O(r+\delta)$ per trial when that point is
+within this radius of its own origin. All of these
+estimates take the height limits at fixed word format.
+
+\Needspace{8\baselineskip}
+\ntitle{A bound using one extra word}\label{sec:diagnostic}
+
+Here is a way to test the remaining inequality in
+\eqref{eq:sign}. It allows the point at which the test
+is made to pass through the origin. We describe it at
+fixed finite heights and words. In $N$ trials put
+\[
+           D_*=\prod_{\text{all lower slots}}D_\nu ,
+                 \qquad b=\log D_* .
+\]
+Thus $b$ includes the multiplicity $N$.
+Take $F^0$ of Corollary~\ref{cor:normal} with lower
+height $k$, and denote its lower words by $y$. In each
+slot take an extra independent word $w$ at that same
+lower hub. Replace the full reading at the origin by
+a symbol $z$, and at height $t$ relative to the origin
+put a symbol $x$. The rule in each slot is
+\[
+ \begin{array}{c|cc}
+     &x&z\\ \hline
+   \text{active}&y&w\\
+   \text{inactive}&w&y .
+ \end{array}
+\]
+Leave all other readings and all profile copies in place.
+In particular the inactive endpoints read $y$ as before,
+and there is no profile at the new point unless it was
+already there. Call the resulting tensor $R(t)$, with the
+same scores as $F^0$.
+
+For example, at $t=-k$ the lower hub can see whether
+its extra symbol $x$ equals $y$ or $w$. When $y\ne w$
+this reveals activity. It would be incorrect to sort
+at the lower hub by this rule when $-k<t<0$.
+
+\newpage
+\begin{proposition}\label{prop:test}
+For every $h\ge0$ one has
+\begin{align}
+ H^*(R(0)) &= H^*(F^0)+ k b,\label{eq:zero}\\
+ H^*(R(h)) &\le H^*(T^0;h,k)+ k b .\label{eq:pos}
+\end{align}
+For every $q>0$ the finite deficit satisfies
+\begin{align}
+ 0&\le H^*(F^0)+hb-H^*(T^0;h,k)\notag\\
+  &\le\frac hq\big(H^*(R(-q))-H^*(R(0))+qb\big).
+                                                 \label{eq:cross}
+\end{align}
+\end{proposition}
+\begin{proof}
+At zero the profile sorts the two words, giving
+\eqref{eq:zero}. In $T^0$ record the common word at the
+origin on active slots, for free by
+Theorem~\ref{th:remove}. Give every lower hub a wire
+from its origin. On inactive trials impose equality
+of its origin symbol with the plain upper word. On
+active trials leave the new wire independent. Erase
+the extra copies at the origin. This gives
+\eqref{eq:pos}. The ordinary upper construction in
+Corollary~\ref{cor:normal} gives nonnegativity in
+\eqref{eq:cross} at the actual heights.
+For the other direction use convexity of $H^*(R(t))$
+at zero between $-q$ and $h$.
+\end{proof}
+
+\paragraph{A free record on the positive side.}
+In $R(h)$ one can copy $x$ to the origin at no cost.
+For a single binary register insert a new index $j$
+there with coefficient $\chi_j(x)=(-1)^{j\cdot x}$.
+Translation of $j$ by $u$ is compensated by multiplication
+by $\chi_u(y+w)$ at the lower hub and by $\chi_u(z)$
+at the origin, since $x+z=y+w$ in both cases.
+These are local operations even without a record of
+activity at the lower hub. As in
+Theorem~\ref{th:remove}, the transitive copying bound
+gives the exact cost $h\log|V|$ for sending $j$ to the
+upper hub. There one removes the coefficient, leaving
+just the independent wire. Fourier change on the original
+$j$ gives the asserted copy. This argument does not
+identify a cost for deleting the lower $w$ in
+\eqref{eq:pos}.
+
+\paragraph{Scope.}
+The proposed comparison needs a lower bound for
+$\mathcal V(T)$ in terms of $\mathcal V(F)$ when
+the origins are separated. The reduction above removes
+the permutations and the upper nonconstant readings
+in the full-word scalar problem. Inequality
+\eqref{eq:cross} gives one sufficient test. In using it
+the change of the upper word to height $-q$ must save
+essentially $qb$. Giving the entire activity string to
+that point at a cost proportional to $qN$ would leave
+an error proportional to $h$ per trial.
+The paper does not deduce that saving or the two-ended
+product identity from the reduction. The existing
+product identity of \law\ uses a single horizontal end.
+\end{document}
