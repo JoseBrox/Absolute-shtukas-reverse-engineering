@@ -69,6 +69,19 @@ All four atom masses are \(1/4\). The original primitive separation factor is \(
 
 The [exact replay][replay] uses the original mixed list \(E,E^2,\varnothing\), \(E=(U,V,M)\), with \(E\) on the first physical site and \(E^2\) on both, so there is genuine overlap. Number rows from zero. The first two filling columns are \(e_0+e_7\) and \(e_4+e_6\), followed by every coordinate column. Their supports are disjoint, so all split greedy determinants are units. In the actual primitive tower of the dimension-four twist-3 fixture, the two nonzero steps have unnormalized 3-adic lengths \(2,3\) in physical dimension \(16\). In the dimension-five twist-4 fixture they have 2-adic lengths \(4,6\) in physical dimension \(25\). The replay starts at the respective true raw ranks \(96,126\), uses primitive predecessor elimination with sufficient retained precision, and checks that every subsequent step has index zero. One may use the coupled base two-mark covariance \(G_{UV}=\tfrac12 I+\tfrac18{\bf1}{\bf1}^{\mathsf T}\), with separate unit, and weights \(1/10\) for the actual columns: their weighted trace is \(17/100<1/4\), the lower eigenvalue bound on the mixed base blocks. These are actual prime-index corrections on the true lattices, not from an artificial split or a finite-depth additivity assumption.
 
+
+## 5. A repeated pair-once roster where the original scalar gate suffices
+
+For the mixed estimate there is a direct case without an additional local budget. Take a base list with exactly one row named \(U_s\) and one row named \(V_s\) at each distinct paired site \(s\), full on all other sites in those rows, together with full unit rows. Suppose each pair has either zero meet or full join; the choice may vary across sites. The branch ranks need not be balanced.
+
+The strict grading and rejection estimate of §2 alone bound its defect by \(\sum_s \delta_s\), at the base rate: \(\min(M_U,M_V)\le t M_U+(1-t)M_V\), \(t=a/(a+b)\), and after averaging over other grades the two literal rows at one base site have total rate \(t+(1-t)=1\). For a placed \(E^k\) block this becomes \(k r_E^{k-1}\sum_s\delta_s\). This estimate uses the original union sites and does not assume disjoint different copies.
+
+In the actual one-row ordered test \((1,1,1)\) on \(U,V,M\), the only prime index is the defect \(\delta_s\) at the middle stage. The rank increments are \((u,b,o)\), \(u=i+a\), and the capacity plus the \(L\) terms equals
+\[
+  \tfrac12\big[H(u,b,o)+(u+o)H_{\rm bin}(i/(u+o))\big].
+\]
+The usual zero-mass conventions apply. If \(i=0\) or \(o=0\), this is exactly \(H(i,a,b,o)/2\) by the entropy chain rule. Since the literal \(U_s,V_s\) membership indicators have these four atom weights, the actual active-row set of the base has entropy \(\sum_s H(i_s,a_s,b_s,o_s)\). Independence used in this sum is between disjoint sites of this base, not between overlapping copies. The base determinant slack pays at least half that joint entropy for arbitrary permitted coupled covariance. This proves the sharp mixed estimate for this roster without a new site bound. If both \(i,o>0\), the displayed scalar bound can be strictly larger than half the four-atom entropy; one cannot infer this argument's budget from that test alone.
+
 [replay]: ../../../computations/support/noncomplementary-graded-filling.js
 [products]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4cb9fa1955351bf8ec3814a28169d5829d3a3200/research/foundations-rebuild/derived-products-of-integral-relations.md
 [rejection]: unbalanced-complementary-defect-filling.md
