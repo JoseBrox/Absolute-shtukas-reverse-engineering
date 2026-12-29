@@ -43,6 +43,8 @@ Keep the original words and named readings, and ask which maps preserve them at 
 
 On CP397, the [native print supplement](manuscript/print/native/addenda/cp397-cross-repair-right-period.pdf) gives a finite repair of the conditional cross metric with the old signed odd marks retained. It does not give a same-depth reindexing of those records. A separate [marked-observer repair](research/intrinsic-comparison/cp397-integral-riesz-anchors.md) removes one extra 11-adic digit for two named readings by permitting an anchor outside the held space. The [cofinal counterexample](research/intrinsic-comparison/cp397-projective-cap-discontinuity.md) keeps the marked projective directions, information partition and tested local lattice images, yet the generic source point changes. The missing comparison is a common absolute real and local-volume witness on those marked objects.
 
+A [single primitive CP397 graph](research/intrinsic-comparison/cp397-literal-shear-place-boundary.md) now fixes the original shear plane, preserves both inherited signed crosses, and retains the full original marked images at 2, 7, 11, 19, and 23. Both real least-lift maps are integral at the first four primes. At 23 the full cap is unchanged, but the second map loses exactly one digit on its best integral domain: the required cross is not 23-integral. This comparison is inside the native held square; it does not identify its metric with the source height.
+
 Neither route is a completed foundation. The [research ledger](mailbox/research-ledger.md) records what's proved within each track and what has actually been transferred.
 
 ## What works, and where it stops
