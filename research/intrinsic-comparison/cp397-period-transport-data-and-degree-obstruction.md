@@ -50,6 +50,14 @@ The prefix-measure criterion classifies only the **local** right pairing. A lift
 
 Thus one repair would be to retain original marked **band assignment**, including folded sheet and ordered digit weights, and then prove it is produced by a native marked operation. Neither the integer raw degree nor the existing inherited cost supplies this field. The positive fixed tests remain valid after the supplied move; no general prime comparison is claimed.
 
+## 4. A central two-window stack is not classified by its folded single-period probes
+
+There is a stronger source obstruction even when the full band metadata are given. On the same named interval \(I=(20/7,3]\), let \(r\) be the identity-sheet right profile with weights \((x/2,x/2)\). Let \(s\) be the same weights on the conjugate sheet of \(7I\), carried by \(\mu=7x\). The source transport makes \(r\) and \(s\) right-equivalent. Their original generic cross is zero and each squared norm is \(N=41/196\). The two-window profile \(u=r+s\) is the extension of the scalar \(x/2\) on this orbit, times the full stack with \(n=2,M=4\). By [the stack identity][stack] this stack has two active prefix digits on **each** window. The [centrality theorem][orbits] applies to \(u\); its generic squared norm is \(2N\).
+
+For every first two-digit test \(y\) on the base window, \(\beta(y,u)=\langle y,u\rangle=\langle y,r\rangle=\beta(y,r)\) by centrality and the single-window pairing. Thus the base tests cannot distinguish \(u\) from \(r\), and would force any single-window candidate for its right pairing to have exactly the canonical profile of \(r\). But the independent first probe \(u\) gives \(\beta(u,u)=2N\) and \(\beta(u,r)=N\). The latter equality uses preservation of the reduced inner product for the central \(u\) against supported \(r\), its symmetry as an inner-product statement, and the local pairing bounds; it does not assume symmetry of \(\beta\).
+
+Consequently no single-window admissible two-digit profile can stand in for \(u\) against **all** first tests. Simply adding the folded profiles gives \(2r\) and already fails against \(r\): \(\beta(r,2r)=2N\ne N=\beta(r,u)\). In the source cone the additions here are \(r\mathbin{\dot+}r\) and \(r\mathbin{\dot+}s\) on the same variable, justified by the supported digit-point addition in the stack. Hence right-pairing equivalence of single-period points is not a congruence under unrestricted common addition. The additional hypotheses in [the source common-addition rule][common] cannot be ignored; the adjacent-period pairing here is \(N\) even though its generic cross is zero. This does not refute the positive two-prefix characterization on the stated single-period class. Within a fixed central stack, the supported tests read the **unfolded** profile; two central shapes there can be separated by their own norm-distance tests. That is a different regime.
+
 **Provenance.** The native-bridge worker supplied the actual named nonconstant profile and lifted-digit obstruction. The exchange-audit worker supplied the same-period swap and independently checked the primitive-ray test and profile separation. The [replay][replay] checks the modular orders, 420 lifted-carry controls and rational parts of the profile integrals. It is not a Lean formalization.
 
 [group]: cp397-inherited-grouped-transports.md
@@ -57,4 +65,6 @@ Thus one repair would be to retain original marked **band assignment**, includin
 [move]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/MoveDigits.lean#L209-L227
 [orbits]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/Orbits.lean#L410-L429
 [central]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/Central.lean#L273-L291
+[stack]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Periods.lean#L277-L281
+[common]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FiltrationCone/LocalPairing.lean#L263-L269
 [replay]: ../../computations/support/cp397-period-transport-data-and-degree-obstruction.js

@@ -35,6 +35,7 @@ assert.deepEqual(source,f(199,10780));
 assert.deepEqual(add(f(1),f(1,4)),f(5,4));
 assert.deepEqual(mul(add(f(1),f(1,4)),f(3,70)),f(3,56));
 assert.deepEqual(mul(add(f(1),f(1,8)),f(3,70)),f(27,560));
+assert.deepEqual(mul(f(1,4),f(41,49)),f(41,196));
 let momentChecks=0;
 for(let d=1;d<=8;d++)for(let m=0;m<d;m++){
  let sum=0n;
