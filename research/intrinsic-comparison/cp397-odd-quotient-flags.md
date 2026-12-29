@@ -74,3 +74,23 @@ on this held plane, and gives \((A,B,C)=(4804584757/79022710,-1214797526/3951135
 [full-norm]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L422-L469
 [replay]: ../../computations/support/cp397-odd-quotient-flags.js
 [literal]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4cb9fa1955351bf8ec3814a28169d5829d3a3200/computations/support/cp397-marked-spectral-slope.js#L5-L9
+
+## 5. The missing pairing has a positive source height cost
+
+The quotient-flag obstruction is not just about the choice of alphabet. In the actual fixed \(\mathbf Q(i)\) source family, put \(\nu=\log7\) and let \(H_\Lambda\) be the source Lipschitz height. The [divisor excess bound][excess] with divisor \(7\) uses the [divisor decomposition][height-bound], so the excess here is \(\nu\beta_7-\nu\langle\cdot,\cdot\rangle\), since \(7\) is inert of order one and its normalized prime weight is \(\nu\). For the actual high input \(y=\zeta(a_H,V)\) and target \(z=\zeta(u,V)\) from §3, the excess is exactly \((8/7)\nu\). Their norm squares are \(\ell=\log(8/7)\) and \(975/98\), respectively. Thus for \(\Lambda\ge2\nu\sqrt{975/98}\),
+\[
+ H_\Lambda(y)+\sqrt{2\nu\ell H_\Lambda(z)}\ \ge\ \frac{8\nu}{7}.
+\]
+In particular \(H_\Lambda(y)+H_\Lambda(z)\ge \nu(8/7-\ell/2)\), since \(\sqrt{C h}-h\le C/4\) for \(h\ge0\), \(C=2\nu\ell\). If the first point is required to have height zero, the target instead needs height at least \(32\nu/(49\ell)\). These are lower bounds for the source height on points reproducing the stated pair and norm data, not for the Frobenius norm of an arbitrary native specimen.
+
+The source's [height-zero rules][height-free] apply to given partition profiles, information points of arbitrary local observations (including nonlinear ones), and the specified opposite-information points. The free class stays free under conditional projections, nonnegative scaling and cone addition by the same height inequalities, and under metric limits by continuity. Any two points in that class have zero divisor excess. Thus such operations cannot repair the CP397 pairing even after adding genuine odd observations; they require a non-free step in this chosen source model. This does not claim that every HN construction stays free or that algebraic subtraction in an arbitrary cone is defined.
+
+## 6. A coherent period ladder obstructs a fixed Euclidean Gram chart
+
+On the same uniform \(V\), for each \(j\ge0\) put \(a_j\) on one digit of the band \(7^j(1,8/7]\) on sheet \(\varphi^j(\mathrm{conj})\). The source orbit move takes each band to the next, uses an admissible unit slope and needs uniformity only modulo \(7^2\). Thus the entire second-argument pairing agrees for all these points. For any two different \(j,k\), the source full-norm theorem uses just their two complete periods, with no bound on their separation: their generic inner product is zero and their squared norms are both \(\ell=\log(8/7)\). The pairing sandwich gives \(\beta_7(\zeta(a_j,V),\zeta(a_k,V))=\ell\) and equality of their reductions.
+
+A Euclidean or Hilbert chart retaining **all** these generic pairwise values must have dimension at least the number of retained indices: its Gram matrix on any finite sublist is \(\ell I\). This does not assert that the source contains an infinite Euclidean flat, that arbitrarily many periods satisfy the same joint full-norm hypothesis, or that finite arithmetic rank is impossible. The distinction is real: in ordinary arithmetic rank two the moving lines \(\langle e_1+7^{h}m e_2\rangle\), for distinct integral \(m\), are generically orthogonal for each scale \(h\); at that scale all their moved lattices \(7^{-h}\mathbf Z_7(e_1+7^{h}m e_2)+\mathbf Z_7^2\) are the same. The rank argument concerns a fixed inherited **Euclidean** Gram realization, not such moving arithmetic lines.
+
+[height-bound]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/DigitHeight/DivisorPairing.lean#L66-L71
+[height-free]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/Height/Lipschitz.lean#L589-L626
+[excess]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/DigitHeight/DivisorPairing.lean#L177-L185
