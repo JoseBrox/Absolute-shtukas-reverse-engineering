@@ -52,7 +52,20 @@ In a uniform eight-point matching, an ordered target pair placement has probabil
 
 Take one successful actual baseline. The finite switches repair the residues, changing the errors by \(O(P)\) (at most twice the bound for a single stratum times twelve); the four resulting errors are multiples of \(a=4,4,8,8\) in the original normalization. For each axis let \(v\) be the desired correction divided by \(a\). Solve \(3r_pF_p\equiv v\bmod p^2\) on a \(\kappa\) axis, or \(r_pF_p\equiv v\bmod p^2\) on a \(c\) axis, choosing \(0\le r_p<p^2\). These are genuine units at every chosen prime, since no \(p\) is 3. Use \(r_p\) successful fine switches of each type. Their sum corrects the desired integer modulo \(P\) in units of \(a\). Its quotient by \(P\) in absolute value is at most \(6\sum_p(p^2-1)=6336\) for \(\kappa\), or \(2\sum_p(p^2-1)=2112\) for \(c\). Finish the remaining integer multiple of \(aP\) using only gross steps of the required sign. The demands are at most \((18.5/4)P^3+O(10^4)<4.75P^3\) and \((8.5/8)P^3+O(10^4)<1.1P^3\). All required switches are disjoint and used once. Sign mirrors extend the choices to the entire specimen, and neither anchor was changed. This proves the claimed exact metric under the additional literal bit, not just its membership in an affine lattice.
 
-**Provenance.** Native-bridge constructed the parity-split switches and projected means; exchange-audit independently checked chamber capacities, row alternatives, and the finite-residue switches on actual subfibres. The replay verifies finite CRT arithmetic and residue coverage; the existence argument does not enumerate the actual specimen. No new Lean compilation is claimed.
+## 6. Sharp limit for an additional literal linear bit
+
+The retained \(c\)-parity is sharp among attempts to add another independent pointwise linear bit from the two raw mod-4 pairs, with the old label still fixed. Given \(\lambda\) and \(c\bmod2\), the \(\kappa\) high bit is already fixed. Modulo those fixed reads the only three nonzero linear possibilities are the \(\kappa\) low bit \(k\), the high bit \(j_c\) of \(c\bmod4\), and \(k\oplus j_c\).
+
+Test just the new node against the literal active anchor in one old label. On the sign quotient use representatives with the original \(c_0>0\). The new \(c_2\) can be of either sign there; its absolute marginal is unchanged. Set \(\Delta\kappa=\kappa_2-\kappa_0\), \(\Delta c=c_2-c_0\), and \(m=M^2/2\). The two zero correlations imply
+\[
+  \sum(\Delta\kappa)^2=2m\operatorname{Var}(\kappa)=\frac{4Q^2(16Q^2-1)}3,\qquad
+  \sum(\Delta c/2)^2=\frac{m\mathbf E[c_0^2]}2=\frac{2Q^2(4Q+1)(8Q+1)}3.
+\]
+The second expression uses integer \(\Delta c/2\), since \(c\)-parity is retained. The two displayed integers are respectively \(0\) and \(2\bmod4\). By squaring modulo 4, the number of odd \(\Delta\kappa\) is therefore \(0\bmod4\) and the number of odd \(\Delta c/2\) is \(2\bmod4\).
+
+If \(k\) is retained, \(\Delta\kappa/2\) is integer and has zero sum by equality of the whole marginals. Its sum of squares is even, contradicting the first displayed sum, whose 2-adic valuation is exactly two. If \(j_c\) is also retained, \(\Delta c/2\) is always even, contradicting the second count. Finally, if \(k\oplus j_c\) is retained, the parity changes of \(k,j_c\) must agree pointwise. These changes are exactly \(\Delta\kappa\bmod2\) and \(\Delta c/2\bmod2\), because \(c\)-parity did not change. Their odd counts cannot agree. Thus no extra independent linear mod-4 bit can be fixed in addition to the retained \(c\)-parity and label. This is a pointwise linear statement, not an obstruction to every nonlinear read or to preserving an additional distributional law.
+
+**Provenance.** Native-bridge constructed the parity-split switches and projected means; exchange-audit independently checked chamber capacities, row alternatives, and the finite-residue switches on actual subfibres. Callens-audit independently checked the sharp additional-bit obstruction. The replay verifies finite CRT arithmetic and residue coverage; the existence argument does not enumerate the actual specimen. No new Lean compilation is claimed.
 
 [base]: cp397-fixed-jet-physical-orthogonality.md
 [old]: cp397-physical-copy-parity-and-orthogonality.md
