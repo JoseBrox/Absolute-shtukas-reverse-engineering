@@ -34,3 +34,38 @@ Because \(R_n=T L_n\) with the **same** \(T\) for every \(n\), for all sample la
 In particular every labelled distance and every centered sample Gram computed from these corresponding lists is equal. The physical coefficient permutation also preserves each signed coordinate multiset, including its whole absolute mass when read as an *unlabelled* column. This is stronger than an equality in distribution. It does not include mixed tests against separate fixed receiver-dual vectors: those are not transported by \(T\) and would distinguish the outputs.
 
 The pinned source comparison of G2790 applies to the actual receiver variables unchanged: they have the same old right-local functionals and generic norm, but source distance \(>0.30\) for each fixed marked right profile. Thus the full labelled *intrinsic* real Gram of the enlarged held sample does not select the fixed receiver's generic source point. The raw involution is not a map preserving the independently fixed receiver. There is no contradiction with a reconstruction that retains the receiver rows in the metric, a proof of absolute Gaussian-height equality, or a full common source map.
+
+
+## A fixed-anchor variant: the untouched original section can be fixed pointwise
+
+The equal-Gram comparison can also preserve the entire original uncopied \(U,V_{\rm col}\) plane as a fixed set of anchors. This requires an alternate held section \(S'\) with support disjoint from that plane, not merely a second copy of the old support.
+
+Put \(L=c-2\kappa\), \(g=17c-28\kappa=c+4d\), and \(\eta=(-369\kappa+16c)/20\). Write the five nonzero root tags of \(S'\), in order, as
+\[
+  \begin{array}{c|rrrrr}
+   \text{tag}&0213&0312&1032&2130&3201\\
+   \hline
+   \text{value}&\kappa-\eta&\eta&L&-2L&4L .
+  \end{array}
+\]
+The two nonzero expanded free slots \(0132/2/0,0132/2/1\) have values \(323g/3,-102g\). All tied copies are the original prescribed duplicates of the five root tags. The site aggregates are exactly \((\kappa,L,-2L,4L)\); the strict hold reduces to
+\[
+ 255\kappa-204c-184(\kappa-\eta)-204\eta+220L=0,
+\]
+and the expanded free correction is \(111(323g/3)+117(-102g)=17g\), the required \(17(c+4d)\). These are the specified common, strict, provisional and expanded reads of the pinned chart, with the original inactive hold variable zero. Hence the literal receiver of \(S'\) is \((\kappa,c)\), and \(60S'\) is an integral held section. No assertion is made for alternative expanded receivers or for fixing the two nonzero free slots separately.
+
+There are \(19\) physical root-and-tied axes in this section and the two displayed free axes. All \(21\) are disjoint from the original \(U,V_{\rm col}\) support. Copy them, in the order of the checker, into the first \(21\) of the previously specified free unit copy ports. Denote the copy operation by \(C'\) and the swap of these \(21\) pairs by \(T'\). This is an integral ambient isometry fixing **the original plane pointwise**, since none of its moved positions is in that plane. The copy is invisible to the intended original receiver and held rows. Both the strict and expanded fifths hold on the actual two new sections; the construction does not say the permutation acts on all unsynchronized native tied vectors as an automorphism.
+
+Use the G2790 unsigned selector \(e\) on the original labelled sample, now with
+\[
+    D_n=60(2N)^n[(60(2N)^n)^{-1}]_m,\qquad
+    H_n=(D_n/60)e\,(60S'(\kappa,c)).
+\]
+Here \(m=1000033^2\) as in G2790, and the inverse exists. Thus \(D_n\equiv1\bmod m\) and \(D_n/60\) is a multiple of \((2N)^n\); its extra factor does not alter the auxiliary active residue proof. The actual held lifts are
+\[
+        S(\kappa,c)+C'H_n,\qquad S(\kappa,c)+H_n .
+\]
+They converge in the old caps to the **literal original uncopied** section. Their receivers are \((\kappa,c)\) and \((1+D_ne)(\kappa,c)\), giving the same old right-local functionals and the G2790 generic separation \(>0.30\). The single orthogonal swap preserves the entire cross-level labelled raw Gram of the two clouds, and now also preserves all pairings with any fixed anchors in the original plane. Their pointwise raw signed coordinate multisets agree. The fixed observer itself, and in particular its dual covectors outside these anchors, are still not transported by the swap. This is a distinction between the actual inherited Gram with original-plane anchors and the same Gram with the independent receiver attached; it is not an absolute Gaussian height comparison.
+
+
+The same fixed-anchor comparison can be used with the matched conditional-law actors of [G2800](cp397-matched-conditional-magnitudes.md). Choose both scalar differences from \(1\) divisible by \(60(2N)^n\), without changing their prescribed auxiliary \(29^2\) residues. Over the common base \(B\), put \(a_n=S'((A_n-1)B)\), \(a_n'=S'((A_n'-1)B)\), using the signed coordinate pair of \(B\). The lifts \(S(B)+a_n+C'a_n'\) and \(S(B)+a_n'+C'a_n\) are exchanged by the same \(T'\) and by G2800's base-fixed sample involution. They consequently retain the whole conditional law of the augmented tower as well as its anchored raw Gram. Their fixed receiver readings still have G2800's \(>0.331\) generic separation. The base here is G2800's new fixed integral lift, not the injective original actor from the preceding example.

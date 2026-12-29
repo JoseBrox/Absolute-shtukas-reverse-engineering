@@ -22,3 +22,23 @@ for(const n of [4n,5n,13n])for(const e of [0n,1n,841n,1000066001088n]){
  ck(dot(L,Lz)===dot(R,Rz)&&dot(L,L)===dot(R,R)&&R.every((a,k)=>(a-L[k])%g===0n),'Gram swap and old caps');
 }
 console.log('ten root tags, 38 physical old coordinates, 38 disjoint unit copies, and fixed raw Gram verified');
+
+const UU={'0213':1167,'0312':-1107,'1032':-120,'2130':240,'3201':-480,'0132/2/0':-180880,'0132/2/1':171360};
+const VV={'0213':-48,'0312':48,'1032':60,'2130':-120,'3201':240,'0132/2/0':109820,'0132/2/1':-104040};
+const alt=[];
+for(const t of ['0213','0312','1032','2130','3201']){const s=Number(t[0]);alt.push([t+'/-1/-1',t]);for(let k=0;k<(s===3?1:2);k++)alt.push([t+'/'+((s+1)%4)+'/'+k,t]);alt.push([t+'/'+((s+3)%4)+'/0',t]);}
+alt.push(['0132/2/0','0132/2/0'],['0132/2/1','0132/2/1']);
+ck(alt.length===21&&new Set([...points.map(a=>a[0]),...alt.map(a=>a[0]),...copies.slice(0,21)]).size===80,'fixed-anchor support');
+const ax=alt.map(a=>BigInt(UU[a[1]]??0)),ay=alt.map(a=>BigInt(VV[a[1]]??0));
+ck(dot(ax,ax)===62093152552n&&dot(ax,ay)===-37693462208n&&dot(ay,ay)===22885017232n,'alternate expanded Gram');
+for(const [k,c] of [[1n,0n],[0n,1n],[7n,-13n],[3n,11n]]){
+ const val=t=>k*BigInt(UU[t]??0)+c*BigInt(VV[t]??0);
+ const L=c-2n*k,g=17n*c-28n*k;
+ ck(val('0213')+val('0312')===60n*k&&val('1032')===60n*L&&val('2130')===-120n*L&&val('3201')===240n*L,'alternate aggregate reads');
+ ck(60n*(255n*k-204n*c+220n*L)-184n*val('0213')-204n*val('0312')===0n,'strict actual hold');
+ ck(111n*val('0132/2/0')+117n*val('0132/2/1')===60n*17n*g,'expanded correction');
+ const orig=X(k,c),inc=ax.map((a,i)=>a*k+ay[i]*c),zero=Array(21).fill(0n);
+ const l=orig.concat(zero,inc),r=orig.concat(inc,zero),u=xc.concat(zero,zero),v=yc.concat(zero,zero);
+ ck(dot(l,l)===dot(r,r)&&dot(l,u)===dot(r,u)&&dot(l,v)===dot(r,v),'fixed old anchors');
+}
+console.log('21-axis disjoint held section, expanded exact holds, actual Gram and fixed original anchors checked');
