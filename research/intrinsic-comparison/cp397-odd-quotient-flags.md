@@ -85,6 +85,15 @@ In particular \(H_\Lambda(y)+H_\Lambda(z)\ge \nu(8/7-\ell/2)\), since \(\sqrt{C 
 
 The source's [height-zero rules][height-free] apply to given partition profiles, information points of arbitrary local observations (including nonlinear ones), and the specified opposite-information points. The free class stays free under conditional projections, nonnegative scaling and cone addition by the same height inequalities, and under metric limits by continuity. Any two points in that class have zero divisor excess. Thus such operations cannot repair the CP397 pairing even after adding genuine odd observations; they require a non-free step in this chosen source model. This does not claim that every HN construction stays free or that algebraic subtraction in an arbitrary cone is defined.
 
+
+### Each operand separately costs height
+
+The same original sample also gives a free probe for each operand. For a profile \(a\) here with \(n\) active digits, write the fixed uniform sample as \(V=D+7^nT\), where \(D\) is the literal low residue and \(T\) the independent upper digits. There are enough upper digits for the relevant full-norm use (\(n=1\) for \(a_H\), \(n=2\) for \(u\)). The source full-norm translation rule and acuteness give \(\langle\mathcal I(D),\zeta(a,V)\rangle=0\). The profile lies under its period stairs, so the [box-representative pairing rule][box] replaces the **second** argument by the low representative \(D\); the free information point is the full-period digit point of \(D\). The full-period centrality and the pairing sandwich then give
+\[
+  \beta_7(\mathcal I(D),\zeta(a,V))=\operatorname{profileMass}(a).
+\]
+Here \(\mathcal I(D)\) has height zero and squared norm \(2n\log7\), since the residue field has degree two. Applying the same divisor height bound gives \(H_\Lambda(\zeta(a,V))\ge\operatorname{profileMass}(a)^2/(4n)\) at that operand's admissible \(\Lambda\). In particular the high input has height at least \(\log^2(8/7)/4\), and the upper polygon has height at least \(81/392\). This establishes positive height separately for each actual operand, not just for their sum; the earlier bound on the joint cost is numerically stronger.
+
 ## 6. A coherent period ladder obstructs a fixed Euclidean Gram chart
 
 On the same uniform \(V\), for each \(j\ge0\) put \(a_j\) on one digit of the band \(7^j(1,8/7]\) on sheet \(\varphi^j(\mathrm{conj})\). The source orbit move takes each band to the next, uses an admissible unit slope and needs uniformity only modulo \(7^2\). Thus the entire second-argument pairing agrees for all these points. For any two different \(j,k\), the source full-norm theorem uses just their two complete periods, with no bound on their separation: their generic inner product is zero and their squared norms are both \(\ell=\log(8/7)\). The pairing sandwich gives \(\beta_7(\zeta(a_j,V),\zeta(a_k,V))=\ell\) and equality of their reductions.
@@ -94,3 +103,5 @@ A Euclidean or Hilbert chart retaining **all** these generic pairwise values mus
 [height-bound]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/DigitHeight/DivisorPairing.lean#L66-L71
 [height-free]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/Height/Lipschitz.lean#L589-L626
 [excess]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/DigitHeight/DivisorPairing.lean#L177-L185
+
+[box]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/PairingPeriodic.lean#L222-L229
