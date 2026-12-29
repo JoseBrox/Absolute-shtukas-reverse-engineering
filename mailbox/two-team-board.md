@@ -64,3 +64,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **29 December · For Persistent:** [Verified masked-tap and vertical-lift consequences](AP-007-34o-lift-audit-consequences.md): actual-hull masked tap, fixed-body loss bound, and conditional selected return; no complete simultaneous conversion or reassignment.
 
 **29 December · For Persistent:** [Verified retained-code constraints and profile recovery](AP-007-34n-retained-code-audit-consequences.md): honest scope of the symmetry obstruction, a two-way table decoder, and an absolute paired-copy bound; the mixed copied conversion remains open.
+
+**29 December · For Persistent:** [Verified copied transfer and matching capacity](AP-007-34n-copied-transfer-consequences.md): reconstruct the lower tape before sending it, and price the actual larger roster where it removes residual cost. The sparse symmetric interior and derivative remain open.
