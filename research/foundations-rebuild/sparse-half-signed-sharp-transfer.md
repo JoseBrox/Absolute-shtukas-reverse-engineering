@@ -60,3 +60,5 @@ Take the word limit first at fixed format, then large \(N\) and the two high hub
 Exact finite template and sign checks: `node computations/support/sparse-half-signed-template.js`.
 
 The [all-name held-word tape boundary](all-name-held-word-tape-boundary.md) now measures the extra original-name resource exactly to leading order in a literal-block, cut-local implementation. It also gives an actual ordered-rank fallback; neither is a sharp net geometric transfer on the original all-name actor.
+
+The [nested literal word refund](all-name-nested-word-refund.md) now extends the signed sharp transfer to the unchanged common-full-read original all-name square actor. It changes the raw lower words by controlled translations and refunds those word controls inside each fixed structural table before the original structural refund. It is not a fixed-word reconstruction or a result for different readings.
