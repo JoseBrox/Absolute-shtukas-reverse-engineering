@@ -49,3 +49,15 @@ The scalar step law is determined by the call observables \(\mathbb E[(X-b)_+]=\
 ## Consequence for the CP397 test
 
 At every fixed finite length, including the odd square lengths in [G2870](cp397-sign-tensor-aggregate.md), the **source** equal-copy profile has the original named source law, not automatically a central-limit convolution. A **native** scalar CLT alone therefore cannot match that named source observable unless the original source law is already the corresponding Gaussian. This argument neither asserts that the concrete source law is non-Gaussian nor identifies it as Gaussian. It does not construct an exact finite \(n\)-ary action, transport native raw caps or lattices, or establish an equality across independent source frames. The proof uses pinned Lean definitions and theorems; no new Lean formalization is claimed.
+
+## Addendum: quantitative alignment and the finite-orbit obstruction
+
+The matching used above can be bounded uniformly in the weight tuple for fixed number \(N\) of positive weights. For \(0<t<1\), ordinary finite Fourier inversion and
+\[
+ |1-t+te^{i\theta}|^m
+ \le e^{-2mt(1-t)\sin^2(\theta/2)}
+ \le e^{-2mt(1-t)\theta^2/\pi^2}\qquad(|\theta|\le\pi)
+\]
+give \(\max_k\Pr(\operatorname{Bin}(m,t)=k)\le\sqrt{\pi}/(2\sqrt{2mt(1-t)})\). The first inequality uses the squared modulus \(1-4t(1-t)\sin^2(\theta/2)\); the second uses the elementary chord bound for sine. With \(t_i=w_i/(1+w_i)\), the sum in the total-variation bound is at most \(\sqrt{\pi N/(2m)}\), since \(\sum_i\sqrt{w_i}(1+w_i)\le2\sqrt N\). The filtration alignment error above is therefore at most \(2\|F(\xi)\|(\pi N/(2m))^{1/4}\). This is an error after \(Nm\) global rotations and one matching; it is not a bound for a direct finite \(N\)-ary action.
+
+In fact an explicit profile cannot be reached by any finite word in these literal generators. For a profile \(x\), let \(N_+(x)\) be the number of classes at all sufficiently small *positive* coefficient thresholds: it stabilizes for finitely supported coefficients by the [source site-partition definition](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/Profile/Basic.lean#L95-L145), and is invariant under every local permutation. A global binary rotation with two positive weights squares \(N_+\) because the two independent halves of the product sample then have the product partition at small positive threshold. A zero-weight endpoint leaves \(N_+\) unchanged, by the [exact partition formula](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/Profile/Copies.lean#L280-L305). Starting at one positive binary site, the possible counts along any such finite word are \(2^{2^r}\), \(r\ge0\). Three disjoint positive binary copies have eight classes, which is not of this form. Their named scalar law still agrees with the original by the theorem. Thus equality of that law is strictly weaker than being reached by a finite forward word in local permutations and global binary rotations.
