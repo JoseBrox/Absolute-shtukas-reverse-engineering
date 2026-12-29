@@ -33,3 +33,4 @@ for(const j of [0n,1n,q-2n,q-1n,L-2n,L-1n]){
  check(y>=1n&&y<m&&y%q!==0n,'unit selector enumeration');
 }
 console.log('unit-valued multiplier variant and separation guards checked');
+check(8n*Q<(2n*N)**4n,'original signed representatives recovered from residue at D_n');
