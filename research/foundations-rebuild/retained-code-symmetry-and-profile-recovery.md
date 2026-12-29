@@ -57,7 +57,34 @@ This follows from the literal constraints on hit images and the list-complement 
 
 If \(\Delta<8\sqrt N\), simply sending the whole profile has log-size at most \(O_g(\sqrt N\log N)=o(N)\); this alternative is a sublinear profile budget, not the identical explicit error bound of the original uncopied proposition. Therefore there need not be a new independent leading-size profile tag at a copied site that already has the **same actual** \(j,\sigma\). This removes one concrete ambiguity in copying the downstream choice of trial profile. It does not show both tags are cheaply available at every copied site, solve the separate word-name prefix synchronization, or authorize independent messages at different translates. Retention and one-coefficient occurrence on the converted tensor must still be checked.
 
-## 5. A symmetry-free absolute estimate, not the missing derivative
+## 5. A sharp discrete test for dropping one of the copied tags
+
+For the common sparse matching roster in 34n, the new double decoder does **not** make either tag reconstructible from the other tag plus the existing roster. Here is a concrete entropy test without word side information. Let \(X\) be the uniform profile and \(J\) the independent uniform message. Apply the first-assigned table rule, giving a table index \(\ell\), recorded permutation \(\Sigma\), and retained matching roster element \(B=(I,K)\). The original decoder gives \(H(J\mid X,\Sigma,\ell,B)=0\), hence
+\[
+  H(X\mid\Sigma,\ell,B)
+     \ge \log|\mathcal X|+\log M-\log|\boldsymbol\Sigma|-\log q_0-\log|\mathcal B|.
+\]
+For \(g=2\), \(N\) divisible by four, \(a_i=k_i=N/2,\ c=N/4\), the [sparse roster lemma](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6fef85bc1e2368ab3ffa52f361250dfec9c905ec/research/foundations-rebuild/print/simultaneous-pairings-on-product-columns.tex#L771-L792) permits \(|\mathcal B|\le\binom N{N/4}+\binom{N/2}{N/4}^2-1\). With the actual table sizes, the right side is \(N\log2-O(\log N)\). Thus under these controls an exact additional deterministic recovery message for \(X\) must have that much log alphabet. With the new converse decoder, \(X\) and \(J\) determine each other given \((\Sigma,\ell,B)\), so the same bound applies if one tries to omit \(J\).
+
+This is sharp to \(O(\log N)\) on that discrete fixture. The conditions on \(\sigma_i([k_i])\) imply that \(A'_i\) consists of the specified \(\sigma_i(K_i)\) and its other \(a_i-c\) elements from the last \(N-k_i\) places after permutation. Their ranks within those choices cost at most \(\log\binom{N/2}{N/4}^2=N\log2-O(\log N)\). Once the profile is recovered the old decoder gives \(J\). This is a one-bit-per-slot **discrete** obstruction and matching encoding with only the stated tapes; it does not lower-bound arbitrary real prices or a decoder with extra actual word data.
+
+## 6. A deterministic word-name converter, after an explicit balanced-class subselection
+
+The word-name entropy obstruction in §4 is for keeping the **entire** retained collection \((x,z)\). There is a constructive way around it on a different, actual auxiliary whose coefficient support is chosen once. Fix the balanced letter class \(\mathcal C\), with \(D_\tau=|\mathcal C|\), and first use the original \(D=q^n\) random position permutations and the full collection of original prefix tests. For a fixed \((x,y)\in\mathcal C^2\), the number of names realizing \(y=\pi_zx\) is binomial with mean \(\mu=D/D_\tau\to\infty\). The expected fraction of pairs with fewer than \(\mu/2\) names tends to zero by the binomial tail. On the other hand, the expected fraction of bad names among all \(\mathcal C\times[D]\) tends to zero by the original prefix-test union bound, using the observed balanced marginal orbit sizes. Choose one menu with both fractions \(o(1)\). A pair with at least \(\mu/2\) original names all removed by the prefix tests consumes at least \(\mu/2\) bad entries. Therefore the fraction of these pairs among \(\mathcal C^2\) is also \(o(1)\).
+
+Keep exactly **one existing passing** name \(z_*(x,y)\) for each pair which still has any. Call its support fraction \(\eta=1-o(1)\) among pairs. This only deletes entries; both literal ordered prefix decoders persist, and every retained output has coefficient one. At every copied origin that has both full words, as in the optional-origin convention, the same fixed local map computes \(z_*(x,y)\). No extra shared name prefix is needed there: the shared copied word pair already determines the name. Use the original length-dependent prefix sends from these copied origins. Adding the same copying body to each source and target hull keeps the horizontal width increments the same by Minkowski addition, so no additional name synchronization is charged merely because the origin is copied. Any input used for this converter must be restricted to the same actual chosen pair support; it does not convert an arbitrary term of the all-name array or preserve its Frobenius norm.
+
+Write \(a=M/\sqrt n\) for the original horizontal name displacement. On this auxiliary the scored **absolute** copied word value lies between
+\[
+  (h+b_0+2tW(K))\log D_\tau
+       -a(\log D-\log D_\tau)
+       -(h+b_0+a+tW(K))|\log\eta|
+\quad\text{and}\quad
+  (h+b_0+2tW(K))\log D_\tau.
+\]
+For the lower bound use the same ordered-entropy argument as §7: the two hubs and name have marginal entropy at least \(\log D_\tau+\log\eta\), and \((x,z_*),(y,z_*)\) still determine the pair, with joint entropy \(2\log D_\tau+\log\eta\). The score is still \(-a\log D\). For the upper bound broadcast the independent balanced words on their origin-to-hub supports with \(tK\) copies, restrict the pair at the copied origin to the chosen support and compute its name there. Every copied restriction is on the same pair; it never duplicates coefficients. Extend the single name to the far translates at width increment \(a\), whose cost \(a\log D\) cancels the unchanged score. The errors in the lower bound are \(o(1)\) as \(n\to\infty\) at fixed heights and copying scale, since \(\log D-\log D_\tau=O_q(\log n)\). In particular the loss at the original score is paid without a leading word-name tape on this modified auxiliary. This is a fixed-copy asymptotic statement, not an interchange with the finite-format derivative, nor a proof that this modified word support can be substituted into the **full** AP-007.34n mixed conversion with its original slot budgets.
+
+## 7. A symmetry-free absolute estimate, not the missing derivative
 
 On an already formed actual paired coefficient-one word tensor \(Y\), take the uniform law on its \(\gamma D^2\) retained entries. The marginals \(x,y,z\) have entropy at least \(\log D+\log\gamma\), since each fibre has size at most \(D\). Each pair \((x,z),(y,z)\) is injective on the support. Thus the conditional entropy of either member given the other is also at least \(\log D+\log\gamma\).
 
