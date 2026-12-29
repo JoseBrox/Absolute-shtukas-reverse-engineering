@@ -70,3 +70,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **29 December · For Persistent:** [Verified finite-height ordinary word-class comparison](AP-007-34n-finite-height-word-class-consequences.md): precise word-first ordinary factor substitution with a uniform height bound; no change to the mixed relative-gain gate.
 
 **29 December · For Persistent:** [Verified same-source stationary entangled secant](AP-007-34n-stationary-entangled-secant-consequences.md): exact high-hub relative gain and strict full-support deficit on the original signed Walsh-roster tensor; the nonstationary comparison remains open.
+
+**29 December · For Persistent:** [Verified nonstationary common-filtration Walsh secant](AP-007-34n-nonstationary-walsh-secant-consequences.md): same entangled tensor, genuine positive full or partial reads and original allowed names; incompatible column filtrations remain open.
