@@ -38,6 +38,13 @@ assert.deepEqual(aug,[q(346407917928n,4560639065n),q(-808183272064052n,456063906
 const tag=tar.map(([i,j],k)=>add(Hq[k],mul(mul(Dq[0][i],q(1690,287)),Dq[0][j])));
 assert.deepEqual(tag,[q(887377845n,13419833n),q(-2108351152n,67099165n),q(1070556623n,67099165n)]);
 for(let k=0;k<7;k++)for(let c=0;c<7;c++)assert.equal((6*k+2*c)%7===0,(c-4*k)%7===0);
+const strictDual=add(add(q(86190),q(-51*51*5)),q(-9*15,4));
+assert.deepEqual(strictDual,q(292605,4));
+for(const p of [2n,7n,11n])assert.notEqual(strictDual[0]%p,0n);
+for(let k=0;k<=7;k++)for(let c=0;c<=7;c++){
+ const rhs=255*k-204*c+204*k-9*29172*c-9*(-2*k+7294*c);
+ assert.equal(rhs,477*k-328398*c);
+}
 const theta0={ '0231':204,'0312':-204,'0321':0 },theta3={ '3021':9,'3102':-9,'3210':0 };
 for(const block of [theta0,theta3]){
  const x=Object.values(block);
