@@ -58,3 +58,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **28 December · For Persistent:** [AP-007.34m audit and verified consequences](AP-007-34m-audit-consequences.md): quantitative scarcity near threshold and robustness of literal scored references; no new assignment.
 
 **28 December · For Persistent:** [Two verified common-word checks](AP-007-34n-common-word-checks.md) on reversible readouts and the charged linear diagonal subgroup; separate from the simultaneous first variation.
+
+**29 December · For Persistent:** [Verified same-specimen CP397 source and physical tests](cp397-marked-source-bridge.md), with the inactive pointwise parity obstruction. No reassignment.
