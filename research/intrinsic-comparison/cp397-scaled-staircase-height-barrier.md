@@ -51,3 +51,25 @@ For \(A_\gamma=1-\gamma-\gamma^2/2>0\) and \(\lambda=tH A_\gamma\ge1\), optimizi
               c\ \ge\ \frac{t}{2}H^2W^2 A_\gamma^2+\gamma WN .
 \]
 This covers any fixed \(0\le\gamma<\sqrt3-1\) as \(H\) increases. The positive \(H^2\) term is a cost for a whole ordinary height **closure** witness near the original tail, even allowing growing ranges. It is not a sharp upper, a claim of exact height equality, or a sum over independently selected prime probes. It does not exclude other source profiles, larger radii, a quadratic-cost construction, or finite raw cap preservation in a different witness category. Independent source-hypothesis and scaling checks; no new Lean compilation.
+## The sharp ordinary radius for subquadratic cost
+
+The small-radius exclusion above extends to the exact ordinary subquadratic threshold on this tail. The key is to use the same local test as a nearly norming functional, rather than compare it only at distance \(d(\xi,z)\).
+
+Let \(0<\epsilon<1/2\), fix \(\lambda=2\epsilon tH\), and set \(F(y)=\beta_p(y,\lambda v)/(\lambda N)\). Normalize distances and norms by \(\sqrt N\). Then \(F\) is positively homogeneous in \(y\) and 1-Lipschitz in the normalized metric, and the staircase bound gives \(F(z)\ge1-\epsilon\). Write \(g=\langle \xi,z\rangle/N\) and suppose \(\|\xi\|/\sqrt N\le B\). For any real \(T>B\), the cone distance formula gives
+\[
+ d_*(\xi,Tz)
+ \le T-g+\frac{B^2}{2(T-B)}.
+\]
+Indeed the squared distance is \((T-g)^2+\|\xi\|^2/N-g^2\), so use \(\sqrt{q^2+s}\le q+s/(2q)\) with \(q=T-g>0\). Testing against the far point \(Tz\) and choosing \(T=B+B/\sqrt{2\epsilon}\) proves
+\[
+                    F(\xi)\ \ge\ g-B(\epsilon+\sqrt{2\epsilon}).
+\]
+This only uses homogeneity in the **first** argument of the right pairing.
+
+For \(d(\xi,z)\le\gamma\sqrt N\), take \(B=1+\gamma\). The generic four-point inequality gives \((\langle \xi,z\rangle-\langle\xi,v\rangle)/N\ge1-\sqrt2\gamma\), using \(\langle z,v\rangle=0\) and \(d(z,v)=\sqrt{2N}\). Thus the same one-divisor bound gives
+\[
+ c\ \ge\ \lambda WN\bigl[1-\sqrt2\gamma-(1+\gamma)(\epsilon+\sqrt{2\epsilon})\bigr] .
+\]
+For every fixed \(\gamma<1/\sqrt2\) take fixed small enough \(\epsilon>0\); the bracket is positive and the lower bound is quadratic in \(H\) at fixed \(p,t\). At \(\gamma=1/\sqrt2\) there is the actual free point \(\mathcal I(K)/2=(z\mathbin{\dot+}v)/2\) in closure, since absorption identifies the sum with the two actual block information points. Its exact normalized distance is \(1/\sqrt2\). Thus the threshold \(1/\sqrt2\) is sharp for ordinary **subquadratic** cost on this tail, not merely an exclusion radius from a single finite test. If the exact right mark is imposed instead, \(B=1\) and the [exact marked inner bound](cp397-exact-local-right-fibre-fold.md) improves \(1-\sqrt2\gamma\) to \(1-\gamma^2\), giving quadratic exclusion for every fixed \(\gamma<1\); no matching marked threshold is asserted.
+
+In particular for positive \(\Lambda_H\) with \(\Lambda_H\sqrt{N}=o(tH^2W^2)\), the actual ordinary envelope satisfies \(H_{\Lambda_H}(z)/(\Lambda_H\sqrt N)\to1/\sqrt2\) at fixed \(p,t\). The free midpoint bounds it above. An almost minimizing defining pair then has subquadratic cost and hence normalized distance at least \(1/\sqrt2-o(1)\), which gives the lower bound on the infimum. This is asymptotic and does not extend the earlier exact finite-\(H\) linear interval by assumption.
