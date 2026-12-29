@@ -65,3 +65,5 @@ Use [CP-098](../checkpoints/CP-098-post-release-audit-and-next-tests.md) for spe
 B and F are conditional on reactivation. The independent researcher stays paused under the standing instruction. Main/D owns I-004. These briefs give all lines a next question without starting additional processes.
 
 </details>
+
+**AP-007.34a proof consequence (29 December).** [Verified repeated complementary defects notice to Persistent](AP-007-34a-repeated-defects.md): the same mixed filling bound now covers a growing number of complementary half-cut sites; the arbitrary-overlap problem remains open.
