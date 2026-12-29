@@ -57,3 +57,5 @@ The rank-four section has a denominator divisible by 11, and the recomputed leas
 This is a finite native comparison on the original raw plane plus two active directions, not an isometry of the entire original raw metric, an all-prime graph, a fixed cofinal source point, or a proof of the mixed determinant sign. The large added active diagonal is explicit and is not claimed optimal. Independently checked by constructive and hostile lanes and by rational replay. No Lean compilation is claimed.
 
 Replay with `node computations/support/cp397-literal-shear-primitive-graph.js`.
+
+A third construction in the [exact place-boundary note](cp397-literal-shear-place-boundary.md) keeps the same original plane, splits the full graph at all five tested places, and realizes both real least arrows at 2,7,11,19. At 23 it has the original full cap but an optimal index-23 integral domain for the real least C arrow.
