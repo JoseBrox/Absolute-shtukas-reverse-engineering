@@ -61,3 +61,5 @@ Each determinant equals \(83899953527390567/6231246234414885981\), a unit at 2 w
 These are same-map, all-depth assertions on the finite original held square and its inherited graph metric. They are neither a common raw-to-source identification nor a proof of mesh-uniform real/prime comparison or the unrestricted mixed determinant sign. The calculation uses the original held carrier; a second constructive/hostile audit and exact rational replay check the same lift, both re-minimizations, and both defect matrices. No Lean compilation is claimed.
 
 Replay with `node computations/support/cp397-shared-primitive-graph.js`.
+
+A separate [literal-shear graph](cp397-literal-shear-primitive-graph.md) keeps the entire original (U,V) plane pointwise, retaining both crosses and the two hidden lines at 2 and 7. It pays large explicit changes to the active diagonals; it is not the rank-one graph described above.
