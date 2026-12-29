@@ -84,3 +84,15 @@ These are unweighted fixed-prime quantities. This is a genuine positive test of 
 
 [polygon]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/Polygon.lean#L38-L112
 [frobenius]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Frobenius.lean#L36-L55
+
+### An obstruction to using only the old binary labels
+
+For this chosen test there is a stronger gate than equality of finite caps. Let \(B\) be the complete pattern of the original finite binary Gaussian label sites (168 in the current construction), and let \(V_0\) be the canonical sample used above, with exactly \(7^8\) equiprobable values. Allow any coupling expressible on a finite collection of specimen sites, not just independent coupling. A centered source point cannot be nonzero and depend **separately** on \(B\) and on \(V_0\) in the source's [stabilizer sense][dependence].
+
+To see this, enlarge the finite pattern to contain the supports of both variables and of any tested local permutation. Join a \(B\)-value to a \(V_0\)-value when their fibres meet in that pattern. A component containing \(a\) binary values and \(b\) sample values has probability \(a/2^{168}=b/7^8\), because the two descriptions are unions of the same pattern atoms. Coprimality forces each nonempty component to be the whole probability space. Thus the pattern atoms are connected by steps staying within one or the other fibre. Transpositions along those edges are legitimate local permutations and generate all permutations of this finite pattern. A point fixed by both stabilizers is therefore fixed by every local permutation. Treat it as a point on a constant variable; [centered orthogonality][centered] on two constant variables implies it has zero norm.
+
+The chosen source digit points are nonzero and [depend on \(V_0\)][depends-digit]. Thus a reconstruction whose generic outputs depend only on the old binary labels cannot realize these same operands, even if it matches the finite caps and their scalar charges. This does not rule out dependence on the **joint** pair \((B,V_0)\), introducing genuine odd-alphabet specimen support, or a construction with no fixed finite binary support. Nor does it apply merely because a real-valued summary happens to admit a binary approximation.
+
+[dependence]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Gaussian/Model/ConditionalProjection.lean#L39-L47
+[centered]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/Family/EntropyCone.lean#L184-L195
+[depends-digit]: https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/DigitPoint/Basic.lean#L100-L110
