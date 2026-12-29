@@ -34,3 +34,5 @@ Permutation names preserve full-letter types, so the possible word pairs in that
 In the original high-retention regime \(\gamma\to1\), this is polynomially growing in the word length. Thus high density blocks the elementary deterministic repair even though it succeeds exactly on the tiny sparse table. The calculation does not exclude arbitrary noninvertible *signed* word maps that mix the blocks coherently; nor does it show that any universal word mixer is available at the hubs of the full routed half array. Independent finite and coefficient checks; no Lean compilation.
 
 Exact finite replay: `node computations/support/all-name-deterministic-word-lumping.js`.
+
+There is also a [signed tapeless obstruction](all-name-signed-tapeless-pair-obstruction.md) for arbitrary independent linear maps on the pure single-pair word tensor at high retention. Its scope is no shared auxiliary at all, not the held-word logarithmic lower bound with arbitrary signed mixing.
