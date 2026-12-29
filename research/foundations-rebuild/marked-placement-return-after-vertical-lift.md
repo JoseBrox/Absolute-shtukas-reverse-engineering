@@ -40,3 +40,22 @@ Demanding an actual single map of common **copied bodies** is stronger still. Ho
 The result is a conditional, literal placement recipe and diagnostics for the missing inputs. It does not prove that the provisional lifted auxiliary places the actual selected record on the full copied origins, does not identify a common inherited native metric, and does not close the mixed determinant. Independent geometry and prefix/cap checks; no new Lean compilation.
 
 Source pins: [AP-007.22g raising and recentering](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/91a1d6bdba46acbeb2940698b74aa5047c0710d6/research/foundations-rebuild/raising-the-endpoints-of-arbitrary-word-frames.md#L22-L53), [the conditional tap and copy contact](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/91a1d6bdba46acbeb2940698b74aa5047c0710d6/research/foundations-rebuild/stationary-copying-lift-and-conditional-tap.md), [actual signed table and one-table refund](copied-transfer-and-matching-capacity.md), [author’s provisional lift focus](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0caa2e70235ce4b336a9f3f2fb9e6e588b38b6f6/mailbox/replies/AP-007-34o-lift-focus.md), and [fixed retained-code caveats](retained-code-symmetry-and-profile-recovery.md).
+
+
+## Partial-copy return: the raised endpoint may be anchored
+
+Keep the actual selected literal wire (with the same ordered slot tag) at **every** copied origin and keep the returned selector readable as above. Give the raised endpoint just one genuine anchor \(Y+tq\), where \(q\) is the rightmost contact of \(K\). For the original horizontal \(X=(r,0)\), \(Y=(r,b)\), \(r\ge0,b>0\), there is a stronger finite assertion than the derivative test above. Translate the anchor to zero for the support calculation and put \(x_u=X\cdot u\), \(y_u=Y\cdot u\), \(k=h_{K-q}\). The exact shared-wire debit from \(O+tK\) and this anchor to all of \(X+tK\), after subtracting the original scalar return debit, is
+\[
+ {1\over2}\int \left\{
+ [x_u-\max(0,y_u-tk(u))]_+
+ -
+ [x_u-\max(0,y_u)]_+
+ \right\}\,du.
+\]
+Indeed the known support is \(\max(tk,y_u)\) and the desired support is \(x_u+tk\).
+
+On \(u_y<0\), \(x_u\ge y_u\), so the integrand is exactly \(\min(tk(u),(y_u)_+)\); it is supported in the same thin lower sector \(0<y_u\le x_u\) as the prior contact test. On \(u_y>0,u_x<0\) the integrand vanishes because \(x_u<0\). On \(u_y>0,u_x\ge0\), the rightmost-anchor property implies \(k(u)\le\operatorname{diam}(K)u_y\). If \(t\,\operatorname{diam}(K)\le b\), then \(y_u-tk(u)\ge x_u\) there, so the integrand vanishes there too. Thus there is **no** upper-sector error throughout this finite copy interval, without interchanging the width and word limits.
+
+For a fixed body with the required one-sided contact modulus \(k(u)=o(|u_y|)\) in the thin lower sector, the remaining integral is at most \(t\,o((r/b)^2)\) as \(r/b\to0\). In the original word scale \(r=O(n^{-1/2})\), \(b>0\) fixed, an \(O(n)\)-log-size wire therefore has leftover \(t\,o_n(1)\). The same proof in the reflected lower frame uses its corresponding extremal anchor; a unique rightmost contact serves both. This uses the existing contact condition, not a proof that it is uniform in a sequence of different bodies. If there are several positive fixed raises, take the minimum of those finite copy intervals. Zero raise is not covered; keep an unchanged original horizontal reading on its true footprint.
+
+This partial-copy result lets the **raised** selected wire be anchored. It does not let the copied **origin** wire be anchored, and it does not install a missing selector. One may preinstall a true selector on a guard hull that contains all the returned copies for sufficiently small \(t\), and count that installation at its actual cost. Otherwise an \(O(rN)\) selector intercept remains separate; it cannot be divided by \(t\) and called an error in the fixed-word derivative. The same coefficient-one marked graph gives the return only once the declared selectors and literal data exist.
