@@ -41,3 +41,5 @@ One can still turn a point of the **closure** into a single slowly varying seque
 This does not prohibit exact preservation of each selected finite native cap in a separate finite problem. Independent model, tail and truncation checks; no new Lean compilation.
 
 A separate [native finite-stage diagnostic](cp397-factorial-adapted-lattice-defect.md) bounds moved-index pairing excess by the normalized common-adapted-lattice defect times the left jump spread, sharply on the original raw shear plane. It is conditional on an actual native realization of the source pairing, not inferred from literal cap agreement.
+
+Even in the closure relaxation, a [scaled same-prime staircase test](cp397-scaled-staircase-height-barrier.md) now obstructs linear-cost witnesses near the actual unboxed tail. It is an ordinary cost lower at sufficiently small relative radius, not another obstruction from the fixed-range definition; it uses one free scaled old information point.
