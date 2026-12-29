@@ -50,6 +50,28 @@ An abstract assignment of the tied event between the two row types would demand 
 An [exact replay][replay] checks the sign atom counts, the finite tilt optimization on rational grids, and the two-letter joint obstruction. These are arithmetic checks of the proof inputs, not a Lean formalization.
 
 [replay]: ../../computations/support/cp397-irreversible-supply.js
+
+## 3. Sharpness within nonnegative boosts of the original labels
+
+The lower threshold cannot be improved by just optimizing nonnegative boosts of **all eight literal unpaired \(F\) input tags** in this example. In the exact \(u,v\) coordinates each of the two product rows uses its own four tags, with heights \(0,X_j,X_d,X_j+X_d\), where \(j=a,e\). Nonnegative tag boosts tighten the corresponding row loss to
+\[
+ L'_j=\max(s_{0j},s_{aj}-X_j,s_{dj}-X_d,s_{adj}-X_j-X_d)\ \ge L_j .
+\]
+They change the lower normalized baseline by \(\tfrac12\sum_j\mathbb E(L'_j-L_j)\). The original compiled conversion and signed output are unchanged when the matching opposite shifts are made in the same actual inputs. The tilted output reward uses \(\min(L'_a,L'_e)\) instead of \(M\).
+
+Condition on the actual common \(X_d\). At a level \(t\), the two old row success probabilities are the same \(p\); \(p=0\) below the common \(\Delta_d\), and otherwise \(p\ge1/2\) by the centered symmetric first-register normal. The two tightened successes still depend separately on the actual \(X_a,X_e\), conditionally independent given \(X_d\). Write their probabilities as \(p-l_a,p-l_e\), with \(0\le l_j\le p\). The lost union probability is
+\[
+    (1-p)(l_a+l_e)+l_a l_e
+            \le (1-p/2)(l_a+l_e)\le\tfrac34(l_a+l_e)
+\]
+where \(p>0\); it is zero when \(p=0\). Integrate over \(0<t<z\) and then over \(X_d\). The reward loss from this tilt is at most \(\tfrac34\sum_j\mathbb E(L'_j-L_j)\). For \(\rho\ge3/2\) the charged lower change \(\tfrac\rho2\sum_j\mathbb E(L'_j-L_j)\) therefore pays at least the entire reward loss. No upper estimate obtained just by such nonnegative boosts can show a gap at those supplies. For \(\rho<3/2\) the uniform pivot boost of §1 already gives a strict gap. This is the exact threshold for this family of **upper tests**, not for actual attainment.
+
+## 4. Why a lower row split is not free
+
+In the exact compiled paired tensor the two lower rows with a given retained word and name have the **same** cloud records. In the proof-only integral lower gauge their row vector is \(e_a-e_e\), independent of the word and retained name. A cloud-only linear operation on that fixed occurrence factors through this common row vector: it cannot read the lower row type from the name or select the row depending on the concealed profile. Making the choice into an explicit two-point equality label at the cloud and lower site is a new row label with leading value \(b\log2\), not a vanishing word-limit cloud tag. Projecting one row locally is allowed, but reduces the leading unpaired two-row \(F\) baseline by \(b\log2\) in each such isolated slot.
+
+The proposed “match \(a\), keep one independent \(F_e\) word” operation therefore cannot be obtained by a free split of a single lower index of size \(2D\). If it preserved both independent lower word labels in that same slot, flattening in that lower index would need rank at least \(D^2\): the retained name and upper word distinguish the matched lower word, and the independent unpaired \(F_e\) is a second literal lower word. Same-slot maps with no additional shared label cannot increase the flattening rank. For large \(D\) this exceeds \(2D\). Requiring those two words to coincide is a different resource constraint. These are restrictions on same-slot row-splitting or cloud-readout shortcuts, not on all genuine joint amortized transports at supplies in \([3/2,2]\).
+
 [example]: cp397-shared-pairing-controls.md#4-a-genuinely-irreversible-two-to-one-output-that-still-has-positive-gain
 [ordered]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c750cba5dab4e4feaaba0a080d31a4e2c9e81059/research/foundations-rebuild/print/how-many-opposite-words-are-needed.tex#L427-L494
 [sim]: https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6062695803a371ada4af4569d9c795d32a0cf5bb/research/foundations-rebuild/print/simultaneous-pairings-on-product-columns.tex#L648-L665
