@@ -35,4 +35,13 @@ assert.deepEqual(source,f(199,10780));
 assert.deepEqual(add(f(1),f(1,4)),f(5,4));
 assert.deepEqual(mul(add(f(1),f(1,4)),f(3,70)),f(3,56));
 assert.deepEqual(mul(add(f(1),f(1,8)),f(3,70)),f(27,560));
-console.log(JSON.stringify({M:String(M),primitiveRayOrders:orders,carriesLiftChecks:checks,transportedRationalPart:source.map(String).join('/'),fixedBandSwap:['3/56','27/560']}));
+let momentChecks=0;
+for(let d=1;d<=8;d++)for(let m=0;m<d;m++){
+ let sum=0n;
+ for(let j=0;j<2**d;j++){
+   const sign=j.toString(2).replaceAll('0','').length%2?-1n:1n;
+   sum+=sign*BigInt(j)**BigInt(m);
+ }
+ assert.equal(sum,0n);momentChecks++;
+}
+console.log(JSON.stringify({momentChecks,M:String(M),primitiveRayOrders:orders,carriesLiftChecks:checks,transportedRationalPart:source.map(String).join('/'),fixedBandSwap:['3/56','27/560']}));
