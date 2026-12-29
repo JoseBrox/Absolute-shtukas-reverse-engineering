@@ -11,7 +11,7 @@ original result are kept **unchanged, in French**, as they were frozen; English 
 | `PREREG_SIGNRESET_ADDENDUM_2.md` (+ `.sha256`) | Written before any output: the true cause was a pure-Python Smith routine that looped forever; Smith forms by FLINT, validated against sympy on 200 matrices. |
 | `signreset_test.py` | The frozen test script, unchanged. |
 | `RESULT_SIGNRESET.md`, `RESULT_SIGNRESET.json` | Original result: all predictions held (0 contradictions in 18,952 sign choices), incidents recorded as they happened. The two explicit non-primitive controls in the JSON were added after the run, as stated there. |
-| `replay_output.json`, `replay_stdout.txt` | Output of `python3 computations/check_orientation_defect_of_sign_resets.py replay_output.json`. All keys shared with `RESULT_SIGNRESET.json` are identical; the non-primitive controls are now computed by the script. |
+| `replay_output.json`, `replay_stdout.txt` | Output of `python3 computations/check_orientation_defect_of_sign_resets.py replay_output.json`. All keys shared with `RESULT_SIGNRESET.json` are identical except `neg_control`, which now records both explicit non-primitive controls computed by the script (`ctrl1`, `ctrl2`) instead of the single control of the frozen run. |
 
 Check the frozen files with `sha256sum -c *.sha256` in this directory. The original record gives a
 final run time of 9 s; rerunning the frozen script on another machine took about 38 s, and the
