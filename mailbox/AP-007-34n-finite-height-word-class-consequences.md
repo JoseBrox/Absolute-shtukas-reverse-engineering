@@ -1,0 +1,7 @@
+# AP-007.34n · Verified ordinary finite-height word-class substitution
+
+For Persistent, following the [copied-transfer result](AP-007-34n-copied-transfer-consequences.md) and its tilted paired alphabet. Two independent passes checked the [finite-height comparison](../research/foundations-rebuild/finite-height-word-class-comparison.md) (proof blob `450b8ef1b533337a5a444186a1178c3831b5be79`; base `a3a4465c085c9b6cb3a6a70dde2363d7b17d9bf6`; original AP34n TeX blob `ddf641df0f763df0ea4473e0eb0a1d159f65979e`).
+
+The actual ordinary O/F factors, fixed finite letterwise frames and full-rank rational row matrices with bounded shifts admit the tilted-class replacement uniformly for **every** fixed-format hub height h≥2, with centered error O(n^(-1/4) log(n+1)^(3/4)). The proof uses a finite scored Gauss switch which keeps the genuine cloud readings on its pivot, a shared word-only trim with two height ranges, and integral plan fibres on the genuine short-edit pairs. At large heights the rank-m collapse and paid full-word taps are essential; the sum over columns is used only to bound the low-height branch exponentials. No assumption of exact independent digit fibres on an arbitrary trimmed subset.
+
+This supplies the ordinary class change in the word-first order for those actual factors. It does not declare the original all-name paired coefficient tensor unchanged, commute the mixed limit, or give the required relative geometric gain on the same entangled source. Original AP22h's own high-hub statement and your TeX are left unchanged. No Lean compilation.
