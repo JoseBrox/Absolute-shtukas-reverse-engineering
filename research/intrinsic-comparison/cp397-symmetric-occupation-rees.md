@@ -58,6 +58,11 @@ If one strengthens the requested hidden-slope comparison to cofinal congruence o
 
 An [exact finite replay][replay] checks the rounded monomial Rees intersections by actual determinant indices. The limiting geometric moment argument and norm calibration above are mathematical proofs, not new Lean formalizations.
 
+
+### An unbounded period range is not a parameter limit of this construction
+
+Fix the actual representative shift \(V\mapsto V+4\cdot7^4W\), of order \(M=4\), and the complete one-digit test in period \(e\) on a fixed positive-measure subband of \(x\in(1,7]\). Its unit-period source weights are \(b=7^e x\), and the source requires full self-pairing after the representative shift. In the occupation model the retained fraction in a layer of degree scale \(D\) is \(\min(1,DxM/b)=\min(1,DM/7^e)\). A finite mixture of these layers, or a probability mixture with finite scales almost everywhere, can reach one only if the layers carrying that norm have \(D\ge7^e/M\) almost everywhere. If the **same** degree mixture is used for all periods, no finite-scale mixture can do this for unbounded \(e\). Likewise, if a sequence of common mixtures asymptotically saturates every fixed period, its norm-weighted mass on each bounded degree-scale interval tends to zero: choose a period requiring more than twice that interval's upper limit. With the fixed metric normalization above, this gives unbounded normalized Archimedean cost already on a nonzero early-period profile. This does not exclude period-dependent degree geometries with new comparison maps; it excludes taking a large common degree scale for all periods while keeping its paid early-period cost bounded.
+
 [sample]: cp397-held-volume-row.md#5-a-nonzero-fixed-prime-test-on-the-original-raw-sampling-chart
 [affine]: cp397-affine-paid-pairing.md
 [replay]: ../../computations/support/cp397-symmetric-occupation-rees.js
