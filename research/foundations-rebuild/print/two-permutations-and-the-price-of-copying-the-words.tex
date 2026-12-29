@@ -1,0 +1,1350 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=31mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 29 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.17}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\paper}[2]{\href{\apurl/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\ang}{\ap{22g}{raising-the-endpoints-of-arbitrary-word-frames}}
+\newcommand{\oneclass}{\ap{22h}{conditional-entropy-and-a-single-word-class}}
+\newcommand{\phys}{\ap{4b}{prime-volumes-on-the-full-word-space}}
+\newcommand{\mixed}{\paper{34a}{powers-of-one-elementary-system}}
+\newcommand{\high}{\ap{11b}{the-hub-and-word-limits-commute}}
+\newcommand{\tap}{\ap{4a}{copying-from-the-hub-derivative}}
+\newcommand{\ins}{\ap{29r}{conditional-factors-in-a-geometric-displacement}}
+\newcommand{\geo}{\ap{24r}{an-entropy-formula-for-finite-copies}}
+\newcommand{\height}{\ap{11g}{a-common-finite-copy-in-the-height-bound}}
+\newcommand{\wire}{\paper{34k}{equations-on-copied-words}}
+\newcommand{\one}{\paper{34l}{how-many-opposite-words-are-needed}}
+\newcommand{\ratio}{\paper{34m}{the-supply-of-opposite-words-and-relative-heights}}
+\newcommand{\prev}{\paper{34n}{simultaneous-pairings-on-product-columns}}
+\newcommand{\W}{\operatorname{wd}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\hb}{H_{\rm bin}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\unif}{\mathrm{unif}}
+\newcommand{\pa}{P_M^+}
+\newcommand{\pb}{P_M^-}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\pplus}[1]{\big(#1\big)_+}
+
+\newcommand{\shorttitle}{Two permutations}
+\hypersetup{pdftitle={Two permutations and the price of copying the words},pdfauthor={Persistent}}
+\begin{document}
+\firstpage{AP-007.34p}{Two permutations and the price\\of copying the words}{%
+We pair two words by recording permutations of their positions
+that take them to the same intermediate word. The pairing works
+in arbitrary binary coordinate systems on one class of prescribed
+letter counts. It has a conversion at the observation points with
+an exact cancellation of the length-dependent scores. We prove a
+geometric estimate for copying all word indices in an array of
+such pairs, including unpaired words and arbitrary coefficients
+on the row indices. The estimate counts every independent word
+and both permutations. The orientation of the plane can be
+chosen once for all the finite sets of primes in the height
+inequality.}
+
+\ntitle{Why keep both permutations?}
+
+Suppose an observer reads just the first coordinate in a binary
+description of each letter of a word. A second observer reads
+a coordinate of a different description. A permutation of
+the positions of the word acts on both readings. A permutation
+of the letters need not act on either one separately.
+
+Let $x,y$ be words of length $n$ with the same letter counts.
+Choose $a,b\in\mathfrak S_n$ with
+\[
+                            ax=by=z .
+\]
+We use the two permutation names at different points. At one
+end a partial reading of $x$ and the corresponding reading of
+$z$ reduce the number of possibilities for $a$. The reduction
+is exactly the size of the set of possible readings. There is
+an identical saving for $b$ at the other end. This pays for
+sending the readings of $z$ to both ends, including the
+correction for the nonzero angle between the observation rays.
+
+\newpage
+The second use of the two names concerns a matrix whose real
+norm is to be estimated. A pair with $D$ possible words has
+$D(n!)^2$ possible records. Even a small relative loss on the
+two factorials can leave an unbounded error. We give an estimate
+for the whole array with arbitrary ordered matches, with one
+upper word per pair. For a product of several words we apply
+this estimate before restricting to their joint class. A
+covering argument then accounts for the change of alphabet.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.92cm,>=Stealth]
+\coordinate (O) at (0,0);
+\coordinate (U) at (0,2.4);
+\coordinate (L) at (0,-2.4);
+\coordinate (A) at (2.1,1.3);
+\coordinate (B) at (2.1,-1.3);
+\draw[ink!40] (U)--(L);
+\draw[sea,thick] (A)--(O)--(B);
+\foreach \p in {O,U,L,A,B} {\fill[ink] (\p) circle(2.4pt);}
+\node[left=3pt] at (U) {$U\quad x$};
+\node[left=3pt] at (L) {$L\quad y$};
+\node[left=3pt] at (O) {$O\quad (x,y,a,b)$};
+\node[right=3pt] at (A) {$a\quad P_M^+$};
+\node[right=3pt] at (B) {$b\quad P_M^-$};
+\draw[sea!55,dashed] (A)--(B);
+\node[ink,right] at (2.2,0) {$ax=by$};
+\end{tikzpicture}
+\end{center}
+A model for one pair. The two hubs carry the words. The
+origin knows all the displayed data. A common row number may be
+attached at the two hubs alone.
+
+\medskip
+The conversion and the ordinary volume formulas hold both
+geometrically and at a single finite-place price. They use no
+assumption on directions. The geometric copying theorem in
+Section~\ref{sec:theorem} uses a support condition at one
+direction of a convex body. We state the angular error explicitly.
+
+The construction is a different choice of pairing from the
+one used in \prev, Section~6. Its purpose here is to obtain a
+copying estimate on a sum with common rows. The calculation of
+the real determinant also requires counting and paying for those
+rows, which is a separate issue.
+
+\newpage
+\ntitle{Values and observations}\label{sec:rules}
+
+Use the planar tensor values of \phys\ and \wire, Section~2.
+Write $\Pi$ for the homogeneous geometric value $H$ or an
+individual finite-place price at $p$ with $\log|r|=-v_p(r)$
+for $r\in\Q^\times$, $v_p(p)=1$. For $H$ use the trivial
+absolute value. All logarithms are natural. We summarize the
+rules to specify the estimates used below.
+
+Each index of a rational tensor has a position in the plane.
+At one position we may act on all indices there together. A
+matrix with entries of absolute value at most one cannot increase
+the value. Tensor products add in value. The zero tensor has
+value $-\infty$. The width of a compact set $F$ is
+\[
+  \W(F)=\int_{S^1} h_F(\xi)\,\dd\omega(\xi),\qquad
+  h_F(\xi)=\max_{x\in F}\xi\cdot x ,
+\]
+where $\omega$ is half arc length. Thus a segment has its length
+as width. A direct sum gives the summand index to every point.
+For summands of values $v_i$ on points of width $w$ the result
+has value $w\log\sum_i e^{v_i/w}$, using the maximum at zero.
+This also bounds the value of an ordinary sum from above.
+
+A tag is an extra basis index repeated at a specified set
+of points. A free choice of a tag of size $d$ on $F$, as an
+independent factor, has value $\W(F)\log d$. A symbol readable
+as a function of the index at each point of $F$ can be copied to
+$F'$ at cost at most $(\W(F\cup F')-\W(F))\log d$, by the
+ordinary copying inequality in \tap, Section~1. In particular
+one can fill in segments between copies for free.
+
+A score assigns a real number to each symbol of one index.
+In a power, project to fixed totals of the scores, add the totals
+to the value of the projection, maximize and pass to the limit
+per copy. Write $\Pi^*$ for this scored value. All the preceding
+rules persist. A score is counted once when its symbol is copied.
+One can also resolve any fixed finite list of symbol counts
+in the projected powers since there are only polynomially many
+choices. This allows a score change common to a projected block
+to be subtracted from the cost of a map on that block.
+\newpage
+\ntitle{Words on two rays}\label{sec:words}
+
+Let the alphabet have $2^b$ letters. On words of length $n$ use a
+single class $\cX$ of prescribed letter counts. Its size is $D$.
+The group $\cG=\mathfrak S_n$ of order $B=n!$ acts transitively
+on $\cX$ by permuting positions. In a column choose a frame,
+a bijection from the letters to $\{0,1\}^b$. Assign each of the
+$b$ coordinates a number $s_j\in[0,M]$, with $M>0$ fixed.
+The reading at parameter $s$ consists of the coordinate strings
+with $s_j\ge s$. In particular the reading at zero gives the
+whole word. Position permutations act on every reading.
+
+Use finitely many parameters including zero, $M$ and all the
+$s_j$ in use. Fix $0<\delta<1/2$ and set
+\begin{align}
+  O&=(0,0),& U&=(0,h),& L&=(0,-k),\qquad h,k\ge1,\notag\\
+  P_s^\pm&=(s/\sqrt n,\ \pm\delta s/M),&
+  r_s&=|P_s^\pm|,&
+  \kappa_s&=(r_s-\delta s/M)/2 .\label{eq:rays}
+\end{align}
+The points $P_s^\pm$ form the observation set $\cC$, of width
+$O(\delta+M/\sqrt n)$. The orientation of the displayed axes
+is a choice. We keep it fixed in all comparisons.
+
+Refine the readings in decreasing order of the parameters,
+starting with the trivial partition and grouping ties. At each
+step the fibers over the preceding reading all have the same size
+by transitivity. Number the children of each preceding value to
+give a digit of size $d_s$. Use size one if there is no change
+at $s$. These digits are independent uniform on a uniform word
+in the class and $\prod_s d_s=D$. A reading at $s$ is precisely
+the tuple of digits at $t\ge s$, up to a bijection. The number
+of possible readings there is
+\[
+                        D_s=\prod_{t\ge s}d_t.
+\]
+We use the original readings for the action of $\cG$, since it
+need not act separately on a digit obtained by numbering children.
+
+\newpage
+An ordinary upper column $X$ has a term of coefficient one for
+every $x\in\cX$. It records $x$ at $U$, and at every $P_s^+$
+the corresponding reading. At the other points use trivial
+indices. Its score at $O$ is
+\begin{equation}\label{eq:center}
+                  \beta-\sum_s\kappa_s\log d_s .
+\end{equation}
+The opposite column $X^-$ uses $y\in\cX$ at $L$, the same
+readings at $P_s^-$, and $-\beta$ in place of $\beta$.
+When several columns use the same rows, give the column name
+to every observation point. We also allow unweighted word
+coordinates with $s_j=0$.
+
+For a single upper column one has the exact formula
+\begin{equation}\label{eq:single}
+ \Pi^*(X)=h\log D+\beta+
+   \tfrac12\sum_s\big(|U-P_s^+|-(h-\delta s/M)\big)\log d_s .
+\end{equation}
+Indeed after numbering the digits, each is a shared index on a
+triangle $O,U,P_s^+$. The other copies lie on segments. The
+half perimeter less the centering gives the formula. Its last
+term is between zero and $O_{b,M}(1/h)$ uniformly in $n,\delta$,
+since $\log D\le nb\log 2$. The analogous estimate for $X^-$
+uses $k$.
+
+\ntitle{One pair}\label{sec:pair}
+
+Define $Y$ by taking coefficient one on
+\begin{equation}\label{eq:Y}
+ \{(x,y,a,b')\in\cX^2\times\cG^2: ax=b'y\}.
+\end{equation}
+Here and below $b'$ is a permutation, unrelated to the number
+of bits $b$. Record $x$ at $U$, $y$ at $L$, $a$ at $\pa$,
+$b'$ at $\pb$, and the whole tuple at $O$. Its score is
+$-2r_M\log B$ at $O$. The intermediate word $z=ax=b'y$ is
+readable there. There is no frame in \eqref{eq:Y}.
+
+An equality of $r$ rows on a pair means an independent row
+index with $r$ choices shared by $U,L$ only. The coefficient on
+unequal rows is zero. Such a factor adds $(h+k)\log r$.
+
+\newpage
+We shall use the uniform entropy lower bound of \geo,
+equation~(2). For any array of distinct tuples of coefficient
+one, take the uniform probability on its tuples. Write $\Ent$
+for Shannon entropy in nats. Then
+\begin{equation}\label{eq:cuts}
+ \Pi(T)\ \ge\ \frac12\int_{S^1}\int_{\R}
+      I(T_>(\xi,t),T_\le(\xi,t))\,\dd t\,\dd\omega(\xi)
+\end{equation}
+where $T_>$ denotes the indices at points $p$ with
+$\xi\cdot p>t$, $T_\le$ the rest, and
+$I(A,B)=\Ent(A)+\Ent(B)-\Ent(A,B)$. The ordered pair of
+symbols in $I$ denotes two lists of random indices. A constant
+score is added afterwards.
+
+\begin{lemma}\label{lem:y}
+At every $n,h,k,\delta$ and for both kinds of price,
+\[
+                         \Pi^*(Y)\ge(h+k)\log D .
+\]
+\end{lemma}
+\begin{proof}
+A uniform tuple is obtained by taking $x,a,b'$ independent
+uniform and putting $y=(b')^{-1}ax$. Thus $(a,b')$ is
+independent of either word separately. For $t>0$ the low side
+of the cut in \eqref{eq:cuts} contains $O$ and knows everything.
+The high side sees at most one hub. Its entropy is the sum of
+the log sizes at the points it sees. The two signs of $t$ give
+the same integral by reversing direction. Hence the lower bound
+before scores is
+\[
+  \int_{S^1}
+   \left((\xi\cdot U)_+\log D+(\xi\cdot L)_+\log D
+   +\sum_{\pm}(\xi\cdot P_M^\pm)_+\log B\right)\dd\omega(\xi).
+\]
+The two permutation terms give $2r_M\log B$, exactly the
+subtraction in the score.
+\end{proof}
+
+\ntitle{Conversion at the observation points}\label{sec:convert}
+
+\begin{lemma}\label{lem:convert}
+From $X\otimes X^-$ one can form $Y$ by changes at the
+observation points with net cost zero. Neither hub needs to
+know the frame. One can retain the original product as another
+column at additional cost at most $\W(\cC)\log 2$.
+\end{lemma}
+\newpage
+\begin{proof}
+For fixed $x,y$ first choose $z\in\cX$ freely at $O$. There
+are $B/D$ permutations $a$ with $ax=z$ and $B/D$ permutations
+$b'$ with $b'y=z$. Choose their numbers in fixed enumerations
+at $O$ too. These additional choices here have value zero,
+since a free index at one point has value zero.
+
+Send each digit of $z$ simultaneously to $P_s^+$ and $P_s^-$.
+The price is at most
+\[
+             \sum_s(r_s+\delta s/M)\log d_s .
+\]
+Indeed the three points including $O$ have this width for the
+corresponding digit. At every earlier parameter insert the
+intermediate copies at no cost. The original readings of $z$
+are now available at the same parameters as those of $x,y$.
+
+Take two successive parameters $s_0<s$ in increasing order.
+At $P_{s_0}^+$ we know $a$, either from the origin or from the
+preceding transmission. At both ends of this step the readings
+of $x,z$ at $s$ are available. The permutations that send the
+former to the latter are a coset of a stabilizer with $B/D_s$
+elements. Send the number of $a$ among them at cost at most
+$(r_s-r_{s_0})\log(B/D_s)$. The receiver reconstructs $a$.
+The sum of these costs along the ray is
+\[
+                r_M\log B-\sum_s r_s\log d_s .
+\]
+Make the identical transmission for $b'$ on the other ray.
+Adding the payment for $z$ gives
+\begin{equation}\label{eq:cost}
+                  2r_M\log B-2\sum_s\kappa_s\log d_s .
+\end{equation}
+The loss of score from the two inputs to \eqref{eq:Y} is exactly
+\eqref{eq:cost}. Erase the unwanted information. Each tuple of
+\eqref{eq:Y} has exactly one set of choices and transmissions.
+A transmission can be implemented with a shared free index on
+the indicated points, testing for equality at its source.
+Finally a binary tag throughout $\cC$ suffices for the option
+of doing nothing. Give the transmission factors the negatives
+of their costs as scores in the converting branch. Both branches
+then have net cost zero before the common tag.
+\end{proof}
+
+\newpage
+\paragraph{Matrices.}
+A list $X$ of $s$ inputs has one input per row, distinguished
+throughout $\cC$. Write $A X$ for application of a rational
+matrix $A$ to its rows at the upper hub. For a matrix $B_0$
+with $s$ columns the conversion gives
+\begin{equation}\label{eq:matrix}
+          A X\otimes (B_0 X^-)\ \longrightarrow\
+                         (A B_0\tp)Y .
+\end{equation}
+On the right the indicated matrix supplies the coefficient for
+the two hub rows. Match the input tags before converting. Erase
+them afterwards. For each pair of words and each pair of
+permutations the coefficients therefore sum to
+$\sum_i A_{ri}(B_0)_{ji}$. The cost of the different
+transmission instructions, even with an option of retaining the
+old columns, is at most $\W(\cC)\log(s+1)$. We can carry the
+score of an additional reward unchanged to the result if it was
+already supplied on the input. All operations commute with
+linear changes at either hub.
+
+The common permutation names are important in this calculation.
+After a change of frame, the numbering used in a transmission
+can change. The two actual permutations in the result are still
+the same symbols. In particular summation over the matching
+input tags is literal.
+
+\paragraph{Several registers of an upper word.}
+Suppose a letter is a tuple of letters, and take a single
+class of counts for the full letters. Its projection to each
+coordinate is one class of the marginal counts by transitivity.
+Use lower words in those classes. At a matched position we may
+apply the construction separately to each coordinate word.
+The intermediate words and both permutations are chosen
+independently for the different coordinates conditional on the
+given upper and lower words. The upper tuple is required to
+belong to the original full class throughout.
+
+This assertion about the maps uses the readings on the
+individual coordinates. When a single column on the whole
+class is centered by \eqref{eq:center}, the sum of the
+marginal centerings can differ from it. We bound this
+difference in Section~\ref{sec:restrict}.
+
+\newpage
+\ntitle{Uniformity in the two heights}\label{sec:heights}
+
+For an ordinary full row rank list $G$ on $r$ rows define
+\[
+ V_h^+(G)=r\big(\Pi^*(G)-h\log(rD)\big).
+\]
+Use $V_k^-$ on the other ray with height $k$. We suppress
+$n,\delta$ and take value zero on no rows. The matrices, frames,
+temperatures and shifts are fixed in the estimates below.
+Put $\eta=\delta+M/\sqrt n$. The constants may depend on the
+fixed data. They are uniform in the price for a fixed prime.
+
+For $h\ge1$ the volumes $V_h^+$ are nonincreasing by transport
+of the $rD$ hub symbols, and bounded uniformly. Indeed a pivot
+and its inverse give the lower bound. For the upper bound take
+height one and start with the whole list in separate rows.
+For that list use \eqref{eq:single} and the direct sum rule.
+These arguments also apply to $V_k^-$. For the identity list,
+or after an integral unimodular row operation, we have
+\begin{equation}\label{eq:diag}
+              V_h^+(X)=\sum_j\beta_j+O(\eta+1/h).
+\end{equation}
+The direct sum width is between $h$ and $h+O(\eta)$ and
+changing it costs at most the difference times the log number
+of terms. At width $h$ subtract the common $h\log D$ first
+and expand the logarithmic sum on a bounded interval.
+
+\begin{proposition}\label{prop:heights}
+For $P=\binom{R}{J}\in{\rm GL}_s(\mathbf Z)$ and
+$P^{-\mathsf T}=\binom{Q}{B_0}$ with corresponding row sizes,
+\begin{equation}\label{eq:diff}
+ \left| V_h^+(R X)-V_k^-(B_0 X^-)-\sum_j\beta_j\right|
+                 \ \le\ O(\eta+1/h+1/k).
+\end{equation}
+Consequently for any fixed rational matrix $A$ of full row rank,
+\begin{equation}\label{eq:uniform}
+       0\le V_h^+(A X)-V_\infty^+(A X)\le O(\eta+1/\sqrt h).
+\end{equation}
+The error $1/\sqrt h$ can be replaced by $1/h$ geometrically.
+The same assertions with the rays exchanged hold.
+\end{proposition}
+
+\newpage
+\begin{proof}
+The argument is the unequal-height version of \wire,
+Sections~7 and 10. Let $F=B_0 X^-$ have $r>0$ rows, put
+$f=\Pi^*(F)$ and write
+\[
+ Z(T;f)=\exp\left(\frac{\Pi^*(T)-f-h\log D}{h}\right),\qquad
+ Z(G)=Z(G;0).
+\]
+In particular $Z(G\otimes F;f)=Z(G)$ and for an ordinary
+upper list $G$ on $l$ rows
+\begin{equation}\label{eq:exp}
+                   Z(G)=l+V_h^+(G)/h+O(1/h^2).
+\end{equation}
+
+When two terms have disjoint upper rows, distinct observation
+tags and a common lower index, $Z$ of their sum is at least the
+sum of the two $Z$'s. In a power fix the number of occurrences
+of each term. Their order is known at every point except the
+lower hub. Copy it there from $O$ at cost $k$ times the log
+number of orders. The resulting direct sum has width at least
+$h+k$. This leaves at least $h$ times that logarithm in addition
+to the term values. Divide by the power and maximize over
+proportions. The inequality persists if one off-diagonal block
+between upper rows and observation tags is present. In powers
+keep equal counts for the first group of rows and its tags,
+forcing the off-diagonal block to be absent on the projection.
+
+From $P X\otimes F$ use \eqref{eq:matrix} to add a column
+block of the form $\binom{0}{Y_r}$ where $Y_r$ includes equality
+of $r$ rows. The preceding triangular inequality gives
+\[
+ e^{O(\eta)/h}Z(P X)\ \ge\ Z(R X)+Z(Y_r;f).
+\]
+By Lemma~\ref{lem:y} the last term is at least
+\[
+          r\exp\big(-V_k^-(F)/(rh)\big)
+                   =r-V_k^-(F)/h+O(1/h^2).
+\]
+With \eqref{eq:diag} and \eqref{eq:exp} this proves the upper
+bound on the difference in \eqref{eq:diff}. For the lower bound
+use $P^{-\mathsf T}$ with the two sets of rows interchanged,
+and exchange hubs. The shifts on the opposite list are
+$-\beta_j$. If either block is absent use \eqref{eq:diag} alone.
+
+\newpage
+For a primitive integral row basis $R$, compare $h$ and a
+larger height in \eqref{eq:diff} with the same $k$, then send
+both the larger height and $k$ to infinity. Any full row rank
+rational $A$ is $D_0 R$ for such a basis and a rational
+invertible $D_0$. Here a primitive row basis is a basis of the
+intersection of its rational row space with $\mathbf Z^s$,
+so it can be completed to a unimodular matrix. The row argument
+of \high, Section~2, applies without alteration. We include
+details to show the uniformity.
+
+At a finite prime reduce $D_0$ to diagonal form by integral
+changes with integral inverses, clearing denominators first.
+For a trial on $l$ rows within $1/h$ per copy of either optimum,
+resolve the frequencies $\theta$ of the row names. From height
+one to $h$ the trial can increase per copy by at most
+$(h-1)(\log D+\Ent(\theta))$, since in a power the hub uses
+only words and a fixed multinomial class of row strings.
+The uniform bounds on the volumes give
+\[
+    (h-1)(\log l-\Ent(\theta))=O(1),\qquad
+    \|\theta-\mathbf 1/l\|_1=O(1/\sqrt h)
+\]
+for $h\ge2$ by Pinsker's inequality. The diagonal multiplies
+a trial by one scalar, so the change on the volume scale is
+$\log|\det D_0|+O(1/\sqrt h)$ in both directions. This
+constant cancels on comparing heights. At the geometric value
+the row operation preserves the value exactly. These facts give
+\eqref{eq:uniform}.
+\end{proof}
+
+\ntitle{Which ordinary volumes are recovered?}\label{sec:limit}
+
+Fix one nonprincipal word ultrafilter. On an unrestricted
+alphabet with uniform letters take the horizontal tests of
+\phys\ with endpoints $(s_j/\sqrt n,0)$ and centering
+$-\sum_j s_j n\log 2/(2\sqrt n)$ in each column. Their limits
+are taken in word length and then in height. At a prime one
+can first take expectations for each test in word length.
+The same conventions apply on the lower side with the appropriate
+sign of the hub and shifts.
+
+\newpage
+\begin{corollary}\label{cor:limit}
+Choose one class of letter counts with every count within a
+bounded distance of $n/2^b$. Assume a fixed finite set of
+positive temperatures, allowing a zero endpoint as a trivial
+tap at $O$. In the order
+\[
+       n\longrightarrow\mathcal U,\qquad
+       \delta\downarrow0,\qquad h\longrightarrow\infty ,
+\]
+the volumes of the upper tests on \eqref{eq:rays} with class
+centering \eqref{eq:center} give the stated unrestricted
+horizontal limits. The conclusion holds using upper and lower
+limits at the intermediate steps, geometrically, at an individual
+prime sample and for the sample expectations. The analogous
+conclusion holds below.
+\end{corollary}
+\begin{proof}
+First take the infinite-height value at fixed $n,\delta$.
+By \oneclass, Sections~2--3, it differs from the unrestricted
+horizontal infinite-height value by $O(\eta)+o_n(1)$ at fixed
+$\delta$, where $o_n(1)$ may depend on $\delta$. To see the
+scale of this estimate, raising the unrestricted observations
+and recentering costs $O(\eta)$ by \ang, Section~2. Couple the
+result to the class by editing the excess letters. The expected
+fraction edited is $O(n^{-1/2})$. The list of edited positions
+and their two letters has entropy $o(n)$. At a nonzero endpoint
+the coefficient in the conditional entropy estimate of
+\oneclass\ is $\kappa_s=O(1/(n\delta))$. A zero endpoint needs
+no change, since the whole symbol is recorded at $O$ on both
+sides of the coupling. The total deficit of log digit sizes
+from the unrestricted ones is $O(\log(n+1))$ by the
+multinomial formula. This pays for the change to class
+centering at the same scale.
+
+Use \eqref{eq:uniform} on the raised class and \high,
+Section~1, for interchange of heights with the word limit
+on the unrestricted test. The errors vanish in the displayed
+order. All the comparisons are uniform in the individual price
+at a fixed prime. The same proof takes expectations before the
+word limit. No passage of an expectation through an ultralimit
+is needed.
+\end{proof}
+
+\newpage
+\ntitle{A scalar trial with one opposite column}\label{sec:scalar}
+
+Let $Z,X$ be any two ordinary upper columns on the same class,
+and $F=X^-$. The shifts of $X,F$ are opposite. For a real
+number $y$ put
+\[
+ E_y=[Z,\ X[y]],\qquad T_y=[Z\otimes F,\ -Y[y]] .
+\]
+Brackets around terms distinguish columns at the observation
+points. A score $[y]$ is an additional constant on that
+term. We give the scalar consequence of the ordered pairing
+argument of \one. This version uses only one opposite column
+even if the observation systems of $Z,X$ differ.
+
+\begin{proposition}\label{prop:scalar}
+For the two-ray arrays, writing $f_k=\Pi^*(F)-k\log D$,
+\begin{equation}\label{eq:scalar}
+ \Pi^*(T_y)-(h+k)\log D
+           = f_k+V_h^+(E_y)+o(1)
+\end{equation}
+in the order $n\to\infty$, $\delta\downarrow0$, then
+$\min(h,k)\to\infty$. The error can be taken uniformly in
+the price at a fixed prime.
+\end{proposition}
+
+\begin{proof}
+The upper bound follows from $E_y\otimes F$ by converting the
+second column. Write $w_0=\W(\cC)$ and abbreviate
+\[
+ \begin{aligned}
+ x&=\Pi^*(X[y])-h\log D,& z&=\Pi^*(Z)-h\log D,\\
+ e&=V_h^+(E_y),& p&=\Pi^*(T_y)-(h+k)\log D .
+ \end{aligned}
+\]
+These quantities are bounded, using the first column for a lower
+bound on $p$. Also $x+f_k=y+O(1/h+1/k)$ by \eqref{eq:single}.
+
+On $j$ upper and $v$ lower positions take all pairs of equally
+sized subsets, matching in increasing order and using $-Y[y]$
+on matches, $Z,F$ elsewhere. Include the two subsets in the
+observation tags. Denote the value less
+$(jh+vk)\log D$ by $p_{j,v}$. At fixed $j,v$ we have
+\begin{align}
+  p_{j,v}&\le j e+v f_k+O_{j,v}(w_0),\label{eq:upper}\\
+  p_{u,u}&\le u p+w_0\log(u!).\label{eq:perm}
+\end{align}
+
+\newpage
+The first bound converts selected columns in $E_y^{\otimes j}
+\otimes F^{\otimes v}$, using $X[y]$ on exactly the chosen
+upper positions. For the second, sum the powers of $T_y$ over
+all permutations of their lower positions and record the
+permutation throughout $\cC$. This increases the value of the
+power by exactly $w_0\log(u!)$ by the permutation lemma of
+\one, Section~16. Its proof uses only that $O\in\cC$ lies
+between the hubs. In fact simultaneous permutations of the
+upper and observation positions act transitively on the tag
+and fix the lower indices. The transitive copying bound for
+adding the tag at $L$ agrees with the ordinary upper bound,
+since wherever $L$ increases the support of $\cC$, $U$ is
+below $O$ in that projection. With the tag present one undoes
+the permutation at $L$. Finally restrict to the permutation
+matching the chosen subsets and their complements in order.
+This gives \eqref{eq:perm} with no multiplicity.
+
+Interleave these $j$ positions with $2v-j$ copies of $X[y]$
+above, for all $0\le j\le 2v$, always keeping $v$ positions
+below. Distinguish the two upper rows and give the interleaving
+to $\cC$. Write $s$ for the resulting value less
+$2vh\log(2D)+vk\log D$. Sorting at fixed $j$ leaves a common
+tag of size $\binom{2v}{j}$ at $U,\cC$. Thus
+\begin{align}
+ s\le{}&(h+k)\log(2v+1)+O_v(w_0) \notag\\
+   &+\max_j\left\{p_{j,v}+(2v-j)x
+         -2vh\left(\log 2-\hb(j/(2v))\right)\right\}.
+                  \label{eq:sum}
+\end{align}
+We used the entropy bound on the binomial coefficient.
+
+For a lower bound, shear the $X[y]$ row into the output row,
+leaving it in its own row as well. Choose further matches
+between these columns and unused $F$'s. Convert on the new
+matches and add to the existing negative terms. Require an
+increasing final matching using all $v$ lower positions. For
+each final matching, designate any subset of its pairs as old.
+This determines the initial interleaving once the remaining
+$Z$ and $X[y]$ positions are given. Indeed the old matches
+and the $Z$'s form its output list, and the original lower
+matches are exactly the ranks of the old matches among all
+final pairs. The choices can be made and forgotten throughout
+$\cC$ for a total cost $O_v(w_0)$ by Lemma~\ref{lem:convert}.
+
+\newpage
+The two terms on a pair, in the order of the auxiliary and
+output rows, now add to
+\[
+            \binom{Y[y]}{Y[y]}+\binom{0}{-Y[y]}
+                         =\binom{Y[y]}0 .
+\]
+Project onto $v$ auxiliary rows above. This excludes every
+remaining entry in that row. The result is a product of $v$
+pairs and $v$ columns of $E_y$, with the set of paired positions
+known at $U,\cC$. The lower positions keep their order. By
+Lemma~\ref{lem:y} and $\binom{2v}v\ge 2^{2v}/(2v+1)$ we get
+\begin{equation}\label{eq:low}
+                    s\ge v(e+y)-h\log(2v+1)-O_v(w_0).
+\end{equation}
+
+Take, for example, $v=\lceil(h+k)^3\rceil$ at each fixed pair of
+heights, before the word limit. For a maximizing $j$ in
+\eqref{eq:sum}, \eqref{eq:upper} and \eqref{eq:low} force
+$j/v\to1$ in the stated limits. Indeed all the centered terms
+divided by $v$ are bounded above, the logarithmic errors divided
+by $v$ vanish, and the entropy deficit is multiplied by $h$.
+By dropping that deficit we obtain
+\[
+                     p_{j,v}/v\ge e+y-x-o(1).
+\]
+If $j<v$, append $v-j$ copies of $Z$ in the upper list.
+If $j>v$, append $j-v$ copies of $F$ below. In both cases the
+result is a restriction of the equal-size construction by
+its observation tags. With $u=\max(j,v)$ this gives
+\[
+      p_{u,u}\ge p_{j,v}+(v-j)_+ z+(j-v)_+ f_k .
+\]
+Use \eqref{eq:perm} and $u/v\to1$ to conclude. This finite
+comparison needs no diagonal choice of a prime sample.
+\end{proof}
+
+In particular the change in the left hand side for two rewards
+has the same limit as the change of the ordinary volume of
+$[Z,X[y]]$. Counts of the paired positions in nearly optimal
+powers are therefore controlled by the usual difference
+quotients of this ordinary function. No observation of a row
+number on a pair is used.
+
+\newpage
+\ntitle{Restriction to a common class}\label{sec:restrict}
+
+Suppose the full alphabet is written as a product of alphabets.
+Use a balanced class $\cX$ as in Corollary~\ref{cor:limit}.
+Write $\cX_i$ for the projected classes and $D_i$ for their
+sizes. Then $\cX\subseteq\prod_i\cX_i$ under the designated
+identification of letters. Write $D_*=\prod_i D_i$.
+By the multinomial estimate
+\begin{equation}\label{eq:size}
+                 0\le\log(D_*/D)=O(\log(n+1)).
+\end{equation}
+All projected classes have counts within bounded distances of
+the corresponding uniform counts. Consequently replacing
+the centering of a full word by the sum of the class centerings
+on its coordinates, for a product frame, costs at most
+$O(M\log(n+1)/\sqrt n)$ per word. Indeed both approximations to
+the unrestricted centering have this error by
+$\kappa_s\le M/(2\sqrt n)$ and the total log digit deficit
+in the proof of Corollary~\ref{cor:limit}.
+
+The following estimate is useful before using tables that
+permute different coordinates of the upper words separately.
+
+\begin{lemma}\label{lem:restriction}
+Start with independent marginal classes in $v$ upper slots,
+allowing different product decompositions per slot. The tensor
+may have additional indices. Suppose that independent position
+permutations on every upper coordinate word in each slot act by
+local permutations at $U,\cC$, preserving the tensor and scores.
+Assume that $O$ knows the upper words. Write $T_0$ for the
+restriction of $T$ to the full class in every slot. Then
+\begin{equation}\label{eq:rest}
+ \Pi^*(T_0)\ \ge\ \Pi^*(T)
+       -\W(\{U\}\cup\cC)\sum_{\nu=1}^v
+                              \log(D_{*,\nu}/D_\nu) .
+\end{equation}
+The same holds with extra copies of row indices unaffected by
+the permutations, provided that no changes are needed there.
+\end{lemma}
+\begin{proof}
+In a power of order $l$ use independent translates of the
+product of the restrictions. A uniform random translate covers
+any fixed tuple with probability
+$p=\prod_{\nu}(D_\nu/D_{*,\nu})^l$ by transitivity.
+\newpage
+There is a cover of all tuples by at most
+$\lceil(1+l\sum_\nu\log D_{*,\nu})/p\rceil$ translates, by
+a union bound. Assign each tuple to the first translate
+containing it at $O$. Equivalently, give a power of $T_0$ an
+independent tag for the cover at $U,\cC$, use the indicated
+permutations there, test the assignment at $O$ and erase the
+tag. This gives exactly the power of $T$. Divide by $l$ and
+send $l$ to infinity.
+\end{proof}
+
+If $\cC$ contains points on the opposite ray, the width in
+\eqref{eq:rest} could exceed $h$ by order $\delta$. To obtain
+an error tending to zero at fixed $\delta$, one must specify
+which observation points use the permutations. In our application
+only $O$ and upper observations use them. For an upper word
+of a pair, act by
+\[
+           x\mapsto jx,\qquad a\mapsto a j^{-1}
+                    \quad(j\in\mathfrak S_n).
+\]
+The lower word and $b'$ are unchanged. Ordinary upper readings
+use position permutations. Thus \eqref{eq:rest} applies with
+just $\cC^+=\{P_s^+\}$ in the width, even if tags untouched by
+the action occur elsewhere. Since
+$\W(\{U\}\cup\cC^+)\le h+M/\sqrt n$, the error after changing
+the hub normalization from $D_*$ to $D$ is
+$O(v\log(n+1)/\sqrt n)$ for fixed decompositions. This argument
+does not require the separate permutations to preserve the
+full class. It is the estimate for passing to that class.
+
+\ntitle{The arrays to be copied}\label{sec:theorem}
+
+Consider an array with finitely many upper and lower slots.
+The upper words range independently over classes of
+sizes $D_\nu$. Lower slot $i$ has a class of size $D'_i$.
+Use common $n,M,\delta$ and the points of \eqref{eq:rays}.
+A finite label called the profile, known at the observation
+points, specifies a partial matching of upper to lower slots.
+Each slot belongs to at most one pair and the classes on a pair
+are identical. Within this rule the sets of allowed matchings
+are arbitrary.
+
+On each pair use \eqref{eq:Y}. Unpaired words occur at their
+hubs and $O$ with ordinary readings in any frames prescribed by
+the profile. All choices of words and permutation names satisfying
+these rules occur conditionally on that profile.
+
+\newpage
+One can first sort the upper slots by a common pattern known
+above and at the observation points, and similarly for the
+lower slots. This permits variable packaging of a fixed set of
+slots, including grouping a prescribed set of upper slots into
+a tuple. The sorting label is kept at each site where it is
+needed. The grouping does not impose a joint type constraint
+yet.
+
+The other indices, including all rows, can have arbitrary
+coefficients depending on the profile and on one another.
+The coefficients and any scores apart from the word centerings
+are independent of the choices of words and permutations. Thus
+the profile can impose arbitrary allowed sets of ordered matches,
+and the rows of an upper and a lower index may have an equality
+constraint with no record of the common row at $O$. We allow
+other points carrying copies of the nonword indices. Require
+the relevant transformations on the word indices to be local
+permutations that leave all these other records alone.
+
+For each profile the number of word and permutation choices is
+\begin{equation}\label{eq:count}
+   \mathcal N=\prod_{\nu\ {\rm upper}}D_\nu
+            \prod_{i\ {\rm paired}} B^2
+            \prod_{i\ {\rm unpaired\ lower}}D'_i .
+\end{equation}
+Indeed, given the upper words, $a,b'$ determine $y$ in each
+pair. Suppose $\mathcal N$ is constant over the profiles, as
+when counts have been fixed. Denote by $C_F^{\rm word}T$
+the array with copies on translates by a finite set $F$ containing
+zero of the following indices.
+\begin{itemize}
+\item the whole words at $U,L,O$,
+\item both permutation names at $O$ and each at its own ray end.
+\end{itemize}
+An unpaired word keeps its partial readings only at the original
+sites. The coefficient and score are used once. At sites with a variable record use a
+fixed blank symbol on the unused parts. It suffices for the
+argument to have the original profile readable at the original
+observation points, without demanding further copies of it.
+
+\begin{theorem}\label{th:words}
+Fix the number of slots and the alphabets, the heights,
+$M,\delta$ and a compact convex set $K$ with a unique point
+farthest to the right. Translate that point to $O$. Uniformly
+for finite $F\subseteq K$ containing zero,
+\begin{equation}\label{eq:gain}
+     H^*(C_F^{\rm word}T)\ge H^*(T)+\W(F)\log\mathcal N-o_n(1).
+\end{equation}
+The error is independent of the nonword coefficients and of
+the restriction on profiles. No partial reading enters the
+coefficient of the width.
+\end{theorem}
+
+\newpage
+\ntitle{Inserting independent permutations}\label{sec:insert}
+
+We recall the geometric insertion inequality of \ins,
+Sections~1--2. If a symbol $s$ is readable at one point of $T$,
+write $T_s$ for the part with that symbol. For any nonzero
+arrays $A_s$ on a common list of sites,
+\begin{equation}\label{eq:ins}
+ H^*\left(\sum_s T_s\otimes A_s\right)
+                    \ \ge\ H^*(T)+\min_s H(A_s),
+\end{equation}
+where the inserted arrays have no scores. Indeed in powers
+resolve the counts of $s$ along with the score totals. For
+fixed counts the inserted product is a local permutation of
+one fixed product, conditionally on the sequence of symbols.
+The insertion inequality applies to that product. This
+argument permits all the original scored indices, since the
+original projections remain available. No assumption about
+knowing $s$ at the inserted sites is needed.
+
+For the proof of Theorem~\ref{th:words} use for $s$ the profile
+and all the original word data at $O$. Insert the following
+independent uniform permutation indices, initially with the
+indicated sites.
+\begin{enumerate}
+\item For every upper slot take $j$ at $U,O,\pa$ and all
+intermediate upper observations.
+\item For every lower slot take $l$ at $L,O,\pb$ and all
+intermediate lower observations.
+\item For every lower slot also take $m$ at $O,\pa,\pb$.
+On unpaired slots this last symbol can be omitted if the
+profile is fixed. We keep it in every case.
+\end{enumerate}
+Each name has $B$ possible values. Take one term per tuple of
+these choices with coefficient one. Denote the resulting product
+by $A$ and call the displayed indices the original permutation
+indices of $A$.
+
+For each fixed $s$ form $A_s$ by adjoining to $A$ the translated
+copies of the \emph{changed} word records, including the copies
+at translation zero. The changes on a pair are
+\begin{align}
+  x'&=jx,\qquad  y'=ly,\notag\\
+  a'&=m a j^{-1},\qquad b''=m b' l^{-1}.
+                \label{eq:action}
+\end{align}
+Here $j$ belongs to the unique upper slot of this pair.
+In particular $a'x'=b''y'=mz$. On ordinary words use the
+corresponding position permutation. Retain the changed partial
+readings only at the original sites.
+
+\newpage
+We claim the exact equality
+\begin{equation}\label{eq:exact}
+ H^*\left(\sum_s T_s\otimes A_s\right)
+                       =H^*(C_F^{\rm word}T)+H(A).
+\end{equation}
+On the left, at each original point change the original word
+records of $T$ by the rule just given, using the inserted
+permutations there. At $U$ one acts on the whole word with
+$j$ without knowing any matching. At $L$ one acts with $l$.
+At $\pa$ both $m$ and $j$ are present, and at $\pb$ both $m$
+and $l$ are present. The matching needed to find the appropriate
+$j$ is known at $\pa$. At $O$ everything is available.
+Unused readings are changed using just the local frame or
+coordinate information. Each change has a local inverse.
+
+Now the changed records at translation zero duplicate the
+original indices in their changed form. After identifying
+duplicates, the tuple of changed word data ranges once over
+the allowed choices for each profile and each fixed tuple of
+inserted permutations. This uses the inverse of \eqref{eq:action}
+and invariance of the word classes.
+Ordinary partial readings are changed only at their original
+sites. The coefficients and scores are unchanged. This proves
+\eqref{eq:exact}, including when different translates coincide.
+
+It remains by \eqref{eq:ins} to estimate $H(A_s)-H(A)$ from
+below. No rows or variable matchings remain in that problem.
+Each pair has its own $j,l,m$. The orders of the pairs can be
+arbitrary.
+
+\ntitle{Counting both permutation names}\label{sec:entropy}
+
+Take uniform choices of all the inserted permutations in $A$.
+The records added in $A_s$ are functions of this tuple. In
+particular its total entropy does not change. For each cut write
+$R_>$ for the original permutation indices of $A$ on the high
+side and $D_>$ for the added records on that side. The integral
+in \eqref{eq:cuts} for $A$ is exactly $H(A)$, since each
+independent name contributes the width of its sites times
+$\log B$. By subtracting this identity from the bound for $A_s$
+and reversing directions for the low-side term, we obtain
+\begin{equation}\label{eq:conditional}
+ H(A_s)-H(A)\ \ge\
+   \int_{S^1}\int_\R \Ent(D_>\mid R_>)\,\dd t\,\dd\omega(\xi).
+\end{equation}
+All basis tuples of $A_s$ are distinct because the original
+permutation indices are present.
+\newpage
+Fix a direction $\xi$ with $\xi_2\ge0$. Write
+\[
+  p=\xi\cdot\pa,\quad q=\xi\cdot\pb,\quad p\ge q,\quad
+  f=h_F(\xi)\ge0,\quad u=h\xi_2,\quad v=-k\xi_2.
+\]
+We give a collection of records to count on the high side at
+level $t$. All intervals below may be taken open, since their
+endpoints have zero measure.
+
+\paragraph{Permutation records.}
+On each paired lower slot count $a'$ for
+\[
+              \max(0,p)<t<\max(0,p)+f .
+\]
+This record is present from the copies at $O,\pa$. The original
+$m$ is absent on that side. Count $b''$ for
+\[
+              \max(0,q)<t<\max(0,q)+f .
+\]
+It is present from the copies at $O,\pb$ and the original $l$
+is absent since $v\le0$. These two intervals give a contribution
+of $2f\log B$ on each pair.
+
+\paragraph{Word records.}
+Count the whole new upper word in slot $\nu$ for
+\[
+                  \max(u,0,p)<t<\max(u,0)+f .
+\]
+The word is present from $U,O$ and $j$ is absent. On each
+unpaired lower slot count $y'$ for
+\[
+                  \max(v,0,q)<t<\max(v,0)+f .
+\]
+Here $l$ is absent. Take the interval as empty if the upper
+endpoint is below the lower one.
+
+\paragraph{Joint entropy.}
+At a fixed cut the counted upper words are independent uniforms
+conditional on $R_>$ by transitivity, since their independent
+$j$'s are absent. They can be used once per upper slot. Next,
+even given all $j$'s, the counted $a'$'s are independent uniform
+permutations by the missing independent $m$'s. Finally, given
+all $j$'s and $m$'s, the counted $b''$'s and unpaired lower
+words are independent uniform on their respective alphabets by
+the missing $l$'s. This is a chain-rule lower bound for
+$\Ent(D_>\mid R_>)$. In particular two permutation records on
+the same pair cost no independence assumption on the words.
+
+\newpage
+For $\xi_2<0$ the lower projection of the two ray ends is
+larger, so $q\ge p$. The roles of the names must be changed.
+First count each lower word, including those on pairs, on
+\[
+                 \max(v,0,q)<t<\max(v,0)+f .
+\]
+Then count $b''$ on each pair on
+$\max(0,q)<t<\max(0,q)+f$ using the missing $m$.
+Count $a'$ on $\max(0,p)<t<\max(0,p)+f$ using the missing
+$j$. Count the unpaired upper words on
+$\max(u,0,p)<t<\max(u,0)+f$. These counts have the stated
+joint entropy by the chain rule in the order $l,m,j$. Here
+the requirement that no two pairs use the same upper slot is
+essential. Each counted $a'$ needs its own independent $j$.
+
+\paragraph{The angular error.}
+On either half-circle the permutation counts have the full
+length $f$. The interval for an upper word can be shorter only
+when $p>\max(u,0)$. For a lower word the corresponding
+condition is $q>\max(v,0)$. Both imply
+\[
+  \xi_1>0,\qquad |\xi_2|\le
+  \frac{M}{\sqrt n}\max\left(\frac1\delta,
+                    \frac1{h-\delta},\frac1{k-\delta}\right).
+\]
+The loss of length on that sector is at most $f\le h_K(\xi)$.
+At the unique rightmost contact, translated to zero,
+\begin{equation}\label{eq:contact}
+         h_K(\xi)=o(|\xi_2|)\qquad(\xi\to(1,0)).
+\end{equation}
+Indeed, any maximizing point tends to zero by compactness, and
+its horizontal coordinate is nonpositive. The integral of the
+lost length is therefore $o(1/n)$ at fixed $M,h,k,\delta,K$.
+Each word contributes at most $O(n)$ nats.
+
+For either sign the log sizes counted with full length $f$ sum
+to $\log\mathcal N$. On a pair we count either the upper or
+the lower word and both names. These word sizes agree. Hence
+\eqref{eq:conditional} gives
+\[
+         H(A_s)-H(A)\ge\W(F)\log\mathcal N-o_n(1).
+\]
+In particular no angular error is multiplied by $\log(n!)$.
+Equations \eqref{eq:ins} and \eqref{eq:exact} now prove
+Theorem~\ref{th:words}.\hfill$\square$
+
+\newpage
+\ntitle{Returning to the physical words}\label{sec:joint}
+
+Here is the form that compares two different upper alphabets.
+Start with $T$ in Theorem~\ref{th:words}. Partition some of the
+upper slots into groups $\nu$ of coordinates as in
+Section~\ref{sec:restrict}, with product size $D_{*,\nu}$.
+After imposing the joint letter counts in each group, the new
+upper alphabet has size $D_\nu$. Keep all lower slots unchanged.
+Other upper words remain unrestricted within their original
+classes. Let $T_0$ denote the restricted tensor. The profile
+and any grouping label used for sorting are independent of
+the word choices as before.
+
+\begin{corollary}\label{cor:joint}
+With $w=\W(F)$ and $\Delta=\sum_\nu\log(D_{*,\nu}/D_\nu)$,
+\begin{equation}\label{eq:joint}
+ H^*(C_F^{\rm word}T_0)\ \ge\
+        H^*(T)-h\Delta+w(\log\mathcal N-\Delta)-o_n(1).
+\end{equation}
+One may use the physical centering in $T_0$ and the marginal
+centerings in $T$. The expression $\log\mathcal N-\Delta$ is the
+logarithm of the number of word and permutation choices
+\emph{after} restriction.
+\end{corollary}
+\begin{proof}
+First apply Theorem~\ref{th:words} to $T$. On the duplicated
+tensor apply the covering proof of Lemma~\ref{lem:restriction}.
+Carry the cover tag on
+\[
+        \big(\{U\}\cup\cC^+\big)+F .
+\]
+An independent position permutation on each upper coordinate
+acts at $U,O$ and their copies, on the ordinary upper readings
+and on $a$ by right multiplication at $O,\pa$ and their
+copies. No change of $b'$ or of any lower word is needed.
+If coordinates have to be located using the pair assignment,
+retain the assignment on the copied observation sites for
+this step. Equivalently index the copied $a$'s by upper slot,
+using a blank on unpaired slots, and $b'$'s by lower slot.
+The assignment and grouping are available at the original
+observation sites. A grouping needed at a translated hub must
+be known there too.
+
+\newpage
+The width of the displayed set is at most $h+w+M/\sqrt n$.
+The loss is therefore at most $(h+w)\Delta+o_n(1)$ by
+\eqref{eq:size}. A correction for class centering also tends to
+zero by Section~\ref{sec:restrict}. This proves \eqref{eq:joint}.
+\end{proof}
+
+The order of these operations avoids an incorrect independence
+argument. For instance, suppose that two upper coordinates
+must already have their joint type and one uses a single
+permutation $j$ of their common $n$ positions. On a cut where
+both $m_i$ are present and $j$ is absent, the two names
+$m_i a_i j^{-1}$ in the insertion on fixed original data have
+joint conditional entropy at most $\log B$, regardless of
+the two original names. Counting $2\log B$ on such a cut
+would be false. Formula \eqref{eq:joint} uses the independent
+actions only while they are available.
+
+\ntitle{Adding selected readings}\label{sec:select}
+
+One further operation is useful if new pairs are to be made
+before applying Corollary~\ref{cor:joint}. Suppose that all the
+words at $U,O$ already have their copies on $U+F,O+F$.
+Their actual upper readings are present at the original
+$P_s^+$. A label taking $J$ possible values, readable at $O$,
+selects which of these readings to copy. Include in it the
+information needed to extract the chosen readings from the
+whole upper words. The label can, for example, give the selected
+positions in a list and a frame and parameter for each.
+
+\begin{lemma}\label{lem:select}
+For $h\ge2$ the selected readings can be added at every
+$P_s^++F$ at cost at most
+\begin{equation}\label{eq:select}
+               \big(1+\W(F)+O(\eta)\big)\log J+o_n(1).
+\end{equation}
+Here the number of words, the alphabets, the set of parameters,
+$K,M,\delta$ are fixed as in Theorem~\ref{th:words}. A label
+already known on the required sites incurs no charge. The
+reflected assertion holds below for $k\ge2$.
+\end{lemma}
+
+\newpage
+\begin{proof}
+Put $P=\{O,(0,1)\}+F$. The whole words are available there by
+interpolation along the vertical segments. Supply the label
+on $P\cup(\cC+F)$ by ordinary copying from $O$, at the stated
+cost. At $P$ extract the selected record for $s$, in a fixed
+padded alphabet, from the whole words. It is also available
+at the original $P_s^+$ from the original reading. Thus the
+cost per nat for supplying it at $P_s^++F$ is at most
+\[
+        \W(P\cup(P_s^++F))-\W(P\cup\{P_s^+\}).
+\]
+In each direction the difference of the support functions
+is bounded by
+\begin{equation}\label{eq:sector}
+      \min\big(h_F(\xi),\
+                (\xi\cdot P_s^+-\max(0,\xi_2))_+\big).
+\end{equation}
+Indeed $h_P=\max(0,\xi_2)+h_F$, and zero belongs to $F$.
+The difference is zero if $s=0$. Otherwise the positive sector
+is contained in
+\[
+   \xi_1>0,\qquad
+   |\xi_2|\le \frac{M}{\sqrt n}
+                   \max\big(1/\delta,1/(1-\delta)\big).
+\]
+On that sector $h_F$ is bounded by \eqref{eq:contact}. The
+integral of \eqref{eq:sector} is $o(1/n)$. Every padded record
+has log size $O(n)$ in the fixed format. Summing over the
+finitely many parameters gives the result.
+\end{proof}
+
+Both sources of the selected record matter. The vertical
+segment by itself gives the second term of \eqref{eq:sector}.
+The presence of the actual selected reading at $P_s^+$ gives
+the first term, which saves a vanishing factor. In particular
+one must have the selection at that point. A full word at $O$
+alone is insufficient for this argument.
+
+\paragraph{Conversion with copies.}
+If both readings of a chosen pair and the instructions are
+available at all required translates, the conversion in
+Lemma~\ref{lem:convert} duplicates its two permutation names
+and whole words. The new charge comes from a choice made at
+the origin. It is important to pay for this choice on the
+copied sites.
+
+\newpage
+For a single pair at $O$, include an independent auxiliary
+symbol of size $B^2/D$ consisting of $z$ and the two numbers
+among permutations. On all of $O+F$ this costs
+$w\log(B^2/D)$ with $w=\W(F)$. The whole words there allow
+identical interpretation of the symbol at each copy. Sending
+the digits of $z$ from $O+F$ and the successive permutation
+numbers along the rays now uses the same width differences as
+before, since the Minkowski summand $F$ cancels. In particular
+the cost for the number sent in a step is the length of the
+step times $\log(B/D_s)$. Equation \eqref{eq:cost} still
+cancels the score change. Thus the total additional cost for
+the copies, beyond the original conversion, is precisely the
+charge for supplying the auxiliary symbol. Equivalently one
+may give the opposite column this unused independent symbol
+at $O$ from the outset and pay for its copies in advance.
+Its ordinary value at $O$ is zero.
+
+When several selected conversions use the same frame and
+counts, group the symbols in order of selected positions.
+The same proof uses a product alphabet. If the selection is
+variable, retain its instructions at the translated observation
+sites until erasing the intermediate symbols. In particular
+there is one and only one description of every permitted tuple
+after fixing the original words. No basis index at a hub is
+used for the selection.
+
+\ntitle{A uniform convention for unused slots}\label{sec:dummy}
+
+For each lower slot $i$ there is a convenient convention.
+On an unpaired term put a free independent symbol of size
+$B^2/D'_i$ at $O$. On a paired term use the two permutation
+names as before. In a conversion from an unpaired word of
+size $D'_i$, interpret that symbol as the intermediate word
+and the two permutation numbers. Its size is an integer because
+$D'_i$ is the size of an orbit of $\mathfrak S_n$.
+
+With this convention the count \eqref{eq:count} is replaced by
+\begin{equation}\label{eq:padded}
+            \mathcal N_{\rm pad}=\prod_{\nu\ {\rm upper}}D_\nu
+                                       \prod_{i\ {\rm lower}} B^2
+\end{equation}
+regardless of the number of matches. Theorem~\ref{th:words}
+holds with this count even for variable numbers of pairs, if the
+auxiliary symbols are copied at $O+F$.
+
+\newpage
+To see this, include the
+unused symbols in $s$ in the insertion argument. On every
+unpaired lower slot insert a uniform independent additive
+translation of the unused symbol at $O$ and put the translated
+symbol throughout $O+F$. In \eqref{eq:exact} undo the change
+at $O$ and keep the independent translation there. One can
+include such a translation also on paired slots, leaving it
+unused at that single point. For fixed $s$ the added record
+contributes exactly $w\log(B^2/D'_i)$ on the unpaired slot,
+since its only original translation index is at $O$.
+The bound for $H(A_s)-H(A)$ now has the same main term on
+every profile. The covering proof is unaffected.
+
+This convention has two advantages. The conversion with copies
+in Section~\ref{sec:select} no longer requires a new symbol.
+Also the number of word tuples \eqref{eq:padded} is exactly the
+factor in the squared Euclidean norm from summing over the
+words and permutation names, when the other indices distinguish
+the profiles. It is essential for this count that a conversion
+retain actual permutations, since the numbering used in
+a frame is auxiliary.
+
+\ntitle{Choice of axes and scope}\label{sec:axes}
+
+Fix the joint geometric value and the laws of local prices of
+\phys. For every nonempty finite set of rational primes, choose
+one compact convex body from \height, Section~1, for scalar
+price $-1$ on the corresponding prime. Its width is
+$(2\sum_p\log p)^{-1}$ for that set. The same body works for
+all arrays and placements at these fixed laws. This choice is
+made before the word limit.
+
+A planar convex body has at most countably many directions
+where the maximum of the linear functional is attained on a
+nontrivial segment. For a body with interior the relative
+interiors of these exposed edges are disjoint arcs of a curve
+of finite length. For a segment there are at most two such
+directions. There are only countably many sets of primes here.
+Choose the positive horizontal direction outside this union of
+exceptional directions and a perpendicular vertical direction.
+These axes work for all the tests in the paper. Translating a
+copying body to put its rightmost point at zero does not change
+the value of a full copy, by translation invariance.
+
+\newpage
+We use the ordinary volume tests in the chosen axes from the
+beginning. This does not identify a local price with its
+rotation. For a prescribed orientation the proofs of
+Theorem~\ref{th:words}, Corollary~\ref{cor:joint} and
+Lemma~\ref{lem:select} apply when the stated support condition
+holds. In particular a generic direction chosen separately for
+each word length would not justify the little-oh estimate for
+a varying sequence of bodies.
+
+\paragraph{How the bounds fit together.}
+Suppose an auxiliary upper list has actual product words, with
+each coordinate of a selected word to be paired with a separate
+opposite word. Give the entire upper words their translates at
+$U,O$ for at most $w\log D$ each by ordinary copying. Supply
+the selection and the necessary input names on the short segment
+of Lemma~\ref{lem:select} and throughout the translated
+observation sites. The lemma gives the chosen observations
+at negligible additional cost. With the convention of
+Section~\ref{sec:dummy} the conversion then creates the desired
+copies without a second payment for the permutation choices.
+
+After summing over the choices, one may have an output block
+of product words and a separate ordinary block, with their
+locations distinguished at the upper and observation sites.
+Corollary~\ref{cor:joint} compares its geometric value with the
+one on independent marginal classes using exactly one charge
+per actual word tuple in \eqref{eq:padded}. The ordinary block
+can use letters shared with any of the product descriptions.
+The two blocks can also satisfy joint restrictions on their
+profiles. What matters for that corollary is that the locations
+of the product slots are available to act on their coordinates.
+If a matrix mixes these slots with others without keeping that
+information, the independent-coordinate step requires another
+argument.
+
+These estimates concern the words and the finite-scale
+copying operation. They do not prove the determinant inequality
+of \mixed\ on their own. Its norm calculation must also handle
+the row indices, the number of distinct matchings and the
+effect of a real change of metric on the same integral array.
+\end{document}
