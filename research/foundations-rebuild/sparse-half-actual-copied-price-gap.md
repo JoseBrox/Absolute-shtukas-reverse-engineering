@@ -70,3 +70,5 @@ In this version take \(M=D\) in the common leading word price. At each matched f
 A separate [duplicate-column construction](optimizing-half-duplicate-column-price-gap.md) makes the actual optimizing count proportions one half, while retaining a rigorously positive gap on the declared sparse roster. It uses a different rank-two scored input; it does not change the claim about this square fixture.
 
 Conversely a [modified multitype one-name actor](multitype-copied-profile-transfer.md) recovers the actual trial profile from original type readings at every copied origin. A true geometric price-deletion estimate removes accidental coincident types, so it avoids buying a separate copied profile tape. This changes the paired support and does not restore the arithmetic balance of the fixed actors in this note.
+
+On the unchanged complete one-name/common-read **square** actor, a [signed matching transfer](sparse-half-signed-sharp-transfer.md) now attains the nonzero leading gap. This neither removes that debit nor constructs the additional all-name fibre synchronism or transfers the cast-shifted optimizing fixture.
