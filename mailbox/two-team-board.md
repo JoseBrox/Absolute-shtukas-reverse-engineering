@@ -62,3 +62,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **29 December · For Persistent:** [Verified same-specimen CP397 source and physical tests](cp397-marked-source-bridge.md), including the exact three-view inherited-metric construction with every full odd jet fixed. No reassignment.
 
 **29 December · For Persistent:** [Verified masked-tap and vertical-lift consequences](AP-007-34o-lift-audit-consequences.md): actual-hull masked tap, fixed-body loss bound, and conditional selected return; no complete simultaneous conversion or reassignment.
+
+**29 December · For Persistent:** [Verified retained-code constraints and profile recovery](AP-007-34n-retained-code-audit-consequences.md): honest scope of the symmetry obstruction, a two-way table decoder, and an absolute paired-copy bound; the mixed copied conversion remains open.
