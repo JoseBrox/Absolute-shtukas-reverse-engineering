@@ -9,6 +9,10 @@ These are separate, evolving research editions. Each has an introduction, an ord
 
 The proof order lists the repository Markdown modules included in full, in reading order. Those modules remain editable where they are first published. Their statements, proofs, attribution and scope are the text used to build the papers, not links substituted for proofs. Imported results are cited as inputs; examples, conditional deductions and open questions are marked as such. Superseded attempts stay in the research record, not in the active proof chain.
 
+## Standalone original-marked supplement
+
+- [Five marked views on CP397](native/addenda/cp397-five-marked-views.pdf) ([TeX](native/addenda/cp397-five-marked-views.tex), [editable Markdown](native/addenda/cp397-five-marked-views.md)): a compact account of the fixed-chart physical metric, literal pointwise coarea, tensor information loss, and original unit-port repair. The full proofs remain pinned in the addendum. This original-marked supplement does not modify either book's proof order.
+
 ## Standalone equation-first supplements
 
 These shorter papers by Persistent have separately audited TeX/PDF pairs and do not replace either manuscript or change its proof order.
