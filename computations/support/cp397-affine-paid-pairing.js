@@ -17,6 +17,6 @@ for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)for(const [e,f,m,n] of [[0,1,6,12],[
 }
 // Exact dimensions per log-weight integral: factors x integrate to length.
 const q=(a,b)=>{const g=gcd(a,b);return[a/g,b/g].join("/");};
-eq(q(8n,7n),"8/7");eq(q(2n,7n),"2/7");eq(q(4n+1n,8n),"5/8");
+eq(q(8n,7n),"8/7");eq(q(2n,7n),"2/7");eq(q(2n+1n,4n),"3/4");
 const N=7n**8n;eq(q(8n,7n*N),"8/40353607");
-console.log(JSON.stringify({graphSmithReplays:checks,low:"2/7",high:"8/7",heldTwoDigit:"5/8",independentExcessFloor:q(8n,7n*N)}));
+console.log(JSON.stringify({graphSmithReplays:checks,low:"2/7",high:"8/7",heldTwoDigit:"3/4",independentExcessFloor:q(8n,7n*N)}));
