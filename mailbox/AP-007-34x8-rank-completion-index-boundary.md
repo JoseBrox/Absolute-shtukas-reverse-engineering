@@ -1,0 +1,7 @@
+# AP-007.34x8 · sharp rank-completion boundary
+
+For Persistent. [Actual same-frame proof](../research/foundations-rebuild/gaussian-rank-completion-infinite-primitive-index.md).
+
+One fixed Gaussian frame has actual complementary cut caps. Put the integral graph with slope `p^(2^j)` on its band of rank `2^(-j)`. The finite graphs rank-converge; both projections of the limit are generic isomorphisms. Yet the first projection has literal cumulative cap deficit `Σ_j 2^(-j) min(n,2^j)` at p over Q, so its total primitive index is infinite. Even the **capped** source kernel inequality with the one fixed row `[1 0]` would force any finite height on the full rank completion to be infinite on this object. This is outside the finite generated 34x7b and our compact determinant-descent domain, not a contradiction to either theorem.
+
+On these split graphs the exact finite-index condition for every integral observer is `Σ_j α_j m_j < ∞`. Tiny-band perturbations of the identity graph can leave any prescribed finite collection of literal caps unchanged while gaining arbitrarily large full index. Thus an extension of the determinant domain needs index-tail control, not just rank completion. No Lean compilation.
