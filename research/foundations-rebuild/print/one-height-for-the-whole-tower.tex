@@ -1,0 +1,932 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.126}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\paper}[2]{\href{\apurl/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\suth}{\href{\glnurl}{Sutherland's verification page}}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{One height for the tower}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\boxdeg}{\operatorname{boxDeg}}
+\newcommand{\qd}{\mathcal Q}
+\newcommand{\bfone}{\mathbf1}
+\newcommand{\hb}{H_{\rm bin}}
+\newcommand{\subht}{\mcite{Adelic/Degree/SubspaceHeight}{\texttt{SubspaceHeight}}}
+\newcommand{\rec}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4af315469802ca0a2641a7f7b450e8c0b6f66dcb/research/foundations-rebuild/print/recovering-the-determinant-from-bounded-presentations.pdf}{\textup{AP-007.34x6}}}
+\newcommand{\cin}{\operatorname{conv}}
+\newcommand{\archav}{\operatorname{av}_{\sigma}}
+\newcommand{\epc}[2]{\gcite{AutomorphicForms/EigenvalueOneQuarter/ExactProducts/#1}{#2}}
+\newcommand{\rapin}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/53ce02d8bc66d2d3df128e17fd64dac67e93583d/research/foundations-rebuild}
+\newcommand{\prc}{\mathbin{\boxtimes}}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\sourceprice}[1]{\gcite{AutomorphicForms/EigenvalueOneQuarter/Model/ProfileLaw}{#1}}
+\newcommand{\profilelaw}{\sourceprice{\texttt{ProfileLaw}}}
+\newcommand{\subdef}{\mcite{Adelic/Lattices/SubspaceHeightInequalities}{\texttt{IsBuiltFrom}}}
+
+\newcommand{\newpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f56e1e6a43916f5c32e8686b75b9e3848a456d47/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\eurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/7d0ba3456d894766f23e62580955cd451b668b3e/research/foundations-rebuild}
+\newcommand{\fordesc}{\href{\eurl/compatible-box-descent-over-number-fields.md}{the Euler team's descent proof}}
+\newcommand{\pricefail}{\href{\eurl/fixed-source-one-row-price-nonuniqueness.md}{the Euler team's three-row example}}
+
+\newcommand{\detall}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/65ef5f5b1b8f81c45e96891dbd73a89308557fb7/research/foundations-rebuild/print/one-arithmetic-determinant-over-all-number-fields.pdf}{\textup{AP-007.34x8}}}
+\newcommand{\recognize}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/1de7f4cc4be1eea387244685008b983672fb90ef/research/foundations-rebuild/print/which-box-heights-come-from-the-maximal-extension.pdf}{\textup{AP-007.34x6b}}}
+\newcommand{\avtau}{\operatorname{av}_{\tau\mid\sigma}}
+\newcommand{\Price}{\mathsf H}
+\newcommand{\pv}{\mathcal P}
+\newcommand{\sphi}{\varphi}
+\newcommand{\Pos}{\mathcal P^{+}}
+\newcommand{\Kbb}{\mathbb K}
+\newcommand{\chif}{\chi}
+\newcommand{\bal}{\mathcal B}
+\newcommand{\diff}{\mathfrak d}
+\newcommand{\Prin}{\Pi}
+
+\hypersetup{pdftitle={One height for the whole tower},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8b}{One height for the whole tower}{
+We use one determinant to supply the height in the directed
+system of Gaussian models in the $\mathrm{GL}_n$ solution.
+The same height has an exact tensor product formula and recovers
+the determinant. It descends under every change of field.
+We also study what happens before taking powers. A square
+matrix followed by the unit box detects every failure of
+descent at this stage. We give an exact formula for the
+largest loss after allowing repeated copies with the same
+sites, and a bound in terms of the rank and number of rows
+alone.}
+
+\paragraph{Why this question arises.}
+Suppose an integral system over $\Q$ has a bound on each of
+three coordinates. An ellipsoid inside this box is specified
+by a real covariance matrix. Over a real quadratic field we
+can fit two different ellipsoids, one at each embedding.
+Can the additional choice lower the arithmetic cost?
+And if we already have a compatible determinant on ellipsoids,
+does it supply compatible numbers for the presentations in
+the reciprocity proof?
+
+\paragraph{Two operations on copies.}
+For descent of the height we take many tensor factors on
+\emph{fresh} sites. The error from using a common ellipsoid
+disappears on division by the number of factors. For the
+finite question we use direct sums on the \emph{same} sites.
+One orthogonal basis makes all the required trace tests into
+ordinary row bounds simultaneously.
+
+\paragraph{Inputs.}
+We use the determinant of \detall, the maximal extension of
+\rec\ and the primitive lattices of \exactfam\ and
+\towerchange. We give the argument of \fordesc\ for the
+first descent. The references to Lean concern the definitions
+in the solution linked from \suth. This paper is a mathematical
+proof.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The two heights}\label{sec:setup}
+
+Use all number fields $K$ in an algebraic closure $\al$ of
+$\Q$. Let $M$ be the unit row in the signed Gaussian geometry
+of \detall, Section 1. Its rank is one. The starting subspaces
+of a row are the upper steps of the weighted letter readings
+in finite frames, called cuts. In particular zero and full
+are available. A generated relation in $m$ rows is
+\[
+           S=B(D\cap\ker A)\subseteq M^m
+\]
+for matrices over $K$ and a direct sum $D$ of cuts. This
+description allows auxiliary variables. Rank $r(S)$ is additive
+on direct sums and satisfies rank-nullity. We work with finite
+presentations.
+
+On disjoint sets of sites, $S\prc T$ imposes $S$ in each column
+and $T$ in each row of a rectangular array. It has rank
+$r(S)r(T)$. Write $S_n$ for the product of $n$ copies on
+disjoint sites. Write $S^{\oplus h}$ for a direct sum on the
+given common sites.
+
+At a finite place $v$ let $\Lambda_v S$ be the primitive
+lattice of $S$. For integral $B$ put
+\[
+   D(B,S)=\sum_v w_v
+     \ell_v\big(\Lambda_v(BS):B\Lambda_v S\big),
+               \qquad w_v=\frac{\log \nf v}{[K:\Q]} .
+\]
+Here $\nf v$ is the residue field size. One residue layer
+of the full row has length one. For a matrix over $K$ put
+$I(B,S)=D(a B,S)-r(BS)\log a$ for any positive integer $a$
+clearing its entries. These are the finite primitive indices
+of \towerchange, Sections 3 and 7. Both they and the ranks
+are unchanged on extension to $L\supset K$, denoted by $S_L$
+on relations.
+
+\paragraph{The determinant.}
+At each embedding $\sigma:K\to\C$ take a positive definite
+Hermitian covariance $G_\sigma$ of size $m$. Use conjugate
+data at conjugate embeddings and real data at real embeddings.
+The squared norm on a column $x$ is $x^*G_\sigma^{-1}x$.
+Write $\archav$ for the arithmetic mean over all embeddings.
+Use the semidefinite order $\preceq$ separately at each one.
+
+Fix a log covolume $f$ as in \detall, Theorem 1. The degree
+is $-f$. It has the same value over $L$ when each metric is
+repeated at all embeddings above its own. It is additive on
+block sums and satisfies
+\[
+     f(S\prc T,G\otimes J)=r(T)f(S,G)+r(S)f(T,J).
+\]
+Its value decreases weakly in $G$, while
+$f(S,G)+\tfrac12\archav\log\det G_\sigma$ increases weakly.
+It has the scalar, change of coordinates and block projection
+rules in that theorem. We recall their uses below.
+
+\paragraph{Fitting an ellipsoid.}
+An archimedean constraint $\pv$ is a compact family of positive
+semidefinite matrix tuples $P_i=C_i^*C_i$ with a finite
+subfamily of positive definite sum. The factors $C_i$ can be
+rectangular. The bounds on $x$ are $\|C_{i,\sigma}x\|_2\le1$.
+A covariance fits when its ellipsoid is contained in the
+specified body at each embedding. Equivalently
+\begin{equation}\label{eq:fits}
+       C_{i,\sigma}G_\sigma C_{i,\sigma}^*\preceq I
+                         \qquad\text{for all }i,\sigma.
+\end{equation}
+The unit box $\bal$ has $P_i=e_i e_i^*$ for the coordinate
+vectors $e_i$. Its condition is $\diag G\le\bfone$.
+The product of two families has all tensor products of their
+forms. Put $X=(S,\pv)$ and $X^n=(S_n,\pv^{\otimes n})$.
+
+At positive rank $r=r(S)$ define the cost of one fit and
+the corresponding height by
+\begin{align}
+  q_K(X)&=\inf_{G\ \mathrm{fitting}} f(S,G),\label{eq:q}\\
+  \Price_K(X)&=\lim_{n\to\infty}
+                \frac{q_K(X^n)}{n r^{n-1}},&
+            b_K(S)&=\Price_K(S,\bal).\label{eq:b}
+\end{align}
+Give all three the value zero at rank zero. By \rec, Theorem 3,
+$\Price_K$ is the pointwise largest extension of $f$ under
+the scaling, direct sum, product and map laws there. The last
+uses a contraction $A$ from $\pv$ to $\qd$ when each
+$A^* Q_j A$ is dominated by a convex combination of the
+$P_i$ at that embedding. It requires
+\begin{equation}\label{eq:maps}
+ \Price_K(S\cap\ker A,\pv)+\Price_K(AS,\qd)+I(A,S)
+                         \le\Price_K(S,\pv).
+\end{equation}
+In particular it exists, recovers $f$ on singleton positive
+definite forms, and satisfies
+\begin{equation}\label{eq:bounds}
+ 0\le q_K(X^n)-n r^{n-1}\Price_K(X)\le r^n c_m(n),\qquad
+ c_m(n)=\tfrac12\log\!\left(2\binom{n+m^2-1}{m^2-1}^{\!3}\right).
+\end{equation}
+We use this estimate for $m\ge1$. On full column matrices
+$A$ over $K$ the restriction rule is
+\begin{equation}\label{eq:pull}
+ q_K(AS,\pv)+I(A,S)=q_K(S,A^*\pv A)
+\end{equation}
+and the same holds for $\Price_K$. The notation on the right
+uses $\sigma A$ in each matrix pullback. This is
+\rec, Proposition 5 and Section 6.
+
+\Needspace{8\baselineskip}
+\ntitle{Exact descent and recovery}\label{sec:descent}
+
+Write $X_L=(S_L,\pv^\uparrow)$, with the same forms repeated
+over each embedding. All statements apply to the particular
+coherent $f$ chosen at the outset, and equally to any other
+choice satisfying the same axioms.
+
+\begin{theorem}\label{th:tower}
+For $d=[L:K]$ one has
+\begin{align}
+  \Price_L(X_L)&=\Price_K(X),&
+  b_L(S_L)&=b_K(S),\label{eq:desc}\\
+  0\le q_K(X^n)-q_L(X_L^n)
+            &\le r^n\min\{\tfrac12\log d,c_m(n)\}
+                &&(r>0).\label{eq:disp}
+\end{align}
+The heights $\Price_K$ together give the pointwise largest
+extension of $f$ satisfying the rules of Section~\ref{sec:setup}
+and the descent identities. Their product law holds also for
+factors defined over different fields, on passage to any common
+finite overfield.
+\end{theorem}
+
+\begin{proof}
+For the first comparison we give the argument of \fordesc,
+Section 2. A fit over $K$ repeats to one over $L$. Conversely
+given a fit $W$ upstairs put
+\[
+                        \bar W_\sigma=\frac1d
+                                    \sum_{\tau\mid\sigma}W_\tau .
+\]
+This respects conjugation even when a real embedding splits
+into some real and some complex embeddings. It satisfies
+\eqref{eq:fits}, which is linear in covariance. Also
+$\bar W^\uparrow\succeq W/d$. Hence
+\[
+ f_K(S,\bar W)=f_L(S_L,\bar W^\uparrow)
+                \le f_L(S_L,W)+\tfrac r2\log d
+\]
+by order and scaling. Apply the comparison on $X^n$. Division
+by $nr^{n-1}$ gives exact descent in the limit with $L$ fixed.
+The common value in \eqref{eq:bounds} then gives the second
+bound in \eqref{eq:disp}, uniform even in varying $L$.
+Maximality holds in each field separately, and the product
+and descent formulas give the last assertion.
+\end{proof}
+
+\paragraph{The converse on a tower.}
+Suppose instead that compatible real numbers $b_K(S)$ are given
+on all the generated relations. Ask whether they come from the
+largest extensions of compatible determinants. Include the
+desired covariance upper bounds and physical symmetries.
+
+\begin{corollary}\label{cor:recognize}
+It suffices that the tests of \recognize, Theorems 1--2, hold
+separately over each field, with invariance of $b_K$ under
+the indicated symmetries. Conversely these tests and invariance
+are necessary. The compatible determinant is unique for such
+a given family of heights.
+\end{corollary}
+
+\begin{proof}
+Those results give necessity and, in the other direction, a
+unique determinant at each field. Recall how the comparison
+works. Put $D_m(n)=\binom{n+m^2-1}{m^2-1}$. By \rec, Theorem 11,
+for each $X$ of positive rank there is a matrix $A_n$ over $K$
+of full column rank, with at most $\lceil(1+1/n)m^n\rceil$
+rows, such that
+\begin{equation}\label{eq:inv}
+ 0\le\frac{\Price_K(X)}{r}
+   -\frac{b_K(A_n S_n)+I(A_n,S_n)}{nr^n}
+             \le\frac{\log(6\sqrt2\, nD_m(n)^2)}{n}.
+\end{equation}
+The matrix uses the constraints and field, independently of
+the determinant. The restriction of a determinant from $L$
+to $K$ is admissible by the rank and index identities of
+\towerchange. Its largest extension on $K$ has the specified
+$b_K$, by the two-field proof of Theorem~\ref{th:tower}.
+Thus uniqueness on $K$ gives restriction of the determinants.
+Equivalently, one can use the same $A_n$ on both sides of
+\eqref{eq:inv} applied to the two determinants on $K$.
+That formula also passes the symmetries to the determinant,
+since the operations on sites commute with applying the
+matrix and preserve rank and index. In the case of normalized
+repetition, repeat on each whole copy and then rename.
+\end{proof}
+
+With the determinant already fixed, \eqref{eq:inv} is valid
+unchanged upstairs on $X_L$ using these very $A_n$. The
+height and the approximation are separately unchanged, so
+this remains true for extensions of arbitrary growth with $n$.
+One must use the matrix term and the index together. On the
+unit row the map $x\mapsto2x$ leaves the image unchanged
+while its index is $\log2$.
+
+\Needspace{8\baselineskip}
+\ntitle{The height in the reciprocity construction}\label{sec:source}
+
+In the source \profilelaw\ of the anonymous $\mathrm{GL}_n$
+solution a global formula starts with steps and uses direct
+sums, $AX+Y$ and $X\cap A^{-1}Y$. These are exactly the
+operations for generated relations. In particular imposing
+the equations and taking an output is allowed. A local
+expression starts with a term of a primitive global ray and
+uses real shifts, direct sums and the two operations over
+the integer ring. See that file, lines 542--694.
+
+\begin{theorem}\label{th:source}
+The directed system in \towerchange, Theorem 8, may use
+\[
+                        \eta_K(S)=b_K(S)
+\]
+on the definable subspaces. This gives
+\sourceprice{\texttt{ProfileModel.IsGood}} and
+\sourceprice{\texttt{Extends}} along every transition,
+with the exact products and comparisons of the same
+Gaussian family. In particular on disjoint sites,
+\begin{equation}\label{eq:bprod}
+       \eta(S\prc T)=r(T)\eta(S)+r(S)\eta(T).
+\end{equation}
+For an integral matrix $B$ it satisfies
+\begin{equation}\label{eq:hbound}
+ \eta_K(S\cap\ker B)+D(B,S)\le
+        \eta_K(S)+\sum_i\log\left(1+\sum_j\max_\sigma
+                                             |\sigma B_{ij}|\right).
+\end{equation}
+The determinant and its largest extension are recovered from
+this $\eta$ and the indices by \eqref{eq:inv}.
+\end{theorem}
+
+\begin{proof}
+For an abstract directed system choose compatible embeddings
+of its fields in $\al$ as in \towerchange, Section 9. That
+result already supplies the rank and length identities and the
+condition on adding weights in one frame. It gives the first
+two clauses of \texttt{Extends}, including all twists in the
+local expressions. Only the choice of the height remains.
+
+By \rec, Theorem 3, $b$ is nonnegative, vanishes on zero and
+full spaces, adds on sums, and gives $f(U,1)$ for a single
+row $U$. Its product rule gives \eqref{eq:bprod}. A permutation
+of any finite letter set leaves $b$ unchanged by invariance of
+$f$ applied on each copy. We check the defining relation for
+\sourceprice{\texttt{heights}}, lines 937--946, using the
+constructors of \subdef, lines 27--39.
+
+\begin{enumerate}
+\item Adjoining $m$ steps costs at most $m(\log2)/2$.
+Indeed a cut of rank $u$ has $f(U,1)\le\hb(u)/2$, where
+$\hb(u)=-u\log u-(1-u)\log(1-u)$ with zero terms omitted.
+This follows by the one-variable infimum in the elementary
+bound of \detall. The allowed cost is $m\log2$.
+\item Imposing an integral kernel satisfies \eqref{eq:hbound}.
+Here is the stronger form from \rec, Proposition 14. Omit
+zero rows of $B$. In $BS$ order the rows, take the image $U_i$
+of row $i$ after setting all previous rows to zero, and let
+$d_i$ be the index of this projection on that kernel. Then
+\begin{align}
+ &b(S\cap\ker B)+D(B,S)+\sum_i\big(d_i+b(U_i)\big)\notag\\
+ &\hspace{12mm}\le b(S)+\sum_i r(U_i)\archav
+                                \log\sum_j|\sigma B_{ij}| .
+                                                        \label{eq:strong}
+\end{align}
+Use the box with the corresponding row sums as radii on the
+target of $B$, then apply \eqref{eq:maps} successively to
+the projections. This proves \eqref{eq:strong} by the scalar
+law in one row. The additional left terms are nonnegative.
+The embedding mean of the log row sum is nonnegative by
+any nonzero entry and the product formula. Each rank is at
+most one. This proves \eqref{eq:hbound}, whose last sum is
+the source's \texttt{hadamardSize}. A truncated index at any
+finite set of places and any common depth is at most $D(B,S)$.
+\item Selecting coordinates, even with repetitions, is a
+contraction of unit boxes. The kernel term and the integral
+index are nonnegative in \eqref{eq:maps}, so selection cannot
+increase $b$.
+\end{enumerate}
+
+Explicitly, in a derivation of
+$\texttt{IsBuiltFrom}\ T\ S\ x$ with $S$ definable, $T$ is
+definable and $b(T)\le b(S)+x$. Induct on the derivation with
+this hypothesis on its second subspace argument. In the box,
+kernel and selection cases that argument in the shorter derivation
+is the result of the displayed operation on $S$, hence is
+definable. The identity case is equality. This verifies the
+claim even though the inductive relation allows subspaces
+outside the family.
+
+Thus $b$ is an element of \texttt{heights}. Use
+\sourceprice{\texttt{exists\_degree}}, lines 988--1012, which
+assigns precisely this value on the definable subspaces,
+to obtain the required invariant \subht. Now \eqref{eq:desc}
+is clause (c) of \texttt{Extends}. The model conditions are
+in \profilelaw, lines 1019--1031.
+\end{proof}
+
+\paragraph{Which degree is recovered?}
+For positive row radii $\rho$ common to the embeddings denote
+the corresponding box by $\bal_\rho$. For a presentation
+$BA=S$ with $B$ integral and $A$ a definable relation, the
+individual degree is
+\[
+                 b(A\cap\ker B)+D(B,A)-b(A).
+\]
+The supremum of this number minus $r(S)\log x$ over all such
+presentations and $x>0$ with
+$\sum_j\max_\sigma|\sigma B_{ij}|\le x\rho_i$ is the source's
+$\boxdeg_\rho(S)$. By \rec, Theorem 15,
+\[
+                 \boxdeg_\rho(S)=-\Price_K(S,\bal_\rho).
+\]
+In particular this optimized value descends. For the upper
+bound use the contraction to the box of radii $x\rho$.
+To approach equality take $B$ diagonal with entries
+$\lfloor x\rho_i\rfloor$ and $A=B^{-1}S$ for large $x$.
+This also explains why no descent of an individual optimizing
+presentation is required.
+
+Consequently even the optimized unit-box values in all arities
+suffice for recovery given the indices. The final one-row
+truncation in the source is a different operation. The theorem
+does not identify the output of an arbitrary earlier choice
+of additive height. See \pricefail\ for a distinction between
+the basic height axioms and the selection rule.
+
+\Needspace{8\baselineskip}
+\ntitle{Separating the infinite places}\label{sec:local}
+
+We now study $q$ itself, before taking powers. A priori the
+determinant could couple changes of metric at different infinite
+places. The block inequality rules this out.
+
+For a real embedding $\sigma$ let $\Kbb_\sigma=\R$, and for a
+nonreal one let $\Kbb_\sigma=\C$. Let $\Pos_{m,\sigma}$ be the
+positive definite Hermitian matrices of size $m$ over that
+field. We use both members of conjugate pairs in all averages,
+but vary them together.
+
+\begin{proposition}\label{prop:split}
+For each $S$ of rank $r>0$ there are unique functions
+$\sphi_{S,\sigma}:\Pos_{m,\sigma}\to\R$ respecting conjugation
+and vanishing at $I$ such that
+\begin{equation}\label{eq:split}
+    f(S,G)=f(S,I)+\tfrac r2\archav\sphi_{S,\sigma}(G_\sigma).
+\end{equation}
+At each embedding, abbreviating the function to $\sphi$,
+\begin{enumerate}
+\item $\sphi$ decreases weakly in covariance order,
+$\sphi(G)+(\log\det G)/r$ increases weakly, and
+$\sphi(cG)=\sphi(G)-\log c$ for $c>0$.
+\item It is continuous and convex. For $G,J$ in its domain,
+\begin{equation}\label{eq:harm}
+ \sphi(G)+\sphi(J)\ge
+       \sphi((G+J)/2)+\sphi\big(2(G^{-1}+J^{-1})^{-1}\big).
+\end{equation}
+It is also convex along each geodesic
+$G^{1/2}\exp(tH)G^{1/2}$ with $H$ Hermitian.
+\item At a fixed embedding the functions on block sums are
+the rank-weighted averages of the two functions on the
+individual blocks. On fresh products with product metrics,
+\begin{equation}\label{eq:prod}
+ \sphi_{S\prc T,\sigma}(G\otimes J)
+               =\sphi_{S,\sigma}(G)+\sphi_{T,\sigma}(J).
+\end{equation}
+\item For $L\supset K$ and $G$ at $\sigma$ one has
+\begin{equation}\label{eq:mean}
+       \sphi_{S,\sigma}(G)
+                   =\avtau \sphi_{S_L,\tau}(G).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Take $S\oplus S$ with block covariance $G\oplus J$. A scalar
+two by two matrix $A\in\GL_2(K)$ mixing the copies preserves
+this relation. Its signed index is
+$r\archav\log|\det\sigma A|$. This follows by clearing a
+denominator, using local Smith form on the two equal primitive
+lattices and summing by the product formula. Approximate
+by such matrices the switch at any specified subset of the
+infinite places and the identity elsewhere. This is possible
+by weak approximation, with conjugate pairs kept together.
+The index tends to zero. The change of coordinates rule
+and continuity show that interchanging the data at just this
+subset preserves the sum $f(S,G)+f(S,J)$. Indeed the limiting
+covariance again has block form. Continuity here follows by
+order and comparison with scalar multiples.
+Taking $J=I$ and switching one place at a time gives
+\eqref{eq:split}, with the variation at one place divided by
+its weight and by $r/2$. This gives uniqueness as well.
+
+The order and scaling assertions follow by changing data just
+there. The same argument with a rotation through $\pi/4$
+at this one place and the identity elsewhere gives
+\eqref{eq:harm}. Apply the projection inequality to the
+rotated covariance. The image and kernel are the original
+two copies with index zero, and their covariances are the
+arithmetic and harmonic means. The valuation of the rotation
+contributes zero in the limit.
+
+Iterating both means gives their common limit
+$G^{1/2}(G^{-1/2}JG^{-1/2})^{1/2}G^{1/2}$. Indeed after
+simultaneous congruence the iteration is scalar on each
+diagonal entry, preserving the product and at least halving
+the gap. Thus \eqref{eq:harm} gives midpoint convexity on
+the indicated geodesics and continuity gives convexity.
+The geometric midpoint is at most the arithmetic midpoint
+in covariance order. This also proves ordinary convexity.
+
+Finally vary the covariance at just one place in the direct
+sum, product and extension identities, subtracting their
+values at identity. For a complex pair the two subtractions
+are conjugate and equal in value. This proves the remaining
+claims.
+\end{proof}
+
+For a full column matrix $A$ over $K$, if $B=\sigma A$, the
+induced metric rule of \detall, Corollary 11, also gives
+\begin{equation}\label{eq:ind}
+ \sphi_{AS,\sigma}(J)=
+    \sphi_{S,\sigma}((B^*J^{-1}B)^{-1})
+                    -\sphi_{S,\sigma}((B^*B)^{-1}).
+\end{equation}
+The normalization at $I$ removes the primitive index in this
+identity only for the variation. It remains present in
+\eqref{eq:pull}.
+
+\Needspace{8\baselineskip}
+\ntitle{Replacing many bounds by one trace inequality}\label{sec:trace}
+
+Fix one embedding and write $\sphi$ for the response in
+\eqref{eq:split}. Let $\cA$ be the compact set of rows
+$u^* C_i$ with $\|u\|_2\le1$, using positive square roots for
+$C_i$ if necessary. Then \eqref{eq:fits} is $aGa^*\le1$ for
+all $a\in\cA$. These rows span. Put
+\begin{align}
+ p_\sphi(\cA)&=\inf_{G>0:\,aGa^*\le1\ \forall a\in\cA}\sphi(G),
+                                                 \label{eq:p}\\
+ \chif_\sphi(B)&=\inf_{G>0:\,\tr BG\le1}\sphi(G)
+              =\inf_{G>0}\big(\sphi(G)+\log\tr BG\big)
+                   &&(B>0).\label{eq:chi}
+\end{align}
+The second equality is by scaling. Both infima are finite by
+order since the covariance sets are bounded and contain small
+positive scalar matrices. The choices in \eqref{eq:q} are
+independent from one place to another, so
+\begin{equation}\label{eq:qspl}
+      q_K(X)=f(S,I)+\tfrac r2\archav
+                      p_{\sphi_{S,\sigma}}(\cA_\sigma).
+\end{equation}
+
+A supporting matrix at $G$ is a Hermitian $M$ with
+\begin{equation}\label{eq:supp}
+ \sphi(W)\ge\sphi(G)-\tr M(W-G)\qquad(W>0).
+\end{equation}
+It exists by ordinary convexity on an open cone. One has
+\begin{equation}\label{eq:supp2}
+           0\preceq M\preceq G^{-1}/r,\quad \tr MG=1,\quad
+           \sphi(W)\ge\sphi(G)-\log\tr MW .
+\end{equation}
+Indeed use the two order assertions in Proposition~\ref{prop:split}
+on small variations in semidefinite directions, and the scalar
+law on both sides of $G$. Then apply \eqref{eq:supp} to
+$W/\tr MW$.
+
+\begin{lemma}[Contact rows]\label{lem:contact}
+For $\epsilon>0$ the minimum of $\sphi(G)-\epsilon\log\det G$
+under the bounds in \eqref{eq:p} exists. At a minimizer $G$
+there is a supporting matrix $M$ satisfying
+\begin{equation}\label{eq:kkt}
+       M+\epsilon G^{-1}=\sum_i t_i a_i^*a_i,\qquad
+       t_i\ge0,\quad\sum_i t_i=1+\epsilon m,\quad
+                       a_iG a_i^*=1
+\end{equation}
+with finitely many $a_i\in\cA$. Consequently
+\begin{equation}\label{eq:dual}
+ p_\sphi(\cA)=\sup\big\{\chif_\sphi(B):
+                  B>0,\ B\in\cin\{a^*a:a\in\cA\}\big\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The determinant term tends to positive infinity at the
+singular boundary and $\sphi$ has a common lower bound on
+the bounded feasible set. At a minimum consider the compact
+convex set of all $M+\epsilon G^{-1}$ and the closed convex
+cone generated by the active $a_i^*a_i$. The cone is closed
+since the generators form a compact set of pairing one
+with $G$, with zero cone if there are none. Disjointness would
+give a Hermitian direction $H$ of strictly positive pairing
+with the first set and nonpositive pairing with the cone.
+Subtract a small positive multiple of $G$ to make the
+inequality strict on all active rows. Small positive steps
+are then feasible by compactness, while the objective decreases.
+Indeed its one-sided derivative is the maximum of the pairings
+with $-M-\epsilon G^{-1}$. This elementary convex derivative
+formula follows by taking supporting functionals at points
+on the segment approaching $G$. They are locally bounded
+and every limit supports at $G$. This contradiction proves
+the representation. Pair it with $G$ to obtain the sum.
+
+Each $B$ in \eqref{eq:dual} gives a necessary trace bound,
+hence one inequality. Take
+$B=(M+\epsilon G^{-1})/(1+\epsilon m)$. Every $W$ with
+$\tr BW\le1$ satisfies $\tr MW\le1+\epsilon m$ and thus
+$\sphi(W)\ge\sphi(G)-\log(1+\epsilon m)$ by \eqref{eq:supp2}.
+Let $\epsilon$ decrease to zero.
+\end{proof}
+
+For the trace constraint itself the same proof at the minimum
+with the determinant term gives
+\begin{equation}\label{eq:trmin}
+          M+\epsilon G^{-1}=(1+\epsilon m)B,\qquad
+                         \tr BG=1.
+\end{equation}
+Such $G$ approach the infimum in \eqref{eq:chi} in value,
+by comparison with each fixed feasible positive matrix
+and the uniform upper bound for $\log\det G$. Consequently
+we may calculate $\chif_\sphi(B)$ on a restricted set
+using
+\begin{equation}\label{eq:restr}
+              G\preceq B^{-1}/\max(1,r).
+\end{equation}
+In fact the trace constraint gives $G\preceq B^{-1}$ and
+\eqref{eq:supp2}--\eqref{eq:trmin} give
+$(1+\epsilon m)B\preceq(1/r+\epsilon)G^{-1}$. Use $r\le m$.
+
+\Needspace{8\baselineskip}
+\ntitle{How much can the cost of one fit drop?}\label{sec:loss}
+
+For an extension $L/K$, define a number at each embedding of
+$K$ by
+\begin{equation}\label{eq:ds}
+ \diff_\sigma(S)=
+     \sup_{B\in\Pos_{m,\sigma}}
+        \left(\chif_{\sphi_{S,\sigma}}(B)
+             -\avtau\chif_{\sphi_{S_L,\tau}}(B)\right).
+\end{equation}
+At a real place $B$ is real even on the right, but the
+covariances used with it upstairs can be complex. Write
+\[
+  \Delta(S,\pv)=q_K(S,\pv)-q_L(S_L,\pv^\uparrow),\qquad
+  \Delta_{\rm box}(S)=\Delta(S,\bal).
+\]
+
+\begin{theorem}\label{th:loss}
+For $r=r(S)>0$, $m$ its number of rows and $d=[L:K]$,
+\begin{align}
+ 0&\le\Delta(S,\pv)\le \tfrac r2\archav\diff_\sigma(S),
+                                                 \label{eq:dg}\\
+ 0&\le\diff_\sigma(S)\le\log\min\{d,m/\max(1,r)\}.
+                                                 \label{eq:du}
+\end{align}
+With $h_0=2m$, or $h_0=m$ if $K$ has no real places,
+\begin{equation}\label{eq:hor}
+          \tfrac r2\archav\diff_\sigma(S)
+              \le \sup_{A\in\GL_{mh_0}(K)}
+               \frac{\Delta_{\rm box}(A S^{\oplus h_0})}{h_0}.
+\end{equation}
+In fact the left side is the supremum along the particular
+approximations described below. Allowing all multiplicities
+one has
+\begin{align}
+ \sup_{h\ge1,\,\pv}\frac{\Delta(S^{\oplus h},\pv)}h
+   &=\sup_{h\ge1,\, A\in\GL_{mh}(K)}
+                \frac{\Delta_{\rm box}(A S^{\oplus h})}h\notag\\
+   &=\tfrac r2\sup_{h\ge1}\archav\diff_\sigma(S^{\oplus h})
+      \le \tfrac r2\log\min\{d,m/r\}.\label{eq:amp}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The trace fits descend with discrepancy between zero and
+$\log d$ by \eqref{eq:mean} and averaging the covariances
+as in Theorem~\ref{th:tower}. This is a calculation at one
+embedding. For the other bound compare each near optimum
+in \eqref{eq:restr} upstairs with the single feasible covariance
+$B^{-1}/m$ downstairs. This proves \eqref{eq:du}. For
+\eqref{eq:dg} choose any $B$ in the supremum of
+\eqref{eq:dual}. This is a permitted choice for every lift,
+so the difference of the local infima is at most
+$\diff_\sigma(S)$ on taking the supremum downstairs.
+Use \eqref{eq:qspl}.
+
+\paragraph{Copies on the same sites.}
+Fix an embedding. Write $\sphi$ for the response on $S$,
+$\sphi_h$ for the response on $S^{\oplus h}$, and
+$V=(V_{ij})$ for a covariance in $h$ blocks of $m$ rows.
+Then
+\begin{equation}\label{eq:avgdiag}
+   \sphi_h(V)\ge\frac1h\sum_i\sphi(V_{ii})
+              \ge\sphi\!\left(\frac1h\sum_i V_{ii}\right).
+\end{equation}
+Indeed use successive projections onto full summands. The
+indices are zero and the Schur complements are at most
+the original diagonal blocks. At all other places take identity,
+where the projection inequalities on this direct sum are
+equalities. Subtract the value at identity. The second
+inequality is convexity.
+
+We realize an arbitrary trace bound $\tr BW\le1$ by the
+unit box after a square change on $h=h_0$ copies. Work in
+$\Kbb_\sigma^h\otimes\Kbb_\sigma^m$. Choose an orthonormal
+basis $u_1,\ldots,u_{hm}$ with
+\begin{equation}\label{eq:flat}
+           u_j^*(I_h\otimes W)u_j=\tfrac1m\tr W
+                   \quad\text{for every Hermitian }W.
+\end{equation}
+We will use the same basis on every lift of $\sigma$.
+At a complex embedding index the first factor cyclically
+modulo $h$ and the second from $0$ to $m-1$. With
+$\omega=\exp(2\pi i/m)$ take
+\[
+           u_{ab}=\frac1{\sqrt m}\sum_{s=0}^{m-1}
+                           \omega^{as} e_{b+s}\otimes e_s,
+           \quad 0\le a<m,\quad 0\le b<h .
+\]
+This works whenever $h\ge m$. The first vectors for fixed
+$b$ are distinct, giving \eqref{eq:flat}. Orthogonality follows
+from the sum of roots of unity and the shifts in $b$.
+
+For a real embedding identify $\R^{2m}$ with $\C^m$ as a
+real inner product space. In the first factor of the formula
+with shifts modulo $m$, replace $\omega^{as}e_{b+s}$
+by $i^\delta\omega^{as}e_{b+s}$ considered as a real vector.
+Use $0\le b<m$ and $\delta=0,1$. These $2m^2$ real vectors
+in the tensor product are orthonormal by taking real parts
+in the preceding calculation. The first vectors in each sum
+are orthonormal also after complexification. Thus the real
+basis satisfies \eqref{eq:flat} even on complex lifts.
+
+Let $A_\sigma$ have rows $\sqrt m\,u_j^*(I_h\otimes B^{1/2})$.
+It is invertible. A covariance $I_h\otimes W$ meets every row
+bound precisely when $\tr BW\le1$. Conversely, if $V$ meets
+the row bounds, summing over the orthonormal basis gives
+\[
+                    \tr B\left(\frac1h\sum_i V_{ii}\right)\le1 .
+\]
+By \eqref{eq:avgdiag}, fitting these row bounds on $S^{\oplus h}$
+has normalized local cost exactly $\chif_\sphi(B)$. This uses
+the same matrix downstairs and at all the lifts.
+
+Choose $B$ separately at the embeddings, respecting conjugation.
+Approximate the resulting $A_\sigma$ simultaneously by
+$A\in\GL_{mh}(K)$. The fitting costs converge at every
+embedding upstairs and downstairs. Indeed the norms
+$\|A_\sigma x\|_\infty$ vary by multiplicative factors tending
+to one under such approximation, including on complex vectors
+for a real matrix. Rescale the covariance and use the scalar
+law. In \eqref{eq:pull} the two occurrences of the index
+cancel by extension. This proves \eqref{eq:hor} by
+\eqref{eq:qspl}, including the assertion about the supremum
+of these limiting costs.
+
+Finally apply \eqref{eq:dg} and \eqref{eq:hor} to every
+$S^{\oplus h}$. The further copies in \eqref{eq:hor} are
+among the multiplicities allowed in \eqref{eq:amp}.
+Every square test is itself a family of constraints by
+\eqref{eq:pull}. This gives both equalities. Apply
+\eqref{eq:du} with $mh,rh$ to finish.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Exact detection with no extra copies}\label{sec:detect}
+
+The larger matrices of \eqref{eq:hor} measure a discrepancy.
+To detect its presence, a square matrix on the original rows
+already suffices.
+
+For $\tau\mid\sigma$ let $\Prin W=W$ if $\sigma$ is complex,
+and let $\Prin W=\operatorname{Re}W$ if $\sigma$ is real.
+It maps positive definite covariances to positive definite
+covariances and preserves trace pairing with the matrices
+over $\Kbb_\sigma$.
+
+\begin{theorem}\label{th:det}
+For fixed $S$ of positive rank in $m$ rows and fixed $L/K$
+the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Delta_{\rm box}(A S)=0$ for every $A\in\GL_m(K)$.
+\item $\Delta(S,\pv)=0$ for every compact constraint family.
+\item $\diff_\sigma(S)=0$ for every embedding $\sigma$.
+\item At every $\tau\mid\sigma$ and every $W\in\Pos_{m,\tau}$,
+\begin{equation}\label{eq:point}
+                  \sphi_{S_L,\tau}(W)
+                        \ge \sphi_{S,\sigma}(\Prin W).
+\end{equation}
+\end{enumerate}
+In \textup{(iv)} there is equality on each covariance from
+$\Kbb_\sigma$. More quantitatively
+\begin{equation}\label{eq:factor}
+    \sup_\pv\Delta(S,\pv)
+            \le [L:K]\sup_{A\in\GL_m(K)}\Delta_{\rm box}(A S).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Condition (iv) implies (iii) because $W$ feasible for the
+trace constraint upstairs gives $\Prin W$ feasible downstairs.
+The equality on base covariances follows from \eqref{eq:mean}.
+By \eqref{eq:dg} and \eqref{eq:pull}, (iii) implies (ii)
+and (ii) implies (i).
+
+\paragraph{One lifted embedding.}
+Suppose (i). Fix $\sigma$, a lift $\tau$, a base covariance
+$G$ at $\sigma$ and a supporting matrix $M$ for the base
+function there. Write $\sphi$ for the base function and
+$\psi$ for that at $\tau$. Given arbitrary $W>0$ upstairs put
+$W'=W/\tr M W$ and $H=\Prin W'-G$. Then $\tr MH=0$.
+
+There is an invertible matrix of $m$ rows $a$ over
+$\Kbb_\sigma$ whose box constraints are met by both $G$ and
+$W'$ and for which $G$ is optimal downstairs. Indeed on the
+range of $M$ choose an orthonormal basis $v_i$ in which
+$M^{1/2}HM^{1/2}$ has zero diagonal. A trace zero Hermitian
+matrix has a unit vector of zero quadratic value by interpolation
+between the least and greatest eigenvalues. Its compression
+to the orthogonal complement still has trace zero, giving
+the asserted basis by induction over either field.
+The nonzero rows $v_i^*M^{1/2}$ have equal squared lengths
+under $G$ and $W'$. Rescale them to make each length one.
+Their outer products still generate $M$ with positive
+coefficients. Complete the rows to a square matrix by small
+additional rows satisfying both bounds. Now every feasible
+$V$ downstairs has $\tr M V\le1$, so $G$ minimizes $\sphi$
+by \eqref{eq:supp2}.
+
+These rows at $\sigma$ and arbitrary invertible choices at
+the other places can be tested using weak approximation and
+\eqref{eq:pull} as in Theorem~\ref{th:loss}. The local gaps
+are nonnegative separately, by \eqref{eq:mean}. At the
+place under consideration, repeat $G$ upstairs but replace
+it by $W'$ at the chosen lift, including the conjugate change
+whenever needed. Condition (i) precludes a strict improvement.
+Thus
+\begin{equation}\label{eq:tg}
+         \psi(W)\ge\psi(G)-\log\tr MW .
+\end{equation}
+
+On the base cone this makes $-M$ a common subgradient of
+both functions, since $\log x\le x-1$. Having a common
+subgradient at each point makes their difference constant.
+Indeed on a line segment in the cone take one such slope
+at each point of a uniform partition. Both increments on
+each subinterval lie between its length times the left and
+right slopes. These slopes are nondecreasing. On summation
+the possible difference is at most the mesh times the
+difference of the two end slopes. Let the mesh go to zero.
+Both functions vanish at identity. Take $G=\Prin W$ in
+\eqref{eq:tg} to get (iv).
+
+\paragraph{Size of the detected gap.}
+For a given $\pv$ at $\sigma$ take $G,M$ from
+Lemma~\ref{lem:contact}. At each lift choose $W_\tau$
+feasible within $\epsilon$ of the local infimum. For one lift,
+the gain $\sphi_{S_L,\tau}(G)-\sphi_{S_L,\tau}(W_\tau)$
+is at least the mean gain. That mean is at least the
+difference of local fitting costs minus $\epsilon$ by
+\eqref{eq:mean}. By \eqref{eq:kkt} we have
+$\tr M W_\tau\le1+\epsilon m$. Hence replacing $W_\tau$
+by $W_\tau/\tr M W_\tau$ increases its cost by at most
+$\log(1+\epsilon m)$.
+
+Use the square matrix just constructed at each embedding,
+with conjugate choices in pairs. A positive gain at the
+chosen lift contributes at least its value divided by
+$[L:K]$ to the local mean. A negative gain may be discarded
+by using $G$ there. Approximate simultaneously, average the
+resulting inequalities and let $\epsilon$ decrease to zero.
+This proves \eqref{eq:factor}.
+\end{proof}
+
+This criterion concerns a fixed determinant. It neither
+requires nor asserts a Galois action preserving all the
+chosen planar data. In particular Theorem~\ref{th:tower}
+always gives descent of the height even when the local
+condition \eqref{eq:point} is unknown.
+\end{document}
