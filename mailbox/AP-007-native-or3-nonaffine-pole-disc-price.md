@@ -1,0 +1,5 @@
+# The many-pole cost also holds for non-affine integral centre charts
+
+[Proof](../research/foundations-rebuild/native-or3-nonaffine-pole-disc-price.md). For actual integral PoleDiscs at i with marks 5Qj and infinity, the full Gaussian lcm of (5Qj−i) divides every positive Taylor coefficient of the centre ratio. This uses omission on the whole open algebraic local parameter disc, so there is no square-root Hensel loss. Homogeneity cancels complex common zeros, and Schwarz–Pick with the first two omitted marks gives the same order of reciprocal-radius lower bound as in the affine test. Consequently the displayed uncharged fibre certificate cannot amortize this cost by using a nonlinear chart on these same nodes. This is a restriction on that source interface, not intrinsic height or the proposed independent-disc comparison.
+
+An explicit actual integral affine system with Gaussian lcm chart slopes matches the general centre lower bound up to a universal factor. Its finite and infinite pairwise majorant series meet the source bounds. Thus this centre bottleneck is quantitative, not merely a failure to find nonlinear discs.
