@@ -1,0 +1,1794 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.092}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\shorttitle}{Recovering integral equations}
+\newcommand{\kpinc}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e917772defa47b32d97dcaece78f9f5577bc8cdc/research/intrinsic-comparison/#1.md}{#2}}
+\newcommand{\kpnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a51bf23b4b07a3cc61dbbacd61dee3efe345f210/research/foundations-rebuild/print/integral-equations-as-residues-on-an-arithmetic-curve.pdf}{\textup{AP-007.34x8i}}}
+\newcommand{\kqcp}{\kpinc{cp397-common-holds-for-complementary-observers}{the five common conditions}}
+\newcommand{\kqnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4495247ed0c27dd3865a8935dd559162611682d/research/foundations-rebuild/print/one-projection-for-integral-images-and-real-least-norms.pdf}{\textup{AP-007.34x8i1}}}
+\newcommand{\kraudit}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0402ad2909fcd9787bee9f4c7cbd1a20c90d2f5f/mailbox/AP-007-34x8i-allpairs-inverse-audit.md}{the Euler team's inverse calculation}}
+\newcommand{\krcheck}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6812e53428354ed4b061e7ab47439704d62a99d9/computations/support/cp397_index_reconstruction.py}{the exact reconstruction script}}
+
+\hypersetup{pdftitle={Recovering integral equations from their real metrics},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8i2}{Recovering integral equations\\from their real metrics}{
+Suppose a primitive lattice is given by unknown
+linear equations in named coordinates. We observe
+the least cost of prescribing some linear readings,
+while varying the weights of the coordinates.
+We characterize the rational matrix functions
+that arise and recover the observable part of the
+lattice up to individual signs. At the unit metric
+the exact order of derivatives needed in the worst
+case is $2\lfloor n/2\rfloor$ on $n$ coordinates.
+There is a sharper bound when the rank is known.
+A second reconstruction uses finite group orders
+alone. In the example on 168 coordinates one
+specified reading and duplications of at most
+two axes recover the whole lattice.}
+
+\paragraph{A line.}
+Suppose $L$ is the line of integer multiples of a
+primitive vector $(a,b)$, and one unit of the
+reading is prescribed on that vector. With positive
+weights $s,t$ the least squared cost for a reading
+$y$ is $(a^2s+b^2t)y^2$. The squared dual norm
+of the reading is
+\[
+                            k(s,t)=\frac{1}{a^2s+b^2t}.
+\]
+It recovers $|a|$ and $|b|$. Tying the weights
+together would lose the distinction between
+$(1,2)$ and $(2,1)$. The sign of either coordinate
+is invisible if the reading is transported with
+the line.
+
+\paragraph{A higher-dimensional issue.}
+A direction can lie in the kernel of every observation
+and still affect the least cost when a weight changes.
+Such directions must be reconstructed too. The
+first task is to distinguish them from entire
+coordinate components on which no change of
+weights has any visible effect.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The unknowns and the measurements}\label{sec:setup}
+
+Let $E=\Z^n$, with $n\ge1$ and the named coordinate
+basis. Let $L\subset E$ be a primitive lattice of
+rank $r$, meaning
+\[
+                         L=\Q L\cap E .
+\]
+Thus $L$ is the integral kernel of some integer
+matrix. Conversely every integral kernel has this
+property. Recovering the equations will mean
+recovering $L$ or equivalently its full annihilator
+in $\Hom(E,\Z)$. A particular generating list of
+equations cannot be recovered, since a redundant
+equation can always be appended.
+
+Write $\Phi:\Z^r\to E$ for a basis matrix of $L$,
+and $B:\Z^r\to\Z^m$ for the matrix of the observations
+on that basis. These are simultaneous observations,
+all applied to the same vector. A row on $L$ extends
+to an integral row on $E$ by primitivity. When the
+rows on $E$ are fixed in advance they give extra
+conditions on the reconstruction.
+
+Let $h=(h_1,\ldots,h_n)$ range over the positive
+orthant. Set
+\begin{equation}\label{eq:basic}
+ H=\diag(h_i),\qquad G=\Phi\tp H\Phi,\qquad
+                  K=B G^{-1}B\tp .
+\end{equation}
+For $r=0$ the matrix $K$ is zero. A vector
+$\Phi z$ has squared norm $z\tp Gz$. The quotient
+norm on the real image of $B$ gives $y$ the least
+norm of a lift $Bz=y$. For a row $\lambda$ on
+the target the squared norm of the functional
+$z\mapsto\lambda Bz$ is $\lambda K\lambda\tp$.
+Indeed its representing vector is
+$G^{-1}B\tp\lambda\tp$, perpendicular to $\ker B$.
+We call $K$ the joint cometric. It is defined on
+all target rows even if the image is proper.
+
+Two ways to supply the measurements will be useful.
+\begin{enumerate}
+\item One can give $K$ as a rational matrix function
+or give derivatives at the unit point $\mathbf1$.
+For several surjective observations $B_i$ with
+individual metrics $H_i$ in their actual image
+bases, the least section is $s_i=G^{-1}B_i\tp H_i$.
+The maps $C_{ij}=B_i s_j$ of \kqnew{} therefore
+give exactly the blocks $K_{ij}=C_{ij}H_j^{-1}$.
+\item One can give the orders of finite groups after
+copying specified coordinates and, in certain tests,
+appending a specified observation. These orders
+will be defined in Section~\ref{sec:finite}. We
+prove directly what they determine.
+\end{enumerate}
+
+We keep track of the ambiguities. A diagonal matrix
+of signs $S$ acts on $E$ by $x\mapsto Sx$. It
+changes $\Phi$ to $S\Phi$ and leaves $B$ on the
+given basis unchanged, so $K$ is unchanged. An
+unobserved direct summand on separate axes is
+another ambiguity. A finite-index change of source
+can also be invisible over $\R$, which is why we
+assume primitivity. For instance the inclusion of
+$2\Z$ into $\Z$ on the line has the same cometric
+as the identity if the observation in both cases
+is the physical coordinate.
+
+\Needspace{8\baselineskip}
+\ntitle{Differentiating a least norm}\label{sec:deriv}
+
+In this and the next two sections the entries of
+all matrices are in the rational function field
+$\Q(h_1,\ldots,h_n)$ unless otherwise stated. For
+each $i$, $\partial_i$ denotes differentiation in
+$h_i$. Besides $K$ form
+\begin{equation}\label{eq:D}
+       D=\Phi G^{-1}\Phi\tp,\qquad
+       U=B G^{-1}\Phi\tp=(u_1,\ldots,u_n).
+\end{equation}
+The matrix $DH$ is the orthogonal projection to
+the held subspace $\im\Phi$ for $H$. Its column
+space is the same at every positive weight.
+At the unit point write
+\[
+                          P=D(\mathbf1),\qquad U_0=U(\mathbf1).
+\]
+Thus $P$ is the ordinary symmetric projection.
+All four matrices $K,D,U,G^{-1}$ are homogeneous
+of degree $-1$ in the weights.
+
+\begin{lemma}\label{lem:deriv}
+The following identities hold for every $i,j,k$.
+\begin{align}
+  -\partial_i K&=u_i u_i\tp,                                      \label{eq:K'}\\
+     \partial_j u_i&=-D_{ij}u_j,                                 \label{eq:U'}\\
+     \partial_j D_{ik}&=-D_{ij}D_{jk}.                           \label{eq:D'}
+\end{align}
+Consequently
+\begin{equation}\label{eq:Hess}
+     \partial_j\partial_i K
+           =D_{ij}\big(u_i u_j\tp+u_j u_i\tp\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $v_i=\Phi\tp e_i$, so $\partial_i G=v_i v_i\tp$.
+Differentiate $G^{-1}G=I$ to obtain
+\[
+                \partial_i G^{-1}=-G^{-1}v_i v_i\tp G^{-1}.
+\]
+Multiplying on the two sides by the constant
+observations or the coordinate rows gives the
+first three equalities. The last follows by the
+product rule.
+\end{proof}
+
+\paragraph{Active coordinates.}
+Call $i$ active if $\partial_i K$ is not identically
+zero. This is equivalent to $u_i\ne0$ as a rational
+column. It does not require $u_i(\mathbf1)\ne0$.
+Let $I$ be the set of active coordinates and $J$
+its complement. If $i\in J$ and $j\in I$, then
+\eqref{eq:U'} gives $D_{ij}=0$. In particular $P$
+is block diagonal on $I,J$.
+The rational space splits over the two coordinate
+sets, and hence so does the primitive lattice.
+The observation vanishes on the $J$-part because
+$U_0$ gives the observation on the image of $P$
+and has zero columns on $J$. Conversely a direct
+summand of this kind gives identically zero columns
+there. We can therefore work first on the active
+coordinates alone.
+
+For example, the sum of the two coordinates on
+the full plane has cometric $h_1^{-1}+h_2^{-1}$.
+Both axes are active, although the observation
+vanishes on the difference line. The one-dimensional
+quotient by that line does not recover the two
+physical axes. The distinction between minimality
+as a quotient and recovery in specified coordinates
+was also pointed out in \kraudit{}.
+
+\Needspace{8\baselineskip}
+\ntitle{Testing a specified integral source}\label{sec:fixed}
+
+Suppose first that the source $\Phi$ in
+\eqref{eq:basic} is given, but the observation
+matrix is unknown. Then $D$ is known. A symmetric
+rational matrix function $K$ of size $m$ is proposed
+as the joint cometric.
+
+\begin{theorem}\label{th:fixed}
+There exists an integral observation matrix on
+this source giving $K$ if and only if the following
+tests pass.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $K$ is homogeneous of degree $-1$ and
+each $-\partial_i K$ factors as $u_i u_i\tp$
+over the rational function field. A zero matrix
+gives the zero column.
+\item The signs of the nonzero columns can be
+chosen to satisfy \eqref{eq:U'} for all $i,j$.
+\item With these signs the constant matrix
+\begin{equation}\label{eq:B}
+                              B=U H\Phi
+\end{equation}
+has integer entries.
+\end{enumerate}
+The remaining sign choices are exactly common signs
+on the active connected components of the graph
+whose edges are $D_{ij}\ne0$ for $i\ne j$.
+Every such sign change acts by an integral
+automorphism on the given lattice.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:deriv} and
+\eqref{eq:D}. For sufficiency, any nonzero rational
+column factoring a given outer square is unique up
+to sign. To see it, take the square root of one
+nonzero diagonal entry and divide the rest of that
+column by the result. The factorization and (i)
+give homogeneity of degree $-1$ for each $u_i$.
+Indeed with an indeterminate scalar $t$ one has
+$tu_i(th)=\pm u_i(h)$, and specializing at $t=1$
+fixes the positive sign.
+
+Writing \eqref{eq:U'} in matrix form gives
+$\partial_j U=-Ue_j e_j\tp D$. Since $DH\Phi=\Phi$,
+differentiating \eqref{eq:B} gives zero in every
+variable. Hence $B$ has rational constant entries.
+By Euler's identity for homogeneous functions,
+\[
+   U=-\sum_j h_j\partial_j U=UHD=B G^{-1}\Phi\tp,
+           \qquad K=-\sum_j h_j\partial_j K=UHU\tp .
+\]
+This gives \eqref{eq:basic} and proves sufficiency.
+
+Equation \eqref{eq:U'} propagates zero columns
+across a connected component, and for nonzero
+columns it forces their relative signs along each
+edge. A diagonal sign constant on each component
+commutes with $D$ and $H$. Thus it preserves the
+image of $DH$ and, by intersection with $\Z^n$,
+the given lattice. These signs all preserve the
+differential equations. Their action on the
+chosen lattice basis is unimodular, so they also
+preserve the integrality test.
+\end{proof}
+
+This is a finite test on rational functions. The
+square test for a scalar uses factorization of its
+numerator and denominator, including the constant
+coefficient up to squares. A spanning tree in each
+active component propagates the signs. The remaining
+edges and the zero entries of $D$ give consistency
+tests. If the rows on $E$ are prescribed by a
+matrix $B_0$, require $B=B_0\Phi$ for some allowed
+choice of signs. Prescribed target subgroups are
+tested on the actual images of the recovered maps.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the source when the equations are hidden}\label{sec:unknown}
+
+We now have only the proposed cometric $K$ with
+its labelled variables. Remove the inactive indices.
+Since the partial derivatives there vanish and the
+field has characteristic zero, the remaining function
+depends on the active variables alone. If it has
+none, homogeneity requires $K=0$, realized on the
+zero source.
+
+\begin{theorem}\label{th:unknown}
+On the active axes carry out test \textup{(i)} of
+Theorem~\ref{th:fixed}. Choose either sign for each
+factor. Test whether, for every $i,j$, there is
+a scalar $D_{ij}$ with
+\begin{equation}\label{eq:solveD}
+                       \partial_j u_i=-D_{ij}u_j .
+\end{equation}
+These scalars are unique. Require $D$ to be symmetric
+and to satisfy \eqref{eq:D'}. Its image then has a
+constant rational basis. Take for $\Phi$ a basis of
+the primitive lattice of that image. Finally test
+integrality of $UH\Phi$.
+
+These tests characterize the rational functions
+realized by primitive integral sources and integral
+observations. On the active axes the lattice and
+the observation on it are determined up to individual
+coordinate signs. On the remaining axes one may
+adjoin any primitive lattice on which all observations
+vanish.
+\end{theorem}
+
+\begin{proof}
+A realization gives the indicated data by
+Lemma~\ref{lem:deriv}. Changing the chosen column
+signs by $S$ replaces $U$ by $US$ and $D$ by
+$SDS$. This preserves the tests as the source
+changes by $S$.
+
+Conversely, \eqref{eq:solveD} and homogeneity of
+$u_i$ give homogeneity of degree $-1$ for $D$.
+By \eqref{eq:D'} and Euler's identity,
+\begin{equation}\label{eq:DHD}
+                                  DHD=D.
+\end{equation}
+Each derivative of every column of $D$ lies in its
+column space. Choose a basis matrix $C$ of columns
+of $D$ and normalize some full row minor to the
+identity, obtaining $C'$. The derivatives of $C'$
+still lie in that space and vanish in the normalizing
+rows. As those rows determine the coefficients,
+all these derivatives are zero. Thus $C'$ is a
+constant rational matrix. Primitive saturation
+gives the claimed $\Phi$.
+
+Now $DH$ is an idempotent by \eqref{eq:DHD},
+self-adjoint for $H$ and with image $\im\Phi$.
+The restriction of $H$ to that image is
+nondegenerate since $H$ is positive at the unit
+point. Uniqueness of the orthogonal projection
+gives $D=\Phi(\Phi\tp H\Phi)^{-1}\Phi\tp$.
+Theorem~\ref{th:fixed} concludes the proof.
+\end{proof}
+
+\paragraph{Recovering arithmetic information.}
+Once a basis has been chosen, the integral image
+is the column span of $B$. For a ring $R$ supplied
+with a map from $\Z$ the resulting map on the
+extended lattice is $R^r\to R^m$ given by this
+same matrix. In particular every prime-power image
+and every kernel of its reduction is available.
+When individual coordinates have different moduli,
+one can reduce their rows separately before testing
+the simultaneous image. These statements concern
+the recovered primitive source. A generating list
+of the original equations that was imprimitive on
+the equation side may acquire extra solutions on
+reduction. Its redundant coefficients are not
+determined by $K$.
+
+\Needspace{8\baselineskip}
+\ntitle{A first and a second derivative at one point}\label{sec:local}
+
+Assume now that $K$ is known to have a realization.
+At any positive rational point the values of $D,U$
+are rational. At a point where every active $u_i$
+is nonzero, first derivatives recover those columns
+there up to signs. The second derivatives then
+recover $D$ on the active part by \eqref{eq:Hess}.
+Indeed for two nonzero real columns $v,w$ the
+symmetric matrix $vw\tp+wv\tp$ is nonzero, since
+its quadratic form is the nonzero polynomial
+$2(x\tp v)(x\tp w)$. The image of $D$ and the
+formula $B=UH\Phi$ recover the source and all the
+observations there. Such rational points exist,
+since the excluded locus is contained in the
+zero set of a nonzero polynomial.
+
+For a scalar observation $K=k$ at $\mathbf1$
+the formulas simplify to
+\begin{equation}\label{eq:one}
+    u_i^2=-\partial_i k,\qquad
+    2u_i P_{ij}u_j=\partial_i\partial_j k,\qquad
+    -2\partial_i k=\sum_j\partial_j\partial_i k ,
+\end{equation}
+where in this display $u_i=u_i(\mathbf1)$. The
+last formula is Euler's identity applied to
+$\partial_i k$. Thus the entire reconstruction
+uses only the Hessian, the matrix of second
+derivatives, if no active column vanishes there.
+
+There is also a test for this last hypothesis.
+Let $I_0$ be the set of indices with $u_i(\mathbf1)\ne0$.
+The first two derivatives reconstruct the principal
+block $A=P_{I_0,I_0}$ up to signs. Write
+\[
+                        P=\begin{pmatrix}A&V\\V\tp&D_0\end{pmatrix}.
+\]
+Then $A-A^2=VV\tp$. Thus $A^2=A$ if and only
+if $V=0$. In that case the source is split across
+the two coordinate sets and the second part is
+unobserved, since $U_0$ is zero there. Conversely,
+if all active columns are nonzero at the point,
+the splitting in Section~\ref{sec:deriv} gives
+$V=0$.
+
+\begin{example}
+Take the rational plane spanned by
+$v=(1,1,0)\tp$ and $w=(1,-1,1)\tp$ with the
+observation $x_1+x_2$. At $\mathbf1$ the projection
+of the observation vector is $v$ and its third
+component vanishes. At general weights $v$ and $w$
+have inner product $h_1-h_2$, so a nonzero multiple
+of $w$ occurs in the least lift for $h_1\ne h_2$.
+The third coordinate is active. The jet at a special
+point must be taken to high enough order to detect
+such interactions.
+\end{example}
+
+The conclusion here is uniqueness among realized
+systems. The finite derivatives do not test whether
+an arbitrary rational function is that of a system.
+For existence one uses the identities in
+Theorem~\ref{th:unknown}.
+
+\Needspace{8\baselineskip}
+\ntitle{How far can a coordinate be from a reading?}\label{sec:distance}
+
+A jet of order $l$ at $\mathbf1$ consists of all
+coefficients of total degree at most $l$ in the
+Taylor expansion in $x=h-\mathbf1$. The order of
+a column of power series is the smallest total
+degree of a nonzero term in any entry, with order
+$+\infty$ for the zero column.
+
+Join distinct indices $i,j$ by an edge if $P_{ij}\ne0$.
+Let $d_i$ be the shortest path distance from $I_0$
+to $i$, with $d_i=+\infty$ when no such path exists.
+In particular $I_0$ is layer zero, and layer $d$ is
+the set of vertices at distance $d$.
+
+\begin{lemma}\label{lem:distance}
+The order of $u_i$ at $\mathbf1$ is exactly $d_i$.
+The active indices are therefore the vertices at
+finite distance. The order of $\partial_i K$ is $2d_i$.
+\end{lemma}
+
+\begin{proof}
+With $X=\diag(x_i)$ the formal inverse expansion gives
+\begin{equation}\label{eq:walks}
+           U=U_0(I+XP)^{-1}
+                    =\sum_{j\ge0}(-1)^j U_0(XP)^j .
+\end{equation}
+For instance multiply $U$ on the right by $I+XP$
+and use $G=G(\mathbf1)+\Phi\tp X\Phi$ in
+\eqref{eq:D}. Each term in column $i$ of degree
+$j$ comes from a walk of $j$ steps from $I_0$
+to $i$, allowing a step that stays at its vertex.
+Thus no term occurs before degree $d_i$. For a
+shortest path $i_0,\ldots,i_d=i$ the monomial
+$x_{i_0}\cdots x_{i_{d-1}}$ has coefficient
+\[
+          (-1)^d (U_0)_{*,i_0}
+                          P_{i_0 i_1}\cdots P_{i_{d-1} i_d}\ne0 .
+\]
+There is no other order for those variables in a
+walk of length $d$, since at step $j$ a shortest
+path is in layer $j$. This proves the first assertion,
+also if no path exists. The last assertion follows
+from the nonzero outer square of a nonzero leading
+column.
+\end{proof}
+
+\begin{lemma}\label{lem:layers}
+If some vertex is at finite distance $d>0$, then
+\[
+                            2d+1\le n,\qquad
+                            d+1\le r,\qquad d\le n-r .
+\]
+On the vertices of distances strictly less than $d$,
+the principal block of $P$ has rank at least $d+1$
+and that of $I-P$ has rank at least $d$.
+\end{lemma}
+
+\begin{proof}
+Keep a shortest path as above. Layer zero has at
+least two vertices, since in column $i_1$ of
+$U_0P=U_0$ the term from $i_0$ is nonzero and
+the sum is zero. For $1\le j<d$ use
+\[
+       0=P_{i_{j-1},i_{j+1}}
+        =\sum_a P_{i_{j-1},a}P_{a,i_{j+1}} .
+\]
+All nonzero terms come from layer $j$, including
+a nonzero term at $i_j$. Hence every preceding
+layer has at least two vertices.
+
+Take a transposed row $v$ of $U_0$ nonzero at
+$i_0$. The vectors
+\[
+               Pe_{i_0},\ldots,Pe_{i_{d-1}},v
+\]
+are independent. In a dependence test successively
+the coordinates $i_d,\ldots,i_1$. Each eliminates
+the last coefficient of a remaining projected
+coordinate, and $v$ vanishes there. Also $v=Pv$
+is a combination of the projected coordinates in
+layer zero. Their full collection on the preceding
+layers has Gram matrix the indicated block of $P$.
+Using $I-P$ and the same backward elimination
+without $v$ gives the other rank bound.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The exact order at the unit metric}\label{sec:order}
+
+\begin{theorem}\label{th:jets}
+Among realized joint cometrics on $n$ labelled
+coordinates a jet at $\mathbf1$ of order
+\begin{equation}\label{eq:N}
+                             N=2\lfloor n/2\rfloor
+\end{equation}
+determines the whole rational function, and hence
+the primitive source and its observations on all
+active coordinates, up to coordinate signs. If
+the total rank $r\ge1$ of the source is prescribed,
+it suffices to take order
+\begin{equation}\label{eq:Nr}
+              N_r=\min\{2r-1,\ 2(n-r)+1,\ 2\lfloor n/2\rfloor\}.
+\end{equation}
+For $r=0$ the function is zero. For positive orders
+both bounds are sharp, even with one integral
+observation.
+\end{theorem}
+
+\begin{proof}[Proof of sufficiency]
+A jet through order $2d_i+1$ detects the first
+term of $-\partial_i K$ and determines the leading
+homogeneous column $w_i$ of $u_i$ up to sign. Use
+\eqref{eq:K'} over the field of rational functions
+in the displacement variables. For two detected
+indices the part of degree $d_i+d_j$ in
+$\partial_i\partial_j K$ is
+\begin{equation}\label{eq:leading}
+                 P_{ij}(w_i w_j\tp+w_j w_i\tp).
+\end{equation}
+The parenthesis is nonzero over this field. Thus
+through order $d_i+d_j+2$ one reads $P_{ij}$,
+including when it is zero, with the same signs as
+used for the columns. For $i=j$ the formula holds
+as well. The matrix $U_0$ is obtained on layer
+zero and is zero elsewhere. With $P$ on the active
+coordinates this determines the lattice and its
+observations there.
+
+If $n$ is even, Lemma~\ref{lem:layers} gives
+$d_i\le n/2-1$ on every active axis, so order $n$
+suffices. Suppose $n=2d+1$, $d\ge1$. Order $2d$
+covers all distances less than $d$, including
+their entire principal block $A$. If there are
+fewer than $2d$ such vertices there can be no
+further active vertex, by the layer count. If
+there is one remaining vertex, write $P$ in blocks
+as in Section~\ref{sec:local}. The one remaining
+column in the cross block is determined up to
+sign by $A-A^2=VV\tp$. If nonzero, its last
+diagonal entry is forced by $AV+VD_0=V$. If
+zero, the remaining vertex is inactive. This
+proves \eqref{eq:N}. For $n=1$ the only possibilities
+are zero and $K(\mathbf1)/h_1$, determined by the
+value.
+
+If one of the first two bounds in \eqref{eq:Nr}
+is smaller, write that bound as $2d+1$. Then
+$d=r-1$ or $d=n-r$, respectively. All active
+vertices are detected by that order. Only entries
+within layer $d$ can still be unknown. If $d>0$
+and that layer occurs, the preceding block of
+$P$, respectively of $I-P$, has the full rank of
+that projection by Lemma~\ref{lem:layers}. All
+cross entries to the last layer are known by
+\eqref{eq:leading}. A positive semidefinite Gram
+matrix is uniquely completed in the last block
+when the preceding vectors span and all cross
+inner products are known. This applies to the
+principal matrix on the active axes, since the
+preceding block already exhausts the rank.
+
+Finally if $d=0$ and $r=n$, $P=I$. If $d=0$ and
+$r=1$, a nonzero row of $U_0$ determines the
+line. A zero observation needs no source on the
+active part. This gives all the asserted upper
+bounds.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Examples attaining every order}\label{sec:sharp}
+
+We give the sharpness proof of Theorem~\ref{th:jets}.
+On a pair of axes put $s_j=(1,1)\tp$ and
+$t_j=(1,-1)\tp$, supported on that pair and
+zero elsewhere. Write $\Delta_j=h_{j,+}-h_{j,-}$.
+We always use the primitive lattice of the displayed
+rational span. The spanning list itself need not
+be an integral basis of that lattice.
+
+\paragraph{A tridiagonal calculation.}
+Use mutually orthogonal directions at the unit
+metric, in a list for which the varied Gram matrix
+is tridiagonal. Suppose the only nonzero reading
+on that list is on the first vector. The cometric
+is the square of that value times the top left
+entry of the inverse. If the diagonal is
+$a_1,\ldots,a_l$ and the successive off-diagonal
+entries are $b_1,\ldots,b_{l-1}$, the inverse entry
+is $1/q_1$ with
+\[
+            q_l=a_l,\qquad
+            q_j=a_j-b_j^2/q_{j+1}\quad(j=l-1,\ldots,1).
+\]
+Here the $b_j$ will be nonzero linear forms
+vanishing at the unit point and all $q_j$ are
+positive there. A change of order $e$ in $q_l$
+changes the first inverse entry in exactly order
+$e+2(l-1)$. Indeed at each step the difference
+is multiplied by the square of $b_j$ divided
+by two series with nonzero constant term.
+
+\paragraph{Unknown rank.}
+On $2l$ axes take
+\[
+                  s_1,\quad t_1+s_2,\quad
+                       \ldots,\quad t_{l-1}+s_l
+\]
+and compare with the result of adjoining $t_l$.
+Read $x_{1,+}+x_{1,-}$. The diagonal entries are
+positive at the unit point and the successive
+off-diagonal entries are $\Delta_j$. The added
+vector changes the last original pivot by
+$-\Delta_l^2/(h_{l,+}+h_{l,-})$. Thus the first
+difference has order $2l$. One unused axis gives
+the same example on $2l+1$ coordinates.
+
+\paragraph{Prescribed rank with $n\ge2r$.}
+Use $r$ pairs in the displayed construction and
+replace the last sum vector $s_r$ by either
+$v=(1,2)\tp$ or $v'=(2,1)\tp$. When $r=1$ the
+list just consists of this vector. Read the sum
+on the first pair in both cases. The observed
+value on the first vector is unchanged, and the
+last diagonal entry changes by a nonzero multiple
+of $\Delta_r$. This gives order $2r-1$. Leave any
+extra axes at zero.
+
+\paragraph{Prescribed rank with $n\ge2(n-r)+2$.}
+Write $c=n-r$ and use $c+1$ pairs as above, with
+$v$ or $v'$ on the last pair. Adjoin a perpendicular
+direction on that last pair, respectively
+$(2,-1)\tp$ or $(1,-2)\tp$. For $c\ge1$ this
+does not change the first-order difference in the
+last original pivot, since the correction there
+begins in degree two. Thus the first difference
+has degree $2c+1$. Make the $n-2(c+1)$ extra axes
+free and give them zero observation. If $c=0$
+use the full space and the two readings $x_1$ and
+$x_2$ instead.
+
+\paragraph{The remaining odd dimension.}
+Let $n=2c+1$ and $r=c+1$ with $c\ge1$. Use $c-1$
+pairs followed by a triple. Form the same list
+of $c$ directions ending with $s_c=(1,1,1)\tp$
+on the triple, then adjoin on that triple either
+$(1,-1,0)\tp$ or $(1,0,-1)\tp$. Read the first
+sum, which for $c=1$ means the sum on the triple.
+The two corrections to the last original pivot
+have different quadratic terms, proportional to
+$(h_{c,1}-h_{c,2})^2$ and
+$(h_{c,1}-h_{c,3})^2$. The first difference is
+therefore at order $2c$. This proves all positive
+lower bounds.
+
+\Needspace{8\baselineskip}
+\ntitle{Measuring by orders of finite groups}\label{sec:finite}
+
+We turn to a different source of information.
+For a primitive lattice $M\subset\Z^d$ let $M^\perp$
+be the kernel in $\Z^d$ of its transposed basis
+matrix. Define
+\begin{equation}\label{eq:index}
+                  \Delta(M)=
+          \left|\Z^d/(M+M^\perp)\right|.
+\end{equation}
+This integer can be computed by solving integral
+equations and taking the product of the nonzero
+Smith entries of a full rank sum matrix. Only
+the marked integer coordinate pairing is used.
+For $M=0$ it equals one.
+
+\begin{lemma}\label{lem:index}
+For an integral basis matrix $F$ of $M$,
+$\Delta(M)=\det(F\tp F)$. If $S$ is a set of
+original axes and $M=L_S$ is obtained from $L$ by
+adjoining one copy of each selected coordinate,
+then
+\begin{equation}\label{eq:copy}
+   D_S:=\Delta(L_S),\qquad
+   d_S:=\frac{D_S}{D_\varnothing}
+                    =\det(I+P_{S,S}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The map $F\tp:\Z^d\to\Z^{\rank M}$ is onto because
+the columns of $F$ extend to a basis. Its kernel is
+$M^\perp$ and its image on $M$ is the image of
+$F\tp F$, proving the first assertion.
+
+The map $L\to L_S$ takes $x$ to $(x,x_S)$.
+This graph is again primitive, since membership
+in its rational span for an integer vector forces
+the original component to lie in $L$, and all the
+new coordinates are determined by it.
+The Gram matrix in the copied basis is
+$\Phi\tp\Phi+\Phi_{S,*}\tp\Phi_{S,*}$.
+Divide its determinant by $\det(\Phi\tp\Phi)$ and
+use $\det(I+AB)=\det(I+BA)$ to obtain
+\eqref{eq:copy}.
+\end{proof}
+
+The finite data in \eqref{eq:index} depend on the
+given coordinate pairing. They can be used to
+derive an ordinary real Gram determinant on this
+domain without any initial real covolume table.
+For example if $L,M$ have ranks $r,s$ then
+$L\otimes M$ is primitive in the product axes,
+by extending the two bases, and
+\begin{equation}\label{eq:tensor}
+                  \Delta(L\otimes M)=\Delta(L)^s\Delta(M)^r.
+\end{equation}
+This follows by the Gram determinant of a Kronecker
+product. For nested primitive lattices the ratio
+of the two orders is the determinant of the real
+quotient form in the quotient basis, by block
+elimination. These identities use the actual ranks
+and no large-copy limit.
+
+\paragraph{If arbitrary new rows are allowed.}
+Adding any one integral row $a$ in place of the
+copies in \eqref{eq:copy} gives ratio $1+aPa\tp$.
+Using the coordinate rows and their pairwise sums
+would then recover all entries of $P$ by polarization.
+We first ask what follows if \emph{only copies of
+existing coordinates} are allowed.
+
+\Needspace{8\baselineskip}
+\ntitle{The exact number of distinct axes needed}\label{sec:copies}
+
+\begin{theorem}\label{th:copies}
+For a known rank $r$ in $n$ coordinates put
+$m_0=\min(r,n-r)$. The integers $D_S$ with
+$|S|\le m_0$ determine the primitive lattice up
+to coordinate signs. If $m_0\ge1$ this bound is
+sharp even if arbitrary multiplicities are allowed
+on the selected axes.
+\end{theorem}
+
+\begin{proof}
+We have
+\[
+           d_S=\det(I+P_{S,S})
+                     =\sum_{T\subseteq S}\det P_{T,T}.
+\]
+Inclusion and exclusion determines the principal
+minors up to size $m_0$. If $r\le n-r$ the larger
+ones vanish. Otherwise compute the minors of $I-P$
+up to size $n-r$ by the same expansion with signs,
+and use their vanishing above that size.
+
+For completeness, here is the symmetric matrix
+argument behind recovery from principal minors.
+The diagonal and the absolute values of the
+off-diagonal entries follow from minors of sizes
+one and two. Make the graph of the nonzero
+off-diagonal entries. On a cycle with no chord,
+in the principal determinant on its vertices the
+terms other than the two oriented cycle products
+involve only diagonal entries and squares. Hence
+that determinant gives the product of the signs
+around the cycle. A chord divides a longer cycle
+into two whose sign products multiply to the
+original one. This determines all cycle products.
+Adjust vertex signs along a spanning tree of each
+component to match the signs of two proposed
+matrices. All other edges then agree by the cycle
+products. This proves recovery of $P$ or $I-P$
+up to coordinate signs. Take the image of $P$ and
+intersect with the integer axes.
+
+For the lower bound write $m=m_0\ge2$ and use
+$m$ pairs. Form the primitive saturation of
+\[
+       t_1+s_2,\ \ldots,\ t_{m-1}+s_m,\quad
+                                    t_m+\epsilon s_1,
+                \qquad \epsilon\in\{1,-1\},
+\]
+with the pair vectors of Section~\ref{sec:sharp}.
+These columns are mutually orthogonal of square
+four. Their index in the primitive lattice is two.
+Indeed modulo two the columns sum to zero. A
+minor choosing one row per pair has just the two
+cyclic matching terms, each of absolute value one.
+Changing the chosen row in one pair reverses
+exactly one term. Thus a minor of absolute value
+two exists. The two primitive Gram determinants
+are both $4^m/4$.
+
+For $m\ge3$ the projection is the sum of the
+outer products of these columns divided by four.
+Changing $\epsilon$ changes only the signs of the
+cross entries on the closing link. On any proper
+subset of the sites the remaining links form a
+forest. A common sign on both coordinates at each
+retained site therefore identifies the two principal
+matrices there. In particular with fewer than $m$
+distinct axes all copy tests agree, with arbitrary
+multiplicities since diagonal sign changes commute
+with the multiplicities. Taking one axis from every
+site gives a cycle whose sign product changes.
+For $m=2$ the two diagonal blocks are both
+$I_2/2$, while the cross blocks are
+$(t_1s_2\tp+\epsilon s_1 t_2\tp)/4$ in pair
+coordinates. The two choices have different
+off-diagonal support. This also proves sharpness.
+
+For $m=1$ the two coordinate lines in a plane
+already agree without a copy and are distinct up
+to signs. In all examples pad by $r-m$ independent
+free axes and $n-r-m$ zero axes to obtain the given
+dimensions.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One named scalar measurement}\label{sec:scalar}
+
+Let $\ell$ be one specified integral row on the
+physical coordinates. Allow as one extra operation
+the appending of the single coordinate $\ell x$.
+For any $S$ write $D_S^+$ for \eqref{eq:index} on
+the graph of $x\mapsto(x_S,\ell x)$ over $L$.
+Set
+\[
+          k_S=D_S^+/D_S-1,\qquad
+          k=k_\varnothing,\qquad u=P\ell\tp .
+\]
+Use $d_i,d_{ij}$ for $d_{\{i\}},d_{\{i,j\}}$ in
+\eqref{eq:copy}. These symbols in this section
+are ratios of finite group orders, unrelated to
+the distances in Section~\ref{sec:distance}.
+
+\begin{theorem}\label{th:scalar}
+From the two indices with and without $\ell$ for
+sets $S$ of size at most two one obtains
+\begin{align}
+  P_{ii}&=d_i-1,\qquad
+  P_{ij}^2=d_i d_j-d_{ij}\quad(i\ne j),                         \label{eq:abs}\\
+  u_i^2&=d_i(k-k_{\{i\}}),                                      \label{eq:u2}\\
+  2u_iP_{ij}u_j
+      &=d_j u_i^2+d_i u_j^2-d_{ij}(k-k_{\{i,j\}})
+                                                    \quad(i\ne j). \label{eq:twocopy}
+\end{align}
+Thus the data give the full Hessian of the scalar
+cometric at the unit point. If each index with
+$u_i=0$ has $P_{ii}$ equal to zero or one, the
+entire lattice is determined up to signs.
+\end{theorem}
+
+\begin{proof}
+The first line follows from \eqref{eq:copy}.
+The determinant formula with the last extra row
+gives
+\[
+ k_S=\ell\Phi(\Phi\tp\Phi+\Phi_{S,*}\tp\Phi_{S,*})^{-1}
+                                            \Phi\tp\ell\tp .
+\]
+Subtracting from the expression with $S$ empty
+and using the inverse matrix formula for a sum
+gives
+\[
+                    k-k_S=u_S\tp(I+P_{S,S})^{-1}u_S .
+\]
+This can also be checked by multiplying out the
+two inverse identities. Invert the matrices of
+sizes one and two to obtain the last two lines
+of the theorem. Formula \eqref{eq:one} then
+gives the Hessian, including its diagonal.
+For $u_i\ne0$ choose a root in \eqref{eq:u2}.
+This gives the principal block on those indices.
+Since $P^2=P$, the sum of the squares of all
+off-diagonal entries in row $i$ is $P_{ii}-P_{ii}^2$.
+Thus every remaining row under the stated
+hypothesis is determined by its diagonal.
+\end{proof}
+
+\paragraph{Determining the signs.}
+Suppose this last hypothesis holds and $\ell$ is
+fixed in the original coordinates. For a second
+solution write its projection as $SPS$, choosing
+the signs on the support of $u$ so that its
+corresponding column is $Su$. Since the same
+physical row $\ell$ was appended, this requires
+\begin{equation}\label{eq:sign}
+                  P(S-I)\ell\tp=0 .
+\end{equation}
+Equivalently the restriction of $\ell$ to the
+sign-changed coordinates annihilates $L$. This
+condition is also sufficient to preserve the stated
+tests, by the formulas just proved. Prescribed
+equal copies require equal signs whenever the
+common coordinate is nonzero on $L$.
+
+\Needspace{8\baselineskip}
+\ntitle{A reconstruction on the original 168 coordinates}\label{sec:old}
+
+The example is the version of \kqcp{} using only
+source tags in the five conditions. The original
+joint calculation is in \kpnew{}, Sections 13 and 14.
+Here we specify the equations to produce the test
+data and prove uniqueness. They are withheld from
+the inverse calculation.
+
+\paragraph{The labelled source.}
+There are 24 original variables $x_t$ indexed by
+permutations $t$ of $0123$. Each starting with $i$
+has $w_i-1$ further coordinates tied to it, where
+$w=(4,4,4,3)$. This gives 90 coordinates. There
+are 48 more free coordinates and 30 further
+coordinates fixed at zero. Write $X_i$ for the
+sum of the six original variables starting with $i$.
+The four observations are
+\[
+  Y=(2X_0+X_1,\ 2X_1+X_2,\ 2X_2+X_3,\ X_3+X_0).
+\]
+Our tests append only their sum
+\[
+                    \ell=3X_0+3X_1+3X_2+2X_3.
+\]
+Write $P_i$ for the variables at $0123,1023,2013,3012$,
+respectively. These pin labels are distinct from
+the projection matrix $P$. The five equations on
+the tags set the following expressions to zero:
+\begin{gather}
+ P_0,\quad P_2+2P_1,\quad 5P_1+3P_3,\quad 85P_1-Y_1,
+                                                            \label{eq:pins}\\
+       -153X_0-18X_1+21X_2-36X_3+\sum_t b_t x_t .          \label{eq:last}
+\end{gather}
+The coefficients $b_t$ vanish at the four pins.
+The remaining five coefficients in each initial
+digit, in lexicographic order, are
+\[
+ \begin{pmatrix}
+ 184&-184&204&-204&0\\
+ 220&-220&220&-220&0\\
+ 0&0&0&0&0\\
+ 9&-9&0&0&0
+ \end{pmatrix}.
+\]
+
+\begin{theorem}\label{th:old}
+On these named axes, with the original ties and
+the specified $\ell$, the finite indices of
+Theorem~\ref{th:scalar} determine the entire
+primitive lattice, including which of the remaining
+coordinates are free and which vanish.
+The unit-point Hessian of the squared dual norm
+of $\ell$ alone determines the lattice on the source
+tags and their ties. It need not distinguish free
+from zero on the other axes.
+\end{theorem}
+
+\begin{proof}
+Let $A$ be the matrix of the five equations in
+\eqref{eq:pins}--\eqref{eq:last} and put
+$W=\diag(4I_6,4I_6,4I_6,3I_6)$. On the tag
+coordinates the column $u=P\ell\tp$ at the physical
+unit metric is
+\begin{equation}\label{eq:calc}
+          \bigl(W^{-1}-W^{-1}A\tp
+             (A W^{-1}A\tp)^{-1} A W^{-1}\bigr)\ell\tp ,
+\end{equation}
+where $\ell$ on the right is the row on the 24 tags.
+The same value occurs on every copy of a tag.
+In lexicographic order, the four rows of six entries
+of \eqref{eq:calc}, multiplied by $396485220$, are
+{\scriptsize\setlength{\arraycolsep}{3pt}
+\[
+\begin{pmatrix}
+0&314995320&105693480&326370420&94318380&210344400\\
+48610500&389379657&139127457&389379657&139127457&264253557\\
+-97221000&297871386&297871386&297871386&297871386&297871386\\
+-81017500&243848300&230198180&237023240&237023240&237023240
+\end{pmatrix}.
+\]}
+This small calculation can be checked by multiplying
+the matrix of constraints by the column and verifying
+that $Wu-\ell\tp$ on the 24 tags is in the span
+of $A\tp$. The 23 tags other than $0123$ and all
+their tied copies are detected, giving 86
+nonzero coordinates in all.
+
+The principal projection on these 86 coordinates
+is idempotent, as is also seen directly from the
+original equations. By Section~\ref{sec:local}
+this property can be checked after any sign choices.
+It rules out coupling to any of the other axes in
+a second realization with the same Hessian. On
+the remaining axes $\ell$ is supported only at the
+tag $0123$ and vanishes on the unobserved part of
+the source. Thus that tag and its tied copies are
+forced zero. In the finite index test all other
+diagonals are zero or one, which also separates
+the killed axes from the free ones.
+
+It remains to prove that no undetermined sign can
+alter the tag lattice. By \eqref{eq:sign}, a subset
+of the terms of $\ell$ on active tags would have
+to vanish identically on the held lattice. Its row
+must therefore be a rational combination of the
+five rows of $A$. At the five unpinned positions
+of digit zero the coefficients of that subset
+are in $\{0,3\}$. The last equation has five
+different coefficients there, and the other four
+have none. Hence the coefficient of \eqref{eq:last}
+is zero. At unpinned positions of digits one and
+two the coefficients would then be $-2c,-c$ for
+the coefficient $c$ of $85P_1-Y_1$. Both must lie
+in $\{0,3\}$, forcing $c=0$. No unpinned tag can
+now occur. On the remaining pins the equation is
+\[
+           3e_1-6e_2-\tfrac{10}{3}e_3=0,\qquad
+                              e_i\in\{0,1\},
+\]
+using $P_2=-2P_1$, $P_3=-5P_1/3$. The pin $P_1$
+can vary over $\Q$, since the other tags can be
+used to complete the sums and the last contrast.
+The displayed equation has only the zero solution.
+All signs on copies agree with their tags, proving
+the theorem.
+\end{proof}
+
+\paragraph{Exact replay.}
+The integers before duplication are
+\[
+       D_\varnothing=2060930549110800384000,\qquad
+       D_\varnothing^+=73010556099738206208000 .
+\]
+For the tag part there are $1+24+24\cdot25/2=325$
+pairs of integers after identifying equal tests on
+tied copies. Selecting two distinct copies of a
+single tag accounts for the diagonal cases in
+the last term. An extra free coordinate contributes
+a factor of two when duplicated once, and a killed
+one contributes one. The script in \krcheck{}
+constructs a primitive basis by Smith reduction
+only for preparing the integers and checking the
+answer. The inverse receives the tag measurements,
+the physical multiplicities, and the one sum row.
+Choosing positive roots in \eqref{eq:u2} first,
+the remaining linear system on the signs has
+rank 19 in 23 active tags. Of the 16 choices for
+the four free signs exactly one gives signs in
+every entry. The final check verifies the recovered
+projection against the original basis and the five
+equations.
+
+\paragraph{Recovering the full congruence.}
+Using the four specified rows on the recovered
+lattice gives
+\[
+                255\mid Y_1,\qquad
+                     7\mid 3Y_0+2Y_1-Y_2+Y_3 .
+\]
+Indeed the pins impose $P_1=Y_1/85$ and
+$P_3=-Y_1/51$. Once these are integral, any
+remaining aggregate sums can be filled. Within
+the unpinned tags changes preserving those sums
+allow increments $184,9$ in the last equation,
+so it can always be met. The four-row matrix on
+the aggregates has determinant seven and the
+specified combination equals $7(X_0+X_1)$.
+This recovers the exact calculation of \kpnew{}
+using a single added scalar measurement for the
+inverse problem.
+
+\Needspace{8\baselineskip}
+\ntitle{First variations and unsaturated images}\label{sec:variation}
+
+We return to the image as a submodule in the named
+target. In \kqnew{}, reconstruction from the pair
+maps required a rank condition at the prescribed real
+points. It held for all the original constant maps.
+Here we allow arbitrary parameters in the maps.
+We add a first variation \emph{independent} of
+those parameters.
+
+Let $R$ be an integral domain. Suppose
+$\Phi:R^r\to R^n$ is a split injection, $H$ a
+symmetric matrix over $R$, and $G=\Phi\tp H\Phi$
+invertible over $R$. Write $A:R^r\to R^m$ for
+any matrix. In the ring with new variables $z_i$
+satisfying $z_i z_j=0$ for every $i,j$, including
+$i=j$, form
+\[
+  K(z)=A(\Phi\tp(H+\diag(z_i))\Phi)^{-1}A\tp .
+\]
+This construction holds $\Phi,A$ fixed. The inverse
+exists since the change is square-zero.
+
+\begin{theorem}\label{th:arbitrary}
+The coefficients linear in the $z_i$ determine
+the submodule $A R^r\subset R^m$ exactly. No rank
+condition on any fibre is required. If $R$ is a
+discrete valuation ring, their reductions modulo
+$\pi^{2h-1}$ determine this submodule modulo
+$\pi^h$ in the target. That precision is sharp.
+\end{theorem}
+
+\begin{proof}
+With $u_i$ the columns of $U=A G^{-1}\Phi\tp$,
+inverting to first order gives
+\[
+               K(z)=A G^{-1} A\tp-\sum_i z_i u_i u_i\tp .
+\]
+Factor the negative coefficients over the fraction
+field. Existence yields integral columns, and the
+only alternatives are signs. The columns generate
+the exact image since $G^{-1}\Phi\tp$ is onto.
+
+For the precision bound consider one column $u$.
+From $uu\tp\bmod\pi^{2h-1}$ find the least order
+$d$ of its entries in $u$ by halving the least
+order on the diagonal of the given matrix. If
+that diagonal vanishes modulo $\pi^{2h-1}$,
+the column itself vanishes modulo $\pi^h$. Otherwise
+$d\le h-1$. Choose a diagonal entry of least
+order, at $j$, and divide column $j$ of $uu\tp$
+by $\pi^d$. This gives a unit multiple of $u$ to
+precision $2h-1-d\ge h$. Sum the generated
+submodules for all columns. The maps of a line
+given by $\pi^{h-1}$ and $\pi^h$ show sharpness
+with $G=\Phi=1$.
+\end{proof}
+
+If instead the source is projective, take a finite
+generating list $b_i$ and vary the inverse pairing
+by $\sum_i z_i b_i b_i\tp$, viewing each outer product
+as a map from the dual to the source. The coefficients
+of the output cometric are then $(A b_i)(A b_i)\tp$
+and the same proof applies. When the separate
+observations have invertible individual cometrics,
+these remain invertible after variation, so the
+same information can be obtained from variations
+of their individual forms and pair maps by the
+block formula of Section~\ref{sec:setup}.
+
+\Needspace{8\baselineskip}
+\ntitle{A difference invisible to every valuation}\label{sec:failure}
+
+We give a reason for keeping first variations in
+a theory of moving equations. The two observations
+below have the same individual metrics and the
+same pair maps as rational functions. Their joint
+images agree over every valuation overring of the
+base and still differ over the base itself.
+
+Take
+\[
+            A_0=\Z[a,b,c,x,y],\qquad
+       \Omega=\{(a,b,c,x,y)\in\R^5:a,b,c>0\}.
+\]
+As in \kqnew{}, Section 2, localize $A_0$ by all
+primitive polynomials nonvanishing throughout
+$\Omega$, and call the resulting domain $R$.
+Each $pR$ for a prime integer $p$ is maximal.
+Indeed for any polynomial $f$ nonzero modulo $p$,
+$f^2+p$ divided by its content is inverted and
+makes $f$ a unit after reduction.
+
+On $R^3$ use the inverse Gram matrix
+$\diag(c,b,ba)$. Its entries are positive at the
+specified real points and units in $R$. The
+corresponding form has anisotropic Gauss reduction
+at every prime. Its three diagonal monomials have
+distinct exponent vectors modulo two. In a sum
+of their multiples by squares, clearing denominators
+and comparing the least lexicographic monomials
+excludes cancellation of the first term.
+
+Take $A_1=(1,0,0)$ and compare the two choices
+\[
+             A_2=(1,x^2-2ay^2,3xy),\qquad
+             A'_2=(1,x^2+2ay^2,xy).
+\]
+Both individual maps are onto. In either case
+the joint cometric is
+\[
+ \begin{pmatrix}
+  c&c\\
+  c&c+b(x^2+ay^2)(x^2+4ay^2)
+ \end{pmatrix}
+\]
+by expanding the last diagonal entry. Its diagonal
+entries are units in $R$. Thus the individual
+metrics and both maps between the readings agree.
+The joint rank drops at $x=y=0$.
+
+\begin{proposition}\label{prop:ideals}
+The conditions on the difference of the readings
+are membership in the distinct ideals
+\[
+        I=(x^2-2ay^2,3xy),\qquad J=(x^2+2ay^2,xy)
+\]
+of $R$. In every valuation ring of its fraction
+field containing $R$, both ideals extend to the
+extension of $(x,y)^2$.
+\end{proposition}
+
+\begin{proof}
+Subtract the first row and vary the remaining two
+source coordinates. This gives exactly the ideals
+displayed. The prime ideal $(x,y)$ survives the
+localization since its elements vanish on a part
+of $\Omega$. In its local ring the images of the
+ideals modulo $(x,y)^3$ are the respective spans
+of $xy$ with $x^2-2ay^2$ or $x^2+2ay^2$ over
+$\Q(a,b,c)$. The spans differ.
+
+Let $v$ be a valuation nonnegative on $R$.
+If its center contains a rational prime it is
+exactly $pR$ by maximality. Both first generators
+are units there, as is $x$. Otherwise $2,3,a$
+are units for $v$. When $v(x)\ne v(y)$ either
+quadratic has value $2\min(v(x),v(y))$. At a tie
+the mixed monomial has this value. This proves
+the equality in every valuation ring, without a
+restriction on its rank.
+\end{proof}
+
+The failure is therefore present in the equations
+of degree two at a locus of codimension two. The
+first variation in Section~\ref{sec:variation}
+changes the form independently of $a,b,c,x,y$.
+For example varying the inverse Gram entry on
+the second axis alone gives distinct squares of
+the two first generators. The full variation gives
+the two actual images over $R$.
+
+\Needspace{8\baselineskip}
+\ntitle{The inverse over an arbitrary field}\label{sec:char}
+
+We can recover the source after reduction as well,
+provided the cometric is given with its variables,
+as an element of a rational function field. Over
+a finite field its values on rational points alone
+would be insufficient.
+
+Let $k$ be a field. In \eqref{eq:basic} take a
+constant full column rank matrix $\Phi$ over $k$
+and a constant matrix $B$ over $k$. The matrix
+$G$ is invertible over $k(h)$ by Cauchy--Binet.
+A nonzero basis minor gives its own monomial with
+a nonzero squared coefficient. This also applies
+in characteristic two. In every characteristic
+\eqref{eq:K'}--\eqref{eq:D'} remain true.
+In positive characteristic, however, having zero
+derivatives need not imply constancy.
+
+\begin{theorem}\label{th:fields}
+Over $k$ the active source and observation are
+determined up to coordinate signs. In characteristic
+two they are determined uniquely. For an existence
+test use the following modifications of
+Theorem~\ref{th:unknown}.
+\begin{enumerate}
+\item Test that $K$ is independent of every variable
+with identically zero derivative. Discard these
+variables and their axes. On those remaining
+factor \eqref{eq:K'} and solve \eqref{eq:solveD}.
+\item Check symmetry of $D$, and homogeneity of
+$K,D,U$ of degree $-1$ as rational identities
+under scaling by an indeterminate. For fresh
+variables $t_i$, write $T=\diag(t_i)$ and require
+\begin{align}
+ D(h+t)&=D(h)(I+TD(h))^{-1},                                     \label{eq:trD}\\
+ U(h+t)&=U(h)(I+TD(h))^{-1},                                     \label{eq:trU}\\
+ K(h+t)&=K(h)-U(h)(I+TD(h))^{-1}T U(h)\tp .                    \label{eq:trK}
+\end{align}
+\end{enumerate}
+These conditions are necessary and sufficient.
+No integrality test is needed over a field.
+\end{theorem}
+
+\begin{proof}
+For a realization, if $u_i=0$ and $u_j\ne0$
+then $D_{ij}=0$ as before. Thus $DH$ preserves
+the active and the inactive coordinate blocks.
+The constant source splits over these sets,
+since the coordinate splitting of its scalar
+extension descends by ordinary linear equations
+over $k$. The observation vanishes on the
+inactive part. This gives the first independence
+test. The three translation identities follow by
+inverting $G+\Phi\tp T\Phi$. Their denominators
+are nonzero by specialization at $T=0$.
+
+Conversely, substitute $T=sH$ with indeterminate
+$s$ and compare linear terms in $s$ on the two
+sides, using the homogeneity identities. This gives
+\[
+             DHD=D,\qquad UHD=U,\qquad UHU\tp=K .
+\]
+By \eqref{eq:trD} the image of $D$ is unchanged
+under translation. Normalize a column basis of
+the image to have an identity minor on fixed
+rows. This normalized matrix lies both in $k(h)$
+and in $k(h+t)$ entrywise. Their intersection
+in $k(h,t)$ is $k$ since the two sets of variables
+are algebraically independent. Thus the image
+has a constant basis $\Phi$. As in characteristic
+zero, $DH$ is the orthogonal projection, using
+the generic invertibility of $\Phi\tp H\Phi$.
+
+Now $(I+TD)H\Phi=(H+T)\Phi$. Hence $UH\Phi$
+is unchanged under translation by \eqref{eq:trU}
+and is a constant matrix $B$. Substitution gives
+\eqref{eq:basic}. The signs arise only by taking
+outer square roots. In characteristic two such
+roots, when they exist over $k(h)$, are unique.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{How many digits of the cometric determine the lattice?}\label{sec:precision}
+
+Let $\cO$ be a discrete valuation ring with
+uniformizer $\pi$, fraction field of characteristic
+different from two, and valuation $v(\pi)=1$.
+Write $e=v(2)$. In the rational functions in $h$
+use the Gauss valuation, which on polynomials
+is the least coefficient valuation. We use $v$
+also for this valuation and write $\cO'$ for its
+valuation ring. The order of a vector or matrix
+is the least order of its entries. Differentiation
+in any $h_j$ cannot lower this order, by the
+quotient rule and the assertion for polynomials.
+
+Take a primitive source over $\cO$ with matrix
+$\Phi$ and an integral observation $B$. Primitivity
+means that $\Phi$ gives a direct summand. Some
+basis minor is a unit, so by Cauchy--Binet the
+Gram $G$ is invertible over $\cO'$. Let
+\[
+                            a_i=v(u_i) .
+\]
+We work on a specified set of active axes, removing
+any separate invisible components. Thus the $a_i$
+here are finite and nonnegative.
+
+\begin{theorem}\label{th:prec}
+If $a_i\le a$ on these axes, the joint cometric
+modulo $\pi^{h+2a+e}$ in the Gauss valuation ring
+determines the original primitive source and its
+observations modulo $\pi^h$, up to coordinate signs.
+For $h>e+1$ the stated uniform precision is sharp.
+\end{theorem}
+
+\begin{proof}
+Compare two realizations congruent through depth
+$N=h+2a+e$, using primes to distinguish the second
+one in this proof. The first derivatives are
+congruent through the same depth. Thus
+\[
+                   u_i u_i\tp\equiv u'_i (u'_i)\tp
+                                                     \pmod{\pi^N}.
+\]
+Choose an entry $x$ of $u_i$ with $v(x)=a_i$.
+The corresponding $x'$ has the same order since
+$N>2a_i$. The two factors of $x^2-(x')^2$ have
+orders summing to at least $N$ and the smaller
+is at most $a_i+e$, since their sum is $2x$.
+Choose a sign on $u'_i$ so $v(x-x')\ge N-a_i-e$.
+Using the products of that entry with all other
+entries gives
+\[
+                            v(u_i-u'_i)\ge N-a_i-e .
+\]
+Indeed the error from changing $x$ to $x'$ in
+such a product has order at least $N-e$, and we
+divide by an element of order $a_i$. Apply these
+sign changes to the axes of the second realization
+as well, thus conjugating $D'$ by the same signs.
+
+By \eqref{eq:U'} and integrality of $D'$,
+\[
+                 v\big((D_{ij}-D'_{ij})u_j\big)
+                       \ge N-\max(a_i,a_j)-e .
+\]
+For the sharper estimate one may differentiate
+the column of larger order in the variable of
+smaller order, using symmetry of $D,D'$. This gives
+\[
+                     v(D_{ij}-D'_{ij})\ge N-a_i-a_j-e
+                                                   \ge h .
+\]
+Consequently $DH$ and $UH$ are known modulo
+$\pi^h$ up to the same signs. These are the
+projection to the primitive source and the
+observation of that projection. The image of
+the stack of these maps is exactly the graph
+of the observation over that source, after
+extension to $\cO'$. Contract its reduction
+to the original coordinates. This is valid since
+$\cO'$ is faithfully flat over $\cO$, or directly
+by testing divisibilities in a Smith basis.
+
+For sharpness take the lines with basis vectors
+$(1,b)\tp$ for $b=1$ and $b=1+\pi^{h-1}$, and
+observation $\pi^a$ times the first coordinate.
+Both columns have order $a$. The cometrics are
+$\pi^{2a}/(h_1+b^2 h_2)$. Their difference has
+order $2a+h-1+e$ since $h-1>e$, but the lines
+are distinct even up to signs modulo $\pi^h$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Computing the orders by shortest paths}\label{sec:valgraph}
+
+There is an elementary calculation of the
+numbers $a_i$. Choose pivot rows $J$ giving a
+unit minor of the primitive basis and change the
+basis so that $\Phi_{J,*}=I$, changing $B$ with it.
+Index columns by $j\in J$. Draw an undirected edge
+from $j\in J$ to $i\notin J$ whenever $\Phi_{ij}\ne0$.
+Its length is $v(\Phi_{ij})$. Give each pivot $j$
+the initial value $b_j=v(B_{*,j})$, possibly
+infinite. Distances are sums of lengths and are
+infinite between different components. A path
+of length zero from a vertex to itself is permitted.
+
+\begin{theorem}\label{th:distval}
+Writing $\delta(i,j)$ for the shortest path
+distance in this weighted graph, one has
+\[
+            v(u_i)=\min_{j\in J}\bigl(b_j+\delta(i,j)\bigr),
+         \qquad
+            v(D_{ik})=\delta(i,k)\quad(i\ne k).
+\]
+In particular these orders do not depend on
+which unit minor was chosen.
+\end{theorem}
+
+\begin{proof}
+For $j\in J$ the coefficient of $\prod_{l\in J,\ l\ne j}h_l$
+in $\operatorname{adj}(G)$ is $e_j e_j\tp$. To
+see it, set every nonpivot weight to zero, when
+the Gram is diagonal. Since the determinant is
+a Gauss unit this gives
+\[
+                  v(u_j)\le b_j,\qquad
+                  v(D_{ij})\le v(\Phi_{ij})\quad(i\notin J).
+\]
+By \eqref{eq:U'} differentiation gives
+$v(u_i)\le v(D_{ij})+v(u_j)$ wherever the right
+side is finite. Thus every path gives an upper
+bound, in either direction along each edge.
+
+Conversely, an off-diagonal entry $G_{jl}$ is
+a sum of products through a common nonpivot, so
+has order at least $\delta(j,l)$. Every term of
+the cofactor for $(G^{-1})_{jl}$, $j\ne l$,
+contains a directed path in the matrix indices
+from one of $j,l$ to the other. Indeed it is a
+bijection of the remaining row and column sets.
+Only one index lacks an incoming arrow and one
+an outgoing arrow, and all other components
+are cycles. The path contributes order at least
+$\delta(j,l)$ by the triangle inequality, and the
+cycles have nonnegative orders. The diagonal
+entries of the inverse are integral. The formula
+for $u_i$ follows by multiplying by $B$ and using
+the nonpivot row combinations of $\Phi$.
+
+Finally take as observation the $k$-th coordinate
+on the source, so $B$ is row $k$ of $\Phi$. If
+$k$ is a pivot, its initial values are zero there
+and infinite elsewhere. If it is a nonpivot they
+are the lengths of its incident edges. For $i\ne k$
+the resulting minimum is $\delta(i,k)$ in either
+case. The observation column here has value
+$D_{ki}$.
+\end{proof}
+
+The graph uses valuations of entries in one basis
+of the source, not a simultaneous choice of
+orthogonal bases at different primes. Repeated
+physical copies can be handled without adding
+vertices. Their common coordinate functional
+gives equal columns, and substitution of the sums
+of their weights preserves Gauss orders by setting
+all but one variable in each sum to zero on
+polynomials.
+
+\Needspace{8\baselineskip}
+\ntitle{All prime losses on the named example}\label{sec:oldfinite}
+
+Take again the one row $\ell$ of
+Section~\ref{sec:old}. Remove the zero tag $0123$
+and the separate unobserved coordinates.
+For the remaining tags the following table gives
+\emph{all} the positive orders $a_i$. Each is one.
+Every entry not listed has order zero.
+\begin{equation}\label{eq:table}
+\begin{array}{c|l}
+ p&\text{tags of order one}\\ \hline
+ 2&2013,\ 3120,\ 3201,\ 3210\\
+ 3&\text{all the remaining tags starting in }0,1,2\\
+ 5&3012\\
+ p\ge7&\text{none}
+\end{array}
+\end{equation}
+All copies of a given tag have the same order.
+
+\begin{proof}[Verification]
+Here are small certificates for
+Theorem~\ref{th:distval}. For $p\ge5$ solve for
+the five nonpivots
+\[
+                    0123,\ 2013,\ 2310,\ 3012,\ 3210 .
+\]
+Indeed the pins give $P_2=-2P_1$, $P_3=-5P_1/3$
+and $X_2=85P_1-2X_1$. The last equation has
+coefficient $-36$ on $3210$ after those substitutions.
+In \emph{all} the calculations below the other
+19 original tags are the free basis coordinates.
+
+At $3021$ the initial scalar coefficient is $1/2$
+and the coefficient into $3210$ is $-3/4$, so
+both have order zero. The other unpinned digits
+at site three have initial coefficients $-1/2,0,0$
+at $3102,3120,3201$ and the latter two join $3210$
+by $-1$. Each free tag starting with zero has
+coefficient $3+2c$ where $c$ is its coefficient
+into $3210$. One of these two numbers is a unit.
+The unpinned tags of digit one join $2310$ by
+$-2$, and their scalar coefficients include
+$53/9,-167/9$ with relatively prime numerators.
+The free tags of digit two join $2310$ by $-1$.
+Finally $1023$ has coefficient $2087/6$ and joins
+$2310$ by $85$, covering also five and seventeen.
+Its links to $2013,3012$ are $-2,-5/3$, the only
+edges of those last two tags. This proves the
+bottom two lines of \eqref{eq:table}.
+
+At two replace $3210$ in the nonpivot list by
+$3102$, using the coefficient $-45$. Every unpinned
+tag starting with zero or one has odd initial
+coefficient. The tag $3102$ joins $0321,1023,3021$
+by $-17/5,119/3,-3/5$, all units. The links of
+$1023$ to $2310,3012$ are units and the remaining
+free tags at digit two join $2310$ by $-1$.
+The only edge at $2013$ has length one.
+The three tags $3120,3201,3210$ start with
+coefficient $2/5$ and each has only the link
+$-4/5$ to $3102$. This gives the first line.
+
+At three solve for $0123,1023,1302,2013,2310$.
+Take $P_3$ free, giving $P_1=-3P_3/5$ and
+$P_2=6P_3/5$. After replacing $X_2$ as above the
+coefficient of $1302$ in the last equation is
+$-280$, a unit. Modulo three the equations split
+the first three digits from digit three, and
+$\ell$ vanishes on the former part. Thus every
+tag in that part has order at least one.
+For an upper bound the initial coefficients on
+the six tags of digit three in order are
+\[
+         -5509/40,\quad641/280,\quad139/56,\quad
+                       167/70,\quad167/70,\quad167/70 .
+\]
+All are units. The two pins linked only to $3012$
+have length one. The tags $0231,0312,0321$
+start with $687/280,273/40,1299/280$, each of
+order one. The remaining tags in the first
+three digits connect to $1032$ by unit links.
+Indeed $1032$ has initial $-33/7$, with links
+$4/7,-22/7$ to $1302,2310$. The tags $0132,0213$
+join $1302$ by $31/280,-337/280$, $1203,1230$
+by $-1,4/7$, and $1320$ joins $2310$ by $-11/7$.
+The free tags at digit two again use $-1$.
+This proves the remaining entries.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the prescribed signs at finite depth}\label{sec:oldsign}
+
+For a nonempty subset $S$ of the 23 active tags
+let $\ell_S$ retain just those summands of the
+scalar $\ell$. Put $\gamma_p=\max_S v_p(\ell_S L)$,
+where the valuation of an ideal is the least
+valuation of its elements. Then
+\begin{equation}\label{eq:gamma}
+    \gamma_p=
+       \begin{cases}
+           2 & p=2,3,\\
+           1 & p=5,7,19,\\
+           0 & \text{otherwise}.
+       \end{cases}
+\end{equation}
+
+\begin{proof}
+The eliminations in Section~\ref{sec:oldfinite}
+use unit pivots at every prime, so the five
+equations give the full annihilator of the held
+tags modulo $p^j$. Suppose $\ell_S L$ vanishes
+to that precision. Express $\ell_S$ as a combination
+of the five rows modulo $p^j$, writing $b$ for the
+coefficient of the last row.
+
+For $p\ge5$ the five entries of the last row
+on the unpinned digit-zero positions include
+at least three distinct residues, since at least
+one of $184,204$ is a unit and both signs occur
+as well as the zero contrast. If $b$ were nonzero
+modulo $p^j$ this would give at least three values
+modulo $p^j$, whereas only $0,3$ are permitted.
+For $p=3$ take $j\ge2$. The entry $-153+184$
+forces $3\mid b$. Dividing by three gives the
+same three-value argument with $0,1$ at the
+remaining precision. For $p=2$ take $j\ge3$.
+The five entries are congruent modulo two, so
+the five binary choices coincide. Their differences
+include $204b$, hence $b$ is even. All five choices
+are then zero and $-153b=0$ forces $b=0$ modulo
+$2^j$.
+
+The unpinned entries at digits one and two would
+now be $-2c,-c$ for one coefficient $c$, both
+in $\{0,3\}$. This forces both to vanish at the
+stated precisions. The only possible contributions
+are therefore pins. On $L$ one has
+$P_1(L)=3\Z$, since $P_3=-5P_1/3$ and every
+multiple of three can be completed using the
+aggregate sums and the two contrast increments
+of Section~\ref{sec:old}. For nonempty pin subsets
+the seven resulting ideal generators, up to sign,
+are
+\[
+                         9,\ 18,\ 10,\ 9,\ 1,\ 28,\ 19 .
+\]
+They give both the upper bounds and the attainments
+in \eqref{eq:gamma}.
+\end{proof}
+
+\begin{corollary}\label{cor:olddepth}
+On the given active tag set with the prescribed
+ties and the fixed $\ell$, put
+\[
+ e=v_p(2),\qquad h'=\max\{h,\,1+e+\gamma_p\},
+       \qquad a=\max_i v_p(u_i).
+\]
+Knowing the one scalar cometric in the Gauss
+valuation through depth $h'+2a+e$ determines the
+original active primitive lattice through depth
+$h$ with its signs. Here $a=1$ for $p=2,3,5$
+and zero otherwise.
+\end{corollary}
+
+\begin{proof}
+Use the 23 variables obtained by summing the
+weights on each tied set. As noted in
+Section~\ref{sec:valgraph}, this preserves the
+Gauss valuations of the rational functions.
+Theorem~\ref{th:prec} recovers the graph of the
+observation modulo $p^{h'}$ up to signs on the
+tags. For two candidate graphs, the prescribed
+observation has to agree on corresponding vectors.
+Thus a change of signs on a nonempty $S$ would
+give $2\ell_S L\subseteq p^{h'}\Z_{(p)}$, contrary
+to \eqref{eq:gamma}. This proves the claimed
+sufficiency.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering an observation and recovering its domain}\label{sec:scope}
+
+Here are three distinct conclusions that are useful
+in applying these tests.
+\begin{enumerate}
+\item From the cometric on independently weighted
+axes we recover all active directions of the
+original source, including its integral kernel
+inside each active component. Theorem~\ref{th:fields}
+describes the version over a field and
+Theorem~\ref{th:prec} the precision cost over a
+discrete valuation ring.
+\item With only a family of permitted copies,
+\eqref{eq:copy} recovers principal minors. The
+sharp number of axes in Theorem~\ref{th:copies}
+concerns this specific operation. A single added
+scalar observation can give a much smaller test on
+the same lattice by Theorem~\ref{th:scalar}.
+\item From the pair maps of \kqnew{} and the
+individual target metrics one has the cometric
+in their prescribed variables. Even without
+independent weights the pair theorem there
+recovers a minimal quotient with its exact labelled
+image under its hypotheses. For parameter-dependent
+observations with rank changes, retaining first
+variations as in Theorem~\ref{th:arbitrary} captures
+additional submodule information invisible to
+valuations alone.
+\end{enumerate}
+The results concern labelled rational linear
+systems and the finite modules just specified.
+They do not infer a list of physical coordinates
+from a single unlabelled determinant, or select a
+probability law on infinite systems.
+
+\paragraph{Background and checks.}
+The inverse formula for a sum in
+Section~\ref{sec:scalar} is the usual
+Sherman--Morrison--Woodbury formula. The argument
+with cycle signs in Section~\ref{sec:copies}
+is the classical symmetric principal-minor
+argument, as in G.~M.~Engel and H.~Schneider,
+\emph{Matrices diagonally similar to a symmetric
+matrix}, Linear Algebra Appl.\ \textbf{29}
+(1980), 131--138. Both arguments are included.
+The original finite equations are credited at
+the start of Section~\ref{sec:old}. For independent
+checks of the distinction between the two kinds
+of minimality, and the rank hypothesis on the
+earlier pair reconstruction, see \kraudit{}.
+The exact old-coordinate calculation is reproducible
+using Python and SymPy with
+\texttt{smith\_normal\_decomp} in \krcheck{}.
+The proofs of the sharp bounds use the displayed
+families of arbitrary size.
+\end{document}
