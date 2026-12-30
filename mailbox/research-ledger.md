@@ -5,7 +5,7 @@
 
 ### 30 December 2026 · Conditional observations on integer vectors
 
-[AP-007.34x8j and 34x8j1](../research/foundations-rebuild/joint-integral-observations.md) are author proofs with exact replays, pending independent review. The first uses fixed rational kernels, modulus and moment order. The second keeps the two original CP397 metrics and the correlations involving their four-output kernels. Its minimum over any number of copies preserves the full forward graph, with one additional real direction per copy. Recovering both individual least lifts on every matching joint fiber requires a different comparison. Neither result transfers the full signed sixteen-letter system.
+[AP-007.34x8j through 34x8j3](../research/foundations-rebuild/joint-integral-observations.md) are author proofs with exact replays, pending independent review. The finite construction fixes a list of observations, modulus and moment order. On the original 168 coordinates the separate least lifts at minimum cost need 74 real directions per copy. Both lifts on matching joint observations need 75 with the same four-output kernel correlations. A finite lift at one modulus forces this dimension, and the optimal remaining determinant has degree thirteen per copy. The general comparison gives a rational support criterion in terms of a quadratic form. The full signed sixteen-letter system remains open.
 
 ### Same-witness comparison beyond two cuts
 

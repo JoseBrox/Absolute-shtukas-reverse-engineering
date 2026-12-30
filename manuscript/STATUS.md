@@ -4,7 +4,7 @@
 
 **Current first priority: open.** See the [common comparison on the original sixteen letters](../MASTER_PLAN.md#sixteen-letter-foundation) for the proved overlap, missing mixed comparisons, and acceptance criteria. The original harmonic rational comparison remains a separate open problem. Finite tests, results for modified flags and independent arithmetic theorems do not establish this priority unless a comparison to the original objects is proved.
 
-**New author proofs, pending independent review.** [AP-007.34x8j and 34x8j1](../research/foundations-rebuild/joint-integral-observations.md) give exact conditional moments on lattice fibers and a minimum degree for two systems on 168 coordinates under specified correlations. The finite graph is available. The individual least representatives on the two sides can still disagree on common exact values.
+**New author proofs, pending independent review.** [AP-007.34x8j through 34x8j3](../research/foundations-rebuild/joint-integral-observations.md) give exact conditional moments on lattice fibers and a general criterion for keeping both least representatives on a matching joint observation. On two systems on 168 coordinates the sharp dimension rises from 74 per copy at the separate minimum to 75 for the joint problem with both marginal metrics and all kernel correlations fixed. Both degree formulas allow arbitrary coupling between copies. These results do not give the full native signed comparison.
 
 **Separate AP-007 proof record.** The [companion manuscript](foundations-rebuild.md) and its [track ledger](../mailbox/research-ledger.md#ap-007-rebuild) record the geometric rebuild without changing the status of the native marked and arithmetic claims below.
 

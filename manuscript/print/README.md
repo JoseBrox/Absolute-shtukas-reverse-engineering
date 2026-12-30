@@ -21,7 +21,7 @@ The later [CP397 observer-probe check (G2820)](https://github.com/JoseBrox/Absol
 
 ## Equation-first supplements awaiting independent review
 
-- [Conditional observations on integer vectors](../../research/foundations-rebuild/joint-integral-observations.md) links the two complete proofs, TeX sources and exact checks for AP-007.34x8j and 34x8j1. These give the finite construction and the sharp degree under the stated correlation constraints on the 168 original coordinates. They are separate from the proof order of both editions.
+- [Conditional observations on integer vectors](../../research/foundations-rebuild/joint-integral-observations.md) links four complete proofs, TeX sources and exact checks for AP-007.34x8j through 34x8j3. They give the finite construction, the general criterion for simultaneous least lifts and the exact degrees for separate and joint observations of the 168 original coordinates. They are separate from the proof order of both editions.
 
 ## Standalone equation-first supplements
 

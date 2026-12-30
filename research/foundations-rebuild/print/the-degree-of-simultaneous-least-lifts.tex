@@ -1,0 +1,1724 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.103}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Simultaneous least lifts}
+\newcommand{\kibase}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a4a9b52bbcce45dede9d9bf29f432b48c34a4bfa/research/foundations-rebuild/print/the-least-degree-for-two-marked-systems-of-equations.pdf}{\textup{AP-007.34x8j1}}}
+\newcommand{\kgbase}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/03c93829c1318daa512d77ed41863cb09bf7258d/research/foundations-rebuild/print/recovering-least-lifts-from-joint-observations.pdf}{\textup{AP-007.34x8j2}}}
+\newcommand{\kxD}{\mathcal D}
+\newcommand{\kxS}{\mathcal S}
+\newcommand{\kxh}{\mathrm h}
+\newcommand{\kxref}{\mathrm{ref}}
+\newcommand{\kxmax}{\mathrm{max}}
+\newcommand{\kxo}{\mathrm{o}}
+\newcommand{\kxdet}{\operatorname{pdet}}
+\newcommand{\kxvol}{\operatorname{covol}}
+\newcommand{\kxcov}{\operatorname{Cov}}
+\newcommand{\kxdist}{\operatorname{dist}}
+
+\hypersetup{pdftitle={The degree of simultaneous least lifts},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j3}{The degree of simultaneous least lifts}{
+We compute a sharp log covolume on two systems
+defined on the same 168 integer coordinates.
+We require every prescribed residue pair at
+two and seven, the two original marginal
+metrics and both least real lifts as conditional
+means at each matching pair of values. Keeping
+all correlations involving either kernel
+forces exactly two more real directions per
+copy than projecting a single ambient Gaussian.
+One integral test forces this dimension. The
+optimal remaining covariance is unique. Its
+determinant per copy is algebraic of degree
+thirteen, so equal finite weights approach the
+minimum without attaining it. We also allow
+the kernel contribution to vary by a matrix
+on the copies. An exact product formula holds
+even for unequal singular values and arbitrary
+coupling of the other directions. The limiting
+degree jumps when a singular value becomes
+zero. Removing the entire contribution is
+necessary and sufficient to recover both
+conditional covariances as well as both means.}
+
+\paragraph{The distinction.}
+An observer may know just the first list of
+four values. A second observer may know the
+other list. Giving each observer both lists
+can change each conditional mean, even when
+the values agree exactly. In \kibase{},
+Proposition~18, a common integral vector
+exhibits the failure at the minimum for the
+separate problem. We keep the original
+records and ask how much it costs to give
+both answers at once.
+
+\paragraph{Results.}
+The support is determined in
+Section~\ref{sec:full}. Theorem~\ref{th:result}
+states the degree formula. Its real part uses
+only the one-sided construction of
+\kgbase{} and the eigenvalue comparison in
+Sections~\ref{sec:reduce}--\ref{sec:product}.
+Section~\ref{sec:irr} gives a short
+irreducibility certificate.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lc@{}}
+ \textbf{Conditions on a single copy}
+       &\textbf{Real dimension}\\[2pt]\hline
+ Original joint projection, only part of the graph &73\\
+ Full graph, least lifts on separate observations at minimum cost &74\\
+ Full graph, both least lifts on a matching observation &75
+\end{tabular}
+\end{center}
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The integer records}\label{sec:records}
+
+The example is called CP397 in this project.
+We recall the data so that the measurements
+and their domains are fixed throughout.
+See \kibase{}, Sections~4--9, for the original
+source links and the integer calculations used
+below. Write $t$ for a permutation of $0123$,
+called a tag. Its first digit $i$ is its site.
+The unit coordinates of $\R^{168}$ consist
+of one $x_t$ and six additional coordinates
+$(t,j,l)$ per tag, where $j\ne i$ and $l=0,1$.
+Use sites modulo four. In the second system
+the additional coordinates are
+\[
+  \begin{array}{c|cc}
+     &0&1\\\hline
+     j=i+1&x_t&x_t\\
+     j=i-1&x_t&0\\
+     j=i+2&\text{free}&\text{free}.
+  \end{array}
+\]
+The first system sets the second entry in
+the first row to zero at site three. Thus
+there are $24$ tag variables and $48$ free
+variables in either system.
+
+Let $X_i$ be the sum of the six tags at site
+$i$ and $X=(X_0,\ldots,X_3)^\mathsf T$. Call
+these the aggregates. Write $p_i$ for the
+values of the tags $0123,1023,2013,3012$,
+respectively. On the other five tags at each
+site, in lexicographic order, take rows of
+contrast coefficients
+\begin{equation}\label{eq:contrast}
+ (r_t)=
+ \begin{pmatrix}
+ 184&-184&204&-204&0\\
+ 220&-220&220&-220&0\\
+ 0&0&0&0&0\\
+ 9&-9&0&0&0
+ \end{pmatrix}.
+\end{equation}
+Set the other $r_t$ to zero. Use the same
+five equations on both sides, with
+$c=(153,18,-21,36)$,
+\begin{equation}\label{eq:pins}
+ p_0=0,\quad p_1=(2X_1+X_2)/85,\quad
+ p_2=-2p_1,\quad p_3=-5p_1/3,\quad
+             \sum_t r_t x_t=c X .
+\end{equation}
+Let $\kxD$ be the resulting rank $67$ lattice
+in the $72$ variables. Write $i_7,i_{15}$
+for its two embeddings into the original
+coordinates, $U,V$ for their real spans
+and $\Lambda=i_7\kxD\oplus i_{15}\kxD$.
+The image $X(\kxD)$ consists of the integer
+lists with $255\mid2X_1+X_2$. After the pins
+and sums are fixed, the last equation can be
+adjusted by differences with coefficients
+$184$ and $9$, which are coprime.
+
+\Needspace{8\baselineskip}
+\ntitle{The matching and the finite experiment}\label{sec:graph}
+
+Read the sum of all the additional coordinates
+on each unordered edge $\{i,i+1\}$, using both
+orientations. On a pair $(i_7 x,i_{15}y)$
+write $X=X(x)$ and $Y=X(y)$. The two readings
+are $B_1X$ and $B_2Y$, where
+\[
+ B_j=\begin{pmatrix}
+ 2&1&0&0\\0&2&1&0\\0&0&2&1\\1&0&0&j
+ \end{pmatrix},
+ \qquad\det B_1=7,\quad\det B_2=15 .
+\]
+The readings agree exactly when
+\begin{equation}\label{eq:match}
+ Y=T_* X,\qquad
+ T_*=B_2^{-1}B_1=I+h_0 e_3^\mathsf T/15,\qquad
+ h_0=(1,-2,4,-8)^\mathsf T .
+\end{equation}
+Here $e_i$ are the unit coordinate columns
+numbered from zero and $e_3^\mathsf T$ in this
+formula extracts the last coordinate.
+
+Set $R=\Z_{(2)}\cap\Z_{(7)}$, the rationals
+with denominator coprime to $14$. Take
+$M=2^v7^d$, $v\ge0$, $d\ge1$. On the actual
+$67$ independent directions prescribe the graph
+\begin{equation}\label{eq:graph}
+     y\equiv x+wX_3(x)/15\bmod M,\qquad
+     w\in\kxD\otimes R,\qquad X(w)=h_0 .
+\end{equation}
+The map has determinant $7/15$. It fixes the
+common physical subspace where all site-three
+tags vanish. On that intersection the aggregates
+are $(4a,b,-2b,0)$ with $a,b\in\Z$ by
+\kibase{}, equation~(5.3). The factor four
+here and the index seven of the first reading
+over $R$ are retained.
+
+Use $N\ge1$ copies and the product graph.
+We require the graph classes to occur and
+the intrinsic kernel tests of \kibase{},
+Theorem~1, for the following observations.
+\begin{enumerate}
+\item All linear maps with rational kernel on
+the aggregate pairs of the $N$ copies.
+\item The same maps together with either whole
+endpoint in any chosen copies, with the choice
+of side allowed to vary.
+\end{enumerate}
+For clarity, let $r$ be reduction modulo $M$
+on $\Lambda^N$, let $\mathcal C$ be the graph
+subgroup, and let $\mathcal T$ be the rational
+support of the candidate covariance. Put
+\[
+        L=\Lambda^N\cap\mathcal T\cap r^{-1}(\mathcal C).
+\]
+For an observation $O$, take $\bar O$ to be
+reduction in $O\Lambda^N$ modulo $M O\Lambda^N$,
+restricted to $\mathcal C$. The tests are
+\begin{equation}\label{eq:tests}
+   r(L)=\mathcal C,\qquad r(L\cap\ker O)=\ker\bar O .
+\end{equation}
+These are subgroup requirements. For any
+chosen finite list and moment order at least
+two they give one finite experiment on the
+integer records at each sufficiently large
+scale. The residues are uniform, and the scaled
+moments in each class and on each occupied
+fiber agree exactly with the corresponding
+joint Gaussian conditional moments, with
+uniform probabilities among compatible
+classes in each fiber.
+
+\Needspace{8\baselineskip}
+\ntitle{The two metrics after fixing the kernels}\label{sec:spaces}
+
+Write $U_{\kxh},V_{\kxh}$ for the kernels of
+the four readings, $W=U\cap V$ and
+$W_{\kxh}=U_{\kxh}\cap V_{\kxh}$. Their
+dimensions are $63,63,61,59$, respectively.
+By \kibase{}, equations~(8.3) and Theorem~6,
+one can choose $w$ in \eqref{eq:graph} with
+\[
+ P_W i_{15}w=(106/5)P_W f_3 ,
+\]
+where $f_3$ represents the fourth sum of
+additional coordinates in the ambient space.
+Fix this choice for attainment. All the
+finite tests pass on the space where the two
+projections to $W$ differ by a multiple of
+$P_W f_3$. Hence they also pass on the larger
+space
+\begin{equation}\label{eq:max}
+ \kxS_{\kxmax}=\{(\xi,\zeta)\in U\oplus V:
+                    P_{W_{\kxh}}\xi=P_{W_{\kxh}}\zeta\}
+\end{equation}
+and on its direct sums. Indeed enlargement
+retains every exact lift. Our lower bounds
+apply to any $w$ in \eqref{eq:graph}.
+
+Use $H=U_{\kxh}+V_{\kxh}$,
+$D_0=(U+V)\ominus H$, $A=P_{D_0}U$,
+$B=P_{D_0}V$ as in \kgbase{}, Lemma~1.
+They have dimensions $67,6,4,4$.
+There is an isomorphism
+\begin{equation}\label{eq:Phi}
+ \Phi:H\oplus A\oplus B\to\kxS_{\kxmax},
+ \qquad
+ (h,a,b_0)\longmapsto(P_U(h+a),P_V(h+b_0)).
+\end{equation}
+The kernel projections of the two records
+determine $h$. All stars
+on operators between Euclidean spaces below
+use their indicated metrics. The symbol
+$\mathsf T$ on a matrix denotes ordinary
+transpose.
+
+For $j=3,4$ let $G_j$ be the Gram matrix of
+the least lift of the aggregates for weights
+$(4,4,4,j)$ at the four sites. Write
+$G=G_3$ and $F=G_4$. By minimizing first on
+the five unpinned positions at each site one
+gets
+\begin{align}
+ X^\mathsf T G_j X
+  &=\sum_{i=0}^3 w_i\left(p_i^2+
+                           \frac{(X_i-p_i)^2}{5}\right)
+                 +\frac{(cX)^2}{K_j},&
+ K_j&=86136+162/j ,                               \label{eq:G}
+\end{align}
+where $w_i$ are the indicated weights.
+The last term comes from the contrast equation.
+On the zero-sum subspaces its squared dual
+norm is $344544/4+162/j$ by \eqref{eq:contrast}.
+
+In $D_0$ the space $A$ is the least-lift
+space for the first system with coordinates
+$X$ and metric $G$. The remaining two
+directions are the pin and the sum of the
+other five entries on the six changed axes.
+In these coordinates $B$ is the graph of
+$J$ with metric $C$ given by
+\begin{equation}\label{eq:C}
+   JX=(p_3,X_3-p_3)^\mathsf T,\qquad
+   C=G+J^\mathsf T \diag(1,1/5)J .
+\end{equation}
+Indeed $H$ is the orthogonal sum of $U_{\kxh}$
+and the four extra contrasts on those axes
+with pin zero and sum zero. This also follows
+from \kibase{}, equation~(11.1).
+By \eqref{eq:G},
+\begin{equation}\label{eq:rank}
+    F=C+\alpha c^\mathsf T c,\qquad
+    \alpha=1/K_4-1/K_3=3/1650567230 .
+\end{equation}
+
+\Needspace{8\baselineskip}
+\ntitle{The single contribution from the kernels}\label{sec:t}
+
+The distinction between $C$ and $F$ will
+control the entire answer. Put
+\begin{align}
+    r_0&=C^{-1}c^\mathsf T,\qquad
+    \gamma=\|r_0\|_C^2=488605507650/21016501,\qquad
+    e=r_0/\sqrt\gamma ,                                      \notag\\
+    \varepsilon&=\alpha\gamma=51020415/1207418998951 .
+                                                            \label{eq:e}
+\end{align}
+We identify $B$ with $\R^4$ in the coordinates
+of \eqref{eq:C}. Thus $e$ is a unit vector
+and $r_0^* z=cz$ in that metric.
+
+\begin{lemma}\label{lem:t}
+There is a linear form $\tau$ on $H$, of
+squared dual norm $\alpha$, such that the
+aggregates of \eqref{eq:Phi} satisfy
+\begin{equation}\label{eq:obs}
+        X=a,\qquad FY=Cb_0+c^\mathsf T\tau(h) .
+\end{equation}
+This form annihilates $V_{\kxh}$.
+\end{lemma}
+
+\begin{proof}
+The first identity follows from $A\subset U$
+and $A\perp H$. For the second, pair the
+second record with the least lift $v_z\in V$
+of aggregates $z$. Its projection on $D_0$
+is the vector $(z,Jz)$ in the graph description
+of $B$. Indeed the first part of the record
+with the extra axes deleted has aggregates
+$z$, and the extra axes give the stipulated
+pin and sum. Its squared norm in $D_0$ is
+$z^\mathsf T C z$, while $\|v_z\|^2=z^\mathsf T F z$.
+Hence the Gram matrix of $z\mapsto P_H v_z$
+is $\alpha c^\mathsf T c$. Write
+$P_H v_z=(cz)u$ for a fixed $u\in H$ with
+$\|u\|^2=\alpha$. Since $v_z$ is perpendicular
+to $V_{\kxh}\subset H$, so is $u$. Pairing
+$v_z$ with $P_V(h+b_0)$ gives
+\[
+     z^\mathsf T F Y=z^\mathsf T C b_0+(c z)\langle u,h\rangle .
+\]
+This proves the claim with $\tau(h)=\langle u,h\rangle$.
+\end{proof}
+
+Define the new coordinates of the second
+reading and the matching operator by
+\begin{equation}\label{eq:S}
+        Y'=C^{-1}F Y,\qquad S=C^{-1}F T_*:A\to B .
+\end{equation}
+The observed pair is now
+\[
+             (a,b_0+\sqrt{\varepsilon}\,e\,t),
+                 \qquad t=\tau(h)/\sqrt\alpha .
+\]
+The match is $Y'=S a$. For standard $h$,
+$t$ has variance one. In particular $b_0$
+is the coordinate in $\Phi^{-1}$ and can
+differ from $Y'$ even though both are
+described by four numbers in $B$.
+
+\Needspace{8\baselineskip}
+\ntitle{An integral test using only a difference}\label{sec:int}
+
+The observation $\Delta=B_2Y-B_1X$ has
+intrinsic residue zero on the whole graph.
+Indeed \eqref{eq:graph} gives exactly matched
+lifts over $R$. Reduction of an integer lattice
+modulo $M$ is unchanged by tensoring with $R$.
+Thus the second test in \eqref{eq:tests} for
+$\Delta$ asks that each prescribed class have
+an exactly matched lift. We will use just
+$N$ such classes.
+
+\begin{lemma}\label{lem:int}
+On $\Lambda\cap\kxS_{\kxmax}$, the form $\tau(h)$
+takes values integral at seven, and $2\tau(h)$
+is integral at two. In $N$ copies there are
+$N$ graph classes such that in \emph{any}
+selection of representatives in
+$\Lambda^N\cap\kxS_{\kxmax}^N$, their vectors
+$(t_1,\ldots,t_N)$ span $\R^N$.
+\end{lemma}
+
+\begin{proof}
+Write a pair in shared coordinates as
+$(x,x+k)$ with $x,k\in\kxD$. For the diagonal
+pair $(x,x)$, project $i_{15}x$ onto $U,V$.
+This gives the pair in physical coordinates,
+because the changed axes are perpendicular
+to $U$. Its $D_0$ component is $(X(x),JX(x))$,
+so in \eqref{eq:Phi} the coordinate $b_0$
+is $X(x)$.
+
+For the pair $(0,k)$ we have
+$P_W i_{15}k\perp W_{\kxh}$. On the unpinned
+positions of sites zero through two, the
+entries of $k$ at each site are a constant
+plus $r_t B_k/4$ with $B_k\in\Z$.
+Indeed they annihilate the simultaneous
+kernel of the three sums and the contrast.
+The contrast differences have greatest common
+divisor four and each site has a zero entry
+in the contrast row. This is the description
+in \kibase{}, Section~7.
+
+For this pair the $h$ coordinate belongs
+to the four extra contrast directions since
+the first record vanishes. Pair the second
+record with the following held lift of aggregates
+$z$. Use the pins and means, add $r_t(cz)/344544$
+on sites zero through two, and use zero free
+coordinates. This satisfies \eqref{eq:pins},
+annihilates the four extra contrasts and projects
+to $(z,Jz)$ on $D_0$. Consequently the $b_0$
+coordinate of this pair satisfies
+\[
+           C b_0=(F-c^\mathsf T c/K_4) X(k)+c^\mathsf T B_k .
+\]
+This is also \kibase{}, equation~(16.2).
+Adding the diagonal pair and using
+\eqref{eq:obs} gives the useful identity
+\begin{equation}\label{eq:int}
+       \tau(h)=\alpha cX(x)+cX(k)/K_4-B_k .
+\end{equation}
+The denominators imply the integrality assertions.
+
+Choose $x\in\kxD$ with $X(x)=e_0$. The diagonal
+pair is a graph class for every allowed $w$.
+Here $\tau(h)=153\alpha$ is a unit at seven.
+Use this pair in one copy at a time and zero
+in the others. Any other representatives
+differ by $M$ times vectors of
+$\Lambda^N\cap\kxS_{\kxmax}^N$, by primitivity.
+The determinant of the matrix of the
+$\tau$ values is still a unit at seven. Scaling its columns
+by $1/\sqrt\alpha$ gives the assertion about $t$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Which correlations may vary}\label{sec:model}
+
+A comparison is a centered joint Gaussian
+on the records, with rational support, the
+prescribed finite tests and both original
+marginals $I_{U^N},I_{V^N}$. It must recover
+the two least lifts at every matching pair
+of real values. Precisely, the aggregate
+pair $(X,T_*X)$ must be available on the
+support for every $X$, and the two means
+given this pair must be the individual least
+representatives. Here and below a fixed
+one-copy operator on a direct sum acts in
+each copy unless otherwise indicated.
+By \kgbase{}, Section~3, the mean condition
+is that the conditional mean of $h$ be zero.
+
+First keep every covariance involving an
+element of $U_{\kxh}^N$ or $V_{\kxh}^N$,
+as for projections of a single standard
+ambient Gaussian in each copy. By
+\kibase{}, Lemma~8, in \eqref{eq:Phi} this
+fixes $h$ standard and independent of $(a,b_0)$,
+whose two marginal covariances are identities.
+Every contraction from $A^N$ to $B^N$ is
+allowed as their cross-covariance. No separation
+of the copies is assumed.
+
+We shall solve a larger family of problems at
+the same time. Let $E:\R^N\to B^N$ include
+the unit vector $e$ in each copy, and use $t$
+for the vector of the $N$ forms in
+Section~\ref{sec:t}. Choose a real matrix
+$L_0$ of size $N$. Permit the contribution
+from $h$ to the second observation to be
+$E L_0 t$. More explicitly, set
+\begin{align}
+  b_0&=b+E(L_0-\sqrt\varepsilon I)t ,
+       & (X,Y')&=(a,b+E L_0 t),                       \label{eq:shear}\\
+  \kxcov(h)&=I_{H^N},&
+  \kxcov(a)&=I_{A^N},                                 \notag\\
+  \kxcov(b)&=H_b=I_{B^N}
+                    +E(\varepsilon I-L_0 L_0^*)E^* .   \label{eq:H}
+\end{align}
+Require $h$ independent of $(a,b)$ and allow
+any cross-covariance between $a,b$ consistent
+with positivity. We use $H_b$ for a covariance,
+distinct from the space $H$. The original
+kernel constraints are exactly the case
+$L_0=\sqrt\varepsilon I$.
+
+The transformation \eqref{eq:shear} has
+determinant one from $(h,a,b)$ to $(h,a,b_0)$.
+It changes no record in the definition of the
+lattice or of the finite graph. Both marginal
+metrics are preserved. Indeed the kernel
+components are unchanged, $Y'$ has covariance
+$I+\varepsilon EE^*$ as before, and the form
+$t$ vanishes on $V_{\kxh}^N$ by Lemma~\ref{lem:t}.
+Thus $Y'$ is independent of its own kernel
+component. In the first system $a$ is
+independent of $h$. The only changes involving
+a kernel occur between the first kernel and
+the indicated directions of the second reading.
+
+The operator $H_b$ must be positive definite.
+Otherwise $b$ lies in its proper image, whereas
+the required means give $(0,x,Sx)$ on the
+support in the $(h,a,b)$ coordinates for all
+$x$, and $S$ is invertible. This condition
+is precisely $\|L_0\|<\sqrt{1+\varepsilon}$.
+
+\Needspace{8\baselineskip}
+\ntitle{The support is forced}\label{sec:full}
+
+In the metrics $G,C$ of \eqref{eq:G}--\eqref{eq:C}
+form the one-copy operators
+\begin{equation}\label{eq:D}
+       S^*=G^{-1}S^\mathsf T C,\qquad
+       T=SS^*,\qquad D=I_B-T .
+\end{equation}
+We will use two rational sign calculations.
+The consecutive pivots of $C D$ without
+permutation are in
+\[
+  (-.001,-.0009),\quad(-.004,-.003),\quad
+  (-.006,-.005),\quad(.80,.82).
+\]
+Also
+\begin{equation}\label{eq:inv}
+  1+\varepsilon e^*D^{-1}e
+      =1+\alpha cD^{-1}r_0=1207470019366/2414889018317 .
+\end{equation}
+In particular $D$ has one positive and three
+negative directions. So does $D+\beta ee^*$
+for every $\beta\le\varepsilon$. Indeed
+$e^*D^{-1}e<0$, and the determinant along
+this interval is $\det D$ times the positive
+quantity $1+\beta e^*D^{-1}e$.
+Section~\ref{sec:checks} gives the arithmetic
+for reproducing the constants.
+
+\begin{theorem}\label{th:full}
+Every comparison in Section~\ref{sec:model}
+has support $\kxS_{\kxmax}^N$ of dimension $75N$.
+For invertible $L_0$, the one lifting test
+for $\Delta$ in Section~\ref{sec:int} suffices
+in place of all the finite tests.
+\end{theorem}
+
+\begin{proof}
+Every equation on the support of $(a,b)$
+vanishes on $(x,Sx)$ for all $x$. It is
+therefore of the form
+\[
+                         d^*(b-Sa)=0 .
+\]
+On exactly matched pairs we have
+$d^* E L_0 t=0$. Lemma~\ref{lem:int} gives
+$L_0^*E^* d=0$. Thus the equation holds on
+the actual aggregate lists as $d^*(Y'-S X)=0$.
+This also proves that the whole contribution
+$(0,E L_0 t)$ lies in the support of $(a,b)$.
+
+If $L_0$ is invertible, put the second
+residual in unit covariance coordinates by
+applying $H_b^{-1/2}$. The matching becomes
+$H_b^{-1/2}S$ and the new symmetric form is
+congruent to $H_b-T$. An orthogonal change of
+basis on the copy indices diagonalizes
+$L_0 L_0^*$. Hence $H_b-T$ is a sum of $N$
+forms $D+\beta ee^*$ with $\beta\le\varepsilon$.
+It has positive index $N$ and no radical.
+The contribution from the kernels has rank
+$N$. Theorem~7 of \kgbase{} therefore forces
+full residual support. The hypothesis on
+possible kernel contributions in that theorem
+was proved in the first paragraph.
+
+In general the aggregate tests imply that the
+image of the support in the two aggregate
+lists is all of $\R^{8N}$. Here is the short
+argument from \kibase{}, Lemma~10. Let $v$
+be $(e_0,e_0)$ in the first copy and zero
+elsewhere. Use the $8N$ lines generated by
+$v$ and by $v+M e_j$ for every coordinate
+except the first, now in the combined list.
+For each line, take a rational observation
+with that kernel. The fixed graph class with
+aggregate residue $v$ gives zero intrinsic
+residue for each observation because
+$X(\kxD\otimes R)=R^4$ and the displayed
+line generators agree modulo $M$. By
+\eqref{eq:tests} the image of the support
+contains a nonzero vector on each line. These
+lines span. Thus $d^*(Y'-SX)=0$ requires $d=0$.
+
+In both cases the independent $h$ directions
+are all present. The isomorphism \eqref{eq:Phi}
+and shear \eqref{eq:shear} give the assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic part of the degree}\label{sec:degree}
+
+For a joint law with covariance $\Sigma$ define
+its degree at the graph by
+\[
+          f_M=\log\kxvol(L)-\tfrac12\log\kxdet\Sigma .
+\]
+Here $L$ is the support lattice with the graph
+congruence from Section~\ref{sec:graph},
+$\kxdet$ multiplies the positive eigenvalues,
+and covolume uses the Euclidean metric on the
+support. This is log covolume in the inverse
+covariance metric. Transporting both the
+lattice and the covariance by an isomorphism
+preserves the answer.
+
+For reference let $\Sigma_0$ be the one-copy
+covariance obtained by projecting one standard
+ambient Gaussian, and $\kxS_0$ its support,
+of dimension $73$. The two projections agree
+on all of $W$. Write
+\[
+  g=\gcd(M,106),\qquad
+  f_{\kxref}(M)=\log\kxvol(\Lambda\cap\kxS_0)
+       -\tfrac12\log\kxdet\Sigma_0+7\log M-\log g .
+\]
+This reference counts only the fraction $g/M$
+of the graph that can be used on $\kxS_0$,
+as proved in \kibase{}, Proposition~5.
+The separate minimum in that paper has
+support of dimension $74$ per copy. Neither
+of those dimensions suffices for the present
+problem with the original kernel correlations.
+
+Let $\nu$ be the determinant of the covariance
+of $(a,b)$ in the Euclidean metrics $G,C$.
+We use two constants
+\begin{equation}\label{eq:const}
+            \theta=\frac{114920}{31027},\qquad
+            \delta=\frac{775675}{1345056064}.
+\end{equation}
+\begin{proposition}\label{prop:vol}
+Every comparison satisfies
+\begin{equation}\label{eq:volume}
+     f_M-N f_{\kxref}(M)
+       =N\log(g M)+\frac N2\log(\theta\delta)
+                                      -\tfrac12\log\nu .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the coordinates of \eqref{eq:Phi} the
+lattice on $\kxS_{\kxmax}$ has squared
+covolume $\theta/4$ times that on $\kxS_0$,
+by \kibase{}, equation~(17.3). This uses
+the actual projected lattice of the differences.
+The positive determinant of the reference
+covariance in the same coordinates is
+$4\delta$, by the two common directions and
+the two remaining singular values in
+\kibase{}, equation~(13.4). The factor on
+the full space is $\nu$ since $h$ has identity
+covariance and the shear has determinant one.
+Finally the prescribed graph has size $M^{67N}$.
+By Theorem~\ref{th:full} and primitivity the
+index on the full support is $M^{8N}$, against
+$(M^7/g)^N$ in the reference. These three
+ratios give \eqref{eq:volume}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The minimum degree}\label{sec:answer}
+
+Only a four-dimensional computation remains.
+The following functions use the single-copy
+operators in \eqref{eq:D}. For $0\le u\le3/20$
+put
+\begin{align}
+  M_u&=T-uD,\qquad
+  w(u)=\frac{1}{e^*M_u^{-1}e},\qquad
+  y(u)=w(u)M_u^{-1}e,                                      \notag\\
+  a(u)&=y(u)^*D y(u),\qquad
+  p(u)=y(u)^*T y(u)=w(u)+u a(u) .                          \label{eq:scalar}
+\end{align}
+The scalar functions $w(u),a(u)$ are
+distinct from the graph vector $w$ and the
+first residual $a$. For each $-1<\beta\le
+\varepsilon$ let $u_\beta$ be the solution
+in this interval with $-\beta<a(u)<1$ of
+\begin{equation}\label{eq:root}
+     (1-\beta-2a(u))p(u)=u(a(u)+\beta)(1-a(u)).
+\end{equation}
+Section~\ref{sec:pencil} proves existence and
+uniqueness. Define
+\begin{equation}\label{eq:factor}
+    a_\beta=a(u_\beta),\qquad
+    m(\beta)=\frac{(a_\beta+\beta)(1-a_\beta)}{p(u_\beta)} .
+\end{equation}
+
+\begin{theorem}\label{th:result}
+Let the positive singular values of $L_0$ be
+$\ell_1,\ldots,\ell_q$, counted with multiplicity.
+A comparison exists for the graph chosen in
+Section~\ref{sec:spaces} if and only if
+$\|L_0\|<\sqrt{1+\varepsilon}$. In that case put
+\[
+       \nu_*=(1+\varepsilon)^{N-q}
+                      \prod_{i=1}^{q}m(\varepsilon-\ell_i^2) .
+\]
+Then the minimum degree is given by
+\begin{equation}\label{eq:min}
+ \boxed{\displaystyle
+   \min(f_M-N f_{\kxref}(M))=
+           N\log(g M)+\frac N2\log(\theta\delta)
+                              -\frac12\log\nu_* .}
+\end{equation}
+For fixed $L_0$ the minimizing joint covariance
+is unique. There is no restriction on the
+other cross-correlations between copies beyond
+the stated marginal and kernel conditions.
+\end{theorem}
+
+In the original problem $L_0=\sqrt\varepsilon I$
+and $\nu_*=\kappa^N$ for
+\begin{equation}\label{eq:knum}
+         \kappa=m(0),\qquad
+              0.28027084344678<\kappa<0.28027084344679 .
+\end{equation}
+At $L_0=0$ the answer instead uses
+$\nu_*=(1+\varepsilon)^N$. Intermediate values
+need both the rank and the positive singular
+values of $L_0$, including arbitrarily small
+ones. A zero direction has its own factor.
+
+\Needspace{8\baselineskip}
+\ntitle{Reduction to a section of a projection}\label{sec:reduce}
+
+From now on assume $H_b>0$. Work in an
+orthogonal basis of the copy indices of the
+two residual lists in which $L_0 L_0^*$ is
+diagonal. Use decreasing order of the $\ell_i$
+so that
+\[
+    \beta_i=\varepsilon-\ell_i^2,\quad
+    -1<\beta_1\le\cdots\le\beta_q<\varepsilon,\qquad
+    B_*=\diag(\beta_1,\ldots,\beta_q) .
+\]
+This change of basis is only used on the
+real determinant. The support lattice and
+its index have already been computed. Write
+$E_1:\R^q\to B^N$ for the columns of $E$ in
+the first $q$ copies and $E_0:\R^{N-q}\to B^N$
+for those in the remaining copies. Then
+\[
+             H_b=I+E_1 B_* E_1^*+\varepsilon E_0 E_0^* .
+\]
+We use the same symbols $T,D$ for the respective
+orthogonal sums.
+
+\begin{lemma}\label{lem:reduce}
+The determinants $\nu$ are bounded above
+by the following expressions as $Z:\R^q\to B^N$
+varies. Each expression is attained by a unique
+covariance for its section. The constraints are
+\begin{align}
+     E_1^* Z&=I_q,\qquad
+     A_* =Z^*(D+\varepsilon E_0 E_0^*) Z,\qquad
+                         -B_*<A_*<I_q .               \label{eq:constraint}
+\end{align}
+The expression is
+\begin{equation}\label{eq:objective}
+       (1+\varepsilon)^{N-q}
+        \frac{\det(A_*+B_*)\,\det(I_q-A_*)}
+             {\det(Z^* T Z)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $b$ in unit covariance coordinates by
+$H_b^{-1/2}$. The second observation becomes
+$H_b^{-1/2}Y'$ and the matching operator is
+$H_b^{-1/2} S$. The contribution from $h$
+has image $\im E_1$. Full support follows
+from Theorem~\ref{th:full}. Use the one-sided
+case of \kgbase{}, Theorem~3, with $Q=E_1$.
+For its section $W_1$ set
+\[
+              Z=H_b^{-1/2} W_1 (I_q+B_*)^{1/2}.
+\]
+The condition $E_1^*W_1=I_q$ is equivalent
+to the first equation of \eqref{eq:constraint}.
+The quadratic form of the section in that
+theorem is
+\begin{align*}
+ W_1^*(I-H_b^{-1/2}T H_b^{-1/2})W_1
+    &=(I_q+B_*)^{-1/2}\, Z^*(H_b-T) Z\, (I_q+B_*)^{-1/2}\\
+    &=(I_q+B_*)^{-1/2}\,(A_*+B_*)\, (I_q+B_*)^{-1/2}.
+\end{align*}
+Its strict bounds by zero and the identity
+give just the remaining inequalities.
+In equation~(7.1) of \kgbase{}, the denominator
+in the new coordinates is
+$\det(Z^*T Z)/\det(I_q+B_*)$. The two numerator
+factors each have the same divisor $\det(I_q+B_*)$.
+Undoing the change of coordinates multiplies
+by $\det H_b=(1+\varepsilon)^{N-q}\det(I_q+B_*)$.
+This proves \eqref{eq:objective}, with attainment
+and uniqueness as stated there.
+\end{proof}
+
+All empty determinants are one. In particular
+this also covers $q=0$, where the maximizing
+residual covariance has zero cross block.
+
+\Needspace{8\baselineskip}
+\ntitle{One inequality for each singular value}\label{sec:pencil}
+
+We first prove the scalar assertion in
+\eqref{eq:root}. The estimates below have
+wide rational margins. By substitution of the
+matrices in Sections~\ref{sec:spaces}
+and~\ref{sec:full},
+\begin{align}
+ T-\tfrac3{20}(D+\varepsilon ee^*)&>0 ,                 \label{eq:end}\\
+ .395<a(0)<.396,\qquad
+             1.054&<a(3/20)<1.055 .                  \label{eq:aend}
+\end{align}
+For \eqref{eq:end} the four unpermuted pivots
+after multiplication on the left by $C$
+lie respectively in $(1.07,1.08)$,
+$(.80,.82)$, $(.93,.94)$ and $(.11,.12)$.
+Since $T>0$, the same positivity holds
+throughout $0\le u\le3/20$. In particular
+$M_u>0$.
+
+\begin{lemma}\label{lem:scalar}
+For every $-1<\beta\le\varepsilon$ the
+parameter $u_\beta$ exists, is unique and
+is strictly positive. For every real $x$,
+\begin{equation}\label{eq:support}
+   (x+\beta)(1-x)=
+      m(\beta)\big(u_\beta x+w(u_\beta)\big)-(x-a_\beta)^2 .
+\end{equation}
+The function $m$ is continuous and strictly
+increasing on $(-1,\varepsilon]$.
+\end{lemma}
+
+\begin{proof}
+The vector $y(u)$ uniquely minimizes $z^*M_u z$
+under $e^*z=1$. The minimum is $w(u)$, so
+$w$ is concave as an infimum of affine functions.
+Differentiating, using $M_u y(u)=w(u)e$ and
+$e^*y'(u)=0$, gives $w'=-a$ and $p'=u a'$.
+In particular $a'\ge0$. In fact $a$ increases
+strictly since it is analytic and its endpoint
+values differ.
+
+Let $H_\beta(u)$ be the left side minus the
+right side of \eqref{eq:root}. On the interval
+$-\beta<a(u)<1$,
+\[
+       H_\beta'(u)=-2a'(u)p(u)-(a(u)+\beta)(1-a(u))<0 .
+\]
+If the left end is zero with $a(0)>-\beta$,
+then $H_\beta(0)>0$ by \eqref{eq:aend} and
+$\varepsilon<1/1000$. Otherwise the value at
+$a=-\beta$ is $(1+\beta)p>0$. At $a=1$
+the value is $-(1+\beta)p<0$. These endpoints
+are available by \eqref{eq:aend}. This proves
+existence, uniqueness and continuity by the
+strict derivative. The two sides of
+\eqref{eq:support} have equal value and
+derivative at $x=a_\beta$, by \eqref{eq:factor}
+and \eqref{eq:root}, and the same quadratic
+coefficient.
+
+For the monotonicity take $\beta'<\beta$.
+Since $M_{u_\beta}$ has constrained minimum
+$w(u_\beta)$, we have
+\[
+           p(u_{\beta'})\ge
+             u_\beta a_{\beta'}+w(u_\beta).
+\]
+In \eqref{eq:support} take $x=a_{\beta'}$.
+Dividing by $p(u_{\beta'})$ bounds
+$(a_{\beta'}+\beta)(1-a_{\beta'})/p(u_{\beta'})$
+above by $m(\beta)$. This quotient is strictly
+larger than $m(\beta')$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Ordering the eigenvalues on a common section}\label{sec:order}
+
+It is important that the same $Z$ occurs in
+both Gram matrices in \eqref{eq:objective}.
+The following comparison keeps that dependence.
+Write
+\[
+      P_*=Z^*T Z,\qquad
+      c_1\le\cdots\le c_q,\quad d_1\le\cdots\le d_q
+\]
+for the ordered eigenvalues of $A_*$ and $P_*$
+respectively.
+
+\begin{lemma}\label{lem:order}
+For every $u\in[0,3/20]$,
+\begin{align}
+                P_*&\ge u A_*+w(u)I_q,                   \label{eq:matrix}\\
+                d_i&\ge u c_i+w(u)\quad(1\le i\le q).    \label{eq:ordered}
+\end{align}
+For a vector $v\in\R^q$, equality of the
+quadratic forms in \eqref{eq:matrix} holds
+precisely when $Zv$ has components $v_i y(u)$
+in the first $q$ copies and zero in the others.
+\end{lemma}
+
+\begin{proof}
+In each of the first $q$ copies the component
+$z_i$ of $Zv$ has $e^*z_i=v_i$ by
+\eqref{eq:constraint}. Thus
+$z_i^*(T-uD)z_i\ge w(u)v_i^2$, with equality
+only at $v_i y(u)$. In each remaining copy
+the subtracted form includes the further term
+$u\varepsilon ee^*$. The difference there is
+positive definite by \eqref{eq:end}. Summing
+proves \eqref{eq:matrix} and its equality
+condition. Since $u\ge0$, the ordered eigenvalues
+of the right side are $u c_i+w(u)$. The
+min--max principle proves \eqref{eq:ordered}.
+\end{proof}
+
+\begin{lemma}\label{lem:pair}
+If $A_*+B_*>0$ then
+\begin{equation}\label{eq:pair}
+       \det(A_*+B_*)\le
+                      \prod_{i=1}^{q}(c_i+\beta_{q+1-i}).
+\end{equation}
+All factors are positive. Equality requires
+the matrices to commute with eigenvalues
+paired in the indicated opposite orders,
+allowing ties.
+\end{lemma}
+
+\begin{proof}
+The subspace for the lowest $i$ eigenvalues
+of $A_*$ meets that for the lowest $q+1-i$
+of $B_*$ nontrivially. On a common unit
+vector the positive sum is at most the
+indicated factor.
+
+For fixed spectra maximize the determinant
+over orthogonal conjugations of $B_*$ for
+which the sum is positive semidefinite. The
+maximum is positive, hence in the positive
+definite region. Differentiate its logarithm
+along conjugation by $\exp(t X)$ for every
+skew-adjoint $X$. This gives
+$\tr([B_*,(A_*+B_*)^{-1}]X)=0$. The commutator
+is skew-adjoint, so it vanishes. The maximizing
+matrices commute. For $c<c'$ paired with
+$\beta<\beta'$, interchanging the two $\beta$'s
+keeps both sums positive and raises their
+product by $(c'-c)(\beta'-\beta)$. Thus the
+opposite pairing is necessary and attains
+the maximum.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The product formula with unequal singular values}\label{sec:product}
+
+\begin{proof}[Proof of Theorem~\ref{th:result}]
+Necessary positivity of $H_b$ was proved
+in Section~\ref{sec:model}. Take a section
+from Lemma~\ref{lem:reduce}. Put
+$\beta=\beta_{q+1-i}$ for each $i$. Combining
+\eqref{eq:ordered} at $u=u_\beta$ and
+\eqref{eq:support} gives
+\begin{equation}\label{eq:factorwise}
+     (c_i+\beta)(1-c_i)
+          \le m(\beta)d_i-(c_i-a_\beta)^2 .
+\end{equation}
+The left factors are positive by
+Lemma~\ref{lem:pair} and $A_*<I_q$.
+Multiplication and \eqref{eq:pair} yield
+\[
+  \frac{\det(A_*+B_*)\,\det(I_q-A_*)}{\det P_*}
+                       \le\prod_{i=1}^{q}m(\beta_i).
+\]
+There was no assumption that $A_*$ commutes
+with $B_*$ or $P_*$. In particular the
+parameter $u$ could be chosen separately
+for each \emph{ordered} eigenvalue only
+after \eqref{eq:matrix} had been proved for
+the entire matrix.
+
+For equality take the $i$-th column of $Z$
+to equal $y(u_{\beta_i})$ in copy $i$, and
+zero in all others. Then $A_*$ and $P_*$
+are diagonal with respective entries
+$a_{\beta_i},p(u_{\beta_i})$. The constraints
+hold by Lemma~\ref{lem:scalar}, and direct
+substitution in \eqref{eq:objective} gives
+$\nu_*$. The maximizing covariance for that
+section exists by Lemma~\ref{lem:reduce}.
+Its full support passes all finite tests for
+the choice in Section~\ref{sec:spaces}.
+Proposition~\ref{prop:vol} proves \eqref{eq:min}.
+
+For uniqueness, equality in \eqref{eq:pair}
+gives a joint orthonormal eigenbasis of
+$A_*,B_*$. Equality in \eqref{eq:factorwise}
+then gives
+\[
+ c_i=a_{\beta_{q+1-i}},\qquad
+ d_i=u_{\beta_{q+1-i}} c_i+w(u_{\beta_{q+1-i}}).
+\]
+In particular $A_*$ acts by $a_\beta$ on
+each $\beta$-eigenspace of $B_*$. Distinct
+$\beta$ give distinct $a_\beta$. Indeed equal
+$a_\beta$ would give equal $u_\beta$ by
+strict increase of $a(u)$, and for fixed
+$u$ the left side minus the right side of
+\eqref{eq:root} is strictly decreasing in
+$\beta$ in the permitted interval.
+
+Take a unit eigenvector for the smallest $d_i$.
+Equation~\eqref{eq:matrix} with the corresponding
+$u_\beta>0$ forces its $A_*$ value to be the
+smallest $c_i$. Thus it is an eigenvector of
+$A_*$, belongs to the corresponding eigenspace
+of $B_*$ and gives equality in
+\eqref{eq:matrix}. Restrict to its orthogonal
+complement and repeat, using the ordered lists
+with one initial entry removed. This yields
+a common eigenbasis with equality on every
+basis vector. The equality condition of
+Lemma~\ref{lem:order} determines $Z$ on each
+$\beta$-eigenspace, independently of the
+choice of basis within it. These are precisely
+the columns already constructed. Uniqueness
+in Lemma~\ref{lem:reduce} completes the proof.
+\end{proof}
+
+For the original correlations all copies
+have $\beta=0$. After the kernels have been
+conditioned on, the maximizing cross-covariance
+has rank one per copy by \kgbase{},
+equation~(7.2). This is its rank as a map
+between the residual spaces. The change from
+the original ambient projection has larger rank.
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping part of the correlation}\label{sec:change}
+
+Measure the change to the kernel contribution
+by the rank and the operator norm of
+$I-\mathcal B$, where $\mathcal B=L_0/\sqrt\varepsilon$.
+This is a change on the $N$ standardized
+forms $t$, with the common original coefficient
+removed. It does not bound the change in the
+remaining correlations. Define a function
+of the singular value $s$ of $\mathcal B$,
+\begin{equation}\label{eq:gain}
+     b(s)=
+       \begin{cases}
+           1+\varepsilon,&s=0,\\
+           m(\varepsilon(1-s^2)),&
+                   0<s<\sqrt{1+1/\varepsilon}.
+       \end{cases}
+\end{equation}
+By Lemma~\ref{lem:scalar} it decreases strictly
+for positive $s$.
+
+\begin{corollary}\label{cor:jump}
+For $0\le j\le N$ and $0\le\eta\le1$, impose
+$\rank(I-\mathcal B)\le j$ and
+$\|I-\mathcal B\|\le\eta$. The optimal determinant
+is
+\begin{equation}\label{eq:rankcap}
+                   \kappa^{N-j}\, b(1-\eta)^j .
+\end{equation}
+It is attained exactly at
+$\mathcal B=I-\eta P_j$, where $P_j$ is
+any orthogonal projection of rank $j$, with
+the optimal remaining covariance. For $j>0$
+the determinant increases discontinuously
+at $\eta=1$.
+\end{corollary}
+
+\begin{proof}
+First, $m(\varepsilon)<1+\varepsilon$.
+To see this use a single direction $y=y(u_\varepsilon)$
+in \eqref{eq:scalar}. Since $e^*y=1$ and
+$\|e\|=1$ we have
+$p(u_\varepsilon)=\|y\|^2-a_\varepsilon
+\ge1-a_\varepsilon$. Thus
+$m(\varepsilon)\le a_\varepsilon+\varepsilon
+<1+\varepsilon$. Continuity in
+Lemma~\ref{lem:scalar} proves the strict jump
+at zero in \eqref{eq:gain}.
+
+At least $N-j$ singular values of $\mathcal B$
+are at least one, since it is the identity on
+a space of that dimension. All are at least
+$1-\eta$ by the norm bound. Theorem~\ref{th:result}
+and strict decrease give \eqref{eq:rankcap},
+attained by the displayed projections.
+For equality with $\eta>0$ the two singular
+values, with multiplicities, must be $1$ on
+$N-j$ dimensions and $1-\eta$ on $j$ dimensions.
+The fixed space of this contraction is reducing,
+since a fixed unit vector also has to be fixed
+by the adjoint. On its orthogonal complement
+every unit vector $v$ satisfies
+$\|\mathcal B v\|=1-\eta$ and
+$\|v-\mathcal B v\|\le\eta$. Equality in the
+triangle inequality forces
+$\mathcal B v=(1-\eta)v$. The cases $\eta=0$
+or $j=0$ are immediate.
+\end{proof}
+
+This discontinuity has a direct explanation.
+At every nonzero strength a contribution from
+a kernel has to be annihilated in the conditional
+mean at a match. At strength zero the corresponding
+equation disappears. The original covariance
+of the second reading is kept throughout.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{An algebraic number of degree thirteen}\label{sec:irr}
+
+For the original choice $\beta=0$ the parameter
+$u_0$ and $\kappa$ can be specified by rational
+polynomials of low degree. In the coordinates
+of $B$, put
+\[
+  P(u)=\det(T-uD),\qquad
+  Q(u)=c\,\operatorname{adj}(T-uD)\,r_0/\gamma .
+\]
+Then $w=P/Q$. Define
+\begin{equation}\label{eq:poly}
+    U=P Q'-P' Q,\qquad
+    H=(Q^2-2U)P Q-u U^2 .
+\end{equation}
+All coefficients are rational. Since
+$a=-w'=U/Q^2$, at $\beta=0$ equation
+\eqref{eq:root} becomes $(1-2a)w-u a^2=0$.
+Consequently
+\begin{equation}\label{eq:field}
+        H(u_0)=0,\qquad
+             \kappa=(1-2a(u_0))/u_0 .
+\end{equation}
+
+\begin{theorem}\label{th:irr}
+The field generated by $\kappa$ over $\Q$
+has degree thirteen. For every integer $N>0$
+the power $\kappa^N$ is irrational.
+\end{theorem}
+
+\begin{proof}
+The degrees of $P,Q,U$ are at most $4,3,6$,
+so $\deg H\le13$. Reducing the coefficients
+of $P,Q$ modulo $29$ gives
+\[
+ \begin{aligned}
+ P&=-12u^4+13u^3-10u^2+12u-10,\\
+ Q&=-3u^3+4u^2+u-5 .
+ \end{aligned}
+\]
+All denominators are units there. Substitution
+in \eqref{eq:poly} and division by the leading
+coefficient gives
+\begin{align*}
+    \bar H={}&u^{13}+13u^{12}-u^{11}+2u^{10}
+                +8u^9+4u^8+7u^7-2u^6\\
+           &\quad +4u^5-14u^4-13u^3-7u^2-2u-5 .
+\end{align*}
+The two polynomial remainder tests are
+\[
+        u^{29^{13}}=u\bmod\bar H,\qquad
+        \gcd(\bar H,u^{29}-u)=1
+           \quad\text{over }\mathbf F_{29}.
+\]
+They can be performed by thirteen successive
+$29$-th powers with reduction after each.
+Since $13$ is prime, the first test permits
+only distinct irreducible factors of degrees
+one or thirteen. The second excludes degree
+one. Thus $H$ is irreducible over $\Q$ and
+$[\Q(u_0):\Q]=13$.
+
+If $\kappa$ were rational, $u_0$ would annul
+the rational polynomial $Q^2-2U-\kappa u Q^2$,
+of degree at most seven. Its constant term
+is nonzero since $Q(0)\ne0$ and $a(0)<1/2$.
+Therefore $\Q(\kappa)=\Q(u_0)$ by primality
+of the degree.
+
+For the last assertion one needs three
+distinct real embeddings. Here are signs of
+$H$ in the normalization of \eqref{eq:poly}:
+\[
+\begin{array}{c|rrrrrr}
+ u& -13000&-12000&0&1/20&3/4&4/5\\\hline
+ \operatorname{sign} H(u)&-&+&+&-&-&+
+\end{array}
+\]
+This gives three disjoint intervals with real
+roots. The corresponding embeddings send
+$\kappa$ to distinct real numbers, which cannot
+all have the same $N$-th power.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Exact finite weights and approximation}\label{sec:weights}
+
+\begin{corollary}\label{cor:weights}
+For the original kernel correlations no
+uniform multiset on the integer records attains
+\eqref{eq:min}, for any positive number of
+copies or scale, if the second moments are
+required. The degree is the infimum over
+rational covariances satisfying all the same
+linear support and mean requirements. Each
+rational approximation has uniform multiset
+realizations at all sufficiently large integer
+scales, for any fixed finite list of the tests
+and any prescribed moment order.
+\end{corollary}
+
+\begin{proof}
+Every rationally weighted law on the actual
+integer records has rational second moment
+matrix. If its scaled second moments give
+the specified marginals, the squared scale
+is rational. For instance any one free axis
+has scaled second moment one. The entire
+scaled covariance is consequently rational
+when the first moments also agree.
+The inverse of $\Phi$ uses rational maps and
+the metrics $G,C$ are rational. For the
+original correlations $b=b_0$, so $\nu$
+would be rational. This contradicts
+Theorem~\ref{th:irr} at equality.
+
+For approximation first take one copy.
+The minimizing column $y(u_0)$ satisfies
+$e^*y(u_0)=1$. Take rational $u$ tending
+to $u_0$. Then $0<a(u)<1$ for $u$ close
+enough, and the same column formula gives
+a feasible section. Despite the unit
+normalization of $e$, the covariance can
+be chosen rational. In detail let
+\[
+       z=y(u)/a(u),\qquad v=S^*z .
+\]
+The optimum for this section is the operator
+\[
+                K=(z-e)(v^*v)^{-1}v^*
+\]
+by \kgbase{}, equation~(7.2). All three of
+$z,e,v$ are rational vectors divided by
+$\sqrt\gamma$, so that factor cancels.
+Taking direct sums preserves the simultaneous
+mean equations exactly, with determinant
+tending to $\kappa^N$. The full support
+retains every finite test. The uniform
+multiset assertion follows from \kibase{},
+Theorem~1.
+\end{proof}
+
+With arbitrary positive real weights the
+optimal covariance itself is allowed. At
+large scale the finite law then gives precisely
+the required moments on each occupied joint
+fiber. These are statements for a prescribed
+finite list and finite moment order. They do
+not assert that a single finitely supported
+law agrees with a Gaussian on all polynomials.
+
+\Needspace{8\baselineskip}
+\ntitle{Rational changes coupling many copies}\label{sec:approx}
+
+The same approximation is available for
+every rational matrix $\mathcal B=L_0/\sqrt\varepsilon$,
+even when its singular vectors cannot be
+chosen rationally. Here is an explicit
+construction. In a single contributing
+direction write $y=y(u)$ and $a=a(u)$,
+where $-\beta<a<1$. Set
+\begin{equation}\label{eq:Kexplicit}
+       K(u)=(y-a e)(S^*y)^*/p(u):A\longrightarrow B .
+\end{equation}
+This is the cross-covariance in the original
+residual metrics, before making the second
+residual covariance an identity. The expression
+does not contain $\beta$ for fixed $u$.
+Indeed $e^*y=1$ implies
+\[
+  K(u)^*y=S^*y,\qquad
+  \big(I+\beta ee^*-K(u)K(u)^*\big)y=(a+\beta)e .
+\]
+The remaining Schur complement is positive
+definite. It is a rank-one subtraction from
+$I+\beta ee^*>0$, and its determinant is
+$(a+\beta)(1-a)/p(u)>0$ by the rank-one
+determinant identity. These equations give
+the required means. More explicitly, on
+conditioning first on the value of the
+first list, the mean of the hidden contribution
+at a match is zero because
+\[
+      e^*\big(I+\beta ee^*-K(u)K(u)^*\big)^{-1}
+                            (S-K(u))=0 .
+\]
+This follows from the displayed identities
+and is the vanishing regression coefficient
+after the first list has been fixed. The
+column formula at $u=u_\beta$ therefore
+constructs the optimum of Theorem~\ref{th:result}.
+
+\begin{proposition}\label{prop:approx}
+For rational $\mathcal B$ in the permitted
+range, rational joint covariances with exact
+means and the same specified kernel contribution
+approach the minimum. The uniform multiset
+conclusion of Corollary~\ref{cor:weights}
+holds for these approximations.
+\end{proposition}
+
+\begin{proof}
+The entries of $K(u)$ are rational functions
+over $\Q$. Both vectors in the numerator are
+rational functions divided by $\sqrt\gamma$.
+The orthogonal projector onto $\im\mathcal B$
+is rational by the rational Gram formula.
+On this image evaluate a rational-coefficient
+polynomial $g$ on the symmetric matrix
+$\varepsilon(I-\mathcal B\mathcal B^*)$.
+Choose $g(\beta_i)$ arbitrarily close to
+$u_{\beta_i}$ for every distinct active
+eigenvalue, by real interpolation and rational
+approximation of the coefficients. Take the
+errors small enough to preserve the strict
+inequalities. Substitute this matrix of
+parameters into the entries of \eqref{eq:Kexplicit},
+and set the cross-covariance to zero on the
+other copies. The rational functions are
+regular on the finite spectrum under
+consideration. In an orthogonal eigenbasis
+the result is exactly the construction just
+proved, and in the original basis it is rational.
+Finally the shear in \eqref{eq:shear} is rational
+since $\sqrt\varepsilon\,e\,t=r_0\tau(h)$
+on each copy. Apply the integral realization
+as in Corollary~\ref{cor:weights}.
+\end{proof}
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Stability under mixing of copies}\label{sec:stable}
+
+For the original kernel correlations let
+$K_*$ be the direct sum of the maximizing
+operators in \eqref{eq:Kexplicit}. Write
+$\|\cdot\|_2$ for the Hilbert--Schmidt norm,
+the square root of the sum of squared singular
+values, and use $\|\cdot\|$ for the operator
+norm. Let $\mu>0$ be the smallest eigenvalue
+of $T-u_0 D$. The following estimate penalizes
+deviations from the optimum on average even
+when the number of copies grows.
+
+\begin{theorem}\label{th:stability}
+Every permitted cross-covariance $K$ with
+$L_0=\sqrt\varepsilon I$ satisfies
+\[
+  \|K-K_*\|_2^2
+  \ \le\
+  \left(1+\kappa+\frac{(1+2\|S\|)^2}{\mu}\right)
+                        \log\frac{\kappa^N}{\nu} .
+\]
+\end{theorem}
+
+\begin{proof}
+Here $q=N$ and $B_*=0$. Let $Z$ be the section
+associated to the given covariance, and $Z_*$
+the direct sum of the optimizing columns.
+Use $A_*,P_*$ of Sections~\ref{sec:reduce}
+and~\ref{sec:order} for $Z$. Put
+$\Delta Z=Z-Z_*$ and $\Delta A=A_*-a(u_0)I$.
+Completing the square in the entire section
+gives
+\begin{equation}\label{eq:stable}
+ \kappa P_*-A_*(I-A_*)
+    =(\Delta A)^2+\kappa\,\Delta Z^*(T-u_0D)\Delta Z .
+\end{equation}
+Indeed $(T-u_0D)Z_*=w(u_0)E$ and $E^*\Delta Z=0$.
+Apply \eqref{eq:support} to $A_*$ by diagonalization.
+
+Let $K_Z$ be the optimum for this section
+and set $U=S^* Z$. From \kgbase{},
+equation~(7.2),
+\[
+        K_Z=(Z-E A_*)P_*^{-1}U^*,\qquad K U=K_Z U .
+\]
+Hence $KK^*=K_Z K_Z^*+(K-K_Z)(K-K_Z)^*$.
+For positive definite $B\le A$ we use
+\[
+  \log(\det A/\det B)\ge\tr(A^{-1}(A-B)),
+\]
+by the logarithm inequality on the eigenvalues
+of $A^{-1/2} B A^{-1/2}$.
+Apply this first with $A=\kappa P_*$
+and $B=A_*(I-A_*)$, and then with
+$A=I-K_Z K_Z^*$ and $B=I-KK^*$.
+The two determinant ratios multiply to
+$\kappa^N/\nu$ by \eqref{eq:objective}.
+Using \eqref{eq:stable} and $I-K_Z K_Z^*\le I$
+gives
+\begin{equation}\label{eq:three}
+ \log\frac{\kappa^N}{\nu}\ge
+ \frac{\|\Delta A\,P_*^{-1/2}\|_2^2}{\kappa}
+     +\mu\|\Delta Z\,P_*^{-1/2}\|_2^2
+     +\|K-K_Z\|_2^2 .
+\end{equation}
+
+Write $\Pi,\Pi_*$ for projections onto the
+images of $U,U_*=S^*Z_*$. On the image of
+$U$ use the isometry $U P_*^{-1/2}$.
+Subtracting the two prescriptions for
+$K_Z U$ and $K_* U_*$ yields
+\[
+ \|(K_Z-K_*)\Pi\|_2
+    \le (1+\|S\|)\|\Delta Z\,P_*^{-1/2}\|_2
+           +\|\Delta A\,P_*^{-1/2}\|_2 .
+\]
+On the complement, $K_Z$ vanishes and
+$K_*=K_*\Pi_*$. Equal ranks give
+$\|\Pi_*(I-\Pi)\|_2=\|(I-\Pi_*)\Pi\|_2$
+by taking traces. The latter is at most
+$\|S\|\|\Delta Z\,P_*^{-1/2}\|_2$ since
+$(I-\Pi_*)U_*=0$. The triangle inequality
+and Cauchy--Schwarz in \eqref{eq:three}
+prove the claim.
+\end{proof}
+
+Thus if the excess degree per copy tends
+to zero, the mean squared change of the
+cross-covariance from the unique optimum,
+normalized by the number of copies, also
+tends to zero. This includes the correlations
+between different copies.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{A uniform gap from the original projection}\label{sec:gap}
+
+The determinant result gives the best degree.
+There is also a separate obstruction to keeping
+the old correlations arbitrarily close.
+Take $L_0=\sqrt\varepsilon I$. In the residual
+metrics write $K:A^N\to B^N$ for the
+cross-covariance, and $K_{\kxo}=P_B|_A$
+on each copy for the original one.
+Let $A_0=A\cap B$ in $D_0$. In the graph
+coordinates it has inclusion
+\[
+ R_0(z,s)=(z,s,-2s,0)^\mathsf T .
+\]
+Thus $A_0=\ker J$ and it has dimension two.
+On one copy define the positive constants
+\begin{align*}
+ \delta_0&=\text{least positive eigenvalue of } I-K_{\kxo}K_{\kxo}^*,\\
+ a_0&=\|P_{A_0} e\|,\qquad
+ b_0'=\min_{v\in A_0,\ \|v\|=1}
+                \|(S^*-K_{\kxo}^*)v\|,\qquad
+ C_0'=\|S^*-K_{\kxo}^*\|.
+\end{align*}
+The first operator has kernel $A_0$ by the
+equality condition for orthogonal projection.
+Also $cR_0=(153,60)$ gives $a_0>0$.
+The restriction defining $b_0'$ is injective:
+its pairing with $A$ is represented by
+$R_0^\mathsf T(F T_*-G)$, of rank two by
+\kibase{}, Proposition~18. All these estimates
+are unchanged on orthogonal sums.
+
+\begin{proposition}\label{prop:gap}
+For every comparison with the original kernel
+correlations,
+\[
+  \rank(K-K_{\kxo})\ge2N,\qquad
+  \|K-K_{\kxo}\|\ge
+   \frac{b_0'}{1+2(C_0'+b_0')(1+1/a_0)/\delta_0}.
+\]
+\end{proposition}
+
+\begin{proof}
+The contraction $K$ is strict by
+Theorem~\ref{th:full}. Hence its difference
+from $K_{\kxo}$ is injective on the original
+isometric subspace of dimension $2N$.
+Take a column $e_i$ of $E$. The equations in
+\kgbase{}, Section~6, give
+\[
+       z=(I-KK^*)^{-1}e_i,\qquad
+                      (S^*-K^*)z=0 .
+\]
+Indeed $K^*z=S^*z$ and $K S^*z=z-e_i$
+are the two prescriptions there. Put
+$\xi=\|K-K_{\kxo}\|$. Since
+$\|KK^*-K_{\kxo}K_{\kxo}^*\|\le2\xi$,
+projection onto $A_0^N$ gives
+$a_0\le 2\xi\|z\|$. On the perpendicular
+space the original positive operator is at
+least $\delta_0 I$. Thus for $v=z/\|z\|$,
+\[
+  d=\kxdist(v,A_0^N)
+       \le (1/\|z\|+2\xi)/\delta_0
+       \le 2\xi(1+1/a_0)/\delta_0 .
+\]
+Finally $\|(S^*-K_{\kxo}^*)v\|\le\xi$,
+while projection onto $A_0^N$ bounds the
+same norm below by $b_0'(1-d)-C_0'd$.
+Combining gives the claim.
+\end{proof}
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Recovering both conditional variances}\label{sec:variance}
+
+Agreement of the two means still leaves the
+second reading able to disclose information
+about fluctuations in the first kernel.
+The following statement concerns Gaussian
+conditional laws, hence also the corresponding
+prescribed moments in the finite experiment.
+
+\begin{proposition}\label{prop:variance}
+In the family \eqref{eq:shear}--\eqref{eq:H},
+both individual conditional covariances are
+preserved on every matched pair if and only
+if $L_0=0$. In this case the two conditional
+laws agree with the respective separate
+conditional laws at every available pair
+of values, matching or otherwise. At the
+minimum degree with this additional requirement
+one has
+\[
+       f_M-N f_{\kxref}(M)=
+       N\log(g M)+\frac N2
+                       \log\frac{\theta\delta}{1+\varepsilon}.
+\]
+\end{proposition}
+
+\begin{proof}
+The two kernel components determine $h$.
+Conditioning on both readings preserves both
+kernel covariances only if both components are
+uncorrelated with both readings, by \kgbase{},
+Proposition~17. This forces zero covariance
+of $h$ with $Y'=b+E L_0 t$. Since the map
+$h\mapsto t$ has identity covariance and
+$E$ is injective, this is equivalent to
+$L_0=0$. Conversely then $h$ is independent
+of both readings together. Their values fix
+the two measured components of the records.
+This proves the assertion about the laws.
+The degree follows from Theorem~\ref{th:result}
+with $q=0$.
+\end{proof}
+
+In particular the necessary change to the
+correlations involving a kernel is specified
+without choosing a new coupling of all
+coordinates. The original covariance of the
+first kernel with the second reading is a map
+of rank one per copy. To check the rank, the
+map $h\mapsto t$ annihilates $V_{\kxh}^N$
+and is onto. Since $U_{\kxh}+V_{\kxh}=H$,
+its restriction to $U_{\kxh}^N$ is onto as
+well. This entire block must be set to zero.
+The opposite block was already zero. The
+correlations between the two kernels and both
+marginals are unchanged. Necessity of removing
+that block also holds among all joint Gaussian
+laws with these marginals, by the conditional
+covariance formula.
+
+This comparison keeps both original one-sided
+readings at whatever order was prescribed.
+It does not identify their two least vectors
+inside the ambient space, nor does it give
+an isometry between their two integer lattices.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Reproducing the numerical checks}\label{sec:checks}
+
+Here is a short procedure using only rational
+operations. The following two rows are useful
+for building the four by four matrices.
+\[
+ p_1=(0,2,1,0)X/85,\qquad
+ p_3=-(0,2,1,0)X/51 .
+\]
+Use \eqref{eq:pins} and \eqref{eq:G} to
+form $G,F$, then \eqref{eq:C} to form $C$.
+Build $r_0,\gamma$ by \eqref{eq:e} and
+$S=C^{-1} F T_*$. No square root is needed.
+In \eqref{eq:D} use the given metric adjoint.
+For the sign and positivity tests take
+successive ratios of leading principal
+determinants of $CD$ and
+\[
+             C\big(T-\tfrac3{20}(D+\alpha r_0 c)\big),
+\]
+beginning with the empty determinant one.
+For any rational $u$ in the interval use
+\begin{equation}\label{eq:replay}
+  w=\gamma/(c M_u^{-1} r_0),\qquad z=w M_u^{-1}r_0,
+  \qquad
+  a=z^\mathsf T C D z/\gamma,\quad
+  p=z^\mathsf T C T z/\gamma .
+\end{equation}
+These give \eqref{eq:aend} at the two
+endpoints. To certify \eqref{eq:knum}, bracket
+$u_0$ between
+\[
+     408255676853534\cdot10^{-16}
+                 \quad\text{and}\quad
+     408255676853535\cdot10^{-16}.
+\]
+The two signs in \eqref{eq:root}, left minus
+right, are positive and negative respectively.
+For a tighter bracket use twenty further
+bisections of this interval and use
+$(1-2a)/u$ at the two ends. This function
+decreases there since $a$ increases and is
+below $1/2$. For the jump in
+Section~\ref{sec:change}, the limiting
+factor on the positive side of $s=0$ satisfies
+\[
+              .28029<m(\varepsilon)<.28030 .
+\]
+The same bisection applies with $\beta=\varepsilon$
+and $m=(1-\beta-2a)/u$.
+
+The companion calculation
+\texttt{cp397\_simultaneous\_lifts.py}
+checks \eqref{eq:poly} by forming the determinant
+and adjugate before reduction modulo $29$.
+It also takes
+\[
+   \mathcal B=\frac15
+         \begin{pmatrix}3&-4\\4&3\end{pmatrix}
+                    \diag(1,1/2)
+\]
+on two copies. Using parameters $1/25$ and
+$1/23$ in \eqref{eq:Kexplicit} it reconstructs
+both nondiagonal covariance blocks, verifies
+the matching means by inverting the full
+observation covariance, and checks the product
+of the two corresponding section determinants.
+The earlier \texttt{cp397\_joint\_covariance.py}
+reconstructs the pinned systems on all $168$
+coordinates. These calculations verify the
+input identities and the displayed numerical
+bounds. The comparisons for unlimited numbers
+of copies are the inequalities in the proof.
+
+\end{document}

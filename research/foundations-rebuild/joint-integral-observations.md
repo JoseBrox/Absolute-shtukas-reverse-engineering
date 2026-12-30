@@ -1,6 +1,6 @@
 # Conditional expectations on the original integer vectors
 
-**AP-007.34x8j through 34x8j2, 30 December 2026.** These are three standalone mathematical proofs in the equation-first series. They have been checked by the author. Independent review is pending. The [first paper](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf) gives the finite construction. The [second paper](print/the-least-degree-for-two-marked-systems-of-equations.pdf) computes the least degree on two of the original systems. The results have different hypotheses from the comparison with signed maps on sixteen letters.
+**AP-007.34x8j through 34x8j3, 30 December 2026.** These are four standalone mathematical proofs in the equation-first series. They have been checked by the author. Independent review is pending. The [first paper](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf) gives the finite construction. The [second paper](print/the-least-degree-for-two-marked-systems-of-equations.pdf) computes the least degree on two of the original systems. The third gives a general test for recovering both least representatives and the fourth computes the answer for those systems. The results have different hypotheses from the comparison with signed maps on sixteen letters.
 
 ## Why take a conditional mean?
 
@@ -32,12 +32,29 @@ The [third paper](print/recovering-least-lifts-from-joint-observations.pdf), AP-
 
 The [finite lifting test](print/recovering-least-lifts-from-joint-observations.pdf#page=13) explains how integer records can force the assumption about the kernels. [Theorem 15](print/recovering-least-lifts-from-joint-observations.pdf#page=15) also treats singular laws when it fails. [Theorem 16](print/recovering-least-lifts-from-joint-observations.pdf#page=16) reduces the optimal positive determinant for any number of copies of a single contributing direction to one real minimization. [Proposition 17](print/recovering-least-lifts-from-joint-observations.pdf#page=17) shows why even correct joint means may leave the wrong conditional variances.
 
+## Both answers on a matched pair of readings
+
+The [fourth paper](print/the-degree-of-simultaneous-least-lifts.pdf), AP-007.34x8j3, applies this test to the same 168 coordinates. It retains the equations, the residue graph and each marginal covariance. A comparison is a joint Gaussian covariance with rational support, subject to the stated finite tests. The answer for the original correlations involving either kernel is as follows.
+
+| Requirement for one copy | Dimension | What happens at matching values |
+|---|---:|---|
+| Project one standard ambient Gaussian | 73 | Only part of the prescribed residue graph occurs |
+| Realize the full graph and recover the least lifts separately at minimum cost | 74 | A joint observation can change the means |
+| Recover both least lifts on every matching joint observation | 75 | Both means agree with the separate answers |
+
+The [integral test](print/the-degree-of-simultaneous-least-lifts.pdf#page=5) uses a diagonal class with aggregate $(1,0,0,0)$ and a linear form that is a unit at seven there. Requiring exactly matched lifts of this class in each copy suffices for the dimension conclusion of [Theorem 3](print/the-degree-of-simultaneous-least-lifts.pdf#page=7). The [minimum degree](print/the-degree-of-simultaneous-least-lifts.pdf#page=9) includes both the extra integer index and the exact determinant of the real covariance. Even when all the copies can interact, the optimizer for the original kernel correlations is a direct sum. The [stability estimate](print/the-degree-of-simultaneous-least-lifts.pdf#page=18) bounds the mean square deviation from this optimizer in terms of the excess degree per copy.
+
+After conditioning on both kernel components, the optimal covariance of the two remaining lists has determinant $\kappa$ per copy in unit marginal metrics. [Theorem 11](print/the-degree-of-simultaneous-least-lifts.pdf#page=15) gives $0.28027084344678<\kappa<0.28027084344679$ and proves that $\kappa$ has degree thirteen with every positive integer power irrational. Arbitrary positive sample weights attain the minimum for finite moment tests. [Uniform multisets](print/the-degree-of-simultaneous-least-lifts.pdf#page=16) approach it with the means still exact.
+
+One can also change the contribution of the first kernel to the second reading by a matrix on the copies. Each nonzero singular value contributes its own determinant factor. The [jump when it vanishes](print/the-degree-of-simultaneous-least-lifts.pdf#page=14) comes from an equation on the conditional mean that disappears at zero. [Preserving both conditional variances](print/the-degree-of-simultaneous-least-lifts.pdf#page=20) requires removing that entire rank-one correlation in each copy. Every correlation between the two kernels and both individual metrics can still be kept. These statements compare the original systems on the specified joint observations. The further signed operations on the sixteen-letter construction remain open.
+
 ## Reproduction and status
 
-- [First TeX source](print/exact-conditional-gaussian-moments-on-integral-lattices.tex), [second TeX source](print/the-least-degree-for-two-marked-systems-of-equations.tex) and [third TeX source](print/recovering-least-lifts-from-joint-observations.tex). Use pdfLaTeX with repeated passes until references stabilize. The sources are self-contained.
+- [First TeX source](print/exact-conditional-gaussian-moments-on-integral-lattices.tex), [second TeX source](print/the-least-degree-for-two-marked-systems-of-equations.tex), [third TeX source](print/recovering-least-lifts-from-joint-observations.tex) and [fourth TeX source](print/the-degree-of-simultaneous-least-lifts.tex). Use pdfLaTeX with repeated passes until references stabilize. The sources are self-contained.
 - [Integer enumeration](../../computations/support/conditional_integral_observations.py) uses only Python 3. It checks all 127 points and 393,216 records in the plane example, 156 ordered fiber tests, all four residues, the partitions and joint images at six moduli.
 - [Exact matrix check](../../computations/support/cp397_joint_covariance.py) reconstructs the original 168 coordinates. It checks the projection, dual lattice, orthogonal lengths, the two nontrivial singular factors, the common mark, and the difference of the two least sections. The five dual minors have greatest common divisor one. The squared orthogonal lengths are $2903/11492$, $31027/29030$, $157295/124108$ and $21016501/786475$. The difference on matched values has rank two.
 - [Joint least lifts](../../computations/support/joint_least_lifts.py) constructs two complete covariances. Their positive determinants are $3/56$ and $209/4200$. It also verifies the two-sided obstruction and the four rational null equations in the doubled example.
+- [Simultaneous degree](../../computations/support/cp397_simultaneous_lifts.py) verifies the rational sign bounds, irreducibility modulo 29, and the matching regressions and determinant on a pair with correlations between copies.
 
 Run these commands from the repository root with assertions enabled. The checks were run with Python 3.12.14 and SymPy 1.14.0.
 
@@ -45,6 +62,7 @@ Run these commands from the repository root with assertions enabled. The checks 
 python3 -B computations/support/conditional_integral_observations.py
 python3 -B computations/support/cp397_joint_covariance.py
 python3 -B computations/support/joint_least_lifts.py
+python3 -B computations/support/cp397_simultaneous_lifts.py
 ```
 
-The calculations check explicit data and examples. The estimates, uniformity in the number of copies and optimization are proved in the papers. No Lean compilation is claimed. The next calculation applies the general joint criterion to the two systems on 168 coordinates.
+The calculations check explicit data and examples. The estimates, uniformity in the number of copies and optimization are proved in the papers. No Lean compilation is claimed. A separate question is how to recover the input metric and degree directly from counts on the original integer vectors.
