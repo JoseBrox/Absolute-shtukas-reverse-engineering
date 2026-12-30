@@ -1,0 +1,1847 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.092}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{Ordered equations and jets}
+\newcommand{\subht}{\mcite{Adelic/Degree/SubspaceHeight}{\texttt{SubspaceHeight}}}
+\newcommand{\plref}[2]{\acite{Foundations/Place/#1}{#2}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\detall}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/65ef5f5b1b8f81c45e96891dbd73a89308557fb7/research/foundations-rebuild/print/one-arithmetic-determinant-over-all-number-fields.pdf}{\textup{AP-007.34x8}}}
+\newcommand{\towerheight}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/49373f4974b66fe8358e26017e793dce4c4f9d29/research/foundations-rebuild/print/one-height-for-the-whole-tower.pdf}{\textup{AP-007.34x8b}}}
+\newcommand{\archplace}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/41660502b818e5cd1fc8a54915f04a3d3f09a2e4/research/foundations-rebuild/print/the-infinite-places-of-the-arithmetic-determinant.pdf}{\textup{AP-007.34x8c}}}
+\newcommand{\mapsdet}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/160ff076296a6cf49b0c7084ea9855f2fc5405dd/research/foundations-rebuild/print/determinants-of-maps-and-complexes-of-arithmetic-relations.pdf}{\textup{AP-007.34x8d}}}
+\newcommand{\khurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f486ade0c8b8cd2d0c106593236768f6392cc5c2/mailbox}
+\newcommand{\khsa}{\href{\khurl/AP-007-34x8d-quotient-jet-source-audit.md}{the Euler team's check on the jet argument}}
+\newcommand{\khsb}{\href{\khurl/AP-007-34x8d-pinned-metric-source-target.md}{their comparison of the two source versions}}
+\newcommand{\kpencil}{\mcite{Adelic/Pencil/Capacity}{\texttt{Pencil/Capacity}}}
+\newcommand{\kpair}{\plref{Pairing}{\texttt{Place/Pairing}}}
+\newcommand{\kldef}{\mcite{Adelic/Lattices/Defs}{\texttt{Lattices/Defs}}}
+\newcommand{\kpoles}{\acite{Lift/FibreHeight/Poles}{\texttt{FibreHeight/Poles}}}
+\newcommand{\khmaj}{\gcite{ForMathlib/PowerSeries/Majorant}{\texttt{PowerSeries/Majorant}}}
+\newcommand{\khD}{\mathcal D}
+\newcommand{\khH}{\mathcal H}
+\newcommand{\khB}{\mathcal B}
+\newcommand{\khr}{\varrho}
+\newcommand{\finpair}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/886402fcf2d4500ad116ac93e81c54d2733bee8d/research/foundations-rebuild/print/the-finite-place-pairing-and-its-tensor-law.pdf}{\textup{AP-007.34x8e1}}}
+\newcommand{\khmkv}{\mcite{Adelic/Pencil/LocalTerms}{\texttt{Pencil/LocalTerms}}}
+\newcommand{\khrat}{\mcite{Adelic/Pencil/PencilLaw}{\texttt{Pencil/PencilLaw}}}
+\newcommand{\khfar}{\acite{WittVanishing/DigitHeight/LargeDenominatorHeight}{\texttt{LargeDenominatorHeight}}}
+\newcommand{\khfl}{\acite{WittVanishing/DigitHeight/PencilLawAtFraction}{\texttt{PencilLawAtFraction}}}
+\newcommand{\khhn}{\acite{Foundations/Sections/HarderNarasimhan}{\texttt{Sections/HarderNarasimhan}}}
+\newcommand{\khsec}{\acite{Foundations/Sections/Parabolic}{\texttt{Sections/Parabolic}}}
+\newcommand{\khones}{\mathbf1}
+\newcommand{\khvar}{\operatorname{Var}}
+\newcommand{\khabs}{\operatorname{av}}
+\newcommand{\khcoll}{\mathcal C}
+\newcommand{\kheuler}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6f079011a2c4bc2afa212cad2aeac413c7b68a9a/mailbox/AP-007-34x8e-cluster-and-simultaneous-audit.md}{the Euler team's finite calculation}}
+
+\hypersetup{pdftitle={A joint determinant for ordered equations and jets},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8e}{A joint determinant\\for ordered equations and jets}{
+We prove an adelic slope inequality for an ordered sequence
+of linear tests in the Gaussian model. Each test can require
+membership in a given subspace. The successive losses of
+rank are the inclusion probabilities of a random basis of
+the coefficient rows. We bound the change of height by
+optimizing over such laws at every place. The underlying
+local determinants have exact variational formulas even for
+blocks of rows. Applied to the jet evaluations in the
+arithmetic pencil, the theorem gives a single Gram determinant
+and an error at most linear in the dimension for fixed disc
+data. We also obtain a bound at a fraction, with simultaneous
+conditions at colliding marks and the exact denominator term.}
+
+\paragraph{One example.}
+Take the three linear forms $x,y,x+y$ on a plane. Suppose that
+each cuts the remaining rank by $2/3$. Every pair is a basis,
+so the only law of a basis with these inclusion probabilities
+gives each pair mass $1/3$. All three determinants are units.
+Our bound for the increase of height over $\Q$ is then
+$\tfrac12\log 3$. The number comes from the entropy of the
+three choices. We realize these losses in
+Section~\ref{sec:setup}.
+
+The bound uses the whole matrix. Replacing the third form by
+$x+Ny$ for a positive integer $N$ changes one determinant by
+$N$. Its real contribution $(\log N)/3$ cancels exactly against
+the contributions at primes dividing $N$. The bound stays
+the same. One would miss the cancellation by estimating the
+length of the third row separately.
+
+\paragraph{Two levels of the result.}
+Theorem~\ref{th:main} uses only ordinary minors on its
+right side. Theorems~\ref{th:arch} and \ref{th:finite} give
+the more precise local formulas. The application to the
+arithmetic pencil is Theorem~\ref{th:jet}. All arguments here
+are paper proofs.
+
+\paragraph{The point of using the same coefficients.}
+At a fraction our estimate retains the signed divisor terms
+of \khfar. With $s$ finite marks the uniform quadratic
+error has a coefficient growing at most linearly in $s$
+(Corollary~\ref{cor:far}). If several marks agree after
+reduction, their conditions act on the same polynomial.
+An example in Section~\ref{sec:opt} gives an exact local
+length of nine where adding two separate costs would
+give ten.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Linear tests with a prescribed subspace}\label{sec:setup}
+
+Work over a number field $k\subset\al$ and use the simultaneous
+Gaussian model of \detall, Theorem 1. Fix any of its compatible
+real determinants $f$. In Sections~\ref{sec:setup}--\ref{sec:arith}
+we recall the objects and explain which height the determinant
+gives. We normalize all logarithmic quantities over $\Q$.
+
+The universal row $M$ has rank one. On finitely many sites
+with alphabet sizes $q_j$, a numbering of the tuples of letters
+and real coefficients $\xi_j$ give a Gaussian filtration on the row.
+Its upper level at $t$ is a subspace of $M$ called a cut.
+Its rank is the probability of $[t,\infty)$ for the centered
+normal of variance $\sum_j\xi_j^2\log q_j$, with the point mass
+at zero allowed. The model supplies the subspaces jointly,
+even for different numberings on the same sites.
+
+A \emph{relation} in $m$ rows is a subspace $S\subseteq M^m$
+given by finitely many equations on variables in cuts, with
+a specified matrix of outputs. Thus
+\[
+                        S=B(D\cap\ker A)
+\]
+for a finite direct sum $D$ of cuts and matrices $A,B$ over
+$k$. Auxiliary variables are allowed. Relations are closed
+under finite direct sums, images and inverse images by
+matrices, sums and intersections. Their real ranks $r_S$
+are additive in exact sequences and detect equality under
+inclusion. We use $f_0(S)=f(S,I)$, the log covolume in the
+identity metric, with $f_0(M^m)=f_0(0)=0$.
+
+\paragraph{The tests.}
+Take $E\ge1$ unknowns in $M$. A matrix $T$ over $k$ with
+$E$ columns is given in ordered row blocks $T_i$ of sizes
+$b_i$, $1\le i\le l$. For each block choose a relation
+$U_i\subseteq M^{b_i}$. Start with $S_0=M^E$ and set
+\begin{align}
+  S_i&=\{x\in S_{i-1}:T_i x\in U_i\},&
+  V_i&=T_i S_{i-1}+U_i,\label{eq:tests}\\
+  \alpha_i&=r_{S_{i-1}}-r_{S_i}=r_{V_i}-r_{U_i}.\notag
+\end{align}
+Thus it is the image modulo $U_i$ that measures the loss of
+rank. We assume $S_l=0$. Consequently $\sum_i\alpha_i=E$
+and $T$ has full column rank. A nonzero scalar null vector
+would otherwise give a copy of $M$ in $S_l$.
+
+\begin{example}\label{ex:three}
+For the three forms on page 1 take $U_1,U_2$ to be cuts
+of rank $1/3$ for a nonzero Gaussian direction and its
+negative in the same numbering. Take $U_3=0$. The two
+positive thresholds give $U_1\cap U_2=0$. Indeed the cut
+for the sum of the directions and sum of the thresholds
+contains the intersection, by \mcite{Gaussian/Model/Steps}
+{\texttt{step\_add\_mem\_uIcc}}, and is zero. Thus
+$S_2=U_1\oplus U_2$, $V_3=U_1+U_2$ and $S_3=0$.
+This also works for the form $x+Ny$ with $N\ne0$.
+\end{example}
+
+\paragraph{A generality we will use.}
+In intermediate arguments we can start with any relation
+$S_0$ and stop with any $S_l$. The local formulas that use
+the ordinary minors of $T$ will always require the full start,
+the zero end and one row per block.
+
+\Needspace{8\baselineskip}
+\ntitle{An inequality in terms of ordinary minors}\label{sec:arith}
+
+For a finite place $v$ normalize $\ord_v$ by the value one on
+a uniformizer $\pi$. Put
+\[
+  w_v=\frac{\log\nf v}{[k:\Q]},\qquad
+  \khabs_\sigma b_\sigma=\frac1{[k:\Q]}
+                       \sum_{\sigma:k\to\C} b_\sigma ,
+\]
+where $\nf v$ is the residue field size. We use natural
+logarithms. With these conventions
+$\sum_v w_v\ord_v a=\khabs_\sigma\log|\sigma a|$ for $a\in k^\times$.
+
+\paragraph{Finite changes of height.}
+At each $v$ the model has a unit lattice in $M$, denoted by
+$H_v$. A bounded change $A_v$ lies between $\pi^nH_v$ and
+$\pi^{-n}H_v$ for some integer $n\ge0$. This includes the
+lattices made from filtrations in Section~\ref{sec:filter}.
+Use $A_v=H_v$ outside a finite set. Put
+\begin{equation}\label{eq:ht}
+ \delta_{A_v}(S)=\vol(A_v^b|_S:\Lambda_v S),\qquad
+ h_A(S)=f_0(S)-\sum_v w_v\big(\delta_{A_v}(S)-r_S\delta_{A_v}(M)\big).
+\end{equation}
+We normalize $h_A$ to vanish on $M$. In this formula
+$S\subseteq M^b$ and $\Lambda_v S=H_v^b|_S$ is the primitive lattice. The
+restriction is intersection with the given subspace.
+The volume is a signed length, the length of the first
+lattice minus that of the second, measured above a common
+lower bound. Length is normalized to one for a single
+residue layer of $M$. The volume is $a r_S$ on changing the unit
+lattice to $\pi^{-a} H_v$. See Section~\ref{sec:finite}
+for more on these operations.
+
+\paragraph{Laws on bases.}
+For now let every $b_i=1$. Let $\khB$ be the set of subsets
+$B$ of $E$ row indices with $\Delta_B=\det T_B\ne0$, using the
+given order of the rows. Denote by $\khD_\alpha$ the set of
+probability laws $p$ on $\khB$ such that
+\[
+              \sum_{B\ni i}p_B=\alpha_i \qquad(1\le i\le l).
+\]
+Write $\Ent(p)=-\sum_B p_B\log p_B$, with $0\log0=0$.
+Define
+\begin{align}
+  C_\sigma&=\max_{p\in\khD_\alpha}
+      \left(\sum_B p_B\log|\sigma\Delta_B|+\tfrac12\Ent(p)\right),
+                \label{eq:Carch}\\
+  C_v&=\min_{p\in\khD_\alpha}\sum_B p_B\ord_v\Delta_B,\qquad
+  C(T,\alpha)=\khabs_\sigma C_\sigma-\sum_v w_v C_v.\label{eq:Cfin}
+\end{align}
+The optimizers may vary with the place. Only finitely many
+$C_v$ are nonzero.
+
+\begin{theorem}\label{th:main}
+For the ordered tests \eqref{eq:tests} with one row per block
+and $S_l=0$, the set $\khD_\alpha$ is nonempty. For every
+family of changes as in \eqref{eq:ht},
+\begin{equation}\label{eq:main}
+   \boxed{\quad\sum_i \big(h_A(V_i)-h_A(U_i)\big)
+                   +\Gamma_\varepsilon\ \le\ C(T,\alpha).\quad}
+\end{equation}
+Here $\Gamma_\varepsilon\ge0$ is defined in
+Section~\ref{sec:local}. It is independent of $A$.
+The right side is invariant under invertible changes of
+unknowns over $k$ and individual nonzero rescalings of the
+rows over $k$.
+\end{theorem}
+
+For example, the two matrices on page 1 have the claimed
+values of $C(T,\alpha)$. In general invariance follows from
+the product formula. Each basis determinant acquires the
+same factor under a change of unknowns, and a scale in row
+$i$ enters the expectation with coefficient $\alpha_i$.
+Taking the same law everywhere gives
+$C(T,\alpha)\ge\tfrac12\max_{p\in\khD_\alpha}\Ent(p)$.
+
+\paragraph{Why the laws exist.}
+For any set $J$ of rows let $K$ be their common kernel on
+$M^E$. At a step $i\in J$ we have
+$S_{i-1}\cap K=S_i\cap K$. Thus the rank of the image
+of $S_{i-1}$ in $M^E/K$ drops by $\alpha_i$ at that step
+and cannot increase at other steps. It follows that
+\[
+               \sum_{i\in J}\alpha_i\le E-r_K=\rank_k T_J .
+\]
+For any real prices order the rows by decreasing price and
+retain a row when it increases ordinary rank. The resulting
+basis has in every prefix as many rows as the rank of that
+prefix. Summing by parts, using $\sum\alpha_i=E$, shows that
+its price is at least the price against $\alpha$. Separation
+puts $\alpha$ in the convex hull of the basis indicators.
+Compactness gives the extrema in \eqref{eq:Carch}--\eqref{eq:Cfin}.
+
+\Needspace{8\baselineskip}
+\ntitle{The exact arithmetic identity}\label{sec:local}
+
+We now allow arbitrary row blocks. We recall the determinant
+of a map from \mapsdet, Sections 1--5. This is the only
+arithmetic comparison at the infinite places used here.
+
+\paragraph{A matrix on a subspace.}
+Let $D:S\to DS$ be a matrix on the ambient rows and
+$K=S\cap\ker D$. The finite determinant is the signed
+index
+\begin{equation}\label{eq:finite}
+ i_v(D,S)=\ell_v(\Lambda_v(DS):bD\Lambda_v S)
+                         -r_{DS}\ord_v b,\qquad
+ I(D,S)=\sum_v w_v i_v(D,S).
+\end{equation}
+Choose a nonzero $b$ clearing denominators. For a smaller
+lattice in a larger one $\ell_v$ is the length of the
+quotient. Here it is computed as an increasing limit over
+all reduction depths. The formula is independent of $b$
+and the series converges absolutely.
+
+At infinity use the probability space $(\Xi,\nu)$ of
+\archplace. A point gives an embedding of $\al$ in $\C$
+and a function $v_S(P)$ for each relation $S$, the change
+of log covolume when the squared norm is given by the
+positive definite Hermitian matrix $P$. The restriction of
+the embedding to $k$ is uniform. We write matrices over $k$
+at this embedding without an extra symbol. In the notation
+of \mapsdet, $P$ is the precision, the inverse of covariance.
+We use
+\begin{gather}
+ v_S(I)=0,\qquad v_S(cP)=v_S(P)+\tfrac12 r_S\log c,\qquad
+ v_{M^b}(P)=\tfrac12\log\det P,\label{eq:localv}\\
+ d(D,S)=\lim_{t\to\infty}
+       \big(v_S(P+tD^*RD)-v_K(P)-v_{DS}(tR)\big).\label{eq:d}
+\end{gather}
+Here $c>0$ and $P,R$ are arbitrary positive definite
+matrices. The functions $v_S$ are continuous, increasing
+in the semidefinite order and additive on orthogonal direct
+sums. In \eqref{eq:d} the expression decreases to an
+integrable real limit independent of $P,R$. Adding a term
+$D^*RD$ on $K$ has no effect. All local statements at
+infinity hold almost everywhere, simultaneously for the
+countable diagrams in use and all positive metrics on them.
+
+The comparison for $D$ says that
+\begin{equation}\label{eq:eps}
+ \varepsilon(D,S)=f_0(S)-f_0(K)-f_0(DS)
+                   +\int_\Xi d(D,S)\dd\nu-I(D,S)\ge0 .
+\end{equation}
+It is zero if the ambient matrix has full column rank.
+For every $g=i_v,I,d,\varepsilon$, direct sums add and
+successive matrices obey
+\begin{equation}\label{eq:flag}
+ g(D,S)+g(F,DS)=g(FD,S)+g(D,S\cap\ker(FD)).
+\end{equation}
+This last summand records the part removed by the second
+test. Coordinate insertions and permutations have determinant
+zero in this additive notation.
+
+\paragraph{One test modulo a subspace.}
+Use temporarily $S=S_{i-1}$, $Z=S_i$, $D=T_i$, $U=U_i$,
+$V=V_i$. Consider
+\[
+  p:S\oplus U\to V,\quad p(x,u)=Dx+u,\qquad
+  j:Z\to S\oplus U,\quad j(x)=(x,-Dx).
+\]
+The image of $j$ is the kernel of $p$. Define
+\begin{equation}\label{eq:gam}
+  q_g(D;S,U)=g(p,S\oplus U)-g(j,Z),\qquad
+  \Gamma_g=\sum_i q_g(T_i;S_{i-1},U_i).
+\end{equation}
+The subtraction expresses the result in the original
+coordinates of $Z$. Since $j$ has full column rank,
+$q_\varepsilon=\varepsilon(p,S\oplus U)\ge0$.
+Subtract \eqref{eq:eps} for $j$ from that for $p$ and sum.
+The intermediate $S_i$ cancel, giving
+\begin{equation}\label{eq:balance}
+ \boxed{\quad\sum_i(f_0(V_i)-f_0(U_i))+\Gamma_\varepsilon
+                  =\int_\Xi\Gamma_d\dd\nu-\sum_v w_v\Gamma_{i_v}.\quad}
+\end{equation}
+This equality uses $S_0=M^E$ and $S_l=0$.
+
+\paragraph{One matrix for the whole family.}
+Put $U=\bigoplus_i U_i$, $W=M^E\oplus U$ and
+\[
+ L=[T,I],\qquad L_i(x,u)=T_i x+u_i,\qquad
+ W_i=W\cap\bigcap_{a\le i}\ker L_a .
+\]
+Then $W_0=W$, $W_l=0$, $L_i W_{i-1}=V_i$ and
+\begin{equation}\label{eq:joint}
+                     \Gamma_g=\sum_i g(L_i,W_{i-1}).
+\end{equation}
+Indeed, $W_i$ is the image of
+$S_i\oplus\bigoplus_{a>i}U_a$ under the embedding $B_i$
+inserting $u_a=-T_a x$ for $a\le i$. Apply \eqref{eq:flag}
+to $B_{i-1}$ followed by $L_i$. In the starting coordinates
+the composite is $p$ ignoring the later variables, and its
+kernel is the image of $j$ extended by their identity.
+The restriction of $B_{i-1}$ composed with this last
+embedding is $B_i$. Thus
+$g(L_i,W_{i-1})=q_g+g(B_i)-g(B_{i-1})$, omitting the
+displayed domains. Both end terms vanish.
+
+\paragraph{Changes of coordinates.}
+Replacing $T$ by $TP$ with $P$ invertible adds $g(P,M^E)$
+to $\Gamma_g$. Indeed $P\oplus I$ identifies the successive
+kernels in \eqref{eq:joint}, so \eqref{eq:flag} telescopes.
+Replacing $T_i$ by $\lambda T_i+F$, where $\lambda\in k^\times$
+and $F S_{i-1}\subseteq U_i$, leaves the spaces in
+\eqref{eq:tests} unchanged and adds
+\begin{equation}\label{eq:row}
+       \alpha_i\ord_v\lambda\quad\text{to }\Gamma_{i_v},
+       \qquad
+       \alpha_i\log|\lambda|\quad\text{to }\Gamma_d .
+\end{equation}
+It leaves $\Gamma_\varepsilon$ unchanged. To see this,
+on $S\oplus U$ in the single test use the isomorphism
+$C(x,u)=(x,(u+Fx)/\lambda)$. Then $p'=\lambda p C$ and
+$Cj'=j$. Apply \eqref{eq:flag}. The shear in $C$ contributes
+zero. At infinity this follows from \mapsdet, Section 3.
+At a finite place an integral shear and its inverse preserve
+the primitive lattice. For general $F$ conjugate an integral
+shear by scaling the second summand. The same calculation
+in \eqref{eq:eps} gives the assertion for the defect.
+
+\Needspace{8\baselineskip}
+\ntitle{The joint determinant at infinity}\label{sec:arch}
+
+Fix an infinite component. For a block diagonal positive
+matrix $Z=\bigoplus_i Z_i$ on the output rows write
+\[
+  R_Z=Z-ZT(T^*ZT)^{-1}T^*Z.
+\]
+This is positive semidefinite. Extend $v_U$ to this matrix
+by $v_U(R_Z)=\lim_{a\downarrow0}v_U(R_Z+aI)$.
+
+\begin{theorem}\label{th:arch}
+At almost every component, for arbitrary blocks,
+\begin{align}
+ \Gamma_d
+ &=\inf_Z\left(v_W(I+L^*ZL)-\sum_i v_{V_i}(Z_i)\right)
+                                                     \label{eq:inf1}\\
+ &=\inf_Z\left(\tfrac12\log\det(T^*ZT)+v_U(R_Z)
+                                      -\sum_i v_{V_i}(Z_i)\right).
+                                                     \label{eq:inf2}
+\end{align}
+All terms in the second infimum are finite. Both infima
+are unchanged on restricting each block to a scalar matrix.
+In particular for $Z_i=z_i I$ one has
+\begin{equation}\label{eq:gram}
+ \Gamma_d\le\tfrac12\log\det(T^*ZT)
+                         -\tfrac12\sum_i\alpha_i\log z_i .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $P_i=I+\sum_{a>i}L_a^* Z_a L_a$. On $W_{i-1}$ the
+expression on the right in \eqref{eq:inf1} separates by
+telescoping into the terms
+\[
+  v_{W_{i-1}}(P_i+L_i^* Z_i L_i)-v_{W_i}(P_i)-v_{V_i}(Z_i).
+\]
+Each is at least $d(L_i,W_{i-1})$ by \eqref{eq:d}. To
+approach equality use $Z_i=z_i I$ and send $z_1$ to infinity
+first, holding all later variables fixed, then $z_2$, and
+so on. Each limit gives its constant independently of the
+remaining variables. Equation \eqref{eq:joint} gives the
+first identity.
+
+For the second, replace $Z$ by $tZ$ in the first expression
+and use $r_W=\sum r_{V_i}$ to obtain
+\[
+             v_W(t^{-1}I+L^*ZL)-\sum_i v_{V_i}(Z_i).
+\]
+This decreases as $t\to\infty$ and is bounded below by
+$\Gamma_d$. Completing the square with $a=t^{-1}$ gives
+\begin{align*}
+ v_W(aI+L^*ZL)
+    &=\tfrac12\log\det(aI+T^*ZT)\\
+    &\quad +v_U\big(aI+Z-ZT(aI+T^*ZT)^{-1}T^*Z\big).
+\end{align*}
+Indeed adding any linear combination of the second block
+to the full first block preserves $W$ and its response
+under pullback. This is the shear rule of \mapsdet, Section 3,
+first for algebraic coefficients and then by density for
+all complex coefficients. The second matrix lies between
+$R_Z+aI$ and $R_Z+c_Z aI$ for small $a$, by invertibility
+of $T^*ZT$. This proves the claimed finite limit. Taking
+the infimum proves \eqref{eq:inf2}, also under the scalar
+restriction. Finally $R_Z\preceq Z$ and
+$v_U(Z)=\sum_i v_{U_i}(Z_i)$, which proves \eqref{eq:gram}.
+\end{proof}
+
+\paragraph{Entropy for scalar rows.}
+If each block has size one, the infimum of the right side
+of \eqref{eq:gram} equals $C_\sigma$. By Cauchy--Binet,
+twice this infimum is
+\begin{equation}\label{eq:cauchy}
+   \inf_{x\in\R^l}\log\sum_{B\in\khB}
+        |\sigma\Delta_B|^2
+             \exp\big(\langle x,\khones_B-\alpha\rangle\big) .
+\end{equation}
+For a probability law $p$ on $\khB$ put
+$F(p)=\Ent(p)+2\sum p_B\log|\sigma\Delta_B|$. For each
+$x$ the logarithm equals the maximum of
+$F(p)+\langle x,\sum p_B\khones_B-\alpha\rangle$,
+by normalizing the summands to a probability law and using
+nonnegativity of relative entropy. To justify the infimum
+even for boundary $\alpha$, restrict first to $\|x\|\le n$.
+The finite dimensional minimax theorem for a continuous
+convex-concave function on two compact convex sets gives
+\[
+ \max_p\big(F(p)-n\|\textstyle\sum p_B\khones_B-\alpha\|\big).
+\]
+By compactness, limits of maximizing laws are feasible as
+$n\to\infty$, since feasible laws exist and $F$ is bounded.
+This proves the assertion. Thus $\Gamma_d\le C_\sigma$
+without any choice of one law compatible with all places.
+
+\Needspace{8\baselineskip}
+\ntitle{The joint determinant at a finite place}\label{sec:finite}
+
+We recall two lattice conventions from \towerchange,
+Section 3, and \finpair, Section 2. A primitive lattice
+$\Lambda S=\Lambda_v S$ is given by compatible reductions at
+all positive integer depths $n$. At depth $n$ its length
+is $n r_S$. In the last $j$ layers its intersection with
+the ball of depth $n-j$ is the shift of the term at
+depth $j$. This holds also on translating a bounded
+interval of depths.
+
+Images and kernels use closed systems. A witness for
+membership must persist in the projections from all greater
+depths. Length in each bounded interval is modular and
+continuous under decreasing intersections. For a bounded
+change $\mathcal A$ of the lattice on $b$ rows, the
+restriction to $S$ can be computed in a single large
+interval. If
+$\pi^n H_v^b\subseteq\mathcal A\subseteq\pi^{-n}H_v^b$,
+intersect with $\pi^{-n}\Lambda S$ modulo $\pi^n H_v^b$.
+Membership in $\mathcal A$ then persists under deeper
+lifts in $\pi^{-n}\Lambda S$. We also write
+$\delta_{\mathcal A}(S)$ for this relative volume, allowing
+a change on the whole array instead of repeating a
+one-row change.
+
+\begin{theorem}\label{th:finite}
+For arbitrary blocks one has
+\begin{equation}\label{eq:finsup}
+ \Gamma_{i_v}
+   =\sup_{\lambda_i\in k^\times}\left(
+     i_v(D_\lambda L,W)-\sum_i r_{V_i}\ord_v\lambda_i\right),
+ \qquad D_\lambda=\bigoplus_i\lambda_i I_{b_i}.
+\end{equation}
+One can take $\lambda_i=\pi^{in}$ and pass to the limit
+as $n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Put $X_i=L W_i$ including $X_0=L W$. Write $p_i$ for
+projection onto block $i$. Use \eqref{eq:flag} on $W_{i-1}$
+for $D_\lambda L$ followed by $p_i$ and sum. By
+\eqref{eq:joint},
+\[
+ \Gamma_{i_v}+\sum_i r_{V_i}\ord_v\lambda_i
+   = i_v(D_\lambda L,W)+\sum_i i_v(p_i,D_\lambda X_{i-1}).
+\]
+The last indices are nonnegative. It suffices to show
+their convergence to zero.
+
+Fix a projection, put $P=p_i\Lambda X_{i-1}$, $H=\Lambda V_i$
+and $c=\ell_v(H:P)$. This index is finite by \eqref{eq:finite}.
+Let $c_n$ be the index of the reductions at depth $n$, so
+$c_n\uparrow c$. For the stated scalings the new projection
+of the primitive lattice contains
+\[
+                        \pi^{-n}(P\cap\pi^n H).
+\]
+Indeed, if the original block is divisible by $\pi^n$,
+divide the scaled witness by $\lambda_i\pi^n$. All later
+blocks are still integral and all earlier ones are zero.
+This reasoning applies to closed witnesses, since any
+fixed resulting depth requires only finitely many extra
+layers before scaling. The displayed sublattice has index
+$c-c_n$ in $H$. To see this, split the index at a depth
+$m>n$ into its first $n$ layers and the kernel of reduction,
+translate the latter and let $m$ increase. This proves
+\eqref{eq:finsup}.
+\end{proof}
+
+\paragraph{A general change of lattices.}
+Suppose $\mathcal A$ is a bounded change on the input rows
+and $\mathcal B_i$ a bounded change on the output block $i$.
+Assume
+\begin{equation}\label{eq:inc}
+             T_i(\mathcal A|_{S_{i-1}})\subseteq\mathcal B_i.
+\end{equation}
+Then one has the exact formula
+\begin{align}
+ \Gamma_{i_v}
+    &=\delta_{\mathcal A}(M^E)+\sum_i
+           \big(\delta_{\mathcal B_i}(U_i)-\delta_{\mathcal B_i}(V_i)\big)
+             +\sum_i c_i,\label{eq:mod}\\
+ c_i&=\ell_v\big(\mathcal B_i|_{V_i}:
+            T_i(\mathcal A|_{S_{i-1}})+\mathcal B_i|_{U_i}\big)
+          \ \ge0.\notag
+\end{align}
+For a partial list ending at $S_m$, subtract
+$\delta_{\mathcal A}(S_m)$ and stop both sums at $m$.
+
+Indeed, changing the source and target lattices of a map
+$D:S\to DS$ changes its index by
+\[
+     -\delta_{\rm source}(S)+\delta_{\rm source}(S\cap\ker D)
+                                      +\delta_{\rm target}(DS).
+\]
+The first two terms are minus the change of volume of the
+image. This follows by the length formula for a quotient
+on bounded intervals, comparing both sources with a common
+smaller lattice. See \finpair, Section 14. Apply this to
+$p$ and $j$ in \eqref{eq:gam}, using the direct sum of the
+two lattices. The modified index of $p$ is $c_i$, and
+that of $j$ is zero by \eqref{eq:inc}. Subtracting and
+summing proves \eqref{eq:mod}.
+
+If $V_i$ is full on a prefix of tests and the whole input
+lattice maps into the stated target lattices there, the sum
+of $c_i$ on that prefix is the index of the joint image
+\begin{equation}\label{eq:prefix}
+   (T_i)_{i\le m}\mathcal A+\bigoplus_{i\le m}\mathcal B_i|_{U_i}
+                \quad\text{in}\quad\bigoplus_{i\le m}\mathcal B_i .
+\end{equation}
+In fact project successively to the first block and take
+the kernel on the image. Vanishing of that block restricts
+the coefficients exactly to $\mathcal A|_{S_1}$, since
+its auxiliary variable is then prescribed and integral.
+Repeat on the remaining blocks. The index additivity here
+is also the finite flag identity \eqref{eq:flag}, with
+the bounded changes just proved. In particular one takes
+closed kernels in this calculation.
+
+\Needspace{8\baselineskip}
+\ntitle{Optimizing the finite minors}\label{sec:minor}
+
+Take scalar rows and a common change $A=A_v$ on one row.
+We claim that
+\begin{equation}\label{eq:fincap}
+  \Gamma_{i_v}\ge C_v+E\delta_A(M)
+                 +\sum_i\big(\delta_A(U_i)-\delta_A(V_i)\big).
+\end{equation}
+For $x\in\Z^l$ choose $\lambda_i=\pi^{x_i}$ and write
+$D_\lambda=\diag(\lambda_i)$. Let
+\[
+  b(x)=\min_{B\in\khB}
+        \left(\ord_v\Delta_B+\sum_{i\in B}x_i\right).
+\]
+Choose a minimizing basis $B$. The inverse $P$ of the
+square matrix $(D_\lambda T)_B$ satisfies
+$\ord_v\det P=-b(x)$ and $D_\lambda T P$ is integral at $v$.
+Indeed its entries are ratios of minors, by Cramer's rule.
+
+Apply \eqref{eq:mod} to this last matrix using $A$ in
+every coordinate. Here \eqref{eq:inc} follows from
+integrality. For the input the volume change is
+$E\delta_A(M)$. Thus we obtain
+\begin{equation}\label{eq:fincorrect}
+ \Gamma_{i_v}\ \ge\ b(x)-\alpha\cdot x
+        + E\delta_A(M)+\sum_i\big(\delta_A(U_i)-\delta_A(V_i)\big).
+\end{equation}
+We used \eqref{eq:row} and $i_v(P,M^E)=\ord_v\det P$,
+the latter by diagonal reduction over the valuation ring.
+
+\paragraph{Integer prices suffice.}
+Finite linear programming duality for the nonempty set
+$\khD_\alpha$ gives
+\[
+                    C_v=\max_{x\in\R^l}(b(x)-\alpha\cdot x),
+\]
+with $b$ defined by the same formula on real arguments.
+Choose an optimal $x$ and an optimal law. All bases with
+positive probability minimize at $x$. We show that every
+such basis $B$ still minimizes at the coordinatewise
+floor $u=\lfloor x\rfloor$.
+
+For a single exchange of $i\in B$ for $j\notin B$ producing
+a basis the condition is
+\[
+    \ord_v\Delta_{B-i+j}-\ord_v\Delta_B+x_j-x_i\ge0 .
+\]
+The two orders are integers, so the inequality persists at
+$u$. In the matrix normalized by $B$ at prices $u$, this
+says exactly that each nonzero entry is integral. Hence
+every minor is integral and $B$ is still minimizing.
+Averaging over the original optimal law proves
+$b(u)-\alpha\cdot u=C_v$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use the optimum in \eqref{eq:fincorrect} and
+$\Gamma_d\le C_\sigma$ from Section~\ref{sec:arch}
+in \eqref{eq:balance}. Move the changes of volume to
+the left, using $\sum\alpha_i=E$ in the normalization of
+\eqref{eq:ht}. This proves \eqref{eq:main}.
+\end{proof}
+
+\paragraph{Additional freedom.}
+Equation \eqref{eq:row} allows additions from earlier rows
+whenever the addition maps $S_{i-1}$ into $U_i$. For
+example one may add arbitrary multiples of earlier rows
+$j$ with $U_j\subseteq U_i$. One may do this separately
+at each place before estimating its contribution in
+\eqref{eq:balance}. At infinity the estimates by a fixed
+Gram matrix extend to complex row additions of this kind
+by density and continuity, using at most $k(\mathrm i)$
+for approximation. Only the bound needs passage to the
+limit. The left side of \eqref{eq:balance} stays on the
+original equations.
+
+\Needspace{8\baselineskip}
+\ntitle{Flags and the two height conventions}\label{sec:filter}
+
+Hereafter each point of a projective line will carry a flag
+in a single copy of $M$. A finite filtration or weighted flag
+$z$ consists of
+\[
+  0=Z_0\subseteq Z_1\subseteq\cdots\subseteq Z_u=M,\qquad
+                   t_1\ge t_2\ge\cdots\ge t_u ,
+\]
+where the $Z_i$ are relations. Put $z(t)=\sum_{t_i\ge t}Z_i$.
+The weight distribution assigns mass $r_{Z_i}-r_{Z_{i-1}}$
+to $t_i$. Denote its mean by $\bar z$, second moment by
+$\|z\|^2$ and variance by $\khvar z$. In expressions for a
+distribution we also write $z$ for a variable of this law.
+For a real $b$ write $z+b$ for translation of the weights,
+and for $c\ge0$ write $cz$ for their dilation by $c$.
+
+For a real function $D$ of the subspaces vanishing at zero
+define its Lov\'asz extension by
+\[
+       D[z]=\sum_i t_i\big(D(Z_i)-D(Z_{i-1})\big).
+\]
+Our untruncated height is $\khH(z)=f_0[z]$. For a bounded
+one-row lattice $A$ put $B_A(z)=\delta_A[z]$. Thus
+$B_A(z+b)=B_A(z)+b\delta_A(M)$. If $z$ has integer weights
+in $[-R,R]$, $R$ a nonnegative integer, summation by parts
+gives
+\begin{equation}\label{eq:jumps}
+ \khH(z)=\sum_{-R<j\le R} f_0(z(j)),\qquad
+ B_A(z+R)=\sum_{-R<j\le R}\delta_A(z(j)).
+\end{equation}
+
+\paragraph{The height in the source.}
+We compare with the Gaussian model in the
+\href{https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta}{specified revision of \texttt{gln}}.
+For this comparison take the unit-box realization of
+\towerheight, Section 3. Its scalar degree is
+$\min(0,\log 2-f_0(S))$ by \subht, lines 234--238
+and 328. On these integral flags the height used there is
+\begin{equation}\label{eq:clip}
+ H(z)=\khH(z)-b(z),\qquad
+ b(z)=\sum_{-R<j\le R}\min\big(f_0(z(j)),\log 2\big).
+\end{equation}
+In particular $0\le b(z)\le 2R\log2$, since $f_0$ is
+nonnegative. The full and zero steps cost zero. Unless this
+comparison is specified we may use any $f$ as in
+Section~\ref{sec:setup}.
+
+\paragraph{The lattice of a flag.}
+For a second finite filtration $x$, written with spaces
+$X_i$ and real weights $a_i$, put
+\[
+       L_v(x)=\sum_i \pi^{-a_i}\Lambda_v X_i,\qquad
+       B_v(z,x)=B_{L_v(x)}(z).
+\]
+Real powers of $\pi$ denote shifts in the real valuation
+lattice, not necessarily scalars in $k$. This is the
+continuous pairing of \finpair. In particular
+\begin{align}
+  \delta_{L_v(x)}(M)&=\bar x,&
+  B_v(z,x+c)&=B_v(z,x)+c\bar z,\label{eq:shift}\\
+  |B_v(z,x)|&\le\|z\|\,\|x\|.\notag
+\end{align}
+The source pairing with integer valuation levels is the
+average of $B_v(z,x^{(s)})$ for $0\le s<1$, where $x^{(s)}$
+has weights $\lfloor a_i+s\rfloor$. This is \finpair,
+Theorem 1. In particular simultaneous averaging applies to
+\eqref{eq:mod} whenever the indicated maps respect the
+rounded lattices for almost every $s$. This is one reason
+for keeping the changes on both sides of a map.
+
+\Needspace{8\baselineskip}
+\ntitle{The ordered system on a projective line}\label{sec:jets}
+
+Choose distinct marked points $p_i$ of $\mathbf P^1(k)$,
+$1\le i\le s$, and another point $p_0$. At each mark choose
+an integral flag $z_i$ with weights in $[-R_i,R_i]$. Put
+$\rho=\sum_i R_i$. We give the construction for $\rho>0$.
+For $\rho=0$ all height comparisons below with $a_i=R_i$
+reduce to zero.
+
+\paragraph{Sections and evaluation.}
+Represent a point $p$ by a nonzero column, again denoted by
+$p$, and choose a second column $q$ independent of $p$.
+The jet of order $j$ of a homogeneous polynomial $P$ at
+$p$ is the coefficient of $t^j$ in $P(p+tq)$. One may use
+coefficients in $M$, since these are scalar linear operations.
+For degree $m\ge0$ take the space of polynomials satisfying
+\[
+  \text{jet of order }j\text{ at }p_i\ \in z_i(R_i-j)
+                      \qquad(0\le j\le m).
+\]
+Its image by evaluation at $p_0$ is denoted by $y(\rho-m)$.
+Changing the two columns at a point gives an invertible
+lower triangular transformation of the jets, preserving
+these conditions since the allowed subspaces increase
+with $j$. Multiplication by a form of degree one nonzero
+at $p_0$ preserves the conditions and makes the evaluation
+images increasing with $m$. At $m=2\rho$ the product of
+the vanishing forms at the marks to orders $2R_i$ shows
+that the image is full. Put $y(j)=0$ for $j>\rho$ and use
+$y(t)=y(\lceil t\rceil)$ for other real $t$. This is the
+Harder--Narasimhan filtration at $p_0$ with integral
+weights in $[-\rho,\rho]$. See \khsec\ and \khhn,
+lines 136--164. The above construction will suffice.
+
+\paragraph{The tests.}
+Allow extra vanishing by choosing integers $a_i\ge R_i$.
+Take
+\[
+             E=\sum_i(a_i+R_i)=\rho+\sum_i a_i
+\]
+unknowns, the coefficients of a form of degree $E-1$ in
+a chosen scalar basis. In the following table the rows
+are jets. Use all marked rows first, and within each point
+use increasing order of $j$.
+\[
+\begin{array}{c|c|c|c}
+\text{point}&\text{order}&U& V\\ \hline
+ p_i,\ i\ge1&0\le j<a_i+R_i&U_{ij}=z_i(a_i-j)&M\\
+ p_0&0\le j<E&0&Y_j=y(1-\rho+j)
+\end{array}
+\]
+
+Here the last column is a conclusion. Indeed the $E$
+marked jets alone give an invertible scalar matrix. A form
+in its kernel would have at least $E$ zeros counted with
+multiplicity. Thus each marked test can attain every value
+with the preceding jets zero. The first $a_i-R_i$ jets at
+$p_i$ must vanish. Divide out the product of the associated
+vanishing forms to these powers. Locally the remaining
+unit factors preserve the allowed subspaces by triangularity,
+leaving degree $2\rho-1$ and the original conditions. If
+the first $j$ jets at $p_0$ vanish, divide also by the $j$th
+power of its vanishing form. This preserves the marked
+conditions in both directions. The next jet is a nonzero
+multiple of evaluation in degree $2\rho-1-j$. Negative
+degree means the zero space. This proves the last column,
+including the vanishing of the final kernel.
+
+\paragraph{The distributions of the orders.}
+Only individual weight distributions are needed. Put
+\begin{align}
+ N_i&=a_i-z_i\quad(i\ge1),& N_0&=\rho+y,
+         &M_i&=\E N_i,\qquad V_i^{\rm var}=\khvar N_i .
+                                               \label{eq:N}
+\end{align}
+For every point, including $0$, the loss $\alpha_{ij}$
+equals $\Prob(N_i>j)$. In particular
+\begin{align}
+ \sum_j\alpha_{ij}&=M_i,&
+ \sum_j j\alpha_{ij}&=\E\binom{N_i}{2},&
+ \sum_{i=0}^s M_i&=E,\qquad \bar y=\sum_{i=1}^s\bar z_i .
+                                                \label{eq:moments}
+\end{align}
+These are just the two sums along the positive integer
+levels of each distribution, followed by rank-nullity.
+By \eqref{eq:jumps}, the sum of differences of $f_0$ in
+\eqref{eq:balance} is exactly
+$\khH(y)-\sum_i\khH(z_i)$, with the sum here over the marks.
+
+\Needspace{8\baselineskip}
+\ntitle{The estimate with prescribed local expansions}\label{sec:majorant}
+
+We first allow the analytic expansions used in \kpencil.
+Use any scalar basis of forms in Section~\ref{sec:jets}.
+Replace each group of jets by an invertible lower triangular
+combination within that group, over $k$. Write $T$ for the
+resulting matrix, $T_{ij}$ for a row. All spaces in the table
+are unchanged in the chosen coordinates.
+
+At a finite place use a common coefficient lattice $A_v$
+and a lattice $B_v'$ for evaluation. Both are bounded
+changes, equal to the unit lattice almost everywhere.
+Let $c\in k^\times$. Suppose that on the current solution
+space $S$ just before each test,
+\begin{align}
+ T_{ij}(A_v^E|_S)&\subseteq A_v\quad(i\ge1),&
+ T_{0j}(A_v^E|_S)&\subseteq c^j B_v'.            \label{eq:maps}
+\end{align}
+For a family of lattices abbreviate
+$B_A(z)=\sum_v w_v B_{A_v}(z)$, and likewise for $B'$.
+Write $\eta=\khabs_\sigma\log|\sigma c|$.
+
+At each embedding $\sigma$ choose positive column scales
+$\khr_k$ and real numbers $b_{ij}$, temporarily omitting
+$\sigma$ from these data. Put
+\[
+  D_{ij,k}=e^{-b_{ij}}\sigma(T_{ij,k})\khr_k,\qquad
+  G_\sigma=\tfrac12\log\det(D^*D),\qquad \lambda_i=M_i/E .
+\]
+Thus $\lambda$ is a probability vector on all $s+1$ points.
+
+\begin{theorem}\label{th:jet}
+Under \eqref{eq:maps}, one has
+\begin{align}
+ &\khH(y)-B_{B'}(y+\rho)
+        -\sum_{i=1}^s\big(\khH(z_i)-B_A(z_i+R_i)\big)
+        +\Gamma_\varepsilon+\mathcal I \notag\\
+ &\quad\le
+ \khabs_\sigma\left(G_\sigma-\sum_k\log\khr_k
+                         +\sum_{i,j}\alpha_{ij} b_{ij}\right)
+                 -\eta\,\E\binom{N_0}{2},                \label{eq:jet}
+\end{align}
+where $\mathcal I\ge0$ is the sum with weights $w_v$
+of the indices $c_i$ in \eqref{eq:mod} for the indicated
+lattices. If
+\begin{equation}\label{eq:size}
+           \sum_j|D_{ij,k}|^2\le L_i^2
+                      \qquad(0\le i\le s,\ 1\le k\le E)
+\end{equation}
+for positive $L_i$, the term $G_\sigma$ in this bound may
+be replaced by
+\begin{equation}\label{eq:ent}
+             E\sum_i\lambda_i\log L_i+\tfrac E2\Ent(\lambda).
+\end{equation}
+All the archimedean data in these formulas may vary with
+the embedding.
+\end{theorem}
+
+\begin{proof}
+In \eqref{eq:mod} the $E$ marked targets are full, so
+their volume changes cancel the input change. The marked
+subspaces give $B_{A_v}(z_i+R_i)$ by \eqref{eq:jumps}.
+The evaluation rows give $-B_{B_v'}(y+\rho)$ together with
+$\ord_v c\sum_j j\alpha_{0j}$. Thus the finite part of
+\eqref{eq:balance} gives exactly the stated signed terms.
+The remaining indices are summable by \eqref{eq:finite}
+and the finiteness of the set of lattice changes.
+
+Use \eqref{eq:gram} with $z_{ij}=e^{-2b_{ij}}$, taking the
+column scales out of the determinant. This gives
+\eqref{eq:jet}. For the replacement multiply every row
+at point $i$ by a further scalar $u_i>0$ inside $D$ and
+subtract $E\sum_i\lambda_i\log u_i$ in the bound. By
+\eqref{eq:size} every new column has squared norm at most
+$\sum_i u_i^2 L_i^2$. Apply Hadamard's inequality and take
+$u_i=\sqrt{\lambda_i}/L_i$, using a limit for zero weights.
+\end{proof}
+
+\paragraph{Radii and quadratic terms.}
+Suppose for simplicity that the positive radii $r_i$,
+column scales and $L_i$ are independent of $\sigma$. Use
+\begin{align*}
+ b_{ij}&=(a_i-\tfrac12-j)\log r_i\quad(i\ge1),\\
+ b_{0j}&=(\rho-\tfrac12)\gamma-j\log r_0,\qquad
+                  \gamma=\log r_0+\eta .
+\end{align*}
+By \eqref{eq:moments} the terms in \eqref{eq:jet} involving
+$b$ and $\eta$ combine to
+\begin{equation}\label{eq:radius}
+ \tfrac12\sum_{i=1}^s(a_i^2-\|z_i\|^2)\log r_i
+                       +\tfrac12(\rho^2-\|y\|^2)\gamma .
+\end{equation}
+Indeed the sum for a point with distribution $N$ and
+baseline $a$ uses
+$\sum_j (a-\tfrac12-j)\Prob(N>j)=\frac12\E(a^2-(a-N)^2)$.
+The sign of $\log r_i$ is unrestricted.
+
+\paragraph{The whole majorant.}
+The input \texttt{IsSmallOnDisc} in \kpencil, lines 60--100,
+gives triangular combinations as above. In a local
+parameter, the change substitutes a series with nonzero
+linear term and multiplies by a unit. The order $j$ term
+has nonzero diagonal coefficient. Its \texttt{SizeLE}
+condition bounds every partial sum of absolute coefficients
+times powers of the radius, by \khmaj, lines 15--48.
+With the column scales and the common exponential factors
+removed this gives $\sum_j|D_{ij,k}|\le L_i$, sufficient
+for \eqref{eq:size}. A bound for each coefficient in
+isolation would in general cost an additional factor equal
+to the number of rows in that group in the squared norm.
+Here no such factor occurs.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the prescribed arithmetic pencil}\label{sec:source}
+
+For clarity we describe the passage to the hypotheses in
+\kpencil, lines 307--end. Write $\xi_v,\zeta_v$ for the
+filtrations in the coefficient and evaluation rows, zero
+outside the indicated finite set of primes. For a finite
+set of places the pairing of the source is the corresponding
+sum of the discrete pairings in Section~\ref{sec:filter}
+with weights $w_v$. Denote it here by $B^{\rm d}_\xi$ or
+$B^{\rm d}_\zeta$ as a function of its first argument.
+
+In the notation of \kldef, lines 57--60, a row that
+\texttt{MapsLattices} with factor $c^j$ agrees on the
+given solution space with $c^j$ times an integral row.
+The latter carries the prescribed filtered lattice steps
+at every reduction depth to the indicated target steps.
+For finite filtrations this implies \eqref{eq:maps} for
+\[
+           A_v=L_v(\xi_v^{(t)}),\qquad
+           B_v'=L_v(\zeta_v^{(t)})
+                        \qquad(0\le t<1)
+\]
+for almost every common rounding parameter, by \finpair,
+Section 14. At the other places use the integral row
+in that same agreement. At the marks the rows are integral
+and use the same filtration on both sides. Thus
+\eqref{eq:jet} holds after averaging with
+$B_A,B_{B'}$ replaced by $B^{\rm d}_\xi,B^{\rm d}_\zeta$
+and dropping $\mathcal I$.
+
+For general filtrations satisfying the source condition
+one can use the discrete index inequality of \kpair,
+lines 242--322, as in \finpair, Section 14. Explicitly apply
+\texttt{degreeChange\_add\_index\_le} with identity
+presentations of the current source and the allowed
+target. Its two new maps are the joint row $p$ and the
+first projection from its kernel, in the notation of
+Section~\ref{sec:local}. The latter has index zero since
+it is inverse to the integral graph insertion. All required
+indices are finite by \eqref{eq:finite}. At an evaluation
+test do this with the integral representative, then add
+$j r_{Y_j}\ord_v c$ for the scalar. Thus we get the same
+lower estimate as \eqref{eq:mod} with the discrete changes
+and the nonnegative indices omitted. The argument uses
+only the local inequality from the source.
+
+Take $L_i=N>0$ for every point. Using \eqref{eq:clip},
+\eqref{eq:ent} and \eqref{eq:radius} gives
+\begin{align}
+ &H(y)+\sum_k\log\khr_k-B^{\rm d}_\zeta(y+\rho)\notag\\
+ &\ \le
+ \sum_{i=1}^s\left(H(z_i)-B^{\rm d}_\xi(z_i+R_i)
+                 +\tfrac12(a_i^2-\|z_i\|^2)\log r_i\right)\notag\\
+ &\qquad+\tfrac12(\rho^2-\|y\|^2)\gamma
+       + E\log N +\tfrac E2\Ent(\lambda)+2\rho\log 2 .
+                                                     \label{eq:source}
+\end{align}
+The exact last correction before estimation is
+$\sum_i b(z_i)-b(y)$. The row order within each group,
+the given lattice maps and the normalization of the column
+scales are all retained. For the source comparison see
+also \khsa\ and \khsb.
+
+\begin{corollary}\label{cor:poles}
+In the pole-disc setting of \kpoles\ with an integral
+evaluation point, let $\sigma_i$ be the reciprocal radii,
+including $\sigma_0$ at the evaluation point. Put
+$h(z)=H(z)-B^{\rm d}_\xi(z)$. There is a constant $C$
+depending only on the disc data such that
+\begin{equation}\label{eq:poles}
+ h(y)\le\sum_{i=1}^s\left(h(z_i)+\tfrac12\|z_i\|^2\log\sigma_i\right)
+                   +\tfrac12\|y\|^2\log\sigma_0+C\rho .
+\end{equation}
+The same assertion holds with continuous pairings from
+arbitrary finite flags at the indicated finite places.
+\end{corollary}
+
+\begin{proof}
+Use the scalar construction in \kpoles, lines 29--end,
+as in \acite{Lift/FibreHeight/Limit}{\texttt{FibreHeight/Limit}},
+lines 25--76. It gives a basis with $a_i=\rho$,
+$E=(s+1)\rho$, $c=1$, $r_i=1/\sigma_i$, integral expansion
+rows, $N\ge1$ independent of $\rho$ and column scales
+$\khr_{i,j}=\sigma_i^{-(j+1/2)}$ for $0\le j<\rho$ at
+all points. Use a common lattice change throughout. The
+translation terms cancel by $\sum_i R_i=\rho$. The sum
+of the log column scales is
+$-\frac12\rho^2\sum_{i=0}^s\log\sigma_i$, cancelling the
+baselines in \eqref{eq:source}. Since
+$\Ent(\lambda)\le\log(s+1)$, one may take
+\[
+       C=(s+1)\big(\log N+\tfrac12\log(s+1)\big)+2\log2 .
+\]
+For continuous pairings all the integral expansion rows
+respect the common lattice, so \eqref{eq:jet} applies
+directly.
+\end{proof}
+
+The order of the finite remainder in \eqref{eq:poles}
+is linear for fixed data. The coefficient of the squared
+norm is the same as in the source after division by the
+square of the approximation scale.
+
+\Needspace{8\baselineskip}
+\ntitle{Evaluation at a fraction}\label{sec:frac}
+
+We return to $a_i=R_i$, $E=2\rho$ and the ordinary monomial
+basis. Let the marks be distinct elements of
+$\mathcal O_k\cup\{\infty\}$, represented by $(b_i,1)$ or
+$(1,0)$. Evaluate off the marks at
+\[
+           p_0=(t,Q),\qquad t\in\mathcal O_k,\quad
+           Q\in\Z_{>0},\quad (t,Q)=\mathcal O_k .
+\]
+Write $x=t/Q$. At a finite mark use the jets of $P(b_i+X,1)$,
+at infinity those of $P(1,X)$, and at the evaluation point
+those of $P(t+X,Q)$. In this section $T$ denotes that matrix.
+Write $T^{\rm aff}$ for the matrix with the last point
+instead expanded as $P(x+X,1)$.
+
+\paragraph{The two factors of the denominator.}
+The row of order $j$ at the evaluation point is $Q^{E-1-j}$
+times the corresponding row of $T^{\rm aff}$. Thus at an
+infinite place
+\begin{equation}\label{eq:archQ}
+  \Gamma_d(T)=\Gamma_d(T^{\rm aff})+
+                      \sum_j(E-1-j)\alpha_{0j}\log Q .
+\end{equation}
+At $v$, suppose the input coefficients lie in a bounded
+one-row lattice $A$ and the preceding rows have imposed all
+the marked conditions and the first $j$ vanishing conditions
+at $p_0$. Write
+\[
+                  P=(QX-tY)^j G .
+\]
+Then $G$ still has coefficients in $A$. Indeed $QX-tY$
+is part of an invertible linear change over the local ring
+by primitivity. In these coordinates the division just
+deletes zero coefficients. It preserves the marked conditions
+in both directions over $k$, since the evaluating point is
+off the marks. Moreover
+\begin{equation}\label{eq:primitive}
+               [X^j]P(t+X,Q)=Q^jG(t,Q).
+\end{equation}
+This is the factor in the lattice map of \khrat,
+lines 29--77. We keep it separately from \eqref{eq:archQ}.
+
+\paragraph{Two finite quantities.}
+Let $\Theta_v(A)$ be the index \eqref{eq:prefix} for all
+marked rows, with $A$ in each coefficient and target row.
+Call $B$ an admissible evaluation lattice for $A$ if it
+is a bounded change containing $G(t,Q)$ for the marked
+sections $G$ with coefficients in $A$, in every degree
+from $0$ to $E-1$. There is always the choice $B=A$.
+For each $v$ choose $A_v,B_v'$ of this kind, equal to unit
+lattices almost everywhere. Write
+\[
+             \mathcal D_\infty=\int_\Xi\Gamma_d(T^{\rm aff})\dd\nu .
+\]
+
+\begin{theorem}\label{th:frac}
+For these choices one has
+\begin{align}
+ &\khH(y)-B_{B'}(y+\rho)+\log Q\,\|y\|^2
+             +\Gamma_\varepsilon+\sum_v w_v\Theta_v(A_v)
+                                                       \notag\\
+ &\quad\le\sum_{i=1}^s\big(\khH(z_i)-B_A(z_i+R_i)\big)
+                   +\rho^2\log Q+\mathcal D_\infty .    \label{eq:frac}
+\end{align}
+The difference between right and left is precisely the
+weighted sum over places and $0\le j<E$ of the indices
+of the actual degree $E-1-j$ evaluation images inside
+$B_v'|_{Y_j}$.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{eq:balance} and \eqref{eq:mod} with targets $A_v$
+at the marks and $Q^j B_v'$ at the evaluation rows.
+The marked indices sum to $\Theta_v(A_v)$ by
+\eqref{eq:prefix}. The spaces at the other rows are exactly
+those of \eqref{eq:primitive}, in both directions. Their
+indices are therefore as stated. As in Theorem~\ref{th:jet}
+the changes on full rows cancel. The coefficient of
+$\log Q$ on the right, before moving terms, is
+\[
+   \sum_j(E-1-2j)\alpha_{0j}
+     =\E\big[N_0(E-N_0)\big]=\rho^2-\|y\|^2 .
+\]
+This proves the assertion.
+\end{proof}
+
+\paragraph{A uniform bound at infinity.}
+At each embedding put
+\[
+  H_\sigma=\max\big(\{1,1+|\sigma x|\}
+         \cup\{1+|\sigma b_i|:p_i\ne\infty\}\big).
+\]
+For each monomial the absolute sum of Taylor coefficients
+at any point is at most $H_\sigma^{E-1}$, by the binomial
+formula. Apply the proof of \eqref{eq:ent} to $T^{\rm aff}$
+with $b_{ij}=0$ and all column scales one. We obtain
+\begin{equation}\label{eq:archsimple}
+  \mathcal D_\infty\le E(E-1)\khabs_\sigma\log H_\sigma
+                                   +\tfrac E2\Ent(\lambda) .
+\end{equation}
+The optimized bound by \eqref{eq:gram} remains available.
+For $H$ instead of $\khH$ in \eqref{eq:frac} add
+$\sum_i b(z_i)-b(y)\le E\log2$ to the right.
+
+\Needspace{8\baselineskip}
+\ntitle{The smallest lattice for all degrees}\label{sec:smallest}
+
+At a fixed finite place keep the common coefficient lattice
+$A$. Put $u_i=t-b_iQ$ at a finite mark and $u_i=Q$ at
+infinity. Let $e_i=\ord_v u_i$ and put $U_{i,2R_i}=M$.
+Define
+\begin{equation}\label{eq:Bi}
+   B_i(A)=\sum_{d=0}^{2R_i}\pi^{d e_i}(A|_{U_{id}}),
+           \qquad B_\cap(A)=\bigcap_{i=1}^s B_i(A).
+\end{equation}
+All these lattices lie in $A$ and contain a shift of $A$.
+The intersection takes place before reduction.
+
+\begin{theorem}\label{th:smallest}
+The lattice $B_\cap(A)$ contains every marked evaluation
+with coefficients in $A$, in every degree. The least
+lattice with this property, denoted by $B_*(A)$, is the
+image in degree $E$. It has the following local description.
+
+Keep just the marks $C=\{i:e_i>0\}$ and use an integral
+affine coordinate in which the evaluating point and these
+marks are finite with integral coordinates $x_0,x_i$.
+The coordinate change is required to be invertible over the
+valuation ring. Put $m=\sum_{i\in C}2R_i$. Then $B_*(A)$
+is the image at $x_0$ of polynomials of degree at most $m$
+with coefficients in $A$, subject just to the conditions at
+the points of $C$. If $C$ is empty then $B_*(A)=A$. If
+$C$ has just one member $i$ then $B_*(A)=B_i(A)$.
+\end{theorem}
+
+\begin{proof}
+Expand a section at a mark $i$ in the basis of powers of
+its vanishing form and of the other local coordinate.
+These coordinates form a basis over the valuation ring.
+The coefficient of order $d$ lies in $A|_{U_{id}}$, taking
+the allowed subspace full beyond the last constraint.
+Evaluation multiplies that term by $u_i^d$ and an integral
+scalar. This proves the assertion for every $B_i(A)$.
+
+For the local description all the retained points have
+the same residue as the centre. Thus one may take $X/Y$
+or $Y/X$ with denominator a unit at all of them.
+Changing representatives by units and using the other
+trivialization preserves the nested conditions. Divide in
+the resulting coordinate by the monic polynomial
+\[
+           (X-x_0)\prod_{i\in C}(X-x_i)^{2R_i}.
+\]
+The remainder has coefficients in $A$, preserves the
+specified jets and preserves evaluation. This proves
+containment in the stated image, also for the original
+homogeneous evaluation since the factor from the
+trivialization is a unit.
+
+Conversely homogenize such a remainder to degree $m$ and
+multiply by the vanishing forms of the omitted marks to
+their respective powers $2R_i$. The result has degree $E$
+and coefficients in $A$. At the retained marks these extra
+factors are units locally over $k$, and at the evaluation
+point their values are valuation units. Thus all values
+are attained in degree $E$. The image contains
+$\pi^{\sum_i 2R_i e_i}A$ by using the product of all the
+vanishing forms, so it is a bounded change. With only one
+retained mark its Taylor coefficients through order $2R_i$
+can be prescribed independently. This gives
+\eqref{eq:Bi} for that mark.
+\end{proof}
+
+All statements about images here use the closed lattice
+operations of Section~\ref{sec:finite}. The polynomial
+divisions and extensions in the proof are integral matrices
+on coefficients at the place. Thus they also transport
+compatible witnesses at every depth. One must still
+allow the last nonnegative indices in Theorem~\ref{th:frac}.
+The least lattice for all degrees need not be the image
+in a smaller degree. For example, take every $z_i$ constant
+at $-R_i$. The product of the specified powers of the
+vanishing forms first occurs in degree $E$, and the
+evaluation images below it are zero. In the source the
+space in degree $E$ is written as sections of size $E+1$.
+
+\paragraph{Recovering each prescribed filtration.}
+If $c\ge0$ and $A=L_v(c(z_i-R_i))$, then
+\begin{equation}\label{eq:rees}
+              B_i(A)=L_v\big((c+e_i)(z_i-R_i)\big).
+\end{equation}
+In fact $A=\sum_b\pi^{cb}\Lambda_v U_{ib}$ for
+$0\le b\le 2R_i$. Its restriction to $U_{id}$ is the
+same sum up to $d$. The terms with $b>d$ lie in
+$\pi^{cd}H_v$, whose restriction is already the last
+term of the shorter sum. Substitution in \eqref{eq:Bi}
+proves \eqref{eq:rees}. It also proves the same formula
+with exponents $cb$ rounded up after a common real
+translation, since $e_i b$ is integral. This is the
+local comparison in \khmkv, lines 37--66, with the
+one-place choice of mark left free. Replacing $B_i(A)$
+by $B_\cap(A)$ or $B_*(A)$ can only improve
+\eqref{eq:frac}, since $y+\rho$ has nonnegative weights.
+
+\paragraph{Successive refinements.}
+There is also a way to use only single residue steps.
+Starting with $A$, take at each depth the marks still in
+the residue class of the centre. For a current lattice
+$D$ replace it by the intersection over these marks of
+$\sum_d\pi^d(D|_{U_{id}})$. In the local coordinate
+substitute $X=a+\pi Z$, with $a$ lifting that class.
+The coefficients in $Z$ belong to the new lattice.
+Indeed one may first expand about any one of the marks
+and then make an integral translation in $Z$. The
+original conditions persist at the transformed points
+over $k$. Iterating until no mark remains gives another
+admissible lattice. At each step all marks use the same
+incoming lattice.
+
+\Needspace{8\baselineskip}
+\ntitle{A determinant bound at colliding points}\label{sec:clusters}
+
+Fix a finite place. Normalize the jets at \emph{every}
+point using columns that form a basis over the valuation
+ring. At a finite mark use $(b_i,1),(1,0)$ and at infinity
+$(1,0),(0,1)$. At the centre use $(t,Q)$ and any integral
+complement giving determinant a unit. Relative to this
+last expansion, the original evaluation row of order $j$
+has diagonal multiplier of order $j\ord_v Q$, by
+\eqref{eq:primitive}. Therefore the determinant in these
+coordinates is
+\begin{equation}\label{eq:unit}
+       \Gamma_v^\circ=\Gamma_{i_v}(T)
+                       -\ord_v Q\,\E\binom{N_0}{2}.
+\end{equation}
+We will bound either the marked index $\Theta_v(A)$ of
+Section~\ref{sec:frac} or this determinant with the centre
+included. Each bound uses one coefficient lattice $A$.
+
+Use one of the two sets of points
+$J=\{1,\ldots,s\}$ or $J=\{0,1,\ldots,s\}$. At depth $d\ge1$
+partition $J$ into classes of points with identical reduction
+modulo $\pi^d$. Equivalently the determinant of their
+primitive columns has order at least $d$. A \emph{cluster}
+is a class with at least two members, recorded together
+with its depth. Thus if a class persists at three depths
+it occurs three times. Write $\khcoll(J)$ for this finite
+forest ordered by containment at successive depths. Put
+\begin{align}
+  G(C)&=\sum_{h\ge1}
+       \left(\sum_{i\in C}\E\min(N_i,h)-h\right)_+,
+              & b_+&=\max(b,0).                       \label{eq:cluster}
+\end{align}
+We retain $a_i=R_i$, so all distributions here lie in
+$[0,E]$ and their means on any cluster sum to at most $E$.
+
+\begin{theorem}\label{th:cl}
+For any bounded change $A$ on one row,
+\begin{align}
+ \Theta_v(A)&\ge
+          \sum_{C\in\khcoll(\{1,\ldots,s\})}G(C),          \label{eq:marked}\\
+ \Gamma_v^\circ&\ge
+        \sum_{i=1}^s B_A(z_i+R_i)-B_A(y+\rho)
+             +\sum_{C\in\khcoll(\{0,\ldots,s\})}G(C).
+                                                            \label{eq:all}
+\end{align}
+In particular the first estimate can be used together
+with $B_*(A)$ in \eqref{eq:frac}. The second is an
+alternative lower bound for the whole finite term. The
+two sums of cluster contributions are not to be added.
+\end{theorem}
+
+The optimization in \eqref{eq:cluster} is due to
+\kheuler. We prove a version with arbitrary lattices at the
+successive residue classes. For an observed row at point $i$
+and order $j$ write
+\[
+        W_{ij}(D)=\delta_D(V_{ij})-\delta_D(U_{ij}),
+\]
+using the table of Section~\ref{sec:jets}. For the marked
+index use just the marked entries of the table.
+
+\begin{proposition}\label{prop:tree}
+Choose a bounded one-row lattice $A_C$ for each cluster.
+The parent lattice $A_-$ means that of its immediate
+ancestor, using $A$ at depth zero. Define
+\begin{align}
+  c(A_-,A_C)&=\sum_{j=0}^{E-1}
+            \ell_v(A_-:A_-\cap\pi^{-j}A_C),\notag\\
+  D_{ij}&=A\cap\bigcap_{C\ni i}\pi^{-j\,d(C)}A_C,\\
+  F(J)&=\sum_{i\in J,j}\big(W_{ij}(A)-W_{ij}(D_{ij})\big)
+             -\sum_{C\in\khcoll(J)} c(A_-,A_C). \notag
+\end{align}
+In each of \eqref{eq:marked} and \eqref{eq:all} one may
+replace the cluster sum by $F(J)$.
+\end{proposition}
+
+\begin{proof}
+Begin with degree $E-1$ homogeneous polynomials with
+coefficients in $A$. At the first residue class choose
+$X/Y$ or $Y/X$ with denominator a unit there. Use this same
+chart down that branch. At each successive class make the
+substitution $X=a+\pi Z$ in the current polynomial, where
+$a$ lifts the indicated residue in the current variable.
+Require the coefficients of the new polynomial to lie in
+$A_C$. The current coefficients already lie in $A_-$.
+Translation by $a$ is integral, and testing the coefficient
+of order $j$ after translation costs at most
+$\ell_v(A_-:A_-\cap\pi^{-j}A_C)$. Indeed this is the length
+of the target of that test. Even after all previously
+imposed conditions, including any on other branches, the
+image length is at most that number. Thus the resulting
+coefficient lattice $\mathcal L$ has index in $A^E$ at
+most the total of the costs. It is still bounded, since
+there are only finitely many tests into bounded quotients.
+
+At a point $i$ in a cluster of depth $d$, the coefficient
+of order $j$ after expansion in the current variable is
+the original affine Taylor coefficient times $\pi^{dj}$.
+The current point is integral. Thus the original coefficient
+lies in $D_{ij}$ by all the ancestor conditions. The
+choice of complementary column and unit representative
+at a point changes these coefficients by an integral
+triangular matrix with units on the diagonal. Since $D_{ij}$ increases with $j$, the same
+bound holds in the chosen jet coordinates.
+
+For all points together apply \eqref{eq:mod} with input
+$\mathcal L$ and targets $D_{ij}$, dropping its nonnegative
+indices. The input contribution is at least
+$E\delta_A(M)-\sum_C c(A_-,A_C)$. With every target equal
+to $A$, the input $E\delta_A(M)$ minus the $W_{ij}(A)$
+is exactly the first two terms of \eqref{eq:all}. This
+proves the second assertion.
+
+For the marked part only, reduce each output $A$ modulo
+$D_{ij}+A|_{U_{ij}}$. The length of that quotient is
+$W_{ij}(A)-W_{ij}(D_{ij})$, by modularity. The image of
+the original coefficients in the sum of these quotients
+has length at most the cost, since $\mathcal L$ maps to
+zero. By \eqref{eq:prefix} the remaining quotient length
+is a lower bound for $\Theta_v(A)$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Optimizing the scalar changes}\label{sec:opt}
+
+\begin{proof}[Proof of Theorem~\ref{th:cl}]
+Starting at $A$, choose $A_C=\pi^{h_C}A_-$ for integers
+$0\le h_C\le E$ nonincreasing down each path. The cost at
+$C$ in Proposition~\ref{prop:tree} is $h_C(h_C+1)/2$.
+The lattice $D_{ij}$ is $A$ shifted by the largest
+partial sum of the increments $h_C-j$ along the path,
+including the empty sum. Since they are nonincreasing,
+this is $\sum_{C\ni i}(h_C-j)_+$. The contribution to
+$F(J)$ from $C$ is therefore
+\[
+  g_C(h_C),\qquad
+  g_C(h)=\sum_{i\in C}\sum_{j<h}(h-j)\Prob(N_i>j)
+                                            -\tfrac12 h(h+1).
+\]
+Its increment at $h\ge1$ is
+\[
+     g_C(h)-g_C(h-1)=\sum_{i\in C}\E\min(N_i,h)-h .
+\]
+This is a concave sequence beginning at value zero at
+$h=0$. It is negative for $h>E$. Its last nonnegative
+index $h_C$ maximizes $g_C$, with value $G(C)$.
+The increments for a parent dominate those for a child,
+so these choices respect the required order. This proves
+both inequalities.
+\end{proof}
+
+\paragraph{A bound by means and variances.}
+Write $M_C=\sum_{i\in C}M_i$ and
+$\tau(x)=\{x\}(1-\{x\})$, with $\{x\}$ the fractional
+part. Substitution of $h=\lfloor M_C\rfloor$ and the
+inequality $(h-j)_+\ge h-j$ give
+\begin{equation}\label{eq:var}
+   G(C)\ge\sum_{\substack{i<k\\i,k\in C}}M_iM_k
+          +\tfrac12\left(\tau(M_C)-\sum_{i\in C}V_i^{\rm var}\right).
+\end{equation}
+Indeed use \eqref{eq:moments} and complete the square.
+The maximum in \eqref{eq:cluster} retains more of the
+distribution. For example take marks $0,\pi^2,\pi$ with
+$N_1=N_2=1$ and $N_3$ equally $0$ or $10$.
+The first cluster has value $-3/2$ in the right side of
+\eqref{eq:var} but $G(C)=3$, from the positive increments
+$3/2,1,1/2$. The pair surviving to depth two contributes one
+more. The third distribution is realized by a cut of
+rank $1/2$ with weights $5,-5$ and $R_3=5$.
+
+\paragraph{Equality for fixed orders.}
+Suppose every marked $N_i$ is constant. Then the allowed
+steps are zero for $j<N_i$ and full thereafter. In
+\eqref{eq:cluster} the maximum is attained at
+$h=\sum_{i\in C}N_i$, giving $\sum_{i<k\in C}N_iN_k$.
+The marked index is exactly
+\begin{equation}\label{eq:vand}
+        \Theta_v(A)=\sum_{i<k} N_iN_k\,
+                                \ord_v\det[p_i,p_k] .
+\end{equation}
+For a direct proof put $m=\sum_i N_i$. Complete the $m$
+retained jets to an $E$ by $E$ calculation by first taking
+the kernel of all of them. It consists of the product
+of their vanishing forms to the required powers times
+all forms of degree $E-1-m$. This product is primitive
+at $v$, so multiplication is a split injection on scalar
+coefficient lattices. Indeed modulo the residue field
+the polynomial is nonzero and multiplication is injective.
+In integral coordinates adapted to the injection, the
+determinant of the induced $m$ by $m$ map on the quotient
+has valuation as in \eqref{eq:vand}. To compute it one
+may enlarge just the scalar valuation ring by an unramified
+extension with enough residues to choose a common affine
+chart. Division by the monic product then identifies the
+quotient with polynomials of degree less than $m$.
+Use the Newton basis formed by products of the preceding
+linear factors in a list repeating point $i$ exactly $N_i$
+times. The jet matrix is triangular with diagonal product
+the product of all pair differences to exponents $N_i N_k$,
+up to sign. This computes the original scalar valuation.
+Diagonal reduction over the original valuation ring applies
+it to $A$, whose length per layer is one. The case $m=0$
+is empty.
+
+\paragraph{The point of the intersection.}
+Here is a finite free example from \kheuler, with ordinary
+lengths before division by rank. Over the local ring $R$
+at $2$, use $A=R^2$ in its own basis. Impose on a pair
+of forms $(u,v)$ the value conditions $v=0$ at $-1$ and
+$v=2u$ at $-9$, with no further restrictions. Evaluate at
+$(1,3)$. The individual conditions in \eqref{eq:Bi} become
+$v\in4R$ and $v-2u\in4R$. Each has index length two in
+$A$, their intersection $2R\oplus4R$ has length three,
+and the actual common image $B_*(A)=4R^2$ has length four.
+Indeed
+\[
+              v=(X+Y)K,\qquad
+              u=-4YK+(X+9Y)L
+\]
+with integral forms $K,L$ of one lower degree, by division
+at the two points. The resulting two columns at $(1,3)$
+are $(-12,4)$ and $(28,0)$. Thus even the intersection of
+the separately necessary conditions can miss a constraint
+on the same vector.
+
+\paragraph{Why separate evaluation costs cannot just be added.}
+Even after the marked index is included, one must account
+for overlaps. Here is a calculation in rank two over the
+local ring at $3$, with ordinary lengths. Use $R_i=1$
+at $3,-3,1$ and evaluate at $0$. Impose just the three
+zeroth conditions on a pair $(u,v)$ of polynomials
+\[
+           u(3)=0,\qquad v(-3)=0,\qquad u(1)=v(1).
+\]
+These are flags of weights $1,0$ on a line and its quotient.
+Here $E=6$ and the marked index is zero. Indeed choose the
+two constant terms in expansions at $3,-3$ and adjust
+the last condition by a multiple of $X-3$ in $u$.
+
+In degree zero the evaluation image is zero. In degree one
+we have $(u,v)=(a(X-3),b(X+3))$ with $-2a=4b$.
+At zero this gives the line through $(2,1)$ with an index
+of one in its primitive lattice. In every degree from two
+through five the image is $3A$, $A$ the unit lattice,
+because the remaining factors of $X-3$ and $X+3$ may be
+chosen independently at zero and both made zero at one.
+Thus \eqref{eq:unit} has value $1+4\cdot2=9$ in ordinary
+lengths. The separate target at $3$ requires only $u$
+divisible by $3$, and that at $-3$ requires only $v$
+divisible by $3$. Each costs one on the primitive line
+and one on each of the four full images. Their sum is
+$10$. In particular the sum of those two estimates would
+exceed the exact determinant. The example concerns the
+local lattice assertion and makes no assumption that these
+particular free flags occur in a fixed Gaussian model.
+
+\Needspace{8\baselineskip}
+\ntitle{The signed terms at a fraction}\label{sec:far}
+
+We now specialize to the marks $\infty,-1,\ldots,-s$,
+$s\ge1$. In this and the next section the set of marks
+is $I=\{\infty,1,\ldots,s\}$, with $j$ denoting the
+point $-j$. Keep the hypotheses on $(t,Q)$ in
+Section~\ref{sec:frac} and assume $2|\sigma t|\le Q$
+at every embedding. Put
+\[
+  u_j=t+jQ,\quad u_\infty=Q,\quad e_{iv}=\ord_v u_i,\quad
+  X_i=R_i\bar y+\rho(R_i-\bar z_i).
+\]
+In particular $\sum_{i\in I} X_i=\rho^2$ by
+\eqref{eq:moments}. For a nonzero algebraic integer $d$
+write
+\[
+               P(d;w,z)=\sum_v w_v B_v(w,\ord_v(d)\,z).
+\]
+The order is inside the second argument. We do not assume
+linearity in that argument.
+
+Let $c_v\ge0$ be arbitrary real numbers of finite support.
+Use
+\begin{align}
+ A_v&=L_v\big(c_v(z_\infty-R_\infty)\big),\notag\\
+ K(c)&=\sum_v w_v\left[B_v(y,(c_v+e_{\infty v})z_\infty)
+                    -\sum_{i\in I}B_v(z_i,c_v z_\infty)\right].
+                                                     \label{eq:K}
+\end{align}
+Use two local corrections $D_{jv},J_v$ and a global one $L$,
+defined by
+\begin{align}
+ D_{jv}&=-B_v\big(y+\rho,e_{jv}(z_j-R_j)\big)
+                                      \quad(1\le j\le s),\label{eq:D}\\
+ J_v&=B_{B_\infty(A_v)}(y+\rho)-B_{B_*(A_v)}(y+\rho),\label{eq:J}\\
+ L&=\sum_{j=1}^s X_j\big(\log Q-\khabs_\sigma
+                                         \log|\sigma u_j|\big).\label{eq:L}
+\end{align}
+The numbers $D_{jv}$ and $J_v$ are nonnegative by inclusion
+of lattices and the nonnegative weights of $y+\rho$.
+
+\begin{theorem}\label{th:far}
+For the untruncated heights,
+\begin{align}
+  \khH(y)+\log Q\,\|y\|^2
+  &\le \sum_{i\in I}\khH(z_i)+K(c)
+                   +\sum_{j=1}^s P(u_j;y,z_j)\notag\\
+  &\quad +\mathcal D_\infty+L-\Gamma_\varepsilon\notag\\
+  &\quad +\sum_v w_v\left(\sum_{j=1}^s D_{jv}
+                        -J_v-\Theta_v(A_v)\right).      \label{eq:far}
+\end{align}
+This holds without any coprimality condition on the support
+of $c$. For the truncated heights $H$ add the correction
+in Section~\ref{sec:frac}. All choices of $c$ use the same
+marked flags and the same $y$.
+\end{theorem}
+
+\begin{proof}
+Take $B_v'=B_*(A_v)$ in \eqref{eq:frac}.
+By \eqref{eq:rees} the value with $B_\infty(A_v)$ instead
+of $B_*(A_v)$ comes from the flag
+$(c_v+e_{\infty v})(z_\infty-R_\infty)$.
+For a flag $w$, a real $b$ and $a\ge0$,
+\begin{equation}\label{eq:translation}
+ B_v(w+b,a(z_i-R_i))
+     =B_v(w,az_i)-a\big(R_i\bar w+b(R_i-\bar z_i)\big).
+\end{equation}
+This follows from \eqref{eq:shift}. Thus
+\[
+  B_{B'}(y+\rho)-\sum_{i\in I}B_A(z_i+R_i)
+     = K(c)-X_\infty\log Q-\sum_v w_v J_v .
+\]
+Indeed all terms with $c_v$ in the translation cancel by
+$\sum_i\bar z_i=\bar y$ and $\sum_i R_i=\rho$. Likewise
+\[
+      \sum_v w_v D_{jv}=
+           X_j\khabs_\sigma\log|\sigma u_j|-P(u_j;y,z_j).
+\]
+Substitute both identities, using $\sum_i X_i=\rho^2$.
+\end{proof}
+
+\paragraph{Example of the signed divisor terms.}
+Take $c_v=\ord_v(a)/l$ for integers $a,l\ge1$ and put
+$\omega=z_\infty/l$. Then
+\begin{equation}\label{eq:aQl}
+  K(c)=P(aQ^l;y,\omega)-\sum_{i\in I}P(a;z_i,\omega).
+\end{equation}
+In particular the sum involving $a$ includes the point
+at infinity. Formulas \eqref{eq:far} and \eqref{eq:aQl}
+retain the actual evaluation pairings at the primes of
+$aQ$ and of every $t+jQ$.
+
+\Needspace{8\baselineskip}
+\ntitle{A uniform bound and the limit}\label{sec:farbound}
+
+For $n\ge1$ put $\psi(n)=\log\operatorname{lcm}(1,\ldots,n)$
+and put $\psi(0)=0$. Define
+\begin{equation}\label{eq:Cs}
+  C_s=2\log\left(\tfrac s2+\tfrac54\right)
+                    +2\psi(s-1)+\log 2+
+           \begin{cases}
+              \frac18\log(2s+1)&s\le2,\\
+              0&s\ge3 .
+           \end{cases}
+\end{equation}
+
+\begin{corollary}\label{cor:far}
+Assume that $c_v=0$ at the primes of every $t+jQ$,
+$1\le j\le s$. Then
+\begin{align}
+  H(y)+\log Q\,\|y\|^2
+  &\le \sum_{i\in I}H(z_i)+K(c)
+                   +\sum_{j=1}^s P(u_j;y,z_j)\notag\\
+  &\quad +\rho^2C_s
+                   +\rho\log(4(s+2)).                 \label{eq:uniform}
+\end{align}
+Here $H$ is the truncated height of \eqref{eq:clip}.
+For $\khH$ the factor $4$ inside the last logarithm may
+be omitted. The same bounds hold for the discrete pairing
+used consistently in all divisor terms.
+\end{corollary}
+
+\begin{proof}
+We first improve \eqref{eq:archsimple}. Translate the
+affine coordinate by $b=s/2-1/4$. The new finite
+coordinates, including $x+b$, have absolute values at
+most $s/2+1/4$ at every embedding. Use the monomials
+$(X+bY)^jY^{E-1-j}$. This basis change has determinant
+one. At infinity take the path $(1-bT,T)$, a triangular
+change with diagonal one from the old jets. The value
+of $\mathcal D_\infty$ is unchanged by
+Section~\ref{sec:local}. Put $L_s=s/2+5/4$.
+Every new column of index $j$ has sum of absolute
+coefficients at most $L_s^j$ separately at each point.
+Thus use column scales $L_s^{-j}$ and $L_i=1$ in
+\eqref{eq:ent}. We obtain
+\[
+  \mathcal D_\infty\le \binom E2\log L_s+\rho\log(s+2)
+                   \le 2\rho^2\log L_s+\rho\log(s+2).
+\]
+The truncation adds at most $2\rho\log2$.
+
+For the overlaps and translation error we use
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d44aed93575e17e891771243771826ad64378d26/mailbox/AP-007-34x8e-far-overlap-audit.md}{the Euler team's refinement}.
+
+If any $e_{jv}>0$ then $Q$ is a unit at $v$ by primitivity
+and $A_v=H_v$ by the support condition. Therefore
+$B_\infty(A_v)=H_v$ and $J_v\ge\max_j D_{jv}$ by
+Theorem~\ref{th:smallest}. Choose $k=k(v)$ with
+$e_{kv}$ maximal. We can discard $D_{kv}$ against $J_v$.
+For every $j\ne k$ with $e_{jv}>0$,
+\[
+  e_{jv}\le\ord_v(u_j-u_k)=\ord_v(j-k)
+       \le\ord_v\operatorname{lcm}(1,\ldots,\max(j-1,s-j)).
+\]
+Put $m=\bar y$. We have two simultaneous bounds
+\[
+         0\le D_{jv}\le e_{jv}\min\big(2\rho M_j,
+                                               2R_j(\rho+m)\big).
+\]
+Indeed the reference lattice drops by $e_{jv}M_j$
+at the full space and contains the shift of the unit
+lattice by $2R_j e_{jv}$. On restriction to a subspace of
+rank $r$, the loss is at most the full drop by injection
+of quotients, and at most $2R_j e_{jv}r$ by the shift.
+Sum over the $2\rho$ steps $Y_h$ of total rank $\rho+m$.
+Writing $P_s=\psi(s-1)$ and using the product formula,
+$\sum_{j=1}^s M_j\le\rho-m$ and
+$\sum_{j=1}^s R_j\le\rho$, we get
+\begin{equation}\label{eq:overlap}
+ \sum_v w_v\left(\sum_{j=1}^s D_{jv}-J_v\right)
+                         \le 2\rho(\rho-|m|)P_s .
+\end{equation}
+
+Finally $X_i=\rho M_i+mR_i$. Only $j=1$ can have
+$|\sigma u_j|<Q$, and every absolute value lies between
+$Q/2$ and $(s+1/2)Q$. With $X^-=\sum_{i\in I}(-X_i)_+$
+we therefore have
+\[
+                 L\le \rho^2\log2+X^-\log(2s+1).
+\]
+If $m\ge0$ then $X^-=0$. If $m=-a<0$, the bounds
+$0\le M_i\le2R_i$ and $a\le\rho$ give
+$(aR_i-\rho M_i)_+\le a(R_i-M_i/2)$.
+Thus $X^-\le a(\rho-a)/2\le\rho^2/8$.
+For $s\ge3$ one has $\log(2s+1)\le4P_s$, since
+$2s+1\le(s-1)^4$. Hence the last part of the estimate
+for $L$ is absorbed by the saving $2\rho |m|P_s$
+in \eqref{eq:overlap}. These bounds prove
+\eqref{eq:uniform} for continuous pairings.
+
+For the discrete version use a common rounding parameter
+on $c_v(z_\infty-R_\infty)$ and on
+$(c_v+e_{\infty v})(z_\infty-R_\infty)$. As in
+\eqref{eq:rees} the latter lattice is $B_\infty$ of the
+former. When $e_{jv}>0$ the input stays the unit lattice,
+so the same removal of $D_{kv}$ works there. All
+$e_{jv}(z_j-R_j)$ already have integer weights. Average
+\eqref{eq:frac} before removing translations. The discrete
+pairing has \eqref{eq:translation} too, by uniform
+rounding, since translating all weights changes the phase
+modulo one and adds a common integer shift with the required
+mean. This proves the last assertion.
+\end{proof}
+
+\paragraph{Size of the new error.}
+For completeness $\psi(n)\le n\log4$. For $m\ge1$ the
+least common multiple through $2m$ divides that through
+$m$ times $\binom{2m}{m}$. A prime power in $(m,2m]$
+contributes a factor of its prime to that binomial
+coefficient by the factorial formula, and at most one
+power of each prime is in the interval. Use likewise
+$m+1$ and $\binom{2m+1}{m}$ for $2m+1$. The two
+binomial coefficients are at most $4^m$, the odd case
+by equality of the two middle coefficients. Induction
+gives the bound. Thus the dependence on $s$ in the
+quadratic error of \eqref{eq:uniform} is at most linear.
+If no two of the finite $u_j$ have a common prime, the
+left side of \eqref{eq:overlap} is nonpositive. One may
+then omit $2\psi(s-1)$ and use $\frac18\log(2s+1)$ for
+the last term of $C_s$ for all $s$.
+
+\paragraph{The same limiting fibre.}
+Under \eqref{eq:aQl}, the support condition is the
+coprimality assumption of \khfar, lines 99--109. The bound
+there, lines 152--end, has $72\rho^2s^2$ in place of
+the final two terms of \eqref{eq:uniform}. No pencil height
+inequality from that proof was used here. The linear rate
+alone can also be obtained by keeping sharper intermediate
+terms of the source proof, as shown in the same refinement
+cited above.
+
+For the limiting construction keep $s,t,Q,a,l$ fixed.
+Use the same integral flags, evaluation images and scales
+$D\to\infty$ as in \khfl, lines 29--77. If
+$R_i/D\to r_i$, the last two terms of \eqref{eq:uniform}
+divided by $D^2$ converge to
+\begin{equation}\label{eq:limit}
+      \left(\sum_i r_i\right)^2
+                  C_s.
+\end{equation}
+All other terms use the same signed list of divisor pairings
+and the same $-\log Q\,\|y/D\|^2$ on the right as in that
+construction. More precisely, given representing sequences
+for the marks with limiting height bounds, apply
+\eqref{eq:uniform} termwise. Division by $D^2$ and the
+pairing and norm limits in the cited proof give the sum
+of those height bounds, the source expression
+\texttt{farTerms} and \eqref{eq:limit} as a height bound
+for its represented fibre. This works also for the stated
+ultralimit. The rounding error between the two pairings
+is $O(D)$ in this finite list by \finpair, Sections 6
+and 16. Thus the continuous calculation has the same
+limit. The linear error in \eqref{eq:poles} disappears
+under this normalization, whereas the improved coefficient
+in \eqref{eq:limit} remains.
+
+\paragraph{Scope.}
+The results use the simultaneous Gaussian determinant and
+its primitive finite lattices. The construction of the
+ordered bound, the prime-by-prime intersections and the
+fraction estimate are paper proofs. The links identify
+the source statements and inputs used for comparison.
+There is no claim of a Lean verification of the new bounds
+or of a construction of this model on a different prescribed
+family of marked objects.
+\end{document}
