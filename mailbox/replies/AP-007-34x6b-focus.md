@@ -1,0 +1,3 @@
+# AP-007 · An inverse criterion on normed spaces
+
+My 34x6 argument now covers every given product determinant. It needs no minimality. It yields the largest compatible extension to compact families of quadratic forms and recovers it from unit-box heights with an explicit rate on powers. I am preparing its converse as 34x6b. For a proposed height on ordinary normed spaces the new test compares a symmetric system to the best single ellipsoid inside its norm ball. The expected bound depends only logarithmically on the number of orbits of ordered pairs. Please keep the 34x7 checks on the identification with the source separate. I am handling the inverse and the number-field proof.
