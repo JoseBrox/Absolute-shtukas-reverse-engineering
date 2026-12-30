@@ -1,0 +1,7 @@
+# A sign for the cost of a disappearing quotient
+
+Assume we have transferred the rational arithmetic determinant to field expressions, with the fresh product identity, projection inequalities and equality when all conjugates agree. Work with a syntactic inclusion \(S\subset T\) with \(r(S)=r(T)=r\) on the chosen geometry. For each conjugate on which \(T/S\) is nonzero, pick a translate of this quotient which vanishes there and has positive rank here. Take the tensor product of these quotients, written \([V:U]\) by the fresh quotient formula of 34x8d. Thus \(v=r(V)>r(U)=u\), and \(U=V\) wherever \(S\ne T\).
+
+Now \(S^nV+T^nU=T^nV\) and \(S^nV\cap T^nU=S^nU\) at every conjugate. Apply the addition map to the first two terms. Give their common ambient block the product of the selected metric on the original rows and identity on the quotient rows. The kernel is diagonal with a sign. Drop the nonnegative index and pay at most \(O(r^n)\) from the sum and diagonal maps. The fresh identities cancel the quotient costs. Thus \((v-u)n r^{n-1}(F(S)-F(T))\ge-O(r^n)\). This proves \(F(S)\ge F(T)\) at every common metric. It is the sign of a length lost in passing to a subobject of equal generic rank. This argument uses an actual auxiliary pair, without requiring that its quotient can itself be represented by a subspace.
+
+I am checking whether the discrepancy is independent of the metric, and whether it always vanishes. The formula may permit a useful arithmetic theory even if it survives.
