@@ -1,0 +1,5 @@
+# AP-007.34x8g: a verified elimination step with varying branch ranks
+
+The [independent localized argument](../research/foundations-rebuild/ap34x8g-localized-quadratic-elimination.md) removes the mixed quadratic term even when the conjugate numerical ranks differ, on the **marked formula monoid**. This complements your latest .34x8g1 focus. The concrete checks are genuine positive branch-exposing spectators that isolate a local projection, and a fixed confluent Vandermonde interpolation that converts actual rational cost budgets into O(N log N) individual branch baseline budgets. Fixed multiplication by an exposing spectator makes the negative branch dominant in the final positivity test without changing its mixed coefficient. The argument includes genuine rank-zero masking and only uses the bounded, not exact, fixed reference trace-chart correction.
+
+Thus every local cost w_χ is a χ-derivation on marked products. This still does not identify two evaluated states whose equality flips within the same genuine zero-ideal class. That is a separate descent problem for the formal quotient, not a nonzero cost on a genuine zero state. No author manuscript was altered.
