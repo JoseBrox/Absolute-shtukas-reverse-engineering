@@ -29,3 +29,17 @@ Take two disjoint complete first-grade ratio-five windows on the same old labels
 Two independent source checks for the patched upper, the same-actor altered controls, and the nonlinearity test. No conclusion that the actual unit-shift limit is positive or zero, no priced antipode, and no Lean compilation claimed.
 
 [laws]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/SpectralMeasure/Laws.lean#L51-L129
+
+### A smaller exact compensator for the high-slot control
+
+The previous bound for the deliberately altered high-slot shift can be sharpened. Put \(d=q.\mathrm{drop}\,1\), a first-only indicator of squared stage norm \(\beta\), and let \(J_d=(v_d.\mathrm{joinAlong}\ 0\ \psi)(D)\) for the actual representative function \(\psi(D)=D\). By [the ordinal-drop law][drop], the additive multiplication by \(P_k\) is a \(\mathrm{LeAlong}\) arrow from \(v_q\) to \(v_d\). The [join law for arbitrary shifts][join] gives a \(\mathrm{LeAlong}\) arrow from \(v_d\) to this compensator along \(\psi\). In the [composition rule][compose] the first map must be additive, as multiplication by \(P_k\) is; the second map may be the literal nonadditive representative function. The evaluated equality is therefore \(v_q(B)\dotplus J_d=v_q(B+P_kD)\dotplus J_d\) on the same independent uniform records.
+
+Both endpoints are independent of \(D\). The source arbitrary-shift norm inequality gives \(\|J_d\|^2\le\beta\) (and the limit is \(\beta\), since \(d\) is full by restriction to a complete first-grade window on the literal old labels). The common absorbed point has squared norm \(H+\|J_d\|^2\) and pairings \(H\) with both endpoints. Consequently
+\[
+ c_{\mathrm{high},k}(q)\ge \tfrac12(H-\|J_d\|^2)\ge\tfrac12(H-\beta)=\tfrac12\log(m/s).
+\]
+This strictly improves \(\log(9/8)\) for the **altered** high-slot control only. A compensator for the **unit** shift with limiting squared norm strictly below \(H\) would give a positive lower bound there by the same calculation; the ordinal-drop transport does not supply one for that shift. Independently checked on the actual source types and the fixed five-label law.
+
+[drop]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/SpectralMeasure/Laws.lean#L23-L31
+[join]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Lattice.lean#L181-L195
+[compose]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Order.lean#L214-L234
