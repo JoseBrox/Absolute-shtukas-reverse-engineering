@@ -45,4 +45,24 @@ Let G=X∔Y, F_X=X∔w, F_Y=Y∔w, and δ=d(F_X,F_Y). Since X,Y are independent 
 ```
 Substitute δ≤96ε and let the carry stage advance. The strict positive gap uses (m/s)³<25 for m/s=3√10/4, equivalent to 2β>W₀. The inequality is insensitive to an ordinary linear high gauge K+αL: the graded shear law for C≤A removes αL from A(L)∔C(K+αL) on the independent pair. It does not exclude nonlinear or intrinsically entangled source decompositions.
 
+## Uniform gap from every centered product on the same literal axes
+
+Let X(L,K)=v(L+pK). The quantitative conclusion extends to **all** centered products Ã(L)∔C̃(K) in the actual stage, without assuming these families selfabsorb or have the specified grades. The price is an additional factor 1+√17 in the denominator of the preceding bound.
+
+Use the additive high translation g(T)=pT with T uniform independent of (L,K), and write K′=K+T. The conditional projection of X onto (L,K′) is its projection onto L because K′ is independent of the whole (L,K). The [additive product identity](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Lattice.lean#L231-L267) and its norm identity give this projection squared norm H−β=W₀: the restricted family is the literal ordinal drop C, as in the pinned high-slot calculation. The first prefix A(L) is on this projected record and pairs with X by W₀, its own squared norm. Projection inequality and Cauchy force the projection to equal A(L). The product identity therefore reads
+```
+X(L,K) ∔ X(L,K′) = (A(L) ∔ X(L,K′)) ∔ C(K′−K).
+```
+This is the additive identity for a genuine high translation, not for the nonadditive low representative shift.
+
+Suppose d(X,Ã(L)∔C̃(K))=ε̃. Project onto L; independence and the conditional independent-sum rule give d(A,Ã)≤ε̃. Replacing the two X terms on the left costs at most 2ε̃. Replacing A and X on the right costs at most 2ε̃. Both sides can now be regrouped with the common independent 2Ã(L), and its cancellation leaves
+```
+d(C̃(K) ∔ C̃(K′), C̃(K′) ∔ C(K′−K)) ≤ 4ε̃.
+```
+Add C(K′) to both sides, nonexpansively. The source selfabsorption of C and its invariance under −1 give
+```
+C(K′−K) ∔ C(K′) = C(K) ∔ C(K′).
+```
+The regrouping on this side is justified because K′ is independent of K′−K; after replacing via selfabsorption, K′ is also independent of K. Both sides therefore have the common independent C̃(K′)∔C(K′), which cancels to give d(C̃,C)≤4ε̃. The exact product distance on the two ordinary digit axes is at most √17·ε̃ between the approximate and canonical products. By the triangle inequality the specified product defect is at most (1+√17)ε̃. This proves the claimed uniform obstruction even for families chosen separately at each advanced stage. It says nothing about a decomposition that changes the literal two axes or about the sign of the unit covariance.
+
 No fixed raw-digit splitting, no actual unit-shift sign, and no direct charged prime/real inequality should be inferred beyond the explicit obstruction. The proof uses original source operations; it is not a Lean compilation.
