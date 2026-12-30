@@ -1,0 +1,61 @@
+{
+ "prereg_sha256": "9bd953bf82d237da6b280fc12f6aeaf3a7dc1661dbd273f4e37dd762ddd03a76",
+ "cases": 400,
+ "D_tested": 18952,
+ "S1_fail": [],
+ "S2_fail": [],
+ "S3_fail": [],
+ "S5_fail": [],
+ "S5_checked": 8952,
+ "harmless_D": 1934,
+ "nontrivial_defect": 17018,
+ "max_s": 2193360,
+ "nonprimitive_rejected": 0,
+ "snf_vs_sympy_mismatch": 0,
+ "S4": {
+  "3": {
+   "all_(n-1)_projections_unimodular": true,
+   "components": 1,
+   "smith_ok": true
+  },
+  "4": {
+   "all_(n-1)_projections_unimodular": true,
+   "components": 1,
+   "smith_ok": true
+  },
+  "5": {
+   "all_(n-1)_projections_unimodular": true,
+   "components": 1,
+   "smith_ok": true
+  },
+  "6": {
+   "all_(n-1)_projections_unimodular": true,
+   "components": 1,
+   "smith_ok": true
+  }
+ },
+ "neg_control": {
+  "DL_equals_L": true,
+  "components": 2,
+  "S2_would_predict_equal": false,
+  "control_bites": true
+ },
+ "neg_control_posthoc_explicit": {
+  "ctrl1": {
+   "DL=L": true,
+   "PL_in_L": false
+  },
+  "ctrl2": {
+   "DL=L": false,
+   "snf_joint": [
+    1,
+    2
+   ],
+   "snf_A": [
+    1,
+    4
+   ]
+  }
+ },
+ "neg_control_note": "The coded control only recorded DL=L for ctrl1; the two explicit controls above were added after the run (post hoc) to state exactly which equivalence fails for non-primitive L."
+}
