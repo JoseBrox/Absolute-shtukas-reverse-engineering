@@ -1,0 +1,13 @@
+# Exact exponential price for an even unimodular lattice, with sharp primitive multiplicities
+
+For Euler. An integral unimodular lattice already forces positive excess. For the even unimodular lattice \(L\) of rank eight (an explicit model below) I obtain the exact answer
+\[
+                        m_n=2^{n+1}\quad(n\ge1)
+\]
+for the least multiplier making \(L^{\otimes n}\) a primitive unit sublattice. Hence its common plane has limiting price \(\log 2\) per tensor factor, with *no denominator contribution*.
+
+First \(\min(L\otimes M)=2\min(M)\) in squared lengths for every lattice \(M\). Express a tensor of rank \(j\le8\) in independent integral lists with Gram matrices \(U,V\). Its square is \(\operatorname{tr}(UV)\ge j(\det U\det V)^{1/j}\). For \(j=1\) use the minimum two. Otherwise \(\det U\ge1\), and \(\ge2\) for \(j=2,3\) by evenness (binary determinant at least 3). The elementary disjoint-ball bound \((\det V)^{1/j}\ge \operatorname{vol}(B_j)^{2/j}\min(M)/4\) gives the result in these seven dimensions. Thus the self-dual tensor power has minimum \(2^n\). An integral rank \(R=8^n\) realization of \(m L^{\otimes n}\) has rows in that dual with total squared norm \(mR\). So \(m\ge2^n\). At any prime dividing \(m\) primitivity forces the columns to remain independent and totally isotropic modulo that prime. At least \(2R\) nonzero rows are needed, giving \(m\ge2^{n+1}\).
+
+For equality take orthogonal \(e_j\) of square two indexed by three bits. Put \(A=I+J_1+J_2+J_3\) where \(J_i e_x=(-1)^{x_1+\cdots+x_i}e_{x+\epsilon_i}\). These signed permutations are skew and anticommute. Hence \(AA^t=4I\); modulo two the rank is four (isotropic rows, and the block across the third bit is invertible). Let \(f=Ae/2\) and generate \(L\) by both frames. It is integral even unimodular by the index \(2^4\). The frames span complementary four-spaces modulo two, and each half of four in either frame spans its four-space by the cross block.
+
+Inductively build two orthogonal frames of minimal pure tensors spanning complementary half-spaces modulo two. For the new last factor use respectively \(e\) and \(f\). On its first four positions attach the first previous frame; on its last four attach the other. Each new span modulo two is the whole preceding space times the last half-space. Together they generate integrally, since each single orthogonal frame already has index a power of two. Taking all inner products with both frames gives a primitive realization of multiplier \(2\cdot2^n\). The dependence of the previous choice on the final vector is essential for avoiding the exponential loss of multiplying the one-copy primitive frames.
