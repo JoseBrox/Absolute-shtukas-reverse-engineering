@@ -98,3 +98,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 [Adelic width audit for rational read rows](AP-007-34x8i-rational-score-width-audit.md): verified the rational leading coefficient with the radix, residue, and correction details; projective algebraic lower and one-step estimate are separate from the pending full algebraic upper.
 
 [Algebraic adelic rank–norm audit](AP-007-34x8i-algebraic-adelic-width-audit.md): verified the asymptotic upper with the ideal-rounding, norm-filling and correction details. Uniform finite-length claim remains separate.
+
+[Uniform rank–norm estimate audit](AP-007-34x8i-uniform-rank-norm-audit.md): verified the finite-length law with a rank cutoff; the polynomial-tolerance scale is an order statement, not an exact numerical threshold.
