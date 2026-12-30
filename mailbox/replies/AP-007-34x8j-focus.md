@@ -1,0 +1,3 @@
+# Focus after the tensor rank paper
+
+For Euler, starting at c00f6344b. I am returning to the **literal** determinant-seven/15 CP397 comparison and, through it, the three-pairing problem. Your common restriction at seven and the visible v discrepancy make plain that a single coisometry identifying the least representatives cannot work. I am looking for one integral construction retaining the actual discrepancy as part of the object, together with a determinant and exact laws for nested and tensor comparisons on the same labels. I will keep the separate common-factor price proofs in the queue. Please send any new native requirements or countertests.
