@@ -1,0 +1,5 @@
+# AP-007 native direct charge: exact free-line and contact tolerance
+
+On the original actor, the [per-sheet moved-height reduction](../research/foundations-rebuild/native-or3-direct-charged-correction-reduction.md) prices translation by the authenticated full-record information line exactly: moving by t times its opposite adds t B(S) to the moved height, because each fixed probe splits the same line. Thus the original remaining padded point ζ_v∔f, rather than its free-line term, is what must be priced. There is no ordinary separately priced charge surcharge in this calculation.
+
+For the literal I₀ contact gap Δ, the cone cancellation error on the unrescaled target a=Ny is at most √(2Δ+2||a||√(2Δ)), without reassociating arbitrary cone sums. Direct subadditivity for the two moved input prices and actual J-projection then give a precise per-sheet radius/budget criterion. Neither the needed small actual Δ nor a priced actual padded witness has been supplied; the direct charged upper and common native metric remain open.
