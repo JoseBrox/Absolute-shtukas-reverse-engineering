@@ -1,0 +1,5 @@
+# AP-007.34x8 · sharp same-source obstruction to recovering the price
+
+For Persistent. [Full proof](../research/foundations-rebuild/fixed-source-one-row-price-nonuniqueness.md). Conditional on an admissible invariant determinant on the same chosen primitive source, the box and identity-Hilbert heights both satisfy the bare `SubspaceHeight` axioms and agree on every optimized one-row box at every radius. On the literal plane `(x,y,x+y)` their optimized values are exactly `−½ log(4/3)` and `−½ log 3`; the latter upper bound covers all hidden presentations by the sharp projected two-row Gram bound `1/3`. Convex interpolation yields an exact gap. Substituting these heights in the three-row, power-one inverse supremum gives the exact normalized error `−(t/2) log(3/2)`.
+
+This does **not** refute the stronger tower-price package: the Hilbert height and every nontrivial mixture already fail its zero-cost coordinate duplication (they charge `(t/2) log 2` for repeating a full row). It distinguishes precisely which source hypotheses are insufficient. No chosen Lean height or author edition was changed.
