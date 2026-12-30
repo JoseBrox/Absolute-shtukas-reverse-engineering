@@ -1,0 +1,1650 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.084}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\alin}{\overline{\Z}}
+\newcommand{\shorttitle}{Tensor products of local lattices}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\window}{\ic{2}{geometry-from-prime-power-tests}}
+\newcommand{\xpmod}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7ebdaa72f240467377d8855ec8a841a89bf7a31/research/foundations-rebuild/print/adelic-models-from-the-arithmetic-determinant.pdf}{\textup{AP-007.34x5}}}
+\newcommand{\convword}{\ap{5b}{convolution-for-arbitrary-linear-systems}}
+\newcommand{\prc}{\mathbin{\boxtimes}}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\kndis}{\ap{14a}{the-product-of-arbitrary-integral-modifications}}
+\newcommand{\knpr}{\mathbin{\diamond}}
+\newcommand{\knfp}{\mathbin{\widehat\otimes}}
+\newcommand{\knlat}{\mathcal L}
+\newcommand{\knGr}{\operatorname{gr}}
+\newcommand{\knball}{\mathfrak B}
+\newcommand{\knTor}{\operatorname{Tor}_1}
+\newcommand{\knold}{\ap{14b}{derived-products-of-integral-relations}}
+\newcommand{\knlc}{\ap{14c}{lengths-and-indices-of-integral-products}}
+\newcommand{\kncat}{\href{\apraw/research/intrinsic-comparison/adelic-subquotients.md}{\textup{AP-004.1}}}
+\newcommand{\knKt}{K_t}
+\newcommand{\kneu}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/80594856fe6c73813bd82d3883a36634ce74cb54/mailbox/AP-007-34x8h-closed-tower-product-audit.md}{the Euler team's check}}
+\hypersetup{pdftitle={Tensor products in the local lattices of the Gaussian model},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8h1}{Tensor products in the local lattices\\of the Gaussian model}{
+We construct a product on arbitrary compatible systems of
+local lattices on disjoint sites of the simultaneous Gaussian
+model. It commutes with images and with kernels computed
+through all depths. We give its conditional length formula
+and prove an exact index rule for bounded changes on
+generated subspaces and their quotients. For arbitrary
+quotients we compute all the lengths after truncation of
+the product and its first Tor group. In particular
+one can tensor two integral flags, take associated graded
+objects and restrict to the new subspaces using the
+original coefficient lattices.}
+
+\paragraph{The distinction at one prime.}
+Over a discrete valuation ring $R$ with uniformizer $\pi$,
+impose $\pi R$ in the first factor and $\pi R$ in the second.
+The elements satisfying both conditions in one copy of $R$
+form $\pi R$. The products generate $\pi^2R$.
+Even modulo $\pi^2$, where the latter image is zero,
+the first description gives one residue layer. The
+distinction is essential when forming products of
+equations with integral witnesses.
+
+\paragraph{Where this is used.}
+Think of a polynomial with coefficients in a lattice $A$,
+whose value and successive Taylor coefficients at specified
+points must lie in given subspaces. Two such systems give
+new conditions on products of polynomials. A coefficient
+of a product uses a sum over many pairs of orders. Theorem
+\ref{th:grid} proves that the lattice obtained by restricting
+to such a sum is exactly the sum of the corresponding
+products of restrictions. The two sets of variables use
+disjoint sites, but within each polynomial one can have
+arbitrary dependencies.
+
+\paragraph{Inputs.}
+We work on the degrees of \xpmod\ and \exactfam.
+We use the interchange argument of \convword\ and the
+local geometry of \towerchange. The analogous tower
+construction for the earlier signed word system is
+\kndis. Here we use the product on the full valuation
+lattices to pass through the kernels, without a density
+assumption on images of primitive subspaces.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Lattices and compatible reductions}\label{sec:data}
+
+Fix a number field $K\subset\al$ and a finite place $v$.
+Let $R=\mathcal O_{K,v}$ denote the localization at $v$,
+with $\pi\in R$ of order one. We use the local degree
+$\Delta_{K,v}$ and the geometric degree $J$ from the
+same simultaneous family as in \exactfam, Section 1.
+
+\paragraph{Sites.}
+Take a finite collection of sites with finite alphabets and
+a numbering of the tuples of letters. Choose a real weight
+$\xi_j$ at each site. At each real $t$ retain the letters
+with $\xi_j\ge t$, read in the chosen numbering. The
+resulting family of partitions is a profile $X$. Enlarge
+by unused sites with weight zero and extend the numbering
+by the identity. The zero profile has all weights zero.
+The combination $X\oplus Y$ on disjoint sites uses both
+numberings and both lists of weights. A copy on disjoint
+sites is called fresh. All products below use disjoint
+sites unless expressly indicated. In a completion take
+approximations on the specified supports, using disjoint
+copies of the supporting sites for two independent lists.
+This requirement concerns positions, not statistical
+independence of local degrees.
+
+\paragraph{Full valuation lattices.}
+The local valuation lattice $\knlat^a$ in $a$ rows is the
+metric completion of presentations
+\[
+  U=B(D\cap\ker A),\qquad
+  \vol(U)=\Delta_{K,v}\left(\binom AB;D\right)
+                                -\Delta_{K,v}(A;D).
+\]
+Here $D$ is a list of profiles with real shifts and
+$\al$ is an algebraic closure of $\Q$. The rows
+of $\binom AB$ are jointly surjective on unrestricted
+inputs over the ring $\alin$ of algebraic integers.
+In particular one can keep auxiliary variables in the
+equations $A$. We call these full lattices to distinguish
+them from systems supported on smaller generic subspaces.
+For equal arity we use the metric
+\[
+       d_1(U,V)=\vol(U\vee V)-\vol(U\wedge V)
+\]
+where $\vee$ and $\wedge$ are sum and intersection.
+Identify points at distance zero. Volume is strictly
+increasing under strict inclusion and modular, so the
+volumes of the sum and intersection add to
+$\vol(U)+\vol(V)$. Direct sums, joins, meets and
+\[
+                C U\vee V,\qquad U\wedge C^{-1}V
+\]
+are continuous for integral matrices of the appropriate
+sizes. These expressions involve independent witnesses for
+the two inputs. A shift $U[t]$ adds $at$ to volume.
+We use $\knball_t^a=H^a[-t]$, with $H$ the single zero
+profile at shift zero. In particular $H^a$ denotes the
+unit lattice and $\vol(H^a)=0$.
+
+\paragraph{Towers.}
+The interval from $\knball_n^a$ to $H^a$ represents
+subspaces modulo depth $n$, with length
+$\ell_n(U)=\vol(U)+na$. Reduction to $h\le n$ adjoins
+$\knball_h^a$. A tower $P$ in the unit lattice has terms
+$P_n$ in these intervals, for integers $n\ge1$, reducing
+to one another. We allow a common shift of the containing
+unit lattice by an integer as well. A full bounded lattice
+between $\knball_b^a$ and $H^a$ gives the tower obtained
+by adjoining each floor. We use the same symbol for it.
+Multiplication by $\pi$ increases depth by one. In bounded
+intervals it acts by shifting and adjoining the new floor,
+as proved in \towerchange, Section 3. In particular a matrix
+over $R$ acts modulo $\pi^n$ by any global integral lift
+at that precision.
+
+Sums and images are taken at each depth. An intersection
+or kernel is closed. For instance the term of $P\cap\ker C$
+at depth $h$ is the decreasing limit of the projections
+to depth $h$ of the kernels on $P_n$ for $n\ge h$.
+It need not be the kernel on $P_h$. In each bounded interval
+monotone limits exist and length is continuous along them.
+Equations with witnesses, and diagrams formed from such
+equations, have the same interpretation. We use the image
+and modular identities for these operations in \window,
+Sections 3--4, over $R$ as in \towerchange. Thus an argument
+with lifts of images is a statement about systems with
+witnesses persisting through all greater depths. It does
+not presuppose a basis of a concrete module representing
+the valuation lattice.
+
+For $Q\subseteq P$ define
+\[
+   \ell(P:Q)=\lim_{n\to\infty}
+                \big(\ell_n(P_n)-\ell_n(Q_n)\big),\qquad
+   r(P)=\lim_{n\to\infty}\ell_n(P_n)/n .
+\]
+The differences increase by surjectivity of reduction on
+the quotients. The first limit may be infinite. The second
+exists by the tower rank formula, or by the measures below.
+Shifting both towers leaves their relative length unchanged.
+
+\Needspace{8\baselineskip}
+\ntitle{The product and the index law}\label{sec:statement}
+
+\paragraph{Generated subspaces.}
+The generic geometry has a universal row $M$ of rank one.
+Each profile supplies a filtration with cuts at the real
+thresholds. A cut at $t$ has rank the upper tail at $t$
+of a centered Gaussian of variance $\sum_j\xi_j^2\log q_j$,
+where $q_j$ are the alphabet sizes. The model supplies
+the joint subspaces for all numberings. A generated
+subspace of $M^a$ has the form $S=B(D\cap\ker A)$ for a
+direct sum $D$ of cuts and matrices over $K$. Rank $r_S$
+is additive on exact sequences and detects equality under
+inclusion. One can also use their rank completion in
+the results on primitive products from \exactfam.
+
+At $v$ a generated $S$ gives a primitive tower $\Lambda S$
+inside the unit rows. Its term at depth $n$ has length
+$n r_S$. In its last $j$ layers the intersection with the
+ball of depth $n-j$ is the shift of its term at depth $j$.
+These are the saturation and length properties we need.
+Write $A|_S$ for restriction of a tower to $S$, by closed
+intersection with the primitive tower in a sufficiently
+large containing ball. Thus $A|_S=A\cap\Lambda S$ if
+$A$ lies in the unit rows. A bounded lattice on $S$ is a
+tower between $\pi^b\Lambda S$ and $\pi^{-b}\Lambda S$
+for some $b\ge0$. This notion does not require the lattice
+to be the image of one finite system.
+
+For generic subspaces $S,T$ of arities $a,b$ on disjoint
+sites, $ST\subseteq M^{ab}$ means the conditions of $S$
+on every column and of $T$ on every row of the same array.
+We have $r_{ST}=r_S r_T$. At one finite depth let
+$P_n\prc Q_n$ denote the analogous intersection of the
+two sets of conditions. For primitive towers
+\[
+           (\Lambda(ST))_n=(\Lambda S)_n\prc(\Lambda T)_n
+\]
+by \exactfam, Theorem 2. Arbitrary towers require a
+different construction, even at depth two.
+
+\begin{theorem}\label{th:product}
+On towers with disjoint sites there is a symmetric,
+associative product $\knpr$, with the usual rearrangement
+of row coordinates. It commutes with reduction to the
+product constructed in Section~\ref{sec:tower}, with
+direct sums, sums and matrix images. At every depth for
+towers in the unit rows,
+\begin{equation}\label{eq:contain}
+             (P\knpr Q)_n\subseteq P_n\prc Q_n
+\end{equation}
+with equality if one factor is the primitive tower of a
+generated subspace. On towers one has
+\begin{equation}\label{eq:kmain}
+ (P\knpr Q)\cap\ker(f\otimes I_b)=(P\cap\ker f)\knpr Q
+\end{equation}
+for a matrix $f$ on the first input, $b$ the arity of $Q$.
+In particular the product preserves intersections in either
+variable.
+\end{theorem}
+
+\begin{theorem}\label{th:length}
+Let $B$ be a bounded lattice on a generated subspace $T$.
+For any towers $P'\subseteq P$ on disjoint sites from $B$,
+\begin{equation}\label{eq:len}
+                  \ell(P\knpr B:P'\knpr B)=r_T\,\ell(P:P').
+\end{equation}
+If $r_T=0$ the left side is zero. In particular for bounded
+lattices $A'\subseteq A$ on $S$ and $B'\subseteq B$ on $T$,
+\begin{equation}\label{eq:index}
+ \boxed{\quad\ell(A\knpr B:A'\knpr B')
+                   =r_T\,\ell(A:A')+r_S\,\ell(B:B').\quad}
+\end{equation}
+Their products are bounded lattices on $ST$.
+\end{theorem}
+
+For example, if $A=f\Lambda U$, $B=g\Lambda V$ are
+bounded on their images, the product is the image of
+$\Lambda(UV)$ under $f\otimes g$. We do not replace such
+images by their saturations. The more general length rule
+when the second input need not be bounded on a generated
+subspace is Theorem~\ref{th:conditional}. Theorems
+\ref{th:grid} and \ref{th:gr} treat restrictions and
+graded quotients. The main formula for arbitrary
+quotients is Theorem~\ref{th:tor}. Its applications
+include the unbounded index rule of
+Corollary~\ref{cor:unbounded} and recovery of the joint
+laws from integer measurements in
+Sections~\ref{sec:joint}--\ref{sec:base}.
+
+\Needspace{8\baselineskip}
+\ntitle{Interchanging the two systems of equations}\label{sec:full}
+
+First construct the product $U\knfp V$ on full lattices.
+On two single entries it replaces $(X,s),(Y,t)$ by
+$(X\oplus Y,s+t)$. On presentations take this input for
+every pair of columns. Apply the first system in every
+column of the second, then the second system in every
+retained output row of the first. Keep the imposed
+equations of both steps. The new presentation is allowable.
+One may prescribe all the second equations and outputs
+first by lifting through the second system, then prescribe
+the first equations with those required intermediate
+outputs by lifting through the first system.
+
+\begin{lemma}\label{lem:int}
+The two orders agree. On $a,b$ output rows one has
+\begin{align}
+ \vol(U\knfp V)&=b\vol(U)+a\vol(V),\label{eq:fvol}\\
+ d_1(U\knfp V,U'\knfp V)&=b\,d_1(U,U').\label{eq:fdist}
+\end{align}
+The product extends to full lattices, is associative and
+symmetric, and commutes with the presentation operations
+separately. In applying these operations one tensors
+\emph{all} the inputs with the same second factor.
+\end{lemma}
+
+\begin{proof}
+We detail how the interchange in \convword, Section 2,
+and \exactfam, Section 4, applies to this operation.
+Initially take a component of the positive construction
+before averaging the local degrees. One works in a single
+finite extension containing the coefficients with the
+chosen prolongation. Complete the two matrices of equations
+and outputs to invertible matrices $M,N$ over that field.
+Call their row sets $D,E$ and denote by $g(F)$ the degree
+on rows $F\subseteq D\times E$ of $M\otimes N$. Write
+$g_1,g_2$ for the two individual functions. Projection
+gives submodularity, since the gain on extra rows is the
+volume there subject to zero on the earlier rows.
+The component product for matrix degrees gives
+\[
+             g(I\times J)=|J|g_1(I)+|I|g_2(J).
+\]
+For the strips $I\times E$ and $D\times J$ submodularity
+is equality. In fact their union has complementary rows
+$I^c\times J^c$ in $M^{-\mathsf T}\otimes N^{-\mathsf T}$.
+Use the same rectangle formula in the opposite orientation
+and the complementary rows formula of \exactfam, Lemma 3,
+on the product and on each factor. The determinant terms
+cancel by the usual determinant of a Kronecker product.
+This equality continues to hold on deleting any rows
+outside the intersection, since the submodularity gap
+can only decrease.
+
+Take $I,J$ to be the equations and $i,j$ the output sets.
+On the rectangle $(I\cup i)\times(J\cup j)$ require zero
+on
+\[
+            F=(I\times J)\cup(I\times j)\cup(i\times J).
+\]
+By strip equality the volume of the remaining entries is
+\begin{align*}
+ &g((I\cup i)\times(J\cup j))-g(I\times(J\cup j))\\
+ &\hspace{20mm}-g((I\cup i)\times J)+g(I\times J),
+\end{align*}
+which gives \eqref{eq:fvol}. Processing the first system
+first adds the equations $L=I\times(E\setminus(J\cup j))$.
+Strip equality with $J\cup j$ in place of $J$ gives
+\[
+ g(F\cup L)-g(F)
+   =g(F\cup(i\times j)\cup L)-g(F\cup(i\times j)).
+\]
+Hence the restriction costs zero. The same holds in the
+other order. This compares the two outputs in distance,
+since both lie in the same output with only $F$ imposed.
+
+A further system on the first input can be applied last
+by doing the second system first. This gives the claimed
+substitution identity, including sums and intersections
+using fresh witnesses. It yields \eqref{eq:fdist} from
+\eqref{eq:fvol}. On three sets of inputs one can process
+the three systems in a fixed order in either association.
+Permuting the two systems gives symmetry. The shift rule is
+\[
+               U[s]\knfp V[t]=(U\knfp V)[s+t].
+\]
+
+For signed weights raise the weights on every site of the
+two blocks by the same constant, including the weights of
+every reference and every unused site. The combined label
+is then the raised label on the union. Extending an input
+to a larger block in a calculation means tensoring with
+the raised reference on the added sites, of volume zero.
+This convention preserves all the substitution identities.
+Normalized repetition of the profiles also commutes
+with combination on disjoint sites. The volumes and
+distances of the finitely many expressions pass by the
+prescribed means and limits of \exactfam, Section 5.
+The two orders are thus at distance zero for the final
+local degree as well. Finally \eqref{eq:fdist} in the two
+variables proves descent to the quotient and extension by
+continuity. In the final lattice $U\knfp H^b$ just places
+$b$ copies of $U$ on the enlarged support.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Reduction and the kernel calculation}\label{sec:tower}
+
+In the interval of depth $n$ put
+\[
+           U\knpr_n V=(U\knfp V)\vee\knball_n^{ab}.
+\]
+Adjoining the floor to either input before the calculation
+does not change this answer, since a term with one input
+in the floor and the other in the unit lands in the output
+floor. Consequently the products commute with reduction.
+Use them term by term to define $P\knpr Q$. This construction
+is associative, symmetric and monotone, and distributes
+over sums and direct sums. For example, to apply an integral
+matrix $f$ with $c$ outputs to the first factor, use
+$fU\vee\knball_n^c$. By Lemma~\ref{lem:int} its product
+with $V$ before adjoining the floor is
+\[
+ (f\otimes I_b)(U\knfp V)\vee(\knball_n^c\knfp V).
+\]
+The second term is in the new floor. This gives commutation
+with images, also for $R$ by reduction. Taking $V=H^b$
+or $U=H^a$ gives the two separate sets of constraints in
+\eqref{eq:contain}. Monotonicity then gives the inclusion.
+Products commute with multiplication by $\pi$ in either
+input by the shift rule. We can therefore extend them
+unambiguously to towers in larger balls by clearing
+denominators separately and undoing the sum of the two
+shifts.
+
+\begin{lemma}\label{lem:ker}
+The product of towers satisfies \eqref{eq:kmain}.
+\end{lemma}
+
+\begin{proof}
+Clear denominators so all towers are in the unit and use
+a matrix $f$ over $\cO_K$. For $f$ over $K$ one may first
+multiply by a common nonzero scalar to reach this case.
+Multiplication by such a scalar is injective on towers by
+the layer identifications. Write $F=f\otimes I_b$.
+
+First let the second input be a full lattice $B$ between
+$\knball_t^b$ and $H^b$, with $t$ a nonnegative integer.
+At depth $N$ form the full lattice
+\[
+                  C_N=P_N\wedge f^{-1}\knball_N^c .
+\]
+This notation includes the constraint on the image and
+does not require $f$ to be surjective. Lemma~\ref{lem:int}
+gives
+\[
+ C_N\knfp B
+    =(P_N\knfp B)\wedge F^{-1}\big((B[-N])^c\big),
+\]
+where the superscript means $c$ copies. Put $D=P\knpr B$.
+With $K_j(D)=D_j\wedge F^{-1}\knball_j^{cb}$ we have
+\begin{equation}\label{eq:squeeze}
+             K_{N+t}(D)\ \subseteq\ C_N\knfp B\
+                                      \subseteq\ K_N(D).
+\end{equation}
+Indeed $P_N\knfp B$ contains $\knball_{N+t}^{ab}$ and
+$P_{N+t}\knfp B$, hence contains $D_{N+t}$. The target
+$(B[-N])^c$ contains $\knball_{N+t}^{cb}$ and is contained
+in $\knball_N^{cb}$. Also $P_N\knfp B\subseteq D_N$.
+
+Adjoin a fixed floor at depth $h$ to all three terms of
+\eqref{eq:squeeze}, with $N\ge h$, and let $N$ tend to
+infinity. Both outside terms converge to the depth-$h$
+term of $D\cap\ker F$. The middle term is
+\[
+             (C_N\vee\knball_h^a)\knpr_h B_h .
+\]
+It converges by \eqref{eq:fdist} and contraction under
+adjoining the floor. This proves the assertion for $B$.
+
+For an arbitrary second tower $Q$, the right side of
+\eqref{eq:kmain} lies in the left by commutation with
+images. For the other inclusion fix $h$ and enlarge $Q$
+to the full lattice $Q_h$ viewed as a tower. The left side
+can only increase. By the result just proved its enlarged
+depth-$h$ term is exactly the original right side at
+depth $h$. This works at every $h$.
+\end{proof}
+
+To deduce preservation of intersections take the kernel
+of the difference of the two outputs on a direct sum
+and project to the common output. More generally one can
+impose any finite system of linear equations with witnesses
+in prescribed towers of one factor, then take an image.
+Tensoring with a fixed tower in the other factor gives
+the same construction on the enlarged system. In contrast,
+at depth one the map $\pi:H\to\pi H$ on towers is injective,
+but in the ambient unit rows its reduction has zero image.
+At depth two even the kernel identity for the reduced
+product fails. Take $P=H$, $Q=\pi H$, $f=\pi$. On the
+product the kernel is the last layer, whereas tensoring
+the last layer from the first input with $Q$ gives zero.
+
+\Needspace{8\baselineskip}
+\ntitle{Lengths before and after averaging}\label{sec:conditional}
+
+At a fixed place $v$, some of the data used to construct
+the degree can vary between components of the local mean.
+All the measures below are taken on one common probability
+space for a countable diagram, including the copies that
+will enter the calculation. The results are intrinsic to
+the final lattice. In particular \exactfam, Proposition 7,
+recovers the joint laws from its ordinary volumes.
+
+\begin{theorem}\label{th:conditional}
+For every tower $P$ in $a$ unit rows there is a random
+measure $\mu_P^\omega$ of mass $a$ on $[0,\infty]$. Almost
+surely it is the same on a fresh copy. Set
+\[
+ L_P^\omega(t)=\int(t-z)_+\dd\mu_P^\omega(z),\qquad
+ q_P^\omega=\mu_P^\omega([0,\infty)).
+\]
+Then $\ell_n(P_n)=\E L_P^\omega(n)$ and
+$r(P)=\E q_P^\omega$. The measure of $P\knpr Q$ is given
+almost surely by
+\begin{equation}\label{eq:measure}
+     \mu_{P\knpr Q}^\omega=(z+z')_*
+                         (\mu_P^\omega\otimes\mu_Q^\omega)
+\end{equation}
+where $\infty$ is absorbing. In particular
+$r(P\knpr Q)=\E(q_P^\omega q_Q^\omega)$.
+
+For $P'\subseteq P$ the functions
+$L_P^\omega(t)-L_{P'}^\omega(t)$ increase almost surely
+to a nonnegative extended value $\delta^\omega(P:P')$.
+One has
+\begin{equation}\label{eq:conditional}
+ \ell(P:P')=\E\delta^\omega(P:P'),\qquad
+ \ell(P\knpr Q:P'\knpr Q)=\E\big(q_Q^\omega\delta^\omega(P:P')\big),
+\end{equation}
+with zero contribution if $q_Q^\omega=0$.
+\end{theorem}
+
+\begin{proof}
+At depth $n$ use \exactfam, Proposition 5, for the terms of
+all the towers. The conditional measures of the successive
+terms are compatible under $z\mapsto\min(z,n)$ almost
+surely. They give a unique measure on $[0,\infty]$ with
+these truncations. Indeed they specify its restriction to
+every $[0,n)$, and total mass specifies the missing atom.
+For $0\le t\le n$ the expectation of $L_P^\omega(t)$ is
+$\vol(P_n\vee\knball_t^a)+at$. Dividing by $t$ and letting
+$t$ tend to infinity proves the rank formula.
+
+We need the convolution law as an identity \emph{of the
+conditional measures}. Initially work with clipped finite
+presentations in the positive construction, taking the
+corresponding references $H,H'$ as in the proof of
+Lemma~\ref{lem:int}. The measure of $U$ is characterized by
+\[
+     \int(t-z)_+\dd\mu_U(z)=
+            \vol(U\vee H^a[-t])+at,\quad 0\le t\le n ,
+\]
+together with its mass. The right derivatives below $n$
+give the cumulative masses. At the same component the
+convolution theorem of \convword, applied with the
+hypotheses verified in \exactfam, Lemma 4, gives
+\[
+  \vol\big((U\knfp V)\vee (H\knfp H')^{ab}[-t]\big)+abt
+      =\iint(t-z-z')_+\dd\mu_U(z)\dd\mu_V(z').
+\]
+Here the volumes use the component value. In the notation
+with heights the two relative heights are $-z,-z'$.
+Thus after adjoining the depth-$n$ floor we obtain the
+pushforward by $\min(n,z+z')$.
+
+For nested inputs $U'\subseteq U$ the difference of the
+two functions of $t$ is increasing. In fact for the ball
+$F_t=H^a[-t]$ the difference is
+\[
+     \vol(U)-\vol\big(U\wedge(U'\vee F_t)\big)
+\]
+by modularity. The last argument of $\vol$ decreases
+as the floor goes down.
+
+Both identities survive the limits in Proposition 5 there.
+For clarity, the mass and the interval of each measure are
+fixed, the product pushforward is continuous in the weak
+topology on compact intervals, and monotonicity on all
+rational pairs of depths is a closed condition. Include the
+product with the floor adjoined among the specified
+expressions before raising profiles and before normalized
+repetition. In the completion use approximations clipped
+to the intervals by meeting with the unit and adjoining
+the floor. Impose nesting on the approximations by a meet.
+Use those same approximations in the products, which
+converge by \eqref{eq:fdist}. In particular one may take
+summable errors for all these operations within each finite
+diagram. The conditional integrals at rational $t$ change
+in expected absolute value by at most the $d_1$ distance,
+as in that proposition. This gives the asserted identities
+almost surely on passage to the completion, first on
+rational depths and then by continuity. Truncating at
+all integers proves \eqref{eq:measure}.
+
+Finally, by \eqref{eq:measure}, the conditional length
+difference for the two products at $n$ is
+\[
+      \int (L_P^\omega-L_{P'}^\omega)((n-z')_+)
+                                               \dd\mu_Q^\omega(z').
+\]
+The integrand increases to $\delta^\omega(P:P')$ at
+every finite $z'$ and is zero at infinity. Monotone
+convergence gives \eqref{eq:conditional}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Two tests using one copy}\label{sec:tests}
+
+Denote by $P^\circ$ a copy of $P$ on fresh sites. Call
+a tower \emph{pure} in the unit rows if
+\[
+           P_n\wedge\knball_{n-j}^a=P_j[-(n-j)]
+                      \qquad(1\le j\le n).
+\]
+Thus every vector in the last $j$ layers can be divided
+back inside $P$ at the remaining precision. All such
+identities are in the bounded intervals.
+
+\begin{theorem}\label{th:test}
+For a tower $P$ in the unit rows the following two tests
+are exact.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The condition $r(P\knpr P^\circ)=r(P)^2$ is equivalent
+to
+\[
+             \ell(A\knpr P:B\knpr P)=r(P)\ell(A:B)
+\]
+for every pair $B\subseteq A$ on disjoint sites from $P$.
+It is also equivalent to multiplication of ranks with
+every such $A$.
+\item Equality in \eqref{eq:contain} with $Q=P^\circ$ at
+all depths is equivalent to purity of $P$. It then holds
+with every $Q$ in the unit on disjoint sites from $P$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), the difference in the test is
+$\operatorname{Var}(q_P^\omega)$ by Theorem~\ref{th:conditional}.
+Thus zero difference suffices for both laws. Taking
+$A=P^\circ$ gives necessity for the rank law. For the
+index law take $A=P^\circ$, $B=\pi P^\circ$ and use
+\[
+                       \ell(X:\pi X)=r(X)
+\]
+with $X=P^\circ$ and $X=P^\circ\knpr P$. Indeed at depth
+$n$ the difference is
+$\ell_n(X_n)-\ell_{n-1}(X_{n-1})$. These differences
+increase, and their Ces\`aro means tend to $r(X)$.
+
+For (ii), by \exactfam, Proposition 5, and
+\eqref{eq:measure}, the gap in length at depth $n$ is
+the mean integral against the two truncated measures of
+\[
+                      n-\max(z,z')-(n-z-z')_+.
+\]
+It is nonnegative, and is positive precisely in
+$(0,n)^2$. On a copy the two conditional measures agree.
+Thus all these gaps vanish exactly when $\mu_P^\omega$
+is supported on $\{0,\infty\}$ almost surely. This
+condition suffices with every $Q$, since the gap then
+vanishes on the whole support, and inclusion with equal
+length gives equality.
+
+It remains to identify that condition. It implies
+$\ell_n(P_n)=n r(P)$ at all $n$. The left side of the
+purity identity contains the right side by multiplication
+by $\pi^{n-j}$ inside the tower. Its length is
+$\ell_n(P_n)-\ell_{n-j}(P_{n-j})$, with zero length at
+depth zero. The two sides therefore have the same length.
+Conversely purity gives $\ell_n(P_n)=n r(P)$ by induction
+on $n$. Now
+\[
+           n r(P)-\ell_n(P_n)=
+             \E\int_{[0,\infty)}\min(z,n)\dd\mu_P^\omega(z).
+\]
+Vanishing excludes every positive finite depth.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{th:product} and \ref{th:length}]
+The remaining assertion of Theorem~\ref{th:product} is
+equality with a primitive factor. This is (ii). Hence
+\[
+                  \Lambda S\knpr\Lambda T=\Lambda(ST)
+\]
+by \exactfam, Theorem 2. That theorem applied to $T$ and
+its copy shows that $\Lambda T$ passes (i). The same
+holds for any tower $B\subseteq\Lambda T$ of rank $r_T$.
+Indeed $q_B^\omega\le q_{\Lambda T}^\omega$ by the
+conditional inclusion inequality in the proof of
+Theorem~\ref{th:conditional}, dividing by the depth.
+The expectations agree, so the two variables are almost
+surely equal.
+
+A bounded lattice on $T$ has this rank, by the upper and
+lower bounds after a common shift. This proves
+\eqref{eq:len}. The products themselves are between the
+corresponding shifts of $\Lambda(ST)$ by monotonicity.
+Insert $A'\knpr B$ between the two products in
+\eqref{eq:index} and add the two lengths. All arguments
+are unchanged on clearing denominators.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Restriction to sums along two flags}\label{sec:restriction}
+
+Let $A,B$ be towers contained in shifts of $\Lambda S$,
+$\Lambda T$, respectively. No lower bound is needed.
+Write $A_X=A|_X$ when $X\subseteq S$ is generated. If
+$A$ is a bounded lattice on $S$, then $A_X$ is bounded
+on $X$ by the same two shifts. The saturation of primitive towers
+shows that enlarging the containing ball in the definition
+does not change the answer. All restrictions in this
+section are on towers.
+
+\begin{lemma}\label{lem:rect}
+Under these assumptions let $X\subseteq S$,
+$Y\subseteq T$ generated. Then
+\[
+           (A\knpr B)|_{XY}=A_X\knpr B_Y.
+\]
+\end{lemma}
+
+\begin{proof}
+After shifts take $A\subseteq\Lambda S$, $B\subseteq\Lambda T$.
+For any tower $C$ in $a$ unit rows, the equality with a
+primitive factor in Theorem~\ref{th:product} gives
+\[
+       (C\knpr H^b)\cap(H^a\knpr\Lambda Y)=C\knpr\Lambda Y .
+\]
+Indeed at every depth the product is the full intersection
+of the two constraints, and these intersections already
+reduce onto one another. Intersect $A\knpr B$ with
+$H^a\knpr\Lambda Y$. Since $A\knpr B\subseteq A\knpr H^b$,
+we may intersect with $A\knpr\Lambda Y$ instead. Preservation
+of intersections gives $A\knpr B_Y$. Intersecting with the
+remaining constraint on $X$ gives the assertion.
+\end{proof}
+
+Take increasing chains of generated subspaces
+\[
+   0=X_0\subseteq\cdots\subseteq X_m=S,\qquad
+   0=Y_0\subseteq\cdots\subseteq Y_n=T .
+\]
+A lower ideal $I$ in the grid of positive pairs
+$i\le m,j\le n$ contains every smaller pair in the
+coordinatewise order whenever it contains a pair. Put
+\[
+ W_I=\sum_{(i,j)\in I} X_iY_j,\qquad
+ x_i=r_{X_i}-r_{X_{i-1}},\quad y_j=r_{Y_j}-r_{Y_{j-1}} .
+\]
+Repeated subspaces are allowed.
+
+\begin{theorem}\label{th:grid}
+For every such $I$,
+\begin{equation}\label{eq:grid}
+ r_{W_I}=\sum_{(i,j)\in I}x_i y_j,\qquad
+ (A\knpr B)|_{W_I}=
+            \sum_{(i,j)\in I}A_{X_i}\knpr B_{Y_j}.
+\end{equation}
+Sums and intersections of these restricted lattices
+correspond to union and intersection of the ideals.
+The same assertions hold for any finite number of factors
+on mutually disjoint sites.
+\end{theorem}
+
+\begin{proof}
+For generic subspaces list the maximal pairs in order of
+increasing $i$, thus of decreasing $j$. When adding a pair
+$(i,j)$, let $h$ be the preceding first index or zero if
+this is the first pair. The preceding sum lies in $X_hT$
+and contains $X_hY_j$. Its intersection with $X_iY_j$
+is exactly $X_hY_j$ by the two constraints on arrays.
+Hence the rank gain is $(r_{X_i}-r_{X_h})r_{Y_j}$. This
+sums to the formula. The same proof works for primitive
+terms at each finite depth by \exactfam, Theorem 2.
+In fact the preceding sum lies in the constraint on
+$X_h$ and the new term imposes the constraint on $Y_j$.
+Thus its length gain is the depth times the rank gain.
+The whole sum lies in the primitive term for $W_I$ and
+has the same length. This proves \eqref{eq:grid} for
+primitive inputs.
+
+Here is the step needed to change either lattice.
+Suppose $C_1\subseteq\cdots\subseteq C_m$ are towers
+contained in $\Lambda X_i$ at index $i$, with $C_0=0$.
+Let $P\subseteq C_m$ be any subtower. With the
+\emph{second} chain taken by restriction, we have
+\begin{equation}\label{eq:cut}
+ \left(\sum_{(i,j)\in I} C_i\knpr B_{Y_j}\right)
+                 \cap (P\knpr B)
+       =\sum_{(i,j)\in I}(C_i\cap P)\knpr B_{Y_j}.
+\end{equation}
+Write $Z$ for the sum preceding the last maximal pair
+$(i,j)$, and $D=C_i\knpr B_{Y_j}$. Use $h$ as above.
+The part of $D$ which can contribute to the intersection
+is contained in
+\begin{align*}
+ D\cap(Z+P\knpr B)
+    &\subseteq D\cap\big((C_h+P)\knpr B\big)\\
+    &=\big(C_i\cap(C_h+P)\big)\knpr B_{Y_j}\\
+    &=\big(C_h+(C_i\cap P)\big)\knpr B_{Y_j}.
+\end{align*}
+For the first equality restrict the second factor to
+$Y_j$ by Lemma~\ref{lem:rect}, then use preservation of
+intersections in the first factor. The last equality
+uses modularity. The $C_h$ term lies in $Z$, and the
+other term lies in $P\knpr B$. Indeed, for any three
+subobjects one has
+\[
+ (Z+D)\cap L=(Z+(D\cap(Z+L)))\cap L
+\]
+by modularity. Thus the last pair can be removed after
+retaining its claimed contribution. Induction proves
+\eqref{eq:cut}, since the reverse inclusion is immediate.
+
+Scale both inputs into their primitive lattices. Start with
+the primitive formula and intersect with $A\knpr\Lambda T$
+using \eqref{eq:cut}. The first chain is now $A_{X_i}$.
+Intersect next with $A\knpr B$ using the reversed version
+of \eqref{eq:cut}. This proves \eqref{eq:grid}. Sums
+follow directly. Generically, the inclusion for intersection
+is equality by the rank formula and modularity. Taking
+restrictions gives the same assertion integrally, since
+intersection of the two primitive towers is the primitive
+tower on the generic intersection.
+
+For more factors slice a lower ideal at each fixed last
+index. The resulting lower ideals on the preceding factors
+are nested in reverse order. Their subspaces therefore
+form one chain, to which we may append zero and the whole
+space. Apply the two-chain theorem to this chain and the
+last chain, using the union of the rectangles given by
+each slice and the corresponding last index. Induction
+identifies the restricted lattices. The rank formula is
+the sum of each slice rank times the last rank increment,
+and the same argument gives the assertions about sums
+and intersections.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Quotients and the associated graded lattices}\label{sec:quotients}
+
+A local quotient $P/U$ means a pair of towers $U\subseteq P$.
+Its length is $\ell(P:U)$, its rank $r(P)-r(U)$. A map
+to $Q/V$ is represented by the inverse image of its graph
+in $P\oplus Q$. This is a closed subobject containing
+$U\oplus V$, projecting onto $P$ with vertical kernel $V$.
+Use the local graph category of \kncat, Section 4. We give
+the products on these pairs explicitly, also for denominators
+that are not saturated.
+
+\paragraph{The two products in homology.}
+Write
+\begin{align}
+ (P/U)\knpr(Q/V)&=\frac{P\knpr Q}
+                      {U\knpr Q+P\knpr V},\label{eq:tens}\\
+ \knTor(P/U,Q/V)&=\frac{(U\knpr Q)\cap(P\knpr V)}
+                               {U\knpr V}.\label{eq:tor}
+\end{align}
+Here the support requirement applies to the two whole
+diagrams, including denominators and graphs. These are
+the ordinary product and first Tor of \knold\ on the
+present family. To verify applicability, a graph of a map
+of towers remains a graph on taking the product with any
+fixed tower, by preservation of kernels and images. The
+product of two graphs realizes both orders of acting on
+the two coordinates. Its projection to the two input
+coordinates together is onto, and projecting to either
+adjacent pair gives the corresponding graph with the
+other coordinate left fixed. Compositions are equations
+and projections, so this is a bifunctor. With one tower
+fixed, the operations used on the other side preserve
+exact sequences of towers.
+
+For completeness every subobject of a tower is again a
+tower. Every quotient has the two-term resolution
+$[U\to P]$ by towers in degrees one and zero. The
+resolution argument of \knold, Section 3, therefore
+applies. A bounded complex is covered termwise by a sum
+of complexes with the identity between two adjacent
+copies of a tower, using a cover of each term. The kernel
+complex also consists of towers. The cone of its inclusion
+resolves the given complex. This works also for common
+refinements of diagrams. The total product on bounded
+complexes of towers preserves quasi-isomorphisms in each
+variable, by applying exactness to cycles and using the
+finite filtration of the other complex. For the two
+resolutions the complex is
+\[
+ U\knpr V\ \longrightarrow\
+ (U\knpr Q)\oplus(P\knpr V)\ \longrightarrow\ P\knpr Q,
+\]
+with difference of inclusions followed by addition.
+It gives \eqref{eq:tens} and \eqref{eq:tor}, with no
+other homology. In particular these objects are independent
+of quotient presentations.
+
+\begin{proposition}\label{prop:flat}
+For generated $K_0\subseteq S$, $N\subseteq T$ and
+bounded lattices $A,B$ on $S,T$, set
+\[
+    \bar A=A/A_{K_0},\quad \bar B=B/B_N,\qquad
+    W=K_0 T+S N .
+\]
+Then $\bar A\knpr\bar B$ is the quotient of $A\knpr B$
+by its restriction to $W$, with first Tor zero. If
+$A_{K_0}\subseteq A'\subseteq A$ and $B_N\subseteq B'\subseteq B$
+with $A',B'$ bounded on $S,T$, the new product of
+quotients embeds in the old one with index
+\begin{equation}\label{eq:flat}
+ (r_T-r_N)\ell(A:A')+(r_S-r_{K_0})\ell(B:B').
+\end{equation}
+By index we mean length of the cokernel.
+\end{proposition}
+
+\begin{proof}
+The sum in \eqref{eq:tens} is precisely the restriction
+by Theorem~\ref{th:grid}. The intersection in \eqref{eq:tor}
+is $A_{K_0}\knpr B_N$. The same facts hold for the
+smaller lattices, so restriction gives the required
+injection. For the change in denominator, compute the
+changes of its two summands. Their intersection is
+unchanged. By modularity and \eqref{eq:len} this costs
+\[
+         r_{K_0}\ell(B:B')+r_N\ell(A:A').
+\]
+Subtract from \eqref{eq:index}. All these changes take
+place between common shifts on the respective generic
+subspaces.
+\end{proof}
+
+\begin{theorem}\label{th:gr}
+For any two towers as in Section~\ref{sec:restriction},
+number the successive subspaces of each flag by increasing
+integers, keeping the flag constant in between, zero before
+the first jump and full from the last jump on. Give the
+product lattice $A\knpr B$ the filtration by restriction
+to $\sum_{i+j\le k}X_iY_j$. With
+$\knGr_i A=A_{X_i}/A_{X_{i-1}}$ and likewise for $B$,
+the natural maps give an integral isomorphism
+\[
+    \bigoplus_{i+j=k}\knGr_i A\knpr\knGr_j B
+                \ \xrightarrow{\ \sim\ }\ \knGr_k(A\knpr B).
+\]
+The same holds for any finite number of factors, using
+the sum of the indices.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{th:grid} the new layer is generated by
+the rectangles at its boundary. Add them in any order.
+Each intersects the previous sum along the two faces
+from decreasing either index by one. Indeed that is the
+intersection of its lower ideal with the preceding ideal,
+even after adding other boundary rectangles. Quotienting
+by the faces gives \eqref{eq:tens} and hence the indicated
+direct sum. The same argument uses all the faces in
+higher dimension.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Conditional length on quotients}\label{sec:mod}
+
+We next compute the two objects in \eqref{eq:tens}
+and \eqref{eq:tor} at \emph{every} depth. For example, over
+an ordinary discrete valuation ring, a cyclic quotient
+of exponent $u>0$ contributes $\min(t,u)$ to the length
+of reduction at depth $t$ for integers $t\ge0$. A free
+summand contributes $t$, corresponding to $u=\infty$.
+Two cyclic quotients give exponent $\min(u,v)$ in both
+the ordinary product and first Tor. A free summand gives
+nothing in first Tor. We prove the measure version of
+these rules, without an assertion of a decomposition into
+cyclic summands.
+
+\paragraph{Real translations.}
+For a tower $P$ in the unit extend its reductions by
+$P_t=P_n\vee\knball_t$ for $n\ge t$. For $s\ge0$ form
+$P[-s]$ by translating the full lifts down by $s$ and
+reducing. More precisely at depth $h$ use
+$P_n[-s]\vee\knball_h$ for any $n\ge h$. The answer is
+independent of $n$ by the rule for the translated floor.
+For translation in the other direction use a sufficiently
+large containing ball, or clear a common power of $\pi$.
+Translations are order automorphisms on the union of
+these ambient spaces, preserve the linear operations and
+add on products. This follows on using the full lifts at
+sufficient precision, and then all greater precisions for
+closed equations. The conditional measures of $P[-s]$
+for $s\ge0$ are the pushforwards by $z\mapsto z+s$,
+by inserting the translated floor in the defining
+integrals of Section~\ref{sec:conditional}.
+
+\paragraph{Conditional calculus.}
+Write $\delta^\omega(X)=\delta^\omega(P:U)$ for a quotient
+$X=P/U$, with the convention that all terms in any one
+comparison have been moved to a common unit. Write
+$q_X^\omega=q_P^\omega-q_U^\omega$. The qualification
+almost surely applies throughout. We can use a common law
+for all operations at countably many depths. Equalities
+of continuous functions of depth extend from the rational
+depths. When making assertions for specified additional
+real tests, include them in the countable calculation.
+
+\begin{lemma}\label{lem:mod}
+Conditional lengths add in chains, are unchanged under
+common translation, and satisfy
+\begin{align}
+ \delta^\omega(C:C\cap D)&=\delta^\omega(C+D:D),\label{eq:mod}\\
+ \delta^\omega(P:U)&=\delta^\omega(fP:fU)+
+   \delta^\omega(P\cap\ker f:U\cap\ker f).\label{eq:image}
+\end{align}
+Here $U\subseteq P$ and $f$ is a matrix. These identities
+are valid for infinite lengths. Also
+\begin{equation}\label{eq:lencond}
+ \delta^\omega(P\knpr Q:U\knpr Q)
+   =q_Q^\omega\delta^\omega(P:U),\qquad
+ \delta^\omega(P:P[-t])=t q_P^\omega\quad(t\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Chain addition follows by increasing limits. Common
+translation follows from the translated depth measures.
+The first equality of \eqref{eq:lencond} was proved
+before the last integration in Theorem~\ref{th:conditional}.
+For the second use
+$L_P^\omega(n)-L_P^\omega((n-t)_+)$ and bounded convergence.
+
+Here are details on passing modularity and the image
+formula through the closed operations. At a fixed depth
+we have all the length, projection and inclusion identities
+for the conditional values. Indeed for clipped expressions
+they hold componentwise by the same matrix rules used in
+Lemma~\ref{lem:int}. Record the expressions together and
+pass their identities to the limits as in the proof of
+Theorem~\ref{th:conditional}. At this step one uses finite
+kernels, which are continuous since they are an inverse
+image of the floor intersected with the source. If a
+bounded sequence of terms decreases to a term in the
+final lattice, conditional lengths converge to its length
+almost surely. They are decreasing, dominate that length
+and converge to it in mean by continuity. The same
+holds for increasing sequences.
+
+Clear denominators in \eqref{eq:image}. At depth $n$ let
+$F_n$ be the finite kernel on $P_n$. Write $\lambda_n$
+for conditional length at this depth and use a colon for
+the difference on nested terms. At that component,
+\[
+ \lambda_n(P_n:U_n)=
+  \lambda_n((fP)_n:(fU)_n)+\lambda_n(F_n:F_n\wedge U_n).
+\]
+Fix a smaller depth $h$. Project $F_n$ there, writing
+$F_{n,h}$ for its image. The last term dominates
+$\lambda_h(F_{n,h}:F_{n,h}\wedge U_h)$, since the
+corresponding quotient is an image. As $n$ increases,
+$F_{n,h}$ decreases to $K_h$ for $K=P\cap\ker f$. Moreover
+\[
+  \sup_h\lambda_h(K_h:K_h\wedge U_h)=\delta^\omega(K:K\cap U).
+\]
+Indeed the left side is at most the right side. Project
+$K_h\wedge U_h$ to any fixed smaller depth and let $h$
+increase. The projections decrease to the actual
+intersection there, proving the other inequality.
+This gives the lower bound in \eqref{eq:image}.
+
+For the upper bound project the quotient $P_n/U_n$
+onto $P_h/U_h$. The image of its kernel contribution
+is precisely the image of $F_{n,h}$ there, and the
+remaining quotient is an image of $(fP)_n/(fU)_n$.
+Consequently
+\[
+ \lambda_h(P_h:U_h)\le
+ \lambda_h(F_{n,h}:F_{n,h}\wedge U_h)
+                         +\lambda_n((fP)_n:(fU)_n).
+\]
+Take $n\to\infty$ and then $h\to\infty$. This proves
+\eqref{eq:image} without subtracting infinite quantities.
+Apply it to addition on $C\oplus D$ with smaller tower
+$(C\cap D)\oplus D$. The two kernels agree, giving
+\eqref{eq:mod}.
+\end{proof}
+
+In particular a graph isomorphism preserves conditional
+lengths. Project the graph modulo the two denominators
+to either quotient and apply \eqref{eq:image}. The
+vertical kernels are already in the denominators.
+Conditional lengths therefore add in exact sequences
+of quotients, by writing a subobject as the intermediate
+tower in a chain.
+
+\Needspace{8\baselineskip}
+\ntitle{A measure for each quotient}\label{sec:smith}
+
+At depth $t\ge0$ use the quotient and subobject
+\[
+ X_t=P/(U+P[-t]),\qquad \knKt X=(P\cap U[t])/U,
+                    \qquad X=P/U .
+\]
+In this section a subscript on a quotient indicates this
+operation. A subscript on a tower as a subobject of unit
+rows still means its image in the ambient reduction.
+These two operations on a lattice may differ. At integer
+$t$, the operations on $X$ are the cokernel and kernel
+of multiplication by $\pi^t$. Both make sense at real
+depths without a scalar of valuation $t$. They respect
+graph maps. In fact translating a graph down by $t$
+gives a subobject of the graph projecting onto $P[-t]$.
+For the kernel operation, a pair with first coordinate
+in $U[t]$, translated down by $t$, lies in the graph
+over $U$, hence has second coordinate in $V$ after
+translation.
+
+\begin{theorem}\label{th:sm}
+For $P$ of arity $a$ there is a conditional measure
+$\eta_X^\omega$ on $[0,\infty]$ of mass $a$ satisfying
+\begin{equation}\label{eq:sm}
+ T_X^\omega(t):=\delta^\omega(X_t)=
+         \int\min(t,z)\dd\eta_X^\omega(z),\qquad
+ \eta_X^\omega(\{\infty\})=q_X^\omega .
+\end{equation}
+It depends on the quotient up to padding at zero.
+It recovers the first moment
+$\delta^\omega(X)=\int z\dd\eta_X^\omega(z)$ and
+\begin{equation}\label{eq:kt}
+ \delta^\omega(\knKt X)
+  =T_X^\omega(t)-t q_X^\omega
+  =\int_{[0,\infty)}\min(t,z)\dd\eta_X^\omega(z).
+\end{equation}
+The measure of $\knKt X$ is obtained by sending finite
+depths to $\min(t,z)$ and the infinite depth to zero.
+\end{theorem}
+
+\begin{proof}
+Assume the towers are in the unit. Regard $p_n=P_n$,
+$u_n=U_n$ as \emph{full lattices}, equivalently as the
+towers $P+\knball_n^a,U+\knball_n^a$. At one component
+use the relative depth law $\eta_n$ of $u_n$ with
+reference $p_n$. It has mass $a$ and support in $[0,n]$,
+since $p_n[-n]\subseteq u_n\subseteq p_n$. Its defining
+formula is
+\begin{equation}\label{eq:tn}
+   \int\min(t,z)\dd\eta_n(z)
+        =\delta^\omega(p_n:u_n\vee p_n[-t]).
+\end{equation}
+Indeed this is the relative height formula of \convword,
+Section 1, applied to nonpositive heights with sign
+reversed. Alternatively the right side is a concave
+increasing function, zero at zero, with slopes between
+$0$ and $a$, constant from $n$ on. The right derivative
+at $t$ gives $\eta_n((t,\infty])$. This construction
+passes through the two limits and the completion as in
+Theorem~\ref{th:conditional}. All the expressions on the
+right are bounded interval calculations, with the floor
+already in $u_n$, and one may use nested clipped
+approximations.
+
+The right side of \eqref{eq:tn} is the conditional length
+of the image of $P$ modulo $U+P[-t]$ at ambient depth $n$,
+namely the difference for the reductions of these two
+nested towers. It therefore increases to $T_X^\omega(t)$.
+The integrals determine a unique weak limit of the
+$\eta_n$ on the compact space $[0,\infty]$. In fact
+every subsequential limit has the indicated integrals
+for rational $t$, hence for all $t$, and the right
+derivatives and total mass determine the measure.
+Also the right side at $t=n$ is the whole depth-$n$
+length of $P$ over $U$. It follows that
+$T_X^\omega(t)\uparrow\delta^\omega(X)$ as $t\to\infty$.
+
+For clarity about the atom at infinity, at $n\ge t$ the
+right side of \eqref{eq:tn} is at most
+\[
+       L_P^\omega(n)-L_P^\omega(n-t)-L_U^\omega(t)
+                          \le t q_P^\omega-L_U^\omega(t).
+\]
+Indeed first quotient by $p_n[-t]\vee\knball_n^a$, then
+subtract the contribution of $u_n$, which is at least
+its length modulo $\knball_t^a$. For the reverse
+asymptotic bound, $T_X^\omega(n)$ is at least
+$L_P^\omega(n)-L_U^\omega(n)$. Divide by depth and
+let it tend to infinity. The left side divided by depth
+tends to the mass at infinity by bounded convergence.
+This proves \eqref{eq:sm}.
+
+By Lemma~\ref{lem:mod}, the change from $P$ to $P[-t]$
+has length $t q_P^\omega$. The contribution from $U$ is
+$\delta^\omega(U:U\cap P[-t])$. Subtract this from
+$t q_U^\omega$ to get
+$\delta^\omega(U\cap P[-t]:U[-t])=\delta^\omega(\knKt X)$.
+This proves \eqref{eq:kt}. In particular $q_{\knKt X}=0$,
+since its length is finite. For $s\ge0$,
+$K_s(\knKt X)=K_{\min(s,t)}X$ directly from the
+definition. Applying \eqref{eq:kt} again gives the stated
+rule on the measure. Graph invariance of all the
+$T_X^\omega(t)$ leaves only the mass at zero dependent
+on the chosen arity.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{All depths of the tensor and first Tor}\label{sec:tor}
+
+\begin{theorem}\label{th:tor}
+For arbitrary quotients $X=P/U$, $Y=Q/V$ on disjoint
+supports, at one common component one has
+\begin{align}
+ T_{X\knpr Y}^\omega(t)
+   &=\iint_{[0,\infty]^2}\min(t,z,z')
+                 \dd\eta_X^\omega(z)\dd\eta_Y^\omega(z'),\label{eq:m}\\
+ T_{\knTor(X,Y)}^\omega(t)
+   &=\iint_{[0,\infty)^2}\min(t,z,z')
+                 \dd\eta_X^\omega(z)\dd\eta_Y^\omega(z').\label{eq:mt}
+\end{align}
+The first formula includes infinity in both variables,
+the second in neither. Taking expectations gives the
+actual lengths at depth $t$. Taking $t$ to infinity gives
+the total lengths, including infinite values.
+\end{theorem}
+
+\begin{proof}
+Use common unit rows as before. First take four full
+lattices $u\subseteq p$ and $v\subseteq q$ between
+depth $n$ and the unit. At a positive component the
+relative heights are $-z$ for $u$ against $p$, and
+$-z'$ for $v$ against $q$. The join
+\[
+           (u\knfp q)\vee(p\knfp v)
+\]
+has relative height $\max(-z,-z')$ against $p\knfp q$
+in distribution. More explicitly this assertion for
+the volume follows from \convword, formula (11), with
+\emph{arbitrary} reference lattices. To adjoin also
+$(p\knfp q)[-t]$, replace $u$ by $u\vee p[-t]$ first.
+Its depth is $\min(z,t)$ by \eqref{eq:tn}. Thus the
+length subtracted from the reference volume is the
+integral of $\min(t,z,z')$ with the two mass measures.
+These products are full, since the output contains a
+floor at depth $2n$. They agree with the products as
+towers. The identities of conditional values persist
+through raising, normalized repetition and completion.
+Indeed the integrand is continuous on the compact square
+of depths, and the lattice expressions are continuous
+by Lemma~\ref{lem:int}. The relative measures use the
+same references as in \eqref{eq:tn} at every stage.
+
+To pass to arbitrary towers take the four full lifts
+$p_n,u_n,q_n,v_n$ as in Theorem~\ref{th:sm}. Put
+\[
+       D=P\knpr Q,\qquad
+       L=U\knpr Q+P\knpr V+D[-t].
+\]
+Replacing the inputs by their full lifts changes these
+two towers to $D+E_n,L+E_n$, where
+\[
+ E_n=\knball_n^a\knpr Q+P\knpr\knball_n^b
+                         +\knball_n^a\knpr\knball_n^b
+                              \ \subseteq\ \knball_n^{ab}.
+\]
+This follows by distribution over sums and $E_n[-t]\subseteq
+E_n$. The added terms are \emph{the same} in the numerator
+and denominator. Consequently
+\[
+ \delta^\omega(D+\knball_n^{ab}:L+\knball_n^{ab})
+     \le\delta^\omega(D+E_n:L+E_n)\le\delta^\omega(D:L).
+\]
+The left side tends to the right by definition. For the
+middle term use the full-lattice calculation and weak
+convergence in Theorem~\ref{th:sm}. The function
+$\min(t,z,z')$ is still continuous when either depth
+can be infinite. This proves \eqref{eq:m}.
+
+For first Tor write
+\[
+    C=(U\knpr Q)\cap(P\knpr V),\qquad D_0=U\knpr V .
+\]
+We have $q_C^\omega=q_{D_0}^\omega$. Indeed $C$ lies
+inside the two constraints of $U,V$ at every finite
+depth. Their intersection has limiting length divided
+by depth equal to $\E(q_U^\omega q_V^\omega)$ by the
+maximum formula of \exactfam, Proposition 5, and bounded
+convergence. The lower bound $D_0$ already has this rank.
+The conditional ranks are ordered with equal means,
+so they agree almost surely.
+
+Now intersect $C$ with $D_0[t]$. To cut the first term
+$U\knpr Q$ write $D_0[t]=U\knpr V[t]$. To cut the second
+write $D_0[t]=U[t]\knpr V$. Preservation of intersections
+gives
+\begin{equation}\label{eq:Kt}
+   \knKt\knTor(X,Y)=\knTor(\knKt X,\knKt Y).
+\end{equation}
+For two inputs of finite length the ordinary product and
+the first Tor have equal conditional lengths. In fact
+$q_Q^\omega=q_V^\omega$ then, so
+\[
+  \delta^\omega(P\knpr Q:U\knpr Q)
+   =\delta^\omega(P\knpr V:U\knpr V)<\infty
+\]
+by \eqref{eq:lencond}. Subtract
+$\delta^\omega(P\knpr V:C)$ on both sides and use
+\eqref{eq:mod}. The left gives the ordinary product length
+and the right the first Tor length.
+
+Apply this equality to the two bounded-length inputs on
+the right of \eqref{eq:Kt}. The left side of
+\eqref{eq:Kt} has conditional length
+$T_{\knTor(X,Y)}^\omega(t)$ by \eqref{eq:kt} and rank
+zero. On the right use \eqref{eq:m} for the ordinary
+product, with truncation tending to infinity. By
+Theorem~\ref{th:sm} the individual measures discard the
+infinite parts and cap at $t$. This proves \eqref{eq:mt}.
+All limits of lengths in the statement follow by
+monotone convergence.
+\end{proof}
+
+\begin{corollary}\label{cor:unbounded}
+Take $A'\subseteq A\subseteq\Lambda S$ and
+$B'\subseteq B\subseteq\Lambda T$ of ranks $r_S$ on the
+first side and $r_T$ on the second. For $K_0,N$ as in
+Proposition~\ref{prop:flat} use the same bars on $A,B$
+and set $\bar A'=A'/A'_{K_0}$, $\bar B'=B'/B'_N$.
+Then $\bar A'\knpr\bar B'$ embeds in $\bar A\knpr\bar B$
+with index
+\begin{equation}\label{eq:unbounded}
+       (r_T-r_N)\ell(\bar A/\bar A')
+             +(r_S-r_{K_0})\ell(\bar B/\bar B').
+\end{equation}
+No uniform depth bound, finite total length or equality of
+the lattices on the denominators is required. A zero
+coefficient contributes zero.
+\end{corollary}
+
+\begin{proof}
+First, if $Y$ has $\knKt Y=0$ for every $t$, its measure
+away from zero consists of the single mass $q_Y^\omega$
+at infinity. By Theorem~\ref{th:tor}, the product with
+$Y$ is exact by the Tor sequence, and
+\[
+          \delta^\omega(X\knpr Y)=q_Y^\omega\delta^\omega(X)
+\]
+for every $X$. All four barred objects have this vanishing
+by saturation of the primitive restrictions. For instance
+$A\cap A_{K_0}[t]=A_{K_0}$ since a translate within the
+generic subspace remains there and $A$ lies in the unit.
+
+The conditional rank of $A$ is $r_S$ by the argument
+after Theorem~\ref{th:test}. Also
+$\Lambda K_0/A_{K_0}$ maps isomorphically to
+$(A+\Lambda K_0)/A$ by projection. The latter has
+conditional rank zero since $A+\Lambda K_0$ lies between
+$A$ and $\Lambda S$. By Theorem~\ref{th:sm} conditional
+rank is invariant under isomorphisms, so the conditional
+rank of $A_{K_0}$ is $r_{K_0}$. This proves the claimed
+rank differences on taking bars, also for the other
+three inputs. Tensor the two inclusions in succession
+and take expectations. This gives \eqref{eq:unbounded}.
+\end{proof}
+
+The same proof gives the conditional length law on any
+inclusion tensored with a quotient without torsion. For a
+finite-length input $X$ and any $Y$, separating the atom
+at infinity in \eqref{eq:m} also gives
+\[
+  \ell(X\knpr Y)=\ell(\knTor(X,Y))+
+                              \E(q_Y^\omega\delta^\omega(X)).
+\]
+For constant conditional rank this has the usual rank
+coefficient, as in the earlier signed system of \knlc.
+The full depth formulas keep the two homology terms
+separate.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the joint law from quotient products}\label{sec:joint}
+
+Here is a way to determine the conditional laws without
+seeing a single component. It uses lengths of ordinary
+products with prescribed powers of the maximal ideal
+in the inputs and the output. The passage to integer
+powers over larger fields is explained in the next section.
+
+For a quotient $X=P/U$ and $s\ge0$ let $X^{(s)}$ be the
+image of $P[-s]$ in $X$. It has numerator $P[-s]$ and
+denominator $P[-s]\cap U$. This operation respects
+graphs by translation. Put
+\[
+  h_X^\omega(s)=\eta_X^\omega((s,\infty]),\qquad
+  b_X^\omega(s)=\eta_X^\omega((s,\infty)).
+\]
+The former counts the free part as well. Both are bounded
+by the presenting arity.
+
+\begin{theorem}\label{th:recover}
+For any finite list, using disjoint copies throughout,
+\begin{equation}\label{eq:moments}
+ \lim_{t\downarrow0}\frac1t\,\ell\left(
+    (X_1^{(s_1)}\knpr\cdots\knpr X_k^{(s_k)})_t\right)
+          =\E\prod_{i=1}^k h_{X_i}^\omega(s_i).
+\end{equation}
+These lengths for rational $s_i,t$, with arbitrary
+repetitions, determine the joint distributions of the
+conditional measures away from zero.
+\end{theorem}
+
+\begin{proof}
+The conditional change on passing from $U+P[-s]$ to
+$U+P[-s-t]$ is, by modularity,
+\[
+   T_{X^{(s)}}^\omega(t)=
+                 T_X^\omega(s+t)-T_X^\omega(s).
+\]
+Thus the new law takes $z$ to $(z-s)_+$, keeping infinity
+fixed. By iterating \eqref{eq:m}, the product uses the
+minimum of the shifted depths at the common component.
+After division by $t$, the integrand tends to the indicator
+that all the depths exceed their respective $s_i$.
+Bounded convergence proves \eqref{eq:moments}.
+Copies have the same conditional measures, by taking
+copies of the full lifts. Thus we get every mixed moment
+of every finite list of these tails. On a compact box
+moments determine the joint distribution by polynomial
+approximation. Right continuity gives the tails at all
+real depths from rational ones, and the limit at infinity
+gives the mass there.
+\end{proof}
+
+\begin{corollary}\label{cor:pair}
+For any quotients the first Tor length is
+\begin{equation}\label{eq:inner}
+     \ell(\knTor(X,Y))=
+         \E\int_0^\infty b_X^\omega(s)b_Y^\omega(s)\dd s .
+\end{equation}
+On quotients with finite expected first moment of their
+finite depths this is a positive semidefinite pairing
+when formed on separate copies. For any one such $X$
+the difference
+\[
+       \ell(\knTor(X,X^\circ))
+                      -\int_0^\infty(\E b_X^\omega(s))^2\dd s
+            =\int_0^\infty\operatorname{Var}(b_X^\omega(s))\dd s
+\]
+vanishes exactly when the finite positive part of its
+measure is deterministic. This is equivalent to being
+able to use the product of the mean finite tails in
+\eqref{eq:inner} against every such partner.
+\end{corollary}
+
+\begin{proof}
+Integrate the indicator that two finite depths exceed
+$s$ and use \eqref{eq:mt}. The bounded tails are square
+integrable under the stated moment hypothesis. Vanishing
+variance almost everywhere gives simultaneous equality
+with the mean almost everywhere by Fubini, hence at all
+$s\ge0$ by right continuity. The converse test uses the
+copy.
+\end{proof}
+
+For example, even with no moment bound, \eqref{eq:inner}
+shows that two inputs have zero first Tor precisely
+when their finite positive parts do not coexist at a
+component of positive probability. More precisely, the
+probability that \emph{both} parts have positive mass
+must be zero. Conditional on two nonzero parts the
+integral of their product tails is positive. Length
+detects the zero quotient, since every finite reduction
+of a zero-length inclusion is equality. This criterion
+keeps the common local component in the calculation.
+
+\Needspace{8\baselineskip}
+\ntitle{Base change and integer measurements}\label{sec:base}
+
+Let $L/K$ be a finite extension and $w$ a place above $v$.
+Set
+\[
+ e(w/v)=\frac{\ord_w p}{\ord_v p},\qquad
+           \alpha_w=\frac{[L_w:K_v]}{[L:K]}
+\]
+for the rational prime $p$ below $v$. Write $e=e(w/v)$
+when the branch is fixed. The splitting of \towerchange,
+Theorem 1, acts on full presentations by multiplying
+weights and shifts by $e$ and leaving coefficients
+unchanged. Denote the $w$-projection by $\Phi_w$.
+
+\begin{proposition}\label{prop:base}
+The operations on towers and on their quotients above
+commute with this splitting, with depths and shifts
+multiplied by $e$. In particular
+\begin{align}
+  \ell_v(X)&=\sum_{w\mid v}\frac{\alpha_w}{e(w/v)}
+                                     \ell_w(X^w),\label{eq:bcl}\\
+  r_v(X)&=\sum_{w\mid v}\alpha_w r_w(X^w).\label{eq:bcr}
+\end{align}
+For any list of quotients the joint law of their depth
+measures at $v$ is obtained by choosing one branch with
+probabilities $\alpha_w$, taking their joint law there
+and dividing the depths by $e(w/v)$. This assertion
+concerns the measures away from zero.
+\end{proposition}
+
+\begin{proof}
+On a tower $P$ take $P^w_{en}=\Phi_w(P_n)$ at the
+cofinal depths $en$ and fill the remaining terms by
+reduction. This identifies the systems since the
+splitting is an isomorphism on full lattices with
+the specified depths. It preserves all the matrices,
+floors and bounded lattice operations. In particular
+it preserves projections from deeper systems and the
+limits used in closed kernels. On full products the
+two lists of profiles are combined exactly as after
+scaling the two factors first. This includes the shifts
+of all witnesses. Continuity and reduction give
+compatibility with the tower product. Equations
+\eqref{eq:tens} and \eqref{eq:tor} give the quotient
+assertions.
+
+The weighted length formula on bounded intervals passes
+by increasing limits to \eqref{eq:bcl}. Dividing the
+lengths of terms by depth gives \eqref{eq:bcr} for towers,
+hence for quotients by subtraction. Apply \eqref{eq:bcl}
+to the left side in \eqref{eq:moments} before taking the
+limit. The output depth on the branch is $et$ and each
+input translation is $es_i$. On dividing by $t$ the
+factor $e$ cancels $1/e$. Thus all joint moments have
+the stated mixture. Theorem~\ref{th:recover} proves the
+law assertion.
+\end{proof}
+
+\paragraph{Only integer depths as data.}
+For a finite test with rational $s_i,t$, let $m$ clear
+all their denominators. Adjoin an $m$th root of an
+element of $K$ of order one at $v$. Eisenstein over
+$K_v$ gives degree $m$ and total ramification at $v$,
+also in the wild case. Thus the numerator in
+\eqref{eq:moments} is $1/m$ times the upstairs length
+obtained by taking ordinary images under powers of a
+uniformizer and reducing the output modulo the indicated
+integer power. The copies are of the same transported
+inputs. In this way integer measurements through
+ramification determine all the laws in
+Theorem~\ref{th:recover}. The input systems and their
+transport are part of these data. Integer readings over
+the base field alone have not been assumed to specify
+fractional depths.
+
+For generated subspaces the primitive terms on each
+branch are those of the same transported generic
+subspaces by \towerchange, Section 3. Thus the index
+identities apply there as well. If the original
+modifications have summable local indices, multiplication
+by ranks in \eqref{eq:index} gives summable product
+indices. With weights $\log|\cO_K/v|/[K:\Q]$ for finite
+places, \eqref{eq:bcl} preserves the weighted sum under
+finite extension since each branch weight is multiplied
+by $\alpha_w/e(w/v)$.
+
+\Needspace{8\baselineskip}
+\ntitle{Three calculations}\label{sec:examples}
+
+\paragraph{A split prime.}
+At 5 over $\Q$ use the two branches of $\Q(i)$. Take
+$b=2+i$ and $c=2-i$. The quotients $X=H/bH$ and $Y=H/cH$
+use the full valuation lattice over the algebraic
+integers. Here a scalar image such as $bH$ denotes the
+tower of images $bH\vee\knball_n$ at the successive
+depths, computed by including an identity on the floor.
+On the first branch take $b$ to have order
+one. The other factor $c$ is a unit. The orders are
+reversed on the second branch. The two branches have
+weight $1/2$. Consequently
+\[
+  \ell(X)=\ell(Y)=\tfrac12,\qquad
+  \ell(\knTor(X,X^\circ))=\tfrac12,\qquad
+  \ell(\knTor(X,Y))=0 .
+\]
+The two mean finite tails are identical. Pairing those
+means alone would give $1/4$ in both tests. Similarly
+the tower with terms $c^nH\vee\knball_n$ is pure of
+rank $1/2$, with rank $1/2$ again on multiplying by a
+copy. It passes (ii) and fails (i) in Theorem~\ref{th:test}.
+Compare \exactfam, Section 9, and \kneu. Conversely $\pi H$
+passes (i) and fails (ii), as on the first page.
+
+\paragraph{Fractional exponents.}
+For $X=H/H[-1/3]$ and $Y=H/H[-1/2]$ the lengths of both
+the ordinary product and first Tor are $1/3$. In the
+tensor of the denominators the depth is $5/6$. In the
+intersection of their cylinders it is $1/2$. The
+difference is exactly the first Tor length. After
+ramification of degree six the same computation is in
+ordinary layers of depths two and three.
+
+\paragraph{Two flags with nontrivial lifts.}
+Here is an ordinary lattice check from \kneu. In a
+coordinate plane with basis $e_1,e_2$ put
+\[
+ A=\langle e_1+\pi e_2,\pi^2 e_2\rangle,\qquad
+ B=\langle e_1+\pi^2 e_2,\pi^5 e_2\rangle .
+\]
+Use the first coordinate as the first subspace in
+both flags. The two first restrictions are generated
+by $\pi e_1,\pi^3e_1$, respectively, whereas reduction
+modulo $\pi$ of either whole lattice contains the first
+coordinate. The second graded images are generated by
+$\pi e_2,\pi^2 e_2$. Keep all the product cells except
+$(2,2)$. The index relative to the three unit coordinates
+has length
+\[
+                           (1+3)+(1+2)+(1+3)=11 .
+\]
+Indeed the ideal cuts out the vanishing of the last
+coordinate in the product plane of arrays.
+Theorems~\ref{th:grid} and \ref{th:gr} compute its
+lattice and three graded lengths. Directly, the
+unrestricted product has index length $2\cdot2+2\cdot5=14$,
+and its last-coordinate image has index length $1+2=3$.
+
+\paragraph{Scope.}
+The calculation keeps all dependencies within each
+factor, including auxiliary conditions and nonsaturated
+images. The two entire diagrams still require disjoint
+supports. In particular none of the product identities
+replaces a shared variable in a system of equations by
+two independently chosen witnesses.
+
+\end{document}
