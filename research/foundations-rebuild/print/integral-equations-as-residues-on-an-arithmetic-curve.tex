@@ -1,0 +1,1887 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.096}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\tor}{\operatorname{tors}}
+\newcommand{\shorttitle}{Integral equations and residues}
+\newcommand{\with}{\mathbin{\otimes}}
+\newcommand{\knnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0a7f4a8bddd0e9174c7cddaa69459c93cfa77321/research/foundations-rebuild/print/tensor-products-in-the-local-lattices-of-the-gaussian-model.pdf}{\textup{AP-007.34x8h1}}}
+\newcommand{\kpRes}{\operatorname{Res}}
+\newcommand{\kpE}{\mathcal E}
+\newcommand{\kpO}{\mathcal O}
+\newcommand{\kpP}{\mathbf P}
+\newcommand{\kpSpec}{\operatorname{Spec}}
+\newcommand{\kpBl}{\operatorname{Bl}}
+\newcommand{\kpTor}{\operatorname{Tor}}
+\newcommand{\kph}{\mathfrak h}
+\newcommand{\kpeu}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e917772defa47b32d97dcaece78f9f5577bc8cdc/mailbox/AP-007-34x8h-#1.md}{#2}}
+\newcommand{\kpRHom}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\kppr}{\operatorname{pr}}
+\newcommand{\kpFr}{\mathrm{fr}}
+\newcommand{\kpSat}{\mathrm{sat}}
+\newcommand{\kpav}{\operatorname{av}}
+\newcommand{\kpvol}{\operatorname{vol}}
+\newcommand{\kpLprod}{\mathbin{\boxtimes}}
+\newcommand{\kptensor}{\mathbin{\otimes^{\mathbf L}}}
+\newcommand{\kpPencil}{\ap{12c}{recovering-integral-relations-on-the-projective-line}}
+\newcommand{\kpHeight}{\ap{22x}{one-shear-for-real-and-integral-images}}
+\newcommand{\kpinc}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e917772defa47b32d97dcaece78f9f5577bc8cdc/research/intrinsic-comparison/#1.md}{#2}}
+\newcommand{\kprepair}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b37dc297771ef07ebd6f59eb0a0786c106a2f82c/mailbox/AP-007-34x8h-cp397-proper-symmetric-repair.md}{the Euler team's proper symmetric construction}}
+\hypersetup{pdftitle={Integral equations as sections of a line bundle on a marked curve},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8i}{Integral equations as sections of a\\line bundle on a marked curve}{
+A scalar is a parameter of a marked rational curve with
+a line bundle. Serial gluing multiplies scalars. The
+residue theorem adds them. We construct a nodal curve
+with one invertible sheaf whose cohomology is any given
+two-term matrix complex, compatibly with arbitrary base
+change. The dualizing sheaf gives the transpose. Two
+marked points for each physical coordinate give its norm
+by logarithmic integration. We compute the arithmetic
+degree of the resulting cohomology, its law on products,
+and the exact cost of comparing two observations on one
+integral source.}
+
+\paragraph{An example.}
+Take two projective lines glued at $n$ pairs of points,
+with $n\ge1$. On the first use constant functions. On
+the second use differentials with simple poles allowed
+at the $n$ points. At each node identify the value of
+the function with the residue of the differential.
+For an integral model one can replace each line by a
+tree of lines to separate the points. A section consists
+of one scalar $x$ and a differential whose residues are
+all $x$. Its sole condition is
+\[
+                                nx=0.
+\]
+The curve with these gluing rules detects the exact
+powers of every prime dividing $n$. All its gluing
+coefficients can be units.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+ \draw[ink,semithick] (0,0) .. controls (1.3,1.22) and (3.1,1.22) .. (4.4,0);
+ \draw[ink,semithick] (0,0)--(4.4,0);
+ \draw[ink,semithick] (0,0) .. controls (1.3,-1.22) and (3.1,-1.22) .. (4.4,0);
+ \node[fill=ink,circle,inner sep=2.8pt] at (0,0) {};
+ \node[fill=sea,circle,inner sep=2.8pt] at (4.4,0) {};
+ \node[left=5pt,align=right,text=ink] at (0,0) {Constant\\function};
+ \node[right=5pt,align=left,text=sea] at (4.4,0) {Differential\\with three poles};
+ \foreach \h in {0,.915,-.915}
+    \node[fill=white,inner sep=2.1pt] at (2.2,\h) {$x$};
+\end{tikzpicture}
+
+{\small Each vertex is a component. Each edge identifies two marks.}
+\end{center}
+
+\paragraph{Question.}
+How much of a system is visible in the curve? We retain
+the positions at which variables are read, the integral
+maps and the markings used to measure a norm. This lets
+us compare reductions of a fixed global solution with
+new solutions after reduction. It also distinguishes
+preservation of the measured system from equality of
+unmarked cohomology groups.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{A moduli problem for one scalar}\label{sec:scalar}
+
+We use flat, projective, finitely presented families of
+nodal curves over a scheme $S$. A node in a geometric
+fibre has two smooth branches crossing transversely.
+Markings are disjoint sections through the smooth locus.
+A frame of a line at a marking is a chosen generator
+of the pulled-back line over $S$. Thus a value at a
+framed marking is a scalar. We allow disconnected curves
+when taking disjoint sums. Write $\kpO$ for the structure
+sheaf and use cohomological indexing for complexes.
+
+\paragraph{The objects.}
+Take a curve $f:B\to S$ with markings $p,q,c$.
+Every geometric fibre is of one of the following forms.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A projective line, with a line bundle $L$ of degree
+zero.
+\item Two projective lines meeting at one node. The
+first contains $p,c$, the second contains $q$. The
+degrees of $L$ on the two lines are respectively
+$1,-1$.
+\end{enumerate}
+Here $L$ is one invertible sheaf on $B$, and we give
+frames at $p$ and $q$. Isomorphisms preserve all three
+markings, the line and the two frames.
+
+\begin{theorem}\label{th:scalar}
+This problem is represented by $\mathbf A^1_{\Z}$.
+For any base $S$, evaluation of $f_*L$ at $p$ in its
+frame is an isomorphism to $\kpO_S$, and $R^1 f_*L=0$.
+The parameter $a\in\Gamma(S,\kpO_S)$ is the value at
+$q$ of the section of value one at $p$. There is a
+unique framed marked isomorphism with
+\begin{equation}\label{eq:b}
+ \begin{split}
+ B(a)&=\{X_1Y_1=aX_0Y_0\}\subseteq\kpP^1_S\times_S\kpP^1_S,\\
+ p&=(\infty,0),\qquad q=(0,\infty),\qquad c=(1,a),\\
+ L(a)&=\kpO(1,-1)|_{B(a)} .
+ \end{split}
+\end{equation}
+Use coordinates $x=X_1/X_0$, $y=Y_1/Y_0$ and frames
+$X_1/Y_0$ at $p$, $X_0/Y_1$ at $q$.
+\end{theorem}
+
+\paragraph{What the parameter measures.}
+At the crossing the local equation is $xy=a$. In a
+discrete valuation ring the valuation of $a\ne0$
+measures the thickness of the node if the special
+fibre is singular. More generally the relative singular
+subscheme on this chart is cut out by $x,y$, with
+coordinate ring $R/(a)$ over an affine base $S=\kpSpec R$.
+This also follows by taking the first Fitting ideal of
+the relative differentials. The marked line sees the
+actual $a$, including its unit factor.
+
+\paragraph{The displayed family.}
+In the chart $xy=a$ the functions $1,x,x^2,\ldots,
+y,y^2,\ldots$ give a basis over the base ring by reduction
+of mixed monomials. The remaining points are covered by
+the charts at $p,q$, each with a free affine coordinate.
+This proves flatness, including for a nilpotent $a$.
+The equation has the two fibre types specified above.
+The section
+\begin{equation}\label{eq:gen}
+                    s=X_1/Y_0=aX_0/Y_1
+\end{equation}
+uses the two opens $Y_0\ne0$ and $Y_1\ne0$, respectively.
+It has the required two values. In an irreducible fibre
+the line is trivial. On a reducible fibre the section
+vanishes on the second component and on the first it
+has just the zero at the node. In both cases the space
+of sections has dimension one with vanishing first
+cohomology, by the normalization sequence. This also
+proves the cohomology assertions for any object in the
+problem by cohomology and base change.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the curve and the frames}\label{sec:inverse}
+
+\begin{proof}[Proof of Theorem~\ref{th:scalar}]
+We show that the description just given is forced over
+the base itself. Use the complete linear series of the
+two effective Cartier divisors $p$ and $q$. Each has
+two sections on each geometric fibre and vanishing
+first cohomology. Indeed, on a reducible fibre the
+degrees for $p$ are $(1,0)$ and for $q$ they are $(0,1)$.
+A linear form on the component of degree one determines
+the constant on the other by its value at the node.
+Both series are generated by their sections.
+
+We use the usual cohomology and base change criterion
+in the following form. A line on such a family with
+vanishing first cohomology on the geometric fibres has
+locally free direct image, commuting with arbitrary base
+change. One can see this by the finite locally free
+complex for relative cohomology in degrees zero and one.
+The last map is surjective by the fibre tests, hence
+locally split. The dual case with vanishing degree-zero
+cohomology follows by the same argument. In particular
+all the linear series here are defined over $S$.
+
+\paragraph{The first coordinate.}
+The sections given by the series of $p$ at $p,q,c$
+are pairwise distinct on all fibres of the resulting
+projective line bundle. In the reducible case the
+image of $q$ is the attaching point on the first
+component. There is a unique coordinate $x$ taking
+these three sections to $\infty,0,1$. Indeed the first
+two sections split the rank-two bundle into lines and
+the third identifies them up to a common factor. Denote
+the resulting map by $x:B\to\kpP^1_S$. Identify
+$\kpO(p)=x^*\kpO(1)$ by sending its canonical section
+to $X_0$. The divisor of $X_0$ is $p$, as is also seen
+by the linear system and the simple zero on each fibre.
+
+The line $L(-p+q)$ is trivial on every geometric fibre.
+In the reducible case constants on the two components
+can be matched at the single node. By base change and
+evaluation it is pulled back from a line on $S$. At $p$
+use the given frame of $L$, the generator $X_1$ of
+$\kpO(p)$ and the canonical section of $\kpO(q)$ to
+trivialize that line. We now have a specified
+identification
+\[
+                        L=\kpO(p)\otimes\kpO(-q).
+\]
+
+\paragraph{The second coordinate.}
+Use the series of $q$ with $p$ at zero and $q$ at infinity.
+This leaves locally a choice of scale. At $q$ the
+canonical section $X_0$ trivializes $\kpO(p)$, so the
+specified frame of $L$ gives a generator of
+$\kpO(-q)|_q$, the relative cotangent line there.
+Choose the scale of $y$ so that $1/y$ represents this
+generator modulo the square of the ideal of $q$.
+This is possible and unique because the series is an
+isomorphism near $q$ on each fibre. The local choices
+glue. Now $\kpO(q)=y^*\kpO(1)$ via $Y_0$, and the two
+frames are precisely those in \eqref{eq:b}.
+
+\paragraph{The equation over the base.}
+The map $(x,y)$ is a closed immersion on each geometric
+fibre. A smooth fibre is the graph of an isomorphism,
+and in the reducible case the two components give two
+rulings meeting transversely. The map is proper and
+quasi-finite, hence finite. The map from the structure
+sheaf of the target to the direct image of $\kpO_B$
+is surjective by the fibre tests and Nakayama's lemma.
+Thus we have a closed immersion.
+
+The four products $X_iY_j$ span the sections of
+$\kpO(p+q)$ on each fibre, of dimension three, with no
+higher cohomology. Consequently their relations form a
+line subbundle over $S$. The two endpoint conditions
+kill the coefficients of $X_1Y_0$ and $X_0Y_1$. The
+coefficient of $X_1Y_1$ generates on every fibre, since
+the image avoids $(\infty,\infty)$ and on each fibre
+the relation cuts out exactly the image. Normalize it
+to one, obtaining \eqref{eq:b} for some $a$ on $S$.
+The resulting closed immersion into $B(a)$ is an
+isomorphism. Indeed the ideal of the immersion has
+zero fibres by flatness of $B$ and the fibre equality,
+so is zero by finite presentation and Nakayama's lemma.
+The third point now has $y=a$. Formula \eqref{eq:gen}
+identifies the coefficient with the asserted reading.
+
+All the constructions were forced. A remaining
+automorphism of the line over the identity is
+multiplication by a unit from the base, since
+$f_*\kpO_B=\kpO_S$. The first frame makes it the
+identity. This proves uniqueness, including over
+nonreduced bases.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Addition and multiplication}\label{sec:arithmetic}
+
+We describe the gluing rules before considering a
+matrix. Work over $S=\kpSpec R$ unless specified
+otherwise. The ring $R$ is arbitrary and commutative
+with identity.
+
+\paragraph{Gluing at marked sections.}
+Identify pairs of smooth marked sections, each used at
+most once, and identify the two line fibres in each
+pair. This gives a nodal curve $C$ and a line $L$ on it.
+Writing $\nu$ for separation of just these nodes and
+$i_e$ for their inclusions, we have
+\begin{equation}\label{eq:node}
+ 0\longrightarrow L\longrightarrow\nu_*\nu^*L
+       \longrightarrow\bigoplus_e i_{e*}L_e\longrightarrow0.
+\end{equation}
+The last map is the difference of the two values in
+the common line $L_e$. Locally this construction takes
+the fibre product of the two branch rings over the base
+ring at the markings. In smooth parameters $u,v$ the
+node has equation $uv=0$. A local section of the line
+is a pair of sections with matching values. This proves
+\eqref{eq:node} and its compatibility with every base
+change. The gluing is proper and projective over the
+base for the curves used here. For instance one can
+choose relatively ample lines on the pieces, trivialize
+their fibres at all the indicated markings and glue
+them. The resulting line is relatively ample by finite
+surjective pullback. The pieces here are projective lines
+or the curves \eqref{eq:b}, for which the indicated
+trivializations exist.
+
+\paragraph{Two elementary choices of line.}
+A rational tree $T$ will mean a connected nodal curve
+assembled from finitely many copies of $\kpP^1_R$ with
+a tree as its graph of components. An arbitrary number
+of disjoint marked sections can be arranged using only
+$0,1,\infty$ on the individual components. For instance,
+use a chain, reserving two of the three positions at
+each interior vertex for its neighbours. Unused smooth
+markings can be retained. Two line bundles on such a
+tree will be useful.
+\begin{enumerate}
+\item On $\kpO_T$, a section is one constant with the
+same value at every mark, and $H^1=0$.
+\item On $\omega_{T/R}(D)$, with $\omega_{T/R}$ the
+relative dualizing line and $D$ a sum of $d$ specified
+marks, take residues at those marks. There is a
+canonical description
+\begin{equation}\label{eq:sum}
+ \mathbf R\Gamma(T,\omega_{T/R}(D))
+          \simeq [R^d\xrightarrow{\ \sum\ }R]
+\end{equation}
+in degrees zero and one. For $d=0$ the first term is zero.
+\end{enumerate}
+
+For (1) use \eqref{eq:node} and successively delete
+leaves. For (2) the dualizing line permits simple poles
+on the two sides of each node with opposite residues,
+as seen from the generator $du/u=-dv/v$. On each
+projective line a list of residues with sum zero
+determines a unique such differential. This follows
+by partial fractions or by the residue exact sequence
+on $\kpP^1$. On a tree the internal residues are then
+forced by summing on either side of every deleted edge.
+For the complex statement use
+\[
+  0\to\omega_{T/R}\to\omega_{T/R}(D)
+             \xrightarrow{\kpRes}\kpO_D\to0.
+\]
+By relative duality and (1), the first term has
+cohomology $R$ in degree one only. The connecting map
+is summation under the trace, since it is dual to
+restriction of constants. We use the residue sign
+convention in which a simple pole of residue $1$ maps
+to trace $1$. These arguments commute with base change.
+
+\paragraph{Operations on two framed values.}
+Call two constructions with input and output equivalent
+here if a section is uniquely determined by the input,
+all inputs occur, there is no first cohomology and
+their output functions agree over every base change.
+A residue at a smooth marked pole of $\omega(D)$ is
+an ordinary framed value of that line.
+
+To multiply $a,b$ join $q$ of $B(a)$ to $p$ of $B(b)$
+in the given frames. A section has values $x,ax,bax$
+in order. The equation matching the middle values
+has coefficient one in the second input, hence no
+first cohomology remains. To add $a,b$ use a constant
+on a tree to supply both inputs. Match their outputs
+with two residues on a tree with three specified poles.
+The third residue is $-(a+b)x$. Match it to one of
+two residues on another tree, leaving $(a+b)x$ at
+the last mark. Each matching with a newly attached
+input is surjective, and the two incoming residues
+on the three-pole tree are freely prescribable.
+Thus the same cohomology test holds, even if $a+b=0$.
+A two-pole tree also implements negation by itself.
+
+Theorem~\ref{th:scalar} gives the unique representative
+of type \eqref{eq:b} for the resulting scalar in each
+case. The glued curves themselves need not have that
+type. The two operations on representatives are the
+usual ring operations, naturally in $R$. In particular
+one obtains every integer using constants, repeated
+values, and sums of residues only. Zero is obtained
+by adding a value to its negative.
+
+\Needspace{8\baselineskip}
+\ntitle{One invertible sheaf for a system of equations}\label{sec:matrix}
+
+Fix finite ordered sets $I$ of variables and $J$ of equations,
+and a set of incidences $E\subseteq J\times I$. To each
+$e=(j,i)$ attach any object of Theorem~\ref{th:scalar},
+with parameter $a_e$. The associated map is
+\[
+  M:P=R^I\longrightarrow F=R^J,\qquad
+                   (Mx)_j=\sum_{i:(j,i)\in E} a_{ji}x_i .
+\]
+An absent incidence contributes zero. Conversely an
+arbitrary matrix is obtained with $E=J\times I$ even
+when some entries vanish.
+
+\paragraph{The curve.}
+For each $i$ use a rational tree $T_i$ with the trivial
+line and a mark for each incident edge. For each $j$
+use a rational tree $T'_j$ with line
+$\omega_{T'_j/R}(D_j)$, where $D_j$ consists of its
+incidence marks. Reserve two additional smooth points
+on one component of each tree to measure norms, and
+a further smooth point on each tree for imposing or
+relaxing a condition. We may reserve more points for
+further gluings. The reserved points are all disjoint,
+away from nodes and incidence marks, and are not
+included in $D_j$.
+
+For $e=(j,i)$ glue $p_e$ to the corresponding mark
+of $T_i$ by matching the first framed value to the
+constant there. Glue $q_e$ to the mark of $T'_j$ by
+matching the second framed value to the residue.
+Denote by $C_M,L_M$ the resulting curve and line.
+The notation allows the auxiliary choices of trees
+and placements. It also allows the individual unit
+identity maps to be given simply by matching the
+two marks directly.
+
+\begin{theorem}\label{th:complex}
+There is a natural identification
+\[
+          \mathbf R\Gamma(C_M,L_M)\simeq[P\xrightarrow{M}F],
+                      \qquad\text{in degrees }0,1 .
+\]
+It commutes with arbitrary derived base change. On
+degree-zero cohomology the identification is by reading
+the original variables, and the differential on the
+$j$th tree has the literal residues $a_{ji}x_i$.
+The same assertions hold if a scalar is replaced by
+any of the equivalent constructions of
+Section~\ref{sec:arithmetic}.
+\end{theorem}
+
+\begin{proof}
+Separate just the nodes at which the indicated pieces
+were attached. In \eqref{eq:node} use the complex
+\eqref{eq:sum} for the equation trees, so that each
+residue is an actual coordinate map on the term in
+degree zero. By Theorem~\ref{th:scalar}, a section on
+the piece at $e$ has first and second values $z_e$ and
+$a_e z_e$. Hence the complete two-term complex has
+degree-zero variables $(x_i,z_e,r_e)$ where $r_e$ are
+the residues, and degree-one equations
+\begin{equation}\label{eq:glue}
+             z_e-x_i,\qquad r_e-a_e z_e,\qquad
+                     \sum_{e=(j,i)}r_e\quad(j\in J).
+\end{equation}
+The sign of either difference is fixed by the order
+of the two branches. The complex follows also by
+taking the shifted cone of the map to the node values.
+Use $z_e-x_i$ and $r_e-a_ez_e$ as new variables. In the
+last group of equations subtract the contributions
+from those new variables. This leaves $Mx$ and two
+identity blocks, each split contractible. This calculation
+gives the claimed identification and handles empty rows
+and columns. For a directly matched identity omit $z_e$
+and impose $r_e=x_i$.
+
+Every step is an identity of finite free complexes or a
+base-change-compatible cohomology calculation. Thus no
+flatness of the new coefficient ring is needed. The same
+calculation uses only free input, output by the given
+scalar and vanishing first cohomology on each inserted
+piece. This proves the last assertion.
+\end{proof}
+
+In particular one can dispense with scalar parameters
+for integer systems. Use the constructions at the end of
+Section~\ref{sec:arithmetic}. In that form all pieces can
+be rational lines marked at $0,1,\infty$ joined by
+identifications of constants with values or residues.
+Signs can be implemented by the two-pole rule. The
+original variable marks are retained, so adding pieces
+in this way does not add coordinates to the measured
+input.
+
+\Needspace{8\baselineskip}
+\ntitle{Reversing the maps}\label{sec:transpose}
+
+Let $\omega_{C/R}$ be the relative dualizing line of a
+nodal curve, and put $L^\dagger=L^{-1}\otimes\omega_{C/R}$.
+The relative duality of a projective flat Gorenstein
+curve gives
+\[
+  \mathbf R\Gamma(C,L^\dagger)
+       \simeq\kpRHom_R(\mathbf R\Gamma(C,L),R)[-1].
+\]
+The following more explicit description fixes what is
+read at the original markings. It also proves the result
+on these curves directly.
+
+\begin{proposition}\label{prop:transpose}
+On $C_M$ the line $L_M^\dagger$ gives the complex of
+$M^{\mathsf T}:F^\vee\to P^\vee$. Its degree-zero
+variables are the constants on the original equation
+trees, with a uniform change of sign. The original
+variable trees now impose the equations by summing
+residues. This identification holds over every base
+ring.
+\end{proposition}
+
+\begin{proof}
+When a gluing node is separated, the restriction of the
+dualizing line to each piece is its own dualizing line
+with the separated point added. At the two points the
+residues have to add to zero. For $L^\dagger$ those
+residues lie in the dual of the common line fibre. This
+interchanges the two lines used on the variable and
+equation trees.
+
+On a piece $B(a)$ the new line is
+\[
+     L(a)^{-1}\otimes\omega_{B(a)/R}(p+q).
+\]
+Its sections are determined freely by the residue at $q$
+in the dual frame, with vanishing first cohomology. On
+a smooth fibre the line has degree zero. On a reducible
+fibre it has degrees $-1,1$, since $\omega(p+q)$ has
+degree zero on both components. The same fibre argument
+as in Theorem~\ref{th:scalar} applies. Pair a section
+with \eqref{eq:gen}. The residue theorem for the resulting
+differential gives
+\[
+               \kpRes_p+a\kpRes_q=0
+\]
+for the two dual framed residues. This holds over $R$
+itself, by the trace identity for the two marked sections.
+In particular no inverse of $a$ occurs.
+
+Write the new constant on the old equation tree as
+$-y_j$. Then the dual residue at $q_e$ is $y_j$, the
+one at $p_e$ is $-a_e y_j$, and the matching residue
+on the old variable tree is $a_e y_j$. Its sum is
+$(M^{\mathsf T}y)_i$. These are all the equations after
+the same cancellations as in \eqref{eq:glue}. A directly
+matched identity has the same signs at the two trees.
+\end{proof}
+
+If each reversed piece is to carry a third marking as
+in Theorem~\ref{th:scalar}, use $(a,1)$ for that purpose
+after exchanging the endpoints. This replaces the old
+third mark. It need not be disjoint from it. After
+negating one residue frame the reverse map again has
+parameter $a$.
+
+\paragraph{The distinction over a ring.}
+Over a field, $H^0(C_M,L_M^\dagger)$ is dual to
+$H^1(C_M,L_M)$. Over a discrete valuation ring it is
+dual to the free quotient of the latter. The torsion has
+not disappeared from duality. It occurs in degree one of
+the dual complex through $\operatorname{Ext}^1$.
+For example a single equation $\pi^d x=0$ over a
+discrete valuation ring has zero kernel on both sides
+and a quotient of length $d$ on both sides.
+
+\Needspace{8\baselineskip}
+\ntitle{All submatrices on the same curve}\label{sec:sub}
+
+Let $t_i$ be a reserved point on the variable tree $T_i$
+and $u_j$ one on the equation tree $T'_j$. Given
+$I'\subseteq I$ and $J'\subseteq J$, put
+\[
+ L_{J',I'}=
+ L_M\left(-\sum_{i\notin I'}t_i+\sum_{j\notin J'}u_j\right).
+\]
+These are Cartier modifications at smooth sections. A
+negative sign requires vanishing and a positive sign
+allows a simple pole. Their effect at all pre-existing
+nodes is identified by the canonical trivializations
+away from the indicated sections.
+
+\begin{theorem}\label{th:sub}
+For all choices of the two subsets, over every base,
+\[
+  \mathbf R\Gamma(C_M,L_{J',I'})
+        \simeq [R^{I'}\xrightarrow{M_{J',I'}}R^{J'}].
+\]
+The dualizing inverse exchanges the two changes at the
+same points.
+\end{theorem}
+
+\begin{proof}
+On $T_i$ the evaluation of constants at $t_i$ is an
+isomorphism. The negatively twisted line thus has zero
+cohomology on this tree. Its incident variables in
+\eqref{eq:glue} are set to zero. On $T'_j$ the additional
+pole at $u_j$ supplies a new residue $v_j$. The last
+equation on that tree becomes
+$\sum_{e=(j,i)}r_e+v_j=0$. Eliminate $v_j$ against this
+equation, an identity block even for an empty row.
+The other rows retain the same selected columns. Taking
+the dualizing inverse reverses the signs of both
+divisors.
+\end{proof}
+
+\paragraph{Determinantal ideals.}
+For a square complex $[P'\xrightarrow{d} F']$ of finite
+free modules of common rank $k$, the top exterior power
+of $d$ is a section of
+$\det F'\otimes(\det P')^{-1}$. This is the inverse of
+the determinant line of the complex, with our grading.
+In ordered bases the section is $\det d$, with value $1$
+in rank zero. Unimodular changes act by the corresponding
+changes of frames. Cancelling an identity block in its
+matching frames has determinant one, with the sign of any
+permutation fixed by the order of the factors. Thus one
+can compute these sections using \eqref{eq:glue}, with
+frames transported by its eliminations.
+
+The ideal generated by the sections of size $k$ in
+Theorem~\ref{th:sub} is the ideal $I_k(M)$ of all
+$k$-rowed minors. In particular these modifications
+detect the Fitting ideals of $H^1(C_M,L_M)$ over an
+arbitrary base, including their scheme structure. Indeed
+the $i$th Fitting ideal in this presentation is
+$I_{|J|-i}(M)$, with the unit ideal for nonpositive
+size. This use of determinant sections does not require
+them to be nonzerodivisors.
+
+\paragraph{What is seen under reduction.}
+For a discrete valuation ring $R$ with uniformizer
+$\pi$, let $r$ be the fraction field rank and let
+$\nu_k$ be the order of $I_k(M)$, with $\nu_0=0$.
+Then $d_k=\nu_k-\nu_{k-1}$ for $1\le k\le r$ are the
+exponents of the nonzero Smith entries. At depth $h$
+the new solution space has length
+\[
+      (|I|-r)h+\sum_{k=1}^r\min(h,d_k).
+\]
+Only the first summand comes from the original kernel.
+This follows by diagonalizing over the valuation ring,
+or by the exact sequence
+\[
+ 0\longrightarrow H^0(C_M,L_M)/\pi^h
+   \longrightarrow H^0(C_{M,h},L_{M,h})
+   \longrightarrow H^1(C_M,L_M)[\pi^h]\longrightarrow0,
+\]
+where the subscript $h$ denotes base change modulo
+$\pi^h$ and the brackets denote the kernel of that
+power. The exact sequence is the long cohomology
+sequence for multiplication by $\pi^h$.
+
+\Needspace{8\baselineskip}
+\ntitle{One polynomial for the curve and its dual}\label{sec:double}
+
+There is a way to keep all the preceding determinant
+sections in one calculation. Use two matrices $M,N$ on
+the same sets of rows and columns. Take the line for $M$
+and the dualizing inverse for $N$. The second copy uses
+the original constants on its equation trees as the new
+variables, so its matrix is $-N^{\mathsf T}$ with the
+sign convention of Proposition~\ref{prop:transpose}.
+
+Join each variable of the first copy to the corresponding
+equation of the second through $B(x_i)$, and each variable
+of the second to the corresponding equation of the first
+through $B(y_j)$. Use reserved points and allow one
+additional simple pole at the receiving end of each
+new incidence. All these operations are on the two
+previously specified curves with added pieces. Order
+the input variables of the second copy first, and
+the equations of the first copy first. Let
+$X=\diag(x_i)$ and $Y=\diag(y_j)$.
+
+\begin{theorem}\label{th:double}
+In the indicated frames the determinant section of this
+family is
+\begin{equation}\label{eq:double}
+ \begin{split}
+ \Theta_{M,N}(Y,X)
+   &=\det\begin{pmatrix}Y&M\\-N^{\mathsf T}&X\end{pmatrix}\\
+   &=\sum_{|I'|=|J'|}\det M_{J',I'}\,\det N_{J',I'}\,
+                           x_{I\setminus I'}y_{J\setminus J'} .
+ \end{split}
+\end{equation}
+Here $x_A=\prod_{i\in A}x_i$ and similarly for $y$.
+The block determinant in the first line is also obtained
+for arbitrary square matrices $Y,X$ by taking the full
+sets of additional incidences.
+\end{theorem}
+
+\begin{proof}
+The normalization and the new poles give precisely the
+two groups of equations in the first line, as in
+Theorem~\ref{th:complex}. For diagonal $X,Y$, expand
+along the chosen diagonal entries. Removing them leaves
+two off-diagonal blocks, which must be square of equal
+size for a nonzero term. At size $k$ the sign from
+exchanging the two blocks is $(-1)^{k^2}$ and the sign
+from the negative block is $(-1)^k$. Their product is
+one. The calculation is over the universal polynomial
+ring, so it remains valid after every specialization.
+\end{proof}
+
+\paragraph{Finite places.}
+At a discrete valuation take $N=M$. The Gauss order
+of a polynomial is the minimum order of its coefficients,
+with value $+\infty$ for zero. The Gauss order of the
+part of \eqref{eq:double} with $|I'|=k$ is $2\nu_k$.
+The monomials for different cuts are distinct. There is
+no cancellation, even at residue characteristic two.
+We use this assertion for orders. Over general rings
+one should use the individual sections in
+Section~\ref{sec:sub} for the full determinantal ideals.
+
+\paragraph{Complex places.}
+Take $N=\overline M$. The sum of the coefficients at
+size $k$ is the squared Hilbert--Schmidt norm of
+$\bigwedge^k M$ in orthonormal coordinates. In particular
+at the rank $r$ its square root is
+\[
+  D_{2,r}(M)=
+    \left(\sum_{|I'|=|J'|=r}|\det M_{J',I'}|^2\right)^{1/2}
+    =\prod_{\ell=1}^r s_\ell(M),
+\]
+where the $s_\ell$ are the nonzero singular values.
+Indeed exterior power in singular value coordinates
+has just the one nonzero entry in that degree. The
+whole polynomial at $X=I_{|I|}$ and $Y=t I_{|J|}$
+is $\det(tI_{|J|}+MM^*)$, so it also gives every
+individual squared singular value. Here $M^*$ denotes
+conjugate transpose. The two copies can be kept
+independent to read products of signed minors.
+
+For integer matrices the finite and complex calculations
+use exactly the same two copies. For a number field
+$K$ use the two scalar maps into
+$K\otimes_{\Q}K$ for the two copies. At finite places
+specialize by multiplication and then use the given
+place. At a complex embedding $\sigma$ use
+$a\otimes b\mapsto\sigma(a)\overline{\sigma(b)}$.
+For integral data use the same maps starting with
+$\cO_K\otimes_{\Z}\cO_K$. Thus no involution of the
+number field itself is required.
+
+\Needspace{8\baselineskip}
+\ntitle{Holding some equations fixed}\label{sec:conditional}
+
+Let $M$ have $m$ rows and $n$ columns and rank $r$ over
+the fraction field or over $\C$ as appropriate. Set
+\[
+           A=\begin{pmatrix}M\\B\end{pmatrix},\qquad
+           B\text{ of size }q\times n .
+\]
+Impose $Mx=0$ and read $Bx$. Geometrically, the last
+$q$ rows can be included as equations with an extra
+pole each. The new residue on such a row is the negative
+of the reading. Consider the polynomial of
+Section~\ref{sec:double} for $A$, using all its rows.
+The terms selecting exactly $r$ rows of $M$ will give
+the conditional calculation.
+
+\begin{theorem}\label{th:hold}
+Over a discrete valuation ring $R$ let $H=\ker_R M$.
+For $S\subseteq\{1,\ldots,q\}$ let $c_S$ be half the
+Gauss order in $\Theta_{A,A}$ of the sum of terms
+selecting $r$ rows of $M$ and exactly the rows in $S$
+of $B$. For nonnegative integers $t_j$ one has
+\begin{equation}\label{eq:mixed}
+ \ell_R\!\left(R^q\Big/\left(BH+\bigoplus_j\pi^{t_j}R\right)\right)
+       =\min_{S}\left(c_S-c_\varnothing+
+                               \sum_{j\notin S}t_j\right).
+\end{equation}
+Here $\ell_R$ denotes module length and the direct
+sum lies in the indicated coordinate rows.
+
+Over $\C$ give the input a positive definite Hermitian
+Gram matrix $W$. Write $D$ for a variable $q$ by $q$
+matrix and put
+\[
+ \Theta(D,\epsilon)=
+    \Theta_{A,\overline A}\big(\diag(\epsilon I_m,D),W\big)
+\]
+using full blocks in Theorem~\ref{th:double}. Divide the
+coefficient of $\epsilon^{m-r}$ by the coefficient of
+$\prod_{i=1}^q D_{ii}$ in that coefficient. The resulting
+polynomial is
+\begin{equation}\label{eq:cond}
+       \det(D+G),\qquad
+ G=B W^{-1/2}\operatorname{proj}_{\ker(MW^{-1/2})}
+                                    W^{-1/2}B^* .
+\end{equation}
+Thus it determines the full cometric of the readings
+on the held source.
+\end{theorem}
+
+A cometric here is the Gram matrix on linear functionals
+for the dual of the given norm. In particular
+$\lambda G\lambda^*$ is the squared dual norm of the
+functional $\lambda B$ on $\ker M$. If all the readings
+are independent there, the squared minimum norm of a
+lift of $y$ is $y^*G^{-1}y$. In general use the inverse
+on the image of $G$, which is precisely $B\ker M$ over
+$\C$.
+
+\begin{proof}
+Over $R$, let $k=|S|$. The value $c_S$ is the minimum
+order of minors of size $r+k$ using the specified rows,
+by \eqref{eq:double}. The ideal of these minors is
+unchanged by an invertible integral change of the
+input basis, by expansion of minors in both directions.
+Choose a basis ending in a basis of $H$, possible since
+the matrix image is torsion-free and hence free. In
+these coordinates write
+\[
+                    M=[M_0\ \ 0],\qquad B=[B_0\ \ B_1],
+\]
+where $M_0$ has $r$ columns. A contributing minor must
+use all those columns. Its value up to sign is the
+product of the corresponding maximal minor of $M_0$
+and a minor using rows $S$ of $B_1$. All pairs occur.
+Thus $c_S-c_\varnothing$ is precisely the order of the
+maximal minor ideal on those $k$ rows of $B_1$, using
+zero order for the empty choice and infinite order
+when the rank is insufficient. The columns of $B_1$
+generate $BH$. Adjoin the $q$ floor columns
+$\pi^{t_j}e_j$ to $B_1$ and expand its maximal minors
+along the chosen floor columns. The resulting minimum
+is \eqref{eq:mixed} by the Smith formula for length.
+
+Over $\C$ put $U=MW^{-1/2}$ and $V=BW^{-1/2}$. The
+Schur complement at $W$ gives
+\[
+   \Theta(D,\epsilon)=\det W\,
+        \det\begin{pmatrix}
+          \epsilon I_m+UU^*&UV^*\\ VU^*&D+VV^*
+        \end{pmatrix}.
+\]
+For $\epsilon>0$ take the Schur complement at the
+upper left block. Its determinant has leading term
+$\epsilon^{m-r}D_{2,r}(U)^2$. Also
+\[
+             I_n-U^*(\epsilon I_m+UU^*)^{-1}U
+                   \longrightarrow\operatorname{proj}_{\ker U}
+\]
+by singular value decomposition. This proves
+\eqref{eq:cond}, including the stated nonzero
+normalization. A monomial in $q-1$ entries of $D$
+using all but a prescribed row and column gives the
+remaining entry of $G$ up to the sign of the permutation.
+This includes the constant coefficient for $q=1$.
+The assertion about the norm follows by the isometry
+$x\mapsto W^{1/2}x$ on the source and orthogonal
+projection of the dual vectors.
+\end{proof}
+
+\paragraph{Named values.}
+For a specified vector $y\in R^q$, adjoin a column
+with zero in the first $m$ rows and $y$ in the last
+$q$. Formula \eqref{eq:mixed} is unchanged exactly when
+$y$ already belongs to the displayed denominator. This
+tests a labelled congruence, even if several depths
+differ. The test uses saturated solutions of the original
+equations $Mx=0$, with the actual image under $B$.
+For solutions of $Mx=0$ only modulo some depth, include
+the corresponding error variable as an additional
+column, for example $Mx-\pi^h z=0$. Confusing these
+two domains would discard the extra term in
+Section~\ref{sec:sub}.
+
+\Needspace{8\baselineskip}
+\ntitle{The norm from the marked points}\label{sec:norm}
+
+We now define the real measurement independently of
+the determinant calculation. A physical coordinate
+is one of the designated variable trees, with its two
+additional points $p_i^+,p_i^-$ on one component. To
+begin with take every variable to be physical. At a
+complex embedding consider on this component the
+meromorphic differential $\alpha_i$ with residues
+$+1,-1$ at the two points and no other poles. It is
+unique on a rational curve. For instance, if $z$ has
+a simple zero at the first point and a simple pole at
+the second, then $\alpha_i=dz/z$.
+
+For a section $s$ of $L_M$ restrict to that tree and
+write $x_i$ for its value in the distinguished trivial
+line. Use the differential $x_i\alpha_i$. These are
+differentials on the individual components. No extension
+of this differential through the incident equations is
+needed. Let $\Omega_{i,\epsilon}$ be the component
+with coordinate discs of radius $\epsilon$ about the
+two points removed, using any fixed smooth holomorphic
+parameters there.
+
+\begin{proposition}\label{prop:norm}
+With $\mathrm i=\sqrt{-1}$ the squared norm
+\begin{equation}\label{eq:norm}
+ \lim_{\epsilon\downarrow0}
+   \frac{\mathrm i}{8\pi\log(1/\epsilon)}
+       \sum_i\int_{\Omega_{i,\epsilon}}
+                      x_i\alpha_i\wedge\overline{x_i\alpha_i}
+                           =\sum_i |x_i|^2
+\end{equation}
+is independent of the positions, parameters and
+auxiliary trees. The same construction on the dual
+line using the two additional points of each equation
+tree gives the usual dual coordinate norm on
+$\ker M^{\mathsf T}$.
+\end{proposition}
+
+\begin{proof}
+In a holomorphic parameter $w$ at one point the
+differential is $(\pm x_i/w+O(1))dw$. In polar
+coordinates the form $\mathrm i\,dw\wedge d\bar w$ is
+$2r\,dr\,d\theta$. Thus each pole contributes
+$4\pi|x_i|^2\log(1/\epsilon)+O(1)$ after multiplication
+by $\mathrm i$. Cross terms with a regular form are
+locally integrable. The complement of fixed small
+neighbourhoods contributes a bounded term. There are
+two poles per marked tree. Apply
+Proposition~\ref{prop:transpose} for the second
+assertion.
+\end{proof}
+
+Polarization gives the Hermitian pairing, including
+the off-diagonal entries after restriction. A positive
+weight $w_i$ on a coordinate can be implemented by
+using radius $\epsilon^{w_i}$ at its two marks. If
+these weights give the input norm, the dual measurement
+on the equation trees uses reciprocal weights to the
+chosen norm on the target. For unit measurements no
+relative rates are needed.
+
+\paragraph{Observations and auxiliary variables.}
+If extra variables occur solely to implement the
+presentation, specify which coordinates are physical
+before applying \eqref{eq:norm}. With only those
+coordinates charged, one first has a seminorm. For a
+linear observation $B$ on the section space let
+$D$ be its image. Give $D$ the infimum of the costs of
+its lifts. In finite dimension the infimum is attained,
+by projecting onto the orthogonal complement of the
+image of the kernel in the physical coordinates.
+This defines a norm precisely when $B$ vanishes on
+every section of zero cost. In that case the measurement
+in Theorem~\ref{th:hold} can be taken with auxiliary
+weights tending to zero. Indeed each minimum with
+positive auxiliary weights is bounded below by the
+limiting minimum, and a fixed lift attaining the latter
+gives the reverse limit inequality. Polarization and
+inversion on the fixed image then give the claimed
+cometric.
+
+\paragraph{What is fixed.}
+The marks specifying a physical unit are input data.
+In particular a free new physical coordinate and a
+variable used only to copy an existing reading have
+different effects on a minimum. Splitting a tree,
+changing the scalar construction, or inserting an
+auxiliary variable with a unique prescribed value
+preserves the physical costs when the same marked
+values are retained. The calculation does not choose
+which observations of an unmarked complex should
+receive unit weight.
+
+\Needspace{8\baselineskip}
+\ntitle{An arithmetic degree from cohomology}\label{sec:degree}
+
+Use the logarithmic covolume sign. Put $R=\cO_K$ for
+a number field $K$, let $d=[K:\Q]$, and write
+\[
+  w_v=\frac{\log|\cO_K/\mathfrak p_v|}{d},\qquad
+  \kpav_\sigma b_\sigma=\frac1d\sum_{\sigma:K\to\C} b_\sigma .
+\]
+Use all embeddings, with both members of a conjugate
+pair. The valuation $\ord_v$ is normalized by a
+uniformizer at the prime $\mathfrak p_v$.
+A free part below means a module modulo its torsion.
+It is projective, possibly nonfree, over $\cO_K$.
+
+For a finite torsion module $T$ put
+$[T]=\sum_v w_v\ell_v(T_v)$ using length over the local
+ring. For a finite projective module $H$ with conjugation
+compatible Hermitian norms, choose a $K$-basis
+$b=(b_1,\ldots,b_k)$ of $H_K$ inside $H$ and set
+\begin{equation}\label{eq:h}
+ h(H)=\kpav_\sigma\log\kpvol_\sigma(b)
+                         -[H/\textstyle\sum_i Rb_i].
+\end{equation}
+The volume is the square root of the Gram determinant.
+In rank zero the volume is one. Independence of the
+choice of $b$ follows by comparison over a common
+sublattice and
+$\kpav_\sigma\log|\sigma t|=\sum_v w_v\ord_v(t)$
+for $t\in K^\times$. For a finitely generated module
+set $h(H)=h(H_{\kpFr})-[H_{\tor}]$.
+
+The height is additive on exact sequences with subspace
+and quotient norms. For projective terms, take a basis
+of the submodule and lift a basis of the quotient over
+$K$ using integral vectors as in \eqref{eq:h}. The
+volumes multiply by orthogonal projection, and the two
+indices add. For a sublattice of finite index this
+gives $h(A)=h(B)+[B/A]$ when $A\subseteq B$ are
+torsion-free of equal rank. In general separate the
+torsion and saturate the sublattice in the free part.
+The finite indices cancel by length additivity. One
+also has $h(H^\vee)=-h(H)$ for projective $H$, by
+duality of determinant lines.
+
+\paragraph{The cohomological definition.}
+For a marked curve and line as above take
+\begin{equation}\label{eq:degree}
+             \kph(C,L)=h(H^0(C,L))-h(H^1(C,L)).
+\end{equation}
+Measure $H^0$ by \eqref{eq:norm} and the free part of
+$H^1$ by duality with the corresponding measurement
+on $H^0(C,L^\dagger)$. In this definition the two
+measurements are required to be positive definite on
+their respective spaces. This holds for the full input
+and dual output measurements. The definition uses the
+integral groups and the measured sections before choosing
+a matrix. In particular it survives any identification
+of these cohomology groups preserving the measured
+norms and the finite modules.
+
+\begin{theorem}\label{th:deg}
+For the line of Theorem~\ref{th:complex} over $\cO_K$
+with the input and target metrics of
+Section~\ref{sec:norm}, let $r=\rank_K M$ and
+$T=(\coker M)_{\tor}$. Then
+\begin{equation}\label{eq:jac}
+ \begin{split}
+ \kph(C_M,L_M)
+   &=h(\ker M)+h(\ker M^{\mathsf T})+[T]\\
+   &=h(P)-h(F)+\kpav_\sigma\log D_{2,r}(M_\sigma).
+ \end{split}
+\end{equation}
+The transpose kernel uses the dual target metric and
+the singular values use orthonormal coordinates in
+the two specified metrics. With unit coordinates the
+sum of the two kernel heights and the full finite
+defect is the mean log norm of the determinant
+sections of size $r$.
+\end{theorem}
+
+\begin{proof}
+The duality in Section~\ref{sec:transpose} gives the
+first line. Let $I_0=MP$ and $\widehat I=F\cap(I_0)_K$
+be its saturation, using the subspace norm from $F$.
+Then $\widehat I/I_0=T$ by definition. Thus
+\[
+ h(I_0)=h(F)-h(F/\widehat I)+[T]
+       =h(F)+h(\ker M^{\mathsf T})+[T].
+\]
+On the other hand $P/\ker M\to I_0$ is an isomorphism
+of integral modules, and its volume factor at $\sigma$
+is precisely the product of the nonzero singular values.
+Consequently
+\[
+ h(I_0)=h(P)-h(\ker M)+\kpav_\sigma\log D_{2,r}(M_\sigma).
+\]
+Equate the two expressions. The last assertion follows
+from Theorem~\ref{th:double}.
+\end{proof}
+
+For the unit metrics the two kernel heights are
+nonnegative. Their determinant lines lie in coordinate
+exterior powers with integral coordinates, so the
+Archimedean norm dominates any one nonzero coordinate
+and the finite index is bounded by the order of the
+same coordinate. Apply the product formula. In
+particular \eqref{eq:jac} bounds the sum of the actual
+finite defects by the real norm. Compare the different
+realization by a shear in \kpHeight.
+
+\Needspace{8\baselineskip}
+\ntitle{External products}\label{sec:product}
+
+On the product of two curves over the same base use
+$L\kpLprod L'$, the tensor of the pullbacks of the
+two lines. In general this product is a surface over
+the base. Let $D=\mathbf R\Gamma(C,L)$,
+$D'=\mathbf R\Gamma(C',L')$.
+
+\begin{theorem}\label{th:product}
+Over an arbitrary base ring,
+\[
+  \mathbf R\Gamma(C\times_R C',L\kpLprod L')
+                    \simeq D\kptensor D'.
+\]
+Over $\cO_K$ give the free cohomology the product metrics
+under the K\"unneth maps. For a measured complex put
+\[
+  \kph(D)=\sum_i(-1)^i h(H^iD),\qquad
+  \chi(D)=\sum_i(-1)^i\rank H^iD .
+\]
+Then
+\begin{equation}\label{eq:prod}
+ \boxed{\quad\kph(D\kptensor D')
+            =\chi(D')\kph(D)+\chi(D)\kph(D').\quad}
+\end{equation}
+The same formula holds on any finite sequence of
+external products.
+\end{theorem}
+
+\begin{proof}
+The first identity is the derived K\"unneth formula.
+Here one can use finite affine covers on the two
+curves. Their intersections are affine and the modules
+of sections there are flat over $R$ since the curves
+are flat and the sheaves invertible. The double
+\v Cech complex on the product is the tensor of the
+two bounded flat complexes. This proves the assertion,
+including for a base ring with torsion.
+
+Over a Dedekind ring every finitely generated module
+has a projective resolution of length at most one.
+The cohomology filtration of a bounded complex with
+finitely generated cohomology therefore splits in the
+derived category, noncanonically. Indeed by induction
+the connecting maps from the top cohomology in its
+degree to the earlier cohomologies shifted by one
+belong to $\operatorname{Ext}^j$ with $j\ge2$.
+Thus for each pair of cohomology modules $A,B$ in
+degrees $i,j$, the contributions are
+\[
+       A\otimes_R B\quad\text{in degree }i+j,\qquad
+       \kpTor^R_1(A,B)\quad\text{in degree }i+j-1.
+\]
+In particular the canonical product of free parts
+induces an isomorphism onto the free part of the
+product cohomology, summed over $i+j$ fixed. To see
+integral surjectivity use the splittings inducing the
+identity on cohomology. For the split complexes the
+stated map is the degree-zero tensor map on each pair,
+and every extra Tor term is torsion. Naturality
+transports this to the given complexes.
+
+On these free parts take orthogonal sums of tensor
+metrics. In degree zero the product metric also follows
+directly from the leading logarithmic integral on the
+two marked factors. Use the product of the two
+normalized measures of \eqref{eq:norm} on the separate
+components. The integrals of the product differentials
+factor on pure tensors, and polarization gives the
+pairing on all sums. The same calculation on dual
+marked factors supplies the dual measurements.
+
+For projective modules the ordinary tensor gives
+\[
+ h(A\otimes_R B)=\rank(B)h(A)+\rank(A)h(B).
+\]
+Indeed use the tensor bases in \eqref{eq:h}. At
+infinity this is the determinant identity for a
+Kronecker product and at finite places it follows by
+diagonalizing the two basis inclusions. A projective
+factor of rank $a$ multiplies the length of a torsion
+factor by $a$. For two torsion factors the tensor and
+first Tor have the same local length. For exponents
+$u,v$ the two lengths are $\min(u,v)$ by the
+one-relation resolution, and the general case follows
+by the elementary divisor theorem. They enter with
+opposite signs. Adding the contributions proves
+\eqref{eq:prod}; the rank formula
+$\chi(D\kptensor D')=\chi(D)\chi(D')$ follows at the
+same time.
+\end{proof}
+
+\paragraph{Which product is being used?}
+The external product imposes the first set of equations
+on each column and the second on each row of the same
+array. In degree zero over a Dedekind ring the sections
+are exactly the tensor of the two integral kernels.
+Over an arbitrary ring degree zero is the kernel on
+that array and may be larger. A different construction
+puts $M\otimes N$ itself into
+Theorem~\ref{th:complex} as a single matrix. Its kernel
+need not impose both sets of equations separately.
+For the latter matrix the nonzero singular values
+are all products of nonzero singular values and the
+exponents of the nonzero Smith entries, including
+exponent zero for units, are pairwise sums. These last
+assertions follow by taking the two singular value or
+Smith decompositions before forming the product.
+The corresponding distinction in the measured tower
+geometry is important in \knnew.
+
+\Needspace{8\baselineskip}
+\ntitle{Two observations of the same sections}\label{sec:overlap}
+
+Let $H$ be a finite projective $\cO_K$-module of sections
+with a positive norm at each embedding. For example take
+$H=\ker M$ with \eqref{eq:norm}. Let $U,V$ be the
+kernels of two observations in torsion-free targets.
+They are saturated in $H$. Work with the actual images
+and their quotient norms. Write
+\[
+  X=H/U,\quad Y=H/V,\quad D=H/(U\cap V),\qquad C=H/(U+V).
+\]
+Put $W=(U+V)^{\kpSat}$ in $H$ and $Z=H/W=C_{\kpFr}$.
+Thus $D$ is the joint image and $C$ is the greatest
+common quotient of the two observations \emph{as maps
+from $H$}. Maps into $C$ will be denoted by bars.
+Write $T=W/(U+V)$ for the torsion of $C$.
+
+\begin{theorem}\label{th:overlap}
+The joint image in $X\oplus Y$ consists exactly of
+pairs with $\bar x=\bar y$ in $C$. Its index inside
+the fibre product over $Z$ is measured by $T$. After
+quotienting the observations by arbitrary submodules
+$F_X,F_Y$, the joint image is given by the same equality
+in
+\begin{equation}\label{eq:fib}
+                  C/(\overline{F_X}+\overline{F_Y}).
+\end{equation}
+This holds in particular at unequal local precisions,
+using the kernels of the prescribed ambient reductions
+on the \emph{actual} images.
+
+At each embedding let $G_X,G_Y$ be the cometrics on
+$W/U,W/V$, respectively, computed from the norm on $W$.
+Let $G$ be their joint cometric in the concatenated
+dual bases. Then
+\begin{equation}\label{eq:cost}
+ \begin{split}
+ h(D)+h(Z)-h(X)-h(Y)
+  &=[T]+\frac12\kpav_\sigma
+             \log\frac{\det G_X\det G_Y}{\det G}.
+ \end{split}
+\end{equation}
+Both contributions are nonnegative. The real ratio is
+one exactly when the two families of dual vectors on
+$W$ are orthogonal.
+\end{theorem}
+
+\begin{proof}
+The difference $X\oplus Y\to C$ of the two natural
+projections is onto. Its kernel is precisely $D$.
+Indeed, representatives differing by $u+v$ can be
+made equal by subtracting $u$ on one side and adding
+$v$ on the other. The inverse image of $T$ is the
+fibre product over $Z$. Taking the image after the
+two reductions proves \eqref{eq:fib}.
+
+Each of $D,X,Y$ maps onto $Z$ and the induced quotient
+norms there agree by transitivity of quotient norms.
+Their kernels are
+\[
+     W/(U\cap V),\qquad W/U,\qquad W/V,
+\]
+with precisely the quotient norms from $W$. Indeed a
+lift in $H$ of an element of the kernel already lies
+in $W$. Cancel the heights of $Z$ using additivity.
+The remaining map is an inclusion
+\[
+        W/(U\cap V)\longrightarrow (W/U)\oplus(W/V)
+\]
+with cokernel $T$. It is a generic isomorphism, so
+the joint cometric $G$ is positive definite in these
+coordinates. With the direct sum target norm the
+height difference is $[T]$. To use the true joint
+norm, change the target Gram from
+$\diag(G_X^{-1},G_Y^{-1})$ to $G^{-1}$. This multiplies
+volume by the square root of the displayed ratio.
+Finally $G_X,G_Y$ are the diagonal blocks of $G$.
+The Schur complement inequality gives
+$\det G\le\det G_X\det G_Y$, with equality exactly for
+zero off-diagonal block.
+\end{proof}
+
+All groups and maps in this calculation are defined
+before choosing a splitting. In particular a prime at
+which the real least sections have denominators need
+not occur in $T$. The common quotient retains torsion
+even when the two observations have no common
+nonzero quotient over the number field.
+
+\Needspace{8\baselineskip}
+\ntitle{All six pairs of an original four-output system}\label{sec:old}
+
+We apply the preceding results to the CP397 example.
+We specify the original readings to make it possible
+to check which lattice and which real metric are being
+used. The sources are the
+\kpinc{cp397-orthogonal-seven-local-split}{four-output square}
+and the
+\kpinc{cp397-common-holds-for-complementary-observers}{five common conditions on source tags}.
+Here we use the version in the last section of the latter
+paper with no free hidden coordinate in the fifth
+condition. Both the four readings and these five
+conditions are fixed throughout.
+
+\paragraph{The integer equations.}
+The 168 coordinate axes consist of 24 source coordinates,
+66 tied coordinates, 48 free hidden coordinates and
+30 killed coordinates. A tie requires the indicated
+copy to equal its original value, and a killed coordinate
+is zero. Write $x_t$ for the source variables indexed by
+permutations $t$ of $0123$. At each initial digit $i$
+let $X_i$ be the sum of the six variables starting with
+$i$. The number of tied copies per source variable is
+$3,3,3,2$ at the four digits respectively. Thus on
+retaining all unit axes, eliminating the ties gives
+the weights $4,4,4,3$ on the source variables. Eliminating
+the killed variables and minimizing over the free axes
+adds no cost. These eliminations are integral over
+every ring.
+
+The readings, in order, are
+\[
+   Y_0=2X_0+X_1,\quad Y_1=2X_1+X_2,\quad
+   Y_2=2X_2+X_3,\quad Y_3=X_3+X_0 .
+\]
+Write $P_0,P_1,P_2,P_3$ for the individual variables
+at $0123,1023,2013,3012$. Set the following five linear
+forms equal to zero:
+\begin{gather*}
+ P_0,\quad P_2+2P_1,\quad 5P_1+3P_3,\quad 85P_1-Y_1,\\
+       -153X_0-18X_1+21X_2-36X_3+\sum_t b_t x_t .
+\end{gather*}
+In the last form $b_t$ vanishes at the four specified
+variables. In lexicographic order on the other five
+variables of each initial digit, its rows are
+\[
+ \begin{pmatrix}
+ 184&-184&204&-204&0\\
+ 220&-220&220&-220&0\\
+ 0&0&0&0&0\\
+ 9&-9&0&0&0
+ \end{pmatrix}.
+\]
+These data specify a single instance of
+Theorem~\ref{th:hold}. Use $M$ for the five rows on the
+24 source variables after the displayed eliminations,
+and $B$ for the four readings there.
+
+\begin{proposition}\label{prop:cp}
+The exact joint image over $\Z$ is given by
+\begin{equation}\label{eq:cp}
+       255\mid Y_1,\qquad
+       3Y_0+2Y_1-Y_2+Y_3\equiv0\pmod7 .
+\end{equation}
+At an arbitrary prime $p$, its colength in the
+ambient product at coordinate depths $t_0,\ldots,t_3$
+is
+\begin{equation}\label{eq:cap}
+  \min(t_1,\ord_p 255)+\min\{\min_j t_j,\ord_p 7\}.
+\end{equation}
+In every partition of the readings into two pairs,
+the index in the product of their actual integral
+images is seven.
+\end{proposition}
+
+\begin{proof}
+On the held source $P_1=Y_1/85$, $P_2=-2P_1$ and
+$P_3=-Y_1/51$. Integrality requires exactly
+$\operatorname{lcm}(85,51)=255$ to divide $Y_1$.
+Given integral aggregates with this property, assign
+these pins, put $P_0=0$ and use untouched variables
+to complete the four sums. Moving weight between
+$0132$ and $0321$ changes the fifth form by $184$
+per unit. Moving between $3021$ and $3210$ gives $9$.
+Both differences preserve all sums and pins, and
+$7\cdot184-143\cdot9=1$. Hence the last condition
+can always be imposed. These adjustments also lift
+with their prescribed tied copies.
+
+The aggregate-to-output matrix has determinant $7$.
+The combination in \eqref{eq:cp} equals $7(X_0+X_1)$
+and its coefficients generate the unit ideal, proving
+sufficiency of that single congruence on the unrestricted
+aggregate image. In a proper subset the missing
+coordinate can always be chosen to supply the required
+residue at seven, including if that coordinate must be
+a multiple of $255$. Thus the orders
+$c_S-c_\varnothing$ in Theorem~\ref{th:hold} are
+\[
+       \mathbf1_{1\in S}\ord_p 255+
+                    \mathbf1_{|S|=4}\ord_p 7 .
+\]
+Apply \eqref{eq:mixed}, observing that $7$ does not
+divide $255$. This proves \eqref{eq:cap} and the
+assertion about pairs.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The real calculation on the same coordinates}\label{sec:oldreal}
+
+Put $W=\diag(4I_6,4I_6,4I_6,3I_6)$ on the variables in
+the order just specified. The two-pole rule on the
+original axes gives exactly this matrix by the ties.
+Use the coefficient in Theorem~\ref{th:hold}. Its
+cometric $G$ on the four outputs, in order $0,1,2,3$,
+is the symmetric matrix with upper triangle
+\begin{equation}\label{eq:G}
+ \frac1{26432348}
+ \begin{pmatrix}
+ 129536667&64744500&-4850848&42124500\\
+          &161175300&53725100&-4185400\\
+          &         &167691672&42658780\\
+          &         &         &63123500
+ \end{pmatrix}.
+\end{equation}
+Here and below the upper triangles specify both halves
+of the real symmetric forms.
+
+For a short verification use the $4$ by $4$ matrix $Y$
+of the displayed map from $X$ to the readings. The
+first four conditions impose $P_0=0$ and
+\[
+  (P_1,P_2,P_3)=(1,-2,-5/3)(2X_1+X_2)/85 .
+\]
+Over $\R$ the five remaining variables of initial digit
+$i$ must sum to $X_i-P_i$. Their mean contributes
+$w_i(X_i-P_i)^2/5$, with $(w_0,w_1,w_2,w_3)=(4,4,4,3)$.
+The last coefficient row $b$ sums to zero within each
+group, so the remaining condition is orthogonal to
+all these means. Its squared dual norm on the
+contrasts is
+\[
+       \frac{2(184^2+204^2)+4\cdot220^2}{4}
+                         +\frac{2\cdot9^2}{3}=86190 .
+\]
+Thus the aggregate Gram $H$ is specified by
+\[
+ X^{\mathsf T}HX=
+ \sum_{i=0}^3 w_i\left(P_i^2+\frac{(X_i-P_i)^2}{5}\right)
+     +\frac{(153X_0+18X_1-21X_2+36X_3)^2}{86190}.
+\]
+Computing $YH^{-1}Y^{\mathsf T}$ gives \eqref{eq:G}.
+This calculation eliminates variables from the same
+quadratic minimization as \eqref{eq:cond}.
+
+The six two-row quotient forms are the inverses of
+the corresponding principal submatrices of $G$. For
+example the off-diagonal entries for the pairs
+$(1,2)$ and $(0,3)$ are $-1/17$ and $-4/23$. These
+agree with the original five-condition calculation.
+For a pair $I$ write $G_I$ for its principal submatrix.
+The extra joint height over the two separate heights,
+by Theorem~\ref{th:overlap}, is $\log 7+\frac12\log R_I$,
+where
+\[
+\begin{array}{c|c}
+ I\mid I^c & R_I=\det G_I\det G_{I^c}/\det G\\ \hline
+ 12\mid03 &106574985/38093678\\
+ 02\mid13 &218290740935/54721568447\\
+ 01\mid23 &289752416199/109443136894
+\end{array}
+\]
+Indeed the common free quotient vanishes by independence
+of the four rows over $\Q$. The factor $255$ occurs in
+exactly one separate pair and in the joint lattice, so
+cancels from this difference.
+
+In particular the real and finite terms can both be
+measured on the same old equations without identifying
+the real least section with an integral lift. That
+identification would be a further requirement. See
+\kpeu{cp397-scalar-transport}{the original scalar test}
+for a pole on a fixed subspace of these data.
+
+\Needspace{8\baselineskip}
+\ntitle{One fibre for each of the six pairs}\label{sec:six}
+
+Here is a second realization of the same four-output
+lattice. It uses a line on a curve with smooth generic
+fibre. Its purpose is to realize \emph{each pair} as a
+single fibre of a rank-two bundle whose full space of
+sections is the joint lattice. The
+\kpeu{cp397-six-observer-boundary}{six-pair obstruction}
+explains the choice of base. On a projective line a
+positive line summand would supply a plane of sections
+on which each pair read from a single fibre has rank
+at most one. All six pairs having this property would
+force the four readings to have rank at most one on
+that plane, which contradicts their joint injectivity.
+
+\begin{theorem}\label{th:curve}
+There is a regular model $C$ over $\Z$ with reduced
+nodal geometric fibres,
+generic fibre $\kpP^1_\Q$, four disjoint smooth integral
+sections and a line $L$ on $C$ such that
+\begin{enumerate}
+\item the four framed evaluations identify $H^0(C,L)$
+with \eqref{eq:cp}, with $H^1(C,L)=0$;
+\item on a proper model of the symmetric square there
+is a rank-two bundle with this same space of global
+sections whose six indicated fibres give the six
+literal pairs, compatibly with arbitrary base change.
+\end{enumerate}
+The section complex in the first assertion commutes
+with every base change. Thus, for example, the image of
+the four marked evaluations after reduction is the
+actual reduction of the integral image.
+\end{theorem}
+
+\begin{proof}
+Begin with five distinct rational points on the
+projective line, for instance $0,1,2,3,\infty$. Separate
+their closures over $\Z$ by blowing up intersections in
+the special fibres, retaining the strict transforms of
+the sections. The intersections are at smooth points
+of the fibres. Locally two colliding sections with
+coordinate difference of order $b>0$ have difference
+of order $b-1$ after passing to the exceptional chart.
+No section meets the node in that chart. The process
+terminates since only finitely many primes and pairwise
+orders occur. Each fibre is a tree of rational curves
+and the total space is regular. Call the disjoint
+sections $q_0,q_1,q_2,q_3,q_*$.
+
+On this model take the relative dualizing line with
+simple poles at these five sections. The same trace
+identity as in \eqref{eq:sum} identifies its global
+sections with
+\[
+            r_0+r_1+r_2+r_3+r_*=0,\qquad r_i\in\Z,
+\]
+and its first cohomology is zero. Indeed on every
+geometric fibre the structure sheaf has only the
+constants and no first cohomology, so the trace
+calculation applies over the base.
+
+Use two operations at smooth closed rational points
+of special fibres. Simply pulling back the line to
+the blowup leaves the cohomology unchanged and makes
+its restriction to the new exceptional line constant.
+Pulling back and twisting by $-E$ for the exceptional
+divisor $E$ requires vanishing at the chosen point.
+These facts follow from
+$\mathbf R\pi_*\kpO=\kpO$ and
+$\mathbf R\pi_*\kpO(-E)=\mathcal I_{\rm point}$
+for this blowup. They can also be checked on the two
+standard charts of the blowup of the regular parameters
+$(p,z)$, using $\kpO_E=\kpO_{\kpP^1_{\mathbf F_p}}$
+in the restriction sequence. When the point is on a
+marked section, the new value there is the old value
+in the ideal $p\Z$, since the strict transform meets
+$E$ once. In the new frame it is therefore the old
+value divided by $p$.
+
+First use the negative exceptional twist over $3$ at
+$q_0$, over $2$ at $q_1$, and over $7$ at $q_*$. Choose
+the signs in the resulting fibre frames so that
+\[
+         (r_0,r_1,r_2,r_3,r_*)=
+                     (3Y_0,2Y_1,-Y_2,Y_3,-7W_0).
+\]
+Here $W_0$ is an auxiliary integer, uniquely determined
+by the other readings if they satisfy the congruence
+in \eqref{eq:cp}. This gives exactly that congruence.
+
+For each of $3,5,17$, blow up the corresponding point
+of $q_1$, just pulling back the current line. On the
+new exceptional line take a rational point other than
+the node and the marked point. Blow up that point and
+use a negative exceptional twist there. Since before
+this step the line was constant on this component,
+the new condition is $Y_1=0$ modulo that prime. It
+leaves the frame at $q_1$ unchanged. The prime $3$
+was also used at $q_0$, which is disjoint from $q_1$.
+This realizes the extra factor $255$ without dividing
+the reading by it.
+
+At every step the map imposing the next vanishing
+condition is onto the residue field. In the original
+residue coordinates the constraints require
+$r_0=0$ modulo $3$, $r_1=0$ modulo $2,3,5,17$, and
+$r_*=0$ modulo $7$. Multiplication by $2$ is a unit
+at the last three primes imposed on $Y_1$. These
+conditions can be prescribed independently by the
+Chinese remainder theorem, using $r_2$ to absorb the
+sum. Thus $H^1$ stays zero. The resulting line has
+the claimed free section module, with arbitrary base
+change by the cohomology complex of the flat projective
+curve.
+
+\paragraph{A proper space of pairs.}
+We use \kprepair, including its check in residue
+characteristic two. There is a reason for keeping a
+proper space. The symmetric square of just the smooth
+locus works for liftable sections over the original
+base by normal extension across codimension two.
+After reduction the removed nodes have codimension one
+in a singular fibre. Sections on the remaining open
+curve need not extend, and the section space of the
+open model can be too large.
+
+Form the fixed blowup
+\[
+  \beta:\widetilde Z=\kpBl_{\Delta}(C\times_{\Z}C)
+                                   \longrightarrow C\times_{\Z}C
+\]
+of the diagonal. The exchange of the two factors lifts.
+Let $\rho:\widetilde Z\to Z$ be its quotient by the
+constant group of order two. This projective quotient
+exists by the finite group quotient construction on a
+projective scheme, using a tensor of the translates
+of an ample line. We claim that $\rho$ is finite
+locally free of rank two and that
+\begin{equation}\label{eq:proper}
+             \mathbf R\beta_*\kpO_{\widetilde Z}
+                          =\kpO_{C\times C}
+\end{equation}
+also after every base change. Here one changes base
+on the \emph{fixed maps}, without forming a new blowup.
+
+Off the diagonal the exchange action is free. At a
+smooth diagonal point the blowup changes nothing and
+the usual symmetric coordinates give the finite free
+double cover by the monic quadratic equation for one
+of the ordered points. It remains to check equal nodes.
+They all have the same local form $xy=\pi$ over the
+relevant discrete valuation ring, since every blowup
+used above is at a smooth rational point of the fibre.
+Write $uv=\pi$ for the second copy. In the first
+blowup chart use $s=(y-v)/(x-u)$. The chart is
+\[
+       y=-us,\qquad v=-xs,\qquad sxu=-\pi .
+\]
+Indeed these equations hold on inverting $x-u$ and
+the displayed chart ring embeds in that localization,
+so this is the blowup chart with the extra factor
+$x-u$ removed. The other chart exchanges the roles of
+the two coordinates and uses $t=1/s$ on the intersection.
+
+Exchange fixes $s$ and swaps $x,u$. Put $b=x+u$,
+$d=xu$. The first chart and its quotient are respectively
+\[
+   A[x]/(x^2-bx+d),\qquad A=R[b,d,s]/(sd+\pi)
+\]
+over the local base $R$. These invariants are valid
+after arbitrary base change. An invariant $g+hx$ has
+$2h=0$ and $bh=0$, so $h=0$ because $b$ is an independent
+polynomial variable. The second chart has the same
+description. This proves the claimed finite flatness.
+
+For \eqref{eq:proper} the two-chart overlap is spanned
+over $R$ by the monomials $s^k,x^i s^k,u^i s^k$, with
+$k\in\Z$, $i>0$, using $xu=-\pi/s$. Nonnegative $k$
+extend to the first chart. Negative $k$ extend to the
+second by $x=-v/s$, $u=-y/s$. The \v Cech difference is
+therefore surjective. Over the original local base the
+degree-zero pushforward is the original ring by
+proper birationality and normality. The local product
+is a complete intersection regular in codimension one.
+The chart and overlap rings are flat over the discrete
+valuation ring, so the exact \v Cech sequence remains
+exact under every base change. The local calculation
+also applies on restricting to neighbourhoods of the
+indicated nodes. This proves \eqref{eq:proper}.
+
+Take the rank-two bundle
+\[
+                  \kpE=\rho_*\,\beta^*\kppr_1^*L .
+\]
+The pushforward along $\rho$ commutes with base change
+since $\rho$ is finite. By \eqref{eq:proper}, the
+projection formula and the universal direct image
+of the structure sheaf of the genus-zero tree, for
+every base ring $R'$ we have
+\[
+ H^0(Z_{R'},\kpE_{R'})=H^0(C_{R'}\times C_{R'},\kppr_1^*L_{R'})
+                      =H^0(C_{R'},L_{R'}).
+\]
+At the six unordered pairs of distinct marked sections
+$q_i,q_j$ with $0\le i<j\le3$ the blowup changes
+nothing. The fibre is the direct sum of the two marked
+fibres, with their specified frames and ordering.
+These are the required evaluations.
+\end{proof}
+
+The identification through the joint image transports
+the metric of Section~\ref{sec:oldreal} to the space
+of sections in Theorem~\ref{th:curve}. Its origin is
+still the original physical system. The congruences in
+\eqref{eq:cp} alone do not specify that metric.
+
+\Needspace{8\baselineskip}
+\ntitle{Changing the presentation}\label{sec:scope}
+
+A measured comparison should specify the coordinates
+read on sections and those read on sections of the
+dualizing inverse. For example, two matrices related by
+an integral row or column change define isomorphic
+complexes. The coordinate measurements can nevertheless
+be different. Over $\Z$, the rows $(1,0)$ and $(1,1)$
+each have a free rank-one kernel and zero cokernel, but
+their unit measurements give respective kernel volumes
+$1$ and $\sqrt2$.
+
+\begin{proposition}\label{prop:elim}
+Suppose an integral matrix is obtained by eliminating
+an auxiliary group of variables with an invertible
+coefficient block. Write the two matrices as
+\[
+   \widetilde M=\begin{pmatrix}A&B\\ C&D\end{pmatrix},
+      \qquad M=A-BD^{-1}C,\qquad D\in\GL_k(R).
+\]
+Keep the original variable and equation marks, measuring
+only those groups in the two logarithmic norms. Then
+the complexes have the same measured cohomology and
+the same framed readings on the retained variables
+and dual variables. This holds under every base change,
+with the norm assertion at the complex places. The
+identifications compose under further such eliminations.
+\end{proposition}
+
+\begin{proof}
+The auxiliary solution is $-D^{-1}Cx$. On the transpose
+it is $-D^{-\mathsf T}B^{\mathsf T}y$. Thus projection
+to either original group identifies the kernels and
+preserves the specified costs and evaluations. The map
+on cokernels is given by
+\[
+                     (u,v)\longmapsto u-BD^{-1}v .
+\]
+This is an isomorphism by eliminating the lower block
+and agrees with the dual kernel identification under
+the evaluation pairing. All formulas are integral.
+The variables eliminated in successive projections
+have unique prescribed values over the retained ones,
+and the same holds on the transpose. The cokernel map
+uses the unique representative modulo the auxiliary
+columns with zero auxiliary output. This proves
+compatibility with successive eliminations.
+\end{proof}
+
+Together with \eqref{eq:glue}, this proves invariance of
+the measured calculations under changes of the
+auxiliary trees, the scalar substitutions described in
+Section~\ref{sec:arithmetic} with their corresponding
+dual identifications, and inserted linear calculations
+of the form in Proposition~\ref{prop:elim}. For example,
+to implement $A-BC$ one may introduce a variable for
+$-Cx$ and use $D=I$. No least vector on an unmeasured
+additional group is chosen independently.
+
+\Needspace{8\baselineskip}
+\ntitle{Linear maps and their tensor operation}\label{sec:maps}
+
+There is also a product using only curves. Its objects
+are finite ordered lists of marked values. For a map
+from a list of length $n$ to one of length $m$, take
+a construction of Section~\ref{sec:matrix} with
+distinct variable markings for the inputs and outputs,
+allowing other variables. Use additional copies by
+an equality if a variable is to be read more than
+once. Require
+\begin{equation}\label{eq:maprule}
+  H^0(C,L)\longrightarrow R^n\ \text{by input evaluation
+  is an isomorphism},\qquad H^1(C,L)=0 .
+\end{equation}
+The output values now define a linear map. A change of
+equation basis is allowed here, since the individual
+equations are not marked as outputs. For measured maps
+keep the input and output charges on the original
+values. Any separately prescribed dual readings must
+also be transported when changing equation basis.
+
+\begin{theorem}\label{th:maps}
+Modulo changes of trees and scalar realizations as in
+Section~\ref{sec:arithmetic}, invertible recombination
+of equations and elimination or insertion of uniquely
+prescribed auxiliary variables, the constructions
+\eqref{eq:maprule} from $n$ to $m$ are in bijection
+with $m$ by $n$ matrices over $R$. Composition by
+matching values, disjoint sum and the construction on
+arrays below give respectively composition, direct
+sum and tensor product of maps. Over $\Z$ the rational
+trees with constant functions and residues suffice.
+\end{theorem}
+
+\begin{proof}
+Write the equations, obtained by normalizing the
+curve, as
+\[
+                      Ax+D(z,y)=0 .
+\]
+Here $x$ is the input, $z$ the remaining auxiliary
+variables and $y$ the output. The map $D$ is injective
+by uniqueness at $x=0$. Given a right hand side for
+the equations, solve it using all variables by
+$H^1=0$. Subtract the homogeneous solution with the
+same input, available by \eqref{eq:maprule}. This
+proves surjectivity of $D$. Thus $D$ is invertible
+over $R$ and one can recombine the equations to give
+$z=Gx$, $y=Fx$. Eliminate $z$. The remaining matrix
+$F$ is uniquely determined by the output, and all
+the indicated moves preserve that output. Conversely
+$y=Fx$ satisfies both requirements, also after
+arbitrary base change. This proves the claimed normal
+form and base stability of \eqref{eq:maprule}.
+
+Match the outputs of one construction with the inputs
+of the next. The new matching rows are independent
+equations in the latter free inputs, so first
+cohomology stays zero and solutions are unique over
+each initial value. Disjoint sums have the analogous
+property. For the tensor product of two maps use an
+input array $(x_{ij})$. Apply the first construction
+in every column, then the second in every retained
+row of the result. Each entry after both operations is
+\[
+                       \sum_{i,j}F_{ki}F'_{\ell j}x_{ij}.
+\]
+The two orders give the same map, hence equivalent
+presentations by the normal form. All tensor identities
+for these maps follow from this formula and the
+permutations of the row and column labels. With unit
+metrics the original array axes give the ordinary
+Hilbert tensor norm by \eqref{eq:norm}. The integer
+assertion follows from Section~\ref{sec:arithmetic}.
+\end{proof}
+
+For example, consider a map with outputs
+$Ax+By,Cx+Dy$. Match the second output to the second
+input $y$. This time the resulting equation is
+$(I-D)y=Cx$. The construction defines a map with
+free input $x$ in the sense of \eqref{eq:maprule}
+exactly when $I-D$ is invertible. Otherwise one retains
+the relation and its cohomology. Closing all variables
+of a square map $D$ gives the complex of $I-D$,
+including all its nonunit Smith entries over a discrete
+valuation ring.
+
+\paragraph{Scope of the result.}
+The scalar moduli problem, the cohomology description
+and the arithmetic degree concern finite marked
+systems. The passage from an arbitrary matrix to the
+curve is a construction with choices. Uniqueness in
+Theorem~\ref{th:scalar} concerns the individual framed
+piece. Agreement on cohomology does not identify all
+curves built by gluing those pieces. The determinant
+of the complex in \eqref{eq:degree} uses its measured
+cohomology, while \eqref{eq:double} uses particular
+marked readings. The hypotheses on retained coordinates
+are essential for the latter.
+
+The earlier \kpPencil\ reconstructs integral pencils
+from sheaves and their pairings. Here one recovers
+the scalar from the markings, the equations by
+residues, and their measured kernels and image
+defects on an arithmetic curve. Infinite rank limits
+and the choice of a common comparison on all product
+descriptions of a physical alphabet require additional
+arguments. In particular the full original signed
+sixteen-letter comparison does not follow from a
+realization of the four-output example.
+
+\end{document}
