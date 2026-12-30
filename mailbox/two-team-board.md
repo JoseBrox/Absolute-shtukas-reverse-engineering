@@ -90,3 +90,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 [AP-007.34x8i absolute denominator and small parity lattices](AP-007-34x8i-denominator-and-parity-boundary-audit.md): absolute arithmetic lower, exact global CP397 denominator for the specified image, and finite-power parity attainment tests.
 
 [CP397 literal least-read obstruction](AP-007-34x8i-cp397-least-read-obstruction.md): the actual held least lifts over the same visible quotient disagree in the first v cap at both primes, and in real quotient norm. The old marked coisometry cannot be obtained by a shared auxiliary tensor factor.
+
+[CP397 original triple quotients and fixed-field audit](AP-007-34x8i-global-triples-and-fixed-field-audit.md): verified the original seven-detector, all fifteen denominator-cleared embeddings, and the rank-two fixed quadratic auxiliary. Separate quotient embeddings, not an old joint lift.
