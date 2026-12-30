@@ -1,0 +1,1317 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.108}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\suth}{\href{\glnurl}{Sutherland's verification page}}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\amod}{\mcite{Adelic/Defs}{\texttt{AdelicModel}}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{Degrees of bounded presentations}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\basic}{\ap{20a}{a-tensor-product-degree-from-asymptotic-column-tests}}
+\newcommand{\base}{\ic{5}{metric-degree-and-the-ordered-comparison}}
+\newcommand{\window}{\ic{2}{geometry-from-prime-power-tests}}
+\newcommand{\realD}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/ab51ed3bb665c9d30a9fd2382e194694e82467f8/research/foundations-rebuild/print/a-real-degree-with-the-determinant-product-law.pdf}{\textup{AP-007.34r}}}
+\newcommand{\prescribed}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b18c87311318596b03ca13e9420291ca99762a07/research/foundations-rebuild/print/the-determinant-law-with-prescribed-axes.pdf}{\textup{AP-007.34u}}}
+\newcommand{\xpmod}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7ebdaa72f240467377d8855ec8a841a89bf7a31/research/foundations-rebuild/print/adelic-models-from-the-arithmetic-determinant.pdf}{\textup{AP-007.34x5}}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\boxdeg}{\operatorname{boxDeg}}
+\newcommand{\pd}{\mathcal P}
+\newcommand{\qd}{\mathcal Q}
+\newcommand{\pro}{\boxtimes}
+\newcommand{\bfone}{\mathbf1}
+\newcommand{\Aavg}{\operatorname{av}}
+\newcommand{\hb}{H_{\rm bin}}
+\newcommand{\subht}{\mcite{Adelic/Degree/SubspaceHeight}{\texttt{SubspaceHeight}}}
+\hypersetup{pdftitle={Recovering the determinant from bounded presentations},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x6}{Recovering the determinant\\from bounded presentations}{Every admissible product determinant on the integral relations of
+AP-007 extends to a largest height for compact families of quadratic
+bounds. It satisfies the exact product law. Its values on coordinate
+boxes determine the whole extension. On the $n$th tensor power of
+an object with $m$ rows it suffices to observe at most
+$\lceil(1+1/n)m^n\rceil$ rows over the coefficient field.
+The error per factor and unit of rank is $O_m(\log(2n)/n)$.}
+
+\paragraph{The distinction.}
+Let $x,y$ be coordinates on a real plane. A presentation with
+$|x|,|y|\le1$ permits $(1,1)$. The condition $x^2+y^2\le1$ excludes
+it. A linear map preserving a square need not preserve a circle.
+In the arithmetic problem both conventions arise naturally. Heights
+defined from presentations in the anonymous $\mathrm{GL}_n$ solution
+use bounds on rows of a matrix. The determinant comparison in AP-007
+uses a positive definite form. We study the information shared by
+these two conventions.
+
+\paragraph{What is proved.}
+The construction starts with any system admitting the product
+determinant of \realD. It works on the very same objects and prime
+indices. It gives a compatible height for bounded presentations,
+an inverse formula on powers and an entropy bound for sums and
+intersections. Ordinary normed spaces enter with their injective
+tensor product. The inverse uses the full degrees of presentations
+before the one-row truncation in the source.
+
+\paragraph{Scope.}
+The existence inputs here apply to the rational systems described
+in Section~\ref{sec:input}. We state the transfer over a number field
+with explicit hypotheses so the role of the coefficient field is
+clear. The all-field construction in \xpmod\ supplies Gaussian local
+degrees. A product determinant on all generated subspaces of such
+a model is an additional hypothesis here. Once the determinant is given, the
+extension needs no further choice of degree. This does not imply
+uniqueness of the starting determinant. The proofs are on paper.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The starting relations and their degrees}\label{sec:input}
+
+Fix a number field $K$ with ring of integers $\cO_K$.
+Let $\Sigma$ be its set of complex embeddings, counting both members
+of each conjugate pair. Write $\Aavg_\sigma$ for the arithmetic mean
+over $\Sigma$. A matrix datum means one matrix at each
+embedding, with complex conjugate matrices at conjugate embeddings.
+At a real embedding the matrices are real. Use the adjoint $A^*$,
+the trace $\tr$, and the positive semidefinite order $\preceq$.
+An inequality between matrix data is imposed at every embedding.
+For $K=\Q$ there is just one ordinary real matrix.
+
+\paragraph{Relations.}
+We specify the algebraic hypotheses used in the proof. A unit $M$
+has rank one. A relation $S$ in $m$ rows is a subobject of $M^m$.
+In the intended example one specifies upper levels of individual
+Gaussian readings, then takes finite systems of homogeneous linear
+equations and membership in the specified levels, with auxiliary
+variables allowed. Such a solution space with its auxiliary variables
+projected away is called generated. The allowed relations include
+zero and full spaces. They are closed under sums, intersections,
+direct sums, images and inverse images of matrices over $K$.
+Their nonnegative real rank $r$ is additive on direct sums and
+satisfies rank-nullity, so $r(S)\le m$.
+We identify objects of rank distance zero, where this distance is
+$r(S+T)-r(S\cap T)$ in the same ambient space.
+
+A relation uses finitely many physical positions. Renamings and
+adding unused positions are allowed. A direct sum uses the given
+positions, including any overlap. On disjoint positions define
+$S\pro T$ in an array of rows by imposing $S$ on each column and
+$T$ on each row. This product is associative, symmetric up to the
+coordinate order, distributes over direct sums and commutes with
+matrix images and kernels in either factor. It has unit $M$ and
+rank $r(S)r(T)$. Products of repeated objects use fresh copies.
+Every assertion about a product refers to this convention.
+
+\paragraph{Finite places.}
+At each finite place $v$ a relation $S$ has a primitive integral
+lattice $\Lambda_v S$. Primitivity means taking the saturated lattice
+inside the unit rows. Length $\ell_v$ of finite quotients is additive,
+with one residue layer of a full row having length one.
+An integral matrix $B$ has index
+\begin{equation}\label{eq:D}
+ D(B,S)=\sum_{v\text{ finite}}
+          \frac{\log \nf v}{[K:\Q]}
+       \ell_v\big(\Lambda_v(BS):B\Lambda_v S\big).
+\end{equation}
+Here $\nf v$ is the residue field size. We assume these indices are
+finite and nonnegative. Put
+\begin{equation}\label{eq:I}
+          I(B,S)=D(bB,S)-r(BS)\log b
+\end{equation}
+for any positive integer $b$ clearing a matrix over $K$.
+We use the usual index identities. The result is independent of $b$.
+Indices add on block sums, vanish on maps to zero, and
+\begin{align}
+ I(AB,S)&=I(A,BS)+I(B,S)
+        &&\text{if $A$ is injective on $BS$},\label{eq:compose}\\
+ I(B\otimes1,S\pro T)&=r(T) I(B,S).\label{eq:indexproduct}
+\end{align}
+For a scalar $c\in K^\times$ the index on $S$ is
+$r(S)\Aavg_\sigma\log|\sigma c|$.
+For square invertible $B$ on full rows it is
+$\Aavg_\sigma\log|\det\sigma B|$.
+Primitive indices are invariant under the allowed renamings.
+A coordinate inclusion has index zero. Primitive lattices respect
+direct sums. In particular projecting an integral graph
+$\{(x,Bx):x\in S\}$ onto $BS$ has index $D(B,S)$, since the
+primitive lattice of the graph is the graph on $\Lambda_v S$.
+These assumptions hold in the rational example by \window, Sections 3--5, and
+\ap{5c}{primitive-products-at-every-depth}.
+They only concern the finite places.
+
+\paragraph{Real data.}
+A quadratic metric has a positive definite Hermitian matrix at each
+embedding. We write it as $G^{-1}$ and call $G$ its covariance.
+Put
+\[
+          L(G)=\tfrac12\Aavg_\sigma\log\det G_\sigma.
+\]
+A state $X=(S,G)$ has rank $r_X=r(S)$. Direct sums use block
+covariances and products use Kronecker covariances, at each embedding.
+For a matrix $B$ over $K$, write $BGB^*$ for the tuple formed with
+$\sigma B$. In the following rules $f$ denotes log covolume. Its
+negative is degree.
+
+\paragraph{Admissible determinants.}
+Call a real-valued function $f$ on these states admissible if it
+satisfies the following rules.
+\begin{enumerate}
+\item It is invariant under renaming and padding, additive on
+direct sums, zero on zero spaces and equal to $-L(G)$ on full
+spaces. For disjoint products
+\begin{equation}\label{eq:detprod}
+                 f(XY)=r_Y f(X)+r_X f(Y).
+\end{equation}
+\item It is nonincreasing in covariance order, nonnegative at
+the identity covariance, and satisfies
+\begin{align}
+ f(S,c^2G)&=f(S,G)-r(S)\Aavg_\sigma\log c_\sigma,\label{eq:scalar}\\
+ f(BS,BGB^*)&=f(S,G)-I(B,S)\qquad(B\in\GL_m(K)).\label{eq:change}
+\end{align}
+Here $c$ is any positive real scalar datum. In fact \eqref{eq:scalar}
+follows from \eqref{eq:change}, the order and weak approximation.
+It implies continuity in the covariance by squeezing between two
+scalar multiples.
+\item For projection $\pi$ onto the second block put
+$Z=S\cap\ker\pi$ in the first block, $Y=\pi S$. Then
+\begin{equation}\label{eq:schur}
+ f\left(S,\begin{pmatrix}G&C\\ C^*&J\end{pmatrix}\right)
+ \ \ge\ f(Z,G-CJ^{-1}C^*)+f(Y,J)+D(\pi,S).
+\end{equation}
+The first covariance on the right is the Schur complement.
+\item Keep the upper bounds of the starting problem. In particular
+on sums of specified one-row levels (cuts) $U_i$ of ranks $u_i$ we require
+\begin{equation}\label{eq:cap}
+ f\left(\bigoplus_i U_i,G\right)
+ \le \frac12\Aavg_\sigma\inf_{z_i>0}
+ \left(\log\frac{\det(G_\sigma+\diag z)}{\det G_\sigma}
+                         -\sum_i u_i\log z_i\right).
+\end{equation}
+At $G=1$ the bound for a single cut of rank $u$ is
+$\hb(u)/2$ where $\hb(u)=-u\log u-(1-u)\log(1-u)$, with zero
+summands omitted. Further fixed upper bounds can be retained.
+\end{enumerate}
+
+We may impose the symmetries of a specified group acting on finite
+blocks of the physical positions, provided the starting determinant
+is invariant and a disjoint factor can be kept fixed during each such
+action. This includes the permutations needed below when available.
+
+\paragraph{Where the hypotheses hold.}
+Over $\Q$ these are the basic rules of \basic, Section 2. They
+imply the ordered column and general matrix inequalities of \base.
+For the binary word construction with arbitrary signed weights
+\realD\ gives existence with the axes chosen there, including its
+normalized repetitions. For prescribed axes \prescribed\ gives
+existence for the stated subsystem of nonnegative weights. We work
+within each of these scopes. The theorem below does not require the
+original directions to become independent by changing their names.
+
+\Needspace{8\baselineskip}
+\ntitle{Families of quadratic bounds}\label{sec:forms}
+
+Instead of one ellipsoid allow intersections of ellipsoids and
+cylinders. Take a nonempty compact family $\pd=(P_i)$ of positive
+semidefinite Hermitian data on the rows, containing a finite
+subfamily with positive definite sum. Compactness is in the usual
+matrix topology and includes the case of a finite list.
+Write $P_i=C_i^* C_i$, using positive square roots. Rectangular
+factors giving the same forms can also be used. The ordinary bound on a vector $x$
+at an embedding is $\max_i\|C_{i,\sigma}x\|_2\le1$.
+
+Two cases are important.
+\begin{itemize}
+\item A Euclidean metric gives the singleton $\{G^{-1}\}$.
+We call the corresponding state a Hilbert space with relation $S$,
+or simply a Hilbert state.
+\item A list of positive radii $\rho_j$ gives the box
+$\mathcal E_\rho=(e_je_j^*/\rho_j^2)_{j=1}^m$, where $e_j$ are
+the coordinate vectors. Thus $|x_j|\le\rho_j$ for every $j$.
+The radii may vary with the embedding. Write $\mathcal E$ for the
+unit box.
+\end{itemize}
+We write $X=(S,\pd)$ for a general state. In zero rows the sole
+family is $\{0\}$ and the value is zero.
+A direct sum uses the two separate lists of forms, extended by
+zero on the other block. Their tensor product is
+\[
+             \pd\otimes\qd=(P_i\otimes Q_j)_{i,j}.
+\]
+Thus two boxes give a box, with the pairwise products of their
+radii. Two singleton metrics give the Hilbert tensor metric.
+The separate lists on a direct sum of Hilbert states differ from
+the singleton block metric. The heights we construct add in both
+cases.
+
+\paragraph{Maps.}
+A matrix $B$ over $K$ mapping $S$ into $T$ is a contraction from
+$(S,\pd)$ to $(T,\qd)$ if, for every $j$ and every embedding,
+\begin{equation}\label{eq:morphism}
+        B^* Q_j B\ \preceq\ \sum_i\lambda_i P_i,
+     \qquad \lambda_i\ge0,\quad\sum_i\lambda_i=1
+\end{equation}
+for finitely supported weights that may depend on $j$ and the
+embedding.
+Composition and tensoring contractions preserve this property, by
+substitution and the positivity of tensor products. In particular
+this defines maps on the relations with specified bounds. We impose
+the norm test on the ambient rows. The arithmetic index is computed
+on the relation itself.
+
+\begin{lemma}[Stability under auxiliary Euclidean coordinates]\label{lem:maps}
+Condition \eqref{eq:morphism} holds if and only if $B\otimes I_k$
+preserves the vector bounds from $(P_i\otimes I_k)$ to
+$(Q_j\otimes I_k)$ for every $k$. It suffices to take $k=m$,
+the number of input rows.
+\end{lemma}
+
+\begin{proof}
+Work at one embedding. Contracting $B^*Q_jB\otimes I_k$ against
+a vector is the same as pairing $B^*Q_jB$ by trace with a positive
+semidefinite matrix $R$ of rank at most $k$. Indeed write the vector
+as a sum of $k$ columns tensored with coordinate vectors. Then $R$
+is the sum of their outer products. Every such $R$ occurs. The test
+for all $k$ is therefore
+\[
+       \tr(B^*Q_jB R)\le\max_i\tr(P_iR)\quad(R\succeq0).
+\]
+The convex hull of the $P_i$ minus the positive semidefinite cone
+is closed, as the convex hull of a compact set in finite dimensions
+is compact. A linear functional
+separating a point above this set must be nonnegative on the
+positive semidefinite cone. The displayed tests thus characterize
+membership by finite-dimensional separation.
+\end{proof}
+
+For boxes, \eqref{eq:morphism} is exactly
+\begin{equation}\label{eq:rows}
+                \sum_i|\sigma B_{ji}|\rho_{i,\sigma}
+                                      \le\rho'_{j,\sigma}.
+\end{equation}
+Necessity follows on scalar vectors by choosing phases. Sufficiency
+follows from the triangle inequality for vectors of every dimension.
+For a map from a Hilbert state to a unit box it says that each row
+$a$ satisfies $aGa^*\le1$.
+
+\begin{example}
+In the plane use the three forms $P_i=u_i u_i^*$ for unit vectors
+making angles $0,60,120$ degrees with the horizontal. Every real
+vector makes an angle at most 30 degrees with one of these lines.
+Thus the identity to the single form $\tfrac34 I$ preserves the
+scalar bound. It fails \eqref{eq:morphism} since the first trace is
+$3/2$ while all three traces on the right are one.
+The failure is visible on the vector $e_1\otimes e_1+e_2\otimes e_2$.
+This is the reason for requiring stability under auxiliary coordinates.
+\end{example}
+
+\Needspace{12\baselineskip}
+\begin{theorem}[Largest extension]\label{th:choice}
+Fix the relations and indices of Section~\ref{sec:input} and
+\emph{any} admissible determinant $f$. There is a largest height
+$\hh(S,\pd)$ satisfying the following two rules.
+\begin{enumerate}
+\item $\hh(S,\{G^{-1}\})=f(S,G)$. On a direct sum the heights add.
+On disjoint products
+\begin{equation}\label{eq:Hprod}
+                \hh(XY)=r_Y\hh(X)+r_X\hh(Y).
+\end{equation}
+Multiplying every form in $\pd$ by $c^2$ adds
+$r(S)\Aavg_\sigma\log c_\sigma$.
+\item A contraction $B$ satisfies
+\begin{equation}\label{eq:Hmap}
+ \hh(S\cap\ker B,\pd)+\hh(BS,\qd)+I(B,S)\le\hh(S,\pd).
+\end{equation}
+\end{enumerate}
+Here heights must vanish on zero spaces. Largest means pointwise
+largest for the given $f$. The construction preserves its symmetries.
+
+Put $b_\rho(S)=\hh(S,\mathcal E_\rho)$ and $b=b_{\bfone}$.
+Then $b$ is nonnegative, agrees with $f(U,1)$ for every one-row
+relation $U$, and vanishes on full spaces. It gives the degree on
+bounded presentations in Section~\ref{sec:present}. The values of
+$b$ and the finite indices recover $f$ by the explicit power formula
+in Theorem~\ref{th:inv}.
+In fact they recover $\hh$ for every family of forms.
+\end{theorem}
+
+\Needspace{8\baselineskip}
+\ntitle{Fitting a single metric}\label{sec:fit}
+
+Call a covariance $G$ admissible for $\pd$ if
+\begin{equation}\label{eq:feas}
+ G^{-1}\succeq P_i\quad\text{for all }i,\qquad
+ \text{equivalently}\qquad C_i G C_i^*\preceq I\quad\text{for all }i.
+\end{equation}
+In fact both tests say $\|C_i G^{1/2}\|\le1$, using operator norm.
+In ordinary real geometry the ellipsoid $x^*G^{-1}x\le1$ must lie
+inside the given body. Define
+\begin{equation}\label{eq:fit}
+                  q(X)=\inf_{G\ \mathrm{admissible}} f(S,G).
+\end{equation}
+Small positive scalar covariances work. All admissible ones are
+bounded above, since $G^{-1}$ dominates the average over a finite
+subfamily with positive definite sum.
+Thus the infimum is finite, including for $S=0$. A singleton gives
+exactly $f$ by monotonicity.
+
+We need the effect of a change in the number of rows. The next
+proof includes the finite index because omitting it would change
+the inverse formula even for a single integer.
+
+\begin{lemma}[Images and restrictions]\label{lem:image}
+For $BGB^*\preceq J$ one has
+\begin{equation}\label{eq:fmap}
+ f(S\cap\ker B,G)+f(BS,J)+I(B,S)\le f(S,G).
+\end{equation}
+For a matrix $A$ over $K$ with linearly independent columns,
+\begin{equation}\label{eq:restrict}
+ f(AS,J)+I(A,S)=f\big(S,(A^*J^{-1}A)^{-1}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $B$ integral. Send $S\oplus0$ to its graph by the
+integral shear with lower left block $B$. The inverse is integral
+and the index is zero. Start with covariance $G\oplus\eps I$,
+$\eps>0$. The graph now has covariance
+\[
+             \begin{pmatrix}G& GB^*\\ BG & BGB^*+\eps I\end{pmatrix}.
+\]
+Project onto the second block. The Schur complement is bounded by
+$G$ and the output covariance by $J+\eps I$. Use \eqref{eq:schur},
+the graph index and monotonicity, then let $\eps$ decrease to zero.
+For general $B$ apply this to $bB$ and $b^2J$. The scalar correction
+on the output is exactly that in \eqref{eq:I}.
+
+For a coordinate inclusion into the first block a shear with upper
+right block $R$ fixes the included relation pointwise. Its index
+there is zero by \eqref{eq:compose}. Thus its action on covariance
+preserves the value, first for $R$ over $K$ and then for arbitrary
+matrix data by approximation. Eliminate the off-diagonal block of
+$J$ with this shear. The first diagonal block becomes the inverse
+of the upper left block of $J^{-1}$. The second block contributes
+zero. This proves \eqref{eq:restrict} for the inclusion. Complete
+$A$ to a square invertible matrix over $K$ and use
+\eqref{eq:change} and \eqref{eq:compose} to finish.
+\end{proof}
+
+For a family $\qd=(Q_j)$ write $A^*\qd A=(A^*Q_j A)_j$.
+The sum is definite when $A$ has full column rank.
+\begin{proposition}\label{prop:fit}
+The function $q$ is additive on direct sums and has the scaling
+rule of Theorem~\ref{th:choice}. Moreover
+\begin{align}
+ q(XY)&\le r_Y q(X)+r_X q(Y),\label{eq:qprod}\\
+ q(S\cap\ker B,\pd)+q(BS,\qd)+I(B,S)&\le q(S,\pd)
+                                   &&\text{for contractions }B,\label{eq:qmap}\\
+ q(AS,\qd)+I(A,S)&=q(S,A^*\qd A)
+                                   &&\text{for full column rank }A.\label{eq:qres}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Take block diagonal admissible covariances for the upper bound on
+a direct sum. Conversely both the second diagonal block and the
+first Schur complement meet their own bounds in \eqref{eq:feas}.
+Apply \eqref{eq:schur}. Scaling follows by changing the covariance
+and \eqref{eq:qprod} by tensoring two choices.
+
+Write $Q_j=D_j^*D_j$. For an admissible $G$ on the source,
+\eqref{eq:morphism} implies $D_jBGB^*D_j^*\preceq I$. Choose
+$c\ge\max_{j,\sigma}\|D_{j,\sigma}\|^2$. The covariance
+\[
+                   J_\eps=(BGB^*+\eps I)/(1+c\eps)
+\]
+is admissible on the target. Apply \eqref{eq:fmap} with
+$(1+c\eps)J_\eps$, use the scalar rule, and pass to the infimum
+as $\eps\downarrow0$. This gives \eqref{eq:qmap}.
+
+For a target covariance $J$ the restriction in \eqref{eq:restrict}
+is admissible on the right of \eqref{eq:qres} whenever $J$ is
+admissible on the left. For the other direction apply
+\eqref{eq:qmap} to $A$ with the pulled back family.
+\end{proof}
+
+All these assertions can be used after tensoring the indicated
+states by an arbitrary disjoint state $U$. In particular the
+matrix becomes $B\otimes I$ and the index becomes $r_U I(B,S)$.
+We next bound the possible loss in \eqref{eq:qprod} when one
+factor has many identical copies.
+
+\Needspace{8\baselineskip}
+\ntitle{Symmetry on repeated copies}\label{sec:symmetry}
+
+For two positive definite matrices put
+\[
+ G\#J=G^{1/2}(G^{-1/2}JG^{-1/2})^{1/2}G^{1/2}.
+\]
+This is their geometric mean. We use it at each embedding. It lies
+between the harmonic and arithmetic means in the positive semidefinite
+order, by reducing the pair by congruence to the identity and a
+diagonal matrix. Its definition is congruence equivariant since it
+is the unique positive definite solution $R$ of $RG^{-1}R=J$.
+
+\begin{lemma}[An invariant covariance]\label{lem:symmetry}
+For any relation $S$,
+\begin{equation}\label{eq:mid}
+             2f(S,G\#J)\le f(S,G)+f(S,J).
+\end{equation}
+Suppose a finite group of row permutations preserves the function
+$W\mapsto f(S,W)$. Write $E(W)$ for the arithmetic average of the
+conjugates of $W$. For every $W$ there is an invariant covariance
+$W_0$ with
+\[
+                   W_0\preceq E(W),\qquad f(S,W_0)\le f(S,W).
+\]
+\end{lemma}
+
+\begin{proof}
+Use two copies of $S$ on the \emph{same} physical positions, with
+covariances $G,J$. Apply the block change of variables
+$(x,y)\mapsto(x-y,x+y)$. Its index on the direct sum is $r(S)\log2$,
+since integral invertible operations reduce it to $(x,2y)$.
+Dividing the resulting covariance by two cancels this index. The
+relation remains $S\oplus S$. Now the two covariances on the right
+of \eqref{eq:schur} are the harmonic and arithmetic means. Replacing
+$G,J$ by these means can only decrease the sum of the two values.
+Iteration converges to $G\#J$ in both entries. Indeed in simultaneous
+diagonal coordinates the scalar product of each pair of entries is
+fixed and the gap at least halves. This proves \eqref{eq:mid} by
+continuity, as in \base, Section 7.
+
+For the second assertion choose $0<\alpha\le\beta$ with
+$\alpha I\preceq W\preceq\beta I$. Minimize the sum of the traces
+over all data $R$ in this closed interval satisfying
+\[
+                   E(R)\preceq E(W),\qquad f(S,R)\le f(S,W).
+\]
+The set is compact and nonempty. It is closed under the geometric
+mean by \eqref{eq:mid} and the arithmetic upper bound. Distinct
+minimizers are impossible. Their geometric mean has strictly smaller
+total trace, by the strict scalar inequality in at least one
+diagonal entry after congruence. Hence the minimizer is invariant
+and equals its average.
+\end{proof}
+
+From now on $X^n$ means the product of $n$ copies with disjoint
+positions. If $S$ has $m$ rows, the symmetric group on $n$ letters
+permutes the $m^n$ coordinates by permuting the factors. On
+$S^{\pro n}\pro T$ leave $T$ fixed. The resulting permutation of
+rows has index zero. It carries the relation to its renaming by
+the same permutation of the physical copies. Thus the hypothesis
+on $f$ in Lemma~\ref{lem:symmetry} holds, even if $T$ has many
+internal dependencies. This step uses renaming of whole copies,
+never the separation of two overlapping readings in a single copy.
+
+\paragraph{Counting the invariant matrices.}
+At one embedding set $N=m^n$ and
+\begin{equation}\label{eq:dimension}
+                 d=d_m(n)=\binom{n+m^2-1}{m^2-1}.
+\end{equation}
+An $N$ by $N$ matrix commutes with the permutations if and only
+if its entries are constant on simultaneous orbits of two words.
+An orbit is specified by the counts of $m^2$ ordered pairs with
+total $n$. Thus the complex dimension of this matrix space is $d$.
+Its Hermitian part has real dimension $d$, by decomposition into
+Hermitian real and imaginary parts. The real symmetric part has
+dimension at most $d$. For fixed $m$ this number grows only
+polynomially with $n$.
+
+\paragraph{A basis from a compact set.}
+We repeatedly use one observation. In a compact subset of a
+finite-dimensional real vector space choose a basis for its span
+from the subset with largest absolute determinant in any fixed
+coordinates on the span. Every point of the subset has coefficients
+of absolute value at most one in this basis. Replacing one basis
+vector by that point proves the assertion. If the set consists
+of positive semidefinite matrices, every member is therefore
+dominated by the sum of the basis matrices.
+
+\Needspace{8\baselineskip}
+\ntitle{Separating two sets of variables}\label{sec:split}
+
+Work at one embedding. Let $P_i=C_i^*C_i$ now run through
+$\pd^{\otimes n}$ on the first $N=m^n$ coordinates and let
+$Q_j=D_j^*D_j$ describe an arbitrary second factor of size $l$.
+Define the set of rows
+\[
+                 \cA=\{u^*C_i:\|u\|_2\le1,\ i\text{ arbitrary}\}.
+\]
+It is compact and spans the row space. The set depends only on the
+forms. For a fixed $i$ its rows are exactly those with
+$a^*a\preceq P_i$, by factoring the functional through $C_i$ with
+norm at most one. Compactness follows using positive square roots. At a real embedding all these
+vectors are real. Testing $aGa^*\le1$ for every $a\in\cA$ is
+equivalent to \eqref{eq:feas} for $G$ on the first factor.
+
+\Needspace{10\baselineskip}
+\begin{lemma}[Uniform estimate in the second factor]\label{lem:split}
+Suppose $W>0$ on the tensor product commutes with the permutations
+of the $n$ copies in the first factor. Suppose only that
+\begin{equation}\label{eq:slice}
+ (a\otimes D_j) W (a\otimes D_j)^*\preceq I
+                        \qquad(a\in\cA,\ \text{all }j).
+\end{equation}
+There are positive definite $G,J$, admissible for $\pd^{\otimes n}$
+and $\qd$ respectively, with
+\begin{equation}\label{eq:split}
+                         W\preceq 2d^3\, G\otimes J .
+\end{equation}
+The constant is independent of $l$, of the forms and of their
+number.
+\end{lemma}
+
+\begin{proof}
+First consider the matrices on the second factor
+\[
+                       J_a=(a\otimes I)W(a^*\otimes I).
+\]
+Their real span has dimension at most $d$. Indeed they are linear
+functions of $a^*a$ and are unchanged if this matrix is averaged
+over all permutations of the copies. Each satisfies the second
+set of bounds by \eqref{eq:slice}. Take the average $J$ of a
+basis chosen as at the end of Section~\ref{sec:symmetry}. It is
+positive definite since nonzero rows give positive definite
+matrices. It satisfies those bounds, and $J_a\preceq dJ$.
+
+Next let $W_1=(I\otimes J^{-1/2})W(I\otimes J^{-1/2})$ and let
+\[
+                G_y=(I\otimes y^*)W_1(I\otimes y)
+                  \qquad(\|y\|_2=1).
+\]
+Every such matrix commutes with the permutations. We have
+$aG_y a^*\le d$ for all $a\in\cA$, so $G_y/d$ is admissible on the
+first factor. The same choice of basis applied to these latter
+matrices gives an admissible positive definite average $G$ with
+$G_y\preceq d^2G$. In particular $G$ commutes with the permutations.
+
+It remains to pass from products of vectors to arbitrary vectors.
+Set
+\[
+           V=(G^{-1/2}\otimes I)W_1(G^{-1/2}\otimes I).
+\]
+Its quadratic form on pairs of unit vectors $x\otimes y$ is at
+most $d^2$. Over the reals this holds also for complex $x$ and
+real $y$, by adding the two real quadratic forms. For complex
+$y=y_1+\mathrm i y_2$, apply the squared triangle inequality to
+$V^{1/2}(x\otimes y)$ to obtain the bound $2d^2$. Thus we may work
+over $\C$ in either case.
+
+The Hermitian matrices $V_y=(I\otimes y^*)V(I\otimes y)$ for
+complex unit vectors $y$ still commute with the permutations.
+Choose a basis $A_1,\ldots,A_s$ of their real span by the determinant
+rule, with $s\le d$. They have norm at most $2d^2$. There are
+Hermitian $B_i$ on the second factor with
+\[
+                       V=\sum_{i=1}^s A_i\otimes B_i,
+                   \qquad \|B_i\|\le1.
+\]
+Indeed each real coordinate functional applied to $V_y$ gives
+a Hermitian quadratic form $y^*B_i y$ of absolute value at most
+one on the unit sphere. Extend the functional linearly on Hermitian
+matrices to see this, or write it as a trace pairing. Equality
+of all the slices gives the displayed identity by polarization.
+The norm of the sum is at most $2d^3$. Undoing the two changes
+of metric proves \eqref{eq:split}.
+\end{proof}
+
+Define $p(X)=q(X)/r_X$ when $r_X>0$ and put
+\[
+                         c_m(n)=\tfrac12\log(2d_m(n)^3).
+\]
+\begin{corollary}\label{cor:quasi}
+For positive-rank $X$ in $m$ rows and any positive-rank disjoint
+state $U$ one has
+\begin{equation}\label{eq:uniform}
+       p(X^n)+p(U)-c_m(n)\ \le\ p(X^nU)\ \le\ p(X^n)+p(U).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The upper bound is \eqref{eq:qprod}. For the lower bound take an
+admissible covariance $W$ for $X^nU$. Its average is admissible
+since the first list of forms is permuted. By Lemma~\ref{lem:symmetry}
+we may assume $W$ invariant at no increase of $f$. It satisfies
+\eqref{eq:slice}. Apply Lemma~\ref{lem:split} at each embedding,
+making conjugate choices in pairs. Monotonicity, the scalar rule
+and the exact product law for $f$ give
+\[
+ \frac{f(S^{\pro n}\pro T,W)}{r_X^n r_U}
+     \ge \frac{f(S^{\pro n},G)}{r_X^n}+\frac{f(T,J)}{r_U}-c_m(n),
+\]
+where $T$ is the relation of $U$. Take the infimum.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The largest extension}\label{sec:largest}
+
+For $r_X>0$ define
+\begin{equation}\label{eq:regularize}
+     t(X)=\lim_{n\to\infty}\frac{p(X^n)}n,\qquad \hh(X)=r_X t(X).
+\end{equation}
+Set $\hh(X)=0$ at rank zero. Subadditivity gives existence of the
+limit as the infimum of the quotients. The lower bound in
+\eqref{eq:uniform} applied repeatedly to blocks of $n$ copies gives
+\[
+             p(X^{kn})\ge k p(X^n)-(k-1)c_m(n).
+\]
+Divide by $kn$ and let $k$ increase. In particular the limit is
+finite and
+\begin{equation}\label{eq:rate}
+               0\le p(X^n)-nt(X)\le c_m(n).
+\end{equation}
+This estimate controls the effect of using a single metric in
+\eqref{eq:fit}. It costs at most a logarithmic error on $n$ copies.
+
+\begin{proof}[Proof of Theorem~\ref{th:choice}, apart from recovery]
+Apply \eqref{eq:uniform} to $X^nY^n$ and divide by $n$ to get
+$t(XY)=t(X)+t(Y)$. This proves \eqref{eq:Hprod} at positive rank.
+The formula also holds when one rank vanishes. Singletons give
+$f$ since their products are singletons and $f$ already has the
+product law. Scaling, renaming and any imposed symmetries pass to
+the limit. For a full column matrix $A$, applying \eqref{eq:qres}
+to $A^{\otimes n}$ gives
+\begin{equation}\label{eq:Hres}
+               \hh(AS,\qd)+I(A,S)=\hh(S,A^*\qd A).
+\end{equation}
+Indeed, for $r=r(S)>0$ the total index is $nr^{n-1}I(A,S)$ by
+factoring the matrix into $n$ changes of one factor and using
+\eqref{eq:compose} and \eqref{eq:indexproduct}.
+
+To prove the matrix inequality put
+\[
+ X=(S,\pd),\qquad Z=(S\cap\ker B,\pd),\qquad Y=(BS,\qd).
+\]
+For every auxiliary $U$ of positive rank, \eqref{eq:qmap} gives
+\begin{equation}\label{eq:tree}
+ p(XU)\ge \frac{I(B,S)}{r_X}+
+               \frac{r_Z}{r_X}p(ZU)+\frac{r_Y}{r_X}p(YU).
+\end{equation}
+Ignore zero-weight terms. For $r_X=0$ the original inequality is
+automatic. Otherwise apply \eqref{eq:tree} to one factor at a
+time in $X^n$, taking all remaining factors as $U$. Each step
+adds the same constant. By rank-nullity the two coefficients sum
+to one. Consequently
+\[
+ p(X^n)\ge n\frac{I(B,S)}{r_X}+\E\,p(Z^a Y^{n-a}),
+       \qquad a\sim\operatorname{Binomial}(n,r_Z/r_X).
+\]
+This is just an expansion of a weighted sum. It uses no independence
+of the arithmetic tests. By \eqref{eq:uniform} and \eqref{eq:rate}
+the last integrand is
+\[
+                  a\,t(Z)+(n-a)t(Y)+O(\log(2n))
+\]
+uniformly in $a$, with missing factors omitted. The constant depends
+only on the two row counts. Dividing by $n$ and using
+$\E a=nr_Z/r_X$ proves \eqref{eq:Hmap}.
+
+For $X=Z\oplus Y$ the same expansion holds with equality and zero
+index. Indeed the tensor product distributes over this sum and
+$q$ adds on it. If padded lists introduce zero forms, they make
+no difference to \eqref{eq:feas}. Thus $\hh$ adds on direct sums,
+even for summands on overlapping positions.
+
+Any height satisfying the rules is at most $q$. For each admissible
+$G$ the identity from $\{G^{-1}\}$ to $\pd$ is a contraction.
+Now take powers and use its product law to bound that height by
+$\hh$. This proves maximality.
+
+Finally a one-row box is a singleton. For full rows the unit box
+is the direct sum of the one-row boxes. For arbitrary $S$ in the
+unit box use \eqref{eq:Hmap} to project onto the last coordinate.
+The kernel uses the smaller box by \eqref{eq:Hres}. The index is
+nonnegative, and the one-row image has nonnegative value by the
+hypothesis on $f$. Induction proves $b(S)\ge0$.
+\end{proof}
+
+There is an alternative description of the construction. Start with
+the best upper bound obtained by putting an ellipsoid inside the
+body. On powers, even the best ellipsoid is allowed to mix every
+copy with every other copy. Estimate \eqref{eq:uniform} is the
+reason why the reduction of this bound to a height with an exact
+product law is possible.
+
+\Needspace{8\baselineskip}
+\ntitle{How many rows must be observed?}\label{sec:frame}
+
+We shall recover the height from ordinary matrices with entries
+in $K$. A compact collection of real linear observations can be
+enormous even in a few tensor powers. The next two lemmas select
+a number of rows close to the dimension. The first is a one-sided
+form of the lower barrier argument of Batson, Spielman and Srivastava
+(\emph{Twice-Ramanujan sparsifiers}, SIAM J. Comput. 41, 2012).
+We give the argument with equal weights.
+
+\begin{lemma}\label{lem:frame}
+Let $u$ be a vector with a finitely supported distribution in
+$\R^N$ or $\C^N$ with $\E uu^*=I$. For $0<\theta\le1$ let
+$k=\lceil(1+\theta)N\rceil$. One can select $k$ of its possible
+values, allowing repetition, with
+\begin{equation}\label{eq:frame}
+                    \frac1k\sum_{i=1}^k u_i u_i^*
+                                    \succeq \frac{\theta^2}{18}I .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start at $R=0$ and $l=-(1+\theta/2)N$. Keep $R-lI>0$ with
+\[
+                 \phi_l(R)=\tr((R-lI)^{-1})\le (1+\theta/2)^{-1}.
+\]
+Each step increases $l$ by one and adds $wuu^*$ to $R$ for some
+choice of $u$, with $w=(2+\theta)/\theta$ fixed. Since $\phi_l<1$,
+every eigenvalue exceeds $l+1$. Put
+\[
+       B=(R-(l+1)I)^{-1},\quad C=(R-lI)^{-1},
+           \quad D=\tr(B-C)=\tr(CB)>0.
+\]
+We have
+\[
+       \tr(B^2)=D+\tr(CB^2)\ \ge\ D+D^2/\tr C \ \ge\ D+D^2,
+\]
+by Cauchy--Schwarz. Therefore
+\[
+       \E\,u^*(B^2/D-B)u
+            \ge 1+D-\tr B=1-\tr C\ge1/w .
+\]
+Choose a possible $u$ achieving at least $1/w$. The rank-one
+inverse formula gives
+\[
+     \phi_{l+1}(R+wuu^*)=\tr B-
+          \frac{u^*B^2u}{1/w+u^*Bu}\le\tr B-D=\phi_l(R).
+\]
+After $k$ steps the barrier is at least $\theta N/2$. Divide by
+$wk$ and use $w\le3/\theta$ and $k\le3N$.
+\end{proof}
+
+Retain $N=m^n$, $d=d_m(n)$ and $\cA$ from Section~\ref{sec:split}.
+Let $E$ denote the permutation average on the first factor.
+For a family of forms $\pd^{\otimes n}$ let $\cB$ be the convex
+hull of $\cA$ at an embedding. This compact set contains a
+neighborhood of zero, since the rows span and the set is closed
+under multiplication by scalars of absolute value at most one.
+Each row $a\in\cB$ satisfies \eqref{eq:morphism} to a unit interval
+or disk. Indeed $a^*a$ is dominated by the corresponding convex
+combination of outer products.
+
+\begin{lemma}[One matrix over the field]\label{lem:rows}
+There is a matrix $A\in K^{k\times N}$ of full column rank such
+that each row of $\sigma A$ belongs to $\cB_\sigma$ and
+\begin{equation}\label{eq:observation}
+     E(a^*a)\preceq
+           \frac{36d}{\theta^2}\,\frac{(\sigma A)^*\sigma A}{k}
+                \qquad(a\in\cA_\sigma)
+\end{equation}
+at every embedding.
+\end{lemma}
+
+\begin{proof}
+The construction uses only the forms, field and parameters.
+Work first at a single embedding. Choose a basis of largest absolute
+determinant from the compact set of matrices $E(a^*a)$ for
+$a\in\cA$. Denote their basis average by $R$. By the dimension
+count and the basis bound,
+\[
+                         E(a^*a)\preceq dR.
+\]
+Thus $R$ is positive definite, since the rows span and the identity
+permutation occurs in the average. Moreover $R$ is the expectation
+of $a^*a$ for a finite distribution on $\cB$. Indeed a permutation
+of any of the chosen rows is an allowed row, using for instance
+the positive square roots of the forms to write the $C_i$.
+
+Apply Lemma~\ref{lem:frame} to $u=R^{-1/2}a^*$. Undoing the change
+of variables gives $k$ rows with average outer product at least
+$(\theta^2/18)R$. Make the choices conjugate at conjugate embeddings.
+Shrink the selected rows slightly into the interiors of the
+respective bodies. Weak approximation at the infinite places,
+entry by entry, gives a single matrix over $K$ with all these rows
+still in the respective bodies and average outer product at least
+$(\theta^2/36)R$. This proves both full column rank and
+\eqref{eq:observation}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The inverse formula}\label{sec:inverse}
+
+For $X=(S,\pd)$ put $S_n=S^{\pro n}$, $r=r(S)>0$. Given a full
+column matrix $A$ over $K$ with $N=m^n$ columns put
+\[
+                       B_n(A)=b(AS_n)+I(A,S_n).
+\]
+The two terms have different roles. For instance on a full row,
+multiplication by the integer $2$ leaves the image equal to the
+full row. Its entire contribution to $B_1$ is the index $\log 2$.
+
+\begin{theorem}[Recovery from boxes]\label{th:inv}
+Let $0<\theta\le1$ and $k=\lceil(1+\theta)m^n\rceil$. For the
+matrix $A$ of Lemma~\ref{lem:rows},
+\begin{equation}\label{eq:recovery}
+       0\le \frac{\hh(X)}r-\frac{B_n(A)}{n r^n}
+          \le\frac{\log(6\sqrt{2}\,d_m(n)^2/\theta)}{n}.
+\end{equation}
+The same bounds hold with the supremum of $B_n(A)$ over all
+full column contractions from $\pd^{\otimes n}$ to a unit box
+of at most $k$ rows. In particular with $\theta=1/n$ one has
+\begin{equation}\label{eq:recoverlimit}
+      \hh(S,\pd)=\lim_{n\to\infty}
+       \frac{\displaystyle\sup_A
+            \{b(AS_n)+I(A,S_n)\}}{n r^{n-1}} .
+\end{equation}
+For $f(S,G)$ the matrices in this last formula are exactly the
+full column matrices of the indicated size whose rows satisfy
+$aG^{\otimes n}a^*\le1$ at every embedding.
+\end{theorem}
+
+\begin{proof}
+Every contraction in the theorem gives the left inequality by
+\eqref{eq:Hmap} and the product law. Its kernel is zero. For the
+other inequality fix the matrix of Lemma~\ref{lem:rows} and put
+$Y=(AS_n,\mathcal E)$. We claim that for every disjoint
+$U=(T,\qd)$ of positive rank,
+\begin{equation}\label{eq:observed}
+ p(YU)+\frac{I(A,S_n)}{r^n}
+     \ \ge\ p(X^n)+p(U)-c_m(n)-\log(6\sqrt{d_m(n)}/\theta).
+\end{equation}
+
+By \eqref{eq:qres} and \eqref{eq:indexproduct} the left side is
+the infimum of $f(S_n\pro T,W)/(r^n r_U)$ subject to
+\[
+       (v\otimes D_j)W(v\otimes D_j)^*\preceq I
+                 \qquad(v\text{ a row of }\sigma A,\ \text{all }j)
+\]
+at all embeddings. Here $Q_j=D_j^*D_j$. We may have very few
+rows, and they need not be preserved by permutations. However,
+\eqref{eq:observation} gives, with $L=6\sqrt{d_m(n)}/\theta$,
+\begin{equation}\label{eq:avprobe}
+              (a\otimes D_j)E(W)(a\otimes D_j)^*
+                  \preceq L^2 I \qquad(a\in\cA_\sigma).
+\end{equation}
+In this formula $E$ acts on the first tensor factor only.
+To see the inequality, pair both sides with an arbitrary vector
+$y$. The left side becomes the trace pairing of $W$ with
+$E(a^*a)\otimes D_j^*yy^*D_j$. Use \eqref{eq:observation}
+and average the known inequalities for $v$.
+
+By Lemma~\ref{lem:symmetry} there is an invariant $W_0\preceq E(W)$
+of no larger value under $f$. Therefore $W_0/L^2$ satisfies
+\eqref{eq:slice}. The proof of Corollary~\ref{cor:quasi} applies
+from that point on, since the separation lemma requires only
+these individual row tests. Rescaling back costs $\log L$ per
+unit of rank. This proves \eqref{eq:observed}.
+
+Apply \eqref{eq:observed} successively to $Y^j$, using the unit
+for the last auxiliary factor. After division by $j$ and passage
+to the limit it gives
+\[
+             \frac{b(AS_n)+I(A,S_n)}{r^n}
+                    \ge p(X^n)-c_m(n)-\log L .
+\]
+Finally $p(X^n)\ge n\hh(X)/r$ by \eqref{eq:rate}. This proves
+\eqref{eq:recovery}. The dimension formula \eqref{eq:dimension}
+gives convergence with $\theta=1/n$.
+\end{proof}
+
+The theorem concerns recovery of values. It gives a bound for the
+number of observations and their error, with no bound here on the
+arithmetic cost of producing the rows or evaluating their indices.
+It also shows that different admissible determinants on the same
+relations and indices must give different unit-box heights by this
+construction.
+
+\Needspace{8\baselineskip}
+\ntitle{Ordinary normed spaces}\label{sec:norm}
+
+A norm $\nu$ on the rows means a norm at each embedding, with
+conjugate norms at conjugate embeddings. Real embeddings use real
+scalars, the others complex scalars. A row $a$ is in the dual unit
+ball if $|ax|\le\nu(x)$ for every column $x$. Such rows determine
+the norm by duality. Use the family
+\[
+           \pd_\nu=\{a^*a:a\text{ is in the dual unit ball}\},
+                   \qquad b_\nu(S)=\hh(S,\pd_\nu).
+\]
+\par\noindent Here and below families specified separately at the embeddings use
+all tuples of those choices, with the conjugacy convention. This
+convention does not alter a value, since \eqref{eq:feas} uses
+only the separate sets of forms. The box of radii $\rho$ gives
+$b_\rho$. Indeed a row in its dual unit ball satisfies
+\eqref{eq:rows}, and the coordinate functionals divided by the
+radii already belong to this ball.
+
+\begin{proposition}\label{prop:norm}
+The heights $b_\nu$ satisfy \eqref{eq:Hmap} for every ordinary
+linear contraction over $K$, with the indicated norms. They
+satisfy \eqref{eq:Hres} for restrictions of norms. They have
+the exact product law for the injective tensor norm
+\begin{equation}\label{eq:injective}
+ (\nu\otimes_\eps\mu)(z)=\max_{a,c}|(a\otimes c)z|,
+\end{equation}
+where $a,c$ range over the two dual unit balls. On direct sums
+the heights add for both $\max(\nu,\mu)$ and
+$(\nu^2+\mu^2)^{1/2}$.
+\end{proposition}
+
+\begin{proof}
+A contraction pulls every dual unit row into the dual unit ball.
+For a restriction every dual unit row there extends to one on the
+target, by Hahn--Banach. This proves the first two claims.
+
+Taking the closed convex hull of a compact balanced set of testing
+rows does not change the height. Each new outer product is
+dominated by a convex combination of the old ones, so the identity
+is a contraction both ways. By polarity the dual unit ball in
+\eqref{eq:injective} is the convex hull of the products of rows.
+Thus \eqref{eq:Hprod} applies. The same reasoning with rows from
+separate blocks proves additivity for the maximum.
+
+We use a stronger observation for the other sum. With any two
+families $\pd,\qd$ form the list
+\begin{equation}\label{eq:joint}
+                     (P_i\oplus Q_j)_{i,j}.
+\end{equation}
+On $S\oplus T$ its height is exactly the sum of the two heights.
+Indeed for $q$ the proof for separate lists works verbatim. Each
+diagonal covariance block meets the corresponding bounds and block
+diagonal choices work. This remains true with a common tensor
+factor $U$ because the forms are then
+$(P_i\otimes R_h)\oplus(Q_j\otimes R_h)$, with the same $h$.
+The expansion in \eqref{eq:tree} now proves the claim for $\hh$.
+
+The norm $(\nu^2+\mu^2)^{1/2}$ dominates the maximum. Each of its
+dual unit rows is of the form $(\alpha a,\beta c)$ for dual unit
+rows $a,c$ of the two summands and $|\alpha|^2+|\beta|^2\le1$,
+by duality and Cauchy--Schwarz. Its outer product is bounded by
+$a^*a\oplus c^*c$. Thus its height is at most that for
+\eqref{eq:joint}. Both bounds are the same sum.
+\end{proof}
+
+A distinction matters here. For a Euclidean norm
+$\nu_G(x)=(x^*G^{-1}x)^{1/2}$, the singleton $\{G^{-1}\}$ and
+$\pd_{\nu_G}$ have the same scalar unit ball. Their tensor norms
+need not agree. For instance on the tensor
+$\sum_i e_i\otimes e_i$ in two standard $m$-dimensional spaces
+the Euclidean tensor norm is $\sqrt m$ and the injective norm is
+one. The inverse theorem recovers the singleton value using ordinary
+observations on the \emph{Euclidean tensor powers}. It does not
+replace those powers by injective powers of the original ball.
+
+\Needspace{8\baselineskip}
+\ntitle{Sums and intersections with the prime index}\label{sec:sum}
+
+We give one use of the two kinds of direct sum. Let $t$ be an
+integral matrix contracting $\pd$ to $\qd$ up to a common factor
+$c>0$. This means that \eqref{eq:morphism} holds with its right
+side multiplied by $c^2$. No relation between $tS$ and $T$ is
+required. Put
+\[
+        Z=S\cap t^{-1}T,\qquad V=tS+T,\qquad
+        D_t=D([t,I],S\oplus T).
+\]
+Thus $D_t$ measures the index of the sum of the two integral
+images in the primitive lattice of $V$.
+
+\Needspace{11\baselineskip}
+\begin{proposition}\label{prop:sum}
+For $\lambda,\mu>0$ define
+\[
+      \pd_{\lambda,\mu}=
+         (\lambda^{-2}P_i+\mu^{-2}t^*Q_jt)_{i,j},
+                  \qquad L=(c^2\lambda^2+\mu^2)^{1/2}.
+\]
+Then
+\begin{align}
+  \hh(Z,\pd_{\lambda,\mu})+\hh(V,\qd)+D_t
+      &\le \hh(S,\pd)+\hh(T,\qd)+r(V)\log L \notag\\
+      &\hspace{12mm}{}-r(S)\log\lambda-r(T)\log\mu .
+                                             \label{eq:graph}
+\end{align}
+In particular, with $a=r(V)-r(T)$,
+\begin{align}
+ \hh(Z,\pd)+\hh(V,\qd)+D_t
+   &\le \hh(S,\pd)+\hh(T,\qd)+a\log c \notag\\
+   &\hspace{12mm}{}+\tfrac12 r(V)\hb\big(a/r(V)\big).
+                                                  \label{eq:sum}
+\end{align}
+For $t=I$, $\qd=\pd$, and $b'=r(T)-r(Z)$ there is the stronger
+bound
+\begin{align}
+ \hh(Z,\pd)+\hh(V,\pd)+D_I
+   &\le \hh(S,\pd)+\hh(T,\pd) \notag\\
+   &\hspace{12mm}{}+\tfrac12(a+b')\hb\big(a/(a+b')\big).
+                                                 \label{eq:intersection}
+\end{align}
+An entropy term of total mass zero means zero.
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:joint} on $S\oplus T$ with forms
+$\lambda^{-2}P_i\oplus\mu^{-2}Q_j$. The matrix $[t,I]$ is a
+contraction to $L^{-2}\qd$. For each $j$ apply the triangle
+inequality to $D_j(tx+y)$ and Cauchy--Schwarz with weights
+$c\lambda,\mu$, then use the given convex combination for $t$.
+The kernel is the image of $Z$ under $x\mapsto(x,-tx)$, of index
+zero since $t$ is integral. Pulling back gives precisely
+$\pd_{\lambda,\mu}$. Equation \eqref{eq:graph} follows by
+\eqref{eq:Hmap}, \eqref{eq:Hres} and scaling.
+
+The first term in \eqref{eq:graph} is at least
+$\hh(Z,\pd)-r(Z)\log\lambda$. Set $L=1$ and minimize the remaining
+cost $-a\log\lambda-r(T)\log\mu$. The proportions of
+$c^2\lambda^2,\mu^2$ are $a,r(T)$, giving \eqref{eq:sum}.
+For the identity keep the terms with $i=j$ on $Z$. With
+$\lambda^2+\mu^2=1$ they give the lower bound
+$\hh(Z,\pd)-r(Z)\log(\lambda\mu)$. The remaining cost is now
+$-a\log\lambda-b'\log\mu$. Optimize in the same way, taking
+limits at the endpoints.
+\end{proof}
+
+For singletons \eqref{eq:intersection} is the entropy estimate
+of \base, Section 7. It holds in particular for coordinate boxes
+and for the normed spaces of Proposition~\ref{prop:norm}. In the
+latter case the contraction condition on $t$ only requires the
+ordinary operator norm bound.
+
+\Needspace{8\baselineskip}
+\ntitle{Degrees of presentations}\label{sec:present}
+
+Here is the comparison with the solution linked from \suth.
+We use its \subht, including \texttt{Presentation}, \texttt{FitsIn},
+\texttt{boxDeg} and \texttt{deg}, and its
+\gcite{ForMathlib/NumberField/House/MatrixRowNorm}{matrix row norms}.
+The links point to the source version used in \xpmod.
+
+For an integral matrix $B$ put
+\[
+           R_i=\sum_j\max_\sigma |\sigma B_{ij}|,\qquad
+           H(B)=\sum_i\log(1+R_i).
+\]
+Thus $H(B)$ is the source's \texttt{hadamardSize}. A nonzero
+row has $R_i\ge1$ by the norm of a nonzero algebraic integer.
+
+\begin{proposition}[A height for the given lattices]\label{prop:pres}
+On the relations of Section~\ref{sec:input} the unit-box height $b$
+satisfies
+\begin{equation}\label{eq:source}
+         b(S\cap\ker B)+D(B,S)\le b(S)+H(B).
+\end{equation}
+One can replace $H(B)$ by a smaller expression that accounts for
+row dependencies. Order the nonzero output rows. In $BS$ set each
+previous row to zero in turn. Let $U_i$ be the image of the next
+row on what remains, and $D_i$ the index of this projection there.
+Then
+\begin{align}
+ b(S\cap\ker B)+D(B,S)+\sum_i(D_i+b(U_i))
+   \le b(S)+\sum_i r(U_i)\Aavg_\sigma
+                        \log\!\left(\sum_j|\sigma B_{ij}|\right).
+                                                     \label{eq:rowsum}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Delete zero rows by coordinate projection. This preserves $D(B,S)$
+since the primitive target has only zeros in the deleted rows.
+Use the unit box on the source and on the target take the row
+radii $\rho_{i,\sigma}=\sum_j|\sigma B_{ij}|$. This is a contraction
+by \eqref{eq:rows}. Inequality \eqref{eq:Hmap} gives the first two
+terms on the left plus $b_\rho(BS)$. Now apply the same inequality
+to the successive projections in the indicated order, omitting
+zero coordinates by \eqref{eq:Hres}. The contribution from row $i$
+is $D_i+b(U_i)-r(U_i)\Aavg_\sigma\log\rho_{i,\sigma}$.
+This proves \eqref{eq:rowsum}. Use $0\le r(U_i)\le1$,
+$\rho_{i,\sigma}\le R_i$ and nonnegativity on unit boxes to obtain
+\eqref{eq:source}.
+\end{proof}
+
+Consequently if the source's definable subspaces and lattices are
+the ones in Section~\ref{sec:input}, with their rank and index,
+$b$ supplies the required \subht. Indeed the truncated sums over
+finite sets of places in its definition are at most the full
+index. The other conditions are closure under matrices, the full
+one-row object, nonnegativity, direct sums and the bound on full
+spaces. The last holds with zero. One may give the total height
+function arbitrary values outside the specified family. The
+condition on the action in \amod\ additionally needs the
+corresponding invariance, which passes from $f$.
+
+\paragraph{Recovering every box radius.}
+For positive $\rho_i$ common to all embeddings, consider
+presentations of $S$ by pairs $(A,B)$ consisting of an allowed
+relation $A$ and an integral matrix with $BA=S$. In the notation
+above the degree of the presentation is
+\[
+                b(A\cap\ker B)+D(B,A)-b(A).
+\]
+Let $\boxdeg_\rho(S)$ be the supremum of this expression minus
+$r(S)\log x$ over all these presentations and $x>0$ with
+$R_i\le x\rho_i$ for all $i$.
+
+\begin{theorem}\label{th:box}
+For every such $\rho$ and $S$,
+\begin{equation}\label{eq:box}
+                       \boxdeg_\rho(S)=-b_\rho(S).
+\end{equation}
+In particular $\boxdeg_{\bfone}$ and the finite indices recover
+the determinant in Theorem~\ref{th:inv}.
+\end{theorem}
+
+\begin{proof}
+Each presentation is a contraction to the box of radii $x\rho$.
+Inequality \eqref{eq:Hmap} and scaling give the upper bound.
+\par\smallskip\noindent Conversely take $p_i=\lfloor x\rho_i\rfloor>0$ for large $x$,
+$B=\diag(p_i)$ and $A=B^{-1}S$. The kernel is zero. By
+\eqref{eq:Hres} for the box of radii $p_i$ we have
+$b_p(S)+D(B,A)=b(A)$. Thus this presentation gives exactly
+$-b_{p/x}(S)$ after subtraction of $r(S)\log x$. These values
+converge to $-b_\rho(S)$ by monotonicity and scaling, since
+$p_i/(x\rho_i)$ tend uniformly to one.
+\end{proof}
+
+On a one-row relation $U$ the source's final truncation therefore
+gives
+\[
+                       \min\{0,\log 2-f(U,1)\}.
+\]
+It vanishes in particular on each specified cut in \eqref{eq:cap}.
+The inverse theorem uses the untruncated degrees on all row counts.
+A height chosen by an existence proof of \subht\ is not known
+from those axioms alone to be this height. The comparison here
+requires the actual lattices and primitive indices, as well as a
+product determinant.
+
+\Needspace{8\baselineskip}
+\ntitle{Ordinary subspaces and an example}\label{sec:ordinary}
+
+One can evaluate the extension without taking a limit on ordinary
+linear subspaces. This also fixes its geometric normalization.
+
+\begin{theorem}\label{th:ordinary}
+If $A$ over $K$ has $m$ independent columns, then
+\begin{equation}\label{eq:ordinary}
+ \hh(AM^m,\pd)=
+    - I(A,M^m)
+    -\frac12\Aavg_\sigma
+         \max_{G>0:\ G^{-1}\succeq(\sigma A)^*P_{i,\sigma}\sigma A\
+                                     \forall i}\log\det G .
+\end{equation}
+Thus one takes the largest inscribed ellipsoid in the inverse image
+of the given body at each embedding. For a singleton metric $J^{-1}$
+the real term is $\tfrac12\Aavg_\sigma\log\det(A^*J^{-1}A)_\sigma$.
+Over $\Q$ with $A$ a primitive integral basis this gives ordinary
+log covolume.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{eq:Hres} to reduce to the full space. The formula then
+holds for $q$ by definition. It suffices to show that on the full
+space taking powers does not improve the normalized value.
+
+Fix one embedding. An optimal $G$ exists by boundedness of the
+closed positive semidefinite feasible set and positivity of some
+feasible determinant. \par\noindent Change coordinates so this optimum is $I$.
+Let $\cA$ be the testing rows of Section~\ref{sec:split} for one
+copy. We claim that finitely many of the rows of norm one satisfy
+\begin{equation}\label{eq:contact}
+                     \sum_j w_j a_j^*a_j=I,\qquad w_j\ge0.
+\end{equation}
+Indeed this is the contact condition for the maximal ellipsoid.
+For completeness, the cone generated by these outer products is
+closed, since its generating set is compact and each generator
+has trace one. If $I$ were outside it, separation would give a
+Hermitian $H$ of positive trace with $aHa^*\le0$ on all contacting
+rows. Subtract a small positive scalar multiple of $I$ so the trace
+remains positive and the inequalities become strict. By compactness
+$I+\eps H$ is then feasible for small $\eps>0$. The derivative
+of its log determinant at zero is $\tr H>0$, a contradiction.
+
+Products of contacting rows are allowed on powers, by tensoring
+the rows and the corresponding factors $C_i$. Tensoring
+\eqref{eq:contact} gives a decomposition of $I$ on every power
+by such unit rows. Pair it with any feasible covariance on that
+power. The trace is at most the sum of the weights, equal to the
+dimension. The arithmetic-geometric mean inequality for eigenvalues
+bounds the determinant by one. The identity attains it. Undoing
+the coordinate change proves the claimed behavior on powers.
+\end{proof}
+
+\begin{example}[A plane with three readings]
+Over $\Q$ present the plane by $A(x,y)=(x,y,x+y)$. The first two
+rows give an integral left inverse, so the index is zero. In the
+unit box the optimal covariance in the plane is
+\[
+           G=\begin{pmatrix}1&-1/2\\-1/2&1\end{pmatrix}.
+\]
+All three rows have squared length one in this covariance.
+The inverse $G^{-1}$ is $2/3$ times the sum of their outer
+products. This is \eqref{eq:contact} after changing coordinates,
+so $G$ is optimal. In the standard Euclidean metric on the three
+outputs the Gram determinant is $\det(A^*A)=3$. Hence
+\[
+                 b(AM^2)=\tfrac12\log(4/3),\qquad
+                 f(AM^2,I)=\tfrac12\log3 .
+\]
+The two answers differ by $\log2$. Nevertheless the entire
+function $b$, tested on linear images of powers of this plane,
+recovers the second value by Theorem~\ref{th:inv}.
+\end{example}
+
+\end{document}
