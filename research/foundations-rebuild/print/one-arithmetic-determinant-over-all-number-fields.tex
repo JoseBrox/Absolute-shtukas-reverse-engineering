@@ -1,0 +1,1979 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.117}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\paper}[2]{\href{\apurl/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\pbase}{\ap{22c}{simultaneous-comparison-at-fixed-polynomial-multiplicities}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{One arithmetic determinant}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\basic}{\ap{20a}{a-tensor-product-degree-from-asymptotic-column-tests}}
+\newcommand{\base}{\ic{5}{metric-degree-and-the-ordered-comparison}}
+\newcommand{\realD}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/ab51ed3bb665c9d30a9fd2382e194694e82467f8/research/foundations-rebuild/print/a-real-degree-with-the-determinant-product-law.pdf}{\textup{AP-007.34r}}}
+\newcommand{\prescribed}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/b18c87311318596b03ca13e9420291ca99762a07/research/foundations-rebuild/print/the-determinant-law-with-prescribed-axes.pdf}{\textup{AP-007.34u}}}
+\newcommand{\xpmod}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7ebdaa72f240467377d8855ec8a841a89bf7a31/research/foundations-rebuild/print/adelic-models-from-the-arithmetic-determinant.pdf}{\textup{AP-007.34x5}}}
+\newcommand{\hb}{H_{\rm bin}}
+\newcommand{\rec}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4af315469802ca0a2641a7f7b450e8c0b6f66dcb/research/foundations-rebuild/print/recovering-the-determinant-from-bounded-presentations.pdf}{\textup{AP-007.34x6}}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\archav}{\operatorname{av}_{\sigma}}
+\newcommand{\convword}{\ap{5b}{convolution-for-arbitrary-linear-systems}}
+\newcommand{\epc}[2]{\gcite{AutomorphicForms/EigenvalueOneQuarter/ExactProducts/#1}{#2}}
+\newcommand{\rapin}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/53ce02d8bc66d2d3df128e17fd64dac67e93583d/research/foundations-rebuild}
+\newcommand{\prc}{\mathbin{\boxtimes}}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\sourceprice}[1]{\gcite{AutomorphicForms/EigenvalueOneQuarter/Model/ProfileLaw}{#1}}
+
+\newcommand{\newpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f56e1e6a43916f5c32e8686b75b9e3848a456d47/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\cancelcheck}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a0a209f5716c8eee03d921f39b2a6107b6e03e59/research/foundations-rebuild/signed-comparison-cancellation-audit.md}{the Euler team's check on signed cancellation}}
+\newcommand{\mixed}{\paper{34a}{powers-of-one-elementary-system}}
+\newcommand{\words}{\newpaper{34p}{two-permutations-and-the-price-of-copying-the-words}}
+\newcommand{\comb}{\newpaper{34o}{simultaneous-choices-on-an-interleaved-list}}
+\newcommand{\compare}{\newpaper{34q}{a-signed-comparison-for-products-and-ordinary-columns}}
+\newcommand{\height}{\ap{11g}{a-common-finite-copy-in-the-height-bound}}
+\newcommand{\ang}{\ap{22g}{raising-the-endpoints-of-arbitrary-word-frames}}
+\newcommand{\oneclass}{\ap{22h}{conditional-entropy-and-a-single-word-class}}
+\newcommand{\high}{\ap{11b}{the-hub-and-word-limits-commute}}
+\newcommand{\KS}{\mathcal K}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Fn}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sg}{\sum_g}
+\newcommand{\sgi}{\sum_{g,i}}
+\newcommand{\bW}{b_{\rm word}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\aux}{\mathcal X}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\delmass}[1]{\partial[#1]}
+\newcommand{\angl}[2]{\langle #1,#2\rangle}
+\newcommand{\Kinf}{K_\infty}
+\newcommand{\conF}{C_F}
+\newcommand{\af}{\mathcal A}
+\newcommand{\qcal}{\mathcal B}
+\newcommand{\eurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/7d0ba3456d894766f23e62580955cd451b668b3e/research/foundations-rebuild}
+\newcommand{\fordesc}{\href{\eurl/compatible-box-descent-over-number-fields.md}{the Euler team's descent proof}}
+\newcommand{\rankfail}{\href{\eurl/gaussian-rank-completion-infinite-primitive-index.md}{the Euler team's example on the rank completion}}
+\hypersetup{pdftitle={One arithmetic determinant over all number fields},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8}{One arithmetic determinant\\over all number fields}{We construct one real degree for systems of linear equations
+in the signed Gaussian geometry. It allows arbitrary finite alphabets,
+changes of frame, algebraic coefficients and a separate Hermitian
+metric at each infinite place. It commutes with extension of the
+ground field, satisfies the determinant product law exactly, and
+retains the primitive indices at the finite places. The degree
+can be chosen invariant under permutations of a whole finite
+alphabet, even those mixing the factors, and under common
+normalized repetitions.}
+
+\paragraph{The question.}
+Consider two systems, one over $\Q(\sqrt2)$ and another over
+$\Q(i)$. We can put both sets of constraints on the same
+rectangular array and work over their compositum. The first
+system has two real metrics, the second has a complex metric.
+Can we calculate the degree of the array from those of the
+two original systems, with no error from the compositum, the
+metrics or the ramification at $2$?
+
+\paragraph{The method.}
+We use the same coefficient tensor for all the embeddings.
+A polynomial change of basis reconciles the separate Hermitian
+metrics with the single integral estimate. The indices are
+computed on the given lattices. A second argument uses prices
+on just two lengths of powers to obtain an exact product
+on all systems with hidden variables.
+
+\paragraph{Dependencies.}
+This paper builds on the rational binary theorem \realD\
+and its comparison and separation arguments. The Gaussian
+geometry is that of \xpmod, \exactfam\ and \towerchange,
+with one choice of axes explained below. The result is a
+mathematical proof. It uses no numerical value of a degree
+selected in a Lean proof.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The statement}\label{sec:theorem}
+
+Fix an algebraic closure $\al$ of $\Q$. Work with all number
+fields $K\subset\al$ at once. Let $\cO_K$ be the ring of integers,
+and use the weights
+\[
+  w_v=\frac{\log\nf v}{[K:\Q]},\qquad
+  \archav h_\sigma=\frac1{[K:\Q]}\sum_{\sigma:K\to\C} h_\sigma .
+\]
+Here $v$ is a finite place and $\nf v$ is its residue field size.
+Use $\cO_{K,v}$ for the localization at $v$ and $K_v$ for
+the completed field. Residue rings modulo a positive integral
+power of a uniformizer $\pi_v\in\cO_{K,v}$ are unchanged by
+completion.
+Use conjugate data at conjugate embeddings and real data at real
+embeddings. Thus a positive covariance $G$ is a tuple of positive
+definite Hermitian matrices $G_\sigma$ of the same size, with this
+convention. The metric on a column $x$ is $x^*G_\sigma^{-1}x$
+in squared norm. Set
+\[
+                  L(G)=\tfrac12\archav\log\det G_\sigma .
+\]
+The star means conjugate transpose. Apply matrix operations and the
+positive semidefinite order $\preceq$ separately at each embedding.
+For a matrix $A$ over $K$ use $\sigma A$ in such operations.
+
+\paragraph{The geometry.}
+Take the simultaneous construction of \xpmod, Sections 5--8.
+We specify the choice of axes in Section~\ref{sec:body}.
+A finite set of sites has letter set
+$\Omega=\prod_j\{1,\ldots,q_j\}$, with arbitrary positive integers
+$q_j$. Use countably many available sites of each size. A frame
+is a bijection of $\Omega$ to itself. Read the letters by applying
+its inverse. A profile $X$ gives each site a real weight $\xi_j$
+in such a frame. It specifies at each level $s\in\R$ the partition
+given by the tuple of letters of weights at least $s$.
+Profiles giving all the same partitions are identified.
+Use weights zero and the identity on unused sites.
+
+The universal row $M$ has rank one. The upper step $U_X(s)$
+is the subspace for the profile at level $s$ in the Gaussian
+model. Its rank is $\Prob(Z\ge s)$ for
+$Z\sim N(0,\sum_j\xi_j^2\log q_j)$, including a point mass at zero
+for zero variance. We call such a step a cut. Zero and full
+are available. A generated relation in $m$ rows has the form
+\[
+              S=B(D\cap\ker A)\ \subseteq M^m
+\]
+for a direct sum $D$ of cuts and matrices $A,B$ over $K$.
+Thus we impose the equations on the original input and then
+take the indicated output. Denominators can be cleared, including
+by a common scalar on $B$ since the image is a subspace.
+Rank $r$ satisfies rank-nullity and detects equality on inclusions.
+We use the actual joint ranks of these subspaces.
+
+A state $X=(S,G)$ consists of a generated relation and a covariance
+on the output rows. We use $X$ for a profile only when speaking
+of a cut. Direct sums use block covariances and retain all shared
+sites. For two states on disjoint sites define
+\[
+     XY=(S\prc T,G\otimes J),\qquad Y=(T,J).
+\]
+Here $S\prc T$ imposes $S$ in each column and $T$ in each row
+of an array. Its rank is $r_Xr_Y$ where $r_X=r(S)$.
+Powers use fresh copies.
+
+\paragraph{Finite places.}
+Write $\Lambda_v S$ for the primitive lattice, that is, the
+saturated lift of $S$ in the unit rows of the local model.
+Write $\ell_v(U:V)$ for quotient length when $V\subseteq U$,
+with one residue layer of a full row having length one.
+Its value is the supremum of the differences of lengths of the
+two reductions to the same depth. For a matrix $A$ over $K$ put
+\begin{align}
+ D(A,S)&=\sum_v w_v\,\ell_v(\Lambda_v(AS):A\Lambda_v S)
+                     &&(A\text{ integral}),\label{eq:D}\\
+ I(A,S)&=D(bA,S)-r(AS)\log b\qquad &&(b\in\Z_{>0},\ bA\text{ integral}).
+                                                         \label{eq:I}
+\end{align}
+These are finite and the second is independent of $b$, by
+\towerchange, Sections 3 and 7. We use the primitive product
+identities of \exactfam, Sections 7--8.
+
+Extension to $L\supset K$ keeps the same formula, relabels
+the coefficients by inclusion and uses $G_{\tau|K}$ at
+$\tau:L\to\C$. We denote the result by $X_L$.
+The formulas of \towerchange\ identify equal base relations
+under extension and give
+\begin{equation}\label{eq:bc}
+        r(X_L)=r_X,\qquad I_L(A,S_L)=I_K(A,S).
+\end{equation}
+We suppress subscripts on $I,D$ where the field is understood.
+
+\begin{theorem}\label{th:main}
+For these simultaneous Gaussian relations there is a real
+function $f$ on the states over all number fields, with the
+following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item It adds on direct sums. It vanishes on zero relations,
+equals $-L(G)$ on full relations, and is nonnegative at the
+identity covariance. It satisfies
+\begin{equation}\label{eq:main}
+       \boxed{\quad f(X_L)=f(X),\qquad
+                    f(XY)=r_Y f(X)+r_X f(Y).\quad}
+\end{equation}
+For different fields one uses any common finite overfield in the
+product.
+\item It is invariant under renaming and padding, and under any
+permutation of a finite letter set applied to the entire formula.
+It can also be taken invariant under common normalized repetitions
+as defined in Section~\ref{sec:sym}.
+\item Both $-f(S,G)$ and $f(S,G)+L(G)$ are nondecreasing in $G$.
+For positive scalar data $c$ and $U\in\GL_m(K)$,
+\begin{align}
+     f(S,c^2G)&=f(S,G)-r(S)\archav\log c_\sigma,\label{eq:scale}\\
+     f(US,UGU^*)&=f(S,G)-I(U,S).\label{eq:chart}
+\end{align}
+\item For projection $\pi$ onto the second block, with
+$Z=S\cap\ker\pi$ viewed in the first block,
+\begin{equation}\label{eq:block}
+ f\left(S,\begin{pmatrix}G&C\\ C^*&J\end{pmatrix}\right)
+   \ge D(\pi,S)+f(Z,G-CJ^{-1}C^*)+f(\pi S,J).
+\end{equation}
+\item For an elementary state $E=(\bigoplus_{j=1}^d U_j,G_0)$,
+where $U_j$ are cuts of ranks $u_j$ and $r_E=\sum_j u_j>0$,
+\begin{equation}\label{eq:C}
+ f(E)\le r_E C(E),\quad
+ C(E)=\frac{1}{2r_E}\archav\inf_{z_j>0}
+ \left(\log\frac{\det(G_{0,\sigma}+\diag z)}{\det G_{0,\sigma}}
+                       -\sum_j u_j\log z_j\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The degree is $-f$. In particular the determinant on an ordinary
+subspace has the usual sign convention for an arithmetic degree.
+The theorem supplies the inputs of \rec, Section 1. No independence
+is imposed on the cuts in \eqref{eq:C}. Even in the product formula,
+a subsequent change of frame can mix the letters of all the factors.
+The factorization in \eqref{eq:main} is required before that change.
+
+\Needspace{8\baselineskip}
+\ntitle{One choice of axes and one family of estimates}\label{sec:body}
+
+We use the planar comparison of \pbase, Sections 1--2, over
+$\al$. A placed tensor is a coefficient array with a point of
+the plane for each index. Indices at one point may be treated
+as a single index. Its geometric logarithmic value is $H$.
+At $v$ above $p$ use the conditional law of the local value
+$P_v$ with scalar logarithm $-\ord_v$ on $K$, normalized by
+$\ord_v(\pi_v)=1$ on a uniformizer. These are precisely the
+inputs of \xpmod, Section 5. The word ultrafilter and the limiting choices
+in that construction are fixed throughout.
+
+For a compact convex set $D$ write $W(D)$ for half its perimeter,
+using length on a segment. On a finite set use its convex hull.
+The operation $\conF T$ copies every basis index of $T$ at all
+translates of its point by the finite set $F$, retaining its
+coefficient just once. The geometric value has a continuous
+extension to compact convex translation sets.
+
+\begin{lemma}\label{lem:body}
+Choose orthonormal axes once so that for every $K$ and every
+finite set $\cS$ of finite places containing all those above $2$,
+there is a compact convex set $\KS$ of width
+$w=(2\sum_{v\in\cS} w_v)^{-1}$ with a unique rightmost point,
+translated to zero, such that for every finite $0\in F\subset\KS$
+and every nonzero placed tensor over $\cO_K[1/2]$,
+\begin{equation}\label{eq:ht}
+ \frac1w H(\conF T)
+       \le 2\archav\log\|\sigma T\|_{\Fn}
+                         +2\sum_{v\in\cS}w_v \E_v P_v(T).
+\end{equation}
+Here $\|A\|_{\Fn}^2$ is the sum of squared absolute values of its
+entries. A common constant score may be added to $H$ and to
+each $P_v$.
+\end{lemma}
+
+\begin{proof}
+Use \pbase, Section 1, to pass from the common scalar scale
+on $\al$ to the separate scales at these places. For integral
+$T$ the loss $H(T)-P_\lambda(T)$ at a local sample is nonnegative
+and concave in the scale $\lambda$. Its quotient by $\lambda$
+is bounded by the right derivative of the loss at zero. The
+sum of the expectations of those derivatives is at most
+$\archav\log\|\sigma T\|_{\Fn}$ by that result. In particular
+one can condition on the places of $K$ and retain these same
+samples for the finite set of scale choices in the proof of
+\height, Section 1.
+
+Before choosing axes take one body from that result for
+each pair $(K,\cS)$. Use
+\[
+  \lambda_v=\ord_v(p)/\log p,\qquad
+  n_v=[K_v:\Q_p]/[K:\Q],\qquad n_v/\lambda_v=w_v.
+\]
+There are only countably many bodies. For a fixed body the
+directions exposing a segment are countable, by disjoint relative
+interiors of its sides and finite perimeter, with the segment
+case immediate. Choose a horizontal direction outside their
+union and either perpendicular direction for the vertical.
+Translate each body as asserted. Erasing copies gives
+\eqref{eq:ht} for integral tensors. Clear $2^a$ in the general
+case. The extra archimedean contribution cancels because
+$\sum_{v\mid2}w_v\ord_v(2)=\log 2$. The assertion on scores
+uses $1/w=2\sum_{v\in\cS}w_v$.
+\end{proof}
+
+All subsequent readings use these axes. In particular no new
+axes are chosen on passing to a compositum.
+
+\paragraph{Ordered additions.}
+For a relation $S=S_0$ in $m$ rows take columns $v_b\in\cO_K^m$
+for $1\le b\le k$ with
+\[
+ S_b=S_{b-1}+v_bM,\quad S_k=M^m,\quad
+ d_b=r(S_b)-r(S_{b-1}).
+\]
+We may omit zero columns. At $v$ put $O_v=\Lambda_v M$ and define
+\[
+ q_{v,b}=\ell_v(\Lambda_v S_b:\Lambda_v S_{b-1}+v_bO_v),
+ \qquad q_b=\sum_v w_v q_{v,b}.
+\]
+This is the index of the sum map on $S_{b-1}\oplus M$. The
+preceding term in the denominator is already saturated.
+A list of positive real prices $a_{b,\sigma}$ is allowed if
+\begin{equation}\label{eq:allowed}
+          \sum_b a_{b,\sigma}^2\,(\sigma v_b)(\sigma v_b)^*
+                                  \preceq G_\sigma .
+\end{equation}
+Keep the usual agreement for conjugate embeddings.
+
+Fix an elementary $E$ as in Theorem~\ref{th:main} and put
+$t=r_E/d$. Consider the direct sum of finitely many groups
+$E^{\ell_g}$, with arbitrary zero summands. In each group
+apply an arbitrary permutation of the whole alphabet after
+padding by unused sites. Write $(S,G)$ for this sum and put
+\[
+ r_g=d^{\ell_g},\qquad c_g=(dt)^{\ell_g},\qquad
+ c=\sg c_g,\qquad l=\max_g\ell_g .
+\]
+Thus $r_g$ counts rows and $c_g$ counts rank. There is no
+condition on overlap between groups.
+
+\begin{proposition}[Powers]\label{prop:power}
+For $0<t<1$ and lengths at least a constant depending only on
+$d,t$, the above additions satisfy
+\begin{equation}\label{eq:power}
+ \sum_b(q_b+d_b\archav\log a_{b,\sigma})
+ \le L(G)+\sg c_g\ell_g C(E)+O_{d,t}\big(c\log(1+l)\big).
+\end{equation}
+For $t=1$ the same assertion holds with zero error.
+\end{proposition}
+
+The small quantity here is the error \emph{per unit of rank
+and per factor} for comparable large lengths. An error
+proportional to row count could instead grow exponentially on
+this scale. We prove the proposition next and remove the error
+in Section~\ref{sec:all}.
+
+\Needspace{8\baselineskip}
+\ntitle{From systems to one array of columns}\label{sec:systems}
+
+Assume $0<t<1$. First use the signed volumes before the
+normalized repetitions of \xpmod, Section 8. We give the
+reduction to the signed comparison of \compare, Theorem 1.
+Two points need care. Its published application \realD\ uses
+binary letters and rational coefficients. We also need the
+charges of the actual primitive lattices of \towerchange.
+We check the second point here and the first in
+Section~\ref{sec:letters}.
+
+\paragraph{One physical word.}
+Use the union of all sites in the problem, including the sites
+of all the permutations. In a group $g$ a letter of $\Omega$
+is read as an $\ell_g$-tuple of letters, one per factor, and
+an unused part. After the specified permutation the inverse
+permutation followed by the same decomposition is still a
+bijection onto the same product. The decompositions for two
+groups need not have common factors. This is precisely the
+freedom of the upper letters in \compare, Section 1. In
+particular, taking a new copy of $\Omega$ for each group at
+this step would give a different problem.
+
+\paragraph{The lists.}
+Choose an integer $z\ge2$ and set $Z=(k+1)z$. Use the zero
+profile as reference. Put the reference at shift $\zeta_b=-bz$
+on each ordinary addition and append all the coordinate columns
+at shift $-Z$ with the same profile. Call the appended list
+$\HH$ and the list including it $W_0$. An appended increment
+is zero. For a cut $U_j=U_{X_j}(s_j)$ use the label
+$(T X_j,-Ts_j)$, for large $T>0$. Use the zero profile at
+shifts $T,-T$ for full and empty. Write $\beta_j$ for this
+shift in all cases. Add $R_0$ to \emph{all} weights, in the
+frame of each column and also on unused sites, after dilation.
+Take $R_0$ large enough to give strictly positive weights.
+The reference is raised too.
+
+In row $(g,\mathbf j)$ of a power with
+$\mathbf j=(j_1,\ldots,j_{\ell_g})$, take one reference $x_0$
+at shift zero and one input $x_i$ per factor carrying the
+cut label for $j_i$ just there. On the other sites it has the
+reference weights. Impose $x_i-x_0=0$ and output $x_0$.
+There are no such inputs for the extra zero summands. Denote
+the resulting input list by $\cL$, its equation matrix by
+$R$ and its output matrix by $J_0$. Form
+\begin{equation}\label{eq:mat}
+ \cE=\begin{pmatrix} R\cL&0\\J_0\cL&W_0\end{pmatrix},
+ \qquad
+ \aux=\begin{pmatrix} R\cL&0\\J_0\cL&\HH\end{pmatrix},
+ \qquad \cQ=R\cL .
+\end{equation}
+This notation for a matrix with labelled columns refers to
+the same input on its upper and lower rows. Each matrix contains
+a coordinate basis.
+
+For a geometric or local value $\Pi$ let $V_\Pi$ denote the
+ordinary total matrix degree of these raised lists. Use
+\[
+  A_\Pi=V_\Pi(\cE)-V_\Pi(\cQ),\qquad
+  A_\Pi^0=V_\Pi(\aux)-V_\Pi(\cQ).
+\]
+Write $A_H,A_v$ in the geometric case and for the conditional
+mean at $v$. The opposite list on factor $(g,i)$ has $d$ rows.
+In each row $j$ its two columns are the opposites of the reference
+and the indicated label, with constant shifts reversed.
+The opposite uses the other vertical direction. Denote the
+opposite degree divided by $d$ by $f_{\Pi,gi}$.
+
+\paragraph{The geometric variations.}
+Add $\lambda_g$ to each input in $\cL$ of group $g$, and $\mu_b$
+to each ordinary name including the appended ones. Subtract
+$\nu_{gij}$ on uses of the indicated cut in factor $(g,i)$
+and add it on the corresponding opposite. As $R_0\to\infty$,
+then $T\to\infty$, then $z\to\infty$, we have
+\begin{align}
+ A_H^0+Z(m-c)&\longrightarrow0,\label{eq:geo1}\\
+ A_H(\lambda,\mu,\nu)-A_H
+     &\longrightarrow \sg c_g\lambda_g+\sum_b d_b\mu_b .
+                                                        \label{eq:geo2}
+\end{align}
+Indeed use the geometric rank integral of \towerchange,
+Section 4, after the common raise has gone to infinity.
+At a level $y$, subtracting the equation rank leaves just
+the dimension of the output on their kernel, with the
+reference step of $m$ rows subtracted in the integral.
+The input $x_0$ forces $y\le\lambda_g$. Where this holds
+the other inputs require membership in the respective cuts at
+$s_{j_i}+(y-\lambda_g+\nu_{gi j_i})/T$. Outside a bounded
+interval at fixed $z$ the integrand vanishes, by the reference
+bounds and the appended basis. On that interval the cuts converge
+in rank distance by their individual normal laws, with constant
+cuts eventually exact. The same holds for finite intersections
+and images by rank-nullity.
+
+After this limit, for large $z$ the groups enter first with
+ranks $c_g$ in distinct rows, then the ordinary columns enter
+in their order with increments $d_b$, then the appended basis
+makes no change. Integrate the jumps times their levels. With
+only the appended basis and zero variations the two jumps are
+$c,m-c$ at $0,-Z$. This proves both formulas.
+
+For the upper pair in row $j$ of a factor write $g_{gij}(y)$
+for its geometric degree when the cut column has extra shift $y$.
+The corresponding local degree is equal to it at each raised
+stage by \towerchange, Lemma 4. Complementary rows in
+\exactfam, Section 3, applied to the two entries of this row give
+\begin{equation}\label{eq:low}
+ f_{v,gi}(\nu)= f_{H,gi}(\nu)
+   =\frac1d\sum_j\big(g_{gij}(-\nu_{gij})-\beta_j+\nu_{gij}\big).
+\end{equation}
+The sign on one complementary column has no effect. The limit
+of $g_{gij}(y)-g_{gij}(0)$ is $yu_j$ since it is the limit
+of the difference of two positive parts with arguments differing
+by $y$, against the individual normal law. Constant cases use
+the shifts $\pm T$. This gives the opposite variation
+$d^{-1}\sum_j(1-u_j)\nu_{gij}$. Equality \eqref{eq:low} is
+needed at the actual multiplicities, even when the terms grow
+in absolute value.
+
+\Needspace{8\baselineskip}
+\ntitle{The primitive index in the comparison}\label{sec:local}
+
+Fix a finite place $v$ and write $K_b=\Lambda_v S_b$ in this
+section, $Q_j=(O_v)_j$ for the unit modulo depth $j$, and
+$\ell_j$ for length at this depth. Put
+\[
+           Y_{v,z}=(K_0)_Z+\sum_{b=1}^k\pi_v^{bz}v_b Q_Z .
+\]
+This is a submodule at depth $Z$. Any uniformizer can be used
+and it need only be chosen locally.
+
+\begin{lemma}\label{lem:local}
+At zero variation
+\begin{equation}\label{eq:ordinary}
+ \lim_{T\to\infty}\lim_{R_0\to\infty}(A_H-A_v)
+        = z\sum_{b=0}^k r(S_b)-\ell_Z(Y_{v,z})
+                      \ \longrightarrow\ \sum_{b=1}^k q_{v,b}
+\end{equation}
+where the last limit is as $z\to\infty$.
+\end{lemma}
+
+\begin{proof}
+We detail how the given local lattice occurs. In the raised
+test on one factor let $H_i$ denote the reference lattice and
+$L_i$ the cut label. Put
+\[
+       D_i=H_i\wedge L_i,\qquad P_i=D_i\vee H_i[-Z].
+\]
+Here $\wedge,\vee$ are intersection and sum, and a shift
+$[-Z]$ gives the floor of depth $Z$ relative to the reference.
+The common raised reference $H_*$ on the whole alphabet is
+the product of the references, including the unused part.
+A cylinder imposes the condition on one factor with the
+references on the others.
+
+The actual output on the kernel of $R$ in a power row, with the
+floor adjoined, is the intersection of the cylinders of $D_i$
+followed by adjoining the floor. We must compare it to the
+intersection of the cylinders of $P_i$. The latter contains
+the former. In one local component, the former in turn contains
+the ordinary tensor product of the $P_i$ with the floor adjoined.
+Indeed expand the product over joins. A term with a floor lies
+in the floor and the other term satisfies all the constraints.
+This uses the product of presentations in \exactfam, Sections
+3--4, before averaging.
+
+For precision, let $\mu_i$ be the depth probability of $P_i$
+relative to $H_i$ on $[0,Z]$, so that
+$w_j(P_i)=\int(j-y)_+\,\dd\mu_i(y)$ is its length at depth $j$.
+For two factors the intersection uses the maximum of the two
+depths, and the ordinary product uses their sum clipped at $Z$.
+The two laws use the product of the measures \emph{in that
+component}, by the same sections of \exactfam\ and \convword.
+The difference of the lengths is bounded by the integral in the
+last factor of
+\[
+        \min(y,Z-y)\le Z-y-Z(1-y)_+\qquad (0\le y\le Z,\ Z\ge2).
+\]
+Iterating gives the bound $\sum_i(w_Z(P_i)-Zw_1(P_i))$ since
+tensoring by one more one-row factor preserves volume differences
+and adjoining the floor contracts them. This is the estimate
+of \realD, Section 5, with the local scalar normalization at $v$.
+
+In the mean the bound tends to zero as the raise and then the
+dilation tend to infinity. Indeed the same pair equality used in
+\eqref{eq:low} gives limiting lengths $Z u_{j_i}$ and $u_{j_i}$.
+A join with the additions cannot increase the error. After the
+replacement the expression is an operation at a fixed depth on
+the actual clipped inputs. Its limiting value is the one in
+\towerchange, Section 5. The intersection in a product row is
+precisely its primitive term by \exactfam, Section 7, iterated
+over the factors and then transported by the permutation for that
+group. The uniformizer identity of \towerchange, Section 3, makes
+the ordinary shifts precisely the multipliers $\pi_v^{bz}$.
+This proves that $A_v$ tends to $\ell_Z(Y_{v,z})-mZ$ by the
+valuation of the joint image minus that of the equation rows.
+On the geometric side the preceding jump calculation gives
+$\sum_b(-bz)d_b$. Adding $mZ$ gives the first term on the right
+of \eqref{eq:ordinary}.
+
+For the last limit we have the exact bounds
+\begin{equation}\label{eq:squeeze}
+ \sum_b q_{v,b,z}\ \le\
+ z\sum_{b=0}^k r(S_b)-\ell_Z(Y_{v,z})
+                       \ \le\ \sum_b q_{v,b},
+\end{equation}
+where $q_{v,b,z}=z r(S_b)-\ell_z((K_{b-1})_z+v_b Q_z)$.
+In the band from depth $bz$ to $(b+1)z$ the earlier terms
+reaching the band lie after division in the primitive preceding
+term by purity, the current term gives $v_b Q_z$ and the later
+terms vanish. This gives the first bound. For the other, enlarge
+the sum successively by $\pi_v^{bz}(K_b)_Z$. The cost at step
+$b$ is at most $q_{v,b}$ since the sum just before this step
+already contains $\pi_v^{bz}$ times the denominator of that
+index at depth $Z$. The enlarged sum has the full
+indicated length in each band by purity. Now
+$q_{v,b,z}\uparrow q_{v,b}$ by the length formula.
+\end{proof}
+
+\paragraph{Choice of stages.}
+Work on a finite set $\cS$ as in Lemma~\ref{lem:body}. At
+integer $z$ take $\epsilon_z=1/(10(z+1)^2)$. At fixed $z$ choose
+$T$ and then $R_0$ large enough to have errors at most
+$(z+1)^{-4}$ in the fixed-gap limits above on these places,
+for $y=\pm1$ in the single-pair variations and the first $z$
+tuples of rational variations in an enumeration. Thus $Z\epsilon_z$
+tends to zero and the single-pair errors are $o(\epsilon_z)$.
+The shifts have a common Lipschitz bound, by the number of rows
+for each matrix under the maximum norm. Every fixed variation is
+eventually in the order of jumps of Section~\ref{sec:systems}.
+This verifies all the hypotheses in Section 4 of \compare.
+
+\Needspace{8\baselineskip}
+\ntitle{Arbitrary alphabets and local coefficient rings}\label{sec:letters}
+
+We verify the coefficient and alphabet changes needed to use
+\words\ and \compare. We describe these details also for the
+ordinary tests, since replacing a matrix by one with the same
+nonzero minors need not preserve its value.
+
+\paragraph{Observation and centering.}
+Fix the stage, and use one class of length $n$ words on
+$\Omega$ with each letter count within a bounded distance of
+$n/|\Omega|$. Write $D$ for its size and $D_{gi}$ for the
+sizes of the induced marginal classes of a group. Denote the
+heights of the upper and lower row indices by $h,-h$.
+At a site of raised weight $\xi$ use parameter $s=\sqrt2\,\xi$.
+For a common upper bound $M_0>0$ on the parameters, put
+\[
+  P_s^\pm=(s/\sqrt n,\ \pm\delta s/M_0),\qquad
+  \kappa_s=(|P_s^\pm|-\delta s/M_0)/2,\qquad
+  \eta=\delta+M_0/\sqrt n .
+\]
+An upper column puts the row and word at $(0,h)$, the name
+and word at zero, and reads the letters of parameters at least
+$s$ at $P_s^+$. Opposites use $(0,-h)$ and $P_s^-$. Keep the
+column name at all observation points. When readings are
+successively refined, let $d_s$ be the number of children of
+a part at the refinement at $s$. It is independent of the part,
+since the symmetric group on the $n$ positions acts transitively
+on the word class and preserves the chain of partitions.
+Use the score $\beta-\sum_s\kappa_s\log d_s$, reversing $\beta$
+on the opposite. Numbering the children realizes each word as
+a tuple of digits with independent uniform distributions.
+
+The upper and lower limits are taken in the order
+\begin{equation}\label{eq:limits}
+       n\longrightarrow\mathcal U,\qquad \delta\downarrow0,
+       \qquad h\to\infty,\qquad z\to\infty
+\end{equation}
+on the stages just specified. Ordinary volumes at the first
+three limits mean, on $a$ rows and a class of size $D'$,
+$a(\Pi^*-h\log(aD'))$, where $\Pi^*$ includes the scores and
+zero rows give zero volume.
+
+\paragraph{The ordinary limits.}
+The unrestricted horizontal score corresponding to the
+centering above is
+\[
+          \beta-\sqrt{n/2}\sum_j\xi_j\log q_j .
+\]
+Indeed on unrestricted words an added site gives log size
+$n\log q_j$. For one column the independent digit at $s$ is
+recorded on a triangle. Half its perimeter less the centering
+gives $h$ plus
+$\tfrac12(|(0,h)-P_s^+|-(h-\delta s/M_0))$ per nat.
+The excess after summation is $O(1/h)$ uniformly in $n$ since
+$\log D\le n\log|\Omega|$. This gives the estimates of
+\words, Sections 2--3, for these letters.
+
+For a fixed matrix, a pivot and its inverse give the lower
+bound on the ordinary volumes, and separation of the columns
+at height one gives the upper bound. In the complementary-row
+proof of \words, Proposition 3, at a finite place replace
+the primitive integral rows by a basis of the intersection of
+their $K$-span with $\cO_{K,v}^b$, where $b$ is the number of
+columns. The intersection is saturated and can be completed
+to an invertible matrix over this discrete valuation ring.
+The inverse transpose supplies the complementary rows.
+All changes in this comparison and their inverses are local
+contractions. In particular the conversion of a pair uses the
+same identity matrix as before. To go back to the original
+rows use local Smith reduction after clearing the invertible
+change of rows by a common denominator. In a projected power
+at row frequencies $\theta$ the diagonal adds the corresponding
+weighted sum of its log absolute values. For a trial within
+$1/h$ per copy of either optimum on $a$ rows,
+\[
+       (h-1)(\log a-\Ent(\theta))=O(1),\qquad
+       \Ent(\theta)=-\sum_j\theta_j\log\theta_j ,
+\]
+by moving the row index from height one and counting the strings.
+Consequently the change in total volume is the log absolute
+determinant up to $O(h^{-1/2})$, by Pinsker's inequality.
+That determinant cancels when comparing heights. For $H$ any
+invertible row change is free. This verifies the same
+$O(\eta+h^{-1/2})$ approach to the infinite-height value.
+The bounds are uniform over samples at a fixed $v$ because all
+matrix entries in this calculation have their given valuation
+on $K$.
+
+In the infinite-height comparison use \ang\ and \oneclass\
+as in \words, Corollary 4. In detail the recentered change of
+angle costs $O(\eta)$. One can edit the excess occurrences of
+letters of an unrestricted word to give the prescribed counts,
+uniformly among the choices. The law of the resulting word is
+uniform on the class by permutation symmetry. The expected
+fraction edited is $O(n^{-1/2})$ on the fixed finite alphabet.
+The edit locations and their old and new letters thus have
+entropy $o(n)$. Their coefficient at a nonzero endpoint in the
+conditional entropy bound is $\kappa_s=O(1/(n\delta))$.
+The change in the log counts of readings relative to unrestricted
+words is $O(\log(n+1))$ by the multinomial formula for each
+partition. These arguments use arbitrary finite sets and hold
+for a whole list at once. The integral maps on the word indices
+are permutations, copying and erasing. The comparison therefore
+still applies with the given entries over $K$. With \high\
+or the same height argument for unrestricted words, this proves
+that the ordinary limits are exactly those of
+Section~\ref{sec:systems}, also when expectations are taken
+at each word length before passage to the limit.
+
+\paragraph{The signed comparison.}
+Here is a check of the remaining uses of the coefficients and
+letters in \compare, Theorem 1.
+\begin{enumerate}
+\item On a matched register the two permutations $a,b'$ of
+the positions and the two words $x,y$ satisfy $ax=b'y$.
+There are $(n!)^2$ choices for fixed $x$. An unused lower
+word has an extra symbol of size $(n!)^2/D_{gi}$, an integer
+by transitivity. The conversion in \words, Lemma 2, chooses
+a common intermediate word $ax=b'y$ and numbers the fibers
+of the two permutation maps. The copying cost is computed
+with the same $d_s$ and cancels the centering. The scalar
+comparison there in Section 8 uses the orders of the slots
+and the two choices of column. Its word operations require
+only this conversion, the symmetric group action and the bounds
+on the ordinary volumes.
+\item The size of the product of the marginal classes, including
+the unused part, divided by $D$ has log size $O(\log(n+1))$
+by the same multinomial formula. This is the entire deficit
+used in the covering step in \words, Sections 13--15.
+An arbitrary decomposition of the upper alphabet works because
+it transports a uniformly distributed letter to the product
+of its uniform marginals. The copying estimates there use
+the transitive action on each class and its readings, the
+unique supporting point and the linear bound on $\log D$.
+The orders and selection argument of \comb\ use only the row
+counts. None of these estimates uses a binary alphabet.
+\item The local upper estimate in \compare, Lemma 2, uses
+integral operations on the input lists. In particular $W_0$
+is carried with its given entries, and all cancellations use
+$0,1,-1$. In the signed sum of Sections 15--16 the preliminary
+interleaving of the two sources and the instructions used to
+route the slots are erased at \emph{every} translate. The
+interleaving of the final rows is separate. Its recovery uses
+the original bound on the number of possible row strings.
+The sign of a negative reference is applied once to the
+coefficient. With these conventions both terms cancelling
+on a pair have precisely the same permutation names and
+word slots, and each unused name has the same copies in both
+terms. See also \cancelcheck.
+\end{enumerate}
+
+Thus the proof of that theorem applies with the present data,
+including its estimates with constants depending only on $d,t$
+after the limits. The finite-place bounds use a finite set of
+places at a time. Constants at a fixed place or format that
+entered the height, word and observation estimates above occur
+only in errors going to zero in \eqref{eq:limits}.
+
+\Needspace{8\baselineskip}
+\ntitle{The coefficient tensor and the effect of copying}\label{sec:array}
+
+Use $N=d\lceil h^5\rceil$ and choose $0\in F\subset\KS$ finite
+with $w-W(F)\le(n+1)^{-2}$. Here is the output of the signed
+comparison in our notation. The integral tensor $\cD$ has
+$a'$ upper slots carrying $m$ rows and $k_{gi}$ lower slots
+carrying $d$ rows for each factor. A pattern determines which
+upper slots use $W_0$ and which use each group. For every
+$(g,i)$ it also determines the subset of lower slots matched
+in order to the occurrences of $g$. Take each pattern once,
+with given counts of the ordinary and unused names.
+The coefficients in the row indices are as follows.
+\begin{itemize}
+\item In an ordinary slot the coefficient is the actual column
+$v_b$, including the coordinate vectors in the appended list.
+\item In a group slot and its matching lower slots the coefficient
+is the negative of
+\begin{equation}\label{eq:tensor}
+                  \sum_{\mathbf j}e_{g,\mathbf j}
+                         \otimes\bigotimes_{i=1}^{\ell_g} e_{j_i}.
+\end{equation}
+In particular the tuple $\mathbf j$ is summed, with no copy of
+that tuple among the observation indices.
+\item An unused lower name of either type in row $j$ has
+coefficient $e_j$. Type $0$ uses the opposite reference, type
+$1$ the opposite cut label.
+\end{itemize}
+The observation indices distinguish the pattern, the ordinary
+and unused names, and all word and permutation choices. For
+each choice of the pattern and names the number of these latter
+records is $\exp\bW$, where
+\[
+   \bW=a'\log D+2\sgi k_{gi}\log(n!),\quad
+   b_h=a'h\log(mD)+\sgi k_{gi}h\log(dD_{gi}).
+\]
+This follows from the count on each matched and unused slot
+in Section~\ref{sec:letters}. No observer records an individual
+entry of $v_b$.
+
+For fixed counts the total score is constant, including the
+paired score $-2|P_{M_0}^+|\log(n!)$ per matched register.
+The star on a tensor value below includes this score once.
+Put $\rho_{gi}=c_g/t$,
+$\hb(t)=-t\log t-(1-t)\log(1-t)$ with $0\log0=0$ and
+\[
+                 R_*=m\log m+\sgi(\rho_{gi}-c_g)\log d .
+\]
+In the limits \eqref{eq:limits} the tensor can be chosen
+independently of the local samples, with
+\begin{align}
+  & a'/N\to m,\quad k_{gi}/N\to\rho_{gi}, \notag\\
+  & N^{-1}\#\{g\}\to c_g,\qquad
+              N^{-1}\#\{v_b\}\to d_b,\label{eq:freq}\\
+  & N^{-1}\#\{0,j\}_{gi}\to0,\qquad
+    N^{-1}\#\{1,j\}_{gi}\to \rho_{gi}(1-u_j)/d.\notag
+\end{align}
+The first limit already holds after the height limit at each
+sufficiently late fixed stage. If $P(\cD)$ counts the patterns,
+we have
+\begin{align}
+ \limsup N^{-1}\log P(\cD)
+ &\le\sg c_g\log(m/r_g)+\sgi\rho_{gi}\hb(t)
+                                         +O_{d,t}(c).\label{eq:pat}
+\end{align}
+The geometric lower bound is
+\begin{align}
+ &\liminf N^{-1}\left[H^*(\conF\cD)-b_h-w\bW
+       -N A_H-\sgi k_{gi} f_{H,gi}\right]\notag\\
+ &\hspace{35mm}\ge w\left[R_*-O_{d,t}\big(c\log(1+l)\big)\right].\label{eq:H}
+\end{align}
+In the last line the difference uses the ordinary terms at
+the same finite parameters. We used $\bW/N=O(n\log(n+1))$
+to replace $W(F)$ by $w$.
+
+There is also a local estimate at half height. Lower the absolute
+heights of both row indices to $h/2$, retaining the observations
+and scores. Then
+\begin{equation}\label{eq:half}
+ P_v^*(\cD;h/2)
+  \le b_h/2+(a'/m)A_{P_v,h/2}
+                   +\sgi k_{gi} f_{P_v,gi,h/2}+o(N).
+\end{equation}
+Its positive error per $N$ vanishes through the word and
+observation limits already at fixed $h$, uniformly in the
+sample at $v$. Indeed \compare, Lemma 2, applies to every
+restriction of this format, so it applies to the selected
+counts even though the selection used height $h$.
+
+\Needspace{8\baselineskip}
+\ntitle{One interpolation for all embeddings}\label{sec:inter}
+
+Let $U_\sigma\in\SL_m(\C)$ and $V_\sigma\in\SL_d(\C)$ be
+arbitrary tuples, subject to the conjugation convention.
+They will act at the two row indices, on each upper and each
+lower slot respectively. One cannot apply the desired changes
+to a tensor after copying it in its original basis. Even a
+unitary change can affect such a copy.
+
+\begin{lemma}\label{lem:poly}
+At each $N$ there are $O(N+1)$ pairs $U_j,V_j$ over
+$\cO_K[1/2]$, of determinant one, with all $\sigma U_j,\sigma V_j$
+approaching $U_\sigma,V_\sigma$ uniformly as $N\to\infty$.
+Their entries and inverse entries have denominators dividing
+a common $2^{O(\log(N+1))}$. If $\cD_j$ denotes the tensor
+changed in these row bases, then
+\begin{equation}\label{eq:poly}
+     H^*(\conF\cD)\le \max_j H^*(\conF\cD_j)+O(h\log(N+1)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Over the product $\Kinf$ of the real fields and one complex
+field per conjugate pair write the tuples as fixed products
+of elementary shears $I+x e_i e_k^{\mathsf T}$ with $i\ne k$.
+Use elimination separately, setting $x=0$ on all factors
+other than the one under consideration. A one-dimensional
+list is empty. The diagonal image of $\cO_K$ is a full lattice
+in $\Kinf$. Round the coordinates in an integral basis at step
+$2^{-\lceil\log_2(N+1)\rceil}$ to obtain $x_N$ simultaneously
+approximating all the components, with error $O_K(1/(N+1))$.
+Replace $x$ in every shear by $y x_N$.
+
+At $y=0$ the two products are identities. Every entry of
+the changed array has degree at most $C_0 N$ in $y$, by the
+fixed lengths of the two products and the number of slots.
+The same is true after copying because copying in the specified
+bases is linear on the coefficient array. Interpolate at zero
+from
+\[
+           y_j=1+j\,2^{-\lceil3\log_2(N+1)\rceil},
+                           \qquad 0\le j\le C_0 N ,
+\]
+using an integer $C_0$ large enough. These arguments tend
+uniformly to one. Inverses use the same shears with signs
+reversed and in reverse order, proving the denominator assertion.
+Nonzero interpolation coefficients have geometric value zero.
+The sum costs at most the width of all the points, $O(h)$ in
+the inner limits, times the log number of terms. This proves
+\eqref{eq:poly}, including the common score.
+\end{proof}
+
+\begin{lemma}\label{lem:smith}
+For each $v\in\cS$ and every sample there,
+\begin{align}
+  P_v^*(\cD_j;h)\le P_v^*(\cD;h/2)+b_h/2
+                +O\left(\frac{N\log^2(N+1)}h+h\log(N+1)\right).
+                                                        \label{eq:smith}
+\end{align}
+The constants at fixed format and place are uniform in $j$, the
+word length and the sample.
+\end{lemma}
+
+\begin{proof}
+Use local Smith form of the two matrices. The outside factors
+and their inverses are integral locally and preserve the value.
+For a list on $a$ rows the diagonal log absolute values $b'_j$
+satisfy
+\[
+             \sum_j b'_j=0,\qquad
+             \max_j |b'_j|=O(\ord_v(2)\log(N+1)).
+\]
+Indeed the determinant is one and both directions have the
+denominator bound of Lemma~\ref{lem:poly}. There is no cost
+from a principal generator of a global ideal.
+
+Work after the right changes at half height. Project to row
+counts separately in the upper slots and in each lower list.
+There are polynomially many possibilities in $N$. A list of
+$k'$ slots with row frequencies $\theta$ and word size $D'$
+can be moved to height $h$ at cost at most
+$\tfrac12 k'h(\log D'+\Ent(\theta))$. The diagonal adds
+$k'\sum_j\theta_j b'_j$. Relative to $\tfrac12 k'h\log(aD')$
+the excess is at most
+\[
+ k'\left(\|\theta-\ind/a\|_1\max_j |b'_j|
+           -\tfrac h4\|\theta-\ind/a\|_1^2\right)
+           \le k'\frac{\max_j|b'_j|^2}{h}
+\]
+by Pinsker's inequality. Sum over the lists. Recombining all
+projections costs $O(h\log(N+1))$. This proves \eqref{eq:smith}.
+\end{proof}
+
+\begin{proposition}\label{prop:arch}
+For the stated matrices and the lists of Lemma~\ref{lem:poly},
+\begin{align}
+ 2\sum_{v\in\cS} w_v\sum_b q_{v,b}
+   \le \limsup\max_j
+   \frac{2\archav\log\|\sigma\cD_j\|_{\Fn}-\bW}{N}
+                    -R_*+O_{d,t}\big(c\log(1+l)\big).
+                                                        \label{eq:out}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Choose one $j$ attaining the maximum in \eqref{eq:poly}. Apply
+\eqref{eq:ht} to this $\cD_j$, then \eqref{eq:smith} and
+\eqref{eq:half} at all the indicated places. All errors in the
+two lemmas divided by $N$ disappear as $N=d\lceil h^5\rceil$.
+Subtract the lower bound \eqref{eq:H} divided by $w$.
+The $b_h$ terms cancel because $1/w=2\sum_{v\in\cS}w_v$.
+
+At fixed stage the ordinary terms have their asserted limits
+by Section~\ref{sec:letters}, both at $h$ and at $h/2$.
+Expectation is taken before passage to the word limit.
+The restrictions are chosen geometrically and can be held fixed
+on an ultrafilter set of word lengths at each $h,\delta$ since
+there are finitely many of them. Use $a'/N\to m$ and keep the
+bounded ratios $k_{gi}/N$ unchanged until the terms
+$f_{H,gi}=f_{v,gi}$ cancel by \eqref{eq:low}. This gives
+$2\sum_{v\in\cS} w_v(A_H-A_v)$ on the left. Take the last limit
+by \eqref{eq:ordinary}. The right side in \eqref{eq:out} allows
+the maximum over the interpolation list after averaging the
+embeddings. Only one algebraic tensor has been priced.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The Hermitian contraction of the shared row}\label{sec:norm}
+
+Fix an embedding and suppress its subscript for the moment.
+All columns in this section are evaluated at that embedding.
+For a positive definite Hermitian $d$ by $d$ matrix $P$ take
+\begin{equation}\label{eq:uv}
+  U=\alpha^{1/2}G^{-1/2},\qquad V=\tau^{1/2}\overline P^{\,1/2},
+   \quad \alpha=(\det G)^{1/m},\quad \tau=(\det P)^{-1/d}.
+\end{equation}
+Use the positive square roots. The entrywise conjugation in the
+lower change is important. Both determinants are one.
+
+\paragraph{The contraction.}
+On \eqref{eq:tensor} the squared norm is
+\begin{align}
+  \sum_{\mathbf i,\mathbf j}
+  (U^*U)_{g,\mathbf i;\,g,\mathbf j}
+      \prod_{a=1}^{\ell_g}(V^*V)_{i_a j_a}
+      &=\alpha\tau^{\ell_g} T_P^{\ell_g},&
+       T_P&=\tr(G_0^{-1}P).\label{eq:trace}
+\end{align}
+Indeed the $g$ block of $G^{-1}$ is $(G_0^{-1})^{\otimes\ell_g}$,
+and $\overline P_{ij}=P_{ji}$. The square involves all cross
+terms on the same row. For instance, for
+\[
+  G_0^{-1}=\begin{pmatrix}2&i\\-i&2\end{pmatrix},
+  \qquad P=\begin{pmatrix}2&i\\-i&2\end{pmatrix},
+\]
+the trace is $10$. Omitting the conjugation would give $6$,
+and recording the row separately would give $8$.
+
+An unused lower name in row $j$ has squared norm $\tau P_{jj}$.
+On ordinary additions \eqref{eq:allowed} gives
+$\sum_b a_b^2\|U v_b\|^2\le m\alpha$. Use a common price
+$\epsilon'>0$ on the appended names. They add
+$(\epsilon')^2\tr(U^*U)$ to the latter sum.
+
+For each pattern these computations concern disjoint slots.
+Different ordinary and unused names and different word and
+permutation choices are orthogonal. The same separation holds
+for each interpolated pair. Every individual squared norm for
+that pair has ratio $1+o(1)$ to its limiting value uniformly
+in $j$ of Lemma~\ref{lem:poly}, since there are finitely many
+types at fixed format and each limiting norm is positive.
+There are $O(N)$ slots. Thus the log error divided by $N$
+tends to zero, simultaneously for all the embeddings.
+
+\paragraph{Counting.}
+On the ordinary slots insert the squared prices and take out
+their product with negative exponents according to the given
+counts. Dropping the restrictions in the weighted sum now uses
+the bound $m\alpha+(\epsilon')^2\tr(U^*U)$ at each ordinary
+slot. Send $\epsilon'$ to zero after the limits, since the
+appended frequencies tend to zero. On the unused slots put
+\[
+                   \pi_j=\frac{1-u_j}{d(1-t)} .
+\]
+This is a probability vector. For a factor $(g,i)$ the log
+number of strings of unused names divided by $N$ is at most
+$(\rho_{gi}-c_g)\Ent(\pi)+o(1)$ by the multinomial bound
+and \eqref{eq:freq}. The vanishing type $0$ proportion causes
+no difficulty by entropy continuity.
+
+Use the word count, \eqref{eq:pat} and \eqref{eq:trace}. At
+this embedding the resulting upper bound for
+\[
+    \limsup\max_j N^{-1}(2\log\|\sigma\cD_j\|_{\Fn}-\bW)
+                     +2\sum_b d_b\log a_b
+\]
+is
+\begin{align}
+ &\log\det G+(m-c)\log m+\sg c_g\log(m/r_g)
+                       +\sgi\rho_{gi}\hb(t)\notag\\
+ &\quad+\sgi\left[c_g\log T_P-\frac{\rho_{gi}}d\log\det P
+          +(\rho_{gi}-c_g)\Ent(\pi)
+          +\frac{\rho_{gi}}d\sum_j(1-u_j)\log P_{jj}\right]
+                       +O_{d,t}(c).\label{eq:norm}
+\end{align}
+Indeed there are $m$ upper slots and $\rho_{gi}$ lower slots
+of this factor per $N$ in the limit. Each contributes
+$\log\alpha$ or $\log\tau$ respectively.
+
+\paragraph{The infimum.}
+Subtract $R_*$ in \eqref{eq:norm}. The terms
+$(m-c)\log m+\sg c_g\log(m/r_g)-m\log m$ give
+$-\sgi c_g\log d$. Using $c_g=t\rho_{gi}$, the remaining
+contribution of each factor is $\rho_{gi}\qcal(P)/d$, with
+\[
+ \qcal(P)=-\log\det P+dt\log\frac{T_P}{dt}
+           +\sum_{j:\,u_j<1}(1-u_j)\log\frac{P_{jj}}{1-u_j}.
+\]
+Average the bounds over the embeddings and use
+\eqref{eq:out}. Taking the maximum separately at each embedding
+only increases the upper bound. We obtain
+\begin{align}
+ 2\sum_b\left(\sum_{v\in\cS} w_v q_{v,b}
+               +d_b\archav\log a_{b,\sigma}\right)
+   \le 2L(G)+\sgi\frac{\rho_{gi}}d\,\archav\qcal(P_\sigma)
+                          +O_{d,t}\big(c\log(1+l)\big).
+                                                     \label{eq:cost}
+\end{align}
+
+At each embedding use
+$b\log(x/b)=\inf_{u>0}(ux-b\log u-b)$ for $x>0,b\ge0$,
+with left side zero at $b=0$. Assign $y$ to the trace term
+and $v_j$ to the diagonal terms. Minimize over $P$ using
+\[
+ \inf_{P>0}\big(\tr(AP)-\log\det P\big)
+        =d+\log\det A,\qquad A=yG_0^{-1}+\diag v .
+\]
+The inverse $A^{-1}$ attains this infimum and respects the
+real condition at real embeddings. The constant $d$ cancels.
+The remaining expression
+\[
+       \log\det(yG_0^{-1}+\diag v)
+                 -dt\log y-\sum_j(1-u_j)\log v_j
+\]
+is unchanged by dividing all variables by $y$. Set $y=1$
+and $v_j=1/z_j$. Factoring the determinant gives the infimum
+inside \eqref{eq:C}. The choices can be made independently
+with conjugate matrices at conjugate embeddings. No interior
+minimizer in $z$ is required. Hence after division by two
+each factor contributes $c_g C(E)$. Exhaust the finite places
+using nonnegativity in \eqref{eq:cost}. This proves
+\eqref{eq:power} before normalized repetitions.
+
+\Needspace{8\baselineskip}
+\ntitle{Repetitions and convergence at fixed depth}\label{sec:sym}
+
+For a finite vector $b=(b_j)$ with $b_j\ge0$ and
+$\sum_j b_j^2=1$, the normalized repetition $R_b$ replaces a
+profile by the profile on as many fresh copies of the sites as
+there are entries. On copy $j$ its weights are multiplied by
+$b_j$. Use the same copies for the whole formula and leave the
+thresholds and matrices unchanged. The last construction in
+\xpmod, Section 8, takes a common limit with vectors
+\[
+             b_{N,j}=\left(j\sum_{k=1}^N 1/k\right)^{-1/2},
+                     \qquad 1\le j\le N .
+\]
+Use a separate index for this limit, unrelated to the slot
+parameter of Section~\ref{sec:array}. The resulting matrix
+degrees are invariant under \emph{every} $R_b$.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:power}]
+Repeat the entire problem before taking this last limit. Each
+whole-alphabet permutation is applied diagonally on the copies.
+The result is still an allowed placement. The laws of individual
+cuts, hence $u_j,t,c_g,C(E)$, are unchanged. The constants
+in \eqref{eq:power} and the required minimum length are uniform
+in these repetitions.
+
+At any fixed place and depth the lengths of finite systems on
+the actual cut terms converge in the repetition limit.
+Indeed the rectangular formula in \towerchange, Section 5,
+uses the two degrees of a joint matrix and of its equation
+rows. The single-input error in replacing a cut by the
+clipped label of dilation $T$ at depth $j$ is at most
+\[
+                    \frac{j^2}{2T\sqrt{2\pi V}}
+\]
+for a profile of variance $V>0$. This is independent of the
+repetition, with constants exact at sufficiently large $T$.
+It follows by bounding the extra triangular region of the
+integrated normal tail. The finite operations contract the
+error in each occurrence. The geometric version at depth one
+gives convergence of all the ranks by joint images and their
+equation ranks. Thus $d_b$ converges as well.
+
+At fixed $z$ the expression $\ell_Z(Y_{v,z})$ involves just
+such a finite formula. This uses the primitive product term
+identity on the initial powers, including in the limiting
+system. Apply the upper bound of \eqref{eq:squeeze} in the
+repeated systems to replace their summed indices in
+\eqref{eq:power} by the deficit on a fixed finite set of
+places. Pass to the repetition limit. Then let $z\to\infty$
+using both bounds in \eqref{eq:squeeze} for the limiting
+system. Exhaust the finite places. We did not interchange the
+repetition limit with saturation of arbitrary intermediate images.
+
+If $t=1$ the power blocks are full. Project all ordinary additions
+to the extra zero summands. This leaves their increments and
+indices unchanged, because the other rows are already primitive
+full rows. Their projected prices satisfy \eqref{eq:allowed} for
+the empty part of the covariance. Apply the ordered bound
+of \towerchange, Section 6, starting from zero there, to get
+at most $L$ of this part. Since $r_E C(E)=-L(G_0)$ by sending
+the positive diagonal variables to infinity in \eqref{eq:C},
+this is \eqref{eq:power} with zero error. The same proof applies
+when only empty blocks occur.
+\end{proof}
+
+All ranks and primitive indices in the final system are invariant
+under a common $R_b$. For the indices, apply invariance of the
+degree on each matrix to finite lengths, then take the limits
+giving the true kernel and primitive image as in \towerchange,
+Section 5. This is a calculation with equalities at every fixed
+precision. Equivalently, on the valuation lattices the isometry
+on presentations commutes with the layer limits. It respects
+physical permutations acting diagonally on copies, and takes
+a product on disjoint sites to the product of the repeated
+factors up to renaming.
+
+\Needspace{8\baselineskip}
+\ntitle{Preliminary additive evaluations over the field}\label{sec:pre}
+
+We now prove the passage from Proposition~\ref{prop:power} to
+an exact product at a fixed field. We give the field and symmetry
+details of the two-length argument of \mixed. Normalize a state
+by making the largest eigenvalue among \emph{all} its covariances
+equal to one. The unit is $\mathbf e=(M,1)$.
+
+Call an evaluation preliminary if it has the direct sum,
+normalization, physical permutation, covariance order for $-f$,
+coordinate change and projection properties in
+Theorem~\ref{th:main}. We do not yet require the products,
+the elementary upper prices or the repetition and field identities.
+Scalar scaling as in \eqref{eq:scale} follows by weak approximation
+and covariance order. In detail the image of $K$ is dense in
+$\Kinf$ by taking rational coordinates in a basis. For a tuple
+of positive scalars approximate from within slightly smaller and
+slightly larger open ranges of absolute values and apply
+\eqref{eq:chart}. This also proves continuity in covariance by
+squeezing between scalar multiples.
+
+Write $a(X)=f(X)/r_X$ at positive rank. For integral $g$ on a
+relation $S$ the following bound holds at identity covariance,
+where $\|g\|=\max_\sigma\|\sigma g\|_{\op}$ and
+$\log^+x=\log\max(1,x)$:
+\begin{equation}\label{eq:map}
+ f(S,I)\ge f(S\cap\ker g,I)+f(gS,I)-r(gS)\log^+\|g\|.
+\end{equation}
+Indeed shear $S\oplus0$ to the graph, putting $\epsilon I$ on
+the empty rows. The kernel covariance in \eqref{eq:block}
+is at most $I$ and the image covariance is
+$\epsilon I+gg^*$. Drop the nonnegative index and let
+$\epsilon\downarrow0$, using the identity bound for the
+zero map. The same proof works with a fresh factor on every
+term and its covariance on those rows. The cost is then
+multiplied by its rank.
+
+\begin{lemma}\label{lem:pre}
+Let a normalized elementary state $E$ have $\mathbf e$ as a
+separate summand. For each sufficiently large $n$ put
+$m_n=\lceil n^{3/2}\rceil$. There is a preliminary evaluation
+on all relations generated from the cuts of $E$ in all finite
+placements, lower semicontinuous in rank distance at fixed
+covariance, with
+\[
+           a(E^n)\le n C(E)+O_E(\log(1+n)),\qquad
+           a(E^{m_n})\le m_n C(E)+O_E(\log(1+n)).
+\]
+\end{lemma}
+
+\begin{proof}
+Price the lists $R$ of Proposition~\ref{prop:power} of just
+these two lengths, with arbitrary zero summands, by the right
+side there, taking the error to be a fixed nonnegative multiple
+of $c\log(1+m_n)$. Denote this bound by $p(R)$, retaining the
+displayed list. It adds on concatenation. Placements here include
+an arbitrary common permutation within each whole power after
+padding.
+
+For any state $X$ in the indicated domain let $P(X)$ be the
+supremum of the left side of \eqref{eq:power} over the allowed
+continuations, and put $P_*(X)=\sup_{j\ge1}P(X^{\oplus j})/j$,
+taking copies on the same sites. Separate tests concatenate,
+so the supremum is the limit by superadditivity. The same
+argument gives superadditivity on direct sums. A state of $b$
+rows has the finite lower bound
+$\tfrac12(b-r_X)\log\lambda_{\min}(G)$ using the smallest
+eigenvalue over all embeddings, by taking coordinate columns.
+For a priced list $P_*(R)\le p(R)$.
+
+We spell out the properties of $P_*$ used in the extension
+argument of \base, Sections 3--5. In each property the same
+arbitrary extra summand may be retained.
+\begin{enumerate}
+\item Monotonicity in covariance follows by allowing more tests.
+Under $U\in\GL_b(K)$ the change is $L(UU^*)-I(U,S)$.
+Indeed for integral $U$ replace each $v$ by $Uv$. Its index
+changes by $D(U,S')-D(U,S)$ on passing from $S$ to $S'=S+vM$,
+by \towerchange, Section 7. These differences telescope to
+the asserted expression by the free determinant formula.
+A reverse column can be pulled back after clearing a denominator
+and dividing its prices at infinity by the same integer. The
+corresponding scalar index increment cancels the price adjustment.
+This proves equality, and clearing $U$ gives the general case.
+\item The projection estimate \eqref{eq:block} for $P_*$ holds
+with block diagonal covariance. Adding columns in the kernel
+block produces the same additions to the kernel. At a place
+the quotient of two successive primitive terms by the old
+term and new column projects onto the increment of the actual
+projected lattices. Its kernel is the corresponding quotient
+on the kernel block, by subtracting an old lift and using
+the primitive kernel. Filling the kernel therefore gains its
+test value plus $D(\pi,S)$. The final projected lattice is
+$\Lambda_v(\pi S)$.
+
+For a test mixing the kernel, image and extra summand on
+$j$ copies take $b'+1$ batches of $j$ copies of the original
+system. First separate the kernel in one batch. At each
+successive batch use the test jointly on its kernel, the
+previous separated image and the extra summand of the new
+batch. Finish the unused end terms separately. Each interior
+test gains $jD(\pi,S)$ in addition to its value. This follows
+by the same quotient calculation, projecting away from all
+the rows in which this test adds columns. The covariance
+blocks at every embedding are used once. Dividing by
+$j(b'+1)$ and sending $b'$ to infinity gives the assertion.
+\end{enumerate}
+
+Every state $X$ can consequently be replaced by a priced
+list $R_X$ at finite cost in the sense
+\[
+       P_*(T\oplus X)\le P_*(T\oplus R_X)+c_X\quad\text{for all }T.
+\]
+To see this use a presentation $B(D\cap\ker A)$.
+The graph of each map is obtained by adding empty rows and
+an integral shear. A sufficiently large scalar covariance on
+the inputs dominates the requested block covariance after the
+shear, simultaneously at all embeddings. Apply the projection
+inequality to retain the desired kernel or image, disposing
+of the other term at its coordinate lower bound. This reduces
+the problem to the individual cuts and empty rows. Each
+required cut occurs in a suitable $E^n$, with units in the
+remaining factors. Use an arbitrary placement of that entire
+power to put this coordinate in the desired frame. Enlarge
+its covariance by an integer square, dispose of the unwanted
+rows at the coordinate lower bound and undo the scaling by
+the coordinate identity. All costs are independent of $T$.
+
+It follows that
+\[
+       Q(X)=\sup_R\{P_*(X\oplus R)-p(R)\}
+\]
+over priced lists is finite, with $Q(0_{\rm list})=0$.
+The marginal $Q(T\oplus X)-Q(T)$ is bounded below by
+$P_*(X)$ and above by $p(R_X)+c_X$, by superadditivity and
+grouping respectively. For priced $X$ use the upper bound
+$p(X)$. Average the marginal over direct sums $T$ by a
+translation-invariant mean. Concretely, average over the sums
+of independently chosen multiplicities $0,\ldots,k-1$ of each
+member of a finite set and take a cluster point as the sets
+and $k$ increase. For a listed translation the error is at
+most twice the supremum norm divided by $k$. The average
+is additive by telescoping and retains the preceding
+inequalities. Denote it by $h$.
+
+One has $h(0,G)=L(G)$. The upper bound is the empty price,
+and the lower follows by approaching $G^{1/2}$ by invertible
+$K$-matrices with covariance bounded by $G$, using the
+coordinate identity for $P_*$ and the coordinate lower bound
+at identity. Adding a full row of covariance one leaves
+$P_*$ unchanged in every sum, by dropping the corresponding
+entries of the test columns or inserting zeros. It thus leaves
+$Q$ unchanged. It follows that $h(\mathbf e)=0$.
+
+Subtract $L$ to obtain $f$. It has the coordinate rule, is
+nonnegative at identity and has the displayed upper bounds
+on the two powers. Scalar scaling and continuity follow first
+for $h$ from the coordinate rule and its order, then for $f$.
+This gives the full-state normalization by approximating
+$G^{1/2}$. For a general block projection first eliminate $C$
+by the upper shear with entry $-CJ^{-1}$ when that entry is
+over $K$. Its index on $S$ plus the index of the transformed
+projection is $D(\pi,S)$. Indeed after clearing by $b$ the
+kernel is scaled by $b$ and the projected lattice also by $b$,
+giving the total correction $r(S)\log b$ by the product formula.
+Subtracting the determinant contributions gives
+\eqref{eq:block}. Approximate the shear entry by matrices
+over $K$ and vary $C$ accordingly to conclude by continuity.
+A lower shear with entry $V$ fixes $0\oplus S$ pointwise.
+Apply \eqref{eq:block} to its action on covariance $I\oplus G$.
+This gives $f(S,G)\ge f(S,G+VV^*)$ and then covariance order
+for $-f$ by approximation.
+
+Average over permutation groups of all letters on increasing
+finite site sets. Each finite group acts on this domain,
+since all placements were allowed. The bounds $p(R_X)+c_X$
+can be chosen uniformly along an orbit by moving the
+presentation and its priced list. A cluster point gives
+invariance.
+
+Finally replace $f(S,G)$ by the limit of the infima of
+$f(T,G)$ over $r(S+T)-r(S\cap T)<\epsilon$ as
+$\epsilon\downarrow0$. This is finite by order and scaling,
+and retains the upper bounds. Images and kernels are continuous
+in rank. Each primitive term of depth $u$ is $u$-Lipschitz in
+rank distance. Thus $D(A,S)$ for integral $A$ is lower
+semicontinuous as a supremum of continuous finite deficits,
+and the same holds for $I(A,S)$ by clearing. Taking sequences
+approaching the left side retains \eqref{eq:block} and the
+inequality $f(S,G)\ge f(US,UGU^*)+I(U,S)$, with the reverse
+by the inverse. Projection now gives superadditivity on sums,
+while separate approximating sequences give the other direction.
+All other requirements follow directly, including zero on the
+unit by nonnegativity. This gives the asserted evaluation.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Independent copies and integral coefficient spaces}\label{sec:cells}
+
+We need a lower bound uniform in the preliminary evaluation.
+For a positive-rank state of $d_X$ rows put
+\[
+      \epsilon_X=\frac{d_X}{2r_X}\hb(r_X/d_X).
+\]
+
+\begin{lemma}\label{lem:lower}
+For a lower semicontinuous preliminary evaluation, a normalized
+positive-rank $X$ and any independent positive-rank $Y$,
+\begin{equation}\label{eq:lower}
+                        a(XY)\ge a(Y)-\epsilon_X .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here is the integral step over $K$ in the proof of \mixed,
+Sections 4--5. First take $X$ in one row at identity, of
+rank $t>0$. Use $N$ independent copies $X_i$ disjoint from $Y$.
+Write $X_J=\bigcap_{i\in J}X_i$ and $X_\varnothing=M$.
+Take $J$ random with independent inclusions of probability $t$.
+For increasing coefficient spaces $F(J)\subset K^b$ form
+\[
+                    S(F)=\sum_J F(J)X_J ,
+\]
+where coefficient columns act on the one-row relation.
+For an integral matrix $g$,
+\begin{align}
+ r(S(F))&=\E\dim F(J),&
+ gS(F)&=S(gF),\label{eq:coeff}\\
+ S(F)\cap\ker g&=S(F\cap\ker g),&
+ D(g,S(F))&=\E D_{\rm ord}(g,F(J)).\label{eq:coeff2}
+\end{align}
+The last index uses ordinary coefficient subspaces with the
+local primitive lattices and the same weights $w_v$.
+
+Indeed with the last position separated the sum is
+$A+(B\prc X_N)$ for $A\subseteq B$ obtained on the preceding
+positions. The intersection is $A\prc X_N$. The rank is thus
+$(1-t)r(A)+t r(B)$, proving the rank assertion by induction.
+The image formula is direct and the kernel formula follows by
+inclusion and rank. At depth $j$ use increasing coefficient
+modules $H(J)$ over $\cO_{K,v}/\pi_v^j$. The same induction gives
+\[
+ \ell_j\left(\sum_J H(J)(\Lambda_v X_J)_j\right)
+                    =\E\,\operatorname{length} H(J).
+\]
+For the initial step use local Smith reduction. For the induction
+the last factor imposes the same constraint in all coordinates.
+It distributes over the indicated sums and images and scales
+length by $t$, by \exactfam, Sections 6--8. In detail the
+corresponding inclusion for an image becomes equality by
+subtracting the kernel length, since a kernel condition in the
+first factor simply intersects its cylinder. The same argument
+for a sum uses the intersection of its two summands.
+
+Take $H(J)$ to be the reduction of
+$F(J)\cap\cO_{K,v}^b$. A saturated submodule of these finite
+free rows over the localization has a basis completable there. Its contribution on the left lies in
+the primitive term of $S(F)$. To see this clear the entries of
+a local basis by an element of $\cO_K$ outside $v$, and undo
+that unit at depth $j$. The lengths agree, so the sum fills
+the term. Apply the same formula to $gH(J)$, subtract the result
+from $j r(gS(F))$, take the increasing limit and sum with the
+weights $w_v$. This proves \eqref{eq:coeff2}. No global basis
+of a saturated module over $\cO_K$ has been assumed.
+
+Now let $P\in\GL_N(\Q)$ have every minor on the first $k$ rows
+and any $k$ columns nonzero. Put $D_0=\bigoplus_i X_i$.
+Starting from $S_1=PD_0$, project onto row $j$ in order and
+pass to the kernel $S_{j+1}$, writing $Z_j=\pi_j S_j$.
+For $k=|J|$,
+\begin{align}
+ r(Z_j)&=\Prob(k\ge j), \notag\\
+ I(P,D_0)+\sum_j D(\pi_j,S_j)
+           &=\E\log|\det P_{[k],J}| .\label{eq:minor}
+\end{align}
+Indeed take $F(J)=K^J$ in the coordinate rows and apply
+\eqref{eq:coeff}--\eqref{eq:coeff2} successively, clearing
+a denominator of $P$. For fixed $J$ the first $k$ rows give
+an isomorphism. A basis of the local primitive lattice adapted
+to the successive kernels gives the valuation of its determinant
+as the sum of the initial index and the projection indices.
+Dividing by the denominator gives the signed formula.
+The weighted sum equals the mean log absolute determinant at
+infinity, which here is a single log absolute value since $P$
+is rational.
+
+One can choose $P$ with norm at most $1+1/N$ and
+\[
+           \E\log|\det P_{[k],J}|
+                         \ge -N\hb(t)/2-O(\log(N+1)).
+\]
+For a Haar orthogonal matrix the expected log minor for fixed
+$J$ is $\tfrac12\sum_{j=1}^k(\E\log\chi_j^2-
+\E\log\chi_{N-k+j}^2)$ by orthogonalizing Gaussian columns,
+where $\chi_j^2$ has the chi-square law on $j$ degrees of
+freedom. Jensen bounds its expected log above by $\log j$
+and below by $\log(j-2)$ for $j>2$ using the reciprocal.
+The first two expectations are finite. The lower bound follows
+from $\log\binom Nk\le N\hb(k/N)$ and concavity. Choose a
+matrix with nonzero minors within one of this bound and
+approximate by a rational matrix for the finitely many minors.
+
+Scale $Y=(T,J_0)$ so that $J_0\preceq I$. Apply $P$ to
+the copies, keeping $Y$ throughout. Coordinate change, order,
+successive projections and \eqref{eq:minor} give
+\[
+ N f(XY)\ge\sum_j f(Z_jY)+r_Y\E\log|\det P_{[k],J}|
+                         -Nt r_Y\log(1+1/N).
+\]
+Here $PP^*\otimes J_0\preceq(1+1/N)^2 I\otimes J_0$ at every
+embedding, and \exactfam\ multiplies each index by $r_Y$.
+For $j\le(t-\delta)N$ with $0<\delta<t$ the binomial tail
+tends uniformly to one. The corresponding products are
+subspaces of $T$ at rank distance tending uniformly to zero.
+Use lower semicontinuity at the fixed $Y$ and nonnegativity
+on the remaining terms, then let $N$ increase and $\delta$
+decrease to zero. This proves \eqref{eq:lower} for a single
+row. For identity covariance in more rows apply successive
+coordinate projections, keeping $Y$. The ranks $t_i$ of the
+one-row outputs sum to $r_X$. Drop the nonnegative indices
+and use $\sum_i\hb(t_i)\le d_X\hb(r_X/d_X)$.
+Finally use order in the covariance of $X$ and undo the
+scaling of $Y$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Forcing equality on products}\label{sec:force}
+
+Fix $K$. Use classes of positive-rank states up to row
+permutation, renaming, padding and the permutations in
+Theorem~\ref{th:main}(ii). For the moment omit repetitions.
+The classes form a commutative monoid under fresh products.
+Indeed acting on one factor can be extended by the identity
+on a disjoint second factor, using fresh sites also for the
+padding. Changing a whole factorization by a permutation mixing
+its letters identifies the resulting states. This is compatible
+with adjoining a further disjoint factor. A direct sum is always
+formed on the actual sites before taking a class.
+
+Write $[X]$ for a point mass, $1=[\mathbf e]$ and
+$\delmass{X}=[X]-1$. Multiply finitely supported signed measures
+by convolution, and put $\angl a\nu=\sum_X a(X)\nu(X)$.
+We use the linear argument of \mixed, Sections 6--9, giving
+the details to check its hypotheses for these classes.
+
+A direct sum, coordinate change, order or block inequality
+for $f(X)=r_X a(X)$ is a linear inequality
+$\angl a{\nu_j}\ge b_j$ of total mass zero. Use both signs of
+each equality. We call these the equal-rank inequalities.
+They persist under multiplying $\nu_j$ by any fresh $[Y]$.
+For the projection inequality, for example, the Schur complement
+is tensored with the covariance of $Y$, and both the index and
+all ranks are multiplied by $r_Y$ before division by $r_Y$.
+For coordinate changes use the signed index product. These
+are identities of the geometry by \exactfam\ and \towerchange.
+No product law for $f$ is being used.
+
+\begin{lemma}\label{lem:alt}
+If there is no preliminary evaluation satisfying the elementary
+upper bounds and the product law, then there is a finite identity
+\begin{align}
+  \sum_j\lambda_j\nu_j&=R(u-v)+Z,\qquad
+       Z=\sum_l c_l\delmass{X_l}\delmass{Y_l},\label{eq:sep}\\
+  \beta&:=\sum_j\lambda_j b_j>R\angl C u .\notag
+\end{align}
+Here $\lambda_j,R\ge0$, the $X_l,Y_l$ are normalized, $u$ is a
+probability on normalized elementary states and $v$ a probability
+on one-row states at identity covariance. All measures have
+finite support.
+\end{lemma}
+
+\begin{proof}
+Set $a(\mathbf e)=0$. Require the equal-rank inequalities,
+nonnegativity in one row at identity, the upper bounds on
+normalized elementary states, and
+$\angl a{\delmass X\delmass Y}=0$ on normalized states.
+Projection gives nonnegativity in every arity at identity.
+Use \eqref{eq:scale} and weak approximation to get full-state
+normalization and the product law without normalization.
+The price $C$ scales by the same subtraction of the mean log
+scale, by a change of the diagonal variables. Zero states cost
+zero and are omitted in the measures.
+
+Every coordinate is bounded above and below by consequences
+of finitely many of the linear requirements. For the lower bound
+use scalar integer comparison with identity and projections.
+For the upper bound apply the graph argument of \eqref{eq:map}
+on both matrices of a presentation, retaining just its output
+after discarding nonnegative terms at identity. Use an integer
+square dominating each $I+gg^*$ at the finitely many embeddings
+to do this with finitely many inequalities. Use another common
+scalar bound to reach the given covariance. The individual
+cuts have finite bounds by \eqref{eq:C} at identity.
+
+Compactness of the product of these intervals now gives a
+finite inconsistency, including finite derivations of the bounds
+used. Subtract $a(\mathbf e)$ in the one-sided upper and lower
+requirements and drop the normalization by translation. The
+finite linear alternative gives a nonnegative combination
+contradicting the requirements. Move the upper and lower terms
+and product equalities to the other side. Adjust the two masses
+to agree by the unit at zero cost. This is \eqref{eq:sep},
+using unit probabilities when $R=0$.
+\end{proof}
+
+\paragraph{One elementary state for the finite list.}
+Fix the alleged identity. Take a finite alphabet $\af$ of
+normalized positive-rank states including the supports of
+$u,v$ and the $X_l,Y_l$. Choose integral presentations of these
+states and of all the states in the finitely many equal-rank
+inequalities. Use a finite elementary list $\cE_0$ containing
+the support of $u$, the unit and all positive-rank individual
+cuts needed in these presentations at identity. For extra
+elementary states include also their individual nonzero cuts.
+Adjoin $\cE_0$ to $\af$. Write $D_1$ for the word using each
+member of $\cE_0$ once. Words represent fresh products with
+the list of their letters retained.
+
+Fix $0<\delta<1/4$. Form an elementary direct sum $E$ of
+positive integral numbers of each member of $\cE_0$, so that
+the probability $\mu$ of its summands weighted by rank satisfies
+\[
+           \mu=(1-\delta)u+\delta\rho,\qquad
+                         \rho(X)>0\quad(X\in\cE_0).
+\]
+Choose a strictly positive remainder and round sufficiently
+large multiples of the desired weights divided by the ranks.
+The strict inequalities survive. The unit is a separate summand
+and $E$ is normalized. Apply Lemma~\ref{lem:pre} to $E$ for
+each large $n$. Below $a$ means this preliminary evaluation
+divided by rank. For words set
+\[
+         b(W)=a(W)+\sum_{X\text{ in }W}\epsilon_X .
+\]
+This is nonnegative and increases weakly under appending any
+letter by Lemma~\ref{lem:lower}. Direct sums and distributivity
+give, with independent choices of letters of law $\mu$,
+\begin{equation}\label{eq:mix}
+ \E_{\mu^j} b(W)=a(E^j)+j\angl\epsilon\mu,\qquad
+                         C(E)=\angl C\mu .
+\end{equation}
+The second equality follows by separating the diagonal variables
+on the direct sum. The first uses no equality on product degrees.
+
+\paragraph{Controlling an additional word.}
+There are constants $B\in\Z_{\ge1},C_0\ge0$ depending only on
+the fixed lists and presentations, such that
+\begin{equation}\label{eq:incr}
+ b(WX)\le b(W)+C_0+B\big(b(WD_1)-b(W)\big)
+                                      \qquad(X\in\af).
+\end{equation}
+Indeed, for $S_X=g(D\cap\ker h)$ at identity, apply
+\eqref{eq:map} first to $h$, then to $g$ on the kernel, with
+$W$ throughout. Divide by $r_W$ and subtract the matching
+ranks times $a(W)$. For $\delta_A=a(WA)-a(W)$ this gives
+\[
+ r_X\delta_{(S_X,I)}
+ \le\sum_{U\text{ in }D} r_U\delta_U
+    -\sum_{i=1}^2 r_{V_i}\delta_{V_i}
+    +r_{V_1}\log^+\|h\|+r_X\log^+\|g\| ,
+\]
+where $V_1=hD$, $V_2=D\cap\ker h\cap\ker g$, at identity.
+Omit zero ranks. Each $\delta_{V_i}\ge-\epsilon_{V_i}$,
+and $\delta_U\le b(WD_1)-b(W)$ by monotonicity. The metric
+change costs at most $-\tfrac12\log\lambda_{\min}(G_X)$ per
+rank. This proves \eqref{eq:incr}.
+
+If $W$ has a law on finitely many words and
+$\E b(WD_1^i)\le A$ for $0\le i\le M+Bk$, then for each word
+$V$ of length at most $k$,
+\begin{equation}\label{eq:wait}
+        \E b(WV)\le
+              \left(1+\frac{Bk}{M+1}\right)(A+C_0 k).
+\end{equation}
+For a prefix $V_j$ put $F_j(i)=\E b(WV_jD_1^i)$.
+Sum \eqref{eq:incr} for $i=0,\ldots,l$. The boundary term is
+at most $B F_{j-1}(l+1)$, hence at most the sum of the next
+$B$ terms of this nondecreasing sequence. Thus
+\[
+    \sum_{i=0}^l F_j(i)
+       \le C_0(l+1)+\sum_{i=0}^{l+B}F_{j-1}(i).
+\]
+Iterate from $l=M$ and use monotonicity on the left to get
+\eqref{eq:wait}.
+
+\paragraph{The two estimates.}
+Let $N=\lfloor(1-2\delta)n\rfloor$. For $k_n=o(n)$ and
+$V$ of length at most $k_n$ we claim
+\begin{align}
+  \angl a{[V]u^N}&\le N\angl C u+O(\delta n)+o(n),
+                                                   \label{eq:short}\\
+  s_n:=\max_{\operatorname{length}(V)\le2n} a(V)
+          &=o(n^2).\label{eq:long}
+\end{align}
+The words in both estimates use $\af$. Only the little-oh
+bounds may depend on the mixture.
+
+First draw $n$ letters by reserving slots independently for
+$u$ with probability $1-\delta$, filling the remaining slots
+with law $\rho$. For any $0<c<\delta\min_X\rho(X)$ on
+$\cE_0$, the probability tends to one that at least $N$ slots
+were reserved and that every letter of $\cE_0$ occurs at least
+$\lfloor cn\rfloor$ times in the filled slots. On this event
+keep the first $N$ reserved slots and $i$ complete copies of
+$D_1$ from the filled slots. The letters in those reserved
+slots still have the exact product law $u^N$. By nonnegativity
+and monotonicity of $b$, \eqref{eq:mix} and Lemma~\ref{lem:pre},
+uniformly for $0\le i\le\lfloor cn\rfloor$,
+\begin{align*}
+ \E_{u^N} b(WD_1^i)
+ &\le\frac{n\angl{C+\epsilon}\mu+O_E(\log(1+n))}{1-o(1)}\\
+ &\le N\angl{C+\epsilon}u+O(\delta n)+o(n).
+\end{align*}
+In \eqref{eq:wait} take $M=\lfloor cn/2\rfloor$ and $k=k_n$.
+The factor is $1+o(1)$. Subtract $N\angl\epsilon u$ and drop
+the other nonnegative corrections to get \eqref{eq:short}.
+
+For length $m_n$ the probability tends to one that each letter
+of $\cE_0$ occurs at least $(1+2B)n$ times in the word of law
+$\mu^{m_n}$. The second power bound and \eqref{eq:mix} therefore
+give $b(D_1^i)=O_E(m_n)=o(n^2)$ up to that many copies.
+Use \eqref{eq:wait} with $W$ empty, $M=n$ and $k=2n$. This
+proves \eqref{eq:long}.
+
+\paragraph{Eliminating the product differences.}
+Take one average for each of the $d'$ occurrences of factors in
+the displayed expression for $Z$ in \eqref{eq:sep}. Even two
+occurrences of the same state receive separate averages. Put
+\[
+ P_L=\prod_{\text{occurrences }A}
+          \frac{1+[A]+\cdots+[A]^{L-1}}{L},\qquad
+                   \|P_L Z\|_1\le\frac4{L^2}\sum_l|c_l|.
+\]
+The bound in total variation follows by telescoping twice.
+Choose $L=\lceil n^{1/2}(1+s_n)^{1/4}\rceil$. Then $L=o(n)$
+and $s_n=o(L^2)$.
+
+Multiply the identity by $P_L\sum_{j=0}^{N-1}u^jv^{N-1-j}$.
+Evaluate with $a$. The equal-rank inequalities all hold after
+each translation with a fresh factor. This is why the
+overlaps in their sums have been retained. We obtain
+\[
+ N\beta\le R\angl a{P_L(u^N-v^N)}
+             +\sum_{j=0}^{N-1}\angl a{P_L Z u^j v^{N-1-j}} .
+\]
+The last sum is $o(N)$ by \eqref{eq:long} and nonnegativity
+on normalized states. Its words have length at most $2n$
+eventually. Drop the negative term and apply \eqref{eq:short}
+with $k_n=d'L$. Divide by $N$, let $n$ tend to infinity and
+then let $\delta$ decrease to zero. This contradicts
+$\beta>R\angl C u$.
+
+By Lemma~\ref{lem:alt} there is a preliminary evaluation
+satisfying the exact product identity and all elementary bounds
+at this field. The different preliminary evaluations in the
+contradiction argument never had to agree with one another.
+
+\Needspace{8\baselineskip}
+\ntitle{One evaluation over the algebraic closure}\label{sec:all}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:main}]
+We first obtain the remaining order assertion over $K$,
+following \basic, Section 2. Write $h=f+L$. The determinant
+of a block covariance is the product of those of the second
+block and the Schur complement. Thus \eqref{eq:block} also
+holds for $h$. On $S\oplus M^k$ the value of $h$ depends only
+on the first diagonal block $G$, and equals $h(S,G)$.
+In fact the lower shear eliminating the other entries in its
+block column preserves the relation. When the shear is over $K$,
+its index is zero. After clearing a denominator $b$ the kernel
+on the full rows and the projection on $S$ are both scaled by
+$b$, so the charge is $(k+r(S))\log b$ before subtraction.
+Use continuity for arbitrary shear entries as in
+Section~\ref{sec:pre}. Applying the block inequality to the
+original covariance gives
+\[
+                   h(S,G)\ge h(S,G-CJ^{-1}C^*).
+\]
+Every positive semidefinite difference occurs with $J=I$.
+
+To choose compatible values, use the compactness argument
+of \fordesc, Section 1. Each state over a finite field
+extension of $\Q$ has a common finite interval for its values
+in all larger number fields. Indeed the graph bounds in
+Lemma~\ref{lem:alt} use only the ranks, the prices on the
+individual cuts at identity and the largest and smallest
+metric or matrix bounds of a fixed presentation. They are
+unchanged on extension. The identities, orders and bounds to
+be imposed are closed conditions in a product of such intervals,
+each on just finitely many coordinates. This includes the product
+identity since its coefficients are the given ranks. Each finite
+collection is satisfied by restricting the evaluation just
+proved to exist over the compositum of its fields.
+Equation~\eqref{eq:bc} gives exactly the constants in the
+restricted inequalities. In particular compactness gives one
+evaluation, and the set of all such evaluations is compact
+and convex.
+
+It remains to impose the normalized repetitions. Pullback by
+$R_b$ preserves this compact convex set. Indeed all geometric
+data in the conditions are unchanged by Section~\ref{sec:sym},
+and whole-alphabet permutations lift diagonally. Pullbacks
+commute, since $R_bR_{b'}$ and $R_{b'}R_b$ use the same
+weights $b_i b'_j$ up to permuting whole copies. This includes
+entries equal to zero, which can be treated as padding.
+The pullbacks are continuous affine maps on the compact set.
+Average any evaluation over the first $j$ powers of each
+member of a finite collection of these maps, taking all
+combinations. Each coordinate has a bounded range, so translating
+the average by a listed map changes that coordinate by at most
+the range divided by $j$. A cluster point as the collections
+and $j$ increase is fixed by all repetitions.
+
+Here the average preserves the exact product identity because
+the same repetition acts on all sites and carries fresh factors
+to fresh factors. The arbitrary permutations mixing the factors
+were dealt with \emph{before} solving the product equations.
+\end{proof}
+
+\paragraph{The original column bound, with no error.}
+For a single integral column $v$, suppose $G=G'+a^2vv^*$,
+where the equality is at each embedding and $a_\sigma>0$.
+Put $S'=S+v M$, $d'=r(S')-r(S)$,
+$U=\{y\in M:vy\in S\}$ and let $q$ be the column index.
+On $S\oplus M$ take the covariance and shear
+\[
+ \begin{pmatrix}G&-a^2 v\\-a^2 v^*&a^2\end{pmatrix},
+                     \qquad (x,y)\longmapsto(x+vy,y).
+\]
+The covariance becomes $\diag(G',a^2)$. The shear is integral
+with integral inverse. The projection to the first block has
+index $q$ and kernel $U$ on the second block, of rank $1-d'$.
+Hence the preceding proof gives
+\begin{equation}\label{eq:col}
+ h(S,G)\ge h(S',G')+q+d'\archav\log a_\sigma+ f(U,1).
+\end{equation}
+The last term is nonnegative. Starting at $G+\epsilon I$,
+apply \eqref{eq:col} successively to any list satisfying
+\eqref{eq:allowed}. The final $h$ is zero. Let $\epsilon$
+decrease to zero to get
+\begin{equation}\label{eq:finalord}
+      \sum_b(q_b+d_b\archav\log a_{b,\sigma})
+                         \le L(G)+f(S,G).
+\end{equation}
+For the states of Proposition~\ref{prop:power} this removes
+the error at every length.
+
+More generally replace each power by a fresh product of
+\emph{different} positive-rank elementary states $E_{gi}$,
+possibly over different fields, retaining the permitted
+whole-group permutations, overlaps between groups and zero
+summands. Over any common field we obtain
+\begin{equation}\label{eq:mixfin}
+ \sum_b(q_b+d_b\archav\log a_{b,\sigma})
+ \le L(G)+\sum_g\left(\prod_i r_{E_{gi}}\right)\sum_i C(E_{gi}).
+\end{equation}
+The metric on each group here is the product metric. The
+calculation uses the actual primitive charges of a single list
+on the combined system. In particular there is no assumption
+of independence of the ordinary columns or of separate
+factorizations of those columns.
+
+\Needspace{8\baselineskip}
+\ntitle{Maps and ordinary subspaces}\label{sec:maps}
+
+Here are two useful consequences with all embedding and index
+terms specified. They also check the interface to \rec.
+
+\begin{corollary}\label{cor:map}
+For $B$ over $K$ let $T=BS$, $U=S\cap\ker B$,
+$Z_\sigma=J_\sigma^{-1/2}(\sigma B)G_\sigma^{1/2}$ and set
+\[
+  p_\sigma=
+    \inf_{a>0}\left(r(T)\log a+
+           \tfrac12\tr\log_+(Z_\sigma Z_\sigma^*/a^2)\right),
+              \qquad \log_+ x=\log\max(1,x).
+\]
+The trace uses the given function of the nonnegative eigenvalues.
+Then
+\begin{equation}\label{eq:msharp}
+  f(U,G)+f(T,J)+I(B,S)\le f(S,G)+\archav p_\sigma .
+\end{equation}
+For $B$ of full column rank,
+\begin{equation}\label{eq:induced}
+       f(BS,J)=f(S,(B^*J^{-1}B)^{-1})-I(B,S).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Clear a common integer denominator. Its contribution to
+$p_\sigma$ is the rank of the image times its log, as is the
+adjustment in the index. For integral $B$ use the graph
+argument of \eqref{eq:map} with covariance $G\oplus tJ$
+and keep the index. It gives
+\[
+  f(S,G)\ge f(U,G)+I(B,S)+f(T,tJ+BGB^*).
+\]
+At each embedding enlarge the last covariance to
+$J^{1/2}\max(a^2 I,tI+ZZ^*)J^{1/2}$ by spectral calculus.
+The value of $f$ decreases weakly, while $h$ there is at
+least $h(T,a^2 J)$. Subtract $L$, use the scalar rule, let
+$t\downarrow0$ and take the infimum. This proves
+\eqref{eq:msharp} as in \base, Section 6. It is the sum of
+the largest $r(T)$ log singular values on the right, with
+linear interpolation at fractional ranks, averaged over
+embeddings and added to $f(S,G)$. Indeed minimize in $\log a$
+between consecutive log singular values. The ordinary rank
+of $B$ is at least $r(T)$.
+
+For the second assertion complete the columns to an invertible
+matrix $A$ over $K$ and use \eqref{eq:chart} on $S\oplus0$ with
+covariance $A^{-1}J(A^{-1})^*$. Its index is $I(B,S)$ by
+the definition on the occupied rows. On $S\oplus0$ an upper
+shear removing the off-diagonal entries fixes the subspace
+pointwise and has zero index. As before use approximation
+for the shear. The remaining Schur complement is the inverse
+of the first diagonal block of the inverse covariance, giving
+\eqref{eq:induced}.
+\end{proof}
+
+For $S=M^j$ the last formula reads
+\[
+       f(BM^j,J)=\tfrac12\archav\log\det(B^*J^{-1}B)_\sigma
+                         -I(B,M^j).
+\]
+At an integral $B$ the summand of $I$ at $v$ is $w_v$ times
+the minimum valuation of the nonzero maximal minors, by Smith
+reduction there. Thus the usual primitive determinant is
+recovered even if the image has no global integral basis
+after saturation.
+
+\paragraph{Scope.}
+The construction makes no assertion of uniqueness for $f$.
+The choice of axes in Lemma~\ref{lem:body} is simultaneous
+over the number fields but may depend on the planar input.
+A prescribed direction supporting an entire segment in a
+signed problem needs a separate argument. See \prescribed\
+for the nonnegative case over $\Q$. The relations here have
+finite presentations. There is a genuine obstruction to
+requiring a finite value with the same map inequality on the
+entire rank completion, as shown by \rankfail. None of the
+compactness arguments takes such a completion.
+\end{document}
