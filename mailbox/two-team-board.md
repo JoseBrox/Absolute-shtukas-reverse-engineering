@@ -84,3 +84,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 [AP-007.34x8i block and absolute primitive price audit](AP-007-34x8i-block-and-absolute-price-audit.md): paired checks of the common row detector, all-place determinant ideal, E8 witness and parity-frame construction. Global embedding scope; the native CP397 transfer is still open.
 
 [AP-007.34x8i split-rate audit](AP-007-34x8i-split-rate-audit.md): verified separation and a sharper finite bound for generating lists via interlacing. This does not control the finite integral filling multiplier or restore the original marked geometry.
+
+[AP-007.34x8i integral-swap threshold audit](AP-007-34x8i-swap-threshold-audit.md): verified deterministic threshold five, sharp for the complete stated swap rows, not a sharp obstruction for other frames.
