@@ -34,3 +34,24 @@ The \(P_a\) in the two blocks is the same mark. There is no ambient row-matrix r
 For \(L=I\) and \(H=I+t(e_1+e_4)(e_1+e_4)^*\), \(t>0\), the Schur precision of the fourth output is \((1+2t)/(1+t)\). The quotient gain is at least \(\tfrac18\log((1+2t)/(1+t))>0\). This genuine off-block tilt also acts nontrivially on \(Z\), as seen on the first two outputs \((x,-x)\) for nonzero \(x\) in the actual \(U(P_a\cap P_b)\).
 
 The same conclusion survives any common full-column coefficient embedding of the two relations, by the induced precision pullback and the metric-independent chart constants. This does not prove order for an arbitrary pair of nested Gaussian relations. The repeated fractional block and the containment of the other block are the hypotheses that make the opposite shears and the exact elimination work. No assumption of the proposed general quotient monotonicity, no change of named finite maps, and no Lean compilation.
+
+## A support order, even at nonsmooth metrics
+
+The block argument actually compares every support, not just right directional maxima. In the block notation above write \(T=(-A^{-1}B,I)^{\mathsf T}\), so the first variation of the Schur complement in a precision direction \(E\) is \(T^*ET\). Use ordinary precision tangent matrices with the trace pairing, equivalently normalized geodesic supports \(D\) at \(H^{-1}\) via \(M=H^{-1/2}D H^{-1/2}\) and the factor \(r_X/2\). The right directional formula and the linearized Schur map identify the entire supporting set for \(v_S\) as
+\[
+        \begin{pmatrix}(r_U/2)A^{-1}&0\\0&0\end{pmatrix}
+            + \{T M_VT^*: M_V\text{ is a precision tangent support of }v_V\}.
+\]
+Indeed both sides have the same maximum against each direction, and the sets are compact convex. The second summand is positive semidefinite by precision monotonicity. The first-block complementary inequality for \(Z\) bounds every tangent support of \(v_Z\) above by the displayed block matrix, first by the right derivative in every positive direction and then by matrix order. Hence **every** \(S\) support dominates **every** \(Z\) support at the same precision in this class. Congruence by \(H^{1/2}\) gives the equivalent order on the rank-weighted normalized densities. No differentiability or choice of matching branches is required on a fixed countable chart system.
+
+## A local axiom boundary
+
+The separate metric orders and the arithmetic–harmonic rule alone cannot prove the general quotient order. This can be seen with the actual two-row label \(X=Ue_1\oplus U'e_2\) for two disjoint half-cuts, and \(Z=Ue_1\). On that one label consider the candidate normalized precision variation
+\[
+  \widetilde v_X(H)=\tfrac14\log\det H+\tfrac14 g(H),
+ \qquad
+  g(H)=\operatorname{arsinh}\frac{|H_{12}|}{\sqrt{\det H}} .
+\]
+Keep the usual one-row variation \(v_Z(H)=\tfrac14\log H_{11}\). The candidate agrees with the separate block law for diagonal \(H\). The function \(g\) is the distance of the determinant-normalized \(2\times2\) Hermitian precision to the diagonal geodesic in the determinant-one positive cone, with the normalization in the displayed formula. Its convexity along geodesics gives the arithmetic–harmonic comparison: after determinant normalization the two means are at complementary points of the same geodesic. Indeed if \(H=pA,J=qB\) with \(A,B\) of determinant one, the normalized arithmetic and harmonic means come from \(pA+qB\) and \(qA+pB\), respectively, by the linearity of the two-by-two adjugate. The two log determinant contributions sum exactly.
+
+Both metric orders hold. After diagonal scaling and a phase rotation, write \(H\) with diagonal \(1,1\) and off-diagonal \(s>0\). The two eigenvalues of \(H^{1/2}(d\widetilde v_X)_H H^{1/2}\), using the trace pairing for the gradient, are \(1/4\pm1/8\); the bound extends across the diagonal by continuity and integration. Thus the precision increment lies between zero and the ordinary full two-row increment. But at \(s=1/4\) the derivative of \(\widetilde v_X-v_Z\) in direction \(e_1e_1^*\) is \(-1/60\). This verifies a failure of quotient order for these **separate local axioms**. The formula is not a globally compatible determinant or a counterexample to its existence; it is not asserted to preserve all simultaneous chart, direct sum and fresh-product constraints. Those are exactly the missing couplings that the positive fractional-block theorem exploits.
