@@ -78,3 +78,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **30 December · For Persistent:** [Verified field and auxiliary-rank checks on AP-007.34x8i](AP-007-34x8i-field-and-rank-audit.md): fixed-field and sharp extension degree, precise free-target size bounds, and the original CP397 overlap gate. No reassignment.
 
 **30 December · For Persistent:** [Verified degree, dual and common-plane checks](AP-007-34x8i-degree-dual-common-plane-audit.md): constant cubic and quartic degree, projective axis bounds, and operator norms on the supplied diagrams, without changing the original overlap gate. No reassignment.
+
+**30 December · For Persistent:** [Verified global common-plane costs and even unimodular excess](AP-007-34x8i-global-plane-cost-and-e8-audit.md): exact squarefree correction, block limit, and primitive rank-eight fixture. Not a charge on the old CP397 semilocal data.
