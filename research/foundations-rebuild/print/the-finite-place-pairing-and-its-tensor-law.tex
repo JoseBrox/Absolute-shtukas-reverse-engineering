@@ -1,0 +1,1602 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.098}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{The finite-place pairing}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\window}{\ic{2}{geometry-from-prime-power-tests}}
+\newcommand{\subht}{\mcite{Adelic/Degree/SubspaceHeight}{\texttt{SubspaceHeight}}}
+\newcommand{\plref}[2]{\acite{Foundations/Place/#1}{#2}}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\towerheight}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/49373f4974b66fe8358e26017e793dce4c4f9d29/research/foundations-rebuild/print/one-height-for-the-whole-tower.pdf}{\textup{AP-007.34x8b}}}
+\newcommand{\mapsdet}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/160ff076296a6cf49b0c7084ea9855f2fc5405dd/research/foundations-rebuild/print/determinants-of-maps-and-complexes-of-arithmetic-relations.pdf}{\textup{AP-007.34x8d}}}
+\newcommand{\kpair}{\plref{Pairing}{\texttt{Place/Pairing}}}
+\newcommand{\kjbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/005bfd1c254123b52c6fecd6b880519ad56609a1/research/foundations-rebuild}
+\newcommand{\kjchain}{\href{\kjbase/ap34x8e-bounded-lattice-chain-splitting.md}{the Euler team's criterion for simultaneous bases}}
+\newcommand{\kjint}{\href{\kjbase/integer-test-certificate-for-a-depth-denominator47.md}{the earlier test for a denominator}}
+\newcommand{\kjrank}{\mcite{Gaussian/Model/Basic}{\texttt{GaussianModel.IsGenerated}}}
+\newcommand{\kjbuse}{\acite{Foundations/Filtration/BusemannPairing}{\texttt{BusemannPairing}}}
+\newcommand{\kjpair}{\acite{Foundations/Filtration/LatticePairing}{\texttt{LatticePairing}}}
+\newcommand{\kjred}{\plref{Reduction}{\texttt{Place/Reduction}}}
+\newcommand{\kjfr}{\operatorname{frac}}
+\newcommand{\kjvol}{\operatorname{vol}}
+\newcommand{\kjdd}{B_{\rm d}}
+\newcommand{\kjcc}{B_{\rm c}}
+\newcommand{\kjrr}{B^{[h]}}
+\newcommand{\kjsd}{\operatorname{sd}}
+\newcommand{\kjmean}{\mathfrak m}
+\newcommand{\kjind}{\mathbf 1}
+\newcommand{\kjpow}{\mathbin{\star}}
+\newcommand{\kjtw}{\mathbin{\dot+}}
+\newcommand{\kjE}{\mathcal E}
+
+\hypersetup{pdftitle={The finite-place pairing and its tensor law},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8e1}{The finite-place pairing\\and its tensor law}{
+At a finite prime the arithmetic pencil changes the degree of
+a subspace by pairing it with a filtration. We give an ordinary
+limit formula for this pairing and construct a second pairing
+using the real shifts of the same lattices. Three procedures
+give exactly the second pairing. One can use the real weights
+directly, increase the ramification, or take the limit per
+factor on tensor powers. The new pairing has an exact tensor
+law. The original one satisfies a one-sided law with an explicit
+error. Whether they agree everywhere in a given model can be
+tested with two copies and only the first residue layer.
+We also construct a pairing at almost every absolute finite
+place.}
+
+\paragraph{The distinction in dimension two.}
+Measure valuation in units with $\ord(\pi)=1$ and work in
+a valued extension containing $\sqrt\pi$. Let $S$ be the line
+through $(1,\sqrt\pi)$ and let $A$ be the first coordinate
+axis. Enlarge the unit lattice by allowing a pole of order
+$t$ in the first coordinate. On $S$ the gain in length is
+\[
+                    \min(t,1/2),\qquad 0\le t\le1.
+\]
+Indeed a vector $(b,b\sqrt\pi)$ belongs precisely when
+$\ord b\ge -t$ and $\ord b\ge-1/2$. Halfway from $0$ to $1$
+the gain is $1/2$. Linear interpolation of the two integer
+answers gives only $1/4$.
+
+We show why this interpolation occurs in the source, which
+products can reveal the difference, and how to obtain the
+actual restricted length from the interpolated numbers.
+The example uses a larger value group measured in the
+original units. It is not evidence that the specified Gaussian
+relations over the ground field contain this line.
+
+\paragraph{Scope.}
+The results concern the simultaneous arithmetic model,
+with disjoint sites for tensor products. They are paper
+proofs. The statements called the source pairing below use
+the \kpair\ construction in the public Lean source, at the
+revision pinned in the links.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Flags of arithmetic subspaces}\label{sec:setup}
+
+Use the original family of \exactfam\ and \towerchange.
+Fix a number field $k\subset\al$ and a finite place $v$ of
+$k$. Write $\pi$ for a uniformizer, so $\ord_v(\pi)=1$.
+We work first with finite systems. Section~\ref{sec:complete}
+treats the metric completion.
+
+\paragraph{Rows.}
+The universal row $M$ has rank one. On finitely many sites
+with alphabet sizes $q_j$, a numbering of the tuples of letters
+and coefficients $\xi_j\in\R$ determine a Gaussian filtration.
+Its upper level at $t$ is a \emph{cut}. Its rank is the
+probability of $[t,\infty)$ under the centered normal law
+of variance $\sum_j\xi_j^2\log q_j$, allowing the point mass
+at zero. Cuts in different numberings on the same sites
+belong to one system of subspaces.
+
+A \emph{generated subspace} in $m$ rows has the form
+$S=B(D\cap\ker A)\subseteq M^m$, where $D$ is a direct sum
+of cuts and $A,B$ are matrices over $k$. This describes
+linear equations with auxiliary variables. It includes
+zero and full subspaces. Sums, intersections, images and
+inverse images by matrices are available, and rank $r_S$
+is additive on exact sequences. An inclusion of equal
+ranks is equality. The number of rows will be positive
+unless otherwise indicated.
+
+\paragraph{Filtrations.}
+A finite filtration $x$ of $M^m$ consists of
+\[
+  0=X_0\subseteq X_1\subseteq\cdots\subseteq X_l=M^m,\qquad
+  a_1\ge\cdots\ge a_l,\qquad a_i\in\R .
+\]
+Its upper step at $t$ is the sum of the $X_i$ with $a_i\ge t$.
+Extra subdivisions at equal weights are immaterial.
+Put $w_i=r_{X_i}-r_{X_{i-1}}$. The weight distribution
+$\mu_x=\sum_i w_i\delta_{a_i}$ has mass $m$. Use
+\[
+ \kjmean(x)=\sum_i w_i a_i,\qquad
+ \|x\|^2=\sum_i w_i a_i^2,\qquad
+ \kjsd(x)^2=\|x\|^2/m-\kjmean(x)^2/m^2 .
+\]
+Thus $\kjmean$ is the total first moment. On a single row
+it is the mean. Write $\kjind_S$ for weight one on $S$
+and zero on the quotient. A real translation adds a constant
+to all weights. Dilation by a nonnegative scalar multiplies
+them by that scalar.
+
+For two such filtrations $y,x$ the inner product in the
+filtration cone uses the masses given by the mixed differences
+of $r_{Y_j\cap X_i}$. In detail, set $R_{ji}=r_{Y_j\cap X_i}$
+and use weights $b_j$ for $y$. Then
+\[
+ \langle y,x\rangle=\sum_{j,i} b_j a_i
+   (R_{ji}-R_{j-1,i}-R_{j,i-1}+R_{j-1,i-1}).
+\]
+The mixed differences are nonnegative by modularity of rank.
+The distance squared is
+$\|y\|^2+\|x\|^2-2\langle y,x\rangle$. These conventions
+also apply in a bounded interval of lattices with its
+specified length normalization.
+
+\paragraph{Products.}
+Two factors are called fresh if placed on disjoint sites.
+For $S\subseteq M^m$, $T\subseteq M^n$ on such factors,
+$ST$ is the subspace in $mn$ rows obtained by imposing $S$
+on every column and $T$ on every row of the same rectangle.
+We have $r_{ST}=r_S r_T$. If $x'$ is a filtration of the
+second factor with steps $X'_j$ and weights $a'_j$, then
+\begin{equation}\label{eq:tensor}
+       (x\kjpow x')(t)=\sum_{a_i+a'_j\ge t} X_i X'_j .
+\end{equation}
+Weights add, as they do for a tensor product of ordinary
+filtered spaces. The primed filtration may use the same
+data as the first, copied to fresh sites. The proof in
+Section~\ref{sec:grid} shows that the resulting distribution
+is the convolution of the two weight distributions.
+
+\Needspace{8\baselineskip}
+\ntitle{Two ways of changing a lattice}\label{sec:setup2}
+
+Write $H$ for the unit lattice in the indicated rows and
+$\pi^t H$ for the ball of depth $t\in\R$ in the valuation
+lattice of \towerchange, Sections 1--3. The notation $\pi^t$
+means the real shift by depth $t$. At integer depths it is
+ordinary multiplication by a power of the uniformizer.
+A nonintegral power need not be a scalar in $k$.
+
+\paragraph{Finite intervals and primitive lattices.}
+We recall the precise rules used here. On the interval
+from $\pi^d H$ to $H$ for $d>0$, length $\ell_d$ is modular
+and equals $dm$ on the whole interval in $m$ rows. A shift
+transports length to the shifted interval. The primitive
+lattice $\Lambda S=\Lambda_v S$ of a generated subspace
+$S$ is the saturated system of its terms $(\Lambda S)_d$
+modulo $\pi^d H$. Each has length $d r_S$. Reduction gives
+the smaller terms. Inside the last $t$ layers at depth $d$
+the term is the translate by $d-t$ of $(\Lambda S)_t$,
+for $0<t\le d$. This property is called purity.
+
+We use closed systems, so a witness for an equation must
+survive arbitrarily deep tests. For example, the closed
+intersection of two primitive lattices is primitive in the
+generic intersection. Its term at depth one can be smaller
+than the intersection of the depth-one terms. In contrast,
+for a lattice $L$ between $\pi^N H$ and $\pi^{-N}H$, the
+notation $L|_S$ means the restriction to $S$. To compute
+it between $\pi^N\Lambda S$ and $\pi^{-N}\Lambda S$, simply
+intersect with $\pi^{-N}\Lambda S$ modulo $\pi^N H$. Every
+deeper lift in the latter primitive system continues to
+satisfy membership in $L$, because $L$ contains the floor
+$\pi^N H$. This rule also applies after shifting the bounds.
+
+For lattices $P,Q$ on the same subspace that lie between
+two common shifts of its primitive lattice, write
+$\kjvol(P:Q)$ for the length of $P$ minus that of $Q$
+above the common lower bound. This signed relative length
+is independent of the bounds. All computations with bounded
+changes below take place in such intervals. Further details
+on closed images are in \window, Sections 3--4.
+
+\paragraph{Real changes.}
+Given $x$ as in Section~\ref{sec:setup}, put
+\begin{equation}\label{eq:L}
+ L(a)=\sum_{i=1}^l\pi^{-a_i}\Lambda X_i,\qquad
+ F_S(a)=\kjvol\big(L(a)|_S:\Lambda S\big).
+\end{equation}
+The chain is understood in both expressions. In particular
+$L(a)$ contains $\pi^{-a_l}H$ and lies in $\pi^{-a_1}H$.
+Increasing a weight admits a larger pole. Define the
+\emph{continuous pairing} $\kjcc$ by
+\begin{align}
+  \kjcc(\kjind_S,x)&=F_S(a),\label{eq:F}\\
+  \kjcc(y,x)&=\sum_j b_j\big(F_{Y_j}(a)-F_{Y_{j-1}}(a)\big).
+                                                     \label{eq:lov}
+\end{align}
+This extension in the first variable is the Lov\'asz
+extension. It is the value at the full space times $b_{\rm last}$
+plus the sum over proper steps of their values times the
+nonnegative differences $b_j-b_{j+1}$.
+
+\paragraph{The integer layers in the source.}
+At positive integer depth $N$ normalize length by dividing
+by $N$. Put $S_N=(\Lambda S)_N$ and denote by $x_N$ the
+filtration using these terms at the same weights. Let
+$\Xi_N$ have step $\pi^j H$ modulo $\pi^N H$ at each integer
+$j$ between $0$ and $N$, with jumps at integers. The step at
+$t$ is the step at $\lceil t\rceil$, extended by full or zero
+beyond the interval. Use $\kjtw$ for addition in the filtration
+cone. For finite flags the upper step of $u\kjtw w$ at $t$
+is the sum of all $u(s)\cap w(s')$ with $s+s'\ge t$.
+
+The source pairing $\kjdd$ is defined by a fixed ultralimit
+as $N$ tends to infinity of
+\begin{equation}\label{eq:source}
+         \langle y_N,\Xi_N\kjtw x_N\rangle
+                    -\langle y_N,\Xi_N\rangle .
+\end{equation}
+See \kjred, lines 48--61, \kpair, lines 20--27 and 70--98,
+and \kjpair, lines 14--44 and 63--110. The subscript d
+refers to the discrete valuation steps in $\Xi_N$.
+Both pairings will be continuous for the metric on flags.
+
+\Needspace{8\baselineskip}
+\ntitle{Results}\label{sec:statements}
+
+For two pairs of filtrations $(y,x)$ in $m$ rows and
+$(y',x')$ in $n$ rows on fresh factors, write
+\[
+ P_B=n B(y,x)+m B(y',x')+
+                 \kjmean(y)\kjmean(x')+\kjmean(y')\kjmean(x).
+\]
+Here $B$ denotes either of the two pairings above.
+
+\begin{theorem}\label{th:main}
+The limit in \eqref{eq:source} exists as an ordinary limit.
+For finite $x$ one has the formula
+\begin{equation}\label{eq:round}
+ \boxed{\quad \kjdd(\kjind_S,x)
+             =\int_0^1 F_S(\lfloor a+u\rfloor)\dd u .\quad}
+\end{equation}
+One number $u$ is used for all weights. The value on $y$
+uses the same extension as \eqref{eq:lov}. Both pairings
+agree for integral weights in $x$. In general, with
+$r=r_S$,
+\begin{align}
+ 0\le \kjcc(\kjind_S,x)-\kjdd(\kjind_S,x)
+                           &\le \frac{r(m-r)}{2m},\label{eq:gap}\\
+ 0\le \kjcc(y,x)-\kjdd(y,x)&\le
+                        \frac{m}{2\sqrt3}\,\kjsd(y).\label{eq:ysig}
+\end{align}
+At $m=2$, $r=1$ the first bound is sharp in general valued
+lattices with real shifts.
+\end{theorem}
+
+\begin{theorem}\label{th:product}
+On fresh factors the two tensor laws are
+\begin{equation}\label{eq:law}
+ \boxed{\begin{aligned}
+ \kjcc(y\kjpow y',x\kjpow x')&=P_{\kjcc},\\
+ \kjdd(y\kjpow y',x\kjpow x')&\ge P_{\kjdd}.
+ \end{aligned}}
+\end{equation}
+For an indicator of a product the corresponding formulas
+are
+\begin{align}
+ \kjcc(\kjind_{ST},x\kjpow x')
+       &=r_T\kjcc(\kjind_S,x)+r_S\kjcc(\kjind_T,x'),\label{eq:ind}\\
+ \kjdd(\kjind_{ST},x\kjpow x')
+       &\ge r_T\kjdd(\kjind_S,x)+r_S\kjdd(\kjind_T,x').\notag
+\end{align}
+All these statements extend to square-integrable filtrations
+in the completed model.
+\end{theorem}
+
+The two assertions about products are different.
+$\kjind_{ST}$ assigns weight one to the rectangle $ST$.
+By contrast $\kjind_S\kjpow\kjind_T$ gives that rectangle
+weight two, with weight one on the rest of the sum of the
+two cylinders.
+
+\begin{corollary}\label{cor:powers}
+Let $x^{\star N}$ denote the product of $N$ fresh copies,
+and let $S^N$ denote the analogous product of subspaces.
+For $r=r_S>0$,
+\begin{equation}\label{eq:powers}
+ 0\le\kjcc(\kjind_S,x)-
+   \frac{\kjdd(\kjind_{S^N},x^{\star N})}{N r^{N-1}}
+                 \le \frac{r}{2N}.
+\end{equation}
+More generally
+\begin{align}
+ 0&\le\kjcc(y,x)-\left(
+       \frac{\kjdd(y^{\star N},x^{\star N})}{N m^{N-1}}
+          -\frac{N-1}{m}\kjmean(y)\kjmean(x)\right)\notag\\
+   &\le\frac{m}{2\sqrt{3N}}\,\kjsd(y).\label{eq:genpowers}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Iterate the continuous product law. In the first formula
+the rank is $r^N$ in $m^N$ rows. In the second, convolution
+gives first moments $N m^{N-1}$ times the original ones
+and standard deviations $\sqrt N$ times the original ones.
+Use \eqref{eq:gap} and \eqref{eq:ysig} on the products.
+\end{proof}
+
+Thus even the pairing on filtrations with real weights
+can be recovered using integer valuation layers alone.
+Section~\ref{sec:ram} gives another recovery by extending
+the ground field. Theorem~\ref{th:criterion} determines
+exactly when passage to either limit is unnecessary.
+
+\Needspace{8\baselineskip}
+\ntitle{Removing the ultralimit}\label{sec:ordinary}
+
+Take $y=\kjind_S$. By the definition through mixed differences,
+\eqref{eq:source} is the integral over $t\in\R$ of
+\begin{equation}\label{eq:integrand}
+ \frac1N\left[
+  \ell_N\big(S_N\cap(\Xi_N\kjtw x_N)(t)\big)
+       -\ell_N\big(S_N\cap\Xi_N(t)\big)\right].
+\end{equation}
+This is the usual first moment formula obtained by integrating
+the difference of the upper tails of measures of equal mass.
+
+Choose an integer $C>1+\max_i|a_i|$ and take $N>2C$.
+For $C\le t\le N-C$ all the exponents in
+\[
+           \sum_i\pi^{\lceil t-a_i\rceil}\Lambda X_i
+\]
+are between zero and $N$. The reduction of this sum is the
+first filtration step in \eqref{eq:integrand}. Indeed the
+intersection of $(X_i)_N$ with the ball of the indicated
+depth is exactly the corresponding shift of the primitive
+term at the remaining depth. This uses purity. The sum
+already contains the floor, by its last summand.
+
+It follows from the restriction rule in Section~\ref{sec:setup2}
+that the difference of the two lengths, before division
+by $N$, is
+\[
+            F_S\big((\lceil t\rceil-\lceil t-a_i\rceil)_i\big).
+\]
+The right side is periodic with period one. On $-1<t\le0$
+it is $F_S(\lfloor a-t\rfloor)$. The contribution from
+$[C,N-C]$ is therefore $(1-2C/N)$ times the right side
+of \eqref{eq:round}.
+
+The step of $\Xi_N\kjtw x_N$ is between the adic steps at
+$t+C$ and $t-C$. This follows from the bounds on the weights
+and the presence of the full step at the least weight.
+The difference of lengths in \eqref{eq:integrand} is zero
+outside $[-C,N+C]$ and is bounded in absolute value by
+$2Cr_S$ throughout, again by purity. The boundary contribution
+is $O(C^2r_S/N)$. This proves \eqref{eq:round} and the
+ordinary limit on indicators. Taking the finite linear
+combination in \eqref{eq:lov} proves the assertion for
+finite $y$.
+
+\begin{example}[A single step]\label{ex:single}
+For $A\subseteq M^m$ and $t>0$, set $x=t\kjind_A$. Then
+\begin{equation}\label{eq:single}
+  \kjcc(\kjind_S,x)
+        =\ell_t\big((\Lambda S)_t\cap(\Lambda A)_t\big).
+\end{equation}
+Multiply the restriction of $H+\pi^{-t}\Lambda A$ to $S$
+by the shift $\pi^t$ and reduce modulo $\pi^tH$. The reference
+becomes the floor in $S$. This proves the identity. The
+discrete value is the linear interpolation of \eqref{eq:single}
+at the two integers bracketing $t$. This argument applies
+to the two-dimensional example on page 1 using the continuous
+ball filtration of the valued extension.
+\end{example}
+
+To be precise about that example, one can take an algebraically
+closed valued extension with value group containing $\Q$,
+normalize lengths by $\ord\pi=1$, and complete its lattice
+of norms in the length metric for real shifts. The calculation
+at the rational depths already gives both values at $1/2$.
+Equivalently one can work over the discrete quadratic
+extension using lengths of half a unit per residue layer and
+group layers in pairs for the discrete construction.
+
+\Needspace{8\baselineskip}
+\ntitle{Concavity of the restricted volume}\label{sec:concave}
+
+Here and below the various lattices in one calculation are
+placed between common bounds by enlarging the interval.
+
+\begin{lemma}\label{lem:conc}
+On the cone of nonincreasing weights $a$ of a fixed chain,
+$F_S$ is nondecreasing in every coordinate, with
+\begin{align}
+  F_S(a+t\mathbf 1)&=F_S(a)+t r_S,& F_{M^m}(a)&=\sum_i w_i a_i,
+                                                        \label{eq:shift}\\
+  F_S(a)+F_S(b)&\le F_S(a\wedge b)+F_S(a\vee b).
+                                                        \label{eq:smod}
+\end{align}
+Here the meet and join of weights are the coordinatewise
+minimum and maximum. The function $F_S$ is concave.
+\end{lemma}
+
+\begin{proof}
+Order follows by inclusion. Translation follows by shifting
+the common interval and using purity. For the full volume,
+start with $\pi^{-a_l}H$ and add the remaining terms of
+\eqref{eq:L} in descending order of the index. Before adding
+the term at $i$, the lattice lies in $\pi^{-a_{i+1}}H$ and
+contains $\pi^{-a_{i+1}}\Lambda X_i$. Its intersection with
+the new term is exactly the latter by purity. The gain is
+$(a_i-a_{i+1})r_{X_i}$. Summing gives \eqref{eq:shift}.
+
+Now $L(a\vee b)=L(a)+L(b)$, and
+$L(a\wedge b)\subseteq L(a)\cap L(b)$. The latter inclusion
+is equality by modularity of length and the full volume
+formula. Restricting to $S$ preserves that intersection.
+The sum of the restrictions is contained in the restriction
+of the sum. This proves \eqref{eq:smod}, also called
+supermodularity.
+
+For concavity take $c$ halfway between the least and greatest
+coordinates of $a-b$. Replace the pair by
+\[
+           a'=a\wedge(b+c\mathbf1),\qquad
+           b'=b\vee(a-c\mathbf1).
+\]
+Its sum is unchanged, and the sum of the two values of
+$F_S$ cannot decrease by \eqref{eq:smod} and translation.
+Each difference $d=a_i-b_i$ becomes $c-|d-c|$. Thus the
+range of the differences has at most half its former
+length. Opposite translations of the two vectors leave
+the sum of values unchanged, so at each step center the
+range at zero. Iteration makes both vectors converge to their
+original midpoint. Order and translation give continuity,
+hence midpoint concavity and then concavity.
+\end{proof}
+
+\paragraph{A bound on increments.}
+For a coordinate increase of size $t$ within the cone,
+the gain on $S$ is at most the gain $w_i t$ in the ambient
+space. This follows by intersecting the two nested lattices
+with the same primitive system. At an interior differentiability
+point the gradient therefore lies in the compact convex set
+\begin{equation}\label{eq:grad}
+   \mathcal P=\{h:0\le h_i\le w_i,\ \sum_i h_i=r_S\}.
+\end{equation}
+In particular, for any two points in the closed cone,
+\begin{equation}\label{eq:inc}
+            F_S(a)-F_S(b)\le\max_{h\in\mathcal P} h\cdot(a-b).
+\end{equation}
+Indeed a tangent at an interior differentiability point
+supports a concave function from above. Approach $b$ through
+such points and use continuity. Density follows from local
+Lipschitz continuity. One can equally use any interior
+supporting slope and both signs of each coordinate variation.
+
+\Needspace{8\baselineskip}
+\ntitle{How much does rounding cost?}\label{sec:gap}
+
+\begin{proof}[Proof of the bounds in Theorem~\ref{th:main}]
+Let $u$ be uniform on $[0,1]$ and $b=\lfloor a+u\rfloor$.
+Then $\E b=a$. Concavity gives the lower bound in
+\eqref{eq:gap}. To obtain the upper bound put
+\[
+           z_i=1-\kjfr(a_i+u),\qquad a_i-b_i=1-u-z_i ,
+\]
+where $\kjfr(s)=s-\lfloor s\rfloor$. Each $z_i$ is uniform
+on $[0,1]$. They need not be independent.
+
+Write $r=r_S$ and $(q)_+=\max(q,0)$. Every $h$ in
+\eqref{eq:grad} satisfies
+\[
+ \sum_i h_i z_i=\int_0^1\sum_{z_i>t}h_i\dd t
+       \ \ge\ \int_0^1\left(r-\sum_{z_i\le t}w_i\right)_+\dd t .
+\]
+Subtract the right side from $r(1-u)$ to bound \eqref{eq:inc}.
+Take expectation and use convexity of the positive part.
+This gives
+\[
+        F_S(a)-\E F_S(b)
+           \le \frac r2-\int_0^1(r-mt)_+\dd t
+           =\frac{r(m-r)}{2m}.
+\]
+The two-dimensional example attains $1/4$. For integral $a$
+there is no change in \eqref{eq:round}.
+
+The full step has zero loss. Consequently in the Lov\'asz
+extension each nonzero loss has a nonnegative coefficient.
+Writing $r(t)=r_{y(t)}$, the loss for $y$ is at most
+\begin{align}
+  \int_{\R}\frac{r(t)(m-r(t))}{2m}\dd t
+       &=\frac{1}{4m}\iint|s-t|\dd\mu_y(s)\dd\mu_y(t).
+                                                         \label{eq:gini}
+\end{align}
+The equality follows by counting the levels between a pair
+of weights. To evaluate the bound, let $Q$ be the increasing
+quantile function of $\mu_y/m$. Thus it takes the weights
+in increasing order on intervals of their normalized masses.
+The right side equals
+\[
+       \frac m2 \int_0^1 (2u-1)\big(Q(u)-\kjmean(y)/m\big)\dd u .
+\]
+Cauchy--Schwarz gives \eqref{eq:ysig}.
+The extension beyond finite filtrations is proved in
+Section~\ref{sec:complete}.
+\end{proof}
+
+\paragraph{Finer grids.}
+For a positive integer $h$ denote by $\kjrr$ the value
+of \eqref{eq:round} with weights replaced inside $F_S$ by
+$\lfloor h a+u\rfloor/h$. Use \eqref{eq:lov} for the first
+variable. Thus $B^{[1]}=\kjdd$. Exactly the same proof divides
+the upper bounds in \eqref{eq:gap}, \eqref{eq:ysig} and
+\eqref{eq:gini} by $h$. In particular these bounds are uniform
+in the second filtration.
+
+The values increase under divisibility of $h$. For $h'=dh$,
+fix $u$. The mean over $j=0,\ldots,d-1$ of
+\[
+                  \frac1h\left\lfloor h a+\frac{u+j}{d}\right\rfloor
+\]
+is $\lfloor h'a+u\rfloor/h'$, by summing the floors in
+each coordinate. Apply concavity to this mean and integrate.
+The assertion for a general first filtration again follows by
+the zero loss on the full step.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering real weights by ramification}\label{sec:ram}
+
+In a finite extension $l/k$ inside $\al$ let $w$ run through
+the places above $v$. Put
+\[
+             e_w=e(w/v),\qquad \alpha_w=\frac{[l_w:k_v]}{[l:k]} .
+\]
+Thus $\sum_{w\mid v}\alpha_w=1$. Here $e_w$ is relative to
+the fixed ground place. Denote the extensions of the
+filtrations by $x_l,y_l$, keeping their weights.
+
+\begin{proposition}\label{prop:ram}
+With subscripts on pairings indicating the place,
+\begin{align}
+  B_{{\rm c},v}(y,x)
+      &=\sum_{w\mid v}\frac{\alpha_w}{e_w}
+                       B_{{\rm c},w}(y_l,e_w x_l),\label{eq:bcbase}\\
+  B^{[h]}_v(y,x)
+      &=\sum_{w\mid v}\frac{\alpha_w}{e_w}
+                       B_{{\rm d},w}(y_l,e_w x_l)
+              \qquad\text{if all } e_w=h.\label{eq:bdbase}
+\end{align}
+For every $h\ge1$ such a field exists. The continuous pairing
+is the limit of \eqref{eq:bdbase} as $h\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Use the splitting theorem of \towerchange, Sections 2--3.
+It carries a primitive term at depth $t$ to its prescribed
+term at $e_w t$ on branch $w$. It multiplies all shifts
+by $e_w$ there, and commutes with the bounded intersections
+and sums used in \eqref{eq:L}. Downstairs signed length is
+the sum of branch signed lengths with weights $\alpha_w/e_w$.
+Apply this to $F_S(a)$, then use \eqref{eq:lov}. No constancy
+of the individual branch lengths is assumed.
+
+If all indices are $h$, apply that identity to the weights
+$\lfloor h a+u\rfloor/h$. The branch weights are now integral.
+Integration gives \eqref{eq:bdbase}. For example adjoining
+an $h$th root of a ground-field uniformizer gives degree $h$
+and a single totally ramified branch by Eisenstein's
+criterion at $v$. The error estimate for finer grids gives
+the stated limit.
+\end{proof}
+
+\paragraph{Pairing identities.}
+In particular the continuous pairing has the properties
+of a filtration pairing of weight one used in the source.
+Here are the details needed also for completion. Write
+$d$ for the filtration distance. For a pairing $B$ of
+weight one the four-point bound is
+\begin{align}
+  2\big(&B(y,x)-B(y',x)-B(y,x')+B(y',x')+B(x,x')\big)
+       \notag\\
+       &\le d(y,y')^2+\|x\|^2+\|x'\|^2 .\label{eq:4}
+\end{align}
+It satisfies $B(y,0)=0$, is nonnegatively homogeneous in
+$y$, dominates $\langle y,x\rangle$ and has the estimate
+\begin{equation}\label{eq:lip}
+ |B(y,x)-B(y',x')|
+            \le\|x\|d(y,y')+\|y'\|d(x,x').
+\end{equation}
+For $x\le x'$ in the order on filtration steps,
+$B(y,x')-B(y,x)$ is nondecreasing in $y$. See \kjbuse,
+lines 12--75, and \kjpair. These properties hold for
+$\kjdd$ by the source construction. Each summand before
+taking the mean in \eqref{eq:bdbase} can be written
+$h^{-2} B_{{\rm d},w}(h y_l,h x_l)$. Extension preserves the
+distance and inner product on flags by the rank identities.
+Thus the same bounds and identities hold for $B^{[h]}$,
+and taking limits gives them for $\kjcc$, including the
+order assertion. The Lov\'asz rule was built into the
+definition.
+
+\Needspace{8\baselineskip}
+\ntitle{Sums along two flags}\label{sec:grid}
+
+The next fact concerns the actual lattices inside a rectangular
+array. We do not choose a basis to split two lattices
+simultaneously. For the precise obstruction to such a choice
+over an ordinary discrete valuation ring, see \kjchain.
+
+Consider two chains $X_i,X'_j$ on fresh factors as in
+Section~\ref{sec:setup}. A lower ideal $J$ in the grid of
+indices is a subset containing $(a,b)$ whenever it contains
+$(i,j)$ with $a\le i$, $b\le j$. Use positive indices unless
+specified. Set
+\[
+                        P_J=\sum_{(i,j)\in J} X_i X'_j .
+\]
+Write $w_i,w'_j$ for the successive rank increments.
+
+\begin{lemma}\label{lem:grid}
+For every $J$,
+\begin{equation}\label{eq:grid}
+ r_{P_J}=\sum_{(i,j)\in J} w_i w'_j,\qquad
+ \Lambda P_J=\sum_{(i,j)\in J}\Lambda(X_i X'_j).
+\end{equation}
+The second equality holds at every depth. Intersections of
+the $P_J$ correspond to intersections of the ideals.
+The conclusion holds also for chains ending in proper
+subspaces.
+\end{lemma}
+
+\begin{proof}
+A rectangle $X_i X'_j$ is an intersection of two cylinders.
+A cylinder imposes a condition in one direction on the array
+and leaves the other direction unrestricted. At every
+positive depth $t$ the primitive term of the rectangle is
+exactly the intersection of the two cylinders of the primitive
+terms and has length $t r_{X_i}r_{X'_j}$. These are the
+fresh product results of \exactfam, Sections 6--8, at integer
+depth. For rational $t$ extend the field to clear its
+denominator as in Proposition~\ref{prop:ram}. The splitting
+preserves the intersection and the primitive term, and gives
+the stated equality on every branch. For real $t$ use
+continuity. In a common larger interval each term varies
+by adjoining the moving floor to a fixed term, and both
+join and meet are continuous in length distance.
+
+List the maximal rectangles of $J$ by increasing first index,
+so the second indices decrease. If the preceding first index
+is $p$ and the new pair is $(i,j)$, the intersection of the
+new rectangle with the sum already formed is exactly
+$X_p X'_j$. Indeed the sum lies in the first cylinder for
+$X_p$ and contains this smaller rectangle. The same proof
+applies at finite depth using the two cylinders there.
+Thus adjoining $(i,j)$ adds $(r_{X_i}-r_{X_p})r_{X'_j}$
+to rank and $t$ times this amount to length. Start with
+$p=0$. This gives the formula and proves that the finite sum
+fills the primitive term, by equality of lengths. Finally
+the sum for two ideals is the sum for their union.
+Modularity of rank proves the intersection assertion from
+the inclusion in one direction.
+\end{proof}
+
+\paragraph{Arrays of weights.}
+Let $c=(c_{ij})$ be nonincreasing separately in both indices.
+The subspaces $P_{\{c\ge t\}}$ define a filtration, and its
+lattice is
+\begin{equation}\label{eq:array}
+                  L(c)=\sum_{ij}\pi^{-c_{ij}}\Lambda(X_iX'_j).
+\end{equation}
+Indeed expand each step by \eqref{eq:grid}. Its weight
+distribution has mass $w_iw'_j$ at $c_{ij}$, adding masses
+at equal values. This proves the convolution statement
+for $c_{ij}=a_i+a'_j$. Moreover $c\mapsto F_W(c)$ is
+supermodular on these arrays for every subspace $W$ of
+the rectangle. The proof of Lemma~\ref{lem:conc} applies
+verbatim because the full volume is linear in $c$ and the
+join of the lattices corresponds to the entrywise maximum.
+The same is true of $\kjcc(z,c)$ for fixed $z$ by the
+Lov\'asz rule and linearity of the full volume.
+
+\Needspace{8\baselineskip}
+\ntitle{Restriction of a product lattice}\label{sec:prod}
+
+We prove the continuous equalities in Theorem~\ref{th:product}.
+Start with finite generated filtrations with integer weights
+in $x,x'$. The first arguments can already have real weights.
+Use
+\[
+  D=\bigoplus_i X_i,\qquad
+  p:D\longrightarrow M^m,\quad p((u_i))=\sum_i\pi^{-a_i}u_i .
+\]
+This is a matrix on rows. The last summand makes it onto.
+Its primitive image $p\Lambda D$ is precisely $L(a)$, where
+we take the actual image with all witnesses, without saturating
+the output. Set $Z_S=D\cap p^{-1}S$. Then
+\begin{equation}\label{eq:recover}
+              L(a)|_S=p\Lambda Z_S,\qquad
+              F_S(a)=-i_v(p,Z_S).
+\end{equation}
+In fact the input is required to lie in the unit rows of $D$
+and its output to belong to $S$. This is precisely the
+primitive lattice of $Z_S$. The assertion on closed images
+uses witnesses from all higher depths in these same equations.
+Equivalently, on reducing to a fixed depth one intersects
+the projections of the solution systems at all higher depths.
+The projections of a decreasing family in a bounded interval
+commute with its limit by continuity of length. Clear any
+denominators first, then shift back.
+
+Here $i_v(A,U)$ is the signed index of the actual image in
+$\Lambda(AU)$, positive for smaller images of integral matrices.
+For integral $A$ it is the supremum of
+$t r_{AU}-\ell_t(A(\Lambda U)_t)$ over depths $t$.
+For general $A$ use $\pi^b A$ integral at $v$ and subtract
+$b r_{AU}$. The finite index calculation we use is
+\begin{equation}\label{eq:two}
+ i_v(A\otimes B,UV)=r_{BV}i_v(A,U)+r_{AU}i_v(B,V)
+\end{equation}
+for fresh generated factors. This is the two-map formula
+of \exactfam, Section 8, with denominators cleared, also
+in \mapsdet, Section 5. Finiteness for generated subspaces
+is important here.
+
+\paragraph{The preimage of a sum of rectangles.}
+Use $D',q,Z'_T$ on the other factor. For the chain $Y_i$
+of the test $y$ put $Z_i=Z_{Y_i}$, now including
+$Z_0=\ker(p|_D)$. Do the same for $y'$. Set
+$Q_J=\sum_{(i,j)\in J}Y_i Y'_j$. Enlarge $J$ to $J^+$ by
+including both axes with index zero. Then
+\begin{equation}\label{eq:pre}
+  DD'\cap(p\otimes q)^{-1}Q_J
+                  =\sum_{(i,j)\in J^+} Z_i Z'_j.
+\end{equation}
+The right side maps into $Q_J$. Its two axes have sum of
+rank $r_D r_{D'}-mn$, the full kernel rank, since
+$p\otimes q$ maps onto $M^{mn}$ by the last summands.
+Every positive rectangle contributes the corresponding
+increments for $Y_i,Y'_j$ in Lemma~\ref{lem:grid}, since
+$r_{Z_i}=r_{Z_0}+r_{Y_i}$. This proves equality by rank.
+
+By the same lemma the sum in \eqref{eq:pre} fills the
+primitive lattice at every depth. Its image under
+$p\otimes q$ is the sum of the images of the positive
+rectangles. The other terms are killed. Write $c_{ij}=a_i+a'_j$
+on the metric chains, so that
+$L(c)=(p\otimes q)\Lambda(DD')$ by \eqref{eq:array}.
+Applying \eqref{eq:recover} to the product gives
+\begin{equation}\label{eq:res}
+                 L(c)|_{Q_J}
+              =\sum_{(i,j)\in J}(p\otimes q)\Lambda(Z_i Z'_j).
+\end{equation}
+In particular the sum in \eqref{eq:res} is a sum of
+restrictions to the individual rectangles.
+
+For one rectangle $ST$ this proves
+$L(c)|_{ST}=(p\otimes q)\Lambda(Z_S Z'_T)$.
+Equations \eqref{eq:recover} and \eqref{eq:two} give
+\begin{equation}\label{eq:rectangle}
+            F_{ST}(c)=r_T F_S(a)+r_S F_T(a').
+\end{equation}
+This holds for two proper subspaces without any integral
+complement to either one.
+
+\Needspace{8\baselineskip}
+\ntitle{The two tensor laws}\label{sec:sort}
+
+\paragraph{The continuous pairing.}
+For a lower ideal $J$ in the two test chains, the function
+$J\mapsto F_{Q_J}(c)$ is modular. Indeed the restriction in
+\eqref{eq:res} respects unions by sums. It respects
+intersections by the intersection statement for $Q_J$.
+For clarity this can all be computed above one floor and
+below one upper bound containing $L(c)$ and $H$. There the
+primitive terms of the $Q_J$ preserve both operations by
+Lemma~\ref{lem:grid} and the same length argument for
+intersections. Intersect those terms with $L(c)$ or $H$.
+This preserves intersections, and preserves the required
+sums by \eqref{eq:res} for $L(c)$ and by the lemma for $H$.
+Subtract the two modular lengths.
+
+Consequently $F_{Q_J}(c)$ is the sum over $J$ of the mixed
+differences of $F_{Y_iY'_j}(c)$. Use \eqref{eq:rectangle}
+to write each mixed difference as
+\[
+  (r_{Y'_j}-r_{Y'_{j-1}})\big(F_{Y_i}(a)-F_{Y_{i-1}}(a)\big)
+   +(r_{Y_i}-r_{Y_{i-1}})\big(F_{Y'_j}(a')-F_{Y'_{j-1}}(a')\big).
+\]
+In the Lov\'asz sum for $y\kjpow y'$ this expression is
+multiplied by $b_i+b'_j$ and summed over the grid. The four
+terms give exactly $P_{\kjcc}$, proving the first equality
+of \eqref{eq:law} at integer metric weights.
+
+For rational weights in $x,x'$ choose one extension of
+ramification index $h$ clearing all denominators. Apply the
+two equalities upstairs for $h x_l,h x'_l$ and use
+\eqref{eq:bcbase}. The first moments of the metrics scale
+by the same $h$. This proves both formulas over $k$.
+Approximation on the given chains proves them for real weights.
+
+\paragraph{A common rounding of all entries.}
+For uniform $0<u<1$ form the decreasing array
+\[
+               C_{ij}(u)=\lfloor a_i+u\rfloor
+                                    +\lfloor a'_j+1-u\rfloor .
+\]
+Each entry has mean $c_{ij}=a_i+a'_j$ and takes only the
+values $\lfloor c_{ij}\rfloor,\lceil c_{ij}\rceil$
+almost surely. We claim that for any fixed test filtration $z$,
+\begin{equation}\label{eq:sort}
+   \int_0^1\kjcc(z,C(u))\dd u
+      \le\int_0^1\kjcc(z,\lfloor c+u\rfloor)\dd u .
+\end{equation}
+We use the array notation of Section~\ref{sec:grid} for the
+second argument.
+
+For a finite list with equal probabilities, sort that list
+in every coordinate simultaneously. One may use successive
+adjacent comparisons in a fixed sorting algorithm, replacing
+each pair of arrays by its coordinatewise minimum and maximum.
+Each new array is again decreasing in the two grid indices.
+By supermodularity the total value cannot decrease.
+At the end, in every entry the larger of its two possible
+values occupies a terminal segment. This is precisely common
+rounding, with the empirical frequencies of the larger values.
+For the given probabilities, approximate the distribution on
+the finitely many arrays by rational probabilities. Each
+terminal segment length tends to $\kjfr(c_{ij})$ for a
+nonintegral entry. The sorted distribution therefore converges
+to the one on the right, which proves \eqref{eq:sort}.
+
+Take $z=\kjind_{ST}$ or $z=y\kjpow y'$. On the left of
+\eqref{eq:sort} the two metrics have separately rounded weights.
+Apply the continuous product formula before integrating.
+Both $u$ and $1-u$ are uniform, and the first moments of the
+rounded metrics average to the original ones. The right side
+is exactly the discrete pairing by \eqref{eq:round}.
+This proves the two inequalities of Theorem~\ref{th:product}.
+No independence between the errors of the two roundings
+was used.
+
+\Needspace{8\baselineskip}
+\ntitle{Completion and dependence on the flags}\label{sec:complete}
+
+Use the rank completion in the distance
+$r_{S+T}-r_{S\cap T}$. A square-integrable filtration has
+finite second moment for its rank distribution. We use the
+usual metric completion of finite flags described in
+Section~\ref{sec:setup}. Indeed one can truncate weights and
+then round on a fine mesh. Both approximations are on the
+same chain, so the distance is the ordinary $L^2$ error on
+the distribution. For finitely many steps take generated
+approximations in rank distance and replace each by the sum
+of its own and all preceding approximations in increasing
+order of subspaces. This gives nested approximations because
+join is a contraction in each argument. The mixed differences
+in Section~\ref{sec:setup} show convergence of the flags.
+See \kjrank\ for the density hypothesis and
+\mcite{Gaussian/Model/OfDegree}{its realization}, lines
+118--163.
+
+\paragraph{The limit at the original place.}
+The normalized reduction to depth $N$ preserves ranks and
+contracts the filtration distance. Indeed images of generic
+intersections lie in the intersections of the reduced terms,
+so the mixed inner product can only increase. This last
+claim follows by writing each filtration as a translate
+of one with least weight zero and using nonnegative weight
+differences. The translation terms use only marginal ranks.
+The expression \eqref{eq:source} satisfies \eqref{eq:lip}
+uniformly in $N$, by the pairing at a point and pullback
+in \kjbuse, lines 103--129. Thus its ordinary convergence on
+the dense set proves convergence everywhere. It agrees with
+the specified ultralimit. The same Lipschitz bound extends
+the continuous pairing and all the refined pairings as
+in Section~\ref{sec:ram}. For finite flags on completed
+subspaces the lattice formulas persist since a primitive
+term at depth $t$ is $t$-Lipschitz in the rank distance.
+Approximation preserves the order assertions by taking
+ordered approximants, or by \eqref{eq:bdbase} and the source
+order assertion on completed flags.
+
+\paragraph{Distance for a common factor.}
+Fix a finite flag $x'$ on $n$ rows with subspaces $X'_j$.
+A step of either $x\kjpow x'$ or $u\kjpow x'$ has the form
+$\sum_j S_j X'_j$ with $S_j$ decreasing in $j$, using zero
+and full when needed. For two such steps one has
+\begin{equation}\label{eq:inter}
+  \Big(\sum_j S_j X'_j\Big)\cap\Big(\sum_j T_j X'_j\Big)
+                       =\sum_j(S_j\cap T_j)X'_j .
+\end{equation}
+Indeed the sum of the two left spaces is
+$\sum_j(S_j+T_j)X'_j$ by exactness with a fixed fresh factor.
+The rank formula in Lemma~\ref{lem:grid} gives
+$\sum_j w'_j r_{S_j}$ for the first space, and the same
+expression with $T_j$ or $S_j+T_j$ for the other two.
+By modularity the right side of \eqref{eq:inter} already
+has the rank of the intersection.
+
+Thus the joint distribution for the two flags is the sum
+with masses $w'_j$ of the joint distributions for $x,u$
+translated in both coordinates by $a'_j$. In particular
+\[
+             d(x\kjpow x',u\kjpow x')=\sqrt n\,d(x,u).
+\]
+The rule with the other factor fixed follows by exchanging
+the two. This constructs the product on the completions
+by continuity, always taking the two pairs on disjoint
+sets of sites. It retains the convolution of weight laws.
+
+This proves the remaining completion assertions in
+Theorems~\ref{th:main} and \ref{th:product}. We have used
+bounded intervals and filtration norms. We do not extend
+the finiteness of arbitrary full primitive indices to the
+whole rank completion.
+
+\Needspace{8\baselineskip}
+\ntitle{When do the pairings agree?}\label{sec:criterion}
+
+Here is a test within one ground field. If $A$ is integral
+at $v$ and $S$ is generated, put
+\[
+  D_t(A,S)=t r_{AS}-\ell_t\big(A(\Lambda S)_t\big),\qquad
+  k_t(A,S)=t r_S-\ell_t\big(A(\Lambda S)_t\big)
+\]
+for $t>0$, with both values zero at $t=0$. Thus $k_t$ is
+the length of the kernel at that depth.
+For one interval use the nonnegative number
+\[
+                 q=2D_{1/2}(A,S)-D_1(A,S).
+\]
+There is also a test using only depth one. Put $r=r_S$ and
+on two fresh copies set
+\begin{equation}\label{eq:E}
+  \kjE(A,S)=
+       k_1\left(\binom{A\otimes I}{I\otimes A},S^2\right)
+            +k_1(A\otimes A,S^2)-2r k_1(A,S).
+\end{equation}
+
+\Needspace{10\baselineskip}
+\begin{theorem}\label{th:criterion}
+At a fixed place $v$ the following assertions are equivalent.
+\begin{enumerate}
+\item $\kjdd=\kjcc$ for all pairs of flags in all arities.
+\item The discrete tensor inequality in \eqref{eq:law} is
+always equality.
+\item The discrete product inequality for indicators is
+always equality.
+\item $\kjE(A,S)=0$ for every generated $S$ and every matrix
+$A$ over $k$ integral at $v$.
+\item $q=0$ for all such $A,S$.
+\item For every such pair, $D_t(A,S)$ is affine in $t$
+on each interval $[j,j+1]$, $j\ge0$ an integer.
+\end{enumerate}
+For an individual pair,
+\begin{equation}\label{eq:twobounds}
+                    0\le 2q^2\le\kjE(A,S)\le r q .
+\end{equation}
+\end{theorem}
+
+The tests quantify over generated subspaces of the given
+model. We do not assume that they vanish. For context on
+detecting nonintegral depths from integer operations see
+\kjint. Here testing just one layer for all matrices will
+also handle all higher layers and arbitrary flags.
+
+\begin{proof}[Proof apart from \eqref{eq:twobounds}]
+Theorem~\ref{th:product} proves (1) implies (2) and (3).
+Each of (2) and (3) implies (1) by Corollary~\ref{cor:powers},
+using the Lov\'asz rule for (3).
+
+Let $G$ be the graph of $A$ on $S$, and $P$ the first
+coordinate block in its ambient rows. The graph at depth
+$t$ is the graph on $(\Lambda S)_t$, by integrality of $A$
+and the inverse projection. Equation \eqref{eq:single} gives
+\[
+              \kjcc(\kjind_G,t\kjind_P)
+                    =k_t(A,S)=t r_{S\cap\ker A}+D_t(A,S).
+\]
+Thus $D_t$ is concave, $q\ge0$, and (1) implies (6) by
+linear interpolation. Clearly (6) implies (5). Moreover
+$\kjE(A,S)$ is twice the excess in the discrete product
+inequality for $\kjind_{G^2}$ and two copies of
+$\frac12\kjind_P$. In fact the two nonzero rounded tests
+are the intersection and the sum of the input cylinders,
+each with weight $1/2$. In the graph square the output
+coordinates are $A\otimes I,I\otimes A,A\otimes A$.
+The intersection forces all three to vanish, the last
+condition being redundant. The sum forces just the last.
+This proves (3) implies (4), and \eqref{eq:twobounds} gives
+the equivalence of (4) and (5).
+
+\paragraph{From a single interval to an arbitrary flag.}
+Assume (5). By concavity and equality at the midpoint,
+$k_t$ is affine on $[0,1]$ for every generated pair.
+We claim that $F_S$ is affine on each admissible unit edge
+from an integer vector $a$ to $a+e_i$, where $e_i$ denotes
+the $i$th coordinate vector and admissible means both
+endpoints are nonincreasing.
+
+Use $p:D\to M^m$ from Section~\ref{sec:prod} at $a$ and
+let $C_i$ be the full $i$th coordinate block of the ambient
+space of $D$. For $0\le t\le1$ let
+\[
+                 N(t)=(H+\pi^{-t}\Lambda C_i)|_D .
+\]
+Then $pN(t)=L(a+t e_i)$, since $D$ is a direct sum.
+Set $K=\ker(p|_D)$. On restricting the output to $S$
+the input becomes $N(t)|_{Z_S}$. Passing from $N(0)$ to
+$N(t)$ and subtracting the change on the kernel gives
+\begin{align}
+  F_S(a+t e_i)-F_S(a)
+   &=\kjcc(\kjind_{Z_S},t\kjind_{C_i})
+                       -\kjcc(\kjind_K,t\kjind_{C_i}).\label{eq:edge}
+\end{align}
+Indeed the quotient of the two input lattices maps onto
+the quotient of their images, with kernel the quotient of
+their intersections with $K$. This is an identity of bounded
+lengths. It follows also by reducing the map, with denominators
+cleared, at increasing depths. On any fixed interval of the
+input the approximate kernels decrease to the actual kernel
+as the output depth increases. A fixed interval suffices
+since both input changes are bounded. Both terms on the right
+of \eqref{eq:edge} are kernel lengths at depth $t$ for
+projection off $C_i$ on the indicated subspaces, by
+\eqref{eq:single}. This proves the claim.
+
+Finally take any real vector $a$ on the chain. Start at its
+floor and raise its entries to their given values in order
+of decreasing fractional part, breaking ties by earlier
+index first. Every intermediate vector is nonincreasing.
+At each step the gain is at most the gain with all previously
+raised entries rounded up to their next integers instead.
+This is \eqref{eq:smod} applied to the current endpoint
+and the enlarged starting vector. The resulting comparison
+is on an admissible unit edge. Indeed a preceding entry at
+the same floor has already been raised if the present
+increase is positive. By edge affinity the upper bound is
+the fractional part times the full gain on this edge.
+
+Summing gives exactly the interpolation value
+$\int_0^1 F_S(\lfloor a+u\rfloor)\dd u$. To see this,
+follow the same order of coordinates on the path through
+integer vertices. The probability of traversing each edge
+before stopping at $\lfloor a+u\rfloor$ is the corresponding
+fractional part. The reverse inequality is Jensen's inequality.
+Thus the two pairings agree on every indicator and hence on all
+flags by the Lov\'asz rule and density. This proves (5)
+implies (1).
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The two-copy calculation at depth one}\label{sec:two}
+
+\begin{proof}[Proof of \eqref{eq:twobounds}]
+We give the conditional calculation in detail because averaging
+a depth measure before taking a product can change this test.
+Use the joint measures of \exactfam, Sections 5--8, at the
+chosen place. For a subobject $W$ at depth one write
+$\nu_W$ for its random measure of depths on $[0,1]$ in one
+component. Its mass is the ambient number of rows. The
+component length after reduction to depth $t\le1$ is
+\[
+                     L_W(t)=\int(t-z)_+\dd\nu_W(z).
+\]
+Its expectation is the actual length. A fresh copy uses the
+same measure. The conditional depth law for intersection of
+two cylinders takes the maximum of the two depths against
+the product of the two measures. For the image by a product
+of two maps on primitive inputs it takes the sum capped at
+one, by the two-map calculation of \exactfam. A mass at one
+makes no contribution to length.
+
+Take $X=(\Lambda S)_1$, $I=AX$ and $K=\ker(A|_X)$, all
+computed in the first interval. Almost surely the measure
+of $X$ has mass $r$ at zero and the rest at one. This is
+the primitive case of the conditional calculation, using
+the exact rank of the fresh square.
+
+\paragraph{The kernel and image in a single component.}
+For $0\le t\le1$ we have almost surely
+\begin{equation}\label{eq:kern}
+              L_K(1)-L_K(1-t)=tr-L_I(t).
+\end{equation}
+Here is a justification of the conditional identity. In the
+joint construction include the tests below at all rational
+$t$, and present $I,K$ by applying the image and kernel
+operations to the same clipped approximation of $X$.
+We may use a matrix over the ring of integers by multiplying
+by a scalar unit at $v$.
+
+Inside the first interval the part of $X$ in the last $t$
+layers has length $L_X(1)-L_X(1-t)$. It contains the shift
+$\pi^{1-t}X$ reduced into the interval, of length $L_X(t)$.
+Their difference of lengths vanishes in the limit because
+the limiting measure is supported on the two endpoints.
+The corresponding difference of image lengths is nonnegative
+and at most that difference. The image of the shifted term
+has length $L_I(t)$, since scalar shifts commute with $A$.
+The kernel on the larger term is the last $t$ layers of $K$.
+Subtracting the image length proves \eqref{eq:kern}.
+
+More explicitly, on the bounded presentations before the
+limits, the absolute error in \eqref{eq:kern} with $tr$
+replaced by $L_X(1)-L_X(1-t)$ is at most
+\[
+                 L_X(1)-L_X(1-t)-L_X(t).
+\]
+These length inequalities pass through the common weak
+limits because their functions of the measures are continuous.
+For the completion, the image and the kernel with fixed
+zero output are contractions in the length distance. One
+can therefore take approximations with summable errors as
+in \exactfam, Section 5, simultaneously for these objects.
+This gives the assertion at the rational levels and then
+at every level by continuity.
+
+\paragraph{One common measure.}
+Let $\lambda$ be $\nu_I$ on $[0,1)$, padded at one to
+mass $r$. This is possible since the left side of
+\eqref{eq:kern} is nondecreasing in $t$, so the left
+derivative of $L_I$ at one is at most $r$. Equation
+\eqref{eq:kern} says exactly that
+\[
+       \int\min(t,1-s)\dd\nu_K(s)
+                              =\int\min(t,z)\dd\lambda(z).
+\]
+The right derivatives determine the measures away from zero
+of the variables $1-s$ and $z$. Their possible difference
+at zero is invisible to the minimum. In particular
+$k_t(A,S)=\E\int\min(t,z)\dd\lambda(z)$ on $[0,1]$.
+
+The first kernel in \eqref{eq:E} is the intersection of the
+two cylinders on $K$, since the term for $S^2$ is the
+intersection of the cylinders on $X$. Its length is therefore
+the expectation of $\iint\min(z,z')\dd\lambda(z)\dd\lambda(z')$.
+For the second kernel subtract the product image length
+from $r^2$. This gives the same formula with
+$\min(1,z+z')$ in the integrand. Indeed adding mass at depth
+one to the image measure does not affect the integral of
+$(1-z-z')_+$.
+
+The resulting integrand for \eqref{eq:E} is
+\[
+  \min(z,z')+\min(1,z+z')-z-z'
+                       =\min(z,z',1-z,1-z').
+\]
+With $p(t)=\lambda((t,1-t))$ we obtain
+\begin{equation}\label{eq:p}
+  \kjE(A,S)=\E\int_0^{1/2}p(t)^2\dd t,\qquad
+  q=\E\int_0^{1/2}p(t)\dd t .
+\end{equation}
+The latter identity uses $2\min(1/2,z)-z=\min(z,1-z)$.
+Cauchy--Schwarz and $p(t)\le r$ give \eqref{eq:twobounds}.
+\end{proof}
+
+For the line on page 1 use projection to the second
+coordinate on the line. The one-layer lengths of the two
+kernels in \eqref{eq:E} are $1/2$ and $1$, and $k_1=1/2$.
+Thus $\kjE=1/2$. For the product of the two half-weight
+tests the discrete value is $3/4$, while the sum of the
+two discrete values is $1/2$. The continuous value on the
+product is $1$, computed directly by allowing a pole of
+order one in the first tensor coordinate and order $1/2$
+in the two mixed coordinates.
+
+\Needspace{8\baselineskip}
+\ntitle{Application to the index of a map}\label{sec:index}
+
+The change of a finite index gives a useful interpretation of
+the result. Fix one of the pairings $B$, and abbreviate
+$B(\kjind_S,x)$ to $\delta_x(S)$. Let $A$ act on $S$,
+put $K=S\cap\ker A$, $T=AS$, and let $x,z$ be filtrations
+of the source and target rows. For generated spaces put
+\begin{equation}\label{eq:index}
+ i_v^{x,z}(A,S)
+    =i_v(A,S)-\delta_x(S)+\delta_x(K)+\delta_z(T).
+\end{equation}
+Use the restriction of the same ambient filtration on every
+subspace of one set of rows. In particular all three changes
+use actual subspaces of the given diagram. The flag identity
+for indices in \mapsdet, Section 5, persists by cancellation
+of these changes on composition.
+
+\begin{proposition}\label{prop:index}
+For finite flags and the continuous pairing,
+\eqref{eq:index} is the signed index of $A(L(x)|_S)$ in
+$L(z)|_T$, where $L(x)$ denotes \eqref{eq:L} with the chain
+understood. It satisfies
+\begin{align}
+  i_v^{x\kjpow x',\,z\kjpow z'}(A\otimes A',SS')
+   &=r_{T'} i_v^{x,z}(A,S)+r_T i_v^{x',z'}(A',S')\label{eq:idxprod}
+\end{align}
+on fresh factors. The identity extends to square-integrable
+ambient filtrations.
+\end{proposition}
+
+\begin{proof}
+The change in length of the input is $\delta_x(S)$, of
+which $\delta_x(K)$ is in the kernel. Their difference is
+the change in length of the image. For nested modifications
+this is the quotient argument of \eqref{eq:edge}. In general
+compare both with a common smaller lattice. The original index
+is finite, so making a bounded change of either lattice in
+the index adds exactly the corresponding signed difference.
+This proves the interpretation with the indicated signs.
+
+For the product, the kernel on $SS'$ is $KS'+SK'$, by
+rank-nullity and exactness of fresh products. Formula
+\eqref{eq:res} and the modularity following it give the
+change on this sum as the changes on its two terms minus
+that on $KK'$. Apply \eqref{eq:ind} to these rectangles and
+to $SS',TT'$. In detail the input change minus the kernel
+change is
+\[
+  r_{T'}\big(\delta_x(S)-\delta_x(K)\big)
+       +r_T\big(\delta_{x'}(S')-\delta_{x'}(K')\big).
+\]
+Together with \eqref{eq:two} this gives \eqref{eq:idxprod}.
+For real weights the modularity just used follows first
+by the same ramification argument as \eqref{eq:rectangle},
+then by continuity. The remaining passage to the completion
+uses \eqref{eq:lip} on the fixed generated diagram.
+\end{proof}
+
+\paragraph{An inequality with a prescribed target subspace.}
+Let $U$ be any generated subspace of the target rows and put
+\[
+ Z=S\cap A^{-1}U,\qquad V=AS+U,\qquad
+ p(s,u)=As+u,\qquad j(s)=(s,-As).
+\]
+Here $p$ has domain $S\oplus U$ and $j$ has domain $Z$.
+Write
+\[
+     q_v(A;S,U)=i_v(p,S\oplus U)-i_v(j,Z).
+\]
+If $A(L(x)|_S)\subseteq L(z)$, then
+\begin{equation}\label{eq:slope}
+ q_v(A;S,U)\ \ge\
+              \delta_x(S)+\delta_z(U)-\delta_x(Z)-\delta_z(V)
+\end{equation}
+for the continuous pairing. Indeed the kernel of $p$ in
+the modified source lattice is exactly $j(L(x)|_Z)$ under
+this hypothesis. Its index as an image of $j$ is zero.
+The modified index of $p$ is nonnegative by inclusion in
+$L(z)|_V$. Subtract the two versions of \eqref{eq:index}
+to obtain \eqref{eq:slope}. The lattice on the direct sum
+uses the two separate modifications.
+
+For the discrete pairing the same result holds if the
+inclusion holds after simultaneous rounding of the two flags
+at almost every $u$ in \eqref{eq:round}. This is immediate
+by integration. For an integral $A$ the condition in
+\kpair, lines 80--98, that $A$ carry the source Rees steps
+on $S$ to the target steps at every level and every depth
+implies this hypothesis. Fix $-1<t\le0$, translate $t$ by
+a large integer into the common interior of the two adic
+filtrations in Section~\ref{sec:ordinary}, and then take
+the depth arbitrarily large. After undoing that integer
+shift the inclusion is precisely the one for the rounded
+weights at $u=-t$. This argument concerns finite flags.
+For the general source inequality one can use
+\kpair, lines 242--322, directly.
+
+In particular, repeat the same one-row filtration in each
+input and output coordinate. Every integral matrix respects
+the required inclusions for both pairings. For finite flags
+each shifted summand is preserved, and arbitrary flags follow
+by continuity in \eqref{eq:slope}. This is the case needed
+when the same finite-place data are carried through an entire
+sequence of linear conditions.
+
+\Needspace{8\baselineskip}
+\newpage
+\ntitle{The pairing at an absolute finite place}\label{sec:abs}
+
+Normalize absolute valuations by giving the rational prime
+$p$ value one. Write $e(v/p)$ for its value in the integer
+units at $v\mid p$. Let $Y_p$ be the profinite space of
+extensions of the place $p$ to $\al$, with probability
+measure giving the cylinder $Y_v$ mass $[k_v:\Q_p]/[k:\Q]$.
+For local means write $\E_v$ for expectation on $Y_v$
+with its normalized measure. Taking the disjoint union
+and multiplying these probabilities by $\log p$ gives
+the measure of \mapsdet, Section 14.
+
+Take all the subspaces generated over the number
+fields in $\al$ and form the rank completion of the
+union. The inclusions respect ranks, matrix operations
+and fresh products. Use its square-integrable filtrations.
+
+\begin{theorem}\label{th:abs}
+For almost every $\lambda\in Y_p$ there is a continuous
+pairing $B_\lambda$ on these filtrations in every arity,
+unique up to a common null set, such that for every $v\mid p$
+and every pair defined over $k$,
+\begin{equation}\label{eq:abs}
+       \E_v B_\lambda(y,x)
+            =\frac{1}{e(v/p)}B_{{\rm c},v}(y,e(v/p)x).
+\end{equation}
+The values are measurable in $\lambda$. The pairings obey
+the exact tensor laws \eqref{eq:law} and \eqref{eq:ind}
+of the continuous pairing, the Lov\'asz rule, the order
+property and the bounds of Section~\ref{sec:ram}.
+\end{theorem}
+
+\begin{proof}
+For fixed $y,x$ over a number field, prescribe the means
+on all cylinders from its finite extensions by the right
+side of \eqref{eq:abs}. These prescriptions are consistent
+by \eqref{eq:bcbase} and bounded by $\|x\|\|y\|$.
+They determine a unique bounded function up to null sets,
+by the same duality on locally constant functions as in
+\mapsdet, Section 14.
+
+Here we can choose representatives simultaneously.
+First note separability. The numberings on finite supports
+form a countable family. In one numbering the map from a
+fixed list of coefficients to the associated Gaussian
+filtration is continuous. Indeed addition of coefficients
+induces cone addition by \mcite{Gaussian/Model/OfDegree}
+{\texttt{filtration\_ofCoeffs\_add}}. Adding a fixed
+filtration contracts distances, and the norm of the
+difference direction is the square root of its variance.
+Consequently a cut at a threshold of zero mass is approximated
+in rank distance by rational data. For detail, the joint
+rank distribution in Section~\ref{sec:setup} couples the
+two real weights with mean squared difference equal to
+the squared distance. Disagreement across the threshold is
+bounded by the mass of a small band and the probability
+of a displacement across that band. This proves convergence.
+A degenerate Gaussian has only zero and full cuts.
+
+Matrix operations on a fixed diagram are continuous in
+rank distance by rank-nullity and modularity. The matrices
+over $\al$ form a countable collection. Approximate the
+inputs to each finite diagram as above, and then use the
+chain approximation in Section~\ref{sec:complete}. This
+proves separability also for the filtration spaces.
+
+Choose countably many dense tests, including dense sets for
+each number field. For each of
+the asserted equalities and inequalities the same relation
+holds on taking means over every sufficiently refined
+cylinder. In fact it holds on each such mean by the
+corresponding identity over that field, with the normalization
+in \eqref{eq:abs}. In the tensor law the cross terms scale
+by the same factor as the second arguments. All the
+assertions at fixed arguments are linear inequalities or
+equalities in the values of the pairing. Thus they hold
+almost everywhere for those arguments.
+
+Apply this first to \eqref{eq:lip} on the countable tests.
+Outside a single null set extend by continuity in the two
+flags. Formula \eqref{eq:abs} now holds for every pair
+by approximation and bounded convergence. For identities
+requiring several specified inputs use countable dense
+subsets of the corresponding sets of tuples, including
+ordered pairs and nested steps. These sets are separable
+in the finite products of the metric spaces. For fresh
+pairs approximate first by finite disjoint supports and
+use Section~\ref{sec:complete}. This gives all the assertions
+on a common set of full measure. The same dense tests give
+uniqueness.
+\end{proof}
+
+\paragraph{Recovering an absolute index.}
+Let $G,P$ be the graph and input block from the proof of
+Theorem~\ref{th:criterion} for $A$ integral over $k$, and
+put $K=S\cap\ker A$. At an absolute place the function
+\[
+  \sup_{n\ge1}\left\{B_\lambda(\kjind_G,n\kjind_P)-n r_K\right\}
+\]
+is the finite coordinate of $A$ on $S$ in \mapsdet,
+Section 14. Indeed the cylinder means of the expression
+at $n$ are exactly $D_{e(v/p)n}(A,S)/e(v/p)$ by
+\eqref{eq:abs} and the graph calculation. These are
+nonnegative and nondecreasing. So are the functions almost
+everywhere. Monotone convergence and the finite total
+index prove the assertion. This identifies the coordinate
+with a limit of values on the original graph even when
+the normalized indices vary between branches.
+
+\Needspace{8\baselineskip}
+\ntitle{Application to a fibre at a fraction}\label{sec:far}
+
+We give an application where the second input of the
+pairing can have fractional jumps. The comparison at the
+finite stage has signed local terms, so a one-sided comparison
+of the two pairings alone would not suffice. The example
+was proposed in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/8f0a6e8024d071d286c3c0c2c75a4e88f9c6cd32/mailbox/AP-007-34x8e1-continuous-pairing-consumer.md}{the Euler team's source check}.
+
+Choose the simultaneous model with the unit-box height of
+\towerheight, Section 3, and write $f_0(S)=f(S,I)$ for
+the log covolume of a generated subspace in the identity
+metric. For a one-row filtration $z$ with integral jumps in
+$[-R,R]$, $R$ a nonnegative integer, and generated steps, use
+\[
+        H(z)=\sum_{-R<j\le R}\max\{0,f_0(z(j))-\log 2\}.
+\]
+This is the actual truncated height. Indeed the optimized
+unit-box degree in one row is $-f_0$ and the scalar degree
+is its translate by $\log 2$ capped above by zero.
+See \subht, lines 234--238 and 328, and \towerheight.
+Only integer $j$ are summed. The omitted full steps have
+value zero.
+
+Take $s\ge1$ and mark $\infty,-1,\ldots,-s$ on the projective
+line over $k$. At mark $i$ give a filtration $z_i$ of the
+kind just described with bound $R_i$. Put $\rho=\sum_i R_i$.
+Let $t\in\mathcal O_k$ and $Q\ge1$ an integer such that
+$(t,Q)=1$ as an ideal and $2\max_\sigma|\sigma t|\le Q$.
+The point $t/Q$ is off the marks. Write $y$ for its
+Harder--Narasimhan fibre filtration. We spell out the
+description used here.
+
+For $j\ge0$ take homogeneous polynomials of degree $j$
+in two variables with coefficients in $M$. Require the jet
+of order $u$ at $i$ to lie in $z_i(R_i-u)$ for $0\le u\le j$.
+Here jets are coefficients in the local Taylor expansion,
+using the coordinate $X/Y$ at the finite points and $Y/X$
+at infinity, with the corresponding homogeneous
+trivializations. The image under evaluation at $(t/Q,1)$
+is $y(\rho-j)$. The flag has integral jumps in
+$[-\rho,\rho]$. See
+\acite{Foundations/Sections/Parabolic}{the section equations}
+and \acite{Foundations/Sections/HarderNarasimhan}
+{the fibre calculation}, lines 143--164. In particular these
+are equations defining the same subspaces after extension
+of the ground field.
+
+For $d\in\mathcal O_k\setminus\{0\}$ set
+\[
+  P_B(d;u,z)=
+     \sum_{v\mid d}\frac{\log\nf v}{[k:\Q]}\,
+                     B_v(u,\ord_v(d)\,z).
+\]
+Here $\nf v$ is the residue field size. The order is
+inside the second argument. Take positive integers $a,l$
+such that $(a,t+jQ)=1$ for every $1\le j\le s$. Put
+$\omega=z_\infty/l$.
+
+\begin{corollary}\label{cor:far}
+For $B=B_{\rm c}$ one has
+\begin{align}
+  H(y)+\log Q\,\|y\|^2
+    &\le \sum_i\big(H(z_i)-P_B(a;z_i,\omega)\big)
+                                      +P_B(aQ^l;y,\omega)\notag\\
+    &\qquad+\sum_{j=1}^s P_B(t+jQ;y,z_{-j})+72\rho^2s^2 .
+                                                      \label{eq:far}
+\end{align}
+Thus the continuous expression works on the given finite
+flags with no extra error. On any representing sequence
+as in the source fibre limit, the entire signed expression
+divided by the square of the scale has the same limit for
+the two pairings.
+\end{corollary}
+
+\begin{proof}
+We use the discrete inequality in
+\acite{WittVanishing/DigitHeight/LargeDenominatorHeight}
+{\texttt{LargeDenominatorHeight}}, lines 99--109 and
+152--end, as an input. Its hypotheses on the marks are
+\mcite{Adelic/Pencil/Evaluation}{the integral point conditions},
+lines 10--18, with the denominator conditions in lines
+33--36 of the former file. The pairing convention is in
+\mcite{Adelic/Pencil/LocalTerms}{\texttt{LocalTerms}},
+lines 69--78.
+
+Choose a finite extension whose ramification indices above
+all primes of $aQ$ are divisible by $l$. For example use
+an $l$th root of one element of valuation one at each of
+these places, obtained by weak approximation. If $aQ=1$
+no extension is needed. The hypotheses on the house and
+the unit ideals persist. By the section equations the
+filtrations in the inequality upstairs are precisely the
+extensions of the stated ones. Their norms and $H$ are
+unchanged by rank preservation and descent of $f_0$.
+
+Every second argument in each local pairing upstairs now
+has integral jumps. This is automatic for the $z_{-j}$
+terms, and follows from divisibility for the two terms
+with $\omega$. Use Theorem~\ref{th:main} to replace each
+discrete value by the continuous one there. The normalized
+prime weights satisfy
+$w_w=w_v\alpha_w/e_w$ with the relative indices of
+Section~\ref{sec:ram}. Since $\ord_w(d)=e_w\ord_v(d)$,
+\eqref{eq:bcbase} gives precisely \eqref{eq:far} downstairs.
+
+Finally consider a sequence with scale $L\to\infty$ and
+$\|y\|,\|z_i\|=O(L)$, keeping $a,Q,l,t,s$ fixed. For each
+of the finitely many places and each term, \eqref{eq:ysig}
+bounds the difference by $O(L)$. The normalized difference
+is $O(1/L)$. This proves the assertion also for the specified
+ultralimit in
+\acite{WittVanishing/DigitHeight/PencilLawAtFraction}
+{\texttt{PencilLawAtFraction}}, lines 29--77. We keep the
+same evaluation filtration throughout, including the term
+$-\log Q\,\|y\|^2$ when it is moved to the right.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\paragraph{A continuous choice of coefficients.}
+Even at the finite stage one can now vary the coefficients
+at the rational primes independently. Take finitely supported
+$c_p\ge0$, with $c_p=0$ if $p$ fails to be coprime to any of
+$t+jQ$ in $\mathcal O_k$. In \eqref{eq:far} replace the two
+kinds of terms containing $\omega$ by
+\begin{align*}
+ P_B(a;z_i,\omega)
+    &\longmapsto
+      \sum_p\sum_{v\mid p} w_v B_v(z_i,e(v/p)c_p z_\infty),\\
+ P_B(aQ^l;y,\omega)
+    &\longmapsto
+      \sum_p\sum_{v\mid p} w_v B_v
+         \big(y,(e(v/p)c_p+\ord_v Q)z_\infty\big).
+\end{align*}
+Both sums range over the finite places, grouped by the
+rational prime below them. The same bound holds. In fact
+use $a_l=\prod_p p^{\lfloor l c_p\rfloor}$ and let $l$
+increase in the continuous inequality. The right side
+converges by \eqref{eq:lip}. Thus one can take the infimum
+over these choices while keeping the flags and the evaluation
+point fixed.
+
+This application uses the discrete theorem over extensions.
+The comparison proves no equality of individual rounded
+and continuous values over the ground field. That separate
+question is precisely what the tests of
+Theorem~\ref{th:criterion} address.
+\end{document}
