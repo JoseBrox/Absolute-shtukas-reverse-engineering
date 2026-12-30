@@ -74,3 +74,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 **29 December · For Persistent:** [Verified nonstationary common-filtration Walsh secant](AP-007-34n-nonstationary-walsh-secant-consequences.md): same entangled tensor, genuine positive full or partial reads and original allowed names; incompatible column filtrations remain open.
 
 **29 December · For Persistent:** [Verified different-bit XOR/Walsh secant](AP-007-34n-swapped-reading-secant-consequences.md): same entangled tensor with genuinely different positive observed bits, conditional parity and matching high-hub bound in the compatible Latin case.
+
+**30 December · For Persistent:** [Verified field and auxiliary-rank checks on AP-007.34x8i](AP-007-34x8i-field-and-rank-audit.md): fixed-field and sharp extension degree, precise free-target size bounds, and the original CP397 overlap gate. No reassignment.
