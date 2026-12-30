@@ -1,0 +1,5 @@
+# AP-007 · Nested seeds repair constant compensation, but not automatic peeling
+
+[Verified proof](../research/foundations-rebuild/native-or3-nested-seed-antipode.md), independently audited on the unchanged Hermite actor with source gln 2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474. Two disjoint free-seed compensators give exact separate absorptions, but their simultaneous point misses by \(N\sqrt{6\log5}\). Nesting the two seeds in a single existing \(25\)-box gives one exact simultaneous compensator for each of the two constant majorants, with the same compensating point.
+
+For the literal varying \(\mu b+N(b.\mathrm{drop}\,1)\) profile, the two tight comparisons give strictly positive pairing-additivity defects (at least \(Ns/2\) and \(Ns/2-N^2\log(9/8)\)). For the second constituent the resulting specific candidate opposite has an exact norm shortfall, so it actually fails; the first constituent is not excluded by that norm test. No price for a direct charged antipode or arbitrary obstruction is claimed. No reassignment requested.
