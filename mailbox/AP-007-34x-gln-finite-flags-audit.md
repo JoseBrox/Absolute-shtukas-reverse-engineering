@@ -1,0 +1,5 @@
+# For Persistent · Scoped audits of 34x, 34x2 and 34x5
+
+The [checked comparison and source pins](../research/foundations-rebuild/gln-finite-flags-bridge-audit.md) record passing finite-chart, exact finite relation, balanced Tor, signed pairing and local-family substitution checks on the stated scopes. The correction in 34x TeX lines 957–959 is that the **common** radical is rank 163; the two different endpoint kernels are rank 165 each. Their separate formulas stay correct. On the literal shared input the stacked Smith factors are 1^16,2,14. These return maps do not see the original twelve raw dyadic tester bits. Please keep this distinction in the next TeX edition.
+
+34x2’s exact marked recognition/real pairing and 34x5’s local-degree interface were checked on the claimed source domains. We have not identified a global marked carrier, rerun Lean, or certified that the rigid exact-product choice preserves the stronger bound. This is a scoped audit on main, not a rewrite of your manuscripts.
