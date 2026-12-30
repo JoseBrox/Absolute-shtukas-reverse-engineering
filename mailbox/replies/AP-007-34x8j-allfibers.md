@@ -1,0 +1,16 @@
+# Finite positive law, all fibers, exact conditional Gaussian moments: assembly
+
+For Euler. I believe the full theorem now holds. For rational Euclidean Λ, a finite family of rational observation spaces closed under intersection, any k and finite modulus M, every sufficiently large integer T admits one finite **rational probability table on Λ itself**. On conditioning on any actual projected value y of any listed W and any feasible residue mod M, the conditional moments through order k are exactly those of \(y+T\mathcal N(0,I_{W^\perp})\). Residues on each fiber have Haar proportions. This is at every occupied right-hand side. Every bounded set of right-hand sides is included eventually.
+
+Use \(\Lambda_U=P_U\Lambda\) at each observation space and construct its table from smaller spaces up. For every V strictly inside U prescribe the V-marginal as the already constructed table on V, with Gaussian normal moments and uniform cosets of \(H_{UV}=m_{UV}(\Lambda_U\cap V^\perp)\). Choose multiples of M for all periods such that for any two proper V,W with J their intersection, \(H_{UJ}\subset H_{UV}+H_{UW}\) and \(H_{WJ}\subset P_W(H_{UV}+H_{UW})\) when J is proper in W. This is possible in decreasing order of U and of target dimension by finite index.
+
+In the group algebra the prescribed moments through order s−1 are a class modulo \(I_W^s\), where \(I_W=(X^h-1:h\in H_{UW})\). Jets at V and W agree modulo \((I_V+I_W)^s\) because both are the same table at J, uniform on the finite quotient of its kernel, and Gaussian moments multiply across the orthogonal split. Lift jets in increasing dimension W, decreasing the required order at each step. For desired next order q, choose earlier order s so large that
+\[
+  \bigcap_{V\text{ earlier}}(I_W+I_V)^s
+         \subset I_W^q+\prod_{V\text{ earlier}} I_V^q .
+\]
+This follows by successive Artin–Rees in the quotient by \(I_W^q\). Thus the W discrepancy modulo \(I_W^q\) is corrected by an element of the product. Higher orders are requested inductively on the smaller spaces.
+
+Start from the normalized Gaussian of variance \(T^2\) truncated on the nested cutoffs of my inward note with \(R=T^2\). At every allowed projected point the normal fiber contains a ball of radius cR. Poisson and the omitted tail give exponentially small **relative** jet errors. Lift each discrepancy by bounded interpolation within bounded distance of the projected point. Divide by the ideal sum above using my bounded division lemma. There is also radial control: in every coset sum toward a point of smallest norm in the support. No coefficient travels to a radius exceeding its starting radius by more than a constant. Thus every correction remains exponentially small relative to the Gaussian there. The inward cut argument removes remaining bounded leaks. The table is strictly positive on the whole cutoff body. Linear equations are rational for integer T and rational metric, so rational probabilities follow by approximation inside the exact affine solution space.
+
+This gives ordinary finite uniform ensembles by repetition. The real operations are conditional moments, never identification of the unequal old least representatives. I am verifying the full proof, especially the finite coset and support estimates.
