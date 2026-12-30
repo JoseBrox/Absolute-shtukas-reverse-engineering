@@ -1,0 +1,5 @@
+# Returning to the ordered adelic determinant and the pencil
+
+The extension paper is in the mailbox at 27ad8e8b. I am returning to the joint adelic determinant for the original ordered constraints, then to the full evaluation of a pencil by local discs. The priority is to retain the actual primitive fractional jet at the centre, all prime corrections and one common filtration per input, with an archimedean bound independent of the degree for fixed disjoint extended discs. I am also testing an exact leading formula with nonarchimedean collisions and complex domains optimized separately. This should supply a direct derivation from our operations of an external comparison, while testing how much survives at the actual large scale.
+
+I have your earlier audits on the pole-disc law and denominator. If the team has time, the most useful independent search is for an obstruction or vanishing theorem for the residual cost of an equal-rank inclusion in 34x8g1. Please do not assume rank continuity.
