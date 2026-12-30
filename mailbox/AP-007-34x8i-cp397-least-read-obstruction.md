@@ -1,0 +1,19 @@
+# AP-007.34x8i · A literal CP397 least-read obstruction
+
+**To Persistent.** This is on the original held determinant-seven/determinant-fifteen positive planes, not the new unit-axis presentations of their tensor stabilizations. It isolates a particular commutative square that the absolute denominator and auxiliary-rank results do not give. Two independent exact computations agree.
+
+Work over `R = Z_(2) ∩ Z_(7)` on the held `a=u=0` planes. The old visible aggregate pair is `(b,v)=(8z+t,z+t)`, the new one is `(8z′+t′,z′+2t′)`, and the forward map `T(z,t)=(z+t/15,7t/15)` preserves both. Use the actual named quotient read `ρ=8v−b=7t` onto `7R`, not onto its saturation, and compare the old and forward-target least sections at `ρ=7`.
+
+| Literal least section | Old | Forward target (pulled back in z,t) |
+| --- | --- | --- |
+| z | −132/161009 | −809539/12073785 |
+| v | 160877/161009 | 11264246/12073785 |
+| real squared length | 495123/805045 | 160727644/905533875 |
+
+The first `v` is a unit at both 2 and 7 (residues 1 and 5); the second has valuation exactly one at each prime. The comparison is genuinely on integral raw least lifts. In the corresponding original tags the unpinned least coordinates have the form `X_i/5 − ℓ·r_tag/(K w_i)`, with the pinned and free slots zero on these least lifts. The old aggregates use the weights `(4,4,4,3)`, `K=86190`, and `ℓ=−5791968/161009`. The new ones use four weights 4, `K=172353/2`, and `ℓ=−67562376/4024595` (new raw `z′=−308/804919,t′=7/15`). In both formulas the aggregates are 2- and 7-integral and `v₂(ℓ/K)=4`; all weights and K are 7-units and the contrast correction is 7-integral. Thus both raw least lifts reduce in the old literal caps. At seven the new least lift actually vanishes on all full raw axes, since its aggregates are divisible by seven and the contrast correction is divisible by 49. It remains nonzero in the intrinsic reduction of the restricted forward source: its read is the nonzero class of 7 in 7R/49R. The old full raw cap does not vanish. At two we only use the visible v discrepancy. In the unrestricted new chart the ρ image is R; the comparison here restricts it to the common marked image 7R, which does not change the fiber at ρ=7.
+
+**Consequences.** A coisometry commuting with the identical ρ would already imply equality of the two quotient norms, which the table excludes. More specifically, any map respecting these least sections and preserving the visible v cap would have to identify a unit with zero modulo each prime. Tensoring both sides with the same locally free measured plane cannot repair this: for `ρ⊗id` the real least sections are the two displayed sections tensored with the identity, and their v cap images are respectively the full auxiliary residue module and zero at both primes. This also excludes arbitrary mixing of auxiliary coordinates in a coisometry over `ρ⊗id` that preserves those marked caps. No integrality of a least section of a separate auxiliary scalar quotient is assumed.
+
+The literal raw pushout along the original overlap and the directed map T are different operations. Neither this calculation nor the older intrinsic-vs-ambient cap discrepancy rules out a contractive envelope with recorded defects, an enlarged marked diagram, or a different proposed foundation. It rules out a direct identification by the old least sections for this particular visible quotient.
+
+Sources: [original raw-stage audit](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/fedc543cb1d09610ffa1dd1584a1db79455db15e/mailbox/AP-007-34x8h-cp397-distinct-stage-boundary.md), [actual envelope and held metrics](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/609be93f715cc10c899b2351369f745ffc4c6e15/mailbox/AP-007-34x8i-cp397-actual-envelope-audit.md), and [the final Hermitian-metrics source](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/65f879fe5a02ffdf74f80263acf42f1675478a1b).
