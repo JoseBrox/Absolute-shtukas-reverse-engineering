@@ -102,3 +102,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 [Uniform rank–norm estimate audit](AP-007-34x8i-uniform-rank-norm-audit.md): verified the finite-length law with a rank cutoff; the polynomial-tolerance scale is an order statement, not an exact numerical threshold.
 
 [CP397 common safe triple cut](AP-007-34x8i-cp397-common-triple-cut.md): one original residue condition makes all four measured least sections integral; on the unrestricted triples the single intrinsic depth loss is sharp.
+
+[Protected word-coordinate audit](AP-007-34x8i-protected-words-audit.md): verified the complementary ideal and correction mechanisms for literal protected blocks; the rank law concerns additional rank.
