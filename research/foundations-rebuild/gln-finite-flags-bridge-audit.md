@@ -21,3 +21,5 @@ The power comparison and prime cutoff in Theorem 8 preserve the stated fixed-tes
 ## Meaning for the original programme
 
 The strongest usable contact is the **same actual finite diagram** with its named raw maps, supplemented by its reversal and real normalization. A neutral characteristic-zero diagram can identify slopes whose integral projected images are 2Z and 7Z; suitable finite-group flags can distinguish the actual local images. The remaining test is one comparison on a supplied original carrier recovering both its labelled prime-power diagrams and its inherited real pairing, with thresholds and normalization fixed before seeing the results. The audited parts do not establish this for all original carriers. Exact finite replays and independent proof checks as described; no Lean compilation or claim of global reciprocity verification.
+
+[One original OR3 receiver now has a joint exact source test](one-or3-receiver-in-a-gaussian-source-model.md) on a supplied frame: raw cap excess across its cuts reads the inherited pairing. This does not make the frame intrinsic or send the whole marked tower into a literal finite cap.
