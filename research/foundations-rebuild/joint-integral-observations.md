@@ -65,4 +65,4 @@ python3 -B computations/support/joint_least_lifts.py
 python3 -B computations/support/cp397_simultaneous_lifts.py
 ```
 
-The calculations check explicit data and examples. The estimates, uniformity in the number of copies and optimization are proved in the papers. No Lean compilation is claimed. A separate question is how to recover the input metric and degree directly from counts on the original integer vectors.
+The calculations check explicit data and examples. The estimates, uniformity in the number of copies and optimization are proved in the papers. No Lean compilation is claimed. [Counting ordinary words](counts-of-integer-walks.md) now recovers the metric and degree from integer equations once the step alphabet is given.

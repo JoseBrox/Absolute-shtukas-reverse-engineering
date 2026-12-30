@@ -1,0 +1,1558 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.105}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{Counting integer walks}
+\newcommand{\kebase}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a4a9b52bbcce45dede9d9bf29f432b48c34a4bfa/research/foundations-rebuild/print/exact-conditional-gaussian-moments-on-integral-lattices.pdf}{\textup{AP-007.34x8j}}}
+\newcommand{\kzS}{\mathcal S}
+\newcommand{\kzF}{\mathcal F}
+\newcommand{\kzP}{\mathcal P}
+\newcommand{\kzvol}{\operatorname{covol}}
+\newcommand{\kzop}{\mathsf H}
+
+\hypersetup{pdftitle={Exact observations on almost all integer walks},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j4}{Exact observations on almost all\\integer walks}{
+Start with a finite alphabet of centered integer
+steps whose differences generate a lattice.
+Count ordinary words of length $T^2$. The
+frequencies of exact linear equations recover
+a metric and a log covolume on every fixed
+image, including images after other equations
+have been imposed. For any fixed finite list
+of such measurements and any fixed moment
+order we can keep a subset of the very same
+words on which all the conditional Gaussian
+moment identities and uniform residue tests
+hold exactly. Its density tends to one precisely
+in the possible range of moduli $M=o(T)$.
+If $m$ is the first nonzero cumulant order
+after two, the fraction discarded is at most
+$O(T^{2-m}+\exp(-c T^2/M^2))$. For sufficiently
+many moments this has the sharp power in $T$
+and the sharp order in the exponential.
+A polynomial correction respecting every
+measurement removes a logarithmic loss at
+the edge of the range of observations.}
+
+\paragraph{One example.}
+Use six distinct letters with values
+$1,-1,0,0,0,0$. On each original axis make
+$3T^2$ independent choices. No inner product
+is needed to write a path or to test a system
+of integer equations on its endpoint. The
+unit metric is recovered by the counts.
+When the modulus is fixed, a fraction
+$O(T^{-4})$ of the paths suffices for all
+deletions, even if the required order of the
+exact moments is a large fixed integer.
+Requiring the sixth moment already forces
+a loss of at least $1/(9T^4)$.
+
+\paragraph{What is kept.}
+A word can be retained once or deleted.
+There are no new letters, repeated copies
+of a selected word or variable weights on
+the selected words. Different words ending at
+the same lattice point are distinguished. The
+one selection works for the entire specified
+list, including every occupied exact fiber
+and every compatible residue class there.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{From integer letters to a metric}\label{sec:start}
+
+Let $\Lambda$ be a free abelian group of rank
+$d\ge1$ and put $E=\Lambda\otimes_\Z\R$.
+Take a finite alphabet $\Omega$ and a map
+$Z:\Omega\to\Lambda$ satisfying
+\begin{equation}\label{eq:input}
+       \sum_{\omega\in\Omega}Z(\omega)=0,\qquad
+       \sum_{\omega,\omega'}\Z\big(Z(\omega)-Z(\omega')\big)
+                                                =\Lambda .
+\end{equation}
+Letter frequencies are uniform. The map need
+not be injective. For a positive integer $T$,
+the raw experiment consists of all
+$|\Omega|^{T^2}$ words, with endpoint
+\[
+           X=X_T=\sum_{i=1}^{T^2}Z(\omega_i).
+\]
+Write $\rho_T$ for the distribution of $X$ on
+these words. All counts below are counts of
+words, divided by the size of the sample where
+a probability is specified.
+
+The one-letter covariance is the map
+\[
+ Q:E^\vee\longrightarrow E,\qquad
+ Q\ell=|\Omega|^{-1}\sum_\omega
+                   \ell(Z(\omega))Z(\omega),
+\]
+where $E^\vee$ is the real dual space.
+The second condition in \eqref{eq:input}
+makes it positive definite. The inner product
+used below is
+\begin{equation}\label{eq:metric}
+             \langle x,y\rangle=(Q^{-1}x)(y) .
+\end{equation}
+Thus the covariance of $Z$ is the identity
+in this metric. In a lattice basis the Gram
+matrix is rational. Centering fixes the
+origin, and generation by differences rules
+out a proper coset on which every word of
+a given length would have to end. In
+Section~\ref{sec:counts} we will recover
+\eqref{eq:metric} from counts of long words
+alone.
+
+Write $\gamma_U$ for the centered Gaussian
+of identity covariance on a Euclidean
+subspace $U\subset E$, using unit mass at
+zero for the zero space. In orthonormal
+coordinates set
+\begin{equation}\label{eq:log}
+  \log\E e^{\langle z,Z\rangle}
+     =\tfrac12\langle z,z\rangle
+           +\frac{\kappa_m(z)}{m!}+O(\|z\|^{m+1}) .
+\end{equation}
+This holds near zero also for complex $z$,
+using the bilinear extension of the inner
+product in the exponent. Here $m\ge3$ is the
+first higher order with a nonzero homogeneous
+term and $\kappa_m$ is its cumulant polynomial.
+Such an $m$ exists since in a nonzero real
+direction the logarithm grows at most linearly
+at positive infinity. We write
+$\lambda_T=T^{2-m}$.
+
+\Needspace{8\baselineskip}
+\ntitle{The exact tests on a set of words}\label{sec:tests}
+
+A measurement is a linear map on $E$ whose
+kernel is spanned by lattice vectors. A value
+of the map is equivalent to the least lift of
+that value, namely $P_U x$ for $U$ the orthogonal
+complement of the kernel and $P_U$ orthogonal
+projection. The image of $\Lambda$ is identified
+with the lattice $\Lambda_U=P_U\Lambda$ in $U$.
+Using \eqref{eq:metric}, every such $U$ is rational.
+Choose a finite family $\kzS$ of these spaces
+including $0,E$, closed under intersection.
+One can add any prescribed finite list of
+joint measurements before taking intersections.
+
+For $W\subset U$ in the family (allowing
+equality) put
+\[
+ N_{UW}=U\cap W^\perp,\quad
+ K_{UW}=\Lambda_U\cap W^\perp,\quad
+ d_{UW}=\dim U-\dim W .
+\]
+Then $P_W:\Lambda_U\to\Lambda_W$ has kernel
+$K_{UW}$ of rank $d_{UW}$. A class above
+$y\in\Lambda_W$ at modulus $M\ge1$ means a
+coset of $M K_{UW}$ in this fiber. There
+are $M^{d_{UW}}$ such classes. These are
+precisely the compatible residues in
+$\Lambda_U/M\Lambda_U$ by primitivity of the
+kernel. We always reduce in the actual lattice
+before passing to any coarser observation.
+
+\paragraph{Exactness through degree $k$.}
+Let $k\ge0$ be fixed and write $X_U=P_U X$.
+On a nonempty selected set of words take
+uniform probabilities. The requirements are
+the following, for every inclusion $W\subset U$
+in the list and every occupied value $X_W=y$.
+\begin{enumerate}
+\item All classes above $y$ have the same
+conditional probability $M^{-d_{UW}}$.
+\item In each such class and for every
+polynomial $p$ on $N_{UW}$ of degree at most
+$k$, the conditional expectation of
+$p((X_U-y)/T)$ equals $\int p\,d\gamma_{N_{UW}}$.
+\end{enumerate}
+In particular the law at $E$ has the required
+moments in every residue class. At a proper
+measurement, order one recovers the least lift
+and order two recovers the covariance in the
+kernel. A measurement that holds several
+equations fixed is included simply by taking
+their joint map.
+
+These are the tests of \kebase{}, Theorem~1.
+There the finite law was constructed on a
+given Euclidean lattice and, for rational data,
+was uniform on a multiset. Our problem includes
+the capacity of every endpoint, namely the
+number of original words ending there. The
+modulus will also vary with the scale.
+
+\Needspace{8\baselineskip}
+\ntitle{How many words suffice?}\label{sec:theorem}
+
+For a polynomial $F$ on $E$ consider the condition
+\begin{equation}\label{eq:flat}
+    F(y+v)=F(y)+O_y(\|v\|^{k+1})\quad
+   (y\in W,\ v\in W^\perp,\ v\to0,\ W\in\kzS).
+\end{equation}
+Equivalently the polynomial in $v$ has zero
+homogeneous parts of degrees $1,\ldots,k$.
+Write $\kzF$ for the algebra of such polynomials.
+In \eqref{eq:log} denote the term of degree $i$
+by $\kappa_i/i!$ also for $i>m$.
+
+\begin{theorem}\label{th:main}
+Fix the alphabet, measurements and $k$. Take
+an integer $a\ge3$ such that
+$\kappa_i\in\kzF$ for $3\le i<a$.
+In particular one can always take $a=m$.
+Let $M=M_T$ be any sequence of positive
+integers with $s=T/M\to\infty$.
+For all sufficiently large $T$ one can meet
+the exact tests of Section~\ref{sec:tests}
+by discarding a fraction
+\begin{equation}\label{eq:loss}
+                 O\big(T^{2-a}+e^{-c s^2}\big)
+\end{equation}
+of the original words, with $c>0$.
+There are constants $b,B>0$ and a fixed
+integer $D$ such that the following also hold.
+\begin{enumerate}
+\item In each $W$, every lattice point of
+norm at most $b T\min(\sqrt{\log T},s)$ is
+occupied. No retained point has norm greater
+than $B T\min(\sqrt{\log T},s)$.
+\item In every cell specified by an occupied
+$X_W=y$ and a compatible class of $X_U$ above
+it, the fraction of raw words of that cell
+discarded is at most
+\begin{equation}\label{eq:cellloss}
+       C\big(T^{2-a}(1+\|y/T\|)^D+e^{-c s^2}\big).
+\end{equation}
+\end{enumerate}
+Conversely, density tending to one requires
+$M=o(T)$. If $k$ is at least the smallest even
+integer strictly greater than $m$, every
+selection discards at least $c' T^{2-m}$.
+\end{theorem}
+
+The constants can depend on the fixed data and
+$a$. The second assertion concerns a relative
+loss even where a raw cell has very small mass.
+At $W=E$ it applies at each retained endpoint.
+At $y=0$ it applies to the paths satisfying a
+homogeneous system of equations.
+
+\paragraph{Strategy.}
+We calculate the raw frequencies to any fixed
+order. We construct an exact auxiliary law
+separately on each translate of $M\Lambda$,
+with identical projected laws whenever the
+projected translates coincide. This keeps the
+integer periods in the construction fixed.
+We then change this law by a single polynomial.
+It restores all earlier terms in the expansion
+and reduces the mass far enough from the origin
+to fit under the raw counts everywhere.
+The main issue is preserving the identities
+at \emph{every} value of all the measurements.
+
+\Needspace{8\baselineskip}
+\ntitle{Counting endpoints}\label{sec:local}
+
+In a Euclidean space $U$ write
+$\kzop_U=\exp(-\Delta_U/2)$ on polynomials,
+where $\Delta_U$ is the Euclidean Laplacian.
+The sum terminates on each polynomial.
+For $G_U$ of law $\gamma_U$ we have
+\begin{equation}\label{eq:wick}
+         \kzop_U F(z)=\E F(z+iG_U).
+\end{equation}
+This follows by comparing coefficients in
+the exponential generating function. For
+example on a unit axis $\kzop(x^3)=x^3-3x$.
+This is the Hermite polynomial convention
+for variance one. We omit the subscript at $E$.
+
+Define polynomials $F_j$ by formal expansion
+in $t$,
+\begin{equation}\label{eq:formal}
+ \sum_{j\ge0} t^j F_j(z)
+    =\exp\left(\sum_{i\ge3}t^{i-2}
+                              \frac{\kappa_i(z)}{i!}\right).
+\end{equation}
+Thus $F_0=1$, $F_j(0)=0$ for $j>0$, and the
+first correction is $F_{m-2}=\kappa_m/m!$.
+Let $F_{j,U}$ be the restriction to $U$.
+Use Euclidean volume to measure the
+covolume $\kzvol$ of a lattice in its span and set
+\begin{equation}\label{eq:weight}
+ g_{T,U}(x)=\kzvol(\Lambda_U)(2\pi T^2)^{-\dim U/2}
+                          e^{-\|x/T\|^2/2}.
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+For each fixed $J\ge0$, $L>0$, uniformly at
+$x\in\Lambda$ with $\|x/T\|\le L\sqrt{\log T}$,
+\[
+ \frac{\rho_T(x)}{g_{T,E}(x)}
+   =\sum_{j=0}^J T^{-j}\kzop F_j(x/T)
+                   +O\big(T^{-J-1}(1+\|x/T\|)^{D_J}\big)
+\]
+for a fixed $D_J$. The same formula holds
+after projection to $U$, using $g_{T,U}$,
+$\kzop_U$ and $F_{j,U}$.
+\end{lemma}
+
+\begin{proof}
+Put $z=x/T$ and $\phi(w)=\E e^{\langle w,Z\rangle}$.
+Apply Fourier inversion to the masses multiplied
+by $e^{\langle z,X/T\rangle}$. With a bounded
+fundamental domain $\mathcal D$ for $2\pi\Lambda^\vee$
+containing zero in its interior and no other
+period in its closure, the ratio in the lemma is
+\[
+  (2\pi)^{-d/2}\int_{T\mathcal D}
+   e^{-\|z\|^2/2-i\langle z,u\rangle}
+                         \phi((z+iu)/T)^{T^2}\dd u .
+\]
+Here $\Lambda^\vee$ is the lattice of integral
+linear forms, identified with vectors by the
+metric. For $\|u\|\ge\epsilon T$ the contribution
+is exponentially small in $T^2$ for fixed small
+$\epsilon$. Indeed $|\phi(iv)|=1$ requires
+$\langle v,Z-Z'\rangle\in 2\pi\Z$ on every
+pair of letters, so only a period is possible.
+Use compactness and $\|z\|/T\to0$.
+
+On the remaining domain the quadratic term in
+the logarithm gives exactly $e^{-\|u\|^2/2}$ in
+the integrand. The other exponent is bounded
+in absolute value by
+$C(\|z\|^3+\|u\|^3)/T$ and hence by
+$o(1)+\|u\|^2/4$ if $\epsilon$ is small.
+We may restrict to $\|u\|\le T^{1/8}$ up to
+an error smaller than any power of $1/T$.
+There the other exponent tends uniformly to
+zero. Taylor expansion of the logarithm through
+degree $J+2$ and of its remaining exponential
+through order $J$ gives
+\[
+  e^{-\|u\|^2/2}\left(
+   \sum_{j=0}^J T^{-j} F_j(z+iu)
+     +O\big(T^{-J-1}(1+\|z\|+\|u\|)^{D_J}\big)\right).
+\]
+Indeed the logarithmic remainder after multiplying
+by $T^2$ is bounded by
+$C T^{-J-1}(\|z\|+\|u\|)^{J+3}$, and the other
+discarded terms obey the stated bound after
+increasing $D_J$. Integrate using \eqref{eq:wick}.
+The projected alphabet satisfies \eqref{eq:input}
+in $\Lambda_U$, and its logarithm is the restriction
+to $U$. This gives the last assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Holding equations and residues fixed}\label{sec:cells}
+
+For $W\subset U$ let $\rho_T(y,b)$ denote the
+probability of $X_W=y$ together with a specified
+compatible class $b$ of $X_U$ above $y$.
+The spaces in this notation will be fixed.
+
+\begin{lemma}\label{lem:cells}
+Use $s=T/M\ge1$. With the same restrictions on
+$y/T$ as in Lemma~\ref{lem:local}, uniformly in $b$,
+\begin{equation}\label{eq:cell}
+ \frac{M^{d_{UW}}\rho_T(y,b)}{g_{T,W}(y)}
+  =\sum_{j=0}^J T^{-j}\kzop_W F_{j,W}(y/T)
+   +O\big(T^{-J-1}(1+\|y/T\|)^{D}+e^{-c s^2}\big)
+\end{equation}
+for fixed $D$ and $c>0$.
+\end{lemma}
+
+\begin{proof}
+A basis of the kernel extended by lifts of
+a basis of the image gives
+\begin{equation}\label{eq:covol}
+  \kzvol(\Lambda_U)=
+                \kzvol(K_{UW})\kzvol(\Lambda_W),
+\end{equation}
+since orthogonal projection removes the
+kernel components of the lifts. Sum the
+projected expansion at $x=y+v$ with
+$v\in v_0+M K_{UW}\subset N_{UW}$.
+It suffices to use this expansion on the
+larger window $\|x/T\|\le L'\sqrt{\log T}$
+for a sufficiently large fixed $L'$. Indeed
+bounded centered increments give
+\begin{equation}\label{eq:tail}
+   \Prob(\|X/T\|>r)\le C e^{-c_1 r^2}
+\end{equation}
+by the exponential moment bound in each
+coordinate. For instance the second derivative
+of the scalar log moment generating function
+is a tilted variance, uniformly bounded.
+The discarded Gaussian sums with polynomial
+weights also have such a tail, by comparison
+with unit cubes in lattice coordinates.
+The divisor $g_{T,W}(y)M^{-d_{UW}}$ is at
+least a fixed inverse power of $T$, so $L'$
+can make both tails negligible.
+
+After the division, \eqref{eq:covol} leaves
+the Gaussian sum in the normal variables
+$v/T$ with mesh lattice $K_{UW}/s$, multiplied
+by its covolume. Poisson summation replaces
+this sum for any fixed polynomial times the
+Gaussian density by the corresponding integral
+with error $O(e^{-c_2 s^2})$, uniformly in the
+translate. Indeed nonzero frequencies have
+length at least $c_3s$, and the transformed
+functions are again polynomials times Gaussians.
+Factors polynomial in $y/T$ from terms with
+$j>0$ are bounded after multiplication by
+$T^{-j}$. The absolute remainder is estimated
+using an even polynomial majorant in $v/T$.
+Finally
+\[
+  \E \kzop F_j(y/T+G_{N_{EW}})
+                           =\kzop_W F_{j,W}(y/T)
+\]
+by cancellation of the normal Laplacians.
+The same identity from $U$ down to $W$
+gives \eqref{eq:cell}.
+\end{proof}
+
+A congruence imposed first on an ambient free
+group may select only part of its displayed
+residue space. Formula~\eqref{eq:cell} counts
+on the image of the word lattice. To use it
+for that congruence, sum over its actual
+inverse image there.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the letters from nearby counts}\label{sec:counts}
+
+Fix a basis $e_1,\ldots,e_d$ of $\Lambda$.
+For increments $h\in\Lambda$ use the difference
+$\nabla_h L(x)=L(x+h)-L(x)$. Write
+\[
+           L_T(x)=\log\frac{\rho_T(x)}{\rho_T(0)} .
+\]
+This is defined eventually at every fixed
+point. Only ratios of integer counts occur.
+
+\begin{theorem}\label{th:recover}
+Suppose $n=|\Omega|$ is known. The sequences
+of ratios at the fixed points
+$\sum n_i e_i$, $n_i\in\Z_{\ge0}$, $\sum n_i\le n$,
+determine the multiset of letter values.
+Each of the limits below holds with error
+$O(T^{-2})$ for fixed increments.
+\end{theorem}
+
+\begin{proof}
+First recover the inner product by
+\begin{equation}\label{eq:second}
+   \langle h,l\rangle
+       =-\lim_{T\to\infty} T^2
+                         \nabla_h\nabla_l L_T(0).
+\end{equation}
+For $r\ge3$ let $A_j$ be the polynomial
+coefficient of $t^j$ in
+\[
+              \log\left(\sum_{i\ge0}t^i\kzop F_i\right).
+\]
+The term $A_{r-2}$ is
+$\kzop(\kappa_r/r!)+B_r$ with $B_r$ determined
+by lower cumulants. Once those are known, put
+\[
+ L_{T,r}(x)=L_T(x)-\sum_{j=1}^{r-3} T^{-j}A_j(x/T)
+                          -T^{2-r} B_r(x/T).
+\]
+Writing $\kappa_r[h_1,\ldots,h_r]$ for the
+symmetric multilinear form with diagonal
+$\kappa_r$, we obtain
+\begin{equation}\label{eq:recover}
+ \kappa_r[h_1,\ldots,h_r]
+       =\lim_{T\to\infty} T^{2r-2}
+       \nabla_{h_1}\cdots\nabla_{h_r} L_{T,r}(0).
+\end{equation}
+
+Indeed the logarithm of Lemma~\ref{lem:local}
+through $J=2r-1$ gives, up to constants and
+$O(T^{-2r})$ at the finitely many points,
+\[
+ -\tfrac12\|x/T\|^2+
+             \sum_{j=1}^{2r-1}T^{-j}A_j(x/T).
+\]
+A difference of order $r$ kills degrees below
+$r$. Each $A_j$ has only degrees congruent
+to $j$ modulo two by \eqref{eq:formal} and
+\eqref{eq:wick}. Thus the term with $j=r-1$
+contributes $O(T^{-2r})$, as do all later terms.
+At $j=r-2$ only the leading degree of
+$\kzop(\kappa_r/r!)$ remains after subtraction
+and differencing. Its factor $1/r!$ cancels.
+The argument at $r=2$ uses the quadratic term
+alone and gives \eqref{eq:second}.
+
+Take all $h_i$ among the basis vectors, with
+repetition. Through $r=n$ these differences
+use only the stated points. On any linear form
+we now know the first $n$ moments and hence the
+first $n$ power sums of its $n$ values, counted
+with multiplicity. Newton's identities recover
+the characteristic polynomial of these values.
+Doing this with a variable vector $v$ gives
+\[
+        \prod_{\omega\in\Omega}
+                    (u-\langle v,Z(\omega)\rangle).
+\]
+Unique factorization recovers the multiset.
+\end{proof}
+
+This inversion uses the raw counts. For instance
+$T^4\nabla_h\nabla_l\nabla_b L_T(0)$ recovers
+the third cumulant. Forcing exact Gaussian
+third moments can erase information of just
+this order from the statistics of a selected
+set. The names of letters with equal value are
+of course not determined by the counts.
+
+\Needspace{8\baselineskip}
+\ntitle{Detecting the sign of a product}\label{sec:sign}
+
+Let $a,b$ be independent uniform letters in
+$\{-1,0,1\}$. Compare the two alphabets
+\[
+             (a,b,ab),\qquad (a,b,-ab).
+\]
+Each generates $\Z^3$ by differences, since the
+letters with a zero entry give the first two
+axes and one can subtract these from $(1,1,\pm1)$.
+Both covariance matrices are
+$\operatorname{diag}(2/3,2/3,4/9)$. No second
+derivative can distinguish the two experiments.
+But in the recovered metric the third cumulant
+on $e_1,e_2,e_3$ is
+\[
+       (3/2)^2(9/4)\,\E[a b(\pm ab)]=\pm9/4.
+\]
+Use the scaled third difference of
+Section~\ref{sec:counts} for the two sets of
+raw counts, writing $d_+(T),d_-(T)$ for the
+answers. For the first experiment one can also
+use the centered third difference, replacing
+each $\nabla_h$ by
+$(\nabla_h-\nabla_{-h})/2$. It equals
+$(d_+(T)-d_-(T))/2$ by the symmetries under
+sign changes in any two coordinates.
+
+\begin{center}
+\begin{tabular}{r|rrr}
+ $T$ & $d_+(T)$ & $d_-(T)$ & centered, first experiment\\\hline
+  2 & $-32.68142$ & $-33.96210$ & $0.64034$\\
+  4 & $-23.23462$ & $-27.26111$ & $2.01324$\\
+  8 & $2.17969$ & $-2.18440$ & $2.18204$\\
+ 12 & $2.21922$ & $-2.21923$ & $2.21923$\\
+ 16 & $2.23257$ & $-2.23257$ & $2.23257$\\
+ 24 & $2.24222$ & $-2.24222$ & $2.24222$
+\end{tabular}
+\end{center}
+
+The forward difference even gives the wrong
+sign for the first experiment at the two
+shortest lengths. The limit in
+\eqref{eq:recover} matters.
+
+Here is a direct count for the table. Let
+$u_n(t)$ count length $n$ strings of the three
+letters with sum $t$. To reach $(x,y,z)$ in
+the first experiment, choose the counts
+$p,m,h$ of $a=1,-1,0$, with $p-m=x$ and
+$p+m+h=T^2$. If the sum of the $b$'s where
+$a=-1$ is $t$, the other two sums are $t+z$
+and $y-2t-z$. Thus one sums
+\[
+       \frac{(T^2)!}{p!\,m!\,h!}
+          u_p(t+z)u_m(t)u_h(y-2t-z)
+\]
+over these choices and all $t$. Only the final
+logarithms in the table require rounding.
+
+\Needspace{8\baselineskip}
+\ntitle{The degree on images and on equations}\label{sec:degree}
+
+Consider a measurement $A:E\to F$,
+$U=(\ker A)^\perp$, $L_A=A\Lambda$.
+Give $AE$ the quotient metric by transporting
+the one on $U$ along $A|_U$. The least lift
+of $y$ is $s_A y=(A|_U)^{-1}y$. Use the sign
+convention $f(L)=\log\kzvol(L)$. For
+$r=\rank L_A$ Lemma~\ref{lem:local} gives
+\begin{align}
+  f(L_A)&=\lim_{T\to\infty}
+     \big(\log\Prob(AX=0)+r\log(\sqrt{2\pi}\,T)\big),
+                                                   \label{eq:return}\\
+  \|s_A y\|^2&=-2\lim_{T\to\infty}
+     \log\frac{\Prob(AX=T y)}{\Prob(AX=0)}
+          \qquad (y\in L_A).                     \label{eq:return2}
+\end{align}
+The rank itself is the negative slope against
+$\log T$ in the first count. Alternatively one
+can use \eqref{eq:second} on $L_A$. These limits
+hold also after the selection of
+Theorem~\ref{th:main} by \eqref{eq:cellloss}.
+The higher precision in Theorem~\ref{th:recover}
+is a separate assertion.
+
+\paragraph{After holding equations.}
+Let $C$ be another measurement. On $CX=0$
+the lattice of possible $A$-values over the
+whole kernel is $L=A(\Lambda\cap\ker C)$
+with its quotient metric from $\ker C$.
+The ratio of the two zero counts for $(C,A)$
+and for $C$ gives \eqref{eq:return} on $L$
+with $r$ replaced by $\rank L$. Indeed
+projection of the joint image to the first
+component has this kernel with its indicated
+metric, and its quotient is the image of $C$
+with its own quotient metric. Use
+\eqref{eq:covol} and divide the two asymptotics.
+The analogous ratio at $(0,T y)$ and $(0,0)$
+gives \eqref{eq:return2} on $L$. Include the
+joint measurement when using a selected set.
+
+\paragraph{Integral indices.}
+For a lattice $D$ in the target containing
+$L_A$, reduction in $D$ kills precisely
+\[
+        (L_A\cap M D)/M L_A \simeq (D/L_A)[M]
+\]
+on $L_A/M L_A$, by sending $M v$ to the class
+of $v$. The bracket denotes elements killed
+by $M$. By Lemma~\ref{lem:cells} the raw
+residues tend relatively to uniform on the
+actual image when $M=o(T)$, and after selection
+they are exactly uniform there. Consequently
+the sizes of these kernels at the powers of a
+prime record the elementary divisors at that
+prime. The same computation on a held kernel
+uses the actual image $L$.
+
+\paragraph{Product law.}
+In an exact sequence with induced metrics
+$f$ adds by \eqref{eq:covol}. Passage to a
+finite-index sublattice adds the log index.
+For the tensor metric the Gram matrix of
+a tensor basis is the Kronecker product, so
+\begin{equation}\label{eq:product}
+ f(L\otimes L')=(\rank L')f(L)+(\rank L)f(L').
+\end{equation}
+This proves the law for the degrees read by
+the counts whenever the tensor metric is
+realized. Section~\ref{sec:letters} gives
+a realization from pairs of letters.
+
+\Needspace{8\baselineskip}
+\ntitle{An exact law before imposing the capacities}\label{sec:affine}
+
+We need a uniform version of the construction
+in \kebase{}. The point is to work at scale
+$s=T/M$ with a fixed lattice even when $M$
+is large. We give details of the uniformity
+and of the compatibility of the translates.
+The following result uses only the rational
+Euclidean lattice, without letters.
+
+\begin{proposition}\label{prop:law}
+Take $s\to\infty$ as in Theorem~\ref{th:main}.
+Fix a moment order $h$ and a desired precision
+$A>0$. There is a rational probability $\mu$
+on $\Lambda$ meeting the tests through $h$.
+Its common denominator is bounded by a fixed
+power of $T$. For every $U$ its marginal
+$\mu_U$ has support exactly the lattice points
+in
+\begin{equation}\label{eq:cutoff}
+ B_U(MR)=\{x\in U:\|P_Wx\|\le r_{\dim W} M R
+                              \ (W\in\kzS,\ W\subset U)\},
+\end{equation}
+where $R=s\min(\sqrt{B_0\log T},s)$,
+$0<r_0<\cdots<r_d<1$ and $B_0>0$ are
+fixed. On this support,
+\begin{equation}\label{eq:law}
+             \mu_U(x)=g_{T,U}(x)
+                   \big(1+O(T^{-A}+e^{-c s^2})\big).
+\end{equation}
+In particular the law can be made accurate to
+any fixed power of $1/T$ when
+$M=o(T/\sqrt{\log T})$.
+\end{proposition}
+
+For each $U$ consider all the grids
+\[
+ \mathcal L_U(\alpha)=\alpha+\Lambda_U,\qquad
+                  \alpha\in M^{-1}\Lambda_U/\Lambda_U .
+\]
+Projection to $W$ sends such a grid onto a
+single grid in $W$. We seek a law on each
+grid at scale $s$, with modulus one, whose
+projections are precisely the already chosen
+laws on the smaller grids. A grid is assigned
+only one law regardless of how many larger
+grids project to it.
+
+We first describe the construction on these
+grids. The estimates and the assembly of $\mu$
+will finish the proof of Proposition~\ref{prop:law}.
+
+\Needspace{8\baselineskip}
+\ntitle{Simultaneous equations on the grids}\label{sec:congruence}
+
+Fix $U$ and one of its grids. We use the
+following facts proved in \kebase{}, Sections
+3--7. Choose fixed periods $H_{UW}$ of finite
+index in $K_{UW}$ for proper $W\subset U$.
+For any two targets $W,V$ put $J=W\cap V$,
+$H=H_{UW}+H_{UV}$. Require
+\begin{equation}\label{eq:periods}
+    H_{UJ}\subset H,\qquad
+    H_{WJ}\subset P_WH,\qquad H_{VJ}\subset P_VH
+\end{equation}
+where the last two are used for strict
+inclusions. Such periods are chosen from the
+largest spaces down, and within each source
+from larger targets to smaller ones. Each
+condition on a new period is containment in
+a known finite-index subgroup. The choices
+here are those for modulus one.
+
+Write a finite signed measure on this grid
+as a sum of point masses. Translation by
+$v\in\Lambda_U$ acts by $[v]$. Upon choosing
+a bounded grid origin we identify the module
+of sums with the Laurent polynomial ring of
+$\Lambda_U$. Let $I_W$ be the ideal generated
+by $[v]-1$ for $v\in H_{UW}$. Two measures
+give the same moments of degrees $<q$ on
+every $H_{UW}$-coset precisely when they
+agree modulo $I_W^q$. Indeed powers of coordinate
+differences test the coefficients of the
+binomial expansion on that coset.
+
+At $y=P_Wx$ let $\mu_{W,\beta}$ be the chosen
+law on the projected grid. For each
+$H_{UW}$-coset over $y$ prescribe the sum
+against a polynomial $P(x-y)$ to be
+\begin{equation}\label{eq:jet}
+        \frac{\mu_{W,\beta}(y)}{[K_{UW}:H_{UW}]}
+                          \E P(sG_{N_{UW}}).
+\end{equation}
+The prescription at $W$ and that at $V$
+agree modulo $(I_W+I_V)^q$ whenever the
+lower laws already obey the corresponding
+prescriptions through degree $q-1$. Indeed
+$I_W+I_V=I_H$. Over a coset of $H$ one can
+first integrate in $N_{UW}$ and then in
+$N_{WJ}$ by \eqref{eq:periods}. The normal
+Gaussians add orthogonally and the two indices
+multiply to $[K_{UJ}:H]$, by the kernel and
+image of $P_W$ on $H$. This answer depends
+only on the projected grid law at $J$ and
+agrees with the one through $V$.
+
+For clarity, the step that solves more than
+two prescriptions uses the containment
+\begin{equation}\label{eq:contain}
+ \bigcap_{j<i}(I_i+I_j)^b
+              \subset I_i^q+\prod_{j<i} I_j^q
+\end{equation}
+for fixed ideals in a Noetherian ring, fixed
+$q$ and sufficiently large $b$
+(\kebase{}, Lemma~5). It follows by reducing
+modulo $I_i^q$ and using Artin--Rees successively
+on the remaining ideals. List the targets
+$W_i$ and put $I_i=I_{W_i}$. Start at the
+last target with a required power $q_U\ge h+1$.
+Working backwards, raise the required power
+from $q$ to $b$ at each preceding step as in
+\eqref{eq:contain}. Require all smaller grid
+laws to provide the largest power so obtained.
+This fixes every order before building any laws.
+
+Now process the targets forwards. Suppose the
+current signed measure has met the earlier
+prescriptions modulo $I_j^b$. At $W_i$ take a
+representative $D$ of the discrepancy, desired
+minus current, modulo $I_i^q$. Then $D$ belongs
+to the right hand side of \eqref{eq:contain}.
+Indeed a representative at power $b$ belongs
+to the left hand side by compatibility, and
+the two differ by an element of $I_i^q$. Add
+only the part in the product ideal to the
+current measure. It corrects the new condition
+and preserves the earlier ones at power $q$.
+This argument uses higher precision for membership
+alone. Only discrepancies at the requested
+lower power need be estimated or added.
+
+\Needspace{8\baselineskip}
+\ntitle{Uniform bounds on the corrections}\label{sec:bounds}
+
+We verify that the support and positivity
+arguments of \kebase{} apply with constants
+independent of the grid, $M$ and $T$.
+
+\paragraph{Representing the discrepancies.}
+For each coset over $y$ choose its representative
+$y+v$ with $v$ in a bounded fundamental region
+of $H_{UW}$. A fixed rectangular grid from
+this point in a basis of $H_{UW}$ suffices to
+interpolate polynomials of degree $<q$. The
+transpose gives a representative of any given
+moment list there, with coefficients bounded
+by a constant times the largest absolute
+prescribed moment on the coset. Indeed translation
+by $v$ on polynomials of bounded degree has
+bounded matrix entries. In rational coordinates
+these matrices have a common denominator dividing
+$C M^{C'}$ for fixed positive integers $C,C'$,
+since $v$ has denominator dividing a fixed
+multiple of $M$.
+
+\paragraph{Dividing in \eqref{eq:contain}.}
+Use \kebase{}, Proposition~4 with the fixed
+generators of the two ideals on the right.
+The part retained on division has support in
+a bounded enlargement of the convex hull of
+the input support, and at $x$ its coefficient
+has absolute value at most
+\[
+             C(1+R)^C\max_{\|u\|\ge\|x\|-C}|D_u|
+\]
+for input in a ball of radius $O(1+R)$.
+It costs a fixed denominator factor. These
+statements include multiplication by the fixed
+generators. The bounded grid origin changes
+radii by a bounded amount. No generator or
+order depends on the translate.
+
+\paragraph{Starting values.}
+Use the constants $r_j$ in \kebase{}, Section~8.
+They can be chosen with $1-r_{j+1}^2$ sufficiently
+small compared with $1-r_j^2$, depending only
+on the angles between listed spaces. Two facts
+will be used. First, for $y\in B_W(R)$ and
+$W\subsetneq U$,
+\[
+       y+\{v\in N_{UW}:\|v\|\le c_0 R\}
+                                                \subset B_U(R)
+\]
+for a fixed $c_0>0$ (Lemma~7 there). Second,
+the inward moves of Lemma~11 there are uniform
+on grids, as checked below.
+
+Start with $g_{s,U}$ on the grid in $B_U(R)$
+and zero outside, with an optional relative
+rounding error at most $e$. At zero use just
+mass one. Before rounding, the discrepancy in
+\eqref{eq:jet} with $g_{s,W}$ on $B_W(R)$
+in place of the lower law is bounded by
+\[
+  C s^C g_{s,W}(y)
+              \big(e^{-c s^2}+e^{-c R^2/s^2}\big)
+\]
+for each prescribed monomial. Use Poisson
+summation over the full fixed period, as in
+Lemma~\ref{lem:cells}, and the normal room
+$c_0R$ to estimate the omitted Gaussian tail.
+Outside $B_W(R)$ both sides are zero.
+
+\paragraph{Propagation.}
+Measure errors by the supremum of the absolute
+error divided by $g_{s,U}$ on the whole grid.
+All intermediate supports lie in a bounded
+enlargement of $B_U(R)$. Indeed a correction
+is made within bounded distance of the smaller
+convex set $B_W(R)$, by the two support bounds
+above and $P_W B_U(R)\subset B_W(R)$.
+It therefore respects the outer radius
+$r_{\dim U}R$ for large $R$. Sums and polynomial
+moments cost at most powers of $s$ since
+$R\le s^2$ and $\|P_Wx\|\le\|x\|$.
+A bounded increase of radius costs at most
+$\exp(O((1+R)/s^2))=O(1)$ in the Gaussian
+weights. Thus the division estimate costs
+only another power of $s$. These bounds apply
+at each step of the fixed finite induction.
+
+\paragraph{Removing outlying points.}
+The signed solution can still have points
+just outside the smaller cutoffs. Process the
+nonzero proper $W$ by decreasing dimension.
+Take the entire slice $D_y$ at $P_W x=y$
+with $\|y\|>r_{\dim W}R$. For every proper
+target $V$ containing $W$ the slice belongs
+to $I_V^{q_U}$, since \eqref{eq:jet} prescribes
+zero on every such coset in the slice.
+Add the correction
+\[
+       -D_y\prod_{V\not\supset W}
+                            (1-[h_V])^{q_U},
+        \qquad h_V\in H_{UV},
+\]
+over the other proper targets. This preserves
+every prescription. The untranslated term removes
+the slice. As in \kebase{}, Lemmas~8 and~11,
+one can choose all nonempty sums of these steps
+with multiplicities at most $q_U$ to move
+points inside the $W$ cutoff while respecting
+all earlier cutoffs. In detail, set
+$\eta=1-r_{\dim W}^2$. The separation of the
+radii ensures
+$\|(1-P_V)y\|\ge20\sqrt\eta\,R$ for the
+indicated $V$, whereas any earlier or current
+projection within bounded distance of its
+boundary differs from $y$ by at most
+$4\sqrt\eta\,R$. Approximate a vector of large
+fixed length in direction $-(1-P_V)y$ by
+$h_V$ with bounded error. Its scalar product
+with each of those projections is negative
+of magnitude at least a constant times the
+chosen length times $\sqrt\eta\,R$. This
+overcomes the bounded radial overrun. These
+are Euclidean inequalities and the available
+translation steps are unchanged on each grid.
+The moves cost integer combinations at bounded
+distances and act only on errors outside the
+cutoff.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:law}]
+Starting at zero and constructing the grid
+laws by increasing dimension now gives, on
+every grid, a final relative error on the
+cutoff at most
+\[
+       C s^C\big(e+e^{-c_1s^2}+e^{-c_1 R^2/s^2}\big)
+\]
+and zero mass outside. The exponent $C$ and
+$c_1>0$ do not depend on $B_0$. Choose $B_0$
+large enough that the last term with its
+prefactor is $O(T^{-A}+e^{-c s^2})$, decreasing
+$c>0$ as needed. The smallest initial weight
+inside is at least a fixed multiple of
+$T^{-d-B_0/2}$. Rounding to multiples of
+$T^{-D_0}$ for sufficiently large fixed $D_0$
+therefore suffices. The resulting coefficients
+are positive on the cutoff for large $T$.
+
+The lower laws, the translated interpolation
+matrices, the scale $s=T/M$, the shifted
+coordinate monomials and the Gaussian moments
+in rational coordinates introduce only fixed
+factors and powers of $M$ in the denominators.
+There are a fixed number of successive stages
+on any chain. Thus one denominator of the form
+$C_0 T^{D_0} M^{C_1}$ works on \emph{all} grids
+for fixed integers $C_0,C_1$. All grid laws
+are probabilities by the prescription at zero.
+
+Choose a grid uniformly at $E$, draw from its
+law and multiply the outcome by $M$. The
+projected grid at $U$ is uniform among
+$M^{\dim U}$ choices. A point $x\in\Lambda_U$
+belongs after scaling to exactly one of them,
+so its mass is $M^{-\dim U}$ times the grid
+mass at $x/M$. This gives \eqref{eq:law} and
+\eqref{eq:cutoff}. Above an occupied $y$ at
+$W$ all compatible $U$-grids project to the
+same lower law. Thus they remain equally
+likely given $y$. Each one gives the required
+moments by summing \eqref{eq:jet} and scaling
+by $M$. This proves all assertions.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Polynomials adapted to all the measurements}\label{sec:forms}
+
+If $W\subset U$, write $I_U(W)$ for the ideal in
+the ordinary polynomial ring on $U$ generated by
+linear functions vanishing on $W$. Its $q$th
+power consists of the polynomials of normal
+degree at least $q$ in every term, by writing
+coordinates in $W\oplus N_{UW}$. Thus
+\eqref{eq:flat} means
+$F-F\circ P_W\in I_E(W)^{k+1}$. These constraints
+are homogeneous, rational in a lattice basis
+and preserved under multiplication. Their
+solution space $\kzF$ is a graded algebra.
+
+One does not change this algebra by closing a
+list under intersections. At a point in $W$
+each differential of order $1$ through $k$ of
+a solution vanishes when any argument is normal
+to $W$. Indeed one may differentiate the normal
+conditions further in tangent directions. At a
+point of $W\cap V$ use
+$(W\cap V)^\perp=W^\perp+V^\perp$.
+
+\begin{lemma}\label{lem:forms}
+For every sufficiently large even $D$ there is
+a rational homogeneous polynomial $H$ of
+degree $D$ in $\kzF$ strictly positive off zero.
+There is also, for each unit vector $v$, a
+homogeneous polynomial $H_v$ of positive degree
+with
+\begin{equation}\label{eq:point}
+ H_v(v)>0,\qquad
+           H_v(x)\langle v,x\rangle^j\in\kzF
+                                      \quad(j\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Construct homogeneous forms $H_U$ of common
+degree $D$ on each $U$, starting with zero on
+the zero space. We require
+\begin{equation}\label{eq:forms}
+        H_U-H_W\circ P_W\in I_U(W)^{q_U}
+                                  \quad(W\subsetneq U),
+\end{equation}
+with powers $q_U\ge k+1$ chosen as in
+Section~\ref{sec:congruence}, now using the
+ordinary homogeneous ideals $I_U(W)$.
+These choices precede the choice of $D$.
+
+To check the extension step, put $J=W\cap V$.
+The two prescribed polynomials on $U$ agree
+modulo $I_U(J)^b$ to any power $b$ required
+at this stage. In fact both agree with
+$H_J\circ P_J$ to that power by the earlier
+extensions at $W,V$ and $P_JP_W=P_JP_V=P_J$.
+Here $I_U(J)=I_U(W)+I_U(V)$. Apply
+\eqref{eq:contain} successively exactly as
+for the grid equations. Take the degree $D$
+part of each correction, permissible because
+the ideals are homogeneous. All calculations
+may be made over $\Q$. This gives
+\eqref{eq:forms} before imposing positivity.
+
+If each smaller form is positive off zero, the
+extension is already positive on the part of
+the unit sphere lying in a proper listed space.
+For $t_U$ proper targets add a sufficiently
+large positive rational multiple of
+\begin{equation}\label{eq:positive}
+     \|x\|^{D-2q_U t_U}
+       \prod_{W\subsetneq U}\|x-P_Wx\|^{2q_U}
+\end{equation}
+where the product runs over those targets.
+Take $D$ large even so every exponent is
+nonnegative. This addition preserves all
+congruences. It is strictly positive on the
+remaining compact part of the sphere outside
+any open neighborhood of the listed spaces.
+This gives positivity by induction and proves
+the first assertion with $H=H_E$.
+
+For the second assertion prescribe the zero
+polynomial on all spaces not containing $v$.
+They are closed downwards. At the smallest
+listed space containing $v$, namely the
+intersection of all those containing it, use
+\eqref{eq:positive}. All proper targets there
+miss $v$. Extend to the other spaces as before,
+with no positivity requirement. Put $H_v=H_E$
+for this second construction. It vanishes to
+order at least $k+1$ on every space not containing
+$v$. Along any space containing $v$, the factor
+$\langle v,x\rangle$ is constant on normal
+fibers. This proves \eqref{eq:point}.
+\end{proof}
+
+\paragraph{Example.}
+When the measurements are spans of subsets of
+an orthonormal basis, $\sum_i x_i^D$ works
+for every even $D>k$. For oblique subspaces
+such a sum typically has nonzero first normal
+derivatives. Even the invariant polynomial
+$\|x\|^D$ has a nonzero second normal derivative
+along a nonzero proper subspace. The extension
+in Lemma~\ref{lem:forms} accommodates the
+actual configuration of spaces.
+
+\Needspace{8\baselineskip}
+\ntitle{Changing the weights without changing the tests}\label{sec:multiplier}
+
+For a polynomial $F$ let $F|_U$ denote its
+restriction, regarded as a polynomial on $U$.
+
+\begin{lemma}\label{lem:multiplier}
+Let $F\in\kzF$ have degree at most $b$.
+If a probability $\mu$ meets the tests through
+$k+b$, multiply each mass at $x$ by
+$\kzop F(x/T)$. The new signed measure has
+total mass $F(0)$ and marginal at $u$ in $U$
+equal to
+\begin{equation}\label{eq:multiply}
+          \mu_U(u)\,\kzop_U(F|_U)(u/T).
+\end{equation}
+All the tests through $k$ continue to hold as
+linear identities. In particular a nonnegative
+result of positive mass can be normalized and
+used for the original tests.
+\end{lemma}
+
+\begin{proof}
+For the marginal, condition at $X_U=u$ and
+use the exact normal moments in $U^\perp$.
+Integration cancels the normal part of the
+operator $\exp(-\Delta_E/2)$ and gives
+\eqref{eq:multiply}. Taking $U=0$ gives the
+mass.
+
+Now decompose $U=W\oplus N_{UW}$. By
+\eqref{eq:flat} the polynomial $F|_U$ is the
+sum of $F|_W$ in the first variable and terms
+of homogeneous normal degrees $j>k$ with
+polynomial coefficients on $W$. Upon applying
+$\kzop_U$, their normal factors are Hermite
+polynomials orthogonal in $\gamma_{N_{UW}}$
+to all degrees at most $k$. This orthogonality
+follows by expanding the Gaussian integral
+of two generating functions
+$e^{\langle h,z\rangle-\|h\|^2/2}$ and
+$e^{\langle l,z\rangle-\|l\|^2/2}$, which gives
+$e^{\langle h,l\rangle}$. Products of the
+multiplier with the tested polynomial have
+degree at most $b+k$. Hence in each compatible
+class above $y$ the new unnormalized sum against
+the test $p$ is
+\[
+    M^{-d_{UW}}\mu_W(y)\kzop_W(F|_W)(y/T)
+                               \int p\dd\gamma_{N_{UW}}.
+\]
+This proves the assertion, including for the
+constant test.
+\end{proof}
+
+There is also a converse at the level of
+Gaussian polynomials. If $\kzop F$ integrated
+against the normal Gaussian on each fiber has
+all moments through $k$ equal to its integral
+times the standard moments, then $F\in\kzF$.
+Indeed testing against Hermite polynomials
+of degrees $1,\ldots,k$ kills the corresponding
+coefficient polynomials on $W$ after
+$\kzop_W$ is applied. This operator is invertible
+on polynomials. Thus precisely the normal
+degrees in \eqref{eq:flat} must be absent.
+
+\Needspace{8\baselineskip}
+\ntitle{Selecting distinct words}\label{sec:selection}
+
+\begin{proof}[Proof of the construction in Theorem~\ref{th:main}]
+Write $q=a-2$. In \eqref{eq:formal} all
+$F_j$ for $j<q$ belong to $\kzF$ by its algebra
+property. Choose $H$ as in Lemma~\ref{lem:forms}
+with degree larger than those of $F_0,\ldots,F_q$.
+By its positive leading form there is a positive
+integer $b_0$ with
+\[
+            \kzop F_q+\kzop H+b_0\ge 1
+                                     \qquad\text{on }E .
+\]
+Use Proposition~\ref{prop:law} with $A>q+1$
+and $h=k+\deg H$. Put
+\begin{equation}\label{eq:tilt}
+   F^{(T)}=\sum_{j<q}T^{-j} F_j-T^{-q}(H+b_0),
+   \qquad
+   \sigma(x)=\mu(x)\kzop F^{(T)}(x/T).
+\end{equation}
+The multiplier tends to one uniformly on the
+support, since $\|x/T\|=O(\sqrt{\log T})$ there.
+Lemma~\ref{lem:multiplier} gives a positive
+measure of mass $1-b_0T^{-q}$ satisfying
+all the linear identities.
+
+On the support, compare \eqref{eq:law} and
+\eqref{eq:tilt} with Lemma~\ref{lem:local}
+through $J=q$. After division by $g_{T,E}(x)$,
+the raw mass minus $\sigma(x)$ is
+\[
+   T^{-q}\big(\kzop F_q(x/T)+\kzop H(x/T)+b_0\big)
+                           +o(T^{-q})+O(e^{-c s^2})
+\]
+uniformly. The raw ratio tends uniformly to
+one there. Thus for some constant $C$,
+\begin{equation}\label{eq:domination}
+           \sigma(x)\le(1+C e^{-c s^2})\rho_T(x)
+                                  \qquad(x\in\Lambda).
+\end{equation}
+The normalized law $\nu=\sigma/(1-b_0T^{-q})$
+has common denominator $D_T$ at most polynomial
+in $T$. Indeed the polynomials, Gaussian
+operators and projections have rational
+coefficients in rational coordinates, the
+powers of $T$ are integral and $b_0$ is fixed.
+
+Let $N=|\Omega|^{T^2}$ and let $L$ be the
+largest multiple of $D_T$ at most
+\[
+           N (1-b_0T^{-q})/(1+C e^{-c s^2}).
+\]
+Choose exactly $L\nu(x)$ distinct words ending
+at each $x$. This is possible by
+\eqref{eq:domination}, and loses at most an
+additional $D_T/N$ in density from rounding.
+Each selected word has equal weight.
+
+The support bounds follow from \eqref{eq:cutoff}.
+In a cell above $y$ the selected count divided
+by $N$ is exactly
+\[
+ \frac{L}{N(1-b_0 T^{-q})}
+ \frac{\mu_W(y)}{M^{d_{UW}}}
+                         \kzop_W(F^{(T)}|_W)(y/T).
+\]
+After division by $g_{T,W}(y)M^{-d_{UW}}$
+this agrees with \eqref{eq:cell} through
+$j<q$ up to $O(T^{-q}+e^{-c s^2})$ from
+the common factor and \eqref{eq:law}.
+The remaining terms are bounded by
+$O(T^{-q}(1+\|y/T\|)^D+e^{-c s^2})$.
+The divided raw mass is uniformly close to
+one on these cells. This proves \eqref{eq:cellloss}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Necessary losses}\label{sec:lower}
+
+\begin{proof}[Proof of the converse in Theorem~\ref{th:main}]
+Let $\delta$ be the fraction deleted. A nontrivial
+character on $\Lambda/M\Lambda$ has expectation
+zero on the retained words. Hence its absolute
+raw expectation is at most $\delta$. For a
+shortest nonzero $\ell\in\Lambda^\vee$ and
+$M\ge2$ the character of frequency $\ell/M$
+is nontrivial, since $\ell$ is primitive. Along
+any sequence with $M\to\infty$ this gives
+\begin{equation}\label{eq:frequency}
+ \delta\ \ge\
+   \big|\E e^{2\pi i\ell(Z)/M}\big|^{T^2}
+   =\exp\big(-(2\pi^2\|\ell\|^2+O(M^{-2}))s^2\big)
+\end{equation}
+by the real part of \eqref{eq:log}. In
+particular $\delta\to0$ implies $M=o(T)$.
+
+For the other assertion take a unit $v$ with
+$\kappa_m(v)\ne0$ and $Y=\langle v,X/T\rangle$.
+Write $g_j$ for the scalar Gaussian moments.
+The raw moments below $m$ equal $g_j$,
+the $m$th is $g_m+\lambda_T\kappa_m(v)$,
+and for any higher fixed $j$ they are
+$g_j+O(\lambda_T)$. This follows by expanding
+the generating function of the sum. In
+particular $\delta>0$ if $k\ge m$. Write
+$D_j$ for the moments on the discarded words.
+For $l=1$ when $m$ is odd and $l=2$ otherwise,
+both $m-l$ and $m+l$ are even. If $k\ge m+l$,
+subtraction of the retained moments gives
+\[
+  D_{m-l}=g_{m-l},\qquad
+  D_m=g_m+u\kappa_m(v),\qquad
+  D_{m+l}=g_{m+l}+O(u),\qquad
+  u=\lambda_T/\delta.
+\]
+But $D_m^2\le D_{m-l} D_{m+l}$ by
+Cauchy--Schwarz. This bounds $u$ and proves
+the claimed lower bound.
+\end{proof}
+
+Thus $\delta=O(T^{-q})$ for a fixed $q>0$
+requires $M=O(T/\sqrt{\log T})$. Conversely
+at $q=a-2$ the construction gives that error
+for $M\le c_0 T/\sqrt{\log T}$ with sufficiently
+small fixed $c_0>0$. These assertions determine
+the order of the transition. They do not give
+the sharp constant at its boundary.
+
+\paragraph{A negative even discrepancy.}
+If $m$ is even and $\kappa_m(v)<0$, a lower
+bound of order $\lambda_T$ already follows
+for $k=m$ from $D_m\ge0$. Taking account of
+the lower moments gives sharper constants,
+as in the next example.
+
+\Needspace{8\baselineskip}
+\ntitle{When can we keep every word?}\label{sec:all}
+
+\begin{theorem}\label{th:all}
+Fix $M,k$. For $T^2>k$ the full set of words
+meets the tests if and only if the following
+two conditions hold on single letters, for
+each $W$ and each occupied $P_W Z=y$.
+\begin{enumerate}
+\item The conditional moments of $Z-y$ through
+order $k$ are Gaussian in $W^\perp$.
+\item The conditional classes of $Z$ above $y$
+at modulus $M$ are uniform.
+\end{enumerate}
+The first condition ignores residues and the
+second only counts letters. The first is also
+equivalent to $\kappa_i\in\kzF$ for every $i\ge3$.
+\end{theorem}
+
+\begin{proof}
+It suffices to check $E$ over each $W$. Indeed
+projection to $U$ takes the uniform classes
+onto the uniform classes there since
+$P_U K_{EW}=K_{UW}$, and it takes the normal
+Gaussian onto the required normal Gaussian.
+
+For $t\in W$ and $u\in W^\perp$ consider
+\[
+  D(t,u)=e^{-\|u\|^2/2}\E e^{\langle t+u,Z\rangle}.
+\]
+Condition 1 is equivalent to the vanishing
+of its terms of degrees $1,\ldots,k$ in $u$
+for all $t$ near zero. Indeed the exponentials
+in the distinct $y$ are linearly independent,
+as seen by restricting to a generic line.
+The same is true with $D$ replaced by $\log D$
+near zero. Expanding that logarithm gives
+exactly the assertion about the cumulants.
+For $T^2$ independent letters the analogous
+function, using unscaled arguments and Gaussian
+variance $T^2$, is $D(t,u)^{T^2}$. Its logarithm
+has the required vanishing precisely under
+the same condition.
+
+Now insert into $D$ a character $\chi(Z)$
+of $\Lambda/M\Lambda$ nontrivial on $K_{EW}$.
+Every nontrivial character of the classes
+along the kernel is obtained this way, since
+the projection splits integrally. Condition 2
+is equivalent to $D_\chi(t,0)=0$ for every
+such character, by the same independence in
+$y$ and finite Fourier inversion. If this
+holds, $D_\chi(t,u)^{T^2}$ vanishes through
+degree $k$ in $u$. This kills precisely the
+nonconstant Fourier coefficients of each
+tested moment along the classes in a fiber.
+Conversely uniformity for the words already
+implies $D_\chi(t,0)^{T^2}=0$, hence condition 2.
+Characters trivial along the kernel are constant
+on each fiber and require only condition 1.
+\end{proof}
+
+For example, on $\Z$ the letters $-1,0,0,1$
+are uniform modulo two, with mean zero and
+variance $1/2$. Their square is determined by
+the residue, so they fail the joint second
+moment test. In the covariance metric, with
+only $0,E$ observed, all words of any length
+at least two pass that test at modulus two
+when scaled by the square root of the length.
+Here the nontrivial character already has a
+double zero in the moment generating function
+at $u=0$, so length two also suffices.
+
+\Needspace{8\baselineskip}
+\ntitle{Choosing the letters}\label{sec:letters}
+
+\paragraph{Six letters.}
+Let $\xi$ be uniform on the six labels with
+values $1,-1,0,0,0,0$. Its second, fourth and
+sixth moments are all $1/3$. The variance is
+$1/3$, the fourth cumulant is zero and the
+sixth is
+\[
+      1/3-15/9+30/27=-2/9 .
+\]
+Use as one letter a triple of independent
+labels and add their values. This has variance
+one and sixth cumulant $-2/3$. Use independent
+triples in $d$ coordinates of $\Z^d$. Condition
+\eqref{eq:input} holds, the metric is the unit
+metric, and $m=6$. Theorem~\ref{th:main} gives
+a loss $O(T^{-4})$ for fixed $M$, for every
+fixed finite list of measurements and every
+fixed $k$.
+
+For $k\ge6$ take one coordinate $Y=X_i/T$.
+The discarded law has $D_2=1$, $D_4=3$ and
+$D_6=15-2/(3T^4\delta)$. Hence
+\[
+        9=D_4^2\le D_2D_6,\qquad
+                              \delta\ge\frac1{9T^4}.
+\]
+This holds with no assumption that the coordinate
+is itself a measurement. It uses only global
+moments. Additional conditional tests can
+increase the necessary cost.
+
+\paragraph{Arbitrarily high orders.}
+For a desired $b\ge3$ one may first use
+\kebase{}, Theorem~1 in dimension one with
+modulus one, through order $b$ at a sufficiently
+large fixed integer scale $t$. Use its finite
+multiset of integers as distinct letters.
+The support contains $0,1$ and the scalar
+cumulants of orders $3$ through $b$ vanish.
+Independent copies therefore give a fixed
+alphabet in any prescribed dimension with
+$m>b$, at the scale set by variance $t^2$.
+This choice uses an auxiliary existence theorem.
+The six-letter example needs no such input.
+
+\paragraph{Tensor products from letters.}
+Given two alphabets satisfying \eqref{eq:input},
+use pairs of independently uniform labels with
+value $Z\otimes Z'$ in $\Lambda\otimes\Lambda'$.
+Their mean is zero, and differences generate
+the whole lattice. Indeed each
+$(Z_1-Z_2)\otimes(Z'_1-Z'_2)$ is an alternating
+sum of four values with coefficient sum zero.
+The covariance on a pair of decomposable linear
+forms is the product of the covariances on the
+two factors. The metric from the counts is
+therefore exactly the tensor metric and
+\eqref{eq:product} applies. A word here gives
+a sum of elementary tensors. This explains
+why the full tensor lattice occurs even though
+each step is decomposable.
+
+If an image is formed by a tensor product
+of two measurements, its lattice is the
+tensor product of the two image lattices, by
+integral splitting onto free images. Its least
+lift is the tensor product of least lifts,
+by orthogonal splitting along the two kernels.
+The same alphabet also allows arbitrary
+linear measurements on the resulting lattice.
+
+\Needspace{8\baselineskip}
+\ntitle{One sample for repeated operations}\label{sec:operators}
+
+For clarity we record which operations the
+selection realizes simultaneously. Write
+$B=\Lambda/M\Lambda$, $B_U=\Lambda_U/M\Lambda_U$
+with uniform probabilities and $p_U:B\to B_U$
+for projection. Let $\kzP_l$ denote the real
+polynomials on $E$ of degree at most $l$ with
+Gaussian inner product. On the uniform selected
+set define
+\[
+  \mathcal J:L^2(B)\otimes\kzP_l\longrightarrow
+           L^2(\text{selected words}),\quad
+  f\otimes P\longmapsto f(X\bmod M\Lambda)P(X/T).
+\]
+For $2l\le k$ this is an isometry by the tests
+at $W=0$. Let $C_U$ be conditional expectation
+given $X_U$ on the selected set. Then
+\begin{equation}\label{eq:operators}
+        C_U\mathcal J=\mathcal J(R_U\otimes Q_U^{\rm G}),
+   \qquad
+   (Q_U^{\rm G}P)(x)=\E P(P_Ux+G_{U^\perp}),
+\end{equation}
+where $R_U$ averages on fibers of $p_U$.
+Indeed all compatible classes are equally
+likely given $X_U$ and the polynomial has the
+same conditional mean in every class. Thus
+\eqref{eq:operators} holds for ordered products
+of any length by iteration, including insertions
+of multiplication by residue functions. This is
+the conclusion of \kebase{}, Theorem~14, now
+on a subset of the original words.
+
+If first holding $X_W=y$, include $W+U$ for
+every measurement $U$ to be used afterwards.
+On this subset, observing $X_U$ is equivalent
+to observing $X_{W+U}$. The same argument
+applies on the affine residue fiber above
+$y$, with real variable $(X-y)/T$ and real
+projection to $(W+U)\cap W^\perp$.
+
+\paragraph{Increasing the list.}
+There are countably many rational kernels.
+Exhaust them by finite lists, take moduli
+$n!$, and let $k$ increase to infinity. For
+each stage take a threshold after which the
+selection exists with total loss at most
+$1/n$, and relative loss at most $1/n$ at
+every occupied cell with $\|y/T\|\le n$.
+The support can be required to contain this
+whole ball in each grid of original values.
+Use increasing thresholds tending to infinity
+and at each $T$ take the last stage reached.
+Every fixed system of the indicated tests is
+then realized exactly from some point on.
+The limits \eqref{eq:return}--\eqref{eq:return2}
+hold for all fixed lattice images. One may
+also take a subsequence $T\equiv1\bmod n!$ at
+stage $n$ by choosing the next threshold large
+enough, thereby retaining the residues of fixed
+labels under scaling. This argument makes no
+uniform assertion on the growth of the number
+of measurements at a given scale.
+
+\paragraph{Scope.}
+The covariance comes from the chosen distribution
+of letters. Changing that distribution can
+change the answer. The construction recovers
+a determinant and operations from counts once
+the letters are given. It does not assert a
+canonical choice of alphabet on an unmarked
+free abelian group.
+\end{document}
