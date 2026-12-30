@@ -36,3 +36,27 @@ For each fixed actual map \(C\) in this subsystem, use the common covariance pai
 For this cell determinant one can also describe **finite attainment** for the special sum. At a positive source covariance \(G\) and a feasible target \(J\succeq CGC^*\), let the cell quotient precision be the form given by the least \(G^{-1}\)-norm lift within that cell's source. It dominates the restriction of \((CGC^*)^{-1}\), which in turn dominates the restriction of the target precision \(J^{-1}\). The ordinary gap is half the log determinant ratio of these two end precisions. Zero total gap, with all cell probabilities positive, forces equality on every cell. Thus the unique ambient least lift \(GC^*(CGC^*)^{-1}\) carries every cell image into its cell source. This lift has components \((P,I-P)\). Its required inclusions are a simultaneous finite set of linear equations over the number field. Solvability at a real or complex embedding therefore implies solvability over that field by linear elimination. Conversely a number-field splitter supplies the exact finite witness proved above. So on the nonsplit four-cut example the infimum is zero but **no** finite pair of positive covariances attains it for \(f_{\rm cell}\). This does not exclude attainment for a different global determinant.
 
 The scalar covariance cap or canonical response law alone does not allocate the original arithmetic baseline. The existence of a globally compatible determinant sharp on all these maps remains open here. No Lean compilation.
+
+## Quantitative obstruction to finite conditioning on the half-cut example
+
+On the nonsplit four-cut test with all cuts of rank \(1/2\), let \(\kappa\) bound the condition numbers of the source covariance at the embeddings, and let \(g(\kappa)\) be the infimum of the cell determinant gap over these covariances and feasible targets. Then
+\[
+                        g(\kappa)\sim\frac1{16\kappa}.
+\]
+
+Here is the lower bound. Let \(\widehat k=(e_1-e_2)/\sqrt2\). The four one-sided cells have equal probability \(1/16\) and unit output vectors \(z_i=\widehat k\otimes e_i,\ z'_i=e_i\otimes\widehat k\), \(i=1,2\). At an embedding write the ambient least lift as \((P,I-P)\). In the first two cells the lift error is \((e,-e)\) up to sign with \(e=(I-P)z_i\); in the last two it is \(e=Pz'_i\). By least-lift orthogonality the extra precision is at least \(2\|e\|^2/\lambda_{\max}(G)\). Since \(CC^*=2I\), the ambient precision on a unit vector is at most \(1/(2\lambda_{\min}(G))\); a feasible target only decreases that denominator. Thus each one-dimensional precision ratio is at least \(1+4\|e\|^2/\kappa\). The four squared errors sum to at least
+\[
+     \|(I-P)h\|^2+\|Ph\|^2\ge 1/2,\qquad h=\widehat k\otimes\widehat k,
+\]
+by writing \(h\) as the difference of the corresponding vectors divided by \(\sqrt2\). Multiplying the four ratios and using the other nonnegative cell gaps gives \(g(\kappa)\ge\log(1+2/\kappa)/32\).
+
+For the matching upper, set \(\delta=1/\kappa\), \(d=\delta+2\delta^2\), and use orthogonal coordinates \(x=(u-v)/\sqrt2,\ y=(u+v)/\sqrt2\) on the source pair, so that \(C=\sqrt2\,y\). With \(\widehat k^\perp=(e_1+e_2)/\sqrt2\), decompose the output into the lines \(h,\ a=\widehat k\otimes\widehat k^\perp,\ b=\widehat k^\perp\otimes\widehat k\) and the remaining line. On the two \((x,y)\) coordinates of \(h\), set \(G=\operatorname{diag}(1,\delta)\); on \(a,b\) take the blocks
+\[
+                \begin{pmatrix}1-2\delta&\pm d\\ \pm d&d\end{pmatrix}
+\]
+with respectively positive and negative signs, and identity on the remaining pair. For \(0<\delta\le1/12\) the blocks lie between \(\delta I\) and \(I\) by their two-by-two determinants. Take the tight target \(J=CGC^*\). The ambient least lift gives \(x=0\) on \(h\), \(x=y\) on \(a\), \(x=-y\) on \(b\). It fits the all-active cell. On each one-sided cell the only correction is in the \(x\)-coordinate of \(h\), with squared norm \(1/4\). The ambient precision is \((\delta^{-1}+d^{-1})/4\). The exact gap at this pair is
+\[
+                    \frac18\log\!\left(1+\frac1{\delta^{-1}+d^{-1}}\right)
+                      \sim\frac{\delta}{16}.
+\]
+This quantifies the necessary metric degeneration for this restricted determinant and original finite cell diagram. It is not a bound for an arbitrary globally chosen determinant.
