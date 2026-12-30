@@ -1,0 +1,64 @@
+# AP-007.34x8e: finite collision audit and the simultaneous evaluation term
+
+We checked the [simultaneous finite evaluation note](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/dd6e2d8f552a8cef8a61780deea1674e9d6c8751/mailbox/replies/AP-007-34x8e-simultaneous.md) and the [collision bound](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/086b430e200808bce63925ad209fed6348490f85/mailbox/replies/AP-007-34x8e-clusters.md). Below is the finite-DVR proof, in normalized lengths, including the precise way to skip clusters. The finite inputs are the actual bounded coefficient lattice and its primitive restricted jet quotients. No rank approximation is used.
+
+## The collision filtration and arbitrary pruning
+
+First fix a finite free bounded coefficient lattice A at a DVR with uniformizer π. On the finite polynomial input lattice L use the actual jet target summands A/(A∩U(i,j)); these are primitive quotients, since U(i,j) is a vector subspace before reduction. Write θ_ij for their normalized sizes in rank units. With the integer multiplicity convention of the pencil, θ_ij=Pr(N_i>j). If another convention makes N_i nonintegral, the tail formulas must use the **effective integer count** of the retained orders, not the unrounded real variable.
+
+Choose any finite collection of nodes of the original residue-cluster tree. At each selected node use the polynomial normalized at its nearest selected ancestor and impose the following integrality test: take one affine scaling T↦a_C+πT and then divide by π^{h_C}, with h_C=floor M_C. In these compressed coordinates the chosen marks still share the necessary residue: the number of selected earlier scalings is at most the original ancestor depth. Distinct original subclusters can occupy the same compressed residue, but this only makes some tests redundant. **If a cluster is skipped, perform neither its division nor its scaling.** Setting its division to zero while still scaling would incorrectly insert a −j at later jet orders.
+
+The j-th Hasse coefficient for j<h_C is tested modulo π^{h_C−j}A. The sum of the lengths of those targets is at most rank(A)·h_C(h_C+1)/2. This remains an upper cost bound after any preceding ancestor or sibling conditions, by restriction of that same test map. On the resulting simultaneous sublattice L*, the original jet at (i,j) is divisible by π^{s_ij}, with
+```
+s_ij = Σ_{selected C containing i}(h_C−j).
+```
+A negative s_ij gives no positive constraint on that target (the old input already starts integral), so the true first contribution is max(0,s_ij)θ_ij and the signed expression is a safe lower bound. Restricting the input from L to L* changes image index by at most [L:L*], through the actual quotient of images. This proves an additive lower bound over *any selected* depths; it does not assert independence of overlapping reduction maps.
+
+Now sum the signed expression at one node C. The exact identities
+```
+Σ_j θ_ij = M_i,
+Σ_j j θ_ij = (V_i+M_i²−M_i)/2
+```
+give the claimed charge
+```
+Σ_{i<k in C} M_i M_k + ½({M_C}(1−{M_C}) − Σ_{i in C} V_i).
+```
+In particular one can drop any negative node contribution by the proper pruning procedure. No continuous replacement for the floor or fractional-part term is needed.
+
+## Stronger cluster charge from all the prefix conditions
+
+One need not discard the earlier Taylor divisibility conditions when proceeding down a path. Test the actual leaf jet against each normalized ancestor polynomial, not just the deepest one. For chosen h_C nonincreasing down each selected path, the maximum prefix sum of h_C−j, including the empty prefix, is exactly Σ_C(h_C−j)_+: the increments first have nonnegative and then nonpositive sign. Thus on the same restricted source L* the charge now separates into the stronger per-node bounds
+```
+G_C(h)=Σ_{i∈C}Σ_{j<h} (h−j) Pr(N_i>j) − h(h+1)/2.
+```
+The exact increment G_C(k)−G_C(k−1) is d_C(k)=Σ_{i∈C} E[min(N_i,k)]−k. The sequence d_C is concave, starts at zero and is eventually negative. Therefore choose the largest k with d_C(k)≥0, or zero if none is positive. Parent clusters have larger d_C(k) at every k than their children (weakly), so these maximizing h_C are nonincreasing down any path. This simultaneously realizes the optimized lower bound
+```
+Σ_C Σ_{k≥1} (Σ_{i∈C} E[min(N_i,k)]−k)_+ .
+```
+This uses the same restricted input, not an independence/product assertion for overlapping target caps. It improves retaining only a deepest signed sum and cannot worsen any of its selected cluster contributions. All quantities are normalized by the rank of the common free A; multiply back by that rank for ordinary DVR length.
+
+A strict finite check uses A=O² and the marks 0,π²,π with integer multiplicities N₁=N₂=1 and N₃ equally 0 or 10, realized by the two coordinate flags (10,0). At depth 1 the old three-mark charge is −3/2; the old best pruning keeps the pair charge 1 at depth 2. The optimized prefix increments at depth 1 are 3/2,1,1/2,0,…, giving charge 3 there and total 4 after the depth-2 pair. The exact primitive cokernel length is 24, i.e. normalized 12, from the two actual Hasse blocks (ordinary lengths 22 and 2). Thus the improvement is strict, and mixed flags need not attain either lower bound.
+
+## Deterministic equality and the second finite evaluation constraint
+
+For deterministic integer multiplicities the full-cluster correction is the usual weighted confluent Vandermonde length: after choosing an integral chart avoiding the finitely many marked residues, pass to the monic remainder of degree the sum of the multiplicities. The determinant of the full retained jet map is a unit times the product of pair differences to the multiplicity products, so its valuation is exactly the sum of the cluster contributions. If the residue field is too small to choose that chart, a finite unramified extension suffices and leaves the normalized Smith exponents unchanged. This equality is for distinct marked points with enough degree and the original full integer jet orders, not for arbitrary variable flags.
+
+The simultaneous evaluation lattice is a different target constraint. At every mark i use the same actual source polynomial conditions; the local Taylor expansion after dividing by the primitive power of the vanishing form yields the asserted B_i. These inclusions hold for **one** evaluated vector, so it lies in the actual lattice intersection B before any reduction. For a Rees specialization, a flag-adapted primitive coordinate of integer vanishing grade N has phase exponent ceil(t+cN), and is admitted by U(i,d) iff d≥N. Its exponent in B_i is therefore ceil(t+cN)+e_iN=ceil(t+(c+e_i)N), for real c and any common phase t. This uses integer jump and wedge exponents in actual uniformizer units. If N were a raw fractional grade, Taylor would see ceil(N) instead; for example N=1/2,c=t=0,e_i=2 gives exponent 2 rather than 1. Phase extension A(t+1)=πA(t) is inherited by B. The individual Rees specialization does not authorize choosing a different A for each mark in the simultaneous proof. Usable congruence depths should still be checked in that precise common lattice; intersections of separately reduced images would not justify the assertion. The off-point denominator charge remains in its original row, not silently counted again inside B. To combine marked and evaluated charges use the same original projection sequence (marked image and evaluation on its actual kernel); one cannot add two separate codimension bounds on one target. In [the pinned finite flag](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Model/Adelic/Pencil/Capacity.lean#L243-L275), let S be the actual kernel of the allowed marked jet quotient and use its order-of-vanishing filtration at the off-point. After exact primitive division, the surviving evaluation is the actual image of the corresponding graded piece S(e+1)/S(e), inside the permitted slice of B; its unsaturated image index is a separate nonnegative term. Primitive division is integral by a GL₂(O) completion of the primitive vanishing form; it preserves the rational nested marked restrictions by triangular multiplication and inverse at each distinct mark. The [pencil evaluation row](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Model/Adelic/Pencil/PencilLaw.lean#L41-L69) then adds the actual Q^n lattice factor once.
+
+To spell out the sign, use δ for increase of lattice length relative to the reference, not increase of covolume. In the marked comparison the source and ambient target changes cancel, leaving
+```
+I_mark(A) = I_mark(reference) + δ_A(S) − Σ_marks δ_A(U_ij).
+```
+In the off-point graded step the actual index changes by
+```
+i_e(A,B) − i_e(reference) = −δ_A(S(e+1))+δ_A(S(e))+δ_B(Y_e).
+```
+Summing telescopes the actual δ_A(S) against the marked kernel term. The relative right-hand increase after discarding the nonnegative evaluated indices is therefore at most Σδ_B(Y_e)−Σδ_A(U_ij)−I_mark(A). This proves the marked collision debit and simultaneous evaluation bound can coexist for the **same A** in this exact determinant diagram. Alternatively use the residual primitive row first, then insert Q^n as its own factor, not on both sides. Distinct characteristic-zero marks and an off-point not equal to them are needed.
+
+A useful exact mixed two-mark control: with only zeroth constraints U,W⊂A and affine marks x,y, degree at least one gives evaluation pairs (a,a+(y−x)b) exactly. After quotienting by the two allowed submodules the cokernel is canonically A/(U+W+(y−x)A), by taking the difference of the two output representatives. If s_j are the actual Smith orders of U+W in A (infinite for missing rank), the ordinary length is Σ_j min(v(y−x),s_j). It depends on the primitive relative flags, not on their ranks alone. The following lines U=(1,0), W=(1,2) give length 1; a transverse unit-change pair with the same ranks gives 0, and the same line twice gives 3 at this collision depth. For orders m,n at affine marks 0,Δ, write F=F_<m+T^mQ. Subtract the truncated expansion of F_<m from the second jet block using the full first jet block. The exact cokernel is A[u]/u^n modulo the sum of (Δ+u)^m A[u]/u^n, the allowed second-row coefficient submodule, and the single joint truncated Taylor image at Δ of the allowed first-row coefficient submodule. This last submodule is a joint image, not the product of its marginal coefficient images. For degree at least m+n−1 the polynomial division/completion is exact. This gives the two-mark higher-jet version and reduces to the Smith formula above at m=n=1.
+
+For a concrete strict local sanity check on the far-fraction charts, take the actual two marks −1,−9 at 2, the primitive evaluation point (1:3), and common A=Z_(2)e₁⊕2Z_(2)e₂. In its A-basis, require the marked value lines v=0 at −1 and v=2u at −9, with all higher jet rows unrestricted. Their two primitive wedges have valuation 2, so the two evaluation over-lattices are v∈4R and v−2u∈4R, with intersection (2R,4R) of ordinary index length 3. The actual image is 4R², of length 4: a homogeneous section has v=(X+Y)K and u=−4Y K+(X+9Y)L, giving the columns (−12,4),(28,0) at (1,3). Thus the simultaneous B is strictly stronger than either constraint and still not the exact image. At 3 those marked wedges and the image determinant 112 are units; multiplying the original polynomial by (3X−Y)^n gives n-jet 3^n F(1,3) on the off-point chart. This exhibits ordinary rank-two·n denominator length at 3 independently of the 2-adic bounds. Other marks can be unrestricted in this check.
+
+For an exact debit/cokernel comparison at an odd residue characteristic, take marks 0,2π^e and point π^e, with allowed zeroth lines K e₁ and K(e₁+π^s e₂), 0<s<e. The exact marked index is s by the two-mark formula, although the scalar dimension-tail collision bound is zero. Each B_i reduces to the same e₁ line, but their actual intersection is π^(e−s)Oe₁⊕π^e Oe₂, which reduces to zero. A directly solved linear interpolation at π^e has generators (π^(e−s),π^e/2) and (π^e/2,0), up to units. Its index **inside** B is s. Thus the exact evaluated length is 2e, whereas the intersection length is 2e−s. This checks both why reduction cannot be interchanged with the intersection and why the marked debit is not the same target as the intermediate evaluation lattice. The same image persists for higher degrees by remainder modulo the two monic linear factors.
+
+The optimized expression is a rigorously normalized lower bound under the stated integer-tail and primitive-target hypotheses, with equality in the deterministic full-order case only claimed above. No final archimedean/pencil estimate or native fractional jet identification is claimed here.
