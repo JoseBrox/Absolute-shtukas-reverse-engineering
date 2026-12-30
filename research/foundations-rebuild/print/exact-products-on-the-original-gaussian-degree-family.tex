@@ -1,0 +1,1115 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.115}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\suth}{\href{\glnurl}{Sutherland's verification page}}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\alin}{\overline{\Z}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{Exact products on Gaussian lattices}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\xpmod}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7ebdaa72f240467377d8855ec8a841a89bf7a31/research/foundations-rebuild/print/adelic-models-from-the-arithmetic-determinant.pdf}{\textup{AP-007.34x5}}}
+\newcommand{\gaussword}{\ap{5a}{complementary-rows-on-the-physical-labels}}
+\newcommand{\convword}{\ap{5b}{convolution-for-arbitrary-linear-systems}}
+\newcommand{\primword}{\ap{5c}{primitive-products-at-every-depth}}
+\newcommand{\latticepaper}{\ic{14c}{volumes-of-linear-systems}}
+\newcommand{\epc}[2]{\gcite{AutomorphicForms/EigenvalueOneQuarter/ExactProducts/#1}{#2}}
+\newcommand{\lvref}[2]{\acite{Foundations/RankModule/#1}{#2}}
+\newcommand{\plref}[2]{\acite{Foundations/Place/#1}{#2}}
+\newcommand{\rapin}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/53ce02d8bc66d2d3df128e17fd64dac67e93583d/research/foundations-rebuild}
+\newcommand{\foucheck}{\href{\rapin/fixed-dvr-fourier-and-cap-audit.md}{Fourier and coefficient check}}
+\newcommand{\witcheck}{\href{\rapin/gln-same-witness-indices-audit.md}{check on joint images}}
+\newcommand{\prc}{\mathbin{\boxtimes}}
+\newcommand{\bB}{\mathsf B}
+\newcommand{\lats}{\mathcal L}
+\newcommand{\degreefam}{\epc{Basic/DegreeFamilies}{\texttt{DegreeFamilies}}}
+\newcommand{\raylaw}{\epc{Basic/DegreeFamilies}{\texttt{RayLaw}}}
+\newcommand{\hasprod}{\epc{Basic/DegreeFamilies}{\texttt{HasProductModel}}}
+\newcommand{\famprod}{\epc{Basic/DegreeFamilies}{\texttt{Family.IsProduct}}}
+\hypersetup{pdftitle={Exact products on the original Gaussian degree family},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x7}{Exact products on the original\\Gaussian degree family}{The simultaneous degrees of \xpmod\ already give the exact products
+used in the $\mathrm{GL}_n$ solution. The sharp adelic inequality
+therefore holds on the same family. At a finite place we prove
+multiplication of lengths against every element of the completed
+interval, including elements with coefficients outside the base field.
+For an arbitrary local ray, a single test at depth one with a disjoint
+copy is necessary and sufficient. A split prime gives a counterexample
+to dropping this test.}
+
+\paragraph{The distinction.}
+A determinant formula on Kronecker products of matrices does not by
+itself evaluate the intersection of two systems of equations on an
+array. Each system can hide variables, and reducing a kernel at finite
+precision can introduce extra solutions. The anonymous solution
+obtains the required products by selecting a family with a rigidity
+property. We prove them directly for the family constructed in
+\xpmod, over every number field, without a new selection.
+
+\paragraph{The idea.}
+At each realization of the local comparison, the distribution of
+depths for a ray has only two masses. The mass at zero acts like
+dimension but could vary with the realization. Comparing a global
+system with a copy of itself determines the second moment of this
+mass. Its variance is zero. This single computation allows the other
+system to be an arbitrary bounded local lattice.
+
+\paragraph{Inputs.}
+This is a paper proof. We use \xpmod, the matrix and convolution
+arguments of \gaussword, \convword\ and \primword, and the lattice
+construction in the
+\href{\glsource/Challenge.lean}{\texttt{2e2c0bfd}} solution linked from
+\suth. The assertion concerns the Gaussian adelic model used in that
+solution. It does not identify a model chosen by an existence proof
+with a particular interval of lattices carried by other marks.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The family and its two lattices}\label{sec:setup}
+
+Use one fixed algebraic closure $\al$ of $\Q$, with ring of algebraic
+integers $\alin$. We recall the input of \xpmod, Sections 1--5.
+A number field $K\subset\al$ has degree $d$ and ring of integers
+$\cO_K$. At a finite place $v$ above $p$ let
+\[
+ e_v=\ord_v p,\qquad
+ w_v=\frac{\log \nf v}{d},\qquad \nu_v=\frac{\ord_v}{e_v}.
+\]
+Here $\ord_v$ assigns 1 to a uniformizer and $\nf v$ is the residue
+field size. Take the average over the $d$ complex embeddings $\sigma$,
+counting conjugates separately.
+
+\paragraph{Readings.}
+Take countably many sites of each finite alphabet size $q\ge1$.
+On a finite set of sites let $\Omega$ be the product of their
+alphabets. A frame is a bijection of $\Omega$ with itself. To read a
+letter in that frame first apply the inverse bijection. A list of
+real weights $\xi_j$ defines a profile $X$. At every level $u$ it
+partitions $\Omega$ by the tuple of letters of weights at least $u$,
+in the given frame. A profile is this entire family of partitions.
+Extend frames by the identity and weights by zero to enlarge the set
+of sites. The zero profile has all weights zero. Write $cX$ for
+multiplication of the weights by $c\ge0$, and $X\oplus Y$ for combining
+two profiles on disjoint sites. The variance is
+\[
+                    V(X)=\sum_j \xi_j^2\log q_j .
+\]
+It depends only on the partitions, since their numbers of parts
+record the jumps of the sum of the log sizes.
+
+\paragraph{Matrix degrees.}
+On each column of a matrix $B$ of full row rank put a label
+$(X_i,\beta_i)$, consisting of a profile and a real shift. The
+geometric degree $J$ and the local degree $\Delta_{K,v}$ of this
+list are those of \xpmod. Thus $J$ is defined over $\al$, and
+$\Delta_{K,v}$ is the conditional mean of a degree at a random
+prolongation of $v$, at scale $e_v$. The scalar valuation used at
+a prolongation $\lambda$ is $e_v\nu_\lambda$, with
+$\nu_\lambda(p)=1$. On $K$ it is $\ord_v$. For $J$ the valuation is
+trivial. We use
+\begin{equation}\label{eq:normal}
+        J([1\ \ 1];(X,b),(0,c))=\E\max(Z+b,c),
+        \qquad Z\sim N(0,V(X)).
+\end{equation}
+When $V(X)=0$, take $Z=0$.
+
+For example, the sharp comparison of \xpmod, Section 4, implies the
+following bound for each integral $B$ over $K$, each finite set $P$
+of finite places and each subgradient $a$ of $J$ in the shifts.
+For all positive diagonal entries $z_{\sigma i}$,
+\begin{equation}\label{eq:sharp}
+ 0\le 2\sum_{v\in P}w_v(J-\Delta_{K,v})
+ \le \frac1d\sum_\sigma
+ \left(\log\det(\sigma B\diag(z_\sigma)(\sigma B)^*)
+              -a\cdot\log z_\sigma\right).
+\end{equation}
+The star on a matrix is conjugate transpose. In particular all the
+tests below can still use the same local family for all prices, as
+well as the optimization over scales in that paper.
+
+\paragraph{The valuation lattice.}
+Write $F$ for $J$ over $R=K$ or for $\Delta_{K,v}$ over $R=\alin$.
+For each arity $a$ take the following presentations. On an input
+list $D$ of labels impose equations $Ax=0$ and read an output $Mx$
+in $a$ rows. The matrix $\binom AM$ must be surjective over $R$ on
+unrestricted inputs. Its equations and outputs use the same $x$.
+The valuation of the presented lattice is
+\begin{equation}\label{eq:pres}
+     \vol\big(M(D\cap\ker A)\big)
+         =F\left(\binom AM;D\right)-F(A;D).
+\end{equation}
+Use zero in empty arity. On such lattices use sum $\vee$ and
+intersection $\wedge$, with separate witnesses for separate systems.
+In particular matching outputs adds an equality of the two outputs.
+We also use $BX\vee Y$ and $X\wedge B^{-1}Y$ for matrices over $R$.
+For the latter one equates $Bx$ with the output of the presentation
+of $Y$ and retains $x$. These operations preserve the condition on
+unrestricted inputs.
+
+Take the quotient by distance zero for
+\[
+       d_1(X,Y)=\vol(X\vee Y)-\vol(X\wedge Y)
+\]
+and its metric completion. Call the resulting lattice $\lats_F^a$.
+The valuation is modular and strictly increasing on comparable
+different elements. The finite operations just listed are continuous.
+A common increase of shifts by $s$ gives an increasing action $X[s]$
+by lattice automorphisms, with volume increment $as$.
+
+These are precisely the lattices used by the source. See
+\lvref{LogVolume}{the presentation and valuation}, lines 36--45
+and 196--237, \lvref{Completion}{the completion}, lines 95--127,
+and \mcite{Gaussian/Degree/Realization}{the place and its action},
+lines 23--62. The action on a presentation really relabels it,
+even if the action is specified initially on the single labels.
+See \epc{Pieces/FormulaLattices}{the formula for the action},
+lines 116--133. In particular the dense objects in the completion can
+have arbitrary shifts and, locally, arbitrary algebraic integer
+coefficients. The notation for subgroups describes the equations
+of the presentations. No choice of a basis for a module of points is
+needed.
+
+\paragraph{Intervals and rays.}
+Let $H$ be the one-row zero profile with zero shift.
+Put $\bB_s^a=H^a[-s]$ for $s\in\R$, and write $\bB_s$ when the arity
+is understood. In the interval $[\bB_n^a,\bB_0^a]$ the length is
+\[
+                       \ell_n(Y)=\vol(Y)+na .
+\]
+For $s,t\ge0$ define
+\[
+          \langle Y\rangle_{s,t}
+             = (Y[s]\wedge\bB_0)\vee\bB_t.
+\]
+It keeps the part between depths $s$ and $s+t$ and moves it to the
+interval starting at zero. A \emph{ray} $P$ of arity $a$ is a family
+$P_n\in[\bB_n^a,\bB_0^a]$, $n=0,1,\ldots$, satisfying
+\[
+           \langle P_m\rangle_{s,n}=P_n
+             \qquad(m\ge s+n,\quad s,n\text{ nonnegative integers}).
+\]
+Its dimension is $r(P)=\ell_1(P_1)$. In particular
+$P_m\vee\bB_n=P_n$ for $m\ge n$, and
+$\ell_n(P_n)=n r(P)$ by adding the successive layers.
+See \plref{Basic}{layers} and \plref{LatticeRays}{rays}.
+\par\Needspace{10\baselineskip}
+The upper cut at $t$ of a profile $X$ is the ray with terms
+\begin{equation}\label{eq:step}
+       \lim_{T\to\infty}
+       \big\langle L(TX,-Tt)\big\rangle_{0,n},
+\end{equation}
+where $L$ denotes the one-row lattice with that label.
+Existence and the ray identities are proved in
+\mcite{Gaussian/Model/Steps}{the construction of steps}, lines 14--107.
+
+\Needspace{8\baselineskip}
+\ntitle{A test using one copy}\label{sec:theorem}
+
+On an array of $a$ by $b$ entries impose $A$ in each column and $Y$
+in each row. When $A,Y$ use disjoint sites write $A\prc Y$ for the
+intersection of these two requirements. For arbitrary inputs first
+place them on two fixed disjoint copies of the sites. Use this same
+notation then as well. This second convention works even for limits
+that use infinitely many sites. It agrees with the first in all
+numerical formulas, by permutation of the sites of finite
+approximations. Coefficients do not change under copying.
+
+For two rays $P,Q$, write $P\prc Q$ for the corresponding
+intersection in the generic fibre, that is, in the lattice of rays.
+One must distinguish the generic intersection from an intersection
+taken at a finite level. We have
+\begin{equation}\label{eq:slope}
+       r(P\prc Q)=\lim_{n\to\infty}
+                 \frac{\ell_n(P_n\prc Q_n)}{n}.
+\end{equation}
+Indeed, forming the two cylinders uses direct sums and row
+permutations, which act term by term. For their intersection apply
+\plref{LatticeRays}{the limit for an inverse image}, lines 124--149,
+with the identity map, and
+\plref{GenericFibre}{the valuation of the resulting ray},
+lines 10--58. Equivalently, the finite sums of the two cylinders
+commute with reduction. Their ranks are the limits of their lengths
+divided by depth. Subtract the sum from the two individual lengths
+by modularity. This proof assumes no exactness of finite reduction
+on intersections.
+
+\begin{theorem}[One-copy test]\label{th:test}
+In either lattice of Section~\ref{sec:setup}, let $P$ be any ray and
+put
+\begin{equation}\label{eq:chi}
+              \chi(P)=\ell_1(P_1\prc P_1)-r(P)^2 .
+\end{equation}
+The two occurrences use disjoint copies. Then $\chi(P)\ge0$ and,
+for every $n\ge1$,
+\[
+           \frac{\ell_n(P_n\prc P_n)}n
+                        = r(P\prc P)=r(P)^2+\chi(P).
+\]
+For every $Y\in[\bB_n^b,\bB_0^b]$ one has
+\begin{equation}\label{eq:quant}
+   \big|\ell_n(P_n\prc Y)-r(P)\ell_n(Y)\big|
+                              \le \frac{nb}{2}\sqrt{\chi(P)} .
+\end{equation}
+In particular $\chi(P)=0$ is equivalent to the two identities
+\begin{align}
+  \ell_n(P_n\prc Y)&=r(P)\ell_n(Y) &&\text{for all $n,Y$},\label{eq:len}\\
+        r(P\prc Q)&=r(P)r(Q) &&\text{for all rays $Q$}.\label{eq:dim}
+\end{align}
+Either identity alone suffices. For $J$ every ray passes the test.
+\end{theorem}
+
+\paragraph{Which rays occur globally?}
+A generated subspace over $K$ is obtained from the upper cuts by
+finite homogeneous linear systems with auxiliary variables.
+Equivalently it has the form $M(D\cap\ker A)$ for a direct sum $D$
+of cuts. Here one may clear denominators and add variables with
+zero cut to make the unrestricted rows surjective. Let $\cM_K$ denote
+the generated system and its rank completion, taking distance
+$r(S+T)-r(S\cap T)$ in each arity. Geometrically it maps to the
+rays of $J$. Write $\Lambda_v S$ for its ray in the lattice of
+$\Delta_{K,v}$ given by the reduction of \xpmod, Section 11.
+We explain the maps in Section~\ref{sec:source}.
+
+\begin{theorem}[Exact products on the original family]\label{th:product}
+Every $\Lambda_v S$ for $S\in\cM_K$ satisfies $\chi(\Lambda_v S)=0$.
+In particular \eqref{eq:len} holds against the entire local interval.
+For $S,T$ placed on disjoint sites the two cylinders of their
+primitive terms have intersection
+\begin{equation}\label{eq:lattice}
+      (\Lambda_v(S\prc T))_n
+                =(\Lambda_v S)_n\prc(\Lambda_v T)_n .
+\end{equation}
+The family of \xpmod\ satisfies \famprod\ in the anonymous solution,
+and supplies its \hasprod. All assertions hold simultaneously for
+the fields in the fixed algebraic closure, retaining the optimized
+comparison of \xpmod.
+\end{theorem}
+
+The obstruction in \eqref{eq:chi} is real. At a split prime, a
+coefficient outside $K$ can isolate an entire branch and its copy
+isolates the very same branch. Section~\ref{sec:example} computes
+the defect directly. Thus in \eqref{eq:len} the qualification on the
+first factor matters even when the second factor has depth one.
+
+\Needspace{8\baselineskip}
+\ntitle{Before taking the local mean}\label{sec:pre}
+
+We need a fact about the construction of the degrees. It is
+stronger than the axioms of a local degree family. The proof uses
+the complementary rows and concentration argument of \gaussword\
+and \convword. We spell out how it applies to the present
+coefficients and to arbitrary alphabets.
+
+\paragraph{One component.}
+First take nonnegative weights. In the construction of \xpmod,
+Sections 5--6, a word of length $l$ ranges over $\Omega^l$ of
+size $D_l=|\Omega|^l$. The row number and word are placed at
+$(0,h)$, the column number and word at the origin. A cell of
+level $u>0$ is recorded together with the column number at
+$(\sqrt{2/l}\,u,0)$ for each distinct positive weight in that column.
+The array has coefficient $B_{ji}$ on compatible assignments with
+row $j$ and column $i$, and score
+$\beta_i-\sqrt{l/2}\sum_k\xi_{ik}\log q_k$ at the origin.
+Also use the opposite arrangement with the first point at $(0,-h)$.
+
+For the geometric value there is one component. Locally keep a
+single sample of the comparison at scale $e_v$, including the chosen
+prolongation of $v$. More precisely, for $m$ output rows record the
+two scored values of the arrays minus $h\log D_l$ at every positive
+integer $h$, for all the tests in a calculation. Take the joint
+limit of their laws along the word ultrafilter. Each coordinate has
+a compact bound by the pivot and identity estimates of \xpmod.
+The restriction to $v$ is both open and closed in the space of
+places, so conditioning at $v$ commutes with this step. Write $q_h$
+for a limiting coordinate, with the sign understood, and put
+\[
+             F^\pm(B)=m\lim_{h\to\infty}
+                              \big(q_h(B)-h\log m\big).
+\]
+The last limit decreases and is bounded on each fixed test. A
+point in the support of the joint law can be evaluated along one
+ultrafilter on word lengths and samples. Indeed, each neighborhood
+of that point has positive probability along the word ultrafilter,
+also for intersections of finitely many neighborhoods. Auxiliary
+arrays in the argument below can therefore be evaluated at that
+component. We need measurability only of the recorded values and
+their limits. In particular $F^\pm$ denotes a value before averaging.
+
+\paragraph{Coefficient rings at a component.}
+For a finite calculation choose a finite extension $L/K$ containing
+the coefficients. For surjections over $\alin$ include the entries
+of right inverses if necessary. At the sampled place $w$ of $L$
+above $v$ the additive valuation is
+\[
+                  \rho=\ord_w/e(w/v).
+\]
+It is zero in the geometric calculation. The matrix rules of
+\xpmod, Section 6, apply separately in both orientations. For
+example a change of output rows by $U$ changes the degree by
+$-\rho(\det U)$. Here and below the trivial-valuation statements use the scalar
+rules for $J$. Thus we have the lattice of \latticepaper,
+Section 3, over $L$. To see this in the nontrivial case, use
+$\cO_{L,w}$, the valuation ring in $L$, and a uniformizer $\pi_w$.
+An inclusion of presentations is tested on free symbols $z_i$
+subject to the equations. For the label $X$ at shift $s$ take the
+module generated by
+\[
+        \pi_w^{\lceil e(w/v)(t_i-s)\rceil}z_i
+                 \qquad (X_i=X)
+\]
+for the input shifts $t_i$. A witness coefficient $b$ taking an
+input at $t_i$ to one at $s$ is permitted precisely when the labels
+agree and $t_i-\rho(b)\le s$. This is exactly the column rule.
+Equivalently rescale all shifts and volumes by $e(w/v)$ and use
+the discrete normalization. With trivial valuation take the span
+of the qualifying symbols over $L$. Projection, modularity and the
+valuation formula \eqref{eq:pres} now follow as in that proof.
+Passing to larger finite fields changes none of the recorded values.
+
+\begin{lemma}[Complementary rows]\label{lem:opp}
+Let $U$ be an invertible $k$ by $k$ matrix over $L$, $B$ its first
+$m$ rows, and $C$ the last $k-m$ rows of $U^{-\mathsf T}$.
+For the same physical profiles in both orientations,
+\begin{equation}\label{eq:opp}
+ F^+(B;X,\beta)=\sum_i\beta_i+F^-(C;X,-\beta)-\rho(\det U).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here are the changes in the proof of \gaussword, Sections 2--6.
+Discard the one-symbol sites. At site $j$ replace the register of
+size $d_j=q_j^l$ by one of size
+\[
+      d'_j=1+M_l\lfloor(d_j-1)/M_l\rfloor,\qquad
+                    M_l=(\lfloor\sqrt l\rfloor)! .
+\]
+This register is odd and prime to the fixed residue characteristic
+for all large $l$. Take a common retained product set at the row
+end. Restrict each physical permutation to the pairs that stay in
+the retained sets, then complete that partial bijection. Use exactly
+these choices at both ends of \eqref{eq:opp}. If there are active
+sites the relative loss is at most
+$\exp(-l\min_j\log q_j+o(l))$. At fixed $h$ the difference array
+has at most a fixed multiple of this fraction times $D_l$ entries,
+of scalar log values bounded above by $O(1+\sqrt l)$. Its width is
+$h+O(l^{-1/2})$. The entry and logarithmic sum bounds of
+\gaussword, Section 2, therefore give an $o(1)$ change to each value.
+The change of centering is also $o(1)$. With no active site there
+is no change.
+
+For a retained register use a spare of the same size, and use
+$x,y,x+y,x-y$ over $\Z/d'_j\Z$. Any two distinct forms give a
+bijection of the pair, since 2 is a unit. The counting argument
+for the auxiliary shared indices in \gaussword, Section 3, works
+for products of finite abelian groups. On each pair it uses
+$\log d'_j$ for a free symbol. The Fourier matrix
+$(d'_j)^{-1/2}(\zeta^{ab})_{a,b}$ and its inverse are integral
+at the sampled prolongation in $\al$. They change the auxiliary
+basis only. They are not required to be defined over $L$.
+
+For clarity, the step that returns the original labels is as follows.
+On an index carried at just one horizontal point the row change
+on the opposite side is the inverse transpose. The two-basis
+calculation of \gaussword, Section 5, first realizes paired intervals
+of equal total endpoint sums by midpoints of pairs of such indices.
+Indeed lists of two top and two bottom positions with equal sums are
+the sum of the two linear spaces in which the lists agree in the
+two possible orders. The four forms above allow either pairing,
+and interpolation is geodesic by the two oriented gain inequalities
+there. Give the spare the opposite endpoint difference and center
+it first far above the desired interval. The Fourier change on the
+spare exchanges its endpoints, also under inverse transpose on
+the opposite side. Taking the midpoint leaves that spare at its
+center. Repeat below and take the midpoint of the two results to
+leave the spare at zero. One may do this separately for all pairs
+with a common choice of the large separation. Finally the completed
+physical permutations are their own inverse transposes.
+
+The complementary row calculation on the single-point indices uses
+integral contractions and an invertible integral change with integral
+inverse. In the valued case first extend a basis of the intersection
+of the first row space with $\cO_{L,w}^k$ to a basis of that free
+module. This is possible because the intersection is saturated over
+a discrete valuation ring. Relative to the resulting square matrix
+$U_0$, the matrix $UU_0^{-1}$ is block lower triangular. Its first
+diagonal block acts on $B$ and the inverse transpose of the second
+acts on $C$. The two row costs give $-\rho(\det U)$. The same
+argument over a field has zero cost. The duality on presentations
+transposes the witnesses, since $t_i-\rho(b)\le s$ is equivalent
+to $-s-\rho(b)\le-t_i$. Passing to the interval approximations
+in the valuation distance now proves \eqref{eq:opp}.
+
+The coefficient and register details here use the Euler team's
+\foucheck. In particular neither an integral Fourier basis over
+the base field nor a single choice of a prime of $\al$ for all
+components is implicit.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The distribution of depths}\label{sec:depth}
+
+Work initially in the positive construction, at one component.
+For the moment the reference $H$ can be any single label of
+shift zero. We choose references separately on disjoint factors
+and use their product on the union. For a presented lattice $A$
+between $H^a[-n]$ and $H^a$, define a measure $\mu_A$ on $[0,n]$
+of mass $a$ by
+\begin{equation}\label{eq:measure}
+    \int (u-z)_+\dd\mu_A(z)
+        = \vol(A\vee H^a[-u])+au,\qquad 0\le u\le n .
+\end{equation}
+This is the relative height law of \convword, Section 1, with
+heights negated and the probability multiplied by $a$. Equivalently
+the right side gives a convex function vanishing at zero whose
+slopes are in $[0,a]$. Its right derivative gives the cumulative
+mass below $n$, with the remaining mass at $n$. The one-sided
+slope assertion follows by taking gains on two nested chains
+and using modularity. The functions in \eqref{eq:measure} for
+rational $u$ determine the measure and, together with constants,
+span a uniformly dense space of continuous functions on $[0,n]$.
+For $a=0$ use the zero measure.
+
+\begin{lemma}[Two constraints on an array]\label{lem:max}
+Let $A,Y$ be presented lattices in these intervals in $a,b$ rows
+on disjoint sites. At the same component one has
+\begin{equation}\label{eq:max}
+ \ell_n(A\prc Y)=
+       \int_{[0,n]^2}(n-\max(z,z'))\dd\mu_A(z)\dd\mu_Y(z').
+\end{equation}
+Here lengths on the product use the combined reference.
+\end{lemma}
+
+\begin{proof}
+We check the power hypothesis of \convword\ before using its
+convolution result. For a list $B$ of $m>0$ rows put
+$Z_{1/h}(B)=\exp(q_h(B)/h)$ in the chosen orientation. On disjoint
+products $q_h$ adds. Indeed at fixed $h$ the arrays are tensor
+products up to a bounded number of tags transported over distance
+$O(l^{-1/2})$. Adding an identity of shift $s$ to the $k$th power
+as extra columns gives
+\[
+ Z_{1/h}([B^{\otimes k}\ I_s])
+           \le Z_{1/h}(B)^k + m^k\exp(s/h).
+\]
+To see this use a direct sum followed by adding the two row
+outputs. Its width tends to $h$, and the identity on the zero
+profile has $q_h=h\log(m^k)+s$. The height comparison in
+Section~\ref{sec:pre} gives
+\[
+          F^+(B)/m\le h\log(Z_{1/h}(B)/m)
+                    \ \longrightarrow\ F^+(B)/m .
+\]
+This verifies the bound for all powers at the same $h$ in the
+word limit. The added identity $I_s$ here has the original zero
+profile. The conclusion of the convolution theorem allows arbitrary
+references.
+
+The other hypotheses are the product of matrix degrees, Lemma~\ref{lem:opp}
+and finite second moments against the zero profile. For the last,
+the positive and negative gains on the row $[1\ \ 1]$ are bounded
+by their geometric counterparts by domination before averaging.
+Use \eqref{eq:normal} for the nonnegative weights. The product and
+the complement formulas use the very same component.
+
+For precision about the field, the proof of \convword, Section 2,
+completes equations and output rows to bases over $L$.
+Submodularity for sets of rows follows from projection and
+\eqref{eq:pres}. For a rectangle of rows the two product terms
+are known. For the union of a horizontal and a vertical strip use
+the complementary rectangle, with \eqref{eq:opp} and
+\[
+        \rho(\det(U\otimes V))
+               =(\dim V)\rho(\det U)+(\dim U)\rho(\det V),
+\]
+where $\dim$ denotes matrix size here. Equality in the strip
+submodularity inequality persists upon deleting rows outside the
+intersection. It follows that imposing either system of equations
+first gives the same subquotient in valuation distance. This
+justifies the tensor product of presentations, including those
+with hidden variables. The projection and concentration argument
+of Sections 3--5 there is then a calculation with real valuations,
+using the power bound above. No property of the rational
+coefficient field enters those steps.
+
+In the resulting product of presentations the cylinders are
+$A\otimes (H')^b$ and $H^a\otimes Y$, where $H'$ denotes the second
+reference. Formula (11) of \convword\ evaluates their join by the
+maximum of the two heights, thus by minus the smaller of the two
+depths, with the product of the two measures. By modularity their
+intersection uses minus the larger depth. Adding $nab$ gives
+\eqref{eq:max}.
+\end{proof}
+
+The exponentials in this proof were calculated before taking means.
+There is no reason for the mean of a power to be the power of a
+mean.
+
+\Needspace{8\baselineskip}
+\ntitle{From finite systems to the entire interval}\label{sec:completion}
+
+Here $H$ again means the zero label in the final lattice. A joint
+probability law in what follows is needed only for a countable
+diagram at a time. Include the copies and the reductions to be
+used in that diagram.
+
+\begin{proposition}[Conditional calculation]\label{prop:joint}
+For each $F$ of Section~\ref{sec:setup} there are joint random
+measures $\mu_A^\omega$ for the bounded objects under consideration.
+In the geometric case they are deterministic. For every $A$ in the
+interval of arity $a$ and depth $n$ they have mass $a$ on $[0,n]$ and
+\begin{align}
+  \ell_n(A)&=\E\int(n-z)\dd\mu_A^\omega(z),\label{eq:l}\\
+  \ell_n(A\prc Y)&=\E\int(n-\max(z,z'))\,
+                         \dd\mu_A^\omega(z)\dd\mu_Y^\omega(z').
+                                                      \label{eq:cross}
+\end{align}
+In \eqref{eq:cross} use the two separate copies or disjoint sites.
+Almost surely a copy has exactly the same measure. Reduction from
+depth $n$ to $j\le n$ by joining the floor pushes the measure
+forward by $z\mapsto\min(z,j)$.
+\end{proposition}
+
+\begin{proof}
+First work with finitely presented objects, clipped by
+$X\mapsto(X\wedge\bB_0)\vee\bB_n$. This ensures the interval
+inclusions at every component, even if an inclusion in the final
+lattice was originally obtained only after taking a limit.
+
+\paragraph{Raising profiles.}
+For each list use a common block of sites. Let $D_0$ have weight one
+on all these sites. In \xpmod, Section 8, signed degrees are obtained
+by adding $C$ to every weight, including the zero weights, and
+taking the limit as $C\to\infty$. Use the actual reference
+$L(CD_0,0)$ during this operation. It replaces the zero profile
+even on the columns used for clipping. Under an enlargement of the
+block this adds the same independent-site label to all columns.
+On disjoint blocks the product of references is the raised
+reference on their union. In particular extending the first formula
+to the union tensors its entire presentation with the second
+reference. This follows by the substitution rule for presentations
+in the proof of Lemma~\ref{lem:max}. It includes the equation
+variables, and not only the retained output.
+
+For any finite collection of these expressions the means of their
+volumes have the signed limits, by \eqref{eq:pres} and the degree
+construction. The same applies to the clipped products and the
+quantities in \eqref{eq:measure}. The measures of prescribed mass on
+$[0,n]$ lie in a compact metrizable space for weak convergence.
+Take a common weak limit of their joint laws. All integrands in
+\eqref{eq:measure} and \eqref{eq:max} are continuous and bounded
+on the indicated compact intervals. Therefore \eqref{eq:l} and
+\eqref{eq:cross} hold in this limit, and reduction is respected
+because \eqref{eq:measure} is unchanged up to the new depth.
+Copies agree at each component by physical permutation of the
+same words.
+
+\paragraph{Normalized repetitions.}
+The final symmetry limit of \xpmod\ uses $N$ copies with weights
+$(i\sum_{j=1}^N1/j)^{-1/2}$ on copy $i$. Use it simultaneously
+on every formula, keeping each shift once. This replacement
+preserves the two disjoint supports. A copy before the replacement
+is a copy after it, up to permutation. Take the weak limit in
+$N$ along the prescribed ultrafilter. The same continuous-function
+argument proves all the assertions for the final degrees.
+For countably many tests one may use the product of the compact
+measure spaces. The limits can equivalently be taken by fitting
+successively larger finite lists. Auxiliary coordinates outside
+the current list can be filled arbitrarily within their compact
+bounds. At the geometric value the measures at each stage are
+deterministic. A limit along an ultrafilter of point masses on a
+compact space is again a point mass.
+
+\paragraph{Completion.}
+For each object take finite approximations with summable successive
+distances and clip them to the designated interval. This is possible
+by density and contraction under meets and joins. At a positive
+component the change in the right side of \eqref{eq:measure} for
+two such approximations is bounded by their $d_1$ distance there.
+This follows by adjoining the same floor to both and using
+modularity. The expectation of the component distance is the
+distance at the mean, since the distance is a linear combination
+of three volumes of fixed expressions. Thus, for each rational
+$u\in[0,n]$, the expected absolute difference of successive
+integrals is bounded by the corresponding final distance, also
+after the two limits. The integrals converge almost surely, all
+together, and determine weak limits of the measures.
+
+Use the same approximations for a copy, and their reductions for
+a reduction. Two choices converging to the same lattice give
+identical measures almost surely by the same bound. The array
+calculation converges in the final lattice since making $b$ copies
+in a cylinder multiplies the distance by $b$ and meet is a
+contraction in each argument. Bounded convergence now proves
+\eqref{eq:l} and \eqref{eq:cross} on the whole interval.
+\end{proof}
+
+This order of proof is useful. Neither the large dilation
+in \eqref{eq:step} nor the reopening of an image after taking
+its generic span has been interchanged with the choice of
+components. Those objects are already in the completed interval
+to which Proposition~\ref{prop:joint} applies.
+
+\Needspace{8\baselineskip}
+\ntitle{The second moment of a ray}\label{sec:moment}
+
+\begin{proof}[Proof of Theorem~\ref{th:test}]
+Use Proposition~\ref{prop:joint} on all $P_n$ together. Since
+$\ell_n(P_n)=nr(P)$ and the term at depth one is a reduction,
+\[
+ \E\int_{[0,n]}
+      \left(\frac{n-z}{n}-(1-z)_+\right)\dd\mu_{P_n}^\omega(z)=0 .
+\]
+For $n>1$ the integrand is nonnegative and is positive exactly
+on $(0,n)$. Reduction identifies the masses at zero. Thus, almost
+surely, for all $n\ge1$ there is the same $q=q(\omega)\in[0,a]$
+with
+\begin{equation}\label{eq:endpoints}
+     \mu_{P_n}^\omega=q\delta_0+(a-q)\delta_n,\qquad
+                             \E q=r(P).
+\end{equation}
+This holds without a product assumption on the ray. The endpoints
+represent the part present at every layer and the part absent
+from the interval.
+
+For any second lattice $Y$ put
+$W=\int(n-z)\dd\mu_Y^\omega(z)$. Equation \eqref{eq:cross} becomes
+\[
+           \ell_n(P_n\prc Y)=\E(qW),\qquad \E W=\ell_n(Y).
+\]
+For the copy of the same ray, $W=nq$. Consequently
+\begin{equation}\label{eq:square}
+        \ell_n(P_n\prc P_n)=n\E q^2,\qquad
+                  \chi(P)=\E(q-r(P))^2.
+\end{equation}
+In particular the variance is independent of every auxiliary
+choice in Proposition~\ref{prop:joint}. Equation \eqref{eq:slope}
+gives the generic assertion. For arbitrary $Y$ use Cauchy--Schwarz
+on the covariance of $q,W$. Since $0\le W\le nb$, the standard
+deviation of $W$ is at most $nb/2$. This gives \eqref{eq:quant}.
+If $\chi(P)=0$ we obtain \eqref{eq:len} and then \eqref{eq:dim}
+from \eqref{eq:slope}. The converse follows by taking the second
+factor to be a copy in either identity. At the geometric value
+the measure is deterministic, so the variance vanishes.
+\end{proof}
+
+\begin{corollary}[Covariance of arbitrary rays]\label{cor:cov}
+For any rays $P,Q$ of one of these lattices,
+\[
+ \frac{\ell_n(P_n\prc Q_n)}n=r(P\prc Q),\qquad
+ |r(P\prc Q)-r(P)r(Q)|\le \sqrt{\chi(P)\chi(Q)} .
+\]
+In fact $(P\prc Q)_n=P_n\prc Q_n$. For a countable list
+of rays $P_i$, the matrix of the differences
+$r(P_i\prc P_j)-r(P_i)r(P_j)$ is positive semidefinite.
+\end{corollary}
+
+\begin{proof}
+Use \eqref{eq:endpoints} jointly with masses $q_i$.
+Equation \eqref{eq:cross} gives $n\E(q_i q_j)$ and \eqref{eq:slope}
+gives the first identity. The generic intersection maps into the
+finite one. Their lengths agree, so strictness gives equality.
+The differences form the Gram matrix of
+$q_i-\E q_i$ in the common $L^2$ space.
+\end{proof}
+
+\begin{proposition}[Recovering the joint law]\label{prop:identify}
+All finite joint distributions of the measures in the construction
+of Proposition~\ref{prop:joint} are determined by the ordinary
+volumes on the completed lattice with its real shifts and copies.
+In particular the mixed moments of the $q_i$ above are the ranks
+of the corresponding intersections on disjoint copies.
+\end{proposition}
+
+\begin{proof}
+First, at one component the depth measure of $A\prc Y$ is the
+pushforward of $\mu_A\otimes\mu_Y$ by $\max$. To see this at a
+cutoff $u$, intersect also with the product floor $\bB_u$.
+By interchange this replaces $A$ by $A\wedge H^a[-u]$ in the
+first cylinder. Its depths are $\max(z,u)$ by modularity in
+\eqref{eq:measure}. Lemma~\ref{lem:max} therefore computes the
+threefold intersection with depths $\max(z,z',u)$ for its
+volume. Now use
+\[
+  \vol\big((A\prc Y)\vee\bB_u\big)+abu
+         =\vol(A\prc Y)-\vol\big((A\prc Y)\wedge\bB_u\big).
+\]
+The right side is the integral of $(u-\max(z,z'))_+$ as required.
+This is a closed identity on the measures and passes to limits as
+in Proposition~\ref{prop:joint}. In particular the zero masses of
+rays multiply on disjoint copies. Iterating and taking expectations
+proves the moment formula for rays.
+
+For general $A_i$ at depths $n_i$ take $0<t_i\le n_i$ and an integer
+$N\ge\max n_i$. On separate copies form
+\[
+                 C_i=A_i[-(N-t_i)]\vee\bB_N .
+\]
+Its depths are $\min(N,z+N-t_i)$, as follows directly from
+\eqref{eq:measure}. On the product $C$ of these constraints, of
+total arity $c$, take the left derivative at $u=N$ of
+\[
+                         \vol(C\vee\bB_u)+cu .
+\]
+The derivative is
+$\E\prod_i\mu_{A_i}^\omega([0,t_i))$ by the maximum rule and
+bounded convergence. Values of $u<N$ here use real shifts.
+Repeated occurrences are allowed. Thus all mixed moments of
+these bounded variables are known and determine their joint law
+by polynomial approximation on a compact box. Rational cutoffs
+and the known total masses determine the random measures. This
+proves the assertion.
+\end{proof}
+
+This last argument has access to real shifts in the original place
+lattice. For the different problem of recovering a joint law
+using only integer windows and integral operations, see
+\ap{15a}{recovering-the-local-laws-from-integral-products}.
+
+\Needspace{8\baselineskip}
+\ntitle{Global equations and the source model}\label{sec:source}
+
+\begin{proof}[Proof of Theorem~\ref{th:product}]
+We give the passage to the particular rays required by the source.
+Use the Gaussian model generated by the steps of $J$, as in
+\mcite{Gaussian/Model/OfDegree}{\texttt{OfDegree}}, lines 118--163.
+Its map to the rays of $J$ is isometric, respects the operations
+on subspaces and sends each named cut to \eqref{eq:step}. It
+respects copies on the steps by the action formula there and in
+\mcite{Gaussian/Model/Steps}{\texttt{Steps}}, lines 109--116.
+It therefore respects copies on finite systems, and then on the
+completion by continuity. Theorem~\ref{th:test} for $J$ gives
+\[
+                        r(S\prc T)=r(S)r(T)
+                           \qquad(S,T\in\cM_K).
+\]
+Here and throughout use disjoint copies if necessary.
+
+\paragraph{The local image of a system.}
+For a matrix $B$ over $\cO_K$ acting on a direct sum of steps $D$,
+the dimension of $BD$ in the generic fibre of $\Delta_{K,v}$ is
+its dimension in the geometric model. This is
+\mcite{Adelic/Lattices/StepLattice}{\texttt{dim\_span\_step\_eq}},
+lines 51--64. Its proof compares the two image lengths with an
+error bounded independently of depth and divides by depth.
+For clarity we describe how to use this for several constraints
+at once.
+
+The chosen local reduction preserves dimension and carries the
+steps to the specified local steps. A priori a reduced equation
+or image gives only an inclusion. For $D\cap\ker A$ the inclusion
+in the kernel on the local box is equality by the common dimensions
+of $D$ and $AD$. For $S=M(D\cap\ker A)$ use
+\begin{equation}\label{eq:stack}
+              r(S)=r\left(\binom AM D\right)-r(AD).
+\end{equation}
+The local output on that kernel maps into the reduction of $S$
+and the two dimensions now agree as well. This is the argument of
+\epc{Model/Lengths}{\texttt{reduction\_app\_eval}}, lines 16--42.
+Crucially $A$ and $M$ use the same witnesses in the first term of
+\eqref{eq:stack}. This applies equally to both cylinders on the
+product array and their intersection, since that entire system
+can be written as one such formula. One can first clear
+denominators over $K$. For the surjectivity convention, adjoin
+identity columns to the combined rows with inputs constrained
+to zero. This last operation is on generic subspaces, where zero
+really is available as a cut.
+
+Consequently the local ray $P=\Lambda_v S$ has
+\[
+        r(P\prc P)=r(S\prc S)=r(S)^2=r(P)^2
+\]
+for every generated $S$. This proves $\chi(P)=0$ and hence
+\eqref{eq:len}. The identity of generic products just proved and
+Corollary~\ref{cor:cov} give \eqref{eq:lattice} for generated
+$S,T$. For rank limits the maps to terms at depth $n$ are
+$n$-Lipschitz. Indeed the term of a common subspace is contained
+in both corresponding terms and has $n$ times its dimension as
+length. Use a common intersection and then modularity. The finite
+product is continuous by the cylinder estimate of
+Section~\ref{sec:completion}. The conclusions therefore extend to
+all of $\cM_K$.
+
+\paragraph{Checking the exact product requirements.}
+In \degreefam, lines 60--67, the two clauses of \raylaw\ are
+exactly \eqref{eq:len} and \eqref{eq:dim}, including the term
+$n$ times the number of array entries for the length. The
+geometric clause of \famprod\ therefore holds even for rays outside
+the generated geometry. Its local clause is required for evaluations
+of systems over $\cO_K$ on the local steps, precisely those identified
+by \eqref{eq:stack}.
+
+The remaining requirements in lines 132--137 are as follows.
+The weak Gaussian degree axioms follow from the stronger Gaussian
+degree axioms in \xpmod, Section 11. The condition
+\texttt{Good} is the Hadamard bound on matrices with appended
+identity columns. Apply \eqref{eq:sharp} at unit prices, then bound
+each Euclidean row norm by the sum of the largest absolute values
+of its entries over all embeddings. Finally the number denoted
+by \texttt{nu} is
+\[
+               \E\big[(Z+1)_+-(Z+8)_++7\big]
+                              \qquad(Z\sim N(0,4)),
+\]
+strictly positive since the integrand is nonnegative and equals
+7 for $Z\le-8$. Thus all requirements hold for the original
+degree family.
+
+We can now apply
+\epc{Model/Basic}{\texttt{Family.IsProduct.hasProductModel}},
+starting at line 88. In particular
+\epc{Basic/Defs}{\texttt{LengthsMultiply}} permits any $Y$ in
+the completed interval. The extra assertions of \hasprod\ about
+addition in one frame at all depths and the invariant additive
+function on definable spaces are supplied by the cited construction.
+They need no further local family. There is also no loss of variance
+in the input. Indeed the length of the term of a geometric cut in
+\eqref{eq:step} is the limit of
+\[
+ \E\!\left[n+\max(-n,T(Z-t))-\max(0,T(Z-t))\right]
+                      = n\Prob(Z\ge t)+o(1)
+\]
+by \eqref{eq:normal} and modularity. Hence the squared norm
+of the filtration of one unit binary coordinate, its second
+moment, is $\log 2$. Indeed
+\gcite{ForMathlib/ValuedLattice/RealFiltration/Metric}{the squared
+distance formula}, line 215, gives
+\[
+  2\int_{\R}t\left(\Prob(Z\ge t)-\mathbf1_{\{t\le0\}}\right)\dd t
+                    =\E Z^2
+\]
+by integration on the two half-lines. The variance normalization can be taken
+to be one. This completes the proof.
+\end{proof}
+
+The implication proved here uses the actual construction of the
+starting degrees. We do not assert \texttt{Rigid} for this family.
+The argument supplies \famprod\ directly, so the sharp comparison
+does not have to survive a change of family.
+
+\newpage
+\ntitle{Images and local indices}\label{sec:maps}
+
+The product is useful also when the map on one side has a kernel.
+For a matrix $B$ over $\alin$ let $B_nY=BY\vee\bB_n$ in the target
+rows for $Y$ in the local interval at depth $n$. In the following
+argument the base field is still $K$.
+
+\begin{corollary}[Images with one primitive factor]\label{cor:image}
+If $\chi(P)=0$, then
+\[
+          (1\otimes B)_n(P_n\prc Y)=P_n\prc (B_nY).
+\]
+The same operation $Y\mapsto P_n\prc Y$ respects sums, intersections
+and inverse images inside the cylinder on $P_n$. In particular
+one can impose equations and project witnesses on the second side.
+\end{corollary}
+
+\begin{proof}
+The left side lies in the right side. Its kernel calculation in
+the interval uses the meet of $P_n\prc Y$ with the condition that
+each row maps into the floor. This is precisely the product with
+the kernel on $Y$. By modularity for image and inverse image,
+length is additive on kernel and image. Apply \eqref{eq:len} to
+the input and the kernel. The left side now has the full length
+of the right side. Meets are literal and sums follow by modularity
+and the known lengths. Inverse images follow by the same row
+constraints. The statements include the zero arities.
+\end{proof}
+
+For $S\in\cM_K$ and a matrix $B$ over $\cO_K$ write
+\[
+ D_{v,n}(B,S)= n r(BS)-\ell_n\big(B_n(\Lambda_v S)_n\big),
+ \qquad D_v(B,S)=\lim_{n\to\infty}D_{v,n}(B,S).
+\]
+Thus $D_{v,n}$ measures what is missing from the primitive target
+at this depth. It is nonnegative by inclusion. The deficits
+increase under extension of depth because projection of each image
+onto the earlier one is onto, and the same is true of the primitive
+target. The limiting length can a priori be infinite. The preceding
+corollary gives the exact equality
+\begin{equation}\label{eq:tensoridx}
+ D_{v,n}(1\otimes B,S\prc T)=r(S)D_{v,n}(B,T)
+\end{equation}
+at every depth on disjoint factors. Here we also used
+$(1\otimes B)(S\prc T)=S\prc BT$, by applying the same kernel
+argument in the generic geometry with \eqref{eq:dim}.
+
+\begin{proposition}[Two maps]\label{prop:twomaps}
+For matrices $A,B$ over $\cO_K$ on these factors,
+\begin{equation}\label{eq:idx}
+ D_v(A\otimes B,S\prc T)
+           = r(BT)D_v(A,S)+r(AS)D_v(B,T),
+\end{equation}
+with zero contribution for a zero image. At a finite depth the
+correct formula caps the sum of depths.
+\end{proposition}
+
+\begin{proof}
+We detail this distinction because the capped defects are part of
+the source data. In Lemma~\ref{lem:max}, before the limits, there
+is a smaller lattice inside the product of the two cylinders.
+It is the product of presentations $X\otimes Y$ with the floor
+adjoined. Its length is the integral of $(n-z-z')_+$ by the
+convolution law of \convword. For the image by $A\otimes B$ of
+this smaller lattice the same calculation uses the measures of
+$A_n X,B_nY$. Indeed one uses the enlarged matrices with an
+identity on the floor, so each output is surjective on unrestricted
+inputs. All terms with one floor input land in the product floor.
+This is the image calculation in \primword, Section 3.
+
+The gain on enlarging to the intersection of the cylinders is
+bounded under any image by the original gain, the integral of
+\[
+              n-\max(z,z')-(n-z-z')_+ .
+\]
+This passes to the limits of Proposition~\ref{prop:joint}. For
+two ray inputs the gain vanishes by \eqref{eq:endpoints}. Thus the
+length of the actual product image is the expected integral of
+$(n-z-z')_+$ on the two image measures.
+
+For the coherent images $A_n(\Lambda_v S)_n$ the measures are the
+caps at $n$ of a measure $\mu^\omega$ on $[0,\infty]$. Indeed the
+restrictions to $[0,n)$ agree and the unused mass goes to infinity.
+The mass on $[0,\infty)$ is $r(AS)$ almost surely. To see the upper
+bound, the image is contained in the primitive ray of $AS$.
+Inclusions persist almost surely in the component lengths, since
+the nonnegative length of the excess has mean zero. The latter ray
+has component length $n r(AS)$ by Theorem~\ref{th:product} and
+\eqref{eq:square}. Divide by $n$ and take limits. For equality of
+the means use the ordinary image slope
+\plref{GenericFibre}{\texttt{tendsto\_residueLength\_div}}. For
+generated subspaces the generic image is the ray of $AS$ by
+\eqref{eq:stack}, and continuity gives the same for the completion.
+The same reasoning gives a measure $\lambda^\omega$ of finite-part
+mass $r(BT)$ on the other side.
+
+It follows that the capped product deficit equals
+\[
+ \E\int_{[0,\infty)^2}\min(n,z+z')\,
+                         \dd\mu^\omega(z)\dd\lambda^\omega(z').
+\]
+Take the increasing limit. The two finite-part masses are constant
+and the expected first moments on the finite parts are the two
+individual indices. This gives \eqref{eq:idx}. In particular the
+proof does not factor the expectations of two arbitrary local
+image laws.
+\end{proof}
+
+For example, multiplication by a uniformizer twice on full rows
+has total index two and deficit one at depth one. Adding the two
+individual depth-one deficits would give two.
+
+\newpage
+\ntitle{A split prime and equality in the bound}\label{sec:example}
+
+In the local lattice over the rational place 5 take $b=2+\mathrm i$.
+For $n\ge1$ put
+\[
+                        P_n=b^n H\vee\bB_n,\qquad P_0=H.
+\]
+These are legitimate local presentations. The matrix $[b^n\ \ 1]$
+is surjective over $\alin$. We verify the ray property without
+assuming a decomposition of the completed lattice into points.
+
+The sampled place restricts with equal probability to either of the
+two primes of $\Q(\mathrm i)$ above 5. At one $b$ has valuation one,
+at the other it is a unit. In the first case $P_n$ coincides with the
+floor in valuation distance and in the second it coincides with
+$H$. Indeed the degree on this pair of columns is
+$\max(-n\rho(b),-n)$, and the lattice lies between the two bounds.
+This calculation holds at every component and is unchanged by
+the common raise and repetitions. In both cases each required
+layer is the corresponding term $P_j$. The distance in each of
+the ray identities has mean zero and therefore vanishes in the
+completed lattice.
+
+We have $r(P)=1/2$. Copies do not act on $b$, so they detect the
+same branch. Consequently
+\[
+      \ell_n(P_n\prc P_n)=n/2,\qquad
+      \chi(P)=1/4,\qquad
+      \ell_n(P_n\prc P_n)-r(P)\ell_n(P_n)=n/4 .
+\]
+This attains the bound of Theorem~\ref{th:test}. At depth one this
+is the split example from the Euler team's \witcheck. The elements
+$(2+\mathrm i)/4$ and $(2-\mathrm i)/4$ act there as complementary
+idempotents, since their sum is one and their product vanishes
+modulo 5. The inverse of 4 is interpreted in the base quotient.
+
+There is no contradiction with the product theorem over
+$\Q(\mathrm i)$. There the two places are distinguished before the
+comparison. There is also no conflict with the rational product
+theorem. The displayed ray fails the one-copy test, so cannot be
+the primitive ray of a rational generated subspace in this family.
+The restriction to global equations on the first side of
+\epc{Basic/Defs}{\texttt{LengthsMultiply}} is essential.
+
+\paragraph{Conclusion.}
+The original simultaneous estimates and the exact products hold
+on one and the same system of equations and its completed local
+lattices. The construction still uses the plane comparison and
+the word and repetition limits of \xpmod. Neither uniqueness of
+that input nor an identification of the original sixteen-letter
+marks follows from the one-copy test.
+
+\end{document}
