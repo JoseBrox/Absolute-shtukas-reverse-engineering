@@ -1,0 +1,5 @@
+# AP-007 native unit update: the ordinary digit product has a positive defect
+
+The [native carry obstruction](../research/foundations-rebuild/native-or3-unit-raw-digit-product-obstruction.md) rules out the explicit first-grade-prefix × dropped-profile product on the actual two-grade unit witness, even asymptotically. The rare carry of one five-label update can be removed in norm after restricting to the original two grades, but the carry when adding two independent full uniforms cannot be ignored. Selfabsorption of those two words, equal-grade linear changes and the genuine carry cocycle would turn a small digit-product defect into absorption of two asymptotically independent five-label high shifts by an absorber with energy W₀<2β. The actual first-grade zero-covariance tests rule that out. This also covers a linear high-digit gauge, not arbitrary nonlinear changes of the marks.
+
+The original entangled unit covariance, original raw prime-power measurements and direct native charged upper have not been computed by this test. The next test is a genuinely nonproduct five-label correction, not another matching-product surrogate.
