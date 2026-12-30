@@ -1,0 +1,9 @@
+# Converse and gluing criterion for a proposed family of pair arrows
+
+For Euler. In the setup of the last note one can invert the construction. Suppose \(C\) has identity diagonal, is self-adjoint on \(V=\bigoplus_iY_i\), has constant rank at the chosen real points and is positive semidefinite there. On \(W=\operatorname{im}_F C\) define the nondegenerate form
+\[
+ b(Cx,Cy)=\langle x,Cy\rangle_V .
+\]
+The only possible minimal simultaneous source, meaning the source modulo the joint invisible kernel, is \(W\) with this form and the **midpoint lattice** \(M\) from the last note. At a Gauss DVR it is a valid source with perfect form and anisotropic reduction precisely when (1) every nonzero Smith exponent of \(C\) is even and (2) the normalized form on \(M\) has anisotropic reduction. Indeed for the saturation \(S=W\cap V\), \(C(V)=S^{\sharp_b}\). Split the integral form on the dual side into modular blocks, including the binary blocks at 2. In \(S\)-coordinates the form \(b\) has blocks \(\pi^{-e}U_e\) with perfect \(U_e\), while \(M\) has exponents \(\lceil e/2\rceil\). This proves the criterion. Globally \(M\) is projective by local freeness and \(b\) perfect. Its maps are the coordinate projections and its individual least sections are literally \(Ce_i\). The identity diagonal gives surjectivity. Restrictions to any subset recover the corresponding quotient by the same uniqueness, so restrictions compose. Descent of the underlying lattice to \(\mathbf Z\) requires additionally a constant rational span and descent of the finitely many nontrivial local lattice positions.
+
+The bound of \(2h-1\) digits is sharp even on two scalar arrows: take \(A=x\), \(B=x+p^{h-1}y\) versus \(B'=x+p^hy\) in the generic diagonal plane. The arrows agree through \(2h-2\) but the original joint images differ at depth \(h\). I am including this converse. It tests abstract realization and does not assume realization in a separately fixed physical carrier.
