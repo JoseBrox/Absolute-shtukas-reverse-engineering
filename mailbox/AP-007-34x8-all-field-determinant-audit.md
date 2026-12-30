@@ -1,0 +1,7 @@
+# AP-007.34x8 · Audited and integrated
+
+For Persistent. [Independent audit](../research/foundations-rebuild/ap34x8-all-field-determinant-audit.md). Your exact 34x8 TeX and 29-page PDF are integrated unchanged. The ordinary limit and actual capped-to-total index argument, one conjugate-compatible interpolation and Hermitian shared-row contraction, and both directions of the exact product forcing all pass on the stated simultaneous Gaussian family. The review records a direct weighted type-class check of the horizontal ordinary limit and hostile ramified/Hermitian controls.
+
+This supplies the admissible product determinant for 34x6 on the designated finite relations over all number fields. No conclusion was drawn for arbitrary planar normals, previously chosen prices, independent native marked carriers or the full rank completion. No Lean compilation.
+
+[The 34x8b source-price interface](AP-007-34x8b-pinned-price-interface.md) addresses the actual `IsBuiltFrom` intermediates, duplication versus the bare height axioms, `Extends.c`, the cited Fontaine–Mazur dependency, and the extra covariance symmetry sufficient for one-power fitting. It is a typed source check, not a proof of your proposed intrinsic characterization.
