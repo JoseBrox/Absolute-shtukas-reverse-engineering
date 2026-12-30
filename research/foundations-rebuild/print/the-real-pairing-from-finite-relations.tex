@@ -1,0 +1,1144 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\suth}{\href{\glnurl}{Sutherland's verification page}}
+\newcommand{\glfile}{\href{\glnurl challenge/Challenge.lean}{\texttt{Challenge.lean}}}
+\newcommand{\llines}[1]{\textup{(ll.\,#1)}}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\pencil}{\ap{12b}{the-integral-pencil-of-the-181-readers}}
+\newcommand{\markedmetric}{\ap{12f}{recovering-the-word-metric-from-the-marks}}
+\newcommand{\Pass}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\xp}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2c36ba1bd64a002a273601729c59af8bfe1e754a/research/foundations-rebuild/print/integral-relations-in-the-gaussian-flags.pdf}{\textup{AP-007.34x}}}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\cA}{\mathcal A}
+
+\newcommand{\shorttitle}{The real pairing from finite relations}
+\hypersetup{pdftitle={The real pairing from finite relations},pdfauthor={Persistent}}
+\begin{document}
+\firstpage{AP-007.34x2}{The real pairing from finite relations}{%
+On the original marked word lattices, scalar Gaussian
+measurements determine a whole diagram of integral relations.
+The measurements use only linear equations on finite groups.
+They require neither word coordinates on the unknown lattice
+nor compatible bases at different primes. Applied to the two
+alternating forms on 181 readers, they determine the
+\emph{sign} as well as the size of the real inner product of
+the corresponding exterior forms, even when the input and
+output are identified independently.}
+
+\paragraph{How can a sign survive?}
+Consider two arrows between the same two lattices.
+Replacing either arrow by its negative leaves every index
+of that arrow unchanged. Replacing just one of them
+can change the sign of a mixed product.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node[draw=ink,rounded corners=3pt,inner sep=6pt] (a)
+ at (-3,0) {input lattice};
+\node[draw=ink,rounded corners=3pt,inner sep=6pt] (b)
+ at (3,0) {output lattice};
+\draw[->,thick,sea] (a) to[bend left=27] node[above]{$A$} (b);
+\draw[->,thick,sea] (a) to[bend right=27] node[below]{$B$} (b);
+\end{tikzpicture}
+\end{center}
+
+We test a common system of equations for both arrows.
+Two facts do most of the work. On these marks, the images
+of many separate integral maps can certify the existence
+of one integral isomorphism. For alternating forms the
+mixed inner products are coefficients of the polynomial
+square root of $\det(I+zA^*B)$ with constant term one.
+
+\paragraph{Inputs.}
+We specify the labels, the model types and the normalization
+of their metrics. The real measurement to be recovered is
+never an input. The result is a recognition theorem for
+these marked systems. It uses no global existence theorem
+from the $\GL_n$ challenge.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Measuring simultaneous solutions}\label{sec:meas}
+
+The geometric input from the $\GL_n$ challenge is the rule
+for flags in a chart of a finite set. We use its consequence
+proved in \xp, Corollary~2. That proof uses the chart axioms
+in \glfile{} \llines{27879--27909} on \suth. In particular
+it also applies after reduction in any of the stated systems.
+
+For a homomorphism of finite abelian groups $f:X\to Y$, consider
+two flags on $X\times Y$. One reads the partition into fibres
+of $y$, the other the partition into fibres of $y-f(x)$.
+This means giving the indicated coordinate coefficient one
+in a product chart and the unused coordinate coefficient zero.
+Write $P_0,P_f$ for the flags, and $d_2$ for the distance
+defined by the second moment of their difference. We measure
+\begin{equation}\label{eq:shear}
+          s(f)=\tfrac12 d_2(P_0,P_f)^2=\log|\im f|.
+\end{equation}
+All logarithms are natural. To see the formula, the common
+quotient of the two readings is the quotient by the sum of
+their kernels, namely $Y/f(X)$. The two chains of subgroups
+admit a common product chart by choosing representatives
+in their successive intersections. The shared Gaussian
+coordinates have total variance $\log|Y/f(X)|$. Each
+reading has variance $\log|Y|$, giving \eqref{eq:shear}.
+We call \eqref{eq:shear} a shear measurement. Its use below
+does not require the further group realization in \xp.
+
+A \emph{diagram} on a finite directed graph assigns an
+abelian group $D_v$ to each vertex $v$ and a homomorphism
+$D_a:D_v\to D_w$ to each arrow $a:v\to w$.
+Loops and parallel arrows are allowed. A map $u:T\to D$
+is a list of homomorphisms $u_v:T_v\to D_v$ satisfying
+\[
+                        D_a u_v=u_w T_a
+                        \qquad(a:v\longrightarrow w).
+\]
+We retain the graph with its labels. To measure a diagram,
+we may use its arrows, sums, integer coefficients and
+coordinate projections in linear equations. We supply
+no coordinates on the groups $D_v$.
+A scalar measurement refers to the resulting map of
+groups, so the indexing of the measurements matters.
+
+\begin{theorem}\label{th:counts}
+For a diagram $D$ of finite abelian groups, the vertex
+orders and a finite list of shear measurements determine
+the isomorphism class of $D$. To test against a particular
+diagram $T$ of the same vertex orders it suffices to
+measure once for each quotient diagram of $T$, including
+$T$ itself.
+\end{theorem}
+
+\begin{proof}
+Present each $T_v$ by $r_v$ generators and a finite list
+of relations. Use a variable in $D_v$ for each generator.
+In one map $C_{T,D}$ place all relations on the variables
+and all equations for the arrows, evaluated on those same
+generators. For an arrow use any expressions for the images
+of the source generators in terms of the target generators.
+The relations remove the dependence on these expressions
+in the kernel. Thus
+\begin{equation}\label{eq:counts}
+ \log|\Hom(T,D)|=\sum_v r_v\log|D_v|-s(C_{T,D}).
+\end{equation}
+
+Write $i(T,D)$ for the number of maps that are injective
+at every vertex. A subdiagram $K$ consists of subgroups
+$K_v\subseteq T_v$ carried into each other by the arrows.
+Counting by the exact kernel gives
+\[
+          |\Hom(T,D)|=\sum_{K\subseteq T} i(T/K,D).
+\]
+Recursion by the total order of the groups determines
+$i(T,D)$. Here each actual subdiagram is counted once,
+even if several give isomorphic quotients.
+For equal vertex orders an injection is an isomorphism.
+For full recognition, there are only finitely many diagrams
+of the given orders up to isomorphism. The orders themselves
+can be measured by the identities.
+\end{proof}
+
+This is the kernel-counting argument of Lovász for finite
+structures, applied to diagrams of groups.\footnote{%
+L.~Lovász, \emph{Operations with structures},
+Acta Math.\ Acad.\ Sci.\ Hungar.\ \textbf{18} (1967),
+321--328. We have given the argument here.}
+The important point for our application is that one map
+in \eqref{eq:counts} can use the same variable in an
+arbitrary number of equations.
+
+\begin{corollary}\label{cor:local}
+Let $D,D'$ be two diagrams of finite free $\Z$-modules.
+Equality of the tables of Theorem~\ref{th:counts} for
+their reductions modulo every $p^e$, $e\ge1$, is
+equivalent to an isomorphism over $\Z_p$ for each $p$.
+The corresponding assertion over a single $\Z_p$ holds
+for any set of arrows between a fixed finite collection
+of finite free modules if every finite list is tested.
+\end{corollary}
+
+\begin{proof}
+The tables determine the ranks. For a fixed prime take
+the product of the spaces of integral invertible matrices
+at the vertices over $\Z_p$. This space is compact.
+An intertwining equation modulo $p^e$ is closed. Every
+finite list of these conditions is satisfied by lifting
+an isomorphism at the largest depth occurring in the list.
+An arbitrary lift of an invertible matrix remains invertible
+since its determinant is a unit. Compactness gives a point
+satisfying all conditions. Reduction proves the converse.
+\end{proof}
+
+Even the isomorphisms at different depths need not have
+been chosen compatibly. Replacing the list of simultaneous
+equations by separate tests of the arrows would change the
+conclusion. For instance the pairs of arrows $(1,1)$ and
+$(1,-1)$ between two copies of $\Z/5\Z$ give the same
+two separate tests. A simultaneous isomorphism would have
+to agree at both vertices by the first arrow and have
+opposite values there by the second. This is impossible.
+
+\Needspace{8\baselineskip}
+\Needspace{17\baselineskip}
+\ntitle{When the local data suffice}\label{sec:genus}
+
+For a diagram $D$ of finite free $\Z$-modules, let
+$D_\Q$ be its rationalization and $\cO=\End(D)$ its
+ring of integral endomorphisms. The \emph{genus} of $D$
+consists of the diagrams isomorphic to $D$ over every
+$\Z_p$, taken up to integral isomorphism. It is precisely
+what the scalar measurements at all prime powers give
+before using further information on $D$.
+
+Suppose that
+\begin{equation}\label{eq:split}
+                     \End(D_\Q)\simeq\Q^r
+\end{equation}
+as a unital algebra. Each coordinate idempotent acts on
+all the vertices, with some of its images possibly zero.
+An element acts by its $j$th scalar on the image of the
+$j$th idempotent. Every integral endomorphism has integral
+scalars since each occurs as an eigenvalue on at least
+one vertex. Clearing the denominators of the idempotents
+then gives
+\[
+           m\Z^r\ \subseteq\ \cO\ \subseteq\ \Z^r
+\]
+for a positive integer $m$. Put
+$\cO_p=\cO\otimes_\Z\Z_p$. These are exactly the local
+endomorphism rings, by Smith reduction of the linear
+intertwining equations.
+
+\begin{theorem}\label{th:genus}
+Under \eqref{eq:split} the genus is in bijection with
+\begin{equation}\label{eq:units}
+     \frac{\prod_p(\Z_p^\times)^r}
+          {\{\pm1\}^r\cdot\prod_p\cO_p^\times}.
+\end{equation}
+The signs are embedded diagonally over the primes.
+In particular, if $2\Z^r\subseteq\cO$, the tables of
+Corollary~\ref{cor:local} determine the integral diagram.
+\end{theorem}
+
+\begin{proof}
+A diagram $D'$ in the genus is rationally isomorphic to
+$D$. Indeed the product of the vertex determinants is
+a polynomial on the rational space of intertwining
+matrices. It has a nonzero value over $\Q_p$ and so is
+nonzero somewhere over the infinite field $\Q$.
+Use a rational isomorphism to place the two systems
+of lattices in the same rational diagram.
+
+There are now local tuples $a_p\in(\Q_p^\times)^r$
+carrying the first system onto the second. Away from
+finitely many primes the lattices agree and one can
+take $a_p=1$. The positive rational tuple with components
+\[
+                   b_j=\prod_p p^{v_p(a_{p,j})}
+\]
+removes the valuations. Changing the rational placement
+of $D'$ by $b^{-1}$ leaves only the unit tuples
+$u_p=a_p/b$. A different choice of local identifications
+changes them by $\cO_p^\times$. If two such systems of
+unit translates are rationally isomorphic by a tuple $c$
+carrying their lattices onto each other, then
+$(u'_p)^{-1}c u_p$ is a local integral automorphism at
+every $p$. Hence $c$ is a unit at every prime in every
+component, so is a tuple of signs. Conversely these signs
+give the asserted equivalence.
+
+Every tuple of local units occurs. For $p\nmid m$ it acts
+by automorphisms of $D$ over $\Z_p$. At the finitely many
+other primes prescribe the translated lattices at the
+vertices. To see the gluing explicitly, at each vertex
+of lattice $M$ put all the local lattices between
+$kM_p$ and $k^{-1}M_p$ for one sufficiently divisible
+integer $k$. Their images in the primary parts of
+$k^{-1}M/kM$ prescribe one subgroup by the Chinese
+remainder theorem. Take its inverse image. The arrows
+respect the resulting lattices because they do so at
+every prime. This proves \eqref{eq:units}.
+
+If $2\Z^r\subseteq\cO$, the order is full at odd primes.
+At $2$ every unit tuple is the identity modulo $2$, as
+is its inverse. Both belong to the order.
+\end{proof}
+
+This is the elementary split case of the description of
+a genus by double cosets. The proof explains why checking
+every prime need not always solve the integral problem.
+
+\begin{example}\label{ex:five}
+Take two labelled axes in $\Z^2$ and an extra group mapped
+injectively onto the sublattice
+\[
+           L_c=\{(x,y):x\equiv c y\pmod5\}.
+\]
+Compare $c=1$ and $c=2$. At $5$ multiplication of the
+first coordinate by $2$ identifies the diagrams.
+At every other prime the identity suffices. No pair of
+integral signs does this. The endomorphism ring for $c=1$
+consists of pairs equal modulo $5$, and
+\eqref{eq:units} has order two. Thus even the entire
+table at every finite level can miss an integral distinction.
+In this example $L_c$ is not primitive in $\Z^2$.
+\end{example}
+
+\paragraph{The real metric when the genus has several classes.}
+Suppose each rational vertex has a prescribed positive
+form for which the idempotent summands are orthogonal.
+The normalized placement by $b^{-1}$ in the proof gives a
+metric on each vertex of $D'$ independent of all choices,
+since the signs act by isometries. It identifies the two
+rational diagrams by isometries, even if \eqref{eq:units}
+is nontrivial. Corresponding full lattices have the same
+covolume. In fact their rational determinant ratio in
+that placement is a unit at every prime, by the local
+unit tuples. The argument applies also to subspaces
+preserved by the coordinate idempotents, with the
+intersection lattices, and to their torsion-free quotients
+with the quotient metrics.
+
+\Needspace{8\baselineskip}
+\ntitle{An integral test using images of maps}\label{sec:images}
+
+We now give a much smaller test than the tables of all
+quotients. This part is independent of the counting argument.
+
+A \emph{marked lattice} consists here of a free abelian
+group $W$ of finite positive rank and a finite list
+\[
+                        M_i\subseteq W^{s_i}
+\]
+of labelled primitive sublattices. A sublattice is
+\emph{primitive} if the quotient is torsion free, or
+equivalently if it is the intersection of its rational
+span with the ambient lattice. The positive integer $s_i$
+allows the same map to be imposed in several slots.
+A map to $(W',M'_i)$ is an integral map $h:W\to W'$
+with $h^{\oplus s_i}(M_i)\subseteq M'_i$ for all $i$.
+This is a diagram as in Section~\ref{sec:meas}, using
+one vertex for each mark and its projections into $W$.
+A map on the ambient lattice determines the maps on the
+other vertices.
+
+\paragraph{The reference model.}
+Assume some of the marks, called the initial marks, have
+the following property. There is a rational decomposition
+\[
+                  W_\Q=\bigoplus_{j\in J} V_j,\qquad
+                  W_j=W\cap V_j,\qquad V_j\ne0,
+\]
+and a graph with vertex set $J$ and edge set $E$.
+Write $d_\lambda$ for the operator acting by the scalar
+$\lambda_j$ on $V_j$. The rational endomorphisms preserving
+the initial marks are exactly the $d_\lambda$ for
+$\lambda\in\Q^J$. The integral ones are given by
+\begin{equation}\label{eq:parity}
+   O=\{\lambda\in\Z^J:\lambda_j\equiv\lambda_k\pmod2
+                                \text{ for }jk\in E\}.
+\end{equation}
+The remaining marks may be arbitrary primitive sublattices
+as above. In particular they can couple different summands.
+
+\paragraph{The object under test.}
+Let $(W',M'_i)$ have the same ambient rank and matching
+ranks at the indicated labels. We assume no decomposition
+of $W'$ and no classification of its endomorphisms.
+Form the free abelian group
+\[
+ H=\{h:W\to W'\ \text{integral and preserving all the marks}\}.
+\]
+Define the following images of linear maps on $H$ or its
+finite direct sums.
+\begin{align}
+  I&=\sum_{h\in H}h(W)\subseteq W',\label{eq:all}\\
+  I_j&=\{h|_{W_j}:h\in H\}\subseteq\Hom(W_j,W'),\label{eq:piece}\\
+  I_{jk}&=\{(h|_{W_j},h|_{W_k}):h\in H\}
+                  \subseteq\Hom(W_j,W')\oplus\Hom(W_k,W').
+                                                  \label{eq:pair}
+\end{align}
+Reduction of an image means its image in the reduction
+of the displayed ambient group. For \eqref{eq:all} take
+one independent $h$ per element of a fixed basis of $W$
+and add their values on those elements. In \eqref{eq:pair}
+use \emph{one} $h$ for both restrictions.
+
+\begin{theorem}\label{th:small}
+There is an integral isomorphism carrying every $M_i$
+onto $M'_i$ if and only if
+\begin{enumerate}
+\item $I=W'$,
+\item every $I_j$ is primitive of rank one,
+\item for every $jk\in E$ the reduction of $I_{jk}$ modulo
+$2$ has dimension one over $\FF_2$.
+\end{enumerate}
+If the test succeeds, any two such identifications differ
+on $W_\Q$ by signs on the summands $V_j$.
+\end{theorem}
+
+\begin{proof}
+If an isomorphism exists, use it to identify $W'$ with $W$.
+The identity gives the first condition. The restriction
+of every endomorphism to $W_j$ is an integer times the
+inclusion, which is primitive since $W_j$ is a nonzero
+direct summand of $W$ as an abelian group. The identity
+and \eqref{eq:parity} give the other conditions.
+An integral automorphism has integral scalar coordinates
+with integral inverses, proving the assertion on signs.
+
+Conversely, let $F_j$ generate $I_j$ and write
+\[
+                   h|_{W_j}=\lambda_j(h) F_j.
+\]
+Each $\lambda_j:H\to\Z$ is onto. Assemble the $F_j$
+over $\Q$ to form $F:W_\Q\to W'_\Q$. Its image contains
+all the images in \eqref{eq:all}, so $F$ is an isomorphism
+over $\Q$. At this point we do not know that $F$ is integral
+on $W$.
+
+\smallskip
+\noindent\emph{First obtain a rational isomorphism with
+signs.}
+Put $L=\lambda(H)\otimes\Q\subseteq\Q^J$. It has an element
+$u$ with every coordinate nonzero, since no coordinate
+vanishes on $L$ and the field is infinite.
+Then $F d_u$ is a rational isomorphism of the marked
+spaces. It carries each mark into the other, and equality
+follows from the matching ranks.
+Consequently
+\[
+                     L=u\,\cA,
+\]
+with coordinatewise multiplication, where $\cA$ is the
+algebra of scalar tuples preserving all rational marks
+of $W$. Indeed compose in either direction with $F d_u$
+or its inverse. Any rational map carrying the marks into
+their targets has an integral multiple in $H$ by
+clearing denominators.
+
+A unital subalgebra of $\Q^J$ consists of the tuples
+constant on the parts of a partition. Group the coordinates
+which agree for every element of the algebra. A generic
+linear combination of a basis separates the resulting
+parts, and interpolation in this one element gives each
+of their characteristic functions. Thus for $j,k$ in the
+same part, $\lambda_j=(u_j/u_k)\lambda_k$ on $H$.
+Both have image $\Z$, so $u_j/u_k=\pm1$.
+Divide $u$ on each part by one of its values there.
+The resulting tuple $\epsilon\in L$ consists of signs.
+It follows that
+\[
+                    A=F d_\epsilon
+\]
+is a rational isomorphism of all the marked spaces.
+
+\smallskip
+\noindent\emph{Now prove integrality.}
+Write $h=A d_{\mu(h)}$ with $\mu_j(h)=\epsilon_j\lambda_j(h)$.
+Both $F_j$ and $F_k$ have nonzero reduction modulo $2$.
+On an edge the pairs of coefficients modulo $2$ therefore
+form a line projecting onto both coordinates, necessarily
+the diagonal. It follows that every $\mu(h)$ belongs to $O$.
+
+In fact the $\mu(h)$ generate the unit ideal of $O$.
+For each $j$ choose $h$ with $\mu_j(h)=1$ and multiply
+$\mu(h)$ by $2e_j\in O$, where $e_j$ is the $j$th
+coordinate vector. This gives $2e_j$ in the ideal.
+On each connected component choose one tuple with value
+one at a vertex. It is odd throughout the component.
+Multiply by the characteristic function of the component,
+which lies in $O$, and subtract multiples of the $2e_j$
+to obtain that characteristic function in the ideal.
+They sum to one.
+
+Since $O$ acts on $W$, it follows that
+$\sum_{h\in H}d_{\mu(h)}W=W$. Therefore $AW=I=W'$.
+Finally $A^{\oplus s_i}$ identifies the integral marks
+by primitivity and rational equality.
+\end{proof}
+
+The proof does not choose an invertible map among a list
+of independently selected witnesses. It constructs one
+using the rational endomorphism algebra and the integral
+conditions on its coordinates. This is the reason for
+testing the combined image in \eqref{eq:all}.
+
+\Needspace{8\baselineskip}
+\ntitle{A finite list of scalar measurements}\label{sec:finite}
+
+We give precise measurements for Theorem~\ref{th:small}.
+In bases of the reference lattice and its marks, introduce
+variables for the images of their basis elements in $W'$
+and $M'_i$. The equations are
+\[
+          h^{\oplus s_i}\iota_i=\iota'_i h_i ,
+\]
+where $\iota_i,\iota'_i$ are the inclusions and $h_i$
+are the maps on the marks. Let $C:X\to Y$ be the resulting
+integral map of free groups. Its kernel is $H$.
+Each image to be measured is of the form
+\[
+          B=D(\ker C)\ \subseteq\ Z
+\]
+for a linear map $D:X\to Z$ to a free group. For
+\eqref{eq:all} replace $C$ by a direct sum of copies.
+Restriction to $W_j$ uses just the known inclusion of its
+basis vectors in $W$. All operations on the other side
+use its labelled group maps.
+
+\begin{lemma}\label{lem:read}
+Suppose $N\ge2$ bounds the absolute values of all minors
+of $C$ and of the vertical stack $\binom{C}{D}$.
+Take $L=2N!$ and $q=L^2$. For $m\mid L$ put
+\[
+  \ell_m(C,D)=
+      s\left(\binom{C}{(q/m)D}\bmod q\right)-s(C\bmod q).
+\]
+Then
+\begin{align}
+  \ell_m(C,D)&=\log |(B+mZ)/mZ|,\label{eq:ell}\\
+  \ell_L(C,D)&=r\log L-\log [B^{\rm sat}:B],
+                  \qquad r=\rank B,\label{eq:sat}
+\end{align}
+where $B^{\rm sat}=(B\otimes\Q)\cap Z$. The index is
+at most $N<L$, so the ceiling of $\ell_L/\log L$ gives
+the rank.
+\end{lemma}
+
+\begin{proof}
+Projection of the stacked image onto the first component
+identifies the difference of the logarithms with the log
+order of the image of $(q/m)D$ on $\ker(C\bmod q)$.
+For every nonzero Smith factor $d$ of $C$, one has
+$d\mid L$, since the order of the torsion of its cokernel
+is the gcd of the nonzero minors of maximal rank, with
+value one at rank zero. In a Smith basis a coordinate
+with $dx=0\bmod q$ is zero modulo $L$. Hence
+$\ker(C\bmod q)$ reduces modulo $m$ precisely to the
+reduction of $\ker C$. Multiplication by $q/m$ embeds
+$Z/mZ$ into $Z/qZ$. This proves \eqref{eq:ell}.
+
+The map $z\mapsto(0,z)$ induces an injection
+\[
+                Z/B\ \hookrightarrow\
+                        (Y\oplus Z)/\im\binom{C}{D}.
+\]
+Thus $[B^{\rm sat}:B]$, the torsion order on the left,
+divides the torsion order on the right, which is at most
+$N$. Apply Smith reduction to $B\subseteq Z$.
+All the nonzero factors divide $L$, giving \eqref{eq:sat}.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:small}
+Use a common bound $N$ for the maps just described and
+write $n=\rank W$. It suffices to check
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+image & modulus $m$ & required $\ell_m(C,D)$\\[2pt]
+\hline
+$I$ & $L$ & $n\log L$\\
+$I_j$ for each $j$ & $L$ & $\log L$\\
+$I_{jk}$ for each edge & $2$ & $\log 2$
+\end{tabular}
+\end{center}
+These are at most $2(1+|J|+|E|)$ scalar measurements
+at one common modulus $q$.
+\end{corollary}
+
+\begin{proof}
+The first two lines are the full-rank and primitive
+rank-one tests of Theorem~\ref{th:small} by
+\eqref{eq:sat}. The last is exactly the joint reduction
+test by \eqref{eq:ell}.
+\end{proof}
+
+The choice of $N$ only
+needs a size bound. For example, for all matrix shapes
+bounded by $k$ rows and columns and absolute entries
+bounded by $B\ge1$ in some bases, take
+$N=\max(2,k! B^k)$ with $B$ integral.
+Neither those bases nor the matrices in them have to
+be supplied to the measurement. If the bound is unavailable,
+take the same tests for $N\to\infty$ and require eventual
+equality. The argument concerns determination, with no
+efficiency claim for the size of the modulus.
+
+A bound of some kind matters for a single fixed modulus.
+On two tagged rank-one axes add the graph of multiplication
+by an integer $a$. Changing $a=1$ to $1+q$ has no effect
+modulo $q$, while no integral choice of signs effects
+that change.
+
+\paragraph{One distance if exact real measurements are available.}
+Suppose the finite list of image orders in the individual
+shears is $m_0,\ldots,m_l$, with $m_i<2^b$ for a common
+integer $b\ge2$. On the product of their groups put the
+two readings for test $i$ at coefficient $b^{i/2}$.
+The product chart rule of \xp{} gives squared distance
+\[
+                       2\sum_{i=0}^l b^i\log m_i .
+\]
+This determines the list. In an equality of two such
+expressions the ratio of the first entries would be a
+rational $b$th power. In reduced form a nontrivial one
+would have numerator or denominator at least $2^b$.
+Cancel and repeat. This optional encoding does not reduce
+the number of group variables or the precision needed.
+
+\Needspace{8\baselineskip}
+\ntitle{The marked building blocks}\label{sec:blocks}
+
+Here are the reference models to which we apply
+Theorem~\ref{th:small}. Each type comes with a specified
+normalization. A \emph{tag} means that the entire summand
+of a direct sum is itself a labelled mark. A map respecting
+all tags is block diagonal. Add all the marks listed below
+inside their tagged summands.
+
+\Needspace{17\baselineskip}
+\paragraph{Two-letter words.}
+Let $D=\FF_2^d$ with $d\ge2$ and let $V=\Z[D]$ have
+basis $e_i$ for $i\in D$. In $V$ take the subgroups
+\[
+  U_x=\langle e_i:x(i)=1\rangle,\qquad
+  \Z q_a,\quad q_a=e_0-\sum_{a(i)=1}e_i ,
+\]
+where $x$ runs over the nonzero binary linear forms and
+$a$ over \emph{all} the binary linear forms. For each of
+these subgroups $N$ mark in $W=V\otimes_\Z V$ the subgroup
+\[
+                        N\otimes V+V\otimes N .
+\]
+This condition on the two slots is the one called OR
+in the original calculation. All marks are primitive,
+since the corresponding quotient is $(V/N)^{\otimes2}$
+and $V/N$ is free. The mark for $q_0$ is distinguished.
+Give the word basis $e_i\otimes e_j$ the orthonormal metric.
+
+Let $\tau$ interchange the two slots. By \markedmetric,
+Section~1, over $\Z$ the endomorphisms are exactly
+$bI+c\tau$ with integral $b,c$. The calculation first
+uses the $U_x$ to confine each output to a binary plane
+and then the $q_a$ to determine its coefficients.
+Over rings with $2$-torsion there are extra solutions,
+which is one reason to lift the equations as in
+Lemma~\ref{lem:read}.
+
+Over $\Q$ the two summands are the symmetric and
+antisymmetric spaces. Their eigenvalues are $b+c,b-c$,
+so there is exactly one edge in \eqref{eq:parity}.
+Integral bases for the intersections with the eigenspaces
+are given by the diagonal words and the sums of opposite
+off-diagonal words for the first, and by the differences
+for the second. These two lattices together need not
+generate the ambient lattice. Indeed, separating an
+off-diagonal pair into its sum and difference has index
+two. The third test of Theorem~\ref{th:small} retains this
+condition.
+
+\paragraph{Graphs on five vertices.}
+Use the augmentation lattice
+\[
+       B=\{(x_i)_{i\in\{0,1,2,4,8\}}\in\Z^5:\sum_i x_i=0\}.
+\]
+In each of the 24 frames of \markedmetric, Section~2,
+a system of fifteen labels designates the ten edge lines
+$\Z(e_i-e_j)$, the full lattice at one label and zero
+at four labels. Before the frame change the edge labels
+are the binary sums of the two vertices and the full label
+is $15$. In a packet take the direct sum of the subgroups
+at each label over all frames. Each of these fifteen marks
+in the rank-$96$ lattice is primitive.
+We call this the K packet, as in the original comparison.
+
+The lists of dimensions at the labels are pairwise
+distinct for these frames. By the same reference an
+endomorphism acts by an independent scalar on each
+four-dimensional summand. In brief, a $u$-dimensional
+proper subspace contains at most $\binom{u+1}{2}$ edge
+directions, by counting spanning trees of the connected
+components. This forces any nonzero map between the
+individual marked spaces to be an isomorphism. Indeed the sum of
+the mark dimensions is $14$, whereas on a proper nonzero
+subspace the sum of intersection dimensions is strictly
+less than $14u/4$. Apply the latter inequality to kernel
+and image. An isomorphism must match dimension lists.
+On a single frame the edges from a vertex and their
+differences force a scalar.
+
+Thus we have 24 vertices and no edges in \eqref{eq:parity}.
+We give different summands orthogonal metrics and use
+the restriction of word equality on $\Z^5$. In the four
+differences from vertex zero the Gram matrix is
+$I_4+\mathbf 1\mathbf 1^\mathsf T$, with $\mathbf1$
+the column of four ones. Equivalently each primitive
+edge vector has squared length two.
+
+\paragraph{Dual blocks.}
+For a lattice $W$ put $W^\vee=\Hom_\Z(W,\Z)$. Use
+annihilators of its marks in $W^\vee$ and the dual metric.
+Preservation of annihilators is equivalent by transposition
+to preservation of the original primitive marks. Thus
+the same list of scalars and parity conditions applies.
+No equations relating an identification of a positive
+block to one of a dual block are required in what follows.
+
+\begin{corollary}\label{cor:metric}
+On any tagged sum of these blocks and their duals, with
+any further primitive marks, the scalar tests of
+Corollary~\ref{cor:small} against the reference model
+determine the integral marked diagram. When they succeed,
+transport of the orthogonal sum metric to the unknown
+lattice is independent of every choice of isomorphism.
+\end{corollary}
+
+\begin{proof}
+Use the disjoint union of the graphs in
+\eqref{eq:parity}. Every resulting sign change on the
+rational summands is orthogonal. Apply
+Theorem~\ref{th:small}.
+\end{proof}
+
+We use the word normalization of each type. Bare
+invariance under signs would allow many other forms.
+Also, two identical untagged summands with only the sums
+of corresponding marks admit every integral shear of
+one summand into the other. Such shears have unbounded
+powers on some vectors, so they cannot all preserve a
+positive form.
+
+\Needspace{8\baselineskip}
+\ntitle{Arrows, quotients and two independent identifications}
+\label{sec:quotients}
+
+Let $K\subseteq U\subseteq W^a$ be primitive in the
+ambient lattice. Use $U/K$ with the restriction metric
+on $U_\R$ and the quotient metric on $(U/K)_\R$.
+Thus the norm of a class is the norm of its unique
+representative in $U_\R$ orthogonal to $K_\R$.
+The construction is functorial for isometries.
+
+For $L\subseteq V\subseteq W^b$ with the same properties
+and any homomorphism
+\[
+                         f:U/K\longrightarrow V/L
+\]
+include the additional mark
+\begin{equation}\label{eq:graph}
+  \Gamma_f=\{(u,v)\in U\oplus V:v+L=f(u+K)\}
+                                      \subseteq W^{a+b}.
+\end{equation}
+This is called the inverse image of the graph.
+It is primitive because the quotient of $U\oplus V$
+by it is the free group $V/L$, and $U\oplus V$ is
+primitive in the ambient group. There is no assumption
+that $f$ has primitive image. In particular one can keep
+the index of multiplication by seven in a list of
+primitive marks.
+
+\begin{proposition}\label{prop:arrows}
+Include the four subgroups and \eqref{eq:graph} for each
+of any finite list of arrows. The tests of
+Corollary~\ref{cor:metric} then identify the arrows by
+simultaneous integral isometries at all vertices.
+This includes the images, kernels, intersections and
+arrows obtained by composition or integral linear
+combination whenever defined on the same vertices.
+\end{proposition}
+
+\begin{proof}
+The same ambient isomorphism acts in all powers and
+takes each listed subgroup onto its counterpart. It
+descends to isometries on the quotients. The image of
+the graph condition is the graph condition, which gives
+intertwining. The remaining operations commute with
+isomorphisms.
+\end{proof}
+
+\paragraph{The independent dual problem.}
+The case of interest has a primitive inclusion $j:R\to W$
+and an output lattice $R^\vee$. The dual map
+$j^\vee:W^\vee\to R^\vee$ is onto, since the inclusion
+splits over $\Z$. And its quotient metric is the dual of
+the restriction metric on $R$. Indeed a linear functional
+on $R_\R$ has a unique extension of smallest norm, namely
+the one vanishing on the orthogonal complement of
+$j(R_\R)$.
+
+Use separate tags for the two ambient blocks in
+$W\oplus W^\vee$ and include the input $j(R)$ and
+output kernel $\ker j^\vee$. For each arrow
+$A:R\to R^\vee$, include
+\[
+              \{(j u,z):u\in R,\ z\in W^\vee,\
+                                      j^\vee z=A u\}.
+\]
+This is \eqref{eq:graph} on the two tags. In this application
+each diagram is assumed to have its own genuine dual system
+with the stated normalization. The input and output may
+be compared independently between diagrams. In particular
+the tests do not require access to evaluation of an
+unknown functional on an unknown vector.
+
+After recognition the source and target identifications
+are integral isometries
+\[
+          S:R\longrightarrow R',\qquad
+          T:R^\vee\longrightarrow (R')^\vee
+\]
+with
+\begin{equation}\label{eq:indep}
+               A'_i=T A_i S^{-1}\qquad\text{for all }i.
+\end{equation}
+We have not required $T=(S^{-1})^\vee$.
+For general bilinear forms one must therefore check
+which invariants still agree.
+
+\Needspace{8\baselineskip}
+\ntitle{Signed inner products of alternating forms}
+\label{sec:alternating}
+
+Let $R$ be a real inner product space of dimension $n$.
+For $A:R\to R^\vee$ alternating, write $\omega_A$ for
+its two-form, with matrix convention
+$\omega_A(x,y)=(Ay)(x)$. Write
+\[
+            \omega_A^{[k]}=\frac{1}{k!}\omega_A^{\wedge k}
+                                  \in\bigwedge^{2k}R^\vee .
+\]
+The term at $k=0$ is $1$. Give exterior powers the inner
+product for which increasing products of an orthonormal
+basis are orthonormal. The coefficients of $\omega_A^{[k]}$
+are the Pfaffians of the corresponding principal
+$2k$-row submatrices of $A$.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{th:pf}
+For any alternating $A,B:R\to R^\vee$,
+\begin{equation}\label{eq:pf}
+  \boxed{\quad
+   \left(\sum_{k=0}^{\lfloor n/2\rfloor}
+         z^k\Pass{\omega_A^{[k]}}{\omega_B^{[k]}}\right)^2
+                  =\det(I+z A^* B).\quad}
+\end{equation}
+Here $A^*:R^\vee\to R$ is the metric adjoint.
+For two lists of alternating forms related by
+\eqref{eq:indep}, the whole Gram matrix of the coefficients
+of
+\[
+                   \left(\sum_i x_i\omega_{A_i}\right)^{[k]}
+\]
+is the same in both diagrams for every $k$.
+\end{theorem}
+
+\begin{proof}
+Work in real orthonormal coordinates and their duals.
+Use the block skew matrix
+\[
+                         M(z)=
+                \begin{pmatrix}-A&I\\-I&zB\end{pmatrix}.
+\]
+In its Pfaffian expansion, the indices paired within the
+first half must be exactly the indices paired within
+the second half, since every crossing between the two
+halves uses the identity. Let $I_0$ be that subset,
+of size $2k$. Permuting both halves by the same permutation
+does not change the sign. List $I_0$ first in each half
+and move its second copy past the remaining $n-2k$
+positions of the first half, another even permutation.
+
+The internal factors contribute
+$(-1)^k z^k\Pf(A_{I_0})\Pf(B_{I_0})$.
+The remaining identity pairs have sign
+$(-1)^{(n-2k)(n-2k-1)/2}$, so the total sign is
+$(-1)^{n(n-1)/2}$, independent of $k$.
+It follows that the polynomial inside the square in
+\eqref{eq:pf} is $(-1)^{n(n-1)/2}\Pf(M(z))$.
+Squaring gives $\det M(z)$ by the Pfaffian identity.
+Right multiply $M(z)$ by the determinant-one block
+matrix $\bigl(\begin{smallmatrix}I&zB\\0&I\end{smallmatrix}\bigr)$.
+The upper right becomes $I-zAB$ and the lower right becomes
+zero. Interchanging the block columns now gives
+$\det M(z)=\det(I-zAB)=\det(I+zA^*B)$.
+
+Under \eqref{eq:indep}, $(A'_i)^*A'_j=S A_i^* A_j S^{-1}$.
+Apply the formula to $A=\sum_i x_i A_i$ and $B=\sum_j y_j A_j$
+with independent real variables. There is only one
+polynomial square root with constant term one in $z$.
+Compare coefficients in $z,x,y$.
+\end{proof}
+
+This is a special case of the Pfaffian minor summation
+formula. The sign matters in the use below, so we included
+the expansion. For instance if $B=-A$ on a two-dimensional
+space, the linear coefficient is negative for nonzero $A$.
+
+\paragraph{A second explanation.}
+After pulling back by $S$ in orthonormal coordinates the
+second list is $U A_i$ with $U=S^\mathsf T T$ orthogonal.
+Skew symmetry gives $U A_i=A_i U^\mathsf T$.
+There is a complex polynomial $p$ such that
+$V=p(U)$ is a unitary square root of $U$. Choose one
+square root on the unit circle at each eigenvalue and
+interpolate, using normality of $U$.
+Then $V A_i=A_i V^\mathsf T$ and
+$V A_i V^\mathsf T=U A_i$ simultaneously.
+This unitary congruence preserves the Hermitian inner
+products, which on the given real forms agree with their
+real inner products.
+
+A real congruence need not exist. Take a basis of the
+three-dimensional space of alternating forms on $\R^3$
+and negate all three. This is achieved by $S=I$, $T=-I$.
+The determinant of a real change of coordinates on the
+second exterior power is a positive square, while $-I$
+on this space has determinant $-1$.
+
+\paragraph{Direct evaluation on the reference.}
+In integral coordinates with Gram matrix $G$ on $R$,
+the adjoint is $G^{-1}A^\mathsf T G^{-1}$. If $G$ is
+rational, the polynomial on the right of \eqref{eq:pf}
+can itself be found from shear measurements on the
+reference. For each of $n+1$ distinct integer values of $z$
+clear the entries of $I+zA^*B$ by a positive denominator
+$d$. A drop of rank of the resulting integer matrix
+means determinant zero. At full rank the torsion order
+of its cokernel is $d^n$ times the required determinant
+since \eqref{eq:pf} gives nonnegativity. Both rank and
+torsion order are obtained by Lemma~\ref{lem:read} with
+$C=0$. Interpolate and take the square root with constant
+term one. For example, writing the determinant coefficients
+as $c_k$ and the square root coefficients as $b_k$, we have
+\[
+        b_0=1,\qquad
+        2b_k=c_k-\sum_{j=1}^{k-1}b_jb_{k-j}\qquad(k\ge1).
+\]
+Thus no choice of signs for the individual coefficients
+is needed.
+
+\Needspace{8\baselineskip}
+\ntitle{Application to the 181 readers}\label{sec:application}
+
+The example is the old alternating map and the original
+four-copy correction in \pencil. We use both maps in
+\emph{one} test. They are the two endpoints of the family
+of forms there. This is a calculation on the indicated
+reader lattice in one quarter of the construction.
+
+A reader is an integral row on a block of word coordinates.
+Its transpose gives the corresponding vector in the
+specified positive block. The lattice $R$ has a basis
+of 181 such readers. In the notation of \pencil, the
+inclusion $j:R\to W$ has the following blocks.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+&copies&rows of $D_i$&columns of $D_i$&block of $j$\\
+\hline
+OR1 &3&25&64&$D_0^\mathsf T$\\
+OR3 &6&16&64&$D_1^\mathsf T$\\
+K   &5& 2&96&$D_2^\mathsf T$
+\end{tabular}
+\end{center}
+Both kinds of OR block have $d=3$, with their specified
+frame labels. Each of the three matrices has full row
+rank and every nonzero Smith factor is one, as checked
+in Section~\ref{sec:replay}. Thus $j$ is primitive. Its
+metric $G$ has the same block multiplicities, with matrices
+$D_0 D_0^\mathsf T$, $D_1 D_1^\mathsf T$, $2 I_2$.
+The last equality uses the two separate frames carrying
+the two K readers.
+
+Write $A,B:R\to R^\vee$ for the old and corrected maps.
+Mark $W\oplus W^\vee$ by its separately tagged blocks,
+their initial marks, the subgroup $j(R)$, the subgroup
+$\ker j^\vee$, and the two inverse images of graphs in
+Section~\ref{sec:quotients}.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{th:181}
+Suppose an unknown diagram of the indicated ranks passes
+the tests of Corollary~\ref{cor:small} for this marked
+lattice. With the normalizations of Section~\ref{sec:blocks}
+it has the same integral maps up to simultaneous input
+and output isometries.
+\begin{enumerate}
+\item The nonzero Smith factors of $A$, $B$ and their
+combined column map $(A\ B)$ are, respectively,
+\[
+           (1^{14},7,7),\qquad (1^{16}),\qquad
+                                 (1^{16},2,14),
+\]
+where exponents denote multiplicities.
+\item If the two unknown maps are alternating with respect
+to their own dual system, then the signed inner product
+of their divided eighth powers equals
+\begin{equation}\label{eq:answer}
+       \Pass{\omega_A^{[8]}}{\omega_B^{[8]}}
+             =\frac{104127923320775794471363443048708044}
+                         {4153612763671875}.
+\end{equation}
+The divided fourth powers have inner
+product
+\[
+           -\frac{149079470474258335162675012748879}
+                 {221526014062500}.
+\]
+All mixed coefficients in Theorem~\ref{th:pf}
+agree between the two systems.
+\end{enumerate}
+With a common input bound as in Lemma~\ref{lem:read},
+at most 296 shear measurements suffice, without combining
+them into a single real number.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{cor:metric} and Proposition~\ref{prop:arrows}
+give \eqref{eq:indep} for the two maps together. Hence
+the Smith calculations transfer, including for the sum of
+the images. They are computed in \pencil{} and checked
+below. Theorem~\ref{th:pf} transfers \eqref{eq:answer}
+without requiring the output isometry to be dual to the
+input isometry. The numerical value agrees with the
+calculation by principal Pfaffians in \pencil, Section~4.
+
+There are $2(9\cdot2+5\cdot24)=276$ summands and $2\cdot9=18$
+edges for the positive and dual blocks together. Each
+of the $1+276+18$ tests uses one stacked map. A single
+further measurement of $C$ suffices for all subtractions
+in Lemma~\ref{lem:read}, since the image order for a direct
+sum of $n$ copies is the $n$th power.
+\end{proof}
+
+For example, the log cokernel order for $(A\ B)$ modulo
+$p^e$, $e\ge1$, is
+\[
+           163e\log p+2\,{\bf1}_{p=2}\log2
+                                  +{\bf1}_{p=7}\log7 .
+\]
+This sees a contribution at $2$ absent from either endpoint
+separately. The combined map here refers to the same output
+with two independent inputs.
+
+The result is for the integral readers. Additional
+solutions that appear if one first reduces the original
+reader equations modulo $2^e$ are described separately
+in \pencil, equation~(4). The test here makes no claim
+to have identified those solutions with reductions of
+integral readers. Nor does it supply an inverse on the
+entire labelled system before restriction to the readers.
+
+\Needspace{8\baselineskip}
+\Needspace{17\baselineskip}
+\ntitle{Exact check of the numerical input}\label{sec:replay}
+
+Run the following in
+\href{\apurl/check-integral-return-pencil.py}{\texttt{research/foundations-rebuild}},
+using \texttt{python3} on the code below.
+We used Python 3.12.14, SymPy 1.14.0 and Node.js 24.22.3.
+The replay function of \pencil{} checks the pinned
+source and runs its checks of the other seven files.
+The code here recomputes the signed coefficient by
+\eqref{eq:pf} on the full rank-$181$ lattice. If
+$P(X)=\det(XI-A^*B)$, the coefficient of $X^{181-i}$
+in $P$ multiplied by $(-1)^i$ is the coefficient of
+$z^i$ in $\det(I+zA^*B)$. We check the square in all
+degrees. The computation verifies the stated data of
+the reference diagram. There is no need to enumerate
+the groups of the recognition test.
+\begingroup\small
+\begin{verbatim}
+import runpy
+from pathlib import Path
+from sympy import diag, eye, Rational
+
+c = runpy.run_path("check-integral-return-pencil.py")
+t = c["replay"](Path("../intrinsic-comparison"))
+mat, smith = c["matrix"], c["factors"]
+D, E, K = map(mat, t["D"])
+for m in (D, E, K):
+    assert smith(m) == [1] * m.rows
+assert K == eye(96)[[83, 67], :]
+A, B = mat(t["old"]), mat(t["fix"])
+assert A == -A.T and B == -B.T
+assert smith(A) == [1]*14 + [7]*2
+assert smith(B) == [1]*16
+assert smith(A.row_join(B)) == [1]*16 + [2, 14]
+G = diag(*([D*D.T]*3 + [E*E.T]*6 + [2*eye(2)]*5))
+H = G.inv()
+P = (H*A.T*H*B).charpoly().all_coeffs()
+p = [(-1)**i * a for i, a in enumerate(P)]
+assert len(p) == 182 and not any(p[17:])
+b = [1]
+for k in range(1, 9):
+    u = sum(b[j]*b[k-j] for j in range(1, k))
+    b.append((p[k]-u)/2)
+for k in range(17):
+    assert p[k] == sum(b[i]*b[k-i] for i in range(9)
+                       if 0 <= k-i <= 8)
+print(b[4], b[8])
+assert b[4] == Rational(-149079470474258335162675012748879,
+                        221526014062500)
+assert b[8] == Rational(104127923320775794471363443048708044,
+                       4153612763671875)
+\end{verbatim}
+\endgroup
+
+\end{document}
