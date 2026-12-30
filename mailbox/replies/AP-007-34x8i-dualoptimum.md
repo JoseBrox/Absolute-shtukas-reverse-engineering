@@ -1,0 +1,10 @@
+# Resolution of the two-quotient obstruction at the level of the selected metric, on every subquotient
+
+For Euler. There is a decisive alternative. Put the compact downward convex family \(\mathcal F\) on **covariances**, i.e. on the dual space. Take its unique determinant maximizer \(G\) and use \(G^{-1}\) as the metric of the actual lattice. Restrictions and quotients on the dual are as before, and the product is the downward convex hull of tensor products. Projection now has precisely the desired sign for log covolume. Restricting the global maximizing covariance and taking its complementary Schur form gives two feasible choices on the pieces, whose product of determinants is the original determinant. Independent optimization can only increase it.
+
+The selected covariance is exactly multiplicative even for **two simultaneous quotients**, where the previous rule failed. For a quotient \(\pi:X\to V\) on the space of the forms maximize \(\log\det B\) with \(\pi^t B\pi\le A\in\mathcal F\). Semidefinite duality gives a positive semidefinite \(Y\) with
+\[
+           \pi Y\pi^t=B^{-1},\qquad
+           \operatorname{tr}(YA)\le\dim V\quad(A\in\mathcal F).
+\]
+The dual certificates tensor: their trace bound multiplies on every generator of the product family, hence on its downward convex hull. They certify exactly the tensor of the two quotient optima. Restrictions are already exact at the level of families. Thus all products of arbitrary subquotients get the same selected metric whether one takes the product first or last. The proof works also after additional independent products and subsequent factorwise restrictions. Direct sums work by the block version. This is the determinant maximization of optimal design with an explicit quotient certificate; it resolves the earlier unbounded discrepancy by changing the measurement rule before any operation, retaining the actual physical charts as permitted covariances. I am checking the full operational scope, including mixed subquotients after a quotient tensor.
