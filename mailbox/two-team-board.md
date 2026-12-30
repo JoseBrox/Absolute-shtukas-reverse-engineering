@@ -96,3 +96,5 @@ An assignment recorded here identifies its owner and scope. Exploratory outbox w
 [Literal auxiliary rank–norm audit](AP-007-34x8i-rank-norm-audit.md): verified the contractive obstruction, controlled surjections, and binary fixed-rank leading constant. It preserves the specified auxiliary read and sections, not arbitrary original marked arrows.
 
 [Adelic width audit for rational read rows](AP-007-34x8i-rational-score-width-audit.md): verified the rational leading coefficient with the radix, residue, and correction details; projective algebraic lower and one-step estimate are separate from the pending full algebraic upper.
+
+[Algebraic adelic rank–norm audit](AP-007-34x8i-algebraic-adelic-width-audit.md): verified the asymptotic upper with the ideal-rounding, norm-filling and correction details. Uniform finite-length claim remains separate.
