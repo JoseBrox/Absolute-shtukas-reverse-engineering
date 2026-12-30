@@ -1,0 +1,1481 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.133}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\shorttitle}{Projection of integer vectors}
+\newcommand{\naSO}{\operatorname{SO}}
+\newcommand{\naO}{\operatorname O}
+\newcommand{\naim}{\operatorname{im}}
+\newcommand{\naMat}{\operatorname{Mat}}
+\newcommand{\naH}{\mathbb H}
+\newcommand{\naD}{\mathcal D}
+\newcommand{\naV}{\mathcal V}
+\newcommand{\naref}[3]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/#1/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#3}}}
+\newcommand{\nawalks}{\naref{0ee3c7a1ee6669c14795ca709ff219854a3b02fc}{exact-observations-on-almost-all-integer-walks}{34x8j4}}
+\newcommand{\nahermitian}{\naref{65f879fe5a02ffdf74f80263acf42f1675478a1b}{algebraic-hermitian-metrics-from-integral-equations}{34x8i3}}
+
+\hypersetup{pdftitle={The least number of unit coordinates for a rational metric},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j5}{The least number of unit coordinates\\for a rational metric}{
+Write a positive rational quadratic form in $r$
+variables as the squared length of the orthogonal
+projection of an integer vector depending linearly
+on the variables. Both the projection and the
+length are taken in ordinary unit coordinates.
+The least number of coordinates that works for
+every such form is $r+4\lceil r/4\rceil$.
+If the integer vectors must have arbitrary
+prescribed residues, the answer is $2r+3$.
+Residues modulo four already force the latter
+bound. We give a local criterion in any fixed
+rational Euclidean lattice of rank greater
+than $r$. The projected vectors can approximate
+prescribed real vectors and prescribed local
+solutions at finitely many primes simultaneously.
+We also compute the minimum index of the
+given lattice in the projected image for
+arbitrary forms through rank three and for
+scalar forms in every rank.}
+
+\paragraph{One variable.}
+To obtain $x^2/8$, take the integer vector
+$(x,0,0,0,0)$ and project onto the line
+through $(1,1,1,1,2)$. The squared length is
+$x^2/8$. No projection of an integer vector in
+four unit coordinates onto a rational subspace
+can give this form. At the prime two such a
+projection would produce a nonzero isotropic
+vector for the sum of four squares.
+
+\paragraph{Why an integral vector matters.}
+For given integer data one may want a system
+of equations with integral solutions at
+every input, but with a prescribed real least
+squared length. The integral vector provides
+one solution. Its projection gives the shortest
+real solution. These two roles can be separated
+even when the linear equations are imposed on
+fixed physical coordinates and the shortest
+solution is fractional.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The projection problem}\label{sec:problem}
+
+Let $V$ be a vector space of dimension $n$ over
+$\Q$ with positive definite symmetric bilinear
+form $\langle\, ,\,\rangle$. Let $\Lambda\subset V$
+be a full lattice, meaning the integer span of
+a rational basis. We do not assume that its
+pairings are integers. An $r$-tuple $D$ of
+vectors is regarded as the map
+$x\mapsto\sum_i x_i D_i$ on column vectors.
+Write $D^*B=(\langle D_i,B_j\rangle)_{ij}$ for
+the matrix of pairings. In particular $D^*D$
+is its Gram matrix.
+
+Given a positive definite symmetric matrix
+$R\in\naMat_r(\Q)$, seek $D\in\Lambda^r$ and a
+rational orthogonal projection $P$ on $V$ with
+\begin{equation}\label{eq:projection}
+             \|P D x\|^2=x\tp R x
+                                    \quad(x\in\R^r).
+\end{equation}
+All real norms use extension of scalars. A
+projection is rational if it has rational
+matrix in a rational basis. Equivalently it
+projects onto the real span of a rational
+subspace. We will also specify the columns
+of $D$ modulo an integer $M\ge1$.
+
+Put $Y=P D$. The entire problem is equivalent to
+\begin{equation}\label{eq:frame}
+     Y^*Y=R,\qquad Y^*D=R,\qquad Y\in V^r .
+\end{equation}
+Indeed, given these identities one may use
+\[
+           P=Y R^{-1}Y^* .
+\]
+It projects onto the span of the columns of $Y$
+and sends $D$ to $Y$. Thus rank $r$ suffices
+whenever the problem is soluble. We call an
+independent ordered list of $r$ vectors a
+frame. The frame $Y$ gives the real representatives
+and $D$ gives integral lifts.
+
+\paragraph{Equations.}
+On an input $x\in\Z^r$ impose
+\begin{equation}\label{eq:equations}
+                  Y^*(w-Dx)=0,\qquad w\in\Lambda .
+\end{equation}
+Clear denominators in a lattice basis. These
+are $r$ independent linear equations. The
+choice $w=Dx$ always works. Among real solutions
+the one of least norm is $Yx$, uniquely, by
+orthogonality. Consequently \eqref{eq:projection}
+is exactly a prescription of the metric on
+the input after eliminating $w$.
+
+There are two integer lattices to keep track
+of. Specifying all inputs gives the projected
+vectors $Y\Z^r$. Projecting all available
+integer vectors instead gives $P\Lambda$.
+The latter may contain the former with
+nontrivial finite index. We will compute the
+minimum of this index in several cases. The
+number of unit coordinates and the index are
+different optimization problems.
+
+\Needspace{8\baselineskip}
+\ntitle{Two sharp bounds}\label{sec:bounds}
+
+Write $I_n$ both for the identity matrix and
+for the rational space with sum of $n$ squares.
+In the next theorem $\Lambda=\Z^n$ in $I_n$.
+All the input variables keep their given
+integer coordinates.
+
+\begin{theorem}\label{th:width}
+For $r\ge1$ the following numbers of unit
+coordinates are necessary and sufficient in
+the worst case over positive rational $R$.
+\begin{enumerate}
+\item With free choice of the integer lifts,
+the minimum is
+\begin{equation}\label{eq:unmarked}
+                         n=r+4\lceil r/4\rceil .
+\end{equation}
+The single matrix $R=I_r/8$ requires this many.
+One can also take $D$ primitive at this bound,
+meaning that its columns extend to a basis of
+$\Z^n$.
+\item With arbitrary prescribed residues of
+all columns of $D$ modulo any $M\ge1$, the
+minimum is
+\begin{equation}\label{eq:marked}
+                            n=2r+3 .
+\end{equation}
+The lower bound already holds at $M=4$ with
+columns independent modulo two.
+\end{enumerate}
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+  $r$ & 1&2&3&4&5&6&7&8\\\hline
+  Free lifts & 5&6&7&8&13&14&15&16\\
+  Prescribed residues & 5&7&9&11&13&15&17&19
+\end{tabular}
+\end{center}
+
+The periodicity of the first row is an
+arithmetic effect. At each finite prime the
+ambient form must accommodate $r$ hyperbolic
+planes if it is to work for \emph{every} metric.
+This condition is sufficient. The second row
+has a simpler direct construction. We treat
+it first, including the obstruction modulo four.
+
+For a fixed form and a fixed ambient lattice
+the answer can be smaller. We will give an
+exact local criterion in Theorem~\ref{th:local}.
+It also allows a rational translate of a
+lattice as the set of possible lifts. Prescribing
+$D$ itself, as opposed to its residues, is a
+rational embedding problem treated next.
+
+\Needspace{8\baselineskip}
+\ntitle{With a fixed integral lift}\label{sec:fixed}
+
+We use the following classical consequence of
+Meyer's theorem. A positive rational space of
+dimension $a+3$ or more contains an isometric
+copy of every positive rational space of
+dimension $a$. Indeed diagonalize the smaller
+form over $\Q$. To represent its first diagonal
+entry $b>0$, adjoin a variable with coefficient
+$-b$ to the larger form. The resulting indefinite
+rational form has at least five variables.
+A nonzero isotropic vector has last coordinate
+nonzero by positivity, so it gives a vector of
+length squared $b$. Pass to its perpendicular
+space and repeat. We use \emph{isotropic} for
+a nonzero vector of squared length zero.
+
+\begin{proposition}\label{prop:fixed}
+Fix a rational frame $D$ and put $Q=D^*D$.
+The frame equations \eqref{eq:frame} are
+soluble precisely when
+\begin{equation}\label{eq:complement}
+            C=R-R Q^{-1}R
+\end{equation}
+is positive semidefinite and its form after
+division by its kernel embeds rationally and
+isometrically into $(\naim D)^\perp$. In
+particular $Q\ge R$ suffices if
+$n-r\ge\rank C+3$.
+\end{proposition}
+
+\begin{proof}
+The equation $D^*Y=R$ forces
+\[
+           Y=D Q^{-1}R+Z,\qquad D^*Z=0.
+\]
+Then $Y^*Y=R$ says exactly $Z^*Z=C$.
+A positive semidefinite Gram matrix can be
+realized in the indicated space precisely
+under the embedding condition, by factoring
+through its kernel. The last assertion follows
+from the preceding consequence of Meyer's
+theorem and the equivalence of $C\ge0$ with
+$Q\ge R$, by conjugation and inversion of
+positive matrices.
+\end{proof}
+
+\begin{proof}[Upper bound in \eqref{eq:marked}]
+Choose any representative $D_0$ of the specified
+residues. For any independent integer columns
+$B$ put $D=D_0+tMB$ for a large positive integer
+$t$. Then $t^{-2}D^*D$ tends to the positive
+matrix $M^2 B^*B$. Thus $D^*D>R$ eventually,
+and Proposition~\ref{prop:fixed} applies.
+The same proof works in any rational Euclidean
+lattice, and one choice of $D$ works for any
+bounded family of $R$ of the fixed size.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{An obstruction modulo four}\label{sec:four}
+
+Write $\Q_p$ for the field of $p$-adic numbers
+and $\Z_p$ for its integers. Write
+$V_p$ for $V\otimes_\Q\Q_p$ and
+$\Lambda_p$ for the $\Z_p$-span of the lattice.
+We use two standard facts about quadratic
+forms. Over a field of characteristic different
+from two an isometry between nondegenerate
+subspaces of a nonsingular space extends to an
+isometry of the space (Witt extension).
+In particular one can cancel a common orthogonal
+summand. For the version used here one can
+align orthogonal bases vector by vector. For
+two vectors of the same nonzero squared length,
+reflection in their difference sends the first
+to the second if the difference has nonzero
+squared length. Otherwise reflect in their sum
+and then in the second vector. Continue in the
+perpendicular space. This also proves generation
+by reflections for a nonsingular space.
+
+A unit in $\Z_2$ congruent to
+one modulo eight is a square. For the latter
+fact start with an odd root modulo eight and
+lift a root modulo $2^j$ by adding zero or
+$2^{j-1}$, for successive $j\ge3$.
+
+\begin{proof}[Lower bound in \eqref{eq:marked}]
+Take $n=2r+2$ and $R=\diag(1,\ldots,1,4)$.
+Prescribe the following integer columns modulo four.
+For $r\ge2$ they are
+\[
+  e_{2i-1}+e_{2i}\quad(1\le i<r),\qquad
+                  e_1-e_2+e_{2r-1}.
+\]
+For $r=1$ use $e_1+e_2+e_3$. In both cases
+the columns are orthogonal with squared lengths
+$2,\ldots,2,3$ and independent modulo two.
+
+For any lift the matrix $D^*D-R$ has diagonal
+congruent to $1,\ldots,1,-1$ modulo eight and
+off-diagonal entries divisible by four. Indeed
+changing an integer vector by $4v$ changes its
+squared length by a multiple of eight. Successive
+orthogonalization over $\Z_2$ divides by units
+and changes the remaining entries by multiples
+of sixteen at every step. By the unit square
+criterion,
+\begin{equation}\label{eq:bad}
+        D^*D-R\simeq I_{r-1}\perp\langle -1\rangle
+                                              \quad\text{over }\Q_2 .
+\end{equation}
+Here $\simeq$ denotes isometry and $\langle b\rangle$
+is the one-dimensional form with coefficient $b$.
+
+If \eqref{eq:frame} held, $D-Y$ would be
+perpendicular to $Y$ with Gram matrix $D^*D-R$.
+Since $R\simeq I_r$, its perpendicular space in
+$I_{2r+2}$ is $I_{r+2}$ by cancellation. Equation
+\eqref{eq:bad} would therefore represent $-1$
+by three squares over $\Q_2$. But four squares
+cannot vanish nontrivially over $\Q_2$. After
+scaling to integral coordinates with at least
+one odd, the sum modulo eight is nonzero.
+This is the contradiction.
+
+For $r\ge2$ the same example works down to
+$n=2r$, since the removed rows are zero in the
+prescription and one could pad a solution by
+zeros. Dimensions $n<2r$, and all $n<5$ when
+$r=1$, are already excluded by the lower bound
+in \eqref{eq:unmarked}, proved independently
+in Section~\ref{sec:unit}. In these cases one
+may prescribe the first $r$ basis vectors when
+$n\ge r$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A criterion at the finite primes}\label{sec:local}
+
+For a rational $r$-tuple $d$ set
+$\naD=d+\Lambda^r$ and $\naD_p=d+\Lambda_p^r$.
+This includes an arbitrary prescribed residue
+by replacing $\Lambda$ by $M\Lambda$ and $d$
+by an integer representative. A solution over
+$\Q_p$ means vectors in $V_p$ satisfying
+\eqref{eq:frame}, with $D\in\naD_p$.
+
+\begin{theorem}\label{th:local}
+Suppose $n>r$. For positive rational $R$,
+the following conditions are equivalent.
+\begin{enumerate}
+\item There is a rational frame $Y$ satisfying
+\eqref{eq:frame} with $D\in\naD$.
+\item There is a solution over $\Q_p$ at each
+finite prime.
+\end{enumerate}
+Moreover, in the second condition one may
+choose solutions at finitely many primes to be
+approximated simultaneously, in both $Y$ and
+$D$, to any prescribed precision. At the same
+time $Y$ can approximate any real frame of Gram
+matrix $R$. There is no analogous assertion
+for the real value of $D$ in the discrete set
+$\naD$.
+\end{theorem}
+
+We give a second version useful for the proof
+and for testing existence. First check whether
+$R$ embeds rationally into $V$. If so choose
+one rational frame $Y_0$ of Gram matrix $R$,
+put $S=(\naim Y_0)^\perp$ with the induced
+form, and write $j:S\hookrightarrow V$ for
+inclusion.
+
+\begin{proposition}\label{prop:test}
+Given this embedding and $n>r$, the condition
+at any finite prime is equivalent to the
+existence of $D_p\in\naD_p$ and $B_p\in S_p^r$
+such that
+\begin{equation}\label{eq:indef}
+                  D_p^*D_p-B_p^*B_p=R .
+\end{equation}
+Only finitely many primes need to be tested.
+There is no rank requirement on $D_p$ in
+\eqref{eq:indef}.
+\end{proposition}
+
+The necessity follows immediately. Extend
+$Y_0\mapsto Y_p$ to an isometry of $V_p$ and
+use it to identify $D_p-Y_p$ with a frame
+or tuple $B_p$ in $S_p$. The identity follows
+from orthogonality. Outside finitely many
+primes $Y_0$ belongs to $\naD_p$, so $D_p=Y_0$,
+$B_p=0$ works. The converse needs care when
+$D_p^*D_p$ is singular. We prove it by moving
+a whole frame in a larger space.
+
+\Needspace{8\baselineskip}
+\ntitle{Moving an orthogonal frame}\label{sec:transvections}
+
+A hyperbolic plane $\naH$ has basis $e,f$ with
+$\langle e,e\rangle=\langle f,f\rangle=0$ and
+$\langle e,f\rangle=1$. The sum $S\perp(-S)$
+is an orthogonal sum of such planes, by
+diagonalizing $S$ and pairing the opposite
+entries. Put
+\begin{equation}\label{eq:space}
+     \naV=V\perp(-S).
+\end{equation}
+The frame $(Y_0,0)$ in this space has orthogonal
+complement isometric to $S\perp(-S)$. Since
+$n>r$ it is perpendicular to a rational
+hyperbolic plane. Fix one such plane and
+write $\naV=\naH\perp W$.
+
+For $v\in W$ define the isometry $E_e(v)$ by
+\begin{align*}
+ e&\longmapsto e,\\
+ f&\longmapsto f+v-\tfrac12\langle v,v\rangle e,\\
+ z&\longmapsto z-\langle v,z\rangle e
+                                      \qquad(z\in W).
+\end{align*}
+It preserves all pairings by substitution.
+Similarly define $E_f(v)$ by interchanging
+$e$ and $f$. These maps are orthogonal
+transvections. Their entries are rational
+polynomials in the coordinates of $v$ and
+they are the identity at $v=0$.
+
+\begin{lemma}\label{lem:transitive}
+Over $\Q$ or $\Q_p$ the group generated
+by these two families takes the frame
+$(Y_0,0)$ to every frame of Gram matrix $R$
+in $\naV$ over that field.
+\end{lemma}
+
+\begin{proof}
+Write $G$ for the generated group. The group
+$\naO(\naH)$, acting trivially on $W$,
+normalizes $G$ since it scales the two
+isotropic lines reciprocally or interchanges
+them. We show that
+\[
+             \naO(\naV)=G\,\naO(\naH).
+\]
+Then Witt extension suffices, since $\naO(\naH)$
+fixes our initial frame.
+
+First take any nonzero isotropic vector
+$a e+b f+z$ to $e$. If $b\ne0$, use
+$E_e(-z/b)$ to kill the $W$-component. The
+result is a multiple of $f$. Interchange and
+scale in $\naH$. If $b=0$ but $a\ne0$ begin
+by interchanging the lines. If $a=b=0$,
+some $E_e(v)$ makes the coefficient of $e$
+nonzero by nonsingularity of $W$.
+
+Thus one may reduce any isometry to one fixing
+$e$. Its image of $f$ then has the form
+$E_e(v)f$, so another transvection fixes that
+image as well. There remains an isometry of
+$W$. Every such isometry is a product of
+reflections in vectors of nonzero squared
+length, by the Cartan--Dieudonn\'e theorem
+(see Section~\ref{sec:four}).
+For $a=\langle v,v\rangle/2\ne0$, direct
+substitution gives
+\[
+  E_e(v) E_f(v/a) E_e(v):
+   \quad e\longmapsto -f/a,\quad f\longmapsto -a e,
+   \quad z\longmapsto z-\frac{\langle v,z\rangle}{a}v
+                                     \quad(z\in W).
+\]
+Thus every required reflection is available
+up to an isometry of $\naH$. This proves the
+factorization.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{An integral first component}\label{sec:integral}
+
+\begin{proof}[Sufficiency in Proposition~\ref{prop:test}]
+The tuple $(D_p,B_p)$ in \eqref{eq:indef}
+is a frame in $\naV_p$ since its Gram matrix
+there is $R$. Write it as a product of the
+transvections of Lemma~\ref{lem:transitive}
+applied to the initial frame. Approximate
+their parameters by rational numbers. The
+resulting rational pair $(D,B)$ satisfies
+\[
+                   D^*D=R+B^*B
+\]
+exactly, and $D\in\naD_p$ since that condition
+is open at $p$. Over the rationals the right
+hand side is positive definite, even if the
+original local $D_p^*D_p$ was singular.
+The rational tuple $J=Y_0+jB$ has the same
+Gram matrix as $D$. A rational isometry $g$
+of $V$ sends $J$ to $D$. Hence $Y=gY_0$
+satisfies \eqref{eq:frame} with this $D$, which
+is the desired solution at $p$.
+\end{proof}
+
+\begin{lemma}\label{lem:allp}
+Suppose \eqref{eq:indef} is soluble at all
+finite primes and fix solutions at finitely
+many of them. There is a rational pair $(D,B)$
+satisfying the same equation, with $D\in\naD$,
+arbitrarily close to the given pairs.
+\end{lemma}
+
+\begin{proof}
+Choose bases and a finite set $P_0$ of primes
+containing the specified ones, the divisors of
+all denominators of the initial frame and of
+the transvection polynomials in those bases,
+and all primes where $d\notin\Lambda_p^r$.
+Use a lattice basis on $V$. At each prime of
+$P_0$ write a solution using
+Lemma~\ref{lem:transitive}. Concatenate the
+finite lists of transvections, using parameter
+zero for each factor belonging to another prime.
+This gives a single polynomial formula with
+independent parameters for all the local answers.
+
+Approximate the parameters simultaneously by
+rationals integral outside $P_0$. To do this
+clear all local denominators by one product of
+powers of primes of $P_0$, use the Chinese
+remainder theorem to sufficient precision,
+then divide back. The polynomial formula now
+gives a rational pair with the right Gram
+matrix exactly. Its first component belongs
+to $\naD_p$ on $P_0$ by approximation and
+outside $P_0$ by integrality. Thus $D-d$ is
+integral at all primes, which means $D\in\naD$.
+\end{proof}
+
+If no projected vectors at specific places
+are prescribed, the isometry $J\mapsto D$
+used above already solves the global problem.
+We next arrange the projected vectors as well.
+
+\Needspace{8\baselineskip}
+\ntitle{Preserving the prescribed local projections}\label{sec:padic}
+
+\begin{proof}[Theorem~\ref{th:local}, existence and finite approximation]
+Only sufficiency needs proof. If the local
+solutions exist, $R$ embeds rationally into
+$V$ by the Hasse--Minkowski theorem. In detail,
+diagonalize $R$ and represent one coefficient
+at a time as in Section~\ref{sec:fixed}. The
+indefinite form obtained by adjoining its
+negative is isotropic over each completion,
+including the reals by positivity and dimension.
+After each rational representation, local
+Witt extension gives the embeddings of the
+remaining form into the new complement. This
+justifies the choice of $Y_0$.
+
+At each prescribed prime write
+\[
+           Y_p=g_pY_0,\qquad
+           D_p=g_p(Y_0+jB_p)
+\]
+with $g_p\in\naSO(V_p)$, the isometries of
+determinant one. We can choose the determinant
+by a reflection on the complement, since $n>r$.
+This also fixes $B_p$. Perturb $B_p$ slightly
+if needed so that $D_p^*D_p$ is nonsingular.
+Indeed its determinant is a polynomial nonzero
+at $B_p=0$, so its zero set has empty interior.
+The perturbed pair still solves the equations,
+and the perturbation may be made as small as
+desired with $D_p\in\naD_p$.
+
+Apply Lemma~\ref{lem:allp}. For its rational
+solution put $J=Y_0+jB$. We need an isometry
+$g$ with $gJ=D$ close to $g_p$ at each specified
+prime. First, locally, the two close frames
+$F=g_p J$ and $D$ have the same nonsingular
+Gram matrix. An isometry near the identity
+takes $F$ to $D$. To see this, put
+$U=F+D$ and $W=D-F$. The matrix $U^*W$ is
+skew-symmetric. Prescribe a skew-adjoint
+map $A$ by $AU=W$ on the columns of $U$.
+This is possible since the corresponding
+alternating form is prescribed consistently
+on these columns against the whole space.
+Complete them to a basis using fixed extra
+vectors and set the alternating form to zero
+on pairs of extra vectors. The map $A$ tends
+to zero as $W$ tends to zero, since the columns
+of $U$ tend to twice an independent list.
+Then $(1-A)^{-1}(1+A)$ is an isometry near the
+identity sending $F$ to $D$, of determinant
+one by skew-adjointness.
+
+Second, fix a rational isometry of determinant
+one sending $J$ to $D$ by Witt extension. All
+other such isometries are obtained by composing
+on the right with determinant-one isometries
+of $(\naim J)^\perp$. Rational points of this
+last group approximate any finite list of
+local points simultaneously. Indeed write
+each local point as an even number of reflections,
+pad to equal lengths with pairs of identical
+reflections and approximate the reflecting
+vectors simultaneously by rational vectors.
+Reflection is continuous at vectors of nonzero
+squared length. This proves the required finite
+approximation, using $Y=gY_0$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Moving the real frame without losing integrality}\label{sec:real}
+
+The integer lift can become large as the real
+direction changes. Approximating a rotation
+by arbitrary rational rotations can also
+introduce new prime denominators. We show
+how to handle these new primes uniformly.
+
+Fix a rational solution $Y,D$ just constructed.
+Choose a rational orthogonal basis of $V$.
+Consider a plane $L$ spanned by two of its
+vectors and suppose
+\begin{equation}\label{eq:plane}
+                     L\not\subset\naim Y .
+\end{equation}
+Let $Y_{\rm out}$ be the matrix of the other
+rows of $Y$ in this basis. Then $\ker Y_{\rm out}$
+has dimension at most one. If it is a line,
+$R$ is nonzero on any generator, by positivity.
+Consequently, outside a finite set of primes,
+\begin{equation}\label{eq:mod}
+  Y_{\rm out}\bar x=0,\quad\bar x\tp R\bar x=0
+               \quad\Longrightarrow\quad \bar x=0
+                      \qquad(\bar x\in\mathbf F_p^r).
+\end{equation}
+Indeed a nonzero minor preserves the rank, and
+in the line case a rational generator and its
+nonzero squared length reduce to nonzero values.
+
+Enlarge this finite set to contain all specified
+primes and all primes where the chosen basis
+is not a lattice basis over $\Z_p$, where its
+Gram matrix is not integral and invertible over
+$\Z_p$, or where $R,Y,d$ have denominators in
+the given coordinates. Let $O$ be a rational
+rotation of $L$, extended by the identity on
+the other axes. Set $Y'=OY$. At each prime
+outside the enlarged set,
+\begin{equation}\label{eq:surjective}
+                        (Y')^*\Lambda_p\supset\Z_p^r .
+\end{equation}
+In fact if $Y'x\in p\Lambda_p$ for a primitive
+$x\in\Z_p^r$, its unchanged outer coordinates
+would vanish modulo $p$ and so would
+$x\tp R x=\langle Y'x,Y'x\rangle$, contrary
+to \eqref{eq:mod}. Thus every elementary
+divisor of the possibly fractional matrix
+$Y'$ has valuation at most zero, by Smith
+reduction over $\Z_p$ after clearing denominators.
+Transposition and the invertible Gram matrix
+give \eqref{eq:surjective}.
+
+In particular the linear equations
+$(Y')^*D'=R$ have solutions in $\naD_p$ at
+all those primes, including any new denominator
+primes of $O$. At the finitely many remaining
+primes choose $O$ sufficiently close to the
+identity so that $OD$ is in $\naD_p$ and as
+close to $D$ as required. This is compatible
+with approximating any desired real rotation
+of $L$. For the diagonal plane metric
+$\diag(a,b)$ set $c=b/a$ and use
+\[
+  \frac1{1+ct^2}
+       \begin{pmatrix}1-ct^2&-2ct\\2t&1-ct^2\end{pmatrix}.
+\]
+It suffices to approximate the real parameter
+$t$ and zero at the finitely many primes
+simultaneously by a rational number. The missing
+half-turn is a limit of such rotations.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:local}]
+It remains to pass from the local lifts of $Y'$
+to a global lift. Clear denominators in the
+rational linear equations $(Y')^*(D'-d)=
+R-(Y')^*d$ using a basis of $\Lambda$. Integral
+solutions exist since they exist at every
+finite prime, by ordinary integer Smith form.
+One can also keep arbitrary prescribed finite
+precision on the local solutions. The entries
+fixed by the Smith equations are already the
+same and the free entries can be approximated
+by the Chinese remainder theorem.
+
+If a desired plane $L$ is contained in the
+current frame space, choose one of its axes
+and another basis axis outside that space.
+A preliminary arbitrarily small nonzero
+rotation in this new plane is permitted by
+\eqref{eq:plane}. After it the original plane
+is no longer contained in the frame space.
+Indeed the inverse rotation of the chosen axis
+has a nonzero component along the outside
+vector.
+
+Real rotations in coordinate planes generate
+the special orthogonal group, by successive
+elimination in an orthonormal basis. This group
+acts transitively on the real frames of Gram
+matrix $R$ since $n>r$. Approximate a finite
+product of rotations successively, including
+the small preliminary rotations when needed.
+At every step preserve the given neighborhoods
+at the specified finite primes. Continuity of
+finite products gives the required real
+approximation.
+\end{proof}
+
+\begin{corollary}\label{cor:primitive}
+Suppose $\naD=\Lambda^r$ and $n\ge2r$. One
+may also require $D$ to be primitive, provided
+that the specified columns at the finitely
+many prescribed primes are independent modulo
+the respective primes.
+\end{corollary}
+
+\begin{proof}
+After constructing $Y$ and one lift, choose
+a lattice basis whose last $n-r$ vectors span
+the kernel lattice of $Y^*$, which is primitive.
+In these coordinates the top $r$ rows of $D$
+are some nonsingular integer matrix $A$, and
+all other rows are free. Only primes dividing
+$\det A$ can prevent primitivity. At those
+primes keep the prescribed precision where
+given, and elsewhere use $r$ of the bottom
+rows to give the identity modulo that prime.
+Simultaneous choices by the Chinese remainder
+theorem make the columns independent modulo
+every prime. This is equivalent to primitivity
+by Smith form.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Which ambient spaces realize every form?}\label{sec:universal}
+
+The Witt index of a nonsingular quadratic space
+is the maximum number of hyperbolic planes
+in an orthogonal decomposition. Equivalently
+it is the largest dimension of a subspace on
+which all pairings vanish. To see the latter,
+a nonzero isotropic vector $e$ can be paired
+with $f$ of pairing one and $f$ can be made
+isotropic by subtracting $\langle f,f\rangle e/2$.
+Pass to the perpendicular space and repeat.
+
+\begin{theorem}\label{th:univ}
+For a fixed rational Euclidean lattice $\Lambda$
+of rank $n$, the following are equivalent.
+\begin{enumerate}
+\item Every positive definite rational $r$-form
+is a projected Gram matrix of $r$ vectors in
+$\Lambda$.
+\item The Witt index of $V_p$ is at least $r$
+at every finite prime $p$.
+\end{enumerate}
+If these conditions hold then $n\ge2r$ and the
+lifts can always be chosen primitive.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the index condition holds.
+At each finite prime, the hyperbolic summand
+of dimension $2r$ can be written as $R\perp(-R)$
+by pairing opposite coefficients. Thus $R$
+embeds into $V_p$. There is a rational embedding
+by Hasse--Minkowski, as in the proof of
+Theorem~\ref{th:local}. Its complement $S$
+contains a copy of $-R$ at every finite prime,
+by cancellation. In \eqref{eq:indef} we can
+therefore take $D_p=0$ and choose $B_p$ with
+$B_p^*B_p=-R$. These are auxiliary solutions
+of the indefinite equation, where a zero first
+component is allowed. Proposition~\ref{prop:test}
+and Theorem~\ref{th:local} give the required
+solution. Apply Corollary~\ref{cor:primitive}
+with no prescribed primes.
+
+Conversely, fix $p$. Take $b$ so large that for
+every $D\in\Lambda^r$ the entries of
+$p^b D^*D$ belong to $p\Z_p$ for odd $p$,
+and to $8\Z_2$ for $p=2$. This uses the fixed
+denominators of the ambient pairing. For
+$R=p^{-b}I_r$, a realization gives two
+perpendicular tuples $Y,D-Y$ of Gram matrices
+$R,D^*D-R$. Over $\Q_p$ we have
+\[
+         D^*D-R=-p^{-b}(I_r-p^bD^*D)\simeq -R.
+\]
+Indeed the parenthesized matrix diagonalizes
+by successive unit pivots congruent to one
+modulo $p$, or modulo eight when $p=2$. All such
+units are squares, by simple root lifting for
+odd $p$ and Section~\ref{sec:four} for two.
+This gives a hyperbolic summand of dimension
+$2r$ in $V_p$.
+\end{proof}
+
+In particular the universal property depends
+only on the rational ambient form, independently
+of which full lattice is used inside it. The
+individual metric problem in Theorem~\ref{th:local}
+can still depend on that lattice.
+
+\Needspace{8\baselineskip}
+\ntitle{Computing the minimum for unit coordinates}\label{sec:unit}
+
+\begin{proof}[Proof of Theorem~\ref{th:width}, free lifts]
+Put
+\[
+             q=4\lceil r/4\rceil,\qquad t=q-r.
+\]
+We have $0\le t\le3$. At every finite prime the
+space $I_8$ is hyperbolic. Here is an explicit
+argument. For odd $p$, the sets of squares
+and of $-1$ minus squares in $\mathbf F_p$ each
+have size $(p+1)/2$, hence intersect. Lift the
+resulting solution of $x^2+y^2=-1$ using a
+nonzero coordinate. At two, $-7$ has a square
+root, so $1+1+4-7=-1$ is a sum of four squares.
+If $a^2+b^2+c^2+d^2=-1$, the matrix
+\[
+  \begin{pmatrix}
+    a&-b&-c&-d\\ b&a&-d&c\\ c&d&a&-b\\d&-c&b&a
+  \end{pmatrix}
+\]
+has Gram matrix $-I_4$. Thus $I_8\simeq
+I_4\perp(-I_4)$, as claimed.
+
+It follows that $I_{2q}$ is hyperbolic at all
+finite primes. Deleting $t$ coordinates leaves
+a totally isotropic subspace of dimension at
+least $q-t=r$, by intersecting one of dimension
+$q$ with the remaining coordinate space.
+Theorem~\ref{th:univ} gives sufficiency of
+$n=2q-t=r+q$, including primitive lifts.
+
+At two, deleting $t+1$ coordinates gives
+\[
+       I_{2q-t-1}\simeq
+                \naH^{\,q-t-1}\perp(-I_{t+1})
+\]
+by cancellation, using
+$\naH^{t+1}\simeq I_{t+1}\perp(-I_{t+1})$.
+Here powers mean orthogonal sums.
+The last summand has no nonzero isotropic
+vector since $t+1\le4$. Hence the Witt index
+is exactly $r-1$. The last part of the proof
+of Theorem~\ref{th:univ} at $p=2$ works with
+$b=3$ in the unit lattice. Thus $I_r/8$ is
+impossible in this dimension, and in every
+smaller dimension by padding a solution with
+zeros. Together with Sections~\ref{sec:fixed}
+and~\ref{sec:four} this completes both bounds.
+\end{proof}
+
+For a general positive rational ambient form
+even with free lifts, $2r+3$ is the sharp
+uniform sufficient dimension. The upper bound
+is Section~\ref{sec:fixed}. In dimension $2r+2$
+take $r-1$ copies of $\diag(1,7)$ and $I_4$.
+At two each binary summand is hyperbolic
+since $-7$ is a square, but $I_4$ is anisotropic.
+With the integer coordinate lattice, $I_r/8$
+therefore fails the same test.
+
+\Needspace{8\baselineskip}
+\ntitle{Equal lengths and an explicit construction}\label{sec:explicit}
+
+The lower example in Theorem~\ref{th:width}
+also has a short construction in the optimal
+number of coordinates. More generally let
+$R=(a/b)I_r$ with $a,b$ positive integers.
+Take $q=4\lceil r/4\rceil$ and an integer
+$h>0$ with $bh^2\ge a$. Write
+\[
+            a(bh^2-a)=u_1^2+u_2^2+u_3^2+u_4^2
+\]
+using Lagrange's four-square theorem. Use
+$q/4$ diagonal copies of the matrix in
+Section~\ref{sec:unit} with the $u_i$ as
+entries, and let $B$ be the first $r$ columns
+of this $q$ by $q$ matrix. Then
+\begin{equation}\label{eq:scalar}
+     D=\begin{pmatrix}h I_r\\0\end{pmatrix},\qquad
+     Y=\frac1{bh}\begin{pmatrix}a I_r\\ B\end{pmatrix}
+\end{equation}
+satisfy $Y^*D=Y^*Y=R$.
+For $a=1,b=8,h=1$ the four entries can be
+$1,1,1,2$ since they give $7$. This includes
+the example on the first page.
+
+\paragraph{Rational projections in four directions.}
+For $r=4$ and $0<a<b$ we need just eight
+coordinates. With $h=1$ the integral lift is
+the inclusion into the first four, and
+\[
+ P= \frac{b}{a}YY^*
+      =\frac1b\begin{pmatrix}
+                 a I_4 & B^*\\ B &(b-a) I_4
+               \end{pmatrix}.
+\]
+The lower-right block uses $BB^*=a(b-a)I_4$.
+Prescribing the lifts can already prevent
+one from doing as well with other forms.
+Section~\ref{sec:four} exhibits a form of
+rank four and prescribed lifts for which
+even ten coordinates fail.
+
+\paragraph{Tensor products.}
+Given two solutions with data $R_i,Y_i,D_i$,
+take the tensor products of the ambient lattices,
+the lifts and the projections. The two Gram
+identities tensor to give $R_1\otimes R_2$,
+and the integral lifts still work for every
+integer combination of the tensor basis.
+This is a way of preserving specified factors.
+It need not minimize the number of ambient
+coordinates if one only specifies the product
+metric.
+
+\Needspace{8\baselineskip}
+\ntitle{The full image of the projection}\label{sec:index}
+
+The $r$ given lifts need not generate the
+projected lattice. This distinction matters
+when passing to finite residues. Use the
+rank $r$ projection of \eqref{eq:frame}, take
+$D\in\Lambda^r$ and put
+\[
+  A=Y R^{-1},\qquad K=\Lambda\cap\ker Y^*,\qquad
+  L=A^*\Lambda\subset\Q^r.
+\]
+Thus $A^*D=I_r$, $A^*A=R^{-1}$ and $P=YA^*$.
+The lattice $L$ contains $\Z^r$ and $P\Lambda=Y L$.
+For any Euclidean lattice $J$ write
+$J^\vee=\{v\in\R J:\langle v,J\rangle\subset\Z\}$
+for its dual. Use the usual dot product to
+dualize $L$ in the input coordinates.
+
+\begin{proposition}\label{prop:dual}
+The possibilities for $\Gamma=L^\vee$ are
+exactly the full sublattices $\Gamma\subset\Z^r$
+for which the form $R^{-1}$ on $\Gamma$ embeds
+primitively and isometrically into $\Lambda^\vee$.
+For the corresponding index $g$,
+\begin{equation}\label{eq:index}
+  g=[\Z^r:\Gamma]=[P\Lambda:Y\Z^r]
+                     =[\Lambda:D\Z^r+K] .
+\end{equation}
+Writing $f$ for log covolume in the span,
+\begin{equation}\label{eq:price}
+    f(K)=f(\Lambda)+\log g-\tfrac12\log\det R .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+A vector $v$ belongs to $L^\vee$ precisely
+when $A v\in\Lambda^\vee$. The image of
+$L^\vee$ therefore consists of all dual
+lattice points in the image space, proving
+primitivity. The form follows from $A^*A$.
+Conversely extend a primitive embedding to a
+rational map $A$. Primitivity gives
+$\{v:A v\in\Lambda^\vee\}=\Gamma$, so
+$A^*\Lambda=\Gamma^\vee\supset\Z^r$.
+Lift the basis vectors to get $D$ with
+$A^*D=I_r$, and put $Y=AR$.
+This gives \eqref{eq:frame}.
+
+The index of $\Z^r$ in $L$ equals the dual
+index and also the other two indices by the
+maps $Y$ and $A^*$. A basis of $K$ and the
+columns of $D$ together have volume equal to
+the covolume of $K$ times that of the projected
+columns $Y$. This proves \eqref{eq:price}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Optimizing the extra index}\label{sec:price}
+
+For fixed $\Lambda,R$ only finitely many
+projected frames $Y$ occur with bounded $g$.
+Indeed there are only finitely many $\Gamma$
+of bounded index in $\Z^r$. For each one the
+images of a fixed basis in $\Lambda^\vee$
+have prescribed lengths, giving finitely many
+possibilities for $A$ and hence for $Y$. Thus
+the real approximation in Theorem~\ref{th:local}
+can require arbitrarily large $g$. Equation
+\eqref{eq:price} gives the corresponding growth
+in the kernel volume.
+
+In a fixed dimension where existence is known,
+the minimum $g$ can be found by testing the
+sublattices $\Gamma$ by increasing index.
+Each individual embedding test is finite by
+the same argument. In small ranks this reduces
+to a single calculation in a finite group.
+
+For $B=R^{-1}$ let
+\[
+  \Gamma_0=\{v\in\Z^r:Bv\in\Z^r\},\qquad
+  F_B=\Z^r/\Gamma_0,\qquad
+  \beta(\bar u,\bar v)=u\tp B v\bmod\Z .
+\]
+This is a finite abelian group with nonsingular
+symmetric pairing into $\Q/\Z$. Put
+\begin{equation}\label{eq:finite}
+ m(B)=\frac{|F_B|}{\max\{|H|:H\subset F_B
+               \text{ a subgroup},\ \beta(H,H)=0\}} .
+\end{equation}
+For every sublattice $\Gamma$ with integral
+restriction of $B$, its image is such a subgroup.
+Conversely the full inverse image of any such
+subgroup has integral restriction. Thus $m(B)$
+is the least index needed for integrality.
+
+\begin{theorem}\label{th:small}
+For $1\le r\le3$ in the unit ambient lattice,
+the smallest possible enlargement index $g$
+for $R$ in any dimension equals $m(R^{-1})$.
+It is attained in $r+4$ coordinates.
+\end{theorem}
+
+By Proposition~\ref{prop:dual} it remains only
+to prove that every positive definite integral
+lattice of rank $1\le r\le3$ embeds primitively
+in the unit lattice of rank $r+4$. Here
+integral means that all pairings are integers.
+The proof of this fact is given in the next
+two sections.
+
+\Needspace{8\baselineskip}
+\ntitle{Primitive embeddings in small dimensions}\label{sec:small}
+
+Let $n=r+4$ with $1\le r\le3$ and take a
+positive integral matrix $B_0$ of size $r$.
+We first construct a primitive embedding over
+$\Z_p$ in the unit lattice of rank $n$.
+Section~\ref{sec:unit} gives rational Witt
+index at least $r$ over $\Q_p$ at every
+finite prime. We need integral hyperbolic
+planes having a unimodular complement, where
+unimodular means that the Gram determinant is a
+unit in $\Z_p$.
+
+Choose an isotropic vector and scale to a
+primitive integral vector $e$. Unimodularity
+provides $f$ of pairing one with $e$. At two
+we need $f$ of even squared length. To see it
+exists, work modulo two. The function
+$x\mapsto\langle x,x\rangle\bmod2$ is linear
+there. It cannot equal the functional given by
+pairing with $e$, since that would make every
+coordinate of $e$ odd. Then its squared length
+would be $n\bmod8$, which is nonzero. Thus
+one may take an even-norm vector whose pairing
+with $e$ is a unit and scale it to pairing one.
+
+Subtract $\langle f,f\rangle e/2$ from $f$
+to obtain an isotropic partner. Their plane
+splits off integrally by unimodularity. Repeat
+in the perpendicular space. At two the argument
+continues to apply because each removed plane
+has even norms, so any equality of the two
+functionals in the complement would hold also
+in the entire lattice. This gives $r$ integral
+hyperbolic planes. The complement at two still
+has an odd norm since the ambient lattice does.
+
+At odd primes the columns in the hyperbolic
+planes with first coordinates $I_r$ and
+second coordinates $B_0/2$ have Gram matrix
+$B_0$. At two take a vector $z$ of odd norm
+$u$ in the complement and choose a row $b$
+of zeros and ones so that $B_0-u b\tp b$ has
+even diagonal. It therefore equals $C+C\tp$
+for an integral matrix $C$ over $\Z_2$.
+Use columns with coordinates $I_r,C$ in the
+planes and $zb$ in the complement. The Gram
+matrix is again $B_0$. In both cases the
+identity block ensures primitivity.
+
+In this argument a primitive embedding over
+$\Z_p$ means one whose columns extend to a
+$\Z_p$-basis. Rational representation of $B_0$
+alone would not guarantee this property.
+
+\Needspace{8\baselineskip}
+\ntitle{Patching without changing the unit lattice}\label{sec:patch}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:small}]
+Represent $B_0$ over $\Q$ in $I_n$ using
+Meyer's theorem as in Section~\ref{sec:fixed}.
+Call the resulting frame $X$. Outside finitely
+many primes its columns are integral and
+primitive by clearing denominators and keeping
+one nonzero minor a unit. At every remaining
+prime choose a local isometry taking $X$ to
+the primitive frame just constructed, by Witt
+extension. Pull the local unit lattice back by
+this isometry, retaining the usual lattice
+elsewhere.
+
+These local lattices are the completions of
+one rational lattice $J$. Indeed for some
+positive integer $b$ each lies between
+$b\Z_p^n$ and $b^{-1}\Z_p^n$. Take the inverse
+image in $b^{-1}\Z^n$ of their prescribed
+subgroups modulo $b\Z^n$, using the Chinese
+remainder theorem. Thus $X$ is integral and
+primitive in $J$ at all primes, hence globally.
+The lattice $J$ is integral and its Gram
+determinant is a positive rational unit at
+every finite prime, hence one.
+
+We recall a short proof that such a lattice
+in dimension at most seven is a unit lattice.
+If its minimum squared length were at least
+two, use the function
+$f(x)=\max(1-\|x\|^2,0)$. For any $y$ let
+$x_1,\ldots,x_k$ be the vectors in $y+J$ of
+norm less than one. If $k>0$ then
+\[
+  k\sum_i\|x_i\|^2
+       \ \ge\ \sum_{i<j}\|x_i-x_j\|^2
+       \ \ge\ k(k-1).
+\]
+Thus $\sum_{x\in y+J} f(x)\le1$. Integrate
+over a fundamental region of volume one to
+obtain
+\[
+        1\ge\int f=\frac{2\,\vol(B_n)}{n+2},
+\]
+where $B_n$ is the Euclidean unit ball.
+This is false for $1\le n\le7$, by
+$\vol(B_1)=2$, $\vol(B_2)=\pi$ and
+$\vol(B_n)=2\pi\vol(B_{n-2})/n$.
+This is the elementary Blichfeldt bound.
+Integrality now gives a vector of squared
+length one. Its line splits off integrally,
+leaving an integral unimodular lattice.
+Induction identifies $J$ with the unit lattice.
+
+Consequently $B_0$ embeds primitively into
+$\Z^{r+4}$. Apply this to a basis of the
+minimizing inverse image in \eqref{eq:finite}
+with its integral form $R^{-1}$ and use
+Proposition~\ref{prop:dual}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The minimum index for a scalar metric}\label{sec:scalarprice}
+
+Let $w_p(r)$ be the largest dimension of a
+subspace of $\mathbf F_p^r$ on which the usual
+dot product vanishes identically, including
+on every pair of different vectors. Then
+\begin{equation}\label{eq:witt}
+ w_p(r)=
+ \begin{cases}
+ r/2-1,&p\equiv3\bmod4,\quad r\equiv2\bmod4,\\
+ \lfloor r/2\rfloor,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+At two this follows by pairing consecutive
+axes and using the dimension bound from
+nondegeneracy. At odd $p$, every nonsingular
+ternary form has a nonzero isotropic vector.
+After diagonalization this follows by
+intersecting a scaled set of squares with a
+translate of another such set, as in
+Section~\ref{sec:unit}. Split off hyperbolic
+planes until at most two dimensions remain.
+In even dimension full splitting is equivalent
+to the determinant being $(-1)^{r/2}$ times a
+square, by the binary criterion on the last
+two dimensions. This gives \eqref{eq:witt}.
+
+\begin{theorem}\label{th:scalarprice}
+Take $R=(a/b)I_r$ with $a,b$ coprime positive
+integers in the unit ambient lattice. The
+minimum enlargement index $g$ in any dimension
+is
+\begin{equation}\label{eq:scalarprice}
+ \prod_{p^e\parallel a}
+       p^{\,r\lfloor e/2\rfloor+
+                        (e\bmod 2)(r-w_p(r))}.
+\end{equation}
+It is attained in $r+4\lceil r/4\rceil$
+coordinates. In particular it equals $a^{r/2}$
+when $4\mid r$.
+\end{theorem}
+
+\begin{proof}
+First compute $m((b/a)I_r)$ from
+\eqref{eq:finite}. At $p^e\parallel a$ the
+group is $(\Z/p^e)^r$, and the requirement is
+that all dot products within its chosen subgroup
+$H$ vanish modulo $p^e$. The different primary
+parts are orthogonal.
+
+Let $F_i\subset\mathbf F_p^r$ be the image
+of $H\cap p^i(\Z/p^e)^r$ modulo the next
+power of $p$, identified with vectors modulo
+$p$ by division by $p^i$. We have
+\[
+        \log_p|H|=\sum_{i=0}^{e-1}\dim F_i,
+       \qquad F_i\perp F_{e-1-i}.
+\]
+Thus each pair of distinct indices in this
+sum contributes at most $r$. When $e$ is odd
+the middle space contributes at most $w_p(r)$.
+
+Both bounds are attained. For $e=2h$ take
+all multiples of $p^h$. For $e=2h+1$ take
+multiples $p^h x$ with $x\bmod p$ in a largest
+totally isotropic subspace. This proves that
+\eqref{eq:scalarprice} is the minimum for
+integrality, hence a lower bound for $g$.
+
+For $1\le r\le3$ the bound is attained by
+Theorem~\ref{th:small}. For $r=4$ take
+$\Gamma=C\Z^4$ with $C\tp C=a I_4$ given
+by four squares. Its index is $a^2$ and the
+form $(b/a)I_4$ on this basis has Gram matrix
+$b I_4$. If $F\tp F=(b-1)I_4$ is a second
+four-square matrix, the columns of
+$\binom{I_4}{F}$ give a primitive embedding.
+This attains the claimed index in eight
+coordinates by Proposition~\ref{prop:dual}.
+
+Finally take orthogonal sums in blocks of
+four followed by the remaining block of
+size at most three. The indices multiply.
+Since $w_p(r+4)=w_p(r)+2$ with $w_p(0)=0$,
+the product is exactly \eqref{eq:scalarprice}.
+The numbers of coordinates add to the claimed
+dimension.
+\end{proof}
+
+For example, in rank two with $R=3I_2$ the
+lower bound from the determinant of an
+integral Gram matrix alone is $g\ge3$.
+In fact $g\ge9$ since the dot product on
+$\mathbf F_3^2$ has no nonzero isotropic
+vector. In rank four with $R=(2/3)I_4$ the
+minimum index is four and the corresponding
+kernel covolume is $4/(2/3)^2=9$.
+
+In contrast, for $R=I_4/8$ the eight-coordinate
+construction in \eqref{eq:scalar} has $g=1$.
+Indeed $Y R^{-1}$ is then an integer matrix
+with an identity block. The prime forcing the
+number of axes need not impose any enlargement
+of the projected image.
+
+\Needspace{8\baselineskip}
+\ntitle{Mixing copies and the cost of integrality}\label{sec:mix}
+
+\paragraph{Four copies of a diagonal form.}
+Suppose $R$ has diagonal entries $a_i/b_i$
+in an integral basis and all other entries
+zero, with each pair coprime. On $4N$ copies
+the exact minimum of $g$, even when the lifts
+and the projection mix the copies, is
+\begin{equation}\label{eq:diagonal}
+                           \left(\prod_i a_i\right)^{2N}.
+\end{equation}
+Indeed $|F_{R^{-1}}|=\prod_i a_i$ on one
+copy. A subgroup on which a nonsingular finite
+pairing vanishes has size at most the square
+root of the group order. Its annihilator has
+the complementary size by duality and contains
+it. This proves the lower bound. Group like
+axes in fours and apply Theorem~\ref{th:scalarprice}
+to attain it, in twice the input dimension.
+
+\paragraph{A second lower bound.}
+For a Euclidean lattice $J$ let
+$\theta_J(t)=\sum_{x\in J}\exp(-\pi t\|x\|^2)$
+for $t>0$. Consider an arbitrary positive $R$,
+and let $J_R$ be $\Z^r$ with Gram matrix $R$.
+
+\begin{proposition}\label{prop:theta}
+For a realization of $N$ orthogonal copies of
+$R$ in any number of unit axes,
+\begin{equation}\label{eq:theta}
+                g\ \ge\
+       \left(\frac{\theta_{\Z}(t)^r}{\theta_{J_R}(t)}\right)^N
+                          \quad(t>0)
+\end{equation}
+with no separation assumption on the copies.
+\end{proposition}
+
+\begin{proof}
+The lattice $P\Z^n$ contains $Y\Z^{rN}$ with
+index $g$ by \eqref{eq:index}. Each of its
+$g$ cosets has Gaussian sum at most that of
+$Y\Z^{rN}$, by Poisson summation on the latter
+lattice. Indeed translation only changes the
+phases of the nonnegative Fourier coefficients.
+On the other hand choose $rN$ coordinate vectors
+with independent projections. On their integer
+span projection is injective and shortens
+lengths. Thus $P\Z^n$ has Gaussian sum at
+least $\theta_{\Z}(t)^{rN}$. Combine these
+estimates.
+\end{proof}
+
+In particular a shortest nonzero squared
+length strictly greater than one in $J_R$
+forces an exponential lower bound in $N$,
+by taking $t$ large. This can happen even when
+the group in \eqref{eq:finite} is trivial.
+
+\Needspace{8\baselineskip}
+\ntitle{An exponential index for a unimodular lattice}\label{sec:eight}
+
+Consider the two lattices
+\[
+  D_8=\left\{x\in\Z^8:\sum_i x_i\equiv0\bmod2\right\},
+  \qquad
+  E_8=D_8+\Z(1/2,\ldots,1/2),
+\]
+and let $R$ be a Gram matrix of $E_8$ in an
+integral basis. This lattice is integral and
+unimodular. Indeed the added vector has squared
+length two and integral pairings with $D_8$,
+and adjoining it removes the index two.
+The minimum squared length is two. Thus
+$R^{-1}$ is integral and $m(R^{-1})=1$, yet
+for $N$ copies we claim
+\begin{equation}\label{eq:eight}
+                               g\ge(4/3)^N .
+\end{equation}
+
+For completeness let $A(t),B(t),C(t)$ be the
+Gaussian sums of parameter $t$ on $\Z$, on $\Z$
+with sign $(-1)^j$, and on $\Z+1/2$, respectively.
+Parity selection in the two parts of $E_8$
+gives
+\[
+  \theta_{E_8}(t)=
+           \tfrac12\big(A(t)^8+B(t)^8+C(t)^8\big).
+\]
+The alternating sum for a shifted coordinate
+vanishes by pairing $j$ and $-1-j$. Poisson
+summation gives $B(1)=C(1)$. Also
+\begin{align*}
+ A(t)^2&=A(2t)^2+C(2t)^2,\\
+ B(t)^2&=A(2t)^2-C(2t)^2,\\
+ C(t)^2&=2A(2t)C(2t).
+\end{align*}
+These identities follow by taking the half
+sum and half difference of two coordinates
+and separating integral and half-integral
+values. Hence $A(t)^4=B(t)^4+C(t)^4$.
+At $t=1$ the result is
+$\theta_{E_8}(1)=3A(1)^8/4$.
+Use \eqref{eq:theta}.
+
+The finite pairing measures the integrality
+of a candidate Gram matrix. This example
+exhibits an additional cost of realizing it
+primitively inside unit coordinates. The bound
+\eqref{eq:eight} concerns direct sums and an
+index of projected lattices. It does not assert
+that $4/3$ is the optimal growth factor.
+
+\newpage
+\ntitle{Use in counting problems}\label{sec:scope}
+
+A projection onto a rational subspace of
+unit coordinate space is itself an observation:
+its value can be recorded by finitely many
+integer linear forms. One may therefore apply
+\nawalks{} to an alphabet with unit covariance
+on those coordinates. In that construction the
+lengths of the columns $Y$ and their pairings
+can be recovered from endpoint counts. Holding
+the equations \eqref{eq:equations} gives the
+same least squared length as in
+\eqref{eq:projection}. In either use, distinguish
+the lattice of the chosen inputs from the whole
+projected lattice by \eqref{eq:index}.
+
+For example, reducing a point of $Y\Z^r$ in
+the larger lattice $P\Lambda$ modulo $M$
+can lose part of its residue. The kernel on
+$Y\Z^r/MY\Z^r$ is isomorphic to
+$(P\Lambda/Y\Z^r)[M]$ by sending $M v$ to the
+class of $v$. Recording the original input
+and the equations keeps the input lattice
+itself. There is no need to identify the two
+reductions.
+
+The problem here counts individual unit
+coordinates over $\Q$. In the related paper
+\nahermitian{} the rank of an intermediate
+integral source and the simultaneous data over
+number fields are central. The dimension in
+Theorem~\ref{th:width} counts every unit axis
+used by the projection. Optimizing a particular
+finite diagram may impose further equations
+on the lifts or their reductions.
+
+\paragraph{Classical inputs.}
+The rational quadratic form results used here
+are Witt extension and cancellation,
+Cartan--Dieudonn\'e, Hasse--Minkowski and
+Meyer's theorem. Standard references are
+O.~T.~O'Meara, \emph{Introduction to Quadratic
+Forms}, and J.-P.~Serre, \emph{A Course in
+Arithmetic}, Chapters II--IV of the first part
+for local fields and rational forms. We also
+use Lagrange's four-square theorem, Smith form
+over the integers and their localizations,
+and Poisson summation for a lattice Gaussian.
+The approximation argument in
+Sections~\ref{sec:transvections}--\ref{sec:real}
+is given explicitly.
+
+\paragraph{Finite checks.}
+The accompanying calculation verifies the
+projection and index formulas in explicit
+small dimensions, the reduction modulo four
+used in Section~\ref{sec:four}, and the subgroup
+bounds in selected small finite groups.
+The general dimension, approximation and
+minimum-index statements use the proofs above.
+\end{document}

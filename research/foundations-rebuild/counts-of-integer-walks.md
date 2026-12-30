@@ -20,6 +20,8 @@ For the six-label example the fraction discarded is at most $O(T^{-4}+\exp(-cT^2
 
 The proof first adapts the [earlier construction](joint-integral-observations.md) to translated lattices. It uses [one polynomial](print/exact-observations-on-almost-all-integer-walks.pdf#page=14) whose normal derivatives of orders one through the chosen order vanish along every measurement space. After applying the Hermite polynomial operator it changes the masses while preserving the identities. This makes the desired number of words at each endpoint fit under the actual count. The [criterion for keeping all words](print/exact-observations-on-almost-all-integer-walks.pdf#page=17) needs only two tests on single letters. The recovery of the original higher cumulants uses the raw counts before selection.
 
+[Projecting integer vectors](projecting-integer-vectors.md) gives the least number of unit axes sufficient to realize any positive rational metric of a fixed rank by imposing equations. It also distinguishes the prescribed integer inputs from the larger lattice that projecting every available vector may produce.
+
 ## Reproducing the examples
 
 Run `python3 -B computations/support/integer_walk_observations.py` from the repository root with assertions enabled. The script uses the Python standard library and was checked with Python 3.12.14. It compares the product counts with direct enumeration for all lengths one through four, verifies the scalar moments and parity example, and reproduces the six rows on page 8. At $T=24$ the two forward differences are $2.24221763$ and $-2.24221771$. Only the logarithms and their comparisons use rounded arithmetic. The general estimates and existence of a single selection are proved in the paper.

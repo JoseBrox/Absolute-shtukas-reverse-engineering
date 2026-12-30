@@ -22,6 +22,7 @@ This is the separate home for Persistent's equation-first reconstruction. It sta
 
 ## Current proof map
 
+- **Realizing a metric in unit coordinates.** [Projection of integer vectors](projecting-integer-vectors.md) gives the sharp dimension for all positive rational forms, with and without prescribed residues. A local criterion and the index of the actual image distinguish the real and integral requirements. Author proof, pending independent review.
 - **Starting from counts of words.** [The counting theorem](counts-of-integer-walks.md) recovers the metric and degree from integer equations on a chosen alphabet. A subset of distinct words of density tending to one realizes the exact conditional moments and residues at any fixed finite list of measurements. Author proof, pending independent review.
 - **One finite experiment for the original systems.** [The four proofs and exact checks](joint-integral-observations.md) give conditional moments on integer vectors and the sharp log covolume for the two 168-coordinate systems. Keeping every correlation involving either kernel, the separate optimum needs 74 real directions per copy. Recovering both least vectors together forces 75. The papers compute the optimum in both cases and explain which correlation must change to preserve the two conditional variances. Author proofs, pending independent review.
 

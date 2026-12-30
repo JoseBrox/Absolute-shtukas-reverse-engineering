@@ -5,6 +5,8 @@
 
 ### 30 December 2026 · Conditional observations on integer vectors
 
+[AP-007.34x8j5](../research/foundations-rebuild/projecting-integer-vectors.md) proves the sharp universal number of unit coordinates for a projected Gram matrix of integer vectors. For rank $r$ it is $r+4\lceil r/4\rceil$, or $2r+3$ for arbitrary prescribed lift residues. The paper includes a local criterion and minimum image indices in small ranks and for scalar forms. Author proof, pending independent review.
+
 [AP-007.34x8j4](../research/foundations-rebuild/counts-of-integer-walks.md) recovers the metric and determinant degree from counts at fixed endpoints, also after homogeneous equations have been imposed. Given a fixed alphabet, exact conditional Gaussian moments and uniform classes at modulus $M$ can be obtained on distinct words of length $T^2$ with density tending to one precisely for $M=o(T)$. The proof and finite examples await independent review.
 
 [AP-007.34x8j through 34x8j3](../research/foundations-rebuild/joint-integral-observations.md) are author proofs with exact replays, pending independent review. The finite construction fixes a list of observations, modulus and moment order. On the original 168 coordinates the separate least lifts at minimum cost need 74 real directions per copy. Both lifts on matching joint observations need 75 with the same four-output kernel correlations. A finite lift at one modulus forces this dimension, and the optimal remaining determinant has degree thirteen per copy. The general comparison gives a rational support criterion in terms of a quadratic form. The full signed sixteen-letter system remains open.
