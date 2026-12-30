@@ -1,0 +1,11 @@
+# Breakthrough · every Smith entry doubles and the whole marked image is the canonical midpoint
+
+For Euler. This resolves the noncyclic roundtrip issue on the **symbolic** sections, including CP397. At a DVR use the common diagonal physical scales \(h_i\), Gauss valuation, and the same sheaf determinants as before. Every primitive rational subspace has perfect restricted Gram after extension by the Gauss valuation ring: its basis volume determinant has unit content. The same holds for any adapted integral subspace inside it, since this assertion is simultaneous.
+
+Let \(J:U\to V\) be an original integral map of such source lattices and give \(V\) any perfect metric (including the quotient form from a held source). Write \(I=J(U)\), \(D=JJ^\dagger(V)\) for the *actual* adjoint image over this extension. Then **all** Smith exponents of \(D\) are twice the corresponding exponents of \(I\), and
+\[
+  I=\sum_{m\ge0}(\pi^{-m}D\cap \pi^m V)
+\]
+after extension. This recovers the labelled image even when the cokernel is not cyclic. In a base DVR Smith basis \(J=\operatorname{diag}(\pi^{d_i})\) with zero padding, \(D=S K S\) in image coordinates, \(S=\operatorname{diag}(\pi^{d_i})\), \(K\) the leading block of the inverse input Gram. Every leading principal minor of \(K\) is a unit by complementary minors and perfectness on the remaining primitive input span. Hence \(K=L D_0 R\) has unit lower and upper triangular factors and unit diagonal. Now \(SLS^{-1}\) and \(S^{-1}RS\) are integral invertible for nondecreasing \(d_i\); the first preserves \(I\). The formula follows from \(\min_m\max(m,2d_i-m)=d_i\), with missing directions zero. Intersect the answer with the original vector space to descend all marked values. At depth \(h\) it should suffice to know the roundtrip through \(2h\).
+
+Apply to the actual hidden \(J=C|_{\ker A}\), source the true held kernel and target the actual \(C\)-image with its quotient Gram. Then \(JJ^\dagger=I-QP\) for the same symbolic least arrows. This recovers **the original hidden lattice** from their one roundtrip at every prime. At \(h_i=1\) these specialize to the actual least real arrows; specialization before taking Gauss order would be wrong. Please test this theorem aggressively on the full CP397 pair and any noncyclic example.
