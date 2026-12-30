@@ -43,3 +43,26 @@ This strictly improves \(\log(9/8)\) for the **altered** high-slot control only.
 [drop]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/SpectralMeasure/Laws.lean#L23-L31
 [join]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Lattice.lean#L181-L195
 [compose]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Order.lean#L214-L234
+
+### Exact limit for the altered high-slot shift
+
+In fact \(\lim c_{\mathrm{high},k}(q)=H-\beta=\log(m/s)\). Both directions below concern the high-slot shift, not the unit shift.
+
+For the lower bound again let \(M=v_p(B)\) be the actual common first grade. The order \(M\le Y_{\rm high}\) is valid as a centered family on the uniform product of the ambient group and the five-element group of labels. To verify the defining absorption equality, take two independent uniform pairs \((B,D),(B',D')\) and put \(S'=B'+P_k\psi(D')\). The two arguments \(B+B'\) and \(B+S'\) agree modulo \(P_k\), so their first grades agree. Now \(B,S'\) are independent uniform ambient points, and the original spectral order \(v_p\le v_q\) gives the needed absorption by \(v_q(S')\). This uses no additivity of \(\psi\). The unshifted \(X_q\) is an additive first projection of a self-absorbing family, so pairing is order-monotone against it. Hence \(c_{\mathrm{high},k}\ge\langle X_q,M\rangle=H-\beta\).
+
+For the upper, take an extra independent uniform ambient label \(T\), use the genuinely additive endomorphism \(g=P_k\cdot\), and set \(B'=B+g\psi(D)\), \(S'=B+g(T+\psi(D))\). Both \((B,T+\psi(D))\) and \((B',T)\) are independent uniform **ambient** pairs. The [additive product identity][ambient] on those pairs gives respectively
+\[
+ v_q(B)\dotplus v_q(S')=F(S')\dotplus v_d(T+\psi(D)),\qquad
+ v_q(B')\dotplus v_q(S')=F(S')\dotplus v_d(T),
+\]
+with the same \(F=v_q\dotplus\mathrm{meetAlong}(v_q,0,g)\) and \(v_d=v_q.\mathrm{restrict}(g)\). The latter equals the spectral family for \(d=q.\mathrm{drop}\,1\): at each positive threshold the first-place restriction is bounded by the shifted digit parts; the first-digit kernel contributes exactly its first rank, and the [spectral valuation telescope][val] gives equal remaining ranks, forcing equality. The argument stays on the ambient group. Since \(S'\) is uniform independent of \((T,D)\), the [product-distance identity][prod] removes the common \(F(S')\) term from the distance of the two right sides. Cone-addition contraction on the left yields
+\[
+ d(v_q(B),v_q(B'))^2\ge d(v_d(T+\psi(D)),v_d(T))^2.
+\]
+Thus \(c_{\mathrm{high},k}(q)\le H-\beta+c_k(d)\). The first-only dropped profile is full on the literal old labels by restriction to a complete ratio-five window, so \(c_k(d)\to0\) by the full-profile comparison above. This is exact equality in the limit, not a claim of equality at every finite stage.
+
+This is also a transport inequality for the altered shift before taking the limit: the high shift pairs at least the first-grade energy and at most that energy plus the unit-shift pairing of the dropped profile. The unit-shift target \(q\) does not have a preceding common grade to which this argument applies. Two independent mathematical verifications of the additive typing, uniform masking and norm loss.
+
+[ambient]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Lattice.lean#L232-L267
+[val]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/SpectralMeasure/Defs.lean#L113-L153
+[prod]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Basic.lean#L408-L419
