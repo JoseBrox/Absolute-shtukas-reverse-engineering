@@ -1,0 +1,1419 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.094}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\shorttitle}{Joint observations and least lifts}
+\newcommand{\kebase}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/12280cd36d3606dc9935c0116876a2c9fadae636/research/foundations-rebuild/print/exact-conditional-gaussian-moments-on-integral-lattices.pdf}{\textup{AP-007.34x8j}}}
+\newcommand{\kibase}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a4a9b52bbcce45dede9d9bf29f432b48c34a4bfa/research/foundations-rebuild/print/the-least-degree-for-two-marked-systems-of-equations.pdf}{\textup{AP-007.34x8j1}}}
+\newcommand{\kgS}{\mathcal S}
+\newcommand{\kgh}{\mathrm{h}}
+\newcommand{\kgrad}{\operatorname{rad}}
+\newcommand{\kgcov}{\operatorname{Cov}}
+\newcommand{\kgvol}{\operatorname{covol}}
+\newcommand{\kgdet}{\operatorname{pdet}}
+
+\hypersetup{pdftitle={Recovering least lifts from joint observations},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j2}{Recovering least lifts from\\joint observations}{
+Two systems of linear equations have their own
+least representatives of a measured value.
+Can both of those representatives be obtained as
+conditional means when the two values are observed
+together? We keep the original variables, each
+marginal covariance, and all correlations involving
+either kernel. For a prescribed invertible matching
+of the values we reduce the problem to a quadratic
+form on the space of readings. The test gives the
+minimum dimension of a joint realization and a
+determinant formula. When the kernel variables
+affect only one reading, two counts of positive
+eigenvalues give the real answer. Rational support
+can require at most two further dimensions, even
+for many copies. This loss occurs in an example
+and vanishes on taking four copies. The dimension
+statements require that the contributions from
+the kernels remain possible at a match. We also
+give an exact test without that requirement.}
+
+\paragraph{Why ask for both means?}
+Suppose two measurements of the same quantity
+are made on different lists of coordinates.
+On the first list, recording a value $x$ selects
+a least vector $s_1x$. On the second, the
+corresponding value $Sx$ selects $s_2 Sx$.
+If both measurements are recorded, even a
+covariance that gives the correct two answers
+separately may change the first answer to
+$s_1x+u$ for a nonzero vector $u$ in the first
+kernel. The second measurement has disclosed
+information about an unmeasured coordinate.
+A concrete obstruction on two integral systems
+appears in \kibase{}, Proposition~18.
+
+\paragraph{Main results.}
+The joint test is Theorem~\ref{th:section}.
+The dimension formulas are
+Theorems~\ref{th:dim}, \ref{th:one} and
+\ref{th:q}. Sections~\ref{sec:lattices}--\ref{sec:search}
+explain which of these comparisons can be made
+on integer records at a prescribed modulus.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The two measurements}\label{sec:physical}
+
+All real spaces in this paper are finite dimensional
+and Euclidean. The star denotes the adjoint, and
+$P_E$ is orthogonal projection onto a subspace $E$.
+We write $E\ominus F$ for the orthogonal complement
+of $F$ inside $E$ when $F\subset E$.
+
+Let $U,V$ be subspaces of one ambient space.
+Each has a linear measurement. Replace its target
+by its image so that both maps are surjective.
+Write $U_{\kgh},V_{\kgh}$ for the two kernels
+and assume
+\begin{equation}\label{eq:kernels}
+ V\cap U_{\kgh}=U\cap V_{\kgh}=W_{\kgh}.
+\end{equation}
+This holds, for example, for restrictions of a
+single linear measurement to $U$ and $V$.
+We shall match the two target spaces by a
+specified linear isomorphism. In particular
+the measurements have equal rank $n$.
+A \emph{least lift} of a value is the vector
+of smallest Euclidean norm having that value.
+It is the unique lift perpendicular to the kernel.
+
+Project a standard Gaussian in $U+V$ to $U,V$.
+The resulting joint law has covariance $I_U$
+and $I_V$ separately. For $u\in U,v\in V$
+the covariance of the linear forms represented
+by $u,v$ is their ambient inner product. We
+allow other centered joint Gaussian laws. Keep
+the two separate covariances and require
+\begin{equation}\label{eq:fixed}
+ \kgcov\big(\langle u,\xi\rangle,\langle v,\zeta\rangle\big)
+       =\langle u,v\rangle
+ \quad\text{if } u\in U_{\kgh}\text{ or }v\in V_{\kgh},
+\end{equation}
+where $\xi\in U,\zeta\in V$ denote the random
+records. Thus even a correlation with just one
+argument in a kernel is specified.
+
+\paragraph{The space left for variation.}
+Define
+\[
+ H=U_{\kgh}+V_{\kgh},\qquad D_0=(U+V)\ominus H,
+ \qquad A=P_{D_0}U,\qquad B=P_{D_0}V.
+\]
+We have $U\cap H=U_{\kgh}$ and $V\cap H=V_{\kgh}$
+by \eqref{eq:kernels}. Thus $A,B$ have dimension
+$n$. The maps
+\[
+ j_A=P_U|_A:A\longrightarrow U\ominus U_{\kgh},
+ \qquad
+ j_B=P_V|_B:B\longrightarrow V\ominus V_{\kgh}
+\]
+are isomorphisms. Indeed they are adjoints
+of the respective projections to $D_0$ restricted
+to the complements of their kernels. Use these
+maps followed by the measurements to identify
+the target spaces with $A,B$. In these coordinates
+the least lifts are $j_A,j_B$. Denote the
+prescribed matching by $S:A\to B$.
+
+\Needspace{8\baselineskip}
+\ntitle{Separating the variables in the kernels}\label{sec:split}
+
+The maximal possible space of joint records is
+\[
+ \kgS=\{(\xi,\zeta)\in U\oplus V:
+                     P_{W_{\kgh}}\xi=P_{W_{\kgh}}\zeta\}.
+\]
+It contains every law satisfying \eqref{eq:fixed},
+since the difference of the two linear forms
+from a common kernel vector has variance zero.
+Use the linear map
+\begin{align}
+ \Phi:H\oplus A\oplus B&\longrightarrow\kgS,
+    & (h,a,b)&\longmapsto(P_U(h+a),P_V(h+b)).
+                                                  \label{eq:phi}
+\end{align}
+The three summands on the left are separate
+Euclidean spaces, including when $A$ and $B$
+meet in $D_0$.
+
+\begin{lemma}\label{lem:split}
+The map $\Phi$ is an isomorphism. In its source
+coordinates the permitted covariances are exactly
+\begin{equation}\label{eq:cov}
+ I_H\oplus M,\qquad
+ M=\begin{pmatrix} I_A&K^*\\ K&I_B\end{pmatrix},
+ \qquad K:A\to B,\quad \|K\|\le1 .
+\end{equation}
+The two observed values have the form
+\begin{equation}\label{eq:J}
+                 (a,b)+J h,\qquad J:H\to A\oplus B ,
+\end{equation}
+and $\im J$ is the product of its two projections.
+The two components in the kernels are
+$P_{U_{\kgh}}h,P_{V_{\kgh}}h$.
+\end{lemma}
+
+\begin{proof}
+The components in the kernels follow from
+\eqref{eq:phi} and determine $h$ since the
+kernels span $H$. Once $h$ is known, injectivity
+of $j_A,j_B$ determines $a,b$. The dimensions
+on both sides of \eqref{eq:phi} equal
+$\dim H+2n$. For the original projections, $h$
+is standard and independent of the two
+projections of a standard Gaussian in $D_0$
+to $A,B$. Thus the original $K$ is $P_B|_A$.
+The entire row of $h$ in the covariance is
+fixed by \eqref{eq:fixed} and the marginals.
+Subtracting the contributions of $h$ and using
+injectivity of $j_A,j_B$ fixes both remaining
+diagonal blocks. Positivity is exactly
+contractivity of $K$. Conversely changing $K$
+in \eqref{eq:cov} affects only the correlations
+allowed to vary.
+
+The components of $J$ are the observations on
+$P_U h,P_V h$ in our target coordinates.
+The first kills $U_{\kgh}$ and the second kills
+$V_{\kgh}$. Their adjoint images in $H$ have
+zero intersection, so the rank of $J$ is the
+sum of the two ranks. This proves the product
+assertion.
+\end{proof}
+
+From now on one can start with
+\eqref{eq:cov}--\eqref{eq:J} abstractly. The
+questions below use $A,B,S,J$ and the specified
+marginals. We return to lattices and to the
+original variables later.
+
+\Needspace{8\baselineskip}
+\ntitle{What simultaneous recovery means}\label{sec:means}
+
+Write
+\[
+  Lx=(x,Sx),\qquad Gz=(-S^*z,z),\qquad D=I_B-SS^* .
+\]
+Thus $L:A\to A\oplus B$ and $G:B\to A\oplus B$
+have orthogonal and complementary images. For
+each $x\in A$ require the observation $Lx$
+to be in the image of the joint support.
+At this observation we want the two conditional
+means to be $j_A x$ and $j_B Sx$. Conditional
+means at points of a Gaussian image are taken
+using the continuous linear regression on that
+image. Equivalently, on the given affine fiber
+choose the point of smallest squared norm in
+the inverse covariance metric. This follows by
+splitting the support as the kernel of the
+observation and its orthogonal complement in
+that metric.
+
+In \eqref{eq:phi} the required means are
+equivalent to conditional mean zero for $h$.
+Indeed the two components in the kernels must
+vanish, and they determine $h$. In the abstract
+model \eqref{eq:cov}--\eqref{eq:J} we use this
+condition as the definition of simultaneous
+recovery. Write $M^+$ for the inverse of $M$
+on $\im M$, extended by zero on $\ker M$.
+
+\begin{lemma}\label{lem:means}
+Simultaneous recovery holds if and only if
+\begin{equation}\label{eq:criterion}
+  \im L\subset\im M,\qquad
+  M^+(\im J\cap\im M)\subset\im G .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A fiber with fixed $Lx$ allows just the $h$
+such that $Lx-Jh\in\im M$. The point $h=0$
+is feasible for all $x$ exactly under the
+first inclusion. Then the function to minimize is
+\[
+     \|h\|^2+\langle M^+(Lx-Jh),Lx-Jh\rangle .
+\]
+It is strictly convex. Its differential at
+zero vanishes on the permitted directions
+for every $x$ exactly when the second inclusion
+holds.
+\end{proof}
+
+For the main dimension theorem we impose
+\begin{equation}\label{eq:free}
+                     \im J\subset\im M .
+\end{equation}
+With the first inclusion in \eqref{eq:criterion},
+this says that \emph{every} $h$ is feasible at
+a match, with a suitable choice of $a,b$.
+A positive definite $M$ satisfies it. In
+Section~\ref{sec:lattices} a finite lifting
+test will force it even before the dimension
+of the support is known.
+Section~\ref{sec:general} treats the case
+where \eqref{eq:free} is omitted.
+
+\Needspace{8\baselineskip}
+\ntitle{A test on the space of readings}\label{sec:section}
+
+Choose Euclidean spaces $E_p,E_q$ and isometries
+from them onto the first and second projections
+of $\im J$, respectively. Extend these maps by
+zero on the other summand to give
+\[
+ E=E_p\oplus E_q,\quad P:E\to A,\quad Q:E\to B,\qquad
+ \pi=P^*P,\quad \rho=Q^*Q .
+\]
+Then $\pi,\rho$ are the two orthogonal projections
+on $E$, and $e\mapsto(Pe,Qe)$ maps $E$
+isometrically onto $\im J$ by Lemma~\ref{lem:split}.
+Set
+\[
+             k=\dim E,\qquad R=Q-SP:E\to B,
+             \qquad F=\ker R^* .
+\]
+A subspace $N$ is called \emph{totally isotropic} for
+a symmetric operator $D$ if
+$\langle Du,v\rangle=0$ for every $u,v\in N$.
+Write $\kgdet$ for the product of the positive
+eigenvalues of a positive semidefinite matrix.
+Determinants on a zero space equal one.
+
+\begin{theorem}\label{th:section}
+Under \eqref{eq:free}, simultaneous recovery with
+$\ker M=G N$ is possible precisely under the
+following conditions.
+\begin{enumerate}
+\item $N\subset F$ is totally isotropic for $D$.
+\item There is a section $W:E\to B$ satisfying
+\begin{equation}\label{eq:W}
+ R^*W=I_E,\qquad W\perp N,\qquad DW\perp N ,
+ \qquad W^*DW=\begin{pmatrix}-A_p&0\\0&A_q\end{pmatrix},
+\end{equation}
+where $0<A_p<I_{E_p}$ and $0<A_q<I_{E_q}$.
+Orthogonality of a map means orthogonality of
+its image.
+\end{enumerate}
+In particular $R$ must be injective. Every
+possible nullspace is of this form. For fixed
+$N,W$, put $A_0=A_p\oplus A_q$ and $m=\dim N$.
+The largest value of $\kgdet M$ with this
+section is
+\begin{equation}\label{eq:det}
+   2^m\,
+   \frac{\det A_0\,\det(I_E-A_0)}
+        {\det(W^*W-\rho A_0\rho)} .
+\end{equation}
+The maximizing covariance for that section and
+nullspace is unique.
+\end{theorem}
+
+The section associated to a covariance is
+specified in the proof. Only the image of $J$
+occurs in this test. The sizes of its nonzero
+singular values disappear because the question
+asks whether the conditional mean of $h$ is
+exactly zero.
+
+\Needspace{8\baselineskip}
+\ntitle{Completing a prescribed operator}\label{sec:completion}
+
+Here is the determinant calculation we need.
+It also gives a way to construct the optimal
+covariance. Let $\mathcal A,\mathcal B$ be
+Euclidean spaces. Suppose $U_1:E\to\mathcal A$
+and $Z:E\to\mathcal B$ are injective. For maps
+$V_1:E\to\mathcal B$ and $U_2:E\to\mathcal A$
+we prescribe
+\[
+             K U_1=V_1,\qquad K^*Z=U_2 .
+\]
+\begin{lemma}\label{lem:completion}
+A strict contraction $K:\mathcal A\to\mathcal B$
+with these values exists if and only if
+\begin{equation}\label{eq:completion}
+ Z^* V_1=U_2^*U_1,\qquad
+ U_1^*U_1>V_1^*V_1,\qquad Z^*Z>U_2^*U_2 .
+\end{equation}
+The maximum determinant of the block covariance
+with diagonal identities and lower left block
+$K$ is
+\begin{equation}\label{eq:complete}
+ \frac{\det(U_1^*U_1-V_1^*V_1)\det(Z^*Z-U_2^*U_2)}
+ {\det\begin{pmatrix}U_1^*U_1&U_1^*U_2\\
+                     U_2^*U_1&Z^*Z\end{pmatrix}} .
+\end{equation}
+There is a unique maximum. The corresponding
+block is rational in rational data and metrics.
+\end{lemma}
+
+\begin{proof}
+Prescribe the covariance first on
+$\mathcal A\oplus\im Z$ and then on
+$\im U_1\oplus\mathcal B$. The first equality
+says the two prescriptions agree on their
+intersection. The strict inequalities are
+exactly positive definiteness on the two
+spaces by Schur complements.
+
+Use coordinates on the intersection followed
+by coordinates on the two orthogonal remainders.
+After conditioning on the intersection, the
+two remaining diagonal blocks are fixed and
+positive definite. Set the conditional cross
+block to zero. This completes the covariance
+and maximizes its determinant uniquely. Indeed
+a nonzero cross block subtracts a nonzero
+positive semidefinite matrix from one of the
+remaining diagonal blocks in its Schur
+complement. The original, unconditional cross
+block is recovered by adding back the product
+through the inverse of the intersection block.
+
+In orthonormal coordinates the determinant is
+the product of those on the two prescribed
+spaces divided by that on the intersection.
+Compute the latter using the columns of $U_1,Z$.
+The two corresponding coordinate Gram factors
+occur once in the numerator and once in the
+denominator. They cancel. Taking the two Schur
+complements gives \eqref{eq:complete}. The
+completion uses projections and inverses on
+specified spaces and can be performed in
+rational bases whenever the data are rational.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{From a covariance to a section}\label{sec:necessity}
+
+By \eqref{eq:criterion} every vector of
+$\ker M$ lies in $\im G$. Hence
+$\ker M=G N$ for a unique $N\subset B$.
+For $d\in N$ the null equation reads
+\begin{equation}\label{eq:null}
+              K^*d=S^*d,\qquad K S^*d=d .
+\end{equation}
+In particular $S^*$ acts isometrically on
+$N$, so $N$ is totally isotropic for $D$.
+By \eqref{eq:free}, $R^*d=0$. Since $P,Q$
+use disjoint summands this gives both
+$Q^*d=0$ and $P^*S^*d=0$. On $S^*N$ the
+operator $K$ is the isometry in \eqref{eq:null}.
+On the orthogonal complements it is a strict
+contraction since $G N$ is the entire nullspace.
+
+Define $Z:E\to B$ by
+\begin{equation}\label{eq:Z}
+       M^+\binom{P}{Q}=G Z,\qquad U_1=S^* Z .
+\end{equation}
+It exists by Lemma~\ref{lem:means}. Multiplication
+by $M$ gives the two prescriptions
+\begin{equation}\label{eq:two}
+                    K U_1=Z-Q,\qquad K^* Z=U_1+P .
+\end{equation}
+For $d\in N$, pairing the first equation with
+$d$ gives $d^*D Z=0$. Orthogonality of $G Z$
+to $G N$ gives $d^*(I+SS^*)Z=0$. Hence $Z$
+is perpendicular to $N$, and $U_1$ to $S^*N$.
+Both are injective by \eqref{eq:Z},
+\eqref{eq:free} and invertibility of $S$.
+
+The operator
+\[
+    C=\begin{pmatrix}P^*&Q^*\end{pmatrix}
+                    M^+\binom{P}{Q}=R^*Z
+\]
+is positive definite on $E$. This proves
+injectivity of $R$. Compatibility in
+\eqref{eq:two}, followed by subtraction of
+the output Gram matrices, gives
+\begin{align}
+ Z^*D Z&=Z^*Q+P^* U_1,                             \label{eq:compat}\\
+ U_1^*U_1-(Z-Q)^*(Z-Q)&=C-\rho>0,\notag\\
+ Z^*Z-(U_1+P)^*(U_1+P)&=C-\pi>0 .                 \label{eq:diffs}
+\end{align}
+For example, the first equation follows by
+equating $Z^*(Z-Q)$ with $(U_1+P)^*U_1$.
+
+Set $A_1=C^{-1}$ and $W=Z A_1$. Then
+$R^*W=I_E$, so $Q^*W=\rho$ and $-P^*S^*W=\pi$.
+Equation~\eqref{eq:compat} yields
+\[
+    W^*D W=\rho A_1-A_1\pi
+               =\rho A_1\rho-\pi A_1\pi .
+\]
+Let $A_p,A_q$ be the diagonal blocks of $A_1$.
+They are positive definite. The two inequalities
+\eqref{eq:diffs} say exactly that both blocks
+are strictly smaller than the identity.
+For instance $C>\pi$ is equivalent to
+$\|A_1^{1/2}\pi\|<1$, hence to $A_p<I$.
+This proves the necessity of \eqref{eq:W}.
+
+\Needspace{8\baselineskip}
+\ntitle{The covariance of largest determinant}\label{sec:construct}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:section}]
+Suppose the conditions on $N,W$ hold. Choose
+any positive definite $A_1$ with diagonal
+blocks $A_p,A_q$, for example their direct sum.
+Set
+\[
+           C=A_1^{-1},\qquad Z=WC,\qquad U_1=S^*Z .
+\]
+Then $R^*Z=C$. Reading the calculation above
+backwards gives \eqref{eq:compat} and
+\eqref{eq:diffs}. All four maps in \eqref{eq:two}
+take values in the required orthogonal
+complements of $N,S^*N$. For $U_1$ this uses
+both orthogonalities in \eqref{eq:W}.
+Lemma~\ref{lem:completion} gives a strict
+contraction on these complements. Extend by
+the isometry \eqref{eq:null}. This gives exactly
+$\ker M=G N$, and $N\subset F$ gives
+\eqref{eq:free}. We have $M G Z=(P,Q)^\mathsf T$
+in block notation, and $G Z$ is perpendicular
+to $\ker M$. Thus \eqref{eq:Z} holds and
+Lemma~\ref{lem:means} proves simultaneous recovery.
+
+For the determinant, the isometric part
+contributes a factor $2^m$, one positive
+eigenvalue two per null equation. The
+numerator on the remaining spaces in
+\eqref{eq:complete} is
+\[
+           (\det C)^2\det(I-A_p)\det(I-A_q).
+\]
+To evaluate the denominator multiply its
+block matrix on both sides by
+$\diag(A_1,A_1)$. Put $B_0=W^*W$. The result is
+\[
+       \begin{pmatrix}
+        B_0-\rho A_1\rho+\pi A_1\pi & B_0-A_1\rho\\
+        B_0-\rho A_1 & B_0
+       \end{pmatrix}.
+\]
+The substitution $(u,v)\mapsto(-u,u+v)$
+in this form gives
+\[
+       \begin{pmatrix} A_1 & A_1\rho\\
+                          \rho A_1 & B_0\end{pmatrix}.
+\]
+The original denominator therefore equals
+$(\det C)^3\det(B_0-\rho A_1\rho)$. In the
+quotient the only factor still depending on
+the off-diagonal block of $A_1$ is $\det A_1$.
+It is maximal uniquely at $A_1=A_0$ by the
+Schur complement. This proves \eqref{eq:det}
+and uniqueness.
+\end{proof}
+
+\paragraph{One side only.}
+If $E_p=0$, then $R=Q$, the section satisfies
+$Q^* W=I$ and $0<A_q=W^*D W<I$. Formula
+\eqref{eq:det} becomes
+\begin{equation}\label{eq:onesided}
+   2^m\,\frac{\det A_q\,\det(I-A_q)}
+                  {\det(W^*SS^*W)} .
+\end{equation}
+One can write down the maximizing operator
+without an abstract completion. On the two
+orthogonal complements it is
+\begin{equation}\label{eq:K}
+              K=(Z-Q)(U_1^*U_1)^{-1}U_1^* .
+\end{equation}
+Indeed this gives both equations \eqref{eq:two}
+by \eqref{eq:compat}. It is zero on
+$(\im U_1)^\perp$ inside the source complement.
+Any further values there add a positive
+semidefinite term to $KK^*$, reducing
+$\det(I-KK^*)$ on the target complement.
+
+\Needspace{8\baselineskip}
+\ntitle{Isotropic spaces with a prescribed image}\label{sec:iso}
+
+For a symmetric form $B_1$ on a real vector
+space $V_1$ let $n_+(B_1)$ and $n_-(B_1)$
+be the numbers of positive and negative
+eigenvalues, counted with multiplicity in
+any choice of coordinates. The radical
+$\kgrad B_1$ consists of the vectors pairing
+to zero with the entire space. The maximal
+dimension of a totally isotropic subspace is
+\[
+     i(B_1)=\dim V_1-\max\{n_+(B_1),n_-(B_1)\}.
+\]
+Indeed in diagonal coordinates one may retain
+the radical and pair a positive unit direction
+with a negative one until one sign runs out.
+Projection off the radical onto either definite
+summand is injective on the remaining isotropic
+space, giving the upper bound.
+
+\begin{lemma}\label{lem:isotropic}
+Let $f:V_1\to E$ be surjective, let
+$s=\dim(\kgrad B_1\cap\ker f)$, and put $k=\dim E$.
+There exists a totally isotropic subspace
+mapping onto $E$ if and only if $i(B_1)\ge s+k$.
+One can then take its dimension to be $i(B_1)$.
+\end{lemma}
+
+\begin{proof}
+A totally isotropic subspace can be enlarged
+by the entire radical, proving necessity.
+For the converse include the radical, of
+dimension $t$, and pass to the quotient by it
+in the source and by its image in the target.
+The remaining map has rank $\ell=k-t+s$.
+Each sign in diagonal coordinates of the
+remaining form occurs at least $\ell$ times.
+
+Choose $\ell$ signed unit coordinate vectors
+whose images form a basis, where the diagonal
+entries of the form have been made $1$ and
+$-1$. Pair each chosen vector $u_j$ with a
+different unused coordinate vector $v_j$ of
+opposite sign. There are enough unused vectors
+since $\ell$ is the total number chosen.
+The sums $u_j+\epsilon_j v_j$ with
+$\epsilon_j=\pm1$ span a totally isotropic
+subspace. Average the determinant of their
+images over the independent choices of signs.
+By multilinearity the result is the nonzero
+determinant of the images of the $u_j$.
+Some choice therefore maps onto the quotient.
+Pair the remaining coordinates to obtain the
+maximum dimension, and take the inverse image
+under the quotient by the radical.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The exact number of possible equations}\label{sec:dimension}
+
+Assume $R$ injective. For $0<A_p<I$ and
+$0<A_q<I$ on their respective spaces put
+\[
+  \Theta=\diag(-A_p,A_q),\qquad D_\Theta=D-R\Theta R^* .
+\]
+Write
+\[
+    H_0=\ker D\cap F,\quad s=\dim H_0,\qquad
+    m_*=\max_\Theta i(D_\Theta)-k .
+\]
+The maximum is over a nonempty family and its
+values are integers in a finite range. In
+particular, attainment needs no compactness
+at the endpoints of the matrix intervals.
+
+\begin{theorem}\label{th:dim}
+Simultaneous recovery with \eqref{eq:free}
+is possible exactly when $m_*\ge s$. In that
+case the possible nullities of $M$ are all the
+integers from zero through $m_*$. The smallest
+joint support dimension in \eqref{eq:phi} is
+$\dim H+2n-m_*$.
+
+More precisely let $N\subset F$ be totally
+isotropic for $D$, and put $t_0=\dim(N\cap H_0)$.
+The nullspace $G N$ is possible exactly when
+\begin{equation}\label{eq:N}
+   N\cap\kgrad(D|_F)=N\cap H_0,\qquad
+                   \dim N-t_0\le m_*-s .
+\end{equation}
+Here $D|_F$ denotes the restricted bilinear
+form, so its radical can be larger than $H_0$.
+\end{theorem}
+
+\begin{proof}
+For fixed $\Theta$, equation~\eqref{eq:W}
+says that $N+\im W$ is totally isotropic for
+$D_\Theta$ and maps onto $E$ by $R^*$, with
+kernel $N$ there. Conversely, in any such
+subspace the section perpendicular to $N$
+satisfies \eqref{eq:W}. The radical of
+$D_\Theta$ meets $F$ in $H_0$. Apply
+Lemma~\ref{lem:isotropic} to $R^*$.
+A maximal subspace gives $\dim N=i(D_\Theta)-k$.
+Any smaller nullity is obtained by keeping
+the section and taking a subspace of $N$.
+
+For prescribed $N$, if $v\in N$ and $Dv$ is
+perpendicular to $F$, write $Dv=Re$. Pairing
+with $W$ forces $e=0$. This proves necessity
+of the first condition of \eqref{eq:N}.
+Suppose now that it holds. Pass to the form on
+\[
+          V_N=N^{\perp_{D_\Theta}}/N .
+\]
+Here orthogonality is with respect to the
+indicated form. The map $R^*$ descends and is
+surjective on $V_N$. In fact if $Re$ vanishes
+as a functional on $N^{\perp_{D_\Theta}}$, it
+lies in $D_\Theta N=D N$. The first condition
+of \eqref{eq:N} then gives $Re=0$, so $e=0$.
+
+The radical of the quotient form is the
+image of $\ker D_\Theta$. Its intersection
+with the kernel of the descended map has
+dimension $s-t_0$. The maximal totally
+isotropic dimension in this quotient is
+$i(D_\Theta)-\dim N$. To see both statements,
+first pass modulo the radical. An isotropic
+space of dimension $j$ in a nondegenerate
+form removes $j$ directions of each sign on
+passing to its orthogonal quotient. Indeed,
+pair a nonzero isotropic vector with another
+vector with pairing one, subtract half the
+second vector's squared value times the first
+from the second, and split off the resulting
+hyperbolic plane. Iterate on the remaining
+space. Here $j=\dim N-t_0$.
+
+Apply Lemma~\ref{lem:isotropic} in $V_N$.
+A subspace mapping onto $E$ exists precisely
+when $i(D_\Theta)-\dim N\ge s-t_0+k$.
+Choose a section in it and lift to the
+orthogonal space, subtracting its Euclidean
+projection onto $N$. This supplies exactly
+\eqref{eq:W}. Maximizing over $\Theta$ proves
+the second condition of \eqref{eq:N}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Contributions to just one reading}\label{sec:one}
+
+Suppose $E_p=0$. Thus $Q:E\to B$ is an isometry,
+$R=Q$, and $F=(\im Q)^\perp$. Define
+\begin{equation}\label{eq:ab}
+       a_+=n_+(D),\qquad b_+=n_+(QQ^*-D) .
+\end{equation}
+Since $D=I-SS^*<I$, the second form is positive
+on $\im Q$. Hence $b_+\ge k$.
+
+\begin{theorem}\label{th:one}
+In this case simultaneous recovery under
+\eqref{eq:free} is possible if and only if
+$a_+\ge k$. The maximum number of independent null equations
+when it is possible is
+\begin{equation}\label{eq:mone}
+                      m_*=s+\min(a_+,b_+)-k .
+\end{equation}
+In particular the ranks and signs needed here
+are obtained from two forms on $B$ of size $n$.
+\end{theorem}
+
+\begin{proof}
+For $0<A_q<I$ consider $D-QA_qQ^*$ off
+the common radical $H_0$. On a nonpositive
+spectral space of $D$ there, the new form is
+strictly negative. Indeed any remaining zero
+vector for the new form on this space would
+belong to $\ker D\cap F$. Similarly the new
+form is strictly positive on a nonnegative
+spectral space of $D-QQ^*$ off $H_0$.
+Thus its negative and positive counts are
+at least $n-s-a_+$ and $n-s-b_+$, respectively.
+
+We can attain the two lower bounds together.
+Consider $D_t=D-tQQ^*$ on $H_0^\perp$ for
+$0\le t\le1$. A nonzero kernel at $t$
+maps injectively by $Q^*$ to a space $E_t$
+in $E$. For distinct parameters those images
+are orthogonal. Indeed for kernel vectors
+$u,v$ at $t,t'$ symmetry gives
+\[
+                  (t-t')\langle Q^*u,Q^*v\rangle=0 .
+\]
+There are only finitely many such parameters.
+At each one the kernel passes from positive
+to negative with increasing $t$. To check
+the direction, split off the kernel at the
+parameter. On it the Schur complement for
+a change $h$ in the parameter equals
+$-hQQ^*$ restricted as a form, plus $O(h^2)$
+from the off-diagonal blocks. The first
+coefficient is negative definite by injectivity.
+
+Just after zero the positive count is $a_+$,
+and just before one it is $n-s-b_+$.
+Consequently the sum of the kernel dimensions
+at the interior parameters is $a_++b_++s-n$.
+Let $A_q$ act by $t$ on $E_t$ for each such
+interior parameter, and by $1/2$ on the
+remaining orthogonal complement. Then
+$D-QA_qQ^*$ kills every one of those kernel
+spaces. Their sum is direct since their images
+by $Q^*$ are orthogonal with injective
+restrictions. Together with $H_0$ they account
+for every other dimension beyond the two
+lower bounds on the sign counts. Thus both
+bounds are attained. Substitution in
+Theorem~\ref{th:dim} proves \eqref{eq:mone}
+and the criterion.
+\end{proof}
+
+If $a_+=k$ and $D$ is nonsingular, the result
+forces a positive definite $M$. A useful
+direct proof is that the columns of $W$ in
+\eqref{eq:W} span a maximal positive space
+for $D$. Its $D$-orthogonal complement is
+negative definite and cannot contain a nonzero
+isotropic vector.
+
+\Needspace{8\baselineskip}
+\ntitle{Rational support and the loss of two dimensions}\label{sec:rational}
+
+Give $A,B,H$ rational structures with rational
+metrics and rational maps $S,J$. A rational
+subspace means one spanned by vectors in the
+rational structure. In the model of
+Section~\ref{sec:physical} it suffices to have
+rational ambient data. All orthogonal
+projections and the isomorphism $\Phi$ are then
+rational. The auxiliary isometries $P,Q$ need
+not have orthonormal rational columns. The
+space $F$ is rational since it is defined by
+orthogonality to the second projection of
+$\im J$ and to the $S$-image of the first.
+
+The \emph{Witt index} $w_{\Q}$ of the
+nondegenerate rational form
+\begin{equation}\label{eq:witt}
+               C_F=(D|_F)\big/\kgrad(D|_F)
+\end{equation}
+is the largest dimension of a rational totally
+isotropic subspace for this form. Write $w_{\R}$ for the
+corresponding real index.
+
+\begin{theorem}\label{th:q}
+Suppose simultaneous recovery with
+\eqref{eq:free} is possible. Requiring rational
+support changes the maximum nullity to
+\begin{equation}\label{eq:mq}
+       m_{\Q}=s+\min\{w_{\Q},\,m_*-s\},
+          \qquad 0\le m_*-m_{\Q}\le2 .
+\end{equation}
+Every smaller nonnegative nullity is possible
+as well. In the one-sided case a rational
+covariance is available on each possible
+rational support.
+\end{theorem}
+
+\begin{proof}
+Rational support is equivalent to rationality
+of $N$ since $G$ is rational and the support
+in the last two summands is $(G N)^\perp$.
+By \eqref{eq:N} the dimension of the image
+of $N$ in \eqref{eq:witt} is $\dim N-t_0$.
+This proves the upper bound. Conversely lift
+a rational totally isotropic subspace of
+dimension $\min(w_{\Q},m_*-s)$ by any rational
+linear splitting of the quotient map, and
+add $H_0$. This gives the two conditions of
+\eqref{eq:N}. Passing to subspaces allows
+smaller nullities.
+
+Applying the upper bound over the reals gives
+$m_*-s\le w_{\R}$. Split off rational hyperbolic
+planes as in the proof of Theorem~\ref{th:dim}.
+The remaining form has no nonzero rational
+isotropic vector. If indefinite it has dimension
+at most four by Meyer's theorem on rational
+quadratic forms, as in J.\,W.\,S.~Cassels,
+\emph{Rational Quadratic Forms}. Its smaller
+sign count is at most two. If definite that
+count is zero. This proves $w_{\R}-w_{\Q}\le2$.
+
+In the one-sided case take $E=\im Q$ with its
+inherited rational metric and $Q$ the inclusion.
+For fixed rational $N$ the linear conditions on
+$W$ in \eqref{eq:W} have rational coefficients.
+The only other conditions are the open
+inequalities $0<W^*DW<I$. Take a rational
+solution by density and use \eqref{eq:K}
+and \eqref{eq:null}. This proves the last claim.
+\end{proof}
+
+\begin{corollary}\label{cor:four}
+In the one-sided case on $l$ identical copies,
+allowing arbitrary correlations between copies,
+the real maximum nullity is $l m_*$. The rational
+maximum lies between $l m_*-2$ and $l m_*$,
+and equals $l m_*$ when $4\mid l$.
+\end{corollary}
+
+\begin{proof}
+All the counts in \eqref{eq:mone} add, and
+Theorem~\ref{th:q} applies once to the whole sum.
+For four copies, diagonalize $C_F$ over $\Q$.
+For any positive rational $c$ there is a rational
+four by four matrix $B_c$ with $B_c^* B_c=cI_4$
+in unit coordinates. Indeed, write $c=u/v$
+with positive integers $u,v$, represent $uv$
+by four integer squares by Lagrange's theorem,
+and divide their four coordinates by $v$.
+Left multiplication by the quaternion with
+these coefficients gives $B_c$ by the
+four-square identity. Thus four copies of
+each diagonal term are congruent to four
+unit terms of the same sign. The smaller
+sign count is achieved by pairing opposite
+unit terms rationally. Apply \eqref{eq:mq}.
+\end{proof}
+
+For two-sided data the same construction
+realizes at least $4m_*$ rational null equations
+on four copies. Indeed one can repeat the
+single-copy real solution and then apply
+\eqref{eq:mq} to the sum. The two-sided
+maximization over $\Theta$ need not be
+separated to obtain this lower bound.
+
+\Needspace{8\baselineskip}
+\ntitle{Three examples}\label{sec:examples}
+
+\begin{example}[A scalar comparison]
+Take $Sx=\sigma x$ with $\sigma>0$ and let
+only the second reading have a nonzero
+contribution from $h$. Then $k=1$ and
+$D=1-\sigma^2$. Theorem~\ref{th:one} requires
+$0<\sigma<1$. The section is $W=1$ in the
+coordinate $Q=1$, and \eqref{eq:K} gives
+$K=\sigma$. Indeed, given $a=x$, the
+unmeasured residual $b-\sigma a$ is independent
+of $a$. Recording $b+Jh=\sigma x$ conditions
+this residual plus $Jh$ to be zero. The mean
+of $h$ remains zero. At $\sigma=1$ the
+singular choice $b=a$ would force $Jh=0$
+at a match, in violation of \eqref{eq:free}.
+\end{example}
+
+\begin{example}[A two-sided obstruction]
+On two unit coordinate planes take
+$S=\diag(2,1/2)$. Let the first contribution
+be along $(1,0)^\mathsf T$, the second along
+$(5,12)^\mathsf T/13$. Then $R$ is invertible
+and $D=\diag(-3,3/4)$. Its sign counts suffice
+for the two separate one-sided problems, using
+$S^{-1}$ when interchanging the sides. The
+only possible columns of $W$ for the joint
+problem are
+\[
+        w_p=(-1/2,5/24)^\mathsf T,\qquad
+        w_q=(0,13/12)^\mathsf T .
+\]
+They have $D$-values strictly between $-1,0$
+and $0,1$, respectively. Yet
+$w_p^*D w_q=195/1152\ne0$. Condition
+\eqref{eq:W} fails. Thus even when both
+length tests succeed on the forced columns,
+the cross term may prevent recovery.
+\end{example}
+
+\begin{example}[The rational loss is attained]
+On two unit five-spaces take
+$S=\diag(3/5,3/5,3/5,2,2)$ and let $Q$ include
+the first coordinate. Here $a_+=b_+=3$, $s=0$
+and $k=1$. The real maximum nullity is two.
+On the other four coordinates $C_F$ is
+rationally congruent to $\diag(1,1,-3,-3)$.
+A primitive integer solution of
+$x^2+y^2=3(z^2+w^2)$ would have $x,y$ divisible
+by three, then $z,w$ divisible by three, by
+reducing twice. Thus $w_{\Q}=0$. No null
+equation survives over the rationals. Already
+two copies recover the full four null equations
+because the four positive and the four negative
+terms can be paired after applying $B_3$ from
+Corollary~\ref{cor:four}.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{The integer records at a match}\label{sec:lattices}
+
+Use a lattice $\Lambda$ in a real record space,
+and suppose $\kgS$ is a rational subspace of
+that space. We use \eqref{eq:phi} or any
+specified rational isomorphism from
+$H\oplus A\oplus B$ onto $\kgS$. The observation
+on $\kgS$ is \eqref{eq:J}. Write
+\[
+  \Delta=Y-SX,\qquad (X,Y)=(a,b)+Jh .
+\]
+When a source outside $\kgS$ is used for
+reductions, also specify a rational extension
+of the observation there. Fix an integer
+modulus $l\ge2$ and a subgroup $\mathcal C$
+of $\Lambda/l\Lambda$ of prescribed residues.
+Write $r$ for reduction and assume every
+class in $\mathcal C$ is intrinsically zero
+for $\Delta$, meaning zero modulo
+$l\Delta\Lambda$.
+
+For a real joint support $\mathcal T\subset\kgS$,
+the lifting test at a match asks that
+\begin{equation}\label{eq:lift}
+       r\big(\Lambda\cap\mathcal T\cap\ker\Delta
+                      \cap r^{-1}(\mathcal C)\big)=\mathcal C .
+\end{equation}
+Equivalently every prescribed class has an
+exactly matched lift in the support. The
+restriction in \eqref{eq:lift} allows other
+classes to have matched lifts too.
+
+\begin{proposition}\label{prop:lift}
+Suppose every prescribed class has an exactly
+matched lift in $\kgS$. For every simultaneous
+recovery satisfying \eqref{eq:free}, all those
+lifts belong to the joint support. Conversely,
+if for some selection of prescribed classes
+\emph{every} choice of their matched lifts in
+$\kgS$ has $Jh$ spanning $\im J$, the lifting
+test and simultaneous recovery force
+\eqref{eq:free}.
+\end{proposition}
+
+\begin{proof}
+The null equations are
+$d^*(b-Sa)=0$ for $d\in N$ in residual
+coordinates. Under \eqref{eq:free} each is
+exactly $d^*\Delta=0$, since
+$G N\perp\im J$. Thus all matched lifts
+belong to the support. Conversely
+$\im L\subset\im M$ by Lemma~\ref{lem:means}.
+At every matched point on the support both
+$Lx$ and $Lx-Jh$ belong to $\im M$, so $Jh$
+belongs to $\im M$. The spanning assumption
+suffices.
+\end{proof}
+
+A convenient way to check spanning is to
+put $\Lambda_0=\Lambda\cap\kgS$. Matched
+lifts of a given class differ by elements of
+$l\Lambda_0$ since $\Lambda_0$ is primitive.
+Choose lattice coordinates on $J h(\Lambda_0)$,
+where $J h$ means the linear map on the record
+space $\kgS$ obtained by extracting $h$ first.
+If the coordinates of the chosen lifts span
+modulo a prime dividing $l$, a nonzero minor
+modulo that prime proves the required real
+spanning for every choice.
+
+\paragraph{The five-dimensional example on a lattice.}
+Take the abstract coordinates of the last
+example with $H=\R$, $J h=(0,Qh)$ and unit
+lattice in $(h,a,b)$. At any modulus prime to
+five prescribe the graph
+\[
+             b=Sa-Qh\bmod l
+\]
+on all the residues of $(h,a)$. Every class
+has an exact lift. Choose the first three
+coordinates of $a$ divisible by five within
+their classes, choose $h$ and the remaining
+coordinates arbitrarily in their classes,
+and set $b=Sa-Qh$. Taking $h=1\bmod l$ forces
+spanning. Thus for this observation the rational
+loss by two is an obstruction on the actual
+integer records. No extra lifting loss occurs.
+
+For a concrete realization of the abstract
+example take $A$ and $B$ as orthogonal unit
+five-spaces perpendicular to a unit line $H$.
+Use $U=H\oplus A$ with kernel $H$. Take
+$V=\{b+\langle Q1,b\rangle u:b\in B\}$ with
+zero kernel, where $u$ is the unit vector in
+$H$. Projection onto $V$ sends $hu$ to
+$j_B(Qh)$, as one sees by pairing with this
+graph. This gives exactly the prescribed $J$.
+Transport the lattice by $\Phi$.
+
+\Needspace{8\baselineskip}
+\ntitle{Testing more than one observation}\label{sec:search}
+
+Let $\mathcal T$ be a rational joint support,
+$\Sigma$ its covariance in record coordinates,
+and
+\[
+      \Lambda_{\mathcal C}=
+             \Lambda\cap\mathcal T\cap r^{-1}(\mathcal C).
+\]
+For each linear observation $B_1$ with rational
+kernel prescribe a finite homomorphism
+$\bar B_1$ on $\mathcal C$ determined by the
+exact value of $B_1$ on $r^{-1}(\mathcal C)$.
+For example one may reduce in $B_1\Lambda$.
+The full test is
+\begin{equation}\label{eq:test}
+   r(\Lambda_{\mathcal C})=\mathcal C,\qquad
+   r(\Lambda_{\mathcal C}\cap\ker B_1)=\ker\bar B_1 .
+\end{equation}
+It depends only on the support. For $\Delta$
+as above it is just the lifting test.
+
+By \kibase{}, Theorem~1, for any finite list
+and any fixed order $d\ge2$,
+\eqref{eq:test} is necessary and sufficient
+for the following realization at all sufficiently
+large scales $T$. A finitely supported integer
+law uses the prescribed classes uniformly.
+In each class the moments after division by
+$T$ are the given Gaussian moments through
+degree $d$. In each occupied exact fiber all
+compatible prescribed classes are equally
+likely and the scaled moments in each of
+them are those of the Gaussian conditioned
+at the scaled observation. The proof uses
+\kebase{}, Theorem~1, on $\Lambda_{\mathcal C}$.
+For a rational inverse covariance metric a uniform
+multiset of polynomial size in $T$ suffices at
+integer scales. Taking the two observations
+together in the list gives the two least lifts
+on occupied matched fibers. The statement about
+conditional means at every real match is the
+separate linear identity \eqref{eq:criterion}.
+
+\paragraph{The degree.}
+The log covolume in the inverse covariance
+metric is
+\begin{align}
+ f &=\log\kgvol(\Lambda_{\mathcal C})
+                   -\tfrac12\log\kgdet\Sigma , \notag\\
+ [\Lambda\cap\mathcal T:\Lambda_{\mathcal C}]
+      &=l^{\dim\mathcal T}/|\mathcal C| .            \label{eq:index}
+\end{align}
+Here the second equation uses the first test
+in \eqref{eq:test} and primitivity. Both metric
+and lattice may be transported by the same
+linear isomorphism without changing $f$. In
+the source coordinates of \eqref{eq:phi},
+$\kgdet\Sigma=\kgdet M$. On a fixed support,
+Theorem~\ref{th:section} reduces minimization of
+$f$ to maximization of \eqref{eq:det}.
+
+\begin{proposition}\label{prop:min}
+For a fixed lattice, fixed finite tests and a
+fixed model \eqref{eq:cov}--\eqref{eq:J}, if
+there is a rational support satisfying the tests
+and simultaneous recovery, the minimum degree
+is attained. One can impose \eqref{eq:free}
+as well, provided there is a feasible comparison
+under that condition. Given any feasible upper
+bound, only finitely many supports need be tested
+below it.
+\end{proposition}
+
+\begin{proof}
+Transport the lattice on $\kgS$ to the source
+coordinates. All eigenvalues in \eqref{eq:cov}
+are at most two. An upper bound for $f$ therefore
+bounds the ordinary covolume of the intersection
+lattice in the support. A basis wedge belongs
+to an exterior power of the fixed lattice and
+has this norm. Only finitely many such wedges
+occur, each determining its span.
+
+On any one fixed support the contractions in
+a minimizing sequence have a convergent
+subsequence. A bounded degree keeps their
+positive determinant bounded away from zero,
+so the limit has the same support. Inversion
+on that support is continuous. Both inclusions
+in \eqref{eq:criterion} pass to the limit,
+and \eqref{eq:free}, if required, is a condition
+on the support alone.
+\end{proof}
+
+For rational or real algebraic inputs in lattice
+coordinates and a given feasible algebraic
+covariance this is also a finite procedure.
+One can bound squared exterior norms using
+$\exp(2f)$ from the given covariance. Integer
+kernel and image calculations check
+\eqref{eq:test}. On each retained support the
+conditions on the real matrices, including
+the inverse on a specified space, are
+semialgebraic. Quantifier elimination over the
+reals therefore suffices for exact optimization.
+This last observation gives no useful general
+running time.
+
+\Needspace{8\baselineskip}
+\ntitle{Possible restrictions at a match}\label{sec:general}
+
+Here is the test without \eqref{eq:free}.
+It works for arbitrary $J$, including when
+its image is not a product. The example
+$\sigma=1$ in Section~\ref{sec:examples}
+explains why this case has to be distinguished.
+
+Fix any totally isotropic $N$ for $D$. Put
+$\mathcal N=G N$ and choose an isometry
+\[
+           \binom{P}{Q}:E\longrightarrow
+                          \im J\cap\mathcal N^\perp
+\]
+onto this intersection. In this section
+$P,Q$ are the two components of that isometry.
+For a map to $A$ use a prime for its projection
+onto $\mathcal A=A\ominus S^*N$. For a map to
+$B$ the prime denotes projection onto
+$\mathcal B=B\ominus N$.
+
+\begin{theorem}\label{th:general}
+Simultaneous recovery with $\ker M=\mathcal N$
+is possible precisely when the following
+test passes. Seek a map $Z:E\to B$, put
+$U_1=S^*Z$, $V_1=Z-Q$, $U_2=U_1+P$, and require
+\begin{align}
+  G Z&\perp\mathcal N, \notag\\
+  d^*V_1&=(S^*d)^*U_1,\qquad
+       (S^*d)^*U_2=d^*Z \quad(d\in N).             \label{eq:pairs}
+\end{align}
+On $\mathcal A,\mathcal B$ require $U_1',Z'$
+injective and impose \eqref{eq:completion}
+on $U_1',Z',V_1',U_2'$. For fixed $Z$ passing
+the test, the maximal $\kgdet M$ is $2^{\dim N}$
+times \eqref{eq:complete} on these four primed
+maps. It is attained uniquely.
+\end{theorem}
+
+\begin{proof}
+The first inclusion of \eqref{eq:criterion}
+holds exactly for a nullspace inside $\im G$.
+Such nullspaces have the stated form, by
+\eqref{eq:null}. Once $\ker M=\mathcal N$,
+the second inclusion requires
+$M^+(P,Q)^\mathsf T=G Z$ for some $Z$.
+This is equivalent to $G Z\perp\mathcal N$,
+$K U_1=V_1$ and $K^* Z=U_2$. On the isometric
+part of $K$ these are precisely the two
+identities of \eqref{eq:pairs}. On the
+remaining spaces the operator is a strict
+contraction. If $Z'e=0$, then $Ze$ lies in
+$N$. Hence $GZe$ belongs to $\mathcal N$ and
+is perpendicular to it, so is zero. Applying
+$M$ shows $Pe=Qe=0$, giving $e=0$. The same
+argument works for $U_1'$ since $S^*$ is
+invertible. Lemma~\ref{lem:completion} now gives
+the stated necessity, sufficiency and maximum
+on the remaining spaces. The fixed isometric
+part contributes the indicated power of two.
+\end{proof}
+
+The projected test is useful when imposing
+a particular rational support before looking
+for a covariance. If $E=0$ here, all the
+conditions on $Z$ are empty. In that case
+having a match already forces $Jh=0$.
+
+\Needspace{8\baselineskip}
+\ntitle{A single direction on any number of copies}\label{sec:scalar}
+
+Suppose only the second reading receives a
+contribution and $\im Q$ is a line with unit
+vector $e$. Require positive definite $M$.
+We now give a determinant formula on any
+number of copies of this problem. Put $T=SS^*$
+and assume $D=I-T$ has a positive eigenvalue,
+so recovery is possible by Theorem~\ref{th:one}.
+Write
+\begin{equation}\label{eq:envelope}
+ \kappa=\min_{\lambda\in\R}\;
+       \max_{z\ne0}
+       \frac{\lambda\langle Dz,z\rangle+
+                   (1-\lambda)^2\langle e,z\rangle^2/4}
+            {\langle Tz,z\rangle}.
+\end{equation}
+
+\begin{theorem}\label{th:scalar}
+On $l$ copies with arbitrary joint contraction
+$K$ and positive definite $M$, the maximum
+of $\det M$ under simultaneous recovery equals
+$\kappa^l$. It can be attained by repeating
+a one-copy contraction of rank one.
+\end{theorem}
+
+\begin{proof}
+Write $Q:\R^l\to B^{\oplus l}$ for the column
+inclusion given by $e$ in each copy and use
+the same $D,T$ for their direct sums.
+From Section~\ref{sec:construct}, with
+$Z=W A_q^{-1}$ and $C=A_q^{-1}$, the conditions
+and optimal determinant for a section become
+\begin{equation}\label{eq:Zdet}
+ Z^*D Z=Q^* Z=C=C^*>I,\qquad
+                    \frac{\det(C-I)}{\det(Z^* T Z)} .
+\end{equation}
+Conversely any such $Z$ gives a section by
+$W=Z C^{-1}$.
+
+The maximum in \eqref{eq:envelope} can be
+taken on the compact ellipsoid $\langle Tz,z\rangle=1$.
+It is convex as a function of $\lambda$ and
+tends to infinity at both ends by testing $e$.
+Take a minimizer $\lambda$. Completing a square
+gives, for every $z\in B$ and $u\in\R$,
+\begin{equation}\label{eq:cert}
+ \kappa\langle Tz,z\rangle-\lambda\langle Dz,z\rangle
+       -(1-\lambda)u\langle e,z\rangle+u^2\ \ge\ 0 .
+\end{equation}
+Sum over the copies with the components of
+$Z v$ and $v$, for $v\in\R^l$. Then
+$C-I\le\kappa Z^* T Z$. This proves the upper
+bound and, by feasibility on one copy,
+$\kappa>0$.
+
+At the minimizing parameter there is a maximizing
+$z$ on the ellipsoid with
+\begin{equation}\label{eq:stationary}
+ \langle Dz,z\rangle=(1-\lambda)\langle e,z\rangle^2/2 .
+\end{equation}
+Indeed the derivative with respect to the
+parameter cannot be strictly positive on all
+maximizers, since a small decrease would lower
+the maximum by compactness. Strict negativity
+is excluded in the same way. The maximizers
+are the unit sphere of a generalized
+eigenspace. The derivative takes all intermediate
+values there, using its evenness if the space
+is a line. This proves \eqref{eq:stationary}.
+
+Substitution gives
+$\kappa=(1-\lambda^2)\langle e,z\rangle^2/4$.
+Thus $|\lambda|<1$ and
+$u=(1-\lambda)\langle e,z\rangle/2$ is nonzero.
+The column $Z=z/u$ satisfies \eqref{eq:Zdet}
+with $C=2/(1-\lambda)>1$ and gives equality
+in \eqref{eq:cert}. Formula~\eqref{eq:K}
+has rank one since $C>1$ excludes $Z=e$.
+Repeating this construction gives equality
+on $l$ copies.
+\end{proof}
+
+No simplicity of the maximizing eigenvalue
+has been assumed. The proof bounds a single
+determinant on the whole sum before constructing
+an attaining direct sum.
+
+\Needspace{8\baselineskip}
+\ntitle{What changes at the second moment}\label{sec:second}
+
+Return to the original pair of records.
+There is a stronger question. On a matched
+fiber can the conditional law of \emph{each}
+record agree in both mean and covariance with
+its conditional law given only its own reading?
+
+\begin{proposition}\label{prop:second}
+For centered joint Gaussians with the
+prescribed marginals and all matched values
+available, agreement through second moments
+holds precisely when each kernel component is
+uncorrelated with the other reading. In that
+case the two separate conditional laws agree
+with their respective marginals of the joint
+conditional law at every available pair of
+values. Under \eqref{eq:fixed} this is equivalent
+to $J=0$.
+\end{proposition}
+
+\begin{proof}
+Within one record the kernel component is
+independent of its own reading by orthogonality.
+For either kernel component $Z_0$ let $O$ be
+the pair of readings, with covariance $C_O$.
+Conditioning on $O$ subtracts from the original
+covariance of $Z_0$ the matrix
+\[
+          \kgcov(Z_0,O)\,C_O^+\,\kgcov(O,Z_0).
+\]
+The cross-covariance vanishes on $\ker C_O$
+and the inverse is positive definite on
+$\im C_O$. Thus the subtraction is zero only
+for zero cross-covariance. Agreement at the
+zero pair already forces this conclusion.
+Conversely, zero cross-covariance gives
+independence from the pair by Gaussianity.
+The observed value fixes the least-lift
+component, proving the assertion for the
+entire record. Under \eqref{eq:fixed} the two
+kernel components determine $h$ and the
+covariance of the pair of readings with $h$
+is exactly $J$.
+\end{proof}
+
+One may instead retain only the correlations
+\emph{between} the two kernels and the original
+marginals. Use their original joint law and
+make it independent of the two readings, which
+one may take independent of each other with
+their original marginal laws. This gives
+agreement at every order and a positive
+definite covariance on the maximal space
+$\kgS$. It also maximizes the determinant
+there under agreement through second moments,
+by the Schur complement on the two readings.
+A finite realization still requires the image
+tests of Section~\ref{sec:search}.
+
+The calculations concern joint linear
+observations of specified measured spaces.
+They do not construct a global metric on an
+arbitrary arithmetic object. In particular
+the four-copy statement concerns support
+dimensions of direct sums. A determinant
+inequality for tensor powers with further
+marked maps would require additional arguments.
+
+\end{document}

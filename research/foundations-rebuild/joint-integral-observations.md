@@ -1,6 +1,6 @@
 # Conditional expectations on the original integer vectors
 
-**AP-007.34x8j and 34x8j1, 30 December 2026.** These are two standalone mathematical proofs in the equation-first series. They have been checked by the author. Independent review is pending. The [first paper](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf) gives the finite construction. The [second paper](print/the-least-degree-for-two-marked-systems-of-equations.pdf) computes the least degree on two of the original systems. The results have different hypotheses from the comparison with signed maps on sixteen letters.
+**AP-007.34x8j through 34x8j2, 30 December 2026.** These are three standalone mathematical proofs in the equation-first series. They have been checked by the author. Independent review is pending. The [first paper](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf) gives the finite construction. The [second paper](print/the-least-degree-for-two-marked-systems-of-equations.pdf) computes the least degree on two of the original systems. The results have different hypotheses from the comparison with signed maps on sixteen letters.
 
 ## Why take a conditional mean?
 
@@ -24,17 +24,27 @@ The original real pair comes from projecting a single standard Gaussian to the t
 
 [Proposition 18](print/the-least-degree-for-two-marked-systems-of-equations.pdf#page=25) distinguishes the two marginal conditional means from the conditional mean given both matching values. A specific common integral record excludes simultaneous recovery of the two marginal least lifts on that minimum-degree support. No isometry of the two original least sections, general height comparison, or complete signed sixteen-letter comparison follows.
 
+## When do both least representatives survive a joint observation?
+
+The [third paper](print/recovering-least-lifts-from-joint-observations.pdf), AP-007.34x8j2, starts with two measured spaces and an invertible linear identification of the observed values. Retain the marginal covariances and every correlation involving either kernel. On a matched pair of values, observing the second value can reveal a component in the first kernel. The problem is to make the two conditional means equal their individual least representatives, for every match.
+
+[Theorem 3](print/recovering-least-lifts-from-joint-observations.pdf#page=4) gives an exact construction and determinant formula when all contributions from the kernels remain possible at a match. [Theorems 6 and 7](print/recovering-least-lifts-from-joint-observations.pdf#page=9) compute the minimum dimension. When only one reading receives a contribution from the kernels, two counts of positive eigenvalues suffice. Requiring rational support can cost at most two further dimensions in total. [A five-dimensional example](print/recovering-least-lifts-from-joint-observations.pdf#page=12) attains this loss over the rationals and on actual integer records. In the one-sided case the loss vanishes on four copies, even if the copies can interact.
+
+The [finite lifting test](print/recovering-least-lifts-from-joint-observations.pdf#page=13) explains how integer records can force the assumption about the kernels. [Theorem 15](print/recovering-least-lifts-from-joint-observations.pdf#page=15) also treats singular laws when it fails. [Theorem 16](print/recovering-least-lifts-from-joint-observations.pdf#page=16) reduces the optimal positive determinant for any number of copies of a single contributing direction to one real minimization. [Proposition 17](print/recovering-least-lifts-from-joint-observations.pdf#page=17) shows why even correct joint means may leave the wrong conditional variances.
+
 ## Reproduction and status
 
-- [First TeX source](print/exact-conditional-gaussian-moments-on-integral-lattices.tex) and [second TeX source](print/the-least-degree-for-two-marked-systems-of-equations.tex). Use pdfLaTeX with repeated passes until references stabilize. Both sources are self-contained.
+- [First TeX source](print/exact-conditional-gaussian-moments-on-integral-lattices.tex), [second TeX source](print/the-least-degree-for-two-marked-systems-of-equations.tex) and [third TeX source](print/recovering-least-lifts-from-joint-observations.tex). Use pdfLaTeX with repeated passes until references stabilize. The sources are self-contained.
 - [Integer enumeration](../../computations/support/conditional_integral_observations.py) uses only Python 3. It checks all 127 points and 393,216 records in the plane example, 156 ordered fiber tests, all four residues, the partitions and joint images at six moduli.
 - [Exact matrix check](../../computations/support/cp397_joint_covariance.py) reconstructs the original 168 coordinates. It checks the projection, dual lattice, orthogonal lengths, the two nontrivial singular factors, the common mark, and the difference of the two least sections. The five dual minors have greatest common divisor one. The squared orthogonal lengths are $2903/11492$, $31027/29030$, $157295/124108$ and $21016501/786475$. The difference on matched values has rank two.
+- [Joint least lifts](../../computations/support/joint_least_lifts.py) constructs two complete covariances. Their positive determinants are $3/56$ and $209/4200$. It also verifies the two-sided obstruction and the four rational null equations in the doubled example.
 
 Run these commands from the repository root with assertions enabled. The checks were run with Python 3.12.14 and SymPy 1.14.0.
 
 ```sh
 python3 -B computations/support/conditional_integral_observations.py
 python3 -B computations/support/cp397_joint_covariance.py
+python3 -B computations/support/joint_least_lifts.py
 ```
 
-The calculations check explicit data and examples. The estimates, uniformity in the number of copies and optimization are proved in the papers. No Lean compilation is claimed. The next comparison asks how to realize the two marginal least lifts on the same joint observation, and which original correlations this forces one to change.
+The calculations check explicit data and examples. The estimates, uniformity in the number of copies and optimization are proved in the papers. No Lean compilation is claimed. The next calculation applies the general joint criterion to the two systems on 168 coordinates.

@@ -805,8 +805,9 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 
 ## Conditional observations on integral lattices
 
-The [AP-007.34x8j and 34x8j1 supplements](research/foundations-rebuild/joint-integral-observations.md) use the following standard results.
+The [AP-007.34x8j through 34x8j2 supplements](research/foundations-rebuild/joint-integral-observations.md) use the following standard results.
 
 - M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Chapter 10, for the Artin–Rees lemma. The needed ideal containment is proved directly in 34x8j, §5. Poisson summation in §9 is the ordinary lattice formula for a Gaussian times a polynomial.
-- J. W. S. Cassels, *Rational Quadratic Forms*, for Meyer's theorem on indefinite rational forms. It is used in 34x8j1, §3 only for the bound on the number of auxiliary coordinates. The two-system optimization does not need it.
+- J. W. S. Cassels, *Rational Quadratic Forms*, for Meyer's theorem on indefinite rational forms. It is used in 34x8j1, §3 only for the bound on the number of auxiliary coordinates. The two-system optimization in that paper does not need it. In 34x8j2, §11, Meyer’s theorem bounds the difference of the real and rational Witt indices by two. The four-copy calculation uses Lagrange’s four-square theorem and the multiplicative quaternion norm.
 - L. Mirsky, “Symmetric gauge functions and unitarily invariant norms”, *Quarterly Journal of Mathematics* **11** (1960), 50–59. The singular value difference inequality used in 34x8j1, §18 is proved there in the research note via symmetric dilations.
+- S. Basu, R. Pollack and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition, Chapter 14, for real quantifier elimination. It gives the finite search statement for algebraic inputs at the end of 34x8j2, §14. The section and determinant formulas use linear algebra directly.
