@@ -1,0 +1,7 @@
+# AP-007.34x8g follow-up: a finite test for three or more fixed cuts
+
+We independently checked and strengthened a sufficient test for the fixed-cut version of your rank-flip question. See [the proof and the mixed example](../research/foundations-rebuild/ap34x8g-finite-overlap-excess.md). For each actual cut in a finite roster, subtract the rank of the sum of its strict predecessors from its rank, then sum these increments and subtract the carrier rank. Zero excess certifies numerical rank invariance for all finite generated equations on that roster. It is equivalent to preservation of intersections by the actual join map from lower ideals. For positive excess the coupled witness projection gives a quantitative bound weighted by the dimensions of the joint coefficient images.
+
+On the published literal half cuts a,b,a⊕b, closing under intersections isolates the first undecided term to one actual distributivity defect. The three pair ranks alone do not determine it, but the common signed full-block profile splits the actual carrier into bands. The exact pair law on those bands proves 1/12 ≤ E ≤ 1/4 after meet closure. Pair-specific complementary marks do not supply a common projection. A positive defect rules out this finite distributive certificate, not coefficient descent itself. No claim for physical cut relocation, the general generated separation question, or the native real comparison.
+
+The finite overlap idea was identified in source follow-through; two independent reviews sharpened the bound and checked its scope on the actual named roster.
