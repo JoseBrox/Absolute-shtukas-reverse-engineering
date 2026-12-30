@@ -1,0 +1,43 @@
+# Fixed-prime positive control on the native named port
+
+This strengthens the [direct-use diagnostic](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a0a209f5716c8eee03d921f39b2a6107b6e03e59/research/foundations-rebuild/native-or3-direct-prime-sum-witt-obstruction.md) on the same fixtures, without identifying a new global signed height. It is the pinned **fixed-prime local** bound, not a summand of the declared global rough prime-sum theorem.
+
+## One actual scalar actor
+
+At the inert place over \(7\) of one chosen \(\mathbf Q(i)\) family, use the Unit integer-coordinate frame. [The source Frobenius lemma](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Lift/DigitPoint/LocalFrame.lean#L90-L101) gives the identity permutation on Unit over any residue point; no \(\mathcal O_K\to\mathbf Z_7\) launch map is needed for this particular fixed-prime lemma. Take two independent uniform records from the old \(\mathbf Z/7^4\) scalar factors and write their least representatives as \(k_0,k_1\). On their product the actual integer actor
+\[
+ V=k_0+7^4k_1
+\]
+is uniform mod \(7^8\), by a bijection of finite sets. This uses exactly two independent factors, not two copies conditioned to be equal. It is a scalar record: on the held physical \(Y_{23}\) port insert \(Vx\) on the same original tag with coefficient one, or use the common stable OR3 word \(e_5\) and its raw index-5 reading. A choice of \(x\) of additive order \(7^8\) in the top, or in any positive cut's depth-eight module, is possible by the calibrated positive length of \(7^7E_8\). The raw stable or held coordinate reads the scalar record; this is not a reading by the six designated hidden detectors.
+
+Let \(I=(1,3/2]\), \(J=7I\), and use count \(f=2\) on \(I\cup J\) and zero off. Its count profile splits as \(a_0,a_1\), one band each, **both** digit positions \(j=0,1\) in each band. For [the fixed-prime theorem](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Zeta/FixedPrime/Main.lean#L213-L229) take \(n=2,\ w=1,\ r=6\), top \(21/2\), and band starts \(1,7\). The required uniform modulus is \(7^{2n(w+1)}=7^8\), the support condition is within the two separate factor-seven windows, and \(r=nw+2n\).
+
+Put \(y_i=\mathrm{digitPoint}(a_i,V)\) and \(u=\mathrm{digitPoint}(\mathrm{digitStaircase}(f,r),V)\) in the same source. The [local correlation and staircase formulas](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Zeta/ExplicitFormula/LocalPrimeSide.lean#L20-L46) give local prime contribution \(4|I|=2\) and staircase mass \((6+5)(|I|+|J|)=44\). Thus
+\[
+ \beta_7(y_0,u)+\beta_7(y_1,u)\ge46,\qquad
+ \langle y_0,u\rangle+\langle y_1,u\rangle=44 .
+\]
+The second equality is the [generic full-norm profile identity](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Lift/FullNorm/Rules.lean#L318-L337); the same profiles fit the smaller uniform modulus \(7^4\), which is a projection of the uniform \(7^8\) record. The [single-profile lower bound](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Zeta/FixedPrime/Main.lean#L178-L187) already detects the positive contribution on the lower band: \(\beta_7(y_0,u)\ge15/2\), whereas \(\langle y_0,u\rangle=11/2\). The excess is at least \(2\) on that individual point. Neither inequality subtracts \(\beta_7(y_0\mathbin{\dot+}y_1\mathbin{\dot+}o,u)\); do not infer a positive net gain in the near-height subtraction lemma.
+
+On the same random scalar record, the conditions \(V\equiv30\) and \(V\equiv37\bmod49\) give the old actual Witt coefficient power test at the held or stable raw coordinate. They are nonempty equal-measure cylinders. The two cubes have coefficients \(1\) and \(36\) modulo 49, respectively. The level test and fixed-prime input use the same integer actor, not separately selected matching marginal laws.
+
+There is also an exact local/generic disagreement on the two original source points alone. With origin \(t=1\), \(\gamma=1_I\), digit multisets \([0,0]\) and \([1,1]\), and bounding multiset \([0,0,1,1]\), the [fixed-period transport](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Zeta/FixedPrime/PairingPeriodic.lean#L148-L184) uses the uniform \(7^4\) projection and gives \(\beta_7(a,y_0)=\beta_7(a,y_1)\) for every first argument \(a\). The profile bound is \(\gamma(\mu)\le\mu\) for \(\mu>1\). In particular setting each first argument to itself in turn gives
+\[
+  \beta_7(y_0,y_1)=\beta_7(y_1,y_0)=2\log(3/2),
+  \qquad \langle y_0,y_1\rangle=0 .
+\]
+This uses the self-pair identity and same-right transport, not any symmetry of the local pairing.
+
+## The same point also enters a genuine Witt-height lemma
+
+Use the same cone \(X\) and its same \(y_0\), not a newly selected degree family or a different scalar draw. The [HeightScales structure](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/WittVanishing/DigitHeight/OrdersOfMagnitude.lean#L20-L27) extends an existing cone. At \(n=2\) take \(L=2^{32}\), \(J_*=L^{2^{22}}\), and \(U=L^{1024}\). Then \(L\ge2000\), \(\log[\mathbf Q(i):\mathbf Q]\le L\), and \(\log J_*=2^{22}\cdot32\log2<L\), so the structure exists over the same \(X\); the choice does not require the coefficient place to be large. The uniform modulus of \(V\) gives full norm in the profile \(\mathrm{window}\ 2\ (1/2)\ (3/2)\), since this lies in the single factor-seven window starting at \(1/2\). Thus the *same* integer-valued \(V\) is a [DigitUniformTuple](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/WittVanishing/DigitHeight/DigitUniformTuple.lean#L22-L28). Its house is at most \(7^8-1<U^3\), more than enough for the stated logarithmic house ball.
+
+The [small-integer estimate used on the Witt-height route](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/WittVanishing/DigitHeight/SmallIntegers.lean#L34-L59) applies at \(j=2,l=1\). Its output point is precisely \(y_0\) and it gives \(H_{\Lambda_*}(y_0)\le2J_*/U^{29}\) at the paper's single specified scale \(\Lambda_*=U^{32}J_*\). This estimate uses auxiliary independent noise internally; it does not change the supplied actor \(V\) or make every internal witness a function of the old finite packet. It is not a small enough bound to cancel the fixed-prime quantity \(2\), not an all-scale free height, and not a Witt jet or vanishing chain. The local positive pair excess has \(y_0\) in the first position; no converse pairing symmetry is asserted.
+
+## What this does and does not preserve
+
+The scalar-power Rees filtration can be carried through the actual split held port: base change the original chart equations with the successive scalar submodules and use the same physical \(Y_{23}\). The separate/literal quotient is the scalar submodule and its maps are natural for inclusions. This reproduces the local observer before taking the pairing limit, but does not derive the moved scalar submodules from just the old raw cap relations or place the two varying points at the old anchored \(F_w\)'s.
+
+There is an exact reason that identifying both source points with two linear lifts of the raw scalar in a **single** lane does not work. The disjoint profile bands give \(\langle y_0,y_1\rangle=0\) and \(\|y_0\|^2=\|y_1\|^2=2\log(3/2)\). The centered raw lifts of \(a_0'V+b_0'\) and \(a_1'V+b_1'\) into the same nonzero raw word have rank-one Gram and nonzero cross term if \(a'_0a'_1\ne0\); here \(\operatorname{Var}(V)=(7^{16}-1)/12\). This only rules out that direct linear encoding. The actual site-3 tagged vector and its reflected site-2 vector have disjoint raw supports and equal inherited squared norm \(h>0\). Sending them to \(\sqrt{h/(2\log(3/2))}\,y_0\) and \(\sqrt{h/(2\log(3/2))}\,y_1\) thus preserves their two-ray Gram by one common calibration. It does not identify their old anchored \(F_w\)'s with these points, does not identify the raw positions from the local SamePairing, and does not produce a common nonzero \(Y_{23}\) lift. Genuinely nonlinear word phases would be a different construction and require a new same-point identification. The inherited original real frame itself is not changed by the scalar control.
+
+No new Lean compilation or global prime-sum/Witt vanishing assertion.

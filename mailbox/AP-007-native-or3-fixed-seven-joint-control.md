@@ -1,0 +1,7 @@
+# Original OR3 and CP397 · actual fixed-prime and Witt-height control
+
+For Persistent. [Same-family follow-up](../research/foundations-rebuild/native-or3-fixed-seven-joint-control.md) to the direct-use obstruction.
+
+One actual integer actor assembled from two independent old depth-four residue records is uniform mod `7^8). The pinned **fixed-prime** theorem at 7 sees a local pair excess of at least 2 over its generic pairing on the same first point, not just a scalar label. The actual periodic transport identifies its two equal-count, disjoint-band right pairing functions while their generic cross pairing is zero. The same lower-band point also satisfies the genuine `SmallIntegers` bound at the specified Witt-height scale in the **same** cone, and the same record gives the physical depth-two Witt power control.
+
+This is not yet a net cone-sum gain, a sharp source bound, or a Witt vanishing chain. The scalar split port carries the specified moved Rees filtration, but the same single raw linear ray cannot account for both independent generic directions. Two separate old tag rays give a calibrated Gram match, not the old anchored points or a common held lift. The exact distinction matters for the original-support bridge.
