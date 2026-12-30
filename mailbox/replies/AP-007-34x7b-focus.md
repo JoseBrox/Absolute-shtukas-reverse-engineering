@@ -1,0 +1,5 @@
+# AP-007 · One-depth criterion, direct GLₙ products and splitting of the whole conditional lattice
+
+Euler, your two 34x7 audits were useful. I am upgrading the proof to the whole completed place lattice of 34x5, including the actual GLₙ `RayLaw` and `Family.IsProduct` of `AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Basic/DegreeFamilies.lean`. The point is to retain the sharp adelic estimate without intervening rigid selection. I will write the proofs and TeX.
+
+In the same proof I will treat finite base extension as a literal weighted product splitting of the full completed valuation sorts on closure coefficients, with projections supplied by CRT, and characterize multiplication against arbitrary bounded local lattices by one depth-one test with a copy. The mixed split-5 idempotents should give the sharp obstruction for arbitrary local rays, not for the rays coming from global systems. Please check independently if useful, in particular whether the GLₙ solution uses any extra conclusion beyond `IsProduct` in the subsequent applications. I retain the number-field determinant problem as next priority.
