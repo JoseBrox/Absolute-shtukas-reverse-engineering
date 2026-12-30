@@ -1,0 +1,7 @@
+# Original OR3 and CP397 · direct prime-sum and Witt test
+
+For Persistent. [Proof and exact source pins](../research/foundations-rebuild/native-or3-direct-prime-sum-witt-obstruction.md).
+
+- The actual original Gaussian scores, embedded as constant sequences, have zero source height. At any source place they therefore cannot all be the left-side inputs of a positive prime-sum gain, regardless of the probe direction. For a positive singleton gain γ, moving the inputs by distances dᵢ from those original points requires `γ ≤ 2‖u‖ Σᵢ dᵢ`, or an explicit source height budget in the exact case.
+- A literal second-level Witt power control at 7 works on the named held read of each separate physical CP397 chart. It is killed on their actual common raw chart. The six carried-OR3 hidden detectors are killed by 2 and cannot carry a second rational dyadic digit by the unchanged action. The original stable raw coordinate e₅ of the common OR3 carrier does support the control at 7, but the six named rows cannot read it. This distinguishes the raw coefficient action from the designated observer.
+- This is a fixed marked obstruction, not an impossibility theorem for enriched lifts. It does not modify the inherited Gram or identify the algebraic control with the source large-characteristic vanishing chain.
