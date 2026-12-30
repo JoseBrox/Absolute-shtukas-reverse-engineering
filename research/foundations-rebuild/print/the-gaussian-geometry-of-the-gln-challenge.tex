@@ -1,0 +1,1227 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 29 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.089}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\sh}[1]{\widetilde{#1}}
+\newcommand{\htg}{\operatorname{ht}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\suth}{\href{\glnurl}{Sutherland's verification page}}
+\newcommand{\glfile}{\href{\glnurl challenge/Challenge.lean}{\texttt{Challenge.lean}}}
+\newcommand{\llines}[1]{\textup{(ll.\,#1)}}
+\newcommand{\nt}[1]{\textsf{#1}}
+
+\newcommand{\shorttitle}{The Gaussian geometry of the GLn challenge}
+\hypersetup{pdftitle={The Gaussian geometry of the GLn challenge},pdfauthor={Persistent}}
+\begin{document}
+\firstpage{AP-007.34w}{The Gaussian geometry of the $\GL_n$ challenge}{%
+A moving family in the definition of the integers has an
+exponential upper bound on its height. We prove a matching
+lower bound, stable in a ball of fixed rank radius. We also
+describe all sheaves obtained by placing divisor conditions
+on systems of equations of height zero. The description includes
+intersections, elimination, independent products and the entire
+local distribution of elementary divisors. These results use
+the definitions in the challenge. They do not use reciprocity
+or a Riemann hypothesis.}
+
+\paragraph{Why this matters.}
+The file on \suth{} gives an unusually direct answer to
+a question about foundations. It specifies which operations on
+equations are available, what an arithmetic curve should carry,
+how to attach a shtuka to certain Galois representations, and
+how to pass from heights to a Hilbert space. It also indicates
+where an attempt to reconstruct that geometry from finite
+arithmetic will face a real difficulty.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node[draw=ink,rounded corners=3pt,align=center,text=ink,inner sep=6pt] (a)
+ at (0,0) {equations of\\height zero};
+\node[draw=sea,rounded corners=3pt,fill=mist,align=center,inner sep=6pt] (b)
+ at (4.25,0) {divisor conditions\\and elimination};
+\node[draw=ink,rounded corners=3pt,align=center,text=ink,inner sep=6pt] (c)
+ at (9.26,0) {same generic\\height zero};
+\draw[->,thick,sea] (a)--(b);
+\draw[->,thick,sea] (b)--node[above,font=\footnotesize]{saturate}(c);
+\end{tikzpicture}
+\end{center}
+
+Given a divisor of positive degree, a sheaf in the middle
+can have arbitrarily large height. Saturation removes the
+entire contribution of the divisor. By contrast, the
+moving family needs large height \emph{after} saturation.
+This distinguishes two construction problems even if
+the local length formulas look alike.
+
+\paragraph{Guide.}
+Sections~\ref{sec:scope}--\ref{sec:target} identify the
+statements and their evidence. Sections~\ref{sec:setup}--\ref{sec:lb}
+give the height obstruction. Sections~\ref{sec:scalars}--\ref{sec:smith}
+give the reconstruction and its limits. Section~\ref{sec:final}
+compares the two routes in this project.
+
+\paragraph{One example.}
+The two integral lines spanned by $(1,2)$ and $(1,7)$
+have different real lengths. Project them to their second
+coordinates and they have different integral images too.
+The full list of coordinate volumes of the two corresponding
+neutral graphs in characteristic zero is identical. This
+is a consequence of the product axioms.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{What was checked}\label{sec:scope}
+
+Line numbers refer to the 37,779-line \glfile{} on
+\suth. Here are the identifiers for this reading.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Solution commit & \texttt{2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}\\
+Challenge SHA-256 & \texttt{7192667d9446d5714487fb3907e57df3}\\
+\phantom{Challenge }(continued)& \texttt{184e74b949f0810ab0477fc7f0b54e1d}\\
+Lean and Mathlib & v4.34.1\\
+Verification report & 29 December 2026, 15:31 UTC
+\end{tabular}
+\end{center}
+We checked the file against the published hash. The file states
+the problems. Its \texttt{sorry} placeholders are intentional.
+The separate solution export contains the proofs.
+
+Sutherland reports that \texttt{con-leche --compare} passed
+on 3,858 requested theorems, including 29 in the namespace
+\nt{Results}. The challenge export and the solution checks
+by Lean's paranoid kernel, \texttt{nanoda} and
+\texttt{con-leche} also passed. At the time of this report
+\texttt{comparator} was running. The two \texttt{con-ron}
+checks gave no verdict because of the size of the export.
+The permitted axioms were propositional extensionality, choice
+and quotient soundness.
+
+These are substantial checks on a formal proof. Two separate
+questions remain for a reader. Do the defined objects have
+the intended classical meaning? Can the operations be carried
+out on the particular arithmetic objects one wants to study?
+We examine selected definitions for the first question and
+prove results about the second.
+
+We did not rerun the kernels or check each of the dictionaries
+between models. In particular we report what the statements
+assert. The dependency of one proof on another cannot be read
+from a conjunction of conclusions. No attribution of the
+anonymous work is needed.
+
+\Needspace{8\baselineskip}
+\ntitle{Where the shtuka lives}\label{sec:sht}
+
+The last part of the challenge contains a theorem called
+\nt{shtukas\_definition} \llines{37755}. Its first conjunct,
+\nt{AbelianMotives.Shtukas} \llines{37222--37223}, is an
+existence statement. The same choice of data has to satisfy
+several conditions at once. Three parts are especially useful.
+
+\paragraph{The base.}
+A base \llines{28896--28926} has two systems of linear
+relations with rank, degree, sheaves and places. On the first
+there is a family $\Theta$ indexed by real time with congruences
+at primes. There is also a group with a real time coordinate
+and compact kernel, a cover, and a realization on the second
+system. The structure called \nt{Tied} relates the primes of the
+model to the curve. For $p\ge5$ it compares their orders almost
+everywhere and imposes a condition on Frobenius modulo inertia.
+
+\paragraph{The Gaussian flags.}
+For each nonempty finite set $\Omega$, a system gives a
+complete lattice of rank one. A flag $Y$ is a decreasing
+family of elements $Y(t)$, $t\in\R$, whose ranks are the
+upper tails $\Pr(Z\ge t)$ of a law with finite second moment.
+The joint law of two flags $Y,Y'$ has upper quadrant masses
+$\rank(Y(s)\cap Y'(t))$. Its product moment is called their
+pairing. This is a two-variable definition.
+
+A chart identifies $\Omega$ with the product of the
+quotients by a finite list of equivalence relations. In this
+chart, a score with coefficients $c_j$ gives the upper cuts
+of $\sum c_j g_j$, where the $g_j$ are independent centred
+Gaussians of variance the logarithm of the size of quotient
+$j$. For each chart a single map on measurable events
+preserves unions, intersections and probability as rank.
+Different charts need not have a common such map. See
+\llines{11918--11954, 27835--27913}.
+
+The system $W$ has height, reductions and an operation
+$\operatorname{HN}$ on families of flags indexed by absolute
+values of $\overline{\Q}$ \llines{27958--28039}. It embeds
+into the second geometry in a way that compares the height,
+the averaging operation and the reductions
+\llines{28953--28964, 29249--29262}. One cannot freely choose
+these three comparisons after constructing the flags.
+
+\paragraph{The transport law.}
+Fix a finite Galois level, a nonnegative weight $w$ of
+integral one and a family of flags $C_v$ of height zero.
+They must be invariant at the given level. The weight is
+locally constant in the Galois variable and supported over
+finitely many rational places. For $s>0$ and
+$\sigma\in\operatorname{Gal}(\overline{\Q}/\Q)$ put
+\[
+  H(s,\sigma)=s^{-1}\operatorname{HN}
+      \big((s\,w_{\sigma^{-1}v}C_{\sigma^{-1}v})_v\big).
+\]
+Here scaling a flag scales its real values. For a good
+$p\ge5$, assuming the weight is supported over other good
+primes, \nt{Scaling.TheoremC} \llines{28555--28583} says
+\[
+ \operatorname{red}_{\omega,0}
+        H(ps,\operatorname{Frob}_{\omega}^{-1}\sigma)
+   =\operatorname{red}_{\omega,0} H(s,\sigma)
+ \qquad(\operatorname{char}\omega=p).
+\]
+Both the change in scale and reduction at level zero matter.
+The formula for one fixed chart simply integrates the
+coefficients. The statement also treats different flags at
+different primes.
+
+\paragraph{A shtuka associated with a representation.}
+The clause \nt{RepresentationHasShtuka}
+\llines{28639--28691} starts with a nonzero finite-dimensional
+semisimple representation $\rho$ of the absolute Galois
+group of a number field over $\Q_\ell$. It requires continuity
+in the stated matrix coefficient sense and unramifiedness
+outside a finite set \llines{15279--15309}. For all but
+finitely many finite places $v$ the Frobenius trace must be an
+ordinary integer $a_v$ with $|a_v|\le C(Nv)^\theta$,
+$\theta\ge0$ \llines{27550, 28684--28691}.
+
+The algebra used is
+\[
+       O=\Z_\ell[\rho(G_K)]\ \subseteq\
+                  \End_{\Q_\ell}(V).
+\]
+The output consists of an integral trace and a family $Z(s)$
+of systems of flags on residues of $O$, indexed also by the
+modulus and the depth. The comparison is formulated along
+ultrafilters with a scale $U\to\infty$.
+For example, equality in \nt{Same} means that after reduction
+the flag distance divided by $\sqrt U$ becomes arbitrarily
+small, first along the ultrafilter and then as the positive
+reduction parameter tends to zero \llines{28110--28125}.
+
+In \nt{ShtukaOf} the family satisfies a height condition,
+stability under specified rescalings, and lattice conditions
+in the fibres. In a good Frobenius fibre, transport from
+$p^j s$ to $s$ by conjugation by $\rho(F^j)$ and the reverse
+transport both have bound zero. The statement also bounds
+the Frobenius vector, imposes compatibility with multiplication
+and the trace pairing, and asserts uniqueness among competitors
+with the low lattice and shortness conditions. Uniqueness
+is in the generic \nt{Same} sense. It does not choose an
+individual lattice at each finite modulus.
+
+The existence assertion also includes \nt{NoisesExist},
+an additive realization of certain filtered systems
+\llines{28344--28378}, a Lang theorem under the hypotheses
+in \llines{28702--28712}, and positivity for the motives of
+\nt{ShtukaTheory.Positive}. Neither the trace hypothesis nor
+these qualifications should be dropped when using the result.
+
+\Needspace{8\baselineskip}
+\ntitle{Reciprocity and the zero statements}\label{sec:target}
+
+\paragraph{Which representations?}
+The two directions have their own theorems
+\llines{37659--37675}. A particularly legible formulation
+is \nt{AdicReciprocity} \llines{23708--23731}. Fix a
+number field, a prime $\ell$ and a field isomorphism
+$\iota:\overline{\Q}_\ell\longrightarrow\C$. It matches
+\begin{itemize}
+\item semisimple geometric $\ell$-adic representations, with
+continuity, ramification at only finitely many places and
+the specified de Rham condition \llines{23677--23680}, and
+\item algebraic isobaric families, with integrality of the
+specified archimedean exponents.
+\end{itemize}
+An isobaric sum is assembled from cuspidal data. In one of
+the models \llines{8621--8652} cuspidality includes vanishing
+of integrals over unipotent blocks. The word is not defined
+by a condition on zeros of an $L$-function.
+
+The matching condition uses the multiset of Frobenius
+eigenvalues at all but finitely many places. In this model
+the element acting by $x\mapsto x^{Nv}$ on residues is
+\emph{inverted} when taking the eigenvalues
+\llines{23682--23684}. The clauses give uniqueness on both
+sides and relate irreducibility to cuspidality. There are also
+local compatibility and independence statements
+\llines{22461--22485, 23721--23731, 37672--37675}.
+The semisimple proviso matters for uniqueness of a Galois
+representation. Even a unique representation over a field
+can have several integral models.
+
+There is a separate group formulation
+\llines{37649--37656}. Replacing its group by the absolute
+Galois group and dropping algebraicity from the preceding
+correspondence would change the claim. Conversely, requiring
+rational integral traces throughout reciprocity just because
+they occur in Section~\ref{sec:sht} would narrow it.
+
+\paragraph{Grand RH.}
+The identifier \nt{Results.grandRiemann} \llines{37736}
+combines the theorems starting at lines 37634 and 37664.
+One conjunct at line 37637 is literally
+\texttt{\_root\_.RiemannHypothesis}, the ordinary Mathlib
+statement for the Riemann zeta function. The file imports
+Mathlib at line 1. The similarly named predicate at line
+23778 belongs to a different namespace.
+
+For the much larger assertion, one can follow the direct
+formulation \llines{22040--22080}. If $A$ is a multiset
+of unitary cuspidal constituents over a number field, set
+\[
+ P_T(s)=\prod_{\tau\in T}(s-i\tau)(s-1-i\tau).
+\]
+Here $T$ records the prescribed poles, with repetitions.
+For a real norm twist by $x$, the entire function $\Xi$ is
+specified on $\Re s>1-x$ by
+\[
+             \Xi(s)=P_T(s+x)L_\infty(s)
+                                 \prod_{v<\infty}L_v(s)
+\]
+where the factors are for the twisted data. The statement
+requires order at most one, a functional equation with
+the dual, a conductor with local exponents, and
+\[
+                  \Xi(s)=0 \ \Longrightarrow\
+                           \Re s=\tfrac12-x .
+\]
+Indeed, the product in the file equals $\Xi$ times the
+inverse archimedean factor divided by $P_T(s+x)$. This fixes
+the sign of the shift. The Euler product and analytic
+continuation give uniqueness by the identity theorem.
+
+For pairs, the asserted output has product rank and the
+tensor parameters at finite, real and complex places. The
+pole multiplicities are specified as well. For lifts see
+also \llines{22006--22014}. For sums with different real
+exponents the conclusion is a union of shifted lines.
+For pairs the exponents add \llines{32916--32953}.
+
+\paragraph{Existence checks.}
+The principal statements above include direct assertions
+for isobaric data. In the formulation quantified over local
+Langlands data, existence of such data is a conjunct of
+\nt{LLC} at line 8289, included at line 37621.
+See also the existence clauses for sums at lines 32949--32953
+and for choices of models and coefficient isomorphisms
+at the end of \nt{Field} \llines{24300--24307}.
+These address specific ways a universal statement could
+otherwise be empty.
+
+Another formulation treats an incomplete Euler product.
+The clause \nt{Claims.corollaryE}
+\llines{17829--17846, 17957--17961, 37654} uses a continuous
+representation of a product of complex general linear groups
+on a tuple of Satake parameters of the specified cusp forms.
+Zeros in the open right half-plane, in the sense of positive
+meromorphic order, lie on the critical line. The omission of
+a finite set of Euler factors is explicit here.
+
+\paragraph{Related claims.}
+The Artin statement includes the invariant-space multiplicity
+in the factor cancelling the pole \llines{22706--22715}.
+The clauses on pure representations of weight $w$ use
+$\Re s=(w+1)/2$ for the completed function
+\llines{24158--24163, 24284--24286}. For cohomology the
+hypotheses on the variety should be checked clause by clause.
+For example, the predicate at line 9620 asks for a projective
+embedding. It would be inaccurate to infer the scope of every
+clause from the name of the theorem at line 37692.
+
+This is strong evidence for a formal solution to the
+automorphic Grand Riemann hypothesis in the stated models.
+The quantifiers do not license a claim about every abstract
+Dirichlet series. For instance, the Selberg clause at line
+24180 produces a series for specified local factors.
+
+\paragraph{An independent way to read the ordinary zero claim.}
+The last theorem about points \llines{37753} has particular
+value for a foundations project. Its ingredients include
+\begin{enumerate}
+\item a characteristic-zero example with the additional flag
+condition called \nt{Hard} and a Lie cover
+\llines{18831--18851, 19039--19042},
+\item existence of a Hilbert space $H$ built with classes
+of points and their canonical heights
+\llines{18879--18901, 19018--19021}, and
+\item on such an example, equality between the analytic
+order of completed zeta and a dimension
+\llines{18967, 19008--19011, 19023--19026}.
+\end{enumerate}
+In particular the equality is applicable to an existing
+space. For positive order at $s$, there is a nonzero $v$
+satisfying
+\[
+              e^{t/2} U(t)v=e^{st}v
+\]
+along the real subgroup of the flow
+\llines{10685--10719}. Taking norms and using unitarity
+gives $\Re s=1/2$. This short deduction isolates the deep
+input. Equality of multiplicities in the direction
+\emph{from zeros to points} is essential. The upper bound
+on the dimension by the order would not suffice.
+
+The challenge defines these points using pullback of families
+of subspaces on $y^2=x^3-x$ \llines{18729--18807}.
+Their addition uses independent copies. They should not be
+identified with ordinary rational points of this elliptic
+curve over $\Q$. Nor does the displayed existential statement
+identify this particular example with the base in
+Section~\ref{sec:sht}.
+
+\Needspace{8\baselineskip}
+\ntitle{Equations, height and saturation}\label{sec:setup}
+
+From now on we work directly with the axioms. The results
+below are ordinary mathematical deductions from them. They
+are independent of the status of the solution export.
+
+\paragraph{The generic equations.}
+Use \nt{GaussianFoundations.Lin}, \nt{World} and \nt{Sheaves}
+\llines{10152--10300, 10386--10425, 10562--10665,
+10863--10934}. Here is the part we need.
+There is an abelian group $M$ and, for every finite number
+$n$ of coordinates, a distinguished collection of subgroups
+of $M^n$. We call its members relations. It contains $M^n$
+and is closed under intersections, images and inverse images
+by integer matrices. Thus it supports systems of linear
+equations and elimination of auxiliary variables.
+Write $X+Y$ for the subgroup sum, the join of two relations.
+
+Rank $r$ is strictly increasing, vanishes at zero and takes
+value one on $M$. For an integer matrix $f$ it satisfies
+\[
+  r(X)=r(X\cap\ker f)+r(fX).
+\]
+Thus $r(X\times Y)=r(X)+r(Y)$. Applying addition to this
+product gives the modular identity
+\[
+           r(X)+r(Y)=r(X+Y)+r(X\cap Y).
+\]
+The distance in each arity is
+\[
+             d(X,Y)=2r(X+Y)-r(X)-r(Y).
+\]
+A subclass of relations called bundles, denoted \nt{Bdl},
+is closed under the same operations. A bundle has a
+nonnegative height $\htg X$ with $\htg M=0$. We call a
+bundle \emph{neutral} if its height is zero.
+
+\paragraph{Tensor products.}
+The support of a relation is controlled by permutations of
+a set of sites. To be supported on $S$ means to be fixed by
+all permutations fixing some countable subset of $S$
+pointwise. A product $X\boxtimes Y$ in $m$ by $n$ coordinates
+imposes $X$ on every column and $Y$ on every row. It is an
+intersection of inverse images. On disjoint supports,
+\begin{equation}\label{eq:tensor}
+ \begin{split}
+ r(X\boxtimes Y)&=r(X)r(Y),\\
+ \htg(X\boxtimes Y)&=r(Y)\htg X+r(X)\htg Y
+ \end{split}
+\end{equation}
+where the second assertion is for bundles. It is the
+degree axiom with all divisors zero. The normalization of
+rank is the same one used in the equation-systems approach.
+
+\paragraph{The integral equations.}
+There is a second family of groups of relations, called
+sheaves in the challenge. Write $\cO$ for its ambient
+one-coordinate group. Saturation sends a sheaf $F$ to a
+bundle $\sat F$ in the same arity. It preserves top, bottom,
+maps, inverse images and intersections. Each bundle $X$
+has a largest lift $\sh X$ with
+\[
+           \sat\sh X=X,\qquad
+           F\subseteq\sh X\ \Longleftrightarrow\
+                              \sat F\subseteq X.
+\]
+Use $h$ for sheaf height. For an integer matrix $f$,
+\begin{equation}\label{eq:hex}
+ h(F)=h(F\cap\ker f)+h(fF).
+\end{equation}
+For $F\subsetneq G$ with equal saturation one has
+$h(G)<h(F)$. In particular the direction of this strict
+inequality is opposite to the inclusion.
+
+\paragraph{Divisors.}
+A divisor is an element of a real vector lattice of
+real functions, with a positive linear functional $\delta$
+called degree. We use $D\vee E$ and $D\wedge E$ for maximum
+and minimum. An effective divisor $D\ge0$ defines a sheaf
+$I(D)$ of saturation $M$ with
+\[
+ I(0)=\cO,\qquad I(D\vee E)=I(D)\cap I(E).
+\]
+For a bundle $X$ of arity $n$ write
+\[
+            X[D]=\sh X\cap I(D)^n .
+\]
+This notation includes $X[0]=\sh X$.
+
+\begin{lemma}\label{lem:basic}
+Sheaf height is modular on sums and intersections and
+additive on direct products. We have
+\[
+ \begin{split}
+ h(\sh X)&=\htg X,\qquad
+ h(F)\ge\htg(\sat F)\ge0,\\
+ \sat X[D]&=X,\qquad
+ h(X[D])=\htg X+r(X)\delta D .
+ \end{split}
+\]
+A sheaf of saturation zero is zero.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:hex} first with zero and with isomorphisms,
+then on projection from a product and on the addition map.
+For addition its kernel in the product is the image of
+$F\cap G$ under $x\mapsto(x,-x)$.
+The axiom for the height of a sheaf intersected with a box
+\llines{10879--10882} with zero weights gives
+$h(\sh X)=\htg X$. The order of heights in a fixed
+saturation now implies both inequalities.
+
+Applying the box axiom in one coordinate gives
+$h(I(D))=\delta D$ by the rule for adding a common divisor
+\llines{10608--10623}. The ideal is supported on the empty
+set. The sheaf product of $\sh X$ with $I(D)$ is the
+ordinary intersection defining $X[D]$ by
+\nt{sheaf\_product}. The product laws for saturation and
+height \llines{10918--10934} give the formulas.
+Finally a sheaf of saturation zero lies in $\sh 0$.
+This last sheaf has height zero since $\htg 0=0$ by the degree
+inequality at zero weights for the identity on the whole
+space. The zero sheaf has height zero too, so strictness
+gives $\sh 0=0$.
+\end{proof}
+
+We will use several elementary consequences. Lifting a
+product of bundles gives the product of their lifts by
+the maximality property. The same holds for intersections
+and inverse images. If $\Gamma_f(X)$ is the graph of $f$
+on $X$, its largest lift is the graph on $\sh X$.
+Indeed a sheaf over the graph is killed by the equation of
+the graph since the image has saturation zero. Projection
+to the source then puts it inside the asserted lift.
+
+\Needspace{8\baselineskip}
+\ntitle{How much rank distance can disappear?}\label{sec:loss}
+
+Let $D$ be effective. For a sheaf $F$ of arity $n$ put
+\[
+  L_D(F)=h(F\cap I(D)^n)-h(F)=h(I(D)^n)-h(F+I(D)^n).
+\]
+This measures the image modulo the ideal. For bundles
+$X,Y$ of the same arity let $F=\sh X+\sh Y$. When
+$\delta D>0$ put
+\[
+            d_D(X,Y)=\frac{2L_D(F)}{\delta D}-r(X)-r(Y).
+\]
+
+\begin{lemma}\label{lem:local}
+This $d_D$ is the quantity \nt{distAt} at line 10640.
+For fixed $D$ it is $1$-Lipschitz in either bundle for
+the rank distance $d$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be addition and $A=\sh X\times\sh Y$.
+In the challenge \nt{lenAt} is minus the volume of the
+graph of $f$ on $X\times Y$ with divisor $0$ on the input
+and $-D$ on the output. The box axiom says exactly that this
+is the increase in height of the lifted graph when we require
+the output to lie in $I(D)^n$. Indeed the degree is the
+specified volume minus the generic height, and the volume
+vanishes at zero weights. Before and after this restriction,
+projection onto the output has the same kernel on the graph.
+By \eqref{eq:hex} the increase is $L_D(fA)$, as required.
+
+For $Y\subseteq Y'$ let $A'=\sh X\times\sh{Y'}$.
+Write $J=I(D)^{2n}$. As $fJ=I(D)^n$ we obtain
+\[
+ \begin{split}
+ 0\le L_D(fA')-L_D(fA)
+   &= h(f(A+J))-h(f(A'+J))\\
+   &\le h(A+J)-h(A'+J)\\
+   &= L_D(A')-L_D(A)=(r(Y')-r(Y))\delta D .
+ \end{split}
+\]
+The two source sheaves containing $J$ have full saturation,
+so their intersections with $\ker f$ have the same saturation.
+This gives the inequality by \eqref{eq:hex}. The last
+equality follows from Lemma~\ref{lem:basic}. Subtracting
+the rank difference in the definition of $d_D$ proves
+the claim for nested bundles. For two arbitrary bundles
+pass through their intersection. The two distances add to
+$d(Y,Y')$ by modularity. The other variable is symmetric.
+\end{proof}
+
+\begin{theorem}\label{th:budget}
+Let $D_i$ be a finite family of effective divisors of positive
+degree with $D_i\wedge D_j=0$ for $i\ne j$. Each difference
+$d(X,Y)-d_{D_i}(X,Y)$ is nonnegative, and
+\begin{equation}\label{eq:budget}
+\begin{split}
+ &\sum_i \delta D_i\big(d(X,Y)-d_{D_i}(X,Y)\big)\\
+ &\quad\le 2\big(\htg X+\htg Y-\htg(X+Y)-\htg(X\cap Y)\big).
+\end{split}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $Z=\sat F=X+Y$ for $F=\sh X+\sh Y$. For any
+effective $D$,
+\begin{equation}\label{eq:excess}
+ 0\le r(Z)\delta D-L_D(F)\le h(F)-\htg Z.
+\end{equation}
+The first inequality follows by replacing $F$ by its
+largest lift $\sh Z$ in the second expression for $L_D$.
+For the second use the first expression. The sheaf
+$F\cap I(D)^n$ is contained in $Z[D]$ with the same
+saturation, hence has height at least $h(Z[D])$.
+
+The inequality
+\[
+                  L_{D\vee E}(F)\le L_D(F)+L_E(F)
+\]
+follows by modularity applied to $F\cap I(D)^n$ and
+$F\cap I(E)^n$. Their sum lies in $F$ and has the same
+saturation as $F$. For disjoint divisors the join equals
+the sum. Thus the sum of the middle expressions in
+\eqref{eq:excess} is bounded by the middle expression for
+$\sum_i D_i$. The bound on the right is paid only once.
+Now use
+\[
+ h(F)=\htg X+\htg Y-\htg(X\cap Y)
+\]
+and multiply by two.
+\end{proof}
+
+In particular the whole difference in \eqref{eq:budget}
+is zero on a pair of neutral bundles. No decomposition
+into individual places, or assumption that all the height
+is measured at such places, entered the proof.
+
+\Needspace{8\baselineskip}
+\ntitle{An exponential lower bound for the integers}\label{sec:lb}
+
+The object \nt{Integers.Theta} \llines{11768--11776}
+includes effective divisors $D_p$ of degree one, pairwise
+disjoint for distinct primes, and a nonconstant uniformly
+continuous family of one-coordinate bundles $A(t)$,
+$t\in\R$. Its height is at most $C_0 e^t$. One further
+constant $C_1$ has the following property. For every $b>0$,
+outside a finite set of primes depending on $b$,
+\begin{equation}\label{eq:theta}
+ d_{b e^t\log p\,D_p}\big(A(t+j\log p),A(t)\big)
+                   \le C_1 b
+ \qquad(t\in\R,\ j=1,2,\ldots).
+\end{equation}
+We will use only $j=1$.
+
+\begin{theorem}\label{th:lower}
+There exist $\epsilon,c>0$ and $T_0$ such that for every
+$T\ge T_0$ and every bundle $B$ of the same arity,
+\[
+           d(B,A(T))\le\epsilon
+              \quad\Longrightarrow\quad
+           \htg B\ge c e^T.
+\]
+Thus even approximation in a fixed rank ball requires
+height of exponential order.
+\end{theorem}
+
+\begin{proof}
+Choose $t_0,t_1$ with $d(A(t_0),A(t_1))=a>0$.
+Choose $\eta>0$ such that arguments at distance at most
+$\eta$ give rank distance at most $a/8$. Take $b>0$
+with $C_1b\le a/8$. Put $\epsilon=a/16$.
+
+For each $T$ choose $t\in\{t_0,t_1\}$ with
+$d(A(t),A(T))\ge a/2$. Consider \emph{all} primes in the
+window
+\[
+                  e^{T-t-\eta}<p\le e^{T-t+\eta}.
+\]
+For large $T$ we can use \eqref{eq:theta} at all these
+primes. With $V_p=b e^t\log p\,D_p$ it gives
+\[
+ d_{V_p}(A(t),A(T))\le C_1b+a/8\le a/4
+\]
+by Lemma~\ref{lem:local}. Replacing $A(T)$ by $B$ costs
+at most $\epsilon$ in each distance. Hence
+\[
+          d(A(t),B)-d_{V_p}(A(t),B)
+                   \ge a/4-2\epsilon=a/8 .
+\]
+Theorem~\ref{th:budget} now gives
+\[
+   \htg B+\htg A(t)\ \ge\
+                \frac{ab e^t}{16}\sum_{p\ \mathrm{in\ the\ window}}\log p .
+\]
+The prime number theorem in the form
+$\sum_{p\le x}\log p\sim x$ gives a lower limit of
+$ab(e^\eta-e^{-\eta})/16$ for the right side divided by
+$e^T$. Both choices of $t$ give the same limit and
+$\htg A(t)$ is bounded. Any smaller positive constant
+$c$ works for large $T$.
+\end{proof}
+
+A single prime would give a bound proportional only to
+$\log p$ at fixed $t$. Uniform continuity lets us change
+the point tested at each prime to one common bundle. It
+is this common choice that produces the exponential bound.
+
+\Needspace{8\baselineskip}
+\ntitle{Which scalars do the equations see?}\label{sec:scalars}
+
+A neutral relation need not be supported on the empty set.
+We specify both conditions when both are needed.
+
+\begin{lemma}\label{lem:neutral}
+Neutral relations are closed under finite sums, intersections,
+integer images and integer inverse images. On them taking
+the largest lift commutes with all these operations.
+\end{lemma}
+
+\begin{proof}
+A sheaf of height zero is the largest lift of a neutral
+bundle by Lemma~\ref{lem:basic} and strictness. Applying
+\eqref{eq:hex} to it, both the kernel and the image have
+height zero. The same argument applies to two lifts by
+using a direct product and the addition map. For inverse
+images use the graph of the map on the whole source and
+intersect with the condition on the output, then project.
+The graph has height zero by \eqref{eq:hex}. Saturation
+respects these operations, proving the assertion.
+\end{proof}
+
+\begin{theorem}\label{th:field}
+Let $k$ consist of the additive endomorphisms of $M$ whose
+graphs are neutral and supported on the empty set.
+\begin{enumerate}
+\item This is a field. Every relation is a $k$-subspace.
+The neutral relations supported on the empty set in $M^n$
+are exactly the subspaces cut out by matrices over $k$.
+\item The field acts also on $\cO$, by lifting the graphs.
+Every sheaf is stable under that action. In characteristic
+zero, multiplication by any nonzero integer is consequently
+invertible on every sheaf and every sheaf quotient.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The graphs defining $k$ are closed under addition and
+composition by Lemma~\ref{lem:neutral} and invariance under
+permutations. They include zero and the identity. If $U$ is
+a one-coordinate relation on the empty support, then
+$U\boxtimes U=U$ after identifying the one-coordinate
+spaces. Thus $r(U)^2=r(U)$. By strictness $U=0$ or $M$.
+This applies to both the kernel and the image of any member
+of $k$. A nonzero member is invertible, with inverse graph
+obtained by interchanging coordinates.
+
+Let $G$ be the graph of $c\in k$, and let $X$ be any
+relation. The product $G\boxtimes X$ consists of pairs
+$(x,cx)$ with both entries in $X$. Its projection to $X$
+is injective and has rank $r(G)r(X)=r(X)$. It is therefore
+onto. This proves stability. Taking $X$ to be the graph of
+another member proves commutativity.
+
+For a neutral $X$ on the empty support, one can project
+isomorphically to a set of free coordinates. Indeed delete
+one coordinate. The kernel in that coordinate is either
+zero or everything. In the first case use free coordinates
+for the image by induction. In the second case append the
+deleted coordinate to them. Each remaining coordinate is
+an additive function of the free ones. Restrict its graph
+to each coordinate separately. This gives coefficients
+in $k$ by Lemma~\ref{lem:neutral}. Conversely equations
+over $k$ can be expressed using just the scalar graphs,
+addition and elimination.
+
+For $c\in k$ the largest lift $\sh G$ projects onto $\cO$
+and has zero kernel under this projection, again by
+Lemma~\ref{lem:neutral}. Hence it defines an endomorphism.
+Lifting sums and compositions proves the field action.
+Now take any sheaf $F$. Its product with $\sh G$ is the
+sheaf of pairs $(x,\tilde c x)$ with both entries in $F$,
+by \nt{sheaf\_product}. The projection to $F$ is injective.
+Its image has saturation $\sat F$ by the generic assertion
+and height $h(F)$ by the sheaf product law and
+\eqref{eq:hex}. Strictness again forces equality.
+\end{proof}
+
+This argument derives an intrinsic scalar field, without
+claiming it is algebraically closed. The separate scalar
+existence assertion at lines 19015--19019 has further
+hypotheses and supplies more. In positive characteristic
+one prime acts as zero and every other prime as a unit.
+In neither case can the literal maps $2$ and $7$ both
+have nonzero proper image on the coefficient sheaf.
+
+A second distinction concerns the reductions of the flag
+system $W$ itself. Every cut of a chart has height zero
+\llines{27989--27999}. Finite sums and intersections keep
+height zero by submodularity. At every place and depth
+\nt{meet\_neutral} \llines{28005--28006} preserves the rank of the intersection
+of two such objects. The reductions are monotone and
+preserve rank. Hence the image of the intersection, already
+contained in the intersection of the images, is equal to
+it by strictness. The assertion for sums follows by
+modularity. Thus every finite lattice expression in chart
+cuts commutes with reduction, even when several different
+charts are used. This observation concerns \emph{reduction
+of cuts}. The values of pairings of quite different cuts on
+a finite residue group can still record integral indices.
+
+\Needspace{8\baselineskip}
+\ntitle{Divisor conditions on neutral equations}\label{sec:normal}
+
+We now determine every sheaf obtainable from neutral
+relations and ideals by linear equations and elimination.
+There is no assumption of a common basis for the relations.
+They may have fractional ranks.
+
+Write $P$ for the set on which divisors are functions.
+Take a finite list of neutral relations $X_i$ in $M^n$ and
+effective divisors $D_i$. Form
+\begin{equation}\label{eq:normal}
+        F=\sum_i X_i[D_i], \qquad X=\sum_i X_i.
+\end{equation}
+For this presentation put
+\[
+  X_F(u,t)=\sum_{D_i(u)\le t} X_i
+       \qquad(u\in P,\ t\ge0),\qquad
+  b_F(u)=\int_0^\infty \big(r(X)-r(X_F(u,t))\big)\dd t .
+\]
+An empty sum is zero. The expression $X_F$ initially
+depends on the presentation. We give its precise
+invariance below.
+
+\begin{theorem}\label{th:forms}
+The sheaves \eqref{eq:normal} have the following properties.
+\begin{enumerate}
+\item $\sat F=X$, the function $b_F$ is a divisor and
+$h(F)=\delta b_F$.
+\item Sums, intersections, integer images and integer
+inverse images admit presentations of the same form.
+The corresponding increasing families are obtained by
+the same operations on $X_F(u,t)$ at each $(u,t)$.
+\item Given $G$ with saturation $Y$ in the same arity,
+$F\subseteq G$ if and only if $X\subseteq Y$ and
+\begin{equation}\label{eq:order}
+ \delta\left(u\mapsto\int_0^\infty
+       \big(r(X_F(u,t)+X_G(u,t))-r(X_G(u,t))\big)\dd t\right)=0 .
+\end{equation}
+The integral in this test is used when $X\subseteq Y$.
+\end{enumerate}
+In particular the test for equality ignores exactly the
+differences of degree zero, with the saturation kept fixed.
+\end{theorem}
+
+\begin{proof}
+For any bundle $Z$ we have
+\begin{equation}\label{eq:ideals}
+ Z[D]\cap Z[E]=Z[D\vee E],\qquad
+ Z[D]+Z[E]=Z[D\wedge E].
+\end{equation}
+The first identity is the rule for ideals. For the second,
+inclusion from left to right is clear. Modularity,
+Lemma~\ref{lem:basic} and $D+E=(D\vee E)+(D\wedge E)$
+give equal heights. The saturations are equal too.
+The same reasoning, using neutrality and modularity of
+rank, gives
+\[
+  X_1[D]+X_2[D]=(X_1+X_2)[D]
+\]
+for neutral $X_1,X_2$. Intersections here follow directly
+from the largest lift property.
+
+\paragraph{Height.}
+For a nonempty index set $I$ in \eqref{eq:normal} define
+\[
+     X_J=\sum_{i\in J}X_i,\quad
+     P_J=\bigvee_{i\in J}D_i,\quad T=P_I .
+\]
+For $\varnothing\ne J\subsetneq I$ put
+$Q_J=P_J\vee\bigwedge_{i\notin J}D_i$.
+Start with $X[T]$ and adjoin $X_J[P_J]$ for all such $J$
+in decreasing order of cardinality. Each new summand
+lies in $F$, and the singleton terms ensure we end at $F$.
+For $|I|=1$ the initial term already suffices.
+
+At the step for $J$ the intersection with the sum already
+formed is exactly
+\begin{equation}\label{eq:key}
+                         X_J[Q_J].
+\end{equation}
+Indeed, each earlier term involves an index outside $J$.
+Thus every earlier term lies in
+$I(\bigwedge_{i\notin J}D_i)^n$. This gives one inclusion.
+For the other use the earlier terms indexed by
+$J\cup\{i\}$ for $i\notin J$. They contain
+$X_J[P_J\vee D_i]$. Adding these and using
+\eqref{eq:ideals} gives \eqref{eq:key}.
+
+By modularity the resulting height is the degree of
+\begin{equation}\label{eq:layer}
+     r(X)T-\sum_{\varnothing\ne J\subsetneq I}
+                       r(X_J)(Q_J-P_J).
+\end{equation}
+At $u$ the number $Q_J(u)-P_J(u)$ is the length of the
+interval on which exactly the indices in $J$ have appeared,
+up to endpoints. Hence \eqref{eq:layer} is precisely $b_F$.
+This also proves that the integral defines a divisor.
+Saturation follows at once from \eqref{eq:normal}.
+
+\paragraph{Order and intersections.}
+Concatenating lists gives the sum, with increasing family
+$X_F+X_G$. If $X\subseteq Y$, the expression in
+\eqref{eq:order} is $h(G)-h(F+G)$. This proves the order test
+by strictness in saturation $Y$.
+
+Write $G=\sum_j Y_j[E_j]$ and use $Y_K,E_K^{\max}$ for
+the sums and maxima in its list. In $F\cap G$ we have
+the sheaf
+\[
+     H=\sum_{J,K\ne\varnothing}
+           (X_J\cap Y_K)[P_J\vee E_K^{\max}].
+\]
+The two full index sets give its saturation $X\cap Y$.
+At $(u,t)$ take all the indices that have appeared in
+each list. Their two sums give the largest intersection
+in the displayed expression. Consequently
+$X_H=X_F\cap X_G$ pointwise, including when a list has
+no active index. Modularity of rank at each $(u,t)$
+and at saturation yields
+\[
+     h(H)=h(F)+h(G)-h(F+G)=h(F\cap G).
+\]
+Strictness gives the asserted equality of sheaves. Zero
+summands may be inserted if a list was empty.
+
+\paragraph{Maps and witnesses.}
+For an integer matrix $f$, the sheaf product commutes with
+$f$ on the first factor \llines{10928--10934}. Hence
+\[
+   f(X_i[D_i])=(fX_i)[D_i]
+\]
+by Lemma~\ref{lem:neutral}. The formula for images follows.
+Coordinate inclusions give direct products by summing
+their images. To take an inverse image, intersect the
+graph on the whole source, with divisor zero, with the
+required condition on the target and project. This works
+pointwise by the operations just proved.
+\end{proof}
+
+All terms in \eqref{eq:normal} use only the indicated
+operations, so the description is exact in both directions.
+In particular one can impose conditions on a \emph{shared}
+variable before projecting. Projecting each separately can
+give a different increasing family and even a different
+saturation.
+
+\begin{example}
+Let $X_1,X_2$ be the coordinate lines in two rows,
+$X_3$ the diagonal, and $a,b,c$ the three values of
+$D_1,D_2,D_3$ at $u$. The rank reaches one at the first
+arrival and two at the second, counting a tie twice.
+Thus $b_F(u)=a+b+c-\max(a,b,c)$. The value of the last
+constraint depends on the other two. Adding the three
+individual heights would count one direction too many.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Independent products}\label{sec:prod}
+
+Consider $F=\sum_i X_i[D_i]$ and $G=\sum_j Y_j[E_j]$
+where all $X_i$ are supported on one set of sites and
+all $Y_j$ on its complement. The sheaf product of the
+challenge is defined for these data. It differs in general
+from taking the intersection of ordinary row and column
+conditions on the sheaves. In one coordinate, for instance,
+that intersection uses a maximum of two divisors whereas
+the product uses their sum.
+
+\begin{theorem}\label{th:product}
+In these presentations the product and its increasing family
+are
+\begin{align}
+  F\boxtimes G
+       &=\sum_{i,j}(X_i\boxtimes Y_j)[D_i+E_j],
+                                     \label{eq:tens}\\
+  X_{F\boxtimes G}(u,t)
+       &=\sum_{\substack{a,b\ge0\\a+b\le t}}
+                   X_F(u,a)\boxtimes X_G(u,b).
+                                      \label{eq:fil}
+\end{align}
+The second sum has only finitely many distinct terms.
+At each $u$ the measures of rank increments of the two
+families convolve. In particular
+\[
+ b_{F\boxtimes G}=r(Y)b_F+r(X)b_G.
+\]
+\end{theorem}
+
+\begin{proof}
+For individual summands the first formula follows by
+associativity and symmetry of the sheaf product. The ideals
+multiply by adding their divisors. The product of two
+largest lifts here is the largest lift of the product,
+since it has the right saturation and height zero. All
+regroupings used here have disjoint supports. Monotonicity
+thus puts the proposed sum inside the left side.
+
+We give the rank argument to check equality. For two
+increasing chains $U_i,V_j$ on disjoint supports starting
+at $U_0=V_0=0$ and a lower set $B$ of pairs of positive
+indices, one has
+\begin{equation}\label{eq:grid}
+ r\left(\sum_{(i,j)\in B} U_i\boxtimes V_j\right)
+     =\sum_{(i,j)\in B}
+       \big(r(U_i)-r(U_{i-1})\big)\big(r(V_j)-r(V_{j-1})\big).
+\end{equation}
+Add cells in any order respecting the two coordinates.
+When adding $(i,j)$, the previous sum lies in the sum of
+the column condition for $U_{i-1}$ and the row condition
+for $V_{j-1}$. Intersecting with $U_i\boxtimes V_j$ gives
+exactly
+\[
+        U_{i-1}\boxtimes V_j+U_i\boxtimes V_{j-1}.
+\]
+Indeed both are already present, and in a decomposition
+into the two preceding conditions each term must satisfy
+the other new condition by subtraction. Their intersection
+is $U_{i-1}\boxtimes V_{j-1}$. Modularity and
+\eqref{eq:tensor} give \eqref{eq:grid}.
+
+For arbitrary subfamilies the product of their two sums
+is the sum of all pair products. To see this first fix
+one factor. The product preserves intersections directly
+from the definition. It then preserves sums by inclusion,
+modularity and multiplicativity of rank. Repeat on the
+other factor. This proves \eqref{eq:fil} for the proposed
+presentation and also gives its saturation $X\boxtimes Y$.
+
+At $u$, order the two lists by arrival time and group ties.
+The cells for which the times sum to at most $t$ form a
+lower set. Formula \eqref{eq:grid} gives the convolution
+claim for the proposed sum. The integral of the rank
+deficit is the first moment of the rank increments.
+The first moment of this convolution is
+$r(Y)b_F(u)+r(X)b_G(u)$. Taking degrees gives exactly
+the height of the actual product by \nt{height\_product}.
+The inclusion is therefore equality by strictness.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The local elementary divisors}\label{sec:smith}
+
+Now assume also \nt{Places} \llines{11024--11133}. It gives
+a measure space of places $v$ and a nonnegative order
+$\ord_v D$ for effective $D$. This order preserves sums,
+nonnegative scaling and minima almost everywhere, and
+$\int\ord_v D\,\dd v=\delta D$. It also preserves maxima
+by the identity for sum and minimum.
+
+In arity $n$ the local law of a sheaf is a measure of
+mass $n$ on $[0,\infty]$. Its tail $\tau_F(v,t)$ is
+the mass of $(t,\infty]$. This is the analogue of counting
+elementary divisors whose exponents are strictly greater
+than $t$, assigning exponent infinity to missing directions.
+Write
+\[
+         U_F(v,t)=\sum_{\ord_v D_i\le t} X_i .
+\]
+
+\begin{theorem}\label{th:law}
+For a presentation \eqref{eq:normal}, at almost every
+place and for every $t\ge0$ one has
+\[
+           n-\tau_F(v,t)=r(U_F(v,t)).
+\]
+Moreover
+\[
+ h(F)=\int\!\!\int_0^\infty
+          \big(\tau_F(v,t)-(n-r(X))\big)\dd t\,\dd v .
+\]
+Thus the quantity called \nt{hid} at line 11057 is zero.
+The inclusion test in Theorem~\ref{th:forms} is equivalently
+$X\subseteq Y$ and, for almost every $v$, the inclusions
+$U_F(v,t)\subseteq U_G(v,t)$ at every $t\ge0$.
+\end{theorem}
+
+\begin{proof}
+Discard the exceptional sets for the finitely many ideal
+laws and divisor operations used below, including all
+subsets of the list. At a fixed remaining $v$ and $t$ let
+$J$ be the set of indices already active. For nonempty $J$
+we have
+\[
+                 X_J[P_J]\subseteq F .
+\]
+The left side is a product of a saturated lift with an ideal
+of order at most $t$. The saturated law has mass $r(X_J)$
+at zero and all remaining mass at infinity, by
+\nt{tail\_sheaf}. The ideal law is a point mass. By
+\nt{law\_product} and monotonicity,
+$n-\tau_F(v,t)\ge r(X_J)$. This is automatic for empty $J$.
+
+For a nonempty complement let $D=\bigwedge_{i\notin J}D_i$.
+Then $\ord_v D>t$ and
+\[
+                F\subseteq\sh{X_J}+X[D].
+\]
+The axiom \nt{tail\_sup\_inf} applied to
+$\sh{X_J}\subseteq\sh X$ and the disjoint ideal $I(D)$
+gives tail $n-r(X_J)$ on the right, since the ideal tail
+is one. This proves the reverse inequality. If every
+index is active use $F\subseteq\sh X$.
+
+Finally \eqref{eq:layer} can be evaluated under the integral
+over $v$ by using orders in place of divisor values. This
+gives the height identity. The same calculation for the
+sum of two presentations gives the order test, because
+the integrand in \eqref{eq:order} is nonnegative and rank
+is strict. The finite step functions are right continuous,
+so a failure at any finite $t$ persists on an interval.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Consequences for the two constructions}\label{sec:final}
+
+\paragraph{Volumes can be computed without a separate choice.}
+Here is one use of the reconstruction. Let $X$ be neutral
+in $n$ coordinates and let $V_1,\ldots,V_n$ be effective
+divisors. Write $M^J$ for the coordinate subspace supported
+on $J\subseteq\{1,\ldots,n\}$. The volume at line 10607
+with row divisors $-V_i$ satisfies
+\begin{equation}\label{eq:cost}
+ -\vol((-V_i)_i,X)=
+ \int\!\!\int_0^\infty
+  \left(r(X)-r\big(X\cap M^{\{i:\,\ord_v V_i\le t\}}\big)\right)
+           \dd t\,\dd v .
+\end{equation}
+Indeed, the box is a sum of the coordinate axes modified
+by $V_i$. Intersect with $\sh X$ and apply the two theorems
+on increasing families and local laws. The box axiom and
+$\htg X=0$ identify the answer. Arbitrary signed row divisors
+reduce to this case by subtracting a common upper bound and
+using the common shift rule for volume.
+
+Thus arbitrarily many conditions can be evaluated on the
+same object. Ranks of the actual coordinate intersections
+occur, with no hypothesis of statistical independence.
+The analogous assertion for the exact real determinant of
+an unscaled integral presentation is a different question.
+
+\paragraph{An example that distinguishes the normalizations.}
+Take the line with generator $(1,m)$ in a two-letter word
+space with the letters orthonormal, for an integer $m\ne0$.
+Its log covolume is $\frac12\log(1+m^2)$. In the characteristic-zero
+geometry of Theorem~\ref{th:field}, the corresponding graph
+has height zero, and \eqref{eq:cost} gives just
+$\delta(V_1\vee V_2)$ for every such $m$. In particular the
+fixed graph with $m=2$ and the one with $m=7$ have the same
+volume function in this test. Projecting to the second
+coordinate gives the full coefficient sheaf in both cases.
+In the ordinary integral word lattice the images are
+$2\Z$ and $7\Z$.
+
+\paragraph{Two useful comparisons.}
+The original sixteen-letter programme needs the latter
+distinction. The equation-systems construction retains
+integer images, reversal and real metrics on finite
+presentations, as in
+\ap{12a}{integral-relations-and-their-determinant-lines}.
+Its prime volumes on word systems are described in
+\ap{4b}{prime-volumes-on-the-full-word-space}.
+The generic operations of the challenge are very close
+to the second approach. They include the same
+row and column definition of independent products, and
+give exact degree and slope laws in their own normalization.
+
+Directly identifying the ordinary integral letters with
+the one-coordinate sheaf would nevertheless fail the example.
+The natural place to look for fixed finite indices is the
+system of flags on \emph{finite groups} and its additive
+realization in Section~\ref{sec:sht}. There one can compare
+two different quotient maps before any change of place.
+For the other direction of comparison, a candidate arithmetic
+curve must supply genuinely nonneutral bundles. By
+Theorem~\ref{th:lower}, even taking limits of the operations
+in Theorem~\ref{th:forms} after saturation cannot produce
+the moving family at large positive times.
+
+These are two tests for a common foundation. A full
+identification would also have to recover the named maps
+on the original marks, compare the two real normalizations,
+and produce the needed global height inequalities. None of
+those assertions follows from the names of the theorems
+in the challenge.
+
+\end{document}
