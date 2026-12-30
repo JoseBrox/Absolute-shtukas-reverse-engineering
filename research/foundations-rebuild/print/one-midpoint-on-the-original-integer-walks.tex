@@ -1,0 +1,2118 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{One midpoint on the original walks}
+\newcommand{\kibase}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a4a9b52bbcce45dede9d9bf29f432b48c34a4bfa/research/foundations-rebuild/print/the-least-degree-for-two-marked-systems-of-equations.pdf}{\textup{AP-007.34x8j1}}}
+\newcommand{\kxbase}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/54b394b5df45eea4e872cfd96fefd3cf0a4d2959/research/foundations-rebuild/print/the-degree-of-simultaneous-least-lifts.pdf}{\textup{AP-007.34x8j3}}}
+\newcommand{\naref}[3]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/#1/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#3}}}
+\newcommand{\nawalks}{\naref{0ee3c7a1ee6669c14795ca709ff219854a3b02fc}{exact-observations-on-almost-all-integer-walks}{34x8j4}}
+\newcommand{\nabase}{\naref{10abbd6c781af9ad5f0f40fc8dc4607de53a3bf5}{the-least-number-of-unit-coordinates-for-a-rational-metric}{34x8j5}}
+\newcommand{\nbD}{\mathcal D}
+\newcommand{\nbC}{\mathcal C}
+\newcommand{\nbW}{\mathcal W}
+\newcommand{\nbim}{\operatorname{im}}
+\newcommand{\nbvol}{\operatorname{covol}}
+\newcommand{\nbdet}{\operatorname{det}_{+}}
+\newcommand{\nbref}{\mathrm{ref}}
+
+\hypersetup{pdftitle={One midpoint on the original integer walks},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j6}{One midpoint on the original\\integer walks}{
+We start with a surjection of lattices and
+allow additional integer equations, subject
+to keeping the entire image. We characterize
+the changes of the real quotient metric. When
+a change is possible the least number of extra
+independent equations is the rank of the
+increase of the metric. A local criterion and
+a sharp dimension bound take account of the
+denominators of the original least lifts.
+We apply this to sums of integer walks. On
+the original pair of systems in 168 coordinates
+each, the comparison recovering both least
+representatives can be realized using a single
+midpoint of each walk. It requires exactly
+sixteen extra equations per copy after imposing
+the endpoint support. The construction keeps
+the prescribed graph at two and seven. The
+sharp degree from the joint comparison is
+an infimum of degrees read from ordinary
+counts, with no rational attainment for the
+original correlations. We also bound the
+volume of the full solution lattice. Four
+equal copies give bounds agreeing up to
+a constant independent of the covariance.
+For a single input of rank at least two,
+three extra equations beyond the minimum
+suffice for such a bound. We prove that
+this allowance is sharp over all rational
+projection problems of the given rank.}
+
+\paragraph{The elementary question.}
+An integer walk has midpoint $a$ and second
+increment $b$. Its endpoint is $x=a+b$.
+At fixed $x$, the least real value of
+$\|a\|^2+\|b\|^2$ is $\|x\|^2/2$, attained
+when $a=b=x/2$. Suppose a coordinate of $x$
+is required to vanish. The corresponding
+midpoint coordinate is still available.
+Using it in further equations can change the
+minimum without excluding a single integer
+endpoint allowed by the original equations.
+
+For example, let $x=(z,0,0)$ and impose
+$3a_2+4a_3=z$. Every integer $z$ is still
+possible, by taking $(a_2,a_3)=(-z,z)$.
+The shortest \emph{real} pair is instead
+$(3z,4z)/25$. Thus the minimum of the two
+squared lengths added together increases
+from $z^2/2$ to $z^2/2+2z^2/25$. The factor
+two occurs because the second increment must
+cancel both of these midpoint coordinates.
+
+\paragraph{The distinction between two counts.}
+The frequency of returning to zero among the
+walks satisfying the equations measures the
+endpoint degree. The frequency of satisfying
+the equations in the first place also sees
+a lattice in the kernel. We compute both.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Changing a quotient by imposing equations}\label{sec:setup}
+
+Let $A:L\to D$ be a surjection of free
+abelian groups of finite rank. Write
+$L_\Q=L\otimes_\Z\Q$ and similarly for real
+or local scalars. Give $L_\Q$ a positive
+definite rational inner product. Put
+\[
+  H=\ker(A:L_\Q\to D_\Q),\quad K=H\cap L,\quad
+           h=\dim H,\qquad m=\rank D.
+\]
+We use the same letter $A$ for scalar extensions.
+There is a rational section $s_0:D_\Q\to L_\Q$
+with image $H^\perp$. Its value $s_0x$ is
+the unique real lift of least norm. The
+quotient form is
+\[
+              G_0(x,x)=\|s_0x\|^2 .
+\]
+For maps $B,C$ into a common inner product
+space we write $B^*C$ for the form
+$(x,y)\mapsto\langle Bx,Cy\rangle$.
+
+Additional homogeneous integer equations on $L$
+cut out a rational subspace $V\subset L_\Q$.
+Conversely every rational subspace is obtained
+in this way, by clearing denominators. We count
+independent equations, so the number is
+$\operatorname{codim}V$. We require
+\begin{equation}\label{eq:onto}
+                           A(L\cap V)=D .
+\end{equation}
+The new form $G$ is specified by the minimum
+of $\|v\|^2$ over real $v\in V_\R$ with $Av=x$.
+The questions are which $G$ occur, how many
+equations are necessary and which choices can
+be made simultaneously at several primes.
+
+\paragraph{The fractional part of a lift.}
+Choose an integral section $d_0:D\to L$ by
+lifting a basis. For every integral section
+$d$, the map $B=d-s_0$ takes values in $H$.
+Its residue
+\begin{equation}\label{eq:shift}
+       \phi:D\longrightarrow H/K,\qquad
+       x\longmapsto d_0x-s_0x\bmod K
+\end{equation}
+is independent of the section and has finite
+image, since $s_0$ is rational. Conversely every
+lift of this homomorphism to a homomorphism
+$B:D\to H$ gives an integral section $s_0+B$.
+Thus the arithmetic constraint on $B$ is a
+specified translate of the lattice of maps
+from $D$ to $K$.
+
+\Needspace{8\baselineskip}
+\ntitle{The minimum number of equations}\label{sec:rank}
+
+\begin{theorem}\label{th:rank}
+A form $G$ occurs under \eqref{eq:onto}
+exactly when
+\begin{equation}\label{eq:form}
+ R=G-G_0=Y^*Y,\qquad Y^*B=R,\qquad B\bmod K=\phi
+\end{equation}
+for rational maps $Y,B:D_\Q\to H$, the last
+condition being imposed on $D$. In particular
+$R$ is rational and positive semidefinite.
+If it occurs, the minimum number of additional
+equations is exactly $r=\rank R$.
+\end{theorem}
+
+\begin{proof}
+Choose an integral section $d$ inside the given
+solution space by \eqref{eq:onto}. Then
+$V=d(D_\Q)+(V\cap H)$. For fixed $x$, the
+component in $H^\perp$ of any lift is $s_0x$.
+Project $B=d-s_0$ onto the perpendicular space
+of $V\cap H$ inside $H$ to obtain $Y$. The
+new least lift is $s_0x+Yx$. This gives
+\eqref{eq:form} and
+\[
+   \rank R=\rank Y\le h-\dim(V\cap H)
+                               =\operatorname{codim}V.
+\]
+
+Conversely take $d=s_0+B$ and impose on
+$v\in L$ the equations
+\begin{equation}\label{eq:new}
+                       Y^*(v-d A v)=0 .
+\end{equation}
+Here $v-dAv$ lies in $H$ and ranges over $H$
+on rational extension, so the equations have
+rank $r$. The integer lift $dx$ satisfies them.
+The orthogonal projection of $Bx$ onto
+$\nbim Y$ is $Yx$ by \eqref{eq:form}, giving
+the asserted minimum.
+\end{proof}
+
+A direction in the kernel of $R$ has to keep
+its original least lift. In particular its
+integer shifts, measured by \eqref{eq:shift},
+must be perpendicular to the entire correcting
+space $\nbim Y$. This is a joint condition
+on the old and new equations.
+
+\Needspace{8\baselineskip}
+\ntitle{A test over the completions}\label{sec:local}
+
+Fix a rational positive semidefinite $R$ and
+put $J=D\cap\ker R$. At a finite prime $p$
+we ask for solutions of \eqref{eq:form}
+over $\Q_p$ with
+\[
+  (B-d_0+s_0)(D_{\Z_p})\subset K_{\Z_p},
+                     \qquad Y(J_{\Q_p})=0 .
+\]
+The second condition is automatic over the
+reals. It is included over $\Q_p$, where a
+vector of squared length zero can be nonzero.
+
+\begin{theorem}\label{th:local}
+Suppose $h>r$. Equations \eqref{eq:form} are
+soluble if and only if the local test holds
+at every finite prime. One may approximate
+specified local solutions at finitely many
+primes, in both $B$ and $Y$, and simultaneously
+approximate any real $Y$ with $Y^*Y=R$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from positivity over $\Q$.
+For $r=0$ take $Y=0$ and use the Chinese
+remainder theorem on the lifts. Otherwise
+split $D=J\oplus D_1$ integrally, possible
+since $J$ is the kernel of rational equations.
+Use subscripts $J,1$ for restrictions. Then
+$R_1$ is positive definite. The conditions
+on $D_1$ are exactly the frame equations of
+\nabase{}, Theorem~3, with lattice translate
+$(d_0-s_0)_1+\operatorname{Hom}(D_1,K)$.
+They have the given local solutions. Apply
+that theorem at all the specified primes
+and also at every prime where $(d_0-s_0)_J$
+has a denominator in a basis of $K$. This
+gives rational $B_1,Y_1$ with the required
+integrality and approximations.
+
+Take $Y_J=0$. The remaining condition on a
+lift $B_J$ is $Y_1^* B_J=0$. At the finitely
+many primes just used, project the given local
+$B_{J,p}$ by
+\[
+                    1-Y_1 R_1^{-1}Y_1^*.
+\]
+This stays arbitrarily close to $B_{J,p}$
+since that tuple was already perpendicular
+to the prescribed local $Y_{1,p}$. Thus the
+translate condition still holds. At every
+other prime zero is allowed for $B_J$.
+Finally solve the rational linear equations
+on $B_J-(d_0-s_0)_J$ over the integers.
+After clearing denominators the Smith form
+makes solvability equivalent to solvability
+at all finite primes. The free variables
+can be approximated simultaneously by the
+Chinese remainder theorem.
+\end{proof}
+
+If $h<r$ the rank bound fails. At $h=r$ the
+image of $Y$ has to be all of $H$, so $B=Y$
+and the original question becomes the exact
+Gram equation $B^*B=R$ in the given translate.
+This case has a finite search because column
+lengths are fixed.
+
+\Needspace{8\baselineskip}
+\ntitle{How much room does the kernel need?}\label{sec:dimension}
+
+Let $\tau$ be the smallest number of generators
+of the finite group $\phi(J)$. It is at most
+$m-r$. Both the group and the rank refer to
+the proposed change $R$.
+
+\begin{theorem}\label{th:dimension}
+For $r>0$ the following hold.
+\begin{enumerate}
+\item Every realization has $h\ge r+\tau$.
+\item Whenever
+\begin{equation}\label{eq:threshold}
+                         h\ge2r+\tau+3 ,
+\end{equation}
+a realization exists.
+\item The sufficient bound is sharp as a
+uniform guarantee for rational Euclidean
+lattices with the specified $r,\tau$, for any
+$m\ge r+\tau$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Necessity and sufficiency of the respective bounds]
+By \eqref{eq:form}, $B(J)$ lies in the
+$(h-r)$-dimensional perpendicular space of
+$\nbim Y$ in $H$. Its rational span has
+dimension at least $\tau$, since the free
+group $B(J)$ maps onto $\phi(J)$.
+This gives the first assertion.
+
+Choose representatives in $H$ of $\tau$
+generators of $\phi(J)$ and let $T_0$ be their
+rational span. On a basis of $J$ take integral
+combinations of these representatives to
+realize the required shifts by $B_J$ inside
+$T_0$. Project $K$ orthogonally to
+$H'=T_0^\perp\cap H$. Its image is a full
+lattice there by rationality. On the complement
+$D_1$ of Section~\ref{sec:local} the possible
+projected lifts form precisely the translate
+of the maps into this projected lattice.
+Indeed one can lift each column separately.
+Now $\dim H'\ge2r+3$. By \nabase{},
+Proposition~2 and the construction following
+it, every positive rational $R_1$ can be
+realized in this translate. One takes a lift
+with sufficiently large Gram matrix, and then
+represents a form of rank at most $r$ in its
+complement by Meyer's theorem.
+
+Use the resulting $Y_1$ in $H'$ and lift the
+projected columns of $B_1$ back to their
+required translates in $H$. This does not
+change their pairings with $Y_1$. Since
+$B_J$ is perpendicular to $Y_1$, taking
+$Y_J=0$ completes \eqref{eq:form}.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{th:dimension}]
+At $h=2r+\tau+2$ take the kernel space with
+the following diagonal form and with integer
+coordinate lattice $K$:
+\[
+      H=I_\tau\perp H_0,\qquad
+      H_0=\diag(1,7)^{\perp(r-1)}\perp I_4 .
+\]
+Here $I_j$ denotes the sum of $j$ squares,
+and the power means an orthogonal sum.
+Use $D=\Z^m$ and change its unit form by
+\[
+                       R=0_{m-r}\perp I_r/8 .
+\]
+To specify the original lattice, in the
+orthogonal sum $D_\Q\oplus H$ take the span
+over $\Z$ of $(0,K)$ and $(x,B_0 x)$ for
+$x\in D$, where $B_0$ sends the first $\tau$
+basis vectors to the respective first axes of
+$H$ divided by eight, and all others to zero.
+Use projection to $D$. Its quotient form is
+the unit form and $\phi(J)$ has precisely
+$\tau$ generators.
+
+Suppose a realization existed. Work over
+$\Q_2$. Eight times the first $\tau$ columns
+of $B$ agree with the first $\tau$ coordinate
+columns modulo eight. Their Gram matrix is
+congruent to $I_\tau$ modulo eight. It is
+unimodular at two and isometric to $I_\tau$
+there, by orthogonalization with unit pivots
+and the unit square criterion. Thus the
+perpendicular space $F$ of these columns is
+isometric over $\Q_2$ to $H_0$ by cancellation.
+Projection onto $F$ preserves the local lattice
+because the inverse Gram matrix of the scaled
+columns is integral.
+
+The last $r$ columns of $Y$ lie in $F$. Project
+the last $r$ columns of $B$ to $F$, obtaining
+an integral tuple $B'$. Then $Y_1$ and
+$B'-Y_1$ are perpendicular and have Gram
+matrices
+\[
+                 I_r/8,\qquad (B')^*B'-I_r/8 .
+\]
+The latter is isometric to $-I_r/8$, by applying
+the same unit argument to $I_r-8(B')^*B'$.
+This would put $r$ hyperbolic planes in $F$.
+But $\diag(1,7)$ is hyperbolic over $\Q_2$
+and $I_4$ is anisotropic, so the Witt index
+of $H_0$ is $r-1$. These facts over $\Q_2$
+are proved in \nabase{}, Sections~4 and~11.
+
+For any smaller $h\ge\tau$ keep only the first
+$h$ kernel coordinates, with the same shifts.
+Padding all lifted vectors by zeros would
+give a solution in the larger space, a
+contradiction.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One lift for a family of changes}\label{sec:fixed}
+
+There is a useful version with a fixed section.
+It dispenses with the choice of representatives
+in $T_0$. Let $B=d-s_0$ have full column rank
+and set $Q=B^*B$. For $Q>R\ge0$, all solutions
+using $d$ are given by
+\begin{equation}\label{eq:fixed}
+   Y=B Q^{-1}R+Z,\qquad
+   B^*Z=0,\qquad Z^*Z=R-R Q^{-1}R .
+\end{equation}
+This follows by projecting $Y$ onto $\nbim B$
+in \eqref{eq:form}. The last matrix is
+positive semidefinite of rank $r$. Indeed
+after conjugation by $Q^{-1/2}$ it is $C-C^2$
+with $C=Q^{-1/2}R Q^{-1/2}$ and $0\le C<I$.
+
+For any bounded family of rational changes of
+ranks at most $r$ one may take a single
+integral section $d$ if $h\ge m+r+3$.
+To see this, add to $d_0$ a sufficiently large
+integer multiple of an injection $D\to K$.
+This makes $Q$ greater than every $R$ in the
+family, and one can even keep $d_0$ modulo a
+fixed integer. By Meyer's theorem the last
+form in \eqref{eq:fixed}, after division by
+its kernel, embeds rationally into
+$H\cap(\nbim B)^\perp$. This gives the required
+$Z$ for each change.
+
+\begin{corollary}\label{cor:chain}
+Let $G_0\le G_1\le\cdots\le G_s$ be rational
+forms with the indicated original quotient
+form $G_0$. Put $r_i=\rank(G_i-G_{i-1})$.
+If $h\ge m+3+\sum_i r_i$, there is a nested
+sequence of additional equations realizing
+all these forms with the entire image $D$ at
+every step. The $i$th step adds exactly $r_i$
+independent equations, the least possible.
+\end{corollary}
+
+\begin{proof}
+After the preceding steps use the lattice of
+integer solutions and the same map to $D$.
+Its kernel dimension is $h-\sum_{j<i} r_j$.
+For $r_i>0$ the sufficient bound of
+Theorem~\ref{th:dimension} is at most
+$m+r_i+3$ there. Apply Theorem~\ref{th:rank}
+and continue. A zero change needs no equations.
+The final lattice supplies an integral section
+that works at all earlier steps.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Integer walks and the scale of the covariance}\label{sec:walks}
+
+Use $b$ integer coordinates. On each coordinate
+take six distinct labels with values
+$-1,1,0,0,0,0$. Add the values of three
+independently uniform labels for one step.
+Take independent choices in the $b$ coordinates.
+The mean is zero, the covariance is $I_b$, and
+differences of steps generate $\Z^b$.
+
+Divide a walk into $j$ consecutive portions,
+each of length $t^2$, with $j,t$ positive
+integers. Write $z_i\in\Z^b$ for the sum in
+portion $i$, and put
+\[
+ z=(z_1,\ldots,z_j),\qquad A z=\sum_{i=1}^j z_i=x .
+\]
+We call $x$ the endpoint. The partial sums
+between portions are the intermediate positions.
+Linear equations in $z$ are equivalently linear
+equations in the intermediate positions and
+the endpoint, by an invertible integer change
+of variables. Pairing letters at equal positions
+in the portions gives exactly the words of
+length $t^2$ on the product alphabet in
+$\Z^{bj}$. The words are still distinct.
+
+Fix a rational subspace $S\subset\R^b$ of
+dimension $m$ and put $D=S\cap\Z^b$. Require
+$x\in S$, using $b-m$ independent endpoint
+equations. At this stage the lattice of
+solutions $L$ maps onto $D$, since $(x,0,\ldots,0)$
+is a lift. The kernel has dimension $(j-1)b$.
+In the unit metric on the portions the least
+lift is $(x/j,\ldots,x/j)$ and the quotient
+form on $S$ is $I_S/j$.
+
+For an integer $q\ge1$ put $T=qt$.
+The time in units of $T^2$ is
+$c=j/q^2$. We wish to prescribe the covariance
+$\Sigma$ of $x/T$ on $S$. We take $\Sigma$
+positive definite there and zero on $S^\perp$,
+and use the unit metric on $S$ to identify
+symmetric operators and forms. A covariance
+is called rational if its matrix in the
+original coordinates is rational. Write
+$G=(\Sigma|_S)^{-1}$.
+
+\paragraph{Which covariance is attached to equations?}
+Let $V$ be the final real solution space.
+For a standard Gaussian on $V$, the covariance
+of its image under $A/q$ is
+\begin{equation}\label{eq:cov}
+               \Sigma=q^{-2} A P_V A^* .
+\end{equation}
+Thus the quotient form under $A$ must be
+$G/q^2$. This follows also by inverting
+$A|_V$ on its least-lift subspace.
+Sections~\ref{sec:experiment}--\ref{sec:counts}
+realize the same covariance on actual walks.
+
+\Needspace{8\baselineskip}
+\ntitle{How many equations use intermediate positions?}\label{sec:time}
+
+\begin{theorem}\label{th:time}
+With the endpoint support $S$ fixed, impose
+homogeneous integer equations on the portions,
+retaining $D$ as the full integer image.
+A necessary condition for \eqref{eq:cov} is
+\begin{equation}\label{eq:necessary}
+           0<\Sigma|_S\le c I_S,\qquad
+                        \Sigma\ \text{rational}.
+\end{equation}
+If it is realized, the minimum number of
+further independent equations beyond the
+endpoint equations is
+\begin{equation}\label{eq:r}
+                r=\rank(G-c^{-1}I_S).
+\end{equation}
+Condition \eqref{eq:necessary} suffices whenever
+$(j-1)b\ge m+r+3$. For any positive rational
+$c$ it suffices if one can choose the number
+of equal portions with $j/q^2=c$.
+\end{theorem}
+
+\begin{proof}
+Rationality follows from that of $P_V$.
+The inequality follows by $P_V\le I$ and
+$A A^*=jI_b$. Equivalently, the required
+change of quotient form is
+\begin{equation}\label{eq:change}
+          R=G/q^2-I_S/j=q^{-2}(G-c^{-1}I_S).
+\end{equation}
+This must be positive semidefinite. Apply
+Theorem~\ref{th:rank} and use either
+Section~\ref{sec:fixed} or the bound
+$\tau\le m-r$ in Theorem~\ref{th:dimension}.
+If $c$ is fixed rational, choose $q$ large
+and divisible by its denominator, and set
+$j=cq^2$. This gives the last assertion at
+the integer scales $T=qt$.
+\end{proof}
+
+The count of equations refers to real rank.
+A redundant list cleared by different integers
+has the same rank. Every additional independent
+equation here must use intermediate positions,
+in the sense that their span modulo the
+endpoint equations contains no nonzero pure
+endpoint constraint. This follows from
+surjectivity onto $D$.
+
+\paragraph{A midpoint.}
+For $j=2,q=1$ the first sum is the midpoint.
+The condition is $\Sigma|_S\le2 I_S$.
+The further rank $r$ counts the eigenvalues
+on $S$ strictly below two, with multiplicity.
+If $b\ge m+r+3$, every such rational covariance
+is realized by just this one intermediate
+position. We give a more restricted choice
+of positions below.
+
+\Needspace{8\baselineskip}
+\ntitle{Using only coordinates with zero endpoint}\label{sec:vacant}
+
+Suppose there is a set of $l$ coordinate
+functions vanishing on all of $S$. At time
+$c=2$ let $w$ be the vector of their midpoint
+values. On this set the two portion sums
+are $w,-w$. On every other axis we can leave
+the split free. At fixed endpoint $x$ and
+midpoint data $w$, the least real squared
+length of the whole pair is therefore
+\begin{equation}\label{eq:zeros}
+                       \|x\|^2/2+2\|w\|^2 .
+\end{equation}
+
+\begin{proposition}\label{prop:zeros}
+In the midpoint problem with $r>0$ it suffices
+to have
+\[
+                        l=r+4\lceil r/4\rceil
+\]
+such coordinates in order to use only these
+midpoint positions. The endpoint may enter
+all the equations. The bound is best possible
+uniformly over rational changes of rank $r$
+when only positions of this kind may be used.
+\end{proposition}
+
+\begin{proof}
+On the quotient of $D$ by $D\cap\ker R$,
+the form $R/2$ is positive definite of rank
+$r$. Use \nabase{}, Theorem~1, for this form
+in an integral basis of the quotient. Pulling
+back gives an integer map $B:D\to\Z^l$ and
+a rational orthogonal projection $P$ of rank
+$r$ on $\R^l$ satisfying
+\[
+                          2\|P B x\|^2=R(x,x).
+\]
+Impose $P(w-Bx)=0$ after clearing denominators.
+The map $B$ extends integrally to the ambient
+integer lattice since $D$ is primitive. These
+equations retain every $x\in D$, using $w=Bx$
+and any integer split of the remaining axes.
+Their real minimum gives the required change
+by \eqref{eq:zeros}.
+
+Conversely, any equations using just $x,w$
+that lift every $x\in D$ give an integral
+section $w=Bx$ and a fixed kernel in the
+$w$ variables. The least value of $w$ is
+therefore the projection of $Bx$ perpendicular
+to this kernel. Take $D=\Z^r$ on the first $r$
+axes and require $R/2=I_r/8$. The lower bound
+of the cited theorem applies.
+\end{proof}
+
+The signs in the two portions are important.
+Recording a midpoint on a zero endpoint lets
+one use a whole integer variable with no
+divisibility constraint from that endpoint.
+On other coordinates the least split $x/2$
+need not be integral.
+
+\Needspace{8\baselineskip}
+\ntitle{One collection of distinct words}\label{sec:experiment}
+
+We describe how equations on the portions give
+a finite experiment. Write
+\[
+  \Lambda=V\cap\Z^{bj},\qquad A\Lambda=D ,
+\]
+where $V$ is the final real solution space.
+Fix $M=M_t\ge1$ with $M=o(t)$, and a subgroup
+$\nbC\subset D/MD$. In addition to $z\in V$
+retain only words with $x\bmod MD$ in $\nbC$.
+The group and modulus may change with $t$.
+For a measurement $O$ on $S$ with rational
+kernel, a compatible class at $y$ is a class
+in $\nbC$ containing some lattice point $x\in D$
+with $Ox=y$.
+
+\begin{theorem}\label{th:paths}
+Choose any fixed finite list of systems of
+equations of the above type, each with a fixed
+finite list of measurements including the
+identity on the endpoint space. A measurement
+here is a linear map with rational kernel.
+Fix a nonnegative
+moment order $k$. At all sufficiently large $t$
+one can select distinct words of length $jt^2$
+on the original $b$ coordinates, once for all
+these systems. In the uniform distribution on
+this selection, impose any one system and its
+subgroup restriction.
+\begin{enumerate}
+\item All classes in $\nbC$ occur with equal
+probability. In each class $x/T$ has the
+moments through degree $k$ of the centered
+Gaussian with covariance \eqref{eq:cov}.
+\item At each occupied $Ox=y$ all compatible
+classes are equally probable. In each the
+moments of $x/T$ through $k$ are those of
+the same Gaussian conditioned on the value
+$y/T$ of $O$. In particular, through degree
+one the mean is the least lift for $G$.
+\item The fraction of original words lost to
+the selection is
+\begin{equation}\label{eq:error}
+             O\big(t^{-4}+\exp(-c_1 t^2/M^2)\big)
+                                      \quad(c_1>0).
+\end{equation}
+The same bound holds for the fraction lost
+among the original words satisfying any one
+system and subgroup restriction. It holds
+also within each compatible class at bounded
+$y/T$ in the image of $O$.
+\end{enumerate}
+\end{theorem}
+
+For $k\ge2$ these statements include exact
+covariances. An assertion about a conditional
+mean uses $k\ge1$. The density in part 3 is
+relative to the words on which the stated
+conditions have already been imposed. The
+conditions themselves can describe very rare
+events.
+
+\begin{proof}
+Use \nawalks{}, Theorem~1, for the alphabet
+of the $j$ portions with the common scale $t$.
+Its one-letter covariance is the identity and
+the first nonzero cumulant after the covariance
+has order six. Include in the measurements the
+equations defining $V$, both alone and jointly
+with $O A$ for each chosen $O$, always
+including the identity on the endpoint space
+as well. Extend $O$
+off $S$ by first projecting to $S$, so all
+kernels in use are rational. Include all the
+chosen systems before selecting any words.
+
+After holding the equations at zero, the
+residues of $z$ on $\Lambda/M\Lambda$ are
+uniform by the cited theorem. Here reduction
+in the ambient lattice is faithful on the
+indicated residues since $\Lambda$ is primitive.
+In each class $z/t$ has the moments of a
+standard Gaussian on $V$. Push forward by
+$A/q$, using $A\Lambda=D$. This proves part 1
+after retaining the indicated classes.
+
+For the additional condition $O A z=y$, the
+integer fiber is a translate of
+$\Lambda\cap\ker(O A)$. This group maps onto
+$D\cap\ker O$, since any lift of a vector
+of the latter belongs to the former. Hence
+the image classes are precisely the available
+endpoint classes, with equal multiplicities.
+In each the cited theorem gives the moments
+of the standard Gaussian in $V$ conditioned
+on its $O A$-value $y/t$. Applying $A/q$
+gives the stated conditional law in moments.
+Equivalently, decompose $V$ orthogonally into
+the kernel of $A$ in $V$ and its perpendicular
+space. The latter maps by $A$ onto $S$ with
+the quotient metric $G/q^2$. The constraint
+on $O$ concerns only this summand. Intersecting
+the classes with $\nbC$ preserves uniformity
+and the moment identities.
+
+The third part follows from the estimate on
+each occupied fiber and compatible residue
+in \nawalks{}, Theorem~1. For bounded $y/T$
+the least lifts of all the fixed measured
+values divided by $t$ are bounded, so the
+support assertion there ensures occupancy
+whenever the lattice and class constraints
+allow it. The estimate sums over any union
+of the relevant classes.
+\end{proof}
+
+\paragraph{Finite labels in a larger lattice.}
+Suppose $D$ is primitive in a lattice $D'$
+on which $O$ is also defined. A class in
+$\nbC$ can give zero residue in $O D'/M O D'$
+without having a representative in $D\cap\ker O$.
+To require every such class to be compatible
+with the exact zero fiber, the necessary and
+sufficient condition is
+\begin{equation}\label{eq:kernel}
+ \nbC\cap\operatorname{red}_M(D\cap\ker O)
+       =\ker\big(\nbC\longrightarrow O D'/M O D'\big).
+\end{equation}
+Translation gives the same test at every
+occupied value. This is the finite lifting
+condition of \kibase{}, Theorem~1.
+
+\Needspace{8\baselineskip}
+\ntitle{The two counts and the degree}\label{sec:counts}
+
+Let $I=[D/MD:\nbC]$, $a=\operatorname{codim}V$
+in $\R^{bj}$ and $K_V=\Lambda\cap\ker A$.
+Write $\nbvol$ for covolume in the span in
+the original unit metric, and $\nbvol_G$
+when using the form $G$ on $S$. Use the
+event
+\[
+            \nbW=\{z\in V,\ x\bmod MD\in\nbC\}.
+\]
+It includes the zero endpoint whenever that
+endpoint is reached under the equations.
+
+\begin{proposition}\label{prop:counts}
+For the raw words, and also for the uniform
+selection of Theorem~\ref{th:paths},
+\begin{align}
+  \Prob(\nbW)
+     &=\frac{( \sqrt{2\pi}\,t)^{-a}}
+                   {I\,\nbvol(\Lambda)}(1+o(1)),
+                                     \label{eq:all}\\
+  \Prob(x=0\mid \nbW)
+     &=\frac{I\,\nbvol_G(D)}
+                     {(\sqrt{2\pi}\,T)^m}(1+o(1)).
+                                     \label{eq:ret}
+\end{align}
+For fixed equations the relative errors are
+bounded by \eqref{eq:error}, with a possibly
+smaller positive constant.
+\end{proposition}
+
+\begin{proof}
+The projection of $\Z^{bj}$ along $V$ onto
+$V^\perp$ has covolume $1/\nbvol(\Lambda)$.
+This follows by extending a basis of the
+primitive lattice $\Lambda$ to an integer
+basis and projecting the other vectors.
+The zero-count formula and the residue estimate
+of \nawalks{}, Lemmas~2 and~3, give \eqref{eq:all}.
+The fraction for the classes is $1/I$ because
+$\Lambda$ maps onto $D$. For $x=0$ under the
+equations the kernel lattice is $K_V$ and the
+codimension is $a+m$. The class condition is
+automatic. Divide this second probability by
+\eqref{eq:all} and use
+\begin{equation}\label{eq:volume}
+     \frac{\nbvol(\Lambda)}{\nbvol(K_V)}
+             =\nbvol_{G/q^2}(D)=q^{-m}\nbvol_G(D)
+\end{equation}
+from a basis adapted to the projection.
+Theorem~\ref{th:paths} gives the same relative
+precision after selection since the identity measurement
+was included on $S$.
+\end{proof}
+
+In particular the logarithm in \eqref{eq:ret}
+after adding $m\log(\sqrt{2\pi}\,T)$ gives
+\begin{equation}\label{eq:deg}
+ f_{\nbC}=\log I+\log\nbvol(D)
+                           -\tfrac12\log\nbdet\Sigma
+\end{equation}
+up to $o(1)$, where $\nbdet$ multiplies the
+positive eigenvalues. The kernel volume cancels
+in this ratio. It is still present in
+\eqref{eq:all} through \eqref{eq:volume}.
+
+\Needspace{8\baselineskip}
+\ntitle{Why the covariance bound is necessary on the words}\label{sec:necessary}
+
+There could be a concern that the Gaussian
+calculation imposes an unnecessary restriction
+on walks. For fixed equations, the high
+relative density in Theorem~\ref{th:paths}
+rules out such a change of covariance.
+
+\begin{proposition}\label{prop:necessary}
+For fixed portions and equations and any
+$M=o(t)$, the raw conditional law on $\nbW$
+has limiting moments of every fixed order
+for $x/T$, given by \eqref{eq:cov} and the
+centered Gaussian law. The same holds for
+\emph{any} subsets of relative density tending
+to one in $\nbW$.
+\end{proposition}
+
+\begin{proof}
+Fix an order $k$. Use the special selection
+of Theorem~\ref{th:paths} through order $2k$.
+It has conditional loss $\delta_t=o(1)$.
+We first show a bounded raw conditional moment
+of $\|z/t\|^{2k}$. By \eqref{eq:all} the event
+probability is bounded below by a fixed inverse
+power of $t$, since $I\le M^m$. Outside a
+sufficiently large fixed multiple of
+$t\sqrt{\log t}$ the raw contribution is
+therefore negligible by the bounded-step
+exponential tail in \nawalks{}, equation~(5.3).
+
+In the ball, the local expansion bounds
+each lattice mass by a constant times
+$t^{-bj}\exp(-\|z/t\|^2/2)$. The factor $\|z/t\|^{2k}$ can
+be absorbed by changing the exponent to
+$-\|z/t\|^2/4$. The event is a union of
+$M^{\dim V}/I$ classes of $M\Lambda$ in
+$\Lambda$. The Gaussian sum on any one
+translate is $O((t/M)^{\dim V})$ by counting
+in a fixed lattice basis. Thus the raw
+numerator is $O(t^{-a}/I)$, proving the
+conditional bound.
+
+By Cauchy--Schwarz the lost conditional
+contribution of each polynomial through degree
+$k$ in $x/T$ is $O(\sqrt{\delta_t})$ on the
+special selection. Its moments are exactly the
+claimed ones. This proves raw convergence, and
+the same estimate now applies to any other
+subset of relative density tending to one.
+\end{proof}
+
+This necessity statement holds for fixed
+linear equations as $t$ grows. It supplies
+no uniform estimate for arbitrarily moving
+equations or for selections discarding a
+positive proportion inside the held event.
+
+\Needspace{8\baselineskip}
+\ntitle{Two observed systems with fixed marginal metrics}\label{sec:joint}
+
+Let $U,V$ now denote two rational subspaces
+of unit coordinate spaces, of dimensions
+$u,v$. Their coordinate spaces may physically
+be the same, but use an ordered pair of
+endpoints, one in each. Let $b$ count all
+coordinates on the two sides. On $U\oplus V$
+consider any rational covariance
+\begin{equation}\label{eq:joint}
+      \Sigma=\begin{pmatrix}I_U&C^*\\ C&I_V\end{pmatrix}
+                                  \quad\text{with }\|C\|\le1 .
+\end{equation}
+The domain of $C$ is $U$ and its codomain is
+$V$. Write $S$ for the image of $\Sigma$,
+$m=\dim S$ and $l=u+v$.
+
+\begin{theorem}\label{th:joint}
+At time two, if $b\ge3m-l+3$, one midpoint
+suffices to realize \eqref{eq:joint} on the
+full integer lattice of $S$. The minimum
+number of additional independent equations is
+\begin{equation}\label{eq:jointcount}
+                r=2m-l .
+\end{equation}
+Including the endpoint support equations,
+the total number is $b+m-l$. When $m<l$,
+no smaller time is possible in the construction
+of Section~\ref{sec:time}, whatever the number
+of portions.
+\end{theorem}
+
+\begin{proof}
+The singular values $\sigma$ of $C$ give
+pairs of eigenvalues $1+\sigma,1-\sigma$,
+with additional ones on unmatched dimensions.
+Thus the multiplicities of zero and two on
+$U\oplus V$ are both $l-m$. The condition
+$\Sigma|_S\le 2I_S$ holds, with equality in
+exactly $l-m$ independent directions.
+Consequently \eqref{eq:r} gives
+$m-(l-m)=2m-l$. Theorem~\ref{th:time} applies
+since $m+r+3=3m-l+3$. If $m<l$ the largest
+eigenvalue is two and \eqref{eq:necessary}
+forces $c\ge2$.
+\end{proof}
+
+All these dimensions may include arbitrarily
+many copies, with a single cross-covariance
+$C$ on the entire collection. The formula
+uses only the dimensions of the two systems
+and of the joint support. The difficult part
+in an application can be determining that
+support from the required observations.
+
+\Needspace{8\baselineskip}
+\ntitle{The original two systems on 168 coordinates}\label{sec:records}
+
+Here are the data of the example called CP397.
+We give them explicitly to identify the
+coordinates available at the midpoint. The
+integer calculations and original sources
+are in \kibase{}, Sections~4--9.
+
+For each permutation $a$ of $0123$ take one
+coordinate $x_a$. Its site $i$ is the first
+digit. Add six coordinates $(a,j,l)$, one
+for $j\ne i$ and $l=0,1$. Use sites modulo
+four. In the second system the endpoints of
+these six coordinates are as follows.
+\[
+ \begin{array}{c|cc}
+     & l=0 & l=1\\\hline
+ j=i+1&x_a&x_a\\
+ j=i-1&x_a&0\\
+ j=i+2&\text{free}&\text{free}
+ \end{array}
+\]
+The first system sets the second entry in the
+first row to zero at site three. There are
+$24$ tag coordinates $x_a$ and $48$ independent
+free coordinates in each system. The other
+coordinates are tied to the tags or fixed
+at zero.
+
+Write $X_i$ for the sum of tags at site $i$
+and $X=(X_0,\ldots,X_3)\tp$. Use $p_i$ for
+the tag values at $0123,1023,2013,3012$,
+respectively. On the other five tags at each
+site, in lexicographic order, specify
+\[
+  (r_a)=\begin{pmatrix}
+ 184&-184&204&-204&0\\
+ 220&-220&220&-220&0\\
+ 0&0&0&0&0\\
+ 9&-9&0&0&0
+ \end{pmatrix}.
+\]
+Put $r_a=0$ at the four specified tags.
+Use the same five equations on the two sides,
+\begin{equation}\label{eq:pins}
+ \begin{gathered}
+ p_0=0,\quad 85p_1=2X_1+X_2,\quad p_2=-2p_1,\quad
+ 3p_3=-5p_1,\\
+      \sum_a r_a x_a=(153,18,-21,36)X .
+ \end{gathered}
+\end{equation}
+They leave a lattice $D_0$ of rank $67$ in
+the $72$ variables. Write $i_7,i_{15}$ for
+its two embeddings into the original unit
+coordinates and $U,V$ for their real spans.
+
+On a pair $(i_7 x,i_{15}y)$, write $X=X(x)$,
+$Y=X(y)$ for the two aggregate lists.
+Read the sums on the four unordered edges
+$\{i,i+1\}$, using both directions. These
+are $B_1X$ and $B_2Y$ with
+\[
+ B_j=\begin{pmatrix}
+ 2&1&0&0\\0&2&1&0\\0&0&2&1\\1&0&0&j
+ \end{pmatrix},
+ \qquad \det B_1=7,\quad\det B_2=15 .
+\]
+
+\Needspace{8\baselineskip}
+\ntitle{Which comparison is imposed?}\label{sec:comparison}
+
+The readings match when $B_1X=B_2Y$.
+At finite level take $M=2^v7^d$, $v\ge0$,
+$d\ge1$. On the two copies of $D_0$ prescribe
+the graph
+\begin{equation}\label{eq:graph}
+ y\equiv x+wX_3(x)/15\bmod M,\qquad
+                  X(w)=(1,-2,4,-8)\tp .
+\end{equation}
+Use the choice of $w$ in \kibase{}, equation
+(8.3), over the rationals with denominators
+coprime to $14$. More explicitly, among the
+solutions of the indicated aggregate equation
+choose one with
+$P_{U\cap V}i_{15}w=(106/5)P_{U\cap V}f_3$,
+where $f_3$ is the unit-coordinate vector of
+coefficients of the fourth edge sum. This
+choice works at every such modulus. It fixes the literal intersection
+of the two systems. There the aggregates have
+the form $(4a,b,-2b,0)$ with $a,b\in\Z$.
+At seven the first reading has image of index
+seven after localization, whereas the second
+has full image. These two different defects
+are retained.
+
+Use $N$ copies and the product graph. Write
+$U_0,V_0$ for the two kernels of the readings
+in $U,V$. The comparison with the original
+kernel correlations has the following
+requirements.
+\begin{enumerate}
+\item The marginal covariances on $U^N,V^N$
+are the identities. All pairings involving
+a direction of $U_0^N$ or $V_0^N$ are the
+ones obtained from orthogonal projections of
+one common standard Gaussian per copy.
+\item The support is rational. Every matching
+pair of aggregate lists is available over the
+reals. Given such a pair, the two Gaussian means
+are the individual least lifts in the original
+metrics.
+\item Every graph class lifts to the integer
+support and \eqref{eq:kernel} holds for
+all linear measurements with rational kernel
+on the aggregate pairs, also when adjoining
+either whole endpoint in any chosen copies,
+with the choice of side allowed to vary.
+Use the ambient lattice
+$(i_7D_0\oplus i_{15}D_0)^N$ as $D'$.
+\end{enumerate}
+These are exactly the requirements in
+\kxbase{}, Sections~2 and~6, with the original
+kernel correlations. The finite lifting
+conditions are subgroup equalities. Statements
+on a single set of words will use any
+\emph{fixed finite list} of the measurements.
+
+\Needspace{8\baselineskip}
+\ntitle{One midpoint suffices on the given coordinates}\label{sec:application}
+
+Put $W_0=U_0\cap V_0$, using the common
+168-dimensional space to take the intersection.
+Define
+\[
+  S_1=\{(\xi,\zeta)\in U\oplus V:
+                        P_{W_0}\xi=P_{W_0}\zeta\}.
+\]
+It is a rational space. In the rest of the
+example take $S=S_1^N$.
+
+\begin{theorem}\label{th:actual}
+For the comparison of Section~\ref{sec:comparison},
+the time must be at least two. At time two
+every feasible rational covariance is obtained
+by requiring the endpoint to lie in $S$ and
+imposing exactly $16N$ additional independent
+equations using the midpoint. The total rank
+is $277N$, and these ranks are necessary.
+One can restrict the midpoint variables to
+$32N$ positions already having zero endpoint.
+The graph of \eqref{eq:graph} has index
+$M^{8N}$ on the supported residues.
+\end{theorem}
+
+\begin{proof}
+Theorem~3 of \kxbase{} forces the entire
+support $S$, even for correlations across
+copies. The dimension of $W_0$ is $59$, so
+the equality of its two projections gives
+$59$ independent constraints on the pair.
+In Theorem~\ref{th:joint} the dimensions are
+\[
+             b=336N,\quad l=134N,\quad m=75N .
+\]
+This gives time two, $261N$ endpoint equations
+and $2m-l=16N$ further equations. The necessary
+time and ranks refer to the model of fixed
+linear equations with the covariance of
+\eqref{eq:cov}, hence also to the limiting
+moments in Proposition~\ref{prop:necessary}.
+Of the original coordinates, at least $24$
+on the second side and $30$ on the first
+are prescribed zero by the table in
+Section~\ref{sec:records} alone. Apply
+Proposition~\ref{prop:zeros} with $r=16N$.
+
+The choice of graph passes every finite test
+on $S$ by \kibase{}, Theorem~6, and the inclusion
+of supports in \kxbase{}, Section~3. The
+lattice $D$ is primitive in $D'$, and its
+residue group has order $M^{75N}$. The graph
+has order $M^{67N}$ and is contained in this
+group. This proves the index.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Reading the sharp degree from returns}\label{sec:infimum}
+
+Write $D_1'=S_1\cap\Z^{336}$, and use as
+reference the covariance $\Sigma_0$ of the
+two projections of \emph{one} standard vector
+onto $U,V$. Write $S_0$ for its image and
+$D_0'=S_0\cap\Z^{336}$. The reference is
+smaller than $S_1$. Put
+\begin{align*}
+ g&=\gcd(M,106),\qquad
+ \theta=\frac{114920}{31027},\qquad
+ \delta=\frac{775675}{1345056064},\\
+ f_{\nbref}(M)&=\log\nbvol(D_0')
+           -\tfrac12\log\nbdet\Sigma_0+7\log M-\log g .
+\end{align*}
+The reference retains only a fraction $g/M$
+of the graph by \kibase{}, Proposition~5.
+
+\begin{corollary}\label{cor:degree}
+Under the requirements of
+Section~\ref{sec:comparison}, the infimum of
+the degree \eqref{eq:deg} over fixed systems
+of midpoint equations is
+\begin{equation}\label{eq:inf}
+    N f_{\nbref}(M)+N\log(g M)
+                +\frac N2\log\frac{\theta\delta}{\kappa}.
+\end{equation}
+Here $\kappa$ is the algebraic number of degree
+thirteen defined by \kxbase{}, Section~9,
+with $0.28027084344678<\kappa<0.28027084344679$.
+The infimum is unattained.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:counts} and
+Theorem~\ref{th:actual} the degree is
+\[
+        8N\log M+N\log\nbvol(D_1')
+                              -\tfrac12\log\nbdet\Sigma .
+\]
+This is the degree in \kxbase{}, Proposition~4.
+Theorem~5 there gives \eqref{eq:inf} over
+real covariances. Theorem~11 and Corollary~12
+there show that $\kappa^N$ is irrational and
+equality is impossible for rational covariance.
+They give rational approximations with the
+exact mean conditions and all graph tests.
+Each is realized by Theorem~\ref{th:actual}.
+\end{proof}
+
+The passage to counts takes the word length
+to infinity for fixed equations. One can
+also take successive finite families of the
+approximations and choose the lengths large
+enough at each stage. The estimates for the
+degree are then relative to the indicated
+$M$ at that stage. For each family there is
+one selection before imposing any of its
+equations, by Theorem~\ref{th:paths}.
+This implements the mean tests at all
+occupied matching values, with the finite
+classes present by \eqref{eq:kernel}. It does
+not assert that finitely many words sample
+every real value.
+
+\paragraph{Keeping both conditional variances.}
+There is a related choice with rational
+attainment. Retain the joint covariance
+between the two kernels and the original
+marginals. Remove the rank-one covariance
+per copy between the first kernel and the
+second reading. The opposite covariance
+was already zero. With this choice the
+kernels together are independent of the
+two readings for the Gaussian law.
+
+Specifically, in \kxbase{}, Section~6, take
+$L_0=0$. By Theorem~3 and Proposition~16 there,
+the support is still $S$, and the conditional
+covariances as well as the means are the
+individual ones. In \eqref{eq:inf} replace
+$\kappa$ by $1+\varepsilon$ where
+\[
+             \varepsilon=51020415/1207418998951 .
+\]
+The optimum takes the two measured components
+independent of each other and independent
+of both kernels. Thus its covariance is
+rational, using the rational orthogonal
+projections. It is attained at one midpoint
+with the same number of equations. This is
+a change of the required correlations in
+Section~\ref{sec:comparison}. Under the
+original requirements the individual
+conditional variances cannot both be kept.
+
+\paragraph{What remains to be counted.}
+The endpoint degree above omits the volume of
+the kernel of the sum map. We now estimate
+this missing factor for the original walks.
+The calculation also gives a quantitative
+version of the projection bound in
+Proposition~\ref{prop:zeros}.
+
+\Needspace{8\baselineskip}
+\ntitle{Denominators and a finite pairing}\label{sec:finite}
+
+For a rational $s$ by $r$ matrix $B$ put
+\[
+  \Gamma_B=\{z\in\Z^r:Bz\in\Z^s\},\qquad
+  \nbD(B)=[\Z^r:\Gamma_B].
+\]
+This is the order of the image of $B\Z^r$
+modulo $\Z^s$. It equals the least common
+denominator of all minors, including all
+sizes. Indeed both quantities are unchanged
+by unimodular operations, by Cauchy--Binet
+for the second. Reduce a common multiple of
+$B$ to Smith form. At each prime the negative valuations
+of the nonzero diagonal entries, taken in
+absolute value and added, give both the
+largest denominator exponent of a minor
+and the valuation of the image order. In particular
+\begin{equation}\label{eq:inv}
+     \nbD(B^{-1})=|\det B|\,\nbD(B)
+\end{equation}
+when $B$ is invertible, since
+$B\Gamma_B=\Gamma_{B^{-1}}$.
+
+For symmetric $B$ put $F=\Z^r/\Gamma_B$.
+The pairing
+\[
+   \beta:F\times F\longrightarrow\Q/\Z,\qquad
+   \beta(\bar x,\bar y)=x\tp B y\bmod\Z
+\]
+is well defined and nonsingular. Call a
+subgroup $J\subset F$ isotropic if its
+internal pairings vanish. Set
+\[
+       m(B)=\frac{\nbD(B)}
+                    {\max\{|J|:J\text{ isotropic in } F\}} .
+\]
+This is the minimum index in $\Z^r$ of a
+full sublattice on which $B$ has integral
+pairings, by taking images and inverse images
+in $F$. Since $J\subset J^\perp$ for an
+isotropic subgroup, nonsingularity gives
+\begin{equation}\label{eq:interval}
+         \sqrt{\nbD(B)}\le m(B)\le\nbD(B).
+\end{equation}
+Here $|J|\,|J^\perp|=|F|$ follows from the
+identification of $F$ with its character
+group. A character on a subgroup extends,
+since one can extend it one generator at a
+time by divisibility of $\Q/\Z$.
+
+\begin{lemma}\label{lem:four}
+For every rational symmetric matrix $B$,
+\begin{equation}\label{eq:four}
+            m(B^{\oplus4})=\nbD(B)^2 .
+\end{equation}
+Four is the least uniform positive number
+of equal copies for equality in the lower
+bound of \eqref{eq:interval}.
+\end{lemma}
+
+\begin{proof}
+It suffices to find in $F^4$ an isotropic
+subgroup of order $|F|^2$. The primary parts
+are orthogonal, so work one prime at a time.
+
+For an odd prime $p$, let $p^d$ annihilate
+the primary group. There are integers $a,b$
+with $a^2+b^2=-1\bmod p^d$. Modulo $p$, the
+squares and $-1$ minus the squares each have
+more than $p/2$ elements, so they intersect.
+A nonzero component has invertible derivative,
+allowing successive lifts. Now
+\[
+             (x,y)\longmapsto(ax-by,bx+ay)
+\]
+negates the sum pairing on two copies. Its
+graph has the required order and is isotropic.
+
+At two, two copies already suffice. If the
+exponent is $2^d$ with $d\ge2$, take
+$J=2^{d-1}F$ in this primary part. It is
+isotropic and $J^\perp$ is killed by
+$2^{d-1}$. The induced pairing on
+$J^\perp/J$ is nonsingular. An isotropic
+subgroup of the required size in two copies
+of the quotient pulls back to one in $F^2$,
+since the order of the quotient is
+$|F|/|J|^2$. Induct on $d$, taking the
+diagonal subgroup if the exponent divides
+two. This completes the proof of equality.
+
+For $B=(1/3)$ an odd number of copies gives
+nonsquare order. For two copies the equation
+$x^2+y^2=0\bmod3$ has no nonzero solution.
+\end{proof}
+
+This argument concerns the finite pairing.
+We next show that its least index already
+controls the real volume of a lattice of
+integer solutions, up to a factor depending
+only on the rank.
+
+\Needspace{8\baselineskip}
+\ntitle{An index estimate in every rank}\label{sec:enlarge}
+
+Fix a positive rational form $R_0$ of rank
+$r$ on $\Z^r$, write $B=R_0^{-1}$ and put
+$n=r+4\lceil r/4\rceil$. Consider rational
+$n$ by $r$ matrices $Y$ and integer $n$ by
+$r$ matrices $D_2$ with
+\[
+                    Y\tp Y=Y\tp D_2=R_0.
+\]
+Write $P$ for projection onto $\nbim Y$.
+The lattice $P\Z^n$ contains $Y\Z^r$.
+Define $g=[P\Z^n:Y\Z^r]$.
+
+\begin{theorem}\label{th:enlarge}
+There is a constant $c_r$ depending only
+on $r$ such that
+\begin{equation}\label{eq:enlarge}
+               m(B)\le \min g\le c_r m(B).
+\end{equation}
+The minimum is taken in the dimension $n$
+above, the least one that works for all $R_0$.
+In ranks one through three one can use
+$c_r=1$.
+\end{theorem}
+
+We recall the index interpretation in
+\nabase{}, Proposition~9. An embedding of
+a lattice is primitive if its span meets the
+target lattice exactly in the given image.
+The possible $g$ are the indices of full
+sublattices $\Gamma\subset\Z^r$ for which
+$(\Gamma,B)$ embeds isometrically and
+primitively into $\Z^n$ with its unit metric.
+
+Indeed set $A_0=YB$. Then $A_0\tp A_0=B$
+and $A_0\tp D_2=I_r$. The group
+$\Gamma=A_0^{-1}(\Z^n)$ is contained in
+$\Z^r$ and is dual to $A_0\tp\Z^n$.
+Since $P=Y A_0\tp$, one gets
+$g=[\Z^r:\Gamma]$. Conversely a primitive
+embedding extends to such a rational map
+$A_0$, and $A_0\tp\Z^n=\Gamma^\vee$ contains
+$\Z^r$. Lift its coordinate vectors by
+$D_2$ and take $Y=A_0 R_0$. This proves
+the interpretation and the lower bound.
+The small ranks are \nabase{}, Theorem~10.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:enlarge}]
+First choose a constant \emph{before} choosing
+$R_0$. Among integral lattices in $\Q^n$
+with Gram determinant one for the unit
+metric, there are only finitely many isometry
+classes. Indeed the successive minima are
+at least one and their product is bounded in
+terms of $n$ by Minkowski's second theorem.
+Thus one can find $n$ independent vectors of
+bounded length. Their integral Gram matrices
+have only finitely many possibilities. Their
+span over $\Z$ has bounded index, leaving only
+finitely many overlattices as well. Choose
+one lattice $L_a$ per class in $\Q^n$, and a
+positive integer $\lambda$, divisible by four,
+with
+\begin{equation}\label{eq:sandwich}
+               \lambda\Z^n\subset L_a
+                          \subset\lambda^{-1}\Z^n
+                             \qquad\text{for all }a .
+\end{equation}
+
+Take a lattice $\Gamma\subset\Z^r$ of index
+$m(B)$ on which $B$ has integral Gram matrix
+$B_0$ in a basis. We construct a primitive
+embedding of $(\lambda\Gamma,B)$ in some
+$L_a$. Its matrix to be represented is
+$\lambda^2 B_0$.
+
+At each finite prime the rational unit
+space contains $r$ hyperbolic planes by
+\nabase{}, Section~11. Intersect a totally
+isotropic subspace of dimension $r$ with
+$\Z_p^n$, giving a primitive system $e$ of
+$r$ columns. By unimodularity choose integral
+columns $f$ with $e\tp f=I_r$ and put
+$F=f\tp f$. The columns $e+fX$ have Gram
+matrix
+\[
+                        X+X\tp+X\tp F X .
+\]
+For odd $p$ first replace $f$ by $f-e F/2$,
+so the new $F$ is zero, and take
+$X=\lambda^2 B_0/2$. These columns are
+primitive by pairing with the new $f$.
+At two solve on symmetric matrices in
+$4M_r(\Z_2)$ by iteration of
+\[
+                  X\longmapsto(\lambda^2 B_0-X F X)/2 .
+\]
+This stays in the indicated ball and increases
+the divisibility of differences by at least
+one power of two. At the limit the columns
+agree with $e$ modulo two and are primitive.
+
+Over $\Q$ use Meyer's theorem as in
+Section~\ref{sec:fixed}, since $n\ge r+4$.
+A rational embedding is already integral and
+primitive at all but finitely many primes.
+At the other primes transport the local unit
+lattice by an isometry taking the local
+primitive frame to this rational frame. Such
+an isometry exists by Witt extension. As in
+\nabase{}, Section~16, these lattices are
+the completions of one rational lattice.
+One simply takes inverse images between
+common upper and lower integer multiples of
+the unit lattice using the Chinese remainder
+theorem. The resulting lattice is integral
+of Gram determinant one since this determinant
+is a positive rational unit at every finite
+prime. The embedding is primitive there,
+as one sees at all the finite primes.
+
+Transport the lattice to its representative
+$L_a$ and write $A_0$ for the extended rational
+isometry of the source into the unit space.
+Primitivity gives $A_0^{-1}(L_a)=\lambda\Gamma$.
+Consequently \eqref{eq:sandwich} implies
+\[
+        \lambda^2\Gamma
+                    \subset A_0^{-1}(\Z^n)\subset\Gamma .
+\]
+The middle lattice therefore has index at
+most $\lambda^{2r}m(B)$ in $\Z^r$ and embeds
+primitively into the unit lattice. The index
+interpretation proves the assertion.
+\end{proof}
+
+The finite choice of ambient lattices is the
+reason a multiplicative constant suffices even
+in ranks where integral unimodular lattices
+are no longer unique. We claim no bound here
+on its growth with $r$.
+
+\paragraph{Example.}
+Take $R_0=(p)$ for a prime $p$. One copy
+requires $g=p$, since the only isotropic
+subgroup of the pairing for $1/p$ is zero.
+For $p\equiv3\bmod4$, two copies still
+require $p^2$, by the same argument with two
+squares. With four equal copies the optimum
+is between $p^2$ and $c_4p^2$, uniformly in
+$p$, by Lemma~\ref{lem:four}. This difference
+in the exponent has a direct effect on the
+volume of a kernel.
+
+\Needspace{8\baselineskip}
+\ntitle{Trading extra equations for a smaller volume}\label{sec:trade}
+
+For a rational $k$-dimensional subspace
+$E\subset\Q^n$ put
+\[
+             H(E)=\nbvol(E\cap\Z^n).
+\]
+Write $P_E$ for orthogonal projection. Given
+a positive definite rational $R_0$ of size
+$r$, consider the representation
+\begin{equation}\label{eq:represent}
+      R_0=D_2\tp P_E D_2,\qquad
+                         D_2\in M_{n,r}(\Z).
+\end{equation}
+Unlike Section~\ref{sec:enlarge}, we allow
+$k>r$. The equations $P_E(w-D_2x)=0$ now
+have rank $k$. An extra equation can force
+a component of $w$ to vanish even when that
+component is unused by the least lift.
+
+\begin{theorem}\label{th:trade}
+In every representation \eqref{eq:represent},
+$\nbD(R_0)$ divides $H(E)^2$. Put
+\[
+        s_r=\begin{cases}
+                2 & r=1,\\
+                3 & r\ge2 .
+              \end{cases}
+\]
+There is a constant $C_r$ independent of
+$R_0$ such that
+\begin{equation}\label{eq:trade}
+           H(E)^2\le C_r\nbD(R_0)
+\end{equation}
+can always be achieved with
+$k=r+s_r$ and $n=k+4\lceil k/4\rceil$.
+The number $s_r$ is the least uniform allowance
+of extra equations for such a bound, even if
+the ambient dimension is unrestricted.
+\end{theorem}
+
+\paragraph{Why an extra equation matters.}
+For $R_0=(p)$ the minimum rank $k=1$ gives
+$H(E)^2\ge p$ by Section~\ref{sec:enlarge},
+whereas $\nbD(R_0)=1$. Using four squares
+for $p$ and taking $E=\Q^4$ gives $H(E)=1$
+with four equations. The theorem needs at
+most three equations for a uniform bound
+over \emph{all} positive rationals. It does
+not assert equality in \eqref{eq:trade}
+with $C_r=1$ in the unit coordinates.
+
+\Needspace{8\baselineskip}
+\ntitle{Reduction to integral lattices}\label{sec:abstract}
+
+Call a Euclidean lattice $L$ integral if all
+its pairings are integers. Write $d(L)$ for
+the determinant of its Gram matrix in a basis.
+Its dual $L^\vee$ consists of vectors in its
+real span with integer pairings against $L$.
+The group $L^\vee/L$ has order $d(L)$ and
+carries the nonsingular pairing given by
+inner products modulo $\Z$.
+
+For $k\ge r$ let $\Delta_k(R_0)$ be the least
+$d(L)$ for an integral lattice $L$ of rank
+$k$ whose dual contains $r$ vectors $Y$ with
+Gram matrix $R_0$. With $B=R_0^{-1}$ this is
+finite, since one can take a full sublattice
+of $(\Z^r,B)$ clearing all denominators and
+append unit vectors. In rank $r$ one has
+\begin{equation}\label{eq:Deltar}
+            \Delta_r(R_0)=\det(B)\,m(B)^2 .
+\end{equation}
+Indeed, identifying $L$ with its image under
+$Y^*$ gives a sublattice of $\Z^r$ with form
+$B$. Conversely on such a sublattice use the
+vectors with coordinate matrix $R_0$ in the
+space with metric $B$.
+
+\begin{lemma}\label{lem:abstract}
+For fixed $k$, the least possible $H(E)^2$
+in \eqref{eq:represent} is between
+$\Delta_k(R_0)$ and $c_k^2\Delta_k(R_0)$,
+using $n=k+4\lceil k/4\rceil$ for the upper
+bound. Every admissible $d(L)$ is divisible
+by $\nbD(R_0)$.
+\end{lemma}
+
+\begin{proof}
+The columns of $Y=P_E D_2$ belong to the
+dual of $E\cap\Z^n$. For any admissible $L$
+their images in $L^\vee/L$ generate a group
+which maps onto the image of $R_0\Z^r$
+modulo $\Z^r$, by pairing against $Y$.
+This proves divisibility and the lower bound.
+
+For the converse apply Section~\ref{sec:enlarge}
+to the inverse of a Gram matrix of $L$.
+The finite pairing of the Gram matrix itself
+is trivial. Thus a sublattice $L'$ of index
+at most $c_k$ embeds primitively into $\Z^n$.
+
+The vectors $Y$ remain in $(L')^\vee$.
+Their images on extension of the embedding
+are projections of integral vectors, since
+a homomorphism from a primitive sublattice
+to $\Z$ extends to the whole lattice.
+Take the resulting columns for $D_2$ and the
+span of the embedding for $E$. This gives
+$H(E)^2=d(L')\le c_k^2 d(L)$.
+\end{proof}
+
+By \eqref{eq:Deltar} and Lemma~\ref{lem:four},
+\begin{equation}\label{eq:equal4}
+         \Delta_{4r}(R_0^{\oplus4})=\nbD(R_0)^4 .
+\end{equation}
+Thus one can keep the minimum number of
+equations and meet the volume bound for
+four identical copies taken together. We
+now work with a single input.
+
+\Needspace{8\baselineskip}
+\ntitle{Removing isotropic subgroups}\label{sec:remove}
+
+Use $F,\beta$ of Section~\ref{sec:finite}
+for $B=R_0^{-1}$. Choose an isotropic
+subgroup $J$ of largest order. The quotient
+\[
+             F_1=J^\perp/J,\qquad d=|F_1|
+                                      =|F|/|J|^2
+\]
+carries an induced nonsingular pairing
+$\beta_1$. It is anisotropic, meaning that
+no nonzero element pairs to zero with itself.
+Otherwise its span would extend $J$.
+
+For each prime $p$ the primary part of $F_1$
+is killed by $p$. Indeed a point of order
+$p^a$, $a\ge2$, gives a nonzero isotropic
+multiple by $p^{a-1}$. Regard its pairing as
+a form over $\mathbf F_p$ by identifying $1/p$
+modulo $\Z$ with $1$. At odd primes its
+dimension is at most two. After diagonalizing,
+any ternary form with three nonzero coefficients
+has a nontrivial zero by intersecting the two
+sets of size $(p+1)/2$ obtained on setting
+the third coordinate to one. At two the
+dimension is at most one since the self-pairing
+is linear over $\mathbf F_2$. For $r=1$ the
+group is cyclic, so the bound is one at every
+prime.
+
+\begin{lemma}\label{lem:smallL}
+There is a positive definite integral lattice
+$T_0$ of rank $s_r$ such that $T_0^\vee/T_0$
+contains $(F_1,-\beta_1)$ isometrically.
+One can take $d(T_0)=d$ for $r\ge2$ and
+$d(T_0)\in\{d,2d\}$ for $r=1$.
+\end{lemma}
+
+\begin{proof}
+Set $d'=d$ except when $r=1$ and $d$ is
+odd, in which case set $d'=2d$. We specify
+local integral lattices of determinant $d'$.
+At an odd prime diagonalize the negative
+pairing on the primary part with nonzero
+entries $b_i/p$ modulo $\Z$. For each take
+the one-dimensional lattice of Gram entry
+$p u_i$ with $u_i$ a unit congruent to
+$b_i^{-1}$ modulo $p$. Its dual quotient has
+the specified pairing. There is at least one
+remaining dimension. Fill with unit entries,
+choosing the last unit so the determinant is
+$d'$. This works since the number of such
+$b_i$ is the valuation of $d'$.
+
+At two, for rank three use
+$\diag(d',v,v)$ with $v=1$ or $-1$.
+If $d'$ is even its valuation is one, and
+the dual quotient has its unique nonsingular
+pairing of order two. If odd the quotient
+is trivial. The two Hasse invariants are
+opposite, since the two cross symbols cancel
+and $(-1,-1)_2=-1$.
+
+For rank two, $d'$ always has valuation one
+at two. Use $\diag(v,d'/v)$ with $v=1$ or
+$5$. The quotient of order two accommodates
+the required part, possibly trivial. Again
+the two Hasse invariants are opposite, since
+$(5,d'/5)_2=(5,-d')_2=-1$ for odd valuation
+of $d'$.
+
+Take the positive space over $\R$. At almost
+all primes the Hasse invariant is one. Choose
+the sign at two so their product over all
+places is one. The existence theorem for
+rational quadratic forms with prescribed
+local spaces gives a positive rational space
+with these completions. Here the dimensions
+and determinant classes already agree.
+
+Transport the indicated lattices to this
+space and patch as in Section~\ref{sec:enlarge}.
+At almost all primes one may simply use any
+fixed rational basis, since its Gram matrix
+is integral with unit determinant there.
+The global lattice has Gram determinant
+$d'$ by its valuations and positivity. Its
+dual quotient is the orthogonal sum of the
+local ones. This proves the lemma.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Completing the volume bound}\label{sec:completion}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:trade}]
+Let $\Gamma\subset\Z^r$ be the inverse
+image of $J^\perp$ in $F$. It has index
+$|J|$. Map $\Gamma$ to $F_1$ by reduction
+and quotient, then into $T_0^\vee/T_0$ by
+Lemma~\ref{lem:smallL}. Write $\rho$ for
+the resulting homomorphism.
+
+In the orthogonal sum of $\Q^r$ with form
+$B$ and the rational space of $T_0$, take
+\[
+  L=\{(x,t):x\in\Gamma,\ t\in T_0^\vee,\
+                                t\bmod T_0=\rho(x)\}.
+\]
+It is integral. Indeed the two fractional
+pairings cancel by construction. The
+columns of $(R_0,0)$ have Gram matrix $R_0$
+and belong to $L^\vee$, since their pairings
+against $(x,t)$ are the integer coordinates
+of $x$. Finally projection to $\Gamma$ has
+kernel $T_0$, so
+\begin{align*}
+           d(L)&=|J|^2\det(B)\,d(T_0)\\
+               &=\nbD(R_0)\,d(T_0)/d .
+\end{align*}
+Here we used $|J|^2 d=\nbD(B)$ and
+\eqref{eq:inv}. Thus
+\[
+       \Delta_{r+s_r}(R_0)=\nbD(R_0)
+             \quad (r\ge2),\qquad
+       \Delta_3(R_0)\le 2\nbD(R_0)
+             \quad (r=1).
+\]
+Apply Lemma~\ref{lem:abstract} to get an
+actual projection in unit coordinates.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{th:trade}]
+Fix any integer bound $C\ge1$. Choose a prime
+$p>C$ for which $-1$ and all the integers
+$1,\ldots,C$ are squares modulo $p$.
+For instance use a prime congruent to one
+modulo $8C!$ and quadratic reciprocity.
+Choose $1\le q<p$ nonsquare modulo $p$.
+Set
+\[
+ R_0=\begin{cases}
+       (p/q) & r=1,\\
+       \diag(p,p/q)\perp I_{r-2} & r\ge2 .
+     \end{cases}
+\]
+Then $\nbD(R_0)=q$. Suppose an integral
+lattice $L$ of rank less than $r+s_r$ has
+$d(L)\le Cq$ and its dual contains the
+required columns. Pad by unit coordinates to
+rank $r+s_r-1$. By Lemma~\ref{lem:abstract}
+and its divisibility argument, $d(L)=a q$
+with $1\le a\le C$. Thus at $p$ the lattice
+is unimodular, its dual is itself, and the
+determinant is nonsquare.
+
+For $r=1$ the vector of length squared $p/q$
+is nonzero modulo $p$ and isotropic. Its
+binary space would be hyperbolic, of
+determinant $-1$ up to squares. This is
+impossible.
+
+For $r\ge2$ split off the $r-2$ unit vectors
+over $\Z_p$. The remaining four-dimensional
+space still has nonsquare determinant.
+The two columns of Gram matrix $\diag(p,p/q)$
+are independent modulo $p$. Indeed a linear
+combination divisible by $p$ would have
+squared length divisible by $p^2$, forcing
+\[
+                   x^2+y^2/q=0\bmod p
+\]
+for its coefficients. Both must vanish since
+$-1$ is a square and $q$ is not. Hence the
+reduction has a totally isotropic plane.
+In a basis beginning with that plane the Gram
+matrix has blocks $0,A,A\tp,B'$ in reading
+order, with determinant $(\det A)^2$. This
+is the desired contradiction.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The full volume on the walks}\label{sec:fullvolume}
+
+Return to the endpoint covariance $\Sigma$,
+viewed in the original $b$ coordinates and
+zero off its support $S$. We keep $D=S\cap\Z^b$
+and the solution lattice $\Lambda$ of
+Section~\ref{sec:experiment}, before imposing
+a finite subgroup. Put $n(k)=k+4\lceil k/4\rceil$.
+
+\begin{theorem}\label{th:fullvolume}
+At one midpoint, $\nbD(\Sigma)$ divides
+$\nbvol(\Lambda)^2$ for every system of
+equations. Suppose $\Sigma|_S\le 2I_S$,
+$\Sigma$ is rational and the increase
+of the form has rank $r>0$.
+\begin{enumerate}
+\item With $n(k)$ positions of zero endpoint,
+$k=r+s_r$, one can realize the covariance
+and lift every $x\in D$ using $k$ midpoint
+equations, with
+\begin{equation}\label{eq:allvol}
+        \nbvol(\Lambda)^2\le C(b)\,\nbD(\Sigma).
+\end{equation}
+\item For four copies of the same input,
+one can use the minimum $4r$ midpoint
+equations and $n(4r)$ positions of zero
+endpoint across the copies, when available.
+The upper bound is $C(4b)\nbD(\Sigma)^4$.
+\end{enumerate}
+The constants depend only on the indicated
+ambient dimensions, including when $S$ varies.
+\end{theorem}
+
+\begin{proof}
+For any rational subspace with integral
+lattice basis matrix $F$, projection is
+$P=F(F\tp F)^{-1}F\tp$. Thus
+$\nbD(P)$ divides $\det(F\tp F)$, by the
+index formula \eqref{eq:inv} applied to
+the integral Gram matrix and by integral
+multiplication on either side. Use this on
+the solution space. The covariance at one
+midpoint is $A P A^*$ for integral $A$, which
+proves divisibility.
+
+For the upper bounds write $X$ for an
+integral basis matrix of $D$ and $G_D$ for
+the matrix of the endpoint form $G$ on this
+basis. Then
+\[
+             \Sigma=X G_D^{-1} X\tp,\qquad
+             \nbD(\Sigma)=\det(G_D)\nbD(G_D).
+\]
+
+Indeed $X$ has an integral left inverse by
+primitivity, giving equality of denominators
+in the first identity. Use \eqref{eq:inv}.
+In the midpoint formula \eqref{eq:zeros} take
+\[
+           R_0=G_D/2-X\tp X/4
+\]
+on the quotient by its kernel, using an
+integral basis adapted to the kernel.
+Passing to this quotient leaves the
+denominator unchanged, and
+\begin{equation}\label{eq:clear}
+                 \nbD(R_0)\le 4^r\nbD(G_D).
+\end{equation}
+Indeed $4R_0$ has denominator dividing
+$\nbD(G_D)$, and multiplication by four on
+an image group generated by $r$ elements has
+kernel of order at most $4^r$.
+
+Use Theorem~\ref{th:trade} or
+\eqref{eq:equal4} with Lemma~\ref{lem:abstract}
+in the indicated number of zero positions.
+As in Proposition~\ref{prop:zeros}, impose
+$P_E(w-D_2 x')=0$ where $x'$ is the list of
+quotient coordinates of the endpoint.
+These equations lift every endpoint and give
+the required change. The kernel at $x=0$ is
+the set of pairs $(a,-a)$ with $a$ perpendicular
+to $E$, extended by all unused axes. Hence
+\begin{equation}\label{eq:splitvol}
+            \nbvol(\Lambda)^2=
+                  \det(G_D)\,2^{b-k} H(E)^2 .
+\end{equation}
+Here $b,k,G_D$ refer to the full input, also
+in the repeated case. We used \eqref{eq:volume}
+and $H(E^\perp)=H(E)$. For the latter, the
+projection of the unit lattice to $E$ is
+the dual of $E\cap\Z^n$ by primitivity.
+Its kernel is $E^\perp\cap\Z^n$, giving the
+identity by multiplication of volumes.
+Combining \eqref{eq:clear} and \eqref{eq:splitvol}
+proves both assertions since the denominators
+multiply on direct sums.
+\end{proof}
+
+All ranks in the estimates are bounded by
+functions of $b$. The constants in
+Theorem~\ref{th:enlarge} enter this argument.
+The result gives no dimension-independent
+upper constant.
+
+\Needspace{8\baselineskip}
+\ntitle{Arbitrary time and no prescribed zeros}\label{sec:paired}
+
+The use of zero endpoint positions was to
+keep a single midpoint. Without this restriction
+the volume bound works on all supports.
+
+\begin{corollary}\label{cor:anytime}
+Fix $b$ and rational time $c>0$. Choose
+$j,q$ with $j/q^2=c$ and $j$ sufficiently
+large in terms of $b$. For every rational
+$\Sigma$ satisfying \eqref{eq:necessary},
+the minimum squared volume of the solution
+lattice is between
+\[
+              q^{-2b}\nbD(\Sigma)
+              \quad\text{and}\quad
+              C(b,j,q)\nbD(\Sigma).
+\]
+The upper bound uses at most $r+s_r$
+further equations for $r>0$, with $r$ from
+\eqref{eq:r}, and none for $r=0$.
+\end{corollary}
+
+\begin{proof}
+The lower bound follows as in
+Theorem~\ref{th:fullvolume} since
+$q^2\Sigma=A P_V A^*$ and multiplication
+by $q^2$ on the finite image of $\Sigma$
+has kernel of order at most $q^{2b}$.
+
+In each coordinate pair off as many portions
+as possible, reserving at least one unpaired
+portion. Use $w$ for a list of the differences
+on disjoint pairs, with $n(r+s_r)$ entries
+for $r>0$. Take $j$ large enough to have this
+many for all $1\le r\le b$. Every integer
+pair $(x,w)$ is possible, using the reserved
+portions to adjust the endpoint. The rows for
+the sums and differences are mutually
+orthogonal. The least real cost at $(x,w)$ is
+\[
+                     \|x\|^2/j+\|w\|^2/2 .
+\]
+Apply Theorem~\ref{th:trade} as before to
+$2(G_D/q^2-X\tp X/j)$ modulo its kernel.
+Its denominator is at most
+$(jq^2)^r\nbD(G_D)$. At endpoint zero, the
+map to $w$ has fixed kernel lattice and
+quotient form $I/2$. Requiring $w\in E^\perp$
+therefore gives kernel volume equal to a
+fixed factor times $H(E)$. Now use
+\eqref{eq:volume}. For $r=0$ omit the
+differences from the same calculation.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The cost on the two original systems}\label{sec:conclude}
+
+For one copy of Section~\ref{sec:comparison}
+let $Z$ be the physical cross-covariance in
+the original unit axes, a rational matrix
+of size $168$ by $168$. Thus
+\[
+       \Sigma=\begin{pmatrix}P_U& Z\tp\\ Z&P_V\end{pmatrix}.
+\]
+The following estimates are uniform over
+the permitted rational covariances. We use
+$X\asymp Y$ to mean that each of two positive
+quantities is bounded above by a fixed
+multiple of the other.
+
+\begin{corollary}\label{cor:physical}
+For one copy the least $\nbvol(\Lambda)$
+over midpoint equations is comparable to
+$\nbD(Z)$. This order is achieved using
+$19$ midpoint equations on $39$ positions
+of zero endpoint. For four equal copies the
+order is $\nbD(Z)^4$, achieved with the
+minimum $64$ midpoint equations on $128$
+positions of zero endpoint.
+\end{corollary}
+
+\begin{proof}
+For matrices of the same size,
+$\nbD(A+B)\le\nbD(A)\nbD(B)$ by taking
+the sum of the two finite image groups modulo
+the integer lattice. Addition of the fixed
+diagonal blocks therefore changes the
+denominator by bounded factors in either
+direction. With those blocks zero, the
+denominator is exactly $\nbD(Z)^2$, by the
+two separate images and invariance under
+transpose. Thus
+\[
+                  \nbD(\Sigma)\asymp\nbD(Z)^2 .
+\]
+Use Theorem~\ref{th:fullvolume} and the
+$54$ available zero positions per copy.
+Here $n(19)=39$ and $n(64)=128$.
+\end{proof}
+
+The $19$ equations suffice
+for the volume estimate. The sharpness proof
+in Section~\ref{sec:completion} ranges over
+all rational forms and does not give a lower
+bound of $19$ for this particular comparison.
+The lower bound of $16$ from
+Theorem~\ref{th:actual} applies regardless of
+volume.
+
+\paragraph{A necessary divergence.}
+For a fixed number of copies, rational
+approximations to \eqref{eq:inf} with the
+original correlations require
+$\nbvol(\Lambda)\to\infty$ at one midpoint.
+Indeed bounded volume gives bounded
+$\nbD(\Sigma)$ by Theorem~\ref{th:fullvolume}.
+The matrix entries are bounded by the fixed
+marginals. Hence only finitely many matrices
+would occur along a subsequence of bounded
+volume, contradicting nonattainment.
+The finite graph adds its separate index
+in \eqref{eq:all}. Its contribution is the
+same for all these approximations at a given
+modulus.
+
+In particular the density estimate for the
+selection, applied \emph{after} fixing the
+equations, does not remove the cost of the
+equations themselves. One sees that cost
+in the first count \eqref{eq:all}, while the
+return ratio \eqref{eq:ret} can approach the
+finite optimum at fixed modulus.
+
+\paragraph{The example on the first page.}
+Here the midpoint equation has normal vector
+$(3,4)$ of squared length $25$. The endpoint
+form on $\Z$ is $29/50$, so the covariance
+along the first axis is $50/29$. Formula
+\eqref{eq:splitvol} gives
+\[
+           \nbvol(\Lambda)^2
+                  =\tfrac{29}{50}\cdot 2^2\cdot25=58 .
+\]
+The covariance denominator $29$ divides
+this number. The kernel alone has squared
+volume $100$, which disappears in the return
+ratio. Both computations use the same walks.
+
+\paragraph{Classical references.}
+For rational quadratic forms we use Witt
+extension and cancellation, Meyer's theorem,
+and the classification and existence theorems
+over $\Q$ in terms of local forms. For the
+last theorem and the Hilbert symbol formulas
+used in Lemma~\ref{lem:smallL} see
+J.-P.~Serre, \emph{A Course in Arithmetic},
+Part~I, Chapters~III--IV, or O.~T.~O'Meara,
+\emph{Introduction to Quadratic Forms}.
+We also use Minkowski's second theorem on
+successive minima and the theorem on primes
+in arithmetic progressions.
+
+\paragraph{Reproducible checks.}
+The accompanying calculation
+\texttt{cp397\_midpoint.py} uses exact rational
+arithmetic. It checks the coordinate counts,
+the joint support, a rational example of the
+matching means and the rank of the midpoint
+change. It also checks the denominator and
+volume identities on smaller examples.
+The dimension-independent arguments and the
+existence statements over the rationals are
+proved above.
+
+\end{document}

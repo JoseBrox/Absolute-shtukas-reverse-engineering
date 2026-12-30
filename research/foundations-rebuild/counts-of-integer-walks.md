@@ -22,6 +22,8 @@ The proof first adapts the [earlier construction](joint-integral-observations.md
 
 [Projecting integer vectors](projecting-integer-vectors.md) gives the least number of unit axes sufficient to realize any positive rational metric of a fixed rank by imposing equations. It also distinguishes the prescribed integer inputs from the larger lattice that projecting every available vector may produce.
 
+[Using a single midpoint](a-midpoint-on-the-original-walks.md) realizes the two systems of 168 coordinates on these walks and determines which volume is visible in each of the two counts.
+
 ## Reproducing the examples
 
 Run `python3 -B computations/support/integer_walk_observations.py` from the repository root with assertions enabled. The script uses the Python standard library and was checked with Python 3.12.14. It compares the product counts with direct enumeration for all lengths one through four, verifies the scalar moments and parity example, and reproduces the six rows on page 8. At $T=24$ the two forward differences are $2.24221763$ and $-2.24221771$. Only the logarithms and their comparisons use rounded arithmetic. The general estimates and existence of a single selection are proved in the paper.

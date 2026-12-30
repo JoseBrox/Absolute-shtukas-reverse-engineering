@@ -1,9 +1,11 @@
 # Live absolute-shtukas research ledger
 
-**Updated 22 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
+**Updated 30 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
 
 
 ### 30 December 2026 · Conditional observations on integer vectors
+
+[AP-007.34x8j6](../research/foundations-rebuild/a-midpoint-on-the-original-walks.md) constructs each permitted rational joint covariance on the original pair of walks with 16 further equations per copy at one midpoint. It distinguishes the endpoint degree from the volume of all solutions. For fixed dimension the latter squared is controlled by the least common denominator of all covariance minors, using at most three additional equations in the general projection problem. Author proof and exact examples, pending independent review.
 
 [AP-007.34x8j5](../research/foundations-rebuild/projecting-integer-vectors.md) proves the sharp universal number of unit coordinates for a projected Gram matrix of integer vectors. For rank $r$ it is $r+4\lceil r/4\rceil$, or $2r+3$ for arbitrary prescribed lift residues. The paper includes a local criterion and minimum image indices in small ranks and for scalar forms. Author proof, pending independent review.
 

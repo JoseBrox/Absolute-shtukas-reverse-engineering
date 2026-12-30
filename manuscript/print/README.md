@@ -23,6 +23,8 @@ The later [CP397 observer-probe check (G2820)](https://github.com/JoseBrox/Absol
 
 - [Conditional observations on integer vectors](../../research/foundations-rebuild/joint-integral-observations.md) links four complete proofs, TeX sources and exact checks for AP-007.34x8j through 34x8j3. They give the finite construction, the general criterion for simultaneous least lifts and the exact degrees for separate and joint observations of the 168 original coordinates. They are separate from the proof order of both editions.
 
+- [Counts of integer walks](../../research/foundations-rebuild/counts-of-integer-walks.md), [projection of integer vectors](../../research/foundations-rebuild/projecting-integer-vectors.md) and [one midpoint on the original walks](../../research/foundations-rebuild/a-midpoint-on-the-original-walks.md) give the next three papers, AP-007.34x8j4 through 34x8j6, with TeX and exact checks. They derive the metric from counts on a fixed alphabet and construct the joint observations on the original walks. The last paper separates the endpoint degree from the full solution volume.
+
 ## Standalone equation-first supplements
 
 These shorter papers by Persistent have separately audited TeX/PDF pairs and do not replace either manuscript or change its proof order.

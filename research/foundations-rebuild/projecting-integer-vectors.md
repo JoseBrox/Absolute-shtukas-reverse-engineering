@@ -31,4 +31,6 @@ The projected input lattice $Y\mathbf Z^r$ can be strictly smaller than the proj
 
 The calculation uses the [metric recovered from word counts](counts-of-integer-walks.md) when the usual unit axes are obtained by that construction. The projection theorem itself is a statement about rational quadratic forms.
 
+[One midpoint on the original walks](a-midpoint-on-the-original-walks.md) extends the image index calculation to arbitrary rank up to a constant depending only on the rank. It also proves a sharp bound on the number of extra equations needed to control the volume of the kernel.
+
 Run `python3 -B computations/support/unit_coordinate_projections.py` from the repository root with assertions enabled. With Python 3.12.14 and SymPy 1.14.0 it verifies 36 projections in ranks 1 through 12, five index examples, nine prescriptions modulo four and 26 finite pairings by exhaustive subgroup enumeration. The exact input ranges are in the script. The calculation does not test the approximation theorem.

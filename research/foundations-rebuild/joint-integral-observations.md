@@ -66,3 +66,5 @@ python3 -B computations/support/cp397_simultaneous_lifts.py
 ```
 
 The calculations check explicit data and examples. The estimates, uniformity in the number of copies and optimization are proved in the papers. No Lean compilation is claimed. [Counting ordinary words](counts-of-integer-walks.md) now recovers the metric and degree from integer equations once the step alphabet is given.
+
+[One midpoint on the original walks](a-midpoint-on-the-original-walks.md) realizes every admissible rational covariance of the fourth paper by integer equations on the original coordinates. The degree is read from the proportion of solutions returning to zero. The volume controlling how many words satisfy the equations is estimated separately.
