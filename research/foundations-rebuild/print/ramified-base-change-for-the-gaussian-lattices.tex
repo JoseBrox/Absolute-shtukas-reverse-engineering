@@ -1,0 +1,1188 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\alin}{\overline{\Z}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{Base change of Gaussian lattices}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\base}{\ic{5}{metric-degree-and-the-ordered-comparison}}
+\newcommand{\window}{\ic{2}{geometry-from-prime-power-tests}}
+\newcommand{\xpmod}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7ebdaa72f240467377d8855ec8a841a89bf7a31/research/foundations-rebuild/print/adelic-models-from-the-arithmetic-determinant.pdf}{\textup{AP-007.34x5}}}
+\newcommand{\archav}{\operatorname{av}_{\sigma}}
+\newcommand{\convword}{\ap{5b}{convolution-for-arbitrary-linear-systems}}
+\newcommand{\capword}{\ic{14d}{ordinary-reductions-from-positive-volumes}}
+\newcommand{\epc}[2]{\gcite{AutomorphicForms/EigenvalueOneQuarter/ExactProducts/#1}{#2}}
+\newcommand{\plref}[2]{\acite{Foundations/Place/#1}{#2}}
+\newcommand{\rapin}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/53ce02d8bc66d2d3df128e17fd64dac67e93583d/research/foundations-rebuild}
+\newcommand{\witcheck}{\href{\rapin/gln-same-witness-indices-audit.md}{check on joint images}}
+\newcommand{\prc}{\mathbin{\boxtimes}}
+\newcommand{\bB}{\mathsf B}
+\newcommand{\lats}{\mathcal L}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\fieldmeas}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/046abb6f893def2c68024eacd09c0517fa487b56/research/foundations-rebuild/print/the-local-components-as-subspaces-in-one-row.pdf}{\textup{AP-007.34x7c}}}
+\newcommand{\profcheck}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/250f9b8739b0389aafd1c5e255985aa20893d6dc/research/foundations-rebuild/gln-direct-product-and-crt-scope-audit.md}{the Euler team's check on conditional products}}
+\newcommand{\sourceprice}[1]{\gcite{AutomorphicForms/EigenvalueOneQuarter/Model/ProfileLaw}{#1}}
+\newcommand{\profilelaw}{\sourceprice{\texttt{ProfileLaw}}}
+\newcommand{\derivative}{\ap{1a}{differentiating-homogeneous-volumes}}
+\newcommand{\subdef}{\mcite{Adelic/Lattices/SubspaceHeightInequalities}{\texttt{IsBuiltFrom}}}
+\newcommand{\capd}{\mathcal R}
+\hypersetup{pdftitle={Ramified base change for the Gaussian lattices},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x7b}{Ramified base change for the\\Gaussian lattices}{For a finite extension of number fields, the full completed
+lattice at a finite place is a weighted product of the lattices
+above it. This includes all rays and real depths. On systems of
+equations defined over the base field, generic ranks and total
+primitive indices are unchanged. We prove the ordered determinant
+estimate with independent prices at the infinite places and obtain
+the directed systems of the $\mathrm{GL}_n$ solution on one family
+of Gaussian degrees. Wild ramification is allowed throughout.}
+
+\paragraph{Why the issue arises.}
+A base-field equation can acquire several local readings on
+extension. Assigning it to a single prime above the given one can
+lose part of its length. At a ramified prime even the depth of a
+single equation changes. The test case $\Q_2(\sqrt2)/\Q_2$
+has two successive layers above the first layer over $\Q_2$.
+Recovering only the even depths would leave the intervening
+information unexplained.
+
+\paragraph{The results.}
+Sections~\ref{sec:setup}--\ref{sec:global} construct the actual
+maps on the valuation lattices and on their rays.
+Sections~\ref{sec:scalar}--\ref{sec:rates} prove the arithmetic
+estimates and give formulas keeping the same witnesses through
+all precisions. Section~\ref{sec:source} treats the compatibility
+of heights over a directed family.
+
+\paragraph{Inputs.}
+This paper uses \xpmod\ and \exactfam. It can be read independently
+of \fieldmeas. We are working with the valuation lattices attached
+to these degrees. We do not identify arbitrary point realizations
+of the lattices. The comparisons with the anonymous solution are
+paper proofs at its \href{\glsource/Challenge.lean}{pinned revision}.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Field and lattice conventions}\label{sec:setup}
+
+Let $\al$ be an algebraic closure of $\Q$, with algebraic integers
+$\alin$. Take a finite extension $K\subset L$ of number fields in
+$\al$. Write $d=[K:\Q]$ and $\cO_K$ for the ring of integers.
+For a finite place $v$ over $p$ write
+\[
+ e_v=\ord_v p,\qquad
+ w_v=\frac{\log \nf v}{d},\qquad \nu_v=\ord_v/e_v .
+\]
+Here $\ord_v$ assigns 1 to a uniformizer, and $\nf v$ is the size
+of the residue field. For $w\mid v$ use the same definitions over
+$L$, and set
+\begin{equation}\label{eq:weights}
+ \epsilon_w=\frac{e_w}{e_v},\qquad
+ \alpha_w=\frac{[L_w:K_v]}{[L:K]},\qquad
+ w_w=w_v\frac{\alpha_w}{\epsilon_w}.
+\end{equation}
+Thus $\epsilon_w$ is the relative ramification index and
+$\sum_{w\mid v}\alpha_w=1$. At infinity take all complex
+embeddings $\sigma$ of $K$, with both members of conjugate
+pairs. Write $\archav$ for their mean. In particular
+\[
+         \sum_v w_v\ord_v c=\archav\log|\sigma c|
+                                    \qquad(c\in K^\times).
+\]
+
+\paragraph{One common degree family.}
+Use the family of \xpmod\ on the fixed $\al$ with its chosen
+plane data and common limits. A finite list of sites has alphabet
+the product of sets of sizes $q_j\ge1$. Use countably many
+available sites of each size. A frame is a bijection of this
+product. Read the letters by applying its inverse.
+In that frame a profile $X$ has weights
+$\xi_j\in\R$ and records, for each real $u$, the partition given
+by retaining the letters of weights at least $u$. Extend by zero
+weights and identity permutations on unused sites. Profiles are
+identified by their partitions at every level. The zero profile
+has all weights zero. Write $cX$ for multiplication of all
+weights by $c\ge0$. The variance is $V(X)=\sum_j\xi_j^2\log q_j$.
+
+For a matrix $B$ of full row rank give each column a profile
+$X_i$ and a shift $\beta_i\in\R$. The geometric degree $J$ is
+defined over $\al$. At $v$ we have a local degree
+$\Delta_{K,v}$, the conditional mean of a degree at a random
+prolongation $\lambda$ of $v$ with valuation $e_v\nu_\lambda$,
+$\nu_\lambda(p)=1$. By \xpmod, Section 10, for the \emph{same}
+matrix, including any algebraic coefficients,
+\begin{equation}\label{eq:degree}
+ \Delta_{K,v}(B;X,\beta)=\sum_{w\mid v}
+       \frac{\alpha_w}{\epsilon_w}
+       \Delta_{L,w}(B;\epsilon_w X,\epsilon_w\beta).
+\end{equation}
+
+\paragraph{The valuation lattices.}
+Use the geometric lattice of \exactfam, Section 1, over $K$,
+and the local lattices $\lats_{K,v}^a$ over $\alin$ in $a$ rows.
+For either degree $F$ a finite presentation has valuation
+\begin{equation}\label{eq:volume}
+     \vol\big(M(D\cap\ker A)\big)
+      =F\left(\binom AM;D\right)-F(A;D).
+\end{equation}
+Here $D$ is a list of labelled inputs and the stacked matrix
+must be surjective on unrestricted inputs over the indicated
+coefficient ring. The lattice is completed for the distance
+$d_1(U,V)=\vol(U\vee V)-\vol(U\wedge V)$, with $\vee$ sum and
+$\wedge$ intersection. It includes the operations $BU\vee V$
+and $U\wedge B^{-1}V$ with their actual equations. A common shift
+$[s]$ adds $as$ to volume in $a$ output rows. For $s\ge0$ one has $U\le U[s]$.
+
+Write $H$ for the one-row zero profile at shift zero,
+$\bB_t^a=H^a[-t]$ for the ball of depth $t$, and omit the arity
+when clear. In $[\bB_t^a,\bB_0^a]$ the length is
+$\ell_t(Y)=\vol(Y)+at$. A ray $P$ satisfies
+\[
+     \bB_n\le P_n\le\bB_0,\qquad
+     (P_m[s]\wedge\bB_0)\vee\bB_n=P_n
+         \quad(m\ge s+n,\quad s,n\text{ nonnegative integers}).
+\]
+Its dimension is $r(P)=\ell_1(P_1)$, with
+$\ell_n(P_n)=n r(P)$. The upper cut of a profile at $t$
+has terms
+\begin{equation}\label{eq:cut}
+           \lim_{T\to\infty}
+                (L(TX,-Tt)\wedge H)\vee\bB_n
+\end{equation}
+for the corresponding one-label lattice $L$. Limits in bounded
+intervals are metric limits.
+
+\begin{theorem}[Splitting]\label{th:split}
+For each $v$ there is an isomorphism in all arities
+\[
+                \Phi:\lats_{K,v}^a
+                   \longrightarrow\prod_{w\mid v}\lats_{L,w}^a .
+\]
+The $w$-coordinate multiplies all profile weights and shifts by
+$\epsilon_w$ and keeps the matrix coefficients unchanged.
+The valuation and distance downstairs are the sums of those of
+the coordinates with weights $\alpha_w/\epsilon_w$.
+The map induces an isomorphism of the lattices of rays. For the
+coordinate $P^w$ of a ray $P$,
+\begin{equation}\label{eq:rayformula}
+            (P^w)_{\epsilon_w t}=\Phi_w(P_t),\qquad
+            r(P)=\sum_{w\mid v}\alpha_w r(P^w)
+\end{equation}
+for the unique extensions of the rays to all real depths $t\ge0$.
+These maps commute with the matrix operations, copies and passage
+up a tower, with shifts and depths at the indicated scales.
+\end{theorem}
+
+\Needspace{8\baselineskip}
+\ntitle{All bounded systems and the missing depths}\label{sec:split}
+
+\paragraph{The diagonal map.}
+By \eqref{eq:degree} and \eqref{eq:volume} the proposed map on
+presentations has the asserted valuation rule. It respects joins,
+meets, the two matrix operations and direct sums, since it only
+relabels the inputs. Thus the same rule holds for distance. This
+gives an isometry to the weighted product and the image is closed.
+By continuity it commutes also with real shifts, multiplied by
+$\epsilon_w$ on branch $w$.
+
+\paragraph{Why the map is onto.}
+We give the argument of \profcheck, including the boundedness
+point. On each branch work first between the balls of depths
+$\epsilon_w N$ and $-\epsilon_w N$ for an integer $N>0$.
+Approximate a prescribed object there by a presentation and clip
+it between these bounds. Undo the scaling of labels in that
+presentation. Clip the result downstairs between $\bB_N$ and
+$\bB_{-N}$. Its $w$-coordinate is the desired approximation.
+The other coordinates are still unspecified.
+
+By the Chinese remainder theorem in $\cO_L$ choose $a_w$ with
+\[
+  \ord_w(a_w-1)\ge2\epsilon_wN,\qquad
+  \ord_{w'}a_w\ge2\epsilon_{w'}N\quad(w'\mid v,\ w'\ne w).
+\]
+Use multiplication by $a_w$ with the lower bounding ball adjoined.
+On branch $w$ this fixes the approximation. Indeed $a_w-1$
+maps the upper bounding ball into the lower one, so the two
+images with floor adjoined agree. On every other branch the
+result is the lower bound. The ball inclusion follows by applying
+the local column rule to $[a\ \ 1]$ with the indicated shifts.
+The coefficient $a_w$ is available downstairs because the local
+coefficient ring is $\alin$. Joining the individual constructions
+proves density on the product of the bounded intervals.
+
+These intervals exhaust a dense set in each arity. For a single
+label $L(X,\beta)$ the two clipping errors are bounded by
+$\E(Z+\beta-N)_+$ and $\E(-Z-\beta-N)_+$ with
+$Z\sim N(0,V(X))$, by domination on the pair with the unit.
+For an unrestricted surjection the image and the vertical
+section in \eqref{eq:volume} are continuous in the box of inputs.
+For nested boxes the increase of output volume is bounded by the
+increase for the joint image, hence by the input increase by
+projection. For general boxes pass through the coordinatewise
+meet. Bounded input boxes give bounded outputs by an integral
+right inverse to $\binom AM$ applied with zero equation rows.
+Thus one can clip the inputs of a finite presentation and then
+use density. As the number of branches is finite the same $N$
+can be used for all. This proves surjectivity without assuming
+that an arbitrary label is bounded.
+
+\begin{lemma}[Layers from a uniform grid]\label{lem:layer}
+Suppose ray terms and identities are given only at the
+nonnegative multiples of $e>0$, with all three parameters
+$m,s,n$ in this grid. They extend uniquely to all real
+nonnegative parameters.
+\end{lemma}
+
+\begin{proof}
+For $t\ge0$ set $Y_t=Y_m\vee\bB_t$ using any grid point $m\ge t$.
+The ray identities at $s=0$ make this independent of $m$ and
+give $Y_u\vee\bB_t=Y_t$ for $u\ge t$. This also forces uniqueness.
+Consider
+\[
+                 D(s,t)=(Y_{s+t}[s]\wedge\bB_0)\vee\bB_t .
+\]
+For any $u\ge s+t$, $Y_{s+t}$ in this formula can be replaced
+by $Y_u$. Indeed its additional floor shifts to $\bB_t$ and
+modularity with $\bB_t\le\bB_0$ absorbs it. Hence $D(s,t)$
+is increasing in $s$, by using one common large $u$ to compare
+two values. The same representation gives
+$D(s,t')\vee\bB_t=D(s,t)$ for $t'\ge t$.
+
+Take grid points $s'\ge s$ and $t'\ge t$. Then
+\[
+      Y_t=D(0,t)\le D(s,t)\le D(s',t)
+                =D(s',t')\vee\bB_t=Y_{t'}\vee\bB_t=Y_t .
+\]
+This proves the layer identity at every real depth. In particular
+lengths at real depths are $t r$ with $r=\ell_e(Y_e)/e$, since
+the layer identity makes length additive in $t$, and lengths
+are nonnegative.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:split}]
+On branch $w$ the images of the integer terms of a ray satisfy
+the ray identities on the grid of step $\epsilon_w$. Apply
+Lemma~\ref{lem:layer}. Conversely take arbitrary branch rays and
+pull back their terms at $\epsilon_w n$ by $\Phi^{-1}$. These
+give a ray because the identities hold in all coordinates.
+Formula \eqref{eq:rayformula} follows by reduction and the
+weighted valuation identity.
+
+At the level of rays, the assertion about matrices over the local
+ring of coefficients can be seen directly. A matrix maps one ray
+into another if and only if it maps each term into the corresponding
+term. It suffices to check a cofinal set of depths by adjoining
+the floor at lower depths. These conditions correspond exactly
+under $\Phi$, so the induced isomorphism respects both matrix
+operations on rays by their order characterizations. Equivalently
+one can use the layer limits of \plref{GenericFibre}{the generic
+fibre}. Under successive field extensions the scalings and the
+conditional weights multiply. The maps agree first on the
+presentations, then on the completions, and on every ray by
+uniqueness in Lemma~\ref{lem:layer}.
+\end{proof}
+
+\paragraph{The first ramified layer.}
+Above $2$ in $\Q(\sqrt2)$ the image of the term of depth one
+has depth two. Its reduction by adjoining the floor at depth
+one is already the intervening term. The lemma gives its lower
+layers too. Multiplication by $2$ crosses two layers here, while
+$\sqrt2$ crosses one. Using the rational prime as uniformizer in
+both lattices would miss this distinction.
+
+\Needspace{8\baselineskip}
+\ntitle{Global equations, primitive terms and indices}\label{sec:global}
+
+Let $\cM_K$ be the system of subspaces generated by the cuts of
+$J$ over $K$. Its finite objects are images
+\[
+             S=M(D\cap\ker A)
+\]
+where $D$ is a direct sum of cuts, now in the generic fibre.
+The zero and full cuts are allowed. The rows need not be
+surjective here. Over $K$ one may clear denominators and use
+zero inputs on additional identity columns when applying a
+surjective presentation rule. Rank $r$ is normalized to one on
+the full row. We also use the completion in the distance
+$r(S+T)-r(S\cap T)$, specifying when a bound requires a finite
+presentation. The primitive ray $\Lambda_v S$ is the image in
+the local generic fibre of the same expression on the local
+steps, by \exactfam, Section 7. Its term at depth $n$ has length
+$n r(S)$.
+
+\begin{proposition}[The same global expression]\label{prop:base}
+Keeping the profiles and extending coefficients gives a
+rank-preserving map $S\mapsto S_L$ from $\cM_K$ to $\cM_L$.
+It respects sums, intersections, projections and copies. In the
+lattice of Theorem~\ref{th:split},
+\begin{equation}\label{eq:base}
+             \Phi_w((\Lambda_v S)_t)
+                     =(\Lambda_w S_L)_{\epsilon_w t}.
+\end{equation}
+The same holds for rank limits. Each branch has dimension $r(S)$.
+\end{proposition}
+
+\begin{proof}
+For $J$ the valuation of a presentation over $K$ is unchanged over
+$L$. Hence the map of geometric lattices is an isometry and
+respects all operations on the original expressions. The cuts
+\eqref{eq:cut} agree. The image and inverse-image operations on
+rays use the same increasing and decreasing layer limits, preserved
+by the isometry. This gives the generic assertion, including
+rank via the first terms. On a local step the projection to
+branch $w$ in \eqref{eq:cut} replaces $T$ by $\epsilon_w T$
+and $n$ by $\epsilon_w n$, so its ray is the original local
+step over $L$ at the \emph{same threshold}. Use Theorem~\ref{th:split}
+on the entire presentation. In particular a kernel and the
+resulting output on the kernel use the same variables. We obtain
+\eqref{eq:base} at integer depths and then by reduction at real
+depths. The maps to terms at depth $t$ are $t$-Lipschitz in rank
+distance by comparison with the common intersection. This gives
+the assertion on the completion.
+\end{proof}
+
+\paragraph{The local integer ring.}
+On the part of the lattice generated by $K$-linear tests at $v$
+we may work over $R_v=\cO_{K,v}\subset K$. Choose
+$\pi_v\in\cO_K$ with $\ord_v(\pi_v)=1$. This element need not
+generate the prime ideal globally. For a nonzero $a\in\cO_K$ with
+$u=\ord_v a$ and $Y\in[\bB_n,\bB_0]$ one has
+\begin{equation}\label{eq:scalar}
+                   aY\vee\bB_{n+u}=Y[-u] .
+\end{equation}
+For a finite presentation this follows at each component in
+\exactfam, Section 3, since $a$ translates every input by $-u$
+and distributes through a homogeneous system. More explicitly
+in the valuation-ring tests there, the unit factor preserves each
+input and multiplication by a uniformizer translates it by the
+valuation step. This argument also applies if the witnesses have
+coefficients in a larger finite field, where the base scalar
+still has cost $u$. Use a common raise on all labels including
+the reference. The distance between the two displayed expressions
+is zero at the positive stages and remains zero in the limits.
+Clip approximations to pass to all $Y$.
+
+In particular $\pi_v^n$ kills the depth-$n$ interval modulo the
+floor. Matrices over $R_v/\pi_v^n$ can be applied there using
+representatives in $\cO_K$, since entries agreeing modulo this
+ideal have differences mapping the unit into the floor. In
+particular local units act invertibly. This is a linear action
+on the bounded quotient, not an assertion that the points of the
+unit are just the elements of $R_v$. All membership conditions
+used below are submodules. An arbitrary additive subgroup of an
+extension of a residue field need not be stable under its field
+of scalars.
+
+For base-field calculations we have precisely the primitive
+towers of \window, Sections 3--4, over this discrete valuation
+ring. Indeed reduction is adjoining the floor and multiplication
+by $\pi_v^j$ identifies the interval of depth $n-j$ with the
+subinterval below $\bB_j$ modulo $\bB_n$ by \eqref{eq:scalar}.
+The ray identity is purity, meaning that the intersection with
+this subinterval is its prescribed translate. Conversely a
+coherent pure tower satisfies the layer identities. The proof
+of rank-nullity is the graph with error in the target floor,
+or directly the modular image and inverse-image identity.
+Higher-precision witnesses remain allowed. The tower calculation
+uses only these identities, strictness, completeness of the
+intervals and the uniformizer action, so the proofs of \window\
+apply with $R_v$ and $\pi_v$.
+
+\paragraph{Primitive indices.}
+For a matrix $B$ over $\cO_K$ put
+\[
+ \begin{split}
+ D_{v,t}(B,S)&=t r(BS)-\ell_t\big(B(\Lambda_v S)_t\vee\bB_t\big),\\
+ D_v(B,S)&=\sup_{n\ge1}D_{v,n}(B,S),\qquad
+ D_K(B,S)=\sum_v w_v D_v(B,S).
+ \end{split}
+\]
+The deficits are nonnegative and increasing with depth.
+This follows by reducing the image and primitive target to the
+smaller interval. For real depths their supremum is the same as
+for integers. Equation \eqref{eq:base} gives
+\begin{equation}\label{eq:index}
+ D_{v,t}(B,S)=\sum_{w\mid v}\frac{\alpha_w}{\epsilon_w}
+                      D_{w,\epsilon_w t}(B,S_L).
+\end{equation}
+Take increasing limits on the finite set of branches and then
+sum by \eqref{eq:weights}. We obtain
+\begin{equation}\label{eq:globalD}
+                         D_K(B,S)=D_L(B,S_L).
+\end{equation}
+The identities so far include extended nonnegative lengths.
+Finiteness on all generated terms is proved below.
+
+Write $P\prc Q$ for the intersection on a rectangular array
+of the column constraints $P$ and row constraints $Q$ after moving
+the two supports to disjoint sites. Use the continuous copy maps
+on the completions. For a general local ray $P$, even one coming
+from coefficients outside $K$, the defect
+$\chi(P)=r(P\prc P)-r(P)^2$ of \exactfam\
+satisfies
+\begin{equation}\label{eq:variance}
+       \chi(P)=\sum_{w\mid v}\alpha_w\chi(P^w)
+                  +\sum_{w\mid v}\alpha_w(r(P^w)-r(P))^2.
+\end{equation}
+Indeed use the splitting on the ray and its product with a copy,
+then expand. Thus the product test on a general ray requires both
+the product tests on the branches and equality of their dimensions.
+For $\Lambda_v S$ both requirements hold by \exactfam\ and
+Proposition~\ref{prop:base}.
+
+\Needspace{8\baselineskip}
+\ntitle{Two columns and one geometric rank integral}\label{sec:scalar}
+
+We now record the numerical facts needed for an arithmetic
+estimate. They apply before the final choice of normalized
+repetitions in \xpmod\ as well as afterwards. In particular we
+will be able to compare finite expressions on the repeated
+arrays with the actual steps in the final lattice.
+
+\begin{lemma}[Equality for a pair]\label{lem:pair}
+On the row $[1\ \ 1]$ with any two profiles and shifts,
+$\Delta_{K,v}$ equals $J$. This already holds at almost every
+component, for any fixed countable list of such tests.
+\end{lemma}
+
+\begin{proof}
+Here is a short proof in the presence of the convolution theorem.
+Start with nonnegative profiles $X,Y$. For two one-row lattices
+$A=L(X,0),B=L(Y,0)$, the function
+\[
+             s\longmapsto\vol(A\vee B[-s])-\vol(A)
+\]
+is the integrated upper tail $\E(W-s)_+$ of their relative
+height $W$ at a component, as in \convword. Write $W_\omega$
+for the local law and $W_0$ for the geometric one. Both have mean
+zero since the separate valuations are zero. The geometric law
+has finite second moment by the triangle inequality for the
+second-moment distance and the individual normal laws against
+the origin. Local domination gives
+\begin{equation}\label{eq:dom}
+             \E(W_\omega-s)_+\le \E(W_0-s)_+
+                          \qquad(s\in\R)
+\end{equation}
+before the local mean. Here the expectation on the left integrates
+the relative height in the fixed component. Use rational shifts
+first and then continuity. The same bound for the negative height follows by subtracting
+the common affine part and reflecting the threshold.
+Integrating the two tails shows
+$\sigma_\omega^2=\E W_\omega^2\le\E W_0^2=\sigma_0^2$.
+
+Now use $k$ disjoint copies of each profile, adding the weights
+on their respective supports. At the same component the
+relative height has the law of a sum of $k$ independent variables
+of the specified law, by \convword\ with the hypotheses checked in
+\exactfam, Sections 3--4. This is a calculation of the relative
+height within a component. The component is shared by the $k$
+factors. For the two resulting profiles the comparison with unit
+prices has error at most $\log 2/(2w_v)$, independent of $k$,
+by \xpmod, Sections 7--8. At shift zero divide the two integrated
+tails by $\sqrt{k}$. The central limit theorem and uniform
+integrability give limits $\sigma_\omega/\sqrt{2\pi}$ and
+$\sigma_0/\sqrt{2\pi}$. The bound on second moments also allows
+the local mean to pass through this limit. Hence
+$\E_\omega\sigma_\omega=\sigma_0$ and
+$\sigma_\omega=\sigma_0$ almost surely.
+
+Equality of second moments forces equality throughout
+\eqref{eq:dom}. Indeed twice the integral of the two tail
+differences over nonnegative arguments is exactly the second
+moment difference, and the integrands are nonnegative and
+continuous. This also covers zero variance. The same assertion
+for arbitrary shifts follows by a common translation.
+Signed profiles are obtained by a common raise, including the
+zeros on the same physical block, and then one takes the common
+limit for normalized repetitions. Equalities of the two-column
+degrees persist in these limits. At any countable collection
+of fixed tests the limiting law is still concentrated on the
+given pair values, since the finite-dimensional laws on those
+coordinates were point masses. This proves the lemma.
+\end{proof}
+
+\paragraph{Geometric rank integral.}
+Let $U_X(t)$ be the upper cut of $X$ in $\cM_K$ and let $B_i$
+denote the columns of a spanning matrix of $m$ rows. We have
+\begin{equation}\label{eq:rankintegral}
+ J(B;X,\beta)=\int_{\R}
+     \left[r\left(\sum_i B_i U_{X_i}(z-\beta_i)\right)
+                                      -m\mathbf1_{\{z<0\}}\right]\dd z .
+\end{equation}
+We justify the identification of the ranks here. Apply \derivative\
+to the degree with trivial valuation. For matrices over $K$ the
+proof is unchanged. The free witness spaces are over $K$, images
+and equations use bases over $K$ and all nonzero scalars have
+cost zero. Its ray hypothesis is the same-frame formula of
+\xpmod, Sections 6 and 8. In particular the distance squared
+between $sX$ and $tX$ for $s,t\ge0$ is $(s-t)^2 V(X)$.
+The window generators in Section 3 of \derivative\ are exactly
+\eqref{eq:cut} in the window from depth $n$ to zero.
+Within a fixed geometric window the images of their sums have
+length $n$ times the rank constructed there, independent of
+the window after division by $n$. Passing to the generic fibre
+by dividing the image lengths by $n$ gives just the dimension
+of the source step image by
+\plref{GenericFibre}{the image slope}. Subtracting the equation
+rank from the joint rank makes the same identification for systems
+with hidden variables. This proves \eqref{eq:rankintegral} on
+the actual generated model.
+
+For example, adjoining the identity on the zero profile at shift
+$s$ makes the rank in the integrand full below $s$. Thus the left
+derivative in $s$ is $m$ minus the image rank at $s$. Rank is
+left-continuous in that threshold by the closed-cut convention
+and the Gaussian single-input bounds.
+
+\Needspace{8\baselineskip}
+\ntitle{Fixed-depth comparisons on the same variables}\label{sec:finite}
+
+Let $Y_T=L(TX,-Tt)$, and
+$P_{T,n}=(Y_T\wedge H)\vee\bB_n$. For $Z\sim N(0,V(X))$
+Lemma~\ref{lem:pair} and modularity give
+\begin{align}
+  \ell_n(P_{T,n})
+     &=\E\!\left[n+\max(-n,T(Z-t))-\max(0,T(Z-t))\right].
+                                                        \label{eq:ramp}
+\end{align}
+These lattices decrease as $T$ increases. To see the inclusion
+directly, let $0\le T\le T'$ and $C=Y_{T'}\wedge H$.
+The volume of $C\wedge Y_T$ is concave in $T$. Indeed it is
+the sum of the three individual volumes minus the degree of the
+two differences expressing equality of the three variables,
+by \eqref{eq:volume}. The latter degree is convex on the fixed
+frames. At both ends the volume of the intersection equals
+$\vol C$. Thus $C\le Y_T$ by strictness. This proves the claimed
+monotonicity even before the symmetry limit.
+
+Write $P_n$ for the limit in \eqref{eq:cut}. For $V(X)>0$
+we obtain
+\begin{equation}\label{eq:rate}
+   d_1(P_{T,n},P_n)=\ell_n(P_{T,n})-n\Prob(Z\ge t)
+              \le \frac{n^2}{2T\sqrt{2\pi V(X)}} .
+\end{equation}
+The extra contribution is a triangle of height $n$ and width
+$n/T$ below the threshold, with density bounded by
+$1/\sqrt{2\pi V(X)}$. For a constant the formula is exact for
+large $T$, including at equality. The estimate is independent
+of the finite place and of every normalized repetition, since
+these preserve $V(X)$.
+
+\paragraph{A rectangular measurement.}
+Use $\ell$ input steps with common depth $H_0$ and the same
+input variables for all rows of an integral matrix $B$. For
+row depths $0\le d_j\le H_0$ write $\capd_B(H_0;\mathbf d)$
+for the image length modulo the indicated row floors.
+Put $D_T=\bigoplus_i L(TX_i,-Tt_i)$ and
+$F_{\mathbf d}=\bigoplus_j\bB_{d_j}$. Then
+\begin{equation}\label{eq:rect}
+\begin{aligned}
+ \capd_B(H_0;\mathbf d)=\lim_{T\to\infty}
+ \bigg[&\sum_j d_j+
+ F\left(\begin{pmatrix} I_\ell&I_\ell&0\\0&B&I\end{pmatrix}
+                 \,;\,D_T,H^\ell,F_{\mathbf d}\right)\\
+       &-F\left([\,I_\ell\ \ I_\ell\,]\,;\,D_T,H^\ell\right)\bigg].
+\end{aligned}
+\end{equation}
+Indeed, project onto the upper rows. On their kernel the two
+input blocks are opposite and run over the clipped intersection
+with the unit. Adding the input floor of depth $H_0$ has no
+effect since $B$ is integral and every $d_j\le H_0$.
+This is the bordered identity of \capword, Section 4, with
+separate output depths. The construction in
+\mcite{Gaussian/Model/Steps}{\texttt{Steps}}, lines 145--188,
+computes the same number.
+
+Every fixed finite system at bounded precisions is controlled
+by \eqref{eq:rate}. For instance the length of the image of
+$M$ on the kernel of $A$ in the given step box, with equations
+at depths $\mathbf d$ and output at depth $n$, is
+\begin{equation}\label{eq:joint}
+      \capd_{\binom AM}(H_0;\mathbf d,n)
+                          -\capd_A(H_0;\mathbf d).
+\end{equation}
+This is projection of the joint image. Each image length
+changes by at most the sum of input changes, by rank-nullity.
+For more general formulas introduce variables for all memberships
+and use the same subtraction, with full variables when needed.
+Consequently the error from \eqref{eq:rate} is summed only a fixed
+number of times for each occurrence. Applying this bound first
+with the bounded precisions fixed proves that $T\to\infty$
+commutes numerically with the normalized repetition limit for
+all these lengths. Indeed at fixed $T$ the right side before
+the limit in \eqref{eq:rect} is a difference of two prescribed
+degrees, and the approximation is uniform. There is no analogous
+assertion here about interchanging arbitrary increasing precisions
+with a limit of uncapped total indices.
+
+\paragraph{Deferral and saturation.}
+For a generic term $S=M(D\cap\ker A)$ with globally integral
+matrices, the primitive image of $S$ can require two further
+limits. For an integral observer $B$ its actual length on
+$(\Lambda_v S)_n$ modulo the floor is
+\begin{equation}\label{eq:two}
+\begin{aligned}
+ \lim_{s\to\infty}\lim_{H_0\to\infty}
+   \big[&\capd_{[A\,;\,M\,;\,BM]}(H_0;H_0,s,s+n)\\
+                  &-\capd_{[A\,;\,M]}(H_0;H_0,s)\big].
+\end{aligned}
+\end{equation}
+Brackets in subscripts denote vertical stacking and a single
+depth for a block applies to every row of that block.
+First hold $s+n$ fixed and enforce the original equations to
+precision $H_0\ge s+n$. The decreasing images of these kernels
+at the fixed depth give the true kernel there. Next require the
+output $Mx$ to lie in $\bB_s$ and read $BMx$ modulo $\bB_{s+n}$.
+Removing the first $s$ layers of the coherent image gives
+the stated length. Taking the increasing limit in $s$ gives the
+primitive image by the layer construction of
+\plref{LatticeRays}{rays}, lines 124--149. This is the Euler
+team's \witcheck. The formula includes both limits on the same
+input, even if a named output is redundant generically.
+
+\Needspace{8\baselineskip}
+\ntitle{An ordered determinant estimate over a number field}\label{sec:order}
+
+Let $S_0=\bigoplus_{i=1}^m U_i$ be a direct sum of single
+upper cuts in the generated system. Put $u_i=r(U_i)$. Start
+with this subspace and add full columns $v_j$ in $\cO_K^m$
+until all the rows are filled. For the zero or full cut we
+may use the zero profile at threshold $1$ or $-1$ respectively.
+Put
+\[
+ S_j=S_{j-1}+v_j M,\quad R_j=r(S_j),\quad d_j=R_j-R_{j-1}.
+\]
+Here and in an expression $M^m$, $M$ denotes the full generic row. For each
+place $v$ and addition $j$ take the total length missing from
+$\Lambda_v S_j$ in $\Lambda_v S_{j-1}+v_j H$. Precisely,
+\[
+ q_{v,j}=\sup_{n\ge1}
+   \big[nR_j-\ell_n\big((\Lambda_v S_{j-1})_n\vee v_jH\big)\big],
+       \qquad q_j=\sum_v w_v q_{v,j}.
+\]
+The term of the preceding primitive ray already contains the
+floor. Each $q_j$ uses the whole preceding subspace.
+
+\begin{theorem}\label{th:order}
+Let $B=[\,I_m\mid v_1\ \cdots\ v_k\,]$ and $a=(u_1,\ldots,u_m,
+d_1,\ldots,d_k)$. Then
+\begin{equation}\label{eq:ord}
+ 2\sum_j q_j\le
+ \archav\inf_{z>0}\left[\log\det(\sigma B\diag(z)(\sigma B)^*)
+                                       -a\cdot\log z\right].
+\end{equation}
+The prices $z$ range over positive real vectors and can be
+chosen separately at the embeddings, with equal choices at
+conjugate embeddings. In particular all these lengths are finite.
+\end{theorem}
+
+\begin{proof}
+Append a full coordinate basis if needed. Its increments and
+additional indices are zero. At the end send its prices to zero.
+Use the same duration $n$ on every addition, with
+$b_j=(j-1)n$ and $N=kn$. In the local lattice form
+\[
+    K_T=D_T\vee\bigvee_j v_j H[-b_j],\qquad
+    H_T=D_T\vee H^m ,
+\]
+using the shifted labels of Section~\ref{sec:finite}. Images in
+the first expression are combined in the spanning list $B$.
+Use the same lists in the geometric lattice, and denote the
+two pairs of valuations by $J(K_T),\Delta_{K,v}(K_T)$ and
+$J(H_T),\Delta_{K,v}(H_T)$.
+
+The additions lie in $H^m$ and together contain $\bB_N^m$.
+By modularity the length of $K_T\wedge H^m$ is
+\[
+             mN+\Delta_{K,v}(K_T)-\Delta_{K,v}(H_T).
+\]
+Its limiting lattice is the sum of $(\Lambda_v S_0)_N$ with
+the additions. At the same time
+$\Delta_{K,v}(H_T)=J(H_T)$ by Lemma~\ref{lem:pair}, and
+\begin{equation}\label{eq:stripe}
+              mN+J(K_T)-J(H_T)\longrightarrow n\sum_j R_j .
+\end{equation}
+Indeed, in \eqref{eq:rankintegral} the integrands agree outside
+$[-N,0]$. In each interval $(-b_j-n,-b_j)$ the first contains
+the first $j$ additions. The initial weights there test cuts
+at $t_i+y/T$, for $y$ in this interval. They converge in rank
+distance to $U_i$ by continuity of the normal distribution,
+with full and zero constants represented by the zero profile at
+thresholds $-1,1$. This proves \eqref{eq:stripe}.
+
+It follows that
+\begin{align}
+ \delta_{v,n}
+   &:= n\sum_j R_j-
+       \ell_N\left((\Lambda_v S_0)_N\vee\bigvee_j v_jH[-b_j]\right)
+                \notag\\
+   &=\lim_{T\to\infty}
+                 \big[J(K_T)-\Delta_{K,v}(K_T)\big]\ge0 .
+                                                    \label{eq:gap}
+\end{align}
+The sharp comparison of \xpmod, Section 4, applies to the
+single global matrix $B$ with any subgradient in its shifts.
+Such subgradients at $K_T$ tend to $a$ as $T\to\infty$.
+For a full addition take one-sided difference quotients on
+either side of its shift, shorter than half the neighboring
+spacing. Each quotient converges to $d_j$ by the same rank
+calculation. For an initial column the part above level zero
+is its scalar tail integral, whose two quotients tend to $u_i$.
+Changing its shift by a bounded amount alters the rank on the
+remaining bounded interval by a quantity tending to zero, by
+the single-input rank bound. Below the last addition the rows
+are full. Constants again give the stated limits directly.
+This proves the assertion even for simultaneous initial cuts.
+The equally spaced additions avoid ties among the full columns.
+
+At fixed prices, pass to \eqref{eq:gap} first on an arbitrary
+finite set of places. We obtain the right side of \eqref{eq:ord}
+as an upper bound for $2\sum_v w_v\delta_{v,n}$ after exhausting
+the places and optimizing. The matrices at infinity have the
+same determinants at conjugate embeddings for real prices.
+Thus the two infima for a conjugate pair agree.
+
+It remains to recover \emph{successive} primitive losses from
+this single expression. In the layers of depths $b_j$ through
+$b_j+n$, the earlier contributions to the sum in \eqref{eq:gap}
+lie in the primitive lattice of $S_{j-1}$. On intersection with
+the ball at $b_j$ and removal of $b_j$ layers they therefore
+give at most $(\Lambda_v S_{j-1})_n$. The current column gives
+$v_jH$ modulo the floor and later ones vanish. To justify the
+first assertion for the sum, the current and later terms lie
+in the ball at $b_j$, so they can be separated from the earlier
+terms by modularity. The ray identity supplies precisely the
+purity used in removing the layers. Summing the missing lengths
+gives
+\[
+ \delta_{v,n}\ge\sum_j
+      \big[nR_j-\ell_n((\Lambda_v S_{j-1})_n\vee v_jH)\big].
+\]
+The right side increases to $\sum_j q_{v,j}$. This proves
+\eqref{eq:ord}. No uniformity of a denominator chosen separately
+at the finite places has been used.
+\end{proof}
+
+\paragraph{The covariance form.}
+Let $G_\sigma$ be positive definite Hermitian matrices in the
+$m$ rows, conjugate at conjugate embeddings. Put
+$L(G)=\tfrac12\archav\log\det G_\sigma$. For positive numbers
+$a_{j,\sigma}$ with
+\[
+           \sum_j a_{j,\sigma}^2\,
+                   (\sigma v_j)(\sigma v_j)^*\preceq G_\sigma
+\]
+we have
+\begin{equation}\label{eq:cov}
+ \sum_j(q_j+d_j\archav\log a_{j,\sigma})
+ \le \frac12\archav\inf_{z>0}
+      \left(\log\det(G_\sigma+\diag z)-\sum_i u_i\log z_i\right).
+\end{equation}
+Indeed put the squares of the given numbers on the full columns
+in \eqref{eq:ord} and use determinant monotonicity. The columns
+at one embedding are the conjugates of the same integral list.
+Their prices need not come from scalar elements of $K$.
+
+\Needspace{8\baselineskip}
+\ntitle{Finiteness and changes of coordinates}\label{sec:indices}
+
+For an $m$ by $\ell$ matrix $B$ over $\cO_K$ define
+\[
+           C_K(B)=\frac{\ell}2\log 2+
+              \frac12\archav\log\det
+                  \left(I_m+\tfrac12\sigma B(\sigma B)^*\right).
+\]
+This bound is unchanged by extension of the field. We give
+the argument because it also treats a system in which equations
+and output share the same inputs.
+
+\begin{proposition}\label{prop:finite}
+For a direct sum $D$ of $\ell$ cuts and integral matrices one has
+\begin{align}
+                  D_K(B,D)&\le C_K(B),\label{eq:bare}\\
+ D_K(g,S)&\le D_K\left(\binom A{gM},D\right)
+              \le C_K\left(\binom A{gM}\right),
+          \qquad S=M(D\cap\ker A).\label{eq:all}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:rect} with all depths equal to $n$.
+Its denominator is the same at the geometric and local degrees
+by Lemma~\ref{lem:pair}. The geometric length is $n r(BD)$ by
+the window calculation of Section~\ref{sec:scalar}.
+Bound the difference of the numerators by \xpmod, Section 4,
+at unit prices. The Gram matrix at $\sigma$ is
+\[
+          \begin{pmatrix}
+              2I_\ell&(\sigma B)^*\\
+              \sigma B&I_m+\sigma B(\sigma B)^*
+          \end{pmatrix}.
+\]
+Its determinant gives the displayed $C_K(B)$ by a Schur
+complement. Taking the two limits, first in $T$ at fixed depth
+on finite place sets and then in $n$, proves \eqref{eq:bare}.
+
+For \eqref{eq:all} take the actual joint image of $\binom A{gM}$
+on the primitive box and its primitive enlargement. Intersect
+with the last rows. The larger vertical section is the primitive
+lattice of $gS$, since an intersection of primitive towers is
+primitive and corresponds to the generic intersection. The smaller
+section lies in the actual image of $\Lambda_v S$ under $g$.
+Indeed taking the zero first output in the joint image enforces
+the original equations, with their witnesses. The closed
+intersection is computed by reducing from all larger depths, as
+in \eqref{eq:two}. Intersection cannot increase the gap in length.
+This is the argument of \window, formula (11), and proves the
+first inequality at each place.
+\end{proof}
+
+\paragraph{Signed indices.}
+For a matrix $B$ over $K$ on a generated $S$ let
+\[
+             I_K(B,S)=D_K(bB,S)-r(BS)\log b
+\]
+for a positive integer $b$ clearing the entries. Scaling an
+integral image by a nonzero $c\in\cO_K$ adds
+$r(BS)\ord_v c$ to its local index. This follows from
+\eqref{eq:scalar} by comparing the reductions at $n+\ord_v c$
+and $n$. Thus the definition is independent of $b$ by the
+product formula, and \eqref{eq:globalD} holds for $I$ as well.
+In particular
+\begin{align}
+ I_K(c,S)&=r(S)\archav\log|\sigma c| &&(c\in K^\times),\notag\\
+ I_K(B,M^m)&=\archav\log|\det\sigma B| &&(B\in\GL_m(K)).
+                                                        \label{eq:free}
+\end{align}
+For the latter use Smith reduction at each $R_v$ after clearing,
+since a matrix invertible over $R_v$ and its inverse preserve
+the unit. No global integral basis of a fractional ideal is
+required.
+
+Direct sums add indices. If $A$ is injective on $BS$, then
+\begin{equation}\label{eq:comp}
+       I_K(AB,S)=I_K(A,BS)+I_K(B,S).
+\end{equation}
+For integral matrices this uses the intermediate lattice
+$A\Lambda_v(BS)$. The map on the quotient by $B\Lambda_v S$
+preserves length because its kernel on $\Lambda_v(BS)$ is
+zero. This kernel is the closed one, a primitive lattice with
+generic rank zero. Clearing gives the general identity.
+For the product on disjoint sites from \exactfam, Section 8,
+we have
+\begin{equation}\label{eq:prod}
+ I_K(A\otimes B,S\prc T)
+   =r(BT)I_K(A,S)+r(AS)I_K(B,T).
+\end{equation}
+
+\paragraph{Successive additions.}
+Write $q_c(S)$ for the total length for adding $cM$ to $S$
+as in Section~\ref{sec:order}, and put $S'=S+cM$.
+This is defined even for a generated nonelementary $S$
+as the index of the map $(x,y)\mapsto x+cy$ on $S\oplus M$.
+For integral $U$ invertible over $K$ and $t\in\cO_K\setminus\{0\}$
+we have
+\begin{align}
+ q_{Uc}(US)&=q_c(S)+D_K(U,S')-D_K(U,S),\label{eq:addition}\\
+ q_{tc}(S)&=q_c(S)+(r(S')-r(S))\archav\log|\sigma t| .
+                                                        \label{eq:column}
+\end{align}
+For the first identity compare the image of
+$\Lambda_v S+cH$ in $\Lambda_v(US')$ through
+$U\Lambda_v S'$ and through $\Lambda_v(US)+UcH$. The remaining
+index in the second comparison is $D_v(U,S)$ because
+$\Lambda_v(US)\cap U\Lambda_v S'=U\Lambda_v S$.
+For the second identity the image of $cH$ modulo $\Lambda_v S$
+is the quotient by its primitive inverse image in $H$. Scaling
+that quotient costs $\ord_v(t)$ times its rank. These are precisely
+the arithmetic identities needed for the continuation argument of
+\base, Sections 2--3.
+
+\Needspace{8\baselineskip}
+\ntitle{One approximation for every finite extension}\label{sec:rates}
+
+For $S=M(D\cap\ker A)$ and integers $1\le t\le N$ write
+$V_{v,N,t}$ for the following single system, read at depth $t$.
+At depth $2N$ require
+\begin{equation}\label{eq:test}
+   x\in(\Lambda_v D)_{2N},\qquad
+                   Ax=0,\qquad Mx=\pi_v^N y .
+\end{equation}
+Keep only $y$ modulo depth $t$. All equalities are in the quotient
+at depth $2N$ and the unspecified lift of $y$ is a witness.
+Only its output submodule matters. A different uniformizer at
+$v$ multiplies that output by a unit and hence gives the same
+submodule.
+
+\begin{theorem}\label{th:rate}
+The total error satisfies
+\begin{equation}\label{eq:uniform}
+ \sum_v w_v d_1\big(V_{v,N,t},(\Lambda_v S)_t\big)
+        \le \frac{t}{N}C_K(A)
+                +\frac{t}{N+t}C_K\left(\binom AM\right).
+\end{equation}
+On extension the left side is \emph{equal} to the sum over $w$
+with $N,t$ replaced by $\epsilon_w N,\epsilon_w t$ on each
+branch and with weights $w_w$.
+\end{theorem}
+
+\begin{proof}
+We recall the quantitative tower argument of \window, Section 6,
+to make clear which hypotheses are needed over $R_v$. Let $J_0$
+be the actual image of the primitive box by $\binom AM$,
+$K_0$ its primitive enlargement, $P$ the first projection of
+$K_0$, and $J',K'$ their respective vertical sections for $J_0,K_0$.
+Then $K'=\Lambda_v S$. For any of these coherent towers let
+\[
+          f_W(j)=j r(W)-\ell_j(W_j),\qquad
+          f_W(\infty)=\sup_j f_W(j).
+\]
+Here $r(W)$ is the dimension of the primitive enlargement.
+The successive layer lengths of $W$ increase, by the inclusion
+under multiplication by $\pi_v$, and tend to $r(W)$ by the
+image slope or the increasing layer limit. Thus $f_W$ is increasing
+and concave with $f_W(0)=0$. In particular
+\[
+         f_W(b)-f_W(a)\le(1-a/b)f_W(\infty)
+                          \qquad(0\le a\le b,\ b>0).
+\]
+The bound on the joint image is finite by \eqref{eq:bare}.
+Intersection gives $f_{J'}(\infty)\le f_{J_0}(\infty)$ and
+identifies its primitive enlargement with $K'$. Also $P$ contains
+the actual image on the first rows with the same generic rank,
+so $f_P(\infty)\le D_v(A,D)$.
+
+The output of \eqref{eq:test} contains the reduction of
+$\{y:\pi_v^N y\in J'\}$. The latter lies in $K'$ and has length
+$\ell_{N+t}(J'_{N+t})-\ell_N(J'_N)$ at depth $t$, by removing
+$N$ layers. Hence the missing length is at most
+$f_{J'}(N+t)-f_{J'}(N)$.
+
+For the other direction intersect $K_0$ with the last rows
+\emph{after} reduction to depth $j$, obtaining $E_j$. Its length
+is $jr(K')+f_P(j)$ by projection. By purity of $K_0$ the output
+of \eqref{eq:test} lies in the reduction of $E_N$ to $t$.
+Indeed $(0,\pi_v^N y)$ lies in $(K_0)_{2N}$ and one can remove
+$N$ layers there. On $E_N$ the kernel of reduction to $t$ is
+$\pi_v^t E_{N-t}$, again by purity of $K_0$.
+The reduction contains $(K')_t$, and its excess is exactly
+$f_P(N)-f_P(N-t)$. The distance is bounded by the sum of these
+two errors. Apply concavity and \eqref{eq:bare}, then sum over
+$v$ to obtain \eqref{eq:uniform}.
+
+Finally the entire system \eqref{eq:test} transports by
+Theorem~\ref{th:split}. On branch $w$ the base uniformizer is
+a unit times the $\epsilon_w$th power of a local uniformizer.
+The output is unchanged by that unit. Use \eqref{eq:base} and
+\eqref{eq:weights} to obtain the asserted equality of the errors.
+\end{proof}
+
+This bound is uniform for all fields containing the coefficients
+of the given presentation. It does not assert a uniform rate for
+the tail of an uncapped index. The two errors concern a fixed
+output precision.
+
+\Needspace{8\baselineskip}
+\ntitle{One directed system with the sharp comparisons}\label{sec:source}
+
+We relate these results to the \sourceprice{\texttt{ProfileModel}}
+namespace in the anonymous $\mathrm{GL}_n$ solution. We use its
+notation for formulas and explain the role of the height. The
+first two compatibility assertions below use no chosen height.
+
+\begin{theorem}\label{th:system}
+Let $(K_i)$ be a nonempty directed system of number fields with
+compatible field embeddings. There are adelic models on the
+simultaneous family of \xpmod\ satisfying
+\sourceprice{\texttt{IsGood}} and
+\sourceprice{\texttt{Extends}} along every transition. More
+precisely for $K\to L$ in this system,
+\begin{enumerate}
+\item the dimension of every global formula is unchanged,
+\item for every local expression $E$ at $v$,
+\begin{equation}\label{eq:local}
+     w_v\vol(E)=\sum_{w\mid v} w_w\vol(E^{w}),
+\end{equation}
+where $E^w$ extends the coefficients and multiplies the depths
+and twists by $\epsilon_w$,
+\item the additive height $\eta$ on any definable subspace
+can be chosen to be unchanged on its extended formula.
+\end{enumerate}
+The exact products of \exactfam\ and the original determinant
+comparisons, including \eqref{eq:ord}, hold for these same
+degrees and lattices.
+\end{theorem}
+
+\begin{proof}
+Choose compatible embeddings of the fields into $\al$.
+Indeed a finite set of compatibility requirements can be met
+by embedding a common later field and restricting. The choices
+at each field form a nonempty finite set, so compactness gives
+a simultaneous choice. Work now with inclusions. There is no
+requirement that the selected degrees be invariant under
+all automorphisms of a fixed algebraic closure.
+
+\paragraph{The formulas.}
+In \profilelaw, lines 542--608, a global formula starts with
+a box of steps and uses direct sums, $AX+Y$ and $X\cap A^{-1}Y$
+over the field. Thus the first assertion is
+Proposition~\ref{prop:base}. In lines 610--694 of that file a
+local expression starts with a term of a primitive global ray.
+It uses real twists, direct sums and the two corresponding
+operations over the ring of integers. Its image in a branch
+is precisely the prescribed operation on the branch by
+\eqref{eq:base} and Theorem~\ref{th:split}. This proves
+\eqref{eq:local}, including the powers of the uniformizer
+implicit in the real twists. These are clauses (a) and (b) of
+\texttt{Extends}, lines 1025--1031.
+
+For every field \exactfam\ gives the dimension and length clauses
+of \texttt{IsGood}, as well as the condition \texttt{Frames} at
+all depths. The latter says that the term for the sum of two
+weight lists and levels in one frame lies between the meet
+and join of their terms. It is the
+\mcite{Gaussian/Model/Steps}{addition property for step lattices}
+on that same family.
+
+\paragraph{The height.}
+The last clause concerns an extra function $\eta$ on definable
+subspaces. The set of allowed functions is
+\sourceprice{\texttt{heights}}, lines 937--946. The function
+is additive on direct sums, zero on the empty zero and invariant
+under finite physical permutations. If $T$ is built from $S$
+with expenditure $x$ in \subdef, it must satisfy
+$\eta(T)\le\eta(S)+x$. To be explicit, the permitted operations
+in the direction from $S$ to $T$ are the following.
+\begin{enumerate}
+\item Adjoin a direct sum of $m$ steps at cost $m\log2$.
+\item Impose the kernel of an integral matrix $B$ at cost
+\[
+           \sum_i\log\left(1+\sum_j\max_\sigma
+                        |\sigma B_{ij}|\right)
+                          -\sum_{v\in P} w_v D_{v,n}(B,A)
+\]
+on the current subspace $A$, for any finite place set $P$ and
+common depth $n$. Larger costs are allowed in this operation.
+\item Select rows, allowing repetitions, at cost zero.
+\end{enumerate}
+The relation itself allows arbitrary subspaces. In a derivation
+starting from a definable $S$, all intermediate subspaces are
+definable, since the listed operations preserve this property.
+One can see this by reading from $S$ toward the identity case
+of the inductive definition. The identity has cost zero.
+
+The set of such functions is nonempty and compact for pointwise
+convergence. This uses the Hadamard bound on the same Gaussian
+model of \exactfam\ and the source's
+\mcite{Adelic/Degree/Existence}{existence argument} and
+\sourceprice{compactness theorem}. The last two assertions
+concern prices on the prescribed lattices, with no change of
+degree family.
+
+An admissible price over $L$ restricts to one over $K$.
+For the kernel step use \eqref{eq:index} on the whole finite
+place set. Increase the several depths $\epsilon_w n$ to their
+maximum and use monotonicity of the deficits. This can only
+decrease the required cost. The logarithmic term is unchanged
+since each embedding of $K$ extends. All other operations
+commute with extension. The cost inequality is preserved at every step.
+This gives the restriction assertion also proved in
+\sourceprice{\texttt{exists\_restrict}}, lines 956--986.
+Only the finite deficits are needed for this argument.
+
+Take the product of the compact sets of prices. Equality on
+each extended formula imposes a closed condition. Finitely many
+conditions hold by restricting a price from a common later
+field. Compactness gives a compatible choice for all fields
+and all formulas. Finally use
+\sourceprice{\texttt{exists\_degree}}, lines 988--1012, to attach
+the subspace height with this $\eta$ to the model. This gives
+the last clauses of \texttt{IsGood} and \texttt{Extends} and
+completes the proof.
+\end{proof}
+
+\paragraph{What has been preserved.}
+The local systems in Theorem~\ref{th:system} are those of
+\xpmod\ without a reselection by compactness of the Gaussian
+models. In particular the sharp comparison on every labelled
+matrix is available on them. The compactness argument here
+chooses only the additive height. It is not a proof of
+multiplicativity of that price or an identification with the
+degree of a specified quadratic metric. Theorem~\ref{th:order}
+and the identities of Section~\ref{sec:indices} provide inputs
+for the separate construction of a product determinant.
+
+\paragraph{Scope of descent.}
+The splitting theorem applies to all local expressions with
+coefficients in $\alin$ in the completed valuation lattice.
+A global expression must have its coefficients in the stated
+field before using Proposition~\ref{prop:base}. Neither part
+identifies two independently chosen realizations of the original
+marks. The result uses one fixed simultaneous comparison
+throughout.
+
+\end{document}
