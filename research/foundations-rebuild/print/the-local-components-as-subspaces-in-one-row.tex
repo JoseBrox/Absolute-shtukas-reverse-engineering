@@ -1,0 +1,901 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.083}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\alin}{\overline{\Z}}
+\newcommand{\shorttitle}{The local components in one row}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\xpmod}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7ebdaa72f240467377d8855ec8a841a89bf7a31/research/foundations-rebuild/print/adelic-models-from-the-arithmetic-determinant.pdf}{\textup{AP-007.34x5}}}
+\newcommand{\convword}{\ap{5b}{convolution-for-arbitrary-linear-systems}}
+\newcommand{\latticepaper}{\ic{14c}{volumes-of-linear-systems}}
+\newcommand{\epc}[2]{\gcite{AutomorphicForms/EigenvalueOneQuarter/ExactProducts/#1}{#2}}
+\newcommand{\lvref}[2]{\acite{Foundations/RankModule/#1}{#2}}
+\newcommand{\rapin}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/53ce02d8bc66d2d3df128e17fd64dac67e93583d/research/foundations-rebuild}
+\newcommand{\prc}{\mathbin{\boxtimes}}
+\newcommand{\bB}{\mathsf B}
+\newcommand{\lats}{\mathcal L}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\vvol}{\vol_\omega}
+\newcommand{\sfC}{\mathsf C}
+\newcommand{\muA}{\mu_A^\omega}
+\newcommand{\indc}[1]{\mathbf1_{\!#1}}
+\newcommand{\lawspace}{(\Omega,\cF,\Prob)}
+\newcommand{\odist}{d_\omega}
+\newcommand{\odotc}{\mathbin{\diamond}}
+\newcommand{\lone}{L^1(\Omega,\Prob)}
+\newcommand{\kcite}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/250f9b8739b0389aafd1c5e255985aa20893d6dc/research/foundations-rebuild/gln-direct-product-and-crt-scope-audit.md}{the Euler team's check on bounded approximation}}
+\hypersetup{pdftitle={The local components as subspaces in one row},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x7c}{The local components as subspaces\\in one row}{In the completed local lattice of the Gaussian degree family,
+each measurable event of the conditional law occurs as a ray
+in one row. The key construction uses a sum of independent
+depths, conditional on the component. It does not increase the
+number of output rows. The one-row lattices fixed by physical
+permutations are exactly the integrable real functions on the
+components. In every arity we obtain all integrable measurable
+sections of the corresponding family of lattices. We deduce an
+exact formula for the worst error in multiplication of lengths.}
+
+\paragraph{The question.}
+A local degree was obtained by taking a mean. If two components
+assign different values to some system of equations, can the
+resulting lattice itself distinguish them? Knowing the distribution
+of the values would not by itself give a subspace supported on
+an event. We construct such subspaces inside the metric completion
+used in the $\mathrm{GL}_n$ solution.
+
+\paragraph{The construction.}
+Start with one bounded lattice in one row. Multiply disjoint copies
+of it, translate by a fixed amount per copy, then intersect with
+the unit and add a floor. On components with small mean depth the
+result fills the interval. On components with large mean depth
+it disappears. A small additional translation resolves ties.
+The resulting limits allow arbitrary measurable choices among
+systems in the original lattice.
+
+\paragraph{Scope.}
+The inputs are the degrees of \xpmod\ and the proof of \exactfam.
+We use real shifts, arbitrarily many physical sites, and metric
+limits. The assertion is about the actual completed valuation
+lattices. A finite presentation for every event is neither needed
+nor asserted. This is a paper proof.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The lattice and the assertions}\label{sec:forms}
+
+Fix a number field $K\subset\al$ in an algebraic closure of $\Q$
+and a finite place $v$ of $K$. Write $\alin$ for the algebraic
+integers in $\al$. Use the local degree $F=\Delta_{K,v}$ of
+\xpmod, including the conditional mean over the prolongations of $v$.
+The same proofs apply to the geometric degree, with a one-point
+probability space and coefficient field $K$.
+
+\paragraph{A reminder of the operations.}
+A profile is a family of partitions of a finite product of
+alphabets. In some bijection of the product with itself, the
+partition at level $u$ retains exactly the letters of weights at
+least $u$. Each site has countably many available copies. Unused
+sites have weight zero. At level zero the zero profile therefore
+retains the whole word. A label is a profile $X$ and a real shift
+$\beta$. We use exactly the equivalence on profiles and the
+permutations of finite blocks in \exactfam, Section 1.
+
+A presentation in $a$ output rows is a system
+\[
+           Y=M(D\cap\ker A),
+\]
+where $D$ is a list of input labels, $A,M$ have coefficients in
+$\alin$ and $\binom AM$ is surjective on unrestricted inputs.
+The valuation is
+\begin{equation}\label{eq:val}
+          \vol Y=F\left(\binom AM;D\right)-F(A;D).
+\end{equation}
+The lattice $\lats^a$ is the metric completion for
+\[
+        d(X,Y)=\vol(X\vee Y)-\vol(X\wedge Y).
+\]
+Here $\vee$ is sum and $\wedge$ is intersection. In each arity
+this is the actual
+\lvref{Completion}{completion} in the
+\mcite{Gaussian/Degree/Realization}{place construction}.
+We use direct sums, $AX\vee Y$ and $X\wedge A^{-1}Y$ for integral
+matrices, and common shifts $X[s]$, which increase volume by $as$
+in $a$ rows. The distance is unnormalized. We write $H$ for the
+one-row zero label, $\bB_s^a=H^a[-s]$ for the ball of depth $s$,
+and omit the arity when it is understood. In
+$[\bB_n^a,\bB_0^a]$ the length is $\ell_n(Y)=\vol(Y)+na$.
+
+A ray $P$ of arity $a$ has terms $P_n$ in these intervals,
+$n=0,1,\ldots$, satisfying
+\[
+          (P_m[s]\wedge\bB_0)\vee\bB_n=P_n
+             \qquad(m\ge s+n,\quad s,n\text{ nonnegative integers}).
+\]
+Its dimension is $r(P)=\ell_1(P_1)$, and
+$\ell_n(P_n)=n r(P)$. For lattices $X,Y$ in $a,b$ rows write
+$X\prc Y$ for the intersection of the constraints $X$ in all
+columns and $Y$ in all rows on an $a$ by $b$ array, after moving
+the two systems to disjoint copies of the physical sites. For
+rays use the same operation in the generic fibre.
+
+\paragraph{The components.}
+By \exactfam, Propositions 5 and 7, we can use joint random
+measures $\muA$ of mass $a$ on $[0,n]$ for the bounded objects
+$A\in[\bB_n^a,\bB_0^a]$. They describe depths before taking the
+local mean. For example
+\[
+         \ell_n(A)=\E\int(n-z)\dd\muA(z).
+\]
+We take $\lawspace$ to be the law of these measures on a
+countable dense family, with completed sigma algebra, forgetting
+all other information in the samples. Section~\ref{sec:core}
+gives the precise construction. Its law is determined by the
+ordinary volumes, real shifts and copies. Equalities of random
+variables and events are understood up to null sets.
+
+\begin{theorem}[Invariant scalars and all sections]\label{th:main}
+There is a family of complete metric lattices $\lats_\omega^a$
+and an isomorphism
+\begin{equation}\label{eq:iso}
+                \lats^a\simeq L^1(\Omega,\lats_\omega^a)
+\end{equation}
+in every arity. On the right one uses measurable sections at
+integrable distance from $H^a$, with distance the integral of
+the pointwise distance. The finite operations above, the copy
+maps and the layer identities for rays are pointwise.
+\begin{enumerate}
+\item In one row the lattices fixed by all physical permutations
+of finite blocks correspond exactly to $H[f(\omega)]$ for
+$f\in\lone$. The distance is $\E|f-g|$ and the volume is $\E f$.
+Joins and meets are pointwise maximum and minimum. Multiplying
+presentations on disjoint sites adds these functions.
+\item The invariant one-row rays form the measure algebra of
+$\lawspace$. For an event $E$ the corresponding ray $P(E)$ is
+$H$ at every depth on $E$ and the floor at each depth off $E$.
+Its dimension is $\Prob(E)$.
+\item In almost every component, every ray satisfies both exact
+product laws of \exactfam\ against arbitrary partners in that
+component.
+\end{enumerate}
+\end{theorem}
+
+The product laws in the last assertion refer to the prescribed
+operations on disjoint copies. In particular a conditional choice
+of a component will have consequences quite different from replacing
+both factors by independently sampled systems.
+
+\Needspace{8\baselineskip}
+\ntitle{A countable family of bounded presentations}\label{sec:core}
+
+Call $A$ bounded if $\bB_N^a\le A\le\bB_{-N}^a$ for some
+positive integer $N$. Put
+\[
+            C_N(A)=(A\wedge\bB_{-N}^a)\vee\bB_N^a .
+\]
+This is a contraction. Use finite presentations with rational
+weights and rational shifts on the countable set of physical
+sites. Clip them by $C_N$ for all $N$. From these expressions form
+a countable collection $\sfC$ closed under all the operations of
+Section~\ref{sec:forms} with rational shifts, finitely supported
+permutations, the specified copies, row permutations and the
+products of Section~\ref{sec:prod} below. Include all balls at
+rational depths. We can retain formal expressions before identifying
+zero distances.
+
+\begin{lemma}\label{lem:dense}
+The family $\sfC$ is dense. Each of its expressions is bounded
+with a bound valid also before the component mean is taken.
+One may include in $\sfC$ the successive one-row sections of any
+of its presentations.
+\end{lemma}
+
+\begin{proof}
+For a single label $Y=L(X,\beta)$ the two distances lost in
+clipping to $[\bB_N,\bB_{-N}]$ are bounded by
+\[
+       \E(Z+\beta-N)_+,\qquad \E(-Z-\beta-N)_+,
+       \qquad Z\sim N(0,V(X)),
+\]
+in the notation of \exactfam. Indeed use modularity with each
+ball, domination by the geometric pair and the known values on
+each separate label. Both bounds tend to zero. A change of weights
+from $\xi$ to $\xi'$ within a fixed frame changes a label by
+distance at most
+\[
+         |\beta-\beta'|+
+              \left(\sum_j(\xi_j-\xi'_j)^2\log q_j\right)^{1/2}
+\]
+by the same pair bound and the Gaussian calculation in one frame.
+
+To treat a whole presentation, its input labels can be replaced
+by the clipped ones before imposing the equations. We give details
+of continuity. On boxes $D\le D'$ the change of the joint image
+under the unrestricted surjection $\binom AM$ is at most the
+input distance. This is projection of the two systems by the same
+map. Equivalently, the vertical kernel on the input grows and
+the volume of the image grows by at most the change of input
+volume. For a direct proof use the modular image and inverse-image
+identity with a common lattice in the target contained in both
+images. Such a lattice is given by the image of the smaller box.
+The inverse-image term is increasing. The equation image under $A$
+also grows. Subtract its increase in \eqref{eq:val}. For nonnested
+boxes pass through the coordinatewise meet. These arguments use
+the actual image of a surjective matrix and the vertical section
+of the joint image, as in
+\epc{Pieces/FormulaLattices}{the formula for a presentation},
+lines 86--118. They also follow component by component from the
+projection calculation in \latticepaper, Section 3.
+See \kcite\ for the importance of clipping the unbounded inputs.
+
+The output on boxes between common balls stays between the same
+balls. The lower inclusion uses a right inverse of $\binom AM$
+over the coefficient ring on the output with zero equation rows.
+The upper one uses the matrix itself. An integral matrix carries
+a ball into the corresponding ball, both at the mean and before
+averaging. The stated bounds also hold for the successive one-row
+sections obtained by setting the first $j-1$ outputs equal to zero
+and retaining output $j$. Their stacked matrices are row projections
+of the original surjection. These arguments give density, including
+for the successive sections of presentations on bounded inputs.
+For a presentation clipped only at the end, one can take these
+sections of the resulting bounded lattice. The same inclusions
+hold by projection and intersection with coordinate subspaces.
+
+The operations $AX\vee Y$ and $X\wedge A^{-1}Y$ preserve common
+bounds. A rational shift changes the bounds by at most its absolute
+value. For the product one adds the bounds, as proved in
+Section~\ref{sec:prod}. Closing under successive sections and then
+all the indicated operations still uses only countably many
+expressions. This proves the lemma.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\paragraph{The pointwise distances.}
+For each bounded $A\in\sfC$ of arity $a$ take the component
+valuation
+\begin{equation}\label{eq:var}
+           \vvol(A)=aN-\int z\dd\mu_{A[-N]}^\omega(z)
+                          \qquad(\bB_N\le A\le\bB_{-N}).
+\end{equation}
+The shifted lattice lies in the interval of depth $2N$.
+Here and below $\Omega$ can concretely be taken to be the
+countable product of the spaces of measures of fixed mass on
+the indicated compact intervals, with the joint law of
+\exactfam, Proposition 5. Proposition 7 there determines this
+law by ordinary volumes. In particular no larger sigma algebra
+of hypothetical random choices is used. Values in \eqref{eq:var}
+computed with larger valid bounds agree almost surely by the
+common shift rule.
+
+At a component every finite distance is
+\begin{equation}\label{eq:distance}
+          \odist(X,Y)=\vvol(X\vee Y)-\vvol(X\wedge Y).
+\end{equation}
+These are pseudometrics. The modular identities, contractions,
+additivity under direct sum and translations, and all the
+inequalities concerning a finite collection of these expressions
+hold simultaneously off a single null set. Indeed at the positive
+stages of \exactfam, Sections 3--5, they hold at a common component
+with the raised reference. For bounded expressions they are closed
+conditions on finitely many recorded valuations. They survive
+the common weak limits. An inclusion already true at the mean
+persists almost surely, since the nonnegative excess of the join
+has mean zero. We have
+\[
+                \E\vvol(X)=\vol(X),\qquad \E\odist(X,Y)=d(X,Y).
+\]
+In particular two equivalent formal expressions define the same
+point almost surely.
+
+\Needspace{8\baselineskip}
+\ntitle{Two products and the separating functions}\label{sec:prod}
+
+For two systems with disjoint sites define the product of
+presentations $A\odotc B$ as follows. If the combined equation
+and output matrices are $U,V$, use $U\otimes V$. Retain the
+pairs of output rows and set all other pairs of rows equal to
+zero. On the input pairs combine the two profiles on disjoint
+supports and add shifts. The combined map is surjective, by
+tensoring two right inverses. As for $\prc$, take disjoint copies
+first if needed. The operations differ. For example, on two
+one-row balls of depths $s,t\ge0$, the intersection of cylinders
+uses depth $\max(s,t)$, whereas the product of presentations
+uses $s+t$.
+
+\enlargethispage{1.1\baselineskip}
+\begin{lemma}[Depth calculations]\label{lem:prod}
+At almost every component, simultaneously on $\sfC$, one has
+\begin{align}
+ \mu_{A\prc B}^\omega
+        &= (\max)_*(\mu_A^\omega\otimes\mu_B^\omega),
+                                   \label{eq:max}\\
+ \mu_{A\odotc B}^\omega
+        &= (+)_*(\mu_A^\omega\otimes\mu_B^\omega).
+                                   \label{eq:add}
+\end{align}
+For the first identity take inputs in the same interval
+$[\bB_n,\bB_0]$. For the second take inputs of depths $n,m$
+and output of depth $n+m$, all with upper bound $\bB_0$. The
+notation $h_*$ means the distribution after applying $h$.
+Each product descends to the metric quotients and satisfies
+\[
+  \odist(P(A,B),P(A',B'))\le
+                b\odist(A,A')+a\odist(B,B')
+\]
+for inputs in $a,b$ rows. The same holds for $d$.
+\end{lemma}
+
+\begin{proof}
+The first identity is the calculation at all cutoffs in
+\exactfam, Proposition 7. The second follows at the positive
+stages by \convword, Sections 2--5. In detail the rows retained
+here are the output rectangle of its interchange argument.
+The equations are the complementary strips inside the product
+of the two stacked matrices. The rectangle computation gives the
+same valuation and element as imposing the two presentations
+successively. With the two references as denominators the
+relative height of their product has the convolution law.
+The product of the two raised references on the two blocks is
+the reference on the union. Bounds add by monotonicity of the
+product and the shift identity. Thus negating heights gives
+\eqref{eq:add} in the indicated interval. Explicitly, in taking a product
+after the raise, if a block has discrete profile $D_0$ and the
+other $D'_0$, the combined label is
+\[
+        (X+CD_0)\oplus (X'+CD'_0)
+          =(X\oplus X')+C(D_0\oplus D'_0).
+\]
+Here addition by $CD_0$ means adding $C$ in the given frame.
+The formula holds on zero-weight sites too. It is the common
+raise of the product. The common normalized repetition likewise
+respects this operation by permuting the copies. There is no change
+of coefficient ring in the final formulas, by the proof of
+\exactfam, Sections 3--4.
+
+For $\prc$ the Lipschitz bound follows by making the two cylinders
+and intersecting. For $\odotc$ it follows by separate isometry in
+the distances per row, \convword, formula (4), and the triangle
+inequality. These are inequalities on the valuations of finite
+formulas. Passing to the joint limits as in \exactfam, Section 5,
+gives the component assertions. In particular the product of
+presentations is independent of the presentations in both
+quotients. Take expectations for the last bound.
+\end{proof}
+
+\paragraph{The pointwise completion.}
+For each $\omega$ outside the null set take the metric quotient of
+$\sfC$ in each arity using \eqref{eq:distance} and complete it.
+These are the lattices $\lats_\omega^a$ in Theorem~\ref{th:main}.
+The maps in Lemma~\ref{lem:prod} and the preceding section extend
+by continuity. The shift action extends to real parameters, since
+a change of shift by $\delta$ costs $a|\delta|$. Bounded objects
+can be approximated with the same bounds by clipping. The measures
+extend uniquely in each interval because
+\begin{equation}\label{eq:functions}
+             \int(u-z)_+\dd\muA(z)
+                  =\vvol(A\vee\bB_u)+au,\qquad 0\le u\le n ,
+\end{equation}
+and these functions of $A$ are 1-Lipschitz. Compactness and
+the determining functions give continuity for weak convergence.
+Both identities of Lemma~\ref{lem:prod} therefore hold for all
+bounded objects in every such completed component.
+
+A measurable section is an almost everywhere pointwise limit of
+measurable choices from the countable family $\sfC$.
+The natural map of $\lats^a$ into the integrable sections is an
+isometry with closed image. Indeed for any Cauchy sequence take
+a subsequence with summable successive distances. The pointwise
+successive distances are summable almost surely, by
+\eqref{eq:distance} and integration. The pointwise limit is
+integrable and the integrated distance to it tends to zero.
+Use the same argument for two approximations to the same point.
+At this stage surjectivity has still to be proved.
+
+\begin{lemma}[One-row observations suffice]\label{lem:sep}
+The completed sigma algebra $\cF$ is generated up to null sets by
+the means
+\[
+           m_Y(\omega)=\int z\dd\mu_Y^\omega(z)=-\vvol(Y)
+\]
+of one-row $Y\in\sfC$ in intervals $[\bB_n,H]$.
+\end{lemma}
+
+\begin{proof}
+For $A\in\sfC$ in such an interval in $a$ rows,
+\eqref{eq:functions} for rational $u$ reduces the assertion to
+knowing the valuation of $A\vee\bB_u$. Project successively onto
+the first $j$ rows. The difference between the valuations at $j$
+and $j-1$ is the valuation of the $j$th row with all the preceding
+outputs required to be zero. This follows by subtraction in
+\eqref{eq:val}. Each such section is between $\bB_n$ and $H$
+by Lemma~\ref{lem:dense}. Sum these one-row valuations.
+Shifting into such an interval covers all bounded presentations.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Selecting an event inside one row}\label{sec:selector}
+
+\begin{theorem}[A single-row limit]\label{th:select}
+For every event $E\in\cF$ the section with value $H$ on $E$ and
+$\bB_n$ on its complement lies in $\lats^1$, for every $n\ge1$.
+These terms form a ray. They are fixed by all physical permutations
+of finite blocks and by both copy maps.
+\end{theorem}
+
+\begin{proof}
+First take $E=\{m_Y<t\}$ for one of the one-row observations of
+Lemma~\ref{lem:sep}, with $Y$ of depths in $[0,d]$ and $t$ rational.
+On $k$ disjoint copies form
+\begin{equation}\label{eq:select}
+      Z_{k,n}=
+      \left(Y^{\diamond k}[kt-\lceil k^{2/3}\rceil]\wedge H\right)
+                                      \vee\bB_n .
+\end{equation}
+The number of output rows is still one. At fixed $\omega$ let
+$D_1,\ldots,D_k$ be independent variables of common law
+$\mu_Y^\omega$. Here they are just a means of evaluating an integral.
+By \eqref{eq:add} the depth before clipping has the law of
+\[
+           D_1+\cdots+D_k-kt+\lceil k^{2/3}\rceil .
+\]
+The meet with $H$ and join with the floor clip this depth into
+$[0,n]$. This follows from \eqref{eq:functions} and modularity,
+also when the translated depths have both signs.
+
+If $m_Y<t$, the clipped depth tends to zero in probability.
+If $m_Y>t$, it tends to $n$. At equality its probability of being
+less than $n$ is at most
+\[
+        \frac{k d^2}{4(\lceil k^{2/3}\rceil-n)^2}
+\]
+as soon as the denominator before squaring is positive. This is
+Chebyshev's inequality, since a variable in $[0,d]$ has variance
+at most $d^2/4$. Thus at equality too the clipped depth tends to
+$n$ in probability. The drift is used only to settle this case.
+
+The mean clipped depth is the distance from $H$ in this one-row
+interval. Its complement to $n$ is the distance from $\bB_n$.
+These distances are bounded by $n$. It follows by dominated
+convergence that $Z_{k,n}$ tends in integrated distance to the
+claimed section. The image of $\lats^1$ is closed, so the section
+is in the original completion.
+
+\paragraph{Getting the other inequality.}
+There is a point to check here. With the opposite drift the same
+construction selects $\{m_Y\le t\}$. It gives no direct operation
+to exchange the floor and the unit. We will realize the negative
+of a valuation to obtain complements.
+
+The two drift choices and shifts by constants give the section
+for $\{\vvol(Y)>t\}$ and for $\{\vvol(Y)\ge t\}$ for every bounded
+one-row presentation in $\sfC$, with any real $t$ by monotone
+approximation. Sections for a finite union or intersection are
+given by join or meet. The collection of events so realized is
+closed under limits in probability of their indicators. Indeed
+the distance between the corresponding sections is $n$ times the
+probability of their symmetric difference. It follows that if
+random variables $v_j$ with all these upper cuts available tend
+in probability to $v_0$, the same upper cuts are available for
+$v_0$. First take levels at which $v_0$ has no atom, and then
+approximate arbitrary levels from either side.
+
+Write $Y=M(D\cap\ker A)$ as in \eqref{eq:val} with its original
+single labels of shifts $\beta_i$. Put $U=\binom AM$ of size
+$r$ by $l$, and choose an integral right inverse $J_0$ of $U$.
+The square matrix
+\begin{equation}\label{eq:inverse}
+                 T=\begin{pmatrix}U&0\\ I_l&J_0\end{pmatrix}
+\end{equation}
+is invertible over the coefficient ring. From
+$(y,z)=(Ux,x+J_0u)$ one recovers $u=Uz-y$ and $x=z-J_0u$.
+
+Replace each input of $D$ by its clipping $C_N$, obtaining a box
+$D_N$, and write $Y_N=M(D_N\cap\ker A)$. In the image of
+$D_N\oplus H^r$ under $T$ take the vertical lattice $K_N$ in the
+last $l$ rows with the first $r$ rows zero. It is bounded, as are
+$UD_N$ and $AD_N$. The combined volume is preserved by $T$,
+and projection to the first $r$ rows gives
+\[
+ \vvol(K_N)+\vvol(UD_N)=\vvol(D_N),\qquad
+ \vvol(Y_N)=\vvol(UD_N)-\vvol(AD_N).
+\]
+These equalities hold at each component under consideration by
+the projection identity for presentations at the positive stages,
+then by the joint limit. Thus
+\begin{equation}\label{eq:neg}
+   \vvol(K_N)+\vvol(AD_N)-\sum_i\beta_i
+       =-\vvol(Y_N)+\vvol(D_N)-\sum_i\beta_i .
+\end{equation}
+The left side is the valuation of a bounded one-row presentation.
+Take the successive one-row sections of the first two terms, use
+$\diamond$ on disjoint copies to add their valuations and translate
+by the constant. This works also for an empty list, starting with
+$H$.
+
+On the right $Y_N\to Y$ by Lemma~\ref{lem:dense}. Moreover
+$\vvol(D_N)\to\sum_i\beta_i$ in $L^1$. To check the latter
+assertion before taking any unbounded component values, each
+single label has the stated shift as its valuation at every
+positive stage. Its absolute valuation change on clipping is
+bounded by the sum of the two gains against the bounding balls.
+Their expectations pass to the final limit and tend to zero by
+the Gaussian bounds in Lemma~\ref{lem:dense}. This proves the
+claim also for the limiting bounded expressions $D_N$.
+Consequently \eqref{eq:neg} gives $-\vvol(Y)$ as a limit in
+probability of bounded one-row valuations. The word
+\emph{bounded} here applies to each approximant. No common bound
+as $N$ increases is required.
+
+This realizes the complementary events for the generators in
+Lemma~\ref{lem:sep}. We now have a Boolean algebra generating
+$\cF$ and can pass to limits in probability. Hence every event is
+available. At each component the terms for one event are all
+units or all floors, so they satisfy the ray identities and are
+invariant under permutations and copies. The isometry of
+Section~\ref{sec:prod} gives the assertions in $\lats^1$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{All measurable sections}\label{sec:all}
+
+\begin{proof}[Proof of \eqref{eq:iso}]
+For a bounded interval $[\bB_N^a,\bB_{-N}^a]$ the direct sum of
+$a$ copies of $P(E)_{2N}[N]$ gives a lattice $U_E$ which is the
+upper bound on $E$ and the lower bound elsewhere. If $A,B$ are
+two objects in this interval, then
+\begin{equation}\label{eq:glue}
+              (A\wedge U_E)\vee(B\wedge U_{E^c})
+\end{equation}
+is $A$ on $E$ and $B$ off $E$. This formula follows by evaluation
+at each component. It does not invoke distributivity of a lattice
+of subspaces. In particular any finite measurable choice from
+$\sfC$ lies in the image. Use a common bound for the finitely many
+options.
+
+For a general integrable measurable section $S(\omega)$ choose,
+from an enumeration of $\sfC$ in that arity, the first element
+within $\epsilon$ of $S(\omega)$ in the component distance.
+This is measurable since distances to the enumerated elements
+are measurable. Keep only the first $k$ choices and use $H^a$
+on the remaining event. The integrated distance to $S$ is at
+most $\epsilon$ plus the integral of the distance from $S$ to
+$H^a$ on that event. The last integral tends to zero by dominated
+convergence. The result follows since the image is closed.
+
+All indicated finite operations are continuous with the stated
+distance estimates and preserve integrability. This can be seen
+by comparison with the same operation on the unit balls. Their
+values agree with the pointwise operations on the countable
+family, hence everywhere. The ray conditions are countably
+many closed equalities and inclusions on bounded intervals.
+Therefore rays are exactly the measurable families of rays, and
+\begin{equation}\label{eq:dim}
+                      r(P)=\E r_\omega(P_\omega),
+\end{equation}
+where $P_\omega$ is the ray at $\omega$. No further integrability
+condition is needed in a fixed arity, since the lengths at depth
+$n$ are bounded by $na$.
+\end{proof}
+
+\paragraph{Recovering an event from its ray.}
+The membership of a component in $E$ is determined by the length
+of the first term of $P(E)$ on that component. Conversely the
+whole ray is fixed by that term for rays of this form. In
+particular, for two events $E,F$,
+\[
+      d(P(E)_n,P(F)_n)=n\Prob(E\mathbin{\triangle}F).
+\]
+For $Y\in[\bB_n^a,\bB_0^a]$ this gives
+\begin{equation}\label{eq:restrict}
+    \ell_n\big(Y\wedge P(E)_n^a\big)
+           =\int_E \ell_{n,\omega}(Y_\omega)\dd\Prob(\omega),
+           \qquad \ell_{n,\omega}(Z)=\vvol(Z)+na .
+\end{equation}
+Here the power means a direct sum in the same rows, without
+changing the supports of $Y$. Thus the conditional length can be
+read as a density of actual intersections with invariant subspaces.
+
+\Needspace{8\baselineskip}
+\ntitle{Which lattices are invariant?}\label{sec:invariant}
+
+\begin{proposition}\label{prop:inv}
+For a one-row lattice $Y$ the following are equivalent.
+\begin{enumerate}
+\item Every permutation of a finite block of physical letters fixes $Y$.
+\item The two disjoint copies of $Y$ agree in valuation distance.
+\item There is an $f\in\lone$ with $Y_\omega=H[f(\omega)]$ almost surely.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose first that every such permutation fixes $Y$. Approximate it
+by a finite expression. On the finite sites in that expression
+either copy is given by a permutation of a larger finite block.
+Extend the bijection of sites to a permutation using sites of
+the same sizes. As copies and permutations are isometries, the
+distance between the copy of $Y$ and $Y$ is at most twice the
+approximation error. This gives the second condition.
+
+Next suppose $\bB_n\le Y\le H$. Its two copies have the same
+measure in a component. The product $\prc$ in a single row is
+their meet. The join and meet identity for the distance and
+\eqref{eq:max} show that the distance of these copies equals
+\begin{equation}\label{eq:diff}
+         \E\int_{[0,n]^2}|z-z'|\dd\mu_Y^\omega(z)
+                                      \dd\mu_Y^\omega(z').
+\end{equation}
+If this vanishes, $\mu_Y^\omega$ is a point mass for almost every
+$\omega$. Conversely, in an individual component the distance
+to $\bB_t$ for $0\le t\le n$ is
+$\int |z-t|\dd\mu_Y^\omega(z)$ by \eqref{eq:functions}.
+Thus $Y_\omega=H[\vvol(Y)]$. A common shift treats every bounded
+interval.
+
+For arbitrary $Y$ use $C_N(Y)$. Clipping commutes with copying,
+and the clippings converge to $Y$, since they fix every element
+of the bounded dense family for sufficiently large $N$ and are
+contractions. Their scalar functions are Cauchy in $\lone$,
+because two translated unit lattices are comparable and their
+distance is the absolute difference of translations. This proves
+the third condition. It implies the first since a permutation
+acts pointwise and fixes every translated unit. Conversely every
+such function gives an integrable measurable section, and
+Section~\ref{sec:all} puts it in the actual lattice.
+\end{proof}
+
+For the resulting scalar lattices the volume is $\E f$.
+Meets, joins and products correspond to minimum, maximum and
+addition. For the last assertion use the product of shifted
+unit lattices and then continuity. This proves the first part of
+Theorem~\ref{th:main}.
+
+An invariant ray has terms of this form at every depth.
+At a component its depth measure at $n$ is a single point,
+but, by the ray calculation in \exactfam, formula (6.1), that
+point is either 0 or $n$. The choices agree under reduction.
+Hence the ray is $P(E)$ for one event $E$, and the converse
+was proved in Theorem~\ref{th:select}. The operations on these
+rays are ordinary unions, intersections and complements of
+events. This gives the second part of Theorem~\ref{th:main}.
+One may view \eqref{eq:glue} and \eqref{eq:restrict} as the
+central decomposition of the interval. We use only the described
+lattice operations, without assuming that arbitrary subspaces
+have a chosen complement.
+
+\Needspace{8\baselineskip}
+\ntitle{Exact products in the components}\label{sec:prodcomponent}
+
+\begin{proof}[Proof of the last assertion of Theorem~\ref{th:main}]
+Use any of the completed components where the countable
+identities of Sections~\ref{sec:core}--\ref{sec:prod} hold.
+These identities extend to all objects there by continuity.
+In particular the law at depth $j\le n$ of the reduction of
+$Y\in[\bB_n,\bB_0]$ is obtained by $z\mapsto\min(z,j)$.
+This follows directly from \eqref{eq:functions}.
+
+Take an arbitrary ray $P$ of arity $a$ in this component.
+The layer identity and modularity give $\ell_{n,\omega}(P_n)
+=n r_\omega(P)$ by adding the successive layers. Comparing
+depth one with depth $n>1$ gives
+\[
+  \int_{[0,n]}\left(1-z/n-(1-z)_+\right)\dd\mu_{P_n}^\omega(z)=0 .
+\]
+The integrand is positive on the open interval. Thus
+\begin{equation}\label{eq:endpoint}
+ \mu_{P_n}^\omega=r_\omega(P)\delta_0+
+                              (a-r_\omega(P))\delta_n.
+\end{equation}
+By \eqref{eq:max}, for every bounded partner $Y$ at depth $n$,
+\begin{equation}\label{eq:ray}
+       \ell_{n,\omega}(P_n\prc Y)
+                        =r_\omega(P)\ell_{n,\omega}(Y).
+\end{equation}
+
+For two rays the intersections of the cylinders at depth $n$
+form a ray. Indeed the layer of the intersection is included
+in the intersection of the two layers, by monotonicity and
+compatibility with the two cylinders. By \eqref{eq:ray} a depth
+$m$ intersection has length $m r_\omega(P) r_\omega(Q)$.
+Split $[0,m]$ into unit layers. Each has length at most
+$r_\omega(P)r_\omega(Q)$ by the preceding inclusion, so all have
+that length. Applying the same argument to any block of consecutive
+layers gives equality of the included elements by strictness.
+This proves the ray identity, also showing the resulting ray is
+the greatest one satisfying both constraints. Its dimension is
+$r_\omega(P)r_\omega(Q)$.
+
+The null set was chosen before the rays or their partners.
+This follows from the countability of $\sfC$ and the extension
+to all bounded objects in a fixed component, which uses no
+measurable choice of a ray. This completes the proof.
+\end{proof}
+
+\paragraph{No residual invariant scalars in one component.}
+Within a single component the same argument as
+Proposition~\ref{prop:inv} applies without integration.
+In particular the invariant one-row lattices are exactly the
+constant translated units there. The only invariant one-row
+rays are zero and full. There is no need to postulate a second
+stage of decomposition for this action.
+
+\paragraph{Why the product can fail at the mean.}
+When two rays of the original lattice are copied to disjoint
+sites, their component remains the same. Consequently, writing
+$q_P(\omega)=r_\omega(P_\omega)$,
+\begin{equation}\label{eq:prodq}
+            r(P\prc Q)=\E(q_P q_Q),\qquad
+           \ell_n(P_n\prc Y)=\E\big(q_P\ell_{n,\omega}(Y_\omega)\big).
+\end{equation}
+In \exactfam\ the discrepancy $\chi(P)$ was the variance of
+$q_P$. In particular the primitive ray of a global system over
+$K$ has the same dimension in almost every component, also
+when that system carries named auxiliary variables. This is a
+statement about its dimension. It does not force the elementary
+divisors of different integral maps on it to be constant.
+
+\Needspace{8\baselineskip}
+\ntitle{The largest possible product error}\label{sec:gap}
+
+\begin{theorem}\label{th:gap}
+Let $P$ be any ray of dimension $r$ in the original lattice.
+For $n,b\ge1$ one has
+\begin{equation}\label{eq:sharp}
+ \boxed{\quad
+ \max_{\bB_n^b\le Y\le\bB_0^b}
+       \left|\ell_n(P_n\prc Y)-r\ell_n(Y)\right|
+                       =\frac{nb}{2}\E|q_P-r| .
+ \quad}
+\end{equation}
+A maximizing partner is the direct sum of $b$ copies of the
+$n$th term of a single invariant one-row ray, the same ray for
+every $n,b$. The analogous maximum over rays of arity $b$ for
+the dimension error is $\tfrac b2\E|q_P-r|$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:prodq} the signed error is $\E((q_P-r)W)$ where
+$0\le W\le nb$ is the component length of the partner. Since
+$\E(q_P-r)=0$, the positive and negative parts of $q_P-r$ both
+have integral $\tfrac12\E|q_P-r|$. This gives the bound.
+Use the event $E=\{q_P>r\}$ in Theorem~\ref{th:select}.
+The corresponding partner has $W=nb\indc E$ and attains the
+positive bound. Its complement gives the negative one. The
+calculation for dimensions is identical.
+\end{proof}
+
+In particular one can test the exact product law against only
+the invariant one-row rays at depth one. This characterization
+has a different use from testing against a single copy of $P$
+in \exactfam. An actual maximizing partner can be made from one fixed
+row. For the positive maximum every maximizing choice must be
+full on $\{q_P>r\}$ and zero on $\{q_P<r\}$, by strictness of
+length at a component. It is unrestricted on $\{q_P=r\}$.
+
+\begin{example}[The two places above 5]
+In the lattice for $K=\Q$ at 5, use $b=2+\mathrm i$ and the ray
+$P_n=b^n H\vee\bB_n$ of \exactfam, Section 9. The event that $b$
+is a unit has probability $1/2$. Here $q_P$ is its indicator.
+The formula for one row gives $n/4$, also equal to
+$n\sqrt{\chi(P)}/2$. On this example $P$ itself is an invariant
+maximizing partner.
+\end{example}
+
+\begin{example}[Unequal branches]
+Take the same construction at a prime having a distinguished
+branch of weight $\alpha\in(0,1)$, with $q_P$ the indicator of
+that branch. Such a ray can be obtained by choosing a coefficient
+which is a unit on that branch and has sufficiently large valuation
+on all others. Then $\chi(P)=\alpha(1-\alpha)$ and the maximum
+for one row is $n\alpha(1-\alpha)$. Except at $\alpha=1/2$
+this is strictly smaller than $n\sqrt{\chi(P)}/2$.
+\end{example}
+
+\newpage
+\ntitle{What is intrinsic to the local lattice}\label{sec:scope}
+
+The scalar measure algebra can now be specified without mentioning
+a sampling space. Take the rays in one row fixed by finite
+permutations. Use intersection, sum, and the unique complement
+within this family. Measure such a ray by its dimension.
+Theorem~\ref{th:main} identifies this probability algebra with
+that of the joint conditional observables of \exactfam. In
+particular, by \eqref{eq:restrict} and \eqref{eq:functions}, the
+component depth measures of any bounded system can be recovered
+by integrating against these invariant rays. The real shifts give
+the cutoff parameter.
+
+\paragraph{The arithmetic part of the measure algebra.}
+For a nonzero algebraic integer $a$ the clamped scalar image
+$aH\vee\bB_n$ in a component has valuation
+\[
+             -\min(n,e_v\nu_\lambda(a)),
+\]
+where $\lambda$ is the sampled prolongation and
+$\nu_\lambda(p)=1$ for the rational prime $p$ below $v$.
+This follows from the one-row matrix $[a\ \ 1]$ with zero
+profiles and shifts $0,-n$. Thus the prolongation is measurable
+in the recovered space. Indeed the valuations on the countable
+ring $\alin$ at all integer cutoffs determine it. Each set of
+extensions of a finite place in a finite extension of $K$ gives
+an invariant ray. For those events the Chinese remainder theorem
+also produces the needed terms at any chosen depth directly.
+
+The measure algebra recovered here includes all events seen by
+the local formulas, even if extra data remain after conditioning
+on a prolongation. We do not assume or prove that the sets coming
+from prolongations alone generate it. Likewise the geometric case
+has no random component in this construction, so its invariant
+scalar lattice is simply the real line.
+
+\paragraph{Comparison with earlier scalar constructions.}
+The sheaf in \ap{18d}{integral-relations-over-the-space-of-components}
+uses integral operations and permits additional row factors in
+representing sections. Its approximation is uniform on compact
+sets. Here we have the real shifts and a specified valuation,
+and use integrable sections. The threshold limit
+\eqref{eq:select} and the elementary matrix \eqref{eq:inverse}
+realize the events in a single output row of the given completed
+lattice. They do not bound the number of hidden variables or
+physical sites in the approximating formulas. Nor do they choose
+a point of an independently prescribed carrier.
+
+\end{document}
