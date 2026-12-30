@@ -1,0 +1,2151 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.092}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\shorttitle}{Projections and integral images}
+\newcommand{\realD}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/ab51ed3bb665c9d30a9fd2382e194694e82467f8/research/foundations-rebuild/print/a-real-degree-with-the-determinant-product-law.pdf}{\textup{AP-007.34r}}}
+\newcommand{\detall}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/65ef5f5b1b8f81c45e96891dbd73a89308557fb7/research/foundations-rebuild/print/one-arithmetic-determinant-over-all-number-fields.pdf}{\textup{AP-007.34x8}}}
+\newcommand{\knnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0a7f4a8bddd0e9174c7cddaa69459c93cfa77321/research/foundations-rebuild/print/tensor-products-in-the-local-lattices-of-the-gaussian-model.pdf}{\textup{AP-007.34x8h1}}}
+\newcommand{\kpinc}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e917772defa47b32d97dcaece78f9f5577bc8cdc/research/intrinsic-comparison/#1.md}{#2}}
+\newcommand{\kpnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a51bf23b4b07a3cc61dbbacd61dee3efe345f210/research/foundations-rebuild/print/integral-equations-as-residues-on-an-arithmetic-curve.pdf}{\textup{AP-007.34x8i}}}
+\newcommand{\kqrt}{\kpinc{cp397-projection-composition-and-hidden-lattice}{the two projection calculations}}
+\newcommand{\kqcp}{\kpinc{cp397-common-holds-for-complementary-observers}{the five common conditions}}
+\newcommand{\kqD}{D_{\Omega}}
+\newcommand{\kqA}{\mathcal A}
+\newcommand{\kqcpold}{\kpinc{cp397-orthogonal-seven-local-split}{the original square}}
+\newcommand{\kqorderedpin}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/adcd1815fec6dddc8eabb6a86284e3422e243cc5/mailbox/AP-007-34x8i-cp397-ordered-versus-least.md}{the Euler team's ordered lift calculation}}
+
+\hypersetup{pdftitle={One projection for integral images and real least norms},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8i1}{One projection for integral images\\and real least norms}{
+We construct orthogonal projections over a single
+faithfully flat extension of the integers. Their real
+values give the least norm sections in the original
+coordinates. At every prime they split the original
+primitive lattices after extension, even at two. For a
+linear map $J$, we recover the labelled image from
+$JJ^\dagger$ by an exact formula. More generally
+we recover every shorter alternating product from
+a longer one, with a sharp precision bound. The proof
+gives an orthogonal decomposition by singular values
+over complete valued fields. We apply the construction
+to the six pairs of an integral system on 168 coordinates.}
+
+\paragraph{The first denominator.}
+The point nearest the origin on $x+y=1$ is
+$(1/2,1/2)$. There is no integral point on this line
+fixed by exchanging the two coordinates. Yet the
+single formula
+\[
+           (x,y)=\left(\frac{t}{s+t},\frac{s}{s+t}\right)
+\]
+does both jobs if we keep track of the two ways to
+measure a polynomial. At positive real $s,t$ it minimizes
+$sx^2+ty^2$. At any prime the minimum valuation of
+the coefficients of $s+t$ is zero. Hence the fraction
+is integral in the corresponding valuation ring, even
+at two. Evaluating at $s=t=1$ \emph{before} measuring
+the coefficients loses this property.
+
+\paragraph{The problem.}
+Can we make this choice for every system of equations
+at once, including new systems formed with the
+projections themselves? If we can, how much integral
+information survives taking adjoints? The answer
+depends on using the same parameters throughout
+a system, on how we take products, and on retaining
+the original coordinates when passing to an image.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{What can be recovered}\label{sec:target}
+
+Let $E=\Z^n$ with its specified coordinates.
+A linear observation is an integer matrix acting on
+column vectors in $E$. Fix two such matrices
+$M:E\to\Z^b$ and $B:E\to\Z^c$. We first impose
+$Mx=0$ and then read $Bx$. Write
+\[
+             L=\ker M,\qquad K=L\cap\ker B,
+             \qquad Y=B L\subset\Z^c .
+\]
+We distinguish $Y$ from its saturation
+$\Z^c\cap\Q Y$. Throughout, the image of an integral
+map includes its position in the target. For example
+the two subgroups $2\Z\oplus\Z$ and $\Z\oplus2\Z$
+give different observations modulo two.
+
+For a real positive definite symmetric matrix $H$, let
+$P_U(H)$ be projection onto a subspace $U$ for the
+inner product $x\tp H y$. The section of least norm
+on $Y\otimes\R$ is
+\begin{equation}\label{eq:lift}
+            s(y)=(I-P_K(H))x,\quad x\in L\otimes\R,
+                                  \quad Bx=y .
+\end{equation}
+The expression is independent of the lift since
+two lifts differ by a vector in $K\otimes\R$. The
+inclusions $K\subset L\subset E$ ensure that it still
+solves the first equations.
+
+\begin{theorem}[One ring of coefficients]\label{th:common}
+Use the universal symmetric matrix on $E$, with a
+variable for each entry on or above the diagonal. One
+can also use independent diagonal variables. There
+is a single localization $D$ of the integral polynomial
+ring in those variables, faithfully flat over $\Z$, with
+the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every positive definite real value of $H$ in the
+chosen family gives a homomorphism $D\to\R$.
+For every prime $p$, the ideal $pD$ is maximal and
+$D_{pD}$ is the valuation ring for the minimum
+$p$-adic order of coefficients.
+\item Every rational subspace of $\Q^n$ has an
+orthogonal projector over $D$ onto the extension
+of its primitive lattice, that is, its intersection
+with $E$. Formula \eqref{eq:lift} gives a section
+$Y\otimes D\to L\otimes D$. It specializes to the
+least norm section at \emph{every} such real value.
+\item The projections commute for nested subspaces.
+They tensor on products of independent factors.
+The construction also applies to subspaces defined
+over the fraction field, provided they extend as
+subbundles at the specified real points.
+\end{enumerate}
+\end{theorem}
+
+A subbundle at a point means a submodule that is
+a direct summand in a neighborhood of the point.
+The rank condition we use below is a convenient
+way of obtaining such a subbundle. A separate form
+of the theorem allows simultaneous products using
+many fewer parameters than there are matrix entries.
+
+\paragraph{Recovering an image.}
+Let $J$ be an integral map of two such spaces
+with domain $U$ and target $V$ over $D$. Either may
+be obtained by taking subspaces and quotients as
+specified below. The adjoint $J^\dagger$ is characterized
+by $\langle Jx,y\rangle_V=\langle x,J^\dagger y\rangle_U$.
+We prove
+\begin{equation}\label{eq:big}
+ \boxed{\quad J U=
+       \sum_{d\ge1}\left(d^{-1}JJ^\dagger V\ \cap\ d V\right).\quad}
+\end{equation}
+Here $d$ ranges over positive integers and the
+intersection is in the target over the fraction field.
+It suffices to take divisors of one integer. For maps
+whose entries themselves depend on the parameters
+we require the same rank at the real points as over
+the fraction field. In a discrete valuation ring every
+nonzero Smith factor of $J$ has an exponent, the
+valuation of that factor. Passing to $JJ^\dagger$
+doubles \emph{each} exponent. Formula \eqref{eq:big}
+also retains the directions of the corresponding
+congruences.
+
+For original integer data, faithful flatness recovers
+the subgroup before extension. The projection itself
+need not descend as a canonical map over $\Z$.
+Section~\ref{sec:descent} gives a simultaneous descent
+over each original discrete valuation ring after one
+ordering choice. A separate problem is to compute a
+degree unchanged by symbolic changes of basis.
+We identify the extra divisor contribution at the end.
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping all primes and all positive real values}\label{sec:ring}
+
+Let $A=\Z[X_1,\ldots,X_s]$, $s\ge1$, and $F=\Q(X_1,\ldots,X_s)$.
+Let $\Omega\subset\R^s$ be nonempty and suppose
+$X_1>0$ on $\Omega$. We will take the positive definite
+cone, with a diagonal entry first, or one specified
+point on it. A polynomial is primitive if the greatest
+common divisor of its integer coefficients, called
+its content, is one. Put
+\[
+  D=\kqD=S^{-1}A,\qquad
+  S=\{f\in A:f\text{ primitive and } f(a)\ne0
+                              \text{ for all } a\in\Omega\}.
+\]
+Gauss's lemma gives closure under multiplication.
+Equivalently, for a prime $p$ set
+\[
+ v_p(f)=\min_\alpha\ord_p f_\alpha,
+ \qquad f=\sum_\alpha f_\alpha X^\alpha,\qquad v_p(0)=+\infty .
+\]
+Reduction modulo $p$ after dividing out the two
+contents shows $v_p(fg)=v_p(f)+v_p(g)$.
+This extends $v_p$ to a valuation on $F$, called
+the Gauss valuation.
+
+\begin{lemma}\label{lem:ring}
+The ring $D$ is faithfully flat over $\Z$. For every
+prime $p$,
+\[
+  D/pD=\mathbf F_p(X_1,\ldots,X_s),\qquad
+  D_{pD}=\{z\in F:v_p(z)\ge0\}.
+\]
+For $a\in\Omega$ write $\mathfrak p_a$ for the kernel
+of evaluation at $a$ on $\Q[X_1,\ldots,X_s]$. Then
+inside $F$,
+\begin{equation}\label{eq:ring}
+ D=\bigcap_p D_{pD}\ \cap\
+       \bigcap_{a\in\Omega}\Q[X_1,\ldots,X_s]_{\mathfrak p_a}.
+\end{equation}
+Any ideal generated by polynomials $f_1,\ldots,f_l$
+with no common zero on $\Omega$ is generated over
+$D$ by their joint content.
+\end{lemma}
+
+\begin{proof}
+For a polynomial $f$ nonzero modulo $p$, $f^2+p$
+has no real zero and has content prime to $p$.
+Divide out its content. This inverts $f$ modulo $p$.
+Localizing at $pD$ therefore gives the stated discrete
+valuation ring, also obtained by localizing $A$ at
+$pA$. The extension is flat as a localization of
+a polynomial algebra and has nonempty fibre over
+each maximal ideal of $\Z$.
+
+For \eqref{eq:ring} reduce a fraction to relatively
+prime polynomials over $\Z$, using unique
+factorization. The finite conditions make its
+denominator primitive. In a local ring on the right
+any irreducible factor of the denominator vanishing at
+that point would have to divide the numerator.
+This proves the equality.
+
+Divide the $f_i$ by their joint content and call the
+results $g_i$. Choose nonnegative integers $N_i$
+so that the $X_1$-degree ranges of the nonzero
+$X_1^{N_i}g_i^2$ are pairwise disjoint. The polynomial
+\[
+                         \sum_i X_1^{N_i}g_i^2
+\]
+is strictly positive on $\Omega$. For every prime,
+at least one summand has nonzero reduction and cannot
+cancel. Thus the sum belongs to $S$ and the $g_i$
+generate the unit ideal.
+\end{proof}
+
+After inverting the nonzero integers, every maximal
+ideal of $D\otimes\Q$ is contained in an evaluation
+kernel. Indeed take polynomial generators after
+clearing denominators and use the last assertion of
+the lemma. In particular, to check equality of finite
+submodules over $D$, we may check at $pD$ for all
+$p$ and in the local rings at all the indicated real
+points. Every prime of $D$ contracting to zero in
+$\Z$ is seen after inverting integers, and the other
+primes are exactly the $pD$.
+
+\begin{corollary}\label{cor:detideals}
+If a matrix over $D$ has rank $r$ over $F$ and at
+every $a\in\Omega$, each ideal of its $j$-rowed minors
+for $1\le j\le r$ is generated by a positive integer.
+The exponent at $p$ of this integer is the least
+Gauss order of the minors.
+\end{corollary}
+\begin{proof}
+Clear a common denominator in $S$ and apply the
+last assertion of Lemma~\ref{lem:ring} to the resulting
+minors.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A nonsingular form on every subspace}\label{sec:forms}
+
+A symmetric form $b$ over a field is anisotropic if
+$b(x,x)=0$ implies $x=0$. This condition will hold
+even in the residue fields. In characteristic two
+we use the bilinear form itself. Its diagonal values
+need not determine all its off-diagonal entries.
+
+\begin{lemma}\label{lem:parity}
+Let $k$ be a field and $T=(T_1,\ldots,T_s)$
+indeterminates. Suppose the classes of
+$a_1,\ldots,a_n\in\Z^s$ modulo $2\Z^s$ are distinct.
+The diagonal form with entries $T^{a_i}$ is anisotropic
+over $k(T)$. The same holds if each entry is a sum
+of monomials with nonzero coefficients, with disjoint
+sets of exponent classes for different entries.
+\end{lemma}
+
+\begin{proof}
+Clear denominators in an isotropic vector $x$. Order
+exponents lexicographically. For each nonzero $x_i$
+the least exponent of $T^{a_i}x_i^2$ is $a_i$ plus
+twice the least exponent of $x_i$. These exponents
+cannot agree for two different indices. The least
+term of the sum therefore survives. For a sum of
+monomials in one diagonal entry, use its least
+exponent in the same argument.
+\end{proof}
+
+We use three families of forms on free modules.
+In each case we include the positive definite real
+values of all factors in $\Omega$, or choose any
+nonempty subset of those values.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The diagonal form of Lemma~\ref{lem:parity},
+with positive variables and positive unit coefficients
+in the sums. Here each chosen monomial in a diagonal
+entry occurs once, with coefficient one.
+\item The universal symmetric matrix, whose upper
+triangle consists of independent variables.
+\item Tensor products of the preceding forms in
+disjoint sets of variables. In their product bases
+the entries are products of the corresponding
+factor entries.
+\end{enumerate}
+Laurent variables here may be inverted in $D$ since
+they have positive values. Unused variables are
+allowed. In particular we may work throughout
+over a single larger rational function field.
+
+\begin{proposition}\label{prop:perfect}
+For each of these forms $H$ its reduction over
+$D/pD$ is anisotropic for every $p$. At every Gauss
+valuation,
+\begin{equation}\label{eq:isometric}
+          v_p(x\tp H x)=2\min_i v_p(x_i)
+\end{equation}
+on the whole fraction field and its completion.
+The restriction to \emph{every} primitive sublattice
+over this valuation ring is perfect, meaning that the
+induced map to its dual is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+Set all off-diagonal variables in the symmetric
+factors equal to zero. The diagonal exponents of
+the resulting tensor form satisfy
+Lemma~\ref{lem:parity}, because the sets of variables
+are disjoint. To justify this specialization on a
+possible isotropic vector, clear its denominators
+and take its least total degree in the off-diagonal
+variables. In twice that degree the equation involves
+only the diagonal form and the lowest nonzero
+homogeneous part of the vector. The diagonal form
+remains anisotropic with these extra indeterminates
+by the same least-exponent proof. This is impossible.
+
+For \eqref{eq:isometric} divide a nonzero vector by
+a coordinate of least valuation and reduce. Completion
+leaves the residue field unchanged. A primitive
+sublattice here is the intersection of a vector
+subspace with the unit lattice. Over a discrete
+valuation ring it is a direct summand, so its
+reduction embeds. A vector in the radical of the
+restricted reduction would have square zero. Thus
+the restricted Gram determinant is a unit.
+\end{proof}
+
+The last assertion applies also to the orthogonal
+complement, and to quotients equipped with the form
+from the orthogonal complement of the kernel.
+In the universal symmetric family an integral basis
+change acts on the parameter by $H\mapsto C\tp H C$
+for $C\in\GL_n(\Z)$. This is an automorphism of the
+polynomial ring preserving every Gauss order. It
+preserves the whole positive cone. A specified metric
+must travel with its basis.
+
+\Needspace{8\baselineskip}
+\ntitle{Arbitrary weights and dependent scores}\label{sec:weights}
+
+Let $(K,\nu)$ be a non-archimedean field with additive
+valuation in $\R$, so $\nu(uv)=\nu(u)+\nu(v)$ and
+$\nu(u+v)\ge\min(\nu(u),\nu(v))$. On $K(T)$ take
+the weighted Gauss valuation
+\begin{equation}\label{eq:weighted}
+ \nu_s\left(\sum_a c_aT^a\right)
+              =\min_a\{\nu(c_a)+s\cdot a\},
+                  \qquad s\in\R^l,\quad a\in\Z^l .
+\end{equation}
+For a nonzero polynomial let $\delta_s$ be the
+lexicographically least exponent attaining the
+minimum. The pair $(\nu_s,\delta_s)$, ordered first
+by the real component, is additive on products.
+Indeed the two selected terms give the unique least
+pair of exponents contributing at that value. Both
+components thus extend by subtraction to fractions.
+They also extend to the completion for $\nu_s$,
+because both are unchanged by a perturbation of
+strictly higher primary valuation.
+
+Let $H=\diag(T^{a_i})$ and $w_i=s\cdot a_i$.
+Set
+\[
+        \|x\|_s=\max_i \exp(-\nu_s(x_i)-w_i/2),
+        \qquad |c|_s=\exp(-\nu_s(c)).
+\]
+Under the parity hypothesis in Lemma~\ref{lem:parity}
+the secondary exponents give, also on the completion,
+\begin{equation}\label{eq:CS}
+ |x\tp H x|_s=\|x\|_s^2,\qquad
+ |x\tp H y|_s\le\|x\|_s\|y\|_s .
+\end{equation}
+The proof of the equality uses the distinct classes
+of $a_i+2\delta_s(x_i)$ at the tied primary minimum.
+The inequality holds term by term. For sums with
+disjoint exponent classes use $w_i=\nu_s(H_{ii})$.
+At unit Gauss valuations \eqref{eq:CS} also holds
+for all forms of Proposition~\ref{prop:perfect} with
+the maximum coordinate norm.
+
+\paragraph{Fewer variables for constant subspaces.}
+If the coefficients of a subspace are in $K$ itself,
+even pairwise distinct exponents suffice for the
+next determinant formula. For a matrix $C$ of
+size $n$ by $r$ write $C_I$ for its rows in a set
+$I$ of size $r$.
+
+\begin{proposition}\label{prop:greedy}
+For pairwise distinct $a_i\in\Z^l$ and every full
+column rank $C$ over $K$,
+\begin{equation}\label{eq:minimum}
+ \nu_s\det(C\tp H C)
+   =\min_{|I|=r}\left(2\nu\det C_I+\sum_{i\in I}w_i\right).
+\end{equation}
+The projection $P=C(C\tp H C)^{-1}C\tp H$ and its
+complement are contractions for $\|\cdot\|_s$, even
+on vectors with entries in the completion.
+\end{proposition}
+
+\begin{proof}
+The determinant is $\sum_I(\det C_I)^2 T^{\sum_{i\in I}a_i}$
+by Cauchy--Binet. Distinct sets can have the same
+exponent. Choose a vector $b$ with the $b\cdot a_i$
+pairwise distinct. Among the minimizing sets there
+is a unique one minimizing the sum of these latter
+weights. To see this, multiply row $i$ by a new scalar
+of valuation $w_i/2$ in an auxiliary weighted Gauss
+field and choose a minor of least valuation. Change
+the column basis to make that minor the identity
+matrix. Cramer's rule gives an integral matrix whose
+nonzero maximal minors after reduction correspond
+exactly to the minimizing sets. For rows over a field,
+select independent rows in order of increasing
+$b\cdot a_i$. This gives the unique minimum basis.
+Indeed it attains the largest possible number of rows
+from every initial segment. A different basis misses
+one such maximum, which increases its sum by at
+least the corresponding strict weight gap.
+
+The selected exponent therefore has only one term
+of minimum valuation. This proves \eqref{eq:minimum}.
+For $P_{ij}$ each numerator term, up to sign, is
+\[
+        \det C_I\,\det C_{I-j+i}\ \prod_{k\in I}T^{a_k},
+           \qquad j\in I ,
+\]
+where the second minor replaces row $j$ in place by
+row $i$ and vanishes on repetition. One can expand
+$\det(C\tp H(C+t e_j C_{i,*}))$ to first order in
+$t$ to see this. Applying the minimum bound to both
+minors gives
+$\nu_s(P_{ij})\ge(w_j-w_i)/2$. This gives the
+contraction and the ultrametric inequality gives it
+for $I-P$.
+\end{proof}
+
+There is no independence hypothesis on the linear
+scores $s\mapsto w_i$. All ties on their walls are
+included. Coincident exponents do cause a problem
+for a uniform formula. The two equal rows of a
+column $(1,1)\tp$ with equal monomials already
+increase the expected order at two. For moving
+subspaces even $1,T^2$ fail the general residue
+test at two, on the vector $(T,1)\tp$.
+
+\Needspace{8\baselineskip}
+\ntitle{Actual images, kernels and quotients}\label{sec:modules}
+
+Use the ring of Section~\ref{sec:ring} with one of
+the forms of Section~\ref{sec:forms}. Over $F$ each
+subspace $W\subset F^n$ has a unique orthogonal
+projection by anisotropy. Write $W_D=W\cap D^n$.
+Suppose that, in each of the real local rings of
+\eqref{eq:ring}, $W$ admits a basis extending to a
+basis of the whole module there.
+
+\begin{proof}[Proof of Theorem~\ref{th:common}]
+At $pD$ choose a basis for the primitive lattice of
+$W$ and put it in the columns of $C$. Its Gram matrix
+$C\tp H C$ is invertible there by
+Proposition~\ref{prop:perfect}. At a real point
+choose the basis of the preceding paragraph. Its
+Gram matrix is invertible there by positivity.
+Consequently
+\begin{equation}\label{eq:projector}
+                     P_W=C(C\tp H C)^{-1}C\tp H
+\end{equation}
+belongs to the matrix ring over $D$ by
+\eqref{eq:ring}. Its image is exactly $W_D$ since
+it takes values there and fixes every member. This
+is a projective module, meaning a direct summand
+of a free module. The complement is its orthogonal
+complement. Both forms are perfect over $D$ because
+their orthogonal sum is perfect.
+
+For a constant rational subspace, a basis of the
+primitive lattice in $\Z^n$ extends to an integer
+basis. Thus $W_D$ is the scalar extension of that
+lattice. By flatness the specified kernels and images
+of the original maps extend exactly. In particular
+\eqref{eq:lift} gives the required section even if
+$Y$ is a proper subgroup of its saturation. For
+$W\subset W'$ the two compositions of projections
+equal $P_W$, since $P_{W'}$ fixes $W$ and its
+kernel is orthogonal to $W$. For independent factors
+$P_W\otimes P_{W'}$ is self-adjoint, idempotent and
+has the required image, proving the product assertion.
+Lemma~\ref{lem:ring} proves the ring assertions.
+\end{proof}
+
+We will call a space over $D$ with a form obtained
+in this way a \emph{summand} of the original space.
+A quotient by such a summand is identified with its
+orthogonal complement. We use this identification
+for the quotient form, keeping the given labels on
+the quotient. For a map to a possibly larger group
+of observations the quotient form is on the actual
+image as an abstract module. Its inclusion into the
+ambient target can still have a nontrivial index.
+
+\begin{proposition}\label{prop:internal}
+Let $J:U\to V$ be a $D$-linear map between such
+summands, possibly from different ambient spaces.
+Suppose its rank over $F$ and at all specified real
+points is $r$. Then its kernel and its saturated image
+$V\cap J(U\otimes F)$ are orthogonal summands in
+their respective spaces. The actual image is
+projective, and the quotient of the saturated image
+by it is killed by one positive integer. The adjoint
+is defined over $D$.
+\end{proposition}
+
+\begin{proof}
+At a real point an invertible $r$-rowed minor splits
+off the rank $r$ part. Elementary elimination leaves
+a zero complementary block since the generic rank
+is $r$. Thus both subspaces extend there as direct
+summands and the preceding proof applies. The
+orthogonal complement of the kernel maps
+isomorphically to the actual image. After inverting
+the nonzero integers the actual and saturated images
+agree by the real local test. Their quotient is finitely
+generated, so one integer kills it. Perfectness of the
+forms gives the adjoint, using the dual of $J$.
+\end{proof}
+
+For constant integer maps the image of the
+orthogonal complement gives a useful warning.
+Take multiplication by $p$ on one coordinate.
+The image is $pD$, and its reduction as an abstract
+module is a line. Its image in $D/pD$ is zero.
+In what follows, reduction of a labelled image
+means its image in the reduced \emph{target}.
+
+\Needspace{8\baselineskip}
+\ntitle{One expression for every linear observation}\label{sec:cometric}
+
+In the notation of Section~\ref{sec:target} choose
+independent rows $M_0$ spanning the row space of
+$M$ over $\Q$. Put $Z=H^{-1}$. On rows $\lambda$
+of length $c$ consider the quadratic form
+\begin{align}
+ Q_B(\lambda)&=\lambda B P_L Z B\tp\lambda\tp ,
+                                                 \label{eq:q}\\
+ P_L&=I-ZM_0\tp(M_0 ZM_0\tp)^{-1}M_0 .           \label{eq:PL}
+\end{align}
+The matrix in \eqref{eq:PL} is the orthogonal
+projection since the correction lies in the
+orthogonal complement of $\ker M$. In particular
+the form does not depend on $M_0$.
+
+\begin{theorem}\label{th:dual}
+At a real point $Q_B$ gives the squared dual norm
+on observations for the least norm lift. At every
+prime and for every constant rational row,
+\begin{equation}\label{eq:qmin}
+       \tfrac12 v_p Q_B(\lambda)
+             =\min_{y\in Y}\ord_p(\lambda y).
+\end{equation}
+Both sides are infinite if $\lambda$ annihilates $Y$.
+Together these readings determine the whole lattice
+$Y\subset\Q^c$, including its rational span. For
+each prime they determine its simultaneous images
+at any list of coordinate depths.
+\end{theorem}
+
+\begin{proof}
+The vector representing the functional $\lambda B$
+on $L$ is $u=P_L ZB\tp\lambda\tp$. Its square is
+$Q_B(\lambda)$, and it is orthogonal to the kernel
+of $B$ in $L$. This proves the assertion over
+$\R$. At $pD$ the form on $L$ is perfect. For an
+integer $k$ the functional has values in $p^kD_{pD}$
+on the lattice if and only if $u\in p^k L_{D_{pD}}$.
+By \eqref{eq:isometric} its largest such $k$ is the
+left side of \eqref{eq:qmin}. The image ideal of the
+functional is generated by its values on an original
+integer basis of $L$, giving the other side.
+
+The annihilator rows determine the span. Within it
+the rows with nonnegative readings at $p$ are exactly
+the integral dual at $p$, tested on rational rows.
+Dualizing a basis of the localized lattice proves
+recovery there. Intersect the localized lattices in
+the rational span to recover $Y$. To pass to depths
+$t_i\ge0$ add $\bigoplus_i p^{t_i}\Z_{(p)} e_i$
+before taking the quotient by this same coordinate
+lattice. On the right side of \eqref{eq:qmin} this
+addition simply takes the minimum with
+$\min_i(t_i+\ord_p\lambda_i)$.
+\end{proof}
+
+\paragraph{The relation to minors.}
+For a matrix $A$ put $g(A)=\det(AZA\tp)$, with
+empty determinant one. Taking the Schur complement
+in the last entry gives
+\[
+           Q_B(\lambda)=
+           \frac{g\!\left(\begin{bmatrix}M_0\\ \lambda B\end{bmatrix}\right)}{g(M_0)} .
+\]
+When $Z=\diag(z_i)$ the determinant $g(A)$ is the
+sum of squared maximal minors times their monomials
+$\prod_{i\in I}z_i$. Thus the conditional minor
+formula of \kpnew{} is also the square of a
+functional in one actual orthogonal splitting.
+The full bilinear form at real points follows by
+polarization. At finite places \eqref{eq:qmin}
+uses all rows, with no division by two in the
+residue field.
+
+\Needspace{8\baselineskip}
+\ntitle{An orthogonal decomposition by singular values}\label{sec:spectral}
+
+In this section let $K$ be a complete field with a
+non-archimedean absolute value. Let $U,V$ be
+finite-dimensional normed spaces over $K$ with
+symmetric bilinear forms satisfying
+\[
+  |\langle x,y\rangle|\le\|x\|\|y\|,
+                 \qquad |\langle x,x\rangle|=\|x\|^2 .
+\]
+This includes all completed spaces in
+\eqref{eq:CS} and their subspaces and orthogonal
+quotients. Every subspace is nondegenerate. In any
+orthogonal decomposition the norm is the maximum
+of the norms of the components. Indeed if $u$ is a
+nonzero component of $x$ then
+$\|u\|^2=|\langle x,u\rangle|\le\|x\|\|u\|$, and
+the opposite bound follows from the ultrametric
+inequality.
+
+For a linear map $J:U\to V$ let $\|J\|$ be the
+supremum of $\|Jx\|/\|x\|$ over nonzero $x$,
+with value zero on the zero space. It is finite,
+as is seen in orthogonal bases. We use the word
+\emph{singular value} for the length multiplier in
+the following result.
+
+\begin{theorem}\label{th:sing}
+There are canonical orthogonal decompositions
+\[
+ U=\ker J\oplus\bigoplus_{\rho>0} U_\rho ,
+ \qquad
+ V=\ker J^\dagger\oplus\bigoplus_{\rho>0} V_\rho
+\]
+with finitely many nonzero blocks. On paired blocks
+$J:U_\rho\to V_\rho$ and
+$J^\dagger:V_\rho\to U_\rho$ are isomorphisms
+multiplying every vector length by $\rho$.
+The block for $\rho$ in $U$ is the sum of the primary
+spaces of $J^\dagger J$ for roots of absolute value
+$\rho^2$, and likewise in $V$ for $JJ^\dagger$.
+No splitting into eigenvectors is required.
+\end{theorem}
+
+\begin{proof}
+The dual norm of $x\mapsto\langle x,u\rangle$
+is exactly $\|u\|$, since equality holds at $u$ if
+$u\ne0$. Taking the supremum in both variables
+therefore gives $\|J\|=\|J^\dagger\|$. Also
+\[
+ \|Jx\|^2=|\langle J^\dagger Jx,x\rangle|
+                      \le\|J^\dagger J\|\,\|x\|^2 .
+\]
+By submultiplicativity we obtain
+\begin{equation}\label{eq:cstar}
+          \|J^\dagger J\|=\|J\|^2=\|JJ^\dagger\|.
+\end{equation}
+For a self-adjoint operator $A$, iteration gives
+$\|A^{2^n}\|=\|A\|^{2^n}$. Hence $\|A\|$ equals
+the largest absolute value of a characteristic root.
+
+Here are details of the last assertion. We use the
+standard uniqueness of extension of the absolute
+value of a complete non-archimedean field to its
+algebraic closure. In a finite splitting field take
+Jordan form and the maximum entry norm. For a
+nonzero root $\lambda$, entries of the $m$-th power
+of its block are $\binom{m}{j}\lambda^{m-j}$ with
+$j$ bounded by the block size. The binomial coefficients
+have absolute value at most one. Zero-root blocks
+eventually vanish. The diagonal gives the reverse
+bound on the exponential rate. Changing the matrix
+basis alters norms by fixed factors, and in an
+orthogonal basis the original operator norm differs
+from the maximum entry norm by bounded factors as
+well. Taking $m$-th roots, also along $m=2^n$, proves
+the assertion.
+
+Each irreducible factor has roots of only one
+absolute value by that same uniqueness. Group the
+factors accordingly, keeping multiplicities. Kernels
+of the resulting relatively prime factors in $A$
+give a direct sum by Bézout's identity. They are
+orthogonal since polynomials in $A$ are self-adjoint
+and a factor killing one block is invertible on the
+others. On a block of radius $r>0$ the norms of
+$A$ and $A^{-1}$ are $r$ and $1/r$ by the preceding
+argument applied on that block. Thus
+$\|Ax\|=r\|x\|$ there. The zero-root block has
+operator norm zero.
+
+Apply this to $A=J^\dagger J$ and $A'=JJ^\dagger$.
+Their kernels are the stated kernels by the square
+identity on vectors. The equation $JA=A'J$ and
+its adjoint identify corresponding positive blocks
+by isomorphisms, since the two composites there
+are invertible. Formula \eqref{eq:cstar} on a paired
+block bounds each map by $\sqrt r$. Their composite
+multiplies every length by $r$, so equality is forced
+on every nonzero vector for each map.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Products and algebras of operators}\label{sec:operators}
+
+For tensor products we specify the norm. In
+orthogonal bases $e_i,f_j$ give $e_i\otimes f_j$
+length $\|e_i\|\|f_j\|$ and take the maximum norm
+with those weights. The norm is unchanged by passing
+to other orthogonal bases, since each basis change
+and its inverse satisfy the coordinate bounds for an
+isometry, and these bounds multiply. Assume the
+product form satisfies the two norm identities of
+Section~\ref{sec:spectral}. This holds for our
+independent parameters after passage to the common
+completed field, using \eqref{eq:CS} on the ambient
+product and the induced subspaces.
+
+\begin{corollary}\label{cor:productsing}
+The positive singular values of $J_1\otimes J_2$,
+counted with dimensions, are the pairwise products
+of the positive singular values of $J_1$ and $J_2$.
+Its block at $\rho$ is the orthogonal sum of the
+tensor blocks with product $\rho$.
+\end{corollary}
+\begin{proof}
+Both maps and their adjoints multiply lengths on
+their nonzero blocks by the prescribed factors.
+Images of an orthogonal basis under a length
+multiplier need not be orthogonal for the bilinear
+form. Instead use the coordinate bounds for the map
+and its inverse on each block. They tensor to give
+both inequalities for the claimed multiplier. The
+composite with the adjoint scales all lengths by
+the square of that number. The spectral radius
+argument for the composite and its inverse now
+places the whole tensor block at that radius.
+\end{proof}
+
+There is also a simultaneous statement for operators
+on the \emph{same} space. Let $\kqA$ be a unital
+subalgebra of endomorphisms closed under taking
+adjoints.
+\begin{proposition}\label{prop:algebra}
+The space is a direct orthogonal sum of simple
+$\kqA$-modules, and $\kqA$ is semisimple. A commuting
+family of self-adjoint operators has a simultaneous
+orthogonal decomposition into blocks on which every
+member of the algebra it generates acts either as
+zero or by a length multiplier. This commutative
+algebra is a product of fields.
+\end{proposition}
+\begin{proof}
+The perpendicular to an invariant subspace is
+invariant, since all adjoints act. Induction on
+dimension gives the first decomposition. The
+Jacobson radical annihilates each simple module and
+the action is faithful, proving semisimplicity. In
+the commutative case the finite-dimensional algebra
+is thus a product of fields. Its idempotents are
+self-adjoint so the product factors split the space
+orthogonally. On one factor the nonzero elements
+are invertible, each with irreducible minimal
+polynomial. The spectral radius proof on that
+factor gives the asserted multiplier.
+\end{proof}
+
+The invariant complement argument applies directly
+to the \emph{image} algebra on a reduced lattice
+in Proposition~\ref{prop:perfect}. It makes no
+assertion about an abstract algebra mapping onto
+that image with a kernel.
+
+\paragraph{The exceptional rigidity at two.}
+Over $D/2D$ the function $q(x)=x\tp H x$ is
+additive and injective by anisotropy. Hence for maps
+with the same source and target,
+\[
+                 J^\dagger J=K^\dagger K
+                            \quad\Longrightarrow\quad J=K
+\]
+on the reduced spaces. Indeed $q(Jx-Kx)=0$ for
+every $x$. This is a statement at a fixed parameter.
+A permutation carrying the parameters too acts by
+a change of scalars. Over the integers the two maps
+$J$ and $-J$ already show the limit of such recovery.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering every shorter alternating product}\label{sec:images}
+
+Return to Proposition~\ref{prop:internal}. For $m\ge1$
+let $D_m\subset V$ be the image of the alternating
+product of $m$ factors starting with $J$ at the left.
+Explicitly,
+\[
+ D_{2j}=(JJ^\dagger)^j V,\quad j\ge1,\qquad
+ D_{2j+1}=(JJ^\dagger)^j J U,\quad j\ge0 .
+\]
+For a lattice $N$ in the target and $a>0$, $a^{-1}N$
+means its scalar multiple in the space over $F$.
+
+\begin{theorem}\label{th:images}
+For every $1\le k\le m$,
+\begin{equation}\label{eq:shorter}
+    D_k=\sum_{d\ge1}
+          \bigl(d^{-(m-k)}D_m\cap d^k V\bigr).
+\end{equation}
+One may restrict $d$ to the positive divisors of
+any positive integer annihilating the quotient of
+the saturated image of $J$ by $D_1$.
+At every $pD$ each finite Smith exponent of $D_m$
+in $V$ is $m$ times the corresponding exponent
+of $D_1$.
+\end{theorem}
+
+\begin{proof}
+Complete first at $pD$, writing $\pi=p$. The unit
+lattices are those of the original summands because
+the projections are integral. The decomposition
+in Theorem~\ref{th:sing} splits them as direct
+sums of their intersections with the blocks, by the
+maximum norm property. Every nonzero vector length
+is a power of $|\pi|$. For each positive singular
+value write $\rho=|\pi|^e$, $e\in\Z_{\ge0}$, using
+integrality of $J$. On this pair of blocks $J$ and
+$J^\dagger$ are $\pi^e$ times lattice isomorphisms,
+because after that rescaling each map and its inverse
+preserve lengths. Thus $D_j$ on this target block is
+exactly $\pi^{je}$ times the unit lattice. It is zero on
+$\ker J^\dagger$. This proves the Smith assertion.
+
+For $t=\ord_p d$ the exponent on that block of the
+summand in \eqref{eq:shorter} is
+\[
+                        \max\{me-(m-k)t,kt\}.
+\]
+It is at least $ke$, with equality at $t=e$. An
+annihilator as in the statement supplies a divisor
+with that exponent. Flatness preserves intersections
+and faithful flatness of completion descends the
+equality to $D_{pD}$. Here one can also check
+descent by putting the finite lattices in Smith
+coordinates over the discrete valuation ring.
+
+At every real point, $J$ maps the perpendicular
+to its kernel isomorphically to its image and the
+corresponding adjoint is an isomorphism in the
+reverse direction. The same holds in the local
+ring there, since the maps between equal rank parts
+are invertible after evaluation. Thus all positive
+$D_j$ coincide there, and every $d$ is a unit.
+The local test in Section~\ref{sec:ring} gives
+\eqref{eq:shorter} for the indicated finite set of
+divisors and shows that every other summand is
+contained in $D_k$.
+\end{proof}
+
+Taking $m=2$, $k=1$ proves \eqref{eq:big}. For
+a single complete discrete valuation ring the same
+proof works whenever the norm hypotheses hold and
+the indicated lattices are the unit lattices with
+lengths in the value group. For example the unit
+Gauss proof works over every discrete valuation
+field, with the coefficient valuation normalized by
+a uniformizer and the same residue argument.
+
+\Needspace{8\baselineskip}
+\ntitle{How many digits suffice}\label{sec:precision}
+
+Write $N\bmod\pi^h V$ for the image of a submodule
+$N\subset V$ in $V/\pi^hV$. Work at a discrete
+valuation as in Theorem~\ref{th:images}.
+
+\begin{theorem}\label{th:precision}
+To recover $D_k\bmod\pi^h V$ from the labelled
+image $D_m$ for $1\le k\le m$ and $h\ge1$, the
+sharp uniform precision on $D_m$ is
+\begin{equation}\label{eq:precision}
+      N=h+(m-k)\left\lfloor\frac{h-1}{k}\right\rfloor .
+\end{equation}
+In particular the image of $JJ^\dagger$ to precision
+$2h-1$ determines the image of $J$ to precision $h$.
+\end{theorem}
+
+\begin{proof}
+Put $t_0=\lfloor(h-1)/k\rfloor$. Use only the terms
+with $0\le t\le t_0$ in the local version of
+\eqref{eq:shorter}. Terms with larger $t$ vanish
+modulo $\pi^h V$. Replace $D_m$ by
+$D_m+\pi^N V$. In the term with index $t$ this
+adds, before intersection, a submodule of
+$\pi^{N-(m-k)t}V\subset\pi^hV\subset\pi^{kt}V$.
+After intersection and reduction the result is
+unchanged.
+
+To see sharpness let $l=h-kt_0$, so $1\le l\le k$.
+Compare maps from a line to a plane sending its
+basis vector respectively to
+\[
+            \pi^{t_0} e_1,\qquad
+            \pi^{t_0}(e_1+\pi^{l-1}e_2)
+\]
+in the original unit coordinates with independent
+generic diagonal entries. The two primitive directions
+have unit square, also when $l=1$. The images $D_j$
+are the corresponding primitive lines multiplied
+by $\pi^{jt_0}$. For $j=m$ they agree to precision
+$mt_0+l-1=N-1$. For $j=k$ the second coordinate
+distinguishes them at precision $h$.
+\end{proof}
+
+\paragraph{Restrictions on the data.}
+The input to this theorem is a submodule in the
+target, not just its elementary divisors. Both
+examples in the sharpness proof have the same
+elementary divisors at \emph{every} step. Conversely
+for any matrix with entries in the original valuation
+ring we can recover the original image by contraction
+after applying \eqref{eq:shorter} over the Gauss
+extension. Indeed the extension is faithfully flat,
+with uniformizer unchanged. In a Smith basis the
+contraction just tests the same divisibilities.
+
+If subsequent measurements use different depths,
+one may first recover the original image at the
+largest requested depth and then reduce each named
+coordinate. This statement concerns reductions of
+actual images. A new kernel formed only after
+reduction can be larger than the reduction of the
+original kernel. For example $px=0$ has zero
+integral kernel and every residue solves it at
+depth one. To impose equations at finite precision,
+one must keep their readings in the joint image
+and set those readings to zero at the required
+depths.
+
+\Needspace{8\baselineskip}
+\ntitle{All joint relations from the individual sections}\label{sec:pairs}
+
+Let $L$ be one held source, a summand as in
+Section~\ref{sec:modules}. Fix finitely many
+surjections $A_i:L\to Y_i$ to their actual projective
+images, with the quotient forms and the orthogonal
+sections $s_i$. We require the stacked map $A=(A_i)_i$
+to have unchanged rank on $\Omega$. This always
+holds for the original constant observations. Put
+\[
+ V=\bigoplus_i Y_i,\qquad
+ C_{ij}=A_i s_j:Y_j\longrightarrow Y_i,\qquad
+ C=(C_{ij})_{ij}.
+\]
+Thus $C_{ii}=I$. An entry away from the diagonal
+reports what the $i$-th observer sees on the least
+lift from the $j$-th. The sum form on $V$ makes
+the distinct factors orthogonal.
+
+\begin{theorem}\label{th:arrows}
+The individual target lattices and the maps $C_{ij}$
+determine the whole joint image. More precisely,
+\begin{equation}\label{eq:arrows}
+          A L=\sum_{d\ge1}\left(d^{-1} C(V)\cap d V\right).
+\end{equation}
+At a finite prime, precision $2h-1$ on the entries
+of $C$ suffices for precision $h$ on the joint
+image. This is sharp already for two scalar
+observations. The individual metrics and $C$ also
+determine the full quotient metric, including at the
+specified real points.
+\end{theorem}
+
+\begin{proof}
+For the quotient form, $A_i^\dagger=s_i$. Thus
+$C=AA^\dagger$. The sum form on $V$ is perfect,
+but its reduction can have isotropic vectors, for
+example if we repeat an observation at two. At
+a Gauss discrete valuation ring extend the scalars
+by independent variables, again using the minimum
+coefficient valuation. Choose a basis for $V$ there
+and give it a diagonal form with those variables as
+entries. The original source retains anisotropic
+reduction by the independent-variable argument in
+Proposition~\ref{prop:perfect}. The new target has
+it as well. Changing the perfect target Gram from
+$H_V$ to $H'_V$ replaces $AA^\dagger$ by
+$AA^\dagger H_V^{-1} H'_V$. This preserves the
+image. Thus Theorems~\ref{th:images}
+and~\ref{th:precision} apply to that image. Descent
+to the original Gauss discrete valuation ring follows
+by faithful flatness. At the real points the positive
+sum form gives the same local argument as in
+Theorem~\ref{th:images}.
+
+On the joint image over $F$ the form is
+\begin{equation}\label{eq:b}
+                b(Cx,Cy)=\langle x,Cy\rangle_V .
+\end{equation}
+Indeed $A^\dagger x$ is the orthogonal lift of $Cx$,
+and such lifts span the perpendicular to the joint
+kernel. At every real value the same proof applies.
+
+For sharpness take independent diagonal variables
+$h_1,h_2$ on the plane, and the observations $x$
+and $x+\pi^t y$. Both individual images are the
+whole line. The two entries off the diagonal are
+\[
+                   \frac{h_2}{h_2+\pi^{2t}h_1},
+                   \qquad 1.
+\]
+Compare $t=h-1$ with $t=h$. They agree to precision
+$2h-2$ while the two joint images impose different
+congruences on the difference of the readings
+modulo $\pi^h$.
+\end{proof}
+
+This theorem concerns actual linear maps over a
+shared ring of parameters. Pairwise \emph{image
+subgroups} alone do not suffice. For example the
+group of triples $(x,y,z)$ with $x+y+z$ even has
+full image in every coordinate pair and is still a
+proper subgroup of $\Z^3$. For integer data the
+submodule in \eqref{eq:arrows} contracts to the
+original joint image. Joint conditions on any
+subset can then be imposed before projecting the
+remaining entries.
+
+\Needspace{8\baselineskip}
+\ntitle{When proposed pair maps come from one source}\label{sec:converse}
+
+We now start with finite projective modules $Y_i$
+over $D$, each with a perfect symmetric form positive
+definite at the specified real points. On their
+orthogonal sum $V$ take a self-adjoint matrix $C$
+of maps with $C_{ii}=I$. Assume its rank is unchanged
+at the real points, where
+$\langle x,Cx\rangle_V\ge0$. Define
+\[
+           W=C(V\otimes F),\quad S=W\cap V,\qquad
+           N=\sum_{d\ge1}(d^{-1} C(V)\cap d V).
+\]
+On $W$ use \eqref{eq:b}. It is well-defined and
+nondegenerate since $C$ is self-adjoint and the
+pairing on $V$ is perfect.
+
+A realization consists of a finite projective source
+with a perfect symmetric form, positive definite at
+the real points and anisotropic after every Gauss
+reduction, and surjections inducing the prescribed
+quotient metrics and pair maps. Require unchanged
+rank of the joint map at the real points. A realization
+is minimal if its joint kernel is zero. Here the
+source is to be constructed. It is not prescribed
+as a submodule of a particular ambient lattice.
+
+\begin{theorem}\label{th:inverse}
+A realization exists if and only if the following
+conditions hold at every $pD$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The finite Smith exponents of $C$ are all even.
+\item The reduction of $b$ on $N$ is anisotropic.
+\end{enumerate}
+Under \textup{(i)} the form in \textup{(ii)} is
+integral and perfect. The minimal realization is
+$(N,b)$ with the coordinate maps and is unique up
+to a unique isometry commuting with those maps.
+\end{theorem}
+
+\begin{proof}
+First work at $pD$. For any lattice $T$ in $W$ let
+$T^\sharp$ be its dual for $b$ inside $W$. We have
+\[
+                            S^\sharp=C(V).
+\]
+Indeed $b(Cx,z)=\langle x,z\rangle_V$ for $z\in S$.
+Every integral functional on $S$ extends to $V$
+because the saturated submodule $S$ splits there.
+Perfectness of $V$ gives the asserted equality.
+
+In a basis of $S$ the inverse matrix of $b$ is
+therefore integral and its elementary divisors are
+the nonzero ones of $C$. An integral nonsingular
+symmetric matrix over this ring is congruent to
+an orthogonal sum of $\pi^e R_e$ with $R_e$
+invertible symmetric integral. To see this, divide
+out the minimum valuation of the entries. A unit
+diagonal entry splits off a line. If none exists a
+unit off-diagonal entry supplies a two by two block
+with unit determinant. Eliminate by the inverse of
+the chosen block and continue. This also proves
+the assertion in residue characteristic two.
+
+By the dual change of basis the matrix of $b$
+on $S$ has blocks $\pi^{-e}R_e^{-1}$. On one
+such block $C(V)$ has exponent $e$ and $N$ has
+exponent
+\[
+                       \min_{t\ge0}\max(e-t,t)=\lceil e/2\rceil .
+\]
+Thus $b$ on $N$ is always integral, and is perfect
+exactly under \textup{(i)}. Condition \textup{(ii)}
+is the remaining required residue test.
+
+At the real local rings $C(V)$ already equals $S$
+by the rank assumption, so $N=S$ there. Formula
+\eqref{eq:b} is regular and perfect there, since
+$C$ maps the perpendicular of its kernel to its
+image by an isomorphism at the point. It gives a
+positive form on the image by positive semidefiniteness.
+The ring $D$ is Noetherian, so $N\subset V$ is
+finite. These local descriptions prove projectivity
+and, under \textup{(i)}, perfectness globally.
+
+Let $\iota_j:Y_j\to V$ be coordinate inclusion.
+The sections $C\iota_j$ take values in $N$, split
+the coordinate maps by the identity diagonal,
+and are their adjoints by \eqref{eq:b}. They give
+the asserted quotient forms and pair maps. This
+proves sufficiency.
+
+Conversely, in any realization the joint kernel
+splits orthogonally by the local proof of
+Theorem~\ref{th:common}, using the assumed
+anisotropy of the source reductions. On its
+perpendicular the joint image is $N$ by
+Theorem~\ref{th:arrows}. That proof uses only the
+perfect form, anisotropic reductions and real
+positivity on the source. Its form is forced by
+\eqref{eq:b}. The Smith calculation and the
+residue test are therefore necessary. The
+coordinate projections determine every vector
+in $N$, proving uniqueness.
+\end{proof}
+
+For a subset of the observations of unchanged joint
+rank, projecting $N$ onto those coordinates with
+its quotient metric gives the minimal realization
+of the corresponding principal matrix of pair maps.
+The successive projections and the direct one agree
+because a quotient by a larger kernel is obtained
+by taking the perpendicular to that larger kernel
+in the original source. Thus these restrictions are
+compatible for every chain of such subsets.
+
+\paragraph{Which integer lattice?}
+Suppose the $Y_i$ have specified original integer
+bases. For $N$ to be extended from an integer
+subgroup the span $W$ must be defined over $\Q$.
+When it is, $S$ is the extension of a primitive
+integer lattice. Moreover $S/N$ is killed by one
+integer $a>0$, by the local test after inverting
+integers. For each $p\mid a$ check that the image
+of $N$ in $S/p^{\ord_p a} S$ is generated over
+$D$ by its constant members. These conditions are
+necessary and sufficient. Indeed they allow one to
+take the inverse image of the specified constant
+subgroups in the primitive integer lattice and use
+the Chinese remainder theorem. Flat extension then
+recovers precisely $N$.
+
+\Needspace{8\baselineskip}
+\ntitle{The original four observations on 168 coordinates}\label{sec:cp}
+
+We use the source-tag version of \kqcp{} on
+\kqcpold{} (CP397). The integral calculation with
+all six pairs and the full real cometric is in
+\kpnew{}, Sections 13 and 14. We recall the data
+because replacing the source by four unit vectors
+would change the result.
+
+The 24 source variables $x_t$ are indexed by the
+permutations $t$ of $0123$. At initial digit $i$ let
+$X_i$ denote their sum over that digit. Each source
+variable has respectively $3,3,3,2$ tied copies at
+the four digits. There are also 48 free coordinates
+and 30 coordinates fixed at zero. On the source
+variables the form at the real unit point therefore
+has weights $4,4,4,3$ by digit. Before specialization
+each such weight is the sum of the variables for
+the actual copies, including the original. These
+sums have disjoint support, so
+Proposition~\ref{prop:perfect} applies.
+
+The four observations are
+\[
+  Y=(2X_0+X_1,\ 2X_1+X_2,\ 2X_2+X_3,\ X_3+X_0).
+\]
+Write $P_i$ for the individual variables at
+$0123,1023,2013,3012$, respectively. Set to zero
+\begin{gather*}
+ P_0,\quad P_2+2P_1,\quad 5P_1+3P_3,\quad 85P_1-Y_1,\\
+ -153X_0-18X_1+21X_2-36X_3+\sum_t b_t x_t .
+\end{gather*}
+The $b_t$ vanish at the four pins $P_i$. In lexical
+order on the other five variables at each initial
+digit their rows are
+\[
+ \begin{pmatrix}
+ 184&-184&204&-204&0\\
+ 220&-220&220&-220&0\\
+ 0&0&0&0&0\\
+ 9&-9&0&0&0
+ \end{pmatrix}.
+\]
+Denote this whole held lattice by $L$.
+
+The original joint image is
+\begin{equation}\label{eq:CPim}
+       255\mid Y_1,\qquad
+       3Y_0+2Y_1-Y_2+Y_3\equiv0\pmod7 .
+\end{equation}
+Indeed the pins require $P_1=Y_1/85$ and
+$P_3=-Y_1/51$. The first divisibility suffices for
+all four pins. The other five variables per digit
+supply any remaining sum. Changes preserving those
+sums allow increments $184$ and $9$ in the last
+condition, so it too can be met integrally. The
+matrix from $X$ to $Y$ has determinant seven
+and the combination in \eqref{eq:CPim} equals
+$7(X_0+X_1)$. This proves the description. Each
+proper subset of readings retains just the first
+divisibility if present, since a missing coordinate
+can supply any residue at seven.
+
+\paragraph{Only two maps for each division into pairs.}
+Write $A,C$ for any complementary pair of two-row
+readings on $L$, now using $C$ for the second
+observation. Use their actual image lattices $Y_A,Y_C$.
+Put $P=A s_C$, $Q=C s_A$, and $J=C|_{\ker A}$.
+With the quotient form on $Y_C$,
+\begin{equation}\label{eq:round}
+        J^\dagger=(I-s_A A)s_C,\qquad
+                  JJ^\dagger=I-QP .
+\end{equation}
+This follows by projecting the adjoint of $C$ to
+the kernel of $A$. The second identity gives
+\[
+ C(\ker A)=\sum_{d\ge1}
+       \left(d^{-1}(I-QP)Y_C\cap dY_C\right)
+\]
+over $D$. For every division the index of $C(\ker A)$
+in $Y_C$ is seven by \eqref{eq:CPim}. Thus at two
+the image of $I-QP$ is full. At seven its exponents
+are $0,2$ and the hidden image is
+$(I-QP)Y_C+7Y_C$ locally. For example, with
+$A=(Y_1,Y_2)$ and $C=(Y_0,Y_3)$ this last image
+contracts to the actual congruence
+$Y_0-2Y_3=0\bmod 7$. Together with $Q$, the hidden
+image recovers the joint condition on $(a,c)$ by
+requiring $c-Qa\in C(\ker A)$.
+
+\paragraph{Why the order of the operations matters.}
+For this last pair, \kqrt{} give a different outcome
+if one first substitutes the real unit metric and
+then computes finite indices. In the source-tag
+case the resulting determinant is
+$38093678/106574985$. Its cokernel has length one
+at two and two factors of order seven at seven.
+The generic calculation has no defect at two and
+one cyclic factor of order $49$ at seven.
+The real least sections are specializations of the
+same symbolic sections throughout. Finite valuation
+and real specialization need not commute.
+
+\Needspace{8\baselineskip}
+\ntitle{Refinements and the three pairings of four bits}\label{sec:partitions}
+
+Let $E_X=\Z^X$ be the functions on a finite set
+$X$. A partition $\mathcal P$ of $X$ gives an
+inclusion of functions on its cells by pullback.
+Denote the corresponding submodule by $E_{\mathcal P}$.
+It is primitive because one can evaluate at one
+chosen representative in each cell. The submodule
+itself and its metric use no choice of representatives.
+
+If $R$ is the pullback matrix and $H$ a form on
+$E_X$, the form on the cell functions is $R\tp H R$.
+For a diagonal form with entries $h_x$ its entries
+are $\sum_{x\in P}h_x$ for the cells $P$. This is
+why a repeated physical variable contributes its
+actual multiplicity at the real unit point. For
+further pullbacks $S$ the formula composes as
+\[
+           (RS)\tp H(RS)=S\tp(R\tp H R)S .
+\]
+Orthogonal projection to a subspace of the
+pullback, restricted to the pullback, is its
+orthogonal projection for the induced form.
+The equations hold over $D$ by
+Theorem~\ref{th:common}.
+
+\paragraph{Independence of parameters under one refinement.}
+With independent diagonal entries, substitution
+of the cell sums preserves unit Gauss orders of
+polynomials in the coarse variables. It cannot
+lower the minimum coefficient order. Setting all
+but one variable in each cell to zero gives the
+opposite inequality on polynomials, which extends
+the equality to rational functions. For the full
+symmetric form any primitive inclusion extends
+to an integral basis change. The restriction
+therefore gives an independent symmetric block.
+For a primitive quotient, use such a basis with the
+kernel first. The quotient form is
+$H_{22}-H_{21}H_{11}^{-1}H_{12}$.
+This translation of the independent $H_{22}$
+entries is invertible over the rational function
+field in the other blocks, also after reduction
+at every prime. Its determinant denominators
+are units there. Thus it too preserves the Gauss
+valuation on the rational function field in the
+quotient entries.
+
+\begin{corollary}\label{cor:bits}
+On $X=\{0,1\}^4$ give the four two-element factors
+independent universal symmetric forms and take
+their tensor product. On this one lattice, every
+partition, every flag of partitions and every list
+of their integral linear observations admits the
+preceding constructions. In the descriptions
+$12|34$, $13|24$ and $14|23$, the projections on
+product cells are precisely the tensor products
+of the two corresponding projections.
+\end{corollary}
+
+\begin{proof}
+A product of partitions has pullback matrix the
+Kronecker product of the two pullbacks. Reordering
+the four tensor factors transports both the matrix
+and the variables. Thus no new form is chosen on
+an overlap. All subspaces are covered at once by
+Proposition~\ref{prop:perfect}. For a flag take the
+differences of consecutive nested projections.
+These are orthogonal idempotents, giving the
+successive quotients on the same module. For a
+sum of products of flag terms the projection is
+the sum of the tensor idempotents for the included
+pairs of successive quotients.
+\end{proof}
+
+Each pairing has $15^2$ product partitions, as a
+four-element set has 15 partitions. A partition
+factoring in two different pairings splits over
+the four individual bits. Indeed within any cell
+one may take two words and exchange either of
+the paired blocks. Two such exchanges allow one
+to replace a single bit by the corresponding bit
+of another word in that cell. Moreover equivalence
+on a single bit with the others held fixed is
+independent of the other bits. In one pairing it
+can depend only on the partner bit and in the
+other only on a different partner. Thus precisely
+$2^4$ partitions occur in two or more descriptions.
+The union contains $3\cdot225-2\cdot16=643$.
+All are included, even when cell sizes differ.
+
+The assertion here concerns original function
+lattices. It does not select a limiting joint law
+of scores, or prove that another signed system of
+marked maps has this realization. The supplied
+Gaussian lattices in \knnew{} have additional data.
+
+\Needspace{8\baselineskip}
+\ntitle{Ordered projections over the original ring}\label{sec:descent}
+
+Fix a discrete valuation ring $\cO$ with fraction
+field $K$, uniformizer $\pi$, and one order on the
+physical coordinates of $\cO^n$. For a $K$-subspace
+$W$ put $L_W=W\cap\cO^n$. On its reduction scan
+coordinate functionals in order, retaining each one
+independent of those previously retained. Write
+$J(W)$ for the retained indices. We call the map
+matching these coordinates in $W$ the \emph{ordered
+projection} $R_W$.
+
+\begin{proposition}\label{prop:order}
+All the $R_W$ are defined over $\cO$. For $W\subset U$
+they satisfy
+\[
+             R_W R_U=R_U R_W=R_W .
+\]
+They commute with extension of discrete valuation
+rings, including ramification. They restrict under
+duplication of coordinates if the original coordinates
+are ordered by first occurrence. In lexicographic
+product order they tensor for product subspaces,
+also giving the projections onto sums of products
+of flag terms.
+\end{proposition}
+
+\begin{proof}
+A basis matrix $C$ of $L_W$ has an invertible
+submatrix on $J=J(W)$, so
+$R_W x=C C_J^{-1}x_J$. For $W\subset U$ the
+reductions of the two primitive lattices are nested.
+A coordinate independent of the preceding ones on
+the smaller reduction must also be independent on
+the larger. Thus $J(W)\subset J(U)$ and the two
+compositions follow. Independence in the residue
+field persists after extension, as do the unit pivot
+minor and the coordinate formula. Repeated
+coordinates cannot contribute another pivot.
+
+For a product, take the normalized columns that
+are the coordinate vectors in the pivot rows.
+Each column is zero after reduction before its own
+pivot. Their products give the corresponding
+echelon columns in product order. Hence the
+pivot set is the product set and the projection
+is the tensor product. For two flags the nested
+idempotents split each module by their consecutive
+differences. On a sum of products of flag terms,
+take the sum of the tensor differences belonging
+to that union of rectangles. Its rank is the number
+of pairs in the union of their pivot sets. Each
+of those sets lies in the pivot set of the sum by
+nesting, so the union is the entire pivot set there.
+The stated projection fixes the required coordinate
+values because composing it on the left with any
+included rectangular projection gives the latter.
+\end{proof}
+
+\paragraph{Coefficient extraction.}
+For independent variables $h_i$, multiply
+\eqref{eq:projector} by $\det(C\tp H C)$.
+For a pivot set $J$ the coefficient of $\prod_{i\in J}h_i$
+in the result divided by the corresponding
+denominator coefficient is $C C_J^{-1}x_J$ on
+a vector $x$. Indeed Cramer's rule for
+$(C\tp H C)z=C\tp Hx$ and Cauchy--Binet on each
+replaced column give precisely the determinant
+ratios for $C_J z=x_J$. The ordered pivot selects
+the first independent rows after reduction. Take
+this coefficient \emph{before} identifying monomials.
+An explicit collision with a higher-valuation term
+is recorded in \kqorderedpin{}.
+
+\paragraph{Comparison of sections.}
+If $s,t$ split the same map $B:L\to Y$, the
+automorphism $I+(t-s)B$ fixes $\ker B$ pointwise,
+preserves every entry of $B$ and takes $s$ to $t$.
+The products of two correction terms vanish since
+$B(t-s)=0$, so comparisons compose for three choices.
+This argument applies to two lifts of the same
+\emph{joint} reading. It cannot identify two sections
+for a smaller observation while fixing a further
+reading on which they differ. For example in
+\kqorderedpin{} the original five conditions and
+$(Y_1,Y_2)=(1,0)$ give respective held-out readings
+$(Y_0,Y_3)$ of $(1,0)$ and $(0,1)$ modulo two for
+the ordered and real least lifts. Even where both
+lifts reduce they need not have the same joint marks.
+
+\Needspace{8\baselineskip}
+\ntitle{Testing all orders against one metric}\label{sec:cycle}
+
+For finitely many $W$ as in Section~\ref{sec:descent}
+normalize each basis matrix $C$ so that $C_J=I$,
+indexing columns by $j\in J$. Draw the following
+directed edges on the original coordinates, retaining
+all the edges for all the subspaces. For each
+$i\notin J$ and $j\in J$ with $C_{ij}\ne0$ put
+\[
+           e:j\longrightarrow i,\qquad
+           c_e=C_{ij},\qquad l_e=\ord_\pi c_e .
+\]
+The cost of a cycle is the sum of its edge costs,
+and its mean cost is that sum divided by the number
+of edges. We distinguish two questions about the
+tuple of ordered projections modulo $\pi^h$, $h\ge1$.
+\begin{enumerate}
+\item Does it satisfy all polynomial identities over
+$\cO$ satisfied by the simultaneous projections for
+an indeterminate diagonal form? Equivalently, is
+it a point modulo $\pi^h$ of their scheme-theoretic
+image closure in the affine space of matrices?
+\item Is there a single diagonal form over $K$ with
+nonzero entries for which all these projections are
+defined, integral and equal to the specified ones
+modulo $\pi^h$?
+\end{enumerate}
+The closure in the first question is defined by
+the kernel of substitution in the rational function
+field. This description uses no chosen generators
+for its ideal.
+
+\begin{theorem}\label{th:cycles}
+The answer to the first question is yes exactly when
+every cycle has cost at least $h$. The answer to the
+second is yes exactly when every cycle has mean
+cost at least $h$. With the projections on the
+individual coordinate lines included, the same
+two tests apply if we allow all symmetric forms.
+\end{theorem}
+
+\begin{proof}
+Write $H=\diag(z_i)$. A matrix of rows spanning
+the row space of $C\tp H$ and normalized to have
+the identity in columns $J$ is
+\[
+       B=\diag(z_j:j\in J)^{-1} C\tp H .
+\]
+Its other entries are zero or $r_e=c_e z_i/z_j$.
+The corresponding metric projection is
+$P=C(BC)^{-1}B$. Conversely, in the rows $J$ of
+$P$ the square submatrix on columns $J$ is
+$(BC)^{-1}$, so normalizing those rows recovers
+$B$. These two operations are regular near the
+desired ordered tuple, where both square matrices
+are identities and all $r_e$ are zero.
+
+The coordinate ring in this chart is therefore
+the subring $\cO[r_e:e]$ of the Laurent polynomial
+algebra, with the indicated determinants inverted.
+A product around a cycle is the constant product of
+its coefficients. This gives necessity for the first
+question. Conversely, every nonempty monomial in
+the $r_e$ whose Laurent exponent is zero has equal
+incoming and outgoing multiplicities at each
+vertex. Such a multiset splits into directed cycles
+by successively following and removing a cycle.
+Its coefficient vanishes modulo $\pi^h$ under the
+cost hypothesis. Thus in every polynomial relation
+the constant term vanishes modulo $\pi^h$, by
+taking the coefficient of Laurent exponent zero.
+Sending all $r_e$ to zero is well-defined and the
+inverted determinants then have value one.
+
+For the second question put $t_i=\ord_\pi z_i$.
+It is necessary and sufficient that
+\[
+                         l_e+t_i-t_j\ge h
+                               \quad(e:j\to i).
+\]
+Adding along a cycle proves necessity. If all cycle
+means are at least $h$, the edge lengths $l_e-h$
+give no negative cycles. Add a new vertex with an
+edge of length zero to every vertex. The shortest
+distances $d_i$ from it are finite integers and
+satisfy $d_i\le d_j+l_e-h$. Take $t_i=-d_i$
+and $z_i=\pi^{t_i}$.
+
+Finally for a symmetric form the $i$-th coordinate
+line projection has $i$-th row $H_{i,*}/H_{ii}$.
+Together these rows form
+$E=\diag(H_{ii})^{-1}H$, equal to $I$ at the desired
+tuple. Right multiplication of the row spaces by
+$E^{-1}$ changes $C\tp H$ to $C\tp\diag(H_{ii})$.
+This operation and the subsequent normalization
+are regular near the tuple. Thus the diagonal tests
+remain necessary for polynomial identities as well
+as for actual values. Sufficiency follows by taking
+diagonal forms.
+\end{proof}
+
+For tied monomials $z_i=T^{a_i}$ the same proof
+replaces cycles in the first test by nonempty
+multisets of edges with
+$\sum_e(a_i-a_j)=0$, assuming the generic projections
+exist. In the second test, allowing a finite ramified
+extension, replace cycles by these same multisets
+and use their mean cost. Indeed the inequalities are
+$l_e+(a_i-a_j)\cdot t\ge h$. By the alternative for
+finite systems of rational linear inequalities, they
+are feasible over $\Q$ exactly when every nonnegative
+rational relation among the displacements has
+nonnegative pairing with $(l_e-h)_e$. Clear
+denominators in the relation or in the solution.
+For the latter, adjoining a suitable root of the
+uniformizer realizes all the required valuations.
+
+\Needspace{8\baselineskip}
+\ntitle{The first failing depth on the original labels}\label{sec:oldcycle}
+
+Use the 16 subspaces in Section~\ref{sec:cp} formed
+by imposing the five conditions and setting any
+subset of $Y_0,Y_1,Y_2,Y_3$ to zero. Order the 24
+source tags first, lexicographically, followed by
+the other physical coordinates as in \kqorderedpin{}.
+
+\begin{proposition}\label{prop:cyclecp}
+At seven the directed graph has no cycles. At two
+its only cyclic component has vertices $0321,1320$,
+with coefficients $-2$ forward and $-4$ backward.
+Thus the ordered projections satisfy all diagonal
+metric identities through depth three and first
+fail at depth four. A single actual diagonal metric
+can match them at depth one and first fails at
+depth two. The complementary division
+$\{0,1\}\mid\{2,3\}$ already exhibits the cycle.
+\end{proposition}
+
+\begin{proof}
+A tied coordinate after its original cannot be a
+pivot, so it only receives edges. Killed and free
+coordinates are separate. We show the elimination
+on the source tags. For clarity, solving for a
+coordinate makes it a \emph{nonpivot} of the
+kernel. To check a proposed ordered solution, it
+suffices that each solved coordinate has integral
+coefficients in the free ones, with coefficients
+of all \emph{later} free ones zero modulo the prime.
+Then scanning the reduced coordinates retains
+precisely the free ones.
+
+Set $a=X_0$, $b=P_1$, $c=X_1-b$. The last tags
+in $a$ and $c$ are $0321$ and $1320$, and $b$ is
+$1023$. The five conditions first eliminate
+$0123,2013,3012,2310$ by
+\[
+ P_0=0,\qquad P_2=-2b,\qquad P_3=-5b/3,
+                       \qquad X_2=83b-2c .
+\]
+In the last contrast the two source-3 tags $3102,3210$
+have coefficients $-45,-36$. At two eliminate
+$3102$, leaving coefficient $1/5$ on $3210$ in
+$X_3$. The coefficients on later free tags in the
+eliminated $3102$ are divisible by two. At seven
+eliminate $3210$, leaving coefficient $-1/4$ on
+$3102$ in $X_3$. Contributions to $X_3$ from the
+later tags $3120,3201$ then cancel. Thus imposing
+either $Y_2=0$ or $Y_3=0$ eliminates the remaining
+tag of this pair by a unit. The other equations
+on $a,b,c$ do not depend on this last variable,
+so no cycle uses it.
+
+The remaining conditions are selected from
+\begin{equation}\label{eq:three}
+ \begin{array}{c|c}
+ \text{selected readings}&\text{condition}\\ \hline
+ 0&2a+b+c=0\\
+ 1&85b=0\\
+ \text{both }2,3&166b-4c-a=0 .
+ \end{array}
+\end{equation}
+The last equation is $Y_2-Y_3=0$.
+Eliminating $a$ or $c$ means solving for its last
+tag after subtracting the earlier freely chosen
+summands. Only the three named tags can now be in
+a cycle. If the middle equation is present, set
+$b=0$. The first equation without the last solves
+for $c$, giving the edge $a\to c$ of coefficient
+$-2$. The last without the first solves at two for
+$a=166b-4c$, giving the reverse coefficient $-4$.
+Its coefficients on all later free tags are even.
+At seven it solves for $c=(166b-a)/4$ instead.
+
+Together the first and last equations give
+$-7a=170b$ and $c=-2a-b$. At two solve for
+$a,c$ in terms of $b$, with the coefficient of
+$b$ in $a$ even. At seven solve for $b,c$ in terms
+of $a$. If $b$ must also vanish all three are zero.
+These expressions satisfy the preceding ordered
+test, including when a later variable has been
+eliminated. All remaining tags are always free or
+always solved, and so cannot lie in a cycle.
+At two the only cycle up to repetitions has total
+cost $1+2=3$ and mean $3/2$. Apply
+Theorem~\ref{th:cycles}.
+\end{proof}
+
+This example distinguishes equality modulo a power
+of the prime in the closure from the existence of
+a metric attaining that precision. Neither test
+replaces the fixed real unit specialization of
+Section~\ref{sec:cp}.
+
+\Needspace{8\baselineskip}
+\ntitle{One curve through the three measurements}\label{sec:curve}
+
+There is an integral model of the discrepancy in
+Proposition~\ref{prop:cyclecp}. On the chart of
+Theorem~\ref{th:cycles} at two, the coordinates of
+the two cyclic edges are
+\[
+           x=-2\,\frac{z_{1320}}{z_{0321}},
+         \qquad y=-4\,\frac{z_{0321}}{z_{1320}},
+         \qquad xy=8 .
+\]
+This curve is a retract of the chart near the ordered
+point. Indeed, contract each strongly connected
+component of the directed graph to a vertex. The
+result has no directed cycles, so assign nonnegative
+integers $a_i$, constant in each component and
+strictly increasing along edges between components.
+Give $c_e z_i/z_j$ degree $a_i-a_j$. This makes
+the algebra before inversion of determinants a
+nonnegatively graded algebra. Its degree zero part
+is precisely $\Z_{(2)}[x,y]/(xy-8)$, since $x,y$
+are the only distinct internal edge entries and
+their Laurent monomials have just this relation.
+Projection to degree zero is a retraction. The
+denominators to be inverted have value one at
+$x=y=0$ modulo two, giving the same retraction
+on suitable open neighborhoods.
+
+At seven use nonnegative integers $b_i$ strictly
+increasing on every edge of the graph there.
+Use all the original axes, including the copies,
+in both assignments. Choose pairwise distinct
+integers $c_i>a_i+b_i+2$. Over the affine line
+with coordinate $t$ set
+\begin{equation}\label{eq:path}
+ u=t(t-1),\qquad h_i(t)=(1-u)^2 t^{2a_i}(t-1)^{2b_i}
+                                      +u^{2c_i}.
+\end{equation}
+
+\begin{theorem}\label{th:curve}
+The form with diagonal entries \eqref{eq:path}
+has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item It is positive definite at every real
+$t\ne0,1$. At either root of $t(t-1)=1$ it is the
+original unit metric.
+\item The 16 kernel projections extend to $t=0$
+over $\Z_{(2)}$ and to $t=1$ over $\Z_{(7)}$.
+At zero they take the ordered row coordinates
+except for the two internal entries $x=-2,y=-4$.
+At one they give the ordered projections exactly.
+\item At the Gauss valuation of $\Q(t)$ for
+\emph{every} prime, each constant primitive
+sublattice has a perfect restricted form.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first part follows immediately from the
+positive last term. The lowest terms at $0,1$
+are $t^{2a_i}$ and $(t-1)^{2b_i}$ respectively,
+both with coefficient one in their local coordinates.
+In the row chart each ratio along an edge is regular
+over the corresponding local ring. Its value vanishes
+for a strict weight increase and otherwise gives the
+internal coefficient. At two both internal entries
+vanish after reduction, so the determinants used to
+pass to projections are units at the indicated point.
+At seven they are one there.
+
+For a constant primitive basis matrix $C$ over
+$\Z_{(p)}$, reduce
+\[
+          \det(C\tp H C)=
+                 \sum_I(\det C_I)^2\prod_{i\in I} h_i(t)
+\]
+modulo $p$. Each $h_i$ is monic of degree $4c_i$.
+Among the nonzero minors in the residue field there
+is a unique basis of maximum total degree by the
+greedy argument of Proposition~\ref{prop:greedy}
+in descending order. Its highest term survives.
+\end{proof}
+
+All nesting identities hold at the two endpoints
+by continuation of the identities of rational maps.
+This correction is confined to the indicated row
+coordinates. It need not agree with the uncorrected
+sections in all the original observations.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering information lost at an endpoint}\label{sec:end}
+
+Take $A=(Y_1,Y_2)$ and $C=(Y_0,Y_3)$ in
+\eqref{eq:round}. At either finite endpoint the
+$A$-section has $a=c=0$ in \eqref{eq:three}, with
+$b=Y_1/85$ and $X_3=Y_2-166b$. Thus
+\[
+           Q=C s_A=
+              \begin{pmatrix}1/85&0\\-166/85&1\end{pmatrix}.
+\]
+For the $C$-section $b=0$ and all earlier free
+summands of $a,c$ vanish. At seven $a=0$. At two
+the corrected row requires $a-2c=0$. Hence $c=Y_0$
+at seven and $c=Y_0/5$ at two. Using $X_2=-2c$
+and $X_3=Y_3-a$ gives
+\[
+             P=A s_C=\begin{pmatrix}0&0\\-\eta&1\end{pmatrix},
+ \qquad I-QP=\begin{pmatrix}1&0\\ \eta&0\end{pmatrix},
+ \qquad
+ \eta=\begin{cases}6/5&\text{at two},\\4&\text{at seven}.\end{cases}
+\]
+Both endpoint composites lose rank. Therefore
+their constant terms alone cannot be used in
+\eqref{eq:big}. We show that finitely many
+coefficients suffice, uniformly in the desired
+arithmetic depth.
+
+\begin{lemma}\label{lem:weaker}
+Let $J$ be a constant integral map over a discrete
+valuation ring and extend scalars by a Gauss
+valuation. Suppose the input form is perfect on
+every constant primitive sublattice and the output
+form is perfect. Then the formula for $D_1$ from
+$D_2$ in Theorem~\ref{th:images} holds, with the
+same precision $2h-1$.
+\end{lemma}
+
+\begin{proof}
+Take constant Smith bases. Write $S$ for the
+diagonal of nonzero Smith entries $\pi^{e_i}$,
+with $e_i$ nondecreasing. In their target
+coordinates the image of $JJ^\dagger$ is that of
+$S K S$, where $K$ is the corresponding principal
+block of the inverse input Gram. The output Gram
+does not affect this image since it is invertible.
+Every leading principal minor of $K$ is a unit.
+Indeed it is a complementary principal minor of
+the original Gram divided by its determinant, by
+the inverse minor identity. The complementary
+columns span a constant primitive sublattice.
+
+Consequently $K=L D_0 R$ by ordinary elimination
+with unit pivots, with $L$ lower unitriangular,
+$R$ upper unitriangular and $D_0$ diagonal
+invertible. Then
+\[
+                 S K S=(S L S^{-1})\,S^2 D_0\,(S^{-1} R S).
+\]
+The two outer matrices are integral invertible by
+the order of the $e_i$. The left one preserves
+the $S$-lattice. These same coordinates therefore
+give exponents $e_i$ for the first image and
+$2e_i$ for the second, with both zero as modules
+in the remaining directions. The elementary
+intersection and precision proofs apply.
+\end{proof}
+
+For the original held lattice, any primitive
+sublattice of it is also primitive in the full
+lattice. The same perfectness holds for a
+constant primitive sublattice of a quotient with
+its quotient metric. Take its inverse image and
+split off the kernel orthogonally. Both subspaces
+before taking the quotient have perfect forms by
+Theorem~\ref{th:curve}. Thus the lemma applies
+both to \eqref{eq:round} and to the stacked map
+of Theorem~\ref{th:arrows} on the curve.
+
+\Needspace{8\baselineskip}
+\ntitle{A uniform bound on the number of coefficients}\label{sec:jets}
+
+By a jet of order $l$ at an endpoint we mean the
+coefficients of degrees zero through $l$ in the
+local parameter $z=t$ or $z=t-1$. We take
+coefficients in the original localized integer
+ring, allowing reduction at any stated depth.
+
+\begin{theorem}\label{th:arcs}
+On the curve of Theorem~\ref{th:curve} choose
+individual observations given by subsets of the
+four rows, on the same held lattice. Let $r$ be
+the largest dimension of their individual kernels
+inside the held source and $d=\max_i\deg h_i$.
+The jets of the pair arrows through order $2rd$ at
+the endpoint for $p=2$ or $7$, taken modulo
+$p^{2h-1}$, determine the joint image modulo $p^h$
+in the original targets.
+\end{theorem}
+
+\begin{proof}
+For a kernel of dimension $r_j\le r$ use the
+normalized basis matrix $C$ of
+Section~\ref{sec:cycle}. The determinant denominator
+and every numerator of its projector have degree at
+most $r_j d$ by \eqref{eq:projector}. In the normal
+equations $C\tp H C y=C\tp H x$, divide each row
+by the power of $z$ in the corresponding pivot weight.
+Every term in that row has at least this power by
+the edge inequalities on the endpoint orders.
+Thus after cancellation the denominator still has
+degree at most $r_j d$ and its constant coefficient
+is a unit by the endpoint calculation. This argument
+applies simultaneously to the right sides. The
+section of an individual observation is the
+complementary projection applied to a constant
+integral lift, available on the actual image of the
+observation. Multiplying by the other observation
+therefore gives fractions with the same bounds.
+
+Two fractions of numerator and denominator degrees
+at most $rd$, with integral coefficients and unit
+constant denominators, that have the specified jets
+in common have cross difference polynomial of
+degree at most $2rd$ divisible by $p^{2h-1}$.
+Thus they have the same Gauss residue to that
+precision. Concretely, one can normalize the
+denominator to have constant term one and solve
+the resulting linear congruences for the remaining
+coefficients. The actual fraction ensures existence.
+Use Lemma~\ref{lem:weaker} on the stacked map,
+then contract the labelled image from the Gauss
+extension.
+\end{proof}
+
+\paragraph{Additional free parameters.}
+The distinct highest degrees in \eqref{eq:path}
+are sufficient for the constant input of the lemma.
+To allow arbitrary internally constructed subspaces
+as well, add
+\[
+                        (1-u)^2 u^{2N} X_i
+\]
+to the $i$-th weight with independent variables
+$X_i$ and $N$ sufficiently large. Positivity holds
+for positive $X_i$, and the unit real metric is
+unchanged. At any prime the resulting entries are
+independent affine changes of the variables $X_i$
+over the residue field in $t$, with nonzero slopes.
+Thus the diagonal form again has anisotropic
+reduction. To retain all the jets just used, choose
+$2N>2rd+2\max_i\{a_i,b_i\}$ with $d$ the
+\emph{original} degree bound. After division by the
+pivot powers the extra terms still vanish to order
+greater than $2rd$. Inverting a matrix with unit
+constant determinant preserves this agreement.
+This gives the same endpoint measurements and
+the full symbolic projection and adjoint theory
+on the generic field.
+
+\Needspace{8\baselineskip}
+\ntitle{Global bases with specified finite reductions}\label{sec:frames}
+
+Choose just the unit real metric in an independent
+diagonal or universal symmetric family. Write $a$
+for this integral point, $T$ for a variable with
+$a_T=1$, and $D_* = D_{\{a\}}$. After inverting
+the nonzero integers this is the local ring of
+$a$ in the rational parameter space.
+
+\begin{proposition}\label{prop:frames}
+Over $D_*$ every finite projective module is free.
+For any finite list of prime powers a basis can be
+chosen with prescribed bases at those reductions
+and an independently prescribed rational basis at
+$a$. A matrix of unchanged rank at $a$ admits a
+Smith form over $D_*$ with positive integer nonzero
+entries ordered by divisibility.
+\end{proposition}
+
+\begin{proof}
+For a projective module $P$ choose a basis after
+inverting the nonzero integers and clear integer
+denominators. This gives a free submodule $L$
+of full rank with quotient killed by an integer.
+Its length summed over the finitely many relevant
+Gauss discrete valuation rings is finite. If it
+is positive at $p$, there is a nonzero relation
+among the basis columns in $P/pP$. Normalize
+one coefficient to one and add multiples of the
+other columns to that column, lifting coefficients
+from $D_*/pD_*$. The resulting column belongs
+to $pP$. Dividing it by $p$ enlarges the free
+module and removes one unit of length at $p$,
+without changing the other localizations or the
+span with integers inverted. Iteration and the
+local test prove freeness.
+
+Let $m$ be the product of the requested prime powers
+at distinct primes. The ring $D_*/mD_*$ is a product
+of local principal ideal rings since each $pD_*$
+is maximal with discrete valuation localization.
+The kernel of evaluation at $a$ is comaximal with
+$mD_*$, since the evaluation is onto $\Q$. For
+example $T-1+b$ is invertible for every nonzero
+integer $b$ and evaluates to $b$. Thus elementary
+matrix operations lift simultaneously by the
+Chinese remainder theorem. Over a local ring
+elementary operations and diagonal units generate
+the invertible matrices by elimination. It remains
+to lift units independently.
+
+Represent a prescribed unit modulo $m$ by $f/g$,
+with $f,g$ integral polynomials nonzero modulo
+every prime dividing $m$. For a desired nonzero
+value $c/d\in\Q$ take
+\[
+  \frac{(T-1)f+mc+m(T-1)^N}
+       {(T-1)g+md+m(T-1)^N}
+\]
+with $N$ larger than the other $T$-degrees.
+Both polynomials are primitive. A common prime
+divisor of the coefficients would divide $m$ by
+the highest coefficient and is excluded by the
+first term. The expression is a unit with both
+requested values, since $T-1$ is invertible
+modulo $m$. This proves the basis assertion.
+
+Finally split off the kernel and restrict the target
+to the saturation of the image. The saturation and kernel are
+locally summands at $pD_*$ by primitivity and at
+$a$ by unchanged rank. The respective quotients
+are therefore projective, giving splittings.
+The image contains $m$ times its saturation for
+some positive integer $m$. Choose bases of the
+saturation at the primes dividing $m$ giving
+ordered Smith coordinates. Lift their reductions
+modulo the indicated prime powers to one basis.
+In it the image is generated by the basis vectors
+times the products of the corresponding prime
+powers in the Smith entries. This follows modulo
+$m$ and both submodules contain $m$ times the
+saturation. Lift this basis of the image through
+the chosen splitting of the kernel.
+\end{proof}
+
+The assertion about prescribed bases concerns one
+module at a time. Prescribing two bases that must
+also diagonalize a fixed map adds equations between
+the choices.
+
+\Needspace{8\baselineskip}
+\ntitle{What a change of parameters preserves}\label{sec:scope}
+
+\paragraph{The missing divisors in a degree.}
+The unit construction of Section~\ref{sec:frames}
+also explains a limitation of the finite Gauss
+readings. A unit $f$ of $D_*$ has $v_p(f)=0$ for
+every prime and may have any nonzero rational
+value at $a$. Write $v_g$ for the exponent of a
+primitive nonconstant irreducible polynomial $g$
+in a rational function, taking one of $g,-g$.
+Unique factorization gives
+\[
+  \log |f(a)|=\sum_p v_p(f)\log p+
+      \sum_{g(a)\ne0} v_g(f)\log |g(a)|
+\]
+for every $f\in F^\times$ regular and nonzero at
+$a$. Both sums are finite on a given element.
+Each weight in the second sum is the log order
+of $\Z/g(a)\Z$. These terms record the intersections
+of the polynomial divisors with the integral section
+$a$. A determinant using arbitrary symbolic frames
+cannot discard them. For constant rational changes
+of basis this second sum vanishes. The comparison
+with the real degree in \realD{} and \detall{}
+on their respective domains must respect this
+distinction.
+
+\paragraph{Why the product uses independent parameters.}
+For a space of dimension at least two in characteristic
+two choose independent $x,y$. The vector
+$x\otimes y-y\otimes x$ is nonzero and has square
+zero for the tensor square of \emph{the identical}
+symmetric form. Indeed the diagonal terms occur
+twice and so do the cross terms. Universal perfect
+restriction at two therefore fails for that
+identification of parameters. The independent
+factors in Corollary~\ref{cor:bits} resolve this
+issue on the indicated product lattices.
+
+\paragraph{Scope and sources.}
+We use ordinary Smith reduction, the determinant
+expansion of Cauchy and Binet, and orthogonal
+projection by the normal equations. The absolute
+value extension used in Theorem~\ref{th:sing} is
+the usual theorem for complete valued fields
+(J.~Neukirch, \emph{Algebraic Number Theory},
+Chapter~II, on extensions of valuations). For
+uniqueness on a finite extension, any two extended
+absolute values are equivalent as vector space
+norms by completeness. Applying the fixed comparison
+constants to powers and taking roots gives equality.
+The linear alternative in Section~\ref{sec:cycle}
+is Farkas's lemma. The original observation data
+come from \kqcp{}. The calculations of the Euler
+team in \kqrt{} and \kqorderedpin{} distinguish
+the two possible orders of specialization and
+the held-out observations. All the projections
+here use the original equations, with a choice
+of which axes and which real metric are prescribed.
+
+Theorem~\ref{th:inverse} reconstructs a minimal
+measured source in the stated class. A further
+realization in an independently specified ambient
+space must also recover the actual embedding and
+its equations. The present results do not identify
+the full signed comparison on sixteen letters, and
+do not assert an arithmetic estimate for an
+arbitrary limit of these finite systems.
+
+\end{document}
