@@ -802,3 +802,11 @@ We gratefully credit Charles Hoskinson ([`CharlesHoskinson`](https://github.com/
 
 - OpenAI, [*Adelic comparison for tensors and Hodge filtrations*, §A10](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1908-L2005). [AP-007.33k](research/foundations-rebuild/print/exchange-of-labels.pdf) tests the cost of the matching operation in the proof of the bridge inequality under a uniform recovery hypothesis.
 - OpenAI, [*The logarithmic exponent of finite Fourier transforms*, spectral plane](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex#L33-L77) and [convex quadrilaterals](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/geometry.tex#L394-L414). [AP-007.33l](research/foundations-rebuild/print/approximating-a-character-table.pdf) uses this computation on a trapezoid and the [common finite copying inequality](research/foundations-rebuild/a-common-finite-copy-in-the-height-bound.md).
+
+## Conditional observations on integral lattices
+
+The [AP-007.34x8j and 34x8j1 supplements](research/foundations-rebuild/joint-integral-observations.md) use the following standard results.
+
+- M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Chapter 10, for the Artin–Rees lemma. The needed ideal containment is proved directly in 34x8j, §5. Poisson summation in §9 is the ordinary lattice formula for a Gaussian times a polynomial.
+- J. W. S. Cassels, *Rational Quadratic Forms*, for Meyer's theorem on indefinite rational forms. It is used in 34x8j1, §3 only for the bound on the number of auxiliary coordinates. The two-system optimization does not need it.
+- L. Mirsky, “Symmetric gauge functions and unitarily invariant norms”, *Quarterly Journal of Mathematics* **11** (1960), 50–59. The singular value difference inequality used in 34x8j1, §18 is proved there in the research note via symmetric dilations.

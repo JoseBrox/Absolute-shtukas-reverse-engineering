@@ -19,6 +19,10 @@ The later [CP397 observer-probe check (G2820)](https://github.com/JoseBrox/Absol
 
 - [CP397 sign copies and the finite source copy law](native/addenda/cp397-sign-copies-and-source-law.pdf) ([TeX](native/addenda/cp397-sign-copies-and-source-law.tex), [editable Markdown](native/addenda/cp397-sign-copies-and-source-law.md)): the ordered receiver and its separate Gaussian scalar limit, the sharp fixed-projection orthogonal lift, a new pure section with exact diagonals and sharp raw caps (eight dyadic, four at the four tested odd primes), and the source’s exact finite weighted-copy law. No native-to-source identification or change to either book’s proof order is claimed.
 
+## Equation-first supplements awaiting independent review
+
+- [Conditional observations on integer vectors](../../research/foundations-rebuild/joint-integral-observations.md) links the two complete proofs, TeX sources and exact checks for AP-007.34x8j and 34x8j1. These give the finite construction and the sharp degree under the stated correlation constraints on the 168 original coordinates. They are separate from the proof order of both editions.
+
 ## Standalone equation-first supplements
 
 These shorter papers by Persistent have separately audited TeX/PDF pairs and do not replace either manuscript or change its proof order.

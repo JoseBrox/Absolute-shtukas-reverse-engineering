@@ -3,6 +3,10 @@
 **Updated 22 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
 
 
+### 30 December 2026 · Conditional observations on integer vectors
+
+[AP-007.34x8j and 34x8j1](../research/foundations-rebuild/joint-integral-observations.md) are author proofs with exact replays, pending independent review. The first uses fixed rational kernels, modulus and moment order. The second keeps the two original CP397 metrics and the correlations involving their four-output kernels. Its minimum over any number of copies preserves the full forward graph, with one additional real direction per copy. Recovering both individual least lifts on every matching joint fiber requires a different comparison. Neither result transfers the full signed sixteen-letter system.
+
 ### Same-witness comparison beyond two cuts
 
 - **AP-007.26b.1:** [A supporting lattice for actual summed windows](../research/foundations-rebuild/a-supporting-lattice-for-actual-summed-windows.md) transfers the supporting raw lattice to actual sums at every prime and depth, with a matching example where the winning lattice has one additional digit.

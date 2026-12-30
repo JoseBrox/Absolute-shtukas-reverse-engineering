@@ -1,0 +1,1815 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{Gaussian moments on integral lattices}
+\newcommand{\kqnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4495247ed0c27dd3865a8935dd559162611682d/research/foundations-rebuild/print/one-projection-for-integral-images-and-real-least-norms.pdf}{\textup{AP-007.34x8i1}}}
+\newcommand{\keP}{\mathbb P}
+\newcommand{\keE}{\mathbb E}
+\newcommand{\keA}{\mathcal A}
+\newcommand{\keH}{\mathcal H}
+\newcommand{\keS}{\mathcal S}
+\newcommand{\kevol}{\operatorname{covol}}
+\newcommand{\kesup}{\operatorname{supp}}
+\newcommand{\keco}{\operatorname{conv}}
+\newcommand{\keSym}{\operatorname{Sym}}
+\newcommand{\ketr}{\operatorname{tr}}
+\newcommand{\keHom}{\operatorname{Hom}}
+
+\hypersetup{pdftitle={Exact conditional Gaussian moments on integral lattices},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j}{Exact conditional Gaussian moments\\on integral lattices}{
+Fix finitely many linear observations with rational
+kernels on a lattice,
+a modulus and a moment order. We construct a
+single positive, finitely supported probability
+measure on the lattice. On every occupied fiber
+of each observation, every admissible residue
+class has the same mass and exactly the conditional
+moments of a Gaussian through the prescribed order.
+The covariance can be any sufficiently large
+multiple of the prescribed inverse metric. For
+a rational metric at integer scale, a uniform
+multiset of polynomial size suffices. The measures
+also satisfy a relative local limit estimate.
+They realize finite conditional averages and
+real polynomial projections on the same integral
+records. The construction uses division by
+lattice differences with controlled support and
+an inward correction on entire fibers.}
+
+\paragraph{Example.}
+Observe $x+2y$ on $\Z^2$ with its usual metric.
+The shortest real lift of the value $1$ is
+$(1/5,2/5)$. No integer record is that lift.
+Yet even after fixing $y$ modulo $14$ one can
+have exactly this mean, and variance $T^2/5$
+for $y$, in a finite list of integer records.
+We do this at once for every observed value
+in the list. We can demand the corresponding
+conclusion for $2x-y$, $x+y$ and as many other
+integer rows, including joint lists of rows,
+as we specify in advance.
+
+\paragraph{What is simultaneous.}
+A single list works for all the tests. The
+conditional averages refer to its actual subsets.
+All lattice values in any fixed ball eventually
+occur. The list grows with the scale $T$,
+and the order and modulus are fixed before
+taking $T$ large.
+
+\paragraph{Reading the paper.}
+The proof occupies Sections~\ref{sec:jets}--\ref{sec:denominators}.
+Section~\ref{sec:table} gives a complete finite
+example. For the arithmetic of an arbitrary family
+of subspaces see Theorem~\ref{th:relations} and
+the example on four bits in Section~\ref{sec:three}.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The assertion on the original lattice}\label{sec:theorem}
+
+Let $E$ be a finite-dimensional real inner
+product space and $\Lambda\subseteq E$ a full
+lattice. We call a subspace rational if it is
+spanned by its points in $\Lambda$. Write $P_U$
+for orthogonal projection onto a subspace $U$.
+The inner product need not be rational on
+$\Lambda$.
+
+An observation is a linear map with rational
+kernel. Its value determines, and is determined
+by, $P_U x$ for $U$ the orthogonal complement
+of that kernel. This projected vector is the
+unique least-norm representative of the value.
+The lattice of representatives is
+$\Lambda_U=P_U\Lambda$. It is discrete because
+$\Lambda\cap U^\perp$ has full rank in $U^\perp$.
+For a family of observations we use a finite
+set $\keS$ of these spaces $U$, containing
+$0,E$ and closed under intersection. We can
+always arrange this by taking all intersections,
+since their orthogonal complements are sums
+of rational subspaces. Joint observations can
+be included before this closure.
+
+For $W\subseteq U$ in $\keS$ write
+\[
+  N_{UW}=U\cap W^\perp,\qquad
+  K_{UW}=\Lambda_U\cap W^\perp,\qquad
+  c_{UW}=\dim N_{UW}.
+\]
+The map $P_W:\Lambda_U\to\Lambda_W$ is onto
+with kernel $K_{UW}$, a full lattice in $N_{UW}$.
+Write $G_N$ for a standard centered Gaussian
+in a Euclidean space $N$, with independent
+variance-one coordinates in any orthonormal
+basis. All zero-dimensional conventions use
+one point of mass one.
+
+\begin{theorem}\label{th:main}
+Fix $\keS$, a positive integer $M$, a nonnegative
+integer $k$ and $a>0$. For every sufficiently
+large real $T$ there is a finitely supported
+probability law on $\Lambda$ with the following
+properties. Write $X$ for the random vector,
+$X_U=P_U X$, and $\mu_U$ for the law of $X_U$.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $W\subseteq U$ in $\keS$ and every
+$y$ with $\mu_W(y)>0$, the conditional law of
+$X_U$ given $X_W=y$ is uniformly distributed among the
+$M^{c_{UW}}$ residue classes of that fiber
+modulo $M K_{UW}$. More precisely, each class
+has probability $M^{-c_{UW}}$, and on conditioning
+further on any one of them we have
+\begin{equation}\label{eq:moments}
+       \keE[P(X_U-y)\mid X_W=y,\ \textup{class}]
+                     =\keE[P(TG_{N_{UW}})]
+\end{equation}
+for every real polynomial $P$ of degree at most $k$.
+
+\item At every point $x$ of its support,
+uniformly in $U$,
+\begin{equation}\label{eq:local}
+ \mu_U(x)=\frac{\kevol(\Lambda_U)}
+                   {(2\pi T^2)^{\dim U/2}}
+           e^{-\|x\|^2/(2T^2)}\big(1+O(T^{-a})\big).
+\end{equation}
+The support contains every point of $\Lambda_U$
+in a ball of radius $cT\sqrt{\log T}$ and is
+contained in a ball of radius $C T\sqrt{\log T}$
+for some $0<c<C$.
+
+\item If the inner product on $\Lambda$ is
+rational and $T$ is an integer, the law can be
+taken uniform on a multiset of at most $C' T^{C'}$
+lattice vectors.
+\end{enumerate}
+All constants may depend on the fixed data.
+\end{theorem}
+
+Here $\kevol$ means volume of a fundamental
+parallelepiped in the induced Euclidean measure.
+The class in (i) is precisely a residue of $X_U$
+modulo $M\Lambda_U$ compatible with $y$.
+Indeed $M\Lambda_U\cap K_{UW}=M K_{UW}$.
+In particular several moduli dividing $M$,
+or a coarser finite quotient of the residue
+group, may be used together. The distribution
+on a coarser quotient is the pushforward of
+the actual uniform measure.
+
+\Needspace{8\baselineskip}
+\ntitle{Why the finite assertion takes work}\label{sec:strategy}
+
+A Gaussian density restricted to a lattice
+generally has none of the exact conditional
+identities in Theorem~\ref{th:main}. For instance,
+on $x+2y=1$ the permitted $y$ are integer
+translates of the real center by a nonintegral
+offset. The odd moments of a sampled Gaussian
+about this center need not vanish. Scaling
+makes the errors small. A correction for one
+observation can however spoil another. Cutting
+a distribution off to obtain finite support
+creates a second difficulty at the last fibers
+near the boundary.
+
+We construct all the $\mu_U$ from the bottom
+of the inclusion order upward. The law at zero
+is fixed. When assigning masses on $\Lambda_U$,
+we prescribe the projected laws already constructed
+on every proper $W\subseteq U$. We also prescribe
+normal moments on the individual fibers, with
+extra orders and finer congruence classes when
+needed. Three facts make this possible.
+\begin{enumerate}
+\item On a lattice, vanishing of the first $s$
+moment levels on every coset of a subgroup is
+membership in the $s$th power of a difference
+ideal. The moment prescriptions on intersections
+agree if the smaller spaces have been given
+enough residue information. An ideal containment
+then lets us impose the equations successively.
+\item Division in the particular ideals used here
+moves coefficients only a bounded distance
+\emph{outward} in norm and costs only polynomial
+factors. A small Gaussian-relative error therefore
+has a small simultaneous correction.
+\item We choose a separate cutoff radius for
+every observation dimension. If a signed correction
+puts points just outside a projected cutoff, a
+whole offending fiber has zero prescribed moments
+on every finer observation. We move it inward
+by finite differences annihilating the other
+observations.
+\end{enumerate}
+
+We prove the algebraic statements first. We
+then construct the cutoffs, make a small signed
+correction and restore the exact support. The
+applications in Sections~\ref{sec:mass}--\ref{sec:limits}
+explain the role of the lattice determinant,
+the finite image of a reading and the ordered
+action of several observations on the same
+sample.
+
+\Needspace{8\baselineskip}
+\ntitle{Moments on a coset are Taylor coefficients}\label{sec:jets}
+
+For a lattice $L$ and a field $\mathbb F$ equal
+to $\Q$ or $\R$, use the group algebra
+$\mathbb F[L]$. Its elements are finite sums
+$\sum_x f_x [x]$ and $[x][y]=[x+y]$.
+This is a Laurent polynomial ring in any basis
+of $L$. For a subgroup $H$ put
+\[
+             I_H=([h]-1:h\in H).
+\]
+The differences for a basis of $H$ generate
+$I_H$. In particular $I_H+I_{H'}=I_{H+H'}$.
+A finitely supported signed measure will also
+be viewed as an element of this algebra.
+
+\begin{lemma}\label{lem:jets}
+For $s\ge1$ a finite sum $f$ belongs to $I_H^s$
+if and only if on each coset of $H$ it has zero
+sum against every polynomial of degree less
+than $s$ in the affine coordinates of that coset.
+\end{lemma}
+
+\begin{proof}
+Split the group ring as the direct sum over
+cosets of translates of $\mathbb F[H]$. In a
+basis of $H$ with variables $z_i$, reduce
+$z_i=1+t_i$ modulo all monomials of total degree
+at least $s$ in $t$. The kernel is the $s$th
+power of the augmentation ideal, since $1+t_i$
+is invertible in this truncated ring. A point
+of integer coordinates $a_i$ contributes the
+coefficients $\prod_i\binom{a_i}{j_i}$ for
+$\sum_i j_i<s$. These polynomials form a
+basis of the polynomials of degree less than $s$
+in characteristic zero.
+\end{proof}
+
+We call the class modulo $I_H^s$ the jet of
+order $s-1$ on the cosets of $H$. This is only
+shorthand for the finite collection of moments
+on each coset. The following choice of a
+representative will control positions.
+
+\begin{lemma}\label{lem:representative}
+Take $W\subseteq U$, and $H$ of finite index in
+$K_{UW}$. Prescribe moments of degrees less
+than $s$ on finitely many $H$-cosets in $\Lambda_U$,
+using coordinates of $x-y$ in $N_{UW}$ where
+$y=P_Wx$. There is a representative supported
+within fixed distance of the respective points
+$y$. Its coefficients are bounded by a fixed
+multiple of the maximum absolute moment prescribed
+on their own coset. If the metric is rational,
+use rational coordinates throughout. Then the
+representative is obtained by rational linear
+combinations with a common bounded denominator.
+\end{lemma}
+
+\begin{proof}
+Each coset in its real fiber lies over $y$ as
+$y+v+H$, with $v$ in a fixed bounded fundamental
+parallelepiped of $H$. In a basis of $H$ take
+the grid of points $v+(j_1,\ldots,j_c)$,
+$0\le j_i<s$, with $c=\rank H$. Evaluation
+on this grid is injective on the required
+polynomials by one-variable interpolation in
+each coordinate. Its transpose is onto the
+space of moment vectors. A right inverse at
+$v=0$ gives one for general $v$ by polynomial
+translation. The translation matrices are
+uniformly bounded. In the rational case the
+projections have rational matrices in fixed
+lattice bases, so the possible bounded offsets
+belong to a fixed discrete group and form a
+finite set. This gives the denominator bound.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Division with control of the support}\label{sec:division}
+
+Fix a Euclidean norm on $L_\R$. For a polynomial
+$f$ put $\kesup f=\{x:f_x\ne0\}$.
+A binomial in this section means $[u]-1$ with
+$u\in L$. We use ordinary ideal operations,
+including the colon $J:b=\{f:bf\in J\}$.
+
+\begin{proposition}\label{prop:divide}
+Fix a finite list of binomials and an ideal
+$J\subseteq\Q[L]$ formed from their principal
+ideals, zero and the unit ideal by finite sums,
+products, intersections and colons by listed
+binomials. Fix rational generators $g_1,\ldots,g_l$
+of $J$. There is a constant $C$ such that
+every $f$ in the extension of $J$ to $\R[L]$,
+supported in the ball of radius $R\ge1$, admits
+\[
+                        f=\sum_i g_i h_i
+\]
+with
+\begin{align}
+  \kesup h_i&\subseteq
+      \keco(\kesup f)+\{z:\|z\|\le C\},\label{eq:support}\\
+ |(h_i)_y|&\le C(1+R)^C
+              \max_{\|x\|\ge\|y\|-C}|f_x| .\label{eq:radial}
+\end{align}
+An empty maximum is zero. If all $f_x$ lie in
+$D^{-1}\Z$, the coefficients of all $h_i$
+can be taken in $(D D_0)^{-1}\Z$ for a fixed
+positive integer $D_0$.
+\end{proposition}
+
+The second assertion is stronger than a bound
+by the largest coefficient of $f$. It prevents
+a central error from being multiplied by the
+reciprocal of a very small boundary mass.
+
+\begin{proof}[Reduction to terminal ideals]
+The estimates are stable under fixed changes of
+generators. Indeed these amount to multiplication
+by fixed Laurent polynomials and addition. They
+are also stable under finitely many successive
+uses of the estimates. The outward distances
+add, the polynomial factors multiply, and the
+denominator bounds multiply.
+
+Suppose a listed binomial $b$ represents a
+nonzero zero divisor modulo $J$. The ideals
+$J+(b)$ and $J:b$ both strictly contain $J$.
+Assume the result for these ideals. Divide
+$f$ first by the generators $g_1,\ldots,g_l,b$
+of $J+(b)$. The coefficient of $b$ belongs to
+$J:b$ after extending scalars, since all the
+other terms belong to $J$. Divide that coefficient
+by fixed generators of $J:b$. Their products
+with $b$ are fixed elements of $J$, so we may
+rewrite them in the original generators. The
+bounds follow. Extension of scalars commutes
+with these ideal operations by flatness.
+
+This is Noetherian induction on ideals. It
+remains to prove the statement for a proper
+ideal $J$ for which every listed binomial lies
+in $J$ or is a non-zero-divisor modulo $J$.
+The unit ideal needs no argument.
+\end{proof}
+
+\paragraph{Description of a terminal ideal.}
+Let $H\subseteq L$ be generated by the $u$ whose
+listed binomials belong to $J$. Let $b$ be
+the product of the other listed binomials,
+with empty product one. Then
+\begin{equation}\label{eq:terminal}
+                  J=I_H:b^\infty
+        :=\{f:b^a f\in I_H\text{ for some }a\ge0\}.
+\end{equation}
+To verify this, invert $b$. Every operation
+in the fixed expression for $J$ can now be
+performed over $\Q[H]$ and then extended.
+A binomial inverted in the localization gives
+the unit ideal, and a colon by it has no effect.
+The ring $\Q[L][1/b]$ is flat over $\Q[H]$
+because the group ring was free over $\Q[H]$
+before localization. Hence the extension
+commutes with the sums, products, intersections
+and colons in the expression. We may add the
+augmentation ideal of $\Q[H]$ to the resulting
+ideal there, as its extension already lies in
+the localized $J$. The augmentation ideal is
+maximal. The unit ideal is impossible since
+multiplication by $b$ is injective on the
+nonzero quotient by $J$. Thus the localized
+$J$ equals the localized $I_H$. Contracting
+back gives \eqref{eq:terminal}.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:divide}]
+Write $L/H$ as the sum of its finite torsion
+group $A$ and a free group $B$. Modulo $I_H$
+we are in $\Q[A][B]$. Each binomial factor
+of $b$ with nonzero free exponent acts injectively.
+To see this choose a real linear functional
+positive on that exponent and examine a largest
+exponent of a nonzero polynomial. Its coefficient
+is multiplied by a unit of $\Q[A]$. Thus only
+the torsion factors matter in \eqref{eq:terminal}.
+If $b_0$ is their product in $\Q[A]$, the space
+\[
+           D_A=\bigcup_{j\ge0}\ker(b_0^j:\Q[A]\to\Q[A])
+\]
+is a fixed rational vector subspace. Membership
+in $J$ amounts to having the coefficient at
+each $B$-exponent in $D_A$. The description
+extends unchanged by real scalar extension.
+
+We give a division procedure for this description.
+For each occupied coset of the saturation
+$\bar H=(\R H)\cap L$ choose a support point
+$x_0$ of smallest norm in that coset. Fix
+representatives $u_a$ of $\bar H/H=A$ in
+$\bar H$. Within the coset move every term $f_x[x]$
+to $f_x[x_0+u_a]$ with $x-x_0\equiv u_a\bmod H$.
+The change is a sum of basis differences of $H$
+times monomials with coefficients $\pm f_x$.
+We may use a path of $O(1+R)$ basis steps
+within bounded distance of the straight segment.
+For example, parametrize the segment in basis
+coordinates and take each step when its coordinate
+crosses the next integer, in any order at ties.
+
+Every path lies within bounded distance of the
+convex hull of the input support. Moreover every
+point on the path from $x$ has norm at most
+$\|x\|+O(1)$ by the choice of $x_0$. The remaining
+cluster at $x_0$ is a translate of a polynomial
+on the fixed representatives with coefficient
+vector in $D_A$. Here translating by a torsion
+element preserves $D_A$. Express it in a fixed
+rational basis of $D_A$, lifted to polynomials
+on the $u_a$. These lifts and the basis differences
+of $H$ belong to $J$. Rewrite them once in the
+given generators of $J$.
+
+The number of possible input points is polynomial
+in $1+R$. The paths use only integer additions
+and subtractions. All other linear combinations
+use fixed rational matrices. This proves both
+estimates and the fixed denominator bound.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{An ideal containment for successive steps}\label{sec:contain}
+
+\begin{lemma}\label{lem:contain}
+For fixed ideals $I,J_1,\ldots,J_t$ in a
+Noetherian ring and $q\ge1$ there is $s\ge q$
+such that
+\begin{equation}\label{eq:contain}
+           \bigcap_{i=1}^t (I+J_i)^s
+                         \ \subseteq\ I^q+\prod_{i=1}^t J_i^q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the quotient by $I^q$ the image of
+$(I+J_i)^s$ is contained in the $(s-q+1)$st
+power of the image of $J_i$. It suffices to
+show that the intersection of sufficiently high
+powers of a finite list of ideals is contained
+in the product of their $q$th powers.
+Induct on the length of the list. With $P$
+the product of the first $t-1$ required powers,
+the Artin--Rees lemma gives
+$P\cap J_t^a\subseteq J_t^q P$ for large $a$.
+For completeness, $\bigoplus_{a\ge0}(P\cap J_t^a)z^a$
+is a homogeneous ideal in the Noetherian ring
+$\bigoplus_{a\ge0}J_t^a z^a$. Taking $a$ at
+least $q$ more than the maximum generator degree
+gives the inclusion. Apply the induction
+hypothesis to reach $P$ first.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Choosing finite periods before assigning masses}\label{sec:periods}
+
+For every strict inclusion $W\subseteq U$ in
+$\keS$ we will use periods
+$H_{UW}=m_{UW}K_{UW}$ with $M\mid m_{UW}$.
+The same period need not work at every inclusion.
+For two distinct proper subspaces $W,V$ of $U$
+in the list put $J=W\cap V$ and
+\[
+                        H=H_{UW}+H_{UV}.
+\]
+It is a finite-index subgroup of $K_{UJ}$,
+since $N_{UW}+N_{UV}=N_{UJ}$.
+Choose the periods to satisfy
+\begin{equation}\label{eq:periods}
+ H_{UJ}\subseteq H,\qquad
+ H_{WJ}\subseteq P_W H\quad(J\subsetneq W),\qquad
+ H_{VJ}\subseteq P_V H\quad(J\subsetneq V).
+\end{equation}
+This is possible. Process $U$ by decreasing
+dimension and, within $U$, process its targets
+by decreasing dimension. If $J$ is one of the
+two original targets, the first inclusion is
+automatic. Otherwise it asks for a multiple
+of a lattice to lie in a known subgroup of
+finite index. The same is true of the two
+other conditions at the later stage, since
+$P_W K_{UJ}=K_{WJ}$ and $P_V K_{UJ}=K_{VJ}$.
+Finitely many such requirements can be met
+by a common multiple.
+
+For fixed $U$ use the group algebra on
+$\Lambda_U$ and let $I_W=I_{H_{UW}}$.
+Suppose the probability laws on all smaller
+spaces have already been constructed. The
+\emph{desired jet} at $W$ through degree $s-1$
+is the following prescription on each
+$H_{UW}$-coset above $y\in\Lambda_W$. Its
+sum against $P(x-y)$ should be
+\begin{equation}\label{eq:targetjet}
+       \frac{\mu_W(y)}{[K_{UW}:H_{UW}]}
+                        \keE[P(T G_{N_{UW}})]
+                       \qquad(\deg P<s).
+\end{equation}
+It is a class modulo $I_W^s$ by
+Lemmas~\ref{lem:jets} and \ref{lem:representative}.
+For $s=1$ the prescription specifies the masses
+alone.
+
+\begin{lemma}\label{lem:agree}
+If the smaller laws satisfy \eqref{eq:targetjet}
+for all their own strict inclusions through
+degree $s-1$, then at $W,V$ the two desired
+jets agree modulo $(I_W+I_V)^s$.
+\end{lemma}
+
+\begin{proof}
+Compute the $W$ prescription on a coset of
+$H$ above $z\in\Lambda_J$. Projection maps
+this coset onto one coset of $P_W H$ over $z$.
+For each projected point $y$ in it, the
+intersection with the fiber at $y$ consists of
+$[H\cap K_{UW}:H_{UW}]$ cosets of $H_{UW}$.
+Thus the aggregate factor on the $U$ to $W$
+step is $1/[K_{UW}:H\cap K_{UW}]$. On the
+$W$ to $J$ step the factor is
+$1/[K_{WJ}:P_WH]$ by \eqref{eq:periods}, or
+one for $W=J$. The product is $1/[K_{UJ}:H]$
+by the exact sequence with projection $P_W$.
+
+Now $x-z=(x-y)+(y-z)$ in the orthogonal sum
+$N_{UW}\oplus N_{WJ}$. Expand any polynomial
+of degree less than $s$ into products on these
+two spaces. Equation~\eqref{eq:targetjet}
+first integrates the first factor against its
+Gaussian. Summing over the projected coset
+integrates the second in the same way. The
+result is the Gaussian moment on $N_{UJ}$
+times $\mu_J(z)/[K_{UJ}:H]$. Interchanging
+$W,V$ gives the same answer. Use
+$I_W+I_V=I_H$ and Lemma~\ref{lem:jets}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Lifting the prescriptions together}\label{sec:lifting}
+
+For each $U$ fix a required power $q_U\ge k+1$
+so that all jets from $U$ to smaller spaces
+will be correct through degree $q_U-1$.
+To explain the choice, list the proper targets
+of $U$ as $W_1,\ldots,W_t$ in increasing
+dimension. Write $I_i=I_{W_i}$. Start at
+$s_t=q_U$ and choose a nonincreasing sequence
+$s_0,\ldots,s_t$ backwards, with
+\begin{equation}\label{eq:stages}
+     \bigcap_{j<i}(I_i+I_j)^{s_{i-1}}
+                 \subseteq I_i^{s_i}+\prod_{j<i} I_j^{s_i}
+                 \qquad(1\le i\le t).
+\end{equation}
+Use Lemma~\ref{lem:contain}, with empty
+intersection and product both the unit ideal.
+Require $q_W\ge s_0$ for every proper $W$
+below $U$. Processing $U$ by decreasing dimension
+makes all requests finite. The construction of
+the laws will use the reverse order.
+
+Here is a single correction step. Let $F$ be
+any finite signed measure on $\Lambda_U$ with
+the desired jets at $W_j$, $j<i$, through
+degree $s_{i-1}-1$. At $W_i$, compute its
+discrepancy from the desired values
+\eqref{eq:targetjet}, taking desired minus
+actual, through degree $s_i-1$. Lift that
+discrepancy by Lemma~\ref{lem:representative}
+to a polynomial $D$ supported within bounded
+distance of the projected positions.
+Then
+\begin{equation}\label{eq:member}
+                     D\in I_i^{s_i}+\prod_{j<i} I_j^{s_i}.
+\end{equation}
+Indeed, for membership only, choose a
+representative of the desired jet at $W_i$
+through the \emph{higher} degree $s_{i-1}-1$.
+Subtract $F$. By Lemma~\ref{lem:agree} the
+difference belongs to the left side of
+\eqref{eq:stages}. It agrees with $D$ modulo
+$I_i^{s_i}$, proving \eqref{eq:member}.
+
+Use Proposition~\ref{prop:divide} with the two
+lists of generators on the right of
+\eqref{eq:member}. Retain only the part $D'$
+coming from the product ideal. The new measure
+$F+D'$ satisfies the jets through degree
+$s_i-1$ for every $j\le i$. The new information
+at $i$ holds because $D-D'\in I_i^{s_i}$.
+The old information is unchanged to that order
+because $D'\in I_j^{s_i}$ for $j<i$.
+Importantly $D'$ satisfies
+\eqref{eq:support}--\eqref{eq:radial} with
+input $D$, up to fixed constants. Only the
+discrepancy at the lower order has been used
+to estimate its size.
+
+At the end we have a signed solution of all
+the linear equations. To obtain positivity
+we next specify the initial $F$ and locate
+the support of each correction.
+
+\Needspace{8\baselineskip}
+\ntitle{Cutoffs for the different projections}\label{sec:geometry}
+
+Write $d=\dim E$. For small positive
+$\eta_0,\ldots,\eta_d$ put
+$r_j=\sqrt{1-\eta_j}$ and $r_W=r_{\dim W}$,
+using the subspace as subscript when convenient.
+For $R>0$ define a closed convex set in $U$ by
+\begin{equation}\label{eq:cutoff}
+      B_U(R)=\{x\in U:\|P_Wx\|\le r_W R
+                              \text{ for all }W\in\keS,\ W\subseteq U\}.
+\end{equation}
+The constraint for $U$ itself is included.
+In particular $P_W B_U(R)\subseteq B_W(R)$.
+
+The angles in a finite arrangement give a
+constant $0<c\le1$ such that, if $W\not\subseteq V$,
+$J=W\cap V$ and $y\in W$, then
+\begin{equation}\label{eq:angle}
+                  \|(1-P_V)y\|\ge c\|(1-P_J)y\|.
+\end{equation}
+Indeed $1-P_V$ is injective on $W\cap J^\perp$.
+Take $\eta_0<1/4$ and
+$0<\eta_{j+1}<c^2\eta_j/10^4$. The numerical
+separation will also be useful at the boundary.
+
+\begin{lemma}\label{lem:room}
+For $W\subsetneq U$ and $y\in B_W(R)$,
+\[
+   y+\{v\in N_{UW}:\|v\|\le c_0 R\}\subseteq B_U(R)
+\]
+for a constant $c_0>0$ independent of $R,W,U,y$.
+\end{lemma}
+
+\begin{proof}
+Constraints for $V\subseteq W$ do not change
+when adding a vector of $N_{UW}$. For
+$W\subsetneq V$ the difference $r_V-r_W$
+is positive. If $V,W$ are incomparable,
+\eqref{eq:angle} gives
+\[
+  \|P_V y\|^2
+       \le (1-c^2)\|y\|^2+c^2\|P_J y\|^2
+       \le (1-c^2\eta_{\dim J})R^2.
+\]
+Since $\dim J<\dim V$, this leaves positive
+room inside $r_V R$. Take the minimum over the
+finitely many pairs.
+\end{proof}
+
+We will also need the direction of motion near
+a face. In the following statements, bounded
+errors in the cutoff radii are allowed. The
+constants in those errors are fixed before
+taking $R$ large.
+
+\begin{lemma}\label{lem:face}
+Let $W$ be a nonzero proper member below $U$.
+Suppose $x$ satisfies all inequalities in
+\eqref{eq:cutoff} up to bounded additive errors
+and $y=P_Wx$ satisfies $\|y\|\ge r_W R$.
+Put $\eta=\eta_{\dim W}$. For $V\subseteq U$
+not containing $W$ we have, for sufficiently
+large $R$,
+\begin{equation}\label{eq:far}
+               \|(1-P_V)y\|\ge 20\sqrt\eta\,R .
+\end{equation}
+For $Z\subseteq U$ of dimension at least $\dim W$
+with $\|P_Zx\|\ge r_Z R-O(1)$ we have
+\begin{equation}\label{eq:near}
+                       \|P_Zx-y\|\le 4\sqrt\eta\,R .
+\end{equation}
+Here and below the subspaces in these assertions
+are members of $\keS$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:angle} the squared length of
+$(1-P_J)y$ is at least
+$(\eta_{\dim J}-\eta)R^2-O(R)$, giving
+\eqref{eq:far}. For \eqref{eq:near}, both
+$\|x-P_Zx\|^2$ and $\|x-y\|^2$ are at most
+$\eta R^2+O(R)$ by orthogonality.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The initial Gaussian sum}\label{sec:initial}
+
+Take $T>2$, fix a large $B>0$ to be chosen,
+and set
+\[
+ R=T\sqrt{B\log T},\qquad
+ g_U(x)=\kevol(\Lambda_U)(2\pi T^2)^{-\dim U/2}
+                                      e^{-\|x\|^2/(2T^2)}.
+\]
+Use as an initial finite signed measure on
+$\Lambda_U$ the values $g_U(x)$ on $B_U(R)$
+and zero outside. We will allow a further
+rounding in Section~\ref{sec:denominators}.
+For $U=0$ the mass at zero is exactly one.
+
+\begin{lemma}\label{lem:initial}
+Take any of the fixed periods $H_{UW}$ and
+one of its cosets over $y\in\Lambda_W\cap B_W(R)$.
+The initial measure summed on this coset against
+any fixed monomial $P(x-y)$ gives
+\begin{equation}\label{eq:approx}
+ \frac{g_W(y)}{[K_{UW}:H_{UW}]}\keE[P(TG_{N_{UW}})]
+           +O\!\left(g_W(y) T^{C_1-c_1 B}\right),
+\end{equation}
+where $c_1>0,C_1$ can be chosen independently
+of $B$ for the finite collection of moments
+needed in Section~\ref{sec:lifting}. The bound
+holds uniformly in $y$ and the coset for large
+$T$. Above $y\notin B_W(R)$ the initial sum
+is zero.
+\end{lemma}
+
+\begin{proof}
+Write $N=N_{UW}$, $H=H_{UW}$, $K=K_{UW}$.
+By a basis adapted to the projection and
+orthogonal volume in the quotient,
+\begin{equation}\label{eq:cov}
+               \kevol(\Lambda_U)=
+                     \kevol(K)\kevol(\Lambda_W).
+\end{equation}
+First sum over the entire coset. After removing
+$g_W(y)$ the sum becomes
+\[
+ \kevol(K)\sum_{z\in v+H}
+       P(z)(2\pi T^2)^{-\dim N/2} e^{-\|z\|^2/(2T^2)}
+\]
+for a translate $v+H$ in $N$. By Poisson
+summation the zero Fourier coefficient gives
+the stated Gaussian moment times
+$\kevol(K)/\kevol(H)$. All other terms together
+are $O(e^{-c_2 T^2})$, uniformly in the translate.
+Indeed the Fourier transform with characters
+$e^{2\pi i\langle \xi,z\rangle}$ is obtained by
+fixed differentiation of $e^{-2\pi^2 T^2\|\xi\|^2}$.
+The nonzero dual lattice vectors have a positive
+minimum length. The remaining polynomial factors
+are absorbed by decreasing $c_2$.
+
+By Lemma~\ref{lem:room}, omitted terms have
+$\|z\|\ge c_0 R$. Extract
+$e^{-c_0^2R^2/(4T^2)}$ and bound the remaining
+Gaussian sum with the absolute monomial by a
+fixed power of $T$, for example by counting
+lattice points in unit shells. This proves
+\eqref{eq:approx}. The last assertion follows
+from the projection inclusion after
+\eqref{eq:cutoff}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping the correction small}\label{sec:errors}
+
+Use the weighted supremum norm
+\[
+           \|F\|_{T,U}=\sup_{x\in\Lambda_U}
+                                      \frac{|F_x|}{g_U(x)}
+\]
+on finite sums. Denote the truncated initial
+measure by $F_U^0$. We record two consequences
+of the estimates already proved.
+
+\begin{lemma}\label{lem:size}
+Suppose all smaller laws $\mu_W$ are supported
+in $B_W(R)$. Start the procedure in
+Section~\ref{sec:lifting} from $F_U^0$, possibly
+changed inside $B_U(R)$ by a term of weighted
+norm at most $e$. Its signed output $F$ has
+support in a fixed bounded enlargement of
+$B_U(R)$ and satisfies
+\begin{equation}\label{eq:size}
+  \|F-F_U^0\|_{T,U}
+        \le O(T^{C_2})\left(e+T^{-c_1 B}
+                          +\max_{W\subsetneq U}
+                              \|\mu_W-F_W^0\|_{T,W}\right)
+\end{equation}
+where $C_2$ is independent of $B$. In particular
+the output has no points outside the outer
+ball of radius $r_U R$ when $T$ is large.
+\end{lemma}
+
+\begin{proof}
+Assume inductively that the current signed sum
+is supported in a bounded enlargement of $B_U(R)$.
+On computing a discrepancy at $W$, its projected
+positions lie in a bounded enlargement of $B_W(R)$.
+Lemma~\ref{lem:representative} keeps them within
+a further fixed distance. Proposition~\ref{prop:divide}
+takes only a convex hull and another fixed
+enlargement, including the final multiplication
+by generators. Since $B_W(R)$ is convex and is
+contained in $B_U(R)$ by Lemma~\ref{lem:room},
+the assertion on support follows. In fact each
+correction is supported within bounded distance
+of some $B_W(R)$ for proper $W$, with
+$r_W<r_U$. This proves the final statement.
+
+For a signed perturbation $D$ of the current
+measure, a coset moment above $y$ changes by
+at most a fixed power of $T$ times
+$g_W(y)\|D\|_{T,U}$. Indeed $\|x\|\ge\|y\|$
+under the projection, monomials have at most
+polynomial growth there, and the number of
+points is polynomial in $T$. For fixed $B$ one
+can use $R\le T^2$ for large $T$ throughout.
+A change of the prescribed $\mu_W(y)$ has
+the same polynomial control by
+\eqref{eq:targetjet}.
+
+Combining these observations with
+Lemma~\ref{lem:initial} bounds the discrepancy
+relative to $g_W(y)$. Passing from that weight
+to $g_U$ within bounded distance of $y$ costs
+at most a fixed power of $T$. For the subsequent
+division, \eqref{eq:radial} uses coefficients at
+radius at least the output radius minus a constant.
+For such points the ratio of the input Gaussian
+to the output Gaussian is at most
+$\exp(O((R+1)/T^2))=O(1)$. Thus each step loses
+only a polynomial factor in weighted norm.
+Iterate a fixed number of times to obtain
+\eqref{eq:size}.
+\end{proof}
+
+A small signed error at points where the initial
+measure is \emph{zero} may still be negative.
+The next step removes precisely these points
+without changing any of the prescribed equations.
+
+\Needspace{8\baselineskip}
+\ntitle{An inward correction on entire fibers}\label{sec:inward}
+
+\begin{lemma}\label{lem:inward}
+Suppose $F$ is the signed solution of
+Lemma~\ref{lem:size}. One can replace it by
+a signed solution $\widetilde F$ supported in
+$B_U(R)$ with
+\[
+           \|\widetilde F-F_U^0\|_{T,U}
+                 \le O(T^{C_3})\|F-F_U^0\|_{T,U}
+\]
+for a fixed power $C_3$ independent of $B$.
+The operation only uses integral linear
+combinations of the coefficients.
+\end{lemma}
+
+\begin{proof}
+The outer cutoff is already respected. Process
+the nonzero proper $W$ in decreasing dimension.
+At the current stage all inequalities defining
+$B_U(R)$ hold up to bounded additive errors,
+and those already processed hold exactly.
+Consider a position $y$ with $\|y\|>r_W R$
+and take the whole slice
+\[
+                     D_y=\sum_{P_W x=y} F_x[x],
+\]
+where $F$ now denotes the current sum. It is
+enough to treat nonzero slices.
+
+For each proper $V$ containing $W$ we have
+$D_y\in I_V^{q_U}$. Indeed each $H_{UV}$-coset
+in that slice lies above some $z=P_Vx$ with
+$P_Wz=y$. Such a $z$ is outside $B_V(R)$.
+The prescribed moments are all zero there.
+Every coset for this $V$ lies entirely in or
+entirely out of the slice, as $P_W P_V=P_W$.
+
+For each other proper $V$, including zero, take
+a step $h_V\in H_{UV}$ as specified below. Replace
+the slice by adding to the full sum the correction
+\begin{equation}\label{eq:push}
+             -D_y\prod_{V\not\supseteq W}
+                                (1-[h_V])^{q_U},
+\end{equation}
+where the product uses the proper listed targets
+of $U$. This changes none of the required
+jets. For $V$ containing $W$ this follows from
+the assertion about $D_y$ and the ideal property.
+For the other $V$ one whole factor already
+belongs to the required ideal. The constant
+term of the displayed product will remove the
+slice itself.
+
+\paragraph{Choice of the steps.}
+Write $\eta=\eta_{\dim W}$ and $n_V=(1-P_V)y$.
+By \eqref{eq:far}, $\|n_V\|\ge20\sqrt\eta\,R$.
+Take $h_V$ within bounded distance of
+$-L n_V/\|n_V\|$, for a large fixed $L$.
+This is possible since $H_{UV}$ is a full
+lattice in $U\cap V^\perp$. The error is bounded
+independently of $L,R,y$.
+
+If $Z=W$ or a previously processed constraint
+is within bounded distance of its boundary, use
+\eqref{eq:near} to obtain
+\[
+  \langle P_Zx,h_V\rangle
+       \le -L\big(\|n_V\|-4\sqrt\eta\,R\big)+O(R)
+       \le - 8 L\sqrt\eta\,R
+\]
+for a sufficiently large $L$. This holds
+simultaneously for all $x$ of the slice and
+also for $Z=U$ near its boundary. In the first
+term we used $\langle y,n_V\rangle=\|n_V\|^2$.
+The bounded errors in \eqref{eq:near} may
+depend on $L$, since $L$ is fixed before $R$
+grows.
+
+Every nonempty sum $h$ of these steps with
+multiplicities at most $q_U$ has bounded length.
+In
+\[
+       \|P_Z(x+h)\|^2-\|P_Zx\|^2
+             =2\langle P_Zx,h\rangle+\|P_Zh\|^2
+\]
+the first term is at most $-16 L\sqrt\eta\,R$
+near the boundary. Choose $L$ large enough to
+overcome the fixed current overrun of the
+$W$ cutoff in squared norm, which is $O(R)$.
+Then take $R$ sufficiently large. It follows
+that every moved point is strictly inside the
+$W$ cutoff and respects all earlier cutoffs.
+For these earlier ones the near-boundary test
+need only include points within the maximum
+possible shift length. More distant points
+cannot cross their boundary.
+
+Use \eqref{eq:push} for all offending slices
+of this $W$ simultaneously. No remaining
+offending point can be created. The unprocessed
+constraints still hold up to fixed additive
+errors. This proves the support assertion by
+induction over the faces.
+
+\paragraph{Size.}
+All the points of each removed slice were
+outside $B_U(R)$, so their mass came entirely
+from the error relative to $F_U^0$. The coefficients
+in \eqref{eq:push} are bounded integers, and
+the translations have bounded length. Hence
+Gaussian weights at the old and new points are
+within bounded factors. Summing over at most
+polynomially many points and repeating for a
+fixed number of faces gives the estimate.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Positivity and the number of records}\label{sec:denominators}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use the periods and orders of
+Sections~\ref{sec:periods}--\ref{sec:lifting}.
+Begin at zero with mass one. At each subsequent
+$U$ start with the truncated sum, impose the
+linear moment equations and use
+Lemma~\ref{lem:inward}. The resulting masses
+satisfy all prescriptions through degree $q_U-1$.
+This includes the correct total mass one, by
+the target zero. The same construction may
+start with the rounded masses described below.
+
+By the two preceding lemmas and induction over
+the finite set of dimensions, the final weighted
+norm of the error at every $U$ is at most
+\begin{equation}\label{eq:total}
+            O(T^{C_4})\big(e+T^{-c_1B}\big),
+\end{equation}
+where $e$ bounds the initial rounding errors in
+weighted norm at all stages. The exponent $C_4$
+is independent of $B$. Fix $B$ large enough that
+$C_4-c_1B<-a-1$. With no rounding, or with
+$e\le T^{-C_4-a-1}$, the error is less than
+half the initial Gaussian weight on the entire
+cutoff for large $T$. Outside, the output is
+zero. This gives positivity and \eqref{eq:local}.
+The support statement follows since $B_U(R)$
+contains the Euclidean ball of radius $r_0 R$
+in $U$ and lies in the ball of radius $R$.
+All the distributions are the marginals of the
+one on $\Lambda$ by the constant terms of the
+prescriptions. Summation over the finer classes
+of $H_{UW}$ gives (i) at the common modulus $M$.
+
+Suppose now the metric is rational in a lattice
+basis. Orthogonal projections along rational
+kernels have rational matrices in rational
+coordinates. In particular all the normal
+Gaussian moment tensors have rational entries
+at $T=1$, since their covariance matrices are
+inverse Gram matrices in the indicated bases
+and the moments are given by pairings of
+covariances. At integral $T$ each homogeneous
+moment is multiplied by an integer power of $T$.
+
+The smallest initial weight inside any cutoff
+is at least a constant times $T^{-d-B/2}$.
+Round the initial coefficients inside to multiples
+of $T^{-D}$ for a fixed sufficiently large
+integer $D$. This achieves the required bound
+on $e$. We claim that all subsequent coefficients
+belong to $(D_1 T^D)^{-1}\Z$ for some fixed
+integer $D_1$. Computing each moment sum uses
+rational polynomials of bounded degree with
+fixed denominators on the lattices. The periods
+and the denominators of the Gaussian moments
+are fixed. Lemma~\ref{lem:representative}
+and Proposition~\ref{prop:divide} give the same
+control for each correction. The inward moves
+cost no denominators. A fixed number of stages
+therefore proves the claim. Repeating each
+record according to its mass times $D_1T^D$
+gives the uniform multiset.
+\end{proof}
+
+\begin{corollary}\label{cor:rational}
+For $k\ge2$ and integral $T$, rationality of the
+metric is necessary for a realization by a
+uniform finite multiset.
+\end{corollary}
+
+\begin{proof}
+Use $U=E,W=0$ and sum over residues. The
+second moment in an integral basis equals
+$T^2$ times the inverse Gram matrix and is
+rational for a uniform finite multiset.
+\end{proof}
+
+The constants in the construction depend on
+the actual subspaces and periods. In particular
+the polynomial assertion for fixed data does
+not supply a polynomial in the dimension or a
+uniform estimate for a growing list of observations.
+
+\Needspace{8\baselineskip}
+\ntitle{An exact example on three integral coordinates}\label{sec:table}
+
+Take $\Lambda=\{(x,y,z)\in\Z^3:x+y+z=0\}$
+with the metric from $\R^3$. Observe each
+coordinate separately. Use $M=2$, $k=2$,
+$T=\sqrt3$. We give the multiplicity at each
+of $127$ distinct points. For row $i$ and
+column $j$ the entry applies to
+\emph{each distinct} permutation and overall
+sign of $(i,-j,j-i)$. These orbits are disjoint.
+The last column, for verification, is the mass
+in counts at $x=i$ and $y$ even.
+\[
+\begin{array}{c|rrrr|r}
+ i\backslash j &0&1&2&3&\#\\ \hline
+ 0&34752&&&&54656\\
+ 1&25632&&&&43264\\
+ 2&9855&13640&&&20960\\
+ 3&1690&3570&&&5760\\
+ 4&96&390&610&&832\\
+ 5&6&26&90&&128\\
+ 6&1&6&15&20&32
+\end{array}
+\]
+
+Here are direct checks. For each fixed $x=i$
+sum the multiplicities with $z=-i-y$ separately
+over even and odd $y$, multiplying successively
+by $1,y-z,(y-z)^2$. In each parity the three
+answers are the last column times $(1,0,6)$.
+For example at $i=6$ the weights in order of
+$y=-6,\ldots,0$ are $1,6,15,20,15,6,1$.
+Thus the least mean is $(i,-i/2,-i/2)$,
+and the variance in the unit normal direction
+$(0,1,-1)/\sqrt2$ is three, including at the
+last observed position. Symmetry gives every
+coordinate. For each choice of parities of
+$x,y$, the six sums with multipliers
+$1,x,y,x^2,xy,y^2$ are
+\[
+           98304\,(1,0,0,2,-1,2).
+\]
+These are the moments of the Gaussian of
+covariance three times orthogonal projection
+to the plane, with equal masses on the four
+classes. This verifies all of (i) of
+Theorem~\ref{th:main} for the three coordinate
+observations and their intersections. Their
+pairwise joint observations determine the
+whole record.
+
+\paragraph{Adding independent copies.}
+More generally, on the same lattice and list
+suppose two independent laws have property
+\textup{(i)} at scales $T_1,T_2$ with the
+same $k,M$. Their sum has it at scale
+$\sqrt{T_1^2+T_2^2}$. Indeed first keep both
+observed values. The sum of the compatible
+uniform classes is uniform on the sum fiber.
+For every pair of classes with a given sum,
+the independent centered moments of the sum
+are those of the sum of independent Gaussians.
+The answers depend only on the sum of the
+two observed values, so averaging over their
+decompositions proves the claim. In particular
+the displayed example gives exact laws at
+all scales $\sqrt{3n}$ for positive integers $n$.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the degree from counts}\label{sec:mass}
+
+For an observation $A:E\to F$ put
+$U=(\ker A)^\perp$, $F_A=A E$ and $L_A=A\Lambda$.
+The restriction $A|_U$ identifies $\Lambda_U$
+with $L_A$. Transport the metric of $U$ to
+$F_A$ by this map. Thus the squared norm of
+$y$ is that of its least lift
+$s_A y=(A|_U)^{-1}y$. All these definitions
+are independent of any probability law.
+
+\begin{proposition}\label{prop:mass}
+Let $j=\rank L_A$ and
+$f(L_A)=\log\kevol(L_A)$ in this metric. In
+Theorem~\ref{th:main} we have
+\begin{align}
+  f(L_A)&=\lim_{T\to\infty}
+       \big(\log\keP(A X=0)+j\log(\sqrt{2\pi}\,T)\big),
+                                                   \label{eq:mass}\\
+  \|s_A y\|^2&=-2\lim_{\substack{T\to\infty\\T\in\Z}}
+       \log\frac{\keP(A X=T y)}{\keP(A X=0)}
+                                        \qquad(y\in L_A).
+                                                   \label{eq:mass2}
+\end{align}
+The limits can be taken with $T\equiv1\bmod M$,
+so the scaled labels retain their original
+residues. Both errors before taking the limit
+are $O(T^{-a})$ for each fixed $y$.
+\end{proposition}
+
+\begin{proof}
+Apply \eqref{eq:local} at zero and at $T s_A y$.
+Both positions are in the support for large
+integer $T$. The uniform relative error passes
+to logs with the same order.
+\end{proof}
+
+Polarization of \eqref{eq:mass2} recovers cross
+terms, using the same sample for $y,z,y+z$.
+If $k\ge1$, the least lift itself is already the
+exact conditional average of $X/T$ on $AX=Ty$,
+even on each compatible residue class.
+
+The determinant in \eqref{eq:mass} has the usual
+exact laws. In a short exact sequence with
+induced subspace and quotient metrics, $f$
+adds by \eqref{eq:cov}. Passage to a sublattice
+of finite index adds the log index. For two
+Euclidean lattices the Gram matrix of a tensor
+basis is the Kronecker product, hence
+\begin{equation}\label{eq:product}
+ f(L\otimes L')=(\rank L') f(L)+(\rank L) f(L').
+\end{equation}
+For two maps the tensor product of least lifts
+is the least lift on the product quotient.
+This follows by splitting each domain into its
+kernel and orthogonal complement. The image
+lattice is the tensor product of the image
+lattices, since the maps onto those lattices
+split integrally. Thus the count in
+\eqref{eq:mass} on a tensor lattice has precisely
+the degree \eqref{eq:product}. This statement
+does not identify the distribution of a random
+pure tensor with a Gaussian on the whole
+tensor product.
+
+\Needspace{8\baselineskip}
+\ntitle{Repeated conditional expectations}\label{sec:operators}
+
+Put $B=\Lambda/M\Lambda$ and $B_U=\Lambda_U/M\Lambda_U$,
+each with uniform probability. Denote the
+induced map $B\to B_U$ by $p_U$. For $d\ge0$
+let $\keH_d(E)$ be the real polynomials of
+degree at most $d$ on $E$, with inner product
+$\keE[P(G_E)Q(G_E)]$. For a Gaussian, conditioning
+on $P_U z$ acts on these polynomials by
+\[
+  (Q_U P)(z)=\keE[P(P_U z+G_{U^\perp})].
+\]
+This is an orthogonal projection. It preserves
+the degree bound by expansion in the two
+orthogonal summands. Let $F_U$ be the orthogonal
+projection of $L^2(B)$ onto functions of $p_U$.
+Thus $F_U$ averages over translates of
+$\ker p_U$.
+
+\begin{theorem}\label{th:operators}
+For $k\ge2d$ the linear map
+\begin{align*}
+ J_T:L^2(B)\otimes\keH_d(E)&\longrightarrow L^2(\mu_E),\\
+ f\otimes P&\longmapsto
+      \big[x\mapsto f(x\bmod M\Lambda)P(x/T)\big]
+\end{align*}
+is an isometry. For every $U\in\keS$, write
+$C_U$ for actual conditional expectation given
+$X_U$ on the finite sample. Then
+\begin{equation}\label{eq:intertwine}
+           C_U J_T=J_T(F_U\otimes Q_U).
+\end{equation}
+The same identity holds for any linear combination
+of ordered products of the $C_U$, with the
+corresponding combinations of products on
+the right. All these assertions hold exactly
+at the same finite $T$.
+\end{theorem}
+
+\begin{proof}
+For inner products use \eqref{eq:moments}
+with $W=0$ on $E$, on each class of $B$.
+For \eqref{eq:intertwine}, fix an occupied
+$X_U=y$. The classes $b\in B$ satisfying
+$p_U b=y\bmod M\Lambda_U$ are equally probable.
+In each such class the conditional average of
+$P(X/T)$ is the same number $(Q_U P)(y/T)$.
+This gives the identity on pure tensors.
+Iteration is valid because the image of $J_T$
+is invariant under each $C_U$.
+\end{proof}
+
+All factors in \eqref{eq:intertwine} are
+self-adjoint. Thus the image of $J_T$ and its
+orthogonal complement are invariant. Taking
+adjoints reverses the order of the factors.
+If $W\subseteq U$ then $C_W C_U=C_U C_W=C_W$.
+For incomparable observations the real factors
+can depend on the order. The finite factors always
+commute, by convolution on the abelian group $B$.
+
+Multiplication by any function on $B$ is also
+intertwined. For polynomial multipliers one uses
+the natural maps to the larger degree spaces,
+up to the selected degree bound. Hence residue
+conditions can be inserted between any two
+operations. Conditioning on a further nonempty
+finite event uses the usual division by its
+conditional probability on the values where
+that probability is positive.
+
+\Needspace{8\baselineskip}
+\ntitle{Exact restrictions and visible residues}\label{sec:visible}
+
+\paragraph{Holding an exact value.}
+Fix $Z\in\keS$ and $X_Z=z$ of positive mass.
+To use the observation $U$ on this fiber include
+$Z+U$ among the observations. Keeping $P_U X$
+after the restriction is exactly keeping
+$P_{Z+U}X$ there. Take the uniform residue
+space $p_Z^{-1}(z\bmod M\Lambda_Z)$ and the
+Gaussian variable in $Z^\perp$ for the centered
+argument $(X-z)/T$. The proof of
+Theorem~\ref{th:operators} applies verbatim,
+using \eqref{eq:moments} first for $Z$ and then
+for $Z+U$. The real projection on centered
+variables is now onto $(Z+U)\cap Z^\perp$.
+Further exact restrictions use sums in the same
+way. Thus the statements refer to the actual
+subsets selected by the successive restrictions.
+
+\paragraph{An observation with an ambient lattice.}
+Suppose $A\Lambda=L_A\subseteq D$ for a lattice $D$
+in the target of $A$. The finite observation in
+\eqref{eq:intertwine} retains $L_A/M L_A$. We call
+this the intrinsic residue. Reduction in $D/M D$
+can identify different intrinsic residues. Its
+kernel on the intrinsic group is
+\begin{equation}\label{eq:delta}
+ \Delta_A=(L_A\cap M D)/M L_A
+                  \ \simeq\ (D/L_A)[M].
+\end{equation}
+The last group consists of the elements killed
+by $M$. The isomorphism sends $M v$ to the class
+of $v$. Let $\bar F_A$ denote the projection to
+functions of the ambient residue, pulled back
+to $B$.
+
+\begin{corollary}\label{cor:ambient}
+Exact conditioning on $AX$ acts on all the
+tests in Theorem~\ref{th:operators} by
+$\bar F_A\otimes Q_U$ if and only if
+$\Delta_A=0$. On a finite function $f$ the two
+finite answers agree precisely when the function
+induced by $F_U f$ on $L_A/M L_A$ is constant
+on translates of $\Delta_A$.
+\end{corollary}
+
+\begin{proof}
+The ambient projection averages $F_U f$ once
+more over $\Delta_A$. All intrinsic classes occur,
+and all their indicator functions are allowed
+tests, already for $d=0$.
+\end{proof}
+
+For example, $A x=2x$ on $\Z$, $D=\Z$ and
+$M=2$ give the trivial ambient observation.
+Exact conditioning remembers the parity of $x$.
+If only the ambient answer is wanted, orthogonal
+projection in the sample onto the span of
+functions of the ambient residue times polynomials
+of degree at most $d$ in $AX/T$ realizes
+$\bar F_A\otimes Q_U$ on the test space. This
+follows by isometry. It is a different operation
+from conditioning on the exact integer whenever
+\eqref{eq:delta} is nonzero.
+
+\Needspace{8\baselineskip}
+\ntitle{Symmetric powers and ordered tensors}\label{sec:words}
+
+On $P(z)=\langle h,z\rangle$ formula
+\eqref{eq:intertwine} sends $h$ to $P_U h$.
+In particular the conditional mean of $X/T$
+given $AX$ is $s_A(AX/T)$. The action on
+higher powers is most easily described by
+the generating function
+\[
+  W_h(z)=\exp(\langle h,z\rangle-\|h\|^2/2).
+\]
+Use its formal Taylor series in $h$. The $m$th
+derivatives at zero are the Wick polynomials of
+degree $m$. The Gaussian identities
+\[
+ Q_U W_h=W_{P_U h},\qquad
+ \keE[W_h(G_E)W_b(G_E)]=\exp(\langle h,b\rangle)
+\]
+follow by completing the square. Differentiating
+shows that different degrees are orthogonal,
+and that the map from the symmetric tensors of
+degree $m$ to these polynomials multiplies the
+inner product by $m!$. Here the symmetric tensors
+have the norm of the invariant subspace of
+$E^{\otimes m}$. The leading homogeneous terms
+span all homogeneous polynomials of degree $m$,
+so these spaces for $0\le m\le d$ exhaust
+$\keH_d(E)$. The corresponding action is exactly
+$\keSym^m P_U$ on the sample. No exponential
+moment of the sample is being prescribed.
+
+For full ordered tensor powers take $m$ independent
+labeled copies of the finite sample. The isometry
+on linear functions in each copy gives the
+isometry
+\[
+ h_1\otimes\cdots\otimes h_m\ \longmapsto\
+    \prod_{i=1}^m\langle h_i,X^{(i)}/T\rangle
+\]
+from $E^{\otimes m}$. Conditioning on a list
+of observations, one per copy, acts by the
+tensor product of the projections. Repeated
+observations on the same copy act in the
+specified order. Permuting copies implements
+permutation of the factors.
+
+There is also a construction on an actual
+tensor lattice $\bigotimes_i\Lambda_i$. Apply
+Theorem~\ref{th:main} there, with the tensor
+metric, including all desired linear observations
+on that lattice. For a tensor product of maps the
+orthogonal projection on linear statistics is
+again $\bigotimes_i P_{U_i}$. This follows from
+the kernel splitting used in \eqref{eq:product}.
+Here linear observations involving several
+tensor directions at once are allowed, with no
+separation hypothesis. The residue space concerns
+the entire additive tensor lattice. Independent
+samples of the individual factors alone would
+not give its uniform measure by forming a pure
+tensor.
+
+\Needspace{8\baselineskip}
+\ntitle{Which finite tensor characters survive}\label{sec:chars}
+
+For an observation $A$ write $\Lambda^*=\keHom_\Z(\Lambda,\Z)$,
+and $D_A\subseteq\Lambda^*$ for the annihilator
+of $\ker A\cap\Lambda$. It is a direct summand,
+the pullback of $\keHom_\Z(L_A,\Z)$. We may
+complexify the function spaces. The character
+indexed by $\xi\in\Lambda^*$ is
+\[
+        x\longmapsto \exp(2\pi\mathrm i\,\xi(x)/M).
+\]
+Its finite conditional expectation is the
+character itself if $\xi\in D_A+M\Lambda^*$,
+and zero otherwise, by the character sum over
+the kernel.
+
+Here is the test on $\bigotimes_i\Lambda_i$
+for the observation $\bigotimes_i A_i$. Set
+$D_i=D_{A_i}$ and let $q_i:\Lambda_i^*\to
+\Lambda_i^*/D_i$ be the quotient map. For a
+character with an arbitrary tensor index $\xi$,
+the test modulo $p^h$ is that applying $q_i$
+in the $i$th factor alone gives zero modulo
+$p^h$ for every $i$. Indeed the annihilator is
+$\bigotimes_i D_i$ by the split surjections
+to the image lattices. Extend bases of the
+$D_i$ to bases of the dual lattices. The tests
+discard precisely the coordinates with a basis
+element outside some $D_i$.
+
+For a vector in a free abelian group, let
+$v_p$ be the largest exponent of $p$ dividing
+it, with $v_p(0)=+\infty$. For
+$\xi=\bigotimes_i \xi_i$ the test becomes
+\begin{equation}\label{eq:tensorchar}
+ v_p(q_i\xi_i)+\sum_{j\ne i}v_p(\xi_j)\ \ge h
+                           \qquad\text{for all }i.
+\end{equation}
+This follows by taking the smallest valuation
+among products of coordinates. It explains
+why testing each factor at depth $h$ separately
+can give the wrong answer. At depth two, a
+factor divisible by $p$ can lower the required
+depth in another factor by one. For a general
+modulus use every prime power dividing it.
+For ambient residues use the image of the dual
+of the ambient lattice after reduction, which
+can be smaller than the reduction of $D_A$,
+as in \eqref{eq:delta}.
+
+\Needspace{8\baselineskip}
+\ntitle{The degree of all integral relations}\label{sec:relations}
+
+Let $D_1,\ldots,D_m$ now be any rational
+subspaces of $E$. Set $D=\sum_i D_i$,
+$L_i=\Lambda\cap D_i$ and $L=\Lambda\cap D$.
+Use the induced metrics. The lattice of all
+integral relations among the $L_i$ is
+\[
+  R=\{(v_i)\in\bigoplus_i L_i:\ \textstyle\sum_i v_i=0\}
+\]
+with the restriction of the orthogonal sum metric.
+Write $\det'$ for the product of the positive
+eigenvalues of a positive semidefinite operator,
+with empty product one. Include the observations
+with kernels $D_i$ and $D$. Denote the actual
+conditional averages for the former by $C_i$.
+
+\begin{theorem}\label{th:relations}
+Let $H=L/\sum_i L_i$, a finite group. Then
+\begin{align}
+  f(R)={}&\sum_i f(L_i)-f(L)
+     +\tfrac12\log\det'\Big(\sum_i P_{D_i}\Big)
+     -\log|H|,                                   \label{eq:rel}\\
+  \ketr\big((C_1\cdots C_m)|_{L^2(B)}\big)
+       ={}& M^{\dim E-\dim D}|H/MH| .             \label{eq:trace}
+\end{align}
+Here $L^2(B)$ is embedded by $J_T$ with constant
+polynomial. On real linear statistics, $\sum_i
+(1-C_i)$ represents $\sum_i P_{D_i}$. Thus the
+two corrections in \eqref{eq:rel} are read from
+the same conditional averages on the original
+records. One modulus divisible by the exponent
+of $H$ suffices for the index.
+\end{theorem}
+
+\begin{proof}
+The addition map $S:\bigoplus_i D_i\to D$ has
+$S S^*=\sum_i P_{D_i}|_D$. Its restriction to
+the orthogonal complement of its kernel scales
+volume by $\sqrt{\det'( \sum_i P_{D_i})}$.
+The quotient lattice by $R$ has log covolume
+$\sum_i f(L_i)-f(R)$. Its image has log covolume
+$f(L)+\log |H|$. This proves \eqref{eq:rel}.
+
+By Theorem~\ref{th:operators} the finite factors
+average over the images of $L_i$ in $B$. Their
+product averages over the sum of those subgroups,
+since addition has fibers of equal size. The
+trace counts its cosets and is therefore
+$|\Lambda/(\sum_i L_i+M\Lambda)|$. The group
+$\Lambda/\sum_i L_i$ is an extension of the free
+group $\Lambda/L$ by $H$. Splitting it gives
+\eqref{eq:trace}. On linear statistics the
+claim follows from $1-P_{D_i^\perp}=P_{D_i}$.
+\end{proof}
+
+All smaller moduli dividing $M$ can be used
+on their own subspaces of residue functions.
+The successive increments of $\log_p|H/p^hH|$
+count the cyclic $p$-primary factors of order
+at least $p^h$.
+
+For the other terms in \eqref{eq:rel},
+subtract the quotient degrees in
+\eqref{eq:mass} from $f(\Lambda)$ using
+\eqref{eq:cov}. Alternatively, at known scale
+$T$ and $k\ge2$ there is an exact finite
+calculation. In lattice coordinates with metric
+matrix $G$, the second moment matrix of $X/T$
+is $G^{-1}$. On any of the quotient lattices
+the same statement holds in its own basis.
+Thus $f$ is minus one half the log determinant
+of the corresponding second moment matrix.
+For sufficiently large $T$ each support
+generates its lattice by Theorem~\ref{th:main}(ii).
+The normalization of the initial metric and
+scale matters in this calculation.
+
+\Needspace{8\baselineskip}
+\ntitle{All three pairings of four bits}\label{sec:bits}
+
+Take $\Omega=\{0,1\}^4$, $\Lambda=\Z^\Omega$
+with its unit coordinate metric. A partition
+$\keA$ defines an observation by taking the sum
+of the coordinates on each cell. The least
+lift spreads a cell sum equally over the cell.
+The real projection on linear statistics is
+therefore the cell-average projection. The
+finite average on residue functions is over
+all lists with those cell sums modulo $M$,
+since the map onto the cell-sum lattice splits.
+Dividing by the cell size is unnecessary for
+this last operation.
+
+Consider the three pairings $12|34$, $13|24$,
+$14|23$. For each take the product of any
+partition of the first pair and any partition
+of the second. There are $15^2$ choices for
+each pairing. Precisely $2^4$ partitions occur
+for more than one pairing. Here is the count
+from the integral construction in \kqnew{}.
+Within a cell of a product partition one may
+exchange one block between two words. If two
+pairings work, successively exchanging blocks
+whose intersection is one bit allows replacement
+of that bit alone from the other word. Moreover
+equivalence of two words differing in just one
+bit depends at most on its partner, and also
+at most on a different partner. It is independent
+of both. Thus such partitions are products of
+partitions of the four individual bits. This
+gives $3\cdot225-2\cdot16=643$ distinct partitions.
+
+\begin{corollary}\label{cor:643}
+One uniform multiset of integer vectors on
+the sixteen coordinates realizes
+Theorem~\ref{th:operators} for all 643 partitions,
+their joint refinements and any prescribed finite
+list of further integral linear observations.
+On linear statistics the projections on product
+cells are exactly tensor products in each pairing.
+For a nested sequence the differences of
+consecutive projections give the orthogonal
+projections to the successive differences of
+the nested spaces.
+\end{corollary}
+
+\begin{proof}
+Use all the indicated observations, including
+joint lists of sums if desired. The unit metric
+is rational. For the tensor assertion the
+average over a product cell is the product
+of the two averaging operations. The assertion
+for nested spaces follows from the tower identity
+for conditional expectations.
+\end{proof}
+
+Keeping two lists of cell sums generally differs
+from taking sums on their common refinement.
+The corollary allows both operations. If a
+finite group of lattice isometries permutes the
+selected observations, we can also average
+the sample over that group. The identities
+on each fiber after multiplying by its mass
+are linear, and the relative estimates survive.
+
+\Needspace{8\baselineskip}
+\ntitle{A loss that first appears with three observations}\label{sec:three}
+
+Let $i,j,k$ be the first three bits. Put
+$a=i\mathbin{\mathrm{xor}}j$,
+$b=i\mathbin{\mathrm{xor}}k$,
+$c=j\mathbin{\mathrm{xor}}k$, where $\mathrm{xor}$
+is addition modulo two with values in $\{0,1\}$.
+Each gives a partition from a different pairing.
+For an integer record take its total $s$ and
+the three sums $x,y,z$ where $a,b,c$ respectively
+take the value one. Their joint image is
+\[
+  \{(s,x,y,z)\in\Z^4:x+y+z\equiv0\bmod 2\}.
+\]
+Indeed the three bits take the patterns
+$000,011,101,110$, each four times. Subtract
+the first column $(1,0,0,0)$ from the other
+three distinct columns. The last three
+coordinates then have determinant of absolute
+value two. Any pair with the total has full
+image in $\Z^3$. For the triple at $M=2$,
+the intrinsic residue distinguishes
+$(x+y+z)/2\bmod 2$ even though this bit is lost
+in the ambient reduction. For example $0$ and
+$(0,2,0,0)$ have different intrinsic residues.
+
+We can see the same factor with
+Theorem~\ref{th:relations}. Let $D_i$ now run
+over the three spaces of functions constant on
+the cells of each of these partitions. Use
+differences within cells as the observations
+with these kernels. Each $L_i$ has covolume
+$8$, from two orthogonal indicator vectors of
+squared length eight. The sum space has the
+four pattern indicators as a basis of its
+integer lattice $L$, of covolume $16$. The
+matrix of the total and the three bit functions
+on these patterns is the transpose of the
+matrix just computed, up to convention. Hence
+$|H|=2$. For the real calculation the constant
+and the three sign functions $(-1)^a,(-1)^b,(-1)^c$
+are mutually orthogonal. The positive eigenvalues
+in \eqref{eq:rel} are $3,1,1,1$. We obtain
+\[
+        \kevol(R)=\frac{8^3\sqrt3}{16\cdot2}
+                    =16\sqrt3.
+\]
+Directly the relations are the triples of
+constant functions whose three integral values
+sum to zero. Their metric is sixteen times the
+unit coordinate metric, giving the same answer.
+
+\paragraph{Order can matter on this lattice.}
+Take instead the partitions for $ij$ and $ik$
+with ordinary multiplication of the bits.
+The centered indicator vectors $ij-1/4$ and
+$ik-1/4$ have squared lengths three and inner
+product one. On the orthogonal complement of
+the constants the projections are onto two
+distinct lines of cosine $1/3$. Their products
+in the two orders have different images.
+This computation takes place on the same
+integer records as the finite defect above.
+
+\Needspace{8\baselineskip}
+\ntitle{Histories of observations and their limit}\label{sec:limits}
+
+On a rooted tree, start with a record of the
+finite law. Label each edge by an observation
+$U$. From a parent record $x$, draw a fresh
+record with the same exact $P_U x$ according
+to the conditional finite law. Draws to distinct
+children are independent given the parent.
+Compare this experiment with two independent
+experiments on the same tree.
+\begin{enumerate}
+\item Start uniformly in $B$. Along an edge
+keep the value of $p_U$ and resample uniformly
+there.
+\item Start with $G_E$. Along an edge send $z$
+to $P_U z+G_{U^\perp}$, with independent fresh
+noise at every step.
+\end{enumerate}
+
+\begin{proposition}\label{prop:hist}
+On any finite tree, for any function of the
+residues at all the vertices times a polynomial
+of total degree at most $k$ in all the real
+arguments, the two independent experiments
+give exactly the expectation of the integer
+experiment with real arguments scaled by $1/T$.
+There is no bound on the number of edges.
+\end{proposition}
+
+\begin{proof}
+Expand the test as a sum of products of
+one-vertex functions and monomials. At a leaf,
+the proof of \eqref{eq:intertwine} computes the
+conditional average for degree through $k$,
+since the factor of two there was only for
+inner products. Transfer this result to its
+parent and multiply. The total degree does not
+increase. Continue up the tree and apply
+\eqref{eq:moments} at the root with $W=0$.
+\end{proof}
+
+There is an exhaustion giving a simultaneous
+limit. Enumerate the rational kernels, which
+are countable, and take increasing finite lists
+covering them, closing each list as in
+Section~\ref{sec:theorem}. Take $M_n=n!$,
+$k_n\to\infty$ and a sufficiently large
+integer $T_n\equiv1\bmod M_n$ tending to
+infinity. We can make the relative error in
+\eqref{eq:local} smaller than $1/n$ and include
+all points of scaled norm at most $n$ on each
+lattice at this stage. This uses the freedom
+to increase $T_n$ after the other choices.
+
+Embed the residue argument of each integer
+record in the profinite completion
+$\widehat\Lambda=\varprojlim_M\Lambda/M\Lambda$.
+Its Haar probability is the law uniform at
+every finite level. Resampling there adds a
+fresh Haar element of the completed kernel
+lattice, which projects to the prescribed
+uniform increment at every level because
+the kernel is primitive. On any fixed countable
+rooted tree of the observations, the integer
+processes in $\widehat\Lambda\times E$, using
+$X/T_n$ in the second coordinate, converge
+weakly in the product topology to the independent
+Haar and Gaussian processes just described.
+One may use the actual conditional laws for
+edges not yet included at stage $n$.
+
+Indeed every vertex has the root marginal,
+so the real second moments give tightness,
+first on each vertex and then on the countable
+product by summable tail bounds. On a finite
+subtree, at any fixed residue level and for
+each fixed degree, Proposition~\ref{prop:hist}
+applies eventually. Higher even moments ensure
+uniform integrability. In every subsequential
+limit the real moments for each positive-mass
+residue pattern are those of the same joint
+Gaussian, which may be singular. They determine
+the law, for instance by the finite exponential
+moments of every one-dimensional Gaussian and
+the determination of a vector by its linear
+forms. This specifies all finite distributions.
+It also proves independence of the two limiting
+processes.
+
+\paragraph{Scope.}
+The finite laws need only work for the specified
+lists, moduli and orders. A single finite sample
+in positive dimension could not even be uniform
+at every modulus. We have kept the actual
+lattice, its metric and its observations as
+input. The construction gives a common realization
+of their operations, with the index term in
+\eqref{eq:rel} and the degree in \eqref{eq:mass}.
+It does not force the initial metric from an
+unmeasured lattice, identify unequal least
+representatives or establish the extra signed
+comparisons of a different system of marked
+maps.
+
+\end{document}

@@ -1,0 +1,2123 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Two marked systems of equations}
+\newcommand{\keP}{\mathbb P}
+\newcommand{\keind}{\mathbf{1}}
+\newcommand{\kebase}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/12280cd36d3606dc9935c0116876a2c9fadae636/research/foundations-rebuild/print/exact-conditional-gaussian-moments-on-integral-lattices.pdf}{\textup{AP-007.34x8j}}}
+\newcommand{\kimark}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c00f6344bec81a0923da0e1bab5d06b18b33e184/mailbox/AP-007-#1.md}{#2}}
+\newcommand{\kisrc}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c00f6344bec81a0923da0e1bab5d06b18b33e184/computations/support/cp397-#1.js}{#2}}
+\newcommand{\kiholds}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c00f6344bec81a0923da0e1bab5d06b18b33e184/research/intrinsic-comparison/cp397-common-holds-for-complementary-observers.md}{the five equations}}
+\newcommand{\kio}{\mathrm{o}}
+\newcommand{\kin}{\mathrm{n}}
+\newcommand{\kiH}{\mathcal H}
+\newcommand{\kiL}{\mathcal L}
+\newcommand{\kiD}{\mathcal D}
+\newcommand{\kih}{\mathrm h}
+\newcommand{\kiv}{\mathrm v}
+\newcommand{\kifix}{\mathrm{fix}}
+\newcommand{\kimax}{\mathrm{max}}
+\newcommand{\kiref}{\mathrm{ref}}
+\newcommand{\kidet}{\operatorname{pdet}}
+\newcommand{\kivol}{\operatorname{covol}}
+\newcommand{\kisq}{\mathsf Q}
+
+\hypersetup{pdftitle={The least degree for two marked systems of equations},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j1}{The least degree for two marked\\systems of equations}{
+A single Gaussian projected to two subspaces
+gives a joint real law with the correct marginal
+metrics. Its linear support can exclude prescribed
+integer residues. We give an exact criterion
+for realizing a singular covariance together
+with finite conditional observations. We then
+solve the minimum log covolume problem for
+two systems on the same 168 coordinates. The
+original projections lose at least a factor $M/\gcd(M,106)$
+of the required graph at modulus $M$ supported
+at two and seven. One change of correlation
+recovers the whole graph. The sharp degree formula
+allows any number of copies, arbitrary correlations
+between copies, and bounds on both the rank and
+the norm of the change. It keeps both marginal
+metrics and every correlation involving a vector
+in the kernel of the four readings. The optimum
+determines the real support even among competitors
+whose linear constraints have been allowed to move.}
+
+\paragraph{The point of the example.}
+Two least real lifts of a prescribed value can
+have different lengths and different prime residues.
+There is then no isometry identifying them.
+We keep both sets of integer coordinates and
+prescribe which pairs are allowed modulo $M$.
+We ask for their conditional means, variances
+and higher moments on one finite set of pairs.
+A comparison of this kind has its own determinant.
+In the example it can be minimized exactly.
+
+\paragraph{Reading the paper.}
+Sections~\ref{sec:joint}--\ref{sec:many}
+apply to general lattices. The two original
+systems are specified in Section~\ref{sec:raw}.
+For the finite obstruction and its repair see
+Sections~\ref{sec:obstruction}--\ref{sec:one}.
+The sharp formula is Theorem~\ref{th:optimal}.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Real and finite requirements}\label{sec:joint}
+
+Let $\Lambda$ be a full lattice in a real
+Euclidean space $E$, and $M$ a positive integer.
+Write $r:\Lambda\to\Lambda/M\Lambda$ for reduction
+and let $\kiH$ be a subgroup of this finite
+group. We also fix a positive semidefinite
+covariance $\Sigma$ on $E$. Set
+\[
+  S=\im\Sigma,\qquad
+  L=S\cap\Lambda\cap r^{-1}(\kiH).
+\]
+Assume that $S$ is rational, meaning that its
+lattice points span it. The inverse covariance
+on $S$ defines an inner product. We write
+$\Sigma^+$ for this inverse, extended by zero
+on $S^\perp$. A standard Gaussian in $S$ for
+this metric is a centered Gaussian of covariance
+$\Sigma$ in the original coordinates.
+
+For each observation let $A:E\to F$ be linear
+with rational kernel, and let $\bar A:\kiH\to B_A$
+be a homomorphism to a finite group such that
+$\bar A(r(x))$ is determined by $Ax$ on
+$r^{-1}(\kiH)$. For example, we may reduce
+$Ax$ modulo $M A\Lambda$. We call this the
+intrinsic residue for the specified source
+$\Lambda$. The source is fixed before imposing
+$S$ or the subgroup $\kiH$. If $A\Lambda$ lies
+in a larger lattice, reduction in the latter
+is another possible finite observation.
+
+Let $G$ have the indicated Gaussian law. The
+meaning of its conditional distribution given
+$AG=z$ at \emph{every} $z\in AS$ is as follows.
+Take the least lift $s_A z$ in $S$ for the
+inverse covariance metric. Add an independent
+standard Gaussian in $S\cap\ker A$ for the
+restricted metric. This is the usual Gaussian
+conditional law by orthogonal decomposition.
+
+\paragraph{The required finite experiment.}
+For a scale $T>0$ and order $k\ge2$ seek a
+probability law of finite support on $\Lambda$,
+with random vector $X$, such that the following
+statements hold.
+\begin{enumerate}
+\item $r(X)$ is uniform on $\kiH$. In each class,
+$X/T$ has the moments of $G$ through total
+degree $k$.
+\item On every occupied exact fiber $AX=y$,
+the residue is uniform on
+$\{a\in\kiH:\bar A(a)=\bar A(r(X))\}$, using
+the value fixed by $y$. In each such class
+the moments of $X/T$ through degree $k$ are
+those of $G$ given $AG=y/T$.
+\end{enumerate}
+These conditions are on the joint records.
+For example, to keep two readings at once one
+can include their joint map in the list.
+
+\Needspace{8\baselineskip}
+\ntitle{A test on two images of lattices}\label{sec:test}
+
+\begin{theorem}\label{th:test}
+For a finite list of observations the finite
+experiment exists for all sufficiently large $T$
+if and only if
+\begin{equation}\label{eq:test}
+   r(L)=\kiH,\qquad
+   r(L\cap\ker A)=\ker\bar A
+                 \quad\text{for every listed }A.
+\end{equation}
+Necessity holds at any one scale. If the
+inverse covariance metric on $L$ is rational,
+a uniform multiset of polynomial size in $T$
+suffices at integral scales. The law can also
+be chosen with the relative local estimate of
+\kebase{}, Theorem~1.
+\end{theorem}
+
+\begin{proof}
+Every linear form of variance zero vanishes
+on every occupied point, since its second
+moment is zero. Thus $X$ lies in $S$ and its
+support spans $S$. This also explains the
+rationality hypothesis on $S$. The first
+equality follows. For $b\in\ker\bar A$, take
+any occupied $x$. There is an occupied $x'$ with
+the same $A$-value and residue $r(x)+b$.
+Subtract. This proves one inclusion in the
+second equality. The other follows since the
+exact observation determines the finite one.
+
+Conversely apply \kebase{}, Theorem~1, on
+$L$ with metric $\Sigma^+$ and modulus $M$.
+We recall precisely what is used. On each
+occupied fiber and on the whole lattice, the
+law is uniform among the compatible residues
+modulo $M L$. On each of them its moments
+after scaling by $1/T$ are those of the
+corresponding Gaussian conditional law through
+degree $k$. Map $L/M L$ onto $\kiH$. In an
+exact fiber at $x$ the image of the compatible
+classes is $r(x)+r(L\cap\ker A)$, with equal
+multiplicities. Equations~\eqref{eq:test} give
+exactly the required set. The moment answer
+does not change on combining classes.
+\end{proof}
+
+The theorem also deals with arbitrarily long
+iterations on polynomials of bounded degree.
+Conditional averaging on residue functions
+times polynomials of $X/T$ acts by the tensor
+product of the finite and Gaussian conditional
+averages. The pointwise assertion follows
+directly from the two requirements. The inner
+product is the product inner product through
+degree $\lfloor k/2\rfloor$ in each argument,
+by using the first requirement on products.
+
+\paragraph{The degree used here.}
+For a full lattice $L_1$ in $S$ set
+\begin{equation}\label{eq:degree}
+ f(L_1,\Sigma)
+   =\log\kivol_E(L_1)-\tfrac12\log\kidet(\Sigma),
+\end{equation}
+where $\kidet$ is the product of the positive
+eigenvalues, including the empty product one.
+This is log covolume in the inverse covariance
+metric. It is invariant if a linear isomorphism
+on the support transports the lattice and the
+covariance together. For $L$ above the local
+estimate gives
+\[
+ f(L,\Sigma)=\lim_{T\to\infty}
+    \big(\log\keP(X=0)+(\dim S)\log(\sqrt{2\pi}\,T)\big).
+\]
+If $r(L)=\kiH$, the index of $L$ in
+$S\cap\Lambda$ is $M^{\dim S}/|\kiH|$, since
+$S\cap\Lambda$ is primitive. This integer
+factor must be included in the comparison.
+
+\Needspace{8\baselineskip}
+\ntitle{Several systems at once}\label{sec:many}
+
+Write $E=\bigoplus_i E_i$,
+$\Lambda=\bigoplus_i\Lambda_i$. Suppose given
+a covariance $\Sigma_0$ with positive definite
+diagonal blocks $C_i$. In particular the
+prescribed real laws on the individual slots
+are fixed. For coordinate sublists, observed
+also by their residues, a positive definite
+joint covariance automatically passes
+\eqref{eq:test}. A class with zero observed
+slots can be lifted by putting those slots
+literally zero. Thus one may always use
+\[
+  (1-\epsilon)\Sigma_0+\epsilon\,\diag(C_i),
+                        \qquad 0<\epsilon<1.
+\]
+There are smaller constructions if one wants
+to limit the increase in dimension.
+
+\begin{proposition}\label{prop:many}
+Use lattice coordinates. Suppose $\Sigma_0$ is
+rational, $\dim E_i\le d$, and a rational
+subspace $G_1$ passes \eqref{eq:test} in place
+of $S$. Put $D=\im\Sigma_0+G_1$. There are
+rational covariances arbitrarily close to
+$\Sigma_0$ with the prescribed diagonal blocks,
+passing \eqref{eq:test}, of rank at most
+$\dim D+d+3$.
+\end{proposition}
+
+\begin{proof}
+The tests are preserved by enlarging the
+support, since the finite observations are
+already determined by the exact ones on
+$r^{-1}(\kiH)$. Choose a rational matrix $A$
+with image $G_1$ and blocks $A_i$. For small
+rational $t>0$ the forms $C_i-t A_i A_i\tp$
+are positive definite. Each is $B_i B_i\tp$
+for a rational matrix with $d+3$ columns.
+Indeed diagonalize a form over $\Q$. In the
+orthogonal complement of the vectors chosen
+so far in $\Q^{d+3}$ at least four dimensions
+remain at every step. Any positive rational
+number is represented there by Meyer's theorem
+on indefinite rational quadratic forms in at
+least five variables, applied after subtracting
+that number times one square. The last coordinate
+of an isotropic vector cannot be zero.
+Using four squares separately on each diagonal
+entry gives an elementary alternative with
+$4d$ columns.
+
+Stack the $B_i$ on the same columns to form
+$B$. For rational $0<\epsilon<1$ take
+\[
+ (1-\epsilon)\Sigma_0+
+          \epsilon(t A A\tp+B B\tp).
+\]
+Its support is $D+\im B$ by positivity, and
+its diagonal blocks are $C_i$.
+\end{proof}
+
+There is an exact test for using $D$ alone.
+For the coordinate maps $p_i:D\to E_i$ and
+symmetric forms $H_i$ on the $E_i$, consider
+\[
+                    A_H=\sum_i p_i\tp H_i p_i .
+\]
+There is a covariance positive definite on $D$
+with the desired marginals if and only if
+no nonzero $A_H\ge0$ vanishes on $\im\Sigma_0$.
+Indeed we seek a positive definite matrix in
+the affine fiber of $C\mapsto(p_i C p_i\tp)_i$
+through the matrix of $\Sigma_0$ on $D$.
+If there is none, separate the open positive
+cone from that fiber by a nonzero functional.
+It annihilates the kernel of the displayed map,
+hence is represented by some $A_H$. With
+suitable sign it is nonnegative on the cone
+and nonpositive at $\Sigma_0$, forcing
+$\tr(A_H\Sigma_0)=0$ in these coordinates.
+For positive semidefinite matrices this means
+vanishing on the image. The converse follows
+by evaluating such a functional at a positive
+definite matrix. If the test passes, rational
+solutions are dense by the rational affine
+constraints. Convex interpolation with
+$\Sigma_0$ gives closeness as before.
+
+\Needspace{8\baselineskip}
+\ntitle{Two systems on the same 168 coordinates}\label{sec:raw}
+
+We now specify the original example called
+CP397 in this project. The coordinates and
+linear conditions are from the
+\kisrc{shared-edge-record-comparison}{determinant-seven system},
+the
+\kisrc{determinant-fifteen-overlap-gluing}{determinant-fifteen system}
+and \kiholds{} with the last condition imposed
+without an extra free variable. The Euler team's
+\kimark{34x8h-cp397-distinct-stage-boundary}{comparison of the two systems}
+gives the common intersection and the forward
+map used below. We include the calculations
+needed for the present problem.
+
+The ambient space is $\R^{168}$ with the
+ordinary unit coordinate metric. There are
+$24$ coordinates $x_t$ indexed by permutations
+$t$ of $0123$. We call $t$ a tag and its first
+digit its site $i$. For each $t$ there are
+six further coordinates $(t,j,l)$, one for
+each $j\ne i$ and $l=0,1$. Use sites modulo
+four. In the second system the rules are
+\[
+\begin{array}{c|cc}
+     &l=0&l=1\\ \hline
+ j=i+1&x_t&x_t\\
+ j=i-1&x_t&0\\
+ j=i+2&\text{free}&\text{free}.
+\end{array}
+\]
+In the first system change the entry with
+$i=3,j=0,l=1$ to zero for all six such tags.
+After the substitutions there are $24$ tag
+variables and $48$ independent free coordinates.
+They have weights $4,4,4,3$ on the four sites
+in the first squared norm, all four in the
+second, and unit weight on each free coordinate.
+
+Write $X_i=\sum_{t:\,t_1=i}x_t$, indexing
+digits from one, and $X=(X_0,\dots,X_3)\tp$.
+Take as reading $Y_i$ the sum of all the
+additional coordinates on the unordered edge
+$\{i,i+1\}$, in both directions. The reading
+matrices on the aggregates are
+\begin{equation}\label{eq:read}
+ Y=B_j X,\qquad
+ B_j=\begin{pmatrix}
+ 2&1&0&0\\0&2&1&0\\0&0&2&1\\1&0&0&j
+ \end{pmatrix},\qquad j=1,2 .
+\end{equation}
+The same four coordinate sums on the ambient
+space are used in both cases.
+
+\paragraph{The five restrictions.}
+Write $p_i$ for the individual tag values at
+$0123,1023,2013,3012$, respectively. Call
+these four tags pinned. On the other five tags
+at each site, in lexicographic order, the
+contrast coefficients $r_t$ are
+\begin{equation}\label{eq:contrast}
+ \begin{pmatrix}
+ 184&-184&204&-204&0\\
+ 220&-220&220&-220&0\\
+ 0&0&0&0&0\\
+ 9&-9&0&0&0
+ \end{pmatrix}.
+\end{equation}
+Set $r_t=0$ at the pinned tags. With
+$c=(153,18,-21,36)$ the restrictions are
+\begin{align}
+ p_0=0,\quad p_2+2p_1=0,\quad 5p_1+3p_3=0,
+ \quad 85p_1=2X_1+X_2,\qquad
+ \sum_t r_t x_t=cX.                              \label{eq:held}
+\end{align}
+
+Let $D$ be the integral lattice in the
+$72$ independent coordinates satisfying
+\eqref{eq:held}. Denote its two embeddings into
+the original coordinates by $i_7,i_{15}$,
+and the corresponding real spans by $U,V$.
+We often write the same symbols for a vector
+of $D$ and its specified image. When taking
+a difference in the original coordinates we
+always use the embeddings. Write $t(x)$ for
+the six site-three tag coordinates. We have
+\begin{equation}\label{eq:extra}
+        i_{15}x=i_7 x+\iota\,t(x),
+\end{equation}
+where $\iota$ includes the six changed axes,
+isometrically and orthogonally to $U$.
+
+\Needspace{8\baselineskip}
+\ntitle{The two images and the common subspace}\label{sec:common}
+
+In the following let
+\[
+ R=\Z_{(2)}\cap\Z_{(7)},\qquad
+ M=2^h7^d,\qquad h\ge0,\quad d\ge1 .
+\]
+Thus denominators coprime to $14$ are allowed
+in $R$. Reduction modulo $M$ is unchanged by
+this localization. We write $D_R=D\otimes R$.
+All covolumes in this paper are for actual
+integer lattices, before localization.
+
+The pinned coordinates are determined by $X$,
+\begin{equation}\label{eq:pins}
+ p_0=0,\qquad p_1=(2X_1+X_2)/85,\qquad
+ p_2=-2p_1,\qquad p_3=-(2X_1+X_2)/51 .
+\end{equation}
+Thus $X(D)$ consists of precisely the integer
+lists with $255\mid2X_1+X_2$. After the pins
+are set, fill the four sums. The last condition
+can be adjusted without changing any sum by
+differences with coefficients $184$ and $9$,
+which are coprime. In particular $X(D_R)=R^4$.
+The five equations are independent, so each
+of $U,V$ has dimension $67$. Also $t(D_\R)=\R^6$.
+For any prescribed six values one can choose
+$2X_1+X_2$ to fit $p_3$ and adjust the last
+equation at site zero.
+
+The determinants of $B_1,B_2$ are $7,15$.
+Over $R$ the first output lattice is given by
+\[
+                    3Y_0+2Y_1-Y_2+Y_3=0\bmod 7 ,
+\]
+since this sum equals $7(X_0+X_1)$ and the
+index is seven. The second output lattice is
+$R^4$. At two there is no such loss in either
+output lattice.
+
+By \eqref{eq:extra} the real intersection
+$W=U\cap V$ is given by $t(x)=0$. It has
+dimension $61$. All four pins then vanish,
+and $X_2=-2X_1$. On the fifteen unpinned
+coordinates of sites zero through two, define
+rows $q,l$ by
+\begin{equation}\label{eq:q}
+       q=(0,2,1),\qquad l=(-153,-18,21)+r .
+\end{equation}
+Here and below a triple on these fifteen
+positions is repeated five times per site,
+and $r$ means the corresponding contrast row.
+On these coordinates $W$ is the kernel of
+$q,l$. The $48$ free coordinates are retained.
+
+The aggregate image of the integer intersection
+is exactly
+\begin{equation}\label{eq:inter}
+             (4a,b,-2b,0),\qquad a,b\in\Z .
+\end{equation}
+Indeed the remaining contrast differences have
+greatest common divisor four, attained by
+$10\cdot184-9\cdot204=4$. Thus they fill precisely
+the required $153X_0+60X_1$ with $4\mid X_0$.
+This also computes the literal common
+intersection after reduction at the protected
+primes. To see the lifting assertion, on
+$t(x)=0$ the five left sides of \eqref{eq:held},
+with right sides subtracted, map onto $R^5$.
+Choose $p_0,p_1,p_2$ in that order using the
+first, third and second equations, vary $X_2$
+using an unpinned tag, then vary the unpinned
+zero-contrast tag at site zero with coefficient
+$-153$, a unit. Thus a solution modulo $M$
+with common raw coordinates lifts to the
+intersection. In particular at $2^h$ its
+aggregate image has size $2^{2h-\min(h,2)}$.
+This power of two and the index at seven in the
+first four-output lattice concern different maps.
+
+\Needspace{8\baselineskip}
+\ntitle{One linear form on the four aggregates}\label{sec:ell}
+
+Let $P_W$ be physical orthogonal projection
+onto $W$. On both copies of $D$ it acts by the
+same rule. Keep the free coordinates, project
+the fifteen positions of \eqref{eq:q} onto the
+kernel of the two rows in their ordinary unit
+metric, and set all other independent coordinates
+to zero. This uses the common weight four.
+On those positions the Gram matrix of $q,l$
+and its determinant are
+\[
+  \begin{pmatrix}25&-75\\-75&465414\end{pmatrix},
+                \qquad 11629725 .
+\]
+The determinant is a unit at both two and seven,
+so $P_W$ is integral over $R$ on $D_R$.
+
+Write $K=\ker(P_W|_{D_\R})$ and
+$K_R=K\cap D_R$. Put
+\begin{equation}\label{eq:ell}
+                 \ell X=4X_0-9X_1+21X_2 .
+\end{equation}
+\begin{lemma}\label{lem:ell}
+On either copy of the held space,
+$\ell X(P_W x)=\ell X(x)$. Moreover
+$X(K_R)=\ker(\ell:R^4\to R)$.
+\end{lemma}
+
+\begin{proof}
+Take $d_0\in W$ with totals $(20,-51,102,0)$,
+equal values on the five unpinned tags of each
+site, and zero free coordinates. It satisfies
+the contrast equation. Its pairing with either
+copy of $x$ is
+\[
+  \frac45\big(20X_0-51(X_1-p_1)+102(X_2-p_2)\big)
+                                      =4\ell X .
+\]
+This proves the first assertion and one
+inclusion in the second.
+
+For the converse, set the pins by \eqref{eq:pins}
+and use $\alpha q+\beta l$ on the fifteen
+positions. Then
+\[
+ X_0=-765\beta,\qquad
+ X_1=10\alpha-90\beta+p_1,\qquad
+ X_2=5\alpha+105\beta-2p_1 .
+\]
+Choose $\beta$ from $X_0$ and $\alpha$ from
+$X_2$. These divisions are by units of $R$.
+The remaining equality for $X_1$ follows
+by substitution of $\ell X=0$ and the specified
+pins, or directly from
+$2X_1+X_2=25\alpha-75\beta$. At site three
+fit the sum and the remaining contrast
+independently, using a coefficient $9$ and a
+zero coefficient. Set the free coordinates to
+zero. This is the required lift.
+\end{proof}
+
+Define the subspaces
+\[
+       W_{\kih}=\{w\in W:X(w)=0\},\qquad
+       W_{\kiv}=W\ominus W_{\kih},
+\]
+where $\ominus$ denotes the orthogonal
+complement inside the first space. They have
+dimensions $59$ and two. Our degree calculation
+needs the full global lattice
+\[
+          \Gamma=P_W D\cap W_{\kiv}.
+\]
+It is the image of the original integer vectors
+under projection, restricted to this plane.
+It need not equal $D\cap W_{\kiv}$.
+
+\Needspace{8\baselineskip}
+\ntitle{The global lattice on the plane}\label{sec:gamma}
+
+For $w\in W$ write $(z,s,-2s,0)$ for its
+aggregate coordinates and define $\beta(n,m)$
+in $W_{\kiv}$ by its pairing
+\begin{equation}\label{eq:beta}
+         \langle\beta(n,m),w\rangle=n z+4m s .
+\end{equation}
+It is the projection onto $W$ of the triple
+$(n/4,m,0)$ on the fifteen positions, with
+weight four and all other independent
+coordinates set to zero.
+\begin{proposition}\label{prop:gamma}
+The lattice $\Gamma$ consists of $\beta(n,m)$
+for all $n,m\in\Z$. On this lattice
+$\ell X(\beta(n,m))=5n-51m$.
+\end{proposition}
+
+\begin{proof}
+Take $k\in D$ with $P_W k\in W_{\kiv}$.
+Its free coordinates vanish. Its fifteen
+positions are constant on each of the three
+sites up to a multiple of the contrast row,
+since they annihilate the kernel of the site
+sums and the contrast. The contrast differences
+have greatest common divisor four. Each site
+has at least one zero contrast entry. Thus
+these positions are
+\[
+             (A_0,A_1,A_2)+B r/4
+\]
+with integral $A_i,B$. Equations~\eqref{eq:pins}
+give for some $d'\in\Z$
+\[
+   A_2=51d'-2A_1,\qquad
+   p_1=3d',\quad p_2=-6d',\quad p_3=-5d'.
+\]
+For the last hold the contrast already contributed
+is $86136 B$ because the first three contrast
+rows have total squared length $344544$. The
+remaining condition is $cX-86136 B=0\bmod 9$
+and is equivalent to $B=-A_1\bmod 3$. Thus
+the data have the following parametrization
+with all five parameters $A_0,A_1,d',L,e$
+independent integers:
+\begin{equation}\label{eq:kdata}
+ X(k)=(5A_0,\,5A_1+3d',\,249d'-10A_1,\,L)\tp,
+                          \qquad B=-A_1+3e .
+\end{equation}
+Indeed, with these data the sum and contrast
+at site three can always be filled.
+
+Pairing with $W$ gives
+\[
+  n=4A_0+153B,\qquad
+  m=A_1-2A_2+15B .
+\]
+Here the contrast pairing uses
+$\sum r_t w_t=153z+60s$. In the independent
+parameters $A_0,A_1,d',e$ the columns for
+$(n,m)$ are
+\[
+         (4,0),\quad(-153,-10),\quad(0,-102),
+                             \quad(459,45).
+\]
+The two-row minors have greatest common
+divisor one. Hence all integer pairs occur.
+Finally pair with $d_0$ from Lemma~\ref{lem:ell}
+and divide by four.
+\end{proof}
+
+In particular let $b=\beta(1,0)$. Write $f_v$
+for the vector of the original fourth reading,
+with ones on the twenty-four additional
+coordinates on edge $\{3,0\}$ and zero elsewhere.
+Then
+\[
+              b=P_W f_v,\qquad \ell X(b)=5.
+\]
+We have $b\in D_R$ by integrality of $P_W$ on
+$D_R$ and the proposition. Both $b$ and its
+direction have now been specified by the
+original data.
+
+\Needspace{8\baselineskip}
+\ntitle{How much of the finite graph is lost}\label{sec:obstruction}
+
+The two output matrices force a unique
+transition on aggregates. Put
+\[
+  h_0=(1,-2,4,-8)\tp.
+\]
+We have $B_2h_0=(0,0,0,-15)\tp$. For any
+$w\in D_R$ with $X(w)=h_0$ use the map on
+the actual tag and free coordinates
+\begin{equation}\label{eq:Tw}
+              T_w x=x+\tfrac1{15}X_3(x)w .
+\end{equation}
+Use the original embeddings on the source
+and target sides. Then $B_2 X(T_w x)=B_1 X(x)$
+and $T_w$ fixes every vector with $X_3=0$,
+in particular the common raw subspace.
+The determinant is $1-8/15=7/15$. The map
+is an isomorphism at two and has one digit
+of cokernel at seven.
+
+In $\Lambda=i_7D\oplus i_{15}D$ prescribe
+the finite graph $\kiH_w$ given by
+$y=T_w x\bmod M$ in the shared coordinates.
+It has $M^{67}$ elements. For a standard
+ambient Gaussian $Z$, consider the original
+pair
+\begin{equation}\label{eq:old}
+                  (P_U Z,P_V Z)
+\end{equation}
+with covariance $\Sigma_0$. Its image is
+\[
+ S_0=\{(x,y)\in U\oplus V:P_W(y-x)=0\}.
+\]
+Indeed the image is contained there, and both
+spaces have dimension $\dim(U+V)=73$.
+
+\begin{proposition}\label{prop:loss}
+Put $g=\gcd(M,106)$. For any lift in
+\eqref{eq:Tw}, graph residues on $S_0$ must
+satisfy $106 X_3(x)=0\bmod M$. At most the
+fraction $g/M$ of the graph is realized.
+There is one lift attaining this fraction
+at every modulus considered here.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:ell} and
+$\ell h_0=106$. Equality of the two projections
+implies $\ell X(y)=\ell X(x)$, while the
+aggregate transition forces the difference
+to be $106 X_3(x)/15$ modulo $M$. The aggregate
+$X_3$ ranges over every residue equally often.
+In fact the necessity only needs equality
+of the four readings modulo $M$, by invertibility
+of $B_2$ there.
+
+For sufficiency choose
+\begin{equation}\label{eq:choicew}
+       w=k+\tfrac{106}{5}b,\qquad
+       k\in K_R,\qquad X(k)=h_0-\tfrac{106}{5}X(b) .
+\end{equation}
+This is possible by Lemma~\ref{lem:ell}.
+Then $P_W(T_w x-x)=(106/75) X_3(x)b$.
+For the indicated residues this is zero
+modulo $M$. Subtract that projection from
+$T_w x$ to obtain an exact lift in $S_0$ with
+the same residue. A lift over $R$ gives an
+integer lift by multiplying by a common
+denominator times an integer chosen so that
+the product is one modulo $M$. All equations
+on the support are homogeneous.
+\end{proof}
+
+The obstruction begins at depth one at seven
+and depth two at two. For comparison set
+\begin{equation}\label{eq:ref}
+ F_{\kiref}(M)=f(S_0\cap\Lambda,\Sigma_0)
+                                  +7\log M-\log g .
+\end{equation}
+This is the smallest log covolume obtained
+by intersecting the original support lattice
+with a graph congruence of the given form.
+Indeed the largest allowed residue group has
+order $M^{67}g/M$ inside $M^{73}$ classes.
+The reference does not realize the entire
+graph.
+
+\Needspace{8\baselineskip}
+\ntitle{One additional direction suffices}\label{sec:one}
+
+Keep $w$ in \eqref{eq:choicew} and put
+\[
+        S_1=\{(x,y)\in U\oplus V:
+                            P_W(y-x)\in\R b\}.
+\]
+Equivalently the two projections agree on
+the subspace of $W$ where the fourth reading
+vanishes.
+
+\begin{theorem}\label{th:repair}
+The support $S_1$ passes \eqref{eq:test}
+for the full graph $\kiH_w$ and all the
+following observations, with intrinsic residues
+taken on the unrestricted pair $\Lambda$.
+\begin{enumerate}
+\item Any linear map with rational kernel on
+the two aggregate lists together.
+\item Either whole endpoint, together with
+any such aggregate observations.
+\end{enumerate}
+The same conclusion holds on any number of
+copies with the product graph and support, with
+joint linear observations across the copies.
+One may keep a whole endpoint separately in
+each of any subset of the copies.
+\end{theorem}
+
+\begin{proof}
+Every graph residue lifts by $(x,T_w x)$,
+since the difference of projections is along
+$b$. The two endpoints can be changed
+independently by $M(K_R+Rb)$ within the same
+residue and support. By Lemma~\ref{lem:ell}
+and $\ell X(b)=5$, the aggregates of
+$K_R+Rb$ fill $R^4$.
+
+Suppose the finite value of an aggregate
+observation $A$ is zero. Its exact value at
+the chosen lift belongs to $M A(R^8)$.
+The independent changes therefore make that
+value exactly zero. This proves the required
+kernel equality.
+
+If the first endpoint vanishes modulo $M$,
+the graph residue is zero and we may start
+with the zero pair. If the second vanishes,
+start with
+\[
+       x'=-w X_3(x)/15,\qquad y'=0 .
+\]
+This has the required class because $T_w x$
+vanishes modulo $M$. It belongs to $S_1$
+by \eqref{eq:choicew}. For a joint observation
+that also selects entire endpoints, the
+intrinsic zero residue has the following
+meaning after those selected slots have been
+made zero. The remaining aggregate error
+lies in $M$ times the image obtained by varying
+only the unselected slots. Indeed equality
+modulo $M$ in the joint image allows subtraction
+of $M$ times an actual joint value, and that
+value has zero in the selected slots since
+they are torsion free. Use the independent
+changes on the remaining slots. This argument
+works on a product of copies without separating
+the final aggregate map. Clear denominators
+as in Proposition~\ref{prop:loss}.
+\end{proof}
+
+The statement applies to any prescribed finite
+list of these observations in one experiment.
+For a reduction in a larger output lattice the
+criterion is exact. Every graph class with
+zero in the larger reduction must already
+have zero intrinsic residue. This is necessary
+for a zero lift and sufficient by the theorem.
+For example at seven reducing the old four
+readings in the full ambient product loses a
+digit. Its intrinsic kernel on the first
+aggregate list is trivial modulo $M$, since
+$B_1$ is an isomorphism onto its image. The
+ambient kernel at seven is nontrivial at
+every positive depth.
+
+\Needspace{8\baselineskip}
+\ntitle{Changing just the fourth reading}\label{sec:rankone}
+
+For an ambient vector $f$ with $P_W f=b$ put
+$a=P_U f$, $a'=P_V f$ and
+$L_f=\|P_{U+V}f\|^2$. Starting with $\Sigma_0$,
+keep both diagonal blocks and subtract
+$\tau a(a')^*$ from the block $V\to U$,
+and its transpose from the other block.
+The star denotes the adjoint in the specified
+metrics. Write $\Sigma_\tau$ for this covariance.
+
+\begin{proposition}\label{prop:one}
+For $0<\tau<2/L_f$ the covariance is positive
+definite on $S_1$ and zero on $S_1^\perp$.
+Write $F_M$ for \eqref{eq:degree} on its support
+lattice with the congruence $\kiH_w$ of
+\eqref{eq:choicew}. Then
+\begin{equation}\label{eq:rankone}
+   F_M-F_{\kiref}(M)
+                =\log g-\tfrac12\log\big(\tau(2-\tau L_f)\big).
+\end{equation}
+In particular $f=f_v$ changes a single
+correlation using the same actual fourth
+coordinate sum at both endpoints. Every
+correlation with one argument in the kernel
+of the four readings is unchanged.
+\end{proposition}
+
+\begin{proof}
+Put $d_+=(a,a')$ and $d_-=(a,-a')$.
+Then
+\[
+  \Sigma_\tau=\Sigma_0-\tfrac{\tau}{2}d_+d_+^*
+                            +\tfrac{\tau}{2}d_-d_-^* .
+\]
+The vector $d_+$ lies in $S_0$ and has squared
+inverse covariance norm $L_f$ there. Indeed
+it is the image of $f$ by $z\mapsto(P_U z,P_V z)$,
+so its least lift is $P_{U+V}f$. The subtraction
+leaves the form positive on $S_0$ and multiplies
+its determinant there by $1-\tau L_f/2$. The
+component of $d_-$ perpendicular to $S_0$ is
+$(b,-b)$, of squared norm $2\|b\|^2$. Adding
+the last term extends the support to $S_1$
+and multiplies the product of positive eigenvalues
+by $\tau\|b\|^2$. This follows by taking the
+determinant in $S_0$ and one unit normal direction.
+
+The quotient of the two unmarked support
+lattices under $P_W(y-x)$ is $\Z b$ by
+Proposition~\ref{prop:gamma}. Its generator
+has Euclidean quotient length $\|b\|/\sqrt2$,
+using opposite half displacements. The graph
+index for $S_1$ is $M^{74-67}$ by
+Theorem~\ref{th:repair}. Combining these factors
+with \eqref{eq:ref} proves \eqref{eq:rankone}.
+Finally $f_v$ pairs with a held vector by the
+fourth reading, so the change vanishes on the
+indicated kernels.
+\end{proof}
+
+All marginal moments can therefore be kept at
+the original scales and all joint moments made
+arbitrarily close to those of \eqref{eq:old},
+on actual integer records realizing the whole
+finite graph. Exact equality with the old
+singular law is excluded by
+Proposition~\ref{prop:loss}. The divergence
+in \eqref{eq:rankone} quantifies the cost along
+this family. To prove a lower bound for all
+changes, we next separate the variables whose
+correlations must stay fixed.
+
+\Needspace{8\baselineskip}
+\ntitle{Separating the kernel variables}\label{sec:hidden}
+
+Write $U_{\kih}=\ker(X|_U)$ and
+$V_{\kih}=\ker(X|_V)$. These are exactly the
+kernels of the two four-output readings.
+Set
+\[
+  H=U_{\kih}+V_{\kih},\quad
+  D_0=(U+V)\ominus H,\quad
+  A=P_{D_0}U,\qquad B=P_{D_0}V .
+\]
+Here $H$ is a real subspace, distinct from
+the finite group $\kiH_w$. By \eqref{eq:extra}
+it is the orthogonal sum of $U_{\kih}$ and
+four directions in the extra six axes. Those
+directions have pinned entry zero and the sum
+of the other five entries zero. All such
+vectors occur because the contrast can be
+adjusted at site zero without changing sums.
+Thus $H$ has dimension $63+4=67$ and $D_0$
+has dimension six.
+
+We describe $D_0$ explicitly. The first summand
+$A=U\ominus U_{\kih}$ has coordinates $X$ and
+the quotient metric from $U$. The remaining
+two directions in $D_0$ have coordinates the
+site-three pin and the sum on the other five
+extra positions, all equal there. Call this
+space $F$ with metric $E_2=\diag(1,1/5)$.
+By \eqref{eq:extra} and the pins,
+\begin{equation}\label{eq:J}
+ D_0=A\oplus F,\qquad B=\{(X,JX):X\in A\},
+       \qquad JX=(p_3,X_3-p_3)\tp .
+\end{equation}
+The common space $A\cap B$ is
+\[
+ A_0=\ker J,\qquad
+ X=R_0(z,s)\tp=(z,s,-2s,0)\tp ,
+\]
+where $R_0$ denotes the $4$ by $2$ inclusion.
+
+\paragraph{The metrics.}
+For $j=3,4$ let $G_j$ be the quotient matrix
+on the four aggregates with weights
+$w=(4,4,4,j)$. Write $G=G_3$ and
+$C=G+J\tp E_2 J$. Thus $G,C$ are the metrics
+on $A,B$ in the coordinates of \eqref{eq:J}.
+The matrix $C$ differs from $G_4$.
+Using \eqref{eq:pins} one obtains
+\begin{equation}\label{eq:G}
+ X\tp G_j X=
+ \sum_{i=0}^3 w_i\left(p_i^2+\frac{(X_i-p_i)^2}{5}\right)
+              +\frac{(cX)^2}{86136+162/j}.
+\end{equation}
+Indeed first take means on each unpinned
+group. The last condition is then a single
+linear equation on the zero-sum subspaces.
+Its squared dual norm is
+$344544/4+162/j$ by \eqref{eq:contrast}.
+In particular
+\begin{equation}\label{eq:rankdelta}
+  G_4-C=\big((86136+162/4)^{-1}
+                  -(86136+162/3)^{-1}\big)c\tp c
+\end{equation}
+has rank one.
+
+\Needspace{8\baselineskip}
+\ntitle{Which covariances preserve the kernels}\label{sec:normal}
+
+Call a joint covariance admissible here if it
+has the two original marginals $I_U,I_V$ and
+retains the original covariance
+$\langle u,v\rangle$ whenever $u\in U_{\kih}$
+or $v\in V_{\kih}$. Define
+\[
+ S_{\kimax}=\{(x,y)\in U\oplus V:
+                        P_{W_{\kih}}(y-x)=0\}.
+\]
+There is a linear map
+\begin{equation}\label{eq:Phi}
+ \begin{aligned}
+ \Phi:H\oplus A\oplus B&\longrightarrow S_{\kimax},\\
+                (h,a,b')&\longmapsto
+                         (P_U(h+a),P_V(h+b')) .
+ \end{aligned}
+\end{equation}
+All three spaces on the left are used as
+separate summands, with their inherited metrics.
+
+\begin{lemma}\label{lem:normal}
+The map $\Phi$ is an isomorphism. The admissible
+covariances are precisely the transports by
+$\Phi$ of
+\begin{equation}\label{eq:normal}
+          I_H\oplus
+          \begin{pmatrix} I_A&P\\ P^*&I_B \end{pmatrix},
+      \qquad P:B\longrightarrow A,\quad \|P\|\le1 .
+\end{equation}
+The original one has $P=P_0=P_A|_B$ in $D_0$.
+The same assertions hold for any number of
+orthogonal copies, with an arbitrary contraction
+between the sums of the $B$ and $A$ spaces.
+\end{lemma}
+
+\begin{proof}
+First, the two readings on $W_{\kih}$ coincide
+under every admissible law because their
+difference has variance zero. Thus its support
+is in $S_{\kimax}$. For a vector in the
+kernel of $\Phi$, testing against $U_{\kih}$
+and $V_{\kih}$ forces $h=0$. The projection
+$P_U$ on $A$ is injective and $P_V$ on $B$
+is injective since $B=P_{D_0}V$. This proves
+injectivity. Both dimensions are $75$.
+
+The original law is obtained by taking a
+standard Gaussian on $H$ independently of
+the projections of a standard Gaussian on
+$D_0$ to $A,B$. This gives the stated $P_0$.
+The $h$ coordinates are determined by the
+linear forms on the two kernel spaces, which
+together span $H$. Their covariances with every
+linear form are fixed. Hence in \eqref{eq:Phi}
+the whole row and column of $h$ stay unchanged.
+With $h$ removed, the two separate covariance
+blocks on $A,B$ must stay unchanged, by the
+two injective projections. Positivity on the
+remaining pair is exactly contractivity by
+the Schur complement. Conversely an arbitrary
+such $P$ changes only the cross terms of the
+two residual variables. This argument uses
+no separation of copies.
+\end{proof}
+
+We measure the rank and operator norm of the
+change by those of $P-P_0$. These are the
+correlations after the kernel variables have
+been conditioned on and the two residual
+marginals put in unit metrics. The rank equals
+that of the change in the original cross
+block, by injectivity. The norm is specified
+in the residual metrics throughout.
+
+\Needspace{8\baselineskip}
+\ntitle{Two real constants and two angles}\label{sec:constants}
+
+The projection $P_{D_0}W$ is $A_0$. Indeed,
+projecting off $U_{\kih}$ gives the least
+representative of the same aggregates in $U$,
+and \eqref{eq:inter} spans exactly the plane of
+\eqref{eq:J}. Thus $P_W:A_0\to W_{\kiv}$ is
+an isomorphism by duality. From
+\eqref{eq:Phi}, $P_W(y-x)$ for a pair of
+records is the image under this isomorphism of
+the difference of the $A_0$ components of $b'$
+and $a$. Write $G_0=R_0\tp G R_0$. In the
+coordinates $(z,s)$ the inverse image of
+$\beta(n,m)$ is $G_0^{-1}(n,4m)\tp$. Its
+squared norm is therefore the form
+\begin{equation}\label{eq:Q}
+       \kisq(n,m)=(n,4m)G_0^{-1}(n,4m)\tp,\qquad
+       G_0=\begin{pmatrix}
+       1811/1690&18/169\\18/169&11612/2873
+       \end{pmatrix}.
+\end{equation}
+The entries follow by taking
+$(4z^2+20s^2)/5+(153z+60s)^2/86190$.
+We use
+\begin{equation}\label{eq:qrho}
+ q_*=\kisq(1,0)=\frac{29030}{31027},\qquad
+ \rho=\frac{(G_0)_{22}}{16}=\frac{2903}{11492},
+ \qquad
+ \theta=\det\kisq=\frac{114920}{31027}.
+\end{equation}
+Here the subscript $22$ counts from one.
+Thus $\theta\rho=q_*$. The only shortest
+nonzero integer vectors for $\kisq$ are
+$(\pm1,0)$, since $m\ne0$ gives
+$\kisq(n,m)\ge16/(G_0)_{22}$.
+
+The map $P_0$ on $B$ has singular values
+$1,1,\sigma_1,\sigma_2$, with $1>\sigma_1>
+\sigma_2>0$. To see this, on $A\ominus A_0$
+use $JX$ as coordinates. The two metrics there
+and on $B\ominus A_0$ in these coordinates are
+\begin{equation}\label{eq:G2}
+   G_2=(J G^{-1}J\tp)^{-1}
+    =\begin{pmatrix}
+          330872853/775675&-7344/155135\\
+          -7344/155135&94809/155135
+      \end{pmatrix},
+      \qquad C_2=G_2+E_2 .
+\end{equation}
+Projection from the graph acts by the identity
+of these coordinates. For the eigenvalues
+$\lambda_1<\lambda_2$ of $G_2^{-1}E_2$ we have
+\begin{align}
+  \sigma_j^2&=(1+\lambda_j)^{-1},&
+  \delta_j&=1-\sigma_j^2,&
+  \delta_1\delta_2&=\frac{775675}{1345056064}.
+                                                    \label{eq:angles}
+\end{align}
+For verification the trace and determinant of
+$G_2^{-1}E_2$ are $6534178/19824261$ and
+$775675/1011037311$. The discriminant reduces
+to $5$ modulo $13$, a nonsquare. In particular
+the two $\delta_j$ are distinct quadratic
+conjugates.
+
+\Needspace{8\baselineskip}
+\ntitle{The minimization problem}\label{sec:optimal}
+
+Take $N\ge1$ copies of the original coordinates.
+For the comparison we prescribe the following
+data and requirements.
+\begin{enumerate}
+\item Keep the admissibility conditions of
+Section~\ref{sec:normal} on the direct sums.
+The two whole marginal covariances are fixed,
+and any correlation involving an element of
+either kernel is fixed. Other cross-correlations
+may mix the copies.
+\item On the integral lattice $\Lambda^N$ use
+the product of the graphs \eqref{eq:Tw}.
+The lifts $w$ may be chosen separately.
+Require rational support and the two image
+conditions \eqref{eq:test} for all the observations
+of Theorem~\ref{th:repair}. This is a condition
+on subgroups. Theorem~\ref{th:test} then gives
+one experiment for any prescribed finite list
+and moment order.
+\item Allow a change of rank at most $s$ and
+operator norm at most $\eta$, where
+$0<\eta\le1$. Use $P_0^{\oplus N}$ as the
+original residual correlation.
+\end{enumerate}
+
+Minimize the degree $F_M$ in \eqref{eq:degree}
+on the support lattice satisfying the prescribed
+finite graph. To state the answer, form the
+decreasing list $a_1,\ldots,a_{3N}$ consisting
+of $N$ copies each of $1,\sigma_1,\sigma_2$,
+in that order. Define
+\begin{equation}\label{eq:mu}
+      \mu_{N,s}(\eta)=
+        \prod_{i=1}^{3N}
+            \left(1-(a_i-\eta\,\keind_{i\le s})_+^2\right),
+      \qquad t_+=\max(t,0).
+\end{equation}
+
+\begin{theorem}\label{th:optimal}
+There is a comparison if and only if $s\ge N$.
+In that case
+\begin{equation}\label{eq:optimal}
+ \boxed{\displaystyle
+ \min (F_M-NF_{\kiref}(M))
+       = N\log g+\frac{N}{2}\log q_*
+          +\frac12\log\frac{(\delta_1\delta_2)^N}
+                                   {\mu_{N,s}(\eta)} .}
+\end{equation}
+Every minimum has support $S_1^{\oplus N}$.
+In particular allowing different real
+constraints, including ones coupling different
+copies, does not decrease \eqref{eq:optimal}.
+\end{theorem}
+
+When $s=N$ the answer per copy is
+\begin{equation}\label{eq:single}
+           \log g+\tfrac12\log
+                       \frac{q_*}{\eta(2-\eta)}.
+\end{equation}
+At $s\ge3N$ and $\eta=1$ the last term in
+\eqref{eq:optimal} is
+$\tfrac N2\log(\delta_1\delta_2)$.
+The sign of this comparison can change.
+The reference is the smaller set of graph
+classes on the old singular support, with
+its own metric. Each of the two volumes uses its own inverse
+covariance metric.
+
+We give the proof in several steps. A hidden
+variable can supply only one missing aggregate
+direction per copy. The remaining equalities
+lie in a specific integral dual lattice, whose
+smallest vectors control all exterior volumes.
+A singular value bound then accounts for the
+allowed change in correlation.
+
+\Needspace{8\baselineskip}
+\ntitle{At least one more direction per copy}\label{sec:dimension}
+
+Use the isomorphism $\Phi$ in each copy.
+For the proof write $S$ also for the inverse
+image of the competing support in these
+coordinates. Let $t=\dim S$ and $m=75N-t$.
+In \eqref{eq:normal} each singular value
+exactly one contributes one equation. More
+precisely every equation vanishing on $S$
+is given by a vector
+\begin{equation}\label{eq:corr}
+ (0,u,-v),\qquad u=P v,\qquad v=P^* u .
+\end{equation}
+In particular $\|u\|=\|v\|$, and $m$ is the
+multiplicity of the singular value one.
+
+\begin{lemma}\label{lem:dim}
+Every permitted comparison has $t\ge74N$.
+This conclusion already follows from the
+graph and the second test in \eqref{eq:test}
+for at most $8N$ specified aggregate observations.
+\end{lemma}
+
+\begin{proof}
+First the aggregate image of the real support
+is all of $\R^{8N}$. Put $e_0=(1,0,0,0)\tp$
+and let $u_0$ have $(e_0,e_0)$ in the first
+copy and zero elsewhere. Its class is the
+aggregate of a graph residue since $X_3=0$
+and $X(D_R)=R^4$. Take the lines spanned by
+$u_0$ and by $u_0+M e_j$ for every coordinate
+basis vector except the first. For each line
+use a rational aggregate observation with
+that line as kernel. The fixed graph class has
+zero intrinsic residue under all these maps.
+Indeed each displayed vector lifts on the
+unrestricted pair of aggregate lists over $R$.
+By \eqref{eq:test} it therefore has a lift in
+the competing support giving exact zero under
+the map. Its aggregate image is a nonzero
+vector in the indicated line, by the first
+coordinate modulo $M$. The lines span.
+
+Now consider the $H$ summand of \eqref{eq:Phi}.
+Its contribution to the first aggregate list
+is zero, since $P_U H=U_{\kih}$. Its contribution
+to the second has rank one. For a vector
+in $V$ that is a least lift of
+its aggregates, the six extra coordinates
+are the site-three tags of that lift.
+Their projection onto the four extra
+contrasts in $H$ is a multiple of the
+site-three contrast row by \eqref{eq:G}.
+For a test vector $i_7 u\in U_{\kih}$ the
+pairing of this least lift with $i_7 u$ is
+the negative of its pairing with $\iota t(u)$,
+since $i_{15}u\in V_{\kih}$. Here $t(u)$ has
+zero pin and zero sum.
+Thus the projection of the least-lift space
+of $V$ onto $H$ has dimension at most one.
+It has dimension one since the contrast
+can be nonzero. Taking adjoints proves the
+claim on aggregates.
+
+The subspace $H^N$ is contained in $S$.
+Its $67N$ dimensions contribute only $N$ to
+the aggregate image. The remaining $t-67N$
+dimensions must therefore supply at least
+$7N$. This proves the lemma.
+\end{proof}
+
+Thus $m\le N$. Since $P_0^{\oplus N}$ is
+isometric on a $2N$-dimensional subspace,
+a change of rank $s$ leaves at least $2N-s$
+directions isometric. We conclude that
+$s\ge2N-m\ge N$.
+
+\Needspace{8\baselineskip}
+\ntitle{An integral test for every remaining equation}\label{sec:dual}
+
+Let $\kiL=\Phi^{-1}(\Lambda\cap S_{\kimax})$
+in the Euclidean direct sum $H\oplus A\oplus B$.
+Write $\kiL^\vee$ for the vectors pairing
+integrally with this lattice. Let
+\[
+           \kiD_S=(\kiL^\vee)^N\cap S^\perp .
+\]
+This is the full lattice of integer equations
+on $\kiL^N$ vanishing on $S$. It has rank $m$.
+By \eqref{eq:corr}, projection onto $v$ is
+injective on it and multiplies squared lengths
+by $1/2$.
+
+\begin{lemma}\label{lem:Blattice}
+For every $(0,u,-v)\in\kiD_S$ each four-coordinate
+component of $v$ belongs to the lattice on $B$
+with basis the rows of
+\begin{equation}\label{eq:basis}
+  Z_0=\begin{pmatrix}
+     0&-1/4&1/2&0\\
+     1&0&0&0\\
+     0&0&0&5/4\\
+     -1/4&103/20&49/20&-1/4
+     \end{pmatrix}.
+\end{equation}
+The assertion uses the metric $C$ of
+\eqref{eq:J} on these coordinates.
+\end{lemma}
+
+\begin{proof}
+Test on a pair $(0,i_{15}k)$ in a single copy
+of $S_{\kimax}$, with $k$ integral. The condition
+on $k$ is $P_W k\in W_{\kiv}$, so all of
+\eqref{eq:kdata} is available. If $(h,a,b')$
+are its coordinates in \eqref{eq:Phi}, then
+$a=0$ and $h$ is in the four extra contrast
+directions. Indeed its pairings with $U_{\kih}$
+are zero and $A\subseteq U$.
+
+Denote the aggregate coordinates of the
+component of $v$ under test by $z\in\R^4$.
+Lift $z$ to a vector $k_z$ of the held space
+as follows. Take the pins and the unpinned
+means at each site. Add $r_t(cz)/344544$ at
+the unpinned tags of sites zero through two.
+Use zero free coordinates. This satisfies the
+last condition by \eqref{eq:contrast}, and the
+unpinned site-three entries are still equal.
+Thus $i_{15} k_z$ pairs to zero with $h$ and
+its projection on $D_0$ is $(z,Jz)$ in
+\eqref{eq:J}, using the identification of $A$
+with the aggregate coordinates. Consequently
+\begin{align}
+  \langle(z,Jz),b'\rangle
+    &=\langle i_{15} k_z,i_{15}k\rangle \notag\\
+    &=z\tp\big(G_* X(k)+c\tp B_k\big),\qquad
+       G_*=G_4-\frac{c\tp c}{86136+162/4},          \label{eq:testk}
+\end{align}
+where $B_k=-A_1+3e$ is the contrast parameter
+in \eqref{eq:kdata}. In the last equality the
+pinned and mean terms give $G_*$. The contrast
+term uses the original weight four, the
+coefficient $B_k/4$ at $k$, and the squared
+sum $344544$ at the first three sites.
+
+Let $I$ be the four by five matrix for
+$G_* X(k)+c\tp B_k$ in the independent
+parameters of \eqref{eq:kdata}. Integrality of
+the equation requires $z\tp I$ integral.
+Substitution gives
+\[
+  Z_0 I=
+    \begin{pmatrix}
+         0&10&102&0&-45\\
+         4&-153&0&0&459\\
+         0&-45&5&1&135\\
+         -1&4&575&0&-18
+    \end{pmatrix}.
+\]
+The absolute maximal minors are $36974$,
+$1430865$, $2295$, $142974$ and $1225989$,
+with greatest common divisor one. This matrix
+has an integral right inverse, for example
+by combining adjugates. Thus $z\tp Z_0^{-1}$
+is integral, as required.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The sharp lower bound for the lattice volume}\label{sec:vol}
+
+\begin{lemma}\label{lem:dual}
+The Euclidean covolume of the remaining
+equations satisfies
+\[
+                \kivol(\kiD_S)^2\ge(2\rho)^m .
+\]
+For $m=N$, equality and the full graph force
+the support to be $S_1^{\oplus N}$.
+\end{lemma}
+
+\begin{proof}
+The squared lengths after Gram--Schmidt
+orthogonalization of the rows of $Z_0$ in order
+are
+\begin{equation}\label{eq:GS}
+       \frac{2903}{11492},\qquad
+       \frac{31027}{29030},\qquad
+       \frac{157295}{124108},\qquad
+       \frac{21016501}{786475}.
+\end{equation}
+These are the consecutive ratios of leading
+principal determinants of $Z_0 C Z_0\tp$
+starting at one. Only the first equals $\rho$.
+In the $N$ copies of this basis, take an
+integral basis of the projected lattice of $v$
+in echelon form with increasing last nonzero
+positions. Such a basis is obtained by integer
+row operations from the last position backwards.
+The length contributed by a basis vector,
+orthogonally to the preceding vectors, is
+at least the absolute value of its last
+coefficient times the corresponding orthogonal
+length in \eqref{eq:GS}. This proves the
+bound by Lemma~\ref{lem:Blattice} and the
+factor two from \eqref{eq:corr}.
+
+For equality all last positions are first rows
+in their copies, with coefficient of absolute
+value one. Each vector, after projection off the
+earlier ones, is solely that first row up to
+sign. The projected lattice is therefore the
+direct sum of the primitive first rows on those
+copies. When $m=N$ take any $v$ given by one
+such row, and let $u$ be its partner. We have
+$v\in A_0$ in that copy, in the identification
+of $A_0$ inside both $A$ and $B$.
+
+Choose $x\in D$ with $X(x)=(0,1,-2,0)\tp$
+in the indicated copy and zero in the others.
+The pair $(i_7x,i_{15}x)$ is in $S_{\kimax}$
+and its residue lies in the graph since $X_3=0$.
+In the coordinates of \eqref{eq:Phi} the two
+residual variables are both $-4v$. Indeed the
+pair is obtained by projecting $i_{15}x$ onto
+$U,V$ and $JX(x)=0$. The full graph test
+supplies a point of the competing lattice with
+the same residue. The difference is in $M$
+times the full lattice on $S_{\kimax}$ by
+primitivity. Thus
+\[
+       -4\langle u-v,v\rangle\in M\Z .
+\]
+Its value is $2\|u-v\|^2$, since $u,v$ have
+the same norm. This is at most $8\rho<M$,
+so $u=v$. This holds separately in all copies.
+The surviving equalities require the difference
+in $A_0$ to be perpendicular to the first
+row of $Z_0$, that is, along the inverse
+image of $\beta(1,0)$ by \eqref{eq:beta}.
+This is exactly $S_1^{\oplus N}$.
+\end{proof}
+
+For a rational subspace of a Euclidean lattice,
+its intersection lattice has covolume equal
+to the whole covolume times the covolume of
+the dual lattice in the orthogonal complement.
+Indeed the projected quotient lattice is dual
+to the latter intersection, and the two volumes
+in a subspace and its orthogonal quotient
+multiply. Applied to $\kiL^N$ this gives
+\begin{equation}\label{eq:whole}
+       \kivol(S\cap\kiL^N)^2
+            =\kivol(\kiL)^{2N}\kivol(\kiD_S)^2 .
+\end{equation}
+In one copy put $\kiL_0=\Phi^{-1}(S_0\cap\Lambda)$.
+The quotient of $\kiL$ by $\kiL_0$ projects
+onto all of $\Gamma$ by $P_W(y-x)$, by the
+definition of $\Gamma$ and the pairs $(0,i_{15}k)$.
+In \eqref{eq:Phi} the least change for a
+given difference in $A_0$ consists of opposite
+half displacements. The quotient Gram is
+therefore $\kisq/2$, and
+\begin{equation}\label{eq:ratio}
+                  \kivol(\kiL)^2/\kivol(\kiL_0)^2
+                           =\theta/4 .
+\end{equation}
+
+\Needspace{8\baselineskip}
+\ntitle{The determinant under a bounded change}\label{sec:singular}
+
+The following elementary form of the singular
+value perturbation bound will be useful. For
+a map $T$ on a domain of dimension $d$ list
+its singular values in decreasing order,
+including zeros.
+
+\begin{lemma}\label{lem:sv}
+Let $T,T'$ have the same domain and target,
+with $T$ a contraction and $T'$ a strict
+contraction. If $T-T'$ has rank at most $s$
+and norm at most $\eta$, and $a_i$ are the
+singular values of $T$, then
+\[
+  \det(1-(T')^*T')\le
+        \prod_{i=1}^d
+            \left(1-(a_i-\eta\,\keind_{i\le s})_+^2\right).
+\]
+The right side is attained by keeping the
+singular vectors and decreasing the first
+$s$ singular values by $\eta$ down to zero,
+provided the result is a strict contraction.
+\end{lemma}
+
+\begin{proof}
+We recall the singular value difference
+inequality of Mirsky. For two matrices $L,D$
+with singular lists $\alpha,\beta$, the sum
+of any $j$ of the $|\alpha_i-\beta_i|$ is
+at most the sum of the $j$ largest singular
+values of $L-D$. Here is a proof. Along a
+line of real symmetric matrices the ordered
+eigenvalues are Lipschitz by the min--max
+principle. At a point of differentiability
+their derivatives are diagonal entries of the
+increment in a suitable orthonormal eigenbasis.
+For a repeated eigenvalue take limiting eigenvectors
+along a converging subsequence of increments,
+project the eigenvector equations to the old
+eigenspace, divide by the increment parameter
+and pass to the limit. The derivatives there
+are the eigenvalues of the compressed increment.
+For any $j$ orthonormal vectors the sum of
+the absolute diagonal entries is bounded by
+the sum of the $j$ largest absolute eigenvalues
+of the increment. Expand in an eigenbasis,
+using squared coefficients with each row sum
+one and column sums at most one. Integrating
+gives the eigenvalue version. Apply it to
+\[
+                \begin{pmatrix}0&L\\ L^*&0\end{pmatrix}
+       \quad\text{and}\quad
+                \begin{pmatrix}0&D\\ D^*&0\end{pmatrix},
+\]
+using both signs of each selected singular
+value. This proves the claimed inequality,
+padding with zeros if necessary.
+
+Use $L=T$ and $D=T-T'$ and write $b_i$ for
+the singular values of $D$. For any increasing
+convex function $\psi$ on $[0,1)$ with
+$\psi(0)=0$ the difference inequality gives
+\[
+         \sum_i\psi(|a_i-b_i|)
+                    \le\sum_i\psi(\sigma_i(T')) .
+\]
+Indeed the partial-sum bounds imply the
+inequality for $(t-c)_+$ for each $c\ge0$
+by maximizing over the number of terms above
+$c$. Piecewise linear interpolation gives the
+general assertion on the finite set of values.
+Take $\psi(t)=-\log(1-t^2)$. We have
+$|a_i-b_i|\ge(a_i-\eta\,\keind_{i\le s})_+$.
+This proves the formula and the stated
+construction gives equality.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Proof of the minimum formula}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:optimal}]
+The bound $s\ge N$ was proved after
+Lemma~\ref{lem:dim}. For a competitor write
+$\mu$ for the product of $1-\sigma^2$ over
+the singular values $\sigma<1$ of $P$. The
+product of positive eigenvalues in
+\eqref{eq:normal} is $2^m\mu$, by using one
+singular pair at a time. For the original law
+it is $2^{2N}(\delta_1\delta_2)^N$.
+
+Restrict $P$ and $P_0^{\oplus N}$ to the
+orthogonal complement of the right singular
+space of $P$ at value one. On this domain
+$P$ is a strict contraction. By the min--max
+principle the singular values of the restricted
+original map are bounded below in order by
+the original list after deleting its first $m$
+entries. These are $2N-m$ ones and $N$ each
+of $\sigma_1,\sigma_2$. The rank and norm
+bounds on the change survive restriction.
+Lemma~\ref{lem:sv} bounds $\mu$ by the product
+for this list with the first $s$ singular
+values diminished as there. This is at most
+$\mu_{N,s}(\eta)$. Indeed $m\le N$, and the
+extra $N-m$ initial ones supply factors at most
+one and leave no more reductions for the other
+entries.
+
+The index from the graph on the competing
+lattice is $M^{t-67N}=M^{8N-m}$. Compare with
+the factor $(M^7/g)^N$ of the reference. Using
+\eqref{eq:degree}, \eqref{eq:whole} and
+\eqref{eq:ratio} in the coordinates of $\Phi$
+we get
+\begin{align}
+  \exp\big(2(F_M-N F_{\kiref})\big)
+    &=(g^N M^{N-m})^2
+       \Big(\frac{\theta}{4}\Big)^N
+       \kivol(\kiD_S)^2
+       \frac{2^{2N}(\delta_1\delta_2)^N}{2^m\mu}
+                                                        \notag\\
+    &\ge (g^N M^{N-m})^2
+            \theta^N\rho^m
+            \frac{(\delta_1\delta_2)^N}{\mu_{N,s}(\eta)} .
+                                                 \label{eq:lower}
+\end{align}
+For $m<N$ this is strictly larger than the
+bound at $m=N$, since $M^2>\rho$. With
+$\theta\rho=q_*$ this proves the required
+lower bound. Equality requires the support
+in Lemma~\ref{lem:dual}.
+
+For attainment keep fixed in every $A_0$
+the line of the first row of $Z_0$. On its
+orthogonal complement in the residual spaces
+use the original singular vectors, applying
+Lemma~\ref{lem:sv} to the list in \eqref{eq:mu}.
+All remaining singular values are strictly
+less than one. The support is exactly
+$S_1^{\oplus N}$ and passes all the required
+tests by Theorem~\ref{th:repair}. The null
+equations of the first rows with $u=v$ are
+integral. Indeed on a vector of the full
+lattice their evaluations depend only on
+the displacement in $\Gamma$, and the pairing
+of $(0,-1/4,1/2,0)\tp$ with the inverse image
+of $\beta(n,m)$ is $-m$ by \eqref{eq:beta}.
+Thus the lower bound on the covolume of the
+equations is attained as well. This proves
+\eqref{eq:optimal}.
+\end{proof}
+
+In particular the bound is sharp even if
+the competitor is allowed to mix every copy
+with every other one. An optimum can be
+obtained by allocating the rank changes to
+individual copies in the specified singular
+value order.
+
+\Needspace{8\baselineskip}
+\ntitle{Uniform counting and an irrational extremum}\label{sec:rat}
+
+A minimum in Theorem~\ref{th:optimal} is a real
+covariance on a rational support. It is
+realized through every fixed order on a
+weighted finite collection of integral pairs
+by Theorem~\ref{th:test}. For the uniform
+counting version there is a distinction.
+
+\begin{proposition}\label{prop:count}
+At integral scales, requiring a uniform
+multiset of pairs leaves the infimum in
+\eqref{eq:optimal} unchanged. For $\eta=1$
+it is a minimum under this requirement exactly
+when $s=N$ or $s\ge3N$, in the feasible range.
+\end{proposition}
+
+\begin{proof}
+Rational covariances on the given support
+give uniform multisets by Theorem~\ref{th:test}.
+Conversely an integral scale and a uniform
+multiset give rational second moments and
+therefore a rational covariance. These statements
+are invariant under the rational coordinate
+isomorphisms used here, with their rational
+metrics.
+
+Keep the rational lines where the two residual
+variables agree. On the orthogonal complements
+let $D'$ be the optimum change constructed above.
+First use $(1-\epsilon)D'$ for small positive
+$\epsilon$. The norm bound for the change now
+has slack. The new contraction on these
+complements is still strict since all the
+previously common directions on them were
+changed. Approximate the scaled change by
+rational matrices of rank at most $s$, using
+a rank factorization and rational bases of
+the complements. All strict inequalities
+persist, the support stays fixed, and the
+determinant tends to the optimum.
+
+At $\eta=1$ the changes for $s=N$ and for
+$s\ge3N$ simply erase entire rational blocks,
+so they are rational. If $N<s<3N$, the
+exponential of twice the optimal difference
+from the reference is
+\[
+  g^{2N}q_*^N\,
+          \delta_1^{\min(s-N,N)}
+          \delta_2^{\max(s-2N,0)} .
+\]
+This is irrational since the exponents are
+unequal and the two positive, distinct numbers
+are quadratic conjugates. For rational
+covariances the same exponential would be
+a ratio of determinants of rational Gram
+matrices. This is impossible.
+\end{proof}
+
+For every $s\ge N$ the limit as $\eta$ tends
+to zero has a common finite part.
+\[
+ \frac{\min F_M}{N}-F_{\kiref}(M)
+       +\tfrac12\log(\eta(2-\eta))
+    =\log(g\sqrt{q_*})+O(\eta).
+\]
+The implied constant is independent of $N,s,M$.
+Indeed each nonunit singular factor changes
+its logarithm by $O(\eta)$ and there are at
+most $2N$ of them. For $s=N$ the error is zero.
+Thus the divergent cost of approaching the
+original joint reading cannot be avoided by
+correlating copies.
+
+\Needspace{8\baselineskip}
+\ntitle{Which single linear form to use}\label{sec:forms}
+
+Return to one copy and $s=1$. The optimum
+in \eqref{eq:single} has a direct representative
+in the original ambient space. Let $f_*\in A_0$
+be the inverse image of $b$ under $P_W$. Its
+aggregate vector in $A$ is
+$R_0G_0^{-1}(1,0)\tp$. It has squared length
+$q_*$. In the residual variables the change
+subtracts $\eta$ times the orthogonal projection
+onto $\R f_*$. Thus in
+Proposition~\ref{prop:one} it is precisely
+$f=f_*$ and $\tau=\eta/q_*$.
+
+The associated scalar function on the first
+endpoint has coefficient row on the aggregates
+\[
+           (1,378/31027,189/31027,1836/31027).
+\]
+This is the transpose of $G R_0G_0^{-1}(1,0)\tp$.
+The same row acts on the second endpoint's
+aggregates because $f_*\in U$ is perpendicular
+to the six additional axes. Expressing it in
+the original output coordinates generally
+uses two different coefficient rows, since
+$B_1$ and $B_2$ differ.
+
+\begin{proposition}\label{prop:shared}
+For the family in Proposition~\ref{prop:one},
+require that $f$ be a common linear combination
+of the four original ambient coordinate sums.
+With $P_W f=b$ the least value of $L_f$ is
+\[
+ L_{\rm same}=\frac{41433880}{44008271}.
+\]
+It is attained at the coefficient row
+\[
+        \frac{1}{44008271}
+              (22290068,-10826329,5572517,-571865).
+\]
+Using just $f_v$ gives $L_{f_v}=55429397/6608087$.
+In particular $q_*<L_{\rm same}<L_{f_v}$.
+\end{proposition}
+
+\begin{proof}
+The whole $U+V$ is $U$ plus the six changed
+axes by \eqref{eq:extra}. The Gram of the
+projections of the four ambient sums onto
+this space is
+\[
+       B_* = B_1 G^{-1} B_1\tp + 6 e_3 e_3\tp ,
+                     \qquad e_3=(0,0,0,1)\tp .
+\]
+For a column of coefficients $z$ the constraint
+is $(B_1 R_0)\tp z=(1,0)\tp$ by restriction to
+$W$. Minimize $z\tp B_* z$ by taking
+\[
+      z=B_*^{-1}B_1 R_0
+         (R_0\tp B_1\tp B_*^{-1} B_1 R_0)^{-1}
+                  (1,0)\tp .
+\]
+Substitution of \eqref{eq:G} gives the stated
+row and value. The fourth diagonal of $B_*$
+gives the last value.
+\end{proof}
+
+For a fixed $f$ the best choice of $\tau$ in
+\eqref{eq:rankone} without a further norm bound
+is $1/L_f$. The minimum difference is
+$\log(g\sqrt{L_f})$. These comparisons refer
+to the family with the stated normalization
+$P_W f=b$. For general $f$ the parameter
+$\tau L_f$ need not be the norm of the
+residual change.
+
+\Needspace{8\baselineskip}
+\ntitle{Fewer requirements on one copy}\label{sec:eleven}
+
+For one copy we can dispense with the tests
+on aggregate sublists under another natural
+condition, or for sufficiently small norm
+changes. Keep the two marginal metrics and
+the kernel correlations. Require rational
+support and all the finite graph residues.
+Define
+\[
+  S_{\kifix}=\{(i_7x,i_{15}x):x\in D_\R,\ X_3(x)=0\}.
+\]
+This is the subspace fixed in the shared
+coordinates by \eqref{eq:Tw}. It is larger
+than the literal common subspace of the two
+physical embeddings.
+
+\begin{lemma}\label{lem:eleven}
+If the support contains $S_{\kifix}$, it contains
+$S_0$. With all the graph residues it then
+has dimension at least $74$.
+\end{lemma}
+
+\begin{proof}
+It suffices to test rational equations
+\eqref{eq:corr}, since the support and
+coordinates are rational. Each pair of the
+fixed subspace has residual components
+$(a,(a,Ja))$ in the notation of \eqref{eq:J},
+where $a=X(x)$ and $X_3=0$. This follows by
+projecting the one ambient vector $i_{15}x$
+to both spaces. On $A_0$ all such pairs are
+diagonal. Thus $u$ and $v$ have identical
+$A_0$ components.
+
+On the two remaining planes use the coordinates
+of \eqref{eq:G2}, writing $z,w$ for the
+components of $u,v$. The equation on the fixed
+subspace and equality of the two lengths give
+\begin{equation}\label{eq:tern}
+  C_2w-G_2z=a'\mathbf1,\qquad
+  z\tp G_2z=w\tp C_2 w,\qquad
+             \mathbf1=(1,1)\tp .
+\end{equation}
+Indeed $X_3=0$ is precisely
+$\mathbf1\tp JX=0$, so $a'\in\Q$ exists.
+Put $d'=z-w$. The first equation says
+$E_2 w=G_2 d'+a'\mathbf1$. Substituting
+into the second gives
+\[
+      (d')\tp L_2 d'=6(a')^2,
+                    \qquad L_2=G_2E_2^{-1}G_2+G_2 .
+\]
+This equation has no nonzero rational solution.
+From \eqref{eq:G2} the entries of $L_2$ are
+integral at eleven, the first diagonal entry
+is $4\bmod 11$ and $\ord_{11}\det L_2=1$.
+For example the first entry and the second
+pivot are
+\[
+ \frac{109733501394402384}{601671705625},
+ \qquad
+ \frac{1666546404523044}{672386650700995}.
+\]
+Complete the square at the unit pivot and
+scale to primitive coordinates at eleven.
+Reduction modulo eleven forces the first
+coordinate and $a'$ to vanish there, since
+$6/4$ reduces to the nonsquare seven. The
+second pivot has valuation one, forcing the
+second coordinate to vanish as well.
+This contradicts primitivity. It follows
+from \eqref{eq:tern} that $z=w=0$. Thus the
+only equations are among the original common
+ones, proving containment. Equality with
+$S_0$ is excluded by Proposition~\ref{prop:loss}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Uniformity when the support is allowed to move}\label{sec:move}
+
+\begin{corollary}\label{cor:small}
+On one copy retain only the full graph
+residues, the rational support, the original
+marginals, the kernel correlations and the two
+bounds on the change. The conclusion of
+Theorem~\ref{th:optimal} holds if the support
+contains $S_{\kifix}$. It also holds with no
+such containment for $0<\eta\le\eta_0$, where
+$\eta_0>0$ is independent of the modulus,
+the lift $w$ and the rank bound.
+\end{corollary}
+
+\begin{proof}
+With containment, Lemma~\ref{lem:eleven}
+replaces Lemma~\ref{lem:dim}. No other step of
+the lower bound used the aggregate sublists.
+The upper bound satisfies the stronger tests.
+
+Suppose now that $S_{\kifix}$ is not contained.
+Use the physical coordinates of the two systems.
+Choose a fixed integral basis for the lattice
+of $S_{\kifix}$ and a member $u$ outside the
+competing support $S$. We have
+\[
+           \operatorname{dist}(u,S)\le c_1\eta .
+\]
+Indeed $u\in S_0$, so $u=\Sigma_0\Sigma_0^+ u$.
+Replace $\Sigma_0$ in the first factor by
+the competing covariance to obtain a point
+of $S$ within that distance, by \eqref{eq:Phi}
+and \eqref{eq:normal}. The bound is uniform
+over the fixed basis.
+
+Let $\omega$ be the wedge of a lattice basis
+of $S\cap\Lambda$. The residue of $u$ belongs
+to the graph at every $M$. A point of
+$S\cap\Lambda$ represents that residue. Hence
+$u\wedge\omega$ is a nonzero integral exterior
+vector divisible by $M$. In the physical unit
+coordinates its norm is at least $M$, whence
+\[
+        \kivol_E(S\cap\Lambda)=\|\omega\|
+                       \ge M/(c_1\eta).
+\]
+For small enough $\eta$, the rank $t$ of the
+covariance is at least $73$ by continuity of
+the original positive eigenvalues. All its
+eigenvalues are at most two because the two
+marginals are identities. With graph index
+$M^{t-67}$ we obtain
+\[
+       \exp(F_M-F_{\kiref})\ \ge\
+                 c_2\, g\, M^{t-73}/\eta
+                 \ \ge\ c_2\,g/\eta ,
+\]
+where $c_2>0$ is fixed. For sufficiently small
+$\eta$ this exceeds the value from
+\eqref{eq:single} even at rank one.
+\end{proof}
+
+If one fixed support supplies every graph
+residue for unbounded moduli, it necessarily
+contains $S_{\kifix}$. The same exterior
+vector, if nonzero, could not be divisible
+by arbitrarily large integers. This implication
+does not require a fixed choice of the lifts.
+
+\Needspace{8\baselineskip}
+\ntitle{The literal readings in the finite experiment}\label{sec:literal}
+
+With $S_1$ and \eqref{eq:choicew}, the source
+lattice of the experiment projects onto all
+of $D$ at the first endpoint. At the second
+endpoint it projects onto
+\[
+       D'=\{y\in D:y\bmod M\in T_w(D_R)\bmod M\},
+                        \qquad [D:D']=7 .
+\]
+Indeed a prescribed $x$ can be paired over
+$R$ with $T_w x$. A prescribed $y$ in the
+indicated image modulo $M$ can be paired
+over $R$ with $T_w^{-1}y$, since $M D_R\subseteq
+T_w(D_R)$. To keep the specified endpoint
+integral and unchanged, take the difference
+in shared coordinates between the two endpoints.
+Multiply just this difference by a denominator
+clearing factor congruent to one modulo $M$.
+This retains the support condition and the
+finite graph. The chosen marginal metric on
+each projected lattice is its original one,
+by the identity diagonal blocks.
+
+Consequently, if $X^{\kio},X^{\kin}$ are the
+two whole integer endpoints, the normalized
+return counts give
+\begin{align*}
+ \lim_{T\to\infty}
+    \log\frac{\keP(X^{\kin}=0)}{\keP(X^{\kio}=0)}
+       =\log 7+\log\kivol(i_{15}D)-\log\kivol(i_7D).
+\end{align*}
+Use the two $67$-dimensional marginals of the
+local estimate in \kebase{}. In particular the
+finite index in this formula is retained even
+when the real joint covariance is varied.
+
+\paragraph{The unequal least representatives.}
+We spell out the
+\kimark{34x8i-cp397-least-read-obstruction}{Euler team's least-section test}
+in the experiment. At either endpoint set
+$Y_0=Y_1=0$ and denote by $v=Y_3$ its fourth
+reading. On the first endpoint the aggregates
+are $(z,-2z,4z,t)\tp$, so $8v-Y_2=7t$.
+At the second they are $(z',-2z',4z',t')\tp$,
+giving $8v-Y_2=15t'$. For value seven the
+least fourth readings and squared lengths are
+\[
+\begin{array}{c|cc}
+     &v&\text{length squared}\\ \hline
+  \text{first}&160877/161009&495123/805045\\
+  \text{second}&11264246/12073785&160727644/905533875 .
+\end{array}
+\]
+Indeed substitute $t=1$ and $t'=7/15$,
+respectively, in \eqref{eq:G} and minimize
+the one-variable quadratics. They give
+$z=-132/161009$ and $z'=-308/804919$.
+The first value of $v$ is a unit at both
+two and seven. The second vanishes modulo
+each prime.
+
+Include the two triple observations separately
+on one sample and use integral scales divisible
+by $15$, congruent to one modulo $M$. The
+values $(0,0,7T)$ occur at each endpoint
+for all large such $T$. For the second,
+$X_3=7T/15$ is integral and divisible by seven,
+as required by the forward image. In each
+experiment the conditional mean of $v/T$
+is the indicated rational value, even on each
+compatible graph class. These are conditionings
+on two different subsets of the same sample.
+Fixing both triples simultaneously would be a
+third observation, with its own joint Gaussian
+conditional law. The records themselves retain
+equal readings modulo $M$ in every case.
+
+\Needspace{8\baselineskip}
+\ntitle{Holding the two matched values together}\label{sec:together}
+
+There is an obstruction even if the two
+aggregate values agree under the exact
+arithmetic transition. Denote that transition
+by $T_*=I+h_0e_3\tp/15$. Write $s_7,s_{15}$
+for the two physical least sections on the
+aggregate spaces. For $X\in\R^4$ consider
+\[
+                 \big(s_7 X,\ s_{15} T_*X\big).
+\]
+Its two four-output lists agree exactly.
+
+\begin{proposition}\label{prop:across}
+The differences of the two projections to
+$W$ for these pairs span the whole plane
+$W_{\kiv}$. No minimum-degree support in
+Theorem~\ref{th:optimal} gives the two
+individual least means on all the corresponding
+joint fibers, even for one copy.
+\end{proposition}
+
+\begin{proof}
+Both least lifts annihilate $W_{\kih}$.
+Their difference paired against $W$ with
+coordinates $(z,s)$ is represented by the matrix
+\[
+  R_0\tp(G_4 T_*-G)
+      =\alpha R_0\tp c\tp c+
+             (R_0\tp G_4 h_0)e_3\tp/15 ,
+\]
+where $\alpha>0$ is the coefficient in
+\eqref{eq:rankdelta}. Indeed the adjoint of
+a least section pairs with a vector by its
+aggregates in the quotient metric, and $J R_0=0$.
+The two rows $c,e_3\tp$ are independent.
+The column $R_0\tp c\tp=(153,60)\tp$ pairs to
+zero with $(20,-51)$, whereas the other column
+pairs to $4\ell h_0=424$ by Lemma~\ref{lem:ell}.
+This proves the rank assertion.
+
+For example, the common integral aggregates
+$(4,-8,16,0)\tp$ of \eqref{eq:inter} are
+fixed by $T_*$. The pairing of the difference
+at $(z,s)=(0,1)$ is $60\alpha\cdot132\ne0$.
+But $\beta(1,0)$ pairs to zero there. These
+aggregate values therefore give a pair of
+least lifts outside $S_1$. The joint values
+themselves are available at all sufficiently
+large integral scales after scaling them by
+$T$, by the common integer vector and the
+support assertion in \kebase{}. A conditional
+mean of vectors in a linear subspace must lie
+in that subspace. This proves the obstruction
+by Theorem~\ref{th:optimal}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{What the comparison preserves}\label{sec:scope}
+
+The two integer systems and the five conditions
+are unchanged. The forward map is the identity
+on the common physical subspace and has the
+one-sided index at seven. The smaller image
+at two on the literal intersection remains
+\eqref{eq:inter}. Both marginal real metrics
+are unchanged. In a minimum-degree comparison
+the common real projections agree sample by
+sample on the kernel of the fourth reading
+in $W$. Their remaining common direction
+cannot be identified on the full finite graph.
+Approaching its original correlation has the
+explicit logarithmic cost of
+\eqref{eq:single}.
+
+The optimality theorem concerns the stated
+kernel correlations, degree and finite
+observations. Its copies are direct sums
+of whole pairs. It asserts no corresponding
+optimum for a tensor power with a different
+set of marks. It gives neither an isometry
+of the two old measured systems nor a
+comparison for all signed maps on the separate
+sixteen-letter construction. Those would
+require additional operations on the original
+objects.
+
+\end{document}

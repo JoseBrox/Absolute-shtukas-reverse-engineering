@@ -1,0 +1,40 @@
+# Conditional expectations on the original integer vectors
+
+**AP-007.34x8j and 34x8j1, 30 December 2026.** These are two standalone mathematical proofs in the equation-first series. They have been checked by the author. Independent review is pending. The [first paper](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf) gives the finite construction. The [second paper](print/the-least-degree-for-two-marked-systems-of-equations.pdf) computes the least degree on two of the original systems. The results have different hypotheses from the comparison with signed maps on sixteen letters.
+
+## Why take a conditional mean?
+
+The least real solution of $x+2y=1$ is $(1/5,2/5)$. It is not an integer vector. One can, however, average a finite collection of integer solutions to obtain exactly this vector. One can do it separately after fixing the residue of $y$ modulo 14. The problem becomes more restrictive when one collection must have the right averages for many different observations, including the fibers near the edge of its support.
+
+[Theorem 1 of 34x8j](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf#page=2) solves this problem for any Euclidean lattice and any fixed finite list of linear observations with rational kernels. Choose a modulus and a moment order. At large scale the construction gives a finitely supported probability law on the lattice. On every occupied exact fiber all compatible residue classes have equal probabilities. Within each class the moments through the selected order are exactly those of the corresponding Gaussian conditional law. For rational metrics at integer scales a uniform multiset of polynomial size in the scale suffices. The polynomial depends on the fixed data.
+
+The proof corrects a truncated lattice Gaussian by solving for the moments on all fibers at once. The essential estimates control the support in [division by lattice differences](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf#page=5) and keep [the boundary correction](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf#page=12) small enough for positivity. A complete [numerical example](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf#page=14) fits on a plane in three coordinates.
+
+In the same finite experiment, repeated conditional averages implement the finite subgroup averages and the real polynomial projections. One can recover the degree of the entire lattice of relations among a list of subspaces. On four bits this works for the 643 product partitions from the three pairings. Three parity readings can lose one binary digit although no pair does. See [the determinant and the four-bit calculation](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf#page=19). The initial metric is data in this theorem.
+
+## Which pairs of integer vectors can be used?
+
+Start with a joint Gaussian in a real subspace. At finite level prescribe a subgroup of allowed residue tuples. Every sample with the required second moments must lie on the real support. Its integral points have to supply all the prescribed classes. If two classes have the same finite observation, their difference must also lift to an integer vector in the exact kernel of the observation on that support. [Theorem 1 of 34x8j1](print/the-least-degree-for-two-marked-systems-of-equations.pdf#page=2) proves sufficiency as well as necessity. The kernel test depends on whether one reduces a reading in its actual image lattice or in an ambient lattice.
+
+The application uses the two [original 168-coordinate systems](../../mailbox/AP-007-34x8h-cp397-distinct-stage-boundary.md) with the same five equations. One has one fewer tied copy at each of six tags. On the literal intersection a total is divisible by four. In the first four-output image one congruence at seven is required. The forward map preserves the four readings. The two real metrics stay as given on their respective sides.
+
+The original real pair comes from projecting a single standard Gaussian to the two systems. At $M=2^h7^d$ with $d\ge1$ it can use at most the fraction $\gcd(M,106)/M$ of the prescribed forward graph. [Propositions 5 and 7](print/the-least-degree-for-two-marked-systems-of-equations.pdf#page=9) compute this loss and give a repair using only the fourth reading. The entire graph becomes available, including the conditional tests of Theorem 6.
+
+[Theorem 9](print/the-least-degree-for-two-marked-systems-of-equations.pdf#page=14) gives the sharp minimum log covolume, including the integer index and the determinant of the real covariance on its support. Both marginal metrics and every correlation involving the kernel of either four-output list stay fixed. The rank and norm bounds apply to the cross-correlation after the kernel variables are conditioned on. For $N$ copies the rank must change by at least $N$. The optimum holds even when different copies can be correlated with each other. At a minimum the projections on the common physical subspace agree in every direction except the one measured there by the fourth reading.
+
+[Proposition 18](print/the-least-degree-for-two-marked-systems-of-equations.pdf#page=25) distinguishes the two marginal conditional means from the conditional mean given both matching values. A specific common integral record excludes simultaneous recovery of the two marginal least lifts on that minimum-degree support. No isometry of the two original least sections, general height comparison, or complete signed sixteen-letter comparison follows.
+
+## Reproduction and status
+
+- [First TeX source](print/exact-conditional-gaussian-moments-on-integral-lattices.tex) and [second TeX source](print/the-least-degree-for-two-marked-systems-of-equations.tex). Use pdfLaTeX with repeated passes until references stabilize. Both sources are self-contained.
+- [Integer enumeration](../../computations/support/conditional_integral_observations.py) uses only Python 3. It checks all 127 points and 393,216 records in the plane example, 156 ordered fiber tests, all four residues, the partitions and joint images at six moduli.
+- [Exact matrix check](../../computations/support/cp397_joint_covariance.py) reconstructs the original 168 coordinates. It checks the projection, dual lattice, orthogonal lengths, the two nontrivial singular factors, the common mark, and the difference of the two least sections. The five dual minors have greatest common divisor one. The squared orthogonal lengths are $2903/11492$, $31027/29030$, $157295/124108$ and $21016501/786475$. The difference on matched values has rank two.
+
+Run these commands from the repository root with assertions enabled. The checks were run with Python 3.12.14 and SymPy 1.14.0.
+
+```sh
+python3 -B computations/support/conditional_integral_observations.py
+python3 -B computations/support/cp397_joint_covariance.py
+```
+
+The calculations check explicit data and examples. The estimates, uniformity in the number of copies and optimization are proved in the papers. No Lean compilation is claimed. The next comparison asks how to realize the two marginal least lifts on the same joint observation, and which original correlations this forces one to change.
