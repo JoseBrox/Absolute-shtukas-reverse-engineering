@@ -1,0 +1,1929 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.092}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Algebraic Hermitian metrics}
+\newcommand{\kqnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c4495247ed0c27dd3865a8935dd559162611682d/research/foundations-rebuild/print/one-projection-for-integral-images-and-real-least-norms.pdf}{\textup{AP-007.34x8i1}}}
+\newcommand{\krnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/3bfa08e1324ae120e62e0699801c8a15aa0b1c68/research/foundations-rebuild/print/recovering-integral-equations-from-their-real-metrics.pdf}{\textup{AP-007.34x8i2}}}
+\newcommand{\kscoord}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/609be93f715cc10c899b2351369f745ffc4c6e15/mailbox/AP-007-34x8i-cp397-actual-envelope-audit.md}{the Euler team's two-form calculation}}
+\newcommand{\ksgraph}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/fedc543cb1d09610ffa1dd1584a1db79455db15e/mailbox/AP-007-34x8i-cp397-regular-graph-audit.md}{the regular graph calculation}}
+\newcommand{\ksHom}{\operatorname{Hom}}
+\newcommand{\ksG}{\operatorname{Gal}}
+\newcommand{\ksNm}{\operatorname{N}}
+\newcommand{\ksD}{\mathcal D}
+\newcommand{\ksR}{\mathcal R}
+\newcommand{\ksL}{\mathcal L}
+\newcommand{\ksMat}{\operatorname{Mat}}
+\newcommand{\ksaudit}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/602ebb9b95c0a7f32a627a92facaa7ded0ddca3c/mailbox/AP-007-34x8i-field-and-rank-audit.md}{the Euler team's field and rank audit}}
+\newcommand{\kscpdim}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/45676bf1a2a321b4738cc99a9a096f392b29f397/mailbox/AP-007-34x8i-cp397-primitive-unit-axes-audit.md}{the original trace and branch calculation}}
+\newcommand{\kssecond}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/45676bf1a2a321b4738cc99a9a096f392b29f397/mailbox/AP-007-34x8i-degree-dual-common-plane-audit.md}{the subsequent degree and plane checks}}
+\hypersetup{pdftitle={Algebraic Hermitian metrics from integral equations},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8i3}{Algebraic Hermitian metrics\\from integral equations}{
+Give each free coordinate squared length one. Allow
+integral linear equations among the coordinates,
+then take the least norm for each prescribed output.
+We characterize the resulting metrics over an
+arbitrary number field by a condition on pairs of
+embeddings. After finite extension the construction
+gives every positive Hermitian metric with algebraic
+entries at the infinite places. For a lattice of
+rank $r$ the source can have rank $2r$, which is
+best possible. Over a field of degree $d$ at most
+$10dr$ free coordinates suffice, independently of
+all heights. A common measured plane gives simultaneous
+presentations preserving all operator norms on
+the full sources, with compatible integral and
+least sections.}
+
+\paragraph{A line of any rational squared length.}
+Take positive integers $p,q$. By four squares
+choose an integer vector $w$ with first coordinate
+one, last coordinate zero, and $w\tp w=pq$ in six
+coordinates. Put $v=p e_1+e_6$. Use the lattice
+\[
+           x v + y(qv-w),\qquad x,y\in\Z,
+                     \qquad\text{with output }x.
+\]
+It is primitive since $v,w$ have a unit minor.
+For given $x$ the least real lift occurs at
+$y=-x/q$. Indeed $w\tp v=p$, so $w$ is perpendicular
+to $qv-w$. The squared length of that lift is
+$(p/q)x^2$. The integral lift with $y=0$ still
+works at every prime.
+
+\paragraph{What changes over a number field?}
+At a complex embedding $\sigma$, computing a length
+uses both $\sigma$ and its complex conjugate.
+An automorphism carrying one such pair to another
+must transport the answer. We prove that this
+simple necessity suffices, even when the field
+is not normal. The main work is to arrange positivity
+and integrality at the same time.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The question on a fixed field}\label{sec:question}
+
+Let $F$ be a number field of degree $d$ with ring
+of integers $\cO$. An $\cO$-lattice $L$ of rank $r$
+is a finitely generated torsion-free $\cO$-module
+spanning $V=F\otimes_{\cO}L$ of dimension $r$.
+It is projective, since $\cO$ is a Dedekind domain.
+Choose a basis of $V$ over $F$. For every embedding
+$\sigma:F\hookrightarrow\C$ prescribe a positive
+definite Hermitian matrix $H_\sigma$ of size $r$,
+with
+\[
+             H_{\bar\sigma}=\overline{H_\sigma}.
+\]
+It gives the squared length $x^*H_\sigma x$
+of a column $x$ on $V_\sigma=V\otimes_{F,\sigma}\C$.
+Here $*$ is conjugate transpose. At a real embedding
+one can equivalently use the underlying real space
+before complexification.
+
+A \emph{presentation by unit coordinates} consists of
+a primitive submodule $S\subset\cO^a$ and a
+surjection $p:S\to L$. Primitive means that
+$\cO^a/S$ is torsion-free. Equivalently $S$ is the
+kernel of an integral matrix, by clearing the
+denominators of equations for $FS$. Both the
+inclusion and $p$ split over $\cO$. In particular
+the output extends to integral rows in the
+unit coordinates, with values in $L$.
+At every $\sigma$ we require
+\begin{equation}\label{eq:least}
+       x^*H_\sigma x=\min_{p_\sigma u=x}\|u\|_2^2,
+                    \qquad u\in S_\sigma\subset\C^a .
+\end{equation}
+At finite places $L$ itself, with its given maps,
+is the output lattice. There is no saturation of
+its image in a larger target.
+
+Let $N\subset\C$ be the normal closure of $F$,
+$\Sigma$ its set of embeddings of $F$, and
+$G=\ksG(N/\Q)$. Write $c$ for complex conjugation
+on $N$. The test on the matrices is
+\begin{equation}\label{eq:gal}
+  H_\sigma\in \ksMat_r(N),\qquad
+  g H_\sigma=H_{g\sigma}
+     \quad \text{if } g\bar\sigma=\overline{g\sigma},
+                      \qquad g\in G,\quad \sigma\in\Sigma .
+\end{equation}
+Here $g$ acts entrywise. The condition is invariant
+under a change of $F$-basis, since both factors
+of that basis change transform correctly on the
+indicated pairs. One may use any larger finite
+Galois field containing $N$. In fact elements
+fixing $N$ then fix all the entries by the test,
+and all automorphisms of $N$ lift.
+
+\begin{theorem}\label{th:fixed}
+A presentation by unit coordinates exists over
+$F$ if and only if \eqref{eq:gal} holds.
+One may take $a\le10dr$ and $S$ isomorphic to
+$L\oplus L$, with $p(x,z)=x$. For a finite list
+of such lattices, fix a single integral primitive
+element $\theta$ of $F$ over $\Q$. There is one integer $q>0$ for the
+whole list giving the two sections
+\begin{equation}\label{eq:sections}
+     x\longmapsto(x,0),\qquad
+     x\longmapsto \bigl(x,(\bar\sigma(\theta)-1/q)x\bigr).
+\end{equation}
+The first is integral. The second is the least
+section at $\sigma$. Consequently any integral
+linear map $f$ between members lifts by
+$(x,z)\mapsto(fx,fz)$, preserving both sections.
+
+Moreover the entire source with its induced
+metric can be taken to be $L\otimes P$ for one
+common measured plane $P$ on $\cO^2$. At
+$\sigma$ the form on $L\otimes P$ is
+\begin{equation}\label{eq:same}
+          H_\sigma[x]+h_\sigma H_\sigma[z-t_{\bar\sigma} x],
+      \qquad t_\rho=\rho(\theta)-1/q,\quad h_\sigma>0,
+\end{equation}
+where $H_\sigma[x]=x^*H_\sigma x$ and $h_\sigma$
+is common to the whole list. This preserves
+every operator norm on the entire lifted maps.
+\end{theorem}
+
+\begin{proof}[Necessity]
+In $F$-bases write $J$ for the matrix of the
+inclusion of $S$ and $P$ for the output. Put
+$A_\sigma=(\sigma J)^*\sigma J$. Orthogonal
+projection gives
+\[
+       H_\sigma^{-1}=(\sigma P)A_\sigma^{-1}(\sigma P)^*.
+\]
+Indeed the least lift is
+$A_\sigma^{-1}(\sigma P)^*H_\sigma x$ in the
+chosen basis of the source. It maps to $x$ and
+is perpendicular to the kernel. All these operations
+use algebraic field operations on entries at
+$\sigma,\bar\sigma$. This proves \eqref{eq:gal}.
+\end{proof}
+
+Sections~\ref{sec:trace}--\ref{sec:scalar} prove
+sufficiency. First we give its consequences for
+the necessary field and the number of variables.
+In \eqref{eq:sections} the term \emph{primitive
+element} means $F=\Q(\theta)$, with no assertion
+that $\cO=\Z[\theta]$.
+
+\Needspace{8\baselineskip}
+\ntitle{Exactly what finite extension permits}\label{sec:extensions}
+
+If $F$ is totally real, \eqref{eq:gal} says precisely
+that $H_\sigma=\sigma A$ for one matrix over $F$.
+Indeed a stabilizer fixes the entries at the given
+embedding and all embeddings form a single orbit.
+The matrix $A$ must then be positive at every real
+place. The situation after arbitrary finite extension
+is very different.
+
+\begin{theorem}\label{th:all}
+Let $K$ be any number field. On finitely many
+$\cO_K$-lattices prescribe Hermitian matrices
+as in Section~\ref{sec:question}, with the
+conjugation rule there. Use their unchanged values
+at all places above the given places upon extending
+scalars. Presentations by unit coordinates exist
+after a single finite extension if and only if
+all prescribed entries are algebraic.
+The extension may contain any specified finite
+extension of $K$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from the proof of
+Theorem~\ref{th:fixed}. For sufficiency choose a
+finite Galois field $E\subset\C$ containing $K$,
+the specified extension, the entries and
+$\sqrt{-1}$. Write $E^+=E\cap\R$.
+We construct a finite Galois extension $F/\Q$
+containing $E$ such that
+\begin{equation}\label{eq:cent}
+   g\in\ksG(F/\Q),\quad gc=cg
+                \quad\Longrightarrow\quad
+                    g|_E\in\{1,c|_E\}.
+\end{equation}
+In fact a commuting automorphism of $E$ outside
+this pair moves some real element, since
+$[E:E^+]=2$. Its image is still real. A rational
+number strictly between these two values and a
+choice of sign give $b\in E^+$ positive with
+negative image. Adjoin a square root of $b$ for
+each such automorphism and take the normal closure.
+A commuting lift would take the real square root
+to a real square root of a negative number.
+This proves \eqref{eq:cent}.
+
+For embeddings of the normal field $F$, the
+condition $g\bar\sigma=\overline{g\sigma}$
+means exactly that $g$ commutes with $c$. On
+the original entries and on $\sigma(K)\subset E$
+it acts either as the identity or as conjugation
+by \eqref{eq:cent}. Thus \eqref{eq:gal} follows
+from the prescribed conjugation rule. Apply
+Theorem~\ref{th:fixed} over $F$.
+\end{proof}
+
+All the lattices in this argument extend by
+$\cO_F\otimes_{\cO_K}(-)$. The extension is
+faithfully flat, so no relation or finite index
+condition on the original labels is erased.
+For example a local elementary divisor of
+valuation $h$ has valuation $eh$ at a prime
+of ramification index $e$. The old reduction
+modulo a prime power extends to that full depth.
+Replacing it by reduction at depth $h$ upstairs
+would in general change it.
+
+\paragraph{Scope.}
+The theorem gives a generating operation for
+algebraic metrics. It does not choose a metric
+from a finite lattice. Already on $\Z$, the same
+output and the same integral maps admit all
+positive rational squared lengths by the opening
+example. The dependence on a proposed comparison
+will be explicit in Section~\ref{sec:compare}.
+
+\Needspace{8\baselineskip}
+\ntitle{The minimum degree over a totally real base}\label{sec:degree}
+
+Let $K$ be totally real. Suppose that at a real
+embedding $i$ the desired metric is $i(A_i)$ where
+$A_i$ is a matrix over $K$. Require positivity
+at $i$ only. For several lattices use a tuple of
+matrices at each embedding and let $A_i$ denote
+that tuple. Count the number $s$ of distinct
+$A_i$ over $K$, using one $K$-basis per space.
+This number is independent of those basis choices.
+For example a single totally positive form over
+$K$ has $s=1$, even if its numerical values
+at the embeddings differ.
+
+\begin{theorem}\label{th:deg}
+The minimum degree $[F:K]$ for a simultaneous
+presentation of the given metrics, unchanged
+at each place above $i$, is
+\[
+                            2^{\lceil\log_2 s\rceil}.
+\]
+The lower bound allows arbitrary finite extensions,
+including nonnormal extensions.
+\end{theorem}
+
+\begin{proof}
+Put $l=\lceil\log_2 s\rceil$. Assign distinct
+vectors of $l$ signs to the $s$ different tuples.
+Choose $l$ elements $b_j$ of $K$ with exactly
+these signs at its embeddings. This uses just
+density of $K$ in the product of its real
+completions, by taking rational coordinates in a
+basis of $K$. Adjoin the $\sqrt{b_j}$. For an
+embedding $\sigma$ of this extension,
+\[
+           \bar\sigma(\sqrt{b_j})
+                 =\operatorname{sign}(\sigma b_j)
+                                      \,\sigma(\sqrt{b_j}).
+\]
+Thus an automorphism carrying $(\bar\sigma,\sigma)$
+to $(\overline{g\sigma},g\sigma)$ preserves every
+sign in the list. It transports the prescribed
+tuples as required in \eqref{eq:gal}, so
+Theorem~\ref{th:fixed} proves the upper bound.
+
+For the converse take a field $F/K$ of degree
+$m$ giving the presentations. In a normal closure
+$N$ let $X$ be the set of its $m$ embeddings of
+$F$ extending the fixed inclusion of $K$. Let
+$P$ be the faithful permutation group on $X$
+induced by $\ksG(N/K)$. It is transitive. Fix
+$v\in X$.
+
+For each tuple $A$, take the set of permutations
+of $X$ induced by
+\[
+       b=g c g^{-1},\qquad g\in\ksG(N/\Q),\quad
+                   i=(g^{-1}v)|_K,\quad A_i=A .
+\]
+They act on $X$ since $c$ fixes every conjugate
+of $K$ pointwise. This set is nonempty, consists
+of elements of order dividing two and is stable
+under conjugation by $P$: replacing $g$ by $h g$
+for $h\in\ksG(N/K)$ leaves $i$ unchanged.
+
+Let $X_A$ be the corresponding set of points
+$b v$. These subsets are disjoint for distinct
+tuples. Indeed transporting the physical pair
+$(c g^{-1}v,g^{-1}v)$ by $g$ gives the pair
+$(b v,v)$ with transported value $A$. Two
+transports to the same pair give the same value,
+by applying \eqref{eq:gal} to the inverse of one
+transport composed with the other.
+
+If $X_A$ is a singleton, all the conjugates of a
+corresponding permutation have the same value at
+$v$. They therefore agree at every point by
+transitivity and the permutation is central.
+Central elements of order dividing two form an
+elementary abelian subgroup of order $z$. Its
+action is free, since fixing a point would imply
+fixing them all. Thus $z$ is a power of two
+dividing $m$, and there are at most $z$ singleton
+sets. Counting the other sets with at least two
+elements gives
+\[
+                            2s\le m+z .
+\]
+If $m$ is a power of two this gives $s\le m$.
+Otherwise, with $2^j<m<2^{j+1}$, the gap
+$2^{j+1}-m$ is a positive multiple of $z$.
+Thus $s\le2^j$. In both cases $m\ge2^l$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One matrix at every place}\label{sec:constant}
+
+Here the base is $\Q$ and we ask for the same
+positive real matrix $H$ at every place of a number
+field $F$. Put $E=\Q(H)$, adjoining the entries.
+The field $F$ need not contain $E$. Even over
+different embeddings of $F$, the required entries
+at a complex place can come from the two
+conjugate images together.
+
+\begin{theorem}\label{th:small}
+Suppose $E$ is totally real of degree $h>1$.
+Write $m(H)$ for the least possible $[F:\Q]$.
+Then
+\[
+  2^{\lceil\log_2(h+1)\rceil}
+     \le m(H)\le
+     \begin{cases}
+           4&h=2,\\
+           2^{h-1}&h\ge3.
+     \end{cases}
+\]
+In particular the exact degrees for $h=2,3,4$
+are $4,4,8$, respectively. For $h=1$ the degree
+is one.
+\end{theorem}
+
+\begin{proof}
+For the lower bound take the normal closure $N$
+of a realizing field $F$. It contains $E$ by
+\eqref{eq:gal}. Let $P$ be the group on the
+$m=[F:\Q]$ embeddings of $F$ generated by all
+$b=g c g^{-1}$ for $g\in\ksG(N/\Q)$. The action
+of the full Galois group on these embeddings is
+faithful. Every element of $P$ fixes all conjugates
+of $H$, by total reality of $E$.
+
+Group these $b$ according to the $h$ values of
+$gH$. On any embedding $v$, two groups for
+different values have disjoint image sets.
+This follows as in Theorem~\ref{th:deg} by
+transport to the pair $(bv,v)$, now using that
+every original value is $H$. These families are
+stable under conjugation by $P$. Thus if $P$
+has more than one orbit, each contains at least
+$h$ elements and $m\ge2h$, which suffices.
+
+If $P$ is transitive, the same count of singleton
+sets applies with one improvement. No $b$ is
+the identity. Otherwise they would all be the
+identity and their image sets would overlap.
+With $z$ as in the preceding proof this gives
+\[
+                               2h\le m+z-1 .
+\]
+Hence $h<2^{\lfloor\log_2 m\rfloor}$, proving
+the lower bound.
+
+For $h=2$ apply Theorem~\ref{th:deg} to $K=E$
+with the two matrices $H$ and its conjugate,
+assigned so that the desired value at both places
+is $H$. This gives degree four over $\Q$.
+For $h\ge3$, choose $u\in E$ negative at the
+distinguished embedding and positive at all
+others. Take a normal field containing all
+conjugates of $E$ and all square roots of their
+corresponding images of $u$. Consider the set
+of choices of one root of each $\sigma u$,
+indexed by embeddings $\sigma$ of $E$, modulo
+a simultaneous reversal of all signs. It has
+$2^{h-1}$ elements. Automorphisms act on these
+choices, moving the indices as well as the roots.
+
+Fix one choice and let $F$ be the field fixed by
+its stabilizer. Embeddings of $F$ correspond to
+the orbit of the choice. Complex conjugation
+flips just the root at the distinguished index.
+An automorphism carrying one conjugate pair
+of choices to another must preserve this index.
+Indeed different single flips give different
+choices modulo simultaneous reversal when
+$h\ge3$. The automorphism thus fixes $H$.
+This verifies precisely \eqref{eq:gal} in the
+larger normal field, proving the upper bound.
+\end{proof}
+
+\paragraph{A change if the cubic has nonreal conjugates.}
+If $E$ has degree three with only one real embedding,
+the exact answer is three. Take $F=E$. There is
+one real diagonal pair. An automorphism preserving
+it fixes $E$ pointwise. An automorphism carrying
+a nonreal physical pair to another preserves
+the remaining embedding, which is the real one.
+Again it fixes $H$. This gives sufficiency. In
+general transporting all conjugates of the entries
+to pairs ending at one embedding, as above,
+requires at least $[\Q(H):\Q]$ different first
+entries of the pairs. This gives necessity.
+
+\Needspace{8\baselineskip}
+\ntitle{The original pair and a test with three forms}\label{sec:compare}
+
+For positive real forms $G_i$ on one space, call
+$H$ the \emph{minimum-determinant upper form} if it
+minimizes $\det H$ subject to $H\ge G_i$ for all $i$.
+The inequalities mean positive semidefinite
+differences. In the inverse variable $X=H^{-1}$
+this is maximization of $\log\det X$ under
+$0<X\le G_i^{-1}$. The closed feasible region
+including singular matrices is compact and contains
+a positive definite point. The positive determinant
+maximum is unique by strict concavity of
+$\log\det$. For algebraic input the optimum is
+algebraic: the defining inequalities and determinant
+maximality are a formula over the real algebraic
+numbers with a unique real solution. This uses
+quantifier elimination for real closed fields.
+Thus Theorem~\ref{th:all} applies even if the answer
+has conjugates of different signatures.
+
+\paragraph{Two rational forms.}
+For two positive rational forms $G,B$, make $G$
+the identity and $B$ diagonal by a real congruence.
+Invariance under every change of coordinate signs
+forces the optimum to be diagonal. So one takes
+$\max(1,\lambda)$ on each eigenspace of $G^{-1}B$.
+All the eigenvalues are positive real algebraic
+numbers and all their conjugates occur among them.
+The spectral projectors are polynomials in $G^{-1}B$
+over their totally real splitting field. In the
+original basis,
+\[
+                 H=G\sum_\lambda\max(1,\lambda)P_\lambda,
+\]
+where $P_\lambda$ is the projector onto the full
+eigenspace. Under any embedding of this field the
+projectors are permuted and the coefficient assigned
+to an eigenspace is either one or its own positive
+eigenvalue. Consequently the pairing over the
+splitting field is totally positive. It realizes
+the optimum at a chosen place, possibly giving a
+different form elsewhere.
+
+\paragraph{The labelled plane of CP397.}
+Use the two held stages and the specified arrow of
+\ksgraph{}. The actual coordinates are
+$(z,-2z,4z,t)$ on the first plane, with
+$(z',t')=(z+t/15,7t/15)$ on the second. In
+the common frame take the forms derived in
+\kscoord{}:
+\begin{align*}
+ G[z,t]&=\frac{84z^2}{5}+\frac{3t^2}{5}
+                  +\frac{(33z+36t)^2}{86190},\\
+ B[z,t]&=\frac{84z^2}{5}+\frac{56zt}{25}
+         +\frac{56t^2}{225}+\frac{2(33z+19t)^2}{172353}.
+\end{align*}
+The determinant of $B-G$ is negative. Modulo 19 the
+trace and determinant of $G^{-1}B$ are 10 and 12,
+so the discriminant is 14, a nonsquare. Thus its
+two eigenvalues $\lambda_-<1<\lambda_+$ generate a
+real quadratic field. The entries of
+\[
+           H=G+\frac{\lambda_+-1}{\lambda_+-\lambda_-}
+                                          (B-\lambda_-G)
+\]
+generate this field since $\tr(G^{-1}H)=1+\lambda_+$.
+The conjugate $H'$ has diagonal $(\lambda_-,1)$
+in the normalized frame. It is the maximum-determinant
+common lower form, and $HG^{-1}H'=B$. The same
+upper form at \emph{all} places instead requires
+and admits degree four by Theorem~\ref{th:small}.
+In particular the field obtained by adjoining the
+positive fourth root of the discriminant works,
+as observed in \ksaudit{}. It has two real
+embeddings and a conjugate pair. The sign of
+the square root distinguishes the two restrictions
+to the quadratic field.
+
+These assertions concern the forms on the common
+span. On the marked lattice the comparable output
+uses the actual image under the displayed arrow.
+The denominator 15 is a unit at 2 and 7, and
+its determinant $7/15$ loses one digit at 7.
+Faithfully flat extension retains this condition.
+It neither replaces the image by the full target
+nor enlarges the raw intersection to this plane.
+The literal overlap on this plane has $t=0$ and
+$z\in4(\Z_{(2)}\cap\Z_{(7)})$ by \ksgraph{}.
+For a global comparison one must specify the
+lattice at the other primes as well, in particular
+at 3 and 5.
+
+\paragraph{An obstruction with three integral forms.}
+Let $s=\sqrt5$, $A=\diag(2,20)$,
+\[
+     M(x,y)=\begin{pmatrix}x&y\\y&-x\end{pmatrix},
+    \qquad (x_i,y_i)=(-1,2),\ (2,1),\ (2,-1).
+\]
+The three $G_i=A+M(x_i,y_i)$ are integral positive
+definite. Their optimum is $H=A+sI$. To see this,
+$H-G_i$ is positive semidefinite with kernel
+projector $P_i=(I+M(x_i,y_i)/s)/2$. The matrix
+$H^{-1}/\tr(H^{-1})$ is in the convex hull of these
+three projectors: its corresponding point
+\[
+                       (18s/(22+2s),0)
+\]
+lies between $(1,0)$ and $(2,0)$ in the triangle
+of their parameters. Thus $H^{-1}=\sum_i Y_i$
+with $Y_i$ positive multiples of $P_i$.
+The matrices $H Y_i H$ sum to $H$ and are killed
+on the left by $G_i^{-1}-H^{-1}$. For any feasible
+$X$ this gives
+\[
+       \log\det X-\log\det H^{-1}
+        \le\tr\bigl(H(X-H^{-1})\bigr)
+        =\sum_i\tr\bigl(HY_i H(X-G_i^{-1})\bigr)\le0 .
+\]
+This proves the claim. The conjugate $A-sI$ is
+indefinite. No totally real extension can realize
+the optimum even at one chosen place by unit
+coordinates: the other embedding of the quadratic
+field must extend, and the conjugate form there
+would fail positivity. On a field allowing complex
+places the same optimum at every place again has
+minimum degree four.
+
+\Needspace{8\baselineskip}
+\ntitle{Rational coordinates for the pairs of embeddings}\label{sec:trace}
+
+We prove the sufficiency in Theorem~\ref{th:fixed}.
+The goal is an integral matrix with columns giving
+a split inclusion of $L\oplus L$. We will first
+construct an integral positive quadratic form on
+a larger rational vector space. An expression of
+this form as a sum of integral squares will give
+the required inclusion. We can suppose $r>0$.
+
+\paragraph{The integral dual.}
+Write $L^\vee=\ksHom_{\cO}(L,\cO)$ in the chosen
+dual $F$-basis as a lattice of rows. Choose a
+$\Z$-basis $e_1,\ldots,e_n$ of this module,
+$n=dr$, and let $E$ be the matrix with these rows.
+The map $E:L\to\cO^n$ is a split injection.
+Indeed the rows generate $L^\vee$ over $\cO$,
+so there is a split surjection $\cO^n\to L^\vee$.
+Dualize and use projectivity. Set
+\[
+           E_\sigma=\sigma E,\qquad
+             U=(E_\sigma)_{\sigma\in\Sigma},
+\]
+where the $d$ blocks of $U$ are juxtaposed
+horizontally. The matrix $U$ is invertible over
+$N$. This follows from
+$F\otimes_\Q N=\prod_{\sigma\in\Sigma} N$:
+the rows are a rational basis of the underlying
+$\Q$-space of $F$-linear functionals, expressed
+in the embedding coordinates.
+
+\paragraph{Bilinear blocks.}
+For a rational symmetric matrix $C$ of size $n$
+write
+\begin{equation}\label{eq:blocks}
+                C_{\rho\tau}=E_\rho\tp C E_\tau
+                 \quad(\rho,\tau\in\Sigma).
+\end{equation}
+These are the blocks of $U\tp C U$, with ordinary
+transpose, even over $\C$. We have an exact
+correspondence with arrays over $N$ satisfying
+\[
+          C_{\tau\rho}=C_{\rho\tau}\tp,\qquad
+          C_{g\rho,g\tau}=g C_{\rho\tau}.
+\]
+Indeed inversion by $U$ recovers a symmetric matrix
+fixed by $G$. On extending the rational space to
+$\R$ the only conditions on the complex blocks are
+transpose symmetry and
+$C_{\bar\rho,\bar\tau}=\overline{C_{\rho\tau}}$.
+This also follows by inverting $U$. In particular
+the Hermitian matrix of the form in embedding
+coordinates is
+\begin{equation}\label{eq:permute}
+                  U^* C U=(C_{\bar\rho,\tau})_{\rho,\tau}.
+\end{equation}
+Positivity is tested after this permutation of
+the block rows. The blocks indexed by
+$(\bar\sigma,\sigma)$ before permutation are the
+physical diagonal blocks.
+
+Let $\ksR\subset\Sigma^2$ be the union of the
+$G$-orbits of all $(\bar\sigma,\sigma)$. It is
+stable under reversal, since $c$ reverses each
+generating pair. Write $\ksD$ for the rational
+space of symmetric matrices with blocks zero
+outside $\ksR$. Over $\R$ the preceding description
+still applies with precisely these zeros imposed.
+For clarity, over $N$ the space of allowed block
+arrays with transpose symmetry has a basis of
+coordinate arrays, and the zero conditions are
+stable under $G$. After inversion by $U$, their
+solution space has a unique reduced row echelon
+basis in the fixed matrix coordinates. Its
+uniqueness makes that basis rational. This proves
+the scalar extension assertion.
+
+By \eqref{eq:gal} there is exactly one $C\in\ksD$
+such that
+\begin{equation}\label{eq:chosenC}
+                        C_{\bar\sigma,\sigma}=H_\sigma .
+\end{equation}
+Transport these prescribed entries by $G$.
+Consistency is \eqref{eq:gal}, and reversal gives
+transpose by Hermitian symmetry and the conjugation
+rule. This $C$ need not be positive. The purpose
+of the second variable in the source is to repair
+that problem without changing the least values.
+
+\Needspace{8\baselineskip}
+\ntitle{One extra copy and the integral congruence}\label{sec:cross}
+
+Let $\theta$ be as in Theorem~\ref{th:fixed}.
+Multiplication by $\theta$ on the rows of $E$
+is given by an integral matrix $T_0$, so
+$T_0 E_\sigma=\sigma(\theta) E_\sigma$. Take
+$q\ge1$ a positive integer with $qC$ integral,
+to be increased later by taking multiples. Put
+\[
+           T=T_0-I/q,\qquad
+           t_\sigma=\sigma(\theta)-1/q .
+\]
+Thus $T E_\sigma=t_\sigma E_\sigma$, and the
+$t_\sigma$ are all distinct. Their pairwise
+differences are independent of $q$.
+
+On two copies of the rational coordinates take
+the symmetric matrix
+\begin{equation}\label{eq:cross}
+     M(D)=\begin{pmatrix}
+                    C+T\tp D T&-D T\\
+                    -T\tp D&D
+                \end{pmatrix},
+                   \qquad D\in\ksD .
+\end{equation}
+The order of multiplication in the two cross
+blocks is essential. On two columns $(x,z)$,
+$(x',z')$ in the $\rho$ and $\tau$ embedding
+coordinates, its bilinear block is
+\begin{equation}\label{eq:tshift}
+      x\tp C_{\rho\tau}x'
+             +(z-t_\tau x)\tp D_{\rho\tau}(z'-t_\rho x').
+\end{equation}
+In particular the diagonal block of the
+\emph{Hermitian} matrix at $\sigma$ has value
+\begin{equation}\label{eq:diag}
+       x^*H_\sigma x+
+           (z-t_{\bar\sigma}x)^*D_{\bar\sigma,\sigma}
+                                  (z-t_{\bar\sigma}x).
+\end{equation}
+If $M(D)$ is positive definite, this has the
+desired minimum, attained at $z=t_{\bar\sigma}x$.
+This explains the conjugated embedding in
+\eqref{eq:sections}. In particular the section
+need not come from a single map over $F$.
+
+\begin{lemma}\label{lem:cong}
+Let $\ksL$ consist of the matrices of $\ksD$
+with integral entries in the original rational
+coordinates. For
+\begin{equation}\label{eq:coset}
+                          D\in-q^2 C+q^2\ksL
+\end{equation}
+the full matrix $M(D)$ has integral entries.
+\end{lemma}
+
+\begin{proof}
+Both $D$ and $D/q$ are integral, so both cross
+blocks are integral. In the first block expand
+\[
+      C+T_0\tp D T_0-(T_0\tp D+D T_0)/q +D/q^2 .
+\]
+Its first and last terms together are integral
+by \eqref{eq:coset}. This proves the lemma.
+\end{proof}
+
+We will arrange for $M(D)$ to be positive definite
+with arbitrarily large minimum on nonzero integral
+vectors. This last assertion concerns the integral
+vectors in $\Z^{2n}$, before applying the maps
+$E_\sigma$. There is no lower bound required on
+the given $H_\sigma$ other than strict positivity.
+
+\Needspace{8\baselineskip}
+\ntitle{Positive completion in the embedding coordinates}\label{sec:positive}
+
+Split $\ksD_\R$ as a direct sum $W_0\oplus W_1$.
+Use $W_0$ for the physical diagonal blocks and
+$W_1$ for the other blocks on $\ksR$, using the
+transpose and conjugation rules of
+Section~\ref{sec:trace}. Let $D_0\in W_0$ have
+the identity at every physical diagonal block.
+For each remaining allowed pair prescribe
+\begin{equation}\label{eq:off}
+          (D_1)_{\rho\tau}
+          =\frac{- C_{\rho\tau}}
+            {(t_{\bar\rho}-t_\tau)(t_{\bar\tau}-t_\rho)} .
+\end{equation}
+Both factors are nonzero since $\tau\ne\bar\rho$.
+These blocks define $D_1\in W_1$, independent of
+$q$. They have the required symmetries.
+
+\begin{lemma}\label{lem:positive}
+There are a neighborhood $\mathcal U$ of $D_1$
+in $W_1$, numbers $\alpha>0$, $b_0>0$, and a fixed
+norm on the blocks with the following property.
+If
+\[
+           D=bD_0+D'_0+D'_1,\qquad
+           b\ge b_0,\quad D'_0\in W_0,\quad
+           \|D'_0\|\le b/4,\quad D'_1\in\mathcal U,
+\]
+then in Hermitian embedding coordinates
+\begin{equation}\label{eq:coercive}
+ M(D)[x,z]\ \ge\ \alpha\sum_\sigma\|x_\sigma\|^2
+       +\frac{b}{2}\sum_\sigma
+                       \|z_\sigma-t_{\bar\sigma}x_\sigma\|^2 .
+\end{equation}
+All these choices can be made independently of
+$q\ge1$.
+\end{lemma}
+
+\begin{proof}
+Use coordinates $x_\sigma$ and
+$y_\sigma=z_\sigma-t_{\bar\sigma}x_\sigma$.
+On $y=0$, a bilinear block \eqref{eq:tshift}
+outside the physical diagonal, after substitution
+in the two slots, becomes
+\[
+        C_{\rho\tau}
+          +(t_{\bar\rho}-t_\tau)(t_{\bar\tau}-t_\rho)
+                                         D_{\rho\tau}.
+\]
+It vanishes at \eqref{eq:off}. The restriction
+of the Hermitian matrix is then the direct sum
+of the $H_\sigma$ by \eqref{eq:diag}. It remains
+bounded below by $2\alpha I$ for a sufficiently
+small bounded neighborhood of $D_1$.
+
+The $bD_0$ term contributes exactly $b\|y\|^2$.
+The $D'_0$ term affects only the $y$-block
+and is bounded in absolute value by $b\|y\|^2/4$,
+using the operator norm on that block.
+All the remaining coefficients in $x,y$ are
+bounded by a constant independent of $q$, since
+the differences of the $t_\sigma$ are fixed.
+If the cross block has norm at most $C_1$, its
+contribution in absolute value is at most
+$\alpha\|x\|^2+C_1^2\|y\|^2/\alpha$. Increasing
+$b_0$ absorbs this and the bounded remaining
+$y$-block. This proves \eqref{eq:coercive}.
+\end{proof}
+
+The choices in this lemma are real. Requiring
+arithmetic entries independently in each block
+would lose the Galois relations. The next step
+imposes the single integral congruence
+\eqref{eq:coset} on the entire matrix.
+
+\Needspace{8\baselineskip}
+\ntitle{Approximation in an integral congruence class}\label{sec:dense}
+
+\begin{lemma}\label{lem:dense}
+The projection of $\ksL$ from $\ksD_\R$ onto
+$W_1$ along $W_0$ is dense. For each fixed $q$
+as above, the coset \eqref{eq:coset} meets the
+region of Lemma~\ref{lem:positive} for arbitrarily
+large $b$.
+\end{lemma}
+
+\begin{proof}
+The lattice $\ksL$ has full rank in $\ksD_\R$
+since $\ksD$ is a rational subspace. If its
+projection were not dense, a nonzero real linear
+functional on $W_1$ would have integral values on
+that projection. Here is the elementary subgroup
+fact being used. Take the closure of the projection
+and divide by its largest vector subspace. The
+resulting subgroup is discrete. Otherwise a sequence
+of nonzero elements tending to zero, with their
+unit directions converging along a subsequence,
+would give a whole line in the closure by taking
+integer multiples. The discrete subgroup spans
+the remaining space, so is a full lattice there.
+For example choose a basis from the subgroup and
+use compactness of the closed fundamental
+parallelepiped to see that the sublattice it
+generates has finite index. A nonzero dual lattice
+element gives the functional if the remaining
+space is nonzero.
+
+Pull back this functional. It is rational on
+$\ksD$ because it takes integer values on $\ksL$.
+Its complexification vanishes on the space of
+blocks supported on the physical diagonal. Indeed
+the real part of that block space, with the
+conjugation condition, is precisely $W_0$. Under
+the block correspondence over $N$ a rational
+functional vanishing there vanishes also on its
+translates by $G$. These span all symmetric arrays
+supported on $\ksR$: a single diagonal pair of
+indices or a pair with its transpose can be moved
+from the physical diagonal to each allowed position
+with arbitrary entries subject to transpose
+symmetry. This contradicts nonvanishing.
+
+The projection of every translate of $q^2\ksL$
+is therefore dense too. Choose one $D^*$ in
+\eqref{eq:coset} whose $W_1$ component is in
+$\mathcal U$. In the compact real torus
+$\ksD_\R/q^2\ksL$ there are positive integers
+$b_j\to\infty$ with $b_jD_0\to0$ modulo that
+lattice. Indeed choose a convergent subsequence
+of the positive multiples with gaps increasing
+to infinity, then take consecutive differences.
+Hence for some $L_j\in q^2\ksL$,
+\[
+                      L_j-b_j D_0\longrightarrow0 .
+\]
+The sequence $D^*+L_j$ has its $W_1$ component
+in $\mathcal U$ eventually, and its $W_0$
+component differs from $b_jD_0$ by a bounded
+amount. This proves the assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A large minimum with prescribed small quotients}\label{sec:minimum}
+
+For a real symmetric positive definite matrix $A$
+of size $k$, put
+\[
+             \min_\Z A=\min_{0\ne v\in\Z^k}v\tp A v .
+\]
+This is the minimum \emph{squared} length.
+
+\begin{proposition}\label{prop:min}
+Given any $B>0$, there are a choice of $q$ and
+a matrix $D$ in \eqref{eq:coset} such that
+$M(D)$ is integral positive definite with
+$\min_\Z M(D)>B$. In a finite list of such problems
+the same $q$ works.
+\end{proposition}
+
+\begin{proof}
+Fix the integral primitive element $\theta$.
+Use Lemma~\ref{lem:positive} and take $b_0\ge2$.
+In the original rational coordinates the vectors
+being tested have the form
+\[
+                 (Ux,Uz)\in\Z^{2n}.
+\]
+The right side of \eqref{eq:coercive} bounds
+$\|x\|^2+\|z\|^2$ below in the sense that it is at
+least a fixed positive multiple of this sum:
+all $|t_{\bar\sigma}|$ are bounded independently
+of $q$. As $U$ is fixed, only a finite list of
+nonzero integral vectors can give value at most
+$B$, uniformly for every $q$ and all matrices
+in Lemma~\ref{lem:positive}.
+
+For each such vector the equations
+\[
+               z_\sigma=(\bar\sigma(\theta)-1/q)x_\sigma
+                          \quad(\sigma\in\Sigma)
+\]
+hold for at most one $q$. If $x=0$ they cannot
+hold at all, and otherwise two choices would
+force the nonzero part of $x$ to vanish.
+Take a multiple $q$ clearing the denominators
+of $C$ and avoiding the finite exceptional list.
+For fixed $q$ the second sum in
+\eqref{eq:coercive} without its factor $b/2$
+is now positive for every vector under consideration.
+Apply Lemma~\ref{lem:dense} with $b$ sufficiently
+large to exclude all these vectors as well.
+Integrality is Lemma~\ref{lem:cong}. A finite
+union of lists and a common denominator prove
+the last assertion.
+\end{proof}
+
+The minimum is enlarged on an auxiliary integral
+lattice. The original prescribed Hermitian
+quotients in \eqref{eq:diag} have stayed exactly
+fixed. Even on a line a large integral minimum
+can coexist with a small quotient, since the
+least lift need never be integral.
+
+\Needspace{8\baselineskip}
+\ntitle{A primitive sum of at most five squares per variable}\label{sec:squares}
+
+We give the quantitative lattice fact used in
+our construction. It needs no uniform bound on
+the ratio of the longest to the shortest basis
+vectors.
+
+\begin{lemma}\label{lem:squares}
+For each $k$ there is $B_k$ such that an integral
+symmetric positive definite $k$ by $k$ matrix
+$A$ with $\min_\Z A>B_k$ can be written
+\[
+                     A=J\tp J,\qquad J\in\ksMat_{5k,k}(\Z),
+\]
+with $J$ admitting an integral left inverse.
+\end{lemma}
+
+\begin{proof}
+We first record a basis estimate for a real
+lattice of rank $l$ and minimum squared length
+$u$. It has a basis with Gram matrix at least
+$c_l u I$ for a constant $c_l>0$ depending only
+on $l$. Choose a shortest vector. It is primitive,
+so the orthogonal projection away from it gives
+a lattice of rank $l-1$. Any nonzero projected
+vector lifts with component in the first direction
+of length at most $\sqrt u/2$, by subtracting an
+integer multiple. Thus the projected minimum is
+at least $3u/4$. Repeat on the projection, lifting
+the chosen basis in this way. In the successive
+orthogonal directions the basis matrix is a
+diagonal of entries at least
+$(3/4)^{(l-1)/2}\sqrt u$ times a unit upper
+triangular matrix with off-diagonal entries of
+absolute value at most $1/2$. The inverses of
+the latter matrices are bounded in terms of $l$,
+proving the estimate.
+
+\paragraph{A pivot vector.}
+For a large integer $a$ choose a primitive
+$v\in\Z^5$ of squared length $a$ whose first two
+entries are coprime integers $p,b$ with
+$p\in\{1,2\}$ and $b=a^{1/4}+O(1)$. We use
+Legendre's three-square theorem: a nonnegative
+integer is a sum of three integer squares exactly
+when it is not $4^j(8l+7)$ for nonnegative
+integers $j,l$. For $a\not\equiv1\bmod8$ take
+$p=1$ and choose $b$ with $b^2$ equal to zero
+or one modulo eight so that
+$a-1-b^2$ is in $\{1,2,3,5,6\}$ modulo eight.
+One can use $b^2=1$ for $a\equiv0,5$ and zero
+in the other cases. For $a\equiv1\bmod8$ use
+$p=2$ and odd $b$ with $b^2\equiv a-8\bmod16$,
+possible since the residue is 1 or 9. Then
+$a-4-b^2$ is four times a number congruent to
+one modulo four. In all cases take $b$ within
+a bounded distance of $a^{1/4}$. The remainder
+is positive for large $a$, and the theorem
+supplies the other three coordinates.
+
+For any integer $m$ one can now choose $w\in\Z^5$
+with
+\begin{equation}\label{eq:shorterror}
+           v\tp w=m,\qquad
+             \|w-(m/a)v\|\le C_2 a^{1/4}
+\end{equation}
+for an absolute constant $C_2$. Round the five
+coordinates of $(m/a)v$ first, giving an integer
+inner product error $e$ of size $O(\sqrt a)$.
+Correct the second coordinate by an integer
+$h$ within $p$ of $e/b$ such that $bh\equiv e\bmod p$.
+This is possible by coprimality. Correct the
+first by $(e-bh)/p$. Both corrections are
+$O(a^{1/4})$, proving \eqref{eq:shorterror}.
+
+\paragraph{Induction.}
+Change the integral basis for $A$ so its first
+vector is shortest, of squared length $a$.
+For the remaining vectors choose lifts of the
+basis just constructed for the orthogonal projection.
+Thus in
+\[
+                  A=\begin{pmatrix}a&m\tp\\m&B\end{pmatrix}
+\]
+the Schur complement $B-mm\tp/a$ is bounded
+below by $c'_k a I$ for $k>1$ and some $c'_k>0$.
+Take $v$ as above and use \eqref{eq:shorterror}
+for each entry of $m$, collecting the columns
+$w$ as $W$. Write $W=v m\tp/a+R$, so $v\tp R=0$.
+The remaining Gram matrix is integral and
+\[
+           B-W\tp W=B-mm\tp/a-R\tp R
+                      \ \ge\ (c'_k a-O_k(\sqrt a))I .
+\]
+For $a$ sufficiently large this is positive
+with minimum above $B_{k-1}$. Apply induction
+to realize it as $J_1\tp J_1$. With the empty
+case understood, use
+\[
+                            J=\begin{pmatrix}
+                                      v&W\\ 0&J_1
+                                \end{pmatrix}.
+\]
+It has the required Gram. It is split injective:
+recover the last $k-1$ coefficients by the left
+inverse of $J_1$, remove their contribution
+in the first five entries and use primitivity
+of $v$. Finally undo the integral basis change.
+The case $k=1$ uses only $v$, beginning the
+induction.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Assembly on the given lattice}\label{sec:assemble}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed} up to \eqref{eq:same}]
+Apply Proposition~\ref{prop:min} with $B=B_{2n}$
+using a common $q$ for all the lattices. By
+Lemma~\ref{lem:squares} write $M(D)=J\tp J$
+with $10n$ rows and an integral left inverse.
+Use
+\begin{equation}\label{eq:inc}
+    \iota:L\oplus L\longrightarrow\cO^{10n},\qquad
+                   (x,z)\longmapsto J\binom{Ex}{Ez}.
+\end{equation}
+This map is split injective over $\cO$, since
+$E$ is split injective and $J$ is already split
+over $\Z$. Let $S$ be its image. In the
+$\sigma$-embedding the squared length of
+\eqref{eq:inc} is the value of the physical
+diagonal block of $M(D)$, by \eqref{eq:permute}.
+Hence it is precisely \eqref{eq:diag}. The
+surjection $p$ given by $x$ has the asserted
+least lift and integral lift. Its kernel is the
+second copy of $L$, and all the lifted maps
+apply the given map to both variables, so they
+commute with \eqref{eq:sections}. The common
+factor in \eqref{eq:same} will follow by restricting
+the free matrices $D$ in Section~\ref{sec:scalar}.
+\end{proof}
+
+\paragraph{Identities before taking quotients.}
+For a map $f:L\to L'$ write
+$\widetilde f=\iota'(f\oplus f)\iota^{-1}:S\to S'$.
+These lifts preserve sums, compositions and
+identities. Equalities of maps in a diagram hold
+on the entire sources. Kernels, images and
+intersections in those sources are taken in
+the two copies separately. This statement remains
+true of the diagram after reduction by any ideal.
+In particular it concerns the kernel computed
+\emph{after} reduction as well. A kernel computed
+first and then reduced need not suffice.
+
+On an embedding, write
+$y=z-t_{\bar\sigma}x$. The formula for the
+lifted map is $(x,y)\mapsto(f_\sigma x,f_\sigma y)$
+in these coordinates. Taking the
+matrices $D$ independently would give little
+control over the metric on the second block.
+
+\paragraph{Finite reduction.}
+The integral section in \eqref{eq:sections} works
+at every finite depth. The least section need
+not. For instance \ksaudit{} gives the primitive
+map $(x,y)\mapsto(x+y,-y,x+2y)$ on three unit
+coordinates with output $x$. The integral lift
+at $y=0$ survives reduction at two. The least
+lift is $(x/2,x/2,0)$ and need not be integral
+there.
+
+\paragraph{One completely discrete search.}
+For algebraic input satisfying \eqref{eq:gal}, one
+can enumerate positive integers $q$ and integral
+matrices $J$ of the indicated size by increasing
+a bound on all entries and on $q$. Test splitting
+of $J$ by integer minors and \eqref{eq:diag} for
+\eqref{eq:inc} by algebraic equality and positive
+definiteness, using the same $q$ across a diagram.
+The proof gives termination. Neither a short
+search nor a bound for the sizes of the integral
+coefficients follows from the dimension bound.
+
+\Needspace{8\baselineskip}
+\ntitle{The two unavoidable dimensions}\label{sec:rank}
+
+Let $T=\ker(p:S\to L)$ in any presentation.
+There is an exact dual presentation. In the dual
+unit space use annihilators of integral submodules,
+denoted by a superscript $\circ$. Then
+\[
+             L^\vee\simeq T^\circ/S^\circ,\qquad
+                   S^\circ\subset T^\circ\subset(\cO^a)^\vee .
+\]
+Indeed an integral functional on $L$ gives a
+functional on $S$ vanishing on $T$ and extends
+to the unit space by splitting. The ambiguity is
+exactly $S^\circ$. On each complex fibre the
+unit space is the orthogonal sum of $T$, its
+orthogonal complement in $S$, and the orthogonal
+complement of $S$. The middle summand represents
+the output. Dualizing shows that the new quotient
+metric is the dual metric, with matrix
+$(H_\sigma^{-1})\tp$ on columns of coefficients
+of linear functionals. We use annihilators here,
+so no integral conjugation of the field is needed.
+
+\begin{theorem}\label{th:lower}
+For a free lattice of rank $r$ with the same
+Gram matrix $(p/q)I_r$ at all places, where
+$p,q>1$ are coprime integers, every presentation
+over any number field satisfies
+\[
+           \rank T\ge r,\qquad
+           a-\rank S\ge r,\qquad a\ge3r .
+\]
+In particular the bound $2r$ on the source
+rank in Theorem~\ref{th:fixed} is sharp even
+if further extension is allowed.
+\end{theorem}
+
+\begin{proof}
+Choose an integral section. At one embedding its
+Gram matrix $A$ has algebraic-integer entries,
+as it is formed by sums of products of algebraic
+integers with their complex conjugates. Subtract
+the least section from this section. The difference
+maps into the kernel, orthogonally to the least
+section. Its Gram is therefore $A-(p/q)I_r$.
+This has full rank since every eigenvalue of $A$
+is an algebraic integer, whereas $p/q$ is not.
+Thus the kernel has rank at least $r$. The dual
+argument with $q/p$ gives the second inequality.
+Adding the two excess ranks to $r$ proves the
+third.
+\end{proof}
+
+The theorem does not determine the least possible
+number of unit coordinates. It distinguishes
+the number of free variables in the system
+after imposing its equations from the dimension
+of the ambient unit space.
+
+\Needspace{8\baselineskip}
+\ntitle{How many dimensions does the original comparison need?}\label{sec:localrank}
+
+We return to the upper form $H$ in
+Section~\ref{sec:compare} on the plane of CP397.
+We give both the result forced by the two original
+primes and a stronger statement for an explicit
+global lattice. For a finite prime above $p$ use
+the valuation normalized by $v(p)=1$. The
+\emph{elementary exponents} of a nonsingular
+matrix are the valuations of the diagonal
+entries of a Smith form over the local ring,
+allowing negative powers. They are unchanged
+with this normalization by further extension.
+
+\begin{lemma}\label{lem:local}
+Suppose an integral section of a unit presentation
+has Gram $A$ in a prescribed frame, and the entries
+of $A$ are integral at a given prime. Then the
+kernel rank is at least the number of strictly
+negative elementary exponents of the output Gram
+$H$ there. The same test for the dual, in the dual
+frame, bounds the ambient complementary rank by
+the number of strictly positive exponents from
+below.
+\end{lemma}
+
+\begin{proof}
+Over the local ring $\mathcal V$ in a normal
+field containing the entries, the image of
+$H\mathcal V^r$ modulo the integral lattice
+requires one generator for each negative exponent,
+by Smith form. It equals the image of
+$(H-A)\mathcal V^r$ modulo that lattice, and the
+latter is generated by at most $\rank(H-A)$
+elements. The orthogonality argument of
+Theorem~\ref{th:lower} bounds this matrix rank
+by the kernel rank. Apply the result to
+$(H^{-1})\tp$ for the last assertion.
+\end{proof}
+
+For the original semilocal frame we use a section
+over the localization away from the named rational
+primes. Its coefficients in the unit axes are
+integral at \emph{all} primes above each of those
+primes, as are their complex conjugates. Thus
+the lemma applies at every branch. Such a section
+exists by splitting, including for the dual.
+
+\paragraph{Exact calculation.}
+Use $\lambda=\lambda_+$, $\mu=\lambda_-$ in the
+original real embedding and write
+\[
+  H=\alpha B+\beta G,\qquad
+  \alpha=\frac{\lambda-1}{\lambda-\mu},\quad
+  \beta=\frac{\lambda(1-\mu)}{\lambda-\mu},\quad
+  \det H=\lambda\det G .
+\]
+The following orders are obtained directly
+from the two displayed forms of
+Section~\ref{sec:compare}. The first three
+columns are for the trace, determinant and
+discriminant of $G^{-1}B$. The last two give
+the orders of entries in the order $11,12,22$.
+\[
+\begin{array}{c|rrr|r|c|c}
+ p&\tr&\det&\Delta&\det G&G&B\\ \hline
+ 2& 1& 4& 2&-1&(-1,1,0)&(1,1,1)\\
+ 7& 1& 2& 2& 0&(0,0,0)&(0,0,0)\\
+ 3&-3&-3&-6& 2&(1,2,1)&(1,0,-2)\\
+ 5&-1&-2&-2&-2&(-1,-1,0)&(-1,-2,-2)
+\end{array}
+\]
+
+At two the roots have orders 1 and 3, since
+their product has order 4 and their sum has
+order less than 2. Both choices for $v(\lambda)$
+occur by conjugation. Thus $v(\alpha)=-1$,
+while $v(\beta)$ is zero or two. In the first
+case $H_{11}$ has order $-1$, in the second it
+is a unit. All other entries have at least these
+orders, and the determinant orders are zero
+and two. The two pairs of exponents are
+\[
+                           (-1,1),\qquad (0,2).
+\]
+At seven both roots and their difference have
+order one. The entries of $H$ have order $-1$
+and its determinant has order one, giving
+$(-1,2)$. This agrees with \kscpdim{}, which
+also proves the one-copy obstruction using
+traces.
+
+At three choose the branch where $\lambda$
+is a unit and $\mu$ has order $-3$. Here
+$v(\alpha)\ge3$ and $v(\beta)=0$, so all
+entries of $H$ have order at least one.
+The determinant has order two, giving $(1,1)$.
+At five both eigenvalues and their difference
+have order $-1$. Thus $v(\alpha)=0$ and
+$v(\beta)=-1$. The entries of $H$ have order
+at least $-2$ while the determinant has order
+$-3$. This gives $(-2,-1)$.
+
+\begin{corollary}\label{cor:old}
+Put $R=2^n$, $n\ge1$. For the metric
+$H^{\otimes n}$ on the original forward parameter
+lattice at two and seven, every global unit
+presentation, also after further extension, has
+\[
+    \rank\ker p\ \ge\
+        \frac{R-\mathbf1_{2\mid n}\binom{n}{\lfloor n/2\rfloor}}{2},
+              \qquad  a-\rank S\ge R-1 .
+\]
+In particular $a\ge4$ for the original plane.
+On the global lattice $(\Z^2)^{\otimes n}$ in the
+$(z,t)$ parameters, transported by the tensor of
+the given forward arrow and extended to the
+realizing field, one has instead
+\[
+                  \rank\ker p\ge R,\qquad
+                  a-\rank S\ge R,\qquad a\ge3R .
+\]
+On that global lattice the least possible source
+rank is $2R$ over every field meeting the pair
+test for the metric.
+\end{corollary}
+
+\begin{proof}
+Smith exponents add under tensor products.
+For $(-1,1)$ the strictly negative sums number
+half the nonzero ones. For $(0,2)$ all but
+one sum are positive. Apply Lemma~\ref{lem:local}
+on the corresponding dyadic branches. On the
+specified global lattice all sums at five are
+negative and all on the chosen branch at three
+are positive. Apply the lemma and then
+Theorem~\ref{th:fixed} for attainment of the
+source rank.
+\end{proof}
+
+The global choice is $T(\Z^2)$ in the second
+plane. It does not impose integrality inside the
+old full second lattice at three and five. The
+word metric used here is also the minimum upper
+form of all $2^n$ words in $G,B$, as follows
+immediately by simultaneous diagonalization and
+the coordinate sign argument.
+
+\Needspace{8\baselineskip}
+\ntitle{One measured plane for the entire diagram}\label{sec:scalar}
+
+We now simultaneously control the second blocks
+in \eqref{eq:diag}. This is what allows
+presentations to preserve inequalities of norms
+on all the original maps, including equality cases.
+
+\begin{proof}[Proof of \eqref{eq:same} in Theorem~\ref{th:fixed}]
+For each object $i$ let $C^i$ denote its matrix of
+Section~\ref{sec:trace}, using its own dual basis.
+Include also the unit line in the list. A single
+symmetric scalar array $s$ on $\ksR$ will be used
+to set
+\begin{equation}\label{eq:scalar}
+                D^i_{\rho\tau}=s_{\rho\tau} C^i_{\rho\tau}
+                             \quad((\rho,\tau)\in\ksR).
+\end{equation}
+Set the other blocks to zero. Here the rational
+space of scalar arrays means arrays over $N$ with
+$s_{g\rho,g\tau}=g s_{\rho\tau}$ and
+$s_{\rho\tau}=s_{\tau\rho}$. This is exactly
+the block space of Section~\ref{sec:trace} for
+the unit line. In that space let $\mathbf e$
+be the array equal to one on the allowed pairs.
+It serves as a multiplier, so
+$D^i(\mathbf e)=C^i$.
+
+Choose a full lattice $\Lambda$ of scalar arrays
+such that for each $s\in\Lambda$ every $D^i(s)$
+is integral in its original rational coordinates.
+Indeed \eqref{eq:scalar} is a rational linear
+map for each object, so it suffices to clear
+denominators on one basis. Require
+\[
+                        s\in -q^2\mathbf e+q^2\Lambda .
+\]
+This imposes \eqref{eq:coset} on every object.
+At the other allowed pairs, off the physical
+diagonal, prescribe the real approximation to
+\[
+             s_{\rho\tau}^{\,0}
+              =-\frac{1}{(t_{\bar\rho}-t_\tau)
+                                 (t_{\bar\tau}-t_\rho)} .
+\]
+This is exactly \eqref{eq:off} simultaneously,
+including positions where an individual
+$C^i_{\rho\tau}$ vanishes.
+
+Use Lemma~\ref{lem:dense} on this scalar space.
+The proof works for every full lattice in the
+rational space. It gives the required approximation
+together with
+\[
+                   s_{\bar\sigma,\sigma}=b+O(1)
+\]
+for a sequence of arbitrarily large $b$, at
+fixed $q$. The diagonal blocks of $D^i$ are now
+$(b+O(1))H^i_\sigma$. The proof of
+Lemma~\ref{lem:positive} is unchanged with $bI$
+replaced by $bH^i_\sigma$ in the second block:
+use the least eigenvalue among the finitely many
+positive matrices in place of one. In particular
+the lower bound on $x$ and the coefficient of
+$b\|y\|^2$ can be taken strictly positive
+independently of $q$, once $b$ is sufficiently
+large for that $q$.
+
+As in Proposition~\ref{prop:min}, first exclude
+the finite list of exceptional $q$ for all
+objects using these bounds. Then fix $q$ and
+take $b$ sufficiently large. The proof of
+Section~\ref{sec:assemble} now gives
+\eqref{eq:same} with $h_\sigma=s_{\bar\sigma,\sigma}$.
+For the unit line it gives a primitive
+presentation of the plane $P$ itself as a
+sublattice of unit coordinates. Its projection
+to the first coordinate is an integral surjection
+with quotient metric one.
+\end{proof}
+
+\paragraph{Every singular value twice.}
+In the coordinates $(x,\sqrt{h_\sigma}
+(z-t_{\bar\sigma}x))$ the induced metric is the
+orthogonal sum of two copies of $H_\sigma$.
+Every lifted map is the orthogonal sum of two
+copies of the old one in these same coordinates.
+In particular its singular values are precisely
+the old singular values repeated twice. All
+operator norms, contractions and isometries are
+preserved. The same holds for surjections carrying
+the quotient norm, called \emph{coisometries}.
+The assertions use the actual primitive sources,
+before taking their last quotients. The dimensions
+of the ambient unit spaces and the entries of
+the embedding matrices can differ between objects.
+
+This conclusion concerns the maps on the primitive
+sources. As \kssecond{} points out, the map
+$(x,x)\mapsto x$ on the primitive diagonal in
+$\Z^2$ has norm $1/\sqrt2$. An integral row
+extending it has entries summing to one, so
+has norm at least one. Norm preservation for
+ambient extensions would require a different
+statement.
+
+\Needspace{8\baselineskip}
+\ntitle{Tensor products and common refinements}\label{sec:refine}
+
+Use the algebraic tensor product over $\cO$ on
+lattices, and the Hermitian tensor product at
+each embedding. The unit plane projection is
+denoted by $\pi:P\to\cO$. Its integral section
+and its least section at $\sigma$ send one to
+$(1,0)$ and $(1,t_{\bar\sigma})$, respectively.
+In this section a refinement of a presentation
+means an integral surjection onto its source,
+over the given output, inducing the old metric
+as quotient and carrying the two chosen sections
+to the old ones.
+
+\begin{proposition}\label{prop:planes}
+Any two choices of common planes for the same
+diagram have a common refinement. A tensor product
+of any finite number of presentations constructed
+by Theorem~\ref{th:fixed} has its stated tensor
+metric as quotient. It has a common refinement
+with a presentation of that product using a
+single new plane. These conclusions hold over the
+given field. They persist after further extension.
+\end{proposition}
+
+\begin{proof}
+Suppose $L\otimes P$ and $L\otimes Q$ are
+two chosen primitive sources, where $P$ and $Q$
+are themselves primitive unit sublattices with
+unit-length quotients. The common source
+\[
+                          L\otimes P\otimes Q
+\]
+is again a primitive unit sublattice. Tensor the
+given embedding of $L\otimes P$ with that of
+$Q$. The tensor of two split inclusions has
+a split left inverse, and the induced metric
+is exactly the tensor metric. Project onto the
+two given sources by applying $\pi_Q$ and
+$\pi_P$ on their respective factors. These
+surjections split integrally and are coisometries:
+split each plane orthogonally into its least line
+and the kernel. The integral and least sections
+of $L$ in the common source are obtained by using
+the respective sections in both planes.
+
+For $L\otimes M$ take the tensor of the two
+given sources and regroup it as
+$(L\otimes M)\otimes(P\otimes Q)$. The same
+orthogonal splitting gives its quotient statement.
+Adjoin the extra plane of any new presentation
+of $L\otimes M$ and project as above. Iteration
+proves the general claim. All integral splittings
+extend and every metric equality is preserved at
+every place above the given place.
+\end{proof}
+
+The same constructions apply to a chosen finite
+set of expressions in a diagram, including
+the intermediate objects. For example, tensoring
+two maps with the identity on the common plane
+twice gives a map on the product with two plane
+factors. Applying either plane projection makes
+the square with the corresponding once-lifted
+map commute. Projections discarding disjoint
+sets of factors compose to the projection
+discarding their union, and factor permutations
+act by their ordinary integral isometries.
+There is no need to identify the two different
+maps from $P\otimes P$ to $P$. They need not
+agree on the entire source.
+
+\paragraph{Restrictions.}
+For a sublattice $M\subset L$ with the induced
+metric, the restriction is exactly
+$M\otimes P\subset L\otimes P$. If $M$ is
+primitive this remains primitive in the unit
+space. For a finite-index sublattice it keeps
+its index in each of the two copies. Its inclusion
+in the old unit space should then be kept as a
+marked map. To present it separately as a primitive
+source, include $M$ itself in the original finite
+list. Similarly a quotient by a primitive submodule
+with its least metric is carried to the quotient
+by both copies of that submodule. These statements
+separate a lattice as a module from its position
+under a prescribed inclusion.
+
+\Needspace{8\baselineskip}
+\ntitle{Retaining the old sources}\label{sec:old}
+
+How much can be kept when several sources are
+already specified? Assume we have integral
+surjections $p_i:M_i\to L$, $1\le i\le s$,
+with positive definite forms $Q_i$ on the $M_i$
+at each embedding. Use the actual image as target,
+so that these are surjections of lattices.
+Write $G_i$ for their quotient forms and $u_i$
+for the least sections at an embedding. We omit
+the embedding subscript in the next formulas.
+
+\begin{proposition}\label{prop:old}
+A common integral source surjecting coisometrically
+onto all the $M_i$ with the same output in $L$
+exists if and only if all $G_i$ agree. When they
+agree, it can have compatible integral and least
+sections. If the $G_i$ differ, any form $H$
+dominating them gives a common integral source
+with contractive projections and explicit defects.
+If all the original forms on the $M_i$ satisfy
+\eqref{eq:gal}, so does the common form on the
+new source in the equal case. In the unequal
+case require \eqref{eq:gal} for $H$ as well.
+Under these field hypotheses the common source
+can itself be presented on unit coordinates
+with the same assertions.
+\end{proposition}
+
+\begin{proof}
+Taking successive least norms agrees with taking
+the least norm for the composite, by minimizing
+over the intermediate fibre. This proves necessity.
+Take the integral fibre product
+\[
+       B=\{(m_i)\in\bigoplus_i M_i:
+                    p_i m_i=x\text{ independent of }i\}.
+\]
+It projects onto each $M_i$. At infinity use
+the form
+\begin{equation}\label{eq:fibre}
+       Q_B[(m_i)]= H[x]+\sum_i\bigl(Q_i[m_i]-G_i[x]\bigr).
+\end{equation}
+In coordinates $m_i=u_i x+y_i$ this is the
+orthogonal sum of $H$ and the forms on the kernels.
+Thus the least sections $u_i$ assemble to the
+least section from $L$. Specified integral
+sections assemble as well. The least cost for
+a prescribed $m_i$ on this product is exactly
+\[
+                          Q_i[m_i]+(H-G_i)[p_i m_i] .
+\]
+This proves the metric statements using their
+common value for $H$ in the equal case.
+Every $G_i$ satisfies the pair test by the
+quotient formula of Section~\ref{sec:question}
+applied to $Q_i$. The test is then preserved by
+\eqref{eq:fibre}, using the integral maps into
+the indicated spaces. Apply Theorem~\ref{th:fixed}
+to $B$ and compose its projection with the
+projections to the $M_i$. The new output over
+$B$ has the exact prescribed metric, so the
+same computations apply.
+\end{proof}
+
+\paragraph{The overlap in a product of two families.}
+For two such fibre products $B,B'$ there is
+an explicit description of $B\otimes B'$. In
+a grid with entries $m_{ij}\in M_i\otimes M'_j$
+require $(1\otimes p'_j)m_{ij}$ to be independent
+of $j$ for each $i$, and $(p_i\otimes1)m_{ij}$
+independent of $i$ for each $j$. These are the
+precise simultaneous conditions. Indeed use
+integral splittings $M_i=L\oplus K_i$,
+$M'_j=L'\oplus K'_j$. A grid satisfying the
+conditions has one component in $L\otimes L'$,
+one in $K_i\otimes L'$ per row, one in
+$L\otimes K'_j$ per column and one in
+$K_i\otimes K'_j$ per cell. These give exactly
+the factors in the expansion of $B\otimes B'$.
+The least splittings give the same description
+orthogonally at infinity. Equality only of the
+images in $L\otimes L'$ could lose both the row
+and the column conditions.
+
+In particular the common upper form of
+Section~\ref{sec:compare} permits this construction
+after the stated extension on any fixed comparable
+integral lattice. It does not equate the old
+least metrics. The restriction to the true
+common raw source and the fibre product over
+a common output are different operations.
+
+\Needspace{8\baselineskip}
+\ntitle{An independent degree on the same integral data}\label{sec:degreeformula}
+
+We use the log-covolume sign throughout.
+If $\det L=\mathfrak a(e_1\wedge\cdots\wedge e_r)$
+in an $F$-basis, let
+\begin{equation}\label{eq:f}
+ f(L)=\frac{1}{d}\left(\log\ksNm\mathfrak a+
+                 \frac12\sum_{\sigma\in\Sigma}
+                                      \log\det H_\sigma\right).
+\end{equation}
+Here $\ksNm$ is the absolute ideal norm extended
+multiplicatively to fractional ideals. A conjugate
+pair of embeddings is counted twice. The usual
+normalized Arakelov degree has the opposite sign.
+The product formula proves basis independence:
+a determinant of basis change multiplies the
+ideal by its inverse and contributes the matching
+sum of logs of absolute values. Extension of
+scalars preserves \eqref{eq:f}, since the ideal
+norm is raised to the relative degree and every
+embedding is repeated that many times.
+
+For an exact sequence of lattices with induced
+subspace and quotient metrics, choosing a basis
+adapted to the subspace gives multiplicativity of
+the determinant ideals and of the real Gram
+determinants, the latter by the Schur complement.
+Thus $f$ is additive on these sequences. The
+ordinary determinant of a tensor product and
+the determinant ideals give
+\begin{equation}\label{eq:product}
+ f(L\otimes M)=(\rank M)f(L)+(\rank L)f(M).
+\end{equation}
+For the ideal calculation use local lattice bases
+at each finite prime, so the same determinant
+identity applies without a freeness hypothesis.
+
+\begin{theorem}\label{th:height}
+For a primitive $S\subset\cO^a$ of rank $k$, take
+any nonzero vector $w$ in the one-dimensional space
+$\bigwedge^k(FS)$, with coordinates $w_I$ in the
+unit exterior basis. Put $\mathfrak c(w)=\sum_I
+\cO w_I$ and define
+\[
+  h(S)=\frac1d\left(
+       \frac12\sum_\sigma\log\sum_I|\sigma w_I|^2
+                           -\log\ksNm\mathfrak c(w)\right).
+\]
+For rank zero take $h=0$. Every unit presentation
+of the given metric satisfies
+\[
+                         f(L)=h(S)-h(\ker p).
+\]
+For the common plane construction there is also
+the formula
+\begin{equation}\label{eq:subtract}
+                       f(L)=\frac{h(S)-r h(P)}{2}.
+\end{equation}
+Both are independent of all presentation choices.
+\end{theorem}
+
+\begin{proof}
+The primitive inclusion is split over every
+local ring. In an exterior basis the maximal
+minors of a local lattice basis therefore generate
+the unit ideal, giving
+$\det S=\mathfrak c(w)^{-1}w$. Its real exterior
+norm is the displayed sum of squares under a
+square root, by Cauchy--Binet. Thus $h(S)=f(S)$.
+The kernel is primitive in the unit space too.
+Apply additivity to its quotient, and then
+\eqref{eq:product} to $S\simeq L\otimes P$.
+\end{proof}
+
+The right sides use only the equations of the
+primitive spaces and the unit axes, even when
+the specified output metric has irrational
+entries. The height $h$ is the usual projective
+height with Euclidean norms at infinity. It is
+nonnegative, by bounding each Euclidean norm
+by the absolute value of any fixed nonzero
+coordinate from below and applying the product
+formula. Differences in Theorem~\ref{th:height}
+may have either sign.
+
+For equal-rank measurements $L,M$ using the
+same plane one obtains
+$h(S_L)-h(S_M)=2(f(L)-f(M))$. For each nonzero
+rank the difference of the two log-covolumes
+\emph{per rank} is unchanged by passing to the
+entire primitive sources, since the same
+$h(P)/2$ is added to each. In particular switching
+to unit axes cannot remove a linear relative
+cost of the original metrics.
+
+\Needspace{8\baselineskip}
+\ntitle{Mixed tests on one common integral source}\label{sec:transfer}
+
+Let $L_1,\ldots,L_s$ be a list as in
+Theorem~\ref{th:fixed}. A word $W$ of length $l$
+denotes the tensor product of its $l$ listed
+lattices with the product metrics. The empty
+word is the unit line. Consider finite direct
+sums of words with their orthogonal sum metrics
+and arbitrary integral linear maps between
+these sums. The same letter can occur in any
+number of the maps. A shared column is one
+column throughout.
+
+\begin{theorem}\label{th:transfer}
+Fix $k$ at least the maximum word length in
+this diagram. Using the primitive presentations
+of the individual letters and of the common
+plane, one can present every vertex on a primitive
+sublattice of unit coordinates with the following
+properties.
+\begin{enumerate}
+\item All integral maps and their sums and
+composites act as the original maps tensored
+with the identity on the same free module
+of rank $2^k$. This also holds on every reduction
+modulo an ideal.
+\item At every infinite place every singular
+value of every such map is repeated $2^k$ times.
+\item For every nonzero measured lattice $B$
+obtained by taking subspaces with the induced
+metric, or torsion-free quotients with the least
+metric, its corresponding lattice $\widetilde B$
+satisfies
+\begin{equation}\label{eq:shift}
+   \frac{f(\widetilde B)}{\rank\widetilde B}
+          =\frac{f(B)}{\rank B}+\frac{k}{2}h(P).
+\end{equation}
+This holds also for the actual image of a map
+in its given position, with the induced metric.
+For a nonprimitive image use $f$ on that lattice,
+including its finite index.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a word of length $l$ take the tensor product
+of its $l$ primitive sources and $k-l$ additional
+copies of $P$. The inclusions split. Use the
+integral isometric permutation regrouping this
+as $W\otimes P^{\otimes k}$, fixing one order for
+all $k$ auxiliary factors. Distribute this same
+factor over direct sums. Use $f_0\otimes1$ for
+every original map $f_0$, including maps between
+different lengths. This proves the integral
+assertion. Choosing an orthonormal basis of the
+auxiliary factor at each embedding gives the
+singular value assertion.
+
+Tensoring with a free module takes sums, kernels,
+intersections and images to the corresponding
+ones. On each complex fibre the orthonormal
+basis gives orthogonal copies, so both induced
+metrics and least quotients commute with this
+operation. Apply \eqref{eq:product}, using
+$\rank P=2$, to obtain \eqref{eq:shift}.
+\end{proof}
+
+In particular any linear combination of the
+left sides of \eqref{eq:shift} with coefficients
+summing to zero equals the same combination
+before presentation. This is an exact equivalence
+of such tests. A charge on an individual
+unnormalized determinant must retain its
+rank and the contribution of the plane.
+
+\paragraph{Permutations.}
+For a sum of maps involving permutations, the
+order of the $k$ auxiliary factors matters.
+A permutation on the old letters is lifted as
+that permutation tensored with the identity
+in the fixed order. If instead one exchanges
+two complete stabilized letters, the corresponding
+two auxiliary factors are exchanged too. Compose
+with the inverse auxiliary permutation to obtain
+the stated lift. Both permutations are integral
+isometries of their respective tensor factors.
+For example on two copies of a unit line the
+difference between the identity and the transposition
+is zero. On two copies of a plane the difference
+between the identity and the complete exchange
+has rank one. Thus separate invariance of each
+norm under permutations would not justify
+interchanging these conventions in a sum.
+
+\Needspace{8\baselineskip}
+\ntitle{What is generated and what is prescribed}\label{sec:close}
+
+Over a fixed field the operation is now described
+in both directions. Starting from unit coordinates,
+take primitive integral subspaces and torsion-free
+quotients with least metrics. The resulting
+Hermitian lattices satisfy \eqref{eq:gal}, and
+every lattice satisfying it occurs already with
+one subspace and one quotient. After allowing a
+finite extension the condition on entries is
+exactly algebraicity, together with the given
+positivity and conjugation convention. A common
+field and a common measured plane suffice on
+each finite list. The operations are compatible
+with further extension and with the products and
+restrictions proved above.
+
+The quotient step has real content. For example
+$\Z$ with squared length $1/2$ cannot itself be
+an integral unit sublattice even after extension,
+by the algebraic-integer argument of
+Theorem~\ref{th:lower}. More generally an
+embedding alone would require
+$H_\sigma=E_\sigma^* C E_\sigma$ at all places
+with $C=J\tp J$ for an integral matrix $J$:
+express the embedding rows in the integral dual
+basis of Section~\ref{sec:trace}. Conversely such
+a matrix gives a primitive embedding if the rows
+of $JE$ generate $L^\vee$ over $\cO$, by the same
+duality argument. A quotient permits the much
+weaker pair test.
+
+The result therefore separates three questions.
+The finite positions are part of the specified
+lattices and maps. Which simultaneous real metrics
+to impose is a comparison problem, as illustrated
+by Section~\ref{sec:compare}. Once they have
+been chosen, the present theorem generates them
+by integral equations with unit coordinates.
+It supplies new presentations. Recovering a
+specified old set of physical coordinates from
+its measurements is a separate inverse problem,
+treated in \krnew{} under its stated hypotheses.
+
+\paragraph{Sources and checks.}
+The elementary construction on a line uses
+Lagrange's four-square theorem. Section~\ref{sec:squares}
+uses Legendre's three-square theorem, and the
+algebraicity assertion in Section~\ref{sec:compare}
+uses the Tarski--Seidenberg theorem. These are
+the classical results in their stated forms.
+The standard Euclidean Plücker height and the
+determinant conventions in Section~\ref{sec:degreeformula}
+are included explicitly. For the original
+projection and its simultaneous finite-place
+interpretation see \kqnew{}. The CP397 data
+come from \ksgraph{} and \kscoord{}.
+See also \ksaudit{} for checks of the pair and
+degree conditions, the congruence and large
+minimum argument, and an earlier bound of six
+squares per variable. The common plane and
+the sharper bound in this paper are proved
+in Sections~\ref{sec:squares}--\ref{sec:scalar}.
+See \kssecond{} for additional independent checks
+of the preliminary statements and their scope.
+\end{document}
