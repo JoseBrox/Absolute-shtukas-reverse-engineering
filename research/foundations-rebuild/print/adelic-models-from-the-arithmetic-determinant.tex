@@ -1,0 +1,1512 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.117}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\suth}{\href{\glnurl}{Sutherland's verification page}}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\audit}{\mpaper{34w}{the-gaussian-geometry-of-the-gln-challenge}}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\gdegree}{\mcite{Gaussian/ProductFormula/Defs}{\texttt{IsLocalDegreeFamily}}}
+\newcommand{\amod}{\mcite{Adelic/Defs}{\texttt{AdelicModel}}}
+\newcommand{\pbase}{\ap{22c}{simultaneous-comparison-at-fixed-polynomial-multiplicities}}
+\newcommand{\ppower}{\ap{13c}{fixed-multiplicities-and-products-of-prime-modifications}}
+\newcommand{\pprime}{\ap{13b}{prime-modifications-of-the-weighted-determinant-line}}
+\newcommand{\pdline}{\ap{13a}{the-determinant-line-at-fixed-column-multiplicities}}
+\newcommand{\pword}{\ap{4b}{prime-volumes-on-the-full-word-space}}
+\newcommand{\pairlaw}{\ap{3b}{gaussian-physical-registers}}
+\newcommand{\NB}{\mathcal B}
+\newcommand{\vphi}{\varphi}
+\newcommand{\mm}[1]{\mathbf1_{#1}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\alin}{\overline{\Z}}
+\newcommand{\rme}{\mathrm e}
+\newcommand{\nf}{\operatorname{N}}
+
+\newcommand{\shorttitle}{Adelic models from determinants}
+\hypersetup{pdftitle={Adelic models from the arithmetic determinant},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x5}{Adelic models from the\\ arithmetic determinant}{We construct the system of local degrees used in the
+$\mathrm{GL}_n$ solution over every number field, starting from the arithmetic comparison of AP-007. One construction serves all the fields at once. It admits a stronger determinant inequality and retains the local information through ramification. We prove that a single explicit shift on each tensor power recovers the result of optimizing separately in every local realization. A uniform estimate on every face recovers the sum over all primes in
+one limit of ordinary matrix tests. This gives an equivalence between a comparison without weights and the fully optimized inequality, even on the boundary of the polytope of bases.}
+
+\paragraph{The point of contact.}
+A system of integral equations has a rank over a field. In the presence of a filtration one can also ask how early the independent directions appear. Integrating their ranks gives a real number. Passing to a prime can lower it. The main question is how much all primes together can cost.
+
+There is a specific place to test a proposed answer. The construction of
+\amod\ in the anonymous $\mathrm{GL}_n$ solution starts by obtaining a
+\gdegree. We supply that input, including its values on matrices of
+algebraic integers. The solution then supplies the steps, the local lattices
+and an invariant height on subspaces. Section~\ref{sec:lean} gives the
+exact substitution. Our argument stops short of identifying the different
+construction of sheaves used elsewhere in the solution.
+
+\paragraph{An issue with averaging.}
+An observer may know only the mean of each local degree, for every
+matrix and every shift of its columns. If each realization could choose
+its own shifts, it might reveal a larger loss. To recover that larger
+quantity, we take powers and charge each column according to the
+frequencies of its letters. The charge is independent of every prime and
+every optimizing choice. Section~\ref{sec:power} proves the formula.
+
+\paragraph{Status.}
+This is a mathematical proof using the cited results of AP-007, with
+a comparison to a pinned Lean source. The substitution has not been
+formalized. We distinguish the source statements, the earlier mathematical
+inputs and the new deductions throughout.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The degrees to be constructed}\label{sec:degrees}
+
+Let $K$ be a number field in a fixed algebraic closure $\al$ of $\Q$, and
+$d=[K:\Q]$. Write $\alin$ for the algebraic integers in $\al$. At a finite
+place $v$ over $p$, set
+\[
+ e_v=\ord_v(p),\qquad \nu_v=\frac{\ord_v}{e_v},\qquad
+ l_v=\frac{[K_v:\Q_p]}{d}\log p,\qquad
+ w_v=\frac{l_v}{e_v}=\frac{\log \nf v}{d}.
+\]
+Here $\ord_v$ assigns 1 to a uniformizer and $\nf v$ is the residue field
+size. Use all $d$ complex embeddings $\sigma$, with both members of each
+conjugate pair. In particular
+\begin{equation}\label{eq:prodform}
+ \sum_v l_v\nu_v(b)=\frac1d\sum_\sigma\log|\sigma b|
+ \qquad(b\in K^\times).
+\end{equation}
+Every sum over $v$ below is over finite places.
+
+\paragraph{Observations of a finite word.}
+Take countably many sites of each size $q\ge1$. The letter at a site $j$
+of size $q_j$ belongs to $\Z/q_j\Z$. On a common finite list of sites
+write $\Omega$ for the product of their alphabets. A frame is a bijection
+$g:\Omega\to\Omega$. It reads the coordinates of $g^{-1}\omega$ for
+$\omega\in\Omega$. For weights $\xi_j\in\R$ the \emph{profile} $X$ is
+the family of partitions, indexed by $u\in\R$, given by
+\[
+ \omega\sim_u\omega'
+ \quad\Longleftrightarrow\quad
+ (g^{-1}\omega)_j=(g^{-1}\omega')_j\quad\text{for all }j
+                                   \text{ with }\xi_j\ge u.
+\]
+We enlarge the list by putting weight zero on unused sites and extending
+$g$ by the identity. Equality means equality of the partitions at all
+levels after such enlargement. In particular the profile $0$ has the
+discrete partition at $u\le0$ and the indiscrete partition at $u>0$.
+This convention keeps the full word at the zero level of every
+nonnegative profile.
+
+The variance assigned to the weights is
+\[
+                     V(\xi)=\sum_j \xi_j^2\log q_j .
+\]
+It is intrinsic. The logarithm of the number of cells is the sum of
+$\log q_j$ over $\xi_j\ge u$, so its decreases record all the masses
+needed for $V$. In a fixed frame we may add or interpolate weights.
+On disjoint sets of sites $X\oplus Y$ means the combined profile with
+the two frames acting separately. Multiplication by $c\ge0$ multiplies
+all weights by $c$. These definitions agree with the
+\gcite{ForMathlib/Probability/SampleSpace}{sample space},
+\mcite{Gaussian/Profile/Basic}{partitions} and
+\mcite{Gaussian/Profile/Frame}{frames} in the source. Its permutations
+act on a finite block, which may be enlarged to contain all the weights
+in a calculation.
+
+\paragraph{Matrices.}
+A test consists of an $m$ by $r$ matrix $B$ of full row rank, a
+profile $X_i$ on each column and a real shift $\beta_i$ on that column.
+The different frames may act on the same letters. Write $F(B;X,\beta)$
+for a real degree. Use zero in zero rows. The tensor product of tests on
+disjoint sites has matrix $B\otimes C$, profiles $X_i\oplus Y_j$ and
+shifts $\beta_i+\gamma_j$. We require
+\begin{equation}\label{eq:ordinaryprod}
+ F(B\otimes C)=kF(B)+mF(C)
+\end{equation}
+when $C$ has $k$ rows. For a random degree this formula always uses
+the \emph{same} realization on both factors.
+
+The following operations leave a test value unchanged.
+\begin{enumerate}
+\item Rename all physical letters by a common permutation or adjoin
+unused sites.
+\item On disjoint copies of the sites, replace every $X_i$ by
+$\bigoplus_{j=1}^t c_j X_i^{(j)}$ with $c_j\ge0$ and
+$\sum_j c_j^2=1$. Keep its shift just once.
+\end{enumerate}
+The second assertion will hold after one common limiting choice. The
+case $t=2$ and the first assertion imply invariance under the entire
+\mcite{Gaussian/Profile/Copies}{monoid of symmetries} in the source.
+
+\begin{theorem}[Simultaneous construction]\label{th:main}
+There is a geometric degree $J$ on tests over $\al$ and, for each
+rational prime $p$, a joint probability law of a place of $\al$ above $p$
+and local degrees $\vphi_s$ for $s>0$. These degrees are defined on
+all the same matrices. The restriction of the place to $K$ has probability
+$[K_v:\Q_p]/d$ of being $v$. Denote conditional expectation by
+$\E_v$ and put
+\[
+     f_{K,v,s}=\E_v\vphi_s,\qquad
+     \Delta_{K,v}=f_{K,v,e_v}.
+\]
+They have the following properties.
+\begin{enumerate}
+\item The degrees satisfy \eqref{eq:ordinaryprod}, both invariances
+above and the matrix rules in Section~\ref{sec:matrix}. They are jointly
+convex in the weights and shifts at fixed frames. $J$ is positively
+homogeneous in these variables and
+$\vphi_s(B;X,\beta)=s\vphi_1(B;X/s,\beta/s)$.
+\item If $X$ has weights $\xi$ and $Z$ is a centered real normal
+variable of variance $V(\xi)$, then
+\begin{equation}\label{eq:normal}
+        J([1\ \ 1];(X,0),(b,c))=\E\max(Z+b,c).
+\end{equation}
+A normal variable of zero variance means the constant zero.
+\item For $B$ over $\cO_K$ each local degree over $v$ is at most $J$.
+For any finite set $P$ of places and any positive $s_v$,
+\begin{equation}\label{eq:plain}
+ \sum_{v\in P}\frac{l_v}{s_v}\big(J(B)-f_{K,v,s_v}(B)\big)
+ \ \le\ \frac{1}{2d}\sum_\sigma\log\det\big(\sigma B(\sigma B)^*\big).
+\end{equation}
+The star on a matrix is conjugate transpose. The same system satisfies
+the optimized inequality of Theorem~\ref{th:sharp}.
+\item Restricting $J$ to $K$ and $\Delta_{K,v}$ to $\alin$ on the
+surjections gives a \gdegree\ for $K$. In particular the construction
+of \amod\ can be run for every $K$.
+\end{enumerate}
+\end{theorem}
+
+A joint law here specifies all finite joint distributions. All tests in
+a given proof can be retained together. Choosing the degrees in a common
+algebraic closure lets us compare fields by restriction. No independence
+of the different places and no uniqueness of the starting data is required.
+
+\Needspace{8\baselineskip}
+\ntitle{What one tensor power measures}\label{sec:power}
+
+We start with the argument that turns a mean value into a test of the
+optimal value in each realization. It only uses finite-dimensional
+convex functions and tensor products.
+
+Write $\NB$ for the sets $I$ of $m$ columns of $B$ with
+$d_I=\det B_I\ne0$. Let
+\[
+ P_B=\operatorname{conv}\{\mm I:I\in\NB\}\subset\R^r .
+\]
+An element $a\in P_B$ records the probabilities of including each
+column in a random basis. Thus $\sum_i a_i=m$. For $m>0$ put
+$u=a/m$, a probability vector. For fixed profiles, the convex conjugate
+in the shifts is
+\[
+ F^\star(a)=\sup_{\gamma\in\R^r}\big(a\cdot\gamma-F(B;X,\gamma)\big).
+\]
+Write $F^\star_L$ for the same supremum on $\|\gamma\|_2\le L$.
+The conjugates we use are finite on $P_B$. A large shift can still
+be needed to approach the supremum at its boundary.
+
+\begin{lemma}[One prescribed shift]\label{lem:power}
+Let $F_N$ be the degree on $B^{\otimes N}$ with the combined profiles
+on disjoint copies, and $F=F_1$. They are monotone in the shifts.
+Assume \eqref{eq:ordinaryprod} on additive shifts, and that adding $b$
+to all shifts in $F$ adds $mb$ to the answer. For the column
+$\mathbf i=(i_1,\ldots,i_N)$ write $\widehat u(\mathbf i)$ for the
+vector of letter counts divided by $N$. Put
+\begin{equation}\label{eq:prescription}
+ y_{\mathbf i}=-NL\|\widehat u(\mathbf i)-u\|_2,\qquad
+ D_N=Nm^{N-1},\qquad
+ \rho_N=mL\sqrt{\frac{1-\|u\|_2^2}{N}}.
+\end{equation}
+Then
+\begin{equation}\label{eq:powbounds}
+ F_L^\star(a)\ \le\ -\frac{F_N(y)}{D_N}
+ \ \le\ \frac{F_N^\star(a^{\otimes N})}{D_N}+\rho_N .
+\end{equation}
+If $F_N^\star(a^{\otimes N})=D_N F^\star(a)$, the middle term tends
+to $F^\star(a)$ whenever $L=L_N\to\infty$ and $L_N/\sqrt N\to0$.
+\end{lemma}
+
+\begin{proof}
+For $\|\gamma\|_2\le L$ the scalar product inequality gives
+\[
+ y_{\mathbf i}\le \sum_{j=1}^N\big(\gamma_{i_j}-u\cdot\gamma\big).
+\]
+The right hand side is an additive shift. Consequently
+$F_N(y)\le D_N(F(\gamma)-a\cdot\gamma)$ for \emph{every} such
+$\gamma$. This proves the first inequality.
+
+For the other direction, test $y$ in the definition of the conjugate.
+The weights $a^{\otimes N}/m^N$ are the probabilities of independent
+draws with law $u$. The mean squared distance of $\widehat u$ from $u$
+is $(1-\|u\|_2^2)/N$, by summing the variances of the individual
+frequencies. Thus $-a^{\otimes N}\cdot y/D_N\le\rho_N$. This proves
+the second inequality and the limit.
+\end{proof}
+
+\begin{corollary}[Optimization before taking the mean]\label{cor:intrinsic}
+Suppose that the product identity for conjugates in Lemma~\ref{lem:power}
+holds in each realization, and $F^\star(a),F(0)$ are integrable. Then
+\begin{equation}\label{eq:recover}
+ \boxed{\quad
+ \E F^\star(a)
+   =\lim_{N\to\infty}\frac{-\E F_N(y)}{D_N}
+   =\lim_{N\to\infty}\frac{(\E F_N)^\star(a^{\otimes N})}{D_N}.
+ \quad}
+\end{equation}
+In particular the left side is determined by the ordinary means, including
+their values on disjoint powers. The first limit uses one evaluation per
+power, for instance with $L_N=N^{1/4}$.
+\end{corollary}
+
+\begin{proof}
+Use monotone convergence on $F^\star_L(a)+F(0)\ge0$. For the last
+limit test $y$ in the conjugate of the mean to get the lower bound
+$-\E F_N(y)/D_N-\rho_N$. Every fixed test in that conjugate is at
+most the mean of the individual suprema after the same normalization.
+\end{proof}
+
+\paragraph{Example.}
+Take a row with two columns, $a=(1/2,1/2)$ and $j$ occurrences of
+column 1 in a product column. Its shift is $-\sqrt2 L|j-N/2|$.
+The scale of the charge per factor at the prescribed frequencies
+is at most $L/\sqrt{2N}$ on average. A fixed departure from the
+prescribed frequencies costs order $L$ per factor. This is how one
+table can accommodate different optimal shifts at different places.
+
+The distinction can be strict even for elementary convex functions.
+With equal probabilities let the one-row function be either
+$\max(\beta_1,\beta_2-1)$ or $\max(\beta_1-1,\beta_2)$.
+On words take the maximum of the word shift minus the sum of the
+corresponding costs, using the same choice throughout each word.
+The two hypotheses on products follow by maximizing independently
+at additive shifts and averaging costs at prescribed frequencies.
+Each individual conjugate at $a$ is $1/2$, whereas the conjugate
+of the mean is zero, by testing $\beta=0$ and bounding the mean
+below by $(\beta_1+\beta_2)/2$. Example~\ref{ex:split} realizes this calculation on an actual
+surjective row of algebraic integers.
+
+\paragraph{An error bound in the interior.}
+Suppose $|F^\star|\le M$ throughout $P_B$. If the relative ball of
+radius $\delta$ about $a$ is contained in $P_B$, one may use the
+fixed $L=2M/\delta$. Indeed a supporting slope of $F^\star$ at $a$
+in the affine span has norm at most $2M/\delta$ by testing the
+two ends of each diameter. Extend it by zero in the perpendicular
+directions. For closed convex $F$ with conjugate domain $P_B$ this
+slope attains the defining supremum. The only remaining error in
+the middle of \eqref{eq:powbounds} is then at most $\rho_N$, assuming
+the conjugate product identity. At a boundary point the unrestricted
+limit above needs no slope bound.
+
+\Needspace{8\baselineskip}
+\ntitle{Matrix rules and the arithmetic line}\label{sec:matrix}
+
+Here are the hypotheses on degrees used in the comparison. We verify
+them for the construction in Sections~\ref{sec:input}--\ref{sec:harmonic}.
+The argument of Section~\ref{sec:sharp} can also be used independently.
+
+\begin{enumerate}
+\item On an identity the degree is $\sum_i\beta_i$. Adding a common
+shift $b$ adds $mb$. On a direct sum of matrices the values add, even
+when the profiles share sites. On a block triangular matrix the value
+is at least the sum on the diagonal blocks, provided each diagonal
+block has full row rank.
+\item In a realization over $v$ extending $\nu_v$, write $\nu$ for
+its valuation with $\nu(p)=1$. Under an invertible row operation $A$
+the local degree changes by $-s\nu(\det A)$. Multiplying column $i$
+by $b_i\ne0$ replaces its shift by $\beta_i-s\nu(b_i)$. For $J$ both
+operations cost zero.
+\item A column operation $B\mapsto B\theta$ from labels
+$(X_i,\beta_i)$ to $(Y_j,\gamma_j)$ cannot increase the value if
+\begin{equation}\label{eq:col}
+ \theta_{ij}\ne0\quad\Longrightarrow\quad
+ X_i=Y_j,\qquad \gamma_j-s\nu(\theta_{ij})\le\beta_i .
+\end{equation}
+For $J$ use zero in place of $s\nu$. The output is required to have
+full row rank. This allows deleting columns and repeating a column.
+\item For $B$ integral at the chosen place, $\vphi_s(B)\le J(B)$.
+The functions are finite, convex in shifts, and have the product and
+scale rules in Theorem~\ref{th:main}. The geometric conjugate has the
+product identity of Lemma~\ref{lem:power}.
+\end{enumerate}
+
+\paragraph{The domain of the conjugate.}
+Write $b_B(\beta)=\max_{I\in\NB}\mm I\cdot\beta$. Keeping a single
+basis gives $J\ge b_B$ and
+\begin{equation}\label{eq:pivot}
+ \vphi_s\ge \max_{I\in\NB}\big(\mm I\cdot\beta-s\nu(d_I)\big).
+\end{equation}
+In the other direction, a change of one profile $X$ to $Y$ at the
+same shift costs at most $J([1\ \ 1];(X,Y),(0,0))$. Here is a proof
+that also works when the matrix without this column loses rank.
+Take the direct sum of the old matrix $[A\ b]$ and $[1\ \ 1]$ with
+profiles $X,Y$ and both shifts equal to the shift on $b$. Add $b$
+times the last row to the top rows. Subtract the old $b$ column from
+the new column with label $X$. This is a reversible change. Reorder
+the columns to obtain
+\[
+             \begin{pmatrix} A&b&b&0\\0&0&1&1\end{pmatrix}.
+\]
+The triangular inequality for blocks bounds the value below by that of
+$[A\ b\ b]$ with both readings plus the common shift. Delete the
+first $b$ and cancel the shift. Reverse the two roles for the other
+direction. This uses only unit coefficients in the two-column comparison.
+
+Replace all profiles by zero, one at a time. At zero profiles $J=b_B$.
+In fact normalize a maximizing basis to the identity. Whenever an
+outside column has a nonzero entry in a basis row, exchanging the
+two columns is possible, so the outside shift is at most that of the
+basis column. Apply \eqref{eq:col}. It follows that $J-b_B$ is bounded
+independently of the shifts. Clearing denominators and applying local
+domination gives the same upper bound for $\vphi_s-b_B$ up to a
+constant depending on $B,v,s$. Together with \eqref{eq:pivot} this
+proves that the conjugates have domain precisely $P_B$, with uniform
+bounds there for fixed $B,X,v,s$. Outside $P_B$ use a separating
+linear function. Supremums over shifts may be taken over a countable
+dense set, since all the functions are continuous.
+
+\paragraph{The determinant line before choosing the profiles.}
+Use the following quantities from \pdline. For $a\in P_B$ let
+$\mathcal M(a)$ consist of probability vectors $\pi$ on $\NB$ with
+$\sum_I\pi_I\mm I=a$. Put
+\begin{align}
+ c_v(B,a)&=\min_{\pi\in\mathcal M(a)}\sum_I\pi_I\nu_v(d_I),\label{eq:cont}\\
+ \Theta_\sigma(B,a)&=\frac12\inf_{x\in\R^r}
+ \left(\log\det\big(\sigma B\diag(\rme^{x_i})(\sigma B)^*\big)
+             -a\cdot x\right),\label{eq:theta}\\
+ h(B,a)&=\frac1d\sum_\sigma\Theta_\sigma(B,a)-\sum_v l_v c_v(B,a).
+ \label{eq:height}
+\end{align}
+Only finitely many $c_v$ can be nonzero. We use $c_v$ in units where
+$p$ has valuation one. The factor $l_v$ restores the normalization of
+\pdline. For rational $a$ this $h$ is the height per copy of an
+ordinary arithmetic line. To form it, take a power of the row wedge,
+keep the terms with the prescribed column counts, and divide out
+the common finite content. The limiting infinite norm gives
+\eqref{eq:theta}. The formulas suffice also for real $a$.
+
+\begin{lemma}[Removing the common finite content]\label{lem:cont}
+For any realization above $v$ and any $s>0$ the quantity
+\[
+ E_{v,s}(B,X,a)=
+ \frac{\vphi_s^\star(a)-J^\star(a)}s-c_v(B,a)
+\]
+is nonnegative. It is unchanged by invertible row operations over $K$
+and by nonzero scalings of the columns over $K$. It is nonincreasing
+as $s$ increases.
+\end{lemma}
+
+\begin{proof}
+The row and column rules show that the quotient in the formula
+changes by $\nu_v(\det A)+\sum_i a_i\nu_v(b_i)$, just as
+$c_v$ does. Choose column scalings so that $a$ is a convex
+combination of indicators of bases of minimum valuation. This is the
+local modification of \pdline, Section 2. To recall the argument, work
+in integer valuation units. Linear programming duality in
+\eqref{eq:cont} gives real additions $k_i$ to the column valuations
+with the desired minimizing bases. Round all $k_i$ down. No previous
+minimizer is lost. For a single exchange the comparison uses an integer
+plus $k_j-k_i$, so a nonnegative difference remains nonnegative.
+All exchanges from a basis suffice. After normalizing it to the identity,
+each term in any determinant uses entries whose corresponding exchanges
+have nonnegative cost. The valuation of the sum is at least the minimum
+of these costs summed over a term. Realize the rounded additions by
+powers of a uniformizer in $K$.
+
+Normalize one of the minimizing bases to the identity. The matrix is
+now integral at $v$ by the formulas for its entries as minor ratios.
+The new content is zero. Domination gives $\vphi_s^\star\ge J^\star$,
+proving nonnegativity in the original coordinates.
+
+Finally $\vphi_s$ is jointly convex in $(s,\beta)$ at fixed profiles,
+by the scale formula and convexity in all weights and shifts. Thus
+$\vphi_s^\star(a)$ is concave in $s$, by maximizing a jointly concave
+function over $\beta$. The function $sE_{v,s}$ is concave and
+nonnegative on $s>0$. Its ratio to $s$ is nonincreasing by comparison
+with chords from arbitrarily small positive arguments.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Equivalence of the two comparisons}\label{sec:sharp}
+
+\begin{theorem}[All multiplicities and all scales]\label{th:sharp}
+Under the matrix, convexity and product hypotheses of
+Section~\ref{sec:matrix}, the following are equivalent.
+\begin{enumerate}
+\item For every full row rank integral $B$ and every list of profiles
+and shifts, \eqref{eq:plain} holds with $s_v=1$ throughout.
+\item For every $B$ of full row rank over $K$, all profiles, and
+every $a\in P_B$,
+\begin{equation}\label{eq:sharp}
+ \boxed{\qquad
+  \sum_v l_v\,\E_v\sup_{s>0} E_{v,s}(B,X,a)\ \le\ h(B,a).
+ \qquad}
+\end{equation}
+\end{enumerate}
+The forward implication requires the conjugate product rule only for
+$J$. When it holds also for the local realizations, every expectation
+on the left is determined by the ordinary local degrees on powers.
+\end{theorem}
+
+\begin{proof}
+First suppose the first comparison holds. Dilation of the profiles
+and shifts by $1/s$ and multiplication by $s$ give
+\eqref{eq:plain} at any one common scale $s>0$. Fix integral $B$ and
+a finite set $P$. Apply this to $B^{\otimes N}$ with the shifts
+\eqref{eq:prescription}. The infinite determinant is multiplied in
+logarithmic units by $D_N$ because the Gram matrix is a Kronecker
+power. Divide by $D_N$. The geometric term tends to $-J^\star(a)$.
+For the negative of each local term the first inequality of
+\eqref{eq:powbounds} and monotone convergence give a lower limit
+at least $\E_v\vphi_s^\star(a)$. Thus
+\begin{equation}\label{eq:preopt}
+ \sum_{v\in P}l_v\big(\E_v E_{v,s}+c_v(B,a)\big)
+ \le \frac{1}{2d}\sum_\sigma\log\det(\sigma B(\sigma B)^*).
+\end{equation}
+This step simultaneously allows all possible local optimizers.
+No maximizing shift or conditional distribution of such shifts
+has been chosen.
+
+Include the primes occurring in the minors and exhaust the places.
+Apply the result to $B\diag(b_i)$ for any $b_i\in K^\times$,
+first clearing a common denominator of the whole matrix. The scalar
+used to clear it cancels by \eqref{eq:prodform}, which also permits
+arbitrary $B$ over $K$. By Lemma~\ref{lem:cont} the $E_{v,s}$ are
+unchanged. Moving the extra contents to the right, the new bound
+for $\sum_v l_v\E_v E_{v,s}$ is
+\[
+ \frac1{2d}\sum_\sigma\left(
+  \log\det\big(\sigma B\diag(\rme^{x_{\sigma i}})(\sigma B)^*\big)
+  -a\cdot x_\sigma\right)-\sum_v l_v c_v(B,a),
+ \qquad x_{\sigma i}=2\log|\sigma b_i|.
+\]
+For conjugate embeddings the objective functions in
+\eqref{eq:theta} coincide. Approximate the desired positive real
+scalings at all the archimedean places at once by weak approximation
+in $K$. Taking the infimum gives $h(B,a)$, even if some infima
+require unbounded sequences. Finally let $s\downarrow0$ through a
+sequence. Lemma~\ref{lem:cont} and monotone convergence give
+\eqref{eq:sharp}.
+
+Conversely, take $a$ in the subdifferential of $J$ at $\beta$.
+Such an $a$ exists by finite convexity and belongs to $P_B$. Testing
+$\beta$ in the local conjugate gives
+\[
+ \frac{J(\beta)-\vphi_{s_v}(\beta)}{s_v}
+       \le \frac{\vphi_{s_v}^\star(a)-J^\star(a)}{s_v}
+       = c_v(B,a)+E_{v,s_v}.
+\]
+For integral $B$, all the contents are nonnegative. Hence the sum
+with weights $l_v$ over any finite set is bounded, after expectation,
+by $d^{-1}\sum_\sigma\Theta_\sigma(B,a)$. Testing $x=0$ proves
+\eqref{eq:plain}, even for separate scales.
+
+For the last assertion of the theorem, apply \eqref{eq:recover} at
+each $s=1/j$ and then let $j\to\infty$. The limit in the number of
+factors comes first. Section~\ref{sec:diagonal} gives a single limit under the normal
+law of the construction.
+\end{proof}
+
+\paragraph{Consequences.}
+For each supporting $a$ one may retain an arbitrary $x_\sigma$ in
+\eqref{eq:theta}, including at ties. For example, with $K=\Q$ and
+one positive vector $z$ this gives
+\[
+ 2\sum_{p\in P}\log p\,(J-f_{\Q,p,1})
+  \ \le\ \log\det(B\diag(z)B^{\mathsf T})-a\cdot\log z
+\]
+on integral matrices. Conversely the proof of Theorem~\ref{th:sharp}
+needs only $z=\mathbf1$ on all powers and column rescalings.
+For a nonintegral matrix, retaining all denominator primes suffices
+for this last displayed bound. Apply the integral bound after clearing
+denominators and cancel the two scalar changes.
+
+The content and the two conjugates have exact product formulas at
+$a\otimes b$ on disjoint supports. For content use the two modified
+integral matrices of Lemma~\ref{lem:cont}. Cartesian products of
+minimizing bases have unit determinant after normalization and realize
+$a\otimes b$. Undo the changes by the determinant rule. Thus the local
+excess at every scale adds with the two row multiplicities. This remains
+true for its limit at zero since the two functions are monotone in
+the same direction. Expectation preserves this equality. These are
+identities for the mean of the individually optimized quantities.
+They do not require equality of this mean with the conjugate of
+the mean on a single copy.
+
+\Needspace{8\baselineskip}
+\ntitle{The construction on finite words}\label{sec:input}
+
+We now construct the system to which the preceding argument applies.
+Here it is important to use the same physical word for all columns.
+
+\paragraph{Starting data.}
+Use the ground comparison and extension to scored tensors proved
+in \pbase, Sections 1--2, following the simultaneous comparison of
+OpenAI. A placed tensor is a finite coefficient array with a point
+of the Euclidean plane assigned to each index. Indices at the same
+point may be grouped. We need the following properties of its real
+logarithmic values.
+\begin{itemize}
+\item There is one geometric value $H$ over $\al$. For each $p$ there
+is a law of a place above $p$ with a local value $P$ on the same
+arrays. Its place distribution on every number field is as in
+Theorem~\ref{th:main}. Use the scaled local value
+\[
+ P_\lambda(T;y)=\lambda P(T;y/\lambda),\qquad \lambda=s/\log p
+\]
+where $y$ denotes all placements. The value of a scalar is $-s\nu$
+locally and zero geometrically.
+\item Products add. Linear maps at a point cannot increase the value
+if integral at the chosen place, with arbitrary maps allowed for $H$.
+A direct sum with a tag at every point takes the value
+$w\log\sum_i\exp(t_i/w)$ on summands of values $t_i$, where $w$
+is half the perimeter of the convex hull of those points. On a
+segment $w$ is its length, and at zero width the rule is the maximum.
+Moving an index of size $D$ by a distance $\delta$ costs at most
+$\delta\log D$.
+\item A column score adds that score to the corresponding term in
+the Gauss extension. Equivalently one takes powers, fixes counts of
+the tags, adds their total scores and maximizes per copy in the limit.
+The values are jointly convex in placements and scores. On integral
+arrays the local value is bounded by the geometric value, also for
+each such count projection.
+\end{itemize}
+The height bound on these values will enter only in
+Section~\ref{sec:weak}. These inputs have a construction in AP-007
+from the comparison of tensors on a plane. They do not use the
+$\mathrm{GL}_n$ solution.
+
+\paragraph{The array.}
+First let every $\xi_{ij}$ be nonnegative, with $i$ the column and
+$j$ the site in its frame $g_i$. Take all words $\omega$ of length
+$n$ in $\Omega$, so $D=|\Omega|^n$. Put the row and full word
+$(l,\omega)$ at the point $(0,h)$, called the hub, where $h>0$.
+Put $(i,\omega)$ at the origin. At every distinct positive weight
+$u$ put the tag $i$ and the word of cells $[\omega]_{i,u}$ of its
+partition at the point
+\[
+                         (\sqrt{2/n}\,u,0).
+\]
+Use coefficient $B_{li}$ on these assignments and zero elsewhere.
+The score at the origin is
+\begin{equation}\label{eq:center}
+                  \beta_i-\sqrt{n/2}\sum_j \xi_{ij}\log q_j .
+\end{equation}
+In particular two columns can see the same cell in different
+coordinates of the same word. No word is resampled on changing
+columns.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm,>=Latex,every node/.style={font=\small}]
+\draw[ink!50,thick] (0,0)--(0,2.25) (0,0)--(7.7,0);
+\draw[sea,thick] (0,2.25)--(3.2,0)--(0,0);
+\draw[sea!55,thick] (0,2.25)--(6.6,0)--(3.2,0);
+\foreach \x/\y in {0/0,0/2.25,3.2/0,6.6/0}
+  \fill[ink] (\x,\y) circle (2.1pt);
+\node[left] at (0,1.15) {$h$};
+\node[above right] at (0,2.25) {row and word $(l,\omega)$};
+\node[below] at (0,0) {$(i,\omega)$};
+\node[below] at (3.2,0) {$(i,[\omega]_{i,u})$};
+\node[below] at (6.6,0) {$(i,[\omega]_{i,v})$};
+\node[sea,align=center] at (6.1,1.85) {two positive levels\\ $0<u<v$};
+\end{tikzpicture}
+\end{center}
+
+We can instead give each occurrence of a coordinate its own leg
+ending at its assigned level, using the branch tag and a dummy
+coordinate on other branches. Intermediate copies of a coordinate
+already present at both ends of a segment cost zero by the tap
+inequality of \ap{4a}{copying-from-the-hub-derivative}, Section 1.
+For this application the coordinate at either endpoint is a function
+of the index there, with a dummy value on inactive branches.
+At coincident points one can merge or duplicate the tag for free.
+Thus inserting all intermediate copies gives exactly the array just
+described. This proves convexity while the order of the endpoints
+changes, since the separate legs have a fixed coefficient array and
+affine positions and scores. Also \eqref{eq:center} is intrinsic, since
+the sum with weights is the integral over $u>0$ of the logarithm of
+the number of cells.
+
+\paragraph{Taking limits.}
+Write $T_n$ for the scored array. For $\Pi=H$ or $P_\lambda$ form
+\begin{equation}\label{eq:finite}
+             V_\Pi=m\big(\operatorname{Gauss}_{\Pi}(T_n)
+                                        -h\log(mD)\big).
+\end{equation}
+Take a common nonprincipal word-length limit first, then let
+$h\to\infty$. The centering is verified on one unshifted column.
+Its excess above $h\log D$ is
+\[
+ \frac n2\sum_j\log q_j\left(\sqrt{h^2+2\xi_{ij}^2/n}-h\right)
+                    \ \le\ \frac{V(\xi_i)}{2h}.
+\]
+Indeed the shared coordinate has value the half-perimeter of its
+triangle times $n\log q_j$, and \eqref{eq:center} cancels the
+horizontal term. This is true for every realization. On an identity,
+the direct sum has width $h+O(n^{-1/2})$. Expanding at large $h$
+gives the sum of shifts after \eqref{eq:finite}. For any fixed full
+rank test a basis and its inverse bound the excess below. The full
+identity and the matrix at the hub bound it above at $h=1$.
+Transport of the hub shows that \eqref{eq:finite} is nonincreasing
+in $h$. Hence the last limit exists. For algebraic entries these
+bounds are uniform over all places above the fixed $p$, since the
+entries belong to a finite extension and have only finitely many
+valuations there.
+
+For the local limits use the joint procedure of \pprime, Section 2.
+Retain the place, and the values for every test at positive rational
+$h\ge1$ and scales under consideration. Take the weak limit along the
+word ultrafilter on the product of compact coordinate intervals and
+the compact space of places over $p$. Equivalently integrate continuous
+functions of finitely many coordinates and use uniform approximation
+by these functions. The place condition $v$ is both open and closed,
+so conditioning commutes with this limit. Then take the decreasing
+limit through integer $h$. Bounded convergence on fixed tests gives
+the stated means. We never move a word ultralimit inside an integral.
+
+A point in the support of the joint limit at fixed heights can be
+evaluated by a common ultrafilter on pairs of word length and sample:
+every neighborhood of the point has positive probability along
+the word ultrafilter. Intersect these neighborhoods and the prescribed
+sets of lengths. This also permits auxiliary tests during a proof.
+Only the recorded coordinates are used as random variables.
+We obtain degrees $J^+,\vphi_s^+$ for nonnegative weights. Scaling
+all the positions and scores gives positive homogeneity for $J^+$
+and the scale identity for $\vphi_s^+$. Using real $h$ in this argument
+is legitimate by squeezing between successive integers at infinity.
+
+\Needspace{8\baselineskip}
+\ntitle{Matrix operations and the normal law}\label{sec:positive}
+
+We specify how the earlier arguments apply to these alphabets and
+coefficients. The calculations with arbitrary matrices use the plane
+values over $\al$. The only distribution calculation needed for the
+source is for a row of two ones in a single frame.
+
+\paragraph{Operations at finite places.}
+The proof of \pword, Sections 2--3, and its number field version
+in \pprime, Section 2, apply to \eqref{eq:finite}. Here are the details
+that affect the conventions.
+
+\begin{itemize}
+\item Block addition follows from the same expansion as on identities.
+For a block triangular matrix extract the diagonal part as the lowest
+coefficient in a new variable of valuation zero. Give the first block
+of output rows exponent 1 and its column tags exponent $-1$ for an
+upper triangular matrix. Only the upper off-diagonal block acquires
+positive exponent. The Gauss bound gives the required inequality.
+\item For \eqref{eq:col}, supply the new column name simultaneously
+at all horizontal sites. A shared tag with a fixed number of choices
+costs at most the horizontal width times the logarithm of that number,
+which tends to zero at fixed $h$. Check the old and new names, use
+the equality of the partitions, and put the coefficient and change
+of score at the origin. Condition \eqref{eq:col} is precisely the
+condition that this operation be integral in the scored variables.
+The same reasoning gives the exact rule for column scalings by
+applying it in both directions. On disjoint supports the product
+test is the tensor product of the two arrays up to such bounded
+horizontal tags. This proves \eqref{eq:ordinaryprod} and shows that
+padding is harmless.
+\item At a fixed place use row and column elimination on an invertible
+row operation $A$ to diagonalize it between two matrices invertible
+over the valuation ring. These latter operations are free at the hub.
+For the diagonal, take a power of order $M$ and fix both the column
+counts and the counts $M_l$ of hub rows. These refinements cost
+$o(M)$ at fixed format by the polynomial number of counts.
+Write $u_l=M_l/M$ and $\Ent(u)=-\sum_lu_l\log u_l$, with the
+zero summands omitted. A trial within $1/h$ of the maximum per copy
+uses at most $D^M\exp(M\Ent(u))$ hub symbols. Comparing to height
+one by transport gives
+\[
+             (h-1)(\log m-\Ent(u))\le O(1)
+\]
+uniformly in $n$ and $M$. Indeed the trial at $h$ is at least
+$h\log(mD)-O(1)$ and at one at most $\log(mD)+O(1)$.
+Thus $M_l/M\to1/m$. A diagonal operation with entries $b_l$
+changes the trial by $-s\sum_l M_l\nu(b_l)/M$ per copy.
+Use optimal trials in both directions and the factor $m$ in
+\eqref{eq:finite}. This gives exactly $-s\nu(\det A)$.
+\end{itemize}
+
+Here and below the notation $O(1)$ in the height comparison allows
+dependence on the fixed finite matrix, the profiles, the shifts and
+the local scale. Passing from integer to algebraic integer coefficients
+introduces no choice of an integral basis at infinity.
+
+\paragraph{Finite alphabets.}
+We need the following consequence of the wire and copied-register
+calculations. For two nonnegative weight lists $\xi,\eta$ in the
+same frame,
+\begin{equation}\label{eq:pairpositive}
+ J^+([1\ \ 1];(X,Y),(b,c))=\E\max(b+Z_\xi,c+Z_\eta),
+ \qquad Z_\xi=\sum_j\xi_j G_j ,
+\end{equation}
+where the $G_j$ are independent centered normal variables of variance
+$\log q_j$. The convention is $G_j=0$ for $q_j=1$. This assertion
+does not put unrelated frames on a common probability space.
+
+For clarity, we give the changes from the binary proof of \pairlaw.
+Identify a $q$-letter set with a product of prime-size sets by any
+bijection and give the factors the same weight. The partition,
+normalization and word array are unchanged. The log sizes add.
+It suffices to do the calculation with prime sizes, allowing different
+primes in different coordinates.
+
+\begin{enumerate}
+\item For site $j$ the register of $n$ letters has dimension
+$d_j=q_j^n$. In the calculation with a single wire between two
+clusters of points,
+\ap{2a}{two-clouds-and-the-dilute-exterior-power} assumes precisely
+$\log d_j/n\to c>0$. Use $c=\log q_j$. The block computations and
+complementary rows of
+\ap{2b}{complementary-volumes-of-wire-presentations}
+use total dimension $\prod_jd_j$. Its one-wire excess is the sum
+of the individual excesses. The polarization there groups two wires
+at the same position into one of dimension $d_i d_j$.
+Thus the squared distance of two lists of positions is
+$\sum_j\log q_j\,|x_j-y_j|^2$. The disjoint product argument is
+unchanged since it only needs this orthogonality, the complementary
+rows and the multiplicative dimensions.
+\item In the proof of
+\ap{3a}{copied-registers-inside-wire-geometry}, Sections 3--5,
+use a separate auxiliary register of the \emph{same} size for each
+two-register calculation. The field is now $\FF_{q_j^n}$.
+Four distinct projective lines exist as soon as $q_j^n\ge3$.
+The ranks for the two sets of masked linear forms count free symbols
+and independent forms, hence use $\log d_j$ per symbol. The Fourier
+matrix has entries
+\[
+       d_j^{-1/2}\exp\left(
+        2\pi\mathrm i\,\tr_{\FF_{q_j^n}/\FF_{q_j}}(zx)/q_j\right).
+\]
+Here elements of $\FF_{q_j}$ are represented by integers modulo $q_j$.
+Use opposite characters at the two ends of each mask pair. Their
+sum over the mask is zero unless the frequencies agree, and the
+remaining character evaluates the linear form. The inverse transpose
+rule for the frequencies is unchanged. The substitution at a crossing
+is $i+j=z$, implemented by $j=z-i$. Applying the Fourier matrix
+twice reverses the sign of the coordinate. This permutation can be
+undone on its cloud copies. Equivalently use inverse Fourier matrices
+for the reverse operation. These changes of basis are used only on
+the geometric side.
+\item The four-line argument therefore gives the squared length
+$\frac12\log q_j$ per unit squared displacement of either endpoint.
+At endpoints $(0,\sqrt2\,\xi_j)$ the variance is
+$\xi_j^2\log q_j$. The moment estimate of \pairlaw, Section 1,
+uses precisely this variance. Splitting a word into equally long
+blocks with a bounded remainder still works in every register.
+The trace character can be written as the coordinate dot-product
+character using dual bases. For the nonnegative parameters here
+the original copies are simply the physical letters.
+The proof of \pairlaw, Sections 2--3, now gives \eqref{eq:pairpositive}:
+the pair is a normalized sum of an arbitrary number of independent
+pairs with common covariance and uniformly bounded third moments.
+The change of word-length ultrafilter on the blocks is allowed in
+this argument. A common frame is removed by a permutation at the
+hub and at the origin.
+\end{enumerate}
+
+In particular the only auxiliary finite fields needed are fields of
+prime-power size. There is no assumption of a field with $q$ elements
+for a general composite alphabet and no change of coefficients at a
+prime dividing $q$.
+
+\Needspace{8\baselineskip}
+\ntitle{One bound with no column prices}\label{sec:weak}
+
+The bound we use from the arithmetic construction has no shifts to
+optimize at primes and no prices on the right. We give its derivation
+to specify which restrictions are used on the arrays. The argument
+is the unweighted case of \pword, Sections 3--4, and \pprime, on the
+word spaces above.
+
+\begin{proposition}\label{prop:weak}
+For the nonnegative profiles, \eqref{eq:plain} holds with $s_v=1$
+at all places. The test matrix may be any full row rank matrix over
+$\cO_K$.
+\end{proposition}
+
+\begin{proof}
+Assume $m>0$. Fix an integral $A$ of size $m$ invertible over $K$.
+For $AB$ take a geometric trial at height $h\ge2$ of order $M$,
+within $1/h$ per copy of the scored maximum, with the column and
+row counts fixed. Denote the projected tensor with scores removed
+by $U$. Write $L_n=\log(mD)$. Comparing the \emph{same} trial at
+heights $h$ and $h/2$ gives
+\[
+                  H(U;h)-H(U;h/2)\ge M(h L_n/2-O(1)).
+\]
+The scores in \eqref{eq:center}, which need not be bounded as $n$
+grows, cancel. The horizontal readings of $U$ are a chain of functions
+of the origin index. By
+\ap{4a}{copying-from-the-hub-derivative}, copying all indices at
+any finite list $S$ of translates adds at least
+\[
+                       M(L_n-O(1/h))W(S)
+\]
+to the geometric value. Here $W$ is the half-perimeter used above.
+Indeed the factor lost from the backwards slope is at most
+$Y^2/(4h^2)$ for maximum horizontal position $Y=O(n^{-1/2})$,
+and $L_n=O(n+1)$.
+
+Fixing the hub of $U$ fixes the row sequence and all the physical
+words. Each sequence of column tags now permits at most one assignment
+of the remaining indices. Thus at embedding $\sigma$ the Euclidean
+norm of any slice with the hub fixed is at most
+\[
+ R_\sigma(A)^M,\qquad
+ R_\sigma(A)=\max_l\left(\sum_i|\sigma(AB)_{li}|^2\right)^{1/2},
+\]
+by dropping the count restrictions in the sum of squares. There
+are at most $\exp(ML_n)$ hub symbols. Apply the slice bound of
+\ap{8e}{signed-contractions-and-the-starting-volumes}, Section 2,
+to $U$. Its copying deficit divided by $M$ is $O(1/h)$. At $v$ take
+scale $1/\log p$ in that bound, so the normalized coefficient is
+$l_v$. In the local Gauss maximum the same projection is available
+as a lower bound with exactly the same shifts. Restoring those shifts,
+multiplying by $m$ and taking the word limit followed by the height
+limit gives for every finite $P'$
+\[
+ \sum_{v\in P'} l_v
+  \big(J^+(AB)-\E_v\vphi_1^+(AB)\big)
+                   \le\frac m d\sum_\sigma\log R_\sigma(A).
+\]
+The error here was sent to zero for a fixed finite set of places.
+The conditional laws on $K$ are just the restrictions of the
+closure-wide laws for this calculation.
+
+Include all prime factors of $\det A$ in $P'$ along with the desired
+places $P$. Undo the row operation, apply \eqref{eq:prodform}, and
+discard the nonnegative losses for $B$ on $P'\setminus P$. The right
+side becomes
+\[
+       \frac1d\sum_\sigma
+         \big(m\log R_\sigma(A)-\log|\sigma\det A|\big).
+\]
+Multiplying $A$ by a common denominator leaves each summand unchanged.
+By weak approximation take $\sigma A$ arbitrarily close before
+clearing denominators to $(\sigma B(\sigma B)^*)^{-1/2}$ at all
+archimedean places. Conjugate choices agree as required. The maximum
+row norms tend to one, proving the bound.
+\end{proof}
+
+All projections in this proof use the original coefficient at the
+chosen column and the original physical word. The passage through
+$A$ puts no independence requirement on any overlapping readings.
+
+\Needspace{8\baselineskip}
+\ntitle{Signed weights and all symmetries}\label{sec:harmonic}
+
+We give a direct passage at the level of degrees. There are two
+different operations. The first takes an ordinary limit that allows
+negative weights. The second uses one common choice of limit to
+make the system invariant under splitting a profile among several
+copies of the sites.
+
+\paragraph{Raising all weights.}
+Enlarge the finite block to contain all sites and frame permutations
+in the test. Write $D_0$ for the profile of weight one at every site
+of this block. In the frame of column $i$, add $C$ to \emph{each}
+weight, including each zero. The result is denoted by $X_i+C D_0$.
+For large $C$ all these weights are nonnegative. Put
+\begin{equation}\label{eq:raise}
+ F^{\mathrm{sgn}}(B;X,\beta)
+   =\lim_{C\to\infty} F^+(B;X+C D_0,\beta),
+        \qquad F=J\ \text{or}\ \vphi_s .
+\end{equation}
+
+To prove existence, first note that $J^+$ is subadditive on the cone
+of weights and shifts in the prescribed frames. This follows from
+joint convexity and homogeneity. At the common profile $D_0$ with
+zero shifts it is zero, since all the columns have the same reading
+and we can retain a basis and regenerate the whole matrix. Hence
+the geometric values on the right of \eqref{eq:raise} are
+nonincreasing. They are bounded below by the basis bound. The local
+ones are convex functions of $C$, bounded above on a final half-line
+by the geometric ones plus a denominator constant. Thus they too are
+nonincreasing there and have a finite limit by \eqref{eq:pivot}.
+All bounds for one fixed test are uniform above a fixed rational
+prime. In particular \eqref{eq:raise} commutes with the conditional
+expectations used here.
+
+Identical profiles remain identical since the partition level is
+translated by $C$ on the finite block. A larger block adds a disjoint
+common reading, which contributes zero by \eqref{eq:ordinaryprod}
+on a one-column identity. On a disjoint tensor product, the raise
+on the union acts on the two factors separately. All matrix identities,
+joint convexity, the scale rules, the bound of
+Proposition~\ref{prop:weak} and \eqref{eq:pairpositive} therefore
+pass to signed weights. In the last formula the added random variable
+is the same in both entries and is centered. This proves
+\eqref{eq:normal} before the final choice of symmetries.
+
+\paragraph{A common limit for repetitions.}
+Use the harmonic weights of
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/intrinsic-comparison/one-filtration-and-three-bit-changes.md}{AP-006.13b},
+\[
+         H_N=\sum_{j=1}^N 1/j,\qquad
+         b_{N,j}=(jH_N)^{-1/2}\quad(1\le j\le N).
+\]
+In each test replace every profile by the sum on $N$ disjoint copies
+with these coefficients, and use its shift once. This replacement
+preserves physical equality, the matrix rules, products on disjoint
+supports and all single-frame comparisons, since $\sum b_{N,j}^2=1$.
+It also preserves joint convexity in the original frames.
+The one-column replacement argument of Section~\ref{sec:matrix}
+and \eqref{eq:pairpositive} give, for a change from $\xi$ to $\eta$
+in a single frame, the bound
+\begin{equation}\label{eq:lip}
+       |\Delta F|\le \E(Z_\xi-Z_\eta)_+
+                      \le \sqrt{\sum_j(\xi_j-\eta_j)^2\log q_j}.
+\end{equation}
+This holds also for the local degrees by domination on the row of
+two ones. It gives compact coordinate bounds on the repeated tests
+by comparing each column with zero. Take a common ultralimit in
+$N$, keeping the joint local laws by weak convergence as before.
+Call the resulting values $J$ and $\vphi_s$.
+
+To check the second symmetry in Section~\ref{sec:degrees}, sort the
+numbers $c_i b_{N,j}$ in decreasing order, padding $b_N$ with zeroes.
+Up to the common factor $H_N^{-1/2}$ the squared list consists of
+$c_i^2/j$. For $1\le k\le N-t$ the $k$th largest such number lies in
+$[1/(k+t),1/k]$. Indeed the number at least $1/x$ is
+$\sum_i\min(N,\lfloor x c_i^2\rfloor)$, between $x-t$ and $x$
+for $x\le N$. The inner product of the two sorted lists of
+coefficients is therefore at least
+\[
+           H_N^{-1}\sum_{k=1}^{N-t}1/(k+t)\ \longrightarrow\ 1 .
+\]
+They have norm one, so their Euclidean distance tends to zero.
+Permute whole copies of the physical sites together for every column.
+The two tests can now be compared in the same frame in each column,
+including the copies of weight zero. Summing \eqref{eq:lip} proves
+invariance for all fixed finite repetitions. A common permutation of
+the original letters simply acts on each repeated block. This proves
+both required symmetries. All fixed finite tests in
+Proposition~\ref{prop:weak} pass through this limit as well.
+
+\paragraph{Conjugates through the limits.}
+For positive profiles the product-subgradient result of \ppower,
+Sections 2--3, holds for $J^+$ and each local realization. Its finite
+proof uses only the column tags and their count classes on the product
+of the word spaces, with the same sample on both factors. In particular
+the proof applies to our alphabets and, by the scale formula, to every
+$s>0$. It states that at additive shifts $\beta_i+\gamma_j$ the
+subdifferential on the product contains $a\otimes b$ whenever $a,b$
+are subgradients at $\beta,\gamma$ on the factors.
+
+Here is why this statement survives both limiting operations, even
+at ties. Suppose finite convex functions $F_j$ converge pointwise to
+$F$, with the common Lipschitz bound in shifts from the matrix rules.
+For $a\in\partial F(\beta)$ choose $\beta_j$ minimizing
+\[
+         F_j(x)-a\cdot x+\tfrac12\|x-\beta\|_2^2 .
+\]
+The Lipschitz bound confines the minimizers to a fixed ball.
+Convergence on the ball is uniform by finite nets, and the limiting
+minimum is unique at $\beta$. Thus $\beta_j\to\beta$ and
+$a+\beta-\beta_j\in\partial F_j(\beta_j)$ tends to $a$.
+Apply the same procedure to the other factor, then pass the
+subgradient inequality on the product to the limit. The argument
+works along a common ultrafilter. On weak limits of laws use the
+common realization by neighborhoods described after
+\eqref{eq:finite}, with rational shift nets and the Lipschitz bound.
+
+Interior multiplicities in the relative topology of the conjugate
+domain admit supporting shifts by finite convexity. At supporting
+shifts the product-subgradient statement and \eqref{eq:ordinaryprod}
+give
+\[
+  F_{B\otimes C}^\star(a\otimes b)
+                  = kF_B^\star(a)+mF_C^\star(b).
+\]
+The lower bound always follows from additive shifts. For the upper
+bound at arbitrary boundary points approach each multiplicity along
+a segment from the relative interior. Each factor conjugate converges
+there by convexity and lower semicontinuity. Use lower semicontinuity
+on the product. This proves the conjugate rule without any assumption
+about convergence of optimizing shifts at a face.
+
+We have now verified all the hypotheses of Theorem~\ref{th:sharp}.
+It gives the sharp comparison, \eqref{eq:plain} at different scales
+and reconstruction \eqref{eq:recover} in the signed, symmetric system.
+
+\Needspace{8\baselineskip}
+\ntitle{One limit, including boundary multiplicities}\label{sec:diagonal}
+
+We now remove the ordered limits in the recovery of
+\eqref{eq:sharp}. The issue is that near the boundary the shifts
+needed to test a conjugate can diverge. We prove that the losses
+can be read from \emph{ordinary}, unoptimized degrees on one explicit
+sequence of matrices. Even the sum over primes is recovered.
+
+\begin{lemma}[Uniform approximation on a face]\label{lem:face}
+Fix $B,X,a$ with $a\in P_B$. There are constants $C,c>0$ depending
+only on these data and the field of definition such that
+\begin{equation}\label{eq:face}
+            0\le F^\star(a)-F^\star_L(a)\le C\exp(-c L)
+                    \qquad(L\ge1)
+\end{equation}
+for $F=J$ and every $\vphi_s$ with $0<s\le1$, uniformly over the
+finite places and the realizations.
+\end{lemma}
+
+\begin{proof}
+The bounds on the conjugates in Section~\ref{sec:matrix} can be
+taken uniform in $v$ and $0<s\le1$. Only finitely many fixed
+algebraic numbers occur and their normalized finite valuations
+are bounded. For the upper bound on the degrees use the geometric
+comparison after clearing denominators. In particular the
+relative-interior argument after Corollary~\ref{cor:intrinsic}
+applies with a fixed radius of shifts in that case.
+
+Otherwise let $P'$ be the smallest face of $P_B$ containing $a$.
+Choose an integer vector $w$ exposing $P'$ by maximization.
+This is possible since the polytope has integral vertices. Choose
+a maximizing basis and normalize its columns to the identity.
+This changes each degree by a constant independent of the shifts
+and hence does not affect \eqref{eq:face}. Give each row $l$ the
+weight $w_{i(l)}$ of its basis column. A nonzero entry in column
+$j$ requires $w_j\le w_{i(l)}$ by the single exchange test.
+Let $B'$ retain entries with equality and set the others to zero.
+It consists of diagonal blocks in descending order of weights,
+each containing its own coordinate basis. Its basis polytope is
+$P'$. Indeed every nonzero permutation term of an optimal minor
+must use equality throughout, and every surviving nonzero minor
+has the optimal weight.
+
+For $\|\gamma\|_2\le R$ and $T\ge0$, abbreviate $\beta=\gamma+Tw$.
+We claim that
+\begin{equation}\label{eq:faceblock}
+  0\le F_B(\beta)-F_{B'}(\beta)\le C_R\exp(-T/2).
+\end{equation}
+The left inequality is the block rule. For the right inequality
+adjoin to $B'$ one extra column $B_{lj}e_l$ for every removed
+nonzero entry, with the profile and shift of column $j$. Addition of
+the corresponding columns makes $B$ by \eqref{eq:col}. Relative
+to the existing basis column $i(l)$, a new column has shift at most
+$-T+2R+C_0$ after absorbing its coefficient, where $C_0$ bounds the
+finite valuations of the entries. Its addition costs at most the
+two-column gain from the proof in Section~\ref{sec:matrix}, before
+deleting the old column. It suffices to bound the geometric gain.
+
+For arbitrary profiles $X,Y$ and $b\in\R$ write
+$G(X,Y;b)=J([1\ \ 1];(X,Y),(0,b))$. A third column of profile zero
+and shift $b/2$ gives the bound
+\[
+        G(X,Y;b)\le G(X,0;b/2)+G(0,Y;b/2).
+\]
+In fact first adjoin this middle column, then bound the gain on
+adjoining $Y$ by its gain against that column alone. Erasing the
+middle column can only decrease the result. By \eqref{eq:normal}
+and $x_+\le\exp(x)$ the right side is at most
+$(\exp(V_X/2)+\exp(V_Y/2))\exp(b/2)$, where $V_X,V_Y$ denote the
+variances. Summation proves \eqref{eq:faceblock}. This estimate
+does not require a joint normal law in two different frames.
+
+Now $a$ is in the relative interior of $P_{B'}$. The conjugate for
+$B'$ is attained by some $\gamma$ with $\|\gamma\|_2\le R$ for a
+uniform $R$. Shifting by $Tw$ adds $T a\cdot w$ to $F_{B'}$ by
+block addition. Also $F_B^\star(a)\le F_{B'}^\star(a)$ by the
+left side of \eqref{eq:faceblock} for arbitrary shifts. Test
+$\gamma+Tw$ in $F_B^\star$ with $T=(L-R)/\|w\|_2$ for $L\ge R$.
+This proves \eqref{eq:face}, and in fact proves equality of the two
+conjugates on the specified face. Increase the constant on the
+remaining bounded range of $L$.
+\end{proof}
+
+\begin{theorem}[A single sequence of ordinary tests]\label{th:diag}
+For fixed $B,X,a$ as in Lemma~\ref{lem:face} take the shifts
+\eqref{eq:prescription} on the disjoint powers with
+\[
+                  L=N^{1/6},\qquad s_N=N^{-1/6}.
+\]
+Write $J_N$ and $f_{K,v,s,N}$ for the power degrees. Define
+\[
+      A_{v,N}=\frac{J_N(y)-f_{K,v,s_N,N}(y)}{s_N D_N}-c_v(B,a),
+      \qquad A_v=\E_v\sup_{s>0} E_{v,s}(B,X,a).
+\]
+Then $A_{v,N}\to A_v$ at each place and
+\begin{equation}\label{eq:lone}
+   \lim_{N\to\infty}
+      \sum_v l_v\left|
+        \mm{\{p\le N^{1/8}\}} A_{v,N}-A_v
+                    \right|=0 ,
+       \qquad v\mid p.
+\end{equation}
+The test does not require the optimal shifts, the valuation
+realizations or a choice of supporting subgradient. Only the prescribed
+column multiplicities, the deterministic degrees and ordinary
+determinants of minors occur.
+\end{theorem}
+
+\begin{proof}
+Combine \eqref{eq:powbounds} and \eqref{eq:face}. For both degrees
+the approximation to the individual conjugate has absolute error at
+most $\rho_N+C\exp(-cL)$. The conjugate product rule holds in every
+realization. Subtract the approximations, divide by $s_N$ and use the
+uniformity in the lemma. This gives
+\[
+         |A_{v,N}-\E_v E_{v,s_N}|\le C' N^{-1/6}
+\]
+with the same constant at every finite place. The nonnegative
+$\E_v E_{v,s_N}$ increase to $A_v$, and their limiting weighted sum
+is at most $h(B,a)$ by \eqref{eq:sharp}. Monotone convergence
+therefore gives \eqref{eq:lone} with $\E_v E_{v,s_N}$ in place
+of $A_{v,N}$. The error of the replacement is at most
+\[
+             C' N^{-1/6}\sum_{p\le N^{1/8}}\log p
+                  = O(N^{-1/24}\log N),
+\]
+since $\sum_{v\mid p}l_v=\log p$.
+\end{proof}
+
+The rate in this proof controls the cost of the prescribed shifts.
+A rate for convergence of the local first-order limits or for the
+tail over all primes is a separate matter. The bound also explains
+the prime cutoff. An error uniform at each place cannot simply be
+summed over infinitely many places.
+
+\Needspace{8\baselineskip}
+\ntitle{Restriction to fields and ramification}\label{sec:tower}
+
+Everything so far was constructed on $\al$. Choose an algebraic
+closure of each number field by embedding it in this fixed closure.
+At a place $v$ of $K$ take the conditional mean $f_{K,v,s}$ of
+Theorem~\ref{th:main}. For $K\subset L$ and $w\mid v$ put
+\[
+           \alpha_{w/v}=\frac{[L_w:K_v]}{[L:K]} .
+\]
+These weights sum to one. Write $e(w/v)=e_w/e_v$.
+
+\begin{proposition}[Restriction]\label{prop:restrict}
+For any one test, even with entries in $\al$, one has
+\begin{align}
+ f_{K,v,s}&=\sum_{w\mid v}\alpha_{w/v} f_{L,w,s},\label{eq:tower1}\\
+ \Delta_{K,v}(B;X,\beta)
+   &=\sum_{w\mid v}\frac{\alpha_{w/v}}{e(w/v)}\,
+     \Delta_{L,w}\big(B;e(w/v)X,e(w/v)\beta\big).
+ \label{eq:tower2}
+\end{align}
+Here the same notation $\Delta$ is used for its full row rank
+extension. For $B$ defined over $K$ the quantity
+\[
+       l_v\,\E_v\sup_{s>0} E_{v,s}(B,X,a)
+\]
+is the sum of the corresponding quantities over $w\mid v$. In
+particular its total is independent of the field of definition.
+\end{proposition}
+
+\begin{proof}
+Condition first on $v$, then on its refinements $w$. The probabilities
+are the stated local degree ratios. This proves \eqref{eq:tower1}.
+Use $s=e_v$ in that formula and the scale identity to obtain
+\eqref{eq:tower2}. On the entries of $K$ the valuations
+$\nu_w,\nu_v$ agree, so the content is unchanged. The last assertion
+follows by conditioning the same nonnegative random variable and
+using $l_w=\alpha_{w/v}l_v$.
+\end{proof}
+
+One can therefore regard the losses as one measure. More explicitly
+for each $p$ take the measure of the chosen place over $p$, weighted
+by $\log p$ times the conditional expectation of
+$\sup_s E_{v,s}$ given that place. Equivalently push forward the
+joint measure multiplied by the nonnegative function
+$\log p\sup_s E_{v,s}$. Use $v$ on a field of definition of $B$.
+For any larger field the mass on the set of prolongations of $w$ is
+the expression in Proposition~\ref{prop:restrict} with $w$ in place
+of $v$. The total over $p$ is bounded by $h(B,a)$. By
+Theorem~\ref{th:diag}, each such mass can be read using
+ordinary deterministic tests at that finite field, with arbitrary
+scales recovered by dilation.
+
+\begin{example}[A ramified quadratic place]
+Take $\Q\subset\Q(\sqrt2)$ at 2. There is one prime above 2 with
+$e(w/v)=2$. On a column with coefficient 2 and zero shift the local
+values in the two integer normalizations are $-1$ and $-2$.
+For a general shifted column with coefficient 2, formula
+\eqref{eq:tower2} reads
+\[
+                 \beta-1=\tfrac12(2\beta-2).
+\]
+Leaving the shift unchanged on the right would give a false formula
+even on this example. The proof uses no restriction on wild
+ramification and makes no demand for a common integral basis.
+\end{example}
+
+\begin{example}[The two primes on one relation]
+Take $B=[\,2\ \ 7\,]$ over $\Q$. At $a=(t,1-t)$ the two contents
+are $t$ at 2 and $1-t$ at 7. Formula \eqref{eq:theta} gives
+\[
+ \Theta(B,a)=t\log2+(1-t)\log7+
+       \tfrac12\big(-t\log t-(1-t)\log(1-t)\big).
+\]
+This follows by scaling the two terms in the Gram determinant to
+have ratio $t:(1-t)$, with limits at the endpoints. Hence the mass
+available beyond those two contents is at most half the binary entropy,
+whatever the profiles are. With identical profiles all the excesses
+vanish: the local value is the maximum of the two shifts corrected
+by the respective valuations. The underlying contents remain distinct.
+\end{example}
+
+\newpage
+\begin{example}[A strict inequality on the local coefficient ring]\label{ex:split}
+The example in Section~\ref{sec:power} actually occurs in the local
+degree required by the source. Take $K=\Q$, $p=5$ and the
+surjective row over $\alin$
+\[
+                 B=[\,2+\mathrm i\ \ 2-\mathrm i\,].
+\]
+Its entries generate the unit ideal since they divide 5 and their
+sum is 4. In $\Q(\mathrm i)$ the two primes above 5 have local
+degrees one. At each prime one displayed entry has valuation one and
+the other has valuation zero. Give both columns profile zero. At
+scale one the conditional degrees are exactly the two maxima in
+Section~\ref{sec:power}, by the column rule. Thus at $a=(1/2,1/2)$
+\[
+  \Delta_{\Q,5}^\star(a)=0,\qquad
+                        \E_5\vphi_1^\star(a)=\tfrac12 .
+\]
+This test uses the algebraic integer domain of the \emph{local}
+matrix function over $\Q$. In the global comparison for this
+matrix one must use a field containing its entries, for example
+$\Q(\mathrm i)$.
+
+There is an exact formula on its powers. For a uniform random binary
+word of length $N$ let $J_1$ count the occurrences of the first letter.
+Then
+\[
+       (\E_5 \vphi_{1,N})^\star(a^{\otimes N})
+                        = \E\min(J_1,N-J_1).
+\]
+Indeed use the smaller of the two costs as the shift on each word.
+Each local maximum is zero. For the reverse inequality assign each
+word to a prime of smaller cost, splitting ties equally. The two
+assigned masses are both $1/2$ by symmetry. For any proposed shifts,
+integrate the inequality between the shifted entry and its assigned
+local maximum. This gives the asserted upper bound.
+
+At $N=2$ the result is $1/2$, although the conjugate of the mean
+on one copy is zero. Hence the product law for that conjugate fails
+even on scalar rows. Dividing by $N$ and letting $N$ grow recovers
+$1/2$ by the law of large numbers. The prescribed shift of
+\eqref{eq:prescription} already gives the exact normalized negative
+value $1/2$ for every even $N$ and $L\ge1/\sqrt2$, since the maximum
+for either cost then occurs at $J_1=N/2$.
+\end{example}
+
+\newpage
+\ntitle{Substitution in the adelic construction}\label{sec:lean}
+
+The reference throughout this section is the solution revision
+\href{\glsource/Challenge.lean}{\texttt{2e2c0bfd}} identified on
+\suth. The verification page and the public challenge are the
+starting points for \audit. The following definitions and proof
+dependencies concern the solution files themselves.
+
+\paragraph{Which model?}
+Immediately above \amod, the comment in the
+\mcite{Adelic/Defs}{definition file}, lines 10--19, credits
+Alp\"oge, Anonymous and Claude and refers to a November 2026
+\emph{Number Theory of Everything}. The structure extends a Gaussian
+model by generation and variance conditions, global lattices, a
+condition on adding weights and levels in each local lattice,
+and an invariant degree from a height on definable subspaces.
+This comment identifies a mathematical predecessor. It does not
+identify the authors of the anonymous solution.
+
+\paragraph{Verification of the inputs.}
+The following checks prove the last part of Theorem~\ref{th:main}.
+One may give arbitrary values, for example zero, off the full row
+rank locus of the matrix functions. The source axioms tested here
+only constrain the indicated surjections.
+
+\begin{enumerate}
+\item In \acite{Foundations/RankModule/LogVolume}{\texttt{IsLogVolume}},
+lines 106--118, the first inequality combines left multiplication
+by a square matrix with a
+\gcite{ForMathlib/LinearAlgebra/Rank/Sylvester}{label-respecting}
+right multiplication. The left matrix has a right inverse since the
+resulting composite is surjective. Thus its determinant is a unit.
+At a finite place its valuation is zero. On the right every nonzero
+entry must preserve the profile and can only lower the target shift.
+Entries in $\alin$ are integral simultaneously for every place in the
+conditional law. Apply \eqref{eq:col}. The other two requirements
+are exactly the triangular inequality for blocks and block addition.
+
+\item For
+\mcite{Gaussian/Degree/Basic}{\texttt{IsConvexDegree}},
+use the calculation on identities, invariance under the monoid and
+joint convexity at fixed frames. Use the algebraic closure for the
+local \emph{coefficients}, even when later testing a base-field
+matrix. Conditioning preserves all three properties.
+
+\item In the same file, \texttt{IsGaussianDegree} requires positive
+homogeneity for $J$ and two estimates on the row $[1\ \ 1]$.
+With $Z$ as in \eqref{eq:normal},
+\[
+             \E(Z+b)_+\le \E\exp(Z+b)
+                             =\exp(b+V(\xi)/2).
+\]
+If $V(\xi)=4$, the difference between $\max(Z+1,0)$ and
+$\max(Z+1,-7)$ is at least 1 on $[-3,-2]$ in the $Z$ variable,
+and nonnegative everywhere. This interval has probability at least
+$\exp(-9/8)/(2\sqrt{2\pi})>\exp(-7)$. These are the specified
+upper and lower bounds.
+
+\Needspace{10\baselineskip}
+\item The remaining fields of \gdegree, lines 45--56, are the local
+order, domination and sum of defects. For $b\in\cO_K$ nonzero put
+$r_b=\ord_v(b)$. At $s=e_v$ the column rule gives
+\[
+  \Delta_{K,v}([\,b\ \ 1\,];(0,0),(0,-r_b))=-r_b.
+\]
+Indeed the two shifts after absorbing the coefficient are identical.
+This is exactly \texttt{HasOrderGE}. At $b=0$ the first column can
+be deleted and the same required identity holds. Domination follows
+on integral matrices before taking means. Finally
+$l_v/s_v=w_v$ for $s_v=e_v$. By \eqref{eq:plain} and Hadamard,
+\begin{align*}
+ \sum_{v\in P}w_v(J-\Delta_{K,v})
+ &\le \frac1{2d}\sum_\sigma
+             \log\det(\sigma B(\sigma B)^*)\\
+ &\le\sum_l\log\left(\sum_i\max_\sigma|\sigma B_{li}|\right).
+\end{align*}
+The right hand side is the sum of logarithms of the
+\gcite{ForMathlib/NumberField/House/MatrixRowNorm}{row norms}
+in the source. Its
+\gcite{ForMathlib/NumberField/Prime/Weight}{prime weights}
+are precisely $w_v$. This completes the checks.
+\end{enumerate}
+
+\paragraph{From degrees to subspaces.}
+The first line of the proof of
+\mcite{Adelic/Main}{\texttt{AdelicModel.nonempty}}, lines 27--45,
+obtains $J,\Delta$ and the properties just verified. Substitute the
+system of Theorem~\ref{th:main} there. For clarity, the following
+are results of the cited construction used after this substitution.
+
+\begin{itemize}
+\item
+\mcite{Gaussian/Degree/Realization}{Realization} turns a convex
+degree into a lattice with valuation. For a profile and shift
+$p_0=(X,b)$ denote the corresponding lattice by $U(p_0)$ and the
+unit by $O$. In
+\mcite{Gaussian/Model/Steps}{the construction of steps},
+one takes the part of $U(Tp_0)$ in the interval from $O[-n]$ to $O$,
+then lets $T\to\infty$. The parts decrease, and the limit describes
+the step at level $-b$. The interval condition for the sum of
+two weights and levels follows by convexity along their segment.
+\item On the geometric side the normalized dimension of the part
+in the first interval is, by the valuation identity for joins and
+meets,
+\[
+ 1-\Big(J([1\ \ 1];(TX,0),(Tb,0))-
+            J([1\ \ 1];(TX,0),(Tb,-1))\Big).
+\]
+In fact the layer is $(U(Tp_0)\cap O)+O[-1]$. By
+\eqref{eq:normal} the displayed expression tends to
+$\Prob(Z+b\ge0)$, including equality at the atom when $V=0$.
+Thus the squared norm, the second moment of the filtration, is
+$V(\xi)$. In particular the single site of size two already has
+squared norm $\log2$. Passing to the
+\mcite{Gaussian/Model/OfDegree}{generated model} preserves it by
+the map back to the rays. The variance normalization can use factor
+one.
+\item The
+\mcite{Adelic/Lattices/Hadamard}{index estimate}
+bounds the truncated local indices on the generated steps using
+the sum of defects. The
+\mcite{Adelic/Degree/Existence}{existence argument for a height}
+then supplies an invariant degree. Our bound above is stronger at
+the matrix step. The subsequent choice of a subspace height need
+not be unique and is not identified here with an independently
+specified metric determinant.
+\end{itemize}
+
+\Needspace{11\baselineskip}
+\paragraph{Where the replacement is used.}
+The existence theorem occurs explicitly in the construction of
+\acite{WittVanishing/DigitHeight/OrdersOfMagnitude}{height scales
+for Witt vanishing}, line 49, in the
+\acite{Zeta/CastelnuovoSeveri}{Castelnuovo--Severi estimate for
+Frobenius sums}, line 83, and in its
+\gcite{Reciprocity/FontaineMazur/Primes/CastelnuovoSeveri}{prime
+version}, line 13. For example, the second argument chooses a
+filtration cone over a Galois number field containing a square
+root of $-1$. It uses the cone for upper and lower height estimates
+on the same finite collection of profiles. The replacement above
+supplies that initial cone. The later estimates are separate results
+of the solution.
+
+There is also a direct entry in the proof of
+\gcite{AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Basic/Main}{\texttt{ExactProducts.exists\_good}},
+line 20. The solution there goes on to select a rigid family,
+obtaining a model with multiplicative dimensions and lengths.
+This selection can change the input family. We do not infer that
+it preserves the sharp estimate \eqref{eq:sharp}. The tensor product
+of \emph{labelled matrices} in \eqref{eq:ordinaryprod} and tensor
+products of \emph{subspaces defined by equations} in that argument
+are separate assertions.
+
+\paragraph{Scope.}
+The starting comparison in this paper comes from AP-007 with its
+recorded geometric and arithmetic inputs. The substitution uses the
+subsequent theorems of the anonymous solution. It gives an alternative
+way to supply a specified input in those proofs. It neither replaces
+the separate \gcite{GaussianModel/Foundations/Main}{construction
+of Gaussian sheaves} nor proves the complete reciprocity statement
+from the determinant alone.
+\end{document}
