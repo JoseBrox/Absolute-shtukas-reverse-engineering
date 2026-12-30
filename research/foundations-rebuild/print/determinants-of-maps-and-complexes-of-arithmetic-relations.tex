@@ -170,9 +170,9 @@ residue field size and $\ell_v(P:Q)$ is the increasing limit
 of the differences of lengths of the two reductions to the
 same depth, for $Q\subseteq P$. The values are independent
 of $b$, and the series is absolutely convergent. For integral
-$A$ all terms are nonnegative. Under a field extension, the
-individual $i_v$ are multiplied by the ramification index
-on each branch, and $I$ is unchanged.
+$A$ all terms are nonnegative. Under a field extension the
+$i_v$ are recovered by weighted averages over the branches
+and $I$ is unchanged. See Section~\ref{sec:finiteabs}.
 
 \paragraph{Infinite places.}
 A covariance $G$ is a collection of positive definite Hermitian
@@ -963,9 +963,9 @@ $\sum_v w_v|a_v|<\infty$. Write
 \[
             \ell(a,b,e)=\sum_v w_v a_v-\int b\dd\nu+e .
 \]
-Under extension of number fields use the ramification rule
-of Section~\ref{sec:data} on the first coordinate, which
-preserves the weighted sum and the norm. The last coordinate
+Under field extension, push the finite coordinates down
+by \eqref{eq:push}. This preserves their weighted sum and
+cannot increase their norm. The last coordinate
 records the surplus. We make no assertion that it comes from
 a valuation of a field.
 
@@ -1531,4 +1531,59 @@ chosen rows, and the degree of the resulting logarithmic
 determinant. It leaves open the choice of a distinguished
 initial determinant and the vanishing question in
 \eqref{eq:eps}.
+
+\Needspace{8\baselineskip}
+\newpage
+\ntitle{One space for the finite coordinates}\label{sec:finiteabs}
+
+We give the precise change of field, following
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/005bfd1c254123b52c6fecd6b880519ad56609a1/mailbox/AP-007-34x8f-fibre-normalization-and-34x8d-branch-check.md}{the Euler team's check}.
+Let $e_v$ be the absolute ramification index at $v$.
+For $l/k$ and $u\mid v$ put $e_{u/v}=e_u/e_v$ and
+$\alpha_{u/v}=[l_u:k_v]/[l:k]$. The rule of \towerchange,
+Section 3, is
+\begin{equation}\label{eq:push}
+       i_v=\sum_{u\mid v}\frac{\alpha_{u/v}}{e_{u/v}}\,i_u ,
+       \qquad w_u=w_v\,\frac{\alpha_{u/v}}{e_{u/v}} .
+\end{equation}
+Clearing denominators respects this formula, as do
+differences of projection indices. Individual branch
+constancy after normalization is not needed.
+
+\begin{proposition}
+Let $Y$ be the disjoint union over rational primes $p$ of
+the profinite spaces of places of $\al$ above $p$, with
+measure $\mu$ giving each cylinder $Y_v$ mass $w_v e_v$.
+Every map over $k$ has a unique finite coordinate
+$a\in L^1(Y,\mu)$ with
+$\int_{Y_u} a\dd\mu=w_u i_u$ for all places of all finite
+extensions of $k$ in $\al$.
+\end{proposition}
+
+\begin{proof}
+The cylinder masses are compatible by \eqref{eq:push}.
+First take an integral matrix $A$ on $S$. At $u$ truncate the
+index at depth $e_u n$, $n\ge1$, and divide by $e_u$.
+These numbers are between zero and $n r_{AS}$ and obey the
+averaging law with weights $\alpha_{u/v}$, by the capped
+formula of \towerchange. On each component over $p$ they give
+consistent densities on the finite partitions by places.
+They define a bounded positive functional on locally constant
+functions with the $L^1$ norm, hence a bounded density there
+by density and duality. Equivalently this is the limit of a
+bounded martingale.
+
+The densities increase with $n$, since their integrals on
+every cylinder do. Their limit has the asserted integrals by
+monotone convergence and total integral $I(A,S)<\infty$.
+For matrices over $k$ subtract the clearing term in
+\eqref{eq:finite}, whose density on $Y_u$ is
+$r_{AS}\ord_u(b)/e_u$. Take differences for graphs as in
+Section~\ref{sec:pairs}. The cylinders give uniqueness.
+\end{proof}
+
+All identities between finite coordinates proved above hold
+in this $L^1$ space, by testing at every finite extension.
+Thus one can also take $L^1(Y,\mu)$ for the first summand
+of $\kgA$, replacing the weighted sum by integration.
 \end{document}
