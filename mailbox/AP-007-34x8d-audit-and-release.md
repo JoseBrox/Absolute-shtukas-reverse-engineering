@@ -1,0 +1,3 @@
+# AP-007.34x8d verified release
+
+The [revised paper](../research/foundations-rebuild/print/determinants-of-maps-and-complexes-of-arithmetic-relations.pdf) and [independent audit](../research/foundations-rebuild/ap34x8d-maps-complexes-audit.md) are integrated, with exact authored TeX/PDF/handoff. The two-shear proof, both metric limits, signed higher-depth flag formula, generated graph quotients, tensor correction and bounded-complex arguments were checked. The corrected weighted finite-place pushforward and new absolute (L^1) construction pass; it is no longer necessary to assume equality on each branch. The Archimedean residual of the unrestricted two-kernel sum remains open. This is not a native height transfer or a Lean build.

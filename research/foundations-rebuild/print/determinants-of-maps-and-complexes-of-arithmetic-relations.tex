@@ -1,0 +1,1589 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.092}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\C}{\mathbf C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{Determinants of maps and complexes}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\window}{\ic{2}{geometry-from-prime-power-tests}}
+\newcommand{\lvref}[2]{\acite{Foundations/RankModule/#1}{#2}}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\detall}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/65ef5f5b1b8f81c45e96891dbd73a89308557fb7/research/foundations-rebuild/print/one-arithmetic-determinant-over-all-number-fields.pdf}{\textup{AP-007.34x8}}}
+\newcommand{\dTh}{\operatorname{dist}}
+\newcommand{\archplace}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/41660502b818e5cd1fc8a54915f04a3d3f09a2e4/research/foundations-rebuild/print/the-infinite-places-of-the-arithmetic-determinant.pdf}{\textup{AP-007.34x8c}}}
+\newcommand{\kgurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/173377f85915aeef5515e904c77825ee508b7d6f/research/foundations-rebuild}
+\newcommand{\splc}{\href{\kgurl/ap34x8d-kernel-sum-rational-split.md}{the Euler team's analysis of the sum of two kernels}}
+\newcommand{\capck}{\href{\kgurl/ap34x8c-component-covariance-order.md}{the Euler team's proof by moments}}
+\newcommand{\kglink}{\href{\kgurl/ap34x8c-one-copy-metric-audit.md}{the independent audit}}
+\newcommand{\kgeps}{\varepsilon}
+\newcommand{\kgJ}{\mathfrak J}
+\newcommand{\kgvec}{\mathbf c}
+\newcommand{\kgTot}{\operatorname{Tot}}
+\newcommand{\kgA}{\mathcal A}
+
+\hypersetup{pdftitle={Determinants of maps and complexes of arithmetic relations},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8d}{Determinants of maps and complexes\\of arithmetic relations}{
+We construct local determinants of maps between the arithmetic
+relations of the Gaussian model. At infinity we measure what
+remains when a metric tends to infinity on the output and the
+rank term has been subtracted. This limit gives the sharp constant
+in the kernel and image inequality. At finite places we use the
+full indices of the actual primitive lattices. All the transitions
+obey one composition law, which extends to maps defined by
+equations with auxiliary variables. For bounded complexes we
+prove an exact tensor product formula at each place, including
+the change of coordinates for formal quotients.}
+
+\paragraph{A motivating question.}
+Let $A$ be a map of Hermitian vector spaces. Its nonzero singular
+values multiply to the volume factor from the orthogonal complement
+of the kernel to the image. One can obtain the same number without
+choosing either a complement or a basis of the image. If $s$ is
+the rank of $A$, take the limit
+\[
+ \lim_{t\to\infty}
+        \frac12\big\{\log\det(I+tA^*A)-s\log t\big\}.
+\]
+It is the logarithm of that product. What survives when even
+the ranks of the spaces can be nonintegral?
+
+\paragraph{The answer.}
+There is such a limit at the infinite places constructed in
+\archplace. We first prove a local inequality by applying the
+arithmetic and harmonic means to two opposite shears. It ensures
+that the limit exists, and that changing either of the two test
+metrics leaves the answer unchanged after explicit subtractions.
+The finite lower bound comes from arithmetic.
+
+The product formula for complexes includes maps whose kernels
+need not have a specified complement. A surplus in a single
+map inequality is recorded explicitly throughout. Its vanishing
+for certain sums of subspaces is a separate question, isolated
+in Section~\ref{sec:sum}. The arguments are paper proofs.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic setting}\label{sec:data}
+
+We work over number fields $k$ in one algebraic closure $\al$
+of $\Q$. Fix the simultaneous Gaussian model and a determinant
+$f$ as in \detall, Theorem 1. We recall the data that we use.
+
+\paragraph{The objects.}
+Write $M$ for the universal row, of rank one. On a finite
+set of sites choose a numbering of the tuples of letters
+and assign a real weight to each site. A starting subspace of
+$M$ is an upper level of the associated Gaussian reading, called
+a cut. If the weights are $\xi_j$ and the alphabet sizes $q_j$,
+its rank at level $a$ is the upper tail at $a$ of a centered
+normal of variance $\sum_j \xi_j^2\log q_j$. Zero and full
+are available. We use the joint subspaces supplied by the
+model, including cuts made in different numberings on the
+same sites.
+
+A \emph{relation} in $m$ rows is a generated subspace
+\begin{equation}\label{eq:rel}
+                S=B(D\cap\ker A)\ \subseteq M^m
+\end{equation}
+where $D$ is a finite direct sum of cuts and the matrices
+are over $k$. The matrix $A$ imposes equations and $B$ gives
+the output on the same variables. We retain the output rows.
+Rank $r_S$ lies in $[0,m]$, satisfies rank-nullity and
+detects equality under inclusion. Sums, intersections and
+images in finite diagrams are again of the form \eqref{eq:rel}.
+
+Direct sums may use the same sites. On disjoint sites the
+product $ST$ imposes $S$ in each column and $T$ in each row
+of an array. We use the corresponding order of the tensor
+coordinates and call the factors fresh. One has
+$r_{ST}=r_S r_T$. We can always take copies on fresh sites.
+All these operations and ranks are preserved on extending $k$.
+The product and scalar extension results used here are those
+of \exactfam, Sections 7--8, and \towerchange, Sections 3 and 7.
+
+\paragraph{Finite places.}
+At a finite place $v$ of $k$ let $\Lambda_v S$ be the primitive
+lattice of $S$. This means the saturated local lift inside
+the unit rows. Length $\ell_v$ assigns one to one residue
+layer of $M$. For a matrix $A$ over $k$ and a positive integer
+$b$ such that $bA$ is integral, define
+\begin{align}
+  i_v(A,S)&=\ell_v\big(\Lambda_v(AS):bA\Lambda_v S\big)
+                       -r_{AS}\ord_v b,\label{eq:finite}\\
+  I(A,S)&=\sum_{v}w_v i_v(A,S),\qquad
+                   w_v=\frac{\log\nf v}{[k:\Q]} .\label{eq:global}
+\end{align}
+Here $\ord_v$ is normalized at a uniformizer, $\nf v$ is the
+residue field size and $\ell_v(P:Q)$ is the increasing limit
+of the differences of lengths of the two reductions to the
+same depth, for $Q\subseteq P$. The values are independent
+of $b$, and the series is absolutely convergent. For integral
+$A$ all terms are nonnegative. Under a field extension the
+$i_v$ are recovered by weighted averages over the branches
+and $I$ is unchanged. See Section~\ref{sec:finiteabs}.
+
+\paragraph{Infinite places.}
+A covariance $G$ is a collection of positive definite Hermitian
+matrices at the embeddings $\sigma:k\to\C$, conjugate at
+conjugate embeddings. The squared norm is $x^*G^{-1}x$.
+It is convenient here to use the \emph{precision} $H=G^{-1}$.
+Write $f_0(S)=f(S,I)$, the log covolume at the identity.
+An identity matrix will always occur without arguments,
+and the signed index $I(A,S)$ with arguments.
+
+Use the probability space $(\Xi,\nu)$ of \archplace,
+Sections 1, 2 and 11. Its points $\omega$ give an embedding
+$\iota:\al\to\C$ and a compatible family $\psi$ of normalized
+functions of covariance. Each embedding of a finite field
+extension of $\Q$ occurs with equal probability on restriction.
+A matrix over $\al$ in a local formula means its image by
+$\iota$. Put
+\begin{equation}\label{eq:v}
+ v_S(H;\omega)=\frac{r_S}{2}\psi_S(H^{-1}),\qquad
+ f(S,H^{-1})=f_0(S)+\int v_S(H;\omega)\dd\nu(\omega).
+\end{equation}
+In the integral use $H_{\iota|k}$ at $\omega$. At a real
+embedding the construction uses the two conjugate lifts to
+$k(\mathrm i)$, with the given real metric repeated. Put
+$v_0=0$ on a zero relation. We often omit $\omega$.
+The law depends on the chosen $f$. See also \kglink.
+
+\paragraph{The arithmetic inequality used below.}
+For a matrix $A$, put $K=S\cap\ker A$, $T=AS$. If the
+precisions at the embeddings satisfy $H\succeq A^* R A$,
+then
+\begin{equation}\label{eq:contract}
+     f(S,H^{-1})\ \ge\
+            f(K,H^{-1})+f(T,R^{-1})+I(A,S).
+\end{equation}
+This is the contraction case of \detall, Section 14. Indeed
+$H\succeq A^*R A$ says that the operator
+$R^{1/2}A H^{-1/2}$ has norm at most one. For full column
+$A$, equality holds when $H=A^* R A$.
+
+We identify a subspace with its copy after adjoining or
+deleting identically zero rows, using the induced precision.
+For example if $S$ lies in the first block, its response to a
+precision uses just the first diagonal block. This follows
+from the full column rule below for coordinate insertion.
+
+\Needspace{8\baselineskip}
+\ntitle{The local and global determinants of a map}\label{sec:theorem}
+
+A \emph{field of precisions} will mean a measurable choice
+$H(\omega)>0$ of Hermitian matrices of the specified size
+with $\int\|\log H\|\dd\nu<\infty$. The norm here is the
+operator norm and measurability is for the completed measure.
+We set
+\begin{equation}\label{eq:F}
+                  F(S,H)=f_0(S)+\int v_S(H)\dd\nu .
+\end{equation}
+One may require conjugate choices on conjugate components.
+All global statements below work also with that convention.
+The constant $f_0(S)$ occurs once. We do not assign it to
+individual components.
+
+\begin{theorem}\label{th:det}
+Let $A:S\to T=AS$ be a matrix on the rows and let
+$K=S\cap\ker A$. At almost every infinite component there
+is a finite real number
+\begin{equation}\label{eq:d}
+ \boxed{\quad d(A,S)=\lim_{t\to\infty}
+    \big\{v_S(H+tA^*RA)-v_K(H)-v_T(tR)\big\}.\quad}
+\end{equation}
+The expression decreases weakly to the same limit for all
+positive definite $H,R$ at that component. It defines
+$d(A,S)\in L^1(\Xi,\nu)$.
+
+The best constant $J$ in
+\begin{equation}\label{eq:sharp}
+           F(S,H)\ge F(K,H)+F(T,R)+J
+          \qquad (H\succeq A^* R A)
+\end{equation}
+over fields of precisions is
+\begin{equation}\label{eq:J}
+  \kgJ(A,S)= f_0(S)-f_0(K)-f_0(T)
+                           +\int d(A,S)\dd\nu\ \ge\ I(A,S).
+\end{equation}
+Even the original metrics at the embeddings of $k$ give this
+same best constant. Write $\kgeps(A,S)=\kgJ(A,S)-I(A,S)$.
+For full column matrices $\kgeps=0$.
+\end{theorem}
+
+The following identity is central to the rest of the paper.
+For $A:S\to T$ onto and $B:T\to BT$, put $Z=S\cap\ker(BA)$.
+Then
+\begin{equation}\label{eq:flag}
+ \boxed{\quad g(A,S)+g(B,T)=g(BA,S)+g(A,Z).\quad}
+\end{equation}
+We will prove it for each of $i_v,I,d,\kgJ,\kgeps$. In the
+last term $A$ maps $Z$ onto $T\cap\ker B$. In particular
+one must keep that term even if only the image of $BA$ is
+of interest.
+
+\paragraph{Beyond matrices.}
+A system of equations may define a map by specifying a
+unique output for each input through auxiliary variables.
+In Section~\ref{sec:graph} we extend the five functions to
+all such maps. They retain \eqref{eq:flag}, with signed
+values. Among other consequences, they define transitions
+between choices of coordinates on determinant lines.
+
+Sections~\ref{sec:complex}--\ref{sec:proof} consider a
+bounded cochain complex $C$ of these relations. A cochain
+complex is a sequence of maps $d_C^i:C^i\to C^{i+1}$ with
+$d_C^{i+1}d_C^i=0$. Bounded means that only finitely many
+terms can be nonzero. We take specified quotient maps
+$q_C^i$ from the cycles onto representatives of cohomology.
+For any of the five functions, omit its second argument
+when the domain is specified and put
+\[
+  \tau_g(C)=\sum_i(-1)^i\big(g(d_C^i)+g(q_C^i)\big),\qquad
+  \chi(C)=\sum_i(-1)^i r_{C^i}.
+\]
+For terms and chosen cohomology objects that are relations
+in actual rows, the product formula is
+\begin{equation}\label{eq:headline}
+       \tau_g\big(\kgTot(C\otimes D)\big)
+                   =\chi(D)\tau_g(C)+\chi(C)\tau_g(D).
+\end{equation}
+The two complexes use disjoint sites. We construct the
+quotient maps for the product from the given maps on the
+factors. No choice of complements is required. More generally
+we allow formal quotients throughout. In those coordinates
+the product uses a correction given explicitly by addition
+of two subspaces in the original array. It occurs in
+\eqref{eq:maincomplex} for both terms and cohomology.
+
+\paragraph{Quantifiers.}
+Identities for $d$ are identities in $L^1$. For any countable
+collection of the diagrams in this paper we can use one set
+of full measure. The set may depend on the collection. Within
+a fixed diagram the local inequalities will hold there for
+all the indicated metrics at once.
+
+\Needspace{8\baselineskip}
+\ntitle{Two opposite shears}\label{sec:inc}
+
+We work at one component. The identities used in this
+section hold for every response family with the direct sum
+and change of coordinates rules of \archplace, Section 2.
+In precision notation, $v_S$ is nondecreasing in the
+semidefinite order, vanishes at $I$ and satisfies
+\begin{align}
+  v_S(cH)&=v_S(H)+\tfrac12 r_S\log c \quad(c>0),\label{eq:scale}\\
+  v_{S\oplus U}(H\oplus R)&=v_S(H)+v_U(R),\label{eq:dir}\\
+  v_{SU}(H\otimes R)&=r_U v_S(H)+r_S v_U(R),\label{eq:prod}\\
+  v_{LS}(R)&=v_S(L^*RL)-v_S(L^*L)
+                          \quad (L\text{ of full column rank}).\label{eq:chart}
+\end{align}
+In \eqref{eq:prod} the factors are fresh. In \eqref{eq:chart}
+$L$ is over $\al$. If a summand has rank zero, \eqref{eq:dir}
+also follows by coordinate insertion. Put
+\[
+  \dTh(H,R)=\inf\{a\ge0:e^{-a}H\preceq R\preceq e^a H\}.
+\]
+Order and \eqref{eq:scale} give the Lipschitz bound
+$r_S/2$ for this distance. In particular \eqref{eq:F}
+is well defined. Measurability follows first for simple
+fields and then by pointwise approximation.
+
+The arithmetic and harmonic means inequality in precision
+coordinates is
+\begin{equation}\label{eq:ah}
+ v_S(P)+v_S(Q)\ge
+  v_S\big((P+Q)/2\big)+v_S\big(2(P^{-1}+Q^{-1})^{-1}\big).
+\end{equation}
+Inverting the matrices in the covariance version interchanges
+the two means.
+
+\begin{lemma}\label{lem:inc}
+If $C$ is an algebraic matrix with $CU\subseteq V$, then
+\begin{equation}\label{eq:inc}
+ v_U(H+C^*RC)+v_V\big((R^{-1}+CH^{-1}C^*)^{-1}\big)
+                                \le v_U(H)+v_V(R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both shears $(x,y)\mapsto(x,y\pm Cx)$ preserve $U\oplus V$.
+For any invertible $L$ preserving a relation $S$, the
+change $v_S(L^* P L)-v_S(P)$ is independent of $P$
+by \eqref{eq:chart}. For a shear its $n$th power and inverse
+power have norm $O(1+n)$. Hence $n$ times the change is
+$O_S(\log(2+n))$, by the Lipschitz bound at $P=I$. The
+change is zero.
+
+Apply \eqref{eq:ah} on $U\oplus V$ to the pullbacks of
+$H\oplus R$ by these two shears,
+\[
+ Q_\pm=\begin{pmatrix}
+       H+C^*RC&\pm C^*R\\
+       \pm RC&R
+       \end{pmatrix}.
+\]
+Both values on the left are $v_U(H)+v_V(R)$. The arithmetic
+mean has diagonal blocks $H+C^*RC$ and $R$. The harmonic
+mean has diagonal blocks $H$ and $(R^{-1}+CH^{-1}C^*)^{-1}$,
+by inverting the two shears. Both means have zero off-diagonal
+blocks. The direct sum identity gives \eqref{eq:inc}.
+\end{proof}
+
+\paragraph{The ordinary full row.}
+For $M^j$ we have $v_{M^j}(H)=\tfrac12\log\det H$.
+Indeed all algebraic invertible matrices preserve $M^j$.
+By density and continuity the constant change formula in
+the proof holds for every complex invertible matrix.
+For a unitary the change is zero, so diagonalization and
+\eqref{eq:scale}--\eqref{eq:dir} give the formula.
+
+Applying \eqref{eq:inc} with $U=S$, $V$ full, $C=I$ and
+$R>0$ now gives
+\begin{equation}\label{eq:cap}
+ 0\le v_S(H+R)-v_S(H)
+             \le\tfrac12\log\frac{\det(H+R)}{\det H}.
+\end{equation}
+It holds for $R\succeq0$ by continuity. Thus the
+complementary order holds locally. See also \capck\
+for the supporting matrix bound.
+
+\paragraph{A restriction convention.}
+If $CK=0$ on a relation $K$, then
+\begin{equation}\label{eq:ignore}
+                   v_K(H+C^*RC)=v_K(H).
+\end{equation}
+Choose a matrix $L$ whose columns are a basis of the ordinary
+kernel of $C$. We have $K=LK'$ for a generated relation $K'$
+by applying an algebraic left inverse. Use \eqref{eq:chart}
+and $CL=0$. This proof includes a zero kernel.
+
+\Needspace{8\baselineskip}
+\ntitle{The constant at infinity}\label{sec:limit}
+
+Fix $A:S\to T=AS$ with kernel $K$. Write
+\[
+  D_t(H,R)=v_S(H+tA^*RA)-v_K(H)-v_T(tR).
+\]
+
+\paragraph{Monotonicity and the output metric.}
+In Lemma~\ref{lem:inc} use $C=A$, input precision
+$H+tA^*RA$ and output precision $uR'$, with $t,u>0$.
+We have
+\[
+  A(H+tA^*RA)^{-1}A^*\preceq t^{-1}R^{-1}.
+\]
+Indeed $\sqrt{t} R^{1/2}A(H+tA^*RA)^{-1/2}$ is a contraction.
+It follows that
+\begin{align}
+ &v_S\big(H+A^*(tR+uR')A\big)-v_S(H+tA^*RA)\notag\\
+ &\hspace{10mm}\le v_T(uR')-
+       v_T\big((t^{-1}R^{-1}+u^{-1}{R'}^{-1})^{-1}\big).
+                                                        \label{eq:increase}
+\end{align}
+For $R'=R$ the right side is $(r_T/2)\log(1+u/t)$.
+Thus $D_{t+u}(H,R)\le D_t(H,R)$.
+
+For general $R'$ discard $tR$ in the first term on the
+left of \eqref{eq:increase}, then move $v_T(uR')$ to the
+left. On letting $u\to\infty$ we obtain
+\[
+                   D_\infty(H,R')\le D_t(H,R),
+              \qquad D_\infty=\inf_{t>0} D_t .
+\]
+Taking the infimum and reversing $R,R'$ proves independence
+of the output metric, still allowing the value $-\infty$.
+
+\paragraph{The input metric.}
+Write $L=\binom{I}{A}$, $W=LS$, and for $t>0$ put
+\[
+ E_t(H,R)=v_W(H\oplus tR)-v_K(H)-v_T(tR).
+\]
+By \eqref{eq:chart}, $D_t(H,R)=E_t(H,R)+v_S(I+A^*A)$.
+Use the inclusion $K\to W$ given by $x\mapsto(x,0)$ in
+Lemma~\ref{lem:inc}. Give $K$ precision $H'/a$ and $W$
+precision $H\oplus tR$. This gives
+\begin{align*}
+ v_W\big((H^{-1}+a{H'}^{-1})^{-1}\oplus tR\big)-v_K(H'/a)
+                  \le v_W(H\oplus tR)-v_K(H+H'/a).
+\end{align*}
+The first diagonal block on the left has distance $o(1)$
+from $H'/a$ as $a\to\infty$, since after multiplication by
+$a$ it converges to $H'$. The same error estimate holds on
+adjoining the second block, independently of $t$.
+Subtract $v_T(tR)$. By \eqref{eq:scale} and $r_W=r_K+r_T$
+the left side becomes $E_{at}(H',R)+o(1)$. Send $a$ to
+infinity and then $t$ to infinity. We get
+$E_\infty(H',R)\le E_\infty(H,R)$. Interchange $H$ and $H'$
+to prove equality.
+
+\paragraph{Arithmetic finiteness.}
+At the original embeddings take $H=I+tA^*A$, $R=tI$
+in \eqref{eq:contract}. Equation \eqref{eq:ignore} gives
+\begin{equation}\label{eq:lb}
+       \int D_t(I,I)\dd\nu\ge I(A,S)-f_0(S)+f_0(K)+f_0(T).
+\end{equation}
+The function $D_1(I,I)$ is bounded by the Lipschitz estimate
+and the finitely many matrices of $A$ at its embeddings.
+Apply monotone convergence to $D_1-D_t$ for integer $t\ge1$.
+This proves finiteness almost everywhere and integrability of
+\eqref{eq:d}. The metric independence just proved was
+pointwise even with extended values. Consequently there is
+no exceptional set depending on $H,R$.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:det}]
+If $H\succ A^* R A$ then
+$d(A,S)\le D_1(H-A^* R A,R)$. Equation \eqref{eq:ignore}
+removes the change on $K$. By continuity we have
+\begin{equation}\label{eq:point}
+       v_S(H)-v_K(H)-v_T(R)\ \ge\ d(A,S)
+                      \qquad(H\succeq A^*RA)
+\end{equation}
+also at equality in any direction. Integration gives
+\eqref{eq:sharp} with \eqref{eq:J}. The latter is at least
+$I(A,S)$ by \eqref{eq:lb}. The metrics used in that very
+bound approach equality in \eqref{eq:sharp}, proving
+optimality. For full column $A$,
+\begin{equation}\label{eq:full}
+                         d(A,S)=v_S(A^*A)
+\end{equation}
+by dividing $I+tA^*A$ by $t$ and using $K=0$.
+The full column case of \eqref{eq:contract} now gives
+$\kgJ(A,S)=I(A,S)$.
+\end{proof}
+
+A zero map has $K=S$, $T=0$ and all five transitions
+zero. On ordinary full rows and an arbitrary matrix $A$,
+\eqref{eq:d} is the limit on the first page, by
+\eqref{eq:cap} and the full row formula. In particular
+the sign of $d$ for a contraction is nonpositive.
+
+\Needspace{8\baselineskip}
+\ntitle{Two ways to factor a map}\label{sec:flag}
+
+We prove \eqref{eq:flag}. Use $A:S\to T=AS$ and $B:T\to U=BT$,
+and put
+\[
+  K=S\cap\ker A,\qquad N=T\cap\ker B,\qquad Z=S\cap\ker(BA).
+\]
+Thus $A:Z\to N$ has kernel $K$.
+
+\begin{proposition}\label{prop:inf}
+The local determinant $d$ satisfies \eqref{eq:flag}, adds
+on direct sums and satisfies
+\begin{equation}\label{eq:spectator}
+                 d(A\otimes I,SY)=r_Y d(A,S)
+\end{equation}
+on fresh factors.
+\end{proposition}
+
+\begin{proof}
+At a common component take any positive precisions $H,R,P$
+on the rows of $S,T,U$. For $a,b>0$ form
+\begin{equation}\label{eq:bilim}
+ v_S(H+aA^*RA+ab A^*B^*PBA)
+        -\tfrac12 r_T\log a-\tfrac12 r_U\log b.
+\end{equation}
+For fixed $b$ this decreases with $a$ by the result for $A$
+with output precision $R+bB^*PB$. For fixed $a$ it decreases
+with $b$ by the result for $BA$. The infimum is therefore
+both iterated limits.
+
+Take $a$ to infinity first. The answer before the second
+limit is
+\[
+ v_K(H)+d(A,S)+v_T(R+bB^*PB)-\tfrac12 r_U\log b .
+\]
+Taking $b$ to infinity first instead gives
+\[
+ v_Z(H+aA^*RA)-\tfrac12 r_T\log a
+               +v_U(aP)+d(BA,S).
+\]
+Since $r_T-r_U=r_N$, the two final answers contain the
+common sum $v_K(H)+v_N(R)+v_U(P)$. Cancelling it proves
+\eqref{eq:flag}.
+
+Direct sums follow by using identity metrics in \eqref{eq:d}.
+For \eqref{eq:spectator} use the same choice. The kernel
+and image become $KY$ and $TY$, respectively. Indeed the
+image is contained in $TY$ and the kernel is the intersection
+of the product conditions with the column equations for $A$,
+hence is $KY$. The ranks then give equality for the image.
+Now apply \eqref{eq:prod}.
+\end{proof}
+
+\paragraph{The finite calculation.}
+We give details about the infinite depths. A kernel computed
+modulo a uniformizer power may be larger than the term of
+the primitive kernel. Using it as that term could give an
+incorrect composition rule.
+
+\begin{proposition}\label{prop:finite}
+Each $i_v$ satisfies \eqref{eq:flag}. It adds on direct sums,
+and for matrices $A,B$ on fresh $S,Y$ it satisfies
+\begin{equation}\label{eq:iprod}
+ i_v(A\otimes B,SY)
+             =r_{BY}i_v(A,S)+r_{AS}i_v(B,Y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+It suffices first to work with integral matrices. We use the
+primitive towers of \towerchange, Section 3, and \window,
+Sections 3--4. At any depth, length is modular and additive
+on kernel and image. Reduction to a smaller depth is
+projection modulo the deeper layers. A closed kernel is
+computed at a fixed depth by intersecting the projections
+of the finite kernels from all greater depths. The analogous
+rule holds for a joint system with witnesses. These facts
+use continuity of length under decreasing intersections in
+each bounded interval.
+
+Fix $v$ and write $T_n$ for the term of $\Lambda_v T$ at
+depth $n$, $L_n$ for the actual image of the term of
+$\Lambda_v S$ under $A$, and $P_n$ for the kernel of $B$
+on $T_n$ at that depth. Denote the truncated index by
+$i_{v,n}$. Splitting the length of $T_n$ relative to $L_n$
+by $B$ gives
+\begin{align}
+ i_{v,n}(A,S)&=i_{v,n}(BA,S)-i_{v,n}(B,T)+e_n,\notag\\
+ e_n&=\ell_n(P_n:P_n\cap L_n).\label{eq:en}
+\end{align}
+Indeed the first difference is the difference of the lengths
+of $B T_n$ and $B L_n$.
+
+For $j\le n$ reduce the image of $P_n$ in $T_n/L_n$ to
+$T_j/L_j$. Its loss of length is at most
+$i_{v,n}(A,S)-i_{v,j}(A,S)$ by the surjection of these
+quotients. For fixed $j$, the reduced $P_n$ decrease to
+$N_j$, the term of $\Lambda_v N$. Consequently
+\[
+ \ell_j(N_j:N_j\cap L_j)
+       \le\liminf_n e_n\le\limsup_n e_n
+       \le\ell_j(N_j:N_j\cap L_j)+i_v(A,S)-i_{v,j}(A,S).
+\]
+The first term tends to $i_v(A,Z)$. To see this, the
+intersection computed from all higher depths is the term
+of $A\Lambda_v Z$. Indeed the joint witness is in $\Lambda_v S$
+and satisfies $BAx=0$. Thus the displayed finite difference
+is at most $i_v(A,Z)$. Conversely for any fixed $h$ project
+$N_j\cap L_j$ to depth $h$ and let $j\to\infty$. The difference
+at depth $h$ tends to $i_{v,h}(A,Z)$ and is bounded above
+by the difference at $j$. Take the supremum in $h$.
+This proves the claim. Finiteness of $i_v(A,S)$ makes the
+remaining error tend to zero. Equation \eqref{eq:en}
+now proves \eqref{eq:flag}.
+
+For arbitrary matrices clear $A$ and $B$ separately. For
+the denominator of $A$ the ranks on the two sides are $r_T$
+and $r_U+r_N$, equal by rank-nullity. For the denominator
+of $B$ both are $r_U$. This proves the signed formula.
+Direct sums are immediate. For \eqref{eq:iprod} use the
+two-map theorem of \exactfam, Section 8, and clear the two
+denominators in the same way.
+\end{proof}
+
+The function $S\mapsto f_0(S)$ gives the transition
+$f_0(S)-f_0(K)-f_0(T)$, which satisfies \eqref{eq:flag}
+by cancellation. The identical argument works with any
+function of objects vanishing at zero. Using \eqref{eq:J}
+we obtain \eqref{eq:flag} for all five functions. Direct
+sums and \eqref{eq:spectator} hold for all five as well,
+using the product rule for $f_0$ and rank-nullity.
+
+\Needspace{8\baselineskip}
+\ntitle{Consequences for a single matrix}\label{sec:cons}
+
+Write $g$ for any of the five transitions. Coordinate
+permutations, insertion of zero rows and deletion of
+identically zero rows have $g=0$. This follows for $i_v$
+and $d$ from \eqref{eq:finite} and \eqref{eq:full} and
+for the others from \eqref{eq:J}. A projection on either
+summand of a direct sum has $g=0$, since it is a direct
+sum of the identity and a zero map.
+
+\begin{corollary}\label{cor:split}
+If $A:S\to T$ has a section given by a matrix on the
+rows, then $\kgeps(A,S)=0$. This includes every map of
+ordinary subspaces over a number field.
+\end{corollary}
+
+\begin{proof}
+A matrix isomorphism with a matrix inverse on the given
+relations has zero $\kgeps$, by applying \eqref{eq:flag}
+to the two maps and using nonnegativity in both directions.
+For a section $B:T\to S$ the matrices
+\[
+  x\longmapsto(x-BAx,Ax),\qquad (z,y)\longmapsto z+By
+\]
+identify $S$ with $K\oplus T$. The projection onto $T$
+has zero transition. The first map restricts on $K$ to
+insertion of a zero block. Use \eqref{eq:flag} again.
+\end{proof}
+
+\paragraph{Projection in a coupled metric.}
+In $S\subseteq M^p\oplus M^q$ let $\pi$ project onto the
+second block and regard $K=S\cap\ker\pi$ in the first block.
+In covariance notation put
+\[
+        G=\begin{pmatrix}P&C\\ C^*&Q\end{pmatrix}>0.
+\]
+Then \eqref{eq:sharp} gives
+\begin{equation}\label{eq:schur}
+ F(S,G^{-1})\ge F(K,(P-CQ^{-1}C^*)^{-1})
+                        +F(\pi S,Q^{-1})+\kgJ(\pi,S).
+\end{equation}
+Indeed $\pi G\pi^*=Q$ and the upper left block of $G^{-1}$
+is the indicated inverse. All induced metrics here have
+integrable log norm, by scalar upper and lower bounds on
+$G$ and $G^{-1}$. The diagonal family used to prove
+optimality in Theorem~\ref{th:det} also proves sharpness
+in \eqref{eq:schur}. More explicitly, on the second block
+use precision $tI$ instead of $(1+t)I$ in the input of
+that family. The error tends to zero by the distance bound.
+
+\paragraph{A matrix of arbitrary norm.}
+Let $H,R$ be arbitrary precision fields. Write
+$L=R^{1/2}A H^{-1/2}$ at a component, and use
+$\log_+ x=\log\max(1,x)$ on $[0,\infty)$. Put
+\[
+ p_T(L)=\inf_{a>0}
+     \left(r_T\log a+\tfrac12\tr\log_+(LL^*/a^2)\right).
+\]
+This is the sum of the $r_T$ largest log singular values,
+with linear interpolation between integer ranks and value
+zero for $r_T=0$. Indeed order the singular values and
+minimize the piecewise linear function of $\log a$.
+There are at least $r_T$ nonzero singular values by the
+ordinary rank bound. These sums are integrable since $A$
+has only finitely many matrices at its embeddings and
+$H,R$ have integrable log norms.
+
+Take $R'=R^{1/2}\max(a^2 I,LL^*)^{-1} R^{1/2}$ by
+spectral calculus. We have $A^*R'A\preceq H$. The bound
+\eqref{eq:cap} from $R'$ to $R/a^2$ and scalar scaling
+give
+\[
+    v_T(R)-v_T(R')
+       \le r_T\log a+\tfrac12\tr\log_+(LL^*/a^2).
+\]
+Thus \eqref{eq:point} followed by infimization and integration
+proves
+\begin{equation}\label{eq:envelope}
+ F(K,H)+F(T,R)+\kgJ(A,S)\le
+                      F(S,H)+\int p_T(L)\dd\nu .
+\end{equation}
+Taking the infimum before integrating here does not require
+a measurable selection of optimizing $a$.
+
+\begin{example}
+Let $S=M^2$ and $A=(a,b)$ with rational integers $a,b$,
+not both zero. Then $d=\tfrac12\log(a^2+b^2)$ and
+$\kgJ=I=\log\gcd(|a|,|b|)$. Even though both output and
+primitive kernel are full in their respective rational spans,
+the latter has
+\[
+                  f_0(K)=\tfrac12\log(a^2+b^2)
+                                      -\log\gcd(|a|,|b|).
+\]
+This follows either from its primitive vector or from
+\eqref{eq:J}. In particular the real and finite terms
+in the formula serve different purposes.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Maps given by equations}\label{sec:graph}
+
+Let the objects over $k$ be the generated relations. A
+morphism $\phi:S\to T$ is given by a generated subspace
+$\Gamma\subseteq S\oplus T$ for which the first projection
+is bijective onto $S$. We call $\Gamma$ its graph. This
+says that each input has a unique output. Witnesses in
+a presentation of $\Gamma$ need not be unique. For the use
+of elements here one may take the representation in
+\lvref{Points}{\texttt{Points}}, lines 181--221, and
+\lvref{Operations}{\texttt{Operations}}, lines 22--44.
+Rank throughout is the supplied rank, independent of how
+many elements a realization uses.
+
+Composition is made by imposing both graphs with the
+intermediate coordinate in common and then omitting that
+coordinate. Addition is made by adding two outputs on the
+same input. These are finite systems as in \eqref{eq:rel}.
+The resulting category is additive and $k$-linear. Kernels
+and images are generated by setting the output to zero
+and by projecting, respectively. Their ranks add to $r_S$,
+by rank-nullity on the two projections. A bijective morphism
+has a morphism as inverse by interchanging coordinates.
+Below a map is always considered onto its actual image
+when forming a transition. The ambient rows of the image
+are retained.
+
+\begin{theorem}\label{th:graph}
+Each transition $g$ of \eqref{eq:flag} extends uniquely
+to these maps with the same composition rule. If $p,q$
+are the input and output projections on $\Gamma$, then
+\begin{equation}\label{eq:graph}
+                    g(\phi)=g(q,\Gamma)-g(p,\Gamma).
+\end{equation}
+More generally let a generated $W$ with matrices $P,Q$
+give all pairs $(Pw,Qw)$ of the graph. Then
+\begin{equation}\label{eq:pres}
+     g(\phi)=g(Q,W)-g(P,W)+g(P,W\cap\ker Q).
+\end{equation}
+The direct sum and fresh factor identities persist.
+\end{theorem}
+
+\begin{proof}
+For uniqueness apply \eqref{eq:flag} to $\phi p=q$.
+The restriction of $p$ on the kernel of $q$ deletes a zero
+block, so it has zero transition. To prove \eqref{eq:pres}
+for the definition \eqref{eq:graph}, apply the matrix
+formula to $\binom{P}{Q}:W\to\Gamma$ followed by $p$ and
+by $q$. On the kernel of $P$ the combined map is zero.
+On the kernel of $Q$ it is $P$ with a zero block adjoined.
+Subtract the two equalities. Taking $W=S$, $P=I$ shows
+that the definition agrees with the old one for matrices.
+
+For composable $\phi,\theta$ use the triple graph with
+coordinates $x,\phi x,\theta\phi x$. Write $P,Q,R$ for
+its three projections. Their kernels are nested in that
+order. Use \eqref{eq:pres} on the pairs $(P,Q)$, $(Q,R)$
+and $(P,R)$, taking $\theta$ on the image of $\phi$.
+After cancellation,
+\[
+ g(\phi)+g(\theta|_{\im\phi})-g(\theta\phi)
+     =g(Q|_{\ker R})-g(P|_{\ker R})+g(P|_{\ker Q}).
+\]
+The right side is \eqref{eq:pres} for $\phi$ restricted
+to $\ker(\theta\phi)$. This proves \eqref{eq:flag}.
+
+Direct sums use the direct sum of the two graphs in
+permuted rows. For a fresh $Y$, impose $\Gamma$ in each
+column and $Y$ in every row. The projection to $SY$ is
+bijective by the kernel and image calculation in
+Proposition~\ref{prop:inf}. This defines $\phi\otimes I_Y$
+with kernel $(\ker\phi)Y$ and image $(\im\phi)Y$. Apply
+\eqref{eq:spectator} on the two projections to prove
+the last assertion.
+\end{proof}
+
+If $\phi$ and $\theta$ are on disjoint factors, the two
+orders of applying them agree. Indeed take the product
+of their graphs. Projection onto the input rectangle is a
+bijection by two successive projections just proved to be
+bijections. The other three rectangles give the two
+intermediate results and the common output. This defines
+$\phi\otimes\theta$. It respects composition and addition
+in each variable by uniqueness of the outputs. The same
+calculation shows that tensoring by a fresh object
+preserves exact sequences.
+
+\paragraph{Signed transitions.}
+Formula \eqref{eq:J} and the definition of $\kgeps$ still
+hold for graph morphisms. In fact the kernel of $q$ in
+\eqref{eq:graph} is $\ker\phi$ with a zero block adjoined,
+and $p$ is bijective. Nonnegativity of $\kgeps$ was proved
+for matrices acting on the rows. One cannot infer it for
+a difference of two projections merely from that proof.
+
+\begin{example}[A projection with no matrix on the visible row]
+Take the two cuts $P,Q$ at zero for a nonconstant Gaussian
+reading and its negative in the same frame. Both have rank
+$1/2$. Their sum contains the zero reading's full cut by
+\mcite{Gaussian/Model/Steps}{the same-frame addition rule},
+lines 123--130. Hence $M=P+Q$ with $P\cap Q=0$.
+The equation
+\[
+           y\in P,\qquad x-y\in Q
+\]
+defines a map $M\to M$ with image $P$. No scalar on
+$M$ has this image. For example the endomorphism sending
+$x$ to $2y+3(x-y)$ is a graph automorphism with
+$d=\tfrac12\log 6$ by the eigenvalue formula in
+Section~\ref{sec:sum}. This example uses one visible row
+throughout.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Including every quotient}\label{sec:pairs}
+
+The image of a matrix always has output rows. A quotient
+by an arbitrary subrelation may lack a specified realization
+of this form. We include all such quotients at once.
+
+\paragraph{Objects and maps.}
+Write $[S:K]$ for the pair of relations $K\subseteq S$ in the
+same rows, interpreted as $S/K$. Its rank is $r_S-r_K$.
+An object with denominator zero is identified with $S$.
+A map $\phi:[S:K]\to[T:N]$ is represented by a generated
+subspace $\Gamma\subseteq S\oplus T$ such that
+\begin{equation}\label{eq:sat}
+  K\oplus N\subseteq\Gamma,\qquad
+  \pi_1\Gamma=S,\qquad \Gamma\cap(0\oplus T)=0\oplus N.
+\end{equation}
+Thus $\Gamma$ contains \emph{all} representatives of the
+graph on the quotients. In particular it is determined by
+the map. Write $L=\{s:(s,0)\in\Gamma\}$ and $P=\pi_2\Gamma$.
+Then the kernel, image and cokernel are
+\[
+                     [L:K],\qquad [P:N],\qquad [T:P].
+\]
+Rank-nullity follows by taking the rank of $\Gamma$ in
+two ways.
+
+These objects form an abelian category. Indeed composition
+again uses the common middle coordinate, and addition uses
+sums of output representatives. The full sets of representatives
+are retained. Inverses of bijections are obtained by swapping
+the two coordinates. For the kernel and cokernel universal
+properties, a map landing in the kernel has its output
+representatives in $L$, and a map killing the image already
+has its graph invariant under addition of $P$ to the input.
+The same graph gives the isomorphism of coimage $[S:L]$
+with image $[P:N]$. Together with componentwise direct sums
+these facts give the assertion. This argument uses no
+splitting hypothesis on the objects. It also shows why the
+two denominators in \eqref{eq:sat} must be included.
+
+\begin{proposition}\label{prop:pairs}
+Formula \eqref{eq:graph} using the full graph
+\eqref{eq:sat} defines transitions with the flag and
+direct sum identities on this category. For a presentation
+of the full graph by $(P,Q)$ on $W$ the formula is
+\begin{equation}\label{eq:pp}
+    g(\phi)=g(Q)-g(P)+g(P|_{\ker Q})-g(Q|_{\ker P}).
+\end{equation}
+The natural inclusion $[L:K]\to[S:K]$ and natural projection
+$[S:K]\to[S:L]$ have zero transition for $K\subseteq L\subseteq S$.
+\end{proposition}
+
+\begin{proof}
+Apply the flag identity on relations to the map from $W$
+onto $\Gamma$ followed by its two projections. The two
+kernel terms are precisely the last two terms of
+\eqref{eq:pp}, by deleting zero rows. The graphs of the
+natural inclusion and projection are symmetric in their
+two coordinates after restricting to the actual range of
+each projection. They consist of pairs in $L$ differing by
+an element of $K$, and pairs in $S$ differing by an element
+of $L$, respectively. Exchanging rows has zero transition.
+
+For the flag identity take the triple graph of two maps
+and write $P,Q,R$ for the successive coordinates. Restrict
+the middle object to the image of the first map. The three
+pairs of projections give the full graphs. On $\ker Q$ the
+first and third coordinates range independently over the
+representatives of the first kernel and the last denominator.
+On $\ker P$ the other two range independently over their
+denominators. The corresponding restricted projections have
+zero transition. Subtracting \eqref{eq:pp} for $(P,R)$
+from the sum for $(P,Q)$ and $(Q,R)$ leaves
+\[
+                   g(Q|_{\ker R})-g(P|_{\ker R}).
+\]
+Here $\ker R$ with the last zero block removed is exactly
+the full graph of the first map restricted to the kernel
+of the composite. This proves \eqref{eq:flag}. Direct sums
+again use permuted graphs.
+\end{proof}
+
+Define $f_0([S:K])=f_0(S)-f_0(K)$. For any map $\phi:X\to Y$
+on the new objects, subtraction on the two projections gives
+\begin{equation}\label{eq:account}
+  f_0(X)-f_0(\ker\phi)-f_0(\im\phi)
+                  = I(\phi)-\int d(\phi)\dd\nu+\kgeps(\phi).
+\end{equation}
+In fact the two kernels of the projections on $\Gamma$
+are copies of $N$ and $L$. This proves \eqref{eq:account}
+directly with the signs of \eqref{eq:finite} and \eqref{eq:d}.
+
+\Needspace{8\baselineskip}
+\ntitle{Determinants of exact sequences}\label{sec:lines}
+
+In the following proofs we can take one transition $g$
+at a time or all of them together. For the latter use
+\[
+  \kgA=\ell^1(\{v\},w)\oplus L^1(\Xi,\nu)\oplus\R,\qquad
+  \kgvec(\phi)=\big((i_v(\phi))_v,\ d(\phi),\ \kgeps(\phi)\big).
+\]
+Here the first space consists of families $(a_v)$ with
+$\sum_v w_v|a_v|<\infty$. Write
+\[
+            \ell(a,b,e)=\sum_v w_v a_v-\int b\dd\nu+e .
+\]
+Under field extension, push the finite coordinates down
+by \eqref{eq:push}. This preserves their weighted sum and
+cannot increase their norm. The last coordinate
+records the surplus. We make no assertion that it comes from
+a valuation of a field.
+
+\paragraph{Logarithmic coordinates.}
+Give $X$ a copy of the affine space of translations by
+$\kgA$. We call this its logarithmic determinant line.
+Concretely it is a torsor, a set with a simply transitive
+action of the additive group of $\kgA$. We use the origin
+given by the displayed rows of the two relations in the
+pair. An isomorphism $\phi:X\to Y$ carries coordinate $x$
+to $x+\kgvec(\phi)$. This respects composition by
+\eqref{eq:flag}. The degree at $x$ is
+\begin{equation}\label{eq:degree}
+                           -f_0(X)-\ell(x).
+\end{equation}
+It is unchanged by isomorphisms, by \eqref{eq:account}.
+On a relation $S$, the metric field $H$ gives coordinate
+$(0,-v_S(H),0)$ of degree $-F(S,H)$.
+
+These lines keep real logarithms of absolute values. We
+do not construct a one-dimensional vector space of exterior
+products in nonintegral rank. In a single real coordinate
+one could equivalently exponentiate and use a positive
+multiplicative torsor.
+
+\paragraph{Exact sequences.}
+For an exact sequence
+\[
+   e:\qquad 0\longrightarrow A\xrightarrow{i} X
+                         \xrightarrow{p} B\longrightarrow0
+\]
+put
+\begin{equation}\label{eq:h}
+                 h_g(e)=g(p)-g(i).
+\end{equation}
+Use $g=\kgvec$ for the full lines. The determinant
+identification means that the coordinates $a,x,b$ satisfy
+\begin{equation}\label{eq:balanced}
+                            a+b=x+h_g(e).
+\end{equation}
+Call such a choice compatible. The sum of two coordinates
+on the left is the coordinate on the sum of the two
+torsors, where translating by $u$ on one side and $-u$
+on the other is immaterial. Two coordinates determine the
+third, and the degrees in \eqref{eq:degree} add by
+\eqref{eq:account}. The split sequence on a displayed
+direct sum has $h_g=0$.
+
+\begin{lemma}\label{lem:coh}
+These identifications are natural under isomorphisms of
+exact sequences. They agree on successive quotients of
+any finite filtration. In a commutative three by three
+array with exact rows and columns, compatibility of five
+of the six sequences implies compatibility of the sixth.
+\end{lemma}
+
+\begin{proof}
+For isomorphisms $a_0,x_0,b_0$ of the three objects to
+another exact sequence $e'$, compare $p'x_0=b_0p$ by
+\eqref{eq:flag}. The extra term on the kernel is the
+transition of $x_0$ there. Compute it from $x_0i=i'a_0$.
+This gives
+\[
+        g(x_0)+h_g(e')=h_g(e)+g(a_0)+g(b_0).
+\]
+For a filtration of length three, take the projections
+$X\to Y\to Z$ and their composite, using their actual
+kernels. The compatibility of the two decompositions
+is exactly \eqref{eq:flag}, since the map between
+the kernels is the restriction of the first projection.
+Naturality permits any isomorphic representatives. Repeated
+subdivision gives the assertion for a finite filtration.
+
+For the last assertion call the central object $X$,
+and identify the two incoming subobjects with $U,V\subset X$.
+The upper left object represents $W=U\cap V$ and the lower
+right represents $X/(U+V)$ by exactness. Between $W$ and
+$U+V$ the two refinements of the filtration use
+\[
+                  (U+V)/W \simeq U/W\oplus V/W
+\]
+in the two possible orders. The isomorphism is given by
+the inclusions of the summands. Exchanging their order
+has transition zero. Thus both orders give the same total
+coordinate on the four corners, by the filtration result.
+Equivalently the alternating sum of $h_g$ on the three
+rows equals that on the three columns. This proves the
+compatibility assertion. The coordinate of a zero object
+in these comparisons is zero.
+\end{proof}
+
+One consequence is useful when comparing presentations.
+If $X$ is identified with a quotient by an exact sequence,
+one may compute its determinant coordinate by subtraction
+in \eqref{eq:balanced}. Refining the sequence by further
+equations gives the same answer provided the corresponding
+intermediate maps are retained. The two restricted maps in
+\eqref{eq:pp} account for the freedom in each projection.
+
+\Needspace{8\baselineskip}
+\ntitle{Tensor products of quotients}\label{sec:tensor}
+
+Use two disjoint sets of sites, one for each of the two
+diagrams, including their maps. One can first take two
+fresh copies of the given diagrams. For
+$X=[S:K]$ and $Y=[T:N]$ define
+\begin{equation}\label{eq:tensor}
+                  X\otimes Y=[ST:KT+SN].
+\end{equation}
+We write $XT$ when the second factor has denominator zero.
+
+\begin{lemma}\label{lem:exact}
+The product is an additive functor in each variable and
+is exact in each. Its rank is $r_Xr_Y$. The usual permutation
+and association of arrays give the symmetry and associativity
+isomorphisms, with zero transition.
+\end{lemma}
+
+\begin{proof}
+First tensor by a relation $T$. For a full graph $\Gamma$
+as in \eqref{eq:sat} take $\Gamma T$ in the permuted rows.
+The kernel and image calculation of Proposition~\ref{prop:inf}
+shows that it is the full graph for the new objects, and
+that all kernels and images are preserved. Composition
+commutes with this construction: taking a fresh product
+preserves the two inverse images, their intersection and
+the final projection of a triple graph. Here intersections
+are literal simultaneous conditions on columns. Inverse
+images follow by imposing the matrix equations inside the
+cylinder on $T$. Sums of maps are treated by adding the
+outputs on that same system. In particular
+\begin{equation}\label{eq:scalarpair}
+                g(\phi\otimes I_T)=r_T g(\phi)
+\end{equation}
+for a map of pairs, by the two projections of its graph.
+
+We have $KT\cap SN=KN$ by imposing both conditions. Hence
+$XN\to XT$ is injective and its cokernel is \eqref{eq:tensor}.
+This also proves the rank formula. Taking that cokernel
+defines the functor on maps of the first factor. It preserves
+exact sequences by the diagram of the two exact rows obtained
+with $N$ and $T$ and the vertical injections. Explicitly, a
+lift in the middle row whose output comes from $N$ can be
+corrected by lifting that output in the $N$ row and subtracting
+the lift. This proves exactness in the middle, and the same
+diagram gives injectivity and surjectivity at the ends.
+
+Interchanging rows and columns gives the other functor.
+To see that the actions commute, take the product of the
+two full graphs. It projects onto $ST$ by two successive
+surjections. An array above a given input gives the two
+intermediate representatives and a common output
+representative, by its four rectangles. The quotient
+classes are independent of these choices by the functors
+just constructed. This proves commutation. On three factors
+the denominator is the sum of the three subspaces obtained
+by inserting one denominator. Association and symmetry
+therefore use just coordinate permutations. They have zero
+transition by \eqref{eq:graph} and the identity on a pair.
+\end{proof}
+
+\paragraph{The necessary change of coordinates.}
+For a pair of fresh objects put
+\begin{equation}\label{eq:a}
+ a_g(X,Y)=-h_g\big(0\to XN\longrightarrow XT
+                              \longrightarrow X\otimes Y\to0\big).
+\end{equation}
+It has a symmetric expression on the original rows. With
+$D=KT$, $E=SN$ and $W=KN$, let
+\[
+  C:D\oplus E\to D+E,\quad C(d,e)=d+e,\qquad
+  j:W\to D\oplus E,\quad j(w)=(-w,w).
+\]
+Then
+\begin{equation}\label{eq:exc}
+                    a_g(X,Y)=g(C)-g(j).
+\end{equation}
+Indeed the projection in \eqref{eq:a} is a natural quotient
+with zero transition. The injection identifies $[E:W]$
+with $[D+E:D]$. Its full graph is parametrized by
+$(d,e)\mapsto(e,d+e)$. In \eqref{eq:pp} the first projection
+is a split coordinate projection and the second is $C$.
+The first projection restricted to $\ker C$ inverts $j$,
+and $C$ on $D\oplus0$ deletes a zero block. This proves
+\eqref{eq:exc}. Changing the sign of a row has zero
+transition. Thus $a_g$ is symmetric. It is additive in
+each variable on direct sums and vanishes if either
+denominator is zero.
+
+\begin{theorem}\label{th:tensor}
+Use the following coordinate on a tensor product of objects
+with coordinates $x,y$:
+\begin{equation}\label{eq:coord}
+   \boxed{\qquad x*y=r_Y x+r_X y-a_g(X,Y).\qquad}
+\end{equation}
+The rule is symmetric and associative, respects isomorphisms,
+and takes compatible exact sequences to compatible exact
+sequences in each variable. For $g=\kgvec$ the degree of the
+product is $r_Y$ times the first degree plus $r_X$ times
+the second.
+\end{theorem}
+
+\begin{proof}
+For $e=(0\to A\to X\to B\to0)$ tensor the three terms
+with the sequence $0\to N\to T\to Y\to0$. Its three by
+three array is exact by Lemma~\ref{lem:exact}. The alternating
+sum in Lemma~\ref{lem:coh}, with \eqref{eq:scalarpair},
+gives
+\begin{align}
+ h_g(e\otimes Y)
+    =r_Y h_g(e)+a_g(X,Y)-a_g(A,Y)-a_g(B,Y).\label{eq:tensore}
+\end{align}
+This says exactly that \eqref{eq:balanced} is preserved
+by \eqref{eq:coord}. Applying the result to an isomorphism
+with zero kernel gives naturality.
+
+For a third fresh object $Z$ apply \eqref{eq:tensore} to
+the sequence of \eqref{eq:a}, tensoring by $Z$. Since
+$a_g(XT,Z)=r_T a_g(X,Z)$ by \eqref{eq:scalarpair} and
+likewise for $N$, we obtain
+\[
+ r_Z a_g(X,Y)+a_g(X\otimes Y,Z)
+                =r_Y a_g(X,Z)+a_g(X\otimes Z,Y).
+\]
+Interchanging $X,Y$ and using symmetry proves associativity
+of \eqref{eq:coord}.
+
+Finally \eqref{eq:account} on \eqref{eq:a} and the product
+rule for $f_0$ with one ordinary relation factor give
+\[
+ \ell(a_{\kgvec}(X,Y))=f_0(X\otimes Y)-r_Y f_0(X)-r_X f_0(Y).
+\]
+Substitute this in \eqref{eq:degree}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The sum of two kernels}\label{sec:sum}
+
+We can now locate precisely which term intervenes in the
+determinant of the product of two maps with kernels.
+
+\begin{corollary}\label{cor:single}
+Let $A:S\to AS$ and $B:T\to BT$ be matrices acting on
+fresh factors. Put $K=\ker(A|_S)$, $N=\ker(B|_T)$,
+$X=[S:K]$ and $Y=[T:N]$. Use $C,j$ from \eqref{eq:exc}.
+Then
+\begin{align}
+ g(A\otimes B,ST)
+      &=r_{BT}g(A,S)+r_{AS}g(B,T)+a_g(X,Y),\label{eq:twomaps}\\
+ a_{i_v}(X,Y)&=0,\qquad
+ a_d(X,Y)=d(C)-\tfrac12 r_{KN}\log 2,\label{eq:realterm}\\
+ 0\le a_{\kgeps}(X,Y)&=\kgeps(C)
+    \le \min\big(r_N\kgeps(A,S),r_K\kgeps(B,T)\big).
+                                                        \label{eq:eps}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+The induced isomorphism $X\to AS$ has transition $g(A,S)$.
+Indeed use the natural quotient onto $X$ in \eqref{eq:flag}.
+The full kernel of $A\otimes B$ on $ST$ is $KT+SN$:
+the image is $(AS)(BT)$ by successive images, and the
+inclusion of that sum in the kernel is equality by rank.
+Thus the tensor of the two induced isomorphisms is the
+induced isomorphism on the product. Naturality in
+Theorem~\ref{th:tensor} gives \eqref{eq:twomaps}.
+
+The first assertion of \eqref{eq:realterm} follows also
+from \eqref{eq:iprod}. In fact the sum map $C$ fills each
+primitive term, even for general pairs. The sum of the
+two primitive terms at depth $n$ has intersection the
+term for $KN$, by the primitive product identity in
+\exactfam, Section 7, and the inclusions of the two
+denominator terms in the respective numerator terms. Its length
+is therefore $n r_{KT+SN}$. It lies in the term of the
+sum, which has that same length. This proves equality.
+For $j$ the finite index is zero by projection onto
+the second block, and $d(j)=\tfrac12 r_{KN}\log 2$
+by \eqref{eq:full}. Moreover $\kgeps(j)=0$.
+
+For the upper bound in \eqref{eq:eps}, apply
+\eqref{eq:flag} to the two factors $A\otimes I$ and
+$I\otimes B$ in succession. Dropping the nonnegative
+$\kgeps$ of the first factor restricted to $KT+SN$
+gives
+\[
+  \kgeps(A\otimes B,ST)
+       \le r_T\kgeps(A,S)+r_{AS}\kgeps(B,T).
+\]
+Subtract the first two terms of \eqref{eq:twomaps} and
+use the reverse order for the other bound.
+\end{proof}
+
+If either map has a matrix section then
+$a_{\kgeps}(X,Y)=0$ by Corollary~\ref{cor:split}. A section
+of $C$ itself also suffices. See \splc\ for direct proofs
+of the finite statement and a split case, and for examples
+distinguishing a number-field section from exactness at
+the finite places. We leave open whether the last term of
+\eqref{eq:eps} can always be replaced by zero. The tensor
+law of Theorem~\ref{th:tensor} does not need this stronger
+assertion.
+
+\paragraph{Automorphisms satisfying a polynomial.}
+A different special case admits a product formula with no
+surplus, even for maps of quotients. Let $\phi$ be an
+automorphism of $X$ killed by a nonzero polynomial over $k$.
+Over a splitting field let $r_\lambda$ denote the rank of
+the generalized eigenspace at $\lambda$. Then
+\begin{align}
+ i_v(\phi)&=\sum_\lambda r_\lambda\ord_v\lambda,\qquad
+ d(\phi;\omega)=\sum_\lambda r_\lambda\log|\iota\lambda|,
+       \qquad \kgeps(\phi)=0 .\label{eq:eigen}
+\end{align}
+The finite places in the first formula are those of the
+splitting field. By invertibility only nonzero eigenvalues
+are used.
+
+Indeed the coprime primary factors give projection
+polynomials by the Chinese remainder theorem. Their images
+split $X$ as a direct sum of generated subquotients.
+On each, filter by the kernels of successive powers of
+$\phi-\lambda I$. The action on each successive quotient
+is multiplication by $\lambda$. Naturality of the exact
+sequence identifications adds the transitions of these
+actions. On a relation multiplication by $\lambda$ has
+the asserted formulas by \eqref{eq:finite}, \eqref{eq:full}
+and Theorem~\ref{th:det}. On a quotient they follow by
+subtraction on the numerator and denominator. Thus
+\eqref{eq:eigen} holds. In particular
+$I(\phi)=\int d(\phi)\dd\nu$ is here just the scalar
+product formula with the real multiplicities $r_\lambda$.
+
+\Needspace{8\baselineskip}
+\ntitle{The determinant of a complex}\label{sec:complex}
+
+Let $C$ be a bounded cochain complex of the objects of
+Section~\ref{sec:pairs}. Write $B_C^i$ for the image of
+$d_C^{i-1}$, the boundaries in degree $i$, and $Z_C^i$
+for the kernel of $d_C^i$, the cycles. The cohomology
+$H_C^i$ is the quotient $Z_C^i/B_C^i$. We may identify
+each of these objects with any isomorphic representative,
+keeping the maps of the two exact sequences
+\begin{equation}\label{eq:complex}
+\begin{array}{lllllllll}
+ e_C^i:\ &0&\to& Z_C^i &\to& C^i &\to& B_C^{i+1} &\to0,\\
+ u_C^i:\ &0&\to& B_C^i &\to& Z_C^i &\to& H_C^i &\to0 .
+\end{array}
+\end{equation}
+The composite $C^i\to B_C^{i+1}\to Z_C^{i+1}\to C^{i+1}$
+is the differential. Define the logarithmic torsion by
+\begin{equation}\label{eq:tau}
+               \tau_g(C)=\sum_i(-1)^i
+                         \big(h_g(e_C^i)+h_g(u_C^i)\big).
+\end{equation}
+For the actual kernels and images, the two inclusions in
+\eqref{eq:complex} have zero transition, giving the expression
+of Section~\ref{sec:theorem}. Using an identified cohomology
+object matters. Changing an intermediate boundary or cycle
+representative with its maps has no effect, by naturality
+in Lemma~\ref{lem:coh} and cancellation.
+
+Choose compatible coordinates in both sequences in every
+degree. Such choices exist, for example by starting with the
+boundary and cohomology coordinates. With $x_i$ on $C^i$
+and $z_i$ on $H_C^i$, cancellation gives
+\begin{equation}\label{eq:altsum}
+             \sum_i(-1)^i z_i=\sum_i(-1)^i x_i+\tau_g(C).
+\end{equation}
+Thus $\tau_g(C)$ is the transition from the alternating
+determinant of the terms to that of cohomology. The same
+calculation on ranks gives
+$\chi(C)=\sum_i(-1)^i r_{H_C^i}$.
+
+\paragraph{The total complex.}
+For a second bounded complex $D$ on disjoint sites put
+$E=\kgTot(C\otimes D)$, with
+\[
+  E^n=\bigoplus_{i+j=n} C^i\otimes D^j,\qquad
+  d_E|_{C^i\otimes D^j}=d_C^i\otimes I+(-1)^i I\otimes d_D^j .
+\]
+The two orders of the maps on separate factors agree,
+so the square is zero. We use the cohomology identification
+\begin{equation}\label{eq:kun}
+                  H_E^n=\bigoplus_{i+j=n}H_C^i\otimes H_D^j
+\end{equation}
+induced by the inclusions of cycles, proved below.
+
+\begin{theorem}\label{th:cohprod}
+With the indicated coordinates, the determinant identification
+\eqref{eq:altsum} commutes with the tensor product of
+Theorem~\ref{th:tensor}. Explicitly,
+\begin{align}
+  \tau_g(E)={}&\chi(D)\tau_g(C)+\chi(C)\tau_g(D)\notag\\
+   &+\sum_{i,j}(-1)^{i+j}
+     \big(a_g(C^i,D^j)-a_g(H_C^i,H_D^j)\big).
+                                                    \label{eq:maincomplex}
+\end{align}
+In particular \eqref{eq:headline} holds when terms and
+chosen cohomology representatives are relations with
+denominator zero. For $i_v$ and $I$ it holds without this
+qualification.
+\end{theorem}
+
+\paragraph{Example with two differentials.}
+Use the two complexes $S\xrightarrow{A} AS$ and
+$T\xrightarrow{B} BT$ in degrees zero and one, for the
+matrices of Corollary~\ref{cor:single}. Their only
+cohomology is $K$ and $N$ in degree zero. The product is
+\[
+   ST\xrightarrow{p} (AS)T\oplus S(BT)
+                         \xrightarrow{q}(AS)(BT),
+\]
+where $p=(A\otimes I,I\otimes B)$ and
+$q=(-I\otimes B,A\otimes I)$. Its only cohomology is
+$KN$ in degree zero. In the first differential take
+the image with its actual rows. Then
+\begin{equation}\label{eq:twostep}
+                g(p)-g(q)=r_N g(A,S)+r_K g(B,T).
+\end{equation}
+The sum of kernels that occurs for the single matrix
+$A\otimes B$ has disappeared. Here it is the entire pair
+of successive differentials whose determinant is taken.
+
+\Needspace{8\baselineskip}
+\ntitle{Compatibility with cohomology}\label{sec:proof}
+
+We prove Theorem~\ref{th:cohprod}. All sequences below are
+finite in each degree. Arguments with elements of quotients
+mean arguments with representatives, with equality taken
+modulo the indicated denominators.
+
+\paragraph{Separate the horizontal cycles.}
+There is a short exact sequence of complexes
+\[
+  0\longrightarrow F\longrightarrow E
+                        \xrightarrow{p} P\longrightarrow0,\qquad
+  F^n=\bigoplus_{i+j=n} Z_C^i\otimes D^j,\quad
+  P^n=\bigoplus_{i+j=n} B_C^{i+1}\otimes D^j .
+\]
+Here $p$ is the horizontal differential with image specified.
+Both $F$ and $P$ have just the vertical differential, with
+sign $(-1)^i$ on the displayed summands. This follows by
+exactness in Lemma~\ref{lem:exact}. In particular their
+cohomologies are given by replacing $D^j$ by $H_D^j$.
+Define
+\[
+       W^n=B_E^n\cap F^n,\qquad R^n=(p^n)^{-1}Z_P^n .
+\]
+The connecting morphism $\delta:H_P^n\to H_F^{n+1}$ is the
+direct sum of the inclusions
+\[
+                 B_C^{i+1}\otimes H_D^j
+                       \longrightarrow Z_C^{i+1}\otimes H_D^j .
+\]
+Indeed a cycle downstairs lifts to $x\in R^n$. Its horizontal
+differential is the given cycle with its rows included in
+$F^{n+1}$. Its vertical differential lies in $F^{n+1}$
+and is a vertical boundary there. For the latter assertion
+the differential lies both in the kernel of the horizontal
+map and in the product with $B_D^{j+1}$. Their intersection
+in that summand is $Z_C^i\otimes B_D^{j+1}$ by exactness,
+as is seen by restricting the horizontal map to the product
+with $B_D^{j+1}$. Thus the class of $d_E x$ is precisely
+$\delta$ of the class of $p x$.
+
+This proves injectivity of $\delta$. More explicitly,
+$d_E R^n=W^{n+1}$ and $W^{n+1}/B_F^{n+1}$ identifies
+with $H_P^n$. A cycle of $E^n$ projects into $B_P^n$,
+and all these boundaries are images of boundaries in $E^n$
+by lifting one degree earlier. Hence
+$Z_E^n=Z_F^n+B_E^n$. In particular cohomology of $E^n$
+is the quotient of $H_F^n$ by the image of $H_P^{n-1}$.
+Taking the cokernel of the displayed inclusion proves
+\eqref{eq:kun}.
+
+\paragraph{Compatibility of coordinates.}
+Choose compatible coordinates in \eqref{eq:complex} for
+$C$ and $D$. On every displayed sum of products take the
+sum of the coordinates \eqref{eq:coord}. These give
+compatible choices for $F$ and $P$ as complexes, since
+their differentials are vertical. The signs make no
+contribution by \eqref{eq:eigen}. The term sequences
+$F^n\to E^n\to P^n$ and the cohomology sequences
+\begin{equation}\label{eq:conn}
+                   H_P^{n-1}\to H_F^n\to H_E^n
+\end{equation}
+are compatible as well. They are direct sums of products
+of the first and second sequences of \eqref{eq:complex}
+for $C$ with single objects of $D$ or its cohomology.
+Here and in the rest of the proof we omit the two zeros
+at the ends of short exact sequences.
+
+We must check that the choices already made on $E^n$
+and $H_E^n$ agree through the differentials of $E$.
+We spell this out to avoid any implicit choice of a
+complement to a boundary.
+
+Choose the coordinate on $W^n$ by
+$B_F^n\to W^n\to H_P^{n-1}$. The filtration
+$B_F^n\subset W^n\subset Z_F^n$ and \eqref{eq:conn}
+then give compatibility of $W^n\to Z_F^n\to H_E^n$.
+Choose the coordinates on $B_E^n$ and $Z_E^n$ by the
+first row and middle column of the following diagram.
+The last column and bottom row are identities with a zero
+object. Lemma~\ref{lem:coh} gives the middle row.
+\[
+ \begin{array}{ccccc}
+ W^n &\longrightarrow& B_E^n &\longrightarrow& B_P^n\\
+ \downarrow &&\downarrow &&\downarrow\\
+ Z_F^n &\longrightarrow& Z_E^n &\longrightarrow& B_P^n\\
+ \downarrow &&\downarrow &&\downarrow\\
+ H_E^n &\longrightarrow& H_E^n &\longrightarrow& 0
+ \end{array}
+\]
+
+Next choose the coordinate on $R^n$ by the middle column
+of the left diagram below. Its middle row is compatible
+by the same lemma, and provides the first row in the
+right diagram.
+\[
+\begin{array}{ccccc}
+ Z_F^n&\to& Z_E^n&\to&B_P^n\\
+ \downarrow&&\downarrow&&\downarrow\\
+ F^n&\to& R^n&\to&Z_P^n\\
+ \downarrow&&\downarrow&&\downarrow\\
+ B_F^{n+1}&\to&W^{n+1}&\to&H_P^n
+\end{array}
+\qquad\qquad
+\begin{array}{ccccc}
+ F^n&\to&R^n&\to&Z_P^n\\
+ \downarrow&&\downarrow&&\downarrow\\
+ F^n&\to&E^n&\to&P^n\\
+ \downarrow&&\downarrow&&\downarrow\\
+ 0&\to&B_P^{n+1}&\to&B_P^{n+1}
+\end{array}
+\]
+In the left diagram commutation of the lower right square
+is the calculation of the connecting morphism above. In
+the right diagram the bottom map out of $E^n$ is
+$d_P p=p d_E$. Thus the middle column of the right diagram
+is compatible. Apply the filtration rule to
+$Z_E^n\subset R^n\subset E^n$, with successive quotients
+$W^{n+1},B_P^{n+1}$. Their extension is $B_E^{n+1}$
+with the coordinate already chosen. This gives
+compatibility of $Z_E^n\to E^n\to B_E^{n+1}$, the only
+sequence still required.
+
+Now apply \eqref{eq:altsum} on $E$. Substitution of
+\eqref{eq:coord} for its terms and cohomology, followed
+by \eqref{eq:altsum} on $C,D$, gives \eqref{eq:maincomplex}.
+The vanishing of the finite corrections follows from
+the primitive term argument after \eqref{eq:twomaps}.
+This completes the proof.
+
+\paragraph{Scope.}
+The construction is for a chosen compatible arithmetic
+determinant on the finitely generated Gaussian relations.
+Formal quotients and bounded complexes are available without
+passing to the entire rank completion. The result gives
+local transitions, including their dependence on the
+chosen rows, and the degree of the resulting logarithmic
+determinant. It leaves open the choice of a distinguished
+initial determinant and the vanishing question in
+\eqref{eq:eps}.
+
+\Needspace{8\baselineskip}
+\newpage
+\ntitle{One space for the finite coordinates}\label{sec:finiteabs}
+
+We give the precise change of field, following
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/005bfd1c254123b52c6fecd6b880519ad56609a1/mailbox/AP-007-34x8f-fibre-normalization-and-34x8d-branch-check.md}{the Euler team's check}.
+Let $e_v$ be the absolute ramification index at $v$.
+For $l/k$ and $u\mid v$ put $e_{u/v}=e_u/e_v$ and
+$\alpha_{u/v}=[l_u:k_v]/[l:k]$. The rule of \towerchange,
+Section 3, is
+\begin{equation}\label{eq:push}
+       i_v=\sum_{u\mid v}\frac{\alpha_{u/v}}{e_{u/v}}\,i_u ,
+       \qquad w_u=w_v\,\frac{\alpha_{u/v}}{e_{u/v}} .
+\end{equation}
+Clearing denominators respects this formula, as do
+differences of projection indices. Individual branch
+constancy after normalization is not needed.
+
+\begin{proposition}
+Let $Y$ be the disjoint union over rational primes $p$ of
+the profinite spaces of places of $\al$ above $p$, with
+measure $\mu$ giving each cylinder $Y_v$ mass $w_v e_v$.
+Every map over $k$ has a unique finite coordinate
+$a\in L^1(Y,\mu)$ with
+$\int_{Y_u} a\dd\mu=w_u i_u$ for all places of all finite
+extensions of $k$ in $\al$.
+\end{proposition}
+
+\begin{proof}
+The cylinder masses are compatible by \eqref{eq:push}.
+First take an integral matrix $A$ on $S$. At $u$ truncate the
+index at depth $e_u n$, $n\ge1$, and divide by $e_u$.
+These numbers are between zero and $n r_{AS}$ and obey the
+averaging law with weights $\alpha_{u/v}$, by the capped
+formula of \towerchange. On each component over $p$ they give
+consistent densities on the finite partitions by places.
+They define a bounded positive functional on locally constant
+functions with the $L^1$ norm, hence a bounded density there
+by density and duality. Equivalently this is the limit of a
+bounded martingale.
+
+The densities increase with $n$, since their integrals on
+every cylinder do. Their limit has the asserted integrals by
+monotone convergence and total integral $I(A,S)<\infty$.
+For matrices over $k$ subtract the clearing term in
+\eqref{eq:finite}, whose density on $Y_u$ is
+$r_{AS}\ord_u(b)/e_u$. Take differences for graphs as in
+Section~\ref{sec:pairs}. The cylinders give uniqueness.
+\end{proof}
+
+All identities between finite coordinates proved above hold
+in this $L^1$ space, by testing at every finite extension.
+Thus one can also take $L^1(Y,\mu)$ for the first summand
+of $\kgA$, replacing the weighted sum by integration.
+\end{document}
