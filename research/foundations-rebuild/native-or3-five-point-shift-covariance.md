@@ -40,3 +40,9 @@ Two independent source checks; no computed positive or zero limiting covariance,
 [filtration]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Lift/DigitPoint/DigitFiltration.lean
 [order]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Order.lean#L153-L158
 [lattice]: https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/ModuloPrime/Family/Lattice.lean#L177-L261
+
+## Two calibration profiles on the same five labels
+
+For one complete ratio-five first-grade window on the old representatives, the split norm criterion gives full norm. Its limiting shift pairing is therefore zero by the test above.
+
+For the product of the two complete windows of the untruncated two-grade profile, the stage squared norm is instead \(W'=2H\), with \(H=\log5\) the unchanged squared norm of the five-label information point. The same indicator absorption gives a common \(F=X\dotplus A=Y\dotplus A\), now with squared norm \(W'+H\) and pairings \(\langle X,F\rangle=\langle Y,F\rangle=W'\). Hence \(0\le d(X\dotplus Y,F)^2\le H-W'+2c_k\), forcing \(c_k\ge H/2\) at every sufficiently advanced stage. This provides a strictly positive control for an evaluator of the actual source cone. It does not evaluate the entropy-matched prefix, whose squared stage norm is only \(H\).
