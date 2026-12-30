@@ -1,0 +1,1138 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.119}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\suth}{\href{\glnurl}{Sutherland's verification page}}
+\newcommand{\glfile}{\href{\glnurl challenge/Challenge.lean}{\texttt{Challenge.lean}}}
+\newcommand{\llines}[1]{\textup{(ll.\,#1)}}
+\newcommand{\nt}[1]{\textsf{#1}}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\audit}{\mpaper{34w}{the-gaussian-geometry-of-the-gln-challenge}}
+\newcommand{\detlines}{\ap{12a}{integral-relations-and-their-determinant-lines}}
+\newcommand{\pencil}{\ap{12b}{the-integral-pencil-of-the-181-readers}}
+\newcommand{\Ul}{\mathcal U}
+\newcommand{\Adv}{\operatorname{loss}}
+\newcommand{\xt}{\mathbin{\star}}
+\newcommand{\Pass}[2]{\left\langle #1,#2\right\rangle}
+
+\newcommand{\shorttitle}{Integral relations in the Gaussian flags}
+\hypersetup{pdftitle={Integral relations in the Gaussian flags},pdfauthor={Persistent}}
+\begin{document}
+\firstpage{AP-007.34x}{Integral relations in the Gaussian flags}{%
+In the flag geometry of the $\GL_n$ challenge we recover
+finite abelian groups and their maps, with arbitrary finite
+real filtrations. A single shear measures an image or a
+cokernel. On repeating the groups, the additive realization
+in the challenge retains subgroups and maps themselves. We
+prove the result also for growing groups, and give a product
+law for the resulting filtrations. With the word pairing
+retained, the same measurements give real determinant norms.}
+
+\paragraph{The simplest experiment.}
+Take independent $x,y$ in $\Z/14\Z$ and compare the readings
+$y$ and $y-2x$. They share the parity of $y$. For $y$ and
+$y-7x$ the shared information is instead the residue of $y$
+modulo $7$. In the Gaussian geometry the two pairings are
+exactly $\log 2$ and $\log 7$. The calculation below proves
+this without any choice of joint law across the three readings.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=1cm,>=stealth,font=\small]
+\node[draw=ink,rounded corners=3pt,align=center,inner sep=6pt] (a)
+  at (-4,0) {$y-2x$};
+\node[draw=sea,rounded corners=3pt,fill=mist,align=center,inner sep=6pt] (b)
+  at (0,0) {$y$};
+\node[draw=ink,rounded corners=3pt,align=center,inner sep=6pt] (c)
+  at (4,0) {$y-7x$};
+\draw[<->,thick,sea] (a)--node[above]{$\log 2$}(b);
+\draw[<->,thick,sea] (b)--node[above]{$\log 7$}(c);
+\end{tikzpicture}
+\end{center}
+
+In the characteristic-zero sheaves of the same challenge
+both integers act invertibly, by \audit, Theorem~6.
+Here the integer occurs in a permutation of a finite group.
+That change in the construction is decisive.
+
+\paragraph{Inputs.}
+The scalar calculation uses only the chart axioms. The
+subgroup realization uses \nt{NoisesExist}. We specify
+exactly where this further input enters. All applications
+to named integral matrices retain the indicated arithmetic
+data. There is no assumption identifying the original word
+filtrations with the analytic filtrations of the challenge.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The chart axioms}
+
+The source is \glfile{} on \suth, with the hash and
+verification status recorded in \audit, Section~1. We
+work with \nt{ShtukaTheory.System} \llines{27835--27913}.
+All logarithms are natural.
+
+A nonempty finite set $\Omega$ has a lattice $L(\Omega)$ with
+a strictly increasing modular rank taking values $0,1$ at the
+bottom and top. A flag $Y$ is a decreasing family of elements
+$Y(t)$, $t\in\R$, whose ranks are the upper tails $\Pr(Z\ge t)$
+of a law of finite second moment. For two flags use the joint
+law specified by
+\[
+      \Pr(Z\ge s,\ Z'\ge t)=
+                        \rank(Y(s)\cap Y'(t)).
+\]
+Write $\Pass{Y}{Y'}=\E(ZZ')$ and
+$d_2(Y,Y')^2=\E((Z-Z')^2)$. These are the pairing and
+the squared distance for the mean square metric
+\llines{11907--11954, 17086--17094, 18286}.
+We will not assume a simultaneous inner product
+representation of these pairings.
+
+A chart is a list of quotient sets $Q_j$ of $\Omega$ for
+which the map $\Omega\to\prod_j Q_j$ is a bijection.
+A score $c_j\in\R$ for each coordinate gives a flag
+denoted $Y(c)$. The properties used here are as follows.
+
+\begin{enumerate}
+\item All scores in one chart use the same event map for
+independent centred Gaussians $g_j$ of variances
+$\log|Q_j|$. A cut at $t$ is the image of
+$\{\sum_j c_jg_j\ge t\}$. This map takes intersections to
+meets and probability to rank. In particular
+\begin{equation}\label{eq:common}
+ \Pass{Y(c)}{Y(d)}=\sum_j c_jd_j\log |Q_j|.
+\end{equation}
+\item The flag depends only on the partitions obtained,
+for each threshold $s$, by fixing all coordinates with
+$c_j\ge s$. This is \nt{chart\_congr}.
+\item Bijections transport the partitions. On independent
+sets the operation denoted $\oplus$ in the challenge gives
+the chart with both lists of coordinates and coefficients.
+Maps of systems used for reduction send each chart flag
+to the same chart flag in the new system
+\llines{27905--27919}.
+\end{enumerate}
+
+For a partition $q$ into sets of equal size, complete $q$
+to a chart of two coordinates and assign coefficients
+$1,0$. The result $R(q)$ is independent of the completion
+by the second rule. Its squared norm is the logarithm of
+the number of parts. We also use $W_a(A)$, the flag on
+a finite set $A$ for the single coordinate that reads the
+whole element with coefficient $-a$. Thus $W_0$ is the
+constant flag of value zero.
+
+\Needspace{8\baselineskip}
+\ntitle{Two chains on one finite group}\label{sec:two}
+
+Let $A$ be a finite abelian group. Consider a chain
+\[
+     A=K_1\supseteq K_2\supseteq\cdots
+               \supseteq K_{r+1}=0 .
+\]
+Choose representatives for each quotient $K_i/K_{i+1}$
+inside $K_i$. Addition gives a bijection of the product
+of these sets with $A$, by successive subtraction starting
+with $A/K_2$. With coefficients $c_1\ge\cdots\ge c_r$,
+fixing any initial segment is the same as fixing a coset of
+the next subgroup. Therefore the flag is independent of
+the choices. We denote it by $Y(K,c)$.
+
+For another chain $A=L_1\supseteq\cdots\supseteq L_{s+1}=0$
+and decreasing coefficients $d_j$, write
+\[
+  C_{ij}=\frac{K_i\cap L_j}
+          {(K_{i+1}\cap L_j)+(K_i\cap L_{j+1})},\qquad
+  m_{ij}=\log|C_{ij}|.
+\]
+\begin{theorem}\label{th:pair}
+In every system, and after every reduction,
+\begin{align}
+ \Pass{Y(K,c)}{Y(L,d)} &=\sum_{i,j}c_i d_j\,m_{ij},
+                                             \label{eq:pair}\\
+ d_2(Y(K,c),Y(L,d))^2 &=\sum_{i,j}(c_i-d_j)^2\,m_{ij}.
+                                             \label{eq:d}
+\end{align}
+The two scores have a joint centred Gaussian law.
+\end{theorem}
+
+\begin{proof}
+Choose representatives of $C_{ij}$ in $K_i\cap L_j$,
+including zero for zero. For fixed $i$, the images of
+$K_i\cap L_j$ give a chain in $K_i/K_{i+1}$. Its successive
+quotients are exactly $C_{ij}$. Thus summing the representatives
+over $j$ gives a full set of representatives for $K_i/K_{i+1}$.
+Doing this for all $i$ gives one chart on $A$.
+
+The same argument in the other order uses exactly the
+same sum. Hence in this chart the two lists of coefficients
+are $(c_i)_{ij}$ and $(d_j)_{ij}$. Apply
+\eqref{eq:common} and the event rule for their difference.
+All constructions still use charts after reduction.
+\end{proof}
+
+The use of representatives as sets is essential. For example
+the chain $\Z/4\Z\supset 2\Z/4\Z\supset0$ has no splitting
+as a sum of the two quotients. The proof does not require
+a compatible choice of representatives for three chains.
+
+\begin{corollary}\label{cor:shear}
+Write $R_D$ for $R(q)$ when $q$ reads the coset modulo
+a subgroup $D\subseteq A$. Then
+\[
+                   \Pass{R_D}{R_E}=\log|A/(D+E)|.
+\]
+For $f:A\to B$ a homomorphism of finite abelian groups,
+let $P_f$ be the flag on $A\times B$ reading $y-f(x)$
+with coefficient one. We have
+\begin{equation}\label{eq:shear}
+   \boxed{\quad\Pass{P_0}{P_f}=\log|\coker f|,\qquad
+             \tfrac12 d_2(P_0,P_f)^2=\log|\im f|.\quad}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use coefficients $1,0$ on both chains. Only $C_{11}$
+contributes. For the shear the kernels are $A\times0$
+and the graph of $f$. Their sum is $A\times f(A)$, and
+both squared norms are $\log|B|$.
+\end{proof}
+
+For example, the formula measures the length at every
+prime power of the image of an integer matrix by using
+its reduction on free groups over $\Z/p^e\Z$ and dividing
+by $\log p$. The matrix may contain one variable in
+several different equations. The shear uses that variable
+only once.
+
+\Needspace{8\baselineskip}
+\ntitle{Filtrations and the action of a shear}\label{sec:filtered}
+
+A filtration of $A$ will mean a decreasing left continuous
+step function $K$ on $t>0$ with values in subgroups of $A$,
+zero for $t$ large. To use the preceding notation, assign
+weights
+\[
+              0\le a_1\le\cdots\le a_r\le b
+\]
+to the successive quotients of a chain, and let
+$K(t)=K_i$ for $a_{i-1}<t\le a_i$, starting with $a_0=0$.
+This also allows $K(0+)$ to be a proper subgroup of $A$.
+Call $b$ a bound on the filtration. Define
+\[
+  Y_K=Y(K,-a),\qquad
+  \lambda(K)=\int_0^\infty\log|K(t)|\dd t
+       =\sum_i a_i\log|K_i/K_{i+1}|.
+\]
+Repeats and ties do not affect the flag. In particular
+$W_a(A)$ for $a\ge0$ corresponds to $K(t)=A$ until time
+$a$ and zero afterwards. The minus sign in $Y_K$ ensures
+that the early digits have the higher scores.
+
+For two filtrations of $A$ put
+\[
+  D(K,L)=\int_0^\infty\log
+       \frac{|K(t)+L(t)|}{|K(t)\cap L(t)|}\dd t.
+\]
+We use the letter $D$ for this distance only in the
+present note. We will also use $fK$ for the filtration
+$t\mapsto f(K(t))$.
+
+\begin{lemma}\label{lem:distance}
+With weights $a_i,a'_j$ and common bound $b$,
+\begin{align}
+  D(K,L)&=\sum_{i,j}|a_i-a'_j|m_{ij}, \label{eq:D}\\
+  d_2(Y_K,Y_L)^2&\le bD(K,L),\qquad
+  D(K,L)^2\le(\log|A|)d_2(Y_K,Y_L)^2. \label{eq:compare}
+\end{align}
+In particular the flag determines the filtration. For
+$f:A\to B$ one also has
+\begin{equation}\label{eq:image}
+                -\Pass{Y_K}{R_{\ker f}}=\lambda(fK).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the chart of Theorem~\ref{th:pair}, membership in
+$K(t)$ fixes at zero all the coordinates with $a_i<t$.
+There is an identical description for $L(t)$.
+Thus the logarithms of $|K(t)|$, $|L(t)|$ and
+$|K(t)\cap L(t)|$ are sums of the $m_{ij}$ over the
+respective surviving coordinates. Use
+$|K+L|\,|K\cap L|=|K|\,|L|$ at each time and integrate.
+This gives \eqref{eq:D}. Now apply \eqref{eq:d},
+$|a_i-a'_j|\le b$ and Cauchy--Schwarz. Equality almost
+everywhere determines these left continuous filtrations.
+
+In the chart with the two-step chain for $\ker f$, the
+first column has masses
+$\log|f(K_i)/f(K_{i+1})|$. This gives \eqref{eq:image}.
+\end{proof}
+
+For filtrations $K,L$ of $A,B$ define the cost of failure
+of a map to preserve them by
+\[
+ \Adv(f;K,L)=\int_0^\infty
+      \log\frac{|f(K(t))+L(t)|}{|L(t)|}\dd t .
+\]
+This is zero precisely for a filtered map.
+The direct sum filtration $H(t)=K(t)\times L(t)$ corresponds
+to $Y_K\oplus Y_L$ by the product chart rule.
+
+\begin{proposition}\label{prop:move}
+For $s_f(x,y)=(x,y+f(x))$ one has
+\begin{equation}\label{eq:cost}
+                 D(H,s_fH)=2\Adv(f;K,L).
+\end{equation}
+In particular the condition that $s_f$ fixes the direct
+sum flag is equivalent to $f$ being filtered.
+\end{proposition}
+
+\begin{proof}
+At each time $H+s_fH=K\times(L+fK)$, while
+$H$ and $s_fH$ have equal cardinalities. Their common
+intersection consequently has index $[L+fK:L]$ in both.
+Use the transport of charts under bijections and
+Lemma~\ref{lem:distance}.
+\end{proof}
+
+These formulas also explain why a mere list of individual
+Gaussian laws would lose information. A shear preserves
+each unconditioned law. Its effect on the pair of flags
+records an index.
+
+\Needspace{8\baselineskip}
+\ntitle{Growing finite groups in one fibre}\label{sec:state}
+
+We now relate these finite identities to the part of the
+challenge called \nt{Noises}. This passage is important
+if one wants actual subgroups with common images and
+preimages, or limits in which a loss of small relative
+length is negligible.
+
+\paragraph{The indexing convention.}
+Take an ultrafilter $\Ul$ on an index set $I$ and real
+numbers $U_i\ge1$ tending to infinity along $\Ul$.
+For a real sequence bounded after division by the
+scale on a member of $\Ul$, use the notation
+\[
+             [x]=\lim_{i\to\Ul} x_i/U_i
+                \quad\text{when}\quad |x_i|=O_{\Ul}(U_i).
+\]
+Here the estimate is required on some member of $\Ul$.
+In particular $[\log|A|]$ refers to a sequence of
+finite groups $A_i$. We assume
+\begin{equation}\label{eq:size}
+            [\log|A|]\ \text{is defined},\qquad
+            K_i(t)=0\quad(t>b)
+\end{equation}
+for a common finite $b$. There is no uniform bound on the
+number of jumps or on the number of generators.
+At each $i$ we work in a system $S_i$ of the challenge.
+Take any of its permitted fibres $\phi$ on this sequence
+\llines{27732--27761, 28085--28108}. In particular one
+can take the generic fibre of the system supplied by
+\nt{AbelianMotives.Shtukas}. Its reductions are identities.
+
+\paragraph{What the fibre tests.}
+For each $c>0$ the fibre has reductions to other systems.
+Two flag sequences satisfy \nt{Same} if, for every
+$\epsilon>0$, for all sufficiently small $c>0$ and then
+for $\Ul$-almost all $i$, their distance after reduction
+is at most $\epsilon\sqrt{U_i}$. Its pairing first takes
+$[\cdot]$ of the reduced pairings and then the limit as
+$c\downarrow0$. A sequence of maps $f_i:A_i\to B_i$
+satisfies \nt{Mor} for two flag sequences if the shear
+of their direct sum and that direct sum satisfy \nt{Same}.
+All three definitions are in lines 28118--28125.
+
+\begin{theorem}\label{th:state}
+Write $Y_K$ also for the sequence $(Y_{K_i})_i$.
+For data as in \eqref{eq:size} the following hold in
+every such fibre.
+\begin{enumerate}
+\item $Y_K$ is a state in the precise sense of
+\nt{Fibre.State} \llines{28127--28135}.
+\item For $K,L$ on the same groups, \nt{Same} holds
+exactly when $[D(K,L)]=0$.
+For $f_i:A_i\to B_i$ and filtrations on the respective
+groups, \nt{Mor} holds exactly when
+$[\Adv(f;K,L)]=0$.
+\item The quantity \nt{Fibre.rk} on $Y_K$ and $f$ is
+$[\lambda(fK)]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both flags in every distance being tested can be computed
+in one chart at each index, including after the shear.
+The distances and pairings are therefore independent
+of $c$. Divide \eqref{eq:compare} by the appropriate powers
+of $U_i$. Since $\log |A_i|/U_i$ is bounded along $\Ul$,
+vanishing of the normalized distance is equivalent to
+$[D]=0$. Use \eqref{eq:cost} for \nt{Mor}. The definition
+of rank at line 28137 uses the negative of the pairing with
+the flag reading the quotient by the kernel, so
+\eqref{eq:image} gives the third assertion.
+
+Here are all the state conditions. Finiteness and the size
+condition called \nt{Sample} follow from the hypotheses.
+The score is centred Gaussian of variance at most
+$b^2\log |A_i|$. It thus has mean zero. Clipping the
+score to $[-C\sqrt{U_i},C\sqrt{U_i}]$ gives the flag
+called \nt{clip} at line 18292 by taking maximum and
+minimum with constant flags. The normalized squared error
+is bounded, on a member of $\Ul$, by
+\[
+          \E\big((B|g|-C)_+^2\big),\qquad g\sim N(0,1),
+\]
+where $B$ bounds $b\sqrt{\log|A_i|/U_i}$.
+This tends to zero with $C\to\infty$ and verifies
+\nt{Tame}. The shear conditions \nt{self}, \nt{zero} and
+\nt{whole} are the filtered identity maps from $K_i$
+to itself, from the zero filtration to $K_i$, and from
+$K_i$ to the full group up to time $b+1$. Finally the
+two whole-group coefficients $1,-1$ are opposite on
+the very same chart as $Y_{K_i}$, by \nt{chart\_congr}.
+The sum of their pairings with $Y_{K_i}$ vanishes at every
+index. This verifies \nt{cancel}.
+\end{proof}
+
+States with the constant coefficient $-1$ on the whole
+group even satisfy \nt{Box} for the zero subgroup, since
+the opposite flag then reads every coordinate with
+coefficient $1$. We only need the state property below.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the subgroups and their maps}\label{sec:noise}
+
+From here we assume the existence of the additive realization
+at lines 28330--28378 of the challenge. This is a separate
+input from the existence of the charts. We recall the rules
+we need, so that the inference from numerical measurements
+to actual maps can be checked.
+
+Fix the fibre and one such realization for all groups.
+Write $E(A)$ for its additive group attached to a family
+$(A_i)$, and $E(f)$ for the map attached to $(f_i)$.
+This assignment respects identity, composition and addition
+of maps. Thus it preserves finite direct sums, with the
+usual projection and inclusion maps. Certain subgroups of
+$E(A)$ are distinguished and have a real dimension.
+They include zero, of dimension zero, and are closed under
+sums, intersections and the indicated images. Dimension
+is strictly increasing on them, modular and additive
+on the kernel and image of a restricted map.
+
+A state $Y$ supplies a distinguished subgroup $N(Y)$.
+The dimension of its image under $E(f)$ equals the
+fibre rank of $Y$ for $f$. Moreover \nt{Mor} is equivalent
+to $E(f)$ taking the source subgroup into the target
+subgroup. For direct sums of states in our construction
+the subgroup is the product under the identification
+above. These are precisely the rules \nt{dim\_N},
+\nt{mor\_iff} and \nt{mem\_oplus}.
+
+\begin{theorem}\label{th:exact}
+Under \eqref{eq:size} put $N(K)=N(Y_K)$.
+On each fixed family of ambient groups this realizes the
+lattice of bounded filtrations modulo the relation
+$[D]=0$ as a lattice of actual subgroups. In particular
+\begin{align}
+  \dim N(K)&=[\lambda(K)], \label{eq:Ndim}\\
+  E(f)N(K)&=N(fK),\label{eq:Nim}\\
+  N(K)+N(L)&=N(K+L),\qquad
+  N(K)\cap N(L)=N(K\cap L),                    \label{eq:Nmeet}\\
+  N(K)\cap E(f)^{-1}N(L)&=N(K\cap f^{-1}L).
+                                                    \label{eq:Ninv}
+\end{align}
+In \eqref{eq:Nim} and \eqref{eq:Ninv} the target groups
+also satisfy the size bound. Operations on filtrations are
+taken at each time and each index. Only the intersection
+with $K$ on the right of \eqref{eq:Ninv} is required to
+vanish for large time.
+\end{theorem}
+
+\begin{proof}
+Apply the image dimension rule with $f=1$ for
+\eqref{eq:Ndim}. For \eqref{eq:Nim} the filtered map to
+$fK$ gives inclusion. Theorem~\ref{th:state} gives equality
+of dimensions, so strictness gives equality of groups.
+
+Apply this equality to addition from the direct sum.
+This proves the assertion on sums. One inclusion for
+intersections follows from the filtered inclusions.
+For equality of dimensions use modularity on both sides.
+On the finite groups the identity is
+\[
+  \lambda(K+L)+\lambda(K\cap L)=\lambda(K)+\lambda(L).
+\]
+To prove \eqref{eq:Ninv}, use the graph on $K$, the image
+of $x\mapsto(x,f(x))$. Intersect it with the direct sum
+of $K$ and $L$ and project to the first coordinate.
+This proves the assertion even for maps that fail to be
+filtered to $L$.
+
+Finally \eqref{eq:Ndim} and \eqref{eq:Nmeet} give
+\begin{equation}\label{eq:metric}
+ \dim(N(K)+N(L))-\dim(N(K)\cap N(L))=[D(K,L)] .
+\end{equation}
+By strictness this vanishes precisely for equal subgroups.
+\end{proof}
+
+\paragraph{Consequences for a system of equations.}
+Use finitely many variables in the indicated subgroups,
+membership conditions on sums of maps, equalities and
+existential quantifiers. Theorem~\ref{th:exact} computes
+the subgroup of visible solutions by doing all operations
+first at finite level and then applying $N$. Conversely
+the same subgroup is obtained by doing them on the
+$N(K)$ themselves. Indeed equality is membership in zero,
+conjunction uses intersection and hiding a variable uses
+projection. The result also applies to a whole family
+of such tests with shared data since $E$ has been fixed
+throughout.
+
+If the final finite solutions at a given time form a
+subgroup $S_i(t)$, the dimension is
+\[
+            \lim_{i\to\Ul}\frac{1}{U_i}
+                    \int_0^\infty \log |S_i(t)|\dd t .
+\]
+This measures images after solving equations. It does not
+replace a common witness by independent witnesses. For
+example the two equations $u=w$, $v=w$ with $w$ hidden
+give the diagonal. Independent witnesses would instead
+give the entire product.
+
+\Needspace{8\baselineskip}
+\ntitle{Fixed groups and the coefficient module}\label{sec:fixed}
+
+There is a choice to make when passing to the normalized
+dimension. A fixed finite group at every index has zero
+normalized log order. To retain a finite diagram exactly,
+take $I$ to be the positive integers with a free ultrafilter,
+$U_i=i$, and replace \emph{every} group $A$ by $A^i$,
+every subgroup $K$ by $K^i$ and every map by the product of
+$i$ copies of that map. The logarithms then multiply by $i$.
+The bound \eqref{eq:size} is automatic for a fixed filtration.
+Use the same notation $N(K)$ for this choice.
+
+Let $N_a(A)$ denote the result for the full group up to
+time $a>0$. By Theorem~\ref{th:exact} this is a faithful
+exact additive functor on finite abelian groups and
+\begin{equation}\label{eq:fixed}
+             \dim N_a(A)=a\log|A|.
+\end{equation}
+Indeed, maps of groups are filtered at common weight, and a
+nonzero image has positive dimension. Exactness follows
+by applying \eqref{eq:Nim} and \eqref{eq:Ninv} at constant
+weight. The maps of the functor are restrictions of $E(f)$.
+For $a<a'$ these functors have natural inclusions
+$N_a\subset N_{a'}$.
+
+\begin{theorem}\label{th:coeff}
+Fix an integer $m\ge2$ and let $R=\Z/m\Z$. Fix times
+$0=a_0<a_1<\cdots<a_r=b$ and put
+\[
+ P_i=N_{a_i}(R),\quad P_0=0,\quad P=P_r,\qquad
+ \Lambda=\{u\in\End_R(P):uP_i\subseteq P_i\ \text{for all }i\}.
+\]
+On every finite $R$-module $A$ there are natural
+identifications
+\begin{equation}\label{eq:tensorP}
+               N_b(A)=P\otimes_R A,\qquad
+               N_{a_i}(A)=P_i\otimes_R A\quad (i>0).
+\end{equation}
+Use the action of $\Lambda$ on the first factor.
+\begin{enumerate}
+\item All $\Lambda$-invariant subgroups of $N_b(A)$ are
+exactly the $N(K)$ for filtrations of $A$ with jumps in the
+chosen list, including a possible initial omission at zero.
+Each is obtained just once.
+\item The $\Lambda$-linear maps $N_b(A)\to N_b(B)$ are
+exactly the maps $1\otimes f$ for homomorphisms $f:A\to B$.
+Such a map carries $N(K)$ into $N(L)$ if and only if $f$
+preserves the two filtrations.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Additivity makes $N_a(A)$ an $R$-module. Send $p\otimes x$
+to the image of $p$ under the map from $R$ given by
+$1\mapsto x$. This gives the identifications on finite free
+modules. A finite presentation and right exactness prove
+them in general. Taking successive quotients shows
+\[
+       (P_i/P_{i-1})\otimes_R A
+           \simeq N_{a_i}(A)/N_{a_{i-1}}(A),
+\]
+with $N_0(A)=0$. This functor is exact on finite modules.
+Indeed the two functors on the right are exact, and the
+inclusion is injective on every module. Apply the snake
+lemma to a short exact sequence.
+
+Each $Q_i=P_i/P_{i-1}$ is free and nonzero on each local
+factor of $R$, with possibly infinite rank. Here are details
+that avoid a finiteness assumption on the noise groups.
+Reduce to $R'=\Z/p^e\Z$ by the Chinese remainder theorem,
+and write $Q$ for the component of $Q_i$. Tensoring the
+inclusion $(p^k)\subseteq R'$ gives
+\[
+                 \ker(p^k:Q\to Q)=p^{e-k}Q .
+\]
+Lift a basis of $Q/pQ$. The lifts span by iteration since
+$p^e=0$. In a nontrivial finite relation divide the coefficients
+by their largest common power $p^k$, with $k<e$. The displayed
+identity puts the resulting sum in $pQ$, contrary to linear
+independence modulo $p$. Finally $Q/pQ\ne0$ by the strict
+difference of dimensions in \eqref{eq:fixed} on $\Z/p\Z$.
+Consequently all the quotient maps split as module maps.
+Choose a decomposition
+\[
+             P=\bigoplus_{j=1}^r Q_j,\qquad
+             P_i=\bigoplus_{j\le i}Q_j .
+\]
+This choice will only be used to prove the assertions.
+
+Write $K_j$ for the value on $(a_{j-1},a_j]$.
+The filtration is the pointwise sum of the $K_j$ held
+from time zero through time $a_j$. Theorem~\ref{th:exact}
+therefore gives
+\begin{equation}\label{eq:split}
+  N(K)=\sum_j P_j\otimes_R K_j
+                    =\bigoplus_j Q_j\otimes_R K_j .
+\end{equation}
+The second equality uses $K_j\supseteq K_{j+1}$.
+These subgroups are invariant under the upper triangular
+block maps of $\Lambda$.
+
+Conversely, work on each local factor. The ring contains
+all the coordinate projections and all matrix units within
+each free block. Thus any invariant subgroup is a direct
+sum of copies of a single subgroup $K_j$ of the corresponding
+component of $A$ on block $j$. Every vector has finite
+support in the chosen bases, even for infinite rank.
+Matrix units from later to earlier blocks force the nesting.
+Recombine the local factors to obtain \eqref{eq:split}.
+The same projections and matrix units force a commuting map
+to be the same homomorphism in every coordinate of every
+block on a given factor. This is precisely $1\otimes f$.
+Formula \eqref{eq:split} proves the assertion about
+filtrations.
+\end{proof}
+
+This gives an intrinsic way to recognize the maps once the
+one coefficient module with its fixed times is specified.
+No choice of bases in a target group or of splittings of
+its filtration is required. Taking a common refinement
+of two time lists does not change $N(K)$, by the first
+equality of \eqref{eq:split} or by the definition via a
+single flag.
+
+\paragraph{All depths.}
+For a prime $p$, apply the result to all $m=p^e$.
+The quotient maps of coefficient groups and of objects
+are part of the same original family of maps. Thus we can
+recover compatible diagrams of finite modules and take
+their inverse limits. For finite free $\Z_p$-modules the
+morphisms in these diagrams are precisely the matrices over
+$\Z_p$, by taking limits entry by entry. Using every prime
+gives profinite data. To pick out ordinary integral matrices
+in a word basis one can retain the category generated by
+the point inclusions, their transposes, addition and
+composition. This gives exactly the integer matrices.
+Arbitrary compatible residue matrices alone would allow
+all profinite entries.
+
+\Needspace{8\baselineskip}
+\ntitle{A product for the recovered filtrations}\label{sec:prod}
+
+There are two products to distinguish. For a finite abelian
+group, $\oplus$ in the flag chart describes the Cartesian
+product of the underlying sets. The integral tensor product
+of modules is a further operation. We construct it on
+the recovered data, without claiming that the large groups
+$E(A)$ themselves form a tensor functor.
+
+Let $A,B$ be finite modules over $R=\Z/m\Z$, with
+filtrations $K,L$. Extend them by $K(t)=A$, $L(t)=B$
+for $t\le0$. Work in $P=A\otimes_R B$ with the ordinary
+balanced tensor product and define
+\begin{equation}\label{eq:star}
+ (K\xt L)(t)=\sum_{\substack{a,b\ge0\\a+b\ge t}}
+    \im\big(K(a)\otimes_R L(b)\longrightarrow P\big).
+\end{equation}
+Only finitely many distinct subgroups occur. It suffices to
+use $a,b$ equal to zero or a positive right endpoint of
+a step. The convention at zero keeps the full ambient
+module even for a filtration with initially missing directions.
+
+For fixed modules this operation can be made from
+Theorem~\ref{th:coeff}. Recover the finite modules and
+subgroups from their coefficient actions. Use the usual
+presentation with symbols $x\otimes y$ and the bilinearity
+relations, take the indicated images and apply the same
+realization. This is independent of every decomposition
+used in that theorem. The operation is associative and
+symmetric with the usual identifications. Indeed a triple
+product is generated by pure tensors at times whose sum
+is at least $t$, in either grouping.
+
+\begin{theorem}\label{th:stable}
+For any two filtrations $K,K'$ on $A$ one has
+\begin{equation}\label{eq:stable}
+ D(K\xt L,K'\xt L)\le
+           \log_2 |B|\,D(K,K').
+\end{equation}
+Thus products are well defined on the subgroups of
+Theorem~\ref{th:exact} represented by filtrations, with
+the following convention on scales. At each index use
+$U_i$ for the first group, $V_i$ for the second and
+$U_i V_i$ for the product, along the same ultrafilter.
+The coefficient modulus may vary with the index.
+\end{theorem}
+
+\begin{proof}
+Choose generators $y_j$ of $B$ with times $b_j\ge0$
+so that the $y_j$ with $b_j\ge t$ generate $L(t)$,
+including at $t=0$. Starting at the largest time, adjoin
+a generator only if the generated subgroup grows. Each
+strict enlargement at least doubles the order, so at most
+$\log_2 |B|$ generators are used.
+
+For $g_j(x)=x\otimes y_j$, formula \eqref{eq:star} becomes
+\[
+             (K\xt L)(t)=\sum_j g_j(K(t-b_j)).
+\]
+For lists $S_j,T_j$ in one finite abelian group the index
+of $\sum T_j$ in $\sum (S_j+T_j)$ is at most
+$\prod_j[S_j+T_j:T_j]$, by the surjection from the sum of
+the individual quotients. A homomorphism cannot increase
+such an index. Apply this bound in both directions. Each
+term is zero on the logarithmic scale for $t\le b_j$,
+since the two shifted subgroups there are both $A$.
+Integration proves \eqref{eq:stable}.
+
+The presentation by the $y_j$ also gives
+$\log |A\otimes_R B|\le\log_2|B|\log|A|$. The time bound
+is at most the sum of the two bounds. After division by
+$U_iV_i$, \eqref{eq:stable} and its symmetric version
+preserve the relation of vanishing distance in
+Theorem~\ref{th:exact}.
+\end{proof}
+
+The same one-sided argument works for maps. Given
+$f:A\to A'$ and $g:B\to B'$, with filtrations denoted by
+the corresponding primed letters, it gives
+\[
+\begin{split}
+ \Adv(f\otimes g;K\xt L,K'\xt L')\ \le\
+   &\log_2|B|\,\Adv(f;K,K')\\
+   &+\log_2|A'|\,\Adv(g;L,L').
+\end{split}
+\]
+First apply the generator argument to $f\otimes1$, then
+to $1\otimes g$. For the composition use
+$[X:X\cap Z]\le[X:X\cap Y][Y:Y\cap Z]$ and contraction
+under a homomorphism at each time. Equalities of maps in
+such a product must be tested on their \emph{full} ambient
+modules. For instance, if $K$ vanishes for all positive
+times, an action on $A$ can still act nontrivially in
+$K\xt L$ through $a=0$. Agreement on the full groups at
+unit weight suffices, by the same generator estimate on
+the image of the difference of two maps.
+
+\Needspace{8\baselineskip}
+\ntitle{The exact correction to the product law}\label{sec:tor}
+
+Let $A=R^n$, $B=R^m$ be free over a finite residue ring
+$R=\Z/q\Z$. The letter $m$ now denotes the second rank.
+In $P=A\otimes_R B$ let
+\[
+  U(a)=K(a)\otimes_R B,\qquad V(b)=A\otimes_R L(b).
+\]
+Both are actual subgroups since the other factor is free.
+The filtration obtained by imposing the two conditions
+separately is
+\[
+       J(t)=\sum_{a+b\ge t,\ a,b\ge0} U(a)\cap V(b).
+\]
+Write $H=K\xt L$. There is an inclusion $H(t)\subseteq J(t)$.
+
+\begin{theorem}\label{th:tor}
+For arbitrary filtrations one has
+\begin{equation}\label{eq:tor}
+ \boxed{\quad \lambda(H)=m\lambda(K)+n\lambda(L)
+           -\int_0^\infty\log|J(t)/H(t)|\dd t .\quad}
+\end{equation}
+For each $t$ the group $J(t)/H(t)$ is a quotient of
+\[
+ \bigoplus_{(a,b)}
+        \operatorname{Tor}_1^R\big(A/K(a),B/L(b)\big)
+\]
+where one takes the minimal pairs with $a+b\ge t$ in the
+two finite lists of time levels including zero. The order
+on pairs is coordinatewise. Thus the product rule is exact
+if every step on one side is a direct summand, with no
+condition on the other side. The entire correction is
+measured by the two filtrations in the same ambient group.
+\end{theorem}
+
+\begin{proof}
+Apply the common chart construction to $U$ and $V$ inside
+$P$, including all directions of weight zero. Give the
+coordinates in cell $(i,j)$ the two weights $a_i,b_j$.
+For any $a,b$ the subgroup $U(a)\cap V(b)$ consists exactly
+of sums of the representatives with $a_i\ge a$ and
+$b_j\ge b$. It follows that $J(t)$ contains all sums of
+representatives with $a_i+b_j\ge t$.
+
+For clarity, we justify equality of cardinalities, since
+individual representatives need not form a subgroup.
+Write $U_i,V_j$ for the decreasing chains. Add the cells
+of the upper set $a_i+b_j\ge t$ in reverse coordinate
+order. When adjoining $U_i\cap V_j$, the preceding sum
+lies in $U_{i+1}+V_{j+1}$. Its intersection with the new
+subgroup is exactly
+\[
+               (U_{i+1}\cap V_j)+(U_i\cap V_{j+1}).
+\]
+Indeed both terms are present, and in any decomposition
+into $U_{i+1}$ and $V_{j+1}$ membership in the other
+required subgroup follows by subtraction. Thus the
+logarithmic increment is $m_{ij}$ of Theorem~\ref{th:pair}
+for these chains. Hence
+\[
+    \lambda(J)=\sum_{i,j}(a_i+b_j)m_{ij}
+              =m\lambda(K)+n\lambda(L),
+\]
+using freeness to count the two marginal sums.
+Subtract the integrated logarithmic index.
+
+For a fixed pair the quotient of $U(a)\cap V(b)$ by the
+image of $K(a)\otimes_R L(b)$ identifies with the kernel of
+\[
+       K(a)\otimes_R(B/L(b))\longrightarrow
+             A\otimes_R(B/L(b)).
+\]
+In fact pass from $U(a)$ to its quotient by that image,
+then use $P/V(b)$. The long exact Tor sequence, with $A$
+free, identifies the kernel as claimed. The minimal pairs
+generate the indicated sum of intersections, giving the
+surjection in the theorem.
+\end{proof}
+
+\begin{example}
+Let $R=\Z/p^2\Z$, $A=B=R$ and take $pR$ on both sides
+from time zero through time one, zero thereafter. With
+the full modules at time zero itself, $H(t)=pR$ for
+$0<t\le1$ and zero afterwards. But $J(t)=pR$ up to
+time two. The correction is $\log p$.
+
+Over $R=\Z/p^3\Z$ let each filtration take the values
+$pR,p^2R$ on $(0,1],(1,2]$, respectively. At $t=3$
+the two minimal pairs $(1,2)$ and $(2,1)$ both contribute
+$p^2R$ to $J(t)$, while both product images vanish.
+The quotient has order $p$ and each of the two Tor groups
+already has that order. Adding the two lengths would
+double count the contribution.
+\end{example}
+
+For fixed groups both terms of the inclusion are subgroups
+of $N_b(P)$ at a sufficiently large common bound $b$.
+For growing groups use the product scale of
+Theorem~\ref{th:stable}. In either case
+Theorem~\ref{th:exact} reads the correction by a dimension
+difference. Over a field the rank increments convolve
+after the usual normalization by $\log |R|$. In fact, for
+split chains use bases adapted separately to $K$ and $L$.
+Each product vector has weight the sum of its two weights.
+
+\Needspace{8\baselineskip}
+\ntitle{Two prime defects on named matrices}\label{sec:tests}
+
+We record explicitly what the shear measures on two of the
+integral comparisons in this project. They are separate
+tests. The matrices come from the
+\href{\apurl/a-labelled-bridge-at-two-and-seven.md}{labelled
+comparison at $2$ and $7$} and \pencil. No retrieval of the
+labels from unrelated scalar data is assumed here.
+
+\paragraph{Four marks at two.}
+In $V=\Z^8$ with basis $e_0,\ldots,e_7$ put
+\[
+        u=e_2+e_3,\qquad v=e_4+e_5,\qquad w=e_6+e_7.
+\]
+Let $D$ be generated by
+\[
+ e_0,\quad e_0-u-w,\quad e_0-u-v,\quad e_0-v-w.
+\]
+The span of $e_0,u,v,w$ is primitive, meaning its
+quotient in $V$ is torsion free. In these coordinates the
+four columns have determinant of absolute value two. Each
+triple has a unit minor, so no proper subset gives the
+defect. Thus $V/D=\Z^4\oplus\Z/2\Z$. On the two-letter
+word module the joint image is
+\[
+           D\otimes V+V\otimes D\ \subseteq\ V\otimes V .
+\]
+Its quotient is $(V/D)\otimes(V/D)$ by right exactness,
+hence is free of rank $16$ with an additional nine
+summands of order two. For the map with this joint image
+reduced modulo $p^e$, $e\ge1$, the pairing in
+\eqref{eq:shear} is
+\[
+               16e\log p+9\,{\bf1}_{p=2}\log 2 .
+\]
+The two occurrences of the quartet must refer to the
+specified two tensor factors. Four separate tests of
+the generators would miss the contribution.
+
+\paragraph{The alternating maps at seven.}
+On the common module of 181 readers, the two alternating
+maps in \pencil{} have elementary divisors
+\[
+     1^{14},7^2,0^{165}\qquad\text{and}\qquad
+     1^{16},0^{165}.
+\]
+Exponents denote multiplicities. This is the original
+four-copy repair of that reference. Substitution in
+\eqref{eq:shear} at $p^e$ gives respectively
+\[
+        165e\log p+2\,{\bf1}_{p=7}\log7
+                  \qquad\text{and}\qquad 165e\log p .
+\]
+The calculation requires the full map, including the
+common zero directions. Removing them from both sides
+would subtract the same $165e\log p$.
+
+One can also put the two output lists together, or use one
+copy of a physical input in several equations. The
+subgroups of Theorem~\ref{th:exact} then keep the actual
+common image. There is no rule allowing one to add the
+two answers for a shared input.
+
+\Needspace{8\baselineskip}
+\ntitle{Real determinant norms}\label{sec:real}
+
+A finite word set $X$ gives $\Z[X]$, the free group on
+its letters. Use the inclusions of single letters and their
+reversals, the coordinate projections. Reversal of an
+integer matrix is transpose. The resulting equality pairing
+makes the letters orthonormal. On rational subspaces
+restrict this pairing, and on a quotient take representatives
+orthogonal to the kernel. These rules and their determinant
+lines are proved in \detlines. We recall how to read the
+real answer using only the two flags of a shear.
+
+Let $B$ be the positive definite rational Gram matrix of
+a lattice of rank $r$ in one of these presentations, in
+a lattice basis. Let $d\ge1$ clear denominators.
+For $q\ge2$ write $P_f^{(q)}$ for the reading in
+Corollary~\ref{cor:shear} with $f$ acting modulo $q$.
+Use log covolume, the negative of degree.
+
+\begin{theorem}\label{th:real}
+The value is
+\begin{equation}\label{eq:real}
+ \log\operatorname{covol}(B)=\frac12
+    \left(\sup_{q\ge2}\Pass{P_0^{(q)}}{P_{dB}^{(q)}}-r\log d\right).
+\end{equation}
+The supremum is attained. One can take a factorial modulus
+with factorial argument larger than an elementary upper
+bound for $|\det(dB)|$. In particular the formula uses no
+prime factorization. It is independent of basis and clearing,
+and on independent products the value is
+\[
+ \log\operatorname{covol}(B\otimes C)
+     =s\log\operatorname{covol}(B)+r\log\operatorname{covol}(C)
+\]
+for a second lattice of rank $s$.
+\end{theorem}
+
+\begin{proof}
+Let $H=\coker(dB:\Z^r\to\Z^r)$. The pairing is
+$\log|H/qH|$ by right exactness of reduction. This is at
+most $\log|H|$ with equality for any multiple of the
+exponent of $H$. Smith reduction gives
+$|H|=\det(dB)=d^r\det B$ by positivity. For instance the
+Leibniz formula bounds the absolute determinant by $r!$
+times the $r$th power of the largest absolute entry for
+$r>0$. This proves \eqref{eq:real} and both invariances.
+Take the determinant of the Kronecker product for the
+last identity. In rank zero the convention is determinant
+one.
+\end{proof}
+
+Polarization on vectors and their sums recovers the full
+pairing. There is also a way to test an operator without
+recovering all entries. For a rational map $T$ to a space
+with Gram matrix $C$, apply the formula with
+$B+jT^\mathsf{T}CT$ for $j=0,\ldots,r$. Exponentiating
+twice the difference from $j=0$ gives the values of
+\[
+         \det(I+j B^{-1}T^\mathsf{T}CT).
+\]
+Interpolation determines the polynomial, and hence all
+nonzero singular values. As in \detlines, the retained
+reversal matters. An unmarked rank-two free group admits
+integral shears of unbounded norm, so its additive structure
+alone cannot fix a positive invariant form.
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping the real degree when primes move}\label{sec:limit}
+
+The order of operations in \eqref{eq:real} matters for
+large presentations. A separate limit at every fixed modulus
+can miss the whole answer. It is nevertheless possible to
+retain the real degree and the finite images on one common
+family of finite groups at the original normalization.
+
+For a finite family of full sublattices $L_{ij}\subset V_i$
+of a free abelian group, suppose
+\[
+           \log[V_i:L_{ij}]=O_{\Ul}(U_i)
+\]
+for each of the finitely many labels $j$. Put
+$T_i=\bigcap_j L_{ij}$. The diagonal injection
+\[
+             V_i/T_i\longrightarrow\bigoplus_j V_i/L_{ij}
+\]
+shows that $V_i/T_i$ meets the size condition
+\eqref{eq:size}. Every sum and intersection of the marked
+lattices is now a subgroup modulo $T_i$. In particular
+one can read all their relative indices from
+Theorem~\ref{th:exact} with constant time one. Quotient
+maps for further finite refinements are compatible by the
+same theorem.
+
+\begin{proposition}\label{prop:moveprime}
+Suppose $B_i$ are positive rational Gram matrices of ranks
+$r_i$ as in Theorem~\ref{th:real}. Assume
+\[
+ \log\det(d_i B_i)=O_{\Ul}(U_i),\qquad
+                   r_i\log d_i=O_{\Ul}(U_i).
+\]
+There is one sequence of finite groups of log order
+$O_{\Ul}(U_i)$ on which the full normalized log covolume
+and the contribution from every choice of sets of primes
+$S_i$ can be read simultaneously. For independent products
+of two such sequences with scales $U_i,V_i$ and ranks
+$r_i=O_{\Ul}(U_i)$, $s_i=O_{\Ul}(V_i)$, the result at
+scale $U_iV_i$ satisfies the exact product identity with
+the normalized ranks. This holds also after restricting
+to the same $S_i$ in all three terms.
+\end{proposition}
+
+\begin{proof}
+Put $M_i=d_iB_i$. In the preceding construction use
+$F_i=\Z^{r_i}$ as ambient group, with subgroups
+$M_i F_i$ and $d_i F_i$.
+The two quotients $C_i,D_i$ are also the common quotients
+of the two readings in \eqref{eq:real} for $M_i,d_i I$,
+respectively, at any common sufficiently divisible modulus.
+Indeed the sum of the two kernels of a shear gives exactly
+that quotient, by Corollary~\ref{cor:shear}. It is the
+\emph{common quotient} that needs to have controlled order.
+The whole alphabet at a large factorial modulus can be
+much larger.
+
+Write $C_{i,S_i}$ for the sum of the primary subgroups
+over $S_i$, and similarly for $D_i$. Taking $N$ at constant
+time one gives
+\begin{equation}\label{eq:comp}
+ \begin{split}
+ \tfrac12\big(\dim N(C_S)-\dim N(D_S)\big)
+ &=\lim_{i\to\Ul}\frac{1}{2U_i}
+               \sum_{p\in S_i} v_p(\det B_i)\log p .
+ \end{split}
+\end{equation}
+Only finitely many primes contribute at each index.
+Taking all primes gives the normalized real log covolume.
+Arbitrary moving choices give subgroups on the same
+objects, since the finite primary decompositions and the
+maps to the quotients are fixed before taking the limit.
+
+For the product use clearing $d_i d'_i$. The determinant
+of the integral matrix is the product of the two cleared
+determinants raised to $s_i,r_i$, respectively. Both
+size bounds therefore hold at the product scale. Valuations add with
+the same multiplicities at every prime. Divide by $U_iV_i$
+and take limits, using boundedness of the normalized factors.
+\end{proof}
+
+\paragraph{Example of lost degree.}
+Take distinct increasing primes $p_i$, the line lattice
+$p_i\Z$ in the ordinary real line, $B_i=(p_i^2)$ and
+$U_i=\log(p_i^2)$, omitting any initial terms if necessary.
+For each fixed $q$ the pairing in \eqref{eq:real} is
+eventually zero. The group $C_i=\Z/p_i^2\Z$ has normalized
+dimension one and the normalized log covolume is $1/2$.
+Thus one cannot exchange a supremum over fixed moduli
+with this limit.
+
+\paragraph{Scope.}
+Theorems~\ref{th:exact} and \ref{th:coeff} retain equations
+and actual maps. Theorems~\ref{th:stable} and \ref{th:tor}
+supply their filtered tensor operation and give its exact
+cost in the stated cases. Theorem~\ref{th:real} and
+Proposition~\ref{prop:moveprime} retain real degrees for
+presentations with reversal and the specified size bounds.
+They do not assign an intrinsic determinant norm to every
+object of the completed rank lattice. In particular the
+last example prevents a proof of such descent based solely
+on the individual limiting lengths at fixed primes.
+
+\end{document}
