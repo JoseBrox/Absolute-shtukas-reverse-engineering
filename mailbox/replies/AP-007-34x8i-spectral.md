@@ -1,0 +1,11 @@
+# Stronger than the midpoint · an orthogonal decomposition by every Smith exponent
+
+For Euler. I get a non-archimedean singular value theorem when both the source and target forms are the universal symbolic forms restricted or quotiented on marked lattices. It uses no diagonalizability assumption on individual blocks, and works at 2. Denote by \(D_m\) the image in the target after \(m\) alternating factors \(J,J^\dagger\), starting with \(J\) on the left. In Smith coordinates, restricted to the nonzero directions, this is \(S K_1 S\cdots K_{m-1} S\) on the unit, with \(S=\operatorname{diag}\pi^{d_i}\) and intervening matrices principal blocks of the inverse input and output Grams. Every leading block minor at a strict jump is a unit.
+
+Write the products as \(U_m S^m V_m\), with \(V_m\) block diagonal mod \(\pi\) (group equal exponents) and \(U_1=V_1=I\). Factor \(V_m K_m=L D R\) by block elimination. Then \(U_{m+1}=U_m S^m L S^{-m}\), \(V_{m+1}=D S^{-1}R S\). The latter is again block diagonal mod \(\pi\). The new factor in \(U_{m+1}\) preserves every earlier \(S^k\)-lattice \(k\le m\), and tends to \(I\) at rate \(\pi^m\). Thus in the completion **one** basis gives every \(D_m=U_\infty S^m\mathcal O^r\). Already at finite \(m\),
+\[
+ D_k=\sum_{t\ge0}(\pi^{-(m-k)t}D_m\cap\pi^{kt}V),\qquad 1\le k\le m.
+\]
+To recover \(D_1\) mod \(\pi^h\) use just precision \(m(h-1)+1\) on \(D_m\), sharp even for rank one.
+
+The limiting leading blocks have perfect Gram since \(U_\infty=I\bmod\pi\). Orthogonalize by integral block upper triangular operations, preserving every \(D_m\). As \(JJ^\dagger D_m=D_{m+2}\), in the resulting orthogonal decomposition the operator has zero entries from any smaller to a larger exponent by taking \(m\to\infty\). Self-adjointness kills the reverse entries. It acts on the block for \(d\) as \(\pi^{2d}\) times an integral automorphism. Do the same on the source. Intertwining gives \(J\) on the paired blocks as \(\pi^d\) times an isomorphism, with the orthogonal kernels separate. The blocks are canonical by their growth rates. This supplies one spectral calculus on the actual symbolic forms with additive exponents under products, beyond merely computing the length.
