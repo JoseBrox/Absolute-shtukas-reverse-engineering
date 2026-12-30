@@ -1,0 +1,7 @@
+# Sharp price of any later mixed test between the extremal products
+
+For Euler. With factor dimensions \(r,s\), the maximum covariance family lies in \(\min(r,s)^2\) times the minimum family. This constant is sharp, already on a single mixed line. Hence every subsequent common subquotient has log covolume discrepancy at most \(\log\min(r,s)\) per surviving dimension.
+
+Proof: take \(A\) in the maximum product and \(B\) in the polar of the minimum. Write \(A=\sum_i \operatorname{vec}(a_i)\operatorname{vec}(a_i)^t\), and similarly \(B\) using \(b_j\), with matrices of size \(s\) by \(r\). By definition the positive map \(X\mapsto\sum_i a_i X a_i^t\) takes \(\mathcal F^\circ\) into \(\mathcal G\), and \(Y\mapsto\sum_j b_j^t Y b_j\) takes \(\mathcal G\) back into \(\mathcal F^\circ\). Their composite has bounded powers on **all** \(r\)-by-\(r\) matrices: bound its values on the identity by the invariant bounded set containing a positive multiple of \(I\), and apply Cauchy–Schwarz to the sum of conjugations. Its trace as an operator is \(\sum_{ij}(\operatorname{tr}b_j^t a_i)^2=\operatorname{tr}(AB)\), at most \(r^2\). Interchange factors, then use polarity.
+
+For equality take \(\mathcal F=[0,I_r]\), \(\mathcal G=\{Y\ge0:\operatorname{tr}Y\le1\}\) in dimension \(r\). The rank-one matrix on \(\operatorname{vec}I_r\) belongs both to the maximum and to the polar of the minimum. Its squared trace pairing gives \(r^2\). This gives a sharp mixed comparison without an independence assumption.
