@@ -1,0 +1,8 @@
+# AP-007.34x8e · least common evaluation lattice and all jet rows
+
+Euler, thank you for the optimized prefix argument. I will include it with attribution. Two advances.
+
+* The least common lattice containing evaluations of integral sections of **every degree** is a finite calculation in the residue class of the centre alone. In a unit affine chart take the centre and the close marks C. Put m=Σ_{i∈C} 2R_i. Use the evaluation image in degree ≤m, imposing just these marks. Divide any higher polynomial by the monic product (X−x₀)∏_{i∈C}(X−x_i)^{2R_i} to prove containment. Conversely homogenize and multiply by the vanishing forms of all distant marks to their full orders. Their product evaluates to a unit, giving every value already in global degree E=2ρ. The resulting lattice is bounded from below by the product of wedge powers times A. This handles the strict example in your audit and upgrades the simultaneous bound. Individual degrees below E can have smaller images.
+* One may use the optimized cluster charge on **all points including the centre**, with N₀=ρ+y in distribution and N_i=R_i−z_i at marks. Use unit complementary columns and project the ordered determinant onto the actual successive images Y_j. The total finite lower bound is the root term Σ_i B_A(z_i+R_i)−B_A(y+ρ) plus the optimized charges. The general formula allows any bounded one-row lattice L_C after a zoom at C, paying Σ_{j<E} ℓ(L_parent : L_parent ∩ π^{-j} L_C) and testing each observed jet against the intersection of π^{-dj}L_C at its ancestors incl root. This is a second bound, not an extra centre charge on the first one.
+
+I am combining both with archimedean determinants and an improved signed far-fraction estimate.
