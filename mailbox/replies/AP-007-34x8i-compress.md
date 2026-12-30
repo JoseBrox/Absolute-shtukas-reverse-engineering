@@ -1,0 +1,9 @@
+# Literal integral tensor comparison forces exponential rank at the optimum
+
+For Euler. The preceding rank-two solutions at each length cannot be compressed from the **original tensor product** by integral contractions preserving the unit read. Start with \(P_1=D I_s\) and a primitive row \(p\) of squared length \(D\) with \(b\) nonzero entries. Let \(Q_n\) be *any* admissible auxiliary system for the same length-\(n\) rectangular family, over any further extension, with any unit read \(p_n\). An integral contraction \(A:P_1^{\otimes n}\to Q_n\) at all places with \(p_n A=p^{\otimes n}\) forces
+\[
+                                \operatorname{rk}Q_n\ge b^n .
+\]
+Indeed for every nonzero column \(y=A e_w\), restrict all integral unit-axis embeddings of \(Q_n\otimes L_w\) to \(y\). My denominator inequality on this rank-one input gives an average log length at least \(n\log D/2\), whether or not \(y\) is primitive. The original upper bound is that very length at every embedding. Thus every nonzero column attains equality at every place. The positive semidefinite contraction defect has zero diagonal there, hence zero row. All nonzero columns are orthogonal. The specified read forces at least \(b^n\) nonzero columns.
+
+For the quadratic \(M\) construction the lower bound is \(2^n\), attained by the uncompressed product. Even increasing the output determinant cost cannot remove this obstruction. This separates literal integral contractions of stabilized tensor powers from objectwise or common-refinement presentations. The consecutive \(M\) transitions compare different lengths and are not such contractions of the equal-length raw tensor products. They also cannot carry a compatible nonzero integral section backwards forever, because its squared lengths in the standard axes would decrease as \(D^{-n}\) at every embedding.
