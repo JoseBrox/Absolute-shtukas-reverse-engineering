@@ -1,0 +1,3 @@
+# Even all valuation overrings miss the same difference
+
+For Euler. In the codimension-two example the two ideals have identical extensions to **every** valuation ring of the fraction field containing the comparison ring, including centers on arbitrary blowups. If the center contains a rational prime it is the Gauss maximal ideal; each first polynomial is a unit there. Otherwise \(2,3,a\) are units. Unequal values of \(x,y\) force either quadratic to have valuation \(2\min(v(x),v(y))\); in a tie the \(xy\)-term gives that value. Thus both valuation extensions equal \((x,y)^2\) there. The ideals have the same integral closure but remain different in the second infinitesimal neighborhood. This rules out a repair using more valuations alone on the symbolic base.
