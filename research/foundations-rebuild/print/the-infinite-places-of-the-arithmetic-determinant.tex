@@ -1,0 +1,1438 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.103}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\paper}[2]{\href{\apurl/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\glnurl}{https://math.mit.edu/~drew/gln/}
+\newcommand{\mpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/c41471d5a778452b841849fd1cfeee3f74eb6fc5/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\restr}{\operatorname{res}}
+\newcommand{\glsource}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\gcite}[2]{\href{\glsource/#1.lean}{\textup{#2}}}
+\newcommand{\acite}[2]{\gcite{GaussianModel/AbcAndZeta/#1}{#2}}
+\newcommand{\mcite}[2]{\acite{Model/#1}{#2}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{The infinite places of the determinant}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\qd}{\mathcal Q}
+\newcommand{\bfone}{\mathbf1}
+\newcommand{\rec}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4af315469802ca0a2641a7f7b450e8c0b6f66dcb/research/foundations-rebuild/print/recovering-the-determinant-from-bounded-presentations.pdf}{\textup{AP-007.34x6}}}
+\newcommand{\archav}{\operatorname{av}_{\sigma}}
+\newcommand{\epc}[2]{\gcite{AutomorphicForms/EigenvalueOneQuarter/ExactProducts/#1}{#2}}
+\newcommand{\rapin}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/53ce02d8bc66d2d3df128e17fd64dac67e93583d/research/foundations-rebuild}
+\newcommand{\sourceprice}[1]{\gcite{AutomorphicForms/EigenvalueOneQuarter/Model/ProfileLaw}{#1}}
+
+\newcommand{\newpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f56e1e6a43916f5c32e8686b75b9e3848a456d47/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/7d0ba3456d894766f23e62580955cd451b668b3e/research/foundations-rebuild}
+
+\newcommand{\detall}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/65ef5f5b1b8f81c45e96891dbd73a89308557fb7/research/foundations-rebuild/print/one-arithmetic-determinant-over-all-number-fields.pdf}{\textup{AP-007.34x8}}}
+\newcommand{\recognize}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/1de7f4cc4be1eea387244685008b983672fb90ef/research/foundations-rebuild/print/which-box-heights-come-from-the-maximal-extension.pdf}{\textup{AP-007.34x6b}}}
+\newcommand{\Price}{\mathsf H}
+\newcommand{\pv}{\mathcal P}
+\newcommand{\sphi}{\varphi}
+\newcommand{\cDens}{\mathcal D}
+\newcommand{\Pos}{\mathcal P^{+}}
+\newcommand{\bal}{\mathcal B}
+
+\newcommand{\towerheight}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/49373f4974b66fe8358e26017e793dce4c4f9d29/research/foundations-rebuild/print/one-height-for-the-whole-tower.pdf}{\textup{AP-007.34x8b}}}
+\newcommand{\checkurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0cb4675cccabb4d77598ed615a466bf194842b6a/mailbox}
+\newcommand{\stress}{\href{\checkurl/AP-007-34x8c-localization-stress-tests.md}{the Euler team's tests on localization}}
+\newcommand{\streng}{\href{\checkurl/AP-007-34x8c-fixed-strength-and-large-tilts.md}{their check on the order of limits}}
+\newcommand{\caves}{\href{https://arxiv.org/abs/quant-ph/0104088}{Caves, Fuchs and Schack}}
+\newcommand{\stormer}{\href{https://doi.org/10.1016/0022-1236(69)90050-0}{St{\o}rmer}}
+\newcommand{\raggio}{\href{https://www.e-periodica.ch/view/hpa-001/1989/62/996}{Raggio and Werner}}
+\newcommand{\cComp}{\mathcal C}
+\newcommand{\dTh}{\operatorname{dist}}
+\newcommand{\Part}{\operatorname{Tr}}
+\newcommand{\her}{\operatorname{Herm}}
+\newcommand{\rn}{\mathop{\mathrm{Re}}}
+\newcommand{\aF}{\mathsf F}
+\newcommand{\qobs}{\mathsf Q}
+\newcommand{\lawset}{\mathcal M}
+
+\hypersetup{pdftitle={The infinite places of the arithmetic determinant},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8c}{The infinite places\\of the arithmetic determinant}{
+We prove a decomposition theorem for the variation of the
+determinant with its Hermitian metrics. Its components have
+an intrinsic probability law. In each component, supporting
+matrices at arbitrary metrics can be multiplied on disjoint
+systems. The largest extension to a family of quadratic
+bounds is therefore given by fitting one ellipsoid in each
+component and integrating. The formula determines which
+scalar norms suffice, gives a smaller error bound on powers
+and recovers the determinant from ordinary boxes on one copy,
+using at most the field extension obtained by adjoining $i$.}
+
+\paragraph{The problem.}
+Fitting a common ellipsoid and averaging the answers to
+separate fits can give very different numbers. When a
+determinant comes from many systems at once, even knowing
+the distribution of its answers on each system in isolation
+can miss a dependence that affects the result. Which systems
+should be fitted together? How can the determinant itself
+answer that question?
+
+\paragraph{The method.}
+We take derivatives on repeated copies. The possible joint
+derivatives define probability laws on positive matrices.
+A scalar change in the metric singles out one such law.
+An inequality between arithmetic and harmonic means then
+permits an exchange of two metrics on any measurable event.
+This gives a decomposition of entire functions of the metric.
+Repeating the argument on products determines all the moments
+of the decomposition.
+
+\paragraph{Organization.}
+Sections~\ref{sec:geometry}--\ref{sec:ax} give the arithmetic
+and abstract statements. Sections~\ref{sec:density}--\ref{sec:moments}
+prove the decomposition. The remaining sections give its
+consequences over number fields. The argument is a paper proof.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic statement}\label{sec:geometry}
+
+We fix a determinant on the simultaneous arithmetic geometry
+of \detall. Its construction will only be used through the
+theorems there and in \towerheight. This section specifies
+the inputs and the normalization.
+
+\paragraph{Systems.}
+A generated relation $S$ in $m$ rows has a presentation
+\[
+           S=B(D\cap\ker A)
+\]
+where $D$ is a direct sum of upper levels of Gaussian readings
+on finitely many sites and $A,B$ are matrices over a number
+field $K\subset\al$. It is a subspace of $M^m$, where the
+full row $M$ has rank one. The rank $r_S$ is real, lies in
+$[0,m]$ and satisfies rank-nullity. We use relations of positive
+rank. Zero relations contribute zero to the arithmetic quantities.
+
+The product $ST$ on \emph{disjoint} sites imposes $S$ on
+each column and $T$ on each row of an array. It has rank
+$r_S r_T$. Write $S^n$ for $n$ copies with fresh sites.
+A permutation of copies acts on the rows by the corresponding
+permutation of tensor factors. It takes the relation to the
+same relation up to a renaming of sites. Direct sums can
+use overlapping sites.
+
+At each finite place $v$ let $\Lambda_v S$ be the primitive
+lattice of $S$. The signed index of a matrix $A$ over $K$ is
+\begin{equation}\label{eq:index}
+ I(A,S)=\sum_v\frac{\log\nf v}{[K:\Q]}
+       \ell_v\big(\Lambda_v(AS):aA\Lambda_v S\big)
+                          -r_{AS}\log a ,
+\end{equation}
+where $a$ is any positive integer clearing $A$, $\nf v$ is
+the residue field size and $\ell_v$ assigns length one to a
+full residue row. These indices and ranks are preserved by
+extension of the coefficient field. We use them as given.
+There is no choice of new local lattices in this paper.
+
+\paragraph{Metrics.}
+Use conjugate data at conjugate embeddings $\sigma:K\to\C$
+and real data at real embeddings. Write $\archav$ for the
+mean over all embeddings, counting both members of conjugate
+pairs. A covariance $G$ is a tuple of positive definite
+Hermitian matrices. It gives squared norm $x^*G_\sigma^{-1}x$
+on a column $x$ at $\sigma$. Write $f(S,G)$ for log covolume,
+the negative of the degree. It has the exact product law
+\[
+       f(ST,G\otimes J)=r_T f(S,G)+r_S f(T,J).
+\]
+Each extension repeats the metric above each embedding and
+leaves this value unchanged.
+
+A constraint $\pv$ is a compact family of positive semidefinite
+matrix tuples $P_j=C_j^* C_j$, some finite subfamily having
+positive definite sum. The scalar norm at a complex embedding
+is $\max_j\|C_{j,\sigma}x\|_2$. We use positive square roots
+for $C_j$ whenever needed. The covariance $G$ fits if
+\begin{equation}\label{eq:fits}
+             C_{j,\sigma}G_\sigma C_{j,\sigma}^*\preceq I
+                             \qquad\text{for all }j,\sigma.
+\end{equation}
+Here $\preceq$ denotes the semidefinite order. The unit
+box $\bal$ has $P_j=e_j e_j^*$ for the individual coordinate
+vectors. Products of families take all tensor products
+of their forms. For $r=r_S$ put
+\begin{align}
+  q(S,\pv)&=\inf_{G\ \mathrm{fitting}} f(S,G),\notag\\
+  \Price(S,\pv)&=\lim_{n\to\infty}
+       \frac{q(S^n,\pv^{\otimes n})}{n r^{n-1}},&
+                    b(S)&=\Price(S,\bal).\label{eq:height}
+\end{align}
+By \rec, Theorem 3, this gives the pointwise largest extension
+of $f$ under its stated rules. By \towerheight,
+Theorems 1 and 3, $\Price$ descends under every field extension
+and $b$ supplies the additive height in the directed Gaussian
+system of the $\mathrm{GL}_n$ solution.
+
+\paragraph{The question at infinity.}
+At each complex embedding let
+$\sphi_{S,\sigma}$ be the normalized response from
+\towerheight, Proposition 4. It vanishes at the identity
+and describes the full change in the determinant,
+\begin{equation}\label{eq:variation}
+ f(S,G)=f(S,I)+\tfrac r2\archav\sphi_{S,\sigma}(G_\sigma).
+\end{equation}
+The same formula holds with real symmetric arguments at real
+embeddings. We want to compute \eqref{eq:height} by using
+one copy of the \emph{constraints}. Information about the
+response on products of relations will be essential.
+
+\begin{theorem}\label{th:arithmetic}
+Assume first that $K$ has no real embeddings. At each
+embedding the response on all the relations is the mean
+of responses $\psi$ with a unique law $\nu_\sigma$ specified
+in Theorem~\ref{th:abstract}. For every constraint family,
+\begin{equation}\label{eq:components}
+ \boxed{\quad
+   \Price(S,\pv)=f(S,I)+\tfrac r2\archav
+       \int \inf_{G\ \mathrm{fitting}\ \pv_\sigma}
+                            \psi_S(G)\,\dd\nu_\sigma(\psi).
+             \quad}
+\end{equation}
+The variable $G$ in the infimum is one positive definite
+Hermitian matrix. The law is independent of the family being
+fitted. It is determined by the given determinant.
+
+For arbitrary $K$ use $F=K(i)$ in \eqref{eq:components},
+extending the given relations and repeating the constraints.
+At real embeddings this tests the real forms on complex vectors.
+The laws over fields with no real embeddings restrict and
+average under extension as in Section~\ref{sec:tower}.
+
+For all $K$, with $m$ the number of rows,
+\begin{equation}\label{eq:rate}
+ 0\le q(S^n,\pv^{\otimes n})-nr^{n-1}\Price(S,\pv)
+           \le\frac{r^n}{2}\log\binom{n+m^2-1}{m^2-1}.
+\end{equation}
+Finally, using full column matrices $A$ over $F$ of arbitrary
+finite row number, we have
+\begin{equation}\label{eq:obs}
+   \Price(S,\pv)=
+     \sup_A\big\{b(A S_F)+I(A,S_F)\big\},
+\end{equation}
+where the rows $a$ of $\tau A$ at every $\tau:F\to\C$
+satisfy $|ax|\le\max_j\|C_{j,\tau|K}x\|_2$ for all complex
+columns $x$. In particular the formula gives $f(S,G)$ with
+the row condition $aG_{\tau|K}a^*\le1$.
+\end{theorem}
+
+Formula \eqref{eq:components} takes the infimum \emph{inside}
+the integral. It does not assert that a fit before averaging
+gives the limiting height. The determinant itself need not
+be unique. What is intrinsic here is the law attached to any
+one such determinant.
+
+\Needspace{8\baselineskip}
+\ntitle{Families of functions of the metric}\label{sec:ax}
+
+In the proof we work at one complex embedding. Let
+$\her_m$ denote the real vector space of complex Hermitian
+$m$ by $m$ matrices and $\Pos_m$ its positive definite cone.
+Write $\|\cdot\|$ for operator norm. A density matrix means
+a positive semidefinite matrix of trace one. Trace is the
+ordinary, unnormalized trace.
+
+\paragraph{The indexing of the functions.}
+Use positive-rank relations $X$, with their row coordinates
+retained and site renamings identified. The essential operations
+are adjoining a fresh factor and permuting whole factors
+with the corresponding permutation of coordinates. We allow
+any system of labels closed under ordered products with
+these conventions. The size of $XY$ is the product of the
+sizes. Products are associated by the usual identification of
+tensor coordinates. In particular $X^n$ is unchanged when
+copies are permuted, with its metric permuted accordingly.
+
+A \emph{response family} is an assignment to every $X$ of a
+function $\sphi_X:\Pos_{m_X}\to\R$ subject to these rules.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The function is nonincreasing in covariance order,
+$\sphi_X(I)=0$, and $\sphi_X(cG)=\sphi_X(G)-\log c$ for $c>0$.
+\item With $\sphi=\sphi_X$,
+\begin{equation}\label{eq:ah}
+ \sphi(G)+\sphi(J)\ge
+          \sphi\big((G+J)/2\big)
+           +\sphi\big(2(G^{-1}+J^{-1})^{-1}\big).
+\end{equation}
+\item Permuting the factors and their row coordinates
+together preserves values at every covariance, including
+covariances that do not factor. For product metrics,
+\begin{equation}\label{eq:prod}
+                  \sphi_{XY}(G\otimes J)=\sphi_X(G)+\sphi_Y(J).
+\end{equation}
+\end{enumerate}
+
+We may also impose the following identities when present.
+For the arithmetic system we include them. Ranks are then
+given and positive.
+\begin{enumerate}[label=\textup{(\alph*)},start=4]
+\item On a direct sum with a block metric take the average
+of the two responses weighted by their ranks. This includes
+sums on the actual overlapping sites.
+\item For $Y=AX$ with $A$ a full column matrix, put
+$R_A(J)=(A^*J^{-1}A)^{-1}$. Require
+\begin{equation}\label{eq:chart}
+        \sphi_Y(J)=\sphi_X(R_A(J))-\sphi_X(R_A(I)).
+\end{equation}
+Here $A$ denotes its matrix at the chosen embedding. We may
+impose invariance under site symmetries as well.
+\end{enumerate}
+Each optional identity must be available also after multiplying
+all its relations by a common fresh factor. For a direct
+sum this uses distribution, with the same factor on the two
+summands. For \eqref{eq:chart} it uses $A\otimes I$.
+These conventions hold for the arithmetic system, where
+the identities follow from \towerheight, Section 4.
+They are linear in the functions.
+
+Write $\cComp$ for the compact convex set of such families
+with pointwise convergence. Indeed for
+\begin{equation}\label{eq:distance}
+      \dTh(G,J)=\inf\{s\ge0:e^{-s}G\preceq J\preceq e^sG\}
+\end{equation}
+all functions are $1$-Lipschitz by (a). Each coordinate lies
+in a bounded closed interval, and all rules are closed.
+We call $\sphi$ extreme if it cannot be written as a strict
+convex combination of two distinct members of $\cComp$.
+
+\paragraph{Probabilities.}
+We take regular Borel probabilities on compact spaces.
+A measure on $\cComp$ represents $\sphi$ when every evaluation
+integrates to the corresponding evaluation of $\sphi$.
+For possibly uncountably many labels we use the following
+precise convention. A law is concentrated on extreme responses
+on each countable subsystem if for every countable collection
+closed under products and the indicated permutations, the
+restrictions are extreme there almost surely. Include optional
+identities among retained labels that persist upon adjoining
+a retained fresh factor. The null set may depend on the
+collection. In a countable system this says simply that the
+law is supported on extreme responses in the measure-theoretic
+sense.
+
+\begin{theorem}[Decomposition]\label{th:abstract}
+Every $\sphi\in\cComp$ has a unique representing law
+concentrated on extreme responses on each countable subsystem.
+All joint moments of the evaluations are determined by
+\eqref{eq:mom} below.
+
+For an extreme response $\psi$, take any finite list
+$(X_i,G_i)$ and a supporting matrix $M_i$ of each $\psi_{X_i}$
+at $G_i$, that is,
+\begin{equation}\label{eq:sub}
+  \psi_{X_i}(W)\ge\psi_{X_i}(G_i)-\tr M_i(W-G_i)
+                             \quad (W>0).
+\end{equation}
+Then $\bigotimes_i M_i$ is a supporting matrix of
+$\psi_{\prod_i X_i}$ at $\bigotimes_i G_i$. This holds for
+\emph{all} choices of the individual supports.
+\end{theorem}
+
+We first illustrate why the law can require information
+beyond a single response, then prove the theorem. The main
+point of the proof is to localize an entire response family.
+Conditioning a probability on supporting matrices alone need
+not preserve the support property.
+
+\Needspace{8\baselineskip}
+\ntitle{One response and two different laws on powers}\label{sec:example}
+
+Let the labels be the powers of a single letter of size two.
+Put $u_\pm=(1,\pm1)^{\mathsf T}/\sqrt2$. For a string $w$
+of $n$ signs put $u_w=\bigotimes_i u_{w_i}$ and consider
+\[
+                    \sphi_n(G)=\E_w\log(u_w^*G^{-1}u_w).
+\]
+Use either one fair sign repeated $n$ times, or $n$ independent
+fair signs. Both choices obey rules (a)--(c). Indeed the
+marginals on disjoint blocks give the required product rule
+for the expected logarithm. For \eqref{eq:ah} compress the
+two inverse matrices to the unit vector $u_w$. The arithmetic
+mean commutes with compression, and the compression of the
+harmonic mean is at most the harmonic mean of the compressions.
+For the latter use
+\[
+ x^*(P^{-1}+Q^{-1})^{-1}x
+       =\min_{y+z=x}(y^*Py+z^*Qz)
+\]
+and restrict to scalar multiples of $x$. The product of the
+two scalar means is the product of the two inputs.
+
+The functions at $n=1$ are identical. In the box
+$\diag G\le\bfone$ the infima at $n$ are
+\[
+  \begin{array}{c|c}
+      \text{one common sign}&-(n-1)\log 2\\
+      \text{independent signs}&0 .
+  \end{array}
+\]
+Indeed $\log(u^*G^{-1}u)\ge-\log(u^*Gu)$ on unit vectors.
+Average and use Jensen. The trace of $G$ is at most $2^n$.
+The common signs give two orthonormal vectors, the independent
+ones a full orthonormal basis. In the common case approach the
+bound by putting $G=2^{n-1}$ times the projection onto the
+two vectors, mixed with a small proportion of the identity.
+Each diagonal entry is one. In the independent case take $G=I$.
+
+This example uses only the functions, with no arithmetic
+constant term. It explains a distinction in the sign example
+of \recognize, Section 8. An outcome of a sign on one copy
+cannot simply be assigned to all subsequent copies. The
+variation on powers decides what can be held fixed.
+
+\Needspace{8\baselineskip}
+\ntitle{The set of supporting densities}\label{sec:density}
+
+For each response, rule (b) and continuity imply convexity on
+the positive cone and along every path
+$J^{1/2}\exp(-tH)J^{1/2}$ with $H$ Hermitian. To recall the
+argument, iterate the two means in \eqref{eq:ah}. Their common
+limit is the geometric midpoint
+$G^{1/2}(G^{-1/2}JG^{-1/2})^{1/2}G^{1/2}$, by reducing the
+pair by congruence to scalar diagonal entries. It is at most
+the ordinary midpoint. Order therefore gives both midpoint
+inequalities. Use continuity on the two types of segments.
+
+At $(X,J)$ let $\cDens_{X,J}$ consist of the matrices
+$D=J^{1/2}MJ^{1/2}$ for supports $M$ as in \eqref{eq:sub}.
+This is a nonempty compact convex set of density matrices.
+Indeed ordinary convexity gives a supporting functional.
+Order gives $M\succeq0$ and varying the scalar on both sides
+of $J$ gives $\tr MJ=1$. The conditions are closed. For
+\[
+       \Psi_{X,J}(H)=
+             \sphi_X(J^{1/2}e^{-H}J^{1/2})-\sphi_X(J)
+\]
+the condition on $D$ is equivalently
+\begin{equation}\label{eq:geo}
+            \Psi_{X,J}(H)\ \ge\ \tr DH
+                                  \qquad(H\in\her_{m_X}).
+\end{equation}
+In fact the ordinary support gives the bound on the derivative
+along the geodesic, and geodesic convexity gives the inequality.
+Conversely apply the inequality along a straight segment
+from $J$ using the derivative of the logarithm at identity,
+then use ordinary convexity.
+We have
+\begin{equation}\label{eq:der}
+   \lim_{t\downarrow0}\frac{\Psi_{X,J}(tH)}t
+      =\max_{D\in\cDens_{X,J}}\tr DH .
+\end{equation}
+For the upper bound take ordinary supports at the perturbed
+metrics. Their limit points support at $J$ by continuity and
+the uniform trace bound near $J$. The lower bound is
+\eqref{eq:geo}.
+
+The partial trace over one factor is characterized by
+$\tr((\Part_2 D)H)=\tr(D(H\otimes I))$ for every $H$.
+By \eqref{eq:prod} and \eqref{eq:geo}, a supporting density
+on a product at a product metric has supporting partial traces.
+Whether products of supports are themselves supporting is
+a different question.
+
+Fix a label $T$ of size $d$ and a covariance $J$.
+For the next sections write
+\[
+        J_n=J^{\otimes n},\qquad
+        \cDens_n=\cDens_{T^n,J_n},\qquad
+        \Psi_n=\Psi_{T^n,J_n}.
+\]
+There are sequences $D_n\in\cDens_n$ invariant under permutations
+of the $n$ factors and consistent under partial trace. Indeed
+average an arbitrary support at a large level and take its
+partial traces. Compactness gives a simultaneous sequence.
+We will retain the entire set of possible sequences.
+
+\Needspace{8\baselineskip}
+\ntitle{Empirical averages of a finite measurement}\label{sec:emp}
+
+We give the finite-dimensional form of quantum exchangeability
+needed here. We use the mixed-state theorem associated with
+\stormer\ and the proof by a measurement that determines a
+matrix, as in \caves. No assumption of support on the symmetric
+tensor subspace is made. We give details because the same
+measurement will also produce the varying metrics.
+
+\paragraph{The measurement.}
+Choose a real basis $E_1,\ldots,E_{d^2}$ of $\her_d$ consisting
+of positive semidefinite matrices with sum $I$. One construction
+uses the outer products of
+\[
+           e_i,\qquad e_i+e_j,\qquad e_i+\mathrm i e_j
+                             \quad (i<j\text{ for the pairs}).
+\]
+They span by subtraction of the diagonal terms. Conjugate
+all of them by the inverse square root of their sum.
+
+Let $\Omega$ be the probability simplex on $d^2$ outcomes.
+For $x\in\Omega$ there is a unique Hermitian matrix $R(x)$
+with $\tr(R(x) E_a)=x_a$. It has trace one, but need not be
+positive for arbitrary $x$. Write $x(w)$ for the empirical
+frequency vector of a string $w=(w_1,\ldots,w_n)$ of outcomes.
+
+For a continuous matrix function $P$ on $\Omega$ of fixed
+size, define
+\begin{equation}\label{eq:quant}
+       \qobs_n(P)=\sum_w P(x(w))\otimes E_{w_1}\otimes\cdots
+                                                \otimes E_{w_n}.
+\end{equation}
+Use the same notation for scalar functions. The first
+matrix factor is always separate from the $n$ copies.
+The operation preserves constants with the extra identity
+factor and preserves positivity. It is a contraction in
+operator norm. Indeed it is the compression of the matrix
+with diagonal blocks $P(x(w))\otimes I$ by the isometry
+whose components are the square roots of the tensor products
+of the $E_{w_j}$, with the appropriate identity on the first
+factor.
+
+\begin{lemma}\label{lem:prod}
+For fixed compatible matrix functions $P,Q$,
+\begin{equation}\label{eq:apx}
+            \|\qobs_n(PQ)-\qobs_n(P)\qobs_n(Q)\|\to0 .
+\end{equation}
+In particular the operation commutes up to a norm error
+tending to zero with continuous functional calculus on
+Hermitian functions on a common compact spectral interval.
+This includes inversion on uniformly positive fields.
+\end{lemma}
+
+\begin{proof}
+For a monomial $x_{a_1}\cdots x_{a_k}$ expand the empirical
+frequencies as averages of indicators. The proportion of
+ordered choices of sites having a collision is at most
+$k(k-1)/(2n)$. Each choice gives an operator between zero
+and $I$. Hence up to $O_k(1/n)$ the answer is the average
+of $E_{a_1},\ldots,E_{a_k}$ placed on distinct ordered sites,
+with identities elsewhere. In a product of two such averages
+the terms with intersecting supports again have proportion
+$O(1/n)$. All other terms give the average for the product
+monomial. This proves \eqref{eq:apx} for polynomials.
+Uniform approximation and the norm bound prove it in general,
+first for each entry and then for fixed matrix sizes.
+A further polynomial approximation proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:mix}
+Each consistent permutation-invariant sequence from
+Section~\ref{sec:density} has the unique representation
+\begin{equation}\label{eq:mixed}
+                 D_k=\int_\Omega R(x)^{\otimes k}\,\dd\mu(x)
+                         \qquad(k\ge1)
+\end{equation}
+for a probability $\mu$ with $R(x)\succeq0$ almost surely.
+All such laws form a nonempty compact convex set $\lawset$.
+Moreover for a continuous matrix field $P$ on the first
+$k$ copies, where $k$ is fixed, one has
+\begin{equation}\label{eq:extra}
+        \lim_{n\to\infty}\tr D_{k+n}\qobs_n(P)
+            =\int_\Omega\tr\big(R(x)^{\otimes k}P(x)\big)\,\dd\mu(x).
+\end{equation}
+The formula also holds with no extra copies for scalar $P$.
+\end{proposition}
+
+\begin{proof}
+Use $D_n$ to give $w$ probability
+$\tr(D_n\bigotimes_j E_{w_j})$. These laws are symmetric
+and consistent. The expectations of the monomials in $x(w)$
+tend, by discarding the colliding choices, to
+$\tr(D_k\bigotimes_j E_{a_j})$, by the same calculation as in
+Lemma~\ref{lem:prod}. Consequently every limiting distribution
+of $x(w)$ gives \eqref{eq:mixed}, since these tensor products
+form a real basis on the $k$ factors. The moments determine
+the measure on the compact simplex, proving uniqueness.
+Inserting a fixed additional test on the first $k$ copies
+in this computation proves \eqref{eq:extra} for polynomials,
+then for continuous fields by approximation.
+
+With $k=1$ test $P(x)=g(x)A$ for nonnegative continuous
+$g$ and any $A\succeq0$. The left side of \eqref{eq:extra}
+is nonnegative. It follows that $\tr R(x)A\ge0$ almost surely.
+A countable dense set of such $A$ proves positivity.
+The support and moment conditions, including $D_k\in\cDens_k$,
+are closed and affine in the law. This proves compactness
+and convexity.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The cost of a scalar function}\label{sec:scalar}
+
+For a real continuous $p$ on $\Omega$ put
+\[
+             h(p)=\max_{\mu\in\lawset}\int p\,\dd\mu .
+\]
+Knowing limiting marginals alone would not control costs of
+exponentials. We use a comparison with disjoint blocks.
+The general theme is familiar in mean-field variational
+problems, for instance in \raggio. Here the functional being
+compared is the determinant response.
+
+\begin{proposition}\label{prop:scalar}
+For every such fixed $p$,
+\begin{equation}\label{eq:support}
+             \lim_{n\to\infty}\Psi_n(\qobs_n(p))=h(p).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The lower bound follows from \eqref{eq:geo} and
+\eqref{eq:extra}. We prove the upper bound without assuming
+convexity of $\Psi_n$ as a function of its matrix argument.
+
+\paragraph{A comparison with the permutation average.}
+Let $H$ be Hermitian on the $n$ copies, and $B$ its conjugation
+average over the permutations. If $\|H\|\le R_0$, then
+\begin{equation}\label{eq:comm}
+      \Psi_n(B)\le\Psi_n(H)+C_{R_0}\|HB-BH\|.
+\end{equation}
+In the coordinates with initial covariance made the identity,
+take a supporting density at $e^{-B}$ and average it under
+the permutations. This is possible since $J_n$ and $B$
+are invariant. Denote the result by $D$. Geodesic support
+from $e^{-B}$ to $e^{-H}$ gives
+\[
+   \Psi_n(H)-\Psi_n(B)\ge
+         -\tr D\log(e^{B/2}e^{-H}e^{B/2}).
+\]
+Here the functions after a fixed congruence still satisfy
+order, scaling and \eqref{eq:ah}, so the same support argument
+applies. The quantity $\tr D(B-H)$ is zero by symmetry.
+
+For clarity, the difference between the logarithm displayed
+and $B-H$ in norm is at most $C_{R_0}\|HB-BH\|$.
+For bounded $A,C$, differentiating
+$e^{(1-s)(A+C)}e^{sA}e^{sC}$ gives an integrand involving
+$e^{sA}C-Ce^{sA}$. The latter has norm at most
+$s e^{s\|A\|}\|AC-CA\|$ by integrating
+$e^{uA}C e^{(s-u)A}$. This bounds the difference of the
+two exponentials before and after splitting a sum. Apply
+twice for the three factors above. Both positive matrices
+to which the logarithm is applied are bounded below by
+$e^{-2R_0}I$. The integral of the resolvent difference for
+the logarithm gives a Lipschitz bound $e^{2R_0}$ there.
+This proves \eqref{eq:comm}, with no dependence on dimension.
+
+\paragraph{Disjoint blocks.}
+For a polynomial $p$ let $A_m$ be the linear combination
+of the distinct-site averages in Lemma~\ref{lem:prod}
+for its monomials, when $m$ is at least their degrees.
+Then $\|A_n-\qobs_n(p)\|\to0$. On a bounded norm ball a
+change tending to zero in the generator changes $\Psi_n$
+by $o(1)$ uniformly in $n$. Indeed the exponentials stay
+bounded below and their norm difference tends to zero.
+Use \eqref{eq:distance}, invariant under congruence.
+
+Fix $m$. Put $l=\lfloor n/m\rfloor$ and let
+$H$ be $1/l$ times the sum of the copies of $A_m$ on
+$l$ disjoint blocks, padded by identities. Then $B=A_n$
+in \eqref{eq:comm}. The commutator has norm $O_p(1/n)$.
+In fact expand the two averages into their monomial terms.
+For each fixed placement in $H$, a uniformly placed term
+of $A_n$ meets its support with probability at most
+$(\deg p)^2/n$. Otherwise the operators commute. Each
+monomial operator has norm at most one, and the coefficient
+sums are bounded in terms of the polynomial.
+
+By \eqref{eq:prod} and \eqref{eq:der} it follows that
+\begin{align*}
+ \limsup_n\Psi_n(\qobs_n(p))
+   &\le\lim_{l\to\infty}l\Psi_m(A_m/l)
+      =\max_{D\in\cDens_m}\tr D A_m .
+\end{align*}
+The last maximum can be taken over invariant densities.
+Their partial traces to level $k$ between $\deg p$ and $m$
+give the same pairing with $A_k$. Thus the maxima decrease
+as $m$ increases. A diagonal limit of successive maximizing
+densities and their partial traces gives an infinite consistent
+sequence attaining the limiting value. By \eqref{eq:mixed}
+this value is at most $h(p)$. This proves \eqref{eq:support}
+for polynomials and the bounded comparison just used gives
+the result for every real continuous $p$ by uniform approximation.
+\end{proof}
+
+All estimates in Proposition~\ref{prop:scalar} keep the
+function fixed while the number of copies tends to infinity.
+In particular we do not compare a growing exponential to a
+commuting approximation of its logarithm. See \stress\ and
+\streng\ for examples separating those operations.
+
+\Needspace{8\baselineskip}
+\ntitle{Changing the metric to select a law}\label{sec:field}
+
+A real continuous $p$ \emph{exposes} $\mu\in\lawset$ if it
+has that unique maximizer in $h(p)$. For such a choice and
+each continuous real $g$ we have
+\begin{equation}\label{eq:tilt}
+       \lim_{t\to\infty}\big(h(tp+g)-h(tp)\big)=\int g\,\dd\mu.
+\end{equation}
+Indeed, every cluster point of maximizers of $tp+g$ maximizes
+$p$. Compare with the fixed competitor $\mu$.
+
+Exposing functions are dense in the uniform norm. To see
+this take a countable dense list $g_j$ in $C(\Omega,\R)$.
+For each $j$ and positive integer $l$ require the integrals
+of $g_j$ among the maximizers of $p$ to have diameter less
+than $1/l$. This is open by compactness, and dense since at
+a point of differentiability of $s\mapsto h(p+s g_j)$ the
+diameter for $p+s g_j$ is zero. Such points are dense by
+ordinary convexity. Apply the Baire category theorem. All
+maximizers for a function in the intersection agree on the
+dense list and are equal.
+
+Fix an exposing $p$ with law $\mu$. We keep $T,J$ fixed.
+For any other label $X$ and a continuous field
+$G:\Omega\to\Pos_{m_X}$ define the following covariances:
+\begin{align}
+  C_{nt}&=J_n^{1/2}\exp(-t\qobs_n(p)/2),\qquad
+                      U_{nt}=C_{nt} C_{nt}^*,\notag\\
+  W_{nt}(G)&=(I\otimes C_{nt})\qobs_n(G)(I\otimes C_{nt}^*).
+                                                     \label{eq:W}
+\end{align}
+Use fresh copies of $T$ for $XT^n$. Take common limits
+\begin{equation}\label{eq:F}
+ \aF_X(G)=\lim_{t}\lim_n
+        \left(\sphi_{XT^n}(W_{nt}(G))-\sphi_{T^n}(U_{nt})\right).
+\end{equation}
+For definiteness let both limits be along fixed free ultrafilters
+on positive integers. The inner limit in $n$ always precedes
+the outer limit in $t$. Constant scalar bounds on $G$ bound
+the difference uniformly by order, scaling and the product
+identity. For constant $G$ we have $\aF_X(G)=\sphi_X(G)$.
+
+\begin{lemma}\label{lem:controls}
+The functions $\aF_X$ obey order, the arithmetic and harmonic
+mean inequality, and convexity along pointwise geodesics.
+They preserve the permutation and optional identities above,
+where in \eqref{eq:chart} the subtracted term is constant.
+For a constant covariance $J'$ on $Y$,
+\begin{equation}\label{eq:constprod}
+            \aF_{XY}(G\otimes J')=\aF_X(G)+\sphi_Y(J').
+\end{equation}
+For every real continuous $g$,
+\begin{equation}\label{eq:translate}
+            \aF_X(e^{-g} G)=\aF_X(G)+\int g\,\dd\mu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Order follows by positivity. By Lemma~\ref{lem:prod} the
+operations on fields for the arithmetic, harmonic and
+geometric means commute with $\qobs_n$ up to norm errors
+tending to zero. The relevant matrices before congruence
+in \eqref{eq:W} have a common positive lower bound. Thus
+these errors also tend to zero in \eqref{eq:distance}.
+The means commute exactly with congruence, and that distance
+is preserved by it. This proves the first assertions,
+including convexity by taking midpoints.
+
+Permutations commute with \eqref{eq:W} in the first factor.
+For block sums the subtraction in \eqref{eq:F} is the same
+on both summands and the weights still sum to one.
+For a chart $A$, apply \eqref{eq:chart} with $A\otimes I$.
+The operation $R_{A\otimes I}$ commutes with the congruence
+on the second factor and gives $\qobs_n(R_A(G))$ up to a
+vanishing error before that congruence, by inversion.
+The subtracted term for the chart is evaluated at
+$R_A(I)\otimes I$ and equals $\sphi_X(R_A(I))$. This
+proves the asserted formula. For \eqref{eq:constprod} move
+$Y$ past the $n$ copies and apply \eqref{eq:prod}.
+The same argument permits a constant first factor.
+
+For the scalar field $e^{-g}I$ in \eqref{eq:F} the product
+rule cancels the $X$ factor. At fixed $t$,
+\[
+  e^{-t\qobs_n(p)/2}\qobs_n(e^{-g})e^{-t\qobs_n(p)/2}
+                           =e^{-\qobs_n(tp+g)}+o(1)
+\]
+in operator norm, by Lemma~\ref{lem:prod}. Both sides without
+the error have a common positive lower bound for this fixed
+$t$. After the congruence by $J_n^{1/2}$ the distance still
+tends to zero. By Proposition~\ref{prop:scalar} the limit
+in $n$ of the difference in \eqref{eq:F} is therefore
+$h(tp+g)-h(tp)$. Equation~\eqref{eq:tilt} gives the claimed
+law on scalar fields.
+
+For general $G$, the function
+\[
+           s\longmapsto\aF_X(e^{-sg}G)-s\int g\,\dd\mu
+\]
+is convex on $\R$ by pointwise geodesic convexity.
+It is bounded on the entire line by comparing $G$ to
+positive constant multiples of $I$ and using the scalar-field
+calculation. Thus it is constant, proving \eqref{eq:translate}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Exchange on a measurable set}\label{sec:exchange}
+
+Order and \eqref{eq:translate} imply
+\begin{equation}\label{eq:lone}
+       |\aF_X(G)-\aF_X(V)|
+           \le\int\dTh(G(x),V(x))\,\dd\mu(x).
+\end{equation}
+Use the pointwise distance for the positive and negative
+scalar comparisons. Thus $\aF_X$ extends to measurable
+fields bounded above and below by positive scalar matrices.
+Indeed on a fixed such interval the distance is bounded
+and induces the ordinary topology. Simple fields can be
+approximated by continuous fields using regularity of $\mu$
+and partitions of unity with values in the same convex
+interval. The general case follows by simple approximation.
+The identities of Lemma~\ref{lem:controls} persist under
+this extension, since all matrix operations there are
+continuous on compact intervals with positive lower bound.
+Order persists too, for instance by approximating the pair
+of fields within the convex set of ordered pairs.
+
+\begin{lemma}[Exchange]\label{lem:exchange}
+Let $E\subseteq\Omega$ be measurable. Write $G_E V$ for
+the field equal to $G$ on $E$ and $V$ off $E$. Then
+\begin{equation}\label{eq:ex}
+        \aF_X(G)+\aF_X(V)=\aF_X(G_E V)+\aF_X(V_E G).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:ah} for $\aF_X$ to
+$e^{s\ind_E}G$ and $e^{s\ind_{E^c}}V$. Divide their arithmetic
+mean by $e^s/2$ and their harmonic mean by $2$.
+The total scalar correction on the two means is $s$, exactly
+cancelling the correction on the two inputs by
+\eqref{eq:translate}. As $s\to\infty$ the rescaled arithmetic
+mean tends to $G_E V$, and the rescaled harmonic mean to
+$V_E G$. The limits have uniform bounds in
+\eqref{eq:distance}. This proves the inequality in one
+direction. Apply it again to the exchanged pair.
+\end{proof}
+
+For a constant matrix $G$ and $\mu(E)>0$ set
+\begin{equation}\label{eq:condition}
+             \sphi_X^E(G)=\frac{\aF_X(G_E I)}{\mu(E)} .
+\end{equation}
+These functions form another member of $\cComp$. The scalar
+rule uses \eqref{eq:translate}. The two means and direct
+sums preserve identity on the complement, so their assertions
+are immediate. For \eqref{eq:chart} subtract the identities
+for $G_E I$ and the constant $I$. On the right one obtains
+the difference of the two fields with values $R_A(G)$ and
+$R_A(I)$ on $E$, and common value $R_A(I)$ on $E^c$.
+Equation~\eqref{eq:ex} permits replacing that common value
+by $I$. This gives the anchored chart rule for $\sphi^E$.
+
+For the product, compare $(G_E I)\otimes J'$ with
+$I\otimes J'$, for constant $J'$. By \eqref{eq:constprod}
+the difference of their values is $\aF_X(G_E I)$.
+Use exchange to replace their common value on $E^c$ by
+identity. Then use \eqref{eq:constprod} for the constant
+first factor in the second term. We obtain
+\[
+  \aF_{XY}\big((G\otimes J')_E I\big)
+           =\aF_X(G_E I)+\aF_Y(J'_E I).
+\]
+Thus the same conditioning preserves \emph{all} product
+equations.
+
+When $0<\mu(E)<1$, exchange with the identity gives a
+decomposition in the original compact convex set,
+\begin{equation}\label{eq:chord}
+       \sphi=\mu(E)\sphi^E+(1-\mu(E))\sphi^{E^c}.
+\end{equation}
+We will use the following local version of extremality.
+Say that $\sphi$ is fixed on a list of labels in every
+decomposition if, whenever it is a strict convex combination
+of two response families, both functions on each indicated
+label agree with its own function there. For such an $X$,
+\begin{equation}\label{eq:localize}
+                     \aF_X(G)=\int\sphi_X(G(x))\,\dd\mu(x).
+\end{equation}
+Indeed this holds for $G_E I$ by \eqref{eq:chord} and
+\eqref{eq:lone}, including events of mass zero and one.
+Repeated exchange gives additivity of these contributions for
+simple fields. Use \eqref{eq:lone} for the limit.
+
+\Needspace{8\baselineskip}
+\ntitle{Product supports in an extreme response}\label{sec:extreme}
+
+\begin{proposition}\label{prop:conditional}
+Suppose $\sphi$ is fixed on $T^k$, $k\ge1$, in every
+decomposition. For each law $\mu\in\lawset$ exposed by a
+continuous $p$ one has, simultaneously for all $k$,
+\begin{equation}\label{eq:tensor}
+                  R(x)^{\otimes k}\in\cDens_k
+                      \qquad\text{for }\mu\text{-almost all }x .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the supporting densities $D_n$ of this same law in
+\eqref{eq:mixed}. Keep $k$ fixed. For a continuous Hermitian
+field $H$ on the first $k$ copies put
+$G(x)=J_k^{1/2}\exp(-H(x))J_k^{1/2}$. The normalized covariance
+$J_{k+n}^{-1/2}W_{nt}(G)J_{k+n}^{-1/2}$ is
+\[
+  (I\otimes e^{-t\qobs_n(p)/2})\qobs_n(e^{-H})
+                         (I\otimes e^{-t\qobs_n(p)/2}).
+\]
+Its negative logarithm differs from
+$\qobs_n(H)+t I\otimes\qobs_n(p)$ by $o(1)$ in norm at fixed
+$t$, by Lemma~\ref{lem:prod}. The comparison uses the positive
+lower bound at this fixed strength.
+
+Apply \eqref{eq:geo} at $(T^{k+n},J_{k+n})$ with $D_{k+n}$
+to this normalized change. Subtract the change on the last
+$n$ copies, namely $\Psi_n(t\qobs_n(p))$. By
+\eqref{eq:extra} the limiting lower bound on the difference
+of the two changes is
+\begin{align*}
+ &\int\tr\big(R(x)^{\otimes k}H(x)\big)\,\dd\mu(x)
+                 + t\int p\,\dd\mu-h(tp)\\
+ &\hspace{20mm}=\int\tr\big(R(x)^{\otimes k}H(x)\big)\,\dd\mu(x)
+                                  \qquad(t>0).
+\end{align*}
+The exact cancellation uses the chosen maximizing law.
+By the definition \eqref{eq:F}, the product rule at the
+initial metrics and then \eqref{eq:localize}, this proves
+\begin{equation}\label{eq:localdual}
+ \int\big(\sphi_{T^k}(G(x))-\sphi_{T^k}(J_k)\big)\,\dd\mu(x)
+        \ge\int\tr\big(R(x)^{\otimes k}H(x)\big)\,\dd\mu(x).
+\end{equation}
+The limit in $t$ was taken after the cancellation.
+By approximation the inequality holds for bounded measurable
+$H$, in particular a fixed matrix multiplied by any event
+indicator. It follows that \eqref{eq:geo} at level $k$ holds
+pointwise almost surely for that matrix. Take a countable dense
+set of Hermitian matrices in each size and use continuity.
+\end{proof}
+
+This proof obtained support on individual outcomes by
+changing the metric and using \eqref{eq:chord}. The passage
+from a mean support to individual supports would in general
+be invalid for an arbitrary convex set of density matrices.
+
+\begin{proof}[Proof of the supporting assertion in Theorem~\ref{th:abstract}]
+First prove existence of one compatible choice for an arbitrary
+finite list $(X_i,G_i)$, $1\le i\le s$. Use
+\[
+               T=X_1\cdots X_s,\qquad J=\bigotimes_i G_i .
+\]
+Choose an exposing function. By Proposition~\ref{prop:conditional}
+there is a density $D$ such that $D^{\otimes k}\in\cDens_k$
+for every $k$. In $T^s$ retain the $i$th factor from the
+$i$th copy, tracing over all other factors. The resulting
+supporting density is $D_1'\otimes\cdots\otimes D_s'$, where
+$D_i'$ is the $i$th partial marginal of $D$. This is a joint
+support at the desired product, with each $D_i'$ a support
+at the individual metric. We used different copies to obtain
+the tensor product. The factors within $D$ could be correlated.
+
+Now choose a density in each $\cDens_{X_i,G_i}$ that uniquely
+maximizes pairing with some Hermitian $H_i$. Perturb $G_i$ to
+$G_i^{1/2}e^{-\delta H_i}G_i^{1/2}$. Every limit of supporting
+densities at these metrics as $\delta\downarrow0$ is the
+chosen one. Indeed the limit supports at the original metric
+and its pairing with $H_i$ must equal the right derivative
+in \eqref{eq:der}, by the ordinary supporting inequality
+back to the original point. Apply the existence assertion
+to the perturbed list and take a limit. The supporting graph
+is closed. This proves the product assertion for any choices
+of uniquely exposed densities.
+
+The closed convex hull of these densities is the entire
+supporting set. To see it, perturb each testing direction
+arbitrarily little to one with a unique maximizer as in
+Section~\ref{sec:field}, now on a finite-dimensional compact
+convex set. Thus the closed convex hull has the same support
+function. Multilinearity of tensor products and closed
+convexity of the joint supporting set prove the assertion
+for every tuple of densities. Conjugate back by the inverse
+square roots of the $G_i$ to obtain \eqref{eq:sub} for
+$\bigotimes_i M_i$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering every moment of the law}\label{sec:moments}
+
+We continue with the same scalar formula, now as a way to
+determine a measure on \emph{response families}. The laws in
+$\lawset$ of Section~\ref{sec:emp} were on finite-dimensional
+density matrices for a single chosen $(T,J)$.
+
+\paragraph{Derivatives in one direction.}
+Take labels $X_1,\ldots,X_s$, repetitions allowed, and Hermitian
+matrices $H_i$ of the corresponding sizes. For
+$u=(u_1,\ldots,u_s)\in[0,1]^s$ put
+\[
+  T=\prod_i X_i,\quad J(u)=\bigotimes_i e^{-u_i H_i},\quad
+                   g_i(v)=\sphi_{X_i}(e^{-vH_i}).
+\]
+Write $\widehat H_i$ for $H_i$ acting in slot $i$ of $T$, with
+identities elsewhere. For a real continuous function $P$ on
+$\R^s$ set
+\begin{align}
+  p(x)&=P\big(\tr R(x)\widehat H_1,\ldots,
+                         \tr R(x)\widehat H_s\big),\notag\\
+  L_{\sphi,u}(P)&=
+      \lim_{n\to\infty}
+        \Psi_{T^n,J(u)^{\otimes n}}(\qobs_n(p)).\label{eq:L}
+\end{align}
+Here the measurement in \eqref{eq:quant} is on one $T$,
+fixed independently of $u$ and the family. The limit exists
+by Proposition~\ref{prop:scalar}. For each $u$ it is affine
+in the response family, by the finite expressions. It is
+bounded by $\|p\|_\infty$ on $\Omega$ by order and scaling.
+
+\begin{lemma}\label{lem:read}
+At a parameter $u$ where all $g_i$ are differentiable at
+$u_i$, if $\sphi$ is fixed on $T^k$ for every $k$ in every
+decomposition, then
+\begin{equation}\label{eq:read}
+               L_{\sphi,u}(P)=P(g'_1(u_1),\ldots,g'_s(u_s)).
+\end{equation}
+For an arbitrary family and $s=1$ the left side with $P(z)=z^2$
+is at least $g'_1(u_1)^2$.
+\end{lemma}
+
+\begin{proof}
+A supporting density $D$ at $(T,J(u))$ has
+$\tr D\widehat H_i=g'_i(u_i)$ by varying just the $i$th
+metric in \eqref{eq:geo} in both directions. This uses the
+product identity and the fact that $H_i$ commutes with
+$e^{-u_i H_i}$. By Proposition~\ref{prop:conditional} the
+same is true of $R(x)$ almost surely for each exposed law.
+The maximum in \eqref{eq:support} for $p$ is the supremum of
+its integrals against exposed laws. Indeed a maximizer for
+an exposing function within $\epsilon$ of $p$ has integral
+of $p$ within $2\epsilon$ of the maximum. This gives
+\eqref{eq:read}. For the last assertion of the lemma the
+mean of $R(x)$ is a support for every law in $\lawset$.
+Use scalar Jensen.
+\end{proof}
+
+\paragraph{Extremality after restriction.}
+Suppose $\sphi$ is fixed on the powers of $X$ in all
+decompositions. In any decomposition of its \emph{restriction}
+to a subsystem containing those powers, the two functions on
+$X$ still agree with $\sphi_X$. In fact take $s=1$, $X_1=X$
+and $P(z)=z^2$. Along the path $e^{-vH}$ the functions
+for the original family and both summands are convex and
+Lipschitz. They have derivatives almost everywhere. At each
+common point of differentiability, apply \eqref{eq:read}
+to the original family and the lower bound to the summands.
+Affineness of \eqref{eq:L} and strict convexity of the square
+force the two derivatives to agree. The functions vanish at
+$v=0$, so integration gives agreement at $v=1$. Every positive
+definite matrix occurs this way. In particular extreme families
+restrict to extreme families.
+
+\paragraph{Existence of a representing law.}
+Here is an elementary measure argument, included to handle
+large index sets. Use all probabilities with barycenter
+$\sphi$ on $\cComp$. They form a nonempty compact set for
+weak convergence against continuous functions, by representation
+of positive functionals on a compact Hausdorff space. For
+each continuous coordinate $a(\psi)=\psi_X(G)$ record the
+number $\int a^2\,\dd\nu$. Choose a law with the resulting
+tuple maximal in coordinatewise order. This exists since
+the image is compact and every chain has an upper bound
+there by the finite intersection property.
+
+For each fixed $a$, almost every $\psi$ under this law is
+fixed in that coordinate in every decomposition. Otherwise
+for some $j$ the compact set of midpoints of pairs
+$\psi_1,\psi_2$ with $|a(\psi_1)-a(\psi_2)|\ge1/j$ has
+positive measure. A nontrivial split in that coordinate
+gives such a midpoint by shortening a chord. Lift the
+restriction of the law on these midpoints to the compact
+space of these pairs. Such a lift exists by approximating
+by finite atomic measures, lifting each atom and taking
+a cluster point. Replace the restricted law by the average
+of the two marginals of this lift. This leaves every first
+moment unchanged, increases the chosen square strictly and
+decreases no other square, a contradiction.
+
+For any countable subsystem take countably many dense metric
+arguments per label. By continuity almost surely the family
+is fixed on that list in all decompositions. Apply the
+restriction argument to each label. This proves existence
+with the convention in Section~\ref{sec:ax}.
+
+\paragraph{Uniqueness.}
+In \eqref{eq:L} take $P(z)=\prod_i z_i$. For any law $\nu$
+as in Theorem~\ref{th:abstract},
+\begin{equation}\label{eq:mom}
+      \boxed{\quad
+       \int_{\cComp}\prod_i\psi_{X_i}(e^{-H_i})\,\dd\nu(\psi)
+                    =\int_{[0,1]^s} L_{\sphi,u}(P)\,\dd u .
+                 \quad}
+\end{equation}
+Indeed restrict to the countable subsystem generated by the
+list under products and permutations. At almost every family
+there, use \eqref{eq:read} at almost every $u$.
+The integral of the product of the derivatives factors into
+the increments from zero. To justify the interchange, first
+integrate the finite expressions in \eqref{eq:L} over the
+cube. They are continuous in $u$ and the family jointly by
+the common bound \eqref{eq:distance}. Each such integral
+is affine in the family and integrates against $\nu$ to the
+same expression for $\sphi$. Pass to the bounded limit.
+This proves \eqref{eq:mom}. All products of coordinates are
+obtained, so the Stone--Weierstrass theorem gives uniqueness.
+This completes the proof of Theorem~\ref{th:abstract}.
+
+In the language of Choquet theory the compact convex set is
+a simplex. Indeed any measure maximal for the order given by
+all continuous convex tests must also obey the no-splitting
+conclusion above, by the same midpoint replacement, hence has
+the same moments. The formula determines the law without
+having to choose extremal decompositions separately for
+different systems.
+
+\Needspace{8\baselineskip}
+\ntitle{One law over the fields}\label{sec:tower}
+
+Apply Theorem~\ref{th:abstract} to the normalized functions
+of \eqref{eq:variation} at a complex embedding $\sigma$.
+Use the actual relations over the field, with their symmetries
+and the chart rule at $\sigma$. Write $\nu_{K,\sigma}$ for
+the resulting law.
+
+\begin{proposition}\label{prop:desc}
+For $L\supset K$ and complex $\sigma$,
+\begin{equation}\label{eq:measure}
+     \nu_{K,\sigma}=
+        \frac1{[L:K]}\sum_{\tau\mid\sigma}
+                   (\restr_{L/K})_*\,\nu_{L,\tau},
+\end{equation}
+where restriction evaluates on the extended base relations.
+Conjugating the embedding conjugates the functions in the
+sense of replacing each matrix argument by its complex
+conjugate. The measures together give a unique probability
+law on compatible families over the algebraic closure, including
+an embedding \mbox{$\iota:\al\to\C$}, with the stated conditional
+laws over finite fields containing $\mathrm i$.
+\end{proposition}
+
+\begin{proof}
+Relations over $K$ extend with all the products, ranks and
+coordinate identifications by \towerchange\ and \detall.
+A rank distance is unchanged as well, so two different
+base relations in the same ambient remain different.
+The restricted functions therefore satisfy the required rules.
+Their mean is the base function by \towerheight,
+Proposition 4. Formula \eqref{eq:mom} is affine in that
+function and uses just the extended base relations on the
+right when computed upstairs. Thus the two sides of
+\eqref{eq:measure} have the same moments. Conjugation
+likewise transports the hypotheses and the extreme
+decompositions, giving the assertion by uniqueness.
+
+For each field containing $\mathrm i$ take the finite disjoint
+union over embeddings of its compact spaces of response
+families. Give the embeddings equal mass and use the specified
+law on each. Equation~\eqref{eq:measure} is precisely
+compatibility on these compact spaces. Their inverse limit
+carries a unique regular probability with these marginals.
+For instance impose the marginal and compatibility conditions
+on probabilities on the compact product. Finitely many such
+requirements can be met by restricting from a compositum.
+Compactness gives existence, and functions of finitely many
+coordinates determine the measure. A compatible tuple of
+embeddings gives $\iota$. Every finite relation, change of
+coordinates or product over $\al$ occurs at a finite level,
+so the compatible responses have the asserted meaning.
+\end{proof}
+
+For a real base embedding the extended space at $K(\mathrm i)$
+includes two conjugate embeddings over it. The response on
+real arguments is recovered by their mean. In particular
+this argument does not assert that the densities of the
+component calculation can be taken real. The distinction
+between real and complex exchangeability is discussed by
+\caves.
+
+\Needspace{8\baselineskip}
+\ntitle{Fitting separately in the components}\label{sec:fit}
+
+At a complex embedding let
+\[
+  \cA=\{u^* C_j:\|u\|_2\le1,\ j\text{ arbitrary}\}
+\]
+be the compact spanning set of rows of the given constraint.
+We suppress the embedding on all matrices in this section.
+A covariance fits exactly when $aGa^*\le1$ for every $a\in\cA$.
+For a response family $\psi$ put
+\[
+                   p_\psi(X,\pv)=\inf_{G\ \mathrm{fitting}}\psi_X(G).
+\]
+This is a bounded measurable function of the family. Indeed
+all fitting covariances are bounded above by a common scalar
+matrix and a fixed positive scalar matrix fits. The infimum
+may be taken over a countable dense subset of the fitting
+set.
+
+\begin{lemma}\label{lem:prodopt}
+For an extreme response $\psi$ and fresh factors,
+\begin{equation}\label{eq:tfit}
+      p_\psi(XY,\pv\otimes\qd)
+                     =p_\psi(X,\pv)+p_\psi(Y,\qd).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A pair of fitting covariances gives its tensor product, proving
+one bound. For the other, minimize
+$\psi_X(G)-\epsilon\log\det G$, $\epsilon>0$, on the fitting
+set. The determinant term ensures the existence of a positive
+definite minimizer, even if the original infimum was approached
+at a singular covariance. By the contact argument of
+\towerheight, Lemma 5, there is a supporting matrix $M$ with
+\begin{equation}\label{eq:contact}
+       M+\epsilon G^{-1}=\sum_i t_i a_i^*a_i,\qquad
+       t_i\ge0,\quad\sum_i t_i=1+\epsilon m_X,\quad
+       a_i\in\cA,\quad a_iG a_i^*=1.
+\end{equation}
+Only convexity, order and scaling are needed here. Indeed the
+compact convex set of possible left sides must meet the closed
+cone generated by the active outer products. Otherwise a
+separating Hermitian direction, perturbed slightly toward
+$-G$, decreases the objective and moves all active constraints
+strictly inward. By compactness a sufficiently short step
+is feasible. The coefficient sum follows by pairing with $G$.
+
+Use $J,N$ and the analogous certificate on $Y$. Products of
+the contacting rows are permitted on the product, since
+a product of two unit vectors is a unit vector. For any
+fitting $W$ on $XY$, positivity and \eqref{eq:contact} give
+\[
+               \tr((M\otimes N)W)\le
+                      (1+\epsilon m_X)(1+\epsilon m_Y).
+\]
+By Theorem~\ref{th:abstract}, $M\otimes N$ is a supporting
+matrix at $G\otimes J$. Thus
+\[
+ \psi_{XY}(W)\ge\psi_X(G)+\psi_Y(J)+1-
+                         (1+\epsilon m_X)(1+\epsilon m_Y).
+\]
+Bound the two individual values by their infima from below
+and let $\epsilon$ decrease to zero.
+\end{proof}
+
+\paragraph{One simultaneous comparison.}
+Write $d_m(n)=\binom{n+m^2-1}{m^2-1}$.
+For fixed $m,\pv$ there is a fitting covariance $W_n$ for
+$\pv^{\otimes n}$ such that
+\begin{equation}\label{eq:dom}
+          W_n\succeq G^{\otimes n}/d_m(n)
+                        \quad\text{for every fitting }G.
+\end{equation}
+Indeed consider all $G^{\otimes n}$ for $G$ in the compact
+closure of the fitting set. Their real span has dimension
+$D\le d_m(n)$ by expansion in the monomials of degree $n$
+in $m^2$ real coordinates. Choose a basis of $D$ such
+powers maximizing the absolute determinant in fixed coordinates
+on the span. All coefficients of any of the powers in that
+basis have absolute value at most one by column replacement.
+As the basis consists of positive semidefinite matrices, its
+sum dominates each power. The average $W_n$ fits by convexity
+and is positive definite since the powers include a positive
+definite matrix.
+
+If the forms are real, the complex fitting set is closed
+under conjugation. Both $W_n$ and its conjugate dominate
+all the indicated powers divided by $d_m(n)$. Their mean is
+a real choice with the same conclusion for complex $G$.
+
+\begin{proof}[Proof of \eqref{eq:components} and \eqref{eq:rate}]
+For an embedding with response $\sphi$ and law $\nu$ we have
+\begin{equation}\label{eq:bracket}
+  0\le p_\sphi(S^n,\pv^{\otimes n})-
+             n\int p_\psi(S,\pv)\,\dd\nu(\psi)
+                              \le\log d_m(n).
+\end{equation}
+For the lower bound evaluate any fitting $W$ as an average
+and apply Lemma~\ref{lem:prodopt} on the subsystem of powers
+almost surely. For the upper bound use \eqref{eq:dom}. For
+each $\psi$ the order, scalar and product identities give
+\[
+    \psi_{S^n}(W_n)
+           \le n\psi_S(G)+\log d_m(n)
+                        \quad\text{for every fitting }G .
+\]
+Take the infimum before integrating. The choices of $W_n$
+can be conjugate at conjugate embeddings.
+
+The constant term in \eqref{eq:variation} on $S^n$ equals
+$nr^{n-1}f(S,I)$. The changes on $S^n$ have factor $r^n/2$.
+Average \eqref{eq:bracket} over the embeddings with these
+normalizations. Since $\log d_m(n)=O_m(\log(1+n))$, the
+claimed limit and estimate follow for fields without real
+places.
+
+For a general number field extend first to $K(\mathrm i)$.
+Use descent of $\Price$ by \towerheight, Theorem 1.
+The lower bound for $q_K$ follows from the one upstairs
+since fits over $K$ repeat. For the upper bound use the real
+choice in \eqref{eq:dom} at a real base embedding and a
+common choice at all lifts of a complex base embedding.
+These are fits over $K$ and satisfy the upper bound separately
+on every lift. This proves both formulas with the same
+constant.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One copy and ordinary boxes}\label{sec:obs}
+
+The component formula gives a change of category for the
+largest extension. At a complex embedding only the norm
+\[
+                        \nu(x)=\max_j\|C_j x\|_2
+\]
+matters. Indeed \eqref{eq:fits} is containment of the
+covariance ellipsoid in its unit ball. The scalar inclusion
+need not continue to hold on arbitrary auxiliary coordinates,
+as in \rec, Example 2. Formula \eqref{eq:components} avoids
+that requirement.
+
+\begin{proof}[Proof of \eqref{eq:obs}]
+Work over $F=K(\mathrm i)$ and use the norm just specified
+at each embedding. For a full column matrix $A$ over $F$
+the restriction identity of \rec, Section 6, gives
+\begin{equation}\label{eq:restr}
+ b(A S_F)+I(A,S_F)=\Price(S_F,A^*\bal A) .
+\end{equation}
+The constraint on the right has norm $\omega_A(x)=\|Ax\|_\infty$
+at each embedding, with the corresponding evaluation on
+coefficients. The row condition in \eqref{eq:obs} gives
+$\omega_A\le\nu$. This admits at least the fitting covariances
+of $\nu$, so the component formula gives the upper bound.
+
+For $0<\delta<1$ there is such an $A$ with
+$(1-\delta)\nu\le\omega_A\le\nu$ everywhere. In fact at
+each embedding choose a finite set of rows from $\cA$
+approximating the norm uniformly from below on the unit
+sphere. Shrink the rows slightly, leaving slack on both
+sides of the required comparison. Make their numbers equal
+by padding with zeros, taking conjugate choices in pairs.
+By weak approximation over $F$ one matrix realizes these
+strict comparisons. Its columns are independent by the
+lower bound. It follows by scaling that the right side of
+\eqref{eq:restr} is at least
+$\Price(S,\pv)+r\log(1-\delta)$. Let $\delta$ decrease
+to zero. This completes the proof of Theorem~\ref{th:arithmetic}.
+\end{proof}
+
+In particular the supremum denoted by $g$ in \recognize,
+Section 2, for the largest box height of a determinant over
+a totally imaginary field is \emph{already the determinant}
+on every Hilbert state. At a general base field the same
+holds using its compatible height over $K(\mathrm i)$.
+By \towerheight, Section 3, the numbers $b$ in
+\eqref{eq:obs} may also be read as the negatives of the
+optimized unit-box presentation degrees in the Gaussian
+model. The finite index is indispensable even here.
+
+\paragraph{If only real rows are available.}
+Keep the original field $K$. In the observation formula
+use $K$-matrices with the real norm test on real vectors
+at the real embeddings and the complex test elsewhere.
+Let $B_K$ be this new supremum. If $s_K$ is the number of
+real embeddings, then
+\begin{equation}\label{eq:real}
+ 0\le \Price(S,\pv)-B_K\le
+                   \frac{r}{2}\frac{s_K}{[K:\Q]}\log2.
+\end{equation}
+At real embeddings take as tests all the real rows
+$u^{\mathsf T}C_j$ of $\cA$ with $u$ real. Passing to the
+entire set is justified by finite nets and weak approximation
+as before. To be precise, the norm of the resulting complex
+row family on complex vectors is the supremum of $|ax|$
+over these real rows. Its approximation is uniform on the
+complex unit sphere by compactness, and strict slack for
+approximation over $K$ can be secured by shrinking. A real
+row bounded by the original norm on real vectors belongs
+to the real convex hull of these rows, by separation.
+Thus its test cannot increase this supremum even on complex
+vectors. This identifies $B_K$ with the component calculation
+using just these real rows at the real places.
+
+On a complex lift the real rows require precisely
+$C_j(\rn W)C_j^{\mathsf T}\preceq I$ for every $j$,
+where $\rn W$ is the entrywise real part. This is weaker
+than \eqref{eq:fits}, but $W\preceq2\rn W$ since
+$\overline W\succeq0$. Dividing the covariance by two
+therefore gives a fit for the original forms. Use the
+scalar law in \eqref{eq:components} to obtain \eqref{eq:real}.
+For a family of real rank-one tests the two conditions
+already agree.
+
+\paragraph{Number of observations.}
+The one-copy argument uses arbitrarily many rows as the
+error decreases. If one instead wants an explicit aspect
+ratio, \rec, Theorem 11, gives a single matrix of at most
+$\lceil(1+1/n)m^n\rceil$ rows on $n$ copies with normalized
+error $O_m(\log(2n)/n)$ over $K$. These are different useful
+features of the two formulas.
+\end{document}
