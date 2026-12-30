@@ -1,0 +1,1215 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.089}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{Heights of rational equations}
+\newcommand{\apraw}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5}
+\newcommand{\ic}[2]{\href{\apraw/research/intrinsic-comparison/#2.md}{\textup{AP-006.#1}}}
+\newcommand{\window}{\ic{2}{geometry-from-prime-power-tests}}
+\newcommand{\xpmod}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/e7ebdaa72f240467377d8855ec8a841a89bf7a31/research/foundations-rebuild/print/adelic-models-from-the-arithmetic-determinant.pdf}{\textup{AP-007.34x5}}}
+\newcommand{\rec}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4af315469802ca0a2641a7f7b450e8c0b6f66dcb/research/foundations-rebuild/print/recovering-the-determinant-from-bounded-presentations.pdf}{\textup{AP-007.34x6}}}
+\newcommand{\archav}{\operatorname{av}_{\sigma}}
+\newcommand{\prc}{\mathbin{\boxtimes}}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\detall}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/65ef5f5b1b8f81c45e96891dbd73a89308557fb7/research/foundations-rebuild/print/one-arithmetic-determinant-over-all-number-fields.pdf}{\textup{AP-007.34x8}}}
+\newcommand{\towerheight}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/49373f4974b66fe8358e26017e793dce4c4f9d29/research/foundations-rebuild/print/one-height-for-the-whole-tower.pdf}{\textup{AP-007.34x8b}}}
+\newcommand{\archplace}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/41660502b818e5cd1fc8a54915f04a3d3f09a2e4/research/foundations-rebuild/print/the-infinite-places-of-the-arithmetic-determinant.pdf}{\textup{AP-007.34x8c}}}
+\newcommand{\mapsdet}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/160ff076296a6cf49b0c7084ea9855f2fc5405dd/research/foundations-rebuild/print/determinants-of-maps-and-complexes-of-arithmetic-relations.pdf}{\textup{AP-007.34x8d}}}
+\newcommand{\finpair}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/886402fcf2d4500ad116ac93e81c54d2733bee8d/research/foundations-rebuild/print/the-finite-place-pairing-and-its-tensor-law.pdf}{\textup{AP-007.34x8e1}}}
+\newcommand{\klurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f742cb08d575966c131c364f75f6a346bf80f0a3/research/foundations-rebuild}
+\newcommand{\kldyn}{\href{\klurl/ap34x8g-dynkin-cut-flag-descent.md}{the Euler team's theorem on three flags}}
+\newcommand{\klhost}{\href{\klurl/ap34x8g-generated-rank-witness.md}{the Euler team's incidence example}}
+\newcommand{\klpair}{\href{\klurl/ap34x8g-two-chain-generated-ranks.md}{the formula for two chains}}
+\newcommand{\klcp}{\href{\klurl/native-or3-split-launch-same-tape.md}{the example at the two primes over $5$}}
+\newcommand{\klH}{\mathcal H}
+\newcommand{\klG}{\mathcal G}
+\newcommand{\klavg}{\operatorname{av}}
+\newcommand{\klop}{\operatorname{op}}
+\newcommand{\klS}{\mathcal S}
+
+\hypersetup{pdftitle={Arithmetic geometry from heights of rational equations},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8g}{Arithmetic geometry from heights\\of rational equations}{Suppose we know one real number for each finite
+system of rational linear equations on the named Gaussian cuts.
+It may be the logarithmic covolume at the identity metric, or
+the regularized unit box height. Either table determines the
+generic ranks over the algebraic closure, up to one field
+automorphism. Once the ranks have been chosen it determines the
+arithmetic determinant and the finite local geometry averaged
+over their stabilizer. This includes every primitive index.
+No index, metric variation or value over a larger field is required
+as input. We characterize exactly when two simultaneous systems
+give the same rational table.}
+
+\paragraph{How can a real number see a prime?}
+If $S$ is a subspace, compare the two lists of rows
+\[
+        (Ax,\ p x),\qquad (Ax,\ x,\ c_1 x,\ldots,c_4 x),
+                     \qquad x\in S ,
+\]
+where $A$ is integral and $\sum c_i^2=p^2-1$. Their squared
+Euclidean lengths agree identically. At $p$ the first list
+can become divisible without $x$ becoming divisible. The second
+cannot. The difference of their heights measures exactly the
+kernel of $A$ on the reduction of $S$. We can use as $S$ the
+graph of another map, including a map with a denominator.
+
+\paragraph{How can rational tests see a number field?}
+Write the equations in a basis over $\Q$. At infinity the list
+of embeddings separates the conjugate systems. Its finite cost
+is governed by one discriminant. Taking tensor powers
+\emph{before} writing in the basis makes this cost negligible
+per factor. When the ranks of the conjugates differ, a further
+choice of equations separates them. We give both estimates.
+
+\paragraph{Scope.}
+The existence theorem is \detall. Here we invert its numerical
+output. We work on the geometry generated by the equations,
+keeping every repeated occurrence of a cut on its original
+sites. These are mathematical proofs.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The data in a question}\label{sec:syntax}
+
+Fix an algebraic closure $\al$ of $\Q$. We recall the setting
+of \xpmod, \exactfam, \towerchange\ and \detall. For this paper
+one may take the properties below as hypotheses.
+
+\paragraph{The labels.}
+Use finitely many sites at a time, with an unlimited supply
+of each size $q\ge1$. On a finite set of sites the letters form
+$\Omega=\prod_j\{1,\ldots,q_j\}$. A frame is a permutation
+of $\Omega$. A profile $P$ assigns real weights $\xi_j$ to the
+coordinates read after applying the inverse permutation.
+At level $u$ its partition remembers the coordinates with
+$\xi_j\ge u$. Identify profiles with the same partitions
+at all levels, extending by zero weights and identity permutations
+as necessary. The cut $U_P(s)$ is the upper step at the real
+threshold $s$ in the Gaussian model. It is a subspace of
+the universal row $M$, whose rank is one. Its rank is
+$\Prob(Z\ge s)$ for $Z$ centered normal of variance
+$\sum_j \xi_j^2\log q_j$, with $Z=0$ at zero variance.
+In particular the full row and zero are available.
+
+\paragraph{The equations.}
+Write $\klS_K$ for the set of finite expressions over a number
+field $K\subset\al$. In $m$ output rows they take the form
+\begin{equation}\label{eq:equations}
+ S=B(D\cap\ker A),\qquad D=\bigoplus_{i=1}^{l}U_{P_i}(s_i),
+ \qquad A\in K^{k\times l},\quad B\in K^{m\times l}.
+\end{equation}
+All $k,l,m$ may vary. Finite sums, intersections, images
+and inverse images are again expressions, by retaining
+the old variables as witnesses and adding equations.
+An expression specifies all its labels and all their sites.
+It uses no prior test of equality between subspaces. Clearing
+denominators separately on $A$ and $B$ leaves the output
+subspace unchanged. One could thus ask just integral questions.
+
+We use $S$ also for the resulting subspace of $M^m$, called
+a generated relation. The rank $r(S)$ is additive on direct
+sums, satisfies rank-nullity for matrices and detects equality
+on inclusions. The subspaces form a modular lattice with sum
+as join and intersection as meet. Its distance is
+\begin{equation}\label{eq:rd}
+              d(S,T)=r(S+T)-r(S\cap T).
+\end{equation}
+Extension of coefficients by inclusion preserves rank.
+An arbitrary field automorphism $g$ acts on the \emph{expressions}
+by conjugating coefficients. Whether $r(gS)=r(S)$ for
+every $S$ is a separate question.
+
+\paragraph{Two operations on rows.}
+A direct sum uses the given sites, even when they coincide.
+For $S$ and $T$ on disjoint sites, $S\prc T$ imposes $S$
+on the columns and $T$ on the rows of an array. This is a
+finite expression. Its rank is $r(S)r(T)$. When necessary
+we first rename sites to disjoint copies, preserving the
+overlaps within each factor. Write $S^n$ for $n$ such factors
+and $S^{\oplus n}$ for $n$ direct summands on the same sites.
+
+\Needspace{8\baselineskip}
+\ntitle{The two scalar tables}\label{sec:two}
+
+\paragraph{Finite places.}
+Write $d_K=[K:\Q]$. Let $v$ be a nonzero prime ideal of
+the ring of integers $\cO_K$, with residue field size $\nf v$.
+Write $\pi$ for a uniformizer in the localization at $v$,
+$\ord_v\pi=1$, and $w_v=\log(\nf v)/d_K$.
+At $v$ write $H$ for the unit row lattice. The primitive
+lattice $\Lambda_v S$ is the saturated part of $S$ in the
+unit rows. Calculations with this notation can be made on
+compatible reductions. The term
+\[
+       (\Lambda_v S)_n=(\Lambda_v S+\pi^n H^m)/\pi^n H^m
+\]
+has length $n r(S)$. Length $\ell$ is real valued, normalized
+by $\ell(H/\pi H)=1$. On subobjects in one bounded interval it is
+strict on inclusions and modular. Purity gives
+$\Lambda_v S\cap\pi^j H^m=\pi^j\Lambda_v S$ for integers
+$j\ge0$. We use these rules also for saturated graphs. The
+subspace cut out by equations is taken before reduction.
+
+For an integral matrix $A$ on $S$ put
+\begin{align}
+ i_{v,n}(A,S)&=n r(AS)-\ell\big((A\Lambda_v S)_n\big),
+           & i_v(A,S)&=\lim_{n\to\infty}i_{v,n}(A,S),\label{eq:caps}\\
+ I_K(A,S)&=\sum_v w_v i_v(A,S).
+                                      &&\label{eq:index}
+\end{align}
+The limit increases to the length of the primitive target
+modulo the actual image. All these indices are finite for
+generated relations. For $A$ over $K$ take $b\in\Z_{>0}$
+with $bA$ integral and subtract $r(AS)\ord_v b$ from the
+local index of $bA$ and $r(AS)\log b$ from its weighted sum.
+The results are independent of $b$. We use the same local rule
+for a matrix integral just at $v$. The global $I_K$ is unchanged
+by field extension. We return to the local rule in
+Section~\ref{sec:ram}.
+
+\paragraph{Metrics and sign.}
+A precision $P$ on $m$ rows consists of positive definite
+Hermitian $m$ by $m$ matrices $P_\sigma$ at the embeddings
+$\sigma:K\to\C$, real at real embeddings and conjugate at
+conjugate embeddings. It gives squared norm $x^* P_\sigma x$.
+The corresponding covariance is $P^{-1}$. Write
+\[
+    F_K(S,P)=f_K(S,P^{-1}),\qquad f_{K,0}(S)=F_K(S,I),
+\]
+where $f$ is a simultaneous log covolume as in
+\detall, Theorem 1. Its negative is the arithmetic degree.
+A pair $X=(S,P)$ is called a state, with $r_X=r(S)$.
+Take block precisions on sums and tensor precisions on fresh
+products, abbreviated $XY$. We use
+\begin{align}
+ F_K(XY)&=r_YF_K(X)+r_X F_K(Y), \label{eq:leib}\\
+ F_K(S,C^*PC)&=F_K(CS,P)+ I_K(C,S)
+                       &&(C\text{ of full column rank}).\label{eq:full}
+\end{align}
+Here $\sigma C$ acts at $\sigma$. We allow tall matrices in
+\eqref{eq:full}, by \detall, Section 14, or
+\mapsdet, Section 2. There is additivity on direct sums and
+invariance under extension, repeating each metric at the
+embeddings above it. For $P\preceq P'$ the increment lies
+between zero and $\tfrac12\archav\log(\det P'_\sigma/\det P_\sigma)$,
+where $\archav$ averages over all $d_K$ embeddings. Scaling
+$P_\sigma$ by $c_\sigma^2$ adds
+$r(S)\archav\log c_\sigma$ for positive scalar data $c$.
+In particular
+\begin{equation}\label{eq:squeeze}
+ e^{-2u}P\preceq P'\preceq e^{2u}P
+ \quad\Longrightarrow\quad
+ |F_K(S,P')-F_K(S,P)|\le u r(S).
+\end{equation}
+All matrix comparisons are in the positive semidefinite order.
+
+\paragraph{The other table.}
+The unit box requires each coordinate to have absolute value
+at most one at each embedding. A covariance $G$ fits the box
+if every diagonal entry is at most one. For $r=r(S)>0$ set
+\begin{equation}\label{eq:box}
+ b_K(S)=\lim_{n\to\infty}
+      \frac{\inf_{G\ \mathrm{fitting}} f_K(S^n,G)}
+           {n r^{n-1}} .
+\end{equation}
+Use zero at rank zero for both tables. This is the regularized
+box height of \rec\ and \towerheight. The infimum at $n=1$
+can be a different quantity. No truncation of the real number
+in \eqref{eq:box} is made.
+
+\Needspace{8\baselineskip}
+\ntitle{Reconstruction and uniqueness}\label{sec:theorem}
+
+Let $\klG=\Aut(\al/\Q)$, with its profinite topology. It acts
+on the names of the equations, leaving sites and cuts alone.
+For $g\in\klG$ transport $K$ to $gK$, $v$ to $gv$, and a
+precision $P$ to the precision $gP$ given by
+\[
+           (gP)_\tau=P_{\tau\circ g|_K},\qquad \tau:gK\to\C.
+\]
+Only the coefficients of equations are subjected to $g$.
+We never apply a discontinuous field automorphism to an
+entry of a Hermitian metric. Define the closed subgroup
+\begin{equation}\label{eq:stabilizer}
+ \klH=\{g\in\klG:r(gS)=r(S)\text{ for every }K
+                               \text{ and }S\in\klS_K\}.
+\end{equation}
+Each separate condition depends on the restriction to a
+finite field extension. A mean over $\klH$ uses normalized
+Haar measure. Here it is always a uniform finite average
+on taking restrictions to a suitable finite Galois field.
+
+\begin{theorem}\label{th:main}
+Suppose a simultaneous system as above is given only by its
+table on $\klS_\Q$, either $f_{\Q,0}$ or $b_\Q$, with the
+choice of convention specified.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The table determines the complete rank function on
+$\bigcup_K\klS_K$ up to one element of $\klG$ acting on
+all the coefficients together. This includes all joint
+ranks on shared sites.
+\item Fix one such rank function. The table determines
+\begin{align}
+  \overline F_K(S,P)&=\klavg_{h\in\klH}F_{hK}(hS,hP),\label{eq:fbar}\\
+  \bar i_{K,v}(A,S)&=\klavg_{h\in\klH}i_{hv}(hA,hS),
+                                                        \label{eq:ibar}
+\end{align}
+all the corresponding capped lengths, and the averaged
+volumes of bounded local expressions generated by the
+primitive terms, matrices and valuation shifts. The latter
+determine a metric lattice in all arities, including its
+completion, with the named operations. The rank and
+averaged data satisfy the determinant, product and
+field extension laws on these expressions.
+\item Two systems give the same rational table if and only
+if one can align their rank functions by a single field
+automorphism so that their functions \eqref{eq:fbar} agree.
+Equality for either rational table implies equality for
+the other. At a fixed rank function the part invariant
+under $\klH$ is unique.
+\end{enumerate}
+\end{theorem}
+
+The average is conditional on \emph{all} the ranks. If the
+rank function is invariant under every coefficient automorphism
+we get the usual full Galois mean. If its stabilizer is
+trivial the only choice is an initial conjugacy. At no point
+do we assume that one of these two extremes occurs.
+
+The determination is mathematical, with limits of real
+numbers allowed. In particular we give no decision algorithm
+for equality of arbitrary real ranks, or for when the finite
+images of \eqref{eq:stabilizer} have stabilized.
+
+\Needspace{8\baselineskip}
+\ntitle{A test at one finite place}\label{sec:graph}
+
+We first work over one field $K$. Write $\gamma$ for either
+scalar table on \emph{all} of $\klS_K$. For $S$ in $m$ rows
+put $Jx=(x,2x)$. Then
+\begin{equation}\label{eq:ranktest}
+ \gamma(JS)-\gamma(S)=
+     \begin{cases}
+       \tfrac12 r(S)\log5,&\gamma=f_{K,0},\\
+       r(S)\log2,&\gamma=b_K .
+     \end{cases}
+\end{equation}
+Indeed $J$ has an integral left inverse, hence index zero.
+Its Gram matrix is $5I$. Pulling the unit box back by $J$
+scales the bound to $1/2$. For the second assertion we use
+the full column restriction rule of \towerheight, Section 1.
+For such a matrix $C$, the sum $b_K(CS)+I_K(C,S)$ is the
+regularized value for the bounds $|(\sigma Cx)_i|\le1$
+on $S$. A row redundant by a scalar factor of modulus at
+most one may be dropped, also on all tensor powers of
+the bounds. Equations \eqref{eq:ranktest} and \eqref{eq:rd}
+now recover the equality relation.
+
+For integral $A$ on $m$ rows define, for $n\ge1$,
+\begin{equation}\label{eq:k}
+ k_{v,n}(A,S)=n r(S)-\ell\big((A\Lambda_v S)_n\big).
+\end{equation}
+This is the kernel length at depth $n$, including any
+kernel present in characteristic zero. It gives
+\[
+  i_{v,n}(A,S)=k_{v,n}(A,S)-n r(S\cap\ker A).
+\]
+
+\begin{proposition}\label{prop:test}
+For either convention two values on full column images of
+$S$ give $w_v k_{v,n}(A,S)$ by subtraction.
+\end{proposition}
+
+\begin{proof}
+Let $p$ be the rational prime below $v$. Choose generators
+$c_j$ of the ideal $v^n$ as a list in $\cO_K$, and include
+$p^n$, which belongs to that ideal. Form the block column
+\[
+              C=\begin{pmatrix}A\\ c_1 I\\ \vdots\\ c_l I\end{pmatrix}.
+\]
+It has a scalar block invertible locally at every prime
+other than $v$, so there is no index there. At $v$ the
+scalar blocks impose exactly divisibility by $\pi^n$.
+More precisely, at depth $t\ge n$ a vector in the kernel
+of $C$ on $(\Lambda_v S)_t$ must be divisible by $\pi^{t-n}$.
+By purity write it $\pi^{t-n}y$ with $y$ in $(\Lambda_v S)_n$.
+The remaining condition is $Ay=0$ at depth $n$. Thus the
+kernel length is $k_{v,n}(A,S)$ for every such $t$. As $C$
+is injective on the generic rows, \eqref{eq:caps} gives
+\begin{equation}\label{eq:oneprime}
+                      I_K(C,S)=w_v k_{v,n}(A,S).
+\end{equation}
+
+For $b_K$ append $I$ as a final block, obtaining $C'$. This
+does not tighten any of the row bounds because of the block
+$p^n I$. For $f_{K,0}$ instead replace that block by $I$
+and the four blocks $a_i I$, where
+$\sum_{i=1}^4 a_i^2=p^{2n}-1$. The integers $a_i$ exist
+by the four-square theorem. This time $(C')^*C'=C^*C$
+at every embedding. In both cases the new index is zero.
+By restriction to the columns,
+\begin{equation}\label{eq:read}
+                  \gamma(C'S)-\gamma(CS)=w_v k_{v,n}(A,S).
+\end{equation}
+\end{proof}
+
+Multiplication by a $v$-unit clearing other denominators
+handles a matrix integral at $v$. Thus the right side of
+\eqref{eq:index} is recovered by limits and summation.
+For a rational matrix or, more generally, a matrix over $K$,
+one now uses the signed correction after \eqref{eq:index}.
+
+\begin{example}
+Over $\Q$ take a cut of rank $1/2$, $A=6$, $p=2$, and
+$n=1$. The two Euclidean lists can be $(6,2)$ and
+$(6,1,1,1,1)$, acting on that same cut. Both have squared
+coefficient norm $40$. The difference in the order of
+\eqref{eq:read} is $\tfrac12\log 2$. At depth three it
+is still $\tfrac12\log2$, whereas $A=0$ gives
+$\tfrac32\log2$ at that depth. Subtracting the generic
+kernel term gives zero primitive index for the zero map.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{First reductions of varying graphs}\label{sec:reduce}
+
+There is a useful economy in Proposition~\ref{prop:test}.
+Only depth one is needed if the equations themselves may
+vary. Take a matrix $A$ integral at $v$ and write $m,l$ for
+its input and output sizes. For $j\ge0$ use the graph
+\[
+        G_j=\{(x,\pi^{-j}Ax):x\in S\}\subseteq M^{m+l},
+                    \qquad P(x,y)=y .
+\]
+This is an expression over $K$, since the uniformizer may
+be taken in $K$. Write $k_{v,0}=0$.
+
+\begin{proposition}\label{prop:layer}
+For $j\ge0$,
+\begin{equation}\label{eq:onelayer}
+    k_{v,j+1}(A,S)-k_{v,j}(A,S)=k_{v,1}(P,G_j).
+\end{equation}
+In particular the ranks and first reduction kernel lengths
+on the changing graphs give all the indices on the original
+system.
+\end{proposition}
+
+\begin{proof}
+Put $Y=A\Lambda_v S$. Projection of the primitive graph
+onto the output, followed by reduction to depth one, gives
+the reduction of $\pi^{-j}(Y\cap\pi^j H^l)$. Indeed the allowed
+inputs are \emph{precisely} the integral inputs whose image
+is divisible by $\pi^j$. The length of that projected
+reduction is
+\[
+ \ell\big((Y\cap\pi^j H^l)/(Y\cap\pi^{j+1} H^l)\big)
+             =\ell(Y_{j+1})-\ell(Y_j).
+\]
+Here $Y_j=(Y+\pi^j H^l)/\pi^j H^l$. To phrase this in primitive rays, impose
+$Ax=\pi^j y$ modulo $\pi^b$ on $(\Lambda_v S)_b$ and
+the full $y$ rows. At every $b\ge j+1$ the projected
+$y$ term modulo $\pi$ is the same. In fact it uses only
+$Ax$ modulo $\pi^{j+1}$, and the inputs lift to depth $b$.
+For the primitive graph take the decreasing limit of the
+joint answers reduced to depth one. This is the closed
+kernel calculation of \window, Sections 3--4, or
+\towerchange, Sections 3--5. Projection commutes with the
+limit by contraction in the length distance. The displayed
+length therefore holds for the primitive graph itself.
+Subtract from $r(G_j)=r(S)$.
+\end{proof}
+
+For two primitive terms in the same rows the length of their
+intersection at depth one is
+$k_{v,1}([I\ {-I}],S\oplus T)$, by the diagonal map.
+Thus \eqref{eq:onelayer} may also be read as an intersection
+with the first coordinate block.
+
+\paragraph{Why the graph must change.}
+At a prime $p$ compare multiplication by $p$ and by $p^2$
+on a full row. The original maps have identical first reductions.
+After division by $p$ the output on the first new graph has
+full first reduction, and the other has zero first reduction.
+The old first reduction of the input-output pair alone has
+no operation giving that answer. Our hypothesis allows new
+equations, including the division with its divisibility
+condition.
+
+\Needspace{8\baselineskip}
+\ntitle{All bounded expressions at integer depths}\label{sec:lattices}
+
+Here is the local geometry included in the theorem.
+In $m$ rows write $\pi^u H^m$ for the ball of depth $u$.
+An integer power has its usual meaning. A real depth uses
+the continuous shift of the valuation lattice. A bounded
+lattice lies between $\pi^N H^m$ and $\pi^{-N}H^m$ for
+some integer $N>0$. Its volume is length relative to $H^m$,
+with the sign making the larger lattice have the larger
+volume. For example $\vol(\pi^u H^m)=-mu$. One computes
+a difference of volumes by reducing both lattices modulo
+a common lower bound and subtracting lengths.
+
+Begin with balls and the terms $\Lambda_v S+\pi^t H^m$
+for $t\ge0$. Use shifts, direct sums and the operations
+\begin{equation}\label{eq:locops}
+           (X,Y)\longmapsto AX+Y,\qquad
+           (X,Y)\longmapsto X\cap A^{-1}Y
+\end{equation}
+for compatible arities and matrices over $K$. These include
+joins and meets. Each expression is bounded. For instance
+in the second operation a sufficiently deep ball in $X$
+maps inside a lower bound for $Y$.
+In this section all depths and shifts are integers.
+
+\begin{lemma}\label{lem:image}
+For every such expression $L$ one can construct a generated
+relation $Z$, two matrices $A,B$ integral at $v$ and integers
+$s\ge0$, $N>s$ such that
+\begin{equation}\label{eq:localvol}
+ \vol L=k_{v,N}(A,Z)
+               -k_{v,N}\left(\binom AB,Z\right)-(N-s)m.
+\end{equation}
+In particular two kernel lengths at \emph{finite} depth
+suffice. The construction commutes with simultaneous
+transport of the coefficients and the place.
+\end{lemma}
+
+\begin{proof}
+First write $L$ as the set of outputs $Cx$ subject to
+\begin{equation}\label{eq:cong}
+      x\in\Lambda_v Z,\qquad A_i x\in\pi^{h_i}H^{l_i}
+                                  \quad(1\le i\le b),
+\end{equation}
+where $Z$ is a direct sum of generated relations, $C$ may
+have denominators and the $A_i$ are integral at $v$.
+One can clear a denominator by multiplying a whole condition
+by a power of $\pi$ and increasing its $h_i$ by that power.
+We may therefore take all $h_i$ nonnegative.
+
+For the initial term take $Z=S\oplus M^m$, $C=[I\ \pi^t I]$
+and no conditions. A ball needs just the second block.
+A shift changes $C$ by a scalar factor. Direct sums and
+$DX+Y$ use both lists of variables and the obvious block
+or sum matrix on the outputs. For $X\cap D^{-1}Y$ take
+both lists again. With $\pi^u H$ contained in $Y$, impose
+the single additional congruence
+\[
+             DC_X x-C_Y y\in\pi^u H
+\]
+and keep the output $C_X x$. Indeed the condition that
+$DC_X x$ belong to $Y+\pi^u H$ is exactly membership in $Y$.
+In particular no exact equality of lifts at unbounded
+depth is required in this construction.
+
+Choose $s\ge0$ so $B=\pi^s C$ is integral at $v$. Choose
+$N>s$ large enough that $\pi^N H^m\subseteq\pi^s L$ and
+$N\ge\max_i h_i$, ignoring an empty list. Stack the blocks
+$\pi^{N-h_i} A_i$ into $A$. Modulo $\pi^N$ the conditions
+say $Ax=0$. All variables now range in $(\Lambda_v Z)_N$.
+This is also a proof using only reduction terms: the maps
+on the scaled variables are integral, and reduction from
+greater depth is onto each input term. Every higher lift
+of a term satisfying the congruences still satisfies them.
+The image under $B$ of that kernel has length equal to
+the difference of the two kernel lengths in
+\eqref{eq:localvol}, by projection. It is the reduction of
+$\pi^s L$ modulo $\pi^N H^m$. To recover $\vol L$ subtract
+$Nm$ and add $sm$.
+\end{proof}
+
+The volume of a join minus the volume of the meet is the
+lattice distance. Thus equality, order and distance among
+these expressions are recovered as well. This assertion
+does not identify the whole ambient module at a place with
+a list of real numbers.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering every metric}\label{sec:metrics}
+
+There are two different inversions at infinity. The first
+requires no tensor powers.
+
+\begin{proposition}\label{prop:metric}
+At a fixed field $K$ either table determines $F_K(S,P)$
+at every precision on every generated relation.
+\end{proposition}
+
+\begin{proof}
+Suppose first we know $f_{K,0}$. Choose integral square
+matrices $B_l$ of size $m$ such that
+\[
+           \sigma B_l=l P_\sigma^{1/2}+O_K(1)
+                                  \qquad(l=1,2,\ldots).
+\]
+Here and below the size is fixed. For each entry expand
+the target tuple in an integral basis of $\cO_K$ with real
+coefficients and round these coefficients to integers.
+The basis spans the real vector space of conjugate tuples,
+so the errors are uniformly bounded. With $C_l=\binom{I}{B_l}$
+one obtains
+\begin{equation}\label{eq:round}
+    F_K(S,P)=\lim_{l\to\infty}
+                \big(f_{K,0}(C_l S)-r(S)\log l\big).
+\end{equation}
+Indeed the index is zero. After scaling, the precision
+is $(I+B_l^*B_l)/l^2=P+O_{K,P}(1/l)$.
+The error in \eqref{eq:round} is $O_{K,P}(r(S)/l)$
+by \eqref{eq:squeeze}.
+
+Suppose now that we know $b_K$. The case $r=r(S)=0$ is
+settled. In the other cases take the full column matrices
+$A_n$ of \rec, Theorem 11, for the single constraint with
+form $P$. They use only the field and the precision. Put
+$D_m(n)=\binom{n+m^2-1}{m^2-1}$. The inverse estimate is
+\begin{equation}\label{eq:oldinverse}
+ 0\le \frac{F_K(S,P)}r
+  -\frac{b_K(A_n S^n)+I_K(A_n,S^n)}{n r^n}
+       \le \frac{\log(6\sqrt2\,nD_m(n)^2)}n .
+\end{equation}
+The index here is already known by Proposition~\ref{prop:test}.
+There is also a way to remove it \emph{at each $n$}, without
+summing even one series over primes.
+Choose a positive integer $c$ clearing the denominators of $A_n$ and so large that
+\[
+        \|x\|_\infty\le c\|(\sigma A_n)x\|_\infty
+                              \quad\text{for all }\sigma,x .
+\]
+This is possible by injectivity at each embedding. For
+$B=\binom{c A_n}{I}$ we have
+\begin{equation}\label{eq:boxedgraph}
+ b_K(A_n S^n)+I_K(A_n,S^n)=b_K(B S^n)-r^n\log c .
+\end{equation}
+For clarity, choose $c$ so that every row of a left inverse
+of $\sigma A_n$ has sum of absolute values at most $c$.
+Then each additional coordinate constraint is implied by
+the scaled rows by a linear combination with sum of absolute
+coefficients at most one. This remains true for all products
+of rows on fresh powers by multiplying the combinations.
+Hence the fitting infima agree and so do the regularized values.
+The integral left inverse of $B$ gives zero index, and the
+scalar block scaling gives the displayed correction.
+Letting $n$ increase in \eqref{eq:oldinverse} proves the assertion.
+\end{proof}
+
+Conversely the recovered $F_K$ determines $b_K$ by
+\eqref{eq:box}. Equations \eqref{eq:ranktest}, \eqref{eq:read},
+\eqref{eq:round} and \eqref{eq:boxedgraph} are linear in the
+respective scalar data, with limits taken at common ranks.
+Section~\ref{sec:scope} proves directly that passing back to
+$b_K$ also preserves finite convex combinations at common ranks.
+
+\Needspace{8\baselineskip}
+\ntitle{The price of writing in a rational basis}\label{sec:trace}
+
+Now we use only the table over $\Q$. Fix a number field
+$K$ of degree $d$ and an integral basis $\omega_1,\ldots,\omega_d$.
+For $a\in K$ write $[a]$ for its rational multiplication
+matrix in that basis, with the images of the basis vectors
+in the columns. For $S$ in \eqref{eq:equations} replace
+each matrix entry $a$ by $[a]$ and each input cut by $d$
+copies of itself on the same sites. Call the resulting
+rational expression $R_K S$, or $RS$. This is restriction
+of scalars on the equations.
+
+Let $N\subset\al$ be a finite Galois field containing $K$.
+For $\sigma:K\to N$ write $S^\sigma$ for the expression
+with coefficients transported by $\sigma$, then extended
+to $N$. Put $C=(\sigma\omega_j)_{\sigma,j}$.
+We order rows so that $C_m=C\otimes I_m$ acts on the $d$
+groups of $m$ output rows. This may involve a fixed row
+permutation in the definition of $R$.
+\begin{equation}\label{eq:split}
+      C_m(RS)_N=\bigoplus_{\sigma:K\to N}S^\sigma,\qquad
+      r(RS)=\sum_\sigma r(S^\sigma).
+\end{equation}
+In fact $C[a]=\diag(\sigma a) C$. The transformation on each
+input is invertible on the $d$ identical copies of the given
+cut. It diagonalizes the equations and the output map
+\emph{together}. This proves \eqref{eq:split} even when the
+expression has auxiliary variables.
+
+Use the same construction at infinity, with rows of
+$C_\infty$ indexed by the complex embeddings of $K$. Write
+\[
+ P^R=(C_\infty\otimes I_m)^*
+       \left(\bigoplus_{\iota:K\to\C}P_\iota\right)
+                                (C_\infty\otimes I_m).
+\]
+It is real by the conjugate convention and positive definite.
+It is the matrix of the sum of the given squared norms after
+expanding the inputs in the chosen basis. At an embedding
+$\tau:N\to\C$ the precision on $S^\sigma$ is
+$P_{\tau\sigma}$. Denote the resulting state over $N$ by
+$X^\sigma$, and write $RX=(RS,P^R)$.
+
+\begin{proposition}\label{prop:trace}
+Let $D_K=|\operatorname{disc}K|$ and put
+$J_K(S)=I_N(C_m,(RS)_N)$. Then
+\begin{align}
+ F_\Q(RX)&=\sum_\sigma F_N(X^\sigma)+J_K(S),
+                                            \label{eq:exacttrace}\\
+        0&\le J_K(S)\le \tfrac12 r(RS)\log D_K.
+                                            \label{eq:disc}
+\end{align}
+For identity metrics there is a constant $c_K$, depending
+only on the field and the chosen basis, such that
+\begin{equation}\label{eq:trace0}
+ \left| f_{\Q,0}(RS)-\sum_\sigma f_{N,0}(S^\sigma)\right|
+                             \le c_K r(RS).
+\end{equation}
+All these bounds are independent of the number of rows
+and of the equations.
+\end{proposition}
+
+\begin{proof}
+At every $\tau$ the pullback of the sum precision by
+$\tau C_m$ is $P^R$, since $\sigma\mapsto\tau\sigma$
+lists all complex embeddings exactly once. Apply
+\eqref{eq:full}, \eqref{eq:split} and field extension.
+
+For the estimate put $\delta=\det C$. Both $C_m$ and
+$(\operatorname{adj} C)\otimes I_m$ are integral and their
+product is $\delta I_{dm}$. The indices add under composition
+of injections, by the length formula or \mapsdet, Section 5.
+Each is nonnegative. The scalar index is
+$r(RS)\log D_K/2$ since $\delta^2=\operatorname{disc}K$.
+This proves \eqref{eq:disc}. At identity the trace precision
+is $(C_\infty^*C_\infty)\otimes I_m$. By \eqref{eq:squeeze}
+one can take
+\[
+       c_K=\tfrac12\left(\log D_K+
+              \|\log(C_\infty^*C_\infty)\|_{\klop}\right).
+\]
+Here the logarithm is taken on the positive eigenvalues
+and the norm is the largest absolute eigenvalue.
+\end{proof}
+
+\begin{example}
+For $K=\Q(i)$ and basis $1,i$, the trace precision at identity
+is $2I$. On a full row the splitting matrix has index $\log 2$
+by the ordinary determinant formula. For a general relation
+the upper bound suffices. We never replace its primitive
+lattice by a free module over a tensor product of integer rings.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the orbit of ranks}\label{sec:orbit}
+
+Take $K/\Q$ Galois for the moment, $G=\Aut(K/\Q)$ and
+$d=|G|$. Let $\rho$ denote $r$ on $\klS_K$. For $g\in G$
+write $\rho_g(S)=r(gS)$ and put
+\[
+             H_K=\{g\in G:\rho_g=\rho\}.
+\]
+This finite group may be larger than the image of
+$\klH$ on $K$.
+
+\begin{lemma}\label{lem:orbit}
+The rational rank table determines the multiset
+$(\rho_g)_{g\in G}$ of functions, including all correlations
+between their values on different systems. The possible
+choices on $\al$ form one orbit.
+\end{lemma}
+
+\begin{proof}
+For any list $S_1,\ldots,S_s$ and integers $n_i\ge0$,
+\begin{equation}\label{eq:moments}
+ \frac1d r\left(R\left(\prod_i S_i^{n_i}\right)\right)
+             =\frac1d\sum_{g\in G}\prod_i \rho_g(S_i)^{n_i}.
+\end{equation}
+The product inside $R$ is on fresh sites, with the full
+single row as the empty product. The equations within each
+$S_i$ are copied intact. The identity follows from
+\eqref{eq:split} and the rank product law. In particular
+all mixed moments of this finite multiset are known.
+
+For two finite candidate lists of vectors choose a real linear
+form separating the distinct vectors in their union. Interpolation
+in its value recovers the multiplicity of each vector from
+the moments. Thus the lists coincide. The same argument
+for functions uses a finite list of arguments separating the
+distinct functions in the union. This proves the first assertion.
+
+If two absolute rank functions give the same rational table,
+for every finite Galois $K$ some element of $\klG$ aligns
+them on $\klS_K$. The set of such elements is closed and
+nonempty. A compositum handles any finite collection of these
+conditions. Compactness of $\klG$ gives one element satisfying
+all of them. Conversely the rational ranks are fixed by a
+common conjugation.
+\end{proof}
+
+\paragraph{A test for invariance.}
+For a single expression $S$ the difference
+\begin{equation}\label{eq:variance}
+       \frac1d r(R(S^2))-\left(\frac1d r(RS)\right)^2
+\end{equation}
+is the variance of the conjugate ranks. Their equality is
+therefore detectable without guessing which geometric
+symmetries the initial construction has.
+
+\begin{lemma}\label{lem:expose}
+For each chosen $\rho$ there is an expression $A$ over $K$
+whose ranks on all conjugates are positive and such that
+\begin{equation}\label{eq:max}
+          r(gA)<a:=r(A) \quad(g\notin H_K).
+\end{equation}
+It can be taken fixed by $H_K$ up to permutation of summands.
+\end{lemma}
+
+\begin{proof}
+Choose a finite list of expressions separating the distinct
+$\rho_g$. Include all its translates by $G$, with multiplicity.
+Then the vectors of ranks for the different functions have
+one common Euclidean norm: the group permutes the entries.
+If there is more than one function, the vector for $\rho$
+has strictly larger inner product with itself than with any
+of the other vectors. The strict inequalities persist on
+replacing the coefficients of this linear functional by nearby
+positive rationals. Clear denominators and form a direct sum
+with these positive integral multiplicities. Adjoin a full
+row for positivity. Finally sum all its translates by $H_K$.
+Right multiplication by a member of $H_K$ cannot bring a
+nonmember into $H_K$, so all the strict inequalities persist.
+With a single function use the full row.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Separating conjugate determinants}\label{sec:separate}
+
+Keep the finite Galois field $K$ and the function $\rho$
+chosen from its orbit. For a state $X$ over $K$ set
+\[
+           F_K^{H_K}(X)=\frac{1}{|H_K|}\sum_{h\in H_K} F_K(hX).
+\]
+
+\begin{theorem}\label{th:exposure}
+The rational table determines $F_K^{H_K}$ using just limits
+over powers and a subtraction. At identity one may use
+only identity metrics over $\Q$. In particular no indices
+over $K$ have to be known to perform this step.
+\end{theorem}
+
+\begin{proof}
+Suppose $U$ is a state with positive conjugate ranks, with
+largest rank $a$ precisely on $H_K$. Write $a_g=r(gU)$.
+By \eqref{eq:exacttrace} and \eqref{eq:leib},
+\begin{align}
+  \frac{F_\Q(R(U^n))}{|H_K| n a^{n-1}}
+      &= F_K^{H_K}(U)+
+      \frac1{|H_K|}\sum_{g\notin H_K}
+             (a_g/a)^{n-1} F_K(gU)+E_n, \label{eq:isolate}\\
+  0\le E_n &\le
+        \frac{\log D_K}{2 |H_K| n a^{n-1}}\sum_g a_g^n .
+                                                      \label{eq:rate}
+\end{align}
+The terms away from $H_K$ decay exponentially. The bound
+on $E_n$ is at most $d a\log D_K/(2 |H_K| n)$. When $U$
+has identity precision one may replace the numerator by the
+rational identity value on the underlying expression $R(U^n)$.
+By \eqref{eq:trace0} the same limit holds, with $c_K$ replacing
+$\log D_K/2$ in the bound on $|E_n|$.
+
+Let $A$ be as in Lemma~\ref{lem:expose}, at the identity
+metric. For any state $X$ choose a positive integer $k$ so
+large that
+\[
+       k(r(A)-r(gA))>r(gX)-r(X)\qquad(g\notin H_K).
+\]
+The two states $A$ and $A^{\oplus k}\oplus X$ both qualify
+for \eqref{eq:isolate}. Subtract $k$ times the first limit
+from the second. This gives $F_K^{H_K}(X)$ by additivity,
+including when $r(X)=0$. Everything on the rational side is
+known by Sections~\ref{sec:graph} and \ref{sec:metrics}.
+\end{proof}
+
+\paragraph{A useful direct estimate.}
+If the conjugate ranks of a state $X$ are all equal to $r>0$,
+we obtain the mean over \emph{all} $G$ directly:
+\begin{equation}\label{eq:plain}
+ 0\le
+ \frac{F_\Q(R(X^n))}{d n r^{n-1}}-\frac1d\sum_g F_K(gX)
+                    \le\frac{r\log D_K}{2n}.
+\end{equation}
+This holds even if other expressions have unequal ranks.
+For a nonnormal $K$, sum instead over all the embeddings
+into a normal closure, using \eqref{eq:exacttrace}.
+In particular the bound is independent of the metric, even
+on the exponentially large row space of a power. Restricting
+each factor to $\Q$ separately would charge a discriminant
+at \emph{each} factor and mix unrelated choices of embeddings.
+
+\Needspace{8\baselineskip}
+\ntitle{One subgroup for the entire tower}\label{sec:subgroup}
+
+For a fixed finite Galois $K$ take finite Galois overfields
+$L$. The groups $H_L$ restrict to subgroups of $H_K$,
+with images decreasing under enlargement. Let $J(K)$ denote
+the intersection of these images in $\Aut(K/\Q)$.
+
+\begin{lemma}\label{lem:stable}
+We have $J(K)=\klH|_K$. For every sufficiently large
+finite Galois $L$ containing $K$ the image of $H_L$ in
+$\Aut(K/\Q)$ is $J(K)$.
+\end{lemma}
+
+\begin{proof}
+Every restriction of $\klH$ belongs to the intersection.
+If $g\in J(K)$ then for each $L$ there is an element
+of $\klG$ lifting $g$ and preserving all the ranks over $L$.
+These are closed conditions. Compactness, using composita,
+gives an element preserving all ranks over $\al$. For the
+last assertion, exclude each element outside $J(K)$ at some
+finite stage and take the compositum of those finitely many
+fields.
+\end{proof}
+
+For a state $X$ over $K$ the value
+$F_L^{H_L}(X_L)$ is the mean of $F_K(gX)$ over the image
+of $H_L$ on $K$, since the metrics are repeated and all
+fibers of a homomorphism have equal size. Thus
+\begin{equation}\label{eq:eventually}
+       \overline F_K(X)=\lim_{L\supset K} F_L^{H_L}(X_L),
+\end{equation}
+where the values are eventually constant. For an arbitrary
+$K$ first extend the state to a finite Galois field. The
+same formula holds, with the left side as in \eqref{eq:fbar}.
+Consequently it is essential to retain the joint rank
+information in \eqref{eq:moments}. An ambiguity over one
+small field may disappear when a larger field is tested.
+
+\paragraph{Finite data at the same stabilizer.}
+Apply Proposition~\ref{prop:test} at $K$ in the identity
+metric with $\gamma(S)=\overline F_K(S,I)$. For every
+$h\in\klH$ the transported list generates $(hv)^n$.
+The integer blocks in the replacement are unchanged, and
+$w_{hv}=w_v$. Thus \eqref{eq:read} gives precisely the
+mean of $k_{hv,n}(hA,hS)$. The kernel rank subtracted from
+it is common. Taking limits gives \eqref{eq:ibar}. All
+averages here are finite on the images of $\klH$ on a
+normal closure of $K$. Summing the nonnegative indices,
+then clearing denominators, yields
+\begin{equation}\label{eq:meanI}
+  \overline I_K(A,S)=\sum_v w_v\bar i_{K,v}(A,S)
+                         =\klavg_{h\in\klH} I_{hK}(hA,hS).
+\end{equation}
+The formulas of Lemma~\ref{lem:image} similarly give the
+average volume of every bounded expression at integer depths.
+We do not take a separate orbit of possible answers for
+each equation.
+
+\Needspace{8\baselineskip}
+\ntitle{Real depths and individual branches}\label{sec:ram}
+
+For an extension $L/K$, a finite place $v$ over $p$ and a
+place $w$ of $L$ above $v$, put
+\[
+ e_v=\ord_v p,\qquad
+ \epsilon_{w/v}=e_w/e_v,\qquad
+ \alpha_{w/v}=\frac{[L_w:K_v]}{[L:K]}.
+\]
+Here $K_v,L_w$ are completions. We have
+$\sum_{w\mid v}\alpha_{w/v}=1$ and
+$w_w=w_v\alpha_{w/v}/\epsilon_{w/v}$.
+For a local expression $E$ at $v$ write $E^w$ for the
+expression with coefficients included into $L$ and all
+valuation depths and shifts multiplied by $\epsilon_{w/v}$.
+
+\begin{proposition}\label{prop:branches}
+For the means over $\klH$ one has
+\begin{align}
+  \overline{\vol}_{K,v}(E)&=
+   \sum_{w\mid v}\frac{\alpha_{w/v}}{\epsilon_{w/v}}\,
+                          \overline{\vol}_{L,w}(E^w),\label{eq:branch}\\
+  \bar i_{K,v}(A,S)&=
+   \sum_{w\mid v}\frac{\alpha_{w/v}}{\epsilon_{w/v}}\,
+                         \bar i_{L,w}(A,S_L).             \label{eq:branchi}
+\end{align}
+These identities and the integer calculations determine
+$\overline{\vol}$ on the expressions of
+Section~\ref{sec:lattices} with arbitrary real shifts and
+depths.
+\end{proposition}
+
+\begin{proof}
+Before averaging, \eqref{eq:branch} is the splitting and
+primitive extension theorem of \towerchange, Sections 1--5.
+For \eqref{eq:branchi} use the same theorem on the capped
+deficits at depths $n$ and $\epsilon_{w/v}n$. Then take
+increasing limits and clear denominators. Applying $h$
+permutes the list of branches, carrying $L/K$ to $hL/hK$
+and preserving all the displayed weights. This proves both
+formulas on averaging.
+
+Given rational depths and shifts in a finite expression,
+choose a common positive denominator $b$. Adjoin a root
+of $z^b-\pi$ to $K$. This polynomial is Eisenstein at $v$,
+so there is a single branch, of relative ramification
+index $b$ and weight $\alpha=1$. All the depths upstairs
+are integral. Evaluate there and divide the volume by $b$.
+For real parameters approximate by rationals. A change of
+shift by $u$ on $m$ rows has distance $m|u|$ by nesting.
+The same is an upper bound for a change of ball depth,
+including in a primitive term with the ball adjoined.
+Sums and intersections contract each input distance by
+modularity, and the operations of \eqref{eq:locops} have
+the corresponding bounds by projection and inverse image.
+Hence every fixed finite expression varies continuously.
+\end{proof}
+
+\paragraph{When is each branch determined separately by the base?}
+Suppose $\klH=\klG$, or more generally that for the indicated
+extension the elements of $\klH$ fixing $K$ pointwise and
+preserving $L$ act transitively on the places above $v$.
+In the latter case the terms $\overline{\vol}_{L,w}(E^w)/
+\epsilon_{w/v}$ are equal by invariance of the mean.
+Thus each equals the left side of \eqref{eq:branch}.
+For the full group and a nonnormal extension first take
+a finite normal closure $N$ over $\Q$. Transitivity gives
+the conclusion for $N/K$ and $N/L$, so for each $w$,
+\begin{equation}\label{eq:each}
+ \frac{\overline{\vol}_{L,w}(E^w)}{e_w}
+             =\frac{\overline{\vol}_{K,v}(E)}{e_v},
+ \qquad
+ \frac{\bar i_{L,w}(A,S_L)}{e_w}
+             =\frac{\bar i_{K,v}(A,S)}{e_v}.
+\end{equation}
+This reasoning also works for a smaller group when the
+two transitivity conditions in the normal closure hold.
+The general statement is the weighted one.
+
+\Needspace{8\baselineskip}
+\ntitle{The geometry represented by the means}\label{sec:geometry}
+
+We verify that the recovered numbers describe compatible
+objects. It would be insufficient to average the determinant
+while keeping an unrelated set of primitive indices.
+
+\paragraph{The generic part.}
+If $d(S,T)=0$ then $d(hS,hT)=0$ for every $h\in\klH$,
+by \eqref{eq:rd} and the definition of the stabilizer.
+The same is true of all inclusions, and of every diagram
+specified by the equations. Thus we can use the generated
+relations for the chosen rank function, independently of
+their presentations. On this part the action by transport
+is well defined. It is an action on the quotient of the
+expressions by equality. We do not require automorphisms
+of the initial planar comparison.
+
+\paragraph{The integral part.}
+At $K,v$ take one copy of the valuation lattice at $hK,hv$
+for each restriction of $h\in\klH$ to $K$. Use the actual
+primitive lattices in that factor. Send an expression $E$
+to the tuple of $hE$, each matrix to its tuple of transported
+matrices, and each depth to the same depth in every factor.
+Matrices over $K$ act using these specified field embeddings.
+A $v$-uniformizer is a uniformizer in every transported copy.
+Use the uniform mean of the volumes in the factors.
+
+This gives exactly the values recovered in
+Sections~\ref{sec:subgroup}--\ref{sec:ram}. For any two
+bounded expressions $E,E'$ in the same rows,
+\begin{equation}\label{eq:isometry}
+ \overline{\vol}(E+E')-\overline{\vol}(E\cap E')
+   =\klavg_h d_1(hE,hE'),
+\end{equation}
+where $d_1$ is volume of the join minus volume of the meet.
+All summands are nonnegative and have positive weight.
+Thus quotienting by zero distance gives the image of the
+specified expressions in this finite product. Completing
+on bounded intervals gives its closure there. Equivalently
+we can carry out the quotient and completion directly from
+the left side, with the operations continued by continuity.
+Consequently any second realization has a unique isometry
+on these closures matching the names of all expressions.
+
+The same argument works in each arity and for simultaneous
+expressions. It retains purity and the compatible reductions.
+For example the primitive array identity for two fresh
+factors in \exactfam, Section 7, is an identity of intersections
+of cylinders in each coordinate. It survives in the product.
+The length of such a product with one primitive factor is
+its common generic rank times the length in the other factor,
+by the same identity and length theorem before averaging.
+There is no assertion that lengths of two arbitrary local
+objects multiply after taking a mean.
+
+After extension, \eqref{eq:branch} applied to joins and
+meets gives an isometric embedding into the product of the
+branch geometries with the indicated distance weights.
+Equation \eqref{eq:each}, when available, gives an isometric
+embedding on each branch after normalizing distance by the
+absolute ramification index. No surjectivity onto objects
+with arbitrary new coefficients is needed.
+
+\paragraph{The determinant.}
+Each transported determinant has the same ranks on this
+generic part. Average its full column rule with its \emph{own}
+index. This gives \eqref{eq:full} for $\overline F$ with
+$\overline I$. The projection inequality, the two metric
+orders, scaling and the elementary upper bounds of \detall,
+Theorem 1, pass through this average. In the projection
+inequality the same block restriction and Schur complement
+are used after transport. In the elementary bound the
+individual cut ranks are unchanged and the sum over the
+embeddings is merely permuted. In \eqref{eq:leib} both
+rank coefficients are independent of $h$. This proves the
+product identity. The direct sum and symmetry laws also pass
+through the mean, and extension holds by using the same $h$
+on both fields. Thus the average is a simultaneous arithmetic
+determinant on the indicated geometry.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Proposition~\ref{prop:metric} at $\Q$, Lemma~\ref{lem:orbit},
+Theorem~\ref{th:exposure} and \eqref{eq:eventually} prove
+the recovery of ranks and determinants. The finite
+reconstruction and \eqref{eq:isometry} give the remaining
+assertions of (ii). At $\Q$ all the terms of
+\eqref{eq:fbar} equal the original value. Hence agreement
+after alignment implies agreement on rational states and
+on both rational tables. The direct constructions gave
+the converse. The operation of averaging fixes an invariant
+family, which proves the uniqueness assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Consequences and the remaining choices}\label{sec:scope}
+
+\paragraph{Regularization commutes with the mean.}
+Let $f_j$ be a finite list of determinants on a common
+generated diagram with common ranks, allowing different
+indices, and let $\lambda_j>0$ sum to one. For a fixed
+state of rank $r>0$ use the same fitting condition
+at each $j$. Denote the infima on the $n$th power by
+$q_{j,n}$ and the corresponding infimum for the mean
+determinant by $\bar q_n$. Then
+\begin{equation}\label{eq:affine}
+  0\le \bar q_n-\sum_j\lambda_j q_{j,n}
+   \le \frac{r^n}{2}\sum_j\lambda_j\log(1/\lambda_j).
+\end{equation}
+The lower bound follows by taking separate infima.
+For the upper bound choose covariances $G_j$ fitting on
+that power and approaching the respective infima. Their
+mean $G$ fits and $G\succeq\lambda_j G_j$ for every $j$.
+Covariance order and scalar scaling give
+\[
+      f_j(S^n,G)\le f_j(S^n,G_j)+\tfrac12 r^n\log(1/\lambda_j).
+\]
+Average and pass to the infima. Division by $n r^{n-1}$
+proves the assertion. This argument works for any common
+family of quadratic bounds in \rec. In particular the
+regularized box height of $\overline F$ is
+$\klavg_{h\in\klH} b_{hK}(hS)$. The proof uses the powers.
+It gives no equality of the infima for a single fit and
+no commutation with a subsequent truncation.
+
+\paragraph{Maps and local calculations.}
+The formulas recover the inputs for the infinite response
+law of \archplace, the determinants of maps and complexes
+of \mapsdet, and the finite pairing of \finpair, all on the
+recovered system. For example the sharp global constant of
+a map $A:S\to T=AS$ with kernel $Z$ is the limit
+\[
+ \lim_{t\to\infty}
+ \big(\overline F_K(S,I+tA^*A)
+      -\overline F_K(Z,I)-\overline F_K(T,tI)\big).
+\]
+This is the limit on the original embeddings in
+\mapsdet, Section 4. It commutes with our finite means.
+For a finite flag, the volume of a sum of shifted primitive
+terms restricted to another relation is computed on a
+bounded interval by intersecting with the upper primitive
+term above the floor, as in \finpair, Section 2.
+All these operations have already been recovered.
+When a law of local responses is used, it is the law of
+the recovered determinant.
+
+\paragraph{How large can a rank test be?}
+For two chains of cuts, \klpair\ gives an expression for
+all ranks in terms of actual mixed intersection ranks and
+ordinary coefficient dimensions. For a finite chain and two
+single cuts, and for three chains of lengths $(2,2,1)$,
+$(3,2,1)$ or $(4,2,1)$, see \kldyn. In these cases
+conjugation of the coefficients does not change the rank of
+an expression on that fixed list. This does not by itself
+identify the stabilizer on the entire collection. The
+finite model in \klhost\ also explains why tests of zero
+subspaces and tests of equality between subspaces have to
+be distinguished.
+
+\paragraph{An ordered reading.}
+In $\Q(i)$ the two maps to $\Z/25\Z$ send $i$ to $7$
+and $-7$. As in \klcp, let $R=7^8$ and let $q$ be the
+positive integer translation modulus there, a unit at $5$.
+The two inputs $qR(-7+i)$ and $qR(-7-i)$ have the same
+absolute values at infinity and the same real part modulo
+$R$. Their ordered residues modulo $25$ are
+\[
+          (0,-14qR)\qquad\text{and}\qquad(-14qR,0).
+\]
+They have the same unordered list of valuations, also after
+any common cap. A choice of the first of these two maps is
+additional information for a named residue calculation.
+This is compatible with recovering the mean geometry,
+in which a simultaneous transport of a coefficient and its
+place is part of the rule.
+
+\paragraph{What remains outside the inverse.}
+The theorem starts from all the rational values, including
+those on auxiliary systems and on changed graphs. It does
+not obtain this scalar table from the single-cut normal
+distribution. It also does not select the original data inside
+a fiber of the averaging operation. Its uniqueness statement
+concerns precisely the rank functions up to transport and
+the system of means specified in Theorem~\ref{th:main}.
+\end{document}
