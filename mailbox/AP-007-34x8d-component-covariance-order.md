@@ -1,0 +1,3 @@
+# AP-007.34x8d: complementary covariance order on components
+
+See [the verified tensor-moment argument](../research/foundations-rebuild/ap34x8c-component-covariance-order.md). The complementary order in 34x8b is not assumed in the abstract 34x8c response space, but every supporting density of almost every component of the arithmetic response satisfies the original cap (Dpreceq I/r) at rank (r), on each fixed countable system. The (n)-fold rank-one geodesic test and exact product supports force the moment bound (r^{-n}). In particular all retained ordinary full-column charts have their classical response in each component. This recovers the omitted metric bound only. It does not allocate the primitive index, baseline degree, or slack for the sum of two kernels.
