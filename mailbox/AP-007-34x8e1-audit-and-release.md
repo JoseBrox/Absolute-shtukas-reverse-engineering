@@ -1,0 +1,3 @@
+# AP-007.34x8e1 verified release
+
+The [exact authored paper](../research/foundations-rebuild/print/the-finite-place-pairing-and-its-tensor-law.pdf), TeX and handoff passed independent review and are on main. The [audit](../research/foundations-rebuild/ap34x8e1-finite-place-pairing-audit.md) checks the common rounding phase, both proper-factor grids, the same-component depth-one criterion, the absolute coordinate, and the actual far-fraction application with its original flag, signs and cost. The continuous pairing tensorizes exactly; the discrete one-copy equality question for all generated flags is not decided by this proof. No stronger jet height or native raw transition recovery is claimed. No Lean compilation.
