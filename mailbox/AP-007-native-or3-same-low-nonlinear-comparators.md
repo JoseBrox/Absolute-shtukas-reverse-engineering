@@ -1,0 +1,5 @@
+# The old 25-box has actual different nonlinear comparators with the same low read
+
+On the exact old mini actor, the [nonlinear same-low comparison](../research/foundations-rebuild/native-or3-same-low-nonlinear-comparators.md) keeps the literal D and first-window right pairing class at both places over 5. Two explicit coarsenings f,g sum to the original high digit. Their induced generic points are different from one another, from the free low point and from the original full first-window point, despite the identical reduced low read. Centered absorber geometry gives distance strictly greater than √(log5/2) to the free low point; divisor excess makes the actual ordinary defining price at each strictly greater than (log5)²/4. The two have the same angle against the unchanged target profile by a genuine affine reflection, but that angle has not been evaluated.
+
+The separate nonlinear shear family allows at most one member to beat the old comparator, by exact joint-full absorption of every pair. These are native same-actor facts, not an upper for either price, a positive net d74 witness, or a decision of I₀ contact.
