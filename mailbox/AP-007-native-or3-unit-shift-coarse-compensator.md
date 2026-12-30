@@ -1,0 +1,5 @@
+# AP-007 · The actual unit-shift correction cannot forget any label
+
+[Verified uniform stage obstruction](../research/foundations-rebuild/native-or3-unit-shift-coarse-compensator.md). Any centered compensator factoring through a strict partition of the five literal labels has a positive absorption defect bounded away from zero across sufficiently advanced stages. The proof uses bounded local moves, a fresh uniform mask and an entropy estimate on the actual error shifts, not an incidence argument with growing graph diameter. This excludes exact absorbing ultralimits of such stage representatives (no assertion for arbitrary generic dependence without a lifting theorem).
+
+The full first-grade prefix also forces a support inequality; a homothetic information point can absorb only at scale at least one. A possible cheaper correction would have to distinguish all five labels and use a nonradial direction. No small full-label compensator, strict sign of the original covariance, or direct height price is claimed.
