@@ -78,7 +78,9 @@ sufficient tests for this to happen by the largest extension of
 primitive indices. The main test has two equivalent forms. One
 uses powers of a single relation. The other compares heights on
 a symmetric system with the number of orbits of ordered pairs
-of its coordinates.}
+of its coordinates. In the example the optimized degrees of
+one-row boxes agree, although the degrees of individual
+presentations can differ.}
 
 \paragraph{The question.}
 Suppose we know the price of bounding each coordinate by one in
@@ -874,7 +876,7 @@ amount at rank one.
 In the sign system there is a continuum of different heights on
 unit boxes satisfying the basic rules and tests \textup{(A),(C)}
 with the same $g$. They have the same values on all one-row
-relations and give the same one-row presentation degrees.
+relations and the same optimized one-row box degrees.
 Only one is the largest extension of an admissible determinant.
 \end{corollary}
 
@@ -892,11 +894,16 @@ gives $b_{\rm av}\le b_s\le b_{f_{\rm av}}$. By \eqref{eq:sg} the induced Euclid
 $f_{\rm av}$. Contraction to scalar rows bounds them above by the
 same quantity. Thus all have
 $g=f_{\rm av}$. A one-row unit box is itself a singleton metric.
-For one-row outputs the presentation degree at radius one is
+For one-row outputs the supremum \texttt{boxDeg} at radius one,
+as defined in \rec, is
 the negative of that box value. Indeed \eqref{eq:boxmap} with
 scalar rescaling gives the upper bound and the identity attains it.
-Finally $b_s(S)=\frac{s}{2}\log m$ on the sign line. For $s<1$
-this contradicts \textup{(B)} by the computation on powers.
+A fixed presentation can distinguish the heights. Project the sign
+line $S$ onto its first coordinate. Its kernel and primitive index
+are zero, so this presentation has degree
+$-b_s(S)=-\frac{s}{2}\log m$. The identity presentation of the
+same output attains the common supremum zero. For $s<1$ and $m>1$,
+$b_s(S)<\tfrac12\log m$, contradicting \textup{(B)} by the computation on powers.
 \end{proof}
 
 \paragraph{A quantitative obstruction.}
