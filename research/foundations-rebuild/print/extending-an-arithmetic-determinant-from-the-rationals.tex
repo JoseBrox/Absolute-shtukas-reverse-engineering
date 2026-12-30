@@ -1,0 +1,1784 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.092}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\nf}{\operatorname{N}}
+\newcommand{\shorttitle}{Extension from the rationals}
+\newcommand{\archav}{\operatorname{av}_{\sigma}}
+\newcommand{\exactfam}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/814b0435639cd2ef83d3e893c76da81e36cafcff/research/foundations-rebuild/print/exact-products-on-the-original-gaussian-degree-family.pdf}{\textup{AP-007.34x7}}}
+\newcommand{\towerchange}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5cb05846af39beb233f5c898601ba843d55569db/research/foundations-rebuild/print/ramified-base-change-for-the-gaussian-lattices.pdf}{\textup{AP-007.34x7b}}}
+\newcommand{\detall}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/65ef5f5b1b8f81c45e96891dbd73a89308557fb7/research/foundations-rebuild/print/one-arithmetic-determinant-over-all-number-fields.pdf}{\textup{AP-007.34x8}}}
+\newcommand{\archplace}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/41660502b818e5cd1fc8a54915f04a3d3f09a2e4/research/foundations-rebuild/print/the-infinite-places-of-the-arithmetic-determinant.pdf}{\textup{AP-007.34x8c}}}
+\newcommand{\mapsdet}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/160ff076296a6cf49b0c7084ea9855f2fc5405dd/research/foundations-rebuild/print/determinants-of-maps-and-complexes-of-arithmetic-relations.pdf}{\textup{AP-007.34x8d}}}
+\newcommand{\klurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f742cb08d575966c131c364f75f6a346bf80f0a3/research/foundations-rebuild}
+\newcommand{\kldyn}{\href{\klurl/ap34x8g-dynkin-cut-flag-descent.md}{the Euler team's theorem on three flags}}
+\newcommand{\klhost}{\href{\klurl/ap34x8g-generated-rank-witness.md}{the Euler team's incidence example}}
+\newcommand{\klpair}{\href{\klurl/ap34x8g-two-chain-generated-ranks.md}{the formula for two chains}}
+\newcommand{\klH}{\mathcal H}
+\newcommand{\klG}{\mathcal G}
+\newcommand{\rational}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/07603f9303d70567028d62df18281d3cd8d98f7b/research/foundations-rebuild/print/arithmetic-geometry-from-heights-of-rational-equations.pdf}{\textup{AP-007.34x8g}}}
+\newcommand{\kmaudit}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a1a9eeaa87721374ce3bebd3a20a01e6362cb1d0/mailbox/AP-007-34x8g-quadratic-audit.md}{the Euler team's check of the argument at invariant ranks}}
+\newcommand{\kmA}{\mathcal A}
+\newcommand{\kmJ}{\mathfrak J}
+\newcommand{\kmav}{\operatorname{av}}
+\newcommand{\kmbin}{\operatorname{Bin}}
+\newcommand{\kmauditB}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/36b5c01d5a91529843048e82b50a0442fd33e39b/mailbox/AP-007-34x8g1-sign-metric-audit.md}{the check of projection and the sign}}
+\newcommand{\kmauditC}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/36b5c01d5a91529843048e82b50a0442fd33e39b/research/foundations-rebuild/ap34x8g-localized-quadratic-elimination.md}{the independent proof for unequal ranks}}
+\hypersetup{pdftitle={Extending an arithmetic determinant from the rationals},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8g1}{Extending an arithmetic determinant\\from the rationals}{Fix a simultaneous Gaussian geometry of
+equations and primitive indices. Give an arithmetic determinant
+only over $\Q$. We construct its unique possible extension
+invariant under the stabilizer of the ranks, on the geometry
+averaged over that stabilizer. The determinant product law
+and positivity follow without further tests. All metric changes
+already depend only on the actual subspace. If the ranks
+are invariant under coefficient conjugation, the extension
+always exists. In general we give two necessary and sufficient
+tests involving only the rational values and the fixed
+geometry. One tests a nonnegative discrepancy between
+presentations, the other only elementary systems.}
+
+\paragraph{The difficulty with a quadratic field.}
+Write a system over $K=\Q(\sqrt2)$ in a rational basis.
+The rational product of two such systems includes both
+the product we want and the product with the second system
+conjugated. An identity for their sum leaves room for a
+quadratic error, positive on squares and negative on products
+with a conjugate. For example $(s-t)^2$ has just this property
+if $s,t$ count copies of a system and its conjugate.
+
+\paragraph{Why the error vanishes.}
+We take many fresh copies of a single row. After one
+integral change of variables, project onto successive rows,
+retaining the kernel each time. If there were a quadratic
+term, its contribution could be concentrated on only about
+the square root of the number of rows. A further product
+would then make the total height there negative. With
+several different conjugate ranks the same construction
+also separates the ranks at a cost small enough to prove
+positivity.
+
+\paragraph{Inputs.}
+We use the geometry and existence theorem of \detall\
+and the restriction of scalars in \rational. The latter
+paper started with an extension already known to exist.
+Here the given rational determinant may differ from the
+restriction of the existence proof. These are mathematical proofs.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Equations, metrics and indices}\label{sec:setup}
+
+Use all number fields $K$ in a fixed algebraic closure $\al$
+of $\Q$. Write $d_K=[K:\Q]$ and $\archav$ for the mean over
+all embeddings $\sigma:K\to\C$. A matrix at infinity is
+a tuple of complex matrices, real at the real embeddings
+and conjugate at conjugate embeddings. For a matrix over
+$K$ its value at $\sigma$ is obtained by applying $\sigma$.
+Use $^*$ for conjugate transpose.
+
+\paragraph{The fixed geometry.}
+Take the simultaneous system of \detall, Section 1. We recall
+the data so as to specify exactly what is being extended.
+The basic row $M$ has rank one. On finitely many sites
+with alphabet $\prod_j\{1,\ldots,q_j\}$, a frame is a
+permutation of the letters. A profile assigns weights
+$\xi_j\in\R$ to the coordinates read in this frame, and
+specifies at each level the partition remembering those
+coordinates of at least that weight. A cut is an upper
+step of the resulting Gaussian filtration on $M$. At level
+$t$ its rank is $\Prob(Z\ge t)$ for $Z$ centered normal of
+variance $\sum_j\xi_j^2\log q_j$, with $Z=0$ at variance zero.
+We use the given simultaneous cuts, including zero and $M$.
+
+An expression in $m$ rows has the form
+\begin{equation}\label{eq:form}
+       S=B(D\cap\ker A),\qquad D=\bigoplus_i U_i ,
+\end{equation}
+where the $U_i$ are cuts and the matrices over $K$ have
+the indicated input sizes, with $m$ output rows for $B$.
+Keep all sites and identifications of sites. The expression
+defines a subspace, called a relation. Sums, intersections,
+matrix images and inverse images have expressions by
+retaining the auxiliary variables. Rank $r$ satisfies
+rank-nullity and detects equality on inclusions. Write
+$gS$ for the expression with coefficients transported by
+a field embedding $g$, leaving the sites and cuts in place.
+It is important that this operation is defined on expressions
+before any identifications by rank.
+
+A state $X=(S,P)$ has a positive definite Hermitian precision
+$P$ at infinity. Its squared norm is $x^* P_\sigma x$ and
+its covariance is $P^{-1}$. Write $r_X=r(S)$. Direct sums
+use block precisions on the specified sites. A fresh product
+$XY$ uses disjoint sets of sites, first making separate
+copies if necessary. Its relation, denoted also by $ST$,
+imposes $S$ in each column and $T$ in each row of the same
+array. Its precision is $P\otimes Q$ if $Y=(T,Q)$, and
+$r_{XY}=r_Xr_Y$. Use $X^n$ for fresh powers and $X^{\oplus n}$
+for direct sums. A state over $K$ extends to $L\supset K$
+by coefficient inclusion and repetition of the precision
+at each embedding above the original one. Write $X_L$
+for this extension. For $g:K\to gK$ set
+$(gP)_\tau=P_{\tau\circ g}$.
+
+\paragraph{Arithmetic at finite places.}
+Write $\Lambda_v S$ for the primitive lattice of $S$ at
+a finite place $v$, normalized so that one residue layer
+of the full row has length one. For an integral matrix $C$
+and a matrix $A$ over $K$ the indices are
+\begin{align}
+  I_K(C,S)&=\sum_v\frac{\log\nf v}{d_K}\,
+           \ell_v(\Lambda_v(CS):C\Lambda_v S),\label{eq:finite}\\
+  I_K(A,S)&=I_K(bA,S)-r(AS)\log b\qquad
+                  (b\in\Z_{>0},\ bA\text{ integral}).\notag
+\end{align}
+Here $\nf v$ is the residue field size and $\ell_v$ is
+quotient length, obtained as an increasing limit of finite
+deficits. The results of \exactfam\ and \towerchange\
+give finiteness, independence of $b$, and invariance of
+rank and index under extension by inclusion. Tensoring a
+matrix with the identity of a fresh relation multiplies its
+index by the rank of that relation. We also use the flag
+identity of \mapsdet, Section 5. For $A:S\to AS$, $B:AS\to BAS$,
+\begin{equation}\label{eq:flag}
+ I_K(A,S)+I_K(B,AS)=I_K(BA,S)+I_K(A,S\cap\ker(BA)).
+\end{equation}
+
+Write $\klG=\Aut(\al/\Q)$ and $\klH$ for the subgroup preserving
+the entire rank function on expressions over $\al$. It is
+closed, since each equality is a condition on a finite
+restriction. Our target indices are
+\begin{equation}\label{eq:mean}
+         \overline I_K(A,S)=\kmav_{h\in\klH} I_{hK}(hA,hS).
+\end{equation}
+The average is over the finite image on a normal closure.
+By \rational, Sections 11--13, this is a genuine simultaneous
+system of indices on the generated geometry, obtained by
+using the transported local lattices with their mean lengths.
+At $\Q$ it is the original system.
+
+\Needspace{8\baselineskip}
+\ntitle{The extension theorem}\label{sec:theorem}
+
+We write $F(S,P)=f(S,P^{-1})$ for logarithmic covolume,
+the negative of the arithmetic degree. The following are
+the determinant requirements of \detall, Theorem 1,
+in precision coordinates. Write
+$L_K(P)=\tfrac12\archav\log\det P_\sigma$.
+Use the indices \eqref{eq:mean} in an extension.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The value depends only on the relation and its precision.
+It is additive on direct sums, zero on the zero relation,
+$L_K(P)$ on full rows, and nonnegative at $I$. It obeys
+\begin{equation}\label{eq:product}
+              F(XY)=r_Y F(X)+r_X F(Y).
+\end{equation}
+\item Both $F(S,P)$ and $L_K(P)-F(S,P)$ are nondecreasing
+in $P$, using the positive semidefinite order. For positive
+scalar data $c$ and $U\in\GL_m(K)$,
+\begin{align}
+ F(S,c^2 P)&=F(S,P)+r(S)\archav\log c_\sigma,\label{eq:scale}\\
+ F(S,U^*PU)&=F(US,P)+\overline I_K(U,S). \label{eq:chart}
+\end{align}
+\item For projection $\pi$ onto the second block write
+$Z=S\cap\ker\pi$ in the first block and $T=\pi S$. Then
+\begin{equation}\label{eq:block}
+ F\left(S,\begin{pmatrix}P&C\\ C^*&Q\end{pmatrix}\right)
+    \ge F(Z,P)+F(T,Q-C^*P^{-1}C)+\overline I_K(\pi,S).
+\end{equation}
+\item An elementary state $E=(\bigoplus_{i=1}^m U_i,P)$
+has one cut of rank $u_i$ in each row. With $D_z=\diag(z_i)$,
+\begin{align}
+ F(E)&\le B_K(E), \label{eq:bound}\\
+ B_K(E)&=\tfrac12\archav\inf_{z_i>0}
+ \left(\log\det(I+D_z^{1/2}P_\sigma D_z^{1/2})
+                  -\sum_i u_i\log z_i\right).\notag
+\end{align}
+\end{enumerate}
+Use the physical symmetries of the given system throughout:
+renaming, padding, a simultaneous permutation of a finite
+alphabet, and, if imposed, a common normalized repetition.
+The latter replaces all profiles by the weighted list of
+copies on fresh blocks with the same nonnegative coefficient
+vector of Euclidean norm one. In a simultaneous family
+$F_L(X_L)=F_K(X)$, and products over different fields are
+taken in a common finite field.
+
+\paragraph{The input.}
+Let $F_\Q$ be \emph{any} function satisfying these conditions
+over $\Q$. In particular the elementary estimates are assumed
+only for the rational geometry, with arbitrary positive real
+precisions. A simultaneous determinant from \detall\ will
+be used in the proof of some identities. We do not assume
+that its restriction equals $F_\Q$.
+
+\begin{theorem}\label{th:main}
+There is a canonical family $\widehat F_K$ on \emph{expressions}
+with precisions, computed from $F_\Q$ and the fixed geometry.
+It agrees with $F_\Q$ and is invariant under $\klH$ and under
+extension by inclusion. It satisfies \eqref{eq:product},
+positivity at identity, the direct sum, zero and full row
+laws, the metric orders, \eqref{eq:scale}--\eqref{eq:block}
+and the physical symmetries. Here the right sides use the
+indicated operations on expressions.
+
+An arithmetic determinant on the averaged geometry extending
+$F_\Q$ exists if and only if the following two tests pass.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each inclusion $S\subseteq T$ of expressions valid
+after every coefficient conjugation, with $r(S)=r(T)$ at
+the chosen rank function, the number
+\begin{equation}\label{eq:loss}
+       \lambda_K(T,S)=\widehat F_K(S,I)-\widehat F_K(T,I)
+\end{equation}
+is zero. This number is always nonnegative and is unchanged
+on replacing $I$ in both terms by any common precision.
+\item For each elementary state, $\widehat F_K(E)\le B_K(E)$.
+\end{enumerate}
+When the tests pass, $\widehat F$ is the unique $\klH$-invariant
+extension. If the ranks are invariant under every coefficient
+conjugation both tests pass automatically.
+\end{theorem}
+
+All the numbers in the two tests have formulas without an
+unknown extension. Section~\ref{sec:compute} gives them both
+by finite interpolation at a finite field stage and by
+limits of rational values. The first test concerns only
+presentations that might cease to agree under conjugation.
+The second has no auxiliary variables in its input.
+Theorem~\ref{th:response} gives the unconditional extension
+of metric variation to the actual relations, and
+Proposition~\ref{prop:beta} reduces the elementary test
+to one real inequality per list of cuts.
+
+\Needspace{8\baselineskip}
+\ntitle{Restriction of scalars with the index subtracted}\label{sec:trace}
+
+For now fix a finite Galois extension $K/\Q$,
+$G=\Aut(K/\Q)$ and $d=|G|$. Let $\rho$ denote rank at
+our chosen geometry on this field. Put
+\[
+           H=\{g\in G:\rho(gX)=\rho(X)\text{ for all }X\}.
+\]
+Initially identify two expressions with the same rows only
+if they give the same subspace at \emph{every} conjugate.
+We call this equality at all conjugates. It can be checked
+by the ranks of sums and intersections.
+
+Take an integral basis $(\omega_j)$ of $K$. Write $R S$ for
+the rational expression obtained by replacing coefficients
+in \eqref{eq:form} by their multiplication matrices and
+each cut by $d$ copies of itself. Put $C=(g\omega_j)_{g,j}$.
+Ordering rows by basis element and then by output coordinate,
+\begin{equation}\label{eq:splitting}
+           (C\otimes I_m)(RS)_K=\bigoplus_{g\in G}gS .
+\end{equation}
+This holds on the equations and on the output together,
+since the same change of basis is invertible on the identical
+copies of each input cut. Thus $r(RS)=\sum_g\rho(gS)$.
+Extension by inclusion detects equality of rational relations.
+It follows that any equality at all conjugates gives equality
+after $R$.
+
+At infinity let $C_\infty=(\sigma\omega_j)_{\sigma,j}$,
+with all complex embeddings as rows, and set
+\begin{align}
+  P^R&=(C_\infty\otimes I_m)^*
+                \left(\bigoplus_{\sigma}P_\sigma\right)
+                         (C_\infty\otimes I_m),\qquad RX=(RS,P^R),\\
+ J_K(S)&=I_K(C\otimes I_m,(RS)_K),\notag\\
+ D_K(X)&=\frac{F_\Q(RX)-J_K(S)}d .\label{eq:D}
+\end{align}
+The positive definite matrix $P^R$ is real. As in
+\rational, Section 8, integrality of $C$ and its adjugate
+gives
+\begin{equation}\label{eq:disc}
+   0\le J_K(S)\le \tfrac12 r(RS)\log|\operatorname{disc}K|.
+\end{equation}
+The value of $J_K$ is the same using \eqref{eq:mean}:
+a conjugation permutes the rows of $C$ and leaves
+$(RS)_K$ given by rational equations. A row permutation
+has zero index.
+
+We record the properties of $D_K$, writing $D$ when
+the field is clear. Use the abbreviations
+\[
+ \mu(X)=\kmav_{g\in G}\rho(gX),\qquad
+ I^G(A,S)=\kmav_{g\in G} I_K(gA,gS).
+\]
+
+\begin{proposition}\label{prop:D}
+The rule $D$ is independent of basis, invariant under $G$,
+additive on direct sums and invariant under the physical
+symmetries. It satisfies
+\begin{equation}\label{eq:average}
+        \kmav_{g\in G} D(X\,gY)=D(X)\mu(Y)+\mu(X)D(Y).
+\end{equation}
+For $L\supset K$ also Galois over $\Q$,
+$D_L(X_L)=D_K(X)$. At identity precision
+\begin{equation}\label{eq:lowerD}
+                         D(S,I)\ge -c_K\mu(S)
+\end{equation}
+with a constant independent of all the equations and
+their sizes.
+\end{proposition}
+
+\begin{proof}
+Fix one simultaneous determinant $F^*$ of \detall\
+on the original geometry. Put $\Delta=F_\Q-F^*_\Q$.
+By \eqref{eq:chart}, $\Delta$ is unchanged by any
+invertible rational change of coordinates when the
+precision is transported by pullback. By \eqref{eq:splitting}
+and this same chart rule over $K$ for $F^*$,
+\begin{equation}\label{eq:reference}
+ D_K(X)=\frac{\Delta(RX)}d+\kmav_{g\in G}F^*_K(gX).
+\end{equation}
+Indeed, at every embedding of $K$ the direct sum of the
+transported precisions pulls back by the embedded splitting
+matrix to $P^R$. The first term of \eqref{eq:reference}
+therefore permits \emph{any} rational basis of the field,
+with the corresponding trace precision. The second term is
+basis independent. Transport by $g$ on the first term merely
+changes basis. Direct sums and physical operations commute
+with restriction up to permutation of rows.
+
+For the product, the rational algebra isomorphism
+\[
+       K\otimes_\Q K\longrightarrow\prod_{g\in G} K,\qquad
+            a\otimes b\longmapsto (a\,g b)_g
+\]
+gives an invertible rational change of coordinates
+\begin{equation}\label{eq:twosplit}
+                   RX\,RY \ \simeq\ \bigoplus_{g\in G} R(X\,gY).
+\end{equation}
+On the left the two matrix actions use the separate factors
+of the algebra. On the right they act in the indicated
+embedding pair. This works also for the witnesses: the
+column conditions use copies for each coefficient coordinate
+on the other side, and likewise for the row conditions.
+All copies for a single cut use the same sites. At infinity
+the pairs $(\sigma,\sigma g)$ run through all ordered pairs
+of embeddings. Hence the precisions match exactly under
+this change. Apply $\Delta$ and use the product law for
+the two rational determinants. This proves \eqref{eq:average}
+for the first term of \eqref{eq:reference}. For the second,
+average the product rule for $F^*_K$ over pairs $(h,hg)$.
+
+For extension let $l=[L:K]$. On the first term take a
+basis of $L$ consisting of products of a basis of $K$ with
+a relative basis $\eta_1,\ldots,\eta_l$. As a rational
+relation $R_L S_L$ is now $(R_K S)^{\oplus l}$.
+For each $\sigma$ put $B_\sigma=(\tau\eta_j)_{\tau\mid\sigma,j}$.
+In the $K$ coordinates the precision of the $l$ copies at
+$\sigma$ is $(B_\sigma^* B_\sigma)\otimes P_\sigma$,
+instead of $I_l\otimes P_\sigma$. The positive square
+roots of these first factors form a conjugate tuple.
+Approximate it at all embeddings by matrices in $\GL_l(K)$,
+using density of the rational coordinates in a basis.
+These matrices mix $l$ identical copies and so preserve
+the relation. Their rational multiplication matrices
+preserve $\Delta$ with the corresponding pullback.
+Continuity in the precision follows from order and scaling.
+Thus the first numerator in \eqref{eq:reference} multiplies
+by $l$, as does the denominator. The mean of $F^*$ is
+unchanged by its extension law and equal fiber sizes.
+
+Finally at identity the trace precision is
+$(C_\infty^*C_\infty)\otimes I_m$. Its smallest eigenvalue
+has a fixed positive lower bound. Now \eqref{eq:disc},
+rational nonnegativity, order and \eqref{eq:scale} prove
+\eqref{eq:lowerD}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Inequalities before separating the ranks}\label{sec:pre}
+
+\begin{proposition}\label{prop:pre}
+The metric orders hold for $D$, and
+\eqref{eq:scale}--\eqref{eq:block} hold for $D$ with $\mu$
+in place of rank and $I^G$ in place of $\overline I_K$.
+On elementary systems $D(E)\le B_K(E)$.
+\end{proposition}
+
+\begin{proof}
+Order follows by pullback. For the complementary order use
+\[
+  L_\Q(P^R)=d L_K(P)+\tfrac m2\log|\operatorname{disc}K|.
+\]
+For \eqref{eq:chart} the difference term in
+\eqref{eq:reference} is unchanged by the rational matrix
+of multiplication by $U$. The remaining term gives $I^G$.
+For scaling, multiplication by a scalar in $K^\times$
+preserves the relation. In the difference term approximate
+the prescribed tuple of positive scalars by such elements
+in all embeddings and pass to the limit. The mean term
+gives the stated increment.
+
+For a projection $\pi$ as in \eqref{eq:block}, restriction
+of scalars commutes with the kernel and image expressions.
+Reorder the basis coordinates within each block.
+The upper left precision restricts to $P^R$.
+The Schur complement restricts to the trace precision
+of $Q-C^*P^{-1}C$ in the notation of \eqref{eq:block}.
+This follows either by the separate invertible changes
+on the two blocks after taking the direct sum over the
+embeddings, or by minimizing the squared norm over the
+first block. With $Z,T$ as there, one has
+\begin{equation}\label{eq:J}
+ J_K(S)+d I^G(\pi,S)=
+       I_\Q(R\pi,RS)+J_K(T)+J_K(Z).
+\end{equation}
+Indeed, factor the map from $(RS)_K$ to the sum of the
+conjugate images first by splitting and then projecting.
+Alternatively project first and then split the output.
+The restriction of the first splitting to the kernel
+is exactly the splitting on $Z$. Apply \eqref{eq:flag}
+to the two factorizations. Subtracting the three index
+corrections in \eqref{eq:D} from the rational projection
+inequality now gives the assertion.
+
+\paragraph{The price on cuts.}
+Write $S=\bigoplus_i U_i$ for the elementary relation.
+For $d$ copies of any one cut $U$, an invertible matrix
+$V$ mixing just those copies has
+\[
+        I_K(V,U^{\oplus d})
+          =r(U)\archav\log|\det\sigma V|.
+\]
+Indeed at each place use Smith reduction after clearing
+denominators. The integral basis changes preserve the
+copies of the primitive lattice and scalar powers have
+the stated length by purity. Sum by the product formula.
+In particular
+$J_K(S)=\tfrac12 r(S)\log|\operatorname{disc}K|$.
+
+On the real embedding coordinates keep each real row and
+replace each conjugate pair by $\sqrt2$ times the real
+and imaginary parts of one member. The real change $V$ from
+the basis coordinates to these coordinates has
+$|\det V|=|\operatorname{disc}K|^{1/2}$, since its Gram
+matrix is $C_\infty^*C_\infty$. The precision $P^R$ is
+the pullback under $V\otimes I_m$ of the direct sum $P'$
+of the real $P_\sigma$ and the real matrices
+\[
+      \begin{pmatrix}
+       \Re P_\sigma&-\Im P_\sigma\\
+       \Im P_\sigma& \Re P_\sigma
+      \end{pmatrix}
+\]
+for the complex pairs. Over $\Q$ approximate $V$ by
+invertible rational matrices. They mix identical copies.
+Their chart costs tend to $r(S)\log|\det V|=J_K(S)$ by
+the preceding calculation over $\Q$. Consequently
+\[
+             dD(E)=F_\Q(S^{\oplus d},P'),
+\]
+where the right side uses the original cuts over $\Q$.
+Apply the rational elementary estimate. In a complex block
+use the same positive diagonal variables for both copies.
+The determinant for that block is the square of the complex
+determinant and its linear term also doubles. Taking the
+indicated infima gives $D(E)\le B_K(E)$.
+\end{proof}
+
+The index correction in \eqref{eq:D} is needed here even
+for a single full row. An $O(1)$ error per rank would suffice
+for several of the asymptotic arguments below, but would
+not give the sharp projection or elementary bounds.
+
+\Needspace{8\baselineskip}
+\ntitle{Separating one rank function}\label{sec:local}
+
+The mean in \eqref{eq:average} involves several rank functions.
+We separate these algebraically before using positivity.
+Let $\kmA$ be the real monoid algebra of the states under
+fresh products. Thus its elements are finite formal linear
+combinations and multiplication distributes. Identify states
+under simultaneous permutation of rows and precisions,
+renaming and padding of sites and equality at all conjugates.
+These identifications persist under adjoining fresh factors.
+The product is commutative and associative with unit the
+full row at identity precision. The group $G$ acts by
+automorphisms. A direct sum is still an actual state.
+No positivity will be assumed on signed combinations.
+
+Extend $D,\rho,\mu$ linearly. Each $\rho_g=\rho\circ g$
+is a character, that is, a unital real algebra homomorphism
+to $\R$. The identities in \eqref{eq:average} extend
+bilinearly. In particular for $b$ invariant under $G$,
+\begin{equation}\label{eq:rel}
+             D(xb)=\rho(b)D(x)+\mu(x)D(b).
+\end{equation}
+Let $\kmJ=\bigcap_g\ker\rho_g$.
+
+\begin{lemma}\label{lem:kill}
+$D$ vanishes on $\kmJ^{d+1}$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\kmJ$ the monic polynomial
+$\prod_{g\in G}(z-gx)$ has every nonleading coefficient
+in $\kmJ$ and invariant under $G$. Set $z=x$ and multiply
+by $x$. Every term except $x^{d+1}$ is an invariant coefficient
+times a positive power of $x$. Both terms of \eqref{eq:rel}
+then vanish. Hence $D(x^{d+1})=0$. Substitute a linear
+combination of $d+1$ elements of $\kmJ$ and take the
+coefficient of the product of their parameters to conclude.
+\end{proof}
+
+Choose a state $A$ at identity precision fixed by $H$,
+with $a=\rho(A)>0$ and $0<\rho(gA)<a$ for $g\notin H$.
+Here and below $A$ used as a factor denotes a state.
+For existence choose a finite list separating the distinct
+$\rho_g$ and close the list under the group, with multiplicity.
+The resulting vectors of ranks have equal Euclidean norm.
+The vector for $\rho$ has strictly largest inner product
+with itself. Approximate the coefficients of this linear
+functional by positive rationals, clear denominators and
+take a direct sum with those multiplicities. Adjoin a full
+row and sum all $H$-translates to get $A$. This is
+\rational, Section 9. If $H=G$ take the unit.
+
+Write $c=[G:H]$. Choose a polynomial $p$ which is $1$
+modulo $(z-a)^{d+1}$ and $0$ modulo $(z-b)^{d+1}$ for
+each other distinct value $b=\rho(gA)$. Such a polynomial
+exists by the Chinese remainder theorem. Put
+\begin{equation}\label{eq:L}
+                   e=p(A),\qquad L(x)=cD(ex).
+\end{equation}
+In this formula $p(A)$ uses formal sums and fresh powers.
+The symbol $L$ without a field subscript will denote
+this separated functional, as distinct from the ordinary
+log determinant $L_K(P)$ of Section~\ref{sec:theorem}.
+
+\begin{proposition}\label{prop:L}
+The functional $L$ is independent of these choices and
+invariant under $H$. It satisfies
+\begin{align}
+      D(x)&=\kmav_{g\in G} L(gx), \label{eq:assembly}\\
+      L(xb)&=\rho(b)L(x)+\rho(x)L(b)
+                                      &&(b\text{ fixed by }H),\label{eq:Hder}\\
+      \kmav_{h\in H}L(x\,hy)&=\rho(y)L(x)+\rho(x)L(y).
+                                                    \label{eq:Hmean}
+\end{align}
+It vanishes on $(\ker\rho)^{|H|+1}$.
+\end{proposition}
+
+\begin{proof}
+The distinct kernels of the characters are pairwise
+comaximal maximal ideals. Their $(d+1)$st powers are also
+pairwise comaximal. The intersection of these powers
+equals their product, hence equals $\kmJ^{d+1}$.
+Modulo this ideal $e$ is one at the factor for $\rho$
+and zero at the other factors, meaning congruence to
+the constants modulo the respective powers. This gives
+choice independence by Lemma~\ref{lem:kill}.
+The $c$ elements $g e$ for $gH\in G/H$ are pairwise
+orthogonal idempotents with sum one modulo the same ideal.
+The asserted invariance follows since $e$ is fixed by $H$.
+Averaging \eqref{eq:L} gives \eqref{eq:assembly}.
+
+For $b$ fixed by $H$ use
+$B=\sum_{gH}g(eb)$ in \eqref{eq:rel}. It is invariant
+under $G$, $eB=eb$ modulo $\kmJ^{d+1}$,
+$\rho(B)=\rho(b)$ and $D(B)=L(b)$. Since
+$\mu(ex)=\rho(x)/c$, apply \eqref{eq:rel} to $ex$ and $B$
+and multiply by $c$. This proves \eqref{eq:Hder}.
+Average $y$ over $H$ in the second argument to get
+\eqref{eq:Hmean}. Repeat the orbit polynomial proof with
+$H$, $L$ and the single character $\rho$ to obtain the
+last assertion.
+\end{proof}
+
+Because fresh products distribute over direct sums,
+$L(X\oplus Y)=L(X)+L(Y)$: this follows term by term
+from \eqref{eq:L}. The same observation passes the physical
+symmetries acting on one factor to $L$ whenever they extend
+by identity on a fresh factor. For a common normalized
+repetition, which acts on all factors at once, use the
+repeated $A$ as separating state. Its ranks and hence
+the polynomial $p$ are unchanged. Apply choice independence.
+
+\Needspace{8\baselineskip}
+\ntitle{Zero subspaces and polynomial growth}\label{sec:polynomial}
+
+\paragraph{Zero subspaces.}
+If $\rho(X)=0$ for an actual state, then
+\begin{equation}\label{eq:genuine}
+                   L(XY)=0\quad\text{for every state }Y.
+\end{equation}
+For each $g$ with $\rho(gX)>0$, choose $h_g\in G$ with
+$\rho(h_g X)>0$ but $\rho(gh_g X)=0$. This is possible
+because the sets of $h$ for which $\rho(hX)$ and $\rho(ghX)$
+are zero have the same size and differ at the identity.
+Take the fresh product of the $h_gX$ and then of all
+$H$-translates of that product. Call it $U$. It is
+$H$-invariant, $\rho(U)>0$ and $XU$ is zero at all conjugates.
+An empty product is the unit. Thus $L(XYU)=0$ by
+\eqref{eq:L}, since every summand tested by $D$ has zero
+relation at all conjugates. Now use \eqref{eq:Hder}.
+
+For two actual expressions equal at every conjugate
+$g$ for which
+\[
+  \rho(W)=0\quad\Longleftrightarrow\quad\rho(gW)=0
+                \quad\text{for all actual states }W,
+\]
+the same argument gives equality of $L$ at a common precision.
+Indeed for each other $g$ we can find $W$ positive here
+and zero there, using the preceding finite set argument
+if the distinction is in the reverse direction. Use their
+products as above. The two ranks here are equal, so the
+$L(U)$ terms cancel. This argument concerns actual subspaces.
+Rank zero of a formal difference does not justify
+\eqref{eq:genuine}.
+
+\paragraph{Polynomials in copy counts.}
+For a positive-rank state define $V(X)=L(X)/\rho(X)$.
+Let $X_1,\ldots,X_s$ be any finite list of positive-rank
+states, closed under $H$ with its permutation action, adding
+copies if necessary. Set
+\[
+        X(n)=\prod_i X_i^{n_i},\qquad
+        P(n)=V(X(n)),\qquad n\in\Z_{\ge0}^s .
+\]
+Then $P$ is the restriction of a polynomial of total degree
+at most $|H|$. In fact expand the product of
+$(1+(X_i/\rho(X_i)-1))^{n_i}$ in the algebra. All terms
+of degree greater than $|H|$ in the centered factors
+vanish upon applying $L$, by Proposition~\ref{prop:L}.
+The coefficients of the remaining terms are products
+of binomial polynomials. Also $P(0)=0$ by \eqref{eq:Hder}.
+
+\begin{lemma}\label{lem:guard}
+For every actual state $X$ of positive rank there is a
+constant $C_X$ with
+\[
+                         V(X^n)\ge-C_X(1+n).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $r=\rho(X)$, $a=\rho(A)$ for the separating state
+of Section~\ref{sec:local}. Take a fixed positive integer
+$k$ so large that
+\begin{equation}\label{eq:decay}
+       \theta_g=\left(\frac{\rho(gA)}a\right)^k
+                     \frac{\rho(gX)}r<1 \qquad(g\notin H).
+\end{equation}
+Use the genuine state $W=A^{kn} X^n$ in
+\eqref{eq:lowerD}. For a metric on $X$ other than identity,
+its $n$th tensor power is bounded below by
+$\exp(-C n)I$ for a fixed $C$. Thus order and scaling give
+$D(W)\ge-C'(1+n)\mu(W)$, with $\mu(W)\le a^{kn}r^n$.
+
+In the decomposition \eqref{eq:assembly} divide by
+$a^{kn} r^n$. The term for $g\in H$ becomes
+$V(X^n)+kn V(A)$, by \eqref{eq:Hder}. A term outside $H$
+with positive $\rho(gX)$ is $\theta_g^n$ times a polynomial
+in $n$, by the preceding expansion applied to $gA,gX$
+and their $H$-translates. A term with $\rho(gX)=0$
+vanishes by \eqref{eq:genuine}. The lower bound therefore
+gives the result.
+\end{proof}
+
+\begin{theorem}\label{th:quadratic}
+The polynomial $P$ has degree at most two.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:Hmean} and invariance of rank under $H$,
+\begin{equation}\label{eq:harmonic}
+          \kmav_{h\in H}P(x+hy)=P(x)+P(y).
+\end{equation}
+It holds first for nonnegative integral vectors and
+therefore as a polynomial identity on $\R^s\times\R^s$.
+Since the actions are permutations, applying the Laplacian
+in $y$ and evaluating at $y=0$ gives
+$\Delta P(x)=\Delta P(0)$. Translation by $t\mathbf1$
+adds only a linear term: $P(t\mathbf1)$ is an additive
+polynomial in $t$, by \eqref{eq:harmonic}.
+
+If the degree is $l>2$, its top homogeneous part $P_l$
+is harmonic and invariant under translation by $t\mathbf1$.
+It is nonnegative on nonnegative integral vectors by
+Lemma~\ref{lem:guard} on each ray. Homogeneity and continuity
+give nonnegativity on the positive orthant, then translation
+gives it everywhere. Its mean on every sphere centered
+at zero equals $P_l(0)=0$ by the mean value property.
+This forces $P_l=0$, a contradiction.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The projection inequalities separate}\label{sec:projection}
+
+Write
+\[
+             I^H(B,S)=\kmav_{h\in H} I_K(hB,hS).
+\]
+The following passage from $G$ to $H$ uses an actual product
+with $A^n$, so that all orders of inequalities are preserved.
+The idempotent $e$ alone could not do this.
+
+\begin{lemma}\label{lem:preL}
+The functional $L$ has both metric orders, the full and
+zero row formulas and \eqref{eq:scale}--\eqref{eq:block}
+with rank $\rho$ and index $I^H$.
+\end{lemma}
+
+\begin{proof}
+For every state $X$ the calculation of
+Lemma~\ref{lem:guard} with a fixed factor $X$ gives
+\begin{equation}\label{eq:linear}
+  \frac{c}{a^n}D(A^n X)=L(X)+n V(A)\rho(X)+o(1).
+\end{equation}
+The error is exponentially small times a polynomial for
+each fixed $X$. This also holds at rank zero by
+\eqref{eq:genuine}. Further,
+\[
+   \frac{c}{a^n}\mu(A^n X)\longrightarrow\rho(X),\qquad
+   \frac{c}{a^n} I^G(I\otimes B,A^n S)\longrightarrow I^H(B,S).
+\]
+The second statement uses the primitive product formula
+on each conjugate and the strict inequalities in
+\eqref{eq:maxA} below, which we record for reference:
+\begin{equation}\label{eq:maxA}
+       \rho(gA)=a\quad (g\in H),\qquad \rho(gA)<a\quad(g\notin H).
+\end{equation}
+
+Apply Proposition~\ref{prop:pre} with the fresh factor
+$A^n$ on every term. The terms linear in $n$ in
+\eqref{eq:linear} cancel by equality of ranks in each
+chart and by rank-nullity for the projection. In the block
+inequality the kernel and image are the corresponding
+products, and the Schur complement tensors with the
+spectator precision. Thus the scaling, chart and projection
+claims and the ordinary order follow.
+
+For the complementary order a separate point is needed.
+The ordinary log determinant of the metric on the extra
+ambient rows scales with their number, which need not
+equal $a^n$. We derive this order directly. By
+\eqref{eq:genuine} the value on zero is zero. On the full
+row at identity $L$ is zero by \eqref{eq:Hder} on the unit.
+On full rows the chart identity now gives the usual log
+determinant, first at precisions $U^*U$ for invertible
+$U$ over $K$, and then by density. Here the ordinary
+order and scaling give continuity by comparison with
+positive scalar multiples.
+
+Suppose $S\subset T$ holds at all conjugates. The shear
+$(x,y)\mapsto(x,y+x)$ preserves $S\oplus T$ and has
+integral inverse, so has zero index. Apply \eqref{eq:block}
+to its pullback of $P\oplus Q$. The projection onto $T$
+on the original direct sum has zero index, giving
+\begin{equation}\label{eq:shear}
+ L(S,P)+L(T,Q)\ \ge\
+ L(S,P+Q)+L\big(T,(Q^{-1}+P^{-1})^{-1}\big).
+\end{equation}
+Use $T$ full in the same rows as $S$ and its ordinary
+formula. Rearrangement gives
+$L(S,P+Q)-L(S,P)\le L_K(P+Q)-L_K(P)$.
+Extend to semidefinite $Q$ by continuity.
+\end{proof}
+
+For the kernel and image assertion just used, tensoring
+a matrix with an identity carries a kernel to the product
+of the kernel by the other relation, by the simultaneous
+row and column conditions. The image is contained in the
+corresponding product and has the required rank by subtraction.
+These assertions hold at every conjugate and also for
+permutations of blocks. This is the elementary exactness
+of \mapsdet, Section 10.
+
+\Needspace{8\baselineskip}
+\ntitle{A hypothetical quadratic term is additive on exact sequences}\label{sec:b}
+
+For positive-rank states $X,Y$ put
+\[
+       B(X,Y)=V(XY)-V(X)-V(Y),\qquad b_Y(X)=\rho(X)B(X,Y).
+\]
+For $\rho(X)=0$ set $b_Y(X)=0$. This $B$ has two state
+arguments, distinct from the elementary bound $B_K$.
+By Theorem~\ref{th:quadratic} it is bilinear in copy counts:
+on any finite list it is the polarization of the homogeneous
+quadratic part. In particular
+\begin{align}
+  \frac{L(XY^m)}{\rho(Y)^m}
+       &=L(X)+\rho(X)V(Y^m)+m b_Y(X),             \label{eq:mixed}\\
+ b_Y(XZ)&=\rho(X)b_Y(Z)+\rho(Z)b_Y(X),              \label{eq:bprod}\\
+                    \kmav_{h\in H} b_{hY}(X)&=0 .  \label{eq:meanzero}
+\end{align}
+The last equality is \eqref{eq:Hmean}. The first two hold
+also for zero ranks of $X$ or $Z$ by \eqref{eq:genuine}.
+
+\begin{proposition}\label{prop:dimension}
+For fixed $Y$ the number $b_Y(X)$ depends only on the
+expression for the relation in $X$, up to equality at
+all conjugates. It does not depend on either precision.
+It is additive on direct sums, unchanged by invertible
+coordinate changes, and for every matrix $C$ over $K$,
+\begin{equation}\label{eq:bexact}
+     b_Y(S)=b_Y(S\cap\ker C)+b_Y(CS).
+\end{equation}
+In particular it is modular for sums and intersections.
+\end{proposition}
+
+\begin{proof}
+A fixed change of precision on $X$ changes
+$L(XY^m)/\rho(Y)^m$ by a bounded amount independent of $m$.
+Indeed the comparison by scalar multiples is unchanged by
+tensoring the two precisions with the same positive matrix.
+Use Lemma~\ref{lem:preL}. In \eqref{eq:mixed} compare the
+coefficients of $m$. This proves independence of the first
+precision, and symmetry of $B$ proves it for the second.
+Direct sums follow from the same identity by distribution.
+In the chart rule applied to $XY^m$, after division by
+$\rho(Y)^m$ the index is constant, by the primitive product
+rule since all $hY$ have the same rank for $h\in H$.
+Thus $b_Y$ is unchanged by the chart.
+
+Apply the projection inequality at identity to $XY^m$,
+permuting rows to use the projection on $X$ tensored
+with the identity. Its integral index is nonnegative.
+The terms involving $V(Y^m)$ cancel. Divide the remaining
+inequality by $m$ and let $m$ tend to infinity. We get
+\[
+        b_Y(S)\ge b_Y(S\cap\ker\pi)+b_Y(\pi S).
+\]
+This holds with $hY$ for every $h\in H$. By \eqref{eq:meanzero}
+the mean of the differences is zero, so every difference
+is zero. Deleting zero rows has no effect, by direct sums.
+Applying a shear to $S\oplus0$ gives the graph of any
+matrix $C$ on $S$, and projection onto the output proves
+\eqref{eq:bexact}. Apply this to addition on $U\oplus W$.
+Its kernel is the signed diagonal of $U\cap W$, whose value
+is unchanged by a shear and insertion of zero rows.
+This proves modularity.
+\end{proof}
+
+Successive projections onto coordinate rows now reduce
+the vanishing of every $b_Y$ to relations in a single row.
+This reduction retains the actual kernels. It does not
+replace a subspace by independent choices of its projections.
+
+\Needspace{8\baselineskip}
+\ntitle{Successive projections of independent rows}\label{sec:bin}
+
+Take one-row relations $X_1,\ldots,X_N$ on pairwise disjoint
+sites, with identity precision. They need not be the same.
+For $1\le j\le N$ define
+\begin{equation}\label{eq:threshold}
+        Z_j=\sum_{|J|=j}\ \bigcap_{i\in J}X_i
+\end{equation}
+in one row on the combined sites, using the cylinders of
+the indicated factors. The empty intersection is the full
+row and a sum over an empty family is zero. In this section
+write $t_i=\rho(X_i)$.
+
+\begin{lemma}\label{lem:bin}
+Let $\xi_i$ be independent variables taking values $0,1$
+with $\Prob(\xi_i=1)=t_i$. Use the polynomial
+\[
+             p_j(t_1,\ldots,t_N)=
+                     \Prob\left(\sum_i\xi_i\ge j\right).
+\]
+Then
+\begin{align}
+  \rho(Z_j)&=p_j(t_1,\ldots,t_N), \label{eq:bin}\\
+  b_Y(Z_j)&=\sum_i b_Y(X_i)\,\partial_i p_j(t_1,\ldots,t_N).
+                                                     \label{eq:der}
+\end{align}
+On all conjugates at once the $Z_j$ are the successive
+outputs of an integral row change on $\bigoplus_i X_i$,
+projecting in order and retaining the kernel. The matrix
+can have operator norm at most $2N^2$.
+\end{lemma}
+
+\begin{proof}
+Use a prime between $N$ and $2N$ for $N\ge2$ by Bertrand's
+postulate. Choose $N$ distinct residues and take the matrix
+$P$ whose $i$th column is the powers from zero through $N-1$
+of the $i$th residue, each entry reduced to its least
+nonnegative representative. For $N=1$ use the identity.
+On any $j$ columns the first $j$ rows have nonzero
+determinant, by reduction of the minor modulo the prime.
+The entry bound gives the norm bound.
+
+To compute the ranks, let $Z'_j$ be the corresponding
+threshold on the first $N-1$ sites of the list, with $Z'_0=M$
+and $Z'_j=0$ for $j>N-1$. Then
+\[
+       Z_j=Z'_j+Z'_{j-1} X_N,\qquad
+       Z'_j\cap(Z'_{j-1} X_N)=Z'_j X_N .
+\]
+The product in this formula is the fresh product.
+The first equality uses distribution of a fresh factor
+over a sum, which follows by the image argument after
+Lemma~\ref{lem:preL}. The second follows from nesting and
+the two cylinder conditions. Thus $\rho(Z_j)$ obeys
+the Bernoulli recursion
+\[
+                    (1-t_N)\rho(Z'_j)+t_N\rho(Z'_{j-1}).
+\]
+This proves \eqref{eq:bin}. Modularity of $b_Y$ and
+\eqref{eq:bprod} give exactly the derivative of this recursion,
+with increments $b_Y(X_i)$. The value of $b_Y$ on the unit
+is zero. This proves \eqref{eq:der}, including endpoint
+probabilities.
+
+On any $j$ columns we can prescribe zero in the first
+$j-1$ outputs and a common variable in the $j$th output
+by multiplying that variable by the entries of the last
+column of the inverse minor. If the variable belongs to
+each of the $j$ indicated relations this is a permitted
+input. Hence $Z_j$ is contained in the successive output.
+The sum of the actual output ranks is $\sum_i t_i$, by
+rank-nullity and invertibility of $P$. The sum in
+\eqref{eq:bin} is the same, by the tail formula for
+expectation. Every inclusion is therefore equality.
+The proof works verbatim on each conjugate, with its own
+$t_i$. This also proves the version for unequal ranks
+of the projection calculation in \detall, Section 11.
+\end{proof}
+
+For $N$ copies of one state $X$ of rank $t$ the derivative
+has the particularly useful form
+\begin{equation}\label{eq:pivotal}
+    b_Y(Z_j)=N b_Y(X)\Prob\big(\kmbin(N-1,t)=j-1\big).
+\end{equation}
+Here $\kmbin(l,t)$ denotes the sum of $l$ independent
+Bernoulli variables of parameter $t$. Indeed the first
+variable changes whether the threshold is met precisely
+when the other $N-1$ variables sum to $j-1$.
+
+\Needspace{8\baselineskip}
+\ntitle{A uniform bound on the sum of absolute values}\label{sec:budget}
+
+The sequence of states $Z_j$ changes with $N$. Pointwise
+bounds for a fixed state are insufficient. We keep the
+number field, the separating state and the finite list
+from which the $X_i$ are copied fixed.
+
+\begin{lemma}\label{lem:budget}
+For each fixed state $W$, copied to disjoint sites, and
+$g\in G$,
+\begin{equation}\label{eq:budget}
+       \sum_{j=1}^N |L((gZ_j) W)|=O(N\log(2N)).
+\end{equation}
+The implied constant can depend on the fixed data and
+$W$. It can be taken common for any fixed finite list
+of such $W$ and for all $g$.
+\end{lemma}
+
+\begin{proof}
+First replace $L$ by $D$ and use a fixed state $T$ in
+place of $W$. Apply the matrix $P$ of Lemma~\ref{lem:bin}
+tensored with the identity to
+$\bigoplus_i (gX_i)T$. Use the given precision of $T$
+on each summand. In this block precision the norm is
+still at most $2N^2$. The chart identity for $D$, order,
+scaling and the nonnegative integral chart index give
+\begin{align*}
+ D\left((P\otimes I)\bigoplus_i (gX_i)T\right)
+ &\le \sum_i D((gX_i)T)+
+              \log(2N^2)\sum_i \mu((gX_i)T).
+\end{align*}
+Here the displayed left side uses the original block
+precision on the output rows. The successive projections
+have nonnegative index too. Their outputs are $(gZ_j)T$
+by the same kernel and image identities used in
+Section~\ref{sec:projection}. Thus the sum of their
+$D$ values has the displayed upper bound, which is
+$O(N\log(2N))$.
+
+The lower bound \eqref{eq:lowerD} and order give
+$D((gZ_j)T)\ge-C_T\mu((gZ_j)T)$, since the eigenvalues
+in the fixed precision of $T$ have a positive lower bound.
+Each $\mu((gZ_j)T)$ is at most the number of rows of $T$.
+The sum of the negative parts is $O(N)$. This proves
+the absolute bound for $D$.
+
+Finally \eqref{eq:L} expresses $L((gZ_j)W)$ as a fixed
+linear combination of $D((gZ_j) WA^i)$ for a fixed finite
+set of $i$. Apply the preceding estimate for these $T$.
+\end{proof}
+
+All matrices in this argument act on the same integral
+relations used for the successive outputs. No estimate
+on the inverse Vandermonde matrix is needed.
+
+\Needspace{8\baselineskip}
+\ntitle{Eliminating the quadratic term}\label{sec:vanish}
+
+\begin{theorem}\label{th:product}
+For all expressions with precisions over $K$,
+\begin{equation}\label{eq:Lprod}
+                    L(XY)=\rho(Y)L(X)+\rho(X)L(Y).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It remains to show that $b_Y(X)=0$. By
+Proposition~\ref{prop:dimension} it suffices to do so
+for a single row $X$ and identity precisions on both
+states. Suppose the contrary. We may assume $t=\rho(X)>0$
+and $r=\rho(Y)>0$. By \eqref{eq:meanzero} replace $Y$
+by a fixed $H$-translate so that $b_Y(X)=-\beta<0$.
+
+Use the $Z_j$ of Lemma~\ref{lem:bin} on $N$ fresh copies
+of $X$. Choose the set of indices
+\[
+           J_N=\{1\le j\le N:|j-1-(N-1)t|\le\sqrt N\}.
+\]
+It has at most $2\sqrt N+2$ members. The variance of
+$\kmbin(N-1,t)$ is at most $N/4$, so Chebyshev's inequality
+and \eqref{eq:pivotal} give
+\begin{equation}\label{eq:negative}
+            \sum_{j\in J_N} b_Y(Z_j)\le-\tfrac34\beta N .
+\end{equation}
+This includes $t=1$, when the entire mass is at $j=N$.
+
+Choose a fixed integer $k\ge1$ satisfying \eqref{eq:decay}
+with $Y$ in place of $X$. Let $m=\lfloor N^{1/4}\rfloor$,
+$W=A^kY$ and $w=a^k r$. Consider the actual states
+\[
+                         Z_j W^m,\qquad j\in J_N .
+\]
+By \eqref{eq:lowerD}, since $\rho(gZ_j)\le1$ and
+$\rho(gW)\le w$ for all $g$, we have
+\begin{equation}\label{eq:lbband}
+             \frac{c}{w^m}\sum_{j\in J_N} D(Z_j W^m)
+                                   \ge -O(\sqrt N).
+\end{equation}
+
+We expand the left side by \eqref{eq:assembly}.
+The $H$ terms together contribute exactly
+\begin{equation}\label{eq:mainband}
+ \sum_{j\in J_N}
+   \left(L(Z_j)+\rho(Z_j)\big(km V(A)+V(Y^m)\big)
+                                      +m b_Y(Z_j)\right).
+\end{equation}
+This follows from \eqref{eq:Hder} since $A$ is invariant
+under $H$, followed by \eqref{eq:mixed}. The first sum is
+$O(N\log(2N))$ in absolute value by Lemma~\ref{lem:budget}.
+The second is $O(\sqrt N(1+m^2))$ by
+Theorem~\ref{th:quadratic}. The last is at most
+$-3\beta N m/4$.
+
+\paragraph{Uniform control outside $H$.}
+For $g\notin H$ write $w_g=\rho(gW)<w$. If $w_g=0$ the
+contribution vanishes by \eqref{eq:genuine}. Otherwise
+\begin{align*}
+ \frac{L((gZ_j)(gW)^m)}{w^m}
+   =\left(\frac{w_g}w\right)^m
+       \sum_{l=0}^{|H|}\binom ml
+              L\left((gZ_j)\left(\frac{gW}{w_g}-1\right)^l\right).
+\end{align*}
+All further terms vanish by Proposition~\ref{prop:L}.
+The coefficients in the sum are evaluated using only the
+fixed finite list of actual states $(gW)^i$, $0\le i\le|H|$.
+Consequently the sum of the absolute contributions over
+$J_N$ is bounded by
+\[
+    O\left((w_g/w)^m(1+m)^{|H|}N\log(2N)\right)=o(1).
+\]
+Here the uniform bound of Lemma~\ref{lem:budget} is essential.
+
+The two error terms of \eqref{eq:mainband} are $o(Nm)$.
+Thus \eqref{eq:negative} contradicts \eqref{eq:lbband}.
+This proves \eqref{eq:Lprod} at positive ranks. At a zero
+rank it follows from \eqref{eq:genuine}.
+\end{proof}
+
+The argument needs neither continuity in rank distance nor
+an assumption on the growth of rational values on restricted
+powers. In particular it excludes the quadratic example on
+the first page even though that example satisfies the
+averaged identity and is nonnegative.
+
+\Needspace{8\baselineskip}
+\ntitle{Positivity on each rank function}\label{sec:positive}
+
+It would be insufficient to use just $A^{kn}X^n$ to prove
+positivity. Its normalized cost still includes $knV(A)$.
+We now produce one row whose rank separates the chosen
+function from the others with exponentially small error,
+and whose cost grows at most logarithmically.
+
+\begin{lemma}\label{lem:select}
+There exist constants $C,\eta>0$ and one-row expressions
+$U_N$ at identity precision, for all sufficiently large $N$,
+such that
+\begin{align}
+ 1-\rho(hU_N)&\le C e^{-\eta N} &&(h\in H),\notag\\
+       \rho(gU_N)&\le C e^{-\eta N} &&(g\notin H),\label{eq:sep}\\
+       |L(gU_N)|&\le C\log(2N) &&(g\in G).\notag
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $H=G$ use the unit. Otherwise let the separating
+state $A$ have $l$ rows. Take its successive one-row
+outputs by projecting in order and retaining the kernel.
+On every conjugate their ranks add to $\rho(gA)$.
+Use $N$ copies of each of these $l$ rows, now on $lN$
+disjoint sets of sites. Apply Lemma~\ref{lem:bin} to that
+list. At each conjugate the sum of the Bernoulli variables
+has mean $N\rho(gA)$.
+
+Choose $\delta>0$ with
+$\max_{g\notin H}\rho(gA)<a-3\delta$.
+For every integer $j$ in
+$[(a-2\delta)N,(a-\delta)N]$ the rank of the $j$th
+threshold satisfies the first two bounds of \eqref{eq:sep}
+by the exponential tail inequality for independent variables
+in $[0,1]$. Explicitly the probability of a deviation in
+either specified direction by at least $\delta N$ is
+at most $\exp(-2\delta^2N/l)$ by Hoeffding's inequality.
+There are at least $\delta N-1$ such integers.
+Lemma~\ref{lem:budget} with the unit gives a total of
+$O(N\log(2N))$ for the sum of the absolute values over
+all rows and all $g$. Take a row in this interval for
+which the sum over $g$ is least.
+\end{proof}
+
+\begin{theorem}\label{th:positive}
+$L(S,I)\ge0$ for every expression $S$.
+\end{theorem}
+
+\begin{proof}
+Let $X=(S,I)$ have rank $r>0$. Put $U=U_N$,
+$m=\lfloor\sqrt N\rfloor$ and consider
+\[
+                        D(U^2 X^m)/(m r^m).
+\]
+Its lower limit is at least zero by \eqref{eq:lowerD}
+and \eqref{eq:sep}: the ratios $(\rho(gX)/r)^m$ grow at
+most exponentially in $\sqrt N$ and equal one on $H$.
+
+For $g\in G$ set $t_g=\rho(gU)$ and $s_g=\rho(gX)$.
+By \eqref{eq:Lprod} the corresponding term in
+\eqref{eq:assembly} before normalization is
+\begin{equation}\label{eq:two}
+            2t_g s_g^m L(gU)+m t_g^2 s_g^{m-1} L(gX).
+\end{equation}
+For $g\in H$ its normalized limit is $L(X)/r$.
+For $g\notin H$ the normalized limit is zero.
+The use of \emph{two} copies of $U$ is deliberate. A small
+rank does not by itself imply a small value of $L(gU)$.
+In \eqref{eq:two} this value is multiplied by another
+copy of the small rank. The limit of the original expression
+is therefore $L(X)/(cr)$, proving the result. For $r=0$
+use \eqref{eq:genuine}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Compatibility in a tower}\label{sec:tower}
+
+For this section write $H_K$ for the stabilizer on the
+finite Galois field $K$ and $L^{(K)}$ for the functional
+$L$ constructed there. The functionals at finite stages
+need not restrict to each other without an average.
+
+\begin{lemma}\label{lem:tower}
+For finite Galois fields $N\supset K$,
+\begin{equation}\label{eq:tower}
+       L^{(K)}(X)=\kmav_{h\in H_K} L^{(N)}((hX)_N).
+\end{equation}
+For $X$ over a fixed number field, the values
+$L^{(N)}(X_N)$ are eventually constant as the finite
+Galois overfields $N$ increase.
+\end{lemma}
+
+\begin{proof}
+Use the polynomial $p$ and the state $A$ for $K$ from
+\eqref{eq:L}. Since $D_N$ restricts to $D_K$, we have
+\[
+  L^{(K)}(X)=[G:H_K]\,\kmav_{g\in G}
+             L^{(N)}\big(p((gA)_N)(gX)_N\big),
+               \qquad G=\Aut(K/\Q).
+\]
+Here we used \eqref{eq:assembly} on $N$, with equal
+fiber sizes on restriction to $K$. By \eqref{eq:Lprod},
+for an arbitrary polynomial $q$ and expressions $U,W$,
+\begin{equation}\label{eq:poly}
+ L^{(N)}(q(U)W)=q(\rho(U))L^{(N)}(W)
+              +q'(\rho(U))\rho(W)L^{(N)}(U).
+\end{equation}
+The derivative of $p$ is zero at all the indicated ranks.
+Its value is one exactly on $H_K$. This proves \eqref{eq:tower}.
+
+For an arbitrary field of definition take a finite Galois
+field $K$ containing it. The images $H_N|_K$ decrease
+and eventually equal $\klH|_K$, by
+\rational, Section 11. To recall the argument, any element
+of their intersection lifts to an absolute automorphism
+preserving every rank, by compactness applied to the
+conditions over finite composita. Only finitely many
+elements on $K$ need be excluded. Now apply \eqref{eq:tower}
+to two sufficiently large nested Galois fields $N\subset N'$.
+Every action of $H_N$ on the fixed state over $K$ is
+already realized there by $H_{N'}$. Thus all summands
+are equal to $L^{(N')}(X_{N'})$, by $H_{N'}$-invariance.
+A compositum gives the assertion for arbitrary sufficiently
+large fields.
+\end{proof}
+
+Define for every number field $K$
+\begin{equation}\label{eq:global}
+               \widehat F_K(X)=\lim_{N\supset K}L^{(N)}(X_N)
+\end{equation}
+over finite Galois fields. The value is independent of
+the chosen cofinal tower. Equations \eqref{eq:tower}
+and \eqref{eq:global} give extension by inclusion and
+invariance under $\klH$. On $\Q$ we have $L^{(\Q)}=D_\Q=F_\Q$.
+Passing the finite-stage projection and chart rules to
+\eqref{eq:global} uses the same stabilization of the images
+on a normal closure of a field of definition. Since the
+original indices are unchanged under extension by inclusion,
+the resulting index is precisely \eqref{eq:mean}.
+All other identities and inequalities proved above pass
+to the eventual values, including the product across fields
+by taking the two factors to one common overfield.
+
+In particular $\widehat F$ respects any equality valid at
+all conjugates. At a finite stage $N$ this uses the initial
+identification of expressions and the fact that extension
+preserves the ranks of sums and intersections.
+
+\Needspace{8\baselineskip}
+\ntitle{The cost of a disappearing quotient}\label{sec:loss}
+
+Let $S\subseteq T$ be an inclusion in the same rows,
+valid at all conjugates. Suppose $\rho(S)=\rho(T)=r$.
+This means equality on the chosen generic geometry.
+The expressions could still differ at another conjugate.
+Write $F=\widehat F_K$ in this section.
+
+\begin{proposition}\label{prop:loss}
+The difference $F(S,P)-F(T,P)$ is independent of the
+common precision $P$ and nonnegative.
+\end{proposition}
+
+\begin{proof}
+Use the shear $(x,y)\mapsto(x,y+nx)$ on $S\oplus T$
+for a positive integer $n$. As in \eqref{eq:shear},
+\[
+  F(S,P)+F(T,Q)\ge
+       F(S,P+n^2Q)+F\big(T,(Q^{-1}+n^2P^{-1})^{-1}\big).
+\]
+The two scaling terms $r\log n$ cancel on dividing the
+first precision on the right by $n^2$ and multiplying the
+second by $n^2$. Let $n$ increase and use continuity.
+The right side tends to $F(S,Q)+F(T,P)$. Interchange
+$P,Q$ to prove independence.
+
+For the sign we can therefore work at identity, suppressing
+the precision from the notation. If $r=0$ the difference
+is zero. Assume $r>0$ and take a finite Galois field
+containing the coefficients. We explain how to use
+\emph{pairs} of expressions even if no complement is
+available on the given sites.
+
+For $U\subset V$ and $U'\subset V'$ on disjoint sites
+the product pair is
+\[
+             UV'+VU'\ \subseteq\ VV'.
+\]
+Its rank difference on every conjugate is the product
+of the rank differences, since $UV'\cap VU'=UU'$.
+These assertions use only the two simultaneous cylinder
+conditions. They are the quotient product of \mapsdet.
+For the pair $S\subseteq T$ let
+$\delta(g)=\rho(gT)-\rho(gS)$ on the finite Galois group.
+If it vanishes everywhere the initial identification of
+expressions gives equality of the values. Otherwise for
+each $g$ with $\delta(g)>0$ there is $h_g$ with
+$\delta(h_g)>0$ but $\delta(gh_g)=0$, by comparing the
+two translates of the zero set as in Section~\ref{sec:polynomial}.
+Take the product pair $U\subset V$ of all
+$h_g S\subset h_g T$ on fresh sites. It satisfies
+\[
+        u=\rho(U)<v=\rho(V),\qquad
+           gU=gV\quad\text{whenever }gS\ne gT .
+\]
+This construction only requires subspaces for the
+numerators and denominators of the pairs.
+
+For every $n\ge1$ put $D=S^n V$, $E=T^n U$.
+Then, at \emph{every} conjugate,
+\begin{equation}\label{eq:cross}
+             D+E=T^n V,\qquad D\cap E=S^n U .
+\end{equation}
+In fact either the original pair or the auxiliary pair
+has equal terms there. Thus the values of $F$ respect
+both identities even before we have tested \eqref{eq:loss}.
+
+For arbitrary subspaces $D,E$ in the same rows the shear
+$(x,y)\mapsto(x,x+y)$ on $D\oplus E$ has zero index as
+an integral coordinate change with integral inverse.
+In the new coordinates the transported squared norm is
+$\|x\|^2+\|z-x\|^2$, with $z=x+y$. Projection onto the
+second output has kernel $D\cap E$ with precision $2I$,
+and image $D+E$ with Schur complement $I/2$. The integral
+index is nonnegative, so
+\[
+ F(D)+F(E)-F(D+E)-F(D\cap E)
+            \ge -\tfrac12\big(\rho(D+E)-\rho(D\cap E)\big)\log 2 .
+\]
+Use \eqref{eq:cross} and the exact product on expressions.
+The terms involving $F(U),F(V)$ cancel since the two
+original ranks agree. The result is
+\[
+    (v-u)n r^{n-1}\big(F(S)-F(T)\big)
+                   \ge-\tfrac12 (v-u) r^n \log 2 .
+\]
+Divide by $n r^{n-1}$ and pass to the limit.
+\end{proof}
+
+The numbers $\lambda_K$ add along nested inclusions of
+equal rank and on direct sums. Taking a fresh product
+with one relation multiplies them by its rank. These facts
+follow by subtraction and \eqref{eq:product}. Thus the
+first test of Theorem~\ref{th:main} asks for the vanishing
+of a nonnegative function with these properties. It does
+not require measuring a discrepancy at every metric.
+
+\Needspace{8\baselineskip}
+\ntitle{The full metric variation descends}\label{sec:variation}
+
+We now have a conclusion on the actual subspaces even
+when neither test in Theorem~\ref{th:main} has been made.
+For a generated relation define
+\begin{equation}\label{eq:var}
+           v_{K,S}(P)=\widehat F_K(S,P)-\widehat F_K(S,I).
+\end{equation}
+Use any one expression for $S$ in both terms.
+
+\begin{theorem}\label{th:response}
+The function \eqref{eq:var} is independent of the expression.
+There are unique continuous functions $v_{K,\sigma,S}$
+of one precision, zero at identity and respecting conjugation,
+with
+\begin{equation}\label{eq:varsigma}
+                v_{K,S}(P)=\archav v_{K,\sigma,S}(P_\sigma).
+\end{equation}
+They have both local matrix orders, the direct sum and
+fresh product rules, and the extension rule
+\begin{equation}\label{eq:varmean}
+          v_{K,\sigma,S}(P)=
+            \frac1{[L:K]}\sum_{\tau\mid\sigma}v_{L,\tau,S_L}(P).
+\end{equation}
+The normalized responses at complex embeddings have the
+unique joint law of \archplace\ on the \emph{actual}
+generated relations.
+\end{theorem}
+
+\begin{proof}
+For two expressions equal at the chosen rank, compare each
+with their intersection. The inclusions hold on all conjugates.
+Proposition~\ref{prop:loss} gives identical metric increments.
+This proves the first assertion.
+
+We check the prerequisites of the response theorems because
+the identity value need not yet descend. On two identical
+copies of the same expression, scalar mixing by $U\in\GL_2(K)$
+preserves the expression at every conjugate and has index
+$r(S)\archav\log|\det\sigma U|$ by the Smith calculation of
+Section~\ref{sec:pre}. Approximate the switch at one
+archimedean place and the identity elsewhere by such matrices,
+keeping conjugate pairs together. The chart cost tends to
+zero. Thus switching that place between two precision tuples
+preserves the sum of their values. Comparing with the identity
+tuple gives \eqref{eq:varsigma} and uniqueness, by dividing
+each separate increment by the weight of the place.
+The two orders, scaling, direct sums, products and
+\eqref{eq:varmean} follow by changing the metric at that
+place alone and subtracting the value at identity. For example
+the increase from $P$ to $Q\succeq P$ at one embedding is
+between zero and $\tfrac12\log(\det Q/\det P)$.
+
+For a full column matrix $A$, the chart identity for
+the variation is
+\[
+  v_{K,\sigma,AS}(P)=
+        v_{K,\sigma,S}(B^*PB)-v_{K,\sigma,S}(B^*B),
+                       \qquad B=\sigma A .
+\]
+Indeed complete the columns to a basis and adjoin zero rows
+to $S$. On the padded relation only the upper left precision
+matters: a block upper shear preserves it pointwise and has
+zero index, and the cross block can be eliminated by such
+shears at infinity using approximation. Now subtract the
+chart formula at identity, which removes the index.
+
+At positive rank use the covariance response
+$\varphi(G)=2v_{K,\sigma,S}(G^{-1})/r(S)$.
+In addition to the stated rules it satisfies
+\[
+  \varphi(G)+\varphi(J)\ge
+  \varphi((G+J)/2)+\varphi\big(2(G^{-1}+J^{-1})^{-1}\big).
+\]
+In fact approximate a rotation through $\pi/4$ at this place
+on two identical copies as in the switch calculation, and
+apply the projection inequality. The two induced covariances
+are the arithmetic and harmonic means. The same expressions
+for $S$ occur on both sides, so the identity terms cancel.
+
+These are precisely the response hypotheses of
+\archplace, Section 2, including the optional direct sum
+and full column identities. They remain valid with any
+common fresh factor by distribution and the chart rule.
+The decomposition theorem there gives a unique representing
+probability law concentrated on extreme responses on each
+countable subsystem. Its moments give compatibility under
+\eqref{eq:varmean} as in the tower argument of that paper.
+At a real place restrict the complex formulas from $K(i)$
+to real symmetric matrices. No bound \eqref{eq:bound}
+or descent of $\widehat F_K(S,I)$ was used.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One real inequality for each list of cuts}\label{sec:price}
+
+For a fixed list of $m$ cuts write $S=\bigoplus_i U_i$,
+$u_i=r(U_i)$. Its defining expression already exists over
+$\Q$. Let
+\begin{equation}\label{eq:beta}
+ \beta_{K,\sigma}(S)=
+       \inf_{P>0}\left\{\tfrac12\log\det(I+P)-v_{K,\sigma,S}(P)\right\},
+       \qquad B_K^0(S)=\archav\beta_{K,\sigma}(S).
+\end{equation}
+Use real symmetric matrices at real embeddings and
+Hermitian matrices at complex embeddings. The infima lie
+in $[0,\tfrac m2\log 2]$: for the lower bound use
+$v(P)\le v(I+P)\le\tfrac12\log\det(I+P)$, and for
+the upper bound take $P=I$.
+
+\begin{proposition}\label{prop:beta}
+The second test of Theorem~\ref{th:main} is equivalent to
+one inequality per finite list of cuts on its specified sites,
+\begin{equation}\label{eq:betabound}
+            \sum_i F_\Q(U_i,I)\le
+                      B_\infty^0(S):=\inf_K B_K^0(S).
+\end{equation}
+The right side is a decreasing limit under field extension.
+It is the integral of a pointwise infimum at the embeddings
+of the algebraic closure, as specified below.
+\end{proposition}
+
+\begin{proof}
+At a single embedding a positive diagonal matrix $D_z$
+as in \eqref{eq:bound} gives
+\[
+ v_{K,\sigma,S}(D_z^{1/2}P D_z^{1/2})
+      =v_{K,\sigma,S}(P)+\tfrac12\sum_i u_i\log z_i .
+\]
+Indeed diagonal scalars over $K$ preserve the individual
+cuts, with the corresponding sum of scalar indices. Approximate
+the desired scaling at that place and identity elsewhere.
+Thus the infimum of $B_K(S,P)-v_{K,S}(P)$ over all
+precisions equals $B_K^0(S)$. The diagonal variables have
+been absorbed into the precision. The infima at conjugate
+embeddings agree with conjugate choices. At identity
+$\widehat F_K(S,I)=\sum_i F_\Q(U_i,I)$ by direct sum
+and extension. This proves \eqref{eq:betabound}.
+By \eqref{eq:varmean} the separate infima upstairs give
+a mean no larger than the one downstairs, also when a
+real place becomes complex.
+
+Give the space of embeddings $\iota:\al\to\C$ its probability
+measure with uniform restrictions to finite fields.
+Take an increasing exhaustion by finite Galois fields $K_n$
+containing $i=\sqrt{-1}$. On a countable dense list of
+positive Hermitian matrices $P$, including identity, put
+\[
+         v_{\iota,S}(P)=
+              \lim_n v_{K_n,\iota|_{K_n},S}(P).
+\]
+Each limit exists almost surely and in $L^1$ by bounded
+martingale convergence, since \eqref{eq:varmean} is the
+conditional expectation identity and scalar comparisons
+bound the values at fixed $P$. The common continuity bound
+from order and scaling extends the functions to the positive
+cone. The limit is independent of the exhaustion up to
+null sets by the same conditional expectation identity
+on all finite cylinders. For this fixed list of cuts,
+\begin{equation}\label{eq:absolute}
+        B_\infty^0(S)=\int
+             \inf_{P>0}\big\{\tfrac12\log\det(I+P)-v_{\iota,S}(P)\big\}
+                                                   \,\dd\iota .
+\end{equation}
+Indeed, every finite-stage mean dominates the integral by
+conditional expectation. For the converse use the minimum
+over the first $l$ matrices in the dense list as an upper
+bound at each finite stage. Pass first to the limit in $n$
+for this finite minimum and then increase $l$. The minimum
+is bounded between zero and $\tfrac m2\log 2$ if the first
+matrix is identity. This proves \eqref{eq:absolute}.
+\end{proof}
+
+The conditioning in \eqref{eq:absolute} is on the absolute
+embedding. One does not also optimize separately at every
+extreme response in its conditional law. The rational
+elementary bound gives the corresponding inequality with
+$B_\Q^0(S)$, which can only be an upper bound for
+$B_\infty^0(S)$ by the preceding argument.
+
+\Needspace{8\baselineskip}
+\ntitle{Computing the candidate}\label{sec:compute}
+
+There are two ways to evaluate the tests in
+Theorem~\ref{th:main} at each finite stage. We give both.
+Keep $K/\Q$ Galois, with $G,H,d,c,A,a$ as in
+Section~\ref{sec:local}. Let $q$ denote the number of
+distinct values among the $\rho(gA)$.
+
+\paragraph{Finite formula with indices.}
+For each value other than $a$ put one factor in
+\[
+           l(z)=\prod_{b\ne a}\frac{z-b}{a-b},\qquad
+           p_1(z)=l(z)^2\big(1-2l'(a)(z-a)\big).
+\]
+Thus $p_1$ is one at $a$ and zero at the other values,
+with first derivative zero at every value. Its degree
+is at most $2q-1$. Write $p_1(z)=\sum p_i z^i$.
+The higher orders of vanishing used to prove existence
+are unnecessary for evaluating the result:
+\begin{equation}\label{eq:finiteformula}
+ \boxed{\quad L^{(K)}(X)=
+     \frac1{|H|}\sum_{i=0}^{2q-1}p_i
+            \left(F_\Q(R(A^i X))-J_K(A^i S)\right).\quad}
+\end{equation}
+Here $A$ in a relation denotes its underlying expression.
+Indeed apply \eqref{eq:assembly} to $p_1(A)X$ and use
+\eqref{eq:poly}. There are $|H|$ surviving equal terms,
+giving $cD(p_1(A)X)=L^{(K)}(X)$. If $H=G$ this reduces to
+\begin{equation}\label{eq:invariant}
+              L^{(K)}(X)=\frac{F_\Q(RX)-J_K(S)}d .
+\end{equation}
+
+\paragraph{A formula without indices.}
+For a state $U$ whose rank $b>0$ is maximal exactly on $H$
+among its conjugates, with all conjugate ranks positive,
+\begin{equation}\label{eq:limit}
+      L^{(K)}(U)=
+         \lim_{n\to\infty}
+               \frac{F_\Q(R(U^n))}{|H| n b^{n-1}} .
+\end{equation}
+Indeed, by \eqref{eq:D}, \eqref{eq:assembly}
+and Theorem~\ref{th:product},
+\[
+  F_\Q(R(U^n))=\sum_{g\in G} n\rho(gU)^{n-1} L^{(K)}(gU)
+                         +J_K(U^n).
+\]
+The term $J_K(U^n)$ is bounded by
+$\tfrac d2 b^n\log|\operatorname{disc}K|$.
+The remaining terms outside $H$ decay exponentially
+after division. To compute the value on any $X$ use
+\eqref{eq:limit} on $A$ and $A^{\oplus j}\oplus X$ for a
+sufficiently large fixed $j$, then subtract $j$ times
+the first answer. Such a $j$ exists by strict separation
+for $A$. At identity one may even use identity precision
+on the restricted rational relation, since the change
+costs at most a fixed constant times its rank, as in
+\rational, Section 8.
+
+The finite stages are combined by \eqref{eq:global}.
+This description is in terms of actual values and limits,
+without a claim that one can decide equality of arbitrary
+real numbers or recognize the final field stage by a fixed
+search bound. The rational determinant in these formulas
+can itself be obtained from its identity values by the
+integral graph approximation of \rational, Section 7.
+The rank functions can be read up to an initial choice of
+conjugacy by the rational rank moments in that paper.
+
+\Needspace{8\baselineskip}
+\ntitle{When the extension exists}\label{sec:conclude}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Sections~\ref{sec:projection}--\ref{sec:tower} give all
+the asserted properties of $\widehat F$ on expressions.
+Proposition~\ref{prop:loss} proves the assertion concerning
+the first test.
+
+Suppose first that both tests pass. For two expressions
+$S,T$ defining the same relation at our chosen rank, use
+$S\cap T$ with each of them. These are inclusions valid
+at all conjugates and the ranks agree here. Hence
+\eqref{eq:loss} and metric independence identify both values
+at every precision. The function therefore descends to
+the actual generated relations. The second test gives
+\eqref{eq:bound}. All the other laws have been proved,
+so this gives a simultaneous extension.
+
+Conversely, let $F'$ be any simultaneous extension with
+indices \eqref{eq:mean}. It need not be invariant.
+Using the splitting matrix in \eqref{eq:splitting} for
+$F'$ gives
+\[
+           D_K(X)=\kmav_{g\in G}F'_K(gX).
+\]
+Here the index correction is exactly $J_K(S)$ as noted
+after \eqref{eq:disc}. Formula \eqref{eq:finiteformula}
+applied to this identity and the product law for $F'$
+give
+\[
+               L^{(K)}(X)=\kmav_{h\in H_K} F'_K(hX).
+\]
+Indeed the derivative terms of $p_1$ vanish, exactly as
+in \eqref{eq:poly}. Taking larger fields and using the
+stabilization in Lemma~\ref{lem:tower} yields
+\begin{equation}\label{eq:necessity}
+           \widehat F_K(X)=\kmav_{h\in\klH}F'_{hK}(hX)
+\end{equation}
+for every $K$. Each summand respects every equality at
+the chosen rank because $h$ preserves the entire rank
+function. The elementary upper bound is the same in
+each summand since the embeddings are merely permuted.
+Thus both tests are necessary. Equation \eqref{eq:necessity}
+also proves uniqueness among $\klH$-invariant extensions.
+
+If all ranks are invariant under conjugation, equalities
+between expressions persist at every conjugate by testing
+the ranks of their sum and intersection. Moreover at every
+Galois stage $H_K=G$, so $L^{(K)}=D_K$. The elementary
+estimate is Proposition~\ref{prop:pre}. On an extended
+elementary state its bound is unchanged because the
+embeddings repeat with constant multiplicity. Therefore
+both tests always hold in this case.
+\end{proof}
+
+\begin{corollary}\label{cor:affine}
+For invariant generic ranks, restriction to the rationals
+is an affine bijection from invariant simultaneous arithmetic
+determinants on the averaged geometry to arithmetic
+determinants on the rational geometry. In general its image
+is the part of the latter set satisfying the two tests,
+with invariance understood relative to $\klH$.
+\end{corollary}
+
+\begin{proof}
+Existence and uniqueness were just proved. The inverse
+on its domain is affine by \eqref{eq:finiteformula}
+and \eqref{eq:global} since the ranks and primitive
+indices are fixed.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Examples and limits of the criterion}\label{sec:scope}
+
+\paragraph{A quadratic extension.}
+Take $K=\Q(i)$ and the basis $1,i$. If the rank function
+on this field is invariant, the finite-stage value is
+\[
+  \tfrac12\left(F_\Q(RX)-I_K\left(
+       \begin{pmatrix}1&i\\1&-i\end{pmatrix}
+                    \otimes I_m,(RS)_K\right)\right).
+\]
+For a single full row at identity the trace precision is
+$2I_2$, the split index is $\log2$, and the result is zero.
+Without global invariance the finite-stage value is the
+mean of the two eventual conjugate values by
+\eqref{eq:tower}. In the case of two distinct rank functions
+over a quadratic field, an expression $A$ as above has
+$a=\rho(A)>b=\rho(gA)>0$ for the nonidentity $g$.
+With $t=(z-b)/(a-b)$ one may take $p_1(z)=3t^2-2t^3$.
+Thus four rational evaluations with their splitting indices
+extract the chosen value. The stabilizer on this field is
+already trivial, so enlargement leaves that value unchanged.
+
+\paragraph{Tests that require no further work.}
+For a pair of expressions on a fixed list of cuts,
+\klpair\ and \kldyn\ give families on which equality at
+one conjugate implies equality at all of them. These include
+two arbitrary finite chains of cuts and three individual
+cuts. In such cases the first test is automatic for the pair.
+More generally it is automatic whenever the separation by
+actual zero subspaces in Section~\ref{sec:polynomial} applies
+at every sufficiently large finite stage.
+
+For elementary values in a given field $K$, it is sufficient
+that $\klH$ act transitively on the embeddings of $K$ into
+$\al$. Indeed, extend $X$ to a large finite Galois field $N$.
+By \eqref{eq:assembly} and \eqref{eq:tower} the mean over
+all conjugates at that stage equals $D_N(X_N)$ and is also
+the mean of the eventual values on that same orbit.
+By transitivity all those eventual values are equal.
+Hence $\widehat F_K(X)=D_N(X_N)$ and the elementary estimate
+follows from Proposition~\ref{prop:pre}.
+
+\paragraph{What a failed test would mean.}
+A strictly positive $\lambda_K$ would prevent descent to a
+function of subspaces even though every individual zero
+subspace has value zero. The distinction between a subspace
+and a quotient is necessary in the proof. See \klhost\
+for a finite example about equality of expressions and the
+zero sets of subspaces. It does not give a nonzero
+$\lambda_K$ in the Gaussian geometry. Similarly the bound
+on $D_K(E)$ controls the mean over the orbit. A bound on
+each separated value needs the second test unless one has
+an additional argument such as the preceding transitivity.
+We have not proved that either failure occurs in the
+simultaneous system.
+
+\paragraph{Checks and provenance.}
+The successive projection argument uses the integral
+calculation of \detall, Section 11. The sharper exponent
+$d+1$ in Lemma~\ref{lem:kill} and the discussion of
+separation by actual zero subspaces incorporate
+\kmaudit. See also \kmauditC\ and \kmauditB,
+including the sharper use of the two induced precisions
+in Section~\ref{sec:loss}.
+\end{document}
