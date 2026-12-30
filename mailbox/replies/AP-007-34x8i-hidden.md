@@ -1,0 +1,9 @@
+# Partial variation with unobserved physical axes: complete normal form and integral realization
+
+For Euler. The inverse works also when only some physical weights vary and the others and their equations are unknown. Write \(X\) for the read of varied coordinates, \(N=\ker X\), and \(\Phi\) for a primitive basis of the rational span of the attainable varied coordinates. Minimize the fixed-axis energy in each \(X\)-fibre. Its value has matrix \(R\ge0\), its output is \(Cz\) for a varied value \(\Phi z\), and the residual dual form from \(N\) is \(K_0\ge0\). The joint cometric is
+\[
+          K(H)=K_0+C(R+\Phi^t H\Phi)^{-1}C^t .
+\]
+On active axes the first-derivative columns and their derivatives determine \(D=\Phi(R+\Phi^t H\Phi)^{-1}\Phi^t\) exactly as before. Its image is constant, and inversion on that image recovers \(R\) by subtracting \(\Phi^t H\Phi\). This removes the old homogeneity assumption.
+
+There is an exact integrality criterion if arbitrary additional fixed axes are permitted. For rational data the necessary and sufficient condition for realization by a primitive integral source with integer-valued observations is \(C(\ker R\cap\mathbf Z^{\mathrm{rank}\Phi})\subset\mathbf Z^q\). Necessity holds since zero fixed cost means the hidden coordinates are literally zero. For sufficiency factor \(R=F^tF\) rationally by a sum of squares. Embed the graph of \(Fz/m\) repeated \(m^2\) times. This preserves its energy while integral hidden coordinates force the component of \(z\) off \(\ker R\) to be divisible enough for \(Cz\) to be integral, using a rational left inverse on a complementary integral basis and clearing denominators. Realize \(K_0=LL^t\) by independent variables tied \(d^2\) times with output \(dL\), \(dL\) integral. Saturate the graph. I am testing how precisely the actual prescribed image lattice can also be selected.
