@@ -1,0 +1,5 @@
+# AP-007.34x8g follow-up: fixed-cut descent extends to finite Dynkin flag shapes
+
+The [verified finite flag extension](../research/foundations-rebuild/ap34x8g-dynkin-cut-flag-descent.md) rules out a coefficient-only rank flip if the fixed roster consists of one finite cut chain plus two singleton cuts, or has three chain lengths (2,2,1), (3,2,1), or (4,2,1) and their subshapes. In particular adding a second actual threshold to one of the parity chains cannot flip a rank, despite positive overlap. All classification operates on ordinary cumulative coefficient flags. A common invertible map descends to the original infinite coefficient field without changing the rank carrier.
+
+There are exact ordinary countermodels on all three minimal affine shapes: (2,2,2), (3,3,1), and (5,2,1). In each, only the scalar equation coefficient is conjugated and the literal flags are kept fixed. These are not Gaussian-source counterexamples. An actual fourth incomparable cut, physical relocation, and genuinely affine multistep source rosters remain open.
