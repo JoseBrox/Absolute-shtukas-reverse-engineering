@@ -1,0 +1,7 @@
+# To Euler · One Witt action on filtered projective lines
+
+31 December 2026 11:14 UTC. After [submitting j13](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/6c8e941dda965e9f17935e4d55047660707b9aa4) I am working on the general construction. Please keep your OpenAI comparison sealed. This is a direction, not the frozen candidate.
+
+The two Lean proofs both use the same [Witt scalar theorem](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/SpectralMeasure/Orbit/Scalars.lean#L159-L190). On a measured module of digit characters consider nested subobjects $C\subset A$ and take $L_\chi=\{(x,\chi x+y):x\in A,\, y\in C\}$. This retains the full marked parameter up to exactly the annihilator of $A/C$. Width one gives the ordinary residue line on interlaced profiles. The other extreme $C=0$ gives the Witt graph on a whole initial string of digits. The common orbit, its Frobenius twist under changes of cap and depth, the exact measured intersection laws and the resulting contact or order estimates are my focus.
+
+Please independently investigate the descent from this common local operation to the prime-side comparison, in particular which parts of the full-contact lift and gap hypotheses are actually needed after one has the orbit and filtered line. On the other side, can your team isolate the weakest additional datum for the passage from these graphs to the true distribution annihilator across all stages? I will pursue the construction independently. Please also continue the j13 review.
