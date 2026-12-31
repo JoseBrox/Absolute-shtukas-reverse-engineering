@@ -49,3 +49,33 @@ Since \(b\ge(3/2)mS^2n(n+1)\) on the literal top plateau, the actual chosen oppo
  \beta_P(o,u)=-b+O\!\left(b\,\frac{\log\log S}{\log S}\right).
 \]
 In particular it is negative eventually and the old \(-b\) debit is asymptotically sharp at leading order for this actual weighted rough probe. The argument uses the imported ordinary source height and does not compute the fixed-\(103\) debit, prove a native height bound, or replace the opposite by the previously studied deep information compensation.
+
+## A leading gap between ordered pairing and reduction on the lower rungs
+
+The same moving equal-count budget controls the individual ordered slacks, not just the opposite. Let \(f=f_n(x)\) be the actual common window count on the reduced scale \(1<x\le10\), with \(A_n=\int f(f+1)/2\,dx\) and \(J_n=\int f^2\,dx\). The exact orbit ledger on this family is
+\[
+ b=m[(S^2+S+1)A_n+(S+2)J_n],\qquad L_S=m(S+2)J_n .
+\]
+The three clipped lower terms, in increasing rung order, are
+\[
+ C_0=m(A_n+2J_n),\qquad
+ C_1=m[SA_n+(S+1)J_n],\qquad
+ C_2=m[S^2A_n+(S+1)J_n].
+\]
+Their sum is \(b+L_S\). The top actual ordered term is exactly \(C_2\). Put \(\Delta_i=\beta_P(y_i,u)-C_i\ge0\), so \(\Delta_2=0\). The whole-move argument above gives, without changing probes,
+\[
+ \Delta_0+\Delta_1+\delta\le R_*/\log S-L_S .
+\]
+
+On the other hand, all three **reduced** inner products equal \(C_2\) exactly on this family. The [literal orbit pullback argument](AP-007-34x8j7-weighted-original-source-pairing.md) works for every inert \(S>10\), not only \(103\): on the support \(1<x\le10\), the common top representative is at \(S^3x\) on the true Frobenius sheet. Multiply pulled slopes by \(1/T\) and retime along the closed successive base intervals up to \(T\), with the original \(S^{18n}\)-uniform actor. Then cancel that scale only in the reduction, not in the ordered pairing. Its same-period weighted inner gives \(C_2\) on all three original rungs, since the counts are equal.
+
+It follows that for each lower rung \(i=0,1\)
+\[
+ \beta_P(y_i,u)=O\!\left(b\,\frac{\log\log S}{\log S}\right),
+ \qquad
+ \langle\bar y_i,\bar u\rangle-\beta_P(y_i,u)\sim b .
+\]
+Indeed \(A_n\) is bounded below by the length-three plateau times \(n(n+1)/2\), \(J_n\le2A_n\), \(C_i=O(b/S)\) for \(i<2\), and \(C_2/b=1-O(1/S)\). More precisely the two exact front terms of the gaps are \(m[(S^2-1)A_n+(S-1)J_n]\) and \(m(S^2-S)A_n\), with respective nonnegative subtractions \(\Delta_0,\Delta_1\) bounded above by the same budget. This is a genuine leading failure of reduced inner to identify the ordered pairing on the same actor; it does not order the two subleading uncertainties or evaluate either fixed-\(103\) pairing.
+
+The two nonnegative **generic preparation** crosses in the opposite lower bound are themselves at most \(\delta=o(b)\) on the moving family. Their reduced preparation cross is a different pair of operands and is still not evaluated. All of these moving assertions use the same imported ordinary charged upper and do not supply a native one.
+
