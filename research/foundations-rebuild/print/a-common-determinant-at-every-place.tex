@@ -1,0 +1,2413 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{One metric at every place}
+\newcommand{\nifixed}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/af4e7a2ad1309c3192b59a816f3abf7fce6a930d}
+\newcommand{\niscal}{\href{\nifixed/research/intrinsic-comparison/scalar-descent.md}{\textup{CP117-D}}}
+\newcommand{\nishift}{\href{\nifixed/research/intrinsic-comparison/shift-prices.md}{\textup{CP120-V}}}
+\newcommand{\nimax}{\href{\nifixed/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf}{\textup{Maximal minors and the mixed determinant}}}
+\newcommand{\niB}{\mathcal B}
+\newcommand{\niD}{\mathcal D}
+\newcommand{\niE}{\mathcal E}
+\newcommand{\niL}{\mathcal L}
+\newcommand{\niM}{\mathcal M}
+\newcommand{\niO}{\mathcal O}
+\newcommand{\nibar}{\overline}
+\newcommand{\nip}{\varpi}
+\newcommand{\nik}{\kappa}
+\newcommand{\nigrp}{\boxtimes}
+\newcommand{\nih}{\mathsf h}
+\newcommand{\niloc}{\mathfrak c}
+
+\hypersetup{pdftitle={A common determinant at every place},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j9}{A common determinant at every place}{
+Take a vector space over a number field and any
+finite list of linear maps into and out of direct
+sums of its copies. Choose one lattice at each
+finite place and one metric at each infinite
+place. We characterize when
+the weighted log volumes of the inverse images
+dominate those of the images. A dimension inequality
+on subspaces suffices. We determine the sharp
+correction by separate minimizations at all places
+and prove an exact tensor product law for each of
+them, allowing arbitrary mixed lattices and metrics.
+The optimal global difference is zero precisely
+when a complete flag satisfies an explicit
+condition on its graded lines. Otherwise we give
+a sharp positive lower bound and characterize
+equality. With integer weights, the first possible
+positive value is half the logarithm of two, in
+all dimensions and over all number fields. The dimension
+test has a stronger form over any field. We compute
+the entire piecewise linear function measuring its
+failure under tensor products.}
+
+\paragraph{Three lengths and an area.}
+Take the lines spanned by $e_1,e_2,e_1+e_2$
+in $\Q^2$. Choose any full lattice and any
+Euclidean metric. Let $\ell_j$ be the length
+of a primitive lattice vector on line $j$ and
+$V$ the area of a fundamental parallelogram.
+The sharp inequality is
+\[
+           \frac{(\ell_1\ell_2\ell_3)^{2/3}}{V}
+                              \ \ge\ \frac{2}{\sqrt3}.
+\]
+Indeed each pair spans a parallelogram of area
+at least $V$. Multiply the three inequalities.
+The three successive angles between the lines
+sum to $\pi$, so the product of their sines is
+at most $(\sqrt3/2)^3$. Equality holds for the
+ordinary coordinate lattice if $e_1,e_2$ have
+unit length and angle $2\pi/3$.
+
+The choice of a lattice couples all three
+primitive vectors. We ask how far this argument
+extends to arbitrary subspaces, overlapping
+images and equations, and to products in which
+the chosen lattice need not split.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{One linear diagram}\label{sec:setup}
+
+Let $H$ have dimension $n>0$ over a field $K$.
+We use two finite lists of maps
+\begin{equation}\label{eq:data}
+  B_j:E_j\lhook\joinrel\longrightarrow H^{s_j},
+       \qquad A_i:H^{t_i}\longrightarrow W_i
+                               \quad\text{surjective}.
+\end{equation}
+The first maps are injective. Powers here are
+direct sums of ordered copies, with $s_j,t_i$
+positive integers. All spaces are finite dimensional.
+Write $B_{jl}:E_j\to H$ for the components
+and $A_{il}:H\to W_i$ for the restrictions to
+individual copies. The same index $l$ runs over
+different ranges in the two lists. The copies
+and all maps are part of the diagram $\niD$.
+
+Give the inputs positive real weights $a_j$
+and the outputs positive real weights $b_i$.
+We require the balance
+\begin{equation}\label{eq:mass}
+               D=\sum_j a_j\dim E_j
+                      =\sum_i b_i\dim W_i .
+\end{equation}
+Zero weights may be discarded. We usually take
+$D>0$, allowing zero when discussing subquotients.
+For any subspace $S\subseteq H$ set
+\begin{align}
+  E_j(S)&=\{x:B_{jl}x\in S\text{ for every }l\},
+   & W_i(S)&=\sum_l A_{il}S ,                       \label{eq:images}\\
+  f(S)&=\sum_j a_j\dim E_j(S),
+   & r(S)&=\sum_i b_i\dim W_i(S).                  \label{eq:ranks}
+\end{align}
+Call the diagram \emph{semistable} if
+\begin{equation}\label{eq:ss}
+                       f(S)\le r(S)\qquad(S\subseteq H).
+\end{equation}
+Call $S$ \emph{tight} if equality holds. Stability
+means semistability with only $0,H$ tight.
+A flag is a chain of subspaces. It is complete
+if it contains a space of every dimension from
+zero to $n$.
+
+In the opening example, the inputs are the three
+line maps with weights $2/3$ and the only output
+is the identity with weight one. Each line contains
+at most one input direction, so the diagram is stable.
+
+\Needspace{8\baselineskip}
+\ntitle{Volumes, metrics and lattices}\label{sec:volumes}
+
+First take $K=\Q$. Give $H$ a full lattice
+$\Lambda$ and a Euclidean metric on $H_\R$.
+Use orthogonal sums on all copies. On each
+$E_j$ use the metric induced by $B_j$ and
+the lattice $B_j^{-1}(\Lambda^{s_j})$. On
+each $W_i$ use the quotient metric, defined
+by the least real norm of a lift through $A_i$,
+and the actual image lattice $A_i(\Lambda^{t_i})$.
+Write $d$ for log covolume with these choices.
+The difference we shall minimize is
+\begin{equation}\label{eq:cost}
+                 \niE=\sum_j a_j d(E_j)-\sum_i b_i d(W_i).
+\end{equation}
+Changing a basis of a lattice leaves its covolume
+unchanged. Enlarging an image lattice to contain
+additional vectors can change \eqref{eq:cost}.
+
+Now let $K$ be any number field. Use the
+absolute values extending the usual ones on
+$\Q$, with $|p|_v=1/p$ above $p$ and the ordinary
+complex modulus at a complex place. Give place
+$v$ weight
+\[
+               n_v=\frac{[K_v:\Q_{v_0}]}{[K:\Q]},
+\]
+where $v_0$ lies below $v$. The infinite weights
+sum to one. At infinity use Euclidean or Hermitian
+metrics. At each finite place choose a full
+$\niO_v$-lattice $\Lambda_v$ in $H_v=H\otimes_K K_v$,
+the ordinary coordinate lattice outside a finite
+set, in a fixed $K$-basis. Here $\niO_v$ is the
+valuation ring. Take the same inverse images and
+images at finite places and the same induced and
+quotient metrics at infinity.
+
+For any space $V$ of dimension $d_0$ with such
+data, choose a $K$-basis and form its exterior
+product $\omega$. Use the metric norm on the
+top exterior power at infinity. At a finite
+place a basis wedge of the chosen lattice has
+norm one. Set
+\begin{equation}\label{eq:d}
+             d(V)=\sum_v n_v\log\|\omega\|_v .
+\end{equation}
+
+We use $d(0)=0$ and determinant one in dimension
+zero. The sum is finite and independent of the
+basis by the product formula. For $\Q$ this is
+the previous log covolume, as is seen by taking
+a basis of the global lattice. In general
+\eqref{eq:d} uses the sign of a log covolume,
+the opposite of the usual Arakelov degree.
+It introduces no discriminant term. We give
+subspaces the intersection lattices and restricted
+metrics and quotients the projected lattices
+and least-lift metrics. For these choices
+\begin{equation}\label{eq:exact}
+                    d(V)=d(U)+d(V/U)\qquad(U\subseteq V)
+\end{equation}
+by an adapted basis at each place.
+
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic theorem}\label{sec:main}
+
+A subspace of a direct sum of lines is called
+coordinate if it is the sum of some of the given
+lines, possibly none or all. For $S\subset T$
+the maps on the corresponding graded piece are
+\[
+ E_j(T)/E_j(S)\ \longrightarrow\ (T/S)^{s_j},
+ \qquad
+ (T/S)^{t_i}\ \longrightarrow\ W_i(T)/W_i(S).
+\]
+They are again injections and surjections.
+
+\begin{theorem}\label{th:arith}
+For a balanced diagram over a number field,
+$\niE\ge0$ for every choice of metrics and
+lattices if and only if \eqref{eq:ss} holds over
+$K$. If it fails, $\inf\niE=-\infty$.
+
+Suppose \eqref{eq:ss} holds and $D>0$. Put
+$\nih(\niD)=\inf\niE$. Then $\nih(\niD)=0$
+if and only if there is a complete flag of
+tight $K$-subspaces on each of whose successive
+lines
+\begin{enumerate}
+\item the image of every incoming map is coordinate,
+\item the kernel of every outgoing map is coordinate.
+\end{enumerate}
+Otherwise
+\begin{equation}\label{eq:gap}
+ \boxed{\displaystyle \nih(\niD)\ \ge\
+                \tfrac12\delta\log2 .}
+\end{equation}
+Equality in \eqref{eq:gap} holds exactly when
+such a flag exists with one exception. In one
+image or kernel of weight $\delta$ on one graded
+line, use a coordinate space plus a line spanned
+by $e_l+\zeta e_m$ on two unused distinct copies,
+where $\zeta\in K$ is a root of unity.
+\end{theorem}
+
+Here $\delta$ is the minimum
+\emph{positive} value of
+\begin{equation}\label{eq:delta}
+          \sum_i b_i u_i-\sum_j a_j v_j,\qquad
+  \begin{cases}
+     0\le u_i\le\dim W_i,\\
+     0\le v_j\le\dim E_j
+  \end{cases}
+              \quad (u_i,v_j\text{ integers}).
+\end{equation}
+This finite list contains $D$. For positive
+integer weights $\delta\ge1$. With all weights
+one, the first positive value is therefore at
+least $\tfrac12\log 2$, without any dependence on
+the dimensions, field degree or ramification.
+The addition map in Section~\ref{sec:configuration}
+attains it in dimension one. In general the
+infimum in the theorem need not be attained.
+
+Put $h=\sum_i b_i t_i$ for later use.
+If $D=0$, all external spaces are zero
+and we put $\nih(\niD)=0$.
+
+\Needspace{8\baselineskip}
+\ntitle{Products and the local minima}\label{sec:prod}
+
+Use $K$-bases of the input and output
+spaces. For each place let $\niL_v$ be its
+contribution to \eqref{eq:cost}, before the
+factor $n_v$. It is a function of one metric
+or lattice on $H_v$. Write
+\[
+                      \niloc_v(\niD)=\inf\niL_v .
+\]
+It depends on the chosen bases. The sum of
+the weighted minima will be intrinsic.
+
+For two diagrams $\niD,\niD'$ the product
+$\niD\nigrp\niD'$ has central space $H\otimes H'$.
+Its incoming maps are all $B_j\otimes B'_{j'}$
+and its outgoing maps are all $A_i\otimes A'_{i'}$.
+Identify products of sums with the sums indexed
+by pairs of copies. Multiply corresponding
+weights, so the common mass is $DD'$, and
+use product bases.
+
+\begin{theorem}\label{th:product}
+For a semistable diagram over a number field
+every local infimum is finite, is attained
+at finite places, and vanishes at almost all
+places. One has
+\[
+                    \nih(\niD)=\sum_v n_v\niloc_v(\niD).
+\]
+
+For two such diagrams the product is semistable
+and, at every place,
+\begin{equation}\label{eq:product}
+ \niloc_v(\niD\nigrp\niD')
+       =D'\niloc_v(\niD)+D\niloc_v(\niD') .
+\end{equation}
+Consequently the same formula holds for $\nih$.
+The infimum on the left allows \emph{every}
+lattice or positive definite metric on the
+tensor product. All these assertions persist
+under finite extension of the number field.
+Local minima are unchanged at places above
+the given one, with the normalization of
+Section~\ref{sec:volumes}.
+\end{theorem}
+
+The product assertion for the dimension test
+is valid in every characteristic. In fact for
+any diagram over any field and $u\ge0$, define
+\begin{equation}\label{eq:profile}
+              P_{\niD}(u)=\max_{S\subseteq H}
+                                    \{u f(S)-r(S)\}.
+\end{equation}
+Only finitely many dimension lists occur.
+There are positive masses $m_l$ at distinct
+numbers $\sigma_l\ge0$ such that
+\[
+           P_{\niD}(u)=\sum_l m_l(u-\sigma_l)_+,
+                     \qquad z_+=\max(z,0).
+\]
+Here is the stronger product formula proved
+in Section~\ref{sec:grid}.
+\begin{theorem}\label{th:profile}
+Over any field,
+\begin{equation}\label{eq:grid}
+    P_{\niD\nigrp\niD'}(u)
+            =\sum_{l,k}m_l m'_k(u-\sigma_l\sigma'_k)_+ .
+\end{equation}
+Thus all slopes in the dimension comparison
+multiply with their masses, including zero slopes.
+The test for semistability is $P_{\niD}(1)=0$.
+\end{theorem}
+
+These three results have different proofs.
+The arithmetic lower bound uses log volumes
+on one lattice. The dimension comparison uses
+only filtrations of vector spaces. At finite
+places it controls changes of lattice, while
+at infinity it controls degeneration of metrics.
+
+\Needspace{8\baselineskip}
+\ntitle{A useful way to remove the arrows}\label{sec:configuration}
+
+For each input use $L_\nu=B_j(E_j)\subset H^{s_j}$
+with $m_\nu=s_j$ and $c_\nu=a_j$. For each
+output use $L_\nu=\ker A_i\subset H^{t_i}$ with
+$m_\nu=t_i$ and $c_\nu=b_i$. The subscript
+$\nu$ ranges over the resulting single list.
+Rank-nullity, balance and \eqref{eq:exact} give
+\begin{align}
+  \sum_\nu c_\nu\dim L_\nu &= hn,                       \label{eq:bal}\\
+ r(S)-f(S)&=h\dim S-
+    \sum_\nu c_\nu\dim(L_\nu\cap S^{m_\nu}),           \label{eq:config}\\
+ \niE&=\sum_\nu c_\nu d(L_\nu)-h\,d(H).              \label{eq:energy}
+\end{align}
+For the last equality at the local level,
+take compatible bases in the exact sequences.
+Any other fixed bases add constants independent
+of the metric or lattice, summing to zero by
+the product formula.
+
+For example, one map $A:H^2\to H$ given by
+$A(x,y)=x+y$ has a diagonal kernel up to sign.
+Its kernel meets $S^2$ in dimension $\dim S$.
+Replacing that kernel by a coordinate copy of
+$H$ would give exactly the same rank function
+in \eqref{eq:config}. The metric cost can change.
+With one identity input and this output, both of
+weight one, the output lattice is the original
+lattice at each finite place, while the quotient
+metric is half the original squared norm. Hence
+$\niE=(n/2)\log2$ for every choice. For the
+coordinate projection the answer is zero.
+
+This is why the zero criterion in
+Theorem~\ref{th:arith} mentions the positions
+inside the direct sums. The rank function
+alone could not supply that criterion.
+
+\Needspace{8\baselineskip}
+\ntitle{Subspace volumes and angles}\label{sec:angles}
+
+We record the volume facts used in the proof.
+For two subspaces $U,V$ of an adelically
+metrized space $M$ put $C=U\cap V$.
+At an infinite place let $s_v(U,V)$ be the
+volume factor of the orthogonal projection
+of $U_v\ominus C_v$ onto $V_v^\perp$, in its
+image. Here $\ominus$ denotes the orthogonal
+complement inside the first space. In complex
+spaces use the product of singular values,
+with complex dimensions. The factor is positive,
+at most one, and symmetric in $U,V$. Indeed
+it is the product of the sines of the principal
+angles after removing $C_v$, by the Gram
+determinant of the union of orthonormal bases.
+The empty product is one. Put
+\[
+           \alpha(U,V)=\sum_{v\mid\infty}
+                             n_v\log(1/s_v(U,V)).
+\]
+
+\begin{lemma}\label{lem:submod}
+One has
+\begin{equation}\label{eq:submod}
+ d(U)+d(V)-d(C)-d(U+V)\ \ge\ \alpha(U,V)\ \ge0 .
+\end{equation}
+For an orthogonal direct sum $M=P\oplus Q$
+with the direct sum lattices, projection
+$\pi:M\to Q$ gives
+\begin{equation}\label{eq:proj}
+   d(U)\ge d(U\cap P)+d(\pi U)+\alpha(U,P).
+\end{equation}
+For any flag of $M$ with induced subquotient
+metrics and lattices, $d(U)$ is at least the
+sum of the log volumes of its graded subspaces.
+\end{lemma}
+
+\begin{proof}
+Use a basis of $C$ and extend separately to
+$U,V$. The combined list, using the common
+basis only once, is a basis of $U+V$. At
+infinity the jump in the log volume identity
+is exactly the angle term by orthogonal
+projection. At a finite place the sum of
+the two intersection lattices is contained in
+the intersection lattice on $U+V$. Its index
+has nonnegative logarithm, with local normalization.
+
+More precisely, if the index is $N$, the
+unweighted local difference is
+$(\log N)/[K_v:\Q_p]$. This proves
+\eqref{eq:submod}. For the projection assertion
+apply it with $V=P$ and note that
+$U+P=P\oplus\pi U$. For a step of an arbitrary
+flag use \eqref{eq:exact} on $U+V$ modulo $V$
+and then iterate.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The filtration by log covolume}\label{sec:HN}
+
+For a nonzero subspace the slope in this section
+means $d(U)/\dim U$. Our sign convention gives
+an increasing list. In a fixed space the
+smallest slope exists. Indeed in each dimension
+the function $d$ differs by a bounded amount
+from the ordinary logarithmic height of the
+Pl\"ucker point. Compare with the sup norms
+in fixed exterior coordinates at each place.
+The norms agree outside a finite set and are
+equivalent at the others. Northcott finiteness
+over the fixed number field applies.
+
+Choose the largest subspace of smallest slope,
+then repeat on its quotient with induced data.
+Such a largest subspace is unique, since
+\eqref{eq:submod} makes the sum of two
+minimizers again a minimizer. This construction
+gives the Harder--Narasimhan filtration
+\begin{equation}\label{eq:HN}
+           0=H_0\subsetneq H_1\subsetneq\cdots
+                            \subsetneq H_l=H ,
+   \qquad \mu_1<\mu_2<\cdots<\mu_l .
+\end{equation}
+Here $\mu_k$ is the slope of $H_k/H_{k-1}$.
+Lifting any nonzero subspace of the first quotient
+and using \eqref{eq:exact} shows that its slope
+is strictly greater than $\mu_1$, by maximality.
+This proves the strict increases by induction.
+Every subspace of each piece has log volume
+at least its dimension times the slope of that
+piece, by minimality at the corresponding stage.
+
+The same lower bound holds on a direct sum
+of any number of copies of one piece. Filter
+by the first copy, then the first two copies,
+and so on. Apply Lemma~\ref{lem:submod} and
+sum the individual inequalities on the graded
+subspaces. Thus if $L\subseteq H^m$ and
+$d_k(L)=\dim(L\cap H_k^m)$, use the whole
+filtration $H_k^m$ to obtain
+\begin{equation}\label{eq:weight}
+                d(L)\ge\sum_{k=1}^l
+                      \mu_k\bigl(d_k(L)-d_{k-1}(L)\bigr).
+\end{equation}
+The proof uses direct sums only. No theorem
+about semistability of tensor products of
+Hermitian lattices is needed.
+
+\begin{proposition}\label{prop:global}
+The common data in Section~\ref{sec:volumes}
+satisfy
+\begin{equation}\label{eq:remainder}
+             \niE\ \ge\ \sum_{k<l}(\mu_{k+1}-\mu_k)
+                                      \bigl(r(H_k)-f(H_k)\bigr).
+\end{equation}
+In particular semistability implies $\niE\ge0$.
+\end{proposition}
+
+\begin{proof}
+Sum \eqref{eq:weight} with coefficients $c_\nu$
+for $L=L_\nu$. Subtract
+$h\sum_k\mu_k(\dim H_k-\dim H_{k-1})=h\,d(H)$.
+The partial sums of the coefficients of $\mu_k$
+are $f(H_k)-r(H_k)$ by \eqref{eq:config}, with
+total zero. Summing by parts proves the formula.
+\end{proof}
+
+For the converse in Theorem~\ref{th:arith},
+suppose $f(S)>r(S)$. At infinity contract lengths
+on $S$ by $e^{-t}$, keeping a chosen orthogonal
+complement fixed. Each $d(L_\nu)$ changes by
+$-t\dim(L_\nu\cap S^{m_\nu})+O(1)$ as
+$t\to\infty$, by a basis adapted to the
+intersection and projection to the complement.
+
+The change in \eqref{eq:energy} is therefore
+$t(r(S)-f(S))+O(1)$, proving unboundedness.
+It is enough to do this at a single infinite
+place, multiplying the coefficient by $n_v$.
+
+The proof of \eqref{eq:remainder} extends the
+scalar subspace argument of \niscal{}, Section~2,
+and \nishift{}, Section~4. We shall need its
+full remainder, since a lower bound of zero
+alone does not distinguish an exact equality
+from an arbitrarily small positive cost.
+
+\Needspace{8\baselineskip}
+\ntitle{Rank functions over different fields}\label{sec:fields}
+
+We turn to the linear algebra of \eqref{eq:ranks}.
+The dimension of $E_j(S)$ is supermodular in $S$.
+Its value on $S+T$ plus that on $S\cap T$ is
+at least the sum of its values on $S,T$.
+Indeed preimages preserve intersection and
+the preimage of a sum contains the sum of the
+preimages. The dimension of $W_i(S)$ is submodular
+by the reverse properties of images. In particular
+$u f-r$ is supermodular for $u\ge0$. There is
+a unique largest maximizer $S(u)$ of
+\eqref{eq:profile}, since sums and intersections
+of maximizers are maximizers.
+
+\begin{lemma}\label{lem:descent}
+If the ground field is perfect, the function
+$P_{\niD}$ is unchanged under arbitrary field
+extension. In particular semistability over a
+number field implies semistability over every
+completion. The assertion also applies to a
+finite field and its extensions.
+\end{lemma}
+
+\begin{proof}
+Over an algebraic closure the largest maximizer
+is fixed under every automorphism of the closure
+over the ground field. Its reduced row echelon
+matrix therefore has entries in the ground
+field, by perfectness. This proves equality
+over the closure.
+
+Any list of dimensions of $S,E_j(S),W_i(S)$
+found over an extension is also realized over
+the algebraic closure. Indeed write $S$ in
+a coordinate chart of the Grassmannian and
+express ranks by vanishing and nonvanishing of
+minors, using quotient by $S$ for the preimages.
+
+Replace each required nonvanishing by an
+equation adjoining an inverse. The resulting
+finite system has a solution over the algebraic
+closure by the weak Nullstellensatz. This
+proves the lemma.
+\end{proof}
+
+There is also a useful reduction assertion.
+Fix bases over a number field and reduce the
+matrices at primes where their entries are
+integral and the two lists retain joint
+injectivity and surjectivity as in \eqref{eq:data}.
+At almost all primes the \emph{entire} function
+$P_{\niD}$ is unchanged on passing to the residue
+field. To see the upper bound, apply the
+Nullstellensatz to each impossible dimension
+list in the preceding proof, on each chart and
+for each possible choice of nonzero minors.
+Clearing denominators in the identities expressing
+one in the corresponding ideals excludes only
+finitely many primes. A list possible over the
+algebraic closure contributes at most the original
+maximum by Lemma~\ref{lem:descent}.
+
+For the other direction, reduce a maximizing
+$K$-subspace by intersecting with the local
+coordinate lattice and reducing this primitive
+sublattice. Image dimensions can only go down,
+and preimage dimensions can only go up. This
+uses an integral basis adapted to the subspace.
+Thus the reduced maximum is at least the
+original one at every prime under consideration,
+simultaneously for all $u\ge0$.
+
+\paragraph{Tight subquotients.}
+For a semistable diagram, tight subspaces are
+closed under sum and intersection. If $S\subset T$
+are tight, the graded maps of Section~\ref{sec:main}
+on $T/S$ form a balanced semistable diagram.
+Indeed for $S\subseteq V\subseteq T$ its input
+and output dimensions at $V/S$ are those of
+$E_j(V)/E_j(S)$ and $W_i(V)/W_i(S)$.
+In particular its rank difference is
+$r(V)-f(V)$. A chain of tight subspaces that
+cannot be refined therefore has stable pieces.
+
+\Needspace{8\baselineskip}
+\ntitle{Slicing a tensor product}\label{sec:slice}
+
+The following arguments also apply to diagrams
+with unequal totals of input and output weights
+times dimensions. We use them in this generality
+on graded pieces. The maps are still as in
+\eqref{eq:data}.
+
+\begin{lemma}\label{lem:slice}
+If $r\ge\sigma f$ on all subspaces for
+$\sigma\ge0$, the same inequality holds after
+tensoring every map with the identity of any
+finite dimensional space $U$.
+\end{lemma}
+
+\begin{proof}
+Choose a complete flag of $U$. For a subspace
+$T\subseteq H\otimes U$ filter $T$ by intersection
+with $H$ tensored with the flag. Identify its
+graded subspaces with $T_l\subseteq H$, using
+a basis adapted to the flag. In the corresponding
+filtration of $E_j\otimes U$ each graded
+subspace of the joint preimage lies in
+$E_j(T_l)$. Indeed apply each component of $B_j$
+to a lift and take its leading coordinate.
+Likewise each graded subspace of the output
+image contains $W_i(T_l)$ by taking images
+of lifts of $T_l$. Consequently the enlarged
+input sum is at most $\sum_l f(T_l)$ and the
+output sum at least $\sum_l r(T_l)$.
+\end{proof}
+
+\begin{proposition}\label{prop:ratio}
+If $r\ge\sigma f$ and $r'\ge\tau f'$ with
+$\sigma,\tau\ge0$, the tensor product satisfies
+$r_\times\ge\sigma\tau f_\times$ on \emph{all}
+subspaces. The infimum of $r/f$ over subspaces
+with positive denominator thus multiplies
+whenever both input totals are positive.
+\end{proposition}
+
+\begin{proof}
+For $T\subseteq H\otimes H'$ form the images
+and joint preimages
+\[
+  T_i=\sum_l(A_{il}\otimes I)T\subseteq W_i\otimes H',
+  \quad
+  T^{j'}=\bigcap_m(I\otimes B'_{j'm})^{-1}T
+                                  \subseteq H\otimes E'_{j'}.
+\]
+
+Apply the second inequality with the identity
+of $W_i$ to each $T_i$. In the resulting
+preimages one has
+\[
+       \bigcap_m(I\otimes B'_{j'm})^{-1}T_i
+                          \ \supseteq\
+                 \sum_l(A_{il}\otimes I)T^{j'} ,
+\]
+since maps on different factors commute.
+Consequently
+\begin{align*}
+ r_\times(T)
+   &\ge\tau\sum_{i,j'} b_i a'_{j'}
+                   \dim\sum_l(A_{il}\otimes I)T^{j'}\\
+   &\ge\tau\sigma\sum_{j,j'}a_j a'_{j'}
+                   \dim\bigcap_l(B_{jl}\otimes I)^{-1}T^{j'}
+       =\tau\sigma f_\times(T).
+\end{align*}
+The second inequality uses Lemma~\ref{lem:slice}
+with the identity of $E'_{j'}$. The intersection
+in the last line imposes every pair of input
+components, as required.
+
+On a product $S\otimes S'$ the output images
+are products of the individual images. The joint
+input preimages are products of the individual
+preimages as well. This follows by viewing each
+injection as inclusion into a direct sum, and
+using
+$(U\otimes U')\cap(V\otimes V')=(U\cap V)\otimes
+(U'\cap V')$, by adapted bases. Thus the product
+of two minimizing subspaces attains the claimed
+ratio.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The slopes of the dimension inequality}\label{sec:slopes}
+
+We give the construction for \eqref{eq:profile}.
+The largest maximizers $S(u)$ are increasing.
+Indeed take $S=S(u)$ and $T=S(v)$ for $u<v$.
+By supermodularity,
+\[
+ (uf-r)(S+T)-(uf-r)(T)
+       \ \ge\ (uf-r)(S)-(uf-r)(S\cap T)\ \ge0 .
+\]
+This stays nonnegative upon replacing $u$ on
+the left by $v$ since $f$ is increasing.
+Maximality of $T$ implies $S\subseteq T$.
+
+There are only finitely many distinct maximizers
+in this chain. At a positive change point both
+consecutive members maximize, by continuity
+of the finitely many affine functions. The larger
+member is the one at the point. In fact it is
+also the largest maximizer immediately to the
+right, since it must contain the right limit by
+maximality at the point. At zero the zero space
+is always a maximizer. For sufficiently large
+$u$ the largest maximizer has $f(S)=f(H)$.
+Include $0,H$ at the ends, omitting repetitions,
+and write the resulting chain as
+\[
+           0=V_0\subsetneq V_1\subsetneq\cdots
+                               \subsetneq V_e=H .
+\]
+Let $m_l=f(V_l)-f(V_{l-1})$ and
+$w_l=r(V_l)-r(V_{l-1})$. When $m_l>0$ put
+$\sigma_l=w_l/m_l$. This is precisely the
+change point, possibly zero. The graded piece
+on $V_l/V_{l-1}$ satisfies
+\begin{equation}\label{eq:piece}
+                     r_l\ge\sigma_l f_l .
+\end{equation}
+Indeed, compare every intermediate subspace
+with $V_{l-1}$ at the common maximizing value.
+The graded functions are given by subtracting
+the two functions at $V_{l-1}$.
+
+There may be an initial piece with $m_l=w_l=0$
+or a last piece with $m_l=0$. No other piece
+has zero input mass. At a positive change of
+maximizer the input mass strictly increases,
+since two parallel affine functions cannot
+exchange optimality. Give an initial zero piece
+formal slope zero and a final piece of positive
+output and zero input formal slope $+\infty$.
+Zero masses are omitted from the formula
+\begin{equation}\label{eq:measure}
+                  P_{\niD}(u)=\sum_{m_l>0} m_l(u-\sigma_l)_+ .
+\end{equation}
+This follows by summing the increments up to
+the maximizing member of the chain. For a
+balanced diagram $\sum_l m_l=D$ and
+$\sum_{m_l>0}m_l\sigma_l\le D$. A strictly
+positive last output with no input causes
+strict inequality in the latter formula.
+
+\Needspace{8\baselineskip}
+\ntitle{All tensor products of the slopes}\label{sec:grid}
+
+\begin{proof}[Proof of Theorem~\ref{th:profile}]
+Use the two chains just constructed. For a
+downward closed set $J$ of pairs of indices
+put
+\[
+         V(J)=\sum_{(l,k)\in J} V_l\otimes V'_k .
+\]
+Downward closed means that with a pair we
+include every pair smaller in both coordinates,
+allowing equality in either coordinate.
+There are two facts about these spaces.
+\begin{enumerate}
+\item The image for output $i,i'$ is the sum
+of $W_i(V_l)\otimes W'_{i'}(V'_k)$ over $J$.
+The preimage for input $j,j'$ is the sum of
+$E_j(V_l)\otimes E'_{j'}(V'_k)$ over $J$.
+\item On adding one pair $(l,k)$ to $J$ while
+keeping it downward closed, the induced maps
+on the new quotients are the tensor product of
+the maps of the two graded pieces at $l,k$.
+\end{enumerate}
+
+For images the first fact follows from linearity.
+For preimages, identify each input with its
+image under the injection into the ordered
+copies. Choose a basis of that image adapted
+to its intersections with $V_l^{s_j}$. Extend
+it to a basis of the ambient direct sum adapted
+to the same flag, successively at each level.
+Do the same in the other factor. In the product
+basis the direct sum of copies of $V(J)$ is
+spanned by the basis pairs whose two levels are
+in $J$. Intersecting with the image of the
+product injection retains exactly the pairs
+from the two chosen image bases. This gives
+the stated preimage formula. The same description
+of the quotients, or taking representatives
+in $V_l\otimes V'_k$ and reducing modulo
+$V_{l-1}\otimes V'_k+V_l\otimes V'_{k-1}$,
+gives the second fact. In particular the
+increments on adding the pair are $m_l m'_k$
+and $w_l w'_k$.
+
+Filter the product by adding pairs in any
+order that keeps every prefix downward closed.
+For an arbitrary subspace $T$ of the product
+give it the induced filtration. Its graded
+input preimages inject into the preimages for
+its graded subspaces. Its graded output images
+contain the images of those subspaces. These
+are the same two inclusions as in the proof
+of Lemma~\ref{lem:slice}, now for the induced
+flags on all the spaces in the diagram.
+
+By \eqref{eq:piece} and Proposition~\ref{prop:ratio},
+each piece with $m_lm'_k>0$ contributes at most
+\[
+                        m_lm'_k(u-\sigma_l\sigma'_k)_+
+\]
+to $u f_\times(T)-r_\times(T)$. Each piece with
+zero input contributes at most zero. This
+gives the upper bound in \eqref{eq:grid}.
+For equality take the downward closure of
+the positive-mass pairs with
+$\sigma_l\sigma'_k<u$. The slopes are ordered,
+so every extra pair includes an initial
+zero-mass piece with zero output. No final
+piece with positive output and zero mass is
+needed. The increments on $V(J)$ therefore
+give equality.
+\end{proof}
+
+\paragraph{Powers in the unstable case.}
+Assume balance and $D>0$. Give a random
+variable $X$ values $\sigma_l$ with probabilities
+$m_l/D$ on the positive-mass pieces. For
+independent copies $X_1,\ldots,X_N$ the formula
+just proved gives
+\[
+ \frac{P_{\niD^{\nigrp N}}(1)}{D^N}
+       =1-\E\min(1,X_1\cdots X_N).
+\]
+If semistability fails, $\Pr(X<1)>0$ and
+$\E X\le1$. For any $0<t<1$ strict concavity,
+or the constant case, gives $\E X^t<1$.
+The expectation on the right is at most
+$(\E X^t)^N$. Thus the normalized deficit
+tends to one exponentially. In the semistable
+case all mass is at one and every power has
+zero deficit.
+
+\Needspace{8\baselineskip}
+\ntitle{Minimization at one finite place}\label{sec:finite}
+
+Fix a finite place of a number field and suppress
+the subscript $v$ on its valuation ring $\niO$,
+uniformizer $\nip$, residue field $\nik$ and
+lattices. Put $\gamma=-\log|\nip|_v>0$.
+In a fixed basis define the local log volume
+gain of a lattice with basis matrix $C$ by
+\[
+                        v(L)=\log|\det C|_v .
+\]
+This sign convention is useful for inclusions.
+Enlarging a lattice by one residue dimension
+increases $v(L)$ by $\gamma$. The notation
+$v(L)$ here is a normalized logarithm and does
+not denote the additive valuation.
+
+For a central lattice $\Lambda$ write
+\[
+   P_j=B_j^{-1}(\Lambda^{s_j}),\qquad
+   Q_i=A_i(\Lambda^{t_i}).
+\]
+They are lattices in $E_{j,v}$ and $W_{i,v}$
+respectively. The local term in \eqref{eq:cost}
+is
+\begin{equation}\label{eq:local}
+           \niL_v(\Lambda)=\sum_i b_i v(Q_i)-
+                                      \sum_j a_j v(P_j).
+\end{equation}
+This follows because a fixed coordinate wedge
+has norm $|\det C|_v^{-1}$ in the given lattice.
+With these actual input and output lattices,
+reduction modulo $\nip$ gives a diagram over
+$\nik$, denoted by $\nibar{\niD}_\Lambda$.
+Its arrows are still injections and surjections.
+An inverse image is primitive in the central
+direct sum under its injection, and the output
+lattice is the whole image by definition. We
+write $\nibar f,\nibar r$ for the functions of
+this reduced diagram.
+
+\begin{theorem}\label{th:finite}
+A lattice $\Lambda$ is a global minimum of
+\eqref{eq:local} among all central lattices
+if and only if $\nibar{\niD}_\Lambda$ is
+semistable. For a semistable number field
+diagram such a minimum exists at every finite
+place.
+\end{theorem}
+
+\begin{proof}
+For $S\subseteq\Lambda/\nip\Lambda$ let
+$\Lambda^+$ consist of $\nip^{-1}x$ for
+$x\in\Lambda$ reducing into $S$. Its output
+lattice modulo $Q_i$ identifies, by multiplication
+by $\nip$, with $\nibar W_i(S)$ in the reduced
+output. Its input lattice modulo $P_j$ identifies
+with $\nibar E_j(S)$ in the reduced input.
+For the latter assertion, every new input
+belongs to $\nip^{-1}P_j$ by definition and
+its multiple by $\nip$ must have every component
+in $S$ after reduction. Thus
+\begin{equation}\label{eq:jump}
+     \niL_v(\Lambda^+)-\niL_v(\Lambda)
+                    =\gamma\bigl(\nibar r(S)-\nibar f(S)\bigr).
+\end{equation}
+This proves necessity.
+
+For sufficiency, homotheties do not change
+\eqref{eq:local} by balance. Any competing
+lattice may therefore be scaled to some
+$\Lambda'\supseteq\Lambda$. For $k\ge1$ put
+\[
+         S_k=\text{image of }\nip^k\Lambda'\cap\Lambda
+                                       \text{ in }\Lambda/\nip\Lambda .
+\]
+The length of $\Lambda'/\Lambda$ is
+$\sum_{k\ge1}\dim S_k$ by elementary divisors.
+Use the same construction at the inputs and
+outputs for $P'_j/P_j$ and $Q'_i/Q_i$. At
+layer $k$, the new input subspace is contained
+in $\nibar E_j(S_k)$, by applying the components
+to representatives in $\nip^kP'_j\cap P_j$.
+The new output subspace contains $\nibar W_i(S_k)$,
+by taking images of the central representatives.
+Thus
+\begin{equation}\label{eq:layers}
+ \niL_v(\Lambda')-\niL_v(\Lambda)
+       \ge\gamma\sum_{k\ge1}(\nibar r(S_k)-\nibar f(S_k)) .
+\end{equation}
+Semistability of the reduced diagram gives global
+minimality.
+
+Finally suppose the number field diagram is
+semistable. Fix all other places arbitrarily,
+using the coordinate lattices almost everywhere.
+Proposition~\ref{prop:global} bounds
+\eqref{eq:local} below. As long as the reduction
+fails \eqref{eq:ss}, perform the corresponding
+enlargement in \eqref{eq:jump}. Every strict
+decrease has a positive lower bound depending
+on this place and the two finite lists of
+weighted dimensions. There are finitely many
+possible differences, even for real weights.
+Thus the procedure stops at a global minimum.
+\end{proof}
+
+This finite-place argument is related to the
+one-layer variations in \nishift{}, Section~2.
+Here the input and output lattices change
+together. Formula \eqref{eq:layers} compares a
+competitor at \emph{all} depths with the same
+residue diagram.
+
+\begin{corollary}\label{cor:finite}
+The finite-place assertions of
+Theorem~\ref{th:product} hold. More precisely,
+tensoring two minimizing lattices gives a
+minimizer in the product and extending a
+minimizing lattice to a finite extension gives
+a minimizer there.
+\end{corollary}
+
+\begin{proof}
+At almost all places the coordinate lattices
+give the coordinate lattices at the inputs and
+outputs, and their reductions are semistable by
+Section~\ref{sec:fields}. Hence the minimum is
+zero there.
+
+At a product lattice, actual output images are
+the tensor products of the output lattices.
+For the inputs, the two image sublattices of
+the injections are primitive direct summands
+over $\niO$. Choose adapted bases of the two
+central direct sums. The tensor of the indicated
+summands is again primitive, showing that the
+inverse image lattice in the product is the
+tensor of the two inverse images. Thus the
+reduced diagram of the product is the literal
+product of the two reduced diagrams. Apply
+Proposition~\ref{prop:ratio} at $\sigma=\tau=1$
+and Theorem~\ref{th:finite}. The volume formula
+\eqref{eq:product} follows from the determinant
+of a tensor product and \eqref{eq:mass}.
+
+Under extension of valuation rings, the same
+adapted bases show that the input and output
+lattices extend, including for a ramified
+extension. Reduction gives the extension of
+the residue diagram, which remains semistable
+by Lemma~\ref{lem:descent}. Basis determinants
+from the original field have unchanged absolute
+values. This proves the last assertion.
+\end{proof}
+
+\paragraph{Exact loss in one enlargement.}
+At any starting lattice, even without semistability,
+the greatest decrease of the local term in a
+single step \eqref{eq:jump} is
+$\gamma P_{\nibar{\niD}_\Lambda}(1)$.
+At the product of two starting lattices the
+reduced diagrams still tensor, so the exact
+decrease is given by \eqref{eq:grid}. In
+particular, the estimate on powers in
+Section~\ref{sec:grid} measures the best
+one-step improvement on the product lattice
+using arbitrary mixed residue subspaces.
+It concerns the first step. Later improvements
+can see other residue diagrams.
+
+\Needspace{8\baselineskip}
+\ntitle{Real and complex determinants}\label{sec:arch}
+
+Fix an infinite place and use coordinate
+inner products as references. Write $^*$ for
+transpose or conjugate transpose. Let $X$ be
+the positive definite matrix of the central
+metric in a reference basis. Put
+\begin{equation}\label{eq:maps}
+  \Psi_j(X)=\sum_l B_{jl}^* X B_{jl},\qquad
+  \Phi_i(X^{-1})=\sum_l A_{il}X^{-1} A_{il}^* .
+\end{equation}
+The induced input metric is $\Psi_j(X)$.
+The quotient metric is $\Phi_i(X^{-1})^{-1}$,
+by the least-lift formula or by taking the
+induced metric on the dual. Thus
+\begin{equation}\label{eq:arch}
+  \niL_v(X)=\tfrac12\sum_j a_j\log\det\Psi_j(X)
+               +\tfrac12\sum_i b_i\log\det\Phi_i(X^{-1}).
+\end{equation}
+The matrices inside the determinants are
+positive definite by the hypotheses on the
+arrows. We allow all positive $X$, including
+those mixing arbitrary prescribed coordinates.
+
+\Needspace{8\baselineskip}
+\ntitle{Existence for strict inequalities}\label{sec:proper}
+
+In this and the next sections the diagram can
+be over $\R$ or $\C$, with subspaces over that
+field. For the product formula we will need
+to allow sequences approaching the infimum
+whose limiting metrics are singular.
+
+\begin{lemma}\label{lem:archmin}
+The expression \eqref{eq:arch} is bounded below
+if and only if $r\ge f$. For a stable diagram
+it attains a minimum and is coercive modulo
+positive scalar multiples of $X$.
+\end{lemma}
+
+\begin{proof}
+A violating subspace gives unboundedness by
+the contraction in Section~\ref{sec:HN} at
+this single place. For the other direction,
+write
+\[
+             X=U\diag(e^{\lambda_1},\ldots,e^{\lambda_n})U^*,
+                \qquad \lambda_1\le\cdots\le\lambda_n
+\]
+with $U$ unitary or orthogonal. Consider any
+sequence of such matrices, passing to a
+subsequence with $U$ converging to $U_0$.
+Let $S_k$ be the span of the first $k$ columns
+of $U_0$.
+
+For an input $B_j$ use the stacked rows of
+$U_0^* B_{jl}$ over all copies $l$. Select a
+basis greedily, starting with coordinate $n$
+in all copies, then coordinate $n-1$, and so
+on. The number selected from the first $k$
+coordinates is exactly $\dim E_j(S_k)$, since
+the rows from the other coordinates have this
+common nullity. For an output $A_i$ use the
+concatenated columns of $A_{il}U_0$, starting
+with coordinate one. The number selected from
+the first $k$ is $\dim W_i(S_k)$. In each
+case the selected minor remains bounded away
+from zero along the subsequence by continuity.
+
+Keep just these terms in the Cauchy--Binet
+expansions of the positive determinants.
+An input row at position $k$ contributes
+$\lambda_k$ to twice the local term before
+weighting, and an output column contributes
+$-\lambda_k$. By summation by parts,
+\begin{equation}\label{eq:greedy}
+    2\niL_v(X)\ge
+        \sum_{k<n}(\lambda_{k+1}-\lambda_k)
+                            (r(S_k)-f(S_k))-O(1).
+\end{equation}
+The constant can depend on the limiting frame.
+This precludes a sequence tending to $-\infty$
+under semistability. With stability, a sequence
+with unbounded spread $\lambda_n-\lambda_1$
+and bounded cost is impossible by the same
+argument on a subsequence of increasing spread.
+After normalizing $\det X=1$, the sublevel
+sets are therefore compact.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Splitting at a tight subspace}\label{sec:factor}
+
+For any proper nonzero tight subspace $S$
+form the two graded diagrams on $S$ and $H/S$.
+At the inputs and outputs take bases adapted
+to $E_j(S),W_i(S)$, using the corresponding
+bases on restriction and quotient.
+
+\begin{proposition}\label{prop:factor}
+At each place the local infimum is the sum
+of the infima for the two graded diagrams
+in these bases. At the global level
+\begin{equation}\label{eq:factor}
+               \nih(\niD)=\nih(\niD|_S)+\nih(\niD/S).
+\end{equation}
+The local assertion applies to any semistable
+real or complex diagram as well.
+\end{proposition}
+
+\begin{proof}
+Given a central metric or lattice, give $S$
+and $H/S$ the induced and quotient data.
+At an input the restriction agrees with the
+one for the smaller diagram. The projected
+input lattice in the quotient is contained
+in the inverse image lattice for the quotient
+diagram. The actual input quotient norm is
+at least the norm in the smaller diagram,
+since we can minimize over more lifts in the
+ambient space.
+
+At an output the quotient data agree with
+those of the quotient diagram. The actual
+intersection lattice on $W_i(S)$ contains
+the image of the lattice on $S^{t_i}$.
+The restricted norm is at most the quotient
+norm computed using only $S^{t_i}$. Both
+effects have the correct sign because outputs
+are subtracted. These observations and
+determinant multiplicativity in adapted bases
+give the lower bound by the sum of the two
+graded costs.
+
+Conversely, fix any data on the two pieces and
+take a splitting of $H$ along $S$. At infinity
+use the orthogonal sum with the lengths on
+$S$ multiplied by $\epsilon>0$. At an input,
+the restriction agrees exactly and the quotient
+metric tends to the one for the projected
+diagram as $\epsilon\to0$. Indeed a fixed lift
+has vanishing extra squared length from $S$,
+and the lower bound was just proved. At an
+output apply this same argument to the dual
+injection $A_i^*$, with the annihilator of $S$
+as first subspace. After multiplying all dual
+lengths by $\epsilon$ we are shrinking precisely
+that annihilator. The resulting comparison of
+the two determinant factors is unchanged by
+this common scaling. Equivalently, on the dual
+side the subspace and quotient roles are reversed.
+Thus the difference from the sum of graded
+costs tends to zero. The change of scale of
+$S$ in its own cost cancels by tightness.
+
+At a finite place use the sum lattice with the
+lattice on $S$ enlarged by $\nip^{-N}$. The
+inclusions just proved are equalities for all
+large $N$. For an input, lift a basis of the
+quotient inverse image lattice arbitrarily.
+Its extra components in $S$ are eventually
+absorbed. For an output, the extra part of the
+intersection lattice comes from the fixed
+complementary lattice mapped into $W_i(S)$.
+That part is bounded and eventually contained
+in the growing image from $S^{t_i}$. The
+change of scale cancels again.
+
+This proves local additivity. At the global
+level the local infima can be summed. Almost
+all vanish at the coordinate lattices by
+Corollary~\ref{cor:finite}, and all remaining
+choices are independent. Changing to the adapted
+global bases has total cost zero. Summing
+proves \eqref{eq:factor}.
+\end{proof}
+
+A change of the bases of $E_j,W_i$ at a single
+place can alter the local value in
+Proposition~\ref{prop:factor}. The assertion
+about bases means that the same determinant
+lines are used on both sides, or that the
+change of basis determinants are included.
+
+\Needspace{8\baselineskip}
+\ntitle{Stationary metrics}\label{sec:stationary}
+
+For the archimedean formula, normalize the
+component matrices at $X$ by setting
+\begin{align}
+  C_{jl}&=X^{1/2} B_{jl}\Psi_j(X)^{-1/2},          \label{eq:C}\\
+  D_{il}&=\Phi_i(X^{-1})^{-1/2} A_{il} X^{-1/2}.  \label{eq:D}
+\end{align}
+Thus $\sum_l C_{jl}^* C_{jl}=I_{E_j}$ and
+$\sum_l D_{il}D_{il}^*=I_{W_i}$. These changes
+simply put the indicated metrics in orthonormal
+coordinates.
+
+\begin{lemma}\label{lem:stationary}
+A positive metric $X$ minimizes \eqref{eq:arch}
+if and only if
+\begin{equation}\label{eq:stationary}
+      \sum_{j,l}a_j C_{jl}C_{jl}^*
+                    =\sum_{i,l} b_i D_{il}^*D_{il}.
+\end{equation}
+At such a metric the orthogonal complement
+of every tight subspace in the central metric
+is tight. The diagram then splits as the
+direct sum of the two restrictions.
+\end{lemma}
+
+\begin{proof}
+Differentiate along
+$X(t)=X^{1/2}\exp(tZ)X^{1/2}$ with $Z=Z^*$.
+Twice the derivative at zero is the trace
+pairing of $Z$ with the difference in
+\eqref{eq:stationary}.
+
+The function is convex in $t$. Diagonalize $Z$
+and apply Cauchy--Binet to each determinant
+as in \eqref{eq:greedy}. Its logarithm is the
+logarithm of a sum of exponentials with positive
+coefficients, whose second derivative is a
+variance. Every positive metric is reached by
+such a path. This proves the equivalence.
+
+Work in the normalized coordinates. For a tight
+$S$, now expressed as $X^{1/2}S$, take the
+trace against its orthogonal projection $P$.
+For each input
+\[
+          \sum_l\|P C_{jl}\|_{\rm HS}^2\ \ge\ \dim E_j(S)
+\]
+in the corresponding coordinates. Indeed the
+stacked map is an isometry and all vectors in
+$E_j(S)$ map into the copies of $S$. Here
+$\|M\|_{\rm HS}^2=\tr(M^*M)$. For each output
+\[
+          \sum_l\|D_{il}P\|_{\rm HS}^2\ \le\ \dim W_i(S).
+\]
+Its concatenated map is a coisometry, meaning
+that its adjoint is an isometry. The indicated
+Gram operator on the output is bounded above
+by the identity and supported in $W_i(S)$.
+
+By \eqref{eq:stationary}, tightness and positivity
+of the weights, all these inequalities are
+equalities. Thus every $C_{jl}$ maps $E_j(S)^\perp$
+into $S^\perp$. Likewise every $D_{il}$ maps
+$S^\perp$ into $W_i(S)^\perp$, since the
+contribution on $W_i(S)$ from $S$ already has
+full trace there. Together with the definitions
+on $S$ these inclusions give the asserted direct
+sums and tightness of the complement.
+\end{proof}
+
+Conversely, any direct sum of semistable diagrams
+on complementary tight spaces with minimizing
+metrics admits a minimizing metric. Use their
+orthogonal sum and apply \eqref{eq:stationary}
+block by block in adapted coordinates. Equivalently
+use Proposition~\ref{prop:factor}, with no
+limiting operation needed for a direct sum.
+
+\Needspace{8\baselineskip}
+\ntitle{When is the real infimum attained?}\label{sec:split}
+
+Call a semistable diagram split into stable pieces
+if $H$ is a direct sum of tight subspaces on
+each of which the induced diagram is stable.
+If two tight subspaces are complementary in $H$,
+their corresponding input and output subspaces
+are complementary too. Indeed the input
+dimensions sum to at most the total in each
+input and the output dimensions to at least
+the total in each output. Equality of the two
+weighted totals forces equality in every term.
+The arrows then respect the direct sums.
+
+\begin{proposition}\label{prop:attain}
+Over $\R$ or $\C$, the infimum is attained
+if and only if every tight subspace has a
+tight complement, equivalently if the diagram
+splits into stable pieces. For a semistable
+number field diagram the global infimum is
+attained if and only if the diagram splits
+into stable pieces over the number field.
+\end{proposition}
+
+\begin{proof}
+Over a real or complex field a minimizer gives
+tight complements by Lemma~\ref{lem:stationary}.
+If every tight subspace has a tight complement,
+one may split successively until all pieces are
+stable. Indeed every tight $S$ inside a tight
+$T$ is tight in the original diagram. Intersect
+a tight complement to $S$ with $T$ to obtain
+a tight complement inside $T$, by closure under
+intersections. Conversely stable pieces have
+minimizers by Lemma~\ref{lem:archmin}, so their
+direct sum does.
+
+Here are two descent details for the number
+field assertion. For a fixed tight $K$-space
+$S$, existence of a tight complement over an
+extension implies existence over $K$. Ask for
+maps $P$ on $H$, $P_j$ on $E_j$ and $Q_i$ on
+$W_i$, with images in $S,E_j(S),W_i(S)$,
+respectively, acting as the identity on those
+subspaces, and satisfying
+\[
+            P B_{jl}=B_{jl} P_j,\qquad
+            Q_i A_{il}=A_{il} P .
+\]
+These are linear conditions over $K$.
+
+They hold for projections along the extended
+complement. A solution over $K$ therefore exists.
+All maps are idempotent and their kernels give
+the complementary summands. In particular
+$E_j(\ker P)=\ker P_j$ by injectivity and
+$W_i(\ker P)=\ker Q_i$ by surjectivity and
+the two identities above. Thus $\ker P$ is tight.
+
+Next, a stable diagram over $K$ may cease to be
+stable over $\C$, but it splits there into stable
+pieces. Indeed consider the sum of all the minimal
+nonzero tight subspaces over $\C$ after fixing an
+embedding of $K$. They exist by finite dimension
+and Lemma~\ref{lem:descent}. Their sum is tight
+and invariant under every automorphism of $\C$
+fixing $K$. It is defined over $K$ because the entries
+of its reduced row echelon matrix are fixed by
+all these automorphisms. The fixed field is $K$
+in characteristic zero here. An algebraic element
+outside $K$ has a different conjugate, and a
+transcendental one can be included in a transcendence
+basis and moved by translation, extending the
+automorphism to the algebraic closure.
+
+By stability over $K$ this sum is the whole
+space. Starting with any tight complex subspace,
+adjoin minimal nonzero tight subspaces until
+the sum is the whole. Each addition can be made
+direct, since the intersection with the current
+sum is tight. This gives a tight complement.
+For a real place use the linear descent just
+proved from $\C$ to $\R$ for each real tight
+subspace. Thus a stable $K$-piece has a minimizer
+at every infinite place.
+
+Consequently any splitting over $K$ into stable
+pieces gives a global minimizer, using also
+Theorem~\ref{th:finite}. Conversely, at a global
+minimum each local choice minimizes individually.
+Any one infinite place gives complements to all
+tight $K$-spaces after extension. Descend them
+by the linear criterion and split over $K$ as
+above.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The exact product at infinity}\label{sec:archprod}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:product}]
+For any pair of metrics $X,X'$ the evaluation
+of the product at $X\otimes X'$ is the sum
+of the two evaluations with coefficients $D',D$.
+This follows from \eqref{eq:maps} and the tensor
+determinant identity. When the two minima are
+attained, the normalized component matrices
+\eqref{eq:C} and \eqref{eq:D} for the product
+are tensor products of the normalized matrices
+for the two factors. Both sides of
+\eqref{eq:stationary} therefore tensor separately.
+This proves minimality among arbitrary positive
+metrics on the product.
+
+For semistable diagrams over either archimedean
+field choose a chain of tight subspaces with stable
+pieces in each. Use bases adapted to the chains.
+In the product first filter by the first chain
+tensored with the whole second space. Within
+each quotient filter by the second chain.
+All these subspaces are tight. Indeed their
+successive input and output totals coincide
+by the two facts proved in Section~\ref{sec:grid}.
+The pieces are the products of the respective
+stable pieces. By Proposition~\ref{prop:factor}
+the minimum values in the sense of infima add
+over the pieces. Applying the attained calculation
+on every pair of stable pieces gives
+\[
+  \sum_{l,k}\bigl(D'_k\niloc_v(\niD_l)
+                  +D_l\niloc_v(\niD'_k)\bigr)
+           =D'\niloc_v(\niD)+D\niloc_v(\niD') ,
+\]
+where $D_l,D'_k$ are the respective masses.
+The adapted bases on the pieces give the product
+bases up to reordering. Returning to the original
+bases respects this identity, since each basis
+change on an input or output contributes on the
+other factor precisely its weighted total dimension.
+
+It remains at infinity to compare a real place
+with its complex extension. For a real stable
+piece the real minimum is attained and
+\eqref{eq:stationary} holds. The matrix identity
+remains valid over $\C$ and gives a complex
+minimum. For a real semistable diagram use the
+same real tight flag over $\C$ and add the
+infima. This gives invariance. Together with
+Lemma~\ref{lem:descent} and Corollary~\ref{cor:finite}
+we have proved all local assertions. The weights
+of places of an extension above $v$ sum to $n_v$,
+so the global assertions follow.
+\end{proof}
+
+\paragraph{Consequences.}
+For positive mass the normalized quantity
+$\nih(\niD)/D$ is additive on products.
+In particular
+\begin{equation}\label{eq:powers}
+           \nih(\niD^{\nigrp N})
+                      =N D^{N-1}\nih(\niD).
+\end{equation}
+One is free to pass to an extension depending
+on $N$ and then choose a new metric and new
+lattices on the full power. The formula still
+gives the exact infimum.
+
+\Needspace{8\baselineskip}
+\ntitle{The first positive value}\label{sec:spread}
+
+We prove the sharp gap and equality statements
+of Theorem~\ref{th:arith}. Choose a maximal chain
+of tight $K$-subspaces. The global infima of
+its stable pieces add by Proposition~\ref{prop:factor}.
+Each piece admits a minimizing choice of all
+data by Proposition~\ref{prop:attain}.
+
+Divide all weights by the original $\delta$
+in \eqref{eq:delta}. Until Section~\ref{sec:conclude}
+use these normalized weights and let $H$ again
+denote the central space of a single stable piece.
+In this piece the following two facts hold.
+\begin{enumerate}
+\item Every weight on a nonzero input or output
+is at least one. Indeed in the original list
+\eqref{eq:delta} one obtains an output weight
+by using just one output dimension, and an
+input weight by using all dimensions except
+one in that input.
+\item For every proper nonzero $K$-subspace $S$
+of the piece,
+\begin{equation}\label{eq:theta}
+              \theta(S)=r(S)-f(S)\ge1 ,
+\end{equation}
+since stability makes the difference positive
+and the ranks are allowed in the original list.
+\end{enumerate}
+Discard zero inputs and outputs, which do not
+affect the test or the energy. Use $h$ and the
+configuration $L_\nu,c_\nu$ of
+Section~\ref{sec:configuration} for this
+normalized piece.
+
+Let $e$ denote its minimum energy, computed at
+a fixed minimizing collection of metrics and
+lattices. Assume
+\begin{equation}\label{eq:small}
+                  e\le\lambda,\qquad
+                  \lambda=\tfrac12\log2<\tfrac7{20}.
+\end{equation}
+We will prove that the piece is one-dimensional
+and determine all possible positions of the
+$L_\nu$ in their respective sums of copies.
+
+\Needspace{8\baselineskip}
+\ntitle{Angles at a minimizing metric}\label{sec:anglebound}
+
+\begin{lemma}\label{lem:trace}
+At each infinite place, in the minimizing
+metric, let $P_M$ denote projection onto a
+subspace $M$. Suppress extension of scalars
+in the notation. For every $K$-subspace $S$
+one has
+\begin{align}
+  \sum_\nu c_\nu\tr(P_{L_\nu}P_{S^{m_\nu}})
+                  &=h\dim S,                                  \label{eq:trace}\\
+  \sum_\nu c_\nu\alpha(L_\nu,S^{m_\nu})
+                  &\ge\tfrac12\theta(S).                       \label{eq:angle}
+\end{align}
+The second inequality uses the weighted sum
+over all infinite places in the definition
+of $\alpha$.
+\end{lemma}
+
+\begin{proof}
+At one place use orthonormal coordinates in
+the minimizing metric. Change its matrix from
+the identity to $\exp(tP_S)$. In each direct
+sum the corresponding derivative at zero is
+$P_{S^{m_\nu}}$. Differentiate
+\eqref{eq:energy} using the determinant on an
+orthonormal basis of each $L_\nu$. Vanishing
+of the derivative gives \eqref{eq:trace}.
+
+The trace for each $\nu$ minus
+$\dim(L_\nu\cap S^{m_\nu})$ is the sum of
+the squared cosines $x$ of the remaining
+principal angles. Each contributes
+$-\tfrac12\log(1-x)\ge x/2$ to the negative
+logarithm of the sine product. Use
+\eqref{eq:config}, then sum over embeddings.
+\end{proof}
+
+\begin{lemma}\label{lem:flat}
+The minimizing arithmetic data on $H$ have
+just one slope in \eqref{eq:HN}. Consequently
+with $\mu=d(H)/\dim H$, the function
+\[
+           g(U)=d(U)-\mu\dim U\qquad (U\subseteq H^m)
+\]
+is nonnegative for every $m$, and
+\begin{equation}\label{eq:e}
+                 g(H)=0,\qquad
+                    e=\sum_\nu c_\nu g(L_\nu).
+\end{equation}
+The inequalities \eqref{eq:submod} and
+\eqref{eq:proj} hold with $g$ in place of $d$.
+\end{lemma}
+
+\begin{proof}
+If there were a proper nonzero step $S$ in
+\eqref{eq:HN}, apply \eqref{eq:submod} first
+with $U=L_\nu,V=S^{m_\nu}$. By \eqref{eq:exact}
+this keeps the angle term and the log volumes
+of the intersection and the projected subspace.
+Then apply the remaining steps of the filtration
+inside $S$ and in its quotient, as in
+\eqref{eq:weight}. Thus \eqref{eq:remainder}
+holds with the extra term on the left of
+\eqref{eq:angle} added to its right side.
+All slope terms there are nonnegative. It
+follows that $e\ge\theta(S)/2\ge1/2$, contrary
+to \eqref{eq:small}. The assertions about $g$
+now follow from \eqref{eq:weight},
+\eqref{eq:bal} and rank-nullity.
+\end{proof}
+
+We will repeatedly use one consequence. If
+$g(U)=g(V)=0$ in a common sum of copies, then
+$\alpha(U,V)=0$. Thus the orthogonal projections
+onto $U,V$ commute at every infinite place.
+Indeed the two subspaces after removing their
+intersection are perpendicular, since all the
+remaining sines are one.
+
+\Needspace{8\baselineskip}
+\ntitle{A subspace using two copies together}\label{sec:mix}
+
+For $L\subseteq H^m$ denote its intersection
+with copy $l$ by $U_l\subseteq H$ and its
+projection to that copy by $R_l\subseteq H$.
+We say $L$ splits by copies if $L=\bigoplus_l U_l$.
+Equivalently $U_l=R_l$ for every $l$.
+
+\begin{lemma}\label{lem:mix}
+For a decomposition $H^m=P\oplus Q$ into two
+sets of copies put
+\[
+           b=\dim L-\dim(L\cap P)-\dim(L\cap Q).
+\]
+Then $2g(L)\ge b\log2$. In particular every
+subspace of $g$-value zero splits by copies.
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:proj} in the two directions.
+By nonnegativity of $g$ one obtains
+\begin{equation}\label{eq:mixangles}
+         2g(L)\ge\alpha(L,P)+\alpha(L,Q).
+\end{equation}
+At each infinite place remove from $L$ its
+orthogonal summands $L\cap P$ and $L\cap Q$.
+On the remaining $b$-space the two projections
+to $P,Q$ have Gram operators with sum the
+identity. Their eigenvalues are $z_l$ and
+$1-z_l$ in one orthonormal basis, with
+$0<z_l<1$. The product of the two sine factors
+is $\prod_l\sqrt{z_l(1-z_l)}\le2^{-b}$.
+This proves the inequality. For $P$ one copy,
+$b=\dim R_l-\dim U_l$, proving the last claim.
+\end{proof}
+
+Suppose some $L=L_\nu$ does not split by
+copies. By \eqref{eq:e} and \eqref{eq:small}
+we must have $c_\nu=1$, $g(L)=e=\lambda$
+and every other $L_\tau$ has $g(L_\tau)=0$.
+In particular those other spaces split, and
+each of their individual coordinate subspaces
+has $g$-value zero by additivity.
+
+Choose a copy $l$ with $R_l\ne U_l$ as $P$,
+and take all other copies for $Q$.
+Equality is forced in Lemma~\ref{lem:mix},
+with $b=1$. Equality in \eqref{eq:mixangles}
+and the two applications of \eqref{eq:proj}
+imply
+\[
+         g(U_l)=g(R_l)=g(L\cap Q)=g(\pi_Q L)=0 .
+\]
+Thus $L\cap Q$ and $\pi_Q L$ split by copies,
+respectively as $\bigoplus_{k\ne l}U_k$
+and $\bigoplus_{k\ne l}R_k$. In particular
+all $U_k,R_k$ have $g$-value zero. Since
+$\dim(\pi_Q L)-\dim(L\cap Q)=1$, just one
+other copy, say $k$, has $R_k\ne U_k$.
+At every infinite place the space $L$ consists
+of the orthogonal sum of its individual $U$'s
+and one line joining the two lines
+\[
+                    R_l\ominus U_l,\qquad R_k\ominus U_k .
+\]
+A unit vector on the joining line has squared
+projection $1/2$ on each of them by equality
+in the sine product.
+
+If $\dim H>1$, one of $U_l,R_l$ must be a
+proper nonzero subspace $S$ since their
+dimensions differ by one. Its orthogonal
+projection commutes with the projections onto
+every $U$ and $R$ just listed and onto all
+coordinate parts of the other $L_\tau$, by
+Lemma~\ref{lem:flat} and its consequence.
+The corresponding projection on the copies
+therefore preserves all the split parts and
+acts on each of the two displayed lines by
+zero or one. The excess of the trace over
+the intersection dimension in \eqref{eq:trace}
+is zero on all split parts. On the joining
+line it is zero if the actions agree and
+$1/2$ if they differ. This gives
+$\theta(S)\le1/2$, contrary to
+\eqref{eq:theta}. Thus $\dim H=1$.
+
+\Needspace{8\baselineskip}
+\ntitle{When all the subspaces split by copies}\label{sec:unmixed}
+
+We must still exclude a stable piece of
+dimension at least two with small cost when
+each $L_\nu$ splits by copies. This case
+requires a simultaneous estimate. A small
+angle loss for any single pair would allow
+a large list of nearly perpendicular subspaces.
+
+List all the individual subspaces in $H$,
+discard $0,H$, and combine equal subspaces by
+adding their weights. Write $T_i$ for the
+resulting distinct proper nonzero subspaces
+and $m_i\ge1$ for their weights. In this part
+only, $i$ indexes this new list. Put
+\[
+           N=\sum_i m_i,\qquad g_i=g(T_i),
+                       \qquad e=\sum_i m_i g_i .
+\]
+Let $h_0$ be the earlier $h$ less the total
+weight of the discarded copies of $H$.
+Then for every $S\subseteq H$ we have
+\begin{equation}\label{eq:simple}
+ \theta(S)=h_0\dim S-\sum_i m_i\dim(S\cap T_i),
+              \qquad h_0\dim H=\sum_i m_i\dim T_i .
+\end{equation}
+At each infinite place,
+$\sum_i m_i\tr(P_SP_{T_i})=h_0\dim S$.
+There must be at least three distinct $T_i$.
+Otherwise one basis of $H$ makes all of them
+coordinate, and the sum of $\theta$ on the
+basis lines is zero. This contradicts
+\eqref{eq:theta}. In particular $N\ge3$.
+
+The inequality used throughout this case is
+\begin{equation}\label{eq:fund}
+ \frac{\theta(S)}2\ \le\ \sum_i m_i\alpha(S,T_i)
+  \ \le\ e+N g(S)-\sum_i m_i\big(g(S\cap T_i)+g(S+T_i)\big).
+\end{equation}
+The left side is \eqref{eq:angle} on the
+individual summands, and the right side is
+\eqref{eq:submod}. The sum on the far right
+is essential when most pairs have a proper
+nonzero intersection or a proper sum.
+
+\paragraph{Dimension two.}
+The $T_i$ are lines and $h_0=N/2$. For each
+$i$ set $\theta_i=\theta(T_i)=N/2-m_i\ge1$.
+Thus $N\ge4$. At each infinite place let
+$x_j$ denote the squared cosine between $T_i$
+and $T_j$ for $j\ne i$. By \eqref{eq:trace},
+$\sum_{j\ne i}m_j x_j=\theta_i$. The bound
+\[
+          -\tfrac12\log(1-x)\ge\tfrac12 x+\tfrac14 x^2
+                                    \qquad (0\le x<1)
+\]
+and Cauchy--Schwarz give
+\[
+ \tfrac12\theta_i+\frac{\theta_i^2}{4N}
+   \ \le\ \sum_{j\ne i}m_j\alpha(T_i,T_j)
+   \ \le\ e+(N-2m_i)g_i .
+\]
+In the upper bound we kept the term for $T_i$
+itself in the last sum of \eqref{eq:fund}.
+Since $N-2m_i=2\theta_i$, we obtain
+\[
+             g_i\ge\tfrac14-\tfrac e2+\frac1{8N}.
+\]
+Multiply by $m_i$ and sum. This implies
+$e\ge N(1/4-e/2)+1/8\ge 1-2e+1/8$,
+so $e\ge3/8$, contradicting \eqref{eq:small}.
+
+\Needspace{8\baselineskip}
+\ntitle{Counting complementary subspaces}\label{sec:complements}
+
+Suppose now that $\dim H>2$. Among all proper
+nonzero $K$-subspaces choose $T$ of least
+$g$-value, using Northcott finiteness as in
+Section~\ref{sec:HN}. Use the notation
+\[
+        z=g(T),\qquad \eta=\tfrac12-e,\qquad
+                  0\le z\le e/N<\eta.
+\]
+The last strict inequality follows from
+$N\ge3$ and \eqref{eq:small}. Here a complement
+is an algebraic direct complement in $H$,
+without any orthogonality requirement.
+
+Let $J$ be the set of indices for which
+$H=T\oplus T_i$. Put $k=\sum_{i\in J}m_i$.
+Let $m_T$ be the weight of $T$ in the list,
+zero if absent, and put $k_0=k-m_T$.
+If $T_i$ is not complementary to $T$, at
+least one of $T\cap T_i$ and $T+T_i$ is a
+proper nonzero subspace. If $T_i=T$ both
+are. Thus \eqref{eq:fund} at $T$ gives
+\begin{equation}\label{eq:k0}
+             k_0 z\ \ge\ \theta(T)/2-e\ \ge\ \eta .
+\end{equation}
+In particular $z>0$ and $J$ is nonempty.
+
+Fix $i\in J$ and let $k_i$ be the total
+weight of complements to $T_i$ in the list.
+We claim the following bound on the two counts.
+\begin{equation}\label{eq:double}
+       (k-m_i)+(k_i-m_T)\ \le\ \theta(T)+\theta(T_i).
+\end{equation}
+Indeed, by \eqref{eq:simple}, the right side is
+\[
+  \sum_j m_j\bigl(\dim T_j-\dim(T_j\cap T)
+                                  -\dim(T_j\cap T_i)\bigr).
+\]
+Every bracket is nonnegative since $T,T_i$ are
+complementary. A complement $T_j$ of $T$ other
+than $T_i$ contributes at least one in the
+bracket, since it has the same dimension as
+$T_i$ and is not contained in it. The same
+holds with $T$ and $T_i$ interchanged. A
+subspace counted in both lists is complementary
+to both, so its dimension is $\dim H/2$ and
+the bracket is exactly this dimension. It is
+at least two by our dimension assumption.
+This proves \eqref{eq:double}.
+
+Use \eqref{eq:fund} once more at $T_i$.
+The term with $j=i$ in the final sum is
+$2m_i g_i$. Every other noncomplement contributes
+at least its weight times $z$. Consequently
+\[
+ \theta(T_i)/2\le
+           e+(N-2m_i)g_i-(N-m_i-k_i)z .
+\]
+Subtract the terms in $z$ and apply
+\eqref{eq:double} and then \eqref{eq:k0}.
+This gives
+\begin{align*}
+ (N-2m_i)(g_i-z)
+  &\ge\theta(T_i)/2-e+(m_i-k_i)z\\
+  &\ge\theta(T_i)/2-e+(k_0-\theta(T)-\theta(T_i))z\\
+  &\ge(\theta(T_i)+\theta(T))(1/2-z)-2e\\
+  &\ge 2(\eta-z)>0 .
+\end{align*}
+Since $g_i\ge z$, this forces $N-2m_i>0$.
+Using $m_i\ge1$ yields
+\[
+                   g_i-z\ \ge\ \frac{2(\eta-z)}{N-2}
+                                          \qquad(i\in J).
+\]
+Add over the whole list and use $k\ge\eta/z$
+from \eqref{eq:k0}. Then
+\begin{align*}
+    e&\ge Nz+\frac{2k(\eta-z)}{N-2}\\
+     &\ge Nz+\frac{2\eta^2}{(N-2)z}-\frac{2\eta}{N-2}\\
+     &\ge\left(2\sqrt{\frac{2N}{N-2}}-\frac2{N-2}\right)\eta
+       \ \ge\ 2\sqrt2\,\eta .
+\end{align*}
+For the last inequality, $2\sqrt{2+2t}-t$
+is concave for $0\le t\le2$, so its minimum
+is at an endpoint. Use $t=2/(N-2)$.
+But $e/\eta<7/3$ by \eqref{eq:small}.
+This contradiction excludes the remaining case.
+
+\Needspace{8\baselineskip}
+\ntitle{Equality and the least positive value}\label{sec:conclude}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:arith}]
+We have proved that a normalized stable piece
+of cost at most $\lambda$ has dimension one
+at the center. A coordinate subspace in a
+sum of copies of a line has $g$-value zero.
+In the only other case allowed by
+Section~\ref{sec:mix}, one of the subspaces
+of weight one is a coordinate space plus a
+line on two further coordinates generated
+by $e_l+u e_m$, with $u\in K^\times$.
+
+Compute the $g$-value using the Euclidean norms
+at infinity and sup norms at finite places on
+the two coordinates. It is the height
+\begin{equation}\label{eq:binheight}
+  \sum_{v\mid\infty}\tfrac12 n_v\log(1+|u|_v^2)
+      +\sum_{v\nmid\infty} n_v\log\max(1,|u|_v).
+\end{equation}
+All metric and lattice scalings of the central
+line cancel in $g$. At infinity use
+$1+|u|_v^2\ge2|u|_v$ and at finite places
+$\max(1,|u|_v)\ge |u|_v^{1/2}$. The product
+formula gives the lower bound $\lambda$, with
+equality exactly if $|u|_v=1$ everywhere.
+This is equivalent to $u$ being a root of
+unity, for instance by Northcott finiteness
+applied to its powers.
+
+Undo the normalization by $\delta$. Each
+stable piece is either of cost zero, which
+requires a coordinate configuration on a line,
+or of cost at least $\delta\lambda$. In the
+latter case equality requires precisely the
+one exceptional line of the theorem.
+Proposition~\ref{prop:factor} sums the costs.
+A maximal tight flag therefore has to be
+complete for either of the two small values.
+Conversely the specified complete flags give
+those values by the same additivity and
+\eqref{eq:binheight}.
+\end{proof}
+
+\paragraph{When the value zero is only a limit.}
+In $H=\Q^2$ use three line inputs $e_1,e_2,e_1+e_2$
+with weights $1,1/2,1/2$ and the identity
+output of weight one. The line of $e_1$ is
+tight. Its flag gives zero by the theorem,
+but no complement to that line is tight.
+By Proposition~\ref{prop:attain} no choice
+attains zero. Concretely give $e_1,e_2$
+orthogonal lengths $\epsilon,1$ on the ordinary
+lattice. The cost is $\tfrac14\log(1+\epsilon^2)$.
+
+\paragraph{The three equal weights.}
+With all three input weights $2/3$, the opening
+inequality is sharp over $\Q$. By
+Theorem~\ref{th:product} its optimum
+$\log(2/\sqrt3)$ persists over every number
+field, using any full lattice locally and any
+choice of Hermitian metrics. For the $N$-fold
+product the minimum is
+$N2^{N-1}\log(2/\sqrt3)$. This assertion involves
+all $3^N$ input lines with the product weights
+and all positive metrics on the full $2^N$
+coordinates.
+
+\paragraph{Scaling the gap.}
+Integer weights give a universal lower bound
+$\log\sqrt2$ whenever the optimum is positive.
+The example in Section~\ref{sec:configuration}
+with $H=\Q$ realizes it, and multiplying both
+weights by $b>0$ realizes the bound for any
+$\delta=b$. In any dimension take the identity
+input and output map $(x,y)\mapsto x+P y$,
+where $P$ projects onto the first coordinate
+along the others. The output image of $S^2$
+is $S+P S$, so a flag of coordinate spaces
+is tight. Only the first graded line uses
+addition, and the same value follows.
+
+With real weights it is necessary
+to keep track of the rank differences. For
+example take the above three lines with weights
+$1-\epsilon,(1+\epsilon)/2,(1+\epsilon)/2$
+for $0<\epsilon<1$. They give a stable diagram
+with positive optimum tending to zero. The
+metric with lengths $\sqrt\epsilon,1$ in the
+two original orthogonal coordinates gives
+an upper bound tending to zero while the
+smallest input weight stays bounded away
+from zero.
+
+\Needspace{8\baselineskip}
+\ntitle{A matrix with prescribed column frequencies}\label{sec:matrix}
+
+Let $B=[v_1\ \cdots\ v_q]$ be a $d$ by $q$
+matrix of rank $d>0$ over a number field, and
+let $a_j\ge0$ have sum $d$. Take $H=K^q$,
+one input coordinate line of weight $a_j$
+for each positive $a_j$, and the one output
+$A=B$ of weight one. The dimension test
+\eqref{eq:ss} becomes
+\begin{equation}\label{eq:matroid}
+                  \sum_{j\in J}a_j\le\rank B_J
+                             \qquad(J\subseteq\{1,\ldots,q\}).
+\end{equation}
+Necessity follows on coordinate subspaces.
+For sufficiency, any $S$ contains the coordinate
+subspace of all its input lines and its image
+contains their span.
+
+Write $\niB$ for the sets $I$ of $d$ indices
+with $d_I=\det B_I\ne0$. Condition
+\eqref{eq:matroid} says exactly that there is
+a probability law $\pi$ on $\niB$ with inclusion
+probabilities $a$. Indeed order any linear
+functional on the indices by decreasing value.
+The greedy independent list gives a basis
+whose prefix counts are precisely the prefix
+ranks. Summation by parts using \eqref{eq:matroid}
+and equality of totals proves that it scores
+at least the value at $a$. Apply separation
+from the convex hull of basis indicators.
+We write $\niM(a)$ for this set of laws and
+assume \eqref{eq:matroid} throughout.
+
+There is an equivalent diagram on $K^d$ itself,
+using input lines $v_j$ for $a_j>0$ and the
+identity output. Indeed $\ker B$ is tight in
+the first diagram. On its piece all inputs and
+outputs vanish. Taking the quotient along
+$\ker B$ gives the equivalent diagram by
+Proposition~\ref{prop:factor}. Identify the
+quotient with $K^d$ by $B$, keeping the given
+external bases.
+
+\paragraph{At a finite place.}
+In the first diagram, for any lattice
+$\Lambda$ in the column coordinates, shrink
+it to the sum of its intersections with the
+coordinate lines. This leaves all input
+lattices unchanged and can only shrink
+$B\Lambda$. Thus it can only decrease
+\eqref{eq:local}. On these diagonal lattices
+the minimum is
+\begin{equation}\label{eq:finiteB}
+ \niloc_v=\inf_{x\in\gamma\Z^q}
+      \left(\max_{I\in\niB}\{\log|d_I|_v+
+                        \textstyle\sum_{j\in I}x_j\}-a\cdot x\right).
+\end{equation}
+Here $x_j$ is the log volume gain of the
+$j$th coordinate lattice. The maximum is
+the log gain of its image by the maximal-minor
+description of a lattice determinant.
+
+In \eqref{eq:finiteB} one can optimize over
+real $x$ with the same answer. For a maximizing
+basis at $x$, round all $x_j/\gamma$ down after
+adding the same uniform $t\in[0,1)$, then
+multiply by $\gamma$. The basis remains optimal.
+Indeed the comparison for each exchange of
+one column bounds a difference of two entries
+by an integer multiple of $\gamma$ and is
+preserved. These exchange inequalities suffice.
+In coordinates of the chosen basis, after
+scaling, they bound every entry of each candidate
+column by one in absolute value. Every alternative
+determinant is then bounded by one by the
+nonarchimedean triangle inequality. Expected
+rounded entries equal the original entries,
+so the expected objective is unchanged.
+Finite linear programming duality now gives
+\begin{equation}\label{eq:finitepi}
+              \niloc_v=\max_{\pi\in\niM(a)}
+                            \sum_{I}\pi_I\log|d_I|_v .
+\end{equation}
+The same rounding argument appears for ordered
+rewards in \nishift{}, Section~2.
+
+\paragraph{At an infinite place.}
+In the quotient diagram the archimedean formula
+reduces to
+\begin{equation}\label{eq:realB}
+       2\niloc_v=\inf_{X>0}
+                     \left(\sum_{a_j>0}a_j\log(v_j^*Xv_j)
+                                      -\log\det X\right).
+\end{equation}
+This is the quantity $R_\infty$ of
+\nimax{}, in the comparison there with tensor
+powers. If
+\[
+  C_v(B,a)=\inf_{z_j>0}\left(
+             \log\det\bigl(B\diag(z)B^*\bigr)
+                                     -\sum_j a_j\log z_j\right),
+\]
+then
+\begin{equation}\label{eq:Rinfty}
+           2\niloc_v=C_v(B,a)+\sum_j a_j\log a_j ,
+\end{equation}
+with $0\log0=0$. Indeed use
+$\log\det M=\inf_{X>0}(\tr(XM)-\log\det X-d)$,
+which follows from $\log x\le x-1$ on eigenvalues.
+Take the infimum in $z$ first. Each term
+$z_j v_j^*Xv_j-a_j\log z_j$ contributes
+$a_j+a_j\log(v_j^*Xv_j)-a_j\log a_j$ when
+$a_j>0$ and zero otherwise.
+
+Combining the formulas, the exact difference
+between the real and finite quantities is
+\begin{equation}\label{eq:matrixall}
+ \begin{split}
+ \sum_{v\mid\infty} n_v C_v(B,a)+\sum_j a_j\log a_j
+   &-2\sum_{v\nmid\infty}n_v
+         \min_{\pi\in\niM(a)}\sum_I\pi_I\log\frac1{|d_I|_v}
+      \\[-2pt]&=2\nih(\niD)\ \ge0 .
+ \end{split}
+\end{equation}
+The maximizing basis laws in \eqref{eq:finitepi}
+can vary from place to place. At an integral
+place its contribution to the subtracted sum
+in \eqref{eq:matrixall} is nonnegative.
+
+The right side of \eqref{eq:matrixall} vanishes
+exactly when the target $K^d$ has a complete
+flag $S_l$ with
+\[
+              \sum_{j:v_j\in S_l}a_j=l
+                              \qquad(0\le l\le d).
+\]
+Indeed the quotient diagram has one copy at
+each arrow. Its graded spaces on a line are
+automatically coordinate. The exceptional
+case for equality in \eqref{eq:gap} is impossible
+here. Thus a nonzero right side is strictly
+greater than $\delta\log2$, with $\delta$ from
+\eqref{eq:delta} for this diagram.
+
+\paragraph{One matrix, two different primes.}
+For a concrete example take
+\[
+        B=\begin{pmatrix}1&0&2\\0&1&7\end{pmatrix},
+                       \qquad a=(2/3,2/3,2/3).
+\]
+The only possible basis law gives each pair
+probability $1/3$. The three determinants are
+$1,7,-2$. Hence $\niloc_2=-(\log2)/3$ and
+$\niloc_7=-(\log7)/3$, and the other finite
+minima vanish. Over the reals change the
+basis by $\diag(2,7)$ in \eqref{eq:realB}.
+The three vectors become $e_1/2,e_2/7,e_1+e_2$
+in the new coordinates. We obtain
+\[
+            \niloc_\infty=\tfrac13\log14+\log(2/\sqrt3)
+\]
+from the opening calculation. The three
+unit-coefficient lines in that calculation
+have zero finite minimum by \eqref{eq:finitepi}.
+Thus the two finite terms are both necessary
+to recover the same intrinsic value
+$\log(2/\sqrt3)$. By \eqref{eq:product} each
+of these local minima on the $N$th tensor power
+is multiplied by $N2^{N-1}$, even for the full
+mixed optimization.
+
+\Needspace{8\baselineskip}
+\ntitle{An arithmetic equality test using only bases}\label{sec:entropy}
+
+One can also keep track of the part of
+\eqref{eq:matrixall} forced by the incidence
+of bases. Put
+\[
+  H_*(a)=\max_{\pi\in\niM(a)}
+         \left(-\sum_I\pi_I\log\pi_I\right),\qquad
+  X(a)=-\sum_j a_j\log a_j.
+\]
+Let $\niB_a$ denote the bases given positive
+mass by some law in $\niM(a)$.
+
+\begin{proposition}\label{prop:entropy}
+For the matrix diagram one has
+\begin{equation}\label{eq:ent}
+             2\nih(\niD)\ge H_*(a)-X(a)\ge0 .
+\end{equation}
+Equality in the first inequality holds if
+and only if for every integer relation
+$\sum_{I\in\niB_a}k_I\mathbf1_I=0$ between
+the basis indicators, the number
+$\prod_{I\in\niB_a}d_I^{k_I}$ is a root of unity.
+\end{proposition}
+
+\begin{proof}
+At infinity the finite entropy identity gives
+\[
+ C_v(B,a)=\max_{\pi\in\niM(a)}
+         \left(2\sum_I\pi_I\log|d_I|_v
+                                   -\sum_I\pi_I\log\pi_I\right).
+\]
+Indeed the right side is concave and upper
+semicontinuous in $a$. Adding $a\cdot\log z$
+and maximizing also over $a$ gives
+$\log\sum_I|d_I|_v^2\prod_{j\in I}z_j$, by
+the elementary entropy formula for a finite
+sum. Cauchy--Binet and closed concave duality
+give the assertion including boundary points.
+Use the same entropy-maximizing law $\pi_0$
+for $H_*(a)$ in this formula and
+\eqref{eq:finitepi}. The determinant terms
+cancel by the product formula. This proves
+the first inequality.
+
+The law $\pi_0$ is positive on $\niB_a$,
+since mixing in mass on a missing basis would
+give an infinite positive one-sided derivative
+of entropy. Therefore it simultaneously attains
+all the maxima if and only if the linear
+functional $\sum_I\pi_I\log|d_I|_v$ is
+constant on $\niM(a)$ at every place. At an
+infinite place use that the entropy derivative
+already vanishes along every feasible two-sided
+variation. These variations span the kernel
+of the matrix of basis indicators restricted
+to $\niB_a$ since the only additional restriction is total mass.
+The total mass condition follows
+by summing the coordinates since $d>0$.
+This kernel is spanned by integer vectors.
+The stated root of unity criterion follows
+as in \eqref{eq:binheight}.
+
+To see $H_*(a)\ge X(a)$, work at one infinite
+place. For positive $z$ give a basis $I$ probability
+proportional to $|d_I|_v^2\prod_{j\in I}z_j$.
+The resulting marginals $a(z)$ approach any
+prescribed $a$ along a suitable sequence.
+Indeed for $a$ in the relative interior of
+the basis polytope the maximizing entropy law
+with the added determinant term has full support,
+by the same mixing argument. Lagrange multipliers
+on its affine space give exactly this form.
+Approach a boundary point from the relative
+interior.
+
+Normalize the rows of $B\diag(\sqrt z)$ by
+left multiplication to have orthonormal rows.
+The probabilities are now the squared maximal
+minors, and the column squared norms are
+$a_j(z)$ by differentiating Cauchy--Binet in
+$\log z_j$. By Hadamard, the probability of
+$I$ is at most $\prod_{j\in I}a_j(z)$.
+Averaging negative logarithms gives entropy
+at least $X(a(z))$. Take a subsequential
+limit of the laws to conclude.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A correction in the ordered comparison}\label{sec:application}
+
+Here is an application where a single input
+can already carry several independent vectors.
+Use the finite-grid setting over $\Q$ of
+\nishift{}, Sections~2--4. We state precisely
+what is needed from that calculation.
+
+Let $B$ be integral of full row rank $d$.
+An atom $g$ of mass $\mu_g>0$ has a list
+$J_g$ of columns with rewards $z_{jg}$.
+Take integer rewards initially. The local
+determinant value in units of $\log p$ is
+\begin{equation}\label{eq:shift}
+ \Delta_p(z)=\min_\Lambda
+    \left(v_p^+(\Lambda)+
+      \sum_g\mu_g\,\operatorname{length}
+             ((M_g+\Lambda)/\Lambda)\right),\qquad
+ M_g=\sum_{j\in J_g}\Z_p p^{-z_{jg}}v_j ,
+\end{equation}
+where $v_p^+$ is the log volume gain divided
+by $\log p$ in $\Q_p^d$. Use any allocation
+$w_{jg}$ furnished by the selection lemma of
+that paper. After a finite subdivision we have
+independent lists $I_g\subseteq J_g$, with $w_{jg}$
+equal to the total mass selecting that entry
+in the original atom. Rewards are repeated
+on its subatoms. With $U_g$ the span of $B_{I_g}$,
+\begin{equation}\label{eq:selected}
+            \sum_g\mu_g\dim(U_g\cap S)\le\dim S,
+               \qquad \sum_g\mu_g\dim U_g=d .
+\end{equation}
+In all sums involving $I_g$ we use the refined
+atoms. Write $a_j$ for the total mass selecting
+column $j$.
+
+The diagram $\niD_w$ has center $\Q^d$,
+injections $B_{I_g}$ with weights $\mu_g$ and
+one identity output. Thus \eqref{eq:selected}
+is exactly semistability. Different selections
+for the same allocation can give different
+diagrams.
+
+\begin{corollary}\label{cor:ordered}
+For the stated data and the ordered rewards
+of \nishift{}, one has
+\begin{align}
+ 2\sum_p\log p\ \sup_z\{w\cdot z-\Delta_p(z)\}
+   &\le \inf_{X>0}
+       \left(\sum_g\mu_g\log\det(B_{I_g}\tp X B_{I_g})
+                                     -\log\det X\right)
+                                -2\nih(\niD_w) \notag\\
+   &\le C_{\R}(B,a)-X(a)-2\nih(\niD_w).
+                                                   \label{eq:correction}
+\end{align}
+Here $C_{\R}$ denotes $C_v$ from
+Section~\ref{sec:matrix} at the real place of
+$\Q$. If the selected subspaces have no complete
+flag of equality in \eqref{eq:selected}, the
+subtracted $2\nih(\niD_w)$ exceeds $\delta\log2$
+for this selected diagram.
+\end{corollary}
+
+\begin{proof}
+For integer rewards restrict each $M_g$ in
+\eqref{eq:shift} to the selected columns. Put
+$P_g=B_{I_g}^{-1}\Lambda$ inside its input
+coordinate space. The length in that atom is
+at least
+\[
+           \sum_{j\in I_g} z_{jg}-v_p^+(P_g).
+\]
+Indeed the selected module is the image of
+the corresponding scaled coordinate lattice
+by an injection. The length gained on adjoining
+it to $P_g$ is at least the signed difference
+of their log volume gains in units of $\log p$.
+Sum and take the minimum over $\Lambda$.
+This gives
+\[
+                (\log p)(w\cdot z-\Delta_p(z))
+                         \ \le\ -\niloc_p(\niD_w).
+\]
+Common rounding in \nishift{}, Section~2,
+preserves the expected objective, hence also
+gives this bound for real rewards.
+
+At each prime the minimizing value is
+nonpositive by testing the coordinate lattice
+and using integrality. Almost all these minima
+vanish. Summing and applying
+Theorem~\ref{th:product} proves the first
+bound. Hadamard on each selected list gives
+the second by \eqref{eq:realB}--\eqref{eq:Rinfty}.
+Condition \eqref{eq:matroid} holds because the
+number of chosen columns in a set is bounded
+by the dimension of $U_g$ intersected with
+the span of that set. Finally all arrows use
+one copy, so the exceptional two-coordinate
+case of Theorem~\ref{th:arith} cannot occur.
+\end{proof}
+
+This application assumes the actual variational
+formula \eqref{eq:shift} and the simultaneous
+selection \eqref{eq:selected}. The first
+inequality retains all the columns selected in
+one atom in the same determinant. Ignoring
+their mutual angles before the real optimization
+would lose this information. The argument does
+not identify general signed word readings with
+the ordered system of \nishift{}, or the latter
+with a specific original marked pair of lattices.
+
+\Needspace{8\baselineskip}
+\ntitle{Inputs, precedents and checks}\label{sec:references}
+
+The volume argument extends the one-output
+subspace calculation in \niscal{}, Section~2,
+and \nishift{}, Section~4. The application in
+Section~\ref{sec:application} uses the scalar
+lattice formula, selection lemma and rounding
+of \nishift{}. The entropy and column determinant
+identities of Sections~\ref{sec:matrix}
+and~\ref{sec:entropy} use the method of
+\nimax{}. The three proofs of the main
+theorems above are independent of these
+applications.
+
+For the general framework of Hermitian lattices
+and filtrations see J.-B.~Bost and H.~Chen,
+\emph{Concerning the semistability of tensor products
+in Arakelov geometry}, J. Math. Pures Appl.
+\textbf{99} (2013), 436--488. We used Northcott's
+theorem on projective heights over a fixed number
+field, the product formula, and the weak and
+ordinary Nullstellensatz.
+
+Condition \eqref{eq:ss} is a subrepresentation
+test for a quiver with arrows from input
+vertices to a central vertex and from there
+to output vertices. For a fixed central
+subspace the largest admissible input spaces
+and the smallest admissible output spaces are
+exactly \eqref{eq:images}. See A.~D.~King,
+\emph{Moduli of representations of finite
+dimensional algebras}, Quart. J. Math. Oxford
+\textbf{45} (1994), 515--530, for the stability
+framework. Our linear arguments give the
+statements used here also for real weights.
+
+The real minimization is related to
+Brascamp--Lieb inequalities and operator
+scaling. See F.~Barthe, \emph{On a reverse
+form of the Brascamp--Lieb inequality}, Invent.
+Math. \textbf{134} (1998), 335--361, and
+L.~Gurvits, \emph{Classical complexity and
+quantum entanglement}, J. Comput. System Sci.
+\textbf{69} (2004), 448--484. The proofs above
+derive the needed scaling identities directly.
+The product in this paper tensors the given
+linear maps with all pairs of their component
+labels. It is not a claim about a general
+tensor product of semistable Hermitian lattices.
+
+The script \texttt{common\_determinant\_at\_every\_place.py}
+checks finite instances of the subspace formulas,
+the product comparison, lattice changes at two
+and seven and the constants in the examples.
+It uses exact calculations. The questions of
+attainment, field extension and the uniform gap
+are addressed by the proofs, independently
+of these finite checks.
+
+\end{document}
