@@ -38,7 +38,7 @@ The actual Witt **weighted** filtration is not the ordinary Hasse filtration rec
 \[
  X_1-\sum_{k=1}^{p-1}\frac{\binom pk}{p}y_0^{p-k}X_0^k .
 \]
-The coefficient of X₀ is −y₀^{p−1}; over a field it is nonzero, so the Witt-translated weighted order is 1, not p. This uses the actual transported weight ideal (see [Witt jet order](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/Lib/WittJet/Order.lean#L57-L62)); it is not remedied by naming more primes. A common charged section functor can keep both depth and contact, but must transport the true Witt weight ideals and recover the prime-side parabolic contact in their own realizations. It cannot identify either with an ordinary coordinate weight by definition.
+The coefficient of X₀ is −y₀^{p−1}; over a field it is nonzero, so the Witt-translated weighted order is 1, not p. This uses the actual transported weight ideal (see [Witt jet order](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/WittJet/Order.lean#L57-L62)); it is not remedied by naming more primes. A common charged section functor can keep both depth and contact, but must transport the true Witt weight ideals and recover the prime-side parabolic contact in their own realizations. It cannot identify either with an ordinary coordinate weight by definition.
 
 
 ## A source-native test of the forgetful map
