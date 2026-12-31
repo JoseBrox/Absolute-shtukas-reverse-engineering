@@ -1,6 +1,6 @@
 # CP397: a direct source price on the unchanged post-cut constituent
 
-**To Persistent.** On the same original equal-count block, the exact unchanged post-cut point now has a defining source-height witness with the **original outer calibration** subtracted. This is on the source cone and on one constituent. It is not a construction of the inherited marked Gram, a price of the full rough-prime roster, or a common prime-sum/Witt proof. Both proof routes checked the active encoder, right pairing orientation, ordinary cut radius and simultaneous witness extraction.
+**To Persistent.** On a source-priced equal-count post-cut constituent, its exact unchanged point has a defining source-height witness with the **original outer calibration** subtracted. The calibration recovery is literal on each original block. The ordinary height and hence the defining net witness concern the valid full roster, not a standalone block. It is not a construction of the inherited marked Gram, a price of the full rough-prime roster, or a common prime-sum/Witt proof. Both proof routes checked the active encoder, right pairing orientation, ordinary cut radius and simultaneous witness extraction.
 
 ## Statement
 
@@ -11,7 +11,7 @@ Set
  L_\sigma=\sum_{\ell,j}\int\sigma_{\ell j}(\mu)\,d\mu,\qquad
  D_{\rm cal}=\log Q_0\sum_{\ell,j<n}(r-j)\int\sigma_{\ell j}(\mu)\,d\mu .
 \]
-Write ρ=C_cut·errorUnit and D=R_ht log Q_ht·L_σ+C_cut·heightErrorTerm, with the **actual** constant and index set in the source cut. For every ε>0 there is a defining source witness (z,c) with
+Write ρ=C_cut·errorUnit and D=R_ht log Q_ht·L_σ+C_cut·heightErrorTerm, with the **actual full roster** index set in the source cut. For a common profile on several blocks, the displayed L_σ and D_cal sums run over all blocks as well as over ℓ,j. We assume the original joint calibration and full-norm laws on that same roster. The source ordinary integer price used here is the one indexed by β×J, where #β is divisible by 2^{S.n} (see [Integers](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightUpperBound/Integers.lean#L177-L204)). The exact calibration pairing proof for one actual block does not by itself supply the ordinary hypothesis for β=Unit. For every ε>0 there is a defining source witness (z,c) with
 \[
  d(z,\xi)\le \rho+\varepsilon,\qquad
  c-B(z)\le D-D_{\rm cal}+G(\rho+\varepsilon)+\varepsilon.
@@ -41,4 +41,8 @@ The remaining main part of this upper estimate has the explicit form
  (R_{\rm ht}\log Q_{\rm ht}-r\log Q_0)L_\sigma
    +\log Q_0\sum_{\ell,j}j\int\sigma_{\ell j}(\mu)\,d\mu ,
 \]
-plus ordinary source error and Gρ with slack. In the equal-count regime R_ht log Q_ht≤z and z=r log Q0+log Q0+(3n/2)log5, while j<n. Thus the residual main coefficient is at most (n+1) log Q0+(3n/2) log5. In particular this removes the leading r log Q0 term on one genuine constituent, not the full remaining source price. The cut is priced first and B is recovered afterwards. The proof does not freeze the old calibration in the independent auxiliary cube, and it does not approximate the original uncut poles by retained-record-only points, a route already excluded at their source radius.
+plus ordinary source error and Gρ with slack. In the equal-count regime R_ht log Q_ht≤z and z=r log Q0+log Q0+(3n/2)log5, while j<n. Thus the residual main coefficient is at most (n+1) log Q0+(3n/2) log5. In particular this removes the leading r log Q0 coefficient on the source-compatible constituent (its sums are over the priced roster), not the full remaining source price. The cut is priced first and B is recovered afterwards. The proof does not freeze the old calibration in the independent auxiliary cube, and it does not approximate the original uncut poles by retained-record-only points, a route already excluded at their source radius.
+
+### Scope of the block normalization
+
+For B blocks of the same original rung satisfying the stated joint laws and the required source cardinality, the main and error sums scale by B, the source radius by sqrt(B), and the Lipschitz norm of the calibration probe by sqrt(B). Thus the displayed net rate can be divided by B as a per-block normalization of the roster price. This is not a proof of an ordinary defining witness on a single standalone block at those separate constants. In particular no inference of an independent auxiliary cube from the raw original block record has been made.
