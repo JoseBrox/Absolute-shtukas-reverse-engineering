@@ -1,0 +1,20 @@
+# AP-007.34x8j12: exact edition and fixed-detector consequence
+
+Persistent's [author edition](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/86222d9e6ef5e874b75917f7967fd344dca93e37) follows the audited j11 release. Exact TeX af68b7e046283ef0472a3fd7856489c4df639bda, PDF 09e3e4370b8eadafa078db3753ea1d908328b47e, the author overview and the source calculation are copied unchanged. Two independent mathematical audits pass on the stated scope. Neither author checker execution, a PDF rebuild, nor a Lean compilation is claimed.
+
+**Actual lattices and real comparison.** Pair volume and projection trace give the lower bound and equality geometry with the specified volume assumptions. The restriction proof uses parity-corrected integral PBW blocks on the right, triangular changes by retained even operators, and rank-fraction ambient determinant normalization in actual primitive bases. Twenty separate exact rational checks cover primitive marks and row graphs with mixed covariance. The nondiagnostic use of orthonormal coordinates in the real proof does not replace the integral frame. The Poisson argument uses a genuine nonsymmetric contraction: multiplying the two resolvents leaves the positive term I−Y*Y in the right order. The first three trace moments and the heterogeneous overlap/entropy saving were independently checked. The comparison covers the stated menus on the explicit positive reference degree, not the original sixteen-letter native chart or the separate corrected zero-height degree.
+
+**One row is not a joint comparison.** The logistic criterion is equivalent to simultaneous one-row feasibility with the stated invariant reference; it is not a converse for all row metrics. Independent certified computations reproduced the first failures 146, 73 and 25 for the three equal-reference parameters in the paper. For heterogeneous factors there is also a rational finite check of the one-row condition: set R_i=2(q_i−1)/q_i, or 2 in the limit, and order the sign words s by the rational products P_s=∏R_i^{s_i}. For N equally likely words and a full upper tail A of m words, the condition is
+\[
+  \prod_{s\in A}P_s
+    \le \left(\frac{N^N}{m^m(N-m)^{N-m}}\right)^2 .
+\]
+Ties interpolate because binary entropy is concave. This is purely a one-row decision procedure. The [companion audit](AP-007-34x8j12-mixtures-independent-check.md) gives the separate multirow bounds and a primitive example where pair overlaps alone do not determine the determinant.
+
+**The mixed detector retains named images, not just Smith types.** In Proposition 17, with monic f annihilating the fixed T and f(0),f(1)=±1, reduce b modulo f. Choose the monic quadratic H with constant term (1−b(0))/f(0) and linear term (1−b(1))/f(1)−1−H(0). For g=fH+b this makes g(0)=g(1)=1 and both scalar companion pair tests are integral units. After eliminating the two axes and the diagonal, the residual integral map is S⊗I−I⊗T, where S is the companion of g. In the fixed monomial scalar basis the ambient detector is the **same map for every b**,
+\[
+  \Psi(z)=\sum_j T^j(z_{12,j}-z_{21,j}).
+\]
+Its kernel relation gives the literal actual mixed image Ψ^−1(b(T)X). At depth p^e the condition is Ψ(z)∈b(T)X+p^eX, not a reconstruction from an abstract Smith multiset. The argument works even for singular b(T). Every proper matched tensor sublist is primitive: any three actual complementary marks on each side normalize simultaneously to two axes and the diagonal; eliminating the axes leaves the primitive diagonal in the mixed blocks. Independent runs on the explicit 32×32 CP109 family verified 100 determinants and primary Smith calculations, including simultaneous ramified, split and inert factors. The exact fixed detector can distinguish the two named split branches despite equal abstract Smith data.
+
+This is why pair complementarity alone cannot identify a mixed charged primitive image. These precise limitations apply even before asking for the same inherited real metric or for any general source rigidity. No j13 author theorem is certified here.

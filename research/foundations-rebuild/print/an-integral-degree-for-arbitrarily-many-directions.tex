@@ -1,0 +1,885 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.125}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Integral directions}
+\newcommand{\nifixed}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/0c06daac9f36b5b9815157ec9cba3ada3bc1e0cc}
+\newcommand{\mixedprime}{\href{\nifixed/research/foundations-rebuild/a-mixed-prime-invisible-to-every-scalar-minor.md}{\textup{AP-007.23d}}}
+\newcommand{\faG}{\href{\nifixed/research/intrinsic-comparison/four-directions.md}{\textup{CP109-G}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\fbA}{\mathcal A}
+\newcommand{\fbC}{\mathcal C}
+\newcommand{\fbD}{\mathcal D}
+\newcommand{\fbO}{\mathcal O}
+\newcommand{\fbP}{\mathcal P}
+\newcommand{\fbJac}{\operatorname{Jac}}
+\newcommand{\fbcov}{\operatorname{covol}}
+\newcommand{\fbraw}{\langle\cdot,\cdot\rangle_0}
+\newcommand{\fbap}{\href{\nifixed/research/foundations-rebuild/a-tensor-product-degree-from-asymptotic-column-tests.md}{\textup{AP-007.20a}}}
+\newcommand{\fbprod}{\href{\nifixed/research/foundations-rebuild/a-product-degree-on-independent-four-letter-blocks.md}{\textup{AP-007.20e}}}
+\newcommand{\fbflags}{\href{\nifixed/research/foundations-rebuild/print/a-rank-comparison-for-systems-of-flags.pdf}{\textup{AP-007.34x8j11}}}
+\newcommand{\fbcoord}{\href{\nifixed/research/foundations-rebuild/rational-projective-heights-inside-one-row.md}{\textup{AP-007.20d}}}
+\newcommand{\fbdegree}{\href{\nifixed/research/intrinsic-comparison/metric-degree-and-the-ordered-comparison.md}{\textup{AP-006.5}}}
+
+\hypersetup{pdftitle={An integral degree for arbitrarily many directions},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j12}{An integral degree for arbitrarily many directions}{We construct integral lattices with arbitrarily many named half-dimensional subspaces. Every two give a direct sum decomposition over the integers. Minimizing their mean log covolume forces a Clifford algebra and, for four marks, the Eisenstein integers. We compute the change of height under adding marks. Its limit gives a single degree compatible with all finite restrictions and external products. We prove a sharp mixed determinant inequality using three trace moments, and an arbitrary-rank comparison for monotone combinations of cuts. The latter includes the seven subspaces of the earlier four-direction model. Convex order against the logistic distribution characterizes simultaneous feasibility in one row.}
+
+\subsection*{Two questions about one lattice}
+
+Suppose any two of $q$ named subspaces in a Euclidean lattice of rank $D$ are complementary. Use the actual intersection lattice on each subspace. Assume the ambient covolume is one, and call log covolume divided by $D$ the height. How small can the average height be?
+
+For $q\ge3$ the sharp lower bound, allowing $D$ to vary, is
+\[
+                        \frac18\log\frac{2(q-1)}q .
+\]
+For three marks the smallest example consists of two axes and the diagonal in a plane. A fourth direction at equality already needs more room. The smallest example is the same diagram over the Eisenstein integers with a fourth graph. It admits a single integral test whose only possible nonunit Smith entries are $2^h$ and $2^h7^k$, with $h,k$ independently prescribed.
+
+Now require the heights of old relations to remain unchanged when new directions are added. The displayed minima vary with $q$. We obtain the least possible common height $(\log2)/8$ for an unbounded family, and give a finite determinant formula for the height of every derived relation. Both the varying finite minima and the common height satisfy the same sharp upper bound for mixed determinants.
+
+\smallskip
+\noindent\textbf{Guide.}
+Sections~\ref{sec:angle}--\ref{sec:model} give the construction. The degree and restriction formulas are in \S\S\ref{sec:operations}--\ref{sec:limit}. The mixed inequalities start in \S\ref{sec:price}. The two-prime test is in \S\ref{sec:actual}.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Volumes and principal angles}\label{sec:angle}
+
+A Euclidean lattice is a free abelian group $E$ of finite rank with a positive definite real inner product on $E_\R=E\otimes_\Z\R$. We identify a rational subspace $U\subseteq E_\Q$ with its real span in metric calculations. Its primitive lattice is $U\cap E$. Put
+\[
+ d(U)=\log\fbcov(U\cap E),\qquad d(E)=\log\fbcov(E),
+\]
+where the volume is in the given span, and the empty determinant is one. A \emph{mark} will mean one of the specified rational subspaces.
+
+Suppose $q\ge3$, $D=2r$ and the marks $U_1,\ldots,U_q$ have dimension $r$ with any two complementary over $\Q$. Define
+\[
+ I_{ij}=[E:(E\cap U_i)+(E\cap U_j)],\quad
+ a_q=\frac1{q-1},\quad
+ \rho_q=\frac{1-a_q}{2},\quad c_q=(1-\rho_q)^{-1/2}.
+\]
+Thus $c_q^2=2(q-1)/q$. A principal angle between two subspaces is an angle in $[0,\pi/2]$ whose cosine is a singular value of the orthogonal projection from one onto the other, counted with multiplicity. There are $r$ angles for each pair here, all positive. We say the pair is isoclinic when they are all equal.
+
+\begin{theorem}[The volume bound]\label{thm:volume}
+One has
+\begin{equation}\label{eq:volume}
+ \frac2q\sum_i d(U_i)-d(E)
+        \ \ge\ r\log c_q+
+                \frac{2}{q(q-1)}\sum_{i<j}\log I_{ij}.
+\end{equation}
+Equality holds exactly when every principal angle in every pair has squared cosine $\rho_q$. Equality in the bound omitting the indices requires in addition that all $I_{ij}=1$. In this latter case, at ambient covolume one,
+\begin{equation}\label{eq:halfheight}
+               D^{-1}d(U_i)=\tfrac14\log c_q
+                         \quad\text{for all }i.
+\end{equation}
+These values are attained integrally for every $q$.
+\end{theorem}
+
+\begin{proof}
+For each pair the volume of the sum basis gives
+\[
+  d(U_i)+d(U_j)=d(E)+\log I_{ij}
+                          -\sum_{\nu=1}^r\log\sin\theta_{ij,\nu}.
+\]
+Indeed orthogonal projection off the first subspace scales the second volume by the product of those sines. Let $P_i$ be orthogonal projection onto $U_i$. Then $\tr(P_iP_j)=\sum_\nu\cos^2\theta_{ij,\nu}$, and
+\[
+     qr+2\sum_{i<j}\tr(P_iP_j)
+        =\tr\left(\sum_iP_i\right)^2
+                  \ge\frac{(qr)^2}{2r}.
+\]
+The average squared cosine over pairs and angles is therefore at least $\rho_q$. Apply convexity of $-\tfrac12\log(1-x)$ to this average. Summing the pair identities proves \eqref{eq:volume}. Strict convexity and the trace inequality give the stated equality conditions. Since $q\ge3$, equality of all pair sums with unit indices implies equality of the individual log volumes. The integral examples are constructed in \S\ref{sec:model}.
+\end{proof}
+
+At equality in the angle bound the projection sum is $(q/2)I$, by equality of the eigenvalues in the trace estimate. For the reflections $S_i=2P_i-I$ one has
+\begin{equation}\label{eq:reflect}
+    S_i^2=I,\qquad \tr S_i=0,\qquad
+    S_iS_j+S_jS_i=-2a_q I\quad(i\ne j).
+\end{equation}
+For example, write $P_j$ in blocks on $U_i\oplus U_i^\perp$. Its first diagonal block is $\rho_q I$ and the second is $(1-\rho_q)I$ by the principal angles. Substitution proves the last identity. We will also use this calculation for $\rho=1/2$, for which distinct reflections anticommute.
+
+\Needspace{8\baselineskip}
+\ntitle{The form forced by equality}\label{sec:classification}
+
+Assume $I_{ij}=1$ for every pair. Use the first two marks as axes and the two projections of the third to identify their lattices. Then
+\begin{equation}\label{eq:graphs}
+       E=X\oplus X,\qquad
+       U_1=X\oplus0,\quad U_2=0\oplus X,\quad
+       U_{j+2}=\{(x,T_j x)\}\quad(1\le j\le m),
+\end{equation}
+where $m=q-2$, $T_1=I$, and every $T_i$ and $T_i-T_j$ for $i\ne j$ is an automorphism of $X$. All lattice descriptions of subspaces display their primitive lattices. The graph statements follow successively by projection along the two axes, then by subtracting one graph from another.
+
+\begin{theorem}[Equality in graph coordinates]\label{thm:graph}
+The configurations attaining the index-free bound in Theorem~\ref{thm:volume} are exactly the following. Choose a Euclidean form $A$ on $X$ for which every $T_i$ and every difference $T_i-T_j$, $i\ne j$, is an isometry. In $A$-orthonormal coordinates on both axes use the Gram matrix
+\begin{equation}\label{eq:metric}
+             G=\begin{pmatrix}I&C\\ C^*&I\end{pmatrix},
+               \qquad C=-\frac{\sum_j T_j^*}{m+1}.
+\end{equation}
+Here $*$ is adjoint in $A$. In particular
+\begin{equation}\label{eq:clifford}
+   T_i^*T_j+T_j^*T_i=I\quad (i\ne j),\qquad
+   T_j^2-T_j+I=0\quad(j>1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At equality the distance from a vector in any mark to any other is its norm divided by $c_q$. The vectors $(x,T_jx)$ and $(x,0)$ have the same distance to the second axis. The first and $(0,T_jx)$ have the same distance to the first axis. Thus
+\[
+             \|(x,T_jx)\|=\|(x,0)\|=\|(0,T_jx)\|.
+\]
+Using $T_1=I$ shows that both axes have the same form $A$. Each $T_j$ is an isometry. The distance from $(x,T_i x)$ to graph $j$ equals that from $(0,(T_i-T_j)x)$ to graph $j$. This gives the isometry of differences. Expanding the squared norm of a difference gives the first identity in \eqref{eq:clifford}. Putting $i=1$ gives the second.
+
+Write $B=\sum_j T_j$. Summing \eqref{eq:clifford} gives
+\[
+             B^*B=BB^*=\frac{m(m+1)}2 I .
+\]
+If $L_i$ denotes the coordinate inclusion of axis or graph from $X$, we have $L_i^*G L_i=I$ in the two orthonormal frames, where the stars here are ordinary transposes in those frames. Thus the projection onto its image is $L_i L_i^* G$. Summing the projections yields
+\[
+       G^{-1}=\frac2q
+             \begin{pmatrix}(m+1)I&B^*\\ B&(m+1)I\end{pmatrix}.
+\]
+Inversion gives \eqref{eq:metric}.
+
+Conversely, for the indicated isometries, $CC^*=C^*C=\rho_q I$ makes $G$ positive definite. The identity $B^*T_j+T_j^*B=(m+1)I$ gives the asserted graph norms. The distances between the axes follow from the Schur complement $I-CC^*=(1-\rho_q)I$. For graph vectors the distances to the axes are now the required ones. Isoclinicity is symmetric, so the distance between any two graphs follows by subtracting as above. The lattice indices are one by the integral hypotheses.
+\end{proof}
+
+The form $A$ need not be unique. For instance an orthogonal sum with different scales on repeated copies still satisfies the isometry conditions. To obtain nonnegative normalized log covolumes on \emph{all} primitive sublattices we will specify a particular integral representation.
+
+\subsection*{Three and four marks}
+
+For three marks and $X=\Z$ the determinant-one form is
+\[
+                       \frac1{\sqrt3}\begin{pmatrix}2&-1\\-1&2\end{pmatrix},
+\]
+the form of \fbprod. For four marks take $\zeta=(1+\sqrt{-3})/2$ and $\fbO=\Z[\zeta]$. Equation \eqref{eq:clifford} makes $X$ a torsion-free $\fbO$-module by $\zeta x=T_2 x$. Indeed the rational module is a vector space over $\Q(\zeta)$. The ring is Euclidean for the squared complex modulus, since rounding both coordinates in $1,\zeta$ leaves squared error at most $3/4$. Thus $X$ is free over $\fbO$.
+
+In the real representation $(2T_2-I)/\sqrt3$ is an orthogonal complex structure. It squares to $-I$ and is skew-adjoint. The form $A$ is the real part of a Hermitian form in this structure. Conversely every such positive Hermitian form makes $T_2$ and $I-T_2$ isometries. In rank one over $\fbO$, normalize the real volume of $\fbO$ to one by the factor $2/\sqrt3$. The rest of the determinant-one form is the Hermitian matrix
+\begin{equation}\label{eq:eisenstein}
+        \sqrt{3/2}\begin{pmatrix}
+                  1&-(1+\bar\zeta)/3\\ -(1+\zeta)/3&1
+                   \end{pmatrix}.
+\end{equation}
+This recovers exactly the inner reference form of \faG, \S4, with Hermitian convention $\bar x^t D y$. Equality has forced the integral ring and the form in this smallest dimension. No identifying hypothesis about the source of other four-mark diagrams was used.
+
+\Needspace{8\baselineskip}
+\ntitle{An integral example for every number of marks}\label{sec:model}
+
+On the free module with basis $e_1,\ldots,e_m$ use the quadratic form
+\[
+        \left|\sum_i x_i e_i\right|^2
+             =\sum_i x_i^2+\sum_{i<j}x_i x_j
+             =\tfrac12\left(\sum_i x_i^2+\Big(\sum_i x_i\Big)^2\right).
+\]
+Its associated real inner product has off-diagonal entries $1/2$. Let $C_m$ be the integral Clifford algebra, with identity, generated by
+\begin{equation}\label{eq:cl}
+    e_i^2=1,\qquad e_i e_j+e_j e_i=1\quad(i\ne j).
+\end{equation}
+The parity of word length gives $C_m=C_m^+\oplus C_m^-$. Write $\epsilon$ for the involution acting as $1,-1$ on the two summands. Let $L_v,R_v$ denote left and right multiplication by $v$.
+
+We give the elementary lattice and metric details. The monomials $e_{i_1}\cdots e_{i_j}$ in strictly increasing indices, including $1$, span by the relations. Over $\R$ let a vector $v$ act on the exterior algebra by exterior multiplication plus contraction with $v$. These operators satisfy \eqref{eq:cl}. Applying an ordered monomial to $1$ gives the exterior monomial plus lower degree terms. This proves independence and identifies the real Clifford algebra as a vector space with the exterior algebra. Use the usual exterior inner product, denoted $\fbraw$. In particular ordered products in any orthonormal basis of the vector space, rather than the specified integral generators, form an orthonormal basis of the algebra. Both left and right multiplication by a unit vector are self-adjoint orthogonal involutions. This follows by using the vector first in such a basis. Orthogonal transformations of the vector space induce isometries of this inner product on the algebra.
+
+Take the whole lattice $C_m$ as $E$ of rank $D_q=2^m$. Use the even and odd parts as axes and the graphs
+\begin{equation}\label{eq:actualmarks}
+               U_{j+2}=\{x+e_j x:x\in C_m^+\},\qquad 1\le j\le m .
+\end{equation}
+They are the $+1$ eigenspaces of $L_{e_j}$. Both $e_j$ and $e_i-e_j$ for $i\ne j$ square to $1$, so all pair sums are integral direct decompositions. Identify the odd axis with the even by left multiplication by $e_1$. Then $X=C_m^+$ and $T_j=L_{e_1 e_j}|_X$. The theorem applies since multiplication by $e_1(e_i-e_j)$ is also orthogonal.
+
+Writing $s_m=\sum_i e_i$ and $z_m=s_m/(m+1)$, the metric of \eqref{eq:metric} on $C_m$ is, before scaling,
+\begin{equation}\label{eq:clmetric}
+      P_m=I-L_{z_m},\qquad
+      (x,y)\longmapsto\langle x,P_m y\rangle_0,\qquad
+      |z_m|^2=\rho_q .
+\end{equation}
+We use the unique positive scalar multiple making $C_m$ have covolume one. In particular every mark has height \eqref{eq:halfheight}.
+
+\begin{proposition}[Symmetries]\label{prop:group}
+Every permutation of the marks is induced by an integral isometry. The real commutant of the integral isometries permuting the marks consists of scalars. The metric is thus forced up to scale by the symmetries used in the proof. On any tensor product of these lattices the independent groups still have scalar real commutant.
+\end{proposition}
+
+\begin{proof}
+Right multiplications by the $e_i$ preserve \eqref{eq:clmetric} since they commute with left multiplication. They exchange the axes and preserve each graph by the eigenspace description. Permutations of the generators permute the graphs and preserve the axes.
+
+For the remaining exchange use the orthogonal transformation
+\[
+             e_1\mapsto-e_1,\qquad
+             e_j\mapsto e_j-e_1\quad(j>1).
+\]
+Its images have the same Gram matrix and it is an integral involution. Denote the induced algebra automorphism by $H$. Then $H(z_m)=z_m-e_1$. With even and odd coordinates $x,y$ use
+\begin{equation}\label{eq:shear}
+                 (x,y)\longmapsto(Hx,\ e_1Hx+Hy).
+\end{equation}
+This fixes the second axis, exchanges the first with the first graph, and fixes the other graphs as subspaces. It preserves the squared norm
+\[
+                   (1-|z_m|^2)\|x\|_0^2+\|y-z_m x\|_0^2
+\]
+since the second expression inside a norm is transformed by $H$. This generates all the required permutations.
+
+An endomorphism commuting with the right multiplications is left multiplication by its value at $1$. Generator permutations force that value into the span of $1,s_m$. Indeed in the exterior description no invariant alternating tensor of degree at least two survives a transposition of two indices in its support, and the invariant vectors have constant coordinates. Finally $L_{s_m}$ sends the second axis onto the first, so cannot commute with \eqref{eq:shear}. This proves the commutant assertion. A second invariant form corresponds to an endomorphism in the commutant by raising an index using the first form. For a product expand an endomorphism in a basis on all but one factor. Every coefficient must be scalar on the remaining factor. Iteration proves the last assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Rational relations and integral operations}\label{sec:operations}
+
+We specify the spaces to which the degree applies. A row is a copy of the given coefficient space $E_\Q$. Start with the marks, zero and full. In any finite number of rows allow rational scalar linear equations, membership of row combinations in named spaces, conjunction and projection from extra rows. Thus sums, intersections, kernels and images can be formed with the same marks throughout. Each rational result has a primitive lattice by intersection. When one takes the actual image of an integral map its index in that primitive lattice must also be retained.
+
+\begin{proposition}\label{prop:algebra}
+On $C_m$ the rational row spaces obtained in this way are precisely the right $C_m^+\otimes\Q$-submodules. The integral algebra generated by the projections $p_{i|j}$ onto mark $i$ along mark $j$ for $i\ne j$ is
+\begin{equation}\label{eq:ring}
+               \fbA_m=\Mat_2(C_m^+)
+\end{equation}
+acting on the left in the coordinates $C_m^+\oplus C_m^+$. In particular the elementary projections preserve the actual lattice. On an external product with the marks specified separately in each factor the assertion holds with the tensor product of the algebras and the corresponding right modules.
+\end{proposition}
+
+\begin{proof}
+The graph of $p_{i|j}$ is defined by $y\in U_i,\ x-y\in U_j$. The two axes and the diagonal give the coordinate matrix units by composition and subtraction. For instance projecting onto the diagonal along the second axis sends $(x,y)$ to $(x,x)$. The other graphs then give every entry $e_1 e_j$ by projection along the second axis. These generate $C_m^+$ since $e_i e_j=(e_i e_1)(e_1 e_j)$ and $e_i e_1=1-e_1e_i$ for $i\ne1$. Conversely all projections commute with right multiplication by even elements, and this commutant on the two integral copies is \eqref{eq:ring} by evaluation on their two generators.
+
+All allowed operations preserve right submodules. Conversely a submodule in finitely many rows is generated by a finite list of vectors over the even algebra. The map sending arbitrary coefficients in the first axis to their linear combinations with these generators uses just matrices over \eqref{eq:ring} after clearing scalar denominators. Its image is therefore allowed. On products, operators on a single factor tensored with identities generate the tensor algebra. The tensor products of the coordinate axes give the required copies of the right regular module. The same proof applies.
+\end{proof}
+
+The rational algebra here is semisimple. One elementary verification uses the positive inner product before the change \eqref{eq:clmetric}. The adjoint of right multiplication by a word reverses its order, so orthogonal complements of right submodules are right submodules. This inner product is rational in the ordered integral basis by the exterior construction. Hence rational submodules split. In particular every derived subspace is the image of an idempotent over the rational operator algebra. This observation will let us use a single algebra for different presentations of the same space.
+
+\Needspace{8\baselineskip}
+\ntitle{The determinant degree}\label{sec:degree}
+
+Use any product of the preceding coefficient lattices, with rank $D$, tensor lattice and tensor form $Q$ of determinant one in an integral basis. An unused factor is carried in full. We use $l$ for a number of rows. For a rational space $W$ in $l$ rows set $r(W)=\dim W/D$. Give the rows a covariance $G>0$, meaning a real positive definite symmetric matrix with metric $R=G^{-1}$. If $B$ has as columns a basis of the primitive lattice of $W$, put
+\begin{equation}\label{eq:degree}
+     f(W,G)=\frac{1}{2D}\log\det B^t(R\otimes Q)B,\qquad
+                    \deg(W,G)=-f(W,G).
+\end{equation}
+This number is independent of integral basis and of the equations used to obtain $W$. Write $f(W)=f(W,I)$. For a full sublattice of the primitive lattice add the log index divided by $D$ to $f$. Prime by prime this is the length of the quotient times $\log p/D$. The formula is defined also on all rational subspaces in a fixed coefficient lattice. Compatibility under adding new marks will concern the spaces of Proposition~\ref{prop:algebra}.
+
+\begin{theorem}[Arithmetic laws]\label{thm:degree}
+The function $f$ adds on direct sums with block metrics, and $f(W)\ge0$. For external products on disjoint factors it satisfies
+\begin{equation}\label{eq:product}
+ f(W\otimes V,G\otimes H)
+            =r(V)f(W,G)+r(W)f(V,H).
+\end{equation}
+For an integral row map $A$ put $K=W\cap\ker(A\otimes I)$, $T=(A\otimes I)W$ and
+\[
+         i(A,W)=D^{-1}\log[\Lambda_T:(A\otimes I)\Lambda_W],
+\]
+where $\Lambda$ denotes primitive lattice. Then
+\begin{equation}\label{eq:map}
+ f(K,G)+f(T,H)+i(A,W)-f(W,G)
+             =D^{-1}\log\fbJac((A\otimes I)|_W).
+\end{equation}
+The Jacobian is the product of nonzero singular values for the indicated input and output metrics. For a rational map one uses the signed correction $i(bA,W)-r(T)\log b$ with $b$ a positive integral denominator.
+\end{theorem}
+
+\begin{proof}
+A primitive basis extends to an integral basis in its ambient row lattice. Tensor two such bases. This gives primitivity on the product, and the Gram determinant of a tensor product proves \eqref{eq:product}. It also proves the same formula on supplied sublattices with the stated corrections. On direct sums use block determinants. For \eqref{eq:map}, extend a basis of the primitive kernel to one of $\Lambda_W$. The remaining basis vectors project orthogonally to the quotient by the kernel with volume equal to the ratio of the two input volumes. Their images give a basis of the actual image. The ratio of image volume to projected volume is the Jacobian. Clearing denominators proves the rational version.
+
+Here is the nonnegativity argument of \fbprod, \S2, in this setting. On the coefficient lattice take the minimum of log covolume per dimension over nonzero rational subspaces. In each dimension it is attained by discreteness of the integral exterior lattice. For rational subspaces $A,B$ one has
+\[
+           d(A+B)+d(A\cap B)\le d(A)+d(B).
+\]
+Project off the intersection, take the parallelepiped inequality there, and saturate the sum lattice. Thus the sum of two minimizers is a minimizer. The largest minimizer is invariant under the symmetries of Proposition~\ref{prop:group}. Its orthogonal projector lies in the commutant. Hence it is the entire space and the minimum is zero. On row sums use \eqref{eq:map} repeatedly for coordinate projections, whose Jacobians are at most one and whose indices are nonnegative.
+\end{proof}
+
+For the split of rows with covariance $\left(\begin{smallmatrix}G&C\\C^t&H\end{smallmatrix}\right)$, projection to the second block with covariance $H$ is a contraction. The restricted covariance of the first block is $G-CH^{-1}C^t$ by inversion. Consequently the projection inequality includes the full charge $i(A,W)$. For general $A$ the right side of \eqref{eq:map} is bounded by the sum of the top $r(T)$ log singular values of $H^{-1/2}AG^{1/2}$, taking a fractional final term. This follows by restriction from the full row operator, whose singular values repeat $D$ times.
+
+The tensor identity gives invariance under adding unused factors. Simultaneous permutations inside each block preserve the degree by Proposition~\ref{prop:group}. It decreases with covariance in the positive semidefinite order. In particular full rows have value $-\tfrac12\log\det G$.
+
+\Needspace{8\baselineskip}
+\ntitle{Adding directions to a fixed factor}\label{sec:restriction}
+
+If one passes from $q$ to $Q>q$ marks, the value \eqref{eq:halfheight} changes. We now compute the change for \emph{every} derived relation. Use $m=q-2$ and $M=Q-2$, taking the old generators first. We write $f_q$ and $f_Q$ for the values with the respective determinant-one metrics. Extra fixed tensor factors are allowed, with the same metrics in the two calculations. Write $D$ for the total coefficient rank before enlarging the chosen factor.
+
+On $C_m$ with the exterior inner product define
+\[
+                       Jx=\epsilon(x)e_1 .
+\]
+This is an orthogonal complex structure, meaning an isometry with $J^2=-I$. In particular $J^*=-J$. Make the following change of coordinates on the original real rows. Use the positive square roots of the row metric, of $P_m$ in \eqref{eq:clmetric} and of the other factor metrics in their respective frames. Overall scalar normalizations do not change subspaces. Call the resulting subspace $\widetilde W$ in orthonormal coordinates. Write $J_W$ for orthogonal compression to $\widetilde W$ of $J$ acting on this factor and the identity on the others, repeated on the rows.
+
+\begin{theorem}[Restriction formula]\label{thm:restriction}
+For $W$ derived using just the old marks, write $W^\uparrow$ for its value with the same definitions in the enlarged system. The integral diagram, including primitive lattices of all the old relations, is a direct sum of $2^{M-m}$ copies. Each log index of a map on the old diagram is multiplied by $2^{M-m}$ before normalization. With $\alpha=c_Q/c_q$,
+\begin{align}
+ f_Q(W^\uparrow,G)-f_q(W,G)
+     &=\frac{1}{4D}\log\det_{\widetilde W}
+              \big[I+(\alpha^2-1)(I+J_W^2)\big] ,              \label{eq:restriction}\\
+ 0\le f_Q(W^\uparrow,G)-f_q(W,G)
+     &\le \tfrac12\min(r(W),l-r(W))\log\alpha .               \label{eq:restrictionbd}
+\end{align}
+The upper bound is attained by a single old mark at unit row metric.
+\end{theorem}
+
+\begin{proof}
+We first keep track of the lattice. For a subset $A$ of the new generator indices write $e_A$ for the ordered product and $p(A)$ for its cardinality modulo two. Ordered monomials give the integral direct sum
+\begin{equation}\label{eq:integralsplitting}
+          C_M=\bigoplus_A C_m e_1^{p(A)} e_A .
+\end{equation}
+The right multiplier in each summand is even. Each inclusion therefore preserves the parity axes and every old graph, with the same left action. All old equations, witness maps and primitive lattices replicate under this isomorphism. The same holds for finite-level equations after any reduction. In particular $W^\uparrow$ is independent of the chosen old presentation.
+
+Next project the new generating vectors off the span of the old ones, and orthonormalize them in their order. Call the resulting vectors $u_j$. The real splitting with $u_A$ in place of $e_A$ is orthogonal for the exterior inner product. The change between these two splittings is triangular, with scalar diagonal entries on the copies. More explicitly each $u_j$ is a positive multiple of $e_j$ plus a combination of earlier vectors. On expanding a product and reordering, the terms of shorter new length come first, and among equal lengths one can use lexicographic order. The coefficient from old vectors, after the factors $e_1^{p(A)}$ on both sides are included, is even. The off-diagonal entries thus act by right multiplications in $C_m^+\otimes\R$. They preserve the old row relation by Proposition~\ref{prop:algebra}.
+
+Thus in these real coordinates $W^\uparrow$ still consists of copies of $W$, which become copies of $\widetilde W$ after the metric change on the old variables. The possible determinant from this triangular basis change cancels on normalizing the ambient metric. To see the cancellation before the metric change, a scalar diagonal entry $b$ contributes $|\!b\!|^{\dim W}$ on the replicated subspace for that copy, and $|\!b\!|^D$ in one full row. The former is the latter to the power $r(W)$. Equivalently one can compute a normalized log volume by subtracting $r(W)$ times the log volume of one full coefficient lattice before division by the coefficient rank. This allows the orthogonal real splitting in the calculation even though it need not be integral.
+
+The orthogonal projection of $z_M$ onto the old generating space is $z_m$, since both pair to $1/2$ with each old $e_i$. Write $z_M=z_m+w$, so $|w|^2=\rho_Q-\rho_q$. In the orthogonal splitting,
+\begin{equation}\label{eq:tail}
+      P_M=P_m\otimes I-|w| J\otimes J',
+      \qquad J'=L_{w/|w|}\epsilon_{\rm new}
+\end{equation}
+on the new Clifford factor with its own parity operator $\epsilon_{\rm new}$. In fact $w$ anticommutes with every old vector. Moving it through $x e_1^{p(A)}$ on the left gives $\epsilon(x)(-1)^{p(A)} e_1^{p(A)}w$. The new parity has changed, giving precisely the right $e_1$ in $J$ and the sign in $J'$. Both $J,J'$ are orthogonal with square $-I$.
+
+We have $JL_{z_m}=-L_{z_m}J$, whence
+\[
+             P_m^{-1/2}J P_m^{-1/2}
+                  =(1-|z_m|^2)^{-1/2}J=c_q J .
+\]
+Thus in the old orthonormal coordinates the relative form is $I-c_q |w|J\otimes J'$ up to scale. Its two eigenvalues $1\pm c_q|w|$ have equal multiplicity, and $1-c_q^2|w|^2=c_q^2/c_Q^2$. After the volume normalization just explained it is
+\begin{equation}\label{eq:relative}
+                     \alpha I-\sqrt{\alpha^2-1}\,J\otimes J'.
+\end{equation}
+
+Compress to the copies of $\widetilde W$. Over $\C$, the eigenvalues $i,-i$ of $J'$ occur equally often. Multiplying the two corresponding determinants gives
+\[
+             \det_{\widetilde W}\big[\alpha^2 I+
+                                   (\alpha^2-1)J_W^2\big].
+\]
+The factor $1/(2D)$ for log volume and the paired copies give \eqref{eq:restriction}. Put $P$ equal to the orthogonal projector onto $\widetilde W$. Then $I+J_W^2$ on $\widetilde W$ is the Gram operator of $(I-P)J|_{\widetilde W}$. Its eigenvalues lie in $[0,1]$ and its rank is at most the lesser of the dimension and codimension of $\widetilde W$. This proves \eqref{eq:restrictionbd}. Formula \eqref{eq:halfheight} gives equality in the upper bound for a single mark.
+\end{proof}
+
+For the change from three to four marks one has $\alpha=3/\sqrt8$. On a four-dimensional coefficient space before extension, the normalized comparison in \faG, \S5, is recovered by \eqref{eq:restrictionbd} with the outer plane held fixed. The determinant in \eqref{eq:restriction} gives the correction for each subspace individually.
+
+\Needspace{8\baselineskip}
+\ntitle{One degree under all finite restrictions}\label{sec:limit}
+
+For a fixed finite collection of row relations on a given factor let $Q$ increase, keeping their named directions fixed. Theorem~\ref{thm:restriction} gives a limit by monotonicity and $c_Q\uparrow\sqrt2$. For several factors take all enlargements independently. The same estimate in each factor gives a common limit, since rank and row count are unchanged. Any relabeling of a finite set extends to a permutation in a sufficiently large system. Proposition~\ref{prop:group} therefore gives independence of all the choices of names.
+
+\begin{corollary}[Compatible degree]\label{cor:limit}
+The limit $f_\infty$ is unchanged by restriction to any finite list of marks on which a relation is defined. It satisfies Theorem~\ref{thm:degree}, with the map identity evaluated in the finite metric model below. Each single mark has value $(\log2)/8$ at unit row metric. This is the least possible common value in a family of covolume-one Euclidean coefficient lattices admitting arbitrarily many pairwise rationally complementary marks with that value.
+\end{corollary}
+
+\begin{proof}
+The direct sum, nonnegativity and product assertions pass to the limit. Indices divided in log units by the coefficient rank do not change under \eqref{eq:integralsplitting}. For the lower bound apply Theorem~\ref{thm:volume} and let $q$ tend to infinity. The value in the limit follows from \eqref{eq:halfheight}. We give the promised finite realization next.
+\end{proof}
+
+When fewer than three names are used one may first include unused names to reach three. Independence here concerns the evaluations of the same formulas in extensions. It does not declare two arbitrary marked ambient spaces to be identical.
+
+\subsection*{A finite model of the limit}
+
+Take $m+1$ orthogonal real vectors $z,v_1,\ldots,v_m$, each with squared norm $1/2$. In this vector space use the integral lattice generated by
+\[
+                     e_j=z+v_j\quad(1\le j\le m),\qquad h=2z .
+\]
+It consists of the integral coordinate vectors with even coordinate sum in the indicated orthogonal basis. The quadratic form is integral there. Let $\fbD_m$ denote its integral Clifford algebra. In addition to \eqref{eq:cl} we have $h^2=2$ and $he_j+e_jh=2$. Use the even and odd axes and the graphs of left multiplication by the $e_i$ as before. Use the normalization to covolume one of
+\begin{equation}\label{eq:infty}
+                              I-L_z
+\end{equation}
+relative to the exterior inner product. Here $z=h/2$ is a real vector of the algebra. The coefficient rank is $2^{m+1}$.
+
+\begin{proposition}\label{prop:finite}
+The finite model has the old integral diagram twice. Its log covolume on every old relation is $f_\infty$, also on external products using such models. The reflections of its named subspaces satisfy
+\begin{equation}\label{eq:anticommute}
+                       S_iS_j+S_jS_i=0\qquad(i\ne j).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Ordered monomials give the lattice $C_m\oplus C_m e_1 h$, with the same actions on both copies as in \eqref{eq:integralsplitting}. The right multiplier has even parity and the ordered basis gives the splitting although $h$ is not a unit. The projection of $z$ onto the old generators is $z_m$. Equations \eqref{eq:tail}--\eqref{eq:relative} therefore apply with $|w|^2=1/2-\rho_q$ and $\alpha=\sqrt2/c_q$. This is precisely the limit in \eqref{eq:restriction}. For products apply this argument one factor at a time with all other factors held fixed. The finite map identity now follows directly from \eqref{eq:map}.
+
+For the angle statement both axes retain the exterior inner product before normalization. Each $x+e_i x$ has the same norm in \eqref{eq:infty} as $x$, since $ze_i+e_i z=1$. The Schur complement on either axis is $\tfrac12 I$ as $z^2=1/2$. Subtracting graphs as in Theorem~\ref{thm:graph}, every pair has all squared cosines $1/2$. This gives \eqref{eq:anticommute}.
+\end{proof}
+
+One can also prove nonnegativity on the entire finite model directly. Right multiplications by the unit vectors $z+v_i,z-v_i$ preserve \eqref{eq:infty} and generate the algebra, so their commutant consists of left multiplications. Independent sign changes of the $v_i$ preserve the lattice and the metric. In the exterior description they restrict the commuting multipliers to the span of $1,z$. Finally let $H$ send $z\mapsto-v_1$, $v_1\mapsto-z$ and fix the other $v_i$. It preserves the lattice, satisfies $H(z)=z-e_1$ and induces the isometry \eqref{eq:shear}. It excludes $L_z$ from the commutant. The argument of Theorem~\ref{thm:degree} applies to products as well. The sign changes here are lattice isometries, and need not preserve the specified list of marks.
+
+The finite model and the finite minimizer serve different purposes. For instance the three-mark plane gives $\tfrac14\log(2/\sqrt3)$ for one mark. Extension to an unbounded family gives $\tfrac18\log2$ on that same name after replication. Formula \eqref{eq:restriction} records exactly which heights change. We retain both choices in the upper bounds that follow.
+
+\Needspace{8\baselineskip}
+\ntitle{The real determinant to be bounded}\label{sec:price}
+
+Let $E$ now be any Euclidean lattice of rank $D$ and covolume one. In $b$ rows take rational subspaces $V_i\subseteq E_\Q$, with normalized ranks $u_i=\dim V_i/D$ and heights $h_i=f(V_i)$. A list means $W=\bigoplus_i V_i$ with one subspace in each row, and a \emph{joint} covariance $G$ on the rows. Define
+\begin{equation}\label{eq:calibration}
+  \fbP(G,u)=\inf_{z_i>0}\left\{
+       \tfrac12\log\det(I+G^{-1}\diag z)
+                       -\tfrac12\sum_i u_i\log z_i\right\}.
+\end{equation}
+The elementary bound of \fbdegree\ is $f(W,G)\le\fbP(G,u)$. The word elementary specifies which lists are to satisfy this inequality. No such inequality is imposed on all derived rational subspaces.
+
+\begin{theorem}[Sharp comparison on the named subspaces]\label{thm:sharp}
+Take any external product of the minimizing coefficient spaces of Theorem~\ref{thm:graph}, the finite models of Proposition~\ref{prop:finite}, or both. Normalize each to covolume one. In each row take a single mark in any one factor, leaving the other factors full, or use zero or full. Repetitions and arbitrary changes of factor are allowed. If $b_0$ rows use a mark, then
+\begin{equation}\label{eq:sharp}
+             f(W,G)\le\fbP(G,u)-\frac{b_0}4\log2 .
+\end{equation}
+The subtraction per mark is best possible uniformly.
+\end{theorem}
+
+Only the angle and primitive volume conditions are needed from a minimizing coefficient space in this theorem. The nonnegativity on all sublattices proved earlier concerns the specified integral models and their products.
+
+We first record reductions also valid for the other comparisons below. It suffices to prove the desired bound at $z_i=1$ for every row metric $R=G^{-1}$. Indeed replacing $R$ by $\diag(\sqrt z)R\diag(\sqrt z)$ increases $f$ by $\tfrac12\sum u_i\log z_i$. Empty rows can be dropped, using the remaining principal submatrix of $R$, since $\det(I+R)$ is a sum of principal minors. With the full rows first, let $R_F$ be their principal block and $R'$ its Schur complement. Their contribution to $f$ is $\tfrac12\log\det R_F$, with metric $R'$ on the others, by the Gram determinant. Also
+\[
+             \det(I+R)\ge\det R_F\,\det(I+R')
+\]
+by adding the identity just on the remaining rows first. Thus only proper nonzero marks need be considered.
+
+Work in orthonormal coordinates on $E_\R$ and let $P_i$ be orthogonal projection onto $(V_i)_\R$. Put
+\[
+       X=R\otimes I_D,\qquad P=\diag(P_1,\ldots,P_b),\qquad
+       L=\im P .
+\]
+For an operator $X$, $X|_L$ inside a determinant denotes orthogonal compression. Factoring the volumes of the primitive bases out of the determinant gives
+\begin{align}
+ f(W,G)-\tfrac12\log\det(I+R)
+   &=\sum_i h_i+\frac{1}{2D}\log Z ,                               \label{eq:Z}\\
+ Z&=\frac{\det(X|_L)}{\det(I+X)}
+    =\frac{\det(XP+I-P)}{\det(I+X)} .                              \nonumber
+\end{align}
+The second equality follows by using the splitting $L\oplus L^\perp$. Introduce
+\[
+      T=(I-X)(I+X)^{-1}=T_0\otimes I_D,\quad
+      S=2P-I,\quad Y=TS .
+\]
+Then $T_0$ is a real symmetric strict contraction, $S$ is orthogonal and
+\begin{equation}\label{eq:cayley}
+                            Z=2^{-bD}\det(I-Y).
+\end{equation}
+Indeed multiply $XP+I-P$ on the left by $(I+X)^{-1}$. No commutation of the different projections is used.
+
+\Needspace{8\baselineskip}
+\ntitle{A three-moment estimate}\label{sec:moments}
+
+For a block matrix $A$ in these rows write $\tau_i(A)=D^{-1}\tr A_{ii}$. We first give a determinant bound for a general real strict contraction $Y$, possibly nonsymmetric.
+
+\begin{lemma}\label{lem:moments}
+Let $0<\rho_i<1$ and assume in each row that
+\begin{equation}\label{eq:moments}
+     \tau_i(Y)=\tau_i(Y^3)=0,\qquad
+                   \tau_i(Y^2)\ge 2\rho_i-1 .
+\end{equation}
+Then
+\begin{equation}\label{eq:poisson}
+              D^{-1}\log\det(I-Y)
+                 \le\sum_i\left(\tfrac12\log2+
+                                        \tfrac14\log(1-\rho_i)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A positive operator density relative to $dt/(2\pi)$ on the circle is
+\[
+      (I-e^{it}Y^*)^{-1}(I-Y^*Y)(I-e^{-it}Y)^{-1}.
+\]
+It equals
+\[
+               I+\sum_{j\ge1}\big(e^{-ijt}Y^j+e^{ijt}(Y^*)^j\big)
+\]
+by expansion or by clearing both inverses. Taking $\tau_i$ gives a probability measure with cosine moments $\E_i\cos(jt)=\tau_i(Y^j)$. In particular
+\begin{equation}\label{eq:logmoment}
+      \E_i\log|1-e^{it}|=\tau_i(\log(I-Y)).
+\end{equation}
+To verify this identity first use $\log|1-r e^{it}|$ for $0<r<1$, expand and let $r$ increase to one. The density is bounded and the logarithmic singularity is integrable. For $r\ge1/2$ use $|1-r e^{it}|^2=(1-r)^2+2r(1-\cos t)$ for domination. The matrix series converges absolutely by strict contraction.
+
+Put $x=\cos t$. By \eqref{eq:moments}, $\E_i x=\E_i x^3=0$ and $\E_i x^2\ge\rho_i$. Interpolate $\log(1-x)$ by the cubic matching its values and first derivatives at $\pm\sqrt{\rho_i}$. It is a majorant on $[-1,1)$, since the Hermite interpolation remainder is a positive multiple of $(x^2-\rho_i)^2$ times a negative fourth derivative, away from the nodes. Its even part is
+\[
+             \tfrac12\log(1-\rho_i)
+                         -\frac{x^2-\rho_i}{2(1-\rho_i)} .
+\]
+This follows by matching the even part of the function and its derivative at $\sqrt{\rho_i}$. The odd part integrates to zero. Now use $\log|1-e^{it}|=\tfrac12\log2+\tfrac12\log(1-x)$ and sum \eqref{eq:logmoment}. The real log determinant equals the trace of the matrix logarithm by the convergent expansion, or by triangularization over $\C$.
+\end{proof}
+
+\begin{corollary}\label{cor:three}
+For half-dimensional subspaces let $S_i=2P_i-I$ and suppose
+\begin{equation}\label{eq:tracecriteria}
+    D^{-1}\tr(S_jS_i)\ge-a_i,\qquad
+       \tr(S_iS_jS_k)=0 \qquad\text{for all }i,j,k
+\end{equation}
+with $0\le a_i<1$. Put $c_i=\sqrt{2/(1+a_i)}$. Then
+\begin{equation}\label{eq:halfgap}
+       f(W,G)\le\fbP(G,u)-
+                        \sum_i\big(\tfrac14\log(2c_i)-h_i\big).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The trace of each reflection vanishes. The vanishing first and third moments in Lemma~\ref{lem:moments} follow by expanding the diagonal blocks of $TS$ and $(TS)^3$. Also
+\[
+         \tau_i((TS)^2)=\sum_j (T_0)_{ij}^2D^{-1}\tr(S_jS_i)
+                                   \ge-a_i
+\]
+since $T_0$ is a contraction. Use $\rho_i=(1-a_i)/2$ in \eqref{eq:poisson}. Equations \eqref{eq:Z}--\eqref{eq:cayley} and the reduction in \S\ref{sec:price} prove \eqref{eq:halfgap}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For a chosen mark in a factor of size $q$ take $a_i=a_q$ and $c_i=c_q$. In a finite realization of the common height take $a_i=0$, $c_i=\sqrt2$. Two identical marks give normalized pair trace one, two distinct marks on the same factor give $-a_i$ by \eqref{eq:reflect} or \eqref{eq:anticommute}, and two different factors give zero. In a triple involving different factors at least one appears once, giving trace zero. In a single factor use the anticommutator, which is scalar, and cyclicity and transpose invariance of trace. Indeed the traces of $S_i S_j S_k$ and $S_j S_i S_k$ are equal by reversal and cyclic permutation, and their sum is zero. This also handles repetitions. Each $h_i=\tfrac14\log c_i$ by the product law, so \eqref{eq:halfgap} gives \eqref{eq:sharp}.
+
+For sharpness take two distinct marks on one factor. Give the two rows a metric $R$ with eigenvalues $t,t^{-1}$ along $(1,1),(1,-1)$ respectively. In orthonormal coordinates on the two subspaces the determinant of the compression in \eqref{eq:Z} is
+\[
+         \left[\left(\frac{t+t^{-1}}2\right)^2
+                  -\rho_q\left(\frac{t-t^{-1}}2\right)^2\right]^{D/2},
+\]
+using $\rho=1/2$ in the common model. The primitive bases supply a Gram determinant factor $c_q^D$, and $c_q^2(1-\rho_q)=1$. Hence $f(W,G)-\tfrac12\log\det(I+R)$ tends to $-\tfrac12\log2$ as $t\to\infty$. The infimum over $z$ can only decrease the right side, proving optimality.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Arbitrary ranks and the cost of intersections}\label{sec:entropy}
+
+For $u\in[0,1]$ write $H(u)=-u\log u-(1-u)\log(1-u)$ with $0\log0=0$. Define
+\[
+           t_{ij}=D^{-1}\tr(P_iP_j),\qquad v_i=u_i(1-u_i).
+\]
+The following bound uses the actual angles through their squared cosines. It is valid without any special metric or integral structure on the subspaces beyond that of \S\ref{sec:price}.
+
+\begin{theorem}\label{thm:entropy}
+For arbitrary ranks,
+\begin{equation}\label{eq:quarter}
+            f(W,G)\le\fbP(G,u)+
+                          \sum_i\left(h_i-\tfrac14 H(u_i)\right).
+\end{equation}
+If numbers $\eta_i\ge0$ satisfy $t_{ij}\ge u_i u_j-\eta_i/4$ whenever $j\ne i$, then one may replace $H(u_i)$ in this formula by
+\begin{equation}\label{eq:improve}
+           H(u_i)+\max\{0,\ v_i/2-\eta_i/4\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It suffices first to prove both assertions when $0<u_i<1$. The reduction for empty and full rows in \S\ref{sec:price} then applies at any scaling, as the stated savings for those rows vanish. The infimum in \eqref{eq:calibration} for the proper rows is attained. Indeed $\det(I+R\diag z)$ is a sum of all square-free monomials with positive coefficients, so after subtracting the linear term in the log variables the expression tends to infinity outside compact sets. Apply the optimizing scaling and call the resulting metric $R$ again. Differentiating with respect to the log variables gives
+\[
+                        C=R(I+R)^{-1},\qquad C_{ii}=u_i .
+\]
+Write $C$ also for $C\otimes I_D$ in products with the block projections, and put $Q=I-P$. Multiplying out the determinant in \eqref{eq:Z} gives
+\[
+                         Z=\det(CP+(I-C)Q).
+\]
+Choose orthonormal bases on each $P_i$ and its complement. The squared column norms on those two parts are $(C^2)_{ii}\le u_i$ and $((I-C)^2)_{ii}\le1-u_i$. Hadamard's inequality gives $2D^{-1}\log Z\le-\sum_i H(u_i)$, as required.
+
+For the refinement apply the determinant inequality for diagonal blocks to the positive Gram matrix, with splitting $P,Q$. This gives
+\begin{align*}
+ 2\log Z
+   &\le \tr\log(PC^2P)+\tr\log(Q(I-C)^2Q)\\
+   &\le \tr\log(PCP)+\tr\log(Q(I-C)Q)-D\tr_{\rm row}(C-C^2).
+\end{align*}
+Here compressions are read on their ranges of definition, and the last trace is on the $b$ scalar rows. The first step follows by taking a Schur complement. For the second, $\log\det B-\log\det A\ge\tr(B-A)$ for $0<A\le B\le I$ by integrating the derivative on the segment. The two trace corrections add to the indicated full trace.
+
+For $0<u<1$ and $0<x\le1$ use
+\[
+ \log x\le\log u+\frac{x-u}{u}-\kappa(u)(x-u)^2,\qquad
+ \kappa(u)=\frac{1-u+u\log u}{u(1-u)^2}.
+\]
+Indeed the integral Taylor coefficient $\int_0^1(1-s)(u+s(x-u))^{-2}\,ds$ decreases in $x$ and at $x=1$ equals $\kappa(u)$. We have $\tfrac12\le u\kappa(u)\le1$. For the lower bound write $1-u+u\log u=\int_u^1-\log v\,dv\ge(1-u)^2/2$, and for the upper bound use $\log u\le u-1$.
+
+Apply this scalar estimate spectrally to $PCP$, taking the trace on the $i$th row with $u=u_i$. The linear correction vanishes there. The second centered moment on this block divided by $D$ is
+\[
+       D^{-1}\tr_i(PCP-u_i P)^2=\sum_{j\ne i} C_{ij}^2 t_{ij},
+\]
+where $\tr_i$ is the trace on block $i$. Use $1-u_i$ on the complement, with overlaps $1-u_i-u_j+t_{ij}$. Thus the additional amount subtracted from $-\sum_i H(u_i)$ in $2D^{-1}\log Z$ is at least the sum over $i$ of
+\begin{align*}
+ (C-C^2)_{ii}+\sum_{j\ne i}C_{ij}^2\big[&
+     \kappa(u_i)t_{ij}\\
+       &+\kappa(1-u_i)(1-u_i-u_j+t_{ij})\big].
+\end{align*}
+The bracket is nonnegative. By the assumed overlap bound, its value is also at least
+\[
+     \tfrac12 u_j+\tfrac12(1-u_j)
+              -\tfrac{\eta_i}4\left(\frac1{u_i}+\frac1{1-u_i}\right)
+                 =\tfrac12-\frac{\eta_i}{4v_i}.
+\]
+Since $(C-C^2)_{ii}+\sum_{j\ne i}C_{ij}^2=v_i$, this proves the rowwise improvement \eqref{eq:improve} by \eqref{eq:Z}.
+\end{proof}
+
+The quarter-entropy term in \eqref{eq:quarter} is optimal without further information on overlaps. For example take two orthogonal complementary lines of unit length in $\Z^2$ and the two-row metrics used in the sharpness proof. With $\rho=0$ and primitive factor one, the subtraction at $z=1$ tends to $\tfrac12\log2$ for the pair.
+
+\Needspace{8\baselineskip}
+\ntitle{Monotone combinations on products}\label{sec:monotone}
+
+Take a product of the finite minimizing systems or common models. To specify one predicate choose at most one mark in each used factor. Its membership is represented by the bit $1$ in that factor. Let $A:\{0,1\}^k\to\{0,1\}$ be nondecreasing in each coordinate on the $k$ used factors. For each accepted pattern take the tensor product of its required marks on the coordinates equal to $1$, with the full spaces elsewhere. Let $V_A$ be the sum of these subspaces. This describes, for instance, an intersection by requiring all the bits and a sum by accepting at least one of them. Different rows may use entirely different marks, supports and functions.
+
+Use independent fair bits $\xi$ to define $u=\E A(\xi)$ and
+\[
+      I_j(A)=\Pr\{A(\xi_{j\leftarrow1})\ne
+                              A(\xi_{j\leftarrow0})\}.
+\]
+Here $\xi_{j\leftarrow b}$ replaces bit $j$ by $b$ and leaves the other bits unchanged. The number $I_j(A)$ is the influence of bit $j$. Assign zero influence to unused factors. Write $\beta_j=1/(q_j-1)$ for a finite minimizing factor with $q_j$ marks and $\beta_j=0$ for the common model. Put $\gamma_j=\sqrt{2/(1+\beta_j)}$.
+
+\begin{theorem}[Ranks, heights and overlaps]\label{thm:gates}
+The normalized rank of $V_A$ is $u$ and
+\begin{equation}\label{eq:infheight}
+          h(A)=f(V_A)=\tfrac14\sum_j I_j(A)\log\gamma_j.
+\end{equation}
+For two such predicates, even with different choices of marks, the projections onto their subspaces satisfy
+\begin{equation}\label{eq:overlap}
+        D^{-1}\tr(P_A P_B)\ge u_A u_B-\tfrac14\eta(A),
+                       \qquad\eta(A)=\sum_j\beta_j I_j(A).
+\end{equation}
+Consequently \eqref{eq:quarter} and \eqref{eq:improve} hold with these data. In particular for any list $W$ of these predicates,
+\begin{equation}\label{eq:influencebound}
+  f(W,G)\le\fbP(G,u)-
+  \frac14\sum_i\left[H(u_i)+\frac{v_i}2-
+       \frac{\log2}2\sum_j I_j(A_i)+\frac{\eta(A_i)}8\right].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose an integral basis in each used factor beginning with the primitive basis of its selected mark. In the product basis $V_A$ consists of the accepted cells, using the first block for bit $1$ and the remaining block for bit $0$. This follows from monotonicity and the definition as a sum. Thus the lattice spanned by the cells is primitive. Project the remaining block orthogonally off the first. In a product vector this operation changes zero bits only toward ones in the added terms. Hence the selected span and its volume are unchanged, by triangularity with identity on the diagonal. The resulting cells are orthogonal.
+
+Each cell has relative rank $2^{-k}$. The normalized log volumes for the first block and the projected remaining block on factor $j$ are respectively $\tfrac14\log\gamma_j$ and its negative, by the determinant of the full basis. Using the tensor volume identity on each accepted cell, the coefficient of $\tfrac14\log\gamma_j$ in the sum is
+\[
+             \E[A(\xi)\mid \xi_j=1]-\E[A(\xi)\mid \xi_j=0]=I_j(A).
+\]
+This proves \eqref{eq:infheight}.
+
+For \eqref{eq:overlap}, use the orthogonal cell expansions for the two projections separately. On factor $j$ the four normalized traces of products of the two bit projections form a probability table. Each entry is nonnegative, being a normalized sum of squared inner products, and the marginals are fair. Its sign correlation, the expectation of the product of the two signs $2\xi_j-1$, is the normalized trace of the two reflections. This is $1$ for equal marks and $-\beta_j$ for distinct marks. On unused factors choose arbitrary marks, ignored by the corresponding function. The trace on the product is therefore $\E[A(\xi)B(\xi')]$ for independent \emph{pairs} of bits having these tables. This step makes no joint probability assertion for three or more lists.
+
+Replace each negative correlation by zero. Conditional on the other coordinates, the change in expectation on factor $j$ is
+\[
+          \frac{\beta_j}4
+             \big(A(\xi_{j\leftarrow1})-A(\xi_{j\leftarrow0})\big)
+             \big(B(\xi'_{j\leftarrow1})-B(\xi'_{j\leftarrow0})\big).
+\]
+It is nonnegative and its average is at most $\beta_j I_j(A)/4$. After these replacements the remaining shared bits are identical. Their contribution to covariance is nonnegative for increasing functions. For completeness, condition on one shared bit at a time. The conditional covariance is nonnegative by induction and the covariance of the conditional expectations is the product of their increases divided by four. This proves \eqref{eq:overlap}.
+
+Finally
+\[
+             4h(A)=\tfrac12\sum_j I_j(A)
+                               \big(\log2-\log(1+\beta_j)\big).
+\]
+Substitute this and \eqref{eq:overlap} into Theorem~\ref{thm:entropy}. For $0\le\beta\le1/2$ we have $\log(1+\beta)\ge\beta-\beta^2/2\ge3\beta/4$. Thus $4h(A)$ decreases by at least $3\eta(A)/8$ from the value with all $\beta_j=0$, while the overlap correction costs at most $\eta(A)/4$. This gives \eqref{eq:influencebound}.
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+The elementary bound $f(W,G)\le\fbP(G,u)$ holds for any number of rows, including mixtures of the following predicates.
+\begin{enumerate}
+  \item Any monotone predicate on at most eight used factors, with any of the stated choices of metrics.
+  \item Any monotone predicate on at most $36$ used factors, all of which are finite minimizing three-mark factors.
+  \item An intersection of any number of the chosen marks on distinct factors, or their sum.
+\end{enumerate}
+The seven subspaces of \faG, \S3, satisfy this comparison together in their reference metric.
+\end{corollary}
+
+\begin{proof}
+The first case uses \eqref{eq:influencebound}. For the second use \eqref{eq:quarter} and \eqref{eq:infheight}. These choices of bound may vary by row because the improvement in Theorem~\ref{thm:entropy} is rowwise. In the third case an intersection has $u=2^{-k}$ and $4h(A)\le k u\log2\le H(u)$. Complementing the function and reversing every bit gives the sum case by symmetry of entropy and preservation of influences.
+
+Here are details of the small numerical inequalities in the first two cases. Pad the functions with unused bits to $k=8$ or $36$. For a monotone function,
+\begin{equation}\label{eq:infsum}
+       \sum_j I_j(A)=2\,\E\left[A(\xi)\big(2\sum_j\xi_j-k\big)\right].
+\end{equation}
+At fixed size the right side is largest by using the highest layers first. It varies linearly within a partially occupied layer. Since $H(u)$ and $u(1-u)$ are concave, it suffices to check whole upper layers. Use symmetry to consider just thresholds $t>k/2$. For the event $\sum\xi_j\ge t$, put
+\[
+           u=2^{-k}\sum_{s=t}^k\binom{k}{s},
+       \qquad B=k 2^{1-k}\binom{k-1}{t-1}=\sum_j I_j(A).
+\]
+The following are upper bounds for the indicated ratios.
+\[
+\begin{array}{c|c|c|c}
+ k&t&\text{ratio}&\text{upper bound}\\ \hline
+ 8&5,\ldots,8& B(\log2)/[2H(u)+u(1-u)]&0.984\\
+ 36&19&B\log(2/\sqrt3)/H(u)&0.9992\\
+ 36&20,\ldots,36&B\log(2/\sqrt3)/H(u)&0.990
+\end{array}
+\]
+To reproduce the bounds with rational operations, write each positive argument of a logarithm as $2^a y$, $1\le y\le2$. For $\log2$ and $\log y$ use $w=(y-1)/(y+1)$ with the appropriate argument and
+\begin{equation}\label{eq:logs}
+ 0\le \log y-2\sum_{j=0}^{19}\frac{w^{2j+1}}{2j+1}
+                   \le\frac{2w^{41}}{41(1-w^2)} .
+\end{equation}
+Use $\log(2/\sqrt3)=\log2-\tfrac12\log3$. This proves both inequalities including the partial layers.
+
+For the last assertion of the corollary, let $\ell_i$ be the three outer lines in the plane, $m_j$ the four inner marks. The three middle subspaces $\ell_i\otimes E_{\rm in}$ are single marks, the three lower subspaces $\ell_i\otimes m_i$ are intersections, and
+\[
+   (\ell_1\otimes E_{\rm in})+(E_{\rm out}\otimes m_4)
+\]
+is a sum. The two forms are exactly the three-mark plane and \eqref{eq:eisenstein}. These are the reference volumes. The corrected degree assigning zero to the seven individual steps in \faG\ uses another prescription.
+\end{proof}
+
+\subsection*{Self-dual monotone functions}
+
+There is a further estimate for lists consisting of monotone functions satisfying $A(1-\xi)=1-A(\xi)$. Such functions are called self-dual and have $u=1/2$. For each row $i$ let $a_i$ now be the maximum of $\beta_j$ over factors on which $A_i$ depends. Then the hypotheses \eqref{eq:tracecriteria} hold, and consequently \eqref{eq:halfgap} holds with $c_i=\sqrt{2/(1+a_i)}$ and $h_i=h(A_i)$.
+
+For the third trace, expand each $2A_i-1$ in products of the signs $2\xi_j-1$. Only monomials of odd degree occur, by reversal of all bits. Replacing the signs by the factor reflections gives exactly the reflection of the predicate, by the orthogonal cell calculation. In a product of three monomials at least one factor has an odd number of reflections, hence one or three. Its trace vanishes by \eqref{eq:tracecriteria} for a single factor.
+
+For the pair trace use the two-list probability table from \eqref{eq:overlap}. Condition on the coordinates corresponding to identical marks. The covariance of the conditional means is nonnegative by monotonicity. On the other coordinates, the absolute conditional covariance of the two sign functions is at most $a_i$ times the geometric mean of their conditional variances. Indeed expand the centered functions in the orthonormal basis of products of independent fair signs in each list. Distinct monomials have zero pairing, and matching nonconstant monomials contribute the product of their coordinate correlations, of absolute value at most $a_i$ whenever the first coefficient is nonzero. Apply Cauchy--Schwarz. The variances are at most one, proving the pair bound.
+
+For example, the elementary comparison holds for arbitrary lists of self-dual monotone predicates on at most $13$ used factors each in the common model, or at most $51$ each in the finite three-mark model. Pad to that many factors and use \eqref{eq:infsum}. At probability $1/2$ the largest total influence is that of majority, namely $B=k2^{1-k}\binom{k-1}{(k-1)/2}$ for odd $k$. For $k=13$ this is less than $3$, and for $k=51$ it satisfies $B\log(2/\sqrt3)<\log(4/\sqrt3)$, as follows also from \eqref{eq:logs}. These are exactly sufficient in \eqref{eq:halfgap}. The bounds on the number of factors are sufficient conditions, with no assertion of optimality.
+
+\Needspace{8\baselineskip}
+\ntitle{A sharp test for simultaneous one-row bounds}\label{sec:majority}
+
+We ask which products admit a Euclidean form satisfying the elementary bound for every individual monotone predicate. The form may couple all the factors and all copies in a common integral replication. Take the canonical integral systems $C_{q_j-2}$ of \S\ref{sec:model} on $k$ factors. We allow $q_j=\infty$ in the sense that all finite enlargements in that factor are required. The compatible reference height is available by \S\ref{sec:limit}.
+
+For independent fair signs $\varepsilon_j$ put
+\[
+              Z=\sum_{j=1}^k(\log c_{q_j})\varepsilon_j,\qquad
+                        c_\infty=\sqrt2 .
+\]
+We say $Z$ is below the standard logistic law in convex order if
+\begin{equation}\label{eq:logistic}
+           \E(Z-x)_+\le \log(1+e^{-x})\qquad (x\in\R).
+\end{equation}
+Both laws have mean zero, and the right side is the expected positive part above $x$ for a variable with upper tail $1/(1+e^x)$, by integration. This is the usual test by positive parts for convex order.
+
+\begin{theorem}\label{thm:majority}
+There is a common determinant-one Euclidean form satisfying
+\[
+                        f(V_A)\le\tfrac12 H(u_A)
+\]
+for all choices of marks and all monotone predicates in one row if and only if \eqref{eq:logistic} holds. For infinite factor sizes this is equivalent both to feasibility at all finite enlargements and to the one-row inequalities for the compatible degree. With equal factor sizes $3,4,\infty$ the first failing numbers of factors are respectively $146,73,25$.
+\end{theorem}
+
+\begin{proof}
+First take finite sizes. Fix the function $A$ and vary the marks. We claim the canonical product metric minimizes the average of the corresponding log covolumes. In orthonormal coordinates for that metric, any other metric of the same volume has matrix $\exp B$ with $B$ symmetric and traceless. Along $\exp(tB)$ the log volume of any fixed subspace lattice is convex in $t$. Indeed diagonalize $B$ and apply Cauchy--Binet to the Gram determinant, a sum of exponentials with nonnegative coefficients. At $t=0$ the derivative of normalized log volume is $\tr(P B)/(2D)$, where $P$ projects onto the subspace. The average of the projectors over the choices of marks commutes with the independent integral symmetries of Proposition~\ref{prop:group}. Hence it is scalar, so the average derivative vanishes. With replications use also signed permutations of the copies, whose commutant is scalar on the copy factor. This proves the claim.
+
+In the canonical metric all choices give the same value. With $\varepsilon_j=2\xi_j-1$, equations \eqref{eq:infheight} and \eqref{eq:infsum} give
+\[
+                      2h(A)=\E[Z A(\xi)] .
+\]
+Thus joint one-row feasibility amounts to $\E[ZA]\le H(\E A)$ for every increasing indicator $A$. For any $x$ the event $Z>x$ is increasing, and
+\[
+        \E(Z-x)_+=\E[(Z-x)\mathbf1_{Z>x}]
+              \le\max_{0\le u\le1}\{H(u)-xu\}=\log(1+e^{-x}).
+\]
+Conversely, assuming \eqref{eq:logistic}, for every indicator we have $\E[ZA]\le x\E A+\log(1+e^{-x})$. The infimum over $x$ is $H(\E A)$, also at the endpoints by limits. This proves the equivalence. For an infinite size let the corresponding finite sizes tend to infinity. The canonical heights increase by \eqref{eq:infheight} and converge to those of the common model. Thus the finite necessary conditions pass to the limit, and the limit condition suffices at every earlier size.
+
+For equal sizes use the whole upper layers as in Corollary~\ref{cor:small}. The ratio of twice the height to the entropy is $B\log c_q/(2H(u))$ in that notation. The following bounds use \eqref{eq:logs}. The upper column checks every $t>k/2$ at the last passing $k$. The lower column uses strict majority at the next size.
+\[
+ \begin{array}{c|c|c|c}
+ q& k&\text{upper bound at } k&\text{lower bound at } k+1\\ \hline
+ 3&145&0.9987&1.0017\\
+ 4&72&0.9930&1.0003\\
+ \infty&24&0.9857&1.0073
+ \end{array}
+\]
+For small $u$ evaluate the entropy as $u\log(1/u)+(1-u)\log(1/(1-u))$ in the interval calculation. Padding with unused coordinates proves the claimed thresholds.
+\end{proof}
+
+The sharp strict-majority threshold $146$ in the three-mark case is due to the independent \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/263bbdf4850a3ffd0cc1b02820d9c27eaffd8ef1/mailbox/AP-007-34x8j12-mixtures-independent-check.md}{Euler team check}. For a balanced majority the first odd failure there is $147$, with height $147\binom{146}{73}2^{-146}\log(2/\sqrt3)/4>0.3484$ against $(\log2)/2<0.3466$. The failures require the predicates themselves to be elementary. They concern Euclidean models. Passing the one-row test does not by itself prove the joint bound for arbitrary row metrics.
+
+\Needspace{8\baselineskip}
+\ntitle{The mixed determinant on the same integral array}\label{sec:det}
+
+Let $A$ have $l$ rows and $b$ columns over $\Q$. In the coefficient lattice $E$ of rank $D$ choose $V_i$ as in \S\ref{sec:price} and write $B$ for the block diagonal insertion of their primitive bases. Suppose
+\[
+        \sum_i u_i=l,\qquad
+                  L=(A\otimes I_D)B\quad\text{is invertible}.
+\]
+Thus $L$ is square of size $lD$ in the actual lattice coordinates. Use
+\[
+  \fbC_A(u)=\inf_{z_i>0}
+     \left[\log\det(A\diag(z)A^t)-\sum_i u_i\log z_i\right].
+\]
+The following transfer uses the same limiting metric as \mixedprime, \S3.
+
+\begin{corollary}\label{cor:det}
+Whenever $f(W,G)\le\fbP(G,u)-s$ on the given list for all joint row metrics, one has
+\begin{equation}\label{eq:det}
+    \frac2D\log|\det L|\le\fbC_A(u)-2s .
+\end{equation}
+In particular on the named subspaces of Theorem~\ref{thm:sharp} take $2s=(b_0/2)\log2$. This constant is sharp, and the same formula uses any of the savings proved in \S\S\ref{sec:entropy}--\ref{sec:monotone}.
+\end{corollary}
+
+\begin{proof}
+Take $G^{-1}=\varepsilon I_b+\varepsilon^{-1}A^t A$. Subtract $\tfrac l2\log(1/\varepsilon)$ from both sides of the comparison. The determinant on the subspace tends after normalization to $D^{-1}\log|\det L|$ in log volume, since the coefficient form has determinant one. More explicitly, multiplying the restricted Gram matrix by $\varepsilon$ gives a limit of $L^t(I_l\otimes Q)L$. For fixed $z$ the determinant on the right, multiplied by $\varepsilon^l$, tends to $\det(A\diag(z)A^t)$ by the determinant lemma. Take the limit for each $z$, then the infimum, and double.
+
+For sharpness take $A=[I_l\ I_l]$ with a complementary pair of marks in each corresponding pair of columns. Then $|\det L|=1$, and $\fbC_A(u)=l\log2$ by the arithmetic-geometric mean inequality for each pair.
+\end{proof}
+
+For integral $A$, $D^{-1}\log|\det L|$ is the sum of the actual local image lengths of the cokernel weighted by $\log p/D$. For rational $A$ use the signed orders with denominator correction. The single determinant in \eqref{eq:det} uses all columns in their joint incidence pattern.
+
+\Needspace{8\baselineskip}
+\ntitle{Independent prime depths on the four original inner marks}\label{sec:actual}
+
+Use the four marks in \eqref{eq:graphs} for $T_1=I,T_2=T$ on $X$. Choose a second free lattice $Y$ with an integral endomorphism $S$. Use the four scalar submodules of $Y\oplus Y$ which are the two axes, the diagonal and the graph of $S$. Let the columns of $A$ be the four successive bases
+\begin{equation}\label{eq:array}
+       \binom I0,\qquad \binom0I,\qquad
+       \binom II,\qquad \binom IS .
+\end{equation}
+Each column of a given basis receives the corresponding mark on $X\oplus X$. These are subspaces on the same integral array. No separate choice of basis at the two primes enters the construction.
+
+\begin{proposition}[Prescribed cokernels]\label{prop:prescribed}
+For the mixed map of \eqref{eq:array},
+\begin{equation}\label{eq:kronecker}
+         \operatorname{coker} L\simeq
+             \operatorname{coker}(S\otimes I_X-I_Y\otimes T)
+                   \simeq Y\otimes_{\Z[t]}X
+\end{equation}
+with $t$ acting by $S,T$. If $T,T-I$ are unimodular, every module $X/b(T)X$ with $b\in\Z[t]$ occurs with \emph{all six pairs on each side} giving integral direct sum decompositions. One can take $\rank Y=\rank X+2$.
+\end{proposition}
+
+\begin{proof}
+The first two tensor inputs eliminate the two diagonal blocks in $(Y\oplus Y)\otimes(X\oplus X)$. On the two off-diagonal blocks the third input is the diagonal. After subtracting, the last input is $S\otimes I-I\otimes T$ up to sign. This proves the integral identity including any free part. The displayed relations impose exactly the balanced tensor product over $\Z[t]$.
+
+For a monic polynomial $g$ use $Y=\Z[t]/(g)$, with $S$ multiplication by $t$ in the power basis. The cokernel is $X/g(T)X$. Let $f$ be the characteristic polynomial of $T$, of degree $n$. We have $f(0),f(1)=\pm1$ by the unimodular assumptions. Reduce $b$ modulo $f$ to degree less than $n$. Choose a monic quadratic $H$ with
+\[
+             H(0)=\frac{1-b(0)}{f(0)},\qquad
+             H(1)=\frac{1-b(1)}{f(1)} .
+\]
+Its two remaining coefficients are integers. Then $g=fH+b$ is monic of degree $n+2$ with $g(0)=g(1)=1$ and $g(T)=b(T)$. Hence $S,S-I$ are unimodular, proving the last assertion.
+\end{proof}
+
+Take now exactly the four inner marks of \faG, \S3, on $X=\fbO=\Z[\zeta]$, with $T$ multiplication by $\zeta$ and $f=t^2-t+1$. For any integers $h,k\ge0$ write
+\[
+                     a\zeta+b=2^h(\zeta-3)^k,\qquad a,b\in\Z .
+\]
+First take $g=f+at+b$ of degree two. Then $L$ is $16$ by $16$ and
+\begin{equation}\label{eq:smith}
+        \operatorname{coker} L
+             \simeq\fbO/(2^h(\zeta-3)^k)
+             \simeq\Z/(2^h)\oplus\Z/(2^h7^k).
+\end{equation}
+Indeed $\zeta-3$ has norm seven, and its conjugate generates the other prime over seven. They are coprime since $3,5$ are distinct roots modulo seven. No rational prime divides $(\zeta-3)^k$ as an element of $\fbO$, since its norm is a power of seven and the conjugate prime does not divide it. Thus the multiplication matrix of $(\zeta-3)^k$ in the power basis has entries of greatest common divisor one and determinant $7^k$. Its Smith entries are $1,7^k$. Multiplication by $2^h$ proves \eqref{eq:smith}.
+
+In this smaller construction the fourth scalar graph need not be complementary integrally to the other three. Now use instead
+\[
+       g=(t^2-t+1)\big(t^2-(a+1)t+1-b\big)+at+b .
+\]
+This is the degree-four construction of Proposition~\ref{prop:prescribed}. The same cokernel occurs on a $32$ by $32$ matrix. All twelve pair indices are one. In either version all Smith entries other than the two shown in \eqref{eq:smith} are units. In particular at depth $j$ the missing lengths are $2\min(j,h)$ at two and $\min(j,k)$ at seven, and there is no contribution elsewhere.
+
+The real comparison holds for both arrays. With $D=4$ and $l=2\deg g$, Corollary~\ref{cor:det} reads
+\[
+            \tfrac12\big(2h\log2+k\log7\big)
+                  \le\fbC_A(\tfrac12,\ldots,\tfrac12)-l\log2 .
+\]
+The two-row maximum in \fbflags, (13.2), vanishes at two. There is no contradiction. The coefficient matrices here have four or eight scalar rows, and \eqref{eq:smith} describes an actual cokernel. A comparison deficit also subtracts the loss already seen by the scalar minimum.
+
+\Needspace{8\baselineskip}
+\ntitle{Scope and sources}\label{sec:scope}
+
+On the independent triples of \fbcoord, the integral identification of the original middle cuts with the two coordinate directions and their sum supplies the input to the three-mark results. The four-mark calculation uses the particular inner lattice of \faG. The size $16$ in the first array of \S\ref{sec:actual} is a matrix size. We have not identified that matrix with a separate construction on sixteen letters.
+
+For the specified predicate lists satisfying the elementary comparison, the degree gives the scalar rules of \fbdegree\ with the actual primitive charges. In particular the product test of \fbap, (5), has zero error for menus within such a system, with the upper prices specified there. Indeed the product law and the elementary comparison give the required list prices. For the other generated states the map estimate following Theorem~\ref{thm:degree} and nonnegativity give the bound of \fbap, (3), by applying the estimate first to the defining equations and then to the image map. The projection inequality and integral row changes give the successive column estimate by the shear argument of \fbap, \S2. This application concerns scalar row operations on the coefficient models described here.
+
+The original product comparison on independent triples is \fbprod. The mixed integral transfer is adapted from \mixedprime. The height in this paper always uses primitive log volume or its indicated index modification. Exact products and restriction of this reference height do not imply that another degree assigning zero to individual steps agrees with it. The comparison for every possible original system of signed scores would require additional identifications or arguments.
+
+\end{document}
