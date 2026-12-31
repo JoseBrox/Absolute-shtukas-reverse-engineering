@@ -76,3 +76,13 @@ has degree \(E-1\), and the actual line \(G\cdot W\) is contained in \(\Gamma_E\
 
 The witness uses the original flags with a permitted widened declaration, not a numerical claim for every interior capacity cut or for every possible disc basis. The source correctly works over the field with that inverse. The calculation shows why separation and exact shifted caps do not make its current priced basis a same-depth integral basis of the old coefficient lattice. Controlling or repricing this basis on the same inherited metric is a separate necessary comparison.
 
+## What survives the source normalization
+
+The [actual limiting height argument](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/Height/Lipschitz.lean#L317-L364) applies the finite theorem with integer bound \(k!R_v\) on the actual definable approximants, and divides by \((k!)^2\). Put \(R=\sum_vR_v\), so \(\rho_k=k!R\). For the fixed canonical round discs above, the ambient raw basis determinant valuation after that normalization has limits \(504R^2\) at inert \(7\) and \(240R^2\) at each split \(13\) place. Thus its normalized weighted ambient index is
+\[
+  (504\log7+240\log13)R^2 .
+\]
+This is not negligible **as an ambient coordinate index** if \(R>0\). It is not a lower bound for the actual charged \(\Gamma_e\) price: that comparison uses the stage image, kernel, disc box and source weights. The test line above forces a linear basis-depth loss, not an already proved quadratic stage charge. To put that line on the successive actual flags, one may widen one declared bound **after** multiplication by \(k!\), by one. This changes neither flags nor the limiting determinant coefficient. Widening the original \(R_v\) before scaling would change the limit. If all bounds were zero, first choose an admissible positive bound on the same flags and then apply this construction (the original zero-bound limiting comparison is not being changed).
+
+A basis replacement must also pass the actual integrality test in the priced disc series. Holding the round disc maps and the present common denominator \(V_i\) fixed, the candidate series at the center necessarily has constant term \(G(i)/V_i(0)\) on the test line, with \(V_i(0)=b_{i,\rho-1}(i)\). This is nonintegral at the tested places. Increasing the real-size budget alone cannot make the coefficients integral. Any replacement carrying that same line with the old discs must first change the common factor to one whose value at \(i\) has valuation at most that of \(G(i)\) at each affected place, and then recheck the house estimates and actual Rees conditions. This is a feasibility test, not a new priced basis.
+
