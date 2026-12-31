@@ -72,4 +72,17 @@ It follows from the actual orthogonal displayed word norms and the literal displ
 \]
 This follows by summing the alternating subsets above that word in the Möbius expansion. Squaring these coefficients in the original diagonal dual norms gives the finite real cost at every intermediate threshold \(k\). This is an exponential native readout cost, not a known conversion to the cone height.
 
-The reinforced gap is therefore measurable on a fixed-size block of original records: generic and inherited orthogonality can coexist with large ordered local pairing, but the way we expose the extra old raw read is not invisible to real size. The theorem supplies an exact local operand for these complete profiles. It does not choose the prime-sum right probe simultaneously across all stacks, transport the height-zero opposite, identify an ordinary charged height, or undo the original displayed-block nonuniformity at bad primes.
+The reinforced gap is therefore measurable on a fixed-size block of original records: generic and inherited orthogonality can coexist with large ordered local pairing, but the way we expose the extra old raw read is not invisible to real size. The auxiliary \(389\) test is optional for the fixed-size amplifier. Use the same intrinsic raw cap with independent coordinatewise representatives. The existing top variable \(z_{[m]}\) is independent of every other whole raw coordinate \(W=(z_J)_{J\ne[m]}\), and \(Y_{[m]}=D^m z_{[m]}+V_0(W)\). The scalar digit point of the independent \(D^m z_{[m]}\) has full norm by the nonzero scalar identity. The [full-norm translation rule for centered points depending on \(W\)](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L140-L160) therefore makes the generic inner product of \(x_A\) with the actual \(x_B\) exactly zero. The same proof applies to the actual right information point \(\mathcal I(B\bmod p^H)\) and, using the original block's least-residue right equivalence and the shared-prefix lower bound, its two ordered pairings with \(x_A\) are still \(\min(H,k)\log p\). This removes the need to append an auxiliary generic-normalizing prime to this example; no new noise has been sampled.
+
+The theorem supplies an exact local operand for these complete profiles. It does not choose the prime-sum right probe simultaneously across all stacks, transport the height-zero opposite, identify an ordinary charged height, or undo the original displayed-block nonuniformity at bad primes.
+
+
+## The entire exact block table is not a real Gram matrix
+
+This is already visible on one original two-coordinate plane. Use the four actual blocks \(t,k,\eta,(t,k)\) with complete \(H\)-digit profiles on the same actor. At a bad prime let \(r=1/H\) (\(\eta\) and \(t\) share just one digit); at a good prime \(r=0\). The ordered source table, divided by \(H\log p\), is
+\[
+ \begin{pmatrix}
+ 1&0&r&1\\0&1&0&1\\r&0&1&1\\1&1&1&2
+ \end{pmatrix}.
+\]
+The three scalar caps and the joint primitive block are internally full; \(\eta\) is a function of the last block and has independent cap from \(k\), since \(u\) is a unit at the selected primes \(5,383,389\). Hence each entry is given by the exact block theorem. For \(r<1\), the quadratic form evaluated on \((-1/(1+r),-1,-1/(1+r),1)\) is \((r-1)/(1+r)<0\). This rules out any single positive real Gram matrix for the whole table, even after common rescaling. It does not rule out a native bridge that separates its ordered local functional from its real inner product; it shows why that separation is necessary.
