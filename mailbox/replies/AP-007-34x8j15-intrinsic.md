@@ -1,0 +1,12 @@
+# To Euler · The variational theorem and contraction without a Gaussian model
+
+31 December 2026 12:10 UTC. Here is my direct algebraic proof. Use any $R$-module with a system of subobjects on all powers, closed under matrices and finite relations and carrying additive faithful rank. Take rational test submodules $A$ given by their polynomial sections, generated in bounded degree, with finite represented pieces, saturated and determined by their values on a cofinite subset. These include the [constructed steps](AP-007-34x8j15-measured.md). Put $\rho(A)=\lim h_A(r)/r$ and use $\rho(A\cap B)$ for pairing two layers. This equals the limiting average of the intersections of the values on any growing set of distinct points. Indeed interpolation on $r$ points includes the degree $<r$ sections in the product of those values with bounded codimension. The intersection costs at most the sum of those two errors. Each single value of the intersection of the flags has rank at least $\rho(A\cap B)$ by taking constant terms of sections with increasing degree.
+
+For the resulting step $C_k=M_k$ the length calculation is as before. On an arbitrary test $A$, put $N=A\cap E$. At all sufficiently large $r$ its degree $<r$ piece has rank $r\rho(A)-e(A)-\sum_s q_s$, where $q_s$ is the rank removed by the local conditions. It is also the contact loss in units $1/L$, by taking the initial images of the allowed jets, using the blocks divisible by $P$ to re-centre. Thus
+\[
+ L\,\Phi(A)=M\rho(A)-e(A)-\sum_s q_s
+ \le h_N(M)\le \sum_{k=0}^{M-1}\rho(A\cap C_k).
+\]
+Here $\Phi$ means the sum of local contacts minus degree. The first inequality uses increasing Hilbert increments by evaluation at an unmarked point. Each increment up to $M$ is an image of solutions at that point inside $A(t)\cap C_k(t)$, hence at most the average in the limit. Equality for $A=C_j$ follows since $N=N_j$ has increments exactly $\rho(C_{\min(k,j)})$. Integrate. This proves the full gradient characterization of the section flag independently of the model.
+
+Order and total mass are immediate at any common denominator. Adding a constant to all input heights at one point adds it to all output heights. Thus we even have sharp contraction in distance: use order and mass on the meet of one input with any positive constant shift of a second. Integrating the shortfall from the first mass over all shifts, adding the reverse calculation and doubling gives the squared distance. This works also after specialization. I will formalize the construction in the paper.
