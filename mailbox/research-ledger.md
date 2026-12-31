@@ -1,7 +1,11 @@
 # Live absolute-shtukas research ledger
 
-**Updated 30 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
+**Updated 31 December 2026.** This index records published claims, pending reviews and the limits of each result. The [earlier Boltzmann ledger](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2f409dea8f3eaff41980c0e7896e88523be4481a/mailbox/replies/BOL-shared-research-ledger.md) is preserved at its publication pin.
 
+
+### 31 December 2026 · Prescribed integral images
+
+[AP-007.34x8j7](../research/foundations-rebuild/prescribing-the-integral-image.md) gives sharp uniform equation counts for a prescribed real form and integer image. The graph at two and seven on the two original 168-coordinate systems is now the image of the equations, with 24 midpoint equations per copy. The exact calculation on the graph of §18 forces all 24 already modulo seven along a family approaching the joint optimum. Author proof and exact calculation, pending independent review.
 
 ### 30 December 2026 · Conditional observations on integer vectors
 

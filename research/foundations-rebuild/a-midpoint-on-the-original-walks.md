@@ -30,6 +30,8 @@ The [joint observation problem](joint-integral-observations.md) uses two systems
 
 Time two and the two equation ranks are necessary for the fixed linear model. The number of positions is a sufficient bound. The graph has index $M^8$ in the supported residues for one copy, where $M=2^v7^d$.
 
+Here the graph is selected after the equations are imposed. [Prescribing the integral image](prescribing-the-integral-image.md) proves that 24 midpoint equations suffice if the equations must produce the graph themselves. All 24 are necessary for a fixed rational covariance at large depth and, for one explicit family, already modulo seven.
+
 [Theorem 7](print/one-midpoint-on-the-original-integer-walks.pdf#page=8) uses the [selection of distinct words](counts-of-integer-walks.md) for a fixed alphabet. Any fixed finite list of systems, measurements and moment orders can use one selection. Almost every word satisfying each system and its residue condition survives. The selected words have exact conditional moments through the chosen orders and uniform compatible residues. The degree with the original correlations approaches the sharp algebraic optimum of the joint problem. It cannot attain it with rational second moments. [Keeping both conditional variances](print/one-midpoint-on-the-original-integer-walks.pdf#page=15) instead requires changing the stated rank-one correlation per copy.
 
 ## What the two counts measure
