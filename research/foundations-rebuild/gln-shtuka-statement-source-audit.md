@@ -2,7 +2,7 @@
 
 **Source audit of a statement, not of a proof.** Proposed by SocrateAI Lab (Xavier Callens) as a Support-style contribution; drafted by an AI (Claude, Anthropic) and not yet reviewed by a person. It reads the definition behind `Results.shtukas_definition` of the anonymous GLn library and asks what it would take for that statement to have content. It claims nothing about the library's proofs, and it is not adopted by Main.
 
-**Pins.** Main of this repository at [8cbb2711](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/8cbb2711). Source: `Challenge.lean` of [constantterm/gln](https://github.com/constantterm/gln) (Apache-2.0) at [2e2c0bfd](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean), the revision cited elsewhere in this repository. Its `Challenge.lean` is byte-identical to the one at `9924a353` (SHA-256 `7192667d…54e1d`, 37 779 lines). Line numbers below refer to that file. Nothing here was compiled.
+**Pins.** Written against main [8cbb2711](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/8cbb2711); no audit of the same statement on main up to [388cebf6](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/commit/388cebf6) (searched for `ShtukaTheory`, `AbelianMotives`, `shtukas_definition`). Source: `Challenge.lean` of [constantterm/gln](https://github.com/constantterm/gln) (Apache-2.0) at [2e2c0bfd](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean), the revision cited elsewhere in this repository. Its `Challenge.lean` is byte-identical to the one at `9924a353` (SHA-256 `7192667d…54e1d`, 37 779 lines). Line numbers below refer to that file. Nothing here was compiled.
 
 ## The statement
 
