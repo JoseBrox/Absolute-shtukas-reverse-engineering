@@ -1,0 +1,1758 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\shorttitle}{Simultaneous equations}
+\newcommand{\naref}[3]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/#1/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#3}}}
+\newcommand{\nawalks}{\naref{0ee3c7a1ee6669c14795ca709ff219854a3b02fc}{exact-observations-on-almost-all-integer-walks}{34x8j4}}
+\newcommand{\nabase}{\naref{10abbd6c781af9ad5f0f40fc8dc4607de53a3bf5}{the-least-number-of-unit-coordinates-for-a-rational-metric}{34x8j5}}
+\newcommand{\nbbase}{\naref{6c11115900853122846c8a4b45ab128a889c771c}{one-midpoint-on-the-original-integer-walks}{34x8j6}}
+\newcommand{\nlbase}{\naref{e72ae60656a37ced2057497b6b5df99ff6f4aeec}{the-cost-of-prescribing-the-integral-image}{34x8j7}}
+\newcommand{\nhA}{\mathcal A}
+\newcommand{\nhB}{\mathcal B}
+\newcommand{\nhC}{\mathcal C}
+\newcommand{\nhS}{\mathcal S}
+\newcommand{\nhcodim}{\operatorname{codim}}
+\newcommand{\nhrest}{\operatorname{res}}
+\newcommand{\nhcovol}{\operatorname{covol}}
+
+\hypersetup{pdftitle={Simultaneous minima and images of integer equations},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j8}{Simultaneous minima and images\\of integer equations}{
+Impose any subcollection of a fixed list of groups of equations.
+For every choice we prescribe the space of possible outputs,
+the least squared norm of a real lift, and the lattice of outputs
+with an integer lift. We may even prescribe the inner products
+between the least lifts for different choices. We give an exact
+test when extra unit coordinates are allowed. The real part is
+a finite system of linear constraints on a positive semidefinite
+matrix, with a rational solution required for integer equations.
+The arithmetic conditions are nesting and a restriction where
+the original least lift is already integral and its cost does
+not change. We prove sufficiency using a common lattice of
+normals, with an explicit rank bound. On a fixed alphabet of
+integer walks there is also a realization without adding any
+coordinate to the alphabet.}
+
+\paragraph{When does parity first appear?}
+Write $x=a+a'$ with $a,a'\in\Z$. Add two more
+variables $w_1,w_2\in\Z$ and use the sum of all
+four squares. Give each of the equations
+\[
+        w_1=0,\qquad  w_2=0,\qquad
+                  2a-x+2w_1+2w_2=0
+\]
+its own group. All groups together force $x$ even,
+as does the third group alone. To make the
+restriction occur only for the full list, replace
+the third equation by
+\[
+                     2a-x+w_1+w_2=0 .
+\]
+Now every proper subcollection allows all integers.
+The real minimum in every case is $x^2/2$, attained
+at $a=a'=x/2$ and $w_1=w_2=0$. Consequently
+no further equations preserving this minimum can
+exclude any even $x$.
+
+This example separates two questions. When can
+all the minima come from one set of variables?
+Once they do, how freely can the integral images vary?
+
+\paragraph{Reading the proof.}
+Theorems~\ref{th:main} and~\ref{th:bounds}
+give the criterion and the dimensions.
+Sections~\ref{sec:scalar}--\ref{sec:plane}
+explain why the answer changes at three groups
+on a plane. The arithmetic construction occupies
+Sections~\ref{sec:image}--\ref{sec:metric}.
+The last examples use three different primes
+on the same variables, then count words on
+one fixed alphabet.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The common source}\label{sec:setup}
+
+Let $A:L\to D$ be a surjection of free abelian
+groups of finite rank. The source $L$ has a
+positive definite rational inner product, which
+need not take integer values. Write
+\[
+ X=D_\Q,\qquad K=\ker A,\qquad H=K_\Q ,
+\]
+where a subscript on a lattice denotes extension
+of scalars. A lift of an output $x$ is a vector
+mapped to $x$ by $A$. The unique lift $s_0x$
+perpendicular to $H$ has least norm. It is
+rational for rational $x$, by linear elimination.
+Write
+\[
+ G_0(x,y)=\langle s_0x,s_0y\rangle .
+\]
+An integral section $d:D\to L$ exists by lifting
+a basis. Extend it rationally and put
+\begin{equation}\label{eq:phi}
+ B_0=d-s_0:X\to H,\qquad
+ \phi:D\to H/K,\quad \phi(x)=B_0 x\bmod K .
+\end{equation}
+The homomorphism $\phi$ has finite image and is
+independent of $d$. Its kernel consists exactly
+of the outputs for which $s_0x$ is integral.
+
+We allow extra variables in $\Z^n$ with squared
+norm $\lambda\sum w_j^2$, orthogonal to the given
+source. Here $\lambda$ is any fixed positive rational
+number, ordinarily one. The output ignores these
+variables and the original least lift has all
+new coordinates zero. We use $s_0,d,B_0$ also for
+these extended maps. We will bound $n$.
+
+Let $\Omega=\{1,\ldots,k\}$ with $k\ge1$.
+For each $i\in\Omega$ write a group of homogeneous
+integer linear equations on $L\oplus\Z^n$.
+One choice of $I\subseteq\Omega$ imposes all
+groups in $I$. Variables, metric and output map
+are common to every choice. Clearing denominators
+in an equation has no effect on any real or
+integer solution considered here.
+
+\Needspace{8\baselineskip}
+\ntitle{Data for all choices}\label{sec:data}
+
+For each $I$ give the following data.
+\begin{enumerate}
+\item A rational subspace $V_I\subseteq X$.
+The real outputs must be $(V_I)_\R$.
+Set $D_I=D\cap V_I$.
+\item A rational symmetric bilinear form $R_I$
+on $V_I$. For $x\in V_I$ the minimum squared
+norm must be $G_0(x,x)+R_I(x,x)$.
+\item A finite-index sublattice $\Gamma_I\subseteq D_I$.
+The outputs of integer solutions must be
+exactly $\Gamma_I$.
+\end{enumerate}
+At $\varnothing$ we require $V_\varnothing=X$,
+$R_\varnothing=0$, $\Gamma_\varnothing=D$.
+Always require $V_J\subseteq V_I$ for $I\subseteq J$.
+A lattice image spanning $V_I$ has finite index in
+$D_I$. The span assertion is necessary because
+rational solutions of the equations can be scaled
+to integral ones.
+
+There is an optional finer prescription. For a
+solution of our problem denote the least lift for
+$I$ by $s_I$ and let $Y_I=s_I-s_0$ on $V_I$.
+These are rational linear maps, with
+$Y_I$ taking values in the enlarged kernel.
+For any two choices prescribe some or all of
+\begin{equation}\label{eq:Q}
+ Q_{IJ}(x,y)=\langle Y_I x,Y_J y\rangle ,
+       \qquad x\in V_I,\quad y\in V_J .
+\end{equation}
+The corresponding inner product of the actual
+least lifts is $G_0(x,y)+Q_{IJ}(x,y)$. We use
+$Q$ for the symmetric form with these blocks on
+\[
+           F=\bigoplus_{\varnothing\ne I\subseteq\Omega}V_I .
+\]
+It has diagonal blocks $R_I$. A block involving
+$\varnothing$ is zero and may be suppressed.
+One may leave all off-diagonal blocks unknown.
+
+For a singleton $\{i\}$ we often abbreviate its
+subscript to $i$. Kernels of forms mean radicals.
+Thus $\ker R_I$ is taken in $V_I$.
+
+\Needspace{8\baselineskip}
+\ntitle{The criterion}\label{sec:main}
+
+Call the data \emph{rationally realizable for the
+minima} if the real outputs, the forms and the
+specified pairings come from rational linear
+equations in some positive rational space of
+kernel variables. Concretely, at $x$ the unknown
+is a vector $v$ in that space and its cost is
+$\|v\|^2$. The least cost is to be $R_I(x,x)$.
+There are no lattice conditions in this definition.
+Section~\ref{sec:gram} gives a finite test with
+no unknown dimension. For a test over the reals
+replace rational spaces, maps and matrices by
+real ones throughout.
+
+\begin{theorem}\label{th:main}
+One common list of groups of integer equations
+gives all the data of Section~\ref{sec:data},
+for some $n$, if and only if
+\begin{enumerate}
+\item the data are rationally realizable for the minima,
+\item $\Gamma_J\subseteq\Gamma_I$ for $I\subseteq J$,
+\item for every $I$ one has
+\begin{equation}\label{eq:flat}
+           D_I\cap\ker R_I\cap\ker\phi
+                              \ \subseteq\ \Gamma_I .
+\end{equation}
+\end{enumerate}
+The assertion holds for every fixed $\lambda>0$
+in $\Q$. The rank and dimension bounds below apply
+to the same construction.
+\end{theorem}
+
+For necessity, separate the lift as $s_0x+v$.
+Its two parts are perpendicular. The restrictions
+of the given equations yield the first condition.
+An integer lift for more groups is also a lift
+for fewer. Finally, at any $x$ on the left of
+\eqref{eq:flat} the least lift remains $s_0x$ by
+uniqueness, and is integral.
+
+Sufficiency is more delicate. An equation intended
+to exclude an output for one union may inadvertently
+exclude it for another. We work with the lattice
+of all linear combinations of the equation normals
+which pair integrally with the kernel lattice.
+We will arrange its intersections with the normal
+spaces of \emph{every} union at once.
+
+\Needspace{8\baselineskip}
+\ntitle{Bounds for the construction}\label{sec:bounds}
+
+For a prime $p$ let
+\[
+  C_{I,p}=\{\chi:D_I\to\Q_p/\Z_p\ \text{additive}
+                               \mid \chi(\Gamma_I)=0\}.
+\]
+It is the group of $p$-primary characters of
+$D_I/\Gamma_I$. Equivalently, work on $(D_I)_{\Z_p}$
+with continuous characters. If $J\subseteq I$,
+restriction from $D_J$ sends $C_{J,p}$ into
+$C_{I,p}$. Let $t_{I,p}$ be the least number
+of generators of
+\begin{equation}\label{eq:quot}
+             C_{I,p}\bigg/
+       \sum_{J\subsetneq I} \nhrest_{D_I} C_{J,p}.
+\end{equation}
+One computes these integers by Smith form.
+They vanish outside the finite set $\nhS$ of
+primes dividing at least one $[D_I:\Gamma_I]$.
+In particular $t_{I,p}\le\dim V_I$.
+
+Take any rational realization for the minima and
+write $r=\rank Q$. Put
+\begin{equation}\label{eq:bounds}
+ h_i=\max_p\ \sum_{I\ni i}t_{I,p},\qquad
+ q=r+\sum_{i\in\Omega}h_i,\qquad
+ n_0(q)=q+4\lceil q/4\rceil .
+\end{equation}
+\begin{theorem}\label{th:bounds}
+Under the hypotheses of Theorem~\ref{th:main},
+$n=n_0(q)$ suffices. The construction uses
+$q+\nhcodim_X V_\Omega$ independent equations
+in total, counting the rank of the full list.
+If every $\Gamma_I=D_I$, the least possible
+total rank is $\nhcodim_X V_\Omega+\min\rank Q$,
+where the minimum ranges over rational realizations
+for the minima.
+\end{theorem}
+
+The first bound permits different primes to use
+the same $h_i$ dimensions. It need not be optimal
+for given data. Section~\ref{sec:sharp} gives
+a family attaining the rank bound and an example
+of the saving from the maximum in \eqref{eq:bounds}.
+
+\Needspace{8\baselineskip}
+\ntitle{Least lifts and normal spaces}\label{sec:normal}
+
+For now work over $\Q$ or $\R$ and omit the
+lattice conditions. Write $Z$ for a finite
+dimensional inner product space of kernel
+variables. For group $i$ let $E_i\subseteq Z$
+be the perpendicular space of the solutions
+at zero output. Put $E_I=\sum_{i\in I} E_i$,
+and use $\perp$ for orthogonality in $Z$.
+For one group, all its equations together
+are equivalent to
+\begin{equation}\label{eq:single}
+           x\in V_i,\qquad v-Y_i x\in E_i^\perp .
+\end{equation}
+Indeed, solutions over $x$ form a translate
+of the solution space at zero. The least
+vector is its unique representative in $E_i$.
+Conversely \eqref{eq:single} is given by linear
+equations.
+
+For a nonempty union $I$ define
+$T_I=\bigcap_{i\in I}V_i$. At $x\in T_I$
+the common solutions are the intersection
+\begin{equation}\label{eq:intersection}
+                 \bigcap_{i\in I}(Y_i x+E_i^\perp).
+\end{equation}
+The requirements on these intersections are
+exactly
+\begin{align}
+  Y_I(V_I)&\subseteq E_I,                    \label{eq:sum}\\
+  (Y_I-Y_i)(V_I)&\perp E_i
+                         &&(i\in I),         \label{eq:perp}\\
+  \eqref{eq:intersection}&\text{ is empty}
+                         &&(x\in T_I\setminus V_I). \label{eq:empty}
+\end{align}
+In \eqref{eq:perp}, $Y_i$ is restricted to $V_I$.
+Indeed a nonempty intersection is a translate of
+$E_I^\perp$. For $x\in V_I$ the first two
+conditions say precisely that $Y_I x$ belongs
+to it and is its minimum.
+
+Whenever $I\subseteq J$, the orthogonal projection
+of $Y_J y$ onto $E_I$ is $Y_I y$ for $y\in V_J$.
+In particular
+\begin{equation}\label{eq:comparable}
+ Q_{IJ}(x,y)=R_I(x,y)\quad(x\in V_I,\ y\in V_J).
+\end{equation}
+
+It follows by subtraction that $R_J-R_I|_{V_J}$
+is the Gram form of $Y_J-Y_I$ on $V_J$. In
+particular, the cost is nondecreasing on the
+remaining outputs.
+
+\begin{lemma}\label{lem:compress}
+One can take $Z$ to be the span of all
+$Y_I(V_I)$ without changing any of the data
+for the minima. In this space one can take
+\begin{equation}\label{eq:max}
+    E_i=\left(\sum_{J\ni i}(Y_J-Y_i)(V_J)\right)^\perp .
+\end{equation}
+For a specified positive semidefinite $Q$,
+form $Z=F/\ker Q$ with its induced metric
+and take $Y_I$ to be the maps from its
+summands. Conditions \eqref{eq:sum}--\eqref{eq:empty}
+with \eqref{eq:max} test exact realization of $Q$.
+\end{lemma}
+
+\begin{proof}
+Project each $E_i$ onto the indicated span.
+The sum condition is preserved by linearity,
+and all vectors in \eqref{eq:perp} already
+belong to the span. For $v$ in this span,
+pairing $v-Y_i x$ with a projected normal
+is the same as pairing it with the original
+normal. Thus no excluded output acquires
+a solution. Enlarging the projected spaces
+to \eqref{eq:max} preserves the first two
+conditions and can only reduce the solution
+sets. The final construction is the usual
+Gram realization, unique up to isometry on
+the span.
+\end{proof}
+
+The enlarged normal spaces span $Z$ together
+by \eqref{eq:sum}. Even before compression,
+the rank of all the equations equals
+\begin{equation}\label{eq:rank}
+                \nhcodim_X V_\Omega+\dim E_\Omega .
+\end{equation}
+To see this, project the solution space to $X$.
+Its image is $V_\Omega$ and its kernel
+$E_\Omega^\perp$. This proves the lower bound
+in the last assertion of Theorem~\ref{th:bounds},
+since $\dim E_\Omega\ge\rank Q$.
+The test for emptiness in the lemma just
+compares a projected linear space with $V_I$.
+
+\Needspace{8\baselineskip}
+\ntitle{A finite system of linear Gram constraints}\label{sec:gram}
+
+If the off-diagonal blocks of $Q$ are unknown,
+searching for their kernels in Lemma~\ref{lem:compress}
+is unnecessary. For each nonempty $I$ choose a
+basis $\nhB_I$ of the functionals on $T_I$ vanishing
+on $V_I$. Use formal vectors of two kinds,
+\begin{itemize}
+\item the columns of maps $W_{I,i}:V_I\to Z$,
+one map for $i\in I$, with
+$Y_I=\sum_{i\in I}W_{I,i}$,
+\item vectors $u_{I,i,f}$ for $i\in I$ and
+$f\in\nhB_I$.
+\end{itemize}
+Assign each such vector to group $i$. Use bases
+of the given spaces. The only unknown is a
+symmetric positive semidefinite matrix of
+pairings of all these vectors. A vector
+equality to zero is imposed by setting its
+squared norm to zero.
+
+\begin{proposition}\label{prop:test}
+Realizability for the minima over the chosen
+field is equivalent to feasibility over that
+field of the following linear conditions on
+this matrix.
+\begin{enumerate}
+\item Impose \eqref{eq:Q} for all prescribed
+blocks, including $Q_{II}=R_I$.
+\item Pair every vector assigned to group $i$
+to zero against $(Y_J-Y_i)(V_J)$ for every
+$J\ni i$.
+\item For $f\in\nhB_I$ require
+\begin{equation}\label{eq:witness}
+  \sum_{i\in I}u_{I,i,f}=0,\qquad
+  \sum_{i\in I}\langle Y_i x,u_{I,i,f}\rangle=f(x)
+                                       \quad(x\in T_I).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+It suffices to test linear identities on bases.
+All pairings of fixed linear combinations of
+the formal vectors are linear in the unknown
+entries. The rational test asks for a positive
+semidefinite matrix \emph{with rational entries}.
+We give no general decision algorithm for rational
+feasibility of semidefinite systems.
+
+\begin{proof}
+Suppose first there is a realization. Decompose
+each column of $Y_I$ into vectors in the $E_i$
+by \eqref{eq:sum}. Use the resulting $W_{I,i}$.
+To obtain the second kind of vector consider the
+two maps to $\bigoplus_{i\in I}E_i$,
+\[
+   \Pi:Z\to\bigoplus_{i\in I}E_i,\quad
+      v\mapsto(P_{E_i}v)_{i\in I},\qquad
+   B:T_I\to\bigoplus_{i\in I}E_i,\quad
+      x\mapsto(Y_i x)_{i\in I}.
+\]
+Here $P$ denotes orthogonal projection. The kernel
+of $B$ modulo $\im\Pi$ is $V_I$ by
+\eqref{eq:intersection}. Each $f$ factors through
+this quotient map on $T_I$. Extend its functional
+from the image to the whole quotient and pull back.
+Represent it by a tuple $(u_{I,i,f})_{i\in I}$
+using the inner product. It vanishes on $\im\Pi$,
+so the sum of the tuple is zero. Its value on
+$Bx$ is $f(x)$. This proves \eqref{eq:witness}.
+All constructions work over the original field.
+
+Conversely, realize the formal vectors using
+the quotient of their coordinate space by the
+radical of the given matrix. Take $E_i$ to be
+the span of the vectors assigned to $i$.
+The decompositions and the second condition
+give \eqref{eq:sum} and \eqref{eq:perp}.
+If $v$ belongs to \eqref{eq:intersection}, then
+\[
+            f(x)=\sum_{i\in I}\langle v,u_{I,i,f}\rangle=0
+                               \qquad(f\in\nhB_I),
+\]
+hence $x\in V_I$. This proves \eqref{eq:empty}.
+\end{proof}
+
+A rational matrix poses no issue of rational square
+roots. Its quotient space has a rational inner
+product, and unit coordinates will be introduced
+by a separate argument. The extra vectors in
+Proposition~\ref{prop:test} need not increase
+the final dimension, by Lemma~\ref{lem:compress}.
+
+\Needspace{8\baselineskip}
+\ntitle{Exactly which limits occur?}\label{sec:closure}
+
+Keep the spaces $V_I$ fixed and let all the
+pairings vary. Write $\nhC$ for the cone of
+positive semidefinite forms on $F_\R$ satisfying
+\eqref{eq:comparable} with $R_I=Q_{II}$. This
+is a closed cone defined by linear equations
+and positivity.
+
+\begin{theorem}\label{th:closure}
+Every positive definite member of $\nhC$ is
+realizable for the minima, over $\Q$ if its
+entries are rational. The closure of either
+the real or the rational realizable family is
+$\nhC$. For the diagonal blocks alone the closure
+is exactly the set admitting a completion in
+$\nhC$.
+\end{theorem}
+
+\begin{proof}
+Assume $Q$ is positive definite and use
+$Z=F$ with metric $Q$. The $Y_I$ include
+independent summands. Choose $E_i$ by
+\eqref{eq:max}. In these coordinates
+\begin{equation}\label{eq:coord}
+ Y_i x+E_i^\perp=
+ \left\{\sum_{J\ni i}Y_J x_J:
+           x_J\in V_J,\quad\sum_{J\ni i}x_J=x\right\}
+                                   \quad(x\in V_i).
+\end{equation}
+Indeed moving $x_J$ from summand $i$ to summand
+$J$ adds exactly $(Y_J-Y_i)x_J$. Intersecting
+\eqref{eq:coord} over $i\in I$ leaves precisely
+the summands $J\supseteq I$, by uniqueness of
+coordinates. Such vectors exist exactly when
+$x\in V_I$. For one such vector $v$ and $y\in V_I$,
+\[
+           \langle Y_I y,v\rangle
+             =\sum_{J\supseteq I}R_I(y,x_J)=R_I(y,x).
+\]
+Thus $Y_I x$ belongs to the intersection
+and is perpendicular to every difference of
+its members. It is the minimum.
+
+To produce a rational positive definite member
+$Q^0$, give each $V_L$ a rational positive
+inner product. In their orthogonal direct sum
+take
+\[
+           Y_I^0 x=(\mathbf1_{\varnothing\ne L\subseteq I}
+                                x)_{L\ne\varnothing},
+\]
+with a zero in every unselected summand.
+These maps are jointly injective on the direct
+sum of the domains, by triangularity with identity
+diagonal. Their Gram matrix has the required
+comparable blocks.
+
+Add $\epsilon Q^0$ to any member of $\nhC$, with
+$\epsilon>0$. Approximate within the rational
+linear space of the comparable identities by
+rational matrices, keeping positive definiteness.
+This proves both closure assertions for full
+matrices. For the diagonal statement, bounded
+diagonals bound every entry of a positive
+semidefinite completion by Cauchy--Schwarz.
+One can therefore take a convergent subsequence
+of completions whenever the diagonals converge.
+\end{proof}
+
+\paragraph{Exactness matters.}
+Let $X=\Q$ with two groups, both allowing
+every output, and prescribe
+\[
+                    R_1=R_2=0,\qquad R_{12}=1 .
+\]
+This table has a completion in $\nhC$.
+It is impossible exactly, even over $\R$.
+The zero vector minimizes for both groups
+separately, hence also for the union. One can
+also see the limit directly. For variables
+$u,v$ and rational $t>0$ take
+\[
+                   u=0,\qquad u+tv=tx .
+\]
+The three costs at $x=1$ are $0,t^2/(1+t^2),1$.
+
+Theorem~\ref{th:closure} concerns limits with
+the specified domains fixed. It does not assert
+density if further affine restrictions, for
+example fixed diagonal entries, are retained
+throughout an approximation.
+
+\Needspace{8\baselineskip}
+\ntitle{One output coordinate}\label{sec:scalar}
+
+When $\dim X=1$, encode the diagonal data by
+$r_I=R_I(1,1)$ for $V_I=X$, and $r_I=+\infty$
+for $V_I=0$, in a fixed coordinate. Let
+$r_\varnothing=0$. We prescribe no off-diagonal
+pairings in this section.
+
+\begin{theorem}\label{th:scalar}
+Such a table is realizable for the minima if
+and only if $r_I$ is nondecreasing under inclusion
+and
+\begin{equation}\label{eq:tie}
+ r_{A\cap B}=r_A=r_B<+\infty
+                    \quad\Longrightarrow\quad r_{A\cup B}=r_A .
+\end{equation}
+For rational finite values there is a rational
+realization. In the closure only monotonicity
+is required, with the same infinite entries.
+\end{theorem}
+
+\begin{proof}
+For comparable choices with equal finite
+values, the minimum vectors at $1$ agree by
+uniqueness. This proves necessity of
+\eqref{eq:tie}, since the common minimum then
+satisfies every equation in the union.
+
+Among sets with finite values, join any two
+comparable sets with equal value, and take
+connected components for these joins. Every
+component $C$ has a largest member $M_C$.
+Indeed start with one set and successively add
+sets joined to one already taken. If the current
+union $U$ is in the component and the next
+set $B$ contains an earlier set, monotonicity
+gives $r_{U\cap B}=r_U=r_B$. By \eqref{eq:tie}
+the enlarged union is still in the component.
+If $B$ is contained in an earlier set, the union
+does not change. This proves the assertion.
+
+Order the components by the transitive closure
+of the relations $[A]\le[B]$ for $A\subseteq B$
+of finite value. Here $[A]$ denotes the component
+of $A$. At every step between distinct components
+the value strictly increases. Thus this is a partial
+order. The least component $0$ contains precisely
+the zero entries.
+
+We construct affinely independent points $y_C$,
+one per component, with $y_0=0$ and
+\begin{equation}\label{eq:indicator}
+             \langle y_C,y_{C'}\rangle=r_C
+                                       \quad(C\le C'),
+\end{equation}
+where $r_C$ is the common value. Take $b$ larger
+than all finite values and consider $r_C/b$
+on the positive components. This strictly order
+preserving function has values in $(0,1)$.
+It is a convex combination with strictly positive
+weights of the indicators of \emph{all} upper
+sets. An upper set contains every element above
+each of its members. To obtain the combination,
+first give every upper set a common sufficiently
+small weight. Subtract the weighted sum and divide
+by the remaining mass. The resulting function
+is still order preserving with values in $[0,1]$.
+Integrating the indicators of its upper level sets
+over thresholds from zero to one gives the rest
+of the combination. For rational values choose
+$b$ and the small weight rational. The threshold
+intervals then have rational lengths.
+
+Index orthogonal coordinates by these upper sets
+$U$, with squared lengths $b$ times their weights.
+Use $y_C=(\mathbf1_{C\in U})_U$ for positive $C$.
+These vectors satisfy \eqref{eq:indicator} and
+are linearly independent. Indeed the coordinates
+for the principal upper sets form a triangular
+matrix with diagonal one in any compatible ordering.
+This construction includes the case with no
+positive component.
+
+For $V_i=X$, let $A_i$ be the affine span of
+the points for components containing a finite
+set $J$ with $i\in J$. These are exactly the
+points with $i\in M_C$. Require $v\in A_i$ at
+$x=1$ by homogeneous equations on $(x,v)$,
+using $v-xy_{[i]}$ in the direction space of
+$A_i$, where $[i]$ denotes the component of
+$\{i\}$. For $V_i=0$ simply require $x=0$.
+
+By uniqueness of affine coordinates, intersecting
+the $A_i$ for $i\in I$ leaves the affine span
+of precisely those $y_C$ with $I\subseteq M_C$.
+It is empty if $r_I$ is infinite. If $r_I$ is
+finite it contains $y_{[I]}$. Every point used
+in this span pairs with $y_{[I]}$ to $r_I$
+by \eqref{eq:indicator}, since $I\subseteq M_C$.
+It follows that $y_{[I]}$ is the minimum vector.
+At zero output all the equations admit $v=0$.
+This proves sufficiency. Perturbing the finite
+entries by $\epsilon |I|$, then taking
+$\epsilon\downarrow0$, proves the closure assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:diagonal}
+Suppose there is one basis in which all $V_I$
+are coordinate subspaces and all $R_I$ are
+diagonal on their domains. The diagonal data
+are realizable for the minima if and only if
+the test of Theorem~\ref{th:scalar} passes on
+every coordinate line, using $+\infty$ when
+that line is absent. This works over the field
+of the common basis.
+\end{corollary}
+
+\begin{proof}
+Restrict the output to each line for necessity.
+For sufficiency take the orthogonal sum of the
+constructions line by line, placing the equations
+for each $i$ in the same group.
+\end{proof}
+
+\paragraph{Example.}
+Prescribe cost one for either singleton,
+cost three for the pair and exclude every
+nonzero output on adding a third group to
+the pair. Give the third singleton cost one
+and both other pairs cost three as well.
+These data satisfy the theorem. Three individual
+minimizations can be consistent in pairs and
+have no common feasible vector at $x=1$.
+If instead all three pairs also had cost one,
+\eqref{eq:tie} would force the triple to have
+cost one.
+
+\Needspace{8\baselineskip}
+\ntitle{Two groups in any dimension}\label{sec:two}
+
+For arbitrary groups one always has
+\begin{equation}\label{eq:kernels}
+                   \ker R_I=\bigcap_{i\in I}\ker R_i
+\end{equation}
+as subspaces of $X$. Both describe the outputs
+for which $v=0$ solves all the selected equations.
+For two groups this gives a short exact test.
+
+\begin{proposition}\label{prop:two}
+With two groups, prescribed domains and no
+off-diagonal prescriptions, the necessary and
+sufficient conditions for the minima are
+\[
+  0\le R_i,\quad R_i|_{V_{12}}\le R_{12}
+   \quad(i=1,2),\qquad
+             \ker R_1\cap\ker R_2=\ker R_{12}.
+\]
+The sufficiency holds over both fields.
+\end{proposition}
+
+\begin{proof}
+Necessity was proved above. For sufficiency,
+give $B:V_{12}\to Z_0$ Gram form $R_{12}$
+and take its image for $Z_0$. For each $i$
+we need vectors $Y_i x$ pairing with $Bz$
+to $R_i(x,z)$. Realize the Gram form on
+$V_i\oplus V_{12}$ given on the diagonal by
+\[
+      (x,z)\longmapsto
+           R_i(x+z,x+z)+(R_{12}-R_i)(z,z).
+\]
+It is positive semidefinite. Identify its second
+summand's image with $Z_0$ and take the two
+orthogonal complements of $Z_0$ in the two
+realizations perpendicular to one another.
+This gives a common space and maps $Y_1,Y_2,B$.
+Use $E_i=((B-Y_i)V_{12})^\perp$. The required
+pairings give $Y_i(V_i)\subseteq E_i$.
+
+If $v$ satisfies both equations at $x\in V_1\cap V_2$,
+there are $y_i\in V_{12}$ with
+\[
+                      v=Y_i(x-y_i)+B y_i .
+\]
+Thus $v\in Z_0$ by the choice of complements.
+
+Write $v=Bz$. Pair both expressions with
+$Y_i(V_i)$. This gives $x-z\in\ker R_i$ for
+each $i$, hence $x-z\in\ker R_{12}$. Consequently
+$x\in V_{12}$ and $v=Bx$. Conversely $Bx$
+is a solution for each $x\in V_{12}$. This
+proves the asserted realization.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Three groups on a plane}\label{sec:plane}
+
+The first failure of monotonicity as a test
+even for the closure occurs with three groups
+in dimension two. Every output is allowed
+and every strict inclusion of subsets increases
+the form by a positive definite matrix.
+
+Use $X=\Q^2$ and let $e_1,e_2$ be the coordinate
+columns. Write
+\[
+  v_1=e_1,\qquad v_2=e_2,\qquad v_3=e_1+e_2,
+  \qquad G=\begin{pmatrix}1&-3/4\\-3/4&1\end{pmatrix}.
+\]
+Start with the three matrices $v_i v_i\tp$ for
+singletons, the matrices
+\[
+              [v_i\ v_j]G^{-1}[v_i\ v_j]\tp
+\]
+for pairs, and $16 I_2$ for the triple.
+Add $|I|\delta I_2$ to each matrix for choice $I$,
+with $\delta=1/100$, to obtain $R_I$. The
+unperturbed pair dominates both singletons
+because $G^{-1}$ dominates both coordinate
+projections, by a two by two determinant test.
+Its largest eigenvalue after congruence by
+$[v_i\ v_j]$ is at most $4(\|v_i\|^2+\|v_j\|^2)
+\le12$. This proves strict monotonicity after
+the perturbation.
+
+We give a negative certificate using only
+\eqref{eq:comparable}. Suppose there were
+a positive semidefinite completion, realized
+as a Gram matrix of maps $Y_I$. Define
+\[
+ s_i=v_i/\|v_i\|^2,\quad u_i=Y_i s_i,\qquad
+ w_{ij}=([v_i\ v_j]\tp)^{-1}\binom{1}{-1}
+                                       \quad(i<j).
+\]
+
+Here and below $Y_{ij}$ denotes the minimum
+map indexed by the pair, or its formal Gram
+representative. For $c=7/4$ consider
+\begin{align*}
+  &\|u_1+u_2+u_3\|^2
+       +\sum_{i<j}\|u_i-u_j-cY_{ij}w_{ij}\|^2\\
+   &\quad=3\sum_i R_i(s_i,s_i)
+          -2c\sum_{i<j}\bigl(R_i(s_i,w_{ij})-
+                                  R_j(s_j,w_{ij})\bigr)\\
+   &\qquad\qquad +c^2\sum_{i<j}R_{ij}(w_{ij},w_{ij}).
+\end{align*}
+The unknown pairings between distinct singletons
+cancel. In the three sums on the right, the
+constant terms are respectively $3,6,24/7$.
+For the last one use the eigenvalue $7/4$ of
+$G$ on $(1,-1)$. The coefficients of $\delta$
+are
+\[
+  \sum_i\|s_i\|^2=\tfrac52,\qquad
+  \sum_{i<j}(s_i-s_j)\tp w_{ij}=5,\qquad
+                 2\sum_{i<j}\|w_{ij}\|^2=24 .
+\]
+Thus the sum of squares is
+\[
+                -\tfrac32+\tfrac{127}{2}\delta
+                    =-\tfrac{173}{200},
+\]
+a contradiction. The obstruction holds although
+the whole table passes the scalar test after
+restriction to every line. The one-dimensional
+test and Proposition~\ref{prop:two} prove the
+claimed minimality. For the closure with two groups
+add $\epsilon |I|$ times the ambient metric on
+each domain to ensure trivial kernels.
+
+\paragraph{The distinction.}
+All the individual quadratic inequalities hold.
+What fails is the possibility of using the
+\emph{same} three singleton vectors in the three
+pair calculations. We next show that once the
+common real geometry has a rational realization,
+the image problem has a different answer.
+
+\Needspace{8\baselineskip}
+\ntitle{Reading the image from the normals}\label{sec:image}
+
+Fix a rational realization for the minima in
+a space $Z$ with inner product $g$. Take
+$Z=\sum_i E_i$ and put $q=\dim Z$.
+It is permissible for $Z$ to be larger than
+the span of the minimum vectors. Such additional
+normal directions will play a role in prescribing
+the integer images.
+
+Write $\Lambda=K\oplus\Z^n$ for the kernel
+lattice in the enlarged source, with the
+factor $\lambda$ on the new coordinates. For a
+lattice $M$ in its rational span let $M^\vee$
+consist of the vectors pairing integrally with
+$M$ in that span. In particular
+\[
+             \Lambda^\vee=K^\vee\oplus\lambda^{-1}\Z^n.
+\]
+Place $Z$ in $\Lambda_\Q$ by a rational isometric
+embedding $j$, let $U:Z\to H$ be its first
+component and set
+\[
+              N=j^{-1}\Lambda^\vee,\qquad N_I=N\cap E_I .
+\]
+Use the equations in the enlarged source with
+lift variable $l$, output $x$, and $v=l-s_0x$,
+\begin{equation}\label{eq:impose}
+ x\in V_i,\qquad
+       \langle v,je\rangle=g(Y_i x,e)
+                                  \quad(e\in E_i).
+\end{equation}
+It suffices to use a basis of $E_i$. The new
+perpendicular complement to $jZ$ is unrestricted.
+The prescribed real outputs and minima are
+therefore unchanged.
+
+\begin{lemma}\label{lem:image}
+For $x\in D_I$ there is an integral lift solving
+the equations for $I$ exactly when
+\begin{equation}\label{eq:char}
+           g(Y_I x,e)-\langle B_0x,Ue\rangle
+                          \in\Z\qquad(e\in N_I).
+\end{equation}
+The same assertion holds with $\Z_p$ in place
+of $\Z$ on extending all lattices and spaces to
+the corresponding local rings and fields.
+\end{lemma}
+
+\begin{proof}
+At $x\in D_I$ the integral possibilities for
+$v$ are $B_0x+\Lambda$. Their projections to
+$jE_I$ must contain $jY_I x$. Orthogonal projection
+of $\Lambda$ to a rational subspace $W$ has dual
+$\Lambda^\vee\cap W$, by pairing against $\Lambda$.
+The image is a full lattice in $W$ by rationality.
+Double duality now gives \eqref{eq:char}. For the
+local assertion one can extend the rational
+projection and use the same lattice identity.
+The rational restrictions of the metric are
+nonsingular and remain so over $\Q_p$.
+\end{proof}
+
+Define the character of $e\in N_I$ by reducing
+the left side of \eqref{eq:char} modulo $\Z$ as
+a function of $x\in D_I$. These characters form
+a finite group, since a finite basis of $N_I$
+gives rational values with bounded denominators.
+By elementary duality of finite abelian groups,
+to give image $\Gamma_I$ one must obtain exactly
+the characters vanishing on $\Gamma_I$. Equivalently
+one obtains $C_{I,p}$ at every $p$, reducing
+modulo $\Z_p$. Indeed this can be checked after
+passing to a common finite quotient, or directly
+by Smith form. It is important to use $N\cap E_I$.
+Taking the sum of the $N\cap E_i$ can lose
+characters that first occur for the union.
+
+\paragraph{Example in the opening problem.}
+Use centered coordinates $(a-x/2,w_1,w_2)$
+in the kernel. In the modified problem the
+linear forms on these coordinates are the rows
+\[
+                   (0,1,0),\quad (0,0,1),\quad(2,1,1).
+\]
+Their span over the integers misses $(1,0,0)$,
+which belongs to the integral dual in their
+rational span. Its character is $x/2$ modulo
+one, up to sign. It occurs in no proper sublist's
+rational span. Here rows are covectors, identified
+with normals by the kernel metric
+$\diag(2,1,1)$.
+
+\Needspace{8\baselineskip}
+\ntitle{A test at the primes of the images}\label{sec:local}
+
+It is possible to decide what has to be realized
+locally even when the entire rational arrangement
+$Z,g,E_i,Y_I$ of Section~\ref{sec:image} is fixed.
+Here the question is whether an isometric placement
+$j$ in the enlarged kernel makes \eqref{eq:impose}
+have the required images. It need not preserve
+any previously chosen placement.
+
+For each $p\in\nhS$ ask for a full $\Z_p$-lattice
+$N(p)\subset Z\otimes\Q_p$ and a linear map
+$U_p:Z\otimes\Q_p\to H\otimes\Q_p$ with
+\begin{align}
+  U_pN(p)&\subseteq K^\vee\otimes\Z_p,           \label{eq:first}\\
+  \lambda\bigl(g-\langle U_p\,\cdot,U_p\,\cdot\rangle\bigr)
+          &\text{ integral on }N(p).            \label{eq:gramlocal}
+\end{align}
+Require, for all $I$, that as $e$ ranges over
+$N(p)\cap(E_I\otimes\Q_p)$ the characters
+\begin{equation}\label{eq:second}
+  x\longmapsto g(Y_I x,e)-\langle B_0x,U_p e\rangle
+                       \bmod\Z_p,\qquad x\in D_I,
+\end{equation}
+form exactly $C_{I,p}$. These are simultaneous
+conditions at each prime.
+
+\begin{theorem}\label{th:local}
+The stated local conditions at $p\in\nhS$ are
+necessary and sufficient for an isometric placement
+giving all the images, with no restriction on the
+number of extra coordinates. In fact for $q>0$,
+\[
+                 n=\max\{2q+1,n_0(q)\}
+\]
+suffices. One can use $n=n_0(q)$ if $2\notin\nhS$
+or if at two the pairings in \eqref{eq:gramlocal}
+can all be taken divisible by eight.
+For $q=0$ no new coordinates are necessary.
+\end{theorem}
+
+Necessity follows from Lemma~\ref{lem:image}.
+In the extra coordinates a normal in the dual
+lattice has the form $\lambda^{-1}z$ with
+$z\in\Z^n$. Its inner products there, multiplied
+by $\lambda$, are ordinary integer pairings.
+This explains the factor in \eqref{eq:gramlocal}.
+When $q=0$ there is no nonzero character, so
+the test just says that every $\Gamma_I=D_I$.
+
+\Needspace{8\baselineskip}
+\ntitle{A primitive embedding of a sublattice}\label{sec:embedding}
+
+We use a consequence of the proof of
+\nlbase{}, Lemma~4. A sublattice is primitive
+if the quotient is torsion-free.
+
+\begin{lemma}\label{lem:embedding}
+Let $M$ be a positive integral lattice of
+rank $q>0$ and let $\nhS'$ be a finite set
+of primes containing two. There is a sublattice
+$M'\subseteq M$, of index prime to all primes
+of $\nhS'$, admitting a primitive isometric
+embedding in the ordinary unit lattice $\Z^n$
+for $n=\max\{2q+1,n_0(q)\}$. If all pairings
+on $M$ are divisible by eight one can take
+$n=n_0(q)$.
+\end{lemma}
+
+\begin{proof}
+The last case is exactly the cited lemma.
+For the general case we detail the change at
+two and recall the global argument.
+
+The rational unit space of dimension $n_0(q)$
+has Witt index at least $q$ at each finite prime
+by \nabase{}, Section~11. This means it contains
+a subspace of dimension $q$ with every pairing
+zero. At odd primes split off $q$ integral
+hyperbolic planes in the unit lattice. Indeed
+choose a primitive isotropic vector $e$ and a
+vector $f$ pairing to one with $e$. Replace $f$
+by $f-\langle f,f\rangle e/2$. This gives
+a unimodular plane with both basis vectors
+isotropic. Repeat in its perpendicular space.
+For any integral Gram matrix $B$ of size $q$,
+columns with coordinates $I_q,B/2$ on the two
+halves of these planes are primitive and have
+Gram matrix $B$.
+
+At two the new dimension $n$ is congruent
+to $1,5,6$ or $7$ modulo eight. As in
+\nabase{}, Section~15, we can take $f$ above
+of even squared norm. Otherwise the linear
+functionals modulo two given by pairing with
+$e$ and by squared norm would agree. All
+coordinates of $e$ would be odd, contradicting
+$\langle e,e\rangle=0$ modulo eight. At later
+steps equality on the perpendicular space would
+still give equality on the whole lattice, since
+the planes removed have even norms. Thus one
+can again split off $q$ planes. Their complement
+has a vector $z$ of odd squared norm $u$, as
+the whole lattice has odd norms. Choose a row
+$a$ of zeros and ones so that $B-u a\tp a$
+has even diagonal. Write this difference as
+$C+C\tp$ over $\Z_2$ and take columns with
+coordinates $I_q,C,za$. This is a primitive
+representation at two.
+
+Only finitely many isometry classes in the
+rational unit space are locally isometric to
+the unit lattice at all finite places. They
+are integral of determinant one. Minkowski's
+second theorem bounds their successive minima,
+giving bounded Gram matrices on sublattices of
+bounded index with finitely many extensions.
+Choose representatives $J_a$ equal to the unit
+lattice locally on $\nhS'$. For this, take the
+local isometries of determinant one using a
+coordinate reflection if needed. Approximate
+them simultaneously by a rational isometry by
+writing each as an even product of reflections
+and approximating the reflecting vectors. Pairs
+of identical reflections make the lengths of
+the lists equal. Equality of lattices is an
+open condition here.
+
+Choose a positive integer $c$ prime to $\nhS'$
+such that
+\[
+                  c\Z^n\subset J_a\subset c^{-1}\Z^n
+                                          \quad\text{for all }a .
+\]
+
+Embed $cM$ rationally in the unit space, using
+Meyer's theorem one diagonal entry at a time.
+Indeed $n\ge q+4$, so each remaining positive
+space, after adjoining the negative of the
+entry, is indefinite of dimension at least
+five. Write $j_0$ for the resulting isometry
+on the rational span. The frame is integral
+and primitive at all but finitely many primes.
+At the other primes use Witt extension to
+transport the local unit lattice with the
+primitive frame just constructed to a lattice
+containing $j_0(cM)$ primitively. Intersect
+these local lattice conditions with the rational
+space, keeping the unit lattice at all unchanged
+primes. This gives the prescribed lattices
+locally, by clearing denominators and applying
+the Chinese remainder theorem.
+
+Transport the resulting lattice to its
+representative $J_a$ and write $j_1$ for the
+transported embedding. Then $j_1^{-1}J_a=cM$
+by primitivity. Consequently
+\[
+             c^2M\subseteq j_1^{-1}\Z^n\subseteq M .
+\]
+The middle lattice is the required $M'$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Placing the fixed rational arrangement}\label{sec:place}
+
+\begin{proof}[Sufficiency in Theorem~\ref{th:local}]
+Use the local choices $N(p),U_p$ for the
+finitely many $p\in\nhS$. Approximate the
+matrices $U_p$ simultaneously by one rational
+map $U:Z\to H$, taking its real norm sufficiently
+small that the form
+\begin{equation}\label{eq:rest}
+            g'=\lambda(g-\langle U\,\cdot,U\,\cdot\rangle)
+\end{equation}
+is positive definite. This is weak approximation
+of rational numbers in finitely many completions.
+For the fixed lattices, \eqref{eq:first} and
+\eqref{eq:gramlocal} persist under close local
+approximation, including divisibility at two
+when imposed. The characters \eqref{eq:second}
+are unchanged. It suffices to check all these
+statements on finitely many local basis vectors.
+
+At every other prime take a reference lattice
+of $Z$ locally, shrinking by a power of that
+prime if necessary so that \eqref{eq:first}
+and \eqref{eq:gramlocal} hold for $U$ and
+all the characters vanish. At two, if outside
+$\nhS$, arrange divisibility of $g'$ by eight.
+Only finitely many changes are needed because
+all matrices are rational. Patch the lattices
+as in Lemma~\ref{lem:embedding}, obtaining $N$
+in $Z$. In particular $UN\subseteq K^\vee$.
+Intersections with $E_I$ commute with this
+localization, by writing them as kernels
+of rational matrices and clearing denominators.
+
+Apply Lemma~\ref{lem:embedding} to $(N,g')$
+with $\nhS'=\nhS\cup\{2\}$. This gives
+$N'\subseteq N$ and a rational isometric
+embedding $T:(Z,g')\to\Q^n$ satisfying
+$T^{-1}\Z^n=N'$. Put
+\begin{equation}\label{eq:placement}
+                    je=(Ue,\lambda^{-1}Te) .
+\end{equation}
+By \eqref{eq:rest} this is an isometry for
+$g$ into the prescribed enlarged kernel.
+Moreover
+\[
+                   j^{-1}\Lambda^\vee=N'.
+\]
+Indeed the second coordinate forces membership
+in $N'$ and the first imposes no further
+condition there. At primes in $\nhS$ the
+lattice has not changed locally. At every
+other prime we have only restricted the
+normals and their characters were already
+zero. Lemma~\ref{lem:image} yields exactly
+$\Gamma_I$ for all $I$.
+\end{proof}
+
+When every image is full, this argument
+works with $\nhS$ empty. Together with
+Lemma~\ref{lem:compress} it proves the minimum
+rank assertion of Theorem~\ref{th:bounds}.
+In general we next construct a rational
+arrangement satisfying the local tests. The
+spaces of the minimum vectors will be kept
+isometric throughout.
+
+\Needspace{8\baselineskip}
+\ntitle{One character of a prescribed image}\label{sec:char}
+
+Start from a rational realization, compressed
+by Lemma~\ref{lem:compress}. Denote its space
+by $Z^0$, its metric by $g_0$, and its normal
+spaces by $E_i^0$. Thus $\dim Z^0=r$. Extend
+scalars locally for each $p\in\nhS$. We write
+$M_p$ for the extension of a lattice $M$ to
+$\Z_p$ and of a rational space to $\Q_p$.
+The kernel of $Y_I$ on $V_I$ is the kernel of
+$R_I$ by positivity over the reals. We use
+the extension of this \emph{linear} kernel at
+$p$. A single equation $R_I(x,x)=0$ over
+$\Q_p$ would not suffice.
+
+\begin{lemma}\label{lem:one}
+Assume \eqref{eq:flat}. For each $\chi\in C_{I,p}$
+there are $u\in (K^\vee)_p$ and
+$z\in(E_I^0)_p$ such that
+\begin{equation}\label{eq:one}
+             \chi(x)=g_0(Y_I x,z)-\langle B_0x,u\rangle
+                              \bmod\Z_p\qquad (x\in D_I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $J=D_I\cap\ker Y_I$. On $J_p$ the character
+$\chi$ factors through the image of $B_0$
+modulo $K_p$, by \eqref{eq:flat} and exactness
+of extension to $\Z_p$ on the lattices and
+finite quotients involved. The negative of this
+character on the image is pairing with an
+element $u$ of $(K^\vee)_p$. To see this,
+enclose the image in $p^{-a}K_p/K_p$.
+Every character of a subgroup extends to
+this finite group, by Smith form, and pairing
+with $(K^\vee)_p$ supplies every character
+of the group.
+
+Now $\chi+\langle B_0\,\cdot,u\rangle$ vanishes
+modulo $\Z_p$ on $J_p$. As $J$ is primitive
+in $D_I$, lift this sum to a linear functional
+on $(V_I)_p$ with value zero in $\Q_p$ on
+$J_p$, by using a complementary basis.
+The functionals $g_0(Y_I\,\cdot,z)$ for
+$z\in(E_I^0)_p$ span the annihilator of
+$\ker Y_I$ on this space. This follows by
+duality from $Y_I(V_I)\subseteq E_I^0$ and
+nonsingularity on $E_I^0$. This gives
+\eqref{eq:one}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping a character out of smaller unions}\label{sec:slots}
+
+For each group $i$ adjoin a rational space $W_i$
+of dimension $h_i$ in \eqref{eq:bounds}. Use
+\[
+  W=\bigoplus_i W_i,\qquad
+  Z=Z^0\oplus W,\qquad E_i=E_i^0\oplus W_i .
+\]
+Keep the original metric on $Z^0$ and take $W$
+orthogonal to it. We will choose a positive
+rational metric on $W$. Its summands need
+not be orthogonal. All original $Y_I$ still
+give the minima, since $W$ has zero right
+hand sides in \eqref{eq:impose}. Projecting
+to $Z^0$ preserves every original equation,
+so no new output is possible.
+
+Fix $p\in\nhS$. Choose characters
+$\chi_\alpha\in C_{I,p}$ representing a minimal
+generating list of \eqref{eq:quot} for each
+$I$. Write $I_\alpha$ for the associated
+nonempty set, and $z_\alpha,u_\alpha$ for
+vectors from Lemma~\ref{lem:one}. By induction
+on inclusion, the restrictions of the
+$\chi_\alpha$ with $I_\alpha\subseteq S$
+generate $C_{S,p}$ for every $S\subseteq\Omega$.
+
+In a fixed basis of $(W_i)_p$ choose distinct
+vectors $t_{\alpha i}$, one for each $\alpha$
+with $i\in I_\alpha$. There is room by definition
+of $h_i$. This assignment can change with the
+prime. For each $\alpha$ distinguish one
+$i_\alpha\in I_\alpha$ and put
+\[
+             v_\alpha=z_\alpha+
+                           \sum_{i\in I_\alpha} t_{\alpha i}.
+\]
+Choose a basis $e_j$ of $(Z^0)_p$. Use for
+$N(p)$ the lattice on the following basis,
+where $a,b$ are sufficiently large nonnegative
+integers:
+\begin{align*}
+ &p^b e_j,\quad v_\alpha,\quad
+          p^a t_{\alpha i}\quad (i\ne i_\alpha),\\
+ &\text{all unused basis vectors of the }(W_i)_p .
+\end{align*}
+These vectors are a basis over $\Q_p$ by their
+distinct distinguished coordinates. Define
+$U_p$ on the basis by $v_\alpha\mapsto u_\alpha$
+and zero on the other vectors. This gives
+\eqref{eq:first}. Take $b$ large enough that
+$g_0(Y_S x,p^b e_j)$ is integral for every
+$S$, $x\in D_S$. Choose $a$ so that
+\begin{equation}\label{eq:kill}
+       p^a\bigl(g_0(Y_S x,z_\alpha)-
+                     \langle B_0x,u_\alpha\rangle\bigr)\in\Z_p
+\end{equation}
+for every $S,\alpha,x\in D_S$. There are finitely
+many bases to check. The condition includes
+sets $S$ not containing $I_\alpha$.
+
+Consider a vector of $N(p)\cap(E_S)_p$.
+If $i_\alpha\notin S$, its coefficient at
+$v_\alpha$ is zero by that distinguished
+coordinate. If $i_\alpha\in S$ but some
+other $i\in I_\alpha$ is absent, its coefficient
+belongs to $p^a\Z_p$, to cancel the absent
+coordinate using $p^a t_{\alpha i}$.
+
+Thus \eqref{eq:kill} makes both cases contribute
+zero to the character. For $I_\alpha\subseteq S$
+the vector $v_\alpha$ itself is in $(E_S)_p$.
+On $D_S$ one has
+\[
+        g_0(Y_S x,z_\alpha)
+                  =g_0(Y_{I_\alpha}x,z_\alpha)
+\]
+by orthogonality to $E_{I_\alpha}^0$. Hence
+$v_\alpha$ gives precisely the restricted
+$\chi_\alpha$. All other basis vectors have
+zero character when evaluated by the same
+linear expression. These facts give exactly
+\eqref{eq:second}, including its assertion that
+no extra characters appear.
+
+\Needspace{8\baselineskip}
+\ntitle{One positive metric for all primes}\label{sec:metric}
+
+For each $p\in\nhS$ we still have to ensure
+\eqref{eq:gramlocal}. Temporarily at this prime
+assign to the distinguished coordinates
+$t_{\alpha i_\alpha}$ the symmetric matrix
+\begin{equation}\label{eq:cancel}
+           \bigl(\langle u_\alpha,u_\beta\rangle-
+                         g_0(z_\alpha,z_\beta)\bigr)_{\alpha,\beta}.
+\end{equation}
+Take all other pairings within $W$ zero for
+this temporary assignment. It may be singular.
+The right side of \eqref{eq:cancel} cancels
+the entire pairing of the $v_\alpha$ in
+$g-\langle U_p\,\cdot,U_p\,\cdot\rangle$.
+By increasing $b$ we can make the entries
+involving $p^b e_j$, after multiplication by
+$\lambda$, integral and divisible by eight at
+two. All remaining entries on the lattice
+basis vanish. Thus every matrix sufficiently
+close to this local assignment on $W$ has the
+required integrality, including the divisibility
+at two. None of the character calculations
+depends on this matrix.
+
+\begin{proof}[Conclusion of Theorems~\ref{th:main} and \ref{th:bounds}]
+By weak approximation choose a single rational
+symmetric matrix on $W$ sufficiently close to
+all the local assignments and close to the identity
+over $\R$. This gives a positive metric on $W$.
+When $\nhS$ is empty there is no $W$ to add.
+We have constructed the rational arrangement
+with $q$ normal directions and all the local
+conditions in Theorem~\ref{th:local}, including
+the stronger one at two when necessary. That
+theorem gives the placement in $n_0(q)$ extra
+coordinates. Equations \eqref{eq:impose}, after
+clearing denominators, realize the prescribed
+data, and \eqref{eq:rank} gives the stated total
+rank.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Necessary rank and an example at three primes}\label{sec:sharp}
+
+For any realization let $q=\dim E_\Omega$ and
+write $d_p(C)$ for the least number of generators
+of a finite abelian $p$-group. For $S\subseteq T$
+one has
+\begin{equation}\label{eq:necessary}
+   \dim E_T-\dim E_S\ \ge\
+   d_p\bigl(C_{T,p}/\nhrest_{D_T}C_{S,p}\bigr) .
+\end{equation}
+Indeed, use the actual normal spaces in the
+kernel. The lattice of normals for $S$ is
+primitive in the one for $T$ by intersection
+with a rational subspace. By Lemma~\ref{lem:image}
+the old normals give precisely the old characters
+restricted to $D_T$, since $Y_T-Y_S$ is
+perpendicular to $E_S$ there. A basis of the
+quotient lattice must account for the remaining
+characters.
+
+One can add \eqref{eq:necessary} along any
+inclusion chain, choosing the prime separately
+at each step. For each group $i$, the increase
+in dimension when adding it to any subcollection
+is at least its increase when added last. This
+follows by intersecting $E_i$ with the respective
+sums of previous spaces.
+
+\paragraph{A sharp family.}
+In $m$ coordinates write the output as the sum
+of $p$ integer vectors, with the sum of their
+squared norms. Give every group full output
+space and every union zero excess form.
+Prescribe all of $D=\Z^m$ as integer image
+except for the full list, with image $pD$.
+The original least split is integral exactly on
+$pD$. Theorem~\ref{th:bounds} gives $q=km$.
+By \eqref{eq:necessary}, adding any group last
+must contribute at least $m$ dimensions.
+Summing along a chain proves necessity of
+all $km$, in any ambient dimension.
+
+\paragraph{Reusing directions at different primes.}
+For a scalar $x$ and variables $a,b,c$ use the
+metric with squared norm
+\[
+                x^2+(a-x/42)^2+b^2+c^2 .
+\]
+Take one equation per group,
+\begin{equation}\label{eq:three}
+ b=0,\qquad 42a+b+2c=x,\qquad -42a+b+35c=-x .
+\end{equation}
+The real minimum is unchanged in every union.
+The singletons allow every integer $x$. The
+images for $12,13,23$ are respectively
+$2\Z,7\Z,3\Z$. For the first two pairs use
+$\gcd(42,2)=2$ and $\gcd(42,35)=7$. For the
+third, subtraction gives $84a-33c=2x$, with
+$\gcd(84,33)=3$, and $b$ can then be recovered.
+The full list forces $c=b=0$ and $42a=x$.
+
+Here each $h_i$ in \eqref{eq:bounds} is one.
+Counting the contributions separately for each
+prime would give six dimensions. Three suffice,
+and every group is needed even when added last,
+so three is sharp. In fact one can use the
+original sum of $42$ scalar portions with its
+usual unit metric. Use the first portion for
+$a$ and differences of two disjoint pairs of
+the remaining portions for $b,c$. The equal
+split still solves the equations over the reals.
+An unused portion can absorb any remaining
+integer sum.
+
+\Needspace{8\baselineskip}
+\ntitle{Equations on the same integer walks}\label{sec:walks}
+
+Keep $b\ge1$ physical coordinates. For $j\ge2$
+take $j$ portion sums $a_1,\ldots,a_j$ with
+integer entries and output $x=\sum_l a_l$.
+Fix the initial endpoint space $X\subseteq\Q^b$
+by integer equations and take $D=X\cap\Z^b$.
+The cost on portion sums is $\sum_l\|a_l\|^2$.
+The original minimum is $\|x\|^2/j$ and the
+least lift is the equal split.
+
+\begin{corollary}\label{cor:walks}
+For a rational realization for the minima and
+nested prescribed images, a necessary condition
+at $j$ portions is
+\begin{equation}\label{eq:j}
+                        j(D_I\cap\ker R_I)\subseteq\Gamma_I
+                                              \qquad(I\subseteq\Omega).
+\end{equation}
+It suffices on these same portions if
+\begin{equation}\label{eq:room}
+                   b\lfloor(j-2)/2\rfloor\ge n_0(q),
+\end{equation}
+where $q$ is as in \eqref{eq:bounds}. For $j=2$
+it also suffices if at least $n_0(q)$ of the
+original coordinates of $X$ are identically
+zero. In either construction the rank beyond
+the initial endpoint equations is
+$q+\nhcodim_X V_\Omega$.
+\end{corollary}
+
+\begin{proof}
+The equal split is integral exactly for
+$x\in jD$ since $D$ is primitive. Its intersection
+with $D_I\cap\ker R_I$ equals the left side of
+\eqref{eq:j}. This proves necessity.
+
+Reserve $a=a_1$. From the remaining portions
+take disjoint pairs, with at least one portion
+left over. For each pair use its difference
+$w_l$ in $\Z^b$. At fixed $x$, the choices
+of $a$ and all $w_l$ are unrestricted over
+the integers. Choose the pairs first and use
+a leftover portion to correct the total sum.
+
+At fixed $x,a,w_l$ the least real cost is
+\begin{equation}\label{eq:cost}
+         \frac{\|x\|^2}{j}+
+         \frac{j}{j-1}\|a-x/j\|^2+
+         \frac12\sum_l\|w_l\|^2 .
+\end{equation}
+Indeed after setting the common mean of the
+remaining portions to $(x-a)/(j-1)$ one adds
+opposite half-differences on each pair.
+They are mutually orthogonal variations of
+zero sum. This is the least lift by orthogonality
+to the kernel of the new measurements.
+
+Use $(x,a)\in D\oplus\Z^b$ with the first two
+terms of \eqref{eq:cost} as source, and the
+coordinates of the differences as extra axes
+with $\lambda=1/2$. Here $\phi(x)=-x/j$ modulo
+$\Z^b$, using section $a=0$. Apply
+Theorem~\ref{th:bounds} under \eqref{eq:room}.
+Pull the equations back to the portions.
+The surjection just proved preserves the
+integer images and ranks. The real least lifts
+in the portion variables are obtained by the
+linear minimum extension in \eqref{eq:cost}.
+It is isometric for this metric, hence also
+preserves the specified pairings.
+
+At two portions, the kernel cost is
+$2\|a-x/2\|^2$. Split off the indicated
+coordinates of the first portion with identically
+zero endpoint. These are free integer axes
+of weight $\lambda=2$ and the remaining map
+still has $\ker\phi=2D$. The same theorem
+now applies directly.
+\end{proof}
+
+The sufficient bounds use no optimization of
+the normal spaces for the particular input.
+
+\Needspace{8\baselineskip}
+\ntitle{Fixed elapsed time and arbitrary nested images}\label{sec:time}
+
+Let $c>0$ be rational. A walk with $j$ portions
+of $t^2$ steps, at spatial scale $T=\ell t$,
+has elapsed time $c=j/\ell^2$. Here $j,\ell,t$
+are positive integers. The unit metric on the
+physical endpoint space is written $I_X$.
+The initial metric on outputs divided by $T$
+is $I_X/c$. In fact, a cost on unscaled portion
+sums in units of $t$ gives $\ell^2$ times the
+corresponding form on outputs in units of $T$.
+
+\begin{corollary}\label{cor:free}
+At fixed $c$, let the desired metrics be
+$I_X/c+R_I$ on $V_I$. Prescribe also any of
+the excess pairings $Q_{IJ}$, in the same scale.
+Suppose the data for the minima pass the rational
+test of Proposition~\ref{prop:test}. Then
+\emph{every} nested family $\Gamma_I\subseteq D_I$
+of full rank, with $\Gamma_\varnothing=D$, is
+achievable on the original physical coordinates,
+for some $j,\ell$ of this elapsed time. The
+converse holds as well.
+\end{corollary}
+
+\begin{proof}
+Choose $\ell$ so large and divisible that
+$j=c\ell^2$ is integral, satisfies
+\eqref{eq:room}, and kills every finite
+quotient $D_I/\Gamma_I$. Apply
+Corollary~\ref{cor:walks} to $R_I/\ell^2$
+and $Q_{IJ}/\ell^2$. Dividing all minimum
+vectors in a rational realization by $\ell$
+preserves the domains and the rank of the
+joint Gram form. Indeed the intersections
+at a fixed output are just scaled by
+$1/\ell$. The rank bound is thus independent
+of $\ell$. Necessity follows by the reverse
+scaling and restriction to the given equations.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One collection of words and all its conditional means}\label{sec:words}
+
+Use the original scalar alphabet with six
+distinct labels of values $-1,1,0,0,0,0$.
+At each step in each coordinate add the values
+of three independently chosen labels. Under
+uniform counting the resulting step is centered,
+of variance one, and its differences generate
+$\Z$. Use independent choices across the $b$
+coordinates. The extra portions of
+Corollary~\ref{cor:free} change the number of
+steps and the places where partial sums are
+read. They require no new physical letter.
+
+For fixed equations and $j,\ell$, write $\nhA_I$
+for the event of the initial endpoint equations
+and the groups in $I$. Let $\Lambda_I$ be the
+lattice of their solutions in the $jb$ portion
+coordinates, $d_I=\dim V_I$ and
+$c_I=jb-\rank\Lambda_I$. Let $G_{I,\Gamma_I}$
+be the matrix of the endpoint metric
+$I_X/c+R_I$ in a basis of $\Gamma_I$. Use
+determinant one in dimension zero. Then
+\begin{align}
+  \Pr(\nhA_I)&\sim
+    \frac{(\sqrt{2\pi}\,t)^{-c_I}}{\nhcovol(\Lambda_I)},
+                                                    \label{eq:raw}\\
+  \Pr(x=0\mid\nhA_I)&\sim
+    \frac{\sqrt{\det G_{I,\Gamma_I}}}
+                          {(\sqrt{2\pi}\,T)^{d_I}} . \label{eq:return}
+\end{align}
+Indeed simultaneous steps in the $j$ portions
+give a fixed product alphabet in $\Z^{jb}$.
+Apply the lattice count of \nbbase{}, Proposition~8,
+to the solution lattice and to its kernel at
+zero endpoint. Both are primitive. The ratio
+of their covolumes is the covolume of $\Gamma_I$
+in the least-lift metric on unscaled sums,
+namely $\ell^{-d_I}\sqrt{\det G_{I,\Gamma_I}}$.
+This gives \eqref{eq:return} by division.
+
+One can require more of the same words. Fix
+a moment order at least one, and a modulus
+$M=M_t$ with $t/M\to\infty$. Make a finite
+list of measurements including the equations
+for each $I$, those equations together with
+$x$, and the full vector of portion sums. Add
+any further fixed rational linear measurements
+desired, and close the list of their row spaces
+under intersection. Apply \nawalks{}, Theorem~1,
+to the product alphabet.
+
+This chooses \emph{one} subset of the original
+labelled words before conditioning. The retained
+fraction tends to one, also within each of the
+events in \eqref{eq:raw} and within its intersection
+with $x=0$, by the relative estimates there.
+Thus both asymptotics survive. In each occupied
+fiber of each measurement the compatible classes
+of portion sums modulo $M$ times its kernel
+lattice are exactly uniform. In each such
+class the centered moments through the fixed
+order are those of the standard Gaussian in
+the real kernel, using portion sums divided by
+$t$ and centered at the real least lift.
+The lattice image at $\nhA_I$ is $\Gamma_I$,
+so in particular its intrinsic endpoint classes
+modulo $M\Gamma_I$ are uniform. Coarser images
+follow by taking the finite group quotient.
+
+Every fixed $x\in\Gamma_I$ is eventually occupied
+on $\nhA_I$ by the same theorem. Its conditional
+mean vector of unscaled portion sums is exactly
+$s_I x$. Pair these means for two choices
+$I,J$ after subtracting their unconstrained
+means $s_0x,s_0y$. Multiplying the resulting
+inner product by $\ell^2$ reads the prescribed
+$Q_{IJ}(x,y)$ of Corollary~\ref{cor:free}.
+One can use bases of the two actual images,
+which span the rational domains. This recovers
+even the incomparable blocks from the common
+portion coordinates. It does not assert that
+the two conditioning events coincide, or that
+the count estimates are uniform as the equations
+vary.
+
+\Needspace{8\baselineskip}
+\ntitle{The cone at fixed integral images}\label{sec:final}
+
+Return to the general source of Section~\ref{sec:setup}.
+There is an immediate consequence for sharp
+inequalities. Fix all rational domains and
+all nested integral images once and for all,
+and vary the full excess Gram matrix.
+
+\begin{corollary}\label{cor:density}
+The closure of the matrices from these integer
+equations is exactly $\nhC$ in
+Theorem~\ref{th:closure}, already with
+\[
+            n=n_0\left(\dim F+\sum_i h_i\right)
+\]
+extra coordinates. For walks at fixed $j$
+the same holds if the number of free difference
+coordinates in \eqref{eq:room} meets this bound.
+At fixed rational elapsed time, one choice of
+$j,\ell$ suffices for the closure assertion.
+\end{corollary}
+
+\begin{proof}
+Every rational positive definite member of
+$\nhC$ has positive definite diagonal blocks
+on its domains. Thus \eqref{eq:flat} and
+\eqref{eq:j} hold automatically, even if a
+domain is zero. Apply Theorem~\ref{th:bounds}
+or Corollary~\ref{cor:walks} to these members
+and use their density. For fixed time choose
+$j,\ell$ as in Corollary~\ref{cor:free} with
+the displayed dimension bound.
+\end{proof}
+
+This is why a determinant estimate that keeps
+all the mixed inner products can often be tested
+on a closed cone. A proposed exact optimizer
+still has to pass the stronger tests, including
+rationality and \eqref{eq:flat}. Such a distinction
+already exists for two scalar groups. Moreover
+an assertion about a particular fixed set of
+original coordinates requires either room for
+the construction or an actual placement there.
+No extension of the original signed marked
+operations is assumed in this argument.
+
+\Needspace{8\baselineskip}
+\ntitle{Inputs and checks}\label{sec:refs}
+
+The one-image problem with a bound on the
+covolume is studied in \nlbase{}. The present
+argument controls dimensions and the rank of the
+equations for all unions at once. It does not
+give the earlier uniform covolume bounds for
+those unions. The primitive embedding argument
+uses \nabase{}, Sections~11 and~15, and
+\nlbase{}, Lemma~4. For the arithmetic of
+quadratic spaces and the lattice arguments see
+O.~T.~O'Meara, \emph{Introduction to Quadratic Forms},
+and J.~W.~S.~Cassels, \emph{Rational Quadratic
+Forms}. We use Witt extension, the reflection
+theorem of Cartan and Dieudonn\'e, Meyer's
+theorem, weak approximation for rational numbers,
+and Minkowski's second theorem in the forms
+indicated in Sections~\ref{sec:embedding}
+and~\ref{sec:place}.
+
+The use of upper sets in Section~\ref{sec:scalar}
+is the elementary representation underlying
+the order polytope. See R.~P.~Stanley,
+\emph{Two poset polytopes}, Discrete Comput.
+Geom. \textbf{1} (1986), 9--23. We gave the
+argument to keep the strict positivity of
+all weights and the rational case explicit.
+
+The count and exact selection assertions use
+\nbbase{} and \nawalks{} as specified in
+Section~\ref{sec:words}. The script
+\texttt{simultaneous\_equation\_images.py}
+checks the examples, the geometry of the
+intersections in \eqref{eq:coord}, and small
+scalar tables by exact arithmetic. With three
+groups and values $0,1,2,+\infty$ it finds
+719 monotone tables, of which 368 pass the
+exact test. The general existence and obstruction statements follow
+from the proofs.
+
+\end{document}
