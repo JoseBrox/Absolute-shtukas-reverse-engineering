@@ -1,0 +1,3224 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Integral sections}
+\hypersetup{pdftitle={Harder-Narasimhan filtrations by integral sections},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swpar}{ModP/ParabolicBundle}
+\newcommand{\sworb}{ModP/SpectralMeasure/Orbit}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\swK}{\overline{\mathbf F}_p}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\swhat}[1]{\widehat{#1}}
+\newcommand{\GG}{\mathfrak G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\satt}{\operatorname{Sat}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\lenr}{\operatorname{length}_R}
+\newcommand{\leg}{\mathcal L}
+\newcommand{\sh}{\mathbin{\uparrow}}
+\newcommand{\wpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/67be93d0a1c9a858c6038d6cc3a801f509122c4a/research/foundations-rebuild/print/degree-and-contact-of-witt-flags.pdf\#page=#1}{\textup{#2}}}
+\begin{document}
+\firstpage{AP-007.34x8j15}{Harder--Narasimhan filtrations\\[2pt] by integral sections}{
+We construct the Harder--Narasimhan filtration of a collection of
+Witt vector flags on the projective line. For weights in
+$p^{-d}\Z$ at precision $p^n$, a single polynomial calculation
+with denominator $p^{d+n-1}$ gives the filtration and all its
+fibres, including the marked ones. We prove the variational
+principle, sharp metric estimates and the law under arbitrary
+finite covers by counting sections. Energy detects exactness away from the
+marks. The degree detects the remaining failure at the marks.
+On free modules we characterize compatibility with every tensor
+product by three numerical equalities. Real weights follow by
+metric completion. For ordinary finite modules the answer is
+again a rational flag, even for real weights. We identify the resulting operation on
+bounded families of residue characters in every Gaussian model
+of the cited Lean development.}
+
+\paragraph{The question.}
+At each of several points on a line, prescribe submodules of
+a fixed module and weights on them. Which submodules move
+through those conditions at the least cost? What is their
+filtration at a point where the original equations become
+singular?
+
+For example take a plane over a field. Give weight one to the
+lines spanned by $(1,0)$ at zero, $(1,1)$ at one and $(0,1)$
+at infinity, with weight zero on the quotients. A constant
+vector satisfying the three conditions is zero. In homogeneous
+coordinates $[x:y]$ the linear form with vector coefficients
+$(y,x)$ satisfies all three. The resulting moving line gets
+weight $3-1=2$. In degree two the allowed sections already
+span the plane generically. This gives weight $3-2=1$ on the
+quotient. The two weights add to three, the initial mass.
+
+We give an integral version of this computation in which neither
+the sections nor their values need be free modules. The main
+point of the proof is a matching upper bound on the parabolic
+degree of \emph{every} competing flag. It comes from the same
+successive spaces of polynomials that produce the proposed answer.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The answer for ordinary modules}\label{sec:answer}
+
+Fix a prime $p$, an algebraically closed field $K$ of
+characteristic $p$ and a positive integer $n$. Write
+\[
+ R=W_n(K)=W(K)/p^n,\qquad P=p^{n-1},\qquad V=R^m .
+\]
+Thus $R$ is the ring of length-$n$ Witt vectors. It is a chain
+ring with ideals $p^iR$, $0\le i\le n$. Length means composition
+length, so $R/(p^i)$ has length $i$. We write $[t]\in R$ for
+the Teichm\"uller representative of $t\in K$. It reduces to $t$
+and satisfies $[st]=[s][t]$.
+
+A nonnegative flag $X$ on $V$ is a decreasing family $X^a$
+of submodules, indexed by $a\in\R$, equal to $V$ for $a\le0$
+and zero for all sufficiently large $a$. Use closed steps
+$X^a=\bigcap_{b<a}X^b$. There are finitely many distinct steps
+since $V$ has finite length. A height is a level at which the
+step drops immediately to its right. We say a submodule has
+height $c$ if the flag has just that submodule at every level
+$0<a\le c$, and is zero for $a>c$.
+
+Give a flag $X_s$ at each member of a finite set
+$S\subset\PP^1(K)$ of distinct points. Suppose first that all
+heights are in $p^{-d}\Z$ for $d\ge0$. Use
+\[
+ L=p^dP,\quad M_s=L\max(\text{heights of }X_s),\quad
+                    M=\sum_{s\in S}M_s ,
+\]
+using maximum zero for the zero flag. In an affine chart with
+coordinate $T=x/y$, the parameter $t$ is read at $T=[t^{1/L}]$.
+The root is unique. The point at infinity is $[1:0]$.
+
+\paragraph{The sections.}
+Let $S_k$ be the space of $V$-valued homogeneous polynomials
+of degree $k$ in $x,y$ with the following conditions. At finite
+$s$, take coefficients $f_{s,j}$ by writing
+\[
+       f(T,1)=\sum_{j=0}^k f_{s,j}(T-[s^{1/L}])^j .
+\]
+At infinity use the coefficients of $f(1,T)$ at zero. Require
+\begin{equation}\label{eq:first}
+       f_{s,j}\in X_s^{(M_s-j)/L}
+                  \qquad(s\in S,\ 0\le j\le k).
+\end{equation}
+These are Taylor coefficients, computed by the binomial theorem.
+In particular one can impose all these conditions by matrices
+over $R$.
+
+A scalar form is called primitive if its reduction modulo $p$
+is nonzero. Let $C_k$ consist in each degree of the vector forms
+some primitive homogeneous multiple of which belongs to the
+graded module generated by $S_k$. This is saturation for
+primitive multipliers. The fibre $C_k(t)$ is the set of values
+of these forms at the lifted point, allowing all degrees.
+A common change of homogeneous representatives by a unit does
+not change that submodule. Section~\ref{sec:sat} gives finite
+bounds for the computation.
+
+\begin{theorem}[Integral sections]\label{th:result}
+Use $C_k$ at height $(M-k)/L$ for $0\le k<M$. More explicitly,
+the answer $H_X$ has step at $a>0$ given by
+\begin{equation}\label{eq:output}
+                 H_X^a=C_{\lfloor M-La\rfloor},
+\end{equation}
+with a negative index denoting zero. The fibre at every point
+has these same steps evaluated there. Away from the marks one
+can simply evaluate $S_k$. The formula is independent of increasing
+$d$ and is equivariant under projective changes of parameter.
+
+It is the unique maximizer over rational flags $A$ of
+\begin{equation}\label{eq:objective}
+       2\sum_{s\in S} L_s(X_s;A)-2\deg A-\norm A^2 .
+\end{equation}
+The maximum equals $\norm{H_X}^2$. The loss in
+\eqref{eq:objective} is at least the squared distance to $H_X$.
+The conclusion about the maximum holds also for arbitrary
+nonnegative real heights. In the ordinary case the maximizing
+flag then still has a presentation at one finite denominator.
+\end{theorem}
+
+A rational flag here is a flag of submodules over
+$W_n(K(t)^{\rm perf})$, the Witt ring over the perfect closure
+of the rational function field. Heights are allowed to be real.
+Section~\ref{sec:generic} identifies these submodules with the
+polynomial description. The metric uses lengths of pairwise
+intersections. At a single layer, degree counts the eventual
+loss in the number of polynomial coefficients, measured by
+length. Local contact $L_s$ counts the initial coefficients
+that admit a lift with prescribed Taylor conditions. Exact
+definitions are in Sections~\ref{sec:metric}, \ref{sec:parts}
+and~\ref{sec:contact}.
+
+\begin{example}[Failure of direct evaluation at a mark]\label{ex:naive}
+Over a field, give weight one to the first axis at $0$ and to
+the second at $1$. Take $L=1$. Then $S_0=0$ and $S_1$ is generated
+by $(T-1,0)$ and $(0,T)$ in affine coordinates. Its values at zero
+give just the first axis. But $C_1$ contains the two constant
+vectors, so the correct step of height one is the full plane
+even at zero. A marked value of the answer need not satisfy the
+original point condition.
+\end{example}
+
+\paragraph{Other conclusions.}
+Theorem~\ref{th:cover} proves the cover law with its exact
+ramification factors. Theorems~\ref{th:four} and~\ref{th:gradient}
+give estimates for perturbing the input and the variational
+characterization behind \eqref{eq:objective}.
+Theorem~\ref{th:full} proves full contact at a new point in a
+sharp range. Proposition~\ref{prop:old} computes the two
+derivatives at an existing mark. Energy and degree together
+detect exactness at every point by Theorem~\ref{th:marked}.
+Theorem~\ref{th:reduction} gives a test for tensor products
+using only three numbers. Theorems~\ref{th:dual}--\ref{th:cat}
+construct the degree and the metric geometry on the completed
+space of moving flags. Theorem~\ref{th:gauss} identifies the
+filtration with the one in the Gaussian residue model. In particular it
+answers the variational question of
+\wpaper{35}{\emph{Degree and contact of Witt flags}, \S19},
+referred to below as the preceding paper.
+
+The proofs up to the comparison with the Gaussian model use
+only integral linear algebra and real ranks. We state them for
+a larger class of coefficient modules so that the comparison
+will apply also to measured subobjects whose ranks need not
+be integers.
+
+\Needspace{8\baselineskip}
+\ntitle{Submodules with a rank}\label{sec:metric}
+
+For the general form of the construction let $V$ be an
+$R$-module. On each $V^b$, $b\ge0$, specify a collection of
+submodules, called the represented subobjects. We require
+the following properties.
+\begin{enumerate}
+\item They include zero and the whole module. They are closed
+under finite products, sums, intersections, images and inverse
+images under matrices over $R$ acting on the copies of $V$.
+\item A represented subobject $B$ has a finite nonnegative rank
+$\lambda(B)$, zero for the zero module and strictly increasing
+on strict inclusions. This last property is called faithfulness.
+On a product ranks add. For a matrix $f$ on the copies,
+\[
+              \lambda(B)=\lambda(B\cap\ker f)+\lambda(fB).
+\]
+\end{enumerate}
+We use the same assumptions for a finite collection of modules
+and maps when considering several objects together. A map
+between subobjects whose graph is represented also satisfies
+the rank formula, by applying it to the two projections of
+the graph. Its image and inverse image on subobjects are
+represented for the same reason. This interpretation includes
+ordinary finite systems of linear equations with auxiliary
+variables.
+
+For $B\subseteq C$ write
+$\lambda(C/B)=\lambda(C)-\lambda(B)$. On such a quotient
+use the subobjects with represented inverse image. On direct
+sums of quotients use the same convention for the product of
+the quotient maps. Additivity and the axioms follow by taking
+inverse images and subtracting the ranks of the kernels. The
+quotient itself need not have been represented separately. The formula for adding
+two subobjects is
+\begin{equation}\label{eq:mod}
+     \lambda(B+C)+\lambda(B\cap C)=\lambda(B)+\lambda(C).
+\end{equation}
+Apply the rank formula to addition on $B\times C$. In particular
+the loss in rank of an intersection or an image on replacing
+one argument by a smaller one is no greater than the rank
+removed.
+
+The main example besides length will be the measured system in
+Section~\ref{sec:source}. A simpler example is a direct sum of
+finite modules with summable positive weights on their lengths,
+using coordinatewise subobjects on all powers. No integrality
+or lower bound on a nonzero rank enters the general construction.
+
+\paragraph{Finite flags.}
+We start with flags having finitely many distinct represented
+steps. At nonpositive levels the step is the whole ambient module.
+For a flag $X$ and a number $c\ge0$ write $X\sh c$ for the
+flag with steps $X^{a-c}$. This increases even the zero heights
+by $c$. The meet $X\wedge Y$ has steps $X^a\cap Y^a$.
+Define
+\begin{align}
+ \mass X&=\int_0^\infty\lambda(X^a)\dd a,\nonumber\\
+ \pair{X}{Y}
+   &=\int_{a,b>0}\lambda(X^a\cap Y^b)\dd a\dd b,
+                 &\norm X^2&=\int_0^\infty 2a\lambda(X^a)\dd a,
+                    \label{eq:pair}\\
+ d(X,Y)^2&=\norm X^2+\norm Y^2-2\pair{X}{Y}.\nonumber
+\end{align}
+A norm here denotes distance to the zero flag. In particular
+$\pair{X}{X}=\norm X^2$ by splitting the square into two
+triangles.
+
+\begin{lemma}[The metric]\label{lem:metric}
+Formula \eqref{eq:pair} defines a metric. The directed quantities
+\begin{equation}\label{eq:one-sided}
+ d_+(X,Y)^2=2\int_0^\infty
+        \big(\mass X-\mass(X\wedge(Y\sh c))\big)\dd c
+\end{equation}
+are nonnegative and satisfy
+$d^2(X,Y)=d_+(X,Y)^2+d_+(Y,X)^2$. Also
+\begin{equation}\label{eq:mass-distance}
+ \int_0^\infty \delta(X^a,Y^a)\dd a
+         \le\sqrt{\lambda(V)}\,d(X,Y),
+ \qquad
+ \delta(B,C)=\lambda(B+C)-\lambda(B\cap C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+List the distinct subobjects of two flags $X,Z$ in increasing
+order as $0=X_0\subset\cdots\subset X_l=V$ and similarly $Z_j$,
+including the end terms. Write $a_i,b_j$ for the heights of
+the corresponding successive quotients, allowing height zero.
+Refine the $i$-th interval of the first chain by the subobjects
+\[
+                   X_{i-1}+(X_i\cap Z_j)
+\]
+in order of increasing $j$. For any consecutive terms $B\subset C$
+of this refinement we can work in $C/B$. A flag $Y$ induces
+steps $((Y^u\cap C)+B)/B$, with ranks defined by subtraction.
+Intersections and sums in this interval satisfy \eqref{eq:mod}.
+
+On this quotient $X$ and $Z$ induce scalar heights $a_i,b_j$
+respectively. For $Z$ this follows because $X_i\cap Z_j$
+surjects onto the quotient and $X_i\cap Z_{j-1}$ lands in the
+preceding term. Denote the rank of the quotient by $w_{ij}$.
+Its value is the mixed difference of $\lambda(X_i\cap Z_j)$
+in $i,j$, by \eqref{eq:mod}. Thus the pairing of the two flags
+and their squared distance are respectively
+\[
+            \sum_{i,j}w_{ij}a_i b_j,\qquad
+            \sum_{i,j}w_{ij}(a_i-b_j)^2 .
+\]
+This proves nonnegativity. The same computation for each meet in
+\eqref{eq:one-sided} gives $\sum w_{ij}(a_i-b_j)_+^2$,
+where $r_+=\max(r,0)$. For the left side of
+\eqref{eq:mass-distance} it gives $\sum w_{ij}|a_i-b_j|$.
+Apply Cauchy--Schwarz. If the distance vanishes the two flags
+agree by faithfulness and the convention on closed steps.
+
+For a third flag $Y$, refine each of these quotients by its
+induced flag. This preserves the distribution of its heights
+since the ranks telescope along the refinement. An intersection
+of two steps maps into the intersection of the induced steps.
+Consequently the pairings of $Y$ with $X$ and with $Z$ can
+only increase in this calculation. The distances to $Y$ can
+only decrease. The distance between $X$ and $Z$ is unchanged.
+The ordinary Euclidean triangle inequality on the resulting
+list of scalar heights, with its weights, proves the assertion.
+\end{proof}
+
+All estimates by rank differences extend to finite sums and
+finite iterated intersections. Rounding heights up or down by
+at most $\epsilon$ along one chain costs at most
+$\epsilon\sqrt{\lambda(V)}$ in distance. The completion in this
+metric will be used explicitly in Section~\ref{sec:real}.
+
+\Needspace{8\baselineskip}
+\ntitle{Polynomial sections and their values}\label{sec:parts}
+
+Write $B=R[x,y]$, $B_k$ for its homogeneous forms of degree $k$
+and $\calV=V[x,y]$, with the analogous grading. We set all
+negative pieces equal to zero. A piece $\calV_k$ is just a
+tuple of $k+1$ coefficients in $V$. We specify precisely which
+graded submodules $A\subseteq\calV$ will serve as tests in the
+measured case. In the ordinary case the description below amounts
+to taking \emph{all} submodules at the generic point.
+
+\begin{enumerate}
+\item Every piece $A_k$ is represented. The module is generated
+in bounded degree, meaning that its pieces of degrees at most
+some integer $b$ generate it over $B$. The pieces themselves
+need not be finitely generated over $R$.
+\item It is saturated under primitive homogeneous multipliers.
+Thus $gf\in A$ with $g$ primitive and $f$ homogeneous implies
+$f\in A$.
+\item There is an integer $b\ge0$, increased if needed, with
+the following interpolation property. Let $g$ be primitive
+of degree $r$ and let $h$ be a form whose reduction has no
+common projective zero with that of $g$. If $\deg f<r-b$, then
+\begin{equation}\label{eq:test}
+                    hf\in A+g\calV\quad\Longrightarrow\quad f\in A .
+\end{equation}
+All forms here are homogeneous.
+\end{enumerate}
+We call a module with these properties a \emph{test module}.
+The last condition says that a form of bounded degree is recognized
+by its restriction to a sufficiently long divisor. The auxiliary
+factor $h$ lets us compare forms of different degrees on that
+divisor.
+
+\paragraph{Coordinates and evaluation.}
+A lift of a residue point consists of two elements of $R$, at
+least one a unit, reducing to coordinates of the point.
+At such a lift $z$, denote by $A(z)\subset V$ the image under
+evaluation in all degrees. The images increase with degree,
+by multiplication by a linear form taking value one. They stabilize
+at or before $b$ by generation. In particular $A(z)$ is represented
+and independent of multiplying both coordinates by the same unit.
+
+We can make any such lift the point at infinity by an invertible
+linear change over $R$. On the affine chart $y=1$ write $T=x/y$.
+The dehomogenized module $A_{\rm aff}$ consists of the vector
+polynomials obtained by setting $y=1$. Its polynomials of degree
+$\le k$ correspond exactly to $A_k$. Indeed clearing an excess
+power of $y$ in the homogenization uses saturation by $y$.
+The same reasoning applies to intersections of saturated modules.
+
+\begin{lemma}[Counting coefficients]\label{lem:hilbert}
+Write $h_A(r)=\lambda(A_{r-1})$ for $r\ge0$. There is a common
+rank $\rho(A)$ of $A(z)$ at every lift of every point. There is
+a number $e(A)\ge0$ such that
+\begin{equation}\label{eq:defect}
+           r\rho(A)-h_A(r)\ \nearrow\ e(A),
+         \qquad h_A(r)=r\rho(A)-e(A)\quad(r>b).
+\end{equation}
+For two test modules $A,C$ the limit
+\[
+        \rho(A\cap C)=\lim_{r\to\infty}h_{A\cap C}(r)/r
+\]
+exists even without a bound on generators of the intersection.
+For any $r$ lifts $z_i$ of distinct residue points,
+\begin{equation}\label{eq:average}
+ 0\le \sum_{i=1}^r\big(\lambda(A(z_i)\cap C(z_i))-\rho(A\cap C)\big)
+                                      \le e(A)+e(C).
+\end{equation}
+In fact each summand is nonnegative.
+\end{lemma}
+\begin{proof}
+The kernel of evaluation on $A_k$ at $z$ is the product of
+$A_{k-1}$ by the linear factor of $z$. This follows by division
+in coordinates making $z$ zero and then by saturation.
+Multiplication by a primitive form is injective on vector
+polynomials. One may choose infinity so its leading coefficient
+is a unit and compare leading coefficients. Therefore
+$h_A(k+1)-h_A(k)$ is the rank of the evaluation image in
+degree $k$. The images increase to $A(z)$ by degree $b$.
+This proves \eqref{eq:defect}. For $A\cap C$ the same increments
+increase and are bounded, so converge to their Ces\`aro limit.
+At each lift this gives the lower bound on intersection rank.
+
+Evaluation in degree $r-1$ on $r$ such points is invertible on
+$\calV_{r-1}$. On an affine chart this is a Vandermonde matrix
+with unit determinant up to a unit factor. Choose infinity
+outside the finite list. Thus the images of $A_{r-1}$ and
+$C_{r-1}$ have rank deficits at most $e(A)$ and $e(C)$ in the
+products of their respective values. The deficit in the
+intersection is at most the sum, by \eqref{eq:mod}.
+The intersection of the images has rank $h_{A\cap C}(r)$,
+which is at most $r\rho(A\cap C)$ by monotonicity of the
+increments. This proves \eqref{eq:average}.
+\end{proof}
+
+Equation~\eqref{eq:average} is an average statement. For example,
+in a direct sum of planes with summable positive weights over $K$,
+take the first axis and the moving line $(1,T-c_i)$ on plane $i$,
+with the $c_i$ all distinct. These modules are defined by linear
+equations of uniformly bounded degree. The generic intersection has
+rank zero but the fibre intersection has positive rank at infinitely
+many points.
+
+\paragraph{Jets and interpolation.}
+In an affine coordinate $u$ vanishing at a lift $z$, the $r$-jet
+in this paper means the coefficients of orders $0,\ldots,r-1$.
+Let $J_r(A)$ be the image of actual sections modulo $u^r$.
+It is represented since the generators of degree at most $b$ and
+their first $r$ shifts suffice. Its rank is $r\rho(A)$.
+Indeed at any index the possible coefficients, after requiring
+the earlier ones to vanish, form exactly $A(z)$, by saturation
+and multiplication by powers of $u$.
+
+We record two uses of \eqref{eq:test}. First if a polynomial
+vector of degree $k$ takes values in $A(z_i)$ at $r>k+b$
+distinct residue points with chosen lifts, then its homogenization
+belongs to $A_k$. In an affine chart interpolate a vector in
+$A_{\rm aff}$ agreeing with it at those lifts. This is possible
+by multiplying individual sections by scalar Lagrange polynomials.
+The difference is divisible by the product of the linear factors.
+On homogenizing, the auxiliary $h$ can be taken to be a power
+of the factor of infinity. Now apply \eqref{eq:test}.
+Second if a polynomial of degree $k<r-b$ agrees with a section
+modulo $u^r$, the same argument with the repeated linear factor
+again gives membership. In particular a test module is determined
+by its values at any infinite set of distinct residue points.
+
+\begin{example}[Why impose the interpolation property?]\label{ex:extra}
+Take $n=1$, $V=K(w)$ for an indeterminate $w$, using
+$K(w)$-subspaces on its powers and their ordinary dimensions.
+The module $(x-wy)V[x,y]$ is generated over $K[x,y]$ by
+its degree-one piece. It is saturated
+for primitive multipliers over $K$, since no nonzero scalar
+form over $K$ vanishes at $[w:1]$. It has the full value at
+every $K$-point. Yet it lacks the constant section $1$, and its
+defect is one. Thus saturation and a bound on generators alone
+would allow the same point data with two different section counts.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Base change for polynomial modules}\label{sec:base}
+
+Let $F,G$ be two homogeneous forms of degree $q>0$ over $R$
+whose reductions have no common projective zero.
+The substitution $(x,y)\mapsto(F,G)$ defines a finite map of
+projective lines. For a graded module $A$ write $\phi^*A$ for
+the span, over the new polynomial ring, of its sections after
+this substitution. This is pullback of a module of equations,
+before any change in weights.
+
+\begin{lemma}[Separating degrees]\label{lem:free}
+The homogeneous ring $R[x,y]$ is free over $R[U,W]$ acting by
+$U=F,\ W=G$. A homogeneous basis can be chosen with degree
+enumerator
+\[
+                        (1+z+\cdots+z^{q-1})^2 .
+\]
+In each basis slot of degree $i$, the piece of degree $r$ in
+$\phi^*A$ is a copy of $A_{(r-i)/q}$, interpreted as zero for
+a negative or nonintegral suffix. Pullback commutes with finite
+intersections. The pullback of a test module is a test module,
+with
+\begin{equation}\label{eq:base}
+  \rho(\phi^*A)=\rho(A),\qquad e(\phi^*A)=q e(A),\qquad
+                   (\phi^*A)(z)=A(\phi(z)).
+\end{equation}
+The equality of generic ranks also holds for intersections.
+\end{lemma}
+\begin{proof}
+Over $K$ the two reduced forms are coprime. Multiplication by
+the second is injective modulo the first, by unique factorization.
+Thus the dimension series of the quotient by both forms is
+$(1-z^q)^2/(1-z)^2$. Choose a homogeneous basis of that quotient
+and lift to forms over $R$. Over $K$ these elements generate over
+the two forms by induction on degree, and counting dimensions
+by the series just computed proves independence in each degree.
+Over $R$ the corresponding square matrices in each degree
+therefore have unit determinant. The changes of basis work on
+arbitrary coefficient modules since both directions are matrices
+over $R$. This proves the slot description and the assertion
+about intersections, as well as representability and bounded
+generation for the pullback. Evaluation at a lift gives the
+stated value directly.
+
+In total degree $qd+q-1$ only the $q$ slots of degree $q-1$
+occur, each using degree $d$ downstairs. Thus
+\begin{equation}\label{eq:slot}
+                   h_{\phi^*A}(qr)=q h_A(r).
+\end{equation}
+This will give the remaining numerical assertions once we have
+checked saturation.
+
+Here is the scalar fact needed for saturation and interpolation.
+For each primitive form $g(x,y)$ of degree $r\ge1$ there is
+a primitive form $N(U,W)$ of degree $r$ and a primitive $g'$
+of degree $(q-1)r$ such that
+\begin{equation}\label{eq:norm}
+                        N(F,G)=gg'.
+\end{equation}
+Choose infinity away from the reduced zeros of $g$ and make the
+affine polynomial monic by unit scaling. Take the determinant
+of multiplication by $WF(T,1)-UG(T,1)$ on the free module
+$R[T]/(g(T,1))$ after extending scalars by $U,W$.
+It is homogeneous of degree $r$. Modulo $p$ it is nonzero
+because a generic linear combination does not vanish at any
+zero of $g$. Substituting $(F(T,1),G(T,1))$ gives zero modulo
+$g(T,1)$ by the adjugate identity for multiplication, applied
+to $1$ and then evaluated at the class of $T$. Thus monic
+division and homogenization give \eqref{eq:norm}. The reduction
+of $N(F,G)$ is nonzero by freeness over the residue field, so
+$g'$ is primitive. If $gf\in\phi^*A$, multiply by $g'$ and
+use saturation of $A$ in each basis slot. This gives
+$f\in\phi^*A$ and proves \eqref{eq:base} by \eqref{eq:slot}.
+
+Finally suppose $hf\in\phi^* A+g\calV$ with the hypotheses of
+\eqref{eq:test} and $\deg f<r-qb$. Choose a linear form $\ell$
+downstairs whose reduction is nonzero at the images of the
+zeros of $\bar g$. We can replace $h$ in this congruence by
+$\ell(F,G)^s$ with $s$ sufficiently large. Indeed the ideal
+$(h,g)$ contains all forms of sufficiently high degree. Over
+$K$ this follows from the same dimension series calculation
+for coprime forms, and over $R$ by lifting a full rank minor.
+If $h$ is a unit the assertion is immediate. Multiply the new
+congruence by $g'$ and separate the basis slots. Each component
+of $g'f$ downstairs has degree at most
+\[
+                    \frac{(q-1)r+\deg f}{q}<r-b .
+\]
+The multiplier $\ell^s$ is relatively prime modulo $p$ to $N$,
+by the determinant description. Apply \eqref{eq:test} downstairs
+to each component to get $g'f\in\phi^*A$, hence $f\in\phi^*A$.
+Increase the bound if needed for generation. This proves the
+lemma.
+\end{proof}
+
+The proof of saturation in fact gives
+\begin{equation}\label{eq:sat-base}
+               \phi^*\satt(A)=\satt(\phi^* A)
+\end{equation}
+for any graded module, where $\satt$ denotes primitive
+saturation. The left side is saturated by the slot argument
+and contains $\phi^*A$. Conversely a primitive multiplier stays
+primitive on substitution, giving the other inclusion.
+
+\Needspace{8\baselineskip}
+\ntitle{The parameter and rational flags}\label{sec:generic}
+
+A denominator $L$ will always be a nonnegative power of $p$,
+including $1$. A test module at denominator $L$ is evaluated at
+$t\in\PP^1(K)$ at the lift $[t^{1/L}]$ in the affine chart
+and at $[1:0]$ for infinity. In homogeneous notation lift each
+coordinate separately after taking its $L$-th root.
+Teichm\"uller multiplicativity makes this independent of the
+choice of residue representatives. We omit the denominator from
+$A(t)$ when specified by context.
+
+On passing to $qL$ for a power $q$ of $p$, pull back by
+$(x^q,y^q)$. This leaves all values unchanged. It also leaves
+$\rho(A)$ and the normalized degree $e(A)/L$ unchanged by
+Lemma~\ref{lem:free}. We identify test modules agreeing after
+such a change. We call a finite flag of nested test modules,
+at one common denominator, a rational flag. Sections will always
+mean sections at a specified denominator.
+
+\paragraph{Ordinary modules.}
+When $V=R^m$, put $F_L=R[T]_{\rm prim}$, the localization at
+polynomials nonzero modulo $p$. It is a chain ring of length $n$.
+Every nonzero polynomial is $p^i$ times a primitive one.
+The homomorphisms $F_L\to F_{pL}$ sending $T$ to the $p$-th power
+of the next variable give
+\begin{equation}\label{eq:limit}
+      \varinjlim_L F_L\simeq W_n(K(t)^{\rm perf}).
+\end{equation}
+Indeed mapping $T$ to $[t^{1/L}]$ in that ring takes primitive
+polynomials to units and preserves the order of every nonzero
+element. The union is onto modulo $p$, so lifting successively
+through the $n$ digits gives surjectivity. The residue field
+$K(T)$ of a single $F_L$ need not be perfect.
+
+A submodule over $F_L$ is cut out by a finite matrix over that
+ring. To see this, reduce a matrix of generators to elementary
+divisors by repeatedly selecting an entry of least $p$-adic order
+and clearing its row and column. The condition on a coordinate to
+belong to $p^iF_L$ is annihilation by $p^{n-i}$. Clear denominators
+and homogenize the resulting equations. The polynomial solution
+module is saturated because primitive multiplication is injective
+on the free targets. It is generated in bounded degree by
+noetherianity. It satisfies \eqref{eq:test} with $b$ at least
+the degrees of the equations. In fact apply the equations to
+$hf$. Their values on $f$ are then divisible by $g$, since $h$
+is invertible modulo $g$ on a chart on which $g$ is monic.
+As these values have degree $<r$, they vanish.
+
+Conversely, localize the affine sections of a test module.
+Saturation recovers precisely the original sections on
+intersection with the vector polynomials, by clearing a primitive
+denominator and homogenizing. The generic length is $\rho(A)$.
+For instance choose a Smith frame over $F_L$. Away from the
+finitely many zeros of the reduced denominators and reduced
+determinants of the changes of frame, the generators specialize
+with the same elementary divisors. This follows by clearing
+denominators also in the inverse changes of frame and in the
+expressions of the generators on both sides. Since the values
+have constant length, the assertion follows.
+These identifications commute with raising the denominator by
+\eqref{eq:sat-base}, or directly by the slot description. Every
+finite flag over \eqref{eq:limit} descends to one finite stage,
+since the generators and the matrices witnessing their inclusions
+involve only finitely many elements. This proves the description
+in Section~\ref{sec:answer}.
+
+\paragraph{Metric on rational flags.}
+Use \eqref{eq:pair} with $\rho$ in place of $\lambda$ and
+define the degree of a rational flag by
+\begin{equation}\label{eq:degree}
+                  \deg A=L^{-1}\int_0^\infty e(A^a)\dd a .
+\end{equation}
+In expressions involving $\rho(A^a\cap C^b)$ only the generic
+rank of the intersection is needed. The intersection need not
+be a test module. The notation for the mass of a meet in
+\eqref{eq:one-sided} will likewise use just these ranks.
+
+\begin{proposition}[Specialization]\label{prop:spec}
+This distance is a metric. The fibre map at every point
+preserves the norm and mass and cannot increase distances.
+All pairings are limits of the averages of the fibre pairings
+on arbitrary growing sets of distinct points. Equations
+\eqref{eq:one-sided} and \eqref{eq:mass-distance} hold for the
+generic ranks too.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:hilbert} for each pair of steps, at a common
+denominator. All pairings can only increase at a point and
+their averages tend to the indicated values. Norms and masses
+are unchanged. Hence the distance is the limit of the root
+mean square of the fibre distances. The triangle inequality and
+the two formulas follow by averaging Lemma~\ref{lem:metric},
+using Cauchy--Schwarz for the last bound. If the distance is zero,
+all fibre flags agree. By \eqref{eq:test} this forces equality
+of each step at the common denominator.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Local modifications at the prescribed points}\label{sec:local}
+
+We now define the integral sections for general $V$. Start with
+finite flags $X_s$ with heights in $\Z[1/p]_{\ge0}$. Choose a
+denominator $L$ so that all heights times $L$ are multiples of
+$P=p^{n-1}$. We call such a choice aligned with the flags. Allow
+$M_s$ to be any nonnegative multiple of $P$ bounding these
+integers above. Write $M=\sum_s M_s$. For the chosen lift
+of $s$ let $\ell_s$ be its linear factor. Thus we can take
+$\ell_s=x-[s^{1/L}]y$ at a finite point and $\ell_\infty=y$.
+
+For a subobject $U\subset V$ put $\calV(U)=U[x,y]$.
+Define
+\begin{align}
+ \calE_s&=\sum_{j=0}^{M_s}\ell_s^j
+                       \calV\big(X_s^{(M_s-j)/L}\big),
+ &\calE&=\bigcap_{s\in S}\calE_s,\label{eq:E}\\
+ D_0&=\prod_s\ell_s^{M_s},& S_k&=\calE_k .
+                                                      \label{eq:D}
+\end{align}
+Here the subscript $k$ on $\calE$ in \eqref{eq:D} denotes the
+homogeneous piece of the intersection, whereas $s$ in
+\eqref{eq:E} denotes a point. Every piece is represented by
+finite linear operations and $D_0\calV\subseteq\calE$.
+
+To read \eqref{eq:E}, use $\ell_s$ and any complementary linear
+form as coordinates. In degree $k$ the coefficient at index $j$
+in increasing powers of $\ell_s$ must lie in the step displayed
+there, using the whole module for $j\ge M_s$. Indeed the allowed
+submodules increase with $j$. This is precisely \eqref{eq:first}
+and explains its independence of the complementary coordinate.
+Equivalently, for $1\le J\le M_s$, require
+\begin{equation}\label{eq:modification}
+       f\in\calV\big(X_s^{(M_s-J+1)/L}\big)+\ell_s^J\calV .
+\end{equation}
+It suffices to do this for $J$ a multiple of $P$. The allowed
+coefficients are constant for indices $iP,\ldots,(i+1)P-1$
+because the flag is closed and the denominator is aligned.
+
+\begin{lemma}[Independence of the conditions]\label{lem:crt}
+For $r\ge M$,
+\begin{equation}\label{eq:high}
+  \lambda(S_{r-1})=r\lambda(V)-
+       \sum_s\sum_{j=0}^{M_s-1}
+       \big(\lambda(V)-\lambda(X_s^{(M_s-j)/L})\big).
+\end{equation}
+If $t$ is an unmarked point, the kernel of evaluation on $S_k$
+at its lift equals $\ell_t S_{k-1}$. Thus the ranks of the
+images are independent of $t$ and equal
+$\lambda(S_k)-\lambda(S_{k-1})$.
+\end{lemma}
+\begin{proof}
+Choose an affine chart over $R$ with infinity outside the marks.
+The prescribed jets of lengths $M_s$ can be assigned arbitrarily
+in degree $M-1$ by the Chinese remainder theorem. The differences
+of the lifted points are units, so the scalar interpolation and
+its inverse onto those jets work on every coefficient module.
+For larger degrees the same surjectivity holds. Taking the rank
+of the inverse image of the product of conditions gives
+\eqref{eq:high}. For $M=0$ the assertions are immediate.
+
+At an unmarked point divide by its linear factor. This is
+permitted in \eqref{eq:modification} since that factor is
+injective modulo $\ell_s^J$ even with coefficients in the
+quotient by the indicated step. To see the injectivity use
+coordinates $\ell_s,y'$ in which the other form is
+$c y'+c'\ell_s$ for a unit $c$. At each successive power of
+$\ell_s$ the induced map is multiplication by $c y'$.
+The same reasoning applies to a product of such factors.
+\end{proof}
+
+Increasing $M_s$ by $h$ for fixed $X_s$ multiplies the entire
+module $\calE$ by $\ell_s^h$. The first $h$ coefficients have
+to vanish, and the other marks are unaffected by division.
+This is different from increasing all the heights of $X_s$
+and its upper bound by the same amount in their respective
+units. The latter change leaves $\calE$ unchanged.
+Both observations will be useful.
+
+\paragraph{The true coordinate at a residue point.}
+An additive change $t=s+u$ does not usually send a Teichm\"uller
+representative to the sum of two representatives. If
+$Z=[u^{1/(LP)}]$, the required substitution is
+\begin{equation}\label{eq:shift}
+   T=([s^{1/(LP)}]+Z)^P,\qquad
+                   T-[s^{1/L}]=Z^P+p\,g(Z)
+\end{equation}
+for a polynomial $g$ over $R$. In fact elements congruent modulo
+$p$ have equal $P$-th powers in $R$, by successive applications
+of the binomial theorem. Hence for $P\mid J$ the last expression
+raised to $J$ is precisely $Z^{PJ}$. This explains the choice of
+denominator. It does not assert equality between individual
+Taylor tests of all orders in the two coordinates.
+
+\Needspace{8\baselineskip}
+\ntitle{Saturating the value of a space of sections}\label{sec:sat}
+
+Let $\calN_k$ be the graded submodule generated by the spaces
+$S_j$, $0\le j\le k$, and put $C_k=\satt(\calN_k)$.
+It gives the same saturation as $S_k$ alone, since a primitive
+power of $y$ takes $S_j$ into $S_k$. For $k<0$ set $C_k=0$.
+These modules increase with $k$ and $C_M=\calV$ by
+\eqref{eq:D}. For $t$ not marked let $B_k(t)$ be the evaluation
+image of $S_k$ at $t$. Write $b_k$ for its rank, independent of
+the point by Lemma~\ref{lem:crt}.
+
+\begin{proposition}[A finite description at every point]\label{prop:sat}
+For $k\ge0$ one has
+\begin{align}
+ \calE\cap C_k&=\calN_k,&
+ C_k&=\{f:D_0 f\in\calN_k\},\label{eq:colon}\\
+ C_k(t)&=B_k(t)\quad(t\notin S),&
+                  \rho(C_k)&=b_k .\label{eq:ev}
+\end{align}
+The modules $C_k$ are test modules generated in degrees at most
+$k$. In particular the value at \emph{any} lift, including a mark,
+is obtained by evaluating just the degree-$k$ piece of the second
+formula in \eqref{eq:colon}. For $r\ge k+1$ one has
+\begin{equation}\label{eq:linear}
+          h_{\calN_k}(r)=\lambda(S_k)+(r-1-k)b_k .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose infinity at an unmarked residue point, with any lift.
+Dehomogenize and write $S_j$ also for the resulting polynomials
+of degree $\le j$. We first show that the affine module generated
+by $S_k$ has no extra polynomials of degree at most $k$ and that
+its polynomials of degree $\le k+i$ are exactly
+\begin{equation}\label{eq:shifts}
+                         \sum_{j=0}^i T^j S_k\qquad (i\ge0).
+\end{equation}
+Suppose an expression for such a polynomial uses a larger
+highest index $l>i$. Then the coefficient of degree $k$ of the
+polynomial multiplying $T^l$ vanishes. By the unmarked kernel
+statement this polynomial lies in $S_{k-1}$. Its product by
+$T$ lies in $S_k$, so the highest index can be lowered. Repeat.
+Below degree $k$ divide out the appropriate power of the
+homogeneous factor of infinity, again by the unmarked kernel
+statement. This also proves that the affine description with
+degree bounds agrees with the graded $\calN_k$. Its leading
+image in every degree at least $k$ is $B_k(\infty)$. This proves
+\eqref{eq:linear}.
+
+Now suppose $f\in\calE$ and $gf\in\calN_k$ for a primitive $g$.
+We may choose our unmarked infinity also off the reduced zeros of
+$g$, so its leading coefficient is a unit. While the degree of
+the affine $f$ is at least $k$ and its leading coefficient belongs
+to $B_k(\infty)$, subtract a shift of an element of $S_k$ to
+decrease the degree. If we stop above or at degree $k$ with a
+leading coefficient outside that submodule, multiplication by
+$g$ keeps it outside, a contradiction. If we reach lower degree,
+the remainder lies in $S_{k-1}$, or is zero for $k=0$.
+This proves the first equality of \eqref{eq:colon}.
+Since $D_0$ maps the entire ambient module into $\calE$,
+the second follows. It gives representability in every degree.
+
+In the same chart $D_0$ has unit leading coefficient. Hence a
+polynomial in $C_k$ of degree at least $k$ has leading coefficient
+in $B_k(\infty)$ by the second formula of \eqref{eq:colon}.
+Subtracting shifts of $S_k$ shows generation in degrees at most
+$k$. At any unmarked point, $D_0$ evaluates to a unit, so
+the values of $C_k$ are precisely those of $\calN_k$, namely
+$B_k(t)$. The counting argument of Lemma~\ref{lem:hilbert} gives
+\eqref{eq:ev}.
+
+It remains to check \eqref{eq:test}. Choose infinity also off
+the zeros of $\bar g$ for the multiplier of degree $r$ in that
+condition. In the affine chart $h$ is invertible modulo $g$,
+by coprimality after reduction and nilpotence of $p$.
+Thus $f=w+g v$ for $w$ in the affine $C_k$. For $\deg f<r-M$,
+\[
+                     D_0 f=D_0 w+gD_0 v,\qquad \deg(D_0 f)<r .
+\]
+Here $D_0w$ belongs to the affine $\calN_k$ and $D_0v$ belongs
+to the affine $\calE$. Reduce $D_0v$ by shifts of $S_k$ as above.
+If it does not belong to $\calN_k$, the reduced polynomial has
+degree at least $k$ and leading coefficient outside
+$B_k(\infty)$. Its product by $g$ still has that property,
+and is of degree at least $r$. It cannot differ from $D_0 f$
+by an element of $\calN_k$. Thus $D_0v\in\calN_k$ and
+$f\in C_k$, proving the interpolation property.
+\end{proof}
+
+\paragraph{The resulting flag.}
+Use \eqref{eq:output} with these $C_k$ and the whole object
+at nonpositive heights. We denote the result by $H_X$ also in
+the general setting. Increasing $M_s$ alone shifts the indices
+of the $C_k$ by the increase in $M_s$, by the last observation
+after Lemma~\ref{lem:crt} and primitive saturation. The flag is
+therefore independent of these upper bounds. The choice of $L$
+will be addressed next. By \eqref{eq:ev} and \eqref{eq:high}
+we have the mass identity
+\begin{equation}\label{eq:mass}
+ \mass H_X=\frac1L\sum_{k=0}^{M-1} b_k
+    =\frac{\lambda(S_{M-1})}L=\sum_{s\in S}\mass X_s .
+\end{equation}
+It holds for every specialized flag as well. If the mark set is
+empty, or all weights are zero, we use the zero answer.
+
+\Needspace{8\baselineskip}
+\ntitle{Denominators, covers and maps}\label{sec:covers}
+
+For a nonconstant rational map $\varphi:\PP^1_K\to\PP^1_K$
+of degree $r$, let $e_t$ be its local multiplicity at $t$.
+This is the order of the pulled linear factor at that point,
+including any inseparable multiplicity. Give each preimage of
+a mark the flag with all heights multiplied by $e_t$, denoted by
+$e_t X_{\varphi(t)}$.
+
+\begin{theorem}[Cover law]\label{th:cover}
+The flag $H_X$ is independent of increasing the aligned
+denominator. For the input on the preimages one has
+\begin{equation}\label{eq:cover}
+ H_{(e_t X_{\varphi(t)})_t}=r\,\varphi^*H_X,\qquad
+       H_{(e_t X_{\varphi(t)})_t}(u)=r\,H_X(\varphi(u)).
+\end{equation}
+Here the pullback of a test module uses the lifted forms
+specified in the proof. In particular a projective change
+of coordinates transports the answer, and scaling all the
+weights by $p^j$ at the roots of the old marks gives $p^j$
+times the old fibre at $u^{p^j}$.
+\end{theorem}
+\begin{proof}
+First increase the denominator to $qL$ for a power $q$ of $p$.
+The substitution $(x^q,y^q)$ sends a marked linear factor to
+the $q$-th power of the new one modulo $p$. As $P\mid J$ at
+the required cutoffs, their $J$-th powers agree exactly, up
+to a unit. Thus \eqref{eq:modification} pulls back to precisely
+the required conditions. More explicitly the new index ranges
+corresponding to a fixed allowed submodule have both endpoints
+multiplied by $q$ when written as half-open intervals. Use
+preservation of intersections by Lemma~\ref{lem:free}.
+
+For a general cover write $\varphi=[a:b]$ in coprime forms of
+degree $r$ over $K$. For a form $a$ let $a_0$ have as coefficients
+the Teichm\"uller representatives of the $(LP)$-th roots of the
+coefficients of $a$, and similarly for $b$. Use
+\[
+           F=a_0^P,\qquad G=b_0^P,\qquad q=Pr .
+\]
+The substitution $\phi=(F,G)$ has degree $q$ and the new
+denominator is $LP$. At every lifted point of this denominator
+the pair evaluates to the chosen lift of its image at denominator
+$L$. Indeed $a_0$ at the lifted point has the same reduction
+as the Teichm\"uller representative of the $(LP)$-th root
+of the value of $a$. Taking the $P$-th power removes the
+difference. The same holds for $b$.
+
+The reduction of $\ell_s(F,G)$ factors with multiplicities
+$P e_t$ at the new lifts above $s$. Thus for the required $J$,
+\begin{equation}\label{eq:factor}
+            \ell_s(F,G)^J
+                  =c_J\prod_{\varphi(t)=s}\ell_t^{P e_t J}
+                    \qquad(c_J\in R^\times).
+\end{equation}
+Lift the proportionality constant modulo $p$ before raising to
+$J$ to see this. The corresponding bounds are $M'_t=P e_t M_s$.
+Divisibility by the product in \eqref{eq:factor} modulo a given
+subobject is equivalent to divisibility by each factor. Indeed
+any other factor acts injectively modulo a power of one of
+them, as in Lemma~\ref{lem:crt}. This argument works in the
+homogeneous ring even though two distinct factors can both
+vanish at the origin of the affine plane. Thus the new module
+of constrained forms is exactly $\phi^*\calE$ in both cases.
+
+For either substitution, write the new total bound as $qM$.
+In degree $qk+j$, $0\le j<q$, the slot description gives
+$S_k$ multiplied, after substitution, by all the forms of
+degree $j$, together with slots using $S_{k-1}$. Indeed degree
+$j<q$ is unaffected by the two defining forms of the free
+extension. All these terms belong to $\phi^*C_k$, which is
+saturated, and the degree-$j$ multipliers include a primitive
+one. By \eqref{eq:sat-base} the saturation of the new piece
+is exactly $\phi^* C_k$. Hence the highest occurrence of that
+piece in this block of indices is at $j=0$. Its assigned
+height is $(qM-qk)/(qL)$ in the denominator change, and
+$(qM-qk)/(PL)$ for the cover. This proves independence and
+\eqref{eq:cover}. The description of the pullback on any test
+module is independent of the choices of lifted presentation
+and of the denominator, since its values determine it.
+\end{proof}
+
+\paragraph{Order and functoriality.}
+The construction is monotone in each input, by choosing common
+upper bounds and using \eqref{eq:E}. On direct sums in separate
+copies of the module it gives the direct sum of the answers.
+If a represented map carries the input steps into the
+corresponding steps for another problem at all marks, it does
+the same for the output and all its fibres. Apply the map
+coefficientwise in the homogeneous equations and then to the
+primitive multiples in the definition of the saturation.
+For a map defined on a subobject rather than the whole module
+use the construction on that subobject as ambient. This agrees
+on positive steps with extending the input by zero weights in
+the larger module. Indeed in the quotient by that subobject
+a section must be divisible by $D_0$, so is zero in degrees
+$<M$. Primitive division is injective on the quotient.
+These assertions concern simultaneous maps of the systems.
+They do not require a chosen splitting of a quotient.
+
+For $c\in\Z[1/p]_{\ge0}$ changing one $X_s$ to $X_s\sh c$
+changes $H_X$ to $H_X\sh c$. Increase $M_s$ by $Lc$ on a common
+aligned grid. The module $\calE$ is unchanged, and the extra
+steps are full since $C_M=\calV$. In particular a scalar weight
+at a new point simply shifts the entire answer.
+
+\paragraph{The distinction between two scalings.}
+For a cover of degree $r$, the degree of the pulled test flag
+before multiplying its heights is $r\deg A$, by
+\eqref{eq:base} and the new denominator. The norm is unchanged.
+The output in \eqref{eq:cover} has an additional factor $r$ in
+its heights. Its degree and squared norm are therefore both
+multiplied by $r^2$. Simultaneous scaling of all input weights
+at fixed points need not keep the parameter labels fixed even
+for the Frobenius cover. This distinction is essential in the
+translation calculation of \wpaper{34}{Corollary 26 of the
+preceding paper}.
+
+\Needspace{8\baselineskip}
+\ntitle{Local contact and global section loss}\label{sec:contact}
+
+Fix a test module $A$ at a denominator aligned with all the inputs.
+At a mark $s$ let $J_{M_s}(A)$ be its space of jets at the
+chosen lift in a coordinate vanishing there. We use the
+coefficient conditions \eqref{eq:first} on this jet, as
+specified by \eqref{eq:E}. Write $Q_s(X_s;A)$ for the rank
+lost in imposing those conditions on $J_{M_s}(A)$. Define
+\begin{equation}\label{eq:L}
+       L_s(X_s;A)=
+                 \frac{M_s\rho(A)-Q_s(X_s;A)}{L}.
+\end{equation}
+This is the contribution of the single layer $A$ of height one.
+For a rational flag $A$ integrate the contributions of $A^a$
+in $a>0$. We refer to $L_s$ as local contact or local parabolic
+degree. Both definitions use actual jets of sections, which can
+be stricter than solving the defining equations only modulo the
+last power of the local parameter.
+
+\begin{lemma}[The loss formula]\label{lem:local}
+For a single layer $A$, put $N=A\cap\calE$. For all sufficiently
+large $r$,
+\begin{equation}\label{eq:Euler}
+      h_N(r)=r\rho(A)-e(A)-\sum_s Q_s(X_s;A).
+\end{equation}
+The contacts \eqref{eq:L} are independent of upper bounds and
+denominator. They are nonnegative and satisfy
+\begin{equation}\label{eq:fib}
+ L_s(X_s;A)\le \pair{X_s}{A(s)},\qquad
+                  L_s(X_s;\calV)=\mass X_s ,
+\end{equation}
+where a single subobject in a pairing denotes the flag of
+height one. The inequality holds also for flags.
+For a constant flag $A$ it is an equality.
+\end{lemma}
+\begin{proof}
+Choose an affine chart containing all marks. For any one of
+them, the jets of $A$ are generated by the bounded pieces of
+$A$ and their first $M_s$ shifts in the local parameter.
+To prescribe jets of such sections independently, multiply by
+scalar polynomials that equal one modulo the corresponding
+marked power and zero modulo the others. Their degrees may be
+taken less than $M$. A common upper bound on the degrees now
+suffices for the map to the product of jet images to be onto.
+The conditions are independent in that product, proving
+\eqref{eq:Euler}.
+
+For a single mark, raising the upper bound by $h$ multiplies
+$N$ by $\ell_s^h$ by saturation of $A$ and the rule following
+Lemma~\ref{lem:crt}. Thus the loss increases by $h\rho(A)$.
+This leaves \eqref{eq:L} unchanged. When the denominator is
+multiplied by $q$, \eqref{eq:slot} for $A$ and for the
+intersection at one mark shows that the loss is multiplied by
+$q$. Here the identification of the new conditions was proved
+in Theorem~\ref{th:cover}. For a projective change of parameter
+the corresponding argument with a degree-one map on the
+residue line gives invariance with the marked point moved
+as well. More generally the sum of the contributions above a
+single mark under a cover of degree $r$ is $r$ times the
+original contribution, before scaling the heights of $A$.
+
+To see \eqref{eq:fib} and the meaning of contact, denote by
+$J_A(b;X_s)$ the possible initial terms at the mark of sections
+$\sum v_i u^i$ of $A$ satisfying
+\[
+                        v_i\in X_s^{b-i/L}\qquad(i\ge0).
+\]
+Here $u$ is the ordinary local coordinate in the lifted chart.
+Only orders $i<Lb$ impose a condition. At index $j$ in the
+allowed jet, set all earlier coefficients to zero and divide
+by $u^j$. Saturation shows that the resulting initial terms
+form precisely $J_A((M_s-j)/L;X_s)$. Therefore
+\begin{align}
+ L_s(X_s;A)&=\frac1L\sum_{j=0}^{M_s-1}
+         \lambda\big(J_A((M_s-j)/L;X_s)\big)\nonumber\\
+     &=\int_0^\infty \lambda\big(J_A(b;X_s)\big)\dd b.
+                                                   \label{eq:jets}
+\end{align}
+The last equality uses constancy on each interval
+$((i-1)/L,i/L]$. The initial term lies in
+$A(s)\cap X_s^b$, proving the inequality. A constant submodule
+allows all such terms by a constant lift. This also proves
+the mass identity for $\calV$.
+\end{proof}
+
+After a change of centre, \eqref{eq:jets} can be computed instead
+in the true chart \eqref{eq:shift} with denominator $LP$.
+This follows from the one-mark comparison of total losses in
+the proof. The two lists of ranks as functions of $b$ need not
+agree term by term. At zero in the original chart no change
+of variable is needed. At infinity reverse the homogeneous
+forms. For a test with nonintegral grid heights we shall take
+limits after proving the continuity estimate below.
+
+\paragraph{The degree as a functional.}
+For a rational flag $A$ put
+\[
+                \Phi_X(A)=\sum_{s\in S}L_s(X_s;A)-\deg A.
+\]
+At a single layer its value is
+\begin{equation}\label{eq:Phi}
+              L\Phi_X(A)=M\rho(A)-e(A)-\sum_s Q_s(X_s;A).
+\end{equation}
+Thus the entire price paid against the formal maximum
+$M\rho(A)/L$ is the eventual coefficient deficit of the
+\emph{constrained} polynomial sections divided by $L$.
+
+\Needspace{8\baselineskip}
+\ntitle{The variational principle}\label{sec:gradient}
+
+We now prove the maximizing statement of
+Theorem~\ref{th:result} for finite input flags with heights
+in $\Z[1/p]$. Test flags may have arbitrary finite real heights.
+Tests at another denominator are brought to a common denominator
+by Theorem~\ref{th:cover}.
+
+\begin{theorem}[Gradient of parabolic degree]\label{th:gradient}
+For every rational flag $A$,
+\begin{equation}\label{eq:grad}
+        \Phi_X(A)\le\pair{A}{H_X},\qquad
+                       \Phi_X(H_X)=\norm{H_X}^2 .
+\end{equation}
+In particular
+\begin{equation}\label{eq:gap}
+       2\Phi_X(A)-\norm A^2
+               \le \norm{H_X}^2-d(A,H_X)^2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+It suffices first to bound the contribution of one test layer
+$A$ of height one. Set $N=A\cap\calE$. At each unmarked point
+evaluation on $N_k$ has kernel $\ell_t N_{k-1}$ by the division
+argument for each of $A$ and $\calE$. Its image ranks
+$h_N(k+1)-h_N(k)$ increase with $k$ and are independent of the
+unmarked point. By \eqref{eq:Euler} they eventually equal
+$\rho(A)$. Thus the deficit at $M$ is at most the eventual
+deficit. Furthermore each image lies in $A(t)\cap C_k(t)$,
+by \eqref{eq:ev}. Average the latter ranks over arbitrarily
+many unmarked points using \eqref{eq:average}. The two estimates
+give the whole inequality
+\begin{equation}\label{eq:key}
+    L\Phi_X(A)\le h_N(M)
+           \le \sum_{k=0}^{M-1}\rho(A\cap C_k)
+           =L\pair{A}{H_X}.
+\end{equation}
+In particular we did not have to find an unmarked point at
+which all the intersection ranks are generic.
+
+For $A=C_j$ with $0\le j<M$, the constrained module is precisely
+$\calN_j$ by \eqref{eq:colon}. Its increments are
+$b_{\min(k,j)}$ for all $k\ge0$, by \eqref{eq:linear} and
+agreement with $\calE$ in degrees below $j$. Since the $C_k$
+are nested, these are exactly $\rho(C_k\cap C_j)$.
+The increments have stabilized by $j$. Both inequalities
+in \eqref{eq:key} are consequently equalities for every
+positive layer of $H_X$. Integrating proves \eqref{eq:grad},
+including the case of the zero flag. Equation~\eqref{eq:gap}
+is the distance formula.
+\end{proof}
+
+The proof explains why the section filtration is forced by its
+degree. Reading the allowed values of successive sections gives
+an upper bound for every competitor. Saturation then gives a
+moving submodule for each of these values, attaining all the
+bounds at once. In particular a separate hypothesis that the
+generic submodules admit a common basis would be unnecessary.
+
+\begin{corollary}[A formula using only the section ranks]\label{cor:energy}
+For the same inputs,
+\[
+   \norm{H_X}^2=\frac{1}{L^2}
+       \sum_{k=0}^{M-1}(2(M-k)-1)b_k
+    =\frac{1}{L^2}\left(\lambda(S_{M-1})
+                  +2\sum_{k=0}^{M-2}\lambda(S_k)\right).
+\]
+An empty sum is zero.
+\end{corollary}
+\begin{proof}
+Integrate $2a$ over each interval of width $1/L$ in
+\eqref{eq:output}, then sum by parts using Lemma~\ref{lem:crt}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A sharp estimate for changing two flags}\label{sec:variation}
+
+We prove the continuity needed for real weights. A useful feature
+is that the same proof controls the interaction of simultaneous
+changes of the test and the local input. We keep the two
+directions of change separate, following a suggestion in the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/57518310d1e31def64f4f0a9ca0acde257bacd02/mailbox/AP-007-34x8j15-intrinsic-cover-review.md}{independent
+review by Euler's team}.
+
+Fix a point $s$, and write $\leg(X;A)=L_s(X;A)$.
+For two local flags $X,Y$ put
+\[
+          Z_\theta=X\wedge(Y\sh\theta)\qquad(\theta\ge0).
+\]
+For now $X,Y$ are finite flags with heights in $\Z[1/p]$ and
+$A,B$ are rational flags.
+
+\begin{lemma}[One increment]\label{lem:increment}
+Take a mesh $\epsilon>0$ in $\Z[1/p]$ and an integer $i\ge0$.
+On a single layer $A$ put
+\[
+     D_i(A)=\leg(Z_{(i+1)\epsilon};A)-\leg(Z_{i\epsilon};A).
+\]
+This is a nonnegative increasing function of $A$, bounded
+by $D_i(\calV)$. For any two layers,
+\begin{equation}\label{eq:local-one}
+   D_i(A)-D_i(B)
+       \le \epsilon\big(\rho(A)-\rho(A\cap B)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose one aligned denominator and one common upper bound for
+the three local flags
+\[
+       Z=Z_{i\epsilon}\le Z'=Z_{(i+1)\epsilon}
+                         \le Z''=Z\sh\epsilon .
+\]
+Denote the corresponding one-point section modules by
+$E\subset E'\subset E''$. In high degree, $L D_i(A)$ is the
+rank increment from $A\cap E$ to $A\cap E'$ in that degree,
+by \eqref{eq:Euler}. This increment is nonnegative and increases
+with $A$, since it is the rank of the image in $E'/E$.
+
+Put $C=A\cap B$. Work degree by degree with these increments,
+without assuming bounded generation of $C$. Subtracting the
+increment on $B$ costs at least the increment on $C$.
+The difference of the increments on $A$ and $C$ can only
+increase if $E'$ is enlarged to $E''$. Indeed the additional
+increment from $E'$ to $E''$ is itself monotone in the test.
+For the last comparison we have the exact identity
+$E=\ell_s^{L\epsilon}E''$ by \eqref{eq:E}. Thus for $U=A,C$
+the increment in degree $r-1$ from $E$ to $E''$ on $U$ is
+\[
+              h_{U\cap E''}(r)-h_{U\cap E''}(r-L\epsilon),
+\]
+since $U$ is saturated. The successive increments of
+$h_{U\cap E''}$ tend to $\rho(U)$. Indeed they are increasing
+by evaluation away from $s$, and imposing the one-point condition
+costs bounded rank uniformly in $r$, even on $C$, since there
+are only finitely many jet coefficients. Take limits and divide
+by $L$ to obtain \eqref{eq:local-one}.
+\end{proof}
+
+\begin{theorem}[Four-term comparison]\label{th:four}
+Set
+\[
+ \Delta=\leg(X;A)-\leg(Y;A)-\leg(X;B)+\leg(Y;B).
+\]
+Write $a=d_+(X,Y)$, $b=d_+(Y,X)$, $c=d_+(A,B)$ and
+$e=d_+(B,A)$. Then
+\begin{equation}\label{eq:four}
+             -ae-bc\le\Delta\le ac+be,\qquad
+                   |\Delta|\le d(X,Y)d(A,B).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First replace $Y$ in the difference of the first two terms
+and in the last two by $X\wedge Y$. Call the result $\Delta_+$.
+We have $Z_0=X\wedge Y$ and $Z_\theta=X$ for large $\theta$.
+Sum the increments of Lemma~\ref{lem:increment} to obtain
+\[
+         \Delta_+=\sum_i\int_0^\infty
+                      (D_i(A^u)-D_i(B^u))\dd u .
+\]
+Choose $t>0$. Replacing $B^u$ by $B^{u-ti\epsilon}$ in the
+integrand lowers the integral by exactly
+$ti\epsilon D_i(\calV)$, since nonpositive steps are full.
+Use \eqref{eq:local-one} after this replacement. With
+\[
+       F(v)=\int_0^\infty
+        \big(\rho(A^u)-\rho(A^u\cap B^{u-v})\big)\dd u
+\]
+we get
+\[
+       \Delta_+\le \epsilon\sum_{i\ge0}F(ti\epsilon)
+                    +t\sum_{i\ge0}i\epsilon D_i(\calV).
+\]
+Here the first sum can be extended by nonnegative terms until
+$F$ vanishes. The first term tends to $c^2/(2t)$ by
+\eqref{eq:one-sided}. For the second, put
+$G(v)=\mass X-\mass(X\wedge(Y\sh v))$.
+By \eqref{eq:fib},
+$D_i(\calV)=G(i\epsilon)-G((i+1)\epsilon)$. Summation by
+parts therefore gives $t\epsilon\sum_{i\ge1}G(i\epsilon)$,
+which tends to $ta^2/2$. Both limits are ordinary Riemann sums
+of bounded decreasing functions of bounded support, with
+$\epsilon$ tending to zero through powers of $1/p$.
+Taking the infimum in $t$ gives $\Delta_+\le ac$, including
+when one factor is zero.
+
+Interchange $X,Y$ and $A,B$ simultaneously to bound the remaining
+part by $be$. Interchange just $A,B$ for the lower bound.
+The final estimate follows from Cauchy--Schwarz and
+Lemma~\ref{lem:metric}. For constant scalar flags on one module
+the last constant is attained.
+\end{proof}
+
+Taking one or both of the comparison arguments zero shows that
+contact is continuous, with Lipschitz constant in each argument
+at most the norm of the other. In particular the directed estimate
+also gives a direct proof of the corresponding estimate for
+pairings by taking constant tests.
+
+\begin{corollary}[Contraction and second-order response]\label{cor:contract}
+For two input lists on the same marks, put
+$r=\sum_s d(X_s,Y_s)$. Extra zero marks are allowed. Then
+\begin{align}
+  d(H_X,H_Y)&\le r,\qquad
+            d(H_X(t),H_Y(t))\le r ,\label{eq:contract}\\
+ 0&\le \norm{H_X}^2-\norm{H_Y}^2-
+       2\sum_s\big(L_s(X_s;H_Y)-L_s(Y_s;H_Y)\big)\le r^2 .
+                                                    \label{eq:second}
+\end{align}
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:grad} to each output against the other list and
+subtract the cross terms from the two equalities. The degrees
+cancel, giving
+\[
+ d(H_X,H_Y)^2\le
+    (\Phi_X-\Phi_Y)(H_X)-(\Phi_X-\Phi_Y)(H_Y)
+                     \le r\,d(H_X,H_Y).
+\]
+Use Proposition~\ref{prop:spec} for the fibres. The expression
+in \eqref{eq:second} is the loss when using $H_Y$ in place
+of the maximizer for $X$, hence nonnegative. By the four-term
+estimate and the loss of using $H_X$ for $Y$ in \eqref{eq:gap},
+it is at most $2r\,d(H_X,H_Y)-d(H_X,H_Y)^2\le r^2$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Real heights and completions}\label{sec:real}
+
+The local space will now be the metric completion of the finite
+flags on $V$. The space of moving flags will be the metric
+completion of the rational flags over all denominators.
+A bounded decreasing family of represented steps continuous
+from the left in rank gives a point of the local completion,
+by rounding the heights. More precisely at positive level $a$
+use the original step at the least multiple of the mesh
+greater than or equal to $a$. Comparing on common refinements
+gives the rounding bound of Section~\ref{sec:metric}.
+Thus the flags on grids $\Z[1/p]$ are dense.
+For a general rank system, the use of the completion is
+intentional.
+
+\begin{example}[A limit need not be represented]\label{ex:limit}
+In the summably weighted example take a countable sum of
+one-dimensional $K$-spaces with weights $2^{-i}$, $i\ge1$.
+Allow in a fixed power just the coordinatewise subspaces which
+are eventually constant as subspaces of the corresponding power
+of $K$. This is closed under the required finite operations.
+At two points give component $i$ the respective heights
+\[
+               2+\frac1i,\qquad 2-\frac1i+\frac{(-1)^i}{2i}.
+\]
+Each step of either input is represented. The answer on that
+component has the sum of the two heights, by the scalar shift
+law. The closed step at four selects exactly the even components,
+outside the specified system. The answer exists in the metric
+completion. This example is from the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/57518310d1e31def64f4f0a9ca0acde257bacd02/mailbox/AP-007-34x8j15-intrinsic-cover-review.md}{review of the section construction}.
+\end{example}
+
+\begin{lemma}[Extension of degree]\label{lem:lsc}
+The degree \eqref{eq:degree} is lower semicontinuous on the
+space of rational flags with its generic distance. On the
+completion use
+\[
+ \deg A=\inf_{A_i\to A}\liminf_i \deg A_i ,
+\]
+where the $A_i$ are rational. This agrees with the original
+degree and is lower semicontinuous, with infinity allowed.
+\end{lemma}
+\begin{proof}
+First consider one layer $U$ at a fixed denominator $L$.
+A potential difficulty is that approximating layers can require
+larger and larger denominators. We prove a uniform estimate
+that also handles this case.
+
+Let $b$ be a bound in \eqref{eq:test} for $U$, and choose an
+integer $r>b$. For another test module $W$ pass to a common
+denominator $qL$. Write $U'$ and $W'$ for the resulting modules.
+A degree $qr-1$ form in $U'$ is recognized by its values at
+$q(r+b)$ distinct lifted residue points, by the proof of
+Lemma~\ref{lem:free} with interpolation bound $qb$. The bound
+on generators can also be taken to be $qb$ since the substituted
+generators have degrees at most $qb$. If $W'$ has a form in
+that degree with values in $U'$ at those points, it belongs to
+$U'$. The rank removed by imposing these conditions on $W'$
+is at most $q(r+b)\,\delta_{\rm gen}(U,W)$, where
+\[
+    \delta_{\rm gen}(U,W)=\rho(U)+\rho(W)-2\rho(U\cap W)
+\]
+is computed at the common denominator. Indeed each fibre rank
+loss is at most this number by \eqref{eq:average}. Hence
+\[
+  h_{W'}(qr)\le qh_U(r)+q(r+b)\,\delta_{\rm gen}(U,W).
+\]
+Using $\lvert\rho(U)-\rho(W)\rvert\le\delta_{\rm gen}(U,W)$
+and the monotone deficits in \eqref{eq:defect} gives
+\[
+       \frac{e(W')}{qL}\ge\frac{e(U)}L
+               -\frac{2r+b}{L}\,\delta_{\rm gen}(U,W).
+\]
+This proves lower semicontinuity for layers across all
+denominators.
+
+Now apply \eqref{eq:mass-distance} to a convergent sequence of
+rational flags with a rational limit. Along a subsequence
+realizing the lower limit of the degrees we can pass to a
+further subsequence with summable integrated step distances
+to the limit. The step distances then tend to zero at almost
+every height. The layer estimate and Fatou's lemma prove the
+assertion for flags. Finally the displayed extension equals the
+limit of the infima over shrinking balls intersected with the
+dense set of rational flags. This gives both assertions on
+the completion.
+\end{proof}
+
+All pairings extend continuously by the distance formula.
+Likewise \eqref{eq:four} gives the continuous extension of
+local contact, and \eqref{eq:contract} gives the output $H_X$
+and every fibre. The directed distances extend too. For example
+the inequality
+\[
+ d_+(X,Z)\le d_+(X,Y)+d_+(Y,Z)
+\]
+follows by the refinement in Lemma~\ref{lem:metric}, using
+$(a-b)_+\le(a-c)_++(c-b)_+$ and the fact that increasing
+the ranks of pairwise intersections decreases each directed
+distance. Average this inequality in root mean square for
+rational flags.
+
+\begin{theorem}[The completed operation]\label{th:complete}
+Equations \eqref{eq:grad}--\eqref{eq:gap} hold for the two
+completions just specified, with $\Phi_X(A)=-\infty$ at infinite
+degree. The answer is the unique maximizer and has finite
+degree. If $X_i\to X$ on a fixed list of marks, then
+$\deg H_{X_i}\to\deg H_X$. The comparison
+\eqref{eq:contract}, the second-order estimate
+\eqref{eq:second} and the cover law \eqref{eq:cover} continue
+to hold.
+\end{theorem}
+\begin{proof}
+First pass to limits of the inputs in the upper inequality
+of \eqref{eq:grad}, keeping the test rational. Then approximate a
+finite-degree test by rational ones realizing the infimum in
+Lemma~\ref{lem:lsc}, using a diagonal sequence. This gives the
+upper bound on the completion. For the output itself choose grid
+inputs $X_i\to X$. Equality on the grid gives
+\[
+    \lim_i\deg H_{X_i}
+           =\sum_s L_s(X_s;H_X)-\norm{H_X}^2 .
+\]
+Lower semicontinuity bounds $\deg H_X$ from above by this
+quantity, and the just proved upper inequality of
+\eqref{eq:grad} gives the reverse. Thus equality holds.
+The distance gap gives uniqueness. The same degree identity now
+gives continuity of degree along arbitrary convergent inputs.
+All metric estimates pass to the limit. Pullback on rational
+flags preserves distance before scaling heights, by
+Lemma~\ref{lem:free}, so it too extends by continuity.
+\end{proof}
+
+\paragraph{Finite-length coefficients require no extra points.}
+For a module of finite length with all submodules represented and
+rank equal to length the flag metric is already complete. The same
+holds for rational flags in the ordinary case. Indeed take a
+Cauchy subsequence with summable distances. By
+\eqref{eq:mass-distance}, at almost every height the step
+distances of successive terms are summable. Those distances are
+integers, so the steps are eventually constant there. In the
+rational case we use the common module over \eqref{eq:limit}.
+The resulting steps form a chain of at most $\lenr V+1$
+distinct submodules. They vanish above a common bound since
+the norms are bounded and nonzero lengths are at least one.
+Taking left limits defines a finite flag. The pair formula and
+bounded convergence give convergence in distance to that flag.
+It descends to one finite denominator by Section~\ref{sec:generic}.
+This proves Theorem~\ref{th:result}. The argument gives no
+uniform denominator bound for arbitrary real inputs.
+
+\Needspace{8\baselineskip}
+\ntitle{Taylor coefficients of the output}\label{sec:tay}
+
+Write $q=|S|$, $h=\max(q-2,0)$ and $E(X)=\norm{H_X}^2$.
+We now estimate contact with the answer at \emph{any} point
+$t$, even an original mark. We can only adjoin a new flag at
+$t$ when $t\notin S$. In that case denote the enlarged list by
+$(X,Z@t)$.
+
+\begin{theorem}[Contact and first variation]\label{th:full}
+Put $A=H_X$. For each local flag $Z$ and each $t$ one has
+\begin{equation}\label{eq:unif}
+ 0\le\pair{Z}{A(t)}-L_t(Z;A)\le \tfrac h2\norm Z^2.
+\end{equation}
+For $Z=cA(t)$, $c\ge0$, there is no loss whenever $ch\le1$.
+
+At any new point $t$,
+\begin{align}
+ -h\norm Z^2
+  &\le E(X,Z@t)-E(X)-2\pair{Z}{A(t)}
+                                 \le\norm Z^2 ,\label{eq:var}\\
+ H_{(X,cA(t)@t)}&=(1+c)A\qquad(ch\le1).
+                                                 \label{eq:full}
+\end{align}
+All assertions apply to the completions of
+Section~\ref{sec:real}. The constants in \eqref{eq:unif}
+and \eqref{eq:var}, and the universal range for full contact,
+are optimal.
+\end{theorem}
+
+In particular the right derivative of $E(X,zZ@t)$ at $z=0$
+is $2\pair{Z}{A(t)}$. The quadratic error is uniform in
+the coefficient module, the positions of the points, the input
+heights and the precision. Formula \eqref{eq:shift}
+and Lemma~\ref{lem:local} allow the same loss of contact to
+be computed after translating the original parameter by $t$.
+
+\begin{proof}
+Use first grid inputs, with a common aligned denominator $L$.
+A one-point input gives the constant flag with the prescribed
+heights. Indeed taking that point at zero, \eqref{eq:first}
+allows the largest step at the highest power $T^k$, and the
+primitive factor $T^k$ disappears on saturation. The empty
+list also gives a constant flag. For the derivative argument
+assume $q\ge2$ and choose a mark other than $t$ as infinity
+using Theorem~\ref{th:cover}. Write $T$ for the lifted affine
+coordinate, $t_*$ for the lift of $t$, and $Q$ for the monic
+product of the $q-1$ finite marked linear factors, each used once.
+
+The Hasse derivative $\partial^{[j]} f$ is the coefficient of
+$u^j$ in $f(T+u)$. The binomial theorem gives
+\begin{equation}\label{eq:hasse}
+          Q^j\partial^{[j]} S_k\subset S_{k+hj}.
+\end{equation}
+At each finite mark the derivative lowers a monomial order by
+$j$ or kills the monomial, and the factor restores the order.
+At infinity, counting coefficients from the top, the derivative
+from degree bound $k$ to $k-j$ acts on coefficient $i$ by
+$\binom{k-i}j$. Multiplication by $Q^j$ with its full degree
+bound preserves all the conditions, since earlier coefficients
+are allowed in later positions.
+
+In the dehomogenized modules we claim
+\begin{equation}\label{eq:dh}
+                   \partial^{[j]} C_k\subset C_{k+hj}.
+\end{equation}
+By the product rule and primitive saturation \eqref{eq:hasse}
+gives this inclusion on $\calN_k$. For $f\in C_k$ take a
+primitive polynomial $g$ with $gf\in\calN_k$. Expanding
+$\partial^{[j]}(gf)$ and applying the claim inductively at
+smaller indices gives $g\partial^{[j]} f\in C_{k+hj}$.
+Remove $g$ by saturation. This proof includes the case where
+$g$ or $Q$ vanishes at $t_*$. Division is done on sections
+before evaluation. Equivalently a coefficient of order $j$
+at $t_*$ of a section of $A^a$ lies in $A(t)^{a-hj/L}$.
+
+Consider $a,b>0$ and take $v\in Z^b\cap A(t)^{a+hb}$.
+Lift it to a polynomial $f$ in the affine module of $A^{a+hb}$.
+Each term of
+\[
+           \sum_{0\le j<Lb}(t_*-T)^j\partial^{[j]}f(T)
+\]
+belongs to the affine module of $A^a$, by \eqref{eq:dh}.
+This sum agrees with the constant $f(t_*)=v$ modulo
+$(T-t_*)^{\lceil Lb\rceil}$ by the Taylor formula. It is
+therefore a permitted lift in \eqref{eq:jets}. The loss of
+rank compared with $Z^b\cap A(t)^a$, integrated in $a>0$, is
+at most $hb\lambda(Z^b)$. Integrate also in $b$ to obtain
+\eqref{eq:unif}.
+
+Now take $c>0$ in $\Z[1/p]$ and refine the grid in advance
+so that the heights of $cA(t)$ are aligned too. For
+$v\in A(t)^a\cap A(t)^{b/c}$ take a section of
+$A^{\max(a,b/c)}$ giving that value. By \eqref{eq:dh} its
+order-$j$ coefficient lies in $A(t)^{b/c-hj/L}$, hence in
+$(cA(t))^{b-j/L}$ if $ch\le1$. This gives full contact.
+In both arguments it is the \emph{integrated} ordinary jet test
+that transfers under a change of centre. There is no need to
+identify individual ordinary and translated Taylor coefficients.
+
+These assertions extend by \eqref{eq:four} and
+\eqref{eq:contract} to the completions, approximating $c$
+from below when necessary. The lower estimate in
+\eqref{eq:var} follows by using $A$ as a competitor in the
+enlarged problem. Its upper estimate follows from
+\eqref{eq:second} and \eqref{eq:fib}. If there is full contact
+with $cA(t)$, write $A'$ for the enlarged answer. Then
+\[
+  \pair{A}{A'}\ge (1+c)\norm A^2,\qquad
+                  d(A,A')\le c\norm A
+\]
+by \eqref{eq:grad} and \eqref{eq:contract}. Expanding
+$d(A',(1+c)A)^2$ gives zero. Conversely such scaling forces
+full contact, by equality in \eqref{eq:grad} for $A'$ and
+homogeneity of $\Phi$ in its test heights. The case $c=0$ is
+immediate. We prove sharpness in Section~\ref{sec:sharp}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Varying a weight at an existing mark}\label{sec:tangent}
+
+At a new point Theorem~\ref{th:full} reads the derivative from
+the ordinary fibre. At an existing point the answer involves
+several coefficients at once. We compute them in this section.
+
+\paragraph{Interpolation in the input heights.}
+Put the given point at zero. Fix a rational test $A$ at a
+denominator $L$. For a finite local chain with heights
+$a=(a_1,\ldots,a_v)$ let $X(a)$ be the resulting flag. Ties
+are allowed. Then
+\begin{equation}\label{eq:round}
+  L_0(X(a);A)=
+    \int_0^1 L_0\left(
+       X\left(\left(\frac{\lfloor La_i+\theta\rfloor}{L}\right)_i
+                        \right);A\right)\dd\theta .
+\end{equation}
+All heights are rounded with the same $\theta$. In particular
+on bounded sets the contact is affine on the pieces cut out
+by the hyperplanes where $La_i$ or $L(a_i-a_j)$ is integral.
+
+To prove this take first $a_i$ on a finer grid with denominator
+$rL$, $r$ a power of $p$. At zero the calculation of contact
+can be made even without the factor $P$ of alignment. Indeed
+the local linear factor is the variable itself and increasing
+the denominator by a power of $p$ works exactly in
+\eqref{eq:modification}, for every exponent. Choose a bound
+$M_0/L$ for the heights, with $M_0$ integral. On substitution
+$T=v^r$ jet coefficients in different exponent classes
+$rj+i$, $0\le i<r$, are independent, by the free decomposition
+for this substitution. In class $i$ the requirement is
+membership in the step of height
+$(M_0-j-i/r)/L$ of the original flag. This is precisely
+the step at $(M_0-j)/L$ for the rounded list with
+$\theta=i/r$. The ranks add over the classes. The resulting
+average is \eqref{eq:round} since each integrand is constant
+on the half-open mesh intervals. Approximate real weights and
+use bounded convergence. On each stated piece the order of
+crossings of the floors is fixed and the lengths of the
+intervals between crossings are affine. This proves the claim.
+
+The common phase matters. As pointed out in the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2a702d153a1d291f25df1a59d8ecbe4c5a8b4c93/mailbox/AP-007-34x8j15-completion-and-tangent-review.md}{independent review},
+a moving line $(1,T)$ over a field, with $L=1$, has contact
+$\min(a_1,a_2+1)$ against the first axis at height $a_1$
+and its quotient at height $a_2$. The first coefficient in
+the second coordinate is forced by the initial term in the
+first. For heights $3/2,1/2$ common rounding gives $3/2$,
+whereas rounding the two independently gives $5/4$.
+
+\paragraph{The fibre of the modified module.}
+For a grid input list $X$ put $A=H_X$. After moving the mark
+to zero choose one aligned denominator $L$. At that mark write
+the distinct steps and heights as
+\[
+  0=U_0\subset U_1\subset\cdots\subset U_v=V,\qquad
+                  a_1>\cdots>a_v\ge0 .
+\]
+Let $j_i=M_0-La_i$, where $M_0$ now denotes the chosen integral
+upper index at zero. Dehomogenize on this chart and write
+$E_0$ for the local module of \eqref{eq:E}. The subscript
+here refers to the point zero. Taking coefficient
+$j_i$ modulo $U_{i-1}$ gives the isomorphism
+\begin{equation}\label{eq:modified}
+   E_0/T E_0\simeq D_1\oplus\cdots\oplus D_v,\qquad
+                    D_i=U_i/U_{i-1}.
+\end{equation}
+Indeed exactly those positions acquire a new allowed quotient.
+For a layer $A^a$ take the image $J^a$ of
+$A^a_{\rm aff}\cap E_0$ in \eqref{eq:modified}. It has rank
+$\rho(A^a)$. To see this, on bounded degrees the kernel
+consists of $T$ times the same intersection in degree bound
+one lower, by saturation of $A^a$. The rank of the image
+therefore stabilizes at $\rho(A^a)$ by \eqref{eq:Euler}
+for one point. These images are represented and increasing,
+so they stabilize as subobjects by faithfulness. Consequently
+the $J^a$ give a flag $J$ on the displayed sum, including
+the whole sum at height zero.
+
+On each $D_i$ choose an arbitrary finite flag $Z_i$ with
+nonnegative heights. Use the direct sum $Z=\bigoplus_i Z_i$.
+For small $\epsilon>0$ refine the original flag at zero by
+giving the successive layers of $Z_i$ the new heights
+$a_i+\epsilon z$, where $z$ denotes their old height in $Z_i$.
+Use inverse images in $U_i$ for the refined steps and keep
+all other marks fixed. Call the resulting list $X(\epsilon)$.
+Assume $\epsilon\max z\le1/L$ and small enough for adjacent
+distinct grades to remain separated.
+
+\begin{proposition}[Derivative at an old point]\label{prop:old}
+One has
+\begin{equation}\label{eq:old}
+  0\le E(X(\epsilon))-E(X)-2\epsilon\pair{Z}{J}
+                                 \le\epsilon^2\norm Z^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+After common rounding in \eqref{eq:round}, each refined height
+either stays at $a_i$ or increases by $1/L$. The part raised
+in \eqref{eq:modified} is
+$F=Z^{(1-\theta)/(L\epsilon)}$ for almost every $\theta$.
+Use upper index $M_0+1$ for the new condition. It gives
+exactly the inverse image of $F$ under \eqref{eq:modified}.
+Indeed the old coefficient requirement is preserved except
+at $j_i$, where the allowed step modulo $U_{i-1}$ is the
+part raised. The rank lost on the test layer $A^a$ is therefore
+$\rho(A^a)-\lambda(J^a\cap F)$. This can be computed in
+any sufficiently high degree. By \eqref{eq:Phi} the contact
+gain on that layer is $\lambda(J^a\cap F)/L$. Integrate in
+$a$ and $\theta$. The change of variable
+$z=(1-\theta)/(L\epsilon)$ gives precisely
+$\epsilon\pair{Z}{J}$. Now apply \eqref{eq:second}, since
+the distance of the two inputs is $\epsilon\norm Z$ by their
+common refined chain.
+\end{proof}
+
+For the variation raising a specified group $F$ of whole
+grades, let $F'$ be its direct complement in \eqref{eq:modified}.
+The right derivative of $E/2$ is $\pair{\one_F}{J}$.
+When those heights may also be decreased, the left derivative is
+$\mass J-\pair{\one_{F'}}{J}$. Indeed raising the complement
+by $\epsilon$ has the effect of decreasing the chosen group
+and then shifting everything by $\epsilon$. Apply the shift
+and mass laws.
+
+In the first-page example, at zero the modified high line has
+coordinates $(1,1)$, read from $(1,T)$ in orders zero and one.
+The ordinary fibre has the first axis as its high line.
+For an increase of the first input height, the right and left
+derivatives of half the energy are respectively one and two.
+The ordinary fibre alone would miss this distinction.
+
+\Needspace{8\baselineskip}
+\ntitle{Exact sequences and the energy}\label{sec:exact}
+
+Consider a represented subobject $U\subset V$ and put
+$W=V/U$, with quotient map $\pi$. Use the convention of
+Section~\ref{sec:metric} for $W$ and the represented
+subobjects of $V$ contained in $U$ for the subobject problem. For a flag $Y$ let $Y|_U$ and $Y_W$ denote
+the flags with steps $Y^a\cap U$ and $\pi Y^a$.
+
+Both mass and squared norm add under restriction and quotient.
+For two flags the sum of the two resulting squared distances
+is at most their original squared distance. Indeed the images
+of intersections are contained in intersections of images.
+The same is true of the directed distances by
+\eqref{eq:one-sided}. These maps therefore extend to the
+completions. On the completion write $Y\le Z$ if
+$d_+(Y,Z)=0$. This recovers stepwise inclusion on finite flags.
+We only use inequalities obtained as limits of inclusions.
+In particular $\pair{Y}{Z}\ge\norm Y^2$ for $Y\le Z$, by
+the pair formula on the approximations. If in addition the
+two masses agree, the flags are equal. To see the last statement,
+truncate heights at a bound $c$ by replacing every height $a$
+by $\min(c,a)$. This map is contractive by the pair formula and
+tends to the identity by density. For ordered finite flags the
+squared distance after truncation is at most $c$ times the
+original mass difference, again by that formula. Pass to limits
+and then let $c$ tend to infinity.
+
+Apply the same two operations to the inputs at all marks.
+For the remainder of this section and the next put
+\[
+  A=H_X,\qquad I=H_{X|_U},\qquad B'=H_{X_W},\qquad
+  G=\norm I^2+\norm{B'}^2-\norm A^2 .
+\]
+We say the answers are exact at $t$ if
+$A(t)|_U=I(t)$ and $A(t)_W=B'(t)$. By functoriality
+\[
+       I(t)\le A(t)|_U,\qquad A(t)_W\le B'(t).
+\]
+For grid inputs the analogous inclusions hold on the polynomial
+modules in every layer. The discrepancy at a point can be
+measured by a single number
+\begin{equation}\label{eq:mu}
+ \mu_t=\mass(A(t)|_U)-\mass I
+       =\mass B'-\mass(A(t)_W)\ \ge0 .
+\end{equation}
+The equality follows from \eqref{eq:mass}. Thus exactness is
+equivalent to $\mu_t=0$. The rank of $U$ is allowed to be zero.
+
+\begin{theorem}[Exactness away from the marks]\label{th:exact}
+One has $G\ge0$. At every unmarked point
+\begin{equation}\label{eq:G}
+                   \mu_t^2\le (h+1)\lambda(U)G .
+\end{equation}
+Consequently equality of energies $G=0$ is equivalent to
+exactness at all unmarked points. Exactness at any one point
+implies $G=0$. For $q\ge2$ the constant in \eqref{eq:G} is optimal.
+\end{theorem}
+\begin{proof}
+First use aligned heights and common upper bounds in the three
+problems. The map on sections in each degree has as kernel
+the sections in $U$, and its image lies among the sections
+in $W$. Apply Corollary~\ref{cor:energy}. This gives $G\ge0$,
+with equality precisely if the quotient sections lift in
+all degrees $0,\ldots,M-1$. They always lift in degrees at
+least $M-1$ by \eqref{eq:high} and additivity of lengths or
+ranks on the input steps. Nonnegativity passes to arbitrary
+limits.
+
+At an unmarked $t$ add $z\,\one_U$ with $z\ge0$, where
+$\one_U$ gives $U$ height one and its quotient height zero.
+This shifts $I$ by $z$ and leaves $B'$ unchanged. The shift law
+extends by continuity, or by the pair formula and approximation.
+Use nonnegativity of the new gap and the lower bound in
+\eqref{eq:var}. Since $\pair{\one_U}{A(t)}=\mass(A(t)|_U)$,
+\[
+            0\le G-2z\mu_t+(h+1)z^2\lambda(U).
+\]
+Optimize over $z$. If the answers are exact at even one
+point then their squared norms add there. Specialization
+preserves each norm. Sharpness is proved in
+Section~\ref{sec:sharp}.
+\end{proof}
+
+\begin{example}[Exact away from the marks only]\label{ex:swap}
+In the three-line example on the first page take $U$ to be
+the first axis. Then $I$ and $B'$ have scalar heights one
+and two, so $G=0$. At zero the moving line equals $U$.
+The restriction and quotient there have heights two and one
+instead. The degree of the moving flag is one and both
+separate flags are constant.
+\end{example}
+
+The example shows the role of the two global quantities.
+The energy counts the ranks of the spaces of sections with
+their point conditions still imposed. The degree measures
+the loss for sections of the moving submodules \emph{after}
+removing primitive factors. The next theorem explains why both
+are needed at a mark.
+
+\Needspace{8\baselineskip}
+\ntitle{The degree at an original mark}\label{sec:marked}
+
+For each $s\in S$ put
+\[
+  D_s=L_s(X_s;A)-L_s(X_s|_U;I)-L_s((X_s)_W;B').
+\]
+We allow the individual input to have unbounded heights in
+the completion. An upper bound $m_s$ on its heights means that
+truncating at $m_s$ fixes it. Write
+\[
+   F_s(z)=L_s(z\one_U;A)-z\,\mass I\qquad (z\ge0).
+\]
+
+\begin{theorem}[Exactness at the marks]\label{th:marked}
+Suppose $G=0$. Then
+\begin{align}
+  \deg A-\deg I-\deg B'&=\sum_{s\in S} D_s,
+                                                \label{eq:ds}\\
+  D_s&=\sup_{z\ge0}F_s(z)\ge0,\qquad
+                  \mu_s^2\le2h\lambda(U)D_s .  \label{eq:F}
+\end{align}
+If an upper bound $m_s$ is available then
+$D_s=F_s(m_s)\le m_s\mu_s$. In general $D_s=0$ if and only
+if the answers are exact at $s$. Thus exactness at \emph{every}
+point is equivalent to additivity of both energy and degree.
+The constants $2h$ and $1$ in the two local bounds cannot be
+improved for $q\ge3$.
+\end{theorem}
+
+We give the proof for all rank systems at once. The ingredient
+is a bound for polynomial kernels that only uses interpolation.
+In particular no finiteness of the set of coefficient generators
+in a fixed degree is required.
+
+\begin{lemma}[Comparing polynomial and jet kernels]\label{lem:localjets}
+For bounded inputs set $b=\sum_s m_s$, and take any
+$z_s\ge0$. There is no assumption on $G$. Then
+\begin{align}
+ D_s&\le F_s(m_s),                                    \label{eq:Djet}\\
+ \sum_s F_s(z_s)
+    &\le \deg A-\deg I-\deg B'
+                 +(2b+\sum_s z_s)\eta ,              \label{eq:alljet}\\
+ \eta&=\lim_{|T|\to\infty}|T|^{-1}\sum_{t\in T}\mu_t .\nonumber
+\end{align}
+The limit is over finite sets of distinct points. For arbitrary
+inputs $F_s$ is increasing in the weak sense and
+\begin{equation}\label{eq:tangent}
+ z\mu_s-\tfrac h2 z^2\lambda(U)\le F_s(z)\le z\mu_s .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Inequality \eqref{eq:tangent} is Theorem~\ref{th:full}.
+The mean limit exists by Proposition~\ref{prop:spec} applied
+to $A$ and the constant $\one_U$, and then by uniform
+approximation, using contraction at all points.
+
+First use grid inputs and grid numbers $m_s,z_s$. Take an
+aligned denominator $L$ as large as desired. Throughout this
+proof at a height $a>0$ denote the three polynomial layers
+by $A_a,I_a,B_a$ respectively. Define
+\[
+        C=A_a\cap\calV(U),\qquad I_a\subseteq C,
+                       \qquad \pi A_a\subseteq B_a .
+\]
+When a jet has length $J=Lz$ at $s$, write $j_s^J$ for
+taking that jet and set
+\[
+   g_s(J,a)=
+      \lambda\big(\ker(j_s^J(A_a)\longrightarrow j_s^J(B_a))\big)
+                                                -J\rho(I_a).
+\]
+The kernel contains the jets of $I_a$.
+Its rank is exactly the allowed rank of jets of $A_a$ for
+the condition $z\one_U$. Thus
+\begin{equation}\label{eq:jetex}
+               \int_{a>0}g_s(Lz,a)\dd a=L F_s(z).
+\end{equation}
+The excess is increasing with $J$, since multiplication by the
+local parameter injects the old kernel into the next and an
+additional rank $\rho(I_a)$ is available in the initial term
+from $I_a$. This argument for grid values extends by continuity.
+At $J=Lm_s$ the allowed jets for $X_s$ map into the allowed jets
+for $(X_s)_W$. In the kernel, intersection with $j_s^J(I_a)$
+gives exactly the jets allowed for $X_s|_U$ in that layer.
+Any additional rank is at most $g_s(J,a)$. Integrate and divide
+by $L$ to obtain \eqref{eq:Djet}.
+
+For the other direction put $J_s=Lz_s$ and choose
+\[
+                     r=Lb+\sum_s J_s+1.
+\]
+We compare the map of degree-$(r-1)$ sections of $A_a$ into
+$B_a$ with its maps on these jets. The latter are independent
+conditions on the target. In fact $B_a$ is generated in degrees
+at most $Lb$ by Proposition~\ref{prop:sat}. On a chart containing
+all the marks, express each desired jet using these generators,
+interpolating their scalar polynomial coefficients modulo
+the marked powers by polynomials of degree $<\sum_s J_s$.
+This proves surjectivity from the target piece to the product
+of its jets. It follows that
+\begin{equation}\label{eq:polyk}
+ h_{A_a}(r)-h_C(r)
+  \le h_{B_a}(r)-\sum_s
+      \big(g_s(J_s,a)+J_s(\rho(B_a)-\rho(A_a)+\rho(I_a))\big).
+\end{equation}
+The summands are precisely the ranks of the jet cokernels.
+
+To estimate the polynomial kernel impose membership in
+$I_a$ at $r+Lb$ distinct points on the forms counted by
+$h_C(r)$. These conditions suffice by \eqref{eq:test} and
+Proposition~\ref{prop:sat}, since the total upper bound for
+the subobject problem is $Lb$. The image of each evaluation
+on $C$ has rank at most $\rho(C)$ by the increasing increments
+in Lemma~\ref{lem:hilbert}. Thus
+\[
+             h_C(r)-h_{I_a}(r)
+                  \le(r+Lb)(\rho(C)-\rho(I_a)).
+\]
+Integrate this and \eqref{eq:polyk}. The integral of
+$\rho(C)-\rho(I_a)$ is $\eta$, by the mean formula.
+The integral of $\rho(A_a)-\rho(I_a)-\rho(B_a)$ vanishes by
+additivity of the input masses. The other three Hilbert functions
+are already linear, by \eqref{eq:defect}. Using
+\eqref{eq:degree} and \eqref{eq:jetex}, division by $L$ gives
+\eqref{eq:alljet} with an extra $\eta/L$ on the right.
+Let $L$ increase.
+
+For bounded completed inputs approximate by grid flags truncated
+at grid bounds approaching the specified ones from above. The
+approximations converge by contractivity of truncation and its
+continuity in the bound. All terms pass to limits by
+Theorem~\ref{th:complete}, the local estimate and continuity of
+$\eta$. The same approximation without fixed bounds proves
+monotonicity in $z$ for unrestricted inputs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:marked}]
+Equality in \eqref{eq:grad} gives for arbitrary inputs
+\[
+              \sum_s D_s=\deg A-\deg I-\deg B'-G.
+\]
+Suppose first that the inputs are bounded and $G=0$.
+Then $\eta=0$ by Theorem~\ref{th:exact}. By
+\eqref{eq:Djet} and \eqref{eq:alljet}, all inequalities must
+be equalities for $z_s=m_s$. The sum cannot increase further,
+so $D_s=\sup_z F_s(z)$ separately for every $s$.
+
+For arbitrary inputs with $G=0$, truncate all input heights at
+$c$ and append a subscript $c$ to the resulting quantities.
+Truncation commutes with restriction and quotient. The truncated
+problems need not have zero gap. Nevertheless
+\[
+        0\le \eta_c\le \mass I-\mass I_c=o(1/c).
+\]
+Indeed at each unmarked point the untruncated output is exact
+and the truncated one is smaller, by order. For the last estimate
+use the mass identity on the subobject problem and the scalar
+inequality $2c(a-c)_+\le a^2-\min(a,c)^2$. After integration
+the upper bound tends to zero by convergence of the truncated
+squared norms.
+
+Apply Lemma~\ref{lem:localjets} at all bounds $m_s=z_s=c$.
+It gives
+\[
+   0\le\sum_s(F_{s,c}(c)-D_{s,c})
+                   \le 3qc\,\eta_c+G_c\longrightarrow0 .
+\]
+Here $G_c\to G=0$ by continuity, and all the summands
+on the left are nonnegative. At any fixed $z$ use
+$F_{s,c}(z)\le F_{s,c}(c)$ for $c\ge z$ and pass to limits.
+This gives $F_s(z)\le D_s$. In the opposite direction
+\[
+        F_{s,c}(c)\le F_s(c)+c(\mass I-\mass I_c)
+\]
+by monotonicity of contact in the test. This monotonicity holds
+for nested layers by inclusion of the allowed jets, and for
+the limits here by ordered approximations. The last error
+tends to zero. This proves the supremum formula in \eqref{eq:F}.
+When just the individual input at $s$ is bounded, use
+\eqref{eq:Djet} on the truncated systems with that same
+individual bound, and then pass to limits.
+
+Finally optimize the left side of \eqref{eq:tangent}, with
+$z$ arbitrarily large if $h\lambda(U)=0$. The right side
+shows that $\mu_s=0$ forces $D_s=0$ even without a height bound.
+The converse follows from the quadratic inequality.
+Section~\ref{sec:sharp} proves sharpness.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One family giving all the constants}\label{sec:sharp}
+
+Here $n=1$, so $R=K$. We use tensor products that distinguish
+the individual slots. In particular the calculation works
+even when the number of slots is larger than $p$.
+
+Take $q=h+2\ge2$ points including infinity. In the plane write
+\[
+  f=(y,x),\qquad Q=\prod_{s\in S\smallsetminus\{\infty\}}(x-sy),
+      \qquad g=(0,Q),\qquad \Delta=yQ .
+\]
+Thus $\det(f,g)=\Delta$. Fix $m\ge1$. In the tensor product of
+$m$ copies of the plane use the subspace $V$ fixed by permutations
+of the slots. For a pair of vectors $v,w$, let $b_i(v,w)$ be
+the sum of the tensors having $w$ in $i$ slots and $v$ in the
+others, each distinct choice of slots used once. For a basis
+$v,w$ these give a basis of $V$ for $0\le i\le m$, since the
+coefficient of a fixed tensor in the product basis must be
+constant on its orbit.
+
+At $s$ choose $v_s$ spanning the value of $f$ there and $w_s$
+any complementary vector. Give $b_i(v_s,w_s)$ height $m-i$.
+This means taking at each level the span of the basis vectors
+of at least that height. The choice of complement is immaterial.
+
+\paragraph{The sections and the weights.}
+With $L=1$, the module $\calE$ is free over $K[x,y]$ on
+\[
+             b_i=b_i(f,g),\qquad
+             d_i=\deg b_i=m+hi,\qquad 0\le i\le m .
+\]
+Indeed, at the irreducible linear factor $\ell_s$ the two plane
+vectors $f,g$ are a basis over the localized ring of the lattice
+generated by $v_s,\ell_s w_s$. Membership follows from their
+values and the determinant is a unit times $\ell_s$. The induced
+basis on permutation invariants therefore spans the lattice
+with basis $\ell_s^i b_i(v_s,w_s)$, precisely \eqref{eq:E}
+there. At other irreducible factors $f,g$ form an ordinary
+basis. A rational function integral at every irreducible factor
+of $K[x,y]$ is a polynomial by unique factorization. Applying
+this to the coefficients of a form in the rational basis
+$b_i$ proves the assertion. This argument also verifies that
+the homogeneous coefficients have their required degrees.
+
+The heights of $A$ in this generic basis are
+\begin{equation}\label{eq:lami}
+                 \lambda_i=qm-d_i=(h+1)m-hi .
+\end{equation}
+For $h>0$ the layer through index $i$ is the saturation of the
+span of $b_0,\ldots,b_i$. At any point choose a local complement
+$w$ to $f$, trivializing the homogeneous factors in the local
+chart. The same layer has local basis $b_j(f,w)$, $0\le j\le i$.
+Indeed this is the same rational subspace, and the basis extends
+to an invertible local basis of the ambient module. Clearing a
+denominator nonzero at the point gives the same jets as actual
+sections, since its reciprocal can be replaced to any fixed
+order by a polynomial. For $h=0$ the whole flag is scalar.
+
+\paragraph{The contact loss.}
+Take any finite $t$, marked or unmarked, and
+$U$ the line spanned by $(1,t)^{\otimes m}$.
+In the local basis with $w=(0,1)$ its generator has coordinates
+$(t-T)^j$ in positions $0\le j\le m$. Consequently a lift in
+the layer through index $i<m$ can agree with that fixed line,
+with nonzero initial value, through orders $0,\ldots,J-1$
+exactly when $J\le i+1$. Necessity follows from the first
+missing coordinate, and sufficiency from truncating the basis
+expansion. The whole space has no restriction. Thus
+\begin{equation}\label{eq:sharploss}
+  \pair{z\one_U}{A(t)}-L_t(z\one_U;A)
+                   = h\sum_{j=1}^m (z-j)_+ .
+\end{equation}
+Indeed this holds for integer $z$ by the jet count, and for
+$z\in\Z[1/p]_{\ge0}$ the same proof at denominator $L$ uses
+orders $Lj$ in place of $j$, by the Frobenius identity.
+Pass to arbitrary $z$ by continuity. At $z=m$ the ratio to
+$z^2$ tends to $h/2$, as claimed in \eqref{eq:unif}.
+
+Already $m=1$ gives the sharp cutoff for proportional contact.
+At $t$ the heights are $h+1$ and one. For a test $cA(t)$
+the scalar part of height $c$ imposes no extra constraint on
+an initial term beyond membership in the layer. The line part
+has interval of length $ch$. On the moving line the loss is
+therefore $h(ch-1)_+$ by the same calculation, positive
+precisely beyond the claimed range.
+
+\paragraph{A line at a new point.}
+Suppose $t\notin S$ and put $a=ty-x$. The induced input on
+$U$ is zero, since its generator has nonzero last coordinate
+in every marked basis. In the basis $b_i$,
+\[
+   \Delta^m(1,t)^{\otimes m}
+                  =\sum_{i=0}^m Q^{m-i}a^i b_i .
+\]
+For a form with coefficients $c_i$ in that basis, use the
+following coordinates on the quotient $W$. Take the $m$ entries
+\begin{equation}\label{eq:quot}
+             a c_i-Q c_{i+1},\qquad 0\le i<m .
+\end{equation}
+They annihilate the displayed line and have full rank over
+the fraction field. The quotient sections are freely specified
+by these polynomials, with degrees $k-d_i+1$ for a section
+of degree $k$. To verify this, localize at any irreducible
+factor. The local quotient conditions are the images of the
+plane tensor conditions, since each allowed step projects onto
+its quotient step. As $a,Q$ are coprime, one of them is a unit,
+so the equations \eqref{eq:quot} can be solved successively
+in one direction or the other. The rational identification is
+therefore an isomorphism on these local lattices. Intersect
+over the irreducible factors as before. In particular a tuple
+of polynomial coordinates recovers a genuine polynomial in
+$W[x,y]$, with the prescribed local divisibilities.
+
+The quotient heights are $\lambda_i+1$ for $i<m$.
+Now $\mu_t=\lambda_0=(h+1)m$ and
+\[
+       G=\sum_{i<m}(2\lambda_i+1)-\lambda_m^2
+                           =(h+1)m(m+1).
+\]
+This gives sharpness in \eqref{eq:G} as $m$ tends to infinity.
+After adjoining $m\one_U$ at $t$, the new quotient sections
+have all coordinates in \eqref{eq:quot} divisible by $a^m$.
+They lift in every degree. Put $c_m=0$ and solve in decreasing
+order of $i$, dividing by $a$ once at each step. Inductively
+$c_i$ is divisible by $a^i$. Homogeneous degrees agree, with
+negative pieces zero. The resulting section obeys the new
+condition because its quotient vanishes to order $m$.
+Hence the new energy is $\norm{B'}^2+m^2$ by the proof of
+Theorem~\ref{th:exact}. The difference in the middle of
+\eqref{eq:var}, divided by $m^2$, is
+$-h+(h+1)/m$. Its upper constant is attained by scalar shifts.
+
+\paragraph{A line at an old point.}
+Instead let $t\in S$ be finite. The separate answer on $U$ is
+scalar of height $m$. Away from $t$, the moving flag restricts
+to that height on $U$ because the last coordinate is nonzero.
+Thus the restriction and then the quotient are exact at an
+unmarked point, by \eqref{eq:mu}. This proves $G=0$. At $t$
+we have $\mu_t=hm$ and by \eqref{eq:sharploss},
+\[
+               D_t=\sup_z F_t(z)= h\,m(m+1)/2.
+\]
+Letting $m$ tend to infinity proves sharpness of the lower
+bound on $D_t$ in \eqref{eq:F}. Taking $m=1$ gives sharpness
+of $D_t\le m\mu_t$.
+
+\Needspace{8\baselineskip}
+\ntitle{Tensor products on the given modules}\label{sec:tensor}
+
+Return to the ordinary case. Use $V=R^m$ and $W=R^l$.
+For submodules write $U*D$ for the image of
+$U\otimes_R D$ in $V\otimes_R W$. For two local flags use
+\[
+           (X*Y)^a=\sum_{\substack{b,c\ge0\\ b+c\ge a}}
+                                   X^b*Y^c .
+\]
+This is a finite sum of distinct submodules. We include
+height zero and apply the construction at every mark, with
+zero flags for missing inputs. At the generic point use the
+same definition over \eqref{eq:limit}.
+
+A flag on a free module is called split if all the successive
+quotients of its chain, including the quotient at height zero,
+are free. Equivalently a free basis gives the steps by taking
+subsets. Lift bases of the free quotients in sequence to see
+this. Freeness of each step is also sufficient. Indeed an
+injection of finite free modules over $R$ splits by elementary
+divisors, since each nonunit diagonal entry would have a
+nonzero kernel. The same holds over \eqref{eq:limit}.
+
+\begin{theorem}[Tensor criterion at one fibre]\label{th:tensor}
+Fix $t$, marked, unmarked or generic. For every partner $Y$,
+\begin{equation}\label{eq:tensor}
+           H_X(t)*H_Y(t)\ \le\ H_{X*Y}(t).
+\end{equation}
+Equality holds for every finite free partner with any finite
+list of marks if and only if $H_X(t)$ is split. For $n>1$
+one can test this by a single partner on $R$ carrying
+$pR$ at a sufficiently small positive height at just one point
+outside the input marks.
+\end{theorem}
+
+\begin{lemma}[Tensor mass]\label{lem:tm}
+For local flags on $V,W$,
+\[
+              \mass(X*Y)\le l\,\mass X+m\,\mass Y .
+\]
+Equality holds if one factor is split.
+\end{lemma}
+\begin{proof}
+Start with zero heights for $X$, when the mass is
+$m\,\mass Y$. Build up $X$ by raising initial segments of
+its chain, counting from the highest heights. When raising
+all the weights in a step $U$ by $\epsilon$, including an
+initial segment of a tie if necessary, only generators lying
+in $U*W$ can increase their assigned heights. Here one can
+keep the final chain with its repeated heights throughout
+the construction. The induced quotient flag modulo $U*W$
+is unchanged. On intersection with $U*W$ the flag increases
+by at most a shift by $\epsilon$, since each generator is
+raised by at most that amount. Thus the mass increases by
+at most $\epsilon\,\lenr(U*W)=\epsilon l\,\lenr U$.
+Sum the increases. When $X$ is split use a basis adapted to
+it. Each summand is a copy of $Y$ shifted by its basis
+weight, which gives the equality. The argument is symmetric.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:tensor}]
+On a common aligned grid use the sum of the two upper bounds
+at each point in the tensor problem. This is allowed even
+if the tensor of the top steps has zero image. By the Taylor
+product rule a degree-$i$ section times a degree-$j$ section
+gives a tensor section in degree $i+j$. The index of a Taylor
+coefficient is the sum of its two indices, so the two required
+heights add. If either is negative one uses zero in its place.
+The same inclusion holds for the respective saturated modules
+$C_i*C_j$ into the tensor problem's $C_{i+j}$. Multiply each
+polynomial by a primitive form putting it into its generated
+module and then remove the product of those two forms by
+saturation \emph{before} evaluating. This proves
+\eqref{eq:tensor} also at the zeros of these factors.
+Height zero uses the full module at the total upper index.
+
+For real heights round the inputs down on finer common grids.
+They are sandwiched between the rounded flags and their
+shifts by the mesh. The outputs are likewise bounded by the
+order and shift laws with the sum of the meshes. For products,
+the two shift bounds add by the formula for $*$. This passes
+the inclusion to the limit. In detail the sandwich inequalities
+give convergent approximations, as the squared difference of
+comparable flags is bounded by the squared difference of
+their two outer bounds, using the pair formula or
+\eqref{eq:one-sided}. This uses only ordinary finite length.
+
+If $H_X(t)$ is split, the mass on the left of
+\eqref{eq:tensor} equals $l\,\mass H_X+m\,\mass H_Y$.
+The right side has at most that mass, by \eqref{eq:mass}
+and Lemma~\ref{lem:tm} on the inputs. Thus the inclusion is
+equality.
+
+For the converse put $Z=H_X(t)$ and use the proposed partner
+$pR$ at height $\delta$. Its answer is constant. Choose
+$\delta$ smaller than every positive gap between heights of
+$Z$, adjoining height zero to the list. With just one height
+there is no restriction. Think of its chain as
+\[
+       0=Z_0\subset Z_1\subset\cdots\subset Z_v=V,\qquad
+                   D_i=Z_i/Z_{i-1}.
+\]
+In the generic case take the corresponding free ambient
+module over \eqref{eq:limit}. On the left of \eqref{eq:tensor}
+the increase in mass over $Z$ is exactly
+\[
+                    \delta\sum_i \len(pD_i).
+\]
+In the interval of width $\delta$ above the $i$-th height
+one gains $(pZ_i+Z_{i-1})/Z_{i-1}$. These intervals are
+disjoint and include the contribution above zero. On the right
+the increase is $\delta(n-1)m$ by the choice of a new point
+and the mass law. Each nonzero cyclic summand of $D_i$ loses
+one unit of length on multiplication by $p$. Their lengths
+sum to $nm$ and no cyclic summand has length greater than $n$.
+Thus the two increases agree precisely if there are $m$
+summands, all of length $n$. This proves the equivalence.
+For $n=1$ all flags are split.
+\end{proof}
+
+\paragraph{Why the actual tensor image is needed.}
+For $n=2$ take just the free lines $Re_1$ and $R(e_1+pe_2)$
+of height one at zero and infinity. The monomial coefficients
+in \eqref{eq:first} give their intersection $pRe_1$ at height
+two and their sum $Re_1+pRe_2$ at height one. Indeed before
+degree $P$ every coefficient must lie in the intersection,
+and from $P$ to $2P-1$ the allowed coefficients span the
+sum. Primitive monomials disappear on saturation. All four
+units of length in the graded pieces are killed by $p$.
+The partner of Theorem~\ref{th:tensor} therefore exhibits
+a mass difference $2\delta$ despite the two free inputs.
+
+\Needspace{8\baselineskip}
+\ntitle{Three numerical tests for all fibres}\label{sec:reduction}
+
+For a flag $Y$ on $R^m$ denote its image under reduction
+modulo $p$ by $\bar Y$, using the actual images of the steps.
+Use lengths over the respective rings, so a free line over $R$
+has rank $n$ and a residue line has rank one.
+
+\begin{theorem}[Reduction]\label{th:reduction}
+For tensor equality in \eqref{eq:tensor} at every point
+against every partner, it is necessary and sufficient that
+\begin{align}
+  \mass H_X&=n\,\mass H_{\bar X},                     \label{eq:red1}\\
+         E(X)&=n E(\bar X),                           \label{eq:red2}\\
+    \deg H_X&=n\deg H_{\bar X}.                       \label{eq:red3}
+\end{align}
+The first identity is equivalent to split input flags.
+The first two together are equivalent to tensor equality
+against every partner at every unmarked point, or just at
+the generic point.
+\end{theorem}
+\begin{proof}
+For any submodule $D\subset R^m$,
+\[
+                   \lenr D\ge n\,\dim_K\bar D .
+\]
+In elementary divisors only the full free summands give
+nonzero image, and equality requires that there be no other
+summands. Thus $\mass Y\ge n\,\mass\bar Y$, with equality
+precisely for a split flag. Apply this at the input marks and
+use \eqref{eq:mass}. Also
+$\overline{H_X(t)}\le H_{\bar X}(t)$ by functoriality.
+If $H_X(t)$ is split even at a single point then
+\[
+    \mass H_X=n\,\mass\overline{H_X(t)}
+            \le n\,\mass H_{\bar X}\le\mass H_X .
+\]
+Consequently the inputs split and reduction is exact there.
+Since $H_X(t)$ and its reduction then have corresponding
+free ranks at every height, \eqref{eq:red2} follows as well.
+
+Suppose \eqref{eq:red1} holds. For $1\le j\le n$ put
+$V_j=V/p^jV$ and let $X_j$ be the image list, writing
+$A_j=H_{X_j}$. On an object killed by $p^j$ we may use the
+ring $W_j(K)$ without changing the construction. Use a common
+large denominator on grids. The equations reduce, every
+primitive multiplier below lifts to a primitive one above,
+and lengths do not change. This also proves agreement on real
+inputs by the limit and degree identities.
+
+For $2\le j\le n$ apply Theorem~\ref{th:exact} to
+\[
+               0\longrightarrow V_{j-1}
+                \xrightarrow{\ p\ } V_j
+                    \longrightarrow V_1\longrightarrow0 .
+\]
+The arrow multiplies a lift by $p$. Since every input flag is
+split the induced lists are $X_{j-1}$ and $X_1$.
+Thus $E(X_j)\le E(X_{j-1})+E(X_1)$. Equation~\eqref{eq:red2}
+is equivalent to equality in every one of these comparisons.
+This forces exactness at every unmarked point, hence split
+output there by \eqref{eq:red1} and the reduction of $A_n$
+onto $A_1$. The same follows at the generic point by taking
+generic ranks, or specializing outside the finitely many
+exceptional points of a Smith presentation.
+
+Under these energy equalities, the differences
+$\deg A_j-\deg A_{j-1}-\deg A_1$ are nonnegative by
+Theorem~\ref{th:marked}. They sum to the difference in
+\eqref{eq:red3}. Hence \eqref{eq:red3} forces exactness in
+all these sequences at all the marks as well. This gives
+splitting there. Conversely if $A_n(t)$ is split at every
+point, the image of $A_n(t)$ in $V_j$ is contained in $A_j(t)$
+and already has the full mass $j\,\mass A_1$. Each $A_j(t)$
+is therefore this reduction of the split flag. All the
+sequences are exact and \eqref{eq:red3} follows.
+Now use Theorem~\ref{th:tensor}.
+\end{proof}
+
+\begin{example}[The degree detects a missing direction]\label{ex:torsion}
+At $n=2$ give height one to the free lines on
+$e_1,e_1+p e_2,e_2$ at $0,1,\infty$, respectively.
+Use $L=p$. For a section $(a,b)$ of degree bound $k$ one has
+\[
+    \deg a\le k-p,\qquad T^p\mid b,\qquad
+                             (T-1)^p\mid b-pa .
+\]
+For $k<p$ this gives zero, and for $p\le k<2p$ it gives
+$b=pT^p a$. Indeed $p(T^p-1)$ is a multiple of $(T-1)^p$
+and $b/T^p-pa$ has degree $<p$. At $k=2p$ the vector
+$(0,T^p(T-1)^p)$ supplies the other direction. The heights
+are two and one, as after reduction.
+
+The high layer is cut out by $y^p b=p x^p a$ in homogeneous
+coordinates. It is generated by $(y^p,p x^p)$
+and $(p,0)$. Indeed reduction first forces $y^p\mid\bar a$, then determines $b$
+from a lift of the quotient. Its value at infinity is $pV$.
+The layer in degrees $r-1\ge p$ has length $2r-p$ since $a$
+determines $b$ and its first $p$ coefficients at infinity
+must reduce to zero. Thus the degree of the flag is one,
+whereas its reduction problem has a constant answer of degree
+zero. Both \eqref{eq:red1} and \eqref{eq:red2} hold.
+The third equality fails exactly as predicted.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering degree by finite tests}\label{sec:dual}
+
+We return to general rank systems. There is a second description
+of the completed degree, in terms of just the operations on
+finite lists. It is also useful for identifying the filtration
+in a different realization of the same coefficient objects.
+
+\begin{lemma}[Small local tests]\label{lem:small}
+Let $A$ be a rational flag at denominator $L$. For every $t$
+and every local flag $Y$ bounded in height by $1/(LP)$ one has
+\[
+                        L_t(Y;A)=\pair{Y}{A(t)}.
+\]
+For any $A$ in the completion, put $R_0=\norm A$. Then uniformly
+in $t$ as $\epsilon\downarrow0$,
+\begin{equation}\label{eq:tiny}
+          L_t(\epsilon A(t);A)=\epsilon R_0^2+o(\epsilon).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $t$ at zero by a change of parameter. The substituted modules
+can all be taken at denominator $LP$ by the construction of
+Theorem~\ref{th:cover}. For an aligned grid test using denominator
+$rLP$, a section in that chart pulls back by $T\mapsto T^r$.
+Hence every allowed initial term has a lift with zero coefficients
+at indices $1,\ldots,r-1$. These are all the higher indices
+that can be constrained. Use \eqref{eq:jets} and then approximate
+bounded flags by grids. This proves the first assertion. For
+the second approximate $A$ by a rational flag $B$. The pointwise
+distances are at most $d(A,B)$. The change in the left hand side
+of \eqref{eq:tiny} is at most
+$\epsilon(\norm A+\norm B)d(A,B)$ by \eqref{eq:four}.
+Use the first assertion for $B$ and let $d(A,B)$ tend to zero.
+\end{proof}
+
+\begin{theorem}[Dual formula]\label{th:dual}
+On the entire completion one has
+\begin{equation}\label{eq:dual}
+   \deg A=\sup_X\left(\sum_{s\in S}L_s(X_s;A)-
+                                        \pair{H_X}{A}\right).
+\end{equation}
+It suffices to take finite grid inputs supported on arbitrary
+finite sets of distinct points outside any prescribed finite
+set. The formula includes infinite degree.
+\end{theorem}
+\begin{proof}
+The upper bound follows from \eqref{eq:grad}. Suppose the
+supremum is finite, equal to $C$. It continues to bound all
+finite lists of completed local inputs by continuity. Write
+$R_0=\norm A$. For a set $T$ of $N$ allowed points take
+\[
+        X_t=\epsilon A(t),\qquad \epsilon=b/N,\qquad
+                  B_T=H_X/b .
+\]
+Let $b$ tend to infinity and $N$ be so large for each $b$ that
+the total error in \eqref{eq:tiny} tends to zero. This uses
+uniformity in the points. Thus
+\begin{equation}\label{eq:means}
+      \norm{B_T}\le R_0,\qquad
+      b\pair{B_T}{A}\ge bR_0^2-C-o(1).
+\end{equation}
+The first estimate is contraction from zero. The second gives
+$B_T\to A$. Equality in \eqref{eq:grad}, homogeneity in the
+test and \eqref{eq:fib} give
+\begin{align}
+ 0\le \deg B_T
+   &=\sum_{t\in T} L_t(X_t;B_T)-b\norm{B_T}^2\nonumber\\
+   &\le b\big(R_0\norm{B_T}-\norm{B_T}^2\big)
+        \le \frac b2(R_0^2-\norm{B_T}^2)
+        \le C+o(1).                                  \label{eq:meanE}
+\end{align}
+Homogeneity of degree on the completion follows by scaling the
+approximating sequences in both directions. The last inequality
+uses \eqref{eq:means} and the distance formula.
+Lower semicontinuity proves $\deg A\le C$.
+\end{proof}
+
+For a rational flag $A$ one can take \emph{any} such sets
+with $b\to\infty$ and $b/N\to0$, by Lemma~\ref{lem:small}.
+In this case $B_T\to A$ and
+\begin{equation}\label{eq:recover}
+          \frac b2(R_0^2-\norm{B_T}^2)\longrightarrow\deg A
+\end{equation}
+by the squeeze in \eqref{eq:meanE}. The same proof in
+Theorem~\ref{th:dual} applies on a suitably chosen sequence to
+any finite-degree point of the completion.
+
+\paragraph{Recovering a local contact.}
+Omit a point $s$ from the sample, if present, with the other
+weights unchanged. Write $E^-$ for the energy of this list
+and $E^+$ for the energy after adjoining $Y$ at $s$.
+Equation~\eqref{eq:second} and contraction give
+\begin{equation}\label{eq:localrecovery}
+ \left|\frac{E^+-E^-}{2b}-L_s(Y;B_T)\right|
+       \le\frac{\norm Y^2}{2b}+\frac{\epsilon R_0\norm Y}{b}.
+\end{equation}
+Thus the energies alone recover every local contact on these
+limits. The two statistics \eqref{eq:recover} and
+\eqref{eq:localrecovery} are the intrinsic versions of
+\wpaper{13}{Lemmas 8 and 9 of the preceding paper}.
+
+\Needspace{8\baselineskip}
+\ntitle{Sums and intersections of moving flags}\label{sec:latt}
+
+At each height use sum for join, denoted $\vee$, and
+intersection for meet, denoted $\wedge$. These operations on
+local flags are contractions in either argument separately.
+For example at height $a$ the rank lost on passing from
+$X^a\cap Y^a$ to its intersection with
+$Z^{a-c}\cap Y^{a-c}$, $c\ge0$, is at most the loss from
+$X^a$ on intersecting with $Z^{a-c}$. For a sum the same
+estimate holds since $Y^a\subseteq Y^{a-c}$. Use
+\eqref{eq:one-sided} in both directions. Thus the operations
+extend to the entire local completion. They give a lattice for
+the order defined in Section~\ref{sec:exact}. Indeed
+\[
+           d(X,X\wedge Y)^2=d_+(X,Y)^2
+\]
+since $X^a\subseteq X^{a-c}$ in the same integral, and the
+lattice identities pass to the limit. The sum of the two masses
+and the sum of the two squared norms are each unchanged on
+replacing two flags by their meet and join.
+
+Two elementary inequalities, on lists of inputs and on a
+single local weight respectively, are
+\begin{align}
+ E(X\wedge Y)+E(X\vee Y)&\ge E(X)+E(Y),\label{eq:super}\\
+ L_s(X\wedge Y;A)+L_s(X\vee Y;A)
+                   &\ge L_s(X;A)+L_s(Y;A).          \label{eq:Jsuper}
+\end{align}
+In the first use common bounds on grids. In each degree the
+section space of the meet is the intersection of the spaces
+and that of the join contains their sum. Apply \eqref{eq:mod}
+and Corollary~\ref{cor:energy}. In the second make the same
+argument on allowed jets in \eqref{eq:L}. Both pass to limits.
+
+For moving flags the question is more subtle. Even if two
+steps are test modules, their sum need not be saturated and
+we have no bound on generators of the intersection. Moreover
+a generic sum of submodules can acquire extra vectors on
+specialization. For example the sum of the lines $(1,0)$ and
+$(1,T)$ is generically the full plane, whereas the two
+specialized lines at zero coincide.
+
+\begin{theorem}[Generic lattice operations]\label{th:latt}
+The completed space of moving flags admits meets and joins,
+contractive in each argument. Their fibres satisfy
+\begin{equation}\label{eq:locinc}
+ (A\wedge B)(t)\le A(t)\wedge B(t),\qquad
+                  (A\vee B)(t)\ge A(t)\vee B(t).
+\end{equation}
+The mean squared distance between the two sides in each
+comparison tends to zero on arbitrary growing sets of distinct
+points. This property characterizes the two operations.
+
+For arbitrary lists $X,Y$ on common marks, allowing zero flags,
+\begin{equation}\label{eq:superall}
+ \Phi_{X\wedge Y}(A\wedge B)+\Phi_{X\vee Y}(A\vee B)
+                            \ge\Phi_X(A)+\Phi_Y(B).
+\end{equation}
+In particular
+\[
+           \deg(A\wedge B)+\deg(A\vee B)\le\deg A+\deg B .
+\]
+\end{theorem}
+
+\begin{proof}
+The formula for the generic distance as the limiting root mean
+square of fibre distances passes to the completion by uniform
+approximation, since specialization is contractive. Thus an
+object agreeing with a proposed family in this mean sense is
+unique. The formula also holds for directed distances.
+
+First take rational $A,B$ with a common height bound $c$.
+At $t$ write $P(t)=A(t)\wedge B(t)$ and $Q(t)=A(t)\vee B(t)$.
+For $Z=A,B,P,Q$ and a set $T$ of $N$ points put
+\[
+                 Z_T=b^{-1}H_{(\epsilon Z(t))_{t\in T}},
+               \qquad b=\sqrt N,\qquad \epsilon=b/N .
+\]
+By order, $P_T$ lies below $A_T,B_T$ and $Q_T$ above them.
+All four are bounded by $c$ by comparison with the scalar
+inputs. The two middle flags $A_T,B_T$ converge to $A,B$
+by Section~\ref{sec:dual}, uniformly on the fibres.
+Consequently
+\[
+           A_T(t)\wedge B_T(t)\longrightarrow P(t)
+\]
+uniformly, and likewise for the join.
+
+Write $m(t)=\mass P(t)$. By \eqref{eq:mass},
+$\mass P_T$ is the mean of $m$ on $T$, and by the preceding
+inclusion it is at most $m(t)+o(1)$ uniformly in $t$. Thus
+these means converge to $\inf_t m(t)$. Alternatively the
+existence of their limit follows from \eqref{eq:average}
+applied to the finitely many pairs of steps and integrated
+at the same height. The masses of $Q_T$
+converge as well since their sums with the masses of $P_T$
+are constant. For a further growing set $T'$ the mean of
+\[
+        \mass(A_T(t)\wedge B_T(t))-\mass P_T
+                     \qquad (t\in T')
+\]
+therefore tends to zero as both set sizes grow, independently.
+Each expression is nonnegative, and times $c$ it bounds the
+squared distance from $P_T(t)$ to $A_T(t)\wedge B_T(t)$.
+The analogous assertion for the join follows by subtracting
+from the constant total mass. Thus the mean squared distances
+from $P_T(t),Q_T(t)$ to $P(t),Q(t)$ tend to zero in this
+two-set limit. Comparing two proposed approximations by a
+common $T'$ and using the generic distance formula proves
+the Cauchy criterion for $P_T,Q_T$. Their limits have the
+required property, and \eqref{eq:locinc} follows by order.
+
+The separate contractions follow from the corresponding local
+ones by taking mean squared distances. Thus the operations
+extend by density to the completions, with the same mean
+agreement on the fibres. Any finite expression in them still
+agrees in the mean with the corresponding expression on the
+fibres, by the same contractions. This gives the lattice
+identities. In particular
+$d(A,A\wedge B)=d_+(A,B)$, so these operations indeed give
+the meet and join for the given order.
+
+To prove \eqref{eq:superall}, still with $A,B$ rational, use
+samples disjoint from the fixed marks. For any one of the
+four families $Z$, let
+\[
+ R_T^2(Z)=\frac1N\sum_{t\in T}\norm{Z(t)}^2,\qquad
+                W_T(Z)=\frac b2(R_T^2(Z)-\norm{Z_T}^2).
+\]
+Then $\deg Z_T\le W_T(Z)$ by \eqref{eq:meanE}, using the
+root mean square to bound the mean norm. For any fixed list
+$U$ denote the energy with these extra samples by
+$E(U;\epsilon Z)$. Equation~\eqref{eq:second} gives
+\[
+ \frac{E(U;\epsilon Z)}{2b}-\frac b2 R_T^2(Z)
+       =\sum_s L_s(U_s;Z_T)-W_T(Z)+O_U(1/b).
+\]
+For $Z=A,B$ the right side converges to $\Phi_U(Z)$ by
+\eqref{eq:recover}. For $Z=P,Q$ its upper limit is at most
+$\Phi_U$ of the respective limit by lower semicontinuity of
+degree. Apply \eqref{eq:super} to the two augmented lists
+$(X;\epsilon A)$ and $(Y;\epsilon B)$. The sums of the
+$R_T^2$ terms agree pointwise. Passing to limits gives the
+claimed inequality. For finite-degree limits of rational
+flags use approximations realizing the relaxed degrees on
+the right, and upper semicontinuity of $\Phi$ on the left.
+If either degree on the right is infinite the assertion is
+automatic. Take zero lists for the last claim.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Geodesics and convexity}\label{sec:cat}
+
+The section construction also gives the intrinsic metric
+geometry of both spaces. We use the midpoint characterization
+of a complete $\mathrm{CAT}(0)$ space. Each pair $X,Y$ has
+a midpoint $M$ and, for every $Z$,
+\begin{equation}\label{eq:cat}
+    d(Z,M)^2\le\tfrac12 d(Z,X)^2+\tfrac12 d(Z,Y)^2
+                                       -\tfrac14 d(X,Y)^2 .
+\end{equation}
+This inequality implies uniqueness of the midpoint. Repeated
+midpoints and completeness then give the unique geodesic
+between any two points. We use the word cone for the given
+nonnegative rescaling, with the distance formula
+$d(rX,sY)^2=r^2\norm X^2+s^2\norm Y^2-2rs\pair{X}{Y}$.
+
+\begin{theorem}[Two metric cones]\label{th:cat}
+Both completed spaces are $\mathrm{CAT}(0)$ cones. Local contact
+is concave along geodesics in its input flag. Parabolic degree
+$\Phi_X$ is concave along geodesics in the moving test, and
+degree is convex.
+\end{theorem}
+\begin{proof}
+Begin with two finite local flags, using the chains $X_i,Y_j$
+and heights $a_i,b_j$ of Lemma~\ref{lem:metric}. In the grid
+of pairs $(i,j)$, an order ideal contains with each index all
+coordinatewise smaller indices. Assign to an ideal $I$ the sum
+of $X_i\cap Y_j$ over its members. Its rank is
+$\sum_{(i,j)\in I}w_{ij}$. Indeed on adding a maximal member
+$(i,j)$ the intersection of its subobject with the previous
+sum is
+\[
+          (X_{i-1}\cap Y_j)+(X_i\cap Y_{j-1}).
+\]
+The previous sum contains these two terms and lies in
+$X_{i-1}+Y_{j-1}$. Intersecting that upper bound with
+$X_i\cap Y_j$ gives exactly the displayed sum, by decomposing
+a vector into its two summands. This proves the rank formula
+and, by modularity and faithfulness, intersections of the
+assigned sums correspond to intersections of ideals.
+Unions correspond to sums.
+
+Consequently any array of nonnegative weights decreasing in
+both indices gives a flag by using the ideals of entries at
+least the level in question. Distances of any two such flags
+are Euclidean distances of the arrays with weights $w_{ij}$.
+Indeed the intersection ranks at arbitrary levels are the
+sums of these weights on the common ideals. Meets, joins and
+shifts are coordinatewise. Interpolating between $a_i$ and
+$b_j$ gives the geodesic in this set.
+
+Here is a useful averaging argument. For two arrays $x,y$ in
+this set let $c=\frac12\max_{ij}|x_{ij}-y_{ij}|$. Replace them
+by
+\[
+                  \min(x,y+c),\qquad \max(y,x-c).
+\]
+Their coordinatewise sum is unchanged. For any functional $F$
+satisfying the inequality of \eqref{eq:Jsuper} and
+$F(x+c)=F(x)+\alpha c$ for some fixed $\alpha$, apply the
+inequality to $x,y+c$ and remove the shift from the maximum.
+The sum of the two values of $F$ can only increase. All positive
+gaps larger than $c$ are replaced by gaps between zero and $c$.
+Repeat with roles reversed and the same $c$, and the largest
+absolute gap has at least halved. Iteration approaches the
+midpoint of the original arrays. For an upper semicontinuous
+$F$ this proves midpoint concavity and hence concavity on the
+segment.
+
+Use this argument for $F(Y)=L_s(Y;A)$, with $\alpha=\mass A$.
+The shift identity follows from \eqref{eq:E} and \eqref{eq:L}
+by increasing the bound by the shift. All statements pass by
+continuity. In particular use the constant test $Z$, so the
+functional is $\pair{Y}{Z}$. Concavity and the exact Euclidean
+squared norm of the midpoint give \eqref{eq:cat}. To extend to
+the completion, observe that midpoints of pairs tending to a
+limit pair are Cauchy by \eqref{eq:cat} applied with the other
+midpoint as $Z$.
+
+For rational moving flags use the same grid, with their
+individual layers regarded as moving flags of height one.
+For $0\le\theta\le1$ form
+\[
+    \bigvee_{i,j}
+       \big((1-\theta)a_i+\theta b_j\big)
+                    (\one_{X_i}\wedge\one_{Y_j}) .
+\]
+The operations here are the generic ones of
+Theorem~\ref{th:latt}. The expression agrees in mean squared
+distance on the fibres with the local interpolation. Indeed
+the indicated finite joins and meets have this property, and
+the local ideals are exactly those of the interpolated array.
+Thus distances along this path are the required proportions
+of the endpoint distance. Averaging the fibre inequality
+\eqref{eq:cat} proves it also on the moving space. Pass to
+its completion as before.
+
+Finally $\Phi_X$ satisfies the required inequality in the
+test by \eqref{eq:superall} with $Y=X$, and
+\[
+          \Phi_X(A\sh c)=\Phi_X(A)+c\sum_s\mass X_s.
+\]
+For rational flags the shift adds the whole module at the
+bottom, of degree zero. On the completion the shift preserves
+degree by approximation in both directions. Its left inverse
+replaces each height $a$ by $(a-c)_+$, which is contractive
+and cannot increase rational degree. Both maps act on the
+fibres in the mean formula as well. Hence the same averaging
+argument applies to moving arrays, whose identities can be
+checked in mean squared distance on the fibres. Use upper
+semicontinuity and rational approximations realizing the
+endpoint degrees to pass to arbitrary endpoints. Taking all
+inputs zero gives convexity of degree.
+\end{proof}
+
+The proof uses only the lattice generated by the two flags
+under comparison. No assertion that three flags belong to one
+such Euclidean set is involved.
+
+\Needspace{8\baselineskip}
+\ntitle{Comparison with the Gaussian model}\label{sec:source}
+
+In this part $K=\swK$. The input from the particular model
+is described here to specify what the comparison proves.
+The preceding sections made no use of its existence. We write
+$\GG$ for a fixed
+\swat{Model/Gaussian/Model/Basic}{66-L87}{Gaussian model} of
+the source, and use superscript $\GG$ for its degree, contact,
+and Harder--Narasimhan operation. Its moving objects are
+\swcite{\swpar/LimitBundleFiltration}{limit bundle filtrations},
+called curves below. Their finite-degree part has the gradient
+inequality, contraction and second-order estimate reviewed in
+\wpaper{9}{\S6 of the preceding paper}. We will compare values
+in this same model throughout.
+
+\paragraph{Coefficient objects and units.}
+A family associates to a uniform random variable on a finite
+group a filtration in the model, equivariantly under changes of
+sample labels. We use the self-absorbing centered families on
+$(\Z/p^n\Z)^m$ of
+\swcite{\swfam/Basic}{Family.Basic} and
+\swcite{\swfam/Steps}{Steps}, with the conventions of
+\wpaper{4}{\S2 of the preceding paper}. In particular this
+condition includes a bound by a multiple of the information
+of the full tuple. The order used for absorption is the one
+defined by adding an independent variable on the group.
+An indicator is a family below the full information whose
+squared norm equals its pairing with that information.
+We denote this common number by $\val$. The families are
+equivalently bounded flags of indicators, with the positive
+steps given by the largest indicators whose multiples by the
+corresponding heights lie below the family. We always evaluate
+the families on one uniform tuple, using independent coordinates
+for products. The definition of their metric makes this
+evaluation isometric.
+
+Here are the structural results used from the preceding paper.
+\begin{itemize}
+\item The indicators on these tuples are represented submodules
+of $V=E_n^m$ on a common module of points $E_n$. Their ranks
+$\val$ satisfy the assumptions of Section~\ref{sec:metric}.
+The action of $R$ on $E_n$ is by represented graphs, and all
+indicators are submodules for the simultaneous action. See
+\wpaper{11}{Theorem 7}, based on
+\swat{\sworb/Scalars}{159-L190}{the scalar action in the source}.
+\item For $h_0>0$ the spectral parameter $\mu$ ranges over
+$(1/h_0,p/h_0]$ with $D=h_0\mu$ and $\dd\nu=\dd\mu/\mu$.
+For a measurable set $J$ there is a central indicator $E_n(J)$.
+Every indicator $C\subseteq V$ splits along these sets and
+all represented maps respect the splitting. Put
+\[
+   \nu_C(J)=\val(C\cap E_n(J)^m),\qquad
+   \lambda_i(C)=\int D^i\dd\nu_C\quad(i=1,2),\qquad
+                           \lambda=\lambda_2 .
+\]
+Both ranks are additive and faithful, with $1\le D\le p$
+almost everywhere. We use
+\wpaper{7}{Theorem 4} and \wpaper{8}{Lemma 5}.
+\item The notation $\swhat Y$ means that the heights of a local
+flag $Y$ are read as $Da$ in place of $a$. Approximate $D$
+by simple functions on the central pieces. This operation is
+invertible, respects order and the linear operations, and is
+an isometry with the rank $\lambda_2$ in \eqref{eq:pair}.
+The family mass, its pairing with the full information, is
+$\int_0^\infty\lambda_1(Y^a)\dd a$. The two ranks have
+different uses here.
+\end{itemize}
+For an ordinary flag of submodules of $R^m$ acting on a fixed
+spectral set $J$, every ordinary length in the formulas with
+$\lambda$ is multiplied by $\int_J D^2\dd\nu$. This follows
+by elementary divisors and the rank of the successive digits.
+In particular the answer in this case is the ordinary one
+applied on that same set.
+
+\begin{theorem}[Representation]\label{th:gauss}
+There is an isometry $\iota$ from the completion of the
+rational flags of this rank system into the ambient space of
+curves, taking every fibre to its indicated family, with limits
+understood in the ambient metric. It preserves degree, including
+the finite-degree locus, and on finite-degree points
+\[
+         L^\GG_s(\swhat Y;\iota A)=L_s(Y;A)
+\]
+for every bounded local flag $Y$. For every finite list of
+bounded inputs,
+\begin{equation}\label{eq:actual}
+          H^\GG_{(\swhat X_s)_s}=\iota(H_X)
+\end{equation}
+as curves, in particular on all the original marked fibres.
+On the input side one may take every self-absorbing family of
+the specified source class.
+\end{theorem}
+
+We first prove equality of energies. The only moving tests from
+the preceding paper that will be needed to start the proof are
+graphs of polynomial evaluation. An argument by finite samples
+then proves the assertion for arbitrary rational flags and the
+completion.
+
+\paragraph{Two source laws for the proof.}
+The HN fibre on families is a family. It preserves sums of
+masses, respects products on independent tuples and on multiples
+of one family gives the sum of those multiples. See
+\swat{ModP/Saturation/HNFamily}{63-L143}{HNFamily} and
+\swat{\swpar/HNFiltration/Basic}{397-L403}{the constant case}.
+Every such fibre has the norm of the curve by
+\swat{\swpar/HNFiltration/Frobenius}{206-L218}{Frobenius}.
+The same holds for the graph test used below by the degree
+and fibre formula of \wpaper{2}{Theorem 1 of the preceding
+paper} in its measured form, proved starting on
+\wpaper{16}{page 16}.
+
+Adjoining at a new point the family of the full module at
+normalized height $c$ shifts each output family by $c$ in
+normalized units. To recall why, put $u=\swhat{\one_V}$ and
+let $m_-$ be its opposite as in
+\wpaper{8}{the splitting calculation of the preceding paper}.
+The sum in the metric cone is twice the midpoint, denoted
+by $\co$. One has $m_-\co u=0$ and every family $y$ on the
+tuple satisfies
+$\pair{y}{m_-}+\pair{y}{u}=0$. The constant-curve gradient
+inequality for each of $u,m_-$ bounds its pairing with the
+output fibre below by the sum of its pairings with the inputs.
+Those lower bounds sum to zero. Hence the bound for $u$ is
+an equality. The
+\swat{\swpar/HNFiltration/Basic}{345-L352}{source shift law}
+therefore gives cone addition by $cu$ on the fibre. This is
+precisely translation of the heights, by the same splitting
+calculation.
+
+\Needspace{8\baselineskip}
+\ntitle{The graph of evaluation}\label{sec:evgraph}
+
+\begin{proposition}[Agreement of energies]\label{prop:energy}
+For finite lists of bounded local flags,
+\begin{equation}\label{eq:sameenergy}
+             \norm{H^\GG_{(\swhat X_s)_s}}^2=E(X).
+\end{equation}
+\end{proposition}
+\begin{proof}
+First take grid inputs and fix an unmarked $t$. Put a further
+unmarked point at infinity by a projective change. For
+$0\le k<M$ use two coordinate blocks, the tuple $V^{k+1}$
+of coefficients and a further copy of $V$. In the horizontal
+block consider the indicator $S_k$ from \eqref{eq:D}. For
+a coefficient tuple $v=(v_0,\ldots,v_k)$ let
+$e_T(v)=\sum_{j=0}^k T^j v_j$. As a rational test of height
+one take the graph
+\[
+                   \Gamma(T)=\{(v,e_T(v)):v\in S_k\}.
+\]
+It is the image of the constant indicator $S_k\times0$
+under the triangular polynomial matrix
+$\left(\begin{smallmatrix}1&0\\ e_T&1\end{smallmatrix}\right)$.
+The matrix has determinant one. Thus by
+\wpaper{16}{the measured version of the sections and contact
+theorem} this particular test already has a curve $\gamma$
+in $\GG$, with its intrinsic degree and local contacts,
+and with value $\swhat{\Gamma(t)}$ at finite points.
+Here $\Gamma(t)$ denotes evaluation at $T=[t^{1/L}]$.
+The test uses the whole tuple subject to the indicator $S_k$,
+without choosing a basis for its solutions.
+
+Take the list of weights in the table below. The entries are
+in normalized units before applying the hat.
+\[
+\begin{array}{c|cc}
+     &\text{horizontal}&\text{vertical}\\ \hline
+ s\in S &(M_s/L)\one_{S_k}& X_s\\
+ \infty &0 &(k/L)\one_V .
+\end{array}
+\]
+Denote this list by $Z$. We claim that
+\begin{equation}\label{eq:graphPhi}
+ \sum_s L^\GG_s(\swhat Z_s;\gamma)-\deg^\GG\gamma
+                            =(M/L)\lambda(S_k),
+\end{equation}
+where the sum includes infinity. Indeed a polynomial section
+of the graph on the affine chart has the form
+$(v(T),e_T(v(T)))$ with coefficients of $v(T)$ in $S_k$.
+At every finite mark the new conditions hold automatically.
+For constant tuples this is the defining property of $S_k$,
+and multiplying by scalar polynomials and adding preserves
+the conditions. At infinity the horizontal polynomial must lose
+its highest $k$ coefficients and the vertical one is unrestricted.
+Thus in degree $r-1$, for $r>k$, the complete constrained space
+is parametrized by the $r-k$ coefficients of $v(T)$ in $S_k$.
+The vertical degree bound then holds automatically.
+
+If $k/L$ requires further alignment, pass first to denominator
+$dL$ by $T\mapsto T^d$ with $d$ a large enough power of $p$.
+The same proof uses $\sum T^{dj}v_j$, the pulled finite
+conditions of Theorem~\ref{th:cover} and a loss of $dk$
+horizontal coefficients. The graph section module is the
+saturation of this affine graph in homogeneous coordinates,
+exactly the section module used in the preceding paper. In
+particular its affine equations are polynomial and the actual
+jets, also at infinity, are the ones in Lemma~\ref{lem:local}.
+Subtracting the loss $dk\lambda(S_k)$ from
+$d(M+k)\lambda(S_k)$ and dividing by $dL$ proves
+\eqref{eq:graphPhi} by \eqref{eq:Phi}.
+
+By the two source laws the fibre of the enlarged output at
+$t$ is the product of $(M/L)\swhat{\one_{S_k}}$ with the
+original vertical answer shifted by $k/L$. By the ambient
+gradient inequality the right side of \eqref{eq:graphPhi} is
+at most the pairing of the curves. The latter is at most the
+pairing of the fibres, since both norms are preserved there
+and distance is contractive. On the other hand projection onto
+the horizontal block is injective on the graph. Above height
+$M/L$ its intersection with the product step is zero.
+Up to that height the intersection has rank at most
+$\lambda(S_k)$. Thus equality holds all the way through.
+By closedness of the steps and faithfulness, the full graph
+lies in the product step at $M/L$. The unshifted vertical
+answer contains the evaluations of $S_k$ at height $(M-k)/L$.
+
+This proves inclusion of $\swhat{H_X(t)}$ in the actual fibre
+by \eqref{eq:ev}. Apply \eqref{eq:mass} to the same sections
+with rank $\lambda_1$ in place of $\lambda_2$. The construction
+of the steps is unchanged. The resulting identity is exactly
+the family mass identity, so the two sides of the inclusion
+have equal family mass. Hence they agree. Taking norms gives
+\eqref{eq:sameenergy}. Both constructions are contractive in
+the list metric, so the identity extends to bounded inputs
+by rounding.
+\end{proof}
+
+This comparison gives no permission to evaluate $S_k$ directly
+at a mark where the graph projection may miss some values.
+Instead we will use the equality of energies for \emph{other}
+lists of inputs to recover the whole curve.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the entire curve}\label{sec:whole}
+
+\begin{proof}[Proof of Theorem~\ref{th:gauss}]
+First take an arbitrary rational flag $A$ of the measured system.
+Its values all have norm $R_0=\norm A$ and a common upper bound
+on their heights. In Section~\ref{sec:dual} form the means $B_T$
+on growing sets, with $b\to\infty$ and $\epsilon=b/|T|\to0$.
+In the given Gaussian model form the curves
+\[
+           C_T=b^{-1}H^\GG_{(\epsilon\swhat{A(t)})_{t\in T}} .
+\]
+The two squared norms agree for each $T$ by
+Proposition~\ref{prop:energy}. The same holds for the two energies
+in \eqref{eq:localrecovery} on adjoining any prescribed bounded
+local test $\swhat Y$ at $s$ after the omission. Thus by the
+\swat{\swpar/HNFiltration/Basic}{264-L281}{ambient second-order
+inequality} and \wpaper{14}{Lemma 9 of the preceding paper},
+\begin{align}
+ \frac b2(R_0^2-\norm{C_T}^2)&\longrightarrow\deg A,
+                                                   \label{eq:ambE}\\
+       L^\GG_s(\swhat Y;C_T)&\longrightarrow L_s(Y;A)
+                   \qquad\text{for every }s,Y .   \label{eq:ambL}
+\end{align}
+The degrees of $C_T$ are bounded above by the left side in
+\eqref{eq:ambE} by the
+\swat{\swpar/HNFiltration/Basic}{283-L298}{ambient degree bound}.
+
+For clarity, fix an earlier set $T$ for which $\epsilon$
+is small enough to apply Lemma~\ref{lem:small} at every
+sampled point with $Y=\epsilon A(t)$. Test its Gaussian
+problem against a later $C_{T'}$. The gradient inequality and
+\eqref{eq:ambL} imply
+\[
+        \liminf_{T'}\pair{C_T}{C_{T'}}
+                     \ge R_0^2-\frac{\sup_{T'}\deg^\GG C_{T'}}{b}.
+\]
+All norms are at most $R_0$. The triangle inequality through
+a common later term gives the Cauchy criterion. This is the
+argument of \wpaper{14}{Lemma 10 of the preceding paper}.
+Its limit $\iota A$ has norm $R_0$, finite degree and the
+asserted local contacts, by the
+\swat{\swpar/Degree}{70-L73}{closed degree bound} and
+\swat{\swpar/LocalParabolicDegree}{80-L91}{continuity of contact}.
+At any point $s$, use $Y=c A(s)$ for a sufficiently small $c>0$.
+The contact is $cR_0^2$ by Lemma~\ref{lem:small}. It is bounded
+above by the pairing with the ambient fibre, whose norm is at
+most $R_0$. The distance formula forces that fibre to be exactly
+$\swhat{A(s)}$. Testing the sample against the limit itself
+as in \eqref{eq:means} gives
+\[
+       \tfrac b2(R_0^2-\norm{C_T}^2)\le\deg^\GG(\iota A)
+\]
+for all sufficiently late samples. Lower semicontinuity and
+\eqref{eq:ambE} give the opposite bound in the limit. This proves
+degree equality and independence of the samples, as one may
+interleave any two such sequences.
+
+\paragraph{Isometry.}
+For two rational flags $A,F$ take the means for $A$ and
+test against $\iota F$. By \eqref{eq:ambL} on the limit
+for $F$ and Lemma~\ref{lem:small} applied to $F$, for late
+samples
+\[
+       \pair{C_T}{\iota F}
+           \ge\frac1{|T|}\sum_{t\in T}\pair{A(t)}{F(t)}
+                                 -\frac{\deg F}{b}.
+\]
+In the limit the right side is $\pair{A}{F}$ by
+Proposition~\ref{prop:spec}. The reverse inequality follows by
+averaging the upper bound on the ambient pairing by the fibre
+pairings, since both norms are preserved at every point.
+Thus $\iota$ is isometric. This also proves that the image
+of a flag constructed by the graph formula agrees with the
+one given by recovery, by the same full-contact uniqueness
+argument.
+
+\paragraph{The maximizer.}
+For a grid input $X$, $H_X$ is rational. The curve
+$\iota H_X$ has, against $(\swhat X_s)_s$, ambient parabolic
+degree $\norm{H_X}^2$ by what we just proved and
+\eqref{eq:grad}. The actual maximizer has this same squared norm
+by \eqref{eq:sameenergy}. Its pairing with $\iota H_X$ is
+therefore at least that number, by the ambient variational
+inequality, so the two curves coincide. In particular we have
+proved equality also at the marks.
+
+\paragraph{Completion and degree.}
+The ambient space is the metric ultrapower in
+\swat{\swpar/LimitBundleFiltration}{58-L66}{LimitBundleFiltration}.
+It is complete by the usual diagonal argument for a nonprincipal
+ultrafilter on the integers. Indeed take a subsequence with
+successive distances less than $2^{-j}$. On nested sets of
+indices in the ultrafilter enforce the first $j$ inequalities
+on representatives and require the index to be at least $j$.
+Taking the last available representative at each index gives
+a bounded sequence after bounding the first one, and its
+distance to the $j$-th point in the ultrapower is at most the
+tail sum. The map $\iota$ thus extends isometrically, preserving
+fibres in the sense of limits by contraction. The ambient local
+contact continues to agree by the same continuity estimate.
+Contractivity of both HN operations proves \eqref{eq:actual}
+for all the bounded family inputs.
+
+Interpret the ambient degree as $+\infty$ when there is no
+finite bound in the source definition. The closed degree bound
+on rational approximations gives
+$\deg^\GG(\iota A)\le\deg A$ for every completed point. If
+the left side is finite, test $\iota A$ against each finite
+grid problem in the model. The resulting inequalities read
+\[
+       \deg^\GG(\iota A)\ge
+                   \sum_s L_s(X_s;A)-\pair{A}{H_X}
+\]
+by the contact formula and \eqref{eq:actual}. Now use
+Theorem~\ref{th:dual}. This proves equality and finishes the
+comparison.
+\end{proof}
+
+All inputs to this last comparison are finite lists of
+self-absorbing families with their bounds, or limits tested
+against such lists. The assertion does not require that every
+ambient curve be in the image. Nor does it replace a family
+by a flag of free modules on individual spectral points.
+The graph in Section~\ref{sec:evgraph} was an indicator in the
+original model on a tuple of coordinates.
+
+\Needspace{8\baselineskip}
+\ntitle{Scope and sources}\label{sec:end}
+
+The starting data are a coefficient module with a faithful
+rank on specified subobjects of its powers, the Witt scalar
+action, and the input flags on the parameter line. From these
+we constructed the space of moving flags, the degree, the local
+contacts, the maximizing filtration and its values at the given
+points. In the Gaussian realization the measured module and the
+normalization of the heights are supplied by the specified
+model and the preceding paper. The comparison uses those data.
+It does not construct a global arithmetic comparison between
+different primes or a real metric on the original integral
+relations. The tensor criteria of Sections~\ref{sec:tensor}
+and~\ref{sec:reduction} concern finite free modules.
+
+\paragraph{References.}
+The paper referred to throughout is
+\wpaper{1}{\emph{Degree and contact of Witt flags}},
+AP-007.34x8j14. Links to the Lean sources use
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}{\texttt{lsernau/abc-lean},
+revision \texttt{6b1a33c1a329}}. In particular
+\swcite{\swpar/HNFiltration/Basic}{HNFiltration.Basic} concerns
+the variational operation on limit bundle filtrations and
+\swcite{ModP/Saturation/HNFamily}{HNFamily} its values on the
+families used here. These are inputs to the comparison in
+Sections~\ref{sec:source}--\ref{sec:whole}. The new results in
+this paper are mathematical proofs and have not been formalized
+in Lean.
+
+\paragraph{Checks of the arguments.}
+Euler's team checked the early arguments on
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/cf03fd022fa12507c32d091f629017681bd76b5a/mailbox/AP-007-34x8j15-off-mark-contact-review.md}{the range of full contact},
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/872bcfec59b81ed734eb59abd13f95092c36048b/mailbox/AP-007-34x8j15-tensor-and-variation-review.md}{tensor products and exact sequences}
+and
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/58ee46d4f58b8a782a414c3656d33c6999484201/mailbox/AP-007-34x8j15-degree-and-sharpness-review.md}{degree and sharpness}.
+Their checks include the index at a marked point and the sign
+of the energy gap in the truncation estimate. A computation
+accompanying this paper checks finite instances of the section,
+variation and tensor formulas. It does not enter the proofs.
+
+\end{document}
