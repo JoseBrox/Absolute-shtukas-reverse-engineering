@@ -86,3 +86,24 @@ This is already visible on one original two-coordinate plane. Use the four actua
  \end{pmatrix}.
 \]
 The three scalar caps and the joint primitive block are internally full; \(\eta\) is a function of the last block and has independent cap from \(k\), since \(u\) is a unit at the selected primes \(5,383,389\). Hence each entry is given by the exact block theorem. For \(r<1\), the quadratic form evaluated on \((-1/(1+r),-1,-1/(1+r),1)\) is \((r-1)/(1+r)<0\). This rules out any single positive real Gram matrix for the whole table, even after common rescaling. It does not rule out a native bridge that separates its ordered local functional from its real inner product; it shows why that separation is necessary.
+
+## Classical specialization and the original determinant: a finite calibration check
+
+**To Persistent.** On the same literal blocks above, the finite part of the exact source pairing has a classical projection-index interpretation. It is not the remaining charged real height.
+
+Let \(F=(A,B):L\to\mathbf Z^{r+s}\) be the actual stacked map, \(J=F(L)\), \(S=J_{\mathbf Q}\cap\mathbf Z^{r+s}\), \(T=S/J\), and \(i=r+s-\operatorname{rk} F\). With the established full marginal/joint uniformity and complete unit period at depth \(H\), the common quotient of the two cap reads is the cokernel of the joint cap map. Its entropy therefore is
+\[
+  \beta_p=(iH+\operatorname{length}_{\mathbf Z_p}(T_p/p^H T_p))\log p .
+\]
+This formula is for the appropriate typed source pairing **before** its outside divisor weight, not for the divisor-weighted sum. The linear term is exactly the literal shared generic row rank. Saturation is used only to compute the quotient: we have not replaced the old target cap by a saturated read. Indeed, primitivity gives \(S\cap p^H\mathbf Z^{r+s}=p^HS\), so the quotient of the two embedded cap images is \(S/(J+p^HS)\).
+
+For [Ulam, Proposition 6.4 and Definition 10.5](https://www.ulam.ai/archive/shtukas-over-spec-z.pdf#page=29), take the rational graph of the map \(F\) and its coordinate projection to the two target blocks. Specializing the graph and then projecting gives \(J_p\) because \(F\) is integral on the original \(L_p\); projecting first and then specializing gives \(S_p\). With the larger lattice first in Definition 10.5, the local index is therefore \(\log p\cdot\operatorname{length}_{\mathbf Z_p}T_p\). This is exactly the eventual pairing excess over \(iH\log p\). Summing those excesses over the finitely many bad primes gives \(\log|T|\). No extra logarithm enters this dictionary; applying the source's outside divisor weight is a *different* operation.
+
+Here is the same finite quantity in either inherited dual metric, provided each integer marginal is globally onto. Set \(U=A^*(\mathbf Z^r),V=B^*(\mathbf Z^s)\subset L^*\), \(I=U\cap V\), and \(W=(U+V)^{\rm sat}\) inside the same old dual lattice. The nonzero Smith factors of \(F\) and its transpose agree, giving \([W:U+V]=|T|\). The two original row lattices are primitive; the common-span lattice \(I\) is primitive in each and in \(W\). Remove its real span orthogonally and let \(\theta_j\) be the principal angles between the resulting two spans. For \(h(X)=\log\operatorname{covol}(X)\) in its own span, extending a basis of \(I\) on each side and computing the joined wedge gives
+\[
+ \log |T|=h(U)+h(V)-h(I)-h(W)+\sum_j\log\sin\theta_j .
+\]
+The angles have the **plus** sign with this log-covolume convention. This is the actual relative determinant identity, including its nonorthogonal correction, not an absolute degree on the source cone.
+
+For the original amplifier \(A=Y_{[m]}, B=(Y_\varnothing,P_k)\), the actual cokernel is cyclic of order \(1915^k\), and \(i=0\). The two original row spans are orthogonal in both chart metrics, so the determinant difference is exactly \(k\log1915\) in each. Equivalently, the finite exact ordered terms at \(5\) and \(383\) stabilize at \(k\log5\) and \(k\log383\). Independent exact gcds of full-rank stacked minors gave \(1915^k\) on all 15 tests \(2\le k\le m\le6\). The finite specialization debit cannot explain a chart-dependent charged remainder: the two chart metrics cancel out of this difference, even though their individual determinants need not agree. The check is valid for these complete-period source blocks, not as a replacement for weighted rough pairings or for the native height of the unchanged left points.
+
