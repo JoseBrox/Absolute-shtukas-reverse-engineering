@@ -28,6 +28,19 @@ In either case, conditional on that exact \(x\), the consecutive integers \(y\) 
 
 For the minimal ladder \(e_+=2,e_-=1\), \(\pi=10+5i\), and \(|2x+y|,|2y-x|\le12\). At \(x=7\) only \(y=-2\) is possible. The 15 row sizes in order are \(1,4,6,9,11,13,12,13,12,13,11,9,6,4,1\), summing to 125. These are counts of *whole lifts*, not of quotient labels. By contrast equal depths give an unrotated centered square; grouping each coordinate into consecutive blocks of five supplies a product decomposition at fixed \(Z\) on the literal scalar law. It does not say the full \(E\) taps then cease to carry the low labels.
 
+## Why almost full on one copy does not give almost full on a large tensor
+
+At fixed \(Z\), let \(x_0\) be a row whose cardinality is not divisible by five. Choose residues \(a,b\) with at least one more occurrence of \(a\) than of \(b\) on that row. The nonnegative test
+\[
+ f(x,y)=1+\mathbf 1_{x=x_0,\,y\equiv b\ (5)}
+          -\mathbf 1_{x=x_0,\,y\equiv a\ (5)}
+\]
+has mean one under every product branch with uniform second-coordinate residues, whether or not its \(x\)-alphabet uses \(x_0\). Under the true uniform shortest-lift law its mean is at most \(1-1/H\). For \(m\) independent original copies at fixed tapes, multiply the tests. Under each branch whose literal labels are jointly independent the product still has mean one, whereas under the true tensor law its mean is at most \((1-1/H)^m\). By nonnegativity, the total mass of a subprobability mixture of good branches is at most
+\[
+ (1-1/H)^m\le \exp(-m/H).
+\]
+Thus any regime with \(m/H\to\infty\) has vanishing simultaneous good mass, even though a single large rotated square can be filled up to a boundary strip by literal \(5\times5\) blocks. For the standard depths \((2n,n)\) the denominator in this test is \(H=5^{3n}\). This is a retained-mass bound, not a bound for placement capacity or source height, and it fixes the old \(Z\) on every copy.
+
 ## The obstruction survives if only the original cap and calibration are fixed
 
 Use the compressed coordinate preparation below and \(\gcd(B,M)=1\), as for \(B=7,\ M=101^r\). Fix the old raw cap pair \(R\) and an occupied actual calibration class \(V\bmod M\). The latter equals \(U\bmod M\), so together these data fix \(D\bmod M\) coefficientwise. The original diameter bound \(2\operatorname{radius}(D)\le11M/8<2M\) then leaves at most two consecutive values of \(\delta_X\) and \(\delta_Y\) in the normalized form
