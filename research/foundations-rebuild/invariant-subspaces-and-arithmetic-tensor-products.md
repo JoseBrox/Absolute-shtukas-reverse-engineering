@@ -66,6 +66,6 @@ $$
                     n(R-R_0)\sum_{p\in\mathcal P}\log p .
 $$
 
-In particular equality of these two geometric ranks suffices for the sharp one-cut comparison. The four-line example on page 67 shows the limitation of the rank estimate. The unrestricted prime sum on the original marked systems remains open.
+In particular equality of these two geometric ranks suffices for the sharp one-cut comparison. The four-line example on page 67 shows the limitation of the rank estimate. For the signed words on a compatible arithmetic plane [AP-007.33y](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/388cebf6b631ce68d2bef1420c24471a63218950/research/foundations-rebuild/audit-of-opening-a-gap-in-a-prescribed-plane.md) already gives the unrestricted bound. The separate estimate here uses just one-sided comparisons and can give a smaller real allowance. Identifying independently specified marked systems with such a plane remains open.
 
 The [program](../../computations/support/invariant_subspaces_and_products.py) uses Python 3.10+ and the standard library. It checks exterior powers, mixed orders, common lifts, capped indices, the half-integral example, 96 local and 96 real determinant comparisons, 480 additional floors, the two flag examples and 180 exact orders at product multiplicities.
