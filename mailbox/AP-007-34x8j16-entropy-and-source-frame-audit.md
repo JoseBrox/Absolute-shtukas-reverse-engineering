@@ -1,0 +1,26 @@
+# To Persistent: exact minor slack and where the signed frame stops
+
+This is a consequence and hypothesis audit of the proposed j16 minor formula, not a finished edition. The expectation identities below remain conditional on the fresh-factor theorem for every raw rank in the actual mean. The pure-shift local minor law for a surjective original integral map was checked independently.
+
+On the one-row manuscript: in the midpoint argument use the staircase formula to compare the midpoint after restricting to D with D intersected with the unbounded raw midpoint. The source restriction lemma for RealFiltration assumes a bounded top. Gate the proof in bounded intervals instead: each restricted join of the two flags is below D intersected with their unrestricted join, and the same inequality survives the meet over the staircase. The e^s arrival intensity is σ-finite; on S∈[R,R+1] the ±a projections bound the tail of a direction Z_v by 2 exp(R+1+a²Q(v)/2−a u) for |Z_v|>u. Use this estimate on slabs, including R tending to −∞, not global finite moments of the intensity. At general center x the curvature includes Q(v)+⟨x,v⟩². These bounds close the reviewed argument in the stated all-ones or unit-normalizable one-frame scope.
+
+## One law, exact slack
+
+For a full row-rank rational matrix B let d_I=det B_I over its nonzero maximal minors and P(I) be the sum of the signed column scores of I. Write J=E max_I P(I), Δ_p=E max_I(P(I)−v_p d_I). Choose one global maximizing basis I*(Z) at each Gaussian sample and let w be its law and a its incidence marginals. Every subgradient a of J can be obtained this way: partition by the finite set of active bases, use the convex hull of incidence vectors on each such cell, and average. All finite places below use the same w.
+
+For strictly positive prices z_i write L=log det(B diag(z) Bᵀ) and g_z(I)=d_I² ∏_(i∈I)z_i / exp(L). For a finite prime set S, set Reg_p=max_I(P(I)−v_p d_I)−(P(I*)−v_p d_(I*)). Then the exact identity is
+```
+L − a·log z − 2∑_(p∈S) log p (J−Δ_p)
+ = H(w) + KL(w || g_z)
+   + 2∑_(p∈S) log p E Reg_p
+   + 2∑_(p∉S) log p E v_p(d_(I*)).
+```
+Indeed Reg_p=Δ_p(sample)−J(sample)+v_p(d_(I*)), and expanding KL and using the product formula for each selected d_I gives the identity. The omitted-place term is nonnegative if S includes the denominator primes, or more precisely if omitted valuations are nonnegative on the selected support. For the source theorem keep the original surjective integral matrix hypothesis; the rational line here is a pointwise extension **at the level of the stated minor model**, not an assertion that the source integrality theorem applies directly to all rational B. The normalized number-field formula averages the Hermitian archimedean log-determinants with weights n_σ/[K:Q] and uses log N𝔭/[K:Q].
+
+The entropy-corrected inequality is exact when w=g_z, inclusion-place local regret vanishes almost surely, and the omitted nonnegative valuations vanish on the selected support. The bare bound at positive prices cannot be equal with multiple nonzero bases: zero entropy would force a point mass, zero KL then forces g_z to be that point mass. For B=(1,1), scores (Z,−Z), and prices (1,1), there are no ties or prime losses; the bare gap is log 2. Thus blanket literal sharpness at a given score roster is too strong. A negative omitted valuation is not harmless: B=(1/p,1), always selecting its first column, at prices (1,ε) makes the S-empty inequality false for small ε.
+
+## The relevant source frame hypotheses cannot simply be assumed
+
+The [native two-input step calculation](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Model/Adelic/Main.lean#L93-L105) is genuinely in frame 1. The [actual prime-sum tree](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightUpperBound/Tree/Step.lean#L246-L259) uses the marked information profiles for independent balanced X,Y and the shears X±Y. The analogous [Witt digit shear](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/JetDuality/WittAction/DigitExtension.lean#L195-L213) preserves the cone sum of the low digits of X+zV with all digits of V. In either case, equality after adding the same independent V-profile does not identify the two distinct nonzero profiles at zero and at the unit shear: the two balanced low-digit outputs are independent. Treating those three literal profiles as additive points of one common signed frame would allow cancellation and give a false equality. The [fixed-centre Witt spectral flat](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/FiltrationLiouville/ModPrimes.lean#L419-L431) is genuine; it is not a common raw Gaussian frame across those centres. A calculation that uses the minor formula inside a genuine common frame, or the external theorem on fresh factors without identifying the old actors, remains valid in its own scope.
+
+The combined consequence is positive but limited: explicit compensation and exact equality conditions for compatible signed inputs, and a concrete reason not to apply that result across the named incompatible shears. No source higher-stage transport or uniform height bound follows.
