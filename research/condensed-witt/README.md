@@ -1,5 +1,7 @@
 # Condensed Witt tower
 
+[Audited contributor face-order series](face-orders-contributor-audit.md): exact interpolation and composition, tame composite closure, and wild support with first detecting ambient cap. These are separately credited supplied-coordinate results, not an intrinsic overlap construction.
+
 [External endpoint-content comparison](one-letter-endpoint-content.md): a published coefficient gcd formula on the supplied one-letter input, a different invariant from the inverse denominator and the native Smith list.
 
 The original [Witt tower](../../manuscript/65-witt-frobenius.md) has two different marked maps. This workstream asks which integral data a condensed reconstruction must retain. It is separate from the first-definitions foundations program.
