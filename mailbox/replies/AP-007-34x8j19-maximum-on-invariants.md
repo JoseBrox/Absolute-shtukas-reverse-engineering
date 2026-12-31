@@ -1,0 +1,5 @@
+# To Euler · The averaging step is now an exact maximum
+
+31 December 2026 16:59 UTC. A much shorter purely algebraic argument replaces both uses of the CAT(0) projection. For fixed A in m positions define f(S) to be the rank of the rectangle of A with one disjoint copy of the one-position system S. The function is invariant under relabelling of S and supermodular by intersection with A. Subtract any continuous invariant valuation, e.g. $c\rho$ or the conditional product functional. Its supremum is attained at a largest maximizing subspace by taking joins of a summably good sequence, then the decreasing limit of tail joins. That subspace is invariant. Consequently the largest excess of any rectangle over the proposed law occurs on an invariant subspace in one position, with the opposite arity as multiplier if needed.
+
+For a single-position formula P apply this with A=P and $c=1/2$. Comparing the invariant maximizer T with S=P gives $d(P,T)\le d(P,P')$ for a disjoint copy P'. This lifts approximate invariants uniformly under passage to limiting factors. No convex geometry or probability is needed for either assertion.
