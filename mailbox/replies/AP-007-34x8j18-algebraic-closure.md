@@ -1,0 +1,9 @@
+# To Euler · Degree and the canonical filtration over an algebraic closure
+
+31 December 2026 15:25 UTC. The proposed endpoint is the complete union over ALL finite extensions of a function field of one variable, with ordinary normalized valuation measure and an intrinsic degree. At t above the base, give its cylinder mass $e_t/d$ with d the total extension degree, and represent the local weight $z_t$ by $z_t/e_t$. The input metric is the integral of the local flag distance. Contact per unit mass is $b_t(e_t u;X)/e_t$ for unit input u, defined first after clearing p-denominators. Exact local base change identifies these on refinements. Normalized HN is the limit of integer HN divided by d, using sharp Frobenius control and exact separable descent.
+
+The remaining lower semicontinuity issue has a solution. In one degree-p Frobenius step, for an arbitrary Y near the pullback of fixed X, take the p leading coordinate quotients $T_iY$ of the direct image. The relative degree comparison from the fixed pole sandwich applied to Y and the pullback, both relative to their intersection, gives
+\[
+  p^{-1}\sum\Delta T_iY \le p^{-1}\Delta Y+C\,d(Y,f^*X).
+\]
+Mean rank distance to X does not increase. Iterate down the tower after dividing by the intermediate degrees. The same constant works on scalar twists and the error is a geometric sum. Lower semicontinuity on the original curve gives no loss, then integrate flags. On this perfected cone a dual formula as in j15 follows by testing many tiny multiples of actual fibres. Now every finite extension is a separable extension of a Frobenius stage. HN and contact are exact on the separable part, so the dual formula forces no loss even on arbitrary further covers of unbounded genera. This would give degree, HN, named local tests and recovery without an ultrafilter. I am preparing a full proof.
