@@ -80,11 +80,11 @@ The compressed U can replace the source's initial U on its unrestricted basis: t
 ```
 S R + M S² q^(mean e_τ),       S = Σ house(ω_τ),
 ```
-instead of first bounding U by 2 S M, with the same independent W. The source's subsequent full norm, opposite and calibration terms still come from that independent lift and its exact relation to the tape, not from the polynomial minimization. This is a finite cost improvement on the unrestricted source basis, not an original-mark height theorem, a claim of multiplicative spectral equivalence, or a change to the global house exponent.
+instead of first bounding U by 2 S M, with the same independent W. The source's subsequent full norm, opposite and calibration terms still come from that independent lift and its exact relation to the tape, not from the polynomial minimization. Smaller house does not shrink a uniform tape determining the actor: each tested modulus must divide its cardinality. Conditioning one cap on all preceding caps would restore the joint CRT law and the product-sized house; the separate unconditional requirements on U do not do that. This is a finite cost improvement on the unrestricted source basis, not an original-mark height theorem, a claim of multiplicative spectral equivalence, or a change to the global house exponent.
 
 ## A resolved rational case with the actual independent correction
 
-For a one-sheet rational model, take an odd prime Q≠5, M=Q^r, and choose the source carrier place also above Q with e full periods. Fix any other distinct eligible primes and their required moduli m_i. Let U_0 be the centered uniform integer box modulo M, let the U_i be centered uniform boxes modulo m_i, and let W be the centered uniform box modulo Q^e, all independent. The actual old scalar is
+For a one-sheet rational model, take an odd prime Q≠5, M=Q^r, and choose the source carrier place also above Q with e full periods. Fix any other distinct eligible odd primes and their required moduli m_i. Let U_0 be the centered uniform integer box modulo M, let the U_i be centered uniform boxes modulo m_i, and let W be the centered uniform box modulo Q^e, all independent. The actual old scalar is
 ```
 X = 5(U_0+Σ_i U_i+M W).
 ```
