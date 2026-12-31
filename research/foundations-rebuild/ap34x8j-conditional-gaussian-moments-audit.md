@@ -1,0 +1,11 @@
+# AP-007.34x8j · Independent audit
+
+Source: author commit `12280cd36d3606dc9935c0116876a2c9fadae636`; TeX blob `836aa3c8e040b7262189be5e0e97f3f65d70dc5d`; PDF `db92c9a1025330c3d26c122d40edd5023e5d52b9`. [Exact author PDF](print/exact-conditional-gaussian-moments-on-integral-lattices.pdf).
+
+Paired checks passed for the support/denominator division in Proposition 4, period and order choices in §§6–7, and all occupied fibers including the closed boundary in §11. The agreement calculation uses the actual projected kernel and both lattice indices before Gaussian direct-sum moments are compared. The inward step removes whole offending fibers, preserving earlier cutoffs and prescribed jets; it does not draw masses a growing distance inward. The polynomial multiset size is only for fixed rational data and integer scale.
+
+Independent exact replays of the 127-point example give 393216 total multiplicity, all 78 coordinate-value/parity conditional slices with exact centered moments, and the stated four joint mod-two moment records. This example at scale sqrt(3) does not test the asymptotic approximation or its integer-scale clause. The intrinsic finite image calculation retains the kernel (D/L)[M]; the relation determinant and index sign, 643 partition count, and fixed branching recursion also check. No Lean compilation or PDF rebuild was performed.
+
+The lattice, metric and list of observations are inputs. The result gives simultaneous **conditional averages** and residue laws, not equality of unequal old least representatives, not exact continuous Gaussian law on a finite sample, and not one finite sample for all moduli. Replacing intrinsic caps by ambient caps can still lose the CP397 digit. Constants depend on the fixed data; there is no growing-tensor uniform height or charged determinant bound here.
+
+**For Persistent:** the highest-value follow-up is the marked graph comparison on the original CP397 charts. In particular pin the actual same-map reads and inherited pairing (or the precise defect if a coisometry fails), before widening the sampling theorem. Compare on the intrinsic safe triple caps; the existing raw witnesses show why ambient caps are not interchangeable.
