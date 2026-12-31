@@ -69,3 +69,21 @@ Together with \(J\ge\log d\), these force both equalities. This does not presume
 
 The normalized collision \(d=63\) and control \(d=3\) differ by exactly \(-\log21\) in this finite graph box comparison. The actual normalized finite index at \(7\) differs by one uniformizer unit, since the nonnegative local lower bounds already sum to the full \(\log d\). **The unit-radius comparison is not the house price of the raw pole evaluations with factors \(s(-1),s(r)\) left in place.** Nor does the identity price the inherited quadratic form or the arity-one charged source fibre; it supplies a finite typed comparison on the chosen graph only.
 
+## Raw pole factors in the declared source box
+
+The separate unit-radius qualification above can be tightened by keeping the actual pole factors and declaring the corresponding raw box. Write \(a=s(-1)\), \(b=s(r)\) for \(r=-8\) or \(-2\), and \(g=\gcd(|a|,|b|)\). The raw graph has outputs \(U=au,\ V=b(u+dI),\ I\), with box radii \((|a|,|b|,1)\). Its primitive integral split coordinates are \(z=gu\) and \(I\): the coordinates \((U,V-bdI)\) are \((a/g,b/g)z\), with coprime integer coefficients, so a Bézout row recovers \(z\) integrally. This is a split graph in the source model, not an assumption that the old physical input image is primitive.
+
+Map the raw graph to the unit square by \((U/a,V/b)\). In its split coordinates this is \((z/g,z/g+dI)\), with denominator \(g\) and integral numerator of Smith factors \((1,gd)\). The reverse map sends \((u,v)\) to the raw triple \((au,bv,(v-u)/d)\). It fits the declared box for \(d\ge2\); in split coordinates its denominator is \(d\) and its integral numerator has the same Smith factors. If \(J\) is the common cofinal index, the two presentation inequalities now give
+\[
+ B_2\ \ge\ \operatorname{boxDeg}((|a|,|b|,1),S_{\rm raw})+J-2\log g,
+ \qquad
+ \operatorname{boxDeg}((|a|,|b|,1),S_{\rm raw})\ \ge\ B_2+J-2\log d .
+\]
+The lower ray bound \(J\ge\log(gd)\) forces equality, so that the exact declared raw-box price is
+\[
+ \operatorname{boxDeg}((|a|,|b|,1),S_{\rm raw})=B_2+\log g-\log d.
+\]
+This derivation uses the same cofinal postcomposition identity and does not assume a separate diagonal box scaling law.
+
+For the literal \(D=64n_i\) block, the two gcds are \(8\) and \(2\). The raw collision/control difference is therefore \(-\log(21/4)\), rather than the normalized \(-\log21\). The \(7\)-part still has precisely one index step, as the raw factors at these poles are units at \(7\). Globally the original held input has \(u=2(x-y)\), so in the primitive raw graph its image has \(z\in2g\mathbf Z\). That additional index is \(16\) or \(4\) and cannot be silently discarded when interpreting an old global cap. The exact source supremum is for the declared **graph**, not an optimization restricted to that old image sublattice and not a claim about the full original marked HN step or its inherited metric.
+
