@@ -46,23 +46,25 @@ For four odd q_i≥5 and a fixed centered radius D/2+j, j≤3, one can sharpen t
 ```
 a_0+4a_1+10a_2+20a_3 = 1+2(a_1+4a_2+9a_3) ≥ 0.
 ```
-So the decrease at this radius is at most 1. For the actual rosters (7,11,19,23) and (49,121,361,529), ε=1/2 is feasible and attains that bound. The exact centered second moments drop 88→87 and 35600→35599, with radius increased by three, not by one or two. Multiply by C for the squared physical norm of a single chart. To replay feasibility and the moments in integer arithmetic:
+So the decrease at this radius is at most 1. In fact ε=1/2 is feasible and attains that bound for **all four odd moduli at least five**. Partition each box of length q≥4 into intervals of lengths 4,5,6,7. Its polynomial is then a nonnegative sum of shifted box polynomials of those lengths. This reduces positivity of 2P+PQ to the 35 sorted base quadruples of lengths 4 through 7. The exact integer certificate below checks every coefficient of their products. Thus the exact first improvement is at radius D/2+3 and equals 1. For the actual rosters (7,11,19,23) and (49,121,361,529), the corresponding second moments are 88→87 and 35600→35599. Multiply by C for the squared physical norm of a single chart.
 ```python
-for qs, expected in [([7,11,19,23],87), ([49,121,361,529],35599)]:
+from itertools import combinations_with_replacement
+Q = [1,-4,6,-4,6,-4,1]  # 2*T**3 + T**3*Q(T) in the formula
+for qs in combinations_with_replacement(range(4,8),4):
     P = [1]
     for q in qs:
         nxt = [0]*(len(P)+q-1)
         for i,c in enumerate(P):
             for j in range(q): nxt[i+j] += c
         P = nxt
-    D = len(P)-1
-    def coeff(i): return P[i] if 0 <= i <= D else 0
-    Q = [1,-4,6,-6,6,-4,1]
-    R = [(j,2*coeff(j)+sum(c*coeff(j+3-i) for i,c in enumerate(Q)))
-         for j in range(-3,D+4)]
-    assert min(c for j,c in R) >= 0
-    assert sum(c*(j-D//2)**2 for j,c in R) == expected*sum(c for j,c in R)
+    for j in range(len(P)+6):
+        assert sum(c*P[j-i] for i,c in enumerate(Q)
+                   if 0 <= j-i < len(P)) >= 0
 ```
+
+With r≥5 odd moduli, the smaller-support perturbation by
+`1+ε(2(r−1)−r(T+T^−1)+(T²+T^−2))`
+also preserves all marginals and lowers the second moment (change 2(4−r)ε). The outermost new coefficient is positive and the nearer one cancels by the first two old coefficients 1,r. For small ε the old support remains positive. Thus the energy improvement already occurs at radius D/2+2; radius D/2+1 cannot improve because the outer coefficient of such a quotient is nonnegative.
 
 ## The full source roster is different
 
