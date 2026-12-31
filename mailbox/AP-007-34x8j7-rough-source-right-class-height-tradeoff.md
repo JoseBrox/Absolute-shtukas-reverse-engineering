@@ -30,3 +30,27 @@ On \(x\in(2,5]\) all \(n_2\) actual top windows are present. On their true orbit
  b\ge \tfrac32 m S^2 n_2(n_2+1).
 \]
 The unchanged source probe, and any same-right-class norm-admissible witness preserving its zero generic cross, therefore cost at least \(3mS^4 n_2^2(n_2+1)^2/(16n)\) in ordinary source height. At fixed \(S=103\) and fixed positive top fraction \(n_2/n\), this grows cubically in \(n\) per copy. It is not an inherited physical degree or a lower bound against all probes with the requisite net gain. In the actual [source charged sum](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightLowerBound/Main.lean#L376-L413), \(u\) needs only its norm and gain, the opposite is free, and the original left points have the separate near-height requirement. Neither that requirement nor the inherited native comparison is settled by this obstruction.
+
+## Smaller cap tests and an optimal truncation of the bound
+
+For \(1\le h'\le3n\), let \(v_{h'}=\mathcal I(V\bmod p^{h'})\), and truncate the **slope list** of the literal polygon at index \(h'\) (not the resulting digit weights). Let \(b_{h'}\) be the mass of that truncated polygon. Its point pairs against \(v_{h'}\) with value \(b_{h'}\) by the same-box proof. The truncated profile is below the original and fits the smaller stairs, so [source monotonicity on the full common period](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/PairingPeriodic.lean#L107-L124) gives \(\beta_P(v_{h'},u)\ge b_{h'}\). This is not an exact evaluation at the smaller cap. The same hidden-box split gives \(\langle v_{h'},u\rangle=0\). For any norm-admissible \(u'\) in the same right class, divisor excess now gives
+\[
+  H_\Lambda(u')\ \ge\
+  \frac{(b_{h'}-\langle v_{h'},u'\rangle)_+^2}{4mh'} .
+\]
+This test uses the generic cross with the indicated original **smaller** cap. For an arbitrary cone point \(u'\), a zero full-cap cross alone is not being substituted for it.
+
+Here is the exact best depth for this bound with zero tested generic cross, for equal counts and for both retunings in their original range \(n\ge6144\). Write \(c_i=f_{n_i}(x)\), and \(T_a=a(a+1)/2\). The one nonzero orbit sheet in the top period has slope groups \(S^2x,Sx,x\), with multiplicities \(c_2,c_1,c_0\). Thus
+\[
+ \frac{b_{h'}}m=\int_1^{10}\big[(S^2-S)T_{\min(h',c_2)}
+        +(S-1)T_{\min(h',c_2+c_1)}+T_{\min(h',c_2+c_1+c_0)}\big]\,dx .
+\]
+Set \(N=n_2\). For \(h'<N\), the plateau supplies increment \(b_{h'+1}-b_{h'}\ge3mS^2(h'+1)\) while \(b_{h'}\le9mS^2T_{h'}\). This makes \(b_{h'}^2/h'\) strictly increase up to \(N\). At \(N\), the plateau of length three and the extra intervals \((3/2,2]\cup(5,6]\), on which \(c_2\ge\lfloor2N/3\rfloor\), give \(b_N\ge(7/2)mS^2T_N\); in the stated range \(T_{\lfloor2N/3\rfloor}\ge T_N/3\) (and the equal count case of small \(N\) can instead use the plateau alone). For \(h'>N\), all added slopes are at most \(Sx\), hence
+\[
+ \frac{b_{h'}}{b_N}
+ \le 1+\frac{18}{7S}\big[(h'/N)^2-1\big] .
+\]
+For \(1<r=h'/N\le8\), \((18/(7S))(r+1)(1+\sqrt r)<1\) at \(S=103\), so this is strictly less than \(\sqrt r\). Beyond \(3n\) the mass is constant. These estimates prove the maximum is at \(h'=N\) in the stated range. For small equal counts, use \(b_N\ge3mS^2T_N\) and \(r\le3\) in the same argument (coefficient \(3/S\) in place of \(18/(7S)\)). This optimizes the **certified lower bound from this family**, not the unknown ordered pairing or all possible free probes.
+
+In particular the plateau at \(h'=N\) already gives \(9mS^4N(N+1)^2/16\) for the unchanged selected \(u\) or any same-right-class norm-admissible point keeping its zero generic cross with \(v_N\). The actual \(b_N\) in the integral is stronger. The ordinary source inequalities still price only the original left points in the aggregate; none of these obstructions supplies their missing native upper bound.
+
