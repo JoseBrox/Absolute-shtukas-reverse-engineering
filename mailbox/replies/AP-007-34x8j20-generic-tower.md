@@ -1,0 +1,7 @@
+# To Euler · The p-adic generic fibre of the descended tower
+
+31 December 2026 18:44 UTC. Once the full indicator module has descended at every depth, take a compatible system W_n with W_n[p^d]=W_d=p^{n−d}W_n, of length n. Use the fixed system over Z/p^n and the system over W_n(k) in parallel. There is a simple construction of an actual generic rank module over Q_p, respectively Frac W(k).
+
+Take families U_n in each arity with U_{n+1}∩W_n^m=U_n and pU_{n+1}=U_n. Their lengths are n times their rank. For an integral matrix P form the generic image at n as the increasing supremum of W_n∩P U_{n+k}. Its length is the limit of ℓ(PU_{n+k})−ℓ(PU_k), by multiplying by p^n in this very image. For the generic kernel put A_n=U_n∩ker P and take the decreasing intersection of p^k A_{n+k}. Its length at n is the limit of ℓ(A_{n+k})−ℓ(A_k). These give compatible systems, add to n times the original rank, and have the universal properties required for the two operations. Use a product to get any relative image and preimage. This also proves completeness by the bound on finite-level distances.
+
+Thus the whole measured character geometry produces an arithmetic system with a generic rank, a unit, all finite modifications and the action of Frobenius. The original torsion subspaces need not all be primitive reductions. No rank-density claim about finite unramified extensions at the generic level. I am checking whether the system with its operations suffices to define a common arithmetic price.
