@@ -1,0 +1,1367 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Arithmetic rigidity}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\fgprev}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/1a06455b1c7f034cd5d885d6dd1eba5f16863e7d/research/foundations-rebuild/print/an-integral-degree-for-arbitrarily-many-directions.pdf}{\textup{AP-007.34x8j12}}}
+\newcommand{\fgG}{\mathcal G}
+\newcommand{\fgC}{\mathcal C}
+\newcommand{\fgA}{\mathcal A}
+\newcommand{\fgL}{\mathcal L}
+\newcommand{\fgO}{\mathcal O}
+\newcommand{\fgD}{\mathcal D}
+\newcommand{\fgF}{\mathcal F}
+\newcommand{\fgcovol}{\operatorname{covol}}
+\newcommand{\fgJac}{\operatorname{Jac}}
+\newcommand{\fgLip}{\operatorname{Lip}}
+\newcommand{\fgav}{\operatorname{av}}
+\newcommand{\fgHS}{\mathrm{HS}}
+\newcommand{\fgop}{\mathrm{op}}
+\newcommand{\fgiso}{\mathfrak d}
+\hypersetup{pdftitle={Arithmetic rigidity from pair intersections},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j13}{Arithmetic rigidity from pair intersections}{Several families of subspaces in a single Euclidean lattice need not come from separate tensor factors. We give conditions on their volumes and pairwise intersections that force the arithmetic of the tensor product. The conclusion controls primitive volumes, real singular values and elementary divisors at all primes simultaneously. The same comparison works for systems of equations chosen after the marks are seen, with a bound linear in the number of rows and a logarithmic cost for their coefficients. For mixed determinants, pair measurements alone give a sharp bound with an absolute error constant and a characterization of equality.}
+
+\subsection*{What can be read from two marks at a time?}
+
+Suppose there are many half-dimensional rational subspaces in a lattice of covolume one. Call them marks. In one family any two are complementary. Across families we are told only a lower bound for the average dimension of an intersection.
+
+For example, consider the following experiment. Take four random marks from one family and four from another. In each family use the first two as axes, the third as diagonal and the fourth as the graph of an operator. Subtract the two operators, extended by zero on the respective second axes. How many solutions does the resulting equation have modulo a prime power? Does the answer change if one has to clear denominators? How large is the primitive lattice of rational solutions?
+
+Near the minimum mean volume, with one slope condition on the ambient lattice, the two families give a common limiting calculation. Within each family a Clifford algebra occurs. Across families an intersection of at least a quarter of the ambient dimension on average forces the tensor product. The comparison identifies a coefficient algebra and a compatible degree on one large subspace.
+
+The main issue is arithmetic. A matrix may be very small at the real place and still have full rank. One exceptional direction may carry arbitrarily much of a determinant. Sections~\ref{sec:exact} and~\ref{sec:transfer} explain how to exclude both phenomena with the required quantitative precision.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The hypothesis and a first statement}\label{sec:first}
+
+Let $\Lambda$ be a Euclidean lattice of covolume one, of even rank $D>0$. Write $E=\Lambda\otimes\Q$ and extend scalars to $\R$ for inner products. For a rational subspace $V\subset E^l$ set
+\[
+  \Lambda_V=V\cap\Lambda^l,\quad d(V)=\log\fgcovol(\Lambda_V),
+        \qquad h(V)=d(V)/D .
+\]
+Thus we use the entire lattice in the subspace, called the primitive lattice, and normalize by the dimension of \emph{one} ambient row. We use the induced metric, the product metric on several rows, natural logarithms and $d(0)=0$. Write $d(\Gamma)$ for the log covolume of another lattice in its span. Say that $\Lambda$ is \emph{semistable} if $d(V)\ge0$ for every rational $V\subset E$.
+
+There are $k\ge1$ families on this one space. Family $a$ consists of $Q_a$ named subspaces $U_{ai}$ of dimension $D/2$, with
+\[
+                 U_{ai}\oplus U_{aj}=E\quad(i\ne j).
+\]
+There is no integral splitting assumption. Define
+\begin{align}
+ e_a&=4\fgav_i h(U_{ai})-\log\sqrt2+\frac1{2(Q_a-1)}, \label{eq:defect}\\
+ e_{ab}&=\left(\tfrac14-
+         \fgav_{i,j}\frac{\dim(U_{ai}\cap U_{bj})}{D}\right)_+,
+       \qquad a<b, \nonumber\\
+ \epsilon&=\sum_a e_a+\sum_{a<b}e_{ab}. \nonumber
+\end{align}
+Here $\fgav$ is the uniform mean and $x_+=\max(x,0)$. We will prove $e_a\ge0$. The exact minimum of $\fgav_i h(U_{ai})$, allowing $D$ to vary, is
+\begin{equation}\label{eq:min}
+                     \frac18\log\frac{2(Q_a-1)}{Q_a}
+\end{equation}
+by \fgprev, Theorem~1 and its integral construction. We use a tangent inequality at the limiting value in \eqref{eq:defect}. This costs only $O(Q_a^{-2})$ in $e_a$ at the finite minimum.
+
+Sample $q_a\ge3$ distinct names in order, uniformly in each family, independently across families. Assume $Q_a\ge q_a+6$. The numbers $k,q_a$ stay fixed. For two sampled names in a family, write $p_{i|j}$ for the rational projection onto $U_i$ along $U_j$, suppressing the family index. Its graph is given by $y\in U_i,\ x-y\in U_j$. In particular the operation is defined by the original marks.
+
+A system of linear equations may use these projections and rational scalars, and may have auxiliary unknowns. One may take the image of the solution space, impose further equations and apply a linear map to the result. The following statement concerns such systems with fixed formulas. We give the quantitative version for varying formulas in Section~\ref{sec:main}.
+
+\begin{theorem}[Pairwise determination]\label{thm:first}
+Suppose $\Lambda$ is semistable. Compare each system on the sampled marks with the same system on the fixed tensor product in Section~\ref{sec:ref}. Divide every quantity by the dimension of one ambient row in its own system.
+\begin{enumerate}
+\item The expected absolute errors in dimensions are $O(\epsilon)$. For every map on a resulting rational space, the expected sum of absolute errors in its signed elementary-divisor counts, over every prime and depth with weight $\log p$, is $O(\epsilon)$.
+\item The expected absolute errors in the log covolumes of primitive lattices and in the log Jacobians of the maps are $O(\sqrt\epsilon+\epsilon)$. Positive definite row metrics are allowed. The same bound holds for the entire list of logarithms of nonzero singular values, in the distance of Section~\ref{sec:tests}.
+\end{enumerate}
+The constants may depend on the sampled counts, the formulas and the chosen metrics. In particular these conclusions give convergence in mean if $Q_a\to\infty$, the mean heights tend to $(\log2)/8$ and every cross mean intersection has dimension at least $(1/4-o(1))D$.
+\end{theorem}
+
+Sampling is important. A small number of names can be exceptional. No assertion about a particular named tuple follows from its family's mean alone. Our proof gives a separate deterministic criterion for such a tuple, using a bounded number of extra marks.
+
+\Needspace{8\baselineskip}
+\ntitle{The comparison lattice}\label{sec:ref}
+
+Here is a finite construction using just the names in the sample. In one family put $m=q-2$. In a real vector space take orthogonal vectors $z,v_1,\ldots,v_m$, each of squared length $1/2$. Let $\fgD_m$ be the Clifford algebra of the lattice with ordered basis
+\[
+           e_i=z+v_i\ (1\le i\le m),\qquad u=2z .
+\]
+Our convention is $v^2=|v|^2$. Thus the algebra is generated over $\Z$ by
+\begin{equation}\label{eq:cl}
+ e_i^2=1,\quad e_i e_j+e_j e_i=1\ (i\ne j),\quad
+                    u^2=2,\quad e_i u+u e_i=2 .
+\end{equation}
+The products of distinct generators in increasing order, including $1$, form a basis. Indeed the relations put any word in that order. On the real exterior algebra act by exterior multiplication plus contraction. The images of $1$ under the ordered words have the respective exterior monomials as leading terms, proving independence. Write $\langle\ ,\ \rangle_0$ for the resulting exterior inner product on the algebra. It is rational in the ordered basis. Left or right multiplication by a unit vector is a self-adjoint isometry, as one sees in an orthonormal basis starting with that vector.
+
+Use the even and odd parts $X,Y$ for word parity as the first two marks. For the remaining marks take
+\[
+                     \{x+e_i x:x\in X\}.
+\]
+All spans over a field are understood when we use these lattice descriptions for subspaces. Every pair splits the lattice since $e_i$ and $e_i-e_j$ for $i\ne j$ square to $1$. Write $L_v$ for left multiplication by $v$. Multiply the inner product
+\[
+                   \langle x,(I-L_z)y\rangle_0
+\]
+by the positive scalar giving covolume one. It is positive definite since $L_z^2=I/2$. The reflection across each mark is $2P-I$, where $P$ denotes orthogonal projection in this last inner product.
+
+By \fgprev, Proposition~8, each mark has height $(\log2)/8$ and any two distinct reflections anticommute. To see the angle directly, the axes have the original inner products up to scale, and a vector $x+e_i x$ has the same norm as $x$ by \eqref{eq:cl}. The distance to the second axis is $\|x\|/\sqrt2$ by the Schur complement. Subtracting one graph vector from another with the same first coordinate and using the isometry of $e_i-e_j$ gives the same distance ratio between graphs. The resulting principal angles $\pi/4$ give anticommutation in each two-dimensional angle plane.
+
+For $k$ families take the tensor product of these lattices over $\Z$ with the product inner product. Each named subspace occupies just its own factor and is full in the others. We call this the \emph{reference}. Its rank is $\prod_a2^{m_a+1}$. On it, all the $p_{i|j}$ preserve the lattice and the operators from distinct families commute.
+
+We will also use this construction with extra names and keep the original ones first. Normalized ranks, elementary divisors, heights and real singular value lists on the original formulas are unchanged. Here and below a normalized list means its counting measure divided by the ambient rank. For the integral part, the algebra on just the old $e_i$, denoted $C_m$, occurs as direct summands
+\[
+                \bigoplus_J C_m e_1^{|J|\bmod 2} e_J ,
+\]
+where $e_J$ runs over ordered words in the additional generators, including the last generator $u$. This follows from the basis and the unit $e_1$. Each right multiplier is even and respects all old graphs. For heights this is the finite realization of the common limit in \fgprev, Theorem~6, Corollary~7 and Proposition~8. For the real assertion the reflections satisfy the same signed multiplication rules. After an enlargement to an even number of names in each family there is a unique real orthogonal representation up to multiplicities with those rules, as proved in Section~\ref{sec:round}. To compare the original space directly with its enlargements one can also use the extra vector $u$, as follows.
+
+In a larger model the vectors $z,v_1,\ldots,v_m$ remain the same. In the exterior metric use their span and its orthogonal complement. Products of orthonormal basis vectors of the complement give orthogonal copies of the old real algebra, using right multipliers corrected by $e_1$ for odd parity as above. These identifications intertwine $L_z$ and all the old marks. A common scalar change of inner product has no effect on singular values when made on source and target. This proves the real assertion without any parity restriction.
+
+\subsection*{The experiment with two ordered quadruples}\label{sec:experiment}
+
+In one family define
+\[
+                  T=p_{1|2}\,p_{3|1}\,p_{2|1}\,p_{4|2}\,p_{1|2}.
+\]
+In graph coordinates this takes the fourth graph followed by the inverse of the third on the first axis, and is zero on the second. In the reference for four marks, $T|_X=L_{e_1 e_2}$ and $T^2-T+I=0$ on $X$. Set $\zeta=(1+\sqrt{-3})/2$, $\fgO=\Z[\zeta]$. Then $X$ is two free copies of $\fgO$ with $T$ multiplication by $\zeta$, by the parity-corrected copies just described.
+
+Use the difference of these two operators for two families. In the reference of rank $64$ it has kernel
+\begin{equation}\label{eq:kernel}
+        (Y\otimes Y)\ \oplus\
+        K,\qquad K=\ker(T\otimes I-I\otimes T\mid X\otimes X).
+\end{equation}
+On the two mixed blocks it is invertible over $\Z$. On one pair of copies of $\fgO$ its cokernel on $X\otimes X$ is
+$\fgO\otimes_{\Z[t]}\fgO=\fgO$, with $t$ acting by $\zeta$. Thus all nonzero Smith entries are units. The kernel fraction is $(16+8)/64=3/8$, and the solution count modulo $p^j$ is $p^{24j}$. Multiplying the operator by an integer $b\ne0$ changes the logarithm to base $p$ of this count by $40\min(j,v_p(b))$.
+
+The primitive kernel height in \eqref{eq:kernel} is
+\begin{equation}\label{eq:kernelheight}
+                       \frac{4\log2+6\log3}{64}.
+\end{equation}
+Here is a calculation which keeps the angle between the two summands. The axes have covolume $2$ each. In the complex coordinates of $\fgO^2$ the first axis has the real part of a Hermitian metric $A$ because $T$ is an isometry and $(2T-I)/\sqrt3$ is an orthogonal complex structure. Thus
+\[
+                        (\sqrt3/2)^2\det A=2 .
+\]
+Under $x\otimes y\mapsto(xy,x\bar y)$ the real tensor square of the complex line is a pair of complex lines with half the usual metric on each. On the lattice the image is the pairs in $\fgO^2$ congruent modulo $\sqrt{-3}$, by using $1,\zeta$ in the second coordinate of the tensor. The kernel of the difference lies in the first component and has lattice $\sqrt{-3}\fgO$ there. In four such components its covolume is
+\[
+          \fgcovol(K)=(3\sqrt3/4)^4(\det A)^4=144 ,
+\]
+using the metric $\tfrac12 A\otimes A$ on that component. Orthogonal projection from $X$ to $Y$ scales lengths by $1/\sqrt2$. From $X\otimes X$ to $Y\otimes Y$ it therefore scales by $1/2$. Projecting $K$ off the latter space multiplies its volume by $(\sqrt3/2)^8$. The other summand has covolume $2^8$. Multiplication gives \eqref{eq:kernelheight}.
+
+In the original lattice one may implement every projection by its two membership equations and quantify the intermediate unknowns, even at a prime where a pair fails to split. Corollary~\ref{cor:congruence} applies to that interpretation of the congruence. Clearing denominators and applying an integral matrix is a different test. It is covered as well, at a cost that records the scalar used.
+
+\Needspace{8\baselineskip}
+\ntitle{Measuring errors at all places}\label{sec:tests}
+
+We give definitions with unnormalized counts. Let $T$ be a rational map on a rational subspace $W$ of several rows, with values in another row space. Its image is $I_T$ and its kernel in $W$ is $K_T$. Use the primitive lattices of $W,I_T$ on the two sides. At a prime $p$, take the integer exponents $v$ of the \emph{nonzero} entries $p^v$ of its Smith form over $\Z_p$ between these lattices. Negative exponents are allowed. Equivalently clear a denominator, take ordinary elementary divisors and subtract the valuation of the denominator. For $j\ge1$ put
+\[
+   m_{p,j}^+=\#\{v\ge j\},\qquad m_{p,j}^-=\#\{v\le-j\},\qquad
+   m_\pm=\sum_{p,j}m_{p,j}^\pm\log p .
+\]
+We write $m$ for the pair of tables. Their distance is the norm of the difference,
+\[
+                     \|m\|_{\rm fin}=\sum_{\pm,p,j}|m_{p,j}^\pm|\log p .
+\]
+In this formula signed linear combinations of tables are allowed. Use absolute values \emph{before} summing over primes. For $M=T\Lambda_W,\ N=\Lambda_{I_T}$ one has
+\begin{equation}\label{eq:den}
+        m_+=\log[N:N\cap M],\qquad m_-=\log[M:N\cap M].
+\end{equation}
+The latter is the log index in $\Lambda_W$ of the inputs having integral output. We call it the denominator cost.
+
+At the real place let $s_i$ run over the positive singular values in decreasing order, with the specified source and target metrics. Write
+\[
+  \nu=\sum_i\delta_{\log s_i},\qquad
+  \gamma_\pm=\sum_i(\pm\log s_i)_+,\qquad
+  \|\nu\|_*=\sup_{\substack{\fgLip(f)\le1\\f(0)=0}}
+                  \left|\int f\,d\nu\right|.
+\]
+Here $\delta_x$ is a point mass and $f$ ranges over real functions on $\R$. We track the mass, namely rank, separately. In particular this distance compares lists of different lengths by permitting padding with singular values equal to one. The log Jacobian is $\gamma_+-\gamma_-$.
+
+With the indicated metric on each subspace the volume identity is
+\begin{equation}\label{eq:coarea}
+       d(I_T)+d(K_T)+m_++\gamma_-
+                 = d(W)+m_-+\gamma_+ .
+\end{equation}
+Indeed, project a lattice basis extending a basis of the kernel off the kernel. Its quotient volume is multiplied by the product of the positive singular values. Comparing the resulting lattice to the primitive image gives \eqref{eq:den}. The identity includes zero maps.
+
+\subsection*{Presentations and their size}
+
+A word is a composition of named projections $p_{i|j}$ from the sampled lists. It may be empty, meaning the identity. Fix a finite list of words. A matrix between row spaces has the form
+\begin{equation}\label{eq:matrix}
+              F=\sum_w F_w\otimes w,\qquad
+       L(F)=\sum_w\big(m_-(F_w)+\gamma_+(F_w)\big) .
+\end{equation}
+The scalar matrices $F_w$ have rational entries. Their costs use ordinary integer coordinate lattices and orthonormal coordinates. Thus the real part is a sum of logarithms, charging only singular values above one. The cost belongs to the displayed presentation.
+
+For matrices $A,B,T$ of this kind take the test
+\begin{equation}\label{eq:test}
+   A:E^u\to E^v,\quad B:E^u\to E^l,\quad T:E^l\to E^b,
+         \qquad W=B\ker A,\qquad T|_W .
+\end{equation}
+Allow arbitrary positive definite row metrics $R$ on $E^l$ and $S$ on $E^b$. This means the tensor product of the displayed row form with the given coefficient inner product. Write $d_R$ for the resulting log covolume. Put
+\begin{align}
+ n&=1+u+v+l+b,\qquad \omega(R)=\sum_i|\log\lambda_i(R)|, \nonumber\\
+ L&=L(A)+L(B)+L(T),\qquad L'=L+\omega(R)+\omega(S), \label{eq:size}
+\end{align}
+where $\lambda_i$ are eigenvalues. All sizes and scalar entries may vary.
+
+This format includes arbitrary systems of membership tests and scalar linear equations with projection from extra variables. For instance $x\in U_i$ means $p_{i|j}x=x$. By keeping intermediate rows, one can use only the words of length zero and one, regardless of the number of linear operations.
+
+\Needspace{8\baselineskip}
+\ntitle{A uniform bound for varying equations}\label{sec:main}
+
+A slope condition weaker than semistability will suffice. For $t\ge0$ define
+\begin{equation}\label{eq:slope}
+ \beta_t=\frac1D\max_{V\subset E}
+        \big[-d(V)-t\min(\dim V,\codim V)\big].
+\end{equation}
+The maximum is over rational subspaces, including zero and full, and is nonnegative. It exists since the primitive exterior products in each degree belong to a lattice. Semistability is $\beta_0=0$.
+
+For any additive statistic $\sigma$ in a test let $\sigma^0$ denote the same statistic on the reference of rank $d_0$. Write
+\[
+                [\sigma]=\sigma/D-\sigma^0/d_0 .
+\]
+This notation includes signed measures and tables. In particular $[\dim W]$ refers to the difference of the two dimension fractions. The reference uses the same scalar matrices, row metrics, words and order of names.
+
+\begin{theorem}[Uniform arithmetic rigidity]\label{thm:main}
+For every sampled tuple there is a number $\tau\ge0$, given by the pair tests of Section~\ref{sec:pairs}, with $\E\tau\le C\epsilon$. For every $t\ge0$ put
+\[
+                       \eta=e^{10t}\tau+\beta_t .
+\]
+Simultaneously for all tests \eqref{eq:test} we have
+\begin{align}
+ |[\dim W]|+|[\rank(T|_W)]|
+                &\le C n\eta/(1+t), \label{eq:ranks}\\
+ \|[m(T|_W)]\|_{\rm fin}
+                &\le C\eta\big(n+L/(1+t)\big), \label{eq:finite}\\
+ |[d_R(W)]|+\|[\nu(T|_W)]\|_*
+                &\le C\big(n\sqrt\tau+\eta(n+L'/(1+t))\big).
+                                                        \label{eq:reals}
+\end{align}
+Constants depend only on the sampled counts and the fixed word list. They are independent of $D$, the lattice, the numbers $Q_a$, the scalar matrices, row dimensions, metrics and $t$.
+\end{theorem}
+
+For semistable lattices, take $t=0$ and use $\E\sqrt\tau\le\sqrt{\E\tau}$. This proves Theorem~\ref{thm:first} from Theorem~\ref{thm:main}. In fact one can take the supremum of the error divided by $n+L$ or $n+L'$ as appropriate \emph{inside} the expectation. For a sequence with $\epsilon\to0$, the resulting mean errors still tend to zero if
+\[
+                  \lim_{t\to\infty}\limsup \beta_t=0 ,
+\]
+where the inner limit superior is along the sequence. First hold $t$ fixed and then let it increase. Section~\ref{sec:failure} explains what can go wrong without this control.
+
+\begin{corollary}[Equations with witnesses at every depth]\label{cor:congruence}
+Let $\Gamma$ be a product of primitive lattices of sampled marks and full rows. Let $A,B$ be integral scalar matrices on its coordinates of rows, with full target rows. In $\Lambda^l/p^j\Lambda^l$ take the image
+\[
+    \{Bx:x\in\Gamma/p^j\Gamma,\ Ax=0\bmod p^j\}.
+\]
+Write $\ell_p(j)$ for the logarithm to base $p$ of its cardinality, $\ell_p(0)=0$, and $r$ for the dimension of $B\ker A$ on the rational source. Then
+\begin{align}
+ \sum_p\log p\sum_{j\ge1}
+       |[\ell_p(j)-\ell_p(j-1)-r]|
+             &\le C\eta\big(n+L/(1+t)\big),\label{eq:increments}\\
+ \sum_p\log p\,\sup_{j\ge1}|[\ell_p(j)-jr]|
+             &\le C\eta\big(n+L/(1+t)\big).\nonumber
+\end{align}
+Here $n$ counts one plus the numbers of source and target rows together, $L=L(A)+L(B)$. Also $|[r]|\le Cn\eta/(1+t)$.
+\end{corollary}
+
+\begin{proof}
+The cardinality in question is the order of the image of the stacked map $(A,B)$ divided by the order of the image of $A$, both on the indicated source modulo $p^j$. The increment for one map $F$ is
+$\rank F-m^+_{p,j}(F)$. This follows by adding $\max(j-v,0)$ over its nonzero elementary divisors. The ranks subtract to $r$. The source is primitive in the full rows and can be specified rationally by the diagonal projections onto the chosen marks. Thus its \emph{primitive} lattice in the theorem is exactly $\Gamma$. No claim that these diagonal projections are integral on the original lattice is needed. Apply \eqref{eq:ranks} and \eqref{eq:finite} to the two restrictions. Stacking has at most a linear additional cost in the row count by the inequalities below. Partial sums give the second assertion.
+\end{proof}
+
+Arbitrary integral membership equations are included by adding variables in the indicated marks. In particular one may implement $p_{i|j}$ by the equation $x=y+z$ with $y\in U_i,\ z\in U_j$ and read output $y$. For a fixed $p,j$ the ordinary error in normalized length is controlled too. The subtraction of the rational term is necessary to sum a bound over all depths when the rational ranks differ.
+
+\subsection*{Following one actual image by another operation}
+
+Suppose a subsequent test uses the embedded image $M=B\Lambda_X$, with $X$ the kernel of a rational system, and a second image $N=C\Lambda_Y$ given in the same way. These lattices may be far from primitive. Their log covolumes are controlled by Theorem~\ref{thm:main} through equalities such as
+\[
+              d(M)=d(BX)+m_+(B|_X)-m_-(B|_X).
+\]
+Replacing $M$ by its saturation before the next operation could change the answer even if one also knew the abstract finite quotient. The following comparison keeps the two embedded images.
+
+\begin{corollary}[Two embedded images]\label{cor:images}
+Let $T$ map the rational rows containing $M$ to those containing $N$. Put $U=(TBX)\cap(CY)$. In $U$ compare the lattices $TM\cap U$ and $N\cap U$. The full signed tables of the identity from the former to the latter satisfy \eqref{eq:finite}, using the total size of the two presentations and $T$. When $TBX\subseteq CY$, these are the signed tables of $T$ from $M$ to $N$. That interpretation assumes the containment on the system where it is used.
+\end{corollary}
+
+\begin{proof}
+In the original witness rows form
+\[
+                  J=\{(x,y)\in X\oplus Y:TBx=Cy\}.
+\]
+Take its primitive lattice \emph{before} projecting. Write $\pi_X,\pi_Y$ for the two projections. Under $TB$ the primitive lattice of $\pi_XJ$ maps onto $TM\cap U$, whereas $\pi_X\Lambda_J$ maps onto $TM\cap N$. Both contain the same integral kernel. The quotient for this projection is therefore $(TM\cap U)/(TM\cap N)$. For the other projection it is $(N\cap U)/(TM\cap N)$. By \eqref{eq:den}, or by diagonalizing the relative position, the positive columns for $\pi_X$ give precisely the negative columns of the comparison, and those for $\pi_Y$ its positive columns. Apply Theorem~\ref{thm:main} to both projections. Composition and stacking have the stated cost by Lemma~\ref{lem:refsize}.
+\end{proof}
+
+The same device permits unsaturated images to be used in further linear membership constraints. Keep the input witnesses and append the required integral equalities, counting all rows and scalar occurrences of the resulting presentation. This is a statement about systems with finitely many variables and existential quantification.
+
+\subsection*{Proof strategy}
+
+First we recover the relations of a finite-dimensional algebra from volumes and intersections. Real approximation is only the first step. We use \eqref{eq:coarea} to show that the errors in an integral multiplication table vanish on one rational subspace $H$ of small codimension.
+
+Next we compare $H$ with copies of the reference. At finite places two choices of enlargement allow integral matrix units at every prime, including two. At infinity a comparison of representations gives a single isomorphism with small total logarithmic distortion. Determinants of changes of this isomorphism have a fixed power law on all derived subspaces.
+
+Finally, at each place, split off a summand common to the original system and $H$. A change of lattice or metric with small cost makes this possible. Only the remaining summands need estimates involving the scalar coefficients. The key sign in \eqref{eq:coarea} is that large finite indices and very small real singular values are charged on the same side.
+
+\Needspace{8\baselineskip}
+\ntitle{The pair estimates}\label{sec:pairs}
+
+Use lower-case $m_a=q_a-2$ as above. Write $M_a$ for the least odd integer at least $m_a$, $s_a=M_a+3$ and $R_a=s_a+2$. Enlarge the tuple to $R_a+2$ distinct names in each family, keeping the sampled names first. This takes at most six more per family. In the rest of the proof we use this enlarged reference, denoting its rank by $d_0$. All constants $C$ may increase from line to line and have the dependencies of Theorem~\ref{thm:main}.
+
+Write $P_i$ for the orthogonal projection onto a mark and $S_i=2P_i-I$ for its reflection. Put $r=D/2$. For a pair in the same family let $x_1,\ldots,x_r$ be the squared cosines of the principal angles. Thus these are the eigenvalues of $P_i P_j P_i$ on $U_i$, with mean $\bar x=2\tr(P_iP_j)/D$. All are less than one. Define
+\begin{align}
+  g(x)&=-\tfrac12\log(1-x),\qquad
+  b(x)=g(x)-g(1/2)-(x-1/2),\nonumber\\
+  \delta_{ij}
+     &=\frac2D\log[\Lambda:\Lambda_{U_i}+\Lambda_{U_j}]
+                          +\frac1r\sum_{\ell=1}^r b(x_\ell). \label{eq:delta}
+\end{align}
+For a pair from different families use instead
+\[
+           \delta_{ij}
+              =\frac{\tr(P_iP_j)-\dim(U_i\cap U_j)}D .
+\]
+Both are nonnegative. For the first use $g'(1/2)=1$ and
+$g''\ge1/2$, so $b(x)\ge(x-1/2)^2/4$. For the second, each dimension of intersection contributes one to the trace.
+
+Let $\tau$ be the minimum over enlargements of the sum of $\delta_{ij}$ over all unordered pairs in the enlarged tuple. Fix a minimizing enlargement once. The proof works with any enlargement and its corresponding sum.
+
+\begin{lemma}\label{lem:pairs}
+One has $e_a\ge0$ and $\E\tau\le C\epsilon$. For the chosen enlargement,
+\begin{equation}\label{eq:anti}
+ \begin{aligned}
+ \|S_iS_j+S_jS_i\|_{\fgHS}^2&\le C D\delta_{ij}
+   &&\text{within a family},\\
+ \|S_iS_j-S_jS_i\|_{\fgHS}^2&\le C D\delta_{ij}
+   &&\text{across families}.
+ \end{aligned}
+\end{equation}
+Here $\|X\|_{\fgHS}^2=\tr(X^*X)$.
+\end{lemma}
+
+\begin{proof}
+The volume of two primitive bases together is the product of their volumes times the product of the sines. Within a family this gives
+\[
+    2(h(U_i)+h(U_j))=\delta_{ij}+\log\sqrt2+\bar x-1/2 .
+\]
+Write $\bar S_a=Q_a^{-1}\sum_i S_i$ in that family. Since
+$\tr(S_i S_j)/D=2\bar x-1$,
+\[
+   \frac{\|\bar S_a\|_{\fgHS}^2}{D}
+       =\frac1{Q_a}+\frac{Q_a-1}{Q_a}
+                               \fgav_{i\ne j}(2\bar x-1).
+\]
+Consequently $e_a=\fgav_{i\ne j}\delta_{ij}
+ +\frac{Q_a}{2(Q_a-1)}\|\bar S_a\|_{\fgHS}^2/D$.
+For a cross pair, the mean trace divided by $D$ is
+$1/4+\tr(\bar S_a\bar S_b)/(4D)$ since the reflections have trace zero. Thus the mean gap is at most $e_{ab}+\sqrt{e_a e_b}/2$. Complete the random tuple by uniform sampling without replacement. Each position pair has the corresponding mean, proving the assertion for the minimum.
+
+In an angle plane the anticommutator of the reflections equals $2(2x-1)I$. For any two projections the squared commutator norm is $2\sum_\ell x_\ell(1-x_\ell)$ by taking traces. Terms with $x_\ell=1$ vanish and the sum of the remaining $x_\ell$ is the cross gap times $D$. This proves \eqref{eq:anti}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Rounding the real reflections}\label{sec:round}
+
+We record explicitly the stability fact we need. It uses a finite group of fixed size. Throughout the proof a replication is an orthogonal direct sum of copies, with direct sum lattice when lattices are present. All dimension, volume and table statistics scale linearly with the number of copies.
+
+\begin{lemma}\label{lem:round}
+After $d_0$ replications of the real space, identify it isometrically with $D$ copies of the reference so that for every enlarged name
+\[
+                        \|S_i-S_i^0\|_{\fgHS}\le C\sqrt{\tau D}.
+\]
+Superscript zero denotes a reference operator. We suppress the replication in operator notation.
+\end{lemma}
+
+\begin{proof}
+Use a finite group generated by a central sign of order two and involutions indexed by the enlarged names. Distinct involutions in one family commute up to this sign, and those from different families commute. Its elements are signed ordered products of distinct generators. Indeed sorting a concatenation contributes one sign for each inverted pair in a family, a bilinear function modulo two of the two incidence vectors. This also constructs the group directly.
+
+Real orthogonal representations with the sign acting by $-I$ have only one irreducible type. To check this, the group algebra with that sign imposed is a tensor product of real Clifford algebras on orthonormal generators, an even number $R_a+2$ in each family. After complexification each is a full matrix algebra. For $2b$ generators, pair them into mutually dual isotropic sets by a complex change of basis. Exterior multiplication and contraction on an exterior algebra in $b$ variables generate all matrix units. Take the product of the empty-coordinate projections to project onto the scalar, then use contractions and insertions. The dimension $2^{2b}$ gives equality. The tensor product is again a matrix algebra. Any two nonzero real representations therefore have a nonzero complex intertwiner between their complexifications, hence a nonzero real one by taking real or imaginary part. On irreducibles this is an isomorphism. Its polar part is orthogonal. Orthogonal complements are invariant, proving the assertion.
+
+On the replicated actual space $V$ of dimension $d_0D$, send a signed ordered word $g$ to the corresponding product $S(g)$. It is orthogonal. By \eqref{eq:anti} and bounded word length,
+\[
+                 \|S(g)S(h)-S(gh)\|_{\fgHS}\le C\sqrt{\tau D}.
+\]
+On the direct sum indexed by the group $\fgG$, with left regular action $\lambda$, use the isometry
+\[
+        Jx=|\fgG|^{-1/2}\sum_{g\in\fgG} e_g\otimes S(g)^{-1}x .
+\]
+Then $\lambda(h)J-JS(h)$ has the same bound, and the central sign acts exactly by $-I$ on the range.
+
+Average $JJ^*$ over conjugation by $\lambda$. The resulting positive contraction is within $C\sqrt{\tau D}$ of $JJ^*$ in Hilbert--Schmidt norm. It is supported in the negative sign space. Its spectral projection at $[1/2,1]$ is invariant and still within $C\sqrt{\tau D}$ of $JJ^*$. Indeed rounding at $1/2$ minimizes squared distance to an orthogonal projection, by diagonalizing the contraction and minimizing each affine term in the diagonal entries of the projection. The difference in ranks is $O(\tau D)$ since for projections it is bounded in absolute value by the squared distance.
+
+The dimension $d_0D$ is a multiple of the irreducible dimension because the reference is an exact representation. Add or remove invariant irreducible summands in the negative sign space to reach that dimension. There is room since this space already contains $JV$. The adjustment costs at most $C\sqrt{\tau D}$ in the same norm. There is now an isometry $J'$ onto this invariant space with $\|J'-J\|_{\fgHS}\le C\sqrt{\tau D}$. In principal coordinates use $1-\cos\theta\le\sin^2\theta$. Pulling back $\lambda$ by $J'$ gives an exact representation with the asserted approximation. Identify it orthogonally with the indicated copies of the reference by the first paragraph.
+\end{proof}
+
+\subsection*{Controlling products and small exceptional spaces}
+
+For a map $F$ let $a_j(F)=\sum_{i\le j}\log^+s_i(F)$, padding by zeros in the sum, with $\log^+s=\max(0,\log s)$ for $s>0$. We use
+\begin{align}
+ a_j(XY)&\le a_j(X)+a_j(Y),\nonumber\\
+ a_j(X+Y)&\le j\log2+2a_j(X)+2a_j(Y). \label{eq:logs}
+\end{align}
+The first follows by taking the maximum of the log operator norms on exterior powers of orders $0,\ldots,j$. For the second use $s_{2i-1}(X+Y)\le s_i(X)+s_i(Y)$ by intersecting the two subspaces in the minimax formula. The denominator cost $m_-$ is subadditive under composition and sum, as one sees by restricting the input lattice so that each required intermediate output is integral. Pulling back a sublattice costs at most its log index. These observations apply to stacked maps by inserting into separate blocks and adding.
+
+Say that $F$ differs from a bounded reference operator by a sum of two errors if, in the coordinates of Lemma~\ref{lem:round},
+\begin{equation}\label{eq:approx}
+ F-F^0=L+J,\qquad
+       \rank L\le C\tau D,\qquad \|J\|_{\fgHS}\le C\sqrt{\tau D}.
+\end{equation}
+We will use this estimate only for fixed operators or matrices with a fixed number of rows. An error of small rank may have arbitrarily large operator norm.
+
+\begin{lemma}\label{lem:words}
+Every fixed real matrix polynomial $F$ in the enlarged $p_{i|j}$ satisfies \eqref{eq:approx} and
+\begin{equation}\label{eq:top}
+                         a_j(F)\le C(j+\tau D).
+\end{equation}
+For an integral polynomial $m_-(F)\le C\tau D$ in the original lattice. Here constants may depend on the fixed polynomial.
+\end{lemma}
+
+\begin{proof}
+In a principal plane the oblique projection has matrix
+$\left(\begin{smallmatrix}1&-\cot\theta\\0&0\end{smallmatrix}\right)$.
+It equals $P_i(I-P_j)/(1-x)$ there, for $x=\cos^2\theta$, and its positive singular value is $(1-x)^{-1/2}$. The planes with $x>3/4$ have total dimension $O(\tau D)$ and total positive logarithm $O(\tau D)$ by \eqref{eq:delta}, since $b$ is bounded below away from zero there and $g\le b+C$. On all other planes replace the denominator by $1/2$, with squared Hilbert--Schmidt error at most $C(x-1/2)^2$ per plane. The resulting bounded operator $2P_i(I-P_j)$ differs from its reference by at most $C\sqrt{\tau D}$ in that norm. At the reference it is exactly $p_{i|j}^0$.
+
+For a polynomial, replace each projection by its bounded approximation. Terms involving an exceptional-rank change have small rank, and products of bounded operators are compared by telescoping in Hilbert--Schmidt norm. Equation~\eqref{eq:logs} gives the stated logarithmic bound. Finally the projection is integral on the sum of the two primitive lattices of the pair. Equation~\eqref{eq:delta} and subadditivity give the last assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One exact rational subspace}\label{sec:exact}
+
+For a tuple of positive integers $\mathbf b=(b_a)$ let
+\[
+          \fgA_{\mathbf b}=\bigotimes_{a=1}^k
+                                \Mat_2(C_{b_a}^+)
+\]
+over $\Z$, where $C_b$ uses the first $b$ generators $e_i$ in \eqref{eq:cl} and $+$ means the even part. Use componentwise inclusions. Write $\mathbf M=(M_a)$, $\vec R=(R_a)$. The following integral description is important because clearing a nontrivial scalar on an entire ambient row can cost order $D$.
+
+On the reference, $\fgA_{\vec R}$ is precisely the unital integral algebra generated by the enlarged projections, acting faithfully. Indeed identify the odd axis with the even by left multiplication by $e_1$ in each family. The axes and the diagonal give the coordinate matrix units by composition and subtraction. The other graphs give entries $e_1e_j$ by projection along the second axis. They generate the even algebra, since $e_i e_j=(e_i e_1)(e_1 e_j)$ and $e_i e_1=1-e_1 e_i$ for $i\ne1$. Conversely on $C_b$ each projection commutes with the right even action and is integral. It is therefore a matrix of left multiplications on two copies of $C_b^+$. The integral copies in Section~\ref{sec:ref} preserve the action. Taking the different factors gives the tensor product. This is the operation algebra of \fgprev, Proposition~4.
+
+\begin{proposition}\label{prop:exact}
+There exist a rational $H\subset E$ and a lattice $\Gamma_H\subset H\cap\Lambda$ with the following properties. Put $h=\dim H,\ c=D-h$.
+\begin{enumerate}
+\item All enlarged $p_{i|j}$ preserve both $H$ and $\Gamma_H$, and act there through the same elements of $\fgA_{\vec R}$ as in the reference.
+\item One has
+\begin{equation}\label{eq:core}
+ (1+t)c+|d(H)|+|d(\Gamma_H)|\le C\eta D,\qquad
+           \log[H\cap\Lambda:\Gamma_H]\le C\tau D .
+\end{equation}
+\item The space $H$ is the kernel of a fixed integral polynomial matrix $Z$ as in Lemma~\ref{lem:words} with $Z^0=0$.
+\end{enumerate}
+The same $H,\Gamma_H$ work for all $t\ge0$.
+\end{proposition}
+
+\begin{proof}
+Choose a $\Z$-basis $b_\alpha$ of the order, with $b_0=1$, and express each as an integral polynomial in the reference projections. This is possible since $1$ is primitive, as is also seen from the matrix and word bases. Use the constant polynomial for $1$. Denote the actual operators so obtained by $B_\alpha$.
+
+Use the structure constants $c_{\alpha\beta}^{\gamma}$ and the coordinates $d_p^\gamma$ of each generating projection $p$ in this basis. Stack the operators
+\[
+ B_\alpha B_\beta-\sum_\gamma c_{\alpha\beta}^{\gamma} B_\gamma,
+       \qquad
+ \Big(p-\sum_\gamma d_p^\gamma B_\gamma\Big) B_\beta
+\]
+to form $Z$. On $H=\ker Z$ the multiplication table holds. For invariance, take $x\in H$. Applying the first kind of error to $B_\lambda x$ gives zero by reducing the rightmost pair first and using associativity of the table. The second kind also gives zero by reducing $B_\beta B_\lambda x$. The case $\beta=0$ then identifies each $p$ on $H$. This proves the claimed algebra action.
+
+We show why the rank of $Z$ is small. For a rational $V\subset E^l$ the slope inequality implies
+\begin{equation}\label{eq:manyrows}
+       d(V)\ge -t\min(\dim V,\codim V)-lD\beta_t .
+\end{equation}
+Project to the first coordinate, then project its kernel to the second, and continue. At each step volume is at least the product of the kernel volume and the primitive image volume, by contraction of orthogonal coordinate projection. The ranks of the successive images sum to $\dim V$ and their codimensions to $\codim V$. This proves \eqref{eq:manyrows}.
+
+If $u=\rank Z$, then \eqref{eq:coarea}, \eqref{eq:manyrows} and Lemma~\ref{lem:words} yield
+\[
+          \log\fgJac Z\ge -2tu-CD(\beta_t+\tau).
+\]
+On the other hand $Z^0=0$. From \eqref{eq:approx} the number of singular values above $z>0$ is at most $C(1+z^{-2})\tau D$. One may first count after replication and then divide. Taking $z=1$ and using \eqref{eq:top} gives $\gamma_+(Z)\le C\tau D$. Now take $z=\exp(-4(t+1))$. Counting the remaining positive singular values gives
+\[
+    \log\fgJac Z\le C\tau D
+                 -4(t+1)\big(u-Ce^{8(t+1)}\tau D\big).
+\]
+
+Comparing the two bounds gives $(1+t)c\le C\eta D$ since $c=u$ and $(1+t)e^{8t}\le e^{10t}$. The upper bound on $d(H)$ now follows from \eqref{eq:coarea} by the lower bound on $d(\im Z)$ and the bounds on $m_-(Z),\gamma_+(Z)$. Its lower bound follows from \eqref{eq:manyrows}.
+
+Finally take
+\[
+           \Gamma_H=\{x\in H\cap\Lambda:
+                                  B_\alpha x\in\Lambda\ \text{for all }\alpha\}.
+\]
+The integral multiplication table makes it invariant. Its log index is at most the sum of the denominator costs of the $B_\alpha$, hence $O(\tau D)$. This proves \eqref{eq:core}.
+\end{proof}
+
+All subsequent comparisons with $H$ use $\Gamma_H$ and the inherited real inner product unless indicated otherwise. If $H=0$, quantities on it are zero and comparisons involving zero copies have this literal meaning. We will not divide by $h$.
+
+\Needspace{8\baselineskip}
+\ntitle{The algebra needed for comparison}\label{sec:algebra}
+
+Pass now to $\fgA=\fgA_{\mathbf M}$. All sampled projections belong to this order, a ring free of finite rank as an abelian group. We use both an algebraic and a metric property of this smaller order.
+
+\begin{lemma}\label{lem:simple}
+The complexification of $\fgA$ is a full matrix algebra. There is a rational positive definite inner product on the reference, called the exterior metric below, for which $\fgA_\Q$ is closed under adjoints. Over the reals the algebra is spanned by a finite group of units orthogonal for this metric.
+\end{lemma}
+
+\begin{proof}
+For odd $M$ use orthonormal generators $f_1,\ldots,f_M$ over $\R$. The even algebra is generated by $f_1 f_i$, $i>1$, which anticommute and square to $-1$. Multiplying these generators by $\sqrt{-1}$ over $\C$ and counting the ordered monomials identifies the complex algebra with the even-numbered-generator full Clifford algebra used in Lemma~\ref{lem:round}. Matrix algebras and tensor products preserve the conclusion.
+
+Before applying $I-L_z$ or rescaling, the exterior metrics of Section~\ref{sec:ref} make the parity axes orthogonal and $L_{e_1}$ isometric. Taking adjoints reverses the order of the left multipliers and transposes the matrix units. This gives a rational involution $*$ on $\fgA_\Q$. In the real algebra the signed even monomials in the $f_i$ form a finite group spanning the even part. Use monomial two-by-two matrices with such entries and take tensor products of the resulting groups. The diagonal signs separate the coordinates and the swap gives all matrix positions, so they span $\fgA_\R$. Each group element has adjoint its inverse.
+\end{proof}
+
+Denote this finite group by $\fgF$. A real module with an inner product making the group orthogonal will be called isometric for $*$, since then the group span shows that algebra adjoints agree with operator adjoints. Such an inner product is obtained by averaging any positive inner product over $\fgF$. Real modules of equal dimension are isomorphic, by the argument with complex intertwiners in Lemma~\ref{lem:round}. If isometric for $*$, they are orthogonally isomorphic by polar decomposition. Rational modules of equal dimension are isomorphic as well. Choose rational bases of the spaces of solutions to the linear intertwining equations. The determinant polynomial on the solution space is nonzero over $\C$ and therefore has a nonzero value over $\Q$.
+
+\begin{lemma}[Functoriality of the tests]\label{lem:idempotent}
+For every test, $W=B\ker A$ is given on all rational $\fgA$-modules by the image of one idempotent $e$ over $\fgA_\Q$, self-adjoint for $*$. This description commutes with scalar extension and direct sums. In particular for a submodule the test there is the intersection with its rows. If $J$ is a module automorphism of a module $V$ in characteristic zero and $r_W=\dim W^0/d_0$, then
+\begin{equation}\label{eq:power}
+              |\det(J^{\oplus l}|_{W(V)})|=|\det J|^{r_W}
+\end{equation}
+for real or local absolute values.
+\end{lemma}
+
+\begin{proof}
+On the faithful reference with the exterior metric, the kernel projector of $A$ is a rational polynomial in $A^* A$. To construct it, take the minimal polynomial, discard its factor $x$ if present, and divide the remaining polynomial by its value at zero. This also covers zero kernel. If $P$ is the resulting projector, apply the complementary construction to $(BP)(BP)^*$ to obtain the range projector $e$. For a zero-dimensional row space take the unique projector on that space. The identities hold on all rational modules because their complexifications are direct sums of the standard column module of a full matrix ring, and the faithful reference contains this module. The same argument works after extension in characteristic zero by using an algebraic closure. Alternatively the rational generalized inverses obtained from these polynomials split the kernels and images before base change. For an invariant submodule, intersect with the fixed space of $e$.
+
+Over an algebraic closure write $V=V_1\otimes V_2$ with the algebra acting as all matrices on $V_1$ and $J=I\otimes J_2$. Then $W(V)=W(V_1)\otimes V_2$. The powers of $\det J_2$ on the two spaces are $\dim W(V_1)$ and $\dim V_1$. Their ratio is $r_W$. Raising to integer powers first proves \eqref{eq:power} over the original field.
+\end{proof}
+
+The assertion about submodules is used inside exact modules only. On the original space we have $W(H)\subseteq W(E)\cap H^l$ by using witnesses in $H$. Equality here is not available in general.
+
+\Needspace{8\baselineskip}
+\ntitle{Integral comparison at every prime}\label{sec:local}
+
+The two even sizes $s_a,s_a+2$ were chosen to handle all primes with a bounded enlargement. We give details of the integral splitting, including its use on a small submodule later.
+
+\begin{lemma}\label{lem:hyperbolic}
+If $b$ is even and $p\nmid b+1$, the full Clifford order $C_b$ becomes a full matrix ring over the integers of a finite unramified extension of $\Q_p$.
+\end{lemma}
+
+\begin{proof}
+The polar form $B(x,y)=|x+y|^2-|x|^2-|y|^2$ has matrix $I+\mathbf1\mathbf1^t$, of determinant $b+1$. It is nonsingular over the residue field, also for $p=2$. In positive even dimension over its algebraic closure, find a nonzero isotropic vector by restricting the quadratic form to a two-dimensional space. Choose a vector pairing to one with it, then subtract its quadratic value times the isotropic vector. This gives a hyperbolic plane. Split off its orthogonal complement and repeat. All choices lie in a finite residue extension. Lift to the corresponding unramified integer ring. A nonzero isotropic vector lifts by Hensel's lemma because its polar functional has a unit coordinate. Normalize a partner and make it isotropic by the same subtraction, then continue on the complement, whose reduction is the chosen split complement. No division by two is involved.
+
+On the exterior algebra of the first isotropic half, use exterior multiplication for one basis and contraction for its polar dual. Their anticommutators give exactly the polar pairings. Projection onto the scalar followed and preceded by the appropriate insertions and contractions gives integral matrix units. The free ranks of the Clifford order and the full endomorphism ring agree, proving the assertion.
+\end{proof}
+
+\begin{proposition}[Local matrix action]\label{prop:local}
+At every prime, after a bounded replication and an unramified extension, $\Gamma_H$ and the reference lattice $\Lambda^0$ admit actions of the same full matrix order extending the action of $\fgA$. After a common replication we obtain an integral comparison at the given prime
+\begin{equation}\label{eq:local}
+                 (\Gamma_H)^{d_0}\ \simeq\ (\Lambda^0)^h
+                             \qquad\text{as }\fgA\text{-modules}.
+\end{equation}
+One can take the common replication so that \eqref{eq:local} holds over $\Z_p$ itself. Every test on $\Gamma_H$ has exactly $h/d_0$ times the reference rank and signed tables.
+\end{proposition}
+
+\begin{proof}
+Take $b_a=s_a$ or $s_a+2$ with $p\nmid b_a+1$. The two candidate polar determinants are consecutive odd integers and are coprime. In particular all $b_a\ge M_a+2$. By the matrix units of size $2^k$, a module for $\fgA_{\mathbf b}$ consists of $2^k$ coordinated copies of a module $X$ for $\bigotimes_a C_{b_a}^+$. Induce $X$ to the product of the full Clifford orders by forming
+\[
+             \Big(\bigotimes_a C_{b_a}\Big)
+                \otimes_{\bigotimes_a C_{b_a}^+} X .
+\]
+On restriction to $\bigotimes_a C_{M_a}^+$ this gives exactly $2^k$ copies of the old $X$. Indeed in each factor the odd unit $e_{M_a+1}-e_{M_a+2}$ squares to one and is orthogonal to the first $M_a$ vectors. It commutes with their even algebra. Together with one it gives a right basis over the larger even algebra.
+
+Putting back the coordinate matrix units, the replicated module therefore extends to the tensor product of the full matrix orders from Lemma~\ref{lem:hyperbolic} with the coordinate matrices. Take a common finite unramified extension. The resulting order is a full matrix ring over a discrete valuation ring. A free lattice over the latter ring with matrix action is a sum of copies of the standard column module, by using a diagonal matrix unit and a basis for its image. Matching ranks gives \eqref{eq:local} after extension and replication. On restriction of scalars the extension just replicates each original $\Z_p$-module by its degree. These degrees can be bounded independently of $p$, since a nonsingular even-dimensional form over a finite field splits after at most a quadratic extension for each plane by the binary construction in the proof of Lemma~\ref{lem:hyperbolic}.
+
+An integral isomorphism preserves all the primitive lattices of rational tests, since saturation is intersection with the ambient lattice. Scalar extension also preserves these intersections, by extending a primitive basis first. Thus ranks and tables agree after the indicated replications. Divide out the replications to finish.
+\end{proof}
+
+\subsection*{A common direct summand in the actual lattice}
+
+Choose a direct complement $C_\Z$ of $H\cap\Lambda$ in $\Lambda$. Make the single integral change
+\begin{equation}\label{eq:latticechange}
+             \Lambda^\#=\Gamma_H\oplus C_\Z\subseteq\Lambda,
+             \qquad \log[\Lambda:\Lambda^\#]\le C\tau D .
+\end{equation}
+This change is independent of the prime and of the equations.
+
+\begin{proposition}\label{prop:finitecommon}
+At each prime, after a bounded replication, there are integral direct sums for $\Lambda^\#$ and $\Gamma_H$ of the form
+\begin{equation}\label{eq:split}
+          E=G\oplus N,\qquad H=G\oplus U,\qquad
+                  N=U\oplus C,\quad
+          \dim N\le C_1 c .
+\end{equation}
+Here $C$ denotes the replicated rationalized local complement coming from $C_\Z$ and dimensions in the bound may be divided by the replication. The subspaces $G,N,U$ are invariant under every sampled projection. The action on $N$ may be nonintegral. Both $G$ and $U$, with their lattices, have the reference tests and signed tables per unit dimension at this prime.
+\end{proposition}
+
+\begin{proof}
+Work first with the matrix order action of Proposition~\ref{prop:local} after extension. Project each of the spaces $p_{i|j}(C)$ to $H$ along $C$. Generate from these projections the submodule $U$ over the full matrix algebra of the fraction field. Its dimension is bounded by a fixed constant times $\dim C$, since both the algebra dimension and the number of named projections are bounded. To obtain a complementary matrix submodule $G$ to its saturation, extend a primitive basis on the first diagonal coordinate and apply the matrix units. The space $N$ is invariant by construction, and $G,U$ are invariant under $\fgA$. The proof of Proposition~\ref{prop:local} gives the last assertion and allows restriction of scalars.
+\end{proof}
+
+This controls named images. For instance, for a rational test and its map, take the actual image of the primitive lattice of $W$ and intersect it with the target lattice. On $G$ all such images on the changed lattice agree with those on the corresponding copies of the reference, by the \emph{same} isomorphisms. No separate identification of Smith bases for different maps was used. The following version includes simultaneous congruences.
+
+\begin{corollary}[Literal congruence images]\label{cor:literal}
+In Corollary~\ref{cor:congruence} let $Y_p(j)$ denote the full inverse image of the output in the target lattice over $\Z_p$. Let $Y^\#_p(j)$ be defined using $\Lambda^\#$ throughout, including in the primitive source, the equation and the output modulus. For lattices $L_1,L_2$ in a common local space set
+\[
+  \rho_p(L_1,L_2)=
+   \log[L_1:L_1\cap L_2]+\log[L_2:L_1\cap L_2].
+\]
+Then
+\[
+        \sum_p\sup_{j\ge1}\rho_p\big(Y_p(j),Y^\#_p(j)\big)
+                                             \le C n\tau D .
+\]
+On the summand $G$ in \eqref{eq:split} the changed outputs are the literal reference outputs, after matching copies, for every system and depth at once.
+\end{corollary}
+
+\begin{proof}
+Write $\Lambda_p$ for the original local lattice and $a_p=\log[\Lambda_p:\Lambda^\#_p]$. Let $u,v,l$ count source, equation and output rows. In the description
+\[
+ Y_p(j)= B\{x\in\Gamma_p:Ax\in p^j\Lambda_p^v\}
+                                          +p^j\Lambda_p^l
+\]
+shrinking the source costs at most $u a_p$ in log index by intersection, shrinking the equation lattice costs at most $v a_p$ by pullback, and shrinking the last summand costs at most $l a_p$. Images and sums cannot increase these costs. The bound is independent of depth. Sum over $p$ and use \eqref{eq:latticechange}. The equations and primitive source split in \eqref{eq:split}, which proves the final statement.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One real isomorphism for all equations}\label{sec:real}
+
+For an isomorphism $J$ between Euclidean spaces define
+\[
+                \fgiso(J)=\sum_i|\log s_i(J)|
+                              =\gamma_+(J)+\gamma_+(J^{-1}).
+\]
+It is subadditive under composition by \eqref{eq:logs}. The absolute log change of volume on any subspace is bounded by $\fgiso(J)$, by the exterior powers on the space and on its image. With $l$ rows and any fixed row metric the induced change costs at most $l\fgiso(J)$, because the row coordinates can be orthonormalized independently. Write $\|F\|_1=\sum_i s_i(F)$ for the trace norm, including for rectangular matrices.
+
+\begin{proposition}\label{prop:real}
+There is a real $\fgA$-module isomorphism
+\[
+       J:H_\R^{d_0}\longrightarrow ((E^0)_\R)^h,\qquad
+                   \fgiso(J)\le C D(\sqrt\tau+\eta).
+\]
+The inner products here are the actual one on $H$ and the specified covolume-one reference inner product.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:round} to work in one real space of dimension $d_0D$. Let $X$ be the $d_0$ copies of $H$, $Y$ the first $h$ copies of the reference. Choose an orthogonal identification $V:X\to Y$ equal to the identity on the intersection. Its difference from the inclusion into the ambient space has rank at most $d_0 c$.
+
+For $g\in\fgF$ of Lemma~\ref{lem:simple} write $\rho_X(g),\rho_Y(g)$ for its actions. They are the restrictions of fixed real polynomials in the projections because $\fgA$ is generated over $\Z$ by the projections for the first $M_a+2$ names in each family. Lemma~\ref{lem:words} gives
+\[
+    \rho_Y(g)V-V\rho_X(g)=L_g+F_g,\qquad
+       \rank L_g\le C\eta D,\qquad
+       \|F_g\|_{\fgHS}\le C\sqrt{\tau D}.
+\]
+Indeed replacing $V$ by the two inclusions costs only the rank above, and one can project the errors back to $Y$.
+
+Define
+\[
+    J_X x=|\fgF|^{-1/2}\big(V\rho_X(g)x\big)_{g\in\fgF},\qquad
+    J_Y y=|\fgF|^{-1/2}\big(\rho_Y(g)y\big)_{g\in\fgF}.
+\]
+Both take values in $Y^{|\fgF|}$ and intertwine with the same coordinate permutation action by right translation. Their smallest singular values are bounded below by a positive constant, by the identity coordinate, and $J_Y$ is uniformly bounded. We have
+\begin{equation}\label{eq:Japprox}
+   J_X-J_YV=L+F,\qquad
+   \rank L\le C\eta D,\quad \|F\|_{\fgHS}\le C\sqrt{\tau D},
+       \quad a_j(J_X)\le C(j+\tau D).
+\end{equation}
+The last estimate follows from \eqref{eq:top} by restriction and stacking.
+
+Let $P,Q$ be the orthogonal projections onto their ranges, respectively. Then
+\begin{equation}\label{eq:trace}
+                          \|P-Q\|_1\le CD(\sqrt\tau+\eta).
+\end{equation}
+For example $(I-Q)P=(I-Q)(J_X-J_Y V)J_X^\dagger$, using the inverse on the range extended by zero on its orthogonal complement. It is a contraction and is the sum of an operator of rank $O(\eta D)$ and one of Hilbert--Schmidt norm $O(\sqrt{\tau D})$. Bound the first $O(\eta D)$ singular values by one and the remainder by Cauchy--Schwarz and the minimax inequality for a rank perturbation. Reverse $P,Q$ and use $P-Q=(I-Q)P-Q(I-P)$.
+
+There is an equivariant isometry $U:\im P\to\im Q$ with
+$\|(U-I)P\|_1\le C\|P-Q\|_1$. Take the polar part of $Q|_{\im P}$ and match its remaining kernel and cokernel equivariantly. They are isomorphic since the two ranges are isomorphic representations and the polar part matches their nonzero parts. For example, decompose orthogonally into irreducibles and cancel the matching summands. In principal coordinates the singular values of the difference from the inclusion are $2\sin(\theta/2)\le 2\sin\theta$, also for the right-angle part. This gives the bound.
+
+Now set $J=J_Y^\dagger U J_X$. It intertwines the group and hence its full linear span. Also $J^{-1}$ is uniformly bounded because $J_X$ is bounded below and $J_Y$ bounded above. By \eqref{eq:Japprox}--\eqref{eq:trace}, $J-V$ is a sum of an operator of rank $O(\eta D)$ and one of trace norm $O(D(\sqrt\tau+\eta))$. Indeed in $U J_X-P J_YV$ use the decomposition \eqref{eq:Japprox} with $U$ extended by zero off $\im P$, and the term $(U-I)P J_Y V$. The additional term $(P-I)J_Y V$ is bounded in trace norm by \eqref{eq:trace} times a constant.
+
+For clarity, if $A-V$ is such a sum with rank at most $b$ and trace norm at most $a$ for the two terms, then
+\[
+           \gamma_+(A)\le a_b(A)+a .
+\]
+After the first $b$ singular values use $s_{i+b}(A)\le1+s_i(F')$ for the trace-norm term $F'$ and $\log(1+x)\le x$. For $J$ the first $b$ cost $O(b+\tau D)$ by \eqref{eq:Japprox}. The identity $J^{-1}-V^{-1}=J^{-1}(V-J)V^{-1}$ gives the same estimate for the inverse by its boundedness. This proves the proposition.
+\end{proof}
+
+\subsection*{Splitting a small real summand at lower cost}
+
+\begin{proposition}\label{prop:realsplit}
+There is a real splitting of the form \eqref{eq:split} with $C=H^\perp$ for the original metric, invariant $G,U,N$ for the sampled operators and $\dim N\le C_1c$. A change of metric with cost $O(c+\tau D)$ in $\fgiso$ makes both splittings orthogonal. The metric on $U$ is then isometric for $*$. On $N$, each fixed word has
+\[
+                      \gamma_+(w|_N)\le C(c+\tau D).
+\]
+\end{proposition}
+
+\begin{proof}
+On $H$ average the squared norm over $\fgF$ to obtain $\|\ \|_*$. The map from the original metric to this metric is bounded below by the identity term and has $a_j\le C(j+\tau D)$ as for $J_X$ in \eqref{eq:Japprox}. Generate $U$ over $\fgA_\R$ from the orthogonal projections to $H$ of the spaces $p_{i|j}(C)$. Let $G$ be its orthogonal complement in the averaged metric on $H$. This gives the invariant splittings by the same dimension argument as in Proposition~\ref{prop:finitecommon}.
+
+Use the original metric on $G$, the averaged one on $U$, and make the two orthogonal. Keep $C$ unchanged and orthogonal to $H$. On $H$ the new and old forms differ by a matrix of rank at most $2\dim U$, since their restrictions to $G$ agree. The map from the new metric to the averaged metric is the direct sum of the old change restricted to $G$ and the identity on $U$. It therefore satisfies the same upper and lower bounds as the old change. Comparing through the averaged metric by \eqref{eq:logs}, the map from the old to the new metric and its inverse each have $a_j\le C(j+\tau D)$. Only $2\dim U$ singular values can differ from one. This proves the claimed cost. Apply \eqref{eq:top} at $j=\dim N$ with this change on both sides to prove the last assertion.
+\end{proof}
+
+The splittings in Propositions~\ref{prop:finitecommon} and~\ref{prop:realsplit} are local. Neither a simultaneous rational complement stable under all the operators, nor an integral global isomorphism to a tensor product, is needed. In both splittings the same named maps are preserved on the common summand. In particular at the real place the construction compares the maps themselves before computing their singular values.
+
+\Needspace{8\baselineskip}
+\ntitle{Determinants on the exact subspace}\label{sec:height}
+
+Use a subscript $H$ on statistics to mean the primitive lattice for $\Gamma_H$ in the result of the same formula on $H$. A superscript $0$ continues to denote the reference. For example $W_H=B|_{H^u}\ker(A|_{H^u})$ with the usual meaning of applying $B$ to this kernel.
+
+\begin{proposition}\label{prop:H}
+For every test, the ranks and signed tables on $H$ equal the reference values times $h/d_0$. With $r_W=\dim W^0/d_0$,
+\begin{align}
+ \left|d_{H,R}(W_H)-\frac{h}{d_0}d_R^0(W^0)
+                    -r_W d(\Gamma_H)\right|
+              &\le C lD(\sqrt\tau+\eta),\label{eq:Hheight}\\
+ \left\|\nu_H-\frac h{d_0}\nu^0\right\|_*
+              &\le C(l+b)D(\sqrt\tau+\eta).\label{eq:Hreal}
+\end{align}
+These estimates do not depend on the coefficients, their conditioning, or the row metrics.
+\end{proposition}
+
+\begin{proof}
+The first assertion is Proposition~\ref{prop:local}. For the height use a rational $\fgA$-module isomorphism $\Phi:H^{d_0}\to(E^0)^h$, which exists by Lemma~\ref{lem:simple} and its discussion. Write $i(\Phi)$ for the signed log index $m_+-m_-$ on the full spaces and $i(\Phi_W)$ for the restriction in $l$ rows to the test subspace. At each prime compare $\Phi$ to the integral isomorphism of \eqref{eq:local} after the required replication. Their ratio on the target is a module automorphism and the integral isomorphism identifies the primitive lattices of the test. The signed index of an automorphism at $p$ is minus the logarithm of its $p$-adic absolute determinant, with $|p|_p=p^{-1}$. Thus \eqref{eq:power} gives $i(\Phi_W)=r_W i(\Phi)$ after division by the replication and summation.
+
+At infinity compare $\Phi$ to the isomorphism $J$ of Proposition~\ref{prop:real}. The same automorphism argument gives
+\[
+ \log\fgJac\Phi_W-r_W\log\fgJac\Phi
+                  =\log\fgJac J_W-r_W\log\fgJac J .
+\]
+The right side is bounded in absolute value by $(l+r_W)\fgiso(J)$ for every common row metric $R$. Apply \eqref{eq:coarea} to $\Phi_W$ and subtract $r_W$ times the identity for $\Phi$. The signed index terms cancel. The reference has covolume one. Dividing by $d_0$ proves \eqref{eq:Hheight}.
+
+For \eqref{eq:Hreal} use that changing either metric by an isomorphism of cost $a$ changes $\nu$ by at most $a$ in $\|\ \|_*$. Indeed factor the isomorphism by singular value decomposition into isometries, an expansion and a contraction. For an expansion the ordered singular values can only increase when it is applied to an output. The sum of the increases of their logarithms is the log volume increase on the image and is bounded by the cost. The contraction case reverses the order. The input case follows by adjoints. Restricting a metric change to a subspace does not increase its cost, by the exterior power bounds for the map and its inverse. Apply this to $J$ on both sides of $T$, where the row counts are $l,b$, and divide out the replication.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Size bounds and changes of lattice}\label{sec:size}
+
+We need estimates on small summands that grow only linearly with the number of rows and charge large coefficients only there.
+
+\begin{lemma}\label{lem:change}
+For a rational map between lattices, changing either lattice to a sublattice of finite log index $a$ changes the pair of signed tables in $\|\ \|_{\rm fin}$ by at most $a$. The same bound holds if one restricts the source to a fixed rational space and uses the primitive source and image lattices, changing one ambient lattice at a time.
+\end{lemma}
+
+\begin{proof}
+A source shrink replaces the image lattice by a sublattice of log index at most $a$. At each prime the ordered Smith exponents can only increase. For example, after a common denominator is cleared the images modulo every $p^j$ are nested. The number of exponents $<j$ is the minimal number of generators of the corresponding image modulo $p^j$, which cannot increase for a subgroup of a finite abelian $p$-group. This last assertion follows by taking the subgroups killed by $p$. As $j$ varies we get the ordered inequalities. Thus the positive columns increase and the negative columns decrease, and the sum of absolute changes equals the increase of the signed log index. For a target shrink the inequalities reverse, by the same reasoning on the dual map between the image space and the quotient by the kernel. A primitive intersection with a fixed rational space costs at most the ambient log index.
+\end{proof}
+
+In particular, for a test on the original space, switching to $\Lambda^\#$ costs at most $C n\tau D$ in the tables. The absolute change in any one of its primitive log covolumes in at most $n$ rows is at most the same quantity.
+
+\begin{lemma}[Reference sizes]\label{lem:refsize}
+With identity row metrics,
+\begin{equation}\label{eq:sizebound}
+ |d^0(W^0)|+m_+^0+m_-^0+\gamma_+^0+\gamma_-^0
+                 \le C(n+L).
+\end{equation}
+The same holds in the exterior metric or a fixed metric isometric for $*$ on the reference. For the projector $e$ of Lemma~\ref{lem:idempotent},
+\begin{equation}\label{eq:esize}
+                     m_-^0(I-e)\le C(n+L).
+\end{equation}
+Stacks, sums or compositions of a fixed number of the displayed matrices have cost $O(n+L)$ in the resulting fixed word lists.
+\end{lemma}
+
+\begin{proof}
+For the last assertion use \eqref{eq:logs} and subadditivity of $m_-$ on each scalar block. In tensoring a scalar matrix $F_w$ with a fixed operator $w$ on the reference, use the factorization into the scalar matrix on all coefficient coordinates and repetitions of $w$. Thus $\gamma_+$ and $m_-$ of a full map are bounded by $C(n+L)$ and the same is true on primitive restrictions. A primitive lattice in the reference in at most $n$ rows has log covolume at least $-Cn$ by comparison with ordinary orthonormal integer coordinates, where a nonzero integral exterior product has norm at least one. Apply \eqref{eq:coarea} to $A$ on full rows, then to $B$ on $\ker A$, then to $T$ on $W$. At each step the log covolumes of both kernel and image are bounded above, as are $m_+$ and $\gamma_-$. This proves \eqref{eq:sizebound}.
+
+For \eqref{eq:esize} use the rational exterior metric. The inputs on which $I-e$ is integral are exactly
+\[
+           \Lambda^0_{W^0}+\Lambda^0_{(W^0)^\perp}.
+\]
+The two summands are orthogonal. Their log covolumes differ by at most $Cn$ in absolute difference. In detail the lattice on $(W^0)^\perp$ obtained from the \emph{dual} ambient lattice has log covolume $d^0(W^0)$ minus the ambient log covolume in these rows. This follows by dualizing the projection of the ambient lattice off $W^0$. The ambient and dual lattices are commensurable with a fixed log cost per row, because the metric is rational in the fixed coefficient basis. Intersect both with the orthogonal complement. Now \eqref{eq:sizebound} gives \eqref{eq:esize}.
+\end{proof}
+
+Hereafter a difference $\Delta$ is the unnormalized statistic on the actual space minus that on $H$. Thus, for example,
+\[
+   \Delta d(W)=d(W)-d_H(W_H),\qquad
+                  \Delta m=m(T|_W)-m_H(T|_{W_H}).
+\]
+We use the same equations in both terms. Put
+\begin{equation}\label{eq:cost}
+                         B_* = n\eta D+cL .
+\end{equation}
+We first use identity row metrics.
+
+\Needspace{8\baselineskip}
+\ntitle{Transfer to the original primitive lattices}\label{sec:transfer}
+
+The rank difference for $W$ or $T|_W$ is between zero and $Cnc$. This follows at once from the direct sums \eqref{eq:split} at the real place. We must control volumes and finite images even when the coefficients are arbitrarily large.
+
+\begin{lemma}[The lower volume estimate]\label{lem:lower}
+For every test, $\Delta d(W)\ge-C B_*$.
+\end{lemma}
+
+\begin{proof}
+Primitive volumes satisfy
+\[
+           d(W\cap H^l)+d(W+H^l)\le d(W)+l\,d(H).
+\]
+Indeed project off the common intersection. The product of the volumes in the two remaining subspaces is multiplied by the product of the sines of their principal angles to obtain the volume of the sum lattice. Saturating that lattice can only decrease volume further. The codimension of $W+H^l$ is at most $lc$. By \eqref{eq:manyrows} and \eqref{eq:core} we obtain
+\[
+               d(W)\ge d(W\cap H^l)-C n\eta D .
+\]
+On the intersection we may change to $\Gamma_H$ at cost $C n\tau D$.
+
+For the next step all spaces lie in $H^l$ with this last lattice. Restrict $I-e$ to $W\cap H^l$, where $e$ is the idempotent defining $W_H$ on $H$. Since the elements of $W_H$ already have witnesses in $H$, its kernel is precisely $W_H$. Its image has dimension at most $C lc$. To see this and to bound the costs, use the local splittings \eqref{eq:split} for $E,H$. On the common summand the restriction of $I-e$ vanishes because
+\[
+           W(E)\cap H^l=W(G)\ \oplus\ (W(N)\cap U^l)
+\]
+locally. At each finite prime, the denominator cost is at most that of $I-e$ on the whole $U^l$ with the lattice from $\Gamma_H$. This is precisely the cost on the reference at that prime times the dimension ratio for $U$, by the matrix order action. It is legitimate to use the formula for $e$ there, since it is a matrix over $\fgA_\Q$. Dividing out the local replications, the ratios are bounded by $C c$ at every prime. Summing and using \eqref{eq:esize} bounds $m_-$ by $C c(n+L)$.
+
+In the real splitting the restriction is zero on $W(G)$ and contractive on $W(N)\cap U^l$, because the induced metric on $U$ is isometric for $*$. Thus $\gamma_+$ in the original metric is at most $C l(c+\tau D)$ by Proposition~\ref{prop:realsplit} and the metric estimate in Proposition~\ref{prop:H}. The small image has log covolume at least $-C(tlc+lD\beta_t)$ by \eqref{eq:manyrows}, since $\Gamma_H\subseteq\Lambda$. Apply \eqref{eq:coarea} again. This proves the lower estimate.
+
+\end{proof}
+
+\begin{lemma}[One-sided estimates at the places]\label{lem:onesided}
+For all maps $T|_W$ in the theorem,
+\begin{align}
+  |\Delta m_-|+|\Delta\gamma_+|&\le C B_*,\nonumber\\
+  \Delta m_+\,,\ \Delta\gamma_-&\ge -C B_*, \label{eq:onesided}\\
+  \|\Delta m\|_{\rm fin}+\|\Delta\nu\|_*
+                  &\le \Delta m_+ +\Delta\gamma_-+C B_* .\nonumber
+\end{align}
+\end{lemma}
+
+\begin{proof}
+At the finite places change to $\Lambda^\#$ at total cost $C n\tau D$ by Lemma~\ref{lem:change}. At the real place use the metric of Proposition~\ref{prop:realsplit} on both $E$ and $H$. This costs $C n(c+\tau D)$ in the log spectra by the metric estimate after \eqref{eq:Hreal}. Each of the four individual scalar statistics changes by at most the corresponding cost.
+
+In the resulting splittings, the common $G$ term cancels exactly, including for the image of the primitive lattice. What remains at each place is the statistic on $N$ minus the one on $U$. The spaces at different places need not agree. Always divide a local calculation by its replication before adding its contribution.
+
+On $U$ all four nonnegative quantities together cost at most $C c(n+L)$ after summation. At finite places this follows prime by prime from Proposition~\ref{prop:finitecommon}, taking the dimension ratio as in Lemma~\ref{lem:lower}. At infinity it follows by comparing $U$ in its averaged metric to copies of the reference in a metric isometric for $*$, matching dimensions and using the orthogonal equivalence after Lemma~\ref{lem:simple}. Now use Lemma~\ref{lem:refsize}.
+
+On $N$ the two quantities $m_-$ and $\gamma_+$ are bounded together by $C B_*$. We give the details to make clear why there is no product of the number of rows with the total scalar cost.
+
+\begin{itemize}
+\item For $m_-$ one may calculate on the full input of $T$, since restriction to a primitive lattice with the primitive image space cannot increase the denominator cost. For each fixed word the sum over primes of the costs on $N$ is at most $C\tau D$. Indeed on the changed lattice its local cost is at most the whole cost by direct sum. Use Lemma~\ref{lem:change}, \eqref{eq:latticechange} and Lemma~\ref{lem:words} to sum the whole cost.
+\item At the real place one may likewise calculate $\gamma_+$ on full rows. Each word on $N$ costs $C(c+\tau D)$ by Proposition~\ref{prop:realsplit}.
+\item For a term $T_w\otimes w$ apply the word in each input row, then the scalar matrix on each coordinate of $N$. The first charge repeats at most $n$ times. The scalar charge repeats only $\dim N\le C_1c$ times per original copy, by choosing integral or orthonormal coordinates on $N$ as appropriate. These bounds hold at every prime before summing. The fixed number of terms is handled by \eqref{eq:logs} and subadditivity of the denominator cost, with at most $O(nc)$ extra real cost for the sums.
+\end{itemize}
+
+This proves the first line of \eqref{eq:onesided}. The remaining two quantities on $N$ are nonnegative, giving the second line. Their sum over the places equals $\Delta m_++\Delta\gamma_-$ up to $O(B_*)$ by the bounds on $U$ and on the changes of lattice and metric. The norm of a nonnegative table is its total weighted mass. The norm of a positive log spectrum is $\gamma_++\gamma_-$, by testing with $|x|$. The triangle inequality gives the last line using the cancellation of $G$.
+\end{proof}
+
+\subsection*{Closing the two estimates together}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Subtract \eqref{eq:coarea} on $H$ from the identity on the original space. For any one of the tests under discussion this gives
+\begin{equation}\label{eq:close}
+ \Delta d(I_T)+\Delta d(K_T)+\Delta m_++\Delta\gamma_-
+                 =\Delta d(W)+\Delta m_-+\Delta\gamma_+ .
+\end{equation}
+
+Lemmas~\ref{lem:lower} and~\ref{lem:onesided} give a lower bound $-C B_*$ for \emph{each} term on the left. Indeed one can write both as tests by using
+\[
+      K_T=B\ker\binom{A}{TB},\qquad I_T=TB\ker A .
+\]
+Their row counts and scalar costs are bounded by $C n$ and $C(n+L)$ respectively. The resulting word lists remain fixed. On the right the last two terms are bounded in absolute value by $C B_*$. Thus an upper bound $C B_*$ on the input volume difference implies an upper bound of that order on each of the four left terms separately.
+
+Start with $A$ on full rows, where the input difference is $-u\,d(\Gamma_H)$, of size $O(n\eta D)$. This gives the required upper bound for the kernel of $A$. Next apply the identity to $B$ on that kernel. This gives it for $W$. Apply the identity once more to $T$ on $W$. Lemma~\ref{lem:onesided} now gives
+\begin{equation}\label{eq:deltafinal}
+        |\Delta d(W)|+\|\Delta m\|_{\rm fin}
+                          +\|\Delta\nu\|_*\le C B_* .
+\end{equation}
+The first use on $A$ matters. The volume inequality for the intersection with $H$ gives a lower bound, and by itself provides no upper bound for the kernel.
+
+Allowing row metrics adds at most $C c(\omega(R)+\omega(S))$ to the right of \eqref{eq:deltafinal}, with the same $O(n\eta D)$ allowance for the real splitting. Indeed that change of coefficient metric costs at most $C n(c+\tau D)$ in any row metric. In the split spaces the common parts cancel for both volume changes and spectra. More explicitly, on a fixed rational lattice the difference between log volumes for two real metrics depends only on the underlying real subspace. This difference is additive on the orthogonal real splitting, even if the lattice does not split there. Apply the row changes on $U,N$ only. The cost of the square root of $R$ on $N$-valued rows is $\tfrac12\dim N\,\omega(R)$, and likewise for $S$ and $U$.
+
+Use Proposition~\ref{prop:H} to substitute the reference for $H$. The term $r_W d(\Gamma_H)$ is bounded by $C n\eta D$. Replacing $h/d_0$ by $D/d_0$ in front of reference statistics costs at most $C c(n+L)$ in the finite terms and $C c(n+L')$ in the real terms, by Lemma~\ref{lem:refsize} and the row changes. The rank comparison costs at most $C nc$ throughout. Finally divide by $D$ and use \eqref{eq:core}. This proves \eqref{eq:ranks}--\eqref{eq:reals}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Sharpness and the slope condition}\label{sec:failure}
+
+These examples use a single family. In particular neither of the powers of $\epsilon$ in Theorem~\ref{thm:first} can be improved uniformly by refining the treatment of the cross intersections.
+
+\subsection*{A square root in the height}
+
+Use the integral finite minimizer of \fgprev\ with $Q=m+2$ marks on $C_m$. These are the parity axes and the graphs of $L_{e_i}$ with the exterior metric modified by $I-L_{z_m}$ and scaled to give covolume one, where $z_m=(\sum_i e_i)/(m+1)$. The lattice is semistable by Theorem~5 there. Each mark has height \eqref{eq:min}, so
+\[
+ e_1=\tfrac12\left(\log(1-1/Q)+1/(Q-1)\right)
+           \sim\frac1{4Q^2},\qquad
+ \frac{\log2}8-h(U_i)=-\frac18\log(1-1/Q)\sim\frac1{8Q}.
+\]
+Thus even on a single mark the height error can have order $\sqrt{\epsilon}$.
+
+\subsection*{A linear error in the finite tables}
+
+On a second copy of this same metric lattice change all graphs to graphs of $2L_{e_i}$. Keep the axes. The new marked spaces remain pairwise rationally complementary. Every pair of distinct graphs now has index $2^{D/2}$ in this copy of rank $D$, since $e_i-e_j$ is a unit.
+
+Their heights are bounded independently of $Q$ because replacing $(x,y)$ by $(x,2y)$ has bounded operator norm because $|z_m|^2<1/2$ and the scalar normalization cancels. On each graph this carries a primitive basis to a primitive basis, by the first coordinate.
+
+Take an orthogonal direct sum of copies, changing a rational proportion $\alpha$ of them in this way, with each mark the direct sum of its copies. The lattice is still semistable by the projection argument for \eqref{eq:manyrows}. Take $\alpha\to0$ and $Q^{-2}=o(\alpha)$. Then $e_1=O(\alpha)$, whereas the addition map from two sampled primitive marks has normalized first positive column at two equal to $\alpha/2$ whenever both names are graphs. This has probability tending to one. The reference column is zero, and \eqref{eq:delta} gives a matching lower bound of order $\alpha$ on $e_1$.
+
+The coefficient charge in Theorem~\ref{thm:main} is also necessary. For example, on any small summand on which a reference relation acquires positive rank, scaling that relation by an integer increases the signed log index there by its rank times the logarithm of the integer. Such a summand can be made with the original semistable lattice of the first example by taking the axes and graphs of distinct integer multiples of the identity in coordinates given by the first graph. On four of these marks the normalized fourth graph is a rational scalar, and its quadratic relation from Section~\ref{sec:experiment} has full rank on the first axis. Keeping a fixed number of names here already precludes a coefficient-independent bound for unbounded scalings.
+
+\subsection*{Why control of slopes cannot simply be dropped}
+
+\begin{proposition}\label{prop:failure}
+There are lattices of covolume one with $Q\to\infty$, every pair split integrally and $\epsilon\to0$, on which one fixed four-mark expression has rank fraction $1/4$ on every ordered quadruple of distinct marks. Its reference value is zero.
+\end{proposition}
+
+\begin{proof}
+Use two copies of the finite minimizer, with axes $X,Y$ and graph maps $T_i:X\to Y$. On the doubled axes keep the two coordinate marks and replace each graph by the graph of
+\begin{equation}\label{eq:shear}
+                   \begin{pmatrix}T_i&H_i\\0&T_i\end{pmatrix},
+                \qquad H_i:X\to Y\text{ integral}.
+\end{equation}
+All pairs still split integrally since invertibility of a triangular block matrix here requires only invertibility on the diagonal, including for graph differences.
+
+For an ordered quadruple use the operator $T$ of Section~\ref{sec:experiment} and form
+\[
+                            T^2-T+p_{1|2}.
+\]
+It is supported on the first axis of the quadruple. In coordinates using the third graph as diagonal, its restriction there is the polynomial $P(A)=A^2-A+I$ in the normalized fourth graph $A$. Its rank is independent of the order of the four marks. Indeed exchanging the axes inverts $A$ up to change of basis, as does exchanging the last two marks. Exchanging the first and the third while fixing the second uses the change $(x,y)\mapsto(x,x-y)$ and gives $I-A$. These transpositions generate all permutations and
+\[
+                    P(A^{-1})=A^{-2}P(A),\qquad P(I-A)=P(A).
+\]
+In the undoubled model $P(A)=0$ for every quadruple by the integral permutation symmetries of \fgprev, Proposition~3, and the graph calculation.
+
+All oblique maps preserve the first copy and act on it and the quotient as in the undoubled model. This follows by reducing the two complementary summands to the quotient. Thus the rank of the displayed expression is at most the dimension of one undoubled axis, a quarter of the total. We show that this rank can be attained on all quadruples together.
+
+Fix one unordered quadruple. It contains at least one of the original graphs. Put this graph fourth, and set all the other $H_i$ to zero for the moment. The change to normalized graph coordinates is an invertible linear change on the original two axes in each copy. On graphs it acts, wherever the graphs are transverse to the new second axis, by
+\[
+             F(L)=(c+dL)(a+bL)^{-1}
+\]
+for the four blocks of that change. Substitution of \eqref{eq:shear} gives diagonal blocks $A=F(T_i)$ and upper block
+\[
+                   (d-A b)H_i(a+bT_i)^{-1}.
+\]
+The right multiplier is invertible by the choice of chart. The left one is invertible as the Schur complement after multiplying the coordinate change on the right by
+$\left(\begin{smallmatrix}I&0\\T_i&I\end{smallmatrix}\right)$.
+Choose $H_i$ over $\Q$ to make the upper block the identity. Then the upper block of $P$ of the doubled graph is $2A-I$, which is invertible since $(2A-I)^2=-3I$.
+
+Consequently for each quadruple some minor of the required size is a nonzero polynomial in the $H_i$. The entries are polynomial because the inverses of the triangular pair matrices use fixed diagonal inverses. The product of these finitely many nonzero minors is nonzero and cannot vanish on every integral tuple, by induction on the number of variables. Fix one integral tuple at which it is nonzero. The permutation argument gives the rank on every ordered quadruple.
+
+Finally multiply lengths on the first original copy by $\lambda$ and on the second by $\lambda^{-1}$. The covolume stays one. In computing a graph volume rescale its first and second sets of input basis vectors inversely to these changes, with product determinant one. In the original metric this leaves the diagonal blocks unchanged and multiplies the shear by $\lambda^2$. Thus as $\lambda\downarrow0$ every height tends to that of the unsheared doubled model. Choose $\lambda$ sufficiently small for each $Q$ and tending to zero. This gives $\epsilon\to0$, while the first copy has log covolume per ambient dimension $\tfrac12\log\lambda$. In particular the required slope control fails.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A sharp bound without a slope condition}\label{sec:sharp}
+
+We return to the original marks. The \emph{upper} bound on a mixed determinant admits a stronger result. Neither the slope parameter nor the size of the scalar entries is needed here. We also obtain a characterization of the scalar arrays giving equality.
+
+In this part use any finite collection of families as in Section~\ref{sec:first}, each with at least three names. There is no sampling or enlargement requirement. Use one index $i$ for a name, with family $a(i)$. Assign a parameter $\lambda_i\in[-1/2,0]$, constant in each family, and set $\rho_i=(1+\lambda_i)/2$. For distinct names in one family define the gap by \eqref{eq:delta}, now using the following error from the tangent at $\rho_i$
+\[
+      b_i(x)=g(x)-g(\rho_i)-\frac{x-\rho_i}{1-\lambda_i}.
+\]
+Thus $\delta_{ij}$ is twice the normalized log index plus the mean of $b_i$ on the squared principal cosines. The cross gap is unchanged. Set
+\[
+        \Delta_*=\max_i\sum_{j\ne i}\delta_{ij},\qquad
+        \delta_*=\max_{i\ne j}\delta_{ij}.
+\]
+All constants in this part are absolute, independent even of the numbers of names and families.
+
+Take $b$ rows, each assigned a name, allowing arbitrary repetitions. Group rows with the same name into a coordinate space $F_i$ of dimension $n_i$. In one copy of the full row space write $W$ for the direct sum of the assigned subspaces, one in each row. For a real positive definite row metric $R$, put
+\begin{equation}\label{eq:phi}
+        \Phi(R)=\inf_{z_j>0}\left\{
+       \tfrac12\log\det(I+R\diag z)-\tfrac14\sum_{j=1}^b\log z_j\right\}.
+\end{equation}
+In the determinant version let $b=2l$, take a real $l$ by $b$ matrix $A$, and let $B$ insert the primitive bases of the marks in their assigned rows, in lattice coordinates. Set
+\[
+    L_A=(A\otimes I_D)B,\qquad
+    \Psi_A(z)=\log\det(A\diag(z)A^t)-\tfrac12\sum_j\log z_j,\qquad
+    \fgC_A=\inf_{z>0}\Psi_A(z).
+\]
+Assume $L_A$ invertible when using these last quantities. The real coefficient lattice has covolume one, so this determinant uses exactly the primitive volume normalization.
+
+\begin{theorem}[Uniform mixed determinant]\label{thm:sharp}
+For an absolute $C$,
+\begin{align}
+          h_R(W):=\frac{d_R(W)}D
+            &\le \Phi(R)-\frac b4\log2+C b\Delta_* ,\label{eq:uniform}\\
+          \frac2D\log|\det L_A|
+            &\le \fgC_A-l\log2+C b\Delta_* .\label{eq:mix}
+\end{align}
+For one family $\Delta_*$ can be replaced in both estimates by $\delta_*$. The constants at zero error are sharp.
+\end{theorem}
+
+For the equality statement, a \emph{partial exchange} is defined as follows. Choose orthonormal bases in each $F_i$. Pair some of their vectors, always joining distinct names in the same family. Interchange the two vectors in each pair and send unpaired vectors to zero. A \emph{full exchange} leaves no unpaired vectors. For a symmetric row contraction $T$ put
+\[
+   \fgD(T)=\min_J\big(\|T-J\|_{\fgHS}^2+\dim\ker J\big),
+\]
+where $J$ ranges over partial exchanges. This minimum exists by compactness, including when some $F_i$ are zero. Let $P(z)$ be the orthogonal projection in $\R^b$ onto the row space of $A\diag(\sqrt z)$ and $T(z)=I-2P(z)$.
+
+\begin{theorem}[Stability and equality]\label{thm:stability}
+For every $z>0$ there is an absolute constant $C$ giving
+\begin{equation}\label{eq:stability}
+    C^{-1}\fgD(T(z))\le
+        \Psi_A(z)-l\log2-\frac2D\log|\det L_A|+C b\Delta_* .
+\end{equation}
+When all gaps vanish, equality in \eqref{eq:mix} holds if and only if the closure of $\{T(z):z>0\}$ contains a full exchange.
+\end{theorem}
+
+For instance $A=[I_l\ I_l]$ with a complementary pair of distinct names in one family in each pair of matching columns gives equality at zero gaps. The pairing in the theorem is a conclusion about the scalar row space after scaling. It need not appear in the displayed columns before a change of basis inside the blocks of equal names. The closure permits nonattainment of the scalar infimum.
+
+\subsection*{A consequence for the random sample}
+
+Taking $\lambda_i=0$ recovers the original gaps. Alternatively take $\lambda_i=-1/(Q_a-1)$ in family $a$, allowing even $Q_a=3$. The mean within-family gap is then bounded by
+\[
+           4\left(\fgav_{i\text{ in }a}h(U_i)
+                           -\frac18\log\frac{2(Q_a-1)}{Q_a}\right)
+\]
+by the proof of Lemma~\ref{lem:pairs}, since the mean squared cosine is at least $\rho_i$. In particular the errors vanish for the tensor product of the finite minimizers in these parameters. One may use different choices in different families.
+
+Under the hypotheses on names in Section~\ref{sec:first}, apply Theorem~\ref{thm:sharp} on just the sampled lists. The expected maximum incident sum is bounded by the expected total gap, hence by $C_{\mathbf q}\epsilon$ for either of these choices, by Lemma~\ref{lem:pairs} and the preceding estimate. Thus after division by $b$ the expected positive excess in either comparison is $O_{\mathbf q}(\epsilon)$, even for the worst choice of repetitions and of scalar arrays after seeing the marks. This is linear where the two-sided height theorem has a square root. It also applies to the sheared examples of Proposition~\ref{prop:failure} when their pair gaps are small.
+
+\Needspace{8\baselineskip}
+\ntitle{What the fourth moment measures}\label{sec:fourth}
+
+We give the proof of both theorems. In the block spaces $F_i\otimes E_\R$ let $P$ denote orthogonal projection onto $W_\R$ and $S=2P-I$, so $S$ acts on each block by the coefficient reflection $S_i$. We suppress the tensor with the identity when applying scalar row operators. Write
+\[
+        a_i=h(U_i)-\tfrac18\log\frac{2}{1-\lambda_i},\qquad
+        t_{ij}=D^{-1}\tr(S_i S_j).
+\]
+Within one family the pair identity of Lemma~\ref{lem:pairs} becomes
+\begin{equation}\label{eq:pairlinear}
+        t_{ij}=\lambda_i+4(1-\lambda_i)(a_i+a_j)-2(1-\lambda_i)\delta_{ij}\qquad (i\ne j).
+\end{equation}
+For these pairs the first estimate in \eqref{eq:anti} now reads
+\begin{equation}\label{eq:center}
+       D^{-1}\|S_iS_j+S_jS_i-2\lambda_i I\|_{\fgHS}^2\le C\delta_{ij}.
+\end{equation}
+This follows in the angle planes since $b_i(x)\ge(x-\rho_i)^2/4$. Thus $|t_{ij}-\lambda_i|\le C\sqrt{\delta_{ij}}$. Using three different names to solve for $a_i$ from the three sums gives
+\begin{equation}\label{eq:amplitude}
+                      |a_i|\le C(\sqrt{\delta_*}+\delta_*) .
+\end{equation}
+
+For $T$ any symmetric scalar contraction on the rows set $Y=TS$, and let $D_\lambda$ act by $\lambda_i$ on block $i$. Use the same convention for other lists of scalars. Write $H_2=b-\tr_{\rm row}T^2$ with the trace on the scalar rows and put
+\begin{equation}\label{eq:r4}
+ R_4=b+D^{-1}\tr\big(Y^4-4D_\lambda Y^2+2D_\lambda^2\big).
+\end{equation}
+Put $\log\det(I-Y)=-\infty$ when singular. For a real contraction the determinant is nonnegative.
+
+\begin{lemma}\label{lem:fourth}
+There is a bounded real function $\kappa_i=\kappa(\lambda_i)$ and an absolute $c_0>0$ such that
+\begin{align}
+ \frac1D\log\det(I-Y)
+   &\le\frac14\sum_i n_i\log\big(2(1-\lambda_i)\big)
+                   -\frac1{4D}\tr\big((I-D_\lambda)^{-1}(Y^2-D_\lambda)\big)
+                                   \nonumber\\
+   &\qquad+\frac1D\tr(D_\kappa Y^3)-c_0 R_4 .\label{eq:fourth}
+\end{align}
+Moreover, with $C_T=TST$,
+\begin{equation}\label{eq:r4bounds}
+ H_2\le R_4,\qquad
+           D^{-1}\|S C_T+C_T S-2D_\lambda\|_{\fgHS}^2\le2R_4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a strict contraction the trace on block $i$ of the positive matrix
+\[
+           (I-e^{it}Y^*)^{-1}(I-Y^*Y)(I-e^{-it}Y)^{-1}
+\]
+times $dt/(2\pi)$ defines a positive measure on the circle with mass $n_iD$ and cosine moments $\tr_i Y^j$ for $j\ge1$. Here $\tr_i$ takes the trace of the diagonal block. Expand the inverses and cancel the two series to see this. The integral of $\log|1-e^{it}|$ summed over blocks is $\log\det(I-Y)$, by the logarithmic series first at radius below one and then by passage to the limit. The density is bounded and the logarithmic singularity is integrable. This is the moment argument of \fgprev, Lemma~10. We retain its remainder.
+
+With $x=\cos t$, interpolate $\log(1-x)$ by the cubic matching values and first derivatives at $\pm\sqrt{\rho_i}$. Its even part is
+\[
+            \tfrac12\log(1-\rho_i)-\frac{x^2-\rho_i}{2(1-\rho_i)} .
+\]
+The function lies below the cubic by at least $(x^2-\rho_i)^2/64$ for $-1\le x<1$, by the Hermite remainder and the fourth derivative $-6/(1-x)^4$. Use
+\[
+ \log|1-e^{it}|=\tfrac12(\log2+\log(1-x)),\qquad
+                  x^2-\rho_i=\tfrac12(\cos(2t)-\lambda_i).
+\]
+Since $\tr_i Y=0$, integration gives \eqref{eq:fourth} with $c_0=1/1024$ and $\kappa_i$ equal to one eighth of the cubic coefficient. The latter is bounded since $\rho_i$ ranges in $[1/4,1/2]$. Here $D R_4$ is twice the sum of the integrals of $(\cos(2t)-\lambda_i)^2$. Approximation by strict contractions gives the general assertion. Finally $C_T S+S C_T=Y^2+(Y^*)^2$, so
+\[
+ R_4=b-D^{-1}\|Y^2\|_{\fgHS}^2
+       +\frac1{2D}\|S C_T+C_T S-2D_\lambda\|_{\fgHS}^2 .
+\]
+Use $\|Y^2\|_{\fgHS}^2\le\|Y\|_{\fgHS}^2=D\tr_{\rm row}T^2$.
+\end{proof}
+
+For the blocks $T_{ij}:F_j\to F_i$ put
+\begin{equation}\label{eq:badmass}
+       Z=\sum_i\|T_{ii}\|_{\fgHS}^2,\quad
+       M=\sum_{a(i)\ne a(j)}\|T_{ij}\|_{\fgHS}^2,\quad
+       M_\lambda=\sum_{a(i)\ne a(j)}|\lambda_i|\|T_{ij}\|_{\fgHS}^2 .
+\end{equation}
+They measure use of the same name twice and use of different families. The next estimates explain why neither can carry a large fraction of a near equality.
+
+\Needspace{8\baselineskip}
+\ntitle{Separating the families}\label{sec:separate}
+
+In this section write $N(X)=\|X\|_{\fgHS}/\sqrt D$ for matrices on the coefficient rows. It is the Euclidean norm of the array of coefficient blocks with normalized Hilbert--Schmidt norm. Scalar row matrices satisfy $N(T\otimes I_D)=\|T\|_{\fgHS}$.
+
+Let $T_0$ be $T$ with entries across families set to zero, and $T_1=T-T_0$. Then $\|T_0\|_{\fgop}\le1$ and $\|T_1\|_{\fgop}\le2$. Put
+\[
+       X=T_1 S T,\qquad V=T_0 S T,\qquad C_T=X+V .
+\]
+Each individual scalar-row entry of these matrices is a symmetric coefficient matrix, a linear combination of reflections. In the $(i,j)$ block we let $S_i$ act on the coefficient coordinate, either on the left or on the right, with the appropriate identity in row coordinates. Thus even when $n_i\ne n_j$ expressions such as $S_i X_{ij} S_i$ are defined.
+
+\begin{lemma}\label{lem:separate}
+For all the indicated lists,
+\[
+                 M\le C(R_4+Z+M_\lambda+b\Delta_*) .
+\]
+\end{lemma}
+
+\begin{proof}
+Use $L=S C_T+C_T S-2D_\lambda$ and put $a=(H_2+Z+M_\lambda+b\Delta_*)^{1/2}$. In this proof $O_N(a)$ denotes any block array of $N$-norm at most $C a$. An estimate with this notation always bounds the norm of the whole indicated array.
+
+On all blocks we have
+\begin{align}
+    (S_i X_{ij}-X_{ij}S_i)_{ij}&=O_N(a),\nonumber\\
+    (S_i V_{ij}+V_{ij}S_i)_{ij}
+                   &=2D_\lambda T_0 T+O_N(a). \label{eq:rowcommute}
+\end{align}
+Indeed, before the final right multiplication by $T$, the squared norm for the first is the sum over cross pairs of
+$\|T_{ik}\|_{\fgHS}^2\,\|[S_i,S_k]\|_{\fgHS}^2/D$. Here $[A,B]=AB-BA$. Apply \eqref{eq:anti}. For the second use \eqref{eq:center} within each family, with equal-name terms contributing at most $9Z$ to the squared error. Right multiplication by $T$ is contractive, since $S_i$ depends only on the starting row.
+
+The correction term $D_\lambda T_0 T$ is within $O_N(a)$ of $D_\lambda$. Indeed
+\[
+       D_\lambda(T_0 T-I)
+                 =D_\lambda(T^2-I)-D_\lambda T_1 T,
+\]
+with respective squared norms bounded by $H_2$ and $M_\lambda$. Thus the second estimate has right side $2D_\lambda+O_N(a)$ as well.
+
+We will also move reflection errors past entire blocks. For example, for $D_{ij}=[S_i,S_j]$ on cross pairs and any array $K$ of operator norm at most two,
+\begin{equation}\label{eq:incident}
+       \sum_{a(i)\ne a(j)}N(K_{ij}D_{ij})^2
+             \le4\sum_{a(i)\ne a(j)}
+                       n_j\,\|D_{ij}\|_{\fgHS}^2/D\le C b\Delta_* .
+\end{equation}
+For left multiplication use $n_i$. The same statement holds for the centered anticommutators of \eqref{eq:center} on distinct same-family pairs. This is where the sum of errors incident at a name is useful.
+
+\smallskip\noindent\emph{Blocks within a family.}
+The restriction of $X$ to a family is symmetric because the intermediate name in $T_1 S T$ lies outside that family in both orders. The restriction of $V$ is symmetric for the same reason with the intermediate name inside. To each entry of $L_{ij}$ indexed by two scalar rows, add its transpose on the coefficient space. We obtain
+\[
+  S_i(C_T)_{ij}+(C_T)_{ij} S_i+
+              S_j(C_T)_{ij}+(C_T)_{ij} S_j-4(D_\lambda)_{ij}
+        =2(S_i+S_j)X_{ij}+O_N(a)
+\]
+on this portion of the array, by \eqref{eq:rowcommute} and its transpose with the ends exchanged. Transposing the coefficient entries preserves $N$. It follows from \eqref{eq:r4bounds} that the array $( (S_i+S_j)X_{ij})$ here has norm $O(\sqrt{R_4}+a)$. For $i=j$ the multiplier is $2S_i$. For distinct names, multiply once more by $S_i+S_j$ and use
+\[
+                 (S_i+S_j)^2=2(1+\lambda_i)I+\big(S_i S_j+S_j S_i-2\lambda_i I\big).
+\]
+The first coefficient is at least one, and the parenthesis costs $O_N(a)$ by \eqref{eq:incident}. Hence the array of $X_{ij}$ within families has norm $O(\sqrt{R_4}+a)$.
+
+\smallskip\noindent\emph{Blocks across families.}
+For a block beginning at $i$, project onto the even part for conjugation by $S_i$, that is, apply $K\mapsto(K+S_i K S_i)/2$. This is an orthogonal projection for the Hilbert--Schmidt inner product. On cross blocks \eqref{eq:rowcommute} and \eqref{eq:incident} give
+\begin{equation}\label{eq:firstprojection}
+              \frac{L_{ij}+S_i L_{ij} S_i}{2}
+                            =S_i X_{ij}+X_{ij} S_j+O_N(a).
+\end{equation}
+In detail, the terms in $V$ disappear since $V_{ij}$ approximately anticommutes with $S_i$ and $S_j$ approximately commutes with it. For the latter replacement the error is multiplied by a bounded block, exactly as in \eqref{eq:incident}.
+
+Choose a cyclic permutation $i\mapsto i'$ without fixed points within each family. Define
+\[
+           B_i=\frac{S_{i'}-\lambda_i S_i}{\sqrt{1-\lambda_i^2}} .
+\]
+These symmetric operators have bounded norm. The normalized Hilbert--Schmidt norms of $B_i^2-I$ and $B_i S_i+S_i B_i$ are $O(\sqrt{\delta_*})$ by \eqref{eq:center}. The array $X_{ij}$ commutes with $B_i$ up to $O_N(a)$, by the argument for \eqref{eq:rowcommute}, since every intermediate label in $X$ is outside the family of $i$.
+
+In \eqref{eq:firstprojection} the first term on the right therefore anticommutes with $B_i$ up to $O_N(a)$. The error $(B_i S_i+S_i B_i)X_{ij}$ is controlled by multiplying the row-diagonal error by the bounded full array $X$. The second term commutes with $B_i$ up to $O_N(a)$, using \eqref{eq:incident} also with $i$ replaced by its successor, which permutes the indices. Apply the bounded operation
+\[
+                             K_{ij}\longmapsto
+                      (K_{ij}-B_i K_{ij} B_i)/2 .
+\]
+It leaves $S_i X_{ij}$ up to $O_N(a)$ and removes $X_{ij} S_j$ up to the same error. In using $B_i^2=I$ to this accuracy, move the second $B_i$ to the left so that the resulting row-diagonal error multiplies $S X$ or $X S$. Both full arrays have bounded operator norm. This argument uses no exact involution property for $B_i$.
+
+Combining the two portions gives $N(X)^2\le C(R_4+Z+M_\lambda+b\Delta_*)$. Finally
+\[
+  M-N(X)^2=D^{-1}\tr\big(T_1 S(I-T^2) S T_1\big)
+                                          \le4H_2 ,
+\]
+where the trace is on the full coefficient rows. Apply \eqref{eq:r4bounds}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Cancellation of the first-order height error}\label{sec:cancel}
+
+Set $\theta=\Delta_*$ for several families and $\theta=\delta_*$ for one. For one family $M=M_\lambda=0$ regardless of $\theta$. Write
+\[
+      U_2=D^{-1}\tr\big((I-D_\lambda)^{-1}(Y^2-D_\lambda)\big),
+      \qquad U_3=D^{-1}\tr(D_\kappa Y^3).
+\]
+
+\begin{lemma}\label{lem:lowmoments}
+If $\theta\le1$, then
+\begin{align}
+ U_2 &\ge Z+\tfrac23 M_\lambda+8\sum_i n_i a_i
+                  -C\left(b\theta+\sqrt{b\theta(H_2+Z+M)}\right),\label{eq:second}\\
+ |U_3|&\le C\left(b\theta+\sqrt{b\theta(Z+M)}\right).\label{eq:third}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Expand the second moment into
+\[
+ U_2=\sum_{ij}\|T_{ij}\|_{\fgHS}^2\frac{t_{ij}-\lambda_i}{1-\lambda_i}
+        +\sum_i\frac{-\lambda_i}{1-\lambda_i}
+                         \left(n_i-\sum_j\|T_{ij}\|_{\fgHS}^2\right).
+\]
+The last sum is nonnegative. Equal names contribute $Z$. For a cross pair, the successor operator $B_i$ approximately anticommutes with $S_i$, commutes with $S_j$ and squares to $I$, all with normalized Hilbert--Schmidt errors $O(\sqrt{\delta_*})$. Insert $B_i^2$ in the trace and move one copy cyclically through the product to obtain $|t_{ij}|\le C\sqrt{\delta_*}$. Thus the cross contribution is at least $\tfrac23 M_\lambda-C\sqrt{\delta_*} M$. On the remaining pairs use \eqref{eq:pairlinear}. For each $i$ the sum of the squared row-block norms over these remaining partners is at most $n_i$. The total shortfall is $H_2+Z+M$. Use \eqref{eq:amplitude} and $H_2+Z+M\le b$ to get \eqref{eq:second}.
+
+For the third moment use the Hilbert--Schmidt inner product divided by $D$. Cyclically permuting the trace gives
+\[
+       U_3=\langle S T S,T S D_\kappa T\rangle .
+\]
+Each scalar-row entry of the second factor is symmetric with trace zero. Thus in $S T S$ we may replace $S_i S_j$ by
+\[
+           A_{ij}=\tfrac12(S_i S_j+S_j S_i)-t_{ij}I .
+\]
+It vanishes for equal names, commutes with $S_i$ and is orthogonal to $S_i$ in trace inner product. Write $F$ for the array of blocks $T_{ij}\otimes A_{ij}$. Its within-family part has $N$-norm at most $C\sqrt{b\theta}$ by \eqref{eq:center}, and its cross part at most $C\sqrt M$.
+
+Split the second factor as $X'=T_1 S D_\kappa T$ and $V'=T_0 S D_\kappa T$. In $V'$ discard the terms with intermediate name equal to the starting name. Those are scalar blocks times $S_i$ and have zero pairing with $F$. Thus set $T'_0$ equal to $T_0$ with its equal-name blocks removed, and $V''=T'_0 S D_\kappa T$. The calculation before the last multiplication by $T$ in \eqref{eq:rowcommute} now gives, with the bounded scalar weights,
+\[
+        (S_i V''_{ij}+V''_{ij}S_i)_{ij}
+           =2D_\lambda T'_0 D_\kappa T+O_N\big(\sqrt{b\theta}\big).
+\]
+Here the notation bounds the norm of the error by a constant times the displayed argument. In the pairing with $F$ we may take the even part of $V''$ under $S_i$ on each block. Its displayed main term after multiplication by $S_i/2$ is a scalar block times $S_i$, which is orthogonal to $F_{ij}$. Thus the whole pairing with $V'$ costs at most $C(b\theta+\sqrt{b\theta M})$.
+
+Since $N(X')\le C\sqrt M$, the pairing with the within-family part of $F$ costs at most $C\sqrt{b\theta M}$. On cross blocks $A_{ij}$ anticommutes with $B_i$ up to normalized Hilbert--Schmidt error $C\sqrt{\delta_*}$, as is seen by moving $B_i$ through the two reflections and using the cross bound on $t_{ij}$. Consequently $(F_{ij}+B_i F_{ij}B_i)$ there has norm $O_N(\sqrt{b\theta})$ after summing with the block weights. On the other hand $X'$ commutes with $B_i$ up to $O_N(\sqrt{b\theta})$, as in Lemma~\ref{lem:separate}. Thus $X'_{ij}-B_i X'_{ij}B_i$ has the same error bound by moving the right $B_i$ to the left. The operation of multiplying on both sides by $B_i$ is self-adjoint on each block for the trace inner product. Adding the first error paired with $X'$ and the second paired with $F$ yields twice the required cross pairing. This proves \eqref{eq:third}.
+\end{proof}
+
+Define
+\[
+  \fgL(T)=\tfrac14\sum_i n_i\log\big(2(1-\lambda_i)\big)
+             -2\sum_i n_i a_i-D^{-1}\log\det(I-TS).
+\]
+Combining Lemmas~\ref{lem:fourth}, \ref{lem:separate} and~\ref{lem:lowmoments} yields absolute $c_1>0,C$ with
+\begin{equation}\label{eq:slack}
+             \fgL(T)\ge c_1(R_4+Z+M)-C b\theta .
+\end{equation}
+Indeed the coefficient $1/4$ of $U_2$ in the lower bound cancels $2\sum_i n_i a_i$ exactly. We are left with positive multiples of $R_4,Z,M_\lambda$ and errors of size at most $C(b\theta+\sqrt{b\theta(R_4+Z+M_\lambda)})$, by Lemma~\ref{lem:separate} when several families occur.
+
+Absorb the square root into any prescribed positive multiple of $R_4+Z+M_\lambda$ and increase $C$. Lemma~\ref{lem:separate} pays for $M$ when there is more than one family. If $\theta>1$, \eqref{eq:slack} follows from \eqref{eq:amplitude}, $\log\det(I-TS)\le bD\log2$ and $R_4+Z+M\le6b$ after increasing the constant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For the metric assertion set $T=(I-R)(I+R)^{-1}$. On the coefficient rows let $R|_W$ denote orthogonal compression to $W_\R$. Then
+\begin{equation}\label{eq:metrictransform}
+           \frac{\det(R|_W)}{\det(I+R)^D}
+                               =2^{-bD}\det(I-TS),
+\end{equation}
+where the denominator uses the scalar determinant. Indeed $\det(R|_W)=\det(RP+I-P)$ on the full rows by the splitting at $P$. Multiply on the left by $(I+R)^{-1}$ and use $S=2P-I$. Factoring the primitive volumes in each row out of the Gram determinant gives
+\[
+  2h_R(W)=\log\det(I+R)-\frac b2\log2-\fgL(T).
+\]
+Apply \eqref{eq:slack} and replace $R$ by $\diag(\sqrt z)R\diag(\sqrt z)$. The change in $2h_R(W)$ is $\tfrac12\sum_j\log z_j$. Take the infimum.
+
+For the determinant, project to the row space of $A'=A\diag(\sqrt z)$. Then
+\begin{equation}\label{eq:direct}
+      \frac2D\log|\det L_A|
+                      =\Psi_A(z)-l\log2-\fgL(T(z)).
+\end{equation}
+To verify it, the squared determinant of $A'$ on $W$ with orthonormal input basis is $\det(A'A'^t)^D$ times the determinant of the compression of $P(z)$ to $W$. This follows by orthonormalizing the scalar rows of $A'$. Both projections $P(z)$ on coefficient rows and $P$ have rank $lD$.
+
+The compression determinant is
+\[
+      \det\big(P(z)P+(I-P(z))(I-P)\big)
+                             =2^{-bD}\det(I-T(z)S).
+\]
+For the first equality with the compression, in each principal plane the two terms together have determinant the squared cosine, with common directions contributing one. Restore the primitive volumes and subtract the effect of the column scalings. This gives \eqref{eq:direct}. Use \eqref{eq:slack} and infimize. The example after Theorem~\ref{thm:stability} has $|\det L_A|=1$ and $\fgC_A=l\log2$ by the arithmetic-geometric mean inequality. The metric constant is also sharp since \eqref{eq:metrictransform} tends to the same equality for $T$ tending radially to the exchange, or its negative.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the pair exchanges}\label{sec:matching}
+
+We prove the stronger replacement of $R_4+Z+M$ by the distance to partial exchanges in \eqref{eq:slack}, now using $\Delta_*$ for all families. The next argument takes place in the real row spaces only after a last estimate using the marks.
+
+\begin{lemma}\label{lem:partial}
+For every symmetric scalar contraction $T$,
+\begin{equation}\label{eq:roundpartial}
+          \fgD(T)\le C\big(R_4+Z+M+b\Delta_*\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $B_*=R_4+Z+M+b\Delta_*$ just in this proof. If $\Delta_*$ exceeds a fixed small absolute constant take the zero exchange. Otherwise we may assume $t_{ij}\le1/2$ for all different names by the bound in Lemma~\ref{lem:lowmoments}.
+
+We first show that the part of $C_T$ off the equal-name blocks has squared $N$-norm at most $C B_*$. The cross part costs at most $4M$, as in Lemma~\ref{lem:lowmoments}. Within a family and for different names, use \eqref{eq:rowcommute} with the diagonal correction $2D_\lambda$ in $S C_T+C_T S-2D_\lambda$. Since $N(X)\le\sqrt M$, we obtain
+\[
+           N\big(((C_T)_{ij}(S_j-S_i))_{i\ne j,\ a(i)=a(j)}\big)
+                                                \le C\sqrt{B_*}.
+\]
+
+Multiply on the right once more and use $(S_j-S_i)^2=2(1-\lambda_i)I-(S_i S_j+S_j S_i-2\lambda_i I)$ and \eqref{eq:incident}. This proves the claimed off-block bound. Also
+\[
+ b-N(C_T)^2\le2H_2
+\]
+by writing $T^2=I-K$ with $K\ge0$ and using $\tr(K S K S)\ge0$. Thus the equal-name blocks have squared norm at least $b-C B_*$.
+
+Put $B_{ij}=T_{ij}T_{ji}$, a positive contraction on $F_i$, with $\sum_j B_{ij}\le I$. On the block $(i,i)$ we have $(C_T)_{ii}=\sum_j B_{ij}\otimes S_j$. Hence
+\begin{align*}
+ \sum_i N((C_T)_{ii})^2
+  &=\sum_{ijk}\tr(B_{ij}B_{ik})t_{jk}\\
+  &\le \tfrac12\sum_{ij}\tr B_{ij}^2
+                    +\tfrac12\sum_i\tr\Big(\sum_j B_{ij}\Big)^2
+    \le \tfrac12\sum_{ij}\tr B_{ij}^2+\tfrac b2 .
+\end{align*}
+Here the traces of products of two positive matrices are nonnegative. It follows that
+\begin{equation}\label{eq:almostprojections}
+   \sum_{ij}\tr(B_{ij}-B_{ij}^2)
+      +\sum_i\sum_{j\ne k}\tr(B_{ij}B_{ik})\le C B_* .
+\end{equation}
+This bounds both the error in replacing singular values by zero or one and the failure of their chosen directions to be orthogonal.
+
+Drop equal-name and cross blocks at squared cost $Z+M$. For each pair left, choose matched left and right singular vectors of $T_{ij}=T_{ji}^t$. Keep singular values with square at least $1/2$ and replace them by one. All others become zero. The squared error is bounded by a constant times \eqref{eq:almostprojections}, since
+$\min(s^2,(1-s)^2)\le 2s^2(1-s^2)$ and the same bound holds for this cutoff.
+
+If $r_i$ singular vectors are kept at name $i$, summed over its partners, then
+\[
+                       \sum_i|n_i-r_i|\le C B_* .
+\]
+Indeed $\sum_j\tr B_{ij}\le n_i$ with total shortfall $H_2$, the discarded blocks cost $Z+M$, and rounding $s^2$ to its nearer endpoint costs at most $2s^2(1-s^2)$. While a name is overfull delete one matched pair incident to it. This takes at most $C B_*$ deletions, since each lowers the total overfill by at least one. Each deletion has bounded squared cost in the orthogonal singular coordinates of its block. The number of unused dimensions after the deletions is at most $C B_*$.
+
+At each name, put all its surviving vectors as columns of a matrix $V_i$. Within each partner block they are orthonormal. The corresponding projection is at most $2B_{ij}$ in the order of positive matrices. Consequently
+\[
+     \sum_i\|V_i^t V_i-I\|_{\fgHS}^2
+        \le4\sum_i\sum_{j\ne k}\tr(B_{ij}B_{ik})\le C B_* .
+\]
+There are now at most $n_i$ columns. By singular value decomposition change them into orthonormal columns at total squared cost at most this bound, using $(s-1)^2\le(s^2-1)^2$. In each paired block the old and new factors individually have operator norm one when nonempty. Telescoping their products shows that the total squared change of the block matrices is at most a constant times this column cost. Completing the bases gives the required partial exchange.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+Combine \eqref{eq:direct}, \eqref{eq:slack} and Lemma~\ref{lem:partial}. At zero gaps and equality take a sequence approaching the infimum of $\Psi_A$. A subsequence of $T(z)$ converges to a reflection. Its distance to full exchanges is zero, since ultimately the integer unmatched count is zero. The set of full exchanges is compact.
+
+Conversely suppose $T(z)$ converges along some sequence to a full exchange $J$. Rotate the scalar rows in each equal-name block to display the pairs. These rotations commute with $S$. On one exchange between names $i,j$ the determinant of $I-JS$ is $\det(I-S_i S_j)$. Since $S_i S_j+S_j S_i=2\lambda_i I$, all singular values of $I-S_i S_j$ equal $\sqrt{2(1-\lambda_i)}$. Its determinant is positive since $S_i S_j$ is orthogonal with no eigenvalue one. This gives determinant $[2(1-\lambda_i)]^{D/2}$. At zero gaps \eqref{eq:amplitude} gives $a_i=0$. Hence $\fgL(J)=0$ and the log determinant is continuous there. Equation~\eqref{eq:direct} gives a sequence of values of $\Psi_A$ approaching $l\log2+2D^{-1}\log|\det L_A|$. Theorem~\ref{thm:sharp} bounds the infimum from the other side. This proves equality.
+\end{proof}
+
+\subsection*{Two scalar arrays}
+
+Here are two examples at zero gaps. First let $X,Y$ be the two axes in one family, and use the column list $X,Y,X,Y$ with
+\[
+                        A=\begin{pmatrix}1&1&1&0\\0&0&1&1\end{pmatrix}.
+\]
+The mixed matrix is block triangular with two unimodular diagonal blocks. The determinant in $\Psi_A$ is
+$(z_1+z_2)(z_3+z_4)+z_3 z_4$, strictly greater than $4\sqrt{z_1z_2z_3z_4}$ at positive scalings. For $z=(1,1,s,s)$ the ratio tends to equality as $s$ decreases to zero. The limiting row space is spanned by the two coordinate pair sums, so its reflection is a full exchange after sign changes. The closure in Theorem~\ref{thm:stability} really is needed.
+
+Now take the two axes of one reference family followed by the two axes of another, and use
+\[
+         A=\begin{pmatrix}1&0&u&-v\\0&1&v&u\end{pmatrix},
+               \qquad u^2+v^2=1,\quad uv\ne0 .
+\]
+The four integral tensor blocks of the two axis decompositions have equal rank $D/4$. On each, just one column from each family occurs. The four absolute scalar determinants are $|u|,|u|,|v|,|v|$, so
+\[
+                   \frac2D\log|\det L_A|=\log|uv|<0 .
+\]
+On the other hand $\fgC_A=2\log2$. Indeed $\Psi_A$ is convex in $\log z$ by the expansion into squared minors, and $z=\mathbf1$ is stationary since $AA^t=2I$ and every column has unit norm. Thus this scalar mixing of two families gives strict inequality even when all reference pair gaps vanish.
+
+\subsection*{Scope of the two conclusions}
+
+Theorems~\ref{thm:main} and~\ref{thm:sharp} address different questions. Recovering a tensor product from a single marked lattice, including the distribution of its arithmetic errors, uses slope control. An upper bound for joint determinants and its equality criterion use only the pair measurements. The latter apply to every named column, with arbitrary changes of family, and do not require producing any exact tensor factorization.
+
+Both results have hypotheses on the original marks. Applying them to a different source requires identifying its lattice, maps and inner product and establishing the stated tests there. Agreement on individual ranks or at a fixed finite set of primes alone does not provide that identification.
+
+\end{document}
