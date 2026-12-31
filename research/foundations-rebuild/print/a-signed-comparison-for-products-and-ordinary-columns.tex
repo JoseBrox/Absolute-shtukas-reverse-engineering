@@ -1,0 +1,1752 @@
+% Compile twice with pdflatex. The text, figures, and bibliography are in this file.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\apurl}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a2dac12d2334279304c16b7b2ff3ab3bec0abee5/research/foundations-rebuild}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 29 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.135}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\ap}[2]{\href{\apurl/#2.md}{\textup{AP-007.#1}}}
+\newcommand{\paper}[2]{\href{\apurl/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\mixed}{\paper{34a}{powers-of-one-elementary-system}}
+\newcommand{\tap}{\ap{4a}{copying-from-the-hub-derivative}}
+\newcommand{\ins}{\ap{29r}{conditional-factors-in-a-geometric-displacement}}
+\newcommand{\W}{\operatorname{wd}}
+\newcommand{\hb}{H_{\rm bin}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+
+\newcommand{\newpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/a387f7fbbaa5480822912453687d1b717ecdff37/research/foundations-rebuild/print/#2.pdf}{\textup{AP-007.#1}}}
+\newcommand{\comb}{\newpaper{34o}{simultaneous-choices-on-an-interleaved-list}}
+\newcommand{\words}{\newpaper{34p}{two-permutations-and-the-price-of-copying-the-words}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\st}{\mathsf O}
+\newcommand{\aux}{\mathcal X}
+\newcommand{\sg}{\sum_{g}}
+\newcommand{\sgi}{\sum_{g,i}}
+\newcommand{\sgij}{\sum_{g,i,j}}
+\newcommand{\ha}{\widehat\alpha}
+\newcommand{\hbe}{\widehat\beta}
+\newcommand{\con}{\mathsf C}
+\newcommand{\HH}{\mathsf R}
+\newcommand{\Entm}{\mathsf S}
+
+\newcommand{\shorttitle}{A signed comparison}
+\begin{document}
+\firstpage{AP-007.34q}{A signed comparison for products\\and ordinary columns}{%
+We compare two prices of a single integral array. At a finite
+place the bound comes from equations on ordinary lists. For
+the geometric lower bound we make copies at prescribed translates,
+add auxiliary rows and cancel the unwanted columns. The
+calculation allows a common physical alphabet for all the
+products and arbitrary integral vectors on the remaining
+columns. The error in the logarithmic row count is at most
+a constant times the total product rank times the logarithm of
+one plus the largest number of factors.}
+
+A difficulty with a column on a product of rows is that
+the ordinary columns next to it can mix those rows with rows
+of entirely different products. Permuting factors of each
+product separately would also move the entries of these
+ordinary vectors. We use cancellation to separate off a
+second copy of the output space. Only there do we permute
+the different factors separately.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.75cm,>=Stealth,font=\small]
+\node[ink] at (0,2.1) {equations};
+\node[ink] at (0,1.05) {auxiliary};
+\node[ink] at (0,0) {output};
+\foreach \x/\a/\b/\c in {2/0/Y/Y,4/0/0/{-Y},6/0/Y/0}{
+  \draw[sea,rounded corners=3pt] (\x-.55,-.4) rectangle (\x+.55,2.5);
+  \node at (\x,2.1) {$\a$};
+  \node at (\x,1.05) {$\b$};
+  \node at (\x,0) {$\c$};}
+\node at (3,1.05) {$+$};
+\node at (5,1.05) {$=$};
+\node[align=left,text=ink] at (8.85,1.05) {one pair in\\every factor};
+\end{tikzpicture}
+\end{center}
+
+We state exactly which facts about ordinary volumes suffice
+for this argument. In particular we separate the calculation
+with copies from taking a limit of cuts and from the
+archimedean change of metric. The comparison is intended for
+the test of \mixed, Section~1. All estimates before the final
+counting bound apply with the number and size of the groups
+fixed but arbitrary.
+
+\paragraph{Reading the proof.}
+Theorem~\ref{th:main} is the comparison. Sections~\ref{sec:upper}--\ref{sec:trial}
+prepare the separate lists. Proposition~\ref{prop:target} is
+the estimate with the auxiliary rows already separated.
+Lemma~\ref{lem:cancel} explains why it applies to the signed
+sum. Section~\ref{sec:force} determines how often the initial
+columns occur.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Rows and positions}\label{sec:rows}
+
+Fix an integer $d\ge1$ and numbers $u_j\in[0,1]$ for $j\in[d]$,
+where $[d]=\{1,\ldots,d\}$. Put $t=d^{-1}\sum_j u_j$ and
+assume $0<t<1$. There are finitely many groups $g$, at
+least one, of lengths $\ell_g\ge\ell_0(d,t)$ as in \comb,
+Theorem~1. Increase $\ell_0$ so that $t^{\ell_0}\le1/4$.
+Set
+\[
+  r_g=d^{\ell_g},\qquad c_g=r_g t^{\ell_g},\qquad
+  c=\sg c_g,\qquad l=\max_g\ell_g .
+\]
+Group $g$ contributes $r_g$ rows indexed by
+$\mathbf j=(j_1,\ldots,j_{\ell_g})\in[d]^{\ell_g}$. There
+are also $e\ge0$ empty rows. The total number of rows is
+$m=e+\sg r_g$. Use $a$ for a row of this list and put
+$\ell_a=\ell_g$ in group $g$, zero on empty rows.
+The numbers of equation rows and of all rows in a presentation
+will be
+\begin{equation}\label{eq:s}
+                 q=\sum_a\ell_a,\qquad s=q+m.
+\end{equation}
+
+Take an alphabet of all binary strings of a fixed length and a class of words
+of length $n$ on this alphabet. Fix the counts of letters
+within bounded distance of the uniform counts. Denote the
+class size by $D$ and put $B=n!$. In group $g$ view a letter
+as a tuple of $\ell_g$ registers and a possible remaining
+register, called the spectator. The decomposition is a bijection
+onto a Cartesian product of binary alphabets. Different groups
+can use completely different decompositions. Lower words for
+factor $i$ in group $g$ have the marginal counts for that
+register. Denote their class size by $D_{gi}$.
+
+In particular, two different groups can be using the same
+physical bits in their registers. Each upper slot carries a single word taking $D$ possible
+values. Its meaning in the different
+descriptions is fixed throughout the construction.
+
+\Needspace{8\baselineskip}
+\ntitle{Ordinary and paired columns}\label{sec:columns}
+
+We recall the conventions of \words, Sections~2--5.
+Write $\Pi$ for the geometric value $H$ or a local price
+at a prime, with $p$ of log absolute value $-1$. Use $h\ge2$
+and $0<\delta<1/2$. Put
+\[
+ \begin{gathered}
+ O=(0,0),\qquad U=(0,h),\qquad L=(0,-h),\\
+ P_z^\pm=(z/\sqrt n,\ \pm\delta z/M),\quad 0\le z\le M,\qquad
+ \eta=\delta+M/\sqrt n .
+ \end{gathered}
+\]
+Here $M>0$ is fixed for any one set of ordinary columns.
+The observation set $\cC$ consists of both rays at finitely
+many parameters, including zero, $M$ and all parameters used.
+Its width is $O(\eta)$. We use width $\W$ equal to half
+the perimeter
+of the convex hull, with the length for a segment. A tag at a set
+of points is the same basis label repeated at those points.
+We give all column names, unless specified otherwise, to
+$\cC$ only. At a single point we may change all indices
+there jointly by a linear map with entries of absolute value
+at most one. For $H$ we use the trivial absolute value.
+We use additivity on tensor products and the ordinary copying
+inequality of \tap, Section~1. In that inequality an index
+with $J$ possible values already readable on a set $A$
+can be copied to $A'$ at cost at most
+$(\W(A\cup A')-\W(A))\log J$.
+
+An ordinary column on the upper side has a binary frame
+(a bijection to bits), parameters $z_j\in[0,M]$ on the bits,
+and a constant shift $\beta$. Its entries have coefficient one
+on each word at $U$, with the strings of bits of parameter
+at least $z$ recorded at $P_z^+$. The score at $O$ is
+$\beta-\sum_z \kappa_z\log d_z$, where
+$\kappa_z=(|P_z^+|-\delta z/M)/2$ and $d_z$ is the increase
+in the number of readings, as a ratio, on adjoining the bits
+at $z$ in decreasing order of parameters. The opposite
+column has hub $L$, readings at $P_z^-$, and shift $-\beta$.
+Scores are additive. Write $\Pi^*$ for the value with scores,
+defined by projection to score totals in powers as in
+\words, Section~2. If all scores are constant on the support
+we simply add them. Write $[b]$ after a column to add $b$
+to its score.
+
+The reference column $\st$ uses one common parameter for
+all bits and shift zero. We use the same notation on a
+register, a spectator or the whole alphabet. For each
+$g,i,j$ choose an upper column $X_{gij}$ on register $i$.
+The corresponding lower list on $d$ rows is
+\begin{equation}\label{eq:F}
+ F_{gi}=\bigoplus_{j=1}^d [F_{gi0j},F_{gi1j}],\qquad
+ F_{gi0j}=\st^-,\quad F_{gi1j}=X_{gij}^- .
+\end{equation}
+Square brackets around a list mean that its entries are
+different columns in the same row. The name here includes
+$j$ and the choice $0$ or $1$.
+
+For a pair in register $i$, take upper word $x$, lower word
+$y$ and two permutations $b,b'$ of $[n]$ with $bx=b'y$.
+Use coefficient one with $x,y$ at the two hubs, $b,b'$ at
+$P_M^+,P_M^-$ respectively, and the entire tuple at $O$.
+Its score is $-2|P_M^+|\log B$. Here $bx$
+permutes the $n$ positions in the word $x$. Denote this array by $Y_{gi}$.
+Write $Y_g$ for simultaneous pairs in all the registers of
+group $g$, with one common upper word in the prescribed full
+class. The spectator retains its ordinary reference readings and centering.
+For the rows use the coefficient
+\begin{equation}\label{eq:eqrow}
+                  \sum_{\mathbf j}e_{g,\mathbf j}
+                         \otimes\bigotimes_i e_{j_i} .
+\end{equation}
+Here $e_{g,\mathbf j}$ is an upper basis vector of the $m$
+rows and $e_{j_i}$ is a lower basis vector of the $d$ rows
+of that factor. On $Y_g$ the observation points have the
+group name but \emph{no row name}.
+
+Whenever a lower slot is unpaired, include an independent
+index of size $B^2/D_{gi}$ at $O$. Its value at that point
+alone is zero. It supplies the free choices in the copied
+conversion of \words, Sections~14--15. The number of choices
+of words and permutation records, including this index, factors
+as $D$ per upper slot and $B^2$ per lower slot.
+
+\Needspace{8\baselineskip}
+\ntitle{Two presentations on the physical alphabet}\label{sec:pres}
+
+In row $a=(g,\mathbf j)$ take the following $\ell_g+1$
+inputs on the \emph{whole} upper word.
+\begin{itemize}
+\item Input zero is $\st$.
+\item Input $i>0$ has $X_{gi j_i}$ on register $i$ and
+$\st$ on all the other registers, including the spectator.
+\end{itemize}
+The shift is the sum of the shifts. Use the centering
+on the full class. There are no inputs in the empty rows.
+Denote the list by $\cL$. On the formal input coordinates
+in row $a$ take the equations $x_i-x_0$ and the output $x_0$.
+Together they give maps $R,J$ to $q,m$ rows respectively,
+with zero output in the empty rows.
+
+Let $W$ be any finite list of ordinary columns $v_b\st[\zeta_b]$
+with nonzero $v_b\in\mathbf Z^m$. Include among the names $b$
+a separate list $\HH$ of copies $e_a\st[-Z]$ for all $a$,
+where $Z\ge0$. Use the three matrices
+\begin{equation}\label{eq:mat}
+ \cE=\begin{pmatrix} R\cL&0\\ J\cL&W\end{pmatrix},
+ \qquad
+ \aux=\begin{pmatrix} R\cL&0\\ J\cL&\HH\end{pmatrix},
+ \qquad \cQ=R\cL .
+\end{equation}
+The bottom rows of $\aux$ will be called the auxiliary rows.
+An ordinary list with a matrix on its columns uses that
+matrix at its hub. In particular $W$ can have several nonzero
+entries, of either sign, in any one column.
+
+A conversion of one input of $\cL$ uses one lower slot
+from every $F_{gi}$ in its group. Match the row numbers
+$j_i$ in the lower names, using type $1$ only for the
+distinguished register of a positive input, type $0$ for
+all others and everywhere on input zero. Convert each pair of
+matching columns by \words, Lemma~2.
+
+On forgetting the names of the inputs, the equation part
+vanishes and the output part is $Y_g$. Indeed the sum of
+the columns of $(R,J)$ in row $a$ has zero in every
+equation and $e_a$ in the output, and forgetting the row $a$
+gives precisely \eqref{eq:eqrow}. The two actual permutations
+in each register have the same meaning for every input.
+For example with two registers the three inputs
+give the columns
+\[
+  \begin{pmatrix}-1\\-1\\1\end{pmatrix},\qquad
+  \begin{pmatrix}1\\0\\0\end{pmatrix},\qquad
+  \begin{pmatrix}0\\1\\0\end{pmatrix}
+\]
+in the two equations and the output. The lower types are
+respectively $(0,0),(1,0),(0,1)$. The type $(1,1)$ is
+never used in this conversion. The resulting output still
+has a pair in \emph{both} registers.
+
+The total difference between full and coordinate centerings
+is $O(M\log(n+1)/\sqrt n)$ per conversion by \words,
+Section~9. This also applies to an ordinary reference on
+the full word.
+
+For an ordinary full row rank list $P$ of $r$ rows with
+word size $D'$ put
+\[
+           V(P)= r\big(\Pi^*(P)-h\log(rD')\big)
+\]
+on either side, with the appropriate hub. Denote the following
+ordinary quantities at finite parameters by
+\begin{equation}\label{eq:A}
+ A_\Pi=V(\cE)-V(\cQ),\qquad A_\Pi^0=V(\aux)-V(\cQ),
+            \qquad f_{\Pi,gi}=V(F_{gi})/d .
+\end{equation}
+When speaking of ordinary limits take $n$ along one word
+ultrafilter, then $\delta\downarrow0$, then $h\to\infty$.
+By \words, Proposition~3 and Corollary~4, these are the
+usual horizontal values. We use limits of geometric values
+and, at a prime, can use expectations at each word length.
+There is no need to identify the expectation of an ultralimit.
+
+Here are three kinds of variation of these lists, with real
+parameters $\lambda_g,\mu_b,\nu_{gij}$.
+\begin{enumerate}
+\item Add $\lambda_g$ to every input in group $g$ of $\cL$,
+including input zero, in both $\cE$ and $\cQ$.
+\item Add $\mu_b$ to the shift of $W_b$.
+\item Subtract $\nu_{gij}$ from the shift of $X_{gij}$,
+and add it to that of $F_{gi1j}$.
+\end{enumerate}
+Use $A_\Pi(\lambda,\mu,\nu)$ and $f_{\Pi,gi}(\nu)$ for the
+resulting quantities. The first variation gives a reward per
+converted group, the second keeps track of the ordinary names
+and the third survives only in unpaired lower columns.
+
+\Needspace{8\baselineskip}
+\ntitle{Hypotheses on ordinary geometric values}\label{sec:hyp}
+
+All the dimensions, physical decompositions and vectors are
+fixed. The parameters of the ordinary columns and $Z,\zeta_b$
+may vary in a sequence of stages. All assertions in this
+section concern \emph{ordinary limits} at each stage. Put
+$A=A_H$, $A^0=A_H^0$ and $f_{gi}=f_{H,gi}$. Suppose that
+as the stage tends to infinity
+\begin{align}
+ A^0&=-Z(m-c)+o(1),\label{eq:cond0}\\
+ A(\lambda,\mu,\nu)-A
+       &\longrightarrow\sg c_g\lambda_g+\sum_b d_b\mu_b,
+                                             \label{eq:condA}\\
+ f_{gi}(\nu)-f_{gi}
+       &\longrightarrow d^{-1}\sum_j(1-u_j)\nu_{gij}.
+                                             \label{eq:condF}
+\end{align}
+The latter two tests are for every fixed variation, of either
+sign. The numbers $d_b$ satisfy
+\begin{equation}\label{eq:db}
+  0\le d_b\le1,\qquad \sum_b d_b=m-c,\qquad
+                        d_b=0\ \text{on }\HH.
+\end{equation}
+In addition we require the small error specified next in
+order to use a slightly reduced number of pairs.
+
+For the ordinary upper column on a single register define
+\[
+        g_{gij}(y)=V([\st,X_{gij}[y]]) .
+\]
+Require numbers $\varepsilon\downarrow0$ along the stages with
+$0<\varepsilon<1/4$ such that
+\begin{align}
+  Z\varepsilon&\longrightarrow0,\label{eq:condZ}\\
+  g_{gij}(y)-g_{gij}(0)
+       &=u_j y+o(\varepsilon)\qquad(y=-1,1).\label{eq:condg}
+\end{align}
+For example, one can fix the ordinary column shifts in $W$,
+then arrange the accuracy in \eqref{eq:condg} before increasing
+their gaps. No bound on the individual sizes of $A$ and $f_{gi}$
+is assumed across stages.
+
+\Needspace{8\baselineskip}
+\ntitle{The comparison}\label{sec:thm}
+
+Use $a'$ upper slots and $k_{gi}$ lower slots for each factor.
+A pattern is a word of length $a'$ on $W$ and the group
+letters $g$, and subsets of $[k_{gi}]$ of size the number of
+occurrences of $g$. Match the occurrences to the subsets
+in order, separately in each factor. Form an array $\cD$
+by the following rules.
+\begin{itemize}
+\item At a $W$ take any column of $W$. At $g$ use $-Y_g$,
+including all its matched lower slots.
+\item In every unused lower slot use $F_{gi}$.
+\item Give the pattern and ordinary column names to $\cC$.
+One may impose an arbitrary set of patterns and fixed
+counts of column names among the $W$'s and among the
+unused lower slots. Include each allowed outcome just once.
+\end{itemize}
+The slots at each hub retain their order. There is no
+observation of the upper row of a vector $v_b$ or of the
+matched row in \eqref{eq:eqrow} beyond the specified names.
+Write $P(\cD)$ for the number of patterns. Define
+\begin{align}
+  b_h&=a'h\log(mD)+\sgi k_{gi} h\log(dD_{gi}),\notag\\
+  b_{\rm word}&=a'\log D+2\sgi k_{gi}\log B,\notag\\
+  \Phi_\Pi(\cD)&=\Pi^*(\cD)-b_h,\notag\\
+  \Phi_{H,F}(\cD)&=H^*(\con_F\cD)-b_h-\W(F)b_{\rm word},
+                                                    \label{eq:norm}
+\end{align}
+where $\con_F$ copies every index at all translates by $F$,
+keeping the scores and coefficients once. Set
+\[
+  \rho_{gi}=c_g/t,\qquad
+  \hb(t)=-t\log t-(1-t)\log(1-t).
+\]
+
+Fix a compact convex body $K$ with a unique rightmost
+point, translated to put that point at $O$. Take finite
+$O\in F\subset K$ with $\W(F)\to w=\W(K)$ as $n$ increases.
+They may approximate the whole body arbitrarily closely.
+
+\newpage
+\begin{theorem}\label{th:main}
+Assume \eqref{eq:cond0}--\eqref{eq:condg}. Use
+$N=d\lceil h^5\rceil$. For all sufficiently late stages
+there are arrays $\cD$ with fixed counts as above satisfying
+the following conclusions in the indicated limits.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The upper size $a'/N$ tends to $m$, each $k_{gi}/N$
+to $\rho_{gi}$, the count of $g$ divided by $N$ to $c_g$
+and that of $W_b$ divided by $N$ to $d_b$. The unused lower
+counts of types $0,j$ and $1,j$, divided by $N$, tend to
+$0$ and $\rho_{gi}(1-u_j)/d$ respectively.
+\item With a constant depending only on $d,t$,
+\begin{equation}\label{eq:pat}
+ \limsup\frac{\log P(\cD)}{N}
+ \ \le\ \sg c_g\log\frac m{r_g}
+                +\sgi\rho_{gi}\hb(t)+O_{d,t}(c).
+\end{equation}
+\item At a local price or geometrically one has
+\begin{equation}\label{eq:raw}
+ \limsup\frac{1}{N}\left(\Phi_\Pi(\cD)-
+           \frac{a'}m A_\Pi-\sgi k_{gi} f_{\Pi,gi}\right)\le0 .
+\end{equation}
+This holds already through the word and observation limits
+at fixed height, uniformly in the price at a fixed prime.
+\item With copies one has
+\begin{align}
+ &\liminf\frac{1}{N}
+     \left(\Phi_{H,F}(\cD)-NA_H-\sgi k_{gi} f_{H,gi}\right)
+                                                 \notag\\
+ &\hspace{9mm}\ge w\left(
+       m\log m+\sgi(\rho_{gi}-c_g)\log d
+                         -O_{d,t}\big(c\log(1+l)\big)\right).
+                                                \label{eq:main}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+The ordinary quantities inside differences are at the same
+finite parameters as the arrays. The order of limits is
+$n\to\mathcal U$, $\delta\downarrow0$, $h\to\infty$ and
+finally the stage tending to infinity. One may use the
+corresponding one-sided limits. The choices use only geometric
+values and can be made independently of local samples. Here and below an assertion
+for large heights is required only after the two inner limits,
+so it is enough to take sufficiently small $\delta$ and then
+an ultrafilter set of $n$'s at each such height. With
+$h$ fixed the slot counts and all restrictions can be taken
+fixed on an ultrafilter set of $n$'s for each $\delta$, since
+the number of possible formats is finite. We will also use
+$(a'/N-m)A_\Pi\to0$ already at each sufficiently late fixed
+stage after the height limit, for geometric values and local
+expectations.
+
+The proof occupies the rest of the paper. We recall two
+conventions for the estimates. A restriction by a condition
+readable at one point cannot increase value. A sum of $J$
+arrays costs at most the maximum of their values plus the width
+of their sites times $\log J$, by first making the sum direct.
+For scored values apply these rules on powers at fixed
+score totals. In particular one may select joint counts
+in any fixed finite list of names in a power $T^{\otimes b}$
+and retain at least
+\[
+             b\Pi^*(T)-O(\text{width}\cdot\log(b+1))
+\]
+when the number of names is bounded. Indeed there are only
+polynomially many joint counts, and each summand with constant
+scores has its ordinary value plus that score. The constant
+uses the number of names, independently of word alphabet size.
+We use this estimate only for counts of \emph{types of columns
+and rows}, not counts of the words themselves.
+
+All logarithms are natural and $0\log0=0$. Unless a dependence
+is indicated, constants in vanishing errors may use the fixed
+format and, before the end of the height limit, the fixed stage.
+This convention never applies to the two final errors in
+\eqref{eq:pat} and \eqref{eq:main}. We keep the actual integers
+$k_{gi}$ in all terms involving $f_{\Pi,gi}$. Replacing them
+prematurely by their limiting proportions would require control
+of potentially unbounded shifts.
+
+\Needspace{8\baselineskip}
+\ntitle{The upper bound before copying}\label{sec:upper}
+
+\begin{lemma}\label{lem:upper}
+For any bounded slot counts at fixed height, \eqref{eq:raw}
+holds for every such array, including without count restrictions.
+It holds with arbitrary fixed variations as in Section~\ref{sec:pres}
+if on the left we add $\lambda_g$ on $-Y_g$, $\mu_b$ on
+$W_b$ and $\nu_{gij}$ on unused $F_{gi1j}$.
+\end{lemma}
+
+\begin{proof}
+Use a multiple $b$ of the slot counts and take $M'=ba's/m$
+integral. Start with $M'$ copies of $\cE$ and $bk_{gi}$
+copies of $F_{gi}$. Select inputs of $\cL$ for conversion,
+matching lower names in each block as in
+Section~\ref{sec:pres}. Allow all patterns blockwise with the
+stated restrictions on the surviving names. Keep the order
+of the lower slots. The instructions are needed only throughout
+$\cC$ and cost $O_b(\eta)$ for the fixed format. The
+centering error is $o_n(1)$ for each fixed $b$. On a converted
+column use the negative sign. Each lower reward cancels
+the subtracted upper shift on a match.
+
+Require $M'-ba'$ unconverted inputs of $\cL$ at the observation
+points and exactly that many equation rows at $U$. Only
+unconverted inputs can supply those rows, so they give
+$\cQ^{\otimes(M'-ba')}$. Sorting at $U,\cC$ leaves $b$
+copies of $\cD$ with a common tag of size $\binom{M'}{ba'}$
+at $U,\cC$. Indeed the equation positions mark exactly the
+unconverted inputs at the upper hub. In the complementary
+positions impose the restrictions independently on consecutive
+blocks in the observation tags. No lower slot has been sorted.
+The width of the tag is at least $h$.
+
+After subtracting the hub terms and dividing by $b$ the
+excess over the right side before normalization is bounded by
+\[
+  h\left(\frac{a's}m\log s-\frac{a'q}m\log q
+        -a'\log m-\frac1b\log\binom{M'}{ba'}\right)
+                       +O_b(\eta)+o_n(1).
+\]
+Send $n$ and then $\delta$ to their limits before increasing
+$b$ through multiples of $m$. The parentheses tend to zero by
+Stirling's formula. This proves the claim uniformly over the
+finitely many formats at the fixed height. The case $a'=0$
+needs only restriction of the lower lists.
+\end{proof}
+
+We give also a crude bound for the full copy. Let $S(T)$
+be the support size in the displayed bases, counting a
+tuple just once. At the geometric value,
+\begin{equation}\label{eq:trivial}
+ H^*(\con_F T)\le H^*(T)+\W(F)\log S(T).
+\end{equation}
+Indeed, for unscored $T$, dilate the translations by a parameter
+$r\ge0$. At zero the value is $H(T)$, and the function of
+$r$ is convex. After division by $r$ the limit at infinity
+is the value when every original site is at $O$ and the
+translations are $F$. This follows by homogeneity and
+continuity in the positions. That last tensor has just the
+common support tuple at each translate, with one coefficient,
+hence value at most $\W(F)\log S(T)$. The same proof on
+projected powers proves \eqref{eq:trivial} with scores.
+
+In particular for $a',k_{gi}=O(N)$ with a fixed format bound
+we have
+\begin{equation}\label{eq:crude}
+          \Phi_{H,F}(\cD)\le \Phi_H(\cD)+O(N).
+\end{equation}
+The number of choices beyond $\exp b_{\rm word}$ is bounded
+by a constant per slot. The ordered matching uses just a word
+and subsets. This constant is independent of every shift and
+variation, even across stages. We shall use \eqref{eq:crude}
+to identify the large summands in a signed sum without imposing
+their counts before cancellation.
+
+\Needspace{8\baselineskip}
+\ntitle{Two elementary estimates on counts}\label{sec:counts}
+
+For nonnegative masses $b_i$ write
+\[
+   \Entm(b)=\left(\sum_i b_i\right)\log\left(\sum_i b_i\right)
+                      -\sum_i b_i\log b_i .
+\]
+This is the logarithm per $N$ of the multinomial for counts
+$Nb_i$, up to $O(\log(N+1)/N)$ for bounded masses in a fixed
+format. We use it also with zero masses, by continuity.
+
+\begin{lemma}\label{lem:freq}
+In powers of an ordinary list with $s'$ rows, a projection
+to row proportions $\theta$ whose value per slot is within
+a bounded loss of the optimum has
+$\theta\to\mathbf 1/s'$ in the height limit at fixed stage.
+The assertion also holds for a bounded loss per $N$ if
+the number of slots divided by $N$ stays bounded below.
+\end{lemma}
+\begin{proof}
+The ordinary centered values at height one and at $h$ are
+bounded by \words, Section~6. Transport of a fixed row class
+from one to $h$ costs at most
+$(h-1)(\log D'+\Entm(\theta))$ per slot, by counting the
+hub symbols. Thus $(h-1)(\log s'-\Entm(\theta))$ is bounded.
+The maximum is attained only at the uniform vector.
+\end{proof}
+
+Select a projection $E_N$ of $\cE^{\otimes sN}$ to joint
+counts of the upper rows and observation column names,
+with the loss $O(h\log(N+1))$ allowed in Section~\ref{sec:thm}.
+Write $v$ for its number of $W$ columns. By
+Lemma~\ref{lem:freq} the upper counts divided by $N$ tend to
+one at a fixed stage. By \eqref{eq:condA} the count of $W_b$
+divided by $N$ tends to $d_b$ in the full order of limits.
+Indeed add a reward of either sign on $W_b$ and bound the
+projection by the entire varied power. Its difference in value
+per $N$ is bounded above by the difference in $V(\cE)$ plus
+the vanishing selection loss. The matrix $\cQ$ is unchanged.
+In particular $v\ge mN/3$ eventually.
+
+\Needspace{8\baselineskip}
+\ntitle{How much of a row to copy}\label{sec:markers}
+
+On $E_N$ give $U+F$ the string of row numbers $a$ and
+the distinction between an equation and an output row.
+For an equation do not give its index $i$. Give $O+F$
+the string of the following column labels.
+\begin{itemize}
+\item On $\cL$ give just the row $a$, with a mark for $\cL$.
+\item On $W$ give the full ordinary column name $b$.
+\end{itemize}
+The full row at $U$ and full names at $\cC$ remain.
+Write $\widetilde E_N$ for this array and put
+\[
+           A_{\rm row}=s\log s-\sum_a\ell_a\log\ell_a .
+\]
+On powers of $\aux$ use the same upper labels, and give
+$O+F$ just $a$ on \emph{both} $\cL$ and $\HH$, without
+distinguishing them.
+
+\begin{lemma}\label{lem:row}
+In the order of limits in the theorem,
+\begin{equation}\label{eq:Erow}
+ \liminf \frac{H^*(\widetilde E_N)-H^*(E_N)}{N}
+              \ge w\big(A_{\rm row}-c\log(\exp(1)(l+1))\big).
+\end{equation}
+For $b'$ copies of $\aux$ restricted to row counts, with
+$b'/N\to s$ and the counts divided by $N$ tending to one,
+the extra upper and origin labels cost at most
+$N(wA_{\rm row}+o(1))$. They cost $O(N)$ without those
+two limits if $b'=O(N)$.
+\end{lemma}
+
+\begin{proof}
+For $E_N$, simultaneous permutations of the $sN$ slots
+preserve the array. Each of the two indicated strings
+separately ranges over one orbit. Use the transitive copying
+inequality of \tap, Section~2, first at $U+F$ and then
+at $O+F$. The common action still preserves the array with
+the first string added. The two width increments are
+nonnegative and have sum at least $\W(F)-O(\eta)$, since the
+starting sites have width at most $h+O(\eta)$ and the final
+sites contain $\{O,U\}+F$.
+
+The log orbit size per $N$ at the upper end tends to
+$A_{\rm row}$. For the other string pass to any accumulation
+point of the counts divided by $N$. The mass on $\cL$
+in row $a$ is $\ell_a+\tau_a$, where $0\le\tau_a\le1$.
+Indeed all equations of that row must come from these columns,
+and only its output can use the remaining columns of
+that $\cL$ row. We have $\sum_a\tau_a=c$ by the counts on $W$.
+The lower bound for the log orbit size per $N$ follows from
+\[
+ \begin{split}
+ \Entm\big((\ell_a+\tau_a)_a,(d_b)_b\big)
+ &=s\log s-\sum_a(\ell_a+\tau_a)\log(\ell_a+\tau_a)
+                                      -\sum_b d_b\log d_b\\
+ &\ge A_{\rm row}-c(1+\log(l+1)).
+ \end{split}
+\]
+Use the upper bound on the derivative of $x\log x$ on
+$(0,l+1]$ and $d_b\le1$. This proves \eqref{eq:Erow}.
+
+For $\aux$, the string of $a$'s is the same at $O,U$.
+Copy it to the two translated sets at cost at most
+$\W(F)$ times its log orbit size. Given this string at
+$U+F$, encode the equation choices there by their ordinal
+number among subsets of the prescribed sizes within each
+row. Copy this number from $U$ at the same rate. The
+product of the two alphabet sizes is exactly the multinomial
+for the upper labels. This proves both estimates.
+\end{proof}
+
+There is a reason for forgetting which equation was used.
+In the source $\aux$ the extra label at the origin must be
+the same on the reference and the ordinary inputs. In the
+target $\cE$ the $W$ columns need not belong to a single
+row. The two multinomials in the proof differ by the change
+of masses $\tau_a$ and the ordinary column entropy. The
+bound charges for a total of $c$ changed masses, irrespective
+of how many empty rows were included.
+
+\Needspace{8\baselineskip}
+\ntitle{Choosing the numbers of pairs}\label{sec:trial}
+
+Put $N_g=r_gN$ and $N_*=eN$. In each factor of each group
+take $N_g/d$ slots for each $j$. For now the upper
+words range over the marginal classes independently. For one slot take
+the scalar trial
+\[
+                 [\,\st\otimes F_{gi1j},\ Y_{gi}\,] .
+\]
+Here the pair has no row indices. We may choose its sign
+at the origin. On all unused lower slots take the auxiliary
+index described in Section~\ref{sec:columns}. It has no
+copies yet. Project each power $N_g/d$ to a number $a_{gij}$
+of pairs with the loss of Section~\ref{sec:thm}. Let
+$a_{gi}=\sum_j a_{gij}$, $t_{gi}=a_{gi}/N_g$.
+
+\begin{lemma}\label{lem:scalar}
+After subtracting $2h\log D_{gi}$ per slot, the scalar
+projections for $g,i$ together have geometric value
+$N_g f_{gi}+o(N)$ at each fixed stage, in the first
+three limits. Moreover,
+\[
+              \frac{a_{gij}}{N_g/d}=u_j+o(\varepsilon)
+\]
+in the full order of limits.
+\end{lemma}
+\begin{proof}
+With reward $y$ on the pair, \words, Proposition~5, gives
+the scalar value after subtraction in the ordinary limit as
+$V(F_{gi1j})+g_{gij}(y)$. At zero this is
+$V([F_{gi0j},F_{gi1j}])$ by complementary rows,
+\words, Proposition~3, applied to the two columns with
+row $(1,1)$, changing a sign on one name. Indeed the
+sum of the upper shifts is the shift of $X_{gij}$, the
+negative of the value of its single opposite column.
+Averaging over $j$ gives $f_{gi}$ by the ordinary direct sum
+formula in the height limit. The selection loss is $o(N)$.
+Testing the chosen projections at $y=1,-1$ and using
+\eqref{eq:condg} bounds their proportions on both sides.
+\end{proof}
+
+Take
+\begin{equation}\label{eq:k}
+    C_g=\lfloor(1-\varepsilon)c_g N\rfloor,\quad
+    C=\sg C_g,\qquad
+    k_{gi}=\lfloor C_g/t_{gi}\rfloor .
+\end{equation}
+For late enough stages and large enough heights in the stated
+order we can use \comb, Theorem~1, with $c_g$ there equal
+to $C_g$ here. In fact $t_{gi}=t+o(\varepsilon)$, and
+$\prod_i t_{gi}=t^{\ell_g}+o(\varepsilon)$ for the
+fixed lengths. There is slack at least $\varepsilon/2$
+as a relative factor over $C_g/N_g$, and the other range
+conditions of that theorem hold. Use the count $v$ of $E_N$.
+All the hypotheses at a given stage hold with constants for
+that stage, uniformly over the possible trial counts in the
+indicated range. The polynomial bounds in that theorem may
+use this slack. Their log costs divided by $N$ still vanish
+even after multiplication by $h$.
+
+Write $\cP$ for the resulting set of pattern words together
+with their lower subsets. A word $\tau$ interleaves $N_g$
+letters $g$ of each group, $N_*$ letters $*$ and $v$ letters
+$W$. Call $\tau$ good if it belongs to the retained set
+of that theorem. For $I_g\subset[N_g]$ of sizes $C_g$,
+write $P(\tau,I)$ for the word retaining only the $W$'s
+and the indicated occurrences of $g$. If $K_{gi}\subset[k_{gi}]$
+have sizes $C_g$, write $\mathcal K$ for their tuple. On
+the complements of the $K_{gi}$ in $[k_{gi}]$ prescribe
+counts $b_{gij}$ of the row $j$ by rounding
+\begin{equation}\label{eq:round}
+       (k_{gi}-C_g)\frac{N_g/d-a_{gij}}{N_g-a_{gi}}
+\end{equation}
+as in that theorem. They are counts of the unpaired rows
+on a trial used below. They will \emph{not} be imposed
+on the initial array in a signed cancellation.
+
+\Needspace{8\baselineskip}
+\ntitle{An array with two sets of upper rows}\label{sec:target}
+
+Set $s_+=s+m$. Interleave $sN$ slots for $\widetilde E_N$
+with $mN$ auxiliary slots, $N_g$ of each group and $N_*$
+of the empty rows. The interleaving label specifies the
+locations of the groups and of the empty slots. Keep this
+label at $U+F$, $O+F$ and $\cC$. Order positions of each
+kind by occurrence. From the interleaving and the $W$ marks
+in $\widetilde E_N$ read $\tau$ by deleting its $\cL$ slots.
+Allow just good $\tau$.
+
+Use the following auxiliary array, with $k_{gi}$ lower slots
+per factor. All subsets and column choices below are named
+at $\cC$ and $O+F$. Give the full auxiliary row numbers to
+$U+F$ and the full lower row numbers to $L+F$.
+\begin{enumerate}
+\item Choose $I,\mathcal K$ as in Section~\ref{sec:trial}
+with $(P(\tau,I),\mathcal K)\in\cP$. On $I_g$ use $Y_g$,
+matching to $K_{gi}$ in order. As always, the row on a pair
+is shared between the two hubs according to \eqref{eq:eqrow}.
+There is no row tag for it at the observation points.
+\item On the remaining auxiliary positions use the columns
+$\HH$ of their group or of the empty rows, freely. Their
+row names are part of the column choices.
+\item On $[k_{gi}]\setminus K_{gi}$ use only $F_{gi1j}$
+with the counts \eqref{eq:round}. Include the independent
+unused symbols at $O$.
+\end{enumerate}
+First use independent upper marginal classes for all
+auxiliary slots in a group, including an independent spectator.
+On the $sN$ ordinary slots and the $N_*$ empty slots keep the
+whole class. Words and permutation names are still present
+only at their original sites. Denote the resulting tensor,
+including $\widetilde E_N$, by $T_*$. It can be stored in
+sorted order since the label is available wherever sorting is
+needed. The lower slots remain in their order.
+
+Return the auxiliary slots to the physical class and add
+the word copies in \words, Theorem~7 and Section~15. In detail,
+copy whole words at the hubs and $O$, permutations at $O$
+and their own ray ends, and unused indices at $O$, all by $F$.
+Keep partial ordinary readings only at the original points.
+Call the result $T$. The position of a copied permutation
+from the upper ray can be indexed by its upper slot and
+register, that from the lower ray by its lower slot. Use
+sorted auxiliary slots here or keep the interleaving label
+also at the translated observation points. When such a label,
+already known on $O+F$, is required on $\cC+F$, it costs
+$O(\eta)$ times its log size by ordinary copying.
+
+Write $D_{*,g}$ for the product of the marginal class sizes
+in group $g$, including the spectator, and
+$\Delta=\sg N_g\log(D_{*,g}/D)$. Put
+\begin{align}
+ b_+&=s_+Nh\log(s_+D)+\sgi k_{gi}h\log(dD_{gi}),\notag\\
+ b_*&=s_+N\log D+2\sgi k_{gi}\log B,\notag\\
+ \Lambda&=s_+\log s_+-s\log s .\label{eq:bplus}
+\end{align}
+By \words, Corollary~8 and Section~15,
+\begin{equation}\label{eq:words}
+      H^*(T)\ge H^*(T_*)-h\Delta+\W(F)b_*-o_n(1).
+\end{equation}
+In fact the ordinary block has a single unrestricted class
+per slot and no matches. Each auxiliary upper register in
+$T_*$ is a separate slot for that corollary, paired at most
+once. All restrictions are independent of word choices. The
+ordinary vectors can have arbitrary coefficients. In sorted
+order the group and register of each upper word are fixed
+before the restriction. Changing the centering costs $o_n(1)$
+here. Formula \eqref{eq:words} is the only use of independent
+upper classes in estimating a physical word count.
+
+\begin{proposition}\label{prop:target}
+The following lower bound holds for this particular $T$.
+\begin{align}
+ &\liminf\frac1N\left(H^*(T)-b_+-\W(F)b_*
+       -N V_H(\cE)-\sgi k_{gi}f_{H,gi}+Z(mN-C)\right)
+                                                        \notag\\
+ &\quad\ge w\left(\Lambda+A_{\rm row}
+          +\sgi(\rho_{gi}-c_g)\log d
+                 -O_{d,t}\big(c\log(1+l)\big)\right).
+                                                   \label{eq:target}
+\end{align}
+Here $V_H$ means $V$ for $\Pi=H$.
+\end{proposition}
+
+The rest of the lower estimate concerns $T_*$, with no
+translated word indices. Remove the shift $-Z$ on auxiliary
+columns of $\HH$. This adds exactly $Z(mN-C)$ to $H^*(T_*)$.
+For the proof put
+\[
+  \Gamma=\sgi N_g\log d,\qquad
+  \gamma=\sg C_g\ell_g\log d .
+\]
+These two quantities include the multiplicity $N$.
+
+\Needspace{8\baselineskip}
+\ntitle{Independent orders in the scalar trials}\label{sec:orders}
+
+Use all the scalar projections of Lemma~\ref{lem:scalar}.
+Interleave the $d$ rows of a factor with a balanced string
+$\alpha_{gi}$ above and an independently chosen balanced
+string $\beta_{gi}$ below. Each has $N_g/d$ occurrences of
+each row. Match within a row by occurrence. Give $\alpha$
+to $U+F$, $\beta$ to $L+F$, both to $O+F$ and $\cC$.
+The eligible positions $A_{gi}$ above are exactly the pairs
+in the projected trials. Write $\pi_{gi}$ for matching row
+occurrences, and $A'_{gi}=\pi_{gi}(A_{gi})$. The trial
+record $x=(\alpha,\beta,(A_{gi}))$ is known at $\cC$.
+
+At the sites with the row orders, sorting to the original
+scalar lists is an invertible permutation of basis symbols.
+Thus the two orders supply at least
+\begin{equation}\label{eq:orders}
+           2(h+\W(F))\Gamma-O(h\log(N+1))
+\end{equation}
+in addition to the scalar values. This uses the multinomials
+of balanced strings and the widths of $\{O,U\}+F$ and
+$\{O,L\}+F$.
+
+Include also the following independent factors.
+\begin{itemize}
+\item Include the spectator reference columns, and the empty
+slots with reference columns and free row names among the
+$e$ rows. The latter names are at $U+F,O+F,\cC$. Their
+contribution is at least $(h+\W(F))N_* \log e$ with the
+zero convention if $e=0$.
+\item Include $\widetilde E_N$ and the independent interleaving
+label of Section~\ref{sec:target}. The label contributes at
+least
+\[
+ (h+\W(F))N\big(\Lambda-\sg r_g\log r_g-e\log e\big)
+                                          -O(h\log(N+1)).
+\]
+\end{itemize}
+Impose goodness of $\tau$ at $O$. This costs at most
+$O(h\log(N+1))$. Indeed \comb, Lemma~7, gives a cover
+using $O(N)$ simultaneous changes of the order of the
+ordinary slots and of the interleaving label. They preserve
+the unrestricted product, by permuting all corresponding
+indices even at the extra sites. The first covering change
+can be selected at $O$ from the label and the $W$ marks.
+Sum the images of the restricted product with this condition,
+using the ordinary sum bound. The resulting product with
+goodness imposed is denoted by $T_{\rm sc}$.
+
+By the scalar lemma, \eqref{eq:orders} and the preceding
+counts, we have
+\begin{align}
+ H^*(T_{\rm sc})\ \ge\ &
+ H^*(\widetilde E_N)+h(s_+ N\log(s_+D)-sN\log(sD))
+          +h\Delta \notag\\
+ &+\sgi N_g\big(h\log(dD_{gi})+ f_{H,gi}\big)
+     +\W(F)\big(N\Lambda+\Gamma\big)-o(N).
+                                             \label{eq:sc}
+\end{align}
+Here the error divided by $N$ vanishes already at a fixed
+stage in the first three limits. The upper row contribution
+of \eqref{eq:orders} is $(h+\W(F))N\sg r_g\log r_g$
+up to the displayed error. It cancels the group terms from
+the interleaving. The second row contribution supplies the
+lower dimension $d$ and the remaining $\Gamma$.
+
+\Needspace{8\baselineskip}
+\ntitle{Sending the two orders to their hubs}\label{sec:table}
+
+We prove the estimate that accounts for the simultaneous
+restriction in $T_*$. Put
+\[
+  \mathcal B=\prod_{g,i}\mathfrak S_{N_g},\qquad L_0=|\mathcal B|.
+\]
+For every good $\tau$, every scalar record $x$ and every
+message $j'$ in a common set of size $M_0\ge L_0/\mathrm{poly}(N)$,
+\comb, Theorem~1, supplies a designated table $s'$ and
+permutations $u=u(s',j')$, $\sigma\in\mathcal B$. Their
+properties, in the notation here, are as follows.
+\begin{enumerate}
+\item They specify $I,\mathcal K$ allowed for $T_*$. The row
+orders there, on the full lists of
+length $N_g$ are
+\[
+         \ha_{gi}=\alpha_{gi}\circ u_{gi}^{-1},\qquad
+         \hbe_{gi}=\beta_{gi}\circ\sigma_{gi}.
+\]
+\item The upper positions $I_g$ are eligible in all the
+permuted factors. At the $r$th such place its original match
+below is $\sigma_{gi}(K_{gi}[r])$, where brackets index in
+increasing order. All lower places in $[k_{gi}]\setminus K_{gi}$
+are ineligible and their row counts are \eqref{eq:round}.
+\item For $z=(I,\mathcal K,\ha,\hbe)$ a specified bijection
+from a list depending only on $z$ takes $\alpha$ to $\beta$.
+The list length is bounded by $D_0$ with
+$\log D_0\le\gamma+O_{d,t}(C)$.
+\item The number of tables is polynomial. For fixed $\tau,x$,
+each of $(s',j')$ and $(s',\sigma)$ identifies the message.
+\end{enumerate}
+Here and below the extra places in the lower list are
+$k_{gi}+1,\ldots,N_g$.
+
+Insert this assignment in $T_{\rm sc}$ by giving
+$(s',j')$ to $U+F$, $(s',\sigma)$ to $L+F$ and the message
+to $O$. Sum over the messages. With $\tau,x$ fixed, this
+is a common index of size $M_0$ with an injective change of
+names at each point. Those names can be identified locally
+for a fixed $\tau,x$, even though they need not be decodable
+at a distant point without that record. Since $O$ knows
+$\tau,x$, the conditional insertion inequality \ins,
+Section~1, gives for the resulting tensor $T_{\rm msg}$
+\begin{equation}\label{eq:insert}
+ H^*(T_{\rm msg})\ge H^*(T_{\rm sc})+(2h+\W(F))\log M_0 .
+\end{equation}
+The union of the translated hub sets has that width and
+contains $O$ in its convex hull. One can apply insertion
+on fixed score projections. The message has no score.
+
+We now obtain exactly this same tensor from $T_*$ with the
+auxiliary shifts removed, plus extra lower lists and two
+independent indices. We describe the costs explicitly to
+distinguish the indices sent only to a hub from those needed
+at every translate of $O$.
+
+For each factor supply $N_g-k_{gi}$ extra copies of $F_{gi}$
+in order after the first $k_{gi}$ slots. Give their row names
+to $O+F,L+F$, leaving the choices of type $0,1$ at the original
+observation points. The extra cost of the row copies is at most
+\begin{equation}\label{eq:extra}
+                 \W(F)\sgi(N_g-k_{gi})\log d ,
+\end{equation}
+since each name is known at $O,L$. The value of the extra lists
+before this addition is
+$\sum_{g,i}(N_g-k_{gi})(h\log(dD_{gi})+f_{H,gi})$.
+
+Supply independent $(s',j')$ at $U+F,\cC$ and
+$(s'',\sigma)$ at $L+F,\cC$, using the full message and
+permutation alphabets. Require the two table numbers to
+agree at $O$. For $w_F=\W(F)$ the cost is at most
+\begin{equation}\label{eq:msgcost}
+ (2h+w_F+O(\eta+w_F^2/h))\log L_0+O(h\log(N+1)).
+\end{equation}
+
+Indeed with $O$ instead of $\cC$, the sum of the widths of
+the two sets equals $2h+w_F+O(w_F^2/h)$.
+For a direction $\xi$ let $f$ be the support function of
+$F$, so $0\le f\le w_F$. The sum of the two support functions
+is
+\[
+              h|\xi_2|+f(\xi)+(f(\xi)-h|\xi_2|)_+ .
+\]
+Integrate against half arc length. The last term has the
+stated integral bound. Restoring $\cC$ costs $O(\eta)$ in
+width. As $\log L_0=O(N\log(N+1))$ we see that
+\eqref{eq:msgcost} exceeds the gain in \eqref{eq:insert}
+by at most $o(N)$ at fixed stage, taking the observation
+limits before the height limit.
+
+\Needspace{8\baselineskip}
+\ntitle{Checking the assignment locally}\label{sec:check}
+
+Before changing orders, read $\ha,\hbe$ at all respective
+hub translates from the current row strings, including the
+extra lower rows. At $O+F$ we have $I,\mathcal K$ and
+all unpaired row names. Matched rows agree. The first
+application of \comb, Corollary~11, gives $z$ throughout
+$O+F$ at no cost. This step uses just the matched equalities,
+so it can be performed before restricting to assigned outcomes.
+
+At $O$ take as the extra eligible places exactly the extra
+lower slots with type $0$. With $z,\tau,s',j',\sigma$ these
+subsets determine $x$ by \comb, Proposition~6. In detail,
+recover $\alpha,\beta$ using $u,\sigma$ and hence the
+bijections $\pi_{gi}$. The original lower eligible set
+$A'_{gi}$ is the image by $\sigma_{gi}$ of $K_{gi}$ together
+with those extra eligible places. Pull back by $\pi_{gi}$
+to find $A_{gi}$. Test the whole assignment at $O$, including
+the specified table, subsets, counts and bijection.
+
+On the retained terms do the following.
+\begin{enumerate}
+\item Undo the upper permutations using $(s',j')$ at the
+upper sites and the lower permutations using $(s',\sigma)$
+at the lower sites. Apply the corresponding changes on
+the original observation indices. The entire finite record
+needed to instruct $\cC$ can be copied from $O$ at cost
+$O_N(\eta)$. It excludes words and permutation names of
+size depending on $n$.
+\item Pairs on $I_g$ are already in the assigned matching
+when put back in order. At every extra eligible place use the
+corresponding upper reference and lower type $0$ reference
+to make a pair by \words, Lemma~2. Its upper position is
+off $I_g$. All ineligible places have the required upper
+reference and lower type $1$ column. Upper coordinates
+are independent in $T_*$, so conversions and permutations
+can be carried out separately in each factor.
+\item The true orders $\alpha,\beta$ are now available at the
+respective hub translates. At $O$ we know the index of the
+listed bijection that relates them. With $z$ still at every
+$O+F$, the second application of \comb, Corollary~11, supplies
+both orders there at cost at most
+\begin{equation}\label{eq:color}
+                    w_F\big(\gamma+O_{d,t}(C)\big).
+\end{equation}
+No extra type $0,1$ choice has been copied to these sites.
+\end{enumerate}
+
+Keep the stated message tags and the original ordinary and
+scalar data. Erase all other instructions. For fixed $\tau,x$
+and message there is a unique designated outcome of the table.
+It fixes the orders, the old pairs and all extra eligible
+places. On a new pair each output tuple of words and
+permutations has exactly one description by the unused symbol
+and the two words, by the conversion lemma. The unpaired
+symbols stay in place up to the respective permutations.
+Thus the result is $T_{\rm msg}$ with coefficient one on
+the assignment, preserving the original ordinary coefficients.
+
+\begin{proof}[Proof of Proposition~\ref{prop:target}]
+Subtract \eqref{eq:msgcost} from the gain in \eqref{eq:insert}
+and use \eqref{eq:extra}, \eqref{eq:color} and
+\eqref{eq:sc}. The extra lower lists leave just $k_{gi}$
+lower terms of each kind. We obtain
+\begin{align*}
+ &H^*(T_*)+Z(mN-C)-h\Delta\\
+ &\quad\ge H^*(\widetilde E_N)
+      +h\big(s_+ N\log(s_+D)-sN\log(sD)\big)\\
+ &\qquad+\sgi k_{gi}(h\log(dD_{gi})+f_{H,gi})\\
+ &\qquad+w_F\left(N\Lambda+\sgi k_{gi}\log d
+                                  -\gamma-O_{d,t}(C)\right)-o(N).
+\end{align*}
+Use \eqref{eq:words}, the selection of $E_N$ and
+Lemma~\ref{lem:row}. Finally $C_g/N\to c_g$,
+$k_{gi}/N\to\rho_{gi}$ and $\gamma/N\to\sg c_g\ell_g\log d$.
+This gives \eqref{eq:target}.
+\end{proof}
+
+Note which data were changed in this argument. The extra
+permutations in $\mathcal B$ act on the list positions of
+length $N_g$. The two permutations of each pair in $Y_{gi}$
+act on the $n$ letters within one word. The table never tests
+their values. A cost of order $\eta$ times the log size of
+a table instruction disappears in the stated limits. The
+same assertion for a permutation of the $n$ letters would
+be invalid.
+
+\newpage
+\ntitle{Two directions for sending a distinction}\label{sec:two}
+
+The labels prescribed on the source $\aux$ do not yet
+give the interleaving label required in $T$. At $O+F$ an
+ordinary input and an auxiliary reference in the same row
+look alike. We will pay for separating them \emph{after}
+the signed sum. For the payment we need a sharper bound on
+the cost at the upper end \emph{before} the sum.
+
+Write $w_+,w_-$ for the integrals of the support function
+of $F$ over $\xi_2>0$ and $\xi_2<0$ respectively, with
+half arc length as measure. They sum to $w_F$. Set
+\[
+  I_0=\sum_a\big((\ell_a+1)\log(\ell_a+1)-\ell_a\log\ell_a\big).
+\]
+Thus $A_{\rm row}-I_0$ is the entropy in mass units of the
+list $(\ell_a+1)_a$.
+
+\begin{lemma}\label{lem:move}
+Use $b'=O(N)$ copies of $\aux$ with counts of the $s$ rows
+fixed, of proportions $\theta$. Any restrictions to column
+counts are allowed. Add the upper and origin labels of
+Section~\ref{sec:markers} and the whole words at $U+F,O+F$.
+Their value, including the value of the input, is at most
+\begin{align}
+  & b'h\log(sD)+\frac{b'}s V_{H,h/2}(\aux)
+              -\frac{b'h}2(\log s-\Entm(\theta))
+                     + w_F b'\log D+R_X .\label{eq:move}
+\end{align}
+Here $V_{H,h/2}$ is the ordinary geometric volume evaluated
+with the upper hub at $U/2$. We can use $R_X=O(N)$
+uniformly in shifts. When $b'/N\to s$ and
+$\theta\to\mathbf 1/s$ we can use
+\begin{equation}\label{eq:move2}
+          R_X=N(w_FA_{\rm row}-w_- I_0)+o(N).
+\end{equation}
+Use zero for the row deficit if $b'=0$.
+\end{lemma}
+
+\begin{proof}
+Start with the same projection at half height. Its value
+is bounded above by the unrestricted power there. Number the
+row strings in three steps. Give first the list of row names
+$a$, then the distinction equation or auxiliary within each
+name, then the actual equation numbers. Denote the three
+numbers of choices by $J_1,J_2,J_3$. The fiber sizes for each
+step are constant by the fixed counts. Their product is
+the row multinomial, at most $\exp(b'\Entm(\theta))$.
+
+The $a$'s and words are known at $O,U/2$. Giving them to
+$O+F,U+F$ costs at most
+\[
+               (h/2+w_F)\big(\log J_1+b'\log D\big)
+\]
+by ordinary copying from the shorter segment. Give the
+second number just to $U+F$ from $U/2$. Its price per nat
+is at most
+\[
+ \W(\{U/2\}\cup(U+F))=h/2+w_++O(w_F^2/h).
+\]
+This follows by integrating the support function after
+subtracting $U/2$. On the lower semicircle the positive
+part is supported on $|\xi_2|\le 2w_F/h$. Send the third
+number from $U/2$ to $U$ at rate $h/2$. Decode and erase the
+old symbols. This produces the specified tensor and proves
+\eqref{eq:move} with
+\[
+            R_X=w_F\log J_1+
+                        (w_++O(w_F^2/h))\log J_2.
+\]
+At the indicated proportions $\log J_1/N\to A_{\rm row}-I_0$
+and $\log J_2/N\to I_0$ by the multinomial estimate. This
+gives \eqref{eq:move2}. In particular no error of order
+$w_F^2/h$ has been multiplied by a log word size.
+\end{proof}
+
+The following elementary observation will allow the return
+transmission to be made in the opposite direction. It does
+not require copying the side information to the upper sites.
+
+\begin{lemma}\label{lem:side}
+Suppose a label $i$ is known at $U+F,O$, and another label
+$z$ at $O+F$. Suppose the set of possible $(i,z)$ has
+log size $O(N)$ and there are at most $J$ possible $i$ for
+each $z$. Adding $i$ at $O+F$ costs at most
+\[
+                 w_-\log J+O((1+h)\log(N+1))
+\]
+on the sites here, for fixed $K$.
+\end{lemma}
+\begin{proof}
+Take maps of the first label set to $[2J]$. For any fixed
+$(i,z)$, under a uniformly random map the image of $i$
+distinguishes it from all its competitors at $z$ with
+probability at least $1/2$. A list of $O(N+1)$ maps
+suffices to cover all pairs. Restrict at $O$ to the first
+successful map and sum over the list. For a fixed map, its
+value on $i$ is present at $U+F,O$. Copy it to $O+F$
+and decode using $z$. The cost per nat is at most
+\[
+       h+w_F-\W(\{O\}\cup(U+F))\le w_- ,
+\]
+since the upper semicircle contributes $h+w_+$ to the
+width being subtracted. The ordinary sum bound pays for
+the list. This proof works also with projections on any
+unchanged scores.
+\end{proof}
+
+Thus one can send the upper distinction at rate $w_+$ and
+a possibly different distinction at rate $w_-$. In the
+second transmission the receiver only needs a small list
+of possibilities given its own information. We next show
+that the two required log alphabet sizes agree up to an
+acceptable loss, even with arbitrary vectors among the ordinary
+columns.
+
+\Needspace{8\baselineskip}
+\ntitle{The signed sum}\label{sec:sum}
+
+We now construct $T$ up to the distinction of
+Lemma~\ref{lem:side}. In this construction the upper
+slots are in one list of length $s_+N$. Any slot can have
+one of three row types, in the order
+\[
+             \text{equation},\qquad \text{auxiliary},
+                               \qquad \text{output}.
+\]
+Full rows are present at $U$. At $U+F$ keep the number
+$a$ and the type, forgetting the equation number within
+that $a$ if applicable.
+
+Use a tensor $T^-$ differing from $T$ as follows. Keep
+the upper slots in their global order, including all their
+word copies. At $O+F$ retain the following labels in that
+order, in addition to the words, permutation names and
+unused indices.
+\begin{itemize}
+\item Keep $W_b$ by name and a paired column by group, with
+its lower matching. Keep unpaired lower names.
+\item On either a remaining $\cL$ input or a column of
+$\HH$ in an auxiliary slot, keep just $a$ with a common
+mark for those two cases.
+\end{itemize}
+Index copied upper permutation names by global position
+and register. Retain all original labels at $\cC$ including
+the interleaving. At $U+F$ the interleaving is readable
+from the row types and $a$, since a slot there is auxiliary
+exactly on the auxiliary part of the list. At $O+F$ we
+do \emph{not} yet require this distinction.
+
+In what follows take a source of the form
+\begin{equation}\label{eq:source}
+         (\con_F\cD)\ \otimes\ \aux^{\otimes b'},
+                       \qquad b'=s_+N-a'.
+\end{equation}
+Use restrictions to counts and supply the copies of $\aux$
+as in Lemma~\ref{lem:move}. Interleave the two factors by a
+common label of size $\binom{s_+N}{a'}$ at $U+F,\cC+F$.
+Only the upper lists are interleaved. The lower slots remain
+in their order.
+
+We specify how to sum over the source sizes, the allowed
+patterns and the maps on this source. In the description call
+a paired column in $\cD$ old. Other pairs made from $\aux$
+and unused lower slots are called new.
+
+\paragraph{Operations on the upper rows.}
+A slot from $\cD$ is placed in the output rows. On $\aux$
+put the equations in their equation rows. Send each auxiliary
+row $a$ to the sum of that row and the output row $a$.
+For the translated upper labels implement this by summing
+over subsets of the auxiliary slots that go to the output.
+For a fixed number $j'$ of such switches, the subset is
+an instruction shared throughout $U+F$. It costs at most
+\begin{equation}\label{eq:shear}
+                 w_F\log\binom{s_+N}{j'} .
+\end{equation}
+Indeed give the subset at these points and test the original
+type there. Change the type on the indicated slots, keeping
+$a$ unchanged. Do not retain the instruction in the result.
+Project to $mN$ auxiliary rows. Thus the original number of
+auxiliary rows in $\aux$ must be $mN+j'$.
+
+\paragraph{Operations on the observations.}
+Use the following choices and forget their origin after the
+operations.
+\begin{enumerate}
+\item Every old pair goes to a final auxiliary paired
+\emph{column name}. Choose some $\cL$ inputs of $\aux$
+and unused lower slots to form the new pairs by the
+conversion of Section~\ref{sec:pres}. All final pairs of
+each group must be matched in increasing order with their
+chosen lower subsets.
+\item Every column of $\HH$ from $\aux$ goes to a final
+auxiliary reference name. Some $W_b$ from $\cD$ with $b$
+in the separate reference list may also be sent to such a
+name, with a minus sign. Call these negative references.
+\item The remaining $W$ and $\cL$ names are ordinary columns.
+A reference from $\cD$ kept among the ordinary $W$'s
+has its original positive sign.
+Require the observation conditions of $T$, including the
+counts in $E_N$, the good interleaving, the set $\cP$ and
+the unused lower conditions. These tests are made at $O$.
+\end{enumerate}
+
+In particular, at this point an auxiliary \emph{column}
+is specified entirely by the observations. Its row in the
+signed sum may still be an output row. At the upper end
+project also to the row counts of $E_N$ on the complement
+of the auxiliary \emph{rows}, and the prescribed numbers
+of auxiliary rows in each group and the empty part. There
+is no test comparing an upper row to an observation label.
+
+\paragraph{The support of the initial patterns.}
+Fix aggregate counts of new pairs by group and of negative
+references. Write $b_1,b_2$ for the respective totals and
+$b_0=b_1+b_2$. Necessarily
+\begin{equation}\label{eq:a}
+                 a'=v+C-b_1+b_2 .
+\end{equation}
+Allow in $\cD$ the set of all distinct patterns obtained
+from the pairs in $\cP$ by deleting the prescribed numbers
+of group letters, deleting their matched places from the lower
+subsets without renumbering, and inserting $b_2$ extra $W$'s.
+These edits refer to the word of surviving columns, not
+to the whole interleaving. Use the actual counts of ordinary
+and unused lower names in each source summand. Sum over
+all those counts.
+
+\begin{lemma}\label{lem:cancel}
+With these conventions the signed sum, including all the
+aggregate counts, gives exactly $T^-$. All indices of that
+tensor agree, not just those at the original sites.
+\end{lemma}
+\begin{proof}
+Fix a final arrangement at the observation points. Designate
+\emph{any} subset of its pairs as old and any subset of its
+auxiliary reference columns as negative. The $\cD$ positions
+must be, in order, the ordinary $W$'s, the old pairs and
+the negative references, interleaved as they occur. This
+fixes the initial interleaving of \eqref{eq:source} uniquely.
+The lower places of the old pairs are precisely their ranks
+in the final matching subsets. Thus the required initial
+pattern occurs. Multiple descriptions by deletion of that
+same initial pattern have not been counted. Conversely these
+designations are exactly the choices that the operations
+allow for the fixed arrangement.
+
+On a new pair sum over the allowed inputs and lower names.
+At each common row $a$ the equation coefficients cancel,
+and the two other rows receive the same $Y_g$ by
+Section~\ref{sec:pres}. The upper label on any given
+equation is the same in all its contributions, and the
+upper label on a surviving row is its actual type and $a$.
+At $O+F$ erase the original $a$ for a new pair, keeping
+just the group and matching as on an old pair. The two
+terms, in the order of row types specified above, therefore
+give
+\begin{equation}\label{eq:can}
+   \begin{pmatrix}0\\Y_g\\Y_g\end{pmatrix}
+        +\begin{pmatrix}0\\0\\-Y_g\end{pmatrix}
+      =\begin{pmatrix}0\\Y_g\\0\end{pmatrix}.
+\end{equation}
+This equality uses the same permutation names at all copies.
+In the same calculation with a reference, use $e_a\st[-Z]$
+instead of $Y_g$ and retain $a$ also at $O+F$. The choice
+of sign occurs once, at the origin.
+
+By multilinearity these identities hold simultaneously on
+all the indicated positions. After summation the $mN$
+auxiliary column names have forced $mN$ auxiliary rows.
+The projection to that number excludes auxiliary entries
+of any remaining $\cL$ input. These inputs now supply
+$(R,J)$ on the equation and output rows. Together with
+the remaining ordinary $W$ columns they give $E_N$ with its
+row labels. In particular any earlier projection at the
+upper end is exactly the required projection now, since it
+used only the final upper indices. Upper and observation
+orders agree without any further test. All words are still
+in their original whole classes, and each set of new
+permutations has one description for each matching input.
+This proves the assertion.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The price of the operations}\label{sec:price}
+
+For fixed format write
+\[
+        L_N(b)= b\log\frac{\exp(1)s_+N}{b}
+                    \quad(1\le b\le s_+N),\qquad L_N(0)=0.
+\]
+Only the estimate $L_N(b)=o(N)$ for $b=o(N)$ will be needed
+in the end. During selection of a large summand we use the
+bound $O(N)$.
+
+For fixed aggregate counts the extra cost of the observation
+operations of Section~\ref{sec:sum}, including the changes to
+the scores, is at most
+\begin{equation}\label{eq:edcost}
+       O\big(L_N(b_0)\big)+O_N(\eta)+o_n(1).
+\end{equation}
+The constant in the first term may use the format and the
+fixed body $K$, independently of the stage. To verify this,
+give the following instructions at the observation sites and
+their translates.
+\begin{itemize}
+\item Specify the new upper positions and the negative
+references. On new positions give the input name, including
+the row, and give the lower subsets used for new conversions.
+\item In each group put these new lower positions in increasing
+order on the new upper positions. Consistency with all old
+positions can be tested at $O$.
+\end{itemize}
+The logarithm of the number of instructions is $O(L_N(b_0))$. Indeed
+choose subsets of the indicated lengths in lists of length
+$O(N)$ and give bounded names per selected position. Each
+new upper position uses at most $l$ lower positions. There
+are no permutation choices in these instructions. They can be
+supplied as independent labels, testing validity at $O$.
+The same bound pays for their presence also on
+$\{O,(0,1)\}+F$. The initial interleaving is already
+available there by filling vertical segments.
+
+At both translated ends of each such segment the whole upper
+words are present. Apply \words, Lemma~9, with these
+instructions to supply the selected partial readings of
+$\aux$ at the translated upper observation points. Their
+original readings are present. On the lower side all required
+observations are already copied from $\cD$.
+
+The unused indices at $O+F$ now supply all choices for
+conversion with copies as in \words, Sections~14--15.
+The cost of each transmission after this step cancels the
+corresponding score change in total. More explicitly, on
+a matched register the total transmission cost is
+\[
+         2|P_M^+|\log B-2\sum_z\kappa_z\log d_z .
+\]
+The two opposite shifts cancel and the change to the pair
+score subtracts that expression. The difference of the
+class centerings is $o_n(1)$ for fixed $N$. Group the
+transmissions by input name in order of selected positions.
+One may resolve their counts beforehand, since there are
+polynomially many choices in $N$ for the fixed format.
+This allows all transmission alphabets and score differences
+to be fixed while the instructions vary. An index sent from
+one set of translates to another by ordinary copying is paid
+for by the \emph{difference} of widths. The common summand
+$F$ drops out of that difference. No new independent symbol
+at $O+F$ is required.
+
+All other operations in the signed sum are local changes,
+tests or erasures. A finite label of log size bounded in terms
+of $N$ can also be taken from $O+F$ to $\cC+F$ at cost
+$O_N(\eta)$. We apply this only to the nonword labels.
+These observations prove \eqref{eq:edcost}. In particular
+the loss has no term of order $h L_N(b_0)$.
+
+\paragraph{Recovering the full target.}
+In $T^-$ take the label $i$ of Lemma~\ref{lem:side} to
+be the interleaving of ordinary, group and empty slots.
+It is readable at $U+F,O$. At $O+F$ use as $z$ the
+nonword labels of $T^-$. A position known there to be
+$W$ or paired is already determined for this purpose.
+In the remaining positions $a$ tells us the group, or
+that the position is empty. Within a group it remains to
+choose the $N_g-C_g$ auxiliary reference positions. All
+empty positions of this kind are auxiliary.
+
+Write $L_g'$ for the number of $\cL$ slots in group $g$
+in $E_N$. The conditional list size in the lemma is at most
+\[
+                 J=\prod_g\binom{L_g'+N_g-C_g}{N_g-C_g}.
+\]
+It satisfies
+\begin{equation}\label{eq:J}
+                \limsup N^{-1}\log J\le I_0+c\log 2 .
+\end{equation}
+Indeed, along any converging subsequence of normalized
+counts $L_g'/N\to\ell_g r_g+\tau_g$ with $\tau_g\ge0$
+and $\sum_g\tau_g=c$, by the proof of Lemma~\ref{lem:row}.
+For a larger bound replace $N_g-C_g$ by $N_g$ throughout
+its binomial. The mass entropy of $(\ell_g r_g,r_g)$
+contributes the group term in $I_0$. Increasing the first
+mass by $\tau_g$ costs at most $\tau_g\log 2$, since the
+derivative is $\log(1+r_g/x)$ for first mass $x\ge r_g$.
+
+Equivalently, the extra $b$ positions in a binomial count
+cost a factor of at most $2^b$ when the first part already
+has size at least that of the second. This follows by
+comparing the ratios of consecutive binomials.
+
+The support of $(i,z)$ has log size $O(N)$ by ordered
+matching. Apply Lemma~\ref{lem:side} and then sort.
+When the label is needed on translated ray ends it costs
+$O_N(\eta)$ more. Thus the price of recovering $T$ is
+at most
+\begin{equation}\label{eq:return}
+                 w_-\log J+O(h\log(N+1))+O_N(\eta).
+\end{equation}
+This payment is made on the result of Lemma~\ref{lem:cancel}.
+In an individual summand an auxiliary column need not be
+in an auxiliary row, so the two copies of $i$ required for
+Lemma~\ref{lem:side} would not be available.
+
+\Needspace{8\baselineskip}
+\ntitle{Selecting a large summand}\label{sec:large}
+
+The total number of aggregate counts in the signed sum is
+polynomial in $N$. Include all counts of $\aux$ rows and
+input names, lower types and the numbers of conversions by
+input. Choices of individual positions are paid for by
+their indicated labels, not by this polynomial bound.
+
+By the sum estimate and the preceding constructions there
+is a summand for which
+\begin{align}
+ &H^*(T)-b_+-w_F b_* \notag\\
+ &\quad\le \Phi_{H,F}(\cD)+\frac{b'}s V_{H,h/2}(\aux)
+       -\mathcal L_h + R_X+w_-\log J
+             +w_F\log\binom{s_+N}{a'}\notag\\
+ &\qquad\quad +O\big(L_N(b_0)+L_N(j')\big)
+              +O(h\log(N+1))+O_N(\eta)+o_n(1).
+                                                  \label{eq:large}
+\end{align}
+Here $w_F b_*$ has canceled the word terms from the two
+factors. The loss is
+\begin{align}
+ \mathcal L_h={}&
+ h\left[s_+N\log s_+ -a'\log m-b'\log s
+                                  -\log\binom{s_+N}{a'}\right]\notag\\
+ &+\frac{b'h}2(\log s-\Entm(\theta)).
+                                               \label{eq:lost}
+\end{align}
+In fact the initial interleaving in \eqref{eq:source} costs
+at most $(h+w_F+O(\eta))\log\binom{s_+N}{a'}$. Use
+\eqref{eq:move}, \eqref{eq:shear}, \eqref{eq:edcost}
+and \eqref{eq:return} for the other costs. Taking the
+sum over the aggregate counts costs $O(h\log(N+1))$.
+For this use of the sum bound, one can take every source
+on its indicated joint counts, so the input scores are
+constant. The target scores are also constant by the
+prescribed name and matching counts. The cancellation
+of transmission costs with differences of scores is thus
+valid separately on every summand.
+
+Both terms in \eqref{eq:lost} are nonnegative. The first
+divided by $hs_+N$ is at least the relative entropy of the
+binary proportions $(a',b')/(s_+N)$ against $(m,s)/s_+$,
+by the binomial entropy bound.
+
+For a large summand as in \eqref{eq:large}, use the crude
+estimate \eqref{eq:crude} and Lemma~\ref{lem:upper}
+on the right. At each sufficiently late fixed stage the
+centered value on the left divided by $N$ is bounded below
+through the height limit. This follows directly from
+\eqref{eq:words}, \eqref{eq:sc} and the proof of
+Proposition~\ref{prop:target}, using boundedness of the
+ordinary volumes at that stage and ignoring the nonnegative
+row gains. The ordinary terms on the right, divided by $N$,
+are bounded at a fixed stage as well. Hence
+$\mathcal L_h/N$ stays bounded, forcing
+\begin{equation}\label{eq:size2}
+           a'/N\to m,\qquad b'/N\to s,\qquad
+                  \theta\to\mathbf 1/s .
+\end{equation}
+In particular $j'/N\to0$, because the auxiliary rows before
+the switches number $mN+j'$. The estimates hold before
+sending the stage to infinity. The height $h/2$ volume and
+the height $h$ volume have the same ordinary limit. This
+justifies all replacements of $b'/s$ and $a'/m$ by $N$
+against ordinary volumes, with $o(N)$ error at each stage.
+
+\Needspace{8\baselineskip}
+\ntitle{Forcing the remaining counts}\label{sec:force}
+
+Write $n_g,n_b,n_{gij}^1$ for the numbers in the selected
+$\cD$ of old pairs of group $g$, ordinary columns $W_b$ and
+unused $F_{gi1j}$. With any fixed variations, use
+Lemma~\ref{lem:upper} and \eqref{eq:crude} to obtain
+\begin{align}
+  &\Phi_{H,F}(\cD)+\sg n_g\lambda_g
+           +\sum_b n_b\mu_b+\sgij n_{gij}^1\nu_{gij}\notag\\
+  &\hspace{9mm}\le NA_H(\lambda,\mu,\nu)
+                   +\sgi k_{gi} f_{H,gi}(\nu)+O(N)+o(N).
+                                             \label{eq:vary}
+\end{align}
+The constant in $O(N)$ is independent of the variation
+and stage. The last error divided by $N$ vanishes for
+each fixed variation and stage by \eqref{eq:size2}.
+
+On the other hand, \eqref{eq:target}, \eqref{eq:large}
+and \eqref{eq:size2} give
+\begin{equation}\label{eq:weak}
+     \liminf\frac1N\left(
+       \Phi_{H,F}(\cD)-NA_H-\sgi k_{gi}f_{H,gi}\right)>-\infty.
+\end{equation}
+Indeed, on subtracting $NV_H(\aux)$ from the target,
+\[
+     V_H(\cE)-V_H(\aux)-Z(m-C/N)
+                 = A_H-A_H^0-Z(m-C/N).
+\]
+The last two terms on the right tend to zero in sum by
+\eqref{eq:cond0}, \eqref{eq:k} and \eqref{eq:condZ}.
+The remaining charges in \eqref{eq:large} are bounded per $N$
+independently of stage in the height limit. This uses only
+$L_N(b_0)=O(N)$ at this point.
+
+Subtract the baseline in \eqref{eq:weak} from
+\eqref{eq:vary}. The possible limiting vectors of the
+counts divided by $N$, minus
+\[
+          \left((c_g)_g,\ (d_b)_b,\
+                       (\rho_{gi}(1-u_j)/d)_{gij}\right),
+\]
+have pairing bounded above with \emph{every} fixed variation
+by the same constant. This is precisely
+\eqref{eq:condA}--\eqref{eq:condF}, since
+$k_{gi}/N\to\rho_{gi}$. Testing positive and negative
+multiples of each coordinate proves convergence to the stated
+vector. The argument can equivalently be made with upper and
+lower limits on each coordinate separately. For a given
+factor the limiting sum over $j$ of unused type $1$ counts
+is $\rho_{gi}(1-t)=\rho_{gi}-c_g$, accounting for all unused
+slots. This proves part \textup{(i)} of the theorem.
+
+In particular $b_1=C-\sg n_g=o(N)$. Also $b_2=o(N)$,
+since negative references come from the separate reference
+names, all of limiting frequency zero by \eqref{eq:db}.
+Consequently both the edits in \eqref{eq:edcost} and the
+switches in \eqref{eq:shear} have cost $o(N)$.
+
+\Needspace{8\baselineskip}
+\ntitle{The resulting row count}\label{sec:end}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+By \comb, Lemma~8 and Corollary~9, with $b_0=o(N)$,
+\[
+  \log P(\cD)
+    \le \sg C_g\log\frac{v+C}{N_g}
+       +\sgi k_{gi}\hb(C_g/k_{gi})+O_{d,t}(C)+o(N).
+\]
+Since $(v+C)/N\to m$ and $C_g/k_{gi}\to t$ this proves
+\eqref{eq:pat}. Lemma~\ref{lem:upper} already proved
+\eqref{eq:raw}.
+
+For the sharp lower bound, combine \eqref{eq:move2}
+and \eqref{eq:J}. The terms $w_- I_0$ cancel, giving
+\[
+      (R_X+w_-\log J)/N
+               \le w_F A_{\rm row}+w_F c\log 2+o(1)
+\]
+as an upper limit estimate. The interleaving charge satisfies
+\[
+     \frac1N\log\binom{s_+N}{a'}\longrightarrow
+        s_+\log s_+-m\log m-s\log s=\Lambda-m\log m .
+\]
+Drop the nonnegative loss \eqref{eq:lost} on the right of
+\eqref{eq:large}. Use Proposition~\ref{prop:target} and
+the same ordinary volume subtraction as in \eqref{eq:weak}.
+This time all the edits have vanished per $N$. The
+$A_{\rm row}$ terms cancel and the difference of the two
+interleaving terms leaves $m\log m$. This is
+\eqref{eq:main}.
+\end{proof}
+
+All costs that survive the height limit and the final stage
+are displayed in \eqref{eq:pat} and \eqref{eq:main}. The
+bounds for the two finite lists of bijections and patterns in
+\comb\ contribute $O_{d,t}(c)$. The passage from equation
+rows to ordinary columns costs at most
+$c(1+\log(l+1))$ in the multinomial estimate. The return
+transmission costs at most $c\log2$ beyond the amount saved
+at the upper end. In particular these errors contain no factor
+depending on the total number of rows or the number of groups.
+
+\newpage
+\ntitle{What remains for the determinant test}
+
+We have used the same $\cD$ in the local upper bound and
+the copied geometric lower bound. On every matching, the
+coefficient on the rows is the actual tensor
+\eqref{eq:eqrow}. This determines a trace in its squared
+real norm after a change of metric. Treating the row as an
+observed label at $O$ would remove precisely the cross terms
+needed for that trace.
+
+To apply the comparison one must still check the following
+facts for the chosen ordinary tests.
+\begin{enumerate}
+\item Produce the ordinary geometric limits and variations
+of Section~\ref{sec:hyp}, and compute the differences of
+the ordinary geometric and local limits on the same lists.
+\item Apply the height inequality to an integral array.
+The calculation must allow real metrics while retaining
+the copied lower bound and controlling any finite-place
+change in the ordinary upper estimate.
+\item Optimize the resulting trace and diagonal terms and
+check the required uniformity over the lists in \mixed.
+\end{enumerate}
+
+In using the height inequality the scores of $\cD$ may
+be dropped on both sides. Indeed the numbers of $W_b$'s,
+pairs of every group and each unused lower name are fixed.
+The sum of their scores is therefore one constant, even
+though the order varies. A change of basis at the hubs
+does not affect it.
+
+The sole directional hypothesis in this paper comes from
+the word estimates of \words. As explained there in
+Section~16, when working with fixed joint laws and countably
+many copying bodies the axes can be chosen once for the
+entire construction. There is no comparison here between
+the local laws in two different directions.
+\end{document}
