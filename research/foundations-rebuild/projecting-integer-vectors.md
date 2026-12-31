@@ -1,6 +1,6 @@
 # Which integer vectors give a specified metric?
 
-**AP-007.34x8j5, 30 December 2026.** [Paper, 19 pages](print/the-least-number-of-unit-coordinates-for-a-rational-metric.pdf) · [TeX](print/the-least-number-of-unit-coordinates-for-a-rational-metric.tex) · [Exact examples](../../computations/support/unit_coordinate_projections.py). Author proof, pending independent review.
+**AP-007.34x8j5, 30 December 2026.** [Paper, 19 pages](print/the-least-number-of-unit-coordinates-for-a-rational-metric.pdf) · [TeX](print/the-least-number-of-unit-coordinates-for-a-rational-metric.tex) · [Exact examples](../../computations/support/unit_coordinate_projections.py). [Independent audit passed](ap34x8j5-unit-coordinate-projections-audit.md).
 
 For each integer input $x$ we want a system of linear equations in $w$ with an integer solution $Dx$ and a prescribed minimum squared length $x^\mathsf{T}Rx$ among its real solutions. We may choose the equations. The positive definite matrix $R$ has rational entries. The [first step](print/the-least-number-of-unit-coordinates-for-a-rational-metric.pdf#page=2) is to write the shortest solution as $Yx$, where $Y$ has rational entries and
 
