@@ -42,3 +42,15 @@ For geometric parameter Frobenius Fr_p^j and a marked γ,
 This follows from equivariance of actual Witt translation and the substitution U_i↦U_i^{p^j}. It scales the global weighted degree by the same factor. When q>p the p-power map can permute the F_q labels; it fixes the full marked F_p set. The pulled-back weight-cut ideal is contained in the larger-order ideal, not generally equal to it. In the scalar length-one factor this is ordinary affine contact with Lang equation T^q−T (the projective infinity condition is separate). In higher length the same operation uses the intrinsic Witt weighted order, without replacing it by ordinary centered coordinates.
 
 The statement covers the full split-kernel set, with genuine prefix truncations. The Witt proof still needs the weighted distribution/annihilator comparison for its **selected** source blocks and orders, plus its noise and residual-height transfer. The prime proof still needs the actual reduced parabolic full-contact and sheet-permutation comparison, distinct from geometric parameter Frobenius. The common finite order operation and the shared capacity theorem are now explicit, but the measured section transport and simultaneous source parameter/actor specialization remain the next tests. The independent OpenAI test remains sealed.
+
+
+## What the actual map measures beyond its first degree
+
+At global cutoff d, the rank of the **joint marked jet evaluation** is the number of terms in its explicit normal form with
+\[
+ 0\le \nu_i<q,\qquad w\cdot\alpha<\theta,\qquad
+ q\lambda\cdot\alpha+\lambda\cdot\nu\le d .
+\]
+This follows because no degree-leading terms cancel and exactly the other ideal basis terms vanish. It retains the whole selected-prefix structure. By contrast the first possible degree number alone is insensitive to lengthening a nonempty prefix with these block-proportional weights: the contribution ∑_j p^j α_{ℓ,j} can already be made on its lowest coordinate. One must not infer the higher carry data from that minimum alone.
+
+The first degree of a polynomial in the joint ideal that is nonzero at a separate test point y is given by the same minimum restricted to α supported on T∩{i:L_i(y)≠0}. In the normal form every other term vanishes at y, and one allowed monomial attains the bound. Thus this argument does **not** solve any nontrivial sparse extrapolation among points already in the full marked kernel. For the actual source p-adic parameter points use q=p and the stated stage order units; q>p uses an extension-field marked set, not extra p-adic source parameters. In depth one, the projective scalar counterpart simply adds the infinity factor: requiring order m at all finite F_q points and order m_∞ at infinity forces Y^{m_∞}(X^q−XY^{q−1})^m. This is a finite contact budget, not the source's measured parabolic inequality.
