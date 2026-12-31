@@ -1,0 +1,3376 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,mathrsfs}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}\raggedright #1}{#1}}}
+
+\linespread{1.09}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{The joint law}
+\hypersetup{pdftitle={The joint law of arithmetic filtrations},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swpar}{ModP/ParabolicBundle}
+\newcommand{\swspec}{ModP/SpectralMeasure}
+\newcommand{\sworb}{ModP/SpectralMeasure/Orbit}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\swjet}{WittVanishing/JetDuality}
+\newcommand{\swK}{\overline{\mathbf F}_p}
+\newcommand{\N}{\mathbf N}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\dista}{\operatorname{dist}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\dR}{d_{\rho}}
+\newcommand{\rmod}{Foundations/RankModule}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\pbase}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob}
+\newcommand{\paper}[2]{\href{\pbase/388cebf6b631ce68d2bef1420c24471a63218950/research/foundations-rebuild/#1.md}{\textup{#2}}}
+\newcommand{\ivref}[2]{\href{\pbase/4b48499ef450653d2c9ee9674f012ce57d83ca02/research/foundations-rebuild/print/invariant-subspaces-and-arithmetic-tensor-products.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\gsf}{ModP/CenteredPoint}
+\newcommand{\pfile}[2]{\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/#1.lean}{\textup{#2}}}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\tC}{\mathscr C}
+\newcommand{\tB}{\mathscr B}
+\newcommand{\smprod}{\mathbin{\boxtimes}}
+
+\begin{document}
+
+\firstpage{AP-007.34x8j20}{The joint law of arithmetic filtrations}{%
+We determine the probability laws carried by the centered
+filtrations in a Gaussian model in positive characteristic.
+They are mixtures of centered normal laws. The mixing
+variables can be observed inside the original space of
+equations, by counting how often a fixed threshold is
+reached on separate copies. They give a decomposition
+of that space with its linear maps and its
+Harder--Narasimhan filtrations. For the arithmetic
+digit readings we determine the covariance on each
+component up to one common scalar. The scalar is one in
+the construction by means of slopes. Dilation through
+one period acts on the scalar graphs by Witt Frobenius.
+For the separation of Witt distributions we obtain one
+prescribed pair of thresholds and matching powers in the
+upper and lower bounds for the surviving rank.}
+
+\paragraph{Three readings of two bits.}
+Write $A,B$ for independent fair bits and $C=A+B$ modulo
+two. Each pair is independent. The information in each
+pair is the same. In the geometry studied here the three
+readings $x,y,z$ have variance $\log 2$, and each pair
+has the law of two independent normal variables in the
+normalized construction. Yet
+\[
+                 x\co y=y\co z=z\co x.
+\]
+If they were three random variables and $\co$ were their
+ordinary sum, they would all be equal. Here each is a
+decreasing family of subspaces indexed by the real
+line. Addition of such families need not have cancellation.
+
+Our aim is to say exactly when the use of probability in
+this calculation is justified, to find the laws, and to
+keep the maps between readings even where there is no
+joint distribution. This makes a difference for a
+specific calculation with digits in the last part of
+the paper. The two distributions used there live on
+different families of subspaces.
+
+\newpage
+\begingroup\footnotesize
+\setlength{\parskip}{0pt}
+\makeatletter
+\let\oldsectiontoc\l@section
+\renewcommand{\l@section}[2]{\vspace{-.37em}\oldsectiontoc{#1}{#2}}
+\makeatother
+\renewcommand{\contentsname}{Contents}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\endgroup
+
+\paragraph{Reading paths.}
+For the probability argument, start with Sections 1--2
+and 4--8. Section 10 explains how conditioning acts on
+all the linear maps. For the arithmetic action start with
+the two kinds of steps in Section 14 and follow the
+effect of a change of scale through Sections 15--19.
+The last four sections use the same distributions to
+compare two specific sets of inequalities on digits.
+\clearpage
+\Needspace{8\baselineskip}
+\ntitle{Rank as probability}\label{sec:rank}
+
+Fix a prime $p$ and let $k=\swK$. We use the
+\swat{Model/Gaussian/Model/Basic}{31-L87}{definition of a Gaussian model}
+in the Lean development at the revision linked throughout this
+paper. We recall the ingredients. In particular that
+definition imposes no normal law on the jumps.
+We will derive the law. This paper uses the indicated
+results of that development. The proofs of the new statements
+are mathematical proofs.
+
+\paragraph{Rank modules.}
+A rank module has a space $W$ over $k$, specified subspaces
+of $W^m$ for each finite $m$ and a real dimension $\rho$.
+All subspaces and operations below belong to these systems.
+The spaces include $0,W^m$ and are closed under finite
+products, sums, intersections, images and inverse images
+by scalar matrices. A scalar matrix acts on the $m$ positions,
+using coefficients in $k$. We have $\rho(0)=0$, $\rho(W)=1$,
+additivity on products, strict increase on strict inclusions
+and
+\[
+   \rho(PA+B)+\rho(A\cap P^{-1}B)=\rho A+\rho B
+\]
+for every $A\subset W^m$, $B\subset W^n$ and $n$ by $m$
+matrix $P$. Here $\subset$ allows equality. In particular
+rank is modular, so ranks of a sum and an intersection add
+to the sum of the two ranks. We require completeness for
+the distance
+\[
+           \dR(A,B)=\rho(A+B)-\rho(A\cap B).
+\]
+See the \swcite{\rmod/Defs}{definition} and
+\swcite{\rmod/Points}{subspace representation}. One can work
+entirely with ranks and operations. A subquotient $A/B$,
+for $B\subset A$, has rank $\rho A-\rho B$. The interval of
+spaces between its endpoints gives the subspaces of the
+quotient. In positive rank one can divide all ranks by
+$\rho A-\rho B$ to get a new unit.
+
+\paragraph{Filtrations.}
+A filtration, also called a flag here, has decreasing
+steps $x_a\subset W$, $a\in\R$, with
+$x_a=\bigcap_{b<a}x_b$. We impose the usual limits $W,0$
+at $-\infty,+\infty$ and a finite second moment. Namely,
+the probability distribution with upper tail
+$\Prob(X\ge a)=\rho x_a$ must have $\E X^2<\infty$.
+We call it the law of $x$. Put
+$\tr x=\E X$ and $\|x\|^2=\E X^2$. With steps in $W^m$
+use total mass $m$ in place of one, including for integrals.
+A scalar shift $x[c]$ has steps $x_{a-c}$.
+
+A list of flags is \emph{compatible} if its steps lie in
+a common distributive sublattice. This means in particular
+that $A\cap(B+C)=(A\cap B)+(A\cap C)$ throughout that
+sublattice. There is then a joint law
+\begin{equation}\label{eq:tail}
+   \Prob(X_1\ge a_1,\ldots,X_s\ge a_s)
+            =\rho\Big(\bigcap_{i=1}^s (x_i)_{a_i}\Big).
+\end{equation}
+Indeed, for a rectangle $\prod_i[a_i,b_i)$ take the rank
+of the intersection at the lower endpoints modulo the
+sum of its parts where one of the higher tests holds.
+Modularity and distributivity give the rectangular
+difference of the right side. These numbers are
+nonnegative, consistent on subdivisions, and give the
+law by one-sided continuity. Consistency also gives a law
+for a countable list with every finite sublist compatible.
+Within such a list, increasing events obtained by
+intersections and sums of steps use ordinary intersection
+and union. A finite partition into rectangles can be
+used to calculate their ranks. This description uses
+quotients for set differences. It does not require
+complements of the steps in the given lattice.
+
+Two chains in a modular lattice generate a distributive
+lattice. For finite chains this is the grid with pieces
+\[
+    \frac{A_i\cap B_j}
+    {(A_{i-1}\cap B_j)+(A_i\cap B_{j-1})}
+\]
+in increasing order. Adjoin pairs successively in any
+order extending the product order. The intersection with
+the preceding sum is the denominator, by modularity
+inside $A_{i-1}+B_{j-1}$. This gives the distributive
+law on lower sets by rank. The general assertion follows
+on finite subchains.
+
+\paragraph{Cone operations.}
+With the two-flag law set
+\[
+  \pair xy=\E(XY),\qquad d(x,y)^2=\E(X-Y)^2.
+\]
+We use the standard complete $\mathrm{CAT}(0)$ cone of these
+filtrations, with $x\co y$ denoting twice the midpoint.
+In particular a geodesic between two flags interpolates
+their heights on the two-chain grid. On a distributive
+lattice the operation $\co$ adds the heights. A nonnegative
+multiple scales the heights. Any two points and all their
+nonnegative combinations lie in one flat, whereas
+parentheses matter for longer expressions. We use
+\begin{equation}\label{eq:super}
+        \pair z{x\co y}\ \ge\ \pair zx+\pair zy ,
+\end{equation}
+which follows from the squared midpoint inequality and
+$\|x\co y\|^2=\|x\|^2+\|y\|^2+2\pair xy$.
+
+A \emph{flat} will mean a subcone where the pairing is
+additive. Such a set has compatible steps by
+\swat{Foundations/Filtration/Split}{53-L82}{the flatness theorem}.
+If $z$ gives equality in \eqref{eq:super} for all $x,y$
+of a flat, one can adjoin $z$ to that flat. Indeed the
+squared norm of $x\co a z$ is the Euclidean quadratic
+expression in $x$ and $a$. Superadditivity gives a lower
+bound on the pairing of $x\co a z$ with $y\co b z$ by
+its bilinear expansion. For the precise equality and
+closure argument see
+\pfile{CatZero/Flat}{the adjoining lemma}.
+We will use this for $z$ the flag $1_A$ taking the value
+one on a subspace $A$ and zero on the quotient.
+
+A useful continuity estimate, valid for arbitrary $x,y$,
+is
+\begin{equation}\label{eq:threshold}
+       \rho x_a-\rho(x_a\cap y_{a-h})\le h^{-2}d(x,y)^2
+                   \qquad(h>0).
+\end{equation}
+This is Chebyshev's inequality on the grid. For a finite
+list the corresponding one-sided error on the intersection
+is at most the sum of the separate errors. Indeed the
+rank lost in any fixed subspace of $x_a$ is at most that
+lost in $x_a$. Thus convergence in distance gives
+convergence of steps in rank at every continuity point
+of the limiting marginal. It gives convergence of joint
+distributions of compatible lists towards that of a
+compatible limiting list. For varying lists at distance
+tending to zero, convergence in law of one suffices for
+convergence in law of the other to the same limit. Use
+\eqref{eq:threshold} in both directions with a fixed
+offset, and let the offset tend to zero at continuity
+points of the limiting marginals. None of these arguments
+requires compatibility of the union of the two lists.
+
+We shall also use the integrated identity
+\begin{equation}\label{eq:lone}
+   \int_\R \dR(x_a,y_a)\dd a=\E|X-Y|\le d(x,y).
+\end{equation}
+It follows by measuring the interval between the two
+heights on their grid. Every subspace operation at fixed
+arity used below is continuous in rank. For example
+intersecting with a fixed subspace is a contraction.
+For a matrix image use rank-nullity first on nested
+subspaces, then compare both inputs to their intersection.
+Any finite system of linear equations with some
+coordinates restricted to prescribed subspaces and some
+coordinates read as outputs has this continuity. We
+allow auxiliary variables which are forgotten after the
+equations are imposed.
+
+\Needspace{8\baselineskip}
+\ntitle{The arithmetic model}\label{sec:model}
+
+A site $(q,j)$, $q\ge1$ and $j\ge0$ integers, carries a
+uniform symbol in $\Z/q\Z$. Use the product of these
+probability spaces. A local permutation permutes the
+words on a finite set of sites and leaves the other
+symbols fixed. A local variable reads finitely many
+sites. We use natural logarithms.
+
+\paragraph{Profiles.}
+Assign a real coefficient $\xi_i$ to each site $i$,
+zero except at finitely many sites. At level $a$ take the
+partition according to all the symbols with $\xi_i\ge a$.
+Apply a single local permutation to all these partitions.
+The resulting family of partitions is a \emph{profile}. The level is a coefficient threshold. Two descriptions
+giving exactly the same partitions give the same profile.
+In particular sites with zero coefficients are read at
+nonpositive levels. We call the choice of permutation
+a frame. See
+\swcite{Model/Gaussian/Profile/Basic}{the definition of profiles}.
+
+The Gaussian model gives a flag $F_g(\xi)$ for each
+profile in frame $g$. Here the index of a step of
+$F_g(\xi)$ is a height, quite different from the level
+of a partition. The map in the coefficients is positively
+homogeneous and
+\begin{equation}\label{eq:frame}
+        F_g(\xi+\eta)=F_g(\xi)\co F_g(\eta).
+\end{equation}
+For a bit with coefficient one, and zero coefficients
+elsewhere, the squared norm is $\log 2$.
+The model has an action by rank-preserving maps in
+\emph{all} arities, commuting with the linear operations
+and carrying the profile flags to those with the
+transformed profiles. The transformations are generated
+by local permutations and the following rotations.
+
+Split the sites into two copies by replacing $j$ by
+$2j$ and $2j+1$, respectively. A rotation with
+$a,b\ge0$, $a^2+b^2=1$, places the two copies of a
+profile in these two groups of sites, with coefficients
+multiplied by $a,b$ and with the original frame copied
+on each group. Write $R_{a,b}$ for the action. The
+cases $(1,0),(0,1)$ give the two copy maps. These
+operations are specified on the spaces of equations.
+They need not come from maps of individual vectors.
+See \swcite{Model/Gaussian/Profile/Copies}{the copy and rotation rules}.
+
+\paragraph{Centered points.}
+Give finitely many distinct marked points of
+$\PP^1(k)$ filtrations of $W$ as weights. Write
+$H_s((x_i))$ for the fibre of their Harder--Narasimhan
+filtration at $s\in\PP^1(k)$. This is a new filtration
+of $W$. We recall its construction below. A point is
+\emph{generated} if it is obtained from the profile flags
+by nonnegative multiples and these fibres at unmarked
+points, by a finite expression. This includes $\co$ by the
+calculation with two marks. The centered cone $\cC$ is
+the closure of the generated points in $d$. It is closed
+under the fibre operation also at old marks.
+
+Here are the source facts about $\cC$ we will need.
+They are important hypotheses for the probability
+argument. In each formula copies are placed by the
+action just described.
+\begin{enumerate}
+\item Points on disjoint copies are orthogonal. For
+each $s$, the operation $H_s$ commutes with the action
+and adds on disjoint copies when the weights at each
+mark are sums of centered points on the two copies.
+See \swat{\gsf/Main}{36-L110}{orthogonality and additivity}
+and \swat{\gsf/SelfSimilar}{293-L305}{equivariance}.
+Taking two marks gives
+\begin{equation}\label{eq:component}
+ (x_1\co y_2)\co (z_1\co w_2)
+                  =(x\co z)_1\co (y\co w)_2 ,
+\end{equation}
+where subscripts denote copies. Taking norms and
+polarizing gives
+\[
+ \pair{x_1\co y_2}{z_1\co w_2}=\pair{x}{z}+\pair{y}{w}.
+\]
+Thus the map from the product of the two cones is an
+isometric embedding. In particular compatible lists
+on disjoint blocks of sites remain compatible together.
+Indeed the image of the product of their flats of
+nonnegative combinations is flat. This argument iterates
+on a binary tree.
+
+\item For $x$ generated, replace every initial profile
+flag by $c$ times that flag, $c>0$, keeping the expression
+fixed. Call the result $\delta_c x$. It is independent of
+the expression. The maps
+\[
+             D_c x=c^{-1}\delta_c x
+\]
+extend to a continuous multiplicative group of isometries
+of $\cC$. They fix the initial profile flags. Each
+generated point satisfies
+\begin{equation}\label{eq:period}
+             D_{p^{j!}}x=x\qquad(j\text{ sufficiently large}).
+\end{equation}
+One has, for $a,b>0$ with $a^2+b^2=1$,
+\begin{equation}\label{eq:rotation}
+             R_{a,b}x=a(D_a x)_1\co b(D_b x)_2 .
+\end{equation}
+These are the path identities of
+\swat{\gsf/SelfSimilar}{310-L324}{Frobenius recurrence},
+\swat{\gsf/SelfSimilar}{366-L403}{self-similarity} and
+\swat{\gsf/SelfSimilar}{407-L475}{uniqueness and scaling}.
+In detail the path at $c$ multiplies every distance at
+$1$ by $c$. This proves independence, and the composition
+law follows by substitution in the expression. Continuity
+in $c$ holds on generated points by continuity of the
+operations and extends by isometry. The paths commute
+with nonnegative multiples and copy maps, as is also seen
+by substitution, and hence so do the $D_c$.
+\end{enumerate}
+
+We recall two further consequences of the source theory.
+The local variables are finite valued, and entropy
+$H(E)=-\sum_u\Prob(E=u)\log\Prob(E=u)$ omits zero terms.
+For $E$ the tuple of symbols on a finite set of sites,
+its \emph{information point} $I(E)$ is the profile flag
+with coefficient one on these sites and zero elsewhere.
+
+For a function $Z$ of $E$, use the nearest point to $I(E)$
+among the flags fixed by all local permutations preserving
+$Z$. This defines $I(Z)$ independently of the chosen $E$.
+It is centered and for uniform $Z$ is itself a profile
+flag up to local permutation. For independent local variables
+$I(Z,Z')=I(Z)\co I(Z')$. One has
+\begin{equation}\label{eq:entropy}
+   \|I(Z)\|^2=H(Z),\qquad
+   d(I(Z,Z'),I(Z))^2\le H(Z'|Z),
+\end{equation}
+where $H(Z'|Z)=H(Z,Z')-H(Z)$. See
+\swcite{\swfam/Info}{information points} and
+\swat{\swfam/Entropy}{271-L308}{the entropy theorem}.
+In particular the norm and distance on each frame are
+the Euclidean ones with squared coordinate lengths
+$\log q_i$. Indeed disjoint coordinate readings are
+orthogonal, and \eqref{eq:frame} is additive also on
+the coefficient vectors of opposite signs. The pairing
+on this image is bilinear by \eqref{eq:super} applied
+also to the negatives, or by the parallelogram identity.
+
+\Needspace{8\baselineskip}
+\ntitle{Equations for the fibres}\label{sec:sections}
+
+We give details about passage to subspaces and to
+measurable families, since we will use $H_s$ in both.
+For weights $z_i$ at distinct $s_i\in\PP^1(k)$,
+$H_s(z)$ is continuous in the weights, in fact Lipschitz
+for the sum of their distances. Its mean is the sum of
+the means. We use
+\swcite{\swpar/HNFiltration/Basic}{the fibre construction},
+\swcite{\swpar/HNFiltration/Frobenius}{its specialization over $k$}
+and the
+\swat{Foundations/Sections/HarderNarasimhan}{279-L342}{section
+formula}. For a subspace we intersect every step with it.
+For a quotient we take the image of every step. These
+are continuous operations on filtrations, with the
+original unnormalized ranks.
+
+Indeed the two resulting marginal laws sum to the original
+one. For a pair of filtrations, at every two thresholds
+the two restricted intersection ranks, on the subspace
+and on the quotient, sum to at least the original rank
+of intersection. The image of an intersection lies in
+the intersection of the images. Integration on bounded
+windows and passage to the limit therefore give
+\begin{equation}\label{eq:quotdist}
+  d(x|_A,y|_A)^2+d(x\bmod A,y\bmod A)^2\le d(x,y)^2.
+\end{equation}
+This follows by expanding the squares. The pairings on
+a bounded window are computed by integrating the joint
+upper tails, with the correction terms involving only
+the two marginals. Truncation commutes with restriction
+and passage to the quotient.
+
+For integer jumps in $[-R_i,R_i]$ put $R=\sum R_i$,
+where $R_i$ are nonnegative integers. Choose infinity
+outside the marked points and $s$. In an affine coordinate
+$T$, let $S_j$ be the space of $W$-valued polynomials
+$f$ of degree at most $j$ such that
+\[
+     [U^a]f(s_i+U)\ \in\ (z_i)_{R_i-a}
+                               \qquad(0\le a<2R_i).
+\]
+Here $[U^a]$ takes a coefficient. Put
+$D=\prod_i(T-s_i)^{2R_i}$, $M=\deg D$. Define
+\begin{equation}\label{eq:sat}
+  L_j=\{f:\deg f\le j,\ D f\in\textstyle\sum_{b=0}^M T^b S_j\}.
+\end{equation}
+
+\begin{lemma}\label{lem:sat}
+For $j\ge0$ the step at $R-j$ of $H_s(z)$ is
+$\ev_s L_j$, including at an old mark. It is
+$\ev_s S_j$ off the marks. Thus it uses a finite system
+of linear equations on the original steps.
+\end{lemma}
+
+\begin{proof}
+The source section formula gives the fibre of the
+saturated span of $S_j$, with raw evaluation valid
+off the marks. We justify \eqref{eq:sat} as well.
+This is the field case of the calculation in
+\paper{harder-narasimhan-filtrations-by-integral-sections}{\emph{Harder--Narasimhan
+filtrations by integral sections}}.
+
+Let $N=k[T]S_j$. Its polynomials of degree at most $j+l$
+are precisely $\sum_{b=0}^l T^bS_j$ for $l\ge0$.
+In a representation with a larger last exponent the last
+coefficient polynomial has degree below $j$. Multiplying
+it by $T$ leaves it in $S_j$, since the Taylor constraints
+are nested. Lower the exponent and repeat.
+If $f\in L_j$, $f(t)=0$, then $g=f/(T-t)$ belongs to
+$L_j$. Indeed $(T-t)Dg$ belongs to $N$, and $Dg$ satisfies
+all Taylor constraints. As long as its degree is at least
+$j$, its leading vector is the degree-$j$ coefficient of
+some member of $S_j$, by the description of $N$ applied to
+its multiple by $T-t$. Subtract a shift of that member.
+The same reasoning applies to the remainder. Below degree
+$j$ the remainder itself belongs to $S_j$. Thus $Dg\in N$
+and the degree bound suffices.
+
+Consequently the kernel of evaluation on $L_j$ at $t$
+is $(T-t)(L_j\cap\{\deg<j\})$, of rank independent of $t$.
+Off the marks $D(t)\ne0$ and $S_j\subset L_j$, so
+$\ev_t L_j=\ev_t S_j$. Thus the span of $L_j$ is contained
+in the saturated span of $S_j$, by the description through
+values off finitely many points in
+\swcite{Foundations/Sections/Subbundle}{the subbundle construction}.
+Its values land in the latter fibre at every point.
+The ranks just computed are the rank of that fibre,
+which gives equality at the marks as well.
+\end{proof}
+
+\paragraph{Passage to real weights.}
+Let $q=p^{j!}$. For all sufficiently large $j$,
+\begin{equation}\label{eq:frob}
+                H_s(z/q)=H_s(z)/q .
+\end{equation}
+This holds uniformly in all rank modules and all weights
+with these marks and evaluation point, by
+\swat{\swpar/HNFiltration/Frobenius}{95-L115}{Frobenius scaling}.
+Indeed the indicated Frobenius fixes each of these
+points for large $j$. For integral jumps the two
+definitions of the fibre coincide by
+\swat{\swpar/HNFiltration/Frobenius}{144-L170}{integral comparison}.
+
+Truncate the heights to $[-j,j]$, multiply by $q$ and
+round down to integers. Apply Lemma~\ref{lem:sat} and
+divide the output by $q$. By \eqref{eq:frob} and the
+\swat{\swpar/HNFiltration/Basic}{189-L203}{Lipschitz bound}
+the results converge to $H_s(z)$. The error is at most
+the sum of the truncation errors plus $1/q$ per mark
+for unit total rank. This also proves the mean identity
+from the
+\swat{Foundations/Sections/HarderNarasimhan}{326-L339}{degree formula}.
+Use the same argument with the square root of the total
+rank in the rounding error for other masses.
+
+\begin{proposition}\label{prop:res}
+Let $A$ be a subspace. With inequalities denoting
+inclusion at every height,
+\[
+  H_s(z|_A)\ \le\ H_s(z)|_A,\qquad
+  H_s(z)\bmod A\ \le\ H_s(z\bmod A).
+\]
+Both are equalities if
+\begin{equation}\label{eq:tracecriterion}
+      \tr(H_s(z)|_A)=\sum_i\tr(z_i|_A).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For integer weights, inclusion and projection carry
+the polynomial witnesses in \eqref{eq:sat} to witnesses.
+Take common jump bounds in source and target. The
+assertions pass to real weights by \eqref{eq:quotdist},
+since the roundings commute with the two operations.
+The order is closed by \eqref{eq:threshold} and left
+continuity. For the last assertion, both comparisons
+have equal means by additivity for a subspace and its
+quotient. The integral of each nonnegative rank gap
+vanishes, hence so does the gap everywhere.
+\end{proof}
+
+\paragraph{The system generated by the model.}
+Use in every arity the smallest closed system $\cM$
+containing the profile steps and closed under the
+subspace operations of Section~\ref{sec:rank}.
+Equivalently take limits of spaces given by finite
+systems of equations on these steps. It contains every
+step of every $x\in\cC$. Indeed this property is preserved
+by the fibre construction, and under metric limits by
+\eqref{eq:threshold}. For a jump take the limit from
+below along continuity points. The converse inclusion
+of generators holds by definition.
+
+We can work inside a block $J$ of sites. Take profile
+coefficients and permutations supported in $J$ and
+repeat the generation and closure operations. Write
+$\cM(J)$ and $\cC(J)$ for the resulting subspaces and
+flags, respectively. If the blocks are disjoint we refer
+to their data as disjoint, whether or not a product law
+has yet been proved.
+
+An injection of the sites that preserves the alphabet
+size acts by isometries on both systems, by relabelling.
+On each finite expression only finitely many sites
+are needed. Extend the injection there to a finite
+permutation. Different extensions give exactly the same
+images of all profiles in the expression, including at
+the nonpositive levels. The isometries thus agree on
+overlaps and extend by continuity. In particular every
+statement about a finite number of disjoint copies
+obtained by binary subdivisions applies on any such
+blocks, by relabelling finite expressions and then
+taking limits.
+
+\Needspace{8\baselineskip}
+\ntitle{Restriction to an equation on other variables}\label{sec:trace}
+
+Write $x^{(m)}$ for the filtration with steps
+$(x_a)^m$ on $W^m$. For a subspace $A\subset W^m$ put
+\[
+           m_x(A)=\tr(x^{(m)}|_A)=\pair{x^{(m)}}{1_A}.
+\]
+This is continuous in both variables. We call $A$
+invariant if all finite permutations of sites with the
+same alphabet sizes fix it. For members of $\cM$ this
+is equivalent to approximability by finite expressions
+away from any prescribed finite set of sites. Indeed
+one can move an approximant by a permutation fixing $A$.
+The converse follows by avoiding the support of a
+permutation. Thus such an $A$ is actually fixed by all
+local permutations, even those mixing the symbols.
+
+\begin{lemma}\label{lem:nonpos}
+Suppose $x\in\cC$. If $A$ is invariant, or is given
+in $\cM$ on a disjoint block, then $m_x(A)\le0$.
+In particular $\tr x=0$.
+\end{lemma}
+\begin{proof}
+First take $x$ on finitely many sites, and in the
+disjoint case $A$ on finitely many other sites.
+Form $N$ disjoint copies $x_i$ by permutations fixing
+$A$. These give the same pairing with $1_A$ on $W^m$.
+By \eqref{eq:component} their sum $S$ has squared norm
+$N\|x\|^2$. By \eqref{eq:super}
+\[
+      N m_x(A)\le\pair{S^{(m)}}{1_A}
+                   \le \sqrt{m N\rho A}\,\|x\|.
+\]
+Now let $N$ tend to infinity and use continuity. Pairing
+with the two constant flags at $\pm1$ in the same argument
+gives both signs of the mean.
+\end{proof}
+
+\begin{theorem}\label{th:zero}
+For $x\in\cC$ and $A\in\cM$ on disjoint blocks,
+\begin{equation}\label{eq:zero}
+                        m_x(A)=0 .
+\end{equation}
+This holds also for any invariant $A\in\cM$, without
+a disjointness assumption. For any compatible list of
+such $x$ on the first block, the repeated flags and
+$1_A$ are compatible. For arbitrary centered weights
+on that block the Harder--Narasimhan fibres on repeated
+flags commute with restriction to $A$ and passage to
+the quotient. These statements also hold for intervals
+$T/B$ between two subspaces of the indicated kind,
+using restriction to $T$ followed by projection modulo
+$B$.
+\end{theorem}
+
+\begin{proof}
+For $A=y_a$ a step of a profile flag on a disjoint
+block, $m_x(y_a)$ has integral $\pair xy=0$ over the
+real line. To see the formula, integrate first on
+$[-R,R]$ using the two-chain law. The lower-end
+correction $R\tr x$ vanishes. The integral is zero in
+the limit by orthogonality. Lemma~\ref{lem:nonpos} and
+left continuity give equality at every step.
+
+For fixed $x$, the function $m_x$ is supermodular,
+\[
+ m_x(A\cap B)+m_x(A+B)\ \ge\ m_x(A)+m_x(B).
+\]
+Indeed for each step $U$ of $x^{(m)}$ one has
+$(A\cap U)+(B\cap U)\subset (A+B)\cap U$. Integrate
+the rank inequality on bounded windows and pass to
+the limit. The correction at the lower end cancels
+by modularity. As all the terms in the displayed
+inequality are nonpositive on the other block, the
+zero set there is closed under sums and intersections.
+It is also closed under products.
+
+Every scalar subspace, meaning $L\otimes_k W$ for
+$L\subset k^m$, has zero trace by a change of basis.
+To take the image of $A$ under a scalar matrix $P$,
+use
+\[
+ m_x(A)\ \le\ m_x(A\cap\ker P)+m_x(PA).
+\]
+Indeed on each step use
+$P(A\cap(x_a)^m)\subset PA\cap(x_a)^n$ and rank-nullity,
+where $n$ is the target arity. The lower-end correction
+again cancels. Thus if $m_x(A)=0$ both terms vanish.
+An inverse image is obtained by intersection with a
+scalar graph and projection. Closedness now proves
+\eqref{eq:zero}. For an invariant $A$ approximate away
+from any finite support for $x$, then approximate $x$.
+
+The compatible list generates a flat by nonnegative
+combinations. Its pairing with $1_A$ vanishes throughout,
+so the adjoining lemma in Section~\ref{sec:rank} applies.
+The fibre calculation on $m$ repeated copies is the
+repeated calculation by \eqref{eq:sat} and \eqref{eq:frob}.
+All its traces on $A$ vanish, including that of the
+output because it too is centered. Apply
+Proposition~\ref{prop:res}. Restriction then quotient
+gives the interval assertion. For compatibility on
+the interval, restricting the distributive lattice to
+$T$ preserves both operations since $1_T$ can be
+adjoined. The traces on $B$ of the restricted flags
+still vanish, so $1_B$ can be adjoined there before
+taking the quotient.
+\end{proof}
+
+\begin{corollary}\label{cor:strict}
+Let a linear map $P:W^m\to W^n$ have invariant kernel
+and image in the ambient rank system. Suppose $P$ takes
+the steps of $x^{(m)}$ into those of $x^{(n)}$, and
+rank-nullity applies to its restrictions. Then for
+$x\in\cC$
+\[
+       P((x_a)^m)=\im P\cap(x_a)^n\qquad(a\in\R).
+\]
+This holds simultaneously on all lattice expressions
+in a compatible centered list if the same hypotheses
+hold for its nonnegative combinations.
+\end{corollary}
+\begin{proof}
+The image inequality just used gives
+$0\le m_x(\ker P)+m_x(\im P)\le0$ by
+Lemma~\ref{lem:nonpos}, without requiring either space
+in $\cM$. The integrated nonnegative rank gap must
+vanish everywhere. For a compatible list, adjoin
+$1_{\ker P}$ on the source and $1_{\im P}$ on the target
+by the zero pairings on the flat. Projection through
+the kernel and intersection with the image then commute
+with the lattice operations in question.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Invariant events}\label{sec:events}
+
+Let $\tC$ consist of the invariant subspaces of $W$
+in $\cM$ that have an invariant complement in $\cM$.
+We call its elements events. We explain why $\tC$ is
+a probability algebra, and why restriction by its
+events acts on the entire system.
+
+A profile step $P=(F_g(\xi))_a$ has the particular
+complement
+\[
+           P'=\bigvee_{b>-a}(F_g(-\xi))_b.
+\]
+Indeed on the two-chain grid the sum of the heights
+is zero by \eqref{eq:frame}, so intersection has rank
+zero and sum rank one. The supremum is a rank limit.
+The corresponding projection with image $P$ and kernel
+$P'$ has graph in $\cM$ by the scalar equations
+$u\in P,\ v-u\in P'$ for input $v$ and output $u$.
+
+Every invariant $A\in\cM$ in any arity is preserved
+by this projection applied in all positions. In fact
+$1_A$ is compatible with the repeated pair of opposite
+profile flags by Theorem~\ref{th:zero}. Distributivity
+gives
+\[
+                  A=(A\cap P^m)+(A\cap(P')^m).
+\]
+This is also true of a subspace on a disjoint block.
+In particular the profile projections for disjoint
+blocks commute, by applying the result to both summands
+of one of them.
+
+Now let $E,E'$ be an invariant complementary pair.
+By the preceding argument each profile projection
+preserves both and hence commutes with the projection
+onto $E$ along $E'$. Thus each profile step splits over
+$E,E'$. Such splittings are preserved by the linear
+operations and limits, so
+\begin{equation}\label{eq:central}
+          A=(A\cap E^m)\oplus(A\cap(E')^m)
+                             \qquad(A\in\cM).
+\end{equation}
+This shows uniqueness of the invariant complement and
+commutation of all these projections. In particular
+$\tC$ is Boolean, with the indicated subspace operations.
+It is complete for the rank metric, since going to the
+complement is an isometry and the defining relations
+are closed. It has countable unions by monotone limits
+and $\rho$ is a probability on it. We may regard an
+event as a measurable set modulo null sets. We shall
+write $\int_E f$ for integration with this probability.
+
+\paragraph{Separability.}
+The system $\cM$ is separable in every arity. There
+are countably many frames and finite supports. Rational
+coefficients are dense in each by Section~\ref{sec:model}.
+All steps are obtained in the closure, using rational
+heights on a dense set of flags and
+\eqref{eq:threshold} at continuity points, followed by
+left limits. All remaining finite operations have only
+countably many scalar parameters. The same argument
+for finite expressions and continuity shows that
+$\cC$ too is separable.
+
+We may consequently realize $\tC$ on a standard probability
+space $(\Omega,\Prob)$. For example take a countable dense
+sequence of events, use the law of their membership
+bits, and complete the resulting algebra in the distance
+given by probability of symmetric difference. For each
+$A\in\cM$ in arity $m$ let $r_A$ be the function on this
+space defined up to null sets by
+\begin{equation}\label{eq:rn}
+  0\le r_A\le m,\qquad
+  \int_E r_A=\rho(A\cap E^m)\qquad(E\in\tC).
+\end{equation}
+It exists by \eqref{eq:central}, the bound by $m\rho E$
+and the Radon--Nikodym theorem. We call $r_A$ the
+conditional rank. These ranks satisfy all rank identities
+almost everywhere for each fixed collection of inputs,
+since the identities hold over every $E$.
+
+For a compatible list of flags, restriction to any $E$
+gives a joint measure of mass $\rho E$, by
+\eqref{eq:central}. By taking the membership bits above
+together with the list, or by disintegration, this
+defines a conditional probability law given $\tC$. Its
+tails are the corresponding conditional ranks in
+\eqref{eq:tail}. The same convention applies to all
+countable lists used below. Whenever we identify
+conditional distributions the equality holds almost
+everywhere for the indicated list. We will address the
+simultaneous construction of models over $\Omega$
+separately.
+
+\Needspace{8\baselineskip}
+\ntitle{The law on separate copies}\label{sec:clt}
+
+For $V\ge0$ denote the normal law of mean zero and
+variance $V$ by $\calN(0,V)$, with the point mass at zero
+when $V=0$. We first find an ordinary probability mixture,
+without conditioning on any subspace.
+
+\begin{theorem}\label{th:clt}
+Let $x\in\cC$. The joint law of countably many disjoint
+copies of $x$ is a mixture of independent sequences with
+common law $\calN(0,V)$. The mixing distribution is
+unique and $\E V=\|x\|^2$.
+\end{theorem}
+\begin{proof}
+The law exists by \eqref{eq:component} and is exchangeable
+by relabelling. By de Finetti's theorem write it as a
+mixture with random common distribution $\mu$. One way
+to obtain this statement here is to take subsequential
+limits in law of the empirical distributions on the
+compactified line. Sampling $l$ observations with
+replacement differs from sampling without replacement
+by probability at most $\binom l2/N$ in a sample of
+size $N$. The latter has the prescribed $l$-point law.
+This proves the representation on testing with continuous
+products. The first marginal excludes mass at infinity
+and gives integrability of the second moment. In the
+mixture, empirical distributions converge almost surely
+to the directing distribution, by the strong law on
+countably many tests. This gives uniqueness.
+
+The mean of $\mu$ is zero almost surely. Its expected
+square is the pairing of the first two copies, hence
+zero. Put $V=\int u^2\,d\mu(u)$.
+
+Choose integers $m_j\ge j$ such that
+\[
+  \dista\big(\tfrac12 m_j\log 2,\ j!\log(p)\,\Z\big)<1/j .
+\]
+This is possible by recurrence of multiples on a circle,
+including a periodic orbit. For $N_j=2^{m_j}$ put
+$c_j=N_j^{-1/2}$. Then
+\begin{equation}\label{eq:return}
+                 D_{c_j}x\longrightarrow x .
+\end{equation}
+
+Indeed for a generated point apply \eqref{eq:period} and
+continuity. For the closure use isometry.
+
+Apply $m_j$ successive equal rotations, with
+$a=b=1/\sqrt2$, to the first $l$ copies simultaneously.
+Their joint law is unchanged since the action preserves
+ranks and intersections. By \eqref{eq:rotation} the new
+flags are the sums of $N_j$ disjoint copies of
+$c_jD_{c_j}x$ per slot, all slots disjoint. Replacing
+$D_{c_j}x$ by $x$ changes the distance in each slot by
+exactly $d(D_{c_j}x,x)$ by \eqref{eq:component}. We used
+the rotations on the entire model here. There is no
+assumption of an action rotating only a chosen slot.
+
+The new sums with $x$ have the ordinary law of
+$l$ disjoint normalized block sums from the exchangeable
+sequence. Conditionally on $\mu$ the central limit theorem
+gives independent $\calN(0,V)$ variables in the limit.
+Bounded continuous tests and \eqref{eq:threshold} give
+this mixture as the original $l$-point law. As this
+works for every $l$, uniqueness gives
+$\mu=\calN(0,V)$ almost surely.
+\end{proof}
+
+\begin{remark}
+Every centered flag has continuous tails away from zero.
+There may be an atom at zero. In particular trimming
+levels very close to zero is legitimate separately on
+each side. Ignoring the convention at zero could lose
+an entire component of the model.
+\end{remark}
+
+\Needspace{8\baselineskip}
+\ntitle{Rotations on invariant subspaces}\label{sec:fixed}
+
+\begin{proposition}\label{prop:angle}
+Every invariant subspace of $\cM$ in every arity is fixed
+by every rotation. It is also fixed by every injection
+of sites preserving alphabet sizes.
+\end{proposition}
+
+\begin{proof}
+The second assertion follows by realizing the injection
+on each finite approximant by a permutation. A rotation
+takes invariant subspaces to invariant subspaces. Indeed
+a finite approximation avoiding the parents of a given
+finite list of sites maps to an approximation avoiding
+that list.
+
+Write $R_t=R_{\cos t,\sin t}$ for $0\le t\le\pi/2$ and
+$u(t)=(\cos t,\sin t)$. Fix $\theta$ in this interval.
+For $n\ge1$ compose the rotations at angles
+$j\theta/n$, $1\le j<n$, in any one order, to give
+$S_n$. For invariant $A$ the distance in question is
+\[
+         \dR(A,R_\theta A)
+           =\dR(S_n R_0 A,S_n R_\theta A)
+\]
+by the copy assertion. Both arguments on the right are
+invariant. We can permute the leaf sites of the second
+construction.
+
+Take a finite expression $B$ approximating $A$, using
+only profile steps at nonzero heights. This is possible
+by left continuity. Order the binary addresses for the
+first expression by the factors $j=0,\ldots,n-1$, and
+for the second by the factors $j=1,\ldots,n$. Match
+the addresses in this order on every site of the
+expression, by a single finite permutation. In the
+resulting profiles, the frame is the same at each leaf.
+The two arrays by which each coefficient is multiplied
+are unit vectors having inner product
+\[
+      \prod_{j=0}^{n-1}
+         \pair{u(j\theta/n)}{u((j+1)\theta/n)}
+           =\cos(\theta/n)^n\ \longrightarrow\ 1 .
+\]
+Here the pairing in the product is the ordinary dot
+product. Thus corresponding flags have distance tending
+to zero by the frame metric. Their marginal laws are
+unchanged. By Theorem~\ref{th:clt} and
+\eqref{eq:threshold}, corresponding steps approach one
+another in rank. The finite operations defining $B$
+preserve this convergence.
+
+The two transformed copies of $A$ are consequently at
+distance at most $2\dR(A,B)+o(1)$, as the final permutation
+fixes the second one. Let $n$ tend to infinity and then
+approximate arbitrarily closely.
+\end{proof}
+
+In particular each event $E\in\tC$ is fixed by all the
+given symmetries. This is a pointwise statement in the
+probability algebra. It implies equality of conditional
+ranks before and after a symmetry, since one can test
+the two ranks on the same $E$.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the variance in the original space}\label{sec:emp}
+
+The random variance in Theorem~\ref{th:clt} was found
+in the distribution of separate copies. We now recover
+it in $\tC$. We use two counts because an individual
+step of a centered flag need not have a specified
+complement.
+
+\begin{theorem}\label{th:variance}
+For every $x\in\cC$ there is a unique nonnegative
+integrable function $V_x$ on $\tC$, up to null sets,
+such that the conditional law of $x$ is
+$\calN(0,V_x)$. In particular $\int V_x=\|x\|^2$.
+The events of $V_x$ are limits of subspaces obtained
+using sums and intersections on copies of $x$.
+\end{theorem}
+\begin{proof}
+Use a countable array of disjoint copies $x_i$ as in
+Theorem~\ref{th:clt}. Define
+\[
+       q(v)=\calN(0,v)([1,\infty)),\qquad v\ge0 .
+\]
+This is continuous and strictly increasing from $0$
+towards $1/2$. In the law of the array the empirical
+frequencies at $1$ and $-1$ converge almost surely to
+$q(V)$ and $1-q(V)$. This includes $V=0$.
+
+For a continuity point $t\in(0,1)$ of the law of
+$q(V)$ take the subspace $P_N$ for frequency at $1$
+strictly greater than $t$ in the first $N$ slots.
+This means the sum over all subsets of more than $Nt$
+slots of the intersections of the corresponding steps.
+Take $Q_N$ for frequency at $-1$ strictly greater than
+$1-t$. In the common distributive lattice these two
+events tend in probability to complementary events.
+Thus each sequence is Cauchy in $\dR$ and their limits
+are complementary. A finite permutation of sites affects
+only finitely many slots. Deleting those slots from
+the counts does not change either limit and makes the
+approximating events fixed by the permutation. Thus
+both limits are invariant.
+
+This constructs, on choosing countably many dense
+continuity points, the level events of a function $q_0$
+in $\tC$ with the distribution of $q(V)$. Indeed the
+events are nested, with the indicated ranks. Put
+$V_x=q^{-1}(q_0)$ almost everywhere. In the joint law of
+the array and $\tC$, the empirical limit at $1$ equals
+$q_0$ almost surely. For each of the countably many
+tests this follows from convergence in rank to its
+central event. Theorem~\ref{th:clt} now implies that
+for every fixed $a\in\R$ the empirical frequency at $a$
+converges almost surely to
+\begin{equation}\label{eq:q}
+                   q_a(V_x)=\calN(0,V_x)([a,\infty)).
+\end{equation}
+Indeed this identity, with $V_x$ read from the frequency
+at $1$, only concerns the array. It holds also at $a=0$
+by the strong law applied to the indicator.
+
+By Proposition~\ref{prop:angle} every copy has the
+same ranks as $x$ over any $E\in\tC$. Averaging the
+single-slot tests over the array and taking the limit
+therefore gives
+\[
+                 \rho(E\cap x_a)=\int_E q_a(V_x).
+\]
+This identifies the conditional law. The test at $1$
+proves uniqueness, also for different placements of
+the copies.
+\end{proof}
+
+Define the conditional pairing for every pair by
+\begin{equation}\label{eq:condpair}
+ C(x,y)=\tfrac12\big(V_{x\co y}-V_x-V_y\big).
+\end{equation}
+By the two-chain law this is the conditional integral
+of the product of the heights. In particular
+\begin{equation}\label{eq:root}
+ \int C(x,y)=\pair xy,\qquad
+ \|\sqrt{V_x}-\sqrt{V_y}\|_{L^2(\Omega)}\le d(x,y).
+\end{equation}
+Indeed on each conditional law the distance in second
+mean dominates the difference of the two norms.
+
+It follows that $V$ and $C$ are continuous with values
+in $L^1(\Omega)$. The pairing has the conditional
+superadditivity
+\begin{equation}\label{eq:csuper}
+ C(z,x\co y)\ \ge\ C(z,x)+C(z,y)
+                           \quad\text{almost everywhere}.
+\end{equation}
+Integrate over any $E\in\tC$ and apply \eqref{eq:super}
+over $E$. There the two-chain sums are the restrictions
+of the sums by \eqref{eq:central}. This proof needs no
+joint distribution of $x,y,z$.
+
+\begin{theorem}\label{th:law}
+For every finite compatible list $x_1,\ldots,x_l$ of
+centered points the conditional law is the centered
+normal law with covariance matrix $(C(x_i,x_j))_{ij}$.
+This includes singular matrices.
+
+Let $U$ be an event obtained by intersections and sums
+of steps of this list, or a rank limit of such events.
+For every $A\in\cM$ of arity $m$ on a disjoint block,
+and also for every invariant $A\in\cM$ of that arity,
+\begin{equation}\label{eq:against}
+                    r_{A\cap U^m}=r_A\,r_U .
+\end{equation}
+In particular the conditional laws on disjoint
+compatible lists are independent.
+\end{theorem}
+
+\begin{proof}
+For each nonnegative rational vector $b$, the height
+$\sum b_i X_i$ is the height of the corresponding
+centered sum. Its conditional variance is
+$\sum b_i b_j C(x_i,x_j)$ by the joint law. By
+Theorem~\ref{th:variance} it is conditionally normal.
+On a common set of full measure the marginal laws
+are normal and these identities hold for all such $b$.
+The joint moment generating function is entire by
+Hölder's inequality and the normal marginals. It agrees
+with the Gaussian expression on a dense subset of the
+positive orthant. Continuity and analytic continuation
+give equality everywhere.
+
+First prove \eqref{eq:against} for a single step $x_a$.
+We may make countably many disjoint copies of $x$ while
+keeping $A$ fixed, with each pair consisting of $A$ and
+one copy having the original ranks over every $E\in\tC$.
+For disjoint blocks first relabel both blocks by one
+injection leaving infinitely many spare sites of each
+alphabet size. Make the other copies by further injections
+fixing the block of $A$. For invariant $A$ use arbitrary
+disjoint injections. Proposition~\ref{prop:angle} and the
+construction of the relabellings justify these operations.
+
+In $W^m$ take the repeated flags of the array and the
+single flag $1_A$. They are compatible by
+Theorem~\ref{th:zero}. Their joint measure, also with
+the central events repeated, has mass $m$. On forgetting
+$1_A$ it is $m$ times the array law with its central
+events. The empirical frequency at $a$ tends to
+$q_a(V_x)$ in this measure. Integrating on $1_A=1$
+and on the event $E$ therefore gives
+\[
+        \rho(E^m\cap A\cap(x_a)^m)
+                         =\int_E r_A\, q_a(V_x),
+\]
+as claimed.
+
+Now the repeated compatible list itself admits $1_A$
+by Theorem~\ref{th:zero}. Restrict its conditional
+measure to $1_A=1$. The mass is $r_A$, and every
+nonnegative rational linear combination has the
+same marginal as on the original list multiplied by
+$r_A$, by the single-step case. For $r_A>0$ divide by
+this mass and use the analytic argument above. This
+gives the joint measure, with the case $r_A=0$ immediate.
+It proves \eqref{eq:against} for lattice events. The
+assertion passes to limits by \eqref{eq:rn} and
+contractivity in rank. Taking $A$ to be an event on
+another compatible list gives independence by testing
+rectangles and then by induction on the number of blocks.
+\end{proof}
+
+\begin{corollary}\label{cor:exact}
+For each $U$ as in Theorem~\ref{th:law}, on equations
+in a disjoint block the operation
+$A\mapsto A\cap U^m$ commutes with finite sums,
+intersections, products, images and inverse images
+by scalar matrices. The target unit is $U$.
+The same is true on invariant equations.
+\end{corollary}
+\begin{proof}
+There is inclusion for images, and rank-nullity for
+the restricted map gives equality by \eqref{eq:against}
+on the source, kernel and image. Products, intersections
+and inverse images are immediate, and sums are images
+of products.
+\end{proof}
+
+A caution concerning \eqref{eq:against} is useful.
+For arbitrary two systems of equations on disjoint
+blocks the intersection can have excess rank. Neither
+the trace argument nor the use of frequencies proves
+that all equations are compatible events of centered
+lists. See
+\ivref{6}{\emph{Invariant subspaces and arithmetic tensor
+products}, Theorems 2 and 6} for the general criterion.
+
+\Needspace{8\baselineskip}
+\ntitle{Dilation and entropy}\label{sec:scale}
+
+\begin{proposition}\label{prop:dilate}
+For $c>0$ and $x,y\in\cC$ one has
+\[
+           V_{D_c x}=V_x,\qquad
+           C(D_c x,D_c y)=C(x,y).
+\]
+\end{proposition}
+\begin{proof}
+For $a,b>0$, $a^2+b^2=1$, the rotation formula
+\eqref{eq:rotation}, Proposition~\ref{prop:angle} and
+conditional independence give
+\begin{equation}\label{eq:bary}
+          V_x=a^2 V_{D_a x}+b^2 V_{D_b x}.
+\end{equation}
+For $x$ generated, replace it by $D_{e^s}x$. Apply the
+strictly convex function $v\mapsto e^{-v}$ and integrate
+over $\Omega$. This gives
+\[
+     f(s)\le a^2 f(s+\log a)+b^2 f(s+\log b),\qquad
+     f(s)=\int\exp(-V_{D_{\exp s}x}).
+\]
+The continuous function $f$ is periodic by
+\eqref{eq:period}. Integration over a period gives
+equality, hence equality at every $s$. Strict convexity
+now yields equality of the two variances on the right
+of \eqref{eq:bary}, also at each translated argument.
+Take $s=-\log b$ and note that $a/b$ ranges over all
+positive numbers. Extend by \eqref{eq:root}. The pairing
+follows by \eqref{eq:condpair} since $D_c$ preserves
+midpoints and nonnegative multiples.
+\end{proof}
+
+Define the common scale by
+\begin{equation}\label{eq:lambda}
+       \Lambda=\frac{V_{I(E_2)}}{\log2},
+       \qquad E_2\ \text{a fair bit}.
+\end{equation}
+All uniform bits are related by local permutations,
+so this is well-defined and $\int\Lambda=1$.
+
+We record a useful convention concerning dependence on
+variables. A flag \emph{depends on} a local variable $Z$
+if it is fixed by all local permutations preserving $Z$.
+Any such flag in $\cC$ can be placed in any sufficiently
+large block containing the sites of $Z$ and infinitely
+many spare sites of each size. Indeed an injection into
+this block fixing the sites of $Z$ fixes the flag. On
+finite approximations the injection can be extended to
+finite permutations fixing those sites. Further, any
+finite list of local variables with the same joint law
+as another is taken to it by a local permutation. On a
+common finite set of sites the corresponding fibres
+have the same cardinality. Independent tuples can be
+realized on disjoint blocks using their rational
+probabilities. Thus the statements of independence
+also apply to families of dependent flags on independent
+variables, provided the flags transform together with
+their variables.
+
+\begin{theorem}\label{th:entropy}
+For every local variable $Z$ and every pair of
+coefficients in the same frame,
+\begin{align}
+ V_{I(Z)}&=\Lambda H(Z),\label{eq:ic}\\
+ C(F_g(\xi),F_g(\eta))
+      &=\Lambda\sum_i \xi_i\eta_i\log q_i. \label{eq:cc}
+\end{align}
+Here $q_i$ is the alphabet size at site $i$.
+\end{theorem}
+\begin{proof}
+Take $h=H(Z)>0$. For $l$ independent copies $Z^l$,
+Theorem~\ref{th:law} and information additivity give
+$V_{I(Z^l)}=l V_{I(Z)}$. For a uniform word $B_l$
+of $b_l=\lfloor lh/\log 2\rfloor$ bits one likewise
+has $V_{I(B_l)}=b_l\Lambda\log2$.
+We will couple these variables so that
+\begin{equation}\label{eq:couple}
+                H(B_l|Z^l)+H(Z^l|B_l)=o(l).
+\end{equation}
+
+Partition the unit interval into intervals of lengths
+given by the word probabilities of $Z^l$. Read also the
+$2^{b_l}$ equal intervals for $B_l$. All endpoints are
+rational, so this coupling can be made on a finite
+uniform alphabet. A word of probability $u>0$ meets
+at most $2+2^{b_l}u$ bit intervals of positive overlap.
+Hence
+\[
+       H(B_l|Z^l)\le\log 3+
+              \E\big(b_l\log 2+\log u(Z^l)\big)_+ = o(l).
+\]
+Indeed $-\log u(Z^l)$ has mean $lh$ and variance $O(l)$
+by independence and finite support. The other entropy
+differs by $lh-b_l\log2$, proving \eqref{eq:couple}.
+By \eqref{eq:entropy} and the triangle inequality through
+$I(Z^l,B_l)$,
+\[
+  \left\|\sqrt{l V_{I(Z)}}-\sqrt{b_l\Lambda\log2}\right\|_2
+                     \le d(I(Z^l),I(B_l))=o(\sqrt l).
+\]
+Here we used \eqref{eq:root} and invariance under the
+permutations realizing this coupling. Divide by $\sqrt l$
+to obtain \eqref{eq:ic}. For $h=0$ it follows by zero
+norm.
+
+For \eqref{eq:cc}, signed coordinates in the same frame
+are compatible. For example their cone of combinations
+is flat by the isometry of that frame.
+Opposite coordinates sum to zero. Distinct coordinates
+are conditionally independent before applying $g$,
+and the frame permutation fixes the central events.
+Bilinearity in this joint law gives the result.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Decomposition into models}\label{sec:field}
+
+Let $\tC_0$ be the completed probability algebra
+generated by all the functions $V_x$. By
+\eqref{eq:root} a countable dense set of $x$ suffices.
+We use two choices of conditioning. The smaller one gives
+the least information needed for Gaussian laws. The
+larger one exhausts the invariant direct decompositions
+of the generated module.
+
+\begin{theorem}\label{th:field}
+Take $\tC_0\subset\tB\subset\tC$ a closed probability
+subalgebra, realized on a standard probability space.
+Then $\cM$ is the system of measurable sections, modulo
+null sets, of a field of rank modules over $\tB$.
+Ranks integrate, and the linear operations, symmetries
+and Harder--Narasimhan fibres act pointwise.
+\begin{enumerate}
+\item On $\Lambda>0$ the profile flags divided by
+$\sqrt{\Lambda}$ give a Gaussian model in each fibre
+outside a null set. All centered flags in each such
+model have centered normal laws. Every compatible
+finite list has its centered multivariate normal law.
+The original profiles are kept with their actual
+factor $\sqrt\Lambda$ when computing sections.
+\item On $\Lambda=0$ the system in each fibre consists
+just of scalar subspaces. All centered flags there
+are zero.
+\item Among closed subalgebras of $\tC$, the least
+one for which all the original centered flags have
+conditionally centered normal laws is $\tC_0$.
+With $\tB=\tC$, almost every fibre has no nontrivial
+invariant complementary pair in one position.
+\end{enumerate}
+In particular the statement concerns the actual equations
+in $\cM$, including equations involving incompatible
+flags. It makes no claim that an added subspace in a
+larger module splits over the same algebra.
+\end{theorem}
+
+\begin{proof}
+\emph{The modules.}
+Use \eqref{eq:rn} on $\tB$ in this proof, writing
+$r_A^\tB$ for the derivative. Choose in all arities
+countable dense families of finite expressions closed
+under the scalar operations. Start with rational
+coefficients and heights for the profiles and allow
+a countable dense set of rotation angles, and all
+local permutations. Enlarge the families countably
+in what follows when required.
+
+At a parameter $\omega$, take the derivative values
+as ranks. Use the criterion
+\[
+        PA\subset B\quad\Longleftrightarrow\quad
+         r_{PA+B}^\tB(\omega)-r_B^\tB(\omega)=0 .
+\]
+This handles inclusions that hold only in the fibre.
+The universal properties of $PA+B$ and $A\cap P^{-1}B$
+hold with this convention. For example the gap for
+$S(PA+B)\subset Y$ lies between the maximum and sum
+of the gaps for $SPA\subset Y$ and $SB\subset Y$.
+The gap for $SX\subset A\cap P^{-1}B$ is bounded
+likewise by the gaps for $SX\subset A$ and $PSX\subset B$.
+These inequalities hold on every central part and hence
+for the derivatives. The gap for a composite is at most
+the sum of the two gaps, by restricting the source
+first to the points landing in the intermediate space.
+The rules for linear combinations follow in the same
+way. Rank-nullity and normalization hold by testing on
+every part. There are only countably many identities
+and inequalities.
+
+Pass to the quotient by distance zero and complete.
+The subspace operations extend by the rank estimates
+of Section~\ref{sec:rank}. This is the construction by
+\swat{\rmod/Premodule}{88-L136}{relative images and inverse images},
+\swat{\rmod/Completion}{74-L182}{completion} and the
+\swat{\rmod/Points}{314-L377}{representation by subspaces}.
+It yields rank modules on a single set of full measure.
+
+\emph{Sections.}
+A section is measurable when its distances from the
+chosen countable family in its arity are measurable.
+Equip sections with the integral of the rank distance.
+The map on our countable system is an isometry and so
+extends to $\cM$. The section space is complete by the
+almost everywhere convergence of a subsequence with
+summable successive distances. The map is onto. Indeed,
+for $E\in\tB$ the section of $E$ is full there and zero
+off $E$ by its derivative. Here and below ranks and
+distances of limits are the required derivatives, by
+$L^1$ continuity. By \eqref{eq:central} we can therefore
+glue any finite number of the chosen sections piecewise
+in $\cM$. These approximate every measurable section.
+Choose the first approximant within a prescribed error
+at each parameter and truncate the countable partition,
+using boundedness of the ranks.
+
+Filtrations in this system are likewise square-integrable
+measurable sections of filtrations, with the squared
+distance integrated. First take bounded finite flags
+with rational jumps. Their pairings and distances
+have this property by the grid formula. For a general
+flag take the steps at rational heights and enforce
+left continuity in the fibres by limits from below.
+The rank limits at rational heights and at the two
+ends hold almost everywhere by monotonicity and equality
+of the integrals. The second moments integrate by
+truncation. For each further real height the left
+limit represents the given step. Conversely, measurable
+flags with square-integrable norms give sections by
+taking their rational steps. This description also
+follows by truncating and rounding their heights.
+It avoids choosing exceptional sets separately for
+uncountably many heights of a flag.
+
+\emph{The fibre operation.}
+On bounded integer grids Lemma~\ref{lem:sat} uses exactly
+the operations preserved by the construction. Use
+\eqref{eq:frob} on the common sequence there and in
+every fibre. The stated Lipschitz estimate proves the
+pointwise assertion for all square-integrable sections,
+since the rounding and truncation converge in integrated
+squared distance as well as almost everywhere. In
+particular no limit in the position of an old mark is
+taken.
+
+\emph{Profiles and symmetries.}
+A countable family of profiles in each frame, dense
+in the real coefficients on each finite support, has
+the laws from Theorem~\ref{th:variance} and the metric
+from \eqref{eq:cc} in the fibres. Indeed those
+conditional laws already depend only on $\tC_0$.
+The frame metric in a fibre is the Euclidean metric
+of Section~\ref{sec:model} multiplied by $\sqrt\Lambda$.
+Extend to all coefficients by continuity in this metric.
+The sections are the given profiles, by integrated
+squared distance and $\int\Lambda=1$. The frame law
+\eqref{eq:frame}, homogeneity and normal marginals
+continue to hold in each fibre. Equal descriptions of
+a profile give equal flags simultaneously. For each
+pair of frames and finite supports take a countable
+dense subset of the set of coefficient pairs giving
+the same partitions. Include those profiles in the
+countable family and use metric continuity along the
+subset. This argument uses separability of subsets of
+finite-dimensional parameter spaces.
+
+All transformations in the countable set of generators
+chosen above act by isometries on the countable
+expressions, by Proposition~\ref{prop:angle}. For an
+arbitrary angle, approximate by these angles.
+On a fixed framed profile the image has a fixed
+doubled frame and coefficients continuous in the
+angle. Its steps therefore converge in rank in the
+fibre by \eqref{eq:threshold} and normality when the
+variance is positive. When the variance is zero,
+every image is the zero flag with the same closed steps.
+
+It follows that the images of each finite expression
+converge, defining an isometry on the dense system
+in all arities and then on its completion. Equivariance
+on profiles follows in the filtration metric. For
+the countable generators themselves, equivariance
+extends from the dense coefficients because the
+transformed coefficients depend continuously on the
+given ones in a fixed frame. Relations between words
+in the transformations now follow from their action
+on profiles, which generate all the modules. This is
+precisely the monoid of transformations of profiles in
+\swat{Model/Gaussian/Profile/Copies}{293-L325}{the source}.
+On sections we recover the actual action by the same
+approximation, using bounded convergence in rank
+on steps. Thus the statements with continuous parameters
+do not involve an uncountable intersection of sets of
+full measure.
+
+\emph{Normalization.}
+If $\Lambda=0$, all profile steps are full or zero.
+A system generated by these contains just scalar
+spaces because their rank distances are integers.
+If $\Lambda>0$ the division in the theorem gives
+the required bit norm. The cone of centered points
+is unchanged by this replacement of the initial
+profiles, since both sets of generators are obtained
+by positive multiples from each other. In particular
+this argument does not move a scalar through an
+arbitrary Harder--Narasimhan operation.
+
+Choose the countable expressions in the original
+profiles with rational coefficients and rational
+multiples, using unmarked fibres. Outside one null
+set each has its prescribed centered normal law by
+Theorem~\ref{th:variance} and the fibre calculation.
+In each fibre these expressions are dense in the
+centered cone by continuity. The conclusion follows
+for all its points by \eqref{eq:threshold} and
+convergence of norms. For any compatible list use
+nonnegative linear combinations as in the proof of
+Theorem~\ref{th:law}.
+
+\emph{The two extremal choices of algebra.}
+If a smaller conditioning gives centered normal laws
+for a flag $x$, the conditional second moment there
+is the conditional expectation of $V_x$. Comparing
+characteristic functions at $\sqrt2$ gives equality in
+conditional Jensen for $\exp(-V_x)$. Thus $V_x$ is
+already measurable there. This proves minimality.
+
+For the last assertion take $\tB=\tC$. A nontrivial
+invariant complementary pair in a fibre can be chosen
+measurably on the set where it exists, up to completion
+of the measure. Here are details of this use of the
+measurable selection theorem. Represent both members by
+sequences of indices of the dense expressions with
+successive distances at most $2^{-j}$ at stage $j$.
+The conditions that their limits have intersection
+zero, sum full, both ranks positive, and are fixed by
+all finite site permutations are Borel conditions on
+the parameter and the two sequences, using Borel
+versions of the countably many distances and operations.
+The projection is analytic, and the Jankov--von Neumann
+selection theorem gives a universally measurable choice
+there. Fill in the trivial pair elsewhere. If the
+projection had positive probability, gluing would now
+give an invariant complementary pair in $\cM$ with
+conditional rank strictly between zero and one on a
+set of positive measure. But by definition its members
+belong to $\tC$, where their own conditional ranks are
+indicators. This proves the assertion.
+\end{proof}
+
+\paragraph{Example of genuine mixing.}
+Take the product of two copies of any Gaussian model,
+with rank the average of their ranks. Use zero
+profiles in the first copy and multiply the original
+profiles by $\sqrt2$ in the second. Act componentwise.
+The bit norm and all the axioms are preserved. The
+first component contributes at least half the mass at
+$\Lambda=0$. In particular the normalization by a
+single second moment in the definition does not force
+an unmixed law.
+
+\Needspace{8\baselineskip}
+\ntitle{Models with exact products of equations}\label{sec:pure}
+
+There is a second operation, which costs some of the
+ranks of equations but preserves the entire centered
+cone. We give the precise distinction. For $A\subset W^m$,
+$B\subset W^n$ on disjoint blocks put
+\[
+        A\smprod B=\{z\in W^{m\times n}:
+          z_{\bullet j}\in A,\ z_{i\bullet}\in B
+                                  \text{ for every }i,j\}.
+\]
+Suppose first that every centered flag is already
+normally distributed, so every $V_x$ is constant.
+Indeed, normality and \eqref{eq:root} for the norm,
+or the Jensen argument of Theorem~\ref{th:field},
+give this constancy. This hypothesis holds inside each
+nonzero normalized fibre of that theorem.
+
+\begin{theorem}\label{th:product}
+In this case there is a probability law of Gaussian
+models with
+\[
+           \rho(A\smprod B)=\rho A\cdot\rho B
+\]
+for all equations on disjoint blocks, in all arities.
+Every model in its support has a surjective isometry
+from the given centered cone, preserving the profiles,
+the action, the Harder--Narasimhan fibres, compatibility
+and every compatible joint law.
+
+For any matrix $M$ of polynomials in the specified
+profile projections let $\Delta(M)$ denote its rank
+minus its mean rank in this law. Then $\Delta(M)\ge0$.
+For a system with $m$ free positions $u$ and auxiliary
+positions $v$ given by
+\[
+                         D u+F v=0
+\]
+the rank of its projection onto $u$, minus the mean
+of the corresponding ranks, is
+$\Delta(F)-\Delta([D\ F])$.
+
+All the losses $\Delta(M)$ vanish if and only if every
+invariant subspace in one position has an invariant
+complement. In particular, if there are no proper
+nonzero invariant subspaces in one position, the
+given model itself has the product law.
+\end{theorem}
+
+\begin{proof}
+Use the countable set of profile projections with
+rational coefficients and rational heights in every
+frame. These generate $\cM$. Their graphs are specified
+by the complementary pairs of Section~\ref{sec:events},
+and conversely the profile steps are the images. They
+commute on disjoint blocks.
+
+We apply
+\ivref{13}{\emph{Invariant subspaces and arithmetic tensor
+products}, Theorems 11 and 13}. We recall the construction
+to make clear what must be verified. For each finite
+chain of invariant subspaces in one position, use the
+normalized matrix ranks on each successive quotient
+with probability the rank of the quotient. Refining a
+chain decreases the average of each matrix rank, since
+the images on the successive quotients lie in the
+corresponding quotients of the filtered image. Two
+chains have refinements with the same list of quotients
+by the modular law. Maximizing the integrals of all
+exponentials of negative nonnegative-integer linear
+combinations of the ranks gives a unique limiting law.
+The cited theorems identify its support as systems with
+no proper nonzero invariant subspaces in one position,
+give the product law there and the criterion for all
+matrix ranks to survive. Ranks of every finite equation
+are continuous in those matrix ranks. For the displayed
+projection the formula is $m-\rk[D\ F]+\rk F$ by
+rank-nullity. We have to check the Gaussian model
+structure and the preservation of the centered cone
+for these particular operators.
+
+\emph{Actual intervals.}
+For invariant $B\subset T$ put $J=T/B$ of positive
+rank. Every profile projection acts on $J$. Every
+symmetry fixes the endpoints by Proposition~\ref{prop:angle},
+so acts on the subquotient and preserves its system
+generated by the induced profile projections. Indeed
+the transformed profile projections are included by
+rank limits. Restrict centered flags to $T$ and take
+their images in $J$. By Theorem~\ref{th:zero} this takes
+each compatible list to a compatible list with its
+cone operations. By \eqref{eq:against} all its joint
+ranks are multiplied before normalization by
+$\rho T-\rho B$, since the original conditional joint
+law is constant. In particular the operation is
+isometric after normalization, and preserves the
+profiles with their bit normalization. Theorem~\ref{th:zero}
+gives the identical fibre calculations for arbitrary
+lists. Hence every resulting flag lies in the generated
+system on $J$ and these images exhaust its centered
+cone. The two-chain distances and sums show that
+compatibility is also reflected. Indeed a list is
+compatible exactly when its closure under nonnegative
+multiples and cone sums is flat, by Section~\ref{sec:rank}.
+
+\emph{Limits of intervals.}
+Take a sequence of the intervals converging in the
+countable matrix ranks to any point of the support.
+On profile steps the ranks, same-frame distances
+and laws just proved are fixed. In particular jumps at
+any height of a nonzero profile have mass zero. The
+profile flags in the limit are given by the ordered
+rational steps and left limits. Their laws and all
+two-chain laws follow on the rational grid, then by
+limits. The ranks of finite systems using real profile
+coefficients and real heights pass to the limit as
+well. Indeed approximation in the frame and
+\eqref{eq:threshold} give a uniform error on every
+interval at a nonzero profile. A zero profile uses only
+full and zero steps.
+
+Each symmetry acts isometrically on finite expressions
+in these steps by passing the distances to the limit.
+The monoid law and all profile identities pass as
+well, using two-chain grids to compute sums. Thus
+these are genuine Gaussian models. We detail why
+the same passage works on the larger centered cone.
+
+Take any finite expression for a generated point.
+Inductively its steps can be approximated in rank by
+finite expressions, uniformly on the sequence and
+its limit, and its flag has the same normal law
+there. For a fibre operation, first truncate and
+round the inputs as in Section~\ref{sec:sections}.
+The output errors in distance tend to zero uniformly
+since the input laws are fixed. At a fixed grid the
+finitely many output steps use finite equations on
+the input steps, so give converging joint ranks by
+induction. Approximating in distance therefore gives
+convergence in law of the actual outputs by
+\eqref{eq:threshold}. For clarity, at any real threshold
+one can bound the two tail errors by twice the squared
+distance tolerance divided by the squared offset
+using shifted tests on the common finite grid. First
+let the tolerance tend to zero and then take offsets
+to zero at continuity heights of the fixed law.
+Hence the law in the limit is the same. If its variance
+is positive, \eqref{eq:threshold} now gives the claimed
+uniform approximation for all output steps. If zero,
+the flag is zero throughout. Multiples are immediate.
+The same reasoning applies to a fibre at an old mark.
+It uses only fixed marked points at a time.
+
+Thus every two-chain law on generated flags passes to
+the limit. Distances are preserved since their marginal
+second moments have fixed tails. The isometry on the
+generated points extends onto the centered cone by
+completion and intertwines the indicated operations
+by continuity. The matrices in the statement may also
+use any fixed finite list of real profile parameters,
+by the uniform approximation above. For this last
+passage note that the operator rank of a difference of
+two projections is at most the sum of the rank distances
+of their images and of their kernels. They agree on the
+sum of the two intersections. Rank errors of polynomials
+are then bounded by summing errors of their factors.
+\end{proof}
+
+In particular this procedure changes no centered
+measurement, even when its construction uses several
+successive old marks. It does not identify a chosen
+system of auxiliary equations with every other
+presentation of the same original subspace after taking
+successive quotients. The formula for the difference
+of ranks in Theorem~\ref{th:product} refers to the given
+presentation.
+
+\Needspace{8\baselineskip}
+\ntitle{Conditioning on a variable}\label{sec:proj}
+
+The projection defining $I(Z)$ in Section~\ref{sec:model}
+involves a minimization. We describe why it and similar
+maps are retained. For a subgroup $G$ of the local
+permutation group, let $\pi_G x$ be the nearest flag
+to $x$ among the $G$-fixed flags. For the stabilizer
+of a variable $Z$ write $\pi_Z$.
+
+\begin{proposition}\label{prop:proj}
+Every $\pi_G$ preserves the centered cone. It acts
+pointwise in Theorem~\ref{th:field}, and is intertwined
+by the isometries of Theorem~\ref{th:product}. In
+particular $I(Z)$ in a fibre with $\Lambda>0$ is
+$\sqrt\Lambda$ times the information point of the
+normalized model.
+\end{proposition}
+\begin{proof}
+The group is a countable union of increasing finite
+subgroups $G_j$, by restricting the sites allowed to
+move. For $G_j$ take the barycentre of the orbit, the
+minimizer of the average squared distance to its points.
+The minimizer is fixed by uniqueness, hence equals
+the projection, and lies in the closed convex hull of
+the orbit by metric projection onto that hull. This
+also explains why computing in a larger ambient cone
+gives the same point.
+
+The barycentre acts pointwise. Indeed in each fibre
+the infimum can be taken on a countable dense set of
+measurable flags, for example finite rational flags
+from the generating expressions. For the latter one
+may impose nesting by successive intersections on a
+finite grid. Choose measurable approximants to the
+infimum by taking the first within each tolerance.
+The squared distance to the minimizer is bounded by
+the excess objective by the squared geodesic inequality.
+Thus the minimizers are measurable, and square integrable
+by projection towards a set containing zero. They
+minimize also the integrated objective.
+
+The fixed sets decrease. For the projections $x_j$,
+$i\le j$ implies
+$d(x_i,x_j)^2\le d(x,x_j)^2-d(x,x_i)^2$. Hence they
+converge to $\pi_G x$. The same convergence holds
+in each fibre, and in integrated squared distance by
+the norm bound. The isometries in Theorem~\ref{th:product}
+preserve these minimizations on the centered cone.
+Finally projection onto a fixed subcone commutes with
+positive scaling. Apply the result to the block
+generating $I(Z)$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Information in an arbitrary pair of variables}\label{sec:pair}
+
+We can now compare two readings even when their joint
+alphabet has no group structure respecting the two
+variables. In a Gaussian model with the bit normalization
+write
+\[
+  a(X,Y)=\pair{I(X)}{I(Y)},\quad
+  h=H(X),\quad k'=H(Y),\quad t=H(X,Y),\quad i=h+k'-t .
+\]
+Thus $i$ is the Shannon mutual information. The notation
+$k'$ avoids ambiguity with the coefficient field.
+The pairing depends only on the joint law, by permutation
+invariance. For a list of independent pairs, the
+pairing between the two whole lists is the sum of
+the separate pairings, by \eqref{eq:component}.
+
+\begin{theorem}\label{th:information}
+For local variables with $t>0$,
+\begin{equation}\label{eq:i}
+   \frac{h k'-\sqrt{h k'(t-h)(t-k')}}{t}
+                   \ \le\ a(X,Y)\ \le\ i .
+\end{equation}
+The lower bound is at least $i(h+k')/(2t)$.
+When $t=0$ the pairing is zero. For any third local
+variable $Z$ with $X$ and $Z$ conditionally independent
+given $Y$,
+\[
+      a(X,Z)\le a(X,(Y,Z))=a(X,Y).
+\]
+In particular $a(X,Y)=i$ when one variable determines
+the other, or when they are conditionally independent
+given a common deterministic function.
+
+The bounds in \eqref{eq:i}, multiplied by $\Lambda$,
+also bound $C(I(X),I(Y))$ almost everywhere. Equality
+in the nested and common-function cases holds there
+with the same multiplier.
+\end{theorem}
+
+We give details of the coding used in the proof. Only
+finite rational probabilities are required.
+
+\begin{lemma}\label{lem:bin}
+Take $l$ independent copies of $(Y,Z)$, denoted $Y^l,Z^l$.
+There exists a uniform local variable $U$ independent
+of $Y^l$ with
+\[
+   H(U)=l H(Z|Y)+o(l),\qquad H(U|Z^l)=o(l).
+\]
+Its construction may use only $(Y^l,Z^l)$ and fresh
+independent randomness. In particular
+$H(Z^l|Y^l,U)=o(l)$.
+\end{lemma}
+\begin{proof}
+For zero conditional entropy take $U$ constant.
+Otherwise put $h_0=H(Z|Y)>0$, $\delta=l^{-1/4}$, and
+$M=\lfloor\exp(l(h_0-2\delta))\rfloor$ for large $l$.
+Independently assign each word $z$ one of $M$ bins
+uniformly. For fixed $y$ discard conditional probabilities
+$u_z=\Prob(Z^l=z\mid Y^l=y)$ larger than
+$b=\exp(-l(h_0-\delta))$. The discarded probability
+averaged over $y$ tends to zero by Chebyshev applied
+to the sum of the $l$ conditional log probabilities.
+
+In one bin the retained mass has variance at most
+$\sum_{\rm retained} u_z^2/M\le b/M$. The expected
+sum over bins of absolute deviations from the retained
+mean is at most $\sqrt{Mb}$. Restoring the discarded
+mass costs at most twice its total in comparison with
+the uniform law. Thus some fixed assignment $f$ gives
+average conditional total variation tending to zero.
+
+Couple $f(Z^l)$ at each $y$ with a uniform bin $U$
+matching except with this total variation probability.
+One can keep the smaller of the two masses in each
+bin and couple the two residual laws by a product
+after normalization. The kernel can be taken rational
+and realized with independent fresh symbols. Thus
+\[
+  H(U|Z^l)\le\log 2+\Prob(U\ne f(Z^l))\log M=o(l)
+\]
+by recording a mismatch bit and then the bin if needed.
+The last assertion follows by computing $H(Z^l,U|Y^l)$
+in the two orders.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:information}]
+First, for every local $Y$,
+\begin{equation}\label{eq:massbound}
+                   0\le a(X,Y)\le H(X).
+\end{equation}
+For $Y$ uniform these are the
+\swat{\swfam/Info}{160-L183}{positivity} and
+\swat{\swfam/OppositeInfo}{151-L158}{opposite information}
+inequalities with $I(X)$ depending on $X$. To remove
+uniformity, apply Lemma~\ref{lem:bin} to $Y^l$ with
+constant side information. Then $I(Y^l)$ is within
+$o(\sqrt l)$ of the resulting uniform information point
+by \eqref{eq:entropy} in both directions. The pairing
+error against $I(X^l)$ is $o(l)$ by the Lipschitz bound
+for pairing with a fixed vector, of constant its norm.
+This bound follows from the triangle inequality for
+angles in a metric cone. Divide by $l$.
+
+For a function $Z$ of $X$ the
+\swat{\swfam/Info}{138-L152}{nested information inequality}
+gives $a(Z,X)\ge H(Z)$, hence equality. In particular
+the pairing of the joint variable with either constituent
+is its entropy. Pair $I(X,Y)$ with
+$uI(X)\co vI(Y)$, $u,v\ge0$. By \eqref{eq:super}
+and Cauchy--Schwarz,
+\[
+     (uh+vk')^2\le t\,(u^2 h+2uv\,a(X,Y)+v^2 k').
+\]
+
+For $u,v>0$ minimizing the rearranged right side over
+$u/v$ gives the left side of \eqref{eq:i}. Using
+$u=v=1$ gives the stated weaker bound.
+
+For the upper bound apply Lemma~\ref{lem:bin} to
+$X^l$ given $Y^l$. Since $H(U|X^l)=o(l)$,
+$I(X^l,U)$ is within $o(\sqrt l)$ of $I(X^l)$ by
+\eqref{eq:entropy}. The nested case gives
+$a(X^l,U)=H(U)+o(l)$. By independence, superadditivity
+and \eqref{eq:massbound},
+\[
+    l a(X,Y)+a(X^l,U)
+            \le a(X^l,(Y^l,U))\le l H(X).
+\]
+Divide by $l$ and pass to the limit.
+
+More generally, by the lemma $I(Y^l,Z^l)$ is within
+$o(\sqrt l)$ of $I(Y^l)\co I(U)$ for the description
+$U$ of $Z^l$ given $Y^l$. Both conditional entropies
+between the tuples are $o(l)$. Pairing with $I(X^l)$,
+superadditivity and \eqref{eq:massbound} give
+$a(X,(Y,Z))\ge a(X,Y)$. Interchange $Y,Z$ for the
+other inequality. If $X$ and $Z$ are independent
+given $Y$, then $U$ is independent of the pair
+$(X^l,Y^l)$ by its construction, since its conditional
+law given $Y^l$ is uniform. By \eqref{eq:component}
+the pairing with $I(Y^l)\co I(U)$ is exactly the pairing
+with $I(Y^l)$. This proves the claimed equality.
+
+For a common function $D$ giving conditional independence,
+this reduces the pairing to $a(X,D)=H(D)=i$.
+The conditional assertions follow by applying the
+same proof to the normalized models of
+Theorem~\ref{th:field}, using Proposition~\ref{prop:proj}
+and zero flags on the remaining part.
+\end{proof}
+
+\begin{proposition}\label{prop:common}
+For a common function $D$ of $X$ and of $Y$, let
+$(X_d,Y_d)$ have their conditional law given $D=d$,
+where $p_d=\Prob(D=d)>0$. Then
+\[
+           a(X,Y)=H(D)+\sum_d p_d\,a(X_d,Y_d).
+\]
+\end{proposition}
+\begin{proof}
+Along with $D^l$ take independent lists of $l$ pairs
+of each conditional law. For type $d$ use the first
+$N_d$ pairs in its list in the positions with $D=d$,
+where $N_d$ is the count in $D^l$. This realizes the
+required joint law. For the $X$ reading keep $D^l$
+and the initial $\lfloor lp_d\rfloor$ entries of
+each conditional $X$ list instead. In either direction,
+given the other reading, the missing entries have
+entropy at most $\log|\ran X|$ times
+$\sum_d\E|N_d-\lfloor lp_d\rfloor|=O(\sqrt l)$,
+since $D^l$ determines the ordering. Do the same for
+the $Y$ reading. The distances change by $o(\sqrt l)$
+and the pairing by $o(l)$. Now the common labels and
+the lists are independent blocks, so their pairings
+add. Divide by $l$.
+\end{proof}
+
+\paragraph{Finite groups.}
+Let $G$ be a finite group and take the two cosets
+$X=gH$, $Y=gL$ for uniform $g\in G$. If $HL=LH$ the
+common function $gHL$ makes them independent, since
+within any such coset each $H$-coset and $L$-coset meet
+in $|H\cap L|$ elements. Their pairing is then exactly
+$\log [G:HL]$. In particular this covers every pair
+of homomorphisms out of a finite group. For general
+subgroups Theorem~\ref{th:information} applies with
+$t=\log [G:H\cap L]$.
+
+There is a converse reduction of the general pairing
+problem to finite groups, without requiring the two
+subgroups to permute. In $l$ repetitions let $D$ be
+the empirical counts of pairs of symbols. Appending
+$D$ to both words costs $O(\log l)$ in entropy and
+changes their pairing by $o(l)$. Conditional on $D$
+the pairs of words are uniformly distributed on one
+orbit of the symmetric group on $l$ letters. They are
+two cosets as above, with stabilizers of the two words.
+Thus Proposition~\ref{prop:common} reduces the pairing
+per copy to the average of these group pairings per
+copy with error tending to zero. The same holds for
+mutual information by its entropy formula.
+
+\paragraph{Where a possible difference lies.}
+For a uniform joint alphabet $T=(X,Y)$ suppose both
+marginals are uniform. In a frame representing $T$
+let $J$ be the opposite of $I(T)$ in that frame. Put
+\[
+            u=I(X)\co J,\qquad v=I(Y)\co J .
+\]
+They are negative profile flags, forgetting the
+respective conditional symbols in a uniform
+presentation of each partition of $T$. Then
+\[
+                        \pair uv=a(X,Y)-i.
+\]
+Indeed both information points are split by
+$I(T),J$ by the
+\swat{\swfam/OppositeInfo}{159-L172}{splitting law}.
+The flat generated by $I(X),I(Y)$ admits $I(T)$ and
+$J$ together. To see it, equality with opposite signs
+holds on all its nonnegative sums by
+\eqref{eq:super} and opposition. Thus the pairing with
+each is additive there. Adjoin $I(T)$ and then $J$,
+using the same equalities on the enlarged flat.
+The result follows by expansion and the nested case.
+We have proved the nonpositive sign. We leave open
+whether the inequality can be strict. The conditional
+covariance formula for linear digit readings below
+will not need equality here.
+
+\Needspace{8\baselineskip}
+\ntitle{Families on finite groups}\label{sec:families}
+
+There are two different kinds of steps in the digit
+calculation. We recall their definitions and prove
+that both can be used after decomposition.
+
+For a finite abelian group $A$, a \emph{centered family}
+$x$ assigns $x(E)\in\cC$ to each uniform local variable
+$E$ in $A$, equivariantly under local permutations.
+A family is determined by one such value, which must
+depend on $E$. Use the metric and pairing of that
+value. Write $I_A$ for $E\mapsto I(E)$. For a
+homomorphism $f:B\to A$ and families $x,y$ on $A,B$
+respectively write $x\le_f y$ when
+\begin{equation}\label{eq:shear}
+          x(E+fU)\co y(U)=x(E)\co y(U)
+\end{equation}
+for independent uniform $E,U$. Omit $f$ for the
+identity. A family is called \emph{self-absorbing}
+when $x\le x$ and $x\le c I_A$ for some $c\ge0$.
+This gives a partial order on the indicated class.
+Its mass function is $x\mapsto\pair{x}{I_A}$.
+An \emph{indicator} $P$ is a self-absorbing family
+with $P\le I_A$ and
+\[
+                        \val P:=\pair{P}{I_A}=\|P\|^2 .
+\]
+This differs from $1_L$ on a subspace $L$ in the
+underlying rank module. Even for a nonzero indicator
+the heights of its flag $P(E)$ have both signs.
+
+Here are the source facts we use about these families.
+The product of two families has value $x(E)\co y(U)$
+at the pair $(E,U)$. The meet and the join along $f$
+are the two families given at $E$ and $U$, respectively,
+by
+\begin{equation}\label{eq:mj}
+            \pi_E z,\qquad \pi_U(z\co x(E)),\qquad
+                  z=x(E+fU)\co y(U).
+\end{equation}
+
+Indeed these are the
+\swat{\swfam/Order}{326-L341}{meet},
+\swat{\swfam/Lattice}{260-L280}{join} and
+\swat{\swfam/Basic}{310-L334}{projection} formulas.
+For indicators these are again indicators. They
+are the ordinary meet and join when $f$ is the identity.
+The join along $f$ with the other input zero gives
+the image under the dual map of $f$. The analogous
+meet gives the kernel. Indicators form a complete
+modular lattice with strictly increasing valuation,
+\begin{equation}\label{eq:indpair}
+        \pair PQ=\val(P\cap Q),\qquad
+        d(P,Q)^2=\val(P+Q)-\val(P\cap Q).
+\end{equation}
+We use $+$ here for lattice join. See
+\swat{\swfam/Indicator}{32-L155}{indicator calculus}
+and its
+\swat{\swfam/Indicator}{200-L260}{linear operations}.
+
+For a self-absorbing family $x$ and $a>0$, denote by
+$P_a(x)$ the greatest indicator with $aP_a(x)\le x$.
+These are the positive steps of $x$ as a family.
+They are left continuous, with zero steps sufficiently
+high. Every such bounded decreasing flag of indicators
+determines a unique self-absorbing family, using the
+full indicator at nonpositive heights. Products,
+the order along a homomorphism, meets and images
+are computed on these steps. The pairing is
+\begin{equation}\label{eq:steps}
+ \pair xy=\int_0^\infty\!\!\int_0^\infty
+        \val\big(P_a(x)\cap P_b(y)\big)\dd b\dd a .
+\end{equation}
+These are the
+\swcite{\swfam/Steps}{step and reconstruction results}.
+The distinction is that $P_a(x)$ is itself an entire
+family. In contrast $(x(E))_a$ is one subspace of
+$W$ and $a$ here can be negative.
+
+\Needspace{8\baselineskip}
+\ntitle{The normalized comparison}\label{sec:normalized}
+
+Fix the decomposition of Theorem~\ref{th:field}, for
+example over $\tC$. On $\Lambda>0$ put
+$r=\sqrt\Lambda$. For a centered point $x$ use the
+section $x(\omega)$ of that theorem and define
+\begin{equation}\label{eq:phi}
+          \Phi_\omega(x)=
+           \delta^{(\omega)}_{1/r(\omega)}(x(\omega)).
+\end{equation}
+The dilation on the right is formed inside the
+normalized model of the fibre. We use $x(E)(\omega)$
+when evaluating a family. Unless expressly stated
+otherwise all conclusions concerning these sections
+hold almost everywhere for any fixed countable
+collection of inputs and operations. Exceptional
+sets for uncountably many arbitrary elements are
+not identified.
+
+\begin{theorem}\label{th:phi}
+The comparison \eqref{eq:phi} carries initial profiles
+to the corresponding normalized profiles. It respects
+nonnegative multiples, cone sums, local permutations,
+fixed-set projections $\pi_G$, and every marked
+Harder--Narasimhan fibre. For centered $x,y$,
+\begin{equation}\label{eq:phiinner}
+            C(x,y)=\Lambda\pair{\Phi_\omega x}{\Phi_\omega y}
+\end{equation}
+with the right side set to zero on $\Lambda=0$.
+
+On centered families it preserves products, the relations
+\eqref{eq:shear}, meets and joins along maps. It sends
+indicators to indicators, preserves the linear operations
+and carries every positive step $P_a(x)$ to the positive
+step of the image. In particular
+\begin{equation}\label{eq:conditionalindicator}
+           C(P,Q)=V_{P\cap Q}
+               =\Lambda\,\val_\omega(\Phi_\omega(P\cap Q))
+\end{equation}
+for indicators on a common group, evaluated at the same
+uniform variable.
+\end{theorem}
+
+\begin{proof}
+First, $\delta_c$ preserves the centered cone operations
+and intertwines every unmarked fibre by construction
+and approximation. It also intertwines $H_s$ at an old
+mark. Indeed take $j^2$ distinct new points and their
+fibres, none at $s$. Take the fibre at $s$ with these
+fibres as weights each multiplied by $1/j$ and divide
+the answer by $j$. For an increasing list of new
+points this tends to the given fibre at $s$, by the
+\swat{\gsf/Main}{74-L95}{interpolation theorem} with
+the \swat{\swpar/HNFiltration/Basic}{529-L539}{mean convention}.
+All operations used in this limit already intertwine.
+A similarity commuting with the action commutes also
+with the fixed-set projections by the barycentre proof
+of Proposition~\ref{prop:proj}.
+
+The sections in \eqref{eq:phi} are measurable. For a
+generated expression substitute in its initial profiles.
+For an arbitrary centered point approximate it by such
+expressions, passing to an almost everywhere convergent
+subsequence. In the fibre the dilation is continuous.
+By Theorem~\ref{th:field} and the similarity ratio
+$1/r$, \eqref{eq:phiinner} holds. In particular the
+integral of the squared distance between images with
+measure $\Lambda\dd\Prob$ is exactly the original squared
+distance. A family on a finite alphabet is specified
+by a countable list of values and equivariance equations.
+Equations \eqref{eq:shear} and \eqref{eq:mj} are preserved,
+as is $I_A$ by Proposition~\ref{prop:proj}.
+
+Let $P$ be an indicator. In a normalized fibre its
+image $P'$ is self-absorbing and below $I_A$. Hence
+$\pair{P'}{I_A}-\|P'\|^2\ge0$ by
+\swat{\swfam/Order}{413-L429}{monotonicity}. The integral
+with weight $\Lambda$ is zero by \eqref{eq:phiinner}
+and the definition of $P$. Thus $P'$ is an indicator
+almost everywhere, and \eqref{eq:conditionalindicator}
+follows by meet preservation and \eqref{eq:indpair}.
+
+For the steps, the images $P'_a$ of $P_a(x)$ at positive
+rational $a$ are decreasing with
+$aP'_a\le\Phi_\omega x$. Extend by left limits from
+rational levels. The extended flag represents the
+correct images at each further specified height by
+\eqref{eq:indpair} and integrated squared distance.
+It lies below the flag of $\Phi_\omega x$ by closedness
+of the shear equations. The integral of its valuation
+over heights, then against $\Lambda\dd\Prob$, is
+$\pair{x}{I_A}$ by \eqref{eq:steps}. This is the same
+integral as for the flag of $\Phi_\omega x$ by
+\eqref{eq:phiinner}. Thus the nonnegative gap vanishes.
+Left continuity and strict increase of valuation give
+equality of the flags. This also proves the assertion
+about all the positive steps at once with the described
+versions.
+\end{proof}
+
+The use of $\delta_{1/r}$ in \eqref{eq:phi} matters.
+Dividing the heights by $r$ would give the same metric
+comparison but would in general change a fibre
+calculation. We shall compute exactly how the resulting
+two normalizations differ on scalar maps.
+
+\Needspace{8\baselineskip}
+\ntitle{Saturation by iteration}\label{sec:saturation}
+
+Let $x\le c I_A$ be self-absorbing. Fix $N\ge1$
+homomorphisms $f_i:B\to A$ and $N+1$ distinct marks
+$s_1,\ldots,s_N,s_*$ in $\PP^1(k)$. Use independent
+uniform $E,U$ on $A,B$ and the weights
+\[
+           x(E+f_i U)\text{ at }s_i,\qquad
+           w(U)\text{ at }s_* .
+\]
+Here $w$ is self-absorbing. Denote the fibre at $s_1$
+by $Y_w$. We say $w$ \emph{saturates} this list if
+\begin{equation}\label{eq:saturates}
+             \|Y_w\|^2=N^2\|x\|^2+\|w\|^2.
+\end{equation}
+This is the maximum possible value. The norm is the
+same at every point. These statements and the
+criterion by one marked fibre are from
+\swat{ModP/Saturation/Basic}{142-L241}{saturation of translates}.
+
+\begin{proposition}\label{prop:iter}
+The least saturating family is the limit starting at
+$w_0=0$ of
+\[
+                 w_{j+1}(U)=\pi_U Y_{w_j}.
+\]
+It is carried to the least saturating family by
+\eqref{eq:phi}, by the isometries of
+Theorem~\ref{th:product} and by $\delta_a$ for $a>0$
+with the input $x$ transformed by the same map.
+For $l\ge1$ at least one $0\le j<l$ has
+\[
+      0\le N^2\|x\|^2+\|w_j\|^2-\|Y_{w_j}\|^2
+                     \le \frac{2 N^2 c^2\log |B|}{l}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $K(w)(U)=\pi_U Y_w$. In the character notation
+of the source this is the kernel for the map on
+the first position. It is the meet with zero along
+$E\mapsto(E,0)$, read on $U$, by
+\swat{\swfam/Lattice}{175-L197}{the kernel formula}.
+Let $M(w)$ be the corresponding image on $A$.
+The \swat{ModP/Saturation/Basic}{100-L137}{kernel and image
+bounds} give $w\le K(w)$ and $M(w)\le Nx$.
+The map $K$ is monotone by
+\swat{ModP/Saturation/Basic}{80-L95}{monotonicity of the fibre}
+and \swat{\swfam/Lattice}{145-L156}{monotonicity of meet}.
+It is continuous by the fibre and projection estimates.
+
+A fixed point saturates by the small-kernel criterion
+of \swat{ModP/Saturation/Basic}{211-L223}{the source}.
+Conversely equality in \eqref{eq:saturates} forces
+$Y_w=Nx(E+f_1U)\co w(U)$. Its projection onto $U$
+is $w(U)$ by independence. Thus saturation is exactly
+the fixed point condition. A fixed upper bound is
+$NcI_B$, since $x\le_{f_i}cI_B$ for each $i$ and
+\swat{ModP/Saturation/Basic}{183-L199}{absorption implies
+saturation}. Here we used that the full indicator
+lies below the full indicator along every map, by
+\swat{\swfam/Indicator}{57-L62}{the full-family inequality}.
+The iterates therefore increase below this bound.
+For $w\le w'$ in this class,
+$d(w,w')^2\le\|w'\|^2-\|w\|^2$ by
+\swat{\swfam/Order}{419-L432}{the norm comparison}.
+Thus they converge, necessarily to the least fixed point.
+Every indicated operation commutes with the iteration.
+For \eqref{eq:phi} pass to an almost everywhere
+convergent subsequence in the weighted squared distance.
+Each fibre sequence has the same limit as that
+subsequence.
+
+For the estimate write $m(z)$ for the mass of a
+family. Kernel and image have additive masses and
+squared norms, by
+\swat{\swfam/Lattice}{380-L401}{modularity}. The fibre
+has the sum of input masses by
+\swat{ModP/Saturation/HNFamily}{72-L93}{the mass formula}.
+Consequently
+\[
+       m(Nx)-m(M(w))=m(K(w))-m(w).
+\]
+Since $w\le K(w)$ the deficit in \eqref{eq:saturates}
+is at most $\|Nx\|^2-\|M(w)\|^2$. For a family $z$
+below $NcI_A$, \eqref{eq:steps} gives
+\[
+           \|z\|^2=\int_0^{Nc} 2a\,\val P_a(z)\dd a .
+\]
+By $M(w)\le Nx$ the deficit is thus at most
+$2Nc(m(K(w))-m(w))$. These differences telescope.
+Use $m(w_l)\le Nc\log|B|$ and take the minimum.
+\end{proof}
+
+For $A=B$, $f_i$ the multiplications by $0,\ldots,p-1$
+at their respective prime field points and $s_*=\infty$,
+write $\lceil x\rceil$ for this least family. It is
+the \swat{ModP/Saturation/Least}{48-L115}{least saturating
+family of the source}, between $x$ and $p x$.
+
+\Needspace{8\baselineskip}
+\ntitle{All depths of the same character system}\label{sec:bands}
+
+Put $S_n=\Z/p^n\Z$ and $R_n=W_n(k)$, the ring of
+Witt vectors of length $n$, $n\ge1$. Write $[z]$ for
+the Teichm\"uller lift of $z\in k$, and $F$ for
+Witt Frobenius, $F[z]=[z^p]$. We recall precisely the
+part of the indicator geometry used below.
+
+On the groups $S_n^m$ the indicators form a system of
+submodules, denoted by the subobjects of $E_n^m$.
+A scalar matrix over $S_n$ acts contravariantly to the
+transpose on variables. For instance the graph of
+multiplication by $a\in S_n$ on the whole $E_n$ is
+represented by $I(E+aU)$ on the independent pair.
+This follows from the equal-fibre image law
+\swat{\swfam/Lattice}{341-L355}{for the map $(e,u)\mapsto e+au$}.
+For the submodule representation see
+\swcite{\sworb/Characters}{the character modules}
+and the explanation in
+\paper{degree-and-contact-of-witt-flags}{\emph{Degree and
+contact of Witt flags}, Section 2}. Submodules here
+are the specified ones. Rank is $\val$ and the whole
+$E_n$ has rank $n\log p$.
+
+Use $u\in(0,1)$ as coordinate on the circle $\R/\Z$,
+up to null sets. In the spectral notation of the source
+\[
+        D(u)=p^u=\mathfrak h\mu,\qquad
+              \frac{\dd\mu}{\mu}=(\log p)\dd u .
+\]
+Here $\mathfrak h>0$ is the choice of unit. Use
+Lebesgue measure $|U|$ for sets in the $u$ coordinate.
+For every measurable $U$ there are indicators $E_n(U)$,
+called spectral parts, with
+\begin{equation}\label{eq:bandrank}
+    \val E_n(U)= n(\log p)|U|,\qquad
+    E_n(U)[p^d]=E_d(U)=p^{n-d}E_n(U)
+         \quad(1\le d\le n).
+\end{equation}
+
+Here $[p^d]$ denotes the kernel of multiplication by
+$p^d$. The identification of the lower level is by
+the map dual to reduction $S_n\to S_d$.
+The parts respect unions and intersections. They
+are defined by the
+\swat{\swspec/Main}{91-L139}{spectral measure theorem}
+and its
+\swat{\swspec/Defs}{149-L189}{laws for multiplication}.
+On the first level one has
+\begin{equation}\label{eq:lees}
+           P_a(\lceil I_{S_1}\rceil)
+                         = E_1(\{u:D(u)\ge a\}).
+\end{equation}
+Every indicator $B$ in $E_n^m$ splits as
+\begin{equation}\label{eq:bandsplit}
+         B=(B\cap E_n(U)^m)\oplus(B\cap E_n(U^c)^m)
+\end{equation}
+by
+\paper{degree-and-contact-of-witt-flags}{the central
+projection theorem for Witt flags, Theorem 4}.
+This splitting is in the indicator system. Its two
+summands are families and are generally quite different
+from the invariant events in $\tC$ used to measure
+their underlying flags.
+
+\begin{theorem}\label{th:bands}
+The maps $\Phi_\omega$ on families send the spectral
+parts $E_n(U)$ to the same parts in the normalized
+models, with the same coordinate $u$ at all depths.
+In the original model put $L_s=D_{p^s}$ on centered
+flags for real $s$. This is an isometry acting on
+indicators and it gives
+\begin{equation}\label{eq:bandshift}
+                   L_s E_n(U)=E_n(U+s)
+\end{equation}
+with addition on the circle. Both comparisons preserve
+the embeddings of the lower levels.
+\end{theorem}
+
+\begin{proof}
+For $\Phi_\omega$, \eqref{eq:lees} gives the assertion
+on the first level on half intervals, by
+Theorem~\ref{th:phi} and Proposition~\ref{prop:iter}.
+A complement deserves a check, since in a modular
+lattice it need not in general be unique. For a spectral
+part, \eqref{eq:bandsplit} gives uniqueness. Thus we
+have the assertion on finite unions of intervals,
+and by approximation in measure and integrated
+squared distance on every given measurable set.
+
+The map $L_s$ preserves the operations on indicators
+by the same formulas. Indeed it preserves the shear
+relations, projections and pairings and fixes $I_A$.
+Its inverse is $L_{-s}$. Hence it preserves positive
+steps with their levels by the greatest-indicator
+definition. To check the sign of the translation take
+on the first level
+\[
+           T_{a,b}P=P_{p^a}(\lceil p^{b-1}P\rceil).
+\]
+Since $\delta_{p^s}$ commutes with least saturation,
+\[
+         L_s T_{a,b}P=T_{a+s,b+s} L_s P.
+\]
+For $0\le a\le b\le1$,
+$T_{a,b}E_1\subset E_1([a,b])$ by
+\swat{ModP/Arc/ArcPart}{201-L225}{the outer part bound}
+since $pE_1=0$. The inclusion holds also on an arc
+crossing the endpoint. Split the arc there and apply
+\swat{ModP/Arc/KeepArc}{199-L212}{the adjacent interval bound}
+and \swat{ModP/Arc/KeepArc}{95-L108}{periodicity}.
+For an arc of length $b-a$, translate from $[1-(b-a),1]$.
+By \eqref{eq:lees} and preservation of valuation the
+inclusion has equal ranks. This proves \eqref{eq:bandshift}
+on the first level and hence for measurable sets there
+by continuity.
+
+Both comparisons preserve the embedding from any
+lower level. Indeed it is evaluation on the reduction
+of the variable, a map with equal fibres, so this
+follows from the family definitions. Both preserve
+the kernel of multiplication by $p$. At level $n$,
+split the transformed part by the two target parts
+on the proposed set and its complement. The summand
+off that set has zero $p$-kernel by the first-level
+assertion and \eqref{eq:bandrank}. Since $p^n=0$ it
+vanishes. Apply the same reasoning to the original
+complement. Their sum is full, proving equality in
+both inclusions.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Frobenius on the scalar graphs}\label{sec:turn}
+
+We compute the action of $L_s$ on the coefficients
+themselves. The statement includes the change of
+scalar when the coordinate passes through an endpoint.
+If $\chi\in R_n$, denote by $\Gamma_U(\chi)$ the
+graph of its action on $E_n(U)$. By graph we mean
+the indicator recording the pairs $(v,\chi v)$ in
+the submodule representation.
+
+\paragraph{The scalar convention.}
+We use the compatible action on all $E_n$ proved in
+\paper{degree-and-contact-of-witt-flags}{\emph{Degree and
+contact of Witt flags}, Theorem 7}, from the
+\swat{\sworb/Scalars}{159-L190}{Teichm\"uller action theorem}.
+It has the following characterization. Fix an integer
+$j\ge0$. Use the bound $b=p^{-j}D$ on $U$ and zero
+elsewhere, on all digits. A layer of height $a$
+on an indicator $P$ means the family $aP$. A variable
+height on spectral parts is defined first on finite
+partitions of the circle, then by uniform approximation.
+For a family of height at most $b$ on two coordinates,
+the orbit at $t\in k^\times$ for the grading
+\[
+                        (0,p^n w b),\qquad w\in\N ,
+\]
+acts on it by the diagonal matrix with entries
+$1,F^{n-j}([t]^w)$. Here the orbit is the fibre at
+$t$ for the three weights at $0,1,\infty$ consisting
+of the opposite grading, the given family and the
+grading. This convention includes the twist in passing
+from the action at the bound $b$ to the common action
+at every depth.
+
+The opposite grading used here can be written with
+nonnegative heights and one signed profile. Choose a
+constant $M$ above the grades, take the coordinate
+weights $M$ minus the respective grades, and add by
+$\co$ the multiple $M$ of the opposite of the total
+information profile in a fixed frame of the pair.
+See the splitting calculation in
+\paper{degree-and-contact-of-witt-flags}{Section 4 of the
+same paper}. On a fixed spectral part the diagonal of
+height $a\le p^{-j}$ is admissible under $b$. The
+output is the graph of the indicated scalar on that
+part with the same height $a$.
+
+\begin{theorem}\label{th:turn}
+For $s\in\R$ partition the circle, represented by
+$0\le u<1$, into the sets on which
+$\ell=\lfloor u+s\rfloor$ is constant. For any
+measurable $U$ in such a set and $\chi\in R_n$ one has
+\begin{equation}\label{eq:F}
+           L_s\Gamma_U(\chi)
+                   =\Gamma_{U+s}(F^\ell\chi).
+\end{equation}
+In particular a whole turn acts by Witt Frobenius.
+The normalized comparison $\Phi_\omega$ carries each
+$\Gamma_U(\chi)$ to the identical scalar graph on
+the same spectral part of the normalized system.
+These statements hold for matrices, with the
+Frobenius applied entrywise. They respect composition,
+intersection, addition of subobjects and all projections
+of equations.
+\end{theorem}
+
+\begin{proof}
+For $\Phi_\omega$, \eqref{eq:phi} takes all profiles,
+including the chosen opposite, to the corresponding
+normalized profiles. By Theorems~\ref{th:phi} and
+\ref{th:bands} it preserves the spectral weights.
+For variable heights this follows by uniform approximation.
+For example two simple heights on an indicator differ
+in squared distance by at most their squared uniform
+difference times the valuation of that indicator, as
+one sees by a common refinement and \eqref{eq:steps}.
+Use a subsequence in the integrated squared distance.
+
+The calculation in the preceding paragraph for a
+diagonal with $j=0,w=1$ is therefore preserved. This
+gives all graphs of $F^n[t]$ with $t\ne0$, hence all
+nonzero Teichm\"uller scalars.
+
+For $L_s$ use the same initial grading, with $j=0$
+and $w=1$. Apply the true dilation $\delta_{p^s}$,
+which intertwines the fibre, to the three inputs
+and the output. It translates all spectral parts
+by $s$ and multiplies their heights by $p^s$.
+In particular the opposite grading transforms by the
+same rule, using $p^s M$ in its expression. At the
+new coordinate $v=u+s-\ell$ the upper nonzero grade
+becomes
+\[
+                  p^n p^s D(u)=p^{n+\ell} D(v).
+\]
+If $\ell\ge0$ use the scalar convention at $j'=0$,
+$w'=p^\ell$. If $\ell<0$ take $j'=-\ell$, $w'=1$.
+Choose the initial diagonal height $a>0$ so small
+that $a\le1$ and $p^s a\le p^{-j'}$. In both cases
+the new output is the graph of $F^{n+\ell}[t]$ at
+height $p^s a$ on $U+s$. Dividing heights by $p^s$
+and then removing the constant height $a$ gives
+\eqref{eq:F} for $\chi=F^n[t]$. The sign of $\ell$
+here comes from the actual grading, independently
+of the naming of the character modules.
+
+The graph of zero is a coordinate subobject.
+Every scalar is a sum $\sum_{i<n}p^i[t_i]$. Scalar
+addition is computed on graphs by taking two outputs
+of the same input and adding them. Composition uses
+an intermediate variable. These are precisely the
+linear operations already preserved over $S_n$.
+Thus both assertions hold for all scalars and all
+matrices. Formula \eqref{eq:bandsplit} gives the
+piecewise statement when two values of $\ell$ occur.
+\end{proof}
+
+In particular in the original fibre, before applying
+\eqref{eq:phi}, the section of a centered point is
+\[
+       x(\omega)=r(\omega)
+          L^{(\omega)}_{\log_p r(\omega)}\Phi_\omega(x)
+                              \qquad(\Lambda>0).
+\]
+Thus literal division by the standard deviation would
+translate every band. A comparison keeping the names
+of all the scalar graphs must account for the whole
+turns in that translation.
+
+\Needspace{8\baselineskip}
+\ntitle{Ordinary linear readings}\label{sec:ordinary}
+
+A finite calculation with $R_n$-submodules gives
+centered flags whose conditional pairings are completely
+determined. Fix a uniform tuple on $S_n^m$. On each
+part $U$ of a finite measurable partition of the circle
+take a bounded decreasing flag $B_U^a$ of submodules
+of $R_n^m$. Use the full module at nonpositive heights
+and include a jump at its upper endpoint. Such a flag
+has finitely many distinct steps. Give the step at
+$a$ the actual height $D(u)a$ on $U$. In detail, for
+$B\le R_n^m$ take the image of a matrix generating $B$
+on the corresponding copies of $E_n(U)$. Use these
+indicators for the flag, changing heights by $D$ as in
+Section~\ref{sec:turn}. Call the resulting family an
+ordinary linear reading. Include limits in distance.
+It will be convenient to allow signed heights by adding
+$bJ$ with $b\ge0$ to a reading at the fixed tuple by
+$\co$, where $J$ is the opposite of the full information
+in one fixed frame of the tuple.
+
+\begin{theorem}\label{th:ordinary}
+For ordinary linear readings on the common tuple,
+including signed readings with this convention,
+\begin{equation}\label{eq:scalarcov}
+                  C(x,y)=\Lambda\pair xy .
+\end{equation}
+For finite unsigned data on a common partition, with
+input flags $B_U^a,G_U^b$, the latter pairing is
+\begin{equation}\label{eq:wittgram}
+    \sum_U\left(\int_U p^{2u}(\log p)\dd u\right)
+           \int_0^\infty\!\!\int_0^\infty
+                    \len_{R_n}(B_U^a\cap G_U^b)\dd a\dd b .
+\end{equation}
+The class is preserved under taking any finite list
+of such readings as weights and forming a fibre at
+any point. The joint law of any compatible list is
+the mixture, with this same $\Lambda$, of centered
+normal distributions with covariance $\Lambda$ times
+the ordinary matrix of pairings.
+\end{theorem}
+
+\begin{proof}
+Over a fixed part, the operation on submodules preserves
+all finite systems of equations and multiplies length
+by $(\log p)|U|$. Indeed diagonalize a matrix over
+$R_n$ by elementary divisors. For a diagonal entry
+$p^j$, \eqref{eq:bandrank} identifies the kernel and
+image exactly with those given by the ordinary generators
+and gives their lengths. Apply this to a joint system
+with all its witnesses and then project. This also proves
+independence of generators. The result holds in every
+normalized model, with the same scalars and the same
+parts by Theorems~\ref{th:bands} and \ref{th:turn}.
+Thus \eqref{eq:steps} gives \eqref{eq:wittgram} by
+first taking simple heights in place of $D$ and then
+passing to the limit. In every normalized fibre the
+pairing is identical, so \eqref{eq:phiinner} gives
+\eqref{eq:scalarcov}.
+
+For signed readings, pairing with $J$ is minus pairing
+with the total information, by the splitting law in
+Section~\ref{sec:pair}. The same law allows expansion
+of the pairing after adding multiples of $J$, since
+the two flags and $J$ lie in a flat. The total
+information is in our closure, by approximating
+$1/D$ by simple heights. Limits in \eqref{eq:scalarcov}
+are legitimate by \eqref{eq:root}. Ordinary positive
+multiples and sums of two readings are included, the
+latter also by the two-point case of the following
+argument.
+
+For the fibre statement use
+\paper{harder-narasimhan-filtrations-by-integral-sections}{\emph{Harder--Narasimhan
+filtrations by integral sections}, Theorems 1, 19 and 34}.
+We specify how those results enter. For nonnegative
+heights in $p^{-d}\Z$ before multiplication by $D$, the
+calculation on one part uses the grid of denominator
+$p^{d+n-1}$. It imposes the Taylor conditions at the
+Teichm\"uller lifts of the corresponding roots of the
+marks and saturates the span of the integral sections
+before evaluation. All are finite linear operations
+over $R_n$, also at the old marks. Thus the outputs
+come from ordinary flags on the same part. The
+representation theorem there identifies these outputs
+with the actual Gaussian model fibres in the heights
+multiplied by $D$. Approximate real heights on each
+part, and then arbitrary limits of the inputs, by
+the Lipschitz bound for $H_s$.
+
+For shifts by $b_i J$ the unshifted inputs and their
+output are split by the total information and $J$.
+Their pairings with the total information satisfy the
+mass identity, hence so do their pairings with $J$.
+The \swat{\swpar/HNFiltration/Basic}{341-L353}{fibre
+shift formula} therefore adds precisely $(\sum_i b_i)J$
+to the output. Pass to limits for closed classes.
+Finally apply Theorem~\ref{th:law}.
+\end{proof}
+
+\begin{example}[Weights on the lowest digits]
+Write $\zeta_j(E)$ for the flag giving the same bounded
+nonnegative measurable weight $\gamma(u)$ to the lowest
+$j$ digits of one residue $E$ modulo $p^n$, with
+$0\le j\le n$. Its positive steps use the indicator
+$E_n(\{\gamma\ge a\})[p^j]$. This is an ordinary
+reading by \eqref{eq:bandrank}, approximating
+$\gamma/D$ by simple functions. For $j>0$ its value
+is literally the reading of $E\bmod p^j$ with weight
+$\gamma$ on all digits by the
+\swat{\swspec/Laws}{116-L145}{truncation theorem}.
+Set
+\begin{equation}\label{eq:sigma}
+                    \sigma^2=\int_0^1\gamma(u)^2(\log p)\dd u.
+\end{equation}
+Then $\pair{\zeta_j}{\zeta_l}=\min(j,l)\sigma^2$.
+All these flags lie in a common flat, by the
+\swat{\swspec/Laws}{192-L224}{additive digit profile
+calculation}. Their conditional law is that of partial
+sums of independent normal variables of variance
+$\Lambda\sigma^2$. The assertion concerns a joint
+probability law on this flat. It does not assert that
+subtraction of adjacent flags is always an operation
+on the entire centered cone.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{One variance at all places}\label{sec:adel}
+
+Take an \swat{Model/Adelic/Defs}{39-L93}{adelic model}
+over a number field $K$. Its generic Gaussian model
+has a reduction at every finite place $v$. Reduction
+is monotone and preserves each rank. It sends a
+profile step to the step of the same profile at the
+same height, by
+\swat{Model/Adelic/Reduction}{76-L97}{the reduction formula}.
+We will use the actual reductions of some simultaneous
+events. Equal ranks of single steps on their own would
+not give this.
+
+For a subspace $A$ write $A[v,h]$ for its primitive
+lattice modulo depth $h$, $h$ a positive integer.
+This is the depth $h$ member of its ray, inside the
+quotient of the unit lattice by the ball of depth
+$h$. Its length is $h\rho A$. Each of its successive
+layers identifies by the depth shift with $A[v,1]$.
+This is precisely the
+\swat{Foundations/Place/Ray}{56-L65}{ray condition}
+and the \swat{Foundations/Place/IntegralStructure}{41-L61}{length
+and map rules}. At depth one we use the special
+fibre over $\swK$, with $p$ the residue characteristic.
+
+\begin{theorem}\label{th:adel}
+There is a common probability algebra of the events of
+$\Lambda$ in the generic model and at \emph{every}
+finite place. Each event and its complement are
+represented by complementary invariant subspaces in
+one position. If $B$ is such a generic event, its image
+at $v$ is $B[v,1]$. Each generic subspace $A$ in $m$
+positions splits according to $B$ and its complement.
+At every $v,h$ this gives
+\begin{equation}\label{eq:splitray}
+          (A\cap B^m)[v,h]=A[v,h]\cap B[v,h]^m ,
+\end{equation}
+and the two parts still split $A[v,h]$.
+Moreover
+\[
+                0\le\Lambda\le 2^{18}\quad\text{a.s.}
+                  \qquad \E\Lambda=1.
+\]
+For the construction by means of slopes in
+\paper{gaussian-ranks-and-arithmetic-minors}{\emph{Gaussian
+ranks and arithmetic minors}}, $\Lambda=1$ almost surely.
+\end{theorem}
+
+\begin{proof}
+Put $Y=I(E_2)/\sqrt{\log 2}$ for the normalized bit.
+In every special fibre it has law $\calN(0,\Lambda)$
+conditionally, so its characteristic function at
+$\sqrt{2s}$ is the Laplace transform of $\Lambda$ at
+$s\ge0$. This determines one law, since the rank
+of every step of $Y$ comes from the same generic step.
+
+More is true. In one frame \eqref{eq:frame} holds also
+over $K$. The norm of each linear combination in this
+frame is known from any one special fibre. Its square
+is the same quadratic form as in that fibre. Thus the
+frame is flat and the laws of all its linear combinations
+give the same joint law. This applies also to signed
+coefficients. In particular reduction takes the
+intersection of any finite list of its steps into the
+corresponding intersection with equality of ranks.
+Hence it takes every finite sum of such intersections
+onto the same sum in the fibre, by inclusion in the
+other direction and equality of ranks. It is
+nonexpanding in rank distance by monotonicity and
+preservation of ranks.
+
+Take the counts of Section~\ref{sec:emp} for separate
+bits in this frame. They therefore give complementary
+invariant subspaces over $K$ with exactly the specified
+reductions. Intervals, finite unions and limits in
+measure give all events, using the same frame throughout.
+Each finite profile in any frame uses only finitely many
+sites for its nonzero coefficients and the permutation.
+Omit those sites from the counts. The remaining bit
+readings and that profile belong to one frame, so the
+profile steps split by the two limiting events.
+Indeed if $B,B'$ are the limits, distribution with the
+two approximants passes to the limit and $B+B'=W$.
+Products, linear images, inverse images, sums and
+intersections preserve this splitting. By density in
+the adelic model it holds on every generic subspace.
+
+At $v$ the two reduced events are complementary.
+At depth $h$ the sum of the two lattice images fills
+every successive layer by the ray condition, hence
+is full. The lengths show the sum is direct. Now
+apply the lattice map to the two parts of $A$.
+Their images lie in these separate summands and in
+$A[v,h]$. Their lengths add to $h\rho A$, proving
+\eqref{eq:splitray}.
+
+For the bound, use the same letter $Y$ for a real
+variable with the bit law. Apply the
+\swat{Model/Adelic/Defs}{47-L55}{truncation bound}
+to $xY$ cut at $xt$, with $t>0$ and $x=t/2^{18}$.
+The squared distance to truncation is the mean
+squared excess, so
+\[
+       \E(|Y|-t)_+^2\le
+           2^{36}t^{-2}\exp(5-t^2/2^{19}).
+\]
+If $\Lambda\ge s>2^{18}$ with positive probability,
+the left side is at least that probability times the
+upper tail of $\calN(0,s)$ at $t+1$. Integrating
+its density just from $t+1$ to $t+2$ contradicts the
+bound as $t\to\infty$. The mean follows from the
+normalization of the bit. In the stated construction
+the bit law is already standard normal by the
+calculation from log volumes in the cited paper.
+Uniqueness of the Laplace transform proves the last
+assertion.
+\end{proof}
+
+For example, every reading of a single digit of
+norm one in \eqref{eq:sigma} at any place has
+probability greater than $2^{-22}$ below $-1/2$.
+Indeed $\Prob(\Lambda\ge 1/2)>2^{-19}$. On that set
+the conditional probability is at least the standard
+normal lower tail at $-1/\sqrt2$, greater than $1/8$.
+This gives the tail condition of
+\swat{\swjet/Cell}{195-L207}{the standard digit test}
+as soon as the norm is one.
+
+\Needspace{8\baselineskip}
+\ntitle{A comparison of two events on each block}\label{sec:two}
+
+We give a way to multiply lower bounds. It applies
+when the two events to be compared in a block need
+not belong to any one compatible list. For subspaces
+$V,J$ in a single position write
+\[
+           [V:J]=\rho V-\rho(V\cap J)=\rho(V+J)-\rho J .
+\]
+This is the rank of the image of $V$ modulo $J$.
+Write $[V:J]_\omega$ for its conditional rank on
+$\tC$, thus $r_V-r_{V\cap J}$. All statements about
+conditional ranks use the equations in question on a
+common set of full measure.
+
+Take finitely many disjoint blocks of variables.
+One can also take a jointly uniform tuple, with
+coordinates grouped into blocks. Indeed represent
+the uniform coordinates by separate sites, then apply
+a common local permutation. For a finite uniform
+variable this is possible by matching fibres of equal
+size in a sufficiently large alphabet product.
+By invariance on $\tC$ the conditional ranks agree.
+
+On block $i$ suppose $V_i$ is a lattice event of a
+compatible centered list, and $J_i$ a lattice event
+of a possibly different compatible centered list.
+For any $D\subset A$ given by equations on the other
+blocks use the interval $A/D$, with $U$ on block $i$
+represented there by
+\[
+                  U'=\big((U\cap A)+D\big)/D .
+\]
+On each of the two lists separately, this takes all
+finite lattice operations to the corresponding ones
+on the interval by Theorem~\ref{th:zero}. Their
+conditional ranks on the interval are the old ones
+multiplied by $r_A-r_D$ by \eqref{eq:against}.
+Thus all their laws are known there. The assertion
+applies to any further compatible list used separately.
+
+\begin{lemma}\label{lem:prodrel}
+Suppose lower bounds $m_i\ge0$, allowed to depend
+measurably on $\omega$, hold in the form
+\[
+                 [V_i':J_i']_\omega\ge m_i(r_A-r_D)
+\]
+on the indicated intervals. Then
+\begin{equation}\label{eq:prodrel}
+       \left[\bigcap_i V_i:\sum_i J_i\right]_\omega
+                           \ge\prod_i m_i .
+\end{equation}
+Only one interval per block is needed for any fixed
+order of the proof.
+\end{lemma}
+\begin{proof}
+Suppose $U$ is the intersection and $D$ the sum
+already formed, initially $W$ and $0$. Set $A=U+D$.
+By Corollary~\ref{cor:exact},
+\[
+       (U+D)\cap V_i=(U\cap V_i)+(D\cap V_i).
+\]
+Consequently the image of $U\cap V_i$ modulo $D$ is
+$V_i'$. In $A/D$ the part of $(J_i+D)/D$ is exactly
+$J_i'$ by modularity. Hence
+\[
+   [U\cap V_i:D+J_i]_\omega=[V_i':J_i']_\omega
+          \ge m_i(r_A-r_D)=m_i[U:D]_\omega .
+\]
+Iterate. In this calculation $U+D$ need not itself
+be an event of a compatible centered list.
+\end{proof}
+
+A second observation will allow the choice of a
+small range of values. For $D\subset A$ and arbitrary
+$V,J$ one has
+\begin{equation}\label{eq:localize}
+         [V:J]\ \ge\ [V':J'] .
+\end{equation}
+Restricting $V$ can only lower its rank modulo $J$.
+Adding $D$ to $J$ can only lower it further. The
+conditional version follows by central restriction.
+When several flags are compatible with two auxiliary
+flags $T,C$ in one flat, we can take as $A/D$ a
+rectangle of values of $T,C$ in that flat. For
+$[t_0,t_1)\times[c_0,c_1)$ the numerator is
+$T_{t_0}\cap C_{c_0}$ and the denominator its
+intersection with $T_{t_1}+C_{c_1}$. On this
+interval all ranks in that flat are the masses in
+the rectangle. The same operation can be made in
+several different flats containing $T,C$.
+
+\Needspace{8\baselineskip}
+\ntitle{The last digit and a prescribed corner}\label{sec:last}
+
+Take $b\ge1$ independent uniform pairs $(X_i,Y_i)$ in
+$(\Z/p^n)^2$, with $n\ge1$. Choose a depth
+$1\le d_i\le n$ for each. The proof allows arbitrary
+depths, including repetitions. Use a common digit
+weight $\gamma$ of norm one in \eqref{eq:sigma}.
+For one pair suppress $i$ and use the following
+five readings, with $\zeta_0=0$,
+\begin{align*}
+    x&=\zeta_d(X),& h&=\zeta_{d-1}(X),&
+    l&=\zeta_d(X+p^{d-1}Y),\\
+    y&=\zeta_n(Y),& w&=\zeta_1(Y).
+\end{align*}
+The two sums that will be used to compare the
+readings are
+\begin{equation}\label{eq:two-sums}
+   T=x\co y=l\co y,\qquad
+   C=x\co l=x\co h\co w=l\co h\co w .
+\end{equation}
+The last expression in each identity matters.
+For example $C$ can be read on either side of the
+change of coordinates $(X,Y)\mapsto(X+p^{d-1}Y,Y)$.
+
+Indeed $T$ is unchanged since the second coordinate
+carries at least as many digits as the first with
+the same weight. For $C$ use the
+\swat{\swjet/Distributive}{96-L115}{sum of two sheared
+readings}. The two rows share $d-1$ digits of $X$,
+and together recover the first digit of $Y$. Apply
+the same identity to $(X+p^{d-1}Y,-Y)$ for the
+last equality. The negative sign does not change $w$,
+since multiplication by a unit preserves the full
+one-digit reading.
+
+It follows that there are the following three
+compatible lists, here displayed with the flags that
+we will use on each,
+\begin{equation}\label{eq:three flats}
+   (x,y,h,w,T,C),\qquad (l,y,h,w,T,C),\qquad
+   (x,l,T,C).
+\end{equation}
+For the first two use the flags on the separate
+coordinates in the corresponding frame. For the third
+use
+\swat{\swjet/Distributive}{117-L139}{additivity against
+$T$} on $x\co l$ and the adjoining lemma of
+Section~\ref{sec:rank}. Additivity at $x\co l$ suffices
+on their flat of nonnegative combinations. A strict
+gain at a combination would give a strict gain at a
+large multiple of $x\co l$ by adding the missing
+nonnegative multiples and using \eqref{eq:super}.
+We do not claim compatibility of $(x,l,y)$.
+
+\paragraph{The two tests.}
+Let $q\ge 2^{32}$ be an integer. It is the ratio denoted
+by $\rho$ in the jet duality construction. Put
+\[
+  \epsilon=2^{-30},\qquad \delta=\frac1{8q},\qquad
+  g(j)=\frac{2j-q^2}{2^{30}q}.
+\]
+Take these same two thresholds in each block,
+\begin{align}
+  c&=g(\lfloor q^2/2\rfloor),&
+  c'&=g(\lfloor(q^2-4q)/2\rfloor)=c-4\epsilon.
+                                                  \label{eq:corner}
+\end{align}
+Thus $-\epsilon/q\le c\le0$. For a real $R>0$ define
+\begin{equation}\label{eq:VJ}
+       V_i=x_c\cap y_{c'},\qquad
+       J_i=y_{c'+R-\delta}+l_{c-2\epsilon}
+                                  +T_{c+c'+\delta}.
+\end{equation}
+Indices on the right are heights. By
+\eqref{eq:three flats} the two sides meet the
+separate compatibility requirements of
+Lemma~\ref{lem:prodrel}.
+
+\begin{theorem}\label{th:cell}
+Let $L\ge1$ and suppose
+\begin{equation}\label{eq:R}
+               R\ \ge\ L\left(1+\sqrt{\log(128qL)}\right).
+\end{equation}
+Where $1/2\le\Lambda\le L^2$, put $s=\sqrt\Lambda$.
+There one has
+\begin{equation}\label{eq:cell}
+ \left[\bigcap_i V_i:\sum_i J_i\right]_\omega
+       \ \ge\ \prod_{i=1}^b
+                \frac{1}{2^{18}q^2 s^2\sqrt{n d_i}} .
+\end{equation}
+The same lower bound holds with
+$l_{c-\epsilon-\delta}$ and $T_{c+c'+6\delta}$ in
+place of the corresponding terms of $J_i$.
+For this latter choice the conditional rank is at most
+\begin{equation}\label{eq:cellupper}
+              \prod_{i=1}^b\frac{1}{q^2 s^2\sqrt{n d_i}} .
+\end{equation}
+In particular the powers of $q$ and of the depths in
+the estimate agree.
+\end{theorem}
+
+\begin{proof}
+Use Lemma~\ref{lem:prodrel}. On any of the intervals
+of that lemma with positive conditional rank divide
+by that rank. For each of \eqref{eq:three flats} we
+have the original conditional law there. All estimates
+below are in this normalization.
+
+In the first flat $x=h+A$ and $y=w+B$, where
+$h,A,w,B$ are independent centered normal variables
+of respective variances
+\[
+                      s^2(d-1),\ s^2,\ s^2,\ s^2(n-1).
+\]
+Here and below when calculating a law we use the
+same letters for heights. This follows from
+Theorem~\ref{th:ordinary}. The common sums have
+covariance matrix
+\[
+         \operatorname{Cov}\binom{T}{C}=s^2
+             \begin{pmatrix}d+n&2d\\2d&4d-2\end{pmatrix}.
+\]
+
+The important cancellation is the identity
+\begin{equation}\label{eq:cancel}
+                  x-C/2=(A-w)/2 .
+\end{equation}
+This last variable is independent of $(T,C)$, since
+both sums depend on $A,w$ only through $A+w$. Thus
+conditionally on $T,C$ in this flat, $x$ has law
+$\calN(C/2,s^2/2)$ and $y=T-x$. No height from the
+incompatible triple has been given a joint law here.
+
+Use \eqref{eq:localize} on the common rectangle
+\begin{align}
+ c+c'+\delta/2 &\le T<c+c'+\delta,\label{eq:rect}\\
+         -s &\le C<-s/2 \qquad(n>1).\notag
+\end{align}
+For $n=1$ use just the condition on $T$, since
+$C=T$. In either case $-s\le C<2c-2\epsilon$
+on the selected part. Such intervals can be used
+in conditional ranks even though $s$ varies. For
+example take rational endpoints for the cuts of
+$C$ tending to the displayed values from within.
+All assertions use only countably many cuts and
+the boundary laws are continuous there.
+
+In the second flat the image of $J_i$ on this
+interval is the sum of the images of the indicated
+steps of $l$ and $y$. The step of $T$ has disappeared.
+In the first flat the image of $V_i$ is contained in
+that of $x_c$. In the third flat the latter has zero
+intersection with the image of $l_{c-2\epsilon}$,
+since $C=x+l<2c-2\epsilon$. Thus for a lower bound
+we can take the mass of $V_i$ in the rectangle
+and subtract just the mass of the high step of $y$
+there. Both masses can now be computed on the first
+flat.
+
+For each $(T,C)$ in the rectangle, $V_i$ contains
+the heights $c\le x<c+\delta/2$. The density of
+$x$ there is at least $1/(4s)$, by \eqref{eq:cancel}
+and $|x-C/2|\le 0.51s$. The high step of $y$
+requires $x\le c+2\delta-R$. Its conditional
+probability is at most
+\[
+        \exp\big(-(R/s-1)^2\big)
+           \le (128qL)^{-1}\le\delta/(16s).
+\]
+Thus we retain at least $\delta/(16s)$ of the mass
+of the rectangle.
+
+That mass is at least $\delta/(256s\sqrt{dn})$.
+Indeed for $n>1$ the determinant of the displayed
+matrix without the factor $s^2$ is
+$4dn-2d-2n$, between $dn$ and $4dn$. On the
+rectangle $|T|/s<1/100$ and $|C|/s\le1$. In the
+bivariate density the negative exponent has absolute
+value at most
+\[
+               \frac{4d/10^4+4d/100+d+n}{2dn}<2.
+\]
+Using $d\le n$ and $n\ge2$ in fact bounds it by
+$1.1$. Hence the density is at least
+$1/(64s^2\sqrt{dn})$ on an area $s\delta/4$.
+For $n=1$ the density of $T$ of variance $2s^2$
+is at least $1/(4s)$ on the indicated interval.
+Multiplication proves the one-block bound
+$\delta^2/(4096s^2\sqrt{dn})$ as needed.
+
+Both threshold increases in the statement shrink
+the denominator subspace. To prove the upper bound
+keep just $T_{c+c'+6\delta}$ in each denominator.
+Now use the first flat on all blocks together.
+The permitted triangle above $(c,c')$ has area
+$18\delta^2$, and the joint density of $x,y$
+is at most $1/(2\pi s^2\sqrt{dn})$. Conditional
+independence between blocks proves
+\eqref{eq:cellupper}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Application to Witt jets}\label{sec:jets}
+
+We give the precise comparison with the
+\swat{\swjet/Main}{98-L160}{existence theorem for jet duality}.
+In particular we distinguish the dimension estimate
+from the algebra that constructs the annihilator.
+
+Let $\mathcal I$ be a nonempty finite set and take
+one block $\beta=(i,j)$ for every $i\in\mathcal I$,
+$0\le j<n$, with $d_\beta=j+1$. Thus
+$b=n|\mathcal I|$. Use a spectral measure with unit
+$\mathfrak h$ in the notation of the cited theorem.
+In our coordinate $u$ its parameter is
+$\mu=p^u/\mathfrak h$. Give the lowest digits the
+weight
+\[
+          \gamma(u)=\mu\,\mathbf1_{\{1/2<\mu\le3/2\}}.
+\]
+If $[1/2,3/2]$ lies in $[1/\mathfrak h,p/\mathfrak h]$,
+this has unit norm since
+$\int_{1/2}^{3/2}\mu^2\dd\mu/\mu=1$.
+
+Use positive integers $q,\Delta_0$ and an integer
+$a\ge n$, and set
+\begin{equation}\label{eq:margins}
+  \mathfrak h=q\Delta_0,\quad
+  \Delta=p^a\Delta_0,\quad
+  \sigma=q\Delta,\quad N=\epsilon\sigma,\quad
+  R=\frac{p^{a+1}}{\sigma}=\frac p{q\Delta_0}.
+\end{equation}
+We keep $q\ge2^{113}bn$ and $\Delta_0\ge12n$ as in
+the \swat{\swjet/Margins}{39-L65}{source assumptions}.
+The original condition on the prime is $R\ge q^{10b}$.
+For the following result \eqref{eq:R} suffices.
+Here $L=512$ in an arbitrary adelic model. One can
+take $L=1$ when $\Lambda=1$. The band is contained
+in the required interval in either case.
+
+\paragraph{Polynomials and their tests.}
+Use polynomials over $k$ in the $b$ Witt coordinates
+with weights $p^{j+1-n}$ at $(i,j)$. By degree we
+mean the largest weight of a monomial present.
+The order at $z\in\Z_p^{\mathcal I}$ is the least
+weight after writing the polynomial at $z+X$ with
+Witt addition, using the image of $z$ in
+$R_n^{\mathcal I}$. Use $-\infty,+\infty$ for the
+degree and order of zero. For order on a subset $A$
+of blocks put the weights off $A$ equal to zero.
+For weighted degree with weights $\lambda_i$ multiply
+the weight at $(i,j)$ by $\lambda_i$.
+
+Take the jointly uniform tuple at any depth $m\ge n$.
+Let $x_\beta(z)$ read $X_\beta+z_iY_\beta$ at depth
+$d_\beta$, and $y_\beta$ read $Y_\beta$ at depth $n$.
+For $A$ a set of blocks and $\theta\in\R$ write
+$\cD(z,A,\theta)$ for the flag whose step at $t$
+is
+\[
+  \bigcap_\beta (y_\beta)_{t+c'}\ \cap\
+  \bigcap_{\beta\in A}(x_\beta(z))_{t+c-\theta/q}.
+\]
+Write $\cD_z=\cD(z,\text{all},0)$. For nonnegative
+$\lambda_i$ with $u=\sum_\beta\lambda_i\ge1$
+(the index $i$ is that of $\beta$) let
+$\cY(\lambda,g)$ be the sum by $\co$ of
+$(\lambda_i/u)y_\beta$, shifted by
+$-c'-g/(qu)$. Put $M=q/2^{30}$. These are the
+\swat{\swjet/Defs}{144-L212}{distribution and weight
+filtrations} for corner entries $qc,qc'$ in their
+degree units. For flags set
+\[
+                 [x:y]_1=\int_{\R}[x_t:y_t]\dd t .
+\]
+This value is finite by the first moment bounds on
+both tails.
+
+\begin{corollary}\label{cor:jets}
+With \eqref{eq:corner}, \eqref{eq:R} and
+\eqref{eq:margins} in any adelic fibre as above the
+following assertions hold for every such tuple and
+every $z$. Set $\tau=\Prob(1/2\le\Lambda\le L^2)$
+and
+\[
+                  m_*=\tau\prod_{\beta}
+                    \frac{1}{2^{18}q^2 L^2\sqrt{n d_\beta}} .
+\]
+There is an annihilator $\cA_z$ taking flags to
+linear spaces of polynomials of degree at most
+$(M-10b)\Delta$, taking joins to intersections, with
+the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $A$ closed under taking lower digits in each
+variable, $\cA_z(\cD(w,A,\theta))$ contains all
+polynomials within that degree bound of order on $A$
+at least $(|A|\theta+10b)\Delta$ at $w$.
+\item For $0\le\lambda_i\le1$ as above,
+$\cA_z(\cY(\lambda,g))$ contains all polynomials
+within that degree bound of weighted degree at most
+$(g-10b)\Delta$.
+\item If $F\in\cA_z(U)$ and $F(z)\ne0$, then
+\begin{equation}\label{eq:better}
+                         [\cD_z:U]_1\ \ge\ m_*/(8q).
+\end{equation}
+\end{enumerate}
+Also suppose every polynomial of degree at most
+$M\Delta$ of order at least $\Delta$ at all the
+points $w_\alpha$ vanishes at $v$. Then any flag
+dominating $\cY(1,M)$ and all
+$\cD(w_\alpha,A,\theta+2)$ dominates
+$\cD(v,A,\theta)$.
+\end{corollary}
+
+\begin{proof}
+Reduce to depth $n$ and replace each $X_\beta$ by
+$X_\beta+z_iY_\beta$. The tuple remains jointly
+uniform and all reads at $w$ in these coordinates
+are the original reads at $z+w$ by the
+\swat{\swjet/Main}{52-L97}{change of origin}.
+For polynomials the corresponding substitution is
+Witt translation. We explain the calculation at
+the new origin.
+
+Use the
+\swat{\swjet/WittAction/DigitExtension}{151-L218}{extension
+to Witt coordinates}. Its input weight is
+$\mathfrak h\gamma$ and is zero or $p^u$. Thus the
+Witt action is the action of Section~\ref{sec:turn}
+in the convention of that construction. In particular
+the slope lines there on the rational integers give
+the actual sheared rows. This step uses the supported
+weight and $a\ge n$. After multiplication by $p^a$
+the digit readings are scaled by $\sigma$.
+The resulting model has the gradings at integer
+centres on the \emph{same} tuple. The second row in
+the coordinates $(X+zY,Y)$ gives the grading at
+$z$, and its torus acts by homotheties centred at
+$z$ on the first row. The last point in a block is
+literally $p^{d_\beta-1}$.
+
+At the origin the order-zero subspace at the
+corner $(\sigma c,\sigma c')$ is $\bigcap V_\beta$.
+The \swat{\swjet/DistributionModel}{453-L465}{sum
+discarded by the pairing} at the corner reduced by
+$\Delta/8$ has in each block the three steps
+\[
+    y_{c'+R-\delta},\qquad l_{c-\epsilon-\delta},
+          \qquad T_{c+c'+6\delta}.
+\]
+Indeed their thresholds after subtracting the
+reduced corner are $p^{a+1}$, $-N$ and $\Delta$
+in the scaled heights, the last using both entries
+of the corner. Integrating Theorem~\ref{th:cell}
+therefore gives relative rank at least $m_*$.
+
+For clarity we describe the remaining use of the
+source proofs, including the dependence on the
+size of $p$. At the corner reduced by $\Delta/8$
+use the
+\swat{\swjet/Annihilator}{179-L204}{annihilator}
+of $U_{-\delta}$. It imposes the degree bound
+$N-10b\Delta$ and the vanishing, modulo the discarded
+sum, of the projected pairings against this subspace.
+The pairings come from translation in Witt coordinates
+followed by projection to individual levels of the
+gradings. The step at $-\delta$ in a distribution
+flag is exactly the corresponding space at this reduced
+corner, since $\delta\sigma=\Delta/8$.
+The \swat{\swjet/Annihilator}{204-L280}{order and weight
+estimates} therefore give (i) and (ii), with
+$N=M\Delta$. Joins become intersections by bilinearity,
+as in the \swat{\swjet/Annihilator}{372-L414}{passage
+to flags}.
+
+If $F(0)\ne0$, the intersection of $U_{-\delta}$ with
+the order-zero subspace at the reduced corner lies in
+the discarded sum by the
+\swat{\swjet/Annihilator}{277-L322}{order-zero
+calculation}. The order-zero subspace at the original
+corner is contained in the one at the reduced corner.
+Consequently
+\[
+           [(\cD_0)_0:U_{-\delta}]\ge m_* .
+\]
+For $-\delta\le t\le0$ the left space can only grow
+and the right space can only shrink. Integration gives
+\eqref{eq:better}. The final comparison of flags is
+the \swcite{\swjet/Interpolation}{interpolation argument}
+at each step, using the corner shifted by $\sigma t$.
+Return to $z$ by the
+\swat{\swjet/Defs}{318-L351}{Witt translation formula}.
+
+Here is why one can use these arguments with the
+weaker condition on $p$. The structure
+\swat{\swjet/Margins}{39-L65}{of parameters in the
+formal statement} includes the stronger condition.
+In the mathematical proof take the same definitions
+with \eqref{eq:R} instead. The elementary inequalities
+for $q,\Delta,N$ in
+\swat{\swjet/Margins}{107-L173}{the parameter estimates}
+used for the gradings, the moments and the pairing
+are unchanged. In particular $a\le\Delta$,
+$12n p^a\le\Delta$ and $\Delta\le N$. The estimate
+$\sigma\le q^{-10b}p^{a+1}$ from the original prime
+condition is no longer used. It gave a bound on the
+very high steps by a second moment and put the
+\emph{whole} grid below the last level. Here the
+high step was estimated inside \eqref{eq:rect}, and
+only the prescribed corner was used. In
+\swat{\swjet/Interpolation}{103-L110}{excluding the last
+level from a sum below $N$} the needed inequality is
+just $p^{a+1}>N$, immediate from \eqref{eq:R}.
+In \swat{\swjet/Annihilator}{413-L433}{the last rank
+estimate} we used $m_*$ itself. These substitutions
+give the assertion as a mathematical consequence of
+the indicated arguments. The Lean theorem as written
+still requires the original parameters.
+\end{proof}
+
+For the original assumptions the two indices in
+\eqref{eq:corner} lie in the prescribed grid of
+$q^2$ choices. They give a single choice for all
+places, depths within the hypotheses, variables
+and changes of origin. Indeed $m_*>q^{-10b}$,
+since one may take $\tau>2^{-19}$, $L\le512$
+and $q\ge2^{113}bn$. For the construction by means
+of slopes the gap in \eqref{eq:better} is at least
+\[
+          \frac1{8q}\prod_{\beta}
+               \frac1{2^{18}q^2\sqrt{n d_\beta}} .
+\]
+
+\paragraph{Scope.}
+The arithmetic spectrum at an auxiliary prime is the
+one on the actual fibre by the
+\swat{Lift/DigitPoint/DigitFiltration}{119-L140}{definition
+at a stage}. The proof compares the two named shears
+there, including the shear by $p^{d-1}$. On passing
+to other primes this last coefficient varies. The
+result supplies the same corner and a quantitative
+local separation without producing a single number
+field coefficient with these varying residues.
+The height of a lift of a prescribed distribution
+also requires an arithmetic comparison of its
+marked maps.
+
+\end{document}
