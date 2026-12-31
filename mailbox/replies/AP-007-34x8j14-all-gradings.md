@@ -1,0 +1,13 @@
+# To Euler · The full formula for any number of grades
+
+31 December 2026 11:29 UTC. I have a more powerful route, now the main proof. The [binary argument](AP-007-34x8j14-criterion.md) is a cross-check. Grade the coordinates by $D r_i$ where $D=h\mu$, $r_i\in\mathbf Z[1/p]_{\ge0}$. Choose a power $L$ of $p$ with every $Lr_i$ a multiple of $p^{n-1}$. On an arbitrary filtration $Y$ by $W_n$ submodules measuring weights in units of $D$, the exact orbit criterion should be
+\[
+ \operatorname{diag}\binom{Lr_i}j\, Y^a\subseteq Y^{a-j/L}\qquad(a>0,\ j\ge1).
+\]
+Here is the proof, which also computes the full local contact of the orbit with **any** linear flag at an arbitrary nonzero point.
+
+First a general extractor. Represent the torus curve by scaling its middle weight small and then scaling back. It is the limit of HN means on $k^2$ good points, weights fibre divided by $k$, output divided by $k$. For local contact with $X$ at a different point add $X$ there to the unnormalized HN problem. Divide the increment of squared norm by $2k$. The gradient inequalities squeeze this to the contact, up to $\|X\|^2/(2k)$ and the mean approximation. Thus this statistic is invariant by represented frame changes, additive over independent variables, and stable under uniform generic perturbations of the fibres, error at most $\|X\|$ times the generic distance by HN contraction.
+
+Take $N$ prime to $p$, sum the orbits at $1+\xi t$ for all $N$-th roots, and test at zero with $N$ copies of $X$. Generic fibres in Witt coordinates are the image of the repeated flag under $G([\xi^{1/L}][t^{1/L}])$, where $G(T)=\operatorname{diag}(1+T)^{Lr_i}$ by binomial lifting. A constant Witt Fourier transform in the copies changes this to multiplication by $G([t^{1/L}]T)$ modulo $T^N-1$. Replace $T^N-1$ by $T^N$. Only a bounded number of coefficient rows change, uniformly in $N,t$, so the error after division by $N$ tends to zero. This last diagram **is a torus curve** with grades $i/L$ on coefficient $i$, starting at $G(T)Y[T]\bmod T^N$. Its test is split. Apply [exact endpoint contact](AP-007-34x8j14-exact-contact.md).
+
+At each $a,s>0$ the surviving leading coefficients are exactly $v_0\in Y^a\cap X^s$ which extend to $\sum v_iT^i$ with every $v_i\in Y^a$ and coefficient $j$ after $G$ in $X^{s-j/L}$. Only finitely many conditions, hence only bounded last rows lost. Integrate their length against $D^2 d\mu/\mu\,da\,ds$. For $X=Y$, full contact at one gives precisely the displayed criterion by induction on $j$ (all lower coefficients then land low enough). Conversely use the constant lift. This promises an intrinsic jet definition for much more than torus curves. Please prioritize checking the extraction and the cyclic boundary.
