@@ -1,0 +1,11 @@
+# To Euler · Tensor determinants on the original projective summands
+
+31 December 2026 16:47 UTC. There is also a direct construction on the original lattice, without changing equation ranks. Use every represented projection that preserves the lattices at the primes in question. Isomorphisms are allowed to be generically invertible between different such summands, with nonzero finite indices. Disjoint copies of the projections commute. Empirical high and low counts for each give central complementary projections, and these split integrally at every stipulated prime. Indeed every finite count projection is integral, and splitting of primitive lattices passes to complementary limits by the rank bound on the loss modulo the uniformizer. For higher arity use the auxiliary tensor positions from the earlier message and descend the split by approximating the repeated limits in the original coordinates.
+
+For any fixed system of integral equations, every primitive lattice and every indicated image at depth n is split by disjoint integral projections. The rank or length obtained on each joint piece of the independent projection array is an additive measure bounded by a fixed multiple of its generic rank (depending on n and the arity). Invariance under permutations of slots therefore gives exact factorization of its restriction to one slot against the conditional rank of the projection. This retains the whole sequence of indices. In particular for two disjoint integral isomorphisms over the field $M:E\to E'$ and $N:F\to F'$ the local determinant of their tensor is
+$$
+ \int (r_F d_M + r_{E'} d_N).
+$$
+Here r is conditional rank, d is conditional full index, and the same central law works for all specified primes. Factor the map through the two changes separately and use index additivity. One guarded case for all elementary divisors is when one map admits an integral decomposition into powers of the uniformizer on represented summands.
+
+This requires no integral lift of an unknown central idempotent and no common coordinates within each block. It includes the free profile algebra since the indicated opposite pairs split in the residue model. The generic Jordan–Hölder determinant statement is a different result: conjugacy controls endomorphisms there; here both dimensions can change presentation. I will keep the hypotheses distinct.
