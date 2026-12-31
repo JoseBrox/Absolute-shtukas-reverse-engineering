@@ -1,0 +1,2622 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{Gaussian ranks}
+\hypersetup{pdftitle={Gaussian ranks and arithmetic minors},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\ad}{\operatorname{adj}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Matr}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\Gr}{\mathsf N}
+\newcommand{\rw}{\rho}
+\newcommand{\cin}{\subseteq}
+\newcommand{\bl}{\mathbf b}
+\newcommand{\al}{\mathbf a}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\mfp}{\mathfrak p}
+\newcommand{\mfo}{\mathfrak o}
+\newcommand{\col}{\mathrm{col}}
+\newcommand{\row}{\mathrm{row}}
+\newcommand{\rankdir}{Model/Gaussian/Rank}
+\newcommand{\logdir}{Model/Gaussian/LogVolume}
+\newcommand{\prodform}{Model/Gaussian/ProductFormula}
+\newcommand{\gmod}{Model/Gaussian/Model}
+\newcommand{\rmod}{Foundations/RankModule}
+\newcommand{\libat}[3]{\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/#1.lean\#L#2}{\textup{#3}}}
+\begin{document}
+\firstpage{AP-007.34x8j16}{Gaussian ranks and arithmetic minors}{
+We determine the effect of adding a common system of signed
+coefficients to the rows and columns of a labelled matrix.
+Under the Gaussian rank axioms in the cited Lean development
+the answer is exact at finite scale, over any commutative ring.
+It is an average over one ordinary Gaussian vector.
+The old labels may use unrelated permutations. For a field and
+a single frame the integrand is an integral of ordinary submatrix
+ranks. For the arithmetic construction by means of slopes the
+local log volumes are expectations of maxima over minors, with
+the actual local orders. The same description holds for systems
+of equations and their integral lattices. It gives a determinant
+degree independent of the frame on overlaps.}
+
+\paragraph{A two-prime example.}
+Take the integral matrix
+\[
+ V=\begin{pmatrix}1&0&2\\0&1&7\end{pmatrix}.
+\]
+Give its columns real scores $P_1,P_2,P_3$.
+They can be affine functions of the same standard normal variable,
+for example $0,Z,-Z$. One result below computes the geometric
+log volume as
+\[
+ \E\max\{P_1+P_2,\ P_1+P_3,\ P_2+P_3\}.
+\]
+At $2$ subtract one from the last entry \emph{inside} the maximum.
+At $7$ subtract one from the middle entry. This is because the
+three minors have absolute values $1,7,2$, in that order.
+At each place one can change the maximizing pair after paying the
+local cost. With the indicated scores, the losses at $2$ and $7$
+are respectively zero and $\E\min\{1,(-Z)_+\}$, where
+$a_+=\max(a,0)$.
+
+The starting axioms prescribe an exponential moment for a single
+entry. They give no explicit law
+of the filtration on a two-letter alphabet. The question is why a
+whole matrix should use a single Gaussian vector, and why the same
+vector should work at every place.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The answer for a matrix}\label{sec:answer}
+
+Here is the finite result for coefficients in one coordinate system.
+Let $E$ be a finite-dimensional real inner product space, $\gamma$
+the standard Gaussian probability on $E$ and $Z$ a random vector
+with this law. In particular
+$\E\exp\pair{x}{Z}=\exp(\norm x^2/2)$.
+The zero-dimensional case means evaluation at zero.
+
+For a matrix $M=(m_{ji})$ with finite row set $J$ and column set $I$,
+assign a pair $(y_j,\beta_j)\in E\times\R$ to each row and
+$(x_i,\alpha_i)\in E\times\R$ to each column. Write
+\begin{equation}\label{eq:scores}
+ A_i(z)=\exp(\alpha_i+\pair{x_i}{z}),\qquad
+ B_j(z)=\exp(\beta_j-\pair{y_j}{z}).
+\end{equation}
+The negative sign on the row is part of the convention. The
+\emph{rank} $\Gr$ in the next theorem is a real number assigned to
+a labelled matrix by the axioms of Section~\ref{sec:axioms}.
+It need not be an integer. The symbol $\rk_K$ denotes ordinary
+matrix rank over a field $K$.
+
+\begin{theorem}[One frame over a field]\label{th:field}
+For any Gaussian rank over $K$, if the coefficients are in one
+frame, then
+\begin{equation}\label{eq:finite}
+ \Gr(\bl,\al;M)=
+ \E\int_0^\infty\!\!\int_0^\infty
+ \rk_K M_{\{j:B_j(Z)>u\},\{i:A_i(Z)>v\}}
+ \dd u\dd v .
+\end{equation}
+Here $\bl,\al$ are the respective lists of labels.
+For the matrix of ones, over any nonzero commutative ring, the
+answer is $\E\big[(\max_j B_j(Z))(\max_i A_i(Z))\big]$, with a zero maximum
+for an empty list.
+\end{theorem}
+
+For example, for the identity matrix the answer is
+$\sum_i\exp(\alpha_i+\beta_i+\norm{x_i-y_i}^2/2)$.
+For a row of two ones with zero row label and with column weights
+$1,e^{sZ}$ in dimension one, $s\ge0$, it is
+\[
+        \tfrac12+e^{s^2/2}\Phi(s),
+\]
+where $\Phi$ is the standard normal distribution function. Complete
+the square on the positive half-line. The right derivative at zero
+is $1/\sqrt{2\pi}$. No limiting or independence convention enters
+\eqref{eq:finite}.
+
+\paragraph{Which matrices are covered?}
+A frame identifies a finite product of uniform alphabets with a
+coordinate system. Within it every score can use every coordinate.
+The vectors can have any real signs, relations or repetitions.
+Different identifications can give incompatible filtrations. The
+next theorem allows such earlier data and specifies which additional
+scores can be integrated out.
+
+\Needspace{8\baselineskip}
+\ntitle{The axioms and the scope of the result}\label{sec:axioms}
+
+We recall exactly the structure used from
+\swat{\rankdir/Defs}{41-L88}{GaussianRank} and
+\libat{LinearAlgebra/Rank/Sylvester}{57-L81}{SylvesterRank}.
+All rings in the paper are commutative with identity. A Gaussian
+rank is normalized at a unit, so the zero ring is excluded.
+
+\paragraph{Sites, profiles and labels.}
+Use countably many sites of each finite alphabet size $q\ge2$,
+and let the sample space be their Cartesian product. A local
+permutation acts by a permutation of the patterns on a finite set
+of sites, leaving all other coordinates unchanged. On finitely
+supported real coefficient vectors use the scalar product
+\[
+                 \pair{x}{y}=\sum_s x_s y_s\log q_s.
+\]
+A site of size one, if allowed, carries no information and can be
+omitted. For a local permutation $g$ and coefficients $x$, the
+profile at real level $t$ is the partition given by the sites
+$s$ with $x_s\ge t$, transported by $g$. Equivalently, test those
+coordinates after applying $g^{-1}$. A profile is this entire
+family of partitions. Two descriptions yielding the same partitions
+give the same profile. This includes the levels $t\le0$, at which
+the unlisted sites have coefficient zero. A \emph{frame} fixes $g$
+and allows all the coefficients to vary. A \emph{label} is a
+profile together with a real shift. In one frame we write it
+$(x,\alpha)$. Comparison of labels means equality of profiles and
+comparison of the shifts. See
+\swat{Model/Gaussian/Profile/Basic}{94-L122}{PartitionProfile}.
+
+\paragraph{Rank axioms.}
+For each finite matrix over the ring $O$ and lists of labels
+$\bl,\al$ on the rows and columns, respectively, there is a number
+$\Gr(\bl,\al;M)$. We use the following rules.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Form new rows by linear combinations of rows, and new columns
+by linear combinations of columns. At every nonzero coefficient of
+either operation the new label must be at most the old one.
+The rank cannot increase.
+\item With fixed labels the rank of a finite sum is at most the
+sum of the ranks, including the empty sum.
+\item The rank of a block triangular matrix is at least the sum of
+the ranks of its diagonal blocks, with inherited labels.
+\item With a fixed frame for each individual row and column, the
+rank is jointly convex in all coefficient vectors and shifts.
+\item For the entry $1$ in a single frame, the rank is
+\begin{equation}\label{eq:singleton}
+             \exp(\alpha+\beta+\norm{x-y}^2/2).
+\end{equation}
+\item Acting on all profiles by one local permutation preserves rank.
+\end{enumerate}
+The zero matrix has rank zero by (i) and (ii), so ranks are
+nonnegative. Zero rows or columns can be inserted or deleted freely.
+Block diagonal sums are additive by (i)--(iii). Transposition,
+interchanging the label lists, defines another Gaussian rank, since
+one can reverse the order of the diagonal blocks. All the inequalities
+below apply to the transpose with the same conventions.
+
+\paragraph{Additional coordinates.}
+Choose a finite set of old sites supporting the permutations and
+coefficient vectors of every label. Take finitely many other sites
+with their coefficient space $E$. Use a common frame on these
+new sites, which we can take to be the identity by (vi). Write
+$\al+x$ for the labels obtained by adjoining coefficients $x_i$
+on the new sites, leaving the shifts as they were.
+Write $\al[t]$ for keeping the old profiles and adding $t_i$
+to the shifts. Use the same notation on the rows.
+A local permutation on the old sites commutes with the addition
+of these new coordinates. We fix the displayed presentations
+when adjoining them.
+
+\begin{theorem}[Integration over additional sites]\label{th:external}
+For a Gaussian rank over $O$ and any finite labelled matrix,
+\begin{equation}\label{eq:external}
+\begin{split}
+ \Gr(\bl+y,\al+x;M)
+ &=\int_E \Gr\big(\bl[(-\pair{y_j}{z})_j],
+              \al[(\pair{x_i}{z})_i];M\big)\dd\gamma(z).
+\end{split}
+\end{equation}
+There is no compatibility condition between the old frames.
+\end{theorem}
+
+For example, the three old profiles might read the first bit,
+the second bit, and their sum modulo two. The last one uses
+a different permutation. Formula~\eqref{eq:external} can append
+the same normal variable to one, its negative to another and zero
+to the third. The rank on the right still retains all three old
+profiles. Treating the three old readings as jointly classical would
+lose their incidence relations.
+
+\paragraph{Strategy.}
+The proof has two parts. First we study the matrix of ones in
+one frame. With the rows fixed, the columns will give increasing
+chains of subspaces indexed by shifts. A convexity argument gives
+one inclusion between the chain at a midpoint and the midpoint
+of two chains. An inequality involving \emph{both} rows and columns
+forces equality. It is the only step where the lower bound on
+the second derivative is obtained.
+
+Second, an ordinary half-space in the new Gaussian coordinates
+will give complementary subspaces on every finite part of these
+chains. These decompositions persist when there are old frames.
+They let us compare two readings of the same column, and also of
+the same row, within each part. A permutation argument determines
+the proportions of an old matrix image on the parts. We prove
+Theorems~\ref{th:external} and \ref{th:field} in this order.
+
+Sections~\ref{sec:slopes}--\ref{sec:prices} apply the result to
+log volumes and arithmetic determinants, using the specific
+construction by means of slopes in
+\swcite{\prodform/MeanSlope}{MeanSlope}. Sections~\ref{sec:sections}--\ref{sec:degree} recover systems of
+equations, integral maps and a real degree. We distinguish the
+specific construction from an abstract model supplied with its
+filtrations.
+
+\Needspace{8\baselineskip}
+\ntitle{Realizing columns and their images}\label{sec:realization}
+
+We will use subspaces with real-valued rank. We give the
+realization in detail, since several comparisons below require
+different lists of rows on the very same subspaces.
+
+\paragraph{The input on subspaces.}
+The realization of a log volume in
+\swat{\rmod/LogVolume}{147-L177}{LogVolume} and
+\swat{\rmod/LogVolume}{295-L337}{the box formulas}
+uses a preordered set of column labels. Its input $V(v;a)$ is a
+real number for each matrix $v$ with column labels $a$. The
+following rules concern surjective matrices, except that direct
+sum additivity holds for all matrices.
+It is additive on direct sums and superadditive on block triangular
+matrices with surjective diagonal blocks. It does not increase under
+a change $v\mapsto l v q$ between surjections with the same number
+of output coordinates, where $q$ respects the labels as in (i).
+The output gives a subspace $U_a$ for each label and a modular
+value on the represented subspaces in every finite power. In
+particular, writing $U(a)=\prod_i U_{a_i}$, the value of
+\[
+                        vU(a)+U(b)
+\]
+is $V([v\mid 1];a,b)$. The identity in the last columns makes
+the displayed matrix surjective.
+
+Here and below subspaces over a ring mean the represented
+submodules. The
+\swat{\rmod/Points}{252-L279}{representation by points}
+and \swat{\rmod/Points}{350-L372}{its two operations}
+allow ordinary arguments with sums, intersections, relative
+images and preimages. Only the represented submodules and their
+metric limits are used. In this application there is a zero
+object. We denote the value by $\rw$, with $\rw(0)=0$.
+It adds on direct sums and in the image and kernel formula.
+It is strictly increasing on strict inclusions. The metric and
+one-sided loss are
+\[
+ d(U,V)=\rw(U+V)-\rw(U\cap V),\qquad
+ \ell(U,V)=\rw(U)-\rw(U\cap V).
+\]
+Thus $\ell(U,V)$ measures the part of $U$ lost on requiring
+membership in $V$. Both sums and intersections are continuous,
+and each is nonexpanding when one input varies. The realization
+is complete. For instance, an increasing sequence with bounded
+rank converges to its join, by the difference of the ranks.
+The same reasoning applies to decreasing sequences bounded below.
+
+\paragraph{One label for a column vector.}
+Fix a finite list $\bl=(b_j)_{j\in J}$ of row labels.
+Use column labels $(a,d)$ with $a$ a usual label and $d\in O^J$.
+Comparison requires the same $d$. For a matrix $v$ with rows $k$
+and columns $i$ define
+\begin{equation}\label{eq:block}
+ V(v;(a_i,d_i)_i)=
+  \Gr\big((b_j)_{k,j},(a_i)_i;
+                  (v_{ki}d_{ij})_{(k,j),i}\big).
+\end{equation}
+Here $d_{ij}$ is coordinate $j$ of $d_i$.
+Row operations on $v$ apply to every $j$ separately. A column
+operation preserving $d$ and respecting $a$ is allowed in
+\eqref{eq:block}. Direct sums and triangular blocks give the
+other two rules. Consequently the realization applies. Values
+on all subspaces are nonnegative. Indeed before completion they
+are differences between the value on a stacked matrix and the
+value with some of its rows removed, by the formula for
+\swat{\rmod/LogVolume}{171-L184}{systems of equations}.
+A column with $d=0$ gives a subspace of rank zero. By modularity
+and strictness every such subspace is the least one. Its
+coordinate powers are again least. This verifies the zero
+assertion above.
+
+Denote the column subspace by $U(a,d)$, the one for the
+$j$th coordinate vector by $E_j(a)$, and the one for $d$ all
+ones by $D_a$. Appending identity columns with $d=0$ in the
+box formula proves
+\begin{equation}\label{eq:boxrank}
+        \rw\left(v\prod_i U(a_i,d_i)\right)
+                        =V(v;(a_i,d_i)_i)
+\end{equation}
+for arbitrary matrices, including rectangular ones.
+In particular the sum of finitely many $D_a$ has the rank of
+the matrix of ones on the corresponding rows and columns.
+The axes $E_j$ are independent, meaning that the sum of any
+finite collections on distinct axes is direct. This follows by
+the block diagonal rule. Since $d=\sum_j d_j e_j$, the column
+rule gives
+\[
+                   U(a,d)\cin\bigoplus_j E_j(a).
+\]
+The displayed inclusion follows by adding that column to the
+right-hand side and checking that the rank is unchanged.
+
+\begin{lemma}[Keeping the indicated rows]\label{lem:read}
+In the realization for $\bl$, let $P_S$ denote projection onto
+the axes in $S\subset J$. Use only finite sums of axes large
+enough for the subspaces concerned.
+\begin{enumerate}
+\item $P_S U(a,d)=U(a,\one_S d)$, where $\one_S$ masks the
+coordinates outside $S$. The projected column subspaces with
+their matrix operations give the realization on the retained rows.
+\item In a product of copies of the realization, form
+$v\prod_i D_{a_i}$ and project its $k$th output to the axes in
+$S_k$. The rank is \eqref{eq:block} with every $d_i$ equal to
+the vector of ones and with just the rows $(k,j)$ for $j\in S_k$.
+In particular, for $v=M$ with row set $J$ and $S_j=\{j\}$ the
+rank is precisely $\Gr(\bl,\al;M)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A projection onto a summand $H$ along a complementary summand
+$L$ takes $X$ to $(X+L)\cap H$. To prove the first equality
+add the unwanted axes $E_j(a)$ to the column $U(a,d)$.
+Replacing $d$ by $\one_S d$ does not change this sum. Indeed
+the two enlarged lists of columns generate one another by the
+allowed operations, and appending both changes neither rank.
+Intersect with the retained axes.
+
+All ranks \eqref{eq:boxrank} of the masked lists are those
+computed with just the retained rows, since the omitted entries
+are zero. This also identifies expressions obtained by imposing
+equations and projecting the solutions. Their ranks are computed
+by the same stacked-matrix difference. Sums and intersections
+have such presentations by using separate variables and imposing
+addition or equality of the outputs. Thus distances agree as
+well, and the identification extends to limits.
+
+For the second assertion add to each output $k$ the sum of
+$E_j(a_i)$ over all $i$ and all $j\notin S_k$. Use separate
+input columns for these axes. In \eqref{eq:block} the added
+columns cancel the unwanted entries of each original column,
+using its own label. The resulting matrix is a direct sum of
+the desired matrix and the added axes. Subtract their rank to
+obtain the rank of the projection.
+\end{proof}
+
+All these arguments work with repeated rows, including two differently
+labelled versions of the same row of $M$. A useful bound follows
+from the kernel formula. If projection forgets rank at most
+$\epsilon$ on $L$, it forgets at most $\epsilon$ on any
+$U\cin L$. The image of $U\cap V$ is contained in the intersection
+of the images, with rank difference at most $\epsilon$ for
+$U,V\cin L$, by modularity. These statements also hold for
+coordinate projections on finite powers with their own kernel bounds.
+
+\Needspace{8\baselineskip}
+\ntitle{An auxiliary result for chains of columns}\label{sec:chains}
+
+Fix a finite-dimensional real coefficient space $E$.
+We will need the following numerical assertion twice. In it the
+rows and columns may be \emph{blocks}. Consider the rank $F(B,A)$
+of a matrix of ones with row list $B$ and column list $A$.
+Each entry of a list is a point of $E\times\R$. In the block
+case one point moves all coefficients and shifts on a fixed list
+by the same increments. Every block at that end is a copy of
+this list. We use a single frame throughout this assertion.
+
+Suppose that on one block against one block the rank is
+\begin{equation}\label{eq:laplace}
+ F(\{(y,\beta)\},\{(x,\alpha)\}) =
+ e^{\alpha+\beta}G(x-y),\qquad
+ G(x)=\int_E e^{\pair{x}{z}}\dd\nu(z),
+\end{equation}
+where $\nu$ is a finite positive measure and $G$ is finite
+everywhere. Thus $G$ has derivatives of all orders, by domination
+on compact sets by finitely many exponentials with larger
+coefficients. In both applications the column block will be a
+single column. For the argument we need the realization of sums
+of whole blocks against one fixed opposite block, in either
+orientation. This is obtained by taking the sum of the corresponding
+column subspaces, or by transposition.
+
+\begin{theorem}[Rigidity in a frame]\label{th:rigid}
+For a fixed row block with zero increments one has
+\begin{equation}\label{eq:rigid}
+ F(\{0\},A)=
+        \int_E\max_{(x,t)\in A} e^{t+\pair{x}{z}}\dd\nu(z).
+\end{equation}
+More precisely, let $C_x(t)$ be the subspace given by the
+column block $(x,t)$ in this realization. All these subspaces
+generate a distributive lattice. Their ranks, and the ranks of
+their finite sums and intersections, are computed by the events
+\begin{equation}\label{eq:chart}
+    s-\pair{x}{z}\le t,\qquad
+    (s,z)\in\R\times E,\qquad e^s\dd s\,\dd\nu(z).
+\end{equation}
+In this formula sums mean unions and intersections mean
+intersections. The assertion for rows interchanges the lists
+and replaces $z$ by $-z$.
+\end{theorem}
+
+A positive measure here can have total mass different from one.
+The proof occupies Sections~\ref{sec:chains}--\ref{sec:identify}.
+A translation of the column coefficient by a fixed $w$ replaces
+$\nu$ by $e^{\pair{w}{z}}\nu$. The same arguments apply with
+that change.
+
+\paragraph{Basic estimates.}
+Equal blocks may be duplicated and the smaller of two shifts
+on identical coefficients can be dropped. Ranks of lists increase
+under adjoining blocks and are bounded by the sum of the ranks
+of their entries. If the rows and columns are enlarged from
+$B,A$ to $B',A'$, then
+\begin{equation}\label{eq:rectangle}
+ F(B',A')+F(B,A)\ \ge\ F(B',A)+F(B,A').
+\end{equation}
+Indeed, use the larger and smaller row lists as two groups, and
+the smaller and larger column lists as the two groups of columns.
+The rank with these repetitions is $F(B',A')$. Subtract its
+lower left block to obtain a block triangular matrix. The cost is
+at most $F(B,A)$ by subadditivity, since changing a sign preserves
+rank. Now use (iii). This also proves \eqref{eq:rectangle} for
+increases of shifts by retaining duplicates of the lower labels.
+In particular the increase due to a column is nondecreasing in
+the row list. A simultaneous increase of all column shifts by
+$t$ is equivalent to increasing all row shifts by $t$. Along
+the line transferring this shift the rank is convex and bounded
+above by the sum of \eqref{eq:laplace}, which is constant on the
+line. A convex function bounded above on the real line is constant.
+
+For one fixed row block, $C_x(t)$ increases in $t$, is continuous
+in $t$ and has rank $e^tG(x)$. For $0<\theta\le1$,
+\begin{equation}\label{eq:exhaust}
+ \ell(C_x(t),C_y(s))
+ \ \le\ \theta e^{s+(t-s)/\theta}G\bigl(y+(x-y)/\theta\bigr).
+\end{equation}
+In the rank of the two columns, interpolate the extra column
+from a duplicate of $(y,s)$ to the extrapolated point on the
+right. Its extra rank at that point is at most its own rank.
+In particular each chain exhausts every finite sum of steps
+as its level tends to $+\infty$. The steps are jointly continuous
+in $x,t$, either by the same estimate and the triangle inequality,
+or since the rank of a two-column sum is finite and convex.
+A label in the convex hull of a list adds nothing, by convexity
+and duplication at the vertices. Thus
+\begin{equation}\label{eq:middle}
+ C_{(x+y)/2}((a+b)/2)\cin C_x(a)+C_y(b).
+\end{equation}
+
+\paragraph{The law of two chains.}
+For two increasing chains $C_x,C_y$ write $S,T$ for their
+respective arrival times, so $C_x(s)$ means $S\le s$. This is
+a way of recording ranks. The measure on $\R^2$ is determined by
+\[
+             \mu(S\le s,T\le t)=\rw(C_x(s)\cap C_y(t)).
+\]
+Rectangular differences are nonnegative by modularity. For example
+the difference of the right side at $s'>s$ is the rank of the
+image of $C_x(s')\cap C_y(t)$ modulo $C_x(s)$, hence increases
+in $t$. Continuity, zero lower limits and exhaustion give a
+locally finite Borel measure with respective marginals
+$G(x)e^s\dd s$ and $G(y)e^t\dd t$. The notation for the
+coordinates of this measure need not describe classical random
+variables for any third chain.
+
+Finite unions of lower rectangles are represented by sums of
+intersections. For corners $(s_i,t_i)$ with $s_i$ increasing and
+$t_i$ decreasing, the new summand at $i$ meets the preceding sum
+exactly in $C_x(s_{i-1})\cap C_y(t_i)$. Indeed the preceding sum
+is inside $C_x(s_{i-1})$ and contains this intersection.
+This proves the formula for the rank of the union. Unbounded
+rectangles with just one finite upper coordinate follow by
+exhaustion. The subspace for the intersection of two such unions
+lies in the intersection of their subspaces and has the same
+rank by modularity. This proves the claimed rules on two chains.
+
+Let $M_{xy}(t)$ be the subspace for $(S+T)/2\le t$.
+To include any boundary mass take decreasing outer approximations.
+In detail, intersect $C_x(a)+C_y(2t-a)$ over a countable dense
+set of $a$ including $t$. The finite intersections decrease
+inside a finite-rank subspace and represent events decreasing
+to the indicated half-plane. This construction is right
+continuous in $t$, and \eqref{eq:middle} gives
+\begin{equation}\label{eq:incl}
+                    C_{(x+y)/2}(t)\cin M_{xy}(t).
+\end{equation}
+The same construction works for any convex combination, with
+the two coefficients in place of the equal weights.
+
+\Needspace{8\baselineskip}
+\ntitle{The second derivative bounds the loss}\label{sec:upper}
+
+Fix $x,v\in E$ and $b\in\R$.
+We work at the row $(0,0)$ and column $(x,b)$.
+Put $f(t)=e^tG(x)$ and
+\[
+                        K=e^b\partial_v^2G(x).
+\]
+Here $\partial_v$ means a directional derivative. For $r\ge0$
+let $L_{\col}^{+}(r)$ be the limit, as $h\downarrow0$, of
+\[
+ \frac{F(\{0\},\{(x,b),(x+hv,b-hr)\})-f(b)}{h}.
+\]
+Define $L_{\col}^{-}$ by changing $v$ to $-v$. For $L_{\row}^\pm$
+keep the column $(x,b)$ and add the row $(\pm hv,-hr)$ to the
+row $(0,0)$. These one-sided derivatives exist by convexity.
+They are nonnegative and bounded by $Ce^{-r}$ by interpolation
+as in \eqref{eq:exhaust}, with $C$ depending on $x,v,b$.
+Write
+\[
+      I_\col=\int_0^\infty (L_\col^++L_\col^-)(r)\dd r,
+      \qquad
+      I_\row=\int_0^\infty (L_\row^++L_\row^-)(r)\dd r .
+\]
+
+\paragraph{A rule about the base of a derivative.}
+At a configuration of repeated copies of one row and one
+column, let $D$ be the one-sided directional derivative of the
+rank in the list of all parameters. This is a finite sublinear
+function. If $w$ moves all the copies of a row alike and all
+the copies of a column alike, $D(-w)=-D(w)$ by
+\eqref{eq:laplace}. Hence
+\begin{equation}\label{eq:separate}
+                    D(w+u)=D(w)+D(u).
+\end{equation}
+Apply subadditivity first to $w+u$, then to $(w+u)-w$.
+Only the motion common to all copies is separated by this rule.
+
+\begin{lemma}[Upper bound and the defect at the midpoint]\label{lem:upper}
+We have $2I_\col\le K$ and $2I_\row\le K$. More precisely, for
+$M_h=M_{x-hv,x+hv}$,
+\begin{equation}\label{eq:defect}
+ \lim_{h\downarrow0}\frac{2}{h^2}\int_{-\infty}^b
+       \big(\rw(M_h(t))-\rw(C_x(t))\big)\dd t
+                         =K-2I_\col .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the two arrival times $S,T$ of $x-hv,x+hv$ and their
+measure $\mu_h$. For real $S,T$ one has
+\begin{align*}
+ &(b-S)_+ +(b-T)_+-2(b-(S+T)/2)_+\\
+ &\quad =
+ \int_0^\infty\!\left(
+  \one_{\{S\le b-u,T>b+u\}}+
+  \one_{\{T\le b-u,S>b+u\}}\right)\dd u .
+\end{align*}
+If the two times straddle $b$ the answer is the lesser of the
+two distances to $b$, and otherwise it is zero.
+All terms on the left are integrable by the marginal formulas.
+The integral of the first term, for instance, is
+$e^bG(x-hv)$. Fubini's theorem therefore gives
+\begin{align}
+ &e^b\bigl(G(x-hv)+G(x+hv)-2G(x)\bigr)\notag\\
+ &\quad=2\int_{-\infty}^b\!\big(\rw(M_h(t))-\rw(C_x(t))\big)\dd t
+       + H_h,\label{eq:identity}\\
+ &H_h=\int_0^\infty\!\big(\mu_h(S\le b-u,T>b+u)
+                   +\mu_h(T\le b-u,S>b+u)\big)\dd u .\notag
+\end{align}
+The first mass in $H_h$ is the excess rank when a column
+$(x-hv,b-u)$ is adjoined to $(x+hv,b+u)$. Set $u=hr$.
+After dividing this excess by $h$, its limit is $2L_\col^-(r)$.
+Indeed subtract the common motion $(v,r)$ in the derivative
+using \eqref{eq:separate}. The remaining motion of the extra
+column is $(-2v,-2r)$. For $h\le1/2$ use
+\eqref{eq:exhaust} with $\theta=2h$ to bound the quotient by
+$Ce^{-r/2}$. The second mass gives $2L_\col^+(r)$ the same way.
+Consequently $H_h/h^2\to2I_\col$. This proves \eqref{eq:defect}
+and the column bound by \eqref{eq:incl}. Interchange rows and
+columns for the other bound, using the function $y\mapsto
+e^bG(x-y)$ on the row side.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Varying a row and a column together}\label{sec:switch}
+
+The reverse inequality comes from varying both lists before taking
+derivatives. It uses no differentiation of a maximum at a tie.
+
+\begin{lemma}[Lower bound]\label{lem:lower}
+With the preceding notation, $K\le I_\col+I_\row$.
+\end{lemma}
+\begin{proof}
+For $h>0$ take two rows with coefficients $0,hv$ and shifts zero,
+and two columns with coefficients $x,x+hv$ and common shift $t$.
+Index each list by $0,1$. For a chosen pair $i,j$ decrease the
+shift of column $i$ by $hu$ and of row $j$ by $hw$, with $u,w\ge0$.
+Denote the resulting rank by $H(t,u,w)$, suppressing the indices
+$i,j$. A suppression of $\infty$ means deletion. This agrees with
+the limit by the sum of the individual bounds in \eqref{eq:laplace}.
+
+For $0\le a\le a'$ and $0\le c\le c'$ define the rectangular
+difference at $t$ by
+\[
+ H(t,a,c)-H(t,a',c)-H(t,a,c')+H(t,a',c').
+\]
+It is nonnegative by \eqref{eq:rectangle}, and adds under
+subdivision. Denote by $D_{ij}$ its integral for $-\infty<t\le b$
+on the full rectangle $[0,\infty]^2$. These integrals are finite
+since each rank is at most a constant times $e^t$.
+Taking the alternating sum cancels every term except the four
+entries left by deleting one row and one column. Thus
+\begin{align}
+ e^b\bigl(G(x-hv)+G(x+hv)-2G(x)\bigr)
+   &=D_{01}+D_{10}-D_{00}-D_{11}\notag\\
+   &\le D_{01}+D_{10} .\label{eq:switch}
+\end{align}
+
+\paragraph{A bound on a strip.}
+Take the rectangle $[a,a+\delta]\times[0,a+\delta]$ and put
+\[
+   d(t,w)=H(t,a,w)-H(t,a+\delta,w),\qquad l=h(a+\delta).
+\]
+Instead of decreasing the shift of one row by $l$, decrease both.
+This can only decrease the column increment by \eqref{eq:rectangle}.
+The result is the same as lowering $t$ by $l$. Therefore
+\[
+       d(t,a+\delta)\ge d(t-l,0),\qquad
+       \int_{-\infty}^b\!\big(d(t,0)-d(t,a+\delta)\big)\dd t
+                 \le l\,d(b,0).
+\]
+Here $d(t,0)$ increases with $t$, again by transferring the
+common shift to both rows. The reflected rectangle has the
+same estimate with the roles interchanged.
+
+Use the strips with $a=k\delta$, $0\le k<n$, and their reflections.
+They cover $[0,n\delta]^2$. Positivity allows the overlap.
+Set
+\[
+ U(u)=H(b,u,0)-H(b,\infty,0),\qquad
+ W(w)=H(b,0,w)-H(b,0,\infty).
+\]
+The bound from the first collection of strips is at most
+$h\delta\sum_{k=0}^{n-1}U(k\delta)$ by summation by parts.
+The second gives the same expression for $W$.
+Let $n\to\infty$ and then $\delta\downarrow0$. Both functions
+are decreasing, with exponential tails by the entry bounds.
+We obtain
+\begin{equation}\label{eq:strip}
+            D_{ij}\le h\int_0^\infty(U(r)+W(r))\dd r .
+\end{equation}
+
+\paragraph{The four first derivatives.}
+For $i=1$ the extra column moves relative to its survivor
+by $(v,-r)$, and for $i=0$ by $(-v,-r)$. We claim
+\[
+ \lim_{h\downarrow0}U(r)/h\le
+ \begin{cases} L_\col^+(r)&i=1,\\ L_\col^-(r)&i=0.\end{cases}
+\]
+To see this, write the configuration with the extra column
+deleted as one with that slot equal to the surviving column.
+In both derivatives subtract the common motion of the surviving
+column using \eqref{eq:separate}. The difference has the form
+$D(R+C)-D(R)$, with $R$ the row motions and $C$ just the
+relative motion of the extra column. It is at most $D(C)$ by
+subadditivity. The latter is exactly the claimed one-column
+derivative since the two rows then coincide. The analogous
+bound for $W(r)/h$ uses the sign of the extra row, positive for
+$j=1$ and negative for $j=0$.
+
+For $0<h\le1$ both quotients are bounded by $Ce^{-r}$ uniformly
+in $h$. Interpolate just the suppressed slot with fraction $h$
+from the actual surviving slot. Its extrapolated coefficient
+is bounded, and its shift is that of the survivor minus $r$.
+Use the sum of \eqref{eq:laplace} over the other list.
+Divide \eqref{eq:switch} and \eqref{eq:strip} by $h^2$ and
+pass to the limit. Each of the four derivatives occurs once on
+the right. This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:little}
+For every $x,v,b$ one has $2I_\row=2I_\col=K$ and
+\[
+       \int_{-\infty}^b\ell(M_{x-hv,x+hv}(t),C_x(t))\dd t
+                            =o(h^2).
+\]
+\end{corollary}
+The statement is pointwise in the centre of the interval. We
+will not need a uniform rate.
+
+\Needspace{8\baselineskip}
+\ntitle{From local equality to straight lines}\label{sec:affine}
+
+Fix a finite sum $L$ of steps and a represented subspace
+$D\cin L$. The function
+\begin{equation}\label{eq:mean}
+ g_D(x)=\int_\R
+  \left(\rw(D\cap C_x(t))-\one_{\{t\ge0\}}\rw(D)\right)\dd t
+\end{equation}
+is the mean of minus the arrival time on $D$, without division
+by $\rw(D)$. This convention will apply also to $M_{xy}$.
+The negative tail is bounded by $e^tG(x)$.
+For the positive tail use $\ell(D,C_x(t))\le\ell(L,C_x(t))$,
+sum over the generators of $L$, and apply \eqref{eq:exhaust}
+with $\theta=1/2$. This gives $O(e^{-t})$ uniformly for $x$ on
+compact sets. In particular $g_D$ is continuous, and if
+$D_n\cin L$ converge to $D$ in rank distance then $g_{D_n}$
+converges pointwise to $g_D$. All the restricted chains have
+finite second moments as well.
+
+\begin{lemma}[Concavity of the restricted mean]\label{lem:concave}
+The function $g_D$ is concave on $E$.
+\end{lemma}
+\begin{proof}
+First suppose that on the segment in question
+$D\cin C_x(b)$ for a single $b\ge0$ and all $x$ on that
+segment. Take $x$ in its interior and write $x_\pm=x\pm hv$
+on this segment. Construct the midpoint of the two chains
+$D\cap C_{x_\pm}$ in the finite interval $[0,D]$ by the rule
+in Section~\ref{sec:chains}. It lies in $D\cap M_{x_-x_+}(t)$
+at every $t$, since the sum of two intersections with $D$ lies
+in the intersection of the sum with $D$. Its mean is the
+average of the two means, by the joint law of two chains.
+Both it and the chain for $x$ are full on $D$ at $b$.
+Consequently
+\begin{equation}\label{eq:compare}
+ \frac{g_D(x_-)+g_D(x_+)}2-g_D(x)
+ \le\int_{-\infty}^b
+     \ell(M_{x_-x_+}(t),C_x(t))\dd t=o(h^2).
+\end{equation}
+We used the fact that intersecting two nested subspaces with
+$D$ cannot increase their rank difference.
+
+A continuous function of one variable with \eqref{eq:compare}
+at every interior point is concave. Otherwise subtract the chord
+on a violating interval $[a,c]$ and add
+$\epsilon(t-a)(c-t)$ for sufficiently small $\epsilon>0$.
+There is still a negative interior minimum. At that point the
+centred second difference divided by $2h^2$ is nonnegative,
+contradicting the upper limit $-\epsilon$.
+This argument uses no interchange of a limit and a varying
+centre.
+
+\paragraph{Removing the uniform bound.}
+We give the approximation since the whole lattice need not have
+a finite top. It suffices to find $D_T\cin D$ of rank tending to
+$\rw(D)$, contained in every $C_x(2T)$ on the segment.
+Take an initial finite mesh with spacings at most $d_0$ in the
+norm of $E$. Use a uniform mesh, and take $d_0$ so small that
+\[
+             \sum_{k\ge0}\sqrt{d_0/2^k}<1,\qquad
+                          1/\sqrt{d_0}>4 .
+\]
+Intersect $D$ with $C_x(T)$ at its mesh points, losing $O(e^{-T})$
+by the tail estimate above. Refine by bisections. At refinement
+$k$ put $d_k=d_0/2^k$ and raise the allowed shift for the new
+points by $T\sqrt{d_k}$ over the preceding level.
+Comparison with an adjacent old point by \eqref{eq:exhaust}
+with $\theta=d_k$ bounds the loss per new point by
+\[
+                  C d_k\exp(2T-T/\sqrt{d_k}).
+\]
+The extrapolated coefficient stays within distance one of the
+segment. There are $O(2^k)$ new points. Thus the loss over
+all refinements tends to zero as $T\to\infty$.
+Take the decreasing limit. Continuity in $x$ extends the bound
+$2T$ to the entire segment. The first part applies to each
+$D_T$, and \eqref{eq:mean} passes to the limit.
+\end{proof}
+
+\begin{proposition}[Exact interpolation]\label{prop:interp}
+For every $x,y\in E$ and $t\in\R$,
+\[
+                 C_{(x+y)/2}(t)=M_{xy}(t).
+\]
+More generally, on the whole segment from $x$ to $y$ the
+arrival time is the same convex combination of the two
+endpoint times, in their joint law and on the corresponding
+subspaces.
+\end{proposition}
+\begin{proof}
+Take $D=C_x(a)\cap C_y(c)$. On this rectangle the mean for
+$M_{xy}$ is exactly $(g_D(x)+g_D(y))/2$, by the joint law on
+the rectangle. By concavity it is at most $g_D((x+y)/2)$.
+The reverse inequality follows from \eqref{eq:incl}, which
+gives inclusion at every level. The two restricted chains
+therefore agree. Indeed their nonnegative rank differences
+have zero integral, and the chains are right continuous.
+
+Exhaust by taking $a=c\to\infty$. At each fixed $t$ the
+midpoint has finite rank and is contained in $C_x(t)+C_y(t)$,
+so these rectangles exhaust it by the two-chain law.
+This proves the equality. The same proof for any convex
+combination uses redundancy of the intermediate column and
+Lemma~\ref{lem:concave}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A joint measure for the whole frame}\label{sec:flat}
+
+A list of three or more arbitrary chains of subspaces need not
+have a joint measure. For example, three distinct lines in a
+plane cannot be events of mass one in a space of mass two with
+all pairwise intersections null. We explain why the chains
+of Theorem~\ref{th:rigid} do have such a measure.
+
+\begin{lemma}[Restriction to a single step]\label{lem:restriction}
+For $D=C_0(b)$ the function $g_D$ is affine on $E$.
+The chains $D\cap C_x$ preserve the interpolation of
+Proposition~\ref{prop:interp} inside $[0,D]$.
+\end{lemma}
+\begin{proof}
+On a segment through the origin take endpoints far enough to
+contain zero and any two points in question on that line.
+All three chains are computed from the same pair of endpoint
+times. In particular $D$ is an event on this pair, and the mean
+on it is affine along the line. Thus
+$g_D(x)+g_D(-x)=2g_D(0)$. Concavity on the whole space now
+gives convexity as well.
+
+The interpolation of the restricted chains lies in the
+restriction of the interpolated chain, as in the proof of
+\eqref{eq:compare}. Their means agree by affinity. The tail
+estimates for \eqref{eq:mean} and equality for the unrestricted
+chains justify the comparison without a cutoff. Right continuity
+again gives equality of the subspaces.
+\end{proof}
+
+\paragraph{The finite-rank metric.}
+We recall the facts about real filtrations we use. A decreasing
+filtration has closed steps $X^a$ representing weights at
+least $a$. The chain $D\cap C_x(t)$ gives the filtration
+$X_x^a=D\cap C_x(-a)$ of $D$. Its weight is minus the arrival
+time. The squared distance of two such filtrations is the
+integral of the squared difference of their weights in their
+two-chain law. The norm is distance to the zero weight, and the
+pairing is
+\[
+          \pair{U}{V}
+             =\tfrac12\bigl(\norm U^2+\norm V^2-d(U,V)^2\bigr).
+\]
+The space is a complete $\mathrm{CAT}(0)$ cone. The midpoint
+averages the two weights on the two-chain lattice, and $U\co V$
+is twice this midpoint. In particular
+$\norm{U\co V}^2=\norm U^2+2\pair UV+\norm V^2$.
+These are the filtration operations of
+\libat{ValuedLattice/RealFiltration/Sum}{66-L132}{Sum}.
+One can first take finite chains, for which the rectangle
+calculation gives the laws of the weights, and then truncate
+and round in the squared distance. The averaging rule extends
+by continuity. The closed steps at atoms are recovered by
+one-sided limits. We give more details on the metric input in
+Section~\ref{sec:sources}.
+
+A set containing zero and closed under cone addition is called
+\emph{flat} here if the pairing with each member adds on its
+sums. We use the theorem
+\swat{Foundations/Filtration/Split}{55-L80}{IsFlat.exists\_isDistributive}
+that all the steps of such a set belong to one distributive
+sublattice. In a distributive sublattice a finite collection of
+subspaces has the ordinary event calculus. To see the measure,
+generate the finite distributive lattice by them and the two
+bounds. Represent this lattice by lower sets of its join-irreducible
+elements. The mass of a join-irreducible is its rank less that
+of its unique lower cover, by modularity. These laws agree
+under restriction. Continuous chains can be included by first
+using rational cuts and then taking limits.
+
+\begin{lemma}[Simultaneous distribution]\label{lem:distrib}
+All the $C_x(t)$ generate a distributive lattice. In the
+resulting rank measure the arrival times are affine in $x$,
+for any finite set of coefficients.
+\end{lemma}
+\begin{proof}
+Continue first in $D=C_0(b)$. The map $x\mapsto X_x$ in the
+finite-rank cone takes segments to segments with their affine
+parameter by Lemma~\ref{lem:restriction}. Distances on this
+image are translation invariant. Indeed for any $x,y,w$ take
+the two segments from $x,2y-x$ to the common endpoint $x+2w$.
+The distance between their midpoints is at most half the
+distance between their initial points. Hence
+\[
+           d(X_{x+w},X_{y+w})\le
+           \tfrac12d(X_x,X_{2y-x})=d(X_x,X_y),
+\]
+and the reverse follows by translating back.
+
+The squared distance to $X_z$ is therefore convex along the
+image and in fact satisfies the Euclidean midpoint identity.
+To verify this directly, put $n(u)=d(X_0,X_u)$. It is a seminorm
+by translation invariance and affine parametrization.
+The $\mathrm{CAT}(0)$ midpoint inequality implies
+\[
+ n(u+v)^2+n(u-v)^2\le2n(u)^2+2n(v)^2 .
+\]
+Replacing $u,v$ by $(u+v)/2,(u-v)/2$ gives the reverse inequality.
+Together with the midpoint identity for the squared norm in
+the filtration cone, this shows that $\pair{X_z}{X_x}$ is
+affine in $x$. The nonnegative multiples of the $X_x$ form a
+flat set. Indeed for $a,b'\ge0$ with $a+b'>0$,
+\[
+       aX_x\co b'X_y=(a+b')X_{(ax+b'y)/(a+b')},
+\]
+by the two-chain rule and Lemma~\ref{lem:restriction}. The
+affine identity gives additivity after multiplication.
+Thus the cited theorem applies to these filtrations.
+
+For fixed finitely many $C_x(t)$ their intersections with $D$
+tend in rank distance to the original subspaces as $b\to\infty$
+by \eqref{eq:exhaust}. Distributivity is an equality of
+continuous operations, so it passes to the limit. To obtain
+the joint law use increasing $D=C_0(n)$, $n$ a positive integer.
+The finite laws on these events agree by the distributivity
+just proved. They exhaust the steps. On the resulting
+$\sigma$-finite measure space the interpolation identity says
+that the times are affine. More explicitly, include $0$ and
+an orthonormal basis together with the desired finite list.
+A relation of convex combinations holds almost everywhere by
+successive interpolations, adjoining their finitely many
+intermediate points. Every affine relation follows by moving
+negative coefficients to the other side. This yields the
+assertion without an uncountable intersection of full-measure
+sets.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Identifying the measure}\label{sec:identify}
+
+We know the distribution of each linear combination of times
+corresponding to a coefficient. It is important here that
+the measures have infinite total mass. We give the uniqueness
+argument.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:rigid}]
+Let $s$ be the time at zero, and let the coordinates of $z$
+be $s$ minus the times at the basis vectors. Lemma~\ref{lem:distrib}
+gives one joint measure $\mu$ of $(s,z)$, for which the time
+at $x$ is $s-\pair{x}{z}$. If $G(0)=0$ the theorem is immediate.
+Otherwise disintegrate over the first coordinate in the form
+\[
+                   \dd\mu=e^s\dd s\,\dd\kappa_s(z)
+\]
+where $\kappa_s$ has mass $G(0)$ almost everywhere.
+This is the ordinary conditional distribution on bounded strips,
+with the constant $G(0)$ restored. For every smooth compactly
+supported function $\phi$ on $\R$,
+\begin{equation}\label{eq:test}
+   \int \phi(s-\pair{x}{z})\dd\mu
+                 =G(x)\int\phi(s)e^s\dd s .
+\end{equation}
+
+Fix $v$ and write $q=\pair{v}{z}$. On an integer strip
+$k\le s<k+1$, the set $q>u$ has $\mu$-mass at most
+$G(v)e^{k+1-u}$, by using the time at $v$. The same bound with
+$G(-v)$ holds for $q<-u$. Replacing $v$ by any positive
+multiple gives, for every $c>0$,
+\begin{equation}\label{eq:exp}
+      \int_{k}^{k+1}\int e^{c|q|}\dd\kappa_s(z)\dd s
+                               \le C_{c,v}
+\end{equation}
+uniformly in $k$. For example use the tail estimate with
+$(c+1)v$. This justifies differentiating \eqref{eq:test}
+at $x=hv$, $h=0$, to every order. Indeed on a distant strip a
+nonzero derivative of $\phi(s-hq)$ for $|h|\le1$ requires
+$|q|\ge |k|-C_\phi$, which absorbs both $e^s$ and any power
+of $|q|$ by \eqref{eq:exp}.
+
+Put $m_j(s)=\int q^j\dd\kappa_s(z)$.
+Differentiation and integration by parts in distributions give
+\[
+            (1+\partial_s)^j m_j(s)=\partial_v^jG(0).
+\]
+For $j\ge1$ the solutions are the constant on the right plus
+$e^{-s}$ times a polynomial of degree less than $j$.
+The latter term is zero by \eqref{eq:exp} as $k\to-\infty$.
+Consequently all the moments in direction $v$ agree with
+those of $\nu$. For a countable dense set of directions they
+do so simultaneously for almost all $s$, with exponential
+integrability by \eqref{eq:exp}. Uniqueness of the moment
+generating function in each of these directions, followed by
+continuity of the characteristic function, gives
+$\kappa_s=\nu$ almost everywhere. Integrating the union of
+the events in \eqref{eq:chart} proves \eqref{eq:rigid}.
+\end{proof}
+
+\begin{corollary}[The matrix of ones]\label{cor:ones}
+For a common frame the rank of the matrix of ones is
+$\int(\max_j B_j)(\max_i A_i)\dd\gamma$. For the diagonal
+columns $D_{(x,t)}$ against this row list the entire lattice
+of steps has law
+\[
+             s-\pair{x}{z}\le t,\qquad
+             e^s\dd s\,\max_j B_j(z)\dd\gamma(z).
+\]
+\end{corollary}
+\begin{proof}
+For one row the hypothesis of Theorem~\ref{th:rigid} is
+\eqref{eq:singleton}. Apply the theorem also to the transpose.
+In particular one column $(x,t)$ against the given rows has
+rank
+\[
+       \int e^{t+\pair{x}{z}}\max_j B_j(z)\dd\gamma(z),
+\]
+by translating the coefficient $x$ to the rows and using
+the Gaussian density, or directly by taking it as the fixed
+opposite block. For clarity, the singleton row function of $y$
+in this last calculation is $e^t\exp(\norm{x-y}^2/2)$,
+with measure $e^{t+\pair{x}{z}}\dd\gamma(z)$ and row sign
+negative. Move the entire row list by common increments $(y,\beta)$.
+The singleton column against this moving block satisfies
+\eqref{eq:laplace} with measure $\max_j B_j\,\dd\gamma$.
+A second application to this block gives both assertions.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Cutting by the additional coordinates}\label{sec:cut}
+
+We now allow arbitrary old frames as in Theorem~\ref{th:external}.
+Fix a finite list $\bl$ of rows, including any added coefficients
+in $E$. Use the realization of Section~\ref{sec:realization}.
+For an affine function $u(z)=c+\pair{v}{z}$ on $E$ write $a+u$
+for adjoining the coefficient $v$ and adding the shift $c$ to a
+label $a$. If $a$ already has new coefficients this notation
+adds to them. Write just $u$ for the label obtained in this way
+from zero. A \emph{pure} label in the next four sections means
+one of this last kind, with all old coefficients zero.
+In particular $n$ denotes the pure constant label of shift $n$.
+
+\paragraph{Bounds for unrelated frames.}
+We record two estimates. If a column and row have respective
+coefficient vectors $x,y$ in possibly unrelated frames, and
+shifts $\alpha,\beta$, then
+\begin{equation}\label{eq:mixedentry}
+ \Gr(\{b\},\{a\};1)\le
+   e^{\alpha+\beta}\big(e^{2\norm x^2}+e^{2\norm y^2}\big)/2 .
+\end{equation}
+Interpolate jointly between coefficient pairs $(2x,0)$ and
+$(0,2y)$, keeping both shifts. Each pair is in a common frame.
+Any scalar entry has rank at most that of $1$ by (i).
+Consequently constants with large positive shift exhaust every
+fixed column on every axis. Indeed add the fixed column to the
+constant $n$ and interpolate it halfway from a duplicate of $n$.
+Its extrapolated shift is $2\alpha-n$, and \eqref{eq:mixedentry}
+bounds its excess by $O(e^{-n})$.
+
+There is a dual estimate. Add a row of profile zero and shift
+$T$ to a fixed row list. For any fixed finite list of columns
+of ones, the loss from retaining just this added row is
+$O(e^{-T})$. To see this, interpolate the whole old row list
+halfway from duplicates of the added row. Bound the excess of
+the extrapolated rows by the sum of their entry ranks, using
+\eqref{eq:mixedentry}. These two estimates concern rank
+differences, even though the ranks of the added rows or
+columns grow without bound.
+
+\paragraph{Complementary parts on each axis.}
+Every row $b_j$ shares a frame with all pure labels, since its
+old permutation fixes the new sites. Thus on the $j$th axis
+the pure columns have the law of Corollary~\ref{cor:ones}.
+For functions of the new coordinates alone the measure there is
+\begin{equation}\label{eq:axis}
+    e^s\dd s\, w_j(z)\dd\gamma(z),\qquad
+    w_j(z)=\exp(\beta_j+\norm{y_j^{\,o}}^2/2-\pair{y_j^{\,e}}{z}),
+\end{equation}
+where $y_j^{\,o},y_j^{\,e}$ are the old and new row
+coefficients. The factor involving $y_j^{\,o}$ results from
+integrating the old Gaussian coordinates in that frame.
+We make no simultaneous assertion on those old coordinates.
+
+For a nonconstant affine function $u$ put $G=\{u>0\}$.
+Inside $E_j(n)$ the subspaces
+\[
+                       E_j(n)\cap E_j(Ru)
+\]
+converge in rank metric as $R\to+\infty$ to the part given
+by $G$. Indeed the corresponding events on $s\le n$ have
+the extra condition $s\le Ru(z)$ and converge in measure
+by \eqref{eq:axis}. The opposite sign gives a complementary
+part. These are actual represented subspaces by completeness.
+They give compatible decompositions for all $n$, all finite
+partitions by affine half-spaces, and all their refinements,
+by the same calculation in the distributive lattice.
+Hyperplane boundaries of nonconstant functions have measure
+zero. Constant tests give either the entire object or zero.
+
+Write $L_n=\bigoplus_j E_j(n)$ and $L_n(G)$ for the sum of
+the corresponding parts for a cell $G$ of any such partition.
+For any subspace $X$ in a finite sum of axes of fixed labels,
+define
+\[
+                         X[G]=\lim_{n\to\infty} X\cap L_n(G).
+\]
+The limit is increasing and bounded in rank. The sum of the
+$X[G]$ for a partition lies in $X$ and is direct. We say that
+the partition \emph{splits} $X$ if this sum is all of $X$.
+In particular every pure axis step is split. Exhaustion means
+$X\cap L_n\to X$. Use the same definitions in a finite power,
+putting the indicated cut in every coordinate.
+
+\begin{lemma}[Operations on parts]\label{lem:parts}
+For split subspaces, sums, intersections, products, maps by
+scalar matrices, and coordinate projections giving the retained
+rows in Lemma~\ref{lem:read} act on the parts separately.
+If $X$ is split by every individual test, it is split by every
+finite partition formed from them.
+\end{lemma}
+\begin{proof}
+Inside $L_n$ this is the direct decomposition by the cells.
+To justify working there, first observe that $X[G]\cap L_n$
+lies in $L_n(G)$, by nesting and continuity of intersection.
+Thus if $X$ splits, each $X\cap L_n$ splits too. Indeed in a
+finite sum of the approximating parts at level $m\ge n$,
+intersection with $L_n$ is computed componentwise. Pass to the
+limit in $m$. On $L_n$ the projections for different tests
+commute, since they are projections to sums of members of one
+direct decomposition. Invariance under each gives invariance
+under all their products. Matrices respect these cuts on powers.
+Coordinate projections to the retained axes also respect them,
+and their induced cuts are the same ones by their construction
+on the individual axes. Now pass to the limit in $n$.
+For projections on a fixed sum of axes one may take this limit
+in a common sum containing that fixed sum and $L_n$ at each
+stage. The value of the projection of a subspace does not
+depend on the larger sum. All the indicated operations are
+continuous, and $X\mapsto X[G]$ is nonexpanding as a limit of
+intersections. This proves the assertions.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Why the cuts respect a mixed column}\label{sec:mixed}
+
+The coordinate axes alone would not suffice. The entries of
+one column must carry the same vector at every row.
+
+\begin{lemma}[A decomposition of the diagonal column]\label{lem:diag}
+For every label $a$ and every affine new score $u$ one has
+\begin{equation}\label{eq:diag}
+       D_a=(D_a\cap D_{a+Ru})+(D_a\cap D_{a-Ru})
+                              \quad(R>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep $R$ fixed. Enlarge the row list by the single row of
+shift $T$ in Section~\ref{sec:cut}. In the enlarged realization
+write $A,B,C$ for the three diagonal columns on the right and
+left of \eqref{eq:diag}, in the order $a,a+Ru,a-Ru$.
+Projection onto the added row forgets at most $\epsilon_T=O(e^{-T})$
+of the rank on $A+B+C$. On that row the three labels share the
+frame of $a$. Their images $A',B',C'$ have
+\[
+                   A'=(A'\cap B')+(A'\cap C')
+\]
+by Theorem~\ref{th:rigid}, since at least one of the two new
+values of the score is at least the old value.
+By Lemma~\ref{lem:read} each image of an intersection misses
+at most $\epsilon_T$ of the indicated intersection.
+Thus the loss on replacing $A$ by
+$(A\cap B)+(A\cap C)$ is at most $3\epsilon_T$.
+Project instead to the original rows. This last loss cannot
+increase, and an image of an intersection lies in the
+intersection of the images. We get \eqref{eq:diag} by letting
+$T\to\infty$. The estimates were at fixed $R$, so no
+uniformity for unbounded labels is required.
+\end{proof}
+
+\begin{lemma}[Concentration on a half-space]\label{lem:half}
+Fix a finite sum $L$ of subspaces on axes of fixed labels.
+Suppose $X_R\cin L\cap D_{a+Ru}$ with $u$ nonconstant. Then
+\[
+                    \ell(X_R,X_R[\{u>0\}])\longrightarrow0 .
+\]
+If $u$ is a negative constant, $\rw(X_R)\to0$.
+\end{lemma}
+\begin{proof}
+The constant assertion follows from \eqref{eq:mixedentry}.
+For $\epsilon>0$ the label $a+Ru$ is the midpoint of the
+two labels $2R(u+\epsilon)$ and $2a-2R\epsilon$.
+Here $2a$ doubles all coefficients and the shift in the
+given presentation of $a$. These labels are in a single
+column frame, regardless of the rows. Convex redundancy gives
+\[
+               D_{a+Ru}\cin D_{2R(u+\epsilon)}+D_{2a-2R\epsilon}.
+\]
+The last summand has rank $O(e^{-2R\epsilon})$.
+First intersect $X_R$ with $L_n$ and with the first summand.
+The rank loss is at most
+$\ell(L,L_n)+O(e^{-2R\epsilon})$.
+The remaining subspace lies in
+\[
+               \bigoplus_j\big(E_j(n)\cap E_j(2R(u+\epsilon))\big).
+\]
+At fixed $n$, its loss on imposing $u>0$ is bounded in the
+limit by
+\[
+                    e^n\sum_j\int_{-\epsilon\le u\le0}
+                                            w_j\dd\gamma .
+\]
+This follows from \eqref{eq:axis} by dominated convergence.
+Let $\epsilon\downarrow0$, then $n\to\infty$.
+\end{proof}
+
+\begin{proposition}[Order on a part]\label{prop:order}
+All diagonal columns are split by the partitions of
+Section~\ref{sec:cut}. If $u\le v$ on a cell $G$ then
+\begin{equation}\label{eq:order}
+                          D_{a+u}[G]\cin D_{a+v}[G].
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the test $\{u>0\}$ the two terms in \eqref{eq:diag} can
+be restricted to their respective halves with total rank loss
+tending to zero by Lemma~\ref{lem:half}. Their restricted sum
+lies in the sum of the two parts of $D_a$. Hence these parts
+exhaust $D_a$. Apply Lemma~\ref{lem:parts}.
+
+For the inclusion, $a+u$ lies on the segment from $a+v$ to
+$a+u+R(u-v)$. The corresponding sum contains $D_{a+u}$.
+After intersecting with $D_{a+u}[G]$, the excess over the first
+summand is controlled by the second one on a bounded subspace.
+Explicitly, put $P=D_{a+u}[G]$ and $Q=D_{a+v}[G]$.
+By splitting, $P\cin Q+D_{a+u+R(u-v)}[G]$. The modular
+identity gives
+\[
+ \ell(P,Q)=\rw(P+Q)-\rw(Q)
+ \le \rw\big((P+Q)\cap D_{a+u+R(u-v)}[G]\big).
+\]
+The last intersection lies in a fixed finite sum of axes and
+has zero part on $\{u-v>0\}$. Its rank tends to zero by
+Lemma~\ref{lem:half}. For constant $u-v$ the result also
+follows directly from the order on labels.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Comparison of two readings of the same row}\label{sec:rows}
+
+For a given $M,\bl,\al$ write $Y$ for the image obtained by
+the final projections in Lemma~\ref{lem:read}. Define
+\[
+           \Gr_G(\bl,\al;M)=\rw(Y[G]).
+\]
+In each output we use its own axis cut.
+Proposition~\ref{prop:order} and Lemma~\ref{lem:parts} show
+that these numbers add under finite refinement and sum to the
+original rank. The rank on $G$ is nondecreasing when a column
+score is raised on $G$ while keeping its old data.
+
+We need the corresponding rule for rows. For a row $j$ its
+additional score in this rule is $c_j-\pair{y_j^{\,e}}{z}$,
+where $c_j$ is the increment of its shift. The minus sign
+comes from \eqref{eq:singleton}.
+
+\begin{lemma}[Two rows]\label{lem:rows}
+Suppose two copies of a row have the same entries and the
+same old label. On a cell $G$ where the additional score of
+the first is at least that of the second, deletion of the
+second preserves $\Gr_G$.
+\end{lemma}
+\begin{proof}
+First take just the two row labels and a single diagonal
+column of constant shift $n$. The two labels and every pure
+column belong to one frame. Their common old coefficient is $y^o$
+and we include the full shifts in $\beta_1,\beta_2$.
+Corollary~\ref{cor:ones} gives rank on $G$ equal to
+\begin{equation}\label{eq:tworow}
+ e^{n+\norm{y^o}^2/2}
+ \int_G \max_{j=1,2}\exp(\beta_j-\pair{y_j^{\,e}}{z})\dd\gamma(z).
+\end{equation}
+To verify that the parts here are the axis parts used to define
+$\Gr_G$, first take $G=\{u>0\}$. In the common chart the two
+complementary subspaces are limits of
+$D_n\cap D_{\pm Ru}$. By Lemma~\ref{lem:half} each lies in the
+corresponding axis part of $D_n$. Together they exhaust $D_n$,
+so there is equality. Intersections give the assertion on every
+cell. This proves \eqref{eq:tworow} with the required meaning.
+Projection onto the first row gives the same formula with just
+its exponential on $G$. Thus its kernel there has rank zero.
+
+For a finite column list, the image on this pair of equal
+rows lies inside the sum of the diagonal columns on the pair.
+Indeed each entry multiplies its column by a common scalar on
+the two rows. Equivalently, take the indicated one linear
+combination of the input columns and project the result onto
+the two axes. This sum is exhausted by intersection with the
+diagonal $D_n$, by the estimate after \eqref{eq:mixedentry}
+applied to the pair. It follows that on the part $G$ projection
+to the first row still has zero kernel. The same holds when
+all other outputs are retained, since the kernel of deletion
+injects into this kernel on the pair. The realization with the
+deleted row gives exactly the projected image with the same
+parts by Lemmas~\ref{lem:read} and \ref{lem:parts}.
+\end{proof}
+
+In particular raising the score of a row on $G$ cannot decrease
+the rank there. Append the new row, use the lemma to delete the
+old one, and compare with projection onto the old row.
+This argument keeps the same original input vector for both
+readings.
+
+\Needspace{8\baselineskip}
+\ntitle{The proportions and the integral formula}\label{sec:external}
+
+\begin{lemma}[Proportions for old data]\label{lem:proportions}
+When all labels use only the old sites,
+\[
+                 \Gr_G(\bl,\al;M)=\gamma(G)\Gr(\bl,\al;M).
+\]
+\end{lemma}
+\begin{proof}
+Use arbitrarily many disjoint copies of the new sites, with the
+same alphabet sizes in each. All constructions are consistent
+under enlarging the finite list of new sites, since a half-space
+uses only its own coefficients. Permuting these copies fixes the
+original labels. It preserves all the rank computations, including
+the axes, their intersections and the limits defining the parts.
+For finite operations this follows either from (vi) in the
+stacked-matrix formulas or from the induced action in
+\swat{\rmod/LogVolume}{339-L370}{LogVolume}. Continuity then
+gives it for the limits.
+
+Write $G_l$ for the same cell test on the $l$th copy. First
+replace $Y$ by its intersection $Y_n$ with the product of the
+corresponding constant axes of shift $n$ on the outputs.
+These subspaces still split. The measure on cells supplied by
+$Y_n$ is bounded above by a finite constant $C_n$ times the
+product Gaussian probability, independently of the number of copies.
+Indeed this follows from \eqref{eq:axis} on those output axes,
+since $y_j^{\,e}=0$. For $k$ copies, on their finite common
+partition, integrate $k^{-1}\sum_{l=1}^k\one_{G_l}-\gamma(G)$
+against these ranks. By permutation invariance the result is
+$\rw(Y_n[G_1])-\gamma(G)\rw(Y_n)$. Its absolute value is at most
+\[
+                  C_n\sqrt{\gamma(G)(1-\gamma(G))/k}
+\]
+by the ordinary variance of the count under product Gaussian
+probability. Let $k\to\infty$ at fixed $n$, then $n\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:external}]
+Partition a bounded box in $E$ into small boxes. On each cell,
+replace all the additional scores by their lower bounds and
+then by their upper bounds there. Proposition~\ref{prop:order}
+and Lemma~\ref{lem:rows} bracket the rank on the cell by the
+ranks with these constant increments. By
+Lemma~\ref{lem:proportions} the latter are exactly the cell's
+Gaussian probability times the indicated original ranks.
+Convexity implies continuity in the finite list of shifts.
+On a fixed bounded box the two sums therefore tend to the
+same integral as the mesh tends to zero.
+
+For the original image the rank outside growing boxes tends to
+zero. First intersect with the constant axes as above, then
+use integrability of the densities in \eqref{eq:axis} and finally
+let the constant tend to infinity. On the integral side
+\eqref{eq:mixedentry} bounds the integrand by a finite sum of
+exponentials of affine functions. This proves \eqref{eq:external}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:field}]
+By common relabelling take the common frame to be the identity.
+Use Theorem~\ref{th:external} with all the coefficients on the
+new sites. It remains to evaluate a matrix with constant shifts.
+Sort the row weights $B_j$ and column weights $A_i$ separately in
+decreasing order. Adding a multiple of an earlier row to a later
+one preserves rank, since the row operation and its inverse are
+allowed. The same holds for columns. Nonzero scalar rescalings
+are invertible over $K$.
+
+These operations give a matrix with at most one $1$ in each row
+and column and all other entries zero. Use the first nonzero row
+and its first nonzero entry, scale it to one, and clear the entries
+to its right and below. Continue on the remaining rows and
+columns in their original order. Every initial rectangular
+submatrix has unchanged ordinary rank. Thus its rank counts the
+retained ones it contains. The labelled rank of the reduced
+matrix is the sum of $A_iB_j$ over these ones by the block
+diagonal rule. Integrating the initial-rectangle ranks over
+$u,v$ gives exactly this sum. Sorting within ties does not
+change the answer. Corollary~\ref{cor:ones} gives the assertion
+over a ring.
+\end{proof}
+
+\paragraph{The distinction between two products.}
+The matrix in \eqref{eq:finite} compares the original rows and
+columns. The two positive integration variables just measure the
+lengths of intervals of allowable weights. They are unrelated
+to independence of the Gaussian scores. For example take a single
+unit entry and use the same coefficient $x$ on its two sides,
+with zero shifts. Its rank is one. Using independent copies of
+the Gaussian vector would give $e^{\norm x^2}$. Conversely,
+two labels supported on disjoint site sets really do have
+independent coordinates in a common frame. The distinction
+follows from the projection argument above.
+
+\paragraph{A formula in the original coordinates.}
+For a full row rank $r$ matrix over a field with zero row
+labels, sort the column scores
+$P_i(z)=\alpha_i+\pair{x_i}{z}$ decreasingly. Keep a column
+when it increases the span of those already kept. Let $I(z)$
+be the resulting basis, breaking ties by a fixed order.
+The reductions in the proof show for $t>0$ that
+\begin{equation}\label{eq:greedy}
+           \Gr(0,t\al;M)=\E\sum_{i\in I(Z)} e^{tP_i(Z)}.
+\end{equation}
+Here $t\al$ multiplies the coefficients and shifts by $t$.
+At every threshold the kept columns have the greatest possible
+number above that threshold. In particular they maximize the
+sum of the scores among bases. Differentiating \eqref{eq:greedy}
+at zero from the right gives
+\[
+  \lim_{t\downarrow0}\frac{\Gr(0,t\al;M)-r}{t}
+       =\E\max_{\det M_I\ne0}\ \sum_{i\in I}P_i(Z).
+\]
+All integrands are bounded after differentiation, for $t\le1$,
+by integrable sums of $|P_i|e^{|P_i|}$.
+
+\Needspace{8\baselineskip}
+\ntitle{From ranks to log volumes}\label{sec:slopes}
+
+We now specify how much of the result passes through the
+generalized limit used in the arithmetic construction.
+Let $V$ be a surjective matrix over $O$ with $r$ rows.
+For a family of Gaussian ranks $\Gr_\lambda$ over $O$ and
+scales $t_\lambda$ tending to zero through positive values,
+the numbers to be averaged are
+\begin{equation}\label{eq:slopes}
+             \frac{\Gr_\lambda(0,t_\lambda\al;V)-r}{t_\lambda}.
+\end{equation}
+The scale and the rank may both vary. We allow any positive
+linear generalized limit on functions bounded along the given
+filter, normalized on constants and agreeing with ordinary limits
+along the filter. Denote the resulting function of $\al$ by
+$J_O(V;\al)$. In the source the simultaneous average is invariant
+under rotations, an additional hypothesis for the model there.
+See \swat{\prodform/MeanSlope}{30-L100}{MeanSlope}.
+The following conclusion does not need invariance of the average.
+
+\begin{theorem}[Integration of slopes]\label{th:slopes}
+For every such mean and every list of old labels,
+\begin{equation}\label{eq:slopes-gauss}
+    J_O(V;\al+x)
+      =\int_E J_O(V;\al[(\pair{x_i}{z})_i])\dd\gamma(z).
+\end{equation}
+Over a field, for a single frame this gives
+\begin{equation}\label{eq:global}
+        J_K(V;\al)=\E\max_{\det V_I\ne0}
+                               \sum_{i\in I}P_i(Z)
+\end{equation}
+where $P_i(z)=\alpha_i+\pair{x_i}{z}$.
+\end{theorem}
+\begin{proof}
+At zero labels the rank is $r$ by a right inverse and comparison
+with the identity. Fix the old frames and write $q$ for all
+coefficient vectors and shifts, and $F(q)$ for the rank at
+zero row labels. Convexity on the segment from zero to $q$
+and the supporting secant from $-q$ to zero give for $0<t\le1$
+\[
+       r-F(-q)\ \le\ \frac{F(tq)-r}{t}\ \le\ F(q)-r.
+\]
+We have
+$F(q)\le r\sum_i\exp(\alpha_i+\norm{x_i}^2/2)$
+if $x_i$ here denote the coefficients in $q$, by bounding
+each entry separately. These give bounds on compact sets
+independent of the rank and the scale. In the integral of
+\eqref{eq:slopes-gauss} only the shifts vary with $z$, so we
+obtain the uniform majorant $C\exp(C\norm z)$ for those slopes.
+They are equicontinuous on each compact box by convexity and
+the uniform bound on a larger box. Indeed each directional
+slope is bounded using unit segments in that larger box.
+
+By Theorem~\ref{th:external} the integral formula for
+\eqref{eq:slopes} holds at every scale. Approximate the
+integrals uniformly by finite sums, first removing the tails
+and then partitioning a box. A positive normalized generalized
+limit commutes with the finite sums and has error at most the
+uniform error. This gives \eqref{eq:slopes-gauss} without any
+countable additivity assumption on the mean. Over a field the
+right derivative in \eqref{eq:greedy} is independent of the
+rank, as is the entire expression before differentiation.
+This proves \eqref{eq:global}.
+\end{proof}
+
+\paragraph{The actual filtration law.}
+Consider the Gaussian model constructed by
+\swat{\gmod/OfLogVolume}{204-L220}{OfLogVolume}
+from a global mean as above with the other required invariances.
+A step for a label $(x,\beta)$ is a closed upper cut at
+$-\beta$ of the unnormalized filtration. Its rank is exactly
+\begin{equation}\label{eq:step-law}
+                 \Pr\{\pair{x}{Z}+\beta\ge0\}.
+\end{equation}
+Here and below $\Pr$ refers to ordinary Gaussian probability.
+
+To check the boundary convention, let $H(a)$ be the global
+log volume of the row $(1,1)$ at labels $(x,\beta)$ and
+$(0,a)$. By \eqref{eq:global} this is
+$\E\max(\pair{x}{Z}+\beta,a)$. At depth one the source defines
+the step as the decreasing limit of the layers for
+$(Tx,T\beta)$ as $T\to\infty$.
+By the \swat{\gmod/Steps}{108-L135}{layer limit}
+and \swat{\gmod/Steps}{266-L279}{layer value formula}
+its rank minus one is
+\[
+           \lim_{T\to\infty} T\bigl(H(-1/T)-H(0)\bigr)
+             =-\Pr\{\pair{x}{Z}+\beta<0\}.
+\]
+This proves \eqref{eq:step-law}, including $x=0$.
+In particular the unnormalized squared norm on a two-letter
+site of coefficient one is $\log 2$. The normalizing factor
+of the cited construction is \emph{one}.
+
+All profiles of any one frame have the joint Gaussian law
+with the stated scalar product. Indeed the source filtration
+is additive in the signed coefficients in one frame.
+Consequently the image is flat. For instance the norm
+formula, also applied to the difference of the coefficient
+vectors and their sum, gives the usual pairing and its
+additivity. The steps therefore distribute, and all linear
+combinations have the laws just computed. This determines
+each finite joint law by its characteristic function.
+The same is true in every special fibre of the constructed
+adelic model. For each profile the
+\swat{Model/Adelic/Reduction}{76-L97}{reduction at the place}
+preserves the step ranks, and additivity in a frame holds
+again in the special fibre. This argument makes no assertion
+that arbitrary sums and intersections are preserved by reduction.
+
+The conclusion uses the specified origin of the global log
+volume as a mean of slopes. In particular we have not assumed
+that an arbitrary abstract Gaussian model comes with this law.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering local orders}\label{sec:local}
+
+Let $K$ be a number field with ring of integers $\cO_K$.
+For a nonzero prime ideal $\mfp$ let $v_\mfp$ be its integer
+valuation, normalized by $v_\mfp(\mfp)=1$, and put
+\[
+           w_\mfp=\frac{\log|\cO_K/\mfp|}{[K:\Q]} .
+\]
+If $p$ is the rational prime below $\mfp$, write
+$e_\mfp=v_\mfp(p)$. In particular
+$\sum_{\mfp\mid p}w_\mfp e_\mfp=\log p$.
+Write $\|a\|_{\mathrm h}$ for the largest modulus of the
+images of $a$ under the embeddings of $K$ in $\C$.
+
+We use the data of
+\swat{\prodform/Defs}{111-L154}{LocalLogVolumeFamily}.
+They include the global log volume $J$, and a convex log volume
+$\Delta_\mfp$ at each prime, over the ring of all algebraic
+integers. For each surjective integral matrix $V$ and finite
+set $S$ of primes,
+\begin{equation}\label{eq:source-bound}
+  0\le \sum_{\mfp\in S}w_\mfp(J-\Delta_\mfp)(V;\al)
+       \le\sum_j\log\sum_i\|V_{ji}\|_{\mathrm h}.
+\end{equation}
+We also use the lower bound on local order for every
+$a\in\mfp^d$, $d\in\Z_{\ge0}$. It says that the row $(a,1)$
+with zero coefficients and shifts $0,-d$ has local value $-d$.
+In this and the next section the labels will have zero
+coefficients. The argument for these labels uses only the
+log-volume axioms, including \eqref{eq:source-bound} and the
+lower bound on order.
+
+\paragraph{Balls and finite quotients.}
+Fix $\mfp$ temporarily. Write $\mfo$ for the subspace given
+by shift zero and $B(s)$ for the one given by shift $-s$,
+$s\in\R$, in the log-volume realization at this place.
+They are the balls of the coefficient-zero filtration, and
+$B(0)=\mfo$. The value of $B(s)$ is $-s$.
+In this realization values can be negative. A rank in a
+finite interval means the value minus that of its bottom.
+For $R>0$ the interval from $B(R)$ to $\mfo$ is denoted by
+$\mfo/B(R)$ and has rank $R$. Sums and intersections in
+it are computed modulo $B(R)$. One can equivalently work with
+the represented submodules of the quotient at every occurrence
+below.
+
+The action of a real shift translates all balls and preserves
+differences of values, by
+\swat{\logdir/Realization}{52-L75}{the real label action}.
+It commutes with the scalar maps, in the sense that it preserves
+all relative image and preimage operations. For $a\in\mfp^d$
+the lower bound on order gives
+\begin{equation}\label{eq:orderinc}
+                         aB(s)\cin B(s+d)
+\end{equation}
+for every $s$, by the box formula and translation.
+Here $aB(s)$ denotes the ordinary image in the representing
+module. When a lower ball has to be added to make it a
+represented subspace, every assertion about its rank will
+include that ball.
+
+\begin{proposition}[Exact scalar image]\label{prop:scalar}
+For $0\ne a\in\cO_K$, $d=v_\mfp(a)$, and $R\ge s+d$,
+\begin{equation}\label{eq:scalar}
+                   aB(s)+B(R)=B(s+d).
+\end{equation}
+In particular the image and the kernel of multiplication
+by $a$ on $\mfo/B(R)$, $R\ge d$, are respectively
+$B(d)/B(R)$ and $B(R-d)/B(R)$.
+\end{proposition}
+\begin{proof}
+First take $a=p$. In \eqref{eq:source-bound} use the row
+$(p^m,1)$ at shifts $0,-L$, taking $S$ to consist of all primes
+over $p$ and $L\ge m\max_{\mathfrak q\mid p}e_{\mathfrak q}$.
+The global value is zero. Indeed the first column is a
+nonzero scalar over the field, its shift is greater, and the
+column and row rules compare both ways with the unit entry.
+At each $\mathfrak q\mid p$ the local value is at most
+$-m e_{\mathfrak q}$ by \eqref{eq:orderinc}.
+The sum of these compulsory losses is $m\log p$.
+The right side of \eqref{eq:source-bound} is
+$\log(p^m+1)$, leaving at most $\log(1+p^{-m})$ for all
+additional losses.
+
+Write $e=e_\mfp$ and take $R\ge e$ fixed. Require also
+$L\ge(m-1)e+R$. Then
+\[
+ p^m\mfo+B(L)\cin
+           pB((m-1)e)+B((m-1)e+R).
+\]
+The right side is the translate of $p\mfo+B(R)$.
+If that last subspace had value $-e-\delta$ with $\delta>0$,
+the additional loss at $\mfp$ would be at least
+$w_\mfp\delta$ for every $m$. Letting $m\to\infty$ rules
+this out. Inclusion and strictness give \eqref{eq:scalar}
+for $p$ at $s=0$, hence at every $s$ by translation.
+Iteration gives the assertion for powers of $p$. In the
+iteration an error in a sufficiently deep ball remains in
+a deep ball by \eqref{eq:orderinc}.
+
+An element $c\in\cO_K\setminus\mfp$ acts invertibly on each
+bounded interval of balls. For example choose $c'$ integral
+with $cc'\equiv1\bmod\mfp^l$ for $l$ greater than the length
+of the interval, and use \eqref{eq:orderinc}. Now for
+$0\ne a\in\cO_K$ choose $m$ with $me\ge d$ and write
+$p^m/a=b/c$ in the localization at $\mfp$, with $b,c$ integral
+and $c\notin\mfp$. Then $v_\mfp(b)=me-d$. For every $L\ge me$,
+\[
+ B(me)=p^m c\mfo+B(L)
+       \cin aB(me-d)+B(L)\cin B(me).
+\]
+The first equality uses the inverse of $c$ on a sufficiently
+long interval. Translating and allowing any $L\ge me$ gives
+\eqref{eq:scalar}. The asserted kernel contains $B(R-d)/B(R)$
+by \eqref{eq:orderinc} and has rank $d$ by the image formula.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The local formula for a matrix}\label{sec:minors}
+
+For a surjective $r$ by $l$ matrix $V$ over $\cO_K$, let
+$\cB(V)$ consist of its sets of $r$ columns with nonzero
+determinant. The empty determinant is one. On pure shifts $t_i$
+we have
+\begin{equation}\label{eq:pure}
+ \Delta_\mfp(V;t)
+   =\max_{I\in\cB(V)}
+           \left(\sum_{i\in I}t_i-v_\mfp(\det V_I)\right).
+\end{equation}
+We prove the formula to keep track of the exact allowed
+quotients. No assumption of freeness of the representing
+module is needed.
+
+\begin{proof}[Proof of \eqref{eq:pure}]
+The case of zero rows is immediate. By translating all shifts
+we may take $\max t_i=0$. Such a translation by $c$ adds $rc$
+to the volume, by the
+\swat{\logdir/Basic}{109-L132}{common shift rule}.
+Take a large positive integer $R$. In $\mfo/B(R)$ denote the
+image of $B(s)$ by $\bar B(s)$ for $0\le s\le R$ and put
+$\bar B(s)=0$ for $s>R$. The rank of the image of
+$\prod_i\bar B(-t_i)$ under $V$ is
+$\Delta_\mfp(V;t)+rR$. Indeed, append the identity columns
+with shift $-R$. A right inverse over $\cO_K$ shows that
+they add no volume when $R\ge\max_i(-t_i)$. Now use the
+\swat{\logdir/Realization}{125-L148}{bordered volume formula}
+and subtract the value of the bottom.
+
+Choose a maximizing $I$, put $W=V_I$, $d=v_\mfp(\det W)$,
+and $L=\max_i(-t_i)$. We may take $R>2d+L+1$. The action
+of $\cO_K$ on the quotient extends to $\cO_{K,\mfp}$, since
+all denominators are invertible there by the preceding proof.
+Over this discrete valuation ring put $W$ in Smith normal form
+using invertible matrices on the whole power of the quotient.
+By Proposition~\ref{prop:scalar} the kernel of $W$ has rank
+$d$. It lies in $\bar B(R-d)^r$ by the adjugate identity,
+hence is contained in $X=\prod_{i\in I}\bar B(-t_i)$.
+The rank of $WX$ is therefore $rR+\sum_{i\in I}t_i-d$.
+Also
+\[
+                       \bar B(L+d)^r\cin WX .
+\]
+Indeed $X$ contains $\bar B(L)^r$, the adjugate preserves
+this smaller power and the scalar $\det W$ maps it onto
+$\bar B(L+d)^r$.
+
+For a column $v_j$ outside $I$, write
+$c=\ad(W)v_j$ with $\ad$ denoting the adjugate.
+Optimality under a column replacement gives
+\[
+                    v_\mfp(c_i)-t_j\ \ge\ d-t_i
+                         \qquad(i\in I),
+\]
+with order $+\infty$ for zero. Thus for any
+$u\in\bar B(-t_j)$ each $c_i u$ can be written as
+$(\det W)z_i$ with $z_i\in\bar B(-t_i)$, by the exact scalar
+formula. Now $v_j u-Wz$ is killed by $\det W$, so lies in
+$\bar B(R-d)^r\cin WX$. This proves that $WX$ is already
+the entire required image. Subtract $rR$.
+\end{proof}
+
+\begin{theorem}[One law at every place]\label{th:arithmetic}
+Take the global and local log volumes constructed by the
+simultaneous means of slopes in
+\swcite{\prodform/MeanSlope}{MeanSlope} and
+\swcite{Model/Gaussian/Main}{Gaussian.Main}.
+For $V$ as above with columns in a single frame, put
+$P_i(z)=\alpha_i+\pair{x_i}{z}$. Then
+\begin{align}
+ J(V;\al)&=\E\max_{I\in\cB(V)}\sum_{i\in I}P_i(Z),\notag\\
+ \Delta_\mfp(V;\al)
+   &=\E\max_{I\in\cB(V)}
+        \left(\sum_{i\in I}P_i(Z)-v_\mfp(\det V_I)\right)
+                          \quad\text{for every $\mfp$}.\label{eq:joint}
+\end{align}
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{th:slopes} globally and separately at every
+place. The pure-shift formulas are \eqref{eq:global} and
+\eqref{eq:pure}. The integral matrix remains surjective after
+extension to the rings used in the local means, by its right
+inverse. Both integrands are functions of one and the same
+score vector.
+\end{proof}
+
+This is an equality for the actual means in the construction.
+For an abstract local log-volume family satisfying the stated
+axioms, the proof of \eqref{eq:pure} still applies.
+Passing from that identity to \eqref{eq:joint} uses the origin
+of the volumes in the Gaussian ranks. We have identified their
+values. We do not infer equality of arbitrary integral lattices
+from those values.
+
+\Needspace{8\baselineskip}
+\ntitle{The determinant bound and its exact difference}\label{sec:prices}
+
+For an embedding $\sigma:K\to\C$ put $V_\sigma=\sigma V$ and
+choose positive numbers $z_{\sigma i}$ for its columns.
+Write $d_K=[K:\Q]$ and count each embedding, including both
+members of a complex pair. For a real vector $a$ on the columns
+define
+\begin{equation}\label{eq:cost}
+ \cC(a,z)=\frac{1}{d_K}\sum_\sigma
+ \left(
+ \log\det(V_\sigma\diag(z_{\sigma i})V_\sigma^*)
+                 -\sum_i a_i\log z_{\sigma i}\right),
+\end{equation}
+where $*$ denotes conjugate transpose.
+For each $\sigma$ let $p_\sigma$ be the probability on
+$\cB(V)$ proportional to
+\[
+                       |\sigma(\det V_I)|^2\prod_{i\in I}z_{\sigma i}.
+\]
+It is positive on every basis. The entropy of a probability $q$
+is $H(q)=-\sum_I q_I\log q_I$, and its relative entropy with
+respect to a positive probability $p$ is
+$D(q\Vert p)=\sum_I q_I\log(q_I/p_I)$, with zero summands
+where $q_I=0$. All logarithms are natural.
+
+A subgradient of $J$ in the column shifts at $\alpha$ is a
+vector $a$ such that
+$J(\alpha+h)\ge J(\alpha)+a\cdot h$ for all $h$, with the
+other data fixed. In the setting of Theorem~\ref{th:arithmetic}
+write $P_I=\sum_{i\in I}P_i$.
+
+\begin{theorem}[Exact difference]\label{th:gap}
+For any such subgradient there is a choice of a maximizing basis
+$I$ for $P_I(Z)$, allowing randomization on ties, with
+$a_i=\Pr(i\in I)$. For every such choice, with law $q$, put
+\[
+ R_\mfp(I,Z)=
+     \max_{L\in\cB(V)}\{P_L(Z)-v_\mfp(\det V_L)\}
+                  -P_I(Z)+v_\mfp(\det V_I).
+\]
+Then
+\begin{align}
+ &\cC(a,z)-2\sum_\mfp w_\mfp(J-\Delta_\mfp)(V;\al)
+ \notag\\
+ &\quad =
+ H(q)+\frac{1}{d_K}\sum_\sigma D(q\Vert p_\sigma)
+          +2\sum_\mfp w_\mfp\E R_\mfp(I,Z).
+                                      \label{eq:slack}
+\end{align}
+Every term on the right is nonnegative. Only finitely many
+prime terms on either side can be nonzero.
+\end{theorem}
+\begin{proof}
+Group the samples according to their set of maximizing bases.
+There are finitely many such sets. On each choose any
+probability on that set. The possible column inclusion vectors
+form the sum of the corresponding convex hulls of basis
+indicators, weighted by the probabilities of the groups.
+Its support function at $h$ is the expectation of the largest
+$\sum_{i\in I}h_i$ among the active bases. This is exactly the
+right directional derivative of $J$, by bounded convergence.
+The subgradient inequality and separation from a closed convex
+set give the claim.
+
+Theorem~\ref{th:arithmetic} gives
+\[
+       J-\Delta_\mfp=\E v_\mfp(\det V_I)-\E R_\mfp(I,Z).
+\]
+For a nonzero integral determinant $D$, the product formula is
+$\sum_\mfp w_\mfp v_\mfp(D)=d_K^{-1}\sum_\sigma\log|\sigma D|$.
+For each embedding, Cauchy--Binet gives the normalizing constant
+of $p_\sigma$ as the determinant in \eqref{eq:cost}.
+Expanding $D(q\Vert p_\sigma)$ and summing gives
+\eqref{eq:slack}. Relative entropy is nonnegative by the
+concavity of the logarithm. A prime not dividing any of the
+nonzero minors makes no contribution.
+\end{proof}
+
+\begin{corollary}[Equality after optimizing the prices]\label{cor:equality}
+The inequality
+\[
+  2\sum_\mfp w_\mfp(J-\Delta_\mfp)\ \le\ \inf_{z>0}\cC(a,z)
+\]
+is an equality exactly when $a$ is the indicator of one basis
+$I$ which maximizes the geometric score and the adjusted score
+at every prime almost surely. This holds precisely when $a$
+is that indicator, the coefficient sums $\sum_{i\in L}x_i$ are
+the same for all bases $L$, and $I$ maximizes both the shift sum
+and each shift sum less the order of the corresponding minor.
+\end{corollary}
+\begin{proof}
+Entropy zero requires a deterministic basis. The last term of
+\eqref{eq:slack} then forces the local conditions. Conversely,
+if these hold, set all prices of columns in $I$ equal to one
+and let the other prices tend to zero. Then
+$p_\sigma(I)\to1$ at every embedding.
+Finally a nonconstant affine Gaussian difference takes both
+signs with positive probability. Comparing $I$ to each other
+basis gives the coefficient assertion.
+\end{proof}
+
+For the example on the first page, the first two minors are
+each selected with probability one half. Thus $\log 2$ is
+already present in \eqref{eq:slack} before considering any
+change of maximizing basis at a prime.
+
+\paragraph{Adding a common frame to a bound on earlier data.}
+There is a useful consequence even when the earlier profiles
+have no joint classical law. Keep $V$, its old profiles and
+a finite set $S$ fixed, and write $J(\alpha),\Delta_\mfp(\alpha)$
+for the volumes at variable shifts. For $c$ a constant suppose
+one has, at every $\alpha$ and for every shift subgradient $a$,
+\begin{equation}\label{eq:given}
+  2\sum_{\mfp\in S}w_\mfp(J-\Delta_\mfp)(\alpha)
+                               \le\cC(a,z)+c .
+\end{equation}
+The same assertion holds with any additional common frame on
+disjoint sites, \emph{with the same constant}.
+
+Indeed write $\cC(a,z)=C-a\cdot h$ with
+$h_i=d_K^{-1}\sum_\sigma\log z_{\sigma i}$. The largest
+$a\cdot h$ is the right derivative of $J$ in direction $h$,
+by the support formula for finite convex functions.
+Theorem~\ref{th:slopes} averages all the volumes at translated
+shifts. It also averages this derivative. To see the latter,
+the column rules make $J$ monotone in the shifts, and the
+common shift rule makes it $r$-Lipschitz in the maximum norm.
+Thus the difference quotients are bounded by $r\max_i|h_i|$.
+Integrate \eqref{eq:given} using the largest $a\cdot h$.
+The resulting derivative bounds the pairing with \emph{every}
+subgradient of the averaged volume, proving the assertion.
+In particular no choice of subgradients at the ties of a
+continuum of translated systems is needed.
+
+\Needspace{8\baselineskip}
+\ntitle{Examples and limits of the statements}\label{sec:limits}
+
+\begin{example}[A matrix with a shared column]
+Take a field of characteristic different from two and seven
+and use the matrix $V$ of the first page. Give the two rows
+weights $B_1,B_2$ and take $A_3\ge A_1\ge A_2$ at a particular
+value of the Gaussian vector. The third column is a single
+vector, with both entries nonzero. If $B_1\ge B_2$, the first
+pivot is in position $(1,3)$, and the next in $(2,1)$.
+The contribution is $B_1A_3+B_2A_1$. If $B_2>B_1$, it is
+$B_2A_3+B_1A_1$. At characteristic two the third column has
+only its second entry, so the first expression may change.
+The integral formula sees this through the ordinary ranks of
+the initial rectangles. At an integral prime the entire order
+of each minor matters in \eqref{eq:joint}.
+\end{example}
+
+\begin{example}[Two different choices at finite places]
+Still over $\Q$, put $(P_1,P_2,P_3)=(0,0,t)$ with $t>0$.
+Both bases containing column three maximize geometrically.
+At two the pair $1,3$ maximizes, and at seven the pair $2,3$
+maximizes. Both local volumes are $t$. If the geometric
+choice is always $1,3$, the term $\E R_{(7)}$ is one.
+In particular vanishing net local losses do not suffice for
+the equality condition in Corollary~\ref{cor:equality}.
+\end{example}
+
+\paragraph{Products.}
+For two full row rank matrices with zero row labels and scores
+in the same frame, give each tensor column the sum of the two
+column scores. At a fixed sample point, the geometric maximum
+for the tensor matrix is $r_2$ times the first maximum plus
+$r_1$ times the second, where $r_i$ are the row ranks.
+The same is true with the orders of the minors subtracted at
+any prime. To check this, choose maximizing bases $W_1,W_2$.
+Express each column in its basis. In the local case a coefficient
+$u_i$ for a column of score $P$ satisfies
+\[
+                         P-v_\mfp(u_i)\le P_i ,
+\]
+where $P_i$ is the score of the basis column and a zero
+coefficient imposes no condition. This follows by replacement.
+The inequalities add on tensor coefficients. In the basis
+$W_1\otimes W_2$ they give optimality against every minor by
+the determinant expansion and the valuation inequality.
+Use the trivial valuation for the geometric case.
+The determinant of a tensor basis has the asserted multiplicities.
+Take expectations to get the product law, with no independence of
+the two score systems. This conclusion concerns these scores and
+their specified tensor sums.
+
+\Needspace{8\baselineskip}
+\ntitle{Systems of equations over the Gaussian space}\label{sec:sections}
+
+So far the integration formula gives numbers. There is also
+an identification of the subspaces themselves. This distinction
+will be important for taking images at a prime.
+
+Fix the old sites and the additional space $E$ as in
+Theorem~\ref{th:external}. We may use an arbitrary set of old
+sites, each individual presentation involving only finitely many.
+The old permutations act on the old sites alone. A label in the
+larger system consists of an old label $a$ and an additional
+coefficient $x\in E$. Its evaluation at $z$ is the old label
+$a[\pair{x}{z}]$. We also write $a+u$ for an additional affine
+score $u$, incorporating its constant into the shift.
+
+Let $F$ be any convex log volume constructed by the means of
+Section~\ref{sec:slopes}, over the ring $O$. In particular this
+includes $J$ and each $\Delta_\mfp$, with their respective rings.
+Write $\cL_o(k)$ and $\cL_e(k)$ for the closed systems of lattices
+in arity $k$ generated by the old and enlarged lists of allowed
+labels, respectively, in the realization of $F$. Thus we start
+with boxes of the label lattices $U(a)$, and use products and
+the two operations
+\begin{equation}\label{eq:operations}
+               (A,B)\longmapsto tA+B,\qquad
+               (A,B)\longmapsto A\cap t^{-1}B
+\end{equation}
+for matrices $t$ over $O$, closing in the rank metric.
+In the metric $d$ from Section~\ref{sec:realization} use the
+modular log volume $\val$ in place of $\rw$. The values themselves
+may now have either sign.
+
+For a complete metric space $X$ with a chosen point $x_0$,
+$L^1(\gamma;X)$ denotes the measurable maps $f:E\to X$ which
+are almost everywhere limits of finite-valued measurable maps
+and satisfy $\int d(f(z),x_0)\dd\gamma(z)<\infty$.
+Identify maps equal almost everywhere and use the integrated
+distance. This definition is independent of $x_0$. We use the
+order almost everywhere when $X$ is a lattice.
+
+\begin{theorem}[Representation by measurable families]\label{th:section}
+For every $k$ there is an onto isometry preserving order in both
+directions
+\begin{equation}\label{eq:section}
+           \cL_e(k)\ \simeq\ L^1(\gamma;\cL_o(k)).
+\end{equation}
+It takes $U(a+u)$ to $z\mapsto U(a[u(z)])$. Products, the two
+operations \eqref{eq:operations} and common shifts act pointwise.
+Values are integrated. The identifications agree under subdivision
+of the added sites into successive groups.
+\end{theorem}
+\begin{proof}
+A finite expression has a presentation by a system of equations
+\[
+             x_i\in U(a_i),\qquad Cx=0,\qquad y=Dx,
+\]
+in which $\Matr{C\\D}$ is surjective over $O$. Take independent
+variables for two presentations. For $tA+B$ retain the two lists
+of equations and output the sum with coefficients $t,1$.
+For $A\cap t^{-1}B$ impose the additional equation that the
+second output be $t$ times the first, and keep the first output.
+The new stacks are surjective in both cases since the equations
+and outputs of each old stack can be assigned arbitrarily.
+See also \swat{\rmod/Definable}{31-L115}{the formula operations}.
+The value of the presentation is
+\begin{equation}\label{eq:difference}
+                F\left(\Matr{C\\D};\al\right)-F(C;\al)
+\end{equation}
+by the realization of the log volume. This applies to every
+expression here, starting with boxes.
+
+Both matrices in \eqref{eq:difference} are surjective, so both
+terms for enlarged labels are integrals of their evaluations,
+by Theorem~\ref{th:slopes}. The same holds for the sum and
+intersection of any two expressions. Taking differences shows
+that their distance is the integral of the pointwise distance.
+The evaluations are measurable. In fact changing a shift by $s$
+moves a unary lattice by $|s|$, and each operation in
+\eqref{eq:operations} is nonexpanding in each argument, by
+modularity and the image and kernel formula. In particular
+finite expressions are Lipschitz in $z$ and integrable.
+Distance zero gives independence of all presentations.
+
+Pass to completions. A Cauchy sequence in the integrated metric
+has a subsequence with summable successive distances, hence
+converges almost everywhere along that subsequence and in the
+integrated metric. This gives the isometric embedding. The
+operations extend by the same bounds, the order by intersection,
+and values by $|\val A-\val B|\le d(A,B)$. Common shifts agree
+on generators and commute with \eqref{eq:operations}.
+
+\paragraph{Why all measurable families occur.}
+Write $B(s)=U(0,-s)$ for the constant ball in the given
+realization. Every old lattice $X$ is approximable by old
+lattices between $B(R)^k$ and $B(-R)^k$ for increasing $R$.
+For a unary generator, intersecting with $B(-R)$ and adding
+$B(R)$ costs at most
+\[
+       \E(P(Z)-R)_+ + \E(-R-P(Z))_+
+\]
+where $P$ is its affine score in its own frame. Indeed its
+sum with a constant has the expected maximum value by the
+one-frame formula for the row of ones and the slope limit.
+This holds also over the ring, since the rank at constant
+shifts for this row is the larger exponential. The bound tends
+to zero. Common bounds on the inputs are preserved by both
+operations in \eqref{eq:operations}, since every matrix over $O$
+takes a constant ball into the corresponding ball. Approximate
+the finitely many generators of an expression and then use
+density.
+
+Take such a bounded $X$ and a nonconstant affine $u$ on $E$.
+The image of the embedding contains the family
+\[
+        \big(X\cap B(-T u(z))^k\big)+B(R)^k .
+\]
+Here the variable ball comes from a pure label. As $T\to\infty$
+this tends to $X$ on $u>0$ and to $B(R)^k$ on $u<0$. The
+distance is bounded by $2Rk$ and the boundary is null.
+Thus the limit belongs to the image. Repeat the operation
+to impose several inequalities, and use sums to join disjoint
+pieces with the same lower bound. We obtain any finite-valued
+family of bounded old lattices on a partition by affine tests.
+Finite unions of boxes approximate every Gaussian measurable
+set in probability, so these families are dense. Here one may
+first approximate an integrable map by simple maps in integrated
+distance, by truncating the distance to a fixed point and using
+a countable dense subset of its essential range. This proves
+surjectivity. For successive groups the assertions agree on
+generators by addition of the shifts. Fubini's theorem and
+continuity give the same assertion on the completions.
+\end{proof}
+
+This proof also explains a useful feature of the result. For
+each old system $X$ and measurable set $G$ of additional
+coordinates, one can impose $X$ on $G$ and any other system
+of the same arity on the complement. This is a construction in
+the original completion, given by a limit of operations on
+equations.
+
+\Needspace{8\baselineskip}
+\ntitle{Integral maps at every depth}\label{sec:rays}
+
+We apply Theorem~\ref{th:section} in the construction of
+Theorem~\ref{th:arithmetic}. Here one must distinguish two uses
+of the word image. Multiplying the integers by $p$ has full
+image over $\Q$. At the prime $p$ the image of the integers
+has index $p$. Passing to a subspace over the field first
+and then taking its integral points loses this index.
+
+\paragraph{Rays.}
+We recall the relevant definitions from
+\swat{Foundations/Place/Ray}{32-L63}{Ray} and
+\swat{Foundations/Place/GenericFibre}{34-L83}{GenericFibre}.
+A ray in arity $k$ gives a lattice $A_n$ between $B(n)^k$ and
+$B(0)^k$ at every integer depth $n\ge0$. For $s,l\ge0$
+integers its member at $n$ must be the layer of $A_{s+n+l}$
+between depths $s$ and $s+n$. This means intersect with
+$B(s)^k$, add $B(s+n)^k$ and raise all shifts by $s$.
+The rank of a ray is $\val(A_1)+k$ and
+$\val(A_n)=n(\rank A-k)$. Rays form the subspaces of the
+generic fibre. To compute either operation \eqref{eq:operations}
+on two rays, first do it on their lattices at every depth,
+then take the indicated layers as $s,l$ tend to infinity.
+The limit increases for the relative image and decreases for
+the relative preimage. This follows from
+\swat{Foundations/Place/Ray}{95-L107}{convergence of layers}
+and \swat{Foundations/Place/Ray}{208-L216}{their monotonicity}.
+Taking $s=l\to\infty$ suffices.
+
+Thus evaluation in \eqref{eq:section} takes a ray in the
+enlarged system to a ray almost everywhere. All layer
+identities hold at once, being countable. The two operations
+on rays are computed pointwise, since at each fixed $n$ the
+distances in these limits are bounded by $nk$. Their ranks,
+and hence the distances of rays, are integrated. Conversely
+one can assemble an integrable measurable family of old rays
+depth by depth. Evaluation at depth $n$ multiplies distances
+by at most $n$, by monotonicity and the formula for $\val(A_n)$.
+This gives measurable families in the required metrics and
+the layer identities give a ray. We will use the argument on
+rays generated by steps.
+
+\paragraph{Global subspaces and their lattices.}
+Write $\cG_o(k),\cG_e(k)$ for the closed systems of global
+subspaces generated in powers of the model by the old and
+enlarged profile steps, respectively. Include zero and the whole
+space and use the operations \eqref{eq:operations} over $K$.
+For a global subspace $S$ write $L_{\mfp,n}(S)$ for the actual
+lattice at depth $n$ given by
+\swat{Model/Adelic/Lattices/StepLattice}{116-L143}{the integral structure}.
+It is the member of a ray. For an integral matrix $t$ with $k$
+input and $h$ output coordinates put
+\[
+ i_{\mfp,n}(t,S)=\val L_{\mfp,n}(tS)
+     -\val\big(t L_{\mfp,n}(S)+B(n)^h\big).
+\]
+This nonnegative number is the index in length units at depth
+$n$. It can be positive even when $tS$ is the whole output.
+
+\begin{theorem}[The same map at every place]\label{th:transport}
+There is an onto order isometry
+\[
+             \cG_e(k)\simeq L^1(\gamma;\cG_o(k)),\qquad S\mapsto S(z).
+\]
+It sends a step at label $a+u$ to the old step at $a[u(z)]$.
+For every prime and depth, in the identification
+\eqref{eq:section} for $\Delta_\mfp$, one has
+\begin{equation}\label{eq:lattice}
+              L_{\mfp,n}(S)(z)=L_{\mfp,n}(S(z))
+                            \quad\text{almost everywhere}.
+\end{equation}
+In particular the actual reduction at depth one is pointwise,
+and
+\begin{equation}\label{eq:index}
+              i_{\mfp,n}(t,S)=\int i_{\mfp,n}(t,S(z))\dd\gamma(z).
+\end{equation}
+For countably many specified data these statements hold off
+one null set.
+\end{theorem}
+\begin{proof}
+A step ray at a label $p$ has member
+\[
+     \lim_{T\to\infty}
+        \Big(\big(U(Tp)\cap B(0)\big)+B(n)\Big)
+\]
+with positive integers
+$T$. The lattices decrease and the distance is bounded by $n$,
+so Theorem~\ref{th:section} gives the claimed substitution
+at every depth for both the global and local step rays.
+Strong measurability for the \emph{ray metric} also holds.
+At a variable threshold approximate the added shift from above
+by dyadic roundings, truncating to larger and larger boxes.
+This gives finite-valued approximations converging in ray rank
+distance by \swat{\gmod/Steps}{203-L213}{right continuity}.
+The two operations on rays are continuous in that metric.
+The argument uses the step generators here, since depthwise
+measurability alone need not give strong measurability of rays.
+The \swat{\gmod/OfLogVolume}{47-L76}{global model} is the
+closure of the subspaces defined from the global steps in
+the generic fibre. The preceding argument on operations on
+rays gives an isometric embedding on this closure.
+Within it a pure step for $u$ gives the whole one-coordinate
+space on $\{u\ge0\}$ and zero elsewhere. Intersect its powers
+with old subspaces and take sums. The same approximation by
+simple functions as before proves surjectivity.
+
+\paragraph{Why this identifies the given integral map.}
+By \swat{Model/Adelic/Lattices/StepLattice}{90-L113}{the span theorem}
+a matrix over $\cO_K$ on a product of global steps has the
+same image rank on the corresponding local rays.
+The integral map preserves ranks and takes inclusions by
+integral matrices to inclusions. It sends steps to those rays
+and sends products to products, the latter by the coordinate
+inclusions and projections. These facts determine the map on
+the subspaces defined from the steps.
+
+Indeed write such a subspace as $D(X\cap\ker C)$ with $X$ a
+product of steps. We may clear denominators in $C,D$ separately
+over $K$. A common nonzero multiple of the output matrix
+does not change its image subspace. By the span theorem for
+$C$ the inclusion from the ray of $X\cap\ker C$ into the
+kernel on the local box is an equality, by comparison of
+ranks. By the same theorem for $\Matr{C\\D}$ and $C$ the image
+under $D$ of this local kernel has exactly the rank of the
+given subspace. It lies in its assigned ray and hence equals it.
+This is the argument of
+\swat{\rmod/GeneratedHom}{39-L73}{extension from generators}.
+It takes place on rays. It would be false with the local
+kernel and image taken directly at depth one.
+
+We have proved \eqref{eq:lattice} for the defining expressions
+by using the same operations on the evaluated local rays.
+The assignment of a ray preserves inclusions and ranks and is
+therefore nonexpanding. Evaluation at depth $n$ has the bound
+given above. This proves \eqref{eq:lattice} on the closure.
+To get \eqref{eq:index}, use \eqref{eq:lattice} on $S,tS$
+and the relative image on lattices in Theorem~\ref{th:section}.
+Reduction at depth one is the class modulo $B(1)$ as in
+\swat{Model/Adelic/Reduction}{57-L88}{Reduction}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A real determinant degree on overlaps}\label{sec:degree}
+
+Consider first the system generated by a single frame, without
+old sites. In arity $k$ the old global subspaces in
+Theorem~\ref{th:transport} are exactly the ordinary $K$-linear
+subspaces of $K^k$. Indeed the only constant steps are zero and
+the whole line. A matrix on powers of that line has ordinary
+rank by elimination over $K$. Sums and intersections of its
+images have the ordinary dimensions, and every $K$-subspace is
+such an image. Distinct ones have distance at least one.
+Thus a subspace in the closed system of this frame is a
+measurable family
+\[
+                          z\longmapsto U(z)\subset K^k
+\]
+of ordinary subspaces. There are only countably many possibilities
+since $K$ is a number field. Finite expressions use only finitely
+many. At every place the local computation is on this very family.
+
+We give an intrinsic formulation which also applies when a
+common decomposition is available without a named frame. Work
+in the arithmetic model of Theorem~\ref{th:transport}, and write
+$W$ for its global space in arity one, of rank one. For a
+subspace $E'\subset W$ and $U\subset K^k$ write $UE'$ for
+the subspace of $W^k$ spanned by the images of $E'$ under
+columns in a basis of $U$. It is independent of the basis
+and has rank $\dim_K U\cdot\rank E'$, by completing that basis.
+
+\paragraph{The hypothesis on a decomposition.}
+Suppose $W$ is a direct sum of finitely or countably many
+subspaces $E_j$, where infinitely many summands mean convergence
+of finite sums in rank. Write $q_j=\rank E_j$, so
+$\sum_j q_j=1$. At every prime require that their reductions
+at \emph{depth one} still span the whole space in rank.
+In particular they are independent there. Consider
+\begin{equation}\label{eq:decomposition}
+                 S=\bigoplus_j U_j E_j,\qquad U_j\subset K^k .
+\end{equation}
+In the single frame just considered, group the samples by
+the value of $U(z)$. Take $E_j$ to be the indicator subspace
+of each resulting event, which exists by
+Theorem~\ref{th:transport}. The hypothesis holds by
+\eqref{eq:lattice}. More generally one can group by the joint
+values of any finite list of subspaces in that frame.
+
+\begin{lemma}[The distribution is intrinsic]\label{lem:intrinsic}
+For any representation \eqref{eq:decomposition}, the probability
+$\mu_S$ on $K$-subspaces assigning mass $q_j$ to $U_j$, with
+repeated masses added, depends only on $S$. This conclusion
+uses only the global direct sum.
+\end{lemma}
+\begin{proof}
+For $H\subset K^k$ with basis $v_1,\ldots,v_r$ form the
+subspace of $W$ given by
+\[
+          E_S(H)=\{x\in W:v_1x,\ldots,v_rx\in S\}.
+\]
+It is a finite intersection of preimages. Its rank is
+$\sum_{j:H\subset U_j}q_j$, by computing on the direct sum.
+For countably many summands first intersect with a finite
+sum and then pass to the limit. Thus the original subspace
+determines the mass of all superspaces of $H$ taken together.
+Starting in dimension $k$ and descending, subtract the already
+known masses of all strict superspaces. These countable sums
+converge. This determines $\mu_S(H)$ for every $H$.
+\end{proof}
+
+\begin{lemma}[From depth one to all depths]\label{lem:alldepths}
+Under the hypothesis on the decomposition, the lattices of
+the $E_j$ modulo $B(n)$ give a direct sum of the whole module
+at every depth $n$. On $S$ the truncated index of an integral
+matrix $t$ is
+\begin{equation}\label{eq:smithindex}
+ i_{\mfp,n}(t,S)=
+       \sum_j q_j\sum_{a=1}^{\dim_K(tU_j)}\min(n,d_{ja}).
+\end{equation}
+Here $d_{ja}$ are the orders of the nonzero elementary divisors
+of the map of ordinary primitive modules
+\[
+            U_j\cap R^k\ \xrightarrow{\ t\ }\ tU_j\cap R^h,
+                         \qquad R=\cO_{K,\mfp}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use induction on $n$. The image of each summand in the first
+layer is its given reduction. Its intersection with $B(1)$
+modulo $B(n)$ gives its member at $n-1$, shifted down by one,
+by the ray identity. The spanning assertion at depth one and
+the induction hypothesis on this intersection give spanning
+at $n$. More explicitly, in the sum of all the summands the
+first layer has length one and the part in $B(1)$ has length
+$n-1$. The sum of their individual lengths is $n\sum q_j=n$.
+This proves directness as well, including for increasing limits
+of finite sums.
+
+Fix $j$ and put $r_j=\dim_K U_j$. A basis of $U_j\cap R^k$
+extends to a basis of $R^k$ since the submodule is primitive,
+that is, the quotient has no torsion. For a matrix in
+$\GL_k(R)$ the action on the global space and its inverse
+carry the corresponding lattices onto one another modulo
+$B(n)$. To see this, clear denominators by a scalar outside
+$\mfp$. The integral map gives inclusion for the cleared
+matrix. The scalar is invertible modulo $B(n)$ with an integral
+inverse there, as in Proposition~\ref{prop:scalar}. Apply the
+same argument to the inverse matrix. Consequently the lattice
+of $U_j E_j$ modulo $B(n)$ is the copy of the $r_j$-fold
+power of the lattice of $E_j$ along these primitive columns.
+The lattices of the $U_j E_j$ are independent by the first
+paragraph. Their sum lies in the lattice of $S$ and has the
+same length $n\sum q_j r_j$, so it is that lattice. This
+applies also to $tS$.
+
+Use Smith normal form on the two ordinary primitive modules.
+The basis changes are invertible on the corresponding powers
+for the reason just given. For a scalar of order $d\le n$
+its kernel on the full module is $B(n-d)$ modulo $B(n)$,
+by Proposition~\ref{prop:scalar}. On the member for $E_j$ the
+intersection with this kernel has length $d q_j$ by the ray
+identity. A scalar of order at least $n$ kills the whole
+member. Thus each nonzero elementary divisor contributes
+$q_j\min(n,d)$ to the index. This proves \eqref{eq:smithindex}.
+\end{proof}
+
+\paragraph{The real volume.}
+For a $K$-space $U\subset K^k$ of dimension $r$ choose a
+nonzero $w\in\bigwedge^r U$. Let $w_I$ be its coordinates
+in the standard exterior basis. Define
+\begin{equation}\label{eq:schmidt}
+ H_K(U)=\frac{1}{d_K}\sum_\sigma\log\norm{\sigma w}_2
+     -\sum_\mfp w_\mfp\min_I v_\mfp(w_I).
+\end{equation}
+Use $v_\mfp(0)=+\infty$ and $H_K(0)=0$.
+This is the logarithmic Schmidt height with Euclidean norms at
+infinity. The product formula removes the choice of $w$.
+Comparison with any one nonzero coordinate shows $H_K(U)\ge0$.
+For $S$ of the form \eqref{eq:decomposition} put
+\[
+        h(S)=\int H_K(U)\dd\mu_S(U),\qquad \deg S=-h(S).
+\]
+The height is finite for finite decompositions. For arbitrary
+countable ones the integral is allowed to be infinite.
+For example, partition a nontrivial Gaussian space into sets of
+probability $2^{-j}$ for $j\ge1$. On the $j$th set use the
+rational line through $(1,2^{2^j})$. Its height is at least
+$2^j\log 2$. Truncations converge in rank distance and the
+first projection has zero index at every prime, but the
+expected height is infinite.
+
+For a complex matrix $T$ on a Hermitian space $A$ let
+$\operatorname{Jac}(T|A)$ be the product of the nonzero singular
+values of the restriction to $A$, using the subspace metrics
+on source and image. It equals the absolute determinant from
+the orthogonal complement of the kernel in $A$ to the image.
+An empty product is one.
+
+\begin{theorem}[The determinant identity]\label{th:detdegree}
+Let $S$ satisfy \eqref{eq:decomposition} with the depth-one
+condition. Its height is independent of every presentation
+of this kind. If $h(S)<\infty$ and $t$ is integral, then
+\begin{align}
+ &h(S\cap\ker t)+h(tS)+
+       \sum_\mfp w_\mfp\lim_{n\to\infty} i_{\mfp,n}(t,S)
+                                                        \notag\\
+ &\quad=h(S)+
+       \int\frac1{d_K}\sum_\sigma
+             \log\operatorname{Jac}(\sigma t|\sigma U)\dd\mu_S(U).
+                                                       \label{eq:detdegree}
+\end{align}
+All the terms are finite. The same definition adds on direct
+sums in a common decomposition. For two subspaces $S,T$ in
+a common decomposition, form the subspace with components
+$U_j\otimes V_j$ when their components are $U_j,V_j$.
+This subspace is independent of the chosen common decomposition
+and has height
+\begin{equation}\label{eq:heighttensor}
+       \sum_j q_j\big(\dim V_j\,H_K(U_j)+\dim U_j\,H_K(V_j)\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Independence of the height is Lemma~\ref{lem:intrinsic}. Work
+first on an ordinary $U$. Put $A=U\cap\ker t$, $D=tU$.
+Extend a $K$-basis of $A$ by lifts of a $K$-basis of $D$ to a
+basis of $U$. Use their three exterior vectors in
+\eqref{eq:schmidt}. At a complex embedding, project the
+additional vectors orthogonally off $\sigma A$ before computing
+their volume. The logarithm of the volume for $A$ plus that
+for $D$, less the one for $U$, is the logarithm of the indicated
+Jacobian.
+
+At a finite prime the corresponding difference of minimum
+orders is the length of $(D\cap R^h)/t(U\cap R^k)$. Indeed for
+a basis of $U\cap R^k$ adapted to $A\cap R^k$ the first and
+third minimum orders are zero, while the exterior vector in
+$D$ has minimum order equal to that length. The difference
+is unchanged by simultaneous basis changes over $K$ with the
+stated compatibility. This proves the ordinary identity.
+
+The spaces $S\cap\ker t$ and $tS$ have components $U_j\cap\ker t$
+and $tU_j$. This follows first for finite sums by directness,
+then by continuity for countably many. Average the ordinary
+identity and use Lemma~\ref{lem:alldepths} and monotone
+convergence. For justification of integrability the positive
+part of the logarithm of the Jacobian is uniformly bounded in
+$U$, by $k\log\max(1,\norm{\sigma t}_{\mathrm{op}})$ at each
+embedding. All heights and indices on the left are nonnegative.
+Moving the negative part to that side before summing proves
+the asserted finiteness.
+
+For the tensor assertion the subspace in question is intrinsically
+the sum in rank of
+\[
+          (Kv\otimes Kw)\,
+                 \big(E_S(Kv)\cap E_T(Kw)\big)
+\]
+over pairs of nonzero vectors $v,w$ in the two coordinate
+spaces. In a common decomposition this is exactly the claimed
+subspace, by taking bases in each component and using convergence
+of finite partial sums. The ordinary height of a tensor product
+has formula \eqref{eq:heighttensor} on one component. At infinity
+use the determinants of the two Gram matrices, and at a prime
+tensor two primitive bases, whose tensor still extends to an
+ambient basis. A direct sum gives the ordinary sum of heights
+by the same argument. Integrate both identities.
+\end{proof}
+
+\paragraph{An example on the actual subspaces.}
+Let $G$ have Gaussian probability $q$ and take $S$ in arity two
+to be the line through $(2,7)$ on $G$ and the line through
+$(1,0)$ elsewhere, over $\Q$. Then $h(S)=q\log\sqrt{53}$.
+The first coordinate map has index $q$ at two and zero at
+all other primes. Its logarithmic Jacobian has mean
+$q\log(2/\sqrt{53})$. The second coordinate has index $q$
+at seven and mean logarithmic Jacobian $q\log(7/\sqrt{53})$.
+On the complement of $G$ this map has rank zero and its
+Jacobian is one. The two identities use the same subspace,
+the same probability and the same metric at infinity.
+
+\paragraph{Scope.}
+The degree in this section is independently defined on the
+indicated subspaces. It agrees on overlaps of frames, including
+for the tensor operation whenever both descriptions give
+common decompositions. We do not identify it with a height
+chosen by the existence proof in the source.
+Theorem~\ref{th:transport} does apply with arbitrary old profiles.
+In this case its output is a family of the old integral problems.
+It does not supply a simultaneous decomposition of incompatible
+old profiles into ordinary subspaces, or prove the sharp
+determinant inequality for two unrestricted systems of recodings.
+Nor does the argument identify a given permutation mixing old
+and new coordinates with a pointwise action on the sections.
+
+\Needspace{8\baselineskip}
+\ntitle{Sources and verification}\label{sec:sources}
+
+The links throughout refer to one
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}{revision of the public Lean source}.
+We use its rank axioms, realization by equations and filtration
+calculus. The proofs of the new statements here are mathematical
+arguments. We have not formalized them in Lean.
+
+\paragraph{Finite-rank intervals.}
+For clarity, the metric results used in Section~\ref{sec:flat}
+are the following. On a closed interval of a complete modular
+rank lattice, with its bottom value subtracted, use the
+\libat{ValuedLattice/RealFiltration/Metric}{178-L215}{squared distance}
+of real filtrations. In the two-chain representation the
+integral of the level differences in that formula is the
+integral of the squared difference of the weights. This can
+also be checked one pair of weights at a time. For $a\le b$
+the contribution is $2\int_a^b(t-a)\dd t=(b-a)^2$.
+The \libat{ValuedLattice/RealFiltration/Sum}{73-L90}{two bounds
+on the step of a sum} put that step above all intersections
+with weight sum at least the threshold and below the sums at
+complementary thresholds. The two-chain law and one-sided
+limits thus give exactly addition of the weights. On finite
+chains this is immediate at every jump. In general one takes
+outer limits for the closed upper cuts.
+
+The \libat{ValuedLattice/RealFiltration/Sum}{199-L225}{cone inequality}
+says that pairing with a third filtration is superadditive on
+sums. Combined with the exact two-weight norm identity, it
+gives
+\[
+ d(W,(U\co V)/2)^2\le
+ \tfrac12d(W,U)^2+\tfrac12d(W,V)^2-\tfrac14d(U,V)^2 .
+\]
+This is the $\mathrm{CAT}(0)$ midpoint inequality used above.
+The contraction of the distance between two midpoints with
+one endpoint in common follows by applying this inequality
+twice. The passage back from flat sets to a distributive
+lattice is the specific result in
+\swat{Foundations/Filtration/Split}{55-L80}{Split}.
+
+\paragraph{Arithmetic inputs.}
+The \swcite{\prodform/Defs}{definitions of the rank families}
+permit different local ranks at different scales. Thus the
+local use of Theorem~\ref{th:slopes} needs the uniform estimate
+in its proof. The
+\swcite{\prodform/InvariantMean}{invariant mean} and
+\swcite{Model/Gaussian/Main}{existence theorem} supply the
+simultaneous arithmetic input, including
+\eqref{eq:source-bound}. Neither the Gaussian rank construction
+by planar tensors nor that existence theorem is reproved here.
+The primary sources for the unnormalized profile steps and
+their use in the residue models are
+\swcite{\gmod/Steps}{Steps},
+\swcite{\gmod/OfLogVolume}{OfLogVolume} and
+\swcite{Model/Adelic/Reduction}{Reduction}.
+
+\paragraph{Checks.}
+The accompanying program uses exact rational computations on
+finite weight tables. It checks the ordered elimination formula
+against all the rectangular ranks, the choice of a local image
+by a maximizing minor, the prime corrections for a shared
+column, and the product rule. It also checks
+\eqref{eq:detdegree} on ordinary subspaces by comparing primitive
+exterior coordinates and the leading coefficient of the Gram
+determinant for the graph of a scaled map.
+These tests check finite algebra
+and signs. They do not prove the continuity or measure arguments.
+
+\end{document}
