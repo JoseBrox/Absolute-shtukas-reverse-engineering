@@ -4,7 +4,7 @@
 
 ## One actual growing ladder with its original cap
 
-Fix the protected full original cap B prime to five, the Gaussian field F=Q(i), and the degree-one carrier place q=5. Fix an eligible calibration prime Q, distinct from five and sufficiently large compared to B; do not identify it with the carrier or vary it with the scale. Take an integer scale S tending to infinity. The actual source ladder has scales 1,S,S² and sheet assignments (id, conjugate, id), q=5, step ln S, and **equal** count n on each scale. The two carrier exponents are (2n,n). Let t=10S². For a fixed constant κ>128, choose
+Fix the protected full original cap B prime to five, the Gaussian field F=Q(i), and the degree-one carrier place q=5. Fix an eligible calibration prime Q, distinct from five and sufficiently large compared to B; do not identify it with the carrier or vary it with the scale. Take an integer scale S tending to infinity. The actual source ladder has scales 1,S,S² and sheet assignments (id, conjugate, id), q=5, step ln S, and **equal** count n on each scale. The two carrier exponents are (2n,n). Let t=10S². For a fixed constant κ>384, choose
 ```
 n ≥ S^(2κ),      r = ceil(κ n ln S / ln Q),
 M = Q^r,          z = (r+1)ln Q + (3n/2) ln 5.
@@ -19,7 +19,7 @@ Write y_i for the three source stack points and let ℓ_0 be the sum of the leng
 
 Put A=V mod Q^r, with the actual coefficient basis, and u=r t·I(A), the single free information probe used in the [two calibration estimates](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightLowerBound/Main.lean#L204-L239). It has height zero and squared norm (rt)^2·2m r ln Q. Its generic inner product with each y_i vanishes, not just for their sum. Indeed the full-norm part C(MBW) is independent of the old finite tape Z, and C(U) factors through it. The information point I(A) depends only on Z because A=U mod M. The [source nonpositive inner-product lemma for an independent full-norm variable plus a function of Z](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L144-L160) therefore gives one sign. The [source acuteness at full norm](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L249-L274) gives the other because I(A) is centered and depends on finitely many sites. These lemmas apply to each actual profile and the same determining tape.
 
-Choose Λ=2 ln Q·||u||. Calibration bounds the unweighted pairing of y_i with u at each place over Q below by m(r−n)ℓ_i. Since the normalized weights of these places sum to ln Q, the [source divisor-pairing excess estimate](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/DigitHeight/DivisorPairing.lean#L180-L185) and the free, generically orthogonal u give
+Choose the single larger parameter Λ=2t³ z√(2mz), twice the charge scale of the actual [full-roster product-formula step](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightLowerBound/Main.lean#L387-L413), not merely a parameter for the calibration probe alone. It dominates 2 ln Q·||u|| since r ln Q≤z and t≥1. Calibration bounds the unweighted pairing of y_i with u at each place over Q below by m(r−n)ℓ_i. Since the normalized weights of these places sum to ln Q, the [source divisor-pairing excess estimate](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/DigitHeight/DivisorPairing.lean#L180-L185) and the free, generically orthogonal u give
 ```
 H_Λ(y_i) ≥ m (r−n) ln Q · ℓ_i.
 ```
@@ -27,11 +27,12 @@ This is a lower bound for the actual one-point source height, not for the calibr
 ```
 H_Λ(y_i) ≤ m(z ℓ_i + C S^i n² ln y) + Λ·√(mz)/(y² exp(y/64)).
 ```
-Here C is the fixed source constant. Since r ln Q≤z, the last term is at most 2√2·m t n² exp(−y/64), which is O(m n²) as κ>128. Divide each bound by m z ℓ_i. Since z/n is asymptotic to κ ln S, the lower and upper bounds give
+Here C is the fixed source constant. Since r ln Q≤z, the last term is 2√2·m t³ n² exp(−y/64), which is O(m n²) as κ>384. Divide each bound by m z ℓ_i. Since z/n is asymptotic to κ ln S, the lower and upper bounds give
 ```
 H_Λ(y_i)/(m z ℓ_i) = 1+O(log log S / log S),
 H_Λ(y_2)/H_Λ(y_0) = S²(1+o(1)).
 ```
+More explicitly ℓ_0=8n(H_{2n}−H_n), where H_n is the n-th harmonic number. Hence the limit of H_Λ(y_i)/(m S^i n² ln S) is 8κ ln 2 for each of the three scales.
 
 ## A priced first-order comparison, not a native residual height
 
