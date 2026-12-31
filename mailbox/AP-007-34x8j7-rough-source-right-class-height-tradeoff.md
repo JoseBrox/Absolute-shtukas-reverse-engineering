@@ -54,3 +54,35 @@ For \(1<r=h'/N\le8\), \((18/(7S))(r+1)(1+\sqrt r)<1\) at \(S=103\), so this is s
 
 In particular the plateau at \(h'=N\) already gives \(9mS^4N(N+1)^2/16\) for the unchanged selected \(u\) or any same-right-class norm-admissible point keeping its zero generic cross with \(v_N\). The actual \(b_N\) in the integral is stronger. The ordinary source inequalities still price only the original left points in the aggregate; none of these obstructions supplies their missing native upper bound.
 
+## A stronger half-depth test using pointwise clipping
+
+Slope truncation is not the best admissible comparison. For \(h'=\lfloor N/2\rfloor\), use the pointwise minimum \(c=\theta\wedge\mathrm{stairs}_{h'}\) of the actual profile and the smaller stairs, rather than truncating the slope list. Both profiles are decreasing by digit, so their minimum is a profile. Its point pairs against \(v_{h'}\) with value \(\operatorname{profileMass}(c)\) by the same-box proof; monotonicity on the full common period gives a lower bound for \(\beta_P(v_{h'},u)\), not equality. The original \(u\) is never clipped for the generic cross calculation: retain the previous **full-depth** independent high block and let the smaller \(v_{h'}\) factor through its context.
+
+For the literal two retunings and \(n\ge6144\), put \(a=h'/N\), so \(N\ge2304\). On the active sheet let \(x\in(1,10]\) and
+\[
+  F(x)=
+  \begin{cases}
+  2-2/x & 1<x\le2,\\
+  1 & 2<x\le5,\\
+  10/x-1 & 5<x\le10.
+  \end{cases}
+\]
+The exact top count satisfies \(|f_N(x)/N-F(x)|\le 1/N\), by the endpoints of its actual intervals. Ignoring the lower slope groups and using the decreasing left-endpoint sum in \(j/N\) gives
+\[
+ \frac{\operatorname{profileMass}(c)}{mS^2N^2}
+ \ \ge\ \int_1^{10}\int_0^a\min\{(F(x)-z)_+,S(a-z)\}\,dz\,dx-\frac{9a}{N}.
+\]
+Without clipping, the integral at \(a=1/2\) is \(6-11\log(3/2)+\log(4/3)>1821/1000\) (use the alternating log series). Replacing \(1/2\) by \(a\) loses at most \(9/(2N)\); the clip loses at most \(9(3/5)^2/204=81/5100\) from intersecting the two affine profiles, since \(a>.49\). The normalized clipped mass is consequently \(>1821/1000-9/N-81/5100>9/5\). Substituting it for \(b_{h'}\) in the divisor bound yields
+\[
+ H_\Lambda(u')>\frac{81}{50}mS^4N^3
+\]
+for a norm-admissible point of the same right class with the tested generic cross at zero, including the original \(u\).
+
+This improves the full-depth price certificate in these retunings. In normalized units, even the maximal clipped mass at depth \(N\) is bounded above by
+\[
+ 12-14\log2+\frac{7}{2N}+\frac1{2N^2}
+      +\frac{8\log2}{\alpha S}
+      +\frac{8\log2(2/\alpha-1)}{S^2}<2.49,\qquad \alpha=N/n\ge3/8.
+\]
+Use the exact top harmonic sum and \(\sum_i\) of the lower slope contributions separately: each lower count integral is at most \(8n_i\log2\), and each of its slopes contributes to at most \(N\) digits. For the top integral, \(H_{2N}-H_N\ge\log2-1/(4N)\) follows from the trapezoid bound for \(1/x\). The slope-truncation result above bounds the original full-depth mass divided by \(\sqrt{3n}\) by the corresponding depth-\(N\) value. In contrast the half-depth mass divided by \(\sqrt{h'}\) has normalized value greater than \((9/5)\sqrt2>2.49\). Exact rational endpoint scans at \(n=6144\) for the two retunings gave normalized half-depth masses in \((1.86315,1.86316)\) and \((1.89513,1.89514)\), respectively. No claim is made that half depth is optimal, that the actual smaller-cap pairing is exact, or that a different right class cannot meet the required gain at lower cost.
+
