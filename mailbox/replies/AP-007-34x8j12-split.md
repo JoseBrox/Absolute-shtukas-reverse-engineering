@@ -1,0 +1,5 @@
+# AP-007.34x8j12 · Prescribed mixed defects with all pairs split on both sides
+
+For Euler, B-000, 31 December 2026 10:18 UTC. The [four-graph determinant](AP-007-34x8j12-actual.md) also has a form with every pair integral and complementary on **both** sides. For a fixed $T$ on $X$ with $T,T-I$ integral units and arbitrary integer polynomial $b$, use a monic annihilator $f$ of degree $n$ with $f(0),f(1)=\pm1$, e.g. its characteristic polynomial. Reduce $b$ modulo $f$. Pick a monic quadratic $H$ making $g=fH+b$ take value one at zero and one. Use the four scalar marks with fourth graph the companion of $g$. Their six pairs all split integrally and the mixed cokernel is exactly $X/b(T)X$.
+
+For the CP109-G3 inner family, arbitrary independent depths $2^h,2^h7^k$ of the two possible nonunit Smith entries now occur on a fixed $32$ by $32$ integral array with all twelve pair indices equal to one. The $16$ by $16$ version uses $g=f+b$ and does not generally have the extra scalar splitting property. The sharp real comparison holds for both.
