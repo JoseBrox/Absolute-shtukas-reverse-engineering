@@ -116,4 +116,25 @@ Finally impose the old [partial-correlation budget](https://github.com/JoseBrox/
 \]
 The exact optimum takes \(N-j\) original singular values \(\sqrt\varepsilon\), and \(j\) reduced values \((1-\eta)\sqrt\varepsilon\). Substitute these in the product just proved; all zero values receive the **inactive** factor \(1+\varepsilon\), not the active limit. Indeed at least \(N-j\) singular values of \(\mathcal B\) are \(\ge1\) by its isometric fixed space; all singular values are \(\ge1-\eta\). For positive \(\ell\), reducing \(\ell\) increases \(\beta\) and weakens the scalar lower bound on \(a\), so the feasible maximum increases strictly. At zero the old strict jump remains for every fixed positive tolerance in the feasible regime. The allowed choice \(I-\eta P_j\) attains all bounds simultaneously. Thus if \(j<N\) the best possible loss still has the original positive floor; if \(j=N\) and \(\eta<1\) the new strict floor is \(\varepsilon(1-\eta)^2/(1+\varepsilon)\); full removal \(j=N,\eta=1\) attains loss zero. At a positive floor equality is still infeasible. For positive tolerances with a feasible left-hand regime and j>0 there is a strict degree-price jump at full removal; for d=0 with all modes removed, only the removal endpoint is feasible, not a finite left limit. These statements keep the complete j3 finite test list when L0 is singular; the invertible-case difference test alone does not establish those caps. The support remains the marked 75N-dimensional j3 space, not the smaller old ambient-projection support. The physical first-kernel loss is still obtained by the factor 14356/57451, unchanged by the right singular-space change.
 
+For fixed nonzero \(L_0\), if the largest squared singular value \(v>0\) has multiplicity \(k_{\rm top}\), write \(d_{\rm floor}=v/(1+\varepsilon)\). Each top-mode factor is asymptotic to
+\[
+  \frac{(1+\varepsilon-v)(1+\varepsilon)^2}{v\,p(u_1)}
+             (d-d_{\rm floor}),
+\]
+and all smaller or inactive factors have positive limits. Thus the blow-up coefficient in degree is \(k_{\rm top}/2\), not necessarily \(N/2\). For the partial-release optimum with \(0<\eta\le1,\ j<N\) it is \((N-j)/2\); the all-zero block has no such pole.
+
+There is also an exact **trace-budget** allocation for fixed \(L_0\), distinct from applying the operator cap to each copy. Order \(\ell_i\) ascending as above and let \(D_{\mathrm{tr}}\) be the total active loss budget. The trace rearrangement applied to \(D_\ell^2\) and \((A_*+\varepsilon I)^{-1}\) gives \(\operatorname{tr}L\ge\sum_i \ell_i^2/(x_i+\varepsilon)\), where the \(x_i\) are the ascending eigenvalues of \(A_*\). This is the same opposite eigenvalue pairing (with the \(\beta_i\)'s) as in the determinant upper bound. Replacing any \(x_i<a_{\beta_i}\) by \(a_{\beta_i}\) weakens the trace requirement and preserves the determinant upper bound and the order. The exact degree therefore uses the product maximization
+\[
+  (1+\varepsilon)^{N-q}
+  \max_{\substack{a_i\ge a_{\beta_i},\ a_i<1\\
+                   \sum_i\ell_i^2/(a_i+\varepsilon)\le D_{\mathrm{tr}}}}
+       \prod_i \frac{(a_i+\beta_i)(1-a_i)}{p(u(a_i))}.
+\]
+To see this maximum can be ordered and attained, use one multiplier \(\mu\ge0\) and maximize the logarithm of each factor minus \(\mu\ell_i^2/(a+\varepsilon)\). The logarithm is strictly concave in \(a\): \(p''\ge0\) and \(p>u(a+\beta_i)\), with the latter following from the j3 positive pencil on a zero-copy block (\(w(u)>u\varepsilon\)). The extra negative reciprocal is concave as well. The derivative
+\[
+ \frac1{a+\beta_i}-\frac1{1-a}-\frac{u}{p}
+           +\frac{\mu\ell_i^2}{(a+\varepsilon)^2}
+\]
+increases with \(\ell_i\) at each common feasible \(a\), so its scalar maximizers are in ascending order. For an active feasible trace cap, increasing \(\mu\) takes the trace continuously and strictly down from the unconstrained value to the unattained floor \(\sum_i\ell_i^2/(1+\varepsilon)\). Independent sections attain both the determinant and trace inequalities. Under the same rank/operator change budget, the same extremal singular values remain optimal by decreasing \(\ell_i\): this raises each numerator at a fixed feasible section and relaxes its trace cost. The trace allocation on those two groups is generally **not** the product of the per-slot operator-bound factors.
+
 In information language, for the fixed original block the Gaussian conditional mutual information of \(t\) and \(Y'\) given \(a\) is \(-\frac12\log\det(I-L)\). Thus a per-copy **average Gaussian information** cap \(s\) obeys the same homogeneous frontier after setting \(d=1-e^{-2s}\): the latter is increasing and concave in \(s\), and the previous concave product bound and Jensen apply to the loss eigenvalues. The direct-copy optimizer attains it and its unattained floor is \(\frac12\log(1+\varepsilon)\). This is information of the supplied Gaussian model, not the Shannon entropy of one finite integral sample and not Alpöge's information point for a source residue label.
