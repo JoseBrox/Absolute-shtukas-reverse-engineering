@@ -34,3 +34,18 @@ There is also a genuine pointwise house check. If the original old coefficient h
 ## What this leaves to compare
 
 For this one constituent the source target and the outer calibration operand are both unchanged exactly. This does not preserve the full split-five carrier on altered slots, the original independent preparation–carrier decomposition, or the sum over all source cyclic reindexings. Nor does it preserve every active derivative at the poles or every infinity coefficient: keeping the entire infinity tuple would determine the polynomial and leave no recompletion. The existing source bound may be applied under its own hypotheses, but establishing it by the inherited native geometry still requires an actual defining point and a charged presentation at the declared source distance. The physical RMS estimate and the pointwise house inclusion supply neither identification.
+
+## What the retained record determines, and a raw derivative it does not determine
+
+The recompletion can be chosen from the retained data alone. Let \(\mathcal T\) consist of the exact old prefix and fill, the exact 21 pole values, and the original full \(M_0\)-residue record. Its old integral fibre is nonempty because it contains the actual input. Choose the integer point in that fibre closest to its held real least point, with fixed tie-breaking. The minimum exists by discreteness. The pointwise kernel rounding from any one original representative proves the same distance bound for this minimum, so the recompleted polynomial and every recompleted source chart tuple factor through \(\mathcal T\). This is a deterministic quotient of retained data on the old tape, not a reconstruction of the unretained old law.
+
+Conversely, the retained labels are not enough to force the old active pole derivatives or infinity flags to equal the recompleted ones. For a literal allowed difference in the integral fibre, alter the Gaussian coefficient polynomial by
+\[
+  \Delta A(Y)=M_0\,\eta\,Y^{34n}F(Y+i),\qquad \eta\in\{1,i\},
+\]
+where \(F\) is the original 21-pole polynomial. It affects neither the held prefix nor fill, changes every old limb by a multiple of \(M_0\), and leaves all exact 21 pole values fixed. At \(r=-1\) the trace derivative changes by
+\[
+ M_0 F'(r)\Re\bigl[\eta(r+i)^D(r-i)^{34n}\bigr],
+\]
+which is nonzero for one of the two indicated choices of \(\eta\). The nonconstant trace difference also changes some positive-order infinity coefficient. This is a countervector in the original **integral completion fibre**, not a claim that both endpoints are occupied original preparation atoms, or that different raw jets automatically imply different generic source digit points. It identifies exactly why the full uncut HN operand comparison cannot be inferred from the post-cut equality.
+
