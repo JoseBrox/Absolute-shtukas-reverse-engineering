@@ -1,0 +1,2139 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\shorttitle}{Arithmetic fibres}
+\hypersetup{pdftitle={When equations have ordinary arithmetic fibres},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\mfp}{\mathfrak p}
+\newcommand{\rmod}{Foundations/RankModule}
+\newcommand{\ocpaper}[2]{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/6dcb946dbf13b91426172cbe54d8d22a6376a6a0/research/foundations-rebuild/print/gaussian-ranks-and-arithmetic-minors.pdf\#page=#1}{\textup{#2}}}
+\newcommand{\ocu}{\mathcal U}
+\newcommand{\ocd}{\mathcal D}
+\newcommand{\ocA}{\mathcal A}
+\newcommand{\ocjac}{\operatorname{Jac}}
+\newcommand{\ocB}{\mathcal B}
+
+\begin{document}
+
+\firstpage{AP-007.34x8j17}{When equations have\\ordinary arithmetic fibres}{
+Given a subspace in a system with real-valued rank, we ask
+whether all equations on it have the same ranks as equations on
+a random ordinary subspace. At a prime we also ask for agreement
+on the primitive lattices, their images and their kernels at
+every depth. We give one intrinsic rank test and an optimal
+error formula. The local test uses only depth one. The law,
+when exact, is unique and determines a determinant degree
+under a finite height condition.
+We also give a joint bound for arbitrary marked columns at
+several primes, including cases where the test on the input
+fails. For four complementary subspaces we compute the
+exact limit of the method and compare it with the index of
+the given matrix.}
+
+\paragraph{Three lines.}
+Take three distinct lines $A,B,C$ in a rational plane $W$.
+Divide every dimension by two, so $W$ has rank one.
+Can we replace the lines by three events of probability one half
+in calculations on subspaces? Any two lines meet in zero.
+The three events would have to be pairwise disjoint, which is
+impossible. The same question for two of the lines has answer
+yes over $\Q$. At a prime the answer can change.
+
+Indeed take $A=\Q(1,0)$ and $B=\Q(1,14)$ with ambient lattice
+$\Z^2$. Over $\Q$ the sum map from $A\times B$ to $W$ is
+invertible. At two and seven the primitive generators become
+dependent upon reduction. Together they generate a sublattice
+of index $14$. One needs to detect both primes while keeping
+the same two lines.
+
+We will detect both phenomena by testing just one subspace
+in a power of $W$. For the three lines it is $A\times B\times C$
+in $W^3$. For the pair it is $A\times B$ in $W^2$.
+The test works without knowing the factors of such a product,
+and also on subspaces given by equations and projections.
+A scalar direction in the coordinate space tells us where to
+look in $W$. The ranks of the resulting subspaces tell us how
+much ordinary linear algebra can be present at once.
+
+\paragraph{Reading the paper.}
+Theorem~\ref{th:criterion} states the test.
+Theorem~\ref{th:system} identifies the subspaces and maps it
+recovers. Theorems~\ref{th:degree} and \ref{th:real} compare
+the resulting degree with integral indices and real volumes.
+Sections~\ref{sec:joint}--\ref{sec:obstruction} give the
+determinant bounds and an obstruction on four subspaces.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The test}\label{sec:test}
+
+Let $K$ be a countable field, $W$ a space of rank one and
+$S\subset W^k$ a given subspace. For now one may take
+$W=K^D$ and use $\rho=\dim_K/D$ in all powers. The rank
+axioms of Section~\ref{sec:rank} allow nonintegral dimensions
+even after any common rescaling.
+
+Write $\ocu_k$ for the countable set of $K$-linear subspaces
+of $K^k$. Throughout, $\subset$ allows equality.
+For $U\in\ocu_k$ take a basis $v_1,\ldots,v_r$
+of columns. Form
+\begin{equation}\label{eq:test}
+ E_U=E_S(U)=\{x\in W:v_1x,\ldots,v_rx\in S\}.
+\end{equation}
+Here $vx=(v_i x)_{1\le i\le k}$ for a column $v$. Thus $E_U$
+is the largest subspace on which all the columns of $U$ take
+values in $S$. We have $E_0=W$ and $E_{U+V}=E_U\cap E_V$.
+
+For a prime $\mfp$ of a number field $K$ let $e_\mfp(U)$ be
+the reduction of the \emph{primitive} lattice of $E_U$ at
+depth one. For instance, for $W=\Q^D$ with standard lattice,
+first intersect $E_U$ with $\Z_{(p)}^D$, then take the image
+modulo $p$. Section~\ref{sec:local} gives the general hypotheses.
+Use a subscript $0$ for the field itself, with $e_0(U)=E_U$.
+Write $\rho_v$ for rank at $v$, where $v=0$ or $v=\mfp$.
+Sums denoted by $\bigvee$ are spans, with infinite sums taken
+by rank limits. Put
+\begin{equation}\label{eq:budget}
+ \begin{split}
+   H_{v,r}&=\bigvee_{\dim U\ge r}e_v(U),\\
+   \delta_v(S)&=\rho S-\sum_{r=1}^k\rho_v H_{v,r}.
+ \end{split}
+\end{equation}
+
+An \emph{ordinary fibre} for this question is a subspace
+$U\subset K^k$. We substitute $K$ for $W$ and $U$ for $S$,
+retaining every scalar matrix. An \emph{exact law} is a
+probability on these fibres for which the ranks of all the
+specified calculations equal the means of their ordinary
+dimensions. Over the field, calculations use products,
+images, sums, intersections and preimages under scalar
+matrices. At a prime we first perform any such calculations
+over $K$, then take primitive lattices modulo the chosen
+prime power and perform any further calculations there.
+Use length divided by depth in place of dimension at this
+last stage. In particular a kernel computed before reduction
+and a kernel computed after it are two separate tests.
+
+\begin{theorem}[One rank equality]\label{th:criterion}
+One has $0\le\delta_0(S)\le\delta_\mfp(S)$.
+An exact law over $K$ exists if and only if $\delta_0(S)=0$.
+An exact law over $K$ and at a given prime, for all positive
+depths, exists if and only if $\delta_\mfp(S)=0$.
+Every exact law over $K$ is unique. In particular the tests
+at different primes use one law whenever they succeed.
+\end{theorem}
+
+For $S=A\times B\times C$ on the first page, the subspace
+$E_U$ is nonzero only if $U$ is zero or one of the three
+coordinate axes. The three axes give $A,B,C$. Thus
+$H_{0,1}=W$ and $H_{0,2}=H_{0,3}=0$, giving
+$\delta_0=3/2-1=1/2$. For the pair $A\times B$ one gets
+$\delta_0=0$. At two and seven $H_{\mfp,1}$ has rank $1/2$,
+so $\delta_\mfp=1/2$. Elsewhere it has rank one and the
+test succeeds.
+
+\paragraph{The more general conclusion.}
+The proof gives a comparison also when equality fails.
+At each $v$ a greedy choice of a probability $\theta$ on
+$\ocu_k$ makes
+\[
+           \rho S-\E_\theta\dim U=\delta_v(S).
+\]
+For every calculation using one copy of $S$, the actual
+rank minus the mean ordinary rank lies between zero and this
+same error. This includes arbitrary systems of equations on
+the input, with any number of scalar coordinates and witnesses.
+For several copies the bound adds. We specify the meaning of
+a copy in Section~\ref{sec:expressions}. The error is optimal
+among laws for which all these comparisons have the indicated
+sign. Sections~\ref{sec:extraction}--\ref{sec:joint} treat
+simultaneous approximation at several primes. The prime by
+prime greedy choices need not be the same in this problem.
+
+\paragraph{Why this question arises.}
+In \ocpaper{30}{\emph{Gaussian ranks and arithmetic minors},
+Sections 19--21}, a common frame of profiles gave an actual
+description by ordinary subspaces depending on a Gaussian
+vector. A frame there is one identification of an alphabet
+with a product of smaller alphabets, common to all the
+readings. A different identification can change the relative
+positions of the subspaces. Theorem~\ref{th:criterion} asks
+only for the given subspace and its maps. It determines
+whether the ordinary calculation of all ranks and integral
+lengths works. An action of a specified relabelling on the
+individual vectors is additional information.
+
+\Needspace{8\baselineskip}
+\ntitle{Rank and scalar columns}\label{sec:rank}
+
+Here are sufficient axioms. Use the same symbol $W$ for
+the rank-one object and its representing $K$-vector space.
+In each power $W^j$ we have specified subspaces including
+zero and the whole power. Only these subspaces enter the
+calculations. They are closed under finite products and
+under the two operations
+\begin{equation}\label{eq:operations}
+            tA+B,\qquad A\cap t^{-1}B
+\end{equation}
+for any matrix $t$ over $K$ of the indicated size. Here
+$A\subset W^j$, $B\subset W^h$, $t:W^j\to W^h$ acts on
+the coordinate index, and $t^{-1}B$ means inverse image.
+A rank $\rho$ is strictly increasing on strict inclusions,
+is zero on zero, is one on $W$ and adds on products. We require
+\begin{equation}\label{eq:mod}
+  \rho(tA+B)+\rho(A\cap t^{-1}B)=\rho A+\rho B.
+\end{equation}
+For $t=1$ this is modularity. For $B=0$ it is the image
+and kernel formula. Require completeness for the distance
+\[
+                d(A,B)=\rho(A+B)-\rho(A\cap B)
+\]
+in each power. This is the setting of a rank module over
+a field. The
+\swat{\rmod/Points}{257-L285}{representation by points}
+allows one to use actual subspaces and vectors, even when
+$\rho$ is unrelated to the ordinary dimension of that
+representation.
+
+We recall a few consequences used below. Invertible scalar
+matrices preserve rank. Both operations in \eqref{eq:operations}
+are nonexpanding in each argument. For nested inputs this
+follows by subtracting \eqref{eq:mod} and using monotonicity
+of both outputs. For general inputs compare their sum and
+intersection. An increasing sequence in one power is Cauchy
+since the distance between two terms is the difference of the
+ranks, bounded in total by the arity. Its limit is the least
+upper bound, by continuity of intersection. The same holds
+for decreasing sequences with orders reversed.
+
+For an ordinary subspace $V\subset K^h$ and a specified
+$E\subset W$ let $VE\subset W^h$ be the sum of $vE$ over
+a basis of $V$. It is independent of the basis. Completing
+the basis in $K^h$ gives
+\begin{equation}\label{eq:scalar}
+    \rho(VE)=\dim(V)\rho E,\qquad
+    VE\cap L^h=V(E\cap L)\qquad(L\subset W).
+\end{equation}
+We will use the same facts over residue fields.
+
+\begin{lemma}[Rank of a sum]\label{lem:cover}
+For a countable family of pairs $V_i\subset K^h$, $E_i\subset W$,
+\begin{equation}\label{eq:cover}
+   \rho\left(\bigvee_i V_i E_i\right)
+       \ \ge\ \sum_{a=1}^h\rho\left(\bigvee_{\dim V_i\ge a} E_i\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a finite family take the pairs in decreasing order of
+$\dim V_i$. Just before adding one pair let $L$ be the
+previous sum of scalar subspaces $E_j$. The previous sum
+of $V_j E_j$ lies in $L^h$. By \eqref{eq:scalar} the increase
+in its rank is at least
+\[
+             \dim V_i\,\big(\rho(L+E_i)-\rho L\big).
+\]
+Summing by levels of the integer $\dim V_i$ gives
+\eqref{eq:cover}. Now exhaust a countable family by finite
+ones. There are only $h$ terms on the right.
+\end{proof}
+In particular $\delta_0(S)\ge0$ since $U E_U\subset S$.
+
+\Needspace{8\baselineskip}
+\ntitle{Which probabilities can be used?}\label{sec:prob}
+
+For any of the indices $v$ in \eqref{eq:budget} put
+\[
+      R_v(\ocA)=\rho_v\left(\bigvee_{U\in\ocA}e_v(U)\right),
+                             \qquad \ocA\subset\ocu_k .
+\]
+This is a nondecreasing submodular set function. That is,
+$R_v(\ocA)+R_v(\ocB)\ge R_v(\ocA\cup\ocB)+R_v(\ocA\cap\ocB)$
+by modularity and inclusion of the common terms. It has
+total value one since $e_v(0)$ is the whole space.
+Call a probability $\theta$ on $\ocu_k$ \emph{admissible at
+$v$} if
+\begin{equation}\label{eq:admissible}
+                   \theta(\ocA)\le R_v(\ocA)
+                     \qquad(\ocA\subset\ocu_k).
+\end{equation}
+Finite $\ocA$ suffice by exhaustion. The point mass at zero
+is always admissible. For a prime, preservation of inclusions
+and of ranks by reduction gives
+\begin{equation}\label{eq:domination}
+                      R_\mfp(\ocA)\le R_0(\ocA).
+\end{equation}
+Indeed the sum of the reductions is contained in the reduction
+of the original sum. This proves $\delta_0\le\delta_\mfp$.
+
+\begin{lemma}[Greedy choice]\label{lem:greedy}
+For any function $w:\ocu_k\to\{0,\ldots,h\}$ one has
+\begin{equation}\label{eq:max}
+ \max_{\theta\ {\rm admissible\ at}\ v}\E_\theta w(U)
+           =\sum_{a=1}^h R_v\big(\{U:w(U)\ge a\}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The bound follows by summing \eqref{eq:admissible} over
+the level sets. Order the subspaces by decreasing $w$,
+enumerating each level separately. Give $U$ the increase
+of $R_v$ on adjoining it to all earlier terms. At a new level
+include the entire previous levels in the earlier terms.
+In a given level the increases telescope even for an infinite
+enumeration, by continuity of rank on increasing sequences.
+Thus they sum to one over all levels, and every upper level
+gets its full rank. For any finite sublist the increase at
+each of its terms can only grow when the preceding terms
+outside the sublist are omitted, by submodularity.
+This gives \eqref{eq:admissible} and proves attainment.
+\end{proof}
+
+Taking $w(U)=\dim U$ shows that
+\begin{equation}\label{eq:best}
+        \delta_v(S)=
+        \min_{\theta\ {\rm admissible\ at}\ v}
+                          \big(\rho S-\E_\theta\dim U\big).
+\end{equation}
+There is no choice of complements in this construction.
+The law can depend on the ordering within a level. Uniqueness
+will follow when the minimum is zero.
+
+\Needspace{8\baselineskip}
+\ntitle{The error for an entire system}\label{sec:expressions}
+
+A global expression $F$ starts with $S$, zero and whole powers
+of $W$, and uses finite products and \eqref{eq:operations}.
+An ordinary evaluation $F(U)$ uses $W=K$ and $S=U$.
+The number of occurrences $m_F$ is zero for constants and
+one for $S$. Add the numbers for the inputs to a product or
+one of the two operations. In particular
+\[
+                   F(S)=D\big((S\times W^j)\cap\ker C\big)
+\]
+uses $S$ once, however many rows the equations $C$ have and
+however many witnesses are allowed in $W^j$. The zero target
+for taking a kernel and the zero summand for taking an image
+are constants. A second independent vector required to be
+in $S$ counts as a second occurrence.
+
+\begin{theorem}[Uniform comparison over the field]\label{th:quant}
+For a probability $\theta$ put
+\[
+        b_F=\rho F(S)-\E_\theta\dim F(U),\qquad
+        \epsilon=\rho S-\E_\theta\dim U .
+\]
+Admissibility at $0$ is equivalent to $b_F\ge0$ for every
+global expression. When it holds,
+\begin{equation}\label{eq:quant}
+                 0\le b_F\le m_F\epsilon.
+\end{equation}
+For the two outputs in \eqref{eq:operations} the sum of
+their errors is exactly the sum of the two input errors.
+\end{theorem}
+\begin{proof}
+The basic inclusion, for each fixed $U$, is
+\begin{equation}\label{eq:functor}
+                         F(U) E_U\subset F(S).
+\end{equation}
+It holds for the input by \eqref{eq:test} and for constants.
+For a product act on both factors with the same $x\in E_U$.
+A scalar matrix commutes with the map $v\mapsto vx$.
+Thus witnesses for membership in a relative image remain
+witnesses after this map. For a relative preimage both
+membership tests remain true. Taking sums over the vectors
+$v\in F(U)$ proves the inclusion by induction.
+
+Apply Lemma~\ref{lem:cover} to all the subspaces on the left
+of \eqref{eq:functor} and use \eqref{eq:admissible} for the
+levels of $\dim F(U)$. This gives $b_F\ge0$ for every
+expression. Subtract the ordinary mean of \eqref{eq:mod}
+from the same identity for the actual inputs. The two output
+errors add to the sum of the input errors. Since both are
+nonnegative, either is bounded by that sum. Product errors
+simply add. This proves \eqref{eq:quant}.
+
+Conversely, test the expression giving the sum of $E_A$ for
+$A$ in a finite subfamily $\ocA$ of $\ocu_k$. On a fibre
+$U$, the ordinary $E_A$ is $K$ for $A\subset U$ and zero
+otherwise. The sum is the whole line at least when
+$U\in\ocA$. Nonnegative error gives
+$\theta(\ocA)\le R_0(\ocA)$, as required.
+\end{proof}
+
+For the optimizing law of \eqref{eq:best}, the worst error
+per occurrence is exactly $\delta_0(S)$ since the expression
+$F(S)=S$ attains it. The comparison can be used on a list
+$S_1,\ldots,S_b$ by taking their product as $S$ in one larger
+power. In that case $E_U$ is the intersection of the tests
+for the projections of $U$ to the separate blocks. In the
+greedy construction for $\dim U$ every positive mass is
+on a product of subspaces. Indeed replacing $U$ by the product
+of its block projections keeps $E_U$ and increases dimension
+strictly unless $U$ is already a product. In fact any law
+minimizing the error in \eqref{eq:best} has this support,
+by making the replacement on each atom and using
+\eqref{eq:admissible}.
+
+The factor $m_F$ cannot generally be dropped. As in
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/02ecbab64cbca47c2f66cc6dbc851973decac99f/mailbox/AP-007-34x8j17-ordered-coefficient-category-audit.md}{Euler's example},
+take $W=K^k$ with $k>1$ and $S$ the line in $W^k$ through
+$(e_1,\ldots,e_k)$, using a basis of $W$. Every nonzero
+$v x$ has all coordinates in a single line of $W$, so no
+nonzero such vector belongs to $S$. Only the law at zero
+is admissible and $\epsilon=1/k$. The sum of the $k$ separate
+coordinate images of $S$ is $W$, of rank one. On the zero
+fibre the sum vanishes. This attains $m_F\epsilon=1$.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the law and the subspace}\label{sec:global}
+
+\begin{proof}[Global part of Theorem~\ref{th:criterion}]
+If $\delta_0(S)=0$, apply Lemma~\ref{lem:greedy} with
+$w(U)=\dim U$ and Theorem~\ref{th:quant}. Every error is
+zero. Conversely an exact law is admissible by the converse
+in Theorem~\ref{th:quant} and has zero error for $S$.
+By \eqref{eq:best} this proves the criterion over the field.
+
+For an exact law $\mu$, testing \eqref{eq:test} yields
+\begin{equation}\label{eq:recover}
+                    \rho E_A=\sum_{U\supset A}\mu(U),
+\end{equation}
+where the sum includes $A$. Descend in dimension, subtracting
+from $\rho E_A$ the already known masses of the strict
+superspaces. The sums are countable and bounded by one.
+This proves uniqueness, including the mass of zero, which
+is $1-\rho H_{0,1}$.
+\end{proof}
+
+We give an equivalent geometric description. A sublattice
+is \emph{distributive} if for all three of its members
+$L\cap(M+N)=(L\cap M)+(L\cap N)$. This is an extra condition
+on a collection of subspaces.
+
+\begin{proposition}[Intrinsic description]\label{prop:distrib}
+The equality $\delta_0(S)=0$ holds precisely when
+\begin{enumerate}
+\item the $E_U$ generate a distributive lattice and
+\item $S=\bigvee_{U\in\ocu_k} U E_U$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose there is an exact law. Every lattice identity between
+finite expressions valid on every fibre holds on the actual
+subspaces. Indeed the distance of the two expressions is a
+difference of ranks of expressions, so is zero. On each fibre
+the $E_U$ are zero or the whole line. This proves distributivity.
+Further, each finite sum of $U E_U$ lies in $S$. On the fibre
+$V$ its ordinary value lies in $V$ and equals $V$ as soon as
+the list includes $V$. Exhausting $\ocu_k$, bounded convergence
+of dimensions gives the asserted equality by faithfulness of
+rank.
+
+Conversely, take a finite list of distinct $U$ closed under
+sums and containing zero. Order it by decreasing dimension.
+Immediately before adjoining $U$, let $L$ be the sum of the
+earlier $E_V$ and $Y$ the sum of the earlier $V E_V$.
+By distributivity
+\[
+             E_U\cap L=\sum_{V\ {\rm earlier}} E_{U+V}.
+\]
+Each $U+V$ on the right occurs earlier than $U$, since
+$V\ne U$ and $\dim V\ge\dim U$. Hence
+$U(E_U\cap L)\subset Y$. The reverse containment for the
+intersection $U E_U\cap Y$ follows from $Y\subset L^k$ and
+\eqref{eq:scalar}. All increments in the proof of
+Lemma~\ref{lem:cover} are therefore exact. Exhaust $\ocu_k$
+by such finite lists, using all subset sums of a growing
+finite list. Condition 2 gives the result.
+\end{proof}
+
+The two conditions are distinct. Over $\Q$ take $S$ to be
+the graph in $W^2$ of the map $(a,b)\mapsto(-b,a)$ on
+$W=\Q^2$. No nonzero vector is a rational eigenvector.
+Hence $E_U=0$ for every nonzero $U$. These tests generate a
+distributive lattice and they miss all of $S$. In contrast,
+the three lines on the first page give all of $S$ by the
+second condition and fail the first.
+
+Nor does an exact law require a splitting into represented
+summands. For instance let $W=K[\epsilon]/(\epsilon^2)$
+and in its powers take just the $K$-subspaces invariant under
+multiplication by $\epsilon$, with rank half the $K$-dimension.
+All the stated operations exist and the metric is complete.
+The subspace $\epsilon W$ in arity one has an exact law with
+mass one half on each possibility, but has no invariant
+complement. Any vector with nonzero constant term generates a
+nonzero multiple of $\epsilon$ under that multiplication.
+
+\Needspace{8\baselineskip}
+\ntitle{Integral hypotheses and the layers of a lattice}\label{sec:local}
+
+Now let $K$ be a number field with ring of integers $\cO_K$.
+Fix a nonzero prime ideal $\mfp$, let $R=\cO_{K,\mfp}$ be the
+corresponding discrete valuation ring, and let $\pi$ generate
+its maximal ideal. Write $v_\mfp$ for the valuation with
+$v_\mfp(\pi)=1$, $\kappa=R/\pi R$ and $R_n=R/\pi^nR$.
+
+For an ordinary $U\subset K^j$ use the primitive module
+$U^\circ=U\cap R^j$. It is a summand of $R^j$ since the
+quotient has no torsion. Its image in $R_n^j$ will be denoted
+by $U_n$. In particular $U_n$ has length $n\dim U$. Here
+length counts factors isomorphic to $\kappa$ in a composition
+series.
+
+\paragraph{The actual lattices.}
+We spell out the inputs needed in the proof. They hold for
+ordinary vector spaces with lattices and in the arithmetic
+construction of \ocpaper{32}{the preceding paper, Section 20}.
+Write $W_n$ for the object at depth $n\ge1$ and
+$L_n(A)\subset W_n^j$ for the primitive reduction of a global
+subspace $A\subset W^j$. We suppress the prime. Use length
+$\ell_n$ on represented submodules in all powers of $W_n$.
+In the ordinary case of a lattice $L$ in $W=K^D$ these are
+$W_n=L/\pi^n L$, the image of $A\cap L^j$ therein, and
+ordinary length divided by $D$.
+We need the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The represented submodules have the products,
+operations \eqref{eq:operations} for matrices over $R_n$,
+and rank axioms of Section~\ref{sec:rank} with normalized
+rank $\ell_n/n$. The first layer is a rank module over
+$\kappa$, possibly with additional scalars. Thus
+$\rho_\mfp=\ell_1$.
+\item $\ell_n(L_n(A))=n\rho A$. If a matrix $t$ over $R$
+takes $A$ into $B$ it takes $L_n(A)$ into $L_n(B)$ at
+every depth. In particular $e_\mfp(U)=L_1(E_U)$ satisfies
+\eqref{eq:domination}.
+\item There is a decreasing sequence of balls from
+$B_0=W_n$ to $B_n=0$. For $0\le s<n$ write $[X]_s$ for
+the subspace of $W_1^j$ given by
+\[
+         \big((X\cap B_s^j)+B_{s+1}^j\big)/B_{s+1}^j
+\]
+using the identification of this layer with depth one.
+Passing to a layer is monotone and preserves inclusions by
+constant matrices, acting on them by their residues. One has
+\begin{equation}\label{eq:layers}
+    [L_n(A)]_s=L_1(A),\qquad
+    \ell_n(X)=\sum_{s=0}^{n-1}\rho_\mfp([X]_s).
+\end{equation}
+\item Multiplication by $\pi^s$ on $W_n$ has image $B_s$
+and kernel $B_{n-s}$ for $0\le s\le n$.
+\end{enumerate}
+
+In (iii) the subquotient notation specifies a calculation
+on subspaces. Only the indicated order, matrix and length
+properties of the layer identification are needed. We use
+no choice of lifts from $W_1$ to $W_n$.
+
+\paragraph{Where these hypotheses enter the arithmetic model.}
+For the log volumes of
+\ocpaper{26}{\emph{Gaussian ranks and arithmetic minors},
+Theorem 21}, take $W_n$ to be the interval of lattices between
+the constant balls of depths $n$ and zero, writing the lower
+ball as zero in the quotient. Products and the two operations
+give \swat{Foundations/Place/Reduction}{35-L82}{the rank module
+at depth $n$}. The
+\swat{Foundations/Place/IntegralStructure}{36-L67}{integral structure}
+gives (ii). The
+\swat{Foundations/Place/Ray}{158-L186}{layer identities for rays}
+and \swat{Foundations/Place/Basic}{230-L244}{addition of layer
+lengths} give (iii), with the constant balls understood modulo
+the lower one. In particular one takes the given primitive ray
+before computing a layer. Property (iv) uses the exact scalar
+formula \ocpaper{25}{of Proposition 20}, proved from the
+order and product bounds. Elements outside $\mfp$ are units on
+each finite interval, with integral inverses there by a
+congruence modulo $\mfp^n$. Thus clearing denominators gives
+(ii) for $R$, and a local uniformizer has the action in (iv).
+The letter $\pi$ here denotes this scalar. We only use its
+image and kernel on balls as in (iv), even when the operation
+identifying different layers is defined separately.
+
+\begin{lemma}[Exact scalar images]\label{lem:scalar}
+For $0\le s\le n$ one has
+\begin{equation}\label{eq:shift}
+               \pi^s L_n(A)=L_n(A)\cap B_s^j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The left side lies in the right side by (ii) and (iv).
+By \eqref{eq:layers} the right side has length
+$(n-s)\rho A$. The kernel on $L_n(A)$ is the intersection
+with $B_{n-s}^j$ and has length $s\rho A$ by the same
+calculation. This proves equality.
+\end{proof}
+
+For $M\subset R_n^h$ and $D\subset W_n$, let $MD$ be the sum
+of $vD$ over a finite generating set of columns for $M$.
+This is independent of the generating set. The ordinary
+layer of $M$ can be written
+\[
+          M[s]=\{\bar v\in\kappa^h:v\in R^h,\
+                                    \pi^s v\bmod\pi^n\in M\},
+\]
+where the displayed set ranges over all such lifts $v$ and
+$\bar v$ denotes reduction of $v$. Its dimension sums over
+$s$ to the ordinary length of $M$.
+
+\begin{lemma}[From columns to layers]\label{lem:layer}
+If $E\subset W$ and $M L_n(E)\subset X$, then
+\[
+                      M[s]L_1(E)\subset [X]_s .
+\]
+\end{lemma}
+\begin{proof}
+For each $v$ in the definition of $M[s]$, the space $X$
+contains $v\pi^s L_n(E)$. By \eqref{eq:shift} the column
+$v$ maps $L_n(E)\cap B_s$ into $X\cap B_s^h$. Take their
+$s$th layers. The first is $L_1(E)$ by \eqref{eq:layers},
+and the column acts by $\bar v$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{One probability for every depth}\label{sec:localcompare}
+
+A local expression at depth $n$ starts with any number of
+inputs $L_n(F(S))$ for global expressions $F$, and constants
+zero and whole powers. It uses products and the two operations
+\eqref{eq:operations} over $R_n$. Its ordinary evaluation on $U$
+starts with the primitive modules $F(U)_n$. Denote the actual
+and ordinary values by $X(S)$ and $X(U)$. Count occurrences
+as before, using $m_F$ for the input $L_n(F(S))$. In particular
+one can impose integral congruences on a primitive input with
+any number of unconstrained witnesses. A congruence modulo
+$\pi^s$ for $s\le n$ can be written as an equation modulo
+$\pi^n$ with an extra term $\pi^s y$.
+
+\begin{theorem}[Uniform comparison at a prime]\label{th:local}
+Let $\theta$ be admissible at $\mfp$ and set
+$\epsilon=\rho S-\E_\theta\dim U$. For every local expression
+and every $0\le s<n$,
+\begin{align}
+  \rho_\mfp([X(S)]_s)
+    &\ge\sum_{a=1}^h R_\mfp\big(\{U:\dim_\kappa X(U)[s]\ge a\}\big)
+       \notag\\
+    &\ge\E_\theta\dim_\kappa X(U)[s] ,\label{eq:local-layer}
+\end{align}
+where $h$ is the output arity. Writing $\operatorname{length}$
+for ordinary $R_n$-length, we have
+\begin{equation}\label{eq:localerror}
+  0\le\frac{\ell_n(X(S))-\E_\theta\operatorname{length}X(U)}n
+                                     \le m_X\epsilon .
+\end{equation}
+Conversely, nonnegativity in \eqref{eq:localerror} for every
+local expression at depth one implies admissibility at $\mfp$.
+\end{theorem}
+\begin{proof}
+For each $U$ we have
+\begin{equation}\label{eq:functorlocal}
+                   X(U)L_n(E_U)\subset X(S).
+\end{equation}
+On the input $L_n(F(S))$ this follows by applying (ii) in
+Section~\ref{sec:local} to each column of $F(U)^\circ$ and
+\eqref{eq:functor}. For all further operations the same
+argument with witnesses as in Theorem~\ref{th:quant} works
+over $R_n$. In particular if a vector $a$ belongs to an
+ordinary relative preimage, then $ax$ satisfies both defining
+membership tests for every $x\in L_n(E_U)$.
+
+Apply Lemma~\ref{lem:layer} and then Lemma~\ref{lem:cover}
+over the residue field. This gives the first inequality in
+\eqref{eq:local-layer}. The second follows from admissibility.
+Sum over layers for the lower bound in \eqref{eq:localerror}.
+The error on a primitive input is exactly $b_F$ of
+Theorem~\ref{th:quant}, by (ii) and the length of $F(U)_n$.
+This theorem applies by \eqref{eq:domination}. Again both
+output errors for \eqref{eq:operations} sum to the two input
+errors, by the length identity on each side. This gives the
+upper bound. For the converse use finite sums of $L_1(E_A)$
+as in the converse of Theorem~\ref{th:quant}.
+\end{proof}
+
+\begin{proof}[Local part of Theorem~\ref{th:criterion}]
+If $\delta_\mfp(S)=0$, apply Lemma~\ref{lem:greedy} at $\mfp$
+with $w(U)=\dim U$. The resulting law has $\epsilon=0$.
+Both comparison theorems therefore give equalities in every
+expression. In particular every layer in \eqref{eq:local-layer}
+has the ordinary mean dimension, since the nonnegative errors
+sum to zero. Conversely an exact law is admissible at $\mfp$
+by the depth-one tests and has zero input error. Apply
+\eqref{eq:best}. Global uniqueness now proves the simultaneous
+assertion, also for infinitely many primes.
+\end{proof}
+
+\paragraph{Consequences for the actual subspaces.}
+At zero error any two expressions have the same distance as
+the mean of the ordinary distances, since both their sum and
+their intersection are tested. This includes any two primitive
+expressions at a fixed depth. A matrix takes one expression into
+another if and only if it does so on every positive-mass fibre,
+by applying the sum test to its image. Thus all inclusions
+and equalities between the specified expressions are detected,
+with the same coefficients and marks.
+
+For example, write $C,D$ for two finite sums of scalar
+tests $E_A$. At zero error for $\mfp$,
+\[
+           L_n(C+D)=L_n(C)+L_n(D),\qquad
+           L_n(C\cap D)=L_n(C)\cap L_n(D).
+\]
+Indeed on each ordinary fibre $C$ and $D$ are zero or the
+whole line. Both assertions there are immediate. The distance
+test proves the actual assertions. They extend to the closed
+lattice of the scalar tests, by continuity. In fact $L_n$ is
+nonexpanding for the normalized rank distance since it
+preserves inclusions and normalized ranks. This conclusion
+for the scalar tests does not apply to arbitrary images.
+For example multiplication by $\pi$ has full image on the
+line over $K$ but loses the whole first layer at $\mfp$.
+
+For a single expression $X$ one may count repeated uses of
+a column economically by writing a system of equations.
+Suppose one wants both $Ax$ and $Bx$ for the very same
+$x\in L_n(S)$. The image of the stacked matrix uses the
+input once. Replacing the result by $A L_n(S)\times B L_n(S)$
+uses it twice and allows different vectors. No independence
+of the two constraints or their associated errors has been
+assumed.
+
+\Needspace{8\baselineskip}
+\ntitle{The actual image index}\label{sec:index}
+
+For a matrix $t$ over $R$ with $k$ columns let
+\[
+             i_{\mfp,n}(t,S)
+                 = n\rho(tS)-\ell_n\big(t L_n(S)\big).
+\]
+The term subtracted is the length of the image \emph{before}
+saturation. The first term is the length of the primitive
+target $L_n(tS)$. The index of $t$ at this depth is their
+difference. Nonnegativity follows from (ii).
+On an ordinary fibre $U$, let $d_a(U)$ be the orders of the
+nonzero elementary divisors of $t:U^\circ\to(tU)^\circ$.
+This is the list of exponents of $\pi$ in Smith normal form,
+of length $\dim(tU)$. Define
+\begin{equation}\label{eq:smith}
+      r_s(U)=\#\{a:d_a(U)\le s\},\qquad
+      i_{\mfp,n}(t,U)=\sum_a\min(n,d_a(U)).
+\end{equation}
+Indeed the image of one axis of order $d$ has length $(n-d)_+$
+and is present in layer $s$ exactly for $s\ge d$. The primitive
+target extends to an ambient basis, so $r_s(U)$ is also the
+dimension of the layer of the actual ordinary image in the
+ambient module.
+
+\begin{corollary}[Two bounds and the exact law]\label{cor:index}
+For every $S,t$ as above,
+\begin{equation}\label{eq:layerbound}
+ i_{\mfp,n}(t,S)\le
+   n\rho(tS)-\sum_{s=0}^{n-1}\sum_{a=1}^{h}
+                  R_\mfp\big(\{U:r_s(U)\ge a\}\big),
+\end{equation}
+where $h$ is the number of rows of $t$. For any law $\theta$
+admissible at this prime write
+$\epsilon_t=\rho(tS)-\E_\theta\dim(tU)$. Then
+\begin{equation}\label{eq:idxerr}
+ -n(\epsilon-\epsilon_t)
+     \le i_{\mfp,n}(t,S)-\E_\theta i_{\mfp,n}(t,U)
+     \le n\epsilon_t .
+\end{equation}
+In particular when $\delta_\mfp(S)=0$ the actual index is
+the mean of \eqref{eq:smith} under the unique exact law,
+and \eqref{eq:layerbound} is an equality.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:local-layer} to $X=t L_n(S)$ and sum over
+$s$ to get \eqref{eq:layerbound}. The difference of indices
+in \eqref{eq:idxerr} is $n\epsilon_t$ minus the nonnegative
+length error on that raw image, at most $n\epsilon$ by
+\eqref{eq:localerror}. The exact case follows from
+Theorem~\ref{th:criterion}.
+\end{proof}
+
+The two error terms have different meanings. The error
+$\epsilon_t$ is the rank still unaccounted for in the image.
+The other one, $\epsilon-\epsilon_t$, is the corresponding
+rank in the kernel over the field. Thus the index can be
+estimated from above using only the image error, even if
+the ordinary model accounts for little of the kernel.
+
+\paragraph{Two possible signs.}
+Here are examples where an exact law over the field fails
+at a prime. They explain why using just the ordinary index
+of that law in a one-sided comparison could be misleading.
+Normalize the rational plane by dividing dimensions by two.
+Let $u=(1,0)$ and $w=(1,p^N)$, for an integer $N>0$.
+For $S=\Q u\times\Q w$ and $t=p^d(1,1)$, $d\ge0$, the
+ordinary law takes the two coordinate axes with equal
+probabilities. The ordinary mean index is $\min(d,n)$.
+On the original product the elementary divisor orders of
+the sum map are $d,d+N$, so the excess over the mean is
+\[
+                         \tfrac12\min(N,(n-d)_+).
+\]
+In particular a fixed positive discrepancy at depth one can
+correspond to arbitrarily large full index.
+
+For the other sign put $N=1$ and take $S\subset W^2$ spanned
+by $(u,0)$ and $(w,pw)$ with $t=(0,1)$.
+Over the field the coefficient lines are spanned by $(1,0)$
+and $(1,p)$, each with probability one half. This follows by
+using $u,w$ as a basis of $W$ in all the equations.
+The ordinary mean index is $1/2$ at every positive depth.
+But the primitive input includes
+\[
+                   \big((w-u)/p,w\big),
+\]
+which maps to the generator $w$. The actual index is zero.
+In this example first adding the integral points of the two
+rational summands would lose an integral point of their sum.
+
+\Needspace{8\baselineskip}
+\ntitle{Maps between different depths}\label{sec:depth}
+
+Here we use the quotient maps of a genuine tower at one prime.
+For $d\le N$ suppose $W_d$ is $W_N/B_d$ with its quotient
+operations and unnormalized lengths. Suppose further that
+$L_N(A)$ projects onto $L_d(A)$ for every primitive input.
+These conditions hold in the ordinary example and by
+\swat{Foundations/Place/Ray}{161-L181}{the projection identity
+for rays} in the arithmetic model. We use actual quotient
+maps throughout this section.
+
+Allow products with different positive depths $d$ on the
+components. Between ordinary components of depths $d,e$ the
+allowed coefficient maps are all $R$-linear maps $R_d\to R_e$.
+Each is multiplication by a representative $a\in R$ with
+$v_\mfp(a)\ge e-d$, interpreted modulo $\pi^e$. On the actual
+objects use the same maps on representatives at a common
+depth. This includes the natural reductions.
+
+\begin{theorem}[Several depths]\label{th:several}
+Use a law admissible at $\mfp$. In a finite calculation by
+products and \eqref{eq:operations} on these objects, let the
+nonconstant inputs be occurrences of $L_{d_j}(F_j(S))$.
+For any output $X$ its actual length minus the mean ordinary
+length belongs to
+\begin{equation}\label{eq:mixeddepth}
+             \left[0,\ \sum_j d_j b_{F_j}\right].
+\end{equation}
+Lengths here are unnormalized by depth. In particular at zero
+error the same law evaluates all such diagrams.
+\end{theorem}
+\begin{proof}
+Take $N$ at least all depths occurring in the calculation.
+Multiplication by $\pi^{N-d}$ identifies
+$W_N/B_d$ with $B_{N-d}$ by the kernel and image statements
+in (iv). For a represented submodule of the quotient the
+identification preserves length, by subtracting the kernel
+in the image formula. It takes $L_d(A)$ to
+$\pi^{N-d}L_N(A)$, by the projection hypothesis. Use the
+identical identification on ordinary modules.
+
+Under these identifications the map with coefficient $a$
+acts by the integral coefficient
+$\pi^{d-e}a$ at depth $N$, since
+\[
+           \pi^{d-e}a\,\pi^{N-d}=\pi^{N-e}a .
+\]
+Changing $a$ by a multiple of $\pi^e$ has no effect on
+$B_{N-d}$. Products, relative images and relative preimages
+can thus be computed inside powers at depth $N$. The unit
+at depth $d$ becomes the constant ball $B_{N-d}$, available
+as a scalar image. Theorem~\ref{th:local} gives nonnegative
+length error on every intermediate expression. At each actual
+input of depth $d_j$ the error is $d_j b_{F_j}$. Applying
+the addition of the two output errors from this stage on
+gives \eqref{eq:mixeddepth}.
+\end{proof}
+
+At zero error we can also intersect a decreasing sequence of
+projected solution subspaces at any fixed depth, with new
+finite equations and higher depths allowed along the sequence.
+Indeed the lengths at the fixed depth are bounded by that
+depth times the output arity, so rank continuity and bounded
+convergence apply. This statement concerns the intersection
+of images. An individual kernel need not lift. For instance
+the kernel of $\pi$ on $R_{n+1}$ reduces to zero in $R_n$,
+where the kernel of $\pi$ has length one.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering the entire system of subspaces}\label{sec:system}
+
+The order on the ordinary fibres carries information that
+their separate dimensions do not record. Let $\mu$ be the
+exact law over $K$ and put
+\[
+             P_\mu=\{U\in\ocu_k:\mu(U)>0\},
+             \qquad U\le V\ \Longleftrightarrow\ U\subset V.
+\]
+At a prime considered in this section assume also
+$\delta_\mfp(S)=0$. In each arity take the closure of the
+expressions in the rank distance. At a fixed depth use the
+normalized length distance and the local expressions of
+Section~\ref{sec:localcompare}. These closed systems are
+generated using the named coefficients. We do not include
+arbitrary subspaces of the ambient representation.
+
+\begin{theorem}[Subspaces and maps]\label{th:system}
+In arity $h$ the closed global system is isometrically
+order isomorphic to \emph{all} assignments
+\begin{equation}\label{eq:isotone}
+   U\longmapsto M_U\subset K^h\quad(U\in P_\mu),
+               \qquad M_U\subset M_V\quad\text{if }U\le V.
+\end{equation}
+Use the mean ordinary dimension distance. At depth $n$ the
+same result holds with submodules of $R_n^h$ and the mean
+ordinary length distance divided by $n$. The operations are
+computed pointwise. Primitive reduction takes $M_U$ to
+$(M_U)_n$ at each $U$.
+
+A map is allowed when its graph belongs to the closed system.
+Such linear maps between two assignments $M,N$ correspond
+exactly to families of linear maps $f_U:M_U\to N_U$ with
+$f_V|_{M_U}=f_U$ whenever $U\le V$, using the given inclusions
+of the targets.
+\end{theorem}
+
+\begin{proof}
+Every ordinary expression is increasing in $U$. This holds
+for primitive reduction as well, by intersection with the
+ambient lattice and passage to the quotient. The distance
+test above gives an isometric embedding on expressions.
+The assignment space is complete. A Cauchy sequence eventually
+stabilizes at each fixed $U$, since that point has positive
+mass and the fibre distance is discrete. The limit preserves
+inclusions and convergence in mean follows by bounded
+convergence. The embedding therefore extends to the closure.
+
+To obtain any prescribed increasing assignment take
+\begin{equation}\label{eq:reconstruct}
+               \bigvee_{U\in P_\mu} M_U E_U
+       \qquad\text{or locally}\qquad
+               \bigvee_{U\in P_\mu} M_U L_n(E_U).
+\end{equation}
+Every finite sum is an expression. Indeed each scalar test
+uses finitely many columns and each $M_U$ is finitely generated.
+At a fibre $V$ the value of the full sum is
+$\sum_{U\le V} M_U=M_V$. This proves surjectivity. Inclusions
+are detected by the distance to the sum. All the indicated
+operations are continuous, including primitive reduction,
+so the pointwise rules extend to the closure.
+
+A subspace of the product is the graph of a map precisely
+when its first projection is the full domain and its
+intersection with the vertical axis is zero. Both are tests
+in the system. For ordinary graphs the increasing condition
+is precisely the displayed restriction rule for $f_U$.
+Composition is given by imposing equality of the intermediate
+coordinates and projecting, so it too is pointwise.
+\end{proof}
+
+For instance the unary global subspaces correspond to upper
+sets in $P_\mu$, meaning sets containing $V$ whenever they
+contain some $U\le V$. Such a scalar subspace has a complement
+in the closed system exactly when the set and its complement
+are upper sets. Equivalently it is a union of connected
+components for the graph joining comparable elements.
+Thus a decomposition of the probability law into its atoms
+need not give any nontrivial direct decomposition of the
+scalar object.
+
+\paragraph{Adding quotients.}
+For finite $P_\mu$ there is a simple description even when
+maps between fibres need not be inclusions. Take the ring
+$T=K$ or $R_n$ as appropriate. A diagram on $P_\mu$ consists
+of a finitely generated $T$-module $X_U$ at each $U$ and maps
+$\alpha_{VU}:X_U\to X_V$ for $U\le V$, with identity maps
+at equality and $\alpha_{ZV}\alpha_{VU}=\alpha_{ZU}$.
+Maps of diagrams commute with these arrows.
+
+\begin{corollary}[All finite diagrams]\label{cor:category}
+If $P_\mu$ is finite, allowing quotients of objects of
+Theorem~\ref{th:system} by subobjects and maps represented by
+inverse images of graphs gives exactly the category of
+diagrams on $P_\mu$ over $T$.
+\end{corollary}
+\begin{proof}
+A quotient of two increasing assignments has maps induced
+by inclusion. For quotients $A/B$ and $C/D$ take the inverse
+image of an ordinary graph in $A\times C$ at each point.
+It is an increasing submodule assignment if and only if
+the maps on the quotients commute with the arrows. Hence
+all maps of such diagrams occur, by \eqref{eq:reconstruct}.
+Equivalently, the inverse image must project onto $A$, contain
+$B\times D$, and meet $0\times C$ in $0\times D$. These are
+precisely the tests on the original relation. The mean lengths
+or dimensions of the quotients are differences of those on
+their presentations.
+
+For a general diagram choose generators of $X_U$ at each $U$.
+Give each generator a copy of $T$ on the upper set
+$\{V:U\le V\}$, zero elsewhere. Their finite direct sum is
+an increasing assignment in one fixed power of $T$.
+It maps onto $X$ by sending the generator at $V$ to its
+image under $\alpha_{VU}$. The kernels form an increasing
+assignment in the same power. The quotient is $X$.
+\end{proof}
+
+The primitive operation in Theorem~\ref{th:system} acts on
+subspaces, including graph subspaces. The reduction of a
+graph need not be the graph of a map on the reduced domain.
+For instance multiplication by $1/\pi$ has primitive graph
+$x=\pi y$, which becomes vertical modulo $\pi$. Also the
+local inputs include the primitive reductions of global
+expressions. If only $L_n(S)$ were given, the coefficient
+lines through $(1,0)$ and $(1,\pi^n)$ could be indistinguishable
+at that depth even when their global scalar tests differ.
+
+This describes which diagrams occur from the given input
+using the stated operations. For countably infinite support
+the proof of Theorem~\ref{th:system} still uses only bounded
+arity at each output. The last construction in
+Corollary~\ref{cor:category} could require infinitely many
+generators, so we have stated that conclusion only for finite
+support.
+
+\Needspace{8\baselineskip}
+\ntitle{A degree defined by the law}\label{sec:degree}
+
+Suppose the test \eqref{eq:budget} succeeds at every prime.
+Write $\mu$ for the resulting law, $d_K=[K:\Q]$ and
+$w_\mfp=\log|\cO_K/\mfp|/d_K$. For $U\subset K^k$ of dimension
+$r$ let $w$ be a nonzero vector in $\bigwedge^r U$, with
+coordinates $w_I$ in the standard exterior basis.
+Its logarithmic Schmidt height is
+\begin{equation}\label{eq:height}
+ H_K(U)=\frac{1}{d_K}\sum_{\sigma:K\to\C}\log\norm{\sigma w}_2
+                   -\sum_\mfp w_\mfp\min_I v_\mfp(w_I).
+\end{equation}
+Count complex conjugate embeddings separately and set
+$v_\mfp(0)=+\infty$. The product formula removes the choice
+of $w$. Comparison with one nonzero coordinate gives
+$H_K(U)\ge0$. Use $H_K(0)=0$.
+
+Set $h(S)=\E_\mu H_K(U)$ and use $-h(S)$ as degree when
+finite. If $F$ is a global expression the law of $F(U)$
+is the exact law of $F(S)$, since another calculation can be
+composed with $F$. Thus height is independent of every
+presentation, also on subspaces belonging to several such
+systems. On the common domain of
+\ocpaper{36}{the preceding determinant identity} this gives
+the same height, by \eqref{eq:recover}.
+
+For an integral matrix $t$ set
+\[
+ I(t,S)=\sum_\mfp w_\mfp\lim_{n\to\infty}i_{\mfp,n}(t,S).
+\]
+Each limit exists in $[0,\infty]$ by
+Corollary~\ref{cor:index}. Define $I(t,U)$ on ordinary
+fibres in the same way. Write $\ocjac(T|A)$ for the product
+of the positive singular values of a complex matrix restricted
+to $A$, using the induced Euclidean metrics. The empty
+product is one.
+
+\begin{theorem}[Product formula]\label{th:degree}
+If $h(S)<\infty$, then for integral $t$,
+\begin{align}
+  h(S\cap\ker t)+h(tS)+I(t,S)
+    &=h(S)+\E_\mu j(t,U),\label{eq:product}\\
+  j(t,U)&=\frac1{d_K}\sum_\sigma
+            \log\ocjac(\sigma t|\sigma U).\notag
+\end{align}
+All the terms are finite. The calculation uses the actual
+local image indices of $S$.
+\end{theorem}
+\begin{proof}
+On a fibre put $A=U\cap\ker t$ and $D=tU$. Extend a basis
+of $A$ by lifts of a basis of $D$ to obtain a basis of $U$.
+At infinity, the logarithm of the volume for $A$ plus that
+for $D$ less that for $U$ is the logarithm of the indicated
+Jacobian, by orthogonal projection away from $A$. At $\mfp$
+the corresponding difference of minimum orders is the length
+of $D^\circ/tU^\circ$. Indeed one can change to an integral
+basis of $U^\circ$ adapted to $A^\circ$ without changing the
+difference. Only the image determinant then contributes, by
+Smith normal form. Apply \eqref{eq:height} to obtain the
+ordinary identity.
+
+By Corollary~\ref{cor:index} and monotone convergence,
+$I(t,S)=\E_\mu I(t,U)$. The positive part of $j(t,U)$ is
+bounded above independently of $U$ by
+$k\max_\sigma\log\max(1,\norm{\sigma t}_{\rm op})$.
+Move the negative part to the left of the ordinary identity.
+All terms on the left are nonnegative, so they are integrable
+and we obtain \eqref{eq:product}.
+\end{proof}
+
+\paragraph{Direct sums and tensors.}
+If the test succeeds on $S\times T$, write its law as that
+of $(U,V)$ on the separate blocks. It is supported on products
+by Section~\ref{sec:expressions}. The direct sum height is the
+sum of the two heights. The tensor of the coefficient spaces
+on the \emph{same} scalar object can also be defined intrinsically.
+For $S\subset W^k,T\subset W^l$ take the subspace of $W^{kl}$
+\begin{equation}\label{eq:tensor}
+       \bigvee_{a,b}(a\otimes b)
+              \big(E_S(Ka)\cap E_T(Kb)\big),
+        \qquad 0\ne a\in K^k,\quad 0\ne b\in K^l.
+\end{equation}
+It has exact law $U\otimes V$. In fact each finite partial
+sum is an expression in the given diagram. On an ordinary
+fibre the increasing sums eventually give $U\otimes V$.
+Rank continuity and bounded convergence apply to any further
+finite calculation, including the primitive reductions at fixed
+depth. This proves the assertion. Its height is therefore
+\[
+       \E\big[\dim V\,H_K(U)+\dim U\,H_K(V)\big].
+\]
+The two ordinary height rules follow from Gram determinants
+at infinity and from direct sums and tensors of primitive bases
+at finite primes. No independence of $U,V$ is needed.
+
+\paragraph{When is the height finite?}
+For a probability on rational lines the mean can be infinite.
+For example masses $2^{-j}$ on lines through $(1,2^{2^j})$,
+$j\ge1$, give infinite height. The first projection from each
+of these primitive lines has index zero. There is nevertheless
+a finite family of tests which detects integrability. We give
+the argument from
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/d4e8d4bfff24efa57d561f4541d4139e5e591f75/mailbox/AP-007-finite-weighted-index-menu-for-degree.md}{Euler's integral index criterion}.
+
+\begin{proposition}[A finite test for finite height]\label{prop:finite}
+Let $s$ be the number of archimedean places of $K$, using
+one representative of a conjugate pair. For each $1\le r\le k$
+take all the matrices
+\[
+             P=[1_r\mid B],\qquad B\in\{0,\ldots,s\}^{r\times(k-r)},
+\]
+where $1_r$ is the identity. Then $h(S)$ is finite if and only
+if $I(P,S)$ is finite for every one of these matrices.
+\end{proposition}
+\begin{proof}
+Necessity follows from Theorem~\ref{th:degree}. For sufficiency
+let $w$ be the exterior vector in \eqref{eq:height}. For every
+nonzero complex $r$-vector $u$ in the exterior power, the
+polynomial $\bigwedge^r[1_r\mid B](u)$ is nonzero and of
+degree at most one in each entry of $B$. Indeed its Plücker
+coefficients multiply minors of $B$ with different row or
+column sets, hence disjoint monomial supports.
+
+For one unit exterior vector at each of the $s$ places take
+the product of the $s$ polynomials. It is nonzero and of
+degree at most $s$ in each variable. It cannot vanish on the
+whole grid, by univariate interpolation in succession.
+The maximum over the finite grid of the minimum of the $s$
+moduli is therefore positive. By compactness of the product
+of the unit spheres it has a positive uniform lower bound
+$c_r$, which we may take at most one.
+
+Apply this to $u_\sigma=\sigma w/\norm{\sigma w}_2$.
+The selected $P$ has full rank on $U$, and
+$j(P,U)\ge\log c_r$. The ordinary product formula gives
+$I(P,U)=H_K(U)+j(P,U)$, since the kernel is zero and
+the image is the entire coordinate space of dimension $r$.
+Hence
+\[
+                H_K(U)\le \max_r(-\log c_r)+\sum_P I(P,U)
+\]
+for every fibre, including rank zero. Take expectations.
+\end{proof}
+
+In particular this gives a finite real degree on the
+\emph{definable} subspaces of the arithmetic model which pass
+the test at all primes. Here definable means obtained by
+finitely many of the global operations from profile steps.
+For each fixed $P$ the source
+\swat{Model/Adelic/Defs}{72-L93}{height inequality}
+bounds the weighted truncated index on every finite prime set
+and every common depth by a finite number depending only on
+$P,S$. Increase both the finite set and the depth and use
+nonnegativity and monotone convergence. This gives
+$I(P,S)<\infty$, as required. The argument does not provide
+that bound on the entire metric completion. Nor does it
+identify the height defined here with a chosen height satisfying
+the source inequality.
+
+\Needspace{8\baselineskip}
+\ntitle{Comparing with a given Euclidean metric}\label{sec:real}
+
+The Jacobian in \eqref{eq:product} is defined in the ordinary
+coordinate spaces. When $W$ itself has a prescribed metric
+one can ask a different question. Does the Jacobian on the
+original space agree with this fibre calculation? We give
+an exact test in finite dimension.
+
+Take $W=K^D$ for a number field $K$, with a positive definite
+Hermitian metric at a fixed embedding, and normalize ranks by
+$D$. Use the orthogonal direct sum metric in every power.
+Extend all subspaces to $\C$ at this embedding. Suppose
+$\delta_0(S)=0$. Write $\ocd$ for the family of scalar tests
+$E_A$, $A\in\ocu_k$.
+
+\begin{theorem}[The real overlap]\label{th:real}
+The following are equivalent.
+\begin{enumerate}
+\item The orthogonal projections onto the members of $\ocd$
+commute pairwise.
+\item On all subspaces given by global expressions, the
+logarithm of every restricted Jacobian on the given space,
+divided by $D$, equals the mean logarithm of the corresponding
+ordinary Jacobian.
+\item The agreement in 2 holds for the addition map
+$(x,y)\mapsto x+y$ on $E_A\times E_B$ for each pair of
+scalar tests.
+\end{enumerate}
+For 3 it suffices to check any finite generating list of scalar
+tests, meaning one from which all scalar tests are obtained
+by sums and intersections.
+\end{theorem}
+\begin{proof}
+First suppose the projections commute. They have a common
+orthogonal decomposition into their simultaneous zero and
+one eigenspaces, by the spectral theorem. This works even
+for an infinite family in finite dimension, since every
+proper refinement increases the number of nonzero summands.
+By Proposition~\ref{prop:distrib}, $S$ is the sum of $U E_U$.
+Thus on each joint eigenspace the coefficient subspace of $S$
+is the sum of the $U$ for which $E_U$ includes this eigenspace.
+It is defined over $K$. Every scalar matrix acts only on
+the coefficient factor. Products and the two operations are
+computed on these factors, so the dimensions divided by $D$
+give the law with probabilities the relative dimensions of
+the eigenspaces. It is the exact law by uniqueness. The
+orthogonal sum gives assertion 2. Clearly 2 implies 3.
+
+For the converse put $A'=E_A$, $B'=E_B$ after scalar
+extension and let $L=A'\cap B'$, $c=\dim_\C L$. For the
+addition map on the product, the mean ordinary logarithm
+is $(c/D)\log\sqrt2$. Indeed the map on the fibre has
+Jacobian $\sqrt2$ when both scalar tests are full, and one
+otherwise. The probability of the first case is $\rho L$
+by the field calculation.
+
+On the original product the two copies of $L$ contribute
+$(\sqrt2)^c$ to the Jacobian. Put $A_0=A'\ominus L$ and
+$B_0=B'\ominus L$, where $\ominus$ denotes orthogonal
+complement inside the first space. Addition is injective on
+$A_0\times B_0$. With orthonormal bases on these two spaces
+write $M$ for the matrix of their mutual inner products.
+The squared volume on these directions is
+\begin{equation}\label{eq:angle}
+          \det\begin{pmatrix}1&M\\M^*&1\end{pmatrix}
+                    =\det(1-M^* M)\le1 .
+\end{equation}
+Equality holds exactly for $M=0$, since the Gram matrix
+is positive definite. Thus 3 forces $A_0\perp B_0$ and the
+two original projections commute. If checked on generators,
+their common orthogonal decomposition also works for all sums
+and intersections. This proves the theorem.
+\end{proof}
+
+All discrepancies in \eqref{eq:angle} have the same sign.
+Consequently equality on the addition tests after averaging
+over embeddings forces equality at every embedding.
+A finite generating list exists in this situation. Indeed
+the generated lattice is distributive in finite dimension.
+Choose a chain in it of maximal length, adjoining zero and
+the whole space if necessary. For each member of the lattice
+its intersections with this chain increase across each
+successive quotient by either zero or the whole quotient.
+Otherwise the join of the previous chain member with the
+intersection would refine the chain. For two members the
+increments of their join are the unions of their increments,
+by distributivity. Thus equal patterns imply equality by
+rank. There are only finitely many patterns.
+
+\begin{example}[An integral basis need not be orthogonal]
+In $\Q^2$ take the lines through $(1,0)$ and $(1,1)$, with
+the standard lattice and metric. Their product in two copies
+of the plane has an exact law at every prime because the
+two vectors form an integral basis. The ordinary addition
+Jacobian is one on each fibre. In the actual plane the unit
+vectors on the two lines span area $1/\sqrt2$. Thus the
+actual normalized logarithm is $-(\log 2)/4$.
+\end{example}
+
+Theorem~\ref{th:real} concerns agreement of the real
+\emph{Jacobian terms}. Even if they agree, changing the
+metric on one simultaneous eigenspace can change its own
+absolute covolume. We have not assigned the inherited height
+of a scalar subspace from its rank.
+
+\Needspace{8\baselineskip}
+\ntitle{Simultaneous extraction at finitely many primes}\label{sec:extraction}
+
+Let $P$ be a nonempty finite set of primes. A common
+admissible law is a probability satisfying
+\eqref{eq:admissible} at each of them. Define
+\begin{equation}\label{eq:bP}
+     b_P(S)=\sup_{\theta\ {\rm common}}\E_\theta\dim U,\qquad
+     \delta_P(S)=\rho S-b_P(S).
+\end{equation}
+Finite support suffices for this supremum. Move a tail of
+arbitrarily small mass to zero. This preserves admissibility
+since $e_\mfp(0)$ is the whole space. The same argument
+allows finite-support rational weights by rounding down
+positive weights away from zero. The best common worst error
+per occurrence, among laws giving nonnegative errors in
+all the global and local tests, is the infimum
+$\delta_P(S)$ by the two comparison theorems.
+In particular $\delta_P=0$ exactly when the test succeeds
+at every prime of $P$. Indeed $\delta_P\ge\delta_\mfp$,
+and in the other direction the exact laws agree by
+Theorem~\ref{th:criterion}.
+
+For an actual finite space this quantity has a second
+interpretation. Take $W$ of $K$-dimension $D$ with a full
+$\cO_K$-lattice $L$. For $N$ copies write $S^{\oplus N}$
+as a subspace of $(W^N)^k$, regrouping the coordinates.
+Choose $ND$ vectors $v_j\in L^N$ which form a local basis
+of $L^N$ at every prime of $P$. We can put a subspace of
+the following form inside the repeated input.
+\begin{equation}\label{eq:extract}
+                    \bigoplus_{j=1}^{ND} U_j v_j
+                              \ \subset\ S^{\oplus N},
+                  \qquad U_j\in\ocu_k .
+\end{equation}
+This inclusion says exactly that $v_j\in E_{U_j}^N$ for
+each $j$. For clarity the zero choice for $U_j$ is allowed.
+
+\begin{theorem}[Largest rank in an integral choice of directions]\label{th:extract}
+The largest dimension of \eqref{eq:extract} divided by $ND$,
+allowing $N$ to vary, equals $b_P(S)$. The maximum is
+attained for some finite $N$. With a single prime one may
+take $N=1$. In particular $D\delta_\mfp(S)$ is the least
+codimension inside $S$ lost in such an extraction at one
+prime.
+\end{theorem}
+
+We recall the elementary linear form of the independent
+representatives theorem. Given finitely many subspaces
+$A_i$ one may choose independent vectors $a_i\in A_i$ if
+and only if $\dim\sum_{i\in I} A_i\ge |I|$ for every set $I$.
+Necessity is immediate. For sufficiency use induction on
+the number of positions. If there is a nonempty proper set
+of equality, solve on that set and then in the quotient by
+its span. For a set $J$ in the complement the inequality
+in the quotient follows by applying the original inequality
+to $I\cup J$. If all the proper nonempty inequalities are
+strict, pick any nonzero vector in the first subspace and
+pass to the quotient by it for the remaining positions.
+Each of their inequalities loses at most one. The cases
+of zero and one position start the induction.
+
+\begin{proof}[Proof of Theorem~\ref{th:extract}]
+Take the frequencies of $U_j$ in an extraction. At a prime
+the residue vectors for the types in any collection $\ocA$
+are independent inside the $N$-fold sum of the subspaces
+$e_\mfp(U)$ in that collection. Dividing by $ND$ proves
+\eqref{eq:admissible}. The dimension fraction extracted is
+the average of $\dim U_j$.
+
+Conversely, take a common finite-support rational law.
+Choose $N$ so that $ND\,\theta(U)$ is integral for each
+$U$, and take that many positions of type $U$. At each
+prime assign to such a position the subspace $e_\mfp(U)^N$.
+For any sublist of positions the number of positions is at
+most the number using their types in the whole list, which
+is bounded by the dimension of the sum by admissibility.
+The independent representatives theorem gives one basis
+modulo this prime. Label all the bases by the same positions.
+
+For each position lift the chosen residues simultaneously
+in the module $(L\cap E_U)^N$, using the Chinese remainder
+theorem there. The residue choices come from this module
+by primitivity and localization. More explicitly localization
+at $\mfp$ does not change a module modulo $\mfp$, and
+intersection with a fixed $K$-space commutes with localization
+by clearing denominators. The resulting vectors form a basis
+at each tested prime, since their determinant in local
+coordinates is a unit. They give \eqref{eq:extract}.
+
+For attainment observe that there are only finitely many
+possible lists
+\[
+                 \left(\dim U,\ (e_\mfp(U))_{\mfp\in P}\right).
+\]
+Each residue field is finite and the dimensions are fixed.
+Choose one representative $U$ per list. Combining all the
+mass of identical lists on these representatives preserves
+admissibility and the objective. This gives a finite linear
+program with rational data, hence a rational maximizer.
+
+At just one prime a residue basis can be chosen greedily,
+extending a basis of each higher threshold span to the next
+one using vectors from its defining subspaces. This realizes
+the sum in \eqref{eq:budget} divided into contributions from
+the individual basis vectors. Lift the vectors as above
+with $N=1$.
+\end{proof}
+
+The basis is required to be integral and invertible \emph{at
+the specified primes}. For example the vectors $(1,0)$ and
+$(1,2)$ form a basis at every odd prime. No choice of integral
+vectors on these two lines gives a basis at two. Also the
+argument uses actual finite lattices. It asserts no existence
+of chosen representatives in the abstract model of
+Section~\ref{sec:rank}.
+
+\Needspace{8\baselineskip}
+\ntitle{A joint bound for arbitrary marked columns}\label{sec:joint}
+
+Let $B$ have $k$ columns $B_i$ and $h$ rows over $\cO_K$.
+Write $m$ for its ordinary rank and $D\subset K^h$ for its
+image. Attach to the columns any given subspaces $A_i\subset W$.
+The input, output rank and quantity to be estimated are
+\begin{equation}\label{eq:cost}
+ S=\prod_i A_i,\qquad
+ r=\rho\left(\sum_i B_i A_i\right),\qquad
+ \cI=\sum_{\mfp\in P} w_\mfp\, i_{\mfp,n_\mfp}(B,S).
+\end{equation}
+Use any nonempty finite set $P$ of primes and any positive
+integer depths $n_\mfp$. They count powers of local
+uniformizers. For a common power $p^n$ at the places above
+a rational prime $p$, take $n_\mfp=n v_\mfp(p)$.
+
+The determinant in the bound measures only the given
+\emph{coefficient} matrix. Let $\cB$ be the set of its
+column bases, that is, independent subsets of size $m$.
+Write $B_J$ for the matrix on columns $J$ in increasing order.
+Put
+\begin{align}
+  D_{\sigma,J}&=\sqrt{\det\big((\sigma B_J)^*(\sigma B_J)\big)},
+       &\nu_\mfp(J)&=\min_{|T|=m}v_\mfp(\det B_{T,J}),\notag\\
+  H(B)&=\frac1{2d_K}\sum_\sigma
+                        \log\sum_{J\in\cB}D_{\sigma,J}^2 .
+                    \label{eq:HB}
+\end{align}
+Here $T$ runs through row sets, and a star means conjugate
+transpose. For full row rank the sum inside the logarithm is
+$\det(\sigma B\,(\sigma B)^*)$ by Cauchy--Binet. In smaller
+rank it is the sum of squares of all absolute values of
+the $m$-rowed minors. Use the empty minor one for $m=0$.
+
+For a probability $q$ on $\cB$ put
+\begin{equation}\label{eq:detprice}
+        C_B(q)=\frac{1}{d_K}\sum_\sigma \E_q\log D_{\sigma,J}
+                                               -H_K(D).
+\end{equation}
+By \eqref{eq:height} on the exterior product of the columns
+of $B_J$ we have
+\begin{equation}\label{eq:minorformula}
+   \sum_{\mfp\ \mathrm{all}} w_\mfp \E_q \nu_\mfp(J)
+             = C_B(q)\le H(B)-H_K(D)\le H(B).
+\end{equation}
+In particular the correction $H_K(D)$ is the same for every
+basis. This treats deficient rank without projecting away
+any output coordinates.
+
+\paragraph{The first choice of columns.}
+Write $\cI_B$ for all independent column subsets, including
+the empty set. Define
+\[
+   E(I)=\bigcap_{i\in I} A_i,\qquad E(\varnothing)=W,
+   \qquad
+   R_\mfp^B(\ocA)=\rho_\mfp\left(\sum_{I\in\ocA} L_1(E(I))\right)
+                   \quad(\ocA\subset\cI_B).
+\]
+Call a probability $\theta$ on $\cI_B$ feasible if
+$\theta(\ocA)\le R_\mfp^B(\ocA)$ for all these collections
+at all primes of $P$. Set
+\[
+               b=\max_{\theta\ {\rm feasible}}\E_\theta |I|.
+\]
+
+\begin{theorem}[One law of independent sets]\label{th:joint}
+One has $b\le r$. For any feasible law extend each $I$ to
+a basis $J$, allowing any conditional probabilities for the
+extensions, and write $q$ for the resulting law on bases.
+Then
+\begin{equation}\label{eq:joint}
+  \cI\le C_B(q)+
+     \left(r-\E_\theta |I|\right)\sum_{\mfp\in P}w_\mfp n_\mfp .
+\end{equation}
+In particular $b=r$ implies $\cI\le H(B)$, with no assumption
+of an exact law on $S$.
+\end{theorem}
+\begin{proof}
+Use the law of the coordinate subspace $K^I\subset K^k$.
+Its scalar test is $E(I)$, so this is an admissible law
+at each prime. Theorem~\ref{th:quant} gives
+$\E_\theta |I|=\E_\theta\dim BK^I\le r$. At each prime
+Corollary~\ref{cor:index} bounds the index by
+\[
+         n_\mfp(r-\E_\theta |I|)
+             +\E_\theta i_{\mfp,n_\mfp}(B,K^I).
+\]
+The ordinary index on $I$ is at most the sum of the orders
+of its elementary divisors. By Smith reduction that sum is
+the minimum order of its maximal minors. Every $m$-rowed
+minor on $J$ expands into integral multiples of those minors,
+by expansion along $I$. Thus each extension has
+$\nu_\mfp(J)$ at least this large. Apply
+\eqref{eq:minorformula} to the same $q$ for every prime.
+\end{proof}
+
+In fact $b$ is the largest possible $\E_\theta\dim BU$ over
+\emph{all} common admissible laws on the coefficient subspaces
+of $S$. To see this, for $U\subset K^k$ let $T(U)$ be the set
+of coordinates not identically zero on $U$. Then
+$E_U=\bigcap_{i\in T(U)} A_i$. Select an independent
+$I\subset T(U)$ of cardinality $\dim BU$, possible since
+the columns on $T(U)$ span a space containing $BU$. Replacing
+$U$ by $K^I$ enlarges its scalar test, so the resulting law
+is feasible and gives the same objective.
+
+\paragraph{A dual formula.}
+There is a test of $b=r$ without making a choice of law.
+Distribute the number $|I|$ over the primes for each $I$, using
+nonnegative real amounts $g_\mfp(I)$ summing to $|I|$. Then
+\begin{equation}\label{eq:dual}
+ b=\min_g\sum_{\mfp\in P}\int_0^\infty
+                R_\mfp^B\big(\{I:g_\mfp(I)\ge t\}\big)\dd t .
+\end{equation}
+In particular $b=r$ exactly when every such distribution
+costs at least $r$ on the right.
+
+To prove this allow nonnegative weights on $\cI_B$ of total
+mass at most one. A missing mass can always be placed at
+$\varnothing$. The inequality for the full collection at
+any prime already bounds the mass by one. Finite linear
+programming duality now minimizes
+$\sum_{\mfp,\ocA} y_{\mfp,\ocA} R_\mfp^B(\ocA)$ over
+$y_{\mfp,\ocA}\ge0$ with
+$\sum_{\mfp,\ocA\ni I} y_{\mfp,\ocA}\ge |I|$ for each $I$.
+For a fixed prime take $g_\mfp(I)=\sum_{\ocA\ni I}y_{\mfp,\ocA}$.
+The integral in \eqref{eq:dual} is the maximum mean of this
+function over laws feasible at this prime alone. This is
+the finite greedy proof of Lemma~\ref{lem:greedy}, weighting
+successive upper sets by the differences of successive values.
+It is at most the cost of the $y$ at that prime. Reduce
+any surplus in the totals of $g$ without increasing cost.
+Conversely the upper sets for $g_\mfp$ with weights these
+successive differences give feasible $y$ of exactly the
+displayed cost.
+
+\begin{example}[Every prime separately can succeed]\label{ex:three}
+Let $W=\Q^2$ with lattice $\Z^2$ and let $A_1,A_2,A_3$ be
+the lines through
+\[
+                         (1,0),\quad (1,2),\quad (1,5).
+\]
+Use $B=(1,1,1)$, so $r=1$, and $P=\{2,3,5\}$.
+At two the first two lines coincide on reduction. At three
+the last two coincide. At five the first and last coincide.
+At each prime alone the largest mean size is one, by choosing
+two distinct residue lines with masses one half each.
+
+For a common law, let $x_i$ be the mass on $\{i\}$.
+Each pair satisfies $x_i+x_j\le1/2$ at some prime.
+Adding gives $b\le3/4$, attained by $x_i=1/4$ and mass $1/4$
+at the empty set. For the input itself all larger coordinate
+sets have zero scalar test. Hence $b_P(S)=3/4$ as well.
+Extraction of this fraction requires repetition since
+$2\cdot3/4$ is not integral, and two copies suffice by
+Theorem~\ref{th:extract}. Yet the actual image is the full
+lattice at every depth, since the two differences of slopes
+$2,5$ generate the unit ideal. The next section will recover
+the exact upper bound zero in this example.
+\end{example}
+
+For three distinct lines whose residues span the plane at
+the chosen prime, taking the same single row gives $b=r=1$
+at that prime despite the input deficit $1/2$. In contrast
+the identity matrix on those three columns gives $b=1$ and
+$r=3/2$. The loss in this test of the identity is caused by
+asking the same scalar choice to account for all rows.
+
+\paragraph{Column prices.}
+Here is an exact refinement of the determinant term that
+also applies in the next section. Give each column a price
+$z_i>0$ and write $a_i=q\{J:i\in J\}$. Define
+\[
+        Z_\sigma=\sum_J D_{\sigma,J}^2\prod_{i\in J} z_i,\qquad
+        p_\sigma(J)=D_{\sigma,J}^2\prod_{i\in J} z_i/Z_\sigma .
+\]
+For full row rank $Z_\sigma=\det(\sigma B\diag(z_i)(\sigma B)^*)$.
+Writing $H(q)=-\sum_Jq(J)\log q(J)$ for entropy gives
+\begin{align}
+ 2C_B(q)+2H_K(D)+H(q)
+   &=\frac1{d_K}\sum_\sigma
+       \big(\log Z_\sigma-\mathrm{KL}(q\mid p_\sigma)\big)
+             -\sum_i a_i\log z_i,\label{eq:prices}\\
+ \mathrm{KL}(q\mid p)&=\sum_{J:q(J)>0} q(J)\log(q(J)/p(J)).
+                                                       \notag
+\end{align}
+Indeed expand the logarithm in the second line, omitting
+zero terms of entropy. The relative entropy $\mathrm{KL}$
+is nonnegative by concavity of the logarithm. Thus dropping
+it gives an upper bound valid also after taking the infimum
+over the prices.
+
+\Needspace{8\baselineskip}
+\ntitle{Different flags at the different primes}\label{sec:flags}
+
+The following improvement has two purposes. Different rows
+may require different scalar choices, as for the identity
+matrix above. Also the choices made at different primes may
+be incompatible even though the same determinant can pay
+for all of them. We give rules for making the choices,
+followed by the bound. Only the original matrix enters the
+final real cost.
+
+\paragraph{One local calculation.}
+Fix $\mfp$, write $n=n_\mfp$, and use $R,\pi,R_n,\kappa$
+as in Section~\ref{sec:local}. Start with $M=W_n$ and
+$X_i=L_n(A_i)$. A local calculation below has a scalar
+module $M$, inputs $X_i\subset M$ and a coefficient matrix
+$C$ over $R$ with the current column labels. Its output is
+the actual submodule
+\[
+                        Y=\sum_i C_i X_i\subset M^a ,
+\]
+where $a$ is the current number of rows. The order $\nu_C(J)$
+is the minimum order of the maximal minors on a column basis
+$J$ of $C$, taken in its ordinary rank over $K$.
+
+We may compute inside intervals of the given modules,
+with lengths denoted by $\ell$. On $M=M'/M''$ the length of
+a submodule is the difference of the lengths of its inverse
+image and $M''$. We require on each nonzero scalar module used
+\begin{equation}\label{eq:flat}
+           \ker(\pi^s:M\to M)=\pi^{n-s}M
+                                  \qquad(0\le s\le n).
+\end{equation}
+This holds at the start by (iv). For a quotient the operations
+on inverse images are those of the original modules with
+the lower submodule included. For example take a relative
+image and add the lower submodule of the target, and take
+a preimage inside the upper submodule of the domain. The
+length identity follows by subtraction. Multiplication by
+$\pi^s$ gives an isomorphism
+\[
+         M/\pi M\ \longrightarrow\ \pi^s M/\pi^{s+1}M
+                                           \quad(0\le s<n),
+\]
+since its kernel on $M$ lies in $\pi M$. Both directions
+act on subspaces by images or preimages, preserving lengths.
+In particular $\alpha(M)=\ell(M)/n$ is the length of each
+layer. At the start it is one.
+
+A calculation will return a real number $b_C$ and a probability
+$q_C$ on column bases of $C$. Its guarantee is
+\begin{equation}\label{eq:return}
+                 \frac{\ell(Y)}{\alpha(M)}
+                      \ \ge\ n b_C-\E_{q_C}\nu_C(J).
+\end{equation}
+Any finite use of the following rules is allowed.
+
+\paragraph{1. Choose independent columns.}
+For each independent set $I$ in $C$ put
+\[
+         F(I)=\left(\left(\bigcap_{i\in I} X_i\right)
+                             +\pi M\right)/\pi M.
+\]
+Use $M$ for the empty intersection. Choose a probability
+$\theta$ on these sets with
+\begin{equation}\label{eq:localchoice}
+       \theta(\ocA)\le
+             \frac{1}{\alpha(M)}\ell\left(\sum_{I\in\ocA}F(I)\right)
+                      \qquad\text{for all collections }\ocA .
+\end{equation}
+Return $b_C=\E_\theta|I|$ and any law $q_C$ obtained by
+extending the sets to bases. This rule finishes the current
+calculation. Note the order of the operations in $F(I)$.
+First intersect the actual inputs at depth $n$, then reduce.
+A vector common only to their individual reductions would
+not give a simultaneous witness at depth $n$.
+
+\paragraph{2. Filter the scalar module.}
+Use a chain $0=M_0\subsetneq\cdots\subsetneq M_s=M$. Require
+\eqref{eq:flat} on the successive quotients $Q_j=M_j/M_{j-1}$.
+For each quotient use the unchanged matrix and the inputs
+\[
+                  X_{i,j}=\big((X_i\cap M_j)+M_{j-1}\big)/M_{j-1}.
+\]
+Carry out a calculation on each quotient and return the
+weighted averages of its numbers and of its probabilities,
+with weights $\alpha(Q_j)/\alpha(M)$.
+
+For instance a chain of global subspaces gives such a chain
+of primitive reductions. By \eqref{eq:shift} for two nested
+terms $L\subset N$ one has $L\cap\pi^s N=\pi^s L$. If
+$\pi^s x\in L$ for $x\in N$, subtract a member of $L$ with
+the same product by $\pi^s$. The remainder belongs to
+$\pi^{n-s}N$ by \eqref{eq:shift} and (iv). This proves
+\eqref{eq:flat} on $N/L$.
+
+\paragraph{3. Filter the output coordinates.}
+Choose a flag
+\[
+               0=D_0\subsetneq D_1\subsetneq\cdots
+                            \subsetneq D_s=\im C
+\]
+of $K$-spaces, each spanned by columns of $C$. Assign each
+nonzero column to the first $D_j$ containing it. In block $j$
+use just those assigned columns, projected to $D_j/D_{j-1}$,
+and the corresponding unchanged $X_i$. Use coordinates in
+the primitive quotient lattice $D_j^\circ/D_{j-1}^\circ$.
+It is free over $R$, and these quotient bases lift to a
+single adapted basis of $R^a$ by primitivity. Each block
+has full row rank in these coordinates.
+
+Carry out a calculation in each block. Return the sum of
+the numbers $b_j$ obtained. For the probability use any
+joint distribution of the resulting block bases $J_j$ with
+the prescribed marginals, and take the distribution of their
+union. The union is a basis, since its column matrix is
+block triangular in the adapted coordinates.
+
+\paragraph{4. Average choices.}
+One may take any finite convex combination of the pairs
+$(b_C,q_C)$ produced on the same inputs.
+
+\begin{lemma}[Local bound]\label{lem:flags}
+All these rules give \eqref{eq:return}.
+\end{lemma}
+\begin{proof}
+For rule 1, let $d_{I,l}$ be the orders of the elementary
+divisors on $C_I$, and $r_s(I)$ the number at most $s$.
+In layer $s$ of $Y$ the ordinary coefficient space of dimension
+$r_s(I)$ acts on $F(I)$. Indeed a lift $v$ of any vector in
+that ordinary layer satisfies $\pi^s v=C_I u\bmod\pi^n$
+for some $u\in R^I$. Multiplying by any $x\in\bigcap_{i\in I} X_i$
+gives a vector of $Y$ in $\pi^s M^a$. The layer isomorphism
+following \eqref{eq:flat} sends its class back to
+$\bar v$ times the class of $x$. Applying Lemma~\ref{lem:cover}
+in the layer and \eqref{eq:localchoice} gives the lower bound
+$\alpha(M)\E_\theta r_s(I)$ for that layer.
+
+Summing, the normalized length in \eqref{eq:return} is
+at least
+\[
+               n\E_\theta |I|-
+                     \E_\theta\sum_l\min(n,d_{I,l}).
+\]
+As in Theorem~\ref{th:joint}, every basis extension has
+order at least the sum of these truncated orders. This
+proves rule 1.
+
+For rule 2, filter $Y$ by its intersections with $M_j^a$.
+The image in each successive quotient contains
+$\sum_i C_i X_{i,j}$. In fact each summand lifts by itself
+inside the corresponding term of the filtration. Add the
+bounds for the quotients, using
+$\sum_j\alpha(Q_j)=\alpha(M)$.
+
+For rule 3 make the adapted change of rows over $R$.
+Filter $Y$ by intersection with the successive coordinate
+spaces of this flag on $M$. The quotient at level $j$
+contains the image of the projected columns assigned there.
+In adapted coordinates the last $a-\dim D_s$ rows vanish.
+The minimum order of the maximal minors is invariant under
+an invertible change of integral rows, by expansion of minors
+in both directions. Block triangularity therefore gives
+\[
+                        \nu_C\left(\bigcup_j J_j\right)
+                              =\sum_j \nu_{C^{(j)}}(J_j),
+\]
+where $C^{(j)}$ denotes the block matrix. Thus the length
+bounds add for any coupling of the block laws. Rule 4 follows
+by linearity. This proves the lemma by induction.
+\end{proof}
+
+\begin{theorem}[One real determinant for different local choices]\label{th:flags}
+Use any of these calculations independently at the primes
+in $P$, returning $b_\mfp,q_\mfp$ at the initial inputs.
+For \emph{any} probability $q$ on $\cB$ one has
+\begin{align}
+  \cI\le {}& C_B(q)+\sum_{\mfp\in P}w_\mfp n_\mfp(r-b_\mfp)
+       \label{eq:flags}\\
+       &+\sum_{\mfp\in P}w_\mfp
+           \big(\E_{q_\mfp}\nu_\mfp(J)-\E_q\nu_\mfp(J)\big).
+            \notag
+\end{align}
+In particular $\cI\le C_B(q)$ whenever at each prime
+$b_\mfp\ge r$ and $\E_{q_\mfp}\nu_\mfp\le\E_q\nu_\mfp$.
+The latter condition holds if the final basis distributions
+agree with $q$.
+\end{theorem}
+
+\begin{proof}
+Subtract \eqref{eq:return} at the initial inputs from
+$n_\mfp r$. Add the weighted bounds and use
+\eqref{eq:minorformula}, discarding only terms of the common
+law outside $P$, which are nonnegative.
+\end{proof}
+
+The $b_\mfp$ in this theorem are computed from the local
+modules. No claim that they are bounded by $r$ is required.
+The earlier common choice in Theorem~\ref{th:joint} is
+allowed in rule 1 because $L_n(E(I))\subset\bigcap_{i\in I}X_i$
+and its first layer is $L_1(E(I))$.
+
+\begin{example}[Different choices with the same cost]
+In Example~\ref{ex:three}, at each prime use two distinct
+residue lines. Their individual columns are bases of order
+zero at every prime. Thus $b_\mfp=1$ and the last sum in
+\eqref{eq:flags} is zero for any $q$. Also $C_B(q)=0$.
+This proves the exact bound despite the incompatibility of
+the three sets of choices.
+
+For the identity matrix and arbitrary marks, use the standard
+coordinate flag in rule 3. In row $i$ use the singleton
+with probability $\rho A_i$ and the empty set otherwise.
+The extended basis is deterministic. Thus $b_\mfp=r$ and
+the determinant term vanishes at every prime. More generally
+this construction on any independent columns, taken as the
+entire matrix, bounds the joint index by the content of
+their exterior product, with the local orders weighted by
+$w_\mfp$.
+\end{example}
+
+\begin{example}[A scalar flag matters]
+Use the standard lattice in $\Q^2$, the three lines through
+$(1,0),(0,1),(1,1)$, and
+\[
+             B=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}.
+\]
+The three output directions are independent, as is seen by
+looking at the two off-diagonal entries of the corresponding
+two by two matrices and then at the diagonal. Thus $r=3/2$.
+Before taking a flag, rule 1 has $b_B\le1$ at every depth,
+since all pairwise intersections vanish. Filter the scalar
+plane first by the first line. On this line take column one.
+On the quotient both remaining inputs are full, so take
+columns two and three. The two levels have weights one half
+and give $b_\mfp=3/2$. Every basis has absolute determinant
+one, hence the joint index is zero.
+\end{example}
+
+The sign of $r-b_\mfp$ can be negative. For example,
+as in \href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4df1aae53d8d4da61a2ca7ab9b05d19a27473ded/mailbox/AP-007-34x8j17-flagged-determinant-audit.md}{Euler's check}, take the four columns
+$e_1,e_1+p e_2,e_2,p e_1+e_2$ in $\Q^2$, and the scalar
+lines through these same four vectors, with the standard
+lattice. The output spans the symmetric two by two matrices,
+so $r=3/2$. At depth one filter the scalar plane by the first
+axis. The first pair fills the first level and the second
+pair fills the quotient. Using both columns in each pair
+gives $b_p=2$, and each basis costs one. The actual residue
+image has dimension two. Dividing by two gives length one,
+so the index is $1/2=3/2-2+1$.
+
+\Needspace{8\baselineskip}
+\ntitle{How much can flags recover?}\label{sec:obstruction}
+
+There is an exact limitation on all of the preceding choices.
+The \emph{column matroid} of a matrix records which subsets
+of its labelled columns are independent over the field.
+In particular it determines the rank of every subset as the
+maximum size of an independent part.
+
+\begin{proposition}[Changing the realization]\label{prop:change}
+For fixed local scalar inputs, the set of attainable
+$(b_C,q_C)$ in rules 1--4 depends only on the column
+matroid of $C$ over $K$. In particular, for any other
+integral matrix $C'$ with this same labelled matroid,
+every attainable pair satisfies
+\[
+             n b_C\le
+             \frac{1}{\alpha(M)}\ell\left(\sum_i C'_i X_i\right)
+                              +\E_{q_C}\nu_{C'}(J).
+\]
+\end{proposition}
+\begin{proof}
+Rule 1 uses only independence of sets. Rules 2 and 4 do
+not refer to entries of the matrix. In rule 3 a subspace
+spanned by columns is specified by the labels of the columns
+lying in it. For a set $F$ of spanning labels, a label $i$
+lies in their span precisely when adjoining it leaves rank
+unchanged. In a block with previous spanning set $F$ the
+rank on new labels $I$ is
+$\rank(F\cup I)-\rank F$. Thus the same flags and the same
+successive matroids occur for $C'$. Induction copies the
+whole calculation. Apply Lemma~\ref{lem:flags} to $C'$.
+\end{proof}
+
+\paragraph{A residue version.}
+For a finite free scalar module $M=R_n^D$ with ordinary
+length divided by $D$, let $\bar X_i$ be the image of
+$X_i$ in $\kappa^D$. If $C'$ realizes the same column
+matroid over \emph{any extension field} $k'$ of $\kappa$,
+then
+\begin{equation}\label{eq:residuebound}
+               b_C\le\frac1D\dim_{k'}\left(
+                    \sum_i C'_i (k'\otimes_\kappa \bar X_i)
+                                           \right).
+\end{equation}
+In particular it is permissible that $C$ itself lose rank
+on reduction.
+
+To prove this, a finite module satisfying \eqref{eq:flat}
+over $R_n$ is free by the elementary divisor theorem. Indeed
+any summand of smaller positive length fails the kernel
+test at $s=1$. Thus each scalar flag used by rule 2 splits
+as modules, by lifting bases of its free quotients. It
+reduces to a flag with the same relative weights. For each
+piece the residue of the projected intersection is contained
+in the projected intersection of the residues, by taking
+any actual witness. The same inclusion holds if the input
+residues have already been enlarged. In rule 1 the residue
+of an intersection is contained in the intersection of
+residues. Consequently the whole calculation works over
+$\kappa$ on the reduced scalar module, using the original
+abstract list of independent sets for the row choices.
+Extending the scalar field preserves dimensions, inclusions
+and the finite subspace operations. Now implement all row
+choices by $C'$ as in Proposition~\ref{prop:change}. In
+a vector space over $k'$ the proof of Lemma~\ref{lem:flags}
+has one layer and no coefficient orders, since all selected
+columns are independent in their respective blocks. This
+proves \eqref{eq:residuebound}.
+
+\paragraph{Four subspaces.}
+Let the scalar module be $R_n^d\oplus R_n^d$ with $d>0$.
+Suppose any two of four given submodules are complementary,
+meaning their direct sum is the entire module. Up to an
+invertible change of scalar coordinates these submodules
+are
+\begin{equation}\label{eq:four}
+       (x,0),\qquad (0,y),\qquad (x,x),\qquad (x,Tx),
+\end{equation}
+where $x,y$ range over $R_n^d$ and $T$ and $T-1$ are
+invertible. Indeed each submodule is a free summand,
+and the pairwise sums give their common rank $d$. Use the
+first two as axes. The projections of the third to both
+axes are isomorphisms, so it identifies them. The fourth
+is a graph by the same reasoning. Complementarity with the
+third gives invertibility of $T-1$.
+
+\begin{theorem}[Exact maximum for four complementary subspaces]\label{th:operator}
+Suppose $C$ has four columns of rank two with every pair
+independent over $K$. Take the local scalar inputs
+\eqref{eq:four}. Let $\bar T$ be the reduction of $T$ and
+\[
+          g=\max_{\lambda\in\overline\kappa}
+                 \dim_{\overline\kappa}\ker(\bar T-\lambda\,1)
+\]
+on the extended residue space. Then the largest attainable
+$b_C$ under all four rules is
+\begin{equation}\label{eq:optimal}
+                           2-\frac{g}{2d}.
+\end{equation}
+It is unchanged by taking any positive number of direct
+copies of the marked scalar module, allowing arbitrary flags
+on the resulting space.
+\end{theorem}
+
+\begin{proof}
+Take a maximizing $\lambda$. It is neither zero nor one.
+Over $\overline\kappa$ realize the columns by
+\[
+                     e_1,\ e_2,\ e_1+e_2,\ e_1+\lambda e_2 .
+\]
+In the two rows of the output, each with two scalar
+components, the image of the four inputs is given by
+\begin{equation}\label{eq:elimination}
+     (a,b,u,v)\ \longmapsto\
+     (a+u+v,\ u+\bar T v,\ u+\lambda v,\ b+u+\lambda\bar T v).
+\end{equation}
+The first and last components can be chosen freely via
+$a,b$. The difference of the middle components is
+$(\bar T-\lambda\,1)v$ and one of them can be chosen
+freely via $u$. The dimension is $4d-g$.
+Apply \eqref{eq:residuebound} with $D=2d$.
+
+For attainment choose a basis for $\kappa^d$ in $g$ chains
+of successive powers of $\bar T$. Here is why the number
+of chains is $g$. Regard $\kappa^d$ as a module over
+$\kappa[t]$ with $t$ acting by $\bar T$. The invariant
+factor theorem writes it as a sum of cyclic modules with
+nonconstant monic polynomials $f_1\mid f_2\mid\cdots\mid f_s$.
+On each cyclic module a scalar $\lambda$ has eigenspace
+dimension one if it is a root, and zero otherwise, by
+multiplication by $t-\lambda$ after extending the field.
+A root of $f_1$ is a root of every $f_i$, so $g=s$.
+The successive powers up to degree $\deg f_i-1$ give
+the required chains, including when a root is multiple.
+
+Lift each initial vector arbitrarily to $R_n^d$. Use its
+successive powers under $T$ itself to lift the rest of the
+chain. The resulting vectors form a basis, since the
+determinant is a unit on reduction. Write $x_j$ and $y_j$
+for the matching basis vectors on the first and second
+axis of a chain, numbered from zero. Form a complete scalar
+flag, appending one chain after another in the order
+\[
+                       y_0,\ x_0,\ y_1,\ x_1,\ \ldots .
+\]
+At every step the corresponding axis supplies the whole
+new quotient. At each $x_j$ the diagonal also supplies it,
+since $x_j+y_j$ now lies in the flag. At each $y_j$ for
+$j>0$ the graph supplies it, using $x_{j-1}+y_j$.
+Choose both indicated columns when present and just the
+axis at the initial $y_0$ of each chain. These are allowed
+choices in rule 1 since every pair is independent, and
+the indicated intersections fill the quotient. This gives
+$4d-g$ selected columns over the $2d$ steps, as required.
+Under $N$ repetitions the new operator is the direct sum
+of $N$ copies of $T$, so $d$ and $g$ both multiply by $N$.
+\end{proof}
+
+\paragraph{The actual index of the four marks.}
+Now suppose the four inputs come from \eqref{eq:four}
+over $K$ with their indicated integral coordinates at $\mfp$,
+using $T$ over $R$ and both $T,T-1$ invertible over $R$.
+For the original coefficient matrix take
+\[
+                    B_c=[e_1,\ e_2,\ e_1+e_2,\ e_1+c e_2],
+                         \qquad c\in R,\quad c\ne0,1 .
+\]
+The computation \eqref{eq:elimination} works over $R$ with
+$T,c$ in place of $\bar T,\lambda$. Subtract the third
+output from the second. The first, third and last outputs
+together with $v$ give invertible integral coordinates on
+the input, by solving for $u,a,b$ in that order. Thus the
+raw map is equivalent to an identity of size $3d$ and the
+single matrix $T-c\,1$. If $s_l$ are the orders of the
+\emph{nonzero} elementary divisors of $T-c\,1$, then
+\begin{align}
+  r&=2-\frac{\dim_K\ker(T-c\,1)}{2d},\notag\\
+  i_{\mfp,n}(B_c,S)&=\frac1{2d}\sum_l\min(n,s_l).
+                                         \label{eq:operatorindex}
+\end{align}
+The spectrum entering \eqref{eq:optimal} is therefore only
+part of the information used by the index.
+
+\begin{example}[An arbitrarily large loss on four lines]\label{ex:unbounded}
+Take $K=\Q$, $d=1$, $c=2$, $p=5$ and the standard scalar
+lattice. Put either $T=3$ or $T=2+5^N$ for a positive
+integer $N$. In each system the four scalar lines have
+pairwise distinct reductions. All pairs of coefficient
+columns have determinant a unit at five. Each proper sublist
+has zero index. Indeed any three of the four pure tensors
+are independent over the residue field. In a relation, apply
+a row functional killing one coefficient column. The other
+two coefficients are nonzero and the two corresponding
+scalar lines are independent, proving the assertion.
+
+In both systems $r=2$ and the best flag result is $b_{B_c}=3/2$
+by Theorem~\ref{th:operator}. The actual indices at depth
+$n$ are respectively zero and $\min(n,N)/2$. The fixed
+matrix has $H(B_c)=\log 3$. For the second system, already
+the single prime contribution for $n=N$ is $(N/2)\log 5$.
+Thus flags can lose information even when the desired
+bound holds, and the bound itself fails for unrestricted
+marked subspaces. In this example the order of $T-c\,1$
+is detectable by an equation on the full system. It cannot
+be inferred from the independence lists or the indices
+of the proper sublists.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{The remaining determinant question}\label{sec:last}
+
+The earlier
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/4df1aae53d8d4da61a2ca7ab9b05d19a27473ded/research/foundations-rebuild/one-cut-formula-for-the-full-mixed-determinant.md}{one-cut formula}
+concerns specific subspaces. They are upper steps of the
+filtrations attached to two readings of a common word. A
+reading may use a different identification of the same
+alphabet with a product. In that question the matrix and
+the cuts vary, and the proposed upper bound for
+\eqref{eq:cost} over $\Q$ at a common depth is $H(B)$.
+The original question therefore includes a restriction on
+the marks that cannot be dropped, by Example~\ref{ex:unbounded}.
+
+Here is a precise sufficient condition using the calculations
+of Section~\ref{sec:flags}. Apply it on the actual local
+modules, with the scalar kernels and lengths of
+Section~\ref{sec:local}. For a fixed integer matrix $B$ of
+full row rank $m$ and the specified tensor powers in that
+formula, put $M=m^N$, $B_N=B^{\otimes N}$ and
+$n_N=\lceil N^{5/4}\rceil$. Keep the given cuts on the
+columns of $B_N$, with their common occurrences unchanged.
+Let $r_N$ denote the actual rank of their image. It is
+enough, for each fixed finite set of primes, to produce
+local calculations with a common distribution $q_N$ of
+the final bases and
+\begin{equation}\label{eq:target}
+       \max_{p\in P}(r_N-b_{p,N})_+=o(M N^{-1/4}).
+\end{equation}
+Indeed Theorem~\ref{th:flags} then bounds the sum of indices
+by $H(B_N)+o(NM)$, and
+$H(B_N)=Nm^{N-1}H(B)$ by the determinant of a tensor
+product. Divide by $Nm^{N-1}$ and apply the one-cut formula.
+It is enough also to allow different final distributions
+if the last sum in \eqref{eq:flags} is at most $o(NM)$.
+
+We have not proved \eqref{eq:target} for those marked
+systems. Theorem~\ref{th:operator} gives a reason to check
+the actual action on equations involving several subspaces.
+Even for four complementary inputs there are two different
+quantities to recover, the size of an eigenspace and the
+integral orders for a \emph{specified} coefficient. Agreement
+of all the proper sublists can miss the second entirely.
+
+\paragraph{Sources and checks.}
+The links to the formal source refer to a fixed revision
+of \swcite{Model/Adelic/Defs}{the adelic model}.
+The arguments here are mathematical proofs. The companion
+program checks finite examples by exact arithmetic.
+Euler checked intermediate arguments, in particular the
+finite index test, the simultaneous choice of vectors and
+the signs in \eqref{eq:flags}.
+
+\end{document}
