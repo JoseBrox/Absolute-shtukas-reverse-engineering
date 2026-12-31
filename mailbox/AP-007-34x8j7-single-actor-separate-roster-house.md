@@ -22,6 +22,48 @@ For a prescribed affine line k∈a+dZ with d>0, separate uniformity is possible 
 
 If the roster already includes a p≥3 at a tested depth at least n, no extra support is needed for the source n-digit full-norm window (1/2,3/2]. The same actual finitely sampled bounded X is uniform at that p-power. Use the [source period criterion](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L388-L428) on the containing p-period (1/2,p/2] and all the available digits, then restrict the support of the profile. The result is a scalar full-norm actor in the source cone. No assertion about a Gaussian height or a jointly uniform multivariate source follows from scalar uniformity.
 
+## Sharp distinction between house and physical energy
+
+For at most three pairwise coprime odd moduli the centered minimum-house convolution also minimizes the second moment over **all** separately uniform laws, even if larger house is allowed. For four odd moduli at least three, a larger-house actor can strictly lower the second moment. Thus minimizing the pointwise house and minimizing the expected physical energy are genuinely different tasks.
+
+For the first assertion write `P(T)=∏_i (1+…+T^(q_i−1))` of degree D. The distinct frequencies consisting of 1 and the nontrivial q_i-th roots span the sums of q_i-periodic functions. Vandermonde interpolation on the D+1 consecutive integers in [−D/2,D/2] gives a unique real even function f in that span equal to k² there. By separate uniformity, the expectation of f is fixed for any allowed law. With the forward shift S, the defect e(k)=k²−f(k) satisfies
+```
+(S−1)P(S)e(k) = P(1)(2k+D+1).
+```
+Indeed the monic operator annihilates f and the weighted first index of P is D/2 by symmetry. Starting the recurrence at k=−D/2 with e=0 on the interpolation interval gives the generating series of the right-hand tail e(D/2+1+j)/P(1):
+```
+(1+z)(1−z)^(r−3) / ∏_i(1−z^q_i),       r = number of moduli.
+```
+For r≤3 every coefficient is nonnegative, so f≤k² on the positive tail, and by evenness also on the negative tail. The centered convolution attains this lower bound, since it is supported on the interpolation interval.
+
+For r=4 and q_i≥3 deform the centered convolution by Laurent multiplication by `1+ε Q(T)`, where
+```
+Q(T)=−6+6(T+T^−1)−4(T²+T^−2)+(T³+T^−3).
+```
+It has mass zero, mean zero and second moment −2. The product keeps every separate residue law: at every nontrivial q_i-th root the old generating polynomial still vanishes, and total mass stays one. Just outside either old support endpoint, the first two new coefficients cancel because the boundary coefficients of P are 1,4,10; the third one is positive. All old coefficients are strictly positive before the perturbation, so for sufficiently small ε>0 this is a probability law. It preserves the same original full-norm witness whenever one of the tested prime powers meets the earlier profile criterion. Its second moment drops exactly 2ε.
+
+For four odd q_i≥5 and a fixed centered radius D/2+j, j≤3, one can sharpen this comparison. Symmetrize the candidate law and divide its Laurent polynomial by the normalized centered P; the quotient has the form a_0+Σ_{i≤j} a_i(T^i+T^−i), with mass a_0+2Σa_i=1. The change in second moment is 2Σi²a_i. For j≤2 the exterior coefficients force a_2≥0 and a_1+4a_2≥0 when j=2, or a_1≥0 when j=1. At j=3 positivity at the old endpoint, with P boundary coefficients 1,4,10,20, gives
+```
+a_0+4a_1+10a_2+20a_3 = 1+2(a_1+4a_2+9a_3) ≥ 0.
+```
+So the decrease at this radius is at most 1. For the actual rosters (7,11,19,23) and (49,121,361,529), ε=1/2 is feasible and attains that bound. The exact centered second moments drop 88→87 and 35600→35599, with radius increased by three, not by one or two. Multiply by C for the squared physical norm of a single chart. To replay feasibility and the moments in integer arithmetic:
+```python
+for qs, expected in [([7,11,19,23],87), ([49,121,361,529],35599)]:
+    P = [1]
+    for q in qs:
+        nxt = [0]*(len(P)+q-1)
+        for i,c in enumerate(P):
+            for j in range(q): nxt[i+j] += c
+        P = nxt
+    D = len(P)-1
+    def coeff(i): return P[i] if 0 <= i <= D else 0
+    Q = [1,-4,6,-6,6,-4,1]
+    R = [(j,2*coeff(j)+sum(c*coeff(j+3-i) for i,c in enumerate(Q)))
+         for j in range(-3,D+4)]
+    assert min(c for j,c in R) >= 0
+    assert sum(c*(j-D//2)**2 for j,c in R) == expected*sum(c for j,c in R)
+```
+
 ## The full source roster is different
 
 The source sampler for LatticeBox uses one U, uniform mod M and separately mod every m up to s=floor√M. It does **not** ask for one product box for all those moduli. Its proof then adds an independent correction M W, whose own split-prime carrier is a joint box. See [RandomVector.lean](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightLowerBound/RandomVector.lean#L57-L151). The native old edge X=5k cannot supply the entire intermediate roster when s≥5, regardless of house. Every original integral combination of these least-line edge rows has content divisible by five. A primitive raw tag read could have a different residue behavior, but it does not preserve the named edge actor. The source global prime-sum proof uses only particular listed rough-prime powers and the separate Q-calibration in its later estimates; this does not remove all the hypotheses required of its supplied vector.
@@ -30,7 +72,7 @@ There is nevertheless a useful abstract source-input compression. For an unrestr
 ```
 R = ceil((M−1 + Σ_{m∈J}(m−1))/2).
 ```
-Any scalar roster law has diameter at least (M−1)+Σ_{2≤d≤s, d∤M} φ(d), by the same root argument, counting each primitive order only once. In particular R≤11M/16+O(√M), already by summing every upper-half modulus. The lower root count does not claim that the composite-roster lower bound is attained by a positive mass polynomial.
+Any scalar roster law has diameter at least (M−1)+Σ_{2≤d≤s, d∤M} φ(d), by the same root argument, counting each primitive order only once. In particular R≤11M/16 exactly, already by summing every upper-half modulus: Σ_{floor(s/2)<m≤s}(m−1)≤3s²/8 and the ceiling in R is absorbed by M−1. The lower root count does not claim that the composite-roster lower bound is attained by a positive mass polynomial.
 
 The compressed U can replace the source's initial U on its unrestricted basis: the later proof only uses its coordinate bound, finite determining tape and separate modulus laws. The independent split-prime lift W is chosen after that tape. The displayed source house calculation then gives the sufficient room
 ```
