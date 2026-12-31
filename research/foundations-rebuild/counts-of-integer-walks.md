@@ -1,6 +1,6 @@
 # Recovering the metric from integer equations on words
 
-**AP-007.34x8j4, 30 December 2026.** [Paper, 20 pages](print/exact-observations-on-almost-all-integer-walks.pdf) · [TeX](print/exact-observations-on-almost-all-integer-walks.tex) · [Finite checks](../../computations/support/integer_walk_observations.py). Author proof, pending independent review.
+**AP-007.34x8j4, 30 December 2026.** [Paper, 20 pages](print/exact-observations-on-almost-all-integer-walks.pdf) · [TeX](print/exact-observations-on-almost-all-integer-walks.tex) · [Finite checks](../../computations/support/integer_walk_observations.py). [Independent audit passed](ap34x8j4-exact-integer-walk-observations-audit.md).
 
 ## Which data come first?
 
