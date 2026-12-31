@@ -1,6 +1,6 @@
 # Prescribing both the real minimum and the integer image
 
-**AP-007.34x8j7, 31 December 2026.** [Paper, 23 pages](print/the-cost-of-prescribing-the-integral-image.pdf) · [TeX](print/the-cost-of-prescribing-the-integral-image.tex) · [Exact calculation](../../computations/support/prescribed_projection_image.py). Author proof, pending independent review.
+**AP-007.34x8j7, 31 December 2026.** [Paper, 23 pages](print/the-cost-of-prescribing-the-integral-image.pdf) · [TeX](print/the-cost-of-prescribing-the-integral-image.tex) · [Exact calculation](../../computations/support/prescribed_projection_image.py). [Independent audit passed](ap34x8j7-prescribed-image-audit.md).
 
 Consider the equations $3w_1+4w_2=x$ and $5w_1=x$. The minimum of $w_1^2+w_2^2$ over real solutions is $x^2/25$ in either case. The first equation has integer solutions for every integer $x$. The second requires $5\mid x$. In the actual image coordinate $x=5z$ the second minimum becomes $z^2$.
 
