@@ -1,0 +1,834 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\shorttitle}{Systems of flags}
+\newcommand{\nifixed}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/dbe5aeb78f29fffcdeb2ca259bed1fbfc4fd16be}
+\newcommand{\nishift}{\href{\nifixed/research/intrinsic-comparison/shift-prices.md}{\textup{CP120-V}}}
+\newcommand{\mixedprime}{\href{\nifixed/research/foundations-rebuild/a-mixed-prime-invisible-to-every-scalar-minor.md}{\textup{AP-007.23d}}}
+\newcommand{\ordered}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/5194e549c11ce9613badeb2429c4f074c0003a61/research/foundations-rebuild/print/the-exact-cost-of-ordered-rewards.pdf}{\textup{AP-007.34x8j10}}}
+\newcommand{\faH}{\href{\nifixed/research/intrinsic-comparison/uniform-shifts.md}{\textup{CP121-H}}}
+\newcommand{\faU}{\href{\nifixed/research/intrinsic-comparison/product-universality.md}{\textup{CP121-U}}}
+\newcommand{\faG}{\href{\nifixed/research/intrinsic-comparison/four-directions.md}{\textup{CP109-G}}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\faR}{\mathcal R}
+\newcommand{\faA}{\mathcal A}
+\newcommand{\faN}{\mathcal N}
+\newcommand{\faO}{\mathcal O}
+\newcommand{\fancrk}{\operatorname{ncrk}}
+\newcommand{\F}{\mathbf F}
+
+\hypersetup{pdftitle={A rank comparison for systems of flags},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j11}{A rank comparison for systems of flags}{We compare the dimension of a sum of tensor products with the best bound obtained by quotienting the scalar factor. The flags on the other factor are fixed. One linear map determines whether the bound is always exact. Its dual kernel measures the largest error, even when the number of scalar rows is unbounded. Over a discrete valuation ring every relative error is witnessed or exceeded on a single residue subquotient of the original scalar module. We compute the absolute error for four complementary half-dimensional subspaces at every precision, and the relative error for any number of lines in a plane.}
+
+\subsection*{A calculation that distinguishes three primes}
+
+Let $\zeta^2-\zeta+1=0$ and take $X=\Z[\zeta]$. Inside $E=X\oplus X$ use the two axes, the diagonal and the graph of multiplication by $\zeta$. These are the four inner subspaces in \faG, \S3. Any two sum directly to the whole lattice. All six indices are one.
+
+Reduce modulo $p^h$ and write $R=\Z/p^h$. Choose arbitrary submodules $V_i$ of the \emph{same} two scalar rows $V=R^2$. If $U_i$ are the four reduced subspaces, put $U=\sum_i V_i\otimes U_i$. Write $\ell$ for composition length. The greatest possible excess of
+\[
+       \min_{W\subseteq V}\left(4\ell W+
+                     2\sum_{i=1}^4\ell((V_i+W)/W)\right)
+       \qquad\text{over}\qquad \ell U
+\]
+is exactly
+\[
+   \begin{array}{c|ccc}
+         p&2&3&7\\ \hline
+         \text{excess}&0&1&h .
+   \end{array}
+\]
+The three answers come from the same quadratic equation. The proof reconstructs a second set of four complementary submodules from the coefficients of relations. Theorem~\ref{thm:four} gives the calculation for every operator and any number of rows.
+
+\smallskip
+\noindent\textbf{Guide.}
+The trace criterion is in \S\ref{sec:trace}, reduction to one layer in \S\ref{sec:depth}, and the ordered lattice comparison in \S\ref{sec:ordered}. Sections~\ref{sec:array}--\ref{sec:change} give the quantitative linear algebra. The examples start in \S\ref{sec:four}.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The scalar minimum}\label{sec:minimum}
+
+Let $R$ be a field or the quotient $\faO/(\pi^h)$ of a discrete valuation ring by a positive power of its uniformizer. We write $k$ for the residue field, equal to $R$ in the field case. All modules are finitely generated. Length $\ell$ means dimension over a field. Otherwise $R/(\pi^u)$ has length $u$ for $0\le u\le h$. Use $\mu(V)$ for the least number of generators of $V$, equivalently $\dim_k V/\pi V$ in the second case. Subquotients of $V$ require at most $\mu(V)$ generators, by elementary divisors. We write $V^*=\Hom_R(V,R)$. An element has order $\pi^u$ if its annihilator ideal in $\faO$ is $(\pi^u)$. A module has exponent $\pi^u$ when its annihilator is that ideal.
+
+Fix a free $R$-module $E$ of rank $n>0$. A split flag is a chain
+\[
+             0=E_{i0}\subset E_{i1}\subset\cdots
+                               \subset E_{i m_i}=E
+\]
+spanned by initial segments of a basis. Choose $q\ge1$ such flags, with separate bases allowed. Put $P_i=\{a\in\End_R E:a E_{ij}\subseteq E_{ij}\ \forall j\}$. In an adapted basis these are all block upper triangular matrices. We call $E$ with these flags the packet, as in \nishift.
+
+Choose a scalar module $V$. One test consists of submodules
+\[
+        Y_i\subseteq V\otimes_R E,\qquad
+        (1\otimes a)Y_i\subseteq Y_i\qquad (a\in P_i).
+\]
+To see exactly what this permits, write $E=\bigoplus_j G_{ij}$ with $E_{ij}=\bigoplus_{s\le j}G_{is}$. Then
+\begin{equation}\label{eq:split}
+      Y_i=\bigoplus_j M_{ij}\otimes G_{ij},\qquad
+      V\supseteq M_{i1}\supseteq\cdots\supseteq M_{i m_i}.
+\end{equation}
+Indeed, coordinate projections separate the coefficients. Matrix units within a block identify their allowed modules. Units from a later block to an earlier one give the inclusions. Conversely these inclusions suffice. Equivalently $Y_i=\sum_j M_{ij}\otimes E_{ij}$, which does not use a splitting. We omit zero blocks.
+
+The constructions through \S\ref{sec:stability} apply also to arbitrary unital $R$-subalgebras $P_i\subseteq\End_R E$. Only the description \eqref{eq:split} uses the flags. Write $WE=W\otimes_R E$ for a scalar submodule $W\subseteq V$. Put
+\begin{align}
+ U&=\sum_i Y_i,\qquad N(W)=\sum_i\ell(Y_i\cap WE),\nonumber\\
+ \widehat r(Y)&=\min_{W\subseteq V}
+                      \{n\ell W+N(V)-N(W)\},\qquad
+ \Delta(Y)=\widehat r(Y)-\ell U .                         \label{eq:delta}
+\end{align}
+For every $W$ the first term bounds $\ell(U\cap WE)$ and the other terms bound the image length modulo $WE$. We call $\Delta\ge0$ the deficit of the actual sum relative to this scalar bound. In \eqref{eq:split}, $N(V)-N(W)$ is the sum of $\rank G_{ij}$ times $\ell((M_{ij}+W)/W)$. The minimum exists since the objective takes finitely many integer values.
+
+Two operations will be used repeatedly. On a subquotient $S=H/J$ with $J\subseteq H\subseteq V$, the induced test consists of the images of $Y_i\cap HE$ in $SE$. This rule composes under further subquotients, since the maps to scalar quotients are tensored with a free module. Conversely, along a surjection $V\to S$ with kernel $J$, a test on $S$ can be lifted by inverse images. Its deficit is unchanged. The lifted sum gains $n\ell J$, and one may take $W\supseteq J$ in the lifted minimum since each lifted input contains $JE$. Enlarging $W$ by $J$ costs at most the decrease in even one of the quotient lengths.
+
+For $1\le d\le\infty$ define
+\begin{equation}\label{eq:maxima}
+ A_R(d)=\sup_{\mu(V)\le d}\Delta(Y),\qquad
+ \delta_R(d)=\sup_{0<\mu(V)\le d}\frac{\Delta(Y)}{\ell V}.
+\end{equation}
+The flags are fixed. Set both quantities to zero at $d=0$. For finite $d$ the suprema are maxima. The first can be computed on $R^d$ by inverse images. For the second, allowing nonfree modules matters. The error per scalar length and per packet coordinate is $\delta_R(d)/n$.
+
+\Needspace{8\baselineskip}
+\ntitle{One linear test}\label{sec:trace}
+
+Write $F=E^{\oplus q}$. Identify $E^*\otimes E$ with $\End_R E$ by $f\otimes e:x\mapsto f(x)e$. With the pairing $(a,b)\mapsto\tr(ab)$ put
+\[
+  P_i^\perp=\{b:\tr(ab)=0\ \forall a\in P_i\},\qquad
+  K=\left\{(b_i)\in\bigoplus_i P_i^\perp:\sum_i b_i=0\right\}
+            \subseteq\Hom_R(E,F).
+\]
+For a flag, $b_i\in P_i^\perp$ means $b_i E_{ij}\subseteq E_{i,j-1}$ for every $j$, by testing matrix units. We measure the number of generators of the image of the \emph{joint} map $x\mapsto (b_i x)_i$.
+
+\begin{theorem}[Trace criterion]\label{thm:trace}
+For all tests with at most $d$ scalar generators the equality $\widehat r(Y)=\ell U$ holds if and only if $K$ contains no nonzero $b$ with $\mu(\im b)\le d$. With no row bound this is equivalent to surjectivity of
+\begin{equation}\label{eq:tangent}
+        \End_R E\longrightarrow\bigoplus_i\End_R E/P_i,
+                 \qquad a\longmapsto(a+P_i)_i .
+\end{equation}
+For this unrestricted assertion one test suffices, with $V=E^*$ and $Y_i=P_i^\perp$. Under the criterion for $d$, the largest minimizing submodule in each test with at most $d$ scalar generators is
+\[
+                       W_*=\{v\in V:v\otimes E\subseteq U\}.
+\]
+\end{theorem}
+
+For flags over a field, \eqref{eq:tangent} is the differential of simultaneous change of basis on the product of flag varieties. Indeed, varying a frame by $1+\epsilon a$ with $\epsilon^2=0$ fixes the flag precisely for $a\in P_i$. In particular the linear test records which first-order changes of the individual flags can be produced by \emph{one} change of basis.
+
+We use the following elementary duality. A functional on a submodule of a finite free module extends to the free module. In Smith coordinates a functional on $(\pi^j)$ takes $\pi^j$ to an element killed by $\pi^{h-j}$, hence to a multiple of $\pi^j$. A free presentation gives the same extension property inside any finite module by lifting the submodule and its functional. On cyclic modules duality preserves length and the evaluation map to the double dual is an isomorphism. The assertions follow on direct sums. In particular annihilators separate cosets, and $K$ is dual to the cokernel of \eqref{eq:tangent}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace}]
+Pass to the quotient by $W_*$. This can only increase the deficit. Indeed the old sum loses exactly $n\ell W_*$ in length, and the old minimum restricted to $W\supseteq W_*$ is the new minimum plus that same length. In the quotient there is no nonzero scalar submodule filled by the sum. Write $V,Y_i,U$ for the resulting modules, so $W_*=0$.
+
+Write $\faR=\ker(\bigoplus_i Y_i\to U)$ for the module of relations, the arrow being addition, and $C=U^\perp\subseteq\Hom_R(V,E^*)$. A pair $f\in C$, $b=(b_i)\in\faR\subseteq V\otimes F$ gives
+\begin{equation}\label{eq:pairing}
+                 (f\otimes 1_F)b\in K.
+\end{equation}
+The components sum to zero. Pairing component $i$ with $a\in P_i$ by trace evaluates $f$ on $(1\otimes a)b_i$, which belongs to $Y_i$. The joint map in \eqref{eq:pairing} factors as
+\[
+                        E\xrightarrow{f^*}V^*
+                                      \xrightarrow{b} F.
+\]
+Here $V\otimes F=\Hom_R(V^*,F)$ by double duality and freeness of $F$. Thus the image requires at most $\mu(V^*)=\mu(V)$ generators. The family $C$ separates $V$, since $f(v)=0$ for every $f\in C$ means $v\otimes E\subseteq U$. Applying this to the coefficients of $b$ shows that \eqref{eq:pairing} gives an injection $\faR\hookrightarrow\Hom_R(C,K)$.
+
+Under the stated condition on $K$ there are no relations in this quotient. Taking $W=0$ gives equality there, so $W_*$ gives equality in the original test. Any minimizer in an exact test must have $WE\subseteq U$ by the two bounds preceding \eqref{eq:maxima}. Thus under the criterion $W_*$ is the largest one.
+
+Conversely, let $0\ne b\in K$ with $\mu(\im b)\le d$, put $D=\im b$ and $S=D^*$. Factor $b$ through $D$ and write $f:S\hookrightarrow E^*$ for the dual of $E\twoheadrightarrow D$. Take $V=S$ and
+\[
+      Y_i=\{y\in S\otimes E:(f\otimes 1_E)y\in P_i^\perp\}.
+\]
+These submodules are stable since $P_iP_i^\perp\subseteq P_i^\perp$. The inclusion $D\hookrightarrow F$ gives a nonzero relation in $S\otimes F$. Also $f$ annihilates $U$ since $1\in P_i$, so $W_*=0$ by injectivity of $f$. Exactness would require the minimizer zero and hence no relation, a contradiction. For the unrestricted assertion take all $P_i^\perp$ inside $E^*\otimes E$ directly. Trace annihilates their sum and corresponds to the identity on $E^*$.
+\end{proof}
+
+\begin{remark}
+Exactness for an individual test alone does not ensure that $W_*$ minimizes. In two scalar rows $x,y$ and two packet coordinates $u,v$ over a field take the three independent tensors
+\[
+               x\otimes u,\qquad y\otimes u,\qquad (x+y)\otimes v
+\]
+as the three separate line inputs. Zero minimizes, with value three. The line $W_*=\langle x+y\rangle$ gives four. The first two flags coincide, so the criterion fails.
+\end{remark}
+
+For $K=0$ there is a direct interpretation. Modulo $W_*E$ consider a relation $(b_i)$. Given arbitrary $a_i\in\End_R E$, surjectivity supplies one $a$ with $a_i-a\in P_i$. Then $\sum_i(1\otimes a_i)b_i$ lies in the sum of the inputs because the common part acts on zero. Varying just one $a_i$ and using matrix units puts every coefficient of $b_i$ in the filled scalar module, which is zero in this quotient.
+
+\begin{example}[A projective frame]\label{ex:frame}
+Take the $n$ coordinate lines and the line of their sum, with $n\ge2$. The strict maps on the $j$th coordinate flag have only row $j$ and vanish at position $(j,j)$. Those on the last flag have all rows equal. A zero sum forces the common row to vanish by its diagonal entries, and then all terms vanish. This works over every $R$. Transposition gives the dual hyperplanes. In particular three pairwise complementary lines in a plane pass all tests, since they are equivalent to this frame.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{Measuring the error by two spaces of maps}\label{sec:pairs}
+
+For a module $S$ take
+\[
+        L\subseteq\Hom_R(S,E^*),\qquad B\subseteq S\otimes F.
+\]
+We call these submodules a pair for $K$ when
+\begin{equation}\label{eq:condition}
+                   (f\otimes 1_F)b\in K
+                       \qquad(f\in L,\ b\in B).
+\end{equation}
+For $Z\subseteq S$ write $L|_Z$ for the image under restriction, $B\bmod Z$ for the image in $(S/Z)\otimes F$. Define
+\begin{equation}\label{eq:rpair}
+     r(B,L)=\min_{Z\subseteq S}\{\ell(B\bmod Z)+\ell(L|_Z)\}.
+\end{equation}
+The two terms are lengths of images, with no freeness assumption on $Z$. When $S\ne0$, let $\lambda(B,L)$ be the greatest $t$ satisfying
+\begin{equation}\label{eq:expand}
+       \ell(B\bmod Z)\ge t\ell(S/Z),\qquad
+       \ell(L|_Z)\ge t\ell Z\quad(Z\subseteq S).
+\end{equation}
+
+\begin{theorem}[Size of the obstruction]\label{thm:size}
+The number $\delta_R(d)$ equals each of
+\[
+             \sup_{S,B,L}\lambda(B,L),\qquad
+             \sup_{S,B,L}\frac{r(B,L)}{\ell S},
+\]
+over pairs for $K$ with $0<\mu(S)\le d$. More precisely, for any test of positive deficit there is an induced test on a nonzero scalar subquotient $S$ with a pair satisfying \eqref{eq:expand} for $t=\Delta(Y)/\ell V$. In this induced test $B$ consists of relations and $L$ annihilates the sum.
+\end{theorem}
+
+\begin{proof}
+For the test on $V$ put $D=\ell\faR=N(V)-\ell U$. For $W\subseteq V$ use
+\[
+\begin{split}
+ \faR_W&=\faR\cap(W\otimes F),\qquad D_W=\ell\faR_W,\\
+ U_W^0&=\sum_i(Y_i\cap WE),\qquad
+ C_W=(U_W^0)^\perp\subseteq\Hom_R(W,E^*).
+\end{split}
+\]
+Here $U_W^0$ can be strictly smaller than $U\cap WE$. Since $\ell C_W=n\ell W-N(W)+D_W$, equation \eqref{eq:delta} reads
+\begin{equation}\label{eq:balance}
+            \Delta(Y)=\min_{W\subseteq V}(D-D_W+\ell C_W).
+\end{equation}
+Consequently any $B\subseteq\faR$, $L\subseteq U^\perp$ have $r(B,L)\le\Delta(Y)$, using $S=V$.
+
+Conversely take any pair. Quotient $S$ by the intersection of the kernels of $f\in L$, project $B$ and descend $L$. This preserves \eqref{eq:condition} and can only increase $r$, since the new minimization uses just the submodules containing that intersection. If the quotient is zero, the initial $r$ was zero. Otherwise we may now assume $L$ separates $S$. For each $i$ take $Y_i$ generated under $1\otimes P_i$ by the $i$th components of all $b\in B$. By the trace condition on these components, $L$ annihilates the sum. Every $b$ is a relation since its sum maps to zero under all $f\otimes 1_E$. Thus \eqref{eq:balance} gives an actual test with deficit at least the initial $r$. In particular the second supremum is at most $\delta_R(d)$.
+
+For the other direction suppose $t=\Delta(Y)/\ell V>0$. Choose $H\ne0$ maximizing $D_H-t\ell H$. This is possible since the value at $V$ is nonnegative by \eqref{eq:balance}. We have
+\begin{equation}\label{eq:firstcut}
+ \begin{split}
+      D_H-D_W&\ge t\ell(H/W) \qquad(W\subseteq H),\\
+      \ell C_H&\ge\Delta(Y)-D+D_H\ge t\ell H .
+ \end{split}
+\end{equation}
+Now choose $J\subsetneq H$ minimizing $\ell(C_H|_J)-t\ell J$ among \emph{all} submodules of $H$. There is a proper choice since the value at zero is zero and that at $H$ is nonnegative. Put
+\[
+  S=H/J,\qquad
+  B=\im(\faR_H\to S\otimes F),\qquad
+  L=\ker(C_H\to\Hom_R(J,E^*)),
+\]
+regarding $L$ as maps on $S$. These are relations and annihilators in the induced test. In particular \eqref{eq:condition} follows from \eqref{eq:pairing} without any hypothesis on $W_*$. For $J\subseteq W\subseteq H$ we get
+\begin{align*}
+    \ell(B\bmod (W/J))&=D_H-D_W\ge t\ell(H/W),\\
+    \ell(L|_{W/J})&=\ell(C_H|_W)-\ell(C_H|_J)\ge t\ell(W/J).
+\end{align*}
+This proves \eqref{eq:expand}. Finally $r(B,L)\ge\lambda(B,L)\ell S$ by addition, proving both formulas.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Reduction to a single residue layer}\label{sec:depth}
+
+Suppose $R=\faO/(\pi^h)$ and reduce the flags, or take the image of each $P_i$ over $k$. With these conventions the following statement does not require the kernel of \eqref{eq:tangent} to commute with reduction.
+
+\begin{theorem}[Uniformity in the precision]\label{thm:depth}
+For each nonzero scalar module and each test there is a nonzero subquotient $S_0$ of $V$ killed by $\pi$ such that
+\[
+             \frac{\Delta(Y)}{\ell V}
+                     \le\frac{\Delta(Y|_{S_0})}{\dim_k S_0}.
+\]
+In particular $\delta_R(d)=\delta_k(d)$ for every $d$, including $d=\infty$.
+\end{theorem}
+
+\begin{proof}
+The zero-deficit case is immediate. Otherwise take $S,B,L,t$ from Theorem~\ref{thm:size}. Let $m$ be least with $\pi^m S=0$. Set $S_0=\pi^{m-1}S$ and project $B$ by the surjection $S\to S_0$ given by multiplication by $\pi^{m-1}$. Restrict $L$ to the submodule $S_0\subseteq S$. Its values now lie in $\pi^{h-1}E^*$, identified with $(E/\pi E)^*$ by dividing out $\pi^{h-1}$. These two maps use $S_0$ in opposite ways.
+
+For $Z_0\subseteq S_0$, the first inequality of \eqref{eq:expand} follows by using the inverse image of $Z_0$ in $S$. For the second use $Z_0$ itself inside $S$. The projected relations are still relations in the restricted test because multiplying each component by $\pi^{m-1}$ puts it in that restriction. The restricted functionals still annihilate its sum. Thus \eqref{eq:balance} proves the assertion. Equivalently, a paired product is multiplied by $\pi^{m-1}$ \emph{once} and then read in the submodule killed by $\pi$.
+
+The reverse inequality for the suprema uses tests on scalar modules already killed by $\pi$. These are exactly the tests for the reduced algebras. For split flags their reductions are the full stabilizer algebras by matrix units.
+\end{proof}
+
+For example, to test exactness at every precision for a fixed integral packet at $p$ it is enough to test \eqref{eq:tangent} over $\F_p$. For flags given by integral bases over $\Z$, the unrestricted assertion at all primes is equivalent to surjectivity of the integral map. Indeed its finitely generated cokernel vanishes if all its quotients modulo primes vanish. The quantitative statement above uses the \emph{actual} length of the scalar module, which can be much smaller than $h\mu(V)$.
+
+\Needspace{8\baselineskip}
+\ntitle{When the absolute error stabilizes}\label{sec:stability}
+
+Use split flags over a discrete valuation ring $\faO$, with fraction field $K_0$. Write $R_h=\faO/(\pi^h)$, $K_h$ for the space of trace relations over $R_h$, and $K_\eta$ for that over $K_0$. Fix $1\le d<\infty$ and abbreviate $A_h=A_{R_h}(d)$. Let $a$ be the supremum of the integers $s\ge1$ for which $K_s$ contains a tuple with at least one unit entry and joint image requiring at most $d$ generators. Use $a=0$ for the empty set and $A_0=0$.
+
+\begin{theorem}[Stabilization]\label{thm:stabilize}
+For $u=\min(h,a)$,
+\begin{equation}\label{eq:stabilize}
+                     u\le A_h=A_u\le ud\,\delta_k(d).
+\end{equation}
+If $k$ is finite and $\faO$ is complete, the absolute maxima are bounded in $h$ precisely when $K_\eta$ contains no nonzero tuple of rank at most $d$.
+\end{theorem}
+
+\begin{proof}
+The sequence $A_h$ is nondecreasing by allowing modules killed by a smaller power and lifting by inverse images. Unit-entry witnesses reduce to every smaller positive depth. For a witness at depth $u>0$ take $D,S,f$ and the relation $b$ given by $D\hookrightarrow F$ in the converse of Theorem~\ref{thm:trace}. The relation generates a cyclic module of length $u$. If $W\subseteq S$ has exponent $\pi^j$ with $j$ minimal, the intersection of this cyclic module with $W\otimes F$ has length at most $j$. The restriction of $f$ to $W$ generates a cyclic module of length $j$ by injectivity. Formula \eqref{eq:balance} therefore gives a deficit at least $u$.
+
+For the upper bound first quotient out $W_*$ as in Theorem~\ref{thm:trace}. In the resulting test every product \eqref{eq:pairing} is killed by $\pi^u$. Indeed a nonzero product of order $\pi^s$ is divisible entrywise by $\pi^{h-s}$. Dividing yields a unit-entry tuple in $K_s$ by the trace equations. Its joint image has the same number of generators by identifying $\pi^{h-s}R_h$ with $R_s$.
+
+Since the annihilators separate the new scalar module, all coefficients of relations are killed by $\pi^u$. Restrict the test to the submodule killed by this power. This retains \emph{all} relations and cannot decrease the deficit. In fact
+\[
+           \Delta=D-\max_W\{N(W)-n\ell W\},
+\]
+and the restriction keeps $D$ while narrowing the maximum. The restricted scalar module has at most $d$ generators over $R_u$ and length at most $ud$. This proves \eqref{eq:stabilize} by Theorem~\ref{thm:depth}, including the case $u=0$.
+
+Finally any nonzero tuple over $K_0$ of rank at most $d$ can be scaled to an integral tuple with a unit entry. Smith reduction gives the required generator bound at every depth. Conversely, for $a=\infty$ lift tuples at increasing depths to matrices over $\faO$. Compactness gives a convergent subsequence with a unit entry in its limit. The linear equations hold in the limit. Every minor of order $d+1$ vanishes there because the maps at the specified depths factor through free modules of rank $d$. This gives the required tuple over $K_0$.
+\end{proof}
+
+The finite depth $a$ is an upper bound for the onset of constancy. The theorem does not require the sequence to be strictly increasing before $a$. With $d\ge n$ and no generic trace relation, $a$ can also be read from the largest elementary divisor exponent of \eqref{eq:tangent}, by duality.
+
+\Needspace{8\baselineskip}
+\ntitle{Ordered lattice comparisons}\label{sec:ordered}
+
+We explain how the preceding results apply to the determinant at a prime. This also fixes the normalization for comparing different packet sizes. Let $\faO$ have fraction field $K_0$ as above. Write $v(\Lambda)=-\operatorname{ord}_\pi\det\Lambda$ for the gain of a full lattice in $K_0^d$, using its basis determinant in the standard frame. The same convention applies to $K_0^d\otimes E$ in an integral frame of the free $\faO$-module $E$.
+
+For each flag take nested, finitely generated $\faO$-submodules $M_{ij}\subset K_0^d$ in decreasing order. Suppose $\sum_i M_{i m_i}$ has full rank. Set
+\[
+  \faN=\sum_{i,j} M_{ij}\otimes G_{ij},\quad
+  \mu_{ij}=\frac{\rank G_{ij}}{n},\qquad
+  H(\Lambda)=v(\Lambda)+\sum_{i,j}\mu_{ij}
+                       \ell((M_{ij}+\Lambda)/\Lambda).
+\]
+Here the sum for $\faN$ takes place in one common space. Choose full lattices $D_0\subseteq L_0$ so that
+\[
+              D_0\subseteq\sum_i M_{i m_i},\qquad
+                           M_{i1}\subseteq L_0\quad\text{for all }i.
+\]
+Write $V=L_0/D_0$ and use the test \eqref{eq:split} with the images of the $M_{ij}$ in $V$, over any quotient ring of sufficient depth.
+
+\begin{corollary}[Finite comparison]\label{cor:ordered}
+With actual block proportions one has
+\begin{equation}\label{eq:price}
+   0\le \min_\Lambda H(\Lambda)-\frac{v(\faN)}n
+       =\frac{\Delta(Y)}n
+       \le \frac{\ell V}{n}\,\delta_k(d).
+\end{equation}
+If $\pi^h L_0\subseteq D_0$, the middle value is also bounded by $A_{R_h}(d)/n$. Every deficit on $d$ free rows modulo $\pi^h$ occurs in this formula.
+\end{corollary}
+
+\begin{proof}
+Enlarge any $\Lambda$ by $D_0$. The cost in $v$ is $\ell((D_0+\Lambda)/\Lambda)$. For a fixed $i$ the decreases of the other terms, summed over $j$, pay at least the intersection length of the images of $M_{i m_i}$ and $D_0$ modulo $\Lambda$. One can take $D_0=\sum_i M_{i m_i}$, in which case these bounds add to at least the cost. For a smaller $D_0$ first enlarge by the whole sum, which still lies in $L_0$. Next intersect with $L_0$. This decreases $v$ weakly without changing any input quotient length. Thus the minimum may be taken in the interval $[D_0,L_0]$.
+
+Write $W=\Lambda/D_0$ there. We have
+\[
+   nH(\Lambda)=nv(D_0)+n\ell W+N(V)-N(W),\qquad
+   v(\faN)=nv(D_0)+\ell U
+\]
+since $\faN$ contains $D_0\otimes E$. This proves the bounds. For the converse use $L_0=\faO^d$, $D_0=\pi^h L_0$ and take inverse images of all scalar steps.
+\end{proof}
+
+\subsection*{Columns and rewards}
+
+Give each scalar vector $v_a\in K_0^d$ a flag $i$ and integer rewards $z_{aj}$ weakly decreasing along that flag. Let $M_{ij}$ be generated by the $\pi^{-z_{aj}}v_a$ of color $i$. For a spanning list the last modules together have full rank. Smith reduction identifies $v(\faN)$ with the largest total reward minus the valuation of the corresponding basis determinant, over bases of the columns $v_a\otimes e$ with $e$ in the indicated adapted frame. Conversely, for the inverse images in Corollary~\ref{cor:ordered} take generators of each step, assigning reward zero through that step and $-h$ afterwards. This realizes those inverse images by ordered columns.
+
+For real rewards the comparison can be averaged after adding the same uniform $t\in[0,1)$ to all entries and taking floors. A maximizing basis before rounding remains maximizing. Indeed if a candidate replaces basis vector $b$ with nonzero coordinate $c$ along $b$, its reward minus that of $b$ is at most $\operatorname{ord}_\pi c$ by optimality. This survives common rounding. Expanding any competing determinant in that basis proves optimality after rounding. Taking expectations gives the original maximum. Thus \eqref{eq:price} applies with the averaged integer minimum and the averaged error bound.
+
+For images of selected columns modulo $\pi^h$, adjoining the full input $\pi^h\faO^d\otimes E$ fixes the bottom lattice even when the other columns alone do not span. It is important to include such an input in the scalar formula if the lower inclusion is known only for the actual sum. A constant flag has $P_i=\End E$, so adjoining it leaves $K$ unchanged.
+
+\subsection*{What uniformity requires}
+
+For a sequence of packets with exact step proportions, the assertion
+\[
+             \frac{\Delta(Y)}{n\,\dim V}=o(1)
+\]
+uniformly over field tests of at most $d$ rows is equivalent to $\delta_k(d)/n=o(1)$, including $d=\infty$. Theorem~\ref{thm:depth} gives the same assertion with $\ell V$ over \emph{all} precisions. Conversely the depth-one tests are among them. This is the finite-grid rank comparison in \faH. If target masses differ from actual proportions, the additional error per scalar dimension is at most the sum of the absolute mass errors, by testing each $W$. In the clipped lattice minimum the same bound holds per scalar length since each quotient length is at most $\ell V$.
+
+In the product calculation of \faU, \S2, the other factors are part of the scalar space. A bound on the number of their rows is generally unavailable. With $D_0=\pi^c\faO^d$ and $L_0=\pi^{-c}\faO^d$ the error in \eqref{eq:price} divided by $d$ is at most $2c\,\delta_k(\infty)/n$. Thus the unrestricted condition suffices at every fixed reward range with such a common $c$. The argument gives a criterion on any proposed packet. The construction of packets satisfying a given limit remains a separate question.
+
+Applied when $K_k=0$, the corollary proves the lattice identity of \nishift, (2), already for the finite packet. Ordered optimization can then use \ordered. A nonzero $K_k$ detects failure for \emph{some} input. It need not occur in a fixed source matrix.
+
+\Needspace{8\baselineskip}
+\ntitle{A formula in terms of block matrices}\label{sec:array}
+
+For the next sections work over any field $k$. We express both maxima using only $K$. This has the advantage that changes of coordinates in the output $F$ can mix all $q$ components. Write $\Delta$ and $\delta_k$ as above. The distinction between absolute and relative maxima will matter when a row bound is imposed.
+
+For a space $\faA\subseteq\Hom(k^b,k^a)$ define its noncommutative rank by the subspace formula
+\begin{equation}\label{eq:ncrank}
+      \fancrk(\faA)=\min_{Z\subseteq k^b}\{b-\dim Z+\dim\faA Z\},
+      \qquad \faA Z=\sum_{A\in\faA}AZ .
+\end{equation}
+We use only this formula. It is invariant under transpose by taking annihilators of pairs $Z,W$ with $\faA Z\subseteq W$.
+
+Let $M=(M_{ij})$ be an $a$ by $b$ array with entries in $K\subseteq\Hom(E,F)$. Define its two ranks by
+\begin{align*}
+      s(M)&=\rank(M:E^{\oplus b}\to F^{\oplus a}),\\
+      r(M)&=\fancrk\bigl(\{(\phi(M_{ij}))_{ij}:\phi\in K^*\}\bigr).
+\end{align*}
+In the second line the same functional is applied in every position. The array sizes are unrestricted.
+
+\begin{theorem}[Two ranks]\label{thm:array}
+For the trace space of any system as in \S\ref{sec:minimum},
+\begin{equation}\label{eq:array}
+    A_k(d)=\sup_{s(M)\le d}r(M),\qquad
+    \delta_k(d)=\sup_{0<s(M)\le d}\frac{r(M)}{s(M)} .
+\end{equation}
+An empty supremum in this display means zero. For finite $d$ it suffices to take $a\le d\dim F$ and $b\le d\dim E$.
+\end{theorem}
+
+\begin{proof}
+First relate the two forms of $r$. Factor a nonzero $M$ by its image, written $S^*$, with $\dim S=s(M)$. Thus
+\[
+        M_{ij}=b_i f_j^*,\qquad
+        b_i:S^*\to F,\qquad f_j:S\to E^* .
+\]
+The combined column map to $S^*$ is onto, and the stacked row map out of $S^*$ is injective. Let $B$ be the span of the $b_i$ and $L$ the span of the $f_j$. These satisfy \eqref{eq:condition}.
+
+Use \eqref{eq:ncrank} on the transpose and vary the subspace $T\subseteq k^a$ of row combinations. Let $Z\subseteq S$ be the smallest subspace such that $b_x=\sum_i x_i b_i$ belongs to $Z\otimes F$ for every $x\in T$. The output dimension in \eqref{eq:ncrank} is $\dim(L|_Z)$. In fact a vector $y\in k^b$ annihilates this output exactly when
+\[
+           b_x\Big(\sum_j y_j f_j\Big)^*=0\quad(x\in T).
+\]
+This says that $\sum_j y_j f_j$ vanishes on the coefficient span $Z$. Also $\codim T\ge\dim(B\bmod Z)$. Conversely for any $Z$ take all row combinations supported on it. This gives codimension $\dim(B\bmod Z)$ and output dimension at most $\dim(L|_Z)$. Hence $r(M)=r(B,L)$. The proof works with redundant lists and without the two rank conditions on the factorization.
+
+It follows from Theorem~\ref{thm:size} and its construction that $r(M)\le A_k(s(M))$ and $r(M)/s(M)\le\delta_k(d)$ when $s(M)\le d$. Conversely, given a pair, use any bases to form the array of all compositions. Its ordinary rank is at most $\dim S$ and the second rank is $r(B,L)$. This proves the relative formula and the size bounds for such arrays. We must still recover the full absolute maximum. The extraction of a subquotient in Theorem~\ref{thm:size} alone could lose absolute size.
+
+For a test on $V$ take the whole pair $B=\faR$, $L=C=U^\perp$. For $W\subseteq V$ put
+\[
+\begin{split}
+ b(W)&=D_W,\qquad c(W)=\dim(C|_W),\\
+ x(W)&=\dim\big((U\cap WE)/U_W^0\big),\qquad
+ p(W)=N(W)-n\dim W .
+\end{split}
+\]
+Since $c(W)=n\dim W-\dim(U\cap WE)$,
+\begin{equation}\label{eq:cross}
+    p=b-c-x,\qquad
+    r(B,L)=D-\max(b-c),\quad\Delta=D-\max p .
+\end{equation}
+If $r(B,L)=\Delta$ we are done. Otherwise take $W$ maximizing $b-c$. It is nonzero and proper since $x$ vanishes at both endpoints. Split the test into its restriction to $W$ and its projection to $V/W$.
+
+Their two relation dimensions add to $D+x(W)$, by the formula for $x(W)$. On the restriction the maximum of $p$ is at most $b(W)-c(W)$. On the quotient it is
+\[
+              \max_{H\supseteq W}p(H)-p(W)
+                       \le\max p-p(W).
+\]
+Therefore the sum of the two deficits is at least
+\[
+       D+x(W)-b(W)+c(W)-\max p+p(W)=\Delta .
+\]
+Iterating gives pieces of total scalar dimension $\dim V$ on which the whole pairs attain their individual deficits.
+
+Combine these pairs by direct sum in the scalar variable. Each map or tensor is extended by zero on the other summands. Products between different summands vanish. The value in \eqref{eq:rpair} is additive under this operation. For two summands, intersect a trial $Z$ with the first and project it to the second. The image of $B$ modulo $Z$ has dimension at least the sum of the two corresponding image dimensions, by projecting to the second quotient first. For $L|_Z$ restrict to the first intersection first. The kernel contains the restrictions from the second summand, of dimension equal to the restriction on the projected $Z$. The reverse inequality uses direct sums of minimizing subspaces. This proves additivity.
+
+The combined pair therefore produces an array of ordinary rank at most $\dim V$ and second rank at least $\Delta$. Choosing bases gives the indicated size bounds. The zero case requires just the zero array.
+\end{proof}
+
+The proof of \eqref{eq:cross} explains a possible pitfall. Restricting the global annihilator to $W$ can miss functionals on $W$ which annihilate every restricted input. The missing dimension is precisely $x(W)$. Splitting where $b-c$ is largest pays for that dimension.
+
+\Needspace{8\baselineskip}
+\ntitle{Operations on the obstruction space}\label{sec:operations}
+
+For \emph{any} subspace $K\subseteq\Hom_k(E,F)$ define $A_d(K)$ and $\delta_d(K)$ by the right sides of \eqref{eq:array}. These agree with the preceding invariants for trace spaces. We will also use \eqref{eq:expand} for arbitrary $K$. Its supremum still equals $\delta_d(K)$. To see this directly, start with a pair having $r(B,L)=t\dim S>0$. Maximize
+\[
+        \dim(B\cap(H\otimes F))-t\dim H
+\]
+over $H\subseteq S$, choosing $H\ne0$ as $\dim B\ge r$. By \eqref{eq:rpair} the dimension of $L|_H$ is at least $t\dim H$. Use $L|_H$ and $B\cap(H\otimes F)$ in the second cut in Theorem~\ref{thm:size}. The same inequalities prove the claim. In the other direction use bases of a pair and form the array of compositions as before.
+
+These invariants do not change under invertible row and column transformations, extension by zero rows or columns, or transposition $K\mapsto K^*_{\rm tr}=\{a^*:a\in K\}$. For the last assertion transpose the entire array and use the transpose property of \eqref{eq:ncrank}. In particular the invariants do not require a fixed decomposition of $F$ into the original summands.
+
+\begin{proposition}[Sums and products]\label{prop:operations}
+Let $m\ge1$, let $I_m$ be the identity matrix and $\Mat_m(k)$ the full matrix space. For finite $d$,
+\begin{align}
+ A_d(K\oplus K')&=\max_{i+j\le d}\{A_i(K)+A_j(K')\},          \label{eq:ds}\\
+ A_d(K\otimes k I_m)&= A_{\lfloor d/m\rfloor}(K),             \label{eq:identity}\\
+ A_d(K\otimes\Mat_m(k))&=m A_d(K).                           \label{eq:full}
+\end{align}
+For the relative maxima these operations give, respectively,
+\[
+       \max(\delta_d(K),\delta_d(K')),\qquad
+       m^{-1}\delta_{\lfloor d/m\rfloor}(K),\qquad m\delta_d(K).
+\]
+Also
+\begin{equation}\label{eq:tensor}
+       \delta_{de}(K\otimes K')\ \ge\ \delta_d(K)\delta_e(K').
+\end{equation}
+All the relative formulas hold with unlimited row counts.
+\end{proposition}
+
+\begin{proof}
+For a block direct sum of spaces the ordinary rank adds. The coefficient space in \eqref{eq:ncrank} is a sum of the two coefficient spaces. Its noncommutative rank is at most the sum, by intersecting minimizing subspaces. Putting the two arrays on separate diagonal blocks gives equality for the maxima, since the rank of a block diagonal sum adds by intersection and projection. Indeed the dimension of an output is at least the sum of those on the first intersection and second projection. Formula \eqref{eq:identity} follows since only the ordinary rank is multiplied by $m$.
+
+For \eqref{eq:full} read an array over $K\otimes\Mat_m(k)$ of size $a$ by $b$ as one over $K$ of size $am$ by $bm$. The ordinary rank is unchanged. Let $Z\subseteq k^b\otimes k^m$ and $W\subseteq k^a\otimes k^m$ attain the minimum for the expanded coefficient space, so the latter carries $Z$ into $W$. Put
+\[
+        Z_0=\{z:z\otimes k^m\subseteq Z\},\qquad
+        W_0=\sum_{\phi\in(k^m)^*}(1\otimes\phi)W.
+\]
+Then $\codim Z_0\le m\codim Z$ and $\dim W_0\le m\dim W$. Each internal matrix entry of an expanded coefficient matrix carries $Z_0$ into $W_0$. These entries span the original coefficient space. This proves the upper bound.
+
+For the converse start with $(M_{ij})$ over $K$ and replace it by the array with entries $M_{ij}\otimes e_{\alpha\beta}$, with rows $(i,\alpha)$, columns $(j,\beta)$ and matrix units $e_{\alpha\beta}$. The factor $(e_{\alpha\beta})_{\alpha,\beta}$ has ordinary rank one, being the outer product of the stacked standard vectors with itself. The coefficient space is the old one tensored with $\Mat_m(k)$. Its noncommutative rank is $m$ times the old one. For a trial subspace take its coefficient span on the first factor. The trial is contained in the product of this span with $k^m$, and the output is unchanged by enlarging to that product because all matrix units occur.
+
+For \eqref{eq:tensor} take tensor products of arrays. The ordinary ranks multiply and the coefficient space is the tensor product of the coefficient spaces. Here is a proof that noncommutative rank is supermultiplicative. Split the source of each space $\faA$ at an optimizer $Z$ of \eqref{eq:ncrank}, and the target at $\faA Z$. On $Z\to\faA Z$ the restricted space has rank equal to the target dimension by trials inside $Z$. On the quotient its rank is the source dimension by trials containing $Z$. The rank of the original space is the sum of these two numbers.
+
+In a tensor product the induced four spaces give a lower bound by the sum of their ranks. Indeed order the pairs of steps lexicographically, so the maps preserve the resulting filtrations. For any trial subspace the associated graded of its output contains the outputs on its graded pieces. A space of full source rank does not decrease the dimension of any subspace, even after tensoring with an identity, by the same filtration argument on the copies. Two such spaces therefore have full source rank in the product, by applying the two spaces successively. Two full target ranks follow by transpose. In the mixed case apply the space of full target rank first. If its source and target dimensions are $b,a$ and the other source has dimension $b'$, the dimension drop is at most $(b-a)b'$. The full source step then costs nothing. The product rank is at least $ab'$ as required. Summation proves the assertion. Taking ratios and suprema gives all relative formulas.
+\end{proof}
+
+Strict inequality in \eqref{eq:tensor} occurs already at $d=e=1$. The full column space $k\to k^m$ and its transpose have $\delta_1=1$ since a rank-one array factors through a line and one of the two spaces of maps has dimension at most one. Their tensor product is the full square space, with $\delta_1=m$.
+
+\Needspace{8\baselineskip}
+\ntitle{Bounds with no choice of scalar flags}\label{sec:bounds}
+
+We give a simple dimension bound and a criterion for fixed row count using rectangular subspaces of $K$. Write $g_d$ for the largest integer $u$ with this property. There are some $S$ of dimension $s$ with $1\le s\le d$ and lists
+\[
+       f_1,\ldots,f_u:S\to E^*,\qquad
+       b_1,\ldots,b_u:S^*\to F
+\]
+of injections whose images are in direct sum in each list, such that $b_i f_j^*\in K$ for every $i,j$. Take $g_d=0$ when there is no nonempty list. In suitable bases this means that $K$ contains all $u$ by $u$ matrices of scalar multiples of $I_s$ on the indicated rows and columns, extended by zeros.
+
+\begin{proposition}\label{prop:bounds}
+For all $d$ one has $\delta_d(K)\le\lfloor\sqrt{\dim K}\rfloor$. For $1\le d<\infty$,
+\begin{equation}\label{eq:pack}
+       \frac{g_d}{d}\ \le\ \delta_d(K)\ \le\ (g_d+1)d-1 .
+\end{equation}
+Moreover $\delta_d(K)=0$ if and only if $g_d=0$.
+\end{proposition}
+
+\begin{proof}
+Take a pair on an $s$-dimensional $S$ satisfying \eqref{eq:expand} with $t>0$. Fix coordinates of $E^*$ and filter $L$ by vanishing of the first $j$ coordinates. There are at least $\lceil t\rceil$ nonzero graded pieces since $\dim L\ge ts$ and each piece has dimension at most $s$. For each such leading position choose an $f$ with nonzero coordinate $\phi\in S^*$ there. Let $b$ vary in $B$. The products $b f^*$ have all preceding columns zero and give at least $\lceil t\rceil$ independent columns at this position by \eqref{eq:expand} on $\ker\phi$. The column filtration of $K$ therefore gives $\dim K\ge\lceil t\rceil^2$.
+
+The two lists in the definition of $g_d$ give a pair by taking spans. Every nonzero linear combination within either list is injective. Hence on every nonzero $Z$ the restrictions of the $f_j$ stay independent, and for every proper $Z$ the projections of the $b_i$ stay independent. This gives $t\ge g_d/s$. A nonzero matrix of rank at most $d$ gives lists of size one by rank factorization, and any array with a nonzero entry has rank at least that of the entry. This proves the zero criterion.
+
+We use a small linear algebra fact. If a matrix space of maps from $S$ has evaluation image of dimension at least $s$ at each nonzero vector, it contains an injection. Over a finite field of size $Q$, a uniformly chosen map kills a given line with probability at most $Q^{-s}$. There are $(Q^s-1)/(Q-1)<Q^s$ lines. Over an infinite field take $A$ of largest rank. If $0\ne v\in\ker A$, then $Bv\in\im A$ for every $B$ in the space. Indeed the minors one larger than $\rank A$ of $A+zB$ vanish identically, and their linear terms give the assertion in bases adapted to $A$. This contradicts the evaluation hypothesis.
+
+Now the evaluation images of $L$ at nonzero vectors have dimension at least $\lceil t\rceil$ by \eqref{eq:expand} on lines. The same holds for $B$ as maps on $S^*$ by the hyperplane tests. After choosing $j$ injections with images in direct sum, project away from these images in the target. Each evaluation dimension drops by at most $js$. Thus if $\lceil t\rceil\ge(g_d+1)s$, the fact just proved supplies $g_d+1$ injections independently in each list. This is impossible, so $t\le(g_d+1)s-1$.
+\end{proof}
+
+For fixed $d$ and packet ranks $n\to\infty$ the uniform comparison is therefore equivalent to $g_d=o(n)$. This last equivalence uses the fixed bound on $d$. For growing $d$ the exact criterion is \eqref{eq:array}.
+
+\Needspace{8\baselineskip}
+\ntitle{Changing the field}\label{sec:change}
+
+Let $k\subseteq l$ be any field extension and write $K_l=K\otimes_k l$. For flags this is the trace space after extension, by the linear equations defining it.
+
+\begin{proposition}\label{prop:change}
+For an individual field test the deficit is unchanged by extension. The two invariants in \eqref{eq:array} are nondecreasing under extension at each fixed $d$. For a finite extension of degree $e$,
+\[
+     A_d(K_l)\le e^{-1}A_{ed}(K),\qquad
+     \delta_d(K_l)\le\delta_{ed}(K).
+\]
+For every extension $\delta_\infty(K_l)=\delta_\infty(K)$.
+\end{proposition}
+
+\begin{proof}
+Consider first a finite extension. In \eqref{eq:delta}, a largest optimizing $W$ exists, since the functions $\dim(Y_i\cap WE)$ are supermodular in $W$. That is, their sum at two subspaces is at most their sum at the intersection and the sum of the subspaces. Thus optimizers are closed under sums. Regard an $l$-test as a $k$-test by retaining the scalar module over $k$ and using $V\otimes_l E_l=V\otimes_k E$. Its largest optimizer is preserved by multiplication by every element of $l^\times$, hence is an $l$-subspace. All lengths in the optimum and the sum have been multiplied by $e$. For a test extended from $k$, this restriction is also a direct sum of $e$ copies. The scalar minimum adds on direct sums by intersecting with the first summand and projecting to the second, since intersections of the inputs with $WE$ have dimensions at most the sum of the induced intersection dimensions. This proves invariance for individual tests.
+
+The same arguments apply to \eqref{eq:ncrank}, using a largest maximizer of $\dim Z-\dim\faA Z$, also supermodular. In restricting a list of matrices over $l$ we take the $k$-span of the list of restricted maps. The largest optimizer is still invariant under $l^\times$ since the maps commute with the scalar actions. At an $l$-subspace the sum of their images is already an $l$-subspace. In particular extending a fixed array does not change $r(M)$. Conversely, given an array over $K_l$, expand each block in a $k$-basis of $K$ and replace every coefficient in $l$ by its $e$ by $e$ multiplication matrix over $k$. The resulting array over $K$ has both ranks multiplied by $e$. This proves the finite-extension assertions without a separability hypothesis.
+
+For arbitrary extensions, a better subspace in either minimum for fixed data would be witnessed by a finite system of polynomial equations and inequations over $k$, using bases and minors for the finitely many dimension conditions. Such a system with a solution over any extension has one over a finite extension by the weak Nullstellensatz, after adjoining inverses of quantities required nonzero. This is impossible by the first part.
+
+Finally any nonzero array over $K_l$ can be realized over a finite extension of $k$ with both ranks unchanged. To see the lower bound on $r$ in this assertion, work first over an algebraic closure of $l$, where the preceding argument ensures that $r$ has not dropped. For each of the finitely many dimension patterns giving a smaller value in \eqref{eq:ncrank}, take polynomial equations for the forbidden subspaces, with inverses for inequations. Since they have no solutions, the Nullstellensatz expresses $1$ as a polynomial combination of the equations. Keep the coefficients of these finitely many identities as additional unknowns, together with the array, the ordinary rank conditions and a minimizing subspace for $r$. Comparing polynomial coefficients gives a finite system over $k$ which now has a solution. Specialize that system to a finite extension. The identities exclude every smaller value there. Applying the finite-extension bounds and allowing all $d$ proves the final assertion.
+\end{proof}
+
+There is an arithmetic consequence for integral flags at fixed $d$. Over algebraic closures the two maxima at $p$ agree with those in characteristic zero outside a finite set of primes. Indeed the size bounds of Theorem~\ref{thm:array} give finitely many array sizes and integer ranks to test. Existence for each choice is a first-order field condition on matrices with integer coefficients, using ranks and the subspaces in \eqref{eq:ncrank}. By quantifier elimination for algebraically closed fields these conditions reduce to Boolean combinations of equalities of integers in the field. Only finitely many primes can change them. Over the actual residue fields the answer may depend on splitting, even at unramified primes, as we now see.
+
+\Needspace{8\baselineskip}
+\ntitle{Four complementary half-dimensional subspaces}\label{sec:four}
+
+Return to $R$ as in \S\ref{sec:minimum}. Take a free module $X$ of rank $r\ge1$ and an endomorphism $T$ of $X$ such that $T$ and $T-I$ are invertible. Use $E=X\oplus X$ with the four one-step flags given by
+\[
+  U_1=X\oplus0,\quad U_2=0\oplus X,\quad
+  U_3=\{(x,x)\},\quad U_4=\{(x,Tx)\}.
+\]
+Here and below a one-step flag has a single proper nonzero step. Any four free submodules of half rank, pairwise complementary in $E$, take this form. Use the first two as axes and the third graph to identify their coordinates. This is the normalization in \faG, \S1.
+
+Regard $X^*$ as an $R[t]$-module by $t=T^*$, the transpose action. No inner product is used. Write $m=\lfloor d/2\rfloor$.
+
+\begin{theorem}[Four subspaces]\label{thm:four}
+For $d<\infty$ the absolute maximum is
+\begin{equation}\label{eq:intertwiners}
+          A_R(d)=\max_{\mu_R(S)\le m}\ell_R\Hom_{R[t]}(X^*,S).
+\end{equation}
+The maximum is over $R[t]$-modules finite over $R$. One may require $S$ to be killed by any fixed polynomial annihilating $X^*$, and require $t,t-1$ to be invertible. If $d=2$ or $3$, this gives
+\[
+             A_R(d)=\max_{a\in R}\ell_R\ker(T-aI).
+\]
+\end{theorem}
+
+\begin{proof}
+Pass to the quotient by $W_*$. The deficit cannot decrease. Every lower scalar step in \eqref{eq:split} has vanished, since it supplied an entire copy of $E$ on its scalar module. We now have $Y_i=V_i\otimes U_i$ for some $V_i\subseteq V$. The $V_i$ have pairwise zero intersection. Indeed any common scalar coefficient of two would supply the whole packet by complementarity. For $W\subseteq V$ add the intersection lengths in two disjoint pairs to obtain
+\[
+           N(W)=r\sum_i\ell(V_i\cap W)\le 2r\ell W.
+\]
+Thus $\Delta=D$ is the length of the relation module. This argument works whenever the $V_i$ meet pairwise in zero.
+
+Write a relation as four maps $w_i:X^*\to V_i$ by taking the parameter $x$ on each $U_i$. Its equations in the two coordinates of $E$ are
+\begin{equation}\label{eq:relations}
+             w_1+w_3+w_4=0,\qquad
+             w_2+w_3+w_4T^*=0 .
+\end{equation}
+Let $H_i\subseteq V_i$ be the sum of the images of $w_i$ over all relations. Restricting to these four smaller modules keeps every relation.
+
+All six pair sums $H_i+H_j$ are the same module. Indeed the first equation identifies the three pair sums within $\{1,3,4\}$, since any term is a sum of the others. The second does the same within $\{2,3,4\}$ by invertibility of $T^*$. Their difference identifies the pair sums within $\{1,2,4\}$ by invertibility of $T^*-I$. Every such sum is direct.
+
+Consequently, on the \emph{actual scalar support of the relations}, we have two axes $S\oplus0,0\oplus S$, a diagonal and the graph of some $\Lambda:S\to S$ with $\Lambda,\Lambda-I$ invertible. This uses only projections between complementary summands and works for nonfree $S$. Since $S\oplus S\subseteq V$, we have $2\mu_R(S)\le d$.
+
+Write $w_4=(b,\Lambda b)$, $w_3=(c,c)$. The off-diagonal equations give $c=-\Lambda b=-bT^*$, and the other coordinates determine $w_1,w_2$. Hence the relations are precisely the maps
+\[
+                        b:X^*\to S,\qquad \Lambda b=bT^* .
+\]
+This proves the upper bound. Conversely, for any module on the right in \eqref{eq:intertwiners}, replace it by the sum of all the indicated images. This preserves the Hom module, does not increase $\mu_R$, and makes it a quotient of a finite sum of copies of $X^*$. On it $t$ and $t-1$ are surjective and hence invertible by finite length. It satisfies all the polynomial identities of $X^*$. Use its two axes, diagonal and graph as scalar submodules. They meet pairwise in zero, so the relation length gives the full deficit. Lift to $R^d$ by inverse images if desired.
+
+For $m=1$ the module $S$ is cyclic over $R$, so $t$ acts by some $a\in R$. Embed $S$ as an ideal in $R$ with this same action. The Hom module embeds in the one with target $R$, which identifies by duality with $\ker(T-aI)$. Every such $R$ is allowed in \eqref{eq:intertwiners}.
+\end{proof}
+
+\subsection*{The trace space on the same marks}
+
+The two axes, diagonal and graph have strict maps of respective forms
+\[
+ \begin{array}{ll}
+ (x,y)\mapsto (Ay,0), &(x,y)\mapsto(0,Bx),\\
+ (x,y)\mapsto (C(y-x),C(y-x)),
+ &(x,y)\mapsto (D(y-Tx),TD(y-Tx)).
+ \end{array}
+\]
+Their sum vanishes exactly for
+\[
+      C=-DT=-TD,\qquad A=D(T-I),\qquad B=DT(T-I).
+\]
+In particular $K$ consists of $\diag(D,D)$, for $D$ commuting with $T$, followed by one fixed split injection $X\oplus X\to E^{\oplus4}$. The first two outputs already recover $Dx,Dy$ because $T$ and $T-I$ are invertible. Over a field this explains the factor two in the row count by \eqref{eq:identity}. The proof of Theorem~\ref{thm:four} gives the additional information of which scalar modules realize it at finite precision.
+
+\Needspace{8\baselineskip}
+\ntitle{Eigenvalues and the row bound}\label{sec:eigen}
+
+Over a field let $f$ run through the distinct monic irreducible factors of the characteristic polynomial of $T$, and put
+\[
+         b_f=\deg f,\qquad g_f=\frac{\dim_k\ker f(T)}{b_f}.
+\]
+Thus $g_f$ is the number of cyclic summands of the $f$-primary module. It is the same for $T^*$ by equality of the ranks of a matrix and its transpose.
+
+\begin{corollary}\label{cor:eigen}
+With $m=\lfloor d/2\rfloor$ the field maxima are
+\begin{align}
+  A_k(d)&=\max\left\{\sum_f u_f b_f g_f:
+                u_f\in\Z_{\ge0},\quad\sum_f u_f b_f\le m\right\},
+                   \qquad d<\infty,                         \label{eq:integer}\\
+  \delta_k(d)&=\tfrac12\max_{2b_f\le d} g_f .               \label{eq:eigen}
+\end{align}
+The empty maximum in \eqref{eq:eigen} is zero. In particular with no row bound the answer is half the greatest geometric eigenspace dimension over an algebraic closure.
+\end{corollary}
+
+\begin{proof}
+Decompose $S$ into its primary parts $S_f$ in \eqref{eq:intertwiners}. Each has dimension a multiple of $b_f$. A homomorphism on the $f$-part of the source is determined by $g_f$ images in $S_f$. This gives the upper bound in \eqref{eq:integer}. It is attained by taking $u_f$ copies of $k[t]/(f)$ for each $f$, since then each image is free to vary. Dividing by the actual scalar dimension and using a single simple module for the lower bound proves \eqref{eq:eigen}. After extending to an algebraic closure, each cyclic $f$-power summand supplies a single Jordan block at each distinct root, including for inseparable $f$.
+\end{proof}
+
+For a sequence of such configurations, uniformity in \faH\ for every scalar dimension holds precisely when the largest eigenspace dimension is $o(\dim X)$, with the comparison taken on these four steps. For a fixed row bound only factors of degree at most $d/2$ enter. In particular the degree restriction cannot be removed by first extending the field.
+
+\Needspace{8\baselineskip}
+\ntitle{Absolute maxima at a prime}\label{sec:local}
+
+Let $\faO$ be the integers of a finite extension $K_0$ of $\Q_p$ and keep the two invertibility conditions over $\faO$. Write $X_0$ for the free integral module and $N=X_0^*$ with the transpose action of $t$. At depth $h$ use $X=X_0/\pi^h X_0$. The source of \eqref{eq:intertwiners} is then $N/\pi^h N$, so on targets killed by $\pi^h$ we can use $N$ itself.
+
+First consider the situation in which the image of $\faO[t]$ on $N$ is a product $\prod_i\faO_i$ of rings of integers of finite extensions of $K_0$. Let $e_i,s_i$ be the ramification index and residue degree relative to $\faO$, and $\pi_i$ a uniformizer. The summand $N_i$ is free of some rank $g_i$ over $\faO_i$, since it is torsion-free. Every target may be taken to be a sum of modules $\faO_i/(\pi_i^a)$, $1\le a\le he_i$. The contribution of each summand to the row budget $m$ and the objective in \eqref{eq:intertwiners} is respectively
+\begin{equation}\label{eq:cost}
+                  s_i\min(a,e_i),\qquad g_i s_i a .
+\end{equation}
+The first is the dimension after reduction modulo $\pi$, and the second uses freeness of $N_i$. Thus taking the largest total of the second entries within the budget of first entries is exact.
+
+\begin{example}[The four inner marks of \faG]\label{ex:three}
+For $\zeta^2-\zeta+1=0$ take $X_0=\Z_p[\zeta]$ in the sense of the algebra $\Z_p[t]/(t^2-t+1)$. Use multiplication by the class of $t$ as $T$. In the basis $1,\zeta$ its matrix is
+\[
+                        \begin{pmatrix}0&-1\\1&1\end{pmatrix}.
+\]
+The dual module is cyclic with the same polynomial since the first dual basis vector and its image form a basis. For all $d,h$ the answers are
+\begin{equation}\label{eq:three}
+ \begin{array}{c|c|c}
+       p & A_{R_h}(d) &\delta_{R_h}(d)\\ \hline
+       2&2h\lfloor m/2\rfloor&\tfrac12\,\mathbf1_{d\ge4}\\
+       3&2h\lfloor m/2\rfloor+(m\bmod 2)&\tfrac12\,\mathbf1_{d\ge2}\\
+       7&hm&\tfrac12\,\mathbf1_{d\ge2}
+ \end{array}
+ \qquad m=\lfloor d/2\rfloor.
+\end{equation}
+At $2$ the polynomial is irreducible modulo $2$ and the ring is the unramified quadratic extension. At $3$ the element $2\zeta-1$ squares to $-3$ and is a uniformizer. At $7$ the simple roots $3,5$ lift, giving two copies of $\Z_7$. Thus \eqref{eq:cost} gives the second column. In the ramified case one remaining scalar generator allows just the residue module of length one. The last column follows from Theorem~\ref{thm:depth} and \eqref{eq:eigen}.
+
+The absolute column is attained already for inputs of the form $V_i\otimes U_i$ on \emph{free} scalar rows. For clarity, inverse images as in \S\ref{sec:minimum} would include extra lower steps. To dispense with them, take a surjection $R_h^d\to S\oplus S$ onto the optimizing scalar module and lift each of its four scalar submodules by inverse image. The common kernel occurs in each lifted scalar submodule. Hence it supplies the whole packet by any complementary pair, and enlarging a trial submodule by the kernel costs at most the decrease from that pair. This proves the claim and the calculation on the first page. For two scalar rows at $3$ one can take the two axes, the diagonal and the graph of $2$. Indeed $\det(T-2I)=3$ and one entry is a unit. At $7$ take the graph of the lift of $3$ solving the quadratic modulo $7^h$. Then one Smith entry is a unit and the other vanishes modulo $7^h$.
+\end{example}
+
+\begin{theorem}[Growth with precision]\label{thm:growth}
+For every such $X_0,T$ over $\faO$ and fixed $d$,
+\begin{equation}\label{eq:growth}
+                    A_{R_h}(d)= h\, A_{K_0}(d)+O_{X_0,T,d}(1).
+\end{equation}
+The field term is given by \eqref{eq:integer}. No semisimplicity of $T$ is needed.
+\end{theorem}
+
+\begin{proof}
+Let $\prod_i f_i^{n_i}$ be the minimal polynomial over $K_0$. Its monic factors are integral since the roots are integral and $\faO$ is integrally closed. Let $\alpha_i$ be a root of $f_i$ and $\faO_i$ the integers of $K_0(\alpha_i)$. The image algebra $A$ of $\faO[t]$ on $N$ is a full sublattice of
+\[
+           H=\prod_i\faO_i[\epsilon]/(\epsilon^{n_i}),
+                 \qquad t\longmapsto(\alpha_i+\epsilon)_i .
+\]
+Indeed over $K_0$ the kernel is the minimal polynomial ideal by the multiplicities of the roots, using separability. The dimensions agree. Fix $c$ with $\pi^c H\subseteq A$.
+
+We record two uniform comparisons. All lengths are over $\faO$. Take any $A$-module $S$ killed by $\pi^h$ with $\mu_\faO(S)\le m$. Put $S'=H\otimes_A S$. The natural map $S\to S'$ has kernel and cokernel killed by $\pi^c$ by using $u\otimes s\mapsto(\pi^c u)s$ as a map back to $S$. Also $\mu_\faO(S')\le m\rank_\faO H$. Consequently the kernel has bounded length, $P=\pi^c S'$ is in the image of $S$, $\mu_\faO(P)\le m$, and $S'/P$ has bounded length. Applying $\Hom_A(N,-)$ gives
+\begin{equation}\label{eq:orderbound}
+       \ell\Hom_A(N,S)\le\ell\Hom_H(H\otimes_A N,P)+O(1).
+\end{equation}
+In detail, map first to $\Hom_A(N,S')$ and then project to $\Hom_A(N,S'/P)$. The initial kernel and the final image have lengths bounded by $\mu_\faO(N)$ times the respective bounded lengths. The maps landing in $P$ give the displayed term by adjunction.
+
+For the second comparison, put
+\[
+        N'=\bigoplus_i\bigoplus_{j=1}^{g_i}
+                         \faO_i[\epsilon]/(\epsilon^{u_{ij}}),
+\]
+where the $u_{ij}$ are the exponents of the cyclic primary summands of $N\otimes K_0$ for $f_i$, and $g_i$ is their number. This has the same generic module as $H\otimes_A N$ by the description of $H$ over $K_0$. There are $H$-maps in both directions which are isomorphisms generically. Indeed quotient by integral torsion, compare the two lattices by clearing denominators, and lift into a module with torsion by multiplying representatives by a fixed power killing that torsion. Both cokernels have bounded length. For any $H$-module $P$ with at most $m$ scalar generators, precomposition in both directions therefore gives
+\[
+       \ell\Hom_H(H\otimes_A N,P)=\ell\Hom_H(N',P)+O(1).
+\]
+The kernels of the precompositions are maps from the fixed finite cokernels and have bounded length, since $P[\pi^j]$ has length at most $jm$ for fixed $j$.
+
+The latter Hom length is bounded by $\sum_i g_i\ell P_i$, where $P_i$ denotes the $i$th component. Decompose each $P_i$ as a module over $\faO_i$, forgetting $\epsilon$ only for this upper bound. Summands $\faO_i/(\pi_i^a)$ with $a<e_i$ have bounded total length. Every other summand requires $b_i=e_i s_i=\deg f_i$ scalar generators and contributes at most $h b_i g_i$. By \eqref{eq:integer} and \eqref{eq:orderbound} this proves the upper bound.
+
+For the lower bound take the numbers of summands in an optimizer of \eqref{eq:integer}. For each copy of type $i$ use $\faO_i/\pi^h\faO_i$ with $\epsilon=0$. These form an $H$-module $S$ of the allowed size. By adjunction and the second comparison the Hom length in \eqref{eq:intertwiners} differs by a bounded amount from $\ell\Hom_H(N',S)$. Every generator of a corresponding primary block can map arbitrarily into its component, giving $h A_{K_0}(d)$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Any number of lines in a plane}\label{sec:plane}
+
+Let $E$ have rank two and take $q$ flags with one proper line each. Over a quotient of a discrete valuation ring compare the lines in the residue plane. Write
+\[
+           b=\min\{d,\max(1,\lfloor q/2\rfloor)\},
+                        \qquad 1\le d\le\infty .
+\]
+
+\begin{theorem}[Plane formula]\label{thm:plane}
+If the residue lines are distinct, then $\delta_R(d)=1-1/b$. If any two coincide, then $\delta_R(d)=1$.
+\end{theorem}
+
+\begin{proof}
+It suffices by Theorem~\ref{thm:depth} to work over a field. Quotient out $W_*$ as before, which can only increase the relative error when it is positive. Write the remaining inputs $V_i\otimes l_i$ with $l_i\subset E$ the given lines. We may also replace $V$ by the span of all $V_i$, since this retains all relations and can only increase the deficit. Then $\dim U\ge\dim V$. Indeed select a scalar basis from the $V_i$ and put a nonzero vector on the respective lines. The resulting tensors are independent. Since $\widehat r\le2\dim V$, the relative deficit is at most one. Two coincident lines attain one on a single scalar row with all other inputs zero.
+
+Suppose the lines distinct. For the lower bound let $b\ge2$ and $V=k^b$. At $l_i=[x_i:y_i]$ use the scalar line spanned by
+\[
+             (x_i^{b-1},x_i^{b-2}y_i,\ldots,y_i^{b-1}).
+\]
+Any $b$ such vectors are independent by the Vandermonde determinant, including a possible point at infinity. Since $q\ge2b$, two disjoint bases give a lower bound of $2\dim(V/W)$ on the sum of input dimensions modulo any $W$. Therefore $\widehat r=2b$. The tensors have the degree $b$ monomials as coordinates with some repetitions, so their span has dimension $b+1$, again by Vandermonde. This gives $1-1/b$. For $b=1$ the lower bound is automatic.
+
+For the upper bound filter $V$ by slopes of the function
+\[
+                         W\longmapsto\dim(U\cap WE).
+\]
+Choose a nonzero subspace of greatest ratio of this function to $\dim W$, taking the largest in a tie. Continue on the quotient with the image of $U$. Supermodularity gives the largest choice as before. Slopes strictly decrease by lifting a competing quotient subspace to the preceding step. The resulting graded spaces $T$ of $V$ and $Q\subseteq T\otimes E$ of $U$ satisfy, with $s=\dim T$,
+\begin{equation}\label{eq:slope}
+       \lambda=\frac{\dim Q}{s},\qquad
+       \dim(Q\cap ZE)\le\lambda\dim Z\quad(Z\subseteq T).
+\end{equation}
+The dimensions of the $Q$ sum to $\dim U$. We need the following two facts about a graded piece.
+
+\smallskip
+\noindent\emph{First, when $\lambda\le1$ the subspaces $Q_i=Q\cap(T\otimes l_i)$ are in direct sum.}
+Otherwise choose a relation of least support among vectors $v_i\otimes u_i\in Q_i$ with $u_i\in l_i$, using one nonzero vector per participating index. If there are $j$ terms, the scalar vectors span a $Z$ of dimension at most $j-2$, since the two coordinate relations on them are independent. Yet $Q\cap ZE$ contains $j-1$ independent tensors by minimality. This contradicts \eqref{eq:slope}.
+
+\smallskip
+\noindent\emph{Second, when $\lambda>1$ one has}
+\[
+               \dim Q_i=(\lambda-1)s,\qquad
+               \lambda=1+1/a\quad\text{for an integer }1\le a\le s .
+\]
+Indeed every nonzero functional on $E$ maps $Q$ onto $T$ by contraction. If its image were $Z$ of codimension $c>0$, then in $(T/Z)\otimes E$ the image of $Q$ would lie on the kernel line, of total dimension $c$. Thus $\dim(Q\cap ZE)\ge\lambda s-c>\lambda(s-c)$, a contradiction. Contracting along a functional with kernel $l_i$ proves the dimension formula.
+
+For the slope assertion write the inclusion of $Q$ as two maps $A,B:Q\to T$. Put $j=\lfloor s/(\dim Q-s)\rfloor$. The pencil $A-zB$ has a nonzero polynomial solution of degree at most $j$, since $(j+1)\dim Q>(j+2)s$. Take one of least degree $a$, written $\sum_{u=0}^a w_u z^u$. Here $a\ge1$ by injectivity of $(A,B)$. The coefficients are independent. Otherwise multiply by a nonzero scalar polynomial of degree at most $a$ chosen to make the coefficient of degree $a$ vanish. The product is a nonzero solution, its part below degree $a$ and its part above that degree separately solving the equation because multiplication by the pencil increases degree by at most one. After removal of a factor $z^{a+1}$ from the upper part, a nonzero solution of smaller degree results.
+
+Now $Aw_0=Bw_a=0$ and $Aw_{u+1}=Bw_u$. All $a+1$ coefficients lie in $Q\cap ZE$ for $Z$ spanned by the $a$ vectors $Bw_0,\ldots,Bw_{a-1}$. Therefore
+\[
+           \lambda\ge1+1/a\ge1+1/j\ge\lambda .
+\]
+This proves the assertion without invoking the classification of matrix pencils.
+
+\smallskip
+Take the initial segment $W$ of the filtration consisting of pieces with $q(\lambda-1)\ge2$. The scalar trial at $W$ charges $2s$ for these pieces. On each later piece the graded inputs are contained in the $Q_i$, so it charges at most $\sum_i\dim Q_i$. Indeed filter each $V_i$ by intersections with the scalar filtration and use $V_i\otimes l_i\subseteq U$. Subtract the actual rank. Pieces of slope at most one contribute at most zero. On every other piece the contribution per scalar dimension is at most
+\[
+                    \min(2,q/a)-1-1/a .
+\]
+For $a\le\lfloor q/2\rfloor$ this is $1-1/a\le1-1/b$ since $a\le s\le d$. Otherwise it is $(q-1)/a-1$. For $q=1$ this is negative. For $q\ge2$ put $j_0=\lfloor q/2\rfloor$. In this case $d>j_0$ and the expression is at most $2j_0/(j_0+1)-1\le1-1/j_0$. This proves the upper bound.
+\end{proof}
+
+\begin{corollary}
+For distinct lines over a field and finite $d\ge1$, write $j=\max(1,\lfloor q/2\rfloor)$. Then
+\[
+                       A_k(d)=d-\lceil d/j\rceil .
+\]
+\end{corollary}
+
+\begin{proof}
+Use integrality and Theorem~\ref{thm:plane} for the upper bound. Split $d$ into as many copies of $j$ as possible and one possible remainder. On a summand of dimension $s\ge2$ use the degree $s-1$ construction, and on a line use zero inputs. Deficits add on scalar direct sums as in Proposition~\ref{prop:change}.
+\end{proof}
+
+For instance the primitive directions $(1,0),(0,1),(1,1),(1,7)$ are distinct over $\Q$. At $2$ the fourth coincides with the third and at $7$ it coincides with the first. With two or more scalar rows the maximal relative errors are $1/2$ over $\Q$ and $1$ at both primes. This is different from the three-prime calculation in \eqref{eq:three}, where all pairs remain complementary.
+
+\Needspace{8\baselineskip}
+\ntitle{Exact scalar comparison with nonzero prime losses}\label{sec:prime}
+
+Return to the three actual half cuts in \mixedprime, \S2. The input from that construction is simultaneous identification at each depth with the two coordinate directions and their sum, with a common tensor factor. On one copy of this plane take the three successive pairs of columns of
+\[
+  \begin{pmatrix}
+       1&0&0& 1&-1&-2\\
+       0&1&0& 2& 2&-1\\
+       0&0&1&-1& 2&-2
+  \end{pmatrix}.
+\]
+Write $P,Q,B$ for the three column pairs and $A_1,A_2,A_3$ for their images in the scalar module $V=(\Z/p^h)^3$. Each pair is a basis of the kernel of its primitive normal. The three normals, as functions of $(x,y,z)$, are
+\[
+       l_1=z,\qquad l_2=-2x+y,\qquad
+       l_3=-2x-6y+5z=-14x-6l_2+5l_1 .
+\]
+This follows by taking cross products, whose coordinates generate the unit ideal for each pair.
+
+A target $(u,v)\in V\oplus V$ lies in the sum precisely when it equals $(a+c,b+c)$ with $a\in A_1,b\in A_2,c\in A_3$. Equivalently $l_1(c)=l_1(u)$ and $l_2(c)=l_2(v)$ can be imposed with $l_3(c)=0$. Since $x,l_1,l_2$ are free coordinates, this says
+\[
+                      5l_1(u)-6l_2(v)\in 14\,(\Z/p^h).
+\]
+Thus the full image has length $6h-\min(h,\operatorname{ord}_p14)$, in agreement with the determinant of $\left(\begin{smallmatrix}P&0&B\\0&Q&B\end{smallmatrix}\right)$. Example~\ref{ex:frame} gives equality in \eqref{eq:delta} for every input on this packet. The largest scalar minimizer is specified by
+\[
+               5l_1(w),\ 6l_2(w)\in14\,(\Z/p^h).
+\]
+It has codimension one after reduction at $2$, and codimension two at $7$. The same actual matrix has a length loss of one at each prime, with different scalar submodules accounting for it.
+
+This illustrates the distinction between the two errors. The comparison deficit measures agreement with an optimization over a common scalar module. The index of the actual image is an arithmetic invariant which that optimization can recover even when it is positive. For the four inner marks the scalar comparison itself can fail by \eqref{eq:three}. These calculations do not identify the four inner marks with any other proposed system of original scores.
+
+\smallskip
+\noindent\textbf{Dependencies.}
+The proofs use elementary module theory, the weak Nullstellensatz and polynomial ideal form of the Nullstellensatz, and standard local field facts. The observation following Proposition~\ref{prop:change} uses quantifier elimination for algebraically closed fields. The repository comparisons and examples are linked where used. No identification of an unspecified arithmetic packet with any of the examples is an assumption of the rank theorems.
+
+\end{document}
