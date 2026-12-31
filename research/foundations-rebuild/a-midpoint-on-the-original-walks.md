@@ -1,6 +1,6 @@
 # A midpoint on the original integer walks
 
-**AP-007.34x8j6, 30 December 2026.** [Paper, 26 pages](print/one-midpoint-on-the-original-integer-walks.pdf) · [TeX](print/one-midpoint-on-the-original-integer-walks.tex) · [Exact checks](../../computations/support/cp397_midpoint.py). Author proof, pending independent review.
+**AP-007.34x8j6, 30 December 2026.** [Paper, 26 pages](print/one-midpoint-on-the-original-integer-walks.pdf) · [TeX](print/one-midpoint-on-the-original-integer-walks.tex) · [Exact checks](../../computations/support/cp397_midpoint.py). [Independent audit passed](ap34x8j6-midpoint-walks-audit.md).
 
 Suppose a walk has midpoint $a$, second increment $b$ and endpoint $x=a+b$. The least real value of $\|a\|^2+\|b\|^2$ is $\|x\|^2/2$. Suppose $x=(z,0,0)$ and add the equation
 
