@@ -1,0 +1,1886 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Ordered rewards}
+\newcommand{\nifixed}{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/dbe5aeb78f29fffcdeb2ca259bed1fbfc4fd16be}
+\newcommand{\nishift}{\href{\nifixed/research/intrinsic-comparison/shift-prices.md}{\textup{CP120-V}}}
+\newcommand{\nimax}{\href{\nifixed/research/foundations-rebuild/print/maximal-minors-and-the-mixed-determinant.pdf}{\textup{Maximal minors and the mixed determinant}}}
+\newcommand{\common}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/1c98d406b1fc80f291b51afe6db4aa91439bb727/research/foundations-rebuild/print/a-common-determinant-at-every-place.pdf}{\textup{AP-007.34x8j9}}}
+\newcommand{\mixedprime}{\href{\nifixed/research/foundations-rebuild/a-mixed-prime-invisible-to-every-scalar-minor.md}{\textup{AP-007.23d}}}
+\newcommand{\shiftuni}{\href{\nifixed/research/intrinsic-comparison/shift-universality.md}{\textup{CP120-U}}}
+\newcommand{\nkI}{\mathcal I}
+\newcommand{\nkP}{\mathcal P}
+\newcommand{\nkQ}{\mathcal Q}
+\newcommand{\nkO}{\mathcal O}
+\newcommand{\nkS}{\mathcal S}
+\newcommand{\nkPp}{\mathsf P}
+\newcommand{\nkAp}{\mathsf A}
+\newcommand{\nkc}{\mathfrak c}
+\newcommand{\nkh}{\mathsf h}
+\newcommand{\nkent}{H_{\rm bin}}
+\newcommand{\nkpi}{\varpi}
+\newcommand{\nkord}{\operatorname{ord}}
+\newcommand{\nklen}{\operatorname{len}}
+
+\hypersetup{pdftitle={The exact cost of ordered rewards},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8j10}{The exact cost of ordered rewards}{
+Take a list of vectors at each of finitely many
+atoms of prescribed mass. The reward of each
+entry may vary subject to any partial order.
+We compute the largest possible loss at a prime
+in the ordered determinant comparison. The dual
+problem selects independent sets of columns and
+measures their exterior products in one common
+lattice. At infinity the corresponding determinant
+has an entropy term. For frequencies obtained
+by taking the rank gains along an ordered list,
+every admissible selection has the same value
+at every place. The entropy then reduces to a
+sum of binary entropies. These formulas hold
+over number fields and for real masses. We also
+give finite tests for optimality and one bound
+on the necessary reward gaps, uniform over the
+masses and all primes.}
+
+\paragraph{Why the choices matter.}
+In the plane take four different columns and
+choose a basis of two of them at random, each
+column to appear with probability $1/2$.
+There are three ways to divide the four columns
+into two pairs. At a prime one division can
+be expensive because both its pairs coincide
+as lines after reduction. At three different
+primes each of the three divisions can be the
+expensive one in turn. No single law then pays
+the minimum at all three places. We give
+explicit integers in Section~\ref{sec:conflict}.
+
+There is a different situation when we obtain
+frequencies from the successive rank gains in
+a prescribed order. On one ordinary list this
+would give a single basis with integer counts.
+With several lists this procedure can give
+fractional frequencies and many different laws.
+Yet every admissible law for these frequencies
+pays exactly the same cost.
+The reason is a flag of subspaces that records
+how much of each earlier span must survive.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{Atoms, vectors and orders}\label{sec:data}
+
+Let $K$ be a number field and let $H=K^d$,
+$d>0$, with its coordinate basis. Fix finitely
+many atoms $g$, of masses $\mu_g>0$.
+An atom here is a label with a finite set
+$A_g$ of entries. Use disjoint sets of entries
+and write $A=\coprod_g A_g$. Each $a\in A$
+has a vector $v_a\in H$. Equal vectors may
+occur at many entries, including in the same
+atom. For $I\subseteq A_g$ write $B_I$ for
+the matrix of its columns in a fixed order
+and $U_I$ for their span. Write $\nkI_g$ for
+the independent subsets, including the empty
+set. Empty determinants and exterior products
+have value one.
+
+Fix a partial order on $A$. An earlier entry
+has at least the reward of a later one, so
+the cone of allowed rewards is
+\[
+  \nkO=\{z\in\R^A:z_a\ge z_b\ \text{if }a\le b\}.
+\]
+An initial set $P$ contains every predecessor
+of each of its entries. A path is a total
+ordering extending the given partial order.
+Every prefix of a path is initial.
+
+For $P\subseteq A$ put $V_g(P)=U_{P\cap A_g}$.
+Define the rank function
+\begin{equation}\label{eq:R}
+ R(P)=\min_{S\subseteq H}
+       \left[\dim S+\sum_g\mu_g
+                  \dim\big((V_g(P)+S)/S\big)\right].
+\end{equation}
+The minimum is over $K$-subspaces. Only
+finitely many lists of dimensions are possible.
+We assume $R(A)=d$. For example, a single
+atom of mass one spanning $H$ suffices for
+this assumption. Another sufficient condition
+is that each column of a spanning list occurs
+on a set of atoms of total mass at least one.
+Indeed choose a basis from that list modulo
+$S$, and count the chosen basis vectors
+present in each atom.
+
+Let $w\in\R^A$ be nonnegative and write
+$w(P)=\sum_{a\in P}w_a$. Our feasibility
+conditions are
+\begin{equation}\label{eq:w}
+                 w(A)=d,\qquad
+               w(P)\le R(P)\quad(P\text{ initial}).
+\end{equation}
+They allow an entry to move its mass to
+earlier entries. If one also prescribes
+$w_a\le\mu_g$ for $a\in A_g$, all conclusions
+continue to hold. The \emph{greedy frequencies}
+of a path are the increments of $R$ as one
+adds its entries successively.
+
+\Needspace{8\baselineskip}
+\ntitle{Selection of independent columns}\label{sec:select}
+
+A subdivision assigns masses $\pi_{gI}\ge0$
+to $I\in\nkI_g$, with sum $\mu_g$ in atom $g$.
+It has frequencies
+\[
+             m_a(\pi)=\sum_{I\ni a}\pi_{gI}
+                                        \qquad(a\in A_g).
+\]
+We impose two conditions.
+\begin{align}
+  m(\pi)\cdot z&\ge w\cdot z\quad(z\in\nkO),             \label{eq:dom}\\
+  \sum_{g,I}\pi_{gI}\dim(U_I\cap S)&\le\dim S
+                      \qquad(S\subseteq H).              \label{eq:ss}
+\end{align}
+Let $\nkP(w)$ consist of subdivisions satisfying
+\eqref{eq:dom}, and $\nkQ(w)$ of those satisfying
+both conditions. We call the latter admissible.
+Both sets are compact polytopes. Indeed
+\eqref{eq:dom} says exactly that the totals
+agree and $m(P)\ge w(P)$ on every initial set.
+Decompose an ordered vector into a constant
+and nonnegative multiples of indicators of
+initial sets. Also \eqref{eq:ss} depends only
+on finitely many dimension lists.
+
+Every subdivision in $\nkP(w)$ has
+$\sum\pi_{gI}|I|=d$. Thus \eqref{eq:ss}
+is the semistability condition of \common{}
+for the diagram with injections $B_I$ into
+$H$ of weights $\pi_{gI}$ and one identity
+output of weight one. Discard zero weights.
+
+\Needspace{8\baselineskip}
+\ntitle{The loss at one prime}\label{sec:local}
+
+At a finite place $v$ let $\nkord_v$ be the
+integer valuation of $K_v$ with a uniformizer
+$\nkpi$ of order one. Write $\nkO_v$ for
+its valuation ring. For a full lattice
+$\Lambda$ in $H_v=H\otimes_K K_v$ with basis
+matrix $C$ put
+\[
+  b(\Lambda)=-\nkord_v\det C,\qquad
+  c_I(\Lambda)=\min_{|J|=|I|}
+                   \nkord_v\det(C^{-1}B_I)_J .
+\]
+The subscript $J$ selects rows. Use order
+$+\infty$ for zero and $c_\varnothing=0$.
+These numbers do not depend on the choice
+of lattice basis. The second is the order of
+the wedge of the chosen columns in the exterior
+lattice. Equivalently it is the log volume gain
+$b$ of $B_I^{-1}\Lambda$ in its input basis,
+by elementary divisors.
+
+For integral rewards $z\in\Z^A$ define
+\begin{align}
+  M_g(z)&=\sum_{a\in A_g}
+                      \nkO_v \nkpi^{-z_a}v_a,                \label{eq:M}\\
+  \Delta_v(z)&=\min_\Lambda\left[
+             b(\Lambda)+\sum_g\mu_g
+                \nklen_{\nkO_v}\big((M_g(z)+\Lambda)/\Lambda\big)
+                                          \right].        \label{eq:prime}
+\end{align}
+Length counts factors isomorphic to the
+residue field in a composition series.
+We prove the minimum exists. For real rewards
+use the extension
+\begin{equation}\label{eq:round}
+  \Delta_v(z)=\int_0^1\Delta_v(\lfloor z+t\mathbf1\rfloor)\,dt .
+\end{equation}
+The same $t$ is used in every entry.
+Section~\ref{sec:convex} proves that this is
+also a convex minimization formula with real
+exponents. Only in taking the ordered loss do
+we restrict the rewards to $\nkO$.
+
+For a subdivision of total selected mass $d$
+and a prescribed $w$ of the same total define
+\begin{align}
+ L_v(\pi)&=\sup_\Lambda
+       \left(\sum_{g,I}\pi_{gI}c_I(\Lambda)-b(\Lambda)\right), \label{eq:L}\\
+ P_v(w)&=\sup_{z\in\nkO}\bigl(w\cdot z-\Delta_v(z)\bigr).
+                                                            \label{eq:P}
+\end{align}
+The first value is finite exactly under
+\eqref{eq:ss}. With $\gamma_v=-\log|\nkpi|_v$,
+it is $-\nkc_v/\gamma_v$ in the notation
+of \common{}, Section~12, for the selected
+diagram. The absolute values extend those on
+$\Q$.
+
+\begin{theorem}\label{th:prime}
+The conditions \eqref{eq:w} are equivalent to
+nonemptiness of $\nkQ(w)$. For a nonnegative $w$
+of total $d$,
+\begin{equation}\label{eq:dual}
+         \boxed{\quad P_v(w)=\min_{\pi\in\nkQ(w)} L_v(\pi).\quad}
+\end{equation}
+An empty minimum is $+\infty$. For feasible
+$w$, optimal rewards can be taken integral
+and both lattice optima are attained.
+
+For the greedy frequencies of any path, every
+admissible subdivision has $m(\pi)=w$ and
+attains \eqref{eq:dual} at every finite place.
+There is one finite bound, depending only on
+the vectors and their lists, such that rewards
+decreasing along the path with every successive
+gap at least this bound attain $P_v(w)$ at
+all finite places. It is independent of the
+masses.
+\end{theorem}
+
+For the ordered systems in \nishift{}, an atom
+is a color together with one interval in its
+finite mass grid. An entry is an occurrence
+of a column on that interval. Order the
+occurrences of each column along its intervals.
+Equation \eqref{eq:prime} is precisely the
+local formula of Section~2 there, over $\Q$.
+The theorem gives the exact dual cost in
+place of a bound from any particular selection.
+
+\Needspace{8\baselineskip}
+\ntitle{The determinant at infinity}\label{sec:infty}
+
+Give a place $v$ the usual weight
+$n_v=[K_v:\Q_{v_0}]/[K:\Q]$, with $v_0$
+the place below it. At each infinite place
+choose a positive definite real symmetric or
+complex Hermitian matrix $X_v$ on $H_v$.
+For the list $X=(X_v)_{v\mid\infty}$ put
+\begin{align}
+ D_I(X)&=\prod_{v\mid\infty}
+                   \det(B_I^* X_v B_I)^{n_v},               \label{eq:DI}\\
+ D(X)&=\prod_{v\mid\infty}(\det X_v)^{n_v}.                   \label{eq:DX}
+\end{align}
+The entries are read at the indicated place
+and $^*$ denotes adjoint in the standard
+coordinates. For $z(I)=\sum_{a\in I}z_a$ put
+\begin{equation}\label{eq:real}
+ \begin{split}
+ \nkAp(w)=\inf_{\substack{X\\z\in\nkO}}\Bigg[
+   -\frac12\log D(X)-w\cdot z
+    +\frac12\sum_g\mu_g\log
+       \sum_{I\in\nkI_g}e^{2z(I)} D_I(X)\Bigg].
+ \end{split}
+\end{equation}
+Over $\Q$ each inner sum is one determinant,
+by Cauchy--Binet. Writing $B_g$ for the matrix
+of the atom, that determinant is
+\[
+  \det\left(I_d+X^{1/2}B_g
+                 \diag(e^{2z_a})_{a\in A_g} B_g^*X^{1/2}\right).
+\]
+For several infinite places \eqref{eq:real}
+takes the weighted geometric mean for each
+set of columns \emph{before} summing over sets.
+
+For an admissible subdivision write
+\begin{align}
+ C(\pi)&=\inf_X\tfrac12
+       \left(\sum_{g,I}\pi_{gI}\log D_I(X)-\log D(X)\right),
+                                                            \label{eq:C}\\
+ H_\mu(\pi)&=-\sum_{g,I}\pi_{gI}\log(\pi_{gI}/\mu_g).           \label{eq:H}
+\end{align}
+We use natural logarithms and $0\log0=0$.
+The entropy is the sum of the entropies of
+the individual laws, weighted by atom masses.
+
+Define
+\[
+  \nkPp(w)=\sum_{v\nmid\infty} n_v\gamma_v P_v(w),
+ \qquad
+  \nkh(\pi)=C(\pi)-\sum_{v\nmid\infty} n_v\gamma_v L_v(\pi).
+\]
+The sums have finite support for feasible
+frequencies and admissible subdivisions, as
+we shall see. The second quantity is exactly
+the infimum of the global log covolume difference
+of \common{}, Theorems~1 and~2. In particular
+it is nonnegative.
+
+\begin{theorem}\label{th:infty}
+For feasible $w$,
+\begin{equation}\label{eq:dualreal}
+             \nkAp(w)=\max_{\pi\in\nkQ(w)}
+                           \big(C(\pi)+\tfrac12 H_\mu(\pi)\big).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:global}
+ \begin{split}
+ \nkAp(w)-\nkPp(w)=
+ \max_{\pi\in\nkQ(w)}\Big[
+    &\nkh(\pi)+\tfrac12 H_\mu(\pi)\\
+    &+\sum_{v\nmid\infty}n_v\gamma_v
+                      \big(L_v(\pi)-P_v(w)\big)\Big].
+ \end{split}
+\end{equation}
+Every term inside the maximum is nonnegative.
+\end{theorem}
+
+For $0\le x\le1$ let
+$\nkent(x)=-x\log x-(1-x)\log(1-x)$.
+
+\begin{theorem}\label{th:path}
+For the greedy frequencies of a path,
+$C(\pi)$ and $\nkh(\pi)$ are constant over
+$\nkQ(w)$. In each atom the decisions whether
+to take each of its entries may have any
+joint law with probabilities $w_a/\mu_g$.
+All such laws are supported on independent
+sets and give admissible subdivisions. Thus
+for any admissible $\pi$,
+\begin{equation}\label{eq:path}
+ \boxed{\quad
+   \nkAp(w)-\nkPp(w)
+    =\nkh(\pi)+\frac12\sum_g\mu_g
+                      \sum_{a\in A_g}\nkent(w_a/\mu_g).
+ \quad}
+\end{equation}
+\end{theorem}
+
+\paragraph{Example of the entropy term.}
+Take three atoms of mass $2/3$, each with
+one entry, namely $e_1,e_2,e_1+e_2$ in $K^2$.
+All entries can be taken with probability one.
+The three pairs of columns have determinant
+of absolute value one at every finite place.
+The formula of \common{}, Section~25, gives
+$\nkPp=0$, and \eqref{eq:path} gives
+$\nkAp=\log(2/\sqrt3)$, entirely from the
+global cost. Instead take one row and two
+atoms of mass one, both with the single vector
+$1$. Prescribe $w=(1/2,1/2)$ and impose no
+order. Then $\nkPp=0$ again. The only possible
+subdivision takes its entry with probability
+one half at each atom. Its global cost is zero
+and $\nkAp=\log2$ comes entirely from entropy.
+This second choice of $w$ is not greedy.
+
+\paragraph{Proofs.}
+We first analyze a path using only the ranks
+in \eqref{eq:R}. This proves the feasibility
+assertion and the constancy of the costs.
+We next prove both optimization formulas and
+give finite certificates. We conclude with
+a computation on three half-dimensional inputs
+and the example of conflicting primes.
+
+\Needspace{8\baselineskip}
+\ntitle{Rank gains and a flag of minimizers}\label{sec:rank}
+
+Write $F_P(S)$ for the expression minimized in
+\eqref{eq:R}. It is submodular jointly in $P,S$.
+Indeed
+\[
+ F_P(S)=(1-\textstyle\sum_g\mu_g)\dim S+
+                \sum_g\mu_g\dim(V_g(P)+S).
+\]
+The first term is modular. For a union of
+entry sets and a sum of subspaces the spaces
+in the second term add. For the intersection
+they are contained in the intersection of the
+two spaces. The dimension identity for a sum
+gives submodularity.
+
+It follows that $R$ is increasing and submodular.
+For the latter apply the joint inequality to
+minimizers for two sets and use the minimum
+for the union and intersection. In particular
+the greedy frequencies $w$ satisfy
+\begin{equation}\label{eq:allsets}
+   w(P)\le R(P)\quad(P\subseteq A),\qquad
+                       0\le w_a\le\mu_g\quad(a\in A_g).
+\end{equation}
+Indeed when the path is restricted to $P$,
+each increment at an entry of $P$ can only
+increase, by submodularity. The bound for one
+entry follows on testing $S=0$. Each $F_P$
+has a largest minimizer $W(P)$, since sums
+of minimizers minimize. For $P\subseteq P'$
+the same joint inequality shows that
+$W(P)+W(P')$ minimizes $F_{P'}$, hence
+$W(P)\subseteq W(P')$.
+
+Any subdivision of total selected mass $d$
+satisfying \eqref{eq:ss} has
+\begin{equation}\label{eq:prefix}
+                      m(P)\le R(P)\qquad(P\subseteq A).
+\end{equation}
+To see this, for an independent $I$ in atom
+$g$ and any $S$,
+\begin{align}
+  |I\cap P|
+     &=\dim(U_{I\cap P}\cap S)
+           +\dim\big((U_{I\cap P}+S)/S\big) \notag\\
+     &\le \dim(U_I\cap S)+\dim\big((V_g(P)+S)/S\big).    \label{eq:two}
+\end{align}
+Sum with weights $\pi_{gI}$ and minimize over
+$S$. In particular admissibility implies
+\eqref{eq:w}. For greedy $w$, dominance on
+path prefixes and \eqref{eq:prefix} imply
+equality on every prefix, and hence $m=w$.
+
+In this equality case take any prefix $P$
+and $S=W(P)$. Equality must hold in
+\eqref{eq:ss} at $S$ and in each of the two
+dimension estimates of \eqref{eq:two} for
+every $I$ of positive mass. Thus
+\begin{align}
+   U_{I\cap P}+S &= V_g(P)+S,                  \label{eq:span}\\
+   U_{I\cap P}\cap S &= U_I\cap S .            \label{eq:inter}
+\end{align}
+
+\Needspace{8\baselineskip}
+\ntitle{One decision at a time}\label{sec:decision}
+
+We now construct all subdivisions for a greedy
+path. This argument also proves that the
+choices inside an atom can be combined in any
+way with the required probabilities.
+
+Write $P_k$ for the prefix of length $k$,
+$W_k=W(P_k)$. We have $W_0=0$ and $W_{|A|}=H$,
+the latter by $R(A)=d$. Repetitions in this
+flag are allowed. At one step let
+\[
+ P_-=P_{k-1},\quad P_+=P_k,\quad
+ W_-=W_{k-1},\quad W_+=W_k .
+\]
+Let $a\in A_b$ be the new entry. Write
+$V_g=V_g(P_-)$ and $V_b^+=V_b+K v_a$.
+The frequency of $a$ is $u=R(P_+)-R(P_-)$.
+Two elementary implications are
+\begin{align}
+  u>0      &\ \Longrightarrow\ v_a\notin V_b+W_-, \label{eq:yes}\\
+  u<\mu_b  &\ \Longrightarrow\ v_a\in V_b+W_+.    \label{eq:no}
+\end{align}
+Indeed test the new minimum at the old minimizer
+for the first, and the old minimum at the new
+minimizer for the second.
+
+For this step alone split atom $b$ into mass
+$u$ using $V_b^+$ and mass $\mu_b-u$ using
+$V_b$. Use the unchanged $V_g$ in the other
+atoms. Denote the resulting lists of spaces
+and weights by $T,\nu_T$, keeping repetitions.
+The modified expression
+\[
+     F(S)=\dim S+\sum_T\nu_T\dim((T+S)/S)
+\]
+has both $W_-$ and $W_+$ as minimizers with
+value $R(P_+)$. In fact, if $v_a\notin V_b+S$
+then $F(S)=F_{P_-}(S)+u$. Otherwise it is
+$F_{P_+}(S)$. This proves the lower bound,
+and \eqref{eq:yes}--\eqref{eq:no} give equality
+at the two indicated spaces, including when
+$u=0$ or $u=\mu_b$.
+
+For each $T$ of this list form
+\begin{equation}\label{eq:graded}
+               K_T=((T+W_-)\cap W_+)/W_-
+                             \ \subseteq\ W_+/W_- .
+\end{equation}
+Subtracting $F(W_-)$ from $F(S)$ for
+$W_-\subseteq S\subseteq W_+$ gives
+\begin{equation}\label{eq:sspiece}
+ \sum_T\nu_T\dim\big(K_T\cap(S/W_-)\big)
+             \le\dim(S/W_-),
+          \qquad \text{with equality at }S=W_+ .
+\end{equation}
+Thus the list of graded spaces is semistable.
+It depends on the one new decision, with its
+two masses fixed.
+
+\Needspace{8\baselineskip}
+\ntitle{Recombining the decisions}\label{sec:recombine}
+
+In each atom choose any probability law on
+subsets having inclusion probabilities
+$w_a/\mu_g$ for its entries. Such laws exist,
+for instance by independent binary choices.
+Fix one subset of positive probability in
+one atom $g$. Follow its selected vectors along
+the path. At each step we claim the following.
+\begin{enumerate}
+\item All vectors selected so far are independent.
+\item Their images modulo $W_k$ span exactly
+      $(V_g(P_k)+W_k)/W_k$.
+\item Passing from $W_-$ to $W_+$ adds to
+      the graded span precisely $K_T$ from
+      \eqref{eq:graded}, using the choice
+      actually made in this atom.
+\end{enumerate}
+
+Initially there are no vectors. If the new
+entry belongs to $g$ and is selected, it is
+independent even modulo the earlier span plus
+$W_-$ by \eqref{eq:yes}. Hence it cannot
+change any earlier graded space. If it is
+omitted, \eqref{eq:no} shows that modulo $W_+$
+the earlier span still gives the required image.
+In all cases the span just before passing to
+the new quotient, read modulo $W_-$, is
+$(T+W_-)/W_-$, proving the last claim by
+intersection. This proves the induction.
+
+In particular every chosen list is independent,
+and the graded spans of its final $U_I$ at all
+steps are the ones just calculated. This holds
+for arbitrary dependence of the choices within
+the atom. Weighting each law by its atom mass,
+the graded diagram is exactly \eqref{eq:sspiece}
+at each step, because the probability of the
+one decision is prescribed.
+
+For any $S\subseteq H$ the graded spaces of
+$U_I\cap S$ inject into the intersections of the
+graded spaces of $U_I$ and $S$. Sum
+\eqref{eq:sspiece} over the steps to get
+\eqref{eq:ss} and equality for the members of
+the flag. This proves existence and the
+assertion about the laws in Theorem~\ref{th:path}.
+The converse followed already from
+\eqref{eq:prefix}.
+
+\paragraph{All feasible frequencies.}
+For an ordered reward $z$, sort the entries
+by nonincreasing reward, resolving ties by
+a path. Every prefix in this order is initial.
+By summation by parts \eqref{eq:w} gives
+$w\cdot z\le w'\cdot z$ for the greedy
+frequencies $w'$ of this path. Hence $w$ is
+dominated as in \eqref{eq:dom} by a convex
+combination of greedy frequencies. Indeed the
+convex hull of the finitely many path vectors
+minus the dual cone of $\nkO$ is closed and
+convex. A strict separating functional would
+have to lie in $\nkO$, contradicting the
+inequality just proved. Here the dual cone
+consists of the linear forms nonnegative
+on $\nkO$. Take the same convex combination
+of the subdivisions. This proves the
+feasibility assertion of Theorem~\ref{th:prime}.
+
+This argument extends the path construction
+and separation in \nishift{}, Sections~3 and~5.
+For the local costs the graded spaces alone
+are not sufficient. We must also track the
+determinants of their frames.
+
+\Needspace{8\baselineskip}
+\ntitle{Keeping the actual column determinants}\label{sec:frames}
+
+Fix a basis at every step of every space
+$(V_g(P_k)+W_k)/W_k$, and a basis in every
+$K_T$ of positive mass in \eqref{eq:graded}.
+Use the same choices throughout, over $K$.
+For one step and one atom, inside $(T+W_-)/W_-$
+there are two bases.
+\begin{itemize}
+\item Begin with the fixed basis from the
+previous step. Append the class of $v_a$
+exactly when it is selected in this atom.
+\item Use the basis of $K_T$ followed by
+any lifts of the fixed basis for the new
+quotient $(V_g(P_k)+W_+)/W_+$.
+\end{itemize}
+Both are bases by the proof of
+Section~\ref{sec:recombine}. Write $t_{g,k,T}$
+for the nonzero scalar such that the wedge
+of the first list equals $t_{g,k,T}$ times
+that of the second. It is independent of the
+lifts. In this notation $T$ remembers which
+decision was made.
+
+For an entire selected list, suppose its
+vectors are inserted in path order. Apply these
+changes of basis one step at a time. Lift the
+changes from the quotient to the selected span,
+keeping the basis of the earlier intersection
+fixed. This is possible because the earlier
+intersection is precisely the kernel of projection
+to the quotient on that span. Each step extracts
+the new graded basis and leaves lifts of the
+fixed basis for the next step. At the end the
+remaining quotient is zero. Thus the original
+basis wedge is, up to sign, an adapted basis
+wedge times
+\begin{equation}\label{eq:prod}
+                        \prod_k t_{g,k,T(k)} .
+\end{equation}
+This includes steps at which $W_-=W_+$.
+Those steps can have a nontrivial basis change
+even though there is no new graded dimension.
+
+\begin{proposition}\label{prop:constant}
+For greedy $w$, at every place the local
+infimum of the selected diagram is the same
+for every $\pi\in\nkQ(w)$.
+\end{proposition}
+
+\begin{proof}
+Use \common{}, Proposition~12, along the
+tight flag $W_k$ with the adapted input
+bases just described and one fixed adapted
+basis of $H$ at the output. It adds the
+infima of the graded diagrams. The graded
+spaces and their bases are fixed, and their
+weights after collecting repetitions are
+those of \eqref{eq:sspiece}. In fact the
+weights of the two decisions in atom $b$
+are always $u,\mu_b-u$, whatever their
+dependence on earlier decisions.
+
+Changing the input basis wedges back to the
+original columns adds to the local log norm
+the weighted sum of the logarithms of the
+absolute values in \eqref{eq:prod}. This too
+only uses the masses of the individual
+decisions. The correction at the output is
+fixed from the start. This proves the assertion,
+including the local basis factors.
+\end{proof}
+
+In particular the quantities $L_v(\pi)$,
+$C(\pi)$ and $\nkh(\pi)$ are constant on the
+greedy subdivisions. Over a number field the
+basis changes have zero total by the product
+formula. One can thus compute the global value
+using the separate graded spaces
+\eqref{eq:graded} alone. For example, when
+all the nonzero steps of $W_k$ are lines,
+the global value is zero by \common{},
+Theorem~1.
+
+\paragraph{Two different laws with the same cost.}
+In $\Q^2$ take two atoms, each carrying a
+basis of two columns. Let their masses be
+$1/2$ and $1$, in that order. Write $D_1,D_2$
+for the two nonzero determinants. Enter all
+of the first atom before starting the second.
+The ranks are successively $1/2,1,3/2,2$.
+For instance at the third entry the line of
+that entry is a minimizer in \eqref{eq:R}.
+Both columns are always taken at the first
+atom. At the second one may take both together
+or neither, each with probability one half.
+One may equally take exactly one column, each
+with probability one half.
+
+The former law uses only empty sets and whole
+bases, so at any prime $p$ its cost is
+$\tfrac12\nkord_p(D_1 D_2)$, and its global
+cost $\nkh$ is zero. The same holds for the
+latter law by the proposition. There the
+second atom contains two possible lines and
+the determinant $D_2$ enters through the
+common lattice optimization. Independent
+decisions give yet a third law, attaining
+the largest entropy at the second atom.
+
+\Needspace{8\baselineskip}
+\ntitle{A minimax argument}\label{sec:minimax}
+
+We give the elementary version used twice below.
+It allows us to vary a metric or lattice without
+regarding the set of all such choices as a
+convex subset of a vector space.
+
+\begin{lemma}\label{lem:minimax}
+Let $Q$ be a nonempty compact convex set in
+a finite dimensional space. Suppose a family
+of continuous concave functions $F_x:Q\to\R$,
+indexed by a nonempty set, has this property.
+For every $x,y$ and $0\le t\le1$ there is $u$
+such that
+\[
+             F_u\le (1-t)F_x+t F_y
+                       \quad\text{everywhere on }Q .
+\]
+Then
+\[
+       \inf_x\max_Q F_x=\max_{\pi\in Q}\inf_x F_x(\pi).
+\]
+The value $-\infty$ is allowed. Reversing
+inequalities and signs gives the corresponding
+assertion for continuous convex functions.
+\end{lemma}
+
+\begin{proof}
+The right side has a maximum by upper
+semicontinuity and is at most the left side.
+Take a real $a$ strictly larger than the right
+side. Finitely many functions $F_1,\ldots,F_s$
+suffice to have $\min_i F_i(\pi)<a$ throughout
+$Q$, by compactness. The set
+\[
+   \{y\in\R^s:y_i\le F_i(\pi)\ (1\le i\le s)
+                                      \text{ for some }\pi\in Q\}
+\]
+is closed by compactness and convex by
+concavity. It excludes $a\mathbf1$. Strict
+separation gives a linear functional with
+nonnegative coefficients, since the set is
+closed under coordinate decreases. Normalize
+the coefficients to sum to one. The corresponding
+convex combination of the functions is
+uniformly less than $a$. By iterating the
+assumed property one member of the family
+is bounded above by this combination. The
+left side is therefore less than $a$.
+\end{proof}
+
+The infinite-place application uses interpolation
+of positive metrics by matrix exponentials.
+For the finite-place application, the integer
+points alone need not admit the required
+interpolation. We now construct it and show
+that it gives the original integral answers.
+
+\Needspace{8\baselineskip}
+\ntitle{Real exponents at a finite place}\label{sec:apartment}
+
+Fix a finite place. In this section abbreviate
+$\nkord_v$ by $\nkord$. Choose a basis matrix
+$C$ with columns $u_i$ in $H_v$ and a vector
+$x\in\R^d$. Use the order
+\begin{equation}\label{eq:alpha}
+           \alpha\Big(\sum_i t_i u_i\Big)
+                       =\min_i\big(\nkord(t_i)+x_i\big).
+\end{equation}
+We consider all orders of this form. For
+integral $x$, the set of vectors of nonnegative
+order is the lattice with basis
+$\nkpi^{-x_i}u_i$. Conversely every lattice
+gives this order with $x=0$ in a lattice basis.
+
+On exterior powers use the wedge basis with
+weights $x(J)=\sum_{j\in J}x_j$. In particular
+the orders of the coordinate volume element
+and of the wedge of $B_I$ are
+\begin{equation}\label{eq:extend}
+  b(\alpha)=\sum_i x_i-\nkord\det C,\qquad
+  c_I(\alpha)=\min_{|J|=|I|}
+                   \big(\nkord\det(C^{-1}B_I)_J+x(J)\big).
+\end{equation}
+They extend the lattice formulas. These exterior
+orders depend only on \eqref{eq:alpha}. Indeed
+if a second basis with weights $y_j$ gives
+the same order and its coordinate matrix in
+the first basis is $T$, then
+$\nkord T_{ij}+x_i\ge y_j$ for every $i,j$.
+Expansion of minors gives the corresponding
+inequalities for the wedge bases. The reverse
+change gives the opposite comparison.
+
+\begin{lemma}\label{lem:common}
+Any two orders of the form \eqref{eq:alpha}
+can be written using the same basis.
+\end{lemma}
+
+\begin{proof}
+Let $T$ now be the matrix of the second
+basis in the first, the orders having weights
+$x,y$ in their respective bases. Choose a
+nonzero entry $T_{ij}$ minimizing
+$\nkord T_{ij}+x_i-y_j$.
+
+Replace $u_i$ in the first basis by the $j$th
+vector of the second divided by $T_{ij}$.
+This adds multiples of the other $u_k$ with
+$\nkord(T_{kj}/T_{ij})+x_k\ge x_i$. The change
+and its inverse therefore preserve the first
+order with the same weights. In the second
+basis subtract $T_{il}/T_{ij}$ times vector
+$j$ from each vector $l\ne j$. This too
+preserves the indicated order, since
+$\nkord(T_{il}/T_{ij})+y_j\ge y_l$.
+The two pivot vectors are now proportional
+and the remaining vectors are in the same
+complementary span. Induct there, rescaling
+the pivot to use the same vector in both
+bases and adjusting its weight accordingly.
+\end{proof}
+
+Interpolate the two weight vectors linearly
+in this common basis. Then $b$ is affine
+and \emph{every} $c_I$ is concave along the
+interpolation, by \eqref{eq:extend}. Only
+existence of such an interpolation is needed.
+
+\Needspace{8\baselineskip}
+\ntitle{The rounding identity}\label{sec:rounding}
+
+For $\alpha$ as above and arbitrary rewards put
+\[
+  M_g^*(\alpha,z)=\max_{I\in\nkI_g}
+                                   \big(z(I)-c_I(\alpha)\big).
+\]
+For integral data this is exactly the length
+in \eqref{eq:prime}. To see this and keep track
+of rounding, form the matrix $[C\ B_g]$ and
+give its first columns rewards $x_i$ and its
+remaining columns rewards $z_a$. Then
+\begin{equation}\label{eq:join}
+  b(\alpha)+M_g^*(\alpha,z)
+      =\max_T\{\text{reward of }T-\nkord\det T\},
+\end{equation}
+where $T$ runs over its square bases.
+For a choice $I$ from the atom, the omitted
+basis columns form $J$ in \eqref{eq:extend}.
+Expansion in the $C$ coordinates proves
+\eqref{eq:join}. With integral exponents,
+the right side is the log volume gain of
+$\Lambda+M_g(z)$ by maximal minors. Subtract
+$b(\Lambda)$ to obtain the length.
+
+\begin{lemma}\label{lem:round}
+Replace every entry of $x,z$ by its floor
+after adding the same uniform $t\in[0,1)$.
+Denote the results by $x^t,z^t$ and the
+corresponding order in the given basis by
+$\alpha^t$. Each of
+\[
+          b(\alpha^t),\quad c_I(\alpha^t),\quad
+                          M_g^*(\alpha^t,z^t)
+\]
+has expectation equal to its unrounded value.
+Ordering inequalities among the rewards are
+preserved.
+\end{lemma}
+
+\begin{proof}
+Consider a full row rank matrix with column
+rewards $y_j$ and a basis maximizing reward
+minus determinant order. If a column $j$ has
+a nonzero coefficient $a_{ij}$ in row $i$
+of its expression in the chosen basis, then
+\[
+                 y_j-y_i\le\nkord a_{ij},
+\]
+where $i$ denotes the corresponding basis
+column. This is the single exchange inequality.
+These inequalities suffice for optimality.
+For any other basis expand the determinant of
+its coordinate matrix in the chosen basis.
+Each nonzero term has order at least the
+difference of the total rewards. The valuation
+of the sum satisfies the same bound.
+
+All the right sides are integers. The
+inequalities therefore persist after common
+rounding, and the same basis remains optimal.
+The objective on this basis has unchanged
+expectation. Apply this argument to
+\eqref{eq:join}, using linearity for $b$.
+For $c_I$, apply it to the transpose of
+$C^{-1}B_I$ with rewards $-x_j$. Rounding
+$x_j$ and changing sign gives a common
+rounding of $-x_j$ using $1-t$, outside a
+finite set of $t$. This proves all assertions.
+\end{proof}
+
+This is the exchange argument of \nishift{},
+Section~2, applied also to the auxiliary lattice
+basis. Rounding just the column rewards while
+holding arbitrary real lattice exponents fixed
+would not give the integer right sides used
+in the proof.
+
+\Needspace{8\baselineskip}
+\ntitle{Convexity and the prime dual}\label{sec:convex}
+
+For the moment use infima for all lattice
+minima. Write $\nkS$ for the compact polytope
+of all subdivisions satisfying \eqref{eq:ss}
+and $\sum\pi_{gI}|I|=d$, without the dominance
+condition. It is nonempty by the path
+construction. Put
+\[
+  D_v(z)=\inf_\alpha
+             \left(b(\alpha)+\sum_g\mu_g M_g^*(\alpha,z)\right).
+\]
+We claim
+\begin{equation}\label{eq:support}
+             D_v(z)=\max_{\pi\in\nkS}
+                               \big(m(\pi)\cdot z-L_v(\pi)\big).
+\end{equation}
+
+Indeed the expression being minimized is the
+maximum over all subdivisions, with just the
+atom sums prescribed, of
+\[
+              b(\alpha)+m(\pi)\cdot z
+                             -\sum_{g,I}\pi_{gI}c_I(\alpha).
+\]
+This is affine in the subdivision, and has the
+interpolation property of Lemma~\ref{lem:minimax}
+by Lemma~\ref{lem:common}. Exchange the
+infimum and maximum. At fixed $\pi$ the
+infimum over real exponents equals the infimum
+over lattices by Lemma~\ref{lem:round}.
+If $\sum\pi_{gI}|I|\ne d$, homotheties give
+$-\infty$. At equality the infimum is finite
+exactly under \eqref{eq:ss}, and then equals
+the expression in \eqref{eq:support}.
+
+For clarity, the unboundedness when
+\eqref{eq:ss} fails follows by enlarging a
+violating $K$-subspace $S$ in a basis adapted
+to it. Use weights $N$ on $S$ and zero on the
+other vectors. Then $c_I$ grows as
+$N\dim(U_I\cap S)+O(1)$ by \eqref{eq:extend},
+since the rank after projection modulo $S$
+is $|I|-\dim(U_I\cap S)$. The gain $b$ grows
+as $N\dim S+O(1)$. Finiteness and attainment
+under \eqref{eq:ss} follow from \common{},
+Theorem~9.
+
+Formula \eqref{eq:support} gives a finite
+convex function of $z$. For integral $z$,
+rounding the exponents leaves the rewards
+unchanged and proves equality with the lattice
+infimum \eqref{eq:prime}. For real $z$,
+Lemma~\ref{lem:round} gives
+\[
+          D_v(z)\ge\int_0^1 D_v(z^t)\,dt .
+\]
+Convexity gives the reverse inequality because
+$\int_0^1 z^t\,dt=z$. Thus $D_v=\Delta_v$,
+with exactly the extension in \eqref{eq:round}.
+
+\begin{proof}[Proof of \eqref{eq:dual}]
+The function $L_v(\pi)$ is lower semicontinuous
+and convex on $\nkS$, being a supremum of
+linear functions plus constants. Consider
+the closed convex set of pairs
+\[
+  \left(m(\pi)-y,\ a\right),\qquad
+       \pi\in\nkS,\quad y\in\nkO^\vee,\quad a\ge L_v(\pi).
+\]
+Here $\nkO^\vee$ is the dual cone used in
+Section~\ref{sec:recombine}. Closedness
+follows by extracting a convergent subsequence
+of subdivisions. At $w$ the lower boundary
+of the set is exactly the right side of
+\eqref{eq:dual}, with $+\infty$ off its
+projection. The projection is closed by the
+same compactness argument.
+
+Every admissible $\pi$ gives the upper bound
+$P_v(w)\le L_v(\pi)$ by \eqref{eq:support}.
+If the projection contains $w$, separate
+$(w,a_0)$ strictly from the set for any $a_0$
+below the boundary. The coefficient on the
+last coordinate must be negative for a
+functional larger at that point. It is
+nonpositive by upward closure and cannot
+vanish since the projection contains $w$.
+Normalize it to $-1$. The first coefficient
+vector $z$ belongs to $\nkO$ since one can
+subtract any $y\in\nkO^\vee$ from the first
+coordinate of the set. Thus
+\[
+              w\cdot z-a_0>
+                    \max_{\pi\in\nkS}(m(\pi)\cdot z-L_v(\pi))
+                         =\Delta_v(z).
+\]
+
+If $w$ is outside the projection, separation
+from that projection gives an ordered $z$
+with $w\cdot z>\max_{\nkS}m(\pi)\cdot z$.
+Multiply it by arbitrarily large positive
+constants. Since $L_v$ has a finite lower
+bound on $\nkS$, this gives $P_v(w)=+\infty$.
+This proves \eqref{eq:dual} in all cases.
+In taking the supremum \eqref{eq:P}, integral
+rewards suffice by \eqref{eq:round}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A finite optimality certificate}\label{sec:certificate}
+
+The local formulas give an exact way of
+recognizing the optimum. For integral $z$ and
+a lattice $\Lambda$, write $\alpha$ for its
+order. A subdivision certifies the pair if
+it satisfies the following tests.
+\begin{enumerate}
+\item It belongs to $\nkP(w)$ and
+      $(m(\pi)-w)\cdot z=0$.
+\item In every atom all $I$ of positive mass
+      attain $M_g^*(\alpha,z)$.
+\item Replace every selected $U_I$ by the
+      image of $U_{I,v}\cap\Lambda$ in
+      $\Lambda/\nkpi\Lambda$. The dimension
+      test \eqref{eq:ss} holds for these
+      subspaces over the residue field.
+\end{enumerate}
+In the third test $U_{I,v}=U_I\otimes_K K_v$.
+It is essential to take the intersection lattice
+before reduction. The original columns alone
+may lose rank in reduction.
+
+\begin{proposition}\label{prop:certificate}
+Suppose $z\in\nkO$ is integral. A pair
+$(z,\Lambda)$ attains the supremum in
+\eqref{eq:P} and the lattice minimum in
+\eqref{eq:prime} if and only if a certificate
+exists. In that case every minimizing
+subdivision in \eqref{eq:dual} certifies it.
+\end{proposition}
+
+\begin{proof}
+The residue test implies \eqref{eq:ss} over
+$K$ by reduction of any subspace, or by
+\common{}, Section~8. Among subdivisions
+in $\nkQ(w)$ it says exactly that $\Lambda$
+attains $L_v(\pi)$, by the local minimum
+criterion of \common{}, Theorem~9. For
+any admissible $\pi$ we have
+\begin{align*}
+  w\cdot z-b(\Lambda)-\sum_g\mu_g M_g^*(\alpha,z)
+    &\le m(\pi)\cdot z-b(\Lambda)
+             -\sum_{g,I}\pi_{gI}(z(I)-c_I(\Lambda))\\
+    &\le L_v(\pi).
+\end{align*}
+The first two tests give equality in the
+first inequality, and are necessary for it
+since the two discarded differences are
+nonnegative. The third gives equality in
+the second. The conclusion follows from
+\eqref{eq:dual}, including the assertion for
+every optimal subdivision.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Finitely many witnesses for varying masses}\label{sec:finite}
+
+We prove the remaining attainment statements
+and the uniform assertion of Theorem~\ref{th:prime}.
+The method is a finite-dimensional version of
+the argument of \shiftuni{}, Section~2.
+It is useful that \emph{both} the desired
+frequencies and the atom masses may vary.
+
+\begin{lemma}\label{lem:finite}
+Let $C$ be a polyhedral cone generated by
+finitely many rational vectors. Suppose a
+nonempty family of linear forms with integer
+coefficients has finite supremum at every
+point of $C$. Its supremum is the maximum of
+finitely many members, simultaneously on $C$.
+\end{lemma}
+
+\begin{proof}
+Use integral generators by clearing denominators.
+The vector of the values of any form on these
+generators has integer entries bounded above
+coordinatewise, uniformly over the family.
+Subtract these vectors from one common integral
+upper bound. Among the resulting nonnegative
+integer vectors there are only finitely many
+minimal ones in the coordinate order.
+
+Indeed every infinite sequence admits an
+infinite subsequence nondecreasing in the first
+coordinate, and one can repeat for the other
+coordinates. Every element dominates a minimal
+one by descent on the sum of its entries.
+The selected forms therefore dominate all the
+others on the cone.
+\end{proof}
+
+In the following applications homogenize with
+a variable $b_0\ge0$. At $b_0=1$ the original
+problems are recovered. Give the identity
+output weight $b_0$ and use the cone
+\begin{equation}\label{eq:cone}
+ \pi\ge0,\quad\sum_{g,I}\pi_{gI}|I|=b_0 d,\quad
+      \sum_{g,I}\pi_{gI}\dim(U_I\cap S)\le b_0\dim S
+                                  \quad(S\subseteq H).
+\end{equation}
+This is a rational polyhedral cone by the
+finite dimension lists. With $b_0=0$ only
+empty sets can have positive weight.
+
+First apply Lemma~\ref{lem:finite} to
+$\sum\pi_{gI}c_I(\Lambda)-b_0 b(\Lambda)$
+on \eqref{eq:cone}. The supremum is finite
+by the local result for $b_0>0$ after division
+by $b_0$, and is zero for $b_0=0$. Thus
+one finite list of lattices computes $L_v(\pi)$
+for every admissible subdivision with arbitrary
+masses. In particular $L_v$ is continuous
+and piecewise linear there.
+
+Next project the cone onto the coordinates
+$(b_0,\mu)$, where $\mu_g=\sum_I\pi_{gI}$.
+For fixed integral $z$ apply the lemma to
+\[
+             -b_0 b(\Lambda)-\sum_g\mu_g M_g^*(\alpha,z).
+\]
+Its supremum is finite by \eqref{eq:support}
+and scaling for positive $b_0$. The argument
+also allows zero atom masses by omission.
+At $b_0=0$ the forms are bounded above by
+zero because the empty set is available.
+This proves lattice attainment in
+\eqref{eq:prime} for all the indicated masses,
+including irrational ones.
+
+Finally adjoin $w\ge0$ to \eqref{eq:cone},
+requiring \eqref{eq:dom} for all ordered
+rewards, then project onto $(b_0,\mu,w)$.
+All projections used here are rational
+polyhedral cones by elimination of variables.
+Apply the lemma to
+\begin{equation}\label{eq:joint}
+       w\cdot z-b_0 b(\Lambda)-\sum_g\mu_g M_g^*(\alpha,z)
+\end{equation}
+over \emph{all} ordered integral $z$ and all
+lattices. Again \eqref{eq:dual} gives finiteness
+for positive $b_0$, and at zero $w$ must
+vanish. A finite list of pairs $(z,\Lambda)$
+therefore attains the supremum for all
+feasible parameters. The coefficients in
+\eqref{eq:joint} are integers. This proves
+integral attainment even for real prescribed
+frequencies.
+
+\paragraph{Almost all places.}
+One fixed finite set contains the support of
+$L_v(\pi)$ for \emph{every} subdivision in
+\eqref{eq:cone} at $b_0=1$. Indeed the cone
+is generated by finitely many rays. For a
+generator with $b_0>0$ normalize and use
+\common{}, Corollary~10, on its diagram.
+Outside finitely many places the coordinate
+lattice is minimizing and the minimum is
+zero. These assertions are preserved by
+nonnegative linear combinations, since the
+same lattice attains all the suprema. The
+generators at $b_0=0$ have zero value on
+every lattice. By \eqref{eq:dual} the same
+support bound holds for $P_v(w)$. We may
+include in the finite set any places where
+some vector has a denominator.
+
+\Needspace{8\baselineskip}
+\ntitle{One bound on all successive gaps}\label{sec:uniform}
+
+Fix a path and use its greedy frequencies $w$.
+For any $\pi\in\nkS$ and any $y$ nonincreasing
+along this path, \eqref{eq:prefix} gives
+$m(\pi)\cdot y\le w\cdot y$. Thus
+\eqref{eq:support} gives
+\[
+     \Delta_v(z+y)\le \Delta_v(z)+w\cdot y .
+\]
+An ordered maximizer $z$ in \eqref{eq:P}
+therefore remains one on adding such a $y$.
+
+Use the finite lists of pairs in
+Section~\ref{sec:finite} at the finitely many
+exceptional places. Elsewhere $z=0$ suffices
+by \eqref{eq:support}. Take a bound on all
+absolute differences of two entries of all
+the listed reward vectors, taking zero for
+an empty list of differences. Any reward
+vector with that much gap at every step
+of the path differs from a listed maximizer
+by a vector $y$ as above. There are finitely
+many partial orders on the labelled entries,
+so the bound may even be made independent
+of the order. The assertion for every greedy
+subdivision follows from
+Proposition~\ref{prop:constant} and
+\eqref{eq:dual}. This completes the proof
+of Theorem~\ref{th:prime}.
+
+\paragraph{Finding a bound by finite certificates.}
+There is a terminating procedure if the vectors
+are given by exact number field arithmetic.
+One can compute \eqref{eq:cone} by listing
+possible dimensions of a subspace and its
+intersections with the $U_I$ over an algebraic
+closure. Work in each Grassmannian chart and
+express ranks by vanishing of minors and
+nonvanishing of at least one minor of the
+required size. Nonvanishing can be expressed
+by adjoining an inverse. Polynomial ideal
+membership decides whether the equations
+have a common zero over the closure, by
+the Nullstellensatz. The cone is unchanged
+by this extension, by \common{}, Lemma~6,
+applied at each set of weights.
+
+After clearing denominators in the identities
+expressing one for all impossible lists, exclude
+the primes dividing those denominators and
+those where a fixed independent column list
+is nonintegral or fails to have full rank in
+reduction. Each of the latter exclusions uses
+only the entries and one nonzero maximal minor.
+At all other places the coordinates give
+$c_I=0$ and the reduction passes
+\eqref{eq:ss} simultaneously for every weight
+in the cone. This gives a computable set of
+possibly exceptional places.
+
+At each remaining place enumerate ordered
+integer reward vectors and lattices. Basis
+matrices over $K$ suffice, by density in the
+completion and openness of the set of matrices
+giving a fixed lattice. For each pair the
+tests of Section~\ref{sec:certificate} impose
+only rational linear conditions on
+$(\pi,\mu,w)$, with the finite residue
+subspaces enumerated in the last test. Project
+onto $(\mu,w)$ and stop as soon as the union
+of these polyhedra covers the feasible set
+at $b_0=1$. Coverage is decidable by linear
+inequalities. The finite list just proved to
+exist and Proposition~\ref{prop:certificate}
+guarantee termination. This is an existence
+argument for an algorithm. Its lists need
+not be small.
+
+\paragraph{Extension of the ground field.}
+All feasible subdivisions remain the same
+under finite extension by \common{}, Lemma~6,
+and so do the ranks \eqref{eq:R}, as they
+are the maximal possible prefix counts
+by Sections~\ref{sec:rank}--\ref{sec:recombine}
+using an order putting the specified subset
+first. At a place above $v$ of ramification
+index $e$, $L_v(\pi)$ and $P_v(w)$ in integer
+valuation units multiply by $e$, by
+\common{}, Theorem~2, and \eqref{eq:dual}.
+The local factor $\gamma_v$ is divided by $e$.
+Equivalently \eqref{eq:support} multiplies
+by $e$ when rewards also multiply by $e$.
+The weighted sum $\nkPp(w)$ is unchanged.
+The same is true of $C(\pi)$ and the value
+in \eqref{eq:dualreal}, again by the local
+product and extension theorem of \common{}.
+
+\Needspace{8\baselineskip}
+\ntitle{The real optimization}\label{sec:archproof}
+
+\begin{proof}[Proof of Theorem~\ref{th:infty}]
+Let $\pi$ vary over the compact convex set
+of all subdivisions with fixed masses, before
+any other constraint. The finite entropy
+identity turns the expression minimized in
+\eqref{eq:real} into the maximum over $\pi$ of
+\begin{equation}\label{eq:jointarch}
+ \tfrac12\Big(\sum_{g,I}\pi_{gI}\log D_I(X)-\log D(X)\Big)
+                 +(m(\pi)-w)\cdot z+\tfrac12 H_\mu(\pi).
+\end{equation}
+
+Indeed for real numbers $y_i$, the maximum
+of $\sum_i p_i(y_i-\log p_i)$ over probability
+vectors is $\log\sum_i e^{y_i}$, attained at
+probabilities proportional to $e^{y_i}$.
+This follows from concavity of the logarithm.
+Apply it separately at each atom.
+
+The expression \eqref{eq:jointarch} is
+continuous and concave in $\pi$. Between
+two choices of $z$ use linear interpolation.
+Between two choices of metric at a place use
+$X(t)=X(0)^{1/2}\exp(tZ)X(0)^{1/2}$ with
+$Z$ Hermitian or real symmetric as appropriate,
+chosen to give the other metric at $t=1$.
+The log determinant of $X(t)$ is affine.
+For every $I$ the log determinant of
+$B_I^*X(t)B_I$ is convex. Diagonalizing $Z$
+and using Cauchy--Binet gives the logarithm
+of a sum of exponentials with positive
+coefficients after omission of zero terms.
+Its second derivative is a variance.
+
+Thus Lemma~\ref{lem:minimax} exchanges the
+infimum in $(X,z)$ with the maximum. The
+infimum over the cone gives zero under
+\eqref{eq:dom} and $-\infty$ otherwise.
+This already imposes the correct total
+dimension. By \common{}, Lemmas~6 and~11,
+the remaining infimum over metrics is finite
+exactly under \eqref{eq:ss}, and is then
+$C(\pi)$ for the determinant part.
+This proves \eqref{eq:dualreal}. Insert
+$\nkh(\pi)$ and subtract $\nkPp(w)$ to get
+\eqref{eq:global}. Nonnegativity follows
+from the arithmetic inequality of \common{},
+Theorem~1, from entropy and from
+\eqref{eq:dual}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:path}]
+Proposition~\ref{prop:constant} fixes the
+local costs. In each atom the entropy of the
+joint decisions is at most the sum of their
+binary entropies, by the entropy chain rule.
+Equality is achieved by independent decisions,
+allowed by Section~\ref{sec:recombine}.
+Substitute in \eqref{eq:global}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Zero, strict improvement and refinement}\label{sec:zero}
+
+\begin{corollary}\label{cor:zero}
+For feasible $w$ the difference
+$\nkAp(w)-\nkPp(w)$ is zero exactly under
+the following two conditions.
+\begin{enumerate}
+\item There is only one admissible subdivision,
+      and it uses just one set in each atom.
+\item Its spaces admit a complete flag of
+      equality in \eqref{eq:ss}.
+\end{enumerate}
+For a path the difference after subtracting
+the binary entropy term in \eqref{eq:path}
+is zero exactly when any one admissible
+subdivision admits such a flag.
+\end{corollary}
+
+\begin{proof}
+Equality in \eqref{eq:global} forces entropy
+zero for every admissible law. Thus every law
+is concentrated at each atom and there cannot
+be two different ones, by convexity. For a
+unique law the final sum in \eqref{eq:global}
+vanishes. Apply \common{}, Theorem~1, since
+each injection uses just one copy and the
+output is the identity. For a path apply
+the same argument to \eqref{eq:path}.
+\end{proof}
+
+There is also a quantitative statement. Given
+an admissible $\pi$, form the finite list
+\[
+           k-\sum_{g,I}\pi_{gI}k_{gI},\qquad
+           0\le k\le d,\qquad 0\le k_{gI}\le |I|
+\]
+with integer indices. Let $\delta$ be its
+least positive member. If no complete flag
+of equality exists for this $\pi$, then
+\[
+               \nkAp(w)-\nkPp(w)>
+                         \tfrac12 H_\mu(\pi)+\tfrac12\delta\log2.
+\]
+Indeed the exceptional two-copy equality of
+\common{}, Theorem~1, cannot occur here.
+This uses the chosen subdivision only on
+the right. One can take it to maximize entropy.
+
+\paragraph{A common choice at all primes.}
+The minimum of $\sum_{v\nmid\infty}
+n_v\gamma_v L_v(\pi)$ on $\nkQ(w)$ is attained
+by Section~\ref{sec:finite}. It equals
+$\nkPp(w)$ exactly when the individual
+minimizer sets have a common point.
+
+\Needspace{8\baselineskip}
+\ntitle{Removing the entropy by subdivision}\label{sec:refine}
+
+For greedy frequencies, the global cost
+$\nkh$ has a direct interpretation under
+refinement. Split each atom of mass $\mu_g$
+into a list of subatoms of positive masses
+summing to $\mu_g$, with the very same entries
+in each. Replace each step of the old path
+by its occurrences on the subatoms in order,
+keeping them consecutive. Use this new path
+with any partial order it extends. In
+particular, subdividing intervals this way
+works for the column orders of \nishift{}.
+
+\begin{proposition}\label{prop:refine}
+The new greedy frequencies add to the old ones
+on each entry. Every local optimal loss $P_v$
+and the global cost $\nkh$ of a greedy
+subdivision are unchanged. The real determinant
+value $\nkAp$ cannot increase. One finite
+refinement makes
+\[
+                    \nkAp=\nkPp+\nkh ,
+\]
+and the equality persists under further
+refinements of the stated kind.
+\end{proposition}
+
+\begin{proof}
+At the boundaries between old entries the
+function of $S$ in \eqref{eq:R} is unchanged.
+The frequency assertion follows by taking
+differences. Merging the masses of equal
+selected subsets in the new atoms gives a
+subdivision for the old path with the old
+frequencies, still satisfying \eqref{eq:ss}.
+This operation leaves the selected determinant
+expressions unchanged. Proposition~\ref{prop:constant}
+and Theorem~\ref{th:prime} prove the assertions
+on costs. The entropy term cannot increase
+under the refinement by concavity of
+$\nkent$.
+
+In the notation of Section~\ref{sec:decision},
+let $t$ be the mass so far processed for
+the moving entry $a$, with $0\le t\le\mu_b$.
+The new rank at this point is exactly
+\begin{equation}\label{eq:t}
+           \min\big(R(P_-)+t,\ R(P_+)\big).
+\end{equation}
+Indeed, for each $S$ the trial value is
+$F_{P_-}(S)+t$ or $F_{P_+}(S)$ according
+as $v_a$ lies outside or inside $V_b+S$.
+
+This gives the lower bound. Testing $W_-$
+and $W_+$ gives the two upper bounds,
+since the trial at $W_-$ can increase by
+at most $t$ and that at $W_+$ is at most
+its final value. Now view the atom as
+an interval of length $\mu_b$ and insert
+all the breakpoints $w_a$ for $a\in A_b$.
+Do this in every atom. Each new frequency
+is zero or the whole subatom mass by
+\eqref{eq:t}. The entropy in \eqref{eq:path}
+vanishes and stays zero.
+\end{proof}
+
+Thus the excess over the two arithmetic
+terms in \eqref{eq:path} measures precisely
+the ambiguity of the decisions within the
+chosen atoms. The cost left after this
+refinement can still be positive, as in
+the first example of Section~\ref{sec:infty}.
+
+\Needspace{8\baselineskip}
+\ntitle{A bound using only the column totals}\label{sec:columns}
+
+In the setting of \nishift{} over $\Q$ write
+$B=[v_1\ \cdots\ v_q]$ for the scalar matrix.
+Different occurrences of a column $j$ carry
+the same vector $v_j$. Suppose each column
+has its own chain of entries, with no order
+between different columns. Thus the total
+$s_j$ of $w$ on column $j$ is also the total
+of $m(\pi)$ there for any $\pi\in\nkQ(w)$.
+This follows from \eqref{eq:dom} by testing
+both signs of a constant on that column.
+For any admissible $\pi$,
+\begin{align}
+ 2\nkPp(w)
+   &\le \inf_{X>0}\left(\sum_{g,I}\pi_{gI}
+               \log\det(B_I^* X B_I)-\log\det X\right)
+                    -2\nkh(\pi)                                   \label{eq:col1}\\
+   &\le \inf_{X>0}\left(\sum_{s_j>0}s_j\log(v_j^*Xv_j)
+                            -\log\det X\right)-2\nkh(\pi).           \label{eq:col2}
+\end{align}
+The first inequality is an equality on every
+path. In general it is an equality precisely
+for a common prime minimizer.
+
+These statements follow directly from the
+definition of $\nkh$, Theorem~\ref{th:prime}
+and Hadamard's inequality. In particular
+\eqref{eq:col1} extends the selected upper
+bound of \common{}, Corollary~19, and gives
+its exact equality criterion. The infimum
+before subtraction in \eqref{eq:col2} is
+$R_\infty(B,s)$ in \nimax{}. In fact
+\[
+  R_\infty(B,s)=
+      \inf_{x_j>0}\left(\log\det(B\diag(x)B^*)
+                              -\sum_j s_j\log x_j\right)
+                    +\sum_j s_j\log s_j ,
+\]
+by \common{}, Section~25. The requisite
+basis inequalities for $s$ follow by
+counting selected columns in the span of
+any subset of columns and using
+\eqref{eq:ss}.
+
+A consequence valid for every ordered list
+with these column totals is
+\begin{equation}\label{eq:strict}
+  2\nkPp(w)\le R_\infty(B,s)-
+                       2\max_{\pi\in\nkQ(w)}\nkh(\pi).
+\end{equation}
+The maximum exists because $C$ is an infimum
+of continuous linear functions, and the finite
+contributions are continuous with common finite
+support. A single admissible diagram without
+a complete flag of equality forces strict
+improvement. Keeping the separate determinants
+in \eqref{eq:col1} can be stronger still.
+
+\Needspace{8\baselineskip}
+\ntitle{A finite realization on the same vectors}\label{sec:simplex}
+
+We give a class where \eqref{eq:prime} computes
+an ordinary finite determinant maximum with
+no limiting procedure. Let $r\ge2$ and let
+$E$ have basis $e_1,\ldots,e_r$ with the
+additional vector $e_{r+1}=\sum_i e_i$.
+Divide the columns of a spanning matrix $B$
+into $r+1$ groups. For each column $j$ in
+group $i$, take a basis of the integral
+coefficient space starting with $e_i$,
+unimodular over $\Z$. Tensor $v_j$ with every
+member of this basis, giving $r$ columns
+in $H\otimes E$.
+
+Give the first column integer reward $x_j$,
+and all its other columns the common integer
+reward $y_j\le x_j$. Form two atoms per group
+of masses $1/r$ and $(r-1)/r$, containing the
+same list of vectors at rewards $x_j$ and
+$y_j$, respectively. These are precisely
+two ordered entries per column.
+
+\begin{proposition}\label{prop:simplex}
+The maximum of total reward minus determinant
+order over bases of the tensor columns, divided
+by $r$, equals $\Delta_v(x,y)$. This holds
+at every finite place and for real rewards.
+The corresponding maximum without the
+valuation penalty, divided by $r$, has
+prefix ranks \eqref{eq:R} on all initial
+sets.
+\end{proposition}
+
+\begin{proof}
+Work first with integer rewards at one place.
+Let $M_i$ and $N_i$ be the modules
+\eqref{eq:M} in the two atoms of group $i$,
+respectively. Then $N_i\subseteq M_i$.
+Put
+\[
+       D=\sum_i N_i,\qquad D_i=M_i+D,\qquad
+                   \Lambda_0=\bigcap_i D_i .
+\]
+These last modules are full lattices since
+the original columns span $H$. Write $E_0$
+for the coordinate lattice of $E$. The
+lattice generated by the rewarded columns,
+scaled by $\nkpi$ to the negative of their
+rewards, is exactly
+\[
+   \mathcal U=\sum_i M_i\otimes e_i + D\otimes E_0
+                          =\sum_i D_i\otimes e_i .
+\]
+Here a tensor with one vector denotes the
+image under tensoring with that vector.
+The first equality uses $N_i\subseteq M_i$
+to supply the whole basis at the smaller
+reward. It explains why the remaining members
+of each basis can be chosen freely.
+
+By maximal minors $b(\mathcal U)$ is the
+unscaled maximum in the statement before
+division by $r$. For any lattice $\Lambda$
+the length gained modulo $\Lambda\otimes E_0$
+is at most the sum of the lengths for the
+original atom modules, once for each high
+direction and $r-1$ times for each low atom.
+
+This gives the upper bound by $r$ times
+\eqref{eq:prime}, since the image inside
+$\Lambda\otimes E_0$ may have smaller volume.
+
+On the other hand, the map $\bigoplus_i D_i
+\to\mathcal U$ given by the $e_i$ has kernel
+\[
+      \{(-x,\ldots,-x,x): x\in\Lambda_0\}.
+\]
+The ambient coordinate sequence splits
+integrally by using the first $r$ directions.
+Multiplicativity of the determinant gives
+\[
+              b(\mathcal U)=\sum_i b(D_i)-b(\Lambda_0).
+\]
+Testing $\Lambda_0$ in \eqref{eq:prime}
+gives equality, because $D\subseteq\Lambda_0$,
+$M_i+\Lambda_0=D_i$ and all low lengths
+vanish. For real rewards apply common rounding
+to the finite maximum as in Lemma~\ref{lem:round}.
+
+For an initial set replace the modules $M_i,N_i$
+by the spans of the entries present in that
+set. The same proof with dimensions in place
+of volume gains gives precisely \eqref{eq:R}.
+For the upper bound project the actual span
+modulo $S\otimes E$, and for equality use the
+intersection of the $D_i$. Finally every
+superlevel set of ordered rewards is initial.
+The maximum without penalty follows by
+greedy basis extension through these spans.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{The six columns with determinant fourteen}\label{sec:fourteen}
+
+Take $r=2$, $d=3$ and the three pairs $P,Q,R$
+of columns of the original array of \mixedprime{},
+in order. The matrix is
+\[
+         B=[P\ Q\ R]=
+             \begin{pmatrix}
+              1&0&0& 1&-1&-2\\
+              0&1&0& 2& 2&-1\\
+              0&0&1&-1& 2&-2
+             \end{pmatrix}.
+\]
+The three first directions are the two axes
+and their diagonal. The three half cuts in
+that paper have these coordinates on one
+common pair of copies. We use the finite
+matrix after this identification.
+
+Use a path entering all six high entries first.
+Their actual matrix is
+\[
+                    L=\begin{pmatrix}P&0&R\\0&Q&R\end{pmatrix},
+                              \qquad |\det L|=14 .
+\]
+For example, the normals to the three planes
+of the pairs are $(0,0,1)$, $(-2,1,0)$ and
+$(-2,-6,5)$. The absolute determinant of these
+three normals is $14$, also obtained by
+expansion of $L$. The high columns alone are
+therefore a basis. By Proposition~\ref{prop:simplex}
+each high entry has frequency $1/2$ and each
+low entry zero. The only possible selection
+takes both columns at every high atom and
+none at the low atoms.
+
+The selected planes have independent normals.
+Use these normals as the dual coordinate basis.
+Each coordinate direction belongs to two
+planes, each of weight $1/2$. Every coordinate
+flag is tight, so $\nkh=0$. All binary entropies
+vanish too. The optimal prime losses are
+\[
+                      P_v(w)=\tfrac12\nkord_v 14
+                               \qquad(K=\Q).
+\]
+Indeed take all high rewards to be $N$ and
+low rewards zero. For large $N$ the unique
+all-high basis determines the finite maximum,
+giving this loss. No reward can give a larger
+loss since the same basis is always available.
+Consequently
+\[
+                \nkAp(w)=\nkPp(w)=\tfrac12\log14.
+\]
+Every three-column determinant of $B$ is a
+unit at seven. In this example replacing the
+selected planes by a law on ordinary bases of
+$B$ would miss the contribution at seven.
+The determinant at infinity in
+\eqref{eq:real} accounts for that contribution
+and for the one at two on the same lists.
+
+This calculation concerns the ordered values
+of the stated finite half cuts. The passage
+from the actual signed scores to these
+coordinates and the estimates at finite score
+scales are separate arguments in
+\mixedprime{}.
+
+\Needspace{8\baselineskip}
+\ntitle{Conflicting choices at different primes}\label{sec:conflict}
+
+First consider the four columns in the opening
+example. Use one atom of mass one, with all
+four entries unordered and of frequency $1/2$.
+Take columns $(1,t_j)$ over $\Q$. At each
+of $2,3,5$ prescribe two residues zero and
+one, each repeated twice. Use a different
+pairing of the indices into equal residues at
+each of the three primes. The Chinese remainder
+theorem gives, for example,
+\[
+                 (t_1,t_2,t_3,t_4)=(0,16,21,25)
+\]
+with suitable choices of the residues.
+Every law must select pairs since its expected
+size is two. At any one of the three primes
+put equal mass on the two pairs in a different
+pairing. Their determinants are units. But
+every pair is expensive at one prime, so there
+is no simultaneous minimizer. For a selected
+basis $I$ in a full atom the contribution to
+$L_v(\pi)$ is just its determinant order times
+its probability. Indeed
+$c_I(\Lambda)=\nkord_v\det B_I+b(\Lambda)$.
+
+\paragraph{Two primes and two intervals.}
+Here is an unbounded discrepancy using just
+the orders of \nishift{}. Fix any positive
+integer $h$, let $u=2^h$, $v=7^h$, and
+choose $a$ divisible by $u$ with
+$a\equiv1\bmod v^2$. In this example $v$
+denotes the integer $7^h$. Take
+\begin{equation}\label{eq:conflict}
+              B=\begin{pmatrix}
+                    1&v&0&0&0&u\\
+                    0&a&1&v&0&0\\
+                    0&u(a-1)/v&0&u&1&v
+                 \end{pmatrix}.
+\end{equation}
+There is one color with two successive atoms
+of mass $1/2$ each. Each contains the six
+columns of $B$. Each column must have total
+frequency $1/2$. Prescribe this entire frequency
+at the first entry for columns $1,4$ and at
+the second entry for the other four. Use
+only the order along each individual column.
+
+Every admissible subdivision chooses a basis
+of three at each atom, since the total
+selected mass must be three. The first
+basis contains $1,4$ with probability one
+by dominance, and the second avoids them
+both. Conversely any such laws with the
+prescribed column totals are admissible,
+since every selected span is the whole
+space. In particular any partition into two
+bases of the stated type proves feasibility.
+
+Modulo $u$ and $v$, respectively, the following
+pairs give proportional columns with unit
+multipliers.
+\[
+         \begin{array}{c|ccc}
+          u&12&34&56\\
+          v&23&45&61
+         \end{array}
+\]
+Every possible first triple contains a displayed
+pair because its third member is adjacent to
+$1$ or $4$ in this cycle. Every second triple
+contains one of $23,56$. Consequently every
+common subdivision pays at least $h\log2$
+in the sum of the two prime costs. On the other
+hand
+\[
+           \det B_{124}=\det B_{356}=u .
+\]
+This choice of the two bases attains the lower
+bound and pays zero at every odd prime.
+The bases $145,236$ have odd determinants,
+respectively $v$ and $v^2-u^2(a-1)/v$.
+Use them at two. Thus
+\begin{equation}\label{eq:diff}
+ \boxed{\quad
+   \nkPp(w)=0,\qquad
+   \min_{\pi\in\nkQ(w)}\sum_p(\log p)L_p(\pi)=h\log2 .
+ \quad}
+\end{equation}
+The size of the matrix and the number of
+intervals are fixed. The difference comes
+entirely from the two primes. This is possible
+because \eqref{eq:w} need not prescribe the
+increments on any one path.
+
+\Needspace{8\baselineskip}
+\ntitle{Dependencies and finite checks}\label{sec:checks}
+
+The rank selection in \nishift{}, Sections~3--5,
+motivates the flag in Section~\ref{sec:rank}.
+We use the identification of its ordered
+packet limit with \eqref{eq:prime} only when
+applying the results to that system.
+
+The local minimization on a fixed subdivision,
+its splitting along a tight flag, and its
+global arithmetic lower bound are from
+\common{}, as cited in the proofs. The
+subdivision can change with the prime in
+Theorem~\ref{th:prime}. Section~\ref{sec:conflict}
+shows that restricting the minimum to one
+law for all primes can give an arbitrarily
+poor answer. The ordered variational formula
+\eqref{eq:prime} is an input about the flag
+system being compared. Proposition~\ref{prop:simplex}
+proves it directly for the indicated finite
+systems. The paper does not assume that
+general signed configurations satisfy this
+formula.
+
+The accompanying script
+\texttt{ordered\_reward\_duality.py} checks
+finite instances with exact arithmetic. It
+compares path increments with admissible
+decisions, tests lattice rounding and verifies
+the two determinant examples including all
+the relevant triples. The uniform assertions
+and the passage to real weights are proved
+above independently of these checks.
+
+\end{document}
