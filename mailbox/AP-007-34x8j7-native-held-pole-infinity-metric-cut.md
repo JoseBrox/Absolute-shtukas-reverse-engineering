@@ -73,13 +73,15 @@ The normalized collision \(d=63\) and control \(d=3\) differ by exactly \(-\log2
 
 The separate unit-radius qualification above can be tightened by keeping the actual pole factors and declaring the corresponding raw box. Write \(a=s(-1)\), \(b=s(r)\) for \(r=-8\) or \(-2\), and \(g=\gcd(|a|,|b|)\). The raw graph has outputs \(U=au,\ V=b(u+dI),\ I\), with box radii \((|a|,|b|,1)\). Its primitive integral split coordinates are \(z=gu\) and \(I\): the coordinates \((U,V-bdI)\) are \((a/g,b/g)z\), with coprime integer coefficients, so a Bézout row recovers \(z\) integrally. This is a split graph in the source model, not an assumption that the old physical input image is primitive.
 
-Map the raw graph to the unit square by \((U/a,V/b)\). In its split coordinates this is \((z/g,z/g+dI)\), with denominator \(g\) and integral numerator of Smith factors \((1,gd)\). The reverse map sends \((u,v)\) to the raw triple \((au,bv,(v-u)/d)\). It fits the declared box for \(d\ge2\); in split coordinates its denominator is \(d\) and its integral numerator has the same Smith factors. If \(J\) is the common cofinal index, the two presentation inequalities now give
+Let \(L=\operatorname{lcm}(|a|,|b|)\) and \(\lambda=L/g\). Map the raw graph to the unit square by \((U/a,V/b)\), using the **actual ambient** integral numerator \((LU/a,LV/b)\) and denominator \(L\). This preserves the row-house test for every presentation because it just rescales the two output rows. In split coordinates its numerator is \(\lambda\begin{pmatrix}1&0\\1&gd\end{pmatrix}\), of Smith factors \((\lambda,\lambda gd)\). The reverse map sends \((u,v)\) to the raw triple \((au,bv,(v-u)/d)\). Its actual ambient numerator at denominator \(d\) fits the declared box; in primitive graph coordinates its Smith factors are \((1,gd)\). The split coordinates are used to compute indices only, not to infer house fit from equality on a subspace.
+
+If \(J_F,J_B\) are the respective cofinal indices, the two presentation inequalities give
 \[
- B_2\ \ge\ \operatorname{boxDeg}((|a|,|b|,1),S_{\rm raw})+J-2\log g,
+ B_2\ \ge\ \operatorname{boxDeg}((|a|,|b|,1),S_{\rm raw})+J_F-2\log L,
  \qquad
- \operatorname{boxDeg}((|a|,|b|,1),S_{\rm raw})\ \ge\ B_2+J-2\log d .
+ \operatorname{boxDeg}((|a|,|b|,1),S_{\rm raw})\ \ge\ B_2+J_B-2\log d .
 \]
-The lower ray bound \(J\ge\log(gd)\) forces equality, so that the exact declared raw-box price is
+The lower ray bounds are \(J_F\ge\log(\lambda^2gd)\) and \(J_B\ge\log(gd)\). Their sum reaches the maximum allowed by the two inequalities, so both indices attain these lower bounds and
 \[
  \operatorname{boxDeg}((|a|,|b|,1),S_{\rm raw})=B_2+\log g-\log d.
 \]
