@@ -14,7 +14,7 @@ Y = (48t−55k, 255t, 918t+1020k, 75t+100k)
 ```
 Indeed the pinned equations give t=(2X_1+X_2)/255. If the integral site means are called u,v,w,t, the remaining equations give w=51t−2v and 51u+20v=345t, whose integral solutions are u=15t+20k and v=−21t−51k. The old read matrices agree here because X_3=0. In particular every t,k shown is realized by literal old raw tags with free positions zero; these are not only quotient records.
 
-The difference of the two squared physical norms is exactly Δ=30t²: the second chart adds the real squared norm on the extra six site-three tags, with values (−5t,t,t,t,t,t). Since ℓ≡2t mod 5, uniformity of ℓ modulo any 5^h forces all five residues of t mod 5 equally. For a fixed old scalar value ℓ the smallest possible Δ is
+The difference of the two squared physical norms is exactly Δ=30t²: the second chart adds the real squared norm on the extra six site-three tags, with values (−5t,t,t,t,t,t). On a pair of records the whole bilinear change is 30tt′, of rank one. The five original unpinned site-three tags read t mod 5 and cannot be frozen by a repair, although both the old sum X_3 and pin p_3 vanish mod 5. Since ℓ≡2t mod 5, uniformity of ℓ modulo any 5^h forces all five residues of t mod 5 equally. For a fixed old scalar value ℓ the smallest possible Δ is
 ```
 30 · cent_5(3ℓ)^2,
 ```
@@ -33,6 +33,20 @@ For any required ℓ residue mod 5^h assign the corresponding t in that list, an
 The bounded-gap choice t=cent_5(3ℓ) is not additive. The precise raw correction to add two selected records and reselect is in the actual kernel direction (5,−807), with integer coefficient (t_1+t_2−t_12)/5. If an additive integral section of this same ℓ-read is required, it must send 1 to an integral record with t≡3 mod 5. The smallest possible |t| is 2, attained by (t,k)=(−2,323). Hence the best such global additive section has Δ(ℓ)=120ℓ², and none can keep metric gap uniformly bounded on the growing integer actor. This cleanly distinguishes restoring the read from restoring it as one raw additive section with the old metric.
 
 There is a different sharp obstruction if another entire edge value must stay literal. For a fixed primitive row A t+B k, movement within its integer fiber is along (B,−A), giving a step 807B−5A of ℓ. Thus the original exact values Y_0, Y_1, Y_2 each freeze ℓ mod 5 (their reduced k-coefficients are −55,0,10), but Y_3 does not. For example Y_3=0 gives (t,k)=(4u,−3u) and ℓ=3213u. With q=5^h, the centered uniform u-box attains the exact minimal mean squared gap 40(q²−1), rather than 60. The same coefficient cost is a lower bound for any integer lift because the unit factor 3213 fixes u mod q; every centered residue gives its shortest lift. Conditional uniformity over a fixed old finite uniform tape also requires enough atoms at five; merely keeping the physical record available does not change the cardinality of that tape.
+
+## Sharp cost of one section compatible with every raw depth
+
+A third condition is weaker than additivity but stronger than choosing each cap's representative separately: one integer section ℓ↦(t,k) is required to send congruence mod 5^h of the scalar into congruence mod 5^h of the whole original raw record, for every h. The raw tags detect t and k integrally (for k use a Bezout combination of the two upper unpinned means after removing their t contributions), so this is exactly congruence of both parameters at that same depth.
+
+For distinct ℓ,ℓ′ let r=ord₅(ℓ−ℓ′). Then both t−t′ and k−k′ are divisible by 5^r; dividing the equation for ℓ−ℓ′ by 5^r shows that (t−t′)/5^r is a unit at five. Hence ord₅(t−t′)=r. In particular every such section gives uniform t mod q when the scalar is uniform mod q=5^h. The optimal mean and worst gaps are now
+```
+30(q²−1)/12,      30((q−1)/2)².
+```
+They are attained on centered scalar boxes at **every** depth by one globally defined integral section. Write ℓ in balanced base five with digits d_i∈{−2,−1,0,1,2}; take
+```
+t = Σ_i 5^i cent_5(3 d_i),        k = (ℓ−807t)/5.
+```
+The digit permutation fixes zero and takes every centered depth-h box into itself bijectively. If two inputs first differ at r, t differs there by three times the input difference modulo five. Thus k differences also vanish mod 5^r because 807·3≡1 mod 5. This proves raw compatibility, not just compatible scalar outputs. By contrast the bounded-gap selection leaves t unchanged when adding 5^h to ℓ and changes k by 5^(h−1), so it fails the same-depth test at every positive depth. This gives three different exact regimes: bounded cost for a single chosen law, quadratic growth for same-depth compatibility, and the larger 120ℓ² pointwise cost under additivity.
 
 ## Source input at five, without identifying the physical norms
 
