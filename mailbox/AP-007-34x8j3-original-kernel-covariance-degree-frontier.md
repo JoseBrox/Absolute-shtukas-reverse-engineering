@@ -50,7 +50,7 @@ since \(w>0\) implies \(u/p<1/a\); composition with the decreasing convex \(a=\v
 
 ## Stability at the constrained section
 
-For a uniform active cap, set \(a=a_d,\ u=u(a),\ m_a=F(d)\), and let \(Z_a\) be the copywise section \(y(u)\). There is an exact refinement of the j3 tangent-square certificate:
+For a uniform active **spectral** cap, set \(a=a_d,\ u=u(a),\ m_a=F(d)\), and let \(Z_a\) be the copywise section \(y(u)\). There is an exact refinement of the j3 tangent-square certificate:
 \[
  m_a P-A(I-A)
    =(A-aI)^2+\big(m_a u-1+2a\big)(A-aI)
@@ -81,3 +81,39 @@ The actual physical first kernel sees a smaller rank-one loss on each copy. Let 
 Indeed \(H\) is the orthogonal sum of \(U_\kappa\) and the four added zero-pin, zero-sum contrast directions; the component of \(u\) on them is the original contrast \(r_D/(4K_4)\) with squared contrast sum \(162\). This follows from the actual [physical Gram and contrast computation](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/54b394b5df45eea4e872cfd96fefd3cf0a4d2959/research/foundations-rebuild/print/the-degree-of-simultaneous-least-lifts.tex#L305-L407). Thus the nonzero losses in the first physical kernel are \(\gamma_{\rm phys}\lambda_i(L)\), measured on the standardized projected physical directions. The positive unattained floor there is about \(10.559\) parts per million; the unconstrained degree optimizer loses about \(21.361\). Trace-average here means over the affected directions; dividing by the full kernel dimension would instead include all the exactly unchanged directions.
 
 The finite marked conclusion is the same as in j3: with the original admissibility tests the support and Euclidean lattice stay fixed. For any fixed finite list of allowed observations and moment order, one gets the corresponding finite experiments on the actual graph using the supplied covariance. At a real optimum the weights need not be equal; rational pencil approximants on the feasible side give exact finite experiments for the approximating covariance and degrees tending to the frontier. We do not assert one experiment exact to all orders or a source-height transfer. The result quantifies a native physical restriction when the **original** kernel correlation cannot be discarded.
+
+
+## When part of the old correlation may be released
+
+The main result above keeps the original block exactly. Here instead use **j3's explicitly allowed changes** to \(L_0\), retaining both marginal laws, the literal graph and supporting lattice, and both matching means. A spectral variance-loss cap can be combined sharply with that change budget. This is not a relaxation of the finite graph tests.
+
+For fixed \(L_0\), write its positive singular values in ascending order \(\ell_1,\ldots,\ell_q\), and \(\beta_i=\varepsilon-\ell_i^2\) in descending order. Let \(D_\ell=\operatorname{diag}(\ell_i)\), \(\mathcal B_*=\operatorname{diag}(\beta_i)\), and let \(E_1,E_0\) be the active and inactive left spaces in the [j3 reduction](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/54b394b5df45eea4e872cfd96fefd3cf0a4d2959/research/foundations-rebuild/print/the-degree-of-simultaneous-least-lifts.tex#L786-L858). Here \(\mathcal B_*\) is the pencil's diagonal matrix, not the normalized full correlation map below. Use \(Q=H_b-KK^*\) and \(Z=Q^{-1}E_1(E_1^*Q^{-1}E_1)^{-1}\). Exactly as before the mean condition gives \(K^*Z=S^*Z\). This time
+\[
+  (E_1^*Q^{-1}E_1)^{-1}=A_*+\mathcal B_*,
+  \qquad A_*=Z^*(\mathsf D+\varepsilon E_0E_0^*)Z .
+\]
+The right singular rotation is only a way to express the real conditional covariance; no finite labels have been rotated. The posterior on those active unit contrasts is \((I+D_\ell(A_*+\mathcal B_*)^{-1}D_\ell)^{-1}\), with identity on inactive contrasts. Equivalently the loss on the active block is exactly \(D_\ell(A_*+\varepsilon I)^{-1}D_\ell\) by Woodbury. For \(0<d\le1\) the operator loss bound \(\le d\) is therefore exactly
+\[
+       A_*\succeq \operatorname{diag}(\ell_i^2/d-\varepsilon).
+\]
+If \(q>0\), feasibility is strict: \(d>\max_i\ell_i^2/(1+\varepsilon)\), since \(A_*<I\). Nonzero active modes exclude zero loss. If \(q=0\) the zero-loss solution is the one already supplied by j3.
+
+For each active singular value let \(a_{\beta_i}\) be the original one-copy determinant maximizer at parameter \(\beta_i\), and set \(a_i=\max(a_{\beta_i},\ell_i^2/d-\varepsilon)\). The new sharp determinant factor for fixed \(L_0\) is
+\[
+ (1+\varepsilon)^{N-q}
+       \prod_{i=1}^{q}
+           \frac{(a_i+\beta_i)(1-a_i)}{p(u(a_i))}.
+\]
+It enters exactly the previous degree formula with the actual graph index. For proof, the ascending eigenvalues \(x_i\) of \(A_*\) dominate the ascending required lower bounds. The j3 opposite-pairing inequality gives \(\det(A_*+\mathcal B_*)\le\prod_i(x_i+\beta_i)\) **without** assuming commutation. Its same-section pencil estimate bounds the corresponding denominator eigenvalue by \(u_i x_i+w(u_i)\). If the cap is inactive for the scalar branch, use the author's tangent-square bound at \(a_{\beta_i}\). Otherwise take \(u_i=u(a_i)\): the ratio \((x+\beta_i)(1-x)/(u_i x+w(u_i))\) is strictly decreasing for \(x\ge a_i\). Its derivative numerator is decreasing there and is negative at \(a_i\), by the strict right-branch sign of \((1-\beta_i-2a)p-u(a+\beta_i)(1-a)\). This yields the stated upper bound.
+
+For equality, the \(a_{\beta_i}\) themselves increase as \(\ell_i\) increases: increasing \(\beta\) decreases the derivative in \(a\) of \(\log((a+\beta)(1-a)/p)\) on the shared scalar branch, hence moves its unique maximum to the left. The two lower bounds combined in \(a_i\) thus have consistent increasing order. Place the actual one-copy sections \(y(u(a_i))\) in that order. The resulting section and its determinant-attaining covariance from j3 have the stated posterior, achieve the loss cap, and realize the product. This is an operator-loss result for general \(L_0\), not an asserted trace-average formula in the mixed noncommuting case.
+
+Finally impose the old [partial-correlation budget](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/54b394b5df45eea4e872cfd96fefd3cf0a4d2959/research/foundations-rebuild/print/the-degree-of-simultaneous-least-lifts.tex#L1102-L1177):
+\[
+ \operatorname{rank}(I-\mathcal B)\le j,\quad
+ \|I-\mathcal B\|\le\eta,\quad
+ \mathcal B=L_0/\sqrt\varepsilon,\quad 0\le\eta\le1 .
+\]
+The exact optimum takes \(N-j\) original singular values \(\sqrt\varepsilon\), and \(j\) reduced values \((1-\eta)\sqrt\varepsilon\). Substitute these in the product just proved; all zero values receive the **inactive** factor \(1+\varepsilon\), not the active limit. Indeed at least \(N-j\) singular values of \(\mathcal B\) are \(\ge1\) by its isometric fixed space; all singular values are \(\ge1-\eta\). For positive \(\ell\), reducing \(\ell\) increases \(\beta\) and weakens the scalar lower bound on \(a\), so the feasible maximum increases strictly. At zero the old strict jump remains for every fixed positive tolerance in the feasible regime. The allowed choice \(I-\eta P_j\) attains all bounds simultaneously. Thus if \(j<N\) the best possible loss still has the original positive floor; if \(j=N\) and \(\eta<1\) the new strict floor is \(\varepsilon(1-\eta)^2/(1+\varepsilon)\); full removal \(j=N,\eta=1\) attains loss zero. At a positive floor equality is still infeasible. For positive tolerances with a feasible left-hand regime and j>0 there is a strict degree-price jump at full removal; for d=0 with all modes removed, only the removal endpoint is feasible, not a finite left limit. These statements keep the complete j3 finite test list when L0 is singular; the invertible-case difference test alone does not establish those caps. The support remains the marked 75N-dimensional j3 space, not the smaller old ambient-projection support. The physical first-kernel loss is still obtained by the factor 14356/57451, unchanged by the right singular-space change.
+
+In information language, for the fixed original block the Gaussian conditional mutual information of \(t\) and \(Y'\) given \(a\) is \(-\frac12\log\det(I-L)\). Thus a per-copy **average Gaussian information** cap \(s\) obeys the same homogeneous frontier after setting \(d=1-e^{-2s}\): the latter is increasing and concave in \(s\), and the previous concave product bound and Jensen apply to the loss eigenvalues. The direct-copy optimizer attains it and its unattained floor is \(\frac12\log(1+\varepsilon)\). This is information of the supplied Gaussian model, not the Shannon entropy of one finite integral sample and not Alpöge's information point for a source residue label.
