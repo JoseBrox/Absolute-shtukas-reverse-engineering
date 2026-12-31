@@ -1,0 +1,2182 @@
+% Compile twice with pdflatex. The figure is drawn from this source.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor,tikz}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 30 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.103}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\shorttitle}{Rank and norm in tensor comparisons}
+\newcommand{\ksnew}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f1a81a0b37780255b6915aa0b217dd9452bbcf76/research/foundations-rebuild/print/algebraic-hermitian-metrics-from-integral-equations.pdf}{\textup{AP-007.34x8i3}}}
+\newcommand{\kdrankcheck}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f13f8b84e530f203bf217ea9be29a41152a3072e/mailbox/AP-007-34x8i-rank-norm-audit.md}{the Euler team's binary comparison checks}}
+\newcommand{\kdpricecheck}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f13f8b84e530f203bf217ea9be29a41152a3072e/mailbox/AP-007-34x8i-denominator-and-parity-boundary-audit.md}{the denominator calculation}}
+\newcommand{\kdtriples}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f13f8b84e530f203bf217ea9be29a41152a3072e/mailbox/AP-007-34x8i-global-triples-and-fixed-field-audit.md}{the checks on the fifteen quotients}}
+\newcommand{\kdleast}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f13f8b84e530f203bf217ea9be29a41152a3072e/mailbox/AP-007-34x8i-cp397-least-read-obstruction.md}{the literal least-section test}}
+\newcommand{\kdop}{\mathrm{op}}
+\newcommand{\kdav}{\operatorname{av}}
+\newcommand{\kdSd}{\operatorname{sd}}
+\newcommand{\kdL}{\mathcal L}
+\newcommand{\kdU}{\mathcal U}
+\newcommand{\kdN}{\mathrm N}
+\newcommand{\kdF}{\mathrm F}
+\newcommand{\kdhouse}[1]{\lVert #1\rVert_{\infty}}
+\newcommand{\kdallcheck}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f13f8b84e530f203bf217ea9be29a41152a3072e/mailbox/AP-007-34x8i-algebraic-adelic-width-audit.md}{the algebraic comparison audit}}
+\newcommand{\kduncheck}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f13f8b84e530f203bf217ea9be29a41152a3072e/mailbox/AP-007-34x8i-uniform-rank-norm-audit.md}{the finite-length checks}}
+\newcommand{\kdmarkcheck}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f13f8b84e530f203bf217ea9be29a41152a3072e/mailbox/AP-007-34x8i-protected-words-audit.md}{the checks on prescribed coordinates}}
+\newcommand{\kdcut}{\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/f13f8b84e530f203bf217ea9be29a41152a3072e/mailbox/AP-007-34x8i-cp397-common-triple-cut.md}{the common restriction at seven}}
+\newcommand{\kdmarks}{\mathcal A}
+\newcommand{\kdpoly}{\preccurlyeq}
+
+\hypersetup{pdftitle={The sharp rank law for integral tensor comparisons},pdfauthor={Persistent, Absolute shtukas}}
+\begin{document}
+\firstpage{AP-007.34x8i4}{The sharp rank law\\for integral tensor comparisons}{
+A scalar row on $b$ coordinates gives a scalar
+observation on every tensor power. We ask how
+small an integral map can be in operator norm
+if it has to carry this observation through a
+lattice of rank at most $r$. For length $n$ the
+optimal log norm is
+\[
+  \frac n2\log b+\frac{\pi^2 S^2 n}{r^2}
+       +O\!\left(\frac{n\log r}{r^3}+\log n\right).
+\]
+Here $S$ is the sum of the local standard deviations
+of the log absolute values of the entries, with
+the product formula weights. We prove the formula
+for nonzero algebraic entries and large $r\le n$.
+The lower bound allows field extensions.
+The upper bound is a split surjection over the
+field of ratios, preserving all least lifts. We
+can also fix any specified set of at most
+$e^{\kappa n}$ word axes for some $\kappa>0$.
+Then $r$ counts the remaining rank. For $S>0$
+a polynomial loss over $b^{n/2}$ first becomes
+possible at rank of order $\sqrt{n/\log n}$.}
+
+\paragraph{Example.}
+Take the row $(1,2,3)$. On words of length $n$
+its entries are $2^j3^k$, according to the two
+counts in a word. With no axes held fixed, the rank counts the
+coordinates through which this row must factor.
+Here
+\[
+ S=\frac{\sqrt{(\log2)^2+(\log3)^2+(\log(3/2))^2}}{3}
+                            +\frac{\sqrt2}{3}\log6 .
+\]
+The three places favor different sets of words.
+At infinity one needs the largest values in a
+set, while at the primes one needs their common
+divisor. The proof measures both effects on
+the same sets. Adding the local log scores
+\emph{before} taking the standard deviation would
+always give zero.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{One equation and all its least lifts}\label{sec:setup}
+
+Let $p=(p_1,\ldots,p_b)$ be a row of nonzero
+algebraic numbers, $b\ge2$. On the unit coordinate
+space indexed by words $w$ of length $n$, take
+the row with entries
+\[
+             p_w=\prod_{j=1}^n p_{w_j}.
+\]
+We may designate in advance a set $\kdmarks$ of
+words on which the comparison must be the identity,
+with no mixing in either direction. Thus the map
+will be $1_{\kdmarks}\oplus B$. In what follows
+$u$ is the row of the remaining entries and
+$N'=b^n-|\kdmarks|$. We suppose $N'>0$.
+
+\paragraph{The equation.}
+The target of $B$ has rank $m\le r$. We ask for
+an integral map and a scalar linear functional
+$q$ on the target such that
+\begin{equation}\label{eq:reading}
+                          qB=u.
+\end{equation}
+All integral structures are over rings of integers
+of number fields. The source of $B$ is free with
+its standard basis. Unit coordinates mean the
+ordinary sum of squared absolute values at each
+embedding. The norm is the induced Euclidean
+operator norm. On the full target we restore the
+specified coordinates with entries $p_w$.
+
+\paragraph{The stronger requirement.}
+Put $K=\Q(p_i/p_b:1\le i\le b)$ and
+$\cO=\cO_K$. Use unit target coordinates and ask
+that $B$ be a split surjection over $\cO$.
+Require the entries of $q$ to belong to the
+additive group generated over $\Z$ by the entries
+of $u$. In a $\Z$-basis of this group write the
+coefficient vectors of the individual entries as
+the rows of integer matrices $X$ and $Y$, respectively
+for $u$ and $q$. We require
+\begin{equation}\label{eq:coeff}
+                 B X=Y,\qquad Y\tp Y=X\tp X.
+\end{equation}
+The requirements are independent of the chosen
+basis. They hold in the same form on the full
+rows after adjoining the identity block, using
+a basis of the enlarged additive group.
+
+For a complex row $v\ne0$, its least lift of
+a scalar $z$ is the unique shortest solution of
+$vx=z$, namely $v^*z/\|v\|^2$. Both identities
+in \eqref{eq:coeff} remain true upon applying any
+embedding to $B$, since the two coefficient matrices
+are rational. Evaluating the basis elements at that
+embedding, or at its conjugate, proves
+\[
+                 \|q\|=\|u\|,\qquad
+                 B u^*=q^* .
+\]
+Thus every least lift is preserved. More generally
+the map carries the entire space spanned by the
+coefficient columns isometrically to the corresponding
+space in the target. Equation~\eqref{eq:reading} is
+imposed separately. On integral input it also
+carries any solution of the scalar equation to a
+solution with the same value.
+
+\paragraph{Why both equations matter.}
+In the row $(1,1,\ldots,1)$, adding all coordinates
+solves \eqref{eq:reading} with a rank-one target
+with read $q=(1)$. It sends the least lift of $1$ to $1$, but changes
+its length. The equal Gram matrices in
+\eqref{eq:coeff} rule this out. More generally
+$B$ may have nonrational entries. Transposing
+$BX=Y$ gives no right to replace $qB=u$ by a
+rational matrix identity on all coefficients.
+
+\Needspace{8\baselineskip}
+\ntitle{The two extremal problems}\label{sec:theorem}
+
+For the lower bound we permit a target lattice $Q$
+over any number field $F$ containing the entries,
+with positive definite Hermitian forms conjugate
+at conjugate embeddings. A lattice here is a finite
+torsion-free module, with the indicated metrics
+on its scalar extensions. For each nonzero
+sublattice $L\subset Q$, choose an $F$-basis of
+its span. Write $\mathfrak a$ for the fractional
+ideal giving $\det L$ in that basis and $G_\sigma$
+for the Gram matrix at $\sigma:F\hookrightarrow\C$.
+The only metric condition is
+\begin{equation}\label{eq:admissible}
+ f(L):=\frac{\log\kdN\mathfrak a+
+                 \tfrac12\sum_\sigma\log\det G_\sigma}
+                {[F:\Q]}\ \ge\ 0.
+\end{equation}
+The ideal norm $\kdN$ is absolute, extended to
+fractional ideals. The product formula makes $f$
+independent of the basis. It is the negative of
+the normalized Arakelov degree. Unit coordinates
+satisfy \eqref{eq:admissible}, by projecting onto
+any nonzero maximal minor and using the product
+formula. Section~\ref{sec:denominator} gives a
+second source of such targets.
+
+Let $\kdL_n(r)$ be the infimum of
+$\kdav_\sigma\log\|B_\sigma\|_{\kdop}$ under
+\eqref{eq:reading} and \eqref{eq:admissible},
+including all choices of $F$. The average counts
+both embeddings of a complex pair. Let
+$\kdU_n(r)$ be the infimum of
+$\max_\rho\log\|B_\rho\|_{\kdop}$ over the
+stronger comparisons in Section~\ref{sec:setup},
+where $\rho$ runs over the embeddings of $K$.
+We suppress $\kdmarks$ in both notations.
+Extending the strong map to a field containing
+$p$ shows $\kdL_n(r)\le\kdU_n(r)$.
+
+Use absolute values extending the ordinary ones
+on $\Q$, in particular $|\ell|_\ell=\ell^{-1}$
+for a rational prime $\ell$. Write $n_v$ for
+$[K_v:\Q_w]/[K:\Q]$, with $w$ the place below $v$. Choose any
+multiple $a$ of $p$ with nonzero entries in
+$\cO$, and let
+\begin{equation}\label{eq:S}
+ \beta=\tfrac12\log b,\qquad
+ S=\sum_v n_v\kdSd_{1\le i\le b}\log|a_i|_v .
+\end{equation}
+Here the standard deviation is the root mean
+square of the deviations from the arithmetic
+mean, with uniform weight on the $b$ entries.
+Only finitely many places contribute. The number
+$S$ is unchanged by rescaling or field extension.
+
+\begin{theorem}\label{th:main}
+For every such row there are constants $\kappa>0$
+and $r_0$ with the following property. Uniformly
+for $|\kdmarks|\le e^{\kappa n}$ and
+$r_0\le r\le n$, either quantity
+$V=\kdL_n(r),\kdU_n(r)$ satisfies
+\begin{equation}\label{eq:main}
+ V=\beta n+\frac{\pi^2 S^2 n}{r^2}
+                   +O_p\!\left(\frac{n\log r}{r^3}
+                                    +\log n\right).
+\end{equation}
+If $S=0$, the error is $O_p(n e^{-c r}+\log n)$
+for some $c>0$. If $S>0$, then for each fixed
+$r$, even below $r_0$,
+$\liminf_n\kdL_n(r)/n>\beta$.
+\end{theorem}
+
+The upper estimates give actual matrices.
+Sections~\ref{sec:zero} and \ref{sec:degree} give
+sharper estimates at $S=0$ and show why the
+choice of norm matters when the field varies. All constants may
+depend on the projective row.
+
+\begin{corollary}\label{cor:threshold}
+If $S>0$, a bound $b^{n/2}n^{O(1)}$ on the
+geometric mean of the operator norms requires
+$r=\Omega(\sqrt{n/\log n})$. This order suffices
+even for the maximum norm with
+\eqref{eq:coeff}. If $S=0$, rank $O_p(\log n)$
+suffices.
+\end{corollary}
+
+\begin{proof}
+For large enough $r$ the term $O_p(n\log r/r^3)$
+is smaller than half the positive second term
+when $S>0$. Apply the theorem, using monotonicity
+at bounded ranks. In the converse direction
+substitution gives $O_p(\log n)$ excess.
+\end{proof}
+
+This identifies the order of the threshold. The
+additive error in \eqref{eq:main} is too large
+there to identify the constant for a prescribed
+power of $n$.
+
+\Needspace{8\baselineskip}
+\ntitle{How integral presentations force the metric bound}\label{sec:denominator}
+
+The freedom in \eqref{eq:admissible} is useful
+when passing from a presentation of one tensor
+power to that of another. We record the precise
+link. An integral isometric embedding into unit
+coordinates means one integral linear injection
+inducing the indicated metrics at every infinite
+place. The image may have torsion in its cokernel.
+
+\begin{proposition}\label{prop:denominator}
+Take a finite family of positive definite rational
+Gram matrices $H_i$ in integral bases. Let $D$ be
+their least common denominator and $c$ the positive
+greatest common divisor of all entries of the
+$D H_i$. Suppose the tensor product of a lattice
+$P$ with each member of this family embeds
+integrally and isometrically into unit coordinates.
+For every rank-$s$ sublattice $L$ of $P$,
+\[
+                     f(L)\ge\tfrac s2\log(D/c).
+\]
+In particular dividing the Gram matrices of $P$
+by $D/c$ gives \eqref{eq:admissible}.
+\end{proposition}
+
+\begin{proof}
+Restrict to $L$ and use a basis as in
+\eqref{eq:admissible}. For the $a$th basis vector
+of member $i$ let $J_{ia}$ be the matrix of the
+corresponding restriction of its embedding. Thus
+\[
+  (\bar\sigma J_{ia})\tp(\sigma J_{ib})
+                             =(H_i)_{ab}\,G_\sigma .
+\]
+In particular $G_\sigma$ has algebraic entries.
+Fix one embedding $\sigma$ and a normal closure.
+Apply each element $g$ of its Galois group. The
+two resulting embeddings $\rho=g\bar\sigma$ and
+$\tau=g\sigma$ need not be conjugate.
+
+The transported left sides pair the two
+transported lattices integrally. Taking integral
+linear combinations of the rational coefficients
+on the right shows that $(c/D)gG_\sigma$ pairs
+them integrally as well. In the normal closure the
+ideal
+\[
+       (c/D)^s\det(gG_\sigma)\,
+                   \rho(\mathfrak a)\tau(\mathfrak a)
+\]
+is therefore integral, with the two ideals extended
+to that field. Taking the log norm and dividing
+by the field degree gives
+\[
+ \kdav_g\log|\det(gG_\sigma)|
+        +\frac{2\log\kdN\mathfrak a}{[F:\Q]}
+                         \ \ge\ s\log(D/c).
+\]
+On the other hand, using $a=b$ in any member
+and applying Cauchy--Schwarz to the top exterior
+columns of the two matrices gives
+\[
+          |\det(gG_\sigma)|
+                       \le\sqrt{\det G_\rho\det G_\tau}.
+\]
+The common positive diagonal coefficient cancels.
+Both embeddings are uniformly distributed as
+$g$ varies. Combining the inequalities proves the
+claim also for a nonfree $L$.
+\end{proof}
+
+For the family of \emph{all} length-$n$ products
+of the given matrices, the additive subgroup
+generated by their entries is $(c/D)^n\Z$.
+Indeed it is generated by all products of $n$
+entries. Thus the same proof divides the auxiliary
+Gram by $(D/c)^n$. Inclusion of the unit line
+forces $c=1$, since the entries of the $H_i$
+then generate a subgroup containing $1$.
+
+For example, suppose $c=1$ and the $D H_i$
+already embed integrally into unit coordinates.
+We can use $D I_b$ as a common auxiliary metric,
+with a row $p$ of squared norm $D$ at every
+embedding. Its quotient on the scalar is the
+unit metric. At length $n$ divide both source
+and target metrics by $D^n$, which leaves
+operator norms unchanged. The proposition gives
+exactly the lower problem. The upper construction
+also gives actual presentations, since the
+$D H_i$ embeddings tensor and may be repeated
+on each target axis. This application uses
+the denominator of the given family. Merely
+increasing the scale of a row would not justify
+the lower bound.
+
+\Needspace{8\baselineskip}
+\ntitle{Rank at the scale of the whole tensor product}\label{sec:trace}
+
+Write $N=b^n$. For every remaining word $w$,
+$y_w=B e_w$ is nonzero since its value under $q$
+is nonzero. Its mean log length is nonnegative by
+\eqref{eq:admissible} on its span over the ring
+of integers. At each embedding
+\[
+          \sum_w\|y_w\|^2
+             =\|B\|_{\kdF}^2\le r\|B\|_{\kdop}^2 ,
+\]
+where the middle expression is the squared
+Frobenius norm. Apply the arithmetic--geometric
+mean inequality on the left and average logs.
+The bound on any single column gives the other
+term in
+\begin{equation}\label{eq:trace}
+ \kdL_n(r)\ \ge\ \max\{0,\tfrac12\log(N'/r)\}.
+\end{equation}
+If all maps at infinity are contractions, every
+column has length exactly one everywhere. The
+positive semidefinite matrix $1-B^*B$ has zero
+diagonal, so it vanishes. This forces $m\ge N'$.
+
+\begin{corollary}\label{cor:trade}
+With no prescribed coordinates and $n\le r\le N$,
+\[
+   \tfrac12\log(N/r)\le\kdL_n(r)\le\kdU_n(r)
+                    \le\tfrac12\log(N/r)+O_p(\log n).
+\]
+\end{corollary}
+
+\begin{proof}
+Put $k=\lfloor\log_b(r/n)\rfloor$. Tensor the
+identity on $k$ letters with the comparison of
+Theorem~\ref{th:main} at length $n-k$ and rank
+bound $n-k$. For large $n$, $n-k\ge\log_b n$.
+The resulting rank is at most $r$ and the log
+norm at most $(n-k)\beta+O_p(\log n)$. The
+factor of $n$ in the choice of $k$ is absorbed
+by the error. To check \eqref{eq:coeff}, for
+each fixed initial word multiply the coefficient
+row by the integer matrix describing multiplication
+by its word value into the full additive group.
+Both identities survive this change of coordinates
+and the orthogonal sum over initial words.
+\end{proof}
+
+The remaining question concerns the loss beyond
+the elementary estimate \eqref{eq:trace} when
+the allowed rank is small. A determinant bound
+measures the cost of representing many different
+scalar values at once. The proof of sharpness
+will have to recover that bound while also
+satisfying the integral equations.
+
+\Needspace{8\baselineskip}
+\ntitle{Entropy and the sum of local widths}\label{sec:width}
+
+A type is a vector $\alpha$ of $b$ nonnegative
+counts summing to $n$. Its multiplicity before
+any deletions is $N_\alpha=n!/\prod_i\alpha_i!$.
+On the probability simplex define
+\[
+  \Ent(\mu)=-\sum_i\mu_i\log\mu_i,\qquad
+  x(\mu)=\sqrt{\frac{\log b-\Ent(\mu)}2}.
+\]
+We take $0\log0=0$ and write $x_\alpha=x(\alpha/n)$.
+Stirling's inequalities, including zero counts by
+the convention $0!=1$, give uniformly
+\begin{equation}\label{eq:type}
+    \log N_\alpha=\log N-2n x_\alpha^2+O_b(\log n).
+\end{equation}
+There are at most $(n+1)^b$ types.
+
+For each place let $\ell_{vi}=\log|a_i|_v$.
+Define the window of radius $x$ by $x(\mu)\le x$
+and set
+\begin{equation}\label{eq:width}
+ L_v(x)=\max_{x(\mu)\le x}\sum_i\mu_i\ell_{vi},
+ \qquad W(x)=\sum_v n_v L_v(x).
+\end{equation}
+All $L_v$ are nondecreasing. At $x=0$ the only
+distribution is uniform, and $W(0)=0$ by the
+product formula. A rescaling of $a$ translates
+each $L_v$ by a constant and leaves $W$ fixed.
+For rational integers, the sum on a finite set
+of types of the local maxima of the word logs
+is the log of the largest absolute value divided
+by the greatest common divisor. Formula
+\eqref{eq:width} is the continuous version,
+per letter, over an arbitrary number field.
+
+\begin{lemma}\label{lem:width}
+For $x\ge0$ sufficiently small the functions
+$L_v(x)$ are analytic from the right and
+\[
+          L_v'(0)=2\kdSd_i\ell_{vi},\qquad
+                      W'(x)=2S+O_p(x).
+\]
+In particular $S=0$ precisely when all ratios
+$p_i/p_b$ are roots of unity.
+\end{lemma}
+
+\begin{proof}
+A constant list gives a constant function. Otherwise
+let $\psi(t)=\log(b^{-1}\sum_i e^{t\ell_{vi}})$,
+and tilt the uniform probabilities in proportion
+to $e^{t\ell_{vi}}$. The mean score is $\psi'(t)$
+and the entropy deficit is $t\psi'(t)-\psi(t)$.
+For $t>0$ the tilt maximizes the score at that
+deficit, by nonnegativity of relative entropy
+with respect to the tilted distribution. This
+last inequality follows by applying concavity of
+$\log$ to the ratios of the two distributions.
+Now
+\[
+          t\psi'(t)-\psi(t)
+                =\tfrac12\psi''(0)t^2+O(t^3),
+   \qquad \psi''(0)=(\kdSd_i\ell_{vi})^2>0,
+\]
+where the last quantity is the variance.
+Taking the positive square root of half the
+deficit and inverting gives the derivative
+claimed. Finally $S=0$ means that each ratio
+has absolute value one everywhere. Its powers
+lie in a bounded part of the lattice of integers
+in the real scalar extension, so two powers agree.
+The converse is immediate.
+\end{proof}
+
+Fix a small $x_*>0$ so that all proportions in
+a slightly larger window are bounded away from
+zero. We will further decrease $x_*$ a finite
+number of times, always independently of $n,r$.
+The leading correction term comes from
+\begin{equation}\label{eq:J}
+ J(\delta)=\int_0^{x_*}\frac{W'(x)}{\delta+x^2}\dd x
+           =\frac{\pi S}{\sqrt\delta}
+                           +O_p(1+\log(1/\delta))
+                   \quad(0<\delta<1).
+\end{equation}
+Indeed the constant term integrates to
+$(2S/\sqrt\delta)\arctan(x_*/\sqrt\delta)$,
+and the remaining integral is bounded by a
+constant times the integral of $x/(\delta+x^2)$.
+
+\Needspace{8\baselineskip}
+\ntitle{One list of columns at all places}\label{sec:selection}
+
+We first prove the lower bound. Multiply $q$ by
+a scalar so the remaining values are $z_\alpha=a^\alpha$.
+Choose $\kappa$ small enough that all types in
+the slightly larger window retain at least
+$N_\alpha/2$ copies. This follows from
+\eqref{eq:type}. We use $\kdav_\sigma$ below to
+mean the uniform average over embeddings of $F$.
+
+\begin{lemma}\label{lem:select}
+Write $l=\kdav_\sigma\log\|B_\sigma\|_{\kdop}$.
+There is one simultaneous choice of a column
+$y_\alpha$ for each of these types satisfying
+\[
+  \kdav_\sigma\max_\alpha
+        \left(\log\|y_\alpha\|_\sigma-n x_\alpha^2\right)
+                    \le l-\beta n+O_p(\log n)
+                   \qquad (r\le n).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a uniform surviving column of each type.
+At any embedding, the expected maximum of
+$N_\alpha\|y_\alpha\|_\sigma^2$ is at most the
+expected sum, hence at most
+$2r\|B_\sigma\|_{\kdop}^2$. Apply Jensen's
+inequality to the logarithm and then average
+over the embeddings. Some choice is at most
+this expectation. Use \eqref{eq:type}.
+\end{proof}
+
+We describe how integrality turns any one list
+into a sum of local maxima. Let $y_\alpha$ in
+a nonempty set of types have span $V$ of
+dimension $t$. Choose integral vectors
+$w_1,\ldots,w_{t-1}$ forming a field basis
+of $\ker(q|_V)$. Write
+\[
+             \omega_\alpha=w_1\wedge\cdots
+                            \wedge w_{t-1}\wedge y_\alpha .
+\]
+
+\begin{lemma}\label{lem:wedge}
+With the induced exterior norms,
+\[
+    \kdav_\sigma\log\max_\alpha\|\omega_\alpha\|_\sigma
+            \ \ge\ \sum_v n_v\max_\alpha\log|z_\alpha|_v .
+\]
+\end{lemma}
+
+\begin{proof}
+In $\det V$ we have $\omega_\alpha=z_\alpha\omega$
+for a single nonzero $\omega$, since the normalized
+last columns differ by kernel vectors. Write
+$\det(Q\cap V)=\mathfrak a e$ and $\omega=\lambda e$.
+For the ideal $I'=\sum_\alpha\cO_F z_\alpha$,
+integrality gives $\lambda I'\subset\mathfrak a$.
+Consequently
+\[
+ \kdav_\sigma\log\|\omega\|_\sigma
+              \ge f(Q\cap V)-\frac{\log\kdN I'}{[F:\Q]} .
+\]
+The first term is nonnegative. The second is
+the sum of the finite local maxima with the
+product formula weights. Adding the maximum
+of the archimedean log factors at each embedding
+and grouping places over $K$ proves the assertion.
+No generator of $I'$ was used.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Nested exterior products}\label{sec:lower}
+
+Round any probability vector to counts summing
+to $n$, with each proportion changed by at most
+$1/n$. This costs $O_p(1/n)$ in any local score
+and $O_b(\log n/n)$ in entropy, by the modulus of
+continuity of $-t\log t$. Take
+$\varepsilon_n=C_0\log n/n$ sufficiently large
+for the latter error, and let a type enter at
+\[
+             \xi_\alpha=\sqrt{\max(0,x_\alpha^2-
+                                                    \varepsilon_n)} .
+\]
+For $0\le x\le x_*$ the discrete set of types
+already present lies in the slightly larger
+window. It attains the right side of
+Lemma~\ref{lem:wedge} to at least
+$n W(x)-O_p(1)$, by rounding each local maximizer
+separately. Outside a fixed finite set of places
+all the scores are zero.
+
+Connect neighboring types
+$\alpha'=\alpha+e_j-e_i$. Every one of these
+growing sets is connected. Moving a unit from
+a maximal count to a minimal count differing by
+at least two increases entropy and terminates at
+a balanced vector. All balanced vectors are
+connected by exchanges of counts differing by
+one. On an edge take the actual vector
+\[
+                       a_i y_{\alpha'}-a_j y_\alpha .
+\]
+The edge vectors span the kernel on the current
+span. In fact, after division by the values
+$z_\alpha$, differences telescope along paths.
+Add edges in order of first appearance, retaining
+an edge exactly when independent of the earlier
+retained vectors. At every threshold the retained
+vectors give the basis in Lemma~\ref{lem:wedge}.
+Write their entry times as $\xi_j$ with repetitions.
+There are at most $r-1$ of them.
+
+Put
+\[
+ \delta=\frac{l-\beta n+C_1\log n}{n},\qquad
+                  g(x)=\delta+x^2 .
+\]
+By \eqref{eq:trace} we can take $C_1$ large
+enough for $\delta>0$. At an embedding, every
+vector entering by time $x$ has log length at
+most the maximum in Lemma~\ref{lem:select} at
+that embedding plus $nx^2+n\varepsilon_n+O_p(1)$.
+Here we apply the bound to the selected columns
+and to their indicated edge combinations. Thus
+Hadamard's inequality and Lemma~\ref{lem:wedge}
+give, after increasing $C_1$ once,
+\begin{equation}\label{eq:cumulative}
+          W(x)\le g(x)+\sum_{\xi_j\le x}g(\xi_j)
+                         \quad(0\le x\le x_*).
+\end{equation}
+The common maximum in Lemma~\ref{lem:select}
+is essential for using a different last column
+at each place.
+
+Think of the right side as the cumulative mass
+of an atom $g(0)$ at zero, the continuous measure
+$\dd g$, and the listed atoms. Integration against
+the positive decreasing weight $1/g$ respects
+the cumulative inequality. This follows directly
+by integration by parts, including the endpoint
+mass. We obtain
+\begin{equation}\label{eq:integrate}
+                 J(\delta)\le r+\log(g(x_*)/g(0)).
+\end{equation}
+If $S>0$, \eqref{eq:J} rules out $\delta\to0$
+at bounded $r$. For large $r$ it gives
+$\pi S/\sqrt\delta\le r+O_p(\log r)$ whenever
+$\delta$ is small. Indeed $t=\delta^{-1/2}$ first
+satisfies $\pi S t\le r+O_p(1+\log t)$, hence
+$t=O_p(r)$. This proves the lower side of
+\eqref{eq:main}. When $S=0$, \eqref{eq:trace}
+already gives the claimed lower bound.
+
+\Needspace{8\baselineskip}
+\ntitle{Plan of the construction}\label{sec:upper}
+
+For the reverse inequality we will prove the
+following finite assertion. All arithmetic maps
+will be over $\cO$.
+
+\begin{proposition}\label{prop:upper}
+For $1/n\le\delta\le\delta_0$ and all sufficiently
+large $n$ there is a strong comparison of
+additional rank at most
+\begin{equation}\label{eq:rankupper}
+                 J(\delta)+O_p(1+\log(1/\delta))
+\end{equation}
+and maximum log norm at most
+$\beta n+\delta n+O_p(\log n)$. The constants
+$\delta_0>0$ and $\kappa>0$ can be chosen
+independently of the designated words.
+\end{proposition}
+
+Here are the main steps. We use $d=[K:\Q]$.
+\begin{enumerate}
+\item Choose an integral basis of the additive
+span of the surviving word values. In it the
+coefficient Gram matrix $X\tp X$ has a large
+minimum. This will allow us to complete a list
+of selected target entries to a row with exactly
+the desired coefficient Gram matrix.
+\item Spend one coordinate on each successive
+increase of $W$ near zero. Its multiples move
+every word in the larger window into the preceding
+one. The cost in the exponent is exactly the
+increase of the \emph{sum} in \eqref{eq:width}.
+This gives an integral $B_0$ solving
+\eqref{eq:reading}.
+\item To impose $BX=Y$, correct the sums of
+columns within each type. First solve over the
+infinite places. Each adjacent pair of selected
+entries gives a short integral relation. We
+estimate the required coefficients by summing
+along this path from one end or the other,
+according to the embedding. Then we round inside
+the exact integral equations and distribute the
+sums among individual words.
+\end{enumerate}
+
+We use $A\kdpoly B$ for $A\le C n^C B$ with
+$C$ independent of $n,\delta$ and the designated
+words. We use $\ll$ for a constant bound and
+$\asymp$ for two such bounds in opposite directions.
+The house $\kdhouse{z}$ of a field element is
+the maximum of its absolute values over the
+embeddings. For a finite vector or matrix we
+also use this notation for the maximum house
+of its entries.
+
+\paragraph{Choice of constants.}
+For each infinite place set
+\[
+  D_v=\sum_i|a_i|_v^2,\qquad
+  U_v=\sum_i|a_i|_v .
+\]
+Call the place \emph{uniform} if all $|a_i|_v$
+are equal. Else $U_v/\sqrt{D_v}<\sqrt b$.
+At every place at infinity
+$\max_i|a_i|_v/\sqrt{D_v}<1$.
+Choose $x_*$ so small that at every nonuniform
+place
+\begin{equation}\label{eq:margin}
+  \log(U_v/\sqrt{D_v})<\beta-4x_*^2,\qquad
+           L_v'(x)>16x_*\quad (0\le x\le x_*).
+\end{equation}
+Take $4x_*^2<\beta$. When $S>0$, require also
+$\max W'\le2\min W'$ on this interval, with the
+minimum positive. Lemma~\ref{lem:width} permits
+all these choices.
+
+Fix $2x_*^2<\theta<\beta/4$, decreasing $x_*$ if needed. Below we first take a
+small step bound $\gamma>0$, then a much smaller
+$\tau>0$, and finally $\kappa>0$. In exponent
+bounds $O_p(\gamma+\tau)$ the implied constants
+are independent of these small parameters. In
+ordinary multiplicative constants we allow all
+fixed choices. We collect the required inequalities
+in Section~\ref{sec:finish}.
+
+\Needspace{8\baselineskip}
+\ntitle{The additive span of the surviving words}\label{sec:conductor}
+
+Put $I=\sum_i\cO a_i$ and
+$A=(\prod_i a_i)I^{-b}$, an integral ideal.
+Its prime divisors are precisely the finite
+places with nonconstant letter valuations.
+Set
+\begin{equation}\label{eq:P}
+ P=\frac{\exp(\sum_{v\mid\infty} n_v\log\sqrt{D_v})}
+                 {(\kdN I)^{1/d}},\qquad T=P^n .
+\end{equation}
+We have $P\ge\sqrt b$. Indeed, apply the
+arithmetic--geometric mean inequality to the
+$|a_i|_v^2$, and use
+$|\kdN_{K/\Q} a_i|\ge\kdN I$.
+
+By finiteness of the ideal class group and
+Dirichlet's unit theorem we can write
+\begin{equation}\label{eq:t}
+          I^n=tH,\qquad
+          |t|_v\asymp D_v^{n/2}/T\quad(v\mid\infty),
+\end{equation}
+where $H$ belongs to a fixed finite set of integral
+ideals. In detail, the desired weighted mean log
+absolute value of the generator of $I^nH^{-1}$
+is correct up to the bounded term
+$d^{-1}\log\kdN H$. After adjusting that mean,
+the remaining change is in the real hyperplane
+spanned by the log units. Rounding in a fixed
+fundamental parallelepiped gives bounded error
+at each place. We use this balancing argument
+several times.
+
+For the construction replace each word value by
+\[
+           z_\alpha=a^\alpha/t\in H .
+\]
+This is one common rescaling. At the end we
+undo it on both rows. Let
+$\Lambda=\sum_{\alpha\ {\rm surviving}}\Z z_\alpha$
+and put $L=\lceil\tau n\rceil$, with $b\tau<1/2$.
+A surviving type has at least one remaining word.
+
+\begin{lemma}\label{lem:conductor}
+For a fixed positive integer $C$ and large $n$,
+\begin{equation}\label{eq:cond}
+                         C A^L H\subset\Lambda\subset H.
+\end{equation}
+In particular $\Lambda$ has a $\Z$-basis
+$\lambda=(\lambda_1,\ldots,\lambda_d)$ whose
+matrix relative to a fixed integral basis and
+its inverse have entries $O_p(e^{O_p(\tau)n})$.
+\end{lemma}
+
+\begin{proof}
+Let $V_j$ be the additive span of all degree-$j$
+products before rescaling. After division by
+$a_b^j$ their rational spans increase from
+$\Q$. If two consecutive spans agree, that
+space is closed under multiplication by the
+ratios $a_i/a_b$ and hence contains $K$. Thus
+$V_{d-1}$ has full rank. Take $C$ with
+$C I^{d-1}\subset V_{d-1}$. The equality
+$V_{j+1}=\sum_i a_i V_j$ gives
+$C I^j\subset V_j$ for every $j\ge d-1$.
+
+All types with at least $L$ copies of every
+letter survive. Their multiplicities are at
+least $\binom nL$, as is seen by fixing the
+positions of one letter whose count lies between
+$L$ and $n-L$. Take $\kappa$ smaller than
+$-\tau\log\tau-(1-\tau)\log(1-\tau)$. These
+types include every product of $\prod_i a_i^L$
+with a word of length $n-bL$. This proves
+\eqref{eq:cond}. Its index bound
+$[\cO:\Lambda]\le\kdN(C A^L H)=O_p(e^{O_p(\tau)n})$
+gives the basis assertion by triangular integer
+normal form and cofactors in fixed dimension.
+\end{proof}
+
+We use the letter $\lambda$ for this row of
+basis elements, reserving $H$ for the ideal.
+The distinction between the additive lattice
+$\Lambda$ and the ideal $J_0=\cO\Lambda$ is
+important. We choose every target entry in
+$\Lambda$, and solve the scalar equation over
+the ideal $J_0$.
+
+\Needspace{8\baselineskip}
+\ntitle{The coefficient matrix}\label{sec:coefficients}
+
+Let $X_0$ have one row per surviving type,
+giving the integer coefficients of $z_\alpha$
+in $\lambda$. Repeat each row according to its
+remaining multiplicity $N'_\alpha$ to get $X$.
+In this notation the rescaled input is
+$u=\lambda X\tp$. Let
+\[
+  E=(\sigma\lambda_i)_{i,\sigma},\qquad
+  Z=XE/T .
+\]
+Thus $Z_{w,\sigma}=\sigma(z_\alpha)/T$ for a
+word of type $\alpha$. Embeddings of $K$ are
+always listed separately, including complex pairs.
+
+\begin{lemma}\label{lem:X}
+The following statements hold uniformly.
+\begin{enumerate}
+\item All eigenvalues of $Z^*Z$ are bounded
+above and bounded away from zero. The least
+eigenvalue of $X\tp X$ is
+$\gg T^2 e^{-O_p(\tau)n}$.
+\item The rows of $X_0$ generate $\Z^d$.
+The kernel of $X_0\tp$ over $\Q$ is spanned
+by integer vectors of maximum entry
+$\ll e^{O_p(\tau)n}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Before deletions the squared norm of column
+$\sigma$ of $Z$ is $D_\sigma^n/(|\sigma t|^2T^2)
+\asymp1$. The modulus of the normalized inner
+product of two distinct columns is
+\[
+     \left(\frac{|\sum_i\overline{\sigma a_i}\,\rho a_i|}
+                      {\sqrt{D_\sigma D_\rho}}\right)^n .
+\]
+The ratio is strictly below one, since proportional
+rows would agree on all ratios and the embeddings
+would coincide on $K$. Every individual entry of
+$Z$ is exponentially small by
+\eqref{eq:t} and $\max_i|\sigma a_i|<\sqrt{D_\sigma}$.
+For sufficiently small $\kappa$ the omitted rows
+therefore change the Gram by an exponentially
+small amount. This proves the first assertion
+about $Z$, and the bound on $X$ follows from
+$\|E\|_{\kdop}\ll e^{O_p(\tau)n}$.
+
+Generation over $\Z$ is the definition of
+$\Lambda$. To prove the kernel assertion, first
+consider the types with all counts at least $L$.
+Take a prefix of length $n-d$ with at least $L$
+of each letter, and use the types of all its
+degree-$d$ continuations. They span $K$ over
+$\Q$, by the proof of Lemma~\ref{lem:conductor}.
+Their rational dependencies have integral
+generators of bounded size, since the common
+factor can be canceled and there is a fixed list
+of continuations.
+
+The prefixes are connected by one-letter moves
+and the sets for neighboring prefixes intersect
+in a spanning set. Indeed their coordinatewise
+maximum leaves $d-1$ letters free. The local
+dependencies therefore span all dependencies
+on the union. To see this by duality, a list of
+numbers annihilating the local dependencies is
+given on each set by a rational linear functional
+on $K$. The overlaps force all these functionals
+to coincide. The union covers every type with
+counts at least $L$ when $n-bL\ge d$.
+
+Any further surviving type has a common subword
+of length at least $n-bL-d$ with an entire such
+set of continuations. One can first transfer
+at most $bL$ counts to reach the region with
+all counts at least $L$ and then set aside $d$
+letters. Express the new value using $d$ independent
+values of this set. After removing the common
+subword and $1/t$, the remaining products have
+degree at most $bL+d$, so their coordinates
+in a fixed integral basis are $O_p(e^{O_p(\tau)n})$.
+Clearing the fixed-size determinants in Cramer's
+rule gives the required integer dependence.
+Doing this once for each additional type
+finishes the proof.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Counting the coordinates near the uniform type}\label{sec:steps}
+
+Suppose first $S>0$. Choose
+\[
+           0=x_0<x_1<\cdots<x_M=x_*,
+           \qquad g_j=W(x_j)-W(x_{j-1})
+\]
+by advancing as far as possible under the rule
+\begin{equation}\label{eq:lag}
+ g_j\le\min(\gamma,\delta+x_{(j-2)_+}^2),
+               \qquad j=1,\ldots,M .
+\end{equation}
+Here $h_+=\max(h,0)$. We allow for the next
+coordinate as well as the current one because
+a relation between them contains both ratios.
+Take $\gamma$ so small that $M\ge3$ and
+$x_{M-2}\ge x_*/2$. This is possible since
+$W(x_*)-W(x_*/2)>0$.
+
+\begin{lemma}\label{lem:count}
+With this choice
+\[
+         M\le J(\delta)+O_p(1+\log(1/\delta)).
+\]
+For every nonuniform infinite place $\rho$, the
+numbers
+\begin{equation}\label{eq:increase}
+              L_\rho(x_j)-2x_{(j-1)_+}^2
+                      \qquad (0\le j<M)
+\end{equation}
+are nondecreasing.
+\end{lemma}
+
+\begin{proof}
+Put $h_i=\delta+x_i^2$. Apart from the last
+interval, every interval capped at $\gamma$
+costs exactly $\gamma$ of the bounded total
+variation of $W$. Their number is bounded
+independently of $\delta$. Each remaining full
+interval contributes at least $h_{(j-2)_+}/h_j$
+to $J(\delta)$. The deficit from one is at most
+$\log(h_j/h_{(j-2)_+})$, whose sum is at most
+$2\log(h_M/h_0)$. This proves the count.
+
+Before the final interval the increments of $W$
+are nondecreasing. By the derivative ratio bound
+on $W$, each interval there is at least half the
+length of its predecessor. Now
+$2(x_i^2-x_{i-1}^2)\le4x_*(x_i-x_{i-1})$.
+Use \eqref{eq:margin} on the next interval
+to obtain \eqref{eq:increase}.
+\end{proof}
+
+If $S=0$, take just $x_0=0$ and $M=0$. All
+absolute values are constant across the letters
+at each place, so the data of the central window
+below apply to every type with $x_\alpha\le x_*$.
+In both cases put $g_0=0$.
+
+\Needspace{8\baselineskip}
+\ntitle{One target entry for a simultaneous change of bounds}\label{sec:idealsteps}
+
+For an infinite place $v$ write
+\[
+  l_v(x)=L_v(x)-\log\sqrt{D_v}+\log P,\qquad
+                   R_{jv}=\exp(n l_v(x_j)).
+\]
+A word of type $\alpha$ in the $j$th window
+satisfies $|z_\alpha|_v\ll R_{jv}$. At a uniform
+place $R_{jv}=T e^{-\beta n}$ for all $j$.
+At every infinite place $R_{0v}\le T e^{-\beta n}$
+by the arithmetic--geometric mean inequality.
+
+Let $\mathfrak p$ range over the prime divisors
+of $A$. For each $j$ take the minimum of
+\[
+        n\sum_i\mu_i\big(\ord_{\mathfrak p}a_i
+                                   -\ord_{\mathfrak p} I\big)
+\]
+on the $j$th window. Round it down to a multiple
+of the class number of $K$, and subtract a fixed
+multiple of that class number. Choose this last
+constant larger than the maximum valuation error
+from rounding a uniform distribution to balanced
+counts. This error is bounded by the sum of the
+fixed letter valuations. The resulting exponents
+are positive for large $n$. The product of prime
+powers with these exponents is principal, say
+$(\pi_j)$. Put $I_j=H(\pi_j)$. All the word
+values in the window belong to $I_j$.
+We have $\pi_j\mid\pi_{j-1}$ for $j\ge1$.
+At each active prime the minimum before rounding
+is bounded below by a fixed positive multiple
+of $n$ since all proportions are bounded below.
+Take $\tau$ sufficiently small that there
+\begin{equation}\label{eq:deep}
+             \ord_{\mathfrak p}(\pi_j)
+                        \ge \ord_{\mathfrak p}(C A^L).
+\end{equation}
+For $A=\cO$ these conditions are empty.
+
+The log norm of the ideal has the useful form
+\begin{equation}\label{eq:volume}
+     \frac{\log\kdN I_j}{d}
+        =\sum_{v\mid\infty} n_v\log R_{jv}
+                                   -nW(x_j)+O_p(1).
+\end{equation}
+Indeed a finite prime contributes
+$-\ord_{\mathfrak p}(a_i)\log\kdN\mathfrak p/d$
+to $n_v\ell_{vi}$. Subtracting the depth of
+$I$ and using \eqref{eq:P} gives the formula.
+
+Fix an integer $h\ge2$ prime to all rational
+primes below $A$. Put $m_0=1$, and take $m_j$,
+$j\ge1$, to be the largest power of $h$ at most
+$e^{n W(x_{j-1})}$. These integers divide one
+another in increasing order. By \eqref{eq:volume}
+and unit balancing as in \eqref{eq:t}, choose
+the generators so that
+\begin{equation}\label{eq:pi}
+               |m_j\pi_j|_v\asymp R_{jv} e^{-ng_j}
+                           \qquad(v\mid\infty).
+\end{equation}
+This holds also for $j=0$ since $W(0)=0$.
+
+Choose $t_0\in H\setminus\{0\}$ of minimal
+$H$-valuation at every prime of $A$ and in $CH$
+locally at all other primes. This is possible
+by the Chinese remainder theorem on $H$. There
+are only finitely many $H$ to consider. Our
+selected entries are
+\begin{equation}\label{eq:dj}
+                 d_j=t_0 m_j\pi_j\in\Lambda .
+\end{equation}
+Indeed they belong to $C A^L H$ by \eqref{eq:deep}
+and the choice of $t_0$. Thus membership in the
+additive lattice holds even though $H$ need
+not be principal.
+
+\paragraph{Additional entries at zero.}
+Let $M_0=H\cap\pi_0^{-1}\Lambda$. It contains
+$CH$ by \eqref{eq:deep}, and $t_0\in M_0$.
+Its $\cO$-span is $H$. At primes of $A$ this
+follows from $t_0$. At every other prime a
+balanced word has exactly the minimum valuation
+in $H$, as does the same word divided by $\pi_0$.
+This quotient belongs to $M_0$ because the word
+survives and because the bounded subtraction in
+the exponent choice guarantees divisibility at
+the active primes. This proves the assertion.
+
+Only finitely many $M_0$ occur. Include also
+$\pi_0$ times a $\Z$-basis of $M_0$ as target
+entries. They and $d_0$ generate $I_0$ over
+$\cO$. Each is in $\Lambda$ and its ratio
+to $d_0$ belongs to a fixed finite set.
+
+\begin{lemma}\label{lem:onestep}
+There is a common constant $C_*>0$ such that
+for $1\le j\le M$ and $z\in I_j$ satisfying
+$|z|_v\le C_*R_{jv}$ at infinity, one can write
+\[
+  z=d_j c+z',\qquad c\in\cO,\qquad z'\in I_{j-1},
+\]
+with $\kdhouse{c}\ll e^{ng_j}$ and
+$|z'|_v\le C_*R_{j-1,v}$ at every infinite
+place. The constant may be chosen large enough
+for all the original words in each window.
+\end{lemma}
+
+\begin{proof}
+The ideal $I_{j-1}I_j^{-1}$ is supported at
+primes of $A$, where $d_j$ has exactly the
+valuation of $I_j$. Hence $I_{j-1}+(d_j)=I_j$,
+and the allowed coefficients $c$ form a coset
+of $I_{j-1}I_j^{-1}$ in $\cO$. We want to
+approximate $z/d_j$ in this coset, with radii
+$R_{j-1,v}/|d_j|_v$ up to a common constant.
+By \eqref{eq:volume} and \eqref{eq:pi},
+\[
+ \sum_{v\mid\infty} n_v\log\frac{R_{j-1,v}}{|d_j|_v}
+      =\frac1d\log\kdN(I_{j-1}I_j^{-1})+O_p(1).
+\]
+Choose a generator of this principal ideal
+balanced to those radii by units. A translate
+of its product with a fixed fundamental domain
+of $\cO$ gives the required approximation.
+The error bound for $z'$ is therefore independent
+of the entering constant $C_*$. Fix $C_*$
+to include that error and the initial bounds
+for words. Finally \eqref{eq:pi} and
+$R_{j-1,v}\le R_{jv}$ give the stated bound
+on $c$.
+\end{proof}
+
+After the last reduction the remainder lies in
+$I_0$ with all its sizes bounded by $C_*R_{0v}$.
+Dividing by $\pi_0$ gives an element of $H$ of
+bounded house. There are finitely many possibilities.
+Express each by the indicated generators of $H$
+from $M_0$, with bounded integral coefficients.
+Thus a word entering in the $i$th window has
+an expansion using entries only up to $i$,
+with coefficient at position $j$ bounded by
+$O_p(e^{ng_j})$ for $1\le j\le i$, and bounded
+coefficients at the center. These bounds do
+not grow with the number of reductions.
+
+\paragraph{The relation between consecutive entries.}
+For $0\le j<M$ we have
+\begin{equation}\label{eq:edge}
+   a'_j d_j=b'_{j+1}d_{j+1},\qquad
+       a'_j=\frac{m_{j+1}}{m_j}\in\Z,\qquad
+       b'_{j+1}=\frac{\pi_j}{\pi_{j+1}}\in\cO.
+\end{equation}
+The common value has size $\asymp R_{jv}$
+at place $v$, and
+\[
+ |a'_j|\asymp e^{ng_j},\qquad
+ |b'_{j+1}|_v\asymp
+    e^{n(g_{j+1}-L_v(x_{j+1})+L_v(x_j))}
+                     \ll e^{ng_{j+1}} .
+\]
+This is the reason for taking the integers
+$m_j$ from a single sequence of powers.
+
+\Needspace{8\baselineskip}
+\ntitle{Completing the target row}\label{sec:completion}
+
+We adjoin two short lists. The first is a
+continuation of \eqref{eq:edge} on the other
+side of $d_0$. Let
+\[
+  s_0=0,\qquad
+  s_i=\min\{2s_{i-1}+2\delta,\ s_{i-1}+\gamma,\
+                                             \beta-\theta\}
+\]
+until $s_{I_*}=\beta-\theta$, with last index
+$I_*$. There are
+$O_p(1+\log(1/\delta))$ steps by doubling up
+to the fixed cap. Take
+\[
+                v_i=h_i d_0,\qquad
+       h_i=2^{\lfloor n s_i/\log2\rfloor}.
+\]
+The term $v_0=d_0$ is included only once.
+All these entries are in $\Lambda$. Consecutive
+ones satisfy $v_i=(h_i/h_{i-1})v_{i-1}$, with
+integer ratio $\asymp e^{n(s_i-s_{i-1})}$.
+In particular
+\begin{equation}\label{eq:uppergap}
+                2(s_i-s_{i-1})-s_i\le2\delta .
+\end{equation}
+
+The second list consists of copies of the basis
+row $\lambda$ at successively larger integer
+scales,
+\begin{equation}\label{eq:coarse}
+              k_0\lambda,\ k_1\lambda,\ldots,k_J\lambda,
+                   \qquad 1=k_0\mid\cdots\mid k_J .
+\end{equation}
+Use powers of two up to $k_J\asymp T e^{-\gamma n}$
+with $k_i/k_{i-1}\ll e^{\gamma n}$ and
+$J=O_p(1)$. For example take equally spaced log
+scales of gap at most $\gamma n$ and round the
+exponents of two down. Take $\gamma<\beta/2$.
+The number of entries here is bounded independently
+of $\delta$.
+
+\begin{lemma}\label{lem:completion}
+One can append at most $5d$ entries of $\Lambda$
+so that the resulting row $q$ with coefficient
+matrix $Y$ satisfies $Y\tp Y=X\tp X$. All the
+entries then have house $\ll T$, and their
+additive span is precisely $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Every entry selected so far has house
+$\ll T e^{-\gamma n+O_p(\tau)n}$ for sufficiently
+small $\gamma$. For the $d_j$ use
+\[
+   R_{jv}\le T\left(\max_i |a_i|_v/\sqrt{D_v}\right)^n .
+\]
+For the $v_i$ use $R_{0v}\le T e^{-\beta n}$
+and $\gamma<\theta$. For \eqref{eq:coarse} use
+Lemma~\ref{lem:conductor}. The coefficient
+vectors of all these entries have the same
+bound with a possibly larger constant on $\tau$,
+by the inverse basis estimate. Their number
+is polynomial in $n$ since $\delta\ge1/n$.
+
+Subtract their integer outer products from $X\tp X$.
+By Lemma~\ref{lem:X}, for $\tau$ sufficiently
+small compared with $\gamma$ the remaining
+integral symmetric matrix has minimum tending
+to infinity. The fixed-dimension sum-of-squares
+lemma in \ksnew{} (the section on a primitive
+sum of at most five squares per variable)
+expresses it as $F\tp F$ for an integer matrix
+with at most $5d$ rows. Use these as the appended
+coefficient vectors. Evaluating at each embedding
+gives $\sum_i|\sigma q_i|^2=\sum_w|\sigma u_w|^2
+\ll T^2$, where on the right $u_w$ is the input
+word value. Finally the list \eqref{eq:coarse}
+contains a basis of $\Lambda$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Short integral relations and the first map}\label{sec:relations}
+
+Here we give the estimates needed on the second
+list, including the case of a nonprincipal ideal.
+Every $z\in\Lambda$ of house $\ll T$ has an
+expansion on \eqref{eq:coarse} with coefficients
+bounded by
+\begin{equation}\label{eq:small}
+                        C_p e^{O_p(\gamma+\tau)n}.
+\end{equation}
+Indeed, in $\lambda$ its integer coefficients are
+$\ll T e^{O_p(\tau)n}$. Expand each integer using
+successive remainders modulo $k_{i+1}/k_i$, with
+the last coefficient unrestricted. Its absolute
+value at the top is bounded by the initial size
+divided by $k_J$, up to an additive constant.
+
+\begin{lemma}\label{lem:generators}
+There is a list of integral generators of
+$\ker(q:\cO^m\to J_0)$ of polynomial cardinality
+and house bounded as in \eqref{eq:small}. For
+a vector $w$ in the kernel of \eqref{eq:coarse}
+at an embedding $\rho$, the relations on this
+second list alone allow coefficients bounded
+by \eqref{eq:small} times $\max_i|w_i|$.
+These choices can be made compatibly with
+complex conjugation.
+\end{lemma}
+
+\begin{proof}
+Use first the relations expressing each entry
+outside \eqref{eq:coarse} by its expansion there.
+This removes its coordinate with coefficient
+one. To treat the remaining relations take a
+column $\nu$ over $J_0^{-1}$ with
+$\lambda\nu=1$ and house $\ll e^{O_p(\tau)n}$.
+We justify the size. Since $J_0$ contains
+$\Lambda$, its index in $\cO$ is $\ll e^{O_p(\tau)n}$.
+Writing $m_0'=[\cO:J_0]$, we have
+$\cO\subset J_0^{-1}\subset (m_0')^{-1}\cO$.
+Triangular normal form after multiplying by
+$m_0'$ gives a basis of the inverse ideal of
+the asserted size. The map
+$(J_0^{-1})^d\to\cO$ given by $\lambda$ is
+surjective since the entries generate $J_0$.
+In these integral bases its fixed-size integer
+matrix has entries $\ll e^{O_p(\tau)n}$. The
+maximal minors have gcd one. Taking a Bézout
+combination of them and using adjugates gives
+a right inverse of size $\ll e^{O_p(\tau)n}$.
+Here successive two-integer Bézout identities
+cost only a fixed power of the largest minor,
+as their number is bounded.
+
+At every scale $k_i$ take the columns of the
+integral projector $1-\nu\lambda$. For an
+integral relation with blocks $w_i$ this removes
+the kernel component at that scale and leaves
+$\nu\lambda w_i$. Join adjacent blocks by the
+relations with a coordinate at the upper scale
+equal to one and the same coordinate at the lower
+scale equal to $-k_i/k_{i-1}$, or change all
+signs. Put $w'_i=\nu\lambda w_i$. Then
+$\sum_i k_i w'_i=0$ as a vector. Taking signs
+so the lower coefficient is positive, the edge
+coefficients across the cut just below $k_i$
+are
+\[
+                       \frac{\sum_{j<i} k_j w'_j}{k_i}.
+\]
+They are integral by the complementary sum and
+divisibility. At an embedding this formula is
+bounded by $(J+1)\max_j\|w'_j\|_\infty$, with
+$\|\cdot\|_\infty$ here the maximum coordinate
+modulus. The same calculation works on arbitrary
+complex kernel vectors at that embedding.
+All the formulas commute with conjugating the
+embedding and the vector.
+\end{proof}
+
+Define $B_0$ on words in the window $x_\alpha\le x_*$
+by Lemma~\ref{lem:onestep} and its central
+expansion, starting at their earliest window.
+Use the integer expansions in \eqref{eq:coarse}
+for the other words. No input uses $v_i$ for $i>0$. Then
+$qB_0=u$. At coordinate $d_j$, $j\ge1$, only
+words with $x_\alpha>x_{j-1}$ can contribute.
+There are at most a polynomial times
+$N e^{-2n x_{j-1}^2}$ of these by \eqref{eq:type}.
+Thus \eqref{eq:lag} gives
+\begin{equation}\label{eq:B0}
+          \max_\rho\|\rho B_0\|_{\kdF}^2
+                            \kdpoly N e^{2\delta n}.
+\end{equation}
+Indeed the central coefficients are bounded
+and the remaining words number at most a
+polynomial times $N e^{-2nx_*^2}$, absorbing
+the loss in \eqref{eq:small} for small
+$\gamma,\tau$.
+
+\Needspace{8\baselineskip}
+\ntitle{Correcting all conjugate columns}\label{sec:moment}
+
+It remains to solve both equations
+\[
+           q(B-B_0)=0,\qquad
+           (B-B_0)X=Y-B_0X.
+\]
+Let $Z'=YE/T$. The normalized error at embedding
+$\rho$ of the matrix is
+\begin{equation}\label{eq:error}
+                    C_\rho=Z'-(\rho B_0)Z .
+\end{equation}
+The columns of $C_\rho$, called moment columns
+below, are indexed by \emph{all}
+embeddings $\sigma$ of $K$, independently of $\rho$.
+They belong to the complex kernel of $\rho q$.
+Indeed $q=\lambda Y\tp$, $u=\lambda X\tp$ and
+\[
+                     qY=\lambda Y\tp Y=\lambda X\tp X=uX.
+\]
+Thus $q(Y-B_0X)=0$. Both $X$ and $Y$ are rational,
+so multiplying the transported equality by $E/T$
+gives the claim.
+
+We use the integral generators of
+Lemma~\ref{lem:generators} together with three
+kinds of further integral relations on the list
+of selected entries.
+\begin{itemize}
+\item Use the consecutive relations
+\eqref{eq:edge} between $d_j$ and $d_{j+1}$.
+\item Use the adjacent relations between $v_{i-1}$
+and $v_i$ in Section~\ref{sec:completion}.
+\item Join each additional entry at zero to
+$d_0$ by a relation with two nonzero bounded
+coefficients. The ratios belong to a fixed finite
+set, so clearing their denominators suffices.
+\end{itemize}
+The first two lists give the path shown below.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  pt/.style={draw=ink,rounded corners=3pt,fill=white,
+             minimum width=10mm,minimum height=7mm},
+  desc/.style={font=\small\sffamily,inner sep=2pt,fill=white}]
+  \draw[ink,thick] (0,0)--(12,0);
+  \node[pt] at (0,0) {$d_M$};
+  \node[fill=white] at (1.5,0) {$\cdots$};
+  \node[pt] at (3,0) {$d_1$};
+  \node[pt,fill=mist] at (6,0) {$d_0=v_0$};
+  \node[pt] at (9,0) {$v_1$};
+  \node[fill=white] at (10.5,0) {$\cdots$};
+  \node[pt] at (12,0) {$v_{I_*}$};
+  \draw[sea,thick,->] (0,0.84)--(12,0.84);
+  \node[desc,text=sea] at (6,0.84) {equal letter magnitudes at $\rho$};
+  \draw[ink,thick,<-] (0,-0.87)--(12,-0.87);
+  \node[desc,text=ink] at (6,-0.87) {unequal letter magnitudes at $\rho$};
+  \draw[sea,thick,->] (12,-0.36)--(12,-1.85)--(9.6,-1.85);
+  \draw[ink,thick,->] (0,-0.36)--(0,-1.85)--(2.4,-1.85);
+  \node[pt,minimum width=7.1cm,fill=mist] at (6,-1.85)
+              {$k_0\lambda,\quad k_1\lambda,\quad\ldots,\quad k_J\lambda$};
+\end{tikzpicture}
+\end{center}
+Each endpoint has an expansion on \eqref{eq:coarse} by
+\eqref{eq:small}. This redundancy lets us choose
+the direction of summation independently at
+different infinite places. The list of integral
+relations is the same at every place.
+
+For a relation $k$ write $H_k$ for its house,
+the maximum over all its entries and embeddings.
+All $H_k$ are bounded by \eqref{eq:small} up
+to a fixed factor. We will decompose
+\begin{equation}\label{eq:resolve}
+                  C_\rho=\sum_k(\rho k)c_{k,\rho}
+\end{equation}
+with $k$ a column and $c_{k,\rho}$ a row.
+For each relation set $F_k=\max_\rho\|c_{k,\rho}\|_2$.
+The bound needed for the eventual integral
+rounding is
+\begin{equation}\label{eq:budget}
+        H_k^2\left(1+\sqrt N F_k+F_k^2\right)
+                                \kdpoly N e^{2\delta n}.
+\end{equation}
+The middle term reflects integral distribution
+over repeated words. A mere bound on the real
+operator norm before rounding would miss it.
+
+\paragraph{First estimates.}
+Every entry of $Z'$ is bounded, because
+$Z'^*Z'=Z^*Z$. For a uniform column $\sigma$
+of $Z$, each entry is $O(1/\sqrt N)$. In a
+nonuniform column the sum of absolute values
+is $\ll\sqrt N e^{-4n x_*^2}$ by
+\eqref{eq:margin} and \eqref{eq:t}. Consequently
+the sum in any column over words with $x_\alpha>x$
+for $0\le x\le x_*$ is
+$\kdpoly\sqrt N e^{-2n x^2}$. The symbol
+$\kdpoly$ in this assertion allows only a
+polynomial factor.
+
+Eliminate the extra entries at zero using their
+bounded relations with $d_0$. This uses coefficients
+$\kdpoly\sqrt N$, meeting \eqref{eq:budget}.
+Eliminate the at most $5d$ entries from the
+completion by their expansions on
+\eqref{eq:coarse}. These have no input columns
+in $B_0$, so their coefficients are bounded.
+For each moment column the remaining error
+coordinates $w$ satisfy
+\begin{align}
+ |w_{d_j}|&\kdpoly \sqrt N
+       \exp\big(n(g_j-2x_{(j-1)_+}^2)\big)
+                                      &&(0\le j\le M),\label{eq:djerr}\\
+ |w_{v_i}|&\ll1                       &&(1\le i\le I_*),\label{eq:vierr}\\
+ \max_{\rm coarse}|w|&\kdpoly
+          (1+\sqrt N e^{-2n x_*^2})e^{O_p(\gamma+\tau)n}.
+                                                        \label{eq:raderr}
+\end{align}
+For \eqref{eq:djerr} use the support and
+coefficient bounds of $B_0$. The bounded
+$Z'$ term is absorbed since $2x_*^2<\beta$.
+
+\Needspace{8\baselineskip}
+\ntitle{Summing the same relations from opposite ends}\label{sec:prefix}
+
+Fix $\rho$ and one moment column. Starting at
+one endpoint of the path, eliminate successive
+coordinates by their consecutive relations.
+If the two coefficients of an edge are $a,-b$
+and the corresponding entries are $d,d'$,
+the coefficient used, up to sign, is
+\begin{equation}\label{eq:prefix}
+        \frac{\sum_{i\text{ before the cut}}
+                        \rho(q_i) w_i}{\rho(ad)},\qquad ad=bd'.
+\end{equation}
+This follows by summing the weighted coordinates.
+All earlier relations have weighted sum zero.
+At the final vertex the remaining coordinate
+is the total weighted path sum divided by that
+vertex's entry. We then clear this vertex by
+its expansion on \eqref{eq:coarse}.
+
+\begin{lemma}\label{lem:prefix}
+The coefficients at the edges indicated below
+can be chosen with the following bounds, up to
+polynomial factors in $n$.
+\begin{align}
+  d_j,\ d_{j+1}:\quad&
+               \sqrt N e^{-2n x_{(j-1)_+}^2}
+                                  &&(0\le j<M),\label{eq:innercoeff}\\
+  v_{i-1},\ v_i:\quad&
+               \sqrt N e^{-n s_i} &&(1\le i\le I_*).
+                                                        \label{eq:uppercoeff}
+\end{align}
+The final coordinate to be cleared on
+\eqref{eq:coarse} is $\kdpoly\sqrt N e^{-c_0 n}$
+for some $c_0>0$ independent of sufficiently
+small $\gamma,\tau$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\rho$ is uniform. Start
+at $d_M$. All $R_{j\rho}$ are the same number
+$R$. At the edge between $j$ and $j+1$ the
+denominator in \eqref{eq:prefix} has modulus
+$\asymp R$. For each $l>j$ the factor
+$|\rho d_l|\ll R e^{-ng_l}$ cancels the positive
+exponent $ng_l$ of \eqref{eq:djerr}. The sum after
+division is $\kdpoly\sqrt N e^{-2n x_j^2}$, which suffices.
+At an upper edge the numerator from the central
+and earlier entries is $\kdpoly R\sqrt N$.
+The earlier upper entries have the same bound
+by \eqref{eq:vierr}. The denominator is
+$\asymp R e^{ns_i}$. This proves
+\eqref{eq:uppercoeff}. At the last vertex the
+remaining coordinate is $\kdpoly e^{\theta n}$
+since $s_{I_*}=\beta-\theta$.
+
+Suppose now that $\rho$ is nonuniform. Start
+at $v_{I_*}$. For an upper edge the numerator
+is $\kdpoly R_{0\rho}e^{n(\beta-\theta)}$.
+Dividing by a quantity of size
+$R_{0\rho}e^{ns_i}$ proves \eqref{eq:uppercoeff}.
+For a central edge $j,j+1$ the denominator has
+size $R_{j\rho}$. The upper vertices contribute
+$\kdpoly e^{n(\beta-\theta)}$ after division,
+since $R_{0\rho}\le R_{j\rho}$. In using this
+estimate for \eqref{eq:innercoeff} we use
+$2x_*^2<\theta$.
+
+The other terms of the numerator come from
+$l\le j$. By \eqref{eq:djerr} they are bounded by
+\[
+           |\rho d_l|\, |w_{d_l}|
+                  \kdpoly R_{l\rho}\sqrt N
+                                      e^{-2n x_{(l-1)_+}^2}.
+\]
+The right side achieves its largest displayed
+exponential bound at $l=j$ by
+\eqref{eq:increase}. This proves
+\eqref{eq:innercoeff}. Finally the denominator
+at $d_M$ is comparable to $R_{M\rho}e^{-n g_M}$.
+For $l<M$ apply the same monotonicity up to
+$M-1$ and use $R_{M-1,\rho}\le R_{M\rho}$.
+For $l=M$ use \eqref{eq:djerr} directly.
+Since $x_{M-2}\ge x_*/2$, the last coordinate
+is at most a polynomial times
+\[
+       \sqrt N e^{n\gamma}
+                      \left(e^{-n\theta}+e^{-n x_*^2/2}\right).
+\]
+Choose $\gamma<\min(\theta/2,x_*^2/4)$.
+A nonuniform $\rho$ entails $S>0$, so $M\ge3$
+in this case. This proves the final assertion.
+\end{proof}
+
+After clearing the final vertex, the remaining
+vector on \eqref{eq:coarse} is in its kernel.
+By \eqref{eq:raderr}, the final-coordinate
+bound and Lemma~\ref{lem:generators}, the remaining
+coefficients are
+$\kdpoly\sqrt N e^{-c_1 n+O_p(\gamma+\tau)n}$
+with $c_1>0$ independent of the two small
+parameters. Only a fixed number of the estimates
+\eqref{eq:small} have been multiplied here.
+The prefix formulas avoid multiplying a loss
+through the successive levels.
+
+\paragraph{Verification of the cost.}
+For a central edge $H_k\ll e^{n\max(g_j,g_{j+1})}$.
+Both gaps are at most $\delta+x_{(j-1)_+}^2$
+by \eqref{eq:lag}. Apply \eqref{eq:innercoeff}
+to get \eqref{eq:budget}. For an upper edge
+$H_k\ll e^{n(s_i-s_{i-1})}$, so
+\eqref{eq:uppercoeff} and \eqref{eq:uppergap}
+give the same result. For the other relations
+use the exponential savings above or the
+bounded coefficients at zero. This proves
+\eqref{eq:resolve}--\eqref{eq:budget}.
+All formulas respect conjugation, which sends
+$\rho$ to $\bar\rho$ and permutes the moment
+columns by $\sigma\mapsto\bar\sigma$.
+
+\Needspace{8\baselineskip}
+\ntitle{Rounding in the exact equations}\label{sec:rounding}
+
+The two directions used in the proof of
+Lemma~\ref{lem:prefix} were chosen over the
+infinite places. They need not yield algebraic
+coefficients. The passage back to integers uses
+the type sums twice.
+
+\paragraph{A real solution.}
+For each $k,\rho$ solve $l_{k,\rho} Z=c_{k,\rho}$
+by
+\[
+           l_{k,\rho}=c_{k,\rho}(Z^*Z)^{-1}Z^* .
+\]
+This row is constant on each type and has
+Euclidean norm $\ll F_k$ by Lemma~\ref{lem:X}.
+The conjugation rule at the end of
+Section~\ref{sec:prefix} makes the list of these
+rows over $\rho$ a point of the real scalar
+extension $K_\R=K\otimes_\Q\R$ in each coordinate.
+Write $m_{k\alpha}\in K_\R$ for the sum within
+type $\alpha$, and extend the house notation
+to the maximum of the component moduli in
+$K_\R$. Cauchy--Schwarz and constancy on types
+give
+\begin{equation}\label{eq:l1}
+ \sum_\alpha\kdhouse{m_{k\alpha}}\ll\sqrt N F_k,
+ \qquad
+ \sum_\alpha\frac{\kdhouse{m_{k\alpha}}^2}{N'_\alpha}
+                                      \ll F_k^2 .
+\end{equation}
+Only surviving types are used. Taking the maximum
+over the fixed number of embeddings costs at
+most a fixed factor.
+
+Let $M$ in this section denote the matrix whose
+column of type $\alpha$ is
+$\sum_k k\,m_{k\alpha}$. Equations
+\eqref{eq:error} and \eqref{eq:resolve}, and
+invertibility of $E$, give
+\begin{equation}\label{eq:affine}
+                  q M=0,\qquad
+                  M X_0=Y-B_0 X .
+\end{equation}
+There is also an integral solution $M_*$.
+Indeed $X_0$ has an integer left inverse by
+Lemma~\ref{lem:X}. Multiplying $Y-B_0X$ on the
+right by that inverse gives such a solution. The product is killed
+by $q$ because $qY=uX$.
+No estimate on $M_*$ is needed.
+
+\paragraph{The first rounding.}
+The homogeneous system in \eqref{eq:affine}
+is spanned over $K$ by outer products $k h\tp$,
+where $k$ runs over our target relations and
+$h$ over the integral kernel vectors for
+$X_0\tp$ in Lemma~\ref{lem:X}. Indeed the
+columns must lie in the first kernel and the
+rows in the second. These integral products
+span after real scalar extension as well.
+Write $M-M_*$ as a linear combination of a
+basis chosen from these products, with
+coefficients in $K_\R$. Round each coefficient
+in a fixed fundamental domain of $\cO$.
+Adding back $M_*$ gives an integral solution
+$\widetilde M$ satisfying
+\begin{equation}\label{eq:first-round}
+           \kdhouse{\widetilde M-M}
+                      \kdpoly e^{O_p(\gamma+\tau)n}.
+\end{equation}
+The number of basis vectors is polynomial in
+$n$, and their entries satisfy the stated
+bound. They need not generate the integral
+kernel. The existence of $M_*$ is what permits
+rounding in a sublattice.
+
+\paragraph{The second rounding.}
+Independently round each $m_{k\alpha}$ to
+$b_{k\alpha}\in\cO$ with bounded error. Distribute
+$b_{k\alpha}$ among the $N'_\alpha$ words by
+dividing each of its fixed integral basis
+coefficients as equally as possible into
+integers. For one integer $b'$ and $N'$ slots,
+the sum of squares is at most
+$|b'|+(b')^2/N'$, by the two neighboring
+integer choices. Thus for each relation $k$
+we obtain an integral row $b_k$ on all the
+words with
+\[
+     \max_\rho\|\rho b_k\|_2^2
+               \kdpoly 1+\sqrt N F_k+F_k^2
+\]
+by \eqref{eq:l1}. The sum $\sum_k k b_k$ is
+killed by $q$. Its squared Frobenius norm is
+$\kdpoly N e^{2\delta n}$ at every embedding
+by \eqref{eq:budget} and the polynomial number
+of terms.
+
+Its type sums may differ from $\widetilde M$.
+For each type the difference is an integral
+kernel vector of house $\kdpoly e^{O_p(\gamma+\tau)n}$
+by \eqref{eq:first-round} and the bounded second
+rounding errors. Put the entire difference on
+one surviving word of that type. There are
+only polynomially many types. For sufficiently
+small $\gamma,\tau$ the squared cost of this
+last operation is $\kdpoly N$. The resulting
+correction $D$ satisfies
+\[
+                qD=0,\qquad DX=Y-B_0X,\qquad
+          \max_\rho\|\rho D\|_{\kdF}^2\kdpoly N e^{2\delta n}.
+\]
+Thus $B_1=B_0+D$ satisfies the required equations
+and norm bound simultaneously.
+
+\Needspace{8\baselineskip}
+\ntitle{Surjectivity and the sharp constant}\label{sec:finish}
+
+Take one disjoint triple $i,j,l$ of equal
+input values of a common type for each of the
+integral kernel generators $k$ of
+Lemma~\ref{lem:generators}. The balanced type
+alone has exponentially many remaining copies.
+Add to $B_1$ the following matrix for each triple:
+\[
+           \big(k-B_1(e_i-e_j)\big)(e_i-e_l)\tp .
+\]
+The left factor is killed by $q$, and the right
+factor kills $X$ since the rows at $i,l$ agree.
+The new map $B$ sends $e_i-e_j$ to $k$. The
+triples are disjoint, so all these equations hold
+at once. The image contains the full integral
+kernel of $q$. Moreover $u$ and $q$ have the
+same image ideal $J_0$, since the entries of
+both span $\Lambda$ additively. Hence $B$ is
+surjective and splits over the free target.
+The norm estimate persists by \eqref{eq:small}
+and the polynomial number of generators.
+Undo the common scalar on $u,q$ and restore
+the designated axes by the identity. All
+assertions about the scalar and coefficient
+equations persist.
+
+\paragraph{Uniformity of the construction.}
+For clarity, fix $\theta$ and $x_*$ with
+$2x_*^2<\theta$ as well as the conditions of
+Section~\ref{sec:upper}. The strict losses in
+\eqref{eq:margin}, the last coordinate of
+Lemma~\ref{lem:prefix}, the exterior window
+count and the maximum single-letter ratios
+are then bounded away from zero in the exponent.
+In the bounds \eqref{eq:small},
+\eqref{eq:raderr} and \eqref{eq:first-round},
+the coefficients of $\gamma+\tau$ in the
+exponents are bounded in terms of the fixed
+row only. The number of levels of
+\eqref{eq:coarse} affects multiplicative
+constants, since the prefix formulas use sums
+divided by the next scale. Choose $\gamma$
+small enough for the step restrictions and for
+these losses to be less than half the indicated
+margins, also less than $\beta/2$. Next take
+$\tau$ sufficiently small for \eqref{eq:deep},
+for the positive Gram remainder in
+Lemma~\ref{lem:completion} and for the same
+strict margins. Finally choose $\kappa$ below
+the allowed entropy and deletion bounds in
+Sections~\ref{sec:selection}, \ref{sec:conductor}
+and \ref{sec:coefficients}. This order works
+for every $1/n\le\delta\le\delta_0<1$.
+
+The $M$ new entries in \eqref{eq:dj} beyond
+the first are counted by Lemma~\ref{lem:count}.
+All other entries number $O_p(1+\log(1/\delta))$.
+The Frobenius estimate, which bounds the operator
+norm, now proves Proposition~\ref{prop:upper}.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Assume $S>0$. Up to rank $\lfloor\sqrt{n/\log n}\rfloor$
+take
+\[
+           \delta=\left(\frac{\pi S}{r-C\log r}\right)^2
+\]
+with a sufficiently large fixed $C$. For large
+$r_0$ and $n$, this lies in the permitted range.
+By \eqref{eq:J} and \eqref{eq:rankupper} the
+rank is at most $r$. Expanding $n\delta$ gives
+the required upper estimate. Above this cutoff,
+reuse the comparison at the cutoff. The entire
+excess is then $O_p(\log n)$. When $S=0$, take
+$\delta=\max(1/n,e^{-c r})$ with $c>0$ small,
+using $J(\delta)=0$. This gives the asserted
+improvement. The lower estimates were proved
+in Sections~\ref{sec:trace} and \ref{sec:lower}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A second rank law when all local deviations vanish}\label{sec:zero}
+
+In the case $S=0$, root-of-unity factors can
+be removed by multiplying the separate input
+axes by units of absolute value one. Write
+$M=N'$ in this section and the next. After
+rescaling the read, the remaining input row
+then consists of $M$ ones. If we ask only
+for \eqref{eq:reading}, summing the columns
+takes rank one at norm $\sqrt M$.
+
+Now require also that $q$ have dual norm $\sqrt M$
+at every embedding and that the least lifts be
+preserved. Equivalently, writing $y_i$ for the
+columns of the rotated map, we have
+\begin{equation}\label{eq:flat}
+          q y_i=1,\qquad
+          \sum_{i=1}^{M}y_i=q^*,\qquad \|q\|^2=M
+\end{equation}
+at every embedding. The adjoint here uses the
+target metric. These identities follow from the
+strong requirements, but make sense for every
+target satisfying \eqref{eq:admissible}.
+
+\begin{theorem}\label{th:zero}
+Suppose \eqref{eq:flat} and \eqref{eq:admissible}
+hold over any number field and the rank is at most $r$. Put
+$C=r\,\kdav_\sigma\|B_\sigma\|_{\kdop}^2/M$.
+Then
+\begin{equation}\label{eq:double}
+                  \sqrt M/2\le(8C)^{2^{r-1}-1}.
+\end{equation}
+For $S=0$ the upper estimate for the strong
+problem improves to
+\[
+           \kdU_n(r)\le\beta n+O_p(n\,2^{-r}+\log n)
+                           \qquad(r_0\le r\le n).
+\]
+Thus for polynomial loss over $\sqrt M$ in
+the maximum or root mean square norm, the
+threshold rank is
+$\log_2(n/\log n)+O_p(1)$, where the lower
+additive constant may depend on the allowed
+polynomial.
+\end{theorem}
+
+\begin{proof}
+For each integral vector $z$ put
+$R(z)^2=\kdav_\sigma\|z\|_\sigma^2$.
+Choose a column $y_0$ of smallest $R$ among
+the $M$ columns and put $k_i=y_i-y_0$.
+Then $\sum_i R(k_i)^2\le4MC$ and $C\ge1$
+by \eqref{eq:trace} and the arithmetic--geometric
+mean inequality.
+
+Grow a subspace $V$ starting with $y_0$ and
+adjoining independent $k_i$. Let $D$ be the
+product of the $R$-lengths of the differences
+already adjoined, initially one. Let $t_\sigma$
+be the norm of the restriction of $q$ to $V$.
+The volume of the list of differences divided
+by its volume with $y_0$ adjoined is $t_\sigma$,
+since the distance of $y_0$ from the kernel
+in $V$ is $1/t_\sigma$. The denominator has
+geometric mean at least one by
+\eqref{eq:admissible}. Hadamard's inequality
+on the numerator therefore gives
+\begin{equation}\label{eq:tbound}
+               \operatorname{gm}_\sigma t_\sigma\le D.
+\end{equation}
+Here $\operatorname{gm}$ denotes geometric mean.
+If $P_\sigma$ denotes orthogonal projection to
+$V$, then $q P_\sigma\sum_i k_i=t_\sigma^2-M$.
+The terms already in $V$ vanish under this
+functional. Consequently
+\[
+           \sum_{k_i\notin V}\|k_i\|_\sigma
+                         \ge M/t_\sigma-t_\sigma .
+\]
+When $D<\sqrt M/2$, averaging gives
+$\sum_{k_i\notin V}R(k_i)\ge M/(2D)$, since
+$t_\sigma\le\sqrt M$. A shortest outside
+difference then has $R$-length at most $8CD$
+by the sum of squares bound. Thus the new value of $D$
+is at most $8CD^2$.
+The process must reach $D\ge\sqrt M/2$ after
+at most $r-1$ steps. Iteration proves
+\eqref{eq:double}.
+
+For the upper bound the step count in
+Section~\ref{sec:steps} was zero. In the
+recurrence for $s_i$ the uncapped terms are
+$2\delta(2^i-1)$. Once the fixed step cap
+applies, only a bounded number of steps remain.
+Thus the full rank is at most
+$\log_2(1/\delta)+O_p(1)$.
+Take $\delta=\max(1/n,C_p 2^{-r})$ for a large
+constant $C_p$. The assertion on rank follows
+from this upper bound and \eqref{eq:double},
+since $\log M=n\log b+o(1)$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{How field degree changes the geometric mean}\label{sec:degree}
+
+The geometric mean admits a genuinely different
+behavior even for the same all-ones input. We
+retain \eqref{eq:flat} and allow the target
+entries to be algebraic integers in the comparison
+field. We do not impose \eqref{eq:coeff} here.
+
+\begin{theorem}\label{th:degree}
+Assume \eqref{eq:flat} and \eqref{eq:admissible}
+over a field of degree $d'$, with rank at most
+$r\ge2$. Put
+\[
+  G=\operatorname{gm}_\sigma
+            \frac{\|B_\sigma\|_{\kdF}^2}{M}.
+\]
+Then
+\begin{equation}\label{eq:degree}
+                \sqrt M\le
+       (4\sqrt G)^{\,\sum_{j=1}^{r-1}(d'+1)^j}.
+\end{equation}
+Conversely, for the all-ones row and each integer
+$h\ge2$, there is a split rank-two comparison
+to unit axes over a totally real field of degree
+at most $4(h+2)$ satisfying \eqref{eq:flat} and
+\begin{equation}\label{eq:degreeupper}
+          \kdav_\sigma\log\|B_\sigma\|_{\kdop}
+           \le\tfrac12\log M+
+                         O\!\left(1+\frac{\log M}{h}\right)
+                        \qquad(M\ge10).
+\end{equation}
+At rank two, for $M=b^n$ the least degree
+needed for a polynomial loss is therefore of
+order $n/\log n$. Degree $O(n)$ suffices for
+bounded loss.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Write $C_\sigma=\|B_\sigma\|_{\kdF}^2/M$.
+The norm of the map is at least one by
+\eqref{eq:flat}, hence $C_\sigma\ge1/M$.
+Applying \eqref{eq:admissible} to the individual
+columns and then using the arithmetic--geometric
+mean inequality over columns gives $G\ge1$.
+
+Repeat the growing subspace argument with
+\[
+             R(z)^2=\kdav_\sigma
+                       \frac{\|z\|_\sigma^2}{C_\sigma}.
+\]
+We have $\sum_i R(k_i)^2\le4M$ and
+\eqref{eq:tbound} now holds with $D$ the
+product of $\sqrt G R(k_i)$ for the selected
+differences. Each such factor is at least one.
+Suppose $m$ differences are still outside $V$.
+If $m=0$ then $t_\sigma=\sqrt M$ and we are done.
+For $1\le m\le M/2$, the $M-m$ columns in
+$V$ each have value one under $qP_\sigma$,
+and the remaining columns have sum of norms
+at most $\sqrt{mMC_\sigma}$. Hence
+\[
+        M-m\le t_\sigma^2+t_\sigma\sqrt{mMC_\sigma},
+       \qquad
+        \frac{\sqrt M}{t_\sigma}\le2(1+\sqrt{mC_\sigma}).
+\]
+Divide by $\sqrt{C_\sigma}$ and take the product.
+On the right use $1/\sqrt{C_\sigma}\le\sqrt M$
+at every embedding and $1/\sqrt{C_\sigma}\le1$
+at some embedding. It follows that
+\[
+    \frac{M^{d'/2}}{D^{d'}G^{d'/2}}
+        \le4^{d'}\sqrt m\,M^{(d'-1)/2},\qquad
+               \sqrt{M/m}\le(4 D\sqrt G)^{d'} .
+\]
+The latter inequality holds trivially for
+$m>M/2$. Choose a shortest outside difference.
+Its $R$-length is at most $2\sqrt{M/m}$,
+so the new product is at most
+$(4D\sqrt G)^{d'+1}$. Iterating from one until
+all columns belong to the span proves
+\eqref{eq:degree}.
+\end{proof}
+
+\begin{proof}[Construction for \eqref{eq:degreeupper}]
+Choose an odd $m\in\{h,h+1\}$. Define monic
+integer polynomials by
+$P_0=1$, $P_1=X$, $P_{j+1}=X P_j-P_{j-1}$.
+Set
+\[
+             g(t)=t P_{m-1}(t-3),\qquad
+                      f(t)=(M-t)g(t)-1 .
+\]
+There are $m$ roots of $f$ in $(0,5)$ and
+one in $(M-1,M)$. Indeed
+$P_{m-1}(2\cos\theta)=\sin(m\theta)/\sin\theta$.
+At $t=3+2\cos((j+\tfrac12)\pi/m)$,
+$0\le j<m$, the signs of $f$ alternate, starting
+and ending positive. Also $f(0)=f(M)=-1$,
+while $f(M-1)>0$ by the recurrence.
+These intervals account for all $m+1$ roots.
+
+The polynomial is irreducible. Otherwise one
+nonconstant monic integral factor of $-f$ would
+have only roots in $(0,5)$ and hence value greater
+than one at $M$, impossible since $-f(M)=1$.
+For any root $t$, both $t$ and $M-t$ are totally
+positive algebraic units, by the evaluations
+at zero and $M$. Work in the totally real field
+obtained by adjoining
+\[
+               u=\sqrt{M-t},\qquad v=\sqrt t
+\]
+to $\Q(t)$. These too are units. Take
+\[
+  q=(u,v),\qquad k=(-v,u)\tp,\qquad
+  y_0=(1/u,0)\tp,\qquad y_1=y_0+(v/u)k .
+\]
+Use $M-1$ copies of $y_0$ and one copy of $y_1$.
+Their sum is $q\tp$ and each has value one.
+The determinant of $y_0,y_1$ is the unit $v/u$,
+so the map is an integral split surjection.
+
+One singular value is one by \eqref{eq:flat}.
+The product of the squared singular values is
+the sum of squared two-column minors. Thus at
+the embedding labeled by $t$ the squared norm is
+\[
+                       \max\{1,(M-1)t/(M-t)\}.
+\]
+It is bounded by an absolute constant for the
+first $m$ roots. At the final root,
+$(M-t)^{-1}=g(t)\le M^m$ since the monic $g$
+has all its roots in $[0,5]$. The squared norm
+is therefore at most $M^{m+2}$. Every root
+occurs equally often in the average, proving
+\eqref{eq:degreeupper}.
+
+Finally $\log G\le2\kdav_\sigma\log\|B_\sigma\|_{\kdop}
+-\log M+\log r$. Inserting a polynomial tolerance
+in \eqref{eq:degree} at rank two gives the
+necessary degree, and \eqref{eq:degreeupper}
+gives sufficiency.
+\end{proof}
+
+The construction concentrates the large norm
+at the embeddings of one root. It preserves
+the scalar observation and every physical
+least lift. Its two output entries generally
+lie outside the additive group $\Z$ of the
+input values. This is precisely where it leaves
+the stronger coefficient problem.
+
+\Needspace{8\baselineskip}
+\ntitle{Examples and the normalization of a measured comparison}\label{sec:examples}
+
+\begin{example}[Different behavior at different embeddings]
+Let $\alpha>1$ be the largest real root of
+$X^4-X^3-X^2-X+1$ and take $p=(1,\alpha)$.
+Then $t=\alpha+\alpha^{-1}$ satisfies $t^2-t-3=0$.
+Its other conjugate is strictly between $-2$ and
+$2$, so $t^2-4$ is not a square in $\Q(t)$.
+The four conjugates are $\alpha,\alpha^{-1}$
+and a complex conjugate pair on the unit circle.
+All finite logs vanish since $\alpha$ is a unit.
+Thus
+\[
+                     S=\tfrac14\log\alpha .
+\]
+The two real embeddings require the summation
+from the top of the path in
+Lemma~\ref{lem:prefix}. The complex pair requires
+the summation from the opposite end. The
+constructed matrix preserves four independent
+coefficient columns for all large $n$.
+\end{example}
+
+\begin{example}[A binary row and a fixed integral section]
+For an integer $D\ge2$ set
+\[
+       a=\frac{1+\sqrt{5-4D}}2,\qquad p=(a,1).
+\]
+Here $a\bar a=D-1$, so $\|p\|^2=D$ at both
+embeddings. At infinity the contribution to
+$S$ is $\tfrac12\log|a|$ and the finite
+contribution is the same by integrality and the
+product formula. Thus $S=\tfrac12\log(D-1)$.
+Specify the word made entirely of the second
+letter. Its coordinate vector is an integral
+section of the scalar map. It remains so in the
+target, in addition to the preservation of the
+least lifts. The norm penalty in
+\eqref{eq:main} above the first term is
+\[
+                  \frac{\pi^2\log^2(D-1)}4
+                                      \frac{n}{r^2}
+\]
+up to the indicated error. The case $D=2$
+belongs to $S=0$.
+\end{example}
+
+In the project's calculation of fifteen measured
+quotients of the four outputs of CP397,
+\kdtriples{} give the common denominator
+\[
+               D=212472507693383870307459679433833755323564751750
+\]
+with collective content one and primitive unit
+embeddings after clearing. Therefore the binary
+example applies to their common auxiliary factor
+as in Section~\ref{sec:denominator}. Even if
+a rank-two auxiliary can be found separately
+at every length, an integral contraction from
+the tensor power preserving this row needs
+rank at least $2^n$ by \eqref{eq:trace}. The
+theorem quantifies the loss for a smaller rank.
+
+\paragraph{Different scalar metrics.}
+In general suppose the input Gram at $\sigma$
+is $D_\sigma^n$ times the identity, and a
+presentation condition on the target gives
+$f(L)/\rank L\ge(n/2)\log D_{\rm eff}$ for
+every sublattice in the physical metric. Divide
+the target Gram by $D_{\rm eff}^n$ and use unit
+input coordinates. Returning to the original
+metrics adds
+\[
+          \frac n2\left(\log D_{\rm eff}
+                    -\kdav_\sigma\log D_\sigma\right)
+\]
+to the mean log norm. The lower bound for
+this normalization must include the shift.
+For an upper application one must separately
+verify the presentation condition and the
+required metric of the scalar quotient. Common
+rescaling of a row in the proof leaves the
+matrix unchanged, but by itself gives no such
+verification.
+
+\paragraph{Scope.}
+The designated words in this paper are coordinates
+of a tensor product of the auxiliary rows.
+The statement gives no simultaneous comparison
+of the original CP397 forgetting maps on their
+given integral coordinates. For the distinction
+see \kdleast{} and \kdcut{}. Nor does the
+preservation of the coefficient columns require
+all possible integral sections to have prescribed
+images.
+
+\paragraph{Checks and sources.}
+We used the fixed-rank integral square lemma of
+\ksnew{}, the ideal class theorem and Dirichlet's
+unit theorem. For independent checks on the
+successive restricted cases see \kdpricecheck{},
+\kdrankcheck{}, \kdallcheck{}, \kduncheck{} and
+\kdmarkcheck{}. The proof here treats varying
+archimedean norms and the full coefficient
+equations directly.
+
+\end{document}
