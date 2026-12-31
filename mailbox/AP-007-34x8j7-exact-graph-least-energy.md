@@ -22,7 +22,7 @@ Here c(T_*X)=cX−17X_3. This follows by subtracting the upper least contrasts; 
 [59745482688478790190/20217638861, −7587634104/2888234123]
 [          −7587634104/2888234123,    96903/41489483176895].
 ```
-In particular the zero set is exactly the common physical least line, not all the zeroes of the indefinite difference of the aggregate squared norms.
+In particular the zero excess occurs exactly on the two-dimensional aggregate plane X_3=cX=0. Zero excess only says that each endpoint is its own least representative; it does not say their physical lengths agree. Their lengths agree on the smaller common physical least line. For example X=(0,357,306,0) gives the common integral least parameter with site-three pin −20 and five unpinned entries 4. It has zero excess but the second squared physical norm exceeds the first by 480.
 
 ## Uniform intrinsic two-row cap: an extensive sharp price
 
