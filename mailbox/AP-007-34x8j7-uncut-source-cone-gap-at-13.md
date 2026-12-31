@@ -36,3 +36,22 @@ The normalized source norm is O(n) by bounded profile weights on O(n) rows and n
 ## Separately, a cheaper full-norm envelope
 
 On the same equal-count original rung, for interpolation one may keep the full 7^b Q0^r residue rule and drop 11^n. The old jointly uniform preparation residues mod Q0^r, with r≥n eventually, remain literally unchanged; the filled trace is Q0-unimodular. On at most n digit grades the actual support (s,10s] fits one (s,Q0s] period. The [integer-coordinate full norm](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FullNorm/Rules.lean#L364-L428) and its chart transport therefore give the envelope without assuming independence of Gaussian chart rows. This uses Q0 from the original calibration, not the auxiliary height prime in the source cut. It removes 11^n from the physical rounding error and leaves the exact cut unchanged; it does not make the recompleted polynomial uniform modulo 13^n. The Q0-only retained record is smaller than T, so it remains subject to the same restricted uncut-operand gap.
+
+## Higher-depth refinement: a gap at the required uncut radius
+
+The preceding one-digit proof has a paired higher-depth improvement. For each fixed n, consider the matrix on the Gaussian limbs of G that returns both k-tuples of named jet changes, after dividing the literal trace change by its global multiplier M0. It is an **integral** 2k-by-2k matrix. The preceding mod-13 branch argument proves it invertible modulo 13, hence modulo every 13^h. This is the reason higher-depth matching works; it does not divide by a local root factor over the thicker quotient. Independent exact unit-pivot checks at n=1,2,3 and h=2,3 covered matrices of ranks 18,78,138, wherever tested, and verified their solutions by multiplication. No small n no-wrap assertion is involved.
+
+Choose h=floor(θn), with 0<θ<α=log(sqrt(125)/11)/log(13). Lift the Gaussian coefficient limbs of G into [0,13^h−1]. The same original measure-preserving translation coupling for the k selected named jets modulo 13^h now has
+\[
+  \epsilon_{n,h}=O_b\!\big(n[(11\,13^\theta/\sqrt{125})^n+5^{-2n}]\big),
+\]
+still exponentially small. The input-dependent physical correction has size O(M0·13^h sqrt(ng)), rather than the one-digit size. Compare the genuine uncut operand on the same h full digit grades, one (s,13s] period per grade. The weight λ≤s meets the depth-h stairs condition. The original source full Taylor vector is uniform modulo 13^n and h<n. Every one of these grade profiles has w≥1 on (2s,5s], so the identical-actor lower mass is at least h·log(5/2)·k(79n+9)/(168n). The coupled information error is at most 2 sqrt(h₂(ε_{n,h})+ε_{n,h}hk log 13); the independent comparator has norm sqrt(hk log 13) before λ. All changes of pairing arguments proceed in the same order as above.
+
+It follows for centered T-dependent points y that
+\[
+ \liminf \frac{d(x_a,y)}{n}\ge
+ \frac{79\sqrt{30\theta}}{168}\frac{\log(5/2)}{\sqrt{\log 13}} .
+\]
+Letting θ increase to α gives a lower bound of about 0.11733. For the smaller Q0-only T, repeat the translations with M0 replaced by 7^b Q0^r; then any θ<β=log(sqrt(125))/log(13)<1 works and the bound increases to about 1.42960. This uses the original 13-uniform law of x_a, not a law for a Q0-only recompletion.
+
+In the growing regime under consideration the normalized source marked-operand radius is O(n/sqrt(Q_ht^w))=o(n). Thus the retained-record-only approximation of this **specified original uncut operand** cannot meet that radius, even when a physical near-least completion preserves the final cut exactly. The source cut need not be implemented by approximating that old uncut operand: it may price different recompleted operands. No unconditional obstruction to a charged witness for the unchanged final cut is asserted.
