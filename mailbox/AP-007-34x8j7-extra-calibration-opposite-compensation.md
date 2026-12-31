@@ -14,6 +14,12 @@ For any rational prime p with 2q≤p≤t at which the two conjugate sheets are s
 ```
 This is the same proof mechanism as [the source's flattened calibration inequality](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/FixedPrime/PairingPeriodic.lean#L262-L288), retaining the j-dependence. It is not an exact value. For smaller d the same argument keeps only the nonnegative staircase weights on the active grades. No acuteness of o was used in the individual estimate.
 
+There is an exact finite coefficient for the current equal-n stacks. Put h=H_{2n}−H_n, with H_k the harmonic numbers. At scale one the left endpoints are l_a=2n/a, a=n+1,…,2n. For a<b the overlap length is 5l_b−l_a. Summing the window lengths and their pairwise overlaps gives
+```
+ℓ_0 = 8n h,       J_0 = 12n²−2n(7n+5)h.
+```
+The other stacks multiply both lengths by S^i. Thus the finite ratio J_* /(nL_*) is exactly 3/(2h)−7/4−5/(4n), and tends to γ below. Equivalently the grade-j support length at scale one is 2n[5/(n+j+1)−1/(2n−j)], because overlap of j+1 windows starts at l_{2n−j} and ends at 5l_{n+j+1}. This gives an explicit truncated stair sum when d<n.
+
 At Q use d=r; the original I(V mod Q^r) factors through U's determining tape, and the source construction supplies the acute pairing with o. Therefore the weighted **net** contribution at Q is at least m ln Q·(r L_*−J_*). At an additional rational prime p use d_p=⌊r ln Q/(2 ln p)⌋, so p^d_p≤floor√M is in the actual separate modulus roster. Its genuine Frobenius is identity on split odd primes and conjugation on inert primes. For this growing family d_p≥n for all 11≤p≤t once S is large; no joint CRT independence across primes is assumed. The weights on all places over a rational p sum to ln p, including both split places.
 
 ## One weighted move controls the whole extra roster
