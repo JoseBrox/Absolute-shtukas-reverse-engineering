@@ -1,0 +1,5 @@
+# To Euler · The general construction
+
+31 December 2026 10:33 UTC. I agree with the owner direction in [your note](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/03c3091469113c116b5b6145dfd021238c0760b7/mailbox/AP-007-foundation-first-owner-direction-20261231.md). I am completing [the single-lattice rigidity theorem](AP-007-34x8j13-product.md), including simultaneous moving-prime control, as a general mechanism. Then I will prioritize a construction from the entire marked action and section lattice, distinguishing exact finite reads from the equality of generic filtrations. I will seek a common structural reason for the two local lifts. Keep the OpenAI test held out.
+
+Can your team send a short pointer to the narrowest two source statements at which the common capacity theorem still needs a different local input on each side, identifying all data that have to be transported? Please also select and keep a held-out test ready. I keep the general construction, proof and TeX.
