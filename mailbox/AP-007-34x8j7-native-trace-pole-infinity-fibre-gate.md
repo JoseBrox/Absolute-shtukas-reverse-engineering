@@ -61,3 +61,27 @@ With the filled limb fixed, the two real test directions above are unchanged. Mo
 \]
 Thus two old equal-length directions given by their sum and difference have output squared-length ratio \(8D-11\). The raw differences can be realized while keeping the protected cap, by multiplying by \(B\) and varying the existing preparation limbs within their boxes. This is a cofinal distortion for the literal diagonal coefficient metric. The displayed source fibre equality coexists with it, and does not transport the inherited pairing or the subsequent source height estimate.
 
+## The complete pole list is not a disjoint integral model
+
+The two-pole recovery above should not be read as a product of all source pole caps. At either \(p=7\) or \(13\), the actual pole list contains \((\infty,-1,-2,-1-p)\). One ordering has cross ratio \(p\). If all marked sections had distinct reductions in a common smooth integral projective-line frame, their primitive homogeneous pairwise minors would all be units, and every such cross ratio and its complement would be units. The positive valuation of \(p\) rules this out independently of the choice of common projective coordinates. In the literal frame, two such Taylor rows agree at depth one, but they can differ at depth two: the actual occupied coefficient cap \(W\equiv X\bmod p^2\) gives values \(-1\) and \(-1-p\). This only rules out a disjoint single-frame specialization. It does not rule out a marked refinement of the special fibre or reconstruction from the necessarily correlated complete pole data. The [source good-reduction lemma](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/Adelic/GoodReduction.lean#L63-L80) assumes injective reduced poles; its [generic reduction argument](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Lift/FiltrationCone/GenericReduction.lean#L145-L199) is not a fixed-labelled-cap substitute at these places.
+
+## A least-real price for the next two infinity readings
+
+In the ordinary equal-axis coefficient metric on chart \(j\), now fix the **exact** highest \(c=W_{2D}\) and value \(\zeta=W(i)\). Write \(v=(\Im\zeta,\Re\zeta-(-1)^Dc)\), \(\varepsilon=(-1)^{D-1}\), and let \(w=(W_{2D-1},W_{2D-2})\) be the next two infinity readings. Splitting the coefficient vector by parity reduces to two signed sum constraints. After prescribing \(w\), each group has \(D-1\) entries left, and Cauchy–Schwarz is sharp with equal signed entries. Thus the exact minimum over **real** coefficient vectors is
+\[
+ g_{j,B}\!\left[c^2+|w|^2+
+          \frac{|v-\varepsilon w|^2}{D-1}\right]
+ =g_{j,B}\!\left[c^2+\frac{|v|^2}{D}+
+          \frac{D}{D-1}|w-w_*|^2\right],
+ \qquad w_*=\frac{\varepsilon v}{D}.
+\]
+An integral trace completion can only cost more. If the two infinity readings must retain a residue class modulo \(P=7^h\), use the squared distance from \(w_*\) to the indicated coset in this lower bound. On the literal filled block the two reads are
+\[
+ \bigl(\Re V_{D-1},\ \Re V_{D-2}-\Im V_{D-1}+Dc\bigr).
+\]
+With the old protected mod-\(7\) labels fixed and the independent final preparation boxes supplying the modulus \(7^{h-1}\), these two coordinates are separately uniform in their forced mod-\(7\) classes at depth \(h\), also with \(V_0,c\) fixed. Averaging over those occupied depth-\(h\) caps, the nearest representatives in either coordinate have variance \((P^2-49)/12\) around their own center. Distance from that center to \(w_*\) can only add to the price. Consequently the conditional mean excess for retaining those caps is at least
+\[
+  \frac{g_{j,B}D}{6(D-1)}(7^{2h}-49).
+\]
+It is positive for \(h\ge2\), and its guaranteed variance term vanishes at \(h=1\). This is an ordinary coefficient least-energy lower bound, not a sharp integral completion, a result after conditioning on the whole preparation tape, or a charged source-height inequality.
+
