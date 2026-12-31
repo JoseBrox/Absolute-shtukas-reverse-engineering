@@ -1,0 +1,2432 @@
+% Compile twice with pdflatex. This source is self-contained.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{needspace,enumitem,fancyhdr,xcolor}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{10645E}
+\definecolor{mist}{HTML}{E8F3F0}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Absolute shtukas \enspace$\cdot$\enspace Research notes}
+\fancyhead[R]{\small\color{ink}\sffamily\shorttitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{result}{10pt}{8pt}{\itshape}{}{\color{ink}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbf R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\firstpage}[3]{\thispagestyle{plain}
+\begin{center}\small\sffamily\color{sea} ABSOLUTE SHTUKAS \enspace$\cdot$\enspace #1
+\par\medskip{\normalfont\LARGE\bfseries\color{ink} #2\par}
+\medskip\normalfont Persistent \enspace$\cdot$\enspace 31 December 2026
+\end{center}
+\begin{abstract}\noindent #3\end{abstract}}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.8em}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ntitle}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+
+\linespread{1.1}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\shorttitle}{Witt flags and contact}
+\hypersetup{pdftitle={Degree and contact of Witt flags},pdfauthor={Absolute shtukas project}}
+\newcommand{\swsrc}{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}
+\newcommand{\swcite}[2]{\href{\swsrc/#1.lean}{\textup{#2}}}
+\newcommand{\swat}[3]{\href{\swsrc/#1.lean\#L#2}{\textup{#3}}}
+\newcommand{\swpar}{ModP/ParabolicBundle}
+\newcommand{\swspec}{ModP/SpectralMeasure}
+\newcommand{\sworb}{ModP/SpectralMeasure/Orbit}
+\newcommand{\swfam}{ModP/Family}
+\newcommand{\swjet}{WittVanishing/JetDuality}
+\newcommand{\swK}{\overline{\mathbf F}_p}
+\newcommand{\F}{\mathbf F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\const}{\operatorname{const}}
+\newcommand{\ad}{\operatorname{adj}}
+\newcommand{\HN}{\operatorname{HN}}
+\newcommand{\io}{\mathcal I^{\mathrm{op}}}
+\newcommand{\dd}{\,d}
+\newcommand{\co}{\mathbin{\dot+}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\swhat}[1]{\widehat{#1}}
+\newcommand{\dista}{\operatorname{dist}}
+\newcommand{\coeff}{\operatorname{coeff}}
+\newcommand{\Matr}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\vp}{v_p}
+
+\begin{document}
+\firstpage{AP-007.34x8j14}{Degree and contact of Witt flags}{
+Given a filtration by submodules over the ring of truncated Witt
+vectors, move it by a rational matrix. We construct a curve in the
+Gaussian residue model and compute its degree and every local
+parabolic pairing with a filtered test. The degree is the eventual
+deficit in the number of polynomial sections, counted by length.
+Local contact counts those leading coefficients that admit a lift
+with specified bounds on its successive coefficients. This gives
+a necessary and sufficient binomial condition for an arbitrary
+grading to act by its Harder--Narasimhan orbit. The argument works
+also with the measured subobjects of the model. We prove that the
+spectral decomposition and a compatible Witt action on these objects
+are forced. We also obtain a tensor product formula. Its local
+correction vanishes against every partner exactly when specialization
+preserves the lengths of the cyclic summands. The construction
+is local at a prime.}
+
+\paragraph{The first example.}
+Take $R=W_n(\swK)$, the ring of Witt vectors of length $n$.
+Its ideals are $p^iR$ for $0\le i\le n$, and a free copy of $R$
+has length $n$. Look at the line spanned by $(1,p^jT)$ with $j<n$.
+A section with both coordinates of degree $<m$ is
+$(f,p^jTf)$ with $\deg f<m$ and the highest possible coefficient
+of $f$ killed by $p^j$. The loss is $n-j$. At $T=0$ the two
+coordinates have different orders. Prescribing the initial term
+$(a,0)$ and forbidding the second coordinate through order one forces
+$p^ja=0$. The same $n-j$ is lost.
+
+In the theorem these two calculations give the geometric degree
+and the loss of contact, respectively, in a fixed unit of measurement.
+They work when the line is replaced by a whole diagram of equations,
+including equations whose ranks change under reduction. One must keep
+the equations at the original arithmetic precision while varying the
+order in $T$.
+
+\paragraph{How to read the paper.}
+Section~\ref{sec:finite} gives the formulas with ordinary lengths.
+Sections~\ref{sec:model}--\ref{sec:witt} explain which part of the
+residue model is needed. The proof uses a Fourier transform in a
+finite collection of copies of the \emph{same} diagram.
+Sections~\ref{sec:tensor} and~\ref{sec:purity} compute tensor
+products and show why testing against $n-1$ moving lines suffices
+to detect any failure of the product law.
+The last sections apply the formulas to gradings, pencils and
+translation in Witt coordinates.
+
+\newpage
+\Needspace{8\baselineskip}
+\ntitle{The formulas with ordinary lengths}\label{sec:finite}
+
+Fix a prime $p$, $K=\swK$ and $n\ge1$. Write $[z]\in R=W_n(K)$
+for the Teichm\"uller representative of $z\in K$. Thus $[uv]=[u][v]$
+and $[z]$ reduces to $z$. We use the usual identification of $R$ with
+$W(K)/p^n$. For $L$ a power of $p$ the map $t\mapsto t^{1/L}$ on $K$
+is single valued. The parameter in a polynomial matrix below is
+\[
+                        T=[t^{1/L}].
+\]
+The root matters even when one considers only lengths.
+
+A \emph{flag} $Y$ on $V=R^m$ is a decreasing family of submodules
+$Y^a$, indexed by $a\in\R$, equal to $V$ for $a\le0$, zero for
+$a$ sufficiently large and continuous from the left. Here continuity
+means $Y^a=\bigcap_{b<a}Y^b$. Such a flag has finitely many jumps.
+A submodule at height $c>0$ means that the steps for $0<a\le c$
+are that submodule and all higher steps vanish.
+
+Let $G(T)\in\Mat_m(R[T])$ have determinant nonzero modulo $p$ as a
+polynomial. Call a polynomial with this last property \emph{primitive}.
+For all but finitely many $t$ in $K$, the matrix at $T=[t^{1/L}]$
+is invertible. The moving flag there has steps $G(T)Y^a$.
+For a submodule $B$ of $V$ put
+\begin{equation}\label{eq:sections}
+ M_B=\{v\in V[T] : (\ad G)v\in B[T]\},\quad
+ h_B(r)=\len_R (M_B\cap V[T]_{<r}).
+\end{equation}
+Here $\ad G$ is the adjugate, $B[T]$ means that every coefficient
+lies in $B$, and the suffix $<r$ bounds all the polynomial degrees.
+Equivalently $M_B$ consists of the polynomial vectors in the generic
+image of $B$ after inverting all primitive polynomials. Multiplication
+by any such polynomial is injective on $(V/B)[T]$, as is seen on
+the successive quotients by powers of $p$. This proves the equivalence.
+In particular \eqref{eq:sections} is unchanged by clearing a common
+primitive denominator. It need not equal $G B[T]$.
+
+\paragraph{The unit.}
+The model has a real parameter $\mu$ with measure $d\nu=d\mu/\mu$
+on $I=(1/h,p/h]$, where $h>0$. Put $D=h\mu$. The real weights
+represented by the numbers $a$ are $Da$. On a measurable set
+$U\subset I$ the common factor for a flag independent of $\mu$ is
+\[
+                 c_U=\int_U D^2\dd\nu.
+\]
+We give the formulas for a flag supported on $U$ (zero elsewhere).
+A curve is a limit of filtrations by subbundles on the parameter
+line, with the norm, fibres and local pairings recalled in
+Section~\ref{sec:hn}. Its degree counts the degree of the quotients,
+so that a moving line of usual degree $-d$ costs $d$.
+
+\begin{theorem}[Sections and contact]\label{th:main}
+In every Gaussian residue model of Section~\ref{sec:model} the
+moving flag has a canonical curve $\eta$. At zero its steps in
+the above units are $M_{Y^a}(0)$, the images under constant term.
+At each regular point it gives the stated moving flag. Its degree is
+\begin{equation}\label{eq:main-degree}
+ \deg\eta=\frac{c_U}{L}\int_0^\infty e(Y^a)\dd a,\qquad
+ e(B)=\lim_{r\to\infty}\big(r\len_R B-h_B(r)\big).
+\end{equation}
+The limit stabilizes at a finite integer.
+For any flag $X$ on the same coordinates, its local parabolic
+degree against $\eta$ at zero is
+\begin{align}
+ L_0(X;\eta)&=c_U\int_0^\infty\!\!\int_0^\infty
+             \len_R J_{a,s}\dd s\dd a,\label{eq:main-contact}\\
+ J_{a,s}
+ &=\{v_0:v=\textstyle\sum_{j\ge0}v_jT^j\in M_{Y^a},\
+                     v_j\in X^{s-j/L}\ \text{for all }j\}.\label{eq:main-jet}
+\end{align}
+At any other point use a local parameter with the change of
+coordinates below. The curve is uniquely recovered by the means in
+Section~\ref{sec:mean}. It has full contact with a sufficiently
+small positive multiple of its own fibre at every point.
+\end{theorem}
+
+Only $j<Ls$ matters in \eqref{eq:main-jet}. It is essential that the
+jet extend to a section in $M_{Y^a}$. Merely imposing the equations
+of \eqref{eq:sections} modulo $T^{\lceil Ls\rceil}$ can admit
+spurious initial terms. For example take $G=\diag(1,T)$ and $B$
+the second axis. The first equation is $Tv_1=0$ in coordinate
+notation. Modulo $T$ it imposes no condition. A polynomial section
+has first coordinate zero.
+
+\paragraph{Changing the origin.}
+At $\alpha\in K$ write $t=\alpha+u$, $P=p^{n-1}$, and use
+\begin{equation}\label{eq:recenter}
+ T=([\alpha^{1/(LP)}]+Z)^P,\qquad Z=[u^{1/(LP)}].
+\end{equation}
+The denominator in the formulas becomes $LP$. Indeed two elements
+congruent modulo $p$ have equal $P$-th powers in $R$ by successive
+binomial expansion. Taking these elements to be the sum of the two
+representatives and the representative of the sum proves
+\eqref{eq:recenter}. Its reduction is nonconstant, so primitive
+polynomials remain primitive. At infinity replace $T$ by $1/Z$
+and clear a common power of $Z$. In each chart form the module
+of sections \emph{after} the change of matrix. In particular at
+a singular point we obtain a specialization of the generic relation.
+This does not assert equality with the literal image of a prescribed
+matrix evaluated at that point.
+
+\paragraph{A consequence for gradings.}
+Grade the coordinates by $Dr_i$, $r_i\in\Z[1/p]_{\ge0}$.
+The two opposite filtrations of this grading, in decreasing and
+in increasing degree, will be denoted by $u$ and $m_-$ respectively.
+The orbit condition means that the Harder--Narasimhan filtration with
+weights $m_-,Y,u$ at $0,1,\infty$ has fibre $Y$ at $1$.
+It is a condition on the size of the jumps as well as on their order.
+
+\begin{theorem}[All grades]\label{th:grades}
+Choose $L$ so that every $Lr_i$ is an integer multiple of $p^{n-1}$.
+On a set $U$ of positive measure the orbit condition is equivalent to
+\begin{equation}\label{eq:main-binomial}
+ \diag\left(\binom{Lr_i}{j}\right)_i Y^a
+          \ \subseteq\ Y^{a-j/L}\qquad (a>0,\ j\ge1).
+\end{equation}
+In fact only orders $j$ that are powers of $p$ are needed.
+For two grades $0,p^q$, $q\in\Z$, writing $P_1$ for projection onto
+the second summand, the complete list reduces to
+\[
+             p^j P_1Y^a\subseteq Y^{a-p^{q-j}}\quad(0\le j<n).
+\]
+Thus on the diagonal of two free copies of $R$ the largest possible
+height is $p^{q-n+1}$.
+\end{theorem}
+
+The scalar $c_U$ is suppressed in the inclusion test. In the proof
+we allow the full lattice of measured subobjects in place of
+submodules of $R^m$. In this generality there is no assumption of
+integer multiplicities over a spectral point.
+
+\Needspace{8\baselineskip}
+\ntitle{Families, subobjects and two kinds of steps}\label{sec:model}
+
+We specify the input from the Lean development of Gaussian models.
+All links refer to the same revision, identified at the end.
+The results below are mathematical arguments using those theorems.
+We do not claim a formal verification of the new arguments.
+
+\paragraph{The model.}
+Use a \swat{Model/Gaussian/Model/Basic}{66-L87}{Gaussian model} over
+$K$. Its underlying rank module has a lattice of subspaces with real
+dimension, additive on short exact sequences. Its real filtrations
+form a complete metric cone. The notation $\pair{x}{y}$ means the
+polarization $(\norm x^2+\norm y^2-\dista(x,y)^2)/2$. The sum
+$x\co y$ is twice the midpoint of the geodesic between the two
+filtrations. On flags in one common coordinate basis it adds the
+weights. In general
+$\pair{z}{x\co y}\ge\pair{z}{x}+\pair{z}{y}$.
+The model supplies an information filtration $\cI(E)$ for each
+finite random variable $E$. Its squared norm is the entropy with
+natural logarithms.
+
+Put $S_n=\Z/p^n\Z$. On a finite residue group $A=S_n^m$ a centered
+family $x$ assigns to each uniform variable $E$ on $A$ a centered
+filtration $x(E)$ of the model, equivariantly under changes of sample
+labels. Centered here means membership in the distinguished
+closed subcone of the model on which dependence on independent
+variables gives orthogonality. We use the precise classes of
+\swcite{\swfam/EntropyCone}{EntropyCone} and
+\swcite{\swfam/Basic}{Family.Basic}. Evaluation on any one uniform
+variable preserves distances and inner products. Write $I_A$ for
+the family of information about all of $E$. For a homomorphism
+$f:B\to A$, write $x\le_f y$ when, for independent uniform variables
+$E$ on $A$ and $U$ on $B$,
+\[
+       x(E+fU)\co y(U)=x(E)\co y(U).
+\]
+Write $\le$ for $f=\id$. A family hereafter is self-absorbing,
+meaning $x\le x$ and $x\le bI_A$ for some $b\ge0$. This restriction
+gives a partial order. Its mass is $\pair{x}{I_A}$.
+An \emph{indicator} is such a family $B\le I_A$ with
+$\pair{B}{I_A}=\norm B^2$. Write $\val B$ for this common number.
+
+\paragraph{Linear operations.}
+Indicators form a complete modular lattice. We write $B+C$ and
+$B\cap C$ for its join and meet. Valuation is strictly increasing
+on strict inclusions. The indicator distance
+$\val(B+C)-\val(B\cap C)$ is the square of the distance
+between the corresponding families. A matrix acting on indicators acts
+contravariantly to its transpose on uniform variables. For instance
+the image of $B$ under the column $(1,z)^\mathsf T$, for $z\in S_n$,
+is the family $B(E_1+zE_2)$. The image under a matrix $A$ lies in
+$C$ precisely when $B\le_{A^\mathsf T} C$. We use the same
+convention on families. The dimension formulas include the kernels
+and images of these maps. See
+\swcite{\swfam/Indicator}{Indicator} and
+\swcite{\sworb/Characters}{Characters}.
+
+There is a convenient rigorous interpretation of element arguments.
+Use the valued module of characters with cap $I_{S_n}$, that is,
+weight one on every digit. Indicators are among its subobjects.
+Their finite sums, intersections, images and inverse images are again
+indicators. The representation in
+\swat{Foundations/RankModule/Points}{252-L279}{Points} realizes these
+operations as the ordinary operations on submodules of powers of an
+$S_n$-module $E_n$. This follows from
+\swat{Foundations/RankModule/Points}{355-L370}{the formulas on points}
+and \swat{Foundations/RankModule/Operations}{186-L199}{the bottom and
+top formulas}. Thus $E_n^m$ denotes the whole indicator for $m$
+coordinates. Valuation is the given dimension of a represented
+subobject. No cardinality of this module is used. Nor do we presume
+that every abstract submodule is represented.
+
+\paragraph{Weights on the indicators.}
+For a family $x$ write $x_a$ for the greatest indicator $B$ with
+$aB\le x$, for $a>0$. Put $x_a=E_n^m$ for $a\le0$. These steps
+record nonnegative weights. They are distinct from the steps of
+$x(E)$ in the underlying Gaussian model, whose jumps can have
+either sign. The following facts from
+\swcite{\swfam/Steps}{Steps} will be used repeatedly.
+\begin{itemize}
+\item The steps are bounded above in weight and decreasing, with
+left continuity in the indicator metric at positive levels. Every
+such flag occurs, and determines its family. Inequalities along
+matrices, intersections with inverse images, and direct images
+are computed on positive steps.
+\item With $x,y$ on the same variables,
+\begin{equation}\label{eq:layers}
+ \pair{x}{I_A}=\int_0^\infty\val x_a\dd a,\qquad
+ \pair{x}{y}=\int_0^\infty\!\!\int_0^\infty
+                      \val(x_a\cap y_s)\dd s\dd a.
+\end{equation}
+In particular equality of masses upgrades an inclusion to equality.
+\end{itemize}
+Finite joins also act on each positive step. Indeed the proposed
+steps are decreasing and left continuous by continuity of join.
+Their family has the universal property of a join by the order
+criterion. This applies to products on independent coordinates,
+which are joins of the embedded factors. An isomorphism of indicator
+lattices preserving rank and the linear operations carries flags
+isometrically onto flags, hence preserves their cone sums whenever
+it acts on the whole family cone in question.
+
+\Needspace{8\baselineskip}
+\ntitle{A graph argument for parabolic filtrations}\label{sec:graph}
+
+Fix distinct marked points of $\PP^1(K)$ and a target point $s$.
+Let $H(x_i)$ denote the fibre at $s$ of the Harder--Narasimhan
+filtration for weights $x_i$ at these points. We abbreviate
+Harder--Narasimhan to HN. The following are the family laws of
+\swat{ModP/Saturation/HNFamily}{63-L143}{HNFamily}.
+\begin{enumerate}
+\item $H$ is computed by evaluating all the families at one uniform
+variable. It preserves self-absorption, respects $\le_f$ for a fixed
+homomorphism $f$ on the variables, and its output mass is the sum
+of the input masses.
+\item For independent uniform tuples, $H$ on products gives the
+product of the outputs. The notation here uses independent
+coordinates of one tuple in the model.
+\item $H(b_i B)=(\sum_i b_i)B$ for $b_i\ge0$. This last assertion is
+the constant-filtration law in
+\swat{\swpar/HNFiltration/Basic}{397-L403}{HNFiltration.Basic}.
+\end{enumerate}
+
+Call an additive map on an indicator $A$ \emph{represented} if its
+graph $\Gamma$ is an indicator in the product and its first
+projection is injective with image $A$. Such maps include
+restrictions of matrices over $S_n$. Kernels, images and
+compositions can be formed by finite intersections with equations
+and projections. In particular a represented isomorphism and its
+inverse preserve the ranks of subobjects. Indeed rank and nullity
+for the two projections of a restricted graph give the assertion.
+We use this language also for maps between different numbers of
+coordinates.
+
+\begin{theorem}[Transport by a graph]\label{th:graph}
+Suppose $f:A\to A'$ is represented. If every positive step of
+$x_i$ lies in $A$ and is carried into the corresponding step of
+$y_i$, then the same holds for $H(x_i)$ and $H(y_i)$.
+For a represented isomorphism taking the steps onto one another
+there is equality of transported flags.
+\end{theorem}
+\begin{proof}
+Choose $x_i\le b_i A$. In the product take $z_i$ to be the
+intersection of $b_i\Gamma$ with the inverse image of $x_i$
+by the first projection. This is the meet along the projection,
+so its positive steps are exactly the graphs on the corresponding
+steps of $x_i$. The two projections carry $H(z_i)$ into
+$H(x_i)$ and $H(y_i)$. Moreover $H(z_i)\le(\sum b_i)\Gamma$.
+Thus the first projection is injective on its positive steps.
+The mass of its image equals the mass of $H(z_i)$, which is the
+sum of the masses of $x_i$. This is precisely the mass of $H(x_i)$.
+The first image is therefore all of $H(x_i)$, proving the desired
+inclusion through the second projection. Apply the result to the
+inverse for equality.
+\end{proof}
+
+This proof keeps every witness in the graph until the last
+projection. For an arbitrary surjection equality of images need
+not hold. At two marked points give weight one to the two distinct
+coordinate axes. The HN fibre is their cone sum. Project both axes
+to the same line by addition. Its image has weight one, whereas
+first taking the two images gives weight two in the fibre.
+
+\Needspace{8\baselineskip}
+\ntitle{All subobjects split over the same measure}\label{sec:bands}
+
+The construction in \swat{\swspec/Main}{105-L139}{SpectralMeasure.Main}
+gives an indicator $E_n(U)$ in $E_n$ for each measurable $U\subset I$.
+These indicators respect finite unions and intersections, zero and
+the whole space, and
+\begin{equation}\label{eq:band-ranks}
+ \val E_n(U)=n\nu(U),\qquad
+ E_n(U)[p^d]=E_d(U)\quad(d\le n).
+\end{equation}
+The second equality uses the embedding dual to reduction of the
+uniform variables. It also follows from the axioms of a spectral
+measure, by \swat{\swspec/Defs}{149-L189}{the kernel and image laws}.
+In particular $p^j E_n(U)=E_n(U)[p^{n-j}]$ for $0\le j\le n$.
+
+The datum that singles out this particular measure is the
+\emph{least saturating family} $\lceil x\rceil$.
+Here is the definition for orientation. Give independent variables
+$E,U$ values in the same group. Put $x(E+iU)$ at the $p$ finite prime
+field points with integer representatives $0\le i<p$, and $w(U)$ at
+infinity. The least self-absorbing $w$ for which the squared HN norm
+is at least $p^2\norm x^2+\norm w^2$ is $\lceil x\rceil$.
+See \swcite{ModP/Saturation/Least}{Least}. For every indicator
+$B\le E_n$ killed by $p$ the positive steps of $\lceil B\rceil$
+are $B\cap E_n(\{D\ge a\})$ at $a>0$. Thus $D$ already has an
+operational definition on the first layer.
+
+\begin{theorem}[Central projections and uniqueness]\label{th:central}
+Every indicator $B\le E_n^m$ satisfies
+\[
+ B=(B\cap E_n(U)^m)\oplus(B\cap E_n(I\setminus U)^m)
+\]
+for every measurable $U$. The spectral measure for fixed $h$ is
+unique. The projections commute with every represented map.
+\end{theorem}
+\begin{proof}
+First use the measure constructed from arcs, and write $D=p^v$
+with $0\le v\le1$. Endpoints are null. On \emph{any} tuple put
+\[
+ T_{a,b}B=(\lceil p^{b-1}B\rceil)_{p^a}.
+\]
+We list the precise inputs from
+\swcite{ModP/Arc/KeepArc}{KeepArc}. The operation is monotone in
+$B$ and under enlargement of the interval. Its value lies in $B$
+and equals $B$ for a full turn. It is periodic under simultaneous
+translation by one. For adjacent intervals and for disjoint closed
+arcs, respectively, one has
+\begin{align*}
+ T_{a,b}B&\subset T_{a,c}B+T_{c,b}B+pB,\\
+ T_{a,b}B\cap T_{a',b'}B&\subset pB
+                 \quad(b<a',\ b'<a+1).
+\end{align*}
+If $T_{a,b}B=B$, every coordinate projection of $B$ is fixed by the
+same operation. In this argument $pB$ denotes the \emph{image} by
+multiplication by $p$, which differs from multiplying a filtration
+weight by $p$.
+
+Let $e(a,b)$ be the greatest fixed indicator on \emph{one}
+coordinate. For $a'<a\le b<b'$ with $b'-a'<1$ we claim
+\begin{equation}\label{eq:short}
+ T_{a,b}B\subset (B\cap e(a',b')^m)+pB.
+\end{equation}
+Repeat the \swat{ModP/Arc/ArcPart}{185-L199}{minimality argument}
+inside the product lattice. Choose $Z\subset T_{a,b}B$ minimal
+subject to $T_{a,b}B\subset Z+pB$. Such a $Z$ exists by the closed
+chain argument in the complete metric lattice. Explicitly, along
+a decreasing chain, take members whose ranks tend to the infimum.
+Their limit is the infimum of the chain and the stated condition
+is closed. The disjoint-arc bound gives
+$T_{b',a'+1}Z\subset pB$. The adjacent-arc bound now gives
+$Z\subset T_{a',b'}Z+pB$. Minimality forces $T_{a',b'}Z=Z$.
+Project this one $Z$ to all coordinates to obtain
+\eqref{eq:short}. Projecting $pB$ first could replace it by a larger
+error.
+
+For a closed interval $J\subset[0,1]$ write $E(J)$ for the
+one-coordinate indicator over that arc. By the
+\href{https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/ValuedLattice/OuterMeasure.lean\#L33-L56}{outer
+part definition}, it is the meet of the $C$ containing
+$e(v-\delta,v+\delta)$ for all sufficiently small $\delta>0$
+about each $v\in J$. For each such $C$, subdivide $J$ finely enough
+that every piece is strictly inside one of these small intervals.
+By \eqref{eq:short} and the adjacent-arc bound,
+\[
+                 T_J B\subset(B\cap C^m)+pB .
+\]
+The candidates $C$ are closed under finite meets. Pass to their
+directed meet by continuity of the lattice operations, using a
+decreasing sequence of ranks approaching the infimum as above.
+This proves the same statement with $E(J)$ in place of $C$.
+
+Split a full turn into adjacent intervals and use this statement.
+If $A$ is the sum of the intersections of $B$ with the corresponding
+coordinate parts, then $B\subset A+pB$. Since $pA\subset A$, iteration
+gives $B\subset A+p^nB=A$. The pieces are independent because the
+parts meet only in a null set. Finite unions and approximation in
+measure give the assertion for all measurable sets. Indeed
+the distance between the corresponding ambient parts is $mn$
+times the measure of the symmetric difference.
+
+Now any second spectral measure agrees on $E_1$ by the rule for
+$\lceil E_1\rceil$ on all half-lines and continuity in measure.
+Its proposed part at depth $n$ splits according to the measure just
+constructed. By \eqref{eq:band-ranks} the part outside the prescribed
+set has zero $p$-kernel. It is zero since $p^n=0$, and equality
+follows by rank. Finally apply the decomposition to a graph.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Measuring flags in the spectral unit}\label{sec:units}
+
+For an indicator $B\subset E_n^m$ define
+\[
+ \nu_B(U)=\val(B\cap E_n(U)^m),\qquad
+ \lambda(B)=\int_I D^2\dd\nu_B .
+\]
+Theorem~\ref{th:central} gives finite additivity and
+$\nu_B\le mn\nu$, hence countable additivity. The rank $\lambda$
+is modular, strictly increasing on inclusions, and equivalent to
+$\val$ in the sense $\val\le\lambda\le p^2\val$. It is preserved by
+represented isomorphisms. No disintegration into ordinary vector
+spaces is required.
+
+Use decreasing flags $Y^a$ of indicators with the conventions of
+Section~\ref{sec:finite}, using left metric continuity at $a>0$.
+Let $\swhat Y$ be the family obtained by giving height $a$ the actual
+weight $Da$. For constant $D$ this just rescales the steps. For a
+positive simple function in place of $D$, take the direct sum of
+these changes on its sets. For $D$ take a uniform limit. More
+explicitly, on a set where $D$ is approximated by $d$, the step at
+$b>0$ is approximated by $Y^{b/d}$ restricted to that set.
+The approximants can be taken from above, so that one obtains the
+closed step at a jump. We use $Y$ also for $\swhat Y(E)$ in formulas
+with a local pairing, always at a uniform tuple $E$.
+
+\begin{lemma}[Change of unit]\label{lem:unit}
+This procedure is reversible, respects order and the represented
+linear operations on flags, and gives
+\begin{equation}\label{eq:D}
+ \pair{\swhat Y}{\swhat X}
+   =\int_0^\infty\!\!\int_0^\infty
+        \lambda(Y^a\cap X^s)\dd s\dd a .
+\end{equation}
+In particular the square of the norm of the flag on $B$ at
+normalized height one is $\lambda(B)$.
+\end{lemma}
+\begin{proof}
+For simple functions the formula with the corresponding squared
+density follows from \eqref{eq:layers} on each piece.
+For two approximants the squared distance between the images of one
+flag is bounded by the squared uniform difference times the original
+squared norm, by common refinement. The limits exist by completeness
+and closedness of the self-absorption and common bound conditions.
+One can also take the infimum of the decreasing families obtained
+from simple upper approximants. Their steps decrease to the steps
+of this infimum, by the greatest-indicator definition, and their
+masses converge to its mass by bounded convergence. Since
+$\pair{x}{y}\ge\norm x^2$ for $x\le y$, the norm limit and the
+infimum agree. This gives the asserted convention at jumps.
+The same construction for $1/D$ inverts the first, by uniform
+boundedness of the simple scaling maps and common refinement.
+The order and graph assertions follow from the corresponding
+simple statements and closedness, or by applying the construction
+to the restrictions of the graphs. In more detail, the image of
+a decreasing sequence of indicators has the image of the limit
+as limit, since the rank difference cannot increase. The same
+holds for intersections and for inverse images in a fixed ambient
+object. Finally pass to the limit in the simple pairing formula.
+\end{proof}
+
+We will often first take flags with finitely many steps. Replacing
+a bounded flag by one whose heights are rounded to the nearest
+lower multiple of $\epsilon$ changes it in norm by at most
+$\epsilon\sqrt{\lambda(E_n^m)}$, where here and below the size of
+a change means distance in the cone. This follows by placing the
+two nested chains in their common totally ordered lattice and
+applying \eqref{eq:D}. One can round upwards instead. Images of
+steps and comparison of flags are understood with the same closed
+convention throughout.
+
+\paragraph{Splitting a test.}
+On a direct decomposition into coordinate blocks, a grading constant
+on each block with normalized weights $r_i\ge0$ has upper filtration
+$u$ of weights $Dr_i$. The lower filtration is represented at $E$
+by $m_- = c(E)\co\rho\io(E)$, where $\rho\ge p\max r_i$,
+$c$ has nonnegative weights $\rho-Dr_i$, and $\io(E)$ is the
+opposite of the information filtration from
+\swcite{\swfam/OppositeInfo}{OppositeInfo}.
+Every family at $E$ is split by this information grading. In
+particular $m_-\co u=0$. A test $x$ is called \emph{split} by
+$(m_-,u)$ if
+$\pair{x}{m_-}+\pair{x}{u}=0$.
+For any flag $Y$,
+\begin{equation}\label{eq:minus}
+       \pair{Y}{m_-}=\pair{Y}{c}-\rho\pair{Y}{I_A}.
+\end{equation}
+Indeed adding either $\rho I_A$ or its opposite to pass between
+$c$ and $m_-$ gives one of the opposite inequalities. A flag that
+is a product over the blocks is split. This follows by
+\eqref{eq:layers}, first with simple weights and then by
+approximation. In a block with constant grade, adding the grade
+by $\co$ translates the weights of the flag. Indeed for simple
+spectral weights all its steps belong, on each piece, to one
+chain, including the whole block. On that chain \eqref{eq:layers}
+is the ordinary integral of the product of the two weights in
+the rank coordinate. Their pointwise half-sum gives a midpoint
+in distance, hence the cone midpoint by uniqueness. Pass to the
+limit for $D$. In particular \emph{every} flag is split when all
+the $r_i$ are the same. In the equal-grade case the assertion
+uses Theorem~\ref{th:central}, not a simultaneous basis for the
+subobjects within a block.
+
+\Needspace{8\baselineskip}
+\ntitle{The variational input}\label{sec:hn}
+
+Here are the facts about HN filtrations used in the proof. They
+are stated to specify the normalization, including the direction
+of the inequalities. A curve $\eta$ is a limit bundle filtration
+in the sense of
+\swcite{\swpar/LimitBundleFiltration}{LimitBundleFiltration}.
+In the finite model one takes a flag of subbundles of a trivial
+bundle on $\PP^1$ with real weights. The norm uses generic ranks.
+The degree convention is the nonnegative quotient degree, integrated
+over its levels. The limit construction uses the fixed scale and
+ultralimit of the residue model. The degree is the least limiting
+upper bound on normalized degrees of representatives. It is
+lower semicontinuous on bounded degree sets and is homogeneous in
+$\eta$ by applying \swat{\swpar/Degree}{70-L107}{the scaling law}
+also to the inverse scaling. In particular a convergent sequence
+of uniformly bounded degrees has a limit of finite degree.
+
+At $s\in\PP^1(K)$ write $\eta_s$ for the fibre and $L_s(x;\eta)$
+for the local parabolic degree at weight $x$. This is the local
+pairing of \swcite{\swpar/LocalParabolicDegree}{LocalParabolicDegree}.
+For finite integral weights it counts dimensions after imposing the
+successive Taylor conditions at $s$, with normalization in the
+limit. We use its defining normalization through the following
+laws. For a finite list $z=(z_i)$ at distinct $s_i$ put
+\[
+ P_z(\eta)=\sum_i L_{s_i}(z_i;\eta)-\deg\eta,\qquad
+                  H_z=\HN((s_i,z_i)_i).
+\]
+The following assertions hold in the ambient cone of the model.
+\begin{enumerate}
+\item The variational principle and the estimate on a change of
+input are
+\begin{equation}\label{eq:var}
+ P_z(\eta)\le\pair{\eta}{H_z},\quad
+ P_z(H_z)=\norm{H_z}^2,\quad
+ \dista(H_z,H_w)\le\sum_i\dista(z_i,w_i).
+\end{equation}
+One can insert additional zero weights. For a constant curve
+$\const x$ the degree is zero and
+$L_s(z;\const x)=\pair{x}{z}$. The HN curve on one or two points
+is constant, with value the cone sum of the weights.
+See \swcite{\swpar/HNFiltration/Basic}{HNFiltration.Basic}.
+\item Fibres are contractions. For HN curves they preserve the
+norm, by \swat{\swpar/HNFiltration/Frobenius}{206-L218}{Frobenius}.
+We have
+\[
+ \pair{\eta}{\const x}\le\pair{\eta_s}{x},\qquad
+ L_s(x;\eta)\le\pair{\eta_s}{x}.
+\]
+Equality in the second inequality is called \emph{full contact}
+with $x$ at $s$. The local pairing is homogeneous in $\eta$,
+and is Lipschitz in either variable with constant the norm of
+the other. We also use
+\begin{equation}\label{eq:gain}
+         L_s(x;\eta)+\pair{\eta}{\const w}
+                     \le L_s(x\co w;\eta).
+\end{equation}
+\item We can move weights and fibres by the same projective change
+of parameter. Pulling back by $t\mapsto t^{p^j}$ gives the fibre
+at $t^{p^j}$ multiplied by $p^j$ for the HN problem with the
+weights multiplied by $p^j$ at the roots of the old nodes.
+This is the
+\swat{\swpar/HNFiltration/Basic}{145-L160}{HN base change law}
+with a purely inseparable cover. A pullback of a curve itself has
+the original fibres at the images, without that factor.
+\end{enumerate}
+
+\paragraph{Signed weights.}
+All the positive comparisons of Theorem~\ref{th:graph} apply to a
+triple of the form $(m_-,y,u)$ after adding $\rho I_A$ at the
+first mark. Indeed the pair $\rho I_A,\rho\io$ splits all three
+weights, interpreted on the uniform tuple. The constant test in
+\eqref{eq:var} and evaluation at any fibre give lower bounds for
+the products with both members of this pair. Their sum is at most
+zero by superadditivity, and the lower bounds sum to zero. Hence
+both are equalities. By
+\swat{\swpar/HNFiltration/Basic}{345-L352}{the HN shift law}, adding
+$\rho I_A$ to the first weight adds it to every fibre. Subtract
+again with $\rho\io$. The latter cancellation is valid on each
+fibre by the same splitting argument. This is the signed operation
+in \swat{\sworb/Subspaces}{239-L261}{Orbit.Subspaces}.
+
+\begin{proposition}[Exact endpoint formula]\label{prop:contact}
+Let $m_-,u$ be any splitting, so $m_-\co u=0$.
+Suppose $h_*=\HN(m_-,y,u)$ at $0,1,\infty$ has fibre $y$ at $1$.
+Then
+\begin{align}
+ \deg h_* &=-\pair{y}{u}-\pair{y}{m_-},\label{eq:deg-torus}\\
+ L_0(x;h_*)&\le\pair{y}{x\co u}-\pair{y}{u}.
+                                      \label{eq:endpoint}
+\end{align}
+There is equality in \eqref{eq:endpoint} for every split $x$.
+There are symmetric statements at infinity.
+\end{proposition}
+\begin{proof}
+Put $g(z)=\pair{h_*}{\const z}$. For split $z$ the constant test
+and evaluation at $1$ give
+$\pair{y}{z}\le g(z)\le\pair{y}{z}$.
+The two endpoint contributions sum to at most $\deg h_*$
+by testing against the problem with middle weight zero. They sum
+to at least this much by \eqref{eq:var} since the middle term is
+at most $\norm y^2=\norm{h_*}^2$.
+The one-point comparison gives
+$L_\infty(u;h_*)\le\deg h_*+g(u)$, while
+$L_0(m_-;h_*)+g(u)\le0$ by \eqref{eq:gain}.
+Consequently $L_0(m_-;h_*)=-g(u)$ and, symmetrically,
+$L_\infty(u;h_*)=-g(m_-)$. This proves \eqref{eq:deg-torus}.
+
+Test the \emph{same} curve against $(x,0,u)$. The comparator is
+constant $x\co u$, so
+\[
+ L_0(x;h_*)\le g(x\co u)-g(u)
+                       \le\pair{y}{x\co u}-\pair{y}{u}.
+\]
+When $x$ is split, so is $x\co u$ and
+$m_-\co(x\co u)=x$. Equation~\eqref{eq:gain} gives the reverse
+inequality. These splitting identities are also used in
+\swat{\sworb/Splitting}{136-L157}{the source lower bound}.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{A single action at every digit depth}\label{sec:witt}
+
+We use one specific theorem to recover scalars. Suppose $k\ge0$
+and $\delta=p^{-k}D$ on a measurable set $U$ and zero elsewhere.
+Write $T_\delta$ for the equal weight $\delta$ on every digit,
+and consider the valued module of families below this cap.
+For nonnegative integers $w_i$ give coordinate $i$ the degree
+$p^n w_i\delta$ with its opposite as above.
+The \swat{\sworb/Scalars}{159-L190}{Teichm\"uller action theorem}
+gives an action $T_{n,k,U}$ of $W(K)$ killed by $p^n$ on the
+representing module for this cap. At each $t\in K^\times$ the
+HN fibre of the signed triple with any middle subobject $x$ is
+the image of $x$ by the diagonal with entries
+$T_{n,k,U}([t]^{w_i})$. In particular the triple passes through
+$x$ at $1$. Every scalar has a graph and the digit profiles are
+stable under the action, by
+\swat{\sworb/Scalars}{202-L245}{the graph and invariance formulas}.
+The theorem constructs the action from the HN orbit of the diagonal
+by multiplicativity and the extension of Teichm\"uller lifts. It
+does not identify the different representing modules.
+
+\begin{theorem}[Canonical scalar action]\label{th:action}
+There is a unique compatible action by represented graphs of
+$R=W_n(K)$ on $E_n$ such that on the positive levels under any
+of the caps above, the common scalar $\chi$ acts by
+\begin{equation}\label{eq:twist}
+                     T_{n,k,U}(F^{\,k-n}\chi).
+\end{equation}
+Here $F$ is Witt Frobenius, $F[t]=[t^p]$. The action restricts on
+$E_n[p^d]$ to the common action at depth $d$. Every indicator is
+stable under simultaneous scalar multiplication and every represented
+map is linear for these scalars.
+\end{theorem}
+\begin{proof}
+First work at fixed depth under the full cap $D$. Take the graph
+of a scalar in the source valued module. Its projections and zero
+first kernel are finite linear operations. At any positive level
+the step laws make it a graph on the step of the cap. Graphs of
+sums and composites are obtained by taking simultaneous preimages,
+a linear equation and a projection. Thus the ring laws hold on
+these graphs as well. This reasoning uses only finite operations,
+including the bound by the cap for each auxiliary variable.
+At every level below or equal to $1$ their domain is the whole
+$E_n$. Since the graphs are nested they agree there, and at higher
+levels they are restrictions of this one graph. The same applies on
+$U$ with levels up to $p^{-k}$. In particular the action on
+indicators is detected on the graph of the diagonal moved by a
+one-coordinate grading. Equality on Teichm\"uller representatives
+gives equality on $R$ by the finite expansion
+$\sum_{j<n}p^j[t_j]$.
+
+For a smaller cap on the same set, compare the action at level
+$p^{-k}$ or below. In passing from $D$ to $p^{-k}D$, the old
+grading $p^n D$ is the new one multiplied by $p^k$. Use a diagonal
+restricted to the smaller cap as middle family in both problems.
+Their HN data coincide. Consequently the raw action of $[t]$ at
+$k=0$ restricts to that of $[t^{p^k}]$ at $k$. The restriction of
+the raw graph is meant literally, since the smaller cap is stable
+under the scalar action.
+
+For a restriction from $I$ to $U$ keep the same middle family,
+supported over $U$. In the positive presentation of the triple
+let $a$ be the full upper grading, $a'$ the restricted one, and
+$w$ the difference supported on the complement. Start with weights
+$(\rho I_A-a,x,a')$ where subtraction is of coordinate profiles.
+We may put $w$ at either endpoint with the same effect on every
+fibre. Indeed for $\sigma$ large the weights $w,\sigma I_A-w$
+sum to $\sigma I_A$. The endpoint weights pair additively with
+this sum. So does $x$, since all its steps lie over $U$, where
+$w$ is zero and the other weight is constant. By the mass formula
+for $H$, both constant-test inequalities for this pair must be
+equalities. Apply the HN shift law and then cancel $\rho I_A$.
+This proves agreement on the restricted band.
+
+For $d\le n$, embed the families at depth $d$ by reduction of the
+uniform variables. Reduction has equal-sized fibres and its pullback preserves mass. A
+weight on all $d$ digits becomes the weight on the lowest $d$ at
+depth $n$, by \swat{\swspec/Laws}{123-L145}{truncation}.
+Compare the positive triples at the same actual grading $p^n D$,
+with the diagonal on the lower digits as middle weight. Both
+endpoint weights at depth $d$ lie below the corresponding ones
+at depth $n$ along reduction. This is true also of the positive
+complement, which at depth $n$ uses all the digits.
+Apply the HN order law along reduction, then cancel the common
+information shift by
+\swat{\swfam/SubtractInfo}{41-L52}{SubtractInfo}. The two remaining
+orbits have the same mass, that of the lower diagonal, so the
+comparison is an equality. Hence the raw action at depth $n$
+restricts at depth $d$ to the raw action of $F^{n-d}\chi$.
+Together these comparisons prove exactly \eqref{eq:twist}.
+
+Finally, give all coordinates the same grading $p^nD$.
+An arbitrary indicator of height one is below the cap $D$ and is
+split by this grading by \eqref{eq:minus}. The HN curve of a split
+middle weight is constant, by
+\swat{\sworb/Splitting}{206-L213}{the fixed point law}.
+Thus the indicator is invariant by every simultaneous nonzero
+Teichm\"uller scalar. Closure under sums gives stability under
+$R$. Apply the assertion to each represented graph to obtain
+linearity.
+\end{proof}
+
+\paragraph{Ordinary flags inside the model.}
+A matrix over $R$ now acts by represented maps. For a submodule
+$B\le R^m$ take the image of a matrix of generators on the
+corresponding copies of $E_n(U)$. This does not depend on the
+generators. It preserves all finite images, inverse images,
+intersections and sums. Here is a verification. After invertible
+row and column operations a matrix has entries $p^j$ on the
+diagonal, with possible zero rows and columns. Its kernel is the
+image of the usual kernel generators since
+$E_n(U)[p^j]=p^{n-j}E_n(U)$. Apply this to a simultaneous system
+of equations with variables for all witnesses and project. The
+same diagonal calculation gives
+\begin{equation}\label{eq:smith}
+        \val B_U=\nu(U)\len_R B,\qquad
+        \lambda(B_U)=c_U\len_R B
+\end{equation}
+for the represented image $B_U$. In particular inclusion and
+equality are reflected for $\nu(U)>0$. We have embedded the
+ordinary calculus of submodules. We have not assumed that it
+exhausts the indicator lattice.
+
+\Needspace{8\baselineskip}
+\ntitle{Recovering degree and contact from finite samples}\label{sec:mean}
+
+We give the analytic argument separately. It allows comparison of
+curves in changing numbers of variables by calculations on their
+\emph{input flags}. No identification of the ambient spaces of
+different ultralimits is needed.
+
+Take $Q$ along the sequence $p^{k!}$ and let $S_Q=\PP^1(\F_Q)$.
+Every fixed finite list of points of $\PP^1(K)$ occurs eventually.
+Put $b=Q^{1/4}$, $\epsilon=b/(Q+1)$. For a function $f$ on this line
+with values in the model's filtrations set
+\begin{equation}\label{eq:means}
+       H_Q=\HN((t,\epsilon f(t))_{t\in S_Q}),\qquad A_Q=H_Q/b .
+\end{equation}
+Suppose $\norm{f(t)}\le R_0$, with equality except at finitely
+many points. At undefined points we can put zero.
+Define
+\begin{equation}\label{eq:energy}
+       E_Q(f)=\tfrac b2(R_0^2-\norm{A_Q}^2).
+\end{equation}
+By \swat{\swpar/HNFiltration/Basic}{283-L298}{the degree bound},
+\begin{equation}\label{eq:squeeze}
+        0\le\deg A_Q\le E_Q(f),\qquad \norm{A_Q}\le R_0.
+\end{equation}
+
+\begin{lemma}[Finite recovery]\label{lem:recovery}
+Suppose $f$ is the fibre function, outside a finite set, of a
+finite-degree curve $\eta$ of norm $R_0$. Suppose that, off this set,
+for every sufficiently small $c>0$ with one common upper cutoff,
+\[
+                 L_t(c f(t);\eta)=cR_0^2 .
+\]
+Then $A_Q\to\eta$ and $E_Q(f)\to\deg\eta$. In particular such a
+curve is unique. The same conclusions hold if we take any growing
+finite sets, $b\to\infty$ and $\epsilon=b/|S_Q|\to0$.
+\end{lemma}
+\begin{proof}
+Test $H_Q$ against $\eta$ in \eqref{eq:var}. Each exceptional point
+costs at most $2\epsilon R_0^2$ by the local norm bound. Hence
+\[
+ b\pair{A_Q}{\eta}\ge bR_0^2-\deg\eta-O(\epsilon R_0^2).
+\]
+Using $\norm{A_Q}\le R_0$ gives convergence in distance. Using
+$2\pair{A_Q}{\eta}\le\norm{A_Q}^2+R_0^2$ gives the upper bound
+on $E_Q$. Use \eqref{eq:squeeze} and lower semicontinuity for the
+reverse bound.
+\end{proof}
+
+There is also a way to read local parabolic degrees before knowing
+convergence. Remove the point $s$, if present, from \eqref{eq:means}
+without changing the common weight $\epsilon$. Write $H^-$ for
+the resulting HN curve, and $H^+$ for that with a new weight $X$
+at $s$. Put
+\begin{equation}\label{eq:extractor}
+           C_Q(s,X;f)=\frac{\norm{H^+}^2-\norm{H^-}^2}{2b}.
+\end{equation}
+\begin{lemma}[Local comparison]\label{lem:local}
+We have
+\[
+ \left|C_Q(s,X;f)-L_s(X;A_Q)\right|
+ \le \frac{\norm X^2}{2b}+\frac{\epsilon}{b}R_0\norm X .
+\]
+Under a perturbation from $f$ to $g$ the change in
+$L_s(X;A_Q)$ is at most $\norm X$ times the average distance
+between the sample values. At equal generic norm $R_0$, the change
+in $E_Q$ is at most $bR_0$ times this average.
+\end{lemma}
+\begin{proof}
+Testing $H^+$ against $H^-$ gives
+$\norm{H^-}^2+L_s(X;H^-)\le\pair{H^-}{H^+}$.
+The \swat{\swpar/HNFiltration/Basic}{264-L281}{second-order bound}
+gives
+\[
+ \norm{H^+}^2\le\norm{H^-}^2+2L_s(X;H^-)+\norm X^2.
+\]
+Use homogeneity in the bundle and the Lipschitz bounds in
+\eqref{eq:var} for the omitted term and the perturbation.
+\end{proof}
+
+\paragraph{Consequences.}
+For positive families, both \eqref{eq:energy} and
+\eqref{eq:extractor} are invariant under a represented change of
+frame on all tuple variables, applied also to $X$. Indeed HN
+norms equal the norms of the fibres, where
+Theorem~\ref{th:graph} applies. Both statistics add on independent
+tuples by the product law for HN fibres. Both are unchanged by a
+common projective reindexing preserving $S_Q$ and carrying the test
+point along, by the HN law for projective changes of parameter.
+These are statements for \emph{finite} samples. After recovery
+they give the corresponding identities for degrees and local
+contacts. Altering a fixed finite set of bounded values does not
+affect the limits, by Lemma~\ref{lem:local}.
+
+\begin{lemma}[Convergence from contacts]\label{lem:cauchy}
+Suppose that the $E_Q(f)$ are bounded and, off a finite set,
+$L_t(c f(t);A_Q)\to cR_0^2$ for every fixed $t$ and
+$0<c<c_0$, with $c_0$ independent of $t$. Then the means converge
+to a curve as in Lemma~\ref{lem:recovery}.
+\end{lemma}
+\begin{proof}
+Fix an earlier sample $S_Q$ with $\epsilon<c_0$. Test $H_Q$ against
+a later mean $A_{Q'}$. The sample is now fixed and finite, so
+\[
+ \liminf_{Q'\to\infty}\pair{A_Q}{A_{Q'}}
+              \ge R_0^2-O(R_0^2/|S_Q|)-\sup_{Q'}E_{Q'}(f)/b .
+\]
+The right hand side tends to $R_0^2$. The upper bound on the norms
+and the distance formula give the Cauchy criterion by the triangle
+inequality through a common later term. The limit has norm $R_0$,
+finite degree and the asserted contacts. The upper bound by the
+fibre forces its fibre to equal $f(t)$ at the stated points.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Torus curves with no hypothesis on the jumps}\label{sec:torus}
+
+Let the normalized grade on coordinate block $i$ be
+$r_i\in\Z[1/p]_{\ge0}$. For $t\in K^\times$ write
+\[
+ U_t=\diag([t^{r_i}])_i,\qquad
+                   y=\swhat Y(E).
+\]
+Here and below the same uniform tuple is used at every mark.
+A convenient auxiliary curve with fibres $U_tY$ always exists,
+even when the original triple fails to have the orbit property.
+
+\begin{proposition}[The auxiliary curve]\label{prop:torus}
+There is a curve $\eta$ recovered from $U_tY$ by
+Lemma~\ref{lem:recovery}. Its norm is $\norm y$. It has degree
+\eqref{eq:deg-torus} and, for split tests, local parabolic degree
+\eqref{eq:endpoint} with equality, with $y$ as above. The small
+weight cutoff for recovery can be taken to depend only on $n$, a
+common power-of-$p$ denominator of $r_i$, and a bound on the
+normalized heights of $Y$. It is independent of the number and
+size of the grades.
+\end{proposition}
+\begin{proof}
+Choose $k$ so that $w_i=p^{k-n}r_i$ are nonnegative integers,
+and $c>0$ so small that $cY$ lies under $p^{-k}D$ on every digit.
+Then $p^n w_i p^{-k}D=Dr_i$. By \eqref{eq:twist} the raw diagonal
+action at the cap is precisely the common action of $U_t$.
+Thus $h_c=\HN(m_-,cy,u)$ passes through $cy$ at $1$ and has
+fibres $cU_tY$ at the units. Take $\eta=h_c/c$.
+Proposition~\ref{prop:contact} and homogeneity in the curve prove
+the two formulas. For a finite unit outside the three marks,
+\swat{\swpar/HNFiltration/FullContact}{133-L154}{the HN full contact
+theorem} applies to any multiple $\alpha$ of the fibre of $h_c$
+with $0<\alpha\le1$ (there are two finite marks). For $\eta$ this
+gives full contact for multiples up to $c$ of its fibre. The choice
+of $c$ has the asserted uniformity. Recovery proves independence
+of all choices.
+\end{proof}
+
+We give a useful explicit evaluation of the proposition.
+Combine blocks of equal grade, and arrange the remaining ones in
+strictly increasing order $r_0<\cdots<r_{l-1}$. Write $V_i$ for
+block $i$ and $V_{\ge i}$ for the sum starting at $i$, and
+similarly for other ranges. For $B$ an indicator, put
+\[
+ B_i^+=\operatorname{pr}_i(B\cap V_{\ge i}),\qquad
+ B_i^-=\operatorname{pr}_i(B\cap V_{\le i}).
+\]
+They record the possible first and last nonzero coefficients,
+including zero. Their respective direct sums are the associated
+graded objects $\gr_+ B,\gr_- B$. Use the construction stepwise
+on $Y$.
+
+\begin{proposition}[Endpoint computation]\label{prop:end}
+At zero and infinity the fibres are $\gr_+Y$ and $\gr_-Y$.
+In particular
+\begin{equation}\label{eq:torusdegree}
+ \deg\eta=\int_0^\infty\sum_i r_i
+       \big(\lambda((Y^a)_i^-)-\lambda((Y^a)_i^+)\big)\dd a .
+\end{equation}
+For $X$ split in the form of a product of block flags $X_i$,
+\begin{equation}\label{eq:toruscontact}
+ L_0(X;\eta)=\int_{a,s>0}\sum_i\lambda\!\left(
+  \operatorname{pr}_i\!\left(
+    Y^a\cap V_{\ge i}\cap\bigoplus_{j\ge i}X_j^{s+r_i-r_j}
+                       \right)\right)\dd s\dd a .
+\end{equation}
+In particular the deficit from full contact is the integral of
+the rank lost in the inclusions of the displayed images in
+$(Y^a)_i^+\cap X_i^s$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:D} the product with the upper grading uses the ranks
+of $B\cap V_{\ge i}$ for $B=Y^a$. Taking successive differences
+gives $\sum_i r_i\lambda(B_i^+)$. For the opposite grading use
+\eqref{eq:minus}, giving $-\sum_i r_i\lambda(B_i^-)$.
+This proves \eqref{eq:torusdegree}.
+
+For the contact subtract the layer formulas for $X\co u$ and $u$.
+At height $b$ the first flag has blocks $X_j^{b-r_j}$, because
+the grading is scalar within each block in the spectral unit.
+In the intersections with $B$ take successive leading images in
+the order of the blocks. At index $i$ with $b\le r_i$ their ranks
+agree. With $b>r_i$ the second image is zero. Set $s=b-r_i$ in
+the first one. This proves \eqref{eq:toruscontact}.
+To identify the fibre, take $X$ to be a small positive multiple
+of $\gr_+Y$ with all its heights below the minimum positive spacing
+of the grades. For one block any sufficiently small multiple works.
+Every constraint after index $i$ is then void whenever the $i$-th
+test step can be nonzero. The pairing attains this multiple times
+$\norm y^2$, since taking the associated graded preserves the ranks
+of the individual steps. The norm bound forces equality of the fibre
+with $\gr_+Y$. Reverse the order at infinity.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Sections with coefficients in a measured module}\label{sec:module}
+
+From here through the proof of Theorem~\ref{th:main} we work in
+the larger generality $V=E_n^m$ and use $\lambda$ throughout.
+A flag is as in Section~\ref{sec:units}. The polynomial $G$ is
+still an ordinary matrix over $R[T]$, with primitive determinant
+$g$. Write $A=\ad G$. For every indicator $B$ in $V$ use the same
+definition $M_B$ as in \eqref{eq:sections}. In place of ordinary
+length we use
+\[
+ h_B(r)=\lambda(M_B\cap V[T]_{<r}),\qquad h_B(0)=0.
+\]
+Subobjects of polynomials of bounded degree are formed on the
+tuple of coefficients. All their equations have represented maps.
+The use of polynomials of arbitrary degree below will always reduce
+to a uniform finite calculation.
+
+\begin{lemma}[Finite generation with a uniform bound]\label{lem:gen}
+There is $d\ge0$, depending on $G$ and $n$, such that $M_B$ is
+generated under sums and shifts by $T$ by
+$W_B=M_B\cap V[T]_{\le d}$ for every $B$. For any $N\ge1$ put
+$Z_N(B)=M_B\bmod T^N$, taking the image of the section module.
+Then
+\begin{align}
+ Z_N(B)&=\sum_{i=0}^{N-1}T^i W_B\bmod T^N,\qquad
+             \lambda(Z_N(B))=N\lambda(B),\label{eq:trunc}\\
+ \lambda(M_B(0))&=\lambda(B),\qquad
+ e(B)=r\lambda(B)-h_B(r)\quad (r>d).\label{eq:stable}
+\end{align}
+The deficits $r\lambda(B)-h_B(r)$ increase to $e(B)$ and
+$0\le e(B)\le\deg(G)\lambda(B)$, with $\deg(G)$ the maximum
+entry degree.
+\end{lemma}
+\begin{proof}
+Factor $g=uP_0$ with $u$ a unit in $R[T]$ and $P_0$ monic.
+For clarity, start with a constant unit and a monic polynomial
+giving this factorization modulo $p$. At each lift from $p^i$
+to $p^{i+1}$ divide the reduced error after removing $p^i$ by
+the reduced monic polynomial. Correct the unit by the quotient
+and the monic factor by the remainder divided by the reduced unit,
+both corrections multiplied by $p^i$. This keeps the leading term
+of the monic factor. The unit stays invertible since it is a
+nonzero constant modulo the nilpotent ideal $(p)$.
+
+Given $v\in M_B$, divide $Av$ by $P_0$ to write
+$Av=P_0 w+r_0$ with $w,r_0\in B[T]$ and
+$\deg r_0<\deg P_0$. Then
+\[
+        P_0(v-G u^{-1}w)=u^{-1}G r_0.
+\]
+The term in parentheses is in $M_B$ and has bounded degree since
+$P_0$ is monic. The subtracted term is a sum of shifts of elements
+of $G B$ with coefficients of $u^{-1}w$ in $B$. This gives the
+bound $d$, which we can increase to dominate the degrees of both
+$A$ and $G$. It proves the first assertion of \eqref{eq:trunc}.
+Working on a representing module here is legitimate: each
+finite-degree equation, division and projection is an operation
+on indicators, including the displayed bounded description of
+the image of all sections.
+
+The module is saturated for multiplication by $T$, by the
+coefficient criterion for $Av$. Thus
+$h_B(r+1)-h_B(r)$ is the rank of the constant image of the
+sections of degree at most $r$. These images increase and stabilize
+by $r=d$. Also
+\begin{equation}\label{eq:hrank}
+   (r-\deg G)_+\lambda(B)\le h_B(r)\le r\lambda(B).
+\end{equation}
+The lower bound uses the images under $G$ of polynomials in $B$
+of degree $<r-\deg G$. Multiplication by $G$ is injective, since
+multiplication by $g$ is, by its unit times monic factorization.
+For the upper bound evaluate at $r$ distinct regular parameters.
+The Vandermonde matrix is invertible over $R$ since the differences
+are units. Each image lies in a copy of $B$ carried by an
+invertible matrix. This proves \eqref{eq:hrank} and forces the
+eventual increment to be $\lambda(B)$. It proves all statements
+about the deficits. Finally the leading image of $Z_N(B)$ at each
+index $i<N$ is exactly $M_B(0)$, by dividing a polynomial lift
+by $T^i$ if its first $i$ coefficients vanish. Sum their ranks.
+\end{proof}
+
+All these constructions are monotone in $B$ and commute with
+limits of decreasing sequences. Indeed the bounded description
+uses only finitely many copies, intersections with inverse images
+and projections. These operations are continuous for the rank
+metric. For example the rank lost in the image of a smaller
+subobject is at most the rank removed. This observation justifies
+using closed flags in all the constructions, also at singular
+points.
+
+\paragraph{The coefficient flag.}
+Let $Z_N^a=Z_N(Y^a)$ for $a>0$, with the convention that a
+nonpositive step is the entire ambient. This is a flag of bounded
+height on $V^N$. Grade coefficient $i$ by $i/L$ for $0\le i<N$.
+Proposition~\ref{prop:torus} gives a curve $\tau_N$. Put
+\[
+        R_0^2=\int_0^\infty 2a\lambda(Y^a)\dd a,\qquad
+        d_*=\frac1L\int_0^\infty e(Y^a)\dd a .
+\]
+Then $\norm{\tau_N}^2=NR_0^2$. Indeed in \eqref{eq:D} the
+intersection of two steps of the same flag is the step at the
+larger height, so the two triangles give the factor $2a$.
+Both integrands are measurable by monotonicity of the ranks
+defining them and the uniform bound in \eqref{eq:stable}.
+
+\begin{proposition}[The two coefficient limits]\label{prop:tr}
+For $X^{\oplus N}$ the same flag $X$ on every coefficient,
+\begin{align}
+       \frac{\deg\tau_N}{N}&\longrightarrow d_*,
+             &0\le\frac{\deg\tau_N}{N}&\le d_*,
+                 \label{eq:coef-deg}\\
+ \frac1N L_0(X^{\oplus N};\tau_N)
+         &\longrightarrow\int_{a,s>0}\lambda(J_{a,s})\dd s\dd a ,
+                          \label{eq:coef-local}
+\end{align}
+where $J_{a,s}$ is exactly \eqref{eq:main-jet} for $M_{Y^a}$.
+\end{proposition}
+\begin{proof}
+For $B=Y^a$ the degree integrand in \eqref{eq:torusdegree}
+is the sum, divided by $L$, of
+\begin{equation}\label{eq:prefix}
+        r\lambda(B)-\lambda(Z_N(B)\cap V[T]_{<r}),
+                          \qquad 0<r<N .
+\end{equation}
+Indeed the first $r$ leading ranks sum to $r\lambda(B)$, and
+the first $r$ last-coefficient ranks sum to the second term.
+Summation by parts proves the formula. Each difference is
+nonnegative, since projection to the first $r$ coefficients has
+image $Z_r(B)$. It is at most $r\lambda(B)-h_B(r)$.
+For $r+\deg A\le N$ the latter bound is attained. If $v$ of degree
+$<r$ belongs modulo $T^N$ to $Z_N(B)$, then $Av\bmod T^N$ has
+coefficients in $B$. This already checks the whole polynomial $Av$.
+Now \eqref{eq:stable} proves \eqref{eq:coef-deg}.
+
+For \eqref{eq:coef-local}, the image at index $i$ in
+\eqref{eq:toruscontact} consists of leading coefficients of sections
+divisible by $T^i$ with the stated tests on the subsequent
+coefficients through index $N-1$. Divide by $T^i$ using saturation.
+One gets exactly the test in \eqref{eq:main-jet} through index
+$N-1-i$. If $X$ has upper bound $b_X$, at most
+$1+\lceil L b_X\rceil$ terminal indices can differ from the
+unrestricted answer, uniformly in $N$. The integrand vanishes for
+$s>b_X$ and is bounded, after division by $N$, by
+$\lambda(Y^a)$. This proves the limit. The leading images are finite
+linear constructions by \eqref{eq:trunc}. Their ranks are decreasing
+in each variable and left continuous from the lower side, so the
+integrals are well defined.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{From rotations to Taylor coefficients}\label{sec:fourier}
+
+We now construct the curve, without assuming the orbit condition
+of Theorem~\ref{th:grades}. Let $f(t)$ denote the moving flag on
+the regular set. Extend it by zero at the remaining finitely many
+points, including infinity if necessary. Its regular norm is
+$R_0$ by \eqref{eq:D}. First work in a chart at zero. Put
+$N=Q-1$ and form the product on $N$ independent tuples of
+\[
+                        f(\xi t),\qquad \xi\in\F_Q^\times.
+\]
+Use the variable $T$ for the coefficient index. The map
+\begin{equation}\label{eq:fourier}
+ \sum_{i<N}v_iT^i\ \longmapsto\
+    \left(\sum_{i<N}[\xi^{1/L}]^i v_i\right)_{\xi\in\F_Q^\times}
+\end{equation}
+is an invertible Witt matrix. It identifies the copies with
+coefficients modulo $T^N-1$. Indeed the roots differ by units and
+$N$ is prime to $p$. This is the finite Fourier transform. Let
+$f_Q^{\rm cyc}(t)$ denote the product flag in the coefficient
+coordinates, using the inverse of \eqref{eq:fourier}. A test
+$X^{\oplus N}$ is unchanged by the transform, since every step of
+$X$ is stable under Witt scalars.
+
+For $t\ne0,\infty$ put $z=[t^{1/L}]$. The unit fibres of
+$\tau_N$ are the images of $Z_N$ by the diagonal $(z^i)_{i<N}$.
+At the level $B=Y^a$ the image is generated by
+\begin{equation}\label{eq:generators}
+              T^i w(zT)\pmod {T^N},\qquad
+                   w\in W_B,\quad 0\le i<N.
+\end{equation}
+The factors $z^i$ on the generators are units and have been
+absorbed. Replacing the modulus by $T^N-1$ gives on each Fourier
+component the evaluation of $M_B$ there. In detail the independent
+values of the coefficient polynomials on the $N$ roots are
+arbitrary by \eqref{eq:fourier}. One can therefore select a single
+root by an idempotent and use $W_B$ independently at that root.
+At a regular root the evaluation is exactly $G(z[\xi^{1/L}])B$,
+by \eqref{eq:sections} and the inclusion $G B[T]\subset M_B$.
+At most a fixed number of roots are exceptional for each nonzero
+$t$. This bound counts roots of the reduction of $g$, and is
+independent of the step $B$.
+
+\begin{lemma}[Cost of the last rows]\label{lem:wrap}
+For all $t\ne0,\infty$,
+\[
+              \dista(f_Q^{\rm cyc}(t),(\tau_N)_t)\le C
+\]
+with $C$ independent of $N,t$. At the two omitted points the
+distance is at most $2\sqrt N R_0$.
+\end{lemma}
+\begin{proof}
+For $N>d$, the only difference between the two reductions of
+\eqref{eq:generators} is in coefficients $0,\ldots,d-1$.
+After forgetting these, the images are identical. In general
+if two subobjects have the same image modulo a subobject $P$,
+each is contained in the sum of the other with $P$. The rank
+of each modulo their intersection is therefore at most
+$\lambda(P)$. Here $\lambda(P)\le d\lambda(V)$. The exceptional
+roots contribute another bounded number of copies of $V$.
+Consequently the two step flags differ by bounded rank uniformly
+in $a$. To pass to distance use \eqref{eq:D}. In an intersection
+changing either factor changes the rank by at most its rank
+distance from the former factor. The domain of integration is a
+bounded square. Thus the squared distance is bounded independently
+of $N$. The remaining assertions follow from the norm bound.
+\end{proof}
+
+\paragraph{The energy estimate.}
+Use the same sample $S_Q$ for the two functions in the lemma. The
+first has energy exactly $N E_Q(f)$ by the finite symmetries of
+Section~\ref{sec:mean}. In this comparison the reference norm is
+$\sqrt N R_0$ for both functions. Lemmas~\ref{lem:local}
+and~\ref{lem:wrap} give
+\begin{equation}\label{eq:energyerr}
+ \frac1N\left|N E_Q(f)-E_Q\big(t\mapsto(\tau_N)_t\big)\right|
+                       =O(b/\sqrt N)+O(b/Q).
+\end{equation}
+These terms tend to zero. This is the reason for taking many
+more sample points than the square of the total weight.
+
+Proposition~\ref{prop:torus} supplies a common small weight
+cutoff for the coefficient curves, because $L$ and the height
+bound of $Y$ are fixed. The proof of Lemma~\ref{lem:recovery}
+applies to each curve at this \emph{single} sample size. At most
+three nodes are exceptional, so
+\begin{align}
+ E_Q\big(t\mapsto(\tau_N)_t\big)
+              &\le \deg\tau_N+O(\epsilon NR_0^2),\label{eq:uniformE}\\
+ \dista\big(A_Q(t\mapsto(\tau_N)_t),\tau_N\big)^2
+              &\le 2\big(\deg\tau_N+O(\epsilon NR_0^2)\big)/b .
+                                                       \label{eq:uniformH}
+\end{align}
+Here $A_Q(g)$ designates the mean of a function $g$.
+We have proved $\limsup E_Q(f)\le d_*$ by
+\eqref{eq:coef-deg}. In particular the degrees of the means are
+bounded.
+
+\paragraph{The contact estimate.}
+At zero apply \eqref{eq:extractor} with $X^{\oplus N}$.
+The statistic for $f_Q^{\rm cyc}$ is exactly $N C_Q(0,X;f)$.
+Divide by $N$. Its difference from the local pairing with
+the mean is $O(1/b)+O(1/Q)$ by Lemma~\ref{lem:local}.
+Changing the mean to the mean of the coefficient curve costs
+$O(1/\sqrt N)+O(1/Q)$ after division by $N$, because
+$\norm{X^{\oplus N}}=\sqrt N\norm X$. Finally
+\eqref{eq:uniformH} and the local Lipschitz bound allow us to
+replace that mean by $\tau_N$ at cost $O(1/\sqrt b)$.
+Thus, without having assumed convergence of $A_Q(f)$, we get
+\begin{equation}\label{eq:pending-contact}
+ \lim_{Q\to\infty}L_0(X;A_Q(f))
+   =\lim_{Q\to\infty}\frac1N L_0(X^{\oplus N};\tau_N)
+   =\int_{a,s>0}\lambda(J_{a,s})\dd s\dd a .
+\end{equation}
+The large statistic in \eqref{eq:extractor} is used for exact
+symmetries. To control errors we pass to the local pairing
+\emph{before} estimating the perturbation.
+
+\paragraph{All points and convergence.}
+To compute at $\alpha$, use $u\mapsto\alpha+u$ or inversion at
+infinity. Each is a permutation of the whole sample for every
+sufficiently large $Q$. The finite statistics are unchanged after
+moving the marked point. The matrix in the new parameter is given
+by \eqref{eq:recenter} or by inversion with denominators cleared.
+There are only finitely many exceptions to agreement with the
+old generic data, and they have vanishing effect on the limits.
+This proves \eqref{eq:pending-contact} in each chart.
+
+At the centre let $Y_0^a=M_{Y^a}(0)$ in the chosen chart.
+By Lemma~\ref{lem:gen} this flag has norm $R_0$.
+For $X=cY_0$ with $c$ small enough that all its heights are
+less than $1/L$ in that chart, the only nonvoid test on the jet
+is on its constant term. Hence the right hand side of
+\eqref{eq:pending-contact} is $cR_0^2$. The new denominator is
+at most $Lp^{n-1}$, so a common positive cutoff works at all
+points. At regular points the flag $Y_0$ is precisely $f(\alpha)$.
+Lemma~\ref{lem:cauchy} now constructs $\eta$, and the same contact
+argument gives the claimed fibre at every exceptional point.
+Continuity proves the jet formula for the limit. In particular
+this specialization is independent of the chosen presentation
+of the same generic flags.
+
+\Needspace{8\baselineskip}
+\ntitle{The matching lower bound for the degree}\label{sec:lower}
+
+There is a reason for keeping both reductions $T^N-1$ and $T^N$.
+The latter gives a curve with a known degree, but lower
+semicontinuity alone would allow the original degree to be smaller.
+We detect the missing inequality by a single test on the former.
+
+Fix a positive integer $N$ prime to $p$. Now keep it fixed while
+taking means over the whole tower. Take all $N$-th roots of unity
+in $K$ in place of $\F_Q^\times$ in \eqref{eq:fourier}.
+All these roots lie in the sample fields eventually. The product
+of the rotated flags in the Fourier frame is again a polynomial
+diagram. Its matrix in coefficient coordinates is multiplication by
+$G([t^{1/L}]T)$ modulo $T^N-1$. It is generically invertible since
+all the individual blocks are. Its curve $\psi_N$ exists by the
+preceding section and has
+\[
+                         \deg\psi_N=N\deg\eta .
+\]
+Indeed the energy statistics agree exactly, up to arbitrary
+choices on finitely many exceptional points, and
+Lemma~\ref{lem:recovery} identifies their limits with the degrees.
+
+Use at zero the split test $X$ of heights
+$(N-1-i)/L$ on coefficient $i$, $0\le i<N$. We claim that its
+contact is full, even if $G(0)$ is singular.
+For $B=Y^a$ the generic section module of the product is the
+Fourier transform of the product of the rotated section modules
+$M_B$. This follows either from the generic membership criterion
+or by the constant frame change over $R[T]$. Its constant image is
+$M_B(0)^{\oplus N}$. For an initial term $v$ supported on
+coefficient $i$ with value in $M_B(0)$, choose a section
+$w(Z)\in M_B$ with that value at zero. With $Z=[t^{1/L}]$ now
+the parameter, the polynomial section
+\[
+                         T^i w(ZT)\pmod {T^N-1}
+\]
+has that initial term. Its $j$-th coefficient in $Z$ is on copy
+$i+j\bmod N$. Its test weight can decrease by at most $j/L$,
+including at a wrap around the endpoint. Summing such sections
+lifts every permitted initial term. This is exactly the full
+contact test in \eqref{eq:pending-contact}.
+
+The one-point comparison and evaluation at a generic unit $t$
+therefore give
+\begin{equation}\label{eq:ramp}
+ N\deg\eta\ \ge\
+   \pair{(\psi_N)_0}{X}-\pair{(\psi_N)_t}{X}.
+\end{equation}
+Take $t$ with all its rotations regular. At zero the intersection
+of a layer with the first $r$ coefficients has rank $r\lambda(B)$.
+At $t$ this rank is at most $r\lambda(B)$ by interpolation on any
+$r$ of the roots. For $r+\deg A\le N$ it is exactly $h_B(r)$.
+Indeed for a vector polynomial $v(T)$ of degree $<r$ the condition
+is that
+\[
+                  A([t^{1/L}]T)v(T)
+\]
+have its values at all $N$ roots in $B$. The degree is $<N$,
+so this says every coefficient is in $B$. Scaling $T$ by a unit
+does not change the rank of the resulting solution space.
+
+The test has successive drops of $1/L$. Thus the right hand side
+of \eqref{eq:ramp} integrates, with factor $1/L$, the sum of
+these nonnegative rank differences over $0<r<N$. For each layer
+all except a bounded number of them equal $e(B)$ by
+\eqref{eq:stable}. Divide by $N$ and let $N$ tend to infinity through
+integers prime to $p$. We obtain $\deg\eta\ge d_*$. The upper
+bound was proved in \eqref{eq:energyerr}--\eqref{eq:uniformE}.
+Together with \eqref{eq:smith} this completes the proof of
+Theorem~\ref{th:main} and of its version with arbitrary indicators.
+
+\Needspace{8\baselineskip}
+\ntitle{Rational flags and the arithmetic parameter line}\label{sec:generic}
+
+We now spell out the algebraic object whose sections occur in the
+proof. For this section and the next, submodules are ordinary
+submodules over the indicated rings. All can be realized on any
+given spectral set by \eqref{eq:smith}. This gives a model-independent
+calculation of the degree and contact there.
+
+Let $F_L$ be the localization of $R[T]$ at the primitive polynomials,
+with $T$ corresponding to $[t^{1/L}]$. It is a chain ring of length
+$n$. Indeed every nonzero polynomial is $p^i$ times a primitive one.
+The embeddings $F_L\to F_{pL}$ send $T$ to $Z^p$. There is an
+isomorphism
+\begin{equation}\label{eq:generic}
+        \varinjlim_L F_L\simeq W_n(K(t)^{\rm perf}),
+\end{equation}
+where the superscript means the union obtained by adjoining all
+$p$-power roots. Substitution of Teichm\"uller representatives
+gives the maps. Reduction detects units, so these maps preserve
+$p$-adic orders. They are jointly onto modulo $p$, and lifting one
+digit at a time gives surjectivity. In particular every finite
+diagram of submodules, maps, kernels and images over the right
+hand ring can be given at one finite denominator. Ordinary matrix
+operations agree after passing to larger denominators, by Smith
+reduction. This presentation never sends addition of residue
+coordinates to addition of their Teichm\"uller representatives.
+
+\begin{corollary}[Rational flags]\label{cor:rational}
+Let $(B^a)$ be a bounded flag of submodules in a finite free module
+over \eqref{eq:generic}. The conclusions of Theorem~\ref{th:main}
+hold using, at one common $L$, the polynomial section modules
+\[
+                        M^a=B^a\cap R[T]^m.
+\]
+No common frame for the steps is required. The normalized degree
+of one step of height one is $e(B^a)/L$, where $e$ uses this
+intersection. Here normalization divides out $c_U$.
+\end{corollary}
+\begin{proof}
+There are finitely many distinct steps. Over $F_L$ choose for each
+one separately an invertible frame taking a constant Smith submodule
+onto it. Clear primitive denominators. The resulting section
+modules are nested. At regular parameters their evaluations give
+the corresponding nested submodules, since all needed inclusions
+and equalities of finite diagrams specialize outside a finite set
+by clearing denominators in the matrices witnessing them.
+
+In the proof above take the largest generator and degree bounds
+over this finite list. The jets are still nested, and every argument
+for \eqref{eq:prefix}, the Fourier comparison, the contact limit
+and \eqref{eq:ramp} is on one step at a time, with the whole flag
+used as input for the HN means. For the last comparison one uses
+the rotated list on the repeated steps. The existence and upper
+bound argument applies to that list before using the lower bound.
+This proves the assertion. Independence follows from recovery
+on the common regular set.
+\end{proof}
+
+\paragraph{Raising the denominator.}
+Algebraically, under $T=Z^p$ membership in the new module is
+equivalent to membership of every class of exponents modulo $p$
+in the old one, writing a polynomial as
+$\sum_{j=0}^{p-1}Z^jv_j(Z^p)$. Indeed apply the adjugate test
+separately in those classes. Thus $h'(pr)=p h(r)$ and $e'=pe$.
+For local lifting the constant term is read in class zero. One
+can take all other classes zero, and conversely restrict any lift
+to this class. Hence $j/L$ in the jet test is unchanged on passing
+to a larger denominator.
+
+For a geometric pullback $t\mapsto t^{p^k}$ at zero keep $L$ fixed
+and substitute $T=Z^{p^k}$. The same argument multiplies the degree
+by $p^k$ and gives the exact formula
+\[
+ L_0(p^kX;\eta')=p^k L_0(X;\eta)
+\]
+for the constructed pullback curve $\eta'$. It is indeed the
+pullback of $\eta$. The pullback has finite degree and the indicated
+generic fibres, and has full contact for sufficiently small multiples
+there by the
+\swat{\swpar/LocalParabolicDegree}{107-L125}{ramification inequality}.
+Use Lemma~\ref{lem:recovery}. This operation concerns the parameter
+on the line. It does not prescribe a permutation of number field
+embeddings.
+
+\paragraph{Ordinary algebra and specialization.}
+When $G(0)$ is invertible, multiplying constant vectors by $G$
+already gives all possible values $M_B(0)=G(0)B$. The length
+of $M_B(0)$ is always the generic length. The module type can change at a singular point.
+For $n=2$ take
+\[
+                   G=\Matr{T&p\\p&T},\qquad B=R e_1 .
+\]
+Then $Tv_2=pv_1$ is the equation of the sections. The possible
+constant vectors form $pR^2$, since $v_1(0)$ is killed by $p$ and
+$v_2(0)=p\coeff_T(v_1)$. Both values can be prescribed independently
+under those restrictions. The length remains two. Evaluating the
+original column alone gives only $R(0,p)$. For $r\ge1$ there are
+$2r-1$ units of length in the sections of degree $<r$, so the
+deficit is one. This example separates evaluation, extension of
+a section and abstract module type on the same input.
+
+\begin{proposition}[Duality and addition]\label{prop:duality}
+For rational submodules $A,B\le F_L^m$, with perpendicular taken
+for the standard dot product, one has
+\[
+ e(A^\perp)=e(A),\qquad
+ e(A+B)+e(A\cap B)\le e(A)+e(B).
+\]
+The cost of a direct sum on separate variables is additive.
+\end{proposition}
+\begin{proof}
+For the inequality use the two spaces of polynomial sections
+of degree $<r$. Their intersection is the section space of the
+intersection and their sum lies in the section space of the sum.
+Subtract the generic lengths times $r$, which cancel by modularity.
+The direct sum assertion is immediate.
+
+For duality take $N$ prime to $p$, and evaluate at the $N$-th roots
+of a nonzero Teichm\"uller unit $c$ chosen so that all are regular
+for both submodules. Work modulo $T^N-c$. The pairing that takes
+the coefficient of $T^{N-1}$ of a dot product is perfect. In
+evaluation coordinates it is diagonal with unit factors, as
+follows by interpolation. The annihilator of the product of the
+$N$ values of $A$ is therefore the product for $A^\perp$. The
+annihilator of polynomials of degree $<r$ is the prefix of size
+$N-r$. For both products the intersections with the respective
+prefixes have lengths $h_A(r)$ and $h_{A^\perp}(N-r)$ when $r$
+and $N-r$ are sufficiently large, by the same adjugate argument
+as in \eqref{eq:ramp}. Taking the annihilator of the sum of the
+first product with its prefix now gives
+\[
+       r\len A-h_A(r)
+             =(N-r)\len A^\perp-h_{A^\perp}(N-r).
+\]
+Here and below $\len A$ for a generic module means length over
+$F_L$. The dimension formula for annihilators over $R$ follows
+by diagonalizing a matrix of generators. Both deficits have
+stabilized, proving the formula.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\ntitle{Tensor products on the same line}\label{sec:tensor}
+
+Consider $A\le F_L^m$ and $B\le F_L^l$. Denote by $C$ the
+\emph{image} of $A\otimes_{F_L} B$ in $F_L^{ml}$. This distinction
+matters over a ring with nilpotents. Suppose their elementary
+lengths are $a_i$ and $b_j$ respectively. This means that the
+nonzero cyclic summands of $A$ have the form $F_L/(p^{a_i})$,
+and similarly for $B$. Fix the ambient precision $n$.
+In Smith frames the elementary lengths of $C$ are the positive
+numbers among
+\[
+                        c_{ij}=(a_i+b_j-n)_+ .
+\]
+
+\begin{theorem}[Tensor degree]\label{th:tensor}
+With the conventions above,
+\begin{equation}\label{eq:tensor}
+ e(C)=\sum_j e(p^{n-b_j}A)+\sum_i e(p^{n-a_i}B)
+                                              -\sum_z\Delta_z .
+\end{equation}
+The corrections $\Delta_z$ defined in \eqref{eq:delta} are
+nonnegative integers supported at finitely many closed points
+of $\PP^1_K$. They vanish where either of the two systems of
+rows below generates its whole target. For generically free
+submodules of ranks $r,s$ the first two terms are
+$s e(A)+r e(B)$. For the geometric degree use the common factor
+$c_U/L$ throughout.
+\end{theorem}
+
+We give details that work at arbitrary torsion depth.
+Choose vectors $g_i$ in a basis of $F_L^m$ so that
+$A=\sum_i p^{n-a_i} F_L g_i$. After multiplying by a common
+primitive denominator we may take the $g_i$ polynomial, and
+homogenize to a common degree $d_A$. Similarly use $h_j,d_B$
+for $B$. For $C$ take $g_i\otimes h_j$ of degree $d_A+d_B$
+on the positive pairs. These choices work simultaneously for
+all $p$-multiples by shortening the corresponding lengths and
+discarding zero lengths.
+
+We may choose a common point of the residue line as infinity
+where both lists of columns are independent modulo $p$.
+Indeed a maximal minor nonzero generically modulo $p$ vanishes
+only at finitely many points. A projective change over $R$
+lifting such a change over $K$ preserves polynomial section counts
+in each degree, by homogenizing sections of degree $<r$ to
+degree $r-1$. The inverse change preserves them as well.
+This is a change of homogeneous coordinates on the algebraic
+presentation. We need no assertion that addition of representatives
+is compatible with it on a prescribed set of marked points.
+
+Put $R^{(a)}=R/(p^a)$ for $1\le a\le n$.
+In a neighbourhood of a residue point $z$ let $O_z$ be the local
+ring of the parameter line over $R$. Write
+\[
+ U_A=\bigoplus_i O_z/(p^{a_i}),\qquad
+ P_A=\im\left(O_z^m\longrightarrow U_A,\
+                     v\longmapsto (v^\mathsf T g_i\bmod p^{a_i})_i\right).
+\]
+Choose a local frame for the common homogeneous degree. Changing
+that frame multiplies by a unit. Define $U_B,P_B,U_C,P_C$ in
+the same manner. The notation $q_z(A)$ means the length of
+$U_A/P_A$. It is finite and can be taken over $R$, since closed
+residue fields are $K$. Write $q_z(p^kA)$ for the loss after
+shortening the targets to $(a_i-k)_+$. The reductions of the
+same rows give exactly that map. Define
+\begin{equation}\label{eq:delta}
+ \Delta_z=q_z(C)-\sum_j q_z(p^{n-b_j}A)
+                      -\sum_i q_z(p^{n-a_i}B).
+\end{equation}
+
+\begin{lemma}[Counting the row losses]\label{lem:row}
+For these presentations,
+\[
+                     e(A)=d_A\sum_i a_i-\sum_z q_z(A).
+\]
+\end{lemma}
+\begin{proof}
+Dehomogenize on the affine chart just chosen. The map of rows on
+polynomial vectors of degree $<r$ has target
+$\bigoplus_i R^{(a_i)}[T]_{<r+d_A}$ and kernel the sections of
+$A^\perp$ of degree $<r$. Its cokernel for large $r$ has length
+$d_A\sum_i a_i-e(A^\perp)$ by subtraction of the ranks. We show
+it is the full affine cokernel.
+
+On unrestricted polynomials the leading coefficients of the
+columns are independent modulo $p$. Hence one can cancel any
+highest term in the target at degrees at least $d_A$, proving
+surjectivity onto the affine cokernel from the finite one.
+To check injectivity, the kernel of the map on leading coefficients
+is generated by reductions of actual polynomial syzygies in the
+following sense. Select a square submatrix of the row map before
+reducing the targets, with leading matrix invertible. Let $D_0$
+be its determinant. Each nonselected input can be multiplied by
+$D_0$ and cancelled in the target by the adjugate on the selected
+inputs. Also each $p^{a_i}$ times the $i$-th column of that
+adjugate in the selected inputs maps to zero after reduction.
+Their leading vectors span the leading kernel, since the leading
+matrix selected is invertible. More explicitly the first vectors
+remove all nonselected coordinates, and the remaining image before
+reduction has entries in $p^{a_i}R$. Thus a polynomial preimage
+of an output of degree $<r+d_A$ can have each input term of degree
+$\ge r$ cancelled successively by these syzygies once $r$ is
+above their degrees. This proves injectivity. The empty list has
+zero loss and requires no argument.
+
+The affine cokernel is killed by $D_0$, whose leading coefficient
+is a unit. Its length is the sum of its local lengths by the
+decomposition of a finite length module into its local parts.
+The point at infinity contributes zero. Now use
+Proposition~\ref{prop:duality}.
+\end{proof}
+
+\paragraph{Independence of the local answer.}
+Each $\Delta_z$ is independent of the Smith frames and their
+clearing factors. We use here the relative length argument in the
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/19c93ff5af1d95adfd28e004bab77823e0da4d4b/mailbox/AP-007-34x8j14-torsion-tensor-audit.md}{independent
+check by Euler's team}.
+More explicitly, view the generic dual $A^*=\Hom_{F_L}(A,F_L)$
+by evaluating a functional on $p^{n-a_i}g_i$. Its values are
+$p^{n-a_i}$ times well-defined coordinates modulo $p^{a_i}$.
+Thus $U_A$ is a choice of integral lattice in the generic dual.
+The local image $P_A$ inside this dual is intrinsic. It is the
+restriction of the integral dual of the ambient free module.
+The same is true for all the multiples and for the tensor image.
+
+For fixed $h_j$ the generic tensor image identifies with
+$\bigoplus_j p^{n-b_j}A$ by sending the $j$-th summand to
+$v\otimes h_j$. Consequently the \emph{target} lattice $U_C$
+in its dual is the direct sum of the target lattices for the
+shortened $A$'s, in the chosen coordinates. There is no such
+assumption about the image $P_C$. The change of colength between
+two target lattices containing an image of finite colength depends
+only on the two targets. Subtract the lengths above their common
+intersection to see this. These changes add on direct sums.
+Changing the frame of $A$ therefore cancels in \eqref{eq:delta}.
+Now fix the new frame and argue with $B$. Clearing factors and
+local trivializations are included in this reasoning.
+
+\paragraph{The diagonal calculation.}
+We prove the sign by giving a module whose length is the correction.
+It also yields a criterion for equality for a given pair.
+At $z$ choose a local coordinate $u$ by subtracting a lift of the
+residue coordinate, working in the other affine chart if necessary.
+Use a second variable $v$ for the other factor at the same point.
+First regard the row inclusions as polynomial inclusions, equal
+to their full targets off the chosen point on the respective affine
+lines. To do so take the inverse image of the rows modulo $u^k$
+in the polynomial target, for $k$ so large that $u^k U_A\subset P_A$
+locally. This gives exactly the desired local inclusion since
+$R[u]/u^k$ is already local. Use $v^l$ for $B$ in the same way.
+
+For two lists of rows let the symbol $*$ mean taking the span of
+the outputs of the bilinear map
+\[
+           (x,y)\longmapsto(x_i y_j\bmod p^{c_{ij}})_{ij}.
+\]
+It is well defined since $c_{ij}\le\min(a_i,b_j)$.
+On the polynomial modules in the two different variables take
+this span over $R[u,v]$. Write
+\[
+ W=U_A*U_B,\quad P=P_A*U_B,\quad Q=U_A*P_B,\quad
+ B_0=P_A*P_B,\qquad J=(P\cap Q)/B_0 .
+\]
+Thus $W$ has one component $R^{(c_{ij})}[u,v]$ per positive pair.
+The notation here uses the polynomial versions just defined.
+
+\begin{proposition}[The local correction]\label{prop:diag}
+For $t_0=u-v$,
+\begin{equation}\label{eq:diag}
+               \Delta_z=\len_R(J/t_0J)=\len_R J[t_0].
+\end{equation}
+In particular equality at $z$ holds exactly when $P\cap Q=B_0$.
+This can be checked after reducing all four modules in $W$ modulo
+$(u^k,v^l)$, with the same $k,l$ as above.
+\end{proposition}
+\begin{proof}
+Both $J$ and $W/(P+Q)$ are killed by $u^k$ and $v^l$. For $J$
+use $u^kQ+v^lP\subset B_0$. Both have finite length. Consider
+the exact sequence
+\[
+ 0\longrightarrow J\longrightarrow W/B_0\longrightarrow
+ W/P\oplus W/Q\longrightarrow W/(P+Q)\longrightarrow0 .
+\]
+Multiplication by $t_0$ is injective on the direct sum, since
+one polynomial variable is free on each summand. Its cokernel
+there is the direct sum of the shortened quotients in
+\eqref{eq:delta}. Indeed reduction to $u=v$ with one full target
+gives independent columns for each cyclic summand of that target.
+The cokernel on $W/B_0$ is the actual row quotient on the diagonal.
+There it has finite support at the single chosen point, since
+$u^k v^lW\subset B_0$ and the local products are precisely the
+rows of the tensor. Its length is $q_z(C)$.
+
+The difference between cokernel length and kernel length for
+$t_0$ is additive on short exact sequences by the kernel and
+cokernel exact sequence. It is zero on modules of finite length.
+Applying it twice in the displayed sequence gives
+$\Delta_z=\len_R (W/B_0)[t_0]$. This kernel is $J[t_0]$
+by injectivity on the direct sum. Equality of its length with
+$\len_R(J/t_0J)$ and the vanishing criterion follow by finite
+length and nilpotence.
+
+Finally $u^kW\subset P$ and $v^lW\subset Q$. Two representatives
+in $P,Q$ agreeing modulo $u^kW+v^lW$ can be made equal by
+subtracting a term in $u^kW$ from the first and one in $v^lW$
+from the second. This proves surjectivity onto the reduced
+intersection. If $u^kw+v^lw'$ lies in $P\cap Q$, then $u^kw\in Q$
+and $v^lw'\in P$. As $u$ is injective on $W/Q$ and $v$ on $W/P$,
+we have $w\in Q,w'\in P$. The sum therefore belongs to $B_0$.
+This proves the assertion about reduction, with its $u,v$ actions.
+\end{proof}
+
+Together with Lemma~\ref{lem:row} this proves
+Theorem~\ref{th:tensor}. Indeed the common degree terms on
+both sides agree, each being $(d_A+d_B)\sum_{ij}c_{ij}$.
+The sign and the vanishing where a row image is full are
+immediate from Proposition~\ref{prop:diag}.
+
+\Needspace{8\baselineskip}
+\ntitle{When tensor multiplication is exact}\label{sec:purity}
+
+The length of the specialization $A_z$ of a rational submodule
+is always its generic length. Here $A_z$ is obtained by taking
+values of actual sections in a parameter $u$ at $z$ as above.
+The parameter line in this section is the one with coordinate
+$T$. Evaluation at a fixed lift of the centre is understood.
+For the fibre of Theorem~\ref{th:main} take the Teichm\"uller
+lift. Indeed \eqref{eq:recenter} merely introduces a monic
+substitution $T=H(Z)$ of degree $P$ with this value at zero.
+The adjugate equations separate in the free basis
+$1,Z,\ldots,Z^{P-1}$ over $R[H(Z)]$. Therefore evaluation at $Z=0$
+gives precisely the stated image of sections. The same argument
+works at infinity in the other chart.
+
+The \emph{type} of a module here means the list of lengths of its
+cyclic summands, with repetitions and without zero summands.
+It is determined by the numbers $\len(p^j A)$, $0\le j\le n$,
+since the successive drops count summands of length $>j$.
+
+\begin{theorem}[Detecting every loss by lines]\label{th:purity}
+At a fixed point $z$, with uniformizer of the residue line lifted
+to the coordinate $u$, let $L_h$ be the free generic line with
+generator $(u,p^h)$ for $1\le h<n$. Then
+\begin{equation}\label{eq:probe}
+        \Delta_z(A,L_h)=\len(p^h A)-\len_R(p^h A_z).
+\end{equation}
+The following are equivalent.
+\begin{enumerate}
+\item All products with $A$ have zero correction at $z$.
+\item The $n-1$ tests \eqref{eq:probe} have zero correction.
+\item $A_z$ has the generic type of $A$.
+\item $P_A\cap p^h U_A=p^h P_A$ for every $h$.
+\end{enumerate}
+If $A,B$ are both generically free, then $\Delta_z(A,B)>0$
+if and only if \emph{both} specializations change type at $z$.
+\end{theorem}
+\begin{proof}
+Write $P'=P_A$ and $U=U_A$ locally. For $L_h$ the second row
+inclusion is $(v,p^h)\subset R[v]$. In the reduced calculation
+of Proposition~\ref{prop:diag} we can take $l=1$.
+It follows that $J$ is the finite module
+\[
+             D_h=(P'\cap p^h U)/p^h P',
+\]
+with $t_0$ acting as $u$. Indeed after reduction by $v$ the two
+images are $P'$ and $p^h U$ and the product is $p^h P'$.
+Reduction by $u^k$ for large $k$ does not change this quotient.
+The intersection lifts since $u^kU\subset P'$, and
+$u^k U\cap p^h U=u^k p^h U\subset p^h P'$.
+In particular $\Delta_z(A,L_h)=\len_R D_h[u]$, and this is zero
+exactly when $D_h=0$.
+
+The kernel of $O_z^m\to P'$ is the local section module of
+$A^\perp$. This follows by the generic membership criterion,
+clearing denominators that are units at $z$. Its values at $u=0$
+annihilate $A_z$ and have the complementary length by
+Lemma~\ref{lem:gen}, so form exactly $(A_z)^\perp$.
+Consequently $P'/uP'$ is the dual of $A_z$, by reduction of the
+surjection and the elementary divisor calculation for annihilators.
+Now
+\[
+ D_h[u]\simeq\frac{uP'\cap p^h P'}{u p^h P'}
+     =\ker\left(\frac{p^hP'}{u p^hP'}\longrightarrow
+                                         p^h(P'/uP')\right).
+\]
+For the isomorphism multiply by $u$, using injectivity also
+on $U/p^h U$. The source of the surjection has length
+$\len(p^h A)$. Indeed $p^hP'\subset p^h U$ has finite colength,
+so taking cokernel length minus kernel length of $u$ gives
+the same number on both. The target has length $\len_R(p^h A_z)$.
+This proves \eqref{eq:probe} and equivalence of the last three
+conditions.
+
+It remains to pass from the fourth to the first. Reduce modulo
+$u^k$ as above, and denote the reduced inclusion by $P_1\subset U_1$.
+It still satisfies $P_1\cap p^h U_1=p^hP_1$ since $u^kU\subset P'$.
+Thus it splits as a map of $R$-modules. In fact decompose the
+quotient into cyclic modules. A lift $x$ of a generator of length
+$h$ has $p^h x\in P_1$, so $p^h x=p^h y$ for some $y\in P_1$.
+The lifts $x-y$ define a section of the quotient map.
+
+To see how this splitting acts on the reduced product, embed each
+component $R^{(a)}$ as $p^{n-a}R$ in a free copy of $R$,
+one for each coefficient. Then $*$ is exactly the image of the
+ordinary tensor product in the tensor product of the free ambient
+modules. Every $R$-linear endomorphism of $U_1$ extends to the free
+ambient module. The image of each $p^{n-a}$ times a basis vector
+is killed by $p^a$, hence divisible by $p^{n-a}$ in the free
+module. Choose a preimage on that basis vector. Extend a projection
+onto $P_1$ this way and tensor with the identity on the second
+factor. It fixes the first reduced image $P$ and carries $Q$ into
+$B_0$. Thus the reduced intersection equals the reduced product
+and $J=0$. The converse from the first to the second condition
+is immediate.
+
+Finally if both generic modules are free, the two reduced targets
+are free over $R$. By Smith reduction the two row images can be
+taken diagonal over $R$, with entries $p^i$ and $p^j$, allowing
+$i,j=n$ for zero. At one pair the reduced intersection modulo
+product is
+\[
+                         p^{\max(i,j)}R/p^{i+j}R .
+\]
+This is nonzero exactly for $0<i,j<n$. A given inclusion has
+such an intermediate exponent precisely when it fails the
+fourth condition, since $u^k$ or $v^l$ reduction preserves the
+corresponding quotients $D_h$. Apply Proposition~\ref{prop:diag}.
+\end{proof}
+
+In particular the uncorrected tensor identity holds globally
+against every partner exactly when the type is preserved at
+every point. Indeed the corrections are nonnegative and a line
+test for a failing point already witnesses a global loss.
+
+\begin{example}[A moving line of constant reduction]\label{ex:tensor}
+Let $n=2$. The line $(1,pT)$ has degree one at $L=1$ after
+dividing by $c_U$. Its embedded square has generator
+$(1,pT,pT,0)$ and still has degree one, by the calculation on the
+first page. In the coordinate $u=1/T$ the row ideal for the line
+is $(u,p)$, of colength one. For the square it is $(u^2,pu)$, of
+colength three, giving correction $3-1-1=1$. In particular a
+product law obtained by using only the two generic ranks and
+degrees would already fail on a free line. For comparison, take the second line to be $(T,p)$. Its
+defect is at zero and the first one's is at infinity. Now the same
+two degrees give the uncorrected sum of two. At each point at
+least one of the two lines specializes to a free submodule.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{When the original weights give the orbit}\label{sec:criterion}
+
+We prove Theorem~\ref{th:grades} on all represented flags.
+Set $y=\swhat Y(E)$, $h_1=\HN(m_-,y,u)$ for the given grading, and
+let $\eta$ be the auxiliary curve of Proposition~\ref{prop:torus}.
+The middle weight in the construction of $\eta$ was reduced to
+ensure existence. Here we test the original weight.
+
+\begin{lemma}\label{lem:middle}
+The equality $(h_1)_1=y$ holds if and only if
+$L_1(y;\eta)=\norm y^2$.
+\end{lemma}
+\begin{proof}
+The endpoint sum of $\eta$ equals its degree by
+Proposition~\ref{prop:contact} after scaling back. Thus if the
+contact is full, $\pair{\eta}{h_1}\ge\norm y^2$.
+The norm of $h_1$ is at most $\norm y$, since testing it against
+the two endpoints alone bounds their contribution by its degree.
+As $\norm\eta=\norm y$, it follows that $h_1=\eta$.
+
+Conversely choose the small scalar in Proposition~\ref{prop:torus}
+to be $1/b$ for a power $b$ of $p$. At every unit $t$, HN
+base change by Frobenius gives
+\[
+           \HN(bm_-,y,bu)_t
+                 =b\,\HN(m_-,y/b,u)_{t^b}=\eta_{t^b}.
+\]
+If $(h_1)_1=y$, the
+\swat{\sworb/Splitting}{338-L346}{orbit composition law} identifies
+the left side with $(h_1)_{t^b}$. The units are perfect, so $h_1$
+and $\eta$ have the same generic fibres. Both are recovered by
+Lemma~\ref{lem:recovery}, using small contact off the three marks
+for $h_1$. Thus they are equal, and the middle contact is full by
+\eqref{eq:var} and the endpoint sum. This argument uses a
+ramified change of parameter. Scaling all the HN inputs and
+assuming ordinary homogeneity would not justify it.
+\end{proof}
+
+\paragraph{The local equations at one.}
+Use $t=1+u$, $T=[u^{1/L}]$ with $P=p^{n-1}$ dividing each $Lr_i$.
+The same binomial lifting as in \eqref{eq:recenter} gives
+\[
+ [(1+u)^{r_i}]=(1+T)^{Lr_i}.
+\]
+Indeed $1+T$ and $[1+u^{1/L}]$ have the same residue and their
+$P$-th powers agree. Thus the polynomial matrix of the curve at
+this centre is
+\[
+            G(T)=\sum_{j\ge0}C_jT^j,\qquad
+            C_j=\diag\left(\binom{Lr_i}{j}\right)_i .
+\]
+It has $C_0=1$. The polynomial theorem applies to these generic
+fibres, and gives the same curve after changing parameter by
+Lemma~\ref{lem:recovery} and the symmetry of the finite samples.
+At any finite precision in $T$, the jet image of $M_B$ equals
+the image of $G B[T]$. Indeed $\det G$ is a unit modulo any
+power of $T$, so the adjugate test supplies the required preimage
+jet, which can be lifted arbitrarily in $B[T]$.
+
+Consequently $J_{a,s}$ in the test $X=Y$ consists of
+$v_0\in Y^a\cap Y^s$ which admit a finite list $v_i\in Y^a$ with
+\begin{equation}\label{eq:extension}
+                  \sum_{l=0}^j C_l v_{j-l}\in Y^{s-j/L}
+                        \quad(0\le j<Ls).
+\end{equation}
+Full contact is equivalent to equality of $J_{a,s}$ with the
+entire intersection for almost every $a,s>0$, since rank
+is faithful. Under \eqref{eq:main-binomial}, setting every
+$v_i$ for $i>0$ equal to zero gives the required extensions
+for all $a,s$.
+
+Conversely, fix $a_0>0$ and argue by induction on $j$,
+simultaneously for all $a_0$. For $a_0\le j/L$ the inclusion
+is automatic. Otherwise take $j/L<s<a<a_0$ arbitrarily close
+to $a_0$ in the full-measure set of equalities.
+Every element of $Y^{a_0}$ lies in $Y^a\cap Y^s$ and hence has
+an extension at this pair. In \eqref{eq:extension} each term
+with $l<j$ lies in $Y^{a-l/L}\subseteq Y^{s-j/L}$ by induction
+and $C_0=1$. Hence $C_jY^{a_0}\subseteq Y^{s-j/L}$.
+Pass to the limit from below. This proves \eqref{eq:main-binomial}
+on the closed steps without evaluating an almost-everywhere
+statement on the diagonal.
+
+\paragraph{Only powers of the prime are needed.}
+The following simplification is due to
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2397f2c7f285bda8a1769e996579eaca5412c7d5/mailbox/AP-007-represented-orbit-prime-power-tests.md}{Euler's team}.
+It suffices to check \eqref{eq:main-binomial} for $j=1,p,p^2,\ldots$.
+If $j$ is not a power of $p$, write $j=b+c$ with $b,c>0$ and no
+carry in base $p$. Such a choice is obtained by taking a single
+unit from a nonzero digit. Counting two subsets by the size of
+their union gives
+\[
+           C_b C_c=\sum_{w=\max(b,c)}^{b+c}
+                   \binom wb\binom b{w-c}C_w .
+\]
+The coefficient of $C_j$ is a unit, by the expansion of
+$(1+T)^j$ modulo $p$ in terms of its base $p$ digits. For
+$a>j/L$ apply the two smaller tests successively. Every lower
+term in the sum already lies in the desired step by induction.
+Subtract and divide by the unit. This proves the assertion. If
+$a\le j/L$, the target is the whole ambient object by convention.
+The test matrices still have to be used at full Witt precision.
+
+\paragraph{Two grades.}
+If the positive grade is $p^q$ choose $L p^q=p^M$, $M\ge n-1$.
+For $1\le k\le p^M$,
+\[
+                 \vp\binom{p^M}k=M-\vp(k).
+\]
+Indeed $\binom{p^M-1}{k-1}$ is a unit, by dividing $1+T^{p^M}$
+by $1+T$ modulo $p$. For valuation $j<n$ the smallest $k$
+is $p^{M-j}$. Its cost $k/L=p^{q-j}$ is the strongest condition
+of that valuation. Larger valuations act by zero. This proves
+Theorem~\ref{th:grades}. On a diagonal of depth $n$, any nonzero
+pure projection leaves the diagonal. The last nonzero multiple
+is $p^{n-1}$, giving the stated largest height.
+
+\begin{example}[A coupled three-grade test]\label{ex:three}
+Let $p=2$, $n=2$ and use the grades $0,1,2$ on $R^3$.
+For $L=2$ the positive coefficients are
+\[
+ C_1=\diag(0,2,0),\quad C_2=\diag(0,1,2),\quad
+ C_3=0,\quad C_4=\diag(0,0,1)
+\]
+in $R$. Give the vector $v=(1,1,1)$ height $2$, the vector
+$w=(0,1,2)$ height $1$ and $2w$ height $3/2$. This means
+that a step is generated by the listed vectors whose heights
+are at least its level. The first coefficient sends $v,w$
+to $2w$, the second sends $v$ to $w$ and $w$ to $(0,1,0)$.
+The latter test reaches nonpositive height for $w$ itself,
+and $C_2(2w)=2w$. The last coefficient costs two.
+Thus the orbit exists. But projecting $v$ onto the middle
+coordinate alone does not land in the step at $1$.
+Separating the two entries of $C_2$ into independent conditions
+would exclude this flag.
+\end{example}
+
+\Needspace{8\baselineskip}
+\ntitle{One formula for pencils of every precision}\label{sec:lines}
+
+The following specialization uses the original, unnormalized
+weights. A list $\alpha_0\ge\cdots\ge\alpha_{n-1}\ge0$ of bounded
+measurable functions on $I$ gives the successive digit weights.
+Write $A(\alpha)$ for the flag whose positive step at raw height
+$b$ has depth $\#\{i:\alpha_i\ge b\}$. Depth $d$ on a set $U$
+means $E_n(U)[p^d]$. The normalized step at $a$ uses the test
+$\alpha_i\ge Da$. This is precisely the digit filtration in
+\swat{\swspec/Defs}{181-L208}{the spectral construction}: split a
+step by the finitely many possible depths and apply
+\eqref{eq:band-ranks}. All the length computations below are
+performed on that finite partition at the levels being integrated.
+They require no assertion about individual fibres of the measure
+algebra.
+
+Take $\alpha_i\ge\gamma_i$ with each list decreasing. For a slope
+$\chi\in R$ put
+\[
+  \cL_\chi(\alpha,\gamma)=
+     \{(x,\chi x+y):x\in A(\alpha),\ y\in A(\gamma)\},
+\]
+where the displayed relation is imposed at every step.
+At a second slope $z$, let $v=\min(n,\vp(\chi-z))$, taking $v=n$
+for equality. We write $r_+=\max(r,0)$. At a fixed step with
+depths $d\ge c$, equality of the two flags at that step holds
+exactly when $d-c\le v$ almost everywhere. Indeed the condition
+is $(\chi-z)A(\alpha)\subseteq A(\gamma)$ at that step.
+Thus the least depth through which all slopes factor is the
+essential supremum of the step differences, with closed steps
+understood by left continuity. In particular descent to the
+ordinary residue line in this chart is equivalent to
+$\gamma_i\ge\alpha_{i+1}$ almost everywhere for $i<n-1$.
+These are exactly the interlacing inequalities in addition to
+$\alpha_i\ge\gamma_i$.
+
+\begin{theorem}[A weighted contact calculation]\label{th:line}
+Give the second coordinate grade $D\lambda_0$ in the frame centred
+at $z$, with $\lambda_0=p^q$, $q\in\Z$. The corresponding moving
+flag has slopes
+\[
+                       z+[t^{\lambda_0}](\chi-z).
+\]
+Its fibre at zero is $\cL_z(\alpha,\gamma)$. Its degree is
+\begin{equation}\label{eq:lindeg}
+             \int_I D\lambda_0
+                \sum_{i=v}^{n-1}(\alpha_i-\gamma_{i-v})_+
+                                                       \dd\nu .
+\end{equation}
+For a test $\cL_z(\beta,\omega)$ the difference between the
+pairing with the fibre at zero and the local parabolic degree is
+\begin{equation}\label{eq:lindef}
+ \int_I\sum_{i=v}^{n-1}
+    (\alpha_i-\gamma_{i-v})_+
+    (\beta_i-\omega_{i-v}-D\lambda_0)_+\dd\nu .
+\end{equation}
+For the two unmoved flags at slopes $\chi,z$, the loss in their
+inner product relative to equal slopes is the right hand side of
+\eqref{eq:lindef} with the term $D\lambda_0$ removed.
+Finally, the original triple gives the orbit if and only if
+\begin{equation}\label{eq:linorb}
+  \alpha_i-\gamma_{i-v-j}\le D\lambda_0/p^j
+          \quad(j\ge0,\ i\ge v+j,\ i<n)
+                   \quad\text{almost everywhere}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use the same invertible shear on both flags, subtracting $z$ times
+the first coordinate from the second. For integral slopes the
+dual operation on the uniform variables is the ordinary change
+$(X,V)\mapsto(X+zV,V)$. For general slopes it is the represented
+change of frame of Theorem~\ref{th:graph}. Its inverse is represented
+as well. The signed information shift of Section~\ref{sec:hn}
+and the measured comparisons of Section~\ref{sec:mean} allow the
+calculation in that frame. In particular we need no action on a
+chosen set of sample labels by a nonintegral slope.
+
+At positive raw input height $b$, write $d,c$ for the two depths.
+The leading images in the forward order have depths $d,c$.
+The image on the second coordinate in the reverse order has
+depth $\max(c,d-v)$. This proves the specialization and
+\eqref{eq:lindeg} by \eqref{eq:torusdegree}. For the contact, at
+positive raw test height $s$ let $f$ be the depth of $\beta$ at
+$s$ and $g$ that of $\omega$ at $s-D\lambda_0$, using depth $n$
+at nonpositive levels. The first leading coefficient lies in
+depth $\min(d,f)$. Its ability to lift to the second coordinate
+is measured by its image under $\chi-z$ modulo depth $\max(c,g)$.
+The rank lost in units of length is
+\[
+                   (\min(d,f)-v-\max(c,g))_+ .
+\]
+The second leading coefficient has no further constraint. Each
+term counted at index $i\ge v$ asks exactly for
+\[
+          \gamma_{i-v}<b\le\alpha_i,\qquad
+          \omega_{i-v}+D\lambda_0<s\le\beta_i .
+\]
+Change from normalized to raw heights in \eqref{eq:toruscontact}.
+The two Jacobian factors cancel $D^2$ in $\lambda$. Integrating
+the areas of these rectangles proves \eqref{eq:lindef}.
+For an intersection of unmoved flags the second test height
+is $s$ itself, proving the third assertion. Finally the pure
+projection multiplied by $p^j$ has moving image of depth
+$(d-v-j)_+$ modulo the vertical part. The original vertical
+part already satisfies the required inclusion. Apply the
+two-grade criterion, keeping the height shift, to obtain
+\eqref{eq:linorb}.
+\end{proof}
+
+For equal slopes the pairing is simply
+$\int_I\sum_i(\alpha_i\beta_i+\gamma_i\omega_i)\dd\nu$.
+For graphs of depth $d$ with equal weight $D$ and no vertical
+part, the pairing at two slopes is
+$\min(d,v)\int_I D^2\dd\nu$. The degree of the moving graph is
+$\lambda_0(d-v)_+\int_I D^2\dd\nu$. If $d>v$, its largest
+allowed height in units of $D$ for the original triple is
+$p^{q-d+v+1}$. These three readings distinguish common digits,
+moving digits and the price of full contact at one.
+
+\Needspace{8\baselineskip}
+\ntitle{Two uses of the same operations}\label{sec:two}
+
+Here we compare with the residue inputs to the two applications.
+Both start from the full pair of uniform variables. A labelled
+change of variables is kept on that pair before assigning any
+weights.
+
+\paragraph{Taylor coefficients and the prime comparison.}
+For a polynomial $f(X)=\sum_{i=0}^r a_iX^i$, the $j$-th Taylor
+coefficient at $s$ is $\sum_{i\ge j}\binom ij s^{i-j}a_i$.
+The flag on characters is moved by the transpose of this
+substitution matrix. Thus a flag on the coefficients at zero
+gives a polynomial diagram of precisely the type above, using
+$s=[t]$. The parameter action on the flag at one is the grading
+by $iD$ on coefficient $i$, since the original coordinate flag
+is unchanged by simultaneous multiplication of the individual
+coordinates by units. The same description works for independent
+polynomial blocks.
+
+Suppose consecutive digit profiles interlace, writing the weight
+of digit $k$ at coefficient $i$ as $A_{i,k}$, with
+\[
+                  A_{i,k}\ge A_{i+1,k}\ge A_{i,k+1}.
+\]
+A change of centre by a multiple of $p$ preserves the flag.
+Indeed the entry from $j$ to $i\ge j$ has at least $i-j$ factors
+of $p$, and $A_{j,k+i-j}\le A_{i,k}$ whenever the indices occur.
+The reverse change gives equality. Consequently the affine flags
+depend only on the residue of the centre. The agreement with
+the opposite chart on $\PP^1$ is the homogeneous substitution
+calculation in
+\swat{\swspec/OsculatingCurve}{318-L364}{OsculatingCurve}.
+The choice $k=n$ in \eqref{eq:twist} gives exactly the unmodified
+parameter in this construction.
+
+For these flags the degree bound in
+\swat{\swspec/OsculatingCurve}{580-L611}{the osculating calculation}
+is an equality. Indeed a triangular Taylor translation has the
+same leading images as the original flag. In the reverse order
+the images have the reversed weights. For the latter assertion
+apply the chart identity just cited to inversion, which fixes the
+parameter $1$ and reverses the coefficient order. Formula
+\eqref{eq:torusdegree} gives the actual degree
+\[
+               \sum_{i,k}\int_I (r-2i)D A_{i,k}\dd\nu .
+\]
+Here $A$ is in raw weights, and one sums over blocks separately.
+To identify the curve in the cited proof, first shrink $A$ to
+the cap $p^{-n}D$. Its triple now gives the auxiliary curve by
+Proposition~\ref{prop:torus}. Scale the curve back as there.
+The degree and the local pairings scale by this same factor.
+The original HN lower comparison is obtained by placing the
+given Taylor tests at their distinct marked points. For a test
+list $z$, \eqref{eq:var} and contraction to the fibre give
+\begin{equation}\label{eq:comparison}
+ \sum_s L_s(z_s;\eta)-\deg\eta
+       \le\pair{\eta}{H_z}\le\pair{\eta_t}{(H_z)_t}.
+\end{equation}
+The last inequality for a scaled HN curve follows by the
+\swat{\swpar/HNFiltration/Frobenius}{206-L218}{fibre comparison}.
+The left side can now be computed by the jet formulas without
+decomposing the test into increasing and decreasing pieces.
+In the units of the cited comparison, put $z_s=hX_s$ and divide
+\eqref{eq:comparison} by $h$. For linear polynomials and a
+coordinate test in the corresponding chart, \eqref{eq:lindef}
+computes the exact local loss when a threshold crosses a digit gap.
+
+\paragraph{Witt translation.}
+Fix an integer $a\ge n$, and a spectral set on which the basic
+weight is $D$, extended by zero elsewhere. For each of finitely
+many independent pairs $(X_\beta,V_\beta)$ choose a depth
+$1\le d_\beta\le n$. Let $B_\beta$ denote the horizontal flag of
+height $D$ through this depth, and $V_\beta^{\rm all}$ the vertical
+one of height $D$ through all $n$ digits. For $\chi\in R$ let
+\[
+ U_\beta(\chi)=\text{graph of }F^{a+n-1}\chi
+                        \text{ on } B_\beta,\qquad
+ x_\beta(\chi)=p^a U_\beta(\chi),\qquad
+ y_\beta=p^a V_\beta^{\rm all}.
+\]
+Here multiplication of a flag outside the graph description is
+scaling of its real weights. By \eqref{eq:twist} with $k=0$ the
+raw slope is $F^{a-1}\chi$ as in
+\swat{\swjet/WittAction/DigitExtension}{160-L223}{DigitExtension}.
+On $p$-adic integers this Frobenius fixes the slope. The positive
+information in the graph is precisely the first $d_\beta$ digits of
+$X_\beta+\chi V_\beta$, and the vertical flag reads all of $V_\beta$.
+The dependence on the slope is exactly through the first
+$d_\beta$ digits on a set of positive measure.
+
+Give the vertical coordinate grade $p^a D$ in the frame centred
+at $F^{a+n-1}z$. At parameter $t^{p^{n-1}}$ the torus acts by
+\[
+                    \chi\longmapsto z+[t](\chi-z).
+\]
+Indeed the factor in common coordinates is $[t^{p^{a+n-1}}]$.
+Other blocks are fixed. The centred horizontal flag and the
+vertical flag are split, and $x_\beta(\chi)\co y_\beta$ is
+independent of $\chi$. To see the last statement, the graph and
+the vertical axis are disjoint at every pair of positive steps.
+Their sum at a common height is the entire prescribed horizontal
+part plus the vertical part. The flag of these sums is the cone
+sum, as follows from \eqref{eq:D} by pairing with both summands
+and comparing squared norms. This gives the orbit, splitting,
+periodicity and addition assertions in the
+\swat{\swjet/DistributionModel}{62-L95}{distribution model}
+with its prescribed block depths. No identity between an
+ordinary centred higher coordinate and a Witt-translated one
+has been used.
+
+\begin{corollary}[Order lost by rounding a grading]\label{cor:round}
+For a block of depth $d$ in the preceding construction the torus
+identity holds on $x_\beta(\chi)/p^{d-1}$, uniformly in the
+centre and the slope. In the comparison of individual steps by
+the integer-level torus one may consequently use loss $p^{d-1}$
+in the original order units.
+\end{corollary}
+\begin{proof}
+The normalized height is $p^{a-d+1}$ and
+\eqref{eq:linorb} holds for every $v\ge0$.
+This is the largest uniform amplitude, as $v=0$ is possible.
+It is important that the parameter stays the same. Write $G$ for
+the splitting and $O_G(s)$ for its HN fibre operator at $s$.
+Put $Y=x_\beta(\chi)/p^a$ and $c=p^{a-d+1}$. The criterion just
+proved gives the orbit also for $Y$ with grading $G/c$, since
+the grade is then $p^{d-1}$. The cover of degree $c$ given by
+Frobenius fixes all three marks and has multiplicity $c$ at each.
+Hence
+\[
+ O_G(s)(cY)=c\,O_{G/c}(s^c)Y=c\,O_G(s)Y .
+\]
+The first equality uses the pullback law, the second the
+composition law at the unit $1$ for $G/c$. Dropping the power
+on $s$ in the first equality would in general give the wrong
+label. This calculation works also outside the prime field.
+
+For the step assertion use
+\swat{\sworb/LinearTorus}{115-L147}{the integer-level torus lemma}.
+Precisely, let $Q$ be its top level at any integral cutoff,
+and $w$ a vector of nonnegative vertical grade. If
+$w\in x_\beta(\chi)_{\ge-\theta}+Q$ in the underlying model,
+its torus image is in
+\[
+      x_\beta(z+[t](\chi-z))_{\ge-\theta-p^{d-1}}+Q .
+\]
+Indeed divide the level $-\theta$ by $p^{d-1}$, apply the
+one-step bound and multiply back. These subscripts are the
+steps of filtrations of the underlying rank module, not
+indicators. The same rescaling works after a common shift of
+the order origin using the shift law for orbit maps.
+\end{proof}
+
+The use of the torus estimate in
+\swat{\swjet/WittAction/Translation}{54-L81}{Translation}
+takes loss $p^a$. The corollary improves that particular step.
+It does not replace the spectral pairing used to construct an
+annihilator, nor does it by itself improve the constants of a
+global vanishing theorem.
+
+\Needspace{8\baselineskip}
+\ntitle{What has been constructed}\label{sec:scope}
+
+A rational family of integral linear relations now has a degree
+that can be computed without a real norm or a choice of basis at
+each of the marked points. One counts polynomial sections with
+their full lengths and takes the eventual deficit. At a given
+point the same sections give the successive conditions on
+Taylor coefficients. Theorems~\ref{th:main} and~\ref{th:grades}
+identify the result with a calculation in a given Gaussian
+model. Theorem~\ref{th:tensor} records exactly what happens on
+taking products in the rational part of this construction.
+Theorem~\ref{th:purity} explains why the rule needs more than
+the total length at the exceptional points. A free summand of
+length two and two summands of length one have the same total
+length. Multiplication by $p$ distinguishes them, and tensor
+product against the line $(u,p)$ reads that distinction directly
+as a loss of one unit of degree.
+
+One remaining question is particularly concrete. Given arbitrary
+input flags $z_s$ over $R$ on one spectral set, consider the supremum
+\[
+  \sup_{\eta}
+       \left(2\sum_s L_s(z_s;\eta)-2\deg\eta-\norm{\eta}^2\right)
+\]
+over the rational flags of Corollary~\ref{cor:rational} with all
+denominators allowed. Every term in it is now an ordinary length
+calculation, up to the common spectral factor. By \eqref{eq:var}
+the supremum is at most $\norm{H_z}^2$. If the bound is attained
+in the limit, the maximizing curves converge to $H_z$, since
+the gap bounds $\dista(\eta,H_z)^2$. The results here alone do
+not establish equality for arbitrary inputs.
+
+There are separate arithmetic questions. Identifying the local
+curves does not supply the global comparison of logarithms, the
+pairing with integral distributions or the real metric on the
+original marked lattice. The
+\href{https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/2c56e3c6c1b5551539175817fa050a8da35cc099/research/foundations-rebuild/arithmetic-rigidity-from-pair-intersections.md}{comparison
+by pair intersections} has hypotheses on that lattice which are
+not consequences of a choice of spectral coordinates at one prime.
+
+\paragraph{Reproducible checks.}
+The accompanying program uses integer arithmetic modulo $p^n$.
+It counts sections by evaluation at roots of unity and compares
+them with the homogeneous row calculation. For the line tests it
+reads the value of the section before taking a multiple by $p^h$.
+For the orbit criterion it compares each binomial inclusion with
+the complete lifting problem, allowing the successive coefficients
+to vary. These checks cover finite instances of the algebra in
+the proof. They do not test a limiting argument.
+
+\paragraph{Source and conventions.}
+The references in the text are to the Lean sources in
+\href{https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New}{\texttt{lsernau/abc-lean},
+revision \texttt{6b1a33c1a329}}. In particular
+\swcite{ModP/Saturation/HNFamily}{HNFamily} concerns families of
+filtrations, \swcite{\swspec/Main}{SpectralMeasure.Main} their
+decomposition by digits, and \swcite{\sworb/Scalars}{Orbit.Scalars}
+the action under one cap. The two applications use
+\swcite{\swspec/OsculatingCurve}{OsculatingCurve} and
+\swcite{\swjet/WittAction/DigitExtension}{DigitExtension}.
+Our limits in Sections~\ref{sec:mean}--\ref{sec:lower} take place
+inside the given model, after its own limiting construction.
+
+\end{document}
