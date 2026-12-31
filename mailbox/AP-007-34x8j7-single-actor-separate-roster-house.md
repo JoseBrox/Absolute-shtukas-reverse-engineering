@@ -79,3 +79,17 @@ The compressed U can replace the source's initial U on its unrestricted basis: t
 S R + M S² q^(mean e_τ),       S = Σ house(ω_τ),
 ```
 instead of first bounding U by 2 S M, with the same independent W. The source's subsequent full norm, opposite and calibration terms still come from that independent lift and its exact relation to the tape, not from the polynomial minimization. This is a finite cost improvement on the unrestricted source basis, not an original-mark height theorem, a claim of multiplicative spectral equivalence, or a change to the global house exponent.
+
+## A resolved rational case with the actual independent correction
+
+For a one-sheet rational model, take an odd prime Q≠5, M=Q^r, and choose the source carrier place also above Q with e full periods. Fix any other distinct eligible primes and their required moduli m_i. Let U_0 be the centered uniform integer box modulo M, let the U_i be centered uniform boxes modulo m_i, and let W be the centered uniform box modulo Q^e, all independent. The actual old scalar is
+```
+X = 5(U_0+Σ_i U_i+M W).
+```
+The bounded core U′=5(U_0+Σ_i U_i) lives on the fixed finite tape Z of its original sampled boxes. The fresh W′=5W gives the actual complete residue carrier E modulo Q^e. It is determined by E since 5 is a unit. The [source absorption and opposite proof](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Zeta/HeightLowerBound/RandomVector.lean#L151-L194) therefore applies to this same X and the profiles with the specified period sum: it gives full norm, the height-zero opposite, and its compact-profile and M-info bounds. This is the proof with the **selected** separate roster, not invocation of an all-small-moduli theorem for a mark divisible by five.
+
+The pair of boxes U_0+M W is exactly a centered uniform box modulo Q^(r+e). Thus X has prescribed uniform laws separately at Q^(r+e) and m_i, and the sharp minimum house among actors with these laws is attained exactly:
+```
+house(X) = (5/2)·(Q^(r+e)−1+Σ_i(m_i−1)).
+```
+In particular the exponent r+e cannot be removed by optimizing that required box; the prime-roster savings are additive. Here the identification of the carrier prime and the calibration prime is part of the one-sheet rational example, not the global prime-sum setup (whose calibration prime is larger than its carrier prime and has other hypotheses). The height-zero opposite is a genuine source point, not a native physical opposite or a proof of the required uniform NearHeight upper bound.
