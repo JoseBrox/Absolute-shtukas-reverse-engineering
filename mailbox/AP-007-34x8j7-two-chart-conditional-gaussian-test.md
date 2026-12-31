@@ -34,6 +34,21 @@ Use the [original both-least plane](AP-007-34x8j7-restore-five-on-both-least-pla
 
 For the caps, use the actual primitive \((t,k)\) lattice: an original unpinned tag reads \(t\), and with the original means \(m_0,m_1\), \(k=23(m_0-15t)+9(m_1+21t)\). In the \(t\)-fibre its primitive tangent is \((0,1)\); in the \(\ell\)-fibre it is \((5,-807)\). Thus the prescribed intrinsic fibre classes modulo any fixed integer \(M\) really are classes on the original raw coordinates. Any named old ambient read factors through this raw reduction; when it folds classes, sum the probabilities and keep their identical moments, rather than asserting uniformity over missing residues. At protected \(B=7\) and at \(Q=101\) both the raw parameters and named edge pair are faithful on this plane (the determinant divisors of the full edge matrix are prime to \(7,101\)). At five an entire \(Y_1\) value does freeze \(\ell\bmod5\); the positive conditional claim is only over admissible original classes. It does not repair that obstruction.
 
+## A second exact common least row, but not a common Gaussian scale
+
+There is a second integral observable on the same both-least raw plane, not a change of the previously tested \(\ell\). Define
+\[
+  \eta=(C_0\ell-D_0t)/28=383\ell-307530t
+      =3447Y_0-1206Y_1+1915Y_3=1551t+1915k .
+\]
+This is a primitive original integral row since \(\gcd(1551,1915)=1\). Completing the square gives, in the same actual coordinates,
+\[
+ q_j=(A_j-D_0^2/C_0)t^2+(28/383)\eta^2 .
+\]
+Thus the least projections for both exact observers \(t,\eta\) agree in the old two metrics. The pair is not an unrestricted new lattice basis: its image has \(\eta\equiv1551t\bmod1915\), and so the ordinary reductions of the two marks at the protected primes \(2,7\) are surjective but at \(5\) (and \(383\)) use the actual image. Keeping \(\eta\) fixed, the tangent step in \(t\) is \(1915\); keeping \(t\) fixed, the tangent step in \(\eta\) is \(1915\). Intrinsic classes are classes of these actual kernels, not arbitrary ambient coordinate labels.
+
+On a fixed \(t\)-fibre the two fluctuation forms coincide. On a fixed \(\eta\)-fibre they are proportional but unequal. Therefore the same law can test these two exact least projections and recover the conditional spreads with a specified axis-dependent scale conversion, but **no one overall choice of metric temperature per chart** gives the named Gaussian spread in both observers: the \(t\) observer forces the temperatures equal and the \(\eta\) observer forces their squared ratio to equal the ratio of \(A_j-D_0^2/C_0\). This is an exact obstruction even on two observers whose least projections commute and agree. It is not a failure of their conditioned real sampling theorem.
+
 ## Same phenomenon on the literal raw intersection
 
 For the distinct common-raw comparison use the [true intersection](AP-007-34x8h-cp397-distinct-stage-boundary.md#literal-holds-and-common-raw-input), where the six changed site-three axes vanish. Its actual common aggregates are \(X=(v,s,-2s,0)\), \(v\in4\mathbf Z\) and \(s\in\mathbf Z\) on the integral part, and the original outputs include \(v,u=2v+s,b=-4s\). The rank-one contrast is \(c=153v+60s=33v+60u\), an exact function of the old observations. The strictly least **quotient** forms on these shared aggregates are
